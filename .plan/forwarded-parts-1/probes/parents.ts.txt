@@ -1,0 +1,391 @@
+// What a person meets at each element that looks for its children in its slot,
+// when a page's own element forwards the children to it, beside the same element
+// that has the children itself.
+//
+// node parents.ts <packages> <chromium|firefox|webkit>
+// Build the packages first.
+import { chromium, firefox, webkit, type Page } from 'playwright';
+import { buildPage, wrap } from './page.ts';
+
+const [PACKAGES, ENGINE] = process.argv.slice(2) as [
+  string,
+  'chromium' | 'firefox' | 'webkit',
+];
+const engine = { chromium, firefox, webkit }[ENGINE];
+const TAB = ENGINE === 'webkit' ? 'Alt+Tab' : 'Tab';
+
+const HELPERS = `
+window.X = () => { const w = document.getElementById('w'); return w.shadowRoot.getElementById('x'); };
+window.all = (s) => [...document.getElementById('w').querySelectorAll(s), ...document.getElementById('w').shadowRoot.querySelectorAll(s)];
+window.active = () => { let a = document.activeElement; const path = []; while (a) { path.push(a); a = a.shadowRoot?.activeElement; } return path.find((e) => e.dataset?.n)?.dataset.n ?? (path.at(-1).id || path.at(-1).localName); };
+`;
+const active = (p: Page) => p.evaluate('window.active() || "none"');
+const keys = async (p: Page, ...list: string[]) => {
+  const out: unknown[] = [];
+  for (const key of list) {
+    await p.keyboard.press(key);
+    await p.waitForTimeout(150);
+    out.push(await active(p));
+  }
+  return out.join(' ');
+};
+// How many times Tab stays inside, from the button before to the button after.
+const stops = async (p: Page) => {
+  await p.locator('#first').focus();
+  const out: unknown[] = [];
+  for (let n = 0; n < 6; n += 1) {
+    await p.keyboard.press(TAB);
+    await p.waitForTimeout(100);
+    const at = await active(p);
+    if (at === 'last') break;
+    out.push(at);
+  }
+  return 'Tab stops: ' + (out.join(' ') || 'none');
+};
+const enter = async (p: Page) => {
+  await p.locator('#first').focus();
+  await p.keyboard.press(TAB);
+  await p.waitForTimeout(150);
+};
+const centre = (p: Page, js: string) =>
+  p.evaluate(
+    '(() => { const r = (' +
+      js +
+      ').getBoundingClientRect(); return [r.x + r.width / 2, r.y + r.height / 2]; })()',
+  ) as Promise<[number, number]>;
+
+// name, the element with its slots, its children, what is read
+type Case = readonly [
+  string,
+  (inner: string) => string,
+  string,
+  string,
+  (p: Page) => Promise<string>,
+];
+const el =
+  (tag: string, attrs = '') =>
+  (inner: string) =>
+    '<' + tag + ' id="x" ' + attrs + '>' + inner + '</' + tag + '>';
+const SLOT = '<slot></slot>';
+const CASES: readonly Case[] = [
+  [
+    'mx-select',
+    el('mx-select', 'aria-label="S" value="1"'),
+    SLOT,
+    '<mx-option value="1">One</mx-option><mx-option value="2">Two</mx-option>',
+    async (p) => {
+      const text = await p.evaluate(
+        "X().shadowRoot.querySelector('.input').textContent.trim()",
+      );
+      const value = await p.evaluate('X().value');
+      await p.evaluate(
+        "addEventListener('input', (e) => { window.chosen = e.composedPath()[0].value; })",
+      );
+      await enter(p);
+      await p.keyboard.press('Enter');
+      await p.waitForTimeout(400);
+      const open = await p.evaluate("X().matches(':state(open)')");
+      await p.keyboard.press('ArrowDown');
+      await p.keyboard.press('Enter');
+      await p.waitForTimeout(400);
+      const byKeys = await p.evaluate('window.chosen');
+      await p.evaluate('window.chosen = undefined');
+      await p.keyboard.press('Escape');
+      await p.waitForTimeout(400);
+      await p.mouse.click(...(await centre(p, 'X()')));
+      await p.waitForTimeout(500);
+      await p.mouse.click(...(await centre(p, "all('mx-option')[1]")));
+      await p.waitForTimeout(300);
+      return (
+        'field ' +
+        JSON.stringify(text) +
+        ', value ' +
+        JSON.stringify(value) +
+        ', list opens: ' +
+        open +
+        ', chosen by keys: ' +
+        byKeys +
+        ', by a click: ' +
+        (await p.evaluate('window.chosen'))
+      );
+    },
+  ],
+  [
+    'mx-tabs',
+    el('mx-tabs', 'aria-label="T"'),
+    SLOT + '<slot name="panel" slot="panel"></slot>',
+    '<mx-tab data-n="t1" selected>A</mx-tab><mx-tab data-n="t2">B</mx-tab><mx-tab data-n="t3">C</mx-tab><mx-tab-panel slot="panel">PA</mx-tab-panel><mx-tab-panel slot="panel">PB</mx-tab-panel><mx-tab-panel slot="panel">PC</mx-tab-panel>',
+    async (p) => {
+      const shown = await p.evaluate(
+        "all('mx-tab-panel').filter((e) => e.checkVisibility()).map((e) => e.textContent).join(' ')",
+      );
+      const s = await stops(p);
+      await enter(p);
+      return (
+        'panels shown: ' +
+        (shown || 'none') +
+        '; ' +
+        s +
+        '; ArrowRight twice: ' +
+        (await keys(p, 'ArrowRight', 'ArrowRight'))
+      );
+    },
+  ],
+  [
+    'mx-link-tabs',
+    el('mx-link-tabs', 'aria-label="T"'),
+    SLOT,
+    '<mx-link-tab data-n="t1" href="#1" selected>A</mx-link-tab><mx-link-tab data-n="t2" href="#2">B</mx-link-tab>',
+    stops,
+  ],
+  [
+    'mx-chip-set',
+    el('mx-chip-set', 'aria-label="C"'),
+    SLOT,
+    '<mx-filter-chip data-n="c1">A</mx-filter-chip><mx-filter-chip data-n="c2">B</mx-filter-chip><mx-filter-chip data-n="c3">C</mx-filter-chip>',
+    async (p) => {
+      const s = await stops(p);
+      await enter(p);
+      return (
+        s + '; ArrowRight twice: ' + (await keys(p, 'ArrowRight', 'ArrowRight'))
+      );
+    },
+  ],
+  [
+    'mx-docked-toolbar',
+    el('mx-docked-toolbar', 'aria-label="B"'),
+    SLOT,
+    '<mx-button data-n="b1">A</mx-button><mx-button data-n="b2">B</mx-button><mx-button data-n="b3">C</mx-button>',
+    async (p) => {
+      const s = await stops(p);
+      await enter(p);
+      return (
+        s + '; ArrowRight twice: ' + (await keys(p, 'ArrowRight', 'ArrowRight'))
+      );
+    },
+  ],
+  [
+    'mx-connected-button-group',
+    el('mx-connected-button-group', 'aria-label="G" value="b" size="large"'),
+    SLOT,
+    '<mx-switch-button data-n="b1" value="a">A</mx-switch-button><mx-switch-button data-n="b2" value="b">B</mx-switch-button><mx-switch-button data-n="b3" value="c">C</mx-switch-button>',
+    async (p) => {
+      const checked = await p.evaluate(
+        "all('mx-switch-button').filter((e) => e.checked).map((e) => e.value).join(' ') || 'none'",
+      );
+      const height = await p.evaluate(
+        "Math.round(all('mx-switch-button')[0].shadowRoot.querySelector('.host').getBoundingClientRect().height)",
+      );
+      const s = await stops(p);
+      await enter(p);
+      return (
+        'checked: ' +
+        checked +
+        ', button height ' +
+        height +
+        'px; ' +
+        s +
+        '; ArrowRight: ' +
+        (await keys(p, 'ArrowRight'))
+      );
+    },
+  ],
+  [
+    'mx-button-group',
+    el('mx-button-group', 'size="large" color="tonal" disabled'),
+    SLOT,
+    '<mx-button data-n="b1">A</mx-button><mx-button data-n="b2">B</mx-button>',
+    async (p) =>
+      'button height ' +
+      (await p.evaluate(
+        "Math.round(all('mx-button')[0].shadowRoot.querySelector('.host').getBoundingClientRect().height)",
+      )) +
+      'px; with the group disabled, ' +
+      (await stops(p)),
+  ],
+  [
+    'mx-navigation-bar, horizontal',
+    el('mx-navigation-bar', 'aria-label="N" layout="horizontal"'),
+    SLOT,
+    '<mx-navigation-item data-n="n1" href="#1" selected><mx-icon slot="icon">home</mx-icon>Home</mx-navigation-item><mx-navigation-item data-n="n2" href="#2"><mx-icon slot="icon">star</mx-icon>Star</mx-navigation-item>',
+    async (p) =>
+      p.evaluate(
+        "(() => { const i = all('mx-navigation-item')[0]; const icon = i.querySelector('mx-icon').getBoundingClientRect(); const r = document.createRange(); r.selectNodeContents([...i.childNodes].find((n) => n.nodeType === 3)); const t = r.getBoundingClientRect(); return t.top >= icon.bottom - 1 ? 'label below the icon' : 'label beside the icon'; })()",
+      ) as Promise<string>,
+  ],
+  [
+    'mx-sortable-list',
+    el('mx-sortable-list', ''),
+    SLOT,
+    '<mx-list-item data-n="i1">A</mx-list-item><mx-list-item data-n="i2">B</mx-list-item><mx-list-item data-n="i3">C</mx-list-item>',
+    async (p) => {
+      await p.evaluate(
+        "window.moves = 0; X().addEventListener('reorder', () => { window.moves += 1; })",
+      );
+      const s = await stops(p);
+      await enter(p);
+      await p.keyboard.press('ArrowDown');
+      await p.waitForTimeout(900);
+      const byKey = await p.evaluate('window.moves');
+      await p.evaluate('window.moves = 0');
+      const [x, y] = await centre(p, "all('mx-list-item')[0]");
+      const [, to] = await centre(p, "all('mx-list-item')[2]");
+      await p.mouse.move(x, y);
+      await p.mouse.down();
+      for (let n = 1; n <= 10; n += 1)
+        await p.mouse.move(x, y + ((to + 10 - y) * n) / 10);
+      await p.waitForTimeout(200);
+      await p.mouse.up();
+      await p.waitForTimeout(900);
+      return (
+        s +
+        '; moves proposed by ArrowDown: ' +
+        byKey +
+        ', by a drag: ' +
+        (await p.evaluate('window.moves'))
+      );
+    },
+  ],
+  [
+    'mx-search-view',
+    el('mx-search-view', 'placeholder="S"'),
+    SLOT,
+    '<mx-list><mx-list-button-item data-n="r1">A</mx-list-button-item><mx-list-button-item data-n="r2">B</mx-list-button-item></mx-list>',
+    async (p) => {
+      await p.evaluate('X().showModal?.() ?? X().show?.()');
+      await p.waitForTimeout(500);
+      return (
+        'ArrowDown twice from the field: ' +
+        (await keys(p, 'ArrowDown', 'ArrowDown'))
+      );
+    },
+  ],
+  [
+    'mx-menu (control)',
+    el('mx-menu', ''),
+    SLOT,
+    '<mx-menu-item data-n="m1">A</mx-menu-item><mx-menu-item data-n="m2">B</mx-menu-item>',
+    async (p) => {
+      await p.evaluate('X().showPopover()');
+      await p.waitForTimeout(500);
+      return (
+        'focus at the opening: ' +
+        (await active(p)) +
+        ', ArrowDown: ' +
+        (await keys(p, 'ArrowDown'))
+      );
+    },
+  ],
+  [
+    'mx-dialog (control)',
+    el('mx-dialog', 'aria-label="D"'),
+    SLOT,
+    '<button data-n="d1">A</button>',
+    async (p) => {
+      await p.evaluate('X().showModal()');
+      await p.waitForTimeout(500);
+      return 'focus at the opening: ' + (await active(p));
+    },
+  ],
+  // The wrapper forwards the handle of one item.
+  [
+    "an item's handle in mx-sortable-list",
+    (inner) =>
+      '<mx-sortable-list id="x"><mx-list-item data-n="i1">A' +
+      inner +
+      '</mx-list-item><mx-list-item data-n="i2">B</mx-list-item></mx-sortable-list>',
+    '<slot name="actions" slot="actions"></slot>',
+    '<span slot="actions" data-handle data-n="handle">=</span>',
+    stops,
+  ],
+  // The wrapper forwards the text of one child.
+  [
+    "mx-option's label in mx-select",
+    (inner) =>
+      '<mx-select id="x" aria-label="S" value="1"><mx-option value="1">' +
+      inner +
+      '</mx-option></mx-select>',
+    SLOT,
+    'One',
+    async (p) =>
+      'field ' +
+      JSON.stringify(
+        await p.evaluate(
+          "X().shadowRoot.querySelector('.input').textContent.trim()",
+        ),
+      ) +
+      ', value ' +
+      JSON.stringify(await p.evaluate('X().value')),
+  ],
+  [
+    "mx-menu-item's label in mx-menu",
+    (inner) =>
+      '<mx-menu id="x"><mx-menu-item data-n="m1">Alpha</mx-menu-item><mx-menu-item data-n="m2">' +
+      inner +
+      '</mx-menu-item></mx-menu>',
+    SLOT,
+    'Beta',
+    async (p) => {
+      await p.evaluate('X().showPopover()');
+      await p.waitForTimeout(500);
+      return 'typing b: ' + (await keys(p, 'b'));
+    },
+  ],
+];
+
+const browser = await engine.launch();
+console.log('# ' + ENGINE + ' ' + browser.version());
+for (const [name, make, slots, children, read] of CASES) {
+  console.log('\n' + name);
+  for (const forwarded of [false, true]) {
+    const { url, remove } = await buildPage(
+      PACKAGES,
+      [
+        'select/select',
+        'select/option',
+        'tabs/tabs',
+        'tabs/tab',
+        'tabs/tab-panel',
+        'tabs/link-tabs',
+        'tabs/link-tab',
+        'chip/chip-set',
+        'chip/filter-chip',
+        'toolbar/docked-toolbar',
+        'button/button',
+        'button/switch-button',
+        'button-group/button-group',
+        'button-group/connected-button-group',
+        'navigation/navigation-bar',
+        'navigation/navigation-item',
+        'icon/icon',
+        'list/list',
+        'list/list-item',
+        'list/list-button-item',
+        'list/sortable-list',
+        'search/search-view',
+        'menu/menu',
+        'menu/menu-item',
+        'dialog/dialog',
+      ],
+      '<script>' +
+        HELPERS +
+        '</script><button id="first">First</button>' +
+        (forwarded ? wrap(make(slots), children) : wrap(make(children), '')) +
+        '<button id="last">Last</button>',
+    );
+    const p = await browser.newPage({ viewport: { width: 900, height: 600 } });
+    p.on('pageerror', (e) => console.log('PAGE ERROR', e.message));
+    await p.goto(url);
+    await p.waitForFunction('window.__done');
+    let result: string;
+    try {
+      result = await read(p);
+    } catch (error) {
+      result = 'error: ' + String(error).split('\n').slice(0, 2).join(' ');
+    }
+    console.log('  ' + (forwarded ? 'forwarded  ' : 'direct     ') + result);
+    await p.close();
+    await remove();
+  }
+}
+await browser.close();

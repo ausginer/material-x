@@ -1,0 +1,96 @@
+The key that clicks an action of mx-rich-tooltip (#1170), and a tooltip that leaves the document
+in the task of showModal() (#1169): readings by the implementer, 2026-12-28
+
+In Playwright's Chromium, Firefox and WebKit on Linux, on the branch with main at ae82d5ac2
+merged. Each mutation was made alone and restored, with the four rows on a page's own action run.
+
+## #1170 rich tooltip: a keydown that is being dispatched is not canceled
+### chromium tests/tooltip/rich-tooltip.browser.test.ts exit 1
+     × should neither click a submit button that is the anchor nor send its form at Enter on a page's own action 541ms
+     × should type nothing into an <input> that is the anchor at Space on a page's own action 226ms
+     × should not click a submit button that is the anchor at Enter on a page's own action whose click closes the tooltip 266ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+AssertionError: expected [ 1, 1, 1 ] to deeply equal [ 1, +0, +0 ]
+AssertionError: expected [ 1, ' ' ] to deeply equal [ 1, '' ]
+AssertionError: expected [ false, 1 ] to deeply equal [ false, +0 ]
+ Test Files  1 failed (1)
+      Tests  3 failed | 1 passed | 104 skipped (108)
+### firefox tests/tooltip/rich-tooltip.browser.test.ts exit 1
+     × should neither click a submit button that is the anchor nor send its form at Enter on a page's own action 1112ms
+     × should type nothing into an <input> that is the anchor at Space on a page's own action 306ms
+     × should not click a submit button that is the anchor at Enter on a page's own action whose click closes the tooltip 354ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+AssertionError: expected [ 1, 1, 1 ] to deeply equal [ 1, +0, +0 ]
+AssertionError: expected [ 1, ' ' ] to deeply equal [ 1, '' ]
+AssertionError: expected [ false, 1 ] to deeply equal [ false, +0 ]
+ Test Files  1 failed (1)
+      Tests  3 failed | 1 passed | 104 skipped (108)
+### webkit tests/tooltip/rich-tooltip.browser.test.ts exit 1
+     × should neither click a submit button that is the anchor nor send its form at Enter on a page's own action 805ms
+     × should type nothing into an <input> that is the anchor at Space on a page's own action 267ms
+     × should not click a submit button that is the anchor at Enter on a page's own action whose click closes the tooltip 260ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+AssertionError: expected [ 1, 1, 1 ] to deeply equal [ 1, +0, +0 ]
+AssertionError: expected [ 1, ' ' ] to deeply equal [ 1, '' ]
+AssertionError: expected [ false, 1 ] to deeply equal [ false, +0 ]
+ Test Files  1 failed (1)
+      Tests  3 failed | 1 passed | 104 skipped (108)
+
+## #1170 rich tooltip: a keydown that arrives after the click is not canceled
+### chromium tests/tooltip/rich-tooltip.browser.test.ts exit 1
+     × should not click a submit button that is the anchor at Enter when a capture listener on the document clicks a page's own action 575ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+AssertionError: expected [ 1, 1 ] to deeply equal [ 1, +0 ]
+ Test Files  1 failed (1)
+      Tests  1 failed | 3 passed | 104 skipped (108)
+### firefox tests/tooltip/rich-tooltip.browser.test.ts exit 1
+     × should not click a submit button that is the anchor at Enter when a capture listener on the document clicks a page's own action 1777ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+AssertionError: expected [ 1, 1 ] to deeply equal [ 1, +0 ]
+ Test Files  1 failed (1)
+      Tests  1 failed | 3 passed | 104 skipped (108)
+### webkit tests/tooltip/rich-tooltip.browser.test.ts exit 1
+     × should not click a submit button that is the anchor at Enter when a capture listener on the document clicks a page's own action 1462ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+AssertionError: expected [ 1, 1 ] to deeply equal [ 1, +0 ]
+ Test Files  1 failed (1)
+      Tests  1 failed | 3 passed | 104 skipped (108)
+
+## #1170 rich tooltip: no hook on the click, as on main
+Read with the three rows of #1170 property 2, before the fourth row was added.
+### chromium, firefox and webkit, each: 1 failed, 2 passed
+     × should not click a submit button that is the anchor at Enter on a page's own action whose click closes the tooltip
+
+# The suites, unmutated
+
+### chromium tests/tooltip tests/menu exit 0
+ Test Files  10 passed (10)
+      Tests  426 passed | 4 skipped (430)
+### firefox tests/tooltip tests/menu exit 0
+ Test Files  10 passed (10)
+      Tests  382 passed | 48 skipped (430)
+### webkit tests/tooltip tests/menu exit 0
+ Test Files  10 passed (10)
+      Tests  380 passed | 2 expected fail | 48 skipped (430)
+
+The two expected failures in WebKit are the rows of a tooltip that is removed in the task of
+showModal().
+
+# The architect's probe, parts A and B (probes/action-key-and-leaving.browser.test.ts.txt), with the repair
+
+66 lines in each engine. In all of them the anchor gets no click, no form is sent, no link is
+followed and no field takes a character. Each action gets one click, except a link at Space,
+which has none on main either.
+
+# Three other ways (probes/key-other-ways.browser.test.ts.txt), Enter, a submit button as the anchor
+
+"first" is the repair with one condition, on a keydown that is being dispatched. "main" is without
+the hook on the click. The numbers are the anchor's clicks, the same in the three engines.
+
+| The listener                                                | main | first |
+| a capture listener on the document that clicks the action   |    0 |     1 |
+| a passive keydown listener on the action that clicks it     |    0 |     1 |
+| a keydown listener that calls close(), with no click        |    1 |     1 |
+
+The first of them is repaired by the second condition, and has the fourth row. The two others
+weren't read again after it, because it doesn't reach them.

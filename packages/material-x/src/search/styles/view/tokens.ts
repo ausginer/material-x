@@ -1,4 +1,5 @@
 import { computed, type ReadonlySignal } from '@preact/signals-core';
+import motionEffects from '@ydinjs/tproc/default/motion-effects.js';
 import { t, type TokenPackage } from '@ydinjs/tproc/index.js';
 import type { ResolveAdjuster } from '@ydinjs/tproc/resolve.js';
 import type { Grouper } from '@ydinjs/tproc/utils.js';
@@ -49,9 +50,14 @@ const groupTokens: Grouper = (tokenName) =>
  * Values of other sets, named by hand:
  * - the full-screen bar's shape, which `components/search`, "Specs", "Search
  *   bar container", says stays the bar's when focused;
- * - the bar's margin, from which the docked header widens to the view's;
+ * - the bar's margin, from which the header widens to the view's;
  * - the icon column's width, the bar's icon size;
- * - the scrim's colour.
+ * - the scrim's colour;
+ * - the motion's times and curves, from `md.sys.motion`'s expressive scheme:
+ *   the fast spatial spring, which
+ *   `md.comp.search-bar.contained.motion.spring` names, for what moves, and the
+ *   default and the fast effects springs for the fades of the entry and of the
+ *   exit.
  *
  * And literals that no token gives:
  * - the docked container's width and minimum height (`components/search`,
@@ -64,6 +70,12 @@ const NAMED_TOKENS = {
   'bar.contained.leading-margin': 'md.comp.search-bar.contained.leading-margin',
   'icon.size': 'md.comp.search-bar.icon.size',
   'scrim.color': 'md.sys.color.scrim',
+  'spatial.easing': motionEffects['expressive.fast-spatial'],
+  'spatial.duration': motionEffects['expressive.fast-spatial.duration'],
+  'enter.easing': motionEffects['expressive.default-effects'],
+  'enter.duration': motionEffects['expressive.default-effects.duration'],
+  'exit.easing': motionEffects['expressive.fast-effects'],
+  'exit.duration': motionEffects['expressive.fast-effects.duration'],
   'docked.container.min-width': '360px',
   'docked.container.max-width': '720px',
   'docked.container.min-height': '240px',

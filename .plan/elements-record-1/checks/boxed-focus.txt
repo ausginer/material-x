@@ -1,0 +1,83 @@
+# Probe: ../probes/boxed-focus.browser.test.ts.txt. Playwright's Chromium 158, Firefox 159 and WebKit 27.2, the architect, 2026-12-22, at main's a6a375170, in a copy of its files.
+# The runs passed, which says only that the probe ran. Vitest's own lines are left out.
+# F: focus() of the component (own), and HTMLElement's focus() called on the same host (native), which is delegatesFocus alone. The active element of the
+# page, and after the > the class of the one in its shadow tree, before and after. "the last control inside" is the input chip's remove button.
+# mx-button, whose host is display: contents, is the control: Firefox doesn't delegate through it.
+
+ENGINE chromium Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36
+F mx-button (control), own focus() from outside: before>- -> host>host
+F mx-button (control), own focus() from the last control inside: host>host -> host>host
+F mx-button (control), native focus() from outside: before>- -> host>host
+F mx-button (control), native focus() from the last control inside: host>host -> host>host
+F mx-button-card, own focus() from outside: before>- -> host>host
+F mx-button-card, own focus() from the last control inside: host>host -> host>host
+F mx-button-card, native focus() from outside: before>- -> host>host
+F mx-button-card, native focus() from the last control inside: host>host -> host>host
+F mx-link-card, own focus() from outside: before>- -> host>host
+F mx-link-card, own focus() from the last control inside: host>host -> host>host
+F mx-link-card, native focus() from outside: before>- -> host>host
+F mx-link-card, native focus() from the last control inside: host>host -> host>host
+F mx-input-chip, own focus() from outside: before>- -> host>primary
+F mx-input-chip, own focus() from the last control inside: host>remove -> host>primary
+F mx-input-chip, native focus() from outside: before>- -> host>primary
+F mx-input-chip, native focus() from the last control inside: host>remove -> host>remove
+F mx-input-chip removeonly, own focus() from outside: before>- -> host>remove
+F mx-input-chip removeonly, own focus() from the last control inside: host>remove -> host>remove
+F mx-input-chip removeonly, native focus() from outside: before>- -> host>remove
+F mx-input-chip removeonly, native focus() from the last control inside: host>remove -> host>remove
+F mx-input-chip in a set, own focus() from outside: before>- -> host>primary
+F mx-input-chip in a set, own focus() from the last control inside: host>remove -> host>primary
+F mx-input-chip in a set, native focus() from outside: before>- -> host>primary
+F mx-input-chip in a set, native focus() from the last control inside: host>remove -> host>remove
+
+ENGINE firefox Mozilla/5.0 (X11; Linux x86_64; rv:159.0) Gecko/20100101 Firefox/159.0
+F mx-button (control), own focus() from outside: before>- -> host>host
+F mx-button (control), own focus() from the last control inside: host>host -> host>host
+F mx-button (control), native focus() from outside: before>- -> before>-
+F mx-button (control), native focus() from the last control inside: host>host -> host>host
+F mx-button-card, own focus() from outside: before>- -> host>host
+F mx-button-card, own focus() from the last control inside: host>host -> host>host
+F mx-button-card, native focus() from outside: before>- -> host>host
+F mx-button-card, native focus() from the last control inside: host>host -> host>host
+F mx-link-card, own focus() from outside: before>- -> host>host
+F mx-link-card, own focus() from the last control inside: host>host -> host>host
+F mx-link-card, native focus() from outside: before>- -> host>host
+F mx-link-card, native focus() from the last control inside: host>host -> host>host
+F mx-input-chip, own focus() from outside: before>- -> host>primary
+F mx-input-chip, own focus() from the last control inside: host>remove -> host>primary
+F mx-input-chip, native focus() from outside: before>- -> host>primary
+F mx-input-chip, native focus() from the last control inside: host>remove -> host>remove
+F mx-input-chip removeonly, own focus() from outside: before>- -> host>remove
+F mx-input-chip removeonly, own focus() from the last control inside: host>remove -> host>remove
+F mx-input-chip removeonly, native focus() from outside: before>- -> host>remove
+F mx-input-chip removeonly, native focus() from the last control inside: host>remove -> host>remove
+F mx-input-chip in a set, own focus() from outside: before>- -> host>primary
+F mx-input-chip in a set, own focus() from the last control inside: host>remove -> host>primary
+F mx-input-chip in a set, native focus() from outside: before>- -> host>primary
+F mx-input-chip in a set, native focus() from the last control inside: host>remove -> host>remove
+
+ENGINE webkit Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Safari/605.1.15
+F mx-button (control), own focus() from outside: before>- -> host>host
+F mx-button (control), own focus() from the last control inside: host>host -> host>host
+F mx-button (control), native focus() from outside: before>- -> host>host
+F mx-button (control), native focus() from the last control inside: host>host -> host>host
+F mx-button-card, own focus() from outside: before>- -> host>host
+F mx-button-card, own focus() from the last control inside: host>host -> host>host
+F mx-button-card, native focus() from outside: before>- -> host>host
+F mx-button-card, native focus() from the last control inside: host>host -> host>host
+F mx-link-card, own focus() from outside: before>- -> host>host
+F mx-link-card, own focus() from the last control inside: host>host -> host>host
+F mx-link-card, native focus() from outside: before>- -> host>host
+F mx-link-card, native focus() from the last control inside: host>host -> host>host
+F mx-input-chip, own focus() from outside: before>- -> host>primary
+F mx-input-chip, own focus() from the last control inside: host>remove -> host>primary
+F mx-input-chip, native focus() from outside: before>- -> host>primary
+F mx-input-chip, native focus() from the last control inside: host>remove -> host>remove
+F mx-input-chip removeonly, own focus() from outside: before>- -> host>remove
+F mx-input-chip removeonly, own focus() from the last control inside: host>remove -> host>remove
+F mx-input-chip removeonly, native focus() from outside: before>- -> host>remove
+F mx-input-chip removeonly, native focus() from the last control inside: host>remove -> host>remove
+F mx-input-chip in a set, own focus() from outside: before>- -> host>primary
+F mx-input-chip in a set, own focus() from the last control inside: host>remove -> host>primary
+F mx-input-chip in a set, native focus() from outside: before>- -> host>primary
+F mx-input-chip in a set, native focus() from the last control inside: host>remove -> host>remove

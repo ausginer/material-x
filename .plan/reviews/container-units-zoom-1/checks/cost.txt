@@ -1,0 +1,17 @@
+Read 2026-12-28 at f9bd44c25 ("head") against f22b69630 ("base"), on bundles of each build. Medians of five rounds, with other sessions' work on the machine. The style flush includes the probe's own reads. Probe ../probes/cost.mjs.txt.
+
+chromium base carousel 200 items, a change of its width, flush ms 1.52 | scroll frame ms 29.62 | 100 indeterminate indicators, a frame, style flush ms 109.74
+chromium head carousel 200 items, a change of its width, flush ms 1.55 | scroll frame ms 27.16 | 100 indeterminate indicators, a frame, style flush ms 126.62
+firefox base carousel 200 items, a change of its width, flush ms 3.20 | scroll frame ms 19.95 | 100 indeterminate indicators, a frame, style flush ms 58.43
+firefox head carousel 200 items, a change of its width, flush ms 3.93 | scroll frame ms 20.12 | 100 indeterminate indicators, a frame, style flush ms 52.13
+webkit base carousel 200 items, a change of its width, flush ms 11.90 | scroll frame ms 49.93 | 100 indeterminate indicators, a frame, style flush ms 161.23
+webkit head carousel 200 items, a change of its width, flush ms 11.20 | scroll frame ms 52.12 | 100 indeterminate indicators, a frame, style flush ms 158.47
+
+## An earlier run of the same probe, with less load
+
+chromium base carousel 200 items, a change of its width, flush ms 0.52 | scroll frame ms 17.37 | 100 indeterminate indicators, a frame, style flush ms 35.68
+chromium head carousel 200 items, a change of its width, flush ms 0.41 | scroll frame ms 17.37 | 100 indeterminate indicators, a frame, style flush ms 48.92
+firefox base carousel 200 items, a change of its width, flush ms 2.43 | scroll frame ms 17.83 | 100 indeterminate indicators, a frame, style flush ms 27.23
+firefox head carousel 200 items, a change of its width, flush ms 1.90 | scroll frame ms 17.82 | 100 indeterminate indicators, a frame, style flush ms 34.00
+webkit base carousel 200 items, a change of its width, flush ms 2.60 | scroll frame ms 18.27 | 100 indeterminate indicators, a frame, style flush ms 49.97
+webkit head carousel 200 items, a change of its width, flush ms 4.33 | scroll frame ms 21.43 | 100 indeterminate indicators, a frame, style flush ms 75.97

@@ -23,20 +23,61 @@
    * The corner is a mix of its value at rest and its value pressed, by the
    * press (`repo:RD-164` property 4). The typed values are declared here, so
    * that a change of either, by a selection, a hover, a focus or `disabled`,
-   * is a transition on this element. `border-radius` has none.
+   * is a transition on this element. `border-radius` has none: one would
+   * smooth the press's spring.
+   *
+   * The public shape is a length or a percentage. A length is in the two
+   * numbers, and a percentage in the third value. The corner is always the
+   * sum of both parts, so a change from one kind to the other starts from the
+   * corner that is drawn (`repo:RD-269`).
+   *
+   * The arctangent takes a length and nothing else, where a division by `1px`
+   * takes a percentage in Chromium (`repo:RD-268`).
+   *
+   * In Firefox the arctangent has an error that grows with the square of the
+   * length: up to 0.0004 at 50px, 0.002 at 100px, 0.05 at 500px and 0.7 at
+   * 2000px. The rounding to 0.001 removes the error up to 50px, and not
+   * the one of a longer length. The arctangent turns negative for a
+   * very long one, such as `calc(infinity * 1px)`, so the length has a limit.
    */
-  --_rest-container-shape: var(
-    --md-list-item-container-shape,
-    var(--_container-expressive-shape)
+  --_rest-container-shape: round(
+    tan(
+      atan2(
+        min(
+          var(
+            --md-list-item-container-shape,
+            var(--_container-expressive-shape)
+          ),
+          9999px
+        ),
+        1px
+      )
+    ),
+    0.001
   );
-  --_pressed-container-shape: var(
-    --md-list-item-container-shape,
-    var(--_container-expressive-shape-pressed)
+  --_pressed-container-shape: round(
+    tan(
+      atan2(
+        min(
+          var(
+            --md-list-item-container-shape,
+            var(--_container-expressive-shape-pressed)
+          ),
+          9999px
+        ),
+        1px
+      )
+    ),
+    0.001
   );
+  --_container-shape-percentage: var(--md-list-item-container-shape, 0%);
   border-radius: calc(
-    var(--_rest-container-shape) +
-      (var(--_pressed-container-shape) - var(--_rest-container-shape)) *
-      var(--_press)
+    (
+        var(--_rest-container-shape) +
+          (var(--_pressed-container-shape) - var(--_rest-container-shape)) *
+          var(--_press)
+      ) *
+      1px + var(--_container-shape-percentage)
   );
   /* The container's opacity reaches the container and none of the content. */
   background: color-mix(
@@ -53,7 +94,8 @@
   -webkit-tap-highlight-color: transparent;
   transition:
     --_rest-container-shape var(--_corner-duration) var(--_corner-easing),
-    --_pressed-container-shape var(--_corner-duration) var(--_corner-easing);
+    --_pressed-container-shape var(--_corner-duration) var(--_corner-easing),
+    --_container-shape-percentage var(--_corner-duration) var(--_corner-easing);
 
   /* For shadow */
   &::before,
@@ -82,18 +124,44 @@
   display: flex;
   align-items: center;
   min-block-size: var(--_container-height);
-  --_rest-container-shape: var(
-    --md-list-item-container-shape,
-    var(--_container-expressive-shape)
+  --_rest-container-shape: round(
+    tan(
+      atan2(
+        min(
+          var(
+            --md-list-item-container-shape,
+            var(--_container-expressive-shape)
+          ),
+          9999px
+        ),
+        1px
+      )
+    ),
+    0.001
   );
-  --_pressed-container-shape: var(
-    --md-list-item-container-shape,
-    var(--_container-expressive-shape-pressed)
+  --_pressed-container-shape: round(
+    tan(
+      atan2(
+        min(
+          var(
+            --md-list-item-container-shape,
+            var(--_container-expressive-shape-pressed)
+          ),
+          9999px
+        ),
+        1px
+      )
+    ),
+    0.001
   );
+  --_container-shape-percentage: var(--md-list-item-container-shape, 0%);
   border-radius: calc(
-    var(--_rest-container-shape) +
-      (var(--_pressed-container-shape) - var(--_rest-container-shape)) *
-      var(--_press)
+    (
+        var(--_rest-container-shape) +
+          (var(--_pressed-container-shape) - var(--_rest-container-shape)) *
+          var(--_press)
+      ) *
+      1px + var(--_container-shape-percentage)
   );
   background: color-mix(
     in srgb,
@@ -113,19 +181,10 @@
   transition:
     --_level var(--_drag-duration, 0s) var(--_drag-easing, ease),
     --_rest-container-shape var(--_corner-duration) var(--_corner-easing),
-    --_pressed-container-shape var(--_corner-duration) var(--_corner-easing);
-  /*
-   * A multi-action item isn't one target, so a press in its spaces around
-   * `actions`' elements reaches the element under the item, and not the host.
-   */
-  pointer-events: none;
-
-  .actions::slotted(*) {
-    pointer-events: auto;
-  }
+    --_pressed-container-shape var(--_corner-duration) var(--_corner-easing),
+    --_container-shape-percentage var(--_corner-duration) var(--_corner-easing);
 
   .host {
-    pointer-events: auto;
     flex: 1 1 auto;
     min-inline-size: 0;
     align-self: stretch;
@@ -239,6 +298,7 @@
 @layer {
   :host {
     --_container-opacity: initial;
+    --_container-shape-percentage: initial;
     --_forced-content-color: initial;
     --_opacity: initial;
     --_pressed-container-shape: initial;

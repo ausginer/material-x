@@ -17,7 +17,7 @@ const entry: ContentEntry = {
   </label>
 </div>`,
   },
-  omitted: ['required'],
+  omitted: ['required', 'error'],
   tokenSets: ['md.comp.radio-button'],
   accessibility: [
     {
@@ -33,7 +33,12 @@ const entry: ContentEntry = {
     {
       icon: 'group_work',
       title: 'Grouping',
-      text: `Wrap a set in an element with role="radiogroup" and a name: the radio doesn't add one.`,
+      text: 'Wrap a set in an element with role="radiogroup" and a name. The radio button adds neither.',
+    },
+    {
+      icon: 'flag',
+      title: 'Invalid',
+      text: 'error marks the radio button as invalid for assistive technology, and draws nothing.',
     },
   ],
 };

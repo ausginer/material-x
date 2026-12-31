@@ -1,0 +1,30 @@
+import { it, onTestFinished } from 'vitest';
+import { commands, server, userEvent } from 'vitest/browser';
+import '../src/fab-menu/fab-menu.ts';
+import '../src/icon/icon.ts';
+import { nextFrame, clickCentre } from './browser.ts';
+import { createWrapper } from './wrapper.fixtures.ts';
+/* The keys at the FAB of mx-fab-menu while it has the focus for a click, on items of the page, passed on by a wrapper, and of a wrapper's fallback content. */
+type Steps = Array<[string, string, number]>;
+const keys = (commands as any).timedKeys as (steps: Steps) => Promise<void>;
+const wait = async (ms: number) => await new Promise((r) => { setTimeout(r, ms); });
+const out = (n: string, v: unknown) => console.log('PROBE ' + server.browser + ' ' + n + ' | ' + JSON.stringify(v));
+const held = (key: string): Steps => [['down', key, 500], ...Array.from({ length: 15 }, (): [string, string, number] => ['down', key, 33]), ['up', key, 0]];
+const KINDS = ['own', 'passed on', 'fallback', 'fallback, closed root'];
+async function setUp(kind: string, busy: number, cancels = true) {
+  const items = '<mx-fab-menu-item>One</mx-fab-menu-item><mx-fab-menu-item>Two</mx-fab-menu-item>'; const inLight = kind === 'passed on';
+  const { root, wrapper } = createWrapper('<div style="position:fixed;right:20px;bottom:20px"><mx-fab-menu aria-label="M"><mx-icon slot="icon">add</mx-icon>' + (kind === 'own' ? items : '<slot>' + (inLight ? '' : items) + '</slot>') + '</mx-fab-menu></div>', inLight ? items : '', kind.endsWith('closed root') ? 'closed' : 'open');
+  onTestFinished(() => { wrapper.remove(); }); await nextFrame(); await nextFrame();
+  const m = root.querySelector('mx-fab-menu')!; const fab = m.shadowRoot!.querySelector<HTMLElement>('.fab')!; const n = { item: 0, fab: 0 };
+  const its = [...(inLight ? wrapper : root).querySelectorAll<HTMLElement>('mx-fab-menu-item')]; fab.click(); await wait(800); fab.addEventListener('click', () => n.fab++);
+  its[0]!.addEventListener('click', (e) => { n.item++; if (cancels) e.preventDefault(); const end = performance.now() + busy; while (performance.now() < end); });
+  const focus = () => { const i = its.findIndex((x) => x.matches(':focus-within')); return fab.matches(':focus-within') ? 'fab' : i < 0 ? '-' : 'item' + i; };
+  return { n, m, fab, its, button: its[0]!.shadowRoot!.querySelector('button')!, end: () => ({ ...n, open: m.matches(':state(open)'), focus: focus() }) };
+}
+for (const kind of KINDS) {
+  it('G1 ' + kind, async () => { for (const key of ['Enter', ' ']) { const s = await setUp(kind, 50); s.its[0]!.focus(); await keys(held(key)); await wait(400); out('G1 ' + kind + ', ' + (key === ' ' ? 'Space' : key) + ' held, click canceled, busy 50', s.end()); } }, 60000);
+  it('G2 ' + kind, async () => { const s = await setUp(kind, 0); s.its[0]!.addEventListener('keydown', (e) => { if (e.key === 'Enter') s.its[0]!.click(); }); s.its[0]!.focus(); await userEvent.keyboard('{Enter}'); await wait(300); out('G2 ' + kind + ', a keydown listener clicks the item at Enter', s.end()); }, 60000);
+  it('G3 ' + kind, async () => { for (const key of ['Shift', 'Enter', ' ', 'Escape']) { const s = await setUp(kind, 300); const b = s.button.getBoundingClientRect(); let at = 0; s.its[0]!.addEventListener('click', () => { at = performance.now(); }); let sent = 0; document.addEventListener('keydown', (e) => { sent = e.timeStamp; }, { capture: true, once: true }); await (commands as any).pressThenKey(b.x + b.width / 2, b.y + b.height / 2, key, 120); await wait(700); out('G3 ' + kind + ', a press, click canceled, busy 300, and ' + (key === ' ' ? 'Space' : key) + ' while the listener runs', { ...s.end(), keyDuringListener: sent > 0 && sent < at }); } }, 60000);
+  it('G4 ' + kind, async () => { const s = await setUp(kind, 0, false); await clickCentre(s.button); await wait(600); const closed = s.end(); await userEvent.keyboard('{Enter}'); await wait(600); out('G4 ' + kind + ', a press on an item, wait, Enter', { closed, then: s.end() }); }, 60000);
+}
+it('G5 what is drawn', async () => { for (const busy of [0, 50]) for (const cancels of [true]) { const s = await setUp('own', busy, cancels); const inner = s.fab.shadowRoot!.querySelector<HTMLElement>('button')!; const layer = s.fab.shadowRoot!.querySelector('.ripple')!; const seen: string[] = []; let on = true; const loop = (async () => { while (on) { await nextFrame(); const r = Number(getComputedStyle(layer, '::before').opacity).toFixed(3) + '/' + (inner.matches(':focus-visible') ? 'fv' : '-'); if (seen.at(-1) !== r) seen.push(r); } })(); s.its[0]!.focus(); await wait(200); for (let i = 0; i < 6; i++) { await userEvent.keyboard('{Enter}'); await wait(150); } on = false; await loop; out('G5 the FAB state layer and :focus-visible in the frames of 6 canceled clicks, busy ' + busy, { seen, ...s.end() }); } }, 60000);

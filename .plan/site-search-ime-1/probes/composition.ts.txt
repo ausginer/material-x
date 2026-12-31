@@ -1,0 +1,144 @@
+/**
+ * What the site's search does with a key of an input method's composition, and
+ * whether `navigate` tells it at once (#1095, #1096).
+ *
+ * Copy it to `packages/site/tests/composition.ts`, with a built site, and run
+ * `SITE_ENGINE=<engine> node composition.ts` there.
+ */
+import type { Page } from 'playwright';
+import { serveSite } from './support/serve.ts';
+import {
+  DIST,
+  ENGINE,
+  launchBrowser,
+  openPage,
+  waitForChrome,
+} from './support/site.ts';
+
+const [browser, server] = await Promise.all([launchBrowser(), serveSite(DIST)]);
+console.log(ENGINE, browser.version());
+
+async function open(): Promise<Page> {
+  const page = await openPage(browser, {
+    viewport: { width: 1280, height: 800 },
+  });
+  await page.addInitScript(() => {
+    Object.defineProperty(Navigator.prototype, 'platform', {
+      get: () => 'Linux x86_64',
+    });
+  });
+  await page.goto(server.url + 'components/');
+  await waitForChrome(page);
+  await page.keyboard.press('Control+K');
+  await page.waitForFunction(() =>
+    document.querySelector('mx-search-view mx-list'),
+  );
+  return page;
+}
+
+async function waitForResults(page: Page): Promise<void> {
+  await page.waitForFunction(
+    () => document.querySelector('mx-search-view [role="status"]')?.textContent,
+  );
+}
+
+/** Logs the keys and the composition's events, and cancels and logs each navigation. */
+async function record(page: Page): Promise<void> {
+  page.on('console', (message) => {
+    console.log('   ', message.text());
+  });
+  await page.evaluate(() => {
+    for (const type of ['keydown', 'compositionstart', 'compositionend']) {
+      addEventListener(
+        type,
+        (event) => {
+          const { key, keyCode, isComposing } = event as KeyboardEvent;
+          console.log(
+            type,
+            key ? JSON.stringify({ key, keyCode, isComposing }) : '',
+          );
+        },
+        true,
+      );
+    }
+    (globalThis as any).navigation.addEventListener(
+      'navigate',
+      (event: any) => {
+        (globalThis as any).left = new URL(event.destination.url).pathname;
+        console.log('navigate to', (globalThis as any).left);
+        event.preventDefault();
+      },
+    );
+  });
+}
+
+function readFocus(page: Page): Promise<string> {
+  return page.evaluate(() => document.activeElement!.localName);
+}
+
+for (const init of [
+  { key: 'Enter', isComposing: true, keyCode: 229 },
+  { key: 'Enter', isComposing: false, keyCode: 229 },
+  { key: 'Enter', isComposing: false, keyCode: 13 },
+  { key: 'ArrowDown', isComposing: true, keyCode: 229 },
+]) {
+  const page = await open();
+  await page.keyboard.type('shipped');
+  await waitForResults(page);
+  await record(page);
+  console.log('dispatched on the field');
+  const left = await page.evaluate((options) => {
+    document
+      .querySelector('mx-search-view')!
+      .shadowRoot!.querySelector('input')!
+      .dispatchEvent(
+        new KeyboardEvent('keydown', {
+          bubbles: true,
+          composed: true,
+          cancelable: true,
+          ...options,
+        }),
+      );
+    // Read in the same task as the key.
+    return String((globalThis as any).left);
+  }, init);
+  console.log(
+    '    navigated in the same task:',
+    left,
+    '| focus:',
+    await readFocus(page),
+  );
+  await page.context().close();
+}
+
+// A composition is driven through CDP, which only Chromium has.
+if (ENGINE === 'chromium') {
+  for (const key of ['Enter', 'ArrowDown']) {
+    const page = await open();
+    const session = await page.context().newCDPSession(page);
+    await record(page);
+    console.log('composed through CDP');
+    await session.send('Input.imeSetComposition', {
+      text: 'shipped',
+      selectionStart: 7,
+      selectionEnd: 7,
+    });
+    await waitForResults(page);
+    await page.keyboard.press(key);
+    console.log('    focus:', await readFocus(page));
+    if (key === 'Enter') {
+      await session.send('Input.insertText', { text: 'shipped' });
+      await page.keyboard.press(key);
+    }
+    console.log(
+      '    value:',
+      await page.evaluate(
+        () => document.querySelector('mx-search-view')!.value,
+      ),
+    );
+    await page.context().close();
+  }
+}
+
+await browser.close();
+await server.close();

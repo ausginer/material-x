@@ -1,0 +1,21 @@
+Mutations of the repair of #1025, 2026-12-25, in Chromium, each alone, over a33cc48d2 with the repair.
+  cd packages/material-x
+  MX_TEST_ENGINES=chromium aube exec just test --project 'browser*' tests/tooltip/tooltip-copy.browser.test.ts
+
+10 rows. With the repair, 10 pass, and so they do in Firefox and in WebKit.
+
+The hook at a33cc48d2, with the first 9 rows: 4 fail, 5 pass.
+  the copied tooltip; the button copied into a second tooltip; the button that moves out;
+  the button that replaces the button of a second tooltip
+
+M1  the mark alone decides                              2  the id given before the insertion; the element given before it
+M2  the value of aria-describedby isn't read            1  the id that names no element yet
+M3  the list isn't read                                 1  the element given before the insertion
+M4  a write of the page's leaves the mark               2  the empty list, then a copy; described and moved out in one task
+M5  the mark stays on an anchor that leaves             1  the button that moves out
+M6  the mark isn't observed                             1  the button that replaces the button of a second tooltip
+M7  the mark stays on a copy that the page described    3
+M8  the mark also without a text                        2  the empty list, then a copy; the tooltip without a text
+
+M2 failed no row at first. The row of the id that names no element yet was added for it.
+M2 and M7 are read with the 10 rows, and the others with the first 9.

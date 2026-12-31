@@ -1,0 +1,179 @@
+Where the focus is after an mx-menu closes, by who wrote its items: readings by the architect, 2026-12-28
+
+In Playwright's Chromium (C), Firefox (F) and WebKit (W) on Linux, one engine at a time, on main at 1e7e0e20a. The
+configuration is .plan/fab-menu-1/probes/click-keys-config.ts.txt of material-x/fab-menu-1. For #1225.
+
+  own                     the page writes the items in the menu, and the menu and its button are in the document
+  passed on               a page's own element has the menu in its shadow tree, and a <slot> passes the page's items on. The
+                          button is in that tree too ("inside"), or in the document ("outside")
+  fallback                the items are the fallback content of that <slot>
+  own, in a page element  the menu, its items and its button are all in the shadow tree of a page's own element
+
+"during" is the focused element while the menu is open. Each case ends 400 ms after the close.
+
+# 1. mx-menu and mx-select (probes/passed-on-close.browser.test.ts.txt)
+
+After Tab the browser moves the focus on, so body there is the end of the page and no fault.
+
+J1 own, opened by a press, closed by Escape
+  CFW: {during:mx-menu-item#a,open:false,focus:button#b}
+J1 own, opened by Enter, closed by Escape
+  CFW: {during:mx-menu-item#a,open:false,focus:button#b}
+J1 own, opened by a press, closed by hidePopover()
+  CFW: {during:mx-menu-item#a,open:false,focus:button#b}
+J1 own, opened by Enter, closed by hidePopover()
+  CFW: {during:mx-menu-item#a,open:false,focus:button#b}
+J1 own, opened by a press, closed by Enter on an item
+  CFW: {during:mx-menu-item#a,open:false,focus:button#b}
+J1 own, opened by Enter, closed by Enter on an item
+  CFW: {during:mx-menu-item#a,open:false,focus:button#b}
+J1 own, opened by a press, closed by a press on an item
+  CFW: {during:mx-menu-item#a,open:false,focus:button#b}
+J1 own, opened by Enter, closed by a press on an item
+  CFW: {during:mx-menu-item#a,open:false,focus:button#b}
+J1 own, opened by a press, closed by Tab
+  CFW: {during:mx-menu-item#a,open:false,focus:body}
+J1 own, opened by Enter, closed by Tab
+  CW: {during:mx-menu-item#a,open:false,focus:body}
+  F: {during:mx-menu-item#a,open:false,focus:button#b}
+J1 passed on, button inside, opened by a press, closed by Escape
+  CFW: {during:mx-menu-item#a,open:false,focus:body}
+J1 passed on, button inside, opened by Enter, closed by Escape
+  CFW: {during:mx-menu-item#a,open:false,focus:body}
+J1 passed on, button inside, opened by a press, closed by hidePopover()
+  CFW: {during:mx-menu-item#a,open:false,focus:body}
+J1 passed on, button inside, opened by Enter, closed by hidePopover()
+  CFW: {during:mx-menu-item#a,open:false,focus:body}
+J1 passed on, button inside, opened by a press, closed by Enter on an item
+  CFW: {during:mx-menu-item#a,open:false,focus:body}
+J1 passed on, button inside, opened by Enter, closed by Enter on an item
+  CFW: {during:mx-menu-item#a,open:false,focus:body}
+J1 passed on, button inside, opened by a press, closed by a press on an item
+  CFW: {during:mx-menu-item#a,open:false,focus:body}
+J1 passed on, button inside, opened by Enter, closed by a press on an item
+  CFW: {during:mx-menu-item#a,open:false,focus:body}
+J1 passed on, button inside, opened by a press, closed by Tab
+  CFW: {during:mx-menu-item#a,open:false,focus:body}
+J1 passed on, button inside, opened by Enter, closed by Tab
+  CW: {during:mx-menu-item#a,open:false,focus:body}
+  F: {during:mx-menu-item#a,open:false,focus:button#b}
+J1 passed on, button outside, opened by a press, closed by Escape
+  CFW: {during:mx-menu-item#a,open:false,focus:body}
+J1 passed on, button outside, opened by Enter, closed by Escape
+  CFW: {during:mx-menu-item#a,open:false,focus:body}
+J1 passed on, button outside, opened by a press, closed by hidePopover()
+  CFW: {during:mx-menu-item#a,open:false,focus:body}
+J1 passed on, button outside, opened by Enter, closed by hidePopover()
+  CFW: {during:mx-menu-item#a,open:false,focus:body}
+J1 passed on, button outside, opened by a press, closed by Enter on an item
+  CFW: {during:mx-menu-item#a,open:false,focus:body}
+J1 passed on, button outside, opened by Enter, closed by Enter on an item
+  CFW: {during:mx-menu-item#a,open:false,focus:body}
+J1 passed on, button outside, opened by a press, closed by a press on an item
+  CFW: {during:mx-menu-item#a,open:false,focus:body}
+J1 passed on, button outside, opened by Enter, closed by a press on an item
+  CFW: {during:mx-menu-item#a,open:false,focus:body}
+J1 passed on, button outside, opened by a press, closed by Tab
+  CFW: {during:mx-menu-item#a,open:false,focus:body}
+J1 passed on, button outside, opened by Enter, closed by Tab
+  CW: {during:mx-menu-item#a,open:false,focus:body}
+  F: {during:mx-menu-item#a,open:false,focus:button#b}
+J1 fallback, opened by a press, closed by Escape
+  C: {during:mx-menu-item#a,open:false,focus:body}
+  FW: {during:mx-menu-item#a,open:false,focus:button#b}
+J1 fallback, opened by Enter, closed by Escape
+  C: {during:mx-menu-item#a,open:false,focus:body}
+  FW: {during:mx-menu-item#a,open:false,focus:button#b}
+J1 fallback, opened by a press, closed by hidePopover()
+  C: {during:mx-menu-item#a,open:false,focus:body}
+  FW: {during:mx-menu-item#a,open:false,focus:button#b}
+J1 fallback, opened by Enter, closed by hidePopover()
+  C: {during:mx-menu-item#a,open:false,focus:body}
+  FW: {during:mx-menu-item#a,open:false,focus:button#b}
+J1 fallback, opened by a press, closed by Enter on an item
+  C: {during:mx-menu-item#a,open:false,focus:body}
+  FW: {during:mx-menu-item#a,open:false,focus:button#b}
+J1 fallback, opened by Enter, closed by Enter on an item
+  C: {during:mx-menu-item#a,open:false,focus:body}
+  FW: {during:mx-menu-item#a,open:false,focus:button#b}
+J1 fallback, opened by a press, closed by a press on an item
+  C: {during:mx-menu-item#a,open:false,focus:body}
+  FW: {during:mx-menu-item#a,open:false,focus:button#b}
+J1 fallback, opened by Enter, closed by a press on an item
+  C: {during:mx-menu-item#a,open:false,focus:body}
+  FW: {during:mx-menu-item#a,open:false,focus:button#b}
+J1 fallback, opened by a press, closed by Tab
+  CFW: {during:mx-menu-item#a,open:false,focus:body}
+J1 fallback, opened by Enter, closed by Tab
+  CW: {during:mx-menu-item#a,open:false,focus:body}
+  F: {during:mx-menu-item#a,open:false,focus:button#b}
+J1 own, in a page element, opened by a press, closed by Escape
+  C: {during:mx-menu-item#a,open:false,focus:body}
+  FW: {during:mx-menu-item#a,open:false,focus:button#b}
+J1 own, in a page element, opened by Enter, closed by Escape
+  C: {during:mx-menu-item#a,open:false,focus:body}
+  FW: {during:mx-menu-item#a,open:false,focus:button#b}
+J1 own, in a page element, opened by a press, closed by hidePopover()
+  C: {during:mx-menu-item#a,open:false,focus:body}
+  FW: {during:mx-menu-item#a,open:false,focus:button#b}
+J1 own, in a page element, opened by Enter, closed by hidePopover()
+  C: {during:mx-menu-item#a,open:false,focus:body}
+  FW: {during:mx-menu-item#a,open:false,focus:button#b}
+J1 own, in a page element, opened by a press, closed by Enter on an item
+  C: {during:mx-menu-item#a,open:false,focus:body}
+  FW: {during:mx-menu-item#a,open:false,focus:button#b}
+J1 own, in a page element, opened by Enter, closed by Enter on an item
+  C: {during:mx-menu-item#a,open:false,focus:body}
+  FW: {during:mx-menu-item#a,open:false,focus:button#b}
+J1 own, in a page element, opened by a press, closed by a press on an item
+  C: {during:mx-menu-item#a,open:false,focus:body}
+  FW: {during:mx-menu-item#a,open:false,focus:button#b}
+J1 own, in a page element, opened by Enter, closed by a press on an item
+  C: {during:mx-menu-item#a,open:false,focus:body}
+  FW: {during:mx-menu-item#a,open:false,focus:button#b}
+J1 own, in a page element, opened by a press, closed by Tab
+  CFW: {during:mx-menu-item#a,open:false,focus:body}
+J1 own, in a page element, opened by Enter, closed by Tab
+  CW: {during:mx-menu-item#a,open:false,focus:body}
+  F: {during:mx-menu-item#a,open:false,focus:button#b}
+J2 select own, closed by Escape
+  CFW: {during:mx-select#s,focus:mx-select#s}
+J2 select own, closed by Enter
+  CFW: {during:mx-select#s,focus:mx-select#s}
+J2 select passed on, closed by Escape
+  CFW: {during:mx-select#s,focus:mx-select#s}
+J2 select passed on, closed by Enter
+  CFW: {during:mx-select#s,focus:mx-select#s}
+J2 select fallback, closed by Escape
+  CFW: {during:mx-select#s,focus:mx-select#s}
+J2 select fallback, closed by Enter
+  CFW: {during:mx-select#s,focus:mx-select#s}
+
+# 2. A native popover with a native button in it, without the package (probes/native-popover.browser.test.ts.txt)
+
+J3 native popover, own, closed by Escape
+  CFW: {during:button#a,open:false,focus:button#b}
+J3 native popover, own, closed by hidePopover()
+  CFW: {during:button#a,open:false,focus:button#b}
+J3 native popover, passed on, closed by Escape
+  CFW: {during:button#a,open:false,focus:body}
+J3 native popover, passed on, closed by hidePopover()
+  CFW: {during:button#a,open:false,focus:body}
+J3 native popover, fallback, closed by Escape
+  C: {during:button#a,open:false,focus:body}
+  FW: {during:button#a,open:false,focus:button#b}
+J3 native popover, fallback, closed by hidePopover()
+  C: {during:button#a,open:false,focus:body}
+  FW: {during:button#a,open:false,focus:button#b}
+J3 native popover, own, in a page element, closed by Escape
+  C: {during:button#a,open:false,focus:body}
+  FW: {during:button#a,open:false,focus:button#b}
+J3 native popover, own, in a page element, closed by hidePopover()
+  C: {during:button#a,open:false,focus:body}
+  FW: {during:button#a,open:false,focus:button#b}
+J3 native popover, own, button outside the page element, closed by Escape
+  C: {during:button#a,open:false,focus:body}
+  FW: {during:button#a,open:false,focus:button#b}
+J3 native popover, own, button outside the page element, closed by hidePopover()
+  C: {during:button#a,open:false,focus:body}
+  FW: {during:button#a,open:false,focus:button#b}

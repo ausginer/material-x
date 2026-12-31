@@ -1,0 +1,13 @@
+/** Each section's place and height with the row, and with the room emptied and given the base's styles, in one engine. */
+import { DIST, ENGINE, launchBrowser, openPage, waitForChrome } from '<root>/packages/site/tests/support/site.ts';
+import { serveSite } from '<root>/packages/site/tests/support/serve.ts';
+const [browser, server] = await Promise.all([launchBrowser(), serveSite(DIST)]);
+const page = await openPage(browser, { viewport: { width: 320, height: 900 } });
+await page.goto(server.url); await waitForChrome(page);
+const widths = [320, 360, 412, 430, 455, 456, 563, 564, 599, 600, 727, 728, 839, 840, 875, 876, 1023, 1024, 1199, 1200, 1280, 1440, 1920];
+const read = async () => { const out: string[] = []; for (const width of widths) { await page.setViewportSize({ width, height: 900 }); await page.waitForTimeout(150); out.push(await page.evaluate(() => JSON.stringify([...document.querySelectorAll('main > :not(script)')].map((e) => { const r = e.getBoundingClientRect(); return [e.className || e.tagName, r.left, r.top + scrollY, r.width, r.height]; })))); } return out; };
+const withRow = await read();
+await page.evaluate(() => { const e = document.querySelector<HTMLElement>('.home-shapes')!; e.replaceChildren(); e.style.cssText = 'display:block;overflow:visible'; });
+const empty = await read();
+console.log(ENGINE, 'widths', widths.length, 'sections', JSON.parse(withRow[0]!).length, 'moved at', JSON.stringify(widths.filter((_, i) => withRow[i] !== empty[i])));
+await Promise.all([browser.close(), server.close()]);

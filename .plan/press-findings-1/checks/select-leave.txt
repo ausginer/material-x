@@ -1,0 +1,399 @@
+A press on an mx-select that forgets where it began at the select's own pointerleave, without a listener on the
+document, 2026-12-24, on material-x/select-press-1 at 62d6e2060, whose source is f7033d263's. One engine at a time,
+one worker, beside other sessions. Playwright's engines, not Safari itself. The probe is select-leave.browser.test.ts.txt.
+It ran as packages/material-x/tests/select/zz-leave.browser.test.ts, with the second and the third recheck's probes,
+begun and document, from .plan/reviews/select-press-1/probes/ on that branch, and select.browser.test.ts:
+  cd packages/material-x
+  MX_TEST_ENGINES=<engine> aube exec vitest run -c vitest.config.ts --project 'browser*' tests/select/zz-leave.browser.test.ts tests/select/zz-document.browser.test.ts tests/select/zz-begun.browser.test.ts tests/select/select.browser.test.ts --maxWorkers=1
+
+form       select-leave.patch.txt: the host's pointerleave clears where the press began, and nothing listens on the document
+head       the source at f7033d263, with the listener on the document
+no-leave   the form without what its pointerleave listener does
+
+The counts are of the four files together, the probes' three tests included. A probe's test passes whatever it reads.
+
+################ form: the four files ################
+### chromium
+ Test Files  4 passed (4)
+      Tests  255 passed | 3 skipped (258)
+### firefox
+ Test Files  4 passed (4)
+      Tests  251 passed | 7 skipped (258)
+### webkit
+ Test Files  4 passed (4)
+      Tests  251 passed | 7 skipped (258)
+
+################ form: the probe ################
+===== chromium =====
+## alone, the text, outside, the text: OPEN ["pointerdown@span","pointerleave@HOST","pointerup@span","click@span"]
+## alone, the text, outside, the arrow: closed ["pointerdown@span","pointerleave@HOST","pointerup@div","click@HOST"]
+## alone, the arrow, outside, the text: closed ["pointerdown@div","pointerleave@HOST","pointerup@span","click@HOST"]
+## alone, the text, the arrow, the text, never outside: OPEN ["pointerdown@span","pointerup@span","click@span"]
+## alone, the text, the arrow, never outside: OPEN ["pointerdown@span","pointerup@div","click@HOST"]
+## outlined, the text, outside, the text: OPEN ["pointerdown@span","pointerleave@HOST","pointerup@span","click@span"]
+## outlined, the text, outside, the arrow: closed ["pointerdown@span","pointerleave@HOST","pointerup@div","click@HOST"]
+## outlined, the arrow, outside, the text: closed ["pointerdown@div","pointerleave@HOST","pointerup@span","click@HOST"]
+## outlined, the text, the arrow, the text, never outside: OPEN ["pointerdown@span","pointerup@span","click@span"]
+## outlined, the text, the arrow, never outside: OPEN ["pointerdown@span","pointerup@div","click@HOST"]
+## in a label, the text, outside, the text: OPEN ["pointerdown@span","pointerleave@HOST","pointerup@span","click@span"]
+## in a label, the text, outside, the arrow: closed ["pointerdown@span","pointerleave@HOST","pointerup@div","click@HOST"]
+## in a label, the arrow, outside, the text: closed ["pointerdown@div","pointerleave@HOST","pointerup@span","click@HOST"]
+## in a label, the text, the arrow, the text, never outside: OPEN ["pointerdown@span","pointerup@span","click@span"]
+## in a label, the text, the arrow, never outside: OPEN ["pointerdown@span","pointerup@div","click@HOST"]
+## in a label, the text, the label text, the arrow: closed ["pointerdown@span","pointerleave@HOST","pointerup@div","click@HOST"]
+## the page stops the pointerdown at the window, after a press that ended outside, the label text to the text: closed ["pointerup@span","click@HOST"]
+## the page stops the pointerdown at the window, after a press that left, came back and ended on another part, the label text to the text: closed ["pointerleave@HOST","pointerup@span","click@HOST"]
+## the page stops the pointerdown at the window, after two presses on the text, the label text to the text: closed ["pointerleave@HOST","pointerup@span","click@HOST"]
+## the page stops the pointerdown at the window, after a press on two parts, and one that closes, the label text to the text: closed ["pointerleave@HOST","pointerup@span","click@HOST"]
+## the page stops the pointerdown at the window, after a press of the right button, the label text to the text: closed ["pointerleave@HOST","pointerup@span","click@HOST"]
+## disabled before a press, which ends outside: ["pointerdown@span","pointerleave@HOST"]
+## then enabled, the label text to the text: closed ["pointerup@span","click@HOST"]
+## disabled while a press is held, which ends outside: ["pointerdown@span","focusout@HOST","pointerleave@HOST"]
+## then enabled, the label text to the text: closed ["pointerup@span","click@HOST"]
+## the select moves from under a pointer that rests, then the label text to the text: closed ["pointerup@span","click@HOST"]
+
+===== firefox =====
+## alone, the text, outside, the text: OPEN ["pointerdown@span","pointerleave@HOST","pointerup@span","click@span"]
+## alone, the text, outside, the arrow: closed ["pointerdown@span","pointerleave@HOST","pointerup@div","click@HOST"]
+## alone, the arrow, outside, the text: closed ["pointerdown@div","pointerleave@HOST","pointerup@span","click@HOST"]
+## alone, the text, the arrow, the text, never outside: OPEN ["pointerdown@span","pointerup@span","click@span"]
+## alone, the text, the arrow, never outside: OPEN ["pointerdown@span","pointerup@div","click@HOST"]
+## outlined, the text, outside, the text: OPEN ["pointerdown@span","pointerleave@HOST","pointerup@span","click@span"]
+## outlined, the text, outside, the arrow: closed ["pointerdown@span","pointerleave@HOST","pointerup@div","click@HOST"]
+## outlined, the arrow, outside, the text: closed ["pointerdown@div","pointerleave@HOST","pointerup@span","click@HOST"]
+## outlined, the text, the arrow, the text, never outside: OPEN ["pointerdown@span","pointerup@span","click@span"]
+## outlined, the text, the arrow, never outside: OPEN ["pointerdown@span","pointerup@div","click@HOST"]
+## in a label, the text, outside, the text: OPEN ["pointerdown@span","pointerleave@HOST","pointerup@span","click@span","click@HOST"]
+## in a label, the text, outside, the arrow: closed ["pointerdown@span","pointerleave@HOST","pointerup@div","click@HOST"]
+## in a label, the arrow, outside, the text: closed ["pointerdown@div","pointerleave@HOST","pointerup@span","click@HOST"]
+## in a label, the text, the arrow, the text, never outside: OPEN ["pointerdown@span","pointerup@span","click@span","click@HOST"]
+## in a label, the text, the arrow, never outside: OPEN ["pointerdown@span","pointerup@div","click@HOST"]
+## in a label, the text, the label text, the arrow: closed ["pointerdown@span","pointerleave@HOST","pointerup@div","click@HOST"]
+## the page stops the pointerdown at the window, after a press that ended outside, the label text to the text: closed ["pointerup@span","click@HOST"]
+## the page stops the pointerdown at the window, after a press that left, came back and ended on another part, the label text to the text: closed ["pointerleave@HOST","pointerup@span","click@HOST"]
+## the page stops the pointerdown at the window, after two presses on the text, the label text to the text: closed ["pointerleave@HOST","pointerup@span","click@HOST"]
+## the page stops the pointerdown at the window, after a press on two parts, and one that closes, the label text to the text: closed ["pointerleave@HOST","pointerup@span","click@HOST"]
+## the page stops the pointerdown at the window, after a press of the right button, the label text to the text: closed ["pointerleave@HOST","pointerup@span","click@HOST"]
+## disabled before a press, which ends outside: ["pointerdown@span","pointerleave@HOST"]
+## then enabled, the label text to the text: closed ["pointerup@span","click@HOST"]
+## disabled while a press is held, which ends outside: ["pointerdown@span","focusout@HOST","pointerleave@HOST"]
+## then enabled, the label text to the text: closed ["pointerup@span","click@HOST"]
+## the select moves from under a pointer that rests, then the label text to the text: closed ["pointerup@span","click@HOST"]
+
+===== webkit =====
+## alone, the text, outside, the text: OPEN ["pointerdown@span","pointerleave@HOST","pointerup@span","click@span"]
+## alone, the text, outside, the arrow: closed ["pointerdown@span","pointerleave@HOST","pointerup@div","click@HOST"]
+## alone, the arrow, outside, the text: closed ["pointerdown@div","pointerleave@HOST","pointerup@span","click@HOST"]
+## alone, the text, the arrow, the text, never outside: OPEN ["pointerdown@span","pointerup@span","click@span"]
+## alone, the text, the arrow, never outside: OPEN ["pointerdown@span","pointerup@div","click@HOST"]
+## outlined, the text, outside, the text: OPEN ["pointerdown@span","pointerleave@HOST","pointerup@span","click@span"]
+## outlined, the text, outside, the arrow: closed ["pointerdown@span","pointerleave@HOST","pointerup@div","click@HOST"]
+## outlined, the arrow, outside, the text: closed ["pointerdown@div","pointerleave@HOST","pointerup@span","click@HOST"]
+## outlined, the text, the arrow, the text, never outside: OPEN ["pointerdown@span","pointerup@span","click@span"]
+## outlined, the text, the arrow, never outside: OPEN ["pointerdown@span","pointerup@div","click@HOST"]
+## in a label, the text, outside, the text: OPEN ["pointerdown@span","pointerleave@HOST","pointerup@span","click@span"]
+## in a label, the text, outside, the arrow: closed ["pointerdown@span","pointerleave@HOST","pointerup@div","click@HOST"]
+## in a label, the arrow, outside, the text: closed ["pointerdown@div","pointerleave@HOST","pointerup@span","click@HOST"]
+## in a label, the text, the arrow, the text, never outside: OPEN ["pointerdown@span","pointerup@span","click@span"]
+## in a label, the text, the arrow, never outside: OPEN ["pointerdown@span","pointerup@div","click@HOST"]
+## in a label, the text, the label text, the arrow: closed ["pointerdown@span","pointerleave@HOST","pointerup@div","click@HOST"]
+## the page stops the pointerdown at the window, after a press that ended outside, the label text to the text: closed ["pointerup@span","click@HOST"]
+## the page stops the pointerdown at the window, after a press that left, came back and ended on another part, the label text to the text: closed ["pointerleave@HOST","pointerup@span","click@HOST"]
+## the page stops the pointerdown at the window, after two presses on the text, the label text to the text: closed ["pointerleave@HOST","pointerup@span","click@HOST"]
+## the page stops the pointerdown at the window, after a press on two parts, and one that closes, the label text to the text: closed ["pointerleave@HOST","pointerup@span","click@HOST"]
+## the page stops the pointerdown at the window, after a press of the right button, the label text to the text: closed ["pointerleave@HOST","pointerup@span","click@HOST"]
+## disabled before a press, which ends outside: ["pointerdown@span","pointerleave@HOST"]
+## then enabled, the label text to the text: closed ["pointerup@span","click@HOST"]
+## disabled while a press is held, which ends outside: ["pointerdown@span","pointerleave@HOST","focusout@HOST"]
+## then enabled, the label text to the text: closed ["pointerup@span","click@HOST"]
+## the select moves from under a pointer that rests, then the label text to the text: closed ["pointerup@span","click@HOST"]
+
+################ form: the third recheck's probe, document ################
+===== chromium =====
+## two presses, then the label text to the field: closed ["pointerup@span","click@HOST"]
+## again, after a press on two parts and one that closes: closed ["pointerup@span","click@HOST"]
+## after a press of the right button: closed ["pointerup@span","click@HOST"]
+## after a press on the label itself: closed ["pointerup@span","click@HOST"]
+## after a press elsewhere on the page: closed ["pointerup@span","click@HOST"]
+## the label stops its pointerdown: closed ["pointerup@span","click@HOST"]
+## the page stops the pointerdown at the document, in capture: closed ["pointerup@span","click@HOST"]
+## the page stops the pointerdown at the window, in capture: closed ["pointerup@span","click@HOST"]
+## the select was disabled and enabled after a press: closed ["pointerup@span","click@HOST"]
+## the select left the document and came back after a press: closed ["pointerup@span","click@HOST"]
+## a press on two parts still opens: OPEN
+## and closes: closed
+## disabled and enabled while a press on two parts is held: OPEN ["pointerdown@span","focusout@HOST","pointerup@div","click@HOST"]
+## a press on one select, then a press from another to it: closed false
+## listeners on the document at once, at most (two selects): 0 left after a press elsewhere: 0
+## the select and its label in a shadow root, a press that ended outside, then the label text to the field: closed
+===== firefox =====
+## two presses, then the label text to the field: closed ["pointerup@span","click@HOST"]
+## again, after a press on two parts and one that closes: closed ["pointerup@span","click@HOST"]
+## after a press of the right button: closed ["pointerup@span","click@HOST"]
+## after a press on the label itself: closed ["pointerup@span","click@HOST"]
+## after a press elsewhere on the page: closed ["pointerup@span","click@HOST"]
+## the label stops its pointerdown: closed ["pointerup@span","click@HOST"]
+## the page stops the pointerdown at the document, in capture: closed ["pointerup@span","click@HOST"]
+## the page stops the pointerdown at the window, in capture: closed ["pointerup@span","click@HOST"]
+## the select was disabled and enabled after a press: closed ["pointerup@span","click@HOST"]
+## the select left the document and came back after a press: closed ["pointerup@span","click@HOST"]
+## a press on two parts still opens: OPEN
+## and closes: closed
+## disabled and enabled while a press on two parts is held: OPEN ["pointerdown@span","focusout@HOST","pointerup@div","click@HOST"]
+## a press on one select, then a press from another to it: closed false
+## listeners on the document at once, at most (two selects): 0 left after a press elsewhere: 0
+## the select and its label in a shadow root, a press that ended outside, then the label text to the field: closed
+===== webkit =====
+## two presses, then the label text to the field: closed ["pointerup@span","click@HOST"]
+## again, after a press on two parts and one that closes: closed ["pointerup@span","click@HOST"]
+## after a press of the right button: closed ["pointerup@span","click@HOST"]
+## after a press on the label itself: closed ["pointerup@span","click@HOST"]
+## after a press elsewhere on the page: closed ["pointerup@span","click@HOST"]
+## the label stops its pointerdown: closed ["pointerup@span","click@HOST"]
+## the page stops the pointerdown at the document, in capture: closed ["pointerup@span","click@HOST"]
+## the page stops the pointerdown at the window, in capture: closed ["pointerup@span","click@HOST"]
+## the select was disabled and enabled after a press: closed ["pointerup@span","click@HOST"]
+## the select left the document and came back after a press: closed ["pointerup@span","click@HOST"]
+## a press on two parts still opens: OPEN
+## and closes: closed
+## disabled and enabled while a press on two parts is held: OPEN ["pointerdown@span","focusout@HOST","pointerup@div","click@HOST"]
+## a press on one select, then a press from another to it: closed false
+## listeners on the document at once, at most (two selects): 0 left after a press elsewhere: 0
+## the select and its label in a shadow root, a press that ended outside, then the label text to the field: closed
+################ form: the second recheck's probe, begun ################
+===== chromium =====
+## label text that can be selected, nothing before | then from the label text to the field: closed ["pointerup@span"]
+## label text that can be selected, two presses on the field | then from the label text to the field: closed ["focusout@HOST","pointerup@span"]
+## label text that can be selected, a press that ended outside | then from the label text to the field: closed ["focusout@HOST","pointerup@span"]
+## label text that can be selected, the page cancels mousedown on the field, a press that ended outside | then from the label text to the field: closed ["pointerup@span"]
+## label text that can be selected, the page cancels mousedown on the field, two presses on the field | then from the label text to the field: closed ["pointerup@span"]
+## label text that can be selected, the page cancels mousedown on the label text, two presses on the field | then from the label text to the field: closed ["pointerup@span","click@HOST"]
+## label text that can be selected, the page cancels mousedown on the label text, a press that ended outside | then from the label text to the field: closed ["pointerup@span","click@HOST"]
+## label text that can be selected, a touch that scrolls | then from the label text to the field: closed ["pointerup@span"]
+## label text that can not be selected, nothing before | then from the label text to the field: closed ["pointerup@span","click@HOST"]
+## label text that can not be selected, two presses on the field | then from the label text to the field: closed ["focusout@HOST","pointerup@span","click@HOST"]
+## label text that can not be selected, a press that ended outside | then from the label text to the field: closed ["focusout@HOST","pointerup@span","click@HOST"]
+## label text that can not be selected, the page cancels mousedown on the field, a press that ended outside | then from the label text to the field: closed ["pointerup@span","click@HOST"]
+## label text that can not be selected, the page cancels mousedown on the field, two presses on the field | then from the label text to the field: closed ["pointerup@span","click@HOST"]
+## label text that can not be selected, the page cancels mousedown on the label text, two presses on the field | then from the label text to the field: closed ["pointerup@span","click@HOST"]
+## label text that can not be selected, the page cancels mousedown on the label text, a press that ended outside | then from the label text to the field: closed ["pointerup@span","click@HOST"]
+## label text that can not be selected, a touch that scrolls | then from the label text to the field: closed ["pointerup@span","click@HOST"]
+## a label by for, the page cancels mousedown on the field, a press that ended outside | then from the label text to the field: closed ["pointerup@span"]
+## a page that works 120ms at pointerup, a press on two parts: OPEN a timer ran before the click false
+## a page that works 120ms at mouseup, a press on two parts: OPEN a timer ran before the click false
+## 40 presses on two parts: clicks 40 after a timer 0 closed
+===== firefox =====
+## label text that can be selected, nothing before | then from the label text to the field: closed ["pointerup@span"]
+## label text that can be selected, two presses on the field | then from the label text to the field: closed ["focusout@HOST","pointerup@span"]
+## label text that can be selected, a press that ended outside | then from the label text to the field: closed ["focusout@HOST","pointerup@span"]
+## label text that can be selected, the page cancels mousedown on the field, a press that ended outside | then from the label text to the field: closed ["pointerup@span"]
+## label text that can be selected, the page cancels mousedown on the field, two presses on the field | then from the label text to the field: closed ["focusout@HOST","pointerup@span"]
+## label text that can be selected, the page cancels mousedown on the label text, two presses on the field | then from the label text to the field: closed ["pointerup@span","click@HOST"]
+## label text that can be selected, the page cancels mousedown on the label text, a press that ended outside | then from the label text to the field: closed ["pointerup@span","click@HOST"]
+## label text that can not be selected, nothing before | then from the label text to the field: closed ["pointerup@span"]
+## label text that can not be selected, two presses on the field | then from the label text to the field: closed ["focusout@HOST","pointerup@span"]
+## label text that can not be selected, a press that ended outside | then from the label text to the field: closed ["focusout@HOST","pointerup@span"]
+## label text that can not be selected, the page cancels mousedown on the field, a press that ended outside | then from the label text to the field: closed ["pointerup@span"]
+## label text that can not be selected, the page cancels mousedown on the field, two presses on the field | then from the label text to the field: closed ["focusout@HOST","pointerup@span"]
+## label text that can not be selected, the page cancels mousedown on the label text, two presses on the field | then from the label text to the field: closed ["pointerup@span","click@HOST"]
+## label text that can not be selected, the page cancels mousedown on the label text, a press that ended outside | then from the label text to the field: closed ["pointerup@span","click@HOST"]
+## a label by for, the page cancels mousedown on the field, a press that ended outside | then from the label text to the field: closed ["pointerup@span"]
+## a page that works 120ms at pointerup, a press on two parts: OPEN a timer ran before the click false
+## a page that works 120ms at mouseup, a press on two parts: OPEN a timer ran before the click false
+## 40 presses on two parts: clicks 40 after a timer 0 closed
+===== webkit =====
+## label text that can be selected, nothing before | then from the label text to the field: closed ["pointerup@span","click@HOST"]
+## label text that can be selected, two presses on the field | then from the label text to the field: closed ["focusout@HOST","pointerup@span","click@HOST"]
+## label text that can be selected, a press that ended outside | then from the label text to the field: closed ["focusout@HOST","pointerup@span","click@HOST"]
+## label text that can be selected, the page cancels mousedown on the field, a press that ended outside | then from the label text to the field: closed ["pointerup@span","click@HOST"]
+## label text that can be selected, the page cancels mousedown on the field, two presses on the field | then from the label text to the field: closed ["pointerup@span","click@HOST"]
+## label text that can be selected, the page cancels mousedown on the label text, two presses on the field | then from the label text to the field: closed ["pointerup@span","click@HOST"]
+## label text that can be selected, the page cancels mousedown on the label text, a press that ended outside | then from the label text to the field: closed ["pointerup@span","click@HOST"]
+## label text that can not be selected, nothing before | then from the label text to the field: closed ["pointerup@span","click@HOST"]
+## label text that can not be selected, two presses on the field | then from the label text to the field: closed ["focusout@HOST","pointerup@span","click@HOST"]
+## label text that can not be selected, a press that ended outside | then from the label text to the field: closed ["focusout@HOST","pointerup@span","click@HOST"]
+## label text that can not be selected, the page cancels mousedown on the field, a press that ended outside | then from the label text to the field: closed ["pointerup@span","click@HOST"]
+## label text that can not be selected, the page cancels mousedown on the field, two presses on the field | then from the label text to the field: closed ["pointerup@span","click@HOST"]
+## label text that can not be selected, the page cancels mousedown on the label text, two presses on the field | then from the label text to the field: closed ["pointerup@span","click@HOST"]
+## label text that can not be selected, the page cancels mousedown on the label text, a press that ended outside | then from the label text to the field: closed ["pointerup@span","click@HOST"]
+## a label by for, the page cancels mousedown on the field, a press that ended outside | then from the label text to the field: closed ["pointerup@span"]
+## a page that works 120ms at pointerup, a press on two parts: OPEN a timer ran before the click false
+## a page that works 120ms at mouseup, a press on two parts: OPEN a timer ran before the click false
+## 40 presses on two parts: clicks 40 after a timer 0 closed
+################ head: the probe ################
+===== chromium =====
+## alone, the text, outside, the text: OPEN ["pointerdown@span","pointerleave@HOST","pointerup@span","click@span"]
+## alone, the text, outside, the arrow: OPEN ["pointerdown@span","pointerleave@HOST","pointerup@div","click@HOST"]
+## alone, the arrow, outside, the text: OPEN ["pointerdown@div","pointerleave@HOST","pointerup@span","click@HOST"]
+## alone, the text, the arrow, the text, never outside: OPEN ["pointerdown@span","pointerup@span","click@span"]
+## alone, the text, the arrow, never outside: OPEN ["pointerdown@span","pointerup@div","click@HOST"]
+## outlined, the text, outside, the text: OPEN ["pointerdown@span","pointerleave@HOST","pointerup@span","click@span"]
+## outlined, the text, outside, the arrow: OPEN ["pointerdown@span","pointerleave@HOST","pointerup@div","click@HOST"]
+## outlined, the arrow, outside, the text: OPEN ["pointerdown@div","pointerleave@HOST","pointerup@span","click@HOST"]
+## outlined, the text, the arrow, the text, never outside: OPEN ["pointerdown@span","pointerup@span","click@span"]
+## outlined, the text, the arrow, never outside: OPEN ["pointerdown@span","pointerup@div","click@HOST"]
+## in a label, the text, outside, the text: OPEN ["pointerdown@span","pointerleave@HOST","pointerup@span","click@span"]
+## in a label, the text, outside, the arrow: OPEN ["pointerdown@span","pointerleave@HOST","pointerup@div","click@HOST"]
+## in a label, the arrow, outside, the text: OPEN ["pointerdown@div","pointerleave@HOST","pointerup@span","click@HOST"]
+## in a label, the text, the arrow, the text, never outside: OPEN ["pointerdown@span","pointerup@span","click@span"]
+## in a label, the text, the arrow, never outside: OPEN ["pointerdown@span","pointerup@div","click@HOST"]
+## in a label, the text, the label text, the arrow: OPEN ["pointerdown@span","pointerleave@HOST","pointerup@div","click@HOST"]
+## the page stops the pointerdown at the window, after a press that ended outside, the label text to the text: OPEN ["pointerup@span","click@HOST"]
+## the page stops the pointerdown at the window, after a press that left, came back and ended on another part, the label text to the text: OPEN ["pointerleave@HOST","pointerup@span","click@HOST"]
+## the page stops the pointerdown at the window, after two presses on the text, the label text to the text: OPEN ["pointerleave@HOST","pointerup@span","click@HOST"]
+## the page stops the pointerdown at the window, after a press on two parts, and one that closes, the label text to the text: OPEN ["pointerleave@HOST","pointerup@span","click@HOST"]
+## the page stops the pointerdown at the window, after a press of the right button, the label text to the text: OPEN ["pointerleave@HOST","pointerup@span","click@HOST"]
+## disabled before a press, which ends outside: ["pointerdown@span","pointerleave@HOST"]
+## then enabled, the label text to the text: closed ["pointerup@span","click@HOST"]
+## disabled while a press is held, which ends outside: ["pointerdown@span","focusout@HOST","pointerleave@HOST"]
+## then enabled, the label text to the text: closed ["pointerup@span","click@HOST"]
+## the select moves from under a pointer that rests, then the label text to the text: closed ["pointerup@span","click@HOST"]
+
+===== firefox =====
+## alone, the text, outside, the text: OPEN ["pointerdown@span","pointerleave@HOST","pointerup@span","click@span"]
+## alone, the text, outside, the arrow: OPEN ["pointerdown@span","pointerleave@HOST","pointerup@div","click@HOST"]
+## alone, the arrow, outside, the text: OPEN ["pointerdown@div","pointerleave@HOST","pointerup@span","click@HOST"]
+## alone, the text, the arrow, the text, never outside: OPEN ["pointerdown@span","pointerup@span","click@span"]
+## alone, the text, the arrow, never outside: OPEN ["pointerdown@span","pointerup@div","click@HOST"]
+## outlined, the text, outside, the text: OPEN ["pointerdown@span","pointerleave@HOST","pointerup@span","click@span"]
+## outlined, the text, outside, the arrow: OPEN ["pointerdown@span","pointerleave@HOST","pointerup@div","click@HOST"]
+## outlined, the arrow, outside, the text: OPEN ["pointerdown@div","pointerleave@HOST","pointerup@span","click@HOST"]
+## outlined, the text, the arrow, the text, never outside: OPEN ["pointerdown@span","pointerup@span","click@span"]
+## outlined, the text, the arrow, never outside: OPEN ["pointerdown@span","pointerup@div","click@HOST"]
+## in a label, the text, outside, the text: OPEN ["pointerdown@span","pointerleave@HOST","pointerup@span","click@span","click@HOST"]
+## in a label, the text, outside, the arrow: OPEN ["pointerdown@span","pointerleave@HOST","pointerup@div","click@HOST"]
+## in a label, the arrow, outside, the text: OPEN ["pointerdown@div","pointerleave@HOST","pointerup@span","click@HOST"]
+## in a label, the text, the arrow, the text, never outside: OPEN ["pointerdown@span","pointerup@span","click@span","click@HOST"]
+## in a label, the text, the arrow, never outside: OPEN ["pointerdown@span","pointerup@div","click@HOST"]
+## in a label, the text, the label text, the arrow: OPEN ["pointerdown@span","pointerleave@HOST","pointerup@div","click@HOST"]
+## the page stops the pointerdown at the window, after a press that ended outside, the label text to the text: OPEN ["pointerup@span","click@HOST"]
+## the page stops the pointerdown at the window, after a press that left, came back and ended on another part, the label text to the text: OPEN ["pointerleave@HOST","pointerup@span","click@HOST"]
+## the page stops the pointerdown at the window, after two presses on the text, the label text to the text: OPEN ["pointerleave@HOST","pointerup@span","click@HOST"]
+## the page stops the pointerdown at the window, after a press on two parts, and one that closes, the label text to the text: OPEN ["pointerleave@HOST","pointerup@span","click@HOST"]
+## the page stops the pointerdown at the window, after a press of the right button, the label text to the text: OPEN ["pointerleave@HOST","pointerup@span","click@HOST"]
+## disabled before a press, which ends outside: ["pointerdown@span","pointerleave@HOST"]
+## then enabled, the label text to the text: closed ["pointerup@span","click@HOST"]
+## disabled while a press is held, which ends outside: ["pointerdown@span","focusout@HOST","pointerleave@HOST"]
+## then enabled, the label text to the text: closed ["pointerup@span","click@HOST"]
+## the select moves from under a pointer that rests, then the label text to the text: closed ["pointerup@span","click@HOST"]
+
+===== webkit =====
+## alone, the text, outside, the text: OPEN ["pointerdown@span","pointerleave@HOST","pointerup@span","click@span"]
+## alone, the text, outside, the arrow: OPEN ["pointerdown@span","pointerleave@HOST","pointerup@div","click@HOST"]
+## alone, the arrow, outside, the text: OPEN ["pointerdown@div","pointerleave@HOST","pointerup@span","click@HOST"]
+## alone, the text, the arrow, the text, never outside: OPEN ["pointerdown@span","pointerup@span","click@span"]
+## alone, the text, the arrow, never outside: OPEN ["pointerdown@span","pointerup@div","click@HOST"]
+## outlined, the text, outside, the text: OPEN ["pointerdown@span","pointerleave@HOST","pointerup@span","click@span"]
+## outlined, the text, outside, the arrow: OPEN ["pointerdown@span","pointerleave@HOST","pointerup@div","click@HOST"]
+## outlined, the arrow, outside, the text: OPEN ["pointerdown@div","pointerleave@HOST","pointerup@span","click@HOST"]
+## outlined, the text, the arrow, the text, never outside: OPEN ["pointerdown@span","pointerup@span","click@span"]
+## outlined, the text, the arrow, never outside: OPEN ["pointerdown@span","pointerup@div","click@HOST"]
+## in a label, the text, outside, the text: OPEN ["pointerdown@span","pointerleave@HOST","pointerup@span","click@span"]
+## in a label, the text, outside, the arrow: OPEN ["pointerdown@span","pointerleave@HOST","pointerup@div","click@HOST"]
+## in a label, the arrow, outside, the text: OPEN ["pointerdown@div","pointerleave@HOST","pointerup@span","click@HOST"]
+## in a label, the text, the arrow, the text, never outside: OPEN ["pointerdown@span","pointerup@span","click@span"]
+## in a label, the text, the arrow, never outside: OPEN ["pointerdown@span","pointerup@div","click@HOST"]
+## in a label, the text, the label text, the arrow: OPEN ["pointerdown@span","pointerleave@HOST","pointerup@div","click@HOST"]
+## the page stops the pointerdown at the window, after a press that ended outside, the label text to the text: OPEN ["pointerup@span","click@HOST"]
+## the page stops the pointerdown at the window, after a press that left, came back and ended on another part, the label text to the text: OPEN ["pointerleave@HOST","pointerup@span","click@HOST"]
+## the page stops the pointerdown at the window, after two presses on the text, the label text to the text: OPEN ["pointerleave@HOST","pointerup@span","click@HOST"]
+## the page stops the pointerdown at the window, after a press on two parts, and one that closes, the label text to the text: OPEN ["pointerleave@HOST","pointerup@span","click@HOST"]
+## the page stops the pointerdown at the window, after a press of the right button, the label text to the text: OPEN ["pointerleave@HOST","pointerup@span","click@HOST"]
+## disabled before a press, which ends outside: ["pointerdown@span","pointerleave@HOST"]
+## then enabled, the label text to the text: closed ["pointerup@span","click@HOST"]
+## disabled while a press is held, which ends outside: ["pointerdown@span","focusout@HOST","pointerleave@HOST"]
+## then enabled, the label text to the text: closed ["pointerup@span","click@HOST"]
+## the select moves from under a pointer that rests, then the label text to the text: closed ["pointerleave@HOST","pointerup@span","click@HOST"]
+
+################ no-leave: the probe ################
+===== chromium =====
+## alone, the text, outside, the text: OPEN ["pointerdown@span","pointerleave@HOST","pointerup@span","click@span"]
+## alone, the text, outside, the arrow: OPEN ["pointerdown@span","pointerleave@HOST","pointerup@div","click@HOST"]
+## alone, the arrow, outside, the text: OPEN ["pointerdown@div","pointerleave@HOST","pointerup@span","click@HOST"]
+## alone, the text, the arrow, the text, never outside: OPEN ["pointerdown@span","pointerup@span","click@span"]
+## alone, the text, the arrow, never outside: OPEN ["pointerdown@span","pointerup@div","click@HOST"]
+## outlined, the text, outside, the text: OPEN ["pointerdown@span","pointerleave@HOST","pointerup@span","click@span"]
+## outlined, the text, outside, the arrow: OPEN ["pointerdown@span","pointerleave@HOST","pointerup@div","click@HOST"]
+## outlined, the arrow, outside, the text: OPEN ["pointerdown@div","pointerleave@HOST","pointerup@span","click@HOST"]
+## outlined, the text, the arrow, the text, never outside: OPEN ["pointerdown@span","pointerup@span","click@span"]
+## outlined, the text, the arrow, never outside: OPEN ["pointerdown@span","pointerup@div","click@HOST"]
+## in a label, the text, outside, the text: OPEN ["pointerdown@span","pointerleave@HOST","pointerup@span","click@span"]
+## in a label, the text, outside, the arrow: OPEN ["pointerdown@span","pointerleave@HOST","pointerup@div","click@HOST"]
+## in a label, the arrow, outside, the text: OPEN ["pointerdown@div","pointerleave@HOST","pointerup@span","click@HOST"]
+## in a label, the text, the arrow, the text, never outside: OPEN ["pointerdown@span","pointerup@span","click@span"]
+## in a label, the text, the arrow, never outside: OPEN ["pointerdown@span","pointerup@div","click@HOST"]
+## in a label, the text, the label text, the arrow: OPEN ["pointerdown@span","pointerleave@HOST","pointerup@div","click@HOST"]
+## the page stops the pointerdown at the window, after a press that ended outside, the label text to the text: OPEN ["pointerup@span","click@HOST"]
+## the page stops the pointerdown at the window, after a press that left, came back and ended on another part, the label text to the text: OPEN ["pointerleave@HOST","pointerup@span","click@HOST"]
+## the page stops the pointerdown at the window, after two presses on the text, the label text to the text: OPEN ["pointerleave@HOST","pointerup@span","click@HOST"]
+## the page stops the pointerdown at the window, after a press on two parts, and one that closes, the label text to the text: OPEN ["pointerleave@HOST","pointerup@span","click@HOST"]
+## the page stops the pointerdown at the window, after a press of the right button, the label text to the text: OPEN ["pointerleave@HOST","pointerup@span","click@HOST"]
+## disabled before a press, which ends outside: ["pointerdown@span","pointerleave@HOST"]
+## then enabled, the label text to the text: OPEN ["pointerup@span","click@HOST"]
+## disabled while a press is held, which ends outside: ["pointerdown@span","focusout@HOST","pointerleave@HOST"]
+## then enabled, the label text to the text: OPEN ["pointerup@span","click@HOST"]
+## the select moves from under a pointer that rests, then the label text to the text: OPEN ["pointerup@span","click@HOST"]
+
+===== firefox =====
+## alone, the text, outside, the text: OPEN ["pointerdown@span","pointerleave@HOST","pointerup@span","click@span"]
+## alone, the text, outside, the arrow: OPEN ["pointerdown@span","pointerleave@HOST","pointerup@div","click@HOST"]
+## alone, the arrow, outside, the text: OPEN ["pointerdown@div","pointerleave@HOST","pointerup@span","click@HOST"]
+## alone, the text, the arrow, the text, never outside: OPEN ["pointerdown@span","pointerup@span","click@span"]
+## alone, the text, the arrow, never outside: OPEN ["pointerdown@span","pointerup@div","click@HOST"]
+## outlined, the text, outside, the text: OPEN ["pointerdown@span","pointerleave@HOST","pointerup@span","click@span"]
+## outlined, the text, outside, the arrow: OPEN ["pointerdown@span","pointerleave@HOST","pointerup@div","click@HOST"]
+## outlined, the arrow, outside, the text: OPEN ["pointerdown@div","pointerleave@HOST","pointerup@span","click@HOST"]
+## outlined, the text, the arrow, the text, never outside: OPEN ["pointerdown@span","pointerup@span","click@span"]
+## outlined, the text, the arrow, never outside: OPEN ["pointerdown@span","pointerup@div","click@HOST"]
+## in a label, the text, outside, the text: OPEN ["pointerdown@span","pointerleave@HOST","pointerup@span","click@span","click@HOST"]
+## in a label, the text, outside, the arrow: OPEN ["pointerdown@span","pointerleave@HOST","pointerup@div","click@HOST"]
+## in a label, the arrow, outside, the text: OPEN ["pointerdown@div","pointerleave@HOST","pointerup@span","click@HOST"]
+## in a label, the text, the arrow, the text, never outside: OPEN ["pointerdown@span","pointerup@span","click@span","click@HOST"]
+## in a label, the text, the arrow, never outside: OPEN ["pointerdown@span","pointerup@div","click@HOST"]
+## in a label, the text, the label text, the arrow: OPEN ["pointerdown@span","pointerleave@HOST","pointerup@div","click@HOST"]
+## the page stops the pointerdown at the window, after a press that ended outside, the label text to the text: OPEN ["pointerup@span","click@HOST"]
+## the page stops the pointerdown at the window, after a press that left, came back and ended on another part, the label text to the text: OPEN ["pointerleave@HOST","pointerup@span","click@HOST"]
+## the page stops the pointerdown at the window, after two presses on the text, the label text to the text: OPEN ["pointerleave@HOST","pointerup@span","click@HOST"]
+## the page stops the pointerdown at the window, after a press on two parts, and one that closes, the label text to the text: OPEN ["pointerleave@HOST","pointerup@span","click@HOST"]
+## the page stops the pointerdown at the window, after a press of the right button, the label text to the text: OPEN ["pointerleave@HOST","pointerup@span","click@HOST"]
+## disabled before a press, which ends outside: ["pointerdown@span","pointerleave@HOST"]
+## then enabled, the label text to the text: OPEN ["pointerup@span","click@HOST"]
+## disabled while a press is held, which ends outside: ["pointerdown@span","focusout@HOST","pointerleave@HOST"]
+## then enabled, the label text to the text: OPEN ["pointerup@span","click@HOST"]
+## the select moves from under a pointer that rests, then the label text to the text: OPEN ["pointerup@span","click@HOST"]
+
+===== webkit =====
+## alone, the text, outside, the text: OPEN ["pointerdown@span","pointerleave@HOST","pointerup@span","click@span"]
+## alone, the text, outside, the arrow: OPEN ["pointerdown@span","pointerleave@HOST","pointerup@div","click@HOST"]
+## alone, the arrow, outside, the text: OPEN ["pointerdown@div","pointerleave@HOST","pointerup@span","click@HOST"]
+## alone, the text, the arrow, the text, never outside: OPEN ["pointerdown@span","pointerup@span","click@span"]
+## alone, the text, the arrow, never outside: OPEN ["pointerdown@span","pointerup@div","click@HOST"]
+## outlined, the text, outside, the text: OPEN ["pointerdown@span","pointerleave@HOST","pointerup@span","click@span"]
+## outlined, the text, outside, the arrow: OPEN ["pointerdown@span","pointerleave@HOST","pointerup@div","click@HOST"]
+## outlined, the arrow, outside, the text: OPEN ["pointerdown@div","pointerleave@HOST","pointerup@span","click@HOST"]
+## outlined, the text, the arrow, the text, never outside: OPEN ["pointerdown@span","pointerup@span","click@span"]
+## outlined, the text, the arrow, never outside: OPEN ["pointerdown@span","pointerup@div","click@HOST"]
+## in a label, the text, outside, the text: OPEN ["pointerdown@span","pointerleave@HOST","pointerup@span","click@span"]
+## in a label, the text, outside, the arrow: OPEN ["pointerdown@span","pointerleave@HOST","pointerup@div","click@HOST"]
+## in a label, the arrow, outside, the text: OPEN ["pointerdown@div","pointerleave@HOST","pointerup@span","click@HOST"]
+## in a label, the text, the arrow, the text, never outside: OPEN ["pointerdown@span","pointerup@span","click@span"]
+## in a label, the text, the arrow, never outside: OPEN ["pointerdown@span","pointerup@div","click@HOST"]
+## in a label, the text, the label text, the arrow: OPEN ["pointerdown@span","pointerleave@HOST","pointerup@div","click@HOST"]
+## the page stops the pointerdown at the window, after a press that ended outside, the label text to the text: OPEN ["pointerup@span","click@HOST"]
+## the page stops the pointerdown at the window, after a press that left, came back and ended on another part, the label text to the text: OPEN ["pointerleave@HOST","pointerup@span","click@HOST"]
+## the page stops the pointerdown at the window, after two presses on the text, the label text to the text: OPEN ["pointerleave@HOST","pointerup@span","click@HOST"]
+## the page stops the pointerdown at the window, after a press on two parts, and one that closes, the label text to the text: OPEN ["pointerleave@HOST","pointerup@span","click@HOST"]
+## the page stops the pointerdown at the window, after a press of the right button, the label text to the text: OPEN ["pointerleave@HOST","pointerup@span","click@HOST"]
+## disabled before a press, which ends outside: ["pointerdown@span","pointerleave@HOST"]
+## then enabled, the label text to the text: OPEN ["pointerup@span","click@HOST"]
+## disabled while a press is held, which ends outside: ["pointerdown@span","focusout@HOST","pointerleave@HOST"]
+## then enabled, the label text to the text: OPEN ["pointerup@span","click@HOST"]
+## the select moves from under a pointer that rests, then the label text to the text: OPEN ["pointerleave@HOST","pointerup@span","click@HOST"]
+
+################ no-leave: select.browser.test.ts, the rows whose names have "#1020" or "label", chromium ################
+       × should stay closed on a press from the label’s text to the field after a press that ended outside while disabled  (its name was cut from the output, and is read from the failing assertion's line, 1519)
+       × should stay closed on a press from the label’s text to the field after a press that ended outside
+       × should stay closed on a press from the label’s text, whose mousedown the page cancels, to the field after two presses on the value’s text
+       × should stay closed on a press from the label’s text, whose mousedown the page cancels, to the field after a press that ended outside
+ Test Files  1 failed (1)
+      Tests  4 failed | 108 passed | 143 skipped (255)

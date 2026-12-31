@@ -1,0 +1,58 @@
+# Probe: ../probes/value-writes.browser.test.ts.txt, for the recheck of #1013 at 4fc86674f.
+# Playwright's Chromium, Firefox and WebKit, one at a time, the reviewer, 2026-12-23, in slot h, while other sessions used the container.
+# "value" [Tip] is the anchor's aria-describedby and the text of the elements in its ariaDescribedByElements, and none an anchor without the attribute.
+# "a -> b" are the readings before and after each step. The 52 lines are the same in the three engines.
+
+#### 4fc86674f: chromium, firefox and webkit
+mx-tooltip native, ids and moved out, one task: "" [Tip] -> "help" [Tip]
+mx-tooltip native, ids and into the second tooltip, one task; then out: "" [Tip] -> "help" [Tip] -> "help" [Tip]
+mx-tooltip native, ids, later into the second tooltip; the attribute removed there; then out: "" [Tip] -> "help" [Tip] -> "help" [Tip] -> "" [Tip 2] -> none
+mx-tooltip native, ids of the text and of a note, moved out, the note later: "" [Tip] -> "help note" [Tip] -> "help note" [Tip] -> "help note" [Tip + Note]
+mx-tooltip native, ids and the text replaced under its id, one task; the note later: "" [Tip] -> "help note" [New] -> "help note" [New + Note]
+mx-tooltip native, ids and the text removed, one task; a new text later: "" [Tip] -> "help" [] -> "help" []
+mx-tooltip native, ids, later the same elements, then out: "" [Tip] -> "help" [Tip] -> "" [Tip] -> "" [Tip]
+mx-tooltip native, ids and the same elements in one task, then out: "" [Tip] -> "" [Tip] -> none
+mx-tooltip native, ids and null in one task, then out: "" [Tip] -> "" [Tip] -> none
+mx-tooltip native, null and ids in one task, then out: "" [Tip] -> "help" [Tip] -> "help" [Tip]
+mx-tooltip native, ids, the tooltip out, later back, then out: "" [Tip] -> "help" [Tip] -> "help" [Tip] -> "help" [Tip]
+mx-tooltip native, no write, moved out: "" [Tip] -> none
+mx-tooltip native, no write, the text replaced, moved out: "" [Tip] -> "" [New] -> none
+mx-tooltip mx-button, ids and moved out, one task: "" [Tip] -> "help" [Tip]
+mx-tooltip mx-button, ids and into the second tooltip, one task; then out: "" [Tip] -> "help" [Tip] -> "help" [Tip]
+mx-tooltip mx-button, ids, later into the second tooltip; the attribute removed there; then out: "" [Tip] -> "help" [Tip] -> "help" [Tip] -> "" [Tip 2] -> none
+mx-tooltip mx-button, ids of the text and of a note, moved out, the note later: "" [Tip] -> "help note" [Tip] -> "help note" [Tip] -> "help note" [Tip + Note]
+mx-tooltip mx-button, ids and the text replaced under its id, one task; the note later: "" [Tip] -> "help note" [New] -> "help note" [New + Note]
+mx-tooltip mx-button, ids and the text removed, one task; a new text later: "" [Tip] -> "help" [] -> "help" []
+mx-tooltip mx-button, ids, later the same elements, then out: "" [Tip] -> "help" [Tip] -> "" [Tip] -> "" [Tip]
+mx-tooltip mx-button, ids and the same elements in one task, then out: "" [Tip] -> "" [Tip] -> none
+mx-tooltip mx-button, ids and null in one task, then out: "" [Tip] -> "" [Tip] -> none
+mx-tooltip mx-button, null and ids in one task, then out: "" [Tip] -> "help" [Tip] -> "help" [Tip]
+mx-tooltip mx-button, ids, the tooltip out, later back, then out: "" [Tip] -> "help" [Tip] -> "help" [Tip] -> "help" [Tip]
+mx-tooltip mx-button, no write, moved out: "" [Tip] -> none
+mx-tooltip mx-button, no write, the text replaced, moved out: "" [Tip] -> "" [New] -> none
+mx-rich-tooltip native, ids and moved out, one task: "" [Tip] -> "help" [Tip]
+mx-rich-tooltip native, ids and into the second tooltip, one task; then out: "" [Tip] -> "help" [Tip] -> "help" [Tip]
+mx-rich-tooltip native, ids, later into the second tooltip; the attribute removed there; then out: "" [Tip] -> "help" [Tip] -> "help" [Tip] -> "" [Tip 2] -> none
+mx-rich-tooltip native, ids of the text and of a note, moved out, the note later: "" [Tip] -> "help note" [Tip] -> "help note" [Tip] -> "help note" [Tip + Note]
+mx-rich-tooltip native, ids and the text replaced under its id, one task; the note later: "" [Tip] -> "help note" [New] -> "help note" [New + Note]
+mx-rich-tooltip native, ids and the text removed, one task; a new text later: "" [Tip] -> "help" [] -> "help" []
+mx-rich-tooltip native, ids, later the same elements, then out: "" [Tip] -> "help" [Tip] -> "" [Tip] -> "" [Tip]
+mx-rich-tooltip native, ids and the same elements in one task, then out: "" [Tip] -> "" [Tip] -> none
+mx-rich-tooltip native, ids and null in one task, then out: "" [Tip] -> "" [Tip] -> none
+mx-rich-tooltip native, null and ids in one task, then out: "" [Tip] -> "help" [Tip] -> "help" [Tip]
+mx-rich-tooltip native, ids, the tooltip out, later back, then out: "" [Tip] -> "help" [Tip] -> "help" [Tip] -> "help" [Tip]
+mx-rich-tooltip native, no write, moved out: "" [Tip] -> none
+mx-rich-tooltip native, no write, the text replaced, moved out: "" [Tip] -> "" [New] -> none
+mx-rich-tooltip mx-button, ids and moved out, one task: "" [Tip] -> "help" [Tip]
+mx-rich-tooltip mx-button, ids and into the second tooltip, one task; then out: "" [Tip] -> "help" [Tip] -> "help" [Tip]
+mx-rich-tooltip mx-button, ids, later into the second tooltip; the attribute removed there; then out: "" [Tip] -> "help" [Tip] -> "help" [Tip] -> "" [Tip 2] -> none
+mx-rich-tooltip mx-button, ids of the text and of a note, moved out, the note later: "" [Tip] -> "help note" [Tip] -> "help note" [Tip] -> "help note" [Tip + Note]
+mx-rich-tooltip mx-button, ids and the text replaced under its id, one task; the note later: "" [Tip] -> "help note" [New] -> "help note" [New + Note]
+mx-rich-tooltip mx-button, ids and the text removed, one task; a new text later: "" [Tip] -> "help" [] -> "help" []
+mx-rich-tooltip mx-button, ids, later the same elements, then out: "" [Tip] -> "help" [Tip] -> "" [Tip] -> "" [Tip]
+mx-rich-tooltip mx-button, ids and the same elements in one task, then out: "" [Tip] -> "" [Tip] -> none
+mx-rich-tooltip mx-button, ids and null in one task, then out: "" [Tip] -> "" [Tip] -> none
+mx-rich-tooltip mx-button, null and ids in one task, then out: "" [Tip] -> "help" [Tip] -> "help" [Tip]
+mx-rich-tooltip mx-button, ids, the tooltip out, later back, then out: "" [Tip] -> "help" [Tip] -> "help" [Tip] -> "help" [Tip]
+mx-rich-tooltip mx-button, no write, moved out: "" [Tip] -> none
+mx-rich-tooltip mx-button, no write, the text replaced, moved out: "" [Tip] -> "" [New] -> none

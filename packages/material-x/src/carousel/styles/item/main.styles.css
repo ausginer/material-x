@@ -1,0 +1,209 @@
+/*
+ * The host is a cell of the carousel's scroll, and `.host` the item's visible
+ * box in `.place`, which fills the cell unless the carousel places it by an
+ * animation. The box can be out of its own cell and over another item's, so the
+ * cell takes no pointer.
+ */
+:host {
+  --_level: var(--_container-elevation);
+  --_press: 0;
+  --_yield-before: 0;
+  --_yield-after: 0;
+  --_grow-start: calc((var(--_press) - var(--_yield-before)) * 4px);
+  --_grow-end: calc((var(--_press) - var(--_yield-after)) * 4px);
+  --_shift-start: 0;
+  --_shift-width: 0;
+  --_shift-start-speed: 0;
+  --_shift-width-speed: 0;
+  display: block;
+  position: relative;
+  min-inline-size: 0;
+  pointer-events: none;
+}
+
+.track,
+.pin {
+  position: absolute;
+  inset: 0;
+}
+
+/*
+ * The box is held still against the scroll. Without a position on the host, the
+ * track spans the carousel's whole slot, less the block padding, and the pin
+ * stays at the carousel's inline padding over the whole scroll. The animation
+ * alone then moves the box, so a browser that scrolls ahead of the main thread
+ * never paints it at a new place with an old width.
+ */
+:host(:state(carousel-pinned)) {
+  position: static;
+
+  .track {
+    inset-block: 8px;
+  }
+
+  .pin {
+    position: sticky;
+    inset-block: auto;
+    inset-inline: var(--_carousel-padding) auto;
+    inline-size: 0;
+    block-size: 100%;
+  }
+
+  /*
+   * What moves the visible box beside the scroll: a press, which widens the
+   * item by 4px at each side while its neighbors give way, and a motion to a
+   * new place. `.place` reads neither, because Firefox doesn't redraw a box
+   * whose keyframes read a value that another animation moves.
+   */
+  .host {
+    inset-inline-start: calc(
+      (
+          var(--_shift-start) * var(--_rearrange) + var(--_shift-start-speed) *
+            var(--_rearrange-speed)
+        ) *
+        1px - var(--_grow-start)
+    );
+    inline-size: calc(
+      100% +
+        (
+          var(--_shift-width) * var(--_rearrange) + var(--_shift-width-speed) *
+            var(--_rearrange-speed)
+        ) *
+        1px + var(--_grow-start) + var(--_grow-end)
+    );
+  }
+}
+
+/*
+ * WebKit applies a CSS `zoom` twice to a container unit (#1236). `.place`
+ * measures that error by the ruler's known width, and the label divides by it.
+ * The ruler is outside `.host`, which stays the nearest container of the label
+ * and of the page's slotted content, and it has no height, so it isn't their
+ * container for the height either. A smaller width would make the error less
+ * exact, because layout rounds the width to 1/64px.
+ */
+.ruler {
+  inline-size: 40px;
+  container-type: inline-size;
+}
+
+/* Its inline style has its present place, which its animation covers. */
+.place {
+  --_carousel-unit-error: calc(100cqi / 40px);
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 0;
+  inline-size: 100%;
+}
+
+/*
+ * It draws its three shadows in one list, because its `overflow` clips its
+ * pseudo-elements' shadows. It is a size container, by which the label fades
+ * and a page's `@container` rules follow the item's width.
+ */
+.host {
+  all: unset;
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 0;
+  box-sizing: border-box;
+  inline-size: 100%;
+  overflow: clip;
+  container-type: inline-size;
+  border-radius: var(--_container-shape);
+  background-color: var(--_container-color);
+  box-shadow:
+    var(--_elevation-umbra), var(--_elevation-penumbra),
+    var(--_elevation-ambient);
+  pointer-events: auto;
+  -webkit-tap-highlight-color: transparent;
+
+  &:focus-visible {
+    outline: var(--_focus-indicator-thickness) solid
+      var(--_focus-indicator-color);
+    outline-offset: var(--_focus-indicator-outline-offset);
+  }
+}
+
+/*
+ * The visual keeps the large width, or the box's where that is greater, and is
+ * centered, so the box crops both sides.
+ */
+.content {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 50%;
+  inline-size: max(var(--_content-width, 100%), 100%);
+  margin-inline-start: calc(max(var(--_content-width, 100%), 100%) / -2);
+
+  ::slotted(:is(img, picture, video)) {
+    inline-size: 100%;
+    block-size: 100%;
+    object-fit: cover;
+  }
+}
+
+.label {
+  position: absolute;
+  inset-block-end: 0;
+  inset-inline: 0;
+  display: block;
+  padding: 16px;
+  opacity: progress(
+    100cqi / var(--_carousel-unit-error),
+    var(--_label-hidden-width, 0px),
+    var(--_label-shown-width, 1px)
+  );
+}
+
+:host .host:focus-visible > .ripple::before {
+  background-color: var(--_focus-layer-color);
+  opacity: var(--_focus-layer-opacity);
+}
+
+:host(:state(disabled)) .host {
+  opacity: var(--_container-opacity);
+}
+
+:host(:state(carousel-full-screen)) .host {
+  border-radius: 0;
+}
+
+/*
+ * Forced colors replace the fill and the elevation, so the item has an edge. It
+ * is drawn over the content, because a picture that fills the item would cover
+ * an outline, and a border would move the content and narrow the container that
+ * the label fades by.
+ */
+@media (forced-colors: active) {
+  .host::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border: 1px solid CanvasText;
+    border-radius: inherit;
+    pointer-events: none;
+  }
+
+  :host(:state(disabled)) .host {
+    color: GrayText;
+    opacity: 1;
+
+    &::after {
+      border-color: GrayText;
+    }
+  }
+}
+
+/* The private properties that this sheet reads and that the host doesn't
+ * always declare, unset so that no ancestor's value reaches them. Every other
+ * declaration of the element stands above the layer (#217). */
+@layer {
+  :host {
+    --_carousel-unit-error: initial;
+    --_container-opacity: initial;
+    --_content-width: initial;
+    --_label-hidden-width: initial;
+    --_label-shown-width: initial;
+  }
+}

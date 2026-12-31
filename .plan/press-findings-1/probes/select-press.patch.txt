@@ -1,0 +1,25 @@
+diff --git a/packages/material-x/src/select/styles/default/main.styles.css b/packages/material-x/src/select/styles/default/main.styles.css
+index 9d7a0383f..8e9114839 100644
+--- a/packages/material-x/src/select/styles/default/main.styles.css
++++ b/packages/material-x/src/select/styles/default/main.styles.css
+@@ -111,6 +111,20 @@
+   overscroll-behavior: contain;
+ }
+ 
++/* The field takes the press at every point of its box: the arrow is the host's
++ * own box, and the outline is behind the field's parts. */
++:host .notched-outline {
++  pointer-events: auto;
++
++  > * {
++    pointer-events: none;
++  }
++}
++
++:host::after {
++  pointer-events: none;
++}
++
+ /* Forced colors replace a background, so the arrow takes a system color. */
+ @media (forced-colors: active) {
+   :host::after {

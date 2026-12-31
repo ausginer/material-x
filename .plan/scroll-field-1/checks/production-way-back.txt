@@ -1,0 +1,11 @@
+# way-back.ts in Chromium on production, 2026-12-28, with ten busy loops beside it on 12 threads
+
+TRACE -212 WHEEL 120; -197 f 4011; -114 f 4048; -72 f 4054; -20 f 4056; -15 WHEEL 120; 0 f 4031; 37 f 4094; 56 f 4122; 83 f 4154; 120 f 4169; 128 WHEEL 120; 133 f 4197; 161 f 4205; 179 f 4215; 198 f 4228
+TRACE -197 f 4011; -188 WHEEL 120; -179 f 4024; -135 f 4041; -110 f 4051; -90 f 4053; -64 f 4056; -38 f 4056; -31 WHEEL 120; -11 f 4118; 0 f 4082; 12 f 4090; 25 f 4101; 44 f 4115; 56 f 4130; 78 f 4147; 93 f 4162; 102 f 4176; 126 f 4187; 135 WHEEL 120; 139 f 4194; 159 f 4202; 170 f 4212; 191 f 4225; 207 f 4240; 219 f 4256
+chromium | glide | 20 notches 165ms apart | asked 46.2 rows | went (pause, changes): 47 (73ms, 1) 47 (36ms, 1) 47 (26ms, 1) 47 (44ms, 1) 47 (34ms, 1) 47 (32ms, 1) 47 (34ms, 1) 47 (53ms, 1) 47 (265ms, 1) 47 (37ms, 1) 48 (250ms, back 25px, 1) 47 (34ms, 1) 47 (28ms, 1) 47 (32ms, 1) 47 (41ms, 1) 48 (240ms, back 36px, 1) 47 (269ms, 1) 47 (31ms, 1) 48 (36ms, 1) 47 (30ms, 1) 47 (36ms, 1) 47 (28ms, 1) 47 (37ms, 1) 47 (46ms, 1) 47 (31ms, 1) 47 (32ms, 1) 47 (30ms, 1) 47 (34ms, 1) 47 (37ms, 1) 47 (30ms, 1)
+
+# An earlier form of the probe, 14 series with no load beside it: no way back in any
+
+chromium | glide | 1 notches 0ms apart | asked 2.3 rows | went (pause, changes): 3 (42ms, 1) 3 (251ms, 1) 3 (31ms, 1) 3 (40ms, 1)
+chromium | glide | 8 notches 40ms apart | asked 18.5 rows | went (pause, changes): 19 (32ms, 1) 19 (37ms, 1) 19 (34ms, 1) 19 (31ms, 1) 19 (27ms, 1) 19 (37ms, 1) 19 (53ms, 1) 19 (29ms, 1)
+chromium | glide | 20 notches 165ms apart | asked 46.2 rows | went (pause, changes): 47 (33ms, 1) 47 (33ms, 1) 48 (245ms, 1) 47 (33ms, 1) 47 (31ms, 1) 47 (29ms, 1) 47 (33ms, 1) 47 (36ms, 1) 47 (39ms, 1) 47 (31ms, 1) 47 (39ms, 1) 47 (32ms, 1) 47 (36ms, 1) 47 (43ms, 1)

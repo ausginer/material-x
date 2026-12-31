@@ -1,0 +1,42 @@
+== none
+exit 0; Tests  53 passed | 56 skipped (109)
+== HM12: the least width of a shape removed, so all six are on a phone's line
+exit 1; Tests  2 failed | 34 passed | 73 skipped (109)
+FAIL  |rows| tests/rows/home.node.test.ts:1088 > HM12: the shape row fits > at 320px > should draw the first 3 shapes and no part of another
+FAIL  |rows| tests/rows/home.node.test.ts:1088 > HM12: the shape row fits > at 412px > should draw the first 3 shapes and no part of another
+== HM12: the clipping of the shapes that don't fit removed
+exit 1; Tests  17 failed | 19 passed | 73 skipped (109)
+FAIL  |rows| tests/rows/home.node.test.ts:1088 > HM12: the shape row fits > at 320px > should draw the first 3 shapes and no part of another
+FAIL  |rows| tests/rows/home.node.test.ts:1088 > HM12: the shape row fits > at 412px > should draw the first 3 shapes and no part of another
+FAIL  |rows| tests/rows/home.node.test.ts:1096 > HM12: the shape row fits > at 320px > should draw each shape whole
+FAIL  |rows| tests/rows/home.node.test.ts:1108 > HM12: the shape row fits > at 320px > should draw square shapes of one size on one line
+FAIL  |rows| tests/rows/home.node.test.ts:1118 > HM12: the shape row fits > at 320px > should take the room's width, with gaps from 8px to a third of a shape
+FAIL  |rows| tests/rows/home.node.test.ts:1096 > HM12: the shape row fits > at 412px > should draw each shape whole
+FAIL  |rows| tests/rows/home.node.test.ts:1108 > HM12: the shape row fits > at 412px > should draw square shapes of one size on one line
+FAIL  |rows| tests/rows/home.node.test.ts:1118 > HM12: the shape row fits > at 412px > should take the room's width, with gaps from 8px to a third of a shape
+FAIL  |rows| tests/rows/home.node.test.ts:1096 > HM12: the shape row fits > at 599px > should draw each shape whole
+FAIL  |rows| tests/rows/home.node.test.ts:1108 > HM12: the shape row fits > at 599px > should draw square shapes of one size on one line
+FAIL  |rows| tests/rows/home.node.test.ts:1118 > HM12: the shape row fits > at 599px > should take the room's width, with gaps from 8px to a third of a shape
+FAIL  |rows| tests/rows/home.node.test.ts:1096 > HM12: the shape row fits > at 600px > should draw each shape whole
+FAIL  |rows| tests/rows/home.node.test.ts:1108 > HM12: the shape row fits > at 600px > should draw square shapes of one size on one line
+FAIL  |rows| tests/rows/home.node.test.ts:1118 > HM12: the shape row fits > at 600px > should take the room's width, with gaps from 8px to a third of a shape
+FAIL  |rows| tests/rows/home.node.test.ts:1096 > HM12: the shape row fits > at 840px > should draw each shape whole
+FAIL  |rows| tests/rows/home.node.test.ts:1108 > HM12: the shape row fits > at 840px > should draw square shapes of one size on one line
+FAIL  |rows| tests/rows/home.node.test.ts:1118 > HM12: the shape row fits > at 840px > should take the room's width, with gaps from 8px to a third of a shape
+== HM13: one shape's role replaced by the default theme's value of it
+exit 1; Tests  2 failed | 5 passed | 102 skipped (109)
+FAIL  |rows| tests/rows/home.node.test.ts:1198 > HM13: the shape row's colours > should give each shape the new scheme's colour after a pick of Blue in the bar in the light scheme
+FAIL  |rows| tests/rows/home.node.test.ts:1198 > HM13: the shape row's colours > should give each shape the new scheme's colour after a pick of Blue in the bar in the dark scheme
+== HM13: the forced-colours rule removed
+exit 1; Tests  2 failed | 5 passed | 102 skipped (109)
+FAIL  |rows| tests/rows/home.node.test.ts:1213 > HM13: the shape row's colours > should keep the scheme's colours in forced colours in the light scheme
+FAIL  |rows| tests/rows/home.node.test.ts:1213 > HM13: the shape row's colours > should keep the scheme's colours in forced colours in the dark scheme
+== HM13: a shape with another one's outline
+exit 1; Tests  1 failed | 6 passed | 102 skipped (109)
+FAIL  |rows| tests/rows/home.node.test.ts:1238 > HM13: the shape row's colours > should give each shape its shape's outline
+== HM1: a word of text in the room
+exit 1; Tests  1 failed | 9 passed | 99 skipped (109)
+FAIL  |rows| tests/rows/home.node.test.ts:193 > HM1: Home's sections > should have no text in the shape row's room
+== HM1: a shape that takes focus
+exit 1; Tests  1 failed | 9 passed | 99 skipped (109)
+FAIL  |rows| tests/rows/home.node.test.ts:199 > HM1: Home's sections > should have nothing that takes focus in the shape row's room

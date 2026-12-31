@@ -92,6 +92,26 @@ describe('mx-button public CSS overrides', () => {
 });
 
 /*
+ * A percentage isn't a value of these properties, so each engine draws 0px
+ * (`repo:RD-268`). The corners of a button follow its height.
+ */
+describe('repo:RD-268: a percentage in a public length of mx-button', () => {
+  it.each([
+    ['--md-button-leading-space', '10%', 'padding-inline-start'],
+    ['--md-button-leading-space', 'calc(10% + 4px)', 'padding-inline-start'],
+    ['--md-button-trailing-space', '10%', 'padding-inline-end'],
+    ['--md-button-trailing-space', 'calc(10% + 4px)', 'padding-inline-end'],
+    ['--md-button-container-height', '50%', 'border-top-left-radius'],
+  ])('should draw 0px for %s: %s in %s', (property, value, drawn) => {
+    const style = getComputedStyle(
+      getImplementation(createButton({ [property]: value })),
+    );
+
+    expect(style.getPropertyValue(drawn)).toBe('0px');
+  });
+});
+
+/*
  * `--md-button-container-height` sets the height of every button, above its
  * size's container height as below it, at the cap as at the padding (#463
  * property 1). 64px is above both sizes' container heights. The property is

@@ -1,0 +1,56 @@
+import { it, onTestFinished } from 'vitest';
+import { commands, server, userEvent } from 'vitest/browser';
+import '../../src/fab/fab.ts';
+import '../../src/dialog/dialog.ts';
+import { capture, clickCentre, nextFrame, setReducedMotion } from '../browser.ts';
+import { TAB } from '../focus-indicator.ts';
+import { deepActiveElement, hoverAway } from '../tooltip/tooltip.fixtures.ts';
+import { CORNER, isOpen, markup, open, render, settle, stopAt, whenWaveEnds, type FABMenuParts } from './fab-menu.fixtures.ts';
+const out = (id: string, v: unknown) => { console.log('PROBE ' + server.browser + ' ' + id + ' ' + JSON.stringify(v)); };
+const r = (v: number) => Math.round(v * 100) / 100;
+const PLACE: Record<string, [number, number]> = { regular: [56, 16], medium: [80, 20], large: [96, 28] };
+const SIZES = ['regular', 'medium', 'large'] as const;
+const read = (p: FABMenuParts, z: number, rtl = false) => { const b = p.fab.getBoundingClientRect(); const c = getComputedStyle(p.fab); const m = p.menu.getBoundingClientRect(); return { w: r(b.width / z), h: r(b.height / z), r: r(parseFloat(c.borderTopLeftRadius)), n: Number(c.getPropertyValue('--_fab-menu-button-open')), off: r(Math.max(Math.abs(rtl ? b.left - m.left : b.right - m.right), Math.abs(b.top - m.top))) }; };
+type R = ReturnType<typeof read>;
+const flat = (f: R) => [f.w, f.h, f.r].join('/');
+/** How far a frame is from the line between the two ends at its number. */
+const miss = (f: R, size: string) => { const [s, c] = PLACE[size]!; return r(Math.max(Math.abs(f.w - (s + (56 - s) * f.n)), Math.abs(f.h - (s + (56 - s) * f.n)), Math.abs(f.r - (c + (28 - c) * f.n)))); };
+const wait = async (ms: number) => await new Promise((q) => { setTimeout(q, ms); });
+
+const hash = (d: Uint8ClampedArray) => { let h = 5381; for (const v of d) h = ((h * 33) ^ v) >>> 0; return h.toString(16); };
+const ic = (e: Element) => { const c = getComputedStyle(e); return Number(c.opacity).toFixed(3) + ',' + c.rotate; };
+for (const size of SIZES) for (const tonal of ['', 'tonal']) for (const way of ['opening', 'closing']) for (const order of ['rest', 'arrive', 'leave']) it([size, tonal, way, order].join(' '), async () => {
+  await hoverAway();
+  const p = await render('<div id="shot" style="position:fixed;right:0;bottom:0;width:240px;height:320px;background:#fff"></div>' + markup('size="' + size + '" ' + tonal + ' style="' + CORNER + '"'));
+  const shot = document.querySelector<HTMLElement>('#shot')!;
+  if (way === 'closing') await open(p);
+  const { right, top } = p.menu.getBoundingClientRect(); const at = [right - 20, top + 20] as const;
+  if (order !== 'arrive') await commands.pointerMove(...at, 1); else await hoverAway();
+  await wait(450); await settle(p);
+  const set = new Set<string>();
+  const seen = () => { for (const a of (p.menu.shadowRoot as ShadowRoot).getAnimations().concat(p.fab.getAnimations())) set.add((a as CSSTransition).transitionProperty + ':' + a.effect!.getTiming().duration); };
+  p.fab.addEventListener('transitionrun', () => { seen(); stopAt(p, 0); });
+  if (order === 'arrive') await commands.pointerMove(...at, 1);
+  await commands.pointerPress(...at); await commands.pointerRelease();
+  if (order === 'leave') await hoverAway();
+  await nextFrame(); await nextFrame(); await nextFrame();
+  const wave = p.fab.querySelector('.ripple')!.getAnimations({ subtree: true });
+  const waves = wave.map((a) => (a as CSSAnimation).animationName ?? '?').sort().join('+');
+  for (const a of wave) a.cancel();
+  const o: string[] = [];
+  for (const t of [0, 17, 34, 50, 84, 117, 150, 200, 250, 300, 350, 400]) {
+    stopAt(p, t); await nextFrame();
+    const c = getComputedStyle(p.fab); const b = p.fab.getBoundingClientRect(); const i = p.buttons[0]!.getBoundingClientRect();
+    o.push([t, b.width.toFixed(2), b.height.toFixed(2), parseFloat(c.borderTopLeftRadius).toFixed(2), Number(c.getPropertyValue('--_level')).toFixed(2), c.backgroundColor.replaceAll(' ', ''), ic(p.icon), ic(p.glyph), i.width.toFixed(1), hash((await capture(shot)).data)].join('/'));
+  }
+  out(['F', size, tonal || '-', way, order].join('_'), { waves, frames: o });
+});
+for (const size of SIZES) for (let k = 0; k < 3; k += 1) it('real ' + size + k, async () => {
+  const p = await render(markup('size="' + size + '" style="' + CORNER + '"')); await open(p); await wait(500);
+  const b = p.fab.getBoundingClientRect(); await commands.pointerMove(b.right - 20, b.top + 20, 1); await wait(200);
+  let t0 = 0; p.fab.addEventListener('click', () => { t0 = performance.now(); });
+  await commands.pointerPress(b.right - 20, b.top + 20); await commands.pointerRelease();
+  let none = 0; const w: number[] = []; let settled = 0;
+  while (p.layer.matches(':popover-open')) { await nextFrame(); const v = p.fab.getBoundingClientRect().width; w.push(r(v)); if (Number(getComputedStyle(p.icon).opacity) + Number(getComputedStyle(p.glyph).opacity) < 0.5) none += 1; settled = Number(getComputedStyle(p.icon).opacity) < 1 ? performance.now() - t0 : settled; }
+  out('real ' + size, { layerGone: Math.round(performance.now() - t0), iconsDone: Math.round(settled), without: none, end: p.fab.getBoundingClientRect().width });
+});

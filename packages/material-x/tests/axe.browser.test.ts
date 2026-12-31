@@ -80,6 +80,15 @@ function TABS_HTML(shown: number): string {
   return `<mx-tabs aria-label="Sections">${tabs}${panels}</mx-tabs>`;
 }
 
+/** Four items, of which a carousel in the fixture shows some. */
+function CAROUSEL_ITEMS(open: string): string {
+  const [tag] = open.split(' ');
+
+  return ['A', 'B', 'C', 'D']
+    .map((name) => `<${open}><span slot="label">${name}</span></${tag}>`)
+    .join('');
+}
+
 /** A rich tooltip's anchor, subhead, text and action. */
 const RICH_TOOLTIP_CONTENT =
   '<mx-button>Share</mx-button><span slot="subhead">Shared albums</span><span slot="supporting-text">Anyone with the link can add photos.</span><mx-button slot="action" color="text">Learn more</mx-button>';
@@ -100,6 +109,13 @@ function openSearchView(fixture: HTMLElement): void {
 const DIALOG_CONTENT =
   '<h2 slot="headline">Discard draft?</h2>Your changes will be lost.<mx-button slot="actions" color="text">Cancel</mx-button><mx-button slot="actions" color="text">Discard</mx-button>';
 
+/** A bottom sheet's list of actions. */
+const BOTTOM_SHEET_CONTENT =
+  '<mx-list><mx-list-button-item>Copy link</mx-list-button-item><mx-list-button-item>Email</mx-list-button-item></mx-list>';
+
+/** A side sheet's header, its text and its actions. */
+const SIDE_SHEET_CONTENT = `<mx-icon-button slot="back" color="standard" aria-label="Back">${ICON}</mx-icon-button><h2 slot="headline">Filters</h2><mx-icon-button slot="close" color="standard" aria-label="Close">${ICON}</mx-icon-button><p>Sort by date.</p><mx-button slot="actions">Save</mx-button><mx-button slot="actions" color="outlined">Cancel</mx-button>`;
+
 function openDialog(fixture: HTMLElement): void {
   fixture.querySelector('mx-dialog')!.showModal();
 }
@@ -111,6 +127,16 @@ function openSnackbar(fixture: HTMLElement): void {
 /** A named menu of two items and a disabled one, with a separator. */
 const MENU =
   '<mx-menu aria-label="Edit"><mx-menu-item>Cut</mx-menu-item><mx-menu-item>Copy</mx-menu-item><mx-divider role="separator"></mx-divider><mx-menu-item disabled>Paste</mx-menu-item></mx-menu>';
+/** A FAB menu of two items. */
+const FAB_MENU = `<mx-fab-menu aria-label="Actions">${ICON_SLOT}<mx-fab-menu-item>${ICON_SLOT}Edit</mx-fab-menu-item><mx-fab-menu-item>Share</mx-fab-menu-item></mx-fab-menu>`;
+
+function openFABMenu(fixture: HTMLElement): void {
+  fixture
+    .querySelector('mx-fab-menu')!
+    .shadowRoot!.querySelector<HTMLElement>('.fab')!
+    .click();
+}
+
 /** A family of its own, so the document's icon font renders the other icons. */
 const ARROW_FAMILY = 'Keyboard Arrow Down';
 const ARROW_STYLE = `style="--md-icon-font: ${ARROW_FAMILY}"`;
@@ -585,6 +611,13 @@ const ROWS: Readonly<Record<string, readonly Row[]>> = {
       html: '<mx-sortable-list><mx-list-button-item>A</mx-list-button-item><mx-list-button-item disabled>B</mx-list-button-item></mx-sortable-list>',
     },
   ],
+  'mx-fab-menu': [
+    { state: 'closed', html: FAB_MENU },
+    { state: 'open', html: FAB_MENU, change: openFABMenu },
+  ],
+  'mx-fab-menu-item': [
+    { state: 'in an open FAB menu', html: FAB_MENU, change: openFABMenu },
+  ],
   'mx-menu': [
     {
       state: 'closed',
@@ -604,6 +637,74 @@ const ROWS: Readonly<Record<string, readonly Row[]>> = {
       html: MENU,
       change(fixture) {
         fixture.querySelector('mx-menu')!.showPopover();
+      },
+    },
+  ],
+  'mx-bottom-sheet': [
+    {
+      state: 'open, modal, with a handle and a list',
+      html: `<mx-bottom-sheet handle handlelabel="Resize" aria-label="Share">${BOTTOM_SHEET_CONTENT}</mx-bottom-sheet>`,
+      change(fixture) {
+        fixture.querySelector('mx-bottom-sheet')!.showModal();
+      },
+    },
+    {
+      state: 'open, standard, without a handle',
+      html: `<mx-bottom-sheet aria-label="Share">${BOTTOM_SHEET_CONTENT}</mx-bottom-sheet>`,
+      change(fixture) {
+        fixture.querySelector('mx-bottom-sheet')!.show();
+      },
+    },
+  ],
+  'mx-carousel': [
+    {
+      state: 'with button items',
+      html: `<mx-carousel aria-label="Places" style="block-size: 200px">${CAROUSEL_ITEMS('mx-carousel-button-item')}</mx-carousel>`,
+    },
+    {
+      state: 'with plain items, a tab stop itself',
+      html: `<mx-carousel aria-label="Places" style="block-size: 200px">${CAROUSEL_ITEMS('mx-carousel-item')}</mx-carousel>`,
+    },
+    {
+      state: 'full-screen',
+      html: `<mx-carousel aria-label="Places" layout="full-screen" style="block-size: 200px">${CAROUSEL_ITEMS('mx-carousel-button-item')}</mx-carousel>`,
+    },
+  ],
+  'mx-carousel-item': [
+    {
+      state: 'uncontained',
+      html: `<mx-carousel aria-label="Places" layout="uncontained" style="block-size: 200px">${CAROUSEL_ITEMS('mx-carousel-item')}</mx-carousel>`,
+    },
+  ],
+  'mx-carousel-button-item': [
+    {
+      state: 'disabled',
+      html: `<mx-carousel aria-label="Places" style="block-size: 200px">${CAROUSEL_ITEMS('mx-carousel-button-item disabled')}</mx-carousel>`,
+    },
+  ],
+  'mx-carousel-link-item': [
+    {
+      state: 'enabled',
+      html: `<mx-carousel aria-label="Places" style="block-size: 200px">${CAROUSEL_ITEMS('mx-carousel-link-item href="#x"')}</mx-carousel>`,
+    },
+    {
+      state: 'disabled',
+      html: `<mx-carousel aria-label="Places" style="block-size: 200px">${CAROUSEL_ITEMS('mx-carousel-link-item href="#x" disabled')}</mx-carousel>`,
+    },
+  ],
+  'mx-side-sheet': [
+    {
+      state: 'open, modal, with a header and actions',
+      html: `<mx-side-sheet divider>${SIDE_SHEET_CONTENT}</mx-side-sheet>`,
+      change(fixture) {
+        fixture.querySelector('mx-side-sheet')!.showModal();
+      },
+    },
+    {
+      state: 'open, standard, detached',
+      html: `<mx-side-sheet detached>${SIDE_SHEET_CONTENT}</mx-side-sheet>`,
+      change(fixture) {
+        fixture.querySelector('mx-side-sheet')!.show();
       },
     },
   ],
@@ -638,6 +739,11 @@ const ROWS: Readonly<Record<string, readonly Row[]>> = {
     {
       state: 'open, around an icon button',
       html: `<mx-tooltip><mx-icon-button aria-label="Settings">${ICON}</mx-icon-button><span slot="supporting-text">Settings</span></mx-tooltip>`,
+      change: showTooltip,
+    },
+    {
+      state: 'open, around a text field with a supporting text',
+      html: `<mx-tooltip><mx-text-field>${LABEL_SLOT}<span slot="support">Required</span></mx-text-field><span slot="supporting-text">As on your card</span></mx-tooltip>`,
       change: showTooltip,
     },
   ],
@@ -730,6 +836,28 @@ const ROWS: Readonly<Record<string, readonly Row[]>> = {
     {
       state: 'in a select',
       html: `<mx-select value="Banana">${LABEL_SLOT}<mx-option>Apple</mx-option><mx-option>Banana</mx-option><mx-option disabled>Cherry</mx-option></mx-select>`,
+    },
+  ],
+  'mx-scroll-field': [
+    {
+      state: 'with aria-label',
+      html: '<mx-scroll-field value="40" aria-label="Weight"></mx-scroll-field>',
+    },
+    {
+      state: 'with a value text',
+      html: '<mx-scroll-field value="40" aria-label="Weight" aria-valuetext="40 kilograms"></mx-scroll-field>',
+    },
+    {
+      state: 'typed',
+      html: '<mx-scroll-field mode="input" value="40" aria-label="Weight"></mx-scroll-field>',
+    },
+    {
+      state: 'typed, with an error',
+      html: '<mx-scroll-field mode="input" value="40" error aria-label="Weight"></mx-scroll-field>',
+    },
+    {
+      state: 'disabled',
+      html: '<mx-scroll-field value="40" disabled aria-label="Weight"></mx-scroll-field>',
     },
   ],
   'mx-slider': [

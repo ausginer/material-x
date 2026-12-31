@@ -2,11 +2,11 @@
 export type Seed = Readonly<{
   id: string;
   name: string;
-  /** The seed colour, as the board labels it. */
+  /** The seed color, as the board labels it. */
   hex: string;
 }>;
 
-/** A variant of the picker, which the colour library names a scheme. */
+/** A variant of the picker, which the color library names a scheme. */
 export type Variant = Readonly<{
   id: string;
   label: string;
@@ -28,7 +28,7 @@ export const VARIANTS: readonly Variant[] = [
 
 /**
  * The starting selection, which reproduces the default theme: Green under
- * _Tonal spot_ and the 2021 colour specification gives the export's light
+ * _Tonal spot_ and the 2021 color specification gives the export's light
  * and dark schemes role by role (`repo:RD-170` property 3).
  */
 export const STARTING_SEED = 'green';
@@ -37,7 +37,14 @@ export const STARTING_VARIANT = 'tonal-spot';
 /** The `localStorage` key of the picked theme. */
 export const THEME_KEY = 'mx-site-theme';
 
-/** The key of a scheme in the generated schemes. */
-export function schemeKey(seed: string, variant: string): string {
-  return `${seed}/${variant}`;
+/** The id of the style element that holds the picked theme's colors. */
+export const PICKED_THEME_ID = 'picked-theme';
+
+/** The key of a project's scheme in the generated schemes. */
+export function schemeKey(
+  project: string,
+  seed: string,
+  variant: string,
+): string {
+  return `${project}/${seed}/${variant}`;
 }

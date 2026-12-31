@@ -1,0 +1,187 @@
+The repair of the feature proof's reviewer-1, the tree of 2ee536dc2, on main at 994d493ea, 2026-12-28.
+The ruling's probe, ../probes/feature-proof-ruling.browser.test.ts.txt, and the feature proof's,
+../../reviews/tabs-scroll-1/probes/first-position.browser.test.ts.txt, copied to packages/material-x/tests/tabs/, one engine at a time.
+In Firefox, the feature proof's case b reads the bar before the container does in the same frame: see the last section.
+
+#### chromium
+
+== the ruling's probe
+tabs 1 the row's steps before the first draw {"at":1093,"cut":[0,0]}
+tabs 1 the row's steps after the first draw {"at":0,"cut":[0,1093]}
+tabs 2 hidden, appended, former deselected 0 frames later, then drawn {"at":1093,"cut":[0,0]}
+tabs 2 hidden, appended, former deselected 1 frames later, then drawn {"at":1093,"cut":[0,0]}
+tabs 2 layout, appended, former deselected 0 frames later, then drawn {"at":1093,"cut":[0,0]}
+tabs 2 layout, appended, former deselected 1 frames later, then drawn {"at":1093,"cut":[0,0]}
+tabs 3 the page selects tab 15 and then deselects tab 0, before the first draw {"cut":[0,0]}
+tabs 3 the page selects tab 15 and then deselects tab 0, after the first draw {"cut":[0,0]}
+tabs 4 former deselected, unselected tab appended, then tab 2 selected {"former":64,"added":546,"own":302,"from":"translateX(-237.891px) scaleX(0.902703)"}
+tabs 4 former deselected, selected tab appended, then tab 2 selected {"former":64,"added":546,"own":302,"from":"translateX(-237.891px) scaleX(0.902703)"}
+link-tabs 1 the row's steps before the first draw {"at":1093,"cut":[0,0]}
+link-tabs 1 the row's steps after the first draw {"at":0,"cut":[0,1093]}
+link-tabs 2 hidden, appended, former deselected 0 frames later, then drawn {"at":1093,"cut":[0,0]}
+link-tabs 2 hidden, appended, former deselected 1 frames later, then drawn {"at":1093,"cut":[0,0]}
+link-tabs 2 layout, appended, former deselected 0 frames later, then drawn {"at":1093,"cut":[0,0]}
+link-tabs 2 layout, appended, former deselected 1 frames later, then drawn {"at":1093,"cut":[0,0]}
+link-tabs 3 the page selects tab 15 and then deselects tab 0, before the first draw {"cut":[0,0]}
+link-tabs 3 the page selects tab 15 and then deselects tab 0, after the first draw {"cut":[0,0]}
+link-tabs 4 former deselected, unselected tab appended, then tab 2 selected {"former":64,"added":546,"own":302,"from":"translateX(-237.891px) scaleX(0.902703)"}
+link-tabs 4 former deselected, selected tab appended, then tab 2 selected {"former":64,"added":546,"own":302,"from":"translateX(-237.891px) scaleX(0.902703)"}
+
+== the feature proof's probe
+tabs a hidden bar, former deselected, selected tab appended, then shown; deselect-first {"cut":[0,0],"at":1093}
+tabs k fixed bar, former deselected, selected tab appended, then scrollable; deselect-first {"cut":[0,0],"at":1093}
+tabs a hidden bar, former deselected, selected tab appended, then shown; append-first {"cut":[0,0],"at":1093}
+tabs k fixed bar, former deselected, selected tab appended, then scrollable; append-first {"cut":[0,0],"at":1093}
+tabs m as k, 30 frames later the page removes the unselected first tab {"before":1093,"after":1026,"cut":[0,0]}
+tabs n control: as c, then the page removes the first tab {"before":0,"after":0}
+tabs control: former REMOVED, selected appended, then scrollable {"cut":[0,0],"at":1026}
+tabs b state of the existing append row (before the first draw) {"before":0,"cut":[0,0],"at":1093}
+tabs c after the first frame, selected appended (must stay 0) {"cut":[0,1093],"at":0}
+tabs e smooth, first selection after-draw {"first":[0,0],"next":[[0,0],[0,0],[0,0],[0,0]],"end":[0,0]}
+tabs e smooth, first selection same-task {"first":[0,0],"next":[[0,0],[0,0],[0,0],[0,0]],"end":[0,0]}
+tabs g scrolled before it had a selected tab, then appended ltr {"first":100,"later":100,"cut":[0,993]}
+tabs i a later selection of a wide tab ltr {"cut":[0,255]}
+tabs g scrolled before it had a selected tab, then appended rtl {"first":-100,"later":-100,"cut":[993,0]}
+tabs i a later selection of a wide tab rtl {"cut":[255,0]}
+link-tabs a hidden bar, former deselected, selected tab appended, then shown; deselect-first {"cut":[0,0],"at":1093}
+link-tabs k fixed bar, former deselected, selected tab appended, then scrollable; deselect-first {"cut":[0,0],"at":1093}
+link-tabs a hidden bar, former deselected, selected tab appended, then shown; append-first {"cut":[0,0],"at":1093}
+link-tabs k fixed bar, former deselected, selected tab appended, then scrollable; append-first {"cut":[0,0],"at":1093}
+link-tabs m as k, 30 frames later the page removes the unselected first tab {"before":1093,"after":1026,"cut":[0,0]}
+link-tabs n control: as c, then the page removes the first tab {"before":0,"after":0}
+link-tabs control: former REMOVED, selected appended, then scrollable {"cut":[0,0],"at":1026}
+link-tabs b state of the existing append row (before the first draw) {"before":0,"cut":[0,0],"at":1093}
+link-tabs c after the first frame, selected appended (must stay 0) {"cut":[0,1093],"at":0}
+link-tabs e smooth, first selection after-draw {"first":[0,0],"next":[[0,0],[0,0],[0,0],[0,0]],"end":[0,0]}
+link-tabs e smooth, first selection same-task {"first":[0,0],"next":[[0,0],[0,0],[0,0],[0,0]],"end":[0,0]}
+link-tabs g scrolled before it had a selected tab, then appended ltr {"first":100,"later":100,"cut":[0,993]}
+link-tabs i a later selection of a wide tab ltr {"cut":[0,255]}
+link-tabs g scrolled before it had a selected tab, then appended rtl {"first":-100,"later":-100,"cut":[993,0]}
+link-tabs i a later selection of a wide tab rtl {"cut":[255,0]}
+
+#### firefox
+
+== the ruling's probe
+tabs 1 the row's steps before the first draw {"at":1093,"cut":[0,0]}
+tabs 1 the row's steps after the first draw {"at":0,"cut":[0,1092]}
+tabs 2 hidden, appended, former deselected 0 frames later, then drawn {"at":1093,"cut":[0,0]}
+tabs 2 hidden, appended, former deselected 1 frames later, then drawn {"at":1093,"cut":[0,0]}
+tabs 2 layout, appended, former deselected 0 frames later, then drawn {"at":1093,"cut":[0,0]}
+tabs 2 layout, appended, former deselected 1 frames later, then drawn {"at":1093,"cut":[0,0]}
+tabs 3 the page selects tab 15 and then deselects tab 0, before the first draw {"cut":[0,0]}
+tabs 3 the page selects tab 15 and then deselects tab 0, after the first draw {"cut":[0,0]}
+tabs 4 former deselected, unselected tab appended, then tab 2 selected {"former":64,"added":546,"own":302,"from":"translateX(-237.883px) scaleX(0.90273)"}
+tabs 4 former deselected, selected tab appended, then tab 2 selected {"former":64,"added":546,"own":302,"from":"translateX(-237.883px) scaleX(0.90273)"}
+link-tabs 1 the row's steps before the first draw {"at":1093,"cut":[0,0]}
+link-tabs 1 the row's steps after the first draw {"at":0,"cut":[0,1092]}
+link-tabs 2 hidden, appended, former deselected 0 frames later, then drawn {"at":1093,"cut":[0,0]}
+link-tabs 2 hidden, appended, former deselected 1 frames later, then drawn {"at":1093,"cut":[0,0]}
+link-tabs 2 layout, appended, former deselected 0 frames later, then drawn {"at":1093,"cut":[0,0]}
+link-tabs 2 layout, appended, former deselected 1 frames later, then drawn {"at":1093,"cut":[0,0]}
+link-tabs 3 the page selects tab 15 and then deselects tab 0, before the first draw {"cut":[0,0]}
+link-tabs 3 the page selects tab 15 and then deselects tab 0, after the first draw {"cut":[0,0]}
+link-tabs 4 former deselected, unselected tab appended, then tab 2 selected {"former":64,"added":546,"own":302,"from":"translateX(-237.883px) scaleX(0.90273)"}
+link-tabs 4 former deselected, selected tab appended, then tab 2 selected {"former":64,"added":546,"own":302,"from":"translateX(-237.883px) scaleX(0.90273)"}
+
+== the feature proof's probe
+tabs a hidden bar, former deselected, selected tab appended, then shown; deselect-first {"cut":[0,0],"at":1092.7667236328125}
+tabs k fixed bar, former deselected, selected tab appended, then scrollable; deselect-first {"cut":[0,0],"at":1092.7667236328125}
+tabs a hidden bar, former deselected, selected tab appended, then shown; append-first {"cut":[0,0],"at":1092.7667236328125}
+tabs k fixed bar, former deselected, selected tab appended, then scrollable; append-first {"cut":[0,0],"at":1092.7667236328125}
+tabs m as k, 30 frames later the page removes the unselected first tab {"before":1092.7667236328125,"after":1025.800048828125,"cut":[0,0]}
+tabs n control: as c, then the page removes the first tab {"before":0,"after":0}
+tabs control: former REMOVED, selected appended, then scrollable {"cut":[0,0],"at":1025.800048828125}
+tabs b state of the existing append row (before the first draw) {"before":0,"cut":[0,1092],"at":0}
+tabs c after the first frame, selected appended (must stay 0) {"cut":[0,1092],"at":0}
+tabs e smooth, first selection after-draw {"first":[0,0],"next":[[0,0],[0,0],[0,0],[0,0]],"end":[0,0]}
+tabs e smooth, first selection same-task {"first":[0,0],"next":[[0,0],[0,0],[0,0],[0,0]],"end":[0,0]}
+tabs g scrolled before it had a selected tab, then appended ltr {"first":100,"later":100,"cut":[0,992]}
+tabs i a later selection of a wide tab ltr {"cut":[0,255]}
+tabs g scrolled before it had a selected tab, then appended rtl {"first":-100,"later":-100,"cut":[992,0]}
+tabs i a later selection of a wide tab rtl {"cut":[255,0]}
+link-tabs a hidden bar, former deselected, selected tab appended, then shown; deselect-first {"cut":[0,0],"at":1092.7667236328125}
+link-tabs k fixed bar, former deselected, selected tab appended, then scrollable; deselect-first {"cut":[0,0],"at":1092.7667236328125}
+link-tabs a hidden bar, former deselected, selected tab appended, then shown; append-first {"cut":[0,0],"at":1092.7667236328125}
+link-tabs k fixed bar, former deselected, selected tab appended, then scrollable; append-first {"cut":[0,0],"at":1092.7667236328125}
+link-tabs m as k, 30 frames later the page removes the unselected first tab {"before":1092.7667236328125,"after":1025.800048828125,"cut":[0,0]}
+link-tabs n control: as c, then the page removes the first tab {"before":0,"after":0}
+link-tabs control: former REMOVED, selected appended, then scrollable {"cut":[0,0],"at":1025.800048828125}
+link-tabs b state of the existing append row (before the first draw) {"before":0,"cut":[0,1092],"at":0}
+link-tabs c after the first frame, selected appended (must stay 0) {"cut":[0,1092],"at":0}
+link-tabs e smooth, first selection after-draw {"first":[0,0],"next":[[0,0],[0,0],[0,0],[0,0]],"end":[0,0]}
+link-tabs e smooth, first selection same-task {"first":[0,0],"next":[[0,0],[0,0],[0,0],[0,0]],"end":[0,0]}
+link-tabs g scrolled before it had a selected tab, then appended ltr {"first":100,"later":100,"cut":[0,992]}
+link-tabs i a later selection of a wide tab ltr {"cut":[0,255]}
+link-tabs g scrolled before it had a selected tab, then appended rtl {"first":-100,"later":-100,"cut":[992,0]}
+link-tabs i a later selection of a wide tab rtl {"cut":[255,0]}
+
+#### webkit
+
+== the ruling's probe
+tabs 1 the row's steps before the first draw {"at":1093,"cut":[0,0]}
+tabs 1 the row's steps after the first draw {"at":0,"cut":[0,1093]}
+tabs 2 hidden, appended, former deselected 0 frames later, then drawn {"at":1093,"cut":[0,0]}
+tabs 2 hidden, appended, former deselected 1 frames later, then drawn {"at":1093,"cut":[0,0]}
+tabs 2 layout, appended, former deselected 0 frames later, then drawn {"at":1093,"cut":[0,0]}
+tabs 2 layout, appended, former deselected 1 frames later, then drawn {"at":1093,"cut":[0,0]}
+tabs 3 the page selects tab 15 and then deselects tab 0, before the first draw {"cut":[0,0]}
+tabs 3 the page selects tab 15 and then deselects tab 0, after the first draw {"cut":[0,0]}
+tabs 4 former deselected, unselected tab appended, then tab 2 selected {"former":64,"added":546,"own":302,"from":"translateX(-237.890625px) scaleX(0.902703)"}
+tabs 4 former deselected, selected tab appended, then tab 2 selected {"former":64,"added":546,"own":302,"from":"translateX(-237.890625px) scaleX(0.902703)"}
+link-tabs 1 the row's steps before the first draw {"at":1093,"cut":[0,0]}
+link-tabs 1 the row's steps after the first draw {"at":0,"cut":[0,1093]}
+link-tabs 2 hidden, appended, former deselected 0 frames later, then drawn {"at":1093,"cut":[0,0]}
+link-tabs 2 hidden, appended, former deselected 1 frames later, then drawn {"at":1093,"cut":[0,0]}
+link-tabs 2 layout, appended, former deselected 0 frames later, then drawn {"at":1093,"cut":[0,0]}
+link-tabs 2 layout, appended, former deselected 1 frames later, then drawn {"at":1093,"cut":[0,0]}
+link-tabs 3 the page selects tab 15 and then deselects tab 0, before the first draw {"cut":[0,0]}
+link-tabs 3 the page selects tab 15 and then deselects tab 0, after the first draw {"cut":[0,0]}
+link-tabs 4 former deselected, unselected tab appended, then tab 2 selected {"former":64,"added":546,"own":302,"from":"translateX(-237.890625px) scaleX(0.902703)"}
+link-tabs 4 former deselected, selected tab appended, then tab 2 selected {"former":64,"added":546,"own":302,"from":"translateX(-237.890625px) scaleX(0.902703)"}
+
+== the feature proof's probe
+tabs a hidden bar, former deselected, selected tab appended, then shown; deselect-first {"cut":[0,0],"at":1093}
+tabs k fixed bar, former deselected, selected tab appended, then scrollable; deselect-first {"cut":[0,0],"at":1093}
+tabs a hidden bar, former deselected, selected tab appended, then shown; append-first {"cut":[0,0],"at":1093}
+tabs k fixed bar, former deselected, selected tab appended, then scrollable; append-first {"cut":[0,0],"at":1093}
+tabs m as k, 30 frames later the page removes the unselected first tab {"before":1093,"after":1026,"cut":[0,0]}
+tabs n control: as c, then the page removes the first tab {"before":0,"after":0}
+tabs control: former REMOVED, selected appended, then scrollable {"cut":[0,0],"at":1026}
+tabs b state of the existing append row (before the first draw) {"before":0,"cut":[0,0],"at":1093}
+tabs c after the first frame, selected appended (must stay 0) {"cut":[0,1093],"at":0}
+tabs e smooth, first selection after-draw {"first":[0,0],"next":[[0,0],[0,0],[0,0],[0,0]],"end":[0,0]}
+tabs e smooth, first selection same-task {"first":[0,0],"next":[[0,0],[0,0],[0,0],[0,0]],"end":[0,0]}
+tabs g scrolled before it had a selected tab, then appended ltr {"first":100,"later":100,"cut":[0,993]}
+tabs i a later selection of a wide tab ltr {"cut":[0,255]}
+tabs g scrolled before it had a selected tab, then appended rtl {"first":-100,"later":-100,"cut":[993,0]}
+tabs i a later selection of a wide tab rtl {"cut":[255,0]}
+link-tabs a hidden bar, former deselected, selected tab appended, then shown; deselect-first {"cut":[0,0],"at":1093}
+link-tabs k fixed bar, former deselected, selected tab appended, then scrollable; deselect-first {"cut":[0,0],"at":1093}
+link-tabs a hidden bar, former deselected, selected tab appended, then shown; append-first {"cut":[0,0],"at":1093}
+link-tabs k fixed bar, former deselected, selected tab appended, then scrollable; append-first {"cut":[0,0],"at":1093}
+link-tabs m as k, 30 frames later the page removes the unselected first tab {"before":1093,"after":1026,"cut":[0,0]}
+link-tabs n control: as c, then the page removes the first tab {"before":0,"after":0}
+link-tabs control: former REMOVED, selected appended, then scrollable {"cut":[0,0],"at":1026}
+link-tabs b state of the existing append row (before the first draw) {"before":0,"cut":[0,0],"at":1093}
+link-tabs c after the first frame, selected appended (must stay 0) {"cut":[0,1093],"at":0}
+link-tabs e smooth, first selection after-draw {"first":[0,0],"next":[[0,0],[0,0],[0,0],[0,0]],"end":[0,0]}
+link-tabs e smooth, first selection same-task {"first":[0,0],"next":[[0,0],[0,0],[0,0],[0,0]],"end":[0,0]}
+link-tabs g scrolled before it had a selected tab, then appended ltr {"first":100,"later":100,"cut":[0,993]}
+link-tabs i a later selection of a wide tab ltr {"cut":[0,255]}
+link-tabs g scrolled before it had a selected tab, then appended rtl {"first":-100,"later":-100,"cut":[993,0]}
+link-tabs i a later selection of a wide tab rtl {"cut":[255,0]}
+
+#### ../probes/first-frame-order.browser.test.ts.txt: case b, read early and late in the frame that is drawn next
+
+== chromium
+tabs {"early":{"frames":0,"at":1093,"cut":[0,0]},"late":{"frames":0,"at":1093,"cut":[0,0]},"errors":[]}
+link-tabs {"early":{"frames":0,"at":1093,"cut":[0,0]},"late":{"frames":0,"at":1093,"cut":[0,0]},"errors":[]}
+      Tests  2 passed (2)
+== firefox
+tabs {"early":{"frames":0,"at":0,"cut":[0,1092]},"late":{"frames":0,"at":1093,"cut":[0,0]},"errors":[]}
+link-tabs {"early":{"frames":0,"at":0,"cut":[0,1092]},"late":{"frames":0,"at":1093,"cut":[0,0]},"errors":[]}
+      Tests  2 passed (2)
+== webkit
+tabs {"early":{"frames":0,"at":1093,"cut":[0,0]},"late":{"frames":0,"at":1093,"cut":[0,0]},"errors":[]}
+link-tabs {"early":{"frames":0,"at":1093,"cut":[0,0]},"late":{"frames":0,"at":1093,"cut":[0,0]},"errors":[]}
+      Tests  2 passed (2)

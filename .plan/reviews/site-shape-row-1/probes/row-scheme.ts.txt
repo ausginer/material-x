@@ -1,0 +1,17 @@
+/** In forced colours, whether a color-scheme that a stylesheet gives the shape row takes effect, at the start and after the bar's Dark switch. */
+import { DIST, ENGINE, launchBrowser, openPage, waitForChrome } from '<root>/packages/site/tests/support/site.ts';
+import { serveSite } from '<root>/packages/site/tests/support/serve.ts';
+const [browser, server] = await Promise.all([launchBrowser(), serveSite(DIST)]);
+console.log(ENGINE, browser.version());
+const RULES = { 'no rule': '', 'color-scheme: light dark on the row': '.home-shapes{color-scheme:light dark}', 'color-scheme: dark on the row': '.home-shapes{color-scheme:dark}', "the row has the switch's scheme": ':root[data-scheme="light"] .home-shapes{color-scheme:light}:root[data-scheme="dark"] .home-shapes{color-scheme:dark}' };
+for (const colorScheme of ['light', 'dark'] as const) for (const [name, css] of Object.entries(RULES)) {
+  const page = await openPage(browser, { viewport: { width: 1280, height: 900 }, colorScheme, forcedColors: 'active' });
+  await page.goto(server.url); await waitForChrome(page);
+  if (css) await page.addStyleTag({ content: css });
+  const read = () => page.evaluate(() => { const row = document.querySelector('.home-shapes')!; const cs = getComputedStyle; return { rootAttributes: document.documentElement.getAttributeNames().map((n) => n + '=' + document.documentElement.getAttribute(n)).join(' '), forced: matchMedia('(forced-colors: active)').matches, root: cs(document.documentElement).colorScheme, row: cs(row).colorScheme, body: cs(document.body).backgroundColor, first: cs(row.firstElementChild!).backgroundColor }; });
+  console.log(ENGINE, 'emulated', colorScheme, '|', name, '|', JSON.stringify(await read()));
+  await page.locator('.recolour').getByText('Dark', { exact: true }).click(); await page.waitForTimeout(500);
+  console.log(ENGINE, '  after the Dark switch', JSON.stringify(await read()));
+  await page.context().close();
+}
+await Promise.all([browser.close(), server.close()]);

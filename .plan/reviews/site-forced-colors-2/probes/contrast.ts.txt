@@ -1,0 +1,31 @@
+import { resolve } from 'node:path';
+import { chromium, firefox } from 'playwright';
+import { PNG } from 'pngjs';
+import { serveSite } from './tests/support/serve.ts';
+const [engine = 'chromium'] = process.argv.slice(2);
+const browser = await (engine === 'firefox' ? firefox.launch() : chromium.launch({ channel: 'chromium' }));
+const server = await serveSite(resolve('v/head'));
+const lum = (p: number[]) => { const [r, g, b] = p.map((c) => { const v = c / 255; return v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; }); return 0.2126 * r! + 0.7152 * g! + 0.0722 * b!; };
+console.log('==', engine, browser.version());
+try {
+  for (const forcedColors of ['active', 'none'] as const) for (const colorScheme of ['light', 'dark'] as const) {
+    const c = await browser.newContext({ reducedMotion: 'reduce', colorScheme, forcedColors, deviceScaleFactor: 1, viewport: { width: 1280, height: 900 } });
+    await c.route(({ hostname }) => hostname !== '127.0.0.1', (r) => r.abort());
+    const p = await c.newPage(); await p.goto(server.url); await p.waitForTimeout(1500);
+    const inputs = p.locator('.recolour .swatch input'), s = p.locator('.recolour .swatch');
+    // The shape's drawn colour at (14, 14), an empty place beside the white tick.
+    const read = async (i: number) => { const b = (await s.nth(i).boundingBox())!; const d = PNG.sync.read(await p.screenshot({ clip: { x: b.x + 14, y: b.y + 14, width: 1, height: 1 } })).data; const px = [...d.subarray(0, 3)]; return px.map((v) => v.toString(16).padStart(2, '0')).join('') + ' ' + (1.05 / (lum(px) + 0.05)).toFixed(3); };
+    for (let i = 0; i < 4; i++) {
+      await inputs.nth(i).click(); await p.waitForTimeout(500);
+      await p.evaluate(() => (document.activeElement as HTMLElement)?.blur()); await p.mouse.move(2, 2); await p.waitForTimeout(150);
+      const rest = await read(i);
+      await s.nth(i).hover(); await p.waitForTimeout(150); const hover = await read(i);
+      await p.mouse.down(); await p.waitForTimeout(150); const press = await read(i); await p.mouse.up(); await p.mouse.move(2, 2);
+      // Reach it with the arrow keys, from the one before.
+      await inputs.nth((i + 3) % 4).focus(); await p.keyboard.press('ArrowRight'); await p.waitForTimeout(500);
+      const key = await read(i);
+      console.log('forced', forcedColors, colorScheme, 'chosen', await inputs.nth(i).getAttribute('aria-label'), '| rest', rest, '| hover', hover, '| pressed', press, '| arrow key', key, '| checked', await inputs.nth(i).isChecked(), await p.evaluate(() => matchMedia('(forced-colors: active)').matches));
+    }
+    await c.close();
+  }
+} finally { await browser.close(); await server.close(); }

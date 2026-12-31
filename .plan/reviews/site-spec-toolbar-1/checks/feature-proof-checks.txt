@@ -1,0 +1,359 @@
+The feature proof of #915, 2026-12-21, at a8f0039d2 (repo/site-spec-toolbar-1, slot k).
+Commands are run from packages/site. Mutations and probes: probes/*.txt beside this file.
+
+== 1. The affected files, unmutated, Chromium, the package's own config ==
+MX_TEST_ENGINES=chromium aube exec just test spec-page snapshot components.node
+(rows/spec-page, rows/snapshot, tests/snapshot, rows/snapshot-fixture, rows/snapshot-rest, rows/components)
+ Test Files  6 passed (6)
+      Tests  380 passed (380)
+
+== 2. CI: verify 50882802578 on a8f0039d2, conclusion success ==
+Every job passed: static, docs, measurements, chromium (398 files), firefox (284 files, 3 skipped), webkit (283 files, 4 skipped).
+The affected files in the engine jobs:
+== 157059097158
+ ✓  rows/site/firefox  tests/rows/spec-page.node.test.ts (72 tests | 1 skipped) 81727ms
+ ✓  rows/site/firefox  tests/rows/snapshot-fixture.node.test.ts (54 tests | 2 skipped) 36045ms
+ ✓  rows/site/firefox  tests/rows/components.node.test.ts (144 tests | 2 skipped) 329777ms
+ ✓  rows/site/firefox  tests/rows/snapshot.node.test.ts (68 tests) 76173ms
+ ✓  rows/site/firefox  tests/rows/snapshot-rest.node.test.ts (10 tests) 8962ms
+ ✓  rows/site/firefox  tests/rows/page-change.node.test.ts (4 tests | 3 skipped) 2507ms
+== 157059097249
+ ✓  rows/site/webkit  tests/rows/spec-page.node.test.ts (72 tests | 1 skipped) 99056ms
+ ✓  rows/site/webkit  tests/rows/snapshot-fixture.node.test.ts (54 tests | 2 skipped) 34425ms
+ ✓  rows/site/webkit  tests/rows/components.node.test.ts (144 tests | 2 skipped) 452949ms
+ ✓  rows/site/webkit  tests/rows/snapshot.node.test.ts (68 tests) 103241ms
+ ✓  rows/site/webkit  tests/rows/snapshot-rest.node.test.ts (10 tests) 8403ms
+ ✓  rows/site/webkit  tests/rows/page-change.node.test.ts (4 tests) 10749ms
+spec-page's skipped row in firefox and webkit is TB1's accessibility row, which runs in Chromium only.
+
+== 3. Mutations ==
+probes/mutate.mjs.txt applies one mutation to the source, runs "aube exec just build", then the TB rows
+(-t TB on spec-page and snapshot.node) once per engine, one engine at a time, and restores the file.
+It runs vitest with probes/vitest.config.ts.txt, the site's projects with a global setup that provides
+the builds' outputs as null in place of the 13 builds, so the rows read the one build that the driver made.
+Rows that read the fixture builds' failure outputs (PL-7's "a build that fails", CC11) fail under that
+setup in every run, mutated or not; they aren't TB rows and are left out of the readings.
+"none" is the unmutated head under the same setup.
+
+== none == build exit 0 53s
+-- chromium exit 0
+ Test Files  2 passed | 1 skipped (3)
+      Tests  22 passed | 150 skipped (172)
+
+== ariaLabel == build exit 0 57s
+-- chromium exit 1
+     × should be a toolbar named Page tools, with a group named View in it 818ms
+ Test Files  1 failed | 1 passed | 1 skipped (3)
+      Tests  1 failed | 21 passed | 150 skipped (172)
+
+DONE none,ariaLabel
+
+== viewLabel == build exit 0 58s
+-- chromium exit 1
+     × should be a toolbar named Page tools, with a group named View in it 564ms
+ Test Files  1 failed | 1 passed | 1 skipped (3)
+      Tests  1 failed | 21 passed | 150 skipped (172)
+-- firefox exit 0
+ Test Files  2 passed (2)
+      Tests  21 passed | 119 skipped (140)
+-- webkit exit 0
+ Test Files  2 passed (2)
+      Tests  21 passed | 119 skipped (140)
+
+== div == build exit 0 56s
+-- chromium exit 1
+     × should keep the focus on the toolbar's download across the upgrade, and leave the actions one tab stop, with the containers defined first 555ms
+     × should keep the focus on the toolbar's download across the upgrade, and leave the actions one tab stop, with the items defined first 536ms
+     × should hold the choice, Copy as Markdown, the download and Original on each page, in one toolbar 99ms
+     × should be a toolbar named Page tools, with a group named View in it 588ms
+     × should be one row at 1280px, with the choice at its start and the actions together at its end 418ms
+     × should wrap onto rows 8px apart at 360px, each from the toolbar's start, with every control whole 529ms
+     × should wrap onto rows 8px apart at 600px, each from the toolbar's start, with every control whole 664ms
+     × should wrap onto rows 8px apart at 840px, each from the toolbar's start, with every control whole 714ms
+     × should take Tab from the breadcrumbs to the choice, the actions and the article, one stop each 618ms
+     × should move from Copy as Markdown to the download and to Original with ArrowRight 513ms
+ Test Files  2 failed | 1 skipped (3)
+      Tests  10 failed | 12 passed | 150 skipped (172)
+-- firefox exit 1
+     × should keep the focus on the toolbar's download across the upgrade, and leave the actions one tab stop, with the containers defined first 678ms
+     × should keep the focus on the toolbar's download across the upgrade, and leave the actions one tab stop, with the items defined first 700ms
+     × should hold the choice, Copy as Markdown, the download and Original on each page, in one toolbar 130ms
+     × should be one row at 1280px, with the choice at its start and the actions together at its end 2249ms
+     × should wrap onto rows 8px apart at 360px, each from the toolbar's start, with every control whole 938ms
+     × should wrap onto rows 8px apart at 600px, each from the toolbar's start, with every control whole 719ms
+     × should wrap onto rows 8px apart at 840px, each from the toolbar's start, with every control whole 668ms
+     × should take Tab from the breadcrumbs to the choice, the actions and the article, one stop each 684ms
+     × should move from Copy as Markdown to the download and to Original with ArrowRight 565ms
+ Test Files  2 failed (2)
+      Tests  9 failed | 12 passed | 119 skipped (140)
+-- webkit exit 1
+     × should keep the focus on the toolbar's download across the upgrade, and leave the actions one tab stop, with the containers defined first 811ms
+     × should keep the focus on the toolbar's download across the upgrade, and leave the actions one tab stop, with the items defined first 832ms
+     × should hold the choice, Copy as Markdown, the download and Original on each page, in one toolbar 81ms
+     × should be one row at 1280px, with the choice at its start and the actions together at its end 829ms
+     × should wrap onto rows 8px apart at 360px, each from the toolbar's start, with every control whole 708ms
+     × should wrap onto rows 8px apart at 600px, each from the toolbar's start, with every control whole 837ms
+     × should wrap onto rows 8px apart at 840px, each from the toolbar's start, with every control whole 930ms
+     × should take Tab from the breadcrumbs to the choice, the actions and the article, one stop each 644ms
+     × should move from Copy as Markdown to the download and to Original with ArrowRight 704ms
+ Test Files  2 failed (2)
+      Tests  9 failed | 12 passed | 119 skipped (140)
+
+== nowrap == build exit 0 63s
+-- chromium exit 1
+     × should wrap onto rows 8px apart at 360px, each from the toolbar's start, with every control whole 450ms
+     × should wrap onto rows 8px apart at 600px, each from the toolbar's start, with every control whole 483ms
+     × should wrap onto rows 8px apart at 840px, each from the toolbar's start, with every control whole 543ms
+     × should keep every control whole in the toolbar at 320px 588ms
+ Test Files  1 failed | 1 passed | 1 skipped (3)
+      Tests  4 failed | 18 passed | 150 skipped (172)
+-- firefox exit 1
+     × should wrap onto rows 8px apart at 360px, each from the toolbar's start, with every control whole 682ms
+     × should wrap onto rows 8px apart at 600px, each from the toolbar's start, with every control whole 756ms
+     × should wrap onto rows 8px apart at 840px, each from the toolbar's start, with every control whole 856ms
+     × should keep every control whole in the toolbar at 320px 992ms
+ Test Files  1 failed | 1 passed (2)
+      Tests  4 failed | 17 passed | 119 skipped (140)
+-- webkit exit 1
+     × should wrap onto rows 8px apart at 360px, each from the toolbar's start, with every control whole 907ms
+     × should wrap onto rows 8px apart at 600px, each from the toolbar's start, with every control whole 765ms
+     × should wrap onto rows 8px apart at 840px, each from the toolbar's start, with every control whole 887ms
+     × should keep every control whole in the toolbar at 320px 732ms
+ Test Files  1 failed | 1 passed (2)
+      Tests  4 failed | 17 passed | 119 skipped (140)
+
+== nospace == build exit 0 63s
+-- chromium exit 1
+     × should be one row at 1280px, with the choice at its start and the actions together at its end 640ms
+ Test Files  1 failed | 1 passed | 1 skipped (3)
+      Tests  1 failed | 21 passed | 150 skipped (172)
+-- firefox exit 1
+     × should be one row at 1280px, with the choice at its start and the actions together at its end 3821ms
+ Test Files  1 failed | 1 passed (2)
+      Tests  1 failed | 20 passed | 119 skipped (140)
+-- webkit exit 1
+     × should be one row at 1280px, with the choice at its start and the actions together at its end 1097ms
+ Test Files  1 failed | 1 passed (2)
+      Tests  1 failed | 20 passed | 119 skipped (140)
+
+== wrapped == build exit 0 68s
+-- chromium exit 1
+     × should take Tab from Copy as Markdown to the download and to Original, scripts off 1297ms
+     × should keep the focus on the toolbar's download across the upgrade, and leave the actions one tab stop, with the containers defined first 801ms
+     × should keep the focus on the toolbar's download across the upgrade, and leave the actions one tab stop, with the items defined first 722ms
+     × should hold the choice, Copy as Markdown, the download and Original on each page, in one toolbar 119ms
+     × should be one row at 1280px, with the choice at its start and the actions together at its end 536ms
+     × should take Tab from the breadcrumbs to the choice, the actions and the article, one stop each 600ms
+     × should move from Copy as Markdown to the download and to Original with ArrowRight 496ms
+ Test Files  2 failed | 1 skipped (3)
+      Tests  7 failed | 15 passed | 150 skipped (172)
+-- firefox exit 1
+     × should take Tab from Copy as Markdown to the download and to Original, scripts off 2547ms
+     × should keep the focus on the toolbar's download across the upgrade, and leave the actions one tab stop, with the containers defined first 893ms
+     × should keep the focus on the toolbar's download across the upgrade, and leave the actions one tab stop, with the items defined first 870ms
+     × should hold the choice, Copy as Markdown, the download and Original on each page, in one toolbar 178ms
+     × should be one row at 1280px, with the choice at its start and the actions together at its end 2456ms
+     × should take Tab from the breadcrumbs to the choice, the actions and the article, one stop each 898ms
+     × should move from Copy as Markdown to the download and to Original with ArrowRight 797ms
+ Test Files  2 failed (2)
+      Tests  7 failed | 14 passed | 119 skipped (140)
+-- webkit exit 1
+     × should take Tab from Copy as Markdown to the download and to Original, scripts off 1387ms
+     × should keep the focus on the toolbar's download across the upgrade, and leave the actions one tab stop, with the containers defined first 1416ms
+     × should keep the focus on the toolbar's download across the upgrade, and leave the actions one tab stop, with the items defined first 1574ms
+     × should hold the choice, Copy as Markdown, the download and Original on each page, in one toolbar 141ms
+     × should be one row at 1280px, with the choice at its start and the actions together at its end 1736ms
+     × should take Tab from the breadcrumbs to the choice, the actions and the article, one stop each 1539ms
+     × should move from Copy as Markdown to the download and to Original with ArrowRight 1224ms
+ Test Files  2 failed (2)
+      Tests  7 failed | 14 passed | 119 skipped (140)
+
+== serializer == build exit 0 70s
+-- chromium exit 1
+     × should be a tab stop in each serialized root of the build 3136ms
+     × should take Tab from Copy as Markdown to the download and to Original, scripts off 462ms
+     × should reach each link of the section bar with Tab, scripts off 620ms
+     × should keep the focus on the toolbar's download across the upgrade, and leave the actions one tab stop, with the containers defined first 467ms
+     × should keep the focus on the toolbar's download across the upgrade, and leave the actions one tab stop, with the items defined first 428ms
+ Test Files  1 failed | 1 passed | 1 skipped (3)
+      Tests  5 failed | 17 passed | 150 skipped (172)
+-- firefox exit 1
+     × should be a tab stop in each serialized root of the build 2885ms
+     × should take Tab from Copy as Markdown to the download and to Original, scripts off 2438ms
+     × should reach each link of the section bar with Tab, scripts off 1249ms
+     × should keep the focus on the toolbar's download across the upgrade, and leave the actions one tab stop, with the containers defined first 1296ms
+     × should keep the focus on the toolbar's download across the upgrade, and leave the actions one tab stop, with the items defined first 1447ms
+ Test Files  1 failed | 1 passed (2)
+      Tests  5 failed | 16 passed | 119 skipped (140)
+-- webkit exit 1
+     × should be a tab stop in each serialized root of the build 2927ms
+     × should take Tab from Copy as Markdown to the download and to Original, scripts off 940ms
+     × should reach each link of the section bar with Tab, scripts off 976ms
+     × should keep the focus on the toolbar's download across the upgrade, and leave the actions one tab stop, with the containers defined first 1072ms
+     × should keep the focus on the toolbar's download across the upgrade, and leave the actions one tab stop, with the items defined first 1057ms
+ Test Files  1 failed | 1 passed (2)
+      Tests  5 failed | 16 passed | 119 skipped (140)
+
+== undefinedpad == build exit 0 68s
+-- chromium exit 1
+     × should draw the section's elements on /spec/components/navigation-rail/ at 599px, off, as upgraded 15021ms
+     × should draw the section's elements on /spec/components/navigation-rail/ at 599px, held, as upgraded 13405ms
+     × should draw the section's elements on /spec/components/navigation-rail/ at 1280px, off, as upgraded 17905ms
+     × should draw the section's elements on /spec/components/navigation-rail/ at 1280px, held, as upgraded 21276ms
+ Test Files  1 failed | 1 passed | 1 skipped (3)
+      Tests  4 failed | 18 passed | 150 skipped (172)
+-- firefox exit 1
+     × should draw the section's elements on /spec/components/navigation-rail/ at 599px, off, as upgraded 12176ms
+     × should draw the section's elements on /spec/components/navigation-rail/ at 599px, held, as upgraded 10303ms
+     × should draw the section's elements on /spec/components/navigation-rail/ at 1280px, off, as upgraded 12871ms
+     × should draw the section's elements on /spec/components/navigation-rail/ at 1280px, held, as upgraded 11762ms
+ Test Files  1 failed | 1 passed (2)
+      Tests  4 failed | 17 passed | 119 skipped (140)
+-- webkit exit 1
+     × should draw the section's elements on /spec/components/navigation-rail/ at 599px, off, as upgraded 11736ms
+     × should draw the section's elements on /spec/components/navigation-rail/ at 599px, held, as upgraded 11705ms
+     × should draw the section's elements on /spec/components/navigation-rail/ at 1280px, off, as upgraded 17507ms
+     × should draw the section's elements on /spec/components/navigation-rail/ at 1280px, held, as upgraded 18312ms
+ Test Files  1 failed | 1 passed (2)
+      Tests  4 failed | 17 passed | 119 skipped (140)
+
+== justify == build exit 0 56s
+-- chromium exit 0
+ Test Files  2 passed | 1 skipped (3)
+      Tests  22 passed | 150 skipped (172)
+-- firefox exit 0
+ Test Files  2 passed (2)
+      Tests  21 passed | 119 skipped (140)
+-- webkit exit 0
+ Test Files  2 passed (2)
+      Tests  21 passed | 119 skipped (140)
+
+== radius == build exit 0 62s
+-- chromium exit 0
+ Test Files  2 passed | 1 skipped (3)
+      Tests  22 passed | 150 skipped (172)
+-- firefox exit 0
+ Test Files  2 passed (2)
+      Tests  21 passed | 119 skipped (140)
+-- webkit exit 0
+ Test Files  2 passed (2)
+      Tests  21 passed | 119 skipped (140)
+
+== allTabindex == build exit 0 64s
+-- chromium exit 0
+ Test Files  2 passed | 1 skipped (3)
+      Tests  22 passed | 150 skipped (172)
+-- firefox exit 0
+ Test Files  2 passed (2)
+      Tests  21 passed | 119 skipped (140)
+-- webkit exit 0
+ Test Files  2 passed (2)
+      Tests  21 passed | 119 skipped (140)
+
+DONE viewLabel,div,nowrap,nospace,wrapped,serializer,undefinedpad,justify,radius,allTabindex
+
+== allTabindex == build exit 0 65s
+-- chromium exit 1
+       × should reach each link once with Tab, in the upgraded order 915ms
+       × should reach each link once with Tab, in the upgraded order 1235ms
+       × should reach each link once with Tab, in the upgraded order 1688ms
+       × should reach each link once with Tab, in the upgraded order 2454ms
+       × should name css-text/index.html 2ms
+       × should name delete-rule/index.html 0ms
+       × should name grouping-rule/index.html 0ms
+       × should name insert-rule/index.html 0ms
+       × should name set-property/index.html 0ms
+       × should name never/index.html 0ms
+       × should name writes/index.html 0ms
+       × should name empty-aria/index.html 0ms
+       × should write no page, the passing one included 11ms
+     × should fail the build without the entries, naming the component and the file 4ms
+ Test Files  3 failed | 4 passed (7)
+      Tests  14 failed | 370 passed (384)
+
+DONE allTabindex
+
+== allTabindex == build exit 0 50s
+-- firefox exit 1
+       × should reach each link once with Tab, in the upgraded order 351ms
+       × should reach each link once with Tab, in the upgraded order 289ms
+       × should reach each link once with Tab, in the upgraded order 415ms
+       × should reach each link once with Tab, in the upgraded order 513ms
+ Test Files  1 failed (1)
+      Tests  4 failed | 29 passed | 35 skipped (68)
+-- webkit exit 1
+       × should reach each link once with Tab, in the upgraded order 303ms
+       × should reach each link once with Tab, in the upgraded order 297ms
+       × should reach each link once with Tab, in the upgraded order 306ms
+       × should reach each link once with Tab, in the upgraded order 296ms
+ Test Files  1 failed (1)
+      Tests  4 failed | 29 passed | 35 skipped (68)
+
+DONE allTabindex
+
+== 4. allTabindex: the serializer's selector widened to every [tabindex="-1"] ==
+It survives the TB rows above; PL-1 of rows/snapshot.node catches it in each engine:
+the widened rule makes the tab, switch-button and switch members' buttons of / and /components/ tab stops
+before the upgrade. The other failures listed in the Chromium run of the whole files are PL-7 and CC11
+under the scratch setup (section 3).
+
+== 5. TB rows with origin/main (a6abdd5d5, #884 merged) merged into the head, no commit, aborted after ==
+git merge --no-commit --no-ff origin/main: no conflict (spec-page.node.test.ts auto-merged).
+== none == build exit 0 50s
+-- chromium exit 0
+ Test Files  2 passed (2)
+      Tests  22 passed | 118 skipped (140)
+-- firefox exit 0
+ Test Files  2 passed (2)
+      Tests  21 passed | 119 skipped (140)
+-- webkit exit 0
+ Test Files  2 passed (2)
+      Tests  21 passed | 119 skipped (140)
+
+DONE none
+
+== none == build exit 0 49s
+-- chromium exit 1
+     × should fail the build without the entries, naming the component and the file 1ms
+ Test Files  1 failed | 2 passed (3)
+      Tests  1 failed | 339 passed (340)
+
+DONE none
+The one failure of the whole files is CC11 under the scratch setup (section 3).
+git merge --abort; git status clean; HEAD a8f0039d2.
+
+== 6. Probes on the unit's build (probes/probe.mjs.txt, probes/stop.mjs.txt) ==
+chromium arrangements {"4":"782..1699 n103","1+2+1":"320..425 n16","1+3":"432..880 n20","2+2":"516..929 n22","3+1":"572..1041 n37"} bad []
+chromium keys Tab>mx-switch-button:article Rendered | ArrowRight>mx-switch-button:code Markdown | Tab>copy-markdown | ArrowRight>download | ArrowRight>mx-link-button:open_in_new Original | ArrowRight>copy-markdown | ArrowLeft>mx-link-button:open_in_new Original | Home>copy-markdown | End>mx-link-button:open_in_new Original | Tab>a:llms.txt | Shift+Tab>mx-link-button:open_in_new Original | Shift+Tab>mx-switch-button:code Markdown
+chromium section bar upgrade [[",","a,",",",","],[",-1","a,",",-1",",-1"]]
+chromium upgraded pages 112 links at -1 227 differ from no-rule build []
+firefox arrangements {"4":"782..1699 n103","1+2+1":"320..425 n16","1+3":"432..880 n20","2+2":"516..929 n22","3+1":"572..1041 n37"} bad []
+firefox keys Tab>mx-switch-button:article Rendered | ArrowRight>mx-switch-button:code Markdown | Tab>copy-markdown | ArrowRight>download | ArrowRight>mx-link-button:open_in_new Original | ArrowRight>copy-markdown | ArrowLeft>mx-link-button:open_in_new Original | Home>copy-markdown | End>mx-link-button:open_in_new Original | Tab>a:llms.txt | Shift+Tab>mx-link-button:open_in_new Original | Shift+Tab>mx-switch-button:code Markdown
+firefox section bar upgrade [[",","a,",",",","],[",-1","a,",",-1",",-1"]]
+firefox upgraded pages 112 links at -1 227 differ from no-rule build []
+webkit arrangements {"4":"782..1699 n103","1+2+1":"320..425 n16","1+3":"432..880 n20","2+2":"516..929 n22","3+1":"572..1041 n37"} bad []
+webkit keys Tab>mx-switch-button:article Rendered | ArrowRight>mx-switch-button:code Markdown | Tab>copy-markdown | ArrowRight>download | ArrowRight>mx-link-button:open_in_new Original | ArrowRight>copy-markdown | ArrowLeft>mx-link-button:open_in_new Original | Home>copy-markdown | End>mx-link-button:open_in_new Original | Tab>a:llms.txt | Shift+Tab>mx-link-button:open_in_new Original | Shift+Tab>mx-switch-button:code Markdown
+webkit section bar upgrade [[",","a,",",",","],[",-1","a,",",-1",",-1"]]
+webkit upgraded pages 112 links at -1 227 differ from no-rule build []
+chromium after upgrade copy-markdown:-1 download:null original:-1 | Shift+Tab from download -> mx-switch-button:article
+    
+firefox after upgrade copy-markdown:-1 download:null original:-1 | Shift+Tab from download -> mx-switch-button:article
+    
+webkit after upgrade copy-markdown:-1 download:null original:-1 | Shift+Tab from download -> mx-switch-button:article
+
+Reading notes:
+- widths: the window from 320 to 1699px in steps of 7px on components/navigation-rail. Each check of
+  RD-212 property 3 (height 24 + 40 per row + 8 between rows, each row's first control 16px from the
+  start, one row's Original 16px from the end, every control inside, no overflow) held at every width.
+  The arrangements are the controls per row.
+- keys: in the run, ArrowRight on the choice selects Markdown, so the article is hidden and Tab from
+  the toolbar goes to the side card's llms.txt link.
+- section bar upgrade: components/buttons, scripts held, the second link focused, then the elements
+  defined. Each item is [focused inner element, the anchor's tabindex].
+- upgraded: each page of the build, upgraded, against the build with the serializer's rule removed
+  (dist-serializer): every element with a tabindex and every link in every root, in tree order.
+- stop: navigation-rail, scripts held, the download focused, then the elements defined.
+
+== 7. Colours and drawings (probe.mjs shots, Chromium) ==
+{"radius":"32px","bg":"rgb(238, 239, 227)","surf":"light-dark(#eeefe3, #1e201a)","kids":[["Rendered","rgb(220, 231, 200)","rgb(64, 74, 51)"],["Markdown","rgb(238, 239, 227)","rgb(68, 72, 61)"],["copy-markdown","rgb(76, 102, 43)","rgb(255, 255, 255)"],["download","rgb(238, 239, 227)","rgb(68, 72, 61)"],["Original","rgb(238, 239, 227)","rgb(68, 72, 61)"]]}
+With the corners mutation: radius 0px, the rest the same.

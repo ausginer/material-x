@@ -1,0 +1,174 @@
+The reviewer's runs of 2026-12-24 at d836adf3f, one engine at a time. Other sessions used the machine.
+
+=== every row of the site, unmutated, in Chromium
+ Test Files  24 passed (24)
+      Tests  893 passed (893)
+=== unmutated
+fonts firefox exit 0
+      Tests  49 passed (49)
+ Test Files  1 passed (1)
+fonts webkit exit 0
+      Tests  48 passed | 1 skipped (49)
+ Test Files  1 passed (1)
+=== A the wait removed
+ packages/site/src/fonts/wait-for-text-fonts.ts | 1 +
+ 1 file changed, 1 insertion(+)
+mutA chromium exit 1
+      Tests  10 failed | 39 skipped (49)
+     × should keep each place of / at 1000px from its first drawn frame when the text fonts come after the limit 5778ms
+     × should keep each place of / at 1000px from its first drawn frame when the text fonts come within the limit 1825ms
+     × should keep each place of /get-started/ at 700px from its first drawn frame when the text fonts come after the limit 6090ms
+     × should keep each place of /get-started/ at 700px from its first drawn frame when the text fonts come within the limit 1813ms
+     × should keep each place of /roadmap/ at 1280px from its first drawn frame when the text fonts come after the limit 6221ms
+     × should keep each place of /roadmap/ at 1280px from its first drawn frame when the text fonts come within the limit 1982ms
+     × should keep each place of /spec/ at 1280px from its first drawn frame when the text fonts come after the limit 6139ms
+     × should keep each place of /spec/ at 1280px from its first drawn frame when the text fonts come within the limit 2059ms
+     × should keep each place of /spec/components/navigation-rail/ at 700px from its first drawn frame when the text fonts come after the limit 6355ms
+     × should keep each place of /spec/components/navigation-rail/ at 700px from its first drawn frame when the text fonts come within the limit 2251ms
+ Test Files  1 failed (1)
+mutA firefox exit 1
+      Tests  10 failed | 39 skipped (49)
+     × should keep each place of / at 1000px from its first drawn frame when the text fonts come after the limit 6561ms
+     × should keep each place of / at 1000px from its first drawn frame when the text fonts come within the limit 4505ms
+     × should keep each place of /get-started/ at 700px from its first drawn frame when the text fonts come after the limit 6504ms
+     × should keep each place of /get-started/ at 700px from its first drawn frame when the text fonts come within the limit 2395ms
+     × should keep each place of /roadmap/ at 1280px from its first drawn frame when the text fonts come after the limit 6322ms
+     × should keep each place of /roadmap/ at 1280px from its first drawn frame when the text fonts come within the limit 2409ms
+     × should keep each place of /spec/ at 1280px from its first drawn frame when the text fonts come after the limit 6357ms
+     × should keep each place of /spec/ at 1280px from its first drawn frame when the text fonts come within the limit 2349ms
+     × should keep each place of /spec/components/navigation-rail/ at 700px from its first drawn frame when the text fonts come after the limit 7221ms
+     × should keep each place of /spec/components/navigation-rail/ at 700px from its first drawn frame when the text fonts come within the limit 2379ms
+ Test Files  1 failed (1)
+mutA webkit exit 1
+      Tests  10 failed | 39 skipped (49)
+     × should keep each place of / at 1000px from its first drawn frame when the text fonts come after the limit 6537ms
+     × should keep each place of / at 1000px from its first drawn frame when the text fonts come within the limit 2985ms
+     × should keep each place of /get-started/ at 700px from its first drawn frame when the text fonts come after the limit 6058ms
+     × should keep each place of /get-started/ at 700px from its first drawn frame when the text fonts come within the limit 2089ms
+     × should keep each place of /roadmap/ at 1280px from its first drawn frame when the text fonts come after the limit 6064ms
+     × should keep each place of /roadmap/ at 1280px from its first drawn frame when the text fonts come within the limit 2022ms
+     × should keep each place of /spec/ at 1280px from its first drawn frame when the text fonts come after the limit 5984ms
+     × should keep each place of /spec/ at 1280px from its first drawn frame when the text fonts come within the limit 2070ms
+     × should keep each place of /spec/components/navigation-rail/ at 700px from its first drawn frame when the text fonts come after the limit 6167ms
+     × should keep each place of /spec/components/navigation-rail/ at 700px from its first drawn frame when the text fonts come within the limit 2313ms
+ Test Files  1 failed (1)
+
+=== B Google's Latin file; spec tracking under 1200px and 600px; figures at 1000
+ packages/site/fonts/roboto-flex-latin.woff2 | Bin 15776 -> 195612 bytes
+ packages/site/src/styles/home.styles.css    |   2 +-
+ packages/site/src/styles/spec.styles.css    |   2 ++
+ 3 files changed, 3 insertions(+), 1 deletion(-)
+--- a/packages/site/src/styles/home.styles.css
++++ b/packages/site/src/styles/home.styles.css
+-    font-weight: var(--site-display-weight);
++    font-weight: 1000;
+--- a/packages/site/src/styles/spec.styles.css
++++ b/packages/site/src/styles/spec.styles.css
++    letter-spacing: var(--md-sys-typescale-display-medium-tracking);
++    letter-spacing: var(--md-sys-typescale-headline-large-tracking);
+mutB chromium exit 1
+      Tests  4 failed | 10 passed | 35 skipped (49)
+     × should give Home's figures weight 680 and a tracking of -0.02em at 1280px 472ms
+     × should give Home's figures weight 680 and a tracking of -0.02em at 360px 442ms
+     × should give the page titles weight 680 and a tracking of -0.02em at 360px 1882ms
+     × should load the six faces of /, and draw a line in each text font as wide as that font does 809ms
+ Test Files  1 failed (1)
+mutB firefox exit 1
+      Tests  4 failed | 10 passed | 35 skipped (49)
+     × should give Home's figures weight 680 and a tracking of -0.02em at 1280px 508ms
+     × should give Home's figures weight 680 and a tracking of -0.02em at 360px 441ms
+     × should give the page titles weight 680 and a tracking of -0.02em at 360px 2091ms
+     × should load the six faces of /, and draw a line in each text font as wide as that font does 707ms
+ Test Files  1 failed (1)
+mutB webkit exit 1
+      Tests  4 failed | 10 passed | 35 skipped (49)
+     × should give Home's figures weight 680 and a tracking of -0.02em at 1280px 381ms
+     × should give Home's figures weight 680 and a tracking of -0.02em at 360px 345ms
+     × should give the page titles weight 680 and a tracking of -0.02em at 360px 2547ms
+     × should load the six faces of /, and draw a line in each text font as wide as that font does 866ms
+ Test Files  1 failed (1)
+=== D the family of main h1 and of Home's figures removed
+--- a/packages/site/src/styles/chrome.styles.css
++++ b/packages/site/src/styles/chrome.styles.css
+-  font-family: var(--site-display-font);
+--- a/packages/site/src/styles/home.styles.css
++++ b/packages/site/src/styles/home.styles.css
+-    font-family: var(--site-display-font);
+mutD chromium exit 0
+      Tests  893 passed (893)
+ Test Files  24 passed (24)
+
+=== C the family of the coverage figures and of the step numbers removed
+--- a/packages/site/src/styles/coverage.styles.css
++++ b/packages/site/src/styles/coverage.styles.css
+-    font-family: var(--site-display-font);
+--- a/packages/site/src/styles/get-started.styles.css
++++ b/packages/site/src/styles/get-started.styles.css
+-      font-family: var(--site-display-font);
+mutC chromium exit 0
+      Tests  893 passed (893)
+ Test Files  24 passed (24)
+
+=== E the wait removed, FN2 at its old widths
+--- a/packages/site/src/fonts/wait-for-text-fonts.ts
++++ b/packages/site/src/fonts/wait-for-text-fonts.ts
++  if (rulesId) return;
+--- a/packages/site/tests/rows/fonts.node.test.ts
++++ b/packages/site/tests/rows/fonts.node.test.ts
+-    ['', 1000],
+-    ['get-started/', 700],
++    ['', 440],
++    ['get-started/', 375],
+mutE chromium exit 1
+      Tests  10 failed | 39 skipped (49)
+     × should keep each place of / at 440px from its first drawn frame when the text fonts come after the limit 5721ms
+     × should keep each place of / at 440px from its first drawn frame when the text fonts come within the limit 1747ms
+     × should keep each place of /get-started/ at 375px from its first drawn frame when the text fonts come after the limit 5698ms
+     × should keep each place of /get-started/ at 375px from its first drawn frame when the text fonts come within the limit 1680ms
+     × should keep each place of /roadmap/ at 1280px from its first drawn frame when the text fonts come after the limit 5680ms
+     × should keep each place of /roadmap/ at 1280px from its first drawn frame when the text fonts come within the limit 1658ms
+     × should keep each place of /spec/ at 1280px from its first drawn frame when the text fonts come after the limit 5676ms
+     × should keep each place of /spec/ at 1280px from its first drawn frame when the text fonts come within the limit 1656ms
+     × should keep each place of /spec/components/navigation-rail/ at 700px from its first drawn frame when the text fonts come after the limit 5728ms
+     × should keep each place of /spec/components/navigation-rail/ at 700px from its first drawn frame when the text fonts come within the limit 1669ms
+ Test Files  1 failed (1)
+
+=== what failed first in A, B and E
+== chromium, A
+AssertionError: expected [ 'div.code-renders by 28px', …(32) ] to deeply equal []
+AssertionError: expected [ 'div.code-renders by 28px', …(32) ] to deeply equal []
+AssertionError: expected [ 'mx-icon. by -12px', …(13) ] to deeply equal []
+AssertionError: expected [ …(19) ] to deeply equal []
+AssertionError: expected [ 'p.agents-format by 97px', …(1) ] to deeply equal []
+AssertionError: expected [ 'li. by 20px', 'a. by 20px', …(14) ] to deeply equal []
+== chromium, B
+AssertionError: 680 100px "Roboto Flex": expected 4.943749999999909 to be less than 1
+AssertionError: /spec/: expected NaN to be close to -0.02, received difference is NaN, but expected 0.0005
+AssertionError: /: expected '1000' to be '680' // Object.is equality
+== firefox, A
+AssertionError: expected [ 'div.code-renders by 28px', …(32) ] to deeply equal []
+AssertionError: expected [ 'mx-icon. by -12px', …(13) ] to deeply equal []
+AssertionError: expected [ …(19) ] to deeply equal []
+AssertionError: expected [ 'p.agents-format by 60px', …(1) ] to deeply equal []
+AssertionError: expected [ 'ul. by 20px', 'li. by 20px', …(18) ] to deeply equal []
+== firefox, B
+AssertionError: 680 100px "Roboto Flex": expected 4.949975585937409 to be less than 1
+AssertionError: /spec/: expected NaN to be close to -0.02, received difference is NaN, but expected 0.0005
+AssertionError: /: expected '1000' to be '680' // Object.is equality
+== webkit, A
+AssertionError: expected [ 'div.code-renders by 28px', …(32) ] to deeply equal []
+AssertionError: expected [ 'mx-icon. by -12px', …(13) ] to deeply equal []
+AssertionError: expected [ …(19) ] to deeply equal []
+AssertionError: expected [ 'p.agents-format by 96px', …(1) ] to deeply equal []
+AssertionError: expected [ 'ul. by 20px', 'li. by 20px', …(19) ] to deeply equal []
+== webkit, B
+AssertionError: 680 100px "Roboto Flex": expected 37.16562500000009 to be less than 1
+AssertionError: /spec/: expected NaN to be close to -0.02, received difference is NaN, but expected 0.0005
+AssertionError: /: expected '1000' to be '680' // Object.is equality
+== chromium, E
+AssertionError: expected 162.90000000223517 to be greater than 1000
+AssertionError: expected 1650.109375 to be 1667.34375 // Object.is equality
+AssertionError: expected [ 'mx-icon. by 12px', …(6) ] to deeply equal []
+AssertionError: expected [ …(19) ] to deeply equal []
+AssertionError: expected [ 'p.agents-format by 97px', …(1) ] to deeply equal []
+AssertionError: expected [ 'li. by 20px', 'a. by 20px', …(14) ] to deeply equal []

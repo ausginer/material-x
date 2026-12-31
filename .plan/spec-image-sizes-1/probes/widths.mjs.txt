@@ -1,0 +1,16 @@
+
+import { createRequire } from 'node:module';
+const require = createRequire('/workspaces/worktrees/i/packages/site/package.json');
+const { chromium } = require('playwright');
+const b = await chromium.launch();
+for (const w of [1280, 1440, 1920, 2560]) {
+  const c = await b.newContext({viewport:{width:w,height:1000}}); const p = await c.newPage();
+  await p.goto('https://m3.material.io/components/cards/guidelines',{waitUntil:'domcontentloaded',timeout:60000}); await p.waitForTimeout(5000);
+  for (let i=0;i<40;i++){ await p.mouse.move(w/2,500); await p.mouse.wheel(0,800); await p.waitForTimeout(150);} await p.waitForTimeout(2000);
+  const m = await p.evaluate(()=>{const c={}; for (const i of document.images) if (i.naturalWidth>300){const k=i.naturalWidth+'→'+Math.round(i.getBoundingClientRect().width); c[k]=(c[k]||0)+1;} return c;});
+  const q = await c.newPage(); await q.goto('https://ydinjs.ausginer.com/material-x/spec/components/cards/'); await q.waitForTimeout(1500);
+  const art = await q.evaluate(()=>Math.round(document.querySelector('.spec-article').getBoundingClientRect().width));
+  console.log(w, 'material', JSON.stringify(m), 'site article', art);
+  await c.close();
+}
+await b.close();

@@ -1,0 +1,54 @@
+probes/prebundled-base.ts.txt, Vite 8.4.0-beta.1, Node 26.13.1, 2026-12-22
+
+### The plugin of 4cae95967 (main)
+
+## control: an array
+  build                succeeds: static names = [...Base.names ?? [], ...__mxflat_Named_names_73428fba]
+  dev, pre-bundled     succeeds: static names = [...Base.names ?? [], ...__mxflat_lnk_a21672f3]
+  dev, not pre-bundled succeeds: static names = [...Base.names ?? [], ...__mxflat_lnk_a21672f3]
+## a type that only the .d.ts refuses
+  build                fails: RolldownError: trait-flattener (static-kind): Base.names is declared as a tuple, which doesn't merge
+  dev, pre-bundled     succeeds: static names = [...Base.names ?? [], ...__mxflat_lnk_a21672f3]
+  dev, not pre-bundled fails: trait-flattener (static-kind): Base.names is declared as a tuple, which doesn't merge
+## a refused value
+  build                fails: RolldownError: trait-flattener (static-kind): Base.names has a value whose kind can't be read
+  dev, pre-bundled     fails: trait-flattener (static-kind): Base.names has a value whose kind can't be read
+  dev, not pre-bundled fails: trait-flattener (static-kind): Base.names has a value whose kind can't be read
+## a type that only the .d.ts gives, over a call
+  build                succeeds: static names = [...Base.names ?? [], ...__mxflat_Named_names_73428fba]
+  dev, pre-bundled     fails: trait-flattener (static-kind): Base.names has a value whose kind can't be read
+  dev, not pre-bundled succeeds: static names = [...Base.names ?? [], ...__mxflat_lnk_a21672f3]
+## a base that two entries of the package share
+  build                succeeds: static names = [...Base.names ?? [], ...__mxflat_Named_names_73428fba]
+  dev, pre-bundled     succeeds: static names = [...Base.names ?? [], ...__mxflat_lnk_a21672f3]
+  dev, not pre-bundled succeeds: static names = [...Base.names ?? [], ...__mxflat_lnk_a21672f3]
+## a trait of the package
+  build                succeeds: static names = [...Base.names ?? [], ...__mxflat_Named_names_73428fba]
+  dev, pre-bundled     succeeds: static names = [...Base.names ?? [], ...__mxflat_lnk_c5a5e8f2]
+  dev, not pre-bundled succeeds: static names = [...Base.names ?? [], ...__mxflat_lnk_c5a5e8f2]
+### The plugin of 475123482 (#962)
+
+## control: an array
+  build                succeeds: static names = [...Base.names ?? [], ...__mxflat_Named_names_73428fba]
+  dev, pre-bundled     succeeds: static names = [...Base.names ?? [], ...__mxflat_lnk_a21672f3]
+  dev, not pre-bundled succeeds: static names = [...Base.names ?? [], ...__mxflat_lnk_a21672f3]
+## a type that only the .d.ts refuses
+  build                fails: RolldownError: trait-flattener (static-kind): Base.names is declared as a tuple, which doesn't merge, at <dir>/node_modules/pkg/index.d.ts:2:3
+  dev, pre-bundled     succeeds: static names = [...Base.names ?? [], ...__mxflat_lnk_a21672f3]
+  dev, not pre-bundled fails: trait-flattener (static-kind): Base.names is declared as a tuple, which doesn't merge, at <dir>/node_modules/pkg/index.d.ts:2:3
+## a refused value
+  build                fails: RolldownError: trait-flattener (static-kind): Base.names has a value whose kind can't be read, at <dir>/node_modules/pkg/index.js:2:3
+  dev, pre-bundled     fails: trait-flattener (static-kind): Base.names has a value whose kind can't be read, at <dir>/node_modules/.vite/deps/pkg.js:3:2
+  dev, not pre-bundled fails: trait-flattener (static-kind): Base.names has a value whose kind can't be read, at <dir>/node_modules/pkg/index.js:2:3
+## a type that only the .d.ts gives, over a call
+  build                succeeds: static names = [...Base.names ?? [], ...__mxflat_Named_names_73428fba]
+  dev, pre-bundled     fails: trait-flattener (static-kind): Base.names has a value whose kind can't be read, at <dir>/node_modules/.vite/deps/pkg.js:4:2
+  dev, not pre-bundled succeeds: static names = [...Base.names ?? [], ...__mxflat_lnk_a21672f3]
+## a base that two entries of the package share
+  build                succeeds: static names = [...Base.names ?? [], ...__mxflat_Named_names_73428fba]
+  dev, pre-bundled     succeeds: static names = [...Base.names ?? [], ...__mxflat_lnk_a21672f3]
+  dev, not pre-bundled succeeds: static names = [...Base.names ?? [], ...__mxflat_lnk_a21672f3]
+## a trait of the package
+  build                succeeds: static names = [...Base.names ?? [], ...__mxflat_Named_names_73428fba]
+  dev, pre-bundled     succeeds: static names = [...Base.names ?? [], ...__mxflat_lnk_c5a5e8f2]
+  dev, not pre-bundled succeeds: static names = [...Base.names ?? [], ...__mxflat_lnk_c5a5e8f2]

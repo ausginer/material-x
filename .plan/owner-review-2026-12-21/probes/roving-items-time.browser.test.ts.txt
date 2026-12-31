@@ -1,0 +1,60 @@
+import { afterEach, describe, expect, it } from 'vitest';
+import '../src/chip/chip-set.ts';
+import '../src/chip/filter-chip.ts';
+import '../src/tabs/tabs.ts';
+import '../src/tabs/tab.ts';
+import '../src/toolbar/docked-toolbar.ts';
+import '../src/button/icon-button.ts';
+import '../src/button-group/connected-button-group.ts';
+import '../src/button/switch-button.ts';
+
+const frame = () => new Promise((r) => { requestAnimationFrame(() => { requestAnimationFrame(r); }); });
+afterEach(() => { document.body.replaceChildren(); });
+
+async function build(parent: string, child: string, n: number, sheet = '') {
+  const p = document.createElement(parent);
+  for (let i = 0; i < n; i++) { const c = document.createElement(child); c.textContent = 'Item ' + i; p.append(c); }
+  document.body.append(p);
+  await document.fonts.ready; await frame();
+  return p;
+}
+const median = (a: number[]) => a.toSorted((x, y) => x - y)[a.length >> 1]!;
+const stops = (p: Element) => [...p.children].map((c, i) => { const t = c.shadowRoot!.querySelector('button')!; return t.getAttribute('tabindex') === null ? i : -1; }).filter((i) => i >= 0);
+
+describe('cost', () => {
+  it.each([['mx-chip-set', 'mx-filter-chip'], ['mx-docked-toolbar', 'mx-icon-button'], ['mx-connected-button-group', 'mx-switch-button']])('%s', async (parent, child) => {
+    const out: string[] = [];
+    for (const n of [10, 50, 200]) for (const attr of ['hidden', 'disabled']) {
+      const p = await build(parent, child, n);
+      const times: number[] = [];
+      for (let k = 0; k < 9; k++) {
+        const on = k % 2 === 0;
+        const t = performance.now();
+        for (let i = 0; i < n; i += 2) p.children[i]!.toggleAttribute(attr, on);
+        await Promise.resolve(); await Promise.resolve();
+        times.push(performance.now() - t);
+        await frame();
+        expect(stops(p)).toEqual([on ? 1 : 0]);
+      }
+      out.push(attr + ' ' + n / 2 + '/' + n + ': ' + median(times).toFixed(2) + ' ms');
+      p.remove();
+    }
+    throw new Error('READ COST ' + parent + ' ' + out.join('; '));
+  });
+});
+
+describe('tabs', () => {
+  it('scroll and motion', async () => {
+    const p = await build('mx-tabs', 'mx-tab', 30);
+    p.setAttribute('layout', 'scrollable'); (p as HTMLElement).style.width = '300px';
+    const tab = p.children[20] as HTMLElement & { selected: boolean };
+    tab.selected = true; await frame();
+    const bar = p.shadowRoot!.querySelector('.bar')!;
+    const at = bar.scrollLeft; bar.scrollLeft = 0; await frame();
+    const log: unknown[] = ['revealed', at > 0];
+    tab.hidden = true; await frame(); log.push('hidden', bar.scrollLeft, stops(p));
+    tab.hidden = false; await frame(); log.push('shown', bar.scrollLeft, stops(p));
+    tab.selected = false; await frame(); tab.selected = true; await frame(); log.push('again', bar.scrollLeft > 0);
+    throw new Error('READ TABS ' + JSON.stringify(log));
+  });
+});

@@ -1,0 +1,196 @@
+import { useConnected } from '@ydinjs/core/controllers/useConnected.js';
+import type { ControlledElement } from '@ydinjs/core/element.js';
+import type { ChildContext, ChildLink } from './useChildContext.ts';
+import { CHILD_CONNECTED } from './useConnectionAnnouncement.ts';
+
+/** What a parent does when its children change. */
+export type ChildrenCallbacks<C extends ControlledElement = ControlledElement> =
+  Readonly<{
+    /**
+     * Runs after each read, with the children in their slot's order. The array
+     * is the parent's own: until the next read or release replaces it, each
+     * join by announcement appends the joined child to it. A holder that
+     * compares it with a later array, or gives it to code that needs it
+     * unchanged, copies it.
+     */
+    update?: (children: readonly C[]) => void;
+    /**
+     * Runs after a child that announced its connection joins after the last
+     * child, with that child. `update` runs at the read that the join queues.
+     */
+    append?: (child: C) => void;
+    /** Runs when a child reports a change. */
+    change?: (child: C) => void;
+  }>;
+
+/** A parent's children, and what it gives them. */
+export type Children<
+  V extends object,
+  A extends object,
+  C extends ControlledElement = ControlledElement,
+> = Readonly<{
+  /** The children, in their slot's order. The array is the parent's own. */
+  get: () => readonly C[];
+  /** Gives values to every child, and to each child that joins later. */
+  give: (values: Partial<V>) => void;
+  /** Gives values to one child, if it is still the parent's. */
+  giveTo: (child: C, values: Partial<V>) => void;
+  /** The actions of one child. */
+  of: (child: C) => A;
+}>;
+
+/**
+ * Finds a parent's children among the elements assigned to `slot`: those that
+ * have a link in `context`, which a child of the same copy of the package
+ * registers at construction. Every other assigned element is slotted content,
+ * and the parent gives it nothing.
+ *
+ * It reads the slot on each `slotchange` and each connection of its own. Each
+ * read compares the children with the last read's, so an element that leaves
+ * by removal, by a move or by a change of its `slot` attribute is released,
+ * without a disconnection of its own.
+ *
+ * A child that upgrades or connects after the read fires no `slotchange`, so
+ * every child announces its connections with `useConnectionAnnouncement`. The
+ * parent reads only the announcing element and its position after the last
+ * child. When it is assigned to `slot`, isn't a child yet and follows the last
+ * child, as each child of an insertion in order does, it joins alone, without
+ * `update`, and the join queues one read in a microtask. When it isn't a child
+ * yet and doesn't follow the last child, the parent reads the slot. So a child
+ * joins before the call that inserts it returns, and an insertion in order
+ * costs a number of reads that doesn't depend on its children.
+ *
+ * A parent holds a child from its join to its release, and one parent holds it
+ * at a time: a join first runs the release of the parent that holds the
+ * child, which takes the child out of that parent's children, takes back its
+ * values and runs its `update`. So a parent's children are always the
+ * elements it holds.
+ *
+ * @internal
+ */
+export function useChildren<
+  V extends object,
+  A extends object,
+  C extends ControlledElement = ControlledElement,
+>(
+  host: ControlledElement,
+  slot: HTMLSlotElement,
+  context: ChildContext<V, A>,
+  { update, append, change }: ChildrenCallbacks<C> = {},
+): Children<V, A, C> {
+  // The values that every child has.
+  const shared: Partial<V> = {};
+  let children: C[] = [];
+  // The children as a set, so a join and a read find a child in constant time.
+  let held = new Set<C>();
+  // Whether a join queued a read that no read has run since.
+  let queued = false;
+
+  // The release that another parent's join runs.
+  const release = (child: C): void => {
+    held.delete(child);
+    children = children.filter((element) => element !== child);
+    context.get(child)!.withdraw();
+    update?.(children);
+  };
+
+  const hold = (child: C, link: ChildLink<V, A>): void => {
+    link.holder.hold(() => {
+      release(child);
+    });
+    link.give(shared);
+    link.onChange = () => change?.(child);
+  };
+
+  const read = (): void => {
+    queued = false;
+
+    // Only an element of class `C` registers in `context`.
+    const next = slot
+      .assignedElements()
+      .filter((element): element is C => context.has(element));
+    const kept = new Set(next);
+
+    for (const child of children) {
+      if (!kept.has(child)) {
+        const link = context.get(child)!;
+        link.holder.free();
+        link.withdraw();
+      }
+    }
+
+    for (const child of next) {
+      if (!held.has(child)) {
+        hold(child, context.get(child)!);
+      }
+    }
+
+    children = next;
+    held = kept;
+    update?.(children);
+  };
+
+  // The event doesn't bubble, so only the capture phase reaches the slot. Its
+  // target is the announcing element, which an element nested in an assigned
+  // one can also be.
+  slot.addEventListener(
+    CHILD_CONNECTED,
+    (event) => {
+      const child = event.target as C;
+      const link = context.get(child);
+
+      if (!link || held.has(child) || child.assignedSlot !== slot) {
+        return;
+      }
+
+      const last = children.at(-1);
+
+      // A sibling that precedes the last child, or a last child that left
+      // the tree, doesn't give the exact `FOLLOWING`.
+      if (
+        last &&
+        last.compareDocumentPosition(child) !== Node.DOCUMENT_POSITION_FOLLOWING
+      ) {
+        read();
+        return;
+      }
+
+      hold(child, link);
+      children.push(child);
+      held.add(child);
+      append?.(child);
+
+      if (!queued) {
+        queued = true;
+        queueMicrotask(() => {
+          if (queued) {
+            read();
+          }
+        });
+      }
+    },
+    { capture: true },
+  );
+
+  slot.addEventListener('slotchange', read);
+  useConnected(host, read);
+
+  const giveTo = (child: C, values: Partial<V>): void => {
+    if (held.has(child)) {
+      context.get(child)!.give(values);
+    }
+  };
+
+  return {
+    get: () => children,
+    give(values) {
+      Object.assign(shared, values);
+
+      for (const child of children) {
+        giveTo(child, values);
+      }
+    },
+    giveTo,
+    of: (child) => context.get(child)!.actions,
+  };
+}

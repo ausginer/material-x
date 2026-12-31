@@ -1,0 +1,41 @@
+Bytes of Brotli, by .scripts/size-reading.ts, on 2026-12-23: main at c0c661a77,
+which unit 6 starts from, and unit 6's source at 6041d077b. Every row that
+differs. No row is over its limit.
+
+row                          before   after difference
+button/switch-button           8467    8496 +29
+button/switch-icon-button      9028    8956 -72
+checkbox/checkbox              5659    5656 -3
+dialog/dialog                  3834    3782 -52
+menu/menu                      4870    4839 -31
+menu/menu-item                 2315    2336 +21
+radio/radio                    4919    4930 +11
+select/select                  9856    9913 +57
+switch/switch                  6933    6937 +4
+complete                      56559   56596 +37
+
+Mutations of the source, each run in Chromium (m6 in Node) and then undone,
+with the rows that failed:
+
+m1  useSelection doesn't clear the active option that left the options
+    1: should reflect no active descendant once the active option leaves the
+    open menu (a new row; every other row of tests/select and of
+    parent-child.browser.test.ts passes)
+m2  the select observes no aria-label
+    2: the rows that set the attribute, in the document and out of it
+m3  the select observes no aria-labelledby
+    2: the same two rows for it
+m4  the select observes no aria-describedby
+    2: the same two rows for it
+m5  the select observes none of the three
+    12: every new row, those that remove the attribute included
+m6  cem.config.ts without NO_ARIA_ATTRIBUTES
+    1: should list no aria-* attribute, which every element has
+m7  the dialog observes no aria-label
+    4: the three new rows, and "should name the dialog by the host's
+    aria-label instead"
+m8  useDefaultAttributes writes nothing
+    2: the select's and the menu item's default tabindex
+
+m2 to m4 ran before the rows that remove an attribute also read the state from
+before the removal. m5 and m7 ran after.

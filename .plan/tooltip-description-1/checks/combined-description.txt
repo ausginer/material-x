@@ -1,0 +1,54 @@
+# Probe: ../probes/combined-description.browser.test.ts.txt. Playwright's Chromium 158, Firefox 159 and WebKit 27.2, the architect, 2026-12-22, at 0446e3f49,
+# whose packages are those of main's a6a375170. The runs passed, which says only that the probe ran. Vitest's own lines are left out.
+# [..] is the list that the engine returns from ariaDescribedByElements, by id: support and counter are the field's own elements in its shadow tree, own is
+# the element in the select's support slot, tip is the tooltip's text and page is the page's own description. The rest of a line is each node's role, name
+# and description in Chromium's accessibility tree. "not read": the engine gives a row no tree.
+
+ENGINE chromium
+mx-text-field as is: attr=support counter [support,counter] group "Wrap" described ""; textbox "Label" described "Own support 3/10"
+mx-text-field own+tip: attr="" [support,counter,tip] group "Wrap" described ""; textbox "Label" described "Own support 3/10 Tip text"
+mx-text-field own text changed: group "Wrap" described ""; textbox "Label" described "Changed 3/10 Tip text"
+mx-text-field page elements: [page] group "Wrap" described ""; textbox "Label" described "Page text"
+mx-text-field ids again: [support,counter] group "Wrap" described ""; textbox "Label" described "Changed 3/10"
+mx-multiline-text-field as is: attr=support counter [support,counter] group "Wrap" described ""; textbox "Label" described "Own support 3/10"
+mx-multiline-text-field own+tip: attr="" [support,counter,tip] group "Wrap" described ""; textbox "Label" described "Own support 3/10 Tip text"
+mx-multiline-text-field own text changed: group "Wrap" described ""; textbox "Label" described "Changed 3/10 Tip text"
+mx-multiline-text-field page elements: [page] group "Wrap" described ""; textbox "Label" described "Page text"
+mx-multiline-text-field ids again: [support,counter] group "Wrap" described ""; textbox "Label" described "Changed 3/10"
+select internals own+tip: [own,tip] hostAttr=null group "Wrap" described ""; combobox "Label" described "Own support Tip text"
+select page attr over internals: group "Wrap" described ""; combobox "Label" described "Page text"
+select page names own support too: group "Wrap" described ""; combobox "Label" described "Page text Own support"
+split leading chain: lead=[tip] native=[tip] group "Wrap" described ""; group "" described ""; button "Label" described "Tip text"; button "More" described ""
+split withdrawn: native=null group "Wrap" described ""; group "" described ""; button "Label" described ""; button "More" described ""
+ENGINE firefox
+mx-text-field as is: attr=support counter [support,counter] not read
+mx-text-field own+tip: attr="" [support,counter,tip] not read
+mx-text-field own text changed: not read
+mx-text-field page elements: [page] not read
+mx-text-field ids again: [support,counter] not read
+mx-multiline-text-field as is: attr=support counter [support,counter] not read
+mx-multiline-text-field own+tip: attr="" [support,counter,tip] not read
+mx-multiline-text-field own text changed: not read
+mx-multiline-text-field page elements: [page] not read
+mx-multiline-text-field ids again: [support,counter] not read
+select internals own+tip: [own,tip] hostAttr=null not read
+select page attr over internals: not read
+select page names own support too: not read
+split leading chain: lead=[tip] native=[tip] not read
+split withdrawn: native=null not read
+ENGINE webkit
+mx-text-field as is: attr=support counter [support,counter] not read
+mx-text-field own+tip: attr="" [support,counter,tip] not read
+mx-text-field own text changed: not read
+mx-text-field page elements: [page] not read
+mx-text-field ids again: [support,counter] not read
+mx-multiline-text-field as is: attr=support counter [support,counter] not read
+mx-multiline-text-field own+tip: attr="" [support,counter,tip] not read
+mx-multiline-text-field own text changed: not read
+mx-multiline-text-field page elements: [page] not read
+mx-multiline-text-field ids again: [support,counter] not read
+select internals own+tip: [own,tip] hostAttr=null not read
+select page attr over internals: not read
+select page names own support too: not read
+split leading chain: lead=[tip] native=[tip] not read
+split withdrawn: native=null not read

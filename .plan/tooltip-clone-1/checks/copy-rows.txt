@@ -1,0 +1,122 @@
+# Probe: ../probes/copy-rows.browser.test.ts.txt, for #1025 and the fourteenth amendment of repo:RD-155 with the attribute data-mx-described.
+# Playwright's Chromium, Firefox and WebKit, one at a time, the architect, 2026-12-23, in slot n, while other sessions ran tests in the container.
+# "head" is f7614ab1c, whose source is that of 0b1c5412e. "form" is f7614ab1c with the source change at the end of this file: the forms of the fifteenth and the fourteenth amendment. It isn't a required text.
+# "mark stays" is the form with the mark written only where the tooltip writes its list, so it stays on a copy whose description is the page's.
+# A reading is the anchor's aria-describedby, the text of the elements in its ariaDescribedByElements and "marked" when it has data-mx-described. The first is before the insertion of the copy.
+
+#### The rows 1 to 6
+head: 1, 2 and 5 fail, in the three engines.
+form: all pass, in the three engines.
+mark stays: 4 and 6 fail, in the three engines.
+
+#### The rows of tests/tooltip with the form, with this probe, ../probes/clone.browser.test.ts.txt and ../probes/same-name.browser.test.ts.txt in the directory (7, 1 and 1 tests)
+chromium 249 passed, 2 skipped; firefox 212 passed, 39 skipped; webkit 212 passed, 39 skipped.
+Each line of clone.browser.test.ts.txt is the one of the form in clone.txt, in the three engines.
+
+#### form: chromium
+an id before, later an empty attribute, the text replaced: "own" [] marked -> "own" [Page] -> "" [] -> "" []
+an id before, later removed: "own" [] marked -> "own" [Page] -> "" [Tip] marked
+an id before, the button moved out: "own" [] marked -> "own" [Page] -> "own" [Page]
+the element of the page that is not in the document yet, before: "" [] marked -> "" [Tip] marked -> "" [Tip] marked
+an empty list after the insertion, the text replaced: "" [] marked -> "" [Tip] marked -> "" [] -> "" []
+an empty attribute after the insertion, the text replaced: "" [] marked -> "" [Tip] marked -> "" [] -> "" []
+the copy without its text element: "" [] marked -> none -> "" [New] marked
+
+#### form: firefox
+an id before, later an empty attribute, the text replaced: "own" [] marked -> "own" [Page] -> "" [] -> "" []
+an id before, later removed: "own" [] marked -> "own" [Page] -> "" [Tip] marked
+an id before, the button moved out: "own" [] marked -> "own" [Page] -> "own" [Page]
+the element of the page that is not in the document yet, before: "" [] marked -> "" [Tip] marked -> "" [Tip] marked
+an empty list after the insertion, the text replaced: "" [] marked -> "" [Tip] marked -> "" [] -> "" []
+an empty attribute after the insertion, the text replaced: "" [] marked -> "" [Tip] marked -> "" [] -> "" []
+the copy without its text element: "" [] marked -> none -> "" [New] marked
+
+#### form: webkit
+an id before, later an empty attribute, the text replaced: "own" [] marked -> "own" [Page] -> "" [] -> "" []
+an id before, later removed: "own" [] marked -> "own" [Page] -> "" [Tip] marked
+an id before, the button moved out: "own" [] marked -> "own" [Page] -> "own" [Page]
+the element of the page that is not in the document yet, before: "" [] marked -> "" [Tip] marked -> "" [Tip] marked
+an empty list after the insertion, the text replaced: "" [] marked -> "" [Tip] marked -> "" [] -> "" []
+an empty attribute after the insertion, the text replaced: "" [] marked -> "" [Tip] marked -> "" [Tip] marked -> "" [New] marked
+the copy without its text element: "" [] marked -> none -> "" [New] marked
+
+#### mark stays: chromium
+an id before, later an empty attribute, the text replaced: "own" [] marked -> "own" [Page] marked -> "" [] -> "" []
+an id before, later removed: "own" [] marked -> "own" [Page] marked -> "" [Tip] marked
+an id before, the button moved out: "own" [] marked -> "own" [Page] marked -> "own" [Page] marked
+the element of the page that is not in the document yet, before: "" [] marked -> "" [Tip] marked -> "" [Tip] marked
+an empty list after the insertion, the text replaced: "" [] marked -> "" [Tip] marked -> "" [] -> "" []
+an empty attribute after the insertion, the text replaced: "" [] marked -> "" [Tip] marked -> "" [] -> "" []
+the copy without its text element: "" [] marked -> none -> "" [New] marked
+
+#### mark stays: firefox
+an id before, later an empty attribute, the text replaced: "own" [] marked -> "own" [Page] marked -> "" [Tip] marked -> "" [New] marked
+an id before, later removed: "own" [] marked -> "own" [Page] marked -> "" [Tip] marked
+an id before, the button moved out: "own" [] marked -> "own" [Page] marked -> "own" [Page] marked
+the element of the page that is not in the document yet, before: "" [] marked -> "" [Tip] marked -> "" [Tip] marked
+an empty list after the insertion, the text replaced: "" [] marked -> "" [Tip] marked -> "" [] -> "" []
+an empty attribute after the insertion, the text replaced: "" [] marked -> "" [Tip] marked -> "" [] -> "" []
+the copy without its text element: "" [] marked -> none -> "" [New] marked
+
+#### mark stays: webkit
+an id before, later an empty attribute, the text replaced: "own" [] marked -> "own" [Page] marked -> "" [] -> "" []
+an id before, later removed: "own" [] marked -> "own" [Page] marked -> "" [Tip] marked
+an id before, the button moved out: "own" [] marked -> "own" [Page] marked -> "own" [Page] marked
+the element of the page that is not in the document yet, before: "" [] marked -> "" [Tip] marked -> "" [Tip] marked
+an empty list after the insertion, the text replaced: "" [] marked -> "" [Tip] marked -> "" [] -> "" []
+an empty attribute after the insertion, the text replaced: "" [] marked -> "" [Tip] marked -> "" [Tip] marked -> "" [New] marked
+the copy without its text element: "" [] marked -> none -> "" [New] marked
+
+#### The form
+@@ -9,6 +9,7 @@
+   close: () => void;
+ }>;
+ 
++const MARK = 'data-mx-described';
+ /** The time a mouse or a pen stays over the anchor before the tooltip shows. */
+ const HOVER_DELAY = 250;
+ /** The time a touch is held on the anchor before the tooltip shows. */
+@@ -143,10 +144,12 @@
+     const list = described?.ariaDescribedByElements;
+ 
+     if (
++      described?.getAttribute('aria-describedby') ||
+       list?.length !== written?.length ||
+       list?.some((element, index) => element !== written?.[index])
+     ) {
+       written = undefined;
++      described?.removeAttribute(MARK);
+     }
+   };
+ 
+@@ -168,6 +171,7 @@
+ 
+       if (described && written) {
+         described.ariaDescribedByElements = null;
++        described.removeAttribute(MARK);
+       }
+ 
+       written = undefined;
+@@ -180,12 +184,21 @@
+       }
+     }
+ 
+-    if (described && (written || !described.hasAttribute('aria-describedby'))) {
++    if (
++      described &&
++      (written ||
++        !described.hasAttribute('aria-describedby') ||
++        (described.hasAttribute(MARK) &&
++          !described.getAttribute('aria-describedby') &&
++          !described.ariaDescribedByElements?.length))
++    ) {
+       written = text.length ? text : undefined;
+       described.ariaDescribedByElements = written ?? null;
+       anchorObserver.takeRecords();
+     }
+ 
++    described?.toggleAttribute(MARK, !!written);
++
+     for (const child of children.get()) {
+       children.giveTo(child, { description: child === anchor ? text : [] });
+     }

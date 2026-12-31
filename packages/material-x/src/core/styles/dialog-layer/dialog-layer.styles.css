@@ -1,0 +1,47 @@
+/*
+ * The layer around a native dialog, which `useDialogLayer` shows and hides. It
+ * holds the dialog's place in the top layer and has no size, so it takes no
+ * press, and the page's `pointer-events` applies to the dialog. The dialog is
+ * positioned to the window by its component's sheet.
+ *
+ * The scrim is the layer's backdrop, so it fades out after the dialog has left
+ * the top layer. A dialog that isn't modal leaves it transparent. The modal
+ * dialog's own backdrop is transparent, and takes the press that closes the
+ * dialog.
+ */
+.layer {
+  inset: 0 auto auto 0;
+  margin: 0;
+  border: 0;
+  padding: 0;
+  inline-size: 0;
+  block-size: 0;
+  overflow: visible;
+  background: none;
+  color: inherit;
+
+  &::backdrop {
+    background-color: color-mix(
+      in srgb,
+      var(--_scrim-color) calc(var(--_scrim-opacity) * 100%),
+      transparent
+    );
+    opacity: 0;
+    transition: opacity var(--_scrim-exit-duration) var(--_scrim-exit-easing);
+  }
+
+  &:has(> :modal)::backdrop {
+    opacity: 1;
+    transition: opacity var(--_scrim-enter-duration) var(--_scrim-enter-easing);
+  }
+}
+
+@starting-style {
+  .layer:has(> :modal)::backdrop {
+    opacity: 0;
+  }
+}
+
+.host::backdrop {
+  background-color: transparent;
+}

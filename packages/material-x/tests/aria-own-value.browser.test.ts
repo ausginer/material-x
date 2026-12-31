@@ -3,8 +3,10 @@ import '../src/button/link-button.ts';
 import '../src/button/link-icon-button.ts';
 import '../src/button/switch-button.ts';
 import '../src/button/switch-icon-button.ts';
+import '../src/carousel/carousel-link-item.ts';
 import '../src/list/list-button-item.ts';
 import '../src/list/list-link-item.ts';
+import '../src/scroll-field/scroll-field.ts';
 import '../src/text-field/multiline-text-field.ts';
 import '../src/text-field/text-field.ts';
 import { nextFrame } from './browser.ts';
@@ -35,6 +37,14 @@ const PAIRS: readonly Pair[] = [
     tag: 'mx-multiline-text-field',
     aria: 'aria-required',
     source: 'required',
+    given: 'false',
+    on: 'true',
+    off: null,
+  },
+  {
+    tag: 'mx-scroll-field',
+    aria: 'aria-invalid',
+    source: 'error',
     given: 'false',
     on: 'true',
     off: null,
@@ -88,6 +98,14 @@ const PAIRS: readonly Pair[] = [
     off: null,
   },
   {
+    tag: 'mx-carousel-link-item',
+    aria: 'aria-disabled',
+    source: 'disabled',
+    given: 'false',
+    on: 'true',
+    off: null,
+  },
+  {
     tag: 'mx-list-link-item',
     aria: 'aria-disabled',
     source: 'disabled',
@@ -117,7 +135,9 @@ function create(
   tag: string,
 ): Readonly<{ host: HTMLElement; control: HTMLElement }> {
   const host = document.createElement(tag);
-  const control = host.shadowRoot!.querySelector<HTMLElement>('.input, .host')!;
+  const control = host.shadowRoot!.querySelector<HTMLElement>(
+    '.input, .host, .range',
+  )!;
 
   return { host, control };
 }

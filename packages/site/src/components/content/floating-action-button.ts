@@ -19,12 +19,12 @@ const entry: ContentEntry = {
     {
       icon: 'label',
       title: 'Name',
-      text: `A FAB that shows only an icon needs an aria-label: the icon isn't part of its name.`,
+      text: `A FAB with no label in its default slot needs an aria-label: the icon isn't part of its name.`,
     },
     {
       icon: 'keyboard',
       title: 'Keyboard',
-      text: 'Tab reaches the FAB, and Enter or Space activates it, as a native button.',
+      text: 'Tab reaches the FAB, and Enter or Space activates it, as on a native button.',
     },
     {
       icon: 'block',

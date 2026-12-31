@@ -1,0 +1,113 @@
+# The implementer's readings for #945's repair, 2026-12-22, in slot q, on the merge of main at 55f1570bb into material-x/press-across-1.
+
+#### The right button during a slide, and a slide in a page's <label>: probes/chord-and-label.browser.test.ts.txt, with the repair
+# Every slide starts on the second button (the trailing one, or #two) and is released on the first (the leading one, or #one).
+# The events that a capture listener on the body hears, with their button and the id of their target: s is the split button, or the <span> around
+# the native buttons, p its parent, l the <label>. u: a script dispatched the event. HOST: a bubble listener on s heard a click.
+
+chromium
+split, none: mousedown0:s mouseup0:s click0:s click0u:p
+split, right inside at end: mousedown0:s mousedown2:s mouseup2:s auxclick2:s mouseup0:s
+split, right released last: mousedown0:s mousedown2:s mouseup0:s click0:s click0u:p mouseup2:s
+split in label, none: mousedown0:s mouseup0:s click0:s click0u:l click0u:s HOST
+native in label, none: mousedown0:two mouseup0:one click0:s HOST click0:one HOST
+
+firefox
+split, none: mousedown0:s mouseup0:s click0:s click0u:p
+split, right inside at end: mousedown0:s mousedown2:s mouseup2:s auxclick2:s mouseup0:s click0:s click0u:p
+split, right released last: mousedown0:s mousedown2:s mouseup0:s click0:s click0u:p mouseup2:s auxclick2:s
+split in label, none: mousedown0:s mouseup0:s click0:s click0u:l click0u:s HOST
+native in label, none: mousedown0:two mouseup0:one click0:s HOST click0:one HOST
+
+webkit
+split, none: mousedown0:s mouseup0:s click0:s click0u:p
+split, right inside at end: mousedown0:s mousedown2:s mouseup2:s auxclick2:s mouseup0:s
+split, right released last: mousedown0:s mousedown2:s mouseup0:s click0:s click0u:p mouseup2:s
+split in label, none: mousedown0:s mouseup0:s click0:s click0u:l click0u:s HOST
+native in label, none: mousedown0:two mouseup0:one click0:s HOST click0:one HOST
+
+#### The rows without the repair, in chromium
+# tests/chip/chip.browser.test.ts and tests/button/split-button.browser.test.ts, with the two calls of usePressParts removed.
+Tests  29 failed | 219 passed (248)
+mx-input-chip press across its buttons > at its edge > should fire nothing on the chip for a press from edge to remove
+mx-input-chip press across its buttons > at its edge > should fire nothing on the chip for a press from remove to edge
+mx-input-chip press across its buttons > at its edge > should fire one click on the chip's parent for a press from edge to remove
+mx-input-chip press across its buttons > at its edge > should fire one click on the chip's parent for a press from remove to edge
+mx-input-chip press across its buttons > should fire one click at a dispatched click with the detail of a press at the release of such a press
+mx-input-chip press across its buttons > should fire one click at click() at the release of such a press
+mx-input-chip press across its buttons > with a primary action > should fire nothing on the chip for a press from primary to remove
+mx-input-chip press across its buttons > with a primary action > should fire nothing on the chip for a press from remove to primary
+mx-input-chip press across its buttons > with a primary action > should fire one click on the chip's parent for a press from primary to remove
+mx-input-chip press across its buttons > with a primary action > should fire one click on the chip's parent for a press from remove to primary
+mx-input-chip press across its buttons > with removeonly > should fire one click on the chip's parent for a press from primary to remove
+mx-input-chip press across its buttons > with removeonly > should fire one click on the chip's parent for a press from remove to primary
+mx-split-button press across its parts > should fire nothing on the split button for a press from gap to leading
+mx-split-button press across its parts > should fire nothing on the split button for a press from leading to gap
+mx-split-button press across its parts > should fire nothing on the split button for a press from leading to side
+mx-split-button press across its parts > should fire nothing on the split button for a press from leading to trailing
+mx-split-button press across its parts > should fire nothing on the split button for a press from side to trailing
+mx-split-button press across its parts > should fire nothing on the split button for a press from trailing to gap
+mx-split-button press across its parts > should fire nothing on the split button for a press from trailing to leading
+mx-split-button press across its parts > should fire nothing on the split button for a press from trailing to side
+mx-split-button press across its parts > should fire nothing on the split button when the right button is pressed during a press from trailing to leading and released after it
+mx-split-button press across its parts > should fire one click on the split button's parent for a press from gap to leading
+mx-split-button press across its parts > should fire one click on the split button's parent for a press from leading to gap
+mx-split-button press across its parts > should fire one click on the split button's parent for a press from leading to side
+mx-split-button press across its parts > should fire one click on the split button's parent for a press from leading to trailing
+mx-split-button press across its parts > should fire one click on the split button's parent for a press from side to trailing
+mx-split-button press across its parts > should fire one click on the split button's parent for a press from trailing to gap
+mx-split-button press across its parts > should fire one click on the split button's parent for a press from trailing to leading
+mx-split-button press across its parts > should fire one click on the split button's parent for a press from trailing to side
+
+#### Mutations of src/core/utils/usePressParts.ts, each alone, in chromium, the same two files. Without one, all 248 rows pass.
+click not stopped: 27 failed | 221 passed (248)
+no click for the parent: 18 failed | 230 passed (248)
+not cancelled: 2 failed | 246 passed (248)
+the rest not a part: 24 failed | 224 passed (248)
+rest given away for a press that starts and ends there: 11 failed | 237 passed (248)
+script click taken for a press: 3 failed | 245 passed (248)
+isTrusted alone dropped: 1 failed | 247 passed (248)
+detail alone dropped: 1 failed | 247 passed (248)
+memory not ended with the click: 1 failed | 247 passed (248)
+start not forgotten at release: 1 failed | 247 passed (248)
+null start not checked: 1 failed | 247 passed (248)
+other buttons followed: 1 failed | 247 passed (248)
+disabled not checked: 1 failed | 247 passed (248)
+the chip's call after the chip's own click listener (chip.browser.test.ts alone, two rows fewer than at the end): 12 failed | 125 passed (137)
+
+#### A gap that the plan's form leaves, in chromium, before the test of disabled was added
+# A chip with a border of 14px: a press from the remove button to a place outside the chip, then disabled, then a press from the primary button to
+# the chip's border. host: what the chip hears of click and remove. above: the targets of the clicks that the body hears.
+host= above=p
+
+#### Sizes, `just size` in packages/material-x, Brotli bytes, without and with the repair. The other 53 rows have the same size.
+button/split-button: 11587 -> 11800 (+213)
+chip/input-chip: 5605 -> 5763 (+158)
+list/list-button-item: 7712 -> 7703 (-9)
+list/list-link-item: 7927 -> 7936 (+9)
+complete: 56550 -> 56585 (+35)
+
+#### The repair after the feature proof (RD-227 property 7), 2026-12-23, in chromium, on the merge of main at c0c661a77
+# tests/list/list-item-actions.browser.test.ts, 75 rows, 18 of them new. With the repair, all pass.
+# "across" is the four rows across the two buttons, for each of the two items. "disabled" is the row of the disabled item.
+without the repair, which is also the mutation "the item keeps the click": 10 failed | 65 passed (75): across, disabled
+
+# Mutations, each alone.
+the item takes every script's click with a press's values: 4 failed | 71 passed (75): a dispatched click, with and without such a press before it
+the item takes every script's click: 8 failed | 67 passed (75): click() and a dispatched click, with and without such a press before them
+the item gives its parent no click: 12 failed | 63 passed (75): across, disabled, the details that opens
+the item doesn't stop the given click: 10 failed | 65 passed (75): across, disabled
+the item doesn't cancel the given click: 2 failed | 73 passed (75): the details that opens
+no listener can cancel a click that giveClickToParent dispatches: 6 failed | 69 passed (75): the details that opens, and two older rows of each item
+no listener can cancel the click that the item gives the list for a given one: 2 failed | 73 passed (75): the details that stays closed
+
+#### The neighbours with the repair, in chromium
+# --project 'browser*' tests/list tests/chip tests/button tests/button-group tests/tooltip tests/axe
+Tests  1814 passed | 2 skipped (1816)
+
+#### Sizes, `just size` in packages/material-x, Brotli bytes: main, the merge without the repair, and with it. The other 53 rows have the same size.
+button/split-button: 11625 -> 11766 -> 11778
+chip/input-chip: 5605 -> 5763 -> 5769
+list/list-button-item: 7712 -> 7703 -> 7758
+list/list-link-item: 7927 -> 7936 -> 7972
+complete: 56559 -> 56626 -> 56671

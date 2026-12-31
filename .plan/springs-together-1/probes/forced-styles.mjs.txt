@@ -1,0 +1,130 @@
+// How often do springs that start in one task force style, one call after another and together?
+// It uses Spring alone, without a component, in the three engines, one at a time:
+// node forced-styles.mjs <chromium|firefox|webkit> <main's root> <the root with #1016>
+// Copy candidate.mjs and it out of the record first, without .txt.
+// Chromium's trace gives the number of style updates between two marks of a script that
+// doesn't yield, so each is forced. The other engines have no such count, and the time is
+// read in all three.
+import { createRequire } from 'node:module';
+import { read, together } from './candidate.mjs';
+
+const [engine, main, repaired] = process.argv.slice(2);
+const playwright = createRequire(main + '/packages/material-x/package.json')('playwright');
+const file = '/packages/core/src/utils/spring.ts';
+const modules = {
+  'main.js': read(main + file) + '\nexport const startTogether = (f) => f();',
+  'repaired.js': read(repaired + file) + '\nexport const startTogether = (f) => f();',
+  'together.js': together(read(repaired + file)),
+};
+const browser = await playwright[engine].launch(
+  engine === 'firefox' ? { firefoxUserPrefs: { 'privacy.reduceTimerPrecision': false } } : {},
+);
+console.log('== ' + engine + ' ' + browser.version() + ', headless');
+const page = await browser.newPage({ viewport: { width: 600, height: 300 } });
+page.on('pageerror', (e) => console.log('PAGE ERROR', e.message));
+await page.route('http://probe.test/**', (route) => {
+  const name = route.request().url().split('/').at(-1);
+  return modules[name]
+    ? route.fulfill({ contentType: 'text/javascript', body: modules[name] })
+    : route.fulfill({
+        contentType: 'text/html',
+        body: '<!doctype html><style>.s { --s: 800; --d: 0.6; width: calc(20px + var(--x) * 20px); height: 10px } .s.on { color: red } .s i { display: inline-block; width: calc(1px + var(--x) * 1px); height: 1px }</style><main></main>',
+      });
+});
+await page.goto('http://probe.test/');
+await page.evaluate(() => {
+  for (const name of ['--x', '--y'])
+    CSS.registerProperty({ name, syntax: '<number>', inherits: true, initialValue: '0' });
+  // Each element has 60 descendants that draw the value.
+  window.build = (count) => {
+    document.querySelector('main').innerHTML = ('<div class="s">' + '<i></i>'.repeat(60) + '</div>').repeat(count);
+    return [...document.querySelectorAll('.s')];
+  };
+});
+const cases = [
+  ['1 element, one spring', 1, false],
+  ['3 elements, a spring each', 3, false],
+  ['10 elements, a spring each', 10, false],
+  ['1 element, two springs, each set and then moved', 1, true],
+];
+const cdp = engine === 'chromium' ? await browser.newBrowserCDPSession() : null;
+const run = (name, count, isPair, rounds) =>
+  page.evaluate(
+    async ([name, count, isPair, rounds]) => {
+      const { Spring, startTogether } = await import('/' + name);
+      const elements = build(count);
+      const springs = isPair
+        ? ['--x', '--y'].map((p) => new Spring(elements[0], p, '--s', '--d'))
+        : elements.map((e) => new Spring(e, '--x', '--s', '--d'));
+      const times = [];
+      for (let i = 0; i < rounds; i++) {
+        await new Promise((r) => requestAnimationFrame(() => setTimeout(r, 30)));
+        // The change that the springs answer, as the state that a press writes.
+        for (const e of elements) e.classList.toggle('on');
+        const start = performance.now();
+        performance.mark('from');
+        startTogether(() => {
+          for (const spring of springs) {
+            if (isPair) spring.set(1);
+            spring.to(isPair ? 0 : (i + 1) % 2);
+          }
+        });
+        performance.mark('until');
+        times.push(performance.now() - start);
+      }
+      return times.toSorted((a, b) => a - b)[rounds >> 1];
+    },
+    [name, count, isPair, rounds],
+  );
+const traced = async (body) => {
+  const events = [];
+  const take = ({ value }) => events.push(...value);
+  cdp.on('Tracing.dataCollected', take);
+  await cdp.send('Tracing.start', { transferMode: 'ReportEvents', categories: 'devtools.timeline,blink.user_timing' });
+  await body();
+  const done = new Promise((r) => cdp.once('Tracing.tracingComplete', r));
+  await cdp.send('Tracing.end');
+  await done;
+  cdp.off('Tracing.dataCollected', take);
+  const marks = (n) => events.filter((e) => e.name === n && e.cat.includes('user_timing')).map((e) => [e.ts, e.pid]).sort((a, b) => a[0] - b[0]);
+  const until = marks('until');
+  return marks('from').map(([ts, pid], i) =>
+    events.filter((e) => e.name === 'UpdateLayoutTree' && e.pid === pid && e.ts >= ts && e.ts <= until[i][0]).length);
+};
+for (const [label, count, isPair] of cases) {
+  console.log(label);
+  for (const name of Object.keys(modules)) {
+    const counts = cdp ? await traced(() => run(name, count, isPair, 6)) : null;
+    const median = await run(name, count, isPair, 60);
+    console.log('  ' + name.slice(0, -3).padEnd(9) + (counts ? 'forced styles in 6 starts: ' + counts.join(' ') + '; ' : '') + 'median time ' + median.toFixed(2) + 'ms');
+  }
+}
+// The same values: from rest, and from where a spring is when it is interrupted.
+const values = (name) =>
+  page.evaluate(async (name) => {
+    const { Spring, startTogether } = await import('/' + name);
+    const elements = build(3);
+    const springs = elements.map((e) => new Spring(e, '--x', '--s', '--d'));
+    const pair = ['--x', '--y'].map((p) => new Spring(elements[0].firstChild, p, '--s', '--d'));
+    pair[0].set(0);
+    const out = [];
+    const at = (ms) => {
+      for (const e of [...elements, elements[0].firstChild]) for (const a of e.getAnimations()) { a.pause(); a.currentTime = ms; }
+      out.push(...elements.map((e) => +getComputedStyle(e).getPropertyValue('--x')), ...['--x', '--y'].map((p) => +getComputedStyle(elements[0].firstChild).getPropertyValue(p)));
+    };
+    const change = (target) => {
+      startTogether(() => {
+        springs.forEach((s) => s.to(target));
+        pair[0].set(1); pair[0].to(0); pair[1].set(0); pair[1].to(0, 1);
+      });
+      [0, 20, 60].forEach(at);
+    };
+    change(1); change(0); change(1);
+    // A press that starts and ends in one task.
+    startTogether(() => { springs[0].to(0); springs[0].to(1); springs[1].set(0.5); springs[1].to(1); });
+    [0, 20, 60].forEach(at);
+    return out;
+  }, name);
+const [one, all] = [await values('repaired.js'), await values('together.js')];
+console.log('values one after another and together: ' + one.length + ' read, greatest difference ' + Math.max(...one.map((x, i) => Math.abs(x - all[i]))) + ', range ' + Math.min(...one).toFixed(3) + ' to ' + Math.max(...one).toFixed(3));
+await browser.close();

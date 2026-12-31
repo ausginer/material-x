@@ -1,0 +1,29 @@
+#!/bin/bash
+# #671. The memory of WebKit's web processes while material-x's WebKit rows run. Copy to <name>.sh and run it from the
+# repository's root: bash <name>.sh <directory for the output>. It stops the run after 540 s. The readings are in
+# ../checks/suite-memory.txt. They were taken with this script in two files and with its paths written out.
+out=${1:?}; mkdir -p "$out"; out=$(cd "$out" && pwd); cd packages/material-x || exit 1
+sample() { # the web processes that descend from pid $1, until it ends
+  local root=$1 start now p q ours; start=$(date +%s)
+  while kill -0 "$root" 2>/dev/null; do
+    now=$(( $(date +%s) - start ))
+    for p in $(pgrep -f 'W[PK]EWebProcess|WebKitWebProcess'); do
+      q=$p; ours=0
+      for _ in 1 2 3 4 5 6 7 8 9 10; do
+        q=$(awk '/^PPid/{print $2}' "/proc/$q/status" 2>/dev/null)
+        [ -z "$q" ] && break
+        [ "$q" = "$root" ] && { ours=1; break; }
+        [ "$q" = 1 ] && break
+      done
+      [ $ours = 1 ] || continue
+      awk -v t=$now -v p=$p '/^Rss/{r=$2}/^Private/{s+=$2}/^Swap:/{w=$2}END{printf "%s %s rss=%d private=%d swap=%d\n",t,p,r/1024,s/1024,w/1024}' "/proc/$p/smaps_rollup" >> "$out/memory.txt" 2>/dev/null
+    done
+    sleep 3
+  done
+}
+: > "$out/memory.txt"
+CI=true MX_TEST_ENGINES=webkit ../../node_modules/.bin/vitest run --project '*webkit*' > "$out/suite.txt" 2>&1 &
+v=$!
+sample $v & s=$!
+( sleep 540; kill $v ) & k=$!
+wait $v; echo "exit $?"; kill $k 2>/dev/null; wait $s

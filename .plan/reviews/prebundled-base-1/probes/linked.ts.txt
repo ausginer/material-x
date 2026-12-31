@@ -1,0 +1,41 @@
+
+import { run,comp,pj,one,built,traitTypes,traitSrc,BASE_JS,BASE_TS,chromium,HERE } from './lib.ts';
+import { join } from 'node:path';
+const only=new RegExp(process.argv[3]??'.');
+const DEP={'package.json':pj('dep',one),'index.js':"export class Dep {\n  static names = ['d'];\n}\n",'index.d.ts':"export declare class Dep {\n  static readonly names: readonly string[];\n}\n"};
+const PKG={'package.json':pj('pkg',one,{dependencies:{dep:'1.0.0'}}),'index.js':"import { Dep } from 'dep';\nexport class Base extends Dep {}\n",'index.d.ts':"import { Dep } from 'dep';\nexport declare class Base extends Dep {}\n"};
+const at=(p:string,o:Record<string,string>)=>Object.fromEntries(Object.entries(o).map(([k,v])=>[p+k,v]));
+const comp1=comp("import { Base } from 'pkg';\nimport { Named } from './named.ts';",'typeof Named');
+const LAZY="(globalThis as any).go = async () => { const { C } = await import('./component.ts'); (globalThis as any).result = { names: (C as any).names, hi: (new C() as any).hiNamed() }; };\n(globalThis as any).result = 'not loaded';\n";
+const EAGER="import { C } from './component.ts';\n(globalThis as any).result = { names: (C as any).names, hi: (new C() as any).hiNamed() };\n";
+const linked=(main:string)=>({files:{...at('linked/',PKG),...at('node_modules/dep/',DEP),'named.ts':traitSrc('Named'),'component.ts':comp1,'main.ts':main},links:{'node_modules/pkg':'../linked'}});
+const NAMED=await built('Named');
+const strict=(comp:string,pkg:any,dep:any,main=EAGER)=>({files:{...at('node_modules/.store/pkg@1/node_modules/pkg/',{...PKG,...pkg}),...at('node_modules/.store/dep@1/node_modules/dep/',{...DEP,...dep}),'named.ts':traitSrc('Named'),'component.ts':comp,'main.ts':main},links:{'node_modules/pkg':'.store/pkg@1/node_modules/pkg','node_modules/.store/pkg@1/node_modules/dep':'../../dep@1/node_modules/dep'}});
+const aliasComp=comp("import type { List } from 'pkg';\nclass Base {}",'...List');
+const LAZYALIAS=LAZY;
+const core=join(HERE,'../../../../../..');
+const HELP="import { bound, trait } from '@ydinjs/core/traits/composition.js';\n";
+const G=(exp:any)=>({files:{'node_modules/pkg/package.json':pj('pkg',{'./named.js':{types:'./named.d.ts',default:'./named.js'},...exp}),'node_modules/pkg/named.js':NAMED.replace('return 1','return help()').replace(/^/,"import { help } from './helper.js';\n"),'node_modules/pkg/named.d.ts':traitTypes('Named'),'node_modules/pkg/helper.js':'let n = 0;\nexport const help = () => (n += 1);\n','node_modules/pkg/helper.d.ts':'export declare const help: () => number;\n','component.ts':comp("import { Named } from 'pkg/named.js';\nclass Base {}",'typeof Named'),'main.ts':EAGER}});
+const EI="import { C } from './component.ts';\nimport { Named } from 'pkg';\n(globalThis as any).result = { names: (C as any).names, inst: new C() instanceof Named };\n";
+const LP=(exp:any)=>({files:{...at('linked/',{'package.json':pj('pkg',{...one,...exp}),'index.js':"export { Named } from './named.js';\n",'index.d.ts':"import type { Named } from './named.js';\nexport { Named } from './named.js';\nexport type List = readonly [typeof Named];\n",'named.js':NAMED,'named.d.ts':traitTypes('Named')}),'component.ts':aliasComp,'main.ts':EI},links:{'node_modules/pkg':'../linked'},config:{optimizeDeps:{include:['pkg']}}});
+const NX={'./named.js':{types:'./named.d.ts',default:'./named.js'}};
+const cases:Record<string,any>={
+ 'G1 a copied member uses a module that the package does not export':G({}),
+ 'G2 a copied member uses a module that the package exports':G({'./helper.js':'./helper.js'}),
+ 'L1 linked, include, alias lists an exported trait module':LP(NX),
+ 'L4 as L1, the component imports the trait itself':{files:{...LP(NX).files,'component.ts':comp("import { Named } from 'pkg/named.js';\nclass Base {}",'typeof Named')},links:LP(NX).links,config:LP(NX).config},
+ 'L2 as L1, both entries included':{...LP(NX),config:{optimizeDeps:{include:['pkg','pkg/named.js']}}},
+ 'L3 linked, no include, alias':{...LP(NX),config:{}},
+ 'H1 hoisted, the alias spreads the alias of a dep, whose trait is relative':{files:{...at('node_modules/pkg/',{...PKG,'index.js':'export {};\n','index.d.ts':"import type { DepList } from 'dep';\nexport type List = readonly [...DepList];\n"}),...at('node_modules/dep/',{...DEP,'package.json':pj('dep',{...one,...NX}),'named.js':NAMED,'named.d.ts':traitTypes('Named'),'index.d.ts':"import type { Named } from './named.js';\nexport type DepList = readonly [typeof Named];\n"}),'component.ts':aliasComp,'main.ts':EAGER}},
+ 'B1 linked, optimizeDeps.include, eager':{...linked(EAGER),config:{optimizeDeps:{include:['pkg']}}},
+ 'B2 linked, optimizeDeps.include, component imported on a click':{...linked(LAZY),lazy:true,config:{optimizeDeps:{include:['pkg']}}},
+ 'B3 linked, no include, component imported on a click':{...linked(LAZY),lazy:true},
+ 'B4 installed base over a dep, component imported on a click':{...strict(comp1,{},{},LAZY),lazy:true},
+ 'D1 strict layout, base over a dep of the package':strict(comp1,{},{}),
+ 'D2 strict layout, the alias spreads the alias of a dep, whose trait is relative':strict(aliasComp,{'index.js':'export {};\n','index.d.ts':"import type { DepList } from 'dep';\nexport type List = readonly [...DepList];\n"},{'package.json':pj('dep',{...one,'./named.js':{types:'./named.d.ts',default:'./named.js'}}),'named.js':NAMED,'named.d.ts':traitTypes('Named'),'index.d.ts':"import type { Named } from './named.js';\nexport type DepList = readonly [typeof Named];\n"}),
+ 'D3 strict layout, the alias lists a trait of a dep by its specifier':strict(aliasComp,{'index.js':'export {};\n','index.d.ts':"import type { Named } from 'dep/named.js';\nexport type List = readonly [typeof Named];\n"},{'package.json':pj('dep',{...one,'./named.js':{types:'./named.d.ts',default:'./named.js'}}),'named.js':NAMED,'named.d.ts':traitTypes('Named')}),
+ 'D4 the alias of an exported trait, component imported on a click':{...strict(aliasComp,{'package.json':pj('pkg',{...one,'./named.js':{types:'./named.d.ts',default:'./named.js'}}),'index.js':'export {};\n','named.js':NAMED,'named.d.ts':traitTypes('Named'),'index.d.ts':"import type { Named } from './named.js';\nexport type List = readonly [typeof Named];\n"},{},LAZY),lazy:true},
+};
+const browser=await chromium.launch();
+for(const[n,k]of Object.entries(cases))if(only.test(n))await run(n,k,browser);
+await browser.close();process.exit(0);

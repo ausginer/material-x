@@ -1,0 +1,12 @@
+# The built files of core and material-x (build-lib), with the plugin built from ed73d0c24 and from 3157b554c, and everything else at 3157b554c.
+# For main's plugin and then for the head's: how many lines of the built plugin name resolveDtsAsync, which tells the two apart, and how many files.
+0
+716
+1
+716
+IDENTICAL
+    295 js
+    295 map
+    126 ts
+build-mx-base.log:696: WARN  [publint] pkg.exports["./shape/*.css"] is ./shape/*.css but does not match any files.
+build-mx-head.log:723: WARN  [publint] pkg.exports["./shape/*.css"] is ./shape/*.css but does not match any files.

@@ -1,0 +1,110 @@
+# Witnesses of #1060 r2, 2026-12-24, on main at d44576a9a with the unit's change, repaired after 2f7841a19.
+
+# 1. The row that starts from the checkout that actions/checkout leaves, before the repair
+# The repaired test, with deploy-order.ts and ci-scope.ts of 2f7841a19:
+# aube exec -- vitest run --project repo .scripts/checks/deploy-order.node.test.ts --reporter=verbose -t "actions/checkout"
+× 235 > deploy-order.ts > #1060: should hold back a commit in the checkout that actions/checkout leaves once main has moved on 205ms
+  → expected 'publish=true\n' to be 'publish=false\n'
+Tests  1 failed | 14 skipped (15)
+
+# 2. The rows, with the repaired script changed in one place for each reading
+# aube exec -- vitest run --project repo .scripts/checks/deploy-order.node.test.ts --reporter=verbose
+
+# M1: only the latest state of a deployment is read
+× 103 > findNewerServed > should hold back an older commit after another one was held back 4ms
+× 115 > findNewerServed > should hold back a commit between the served one and one that was held back 1ms
+× 127 > findNewerServed > should hold back a commit whose newer one is past the first page of deployments 1ms
+Tests  3 failed | 12 passed (15)
+
+# M2: only the latest deployment is compared
+× 103 > findNewerServed > should hold back an older commit after another one was held back 3ms
+× 115 > findNewerServed > should hold back a commit between the served one and one that was held back 1ms
+× 127 > findNewerServed > should hold back a commit whose newer one is past the first page of deployments 0ms
+Tests  3 failed | 12 passed (15)
+
+# M3: only the first page of a list is read
+× 127 > findNewerServed > should hold back a commit whose newer one is past the first page of deployments 4ms
+× 142 > findNewerServed > should hold back a commit whose newer one is past the first page of commits 1ms
+Tests  2 failed | 13 passed (15)
+
+# M4: every newer deployment counts as served
+× 170 > findNewerServed > should publish an older commit whose newer deployment failed 2ms
+× 170 > findNewerServed > should publish an older commit whose newer deployment is still running 0ms
+Tests  2 failed | 13 passed (15)
+
+# M5: the commit itself counts as a newer one
+× 158 > findNewerServed > should publish the same commit twice 2ms
+Tests  1 failed | 14 passed (15)
+
+# M6: the oldest served commit is named, not the newest
+× 103 > findNewerServed > should hold back an older commit after another one was held back 6ms
+Tests  1 failed | 14 passed (15)
+
+# M7: a refused read counts as an empty list
+× 193 > findNewerServed > should reject when the newer commits of main can not be read 5ms
+× 193 > findNewerServed > should reject when the deployments can not be read 1ms
+Tests  2 failed | 13 passed (15)
+
+# before property 1: every commit is published, as the job does at d44576a9a
+× 73 > findNewerServed > #1060: should hold back only the five older commits of the recorded deployments 11ms
+× 103 > findNewerServed > should hold back an older commit after another one was held back 2ms
+× 115 > findNewerServed > should hold back a commit between the served one and one that was held back 1ms
+× 127 > findNewerServed > should hold back a commit whose newer one is past the first page of deployments 1ms
+× 142 > findNewerServed > should hold back a commit whose newer one is past the first page of commits 1ms
+× 193 > findNewerServed > should reject when the newer commits of main can not be read 2ms
+× 193 > findNewerServed > should reject when the deployments can not be read 1ms
+× 193 > findNewerServed > should reject when the statuses of a newer deployment can not be read 0ms
+× 235 > deploy-order.ts > #1060: should hold back a commit in the checkout that actions/checkout leaves once main has moved on 173ms
+Tests  9 failed | 6 passed (15)
+
+# after: the script as committed
+✓ 73 > findNewerServed > #1060: should hold back only the five older commits of the recorded deployments 13ms
+✓ 103 > findNewerServed > should hold back an older commit after another one was held back 1ms
+✓ 115 > findNewerServed > should hold back a commit between the served one and one that was held back 1ms
+✓ 127 > findNewerServed > should hold back a commit whose newer one is past the first page of deployments 1ms
+✓ 142 > findNewerServed > should hold back a commit whose newer one is past the first page of commits 1ms
+✓ 152 > findNewerServed > should publish a newer commit after an older one 0ms
+✓ 158 > findNewerServed > should publish the same commit twice 0ms
+✓ 170 > findNewerServed > should publish an older commit whose newer deployment failed 0ms
+✓ 170 > findNewerServed > should publish an older commit whose newer deployment is still running 0ms
+✓ 179 > findNewerServed > should publish an older commit whose newer one has no deployment 0ms
+✓ 183 > findNewerServed > should publish a commit after a deployment that is not in the history of main 0ms
+✓ 193 > findNewerServed > should reject when the newer commits of main can not be read 2ms
+✓ 193 > findNewerServed > should reject when the deployments can not be read 0ms
+✓ 193 > findNewerServed > should reject when the statuses of a newer deployment can not be read 0ms
+✓ 235 > deploy-order.ts > #1060: should hold back a commit in the checkout that actions/checkout leaves once main has moved on 225ms
+Tests  15 passed (15)
+
+# 3. Both scripts against the repository's own deployments, read only, in the checkout that the job has
+# In a scratch clone, the action's two fetches with fetch-depth: 0, as run 51589984601's chromium job logs them:
+# git fetch --prune origin +refs/heads/*:refs/remotes/origin/* +refs/tags/*:refs/tags/*
+# git fetch --no-tags --prune origin +<commit>:refs/remotes/origin/main
+
+# 23c7d4e1b; origin/main in the checkout: 23c7d4e1b
+at 2f7841a19: 23c7d4e1bed0cb33f453fde15798a61dba852435 is published, because Pages has served no newer commit. | exit 0 | publish=true
+repaired: ::notice title=Pages::23c7d4e1bed0cb33f453fde15798a61dba852435 isn't published, because Pages has already served the newer commit d44576a9aeb5038043cd82371f0b0fa8a98f9692. | exit 0 | publish=false
+
+# 55e55d362; origin/main in the checkout: 55e55d362
+at 2f7841a19: 55e55d3626337a03f01972472cfa860ef40db506 is published, because Pages has served no newer commit. | exit 0 | publish=true
+repaired: ::notice title=Pages::55e55d3626337a03f01972472cfa860ef40db506 isn't published, because Pages has already served the newer commit d44576a9aeb5038043cd82371f0b0fa8a98f9692. | exit 0 | publish=false
+
+# d44576a9a; origin/main in the checkout: d44576a9a
+at 2f7841a19: d44576a9aeb5038043cd82371f0b0fa8a98f9692 is published, because Pages has served no newer commit. | exit 0 | publish=true
+repaired: d44576a9aeb5038043cd82371f0b0fa8a98f9692 is published, because Pages has served no newer commit. | exit 0 | publish=true
+
+# d44576a9a, repaired, with a token that GitHub refuses
+gh: Bad credentials (HTTP 401) | exit 1 | no publish written
+
+# The commits of compare/55e55d362...main, in its two pages, against git rev-list --reverse --topo-order 55e55d362..origin/main
+102 and 102 commits, the same in the same order
+
+# 4. The recorded deployments, read again with gh api
+# The 108 github-pages deployments from 3bac194da to d44576a9a, ordered by the time of their success status.
+# Each whose commit is older on main than one published before it, the newest commit published before it, and its success:
+55e55d362  94d4270e2  2026-12-17T15:42:39Z
+0069e561f  a6a375170  2026-12-22T09:58:05Z
+668916fca  9f9e94be3  2026-12-23T13:48:57Z
+46329d5ca  a260ad349  2026-12-23T19:45:07Z
+23c7d4e1b  2461bf4ea  2026-12-24T13:07:57Z
+# Seconds from one deployment's success to the next one's in_progress, the five smallest: 4, 4, 7, 10, 13
+# github-pages deployments in all: 612, of which 20 are of commits that main's history doesn't have.

@@ -1,0 +1,38 @@
+# Mutations at a41a0324f, in Node on Linux, 2026-12-23. Each one is applied alone, except where it says so.
+# "failed / rows" is of the named test file.
+
+#977, tests/global-names.node.test.ts
+  collectTopLevelNames as at 5bb38c3d2                              14 / 20 failed: every row that has to build. The 6 rows of refusals pass
+
+#995, tests/external.node.test.ts
+  only a specifier that starts with @ydinjs/ is read                15 / 18 failed: all but trait-unresolved, in each host
+  the package is resolved from the plugin's place                   15 / 18 failed: the same
+
+#976, tests/hosts.node.test.ts of the traits plugin
+  the loader takes no absolute path                                  9 / 10 failed: all but the declarations
+  rebase never finds the component's own package                     1 / 10 failed: the relative path in a rolldown build
+  the load stage skips every file                                    1 / 10 failed: the doc in a tsdown build
+
+#978, tests/hosts.node.test.ts of the assets plugin. Windows' forms are imitated: the worker's
+paths and the path of an include are given with \, and asHost takes \ for the system's separator.
+  the imitation with the repair                                      0 / 18 failed
+  the paths of the worker compared as Node gives them                1 / 18 failed: the stylesheet after an edit of a module that it imports
+      expected '…' to contain 'color: #00f'
+  the same, and given so to addWatchFile too                         2 / 18 failed: that row, and the .css.ts on the dev server. Vite on Linux can't resolve \
+  (without the imitation) no dependency is tracked                   1 / 18 failed: the same row as the second
+
+#979, tests/plugin.node.test.ts
+  the real path split at the other separator                        14 / 65 failed: the 6 refusals of the new rows and 8 older ones
+
+repo:RD-231, .scripts/ci-scope.node.test.ts
+  FULL_JOBS without windows                                          1 / 28 failed: a successful run from before the job windows existed
+
+# verify's script, probes/needs.sh.txt: 10 jobs, 4 results, 2 modes and no mode.
+The script accepts only: full with every job success and records skipped, and reduced with records
+success and every other job skipped, scope success in both. It refuses each other result of each job,
+a NEEDS without the job windows, and an empty mode.
+
+# Built output: just build of material-x and what it needs, 938 files that git ignores.
+a41a0324f against 5bb38c3d2, and against main at ed73d0c24: the same 15 paths differ, all of
+packages/macros, packages/vite-custom-element-assets and packages/vite-traits-plugin.
+core, drag, tproc, box-quad, size-limit-preset-rolldown and material-x are the same, byte for byte.

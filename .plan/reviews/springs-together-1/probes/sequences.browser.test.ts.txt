@@ -1,0 +1,79 @@
+// Copy to packages/core/tests/utils/ without .txt.
+// @ts-nocheck
+import { beforeAll, expect, it, vi } from 'vitest';
+import { Spring, startTogether } from '../../src/utils/spring.ts';
+const P = '--zz-probe';
+beforeAll(() => CSS.registerProperty({ name: P, syntax: '<number>', inherits: false, initialValue: '0' }));
+const el = () => { const e = document.createElement('div'); e.style.cssText = '--k: 800; --z: 0.6'; document.body.append(e); return e; };
+const sp = (e) => new Spring(e, P, '--k', '--z');
+const val = (e) => +getComputedStyle(e).getPropertyValue(P);
+function rng(seed) { return () => { seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 2 ** 32; }; }
+function scenario(seed, together) {
+  const r = rng(seed);
+  const e = el(), f = el();
+  const s = [sp(e), sp(e), sp(f)];
+  const op = () => { const x = s[Math.floor(r() * 3)]; const t = Math.round(r() * 20) / 10 - 0.5; const k = r();
+    return k < 0.35 ? () => x.set(t) : k < 0.8 ? () => x.to(t) : () => x.to(t, Math.round(r0() * 40 - 20)); };
+  const r0 = rng(seed + 7);
+  s.forEach((x) => x.set(0.1));
+  for (let i = 0; i < 3; i++) op()();
+  const ms = Math.floor(r() * 300);
+  s.forEach((x) => { x.animation.pause(); x.animation.currentTime = ms; });
+  const ops = Array.from({ length: 1 + Math.floor(r() * 7) }, op);
+  const nested = Math.floor(r() * ops.length);
+  const body = () => ops.forEach((o, i) => (i === nested && together ? startTogether(o) : o()));
+  together ? startTogether(body) : body();
+  const out = [];
+  s.forEach((x) => x.animation.pause());
+  for (const t of [0, 20, 60, 150, 500]) { s.forEach((x) => { x.animation.currentTime = t; }); out.push(val(e), val(f)); }
+  out.push(e.getAnimations().length, f.getAnimations().length, e.getAnimations().map((a) => s.findIndex((x) => x.animation === a)).join());
+  // One more call after it goes on from the state.
+  s.forEach((x) => { x.animation.currentTime = 40; }); s[seed % 3].to(0.3); s.forEach((x) => x.animation.pause()); s.forEach((x) => { x.animation.currentTime = 30; }); out.push(val(e), val(f));
+  e.remove(); f.remove();
+  return out;
+}
+it('fuzz: 400 sequences equal', () => {
+  const bad = [];
+  let distinct = new Set();
+  for (let i = 1; i <= 400; i++) { const a = scenario(i, false), b = scenario(i, true); distinct.add(a.join()); if (JSON.stringify(a) !== JSON.stringify(b)) bad.push([i, a, b]); }
+  expect(distinct.size).toBeGreaterThan(350);
+  expect(bad.slice(0, 2)).toEqual([]);
+});
+it('fuzz under reduced motion', () => {
+  const real = window.matchMedia.bind(window);
+  const spy = vi.spyOn(window, 'matchMedia').mockImplementation((q) => q.includes('reduced') ? { matches: true } : real(q));
+  try { for (let i = 1; i <= 60; i++) expect(scenario(i, true)).toEqual(scenario(i, false)); } finally { spy.mockRestore(); }
+});
+it('running, not paused: retarget right after start in the same task', () => {
+  const e = el(), f = el(); const a = sp(e), b = sp(f);
+  a.to(1); a.to(0.5); startTogether(() => { b.to(1); b.to(0.5); });
+  [a, b].forEach((x) => { x.animation.pause(); x.animation.currentTime = 33; });
+  expect(val(f)).toBe(val(e));
+});
+it('an inner throw that the callback catches starts nothing yet', () => {
+  const e = el(); const a = sp(e); let mid;
+  startTogether(() => { try { startTogether(() => { a.set(0.7); throw new Error('x'); }); } catch {} mid = [val(e), a.animation]; });
+  expect([mid, val(e)]).toEqual([[0, undefined], 0.7]);
+});
+it('after a throw, the scope is over and undefined is returned', () => {
+  const e = el(); const a = sp(e);
+  expect(() => startTogether(() => { throw new Error('y'); })).toThrow('y');
+  a.set(0.4); expect(val(e)).toBe(0.4);
+  expect(startTogether(() => 5)).toBeUndefined();
+});
+it('PRINT: an animation that the callback makes after the call', () => {
+  const read = (run) => { const e = el(); const a = sp(e); run(() => { a.set(0.9); e.animate({ [P]: [0.5, 0.5] }, { duration: 1000, fill: 'both' }).pause(); }); return val(e); };
+  console.log('PRINT one after another ' + read((f) => f()) + ', together ' + read(startTogether));
+});
+it('the replaced animation is idle and finished resolves on the new one', async () => {
+  const e = el(); const a = sp(e); a.to(1); const old = a.animation; const p = old.finished.then(() => 'done', (x) => x.name);
+  startTogether(() => { a.to(0); a.to(1); });
+  expect(await p).toBe('AbortError'); expect(old.playState).toBe('idle');
+  a.animation.finish(); await a.animation.finished; expect(val(e)).toBe(1);
+});
+it('Animations made: one for each covered spring', () => {
+  const e = el(), a = sp(e); const Real = window.Animation; let n = 0;
+  window.Animation = class extends Real { constructor(...x) { super(...x); n++; } };
+  try { startTogether(() => { a.set(1); a.to(0); a.to(1); }); } finally { window.Animation = Real; }
+  expect(n).toBe(1);
+});

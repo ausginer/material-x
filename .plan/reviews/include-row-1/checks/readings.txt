@@ -1,0 +1,59 @@
+The readings of the feature proof of #990, at 846d5d2c1, on 2026-12-23, in slot p of the development container. Other sessions ran tests in the
+container at the same time. At the start, the load average of the last minute was 42 on 12 cores.
+
+## #984. vitest run -c vitest.config.ts tests/<file>.node.test.ts -t "an include on the dev server"
+
+"delayed" is with .plan/include-row-1/probes/slow-scan.mjs.txt. The time is the second row's.
+
+origin/main's file, delayed        failed 10010 ms, failed 10026 ms, failed 10007 ms, failed 10005 ms, failed 10008 ms
+the head, delayed                  passed 8063 ms, passed 8136 ms, passed 8029 ms, passed 8130 ms, passed 8145 ms
+neither include watched            failed 10009 ms, failed 10011 ms, failed 10010 ms
+neither include watched, delayed   failed 16026 ms, failed 16023 ms, failed 16020 ms
+lib/a.tpl.html not watched         failed 10131 ms, failed 10117 ms, failed 10176 ms
+lib/a.tpl.html not watched, delayed failed 17146 ms, failed 17093 ms, failed 17078 ms
+lib/b.tpl.html not watched         failed 10011 ms, failed 10018 ms, failed 10009 ms
+lib/b.tpl.html not watched, delayed failed 16035 ms, failed 16060 ms, failed 16044 ms
+origin/main's file, only a.tpl.html delayed, by 3 s failed 10032 ms, failed 10009 ms
+the head, only a.tpl.html delayed, by 3 s           passed 9035 ms, passed 9041 ms
+the head, whole file, no delay     19 of 19 pass
+
+With lib/a.tpl.html alone not watched, each failure is at the second write:
+  expected '<button><i><b class=new></b></i></but…' to be '<button><u></u></button>'
+In every other failure above, it is at the first:
+  expected '<button><i><b></b></i></button>' to be '<button><i><b class=new></b></i></but…'
+
+The head with the delay raised to 2 s: 1 of 1 fails after 10004 ms, before any write:
+  expected [] to include 'b.tpl.html'
+
+On a core shared with 10 busy loops: the head passes 6 of 6, and origin/main's file too, so this rig didn't show the loss today.
+
+How late the watcher is: .plan/include-row-1/probes/dev-server-write.ts.txt, mode "watched", from the return of createServer to the write.
+  no busy loops of mine, 20 servers: 5 to 31 ms
+  a core shared with 10 busy loops, 15 servers: 176 to 689 ms, with no write lost
+  the same core, mode "row", 15 servers: no write lost
+
+## #671. MX_TEST_ENGINES=<engine> vitest run -c vitest.config.ts tests/<file>.browser.test.ts, one engine at a time
+
+Failed rows of 42           Chromium  Firefox  WebKit
+the head                    0         0        0
+forced                      24        24       24
+nolistener                  24        24       24
+element                     24        24       24
+after                       16        16       16
+afternol                    40        40       40
+
+The rows that fail are those of the listener and the microtask, for "after" those after the change, and for "afternol" both.
+The default reporter prints the same messages in the three engines. The circular indicator's, for the change to reduce:
+
+forced:
+  AssertionError: at the reading {"matches of the page’s query":true,"matches of a new query":true,"--_motion on the root":"1","--_motion on the element":"1"}, a frame later {"matches of the page’s query":true,"matches of a new query":true,"--_motion on the root":"0","--_motion on the element":"0"}: expected 'spins' to be 'none' // Object.is equality
+nolistener:
+  AssertionError: the page’s listener didn’t run; no reading was taken: expected undefined to be 'none' // Object.is equality
+element:
+  AssertionError: at the reading {"matches of the page’s query":true,"matches of a new query":true,"--_motion on the root":"0","--_motion on the element":"1"}, a frame later {"matches of the page’s query":true,"matches of a new query":true,"--_motion on the root":"0","--_motion on the element":"0"}: expected 'spins' to be 'none' // Object.is equality
+after:
+  AssertionError: at the reading {"matches of the page’s query":true,"matches of a new query":true,"--_motion on the root":"1","--_motion on the element":"1"}, a frame later {"matches of the page’s query":true,"matches of a new query":true,"--_motion on the root":"0","--_motion on the element":"0"}: expected 'spins' to be 'none' // Object.is equality
+afternol:
+  AssertionError: the page’s listener didn’t run; no reading was taken: expected undefined to be 'none' // Object.is equality
+afternol:
+  AssertionError: the page’s listener didn’t run; at the reading {"matches of the page’s query":true,"matches of a new query":true,"--_motion on the root":"1","--_motion on the element":"1"}, a frame later {"matches of the page’s query":true,"matches of a new query":true,"--_motion on the root":"0","--_motion on the element":"0"}: expected 'spins' to be 'none' // Object.is equality

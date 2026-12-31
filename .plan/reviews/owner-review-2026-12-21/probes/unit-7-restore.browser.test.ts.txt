@@ -1,0 +1,64 @@
+// The select's restore in a page that defines mx-select in a classic script,
+// before its form or after it. Run in packages/material-x/tests, beside two files:
+// - zz-with.txt: `esbuild select/select.js --bundle --format=iife` on the built package;
+// - zz-without.txt: the same without the line `useFormStateRestore(host, writeFormValue);`.
+import { expect, it, onTestFinished } from 'vitest';
+import { userEvent } from 'vitest/browser';
+import withHook from './zz-with.txt?raw';
+import without from './zz-without.txt?raw';
+import { whenAt } from './support/frame-page.ts';
+
+const blob = (text: string, type: string) => URL.createObjectURL(new Blob([text], { type }));
+const LOGGER = blob(`
+window.log = [];
+{
+  const set = ElementInternals.prototype.setFormValue;
+  ElementInternals.prototype.setFormValue = function (value, ...rest) { log.push('set:' + value); return set.call(this, value, ...rest); };
+  const define = customElements.define.bind(customElements);
+  customElements.define = (name, C, o) => {
+    if (name === 'mx-select') {
+      const original = C.prototype.formStateRestoreCallback;
+      C.prototype.formStateRestoreCallback = function (state, mode) {
+        log.push('restore(' + state + ',' + mode + ') FormData=' + new FormData(this.closest('form')).get('element'));
+        original?.call(this, state, mode);
+        log.push('after FormData=' + new FormData(this.closest('form')).get('element'));
+      };
+    }
+    define(name, C, o);
+  };
+}`, 'text/javascript');
+const OPTIONS = '<mx-option value=a>A</mx-option><mx-option value=b>B</mx-option>';
+const S = '<mx-select name=element aria-label=E>';
+const MARKUPS = {
+  options: S + OPTIONS + '</mx-select>',
+  none: S + '</mx-select>',
+  'script in form': S + OPTIONS + '</mx-select><script>window.x = 1;</' + 'script>',
+  'blocking script in form': S + OPTIONS + '</mx-select><script src="' + blob('window.x = 1;', 'text/javascript') + '"></' + 'script>',
+};
+const CASES = Object.entries(MARKUPS).flatMap(([name, markup]) =>
+  ['before', 'after'].flatMap((when) => [true, false].map((hook) => ({ name, markup, when, hook }))));
+
+it.each(CASES)('$name, defined $when the form, hook $hook', async ({ name, markup, when, hook }) => {
+  const defs = '<script src="' + LOGGER + '"></' + 'script><script src="' + blob(hook ? withHook : without, 'text/javascript') + '"></' + 'script>';
+  const form = '<form><input name=native>' + markup + '</form>';
+  const url = blob('<!doctype html><body>' + (when === 'before' ? defs + form : form + defs) +
+    '<script>addEventListener("unload", () => {}); addEventListener("load", () => setTimeout(() => { document.body.dataset.ready = ""; }, 100));</' + 'script>', 'text/html') + '#form';
+  const start = blob('<!doctype html><script>addEventListener("load", () => setTimeout(() => { document.body.dataset.ready = ""; }));</' + 'script>', 'text/html');
+  const other = blob('other', 'text/html');
+  const frame = document.createElement('iframe');
+  document.body.append(frame);
+  onTestFinished(() => frame.remove());
+  frame.src = start; await whenAt(frame, start);
+  frame.contentWindow!.location.href = url; await whenAt(frame, url);
+  const doc = frame.contentDocument!;
+  doc.querySelector<HTMLInputElement>('[name=native]')!.focus();
+  await userEvent.keyboard('native');
+  (doc.querySelector('[name=element]') as any).value = 'b';
+  if (name === 'none') { const o = doc.createElement('mx-option'); o.setAttribute('value', 'b'); o.textContent = 'B'; doc.querySelector('[name=element]')!.append(o); await new Promise((r) => setTimeout(r, 50)); }
+  const left = new FormData(doc.querySelector('form')!).get('element');
+  frame.contentWindow!.location.href = other; await whenAt(frame, other, false);
+  frame.contentWindow!.history.back(); await whenAt(frame, url);
+  const data = new FormData(frame.contentDocument!.querySelector('form')!);
+  console.log('PROBE ' + JSON.stringify({ name, when, hook, left, native: data.get('native'), final: data.get('element'), attr: frame.contentDocument!.querySelector('[name=element]')!.getAttribute('value'), log: (frame.contentWindow as any).log }));
+  expect(true).toBe(true);
+});

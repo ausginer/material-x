@@ -104,7 +104,7 @@ export function record(name: string): void {
 /**
  * Waits, at most `bound` ms, for every element to be defined, the fonts to
  * load and the animations of the document and of every shadow root to end,
- * but a sheet's infinite ones, and reports what is still not at rest. It
+ * but a sheet's infinite ones and those on a scroll timeline, and reports what is still not at rest. It
  * presses, focuses, scrolls and opens nothing.
  */
 export async function checkRest(bound: number): Promise<Unrest> {
@@ -153,9 +153,12 @@ export async function checkRest(bound: number): Promise<Unrest> {
 
   // A CSS animation that a sheet declares and that never ends, such as a
   // loading indicator's, is the page's steady state (`repo:RD-175` property
-  // 1). A script's animation, an infinite one included, holds off rest.
+  // 1). A script's animation, an infinite one included, holds off rest. One on
+  // a scroll timeline never ends, and its progress is the scroll position,
+  // which rest fixes (`repo:RD-256`). A `ViewTimeline` is a `ScrollTimeline`.
   const isRunning = (animation: Animation) =>
     (animation.playState === 'running' || animation.pending) &&
+    !(animation.timeline instanceof ScrollTimeline) &&
     !(
       animation instanceof CSSAnimation &&
       animation.effect?.getComputedTiming().iterations === Infinity
@@ -192,8 +195,10 @@ export async function checkRest(bound: number): Promise<Unrest> {
  * Compares the page's light DOM with `html` parsed, and returns each attribute
  * and node that a script added, removed or changed. The empty attribute that
  * the platform writes for an ARIA element reference, such as a tooltip's
- * `ariaDescribedByElements` on its anchor, is no change (`repo:RD-181`): the
- * element that sets the reference sets it again when it upgrades.
+ * `ariaDescribedByElements` on its anchor, is no change (`repo:RD-181`), and
+ * neither is the `data-mx-described` that the tooltip sets with it
+ * (`repo:RD-249`): the element that sets the reference sets both again when it
+ * upgrades.
  */
 export function findChanges(html: string): Change[] {
   const changes: Change[] = [];
@@ -216,6 +221,7 @@ export function findChanges(html: string): Change[] {
     'aria-flowto': (element) => element.ariaFlowToElements,
     'aria-labelledby': (element) => element.ariaLabelledByElements,
     'aria-owns': (element) => element.ariaOwnsElements,
+    'data-mx-described': (element) => element.ariaDescribedByElements,
   };
   const isReference = (element: Element, name: string) =>
     [references[name]?.(element) ?? []].flat().length > 0;
@@ -283,8 +289,10 @@ export function findChanges(html: string): Change[] {
  * as a declarative root for its host's start tag, each nested one inside it.
  * Each root's sheets are `<style>`s before its own nodes, in adoption order,
  * with `:state(x)` read as `[marker~="x"]`, and each element's states are its
- * marker. The document's adopted sheets are given texts too, for its head
- * (`repo:RD-185`). It changes the running page, which the snapshot then closes.
+ * marker. A link that a container took out of the tab order is a tab stop
+ * (`repo:RD-213`). The document's adopted sheets are given texts too, for its
+ * head (`repo:RD-185`). It changes the running page, which the snapshot then
+ * closes.
  */
 export function serialize([name, marker]: readonly [
   name: string,
@@ -366,6 +374,12 @@ export function serialize([name, marker]: readonly [
       style.textContent = readMarker(given);
       return style;
     });
+
+    // The container's arrow keys reach its other links, and they need its
+    // script. Once upgraded, the container sets its one tab stop again.
+    for (const link of root.querySelectorAll('a[href][tabindex="-1"]')) {
+      link.removeAttribute('tabindex');
+    }
 
     // First, so that the parser puts each node of the root after every style
     // of the root, and no frame draws a node without them.

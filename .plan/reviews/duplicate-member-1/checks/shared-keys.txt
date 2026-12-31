@@ -1,0 +1,250 @@
+probes/shared-keys.ts.txt
+main is c0c661a77, branch is 5d3a4c389, each through viteTraitsPlugin of src/plugin.ts. W: is a trait-member-conflict warning.
+{} means that the class has none of the keys. Node, 2026-12-23.
+
+## own method over trait
+  rolldown main   FAIL [PARSE_ERROR] Identifier `describe` has already been declared ╭─[ gen-TJzN64/w1/foo.ts:13:3 ] │ 13 │ describe(): string { return 'a'; } │ ────┬─── │ ╰───── `describe` has
+            branch {"describe":"fn:own"}
+  tsdown   main   FAIL [PARSE_ERROR] Identifier `describe` has already been declared ╭─[ gen-TJzN64/w3/foo.ts:13:3 ] │ 13 │ describe(): string { return 'a'; } │ ────┬─── │ ╰───── `describe` has
+            branch {"describe":"fn:own"}
+  vite     same   {"describe":"fn:own"}
+## two traits method
+  rolldown main   FAIL [PARSE_ERROR] Identifier `describe` has already been declared ╭─[ gen-TJzN64/w7/foo.ts:19:3 ] │ 19 │ describe(): string { return 'a'; } │ ────┬─── │ ╰───── `describe` has
+            branch {"describe":"fn:b"} W:traits T0 and T1 both supply describe; T1's wins
+  tsdown   main   FAIL [PARSE_ERROR] Identifier `describe` has already been declared ╭─[ gen-TJzN64/w9/foo.ts:19:3 ] │ 19 │ describe(): string { return 'a'; } │ ────┬─── │ ╰───── `describe` has
+            branch {"describe":"fn:b"} W:traits T0 and T1 both supply describe; T1's wins
+  vite     same   {"describe":"fn:b"} W:traits T0 and T1 both supply describe; T1's wins
+## two traits static method
+  rolldown main   FAIL [PARSE_ERROR] Identifier `make` has already been declared ╭─[ gen-TJzN64/w13/foo.ts:19:10 ] │ 19 │ static make(): string { return 'a'; } │ ──┬─ │ ╰─── `make` has already 
+            branch {"make":"fn:b"} W:traits T0 and T1 both supply make; T1's wins
+  tsdown   main   FAIL [PARSE_ERROR] Identifier `make` has already been declared ╭─[ gen-TJzN64/w15/foo.ts:19:10 ] │ 19 │ static make(): string { return 'a'; } │ ──┬─ │ ╰─── `make` has already 
+            branch {"make":"fn:b"} W:traits T0 and T1 both supply make; T1's wins
+  vite     same   {"make":"fn:b"} W:traits T0 and T1 both supply make; T1's wins
+## two traits pair
+  rolldown same   {"label":"\"b\""} W:traits T0 and T1 both supply label; T1's wins
+  tsdown   same   {"label":"\"b\""} W:traits T0 and T1 both supply label; T1's wins
+  vite     same   {"label":"\"b\""} W:traits T0 and T1 both supply label; T1's wins
+## own OPTIONAL bodiless method over trait method
+  rolldown main   {"describe":"fn:a"}
+            branch {}
+  tsdown   main   {"describe":"fn:a"}
+            branch {}
+  vite     main   {"describe":"fn:a"}
+            branch {}
+## own OPTIONAL bodiless method over optional trait method
+  rolldown main   {"describe":"fn:a"}
+            branch {}
+  tsdown   main   {"describe":"fn:a"}
+            branch {}
+  vite     main   {"describe":"fn:a"}
+            branch {}
+## own bodiless STATIC optional over static method
+  rolldown main   {"make":"fn:a"}
+            branch {}
+  tsdown   main   {"make":"fn:a"}
+            branch {}
+  vite     main   {"make":"fn:a"}
+            branch {}
+## own overloads+impl over trait
+  rolldown main   FAIL [PARSE_ERROR] Identifier `describe` has already been declared ╭─[ gen-TJzN64/w43/foo.ts:13:3 ] │ 13 │ describe(): string { return 'a'; } │ ────┬─── │ ╰───── `describe` ha
+            branch {"describe":"fn:own"}
+  tsdown   main   FAIL [PARSE_ERROR] Identifier `describe` has already been declared ╭─[ gen-TJzN64/w45/foo.ts:13:3 ] │ 13 │ describe(): string { return 'a'; } │ ────┬─── │ ╰───── `describe` ha
+            branch {"describe":"fn:own"}
+  vite     same   {"describe":"fn:own"}
+## own declare field over trait method
+  rolldown main   FAIL [PARSE_ERROR] Identifier `describe` has already been declared ╭─[ gen-TJzN64/w49/foo.ts:13:3 ] │ 13 │ describe(): string { return 'a'; } │ ────┬─── │ ╰───── `describe` ha
+            branch FAIL [PARSE_ERROR] Identifier `describe` has already been declared ╭─[ gen-TJzN64/w50/foo.ts:13:3 ] │ 13 │ describe(): string { return 'a'; } │ ────┬─── │ ╰───── `describe` ha
+  tsdown   main   FAIL [PARSE_ERROR] Identifier `describe` has already been declared ╭─[ gen-TJzN64/w51/foo.ts:13:3 ] │ 13 │ describe(): string { return 'a'; } │ ────┬─── │ ╰───── `describe` ha
+            branch FAIL [PARSE_ERROR] Identifier `describe` has already been declared ╭─[ gen-TJzN64/w52/foo.ts:13:3 ] │ 13 │ describe(): string { return 'a'; } │ ────┬─── │ ╰───── `describe` ha
+  vite     same   {"describe":"fn:a"}
+## own declare field over trait pair
+  rolldown main   FAIL [PARSE_ERROR] Identifier `label` has already been declared ╭─[ gen-TJzN64/w55/foo.ts:14:7 ] │ 14 │ set label(_v: string) {} │ ──┬── │ ╰──── `label` has already been decla
+            branch FAIL [PARSE_ERROR] Identifier `label` has already been declared ╭─[ gen-TJzN64/w56/foo.ts:14:7 ] │ 14 │ set label(_v: string) {} │ ──┬── │ ╰──── `label` has already been decla
+  tsdown   main   FAIL [PARSE_ERROR] Identifier `label` has already been declared ╭─[ gen-TJzN64/w57/foo.ts:14:7 ] │ 14 │ set label(_v: string) {} │ ──┬── │ ╰──── `label` has already been decla
+            branch FAIL [PARSE_ERROR] Identifier `label` has already been declared ╭─[ gen-TJzN64/w58/foo.ts:14:7 ] │ 14 │ set label(_v: string) {} │ ──┬── │ ╰──── `label` has already been decla
+  vite     same   {"label":"\"a\""}
+## own declare field over two traits method
+  rolldown main   FAIL [PARSE_ERROR] Identifier `describe` has already been declared ╭─[ gen-TJzN64/w61/foo.ts:19:3 ] │ 19 │ describe(): string { return 'a'; } │ ────┬─── │ ╰───── `describe` ha
+            branch FAIL [PARSE_ERROR] Identifier `describe` has already been declared ╭─[ gen-TJzN64/w62/foo.ts:19:3 ] │ 19 │ describe(): string { return 'b'; } │ ────┬─── │ ╰───── `describe` ha
+  tsdown   main   FAIL [PARSE_ERROR] Identifier `describe` has already been declared ╭─[ gen-TJzN64/w63/foo.ts:19:3 ] │ 19 │ describe(): string { return 'a'; } │ ────┬─── │ ╰───── `describe` ha
+            branch FAIL [PARSE_ERROR] Identifier `describe` has already been declared ╭─[ gen-TJzN64/w64/foo.ts:19:3 ] │ 19 │ describe(): string { return 'b'; } │ ────┬─── │ ╰───── `describe` ha
+  vite     same   {"describe":"fn:b"}
+## own abstract method over trait
+  rolldown same   {"describe":"fn:a"}
+  tsdown   same   {"describe":"fn:a"}
+  vite     same   {"describe":"fn:a"}
+## own abstract field over trait method
+  rolldown main   FAIL [PARSE_ERROR] Identifier `describe` has already been declared ╭─[ gen-TJzN64/w73/foo.ts:13:3 ] │ 13 │ describe(): string { return 'a'; } │ ────┬─── │ ╰───── `describe` ha
+            branch FAIL [PARSE_ERROR] Identifier `describe` has already been declared ╭─[ gen-TJzN64/w74/foo.ts:13:3 ] │ 13 │ describe(): string { return 'a'; } │ ────┬─── │ ╰───── `describe` ha
+  tsdown   main   FAIL [PARSE_ERROR] Identifier `describe` has already been declared ╭─[ gen-TJzN64/w75/foo.ts:13:3 ] │ 13 │ describe(): string { return 'a'; } │ ────┬─── │ ╰───── `describe` ha
+            branch FAIL [PARSE_ERROR] Identifier `describe` has already been declared ╭─[ gen-TJzN64/w76/foo.ts:13:3 ] │ 13 │ describe(): string { return 'a'; } │ ────┬─── │ ╰───── `describe` ha
+  vite     same   {"describe":"fn:a"}
+## own uninitialized field over trait method
+  rolldown main   FAIL [PARSE_ERROR] Identifier `describe` has already been declared ╭─[ gen-TJzN64/w79/foo.ts:13:3 ] │ 13 │ describe(): string { return 'a'; } │ ────┬─── │ ╰───── `describe` ha
+            branch {"describe":"undefined"}
+  tsdown   main   FAIL [PARSE_ERROR] Identifier `describe` has already been declared ╭─[ gen-TJzN64/w81/foo.ts:13:3 ] │ 13 │ describe(): string { return 'a'; } │ ────┬─── │ ╰───── `describe` ha
+            branch {"describe":"undefined"}
+  vite     same   {"describe":"undefined"}
+## own accessor over trait pair
+  rolldown main   FAIL [PARSE_ERROR] Identifier `label` has already been declared ╭─[ gen-TJzN64/w85/foo.ts:14:7 ] │ 14 │ set label(_v: string) {} │ ──┬── │ ╰──── `label` has already been decla
+            branch FAIL Unexpected identifier 'label'
+  tsdown   main   FAIL [PARSE_ERROR] Identifier `label` has already been declared ╭─[ gen-TJzN64/w87/foo.ts:14:7 ] │ 14 │ set label(_v: string) {} │ ──┬── │ ╰──── `label` has already been decla
+            branch FAIL Unexpected identifier 'label'
+  vite     same   FAIL Unexpected identifier 'label'
+## own accessor over trait method
+  rolldown main   FAIL [PARSE_ERROR] Identifier `describe` has already been declared ╭─[ gen-TJzN64/w91/foo.ts:13:3 ] │ 13 │ describe(): string { return 'a'; } │ ────┬─── │ ╰───── `describe` ha
+            branch FAIL Unexpected identifier 'describe'
+  tsdown   main   FAIL [PARSE_ERROR] Identifier `describe` has already been declared ╭─[ gen-TJzN64/w93/foo.ts:13:3 ] │ 13 │ describe(): string { return 'a'; } │ ────┬─── │ ╰───── `describe` ha
+            branch FAIL Unexpected identifier 'describe'
+  vite     same   FAIL Unexpected identifier 'describe'
+## own getter over trait method
+  rolldown main   FAIL [PARSE_ERROR] Identifier `describe` has already been declared ╭─[ gen-TJzN64/w97/foo.ts:13:3 ] │ 13 │ describe(): string { return 'a'; } │ ────┬─── │ ╰───── `describe` ha
+            branch {"describe":"fn:own"}
+  tsdown   main   FAIL [PARSE_ERROR] Identifier `describe` has already been declared ╭─[ gen-TJzN64/w99/foo.ts:13:3 ] │ 13 │ describe(): string { return 'a'; } │ ────┬─── │ ╰───── `describe` ha
+            branch {"describe":"fn:own"}
+  vite     same   {"describe":"fn:own"}
+## own static method over trait simple static
+  rolldown same   {"make":"fn:own"}
+  tsdown   same   {"make":"fn:own"}
+  vite     same   {"make":"fn:own"}
+## own simple static over trait static method
+  rolldown main   FAIL [PARSE_ERROR] Identifier `make` has already been declared ╭─[ gen-TJzN64/w109/foo.ts:13:10 ] │ 13 │ static make(): string { return 'a'; } │ ──┬─ │ ╰─── `make` has already
+            branch {"make":"\"own\""}
+  tsdown   main   FAIL [PARSE_ERROR] Identifier `make` has already been declared ╭─[ gen-TJzN64/w111/foo.ts:13:10 ] │ 13 │ static make(): string { return 'a'; } │ ──┬─ │ ╰─── `make` has already
+            branch {"make":"\"own\""}
+  vite     same   {"make":"\"own\""}
+## own declare static over trait simple static
+  rolldown same   {}
+  tsdown   same   {}
+  vite     same   {}
+## own declare static over trait static method
+  rolldown main   FAIL [PARSE_ERROR] Identifier `make` has already been declared ╭─[ gen-TJzN64/w121/foo.ts:13:10 ] │ 13 │ static make(): string { return 'a'; } │ ──┬─ │ ╰─── `make` has already
+            branch FAIL [PARSE_ERROR] Identifier `make` has already been declared ╭─[ gen-TJzN64/w122/foo.ts:13:10 ] │ 13 │ static make(): string { return 'a'; } │ ──┬─ │ ╰─── `make` has already
+  tsdown   main   FAIL [PARSE_ERROR] Identifier `make` has already been declared ╭─[ gen-TJzN64/w123/foo.ts:13:10 ] │ 13 │ static make(): string { return 'a'; } │ ──┬─ │ ╰─── `make` has already
+            branch FAIL [PARSE_ERROR] Identifier `make` has already been declared ╭─[ gen-TJzN64/w124/foo.ts:13:10 ] │ 13 │ static make(): string { return 'a'; } │ ──┬─ │ ╰─── `make` has already
+  vite     same   {"make":"fn:a"}
+## own static uninitialized over trait simple static
+  rolldown same   {"make":"undefined"}
+  tsdown   same   {"make":"undefined"}
+  vite     same   {"make":"undefined"}
+## array static then static method
+  rolldown main   FAIL [PARSE_ERROR] Identifier `make` has already been declared ╭─[ gen-TJzN64/w133/foo.ts:20:10 ] │ 20 │ static make = [...(Base.make ?? []), ...__mxflat_T0_make_56806c9d]; │ 
+            branch FAIL [PARSE_ERROR] Identifier `make` has already been declared ╭─[ gen-TJzN64/w134/foo.ts:20:10 ] │ 20 │ static make = [...(Base.make ?? []), ...__mxflat_T0_make_56806c9d]; │ 
+  tsdown   main   FAIL [PARSE_ERROR] Identifier `make` has already been declared ╭─[ gen-TJzN64/w135/foo.ts:20:10 ] │ 20 │ static make = [...(Base.make ?? []), ...__mxflat_T0_make_56806c9d]; │ 
+            branch FAIL [PARSE_ERROR] Identifier `make` has already been declared ╭─[ gen-TJzN64/w136/foo.ts:20:10 ] │ 20 │ static make = [...(Base.make ?? []), ...__mxflat_T0_make_56806c9d]; │ 
+  vite     same   {"make":"[\"a\"]"}
+## static method then array static
+  rolldown main   FAIL [PARSE_ERROR] Identifier `make` has already been declared ╭─[ gen-TJzN64/w139/foo.ts:20:10 ] │ 20 │ static make = [...(Base.make ?? []), ...__mxflat_T1_make_ec0ef9e6]; │ 
+            branch FAIL [PARSE_ERROR] Identifier `make` has already been declared ╭─[ gen-TJzN64/w140/foo.ts:20:10 ] │ 20 │ static make = [...(Base.make ?? []), ...__mxflat_T1_make_ec0ef9e6]; │ 
+  tsdown   main   FAIL [PARSE_ERROR] Identifier `make` has already been declared ╭─[ gen-TJzN64/w141/foo.ts:20:10 ] │ 20 │ static make = [...(Base.make ?? []), ...__mxflat_T1_make_ec0ef9e6]; │ 
+            branch FAIL [PARSE_ERROR] Identifier `make` has already been declared ╭─[ gen-TJzN64/w142/foo.ts:20:10 ] │ 20 │ static make = [...(Base.make ?? []), ...__mxflat_T1_make_ec0ef9e6]; │ 
+  vite     same   {"make":"[\"b\"]"}
+## array static, own static method
+  rolldown main   FAIL [PARSE_ERROR] Identifier `make` has already been declared ╭─[ gen-TJzN64/w145/foo.ts:14:10 ] │ 14 │ static make = [...(Base.make ?? []), ...__mxflat_T0_make_56806c9d]; │ 
+            branch FAIL [PARSE_ERROR] Identifier `make` has already been declared ╭─[ gen-TJzN64/w146/foo.ts:14:10 ] │ 14 │ static make = [...(Base.make ?? []), ...__mxflat_T0_make_56806c9d]; │ 
+  tsdown   main   FAIL [PARSE_ERROR] Identifier `make` has already been declared ╭─[ gen-TJzN64/w147/foo.ts:14:10 ] │ 14 │ static make = [...(Base.make ?? []), ...__mxflat_T0_make_56806c9d]; │ 
+            branch FAIL [PARSE_ERROR] Identifier `make` has already been declared ╭─[ gen-TJzN64/w148/foo.ts:14:10 ] │ 14 │ static make = [...(Base.make ?? []), ...__mxflat_T0_make_56806c9d]; │ 
+  vite     same   {"make":"[\"a\"]"}
+## simple, method, simple
+  rolldown main   FAIL [PARSE_ERROR] Identifier `make` has already been declared ╭─[ gen-TJzN64/w151/foo.ts:27:10 ] │ 27 │ static make = __mxflat_T2_make_91add7b9; │ ──┬─ │ ╰─── `make` has alre
+            branch {"make":"\"c\""} W:traits T0 and T1 both supply make; T1's wins|traits T1 and T2 both supply make; T2's wins
+  tsdown   main   FAIL [PARSE_ERROR] Identifier `make` has already been declared ╭─[ gen-TJzN64/w153/foo.ts:27:10 ] │ 27 │ static make = __mxflat_T2_make_91add7b9; │ ──┬─ │ ╰─── `make` has alre
+            branch {"make":"\"c\""} W:traits T0 and T1 both supply make; T1's wins|traits T1 and T2 both supply make; T2's wins
+  vite     main   {"make":"\"c\""} W:traits T0 and T2 both supply make; T2's wins
+            branch {"make":"\"c\""} W:traits T0 and T1 both supply make; T1's wins|traits T1 and T2 both supply make; T2's wins
+## method, simple, method
+  rolldown main   FAIL [PARSE_ERROR] Identifier `make` has already been declared ╭─[ gen-TJzN64/w157/foo.ts:26:10 ] │ 26 │ static make = __mxflat_T1_make_ec0ef9e6; │ ──┬─ │ ╰─── `make` has alre
+            branch {"make":"fn:c"} W:traits T0 and T1 both supply make; T1's wins|traits T1 and T2 both supply make; T2's wins
+  tsdown   main   FAIL [PARSE_ERROR] Identifier `make` has already been declared ╭─[ gen-TJzN64/w159/foo.ts:26:10 ] │ 26 │ static make = __mxflat_T1_make_ec0ef9e6; │ ──┬─ │ ╰─── `make` has alre
+            branch {"make":"fn:c"} W:traits T0 and T1 both supply make; T1's wins|traits T1 and T2 both supply make; T2's wins
+  vite     main   {"make":"\"b\""} W:traits T0 and T1 both supply make; T1's wins|traits T0 and T2 both supply make; T2's wins
+            branch {"make":"fn:c"} W:traits T0 and T1 both supply make; T1's wins|traits T1 and T2 both supply make; T2's wins
+## simple static then static pair
+  rolldown main   FAIL [PARSE_ERROR] Identifier `make` has already been declared ╭─[ gen-TJzN64/w163/foo.ts:20:10 ] │ 20 │ static make = __mxflat_T0_make_56806c9d; │ ──┬─ │ ╰─── `make` has alre
+            branch {"make":"\"b\""} W:traits T0 and T1 both supply make; T1's wins
+  tsdown   main   FAIL [PARSE_ERROR] Identifier `make` has already been declared ╭─[ gen-TJzN64/w165/foo.ts:20:10 ] │ 20 │ static make = __mxflat_T0_make_56806c9d; │ ──┬─ │ ╰─── `make` has alre
+            branch {"make":"\"b\""} W:traits T0 and T1 both supply make; T1's wins
+  vite     main   {"make":"\"a\""}
+            branch {"make":"\"b\""} W:traits T0 and T1 both supply make; T1's wins
+## static pair then simple static
+  rolldown main   FAIL [PARSE_ERROR] Identifier `make` has already been declared ╭─[ gen-TJzN64/w169/foo.ts:20:10 ] │ 20 │ static make = __mxflat_T1_make_ec0ef9e6; │ ──┬─ │ ╰─── `make` has alre
+            branch {"make":"\"b\""} W:traits T0 and T1 both supply make; T1's wins
+  tsdown   main   FAIL [PARSE_ERROR] Identifier `make` has already been declared ╭─[ gen-TJzN64/w171/foo.ts:20:10 ] │ 20 │ static make = __mxflat_T1_make_ec0ef9e6; │ ──┬─ │ ╰─── `make` has alre
+            branch {"make":"\"b\""} W:traits T0 and T1 both supply make; T1's wins
+  vite     same   {"make":"\"b\""} W:traits T0 and T1 both supply make; T1's wins
+## static pair, simple, own static getter
+  rolldown main   FAIL [plugin trait-flattener] gen-TJzN64/w175/foo.ts:8:6 RolldownError: trait-flattener (class-accessor-half): the component declares one half of make, which trait T0 supplies
+            branch {"make":"\"own\""}
+  tsdown   main   FAIL [plugin trait-flattener] gen-TJzN64/w177/foo.ts:8:6 RolldownError: trait-flattener (class-accessor-half): the component declares one half of make, which trait T0 supplies
+            branch {"make":"\"own\""}
+  vite     main   FAIL [plugin trait-flattener] gen-TJzN64/w179/foo.ts:8:6 RolldownError: trait-flattener (class-accessor-half): the component declares one half of make, which trait T0 supplies
+            branch {"make":"\"own\""}
+## getter then method then own getter
+  rolldown main   FAIL [PARSE_ERROR] Identifier `describe` has already been declared ╭─[ gen-TJzN64/w181/foo.ts:19:7 ] │ 19 │ get describe(): () => string { return () => 'a'; } │ ────┬─── │ ╰──
+            branch {"describe":"fn:own"}
+  tsdown   main   FAIL [PARSE_ERROR] Identifier `describe` has already been declared ╭─[ gen-TJzN64/w183/foo.ts:19:7 ] │ 19 │ get describe(): () => string { return () => 'a'; } │ ────┬─── │ ╰──
+            branch {"describe":"fn:own"}
+  vite     same   {"describe":"fn:own"}
+## method then getter
+  rolldown main   FAIL [PARSE_ERROR] Identifier `describe` has already been declared ╭─[ gen-TJzN64/w187/foo.ts:19:3 ] │ 19 │ describe(): string { return 'a'; } │ ────┬─── │ ╰───── `describe` h
+            branch {"describe":"fn:b"} W:traits T0 and T1 both supply describe; T1's wins
+  tsdown   main   FAIL [PARSE_ERROR] Identifier `describe` has already been declared ╭─[ gen-TJzN64/w189/foo.ts:19:3 ] │ 19 │ describe(): string { return 'a'; } │ ────┬─── │ ╰───── `describe` h
+            branch {"describe":"fn:b"} W:traits T0 and T1 both supply describe; T1's wins
+  vite     same   {"describe":"fn:b"} W:traits T0 and T1 both supply describe; T1's wins
+## instance and static of one key
+  rolldown same   {"describe":"fn:x","make":"fn:b"}
+  tsdown   same   {"describe":"fn:x","make":"fn:b"}
+  vite     same   {"describe":"fn:x","make":"fn:b"}
+## quoted key
+  rolldown main   FAIL [PARSE_ERROR] Identifier `'describe'` has already been declared ╭─[ gen-TJzN64/w199/foo.ts:13:3 ] │ 13 │ 'describe'(): string { return 'a'; } │ ─────┬──── │ ╰────── `'des
+            branch {"describe":"fn:own"}
+  tsdown   main   FAIL [PARSE_ERROR] Identifier `'describe'` has already been declared ╭─[ gen-TJzN64/w201/foo.ts:13:3 ] │ 13 │ 'describe'(): string { return 'a'; } │ ─────┬──── │ ╰────── `'des
+            branch {"describe":"fn:own"}
+  vite     same   {"describe":"fn:own"}
+## computed own literal key
+  rolldown main   FAIL [PARSE_ERROR] Identifier `describe` has already been declared ╭─[ gen-TJzN64/w205/foo.ts:13:3 ] │ 13 │ describe(): string { return 'a'; } │ ────┬─── │ ╰───── `describe` h
+            branch {"describe":"fn:own"}
+  tsdown   main   FAIL [PARSE_ERROR] Identifier `describe` has already been declared ╭─[ gen-TJzN64/w207/foo.ts:13:3 ] │ 13 │ describe(): string { return 'a'; } │ ────┬─── │ ╰───── `describe` h
+            branch {"describe":"fn:own"}
+  vite     same   {"describe":"fn:own"}
+## computed own const key
+  rolldown same   {"describe":"fn:own"}
+  tsdown   same   {"describe":"fn:own"}
+  vite     same   {"describe":"fn:own"}
+## loser reads a global the module binds
+  rolldown main   FAIL [PARSE_ERROR] Identifier `describe` has already been declared ╭─[ gen-TJzN64/w217/foo.ts:14:3 ] │ 14 │ describe(): string { return String(performance); } │ ────┬─── │ ╰──
+            branch {"describe":"fn:own"}
+  tsdown   main   FAIL [PARSE_ERROR] Identifier `describe` has already been declared ╭─[ gen-TJzN64/w219/foo.ts:14:3 ] │ 14 │ describe(): string { return String(performance); } │ ────┬─── │ ╰──
+            branch {"describe":"fn:own"}
+  vite     same   {"describe":"fn:own"}
+## loser calls private, winner other
+  rolldown main   FAIL [PARSE_ERROR] Identifier `describe` has already been declared ╭─[ gen-TJzN64/w223/foo.ts:14:3 ] │ 14 │ describe(): string { return this.#p_13615afe(); } │ ────┬─── │ ╰───
+            branch {"describe":"fn:own","label":"\"a\""}
+  tsdown   main   FAIL [PARSE_ERROR] Identifier `describe` has already been declared ╭─[ gen-TJzN64/w225/foo.ts:14:3 ] │ 14 │ describe(): string { return this.#p_13615afe(); } │ ────┬─── │ ╰───
+            branch {"describe":"fn:own","label":"\"a\""}
+  vite     same   {"describe":"fn:own","label":"\"a\""}
+## sibling of the trait calls the overridden method
+  rolldown main   FAIL [PARSE_ERROR] Identifier `describe` has already been declared ╭─[ gen-TJzN64/w229/foo.ts:13:3 ] │ 13 │ describe(): string { return 'a'; } │ ────┬─── │ ╰───── `describe` h
+            branch {"describe":"fn:own","label":"\"own\""}
+  tsdown   main   FAIL [PARSE_ERROR] Identifier `describe` has already been declared ╭─[ gen-TJzN64/w231/foo.ts:13:3 ] │ 13 │ describe(): string { return 'a'; } │ ────┬─── │ ╰───── `describe` h
+            branch {"describe":"fn:own","label":"\"own\""}
+  vite     same   {"describe":"fn:own","label":"\"own\""}
+## loser super-chain: subclass
+  rolldown main   FAIL [PARSE_ERROR] Identifier `describe` has already been declared ╭─[ gen-TJzN64/w235/foo.ts:19:3 ] │ 19 │ describe(): string { return 'a'; } │ ────┬─── │ ╰───── `describe` h
+            branch {"describe":"fn:b-sub"} W:traits T0 and T1 both supply describe; T1's wins
+  tsdown   main   FAIL [PARSE_ERROR] Identifier `describe` has already been declared ╭─[ gen-TJzN64/w237/foo.ts:19:3 ] │ 19 │ describe(): string { return 'a'; } │ ────┬─── │ ╰───── `describe` h
+            branch {"describe":"fn:b-sub"} W:traits T0 and T1 both supply describe; T1's wins
+  vite     same   {"describe":"fn:b-sub"} W:traits T0 and T1 both supply describe; T1's wins
+## expression class field arrow own
+  rolldown main   FAIL [PARSE_ERROR] Identifier `describe` has already been declared ╭─[ gen-TJzN64/w241/foo.ts:13:3 ] │ 13 │ describe(): string { return 'a'; } │ ────┬─── │ ╰───── `describe` h
+            branch {"describe":"fn:own"}
+  tsdown   main   FAIL [PARSE_ERROR] Identifier `describe` has already been declared ╭─[ gen-TJzN64/w243/foo.ts:13:3 ] │ 13 │ describe(): string { return 'a'; } │ ────┬─── │ ╰───── `describe` h
+            branch {"describe":"fn:own"}
+  vite     same   {"describe":"fn:own"}
+## useDefineForClassFields false, target es2020, own uninitialized field over trait method
+  rolldown main FAIL [PARSE_ERROR] Identifier `describe` has already been declared ╭─[ gen-TJzN64/w247/foo.ts:13:3 ] │ 13 │ describe(): string { return 'a'; } │ ────┬─── │ ╰───── `describe` h
+  rolldown branch {}
+  tsdown   main FAIL [PARSE_ERROR] Identifier `describe` has already been declared ╭─[ gen-TJzN64/w249/foo.ts:13:3 ] │ 13 │ describe(): string { return 'a'; } │ ────┬─── │ ╰───── `describe` h
+  tsdown   branch {}
+  vite     main {"describe":"fn:a"}
+  vite     branch {}

@@ -1,0 +1,19 @@
+# probes/hold-mutations.ts, the mutations of S30 and the one of S28 about a finger, on the final source, 2026-12-29
+
+## S30 a finger's move does not end the hold | chromium
+× A finger and a number that the field holds > should follow it back from a number that the page keeps
+× A finger and a number that the field holds > should follow it to the end of a list that the page makes shorter
+× A finger and a number that the field holds > should stay on the page's number while it rests, and follow it when it goes on
+Tests  3 failed | 84 passed (87)
+
+## S30 a write does not hold the field under a finger | chromium
+× A finger and a number that the field holds > should stay on the page's number while it rests, and follow it when it goes on
+Tests  1 failed | 86 passed (87)
+
+## S30 a finger's move ends the hold after a zoom too | chromium
+× A finger and a number that the field holds > should stay on the number that is reached when the page changes the zoom
+Tests  1 failed | 86 passed (87)
+
+## S28 a finger does not end the hold | chromium
+× A finger and a number that the field holds > should follow a finger that comes down after a change of the zoom
+Tests  1 failed | 86 passed (87)

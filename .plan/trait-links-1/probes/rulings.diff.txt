@@ -1,0 +1,99 @@
+--- a/packages/vite-traits-plugin/src/composition/trait-class.ts
++++ b/packages/vite-traits-plugin/src/composition/trait-class.ts
+@@ -174,7 +174,7 @@
+   candidate: string | null,
+   query = '',
+ ): Promise<string | null> {
+-  const bundled = query ? null : r.loader.bundledSpecifier(id);
++  const bundled = query || r.loader.bySpecifier ? null : r.loader.bundledSpecifier(id);
+   if (bundled) {
+     return bundled;
+   }
+@@ -182,6 +182,10 @@
+     return candidate;
+   }
+ 
++  if (r.loader.bySpecifier && !query && id.includes('/node_modules/')) {
++    return (await r.loader.externalSpecifier(id, r.consumerId)) ?? pathSpecifier(r, id);
++  }
++
+   return r.loader.isExternal(id)
+     ? await r.loader.externalSpecifier(id, r.consumerId)
+     : pathSpecifier(r, id) + query;
+@@ -245,7 +249,7 @@
+   if (!id) {
+     // A module that isn't a file, such as a built-in or a virtual one, has one
+     // name in every module.
+-    return isRelative ? null : specifier;
++    return !isRelative && (await r.loader.sameName(specifier, writer, r.consumerId)) ? specifier : null;
+   }
+   if (!isRelative) {
+     return await moduleSpecifier(r, id, specifier, query);
+--- a/packages/vite-traits-plugin/src/plugin.ts
++++ b/packages/vite-traits-plugin/src/plugin.ts
+@@ -428,6 +428,7 @@
+   // outside the build.
+   const specifiers = new Map<string, Set<string>>();
+   let resolver: ResolverFactory | undefined;
++  let anyResolver: ResolverFactory | undefined;
+   const resolveTypes = typesResolver();
+ 
+   // Vite writes its ids with `/` on Windows too, and rolldown writes the
+@@ -439,11 +440,17 @@
+   // external.
+   const installed = (specifier: string, importer: string): string | null => {
+     resolver ??= new ResolverFactory({ conditionNames: ['node', 'import'] });
+-    const { path } = resolver.sync(resolve(dirname(importer)), specifier);
++    let { path } = resolver.sync(resolve(dirname(importer)), specifier);
++    if (!path) {
++      anyResolver ??= new ResolverFactory({ conditionNames: ['browser', 'import', 'default'] });
++      ({ path } = anyResolver.sync(resolve(dirname(importer)), specifier));
++    }
+ 
+     return path ? asHost(path) : null;
+   };
+ 
++  const bySpecifier = isServed(context) && (!optimizer || context.environment.config.consumer === 'server');
++
+   // The file that the optimizer bundles for an import, found without the host.
+   const bundledFile = async (
+     specifier: string,
+@@ -468,6 +475,9 @@
+     id: string,
+     importer: string,
+   ): Promise<boolean> => {
++    if (bySpecifier) {
++      return (await bundledFile(specifier, importer).catch(() => undefined)) === id;
++    }
+     if (isServed(context)) {
+       // The host registers a package's module that it resolves with the
+       // optimizer, so it isn't asked. It serves a module outside `node_modules`
+@@ -582,6 +592,17 @@
+       return path && asHost(path);
+     },
+     gives,
++    bySpecifier,
++    sameName: async (specifier, writer, importer) => {
++      if (specifier.startsWith('#')) {
++        const found = await packageOf({ loadDeclared }, writer);
++        return Boolean(found) && importer.startsWith(writer.slice(0, found!.dir.length + 1));
++      }
++      const id = isServed(context)
++        ? await bundledFile(specifier, importer).catch(() => undefined)
++        : (await context.resolve(specifier, importer, { skipSelf: true }).catch(() => null))?.id;
++      return !id || !isAbsolute(id);
++    },
+     isExternal,
+     // A specifier that the loader resolved can be one that only the module that
+     // has it can use, so each candidate is resolved from the importer.
+--- a/packages/vite-traits-plugin/src/syntax.ts
++++ b/packages/vite-traits-plugin/src/syntax.ts
+@@ -606,6 +606,8 @@
+    * second instance of it.
+    */
+   isExternal(id: string): boolean;
++  bySpecifier: boolean;
++  sameName(specifier: string, writer: string, importer: string): Promise<boolean>;
+   /**
+    * A specifier that {@link gives} module `id`, for which {@link isExternal}
+    * holds, in module `importer`. `null` when no specifier of its package does.

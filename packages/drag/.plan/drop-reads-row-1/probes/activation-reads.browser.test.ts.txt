@@ -1,0 +1,22 @@
+// To run: as drop-reads.browser.test.ts.txt says, as
+// `packages/drag/tests/activation-reads.browser.test.ts`.
+import { it } from 'vitest';
+import { basicSortable, commands, engine, frames, makeList, press } from './support/harness.ts';
+const label = (e: Element): string => e.hasAttribute('data-drag-placeholder') ? 'PH' : e.id || e.tagName;
+type Mode = 'row' | 'oneMove' | 'frameBetween';
+async function act(count: number, mode: Mode) {
+  const list = makeList(count); const controller = basicSortable(list); const start = await press('#r0');
+  const reads: string[] = []; const original = Element.prototype.getBoundingClientRect;
+  Element.prototype.getBoundingClientRect = function (this: Element) { reads.push(label(this)); return original.call(this); };
+  if (mode === 'row') await commands.pointerMove(start.x, start.y + 20, 2);
+  else if (mode === 'oneMove') await commands.pointerMove(start.x, start.y + 20);
+  else { await commands.pointerMove(start.x, start.y + 10); await frames(); await commands.pointerMove(start.x, start.y + 20); }
+  await frames();
+  Element.prototype.getBoundingClientRect = original;
+  await commands.pointerUp(); await frames(); await controller.requestDestroy(); list.remove();
+  return { reads };
+}
+for (const mode of ['row', 'oneMove', 'frameBetween'] as const)
+  it('act ' + mode, { timeout: 300_000, retry: 0 }, async () => {
+    for (let i = 0; i < 10; i += 1) console.log('PROBE ' + JSON.stringify({ engine, mode, few: await act(20, mode), many: await act(400, mode) }));
+  });

@@ -1,0 +1,36 @@
+// What the button has in the events in which the eight rows stop its motions.
+// It ran as a file of packages/material-x/tests/fab-menu/, at f27467c38.
+import { it } from 'vitest';
+import { commands } from 'vitest/browser';
+import { nextFrame } from '../browser.ts';
+import { hoverAway } from '../tooltip/tooltip.fixtures.ts';
+import { CORNER, markup, open, partsOf, settle } from './fab-menu.fixtures.ts';
+
+const sleep = async (ms: number) => await new Promise((resolve) => { setTimeout(resolve, ms); });
+
+it.each((['opening', 'closing'] as const).flatMap((way) => [1, 2].map((n) => [way, n] as const)))('%s %s', async (way, n) => {
+  await hoverAway();
+  document.body.innerHTML = markup(`size="large" style="${CORNER}"`);
+  await nextFrame();
+  const parts = partsOf(document.querySelector('mx-fab-menu')!);
+  const { menu, fab } = parts;
+  const { right, top } = menu.getBoundingClientRect();
+  if (way === 'closing') await open(parts);
+  await commands.pointerMove(right - 20, top + 20, 1);
+  await sleep(50);
+  await settle(parts);
+  const seen: string[] = [];
+  for (const type of ['pointerdown', 'click', 'pointerleave']) {
+    menu.addEventListener(type, () => {
+      const names = (fab.getAnimations() as CSSTransition[]).map((a) => a.transitionProperty + '@' + Number(a.currentTime).toFixed(0));
+      seen.push(`${type}: hover ${fab.matches(':hover')} active ${fab.matches(':active')} [${names.join(', ')}]`);
+      for (const a of fab.getAnimations()) { a.pause(); a.currentTime = 0; }
+    });
+  }
+  await commands.pointerPress(right - 20, top + 20);
+  await commands.pointerRelease();
+  await hoverAway();
+  await sleep(100);
+  const late = (fab.getAnimations() as CSSTransition[]).map((a) => a.transitionProperty + ':' + a.playState);
+  console.log(`PROBE ${way} #${n} | ${seen.join(' | ')} | 100 ms later [${late.join(', ')}]`);
+});

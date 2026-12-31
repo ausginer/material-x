@@ -1,0 +1,8 @@
+# Brotli bytes of each material-x size row that the repair of #950 changes, by `aube exec just size --json` in packages/material-x, the architect, 2026-12-23.
+# Before: 46a493889. After: that commit with the repair. Every other row of the 58 is the same.
+
+chip/assist-chip 4720 -> 4890 (+170)
+chip/filter-chip 5263 -> 5426 (+163)
+chip/input-chip 5769 -> 5973 (+204)
+chip/suggestion-chip 4739 -> 4910 (+171)
+complete 56671 -> 56648 (-23)

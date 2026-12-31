@@ -1,0 +1,99 @@
+// Probe for RD-234 (#989): four ways to keep the focus from a list item for a press on an element in `actions`, beside the item as it is. With the form
+// of checks/form.txt in the source, the way "base" reads the form.
+// Readings: ../checks/ways.txt and ../checks/form.txt. Run: copy to packages/material-x/tests/zz-ways.browser.test.ts, then, in packages/material-x,
+// one engine at a time:
+// MX_TEST_ENGINES=chromium aube exec just test --project 'browser*' --silent=false tests/zz-ways.browser.test.ts
+// Remove the copy afterwards.
+import { it } from 'vitest';
+import { cdp, commands, server, userEvent } from 'vitest/browser';
+import '../src/button/icon-button.ts';
+import '../src/button/split-button.ts';
+import '../src/chip/input-chip.ts';
+import '../src/list/list.ts';
+import '../src/list/list-button-item.ts';
+import '../src/list/list-link-item.ts';
+import { centreOf, nextPaint } from './browser.ts';
+
+const SPLIT = '<mx-split-button slot="actions" id="a" secondarylabel="More">Go</mx-split-button>';
+const ACTIONS: Record<string, string> = {
+  'native': '<button slot="actions" id="a">x</button>',
+  'native disabled': '<button slot="actions" id="a" disabled>x</button>',
+  'native disabled in span': '<span slot="actions" id="w"><button id="a" disabled>x</button></span>',
+  'native disabled with a child': '<button slot="actions" id="w" disabled><b id="a">x</b></button>',
+  'icon disabled': '<mx-icon-button slot="actions" id="a" disabled aria-label="x">x</mx-icon-button>',
+  'split disabled': '<mx-split-button slot="actions" id="a" disabled secondarylabel="More">Go</mx-split-button>',
+  'chip disabled': '<mx-input-chip slot="actions" id="a" disabled removelabel="Remove">Chip</mx-input-chip>',
+  'text in span': '<span slot="actions" id="a">text</span>',
+  'split gap': SPLIT,
+  'split first': SPLIT,
+  'icon enabled': '<mx-icon-button slot="actions" id="a" aria-label="x">x</mx-icon-button>',
+  'space': '<button slot="actions" id="a">x</button>',
+};
+const name = (t: EventTarget | null) => (t instanceof Element ? t.id || t.className || t.localName : t ? 'document' : 'null');
+const deep = () => { let e = document.activeElement; let s = name(e); while (e?.shadowRoot?.activeElement) { e = e.shadowRoot.activeElement; s += '>' + name(e); } return s; };
+
+type Way = (item: HTMLElement, target: HTMLElement, slot: HTMLSlotElement) => void;
+const outside = (e: Event, target: HTMLElement) => !e.composedPath().includes(target);
+const WAYS: Record<string, Way> = {
+  base: () => {},
+  cancelPointerdown: (item, target) => {
+    item.addEventListener('pointerdown', (e) => { if (outside(e, target)) e.preventDefault(); });
+  },
+  inert: (item, target) => {
+    item.addEventListener('pointerdown', (e) => { if (outside(e, target)) { target.inert = true; setTimeout(() => { target.inert = false; }); } });
+  },
+  sink: (_i, _t, slot) => { slot.tabIndex = -1; },
+  sinkBlur: (_i, _t, slot) => { slot.tabIndex = -1; slot.addEventListener('focus', () => slot.blur()); },
+};
+
+async function tap(x: number, y: number) {
+  const f = window.frameElement?.getBoundingClientRect();
+  const s = f ? f.width / window.innerWidth : 1;
+  const p = { x: (f?.left ?? 0) + x * s, y: (f?.top ?? 0) + y * s };
+  await cdp().send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [p] });
+  await cdp().send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+  await new Promise((r) => setTimeout(r, 60));
+}
+
+it('probe', async () => {
+  const out: string[] = [];
+  const tags = ['mx-list-button-item', 'mx-list-link-item'];
+  for (const pointer of server.browser === 'chromium' ? ['mouse', 'touch'] : ['mouse']) {
+  for (const [way, install] of Object.entries(WAYS)) {
+    for (const tag of tags) {
+      for (const [label, html] of Object.entries(ACTIONS)) {
+        document.body.innerHTML = '<input id="field"><mx-list id="list" style="width: 600px"><' + tag + ' id="item" href="#went">Item' + html + '</' + tag + '></mx-list>';
+        await nextPaint();
+        history.replaceState(null, '', location.pathname + location.search);
+        const item = document.querySelector<HTMLElement>('#item')!;
+        const root = item.shadowRoot!;
+        install(item, root.querySelector<HTMLElement>('.host')!, root.querySelector<HTMLSlotElement>('.actions')!);
+        const a = document.querySelector<HTMLElement>('#a')!;
+        const heard: string[] = [];
+        document.querySelector<HTMLElement>('#field')!.focus();
+        for (const type of ['pointerdown', 'mousedown', 'mouseup', 'click', 'focusin', 'focusout', 'blur']) {
+          window.addEventListener(type, (e) => { if (document.contains(item)) heard.push(type + '@' + name(e.target)); }, { capture: true });
+        }
+        const box = a.shadowRoot?.querySelector('mx-button, .primary, .host') ?? a;
+        let point = centreOf(box as HTMLElement);
+        if (label === 'split gap') {
+          const l = a.shadowRoot!.querySelector('mx-button')!.shadowRoot!.querySelector('.host')!.getBoundingClientRect();
+          const r = a.shadowRoot!.querySelector('mx-icon-button')!.shadowRoot!.querySelector('.host')!.getBoundingClientRect();
+          point = [(l.right + r.left) / 2, (l.top + l.bottom) / 2] as never;
+        }
+        if (label === 'space') { point = [item.getBoundingClientRect().right - 4, point[1]] as never; }
+        if (pointer === 'touch') { await tap(point[0], point[1]); } else { await commands.pointerPress(...point); await commands.pointerRelease(); }
+        await nextPaint();
+        const active = deep();
+        const press = heard.splice(0).join(' ') || 'nothing';
+        await userEvent.keyboard('{Enter}');
+        await nextPaint();
+        out.push([pointer, way, tag.slice(8), label, 'active=' + active, 'Enter: ' + (heard.filter((h) => h.startsWith('click')).join(' ') || 'nothing') + (location.hash ? ' WENT' : ''), press].join(' | '));
+      }
+    }
+  }
+  }
+  document.body.replaceChildren();
+  history.replaceState(null, '', location.pathname + location.search);
+  console.log('PROBE ' + server.browser + ' ' + navigator.userAgent + '\n' + out.join('\n'));
+}, 240000);

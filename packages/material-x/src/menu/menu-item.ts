@@ -1,6 +1,5 @@
 import { Bool } from '@ydinjs/core/attribute.js';
 import { useAttributes, via } from '@ydinjs/core/controllers/useAttributes.js';
-import { useConnected } from '@ydinjs/core/controllers/useConnected.js';
 import {
   ControlledElement,
   internals,
@@ -11,14 +10,15 @@ import type {
   Disableable,
   DisableableProps,
 } from '@ydinjs/core/traits/disableable.js';
-import { AttributeClaimer } from '@ydinjs/core/utils/AttributeClaimer.js';
 import { useHasSlottedPolyfill } from '../core/polyfills/has-slotted.ts';
+import type { KeepOpen, KeepOpenProps } from '../core/traits/keep-open.ts';
 import { useCore } from '../core/utils/useCore.ts';
+import { useDefaultAttributes } from '../core/utils/useDefaultAttributes.ts';
 import menuItemTemplate from './menu-item.tpl.html' with { type: 'html' };
 import itemStyles from './styles/item/main.css.ts' with { type: 'css' };
 import { menuItemLabels, readLabel } from './utils.ts';
 
-export type MenuItemProperties = DisableableProps;
+export type MenuItemProperties = DisableableProps & KeepOpenProps;
 export type MenuItemEvents = Readonly<{
   click: HTMLElementEventMap['click'];
 }>;
@@ -26,7 +26,7 @@ export type MenuItemCSSProperties = Record<never, never>;
 
 const MenuItemConstructor: Composed<
   ControlledElementConstructor,
-  [typeof Disableable]
+  [typeof Disableable, typeof KeepOpen]
 > = compose(ControlledElement);
 
 /**
@@ -34,10 +34,10 @@ const MenuItemConstructor: Composed<
  * from a press, and has no tab stop: it writes `tabindex="-1"` when it
  * connects without a `tabindex`.
  *
- * **Activation.** A press, `Enter` and `Space` fire `click` at the item. When
- * the `click` reaches the menu, the menu closes, unless a listener cancelled
- * it. A `click` stopped before it reaches the menu closes nothing. Listen for
- * `click` to act on the item. Activation changes no state of the item.
+ * **Activation.** A press, `Enter` and `Space` fire `click` at the item. The
+ * menu closes before the page's listeners on the item run, unless the item has
+ * `keepopen`. Listen for `click` to act on the item. Activation changes no state
+ * of the item.
  *
  * @tag mx-menu-item
  *
@@ -45,6 +45,9 @@ const MenuItemConstructor: Composed<
  *
  * @attr {boolean} disabled - Disables the item. It still takes focus, so that
  *   a screen reader finds it, and it fires no `click`.
+ * @attr {boolean} keepopen - Keeps the menu open at the item's `click`. The menu
+ *   reads it before the page's listeners on the item run, so set it before the
+ *   `click`. Every other way to close the menu still works.
  *
  * @slot - The label. Its text is what typeahead matches.
  * @slot lead - A leading icon.
@@ -52,8 +55,8 @@ const MenuItemConstructor: Composed<
  * @slot trail - A trailing icon, or trailing text such as a shortcut.
  *
  * @event click - Fired at the item when the user activates it. It bubbles, is
- *   composed and is cancelable. Cancelling it keeps the menu open, and so does
- *   stopping it before it reaches the menu.
+ *   composed and is cancelable. The menu is closed by then, unless the item has
+ *   `keepopen`. Canceling or stopping it doesn't keep the menu open.
  */
 export default class MenuItem extends MenuItemConstructor {
   constructor() {
@@ -75,12 +78,7 @@ export default class MenuItem extends MenuItemConstructor {
       }),
     });
 
-    // The consumer's `tabindex` stands.
-    const claims = new AttributeClaimer(this);
-
-    useConnected(this, () => {
-      claims.set({ tabindex: '-1' });
-    });
+    useDefaultAttributes(this, { tabindex: '-1' });
 
     // A disabled item's `click` stops at the item: a capturing listener at the
     // target runs before every bubbling one.

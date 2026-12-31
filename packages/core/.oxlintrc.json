@@ -2,5 +2,19 @@
   "$schema": "../../node_modules/oxlint/configuration_schema.json",
   "extends": ["../../.oxlintrc.json"],
   "options": {},
-  "ignorePatterns": [".plan/**/*"]
+  "ignorePatterns": [".plan/**/*"],
+  "overrides": [
+    {
+      // Each rule turns on in the pull request in which this source meets it
+      // (`repo:RD-209` property 5).
+      "files": ["src/**/*.{ts,tsx}"],
+      "excludeFiles": ["src/**/*.stories.{ts,tsx}"],
+      "rules": {
+        "ydin/host-first": "error",
+        "ydin/no-alias": "error",
+        "ydin/no-mutation-observer": "error",
+        "ydin/no-use-this": "error"
+      }
+    }
+  ]
 }

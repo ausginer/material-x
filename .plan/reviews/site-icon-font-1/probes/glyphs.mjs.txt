@@ -1,0 +1,15 @@
+// Compares old.woff2 and old.json with new.woff2 and new.json, the icon font and fonts.json of 2a3017fbd and
+// cfa9da99e, in the directory S. createRequire reads playwright from packages/site.
+import {createRequire} from 'node:module'; import {readFileSync} from 'node:fs';
+const S="<S>"; const {chromium}=createRequire("<packages/site>"+'/package.json')('playwright');
+const j=(f)=>JSON.parse(readFileSync(S+'/'+f)).icons, b=(f)=>readFileSync(S+'/'+f).toString('base64');
+const o=j('old.json'),n=j('new.json'); console.log('old',o.length,'new',n.length,'added',n.filter(x=>!o.includes(x)),'removed',o.filter(x=>!n.includes(x)));
+const br=await chromium.launch(); const p=await br.newPage({viewport:{width:900,height:200}});
+await p.setContent('<style>@font-face{font-family:O;src:url(data:font/woff2;base64,'+b('old.woff2')+')}@font-face{font-family:N;src:url(data:font/woff2;base64,'+b('new.woff2')+')}body{margin:0}span{font-size:96px;line-height:1;white-space:nowrap;display:inline-block}</style><span id=s>x</span>');
+await p.evaluate(()=>Promise.all([document.fonts.load('96px O','a'),document.fonts.load('96px N','a')]));
+const shot=async(f,t,fill)=>{const w=await p.evaluate(([f,t,fill])=>{s.style.fontFamily=f;s.style.fontVariationSettings='"FILL" '+fill;s.textContent=t;return s.getBoundingClientRect().width},[f,t,fill]);return [w,(await p.screenshot()).toString('base64')]};
+let diff=[];for(const t of o)for(const fill of [0,1]){const a=await shot('O',t,fill),c=await shot('N',t,fill);if(a[0]!==96||c[0]!==96||a[1]!==c[1])diff.push(t+fill)}
+console.log('differ',diff);
+for(const t of ['feedback','web_asset','view_sidebar','paragliding'])console.log(t,'old',(await shot('O',t,0))[0],'new',(await shot('N',t,0))[0]);
+await p.evaluate(()=>{document.body.innerHTML='<span style="font-family:N">feedback web_asset view_sidebar</span>'});await p.screenshot({path:S+'/new-three.png'});
+await br.close();

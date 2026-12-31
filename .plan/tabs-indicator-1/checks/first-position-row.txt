@@ -1,0 +1,96 @@
+The row of recheck-2 (#1220 r5, repo:RD-270 property 2) for mx-tabs and mx-link-tabs, in tabs.browser.test.ts at 50fe9a0be.
+The three behavior files of the tabs, 143 rows: tabs, link-tabs and tabs-reduced-motion. Playwright's engines, one at a
+time, 2026-12-28. "head" is TabsCore.ts as committed. "without the search" is the same file, where the question that
+useTabsBehavior gives useBarScroll reads "shown?.selected ? shown : undefined" in place of getSelected(). WebKit ran
+twice with each of these two, with the same result, and the second run is below. "main" and "first repair" are TabsCore.ts
+of the commit that the line names. Repeated assertion lines are left out.
+
+== head | chromium
+Test Files  3 passed (3)
+Tests  143 passed (143)
+
+== head | firefox
+Test Files  3 passed (3)
+Tests  136 passed | 7 skipped (143)
+
+== head | webkit
+Test Files  3 passed (3)
+Tests  131 passed | 12 skipped (143)
+
+== without the search | chromium
+Test Files  3 passed (3)
+Tests  143 passed (143)
+
+== without the search | firefox
+Test Files  3 passed (3)
+Tests  136 passed | 7 skipped (143)
+
+== without the search | webkit
+FAIL  |browser/webkit (webkit)| tests/tabs/tabs.browser.test.ts:429 > the first frame of a scrollable mx-tabs > should show an appended selected tab once a fixed layout becomes scrollable, when the page deselects the former tab, appends and changes the layout in one task
+FAIL  |browser/webkit (webkit)| tests/tabs/tabs.browser.test.ts:429 > the first frame of a scrollable mx-link-tabs > should show an appended selected tab once a fixed layout becomes scrollable, when the page deselects the former tab, appends and changes the layout in one task
+AssertionError: expected [ +0, 1093 ] to deeply equal [ +0, +0 ]
+Test Files  1 failed | 2 passed (3)
+Tests  2 failed | 129 passed | 12 skipped (143)
+
+== main 6e7add69e | chromium
+FAIL  |browser (chromium)| tests/tabs/tabs-reduced-motion.browser.test.ts:275 > mx-tabs indicator motion > mx-tabs whose page adds a tab > should move the indicator from the appended, selected tab when the page selects a third tab
+FAIL  |browser (chromium)| tests/tabs/tabs-reduced-motion.browser.test.ts:275 > mx-tabs indicator motion > mx-tabs whose page adds a tab > should move the indicator from the appended, selected tab when the page deselects the first tab a frame later and selects a third
+FAIL  |browser (chromium)| tests/tabs/tabs-reduced-motion.browser.test.ts:275 > mx-tabs indicator motion > mx-tabs whose page adds a tab > should move the indicator from the appended, selected tab when the page deselects the first tab two frames before the append and selects a third
+FAIL  |browser (chromium)| tests/tabs/tabs-reduced-motion.browser.test.ts:275 > mx-tabs indicator motion > mx-link-tabs whose page adds a tab > should move the indicator from the appended, selected tab when the page selects a third tab
+FAIL  |browser (chromium)| tests/tabs/tabs-reduced-motion.browser.test.ts:275 > mx-tabs indicator motion > mx-link-tabs whose page adds a tab > should move the indicator from the appended, selected tab when the page deselects the first tab a frame later and selects a third
+FAIL  |browser (chromium)| tests/tabs/tabs-reduced-motion.browser.test.ts:275 > mx-tabs indicator motion > mx-link-tabs whose page adds a tab > should move the indicator from the appended, selected tab when the page deselects the first tab two frames before the append and selects a third
+AssertionError: expected 84.421875 to be close to 725.515625, received difference is 641.09375, but expected 0.5
+FAIL  |browser (chromium)| tests/tabs/tabs-reduced-motion.browser.test.ts:275 > mx-tabs indicator motion > mx-tabs whose page adds a tab > should move the indicator from the appended, selected tab when the page selects the first tab again
+FAIL  |browser (chromium)| tests/tabs/tabs-reduced-motion.browser.test.ts:275 > mx-tabs indicator motion > mx-link-tabs whose page adds a tab > should move the indicator from the appended, selected tab when the page selects the first tab again
+FAIL  |browser (chromium)| tests/tabs/tabs-reduced-motion.browser.test.ts:338 > mx-tabs indicator motion > mx-tabs whose page adds a tab > should move the indicator from a selected tab that the page inserts before the others
+FAIL  |browser (chromium)| tests/tabs/tabs-reduced-motion.browser.test.ts:338 > mx-tabs indicator motion > mx-link-tabs whose page adds a tab > should move the indicator from a selected tab that the page inserts before the others
+AssertionError: expected 244.421875 to be close to 85.515625, received difference is 158.90625, but expected 0.5
+Test Files  1 failed | 2 passed (3)
+Tests  10 failed | 133 passed (143)
+
+== main 6e7add69e | webkit
+FAIL  |browser/webkit (webkit)| tests/tabs/tabs-reduced-motion.browser.test.ts:275 > mx-tabs indicator motion > mx-tabs whose page adds a tab > should move the indicator from the appended, selected tab when the page selects a third tab
+FAIL  |browser/webkit (webkit)| tests/tabs/tabs-reduced-motion.browser.test.ts:275 > mx-tabs indicator motion > mx-tabs whose page adds a tab > should move the indicator from the appended, selected tab when the page deselects the first tab a frame later and selects a third
+FAIL  |browser/webkit (webkit)| tests/tabs/tabs-reduced-motion.browser.test.ts:275 > mx-tabs indicator motion > mx-tabs whose page adds a tab > should move the indicator from the appended, selected tab when the page deselects the first tab two frames before the append and selects a third
+FAIL  |browser/webkit (webkit)| tests/tabs/tabs-reduced-motion.browser.test.ts:275 > mx-tabs indicator motion > mx-link-tabs whose page adds a tab > should move the indicator from the appended, selected tab when the page selects a third tab
+FAIL  |browser/webkit (webkit)| tests/tabs/tabs-reduced-motion.browser.test.ts:275 > mx-tabs indicator motion > mx-link-tabs whose page adds a tab > should move the indicator from the appended, selected tab when the page deselects the first tab a frame later and selects a third
+FAIL  |browser/webkit (webkit)| tests/tabs/tabs-reduced-motion.browser.test.ts:275 > mx-tabs indicator motion > mx-link-tabs whose page adds a tab > should move the indicator from the appended, selected tab when the page deselects the first tab two frames before the append and selects a third
+AssertionError: expected 84.421875 to be close to 725.515625, received difference is 641.09375, but expected 0.5
+FAIL  |browser/webkit (webkit)| tests/tabs/tabs-reduced-motion.browser.test.ts:275 > mx-tabs indicator motion > mx-tabs whose page adds a tab > should move the indicator from the appended, selected tab when the page selects the first tab again
+FAIL  |browser/webkit (webkit)| tests/tabs/tabs-reduced-motion.browser.test.ts:275 > mx-tabs indicator motion > mx-link-tabs whose page adds a tab > should move the indicator from the appended, selected tab when the page selects the first tab again
+FAIL  |browser/webkit (webkit)| tests/tabs/tabs-reduced-motion.browser.test.ts:338 > mx-tabs indicator motion > mx-tabs whose page adds a tab > should move the indicator from a selected tab that the page inserts before the others
+FAIL  |browser/webkit (webkit)| tests/tabs/tabs-reduced-motion.browser.test.ts:338 > mx-tabs indicator motion > mx-link-tabs whose page adds a tab > should move the indicator from a selected tab that the page inserts before the others
+AssertionError: expected 244.421875 to be close to 85.515625, received difference is 158.90625, but expected 0.5
+Test Files  1 failed | 2 passed (3)
+Tests  10 failed | 121 passed | 12 skipped (143)
+
+== first repair a38d66492 | chromium
+FAIL  |browser (chromium)| tests/tabs/tabs-reduced-motion.browser.test.ts:322 > mx-tabs indicator motion > mx-tabs whose page adds a tab > should move the indicator from the first tab when the page deselects the first tab, appends a selected one and selects a third in one task
+FAIL  |browser (chromium)| tests/tabs/tabs-reduced-motion.browser.test.ts:322 > mx-tabs indicator motion > mx-tabs whose page adds a tab > should move the indicator from the first tab when the page appends a selected tab, deselects the first and selects a third in one task
+FAIL  |browser (chromium)| tests/tabs/tabs-reduced-motion.browser.test.ts:322 > mx-tabs indicator motion > mx-tabs whose page adds a tab > should move the indicator from the first tab when the page deselects the first tab and appends a selected one, and selects a third before a frame is drawn
+FAIL  |browser (chromium)| tests/tabs/tabs-reduced-motion.browser.test.ts:322 > mx-tabs indicator motion > mx-link-tabs whose page adds a tab > should move the indicator from the first tab when the page deselects the first tab, appends a selected one and selects a third in one task
+FAIL  |browser (chromium)| tests/tabs/tabs-reduced-motion.browser.test.ts:322 > mx-tabs indicator motion > mx-link-tabs whose page adds a tab > should move the indicator from the first tab when the page appends a selected tab, deselects the first and selects a third in one task
+FAIL  |browser (chromium)| tests/tabs/tabs-reduced-motion.browser.test.ts:322 > mx-tabs indicator motion > mx-link-tabs whose page adds a tab > should move the indicator from the first tab when the page deselects the first tab and appends a selected one, and selects a third before a frame is drawn
+AssertionError: expected 725.515625 to be close to 84.421875, received difference is 641.09375, but expected 0.5
+FAIL  |browser (chromium)| tests/tabs/tabs-reduced-motion.browser.test.ts:322 > mx-tabs indicator motion > mx-tabs whose page adds a tab > should move the indicator from the first tab when the page deselects the first tab, inserts a selected one before the others and selects a third in one task
+FAIL  |browser (chromium)| tests/tabs/tabs-reduced-motion.browser.test.ts:322 > mx-tabs indicator motion > mx-link-tabs whose page adds a tab > should move the indicator from the first tab when the page deselects the first tab, inserts a selected one before the others and selects a third in one task
+AssertionError: expected 85.515625 to be close to 244.421875, received difference is 158.90625, but expected 0.5
+FAIL  |browser (chromium)| tests/tabs/tabs-reduced-motion.browser.test.ts:360 > mx-tabs indicator motion > mx-tabs whose page adds a tab > should move the indicator from the first tab when the appended, selected tab is hidden
+FAIL  |browser (chromium)| tests/tabs/tabs-reduced-motion.browser.test.ts:360 > mx-tabs indicator motion > mx-link-tabs whose page adds a tab > should move the indicator from the first tab when the appended, selected tab is hidden
+Test Files  1 failed | 2 passed (3)
+Tests  10 failed | 133 passed (143)
+
+== first repair a38d66492 | webkit
+FAIL  |browser/webkit (webkit)| tests/tabs/tabs-reduced-motion.browser.test.ts:322 > mx-tabs indicator motion > mx-tabs whose page adds a tab > should move the indicator from the first tab when the page deselects the first tab, appends a selected one and selects a third in one task
+FAIL  |browser/webkit (webkit)| tests/tabs/tabs-reduced-motion.browser.test.ts:322 > mx-tabs indicator motion > mx-tabs whose page adds a tab > should move the indicator from the first tab when the page appends a selected tab, deselects the first and selects a third in one task
+FAIL  |browser/webkit (webkit)| tests/tabs/tabs-reduced-motion.browser.test.ts:322 > mx-tabs indicator motion > mx-tabs whose page adds a tab > should move the indicator from the first tab when the page deselects the first tab, inserts a selected one before the others and selects a third in one task
+FAIL  |browser/webkit (webkit)| tests/tabs/tabs-reduced-motion.browser.test.ts:322 > mx-tabs indicator motion > mx-tabs whose page adds a tab > should move the indicator from the first tab when the page deselects the first tab and appends a selected one, and selects a third before a frame is drawn
+FAIL  |browser/webkit (webkit)| tests/tabs/tabs-reduced-motion.browser.test.ts:322 > mx-tabs indicator motion > mx-link-tabs whose page adds a tab > should move the indicator from the first tab when the page deselects the first tab, appends a selected one and selects a third in one task
+FAIL  |browser/webkit (webkit)| tests/tabs/tabs-reduced-motion.browser.test.ts:322 > mx-tabs indicator motion > mx-link-tabs whose page adds a tab > should move the indicator from the first tab when the page appends a selected tab, deselects the first and selects a third in one task
+FAIL  |browser/webkit (webkit)| tests/tabs/tabs-reduced-motion.browser.test.ts:322 > mx-tabs indicator motion > mx-link-tabs whose page adds a tab > should move the indicator from the first tab when the page deselects the first tab, inserts a selected one before the others and selects a third in one task
+FAIL  |browser/webkit (webkit)| tests/tabs/tabs-reduced-motion.browser.test.ts:322 > mx-tabs indicator motion > mx-link-tabs whose page adds a tab > should move the indicator from the first tab when the page deselects the first tab and appends a selected one, and selects a third before a frame is drawn
+AssertionError: expected 725.515625 to be close to 84.421875, received difference is 641.09375, but expected 0.5
+FAIL  |browser/webkit (webkit)| tests/tabs/tabs-reduced-motion.browser.test.ts:360 > mx-tabs indicator motion > mx-tabs whose page adds a tab > should move the indicator from the first tab when the appended, selected tab is hidden
+FAIL  |browser/webkit (webkit)| tests/tabs/tabs-reduced-motion.browser.test.ts:360 > mx-tabs indicator motion > mx-link-tabs whose page adds a tab > should move the indicator from the first tab when the appended, selected tab is hidden
+Test Files  1 failed | 2 passed (3)
+Tests  10 failed | 121 passed | 12 skipped (143)

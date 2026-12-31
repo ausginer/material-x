@@ -1,0 +1,13 @@
+
+import {createRequire} from 'node:module'; import {readdirSync,readFileSync} from 'node:fs';
+const {parse}=createRequire('/workspaces/worktrees/k/packages/site/package.json')('parse5');
+const [,,D]=process.argv; const a=(e,n)=>e.attrs?.find(x=>x.name===n)?.value;
+const c={}; let files=0, links=0, stray={};
+for(const f of readdirSync(D,{recursive:true}).filter(f=>f.endsWith('.html'))){files++;
+ const walk=(n,host,depth)=>{ if(depth>0&&n.tagName){const t=a(n,'tabindex'); if(n.tagName==='a'&&a(n,'href')!==undefined){links++;}
+   if(t==='-1'){const k=n.tagName+(a(n,'href')!==undefined?'[href]':'')+' in '+host+' d'+depth; (c[k]??=new Set()).add(f);} }
+   if(depth===0&&n.tagName==='a'&&a(n,'tabindex')==='-1') (stray[f]??=[]).push(a(n,'href'));
+   if(n.tagName==='template'&&a(n,'shadowrootmode')) {for(const k of n.content.childNodes)walk(k,n.parentNode.tagName,depth+1);return}
+   for(const k of n.childNodes??[])walk(k,host,depth);};
+ walk(parse(readFileSync(D+'/'+f,'utf8')),'',0);}
+console.log(D.split('/').at(-1),{files,links,stray},Object.fromEntries(Object.entries(c).map(([k,v])=>[k,v.size+' '+[...v].slice(0,3).join(' ')])));

@@ -1,0 +1,50 @@
+The label of a disabled item in forced colors, read 2026-12-28 at 56b1bd587 by probes/recheck-forced.browser.test.ts.txt.
+"painted" is the four most common colors in the label's box, with their pixels. "after" is an item that is disabled after it was drawn.
+GrayText is rgb(96, 0, 0) in Chromium's emulation and rgb(109, 109, 109) in Firefox's. Playwright doesn't emulate forced colors in WebKit.
+
+PROBE chromium
+mx-carousel-button-item label color [white] disabled before: computed rgb(96, 0, 0), button rgb(96, 0, 0), painted 255,255,255 x604  101,8,8 x43  216,193,193 x16  219,197,197 x14
+mx-carousel-button-item label color [white] disabled after: computed rgb(96, 0, 0), button rgb(96, 0, 0), painted 255,255,255 x604  8,8,8 x43  193,193,193 x16  197,197,197 x14
+mx-carousel-button-item label color [white] disabled never: computed rgb(0, 0, 0), button rgb(0, 0, 0), painted 255,255,255 x604  8,8,8 x43  193,193,193 x16  197,197,197 x14
+mx-carousel-button-item label color [] disabled before: computed rgb(96, 0, 0), button rgb(96, 0, 0), painted 255,255,255 x604  101,8,8 x43  216,193,193 x16  219,197,197 x14
+mx-carousel-button-item label color [] disabled after: computed rgb(96, 0, 0), button rgb(96, 0, 0), painted 255,255,255 x604  8,8,8 x43  193,193,193 x16  197,197,197 x14
+mx-carousel-button-item label color [] disabled never: computed rgb(0, 0, 0), button rgb(0, 0, 0), painted 255,255,255 x604  8,8,8 x43  193,193,193 x16  197,197,197 x14
+mx-carousel-link-item label color [white] disabled before: computed rgb(0, 0, 0), button rgb(0, 0, 0), painted 255,255,255 x604  8,8,8 x43  193,193,193 x16  197,197,197 x14
+mx-carousel-link-item label color [white] disabled after: computed rgb(0, 0, 0), button rgb(0, 0, 0), painted 255,255,255 x604  8,8,8 x43  193,193,193 x16  197,197,197 x14
+mx-carousel-link-item label color [white] disabled never: computed rgb(0, 0, 159), button rgb(0, 0, 159), painted 255,255,255 x604  8,8,162 x43  193,193,231 x16  197,197,233 x14
+mx-carousel-link-item label color [] disabled before: computed rgb(0, 0, 0), button rgb(0, 0, 0), painted 255,255,255 x604  8,8,8 x43  193,193,193 x16  197,197,197 x14
+mx-carousel-link-item label color [] disabled after: computed rgb(0, 0, 0), button rgb(0, 0, 0), painted 255,255,255 x604  8,8,8 x43  193,193,193 x16  197,197,197 x14
+mx-carousel-link-item label color [] disabled never: computed rgb(0, 0, 159), button rgb(0, 0, 159), painted 255,255,255 x604  8,8,162 x43  193,193,231 x16  197,197,233 x14
+mx-button label color [white] disabled before: computed rgb(96, 0, 0), painted 255,255,255 x1055  96,0,0 x45  215,191,191 x17  148,84,84 x13
+native label color [white] disabled before: computed rgb(96, 0, 0), painted 255,255,255 x658  96,0,0 x43  215,191,191 x16  218,196,196 x14
+mx-button label color [white] disabled after: computed rgb(96, 0, 0), painted 255,255,255 x1055  96,0,0 x45  215,191,191 x17  148,84,84 x13
+native label color [white] disabled after: computed rgb(96, 0, 0), painted 255,255,255 x658  96,0,0 x43  215,191,191 x16  218,196,196 x14
+mx-button label color [] disabled before: computed rgb(96, 0, 0), painted 255,255,255 x1055  96,0,0 x45  215,191,191 x17  148,84,84 x13
+native label color [] disabled before: computed rgb(96, 0, 0), painted 255,255,255 x658  96,0,0 x43  215,191,191 x16  218,196,196 x14
+mx-button label color [] disabled after: computed rgb(96, 0, 0), painted 255,255,255 x1055  96,0,0 x45  215,191,191 x17  148,84,84 x13
+native label color [] disabled after: computed rgb(96, 0, 0), painted 255,255,255 x658  96,0,0 x43  215,191,191 x16  218,196,196 x14
+
+PROBE firefox
+mx-carousel-button-item label color [white] disabled before: computed rgb(0, 0, 0), button rgb(0, 0, 0), painted 243,243,245 x798  244,244,246 x74  7,7,7 x15  14,14,14 x13
+mx-carousel-button-item label color [white] disabled after: computed rgb(0, 0, 0), button rgb(0, 0, 0), painted 243,243,245 x798  244,244,246 x74  7,7,7 x15  14,14,14 x13
+mx-carousel-button-item label color [white] disabled never: computed rgb(0, 0, 0), button rgb(0, 0, 0), painted 233,233,237 x872  7,7,7 x15  14,14,14 x13  109,109,111 x11
+mx-carousel-button-item label color [] disabled before: computed rgb(0, 0, 0), button rgb(0, 0, 0), painted 243,243,245 x798  244,244,246 x74  7,7,7 x15  14,14,14 x13
+mx-carousel-button-item label color [] disabled after: computed rgb(0, 0, 0), button rgb(0, 0, 0), painted 243,243,245 x798  244,244,246 x74  7,7,7 x15  14,14,14 x13
+mx-carousel-button-item label color [] disabled never: computed rgb(0, 0, 0), button rgb(0, 0, 0), painted 233,233,237 x872  7,7,7 x15  14,14,14 x13  109,109,111 x11
+mx-carousel-link-item label color [white] disabled before: computed rgb(0, 0, 0), button rgb(0, 0, 0), painted 255,255,255 x872  7,7,7 x15  14,14,14 x13  119,119,119 x11
+mx-carousel-link-item label color [white] disabled after: computed rgb(0, 0, 0), button rgb(0, 0, 0), painted 255,255,255 x872  7,7,7 x15  14,14,14 x13  119,119,119 x11
+mx-carousel-link-item label color [white] disabled never: computed rgb(0, 0, 0), button rgb(0, 0, 0), painted 255,255,255 x872  7,7,7 x15  14,14,14 x13  119,119,119 x11
+mx-carousel-link-item label color [] disabled before: computed rgb(0, 0, 0), button rgb(0, 0, 0), painted 255,255,255 x872  7,7,7 x15  14,14,14 x13  119,119,119 x11
+mx-carousel-link-item label color [] disabled after: computed rgb(0, 0, 0), button rgb(0, 0, 0), painted 255,255,255 x872  7,7,7 x15  14,14,14 x13  119,119,119 x11
+mx-carousel-link-item label color [] disabled never: computed rgb(0, 0, 0), button rgb(0, 0, 0), painted 255,255,255 x872  7,7,7 x15  14,14,14 x13  119,119,119 x11
+mx-button label color [white] disabled before: computed rgb(109, 109, 109), painted 243,243,245 x821  244,244,246 x212  113,113,113 x15  109,109,109 x14
+native label color [white] disabled before: computed rgb(109, 109, 109), painted 243,243,245 x798  244,244,246 x74  109,109,109 x18  113,113,113 x17
+mx-button label color [white] disabled after: computed rgb(109, 109, 109), painted 243,243,245 x821  244,244,246 x212  113,113,113 x15  109,109,109 x14
+native label color [white] disabled after: computed rgb(109, 109, 109), painted 243,243,245 x798  244,244,246 x74  109,109,109 x18  113,113,113 x17
+mx-button label color [] disabled before: computed rgb(109, 109, 109), painted 243,243,245 x821  244,244,246 x212  113,113,113 x15  109,109,109 x14
+native label color [] disabled before: computed rgb(109, 109, 109), painted 243,243,245 x798  244,244,246 x74  109,109,109 x18  113,113,113 x17
+mx-button label color [] disabled after: computed rgb(109, 109, 109), painted 243,243,245 x821  244,244,246 x212  113,113,113 x15  109,109,109 x14
+native label color [] disabled after: computed rgb(109, 109, 109), painted 243,243,245 x798  244,244,246 x74  109,109,109 x18  113,113,113 x17
+
+The same probe with `color: GrayText` added to the item's rule for a disabled item in forced colors, in the copy: every disabled item's label is
+painted in GrayText in both engines, also after it was drawn, but for a link item in Chromium whose label the page colors itself.

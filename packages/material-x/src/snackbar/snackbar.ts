@@ -17,6 +17,7 @@ import type { EmptyObject } from 'type-fest';
 import '../core/styles/elevation/elevation.runtime.ts';
 import { useHasSlottedPolyfill } from '../core/polyfills/has-slotted.ts';
 import { useCore } from '../core/utils/useCore.ts';
+import { useFocusReturn } from './hooks/useFocusReturn.ts';
 import template from './snackbar.tpl.html' with { type: 'html' };
 import styles from './styles/main.css.ts' with { type: 'css' };
 
@@ -52,9 +53,11 @@ const SnackbarConstructor: Composed<
  *
  * `show()` opens the snackbar, and doesn't move focus. `close()`, Escape on an
  * element in the snackbar and the end of `timeout` close it, and it fires
- * `close`. The page's action and close button call `close()` from their
- * `click`. When the snackbar closes with focus in it, focus returns to the
- * element that had it before it entered the snackbar.
+ * `close`. A page keeps it open at an Escape by canceling the `keydown` in a
+ * listener on that element, or in a capture listener on the snackbar or above
+ * it. The page's action and close button call `close()` from their `click`.
+ * When the snackbar closes with focus in it, focus returns to the element that
+ * had it before it entered the snackbar.
  *
  * Show one snackbar at a time: change the message of the one that is open, or
  * show the next one at the previous one's `close`. Inside an open modal
@@ -80,7 +83,7 @@ const SnackbarConstructor: Composed<
  * @slot action - The action, such as an `mx-button` with `color="text"`.
  * @slot close - The close button, such as an `mx-icon-button`.
  *
- * @csspart impl - The container. A page moves it up or centres it by its
+ * @csspart impl - The container. A page moves it up or centers it by its
  * `inset` and `margin`.
  *
  * @event close - Fired each time the snackbar closes, except on its removal
@@ -88,32 +91,23 @@ const SnackbarConstructor: Composed<
  */
 export default class Snackbar extends SnackbarConstructor {
   readonly #popover: HTMLElement;
+  /** Returns focus from the snackbar to the element that had it before. */
+  readonly #returnFocus: () => void;
   #timer: ReturnType<typeof setTimeout> | undefined;
-  /** The element that had focus before focus entered the snackbar. */
-  #returnTo: HTMLElement | null = null;
 
   constructor() {
     super();
     const root = useCore(this, [template], { role: 'status' }, [styles]);
 
-    const popover = root.querySelector<HTMLElement>('.host')!;
-    this.#popover = popover;
+    this.#popover = root.querySelector<HTMLElement>('.host')!;
+    const slots = root.querySelectorAll('slot');
 
-    useHasSlottedPolyfill(this, root.querySelectorAll('slot'));
+    useHasSlottedPolyfill(this, slots);
+    this.#returnFocus = useFocusReturn(this, slots);
 
-    // Focus that moves inside the snackbar keeps the element that it
-    // came from (`repo:RD-152` property 14).
-    popover.addEventListener('focusin', (event) => {
-      const from = event.relatedTarget;
-
-      if (!(from instanceof Node && this.contains(from))) {
-        // oxlint-disable-next-line typescript/no-unsafe-type-assertion
-        this.#returnTo = from as HTMLElement | null;
-      }
-    });
     // A modal dialog that holds the snackbar stays open.
-    popover.addEventListener('keydown', (event) => {
-      if (event.key === 'Escape') {
+    this.#popover.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && !event.defaultPrevented) {
         event.preventDefault();
         this.close();
       }
@@ -140,6 +134,7 @@ export default class Snackbar extends SnackbarConstructor {
 
     clearTimeout(this.#timer);
 
+    // Read once, because each read parses the attribute.
     const { timeout } = this;
 
     if (timeout != null) {
@@ -151,28 +146,14 @@ export default class Snackbar extends SnackbarConstructor {
 
   /** Closes the snackbar. Does nothing on a closed snackbar. */
   close(): void {
-    const popover = this.#popover;
-
-    if (!popover.matches(':popover-open')) {
+    if (!this.open) {
       return;
     }
 
     // The timer isn't stopped: its `close()` on a closed snackbar does
     // nothing, and `show()` starts it again.
-    const returnTo = this.#returnTo;
-    this.#returnTo = null;
-
-    // A manual popover that hides with focus in it leaves focus on `body`.
-    // Chromium doesn't match `:focus-within` on the host while a slotted
-    // element of the popover has focus, so the root's focused element is read.
-    if (
-      returnTo?.isConnected &&
-      this.contains((this.getRootNode() as Document | ShadowRoot).activeElement)
-    ) {
-      returnTo.focus();
-    }
-
-    popover.hidePopover();
+    this.#returnFocus();
+    this.#popover.hidePopover();
     this.dispatchEvent(new Event('close'));
   }
 }

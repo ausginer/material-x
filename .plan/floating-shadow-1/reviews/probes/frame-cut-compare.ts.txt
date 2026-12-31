@@ -1,0 +1,38 @@
+// Compares the frames that ../probes/frame-cut.browser.test.ts.txt printed, with the visual project's comparator and options.
+// Run from the repository root: copy to a scratch .ts file, then
+// node <the copy> <the run's log> "$PWD/node_modules/@vitest/browser/node_modules/@blazediff/core/dist/index.js" <the path of pngjs's lib/png.js>
+import { readFileSync } from 'node:fs';
+const [, , log, core, png] = process.argv;
+const { diff } = await import(core!);
+const { PNG } = (await import(png!)).default;
+type Shot = { width: number; height: number; data: Buffer };
+const PADDING = 40;
+const FRAME = 16;
+const cut = PADDING - FRAME;
+const crop = ({ width, height, data }: Shot): Shot => {
+  const out = { width: width - 2 * cut, height: height - 2 * cut, data: Buffer.alloc((width - 2 * cut) * (height - 2 * cut) * 4) };
+  for (let y = 0; y < out.height; y++) data.copy(out.data, y * out.width * 4, ((y + cut) * width + cut) * 4, ((y + cut) * width + cut + out.width) * 4);
+  return out;
+};
+const count = (a: Shot, b: Shot): number => diff(a.data, b.data, undefined, a.width, a.height, { threshold: 0.01, includeAA: true });
+const text = readFileSync(log!, 'utf8');
+const base = new Map<string, Shot>();
+for (const [, layout, name, data] of text.matchAll(/SHOT\|([^|]+)\|([^|]+)\|([^|]+)\|/gu)) {
+  const shot: Shot = PNG.sync.read(Buffer.from(data!, 'base64'));
+  if (name === 'same') {
+    base.set(layout!, shot);
+    const white = { ...shot, data: Buffer.from(shot.data) };
+    let darkest = 255;
+    for (let y = 0; y < shot.height; y++) for (let x = 0; x < shot.width; x++) {
+      if (x >= cut && x < shot.width - cut && y >= cut && y < shot.height - cut) continue;
+      const at = (y * shot.width + x) * 4;
+      darkest = Math.min(darkest, ...shot.data.subarray(at, at + 3));
+      white.data.fill(255, at, at + 4);
+    }
+    console.log(`${layout}: ${shot.width - 2 * cut}x${shot.height - 2 * cut} in the 16px frame; darkest channel outside it ${darkest}; pixels counted when the shadow outside it is removed: ${count(shot, white)}`);
+    continue;
+  }
+  const whole = base.get(layout!)!;
+  const inside = count(crop(whole), crop(shot));
+  console.log(`  ${layout}, ${name}: ${inside} counted in the 16px frame, ${count(whole, shot)} in a 40px one`);
+}

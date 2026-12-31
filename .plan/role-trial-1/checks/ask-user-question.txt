@@ -1,0 +1,18 @@
+# Does `disallowedTools: AskUserQuestion` take the tool from a role session?
+# Read 2026-12-23 by the architect. Claude Code 2.1.357, Code Mode on, in worktree o on
+# repo/role-rules-1 from 96dbd4a08. The sessions ran in a tmux server of their own, with
+# Sonnet at low effort:
+#   claude --agent implementer --effort low --model sonnet --name role-rules-probe
+# Each session ran one REPL script, which wrote what tools.list() has. "ask" is
+# AskUserQuestion, "edit" is Edit (the control), "n" is the number of tools.
+
+1  a new session, the definition of main                     {"ask":true,"edit":true,"n":84}
+   (then .claude/agents/implementer.md got disallowedTools: AskUserQuestion)
+2  the same session, still running                           {"ask":true,"edit":true,"n":84}
+3  the same session after /clear                             {"ask":true,"edit":true,"n":84}
+4  session 1 ended with /exit and resumed with --resume      {"ask":false,"edit":true,"n":83}
+5  the call tools.AskUserQuestion({...}) in session 4        threw: tools.AskUserQuestion is not a function
+6  a new session with the changed definition                 {"ask":false,"edit":true,"n":83}
+
+# Not read: the other four definitions, a session of Opus, and a session without Code Mode.
+# Whether a running session reads a changed AGENTS.md after /clear wasn't read either.

@@ -1,7 +1,11 @@
-import type { Held } from '../core/utils/useChildren.ts';
+import type { ChildContext } from '../core/utils/useChildContext.ts';
+
 /** What a sortable list runs for one of its items. */
 export type SortableItem = Readonly<{
-  /** Writes the item's sortable semantics again, after a slot change. */
+  /**
+   * Writes the item's sortable semantics again, after a slot change or a change
+   * of the item's disabled state.
+   */
   update: () => void;
   /** Removes what the item wrote, when it leaves the list. */
   release: () => void;
@@ -11,35 +15,38 @@ export type SortableItem = Readonly<{
 
 /**
  * Applies the sortable semantics to the item's own elements, `host` and its
- * `control`, and returns what the item runs afterwards.
+ * `control`, and to its handle, which it finds in the item's `lead`, `trail`
+ * and `actions` slots. Returns what the item runs afterwards.
  */
 export type SortableItemWriter = (
   host: HTMLElement,
   control: HTMLElement,
+  lead: HTMLSlotElement,
+  trail: HTMLSlotElement,
+  actions: HTMLSlotElement,
 ) => SortableItem;
 
-/** What a list reaches of its item. */
-export type ListItemReceiver = Held &
-  Readonly<{
-    /**
-     * Has the item apply a sortable list's semantics with `writer`, or remove
-     * them, with `null`.
-     */
-    sort: (writer: SortableItemWriter | null) => void;
-    /**
-     * The handle that the item found among its slots'
-     * elements, or `null` when it has none or applies no sortable semantics.
-     */
-    handle: () => HTMLElement | null;
-  }>;
+/** What a sortable list gives its item. */
+export type ListItemValues = {
+  /** The writer with which the item applies the sortable semantics. */
+  writer: SortableItemWriter;
+  /** Whether the item is dragged. */
+  dragged: boolean;
+};
+
+/** What a sortable list asks of its item. */
+export type ListItemActions = Readonly<{
+  /**
+   * The handle that the item found among its slots' elements, or `null` when
+   * it has none or applies no sortable semantics.
+   */
+  handle: () => HTMLElement | null;
+}>;
 
 /**
- * The receiver of each list item, which a list finds its items by. It maps an
- * element to its own receiver.
+ * The list items, which a sortable list finds its items by.
  *
  * @internal
  */
-export const listItems: WeakMap<Element, ListItemReceiver> = new WeakMap<
-  Element,
-  ListItemReceiver
->();
+export const listItemContext: ChildContext<ListItemValues, ListItemActions> =
+  new WeakMap();

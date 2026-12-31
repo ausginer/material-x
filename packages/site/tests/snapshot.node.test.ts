@@ -24,7 +24,7 @@ import {
 } from '../src/snapshot/page.ts';
 import { serializePages, UNDEFINED_RULE } from '../src/snapshot/snapshot.ts';
 import { serveSite, type SiteServer } from './support/serve.ts';
-import { DIST, launchBrowser } from './support/site.ts';
+import { DIST, isRedirect, launchBrowser } from './support/site.ts';
 import {
   BUILDS,
   FIXTURE_BASE,
@@ -38,7 +38,7 @@ type Node5 = DefaultTreeAdapterMap['node'];
 type Template5 = DefaultTreeAdapterMap['template'];
 
 const ROOT = resolve(import.meta.dirname, '..');
-const SITE_BASE = '/material-x/';
+const SITE_BASE = '/';
 const PASS = resolve(BUILDS, 'pass');
 const PASS_ASTRO = resolve(BUILDS, 'pass-astro');
 const FAIL = resolve(BUILDS, 'fail');
@@ -56,15 +56,16 @@ const LINKS = [
 
 /**
  * The options of a row that parses every page of the site. Without coverage
- * such a row takes about 2 s. `verify` runs it in its `chromium` job, whose
- * coverage makes the parse many times longer, and the slowest of GitHub's
- * machines doubles that.
+ * such a row takes about 2 s, and `verify` runs it so. The limit is for a local
+ * run with `--coverage`, which makes the parse many times longer.
  */
 const SITE_PARSE_OPTIONS = { timeout: 120_000 };
 
 async function listPages(dir: string): Promise<string[]> {
   const entries = await readdir(dir, { recursive: true });
-  return entries.filter((entry) => entry.endsWith('.html')).sort();
+  return entries
+    .filter((entry) => entry.endsWith('.html') && !isRedirect(entry))
+    .sort();
 }
 
 async function readPages(dir: string): Promise<Map<string, string>> {
@@ -403,7 +404,7 @@ function lightElementsOf(html: string): Element5[] {
 }
 
 describe('PL-7: the serialization', () => {
-  for (const path of ['', 'components/']) {
+  for (const path of ['material-x/', 'material-x/components/']) {
     describe(`/${path}`, () => {
       // A constant binding, which the rows below read.
       const read: {
@@ -576,6 +577,19 @@ describe('PL-7: the serialization', () => {
     expect(attributeOf(odd!, 'aria-describedby')).toBeUndefined();
   });
 
+  it('should serialize a page with a tooltip that describes its button, without the attributes that the tooltip leaves', async () => {
+    const html = await readFile(join(PASS, 'tooltip/index.html'), 'utf8');
+    const [tooltip] = elementsOf(parse(html)).filter(
+      ({ tagName }) => tagName === 'mx-tooltip',
+    );
+    const button = elementsOf(tooltip!).find(
+      ({ tagName }) => tagName === 'button',
+    )!;
+
+    expect(elementsOf(tooltip!).some(isDeclarativeRoot)).toBe(true);
+    expect(button.attrs.map(({ name }) => name)).toEqual(['type']);
+  });
+
   it("should keep a declaration that Chromium doesn't parse", async () => {
     await expect(
       readFile(join(PASS, 'edge/index.html'), 'utf8'),
@@ -594,6 +608,7 @@ describe('PL-7: the serialization', () => {
       'never/index.html: x-never is still undefined',
       'writes/index.html: html > body > x-odd: added data-late=""',
       'empty-aria/index.html: html > body > x-odd: added aria-describedby=""',
+      'mark/index.html: html > body > x-odd: added data-mx-described=""',
     ]) {
       it(`should name ${failure.slice(0, failure.indexOf(':'))}`, () => {
         expect(output).toContain(failure);

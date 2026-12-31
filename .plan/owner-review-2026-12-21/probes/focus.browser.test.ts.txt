@@ -1,0 +1,134 @@
+/**
+ * Around each focusable component of material-x, whether a tooltip shows on a
+ * real Tab, and which value a `focus-visible` state set by listeners on the
+ * component's shadow root has when the tooltip's own `focusin` runs.
+ *
+ * `own` is `root.activeElement` matching `:focus-visible`; `nested` also
+ * accepts the `focus-visible` state, for an active element that is itself a
+ * component. `real` is the deepest focused element's `:focus-visible`.
+ */
+import { it } from 'vitest';
+import { server, userEvent } from 'vitest/browser';
+import '../src/button/link-button.ts';
+import '../src/button/link-icon-button.ts';
+import '../src/button/split-button.ts';
+import '../src/button/switch-button.ts';
+import '../src/button/switch-icon-button.ts';
+import '../src/card/button-card.ts';
+import '../src/card/link-card.ts';
+import '../src/checkbox/checkbox.ts';
+import '../src/chip/assist-chip.ts';
+import '../src/chip/filter-chip.ts';
+import '../src/chip/input-chip.ts';
+import '../src/chip/suggestion-chip.ts';
+import '../src/fab/fab.ts';
+import '../src/fab/link-fab.ts';
+import '../src/list/list-button-item.ts';
+import '../src/list/list-link-item.ts';
+import '../src/navigation/navigation-item.ts';
+import '../src/radio/radio.ts';
+import '../src/search/search-bar.ts';
+import '../src/select/select.ts';
+import '../src/slider/slider.ts';
+import '../src/switch/switch.ts';
+import '../src/tabs/link-tab.ts';
+import '../src/tabs/tab.ts';
+import '../src/text-field/multiline-text-field.ts';
+import '../src/text-field/text-field.ts';
+import {
+  anchorOf,
+  click,
+  createTooltip,
+  deepActiveElement,
+  hoverAway,
+  tabOnto,
+} from './tooltip/tooltip.fixtures.ts';
+
+const ANCHORS = [
+  '<button>Save</button>',
+  '<mx-button>A</mx-button>',
+  '<mx-icon-button aria-label="A"></mx-icon-button>',
+  '<mx-link-button href="#">A</mx-link-button>',
+  '<mx-link-icon-button href="#" aria-label="A"></mx-link-icon-button>',
+  '<mx-switch-button>A</mx-switch-button>',
+  '<mx-switch-icon-button aria-label="A"></mx-switch-icon-button>',
+  '<mx-split-button secondarylabel="B">A</mx-split-button>',
+  '<mx-button-card>A</mx-button-card>',
+  '<mx-link-card href="#">A</mx-link-card>',
+  '<mx-checkbox aria-label="A"></mx-checkbox>',
+  '<mx-radio aria-label="A"></mx-radio>',
+  '<mx-switch aria-label="A"></mx-switch>',
+  '<mx-assist-chip>A</mx-assist-chip>',
+  '<mx-filter-chip>A</mx-filter-chip>',
+  '<mx-suggestion-chip>A</mx-suggestion-chip>',
+  '<mx-input-chip removelabel="Remove">A</mx-input-chip>',
+  '<mx-fab aria-label="A"></mx-fab>',
+  '<mx-link-fab href="#" aria-label="A"></mx-link-fab>',
+  '<mx-list-button-item>A</mx-list-button-item>',
+  '<mx-list-link-item href="#">A</mx-list-link-item>',
+  '<mx-navigation-item href="#">A</mx-navigation-item>',
+  '<mx-search-bar>A</mx-search-bar>',
+  '<mx-select aria-label="A"></mx-select>',
+  '<mx-slider aria-label="A"></mx-slider>',
+  '<mx-tab>A</mx-tab>',
+  '<mx-link-tab href="#">A</mx-link-tab>',
+  '<mx-text-field aria-label="A"></mx-text-field>',
+  '<mx-multiline-text-field aria-label="A"></mx-multiline-text-field>',
+];
+
+const NESTED = ':is(:focus-visible, :state(focus-visible))';
+
+it('reads each component', { timeout: 120_000 }, async () => {
+  const rows: string[] = [];
+
+  for (const anchor of ANCHORS) {
+    const cells: string[] = [];
+
+    for (const input of ['tab', 'click', 'click+key'] as const) {
+      document.body.innerHTML = '';
+      const host = await createTooltip(anchor);
+      const element = anchorOf(host);
+      const root = element.shadowRoot;
+      let own = false;
+      let nested = false;
+      let seen = '-';
+
+      const read = () => {
+        own = root?.activeElement?.matches(':focus-visible') ?? false;
+        nested = root?.activeElement?.matches(NESTED) ?? false;
+      };
+
+      for (const type of ['focusin', 'focusout', 'keydown']) {
+        root?.addEventListener(type, read);
+      }
+
+      const onHost = () => {
+        const real = deepActiveElement()?.matches(':focus-visible');
+        seen = `host=${element.matches(':focus-visible')} own=${own} nested=${nested} real=${real}`;
+      };
+
+      host.addEventListener('focusin', onHost);
+
+      if (input === 'tab') {
+        await tabOnto(host);
+      } else {
+        await click(element);
+
+        if (input === 'click+key') {
+          host.addEventListener('keydown', onHost);
+          await userEvent.keyboard('{Shift}');
+        }
+      }
+
+      const entry = `${input}: ${input === 'tab' ? `open=${host.open} ` : ''}${seen}`;
+      cells.push(entry);
+      await hoverAway();
+    }
+
+    const tag = /^<([a-z-]+)/u.exec(anchor)![1]!;
+    const delegates = !!document.querySelector(tag)?.shadowRoot?.delegatesFocus;
+    rows.push(`${tag} delegates=${delegates}\n    ${cells.join('\n    ')}`);
+  }
+
+  throw new Error(`== ${server.browser}\n${rows.join('\n')}\n==`);
+});

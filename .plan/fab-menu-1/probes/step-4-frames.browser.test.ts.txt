@@ -1,0 +1,21 @@
+import { it } from 'vitest';
+import { commands, server } from 'vitest/browser';
+import { nextFrame } from '../browser.ts';
+import { hoverAway } from '../tooltip/tooltip.fixtures.ts';
+import { CORNER, markup, open, readFrames, render, settle, stopAt } from './fab-menu.fixtures.ts';
+const r = (v: number) => Math.round(v * 10) / 10;
+for (const size of ['regular', 'medium', 'large']) for (const way of ['opening', 'closing']) for (const order of ['rest', 'arrive']) it(size + way + order, async () => {
+  await hoverAway();
+  const p = await render(markup('size="' + size + '" tonal style="' + CORNER + '"'));
+  if (way === 'closing') await open(p);
+  const { right, top } = p.menu.getBoundingClientRect();
+  const at = [right - 20, top + 20] as const;
+  if (order === 'rest') await commands.pointerMove(...at, 1); else await hoverAway();
+  await nextFrame(); await settle(p);
+  p.fab.addEventListener('transitionrun', () => { stopAt(p, 0); });
+  if (order === 'arrive') await commands.pointerMove(...at, 1);
+  await commands.pointerPress(...at); await commands.pointerRelease();
+  await nextFrame(); await nextFrame(); await nextFrame();
+  const f = readFrames(p, () => { const c = getComputedStyle(p.fab); return [r(p.fab.getBoundingClientRect().width), r(p.fab.getBoundingClientRect().height), r(parseFloat(c.borderTopLeftRadius)), r(Number(c.getPropertyValue('--_level')))].join('/'); });
+  console.log('PROBE ' + [server.browser, size, way, order].join(' ') + ' ' + f.slice(0, 26).join(' '));
+});

@@ -1,0 +1,109 @@
+# Probe: ../probes/card-focus-hosts.browser.test.ts.txt. Playwright's Chromium 158, Firefox 159 and WebKit 27.2, the architect, 2026-12-22, at ff4c2a881,
+# with the cards' source of da2860142. The runs passed, which says only that the probe ran. Vitest's own lines are left out.
+# trait: focus() on the native element, which is what FocusForwarding did. host: the card's own focus(). "a -> b": what had the focus before and after.
+# native: the card's <button> or <a>. in: the slotted element. body: WebKit doesn't give the scroll container the focus.
+
+ENGINE chromium Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36
+SAME mx-button-card, tabindex=0 on the card: before -> native
+SAME mx-button-card, tabindex=-1 on the card: before -> native
+SAME mx-button-card, visibility: hidden on the card: before -> before
+SAME mx-button-card, display: none on the card: before -> before
+SAME mx-button-card, inert on the card: before -> before
+SAME mx-button-card, display: grid on the card: before -> native
+SAME mx-button-card, a slotted heading with tabindex=-1, focus outside: before -> native
+SAME mx-button-card, a slotted heading with tabindex=-1 and autofocus, focus outside: before -> native
+SAME mx-button-card, a slotted scroll container, focus outside: before -> native
+DIFF mx-button-card, a slotted heading with tabindex=-1, focus on it: trait in -> native | host in -> in
+DIFF mx-button-card, a slotted scroll container, focus on it: trait in -> native | host in -> in
+SAME mx-link-card, tabindex=0 on the card: before -> native
+SAME mx-link-card, tabindex=-1 on the card: before -> native
+SAME mx-link-card, visibility: hidden on the card: before -> before
+SAME mx-link-card, display: none on the card: before -> before
+SAME mx-link-card, inert on the card: before -> before
+SAME mx-link-card, display: grid on the card: before -> native
+SAME mx-link-card, a slotted heading with tabindex=-1, focus outside: before -> native
+SAME mx-link-card, a slotted heading with tabindex=-1 and autofocus, focus outside: before -> native
+SAME mx-link-card, a slotted scroll container, focus outside: before -> native
+DIFF mx-link-card, a slotted heading with tabindex=-1, focus on it: trait in -> native | host in -> in
+DIFF mx-link-card, a slotted scroll container, focus on it: trait in -> native | host in -> in
+SAME mx-link-card without href, tabindex=0 on the card: before -> before
+SAME mx-link-card without href, tabindex=-1 on the card: before -> before
+SAME mx-link-card without href, visibility: hidden on the card: before -> before
+SAME mx-link-card without href, display: none on the card: before -> before
+SAME mx-link-card without href, inert on the card: before -> before
+SAME mx-link-card without href, display: grid on the card: before -> before
+SAME mx-link-card without href, a slotted heading with tabindex=-1, focus outside: before -> before
+SAME mx-link-card without href, a slotted heading with tabindex=-1 and autofocus, focus outside: before -> before
+SAME mx-link-card without href, a slotted scroll container, focus outside: before -> before
+SAME mx-link-card without href, a slotted heading with tabindex=-1, focus on it: in -> in
+SAME mx-link-card without href, a slotted scroll container, focus on it: in -> in
+
+ENGINE firefox Mozilla/5.0 (X11; Linux x86_64; rv:159.0) Gecko/20100101 Firefox/159.0
+SAME mx-button-card, tabindex=0 on the card: before -> native
+SAME mx-button-card, tabindex=-1 on the card: before -> native
+SAME mx-button-card, visibility: hidden on the card: before -> before
+SAME mx-button-card, display: none on the card: before -> before
+SAME mx-button-card, inert on the card: before -> before
+SAME mx-button-card, display: grid on the card: before -> native
+SAME mx-button-card, a slotted heading with tabindex=-1, focus outside: before -> native
+SAME mx-button-card, a slotted heading with tabindex=-1 and autofocus, focus outside: before -> native
+SAME mx-button-card, a slotted scroll container, focus outside: before -> native
+DIFF mx-button-card, a slotted heading with tabindex=-1, focus on it: trait in -> native | host in -> in
+DIFF mx-button-card, a slotted scroll container, focus on it: trait in -> native | host in -> in
+SAME mx-link-card, tabindex=0 on the card: before -> native
+SAME mx-link-card, tabindex=-1 on the card: before -> native
+SAME mx-link-card, visibility: hidden on the card: before -> before
+SAME mx-link-card, display: none on the card: before -> before
+SAME mx-link-card, inert on the card: before -> before
+SAME mx-link-card, display: grid on the card: before -> native
+SAME mx-link-card, a slotted heading with tabindex=-1, focus outside: before -> native
+SAME mx-link-card, a slotted heading with tabindex=-1 and autofocus, focus outside: before -> native
+SAME mx-link-card, a slotted scroll container, focus outside: before -> native
+DIFF mx-link-card, a slotted heading with tabindex=-1, focus on it: trait in -> native | host in -> in
+DIFF mx-link-card, a slotted scroll container, focus on it: trait in -> native | host in -> in
+SAME mx-link-card without href, tabindex=0 on the card: before -> before
+SAME mx-link-card without href, tabindex=-1 on the card: before -> before
+SAME mx-link-card without href, visibility: hidden on the card: before -> before
+SAME mx-link-card without href, display: none on the card: before -> before
+SAME mx-link-card without href, inert on the card: before -> before
+SAME mx-link-card without href, display: grid on the card: before -> before
+SAME mx-link-card without href, a slotted heading with tabindex=-1, focus outside: before -> before
+SAME mx-link-card without href, a slotted heading with tabindex=-1 and autofocus, focus outside: before -> before
+SAME mx-link-card without href, a slotted scroll container, focus outside: before -> before
+SAME mx-link-card without href, a slotted heading with tabindex=-1, focus on it: in -> in
+SAME mx-link-card without href, a slotted scroll container, focus on it: in -> in
+
+ENGINE webkit Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Safari/605.1.15
+SAME mx-button-card, tabindex=0 on the card: before -> native
+SAME mx-button-card, tabindex=-1 on the card: before -> native
+SAME mx-button-card, visibility: hidden on the card: before -> before
+SAME mx-button-card, display: none on the card: before -> before
+SAME mx-button-card, inert on the card: before -> before
+SAME mx-button-card, display: grid on the card: before -> native
+SAME mx-button-card, a slotted heading with tabindex=-1, focus outside: before -> native
+SAME mx-button-card, a slotted heading with tabindex=-1 and autofocus, focus outside: before -> native
+SAME mx-button-card, a slotted scroll container, focus outside: before -> native
+SAME mx-button-card, a slotted heading with tabindex=-1, focus on it: in -> native
+SAME mx-button-card, a slotted scroll container, focus on it: body -> native
+SAME mx-link-card, tabindex=0 on the card: before -> native
+SAME mx-link-card, tabindex=-1 on the card: before -> native
+SAME mx-link-card, visibility: hidden on the card: before -> before
+SAME mx-link-card, display: none on the card: before -> before
+SAME mx-link-card, inert on the card: before -> before
+SAME mx-link-card, display: grid on the card: before -> native
+SAME mx-link-card, a slotted heading with tabindex=-1, focus outside: before -> native
+SAME mx-link-card, a slotted heading with tabindex=-1 and autofocus, focus outside: before -> native
+SAME mx-link-card, a slotted scroll container, focus outside: before -> native
+SAME mx-link-card, a slotted heading with tabindex=-1, focus on it: in -> native
+SAME mx-link-card, a slotted scroll container, focus on it: body -> native
+SAME mx-link-card without href, tabindex=0 on the card: before -> before
+SAME mx-link-card without href, tabindex=-1 on the card: before -> before
+SAME mx-link-card without href, visibility: hidden on the card: before -> before
+SAME mx-link-card without href, display: none on the card: before -> before
+SAME mx-link-card without href, inert on the card: before -> before
+SAME mx-link-card without href, display: grid on the card: before -> before
+SAME mx-link-card without href, a slotted heading with tabindex=-1, focus outside: before -> before
+SAME mx-link-card without href, a slotted heading with tabindex=-1 and autofocus, focus outside: before -> before
+SAME mx-link-card without href, a slotted scroll container, focus outside: before -> before
+SAME mx-link-card without href, a slotted heading with tabindex=-1, focus on it: in -> in
+SAME mx-link-card without href, a slotted scroll container, focus on it: body -> body

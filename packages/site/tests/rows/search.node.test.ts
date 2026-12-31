@@ -1,8 +1,9 @@
-import type { Browser, Page } from 'playwright';
+import type { Browser, JSHandle, Page } from 'playwright';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { serveSite, type SiteServer } from '../support/serve.ts';
 import {
   DIST,
+  ENGINE,
   launchBrowser,
   openPage,
   waitForChrome,
@@ -190,14 +191,14 @@ describe('G8: open by shortcut', () => {
 
 describe('G9: results from content only', () => {
   it('should find a page by a word of its content, as a link under the base with its title, section and excerpt', async () => {
-    const page = await open('components/');
+    const page = await open('material-x/components/');
 
     try {
       await search(page, 'shipped');
       await expect.poll(() => readStatus(page)).toBe('1 result');
       await expect(readResults(page)).resolves.toEqual([
         {
-          href: '/material-x/roadmap/',
+          href: '/roadmap/',
           label: 'Roadmap',
           section: 'Roadmap',
           excerpt: expect.stringContaining('shipped'),
@@ -264,9 +265,47 @@ describe('SR3: the words of Home and Get started', () => {
   }
 });
 
+describe('RC5: a component by the name of the one that it replaced', () => {
+  for (const [term, href] of [
+    ['navigation drawer', '/material-x/components/navigation-rail/'],
+    ['segmented buttons', '/material-x/components/button-groups/'],
+  ] as const) {
+    it(`should list ${href} for ${term}`, async () => {
+      const page = await open();
+
+      try {
+        await search(page, term);
+        await expect.poll(() => readStatus(page)).toMatch(/results?$/u);
+        await expect(readResults(page)).resolves.toContainEqual(
+          expect.objectContaining({ href, section: 'Components' }),
+        );
+      } finally {
+        await page.context().close();
+      }
+    });
+  }
+});
+
+/**
+ * Cancels and records each navigation that the page starts from now on, by its
+ * path. The record has it as soon as the script that starts it has run.
+ */
+function recordNavigations(page: Page): Promise<JSHandle<string[]>> {
+  return page.evaluateHandle(() => {
+    const paths: string[] = [];
+
+    navigation.addEventListener('navigate', (event) => {
+      event.preventDefault();
+      paths.push(new URL(event.destination.url).pathname);
+    });
+
+    return paths;
+  });
+}
+
 describe('G10: Enter follows the first result', () => {
   it('should load the first result on Enter in the field', async () => {
-    const page = await open('components/');
+    const page = await open('material-x/components/');
 
     try {
       await search(page, 'shipped');
@@ -275,6 +314,63 @@ describe('G10: Enter follows the first result', () => {
         page.waitForURL(`${server.url}roadmap/`),
         page.keyboard.press('Enter'),
       ]);
+    } finally {
+      await page.context().close();
+    }
+  });
+
+  // A composition is driven through CDP, which only Chromium has.
+  it.runIf(ENGINE === 'chromium')(
+    'should stay on the page on Enter during a composition, and load the first result on Enter after it (#1095)',
+    async () => {
+      const page = await open('material-x/components/');
+
+      try {
+        const session = await page.context().newCDPSession(page);
+
+        await page.keyboard.press('Control+K');
+        await session.send('Input.imeSetComposition', {
+          text: 'shipped',
+          selectionStart: 7,
+          selectionEnd: 7,
+        });
+        await expect(readResults(page)).resolves.toHaveLength(1);
+        const navigations = await recordNavigations(page);
+
+        await page.keyboard.press('Enter');
+        await expect(navigations.jsonValue()).resolves.toEqual([]);
+
+        // Commits the composition.
+        await session.send('Input.insertText', { text: 'shipped' });
+        await page.keyboard.press('Enter');
+        await expect(navigations.jsonValue()).resolves.toEqual(['/roadmap/']);
+      } finally {
+        await page.context().close();
+      }
+    },
+  );
+
+  // Safari on macOS ends the composition before the Enter that confirms it.
+  it('should stay on the page on an Enter that only its key code gives to a composition (#1095)', async () => {
+    const page = await open('material-x/components/');
+
+    try {
+      await search(page, 'shipped');
+      await expect(readResults(page)).resolves.toHaveLength(1);
+      const navigations = await recordNavigations(page);
+
+      await page.locator('mx-search-view').evaluate((view) => {
+        view.shadowRoot!.querySelector('input')!.dispatchEvent(
+          new KeyboardEvent('keydown', {
+            key: 'Enter',
+            // oxlint-disable-next-line typescript/no-deprecated -- the listener reads it for Safari
+            keyCode: 229,
+            bubbles: true,
+            composed: true,
+          }),
+        );
+      });
+      await expect(navigations.jsonValue()).resolves.toEqual([]);
     } finally {
       await page.context().close();
     }
@@ -316,7 +412,7 @@ describe('G11: docked and full-screen', () => {
         page.locator('mx-search-view').getAttribute('layout'),
       ).resolves.toBe('docked');
       expect(view.width).toBeLessThan(1280);
-      // The view covers the top of the bar, centred on it.
+      // The view covers the top of the bar, centered on it.
       expect(view.top).toBeCloseTo(bar.top, 0);
       expect(view.left + view.width / 2).toBeCloseTo(
         bar.left + bar.width / 2,
@@ -354,8 +450,9 @@ describe('G12: excerpt as text', () => {
     try {
       await search(page, 'mx-button');
       await expect.poll(() => readStatus(page)).toMatch(/results?$/u);
-      // `/components/`'s introduction and the code cards hold `<mx-button>` as
-      // text, and the component pages name `mx-button` without its brackets.
+      // `/material-x/components/`'s introduction and the code cards hold
+      // `<mx-button>` as text, and the component pages name `mx-button` without
+      // its brackets.
       const excerpts = (await readResults(page)).map(({ excerpt }) => excerpt);
 
       expect(excerpts).toContainEqual(expect.stringContaining('<mx-button>'));

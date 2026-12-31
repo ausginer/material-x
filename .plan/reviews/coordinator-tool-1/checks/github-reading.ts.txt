@@ -1,0 +1,5 @@
+import { readAll, readOpen } from '/workspaces/worktrees/h/.scripts/coordinator-github.ts';
+const t = Date.now();
+const all = await readAll();
+const open = await readOpen();
+console.log(JSON.stringify({ms: Date.now()-t, open: all.open.length, closed: all.closed.length, next: new Date(all.next).toISOString(), openSame: open.length, sample: all.open.slice(0,3).map(p=>({n:p.number, verify:p.verify, conflict:p.conflict, autoMerge:p.autoMerge, queue:p.queue, removals:p.removals.length})), closedSample: all.closed.slice(0,3).map(p=>({n:p.number, closedAt:p.closedAt, merge:p.mergeCommit}))}));

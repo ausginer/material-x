@@ -4,9 +4,10 @@
  * radio button as a press does. The page keeps the state of each instance, and
  * the playground's code and controls show the attributes at once. The copy
  * button copies the code as shown. A subject that only a script opens has a
- * _Show_ button that opens it, and its own buttons close it.
+ * _Show_ button that opens it, and the buttons of its markup close it.
  */
 import type Snackbar from '@ydinjs/material-x/snackbar/snackbar.js';
+import { pieceClass, syntaxClass } from '../code/syntax.ts';
 import {
   announce,
   announceFailure,
@@ -19,11 +20,11 @@ import {
   type WriteAttribute,
 } from './instance-state.ts';
 import { ABSENT } from './playground-values.ts';
-import { writeStartTag } from './start-tag.ts';
+import { startTagPieces } from './start-tag.ts';
 
 type Control = HTMLElement & { value: string | null; checked: boolean };
 
-/** A dialog or a snackbar. */
+/** A dialog, a sheet or a snackbar. */
 type Openable = Element & {
   showModal?: () => void;
   close: () => void;
@@ -56,15 +57,33 @@ export function setUpPlayground(document: Document): void {
   markup.innerHTML = code.textContent;
   const written = markup.content.querySelectorAll('*');
 
+  const createSpan = (
+    className: string,
+    ...nodes: ReadonlyArray<Node | string>
+  ) => {
+    const span = document.createElement('span');
+    span.className = className;
+    span.append(...nodes);
+    return span;
+  };
+
   const write: WriteAttribute = (element, name, value) => {
     const index = elements.indexOf(element);
     const shown = written[index]!;
 
     writeAttribute(element, name, value);
     writeAttribute(shown, name, value);
-    startTags[index]!.textContent = writeStartTag(
-      shown.localName,
-      Array.from(shown.attributes, (each) => [each.name, each.value]),
+    startTags[index]!.replaceChildren(
+      ...startTagPieces(
+        shown.localName,
+        Array.from(shown.attributes, (each) => [each.name, each.value]),
+      ).flatMap(({ kind: piece, parts }) => {
+        const nodes = parts.map(([text, kind]) =>
+          kind ? createSpan(syntaxClass(kind), text) : text,
+        );
+
+        return piece ? createSpan(pieceClass(piece), ...nodes) : nodes;
+      }),
     );
 
     if (element === subject) {
@@ -123,7 +142,12 @@ export function setUpPlayground(document: Document): void {
       }
     });
     opened.addEventListener('click', ({ target }) => {
-      if ((target as Element).closest('mx-button, mx-icon-button')) {
+      // A press on a bottom sheet's drag handle has the sheet as its target.
+      if (
+        (target as Element).closest(
+          'mx-button, mx-icon-button, mx-list-button-item',
+        )
+      ) {
         opened.close();
       }
     });

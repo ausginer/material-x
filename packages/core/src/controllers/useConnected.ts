@@ -10,12 +10,12 @@ export type ConnectedSetupCallback = () => void;
  *
  * @remarks This is a thin convenience helper over `use(host, { connected })`.
  *
- * @param element - Host element whose `connected` lifecycle should be observed.
+ * @param host - Host element whose `connected` lifecycle should be observed.
  * @param callback - Callback invoked each time the host connects.
  */
 export function useConnected(
-  element: ControlledElement,
+  host: ControlledElement,
   callback: ConnectedSetupCallback,
 ): void {
-  use(element, { connected: callback });
+  use(host, { connected: callback });
 }

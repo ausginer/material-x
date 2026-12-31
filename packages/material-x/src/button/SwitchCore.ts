@@ -2,11 +2,8 @@ import { Bool } from '@ydinjs/core/attribute.js';
 import { setOwnARIA } from '@ydinjs/core/controllers/useARIA.js';
 import { useAttributes, via } from '@ydinjs/core/controllers/useAttributes.js';
 import { useClickActivation } from '@ydinjs/core/controllers/useClickActivation.js';
-import {
-  internals,
-  use,
-  type ControlledElement,
-} from '@ydinjs/core/element.js';
+import { useFormStateRestore } from '@ydinjs/core/controllers/useFormStateRestore.js';
+import { internals, type ControlledElement } from '@ydinjs/core/element.js';
 import type {
   Checkable,
   CheckableProps,
@@ -43,9 +40,10 @@ export type SwitchCore = InstanceType<
  * Attaches a switch button's behavior to its target, a `<button role="switch">`,
  * and to its `.ripple` element, both of which the component finds in the root
  * that `useButtonCore` gives it. The switch is controlled: activation dispatches `input` and `change` and changes no state.
- * The `checked` custom state, the form value and the button's own
- * `aria-checked` follow the host's `checked` only. A host's `aria-checked`
- * comes before the own one.
+ * The `checked` custom state and the button's own `aria-checked` follow the
+ * host's `checked` only. A host's `aria-checked` comes before the own one. The
+ * form value follows the host's `checked` and `value`: it is `value`, or `on`
+ * without one, while the switch is checked, and there is none while it isn't.
  */
 export function useSwitchBehavior(
   host: SwitchCore,
@@ -78,7 +76,7 @@ export function useSwitchBehavior(
   // A restore after a navigation may write another element's state into the
   // form value, so the form value is written again from the state, which only
   // the consumer changes (#214).
-  use(host, { formStateRestore: writeFormValue });
+  useFormStateRestore(host, writeFormValue);
 
   useAttributes(host, {
     checked: via(Bool, (_, value) => {

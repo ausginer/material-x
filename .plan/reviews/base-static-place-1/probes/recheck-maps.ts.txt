@@ -1,0 +1,76 @@
+// The recheck's probe for #942 r2: another plugin before the flattener, by the kind of
+// map it gives, and the conflict warning. Run from packages/vite-traits-plugin.
+import { mkdtemp, rm, writeFile, readFile } from 'node:fs/promises';
+import { join } from 'node:path';
+import MagicString from 'magic-string';
+import { GenMapping, addMapping, setSourceContent, toEncodedMap } from '@jridgewell/gen-mapping';
+import { rolldown } from 'rolldown';
+import { createLogger, createServer } from 'vite';
+import { viteTraitsPlugin } from './src/plugin.ts';
+const NAMED = "import { trait } from '@ydinjs/core/traits/composition.js';\nimport { AnyElement } from '@ydinjs/core/traits/attribute-traits.js';\n@trait\nexport class Named extends AnyElement {\n  static readonly names: readonly string[] = ['a'];\n}\n";
+const MEMBER = "static readonly names: readonly ['a'] = ['a'];";
+const TEXT = "import { compose, type Composed } from '@ydinjs/core/traits/composition.js';\nimport type { Named } from './named.ts';\nclass Base {\n  run(): void {} " + MEMBER + "\n}\nconst B: Composed<typeof Base, [typeof Named]> = compose(Base);\nexport class C extends B {}\n// end\n";
+const WARN = "import { compose, trait, type Composed } from '@ydinjs/core/traits/composition.js';\nimport { AnyElement, attribute } from '@ydinjs/core/traits/attribute-traits.js';\nimport { Bool } from '@ydinjs/core/attribute.js';\n@trait\nexport class First extends AnyElement { @attribute(Bool) accessor open!: boolean; static readonly variant: 'a' | 'b' = 'a'; }\n@trait\nexport class Second extends AnyElement { static readonly variant: 'a' | 'b' = 'b'; }\nclass Base extends HTMLElement {}\nconst B: Composed<typeof Base, [typeof First, typeof Second]> = compose(Base);\nexport class C extends B {}\n";
+const add = (code: string, options: any, extra = {}) => { const s = new MagicString(code); s.prepend('/* x */\n/* y */\n'); return { code: s.toString(), map: { ...s.generateMap(options), ...extra } }; };
+const only = (f: any) => ({ name: 'other', enforce: 'pre', transform(code: string, id: string) { return id.endsWith('consumer.ts') ? f(code, id) : null; } });
+const twoSources = (code: string, id: string) => {
+  // Every line is of another file, partial.ts, 100 lines down in it.
+  const map = new GenMapping();
+  const other = '//\n'.repeat(100) + code;
+  setSourceContent(map, id, code);
+  setSourceContent(map, id.replace('consumer.ts', 'partial.ts'), other);
+  addMapping(map, { generated: { line: 1, column: 0 }, source: id, original: { line: 1, column: 0 } });
+  code.split('\n').forEach((l, i) => { for (let c = 0; c <= l.length; c++) if (i + c > 0) addMapping(map, { generated: { line: i + 1, column: c }, source: id.replace('consumer.ts', 'partial.ts'), original: { line: i + 101, column: c } }); });
+  return { code, map: toEncodedMap(map) };
+};
+const NONE = (code: string) => ({ code: '/* x */\n/* y */\n' + code });
+const cases: Record<string, any[]> = {
+  'no other plugin': [],
+  'hires, no source and no content': [only((c: string) => add(c, { hires: true }))],
+  'hires, id as source, no content': [only((c: string, id: string) => add(c, { hires: true, source: id }))],
+  'hires, id as source, content': [only((c: string, id: string) => add(c, { hires: true, source: id, includeContent: true }))],
+  'hires, basename as source, content': [only((c: string) => add(c, { hires: true, source: 'consumer.ts', includeContent: true }))],
+  'hires, sourceRoot': [only((c: string) => add(c, { hires: true, source: 'consumer.ts', includeContent: true }, { sourceRoot: '/elsewhere/' }))],
+  'hires, null content': [only((c: string, id: string) => add(c, { hires: true, source: id }, { sourcesContent: [null] }))],
+  'hires, wrong shorter content': [only((c: string, id: string) => add(c, { hires: true, source: id }, { sourcesContent: ['x'] }))],
+  'not hires': [only((c: string, id: string) => add(c, { hires: false, source: id, includeContent: true }))],
+  'two plugins with maps': [only((c: string, id: string) => add(c, { hires: true, source: id })), only((c: string, id: string) => add(c, { hires: true, source: id }))],
+  'the static is in another source': [only(twoSources)],
+  'no map': [only(NONE)],
+  'map: null': [only((c: string) => ({ ...NONE(c), map: null }))],
+  "mappings: ''": [only((c: string) => ({ ...NONE(c), map: { mappings: '' } }))],
+  'a string': [only((c: string) => NONE(c).code)],
+  'no map, text unchanged': [only((c: string) => ({ code: c }))],
+  'a map, then no map': [only((c: string, id: string) => add(c, { hires: true, source: id })), only(NONE)],
+  'no map, then a map': [only(NONE), only((c: string, id: string) => add(c, { hires: true, source: id }))],
+};
+const dir = await mkdtemp(join(import.meta.dirname, 'gen-'));
+const file = join(dir, 'consumer.ts');
+const want = (t: string, n: string) => { const l = t.slice(0, t.indexOf(n)).split('\n'); return l.length + ':' + l.at(-1)!.length; };
+// The line of a frame that has the mark under it, or the whole frame when none has.
+const marked = (frame: string) => { const l = frame.split('\n'); const i = l.findIndex((x) => /^\s*\|\s*\^/.test(x)); return i < 1 ? 'no mark: ' + frame : l[i - 1]; };
+const show = (e: any) => String(e.message).split('\n')[0]!.replaceAll(dir, '<dir>').slice(0, 90) + ' | pos ' + e.pos + (e.pos === undefined ? '' : e.pos === TEXT.indexOf(MEMBER) ? ' right' : ' WRONG') + ', loc ' + (e.loc ? String(e.loc.file).replace(dir, '<dir>') + ':' + e.loc.line + ':' + e.loc.column : e.loc) + ', frame ' + (e.frame === undefined ? 'none' : JSON.stringify(marked(e.frame)));
+try {
+  await writeFile(join(dir, 'named.ts'), NAMED);
+  await writeFile(file, TEXT);
+  console.log('want consumer.ts:' + want(TEXT, MEMBER));
+  for (const [name, before] of Object.entries(cases)) {
+    console.log('## ' + name);
+    try { const b = await rolldown({ input: file, plugins: [...before, viteTraitsPlugin()] as any, external: [/^@ydinjs/], logLevel: 'silent' }); await b.generate({}); console.log('  build: succeeded'); } catch (e: any) { console.log('  build: ' + show(e.errors?.[0] ?? e)); }
+    const s = await createServer({ root: dir, configFile: false, logLevel: 'silent', plugins: [...before, viteTraitsPlugin()] as any, server: { middlewareMode: true } });
+    try { await s.environments.client.transformRequest('/consumer.ts'); console.log('  dev: succeeded'); } catch (e) { console.log('  dev: ' + show(e)); }
+    await s.close();
+  }
+  await writeFile(file, WARN);
+  console.log('## the conflict warning, want consumer.ts:' + want(WARN, 'B: Composed'));
+  const logs: any[] = [];
+  const b = await rolldown({ input: file, plugins: viteTraitsPlugin() as any, external: [/^@ydinjs/], onLog: (_, l) => { logs.push(l); } });
+  await b.generate({});
+  for (const l of logs) console.log('  build: ' + l.message.split('\n')[0] + ' loc ' + l.loc?.line + ':' + l.loc?.column + ' pos ' + (l.pos === WARN.indexOf('B: Composed')) + '\n' + l.frame);
+  const logger = createLogger('info', { allowClearScreen: false });
+  logger.warn = (m: string) => { console.log('  dev printed: ' + m.replaceAll(dir, '<dir>')); };
+  const s = await createServer({ root: dir, configFile: false, customLogger: logger, plugins: viteTraitsPlugin() as any, server: { middlewareMode: true } });
+  await s.environments.client.transformRequest('/consumer.ts').catch((e) => console.log('  dev failed: ' + e.message));
+  await s.close();
+} finally { await rm(dir, { recursive: true, force: true }); }
+process.exit(0);

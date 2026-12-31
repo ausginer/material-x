@@ -90,37 +90,81 @@
    * value pressed, by the press (`repo:RD-156` property 4). The typed values
    * at rest and pressed are declared here, so that a change of either, by a
    * selection, a hover or a change of size, is a transition on this element.
-   * `border-radius` and `padding-inline` have none.
+   * `border-radius` and `padding-inline` have none. Each typed value is the
+   * number of px of a length, and what it draws is multiplied by `1px`
+   * (`repo:RD-265`). A page can set each of these lengths, the corners' by the
+   * button's height. The arctangent takes a length and nothing else, where a
+   * division by `1px` takes a percentage in Chromium (`repo:RD-268`).
+   *
+   * In Firefox the arctangent has an error that grows with the square of the
+   * length: up to 0.0004 at 50px, 0.002 at 100px, 0.05 at 500px and 0.7 at
+   * 2000px. The rounding to 0.001 removes the error up to 50px, and not
+   * the one of a longer length.
    *
    * A corner is the outer corner, or the inner one where a connected group or
    * a split button sets its `--_inner-<corner>` to 1. The outer corner is the
    * button's shape unless the group gives its own.
    */
-  --_rest-outer-corner: var(--_outer-corner, var(--_container-shape));
-  --_pressed-outer-corner: var(
-    --_outer-corner-pressed,
-    var(--_container-shape-pressed, var(--_container-shape))
+  --_rest-outer-corner: round(
+    tan(atan2(var(--_outer-corner, var(--_container-shape)), 1px)),
+    0.001
   );
-  --_rest-inner-corner: var(
-    --_inner-corner,
-    var(--_outer-corner, var(--_container-shape))
+  --_pressed-outer-corner: round(
+    tan(
+      atan2(
+        var(
+          --_outer-corner-pressed,
+          var(--_container-shape-pressed, var(--_container-shape))
+        ),
+        1px
+      )
+    ),
+    0.001
   );
-  --_pressed-inner-corner: var(
-    --_inner-corner-pressed,
-    var(--_inner-corner, var(--_outer-corner, var(--_container-shape)))
+  --_rest-inner-corner: round(
+    tan(
+      atan2(
+        var(--_inner-corner, var(--_outer-corner, var(--_container-shape))),
+        1px
+      )
+    ),
+    0.001
   );
-  --_rest-leading-space: var(--md-button-leading-space, var(--_leading-space));
-  --_rest-trailing-space: var(
-    --md-button-trailing-space,
-    var(--_trailing-space)
+  --_pressed-inner-corner: round(
+    tan(
+      atan2(
+        var(
+          --_inner-corner-pressed,
+          var(--_inner-corner, var(--_outer-corner, var(--_container-shape)))
+        ),
+        1px
+      )
+    ),
+    0.001
+  );
+  --_rest-leading-space: round(
+    tan(atan2(var(--md-button-leading-space, var(--_leading-space)), 1px)),
+    0.001
+  );
+  --_rest-trailing-space: round(
+    tan(atan2(var(--md-button-trailing-space, var(--_trailing-space)), 1px)),
+    0.001
   );
   --_outer: calc(
-    var(--_rest-outer-corner) +
-      (var(--_pressed-outer-corner) - var(--_rest-outer-corner)) * var(--_press)
+    (
+        var(--_rest-outer-corner) +
+          (var(--_pressed-outer-corner) - var(--_rest-outer-corner)) *
+          var(--_press)
+      ) *
+      1px
   );
   --_inner: calc(
-    var(--_rest-inner-corner) +
-      (var(--_pressed-inner-corner) - var(--_rest-inner-corner)) * var(--_press)
+    (
+        var(--_rest-inner-corner) +
+          (var(--_pressed-inner-corner) - var(--_rest-inner-corner)) *
+          var(--_press)
+      ) *
+      1px
   );
   border-radius: calc(
       var(--_outer) + (var(--_inner) - var(--_outer)) *
@@ -146,14 +190,14 @@
    * multiplier is 0.
    */
   padding-inline: calc(
-      var(--_rest-leading-space) *
+      var(--_rest-leading-space) * 1px *
         (
           1 + var(--_width-multiplier, 0) *
             (var(--_press) * var(--_has-before, 0) - var(--_squeeze-before))
         )
     )
     calc(
-      var(--_rest-trailing-space) *
+      var(--_rest-trailing-space) * 1px *
         (
           1 + var(--_width-multiplier, 0) *
             (var(--_press) * var(--_has-after, 0) - var(--_squeeze-after))
@@ -219,6 +263,16 @@
     .host:not(:focus-visible) {
     outline: 1px solid var(--_forced-edge-color, CanvasText);
     outline-offset: -1px;
+  }
+
+  /*
+   * Chromium's own sheet keeps an `<svg>` out of the forcing, and with it the
+   * color that this sheet sets on one in the icon slot. The forcing would draw
+   * a color in transition as `CanvasText`, so a checked button, whose container
+   * is out of the forcing, keeps its `<svg>` out of it too.
+   */
+  :host(:not(:state(checked))) .icon::slotted(svg) {
+    forced-color-adjust: auto;
   }
 
   :host(:state(checked)) {

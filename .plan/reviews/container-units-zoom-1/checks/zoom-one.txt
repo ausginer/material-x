@@ -1,0 +1,52 @@
+Read 2026-12-28 at f9bd44c25 ("head") against f22b69630 ("base"), on bundles of each build. 576 states in each engine: motion at five times, a value's transition, four layouts of the carousel, a scroll, a focus, both directions, two pixel ratios, reduced motion, forced colors and dark. Forced colors aren't emulated in WebKit. Probe ../probes/zoom-one.mjs.txt.
+
+chromium 576 states, 1 differ {"colorScheme":"dark"}1 uncontained,mx-carousel-link-item,rtl,focus 224359c88c[[1560,200,512,512,200]] 1f64fe1464[[1560,
+firefox 576 states, 0 differ 
+webkit 576 states, 48 differ {}1 pi ltr 0 c52702a6b5[[200,30,200,200,30]] f567bca617[[200,30,200,200,30]]
+{}1 pi ltr 130 d2f56eb4a8[[200,30,200,200,30]] fd91b1b009[[200,30,200,200,30]]
+{}1 pi ltr 333 2de386caec[[200,30,200,200,30]] ad3230dd87[[200,30,200,200,30]]
+{}1 pi ltr 700 b994382974[[200,30,200,200,30]] c9eace9042[[200,30,200,200,30]]
+{}1 pi ltr 1200 241663ea36[[200,30,200,200,30]] bc43c8999c[[200,30,200,200,30]]
+{}1 pi trans ltr bf63644c3c[[200,30,200,200,30]] 5ce4cd7b4c[[200,30,200,200,30]]
+{}1.5 pi ltr 0 19cd130003[[200,30,200,200,30]] 5eaf519fd0[[200,30,200,200,30]]
+{}1.5 pi ltr 130 4c05f5f395[[200,30,200,200,30]] 54f0f4a65c[[200,30,200,200,30]]
+{}1.5 pi ltr 333 092041fc9f[[200,30,200,200,30]] 20cbbd0695[[200,30,200,200,30]]
+{}1.5 pi ltr 700 ea6da1a975[[200,30,200,200,30]] b583e21ea8[[200,30,200,200,30]]
+{}1.5 pi ltr 1200 002dc09cb5[[200,30,200,200,30]] 231e7899aa[[200,30,200,200,30]]
+{}1.5 pi trans ltr 18e5b3e8cb[[200,30,200,200,30]] f77c851e05[[200,30,200,200,30]]
+{"reducedMotion":"reduce"}1 pi ltr 0 c52702a6b5[[200,30,200,200,30]] f567bca617[[200,30,200,200,30]]
+{"reducedMotion":"reduce"}1 pi ltr 130 2de555e4e4[[200,30,200,200,30]] 3de82e6e3b[[200,30,200,200,30]]
+{"reducedMotion":"reduce"}1 pi ltr 333 06b459589c[[200,30,200,200,30]] bc59827111[[200,30,200,200,30]]
+{"reducedMotion":"reduce"}1 pi ltr 700 9dae283290[[200,30,200,200,30]] 32901d46d2[[200,30,200,200,30]]
+{"reducedMotion":"reduce"}1 pi ltr 1200 3f0980c038[[200,30,200,200,30]] 3814f42e30[[200,30,200,200,30]]
+{"reducedMotion":"reduce"}1 pi trans ltr 28be69256f[[200,30,200,200,30]] 388d57baa4[[200,30,200,200,30]]
+{"reducedMotion":"reduce"}1.5 pi ltr 0 19cd130003[[200,30,200,200,30]] 5eaf519fd0[[200,30,200,200,30]]
+{"reducedMotion":"reduce"}1.5 pi ltr 130 2fd532dc87[[200,30,200,200,30]] d082dc02d4[[200,30,200,200,30]]
+
+WebKit's 48 are one page: the first of two indicators in a grid of "auto 1fr" (below, base against head). Chromium's one didn't come back in four more tries.
+
+a02 0 px, max 0   
+a5 0 px, max 0   
+wavy96 0 px, max 0   
+frac 0 px, max 0   
+ind 0 px, max 0   
+indw 0 px, max 0   
+scroller 0 px, max 0   
+flex 0 px, max 0   
+grid 40 px, max 255 0,4,86 1,4,216 2,4,216 3,4,86 4,4,38 5,4,6 GEOM [[4,4,892,4],[4,4,892,4]] [[4,4,0,4],[4,4,892,4]] 
+ib 0 px, max 0   
+float 0 px, max 0   
+w3 0 px, max 0   
+w3840 0 px, max 0   
+abs 0 px, max 0
+
+## A printed page in Chromium, the pages and the text's places
+
+base oneAt850 pages 1 ["884"]
+base oneAt300 pages 1 ["334"]
+base avoid pages 1 ["880 934"]
+base cards pages 2 ["36 93 133 191 231 288 328 386 425 483 523 581 620 678 718 776 815 873 913 970 1010 1068","1141 1199"]
+head oneAt850 pages 1 ["884"]
+head oneAt300 pages 1 ["334"]
+head avoid pages 1 ["880 934"]
+head cards pages 2 ["36 93 133 191 231 288 328 386 425 483 523 581 620 678 718 776 815 873 913 970 1010 1068","1141 1199"]

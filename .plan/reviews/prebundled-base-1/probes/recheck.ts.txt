@@ -1,0 +1,54 @@
+
+import { rm, rename, mkdtemp, mkdir, writeFile, symlink } from 'node:fs/promises';
+import { dirname, join } from 'node:path';
+import { createServer } from 'vite';
+import { run,comp,pj,one,built,traitTypes,chromium,HERE,viteTraitsPlugin,which } from './lib.ts';
+// Cases of the recheck that no earlier probe has. Usage: node recheck.ts <plugin directory beside this file> [case]
+const only=new RegExp(process.argv[3]??'.');
+const NAMED=await built('Named');
+const at=(p:string,o:Record<string,string>)=>Object.fromEntries(Object.entries(o).map(([k,v])=>[p+k,v]));
+const T={'named.js':NAMED,'named.d.ts':traitTypes('Named')};
+const ALIAS="import type { Named } from './named.js';\nexport { Named } from './named.js';\nexport type List = readonly [typeof Named];\n";
+const consumer=comp("import type { List } from 'pkg';\nclass Base {}",'...List');
+const PKG=(exp:any={})=>({'package.json':pj('pkg',{...one,...exp}),'index.js':"export { Named } from './named.js';\n",'index.d.ts':ALIAS,...T});
+const EXP={'./named':{types:'./named.d.ts',default:'./named.js'}};
+const SPREAD={'package.json':pj('pkg',one),'index.js':'export {};\n','index.d.ts':"import type { List as L } from 'dep';\nexport type List = readonly [...L];\n"};
+const DEP=(v='1.0.0')=>({'package.json':pj('dep',{...one,...EXP},{version:v}),'index.js':"export { Named } from './named.js';\n",'index.d.ts':ALIAS,'named.js':NAMED.replace('return 1','return '+v[0]).replace(/(["'])Named\1(?=[\],\s])/g,JSON.stringify('v'+v[0])),'named.d.ts':traitTypes('Named')});
+const main=(imp:string,x:string)=>"import { C } from './component.ts';\n"+imp+"const c = new C();\n(globalThis as any).result = { hi: (c as any).hiNamed(), names: (C as any).names"+x+" };\n";
+const INST=", inst: c instanceof Named";
+// The scan doesn't follow this import, so the optimizer learns of pkg/named after the plugin's entry for the same file.
+const LATE={'component.ts':consumer,'late.ts':"export { Named } from 'pkg/named';\n",'main.ts':"import { C } from './component.ts';\nconst c = new C();\n(globalThis as any).go = async () => { const p = '/late.ts'; const { Named } = await import(/* @vite-ignore */ p); (globalThis as any).result = { inst: c instanceof Named }; };\n(globalThis as any).result = 'idle';\n"};
+const strict=(extra:any={})=>({files:{...at('node_modules/.store/pkg@1/node_modules/pkg/',SPREAD),...at('node_modules/.store/dep@1/node_modules/dep/',DEP()),'component.ts':consumer,'main.ts':main('',''),...extra},links:{'node_modules/pkg':'.store/pkg@1/node_modules/pkg','node_modules/.store/pkg@1/node_modules/dep':'../../dep@1/node_modules/dep'}});
+const two=(config:any)=>({files:{...at('node_modules/pkg/',SPREAD),...at('node_modules/pkg/node_modules/dep/',DEP('2.0.0')),...at('node_modules/dep/',DEP('1.0.0')),'component.ts':consumer,'main.ts':main("import { Named } from 'dep/named';\n",INST)},config});
+const hoist=(config:any)=>({files:{...at('node_modules/pkg/',SPREAD),...at('node_modules/dep/',DEP()),'component.ts':consumer,'main.ts':main("import { Named } from 'dep';\n",INST)},config});
+const deep='node_modules/.store/'+'a-long-directory-name-of-a-package-manager/'.repeat(5)+'node_modules/pkg/';
+const cases:Record<string,any>={
+ 'Q1 the page imports the exported trait module late, after the plugin has an entry for its file':{files:{...at('node_modules/pkg/',PKG(EXP)),...LATE},lazy:true,noBuild:true},
+ 'Q2 include names the dependency under the package (pkg > dep/named), strict layout':{...strict(),config:{optimizeDeps:{include:['pkg > dep/named']}}},
+ 'Q3 exclude names a dependency that the project cannot resolve, strict layout':{...strict(),config:{optimizeDeps:{exclude:['dep']}}},
+ 'Q4 exclude names a dependency of which the package has its own version':two({optimizeDeps:{exclude:['dep']}}),
+ 'Q5 as Q4, nothing excluded':two({}),
+ 'Q6 exclude names the package, and its dependency is pre-bundled':hoist({optimizeDeps:{exclude:['pkg']}}),
+ 'Q7 exclude names the dependency, whose index the page imports':hoist({optimizeDeps:{exclude:['dep']}}),
+ 'Q10 as Q7, the package imports a subpath of the excluded dependency':{files:{...at('node_modules/pkg/',{...SPREAD,'index.d.ts':SPREAD['index.d.ts'].replace("'dep'","'dep/sub'")}),...at('node_modules/dep/',{...DEP(),'package.json':pj('dep',{...one,...EXP,'./sub':{types:'./index.d.ts',default:'./index.js'}})}),'component.ts':consumer,'main.ts':main("import { Named } from 'dep';\n",INST)},config:{optimizeDeps:{exclude:['dep']}}},
+ 'Q8 a path of more than 170 characters':{files:{...at(deep,PKG()),'component.ts':consumer,'main.ts':main("import { Named } from 'pkg';\n",INST)},links:{'node_modules/pkg':deep.slice('node_modules/'.length,-1)}},
+ 'Q9 the project aliases the dependency to another package':{files:{...at('node_modules/pkg/',SPREAD),...at('node_modules/dep/',DEP('1.0.0')),...at('node_modules/dep2/',{...DEP('2.0.0'),'package.json':pj('dep2',{...one,...EXP})}),'component.ts':consumer,'main.ts':main('','')},config:{resolve:{alias:{dep:'dep2'}}},buildConfig:true},
+};
+const browser=await chromium.launch();
+for(const[n,k]of Object.entries(cases))if(only.test(n))await run(n,k,browser);
+if(only.test('M1')){
+ console.log('## M1 the project moves to another directory with its cache ['+which+']');
+ let dir=await mkdtemp(join(HERE,'gen-'));
+ for(const[f,t]of Object.entries({'package.json':'{"name":"x","version":"1.0.0","type":"module"}','index.html':'<!doctype html><script type="module" src="/main.ts"></script>',...at('node_modules/pkg/',PKG()),'component.ts':consumer,'main.ts':main("import { Named } from 'pkg';\n",INST)})){await mkdir(dirname(join(dir,f)),{recursive:true});await writeFile(join(dir,f),t)}
+ for(const step of ['first','next','moved','moved, next']){
+  if(step==='moved'){const to=dir+'-moved';await rename(dir,to);dir=to}
+  const s=await createServer({root:dir,configFile:false,logLevel:'silent',plugins:[...viteTraitsPlugin()],server:{host:'127.0.0.1',port:0}});await s.listen();
+  const hash=s.environments.client.depsOptimizer!.metadata.hash;
+  const page=await browser.newPage();let loads=0;const errors:string[]=[];page.on('load',()=>{loads+=1});page.on('pageerror',(e:any)=>errors.push(e.message));
+  await page.goto(s.resolvedUrls!.local[0]!);await page.waitForTimeout(2500);
+  console.log('  '+step+':',JSON.stringify(await page.evaluate('globalThis.result')),'loads',loads,'errors',JSON.stringify(errors),'hash',hash,'| deps',s.environments.client.depsOptimizer!.metadata.depInfoList.map((d:any)=>d.id.replaceAll(HERE,'<probe>')).join(' '));
+  await page.close();await s.close();
+ }
+ await rm(dir,{recursive:true,force:true});
+}
+await browser.close();process.exit(0);

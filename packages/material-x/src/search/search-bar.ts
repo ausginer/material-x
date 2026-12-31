@@ -3,16 +3,14 @@ import {
   ControlledElement,
   type ControlledElementConstructor,
 } from '@ydinjs/core/element.js';
-import { withParts } from '@ydinjs/core/parts.js';
 import { compose, type Composed } from '@ydinjs/core/traits/composition.js';
 import type { EmptyObject } from 'type-fest';
-import { useRipple, $ripple } from '../core/animations/ripple/ripple.ts';
+import { useRipple } from '../core/animations/ripple/ripple.ts';
 import { useHasSlottedPolyfill } from '../core/polyfills/has-slotted.ts';
 import {
   type FocusForwarding,
   useFocusForwarding,
 } from '../core/traits/focus-forwarding.ts';
-import { nativeElements } from '../core/utils/nativeElements.ts';
 import {
   useARIAReferences,
   withoutReferences,
@@ -52,9 +50,11 @@ const SearchBarConstructor: Composed<
  *
  * @csspart impl - The native button element.
  *
+ * @cssstate focus-visible - The native button matches `:focus-visible`, which the
+ * element itself never does.
+ *
  * @event click - Fired when the bar is activated.
  */
-@withParts($ripple)
 export default class SearchBar extends SearchBarConstructor {
   constructor() {
     super();
@@ -68,7 +68,6 @@ export default class SearchBar extends SearchBarConstructor {
     const resolveReferences = useARIAReferences(this, [target], [target]);
     target.addEventListener('focus', resolveReferences);
     useFocusForwarding(this, target);
-    nativeElements.set(this, target);
     useRipple(this, root.querySelector<HTMLElement>('.ripple')!, target);
     useHasSlottedPolyfill(this, root.querySelectorAll('slot'));
   }

@@ -1,0 +1,75 @@
+Readings of 2026-12-23, Chromium, on the build of 2026-12-19 in the worktree.
+
+== row.ts measure: window width, room, whole shapes shown, partly cut, size, gap, sideways scroll ==
+320 {"room":[288,112],"shown":3,"cut":0,"size":90.7,"gap":8,"side":0,"scrollW":0} sectionsUnmoved true
+360 {"room":[328,112],"shown":3,"cut":0,"size":104,"gap":8,"side":0,"scrollW":0} sectionsUnmoved true
+400 {"room":[368,112],"shown":3,"cut":0,"size":112,"gap":13.3,"side":2.7,"scrollW":0} sectionsUnmoved true
+412 {"room":[380,112],"shown":3,"cut":0,"size":112,"gap":17.3,"side":4.7,"scrollW":0} sectionsUnmoved true
+430 {"room":[398,112],"shown":3,"cut":0,"size":112,"gap":23.3,"side":7.7,"scrollW":0} sectionsUnmoved true
+455 {"room":[423,112],"shown":3,"cut":0,"size":112,"gap":31.7,"side":11.8,"scrollW":0} sectionsUnmoved true
+456 {"room":[424,112],"shown":4,"cut":0,"size":100,"gap":8,"side":0,"scrollW":0} sectionsUnmoved true
+480 {"room":[448,112],"shown":4,"cut":0,"size":106,"gap":8,"side":0,"scrollW":0} sectionsUnmoved true
+560 {"room":[528,112],"shown":4,"cut":0,"size":112,"gap":22,"side":7,"scrollW":0} sectionsUnmoved true
+599 {"room":[567,112],"shown":5,"cut":0,"size":107,"gap":8,"side":0,"scrollW":0} sectionsUnmoved true
+600 {"room":[456,200],"shown":3,"cut":0,"size":146.7,"gap":8,"side":0,"scrollW":0} sectionsUnmoved true
+640 {"room":[496,200],"shown":3,"cut":0,"size":160,"gap":8,"side":0,"scrollW":0} sectionsUnmoved true
+720 {"room":[576,200],"shown":3,"cut":0,"size":186.7,"gap":8,"side":0,"scrollW":0} sectionsUnmoved true
+768 {"room":[624,200],"shown":4,"cut":0,"size":150,"gap":8,"side":0,"scrollW":0} sectionsUnmoved true
+839 {"room":[695,200],"shown":4,"cut":0,"size":167.8,"gap":8,"side":0,"scrollW":0} sectionsUnmoved true
+840 {"room":[696,200],"shown":4,"cut":0,"size":168,"gap":8,"side":0,"scrollW":0} sectionsUnmoved true
+900 {"room":[756,200],"shown":5,"cut":0,"size":144.8,"gap":8,"side":0,"scrollW":0} sectionsUnmoved true
+1000 {"room":[856,200],"shown":5,"cut":0,"size":164.8,"gap":8,"side":0,"scrollW":0} sectionsUnmoved true
+1024 {"room":[880,200],"shown":6,"cut":0,"size":140,"gap":8,"side":0,"scrollW":0} sectionsUnmoved true
+1100 {"room":[956,200],"shown":6,"cut":0,"size":152.7,"gap":8,"side":0,"scrollW":0} sectionsUnmoved true
+1199 {"room":[1055,200],"shown":6,"cut":0,"size":169.2,"gap":8,"side":0,"scrollW":0} sectionsUnmoved true
+1200 {"room":[1056,200],"shown":6,"cut":0,"size":169.3,"gap":8,"side":0,"scrollW":0} sectionsUnmoved true
+1280 {"room":[1120,200],"shown":6,"cut":0,"size":180,"gap":8,"side":0,"scrollW":0} sectionsUnmoved true
+1440 {"room":[1120,200],"shown":6,"cut":0,"size":180,"gap":8,"side":0,"scrollW":0} sectionsUnmoved true
+1920 {"room":[1120,200],"shown":6,"cut":0,"size":180,"gap":8,"side":0,"scrollW":0} sectionsUnmoved true
+focusable 0 animations 0
+
+== row.ts measure, before the least width was raised from 88px to 100px under 600px (excerpt) ==
+400 {"room":[368,112],"shown":3,"cut":0,"size":112,"gap":13.3,"side":2.7,"scrollW":0} sectionsUnmoved true
+412 {"room":[380,112],"shown":4,"cut":0,"size":89,"gap":8,"side":0,"scrollW":0} sectionsUnmoved true
+
+== row.ts final: the shapes' colours at the start, after Blue, and after Vibrant ==
+before ["rgb(76, 102, 43)","rgb(188, 236, 231)","rgb(205, 237, 163)","rgb(56, 102, 99)","rgb(220, 231, 200)","rgb(88, 98, 73)"]
+Blue ["rgb(76, 92, 146)","rgb(255, 214, 247)","rgb(219, 225, 255)","rgb(116, 84, 112)","rgb(221, 225, 249)","rgb(89, 94, 114)"]
+Vibrant ["rgb(0, 81, 224)","rgb(235, 220, 255)","rgb(219, 225, 255)","rgb(103, 86, 135)","rgb(227, 223, 255)","rgb(93, 91, 125)"]
+
+== row.ts final: forced colours, without forced-color-adjust (the row's six, then the bar's four swatches) ==
+light: all ten rgb(255, 255, 255), the page's background
+
+== row.ts forced: with forced-color-adjust: none on the row (page's background, the row's six, the bar's four swatches) ==
+light ["rgb(255, 255, 255)","rgb(76, 102, 43)","rgb(188, 236, 231)","rgb(205, 237, 163)","rgb(56, 102, 99)","rgb(220, 231, 200)","rgb(88, 98, 73)","swatches","rgb(255, 255, 255)","rgb(255, 255, 255)","rgb(255, 255, 255)","rgb(255, 255, 255)"]
+dark ["rgb(0, 0, 0)","rgb(177, 209, 138)","rgb(31, 78, 75)","rgb(53, 78, 22)","rgb(160, 208, 203)","rgb(64, 74, 51)","rgb(191, 203, 173)","swatches","rgb(0, 0, 0)","rgb(0, 0, 0)","rgb(0, 0, 0)","rgb(0, 0, 0)"]
+
+== weigh.ts: what the row adds to Home's stylesheet and HTML, and the contrast in the 24 schemes ==
+home links the sheet true has sunny in sheet true in html false
+css bytes 6083 gzip 2258 brotli 1529 | markup bytes 653 gzip 111 brotli 48
+[ 'version', 'roles', 'schemes' ]
+contrast with the surface, and count of distinct colours of the six; columns: primary tertiary-container primary-container tertiary secondary-container secondary
+green/tonal-spot light 6.15 1.22 1.23 6.14 1.22 6.12 distinct 6
+green/tonal-spot dark 10.91 1.99 1.99 10.93 1.98 10.92 distinct 6
+green/vibrant light 6.20 1.23 1.23 6.16 1.24 6.18 distinct 6
+green/vibrant dark 10.87 1.97 1.98 10.85 1.98 10.90 distinct 6
+green/expressive light 6.11 1.23 1.23 6.15 1.22 6.10 distinct 6
+green/expressive dark 10.87 1.99 1.99 10.90 1.97 10.86 distinct 6
+blue/tonal-spot light 6.13 1.23 1.23 6.14 1.23 6.10 distinct 6
+blue/tonal-spot dark 10.87 1.99 1.98 10.92 1.98 10.86 distinct 6
+blue/vibrant light 6.13 1.23 1.23 6.12 1.23 6.12 distinct 6
+blue/vibrant dark 10.87 1.98 1.98 10.90 1.98 10.87 distinct 6
+blue/expressive light 6.13 1.23 1.23 6.14 1.23 6.16 distinct 6
+blue/expressive dark 10.86 1.97 1.98 10.82 1.98 10.86 distinct 6
+coral/tonal-spot light 6.13 1.23 1.23 6.16 1.23 6.19 distinct 5
+coral/tonal-spot dark 10.90 1.99 1.99 10.91 1.98 10.91 distinct 6
+coral/vibrant light 6.17 1.23 1.23 6.18 1.23 6.15 distinct 6
+coral/vibrant dark 10.86 1.98 1.98 10.85 1.98 10.85 distinct 6
+coral/expressive light 6.13 1.23 1.23 6.14 1.23 6.14 distinct 6
+coral/expressive dark 10.90 1.97 1.98 10.84 1.99 10.88 distinct 6
+violet/tonal-spot light 6.11 1.23 1.23 6.13 1.23 6.14 distinct 6
+violet/tonal-spot dark 10.91 2.00 1.99 10.96 1.98 10.90 distinct 6
+violet/vibrant light 6.14 1.23 1.23 6.14 1.23 6.15 distinct 6
+violet/vibrant dark 10.90 1.99 1.98 10.85 1.97 10.88 distinct 6
+violet/expressive light 6.13 1.23 1.23 6.13 1.23 6.13 distinct 6
+violet/expressive dark 10.81 1.97 1.96 10.82 1.99 10.85 distinct 6

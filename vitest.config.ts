@@ -1,6 +1,6 @@
 import type { UserConfigFnObject } from 'vite';
 import { defineConfig } from 'vitest/config';
-import { createWorkspaceTestConfig } from './.scripts/vitest-config.ts';
+import { createWorkspaceTestConfig } from './.scripts/vitest/vitest-config.ts';
 // Test-only infrastructure is deliberately not a package runtime export, so
 // both of these are reached by path rather than by specifier.
 // eslint-disable-next-line import-x/no-relative-packages
@@ -27,6 +27,7 @@ const config: UserConfigFnObject = defineConfig((env) =>
       import.meta.url,
     ),
     mutatorRoot: new URL('./packages/mutator/', import.meta.url),
+    oxlintPluginRoot: new URL('./packages/oxlint-plugin/', import.meta.url),
     macrosRoot: new URL('./packages/macros/', import.meta.url),
     siteRoot: new URL('./packages/site/', import.meta.url),
   }),

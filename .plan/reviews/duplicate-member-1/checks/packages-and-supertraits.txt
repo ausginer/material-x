@@ -1,0 +1,63 @@
+probes/packages-and-supertraits.ts.txt, run with the argument nostatic
+main is c0c661a77, branch is 5d3a4c389, each through viteTraitsPlugin of src/plugin.ts. W: is a trait-member-conflict warning.
+{} means that the class has none of the keys. Node, 2026-12-23.
+
+import { bound } from "@ydinjs/core/traits/composition.js";
+// gen-Tvrlza/traits.ts
+const Bound = bound();
+const word = "pa";
+const $pA = Symbol("PA");
+const __mxflat_PA_make_e1a525e1 = "pa";
+var PA = class extends Bound {
+	static [Symbol.hasInstance](o) {
+		return o != null && o[$pA] === true;
+	}
+	describe() {
+		return "pa";
+	}
+	static make = "pa";
+};
+const $pB = Symbol("PB");
+var PB = class extends Bound {
+	static [Symbol.hasInstance](o) {
+		return o != null && o[$pB] === true;
+	}
+	describe() {
+		return "pb";
+	}
+	static make() {
+		return "pb";
+	}
+};
+export { $pA, $pB, PA, PB, __mxflat_PA_make_e1a525e1, word as __mxflat_word_3cbcd90a, word };
+## supertrait overridden by its subtrait
+  rolldown main   FAIL [PARSE_ERROR] Identifier `describe` has already been declared ╭─[ gen-Tvrlza/w1/foo.ts:20:3 ] │ 20 │ describe(): string { return 'sup'; } │ ────┬─── │ ╰───── `describe` h
+            branch {"describe":"fn:sub","label":"\"suplabel\""} W:traits Sup and Sub0 both supply describe; Sub0's wins
+  tsdown   main   FAIL [PARSE_ERROR] Identifier `describe` has already been declared ╭─[ gen-Tvrlza/w3/foo.ts:20:3 ] │ 20 │ describe(): string { return 'sup'; } │ ────┬─── │ ╰───── `describe` h
+            branch {"describe":"fn:sub","label":"\"suplabel\""} W:traits Sup and Sub0 both supply describe; Sub0's wins
+  vite     same   {"describe":"fn:sub","label":"\"suplabel\""} W:traits Sup and Sub0 both supply describe; Sub0's wins
+## supertrait, subtrait and own
+  rolldown main   FAIL [PARSE_ERROR] Identifier `describe` has already been declared ╭─[ gen-Tvrlza/w7/foo.ts:20:3 ] │ 20 │ describe(): string { return 'sup'; } │ ────┬─── │ ╰───── `describe` h
+            branch {"describe":"fn:own","label":"\"suplabel\""}
+  tsdown   main   FAIL [PARSE_ERROR] Identifier `describe` has already been declared ╭─[ gen-Tvrlza/w9/foo.ts:20:3 ] │ 20 │ describe(): string { return 'sup'; } │ ────┬─── │ ╰───── `describe` h
+            branch {"describe":"fn:own","label":"\"suplabel\""}
+  vite     same   {"describe":"fn:own","label":"\"suplabel\""}
+## override optional bodiless
+  rolldown main   {"describe":"fn:a"}
+            branch {}
+  tsdown   main   {"describe":"fn:a"}
+            branch {}
+  vite     main   {"describe":"fn:a"}
+            branch {}
+## built package trait, own method
+  rolldown main   FAIL [PARSE_ERROR] Identifier `describe` has already been declared ╭─[ gen-Tvrlza/w19/foo.ts:8:3 ] │ 8 │ describe() { │ ────┬─── │ ╰───── `describe` has already been declared 
+            branch {"describe":"fn:own","make":"fn:pa"}
+  tsdown   main   FAIL [PARSE_ERROR] Identifier `describe` has already been declared ╭─[ gen-Tvrlza/w21/foo.ts:8:3 ] │ 8 │ describe() { │ ────┬─── │ ╰───── `describe` has already been declared 
+            branch {"describe":"fn:own","make":"fn:pa"}
+  vite     same   {"describe":"fn:own","make":"fn:pa"}
+## built package traits, two methods and statics
+  rolldown main   FAIL [PARSE_ERROR] Identifier `describe` has already been declared ╭─[ gen-Tvrlza/w25/foo.ts:9:3 ] │ 9 │ describe() { │ ────┬─── │ ╰───── `describe` has already been declared 
+            branch {"describe":"fn:pb","make":"fn:pb"} W:traits PA and PB both supply describe; PB's wins|traits PA and PB both supply make; PB's wins
+  tsdown   main   FAIL [PARSE_ERROR] Identifier `describe` has already been declared ╭─[ gen-Tvrlza/w27/foo.ts:9:3 ] │ 9 │ describe() { │ ────┬─── │ ╰───── `describe` has already been declared 
+            branch {"describe":"fn:pb","make":"fn:pb"} W:traits PA and PB both supply describe; PB's wins|traits PA and PB both supply make; PB's wins
+  vite     same   {"describe":"fn:pb","make":"fn:pb"} W:traits PA and PB both supply describe; PB's wins|traits PA and PB both supply make; PB's wins

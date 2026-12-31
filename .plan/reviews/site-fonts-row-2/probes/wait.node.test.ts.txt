@@ -1,0 +1,17 @@
+// In tests/rows/, beside a copy of support/site.ts, zz-site.ts, whose waitForFonts doesn't ask for readyState.
+import { it, expect } from 'vitest';
+import { serveSite } from '../support/serve.ts';
+import { DIST, launchBrowser, openPage, waitForFonts } from '../support/site.ts';
+import { waitForFonts as weak } from '../support/zz-site.ts';
+for (const [name, wait] of [['repaired', waitForFonts], ['mutated', weak]] as const)
+  it('FN7 wait ' + name, async () => {
+    let sent = Infinity;
+    const server = await serveSite(DIST, undefined, { splitPage: () => [760], pause: async (part) => { if (part === 0) { await new Promise((r) => setTimeout(r, 2000)); sent = performance.now(); } } });
+    const browser = await launchBrowser();
+    const page = await openPage(browser);
+    await page.goto(server.url, { waitUntil: 'commit' });
+    await wait(page);
+    const back = performance.now();
+    await browser.close(); await server.close();
+    expect(back).toBeGreaterThan(sent);
+  });

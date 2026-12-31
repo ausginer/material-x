@@ -1,0 +1,199 @@
+# probes/built-traits.ts.txt, with the plugin of 3157b554c ("head") and of ed73d0c24, main ("base"). rolldown 1.3.2, tsdown 0.23.7, Vite 8.4.0-beta.1.
+head DTS ERR TS9010: Variable must have an explicit type annotation with --isolatedDeclarations.
+head PLACE rolldown getter {"file":"place/rolldowngetter/foo.ts","line":11,"column":1}  9 | export class Foo extends FooBase {
+10 |  x = 1;
+11 |  static get make(): readonly string[] { return []; }
+   |  ^
+12 | }
+13 |
+head PLACE vite getter {"file":"place/vitegetter/foo.ts","line":11,"column":1}  9 | export class Foo extends FooBase {
+10 |  x = 1;
+11 |  static get make(): readonly string[] { return []; }
+   |  ^
+12 | }
+13 |
+head PLACE rolldown novalue {"file":"place/rolldownnovalue/foo.ts","line":11,"column":1}  9 | export class Foo extends FooBase {
+10 |  x = 1;
+11 |  static make: readonly string[];
+   |  ^
+12 | }
+13 |
+head PLACE vite novalue {"file":"place/vitenovalue/foo.ts","line":11,"column":1}  9 | export class Foo extends FooBase {
+10 |  x = 1;
+11 |  static make: readonly string[];
+   |  ^
+12 | }
+13 |
+head built rolldown raw single str | OK "pa"
+head built rolldown raw single num | OK 5
+head built rolldown raw single nul | OK null
+head built rolldown raw single arr | OK ["pa"]
+head built rolldown raw single un | OK "undef"
+head built rolldown raw single big | OK "5n"
+head built rolldown raw single neg | OK true
+head built rolldown raw single long | OK "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+head built rolldown raw single obj | OK {"a":"b"}
+head built rolldown raw single key | OK "sk"
+head built rolldown raw chunk str | ERR [PARSE_ERROR] Identifier `__mxflat_PA_make_e1a525e1` has already been declared
+head built rolldown raw chunk nul | ERR [PARSE_ERROR] Identifier `__mxflat_PA_make_e1a525e1` has already been declared
+head built rolldown raw chunk arr | OK ["pa"]
+head built rolldown raw barrel str | ERR trait-flattener (trait-unresolved): PA isn't a class decorated @trait
+head built rolldown raw barrel nul | ERR trait-flattener (trait-unresolved): PA isn't a class decorated @trait
+head built rolldown raw barrel arr | ERR trait-flattener (trait-unresolved): PA isn't a class decorated @trait
+head built rolldown min single str | ERR trait-flattener (trait-unresolved): PA isn't a class decorated @trait
+head built rolldown min single nul | ERR trait-flattener (trait-unresolved): PA isn't a class decorated @trait
+head built rolldown min single arr | ERR trait-flattener (trait-unresolved): PA isn't a class decorated @trait
+head built rolldown min chunk str | ERR trait-flattener (trait-unresolved): PA isn't a class decorated @trait
+head built rolldown min chunk nul | ERR trait-flattener (trait-unresolved): PA isn't a class decorated @trait
+head built rolldown min chunk arr | ERR trait-flattener (trait-unresolved): PA isn't a class decorated @trait
+head built rolldown min barrel str | ERR trait-flattener (trait-unresolved): PA isn't a class decorated @trait
+head built rolldown min barrel nul | ERR trait-flattener (trait-unresolved): PA isn't a class decorated @trait
+head built rolldown min barrel arr | ERR trait-flattener (trait-unresolved): PA isn't a class decorated @trait
+head built tsdown raw single str | OK "pa"
+head built tsdown raw single num | OK 5
+head built tsdown raw single nul | OK null
+head built tsdown raw single arr | OK ["pa"]
+head built tsdown raw single un | OK "undef"
+head built tsdown raw single big | OK "5n"
+head built tsdown raw single neg | OK true
+head built tsdown raw single long | OK "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+head built tsdown raw single obj | OK {"a":"b"}
+head built tsdown raw single key | OK "sk"
+head built tsdown raw chunk str | ERR [PARSE_ERROR] Identifier `__mxflat_PA_make_e1a525e1` has already been declared
+head built tsdown raw chunk nul | ERR [PARSE_ERROR] Identifier `__mxflat_PA_make_e1a525e1` has already been declared
+head built tsdown raw chunk arr | OK ["pa"]
+head built tsdown raw barrel str | ERR trait-flattener (trait-unresolved): PA isn't a class decorated @trait
+head built tsdown raw barrel nul | ERR trait-flattener (trait-unresolved): PA isn't a class decorated @trait
+head built tsdown raw barrel arr | ERR trait-flattener (trait-unresolved): PA isn't a class decorated @trait
+head built tsdown min single str | ERR trait-flattener (trait-unresolved): PA isn't a class decorated @trait
+head built tsdown min single nul | ERR trait-flattener (trait-unresolved): PA isn't a class decorated @trait
+head built tsdown min single arr | ERR trait-flattener (trait-unresolved): PA isn't a class decorated @trait
+head built tsdown min chunk str | ERR trait-flattener (trait-unresolved): PA isn't a class decorated @trait
+head built tsdown min chunk nul | ERR trait-flattener (trait-unresolved): PA isn't a class decorated @trait
+head built tsdown min chunk arr | ERR trait-flattener (trait-unresolved): PA isn't a class decorated @trait
+head built tsdown min barrel str | ERR trait-flattener (trait-unresolved): PA isn't a class decorated @trait
+head built tsdown min barrel nul | ERR trait-flattener (trait-unresolved): PA isn't a class decorated @trait
+head built tsdown min barrel arr | ERR trait-flattener (trait-unresolved): PA isn't a class decorated @trait
+head built vite raw single str | OK "pa"
+head built vite raw single num | OK 5
+head built vite raw single nul | OK null
+head built vite raw single arr | OK ["pa"]
+head built vite raw single un | OK "undef"
+head built vite raw single big | OK "5n"
+head built vite raw single neg | OK true
+head built vite raw single long | OK "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+head built vite raw single obj | OK {"a":"b"}
+head built vite raw single key | OK "sk"
+head built vite raw chunk str | ERR [PARSE_ERROR] Identifier `__mxflat_PA_make_e1a525e1` has already been declared
+head built vite raw chunk nul | ERR [PARSE_ERROR] Identifier `__mxflat_PA_make_e1a525e1` has already been declared
+head built vite raw chunk arr | OK ["pa"]
+head built vite raw barrel str | ERR trait-flattener (trait-unresolved): PA isn't a class decorated @trait
+head built vite raw barrel nul | ERR trait-flattener (trait-unresolved): PA isn't a class decorated @trait
+head built vite raw barrel arr | ERR trait-flattener (trait-unresolved): PA isn't a class decorated @trait
+head built vite min single str | ERR trait-flattener (trait-unresolved): PA isn't a class decorated @trait
+head built vite min single nul | ERR trait-flattener (trait-unresolved): PA isn't a class decorated @trait
+head built vite min single arr | ERR trait-flattener (trait-unresolved): PA isn't a class decorated @trait
+head built vite min chunk str | ERR trait-flattener (trait-unresolved): PA isn't a class decorated @trait
+head built vite min chunk nul | ERR trait-flattener (trait-unresolved): PA isn't a class decorated @trait
+head built vite min chunk arr | ERR trait-flattener (trait-unresolved): PA isn't a class decorated @trait
+head built vite min barrel str | ERR trait-flattener (trait-unresolved): PA isn't a class decorated @trait
+head built vite min barrel nul | ERR trait-flattener (trait-unresolved): PA isn't a class decorated @trait
+head built vite min barrel arr | ERR trait-flattener (trait-unresolved): PA isn't a class decorated @trait
+base DTS ERR [PARSE_ERROR] Identifier `describe` has already been declared
+         ╭─[ probe/gen-base-b.ts/dts/foo.ts:18:3 ]
+         │
+      18 │   describe(): string { return 'a'; }
+         │   ────┬───
+         │       ╰───── `describe` has already been declared here
+         │
+      26 │  declare describe: () => 'a';
+         │          ────┬───
+base PLACE rolldown getter {"line":16,"column":9,"file":"place/rolldowngetter/foo.ts"} 14:
+15: export class Foo extends Base {
+16:   static make = [...(Base.make ?? []), ...__mxflat_A_make_2570a546];
+             ^
+17:   static {
+18:     __mxflat_impl(this, $a);
+PLACE none
+base PLACE rolldown novalue {"line":16,"column":9,"file":"place/rolldownnovalue/foo.ts"} 14:
+15: export class Foo extends Base {
+16:   static make = [...(Base.make ?? []), ...__mxflat_A_make_2570a546];
+             ^
+17:   static {
+18:     __mxflat_impl(this, $a);
+PLACE none
+base built rolldown raw single str | ERR [PARSE_ERROR] Duplicated export '__mxflat_PA_make_e1a525e1'
+base built rolldown raw single num | ERR [PARSE_ERROR] Duplicated export '__mxflat_PA_make_e1a525e1'
+base built rolldown raw single nul | ERR [PARSE_ERROR] Duplicated export '__mxflat_PA_make_e1a525e1'
+base built rolldown raw single arr | OK ["pa"]
+base built rolldown raw single un | ERR [PARSE_ERROR] Duplicated export '__mxflat_PA_make_e1a525e1'
+base built rolldown raw single big | OK "5n"
+base built rolldown raw single neg | ERR [PARSE_ERROR] Duplicated export '__mxflat_PA_make_e1a525e1'
+base built rolldown raw single long | OK "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+base built rolldown raw single obj | OK {"a":"b"}
+base built rolldown raw single key | OK "sk"
+base built rolldown raw chunk str | ERR [PARSE_ERROR] Identifier `__mxflat_PA_make_e1a525e1` has already been declared
+base built rolldown raw chunk nul | ERR [PARSE_ERROR] Identifier `__mxflat_PA_make_e1a525e1` has already been declared
+base built rolldown raw chunk arr | OK ["pa"]
+base built rolldown raw barrel str | ERR trait-flattener (trait-unresolved): PA isn't a class decorated @trait
+base built rolldown raw barrel nul | ERR trait-flattener (trait-unresolved): PA isn't a class decorated @trait
+base built rolldown raw barrel arr | ERR trait-flattener (trait-unresolved): PA isn't a class decorated @trait
+base built rolldown min single str | ERR trait-flattener (trait-unresolved): PA isn't a class decorated @trait
+base built rolldown min single nul | ERR trait-flattener (trait-unresolved): PA isn't a class decorated @trait
+base built rolldown min single arr | ERR trait-flattener (trait-unresolved): PA isn't a class decorated @trait
+base built rolldown min chunk str | ERR trait-flattener (trait-unresolved): PA isn't a class decorated @trait
+base built rolldown min chunk nul | ERR trait-flattener (trait-unresolved): PA isn't a class decorated @trait
+base built rolldown min chunk arr | ERR trait-flattener (trait-unresolved): PA isn't a class decorated @trait
+base built rolldown min barrel str | ERR trait-flattener (trait-unresolved): PA isn't a class decorated @trait
+base built rolldown min barrel nul | ERR trait-flattener (trait-unresolved): PA isn't a class decorated @trait
+base built rolldown min barrel arr | ERR trait-flattener (trait-unresolved): PA isn't a class decorated @trait
+base built tsdown raw single str | ERR [PARSE_ERROR] Duplicated export '__mxflat_PA_make_e1a525e1'
+base built tsdown raw single num | ERR [PARSE_ERROR] Duplicated export '__mxflat_PA_make_e1a525e1'
+base built tsdown raw single nul | ERR [PARSE_ERROR] Duplicated export '__mxflat_PA_make_e1a525e1'
+base built tsdown raw single arr | OK ["pa"]
+base built tsdown raw single un | ERR [PARSE_ERROR] Duplicated export '__mxflat_PA_make_e1a525e1'
+base built tsdown raw single big | OK "5n"
+base built tsdown raw single neg | ERR [PARSE_ERROR] Duplicated export '__mxflat_PA_make_e1a525e1'
+base built tsdown raw single long | OK "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+base built tsdown raw single obj | OK {"a":"b"}
+base built tsdown raw single key | OK "sk"
+base built tsdown raw chunk str | ERR [PARSE_ERROR] Identifier `__mxflat_PA_make_e1a525e1` has already been declared
+base built tsdown raw chunk nul | ERR [PARSE_ERROR] Identifier `__mxflat_PA_make_e1a525e1` has already been declared
+base built tsdown raw chunk arr | OK ["pa"]
+base built tsdown raw barrel str | ERR trait-flattener (trait-unresolved): PA isn't a class decorated @trait
+base built tsdown raw barrel nul | ERR trait-flattener (trait-unresolved): PA isn't a class decorated @trait
+base built tsdown raw barrel arr | ERR trait-flattener (trait-unresolved): PA isn't a class decorated @trait
+base built tsdown min single str | ERR trait-flattener (trait-unresolved): PA isn't a class decorated @trait
+base built tsdown min single nul | ERR trait-flattener (trait-unresolved): PA isn't a class decorated @trait
+base built tsdown min single arr | ERR trait-flattener (trait-unresolved): PA isn't a class decorated @trait
+base built tsdown min chunk str | ERR trait-flattener (trait-unresolved): PA isn't a class decorated @trait
+base built tsdown min chunk nul | ERR trait-flattener (trait-unresolved): PA isn't a class decorated @trait
+base built tsdown min chunk arr | ERR trait-flattener (trait-unresolved): PA isn't a class decorated @trait
+base built tsdown min barrel str | ERR trait-flattener (trait-unresolved): PA isn't a class decorated @trait
+base built tsdown min barrel nul | ERR trait-flattener (trait-unresolved): PA isn't a class decorated @trait
+base built tsdown min barrel arr | ERR trait-flattener (trait-unresolved): PA isn't a class decorated @trait
+base built vite raw single str | ERR [PARSE_ERROR] Duplicated export '__mxflat_PA_make_e1a525e1'
+base built vite raw single num | ERR [PARSE_ERROR] Duplicated export '__mxflat_PA_make_e1a525e1'
+base built vite raw single nul | ERR [PARSE_ERROR] Duplicated export '__mxflat_PA_make_e1a525e1'
+base built vite raw single arr | OK ["pa"]
+base built vite raw single un | ERR [PARSE_ERROR] Duplicated export '__mxflat_PA_make_e1a525e1'
+base built vite raw single big | OK "5n"
+base built vite raw single neg | ERR [PARSE_ERROR] Duplicated export '__mxflat_PA_make_e1a525e1'
+base built vite raw single long | OK "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+base built vite raw single obj | OK {"a":"b"}
+base built vite raw single key | OK "sk"
+base built vite raw chunk str | ERR [PARSE_ERROR] Identifier `__mxflat_PA_make_e1a525e1` has already been declared
+base built vite raw chunk nul | ERR [PARSE_ERROR] Identifier `__mxflat_PA_make_e1a525e1` has already been declared
+base built vite raw chunk arr | OK ["pa"]
+base built vite raw barrel str | ERR trait-flattener (trait-unresolved): PA isn't a class decorated @trait
+base built vite raw barrel nul | ERR trait-flattener (trait-unresolved): PA isn't a class decorated @trait
+base built vite raw barrel arr | ERR trait-flattener (trait-unresolved): PA isn't a class decorated @trait
+base built vite min single str | ERR trait-flattener (trait-unresolved): PA isn't a class decorated @trait
+base built vite min single nul | ERR trait-flattener (trait-unresolved): PA isn't a class decorated @trait
+base built vite min single arr | ERR trait-flattener (trait-unresolved): PA isn't a class decorated @trait
+base built vite min chunk str | ERR trait-flattener (trait-unresolved): PA isn't a class decorated @trait
+base built vite min chunk nul | ERR trait-flattener (trait-unresolved): PA isn't a class decorated @trait
+base built vite min chunk arr | ERR trait-flattener (trait-unresolved): PA isn't a class decorated @trait
+base built vite min barrel str | ERR trait-flattener (trait-unresolved): PA isn't a class decorated @trait
+base built vite min barrel nul | ERR trait-flattener (trait-unresolved): PA isn't a class decorated @trait
+base built vite min barrel arr | ERR trait-flattener (trait-unresolved): PA isn't a class decorated @trait

@@ -1,0 +1,81 @@
+The rows of packages/material-x/tests/fab/fab-label.browser.test.ts for reviewer-1,
+2026-12-22, on material-x/fab-label-1 from 11905f7ae, in WebKit and Chromium.
+"not extended" is extended="none", no extended, and open then none, on both elements.
+
+=== With the rule, WebKit ===
+should have the container that it has with an empty slot: 36 passed, 0 failed
+should have its icon where it is with an empty slot: 36 passed, 0 failed
+should paint nothing of the label: 36 passed, 0 failed
+should be its label, text, / not extended: 6 passed, 0 failed
+should be its label, text, / closed: 2 passed, 0 failed
+should be its label, an element, / not extended: 6 passed, 0 failed
+should be its label, an element, / closed: 2 passed, 0 failed
+should be its label, text and an element, / not extended: 6 passed, 0 failed
+should be its label, text and an element, / closed: 2 passed, 0 failed
+should be its label, two elements, / not extended: 6 passed, 0 failed
+should be its label, two elements, / closed: 2 passed, 0 failed
+
+=== With the rule, Chromium ===
+should have the container that it has with an empty slot: 36 passed, 0 failed
+should have its icon where it is with an empty slot: 36 passed, 0 failed
+should paint nothing of the label: 36 passed, 0 failed
+should be its label, text, / not extended: 6 passed, 0 failed
+should be its label, text, / closed: 2 passed, 0 failed
+should be its label, an element, / not extended: 6 passed, 0 failed
+should be its label, an element, / closed: 2 passed, 0 failed
+should be its label, text and an element, / not extended: 6 passed, 0 failed
+should be its label, text and an element, / closed: 2 passed, 0 failed
+should be its label, two elements, / not extended: 6 passed, 0 failed
+should be its label, two elements, / closed: 2 passed, 0 failed
+
+=== N1: the rule without `white-space: nowrap`, as at a66b797a4, WebKit ===
+should have the container that it has with an empty slot: 36 passed, 0 failed
+should have its icon where it is with an empty slot: 36 passed, 0 failed
+should paint nothing of the label: 36 passed, 0 failed
+should be its label, text, / not extended: 6 passed, 0 failed
+should be its label, text, / closed: 2 passed, 0 failed
+should be its label, an element, / not extended: 6 passed, 0 failed
+should be its label, an element, / closed: 2 passed, 0 failed
+should be its label, text and an element, / not extended: 0 passed, 6 failed
+should be its label, text and an element, / closed: 2 passed, 0 failed
+should be its label, two elements, / not extended: 0 passed, 6 failed
+should be its label, two elements, / closed: 2 passed, 0 failed
+
+=== N1, Chromium ===
+should have the container that it has with an empty slot: 36 passed, 0 failed
+should have its icon where it is with an empty slot: 36 passed, 0 failed
+should paint nothing of the label: 36 passed, 0 failed
+should be its label, text, / not extended: 6 passed, 0 failed
+should be its label, text, / closed: 2 passed, 0 failed
+should be its label, an element, / not extended: 6 passed, 0 failed
+should be its label, an element, / closed: 2 passed, 0 failed
+should be its label, text and an element, / not extended: 6 passed, 0 failed
+should be its label, text and an element, / closed: 2 passed, 0 failed
+should be its label, two elements, / not extended: 6 passed, 0 failed
+should be its label, two elements, / closed: 2 passed, 0 failed
+
+=== M2: the rule's declarations replaced by `display: none`, WebKit ===
+should have the container that it has with an empty slot: 36 passed, 0 failed
+should have its icon where it is with an empty slot: 36 passed, 0 failed
+should paint nothing of the label: 36 passed, 0 failed
+should be its label, text, / not extended: 0 passed, 6 failed
+should be its label, text, / closed: 2 passed, 0 failed
+should be its label, an element, / not extended: 0 passed, 6 failed
+should be its label, an element, / closed: 2 passed, 0 failed
+should be its label, text and an element, / not extended: 0 passed, 6 failed
+should be its label, text and an element, / closed: 2 passed, 0 failed
+should be its label, two elements, / not extended: 0 passed, 6 failed
+should be its label, two elements, / closed: 2 passed, 0 failed
+
+=== M2, Chromium ===
+should have the container that it has with an empty slot: 36 passed, 0 failed
+should have its icon where it is with an empty slot: 36 passed, 0 failed
+should paint nothing of the label: 36 passed, 0 failed
+should be its label, text, / not extended: 6 passed, 0 failed
+should be its label, text, / closed: 2 passed, 0 failed
+should be its label, an element, / not extended: 0 passed, 6 failed
+should be its label, an element, / closed: 2 passed, 0 failed
+should be its label, text and an element, / not extended: 0 passed, 6 failed
+should be its label, text and an element, / closed: 2 passed, 0 failed
+should be its label, two elements, / not extended: 0 passed, 6 failed
+should be its label, two elements, / closed: 2 passed, 0 failed

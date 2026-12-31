@@ -1,0 +1,283 @@
+# On Linux, 2026-12-25, at 878b8c392, in Node.
+
+## The plugin's rows
+unmutated | 948 of 948 pass
+on Windows, job windows of run 51825890090 (878b8c392 merged into 3b12349b3) | 948 of 948 pass
+
+## Mutations, each alone, on the 948 rows
+M1 | annotation.ts, addTrait | the import of a listed trait starts at scope.moduleId | 4 rows fail
+    built-supertrait.node.test.ts | a trait that composes another one, of a built package that the build bundles (#1029) should give a component every trait of a chain of three when only the manifest's types field gives the declarations (#1107)
+    built-supertrait.node.test.ts | a trait that composes another one, of a built package that the build bundles (#1029) should fail with static-kind when the declarations that only the manifest's types field gives declare the other's static as a tuple (#1107)
+    built-supertrait.node.test.ts | a trait that composes another one, of a built package that the build leaves external (#1029) should give a component every trait of a chain of three when only the manifest's types field gives the declarations (#1107)
+    built-supertrait.node.test.ts | a trait that composes another one, of a built package that the build leaves external (#1029) should fail with static-kind when the declarations that only the manifest's types field gives declare the other's static as a tuple (#1107)
+M2 | declarations.ts, triedPaths | every condition counts | 6 rows fail
+    package-types.node.test.ts | a package's declarations through rolldown should give the kind of a base's static with types after default, and other types for require first (#1032)
+    package-types.node.test.ts | a package's declarations through rolldown should give the kind of a base's static with types after default, and other types for node first (#1032)
+    package-types.node.test.ts | a package's declarations through tsdown should give the kind of a base's static with types after default, and other types for require first (#1032)
+    package-types.node.test.ts | a package's declarations through tsdown should give the kind of a base's static with types after default, and other types for node first (#1032)
+    package-types.node.test.ts | a package's declarations through vite should give the kind of a base's static with types after default, and other types for require first (#1032)
+    package-types.node.test.ts | a package's declarations through vite should give the kind of a base's static with types after default, and other types for node first (#1032)
+M3 | declarations.ts, subpathsTo | a pattern counts for a subpath that another key names in full | 6 rows fail
+    package-types.node.test.ts | a package's declarations through rolldown should give the kind of a base's static with types after default, for a subpath that a pattern before it gives too (#1032)
+    package-types.node.test.ts | a package's declarations through rolldown should refuse a base's static that the declarations of types after default, for a subpath that a pattern before it gives too (#1032), declare as a tuple
+    package-types.node.test.ts | a package's declarations through tsdown should give the kind of a base's static with types after default, for a subpath that a pattern before it gives too (#1032)
+    package-types.node.test.ts | a package's declarations through tsdown should refuse a base's static that the declarations of types after default, for a subpath that a pattern before it gives too (#1032), declare as a tuple
+    package-types.node.test.ts | a package's declarations through vite should give the kind of a base's static with types after default, for a subpath that a pattern before it gives too (#1032)
+    package-types.node.test.ts | a package's declarations through vite should refuse a base's static that the declarations of types after default, for a subpath that a pattern before it gives too (#1032), declare as a tuple
+M4 | declarations.ts, packageIn | a manifest with no name counts | 6 rows fail
+    package-types.node.test.ts | a package's declarations through rolldown should give the kind of a base's static in a linked package with a manifest with no name in dist (#1072)
+    package-types.node.test.ts | a package's declarations through rolldown should refuse a base's static that a linked package with a manifest with no name in dist declares as a tuple (#1072)
+    package-types.node.test.ts | a package's declarations through tsdown should give the kind of a base's static in a linked package with a manifest with no name in dist (#1072)
+    package-types.node.test.ts | a package's declarations through tsdown should refuse a base's static that a linked package with a manifest with no name in dist declares as a tuple (#1072)
+    package-types.node.test.ts | a package's declarations through vite should give the kind of a base's static in a linked package with a manifest with no name in dist (#1072)
+    package-types.node.test.ts | a package's declarations through vite should refuse a base's static that a linked package with a manifest with no name in dist declares as a tuple (#1072)
+V1 | declarations.ts, CONDITIONS | 'require' added | 3 rows fail
+    package-types.node.test.ts | a package's declarations through rolldown should give the kind of a base's static with types after default, and other types for require first (#1032)
+    package-types.node.test.ts | a package's declarations through tsdown should give the kind of a base's static with types after default, and other types for require first (#1032)
+    package-types.node.test.ts | a package's declarations through vite should give the kind of a base's static with types after default, and other types for require first (#1032)
+V2 | declarations.ts, CONDITIONS | 'node' added | 3 rows fail
+    package-types.node.test.ts | a package's declarations through rolldown should give the kind of a base's static with types after default, and other types for node first (#1032)
+    package-types.node.test.ts | a package's declarations through tsdown should give the kind of a base's static with types after default, and other types for node first (#1032)
+    package-types.node.test.ts | a package's declarations through vite should give the kind of a base's static with types after default, and other types for node first (#1032)
+V3 | types-resolver.ts, conditionNames | 'require' added | no row fails
+V4 | types-resolver.ts, conditionNames | 'node' added | 3 rows fail
+    package-types.node.test.ts | a package's declarations through rolldown should give the kind of a base's static with types after default, and other types for node first (#1032)
+    package-types.node.test.ts | a package's declarations through tsdown should give the kind of a base's static with types after default, and other types for node first (#1032)
+    package-types.node.test.ts | a package's declarations through vite should give the kind of a base's static with types after default, and other types for node first (#1032)
+V5 | types-resolver.ts, packageDirectory | a manifest with no name counts there alone | no row fails
+V6 | declarations.ts, declarationFile | a manifest with no name counts there alone | no row fails
+V7 | declarations.ts, resolveAlias | the import of an alias starts at scope.moduleId | no row fails
+V8 | annotation.ts, baseStaticKind | the import of a superclass starts at the module | 3 rows fail
+    package-types.node.test.ts | a package's declarations through rolldown should give the kind of a base's static with a superclass that the declarations import
+    package-types.node.test.ts | a package's declarations through tsdown should give the kind of a base's static with a superclass that the declarations import
+    package-types.node.test.ts | a package's declarations through vite should give the kind of a base's static with a superclass that the declarations import
+V9 | declarations.ts, declarationFile | a relative import is not resolved from the declarations | 7 rows fail
+    built-supertrait.node.test.ts | a trait that composes another one, of a built package that the build bundles (#1029) should give a component every trait of a chain of three when only the manifest's types field gives the declarations (#1107)
+    built-supertrait.node.test.ts | a trait that composes another one, of a built package that the build bundles (#1029) should fail with static-kind when the declarations that only the manifest's types field gives declare the other's static as a tuple (#1107)
+    built-supertrait.node.test.ts | a trait that composes another one, of a built package that the build leaves external (#1029) should give a component every trait of a chain of three when only the manifest's types field gives the declarations (#1107)
+    built-supertrait.node.test.ts | a trait that composes another one, of a built package that the build leaves external (#1029) should fail with static-kind when the declarations that only the manifest's types field gives declare the other's static as a tuple (#1107)
+    package-types.node.test.ts | a package's declarations through rolldown should give the kind of a base's static with a superclass that the declarations import
+    package-types.node.test.ts | a package's declarations through tsdown should give the kind of a base's static with a superclass that the declarations import
+    package-types.node.test.ts | a package's declarations through vite should give the kind of a base's static with a superclass that the declarations import
+V10 | declarations.ts, packageIn | a manifest with no name counts, with an empty name | 6 rows fail
+    package-types.node.test.ts | a package's declarations through rolldown should give the kind of a base's static in a linked package with a manifest with no name in dist (#1072)
+    package-types.node.test.ts | a package's declarations through rolldown should refuse a base's static that a linked package with a manifest with no name in dist declares as a tuple (#1072)
+    package-types.node.test.ts | a package's declarations through tsdown should give the kind of a base's static in a linked package with a manifest with no name in dist (#1072)
+    package-types.node.test.ts | a package's declarations through tsdown should refuse a base's static that a linked package with a manifest with no name in dist declares as a tuple (#1072)
+    package-types.node.test.ts | a package's declarations through vite should give the kind of a base's static in a linked package with a manifest with no name in dist (#1072)
+    package-types.node.test.ts | a package's declarations through vite should refuse a base's static that a linked package with a manifest with no name in dist declares as a tuple (#1072)
+V11 | declarations.ts, subpathsTo | in exports with a pattern, only the pattern counts | 8 rows fail
+    optimizer.node.test.ts | a null target in a package's exports should not stop the dev server from serving a component
+    optimizer.node.test.ts | a null target in a package's exports should not stop a build of a component
+    package-types.node.test.ts | a package's declarations through rolldown should give the kind of a base's static with types after default, for a subpath that a pattern before it gives too (#1032)
+    package-types.node.test.ts | a package's declarations through rolldown should refuse a base's static that the declarations of types after default, for a subpath that a pattern before it gives too (#1032), declare as a tuple
+    package-types.node.test.ts | a package's declarations through tsdown should give the kind of a base's static with types after default, for a subpath that a pattern before it gives too (#1032)
+    package-types.node.test.ts | a package's declarations through tsdown should refuse a base's static that the declarations of types after default, for a subpath that a pattern before it gives too (#1032), declare as a tuple
+    package-types.node.test.ts | a package's declarations through vite should give the kind of a base's static with types after default, for a subpath that a pattern before it gives too (#1032)
+    package-types.node.test.ts | a package's declarations through vite should refuse a base's static that the declarations of types after default, for a subpath that a pattern before it gives too (#1032), declare as a tuple
+V12 | annotation.ts, baseStaticKind | a value counts when the declarations don't have the class | no row fails
+
+## The prototype of #1033 for a base (checks/re-exported-base.patch.txt)
+alone | 948 of 948 pass
+with M1 | #1107:4 #1032:0 #1072:0 rows fail, the same rows as with M1 alone: true
+with M2 | #1107:0 #1032:6 #1072:0 rows fail, the same rows as with M2 alone: true
+with M3 | #1107:0 #1032:6 #1072:0 rows fail, the same rows as with M3 alone: true
+with M4 | #1107:0 #1032:0 #1072:6 rows fail, the same rows as with M4 alone: true
+
+## What the fixture of built-supertrait.node.test.ts writes, by the list of Over
+[typeof Described] | main's fixture | composed.d.ts composed.js requiring.d.ts requiring.js traits.d.ts traits.js
+[typeof Described] | the head's, unbundle | chained.d.ts chained.js composed.d.ts composed.js requiring.d.ts requiring.js traits.d.ts traits.js
+[typeof Described] | the head's, without unbundle | chained.d.ts chained.js composed.d.ts composed.js requiring.d.ts requiring.js traits-BMD6T-wb.d.ts traits.d.ts traits.js
+[typeof Described] | files of main's fixture that differ in the head's | 0
+List | main's fixture | composed.d.ts composed.js requiring.d.ts requiring.js traits.d.ts traits.js
+List | the head's, unbundle | chained.d.ts chained.js composed.d.ts composed.js requiring.d.ts requiring.js traits.d.ts traits.js
+List | the head's, without unbundle | chained.d.ts chained.js composed.d.ts composed.js requiring.d.ts requiring.js traits-BMD6T-wb.d.ts traits.d.ts traits.js
+List | files of main's fixture that differ in the head's | 0
+[...List] | main's fixture | composed.d.ts composed.js requiring.d.ts requiring.js traits.d.ts traits.js
+[...List] | the head's, unbundle | chained.d.ts chained.js composed.d.ts composed.js requiring.d.ts requiring.js traits.d.ts traits.js
+[...List] | the head's, without unbundle | chained.d.ts chained.js composed.d.ts composed.js requiring.d.ts requiring.js traits-BMD6T-wb.d.ts traits.d.ts traits.js
+[...List] | files of main's fixture that differ in the head's | 0
+
+## probes/other-forms.test.ts.txt, parts 1 and 2: 34 cases
+unmutated | 34 pass, 0 fail
+V3 | 22 pass, 12 fail
+    ZZ rolldown require array require with types first, then types first | the build fails
+    ZZ rolldown require tuple require with types first, then types first | builds
+    ZZ rolldown require array require with types first, then types after default | the build fails
+    ZZ rolldown require tuple require with types first, then types after default | builds
+    ZZ tsdown require array require with types first, then types first | the build fails
+    ZZ tsdown require tuple require with types first, then types first | builds
+    ZZ tsdown require array require with types first, then types after default | the build fails
+    ZZ tsdown require tuple require with types first, then types after default | builds
+    ZZ vite require array require with types first, then types first | the build fails
+    ZZ vite require tuple require with types first, then types first | builds
+    ZZ vite require array require with types first, then types after default | the build fails
+    ZZ vite require tuple require with types first, then types after default | builds
+V5 | 34 pass, 0 fail
+V6 | 28 pass, 6 fail
+    ZZ rolldown linked array exports, types after default | the build fails
+    ZZ rolldown linked tuple exports, types after default | builds
+    ZZ tsdown linked array exports, types after default | the build fails
+    ZZ tsdown linked tuple exports, types after default | builds
+    ZZ vite linked array exports, types after default | the build fails
+    ZZ vite linked tuple exports, types after default | builds
+V7 | 30 pass, 4 fail
+    ZZ bundled alias in types/ List | the build fails
+    ZZ bundled alias in types/ [...List] | the build fails
+    ZZ external alias in types/ List | the build fails
+    ZZ external alias in types/ [...List] | the build fails
+M4 | 22 pass, 12 fail
+    ZZ rolldown linked array exports, types first | the build fails
+    ZZ rolldown linked tuple exports, types first | builds
+    ZZ rolldown linked array exports, types after default | the build fails
+    ZZ rolldown linked tuple exports, types after default | builds
+    ZZ tsdown linked array exports, types first | the build fails
+    ZZ tsdown linked tuple exports, types first | builds
+    ZZ tsdown linked array exports, types after default | the build fails
+    ZZ tsdown linked tuple exports, types after default | builds
+    ZZ vite linked array exports, types first | the build fails
+    ZZ vite linked tuple exports, types first | builds
+    ZZ vite linked array exports, types after default | the build fails
+    ZZ vite linked tuple exports, types after default | builds
+
+## probes/other-forms.test.ts.txt, part 3: what each build gives
+# unmutated
+rolldown | array | linked | BUILDS ["base","named"]
+rolldown | array | types after default, and other types for node first (#1032) | BUILDS ["base","named"]
+rolldown | array | types after default, and other types for require first (#1032) | BUILDS ["base","named"]
+rolldown | array | types after default, for a subpath that a pattern before it gives too (#1032) | BUILDS ["base","named"]
+rolldown | tuple | linked | trait-flattener (static-kind): Base.names is declared as a tuple, which doesn't merge, at …/lib/types/index.d.ts:2:3
+rolldown | tuple | pattern | trait-flattener (static-kind): Base.names is declared as a tuple, which doesn't merge, at …/node_modules/pkg/types/index.d.ts:2:3
+rolldown | tuple | re-exported, import | BUILDS ["base","named"]
+rolldown | tuple | re-exported, named | BUILDS ["base","named"]
+rolldown | tuple | re-exported, star | BUILDS ["base","named"]
+tsdown | array | linked | BUILDS ["base","named"]
+tsdown | array | types after default, and other types for node first (#1032) | BUILDS ["base","named"]
+tsdown | array | types after default, and other types for require first (#1032) | BUILDS ["base","named"]
+tsdown | array | types after default, for a subpath that a pattern before it gives too (#1032) | BUILDS ["base","named"]
+tsdown | tuple | linked | trait-flattener (static-kind): Base.names is declared as a tuple, which doesn't merge, at …/lib/types/index.d.ts:2:3
+tsdown | tuple | pattern | trait-flattener (static-kind): Base.names is declared as a tuple, which doesn't merge, at …/node_modules/pkg/types/index.d.ts:2:3
+tsdown | tuple | re-exported, import | BUILDS ["base","named"]
+tsdown | tuple | re-exported, named | BUILDS ["base","named"]
+tsdown | tuple | re-exported, star | BUILDS ["base","named"]
+vite | array | linked | BUILDS ["base","named"]
+vite | array | types after default, and other types for node first (#1032) | BUILDS ["base","named"]
+vite | array | types after default, and other types for require first (#1032) | BUILDS ["base","named"]
+vite | array | types after default, for a subpath that a pattern before it gives too (#1032) | BUILDS ["base","named"]
+vite | tuple | linked | trait-flattener (static-kind): Base.names is declared as a tuple, which doesn't merge, at …/lib/types/index.d.ts:2:3
+vite | tuple | pattern | trait-flattener (static-kind): Base.names is declared as a tuple, which doesn't merge, at …/node_modules/pkg/types/index.d.ts:2:3
+vite | tuple | re-exported, import | BUILDS ["base","named"]
+vite | tuple | re-exported, named | BUILDS ["base","named"]
+vite | tuple | re-exported, star | BUILDS ["base","named"]
+# M2
+rolldown | array | linked | BUILDS ["base","named"]
+rolldown | array | types after default, and other types for node first (#1032) | trait-flattener (static-kind): Base.names is declared as a tuple, which doesn't merge, at …/node_modules/pkg/types/node.d.ts:2:3
+rolldown | array | types after default, and other types for require first (#1032) | trait-flattener (static-kind): Base.names is declared as a tuple, which doesn't merge, at …/node_modules/pkg/types/bad.d.ts:2:3
+rolldown | array | types after default, for a subpath that a pattern before it gives too (#1032) | BUILDS ["base","named"]
+rolldown | tuple | linked | trait-flattener (static-kind): Base.names is declared as a tuple, which doesn't merge, at …/lib/types/index.d.ts:2:3
+rolldown | tuple | pattern | trait-flattener (static-kind): Base.names is declared as a tuple, which doesn't merge, at …/node_modules/pkg/types/index.d.ts:2:3
+rolldown | tuple | re-exported, import | BUILDS ["base","named"]
+rolldown | tuple | re-exported, named | BUILDS ["base","named"]
+rolldown | tuple | re-exported, star | BUILDS ["base","named"]
+tsdown | array | linked | BUILDS ["base","named"]
+tsdown | array | types after default, and other types for node first (#1032) | trait-flattener (static-kind): Base.names is declared as a tuple, which doesn't merge, at …/node_modules/pkg/types/node.d.ts:2:3
+tsdown | array | types after default, and other types for require first (#1032) | trait-flattener (static-kind): Base.names is declared as a tuple, which doesn't merge, at …/node_modules/pkg/types/bad.d.ts:2:3
+tsdown | array | types after default, for a subpath that a pattern before it gives too (#1032) | BUILDS ["base","named"]
+tsdown | tuple | linked | trait-flattener (static-kind): Base.names is declared as a tuple, which doesn't merge, at …/lib/types/index.d.ts:2:3
+tsdown | tuple | pattern | trait-flattener (static-kind): Base.names is declared as a tuple, which doesn't merge, at …/node_modules/pkg/types/index.d.ts:2:3
+tsdown | tuple | re-exported, import | BUILDS ["base","named"]
+tsdown | tuple | re-exported, named | BUILDS ["base","named"]
+tsdown | tuple | re-exported, star | BUILDS ["base","named"]
+vite | array | linked | BUILDS ["base","named"]
+vite | array | types after default, and other types for node first (#1032) | trait-flattener (static-kind): Base.names is declared as a tuple, which doesn't merge, at …/node_modules/pkg/types/node.d.ts:2:3
+vite | array | types after default, and other types for require first (#1032) | trait-flattener (static-kind): Base.names is declared as a tuple, which doesn't merge, at …/node_modules/pkg/types/bad.d.ts:2:3
+vite | array | types after default, for a subpath that a pattern before it gives too (#1032) | BUILDS ["base","named"]
+vite | tuple | linked | trait-flattener (static-kind): Base.names is declared as a tuple, which doesn't merge, at …/lib/types/index.d.ts:2:3
+vite | tuple | pattern | trait-flattener (static-kind): Base.names is declared as a tuple, which doesn't merge, at …/node_modules/pkg/types/index.d.ts:2:3
+vite | tuple | re-exported, import | BUILDS ["base","named"]
+vite | tuple | re-exported, named | BUILDS ["base","named"]
+vite | tuple | re-exported, star | BUILDS ["base","named"]
+# M3
+rolldown | array | linked | BUILDS ["base","named"]
+rolldown | array | types after default, and other types for node first (#1032) | BUILDS ["base","named"]
+rolldown | array | types after default, and other types for require first (#1032) | BUILDS ["base","named"]
+rolldown | array | types after default, for a subpath that a pattern before it gives too (#1032) | trait-flattener (static-kind): Base.names is declared as a tuple, which doesn't merge, at …/node_modules/pkg/types/wide/index.d.ts:2:3
+rolldown | tuple | linked | trait-flattener (static-kind): Base.names is declared as a tuple, which doesn't merge, at …/lib/types/index.d.ts:2:3
+rolldown | tuple | pattern | BUILDS ["base","named"]
+rolldown | tuple | re-exported, import | BUILDS ["base","named"]
+rolldown | tuple | re-exported, named | BUILDS ["base","named"]
+rolldown | tuple | re-exported, star | BUILDS ["base","named"]
+tsdown | array | linked | BUILDS ["base","named"]
+tsdown | array | types after default, and other types for node first (#1032) | BUILDS ["base","named"]
+tsdown | array | types after default, and other types for require first (#1032) | BUILDS ["base","named"]
+tsdown | array | types after default, for a subpath that a pattern before it gives too (#1032) | trait-flattener (static-kind): Base.names is declared as a tuple, which doesn't merge, at …/node_modules/pkg/types/wide/index.d.ts:2:3
+tsdown | tuple | linked | trait-flattener (static-kind): Base.names is declared as a tuple, which doesn't merge, at …/lib/types/index.d.ts:2:3
+tsdown | tuple | pattern | BUILDS ["base","named"]
+tsdown | tuple | re-exported, import | BUILDS ["base","named"]
+tsdown | tuple | re-exported, named | BUILDS ["base","named"]
+tsdown | tuple | re-exported, star | BUILDS ["base","named"]
+vite | array | linked | BUILDS ["base","named"]
+vite | array | types after default, and other types for node first (#1032) | BUILDS ["base","named"]
+vite | array | types after default, and other types for require first (#1032) | BUILDS ["base","named"]
+vite | array | types after default, for a subpath that a pattern before it gives too (#1032) | trait-flattener (static-kind): Base.names is declared as a tuple, which doesn't merge, at …/node_modules/pkg/types/wide/index.d.ts:2:3
+vite | tuple | linked | trait-flattener (static-kind): Base.names is declared as a tuple, which doesn't merge, at …/lib/types/index.d.ts:2:3
+vite | tuple | pattern | BUILDS ["base","named"]
+vite | tuple | re-exported, import | BUILDS ["base","named"]
+vite | tuple | re-exported, named | BUILDS ["base","named"]
+vite | tuple | re-exported, star | BUILDS ["base","named"]
+# M4
+rolldown | array | linked | trait-flattener (static-kind): Base.names has a value whose kind can't be read, at …/lib/dist/index.js:4:3
+rolldown | array | types after default, and other types for node first (#1032) | BUILDS ["base","named"]
+rolldown | array | types after default, and other types for require first (#1032) | BUILDS ["base","named"]
+rolldown | array | types after default, for a subpath that a pattern before it gives too (#1032) | BUILDS ["base","named"]
+rolldown | tuple | linked | BUILDS ["base","named"]
+rolldown | tuple | pattern | trait-flattener (static-kind): Base.names is declared as a tuple, which doesn't merge, at …/node_modules/pkg/types/index.d.ts:2:3
+rolldown | tuple | re-exported, import | BUILDS ["base","named"]
+rolldown | tuple | re-exported, named | BUILDS ["base","named"]
+rolldown | tuple | re-exported, star | BUILDS ["base","named"]
+tsdown | array | linked | trait-flattener (static-kind): Base.names has a value whose kind can't be read, at …/lib/dist/index.js:4:3
+tsdown | array | types after default, and other types for node first (#1032) | BUILDS ["base","named"]
+tsdown | array | types after default, and other types for require first (#1032) | BUILDS ["base","named"]
+tsdown | array | types after default, for a subpath that a pattern before it gives too (#1032) | BUILDS ["base","named"]
+tsdown | tuple | linked | BUILDS ["base","named"]
+tsdown | tuple | pattern | trait-flattener (static-kind): Base.names is declared as a tuple, which doesn't merge, at …/node_modules/pkg/types/index.d.ts:2:3
+tsdown | tuple | re-exported, import | BUILDS ["base","named"]
+tsdown | tuple | re-exported, named | BUILDS ["base","named"]
+tsdown | tuple | re-exported, star | BUILDS ["base","named"]
+vite | array | linked | trait-flattener (static-kind): Base.names has a value whose kind can't be read, at …/lib/dist/index.js:4:3
+vite | array | types after default, and other types for node first (#1032) | BUILDS ["base","named"]
+vite | array | types after default, and other types for require first (#1032) | BUILDS ["base","named"]
+vite | array | types after default, for a subpath that a pattern before it gives too (#1032) | BUILDS ["base","named"]
+vite | tuple | linked | BUILDS ["base","named"]
+vite | tuple | pattern | trait-flattener (static-kind): Base.names is declared as a tuple, which doesn't merge, at …/node_modules/pkg/types/index.d.ts:2:3
+vite | tuple | re-exported, import | BUILDS ["base","named"]
+vite | tuple | re-exported, named | BUILDS ["base","named"]
+vite | tuple | re-exported, star | BUILDS ["base","named"]
+# proto
+rolldown | array | linked | BUILDS ["base","named"]
+rolldown | array | types after default, and other types for node first (#1032) | BUILDS ["base","named"]
+rolldown | array | types after default, and other types for require first (#1032) | BUILDS ["base","named"]
+rolldown | array | types after default, for a subpath that a pattern before it gives too (#1032) | BUILDS ["base","named"]
+rolldown | tuple | linked | trait-flattener (static-kind): Base.names is declared as a tuple, which doesn't merge, at …/lib/types/index.d.ts:2:3
+rolldown | tuple | pattern | trait-flattener (static-kind): Base.names is declared as a tuple, which doesn't merge, at …/node_modules/pkg/types/index.d.ts:2:3
+rolldown | tuple | re-exported, import | trait-flattener (static-kind): Base.names is declared as a tuple, which doesn't merge, at …/node_modules/pkg/types/inner.d.ts:2:3
+rolldown | tuple | re-exported, named | trait-flattener (static-kind): Base.names is declared as a tuple, which doesn't merge, at …/node_modules/pkg/types/inner.d.ts:2:3
+rolldown | tuple | re-exported, star | trait-flattener (static-kind): Base.names is declared as a tuple, which doesn't merge, at …/node_modules/pkg/types/inner.d.ts:2:3
+tsdown | array | linked | BUILDS ["base","named"]
+tsdown | array | types after default, and other types for node first (#1032) | BUILDS ["base","named"]
+tsdown | array | types after default, and other types for require first (#1032) | BUILDS ["base","named"]
+tsdown | array | types after default, for a subpath that a pattern before it gives too (#1032) | BUILDS ["base","named"]
+tsdown | tuple | linked | trait-flattener (static-kind): Base.names is declared as a tuple, which doesn't merge, at …/lib/types/index.d.ts:2:3
+tsdown | tuple | pattern | trait-flattener (static-kind): Base.names is declared as a tuple, which doesn't merge, at …/node_modules/pkg/types/index.d.ts:2:3
+tsdown | tuple | re-exported, import | trait-flattener (static-kind): Base.names is declared as a tuple, which doesn't merge, at …/node_modules/pkg/types/inner.d.ts:2:3
+tsdown | tuple | re-exported, named | trait-flattener (static-kind): Base.names is declared as a tuple, which doesn't merge, at …/node_modules/pkg/types/inner.d.ts:2:3
+tsdown | tuple | re-exported, star | trait-flattener (static-kind): Base.names is declared as a tuple, which doesn't merge, at …/node_modules/pkg/types/inner.d.ts:2:3
+vite | array | linked | BUILDS ["base","named"]
+vite | array | types after default, and other types for node first (#1032) | BUILDS ["base","named"]
+vite | array | types after default, and other types for require first (#1032) | BUILDS ["base","named"]
+vite | array | types after default, for a subpath that a pattern before it gives too (#1032) | BUILDS ["base","named"]
+vite | tuple | linked | trait-flattener (static-kind): Base.names is declared as a tuple, which doesn't merge, at …/lib/types/index.d.ts:2:3
+vite | tuple | pattern | trait-flattener (static-kind): Base.names is declared as a tuple, which doesn't merge, at …/node_modules/pkg/types/index.d.ts:2:3
+vite | tuple | re-exported, import | trait-flattener (static-kind): Base.names is declared as a tuple, which doesn't merge, at …/node_modules/pkg/types/inner.d.ts:2:3
+vite | tuple | re-exported, named | trait-flattener (static-kind): Base.names is declared as a tuple, which doesn't merge, at …/node_modules/pkg/types/inner.d.ts:2:3
+vite | tuple | re-exported, star | trait-flattener (static-kind): Base.names is declared as a tuple, which doesn't merge, at …/node_modules/pkg/types/inner.d.ts:2:3

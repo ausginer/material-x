@@ -1,0 +1,258 @@
+Which of the cases TypeScript accepts, by tsrs with the package's configuration and noImplicitOverride off.
+Each module starts with the import, `class Base {}` and `const Bound = bound<Base>();`.
+
+## t01_optional_over_method
+    @trait
+    class T0 extends Bound {describe(): string { return 'a'; }}
+    const FooBase: Composed<typeof Base, [typeof T0]> = compose(Base);
+    export class Foo extends FooBase {describe?(): string;}
+  useDefineForClassFields true:
+    error TS2416: Property 'describe' in type 'Foo' is not assignable to the same property in base type 'Base & T0'.
+  useDefineForClassFields false:
+    error TS2416: Property 'describe' in type 'Foo' is not assignable to the same property in base type 'Base & T0'.
+
+## t02_optional_over_optional
+    @trait
+    class T0 extends Bound {describe?(): string { return 'a'; }}
+    const FooBase: Composed<typeof Base, [typeof T0]> = compose(Base);
+    export class Foo extends FooBase {describe?(): string;}
+  useDefineForClassFields true:
+    accepted
+  useDefineForClassFields false:
+    accepted
+
+## t03_static_optional_over_static
+    @trait
+    class T0 extends Bound {static make(): string { return 'a'; }}
+    const FooBase: Composed<typeof Base, [typeof T0]> = compose(Base);
+    export class Foo extends FooBase {static make?(): string;}
+  useDefineForClassFields true:
+    error TS2417: Class static side 'typeof Foo' incorrectly extends base class static side 'typeof Base & MergeStatics<{}, OwnStatics<typeof T0>>'.
+  useDefineForClassFields false:
+    error TS2417: Class static side 'typeof Foo' incorrectly extends base class static side 'typeof Base & MergeStatics<{}, OwnStatics<typeof T0>>'.
+
+## t04_static_optional_over_static_optional
+    @trait
+    class T0 extends Bound {static make?(): string { return 'a'; }}
+    const FooBase: Composed<typeof Base, [typeof T0]> = compose(Base);
+    export class Foo extends FooBase {static make?(): string;}
+  useDefineForClassFields true:
+    error TS2417: Class static side 'typeof Foo' incorrectly extends base class static side 'typeof Base & MergeStatics<{}, OwnStatics<typeof T0>>'.
+  useDefineForClassFields false:
+    error TS2417: Class static side 'typeof Foo' incorrectly extends base class static side 'typeof Base & MergeStatics<{}, OwnStatics<typeof T0>>'.
+
+## t05_declare_over_method
+    @trait
+    class T0 extends Bound {describe(): string { return 'a'; }}
+    const FooBase: Composed<typeof Base, [typeof T0]> = compose(Base);
+    export class Foo extends FooBase {declare describe: () => string;}
+  useDefineForClassFields true:
+    accepted
+  useDefineForClassFields false:
+    accepted
+
+## t06_declare_over_pair
+    @trait
+    class T0 extends Bound {get label(): string { return 'a'; } set label(_v: string) {}}
+    const FooBase: Composed<typeof Base, [typeof T0]> = compose(Base);
+    export class Foo extends FooBase {declare label: string;}
+  useDefineForClassFields true:
+    error TS2610: 'label' is defined as an accessor in class 'Base & T0', but is overridden here in 'Foo' as an instance property.
+  useDefineForClassFields false:
+    error TS2610: 'label' is defined as an accessor in class 'Base & T0', but is overridden here in 'Foo' as an instance property.
+
+## t07_declare_over_trimmed_method
+    @trait
+    class T0 extends Bound {describe(): string { return 'a'; } get label(): string { return 'a'; } set label(_v: string) {}}
+    @trait
+    class T1 extends Bound {get label(): string { return 'b'; } set label(_v: string) {}}
+    const FooBase: Composed<typeof Base, [typeof T0, typeof T1]> = compose(Base);
+    export class Foo extends FooBase {declare describe: () => string;}
+  useDefineForClassFields true:
+    accepted
+  useDefineForClassFields false:
+    accepted
+
+## t08_declare_over_trimmed_pair
+    @trait
+    class T0 extends Bound {describe(): string { return 'a'; } get label(): string { return 'a'; } set label(_v: string) {}}
+    @trait
+    class T1 extends Bound {describe(): string { return 'b'; }}
+    const FooBase: Composed<typeof Base, [typeof T0, typeof T1]> = compose(Base);
+    export class Foo extends FooBase {declare label: string;}
+  useDefineForClassFields true:
+    accepted
+  useDefineForClassFields false:
+    accepted
+
+## t08b_declare_over_two_methods
+    @trait
+    class T0 extends Bound {describe(): string { return 'a'; }}
+    @trait
+    class T1 extends Bound {describe(): string { return 'b'; }}
+    const FooBase: Composed<typeof Base, [typeof T0, typeof T1]> = compose(Base);
+    export class Foo extends FooBase {declare describe: () => string;}
+  useDefineForClassFields true:
+    accepted
+  useDefineForClassFields false:
+    accepted
+
+## t09_uninit_field_over_method
+    @trait
+    class T0 extends Bound {describe(): string { return 'a'; }}
+    const FooBase: Composed<typeof Base, [typeof T0]> = compose(Base);
+    export class Foo extends FooBase {describe!: () => string;}
+  useDefineForClassFields true:
+    accepted
+  useDefineForClassFields false:
+    accepted
+
+## t10_uninit_field_over_trimmed_pair
+    @trait
+    class T0 extends Bound {describe(): string { return 'a'; } get label(): string { return 'a'; } set label(_v: string) {}}
+    @trait
+    class T1 extends Bound {describe(): string { return 'b'; }}
+    const FooBase: Composed<typeof Base, [typeof T0, typeof T1]> = compose(Base);
+    export class Foo extends FooBase {label!: string;}
+  useDefineForClassFields true:
+    accepted
+  useDefineForClassFields false:
+    accepted
+
+## t11_array_then_static_method
+    @trait
+    class T0 extends Bound {static make: readonly string[] = ['a'];}
+    @trait
+    class T1 extends Bound {static make(): string { return 'b'; }}
+    const FooBase: Composed<typeof Base, [typeof T0, typeof T1]> = compose(Base);
+    export class Foo extends FooBase {}
+  useDefineForClassFields true:
+    accepted
+  useDefineForClassFields false:
+    accepted
+
+## t12_static_method_then_array
+    @trait
+    class T0 extends Bound {static make(): string { return 'b'; }}
+    @trait
+    class T1 extends Bound {static make: readonly string[] = ['a'];}
+    const FooBase: Composed<typeof Base, [typeof T0, typeof T1]> = compose(Base);
+    export class Foo extends FooBase {}
+  useDefineForClassFields true:
+    accepted
+  useDefineForClassFields false:
+    accepted
+
+## t13_array_own_static_method
+    @trait
+    class T0 extends Bound {static make: readonly string[] = ['a'];}
+    const FooBase: Composed<typeof Base, [typeof T0]> = compose(Base);
+    export class Foo extends FooBase {static make(): string { return 'own'; }}
+  useDefineForClassFields true:
+    error TS2417: Class static side 'typeof Foo' incorrectly extends base class static side 'typeof Base & MergeStatics<{}, OwnStatics<typeof T0>>'.
+  useDefineForClassFields false:
+    error TS2417: Class static side 'typeof Foo' incorrectly extends base class static side 'typeof Base & MergeStatics<{}, OwnStatics<typeof T0>>'.
+
+## t14_method_over_method
+    @trait
+    class T0 extends Bound {describe(): string { return 'a'; }}
+    const FooBase: Composed<typeof Base, [typeof T0]> = compose(Base);
+    export class Foo extends FooBase {describe(): string { return 'own'; }}
+  useDefineForClassFields true:
+    accepted
+  useDefineForClassFields false:
+    accepted
+
+## t15_field_over_method
+    @trait
+    class T0 extends Bound {describe(): string { return 'a'; }}
+    const FooBase: Composed<typeof Base, [typeof T0]> = compose(Base);
+    export class Foo extends FooBase {describe = (): string => 'own';}
+  useDefineForClassFields true:
+    accepted
+  useDefineForClassFields false:
+    accepted
+
+## t16_getter_over_method
+    @trait
+    class T0 extends Bound {describe(): string { return 'a'; }}
+    const FooBase: Composed<typeof Base, [typeof T0]> = compose(Base);
+    export class Foo extends FooBase {get describe(): () => string { return () => 'own'; }}
+  useDefineForClassFields true:
+    error TS2423: Class 'Base & T0' defines instance member function 'describe', but extended class 'Foo' defines it as instance member accessor.
+  useDefineForClassFields false:
+    error TS2423: Class 'Base & T0' defines instance member function 'describe', but extended class 'Foo' defines it as instance member accessor.
+
+## t17_declare_static_simple
+    @trait
+    class T0 extends Bound {static make: string = 'a';}
+    const FooBase: Composed<typeof Base, [typeof T0]> = compose(Base);
+    export class Foo extends FooBase {declare static make: string;}
+  useDefineForClassFields true:
+    accepted
+  useDefineForClassFields false:
+    accepted
+
+## t18_declare_static_over_method
+    @trait
+    class T0 extends Bound {static make(): string { return 'a'; }}
+    const FooBase: Composed<typeof Base, [typeof T0]> = compose(Base);
+    export class Foo extends FooBase {declare static make: () => string;}
+  useDefineForClassFields true:
+    accepted
+  useDefineForClassFields false:
+    accepted
+
+## t19_abstract_method
+    @trait
+    class T0 extends Bound {describe(): string { return 'a'; }}
+    const FooBase: Composed<typeof Base, [typeof T0]> = compose(Base);
+    export abstract class Foo extends FooBase {abstract describe(): string;}
+  useDefineForClassFields true:
+    accepted
+  useDefineForClassFields false:
+    accepted
+
+## t20_abstract_field_over_method
+    @trait
+    class T0 extends Bound {describe(): string { return 'a'; }}
+    const FooBase: Composed<typeof Base, [typeof T0]> = compose(Base);
+    export abstract class Foo extends FooBase {abstract describe: () => string;}
+  useDefineForClassFields true:
+    accepted
+  useDefineForClassFields false:
+    accepted
+
+## t21_two_static_mixed
+    @trait
+    class T0 extends Bound {static make: string = 'a';}
+    @trait
+    class T1 extends Bound {static make(): string { return 'b'; }}
+    const FooBase: Composed<typeof Base, [typeof T0, typeof T1]> = compose(Base);
+    export class Foo extends FooBase {}
+  useDefineForClassFields true:
+    accepted
+  useDefineForClassFields false:
+    accepted
+
+## t22_optional_over_trimmed
+    @trait
+    class T0 extends Bound {extra?(): string { return 'x'; } describe(): string { return 'a'; }}
+    @trait
+    class T1 extends Bound {describe(): string { return 'b'; }}
+    const FooBase: Composed<typeof Base, [typeof T0, typeof T1]> = compose(Base);
+    export class Foo extends FooBase {extra?(): string;}
+  useDefineForClassFields true:
+    error TS2425: Class 'Base & Omit<T0, "describe"> & T1' defines instance member property 'extra', but extended class 'Foo' defines it as instance member function.
+  useDefineForClassFields false:
+    error TS2425: Class 'Base & Omit<T0, "describe"> & T1' defines instance member property 'extra', but extended class 'Foo' defines it as instance member function.
+
+## t23_optional_declare_over_optional
+    @trait
+    class T0 extends Bound {describe?(): string { return 'a'; }}
+    const FooBase: Composed<typeof Base, [typeof T0]> = compose(Base);
+    export class Foo extends FooBase {declare describe?: () => string;}
+  useDefineForClassFields true:
+    accepted
+  useDefineForClassFields false:
+    accepted

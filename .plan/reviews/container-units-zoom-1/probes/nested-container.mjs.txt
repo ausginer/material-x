@@ -1,0 +1,15 @@
+
+import {pw,doc,engines} from './lib.mjs';
+const css='.w{display:none}@container (inline-size > 150px){.w{display:block}}.o{container-type:inline-size;width:480px}';
+const it='<mx-carousel-item><div style="height:100%"></div><span slot=label><b class=w>wide</b></span></mx-carousel-item>';
+for(const n of engines){const b=await pw[n].launch();for(const v of ['base','head']){const p=await b.newPage({viewport:{width:1000,height:700}});
+ await p.setContent(doc(v,'<div class=o><mx-carousel aria-label=x style="inline-size:480px;block-size:250px">'+it.repeat(8)+'</mx-carousel></div>',css));await p.waitForTimeout(300);
+ console.log(n,v,await p.evaluate(()=>JSON.stringify([...document.querySelectorAll('mx-carousel-item')].slice(0,5).map(i=>[Math.round(i.shadowRoot.querySelector('.host').getBoundingClientRect().width),getComputedStyle(i.querySelector('.w')).display].join()))));
+ await p.setContent(doc(v,'<div style="display:grid;grid-template-columns:auto 1fr"><mx-linear-progress-indicator value=.5></mx-linear-progress-indicator><mx-linear-progress-indicator value=.5></mx-linear-progress-indicator></div>'));await p.waitForTimeout(200);
+ console.log('   grid auto 1fr',await p.evaluate(()=>[...document.querySelectorAll('mx-linear-progress-indicator')].map(e=>e.getBoundingClientRect().width).join()));
+ }await b.close();}
+// plain page, no component, for the browser's rule
+{const b=await pw.webkit.launch();const p=await b.newPage();await p.setContent('<!doctype html><style>.o{container-type:inline-size;width:480px}.w{color:red}@container (inline-size > 150px){.w{color:lime}}</style><div class=o><div id=h><span class=w>x</span></div></div><script>h.attachShadow({mode:"open"}).innerHTML="<div style=\'container-type:inline-size;width:100px\'><slot></slot></div>"</script>');console.log('plain webkit',await p.evaluate(()=>getComputedStyle(document.querySelector('.w')).color));await b.close();}
+// the dark focus state again
+{const b=await pw.chromium.launch();const r={};for(let i=0;i<4;i++)for(const v of ['base','head']){const cx=await b.newContext({viewport:{width:900,height:600},colorScheme:'dark'});const p=await cx.newPage();await p.setContent(doc(v,'<mx-carousel aria-label=x dir=rtl layout=uncontained style="inline-size:512px;block-size:200px">'+Array.from({length:8},(_,i)=>'<mx-carousel-link-item href=#a><div style="background:linear-gradient(90deg,#ace,#48a);height:100%"></div><span slot=label>Label '+i+'</span></mx-carousel-link-item>').join('')+'</mx-carousel>'));await p.waitForTimeout(200);await p.keyboard.press('Tab');await p.waitForTimeout(800);const s=(await p.screenshot()).toString('base64');(r[v]??=new Set()).add(s);await cx.close();}
+console.log('dark focus: distinct pictures',r.base.size,r.head.size,'same',[...r.base].every(x=>r.head.has(x)));await b.close();}

@@ -11,15 +11,16 @@ import type {
   DisableableProps,
 } from '@ydinjs/core/traits/disableable.js';
 import type { Valuable, ValuableProps } from '@ydinjs/core/traits/valuable.js';
+import { toggleState } from '@ydinjs/core/utils/DOM.js';
 import { useHasSlottedPolyfill } from '../core/polyfills/has-slotted.ts';
-import { Holder } from '../core/utils/Holder.ts';
-import { useConnectionAnnouncement } from '../core/utils/useConnectionAnnouncement.ts';
+import { followSlottedText } from '../core/utils/followSlottedText.ts';
+import { useChildContext } from '../core/utils/useChildContext.ts';
 import { useCore } from '../core/utils/useCore.ts';
 import itemStyles from '../menu/styles/item/main.css.ts' with { type: 'css' };
 import { readLabel } from '../menu/utils.ts';
 import optionTemplate from './option.tpl.html' with { type: 'html' };
 import defaultStyles from './styles/option/main.css.ts' with { type: 'css' };
-import { optionReceivers } from './utils.ts';
+import { optionContext } from './utils.ts';
 
 export type OptionProperties = DisableableProps & ValuableProps;
 export type OptionEvents = Readonly<{
@@ -68,47 +69,37 @@ export default class Option extends OptionConstructor {
     ]);
 
     this.#slot = root.querySelector<HTMLSlotElement>('.label')!;
-    let notify: (() => void) | null = null;
 
     const innards = internals(this);
     innards.ariaSelected = 'false';
 
+    const notify = useChildContext(
+      this,
+      optionContext,
+      {
+        selected(value = false) {
+          toggleState(innards, 'selected', value);
+          innards.ariaSelected = String(value);
+        },
+        active(value = false) {
+          toggleState(innards, 'active', value);
+        },
+      },
+      { label: () => readLabel(this.#slot) },
+    );
+
     useAttributes(this, {
       disabled: via(Bool, (_, value) => {
         innards.ariaDisabled = value ? 'true' : null;
-        notify?.();
+        notify();
       }),
-      value: () => notify?.(),
+      value: notify,
     });
 
-    // The label is the text of everything in the slot, as a native
-    // `<option>`'s is, so the option observes each assigned text node, and the
-    // text and children of each assigned element at any depth (`repo:RD-126`
+    // The label is the text of everything that reaches the slot, as a native
+    // `<option>`'s is, at any depth of an element there (`repo:RD-126`
     // property 9, an exception to `repo:RD-125` property 2).
-    const text = new MutationObserver(() => notify?.());
-
-    this.#slot.addEventListener('slotchange', () => {
-      text.disconnect();
-
-      for (const node of this.#slot.assignedNodes()) {
-        text.observe(node, {
-          characterData: true,
-          childList: true,
-          subtree: true,
-        });
-      }
-
-      notify?.();
-    });
-
-    useConnectionAnnouncement(this);
-    optionReceivers.set(this, {
-      holder: new Holder(),
-      label: () => readLabel(this.#slot),
-      watch(callback) {
-        notify = callback;
-      },
-    });
+    followSlottedText(this.#slot, notify);
 
     // TODO: Remove when :has-slotted is baseline.
     useHasSlottedPolyfill(this, root.querySelectorAll('slot'));

@@ -1,0 +1,50 @@
+Read 2026-12-29 by the reviewer at 338f10d58 ("head") against f22b69630 ("base"), in Playwright's Chromium, Firefox and WebKit, on esbuild bundles of a `just build-lib` of each source. Other sessions worked on the machine.
+
+## 576 states at zoom 1, with the grid's columns "auto 1fr" replaced by "1fr" (../../probes/zoom-one.mjs.txt)
+chromium 576 states, 5 differ {}1 pi ltr 0 480e5a85e8[[200,30,200,200,30]] 453ba2e55a[[200,30,200,200,30]]
+{}1 pi ltr 130 3bca717243[[200,30,200,200,30]] 2778cd74ef[[200,30,200,200,30]]
+{"forcedColors":"active"}1 pi ltr 0 44c1c44ae4[[200,30,200,200,30]] 738c38da59[[200,30,200,200,30]]
+{"colorScheme":"dark"}1 pi ltr 0 453ba2e55a[[200,30,200,200,30]] 480e5a85e8[[200,30,200,200,30]]
+{"colorScheme":"dark"}1 pi ltr 130 2778cd74ef[[200,30,200,200,30]] 3bca717243[[200,30,200,200,30]]
+firefox 576 states, 0 differ 
+webkit 576 states, 0 differ
+
+## Chromium's indicator, 12 runs of each source, "base2" being the base again: each picture and how often it came (../../../../container-units-zoom-1/probes/noise.mjs.txt, with forced colors and dark)
+{},ltr,0 {"base":{"e2365b9e":12},"base2":{"e2365b9e":11,"4e92b949":1},"head":{"6c4cf45e":1,"4e92b949":5,"e2365b9e":6}}
+{},ltr,130 {"base":{"a3ebf0c9":12},"base2":{"a3ebf0c9":11,"20e6b4b4":1},"head":{"20e6b4b4":6,"a3ebf0c9":6}}
+{},rtl,0 {"base":{"426e7bfd":12},"base2":{"426e7bfd":12},"head":{"426e7bfd":12}}
+{},rtl,130 {"base":{"218ec727":9,"9df37f28":3},"base2":{"218ec727":8,"9df37f28":4},"head":{"218ec727":12}}
+{"forcedColors":"active"},ltr,0 {"base":{"c14b3340":11,"dfd5059f":1},"base2":{"c14b3340":8,"dfd5059f":4},"head":{"c14b3340":10,"dfd5059f":2}}
+{"forcedColors":"active"},ltr,130 {"base":{"08b18fd5":11,"b1a9d88a":1},"base2":{"08b18fd5":9,"b1a9d88a":3},"head":{"08b18fd5":10,"b1a9d88a":2}}
+{"forcedColors":"active"},rtl,0 {"base":{"2dbb9938":12},"base2":{"2dbb9938":12},"head":{"2dbb9938":12}}
+{"forcedColors":"active"},rtl,130 {"base":{"c8e7a3a0":12},"base2":{"2c076418":5,"c8e7a3a0":7},"head":{"2c076418":2,"c8e7a3a0":10}}
+{"colorScheme":"dark"},ltr,0 {"base":{"e2365b9e":10,"4e92b949":2},"base2":{"4e92b949":5,"e2365b9e":7},"head":{"e2365b9e":11,"4e92b949":1}}
+{"colorScheme":"dark"},ltr,130 {"base":{"a3ebf0c9":11,"20e6b4b4":1},"base2":{"20e6b4b4":4,"a3ebf0c9":8},"head":{"a3ebf0c9":11,"20e6b4b4":1}}
+{"colorScheme":"dark"},rtl,0 {"base":{"426e7bfd":12},"base2":{"426e7bfd":11,"8a3129f9":1},"head":{"426e7bfd":12}}
+{"colorScheme":"dark"},rtl,130 {"base":{"218ec727":11,"9df37f28":1},"base2":{"218ec727":10,"9df37f28":2},"head":{"9df37f28":4,"218ec727":8}}
+
+## The label's text with subpixel smoothing (../../probes/label-text.mjs.txt). A control page has 1322 colored pixels in black text with ../../probes/fonts.conf.txt, and 0 without it
+default multi-browse 0 px, max 0 
+   base 1@186 1@122 1.07658e-16@56 1.07658e-16@56 1@186 1@186 
+   head 1@186 1@122 1.07658e-16@56 1.07658e-16@56 1@186 1@186
+default multi-between 0 px, max 0 
+   base 1.07658e-16@56 1.07658e-16@56 0.984848@121 1@154 0.5@89 1.07658e-16@56 
+   head 1.07658e-16@56 1.07658e-16@56 0.984848@121 1@154 0.5@89 1.07658e-16@56
+default hero 0 px, max 0 
+   base 1@316 5.46571e-17@56 5.46571e-17@56 1@316 1@316 1@316 
+   head 1@316 5.46571e-17@56 5.46571e-17@56 1@316 1@316 1@316
+default hero-between 0 px, max 0 
+   base 1@186 5.46571e-17@56 1@186 1@186 5.46571e-17@56 1@186 
+   head 1@186 5.46571e-17@56 1@186 1@186 5.46571e-17@56 1@186
+default center 0 px, max 0 
+   base 1@252 7.25044e-17@56 7.25044e-17@56 7.25044e-17@56 1@252 1@252 
+   head 1@252 7.25044e-17@56 7.25044e-17@56 7.25044e-17@56 1@252 1@252
+default center-between 0 px, max 0 
+   base 7.25044e-17@56 7.25044e-17@56 1@154 1@154 7.25044e-17@56 7.25044e-17@56 
+   head 7.25044e-17@56 7.25044e-17@56 1@154 1@154 7.25044e-17@56 7.25044e-17@56
+default uncontained 0 px, max 0 
+   base 1@184 1@184 1@184 1@184 1@184 1@184 
+   head 1@184 1@184 1@184 1@184 1@184 1@184
+default rtl 0 px, max 0 
+   base 1.07658e-16@56 1.07658e-16@56 0.984848@121 1@154 0.5@89 1.07658e-16@56 
+   head 1.07658e-16@56 1.07658e-16@56 0.984848@121 1@154 0.5@89 1.07658e-16@56

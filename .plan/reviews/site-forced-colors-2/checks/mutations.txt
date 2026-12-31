@@ -1,0 +1,94 @@
+The rows named #1042 in picker.node.test.ts and roadmap.node.test.ts, 16 in all, on a build of the site for each mutation, 2026-12-23.
+Head 5f31de8db. "s7" is the head merged with origin/repo/site-publish-1 at 8a95e0281.
+
+== head-chromium: 16 passed, 0 failed
+
+== head-firefox: 16 passed, 0 failed
+
+== m1_no_adjust_on_swatch-chromium: 10 passed, 6 failed
+  should draw each seed's colour around its check in the light scheme :: AssertionError: expected 'rgb(255, 255, 255)' to be 'rgb(99, 160, 2)' // Object.is equality
+  should show each swatch of Home's bar in its seed's colour in the light scheme :: AssertionError: expected [ 'rgb(255, 255, 255)', …(3) ] to deeply equal [ 'rgb(99, 160, 2)', …(3) ]
+  should show each swatch of the popover in its seed's colour in the light scheme :: AssertionError: expected [ 'rgb(255, 255, 255)', …(3) ] to deeply equal [ 'rgb(99, 160, 2)', …(3) ]
+  should draw each seed's colour around its check in the dark scheme :: AssertionError: expected 'rgb(0, 0, 0)' to be 'rgb(99, 160, 2)' // Object.is equality
+  should show each swatch of Home's bar in its seed's colour in the dark scheme :: AssertionError: expected [ Array(4) ] to deeply equal [ 'rgb(99, 160, 2)', …(3) ]
+  should show each swatch of the popover in its seed's colour in the dark scheme :: AssertionError: expected [ Array(4) ] to deeply equal [ 'rgb(99, 160, 2)', …(3) ]
+
+== m1_no_adjust_on_swatch-firefox: 10 passed, 6 failed
+  should draw each seed's colour around its check in the light scheme :: AssertionError: expected 'rgb(255, 255, 255)' to be 'rgb(99, 160, 2)' // Object.is equality
+  should show each swatch of Home's bar in its seed's colour in the light scheme :: AssertionError: expected [ 'rgb(255, 255, 255)', …(3) ] to deeply equal [ 'rgb(99, 160, 2)', …(3) ]
+  should show each swatch of the popover in its seed's colour in the light scheme :: AssertionError: expected [ 'rgb(255, 255, 255)', …(3) ] to deeply equal [ 'rgb(99, 160, 2)', …(3) ]
+  should draw each seed's colour around its check in the dark scheme :: AssertionError: expected 'rgb(255, 255, 255)' to be 'rgb(99, 160, 2)' // Object.is equality
+  should show each swatch of Home's bar in its seed's colour in the dark scheme :: AssertionError: expected [ 'rgb(255, 255, 255)', …(3) ] to deeply equal [ 'rgb(99, 160, 2)', …(3) ]
+  should show each swatch of the popover in its seed's colour in the dark scheme :: AssertionError: expected [ 'rgb(255, 255, 255)', …(3) ] to deeply equal [ 'rgb(99, 160, 2)', …(3) ]
+
+== m2_adjust_on_shape_alone-chromium: 14 passed, 2 failed
+  should draw each seed's colour around its check in the light scheme :: AssertionError: expected 'rgb(255, 255, 255)' to be 'rgb(99, 160, 2)' // Object.is equality
+  should draw each seed's colour around its check in the dark scheme :: AssertionError: expected 'rgb(0, 0, 0)' to be 'rgb(99, 160, 2)' // Object.is equality
+
+== m2_adjust_on_shape_alone-firefox: 14 passed, 2 failed
+  should draw each seed's colour around its check in the light scheme :: AssertionError: expected 'rgb(255, 255, 255)' to be 'rgb(99, 160, 2)' // Object.is equality
+  should draw each seed's colour around its check in the dark scheme :: AssertionError: expected 'rgb(255, 255, 255)' to be 'rgb(99, 160, 2)' // Object.is equality
+
+== m3_check_on_every_swatch-chromium: 12 passed, 4 failed
+  should show the check of Home's bar on the chosen swatch alone, at 3:1 or more with each seed, in the light scheme :: AssertionError: expected [ true, true, true, true ] to deeply equal [ true, false, false, false ]
+  should show the check of the popover on the chosen swatch alone, at 3:1 or more with each seed, in the light scheme :: AssertionError: expected [ true, true, true, true ] to deeply equal [ true, false, false, false ]
+  should show the check of Home's bar on the chosen swatch alone, at 3:1 or more with each seed, in the dark scheme :: AssertionError: expected [ true, true, true, true ] to deeply equal [ true, false, false, false ]
+  should show the check of the popover on the chosen swatch alone, at 3:1 or more with each seed, in the dark scheme :: AssertionError: expected [ true, true, true, true ] to deeply equal [ true, false, false, false ]
+
+== m3_check_on_every_swatch-firefox: 12 passed, 4 failed
+  should show the check of Home's bar on the chosen swatch alone, at 3:1 or more with each seed, in the light scheme :: AssertionError: expected [ true, true, true, true ] to deeply equal [ true, false, false, false ]
+  should show the check of the popover on the chosen swatch alone, at 3:1 or more with each seed, in the light scheme :: AssertionError: expected [ true, true, true, true ] to deeply equal [ true, false, false, false ]
+  should show the check of Home's bar on the chosen swatch alone, at 3:1 or more with each seed, in the dark scheme :: AssertionError: expected [ true, true, true, true ] to deeply equal [ true, false, false, false ]
+  should show the check of the popover on the chosen swatch alone, at 3:1 or more with each seed, in the dark scheme :: AssertionError: expected [ true, true, true, true ] to deeply equal [ true, false, false, false ]
+
+== m4_check_in_seed_colour-chromium: 12 passed, 4 failed
+  should show the check of Home's bar on the chosen swatch alone, at 3:1 or more with each seed, in the light scheme :: AssertionError: expected 1 to be greater than or equal to 3
+  should show the check of the popover on the chosen swatch alone, at 3:1 or more with each seed, in the light scheme :: AssertionError: expected 1 to be greater than or equal to 3
+  should show the check of Home's bar on the chosen swatch alone, at 3:1 or more with each seed, in the dark scheme :: AssertionError: expected 1 to be greater than or equal to 3
+  should show the check of the popover on the chosen swatch alone, at 3:1 or more with each seed, in the dark scheme :: AssertionError: expected 1 to be greater than or equal to 3
+
+== m4_check_in_seed_colour-firefox: 12 passed, 4 failed
+  should show the check of Home's bar on the chosen swatch alone, at 3:1 or more with each seed, in the light scheme :: AssertionError: expected 1 to be greater than or equal to 3
+  should show the check of the popover on the chosen swatch alone, at 3:1 or more with each seed, in the light scheme :: AssertionError: expected 1 to be greater than or equal to 3
+  should show the check of Home's bar on the chosen swatch alone, at 3:1 or more with each seed, in the dark scheme :: AssertionError: expected 1 to be greater than or equal to 3
+  should show the check of the popover on the chosen swatch alone, at 3:1 or more with each seed, in the dark scheme :: AssertionError: expected 1 to be greater than or equal to 3
+
+== m5_no_rule_for_glyph-chromium: 12 passed, 4 failed
+  should draw one glyph differently in each status in the light scheme :: AssertionError: expected [ 'available as in-progress' ] to deeply equal []
+  should keep the half fill of in progress and the dot of planned in the light scheme :: Error: expected [ 'none', 'none', 'none', 'none' ] to deeply equal [ 'none', 'linear-gradient', …(2) ]
+  should draw one glyph differently in each status in the dark scheme :: AssertionError: expected [ 'available as in-progress' ] to deeply equal []
+  should keep the half fill of in progress and the dot of planned in the dark scheme :: Error: expected [ 'none', 'none', 'none', 'none' ] to deeply equal [ 'none', 'linear-gradient', …(2) ]
+
+== m5_no_rule_for_glyph-firefox: 12 passed, 4 failed
+  should draw one glyph differently in each status in the light scheme :: AssertionError: expected [ 'available as in-progress' ] to deeply equal []
+  should keep the half fill of in progress and the dot of planned in the light scheme :: Error: expected [ 'none', 'none', 'none', 'none' ] to deeply equal [ 'none', 'linear-gradient', …(2) ]
+  should draw one glyph differently in each status in the dark scheme :: AssertionError: expected [ 'available as in-progress' ] to deeply equal []
+  should keep the half fill of in progress and the dot of planned in the dark scheme :: Error: expected [ 'none', 'none', 'none', 'none' ] to deeply equal [ 'none', 'linear-gradient', …(2) ]
+
+== m6_no_adjust_on_glyph-chromium: 14 passed, 2 failed
+  should keep the half fill of in progress and the dot of planned in the light scheme :: Error: expected [ 'none', 'none', 'none', 'none' ] to deeply equal [ 'none', 'linear-gradient', …(2) ]
+  should keep the half fill of in progress and the dot of planned in the dark scheme :: Error: expected [ 'none', 'none', 'none', 'none' ] to deeply equal [ 'none', 'linear-gradient', …(2) ]
+
+== m6_no_adjust_on_glyph-firefox: 14 passed, 2 failed
+  should keep the half fill of in progress and the dot of planned in the light scheme :: Error: expected [ 'none', 'none', 'none', 'none' ] to deeply equal [ 'none', 'linear-gradient', …(2) ]
+  should keep the half fill of in progress and the dot of planned in the dark scheme :: Error: expected [ 'none', 'none', 'none', 'none' ] to deeply equal [ 'none', 'linear-gradient', …(2) ]
+
+== m7_no_canvastext_for_primary-chromium: 14 passed, 2 failed
+  should draw each glyph in the page's text colour in the light scheme :: AssertionError: expected [ 'rgb(76, 102, 43)', …(3) ] to deeply equal [ Array(4) ]
+  should draw each glyph in the page's text colour in the dark scheme :: AssertionError: expected [ 'rgb(177, 209, 138)', …(3) ] to deeply equal [ 'rgb(255, 255, 255)', …(3) ]
+
+== m7_no_canvastext_for_primary-firefox: 14 passed, 2 failed
+  should draw each glyph in the page's text colour in the light scheme :: AssertionError: expected [ 'rgb(76, 102, 43)', …(3) ] to deeply equal [ Array(4) ]
+  should draw each glyph in the page's text colour in the dark scheme :: AssertionError: expected [ 'rgb(76, 102, 43)', …(3) ] to deeply equal [ Array(4) ]
+
+== m8_no_canvastext_for_outline-chromium: 14 passed, 2 failed
+  should draw each glyph in the page's text colour in the light scheme :: AssertionError: expected [ Array(4) ] to deeply equal [ Array(4) ]
+  should draw each glyph in the page's text colour in the dark scheme :: AssertionError: expected [ 'rgb(255, 255, 255)', …(3) ] to deeply equal [ 'rgb(255, 255, 255)', …(3) ]
+
+== m8_no_canvastext_for_outline-firefox: 14 passed, 2 failed
+  should draw each glyph in the page's text colour in the light scheme :: AssertionError: expected [ Array(4) ] to deeply equal [ Array(4) ]
+  should draw each glyph in the page's text colour in the dark scheme :: AssertionError: expected [ Array(4) ] to deeply equal [ Array(4) ]
+
+== s7-chromium: 16 passed, 0 failed
+
+== s7-firefox: 16 passed, 0 failed

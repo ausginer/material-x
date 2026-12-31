@@ -1,0 +1,74 @@
+// Reads, on the published site, the component pages' token tables with two
+// changes: a sample that doesn't shrink, and a class of its own that the
+// picker's rules don't match. Then lists each class that the picker's rules
+// name and that an element outside the picker has.
+// To run it, copy it to samples-repaired.ts beside this file. Then, from the repository's
+// root: node .plan/site-spec-tables-1/probes/samples-repaired.ts [base]
+import { chromium } from 'playwright';
+
+const BASE = process.argv[2] ?? 'https://ausginer.github.io/material-x/';
+const browser = await chromium.launch({ channel: 'chromium' });
+const page = await (await browser.newContext({ colorScheme: 'dark' })).newPage();
+await page.goto(`${BASE}components/`);
+const paths = await page.evaluate(() => [
+  ...new Set(
+    [...document.querySelectorAll<HTMLElement>('main [href]')]
+      .map((link) => link.getAttribute('href')!)
+      .filter((href) => /\/components\/[\w-]+\/$/u.test(href)),
+  ),
+]);
+
+const read = () =>
+  page.evaluate(() => ({
+    sizes: [
+      ...new Set(
+        [...document.querySelectorAll('.token-table .swatch, .token-table .probe-sample')].map((sample) => {
+          const { width, height } = sample.getBoundingClientRect();
+          return `${Math.round(width)}x${Math.round(height)} radius ${getComputedStyle(sample).borderRadius}`;
+        }),
+      ),
+    ],
+    overflow: [...document.querySelectorAll('.component-page .table-scroll')].map(
+      (area) => area.scrollWidth - area.clientWidth,
+    ),
+  }));
+
+for (const path of paths) {
+  await page.goto(`${new URL(path, BASE).href}#tokens`);
+  await page.evaluate(() => document.fonts.ready);
+  for (const width of [360, 600, 840, 1280, 1920]) {
+    await page.setViewportSize({ width, height: 900 });
+    console.log(JSON.stringify({ path, width, now: await read() }));
+  }
+  await page.locator('mx-icon-button.palette').click();
+  await page.locator('#picker .swatch').first().waitFor();
+  const clashes = await page.evaluate(() => {
+    const names = new Set<string>();
+    for (const sheet of [...document.styleSheets, ...document.adoptedStyleSheets]) {
+      const text = [...sheet.cssRules].map((rule) => rule.cssText).join('\n');
+      if (text.includes('.keyed .swatch')) {
+        for (const [, name] of text.matchAll(/\.([a-z][\w-]*)/gu)) {
+          names.add(name!);
+        }
+      }
+    }
+    return [...names].filter((name) =>
+      [...document.querySelectorAll(`.${name}`)].some((element) => !element.closest('#picker')),
+    );
+  });
+  await page.evaluate(() => {
+    for (const sample of document.querySelectorAll('.token-table .swatch')) {
+      sample.classList.replace('swatch', 'probe-sample');
+    }
+  });
+  const style = await page.addStyleTag({
+    content:
+      '.probe-sample { display: inline-block; flex: none; inline-size: 20px; block-size: 20px; box-sizing: border-box; border: 1px solid var(--md-sys-color-outline-variant); border-radius: 6px; background-color: var(--swatch) }',
+  });
+  for (const width of [360, 600, 840, 1280, 1920]) {
+    await page.setViewportSize({ width, height: 900 });
+    console.log(JSON.stringify({ path, width, then: await read(), clashes }));
+  }
+  await style.evaluate((element) => (element as Element).remove());
+}
+await browser.close();

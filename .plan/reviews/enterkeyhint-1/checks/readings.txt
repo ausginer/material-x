@@ -1,0 +1,35 @@
+# Readings of the feature proof of #1155, at 4eaf37ee9, 2026-12-26
+
+## The native property (probes/native-property.browser.test.ts.txt)
+Chromium 158:        {"proto":true,"before":"","reflected":"done","native":"send","attr":"go"}
+WebKit, Linux build: {"proto":false,"before":"undefined","reflected":"undefined","native":"done","attr":"go"}
+
+"proto": HTMLElement.prototype has enterKeyHint. "native": the attribute of a native
+<input> after a script sets its enterKeyHint. "attr": the attribute of mx-text-field's
+native field after the host's attribute is set.
+
+WebKit's Source/WTF/Scripts/Preferences/UnifiedWebPreferences.yaml, main:
+  EnterKeyHintEnabled: defaultValue: WebKit: "PLATFORM(COCOA)": true, default: false
+
+## The rows at the reviewed head, WebKit
+text-field.browser.test.ts, 288 pass, 2 fail, 2 skipped:
+  mx-text-field            should give the native field the hint that a script sets on the host's enterKeyHint
+  mx-multiline-text-field  should give the native field the hint that a script sets on the host's enterKeyHint
+  AssertionError: expected undefined to be 'send'
+
+## The pages' listeners, with the Enter that Safari sends after a composition
+(probes/safari-enter.browser.test.ts.txt: key Enter, keyCode 229, isComposing false)
+Chromium, Firefox and WebKit read the same:
+  multiline-text-field.mdx  expected { keyCode: 229, sent: [ 'にほ' ] } to deeply equal { keyCode: 229, sent: [] }
+  text-field.mdx            the focus has left the field
+
+## Mutations (rows that fail / rows selected)
+M1, no transfer:                        Chromium 4/4, Firefox 4/4, WebKit 4/4 (its two E2 rows fail unmutated too)
+M2, not in observedAttributes:          the same, and traits-baseline in each engine
+M3, both @attr entries left out:        2/2, Node
+M4, enterkeyhint not in the site's omitted: the row "should give no Variants to the text field" in the
+                                        Chromium, Firefox and WebKit projects:
+  expected [ 'playground', 'variants', …(2) ] to deeply equal [ 'playground', 'tokens', …(1) ]
+
+## Types (tsrs)
+enterKeyHint="search" and "send" pass in JSX on the two elements. "bogus" gives TS2322 on each.

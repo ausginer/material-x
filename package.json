@@ -20,7 +20,7 @@
     "lint:fix": "just lint-fix",
     "oxlint:migrate": "just oxlint-migrate",
     "typecheck": "just typecheck",
-    "postinstall": "node ./.scripts/link-tsserver.ts"
+    "postinstall": "node ./.scripts/dev/link-tsserver.ts"
   },
   "devDependencies": {
     "@custom-elements-manifest/analyzer": "0.11.0",
@@ -61,6 +61,7 @@
     "just-safe-get": "4.2.0",
     "just-safe-set": "4.2.1",
     "lightningcss": "1.33.0",
+    "modern-web-guidance": "1.0.5",
     "nx": "24.0.6",
     "oxc-transform": "0.158.0",
     "oxfmt": "0.78.0",

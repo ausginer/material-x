@@ -1,0 +1,62 @@
+// Turns each control of each component page's playground, on the published site,
+// and says whether the instance's pixels change. A dialog's and a snackbar's
+// instance draws nothing until it is opened, so they aren't read.
+// Motion is reduced, so an attribute that only a moving element shows, as
+// `wavy` on an indeterminate progress indicator, reads as NOTHING. So does one
+// that shows only in use: `disabled` on a FAB, a slider's `indicator`, a field's
+// `readonly` and the colour of a closed menu.
+// To run it, copy it to controls.ts beside this file. Then, from the repository's
+// root: node .plan/site-component-examples-1/probes/controls.ts [base]
+import { chromium } from 'playwright';
+
+const BASE = process.argv[2] ?? 'https://ausginer.github.io/material-x/';
+const browser = await chromium.launch({ channel: 'chromium' });
+const page = await (
+  await browser.newContext({ colorScheme: 'dark', reducedMotion: 'reduce', viewport: { width: 1280, height: 1400 } })
+).newPage();
+await page.goto(`${BASE}components/`);
+const paths = await page.evaluate(() => [
+  ...new Set(
+    [...document.querySelectorAll('main [href]')]
+      .map((link) => link.getAttribute('href')!)
+      .filter((href) => /(?<!\/spec)\/components\/[\w-]+\/$/u.test(href)),
+  ),
+]);
+const shot = async () => {
+  await page.mouse.move(0, 0);
+  await page.evaluate(() => (document.activeElement as HTMLElement | null)?.blur());
+  await page.waitForTimeout(400);
+  return (await page.locator('.playground-instance').screenshot({ animations: 'disabled' })).toString('base64');
+};
+
+for (const path of paths) {
+  await page.goto(new URL(path, BASE).href);
+  await page.evaluate(() => document.fonts.ready);
+  const name = path.split('/').at(-2);
+  if (await page.locator('.playground-opener').count()) {
+    console.log(`${name}: not read, opened by a script`);
+    continue;
+  }
+  const before = await shot();
+  const isSteady = before === (await shot());
+  const results: string[] = [];
+  for (const control of await page.locator('.playground-controls mx-switch').all()) {
+    const attribute = await control.getAttribute('data-attribute');
+    const rest = await shot();
+    await control.click();
+    results.push(`${attribute} ${rest === (await shot()) ? 'NOTHING' : 'changes'}`);
+    await control.click();
+  }
+  for (const group of await page.locator('.playground-controls mx-connected-button-group').all()) {
+    const attribute = await group.getAttribute('data-attribute');
+    const seen: string[] = [];
+    for (const choice of await group.locator('mx-switch-button').all()) {
+      await choice.click();
+      seen.push(await shot());
+    }
+    results.push(`${attribute} ${new Set(seen).size} looks of ${seen.length}`);
+    await group.locator('mx-switch-button').first().click();
+  }
+  console.log(`${name}${isSteady ? '' : ' (moves by itself)'}: ${results.join(', ') || 'no controls'}`);
+}
+await browser.close();

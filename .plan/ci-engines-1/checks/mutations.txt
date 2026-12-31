@@ -1,0 +1,96 @@
+The implementer's mutations of 2026-12-25, one at a time, with the node tests of
+.scripts/checks/ (ci-scope and verify-workflow), or of coordinator.sh status for
+the last two. Each fails at least one test. Up to four of the failing tests are
+named for each.
+
+a pull request accepts only a full run as B: 1 failed
+    .scripts/checks/ci-scope.node.test.ts:334 > decide > should reduce a marked pull request after a run in chromium mode
+
+the queue and a push accept a chromium run as B: 2 failed
+    .scripts/checks/ci-scope.node.test.ts:347 > decide > should keep a marked merge_group run full after a run in chromium mode
+    .scripts/checks/ci-scope.node.test.ts:347 > decide > should keep a marked push run full after a run in chromium mode
+
+a matrix job counts with one leg: 1 failed
+    .scripts/checks/ci-scope.node.test.ts:311 > decide > should not count a run in which one leg of a matrix job failed
+
+the pull request is compared with the base branch itself: 1 failed
+    .scripts/checks/ci-scope.node.test.ts:475 > decide > should not count what the base branch changed since the pull request left it
+
+renames are detected: 2 failed
+    .scripts/checks/ci-scope.node.test.ts:226 > decide > should count the source path of a rename into .plan
+    .scripts/checks/ci-scope.node.test.ts:455 > decide > should keep a pull request full that moves a file out of .github
+
+.github/ is no engine path: 4 failed
+    .scripts/checks/ci-scope.node.test.ts:173 > isEnginePath > should accept .github/workflows/verify.yml
+    .scripts/checks/ci-scope.node.test.ts:173 > isEnginePath > should accept .github/actions/browser/key.sh
+    .scripts/checks/ci-scope.node.test.ts:445 > decide > should keep a pull request that changes .github/actions/browser/action.yml full
+    .scripts/checks/ci-scope.node.test.ts:455 > decide > should keep a pull request full that moves a file out of .github
+
+.scripts/vitest/ is no engine path: 2 failed
+    .scripts/checks/ci-scope.node.test.ts:173 > isEnginePath > should accept .scripts/vitest/vitest-config.ts
+    .scripts/checks/ci-scope.node.test.ts:445 > decide > should keep a pull request that changes .scripts/vitest/vitest-config.ts full
+
+vitest.config.ts is no engine path: 4 failed
+    .scripts/checks/ci-scope.node.test.ts:173 > isEnginePath > should accept vitest.config.ts
+    .scripts/checks/ci-scope.node.test.ts:173 > isEnginePath > should accept packages/material-x/vitest.config.ts
+    .scripts/checks/ci-scope.node.test.ts:445 > decide > should keep a pull request that changes vitest.config.ts full
+    .scripts/checks/ci-scope.node.test.ts:445 > decide > should keep a pull request that changes packages/core/vitest.config.ts full
+
+package-lock.json is no engine path: 2 failed
+    .scripts/checks/ci-scope.node.test.ts:173 > isEnginePath > should accept package-lock.json
+    .scripts/checks/ci-scope.node.test.ts:445 > decide > should keep a pull request that changes package-lock.json full
+
+ci-scope.ts is no engine path: 2 failed
+    .scripts/checks/ci-scope.node.test.ts:173 > isEnginePath > should accept .scripts/checks/ci-scope.ts
+    .scripts/checks/ci-scope.node.test.ts:445 > decide > should keep a pull request that changes .scripts/checks/ci-scope.ts full
+
+a push run is chromium without a full run: 8 failed
+    .scripts/checks/ci-scope.node.test.ts:508 > decide > should give a push run the chromium mode when its commit has a full run
+    .scripts/checks/ci-scope.node.test.ts:534 > decide > should keep a push run full when the job system-deps of its commit's run didn't succeed
+    .scripts/checks/ci-scope.node.test.ts:534 > decide > should keep a push run full when the job chromium of its commit's run didn't succeed
+    .scripts/checks/ci-scope.node.test.ts:534 > decide > should keep a push run full when the job docs of its commit's run didn't succeed
+
+a push run reads the full run of any commit: 1 failed
+    .scripts/checks/ci-scope.node.test.ts:525 > decide > should keep a push run full when only another commit has a full run
+
+a failed reading gives chromium: 4 failed
+    .scripts/checks/ci-scope.node.test.ts:364 > decide > should keep a run full when the API fails
+    .scripts/checks/ci-scope.node.test.ts:498 > decide > should keep a pull request full when its base branch can't be read
+    .scripts/checks/ci-scope.node.test.ts:551 > decide > should keep a push run full when the API fails
+    .scripts/checks/ci-scope.node.test.ts:564 > decide > should keep a run full when the head's message can't be read
+
+a job of JOBS.full is missing from verify.yml's list: 2 failed
+    .scripts/checks/verify-workflow.node.test.ts:110 > the verify job > in the full mode > should pass when every job is as the mode says
+    .scripts/checks/verify-workflow.node.test.ts:118 > the verify job > in the full mode > should fail when webkit is skipped
+
+firefox runs in chromium mode: 1 failed
+    .scripts/checks/verify-workflow.node.test.ts:88 > verify.yml > should run the jobs of the chromium mode alone
+
+verify accepts a job outside the mode that ran: 11 failed
+    .scripts/checks/verify-workflow.node.test.ts:122 > the verify job > in the reduced mode > should fail when chromium ran
+    .scripts/checks/verify-workflow.node.test.ts:122 > the verify job > in the reduced mode > should fail when docs ran
+    .scripts/checks/verify-workflow.node.test.ts:122 > the verify job > in the reduced mode > should fail when static ran
+    .scripts/checks/verify-workflow.node.test.ts:122 > the verify job > in the reduced mode > should fail when system-deps ran
+
+verify accepts a run without a mode: 2 failed
+    .scripts/checks/verify-workflow.node.test.ts:132 > the verify job > should fail when scope names the mode ""
+    .scripts/checks/verify-workflow.node.test.ts:132 > the verify job > should fail when scope names the mode "other"
+
+a cancelled job shows a mode: 1 failed
+    .scripts/coordinator/coordinator.node.test.ts:1284 > coordinator.sh status > should give the mode of a run cancelled before its browser jobs started
+
+a job without a check counts as skipped: 4 failed
+    .scripts/coordinator/coordinator.node.test.ts:1175 > coordinator.sh status > should read the pull requests with one call of gh
+    .scripts/coordinator/coordinator.node.test.ts:1284 > coordinator.sh status > should give the mode of a full run
+    .scripts/coordinator/coordinator.node.test.ts:1284 > coordinator.sh status > should give the mode of a run without Firefox and WebKit
+    .scripts/coordinator/coordinator.node.test.ts:1308 > coordinator.sh status > should read the newest run of verify, and no other workflow's jobs
+
+The two that survived in the feature proof, which is proof-1 in
+.plan/reviews/ci-engines-1/feature-proof-claude.md. They were made again on
+2026-12-26 with the rows added for them, and the same tests of .scripts/checks/.
+
+property 4's paths are read before [noci]: 1 failed
+    .scripts/checks/ci-scope.node.test.ts:467 > decide > should reduce a marked pull request that also changes an engine path
+
+property 5's full run is looked for before [noci]: 1 failed
+    .scripts/checks/ci-scope.node.test.ts:534 > decide > should reduce a marked push run when its commit has a full run

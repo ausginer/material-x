@@ -1,0 +1,4 @@
+// Every module, template and stylesheet that a test writes goes to disk with CRLF line ends.
+import fs from 'node:fs/promises'; import {syncBuiltinESMExports} from 'node:module'; import {appendFileSync} from 'node:fs';
+const w=fs.writeFile;
+if(!w.crlf){const p=(f,d,...r)=>{ if(typeof d==='string'&&/\.([cm]?[jt]sx?|html|css)$/.test(String(f))&&d.includes('\n')){d=d.replace(/\r?\n/g,'\r\n'); appendFileSync(process.env.CRLF_LOG,String(f)+'\n')} return w.call(fs,f,d,...r)}; p.crlf=true; fs.writeFile=p; syncBuiltinESMExports();}

@@ -9,8 +9,6 @@ import {
   transfer,
   useAttributes,
 } from '@ydinjs/core/controllers/useAttributes.js';
-import { useConnected } from '@ydinjs/core/controllers/useConnected.js';
-import { useMutationObserver } from '@ydinjs/core/controllers/useMutationObserver.js';
 import {
   ControlledElement,
   internals,
@@ -28,9 +26,16 @@ import {
 } from '@ydinjs/core/traits/composition.js';
 import { toggleState } from '@ydinjs/core/utils/DOM.js';
 import type { EmptyObject } from 'type-fest';
-import '../core/styles/elevation/elevation.runtime.ts';
 import { useHasSlottedPolyfill } from '../core/polyfills/has-slotted.ts';
+import layerStyles from '../core/styles/dialog-layer/dialog-layer.css.ts' with { type: 'css' };
+import '../core/styles/elevation/elevation.runtime.ts';
+import { focusDialog } from '../core/utils/focusDialog.ts';
 import { useCore } from '../core/utils/useCore.ts';
+import { useDialogEvents } from '../core/utils/useDialogEvents.ts';
+import {
+  useDialogLayer,
+  type OpenDialogLayer,
+} from '../core/utils/useDialogLayer.ts';
 import template from './dialog.tpl.html' with { type: 'html' };
 import styles from './styles/main.css.ts' with { type: 'css' };
 
@@ -56,13 +61,6 @@ export type DialogEvents = Readonly<{
 }>;
 export type DialogCSSProperties = EmptyObject;
 
-/** Focuses `element`, and tells whether it took focus. */
-function focuses(element: HTMLElement): boolean {
-  element.focus();
-
-  return element.matches(':focus');
-}
-
 const DialogConstructor: Composed<
   ControlledElementConstructor,
   [typeof DialogLike]
@@ -85,13 +83,31 @@ const DialogConstructor: Composed<
  * and the dialog fires `close`. `returnValue` is the value that `close()` or
  * `requestClose()` was given, and `""` after a close request or a `close()`
  * without one. A `<form method="dialog">` in the dialog doesn't close it: its
- * buttons call `close(value)`.
+ * buttons call `close(value)`. The closed dialog then fades out, under what was
+ * opened over it, and takes no press or focus meanwhile.
+ *
+ * A dialog that the page moves or removes while it is open, alone or with an
+ * element around it, closes and fires `close`. Focus may then not return to
+ * the element that had it, so a page that needs it back calls `close()` first.
+ * A dialog that `moveBefore()` moves stays open where the browser keeps it
+ * modal, as Chrome does.
+ *
+ * `showModal()` throws an `InvalidStateError` while another popover, such as a
+ * menu, is opening or closing: call it from that popover's `toggle` listener,
+ * and not from its `beforetoggle`.
+ *
+ * `--md-sys-color-scrim` on the dialog, or on an ancestor, changes the scrim's
+ * color. `::part(impl)::backdrop` doesn't reach the scrim.
  *
  * In Safari before 27.3, Escape in an open menu or an open select in the
  * dialog closes the dialog too.
  *
  * The headline names the dialog. Give it a heading element of the page's
  * level. Without a headline, name the dialog with `aria-label`.
+ *
+ * Give a long text in which nothing takes focus `tabindex="0"`: the keyboard
+ * then scrolls it in every browser. The opening focuses it, unless an element
+ * before it takes focus or another one has `autofocus`.
  *
  * @tag mx-dialog
  *
@@ -127,73 +143,68 @@ const DialogConstructor: Composed<
  * @event close - Fired each time the dialog closes.
  */
 export default class Dialog extends DialogConstructor {
+  static override readonly observedAttributes: readonly string[] = [
+    'aria-label',
+  ];
+
   readonly #dialog: HTMLDialogElement;
-  readonly #content: HTMLSlotElement;
+  readonly #content: HTMLElement;
   readonly #slots: readonly HTMLSlotElement[];
+  readonly #openLayer: OpenDialogLayer;
 
   constructor() {
     super();
-    const root = useCore(this, [template], {}, [styles]);
+    const root = useCore(this, [template], {}, [styles, layerStyles]);
 
-    const dialog = root.querySelector<HTMLDialogElement>('.host')!;
-    const content = root.querySelector<HTMLSlotElement>('.content')!;
-
-    this.#dialog = dialog;
-    this.#content = content;
+    this.#dialog = root.querySelector<HTMLDialogElement>('.host')!;
+    this.#content = root.querySelector<HTMLElement>('.content')!;
     this.#slots = [...root.querySelectorAll('slot')];
 
     useHasSlottedPolyfill(this, this.#slots);
 
     // The headline names the dialog, unless the host's `aria-label` does.
-    useARIA(this, dialog, (name, value) =>
+    useARIA(this, this.#dialog, (name, value) =>
       name === 'aria-label' ? value : null,
     );
-
-    const name = () => {
-      setOwnARIA(
-        dialog,
-        'aria-labelledby',
-        this.hasAttribute('aria-label') ? null : 'headline',
-      );
-    };
-
-    useConnected(this, name);
-    useMutationObserver(this, name, { attributeFilter: ['aria-label'] });
+    setOwnARIA(this.#dialog, 'aria-labelledby', 'headline');
 
     useAttributes(this, {
-      closedby: transfer(dialog, 'closedby', (value) =>
+      'aria-label': (_, value) => {
+        setOwnARIA(
+          this.#dialog,
+          'aria-labelledby',
+          value === null ? 'headline' : null,
+        );
+      },
+      closedby: transfer(this.#dialog, 'closedby', (value) =>
         value === 'any' ? 'any' : 'closerequest',
       ),
       alert: (_, value) => {
-        setAttribute(dialog, 'role', value === null ? null : 'alertdialog');
+        setAttribute(
+          this.#dialog,
+          'role',
+          value === null ? null : 'alertdialog',
+        );
         setOwnARIA(
-          dialog,
+          this.#dialog,
           'aria-describedby',
           value === null ? null : 'content',
         );
       },
     });
 
-    // A dialog's `cancel` and `close` don't bubble and aren't composed,
-    // so the host fires its own. The page prevents the host's `cancel`.
-    dialog.addEventListener('cancel', (event) => {
-      if (
-        !this.dispatchEvent(
-          new Event('cancel', { cancelable: event.cancelable }),
-        )
-      ) {
-        event.preventDefault();
-      }
-    });
-    dialog.addEventListener('close', () => {
-      this.dispatchEvent(new Event('close'));
-    });
+    useDialogEvents(this, this.#dialog);
+    this.#openLayer = useDialogLayer(
+      this,
+      root.querySelector<HTMLElement>('.layer')!,
+      this.#dialog,
+    );
 
     // The full-screen header takes its on-scroll colour while the content is
     // scrolled from its start. Each opening reads the position again, because
     // a closed dialog's content fires no `scroll`.
-    content.addEventListener('scroll', () => {
-      toggleState(internals(this), 'scrolled', content.scrollTop > 0);
+    this.#content.addEventListener('scroll', () => {
+      toggleState(internals(this), 'scrolled', this.#content.scrollTop > 0);
     });
   }
 
@@ -216,35 +227,21 @@ export default class Dialog extends DialogConstructor {
 
   /**
    * Opens the dialog as a modal dialog, and focuses its first element. Does
-   * nothing on an open dialog.
+   * nothing on an open dialog, and throws an `InvalidStateError` while another
+   * popover opens or closes.
    */
   showModal(): void {
-    const dialog = this.#dialog;
-
-    if (dialog.open) {
+    if (this.#dialog.open) {
       return;
     }
 
+    this.#openLayer(true);
+
     // Engines differ on the value that a reopened dialog keeps after a close
     // request, so each opening starts from none.
-    dialog.returnValue = '';
-    dialog.showModal();
+    this.#dialog.returnValue = '';
     toggleState(internals(this), 'scrolled', this.#content.scrollTop > 0);
-
-    // Engines differ on what a dialog focuses when its content is slotted:
-    // Chromium a focusable element in the flat tree, Firefox and WebKit the
-    // dialog, ignoring a slotted `autofocus`.
-    const elements = this.#slots.flatMap(
-      // oxlint-disable-next-line typescript/no-unsafe-type-assertion
-      (slot) => slot.assignedElements({ flatten: true }) as HTMLElement[],
-    );
-    const marked = elements.find((element) =>
-      element.hasAttribute('autofocus'),
-    );
-
-    if (!(marked && focuses(marked)) && !elements.some(focuses)) {
-      dialog.focus();
-    }
+    focusDialog(this.#dialog, this.#slots);
   }
 
   /** Closes the dialog, with `returnValue` as its return value. */

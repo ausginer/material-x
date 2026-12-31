@@ -1,0 +1,62 @@
+probes/windows-traits.ts.txt at 55f1570bb (main) and at ac2014080 (#962), with the same output, rolldown 1.3.2, Vite 8.4.0-beta.1, Node 26.13.1, Linux, 2026-12-22
+Not a run on Windows: the plugin gets Windows' forms of a path on Linux.
+
+## paths as /x/y (control)
+  a trait list, its traits and the base in other files (fixtures/consumer.ts)
+    builds, imports @ydinjs/core/traits/composition.js, ./checkable.ts, @ydinjs/core/attribute.js, ./nameable.ts, ./forwarding.ts, ./base.ts, ./lists.ts
+  traits that read an export of another module of the package (fixtures/state-consumer.ts)
+    builds, imports @ydinjs/core/traits/composition.js, ./state.ts, ./state-order.ts, ./state-base.ts
+  core's Nameable, with the base in another file
+    builds, imports @ydinjs/core/traits/composition.js, @ydinjs/core/traits/nameable.js, @ydinjs/core/attribute.js, ./base.ts
+  the load stage of a documented trait
+    moves the doc
+## paths as C:/x/y
+  a trait list, its traits and the base in other files (fixtures/consumer.ts)
+    FAILS: trait-flattener (trait-list): CoreTraits isn't a tuple alias that can be read
+  traits that read an export of another module of the package (fixtures/state-consumer.ts)
+    FAILS: trait-flattener (trait-unresolved): trait Counter can't be resolved
+  core's Nameable, with the base in another file
+    FAILS: trait-flattener (trait-unresolved): Nameable reads Str, imported from ../attribute.js, which no package specifier reaches, at <checkout>/packages/core/traits/nameable.js:16:10
+  the load stage of a documented trait
+    SKIPS the file
+## paths as C:\x\y
+  a trait list, its traits and the base in other files (fixtures/consumer.ts)
+    FAILS: trait-flattener (trait-list): CoreTraits isn't a tuple alias that can be read
+  traits that read an export of another module of the package (fixtures/state-consumer.ts)
+    FAILS: trait-flattener (trait-unresolved): trait Counter can't be resolved
+  core's Nameable, with the base in another file
+    FAILS: trait-flattener (trait-unresolved): Nameable reads Str, imported from ../attribute.js, which no package specifier reaches, at <checkout>/packages/core/traits/nameable.js:16:10
+  the load stage of a documented trait
+    SKIPS the file
+
+----------------------------------------------------------------------
+The same with --loader-repaired: the two conditions of plugin.ts changed in memory, no file changed.
+With C:\x\y, state-order.ts is imported by its own package's name.
+
+## paths as /x/y (control)
+  a trait list, its traits and the base in other files (fixtures/consumer.ts)
+    builds, imports @ydinjs/core/traits/composition.js, ./checkable.ts, @ydinjs/core/attribute.js, ./nameable.ts, ./forwarding.ts, ./base.ts, ./lists.ts
+  traits that read an export of another module of the package (fixtures/state-consumer.ts)
+    builds, imports @ydinjs/core/traits/composition.js, ./state.ts, ./state-order.ts, ./state-base.ts
+  core's Nameable, with the base in another file
+    builds, imports @ydinjs/core/traits/composition.js, @ydinjs/core/traits/nameable.js, @ydinjs/core/attribute.js, ./base.ts
+  the load stage of a documented trait
+    moves the doc
+## paths as C:/x/y
+  a trait list, its traits and the base in other files (fixtures/consumer.ts)
+    builds, imports @ydinjs/core/traits/composition.js, ./checkable.ts, @ydinjs/core/attribute.js, ./nameable.ts, ./forwarding.ts, ./base.ts, ./lists.ts
+  traits that read an export of another module of the package (fixtures/state-consumer.ts)
+    builds, imports @ydinjs/core/traits/composition.js, ./state.ts, ./state-order.ts, ./state-base.ts
+  core's Nameable, with the base in another file
+    builds, imports @ydinjs/core/traits/composition.js, @ydinjs/core/traits/nameable.js, @ydinjs/core/attribute.js, ./base.ts
+  the load stage of a documented trait
+    moves the doc
+## paths as C:\x\y
+  a trait list, its traits and the base in other files (fixtures/consumer.ts)
+    builds, imports @ydinjs/core/traits/composition.js, ./checkable.ts, @ydinjs/core/attribute.js, ./nameable.ts, ./forwarding.ts, ./base.ts, ./lists.ts
+  traits that read an export of another module of the package (fixtures/state-consumer.ts)
+    builds, imports @ydinjs/core/traits/composition.js, ./state.ts, @ydinjs/vite-traits-plugin/tests/fixtures/state-order.ts, ./state-base.ts, ./state-order.ts
+  core's Nameable, with the base in another file
+    builds, imports @ydinjs/core/traits/composition.js, @ydinjs/core/traits/nameable.js, @ydinjs/core/attribute.js, ./base.ts
+  the load stage of a documented trait
+    moves the doc

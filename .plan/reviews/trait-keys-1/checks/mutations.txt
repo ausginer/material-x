@@ -1,0 +1,10 @@
+# Mutations of packages/vite-traits-plugin/src at 3157b554c, each with the package's whole suite (647 rows).
+#992 P1: types-only element stays:  Test Files 2 failed | 14 passed (16) Tests 27 failed | 620 passed (647)
+#992 P1/P2: a types-only element defines its key:  Test Files 2 failed | 14 passed (16) Tests 49 failed | 598 passed (647)
+#992 P4: no-value field accepted:  Test Files 2 failed | 14 passed (16) Tests 49 failed | 598 passed (647)
+#993 P1: merged statics not checked:  Test Files 1 failed | 15 passed (16) Tests 39 failed | 608 passed (647)
+#993 P1: traits not compared:  Test Files 1 failed | 15 passed (16) Tests 24 failed | 623 passed (647)
+#994 P1: export not read:  Test Files 2 failed | 14 passed (16) Tests 37 failed | 610 passed (647)
+#1002 P1/P2: import not resolved:  Test Files 1 failed | 15 passed (16) Tests 6 failed | 641 passed (647)
+#1002 P1: exports not read backwards:  Test Files 1 failed | 15 passed (16) Tests 6 failed | 641 passed (647)
+#1002 P3: no sibling fallback:  Test Files 1 failed | 15 passed (16) Tests 3 failed | 644 passed (647)

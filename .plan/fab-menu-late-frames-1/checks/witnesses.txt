@@ -1,0 +1,873 @@
+The implementer's runs for #1280 r2, 2026-12-30, in the development container. Each block is one vitest process: the rows' lines, the
+summary and the exit code. A block with an × line is a failed run.
+"The pause": WebKit's UI process stopped for 1.5 s from the start of each wait, by ../probes/withhold-frames.mjs.txt.
+"Old" is the code before the repair. "V1" is the repair without the fifth wait's limit. The committed code has that limit too.
+The first two runs, one of old and one of V1, with the pause and also with the rows of the button's size, shape and color, aren't
+here: their output was cut. The one of V1 failed, and the part that was kept doesn't name the row.
+
+## 1. Old, the pause, WebKit
+# before-pause
+ × mx-fab-menu and a dialog > should be closed under a dialog that opens and after it by showModal() in an item's click, and open by the next press 4221ms
+ × mx-fab-menu and a dialog > should be closed under a dialog that opens and after it by show() in an item's click, and open by the next press 2303ms
+ × mx-fab-menu and a dialog > should be closed under a dialog that opens and after it by showModal() in a script, and open by the next press 2272ms
+ ✓ mx-fab-menu and a dialog > should be closed under a dialog that opens and after it by showModal() in an item's click under reduced motion 5409ms
+ × mx-fab-menu and a dialog > should be closed under a dialog that opens and after it by show() in an item's click under reduced motion 2498ms
+ × mx-fab-menu and a dialog > should be closed under a dialog that opens and after it by showModal() in a script under reduced motion 2521ms
+ × mx-fab-menu and a dialog > should be closed in a modal dialog that closes over the open FAB menu and opens again 2161ms
+ ✓ mx-fab-menu scrolling with size="regular" > should end the items' area at the closed FAB's bottom edge 1112ms
+ ✓ mx-fab-menu scrolling with size="large" > should end the items' area at the closed FAB's bottom edge 641ms
+ ✓ mx-fab-menu motion > with size="large" > should end with the closed FAB alone after a press on the button 1268ms
+ ✓ mx-fab-menu motion > with size="large" > should end with the closed FAB alone after Escape 905ms
+ ✓ mx-fab-menu motion > with size="large" > should end with the closed FAB alone after a press on an item 1173ms
+ ✓ mx-fab-menu motion > with size="large" > should end with the closed FAB alone after a press outside 1238ms
+ ✓ mx-fab-menu motion > with size="large" > should end with the closed FAB alone after Tab out of it 1099ms
+ ✓ mx-fab-menu motion > with size="large" tonal > should end with the closed FAB alone after a press on the button 1273ms
+ ✓ mx-fab-menu motion > with size="large" tonal > should end with the closed FAB alone after Escape 1349ms
+ ✓ mx-fab-menu motion > with size="large" tonal > should end with the closed FAB alone after a press on an item 1507ms
+ ✓ mx-fab-menu motion > with size="large" tonal > should end with the closed FAB alone after a press outside 1647ms
+ ✓ mx-fab-menu motion > with size="large" tonal > should end with the closed FAB alone after Tab out of it 1166ms
+ ✓ mx-fab-menu motion > while the elevation moves, on opening > should have no step in the size and shape of a large button when the pointer arrives and the press follows 2634ms
+ ✓ mx-fab-menu motion > while the elevation moves, on opening > should have no step in the size and shape of a regular button when the pointer arrives and the press follows 2282ms
+ ✓ mx-fab-menu motion > while the elevation moves, on opening > should have no step in the size and shape of a large button when the pointer leaves after the press 2641ms
+ ✓ mx-fab-menu motion > while the elevation moves, on opening > should have no step in the size and shape of a regular button when the pointer leaves after the press 2503ms
+ ✓ mx-fab-menu motion > while the elevation moves, on closing > should have no step in the size and shape of a large button when the pointer arrives and the press follows 3213ms
+ ✓ mx-fab-menu motion > while the elevation moves, on closing > should have no step in the size and shape of a regular button when the pointer arrives and the press follows 2966ms
+ ✓ mx-fab-menu motion > while the elevation moves, on closing > should have no step in the size and shape of a large button when the pointer leaves after the press 2961ms
+ ✓ mx-fab-menu motion > while the elevation moves, on closing > should have no step in the size and shape of a regular button when the pointer leaves after the press 3021ms
+ × mx-fab-menu motion > should end by itself 2063ms
+ ✓ mx-fab-menu motion > should end when it closes before a frame has drawn it 1249ms
+ × mx-fab-menu motion > should keep the state layer of a pointer that rests on the button in every frame by a press 5889ms
+ × mx-fab-menu motion > should keep the state layer of a pointer that rests on the button in every frame by the keyboard 4038ms
+AssertionError: expected { open: false, state: false, …(5) } to deeply equal { open: false, state: false, …(5) }
+AssertionError: expected { open: false, state: false, …(5) } to deeply equal { open: false, state: false, …(5) }
+AssertionError: expected { open: false, state: false, …(5) } to deeply equal { open: false, state: false, …(5) }
+AssertionError: expected { open: false, state: true, …(5) } to deeply equal { open: false, state: false, …(5) }
+AssertionError: expected { open: false, state: false, …(5) } to deeply equal { open: false, state: false, …(5) }
+AssertionError: expected { open: false, state: false, …(5) } to deeply equal { open: false, state: false, …(5) }
+AssertionError: expected { open: false, state: false, …(5) } to deeply equal { open: false, state: false, …(5) }
+      Tests  9 failed | 22 passed | 183 skipped (214)
+exit 1
+# before-pause-two-1
+ × mx-fab-menu and a dialog > should be closed under a dialog that opens and after it by showModal() in an item's click under reduced motion 3103ms
+ × mx-fab-menu and a dialog > should be closed under a dialog that opens and after it by show() in an item's click under reduced motion 2184ms
+ × mx-fab-menu motion > should end when it closes before a frame has drawn it 1250ms
+AssertionError: expected { open: false, state: false, …(5) } to deeply equal { open: false, state: false, …(5) }
+AssertionError: expected { open: false, state: false, …(5) } to deeply equal { open: false, state: false, …(5) }
+AssertionError: expected { open: false, state: false, …(5) } to deeply equal { open: false, state: false, …(5) }
+      Tests  3 failed | 211 skipped (214)
+exit 1
+# before-pause-two-2
+ × mx-fab-menu and a dialog > should be closed under a dialog that opens and after it by showModal() in an item's click under reduced motion 3184ms
+ × mx-fab-menu and a dialog > should be closed under a dialog that opens and after it by show() in an item's click under reduced motion 2127ms
+ × mx-fab-menu motion > should end when it closes before a frame has drawn it 1288ms
+AssertionError: expected { open: false, state: false, …(5) } to deeply equal { open: false, state: false, …(5) }
+AssertionError: expected { open: false, state: false, …(5) } to deeply equal { open: false, state: false, …(5) }
+AssertionError: expected { open: false, state: false, …(5) } to deeply equal { open: false, state: false, …(5) }
+      Tests  3 failed | 211 skipped (214)
+exit 1
+
+## 2. Committed code, the pause, WebKit: the eleven rows
+# final-pause-webkit
+ ✓ mx-fab-menu and a dialog > should be closed under a dialog that opens and after it by showModal() in an item's click, and open by the next press 4093ms
+ ✓ mx-fab-menu and a dialog > should be closed under a dialog that opens and after it by show() in an item's click, and open by the next press 3793ms
+ ✓ mx-fab-menu and a dialog > should be closed under a dialog that opens and after it by showModal() in a script, and open by the next press 3409ms
+ ✓ mx-fab-menu and a dialog > should be closed under a dialog that opens and after it by showModal() in an item's click under reduced motion 4168ms
+ ✓ mx-fab-menu and a dialog > should be closed under a dialog that opens and after it by show() in an item's click under reduced motion 4340ms
+ ✓ mx-fab-menu and a dialog > should be closed under a dialog that opens and after it by showModal() in a script under reduced motion 3870ms
+ ✓ mx-fab-menu and a dialog > should be closed in a modal dialog that closes over the open FAB menu and opens again 2217ms
+ ✓ mx-fab-menu motion > should end by itself 2249ms
+ ✓ mx-fab-menu motion > should end when it closes before a frame has drawn it 1771ms
+ ✓ mx-fab-menu motion > should keep the state layer of a pointer that rests on the button in every frame by a press 3733ms
+ ✓ mx-fab-menu motion > should keep the state layer of a pointer that rests on the button in every frame by the keyboard 3566ms
+      Tests  11 passed | 203 skipped (214)
+exit 0
+
+## 3. Committed code, ../probes/layer-never-hidden.patch.txt, no pause
+# final-mutation-chromium
+ × mx-fab-menu and a dialog > should be closed under a dialog that opens and after it by showModal() in an item's click, and open by the next press 10703ms
+ × mx-fab-menu and a dialog > should be closed under a dialog that opens and after it by show() in an item's click, and open by the next press 10263ms
+ × mx-fab-menu and a dialog > should be closed under a dialog that opens and after it by showModal() in a script, and open by the next press 10170ms
+ × mx-fab-menu and a dialog > should be closed under a dialog that opens and after it by showModal() in an item's click under reduced motion 10324ms
+ × mx-fab-menu and a dialog > should be closed under a dialog that opens and after it by show() in an item's click under reduced motion 10251ms
+ × mx-fab-menu and a dialog > should be closed under a dialog that opens and after it by showModal() in a script under reduced motion 10195ms
+ × mx-fab-menu and a dialog > should be closed in a modal dialog that closes over the open FAB menu and opens again 10193ms
+ × mx-fab-menu motion > should end by itself 10227ms
+ × mx-fab-menu motion > should end when it closes before a frame has drawn it 10093ms
+ × mx-fab-menu motion > should keep the state layer of a pointer that rests on the button in every frame by a press 10482ms
+ × mx-fab-menu motion > should keep the state layer of a pointer that rests on the button in every frame by the keyboard 10452ms
+AssertionError: expected { open: false, state: false, …(5) } to deeply equal { open: false, state: false, …(5) }
+      Tests  11 failed | 203 skipped (214)
+exit 1
+# final-mutation-webkit
+ × mx-fab-menu and a dialog > should be closed under a dialog that opens and after it by showModal() in an item's click, and open by the next press 11334ms
+ × mx-fab-menu and a dialog > should be closed under a dialog that opens and after it by show() in an item's click, and open by the next press 10739ms
+ × mx-fab-menu and a dialog > should be closed under a dialog that opens and after it by showModal() in a script, and open by the next press 10323ms
+ × mx-fab-menu and a dialog > should be closed under a dialog that opens and after it by showModal() in an item's click under reduced motion 10569ms
+ × mx-fab-menu and a dialog > should be closed under a dialog that opens and after it by show() in an item's click under reduced motion 10436ms
+ × mx-fab-menu and a dialog > should be closed under a dialog that opens and after it by showModal() in a script under reduced motion 10397ms
+ × mx-fab-menu and a dialog > should be closed in a modal dialog that closes over the open FAB menu and opens again 10504ms
+ × mx-fab-menu motion > should end by itself 10242ms
+ × mx-fab-menu motion > should end when it closes before a frame has drawn it 10119ms
+ × mx-fab-menu motion > should keep the state layer of a pointer that rests on the button in every frame by a press 10523ms
+ × mx-fab-menu motion > should keep the state layer of a pointer that rests on the button in every frame by the keyboard 10621ms
+AssertionError: expected { open: false, state: false, …(5) } to deeply equal { open: false, state: false, …(5) }
+      Tests  11 failed | 203 skipped (214)
+exit 1
+# final-mutation-firefox
+ × mx-fab-menu and a dialog > should be closed under a dialog that opens and after it by showModal() in an item's click, and open by the next press 10942ms
+ × mx-fab-menu and a dialog > should be closed under a dialog that opens and after it by show() in an item's click, and open by the next press 10614ms
+ × mx-fab-menu and a dialog > should be closed under a dialog that opens and after it by showModal() in a script, and open by the next press 10586ms
+ × mx-fab-menu and a dialog > should be closed under a dialog that opens and after it by showModal() in an item's click under reduced motion 10671ms
+ × mx-fab-menu and a dialog > should be closed under a dialog that opens and after it by show() in an item's click under reduced motion 10765ms
+ × mx-fab-menu and a dialog > should be closed under a dialog that opens and after it by showModal() in a script under reduced motion 10706ms
+ × mx-fab-menu and a dialog > should be closed in a modal dialog that closes over the open FAB menu and opens again 10606ms
+ × mx-fab-menu motion > should end by itself 10609ms
+ × mx-fab-menu motion > should end when it closes before a frame has drawn it 10210ms
+ × mx-fab-menu motion > should keep the state layer of a pointer that rests on the button in every frame by a press 10522ms
+ × mx-fab-menu motion > should keep the state layer of a pointer that rests on the button in every frame by the keyboard 10533ms
+AssertionError: expected { open: false, state: false, …(5) } to deeply equal { open: false, state: false, …(5) }
+AssertionError: expected { open: false, state: false, …(5) } to deeply equal { open: false, state: false, …(5) }
+AssertionError: expected { open: false, state: false, …(5) } to deeply equal { open: false, state: false, …(5) }
+AssertionError: expected { open: false, state: false, …(5) } to deeply equal { open: false, state: false, …(5) }
+AssertionError: expected { open: false, state: false, …(5) } to deeply equal { open: false, state: false, …(5) }
+AssertionError: expected { open: false, state: false, …(5) } to deeply equal { open: false, state: false, …(5) }
+AssertionError: expected { open: false, state: false, …(5) } to deeply equal { open: false, state: false, …(5) }
+AssertionError: expected { open: false, state: false, …(5) } to deeply equal { open: false, state: false, …(5) }
+      Tests  11 failed | 203 skipped (214)
+exit 1
+
+## 4. V1, the pause, WebKit: the rows of the fifth wait, whose limit is the old 1 s, in some runs with the eleven rows
+# after-pause
+ ✓ mx-fab-menu and a dialog > should be closed under a dialog that opens and after it by showModal() in an item's click, and open by the next press 5781ms
+ ✓ mx-fab-menu and a dialog > should be closed under a dialog that opens and after it by show() in an item's click, and open by the next press 4770ms
+ ✓ mx-fab-menu and a dialog > should be closed under a dialog that opens and after it by showModal() in a script, and open by the next press 4529ms
+ ✓ mx-fab-menu and a dialog > should be closed under a dialog that opens and after it by showModal() in an item's click under reduced motion 4536ms
+ ✓ mx-fab-menu and a dialog > should be closed under a dialog that opens and after it by show() in an item's click under reduced motion 5402ms
+ ✓ mx-fab-menu and a dialog > should be closed under a dialog that opens and after it by showModal() in a script under reduced motion 4989ms
+ ✓ mx-fab-menu and a dialog > should be closed in a modal dialog that closes over the open FAB menu and opens again 3054ms
+ ✓ mx-fab-menu scrolling with size="regular" > should end the items' area at the closed FAB's bottom edge 955ms
+ ✓ mx-fab-menu scrolling with size="large" > should end the items' area at the closed FAB's bottom edge 970ms
+ ✓ mx-fab-menu motion > with size="large" > should end with the closed FAB alone after a press on the button 1543ms
+ ✓ mx-fab-menu motion > with size="large" > should end with the closed FAB alone after Escape 1382ms
+ ✓ mx-fab-menu motion > with size="large" > should end with the closed FAB alone after a press on an item 1337ms
+ ✓ mx-fab-menu motion > with size="large" > should end with the closed FAB alone after a press outside 1431ms
+ ✓ mx-fab-menu motion > with size="large" > should end with the closed FAB alone after Tab out of it 1371ms
+ ✓ mx-fab-menu motion > with size="large" tonal > should end with the closed FAB alone after a press on the button 1380ms
+ ✓ mx-fab-menu motion > with size="large" tonal > should end with the closed FAB alone after Escape 941ms
+ ✓ mx-fab-menu motion > with size="large" tonal > should end with the closed FAB alone after a press on an item 1646ms
+ ✓ mx-fab-menu motion > with size="large" tonal > should end with the closed FAB alone after a press outside 1371ms
+ ✓ mx-fab-menu motion > with size="large" tonal > should end with the closed FAB alone after Tab out of it 959ms
+ ✓ mx-fab-menu motion > while the elevation moves, on opening > should have no step in the size and shape of a large button when the pointer arrives and the press follows 1956ms
+ ✓ mx-fab-menu motion > while the elevation moves, on opening > should have no step in the size and shape of a regular button when the pointer arrives and the press follows 2093ms
+ ✓ mx-fab-menu motion > while the elevation moves, on opening > should have no step in the size and shape of a large button when the pointer leaves after the press 2227ms
+ ✓ mx-fab-menu motion > while the elevation moves, on opening > should have no step in the size and shape of a regular button when the pointer leaves after the press 2378ms
+ ✓ mx-fab-menu motion > while the elevation moves, on closing > should have no step in the size and shape of a large button when the pointer arrives and the press follows 2771ms
+ ✓ mx-fab-menu motion > while the elevation moves, on closing > should have no step in the size and shape of a regular button when the pointer arrives and the press follows 3356ms
+ ✓ mx-fab-menu motion > while the elevation moves, on closing > should have no step in the size and shape of a large button when the pointer leaves after the press 2753ms
+ ✓ mx-fab-menu motion > while the elevation moves, on closing > should have no step in the size and shape of a regular button when the pointer leaves after the press 3060ms
+ ✓ mx-fab-menu motion > should end by itself 2454ms
+ ✓ mx-fab-menu motion > should end when it closes before a frame has drawn it 1963ms
+ ✓ mx-fab-menu motion > should keep the state layer of a pointer that rests on the button in every frame by a press 4284ms
+ ✓ mx-fab-menu motion > should keep the state layer of a pointer that rests on the button in every frame by the keyboard 3971ms
+      Tests  31 passed | 183 skipped (214)
+exit 0
+# after-pause-wide-1
+ ✓ mx-fab-menu and a dialog > should be closed under a dialog that opens and after it by showModal() in an item's click, and open by the next press 4554ms
+ ✓ mx-fab-menu and a dialog > should be closed under a dialog that opens and after it by show() in an item's click, and open by the next press 4441ms
+ ✓ mx-fab-menu and a dialog > should be closed under a dialog that opens and after it by showModal() in a script, and open by the next press 4167ms
+ ✓ mx-fab-menu and a dialog > should be closed under a dialog that opens and after it by showModal() in an item's click under reduced motion 4326ms
+ ✓ mx-fab-menu and a dialog > should be closed under a dialog that opens and after it by show() in an item's click under reduced motion 4588ms
+ ✓ mx-fab-menu and a dialog > should be closed under a dialog that opens and after it by showModal() in a script under reduced motion 4364ms
+ ✓ mx-fab-menu and a dialog > should be closed in a modal dialog that closes over the open FAB menu and opens again 2958ms
+ ✓ mx-fab-menu scrolling with size="regular" > should end the items' area at the closed FAB's bottom edge 1064ms
+ ✓ mx-fab-menu scrolling with size="large" > should end the items' area at the closed FAB's bottom edge 1109ms
+ ✓ mx-fab-menu motion > with size="large" > should have no step in the size, shape and color of the button by opening by a press on the button 956ms
+ ✓ mx-fab-menu motion > with size="large" > should have no step in the size, shape and color of the button by closing by a press on the button 2193ms
+ ✓ mx-fab-menu motion > with size="large" > should have no step in the size, shape and color of the button by closing by Escape 1470ms
+ ✓ mx-fab-menu motion > with size="large" > should have no step in the size, shape and color of the button by closing by a press on an item 2225ms
+ ✓ mx-fab-menu motion > with size="large" > should have no step in the size, shape and color of the button by closing by a press outside 1956ms
+ ✓ mx-fab-menu motion > with size="large" > should have no step in the size, shape and color of the button by closing by Tab out of it 1264ms
+ ✓ mx-fab-menu motion > with size="large" > should end with the closed FAB alone after a press on the button 1304ms
+ ✓ mx-fab-menu motion > with size="large" > should end with the closed FAB alone after Escape 1176ms
+ ✓ mx-fab-menu motion > with size="large" > should end with the closed FAB alone after a press on an item 2198ms
+ ✓ mx-fab-menu motion > with size="large" > should end with the closed FAB alone after a press outside 1708ms
+ ✓ mx-fab-menu motion > with size="large" > should end with the closed FAB alone after Tab out of it 1318ms
+ ✓ mx-fab-menu motion > with size="large" tonal > should have no step in the size, shape and color of the button by opening by a press on the button 1136ms
+ ✓ mx-fab-menu motion > with size="large" tonal > should have no step in the size, shape and color of the button by closing by a press on the button 1327ms
+ ✓ mx-fab-menu motion > with size="large" tonal > should have no step in the size, shape and color of the button by closing by Escape 2107ms
+ ✓ mx-fab-menu motion > with size="large" tonal > should have no step in the size, shape and color of the button by closing by a press on an item 1336ms
+ ✓ mx-fab-menu motion > with size="large" tonal > should have no step in the size, shape and color of the button by closing by a press outside 1542ms
+ ✓ mx-fab-menu motion > with size="large" tonal > should have no step in the size, shape and color of the button by closing by Tab out of it 1881ms
+ ✓ mx-fab-menu motion > with size="large" tonal > should end with the closed FAB alone after a press on the button 1572ms
+ ✓ mx-fab-menu motion > with size="large" tonal > should end with the closed FAB alone after Escape 2168ms
+ ✓ mx-fab-menu motion > with size="large" tonal > should end with the closed FAB alone after a press on an item 1311ms
+ ✓ mx-fab-menu motion > with size="large" tonal > should end with the closed FAB alone after a press outside 976ms
+ ✓ mx-fab-menu motion > with size="large" tonal > should end with the closed FAB alone after Tab out of it 1495ms
+ ✓ mx-fab-menu motion > while the elevation moves, on opening > should have no step in the size and shape of a large button when the pointer arrives and the press follows 2121ms
+ ✓ mx-fab-menu motion > while the elevation moves, on opening > should have no step in the size and shape of a regular button when the pointer arrives and the press follows 576ms
+ ✓ mx-fab-menu motion > while the elevation moves, on opening > should have no step in the size and shape of a large button when the pointer leaves after the press 4214ms
+ ✓ mx-fab-menu motion > while the elevation moves, on opening > should have no step in the size and shape of a regular button when the pointer leaves after the press 3576ms
+ ✓ mx-fab-menu motion > while the elevation moves, on closing > should have no step in the size and shape of a large button when the pointer arrives and the press follows 3349ms
+ ✓ mx-fab-menu motion > while the elevation moves, on closing > should have no step in the size and shape of a regular button when the pointer arrives and the press follows 3793ms
+ ✓ mx-fab-menu motion > while the elevation moves, on closing > should have no step in the size and shape of a large button when the pointer leaves after the press 3068ms
+ ✓ mx-fab-menu motion > while the elevation moves, on closing > should have no step in the size and shape of a regular button when the pointer leaves after the press 2930ms
+ ✓ mx-fab-menu motion > should end by itself 2825ms
+ ✓ mx-fab-menu motion > should end when it closes before a frame has drawn it 2196ms
+ ✓ mx-fab-menu motion > should keep the state layer of a pointer that rests on the button in every frame by a press 5577ms
+ ✓ mx-fab-menu motion > should keep the state layer of a pointer that rests on the button in every frame by the keyboard 5264ms
+      Tests  43 passed | 171 skipped (214)
+exit 0
+# after-pause-wide-2
+ ✓ mx-fab-menu and a dialog > should be closed under a dialog that opens and after it by showModal() in an item's click, and open by the next press 6999ms
+ ✓ mx-fab-menu and a dialog > should be closed under a dialog that opens and after it by show() in an item's click, and open by the next press 5396ms
+ ✓ mx-fab-menu and a dialog > should be closed under a dialog that opens and after it by showModal() in a script, and open by the next press 4926ms
+ ✓ mx-fab-menu and a dialog > should be closed under a dialog that opens and after it by showModal() in an item's click under reduced motion 4994ms
+ ✓ mx-fab-menu and a dialog > should be closed under a dialog that opens and after it by show() in an item's click under reduced motion 5096ms
+ ✓ mx-fab-menu and a dialog > should be closed under a dialog that opens and after it by showModal() in a script under reduced motion 4567ms
+ ✓ mx-fab-menu and a dialog > should be closed in a modal dialog that closes over the open FAB menu and opens again 2972ms
+ ✓ mx-fab-menu scrolling with size="regular" > should end the items' area at the closed FAB's bottom edge 875ms
+ ✓ mx-fab-menu scrolling with size="large" > should end the items' area at the closed FAB's bottom edge 629ms
+ ✓ mx-fab-menu motion > with size="large" > should have no step in the size, shape and color of the button by opening by a press on the button 727ms
+ ✓ mx-fab-menu motion > with size="large" > should have no step in the size, shape and color of the button by closing by a press on the button 1630ms
+ ✓ mx-fab-menu motion > with size="large" > should have no step in the size, shape and color of the button by closing by Escape 1417ms
+ ✓ mx-fab-menu motion > with size="large" > should have no step in the size, shape and color of the button by closing by a press on an item 2435ms
+ ✓ mx-fab-menu motion > with size="large" > should have no step in the size, shape and color of the button by closing by a press outside 1475ms
+ ✓ mx-fab-menu motion > with size="large" > should have no step in the size, shape and color of the button by closing by Tab out of it 1395ms
+ ✓ mx-fab-menu motion > with size="large" > should end with the closed FAB alone after a press on the button 967ms
+ ✓ mx-fab-menu motion > with size="large" > should end with the closed FAB alone after Escape 1518ms
+ ✓ mx-fab-menu motion > with size="large" > should end with the closed FAB alone after a press on an item 1486ms
+ ✓ mx-fab-menu motion > with size="large" > should end with the closed FAB alone after a press outside 1524ms
+ ✓ mx-fab-menu motion > with size="large" > should end with the closed FAB alone after Tab out of it 2156ms
+ ✓ mx-fab-menu motion > with size="large" tonal > should have no step in the size, shape and color of the button by opening by a press on the button 1394ms
+ ✓ mx-fab-menu motion > with size="large" tonal > should have no step in the size, shape and color of the button by closing by a press on the button 2101ms
+ ✓ mx-fab-menu motion > with size="large" tonal > should have no step in the size, shape and color of the button by closing by Escape 1284ms
+ ✓ mx-fab-menu motion > with size="large" tonal > should have no step in the size, shape and color of the button by closing by a press on an item 2608ms
+ ✓ mx-fab-menu motion > with size="large" tonal > should have no step in the size, shape and color of the button by closing by a press outside 2214ms
+ ✓ mx-fab-menu motion > with size="large" tonal > should have no step in the size, shape and color of the button by closing by Tab out of it 1400ms
+ ✓ mx-fab-menu motion > with size="large" tonal > should end with the closed FAB alone after a press on the button 1409ms
+ ✓ mx-fab-menu motion > with size="large" tonal > should end with the closed FAB alone after Escape 2421ms
+ ✓ mx-fab-menu motion > with size="large" tonal > should end with the closed FAB alone after a press on an item 1233ms
+ ✓ mx-fab-menu motion > with size="large" tonal > should end with the closed FAB alone after a press outside 1562ms
+ ✓ mx-fab-menu motion > with size="large" tonal > should end with the closed FAB alone after Tab out of it 1401ms
+ ✓ mx-fab-menu motion > while the elevation moves, on opening > should have no step in the size and shape of a large button when the pointer arrives and the press follows 2794ms
+ × mx-fab-menu motion > while the elevation moves, on opening > should have no step in the size and shape of a regular button when the pointer arrives and the press follows 3453ms
+ × mx-fab-menu motion > while the elevation moves, on opening > should have no step in the size and shape of a large button when the pointer leaves after the press 5660ms
+ ✓ mx-fab-menu motion > while the elevation moves, on opening > should have no step in the size and shape of a regular button when the pointer leaves after the press 1297ms
+ ✓ mx-fab-menu motion > while the elevation moves, on closing > should have no step in the size and shape of a large button when the pointer arrives and the press follows 4297ms
+ ✓ mx-fab-menu motion > while the elevation moves, on closing > should have no step in the size and shape of a regular button when the pointer arrives and the press follows 5446ms
+ ✓ mx-fab-menu motion > while the elevation moves, on closing > should have no step in the size and shape of a large button when the pointer leaves after the press 3496ms
+ ✓ mx-fab-menu motion > while the elevation moves, on closing > should have no step in the size and shape of a regular button when the pointer leaves after the press 2680ms
+ ✓ mx-fab-menu motion > should end by itself 1855ms
+ ✓ mx-fab-menu motion > should end when it closes before a frame has drawn it 2040ms
+ ✓ mx-fab-menu motion > should keep the state layer of a pointer that rests on the button in every frame by a press 6752ms
+ ✓ mx-fab-menu motion > should keep the state layer of a pointer that rests on the button in every frame by the keyboard 6015ms
+AssertionError: expected [ true, false ] to deeply equal [ true, true ]
+      Tests  2 failed | 41 passed | 171 skipped (214)
+exit 1
+# after-pause-wide-3
+ ✓ mx-fab-menu and a dialog > should be closed under a dialog that opens and after it by showModal() in an item's click, and open by the next press 5482ms
+ ✓ mx-fab-menu and a dialog > should be closed under a dialog that opens and after it by show() in an item's click, and open by the next press 5355ms
+ ✓ mx-fab-menu and a dialog > should be closed under a dialog that opens and after it by showModal() in a script, and open by the next press 4663ms
+ ✓ mx-fab-menu and a dialog > should be closed under a dialog that opens and after it by showModal() in an item's click under reduced motion 5312ms
+ ✓ mx-fab-menu and a dialog > should be closed under a dialog that opens and after it by show() in an item's click under reduced motion 6279ms
+ ✓ mx-fab-menu and a dialog > should be closed under a dialog that opens and after it by showModal() in a script under reduced motion 5343ms
+ ✓ mx-fab-menu and a dialog > should be closed in a modal dialog that closes over the open FAB menu and opens again 3298ms
+ ✓ mx-fab-menu scrolling with size="regular" > should end the items' area at the closed FAB's bottom edge 1400ms
+ ✓ mx-fab-menu scrolling with size="large" > should end the items' area at the closed FAB's bottom edge 1099ms
+ ✓ mx-fab-menu motion > with size="large" > should have no step in the size, shape and color of the button by opening by a press on the button 1482ms
+ ✓ mx-fab-menu motion > with size="large" > should have no step in the size, shape and color of the button by closing by a press on the button 1967ms
+ ✓ mx-fab-menu motion > with size="large" > should have no step in the size, shape and color of the button by closing by Escape 804ms
+ ✓ mx-fab-menu motion > with size="large" > should have no step in the size, shape and color of the button by closing by a press on an item 1439ms
+ ✓ mx-fab-menu motion > with size="large" > should have no step in the size, shape and color of the button by closing by a press outside 1293ms
+ ✓ mx-fab-menu motion > with size="large" > should have no step in the size, shape and color of the button by closing by Tab out of it 1580ms
+ ✓ mx-fab-menu motion > with size="large" > should end with the closed FAB alone after a press on the button 1459ms
+ ✓ mx-fab-menu motion > with size="large" > should end with the closed FAB alone after Escape 833ms
+ ✓ mx-fab-menu motion > with size="large" > should end with the closed FAB alone after a press on an item 2013ms
+ ✓ mx-fab-menu motion > with size="large" > should end with the closed FAB alone after a press outside 1132ms
+ ✓ mx-fab-menu motion > with size="large" > should end with the closed FAB alone after Tab out of it 1332ms
+ ✓ mx-fab-menu motion > with size="large" tonal > should have no step in the size, shape and color of the button by opening by a press on the button 889ms
+ ✓ mx-fab-menu motion > with size="large" tonal > should have no step in the size, shape and color of the button by closing by a press on the button 2233ms
+ ✓ mx-fab-menu motion > with size="large" tonal > should have no step in the size, shape and color of the button by closing by Escape 1828ms
+ ✓ mx-fab-menu motion > with size="large" tonal > should have no step in the size, shape and color of the button by closing by a press on an item 2344ms
+ ✓ mx-fab-menu motion > with size="large" tonal > should have no step in the size, shape and color of the button by closing by a press outside 1473ms
+ ✓ mx-fab-menu motion > with size="large" tonal > should have no step in the size, shape and color of the button by closing by Tab out of it 1668ms
+ ✓ mx-fab-menu motion > with size="large" tonal > should end with the closed FAB alone after a press on the button 1547ms
+ ✓ mx-fab-menu motion > with size="large" tonal > should end with the closed FAB alone after Escape 740ms
+ ✓ mx-fab-menu motion > with size="large" tonal > should end with the closed FAB alone after a press on an item 956ms
+ ✓ mx-fab-menu motion > with size="large" tonal > should end with the closed FAB alone after a press outside 1163ms
+ ✓ mx-fab-menu motion > with size="large" tonal > should end with the closed FAB alone after Tab out of it 727ms
+ ✓ mx-fab-menu motion > while the elevation moves, on opening > should have no step in the size and shape of a large button when the pointer arrives and the press follows 2459ms
+ ✓ mx-fab-menu motion > while the elevation moves, on opening > should have no step in the size and shape of a regular button when the pointer arrives and the press follows 2277ms
+ ✓ mx-fab-menu motion > while the elevation moves, on opening > should have no step in the size and shape of a large button when the pointer leaves after the press 3036ms
+ ✓ mx-fab-menu motion > while the elevation moves, on opening > should have no step in the size and shape of a regular button when the pointer leaves after the press 2877ms
+ ✓ mx-fab-menu motion > while the elevation moves, on closing > should have no step in the size and shape of a large button when the pointer arrives and the press follows 3498ms
+ ✓ mx-fab-menu motion > while the elevation moves, on closing > should have no step in the size and shape of a regular button when the pointer arrives and the press follows 3011ms
+ ✓ mx-fab-menu motion > while the elevation moves, on closing > should have no step in the size and shape of a large button when the pointer leaves after the press 3861ms
+ ✓ mx-fab-menu motion > while the elevation moves, on closing > should have no step in the size and shape of a regular button when the pointer leaves after the press 3330ms
+ ✓ mx-fab-menu motion > should end by itself 2988ms
+ ✓ mx-fab-menu motion > should end when it closes before a frame has drawn it 2046ms
+ ✓ mx-fab-menu motion > should keep the state layer of a pointer that rests on the button in every frame by a press 4659ms
+ ✓ mx-fab-menu motion > should keep the state layer of a pointer that rests on the button in every frame by the keyboard 4613ms
+      Tests  43 passed | 171 skipped (214)
+exit 0
+# fifth-old-1
+ × mx-fab-menu motion > while the elevation moves, on opening > should have no step in the size and shape of a large button when the pointer arrives and the press follows 4206ms
+ ✓ mx-fab-menu motion > while the elevation moves, on opening > should have no step in the size and shape of a regular button when the pointer arrives and the press follows 2765ms
+ ✓ mx-fab-menu motion > while the elevation moves, on opening > should have no step in the size and shape of a large button when the pointer leaves after the press 2690ms
+ ✓ mx-fab-menu motion > while the elevation moves, on opening > should have no step in the size and shape of a regular button when the pointer leaves after the press 2465ms
+ ✓ mx-fab-menu motion > while the elevation moves, on closing > should have no step in the size and shape of a large button when the pointer arrives and the press follows 2609ms
+ ✓ mx-fab-menu motion > while the elevation moves, on closing > should have no step in the size and shape of a regular button when the pointer arrives and the press follows 3240ms
+ ✓ mx-fab-menu motion > while the elevation moves, on closing > should have no step in the size and shape of a large button when the pointer leaves after the press 3446ms
+ ✓ mx-fab-menu motion > while the elevation moves, on closing > should have no step in the size and shape of a regular button when the pointer leaves after the press 3068ms
+AssertionError: expected [ true, false ] to deeply equal [ true, true ]
+      Tests  1 failed | 7 passed | 206 skipped (214)
+exit 1
+# fifth-old-2
+ ✓ mx-fab-menu motion > while the elevation moves, on opening > should have no step in the size and shape of a large button when the pointer arrives and the press follows 2893ms
+ ✓ mx-fab-menu motion > while the elevation moves, on opening > should have no step in the size and shape of a regular button when the pointer arrives and the press follows 2393ms
+ ✓ mx-fab-menu motion > while the elevation moves, on opening > should have no step in the size and shape of a large button when the pointer leaves after the press 2489ms
+ ✓ mx-fab-menu motion > while the elevation moves, on opening > should have no step in the size and shape of a regular button when the pointer leaves after the press 2306ms
+ ✓ mx-fab-menu motion > while the elevation moves, on closing > should have no step in the size and shape of a large button when the pointer arrives and the press follows 2532ms
+ ✓ mx-fab-menu motion > while the elevation moves, on closing > should have no step in the size and shape of a regular button when the pointer arrives and the press follows 2393ms
+ ✓ mx-fab-menu motion > while the elevation moves, on closing > should have no step in the size and shape of a large button when the pointer leaves after the press 2384ms
+ ✓ mx-fab-menu motion > while the elevation moves, on closing > should have no step in the size and shape of a regular button when the pointer leaves after the press 2120ms
+      Tests  8 passed | 206 skipped (214)
+exit 0
+# fifth-old-3
+ ✓ mx-fab-menu motion > while the elevation moves, on opening > should have no step in the size and shape of a large button when the pointer arrives and the press follows 3000ms
+ ✓ mx-fab-menu motion > while the elevation moves, on opening > should have no step in the size and shape of a regular button when the pointer arrives and the press follows 2422ms
+ ✓ mx-fab-menu motion > while the elevation moves, on opening > should have no step in the size and shape of a large button when the pointer leaves after the press 2595ms
+ ✓ mx-fab-menu motion > while the elevation moves, on opening > should have no step in the size and shape of a regular button when the pointer leaves after the press 2490ms
+ ✓ mx-fab-menu motion > while the elevation moves, on closing > should have no step in the size and shape of a large button when the pointer arrives and the press follows 3291ms
+ ✓ mx-fab-menu motion > while the elevation moves, on closing > should have no step in the size and shape of a regular button when the pointer arrives and the press follows 2965ms
+ ✓ mx-fab-menu motion > while the elevation moves, on closing > should have no step in the size and shape of a large button when the pointer leaves after the press 3382ms
+ ✓ mx-fab-menu motion > while the elevation moves, on closing > should have no step in the size and shape of a regular button when the pointer leaves after the press 3166ms
+      Tests  8 passed | 206 skipped (214)
+exit 0
+# fifth-old-4
+ ✓ mx-fab-menu motion > while the elevation moves, on opening > should have no step in the size and shape of a large button when the pointer arrives and the press follows 2506ms
+ ✓ mx-fab-menu motion > while the elevation moves, on opening > should have no step in the size and shape of a regular button when the pointer arrives and the press follows 1830ms
+ ✓ mx-fab-menu motion > while the elevation moves, on opening > should have no step in the size and shape of a large button when the pointer leaves after the press 1952ms
+ ✓ mx-fab-menu motion > while the elevation moves, on opening > should have no step in the size and shape of a regular button when the pointer leaves after the press 2116ms
+ ✓ mx-fab-menu motion > while the elevation moves, on closing > should have no step in the size and shape of a large button when the pointer arrives and the press follows 2152ms
+ ✓ mx-fab-menu motion > while the elevation moves, on closing > should have no step in the size and shape of a regular button when the pointer arrives and the press follows 2762ms
+ ✓ mx-fab-menu motion > while the elevation moves, on closing > should have no step in the size and shape of a large button when the pointer leaves after the press 2485ms
+ ✓ mx-fab-menu motion > while the elevation moves, on closing > should have no step in the size and shape of a regular button when the pointer leaves after the press 2009ms
+      Tests  8 passed | 206 skipped (214)
+exit 0
+# fifth-old-5
+ ✓ mx-fab-menu motion > while the elevation moves, on opening > should have no step in the size and shape of a large button when the pointer arrives and the press follows 3250ms
+ ✓ mx-fab-menu motion > while the elevation moves, on opening > should have no step in the size and shape of a regular button when the pointer arrives and the press follows 2330ms
+ ✓ mx-fab-menu motion > while the elevation moves, on opening > should have no step in the size and shape of a large button when the pointer leaves after the press 2825ms
+ ✓ mx-fab-menu motion > while the elevation moves, on opening > should have no step in the size and shape of a regular button when the pointer leaves after the press 2330ms
+ ✓ mx-fab-menu motion > while the elevation moves, on closing > should have no step in the size and shape of a large button when the pointer arrives and the press follows 2737ms
+ ✓ mx-fab-menu motion > while the elevation moves, on closing > should have no step in the size and shape of a regular button when the pointer arrives and the press follows 2620ms
+ ✓ mx-fab-menu motion > while the elevation moves, on closing > should have no step in the size and shape of a large button when the pointer leaves after the press 2406ms
+ ✓ mx-fab-menu motion > while the elevation moves, on closing > should have no step in the size and shape of a regular button when the pointer leaves after the press 2037ms
+      Tests  8 passed | 206 skipped (214)
+exit 0
+# fifth-old-6
+ ✓ mx-fab-menu motion > while the elevation moves, on opening > should have no step in the size and shape of a large button when the pointer arrives and the press follows 2408ms
+ ✓ mx-fab-menu motion > while the elevation moves, on opening > should have no step in the size and shape of a regular button when the pointer arrives and the press follows 2021ms
+ ✓ mx-fab-menu motion > while the elevation moves, on opening > should have no step in the size and shape of a large button when the pointer leaves after the press 2143ms
+ ✓ mx-fab-menu motion > while the elevation moves, on opening > should have no step in the size and shape of a regular button when the pointer leaves after the press 2257ms
+ ✓ mx-fab-menu motion > while the elevation moves, on closing > should have no step in the size and shape of a large button when the pointer arrives and the press follows 2498ms
+ ✓ mx-fab-menu motion > while the elevation moves, on closing > should have no step in the size and shape of a regular button when the pointer arrives and the press follows 3161ms
+ ✓ mx-fab-menu motion > while the elevation moves, on closing > should have no step in the size and shape of a large button when the pointer leaves after the press 2352ms
+ ✓ mx-fab-menu motion > while the elevation moves, on closing > should have no step in the size and shape of a regular button when the pointer leaves after the press 2598ms
+      Tests  8 passed | 206 skipped (214)
+exit 0
+
+## 5. Committed code, the pause, WebKit: the rows of the fifth wait. FIFTH is how long the wait took
+# fifth-new-1
+ ✓ mx-fab-menu motion > while the elevation moves, on opening > should have no step in the size and shape of a large button when the pointer arrives and the press follows 2547ms
+ ✓ mx-fab-menu motion > while the elevation moves, on opening > should have no step in the size and shape of a regular button when the pointer arrives and the press follows 2021ms
+ ✓ mx-fab-menu motion > while the elevation moves, on opening > should have no step in the size and shape of a large button when the pointer leaves after the press 2130ms
+ ✓ mx-fab-menu motion > while the elevation moves, on opening > should have no step in the size and shape of a regular button when the pointer leaves after the press 2356ms
+ ✓ mx-fab-menu motion > while the elevation moves, on closing > should have no step in the size and shape of a large button when the pointer arrives and the press follows 2462ms
+ ✓ mx-fab-menu motion > while the elevation moves, on closing > should have no step in the size and shape of a regular button when the pointer arrives and the press follows 2194ms
+ ✓ mx-fab-menu motion > while the elevation moves, on closing > should have no step in the size and shape of a large button when the pointer leaves after the press 2569ms
+ ✓ mx-fab-menu motion > while the elevation moves, on closing > should have no step in the size and shape of a regular button when the pointer leaves after the press 2545ms
+      Tests  8 passed | 206 skipped (214)
+exit 0
+# fifth-new-2
+ ✓ mx-fab-menu motion > while the elevation moves, on opening > should have no step in the size and shape of a large button when the pointer arrives and the press follows 2575ms
+ ✓ mx-fab-menu motion > while the elevation moves, on opening > should have no step in the size and shape of a regular button when the pointer arrives and the press follows 2366ms
+ ✓ mx-fab-menu motion > while the elevation moves, on opening > should have no step in the size and shape of a large button when the pointer leaves after the press 2352ms
+ ✓ mx-fab-menu motion > while the elevation moves, on opening > should have no step in the size and shape of a regular button when the pointer leaves after the press 2331ms
+ ✓ mx-fab-menu motion > while the elevation moves, on closing > should have no step in the size and shape of a large button when the pointer arrives and the press follows 2725ms
+ ✓ mx-fab-menu motion > while the elevation moves, on closing > should have no step in the size and shape of a regular button when the pointer arrives and the press follows 2795ms
+ ✓ mx-fab-menu motion > while the elevation moves, on closing > should have no step in the size and shape of a large button when the pointer leaves after the press 2600ms
+ ✓ mx-fab-menu motion > while the elevation moves, on closing > should have no step in the size and shape of a regular button when the pointer leaves after the press 2516ms
+      Tests  8 passed | 206 skipped (214)
+exit 0
+# fifth-new-3
+ ✓ mx-fab-menu motion > while the elevation moves, on opening > should have no step in the size and shape of a large button when the pointer arrives and the press follows 3018ms
+ ✓ mx-fab-menu motion > while the elevation moves, on opening > should have no step in the size and shape of a regular button when the pointer arrives and the press follows 2369ms
+ ✓ mx-fab-menu motion > while the elevation moves, on opening > should have no step in the size and shape of a large button when the pointer leaves after the press 2360ms
+ ✓ mx-fab-menu motion > while the elevation moves, on opening > should have no step in the size and shape of a regular button when the pointer leaves after the press 2008ms
+ ✓ mx-fab-menu motion > while the elevation moves, on closing > should have no step in the size and shape of a large button when the pointer arrives and the press follows 2398ms
+ ✓ mx-fab-menu motion > while the elevation moves, on closing > should have no step in the size and shape of a regular button when the pointer arrives and the press follows 2431ms
+ ✓ mx-fab-menu motion > while the elevation moves, on closing > should have no step in the size and shape of a large button when the pointer leaves after the press 2366ms
+ ✓ mx-fab-menu motion > while the elevation moves, on closing > should have no step in the size and shape of a regular button when the pointer leaves after the press 2753ms
+      Tests  8 passed | 206 skipped (214)
+exit 0
+# fifth-new-4
+ ✓ mx-fab-menu motion > while the elevation moves, on opening > should have no step in the size and shape of a large button when the pointer arrives and the press follows 2828ms
+ ✓ mx-fab-menu motion > while the elevation moves, on opening > should have no step in the size and shape of a regular button when the pointer arrives and the press follows 2540ms
+ ✓ mx-fab-menu motion > while the elevation moves, on opening > should have no step in the size and shape of a large button when the pointer leaves after the press 2485ms
+ ✓ mx-fab-menu motion > while the elevation moves, on opening > should have no step in the size and shape of a regular button when the pointer leaves after the press 2379ms
+ ✓ mx-fab-menu motion > while the elevation moves, on closing > should have no step in the size and shape of a large button when the pointer arrives and the press follows 2804ms
+ ✓ mx-fab-menu motion > while the elevation moves, on closing > should have no step in the size and shape of a regular button when the pointer arrives and the press follows 2983ms
+ ✓ mx-fab-menu motion > while the elevation moves, on closing > should have no step in the size and shape of a large button when the pointer leaves after the press 2996ms
+ ✓ mx-fab-menu motion > while the elevation moves, on closing > should have no step in the size and shape of a regular button when the pointer leaves after the press 2331ms
+      Tests  8 passed | 206 skipped (214)
+exit 0
+# fifth-new-5
+ ✓ mx-fab-menu motion > while the elevation moves, on opening > should have no step in the size and shape of a large button when the pointer arrives and the press follows 2076ms
+ ✓ mx-fab-menu motion > while the elevation moves, on opening > should have no step in the size and shape of a regular button when the pointer arrives and the press follows 1933ms
+ ✓ mx-fab-menu motion > while the elevation moves, on opening > should have no step in the size and shape of a large button when the pointer leaves after the press 2079ms
+ ✓ mx-fab-menu motion > while the elevation moves, on opening > should have no step in the size and shape of a regular button when the pointer leaves after the press 1862ms
+ ✓ mx-fab-menu motion > while the elevation moves, on closing > should have no step in the size and shape of a large button when the pointer arrives and the press follows 2207ms
+ ✓ mx-fab-menu motion > while the elevation moves, on closing > should have no step in the size and shape of a regular button when the pointer arrives and the press follows 2502ms
+ ✓ mx-fab-menu motion > while the elevation moves, on closing > should have no step in the size and shape of a large button when the pointer leaves after the press 2235ms
+ ✓ mx-fab-menu motion > while the elevation moves, on closing > should have no step in the size and shape of a regular button when the pointer leaves after the press 2790ms
+      Tests  8 passed | 206 skipped (214)
+exit 0
+# fifth-new-6
+ ✓ mx-fab-menu motion > while the elevation moves, on opening > should have no step in the size and shape of a large button when the pointer arrives and the press follows 2444ms
+ ✓ mx-fab-menu motion > while the elevation moves, on opening > should have no step in the size and shape of a regular button when the pointer arrives and the press follows 1852ms
+ ✓ mx-fab-menu motion > while the elevation moves, on opening > should have no step in the size and shape of a large button when the pointer leaves after the press 2384ms
+ ✓ mx-fab-menu motion > while the elevation moves, on opening > should have no step in the size and shape of a regular button when the pointer leaves after the press 2050ms
+ ✓ mx-fab-menu motion > while the elevation moves, on closing > should have no step in the size and shape of a large button when the pointer arrives and the press follows 2211ms
+ ✓ mx-fab-menu motion > while the elevation moves, on closing > should have no step in the size and shape of a regular button when the pointer arrives and the press follows 2049ms
+ ✓ mx-fab-menu motion > while the elevation moves, on closing > should have no step in the size and shape of a large button when the pointer leaves after the press 2061ms
+ ✓ mx-fab-menu motion > while the elevation moves, on closing > should have no step in the size and shape of a regular button when the pointer leaves after the press 2159ms
+      Tests  8 passed | 206 skipped (214)
+exit 0
+# fifth-timed-1
+FIFTH 8 ms large true the pointer arrives and the press follows
+ ✓ mx-fab-menu motion > while the elevation moves, on opening > should have no step in the size and shape of a large button when the pointer arrives and the press follows 2087ms
+FIFTH 3 ms regular true the pointer arrives and the press follows
+ ✓ mx-fab-menu motion > while the elevation moves, on opening > should have no step in the size and shape of a regular button when the pointer arrives and the press follows 2011ms
+FIFTH 1 ms large true the pointer leaves after the press
+ ✓ mx-fab-menu motion > while the elevation moves, on opening > should have no step in the size and shape of a large button when the pointer leaves after the press 1904ms
+FIFTH 0 ms regular true the pointer leaves after the press
+ ✓ mx-fab-menu motion > while the elevation moves, on opening > should have no step in the size and shape of a regular button when the pointer leaves after the press 2321ms
+FIFTH 2 ms large false the pointer arrives and the press follows
+ ✓ mx-fab-menu motion > while the elevation moves, on closing > should have no step in the size and shape of a large button when the pointer arrives and the press follows 2306ms
+FIFTH 0 ms regular false the pointer arrives and the press follows
+ ✓ mx-fab-menu motion > while the elevation moves, on closing > should have no step in the size and shape of a regular button when the pointer arrives and the press follows 2123ms
+FIFTH 1 ms large false the pointer leaves after the press
+ ✓ mx-fab-menu motion > while the elevation moves, on closing > should have no step in the size and shape of a large button when the pointer leaves after the press 2005ms
+FIFTH 0 ms regular false the pointer leaves after the press
+ ✓ mx-fab-menu motion > while the elevation moves, on closing > should have no step in the size and shape of a regular button when the pointer leaves after the press 2235ms
+      Tests  8 passed | 206 skipped (214)
+exit 0
+# fifth-timed-2
+FIFTH 8 ms large true the pointer arrives and the press follows
+ ✓ mx-fab-menu motion > while the elevation moves, on opening > should have no step in the size and shape of a large button when the pointer arrives and the press follows 2632ms
+FIFTH 1 ms regular true the pointer arrives and the press follows
+ ✓ mx-fab-menu motion > while the elevation moves, on opening > should have no step in the size and shape of a regular button when the pointer arrives and the press follows 1975ms
+FIFTH 1 ms large true the pointer leaves after the press
+ ✓ mx-fab-menu motion > while the elevation moves, on opening > should have no step in the size and shape of a large button when the pointer leaves after the press 2239ms
+FIFTH 1 ms regular true the pointer leaves after the press
+ ✓ mx-fab-menu motion > while the elevation moves, on opening > should have no step in the size and shape of a regular button when the pointer leaves after the press 1966ms
+FIFTH 6 ms large false the pointer arrives and the press follows
+ ✓ mx-fab-menu motion > while the elevation moves, on closing > should have no step in the size and shape of a large button when the pointer arrives and the press follows 2402ms
+FIFTH 2 ms regular false the pointer arrives and the press follows
+ ✓ mx-fab-menu motion > while the elevation moves, on closing > should have no step in the size and shape of a regular button when the pointer arrives and the press follows 2587ms
+FIFTH 1 ms large false the pointer leaves after the press
+ ✓ mx-fab-menu motion > while the elevation moves, on closing > should have no step in the size and shape of a large button when the pointer leaves after the press 2407ms
+FIFTH 1 ms regular false the pointer leaves after the press
+ ✓ mx-fab-menu motion > while the elevation moves, on closing > should have no step in the size and shape of a regular button when the pointer leaves after the press 2575ms
+      Tests  8 passed | 206 skipped (214)
+exit 0
+# fifth-timed-3
+FIFTH 7 ms large true the pointer arrives and the press follows
+ ✓ mx-fab-menu motion > while the elevation moves, on opening > should have no step in the size and shape of a large button when the pointer arrives and the press follows 2485ms
+FIFTH 0 ms regular true the pointer arrives and the press follows
+ ✓ mx-fab-menu motion > while the elevation moves, on opening > should have no step in the size and shape of a regular button when the pointer arrives and the press follows 1863ms
+FIFTH 3 ms large true the pointer leaves after the press
+ ✓ mx-fab-menu motion > while the elevation moves, on opening > should have no step in the size and shape of a large button when the pointer leaves after the press 2084ms
+FIFTH 1 ms regular true the pointer leaves after the press
+ ✓ mx-fab-menu motion > while the elevation moves, on opening > should have no step in the size and shape of a regular button when the pointer leaves after the press 2083ms
+FIFTH 3 ms large false the pointer arrives and the press follows
+ ✓ mx-fab-menu motion > while the elevation moves, on closing > should have no step in the size and shape of a large button when the pointer arrives and the press follows 2904ms
+FIFTH 1 ms regular false the pointer arrives and the press follows
+ ✓ mx-fab-menu motion > while the elevation moves, on closing > should have no step in the size and shape of a regular button when the pointer arrives and the press follows 2468ms
+FIFTH 1 ms large false the pointer leaves after the press
+ ✓ mx-fab-menu motion > while the elevation moves, on closing > should have no step in the size and shape of a large button when the pointer leaves after the press 2303ms
+FIFTH 2 ms regular false the pointer leaves after the press
+ ✓ mx-fab-menu motion > while the elevation moves, on closing > should have no step in the size and shape of a regular button when the pointer leaves after the press 2365ms
+      Tests  8 passed | 206 skipped (214)
+exit 0
+# fifth-timed-4
+FIFTH 3 ms large true the pointer arrives and the press follows
+ ✓ mx-fab-menu motion > while the elevation moves, on opening > should have no step in the size and shape of a large button when the pointer arrives and the press follows 2314ms
+FIFTH 0 ms regular true the pointer arrives and the press follows
+ ✓ mx-fab-menu motion > while the elevation moves, on opening > should have no step in the size and shape of a regular button when the pointer arrives and the press follows 1860ms
+FIFTH 2 ms large true the pointer leaves after the press
+ ✓ mx-fab-menu motion > while the elevation moves, on opening > should have no step in the size and shape of a large button when the pointer leaves after the press 2309ms
+FIFTH 3 ms regular true the pointer leaves after the press
+ ✓ mx-fab-menu motion > while the elevation moves, on opening > should have no step in the size and shape of a regular button when the pointer leaves after the press 2357ms
+FIFTH 4 ms large false the pointer arrives and the press follows
+ ✓ mx-fab-menu motion > while the elevation moves, on closing > should have no step in the size and shape of a large button when the pointer arrives and the press follows 2155ms
+FIFTH 0 ms regular false the pointer arrives and the press follows
+ ✓ mx-fab-menu motion > while the elevation moves, on closing > should have no step in the size and shape of a regular button when the pointer arrives and the press follows 2243ms
+FIFTH 6 ms large false the pointer leaves after the press
+ ✓ mx-fab-menu motion > while the elevation moves, on closing > should have no step in the size and shape of a large button when the pointer leaves after the press 2806ms
+FIFTH 1 ms regular false the pointer leaves after the press
+ ✓ mx-fab-menu motion > while the elevation moves, on closing > should have no step in the size and shape of a regular button when the pointer leaves after the press 2140ms
+      Tests  8 passed | 206 skipped (214)
+exit 0
+# fifth-timed-5
+FIFTH 12 ms large true the pointer arrives and the press follows
+ ✓ mx-fab-menu motion > while the elevation moves, on opening > should have no step in the size and shape of a large button when the pointer arrives and the press follows 3236ms
+FIFTH 2 ms regular true the pointer arrives and the press follows
+ ✓ mx-fab-menu motion > while the elevation moves, on opening > should have no step in the size and shape of a regular button when the pointer arrives and the press follows 2679ms
+FIFTH 12 ms large true the pointer leaves after the press
+ ✓ mx-fab-menu motion > while the elevation moves, on opening > should have no step in the size and shape of a large button when the pointer leaves after the press 2224ms
+FIFTH 1 ms regular true the pointer leaves after the press
+ ✓ mx-fab-menu motion > while the elevation moves, on opening > should have no step in the size and shape of a regular button when the pointer leaves after the press 2343ms
+FIFTH 1 ms large false the pointer arrives and the press follows
+ ✓ mx-fab-menu motion > while the elevation moves, on closing > should have no step in the size and shape of a large button when the pointer arrives and the press follows 2754ms
+FIFTH 8 ms regular false the pointer arrives and the press follows
+ ✓ mx-fab-menu motion > while the elevation moves, on closing > should have no step in the size and shape of a regular button when the pointer arrives and the press follows 2851ms
+FIFTH 4 ms large false the pointer leaves after the press
+ ✓ mx-fab-menu motion > while the elevation moves, on closing > should have no step in the size and shape of a large button when the pointer leaves after the press 2975ms
+FIFTH 3 ms regular false the pointer leaves after the press
+ ✓ mx-fab-menu motion > while the elevation moves, on closing > should have no step in the size and shape of a regular button when the pointer leaves after the press 2840ms
+      Tests  8 passed | 206 skipped (214)
+exit 0
+# fifth-timed-6
+FIFTH 3 ms large true the pointer arrives and the press follows
+ ✓ mx-fab-menu motion > while the elevation moves, on opening > should have no step in the size and shape of a large button when the pointer arrives and the press follows 2776ms
+FIFTH 2 ms regular true the pointer arrives and the press follows
+ ✓ mx-fab-menu motion > while the elevation moves, on opening > should have no step in the size and shape of a regular button when the pointer arrives and the press follows 2304ms
+FIFTH 1 ms large true the pointer leaves after the press
+ ✓ mx-fab-menu motion > while the elevation moves, on opening > should have no step in the size and shape of a large button when the pointer leaves after the press 1924ms
+FIFTH 2 ms regular true the pointer leaves after the press
+ ✓ mx-fab-menu motion > while the elevation moves, on opening > should have no step in the size and shape of a regular button when the pointer leaves after the press 2251ms
+FIFTH 1 ms large false the pointer arrives and the press follows
+ ✓ mx-fab-menu motion > while the elevation moves, on closing > should have no step in the size and shape of a large button when the pointer arrives and the press follows 2637ms
+FIFTH 1 ms regular false the pointer arrives and the press follows
+ ✓ mx-fab-menu motion > while the elevation moves, on closing > should have no step in the size and shape of a regular button when the pointer arrives and the press follows 2452ms
+FIFTH 1 ms large false the pointer leaves after the press
+ ✓ mx-fab-menu motion > while the elevation moves, on closing > should have no step in the size and shape of a large button when the pointer leaves after the press 2100ms
+FIFTH 0 ms regular false the pointer leaves after the press
+ ✓ mx-fab-menu motion > while the elevation moves, on closing > should have no step in the size and shape of a regular button when the pointer leaves after the press 2542ms
+      Tests  8 passed | 206 skipped (214)
+exit 0
+# fifth-timed-7
+FIFTH 2 ms large true the pointer arrives and the press follows
+ ✓ mx-fab-menu motion > while the elevation moves, on opening > should have no step in the size and shape of a large button when the pointer arrives and the press follows 2116ms
+FIFTH 4 ms regular true the pointer arrives and the press follows
+ ✓ mx-fab-menu motion > while the elevation moves, on opening > should have no step in the size and shape of a regular button when the pointer arrives and the press follows 1905ms
+FIFTH 1 ms large true the pointer leaves after the press
+ ✓ mx-fab-menu motion > while the elevation moves, on opening > should have no step in the size and shape of a large button when the pointer leaves after the press 2253ms
+FIFTH 3 ms regular true the pointer leaves after the press
+ ✓ mx-fab-menu motion > while the elevation moves, on opening > should have no step in the size and shape of a regular button when the pointer leaves after the press 2170ms
+FIFTH 3 ms large false the pointer arrives and the press follows
+ ✓ mx-fab-menu motion > while the elevation moves, on closing > should have no step in the size and shape of a large button when the pointer arrives and the press follows 2495ms
+FIFTH 6 ms regular false the pointer arrives and the press follows
+ ✓ mx-fab-menu motion > while the elevation moves, on closing > should have no step in the size and shape of a regular button when the pointer arrives and the press follows 2828ms
+FIFTH 1 ms large false the pointer leaves after the press
+ ✓ mx-fab-menu motion > while the elevation moves, on closing > should have no step in the size and shape of a large button when the pointer leaves after the press 2665ms
+FIFTH 1 ms regular false the pointer leaves after the press
+ ✓ mx-fab-menu motion > while the elevation moves, on closing > should have no step in the size and shape of a regular button when the pointer leaves after the press 2647ms
+      Tests  8 passed | 206 skipped (214)
+exit 0
+# fifth-timed-8
+FIFTH 5 ms large true the pointer arrives and the press follows
+ ✓ mx-fab-menu motion > while the elevation moves, on opening > should have no step in the size and shape of a large button when the pointer arrives and the press follows 2316ms
+FIFTH 1 ms regular true the pointer arrives and the press follows
+ ✓ mx-fab-menu motion > while the elevation moves, on opening > should have no step in the size and shape of a regular button when the pointer arrives and the press follows 1995ms
+FIFTH 0 ms large true the pointer leaves after the press
+ ✓ mx-fab-menu motion > while the elevation moves, on opening > should have no step in the size and shape of a large button when the pointer leaves after the press 2057ms
+FIFTH 1 ms regular true the pointer leaves after the press
+ ✓ mx-fab-menu motion > while the elevation moves, on opening > should have no step in the size and shape of a regular button when the pointer leaves after the press 1959ms
+FIFTH 1 ms large false the pointer arrives and the press follows
+ ✓ mx-fab-menu motion > while the elevation moves, on closing > should have no step in the size and shape of a large button when the pointer arrives and the press follows 2175ms
+FIFTH 1 ms regular false the pointer arrives and the press follows
+ ✓ mx-fab-menu motion > while the elevation moves, on closing > should have no step in the size and shape of a regular button when the pointer arrives and the press follows 2292ms
+FIFTH 1 ms large false the pointer leaves after the press
+ ✓ mx-fab-menu motion > while the elevation moves, on closing > should have no step in the size and shape of a large button when the pointer leaves after the press 2527ms
+FIFTH 0 ms regular false the pointer leaves after the press
+ ✓ mx-fab-menu motion > while the elevation moves, on closing > should have no step in the size and shape of a regular button when the pointer leaves after the press 2770ms
+      Tests  8 passed | 206 skipped (214)
+exit 0
+# fifth-timed-9
+FIFTH 9 ms large true the pointer arrives and the press follows
+ ✓ mx-fab-menu motion > while the elevation moves, on opening > should have no step in the size and shape of a large button when the pointer arrives and the press follows 2752ms
+FIFTH 0 ms regular true the pointer arrives and the press follows
+ ✓ mx-fab-menu motion > while the elevation moves, on opening > should have no step in the size and shape of a regular button when the pointer arrives and the press follows 1873ms
+FIFTH 1 ms large true the pointer leaves after the press
+ ✓ mx-fab-menu motion > while the elevation moves, on opening > should have no step in the size and shape of a large button when the pointer leaves after the press 1941ms
+FIFTH 0 ms regular true the pointer leaves after the press
+ ✓ mx-fab-menu motion > while the elevation moves, on opening > should have no step in the size and shape of a regular button when the pointer leaves after the press 1943ms
+FIFTH 2 ms large false the pointer arrives and the press follows
+ ✓ mx-fab-menu motion > while the elevation moves, on closing > should have no step in the size and shape of a large button when the pointer arrives and the press follows 2475ms
+FIFTH 5 ms regular false the pointer arrives and the press follows
+ ✓ mx-fab-menu motion > while the elevation moves, on closing > should have no step in the size and shape of a regular button when the pointer arrives and the press follows 2648ms
+FIFTH 0 ms large false the pointer leaves after the press
+ ✓ mx-fab-menu motion > while the elevation moves, on closing > should have no step in the size and shape of a large button when the pointer leaves after the press 2334ms
+FIFTH 1 ms regular false the pointer leaves after the press
+ ✓ mx-fab-menu motion > while the elevation moves, on closing > should have no step in the size and shape of a regular button when the pointer leaves after the press 2703ms
+      Tests  8 passed | 206 skipped (214)
+exit 0
+
+## 6. The same, with the pause asked for before the last input: ../probes/withhold-before-the-last-input.patch.txt
+# fifth-early-1
+FIFTH 3 ms large true the pointer arrives and the press follows
+ ✓ mx-fab-menu motion > while the elevation moves, on opening > should have no step in the size and shape of a large button when the pointer arrives and the press follows 2070ms
+FIFTH 0 ms regular true the pointer arrives and the press follows
+ ✓ mx-fab-menu motion > while the elevation moves, on opening > should have no step in the size and shape of a regular button when the pointer arrives and the press follows 1792ms
+FIFTH 0 ms large true the pointer leaves after the press
+ ✓ mx-fab-menu motion > while the elevation moves, on opening > should have no step in the size and shape of a large button when the pointer leaves after the press 2084ms
+FIFTH 0 ms regular true the pointer leaves after the press
+ ✓ mx-fab-menu motion > while the elevation moves, on opening > should have no step in the size and shape of a regular button when the pointer leaves after the press 1979ms
+FIFTH 0 ms large false the pointer arrives and the press follows
+ ✓ mx-fab-menu motion > while the elevation moves, on closing > should have no step in the size and shape of a large button when the pointer arrives and the press follows 2053ms
+FIFTH 1 ms regular false the pointer arrives and the press follows
+ ✓ mx-fab-menu motion > while the elevation moves, on closing > should have no step in the size and shape of a regular button when the pointer arrives and the press follows 2190ms
+FIFTH 3 ms large false the pointer leaves after the press
+ ✓ mx-fab-menu motion > while the elevation moves, on closing > should have no step in the size and shape of a large button when the pointer leaves after the press 2315ms
+FIFTH 1 ms regular false the pointer leaves after the press
+ ✓ mx-fab-menu motion > while the elevation moves, on closing > should have no step in the size and shape of a regular button when the pointer leaves after the press 2205ms
+      Tests  8 passed | 206 skipped (214)
+exit 0
+# fifth-early-2
+FIFTH 3 ms large true the pointer arrives and the press follows
+ ✓ mx-fab-menu motion > while the elevation moves, on opening > should have no step in the size and shape of a large button when the pointer arrives and the press follows 2080ms
+FIFTH 0 ms regular true the pointer arrives and the press follows
+ ✓ mx-fab-menu motion > while the elevation moves, on opening > should have no step in the size and shape of a regular button when the pointer arrives and the press follows 1831ms
+FIFTH 0 ms large true the pointer leaves after the press
+ ✓ mx-fab-menu motion > while the elevation moves, on opening > should have no step in the size and shape of a large button when the pointer leaves after the press 1910ms
+FIFTH 19 ms regular true the pointer leaves after the press
+ ✓ mx-fab-menu motion > while the elevation moves, on opening > should have no step in the size and shape of a regular button when the pointer leaves after the press 2058ms
+FIFTH 1 ms large false the pointer arrives and the press follows
+ ✓ mx-fab-menu motion > while the elevation moves, on closing > should have no step in the size and shape of a large button when the pointer arrives and the press follows 2116ms
+FIFTH 1 ms regular false the pointer arrives and the press follows
+ ✓ mx-fab-menu motion > while the elevation moves, on closing > should have no step in the size and shape of a regular button when the pointer arrives and the press follows 1987ms
+FIFTH 0 ms large false the pointer leaves after the press
+ ✓ mx-fab-menu motion > while the elevation moves, on closing > should have no step in the size and shape of a large button when the pointer leaves after the press 2018ms
+FIFTH 0 ms regular false the pointer leaves after the press
+ ✓ mx-fab-menu motion > while the elevation moves, on closing > should have no step in the size and shape of a regular button when the pointer leaves after the press 2185ms
+      Tests  8 passed | 206 skipped (214)
+exit 0
+# fifth-early-3
+FIFTH 6 ms large true the pointer arrives and the press follows
+ ✓ mx-fab-menu motion > while the elevation moves, on opening > should have no step in the size and shape of a large button when the pointer arrives and the press follows 2273ms
+FIFTH 0 ms regular true the pointer arrives and the press follows
+ ✓ mx-fab-menu motion > while the elevation moves, on opening > should have no step in the size and shape of a regular button when the pointer arrives and the press follows 1865ms
+FIFTH 2 ms large true the pointer leaves after the press
+ ✓ mx-fab-menu motion > while the elevation moves, on opening > should have no step in the size and shape of a large button when the pointer leaves after the press 2153ms
+FIFTH 2 ms regular true the pointer leaves after the press
+ ✓ mx-fab-menu motion > while the elevation moves, on opening > should have no step in the size and shape of a regular button when the pointer leaves after the press 2085ms
+FIFTH 1 ms large false the pointer arrives and the press follows
+ ✓ mx-fab-menu motion > while the elevation moves, on closing > should have no step in the size and shape of a large button when the pointer arrives and the press follows 2062ms
+FIFTH 0 ms regular false the pointer arrives and the press follows
+ ✓ mx-fab-menu motion > while the elevation moves, on closing > should have no step in the size and shape of a regular button when the pointer arrives and the press follows 1813ms
+FIFTH 0 ms large false the pointer leaves after the press
+ ✓ mx-fab-menu motion > while the elevation moves, on closing > should have no step in the size and shape of a large button when the pointer leaves after the press 2080ms
+FIFTH 1 ms regular false the pointer leaves after the press
+ ✓ mx-fab-menu motion > while the elevation moves, on closing > should have no step in the size and shape of a regular button when the pointer leaves after the press 2222ms
+      Tests  8 passed | 206 skipped (214)
+exit 0
+# fifth-early-4
+FIFTH 3 ms large true the pointer arrives and the press follows
+ ✓ mx-fab-menu motion > while the elevation moves, on opening > should have no step in the size and shape of a large button when the pointer arrives and the press follows 2164ms
+FIFTH 0 ms regular true the pointer arrives and the press follows
+ ✓ mx-fab-menu motion > while the elevation moves, on opening > should have no step in the size and shape of a regular button when the pointer arrives and the press follows 1978ms
+FIFTH 21 ms large true the pointer leaves after the press
+ ✓ mx-fab-menu motion > while the elevation moves, on opening > should have no step in the size and shape of a large button when the pointer leaves after the press 2243ms
+FIFTH 1 ms regular true the pointer leaves after the press
+ ✓ mx-fab-menu motion > while the elevation moves, on opening > should have no step in the size and shape of a regular button when the pointer leaves after the press 2101ms
+FIFTH 1 ms large false the pointer arrives and the press follows
+ ✓ mx-fab-menu motion > while the elevation moves, on closing > should have no step in the size and shape of a large button when the pointer arrives and the press follows 2073ms
+FIFTH 0 ms regular false the pointer arrives and the press follows
+ ✓ mx-fab-menu motion > while the elevation moves, on closing > should have no step in the size and shape of a regular button when the pointer arrives and the press follows 1809ms
+FIFTH 2 ms large false the pointer leaves after the press
+ ✓ mx-fab-menu motion > while the elevation moves, on closing > should have no step in the size and shape of a large button when the pointer leaves after the press 1937ms
+FIFTH 0 ms regular false the pointer leaves after the press
+ ✓ mx-fab-menu motion > while the elevation moves, on closing > should have no step in the size and shape of a regular button when the pointer leaves after the press 2121ms
+      Tests  8 passed | 206 skipped (214)
+exit 0
+# fifth-early-5
+FIFTH 3 ms large true the pointer arrives and the press follows
+ ✓ mx-fab-menu motion > while the elevation moves, on opening > should have no step in the size and shape of a large button when the pointer arrives and the press follows 2376ms
+FIFTH 0 ms regular true the pointer arrives and the press follows
+ ✓ mx-fab-menu motion > while the elevation moves, on opening > should have no step in the size and shape of a regular button when the pointer arrives and the press follows 1849ms
+FIFTH 0 ms large true the pointer leaves after the press
+ ✓ mx-fab-menu motion > while the elevation moves, on opening > should have no step in the size and shape of a large button when the pointer leaves after the press 2184ms
+FIFTH 1 ms regular true the pointer leaves after the press
+ ✓ mx-fab-menu motion > while the elevation moves, on opening > should have no step in the size and shape of a regular button when the pointer leaves after the press 2113ms
+FIFTH 1 ms large false the pointer arrives and the press follows
+ ✓ mx-fab-menu motion > while the elevation moves, on closing > should have no step in the size and shape of a large button when the pointer arrives and the press follows 2534ms
+FIFTH 1 ms regular false the pointer arrives and the press follows
+ ✓ mx-fab-menu motion > while the elevation moves, on closing > should have no step in the size and shape of a regular button when the pointer arrives and the press follows 2170ms
+FIFTH 1 ms large false the pointer leaves after the press
+ ✓ mx-fab-menu motion > while the elevation moves, on closing > should have no step in the size and shape of a large button when the pointer leaves after the press 2158ms
+FIFTH 0 ms regular false the pointer leaves after the press
+ ✓ mx-fab-menu motion > while the elevation moves, on closing > should have no step in the size and shape of a regular button when the pointer leaves after the press 2198ms
+      Tests  8 passed | 206 skipped (214)
+exit 0
+# fifth-early-6
+FIFTH 4 ms large true the pointer arrives and the press follows
+ ✓ mx-fab-menu motion > while the elevation moves, on opening > should have no step in the size and shape of a large button when the pointer arrives and the press follows 2608ms
+FIFTH 0 ms regular true the pointer arrives and the press follows
+ ✓ mx-fab-menu motion > while the elevation moves, on opening > should have no step in the size and shape of a regular button when the pointer arrives and the press follows 1950ms
+FIFTH 1 ms large true the pointer leaves after the press
+ ✓ mx-fab-menu motion > while the elevation moves, on opening > should have no step in the size and shape of a large button when the pointer leaves after the press 2125ms
+FIFTH 1 ms regular true the pointer leaves after the press
+ ✓ mx-fab-menu motion > while the elevation moves, on opening > should have no step in the size and shape of a regular button when the pointer leaves after the press 2121ms
+FIFTH 1 ms large false the pointer arrives and the press follows
+ ✓ mx-fab-menu motion > while the elevation moves, on closing > should have no step in the size and shape of a large button when the pointer arrives and the press follows 2468ms
+FIFTH 3 ms regular false the pointer arrives and the press follows
+ ✓ mx-fab-menu motion > while the elevation moves, on closing > should have no step in the size and shape of a regular button when the pointer arrives and the press follows 2336ms
+FIFTH 1 ms large false the pointer leaves after the press
+ ✓ mx-fab-menu motion > while the elevation moves, on closing > should have no step in the size and shape of a large button when the pointer leaves after the press 2619ms
+FIFTH 0 ms regular false the pointer leaves after the press
+ ✓ mx-fab-menu motion > while the elevation moves, on closing > should have no step in the size and shape of a regular button when the pointer leaves after the press 2801ms
+      Tests  8 passed | 206 skipped (214)
+exit 0
+# fifth-early-7
+FIFTH 7 ms large true the pointer arrives and the press follows
+ ✓ mx-fab-menu motion > while the elevation moves, on opening > should have no step in the size and shape of a large button when the pointer arrives and the press follows 2971ms
+FIFTH 0 ms regular true the pointer arrives and the press follows
+ ✓ mx-fab-menu motion > while the elevation moves, on opening > should have no step in the size and shape of a regular button when the pointer arrives and the press follows 2021ms
+FIFTH 1 ms large true the pointer leaves after the press
+ ✓ mx-fab-menu motion > while the elevation moves, on opening > should have no step in the size and shape of a large button when the pointer leaves after the press 2892ms
+FIFTH 1 ms regular true the pointer leaves after the press
+ ✓ mx-fab-menu motion > while the elevation moves, on opening > should have no step in the size and shape of a regular button when the pointer leaves after the press 2407ms
+FIFTH 2 ms large false the pointer arrives and the press follows
+ ✓ mx-fab-menu motion > while the elevation moves, on closing > should have no step in the size and shape of a large button when the pointer arrives and the press follows 2645ms
+FIFTH 2 ms regular false the pointer arrives and the press follows
+ ✓ mx-fab-menu motion > while the elevation moves, on closing > should have no step in the size and shape of a regular button when the pointer arrives and the press follows 2485ms
+FIFTH 0 ms large false the pointer leaves after the press
+ ✓ mx-fab-menu motion > while the elevation moves, on closing > should have no step in the size and shape of a large button when the pointer leaves after the press 2441ms
+FIFTH 1 ms regular false the pointer leaves after the press
+ ✓ mx-fab-menu motion > while the elevation moves, on closing > should have no step in the size and shape of a regular button when the pointer leaves after the press 2631ms
+      Tests  8 passed | 206 skipped (214)
+exit 0
+# fifth-early-8
+FIFTH 2 ms large true the pointer arrives and the press follows
+ ✓ mx-fab-menu motion > while the elevation moves, on opening > should have no step in the size and shape of a large button when the pointer arrives and the press follows 2225ms
+FIFTH 1 ms regular true the pointer arrives and the press follows
+ ✓ mx-fab-menu motion > while the elevation moves, on opening > should have no step in the size and shape of a regular button when the pointer arrives and the press follows 1925ms
+FIFTH 6 ms large true the pointer leaves after the press
+ ✓ mx-fab-menu motion > while the elevation moves, on opening > should have no step in the size and shape of a large button when the pointer leaves after the press 2348ms
+FIFTH 0 ms regular true the pointer leaves after the press
+ ✓ mx-fab-menu motion > while the elevation moves, on opening > should have no step in the size and shape of a regular button when the pointer leaves after the press 2152ms
+FIFTH 1 ms large false the pointer arrives and the press follows
+ ✓ mx-fab-menu motion > while the elevation moves, on closing > should have no step in the size and shape of a large button when the pointer arrives and the press follows 1994ms
+FIFTH 1 ms regular false the pointer arrives and the press follows
+ ✓ mx-fab-menu motion > while the elevation moves, on closing > should have no step in the size and shape of a regular button when the pointer arrives and the press follows 2515ms
+FIFTH 1 ms large false the pointer leaves after the press
+ ✓ mx-fab-menu motion > while the elevation moves, on closing > should have no step in the size and shape of a large button when the pointer leaves after the press 2739ms
+FIFTH 0 ms regular false the pointer leaves after the press
+ ✓ mx-fab-menu motion > while the elevation moves, on closing > should have no step in the size and shape of a regular button when the pointer leaves after the press 2009ms
+      Tests  8 passed | 206 skipped (214)
+exit 0
+# fifth-early-9
+FIFTH 27 ms large true the pointer arrives and the press follows
+ ✓ mx-fab-menu motion > while the elevation moves, on opening > should have no step in the size and shape of a large button when the pointer arrives and the press follows 2966ms
+FIFTH 1 ms regular true the pointer arrives and the press follows
+ ✓ mx-fab-menu motion > while the elevation moves, on opening > should have no step in the size and shape of a regular button when the pointer arrives and the press follows 2473ms
+FIFTH 1 ms large true the pointer leaves after the press
+ ✓ mx-fab-menu motion > while the elevation moves, on opening > should have no step in the size and shape of a large button when the pointer leaves after the press 2379ms
+FIFTH 0 ms regular true the pointer leaves after the press
+ ✓ mx-fab-menu motion > while the elevation moves, on opening > should have no step in the size and shape of a regular button when the pointer leaves after the press 2235ms
+FIFTH 1 ms large false the pointer arrives and the press follows
+ ✓ mx-fab-menu motion > while the elevation moves, on closing > should have no step in the size and shape of a large button when the pointer arrives and the press follows 2153ms
+FIFTH 1 ms regular false the pointer arrives and the press follows
+ ✓ mx-fab-menu motion > while the elevation moves, on closing > should have no step in the size and shape of a regular button when the pointer arrives and the press follows 2459ms
+FIFTH 0 ms large false the pointer leaves after the press
+ ✓ mx-fab-menu motion > while the elevation moves, on closing > should have no step in the size and shape of a large button when the pointer leaves after the press 2521ms
+FIFTH 1 ms regular false the pointer leaves after the press
+ ✓ mx-fab-menu motion > while the elevation moves, on closing > should have no step in the size and shape of a regular button when the pointer leaves after the press 2245ms
+      Tests  8 passed | 206 skipped (214)
+exit 0
+# fifth-early-10
+FIFTH 4 ms large true the pointer arrives and the press follows
+ ✓ mx-fab-menu motion > while the elevation moves, on opening > should have no step in the size and shape of a large button when the pointer arrives and the press follows 2315ms
+FIFTH 0 ms regular true the pointer arrives and the press follows
+ ✓ mx-fab-menu motion > while the elevation moves, on opening > should have no step in the size and shape of a regular button when the pointer arrives and the press follows 2242ms
+FIFTH 0 ms large true the pointer leaves after the press
+ ✓ mx-fab-menu motion > while the elevation moves, on opening > should have no step in the size and shape of a large button when the pointer leaves after the press 2457ms
+FIFTH 0 ms regular true the pointer leaves after the press
+ ✓ mx-fab-menu motion > while the elevation moves, on opening > should have no step in the size and shape of a regular button when the pointer leaves after the press 2534ms
+FIFTH 1 ms large false the pointer arrives and the press follows
+ ✓ mx-fab-menu motion > while the elevation moves, on closing > should have no step in the size and shape of a large button when the pointer arrives and the press follows 2258ms
+FIFTH 0 ms regular false the pointer arrives and the press follows
+ ✓ mx-fab-menu motion > while the elevation moves, on closing > should have no step in the size and shape of a regular button when the pointer arrives and the press follows 2509ms
+FIFTH 1 ms large false the pointer leaves after the press
+ ✓ mx-fab-menu motion > while the elevation moves, on closing > should have no step in the size and shape of a large button when the pointer leaves after the press 2983ms
+FIFTH 0 ms regular false the pointer leaves after the press
+ ✓ mx-fab-menu motion > while the elevation moves, on closing > should have no step in the size and shape of a regular button when the pointer leaves after the press 2699ms
+      Tests  8 passed | 206 skipped (214)
+exit 0
+# fifth-early-11
+FIFTH 4 ms large true the pointer arrives and the press follows
+ ✓ mx-fab-menu motion > while the elevation moves, on opening > should have no step in the size and shape of a large button when the pointer arrives and the press follows 2882ms
+FIFTH 3 ms regular true the pointer arrives and the press follows
+ ✓ mx-fab-menu motion > while the elevation moves, on opening > should have no step in the size and shape of a regular button when the pointer arrives and the press follows 1958ms
+FIFTH 1 ms large true the pointer leaves after the press
+ ✓ mx-fab-menu motion > while the elevation moves, on opening > should have no step in the size and shape of a large button when the pointer leaves after the press 2001ms
+FIFTH 1 ms regular true the pointer leaves after the press
+ ✓ mx-fab-menu motion > while the elevation moves, on opening > should have no step in the size and shape of a regular button when the pointer leaves after the press 2385ms
+FIFTH 2 ms large false the pointer arrives and the press follows
+ ✓ mx-fab-menu motion > while the elevation moves, on closing > should have no step in the size and shape of a large button when the pointer arrives and the press follows 2436ms
+FIFTH 1 ms regular false the pointer arrives and the press follows
+ ✓ mx-fab-menu motion > while the elevation moves, on closing > should have no step in the size and shape of a regular button when the pointer arrives and the press follows 2242ms
+FIFTH 0 ms large false the pointer leaves after the press
+ ✓ mx-fab-menu motion > while the elevation moves, on closing > should have no step in the size and shape of a large button when the pointer leaves after the press 2588ms
+FIFTH 0 ms regular false the pointer leaves after the press
+ ✓ mx-fab-menu motion > while the elevation moves, on closing > should have no step in the size and shape of a regular button when the pointer leaves after the press 2446ms
+      Tests  8 passed | 206 skipped (214)
+exit 0
+# fifth-early-12
+FIFTH 8 ms large true the pointer arrives and the press follows
+ ✓ mx-fab-menu motion > while the elevation moves, on opening > should have no step in the size and shape of a large button when the pointer arrives and the press follows 2643ms
+FIFTH 1 ms regular true the pointer arrives and the press follows
+ ✓ mx-fab-menu motion > while the elevation moves, on opening > should have no step in the size and shape of a regular button when the pointer arrives and the press follows 2354ms
+FIFTH 2 ms large true the pointer leaves after the press
+ ✓ mx-fab-menu motion > while the elevation moves, on opening > should have no step in the size and shape of a large button when the pointer leaves after the press 2289ms
+FIFTH 1 ms regular true the pointer leaves after the press
+ ✓ mx-fab-menu motion > while the elevation moves, on opening > should have no step in the size and shape of a regular button when the pointer leaves after the press 2390ms
+FIFTH 6 ms large false the pointer arrives and the press follows
+ ✓ mx-fab-menu motion > while the elevation moves, on closing > should have no step in the size and shape of a large button when the pointer arrives and the press follows 3404ms
+FIFTH 1 ms regular false the pointer arrives and the press follows
+ ✓ mx-fab-menu motion > while the elevation moves, on closing > should have no step in the size and shape of a regular button when the pointer arrives and the press follows 2132ms
+FIFTH 0 ms large false the pointer leaves after the press
+ ✓ mx-fab-menu motion > while the elevation moves, on closing > should have no step in the size and shape of a large button when the pointer leaves after the press 2189ms
+FIFTH 0 ms regular false the pointer leaves after the press
+ ✓ mx-fab-menu motion > while the elevation moves, on closing > should have no step in the size and shape of a regular button when the pointer leaves after the press 2479ms
+      Tests  8 passed | 206 skipped (214)
+exit 0
+
+## 7. V1, the pause after the pointer has left, WebKit: the row that moves the elevation
+# elevation-1
+ ✓ mx-fab-menu motion > should move the elevation when the pointer leaves the open button 1837ms
+      Tests  1 passed | 213 skipped (214)
+exit 0
+# elevation-2
+ ✓ mx-fab-menu motion > should move the elevation when the pointer leaves the open button 1869ms
+      Tests  1 passed | 213 skipped (214)
+exit 0
+# elevation-3
+ ✓ mx-fab-menu motion > should move the elevation when the pointer leaves the open button 1313ms
+      Tests  1 passed | 213 skipped (214)
+exit 0
+
+## 8. Committed code, the whole file, no pause. The lines of the passing rows are left out
+# final-whole-chromium
+      Tests  214 passed (214)
+exit 0
+# final-whole-webkit
+      Tests  214 passed (214)
+exit 0
+# final-whole-firefox
+      Tests  214 passed (214)
+exit 0

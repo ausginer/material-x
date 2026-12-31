@@ -1,0 +1,96 @@
+Vitest in Chromium, 2026-12-28, on 5931cc7ba with the mutation named. The code is restored after each.
+RC4's second entry and the clean run after it are with the row as it is committed after 5931cc7ba.
+
+# The checks, read by functions of the build
+Files: components.node.test.ts and roadmap.node.test.ts, with the filter "RC2|RC3|should refuse|real entries".
+These runs used a temporary configuration without the site's builds, because no row in the filter reads one.
+
+## Without a mutation
+      Tests  27 passed | 265 skipped (292)
+ Test Files  2 passed (2)
+## RC2 mapping check removed
+      Tests  1 failed | 26 passed | 265 skipped (292)
+     × should refuse a mapping with an entry for it 4ms
+ Test Files  1 failed | 1 passed (2)
+AssertionError: expected [Function] to throw an error
+## RC2 categories check removed
+      Tests  1 failed | 26 passed | 265 skipped (292)
+     × should refuse categories with an entry for it 7ms
+ Test Files  1 failed | 1 passed (2)
+AssertionError: expected [Function] to throw an error
+## RC2 icons check removed
+      Tests  1 failed | 26 passed | 265 skipped (292)
+     × should refuse an icon of an address that is no component (RC2) 11ms
+ Test Files  1 failed | 1 passed (2)
+AssertionError: expected [Function] to throw an error
+## RC3 a missing text passes
+      Tests  1 failed | 26 passed | 265 skipped (292)
+     × should refuse the navigation rail's entry with no text (RC3) 6ms
+ Test Files  1 failed | 1 passed (2)
+AssertionError: expected [Function] to throw an error
+## RC3 a text without the title passes
+      Tests  1 failed | 26 passed | 265 skipped (292)
+     × should refuse the navigation rail's entry with a text without the drawer's title (RC3) 4ms
+ Test Files  1 failed | 1 passed (2)
+AssertionError: expected [Function] to throw an error
+## RC3 the text of a component that replaces none passes
+      Tests  1 failed | 26 passed | 265 skipped (292)
+     × should refuse the text in the entry of a component that replaces none (RC3) 5ms
+ Test Files  1 failed | 1 passed (2)
+AssertionError: expected [Function] to throw an error
+# The builds
+Files: components.node.test.ts, roadmap.node.test.ts and search.node.test.ts, with the filter "RC1|RC4|RC5|CP1|CP4|RM5".
+Each run read a build made by `just build` with the mutation. The builds of the fixtures were those of the full run.
+The same filter passes without a mutation: 18 tests.
+
+## RC5 the text not drawn
+      Tests  4 failed | 14 passed | 292 skipped (310)
+     × should follow the summary on /components/button-groups/, name Segmented buttons, and be indexed by Pagefind 5ms
+     × should follow the summary on /components/navigation-rail/, name Navigation drawer, and be indexed by Pagefind 4ms
+     × should list /material-x/components/button-groups/ for segmented buttons 1221ms
+     × should list /material-x/components/navigation-rail/ for navigation drawer 1510ms
+ Test Files  2 failed | 1 passed (3)
+AssertionError: expected [ { …(5) }, { …(5) }, { …(5) }, …(6) ] to deep equally contain ObjectContaining{…}
+AssertionError: expected [ { …(5) }, { …(5) }, { …(5) }, …(7) ] to deep equally contain ObjectContaining{…}
+TypeError: Cannot read properties of undefined (reading 'attrs')
+## RC4 the text drawn inside the header card's links
+      Tests  4 failed | 14 passed | 292 skipped (310)
+     × should follow the summary on /components/button-groups/, name Segmented buttons, and be indexed by Pagefind 6ms
+     × should follow the summary on /components/navigation-rail/, name Navigation drawer, and be indexed by Pagefind 8ms
+     × should list /material-x/components/button-groups/ for segmented buttons 1138ms
+     × should list /material-x/components/navigation-rail/ for navigation drawer 1487ms
+ Test Files  2 failed | 1 passed (3)
+AssertionError: expected [ { …(5) }, { …(5) }, { …(5) }, …(6) ] to deep equally contain ObjectContaining{…}
+AssertionError: expected [ { …(5) }, { …(5) }, { …(5) }, …(7) ] to deep equally contain ObjectContaining{…}
+TypeError: Cannot read properties of undefined (reading 'attrs')
+## RC1 the cut removed, with the two lines of the categories and of the icons
+      Tests  11 failed | 7 passed | 292 skipped (310)
+     × should be no component of the site, which has the copy's 34 entries whose page it holds 1ms
+     × should choose All on load, with each choice's count its tiles' count 672ms
+     × should count the available components over 34, and those in progress 6ms
+     × should draw a tile for each of the 34 components, with its glyph, name, status and first element 3ms
+     × should draw each component of the fixture's page with the status that the site's mapping gives it 10ms
+     × should draw each of the 34 components in its category's row, by title, with the categories in order 19ms
+     × should draw the six categories in order, each with its count of available components and its components by title 19ms
+     × should have no tile and no glyph on /components/ 60ms
+     × should have no tile and no glyph on /roadmap/ 14ms
+     × should have no tile and no glyph on Home 46ms
+     × should show only the tiles of the chosen status and their categories, then every tile again 736ms
+ Test Files  2 failed | 1 passed (3)
+AssertionError: expected [ '32/36', '2' ] to deeply equal [ '32/34', '2' ]
+AssertionError: expected [ Array(2) ] to deeply equal []
+AssertionError: expected [ [ …(2) ], [ …(2) ], [ …(2) ], …(3) ] to deeply equal [ [ …(2) ], [ …(2) ], [ …(2) ], …(3) ]
+AssertionError: expected [ …(2) ] to deeply equal []
+AssertionError: expected [ …(36) ] to have a length of 34 but got 36
+AssertionError: expected { Object (tiles, categories) } to deeply equal { Object (tiles, categories) }
+AssertionError: expected { value: 'all', counts: [ …(5) ] } to deeply equal { value: 'all', counts: [ …(5) ] }
+## RC4 the text drawn inside the header card's links, the row as committed
+      Tests  4 failed | 14 passed | 292 skipped (310)
+     × should follow the summary on /components/button-groups/, name Segmented buttons, and be indexed by Pagefind 4ms
+     × should follow the summary on /components/navigation-rail/, name Navigation drawer, and be indexed by Pagefind 7ms
+     × should list /material-x/components/button-groups/ for segmented buttons 974ms
+     × should list /material-x/components/navigation-rail/ for navigation drawer 1665ms
+ Test Files  2 failed | 1 passed (3)
+AssertionError: expected -1 to be 1 // Object.is equality
+AssertionError: expected [ { …(5) }, { …(5) }, { …(5) }, …(6) ] to deep equally contain ObjectContaining{…}
+AssertionError: expected [ { …(5) }, { …(5) }, { …(5) }, …(7) ] to deep equally contain ObjectContaining{…}

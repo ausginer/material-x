@@ -20,6 +20,10 @@ import { Checkable } from '../../src/traits/checkable.ts';
 import { compose, type Composed } from '../../src/traits/composition.ts';
 import { Disableable } from '../../src/traits/disableable.ts';
 import { Valuable } from '../../src/traits/valuable.ts';
+import {
+  type SlottedItemsOptions,
+  trackSlottedItems,
+} from '../../src/utils/slottedItems.ts';
 import { cleanupDOM, defineCE, host, nameCE, nextFrame } from '../browser.ts';
 
 const HostComposition: Composed<typeof ControlledElement, [typeof Valuable]> =
@@ -85,15 +89,20 @@ type TestHost = InstanceType<typeof HostBase> &
     update: RovingTabStopUpdate;
   }>;
 
+/** What a host of {@link createHost} gives the two functions. */
+type SlottedRoving = RovingTabindexOptions<HTMLElement> &
+  SlottedItemsOptions<HTMLElement>;
+
 /**
- * A host that gives `roving`, or else a radio-like group's guard and its
+ * A host that finds its items with `trackSlottedItems` in its slot
+ * `slotSelector`, by default its first. It gives `roving`, or else a radio-like group's guard and its
  * current item, the item of the host's `value`, which it signals on `value`.
  */
 function createHost(options?: {
   readonly dir?: 'ltr' | 'rtl';
   readonly slotName?: string;
   readonly slotSelector?: string;
-  readonly roving?: RovingTabindexOptions<HTMLElement>;
+  readonly roving?: SlottedRoving;
 }): TestHost {
   let slotElement!: HTMLSlotElement;
   let shadowControl!: HTMLButtonElement;
@@ -117,14 +126,24 @@ function createHost(options?: {
       h.dir = options.dir;
     }
 
+    const {
+      isItem: guard,
+      nested,
+      ...roving
+    }: SlottedRoving = options?.roving ?? {
+      isItem,
+      getCurrent: (items) =>
+        items.find((item) => isItem(item) && item.value === h.value),
+    };
+
     update = useRovingTabindex(
       h,
-      options?.roving ?? {
-        slot: options?.slotSelector,
-        isItem,
-        getCurrent: (items) =>
-          items.find((item) => isItem(item) && item.value === h.value),
-      },
+      trackSlottedItems(
+        root.querySelector<HTMLSlotElement>(options?.slotSelector ?? 'slot')!,
+        () => update(),
+        { isItem: guard, nested },
+      ),
+      roving,
     );
     useAttributes(h, { value: update });
   }, HostBase);
@@ -226,6 +245,11 @@ function expectTabStop(
   }
 }
 
+/** Resolves once the choice that a component asked for before it is made. */
+async function tabStopChosen(): Promise<void> {
+  await Promise.resolve();
+}
+
 function createButtons(count: number): HTMLButtonElement[] {
   return Array.from({ length: count }, (_, index) => {
     const button = document.createElement('button');
@@ -302,6 +326,7 @@ describe('useRovingTabindex', () => {
 
       second.focus();
       host.value = 'missing';
+      await tabStopChosen();
 
       expectTabStop([first, second], second);
     });
@@ -317,6 +342,7 @@ describe('useRovingTabindex', () => {
       second.focus();
       second.disabled = true;
       host.value = 'missing';
+      await tabStopChosen();
 
       expectTabStop([first, second, third], first);
     });
@@ -401,6 +427,7 @@ describe('useRovingTabindex', () => {
       host.value = 'second';
       await mountHost(host, first, second);
       host.value = 'missing';
+      await tabStopChosen();
 
       expectTabStop([first, second], first);
     });
@@ -415,7 +442,9 @@ describe('useRovingTabindex', () => {
       second.focus();
       second.blur();
       host.value = 'third';
+      await tabStopChosen();
       host.value = 'missing';
+      await tabStopChosen();
 
       expectTabStop([first, second, third], second);
     });
@@ -1099,6 +1128,60 @@ describe('useRovingTabindex', () => {
       expect(document.activeElement).toBe(items[2]);
     });
 
+    describe('that a computed display alone hides, all of them', () => {
+      /** Hides each item by its style, and asks for a choice of the tab stop. */
+      async function hideByStyle(
+        host: TestHost,
+        items: readonly TestItem[],
+      ): Promise<void> {
+        for (const item of items) {
+          item.style.display = 'none';
+        }
+
+        host.update();
+        await tabStopChosen();
+      }
+
+      it('should give the tab stop to the item of the host value', async () => {
+        const [host, items] = await mountThree('second');
+
+        await hideByStyle(host, items);
+
+        expectTabStop(items, items[1]);
+      });
+
+      it('should give the tab stop to the item of the host value rather than the focused one', async () => {
+        const [host, items] = await mountThree('second');
+        items[2].focus();
+
+        await hideByStyle(host, items);
+
+        expectTabStop(items, items[1]);
+      });
+
+      it('should give the tab stop to the item that focus was in last without a current item', async () => {
+        const [host, items] = await mountThree();
+        items[2].focus();
+        items[2].blur();
+
+        await hideByStyle(host, items);
+
+        expectTabStop(items, items[2]);
+      });
+
+      it.each(WAYS)(
+        'should give the tab stop to the first item without $way',
+        async ({ attribute }) => {
+          const [host, items] = await mountThree('first');
+          items[0][attribute] = true;
+
+          await hideByStyle(host, items);
+
+          expectTabStop(items, items[1]);
+        },
+      );
+    });
+
     describe("hidden and shown by a page's display", () => {
       it('should not give the tab stop to the item', async () => {
         const [, items] = await mountThree();
@@ -1442,6 +1525,7 @@ describe('useRovingTabindex', () => {
       await mountHost(host, ...items);
       items[1]!.focus();
       host.value = 'third';
+      await tabStopChosen();
 
       expect(document.activeElement).toBe(items[1]);
       expectTabStop(items, items[1]);
@@ -1497,7 +1581,7 @@ describe('useRovingTabindex', () => {
   });
 
   describe("the component's signal", () => {
-    it('should move the tab stop to the new current item at once', async () => {
+    it('should move the tab stop to the new current item in a microtask', async () => {
       let current: HTMLElement | undefined;
       const host = createHost({ roving: { getCurrent: () => current } });
       const items = createButtons(3);
@@ -1505,6 +1589,7 @@ describe('useRovingTabindex', () => {
       await mountHost(host, ...items);
       current = items.at(-1);
       host.update();
+      await tabStopChosen();
 
       expectTabStop(items, items[2]);
     });
@@ -1773,6 +1858,229 @@ describe('useRovingTabindex', () => {
         expect(names.filter((name) => name !== 'slot')).toEqual([]);
       },
     );
+  });
+
+  describe("a component's own items", () => {
+    /**
+     * A host whose items are three buttons of its own shadow tree. `setItems`
+     * replaces what the host's function returns, and tells the controller
+     * nothing.
+     */
+    async function mountOwn(
+      applyTabStop?: (item: HTMLElement, isTabStop: boolean) => void,
+    ) {
+      const items = createButtons(3);
+      let current: readonly HTMLElement[] = items;
+      let update!: RovingTabStopUpdate;
+
+      const el = host((h) => {
+        h.attachShadow({ mode: 'open' }).append(...items);
+        update = useRovingTabindex(h, () => current, { applyTabStop });
+      }, ControlledElement);
+
+      document.body.append(el);
+      await nextFrame();
+
+      return {
+        items,
+        root: el.shadowRoot!,
+        setItems: (next: readonly HTMLElement[]) => {
+          current = next;
+        },
+        update,
+      };
+    }
+
+    it('should have one tab stop', async () => {
+      const { items } = await mountOwn();
+
+      expectTabStop(items, items[0]);
+    });
+
+    it('should move focus and the tab stop with an arrow key', async () => {
+      const { items, root } = await mountOwn();
+
+      items[0]!.focus();
+      await browserUserEvent.keyboard('{ArrowRight}');
+
+      expect(root.activeElement).toBe(items[1]);
+      expectTabStop(items, items[1]);
+    });
+
+    it('should give the tab stop to an item that a script focuses from another item', async () => {
+      const { items } = await mountOwn();
+
+      items[0]!.focus();
+      items[2]!.focus();
+
+      expectTabStop(items, items[2]);
+    });
+
+    it.each(['hidden', 'disabled'])(
+      'should keep the tab stop on an item that gets %s until the component asks for a choice',
+      async (attribute) => {
+        const { items, update } = await mountOwn();
+
+        items[0]!.toggleAttribute(attribute, true);
+        await nextFrame();
+        const before = items.map(({ tabIndex }) => tabIndex);
+        update();
+        await tabStopChosen();
+
+        expect([before, items.map(({ tabIndex }) => tabIndex)]).toEqual([
+          [0, -1, -1],
+          [-1, 0, -1],
+        ]);
+      },
+    );
+
+    it('should make one choice for the calls of one task, after the task', async () => {
+      const applyTabStop: Mock<
+        (item: HTMLElement, isTabStop: boolean) => void
+      > = vi.fn();
+      const { items, update } = await mountOwn(applyTabStop);
+      const readStyle = vi.spyOn(globalThis, 'getComputedStyle');
+      onTestFinished(() => {
+        readStyle.mockRestore();
+      });
+      applyTabStop.mockClear();
+
+      update();
+      update();
+      update();
+      const inTask = [
+        applyTabStop.mock.calls.length,
+        readStyle.mock.calls.length,
+      ];
+      await tabStopChosen();
+
+      expect([inTask, applyTabStop.mock.calls]).toEqual([
+        [0, 0],
+        items.map((item, index) => [item, index === 0]),
+      ]);
+    });
+
+    it('should not call the function for an element that left when focus leaves in the same task', async () => {
+      const applyTabStop: Mock<
+        (item: HTMLElement, isTabStop: boolean) => void
+      > = vi.fn();
+      const { items, setItems } = await mountOwn(applyTabStop);
+
+      items[1]!.focus();
+      applyTabStop.mockClear();
+      setItems([items[1]!, items[2]!]);
+      items[1]!.blur();
+
+      expect(applyTabStop.mock.calls).toEqual([
+        [items[1], true],
+        [items[2], false],
+      ]);
+    });
+
+    it('should give the tab stop to an item when the element that focus leaves is no longer one', async () => {
+      const { items, setItems } = await mountOwn();
+
+      items[1]!.focus();
+      setItems([items[0]!, items[2]!]);
+      items[1]!.blur();
+
+      expectTabStop([items[0]!, items[2]!], items[0]);
+    });
+
+    it.each([
+      { own: '2', tabindex: 'its own tabindex' },
+      { own: null, tabindex: 'no tabindex' },
+    ])(
+      'should give an element that had $tabindex that attribute back when the component no longer returns it',
+      async ({ own }) => {
+        const { items, setItems, update } = await mountOwn();
+        const [added] = createButtons(1);
+
+        if (own !== null) {
+          added!.setAttribute('tabindex', own);
+        }
+
+        items[2]!.after(added!);
+        setItems([...items, added!]);
+        update();
+        await tabStopChosen();
+        const during = added!.getAttribute('tabindex');
+        setItems(items);
+        update();
+        await tabStopChosen();
+
+        expect([during, added!.getAttribute('tabindex')]).toEqual(['-1', own]);
+      },
+    );
+
+    describe('with slotted content that takes focus', () => {
+      /**
+       * A host with three items of its own shadow tree, each with a slot that
+       * shows one of the page's buttons. The first item is the current one.
+       */
+      async function mountSlotted() {
+        const contents = createButtons(3);
+        const items = contents.map((content, index) => {
+          const item = document.createElement('div');
+          const slot = document.createElement('slot');
+          // Out of the Tab order, so that Tab stops at the items alone.
+          content.tabIndex = -1;
+          content.slot = `${index}`;
+          slot.name = `${index}`;
+          item.append(slot);
+          return item;
+        });
+        const before = document.createElement('input');
+
+        const el = host((h) => {
+          h.attachShadow({ mode: 'open' }).append(...items);
+          useRovingTabindex(h, () => items, { getCurrent: () => items[0] });
+        }, ControlledElement);
+
+        el.append(...contents);
+        document.body.append(before, el);
+        await nextFrame();
+
+        return { before, contents, items, root: el.shadowRoot! };
+      }
+
+      it('should give the tab stop to the item whose content focus enters', async () => {
+        const { contents, items } = await mountSlotted();
+
+        contents[1]!.focus();
+
+        expectTabStop(items, items[1]);
+      });
+
+      it("should give the tab stop to the item whose content focus enters from another item's content", async () => {
+        const { contents, items } = await mountSlotted();
+
+        contents[1]!.focus();
+        contents[2]!.focus();
+
+        expectTabStop(items, items[2]);
+      });
+
+      it('should give the tab stop back to the current item when focus leaves the content', async () => {
+        const { before, contents, items } = await mountSlotted();
+
+        contents[1]!.focus();
+        before.focus();
+
+        expectTabStop(items, items[0]);
+      });
+
+      it("should be left with Shift+Tab from the content's item", async () => {
+        const { before, contents, items, root } = await mountSlotted();
+
+        contents[1]!.focus();
+        await browserUserEvent.keyboard('{Shift>}{Tab}{/Shift}');
+        const first = root.activeElement;
+        await browserUserEvent.keyboard('{Shift>}{Tab}{/Shift}');
+
+        expect([first, document.activeElement]).toEqual([items[1], before]);
+      });
+    });
   });
 
   describe('selection following focus', () => {
@@ -2107,6 +2415,16 @@ describe('useRovingTabindex', () => {
       expectTabStop(items, items[2]);
     });
 
+    it('should have the tab stop past a container with hidden when a style hides the others', async () => {
+      const { containers, items } = await mountNested();
+
+      containers[1]!.style.display = 'none';
+      containers[0]!.hidden = true;
+      await nextFrame();
+
+      expectTabStop(items, items[2]);
+    });
+
     it('should take an item disabled in a container out of the tab stop', async () => {
       const { items } = await mountNested();
 
@@ -2114,6 +2432,255 @@ describe('useRovingTabindex', () => {
       await nextFrame();
 
       expectTabStop(items, items[1]);
+    });
+
+    describe("passed on by a page's own element", () => {
+      /**
+       * A host in the shadow tree of a page's element, around two containers
+       * there. A slot in the first passes the page's items on.
+       */
+      async function mountForwarded(mode: ShadowRootMode = 'open') {
+        const element = createHost({
+          roving: { getAxis: () => 'vertical', isItem: isButton, nested: true },
+        });
+        const containers = [
+          document.createElement('div'),
+          document.createElement('div'),
+        ];
+        const items = createButtons(2);
+        const [own] = createButtons(1);
+        const page = document.createElement('div');
+
+        containers[0]!.append(document.createElement('slot'));
+        containers[1]!.append(own!);
+        element.append(...containers);
+        page.append(...items);
+        document.body.append(page);
+        page.attachShadow({ mode }).append(element);
+        await nextFrame();
+
+        return { page, containers, items: [...items, own!] };
+      }
+
+      it('should be in the group in place of the slot', async () => {
+        const { items } = await mountForwarded();
+
+        items[1]!.focus();
+        await userEvent.setup().keyboard('{ArrowDown}');
+
+        expect(items[2]!.matches(':focus')).toBe(true);
+      });
+
+      it.each(['open', 'closed'] as const)(
+        'should have one tab stop with the shadow root %s',
+        async (mode) => {
+          const { items } = await mountForwarded(mode);
+
+          expectTabStop(items, items[0]);
+        },
+      );
+
+      it('should follow an item that the page adds and removes', async () => {
+        const { page, items } = await mountForwarded();
+        const [added] = createButtons(1);
+
+        page.prepend(added!);
+        await nextFrame();
+        expectTabStop([added!, ...items], added);
+
+        added!.remove();
+        await nextFrame();
+        expectTabStop(items, items[0]);
+      });
+
+      it('should follow a disabled attribute', async () => {
+        const { items } = await mountForwarded();
+
+        items[0]!.disabled = true;
+        await nextFrame();
+
+        expectTabStop(items, items[1]);
+      });
+
+      it('should be out of the tab stop while the container of the slot is hidden', async () => {
+        const { containers, items } = await mountForwarded();
+
+        containers[0]!.hidden = true;
+        await nextFrame();
+
+        expectTabStop(items, items[2]);
+      });
+
+      it.each(['open', 'closed'] as const)(
+        'should be out of the tab stop while the slot is hidden, with the shadow root %s',
+        async (mode) => {
+          const { containers, items } = await mountForwarded(mode);
+          const slot = containers[0]!.firstElementChild as HTMLSlotElement;
+
+          slot.hidden = true;
+          await nextFrame();
+          expectTabStop(items, items[2]);
+
+          slot.hidden = false;
+          await nextFrame();
+          expectTabStop(items, items[0]);
+        },
+      );
+
+      it.each(['open', 'closed'] as const)(
+        'should have a tab stop when the page shows the %s element after it was built hidden',
+        async (mode) => {
+          document.body.hidden = true;
+          onTestFinished(() => {
+            document.body.hidden = false;
+          });
+          const { items } = await mountForwarded(mode);
+
+          document.body.hidden = false;
+          await nextFrame();
+
+          expectTabStop(items, items[0]);
+        },
+      );
+    });
+
+    it.each([false, true])(
+      "should have one tab stop among the items that a slot of a page's own element passes on, with nested: %s",
+      async (nested) => {
+        const element = createHost({ roving: { isItem: isButton, nested } });
+        const items = createButtons(2);
+        const page = document.createElement('div');
+
+        element.append(document.createElement('slot'));
+        page.append(...items);
+        document.body.append(page);
+        page.attachShadow({ mode: 'open' }).append(element);
+        await nextFrame();
+
+        expectTabStop(items, items[0]);
+      },
+    );
+
+    describe.each([false, true])(
+      'that slots of two wrappers pass on straight to the host, with nested: %s',
+      (nested) => {
+        /** The first two of three items come through the slots `first`. */
+        async function mountTwice(mode: ShadowRootMode) {
+          const element = createHost({ roving: { isItem: isButton, nested } });
+          const items = createButtons(3);
+          const page = document.createElement('div');
+          const inner = document.createElement('div');
+          const slots = [0, 1, 2, 3].map(() => document.createElement('slot'));
+          const [outerFirst, outerRest, innerFirst, innerRest] = slots;
+
+          items[0]!.slot = 'first';
+          items[1]!.slot = 'first';
+          outerFirst!.name = 'first';
+          outerFirst!.slot = 'first';
+          innerFirst!.name = 'first';
+          element.append(innerFirst!, innerRest!);
+          inner.append(outerFirst!, outerRest!);
+          page.append(...items);
+          document.body.append(page);
+          page.attachShadow({ mode }).append(inner);
+          inner.attachShadow({ mode }).append(element);
+          await nextFrame();
+
+          return { items, outer: outerFirst!, inner: innerFirst! };
+        }
+
+        it.each([
+          ['outer', 'open'],
+          ['outer', 'closed'],
+          ['inner', 'open'],
+          ['inner', 'closed'],
+        ] as const)(
+          'should be out of the tab stop while the %s slot is hidden, with the shadow roots %s',
+          async (which, mode) => {
+            const { items, ...slots } = await mountTwice(mode);
+
+            slots[which].hidden = true;
+            await nextFrame();
+            expectTabStop(items, items[2]);
+
+            slots[which].hidden = false;
+            await nextFrame();
+            expectTabStop(items, items[0]);
+          },
+        );
+      },
+    );
+
+    it.each(['open', 'closed'] as const)(
+      'should be out of the tab stop while a slot inside an element that a further wrapper passes on is hidden, with the shadow roots %s',
+      async (mode) => {
+        const element = createHost({
+          roving: { isItem: isButton, nested: true },
+        });
+        const items = createButtons(2);
+        const page = document.createElement('div');
+        const inner = document.createElement('div');
+        const container = document.createElement('div');
+        const slot = document.createElement('slot');
+
+        slot.name = 'first';
+        items[0]!.slot = 'first';
+        container.append(slot);
+        inner.append(container, document.createElement('slot'));
+        element.append(document.createElement('slot'));
+        page.append(...items);
+        document.body.append(page);
+        page.attachShadow({ mode }).append(inner);
+        inner.attachShadow({ mode }).append(element);
+        await nextFrame();
+        slot.hidden = true;
+        await nextFrame();
+
+        expectTabStop(items, items[1]);
+      },
+    );
+
+    it.each([false, true])(
+      'should be the fallback content that a forwarded slot shows, with nested: %s',
+      async (nested) => {
+        const element = createHost({ roving: { isItem: isButton, nested } });
+        const items = createButtons(2);
+        const page = document.createElement('div');
+        const slot = document.createElement('slot');
+
+        slot.append(...items);
+        element.append(slot);
+        document.body.append(page);
+        page.attachShadow({ mode: 'open' }).append(element);
+        await nextFrame();
+
+        expectTabStop(items, items[0]);
+      },
+    );
+
+    it('should not be the content of a slot outside any shadow tree without nested', async () => {
+      const element = createHost({ roving: { isItem: isButton } });
+      const [inside, item] = createButtons(2);
+      const slot = document.createElement('slot');
+
+      slot.append(inside!);
+      element.append(slot, item!);
+      document.body.append(element);
+      await nextFrame();
+
+      expect([inside!, item!].map((button) => button.tabIndex)).toEqual([0, 0]);
+    });
+
+    it('should leave a slot outside any shadow tree an element like any other', async () => {
+      const { containers, items } = await mountNested();
+      const slot = document.createElement('slot');
+      const [added] = createButtons(1);
+
+      slot.append(added!);
+      containers[0]!.prepend(slot);
+      await nextFrame();
+
+      expectTabStop([added!, ...items], added);
     });
 
     it('should manage a nested item defined after the host is connected', async () => {

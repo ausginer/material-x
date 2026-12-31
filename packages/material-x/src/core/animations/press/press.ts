@@ -1,5 +1,5 @@
 import { use, type ControlledElement } from '@ydinjs/core/element.js';
-import { Spring } from '@ydinjs/core/utils/spring.js';
+import { Spring, startTogether } from '@ydinjs/core/utils/spring.js';
 import { TOUCH_DELAY_MS } from '../ripple/ripple.ts';
 import './press.runtime.ts';
 
@@ -48,14 +48,17 @@ export type Press = Readonly<{
  *   cancels during the delay presses nothing;
  * - `Space` held on `target`, when it's a `<button>`, from a `keydown` that
  *   isn't a repeat to its `keyup`, or until `target` loses focus; or as the
- *   caller reports it through `key`.
+ *   caller reports it through `key`. The press of a `keydown` that a listener
+ *   cancels ends in a task after its dispatch, because the browser doesn't
+ *   press the button then.
  *
  * No press starts while `isDisabled` returns `true`. The caller ends the press
  * when the control is disabled. A press ends at once when the host disconnects,
  * so that it is at rest when it connects again.
  *
  * `onChange` runs when the press starts and when it ends, in the same task as
- * the spring.
+ * the spring. The springs that it moves, such as those of a button's neighbours
+ * in a group, start together with the press's own.
  *
  * @param host - The host whose connection the press follows.
  * @param boxOwner - The element whose `--_press` moves: the host, or an
@@ -87,8 +90,10 @@ export function usePress(
 
   const start = (source: Source) => {
     if (sources.size === 0) {
-      spring.to(1);
-      onChange?.(true);
+      startTogether(() => {
+        spring.to(1);
+        onChange?.(true);
+      });
     }
 
     sources.add(source);
@@ -96,8 +101,10 @@ export function usePress(
 
   const stop = (source: Source) => {
     if (sources.delete(source) && sources.size === 0) {
-      spring.to(0);
-      onChange?.(false);
+      startTogether(() => {
+        spring.to(0);
+        onChange?.(false);
+      });
     }
   };
 
@@ -124,57 +131,64 @@ export function usePress(
     }
   };
 
-  target.addEventListener('pointerdown', (event) => {
-    if (
-      !event.isPrimary ||
-      (event.pointerType !== 'touch' && event.button !== 0) ||
-      pointerPress ||
-      isDisabled()
-    ) {
-      return;
-    }
-
-    const { pointerId } = event;
-    pointerPress = new AbortController();
-
-    const onPointerEnd = ({ pointerId: id, type }: PointerEvent) => {
-      if (id !== pointerId) {
+  target.addEventListener(
+    'pointerdown',
+    ({ button, isPrimary, pointerId, pointerType }) => {
+      if (
+        !isPrimary ||
+        (pointerType !== 'touch' && button !== 0) ||
+        pointerPress ||
+        isDisabled()
+      ) {
         return;
       }
 
-      const isTouchDelayed = touchTimer !== undefined;
-      resetPointer();
+      pointerPress = new AbortController();
 
-      if (isTouchDelayed) {
-        // A tap shorter than the delay starts its press and ends it at once.
-        if (type === 'pointercancel') {
+      const onPointerEnd = ({ pointerId: endedId, type }: PointerEvent) => {
+        if (endedId !== pointerId) {
           return;
         }
 
+        const isTouchDelayed = touchTimer !== undefined;
+        resetPointer();
+
+        if (isTouchDelayed) {
+          // A tap shorter than the delay starts its press and ends it at once.
+          if (type === 'pointercancel') {
+            return;
+          }
+
+          start('pointer');
+        }
+
+        stop('pointer');
+      };
+
+      const options = { capture: true, signal: pointerPress.signal };
+      host.ownerDocument.addEventListener('pointerup', onPointerEnd, options);
+      host.ownerDocument.addEventListener(
+        'pointercancel',
+        onPointerEnd,
+        options,
+      );
+
+      if (pointerType === 'touch') {
+        touchTimer = setTimeout(() => {
+          touchTimer = undefined;
+          start('pointer');
+        }, TOUCH_DELAY_MS);
+      } else {
         start('pointer');
       }
-
-      stop('pointer');
-    };
-
-    const options = { capture: true, signal: pointerPress.signal };
-    host.ownerDocument.addEventListener('pointerup', onPointerEnd, options);
-    host.ownerDocument.addEventListener('pointercancel', onPointerEnd, options);
-
-    if (event.pointerType === 'touch') {
-      touchTimer = setTimeout(() => {
-        touchTimer = undefined;
-        start('pointer');
-      }, TOUCH_DELAY_MS);
-    } else {
-      start('pointer');
-    }
-  });
+    },
+  );
 
   // A listener that cancels the drag may run after this one, so the press reads
-  // `defaultPrevented` in a task after the dispatch. It ends only the press in
-  // which the drag started.
+  // `defaultPrevented` in a task after the dispatch.
   target.addEventListener('dragstart', (event) => {
+    // The press in which the drag started, the only one that the drag ends. By
+    // that task, another one may be in progress.
     const press = pointerPress;
 
     if (!press) {
@@ -190,13 +204,24 @@ export function usePress(
   });
 
   if (target instanceof HTMLButtonElement) {
+    let cancelTimer: ReturnType<typeof setTimeout> | undefined;
+
+    // A listener that cancels the key may run after this one, so the press
+    // starts here and reads `defaultPrevented` in a task after the dispatch.
     target.addEventListener('keydown', (event) => {
       if (event.key === ' ' && !event.repeat) {
         key(true);
+        // An earlier key's task, if it hasn't run yet, would end this press.
+        clearTimeout(cancelTimer);
+        cancelTimer = setTimeout(() => {
+          if (event.defaultPrevented) {
+            stop('key');
+          }
+        });
       }
     });
-    target.addEventListener('keyup', (event) => {
-      if (event.key === ' ') {
+    target.addEventListener('keyup', ({ key: name }) => {
+      if (name === ' ') {
         stop('key');
       }
     });
@@ -213,7 +238,9 @@ export function usePress(
 
       if (sources.size > 0) {
         sources.clear();
-        onChange?.(false);
+        startTogether(() => {
+          onChange?.(false);
+        });
       }
 
       spring.set(0);

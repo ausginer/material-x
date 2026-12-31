@@ -1,0 +1,99 @@
+
+## SM1 no system rule (build 128 s)
+     × should display dark_mode alone, in one box, before and after the scripts run with the system light and no choice 2296ms
+     × should display light_mode alone, in one box, before and after the scripts run with the system dark and no choice 1703ms
+     × should follow the system's scheme when it changes 2589ms
+      Tests  3 failed | 9 passed | 75 skipped (87)
+AssertionError: expected [ 'dark_mode', 'light_mode' ] to deeply equal [ 'dark_mode' ]
+AssertionError: expected [ 'dark_mode', 'light_mode' ] to deeply equal [ 'light_mode' ]
+AssertionError: expected { icons: [ 'dark_mode', …(1) ], …(1) } to deeply equal { icons: [ 'light_mode' ], …(1) }
+
+## SM1 no stored rule (build 117 s)
+     × should display light_mode alone, in one box, before and after the scripts run with the system light and dark choice 1753ms
+     × should display dark_mode alone, in one box, before and after the scripts run with the system dark and light choice 1371ms
+     × should be a button named after what a press does, without a state, with the system light 1832ms
+     × should be a button named after what a press does, without a state, with the system dark 1788ms
+      Tests  4 failed | 8 passed | 75 skipped (87)
+AssertionError: expected [ 'dark_mode', 'light_mode' ] to deeply equal [ 'light_mode' ]
+AssertionError: expected [ 'dark_mode', 'light_mode' ] to deeply equal [ 'dark_mode' ]
+AssertionError: expected { icons: [ 'dark_mode', …(1) ], …(1) } to deeply equal { icons: [ 'light_mode' ], …(1) }
+AssertionError: expected { icons: [ 'dark_mode', …(1) ], …(1) } to deeply equal { icons: [ 'dark_mode' ], …(1) }
+
+## SM1 icon by the script alone (build 104 s)
+     × should display light_mode alone, in one box, before and after the scripts run with the system dark and no choice 1450ms
+     × should display light_mode alone, in one box, before and after the scripts run with the system light and dark choice 2064ms
+      Tests  2 failed | 10 passed | 75 skipped (87)
+AssertionError: expected [ 'dark_mode' ] to deeply equal [ 'light_mode' ]
+
+## SM2 fixed name (build 121 s)
+     × should display light_mode alone, in one box, before and after the scripts run with the system dark and no choice 2058ms
+     × should display light_mode alone, in one box, before and after the scripts run with the system light and dark choice 2093ms
+     × should be a button named after what a press does, without a state, with the system light 2094ms
+     × should be a button named after what a press does, without a state, with the system dark 1797ms
+     × should follow the system's scheme when it changes 3043ms
+      Tests  5 failed | 7 passed | 75 skipped (87)
+AssertionError: expected { icons: [ 'light_mode' ], …(1) } to deeply equal { icons: [ 'light_mode' ], …(1) }
+AssertionError: expected [ '- button "Switch to dark theme"' ] to deeply equal [ '- button "Switch to light theme"' ]
+AssertionError: expected [ '- button "Switch to dark theme"' ] to deeply equal [ '- button "Switch to light theme"' ]
+AssertionError: expected { icons: [ 'light_mode' ], …(1) } to deeply equal { icons: [ 'light_mode' ], …(1) }
+
+## SM2 the switch put back (build 181 s)
+     × should display dark_mode alone, in one box, before and after the scripts run with the system light and no choice 30005ms
+     × should display light_mode alone, in one box, before and after the scripts run with the system dark and no choice 30003ms
+     × should display light_mode alone, in one box, before and after the scripts run with the system light and dark choice 30003ms
+     × should display dark_mode alone, in one box, before and after the scripts run with the system dark and light choice 30002ms
+     × should be a button named after what a press does, without a state, with the system light 1329ms
+     × should be a button named after what a press does, without a state, with the system dark 1523ms
+     × should follow the system's scheme when it changes 2329ms
+      Tests  7 failed | 5 passed | 75 skipped (87)
+Error: Test timed out in 30000ms.
+AssertionError: expected [ '- switch "Switch to dark theme"' ] to deeply equal [ '- button "Switch to dark theme"' ]
+AssertionError: expected [ '- switch "Switch to light theme"' ] to deeply equal [ '- button "Switch to light theme"' ]
+Error: expect.poll() function didn't resolve in time.
+
+## SM3 no starting-style (build 124 s)
+     × should fade in and grow from its top edge at 1280px 2609ms
+     × should fade in and grow from its top edge at 400px 1882ms
+     × should animate the opacity alone when it opens and when it closes 2118ms
+      Tests  3 failed | 9 passed | 75 skipped (87)
+AssertionError: expected {} to deeply equal { opacity: 138, scale: 348 }
+AssertionError: expected {} to deeply equal { opacity: 138 }
+
+## SM3 growth from the center (build 128 s)
+     × should fade in and grow from its top edge at 1280px 2019ms
+     × should fade in and grow from its top edge at 400px 2182ms
+      Tests  2 failed | 10 passed | 75 skipped (87)
+AssertionError: expected 87.19999694824219 to be close to 64, received difference is 23.199996948242188, but expected 0.005
+
+## SM4 growth without its reduced-motion rule (build 132 s)
+     × should animate the opacity alone when it opens and when it closes 2397ms
+      Tests  1 failed | 11 passed | 75 skipped (87)
+AssertionError: expected { opacity: 138, scale: 348 } to deeply equal { opacity: 138 }
+
+## SM5 no overlay (build 146 s)
+     × should be drawn in the top layer until its motion ends 2459ms
+      Tests  1 failed | 11 passed | 75 skipped (87)
+AssertionError: expected [ 'display', 'opacity', 'scale' ] to deeply equal [ 'display', 'opacity', …(2) ]
+
+## SM5 a closing popover takes presses (build 101 s)
+      Tests  12 passed | 75 skipped (87)
+done
+
+# The three mutations of #1106, on 2026-12-25, at ccc529271, SM3 to SM5 in Chromium
+
+## both easings "linear" in motion.ts
+     × should fade in and grow from its top edge, on tproc's springs, at 1280px 3422ms
+     × should fade in and grow from its top edge, on tproc's springs, at 400px 2726ms
+      Tests  2 failed | 4 passed | 76 skipped (82)
+AssertionError: expected { opacity: 'linear', scale: 'linear' } to deeply equal { …(2) }
+
+## the two easings exchanged in motion.ts
+     × should fade in and grow from its top edge, on tproc's springs, at 1280px 1546ms
+     × should fade in and grow from its top edge, on tproc's springs, at 400px 1018ms
+      Tests  2 failed | 4 passed | 76 skipped (82)
+AssertionError: expected { …(2) } to deeply equal { …(2) }
+
+## aria-expanded="true" written after the opening's animations have ended, in palette.ts
+     × should set aria-expanded without waiting for the motion 1224ms
+      Tests  1 failed | 5 passed | 76 skipped (82)
+AssertionError: expected 'false' to be 'true' // Object.is equality

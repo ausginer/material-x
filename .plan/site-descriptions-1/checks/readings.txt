@@ -1,0 +1,90 @@
+Read 2026-12-23 at origin/main d49db633b.
+
+== The picture: node picture.ts packages/site preview-draft.png
+fonts [ 'loaded' ] overflow [ 1200, 630, [ '1:178.0625', '1:178.0625' ] ]
+65013 bytes 962 ms
+
+== The descriptions of /spec/: node descriptions.ts m3-spec
+address | where its sentence is | characters | text
+components | lead | 289 | Components are interactive building blocks for creating a user interface. They can be organized into categories based on their purpose: Action, containment, communication, navigation, selection, and text input. Material Design 3's guidance, by Google LLC, copied under CC BY 4.0, modified.
+components/all-buttons | lead | 182 | When choosing the right button for an action, consider the level of emphasis each button type provides. Material Design 3's guidance, by Google LLC, copied under CC BY 4.0, modified.
+components/app-bars | components page | 166 | App bars are placed at the top of the screen to help people navigate through a product. Material Design 3's guidance, by Google LLC, copied under CC BY 4.0, modified.
+components/badges | components page | 166 | Badges show notifications, counts, or status information on navigation items and icons. Material Design 3's guidance, by Google LLC, copied under CC BY 4.0, modified.
+components/bottom-sheets | components page | 153 | Bottom sheets show secondary content anchored to the bottom of the screen. Material Design 3's guidance, by Google LLC, copied under CC BY 4.0, modified.
+components/button-groups | components page | 144 | Button groups organize buttons and add interactions between them. Material Design 3's guidance, by Google LLC, copied under CC BY 4.0, modified.
+components/buttons | components page | 115 | Buttons prompt most actions in a UI. Material Design 3's guidance, by Google LLC, copied under CC BY 4.0, modified.
+components/cards | components page | 136 | Cards display content and actions about a single subject. Material Design 3's guidance, by Google LLC, copied under CC BY 4.0, modified.
+components/carousel | components page | 159 | Carousels show a collection of items that can be scrolled on and off the screen. Material Design 3's guidance, by Google LLC, copied under CC BY 4.0, modified.
+components/checkbox | components page | 164 | Checkboxes let users select one or more items from a list, or turn an item on or off. Material Design 3's guidance, by Google LLC, copied under CC BY 4.0, modified.
+components/chips | components page | 168 | Chips help people enter information, make selections, filter content, or trigger actions. Material Design 3's guidance, by Google LLC, copied under CC BY 4.0, modified.
+components/date-pickers | components page | 138 | Date pickers let people select a date, or a range of dates. Material Design 3's guidance, by Google LLC, copied under CC BY 4.0, modified.
+components/dialogs | components page | 128 | Dialogs provide important prompts in a user flow. Material Design 3's guidance, by Google LLC, copied under CC BY 4.0, modified.
+components/divider | components page | 151 | Dividers are thin lines that group content in lists or other containers. Material Design 3's guidance, by Google LLC, copied under CC BY 4.0, modified.
+components/extended-fab | components page | 161 | Extended floating action buttons (extended FABs) help people take primary actions. Material Design 3's guidance, by Google LLC, copied under CC BY 4.0, modified.
+components/fab-menu | components page | 170 | The floating action button (FAB) menu opens from a FAB to display multiple related actions. Material Design 3's guidance, by Google LLC, copied under CC BY 4.0, modified.
+components/floating-action-button | components page | 143 | Floating action buttons (FABs) help people take primary actions. Material Design 3's guidance, by Google LLC, copied under CC BY 4.0, modified.
+components/icon-buttons | components page | 135 | Icon buttons help people take actions with a single tap. Material Design 3's guidance, by Google LLC, copied under CC BY 4.0, modified.
+components/lists | components page | 137 | Lists are continuous, vertical indexes of text and images. Material Design 3's guidance, by Google LLC, copied under CC BY 4.0, modified.
+components/loading-indicator | components page | 151 | Loading indicators show the progress of a process for a short wait time. Material Design 3's guidance, by Google LLC, copied under CC BY 4.0, modified.
+components/menus | components page | 134 | Menus display a list of choices on a temporary surface. Material Design 3's guidance, by Google LLC, copied under CC BY 4.0, modified.
+components/navigation-bar | components page | 149 | Navigation bars let people switch between UI views on smaller devices. Material Design 3's guidance, by Google LLC, copied under CC BY 4.0, modified.
+components/navigation-rail | components page | 152 | Navigation rails let people switch between UI views on mid-sized devices. Material Design 3's guidance, by Google LLC, copied under CC BY 4.0, modified.
+components/progress-indicators | components page | 141 | Progress indicators show the status of a process in real time. Material Design 3's guidance, by Google LLC, copied under CC BY 4.0, modified.
+components/radio-button | components page | 144 | Radio buttons let people select one option from a set of options. Material Design 3's guidance, by Google LLC, copied under CC BY 4.0, modified.
+components/scroll-fields | NONE | 93 | Scroll fields. Material Design 3's guidance, by Google LLC, copied under CC BY 4.0, modified.
+components/search | components page | 152 | Search lets people enter a keyword or phrase to get relevant information. Material Design 3's guidance, by Google LLC, copied under CC BY 4.0, modified.
+components/side-sheets | components page | 149 | Side sheets show secondary content anchored to the side of the screen. Material Design 3's guidance, by Google LLC, copied under CC BY 4.0, modified.
+components/sliders | components page | 141 | Sliders allow users to make selections from a range of values. Material Design 3's guidance, by Google LLC, copied under CC BY 4.0, modified.
+components/snackbar | components page | 156 | Snackbars show short updates about app processes at the bottom of the screen. Material Design 3's guidance, by Google LLC, copied under CC BY 4.0, modified.
+components/split-button | components page | 154 | Split buttons open a menu to give people more options related to an action. Material Design 3's guidance, by Google LLC, copied under CC BY 4.0, modified.
+components/switch | components page | 131 | Switches toggle the selection of an item on and off. Material Design 3's guidance, by Google LLC, copied under CC BY 4.0, modified.
+components/tabs | components page | 136 | Tabs organize content across different screens and views. Material Design 3's guidance, by Google LLC, copied under CC BY 4.0, modified.
+components/text-fields | components page | 122 | Text fields let users enter text into a UI. Material Design 3's guidance, by Google LLC, copied under CC BY 4.0, modified.
+components/time-pickers | components page | 135 | Time pickers help people select and set a specific time. Material Design 3's guidance, by Google LLC, copied under CC BY 4.0, modified.
+components/toolbars | components page | 149 | Toolbars display frequently used actions relevant to the current page. Material Design 3's guidance, by Google LLC, copied under CC BY 4.0, modified.
+components/tooltips | components page | 121 | Tooltips display brief labels or messages. Material Design 3's guidance, by Google LLC, copied under CC BY 4.0, modified.
+foundations | lead | 215 | Foundations inform the basis of any great user interface, from accessibility standards to essential patterns for layout and interaction. Material Design 3's guidance, by Google LLC, copied under CC BY 4.0, modified.
+foundations/building-for-all | lead | 115 | Building for everyone with everyone. Material Design 3's guidance, by Google LLC, copied under CC BY 4.0, modified.
+foundations/content-design/alt-text | lead | 166 | Effective alt text describes the meaning and context of images for screen reader users. Material Design 3's guidance, by Google LLC, copied under CC BY 4.0, modified.
+foundations/content-design/global-writing | lead | 200 | Global writing is easier to read, understand, and translate. This guidance is for all American English that is localized. Material Design 3's guidance, by Google LLC, copied under CC BY 4.0, modified.
+foundations/content-design/notifications | lead | 157 | Notifications help people see information they need or want at the right time. Material Design 3's guidance, by Google LLC, copied under CC BY 4.0, modified.
+foundations/content-design/overview | lead | 134 | UX writing and information design make UIs easy to use. Material Design 3's guidance, by Google LLC, copied under CC BY 4.0, modified.
+foundations/content-design/style-guide | lead | 132 | UI text should be understandable by anyone, anywhere. Material Design 3's guidance, by Google LLC, copied under CC BY 4.0, modified.
+foundations/customization | lead | 176 | Customization creates unique branded products with familiar patterns and accessible interactions. Material Design 3's guidance, by Google LLC, copied under CC BY 4.0, modified.
+foundations/design-tokens | lead | 190 | Design tokens are the building blocks of all UI elements. The same tokens are used in designs, tools, and code. Material Design 3's guidance, by Google LLC, copied under CC BY 4.0, modified.
+foundations/designing | lead | 159 | Implement intuitive, accessible layouts, considering structure, color, and flow. Material Design 3's guidance, by Google LLC, copied under CC BY 4.0, modified.
+foundations/desktop | lead | 148 | Create desktop experiences with adaptive layouts and multiple inputs. Material Design 3's guidance, by Google LLC, copied under CC BY 4.0, modified.
+foundations/glossary | lead | 147 | Get to know the key terms and concepts behind Material, from A to Z. Material Design 3's guidance, by Google LLC, copied under CC BY 4.0, modified.
+foundations/interaction/gestures | lead | 150 | Gestures are all the ways people interact with UI elements using touch. Material Design 3's guidance, by Google LLC, copied under CC BY 4.0, modified.
+foundations/interaction/inputs | lead | 195 | Inputs are devices that provide interactive control of an app. Common inputs include a mouse, keyboard, or touchpad. Material Design 3's guidance, by Google LLC, copied under CC BY 4.0, modified.
+foundations/interaction/selection | lead | 161 | Selection is how people interact with UI elements or choose which items to act on. Material Design 3's guidance, by Google LLC, copied under CC BY 4.0, modified.
+foundations/interaction/states | lead | 143 | States show the interaction status of a component or UI element. Material Design 3's guidance, by Google LLC, copied under CC BY 4.0, modified.
+foundations/layout/bidirectionality-rtl | lead | 149 | Design products that adapt to languages that read right-to-left (RTL). Material Design 3's guidance, by Google LLC, copied under CC BY 4.0, modified.
+foundations/layout/breakpoints | lead | 142 | Breakpoints ensure layouts work across a wide range of devices. Material Design 3's guidance, by Google LLC, copied under CC BY 4.0, modified.
+foundations/layout/canonical-examples | lead | 166 | Canonical layout examples are designs for common screen layouts across all breakpoints. Material Design 3's guidance, by Google LLC, copied under CC BY 4.0, modified.
+foundations/layout/grids-spacing | lead | 141 | Grids and spacing organize content and actions for any layout. Material Design 3's guidance, by Google LLC, copied under CC BY 4.0, modified.
+foundations/layout/layout-overview | lead | 150 | Layout is the visual and strategic arrangement of elements on a screen. Material Design 3's guidance, by Google LLC, copied under CC BY 4.0, modified.
+foundations/layout/scaffold | lead | 177 | A fundamental UI design structure that provides a standard platform for assembling key components. Material Design 3's guidance, by Google LLC, copied under CC BY 4.0, modified.
+foundations/overview | lead | 174 | Accessible design enables users with diverse abilities to navigate, understand, and enjoy a UI. Material Design 3's guidance, by Google LLC, copied under CC BY 4.0, modified.
+foundations/usability | lead | 162 | Usability focuses on making products intuitive and easy to understand for everyone. Material Design 3's guidance, by Google LLC, copied under CC BY 4.0, modified.
+foundations/watches | lead | 147 | Watches have special design considerations and interaction patterns. Material Design 3's guidance, by Google LLC, copied under CC BY 4.0, modified.
+foundations/writing | lead | 134 | Ensure text is helpful, clear, and resilient to change. Material Design 3's guidance, by Google LLC, copied under CC BY 4.0, modified.
+foundations/xr/components | lead | 156 | Learn how Material 3 Expressive components adapt to extended reality devices. Material Design 3's guidance, by Google LLC, copied under CC BY 4.0, modified.
+foundations/xr/design | lead | 146 | Resources and guidance for immersive extended reality (XR) devices. Material Design 3's guidance, by Google LLC, copied under CC BY 4.0, modified.
+styles | lead | 211 | Styles are the visual aspects of a UI that give it a distinct look and feel. They can be customized by changing your Material theme. Material Design 3's guidance, by Google LLC, copied under CC BY 4.0, modified.
+styles/color/advanced | lead | 159 | Apply, define, or adjust colors to create a fine-tuned, unique color experience. Material Design 3's guidance, by Google LLC, copied under CC BY 4.0, modified.
+styles/color/choosing-a-scheme | lead | 225 | Static color schemes emphasize brand and uniformity, while dynamic schemes emphasize content or user settings to make products feel more personal. Material Design 3's guidance, by Google LLC, copied under CC BY 4.0, modified.
+styles/color/dynamic | lead | 183 | Dynamic color can change a color palette to match user settings, like wallpapers, or in-product content. Material Design 3's guidance, by Google LLC, copied under CC BY 4.0, modified.
+styles/color/resources | lead | 152 | Use color tools and tutorials to quickly create and apply color palettes. Material Design 3's guidance, by Google LLC, copied under CC BY 4.0, modified.
+styles/color/roles | lead | 198 | There are 26 standard color roles organized into six groups: primary, secondary, tertiary, error, surface, and outline. Material Design 3's guidance, by Google LLC, copied under CC BY 4.0, modified.
+styles/color/static | lead | 177 | Static color schemes are ideal for branded products that should have a consistent, uniform design. Material Design 3's guidance, by Google LLC, copied under CC BY 4.0, modified.
+styles/color/system | lead | 178 | Create accessible, personal color schemes communicating your product's hierarchy, state, and brand. Material Design 3's guidance, by Google LLC, copied under CC BY 4.0, modified.
+styles/elevation | lead | 140 | Elevation is the distance between two surfaces on the z-axis. Material Design 3's guidance, by Google LLC, copied under CC BY 4.0, modified.
+styles/icons | lead | 145 | Icons are small symbols to easily identify actions and categories. Material Design 3's guidance, by Google LLC, copied under CC BY 4.0, modified.
+styles/motion/overview | lead | 143 | The motion physics system makes a UI expressive and easy to use. Material Design 3's guidance, by Google LLC, copied under CC BY 4.0, modified.
+styles/shape | lead | 176 | The M3 shape system includes original shapes, a corner radius scale, and built-in shape morphing. Material Design 3's guidance, by Google LLC, copied under CC BY 4.0, modified.
+styles/spacing | lead | 152 | Spacing is the distance around and between component and layout elements. Material Design 3's guidance, by Google LLC, copied under CC BY 4.0, modified.
+styles/typography | lead | 133 | Use typography to make content readable and beautiful. Material Design 3's guidance, by Google LLC, copied under CC BY 4.0, modified.
+
+== Content entries whose component also has a page in the copy
+28 of 28

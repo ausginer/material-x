@@ -1,0 +1,80 @@
+// The reviewer's probe for the recheck of #1013: writes of the page's that change the elements of the tooltip's list or leave them, alone and in one task with a move, a removal or a new text. Readings, no expectation.
+// Run: copy to packages/material-x/tests/tooltip/zz-page-writes.browser.test.ts, then, in packages/material-x, one engine at a time:
+// MX_TEST_ENGINES=chromium aube exec just test --project 'browser*' --silent=false tests/tooltip/zz-page-writes.browser.test.ts
+// Remove the copy afterwards.
+import { it } from 'vitest';
+import { server } from 'vitest/browser';
+import '../../src/button/button.ts';
+import '../../src/tooltip/tooltip.ts';
+
+const $ = (s: string) => document.querySelector<HTMLElement>(s)!;
+const settle = () => new Promise<void>((resolve) => { requestAnimationFrame(() => { setTimeout(resolve); }); });
+const own = (e: Element) => (e.hasAttribute('aria-describedby') ? '[' + (e.ariaDescribedByElements ?? []).map((x) => x.textContent).join(' + ') + ']' : 'none');
+const span = (text: string, id = '') => { const e = document.createElement('span'); e.slot = 'supporting-text'; e.textContent = text; if (id) e.id = id; return e; };
+const note = () => { const e = document.createElement('p'); e.id = 'note'; e.textContent = 'Note'; return e; };
+const text = (t = '#t') => $(t + ' > [slot="supporting-text"]');
+const same = (a: Element) => { a.ariaDescribedByElements = [text()]; };
+const ids = (a: Element, v: string) => { a.setAttribute('aria-describedby', v); };
+const out: string[] = [];
+type Body = (a: HTMLElement, read: () => Promise<void>) => Promise<void>;
+const CASES: [string, Body][] = [
+  // The page names the tooltip's text and an element that isn't in the document at the write.
+  ['ids of the text and of a note, the note inserted later, the text replaced under its id', async (a, read) => { ids(a, 'help note'); await read(); $('#w').append(note()); await read(); text().replaceWith(span('New', 'help')); await read(); }],
+  ['ids of the text and of a note, the note inserted later, a second text added', async (a, read) => { ids(a, 'help note'); await read(); $('#w').append(note()); await read(); $('#t').append(span('More')); await read(); }],
+  ['ids of the text and of a note, the note inserted later, the anchor moved out', async (a, read) => { ids(a, 'help note'); await read(); $('#w').append(note()); await read(); $('#w').append(a); await read(); }],
+  ['ids of the text and of a note, the text replaced under its id, the note inserted later', async (a, read) => { ids(a, 'help note'); await read(); text().replaceWith(span('New', 'help')); await read(); $('#w').append(note()); await read(); }],
+  ['ids of the text and of a note, the tooltip moved, the note inserted later', async (a, read) => { ids(a, 'help note'); await read(); $('#w').append($('#t')); await read(); $('#w').append(note()); await read(); }],
+  ['ids of the text and of a note, the note inserted in that task', async (a, read) => { ids(a, 'help note'); $('#w').append(note()); await read(); text().replaceWith(span('New', 'help')); await read(); }],
+  ['ids of the text and of a note, the note inserted in a microtask', async (a, read) => { ids(a, 'help note'); await Promise.resolve(); await Promise.resolve(); $('#w').append(note()); await read(); text().replaceWith(span('New', 'help')); await read(); }],
+  ['elements: the text and a note, the note inserted later, the text replaced', async (a, read) => { const n = note(); a.ariaDescribedByElements = [text(), n]; await read(); $('#w').append(n); await read(); text().replaceWith(span('New')); await read(); }],
+  ['elements: the text and a note, the note inserted later, the anchor moved out', async (a, read) => { const n = note(); a.ariaDescribedByElements = [text(), n]; await read(); $('#w').append(n); await read(); $('#w').append(a); await read(); }],
+  ['ids of the text and of a present note, the note removed in that task and back later, a second text added', async (a, read) => { const n = note(); $('#w').append(n); ids(a, 'help note'); n.remove(); await read(); $('#w').append(n); await read(); $('#t').append(span('More')); await read(); }],
+  ['id of a note alone, the note inserted later, the text replaced', async (a, read) => { ids(a, 'note'); await read(); $('#w').append(note()); await read(); text().replaceWith(span('New')); await read(); }],
+  // The same elements, written in another way.
+  ['id of the text, the text replaced', async (a, read) => { ids(a, 'help'); await read(); text().replaceWith(span('New')); await read(); }],
+  ['id of the text, the anchor moved out', async (a, read) => { ids(a, 'help'); await read(); $('#w').append(a); await read(); }],
+  ['two texts in the other order, the anchor moved out', async (a, read) => { $('#t').append(span('More')); await read(); a.ariaDescribedByElements = [...document.querySelectorAll('#t > [slot]')].reverse(); await read(); $('#w').append(a); await read(); }],
+  ['the text twice, the anchor moved out', async (a, read) => { a.ariaDescribedByElements = [text(), text()]; await read(); $('#w').append(a); await read(); }],
+  ['the page, then the same elements in one task, the anchor moved out', async (a, read) => { a.ariaDescribedByElements = [$('#p')]; same(a); await read(); $('#w').append(a); await read(); }],
+  // In one task with a move, a removal or a new text.
+  ['same and a second text, one task, the anchor moved out', async (a, read) => { same(a); $('#t').append(span('More')); await read(); $('#w').append(a); await read(); }],
+  ['same and into the second tooltip, one task', async (a, read) => { same(a); $('#t2').append(a); await read(); $('#w').append(a); await read(); }],
+  ['same and into the second tooltip and back, one task, the text replaced', async (a, read) => { same(a); $('#t2').append(a); $('#t').append(a); await read(); text().replaceWith(span('New')); await read(); }],
+  ['same, removed and into the second tooltip, one task', async (a, read) => { same(a); a.remove(); $('#t2').append(a); await read(); }],
+  ['same, and the text and the anchor into the second tooltip, one task', async (a, read) => { same(a); $('#t2').append(text(), a); await read(); $('#w').append(a); await read(); }],
+  ['same, the tooltip out and back, one task, the anchor moved out', async (a, read) => { const t = $('#t'); same(a); t.remove(); $('#w').append(t); await read(); $('#w').append(a); await read(); }],
+  ['page and the anchor moved out, one task', async (a, read) => { a.ariaDescribedByElements = [$('#p')]; $('#w').append(a); await read(); }],
+  ['page and removed, one task, later outside', async (a, read) => { a.ariaDescribedByElements = [$('#p')]; a.remove(); await read(); $('#w').append(a); await read(); }],
+  ['empty list and removed, one task, later outside', async (a, read) => { a.ariaDescribedByElements = []; a.remove(); await read(); $('#w').append(a); await read(); }],
+  ['empty list and into the second tooltip, one task', async (a, read) => { a.ariaDescribedByElements = []; $('#t2').append(a); await read(); }],
+  ['the text replaced and the page names the new one, one task, replaced again', async (a, read) => { const n = span('New'); text().replaceWith(n); a.ariaDescribedByElements = [n]; await read(); text().replaceWith(span('Newer')); await read(); }],
+  ['null and the text replaced, one task', async (a, read) => { a.ariaDescribedByElements = null; text().replaceWith(span('New')); await read(); }],
+  ['null and the anchor moved out, one task', async (a, read) => { a.ariaDescribedByElements = null; $('#w').append(a); await read(); }],
+  // Property 12's limit of one task, and the same with a task between.
+  ['LIMIT same and removed, one task, later outside', async (a, read) => { same(a); a.remove(); await read(); $('#w').append(a); await read(); }],
+  ['LIMIT same and removed, one task, later into the second tooltip', async (a, read) => { same(a); a.remove(); await read(); $('#t2').append(a); await read(); }],
+  ['LIMIT same and the text replaced, one task', async (a, read) => { same(a); text().replaceWith(span('New')); await read(); }],
+  ['LIMIT empty attribute and removed, one task, later outside', async (a, read) => { ids(a, ''); a.remove(); await read(); $('#w').append(a); await read(); }],
+  ['LIMIT empty attribute and the text replaced, one task', async (a, read) => { ids(a, ''); text().replaceWith(span('New')); await read(); }],
+  ['tooltip out, later same, later back, the text replaced', async (a, read) => { const t = $('#t'); t.remove(); await read(); a.ariaDescribedByElements = [t.querySelector('[slot]')!]; await read(); $('#w').append(t); await read(); text().replaceWith(span('New')); await read(); }],
+  ['tooltip out, later same, later back, the anchor moved out', async (a, read) => { const t = $('#t'); t.remove(); await read(); a.ariaDescribedByElements = [t.querySelector('[slot]')!]; await read(); $('#w').append(t); await read(); $('#w').append(a); await read(); }],
+  ['tooltip out, later an empty attribute, later back, the anchor moved out', async (a, read) => { const t = $('#t'); t.remove(); await read(); ids(a, ''); await read(); $('#w').append(t); await read(); $('#w').append(a); await read(); }],
+  ['tooltip out, later an empty attribute, later back, the text replaced', async (a, read) => { const t = $('#t'); t.remove(); await read(); ids(a, ''); await read(); $('#w').append(t); await read(); text().replaceWith(span('New')); await read(); }],
+  // Property 12 and the pages, for an empty attribute.
+  ['EMPTY attribute over the text', async (a, read) => { ids(a, ''); await read(); }],
+  ['EMPTY attribute, the text replaced, moved out', async (a, read) => { ids(a, ''); await read(); text().replaceWith(span('New')); await read(); $('#w').append(a); await read(); }],
+  ['EMPTY list, the text replaced, moved out', async (a, read) => { a.ariaDescribedByElements = []; await read(); text().replaceWith(span('New')); await read(); $('#w').append(a); await read(); }],
+  ['EMPTY attribute on an anchor before it enters, the text replaced', async (a, read) => { const b = document.createElement('button'); ids(b, ''); a.replaceWith(b); await read(); text().replaceWith(span('New')); await read(); out.push('  that anchor: ' + own(b)); }],
+];
+it('probe', async () => {
+  for (const [name, html] of [['native', '<button id="a">Save</button>'], ['mx-button', '<mx-button id="a">Save</mx-button>']] as const) {
+    for (const [what, body] of CASES) {
+      document.body.innerHTML = '<p id="p">Page</p><div id="w"><mx-tooltip id="t">' + html + '<span slot="supporting-text" id="help">Tip</span></mx-tooltip><mx-tooltip id="t2"><span slot="supporting-text">Tip 2</span></mx-tooltip></div>';
+      await settle(); await settle();
+      const a = $('#a'); const v = [own(a)];
+      const read = async () => { await settle(); await settle(); v.push(own(a)); };
+      const at = out.length; await body(a, read); out.splice(at, 0, name + ', ' + what + ': ' + v.join(' -> '));
+    }
+  }
+  console.log('PROBE ' + server.browser + '\n' + out.join('\n') + '\nEND');
+}, 300000);

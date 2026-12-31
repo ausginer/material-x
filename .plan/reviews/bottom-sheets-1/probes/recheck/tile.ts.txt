@@ -1,0 +1,13 @@
+
+import { serveSite } from './support/serve.ts';
+import { chromium } from 'playwright';
+const server: any = await serveSite(new URL('../dist', import.meta.url).pathname);
+const b = await chromium.launch(); const p = await b.newPage({ viewport: { width: 1280, height: 900 } });
+await p.goto(new URL('/material-x/components/', server.url).href); await p.waitForTimeout(1500);
+for (const name of ['bottom-sheets', 'dialogs']) {
+  const t = p.locator('.tile[href="/material-x/components/' + name + '/"]');
+  await t.scrollIntoViewIfNeeded(); await p.waitForTimeout(500);
+  console.log(name, JSON.stringify(await t.evaluate((e) => { const v = e.querySelector('.tile-preview')!; const c = v.querySelector('mx-card')!; const r = (x: Element) => { const q = x.getBoundingClientRect(); return { top: Math.round(q.top), bottom: Math.round(q.bottom), height: Math.round(q.height) }; }; return { preview: r(v), card: r(c), overflow: getComputedStyle(v).overflow, lines: [...c.children].map((x) => [x.localName, r(x)]) }; })));
+  await t.screenshot({ path: "<scratch>" + '/tile-' + name + '.png' });
+}
+await b.close(); await server.close();

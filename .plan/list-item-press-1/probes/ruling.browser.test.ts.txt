@@ -1,0 +1,117 @@
+/**
+ * What the ruling on the feature proof of #940 reads: the click's `detail`, the
+ * ripple, the access key, an activatable ancestor, and an item without actions.
+ * Run from packages/material-x/tests/, one engine at a time.
+ */
+import { it } from 'vitest';
+import { cdp, commands, server, userEvent } from 'vitest/browser';
+import '../src/list/list.ts';
+import '../src/list/list-button-item.ts';
+import '../src/list/list-link-item.ts';
+import { nextFrame } from './browser.ts';
+
+const rows: string[] = [];
+const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
+const name = (n: EventTarget | null): string => n === document ? 'document' : n instanceof Element ? n.id || n.localName : String(n);
+const ACTIONS = '<button slot="actions" id="a1" style="margin-inline-end:20px">One</button><button slot="actions" id="a2">Two</button>';
+let stopRaw: AbortController | undefined;
+
+async function make(tag: string, { attrs = '', actions = ACTIONS, open = '<div>', close = '</div>' } = {}) {
+  await commands.pointerMove(5, 500, 1);
+  location.hash = '';
+  document.body.innerHTML = '<input id="before">' + open + '<mx-list id="list" style="inline-size:360px"><' + tag + ' id="item" ' + (tag === 'mx-list-link-item' ? 'href="#went" ' : '') + attrs + '>Label text' + actions + '</' + tag + '></mx-list>' + close;
+  await nextFrame();
+  await nextFrame();
+  const item = document.querySelector<HTMLElement>('#item')!;
+  const host = item.shadowRoot!.querySelector<HTMLElement>('.host')!;
+  const native = host.getBoundingClientRect();
+  const r = item.getBoundingClientRect();
+  const y = r.top + r.height / 2;
+  const b1 = document.querySelector('#a1')?.getBoundingClientRect();
+  const b2 = document.querySelector('#a2')?.getBoundingClientRect();
+  const places: Record<string, readonly [number, number]> = {
+    label: [native.left + 40, y], end: [r.right - 4, y],
+    action: b1 ? [b1.left + b1.width / 2, b1.top + b1.height / 2] : [0, 0],
+    action2: b2 ? [b2.left + b2.width / 2, b2.top + b2.height / 2] : [0, 0],
+    between: [(b1?.right ?? 0) + 10, y],
+  };
+  const ev: string[] = [];
+  const say = (who: string) => (e: Event) => ev.push(who + ':' + name(e.target) + (e.isTrusted ? '' : ' untrusted') + ' detail=' + (e as MouseEvent).detail);
+  stopRaw?.abort();
+  stopRaw = new AbortController();
+  document.addEventListener('click', say('raw'), { capture: true, signal: stopRaw.signal });
+  item.addEventListener('click', say('item'));
+  host.addEventListener('click', say('native'));
+  document.querySelector('#list')!.addEventListener('click', say('list'));
+  document.querySelector<HTMLElement>('#before')!.focus();
+  return { item, host, places, ev };
+}
+const press = async (p: readonly [number, number]) => { await commands.pointerPress(...p); await commands.pointerRelease(); await nextFrame(); };
+const across = async (p: readonly [number, number], q: readonly [number, number]) => {
+  await commands.pointerPress(...p); await wait(100); await commands.pointerMove(q[0], q[1], 4); await commands.pointerRelease(); await nextFrame();
+};
+
+it('probe', { timeout: 240000 }, async () => {
+  for (const tag of ['mx-list-button-item', 'mx-list-link-item']) {
+    for (const place of ['label', 'action', 'end', 'between']) {
+      const { places, ev } = await make(tag);
+      await press(places[place]!);
+      await press(places[place]!);
+      rows.push('D ' + tag + ', two presses on ' + place + ': [' + ev.join(', ') + '] active=' + name(document.activeElement));
+    }
+    for (const [from, to] of [['label', 'label'], ['label', 'action'], ['label', 'end'], ['label', 'between'], ['action', 'label'], ['action', 'action2'], ['end', 'label']] as const) {
+      const { item, places, ev } = await make(tag);
+      const ripple = item.shadowRoot!.querySelector('.ripple')!;
+      await across(places[from]!, places[to]!);
+      const early = ripple.getAnimations({ subtree: true }).length;
+      await wait(1500);
+      rows.push('R ' + tag + ', ' + from + ' to ' + to + ': animations at the release=' + early + ', 1.5 s later=' + ripple.getAnimations({ subtree: true }).length + ' [' + ev.join(', ') + ']');
+    }
+    for (const [what, actions] of [['with actions', ACTIONS], ['without actions', '']] as const) {
+      const { ev } = await make(tag, { attrs: 'accesskey="k"', actions });
+      if (server.browser === 'chromium') {
+        const s = cdp() as any;
+        await s.send('Input.dispatchKeyEvent', { type: 'rawKeyDown', modifiers: 1, key: 'k', code: 'KeyK', windowsVirtualKeyCode: 75 });
+        await s.send('Input.dispatchKeyEvent', { type: 'char', modifiers: 1, key: 'k', text: 'k', unmodifiedText: 'k' });
+        await s.send('Input.dispatchKeyEvent', { type: 'keyUp', modifiers: 1, key: 'k', code: 'KeyK', windowsVirtualKeyCode: 75 });
+      } else {
+        await userEvent.keyboard(server.browser === 'firefox' ? '{Alt>}{Shift>}k{/Shift}{/Alt}' : '{Control>}{Alt>}k{/Alt}{/Control}');
+      }
+      await wait(100);
+      rows.push('K ' + tag + ' ' + what + ', access key: [' + ev.join(', ') + '] active=' + name(document.activeElement));
+    }
+    for (const [what, style] of [['padding', 'padding-inline-end:40px;display:block'], ['a taller block size', 'display:block;block-size:120px']] as const) {
+      const { item, ev } = await make(tag, { attrs: 'style="' + style + '"', actions: '' });
+      const r = item.getBoundingClientRect();
+      await press([r.right - 10, r.bottom - 5]);
+      rows.push('G ' + tag + ' without actions, ' + what + ', press outside the native element: [' + ev.join(', ') + '] active=' + name(document.activeElement));
+    }
+    for (const where of ['end', 'between', 'label'] as const) {
+      for (const cancel of [false, true]) {
+        const { places } = await make(tag, { open: '<details><summary>', close: '</summary>x</details>' });
+        const details = document.querySelector('details')!;
+        let toggles = 0;
+        details.addEventListener('toggle', () => { toggles += 1; });
+        if (cancel) document.addEventListener('click', (e) => e.preventDefault(), { capture: true, signal: stopRaw!.signal });
+        await press(places[where]!);
+        await wait(50);
+        rows.push('L ' + tag + ' in a summary, press on ' + where + (cancel ? ', cancelled by a capture listener' : '') + ': open=' + details.open + ' toggle events=' + toggles);
+      }
+    }
+    {
+      const { places } = await make(tag, { open: '<label><input type="checkbox" id="box">', close: '</label>' });
+      const box = document.querySelector<HTMLInputElement>('#box')!;
+      let changes = 0;
+      box.addEventListener('change', () => { changes += 1; });
+      await press(places.end!);
+      rows.push('L ' + tag + ' in a label, press on end: checked=' + box.checked + ' changes=' + changes);
+    }
+    {
+      const { item, ev } = await make(tag);
+      item.click();
+      item.dispatchEvent(new MouseEvent('click', { bubbles: true, detail: 1 }));
+      rows.push('C ' + tag + ', click() and a dispatched click with detail 1: [' + ev.join(', ') + ']');
+    }
+  }
+  throw new Error(server.browser + '\n' + rows.join('\n'));
+});

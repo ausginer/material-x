@@ -1,0 +1,160 @@
+Read at 6a583b51c, one engine at a time, by the probes that each section names. s is the state
+focus-visible, r the real :focus-visible. For Firefox and WebKit, only the lines that differ from
+Chromium are given.
+
+#### probes/split-button-focus, this recheck's
+== chromium
+S a text field has focus, leading: events=[pointerdown,click] active=mx-split-button>lead>host
+S a text field has focus, trailing: events=[pointerdown,secondaryaction] active=mx-split-button>tail>host
+S a text field has focus, gap: events=[pointerdown,click] active=body
+S a text field has focus, beside: events=[pointerdown,click] active=body
+S a text field has focus, focus(): mx-split-button>lead>host state=false
+S in a focusable ancestor, leading: events=[pointerdown,click] active=mx-split-button>lead>host
+S in a focusable ancestor, trailing: events=[pointerdown,secondaryaction] active=mx-split-button>tail>host
+S in a focusable ancestor, gap: events=[pointerdown,click] active=wrap
+S in a focusable ancestor, beside: events=[pointerdown,click] active=wrap
+S in a focusable ancestor, focus(): mx-split-button>lead>host state=false
+S disabled, leading: events=[pointerdown] active=body
+S disabled, trailing: events=[pointerdown] active=body
+S disabled, gap: events=[pointerdown] active=body
+S disabled, beside: events=[pointerdown] active=body
+S disabled, focus(): f state=false
+S none on it, in a focusable ancestor, leading: events=[] active=wrap
+S none on it, in a focusable ancestor, trailing: events=[] active=wrap
+S none on it, in a focusable ancestor, gap: events=[] active=wrap
+S none on it, in a focusable ancestor, beside: events=[] active=wrap
+S none on it, in a focusable ancestor, focus(): mx-split-button>lead>host state=false
+S none on it, Enter on the focused leading button: events=[click] active=mx-split-button>lead>host state=true
+S none taken off again, a press on trailing: events=[pointerdown,secondaryaction] active=mx-split-button>tail>host state=false
+S delegatesFocus=false tabIndex=-1
+== firefox: the same
+== webkit: the same
+
+#### ../../owner-review-2026-12-21/probes/split-button-press, the architect's
+== chromium
+P none on the host, leading: events=[] active=body
+P none on the host, trailing: events=[] active=body
+P none on the host, gap: events=[] active=body
+P none on the host, beside: events=[] active=body
+P none on an ancestor, leading: events=[] active=body
+P none on an ancestor, trailing: events=[] active=body
+P none on an ancestor, gap: events=[] active=body
+P none on an ancestor, beside: events=[] active=body
+P none on an ancestor, auto on the host, leading: events=[pointerdown,click] active=mx-split-button>lead>host
+P none on an ancestor, auto on the host, trailing: events=[pointerdown,secondaryaction] active=mx-split-button>tail>host
+P none on an ancestor, auto on the host, gap: events=[pointerdown,click] active=body
+P none on an ancestor, auto on the host, beside: events=[pointerdown,click] active=body
+P no rule of the page, leading: events=[pointerdown,click] active=mx-split-button>lead>host
+P no rule of the page, trailing: events=[pointerdown,secondaryaction] active=mx-split-button>tail>host
+P no rule of the page, gap: events=[pointerdown,click] active=body
+P no rule of the page, beside: events=[pointerdown,click] active=body
+I gap in a list item: click targets=[mx-split-button] active=mx-list-button-item>host
+F focus(): mx-split-button>lead>host
+F Tab: mx-split-button>lead>host host :focus=true :focus-within=true state=true
+M showModal(), split button first: mx-split-button>lead>host
+M showModal(), autofocus on the split button: first
+L press on its label: body
+A mx-list-button-item, none on the item, a native button: item, then action: [mx-list-button-item,/mx-list-button-item>host/,act] active=act
+A mx-list-button-item, none on the item, a span: item, then action: [mx-list-button-item,/mx-list-button-item>host/,act] active=mx-list-button-item>host
+A mx-list-button-item, none on the item, a connected group, its gap: item, then action: [mx-list-button-item,/mx-list-button-item>host/,act] active=mx-list-button-item>host
+A mx-list-button-item, none on an ancestor, a native button: item, then action: [mx-list-button-item,/mx-list-button-item>host/,act] active=act
+A mx-list-button-item, none on an ancestor, a span: item, then action: [mx-list-button-item,/mx-list-button-item>host/,act] active=mx-list-button-item>host
+A mx-list-button-item, none on an ancestor, a connected group, its gap: item, then action: [mx-list-button-item,/mx-list-button-item>host/,act] active=mx-list-button-item>host
+A mx-list-button-item, no rule of the page, a native button: item, then action: [mx-list-button-item,/mx-list-button-item>host/,act] active=act
+A mx-list-button-item, no rule of the page, a span: item, then action: [mx-list-button-item,/mx-list-button-item>host/,act] active=mx-list-button-item>host
+A mx-list-button-item, no rule of the page, a connected group, its gap: item, then action: [mx-list-button-item,/mx-list-button-item>host/,act] active=mx-list-button-item>host
+A mx-list-link-item, none on the item, a native button: item, then action: [mx-list-link-item,/mx-list-link-item>host/,act] active=act
+A mx-list-link-item, none on the item, a span: item, then action: [mx-list-link-item,/mx-list-link-item>host/,act] active=mx-list-link-item>host
+A mx-list-link-item, none on the item, a connected group, its gap: item, then action: [mx-list-link-item,/mx-list-link-item>host/,act] active=mx-list-link-item>host
+A mx-list-link-item, none on an ancestor, a native button: item, then action: [mx-list-link-item,/mx-list-link-item>host/,act] active=act
+A mx-list-link-item, none on an ancestor, a span: item, then action: [mx-list-link-item,/mx-list-link-item>host/,act] active=mx-list-link-item>host
+A mx-list-link-item, none on an ancestor, a connected group, its gap: item, then action: [mx-list-link-item,/mx-list-link-item>host/,act] active=mx-list-link-item>host
+A mx-list-link-item, no rule of the page, a native button: item, then action: [mx-list-link-item,/mx-list-link-item>host/,act] active=act
+A mx-list-link-item, no rule of the page, a span: item, then action: [mx-list-link-item,/mx-list-link-item>host/,act] active=mx-list-link-item>host
+A mx-list-link-item, no rule of the page, a connected group, its gap: item, then action: [mx-list-link-item,/mx-list-link-item>host/,act] active=mx-list-link-item>host
+== firefox, the lines that differ
+M showModal(), split button first: second
+== webkit, the lines that differ
+M showModal(), split button first: second
+
+#### probes/focus-and-pointer, the feature proof's
+== chromium
+A button: plain tab open=true | plain click at once open=false | rich tab open=true | rich click at once open=false
+A mx-checkbox: plain tab open=true | plain click at once open=false | rich tab open=true | rich click at once open=false
+A mx-radio: plain tab open=true | plain click at once open=false | rich tab open=true | rich click at once open=false
+A mx-switch: plain tab open=true | plain click at once open=false | rich tab open=true | rich click at once open=false
+A mx-select: plain tab open=true | plain click at once open=false | rich tab open=true | rich click at once open=false
+A2 rich tooltips that a click opened at once: []
+B none on the host mx-button: / active=body
+B none on the host mx-connected-button-group: / / active=body
+B none on the host mx-split-button: / / active=body
+B none on an ancestor mx-button: / active=body
+B none on an ancestor mx-connected-button-group: / / active=body
+B none on an ancestor mx-split-button: / / active=body
+B auto mx-button: pointerdown click / active=mx-button
+B auto mx-connected-button-group: pointerdown click / pointerdown click / active=mx-button
+B auto mx-split-button: pointerdown click / pointerdown secondaryaction / active=mx-split-button
+C list item actions, gap press: events=[click target=mx-split-button] active=mx-list-button-item hit=mx-split-button
+C overlay without pointer-events of its own, hit at gap, beside: mx-split-button,mx-split-button
+D mx-button: s=1 r=1 | moveBefore s=1 r=1 | s=1 r=1 | removed s=0 r=0 | back s=0 r=0 | focus() s=1 r=1 | ancestor removed s=0 r=0
+D mx-split-button: s=1 r=1 | moveBefore s=1 r=1 | s=1 r=1 | removed s=0 r=0 | back s=0 r=0 | focus() s=1 r=1 | ancestor removed s=0 r=0
+D mx-text-field: s=1 r=1 | moveBefore s=1 r=1 | s=1 r=1 | removed s=0 r=0 | back s=0 r=0 | focus() s=1 r=1 | ancestor removed s=0 r=0
+D split inner moves: lead s=1 r=1 own truefalse | tail s=1 r=1 own falsetrue | press lead s=0 r=0 own falsefalse | press tail s=0 r=0 | key s=1 r=1
+D chip: s=1 r=1 | removeonly at once s=1 r=1 | after 4 frames s=0 r=0 | removeonly tab s=1 r=1
+E press .lead: fired=[click] focus=lead
+E press .tail: fired=[secondaryaction] focus=tail
+== firefox, the lines that differ
+D split inner moves: lead s=1 r=1 own truefalse | tail s=1 r=1 own falsetrue | press lead s=0 r=0 own falsefalse | press tail s=0 r=0 | key s=0 r=0
+== webkit, the lines that differ
+D mx-button: s=1 r=1 | no moveBefore | removed s=0 r=0 | back s=0 r=0 | focus() s=1 r=1 | ancestor removed s=0 r=0
+D mx-split-button: s=1 r=1 | no moveBefore | removed s=0 r=0 | back s=0 r=0 | focus() s=1 r=1 | ancestor removed s=0 r=0
+D mx-text-field: s=1 r=1 | no moveBefore | removed s=0 r=0 | back s=0 r=0 | focus() s=1 r=1 | ancestor removed s=0 r=0
+D split inner moves: lead s=1 r=1 own truefalse | tail s=1 r=1 own falsetrue | press lead s=0 r=0 own falsefalse | press tail s=0 r=0 | key s=0 r=0
+
+#### probes/list-item-and-hover, the feature proof's
+== chromium
+B2 none on an ancestor, list item without actions: clicks=[]
+B2 none on an ancestor, list item with actions: clicks=[mx-list-button-item,button]
+F hover leading button (group ends 0px after the trailing button): open=true
+F hover gap (group ends 0px after the trailing button): open=true
+F hover beside (group ends 0px after the trailing button): open=false
+== firefox: the same
+== webkit: the same
+
+#### probes/click-openings, the feature proof's
+== chromium
+G plain opened by the click: [mx-text-field(open,closed end open=false) mx-multiline-text-field(open,closed end open=false)] none: 27
+G rich opened by the click: [mx-text-field(open,closed end open=false) mx-multiline-text-field(open,closed end open=false)] none: 27
+== firefox: the same
+== webkit: the same
+
+The 40 lines of split-button-press equal those of the form "ruled" in the architect's readings
+(checks/split-button-press.txt), in each engine.
+
+#### probes/split-button-focus, this recheck's, with split-button.ts and its sheet as at b284ab5dc: the lines that differ from the head
+== chromium
+S a text field has focus, focus(): f>input txt state=false
+S in a focusable ancestor, focus(): f state=false
+S none on it, in a focusable ancestor, focus(): f state=false
+S none on it, Enter on the focused leading button: events=[click] active=mx-split-button>lead>host state=false
+== firefox
+S a text field has focus, focus(): f>input txt state=false
+S in a focusable ancestor, focus(): f state=false
+S none on it, in a focusable ancestor, focus(): f state=false
+S none on it, Enter on the focused leading button: events=[click] active=mx-split-button>lead>host state=false
+== webkit
+S a text field has focus, focus(): f>input txt state=false
+S in a focusable ancestor, focus(): f state=false
+S none on it, in a focusable ancestor, focus(): f state=false
+S none on it, Enter on the focused leading button: events=[click] active=mx-split-button>lead>host state=false
+
+#### ../../owner-review-2026-12-21/probes/split-button-press, the architect's, with split-button.ts and its sheet as at b284ab5dc: the lines that differ from the head
+== chromium
+F focus(): body
+F Tab: mx-split-button>lead>host host :focus=true :focus-within=true state=false
+== firefox
+F focus(): body
+F Tab: mx-split-button>lead>host host :focus=true :focus-within=true state=false
+== webkit
+F focus(): body
+F Tab: mx-split-button>lead>host host :focus=true :focus-within=true state=false

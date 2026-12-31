@@ -3,10 +3,10 @@ import type { ContentEntry } from '../content.ts';
 const entry: ContentEntry = {
   summary:
     'Snackbars show a short message about a process at the bottom of the window, with an optional action.',
-  preview: `<mx-card variant="elevated">
+  preview: `<mx-snackbar>
   Email archived
-  <mx-button color="text">Undo</mx-button>
-</mx-card>`,
+  <mx-button slot="action" color="text">Undo</mx-button>
+</mx-snackbar>`,
   playground: {
     subject: 'mx-snackbar',
     markup: `<mx-snackbar>

@@ -1,0 +1,32 @@
+# First contentful paint in ms, scripts disabled and fonts held, as FN3 reads it.
+# head: bf2c0ec22, main: 8bbc48fc7, both built here, 20 readings each, interleaved.
+
+chromium 158.0.8127.18 load 24.6
+components/ head                               n 20 min 200 median 280 p90 336 max 416 over1000 0
+components/ main                               n 20 min 192 median 268 p90 348 max 644 over1000 0
+spec/components/navigation-rail/ head          n 20 min 164 median 248 p90 468 max 524 over1000 0
+spec/components/navigation-rail/ main          n 20 min 168 median 232 p90 432 max 440 over1000 0
+get-started/ head                              n 20 min 156 median 212 p90 316 max 368 over1000 0
+get-started/ main                              n 20 min 160 median 184 p90 340 max 428 over1000 0
+load 20.1
+
+firefox 159.0 load 19.4
+components/ head                               n 20 min 110 median 195 p90 390 max 470 over1000 0
+components/ main                               n 20 min 128 median 188 p90 319 max 424 over1000 0
+spec/components/navigation-rail/ head          n 20 min 189 median 286 p90 428 max 516 over1000 0
+spec/components/navigation-rail/ main          n 20 min 163 median 278 p90 426 max 661 over1000 0
+get-started/ head                              n 20 min 104 median 153 p90 300 max 373 over1000 0
+get-started/ main                              n 20 min 82 median 162 p90 232 max 263 over1000 0
+load 17.4
+
+webkit 27.2 load 17.4
+components/ head                               n 20 min 244 median 475 p90 601 max 853 over1000 0
+components/ main                               n 20 min 328 median 464 p90 616 max 760 over1000 0
+spec/components/navigation-rail/ head          n 20 min 209 median 345 p90 448 max 475 over1000 0
+spec/components/navigation-rail/ main          n 20 min 234 median 327 p90 489 max 521 over1000 0
+get-started/ head                              n 20 min 128 median 230 p90 417 max 510 over1000 0
+get-started/ main                              n 20 min 157 median 220 p90 331 max 411 over1000 0
+load 17.1
+
+# Bytes of the built page: components/ 1339412 on main and 1342860 on the head;
+# spec/components/navigation-rail/ 458241 and get-started/ 537805 on both.

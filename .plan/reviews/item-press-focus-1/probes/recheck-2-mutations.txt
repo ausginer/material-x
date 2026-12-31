@@ -1,0 +1,216 @@
+# The mutations of the second recheck of RD-234, each a diff of packages/material-x/src/list/ListInteractiveItemCore.ts at 190586723, applied alone.
+
+#### 00-cancelled-whatever-takes-focus
+@@ -217,3 +217,3 @@
+       if (elements.some(takesFocus)) {
+-        passOverTarget();
++        event.preventDefault();
+       } else {
+
+#### 01-list-without-ahref
+@@ -57,3 +57,3 @@
+ const FOCUSABLE =
+-  'a[href],button,input,select,textarea,summary,[tabindex],:read-write';
++  'button,input,select,textarea,summary,[tabindex],:read-write';
+
+#### 02-list-without-button
+@@ -57,3 +57,3 @@
+ const FOCUSABLE =
+-  'a[href],button,input,select,textarea,summary,[tabindex],:read-write';
++  'a[href],input,select,textarea,summary,[tabindex],:read-write';
+
+#### 03-list-without-input
+@@ -57,3 +57,3 @@
+ const FOCUSABLE =
+-  'a[href],button,input,select,textarea,summary,[tabindex],:read-write';
++  'a[href],button,select,textarea,summary,[tabindex],:read-write';
+
+#### 04-list-without-select
+@@ -57,3 +57,3 @@
+ const FOCUSABLE =
+-  'a[href],button,input,select,textarea,summary,[tabindex],:read-write';
++  'a[href],button,input,textarea,summary,[tabindex],:read-write';
+
+#### 05-list-without-textarea
+@@ -57,3 +57,3 @@
+ const FOCUSABLE =
+-  'a[href],button,input,select,textarea,summary,[tabindex],:read-write';
++  'a[href],button,input,select,summary,[tabindex],:read-write';
+
+#### 06-list-without-summary
+@@ -57,3 +57,3 @@
+ const FOCUSABLE =
+-  'a[href],button,input,select,textarea,summary,[tabindex],:read-write';
++  'a[href],button,input,select,textarea,[tabindex],:read-write';
+
+#### 07-list-without-tabindex
+@@ -57,3 +57,3 @@
+ const FOCUSABLE =
+-  'a[href],button,input,select,textarea,summary,[tabindex],:read-write';
++  'a[href],button,input,select,textarea,summary,:read-write';
+
+#### 08-list-without-read-write
+@@ -57,3 +57,3 @@
+ const FOCUSABLE =
+-  'a[href],button,input,select,textarea,summary,[tabindex],:read-write';
++  'a[href],button,input,select,textarea,summary,[tabindex]';
+
+#### 09-list-without-delegating-root
+@@ -68,5 +68,3 @@
+     !element.matches(DISABLED) &&
+-    (element.matches(FOCUSABLE) ||
+-      (!!element.shadowRoot?.delegatesFocus &&
+-        [...element.shadowRoot.querySelectorAll('*')].some(takesFocus)))
++    element.matches(FOCUSABLE)
+   );
+
+#### 10-disabled-attribute-counted-again
+@@ -67,3 +67,3 @@
+   return (
+-    !element.matches(DISABLED) &&
++    !element.matches(`${DISABLED},[disabled]`) &&
+     (element.matches(FOCUSABLE) ||
+
+#### 11-takesFocus-does-not-read-disabled
+@@ -67,3 +67,3 @@
+   return (
+-    !element.matches(DISABLED) &&
++    true &&
+     (element.matches(FOCUSABLE) ||
+
+#### 12-not-inert-in-pointerdown
+@@ -217,3 +217,3 @@
+       if (elements.some(takesFocus)) {
+-        passOverTarget();
++
+       } else {
+
+#### 13-inert-for-every-press
+@@ -189,3 +189,3 @@
+         event.preventDefault();
+-      } else if (event.composedPath().includes(actions)) {
++      } else {
+         passOverTarget();
+
+#### 14-whole-path
+@@ -205,3 +205,2 @@
+       const elements = path
+-        .slice(0, Math.max(0, path.indexOf(actions)))
+         .filter((node) => node instanceof Element);
+
+#### 15-no-Math-max
+@@ -205,3 +205,3 @@
+       const elements = path
+-        .slice(0, Math.max(0, path.indexOf(actions)))
++        .slice(0, path.indexOf(actions))
+         .filter((node) => node instanceof Element);
+
+#### 16-fieldset-something-disabled
+@@ -210,3 +210,3 @@
+         !elements.some((node) =>
+-          node.matches(`${DISABLED},a[aria-disabled="true"]`),
++          node.matches(`:disabled,a[aria-disabled="true"]`),
+         )
+
+#### 17-disabled-not-cancelled
+@@ -219,3 +219,3 @@
+       } else {
+-        event.preventDefault();
++
+       }
+
+#### 18-every-pointerdown-cancelled
+@@ -204,2 +204,3 @@
+       const path = event.composedPath();
++      if (path.includes(actions)) { event.preventDefault(); return; }
+       const elements = path
+
+#### 19-never-inert
+@@ -174,3 +174,2 @@
+   const passOverTarget = () => {
+-    target.inert = true;
+     setTimeout(() => {
+
+#### 20-left-inert
+@@ -176,3 +176,2 @@
+     setTimeout(() => {
+-      target.inert = false;
+     });
+
+#### 21-inert-ends-in-microtask
+@@ -175,3 +175,3 @@
+     target.inert = true;
+-    setTimeout(() => {
++    queueMicrotask(() => {
+       target.inert = false;
+
+#### 22-mousedown-not-capture
+@@ -193,3 +193,2 @@
+     },
+-    { capture: true },
+   );
+
+#### 23-pointerdown-not-capture
+@@ -222,3 +222,2 @@
+     },
+-    { capture: true },
+   );
+
+#### 24-given-click-any-target
+@@ -232,4 +232,4 @@
+       if (
+-        ((event.isTrusted && event.detail > 0) || isGivenClick(event)) &&
+-        isOnSpace(event)
++        isGivenClick(event) ||
++        (event.isTrusted && event.detail > 0 && isOnSpace(event))
+       ) {
+
+#### 25-space-mousedown-not-cancelled
+@@ -188,3 +188,3 @@
+       if (isOnSpace(event)) {
+-        event.preventDefault();
++
+       } else if (event.composedPath().includes(actions)) {
+
+#### 26-root-counted-whatever-in-it
+@@ -69,4 +69,3 @@
+     (element.matches(FOCUSABLE) ||
+-      (!!element.shadowRoot?.delegatesFocus &&
+-        [...element.shadowRoot.querySelectorAll('*')].some(takesFocus)))
++      (!!element.shadowRoot?.delegatesFocus))
+   );
+
+#### 27-nested-root-not-looked-into
+@@ -70,3 +70,3 @@
+       (!!element.shadowRoot?.delegatesFocus &&
+-        [...element.shadowRoot.querySelectorAll('*')].some(takesFocus)))
++        [...element.shadowRoot.querySelectorAll('*')].some((n) => !n.matches(DISABLED) && n.matches(FOCUSABLE))))
+   );
+
+#### 28-disabled-link-not-disabled
+@@ -210,3 +210,3 @@
+         !elements.some((node) =>
+-          node.matches(`${DISABLED},a[aria-disabled="true"]`),
++          node.matches(DISABLED),
+         )
+
+#### 29-disabled-fieldset-tabindex-takes-none
+@@ -67,3 +67,3 @@
+   return (
+-    !element.matches(DISABLED) &&
++    !element.matches(':disabled') &&
+     (element.matches(FOCUSABLE) ||
+
+#### 30-any-aria-disabled-is-disabled
+@@ -210,3 +210,3 @@
+         !elements.some((node) =>
+-          node.matches(`${DISABLED},a[aria-disabled="true"]`),
++          node.matches(`${DISABLED},[aria-disabled="true"]`),
+         )
+
+#### 31-disabled-link-with-href-takes-none
+@@ -67,3 +67,3 @@
+   return (
+-    !element.matches(DISABLED) &&
++    !element.matches(`${DISABLED},a[aria-disabled="true"]`) &&
+     (element.matches(FOCUSABLE) ||

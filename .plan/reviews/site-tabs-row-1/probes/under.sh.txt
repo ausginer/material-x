@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+# under.sh <cores> <busy processes> <engine> <loads> <parallel> [mode]: the loads and the busy processes share those cores
+set -u
+cores=$1; busy=$2; shift 2
+pids=()
+for ((i = 0; i < busy; i++)); do taskset -c "$cores" bash -c 'while :; do :; done' & pids+=($!); done
+echo "== cores $cores, $busy busy processes: $*"
+SITE=<root>/packages/site timeout 280 taskset -c "$cores" node <S>/load.ts "$@"
+((busy)) && kill "${pids[@]}"
+wait 2>/dev/null

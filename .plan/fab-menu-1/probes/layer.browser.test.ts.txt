@@ -1,0 +1,128 @@
+import { expect, it } from 'vitest';
+import { commands, page, server, userEvent } from 'vitest/browser';
+import '../../src/fab-menu/fab-menu.ts';
+import '../../src/icon/icon.ts';
+import '../../src/select/option.ts';
+import '../../src/select/select.ts';
+import '../../src/tooltip/tooltip.ts';
+import '../../src/tooltip/rich-tooltip.ts';
+import { nextFrame } from '../browser.ts';
+const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
+const out: string[] = [];
+const log = (...a: unknown[]) => { out.push(a.join(' ')); };
+const save = () => commands.writeFile('__probe__/out-' + server.browser + '.txt', out.join('\n'));
+const ITEMS = '<mx-icon slot="icon">add</mx-icon><mx-fab-menu-item>Edit the page</mx-fab-menu-item><mx-fab-menu-item>Share</mx-fab-menu-item><mx-fab-menu-item>Archive</mx-fab-menu-item>';
+function refs(m: HTMLElement) {
+  const root = m.shadowRoot!; const q = (s: string) => root.querySelector<HTMLElement>(s)!;
+  return { m, root, surface: q('.surface'), layer: q('.layer'), close: q('.close') as HTMLButtonElement, fab: q('.fab'), impl: q('.fab').shadowRoot!.querySelector('button')!, items: [...m.querySelectorAll('mx-fab-menu-item')].map((i) => i.shadowRoot!.querySelector('button')!) };
+}
+function render(html: string) { document.body.innerHTML = html; return refs(document.querySelector('mx-fab-menu')!); }
+const active = () => { let a: Element | null = document.activeElement; const p: string[] = []; while (a) { p.push(a.id || a.className || a.localName); a = a.shadowRoot?.activeElement ?? null; } return p.join('>'); };
+const anims = (x: ReturnType<typeof refs>) => [x.root, x.fab.shadowRoot!, ...x.items.map((i) => i.getRootNode() as ShadowRoot)].flatMap((r) => r.getAnimations());
+const states = (x: ReturnType<typeof refs>) => 'open=' + x.surface.matches(':popover-open') + ' layer=' + x.layer.matches(':popover-open') + ' closing=' + x.m.matches(':state(closing)') + ' drawn=' + x.surface.checkVisibility() + ' fabOpacity=' + getComputedStyle(x.impl).opacity + ' fabVis=' + getComputedStyle(x.fab).visibility + ' expanded=' + x.fab.getAttribute('aria-expanded');
+
+for (const mode of ['', 'data-nolayer']) it('A clip and cover ' + mode, async () => {
+  const x = render('<div style="position:relative;overflow:hidden;width:260px;height:120px;transform:translate(0,0);margin:220px 0 0 60px;background:#eee"><mx-fab-menu aria-label="A" ' + mode + ' size="large" style="position:absolute;right:8px;bottom:8px">' + ITEMS + '</mx-fab-menu></div><div style="position:fixed;inset:0;z-index:10;pointer-events:none;background:#fc08"></div>');
+  await nextFrame(); await nextFrame(); await userEvent.click(x.impl); await wait(800);
+  await page.screenshot({ path: '__probe__/' + server.browser + '-' + (mode || 'layer') + '-open.png' });
+  x.close.click(); await nextFrame(); await nextFrame();
+  const list = anims(x); for (const a of list) { a.pause(); a.currentTime = 60; }
+  await nextFrame();
+  log('## A', mode || 'layer', states(x), 'anims', list.length, 'items', x.items.map((i) => Number(getComputedStyle(i).opacity).toFixed(2)).join('|'), 'close', JSON.stringify(x.close.getBoundingClientRect()), 'fab', JSON.stringify(x.impl.getBoundingClientRect()));
+  await page.screenshot({ path: '__probe__/' + server.browser + '-' + (mode || 'layer') + '-closing.png' });
+  for (const a of list) a.play();
+  await wait(900); log('end', states(x), 'focus', active()); await save();
+});
+it('B what opened above stays above', async () => {
+  const x = render('<mx-fab-menu aria-label="A" style="position:fixed;right:40px;bottom:40px">' + ITEMS + '</mx-fab-menu><div id="over" popover="manual" style="position:fixed;inset:auto 0 0 auto;margin:0;width:200px;height:150px;background:rgb(200,0,0)"></div>');
+  await nextFrame(); await userEvent.click(x.impl); await wait(700);
+  document.querySelector<HTMLElement>('#over')!.showPopover(); x.close.click(); await nextFrame(); await nextFrame();
+  const list = anims(x); for (const a of list) { a.pause(); a.currentTime = 60; } await nextFrame();
+  await page.screenshot({ path: '__probe__/' + server.browser + '-above-closing.png' });
+  for (const a of list) a.play(); await wait(900); log('## B end', states(x)); await save();
+});
+it('C ways to close', async () => {
+  for (const how of ['close', 'escape', 'item', 'outside', 'tab', 'shift-tab']) {
+    const x = render('<button id="before">b</button><mx-fab-menu aria-label="A" size="large" style="position:fixed;left:200px;top:400px">' + ITEMS + '</mx-fab-menu><button id="after">a</button>');
+    await nextFrame(); await userEvent.click(x.impl); await wait(700); const f0 = active();
+    const t0 = performance.now();
+    if (how === 'close') await userEvent.click(x.close); else if (how === 'escape') await userEvent.keyboard('{Escape}'); else if (how === 'item') await userEvent.click(x.items[1]!); else if (how === 'outside') await userEvent.click(document.querySelector('#before')!);
+    else if (how === 'tab') await userEvent.keyboard('{Tab}{Tab}{Tab}{Tab}'); else await userEvent.keyboard('{Shift>}{Tab}{/Shift}');
+    let frames = 0, both = 0, off = 0, mid = 0; let order = true;
+    const s1 = states(x), f1 = active();
+    while (x.m.matches(':state(closing)') && performance.now() - t0 < 3000) {
+      frames++; const c = x.close.getBoundingClientRect(), f = x.impl.getBoundingClientRect();
+      const fabDrawn = Number(getComputedStyle(x.impl).opacity) > 0;
+      if (fabDrawn && Math.abs(c.width - f.width) > 0.6) both++;
+      if (Math.abs(c.right - f.right) > 0.6 || Math.abs(c.top - f.top) > 0.6) off++;
+      if (c.width > 57 && c.width < 95) mid++;
+      const o = x.items.map((i) => Number(getComputedStyle(i).opacity)); if (o.some((v, i) => i && v < o[i - 1]! - 0.001)) order = false;
+      await nextFrame();
+    }
+    log('## C', how, '| opened focus', f0, '| after', s1, 'focus', f1, '| closing frames', frames, 'FAB drawn beside another size', both, 'corner off', off, 'between sizes', mid, 'furthest first', order, '| end', states(x), 'focus', active());
+  }
+  await save();
+});
+it('D reopen, removal', async () => {
+  const x = render('<div id="w"><mx-fab-menu aria-label="A" style="position:fixed;left:200px;top:400px">' + ITEMS + '</mx-fab-menu></div>');
+  await nextFrame(); await userEvent.click(x.impl); await wait(700); x.close.click(); await wait(100);
+  const r = x.impl.getBoundingClientRect(); log('## D hit while closing', document.elementFromPoint(r.x + 28, r.y + 28)?.localName);
+  await userEvent.click(x.impl); await wait(900); log('reopened', states(x), active());
+  const w = document.querySelector('#w')!; x.m.remove(); await wait(50); w.append(x.m); await wait(100); log('removed open', states(x));
+  await userEvent.click(x.impl); await wait(700); log('opens again', states(x)); x.close.click(); await wait(60); x.m.remove(); w.append(x.m); await wait(50); log('removed closing', states(x)); await userEvent.click(x.impl); await wait(700); log('opens again', states(x), active()); await save();
+});
+it('E in a popover and a dialog of the page', async () => {
+  const x = render('<div id="outer" popover style="width:300px;height:300px"><mx-fab-menu aria-label="A" style="position:absolute;right:8px;bottom:8px">' + ITEMS + '</mx-fab-menu></div>');
+  const outer = document.querySelector<HTMLElement>('#outer')!; outer.showPopover(); await nextFrame(); await userEvent.click(x.impl); await wait(700);
+  log('## E outer popover open', outer.matches(':popover-open'), states(x)); await userEvent.keyboard('{Escape}'); await wait(700); log('after Escape: outer', outer.matches(':popover-open'), states(x));
+  const y = render('<dialog id="d" style="width:300px;height:300px"><mx-fab-menu aria-label="A" style="position:absolute;right:8px;bottom:8px">' + ITEMS + '</mx-fab-menu></dialog>');
+  const d = document.querySelector<HTMLDialogElement>('#d')!; d.showModal(); await nextFrame(); await userEvent.click(y.impl); await wait(700); log('dialog', d.open, states(y)); await userEvent.keyboard('{Escape}'); await wait(700); log('after Escape: dialog', d.open, states(y)); await save();
+});
+it('F name and description', async () => {
+  const x = render('<div id="wrap" role="group" aria-label="W"><p id="n">Page name</p><p id="t">Page text</p><mx-fab-menu aria-labelledby="n" aria-describedby="t" style="position:fixed;left:200px;top:400px">' + ITEMS + '</mx-fab-menu></div>');
+  await nextFrame(); await nextFrame();
+  const flat = async () => { if (server.browser !== 'chromium') return ''; const t = await commands.readAccessibilityTree('#wrap'); const r: string[] = []; const walk = (n: any) => { if (n.role === 'button') r.push(n.name + ' / ' + n.description + ' / ' + JSON.stringify(n.properties)); n.children.forEach(walk); }; walk(t); return r.join(' || '); };
+  const rd = () => 'impl ' + x.impl.ariaLabelledByElements?.map((e) => e.id) + '/' + x.impl.ariaDescribedByElements?.map((e) => e.id) + ' close ' + x.close.ariaLabelledByElements?.map((e) => e.id) + '/' + x.close.ariaDescribedByElements?.map((e) => e.id);
+  log('## F closed', rd(), await flat()); await userEvent.click(x.impl); await wait(700); log('open', rd(), await flat());
+  for (const tag of ['mx-tooltip', 'mx-rich-tooltip']) {
+    const y = render('<div id="wrap" role="group" aria-label="W"><' + tag + ' style="position:fixed;left:200px;top:400px"><mx-fab-menu aria-label="Create">' + ITEMS + '</mx-fab-menu><span slot="supporting-text">Tip text</span></' + tag + '></div>');
+    await nextFrame(); await nextFrame(); log(tag, 'impl', y.impl.ariaDescribedByElements?.map((e) => e.textContent), 'close', y.close.ariaDescribedByElements?.map((e) => e.textContent), await flat());
+  }
+  await save();
+});
+it('G a tooltip around it', async () => {
+  const make = () => { const x = render('<button id="before" style="position:fixed;left:0;top:0">b</button><mx-tooltip style="position:fixed;left:150px;top:400px"><mx-fab-menu aria-label="Create">' + ITEMS + '</mx-fab-menu><span slot="supporting-text">Tip text of it</span></mx-tooltip><button id="after" style="position:fixed;left:0;top:700px">a</button>'); const tip = document.querySelector('mx-tooltip')!.shadowRoot!.querySelector<HTMLElement>('[popover]')!; return { ...x, tip }; };
+  const tipOn = (x: ReturnType<typeof make>) => x.tip.matches(':popover-open') + ' ' + (x.tip.matches(':popover-open') ? (() => { const r = x.tip.getBoundingClientRect(); const over = [x.close, ...x.items].map((e, i) => { const b = e.getBoundingClientRect(); return b.left < r.right && r.left < b.right && b.top < r.bottom && r.top < b.bottom ? i : -1; }).filter((i) => i >= 0); return 'covers ' + JSON.stringify(over); })() : '');
+  let x = make(); await nextFrame(); await userEvent.hover(x.impl); await wait(500); log('## G hover: tip', tipOn(x));
+  await userEvent.click(x.impl); await wait(800); log('pressed: menu', states(x), 'tip', tipOn(x)); await userEvent.hover(x.items[0]!); await wait(600); log('pointer on an item: tip', tipOn(x)); await page.screenshot({ path: '__probe__/' + server.browser + '-tooltip-mouse.png' });
+  await userEvent.keyboard('{Escape}'); await wait(100); log('Escape 1: open', x.surface.matches(':popover-open'), 'tip', tipOn(x)); await userEvent.keyboard('{Escape}'); await wait(100); log('Escape 2: open', x.surface.matches(':popover-open'), 'tip', tipOn(x));
+  await userEvent.hover(document.querySelector('#after')!); await wait(1700);
+  x = make(); await nextFrame(); document.querySelector<HTMLElement>('#before')!.focus(); await userEvent.keyboard('{Tab}'); await wait(300); log('Tab to it: focus', active(), 'state', x.m.matches(':state(focus-visible)'), 'tip', tipOn(x));
+  await userEvent.keyboard('{Enter}'); await wait(800); log('Enter: open', x.surface.matches(':popover-open'), 'focus', active(), 'state', x.m.matches(':state(focus-visible)'), 'tip', tipOn(x)); await page.screenshot({ path: '__probe__/' + server.browser + '-tooltip-key.png' });
+  await userEvent.keyboard('{Tab}'); await wait(1700); log('Tab to an item, 1.7s: focus', active(), 'state', x.m.matches(':state(focus-visible)'), 'tip', tipOn(x));
+  await userEvent.keyboard('{Escape}'); await wait(800); log('Escape: open', x.surface.matches(':popover-open'), 'focus', active(), 'tip', tipOn(x)); await save();
+});
+it('I pointer enters an item of a menu that a key opened', async () => {
+  const x = render('<button id="before" style="position:fixed;left:0;top:0">b</button><mx-tooltip style="position:fixed;left:150px;top:400px"><mx-fab-menu aria-label="Create">' + ITEMS + '</mx-fab-menu><span slot="supporting-text">Tip text of it</span></mx-tooltip>');
+  const tip = () => document.querySelector('mx-tooltip')!.shadowRoot!.querySelector<HTMLElement>('[popover]')!;
+  await userEvent.hover(document.querySelector('#before')!); await nextFrame(); document.querySelector<HTMLElement>('#before')!.focus(); await userEvent.keyboard('{Tab}{Enter}'); await wait(700); log('## I open', x.surface.matches(':popover-open'), 'tip', tip().matches(':popover-open'));
+  await userEvent.hover(x.items[1]!); await wait(600); log('pointer on an item: tip', tip().matches(':popover-open'), JSON.stringify(tip().getBoundingClientRect()), 'item', JSON.stringify(x.items[2]!.getBoundingClientRect())); await page.screenshot({ path: '__probe__/' + server.browser + '-tooltip-item.png' });
+  await userEvent.keyboard('{Escape}'); await wait(100); log('Escape: tip', tip().matches(':popover-open'), 'open', x.surface.matches(':popover-open'));
+  await userEvent.hover(document.querySelector('#before')!); await wait(1700);
+  document.body.innerHTML = '<button id="before" style="position:fixed;left:0;top:0">b</button><mx-tooltip style="position:fixed;left:150px;top:300px"><mx-select aria-label="S"><mx-option value="1">One</mx-option><mx-option value="2">Two</mx-option></mx-select><span slot="supporting-text">Tip text of it</span></mx-tooltip>';
+  await nextFrame(); document.querySelector<HTMLElement>('#before')!.focus(); await userEvent.keyboard('{Tab}{Enter}'); await wait(700); log('mx-select open, tip', tip().matches(':popover-open')); await userEvent.hover(document.querySelectorAll('mx-option')[1]!); await wait(600); log('pointer on an option: tip', tip().matches(':popover-open')); await save();
+});
+it('J focus-within and the reveal', async () => {
+  const x = render('<mx-fab-menu aria-label="A" style="position:fixed;left:200px;top:400px">' + ITEMS + '</mx-fab-menu>');
+  await nextFrame(); await userEvent.click(x.impl); await wait(500);
+  log('## J close focused: popover', x.surface.matches(':focus-within'), 'host', x.m.matches(':focus-within')); await userEvent.keyboard('{Tab}'); log('item focused: popover', x.surface.matches(':focus-within'), 'host', x.m.matches(':focus-within'), 'focus', active()); await save();
+});
+it('H directions', async () => {
+  for (const [pd, wd] of [['ltr', 'ltr'], ['rtl', 'rtl'], ['ltr', 'rtl'], ['rtl', 'ltr']] as const) for (const size of ['regular', 'large']) {
+    document.documentElement.dir = pd;
+    const x = render('<div dir="' + wd + '"><mx-fab-menu size="' + size + '" aria-label="A" style="position:fixed;left:200px;top:400px">' + ITEMS + '</mx-fab-menu></div>'); await nextFrame(); await userEvent.click(x.impl); await wait(600);
+    const d = () => { const c = x.close.getBoundingClientRect(), f = x.impl.getBoundingClientRect(); return (wd === 'rtl' ? c.left - f.left : c.right - f.right).toFixed(1) + ',' + (c.top - f.top).toFixed(1); };
+    const o = d(); x.close.click(); await wait(60); const closing = d(); log('## H', pd, wd, size, 'open', o, 'closing', closing);
+  }
+  document.documentElement.removeAttribute('dir'); await save(); expect(out.length).toBeGreaterThan(5);
+});

@@ -1,0 +1,46 @@
+The three rows of #1263 in packages/site/tests/rows/components.node.test.ts, on
+the build with the repair. Each mutation is written into the script in the built
+page of Buttons, dist/components/buttons/index.html:
+
+- "the hold by its position": rule.previousElementSibling.previousElementSibling
+  in place of the lookup of holdId;
+- "the section's style by its position": document.currentScript.previousElementSibling
+  in place of the lookup of ruleId.
+
+engine | mutation | address | result
+chromium | none (the repair) | the bare address | passed
+chromium | none (the repair) | #tokens | passed
+chromium | none (the repair) | #accessibility-title | passed
+chromium | the hold by its position | the bare address | failed
+chromium | the hold by its position | #tokens | failed
+chromium | the hold by its position | #accessibility-title | failed
+chromium | the section's style by its position | the bare address | failed
+chromium | the section's style by its position | #tokens | failed
+chromium | the section's style by its position | #accessibility-title | failed
+chromium | both by their position, as before | the bare address | failed
+chromium | both by their position, as before | #tokens | failed
+chromium | both by their position, as before | #accessibility-title | failed
+firefox | none (the repair) | the bare address | passed
+firefox | none (the repair) | #tokens | passed
+firefox | none (the repair) | #accessibility-title | passed
+firefox | the hold by its position | the bare address | failed
+firefox | the hold by its position | #tokens | failed
+firefox | the hold by its position | #accessibility-title | failed
+firefox | the section's style by its position | the bare address | failed
+firefox | the section's style by its position | #tokens | failed
+firefox | the section's style by its position | #accessibility-title | failed
+firefox | both by their position, as before | the bare address | failed
+firefox | both by their position, as before | #tokens | failed
+firefox | both by their position, as before | #accessibility-title | failed
+webkit | none (the repair) | the bare address | passed
+webkit | none (the repair) | #tokens | passed
+webkit | none (the repair) | #accessibility-title | passed
+webkit | the hold by its position | the bare address | failed
+webkit | the hold by its position | #tokens | failed
+webkit | the hold by its position | #accessibility-title | failed
+webkit | the section's style by its position | the bare address | failed
+webkit | the section's style by its position | #tokens | failed
+webkit | the section's style by its position | #accessibility-title | failed
+webkit | both by their position, as before | the bare address | failed
+webkit | both by their position, as before | #tokens | failed
+webkit | both by their position, as before | #accessibility-title | failed

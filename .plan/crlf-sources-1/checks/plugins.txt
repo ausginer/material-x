@@ -1,0 +1,365 @@
+$ bash probes/plugins.sh.txt <repository>   (at be900149d, on Linux, 2026-12-23)
+
+lf: built, sources  792 w/lf 
+crlf: built, sources  792 w/crlf 
+
+## The built files
+packages/core {
+ "files": 93,
+ "same": 62,
+ "sameNorm": 23,
+ "missing": [],
+ "diff": 0,
+ "crInJs": 0,
+ "crInDts": 0,
+ "mapDiff": 8
+} 
+DIFF  
+MAPDIFF traits/checkable.js.map (mappings) traits/disableable.js.map (mappings) traits/linkable.js.map (mappings) traits/nameable.js.map (mappings) traits/selectable.js.map (mappings) traits/typeable.js.map (mappings) traits/validatable.js.map (mappings) traits/valuable.js.map (mappings) 
+ESC  
+CR 
+packages/tproc {
+ "files": 47,
+ "same": 31,
+ "sameNorm": 16,
+ "missing": [],
+ "diff": 0,
+ "crInJs": 1,
+ "crInDts": 0,
+ "mapDiff": 0
+} 
+DIFF  
+MAPDIFF  
+ESC  
+CR default-theme.json
+packages/macros {
+ "files": 15,
+ "same": 11,
+ "sameNorm": 4,
+ "missing": [],
+ "diff": 0,
+ "crInJs": 0,
+ "crInDts": 0,
+ "mapDiff": 0
+} 
+DIFF  
+MAPDIFF  
+ESC  
+CR 
+packages/vite-traits-plugin {
+ "files": 3,
+ "same": 2,
+ "sameNorm": 1,
+ "missing": [],
+ "diff": 0,
+ "crInJs": 0,
+ "crInDts": 0,
+ "mapDiff": 0
+} 
+DIFF  
+MAPDIFF  
+ESC  
+CR 
+packages/vite-custom-element-assets {
+ "files": 25,
+ "same": 17,
+ "sameNorm": 8,
+ "missing": [],
+ "diff": 0,
+ "crInJs": 0,
+ "crInDts": 0,
+ "mapDiff": 0
+} 
+DIFF  
+MAPDIFF  
+ESC  
+CR 
+packages/material-x {
+ "files": 659,
+ "same": 394,
+ "sameNorm": 254,
+ "missing": [],
+ "diff": 1,
+ "crInJs": 0,
+ "crInDts": 0,
+ "mapDiff": 10,
+ "escaped": 1
+} 
+DIFF custom-elements.json 
+MAPDIFF button/ButtonCore.js.map (mappings) chip/input-chip.js.map (mappings) dialog/dialog.js.map (mappings) list/useSortable.js.map (mappings) menu/menu.js.map (mappings) progress-indicator/ProgressIndicatorCore.js.map (mappings) search/search-view.js.map (mappings) snackbar/snackbar.js.map (mappings) text-field/TextFieldCore.js.map (mappings) tooltip/rich-tooltip.js.map (mappings) 
+ESC custom-elements.json 
+CR 
+
+## The mappings that differ
+packages/core/traits/checkable.js.map {"only in CRLF, at the end of a line":22}
+packages/core/traits/disableable.js.map {"only in CRLF, at the end of a line":22}
+packages/core/traits/linkable.js.map {"only in CRLF, at the end of a line":37}
+packages/core/traits/nameable.js.map {"only in CRLF, at the end of a line":22}
+packages/core/traits/selectable.js.map {"only in CRLF, at the end of a line":22}
+packages/core/traits/typeable.js.map {"only in CRLF, at the end of a line":22}
+packages/core/traits/validatable.js.map {"only in CRLF, at the end of a line":37}
+packages/core/traits/valuable.js.map {"only in CRLF, at the end of a line":22}
+packages/material-x/button/ButtonCore.js.map {"only in CRLF, at the end of a line":10}
+packages/material-x/chip/input-chip.js.map {"only in CRLF, at the end of a line":37}
+packages/material-x/dialog/dialog.js.map {"only in CRLF, at the end of a line":52}
+packages/material-x/list/useSortable.js.map {"same line, one column further, at the line end":1}
+packages/material-x/menu/menu.js.map {"same line, one column further, at the line end":1}
+packages/material-x/progress-indicator/ProgressIndicatorCore.js.map {"same line, one column further, at the line end":2}
+packages/material-x/search/search-view.js.map {"only in CRLF, at the end of a line":37,"same line, one column further, at the line end":2}
+packages/material-x/snackbar/snackbar.js.map {"only in CRLF, at the end of a line":37}
+packages/material-x/text-field/TextFieldCore.js.map {"same line, one column further, at the line end":1}
+packages/material-x/tooltip/rich-tooltip.js.map {"only in CRLF, at the end of a line":22}
+all {"only in CRLF, at the end of a line":401,"same line, one column further, at the line end":7}
+
+## macros: its tests, with LF
+ Test Files  5 passed (5)
+      Tests  280 passed (280)
+## macros: its tests, with each file that they write in CRLF
+ Test Files  5 passed (5)
+      Tests  280 passed (280)
+files written with CRLF: 1284
+## macros: each call of its functions, a second time with CRLF
+       0 expandModule: characters mapped to ANOTHER place
+   53207 expandModule: characters mapped to the same place
+      48 expandModule: error same
+     214 expandModule: none same
+      34 expandModule: text same
+     164 expandModule: text, 1 empty line(s) more with CRLF
+      24 expandModule: text, 2 empty line(s) more with CRLF
+
+## vite-traits-plugin: its tests, with LF
+ Test Files  13 passed (13)
+      Tests  370 passed (370)
+## vite-traits-plugin: its tests, with each file that they write in CRLF
+ FAIL  |node| tests/declarations.node.test.ts:284 > the plugin's load stage > should move export before the decorators in a build
+ FAIL  |node| tests/declarations.node.test.ts:303 > the plugin's load stage > should give each load of one id the text it read
+ FAIL  |node| tests/trait-place.node.test.ts:646 > a build's diagnostic in the component's own module (#942) > should have the offset and print the line of a base's static, for a module that nothing changed
+- 133
++ 136
+ FAIL  |node| tests/trait-place.node.test.ts:646 > a build's diagnostic in the component's own module (#942) > should have the offset and print the line of a base's static, for a module after its @attribute accessors, on their line
+- 466
++ 473
+ FAIL  |node| tests/trait-place.node.test.ts:646 > a build's diagnostic in the component's own module (#942) > should have the offset and print the line of a base's static, for a module after a documented trait's decorator, on the line of its export
+- 403
++ 411
+ FAIL  |node| tests/trait-place.node.test.ts:666 > a build's diagnostic in the component's own module (#942) > should be at the place in the file as written of a trait's member, after accessors
+-   "pos": 473,
++   "pos": 480,
+ FAIL  |node| tests/trait-place.node.test.ts:666 > a build's diagnostic in the component's own module (#942) > should be at the place in the file as written of attribute-accessor, after accessors
+-   "pos": 563,
++   "pos": 570,
+ FAIL  |node| tests/trait-place.node.test.ts:666 > a build's diagnostic in the component's own module (#942) > should be at the place in the file as written of attribute-decorator, after accessors
+-   "pos": 574,
++   "pos": 581,
+ FAIL  |node| tests/trait-place.node.test.ts:689 > a build's diagnostic in the component's own module (#942) > should be at the composition in the file as written, for a static that two traits supply
+-     "pos": 567,
++     "pos": 575,
+ FAIL  |node| tests/trait-place.node.test.ts:1026 > a build's diagnostic by what the host's map has of the module (#942) > should have the line and the frame in Vite's build of a module imported with a query
+-       "pos": 133,
++       "pos": 136,
+ Test Files  2 failed | 11 passed (13)
+      Tests  10 failed | 360 passed (370)
+files written with CRLF: 261
+## vite-traits-plugin: each call of its functions, a second time with CRLF
+       0 flattenModule: characters mapped to ANOTHER place
+   65033 flattenModule: characters mapped to the same place
+     152 flattenModule: error same
+      29 flattenModule: error-other same
+       9 flattenModule: none same
+      74 flattenModule: text same
+      11 flattenModule: warnings same
+       0 lowerAttributes: characters mapped to ANOTHER place
+  106503 lowerAttributes: characters mapped to the same place
+      51 lowerAttributes: error same
+     250 lowerAttributes: none same
+     145 lowerAttributes: text same
+       0 moveExportBeforeDecorators: characters mapped to ANOTHER place
+   12666 moveExportBeforeDecorators: characters mapped to the same place
+      64 moveExportBeforeDecorators: none same
+      23 moveExportBeforeDecorators: text same
+
+## vite-custom-element-assets: its tests, with LF
+ Test Files  3 passed (3)
+      Tests  57 passed (57)
+## vite-custom-element-assets: its tests, with each file that they write in CRLF
+ Test Files  3 passed (3)
+      Tests  57 passed (57)
+files written with CRLF: 54
+## vite-custom-element-assets: each call of its functions, a second time with CRLF
+       4 compileCSS: error same
+       2 compileCSS: text same
+      16 compileHTML: text same
+      10 includeHTML: error same
+      16 includeHTML: text same
+
+## Through the hosts
+ERROR crlf | macro in the module | rolldown | same
+    {"message":"[bind-target] @bind stands only on an instance method with a body and a key that is not computed","pos":84}
+ERROR crlf | macro in the module | vite build | same
+    {"message":"[bind-target] @bind stands only on an instance method with a body and a key that is not computed","pos":84}
+ERROR crlf | macro in the module | vite dev | same
+    {"message":"[bind-target] @bind stands only on an instance method with a body and a key that is not computed","pos":84,"loc":[7,2],"frame":"5  |    x = 1;\n6  |  \n7  |    @bind\n   |    ^\n8  |    get y() {\n9  |      return 1;"}
+ERROR crlf | trait, own module | rolldown | same
+    {"message":"trait-flattener (trait-member): T: a trait has no static block","pos":187,"loc":[9,2],"frame":" 7 |   ok() {}\n 8 | \n 9 |   static {}\n   |   ^\n10 | }\n11 | "}
+ERROR crlf | trait, own module | vite build | same
+    {"message":"trait-flattener (trait-member): T: a trait has no static block","pos":187,"loc":[9,2],"frame":" 7 |   ok() {}\n 8 | \n 9 |   static {}\n   |   ^\n10 | }\n11 | "}
+ERROR crlf | trait, own module | vite dev | same
+    {"message":"trait-flattener (trait-member): T: a trait has no static block","pos":187,"loc":[9,2],"frame":"7  |    ok() {}\n8  |  \n9  |    static {}\n   |    ^\n10 |  }\n11 |  "}
+ERROR crlf | trait, other module | rolldown | same
+    {"message":"trait-flattener (trait-member): T: a trait has no static block, at /t.ts:8:3"}
+ERROR crlf | trait, other module | vite build | same
+    {"message":"trait-flattener (trait-member): T: a trait has no static block, at /t.ts:8:3"}
+ERROR crlf | trait, other module | vite dev | same
+    {"message":"trait-flattener (trait-member): T: a trait has no static block, at /t.ts:8:3"}
+ERROR crlf | macro in a trait of another module | rolldown | same
+    {"message":"[bind-target] @bind stands only on an instance method with a body and a key that is not computed, at /t.ts:9:3"}
+ERROR crlf | macro in a trait of another module | vite build | same
+    {"message":"[bind-target] @bind stands only on an instance method with a body and a key that is not computed, at /t.ts:9:3"}
+ERROR crlf | macro in a trait of another module | vite dev | same
+    {"message":"[bind-target] @bind stands only on an instance method with a body and a key that is not computed, at /t.ts:9:3"}
+ERROR crlf | trait static after a macro | rolldown | same
+    {"message":"trait-flattener (trait-field): T: a public instance field can't be copied; make it private, declare it, or write an accessor, at /t.ts:5:16"}
+ERROR crlf | trait static after a macro | vite build | same
+    {"message":"trait-flattener (trait-field): T: a public instance field can't be copied; make it private, declare it, or write an accessor, at /t.ts:5:16"}
+ERROR crlf | trait static after a macro | vite dev | same
+    {"message":"trait-flattener (trait-field): T: a public instance field can't be copied; make it private, declare it, or write an accessor, at /t.ts:5:16"}
+ERROR crlf | include | rolldown | same
+    {"message":"/a.tpl.html: <!--#inclued \"./b\"--> isn't an include, <!--#include \"path\"-->"}
+ERROR crlf | include | vite build | same
+    {"message":"/a.tpl.html: <!--#inclued \"./b\"--> isn't an include, <!--#include \"path\"-->"}
+ERROR crlf | include | vite dev | same
+    {"message":"/a.tpl.html: <!--#inclued \"./b\"--> isn't an include, <!--#include \"path\"-->"}
+ERROR crlf | stylesheet | rolldown | same
+    {"message":"CSS prettification failed"}
+ERROR crlf | stylesheet | vite build | same
+    {"message":"CSS prettification failed"}
+ERROR crlf | stylesheet | vite dev | same
+    {"message":"CSS prettification failed"}
+ERROR crlf | stylesheet visitor | rolldown | same
+    {"message":"/a.ctr.css: a rule that names what it animates and sets no transition duration takes another rule's duration, in \"transition-property: --_level\""}
+ERROR crlf | stylesheet visitor | vite build | same
+    {"message":"/a.ctr.css: a rule that names what it animates and sets no transition duration takes another rule's duration, in \"transition-property: --_level\""}
+ERROR crlf | stylesheet visitor | vite dev | same
+    {"message":"/a.ctr.css: a rule that names what it animates and sets no transition duration takes another rule's duration, in \"transition-property: --_level\""}
+ERROR crlf | token sheet | rolldown | same
+    {"message":"at line 3"}
+ERROR crlf | token sheet | vite build | same
+    {"message":"at line 3"}
+ERROR crlf | token sheet | vite dev | same
+    {"message":"at line 3"}
+ERROR main crlf | macro in the module | rolldown | same
+ERROR main crlf | macro in the module | vite build | same
+ERROR main crlf | macro in the module | vite dev | same
+ERROR main crlf | trait, own module | rolldown | same
+ERROR main crlf | trait, own module | vite build | same
+ERROR main crlf | trait, own module | vite dev | same
+ERROR main crlf | trait, other module | rolldown | same
+ERROR main crlf | trait, other module | vite build | same
+ERROR main crlf | trait, other module | vite dev | same
+ERROR main crlf | macro in a trait of another module | rolldown | same
+ERROR main crlf | macro in a trait of another module | vite build | same
+ERROR main crlf | macro in a trait of another module | vite dev | same
+ERROR main crlf | trait static after a macro | rolldown | same
+ERROR main crlf | trait static after a macro | vite build | same
+ERROR main crlf | trait static after a macro | vite dev | same
+ERROR main crlf | include | rolldown | same
+ERROR main crlf | include | vite build | same
+ERROR main crlf | include | vite dev | same
+ERROR main crlf | stylesheet | rolldown | same
+ERROR main crlf | stylesheet | vite build | same
+ERROR main crlf | stylesheet | vite dev | same
+ERROR main crlf | stylesheet visitor | rolldown | same
+ERROR main crlf | stylesheet visitor | vite build | same
+ERROR main crlf | stylesheet visitor | vite dev | same
+ERROR main crlf | token sheet | rolldown | same
+ERROR main crlf | token sheet | vite build | same
+ERROR main crlf | token sheet | vite dev | same
+ERROR main lf | macro in the module | rolldown | same
+ERROR main lf | macro in the module | vite build | same
+ERROR main lf | macro in the module | vite dev | same
+ERROR main lf | trait, own module | rolldown | same
+ERROR main lf | trait, own module | vite build | same
+ERROR main lf | trait, own module | vite dev | same
+ERROR main lf | trait, other module | rolldown | same
+ERROR main lf | trait, other module | vite build | same
+ERROR main lf | trait, other module | vite dev | same
+ERROR main lf | macro in a trait of another module | rolldown | same
+ERROR main lf | macro in a trait of another module | vite build | same
+ERROR main lf | macro in a trait of another module | vite dev | same
+ERROR main lf | trait static after a macro | rolldown | same
+ERROR main lf | trait static after a macro | vite build | same
+ERROR main lf | trait static after a macro | vite dev | same
+ERROR main lf | include | rolldown | same
+ERROR main lf | include | vite build | same
+ERROR main lf | include | vite dev | same
+ERROR main lf | stylesheet | rolldown | same
+ERROR main lf | stylesheet | vite build | same
+ERROR main lf | stylesheet | vite dev | same
+ERROR main lf | stylesheet visitor | rolldown | same
+ERROR main lf | stylesheet visitor | vite build | same
+ERROR main lf | stylesheet visitor | vite dev | same
+ERROR main lf | token sheet | rolldown | same
+ERROR main lf | token sheet | vite build | same
+ERROR main lf | token sheet | vite dev | same
+OUTPUT crlf | macro | rolldown | identical
+OUTPUT crlf | macro | vite build | identical
+OUTPUT crlf | macro | vite dev | identical
+OUTPUT crlf | trait | rolldown | identical
+OUTPUT crlf | trait | vite build | identical
+OUTPUT crlf | trait | vite dev | identical
+OUTPUT crlf | template | rolldown | DIFFERENT
+ LF   "// packages/macros/tests/.probe/template/a.tpl.html?raw\nconst tpl = document.createElement(\"template\");\ntpl.innerHTML = \"<div class=\\\"a b\\\">one two <pre>x\\n  y\\n</pre><textarea>p\\nq</textarea><svg><path d=\\\"M0 0 L1 1\\\"/></svg><span title=\\\"t\\nu\\\"></span><style>a{color:red}</style><i> z </i></div>\";\nexport { tpl as t };\n" 
+ CRLF "// packages/macros/tests/.probe/template/a.tpl.html?raw\nconst tpl = document.createElement(\"template\");\ntpl.innerHTML = \"<div class=\\\"a b\\\">one two <pre>x\\r\\n  y\\r\\n</pre><textarea>p\\r\\nq</textarea><svg><path d=\\\"M0 0 L1 1\\\"/></svg><span title=\\\"t\\r\\nu\\\"></span><style>a{color:red}</style><i> z </i></div>\";\nexport { tpl as t };\n"
+OUTPUT crlf | template | vite build | DIFFERENT
+ LF   "// packages/macros/tests/.probe/template/a.tpl.html?raw\nvar tpl = document.createElement(\"template\");\ntpl.innerHTML = \"<div class=\\\"a b\\\">one two <pre>x\\n  y\\n</pre><textarea>p\\nq</textarea><svg><path d=\\\"M0 0 L1 1\\\"/></svg><span title=\\\"t\\nu\\\"></span><style>a{color:red}</style><i> z </i></div>\";\nexport { tpl as t };\n" 
+ CRLF "// packages/macros/tests/.probe/template/a.tpl.html?raw\nvar tpl = document.createElement(\"template\");\ntpl.innerHTML = \"<div class=\\\"a b\\\">one two <pre>x\\r\\n  y\\r\\n</pre><textarea>p\\r\\nq</textarea><svg><path d=\\\"M0 0 L1 1\\\"/></svg><span title=\\\"t\\r\\nu\\\"></span><style>a{color:red}</style><i> z </i></div>\";\nexport { tpl as t };\n"
+OUTPUT crlf | template | vite dev | DIFFERENT
+ LF   "const tpl = document.createElement(\"template\");\ntpl.innerHTML = \"<div class=\\\"a b\\\">one two <pre>x\\n  y\\n</pre><textarea>p\\nq</textarea><svg><path d=\\\"M0 0 L1 1\\\"/></svg><span title=\\\"t\\nu\\\"></span><style>a{color:red}</style><i> z </i></div>\";\nexport default tpl;\n" 
+ CRLF "const tpl = document.createElement(\"template\");\ntpl.innerHTML = \"<div class=\\\"a b\\\">one two <pre>x\\r\\n  y\\r\\n</pre><textarea>p\\r\\nq</textarea><svg><path d=\\\"M0 0 L1 1\\\"/></svg><span title=\\\"t\\r\\nu\\\"></span><style>a{color:red}</style><i> z </i></div>\";\nexport default tpl;\n"
+OUTPUT crlf | stylesheet | rolldown | identical
+OUTPUT crlf | stylesheet | vite build | identical
+OUTPUT crlf | stylesheet | vite dev | identical
+OUTPUT crlf | token sheet | rolldown | identical
+OUTPUT crlf | token sheet | vite build | identical
+OUTPUT crlf | token sheet | vite dev | identical
+OUTPUT main crlf | macro | rolldown | identical
+OUTPUT main crlf | macro | vite build | identical
+OUTPUT main crlf | macro | vite dev | identical
+OUTPUT main crlf | trait | rolldown | identical
+OUTPUT main crlf | trait | vite build | identical
+OUTPUT main crlf | trait | vite dev | identical
+OUTPUT main crlf | template | rolldown | identical
+OUTPUT main crlf | template | vite build | identical
+OUTPUT main crlf | template | vite dev | identical
+OUTPUT main crlf | stylesheet | rolldown | identical
+OUTPUT main crlf | stylesheet | vite build | identical
+OUTPUT main crlf | stylesheet | vite dev | identical
+OUTPUT main crlf | token sheet | rolldown | identical
+OUTPUT main crlf | token sheet | vite build | identical
+OUTPUT main crlf | token sheet | vite dev | identical
+OUTPUT main lf | macro | rolldown | identical
+OUTPUT main lf | macro | vite build | identical
+OUTPUT main lf | macro | vite dev | identical
+OUTPUT main lf | trait | rolldown | identical
+OUTPUT main lf | trait | vite build | identical
+OUTPUT main lf | trait | vite dev | identical
+OUTPUT main lf | template | rolldown | DIFFERENT
+ LF   "// packages/macros/tests/.probe/template/a.tpl.html?raw\nconst tpl = document.createElement(\"template\");\ntpl.innerHTML = \"<div class=\\\"a b\\\">one two <pre>x\\n  y\\n</pre><textarea>p\\nq</textarea><svg><path d=\\\"M0 0 L1 1\\\"/></svg><span title=\\\"t\\nu\\\"></span><style>a{color:red}</style><i> z </i></div>\";\nexport { tpl as t };\n" 
+ CRLF "// packages/macros/tests/.probe/template/a.tpl.html?raw\nconst tpl = document.createElement(\"template\");\ntpl.innerHTML = \"<div class=\\\"a b\\\">one two <pre>x\\r\\n  y\\r\\n</pre><textarea>p\\r\\nq</textarea><svg><path d=\\\"M0 0 L1 1\\\"/></svg><span title=\\\"t\\r\\nu\\\"></span><style>a{color:red}</style><i> z </i></div>\";\nexport { tpl as t };\n"
+OUTPUT main lf | template | vite build | DIFFERENT
+ LF   "// packages/macros/tests/.probe/template/a.tpl.html?raw\nvar tpl = document.createElement(\"template\");\ntpl.innerHTML = \"<div class=\\\"a b\\\">one two <pre>x\\n  y\\n</pre><textarea>p\\nq</textarea><svg><path d=\\\"M0 0 L1 1\\\"/></svg><span title=\\\"t\\nu\\\"></span><style>a{color:red}</style><i> z </i></div>\";\nexport { tpl as t };\n" 
+ CRLF "// packages/macros/tests/.probe/template/a.tpl.html?raw\nvar tpl = document.createElement(\"template\");\ntpl.innerHTML = \"<div class=\\\"a b\\\">one two <pre>x\\r\\n  y\\r\\n</pre><textarea>p\\r\\nq</textarea><svg><path d=\\\"M0 0 L1 1\\\"/></svg><span title=\\\"t\\r\\nu\\\"></span><style>a{color:red}</style><i> z </i></div>\";\nexport { tpl as t };\n"
+OUTPUT main lf | template | vite dev | DIFFERENT
+ LF   "const tpl = document.createElement(\"template\");\ntpl.innerHTML = \"<div class=\\\"a b\\\">one two <pre>x\\n  y\\n</pre><textarea>p\\nq</textarea><svg><path d=\\\"M0 0 L1 1\\\"/></svg><span title=\\\"t\\nu\\\"></span><style>a{color:red}</style><i> z </i></div>\";\nexport default tpl;\n" 
+ CRLF "const tpl = document.createElement(\"template\");\ntpl.innerHTML = \"<div class=\\\"a b\\\">one two <pre>x\\r\\n  y\\r\\n</pre><textarea>p\\r\\nq</textarea><svg><path d=\\\"M0 0 L1 1\\\"/></svg><span title=\\\"t\\r\\nu\\\"></span><style>a{color:red}</style><i> z </i></div>\";\nexport default tpl;\n"
+OUTPUT main lf | stylesheet | rolldown | identical
+OUTPUT main lf | stylesheet | vite build | identical
+OUTPUT main lf | stylesheet | vite dev | identical
+OUTPUT main lf | token sheet | rolldown | identical
+OUTPUT main lf | token sheet | vite build | identical
+OUTPUT main lf | token sheet | vite dev | identical
+
+## The markup in the engines
+chromium 158.0.8127.18 {"same":true,"lf":{"pre":"x\n  y","textarea":"p\nq","textareaText":"p\nq","title":"t\nu","width":1264,"height":36,"innerText":"x\n  y"},"crlf":{"pre":"x\n  y","textarea":"p\nq","textareaText":"p\nq","title":"t\nu","width":1264,"height":36,"innerText":"x\n  y"}}
+firefox 159.0 {"same":true,"lf":{"pre":"x\n  y","textarea":"p\nq","textareaText":"p\nq","title":"t\nu","width":1264,"height":32,"innerText":"x\n  y"},"crlf":{"pre":"x\n  y","textarea":"p\nq","textareaText":"p\nq","title":"t\nu","width":1264,"height":32,"innerText":"x\n  y"}}
+webkit 27.2 {"same":true,"lf":{"pre":"x\n  y","textarea":"p\nq","textareaText":"p\nq","title":"t\nu","width":1264,"height":36,"innerText":"x\n  y"},"crlf":{"pre":"x\n  y","textarea":"p\nq","textareaText":"p\nq","title":"t\nu","width":1264,"height":36,"innerText":"x\n  y"}}

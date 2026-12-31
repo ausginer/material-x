@@ -1,0 +1,43 @@
+import { mkdtemp, rm, writeFile } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { pathToFileURL } from 'node:url';
+import { rolldown } from 'rolldown';
+
+/** A page with the built elements `modules`, which sets `__done` when it is ready. */
+export async function buildPage(
+  packages: string,
+  modules: readonly string[],
+  body: string,
+): Promise<Readonly<{ url: string; remove: () => Promise<void> }>> {
+  const dir = await mkdtemp(join(tmpdir(), 'forwarded-parts-'));
+  const entry = join(dir, 'entry.js');
+  await writeFile(
+    entry,
+    modules
+      .map(
+        (name) =>
+          `import ${JSON.stringify(join(packages, 'material-x', name + '.js'))};`,
+      )
+      .join('\n') + '\nsetTimeout(() => { window.__done = true; }, 400);',
+  );
+  const build = await rolldown({ input: entry, platform: 'browser' });
+  const { output } = await build.generate({
+    format: 'esm',
+    codeSplitting: false,
+  });
+  const code = output.map((c) => ('code' in c ? c.code : '')).join('\n');
+  const file = join(dir, 'index.html');
+  await writeFile(
+    file,
+    `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>parts</title></head><body>${body}<script type="module">${code.replaceAll('</script', '<\\/script')}</script></body></html>`,
+  );
+  return {
+    url: pathToFileURL(file).href,
+    remove: () => rm(dir, { recursive: true }),
+  };
+}
+
+/** An element of the page's own whose shadow tree is `shadow` and whose content is `light`. */
+export const wrap = (shadow: string, light: string, id = 'w') =>
+  `<div id="${id}"><template shadowrootmode="open">${shadow}</template>${light}</div>`;

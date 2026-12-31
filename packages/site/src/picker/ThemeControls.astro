@@ -1,4 +1,6 @@
 ---
+import { MATERIAL_X, type Project } from '../projects/projects.ts';
+import { projectSeed } from '../theme/schemes.ts';
 import {
   SEEDS,
   STARTING_SEED,
@@ -7,13 +9,17 @@ import {
 } from '../theme/seeds.ts';
 
 /*
- * The picker's controls, which the popover and Home's recolour bar hold
- * (`repo:RD-170` property 8). At rest they show the starting selection.
+ * The picker's controls, which the popover and Home's recolor bar hold
+ * (`repo:RD-170` property 8). At rest they show the starting selection. Each
+ * swatch has the color that the page's project gets from the seed, and the
+ * project's shape (`repo:RD-277` property 5).
  */
 
 type Props = {
   /** The radio group's name: two groups of one name on a page are one group. */
   name?: string;
+  /** The page's project. */
+  project?: Project;
 };
 
 /*
@@ -23,22 +29,45 @@ type Props = {
  * WebKit, although HTML doesn't allow the attribute on a radio (`repo:RD-184`
  * property 3).
  */
-const { name: radioName = 'seed' } = Astro.props;
-const seed = SEEDS.find(({ id }) => id === STARTING_SEED)!;
+const { name: radioName = 'seed', project = MATERIAL_X } = Astro.props;
+const { shape, swatch } = project;
+const swatches = SEEDS.map((seed) => {
+  if (project === MATERIAL_X) {
+    return {
+      id: seed.id,
+      hex: seed.hex,
+      label: `${seed.name} seed ${seed.hex}`,
+      color: seed.hex,
+    };
+  }
+
+  const hex = projectSeed(project, seed);
+  const color = `${project.name} ${hex}`;
+  const source = `from ${seed.name} ${seed.hex}`;
+
+  return { id: seed.id, hex, label: `${color}, ${source}`, color, source };
+});
+const starting = swatches.find(({ id }) => id === STARTING_SEED)!;
 const variant = VARIANTS.find(({ id }) => id === STARTING_VARIANT)!;
 ---
 
-<div class="controls">
-  <div class="seeds" role="radiogroup" aria-label="Seed colour">
-    {SEEDS.map(({ id, name, hex }) => (
+<div
+  class="controls"
+  style={`--swatch-shape: var(--md-shape-${shape}); --swatch-size: ${swatch.size}; --swatch-turn: ${swatch.turn}deg`}
+>
+  <div class="seeds" role="radiogroup" aria-label="Seed color">
+    {/* `controls.ts` shows the chosen seed's `data-color` and `data-source`. */}
+    {swatches.map(({ id, hex, label, color, source }) => (
       <label class="swatch" style={`--seed: ${hex}`}>
         <input
           type="radio"
           name={radioName}
           value={id}
-          checked={id === seed.id}
+          checked={id === starting.id}
           autocomplete="off"
-          aria-label={`${name} seed ${hex}`}
+          aria-label={label}
+          data-color={color}
+          data-source={source}
         />
         <span class="shape" />
         <mx-icon aria-hidden="true">check</mx-icon>
@@ -59,6 +88,7 @@ const variant = VARIANTS.find(({ id }) => id === STARTING_VARIANT)!;
     Dark
   </label>
   <p class="selection">
-    {seed.hex} · {variant.label}
+    {starting.color} · {variant.label}
   </p>
+  {starting.source && <p class="selection seed-source">{starting.source}</p>}
 </div>

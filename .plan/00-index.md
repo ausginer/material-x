@@ -640,7 +640,7 @@ Tier C, **open**. Registered on 2026-11-17 by the architect, from the [findings 
 - **Required property:** one of these holds:
   - material-x's public entries have rows in the `measurements` job, each with a budget;
   - or the record states that material-x is measured by hand for each change, and how.
-- **Routed** to the owner. The repository's measurement tool is still a [brief](../.agents/docs/measure/brief.md), so it may supply the instrument. **It doesn't block** the findings unit.
+- **Routed** to the owner. The repository's measurement tool is still a [brief](measurement-tool-1/brief.md), so it may supply the instrument. **It doesn't block** the findings unit.
 - **Dated 2026-11-18 by the architect: `RD-24` is its repair,** on the owner's answers, relayed by the coordinator. The [size plan](mx-size-1/mx-size-plan.md) on `repo/mx-size-1` adds the rows without ceilings. The ceilings are owed before material-x's first publication, and the pull request that sets them closes this entry. Until then, the entry stays open, and the rows' pull request says `Refs` for its issue.
 
 #### RF-46 — The deployed docs site doesn't load: Vite's build under the forced `rolldown` 1.3.2 writes a malformed `__vitePreload` call

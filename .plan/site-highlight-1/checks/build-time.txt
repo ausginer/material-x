@@ -1,0 +1,78 @@
+# aube exec just build, on 12 threads: base (origin/main at 3ba4feb34) and branch in turn.
+# Seconds, the load average (1 minute) before the build, and what the build printed. The snapshot is
+# most of the time and isn't this unit's. The step that writes the pages is the last "Completed in" before it.
+
+# The branch at 39d463278, with little beside it on the machine
+
+## base: 68.976 s, load 10.25
+18:48:32 [build] ✓ Completed in 703ms.
+18:48:37 ✓ Completed in 3.93s.
+18:48:37 [build] ✓ Completed in 5.09s.
+snapshot: 113 pages of dist in 59603 ms
+18:49:38 [build] 113 page(s) built in 1m 7s
+  Indexed 24690 words
+
+## new: 65.125 s, load 11.76
+18:49:40 [build] ✓ Completed in 577ms.
+18:49:47 ✓ Completed in 5.67s.
+18:49:47 [build] ✓ Completed in 6.65s.
+snapshot: 113 pages of dist in 54962 ms
+18:50:43 [build] 113 page(s) built in 1m 3s
+  Indexed 24690 words
+
+## base: 62.797 s, load 8.10
+18:50:46 [build] ✓ Completed in 499ms.
+18:50:50 ✓ Completed in 3.12s.
+18:50:50 [build] ✓ Completed in 3.97s.
+snapshot: 113 pages of dist in 55312 ms
+18:51:46 [build] 113 page(s) built in 1m 1s
+  Indexed 24690 words
+
+## new: 96.625 s, load 6.77
+18:51:48 [build] ✓ Completed in 366ms.
+18:51:54 ✓ Completed in 5.30s.
+18:51:54 [build] ✓ Completed in 6.05s.
+snapshot: 113 pages of dist in 86650 ms
+18:53:22 [build] 113 page(s) built in 1m 34s
+  Indexed 24690 words
+# The branch at b2ace28d8, with other sessions' runs beside it. The load is the one after the build
+
+## base: 116.503 s, load 35.62 36.12 31.35
+18:08:17 [build] ✓ Completed in 2.22s.
+18:08:24 ✓ Completed in 5.53s.
+18:08:24 [build] ✓ Completed in 7.18s.
+snapshot: 113 pages of dist in 100927 ms
+18:10:07 [build] 113 page(s) built in 1m 52s
+18:10:07 [build] Complete!
+  Indexed 112 pages
+  Indexed 24690 words
+
+## new: 134.855 s, load 35.25 35.88 31.91
+18:10:14 [build] ✓ Completed in 1.58s.
+18:10:28 ✓ Completed in 12.03s.
+18:10:28 [build] ✓ Completed in 14.05s.
+snapshot: 113 pages of dist in 112597 ms
+18:12:23 [build] 113 page(s) built in 2m 11s
+18:12:23 [build] Complete!
+  Indexed 112 pages
+  Indexed 24690 words
+
+## base: 131.34 s, load 35.75 35.52 32.28
+18:12:30 [build] ✓ Completed in 1.76s.
+18:12:40 ✓ Completed in 7.81s.
+18:12:40 [build] ✓ Completed in 10.12s.
+snapshot: 113 pages of dist in 112014 ms
+18:14:35 [build] 113 page(s) built in 2m 7s
+18:14:35 [build] Complete!
+  Indexed 112 pages
+  Indexed 24690 words
+
+## new: 152.123 s, load 40.41 36.59 33.10
+18:14:41 [build] ✓ Completed in 1.53s.
+18:14:54 ✓ Completed in 10.76s.
+18:14:54 [build] ✓ Completed in 12.76s.
+snapshot: 113 pages of dist in 131419 ms
+18:17:07 [build] 113 page(s) built in 2m 28s
+18:17:07 [build] Complete!
+  Indexed 112 pages
+  Indexed 24690 words

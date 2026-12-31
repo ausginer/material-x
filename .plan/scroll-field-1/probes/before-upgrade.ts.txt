@@ -1,0 +1,17 @@
+
+import {createRequire} from 'node:module';
+import {execFileSync} from 'node:child_process';
+const slot=process.argv[2];
+const {chromium,firefox,webkit}=createRequire(slot+'/packages/site/package.json')('playwright');
+const css=execFileSync('git',['show','origin/proto/scroll-field-1:packages/material-x/src/scroll-field/styles/main.styles.css'],{cwd:'/workspaces/worktrees/r'}).toString();
+const tokens=':host{--_items-gap:16px;--_container-min-height:120px;--_container-shape:16px;--_container-2-digits-min-width:100px;--_item-selected-label-text-type-font-size:40px;--_item-unselected-label-text-type-font-size:32px}';
+// What draw() and place() write, at rest, for row `middle` of `places`.
+const N=61, reach=30;
+const root=(middle,places,first,extra)=>{let c='';for(let p=middle-reach;p<=middle+reach;p++){const h=p<0||p>=places;c+='<i '+(h?'hidden ':'')+(p===middle?'class="chosen" ':'')+'data-text="'+(h?'':(first+p))+'" style="translate:0 calc('+p+' * var(--_row-height))"></i>';}
+return '<template shadowrootmode="open"><style>'+tokens+css+extra+'</style><div class="scroller" data-longest="100" style="--_places:'+places+';--_at:'+middle+'">'+c+'</div></template>';};
+const fix=':host(:not(:defined)) .scroller i{inset-block-start:calc(50% - var(--_row-height)/2 - var(--_at)*var(--_row-height))}';
+const page_=(extra)=>'<!doctype html>'+[['list',root(40,101,0,extra)],['loop',root(10000,20000,-9960,extra)],['first',root(0,101,0,extra)]].map(([id,r])=>'<x-field id="'+id+'">'+r+'</x-field>').join('');
+const read=()=>[...document.querySelectorAll('x-field')].map(f=>{const s=f.shadowRoot.querySelector('.scroller');const b=s.getBoundingClientRect();return f.id+' h='+b.height+' top='+s.scrollTop+' seen=['+[...s.children].filter(i=>{const r=i.getBoundingClientRect();return r.height&&r.bottom>b.top+1&&r.top<b.bottom-1}).map(i=>i.dataset.text+(i.classList.contains('chosen')?'*':'')+'@'+Math.round(i.getBoundingClientRect().top-b.top)).join(' ')+']'});
+// After the upgrade the script scrolls to the row, as place() does.
+const up=()=>{customElements.define('x-field',class extends HTMLElement{connectedCallback(){const s=this.shadowRoot.querySelector('.scroller');const h=s.querySelector('.chosen').offsetHeight;s.scrollTo({top:getComputedStyle(s).getPropertyValue('--_at')*h,behavior:'instant'})}})};
+for(const [n,t] of Object.entries({chromium,firefox,webkit})){const b=await t.launch();for(const [k,x] of [['prototype',''],['with a rule for :not(:defined)',fix]]){const p=await b.newPage();await p.setContent(page_(x));console.log(n,'|',k,'| before',JSON.stringify(await p.evaluate(read)));await p.evaluate(up);console.log(n,'|',k,'| after ',JSON.stringify(await p.evaluate(read)));}await b.close();}

@@ -1,0 +1,12 @@
+// Compares the built files of two checkouts: node build-compare.mjs <lf> <crlf> <package>...
+// A source map's sourcesContent is compared without line ends, and its mappings as they are.
+import {readFileSync,readdirSync,statSync} from 'node:fs'; import {join,relative} from 'node:path'; import {execSync} from 'node:child_process';
+const [,,A,B,...pk]=process.argv; const norm=s=>s.replace(/\r\n/g,'\n');
+for(const p of pk){ const ls=execSync('git ls-files -o -i --exclude-standard -- . ":!node_modules" ":!**/node_modules/**"',{cwd:join(A,p)}).toString().trim().split('\n').filter(f=>/\.(js|d\.ts|css|json|map)$/.test(f)&&!f.includes('node_modules')&&!f.startsWith('.'));
+ const n={files:0,same:0,sameNorm:0,missing:[],diff:[],crInJs:[],crInDts:0,mapDiff:[]};
+ for(const f of ls){ n.files++; let a,b; try{a=readFileSync(join(A,p,f),'utf8').replaceAll(A,'');b=readFileSync(join(B,p,f),'utf8').replaceAll(B,'')}catch{n.missing.push(f);continue}
+  if(f.endsWith('.map')){ const x=JSON.parse(a),y=JSON.parse(b); y.sourcesContent=y.sourcesContent?.map(s=>s&&norm(s)); if(JSON.stringify(x)===JSON.stringify(y))n.sameNorm++; else n.mapDiff.push(f+(x.mappings===y.mappings?' (content)':' (mappings)')); continue}
+  if(a===b)n.same++; else if(a===norm(b))n.sameNorm++; else n.diff.push(f);
+  if(b.includes('\r')) f.endsWith('.d.ts')?n.crInDts++:n.crInJs.push(f);
+  if(/\\r\\n/.test(b)&&!/\\r\\n/.test(a)) (n.escaped??=[]).push(f)}
+ console.log(p,JSON.stringify({...n,diff:n.diff.length,mapDiff:n.mapDiff.length,crInJs:n.crInJs.length,escaped:n.escaped?.length},null,1),'\nDIFF',n.diff.slice(0,40).join(' '),'\nMAPDIFF',n.mapDiff.slice(0,40).join(' '),'\nESC',(n.escaped||[]).join(' '),'\nCR',n.crInJs.slice(0,20).join(' '))}

@@ -1,0 +1,144 @@
+Whether a slow or loaded machine makes the rows fail. Read by the reviewer on 2026-12-24 at afd7d93ce, in the development container (12 cores, shared with other sessions).
+
+======================================================================
+1. The same loads under main's reading and the reviewed one: ../probes/load.ts.txt, run by ../probes/under.sh.txt
+======================================================================
+The arguments are the engine, the loads and how many load at once in one browser. The scripts are refused, and the address alternates.
+"partial": frames with a part of the script's text, before its run. "whole": frames with all of it, before its run.
+"main" and "head": how many loads each version's rows would fail, and why. "no partial": no frame of a stall. "bar": a frame with the tabs drawn that the row refuses.
+"from" and "to": the first and last partial frame, in ms from the navigation. "ms": the load with the row's wait of 800 ms.
+
+== cores 0-3, 0 busy processes: firefox 12 1
+{"engine":"firefox","version":"159.0","mode":"own","loads":12,"parallel":"1","load1":[3,3],"errors":0,"main":{},"head":{},"partialMin":48,"partialP5":48,"partialMedian":57,"loadsWithWhole":0}
+  {"hash":"","nav":51,"partial":48,"whole":0,"from":270,"to":1052,"ranBeforeFirst":0,"mainFails":"","headFails":""}
+  {"hash":"#tokens","nav":5,"partial":56,"whole":0,"from":73,"to":1006,"ranBeforeFirst":0,"mainFails":"","headFails":""}
+  {"hash":"","nav":11,"partial":56,"whole":0,"from":72,"to":1001,"ranBeforeFirst":0,"mainFails":"","headFails":""}
+== cores 0-3, 0 busy processes: firefox 40 4
+{"engine":"firefox","version":"159.0","mode":"own","loads":40,"parallel":"4","load1":[3,4],"errors":0,"main":{},"head":{},"partialMin":31,"partialP5":39,"partialMedian":55,"loadsWithWhole":0}
+  {"hash":"","nav":172,"partial":31,"whole":0,"from":671,"to":1184,"ranBeforeFirst":0,"mainFails":"","headFails":""}
+  {"hash":"#tokens","nav":15,"partial":34,"whole":0,"from":454,"to":1019,"ranBeforeFirst":0,"mainFails":"","headFails":""}
+  {"hash":"#tokens","nav":196,"partial":39,"whole":0,"from":508,"to":1191,"ranBeforeFirst":0,"mainFails":"","headFails":""}
+== cores 0-3, 4 busy processes: firefox 40 4
+{"engine":"firefox","version":"159.0","mode":"own","loads":40,"parallel":"4","load1":[4,10],"errors":0,"main":{},"head":{"no partial":13},"partialMin":0,"partialP5":0,"partialMedian":12,"loadsWithWhole":13}
+  {"hash":"","nav":879,"partial":0,"whole":1,"from":null,"to":null,"ranBeforeFirst":1,"mainFails":"","headFails":"no partial"}
+  {"hash":"#tokens","nav":1422,"partial":0,"whole":1,"from":null,"to":null,"ranBeforeFirst":1,"mainFails":"","headFails":"no partial"}
+  {"hash":"","nav":148,"partial":0,"whole":1,"from":null,"to":null,"ranBeforeFirst":0,"mainFails":"","headFails":"no partial"}
+  {"hash":"#tokens","nav":108,"partial":0,"whole":1,"from":null,"to":null,"ranBeforeFirst":0,"mainFails":"","headFails":"no partial"}
+  {"hash":"#tokens","nav":269,"partial":0,"whole":1,"from":null,"to":null,"ranBeforeFirst":1,"mainFails":"","headFails":"no partial"}
+  {"hash":"","nav":282,"partial":0,"whole":1,"from":null,"to":null,"ranBeforeFirst":1,"mainFails":"","headFails":"no partial"}
+  {"hash":"#tokens","nav":68,"partial":0,"whole":1,"from":null,"to":null,"ranBeforeFirst":1,"mainFails":"","headFails":"no partial"}
+  {"hash":"","nav":120,"partial":0,"whole":1,"from":null,"to":null,"ranBeforeFirst":0,"mainFails":"","headFails":"no partial"}
+  {"hash":"#tokens","nav":111,"partial":0,"whole":1,"from":null,"to":null,"ranBeforeFirst":0,"mainFails":"","headFails":"no partial"}
+  {"hash":"","nav":87,"partial":0,"whole":1,"from":null,"to":null,"ranBeforeFirst":0,"mainFails":"","headFails":"no partial"}
+== cores 0-3, 8 busy processes: firefox 40 4
+{"engine":"firefox","version":"159.0","mode":"own","loads":40,"parallel":"4","load1":[10,21],"errors":0,"main":{"bar":2},"head":{"no partial":20},"partialMin":0,"partialP5":0,"partialMedian":1,"loadsWithWhole":20}
+  {"hash":"","nav":402,"partial":0,"whole":2,"from":null,"to":null,"ranBeforeFirst":1,"mainFails":"","headFails":"no partial"}
+  {"hash":"#tokens","nav":593,"partial":0,"whole":1,"from":null,"to":null,"ranBeforeFirst":1,"mainFails":"","headFails":"no partial"}
+  {"hash":"","nav":476,"partial":0,"whole":1,"from":null,"to":null,"ranBeforeFirst":0,"mainFails":"","headFails":"no partial"}
+  {"hash":"","nav":202,"partial":0,"whole":1,"from":null,"to":null,"ranBeforeFirst":0,"mainFails":"","headFails":"no partial"}
+  {"hash":"#tokens","nav":158,"partial":0,"whole":1,"from":null,"to":null,"ranBeforeFirst":1,"mainFails":"","headFails":"no partial"}
+  {"hash":"","nav":71,"partial":0,"whole":1,"from":null,"to":null,"ranBeforeFirst":0,"mainFails":"","headFails":"no partial"}
+  {"hash":"#tokens","nav":170,"partial":0,"whole":1,"from":null,"to":null,"ranBeforeFirst":0,"mainFails":"","headFails":"no partial"}
+  {"hash":"","nav":86,"partial":0,"whole":1,"from":null,"to":null,"ranBeforeFirst":0,"mainFails":"","headFails":"no partial"}
+  {"hash":"#tokens","nav":106,"partial":0,"whole":1,"from":null,"to":null,"ranBeforeFirst":1,"mainFails":"","headFails":"no partial"}
+  {"hash":"#tokens","nav":314,"partial":0,"whole":1,"from":null,"to":null,"ranBeforeFirst":0,"mainFails":"","headFails":"no partial"}
+== cores 0-3, 2 busy processes: firefox 40 4
+{"engine":"firefox","version":"159.0","mode":"own","loads":40,"parallel":"4","load1":[17,14],"errors":0,"main":{},"head":{"no partial":1},"partialMin":0,"partialP5":14,"partialMedian":41,"loadsWithWhole":1}
+  {"hash":"","nav":33,"partial":0,"whole":1,"from":null,"to":null,"ranBeforeFirst":0,"mainFails":"","headFails":"no partial"}
+  {"hash":"","nav":431,"partial":5,"whole":0,"from":1275,"to":1468,"ranBeforeFirst":0,"mainFails":"","headFails":""}
+  {"hash":"#tokens","nav":383,"partial":14,"whole":0,"from":1068,"to":1412,"ranBeforeFirst":0,"mainFails":"","headFails":""}
+  {"hash":"","nav":530,"partial":19,"whole":0,"from":1180,"to":1525,"ranBeforeFirst":0,"mainFails":"","headFails":""}
+== cores 0-3, 0 busy processes: firefox 40 8
+{"engine":"firefox","version":"159.0","mode":"own","loads":40,"parallel":"8","load1":[14,13],"errors":0,"main":{},"head":{"no partial":9},"partialMin":0,"partialP5":0,"partialMedian":22,"loadsWithWhole":9}
+  {"hash":"#tokens","nav":96,"partial":0,"whole":1,"from":null,"to":null,"ranBeforeFirst":0,"mainFails":"","headFails":"no partial"}
+  {"hash":"","nav":96,"partial":0,"whole":1,"from":null,"to":null,"ranBeforeFirst":1,"mainFails":"","headFails":"no partial"}
+  {"hash":"#tokens","nav":99,"partial":0,"whole":1,"from":null,"to":null,"ranBeforeFirst":2,"mainFails":"","headFails":"no partial"}
+  {"hash":"","nav":82,"partial":0,"whole":1,"from":null,"to":null,"ranBeforeFirst":0,"mainFails":"","headFails":"no partial"}
+  {"hash":"","nav":75,"partial":0,"whole":1,"from":null,"to":null,"ranBeforeFirst":0,"mainFails":"","headFails":"no partial"}
+  {"hash":"#tokens","nav":78,"partial":0,"whole":1,"from":null,"to":null,"ranBeforeFirst":0,"mainFails":"","headFails":"no partial"}
+  {"hash":"","nav":74,"partial":0,"whole":1,"from":null,"to":null,"ranBeforeFirst":0,"mainFails":"","headFails":"no partial"}
+  {"hash":"#tokens","nav":76,"partial":0,"whole":1,"from":null,"to":null,"ranBeforeFirst":0,"mainFails":"","headFails":"no partial"}
+  {"hash":"","nav":73,"partial":0,"whole":1,"from":null,"to":null,"ranBeforeFirst":0,"mainFails":"","headFails":"no partial"}
+  {"hash":"#tokens","nav":125,"partial":1,"whole":0,"from":1176,"to":1176,"ranBeforeFirst":0,"mainFails":"","headFails":""}
+== cores 0-3, 0 busy processes: firefox 60 2
+{"engine":"firefox","version":"159.0","mode":"own","loads":60,"parallel":"2","load1":[8,7],"errors":0,"main":{},"head":{},"partialMin":35,"partialP5":48,"partialMedian":54,"loadsWithWhole":0}
+  {"hash":"#tokens","ms":3111,"nav":22,"partial":35,"whole":0,"from":387,"to":1011,"ranBeforeFirst":0,"mainFails":"","headFails":""}
+  {"hash":"","ms":2557,"nav":178,"partial":39,"whole":0,"from":500,"to":1178,"ranBeforeFirst":0,"mainFails":"","headFails":""}
+  {"hash":"","ms":2979,"nav":10,"partial":41,"whole":0,"from":288,"to":1000,"ranBeforeFirst":0,"mainFails":"","headFails":""}
+== cores 0-1, 0 busy processes: firefox 60 2
+{"engine":"firefox","version":"159.0","mode":"own","loads":60,"parallel":"2","load1":[7,6],"errors":0,"main":{},"head":{},"partialMin":36,"partialP5":40,"partialMedian":53,"loadsWithWhole":0}
+  {"hash":"","ms":2600,"nav":298,"partial":36,"whole":0,"from":670,"to":1310,"ranBeforeFirst":0,"mainFails":"","headFails":""}
+  {"hash":"","ms":2007,"nav":16,"partial":38,"whole":0,"from":331,"to":1012,"ranBeforeFirst":0,"mainFails":"","headFails":""}
+  {"hash":"#tokens","ms":2984,"nav":17,"partial":38,"whole":0,"from":307,"to":1006,"ranBeforeFirst":0,"mainFails":"","headFails":""}
+== cores 0-1, 1 busy processes: firefox 60 2
+{"engine":"firefox","version":"159.0","mode":"own","loads":60,"parallel":"2","load1":[5,11],"errors":0,"main":{},"head":{},"partialMin":15,"partialP5":31,"partialMedian":45,"loadsWithWhole":0}
+  {"hash":"","ms":2027,"nav":45,"partial":15,"whole":0,"from":653,"to":1065,"ranBeforeFirst":0,"mainFails":"","headFails":""}
+  {"hash":"","ms":3597,"nav":295,"partial":26,"whole":0,"from":691,"to":1288,"ranBeforeFirst":0,"mainFails":"","headFails":""}
+  {"hash":"#tokens","ms":3741,"nav":105,"partial":27,"whole":0,"from":516,"to":1100,"ranBeforeFirst":0,"mainFails":"","headFails":""}
+== cores 0-1, 2 busy processes: firefox 40 2
+{"engine":"firefox","version":"159.0","mode":"own","loads":40,"parallel":"2","load1":[10,10],"errors":0,"main":{},"head":{},"partialMin":16,"partialP5":22,"partialMedian":42,"loadsWithWhole":0}
+  {"hash":"","ms":1965,"nav":34,"partial":16,"whole":0,"from":655,"to":1035,"ranBeforeFirst":0,"mainFails":"","headFails":""}
+  {"hash":"#tokens","ms":2118,"nav":92,"partial":18,"whole":0,"from":736,"to":1103,"ranBeforeFirst":0,"mainFails":"","headFails":""}
+  {"hash":"","ms":2465,"nav":136,"partial":22,"whole":0,"from":742,"to":1135,"ranBeforeFirst":0,"mainFails":"","headFails":""}
+== cores 0-1, 4 busy processes: firefox 40 2
+{"engine":"firefox","version":"159.0","mode":"own","loads":40,"parallel":"2","load1":[10,11],"errors":0,"main":{},"head":{"no partial":1},"partialMin":0,"partialP5":2,"partialMedian":32,"loadsWithWhole":1}
+  {"hash":"","ms":2659,"nav":160,"partial":0,"whole":1,"from":null,"to":null,"ranBeforeFirst":0,"mainFails":"","headFails":"no partial"}
+  {"hash":"","ms":2437,"nav":79,"partial":1,"whole":0,"from":1100,"to":1100,"ranBeforeFirst":0,"mainFails":"","headFails":""}
+  {"hash":"","ms":2355,"nav":129,"partial":2,"whole":0,"from":1080,"to":1152,"ranBeforeFirst":0,"mainFails":"","headFails":""}
+  {"hash":"#tokens","ms":2312,"nav":149,"partial":4,"whole":0,"from":982,"to":1131,"ranBeforeFirst":0,"mainFails":"","headFails":""}
+== cores 0-3, 4 busy processes: chromium 40 4
+{"engine":"chromium","version":"158.0.8127.18","mode":"own","loads":40,"parallel":"4","load1":[11,10],"errors":0,"main":{},"head":{},"partialMin":32,"partialP5":34,"partialMedian":38,"loadsWithWhole":0}
+  {"hash":"#tokens","ms":2340,"nav":136,"partial":32,"whole":0,"from":633,"to":1131,"ranBeforeFirst":0,"mainFails":"","headFails":""}
+  {"hash":"","ms":2296,"nav":141,"partial":33,"whole":0,"from":624,"to":1137,"ranBeforeFirst":0,"mainFails":"","headFails":""}
+  {"hash":"#tokens","ms":2389,"nav":152,"partial":34,"whole":0,"from":615,"to":1146,"ranBeforeFirst":0,"mainFails":"","headFails":""}
+== cores 0-3, 4 busy processes: webkit 40 4
+{"engine":"webkit","version":"27.2","mode":"own","loads":40,"parallel":"4","load1":[10,10],"errors":0,"main":{},"head":{},"partialMin":2,"partialP5":2,"partialMedian":33,"loadsWithWhole":0}
+  {"hash":"#tokens","ms":2331,"nav":87,"partial":2,"whole":0,"from":550,"to":689,"ranBeforeFirst":0,"mainFails":"","headFails":""}
+  {"hash":"","ms":2480,"nav":101,"partial":2,"whole":0,"from":540,"to":662,"ranBeforeFirst":0,"mainFails":"","headFails":""}
+  {"hash":"","ms":2552,"nav":89,"partial":2,"whole":0,"from":488,"to":591,"ranBeforeFirst":0,"mainFails":"","headFails":""}
+
+======================================================================
+2. The rows themselves in Firefox, four copies of the file at once on cores 0-3, seven rows each
+======================================================================
+[firefox] reviewed head, 4 files at once, cores 0-3, 0 busy processes: 28 rows, 0 failed {}; 2403 to 4678 ms
+[firefox] main, 4 files at once, cores 0-3, 0 busy processes: 28 rows, 0 failed {}; 1564 to 5292 ms
+[firefox] reviewed head, 4 files at once, cores 0-3, 4 busy processes: 28 rows, 0 failed {}; 2137 to 7450 ms
+[firefox] main, 4 files at once, cores 0-3, 4 busy processes: 28 rows, 0 failed {}; 2057 to 8005 ms
+[firefox] reviewed head, 4 files at once, cores 0-3, 8 busy processes: 28 rows, 1 failed {"AssertionError: expected [] to not deeply equal []":1}; 3149 to 10418 ms
+[firefox] main, 4 files at once, cores 0-3, 8 busy processes: 28 rows, 0 failed {}; 1964 to 10522 ms
+The one failure is the bare address with the script held, after 10418 ms: expected [] to not deeply equal [].
+One copy at a time with 4 busy processes, three rounds: 21 of 21 pass, with the reviewed file and with main's.
+
+======================================================================
+3. CI's firefox job: the time of each row, in ms
+======================================================================
+The reviewed head, run 51618620072, job 159548846643: 3669 3599 3727 3666 3526 3658, in print 1529. All pass.
+Its chromium job 159548846662: 2627 2665 2556 2562 3136 3398, in print 1756. Its webkit job 159548846508: 2626 2524 2591 2548 3204 3360, in print 1792. All pass.
+26 other completed runs of verify on 2026-12-24, with main's rows, in the order of the table in mutations.txt. None of these rows failed:
+12-24T14:54  job 159520273343  2498 3566 3458 2516 3513 3286 2734
+12-24T14:58  job 159527564913  2670 2282 3730 3694 3780 3631 1533
+12-24T14:51  job 159519057938  3596 3628 2529 3671 3307 3651 1633
+12-24T15:07  job 159532224902  3774 2689 3747 3768 3449 3885 3079
+12-24T14:58  job 159531910362  3528 2443 2459 2571 3511 3053 2571
+12-24T14:37  job 159507532714  3695 3834 2718 2909 3371 3853 1905
+12-24T14:41  job 159510149340  2496 2609 3653 3560 3564 3644 2737
+12-24T14:42  job 159511250318  2558 3713 2636 3356 3297 3272 1795
+12-24T14:50  job 159515659886  2657 3308 2666 3759 3352 3812 2946
+12-24T14:49  job 159514479002  2636 2540 3666 2678 3181 3678 1822
+12-24T14:19  job 159497183888  2528 2569 2557 2741 3235 3161 2837
+12-24T13:40  job 159475598781  2589 3615 2573 2452 3589 3140 2731
+12-24T14:16  job 159495460034  3309 3776 3714 2703 3745 3401 2995
+12-24T14:19  job 159497243190  3739 3833 2739 3723 3780 3865 1969
+12-24T14:19  job 159497151980  3479 3469 3544 2497 3515 3432 2747
+12-24T13:03  job 159458148586  2513 2615 3596 2466 3558 3493 2691
+12-24T14:00  job 159486563991  3495 3656 3623 2533 3191 3212 1602
+12-24T13:40  job 159475615651  3637 3570 3514 3442 3166 3130 2616
+12-24T13:40  job 159475610319  2539 2197 3495 2741 3539 3249 1691
+12-24T13:40  job 159475578406  3709 3602 2786 3336 3768 3641 2931
+12-24T13:03  job 159458266806  2447 2576 3452 2386 3401 3372 1563
+12-24T12:59  job 159453063092  3546 2550 3644 2718 3190 3581 2773
+12-24T12:51  job 159449059150  3716 3644 2607 3585 3791 3341 2524
+12-24T12:59  job 159452962375  3776 3688 2712 3688 3412 3291 1931
+12-24T12:59  job 159452941750  3652 2605 2737 3570 3159 3263 1792
+12-24T12:59  job 159453009700  2430 2452 3490 2467 3486 3067 2703
+Of the 104 rows with the script held or refused, 54 took over 3300 ms and none between 2950 and 3300 ms.

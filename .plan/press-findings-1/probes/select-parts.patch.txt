@@ -1,0 +1,74 @@
+diff --git a/packages/material-x/src/select/hooks/useListbox.ts b/packages/material-x/src/select/hooks/useListbox.ts
+index d4483443b..d1be390c8 100644
+--- a/packages/material-x/src/select/hooks/useListbox.ts
++++ b/packages/material-x/src/select/hooks/useListbox.ts
+@@ -31,6 +31,18 @@ export function useListbox(
+   // Whether the menu was open when the current press began. Light dismiss
+   // closes it before the press's `click`, which then doesn't open it again.
+   let wasOpen = false;
++  // Whether the current press began on an element of the shadow tree or of a
++  // slot, and didn't end outside the select. When its two ends are on different
++  // parts, its `click` is at the host, as a label's activation is.
++  let pressed = false;
++
++  const endPress = (event: PointerEvent) => {
++    const { ownerDocument } = host;
++
++    pressed = event.type === 'pointerup' && event.composedPath().includes(host);
++    ownerDocument.removeEventListener('pointerup', endPress, true);
++    ownerDocument.removeEventListener('pointercancel', endPress, true);
++  };
+ 
+   const isOpen = () => menu.matches(':popover-open');
+ 
+@@ -73,8 +85,16 @@ export function useListbox(
+     }
+   });
+ 
+-  host.addEventListener('pointerdown', () => {
++  host.addEventListener('pointerdown', (event) => {
+     wasOpen = isOpen();
++    pressed = event.composedPath()[0] !== host;
++
++    if (pressed) {
++      const { ownerDocument } = host;
++
++      ownerDocument.addEventListener('pointerup', endPress, true);
++      ownerDocument.addEventListener('pointercancel', endPress, true);
++    }
+   });
+   host.addEventListener('click', (event) => {
+     const path = event.composedPath();
+@@ -85,8 +105,10 @@ export function useListbox(
+     // Read before the reset: the press ends with this `click`, and a later
+     // `click` without a press doesn't take its state.
+     const pressedOpen = wasOpen;
++    const pressedField = pressed;
+ 
+     wasOpen = false;
++    pressed = false;
+ 
+     if (option) {
+       if (isEnabled(option)) {
+@@ -98,7 +120,7 @@ export function useListbox(
+       // the menu's own box isn't a press on the field. A menu that is out of the
+       // document can't be shown.
+       host.isConnected &&
+-      path[0] !== host &&
++      (path[0] !== host || pressedField) &&
+       !path.includes(menu) &&
+       !pressedOpen
+     ) {
+diff --git a/packages/material-x/src/select/styles/default/main.styles.css b/packages/material-x/src/select/styles/default/main.styles.css
+index da6b49dac..4905995c9 100644
+--- a/packages/material-x/src/select/styles/default/main.styles.css
++++ b/packages/material-x/src/select/styles/default/main.styles.css
+@@ -40,7 +40,7 @@
+  * on the field's empty room and on the arrow from it. The outline's positioned
+  * sections would cover the field's parts, and take no pointer. */
+ :host .notched-outline {
+-  pointer-events: auto;
++  pointer-events: inherit;
+ 
+   > * {
+     pointer-events: none;

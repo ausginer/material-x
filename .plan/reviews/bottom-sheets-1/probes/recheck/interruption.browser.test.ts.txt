@@ -1,0 +1,23 @@
+// #682's recheck: what a hidden sheet's interruption does before and after the
+// release that a synthetic pointercancel leaves behind.
+import { afterEach, expect, it } from 'vitest';
+import { commands, server } from 'vitest/browser';
+import { nextFrame } from '../browser.ts';
+import { createSheet, open, WINDOW } from './bottom-sheet.fixtures.ts';
+const X = WINDOW.width / 2;
+afterEach(async () => { await commands.pointerRelease().catch(() => {}); });
+it.each(['ancestor display none', 'visibility hidden'])('interruption: %s', async (how) => {
+  const s = await createSheet(); const box = document.createElement('div'); document.body.append(box); box.append(s.host); await nextFrame();
+  await open(s, true); s.events.length = 0;
+  let id = 0; s.handle.addEventListener('pointerdown', (e) => { id = e.pointerId; });
+  let clicks = 0; s.handle.addEventListener('click', () => { clicks += 1; });
+  const { top, height } = s.handle.getBoundingClientRect(); const y = top + height / 2;
+  await commands.pointerPress(X, y); await commands.pointerMove(X, y + 300, 4);
+  if (how === 'visibility hidden') s.host.style.visibility = 'hidden'; else box.style.display = 'none';
+  await nextFrame();
+  s.handle.dispatchEvent(new PointerEvent('pointercancel', { bubbles: true, composed: true, pointerId: id, isPrimary: true, pointerType: 'mouse' }));
+  await nextFrame(); const before = { expanded: s.host.expanded, events: [...s.events], clicks };
+  await commands.pointerRelease(); await nextFrame();
+  console.log('PROBE ' + server.browser + ' | interruption | ' + JSON.stringify({ how, before, after: { expanded: s.host.expanded, events: s.events, clicks } }));
+  expect(1).toBe(1);
+});

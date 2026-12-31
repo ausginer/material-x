@@ -1,0 +1,11 @@
+What each copy of packages/site/tests/rows/components.node.test.ts changes. Each ran as
+vitest run -c nobuild.config.ts <copy> -t "stalls inside the section bar's script", where nobuild.config.ts is the site's configuration with a global setup that builds nothing.
+
+one more cut:      return [Math.round((start + end) / 2), end + '</script>'.length];
+6 s there:         the same, and pause: (part) => a promise of 6000 ms for part 1 and 1000 ms for the others
+no cut:            return [];
+cut at the end:    return [end];
+rule taken out:    serve.ts also removes "@media screen and (scripting:enabled){.section-bar{opacity:0}}" from the page
+rule before RD-202: serve.ts puts .section-bar:not(:has(+ style + script)) in place of .section-bar in that rule
+without the length condition: readStalledFrames filters on stage === 'inside' alone
+main:              the file at 159b844b4

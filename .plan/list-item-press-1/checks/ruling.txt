@@ -1,0 +1,350 @@
+Readings for the ruling on the feature proof of #940. Run by the architect on
+2026-12-22, in slot q, one engine at a time, with probes/ruling.browser.test.ts.txt.
+
+"repair" is c0c9118be with the source change at the end of this file. "head" is
+c0c9118be. "base" is the same tree with the three source files at a016182f9.
+
+D  two presses at one place. R  a press that starts at one place and ends at
+another, and the ripple's animations at the release and 1.5 s later, with the
+pointer still there. K  the item's access key. G  a press outside the native
+element of an item without actions that the page made larger. L  a press in an
+item whose list is in a <summary> or a <label>. C  click() on the item, then a
+click with detail 1 that a script dispatches on it.
+raw: is what a capture listener on the document hears. detail is the event's.
+The number of animations at the release depends on the moment of the reading.
+The probe's keys reach no access key in WebKit, so its K rows read nothing.
+
+#### chromium, repair
+D mx-list-button-item, two presses on label: [raw:item detail=1, native:slot detail=1, item:item detail=1, list:item detail=1, raw:item detail=1, native:slot detail=1, item:item detail=1, list:item detail=1] active=item
+D mx-list-button-item, two presses on action: [raw:a1 detail=1, item:a1 detail=1, list:a1 detail=1, raw:a1 detail=1, item:a1 detail=1, list:a1 detail=1] active=a1
+D mx-list-button-item, two presses on end: [raw:item detail=1, raw:list untrusted detail=1, list:list untrusted detail=1, raw:item detail=1, raw:list untrusted detail=1, list:list untrusted detail=1] active=before
+D mx-list-button-item, two presses on between: [raw:item detail=1, raw:list untrusted detail=1, list:list untrusted detail=1, raw:item detail=1, raw:list untrusted detail=1, list:list untrusted detail=1] active=before
+R mx-list-button-item, label to label: animations at the release=2, 1.5 s later=0 [raw:item detail=1, native:slot detail=1, item:item detail=1, list:item detail=1]
+R mx-list-button-item, label to action: animations at the release=2, 1.5 s later=0 [raw:item detail=1, raw:list untrusted detail=1, list:list untrusted detail=1]
+R mx-list-button-item, label to end: animations at the release=2, 1.5 s later=0 [raw:item detail=1, raw:list untrusted detail=1, list:list untrusted detail=1]
+R mx-list-button-item, label to between: animations at the release=2, 1.5 s later=0 [raw:item detail=1, raw:list untrusted detail=1, list:list untrusted detail=1]
+R mx-list-button-item, action to label: animations at the release=0, 1.5 s later=0 [raw:item detail=1, raw:list untrusted detail=1, list:list untrusted detail=1]
+R mx-list-button-item, action to action2: animations at the release=0, 1.5 s later=0 [raw:item detail=1, raw:list untrusted detail=1, list:list untrusted detail=1]
+R mx-list-button-item, end to label: animations at the release=0, 1.5 s later=0 [raw:item detail=1, raw:list untrusted detail=1, list:list untrusted detail=1]
+K mx-list-button-item with actions, access key: [raw:item detail=0, item:item detail=0, list:item detail=0] active=item
+K mx-list-button-item without actions, access key: [raw:item detail=0, item:item detail=0, list:item detail=0] active=item
+G mx-list-button-item without actions, padding, press outside the native element: [raw:item detail=1, item:item detail=1, list:item detail=1] active=item
+G mx-list-button-item without actions, a taller block size, press outside the native element: [raw:item detail=1, item:item detail=1, list:item detail=1] active=item
+L mx-list-button-item in a summary, press on end: open=true toggle events=1
+L mx-list-button-item in a summary, press on end, cancelled by a capture listener: open=false toggle events=0
+L mx-list-button-item in a summary, press on between: open=true toggle events=1
+L mx-list-button-item in a summary, press on between, cancelled by a capture listener: open=false toggle events=0
+L mx-list-button-item in a summary, press on label: open=false toggle events=0
+L mx-list-button-item in a summary, press on label, cancelled by a capture listener: open=false toggle events=0
+L mx-list-button-item in a label, press on end: checked=true changes=1
+C mx-list-button-item, click() and a dispatched click with detail 1: [raw:item untrusted detail=0, item:item untrusted detail=0, list:item untrusted detail=0, raw:item untrusted detail=1, item:item untrusted detail=1, list:item untrusted detail=1]
+D mx-list-link-item, two presses on label: [raw:item detail=1, native:slot detail=1, item:item detail=1, list:item detail=1, raw:item detail=1, native:slot detail=1, item:item detail=1, list:item detail=1] active=item
+D mx-list-link-item, two presses on action: [raw:a1 detail=1, item:a1 detail=1, list:a1 detail=1, raw:a1 detail=1, item:a1 detail=1, list:a1 detail=1] active=a1
+D mx-list-link-item, two presses on end: [raw:item detail=1, raw:list untrusted detail=1, list:list untrusted detail=1, raw:item detail=1, raw:list untrusted detail=1, list:list untrusted detail=1] active=before
+D mx-list-link-item, two presses on between: [raw:item detail=1, raw:list untrusted detail=1, list:list untrusted detail=1, raw:item detail=1, raw:list untrusted detail=1, list:list untrusted detail=1] active=before
+R mx-list-link-item, label to label: animations at the release=2, 1.5 s later=0 [raw:item detail=1, native:slot detail=1, item:item detail=1, list:item detail=1]
+R mx-list-link-item, label to action: animations at the release=2, 1.5 s later=0 [raw:item detail=1, raw:list untrusted detail=1, list:list untrusted detail=1]
+R mx-list-link-item, label to end: animations at the release=2, 1.5 s later=0 [raw:item detail=1, raw:list untrusted detail=1, list:list untrusted detail=1]
+R mx-list-link-item, label to between: animations at the release=2, 1.5 s later=0 [raw:item detail=1, raw:list untrusted detail=1, list:list untrusted detail=1]
+R mx-list-link-item, action to label: animations at the release=0, 1.5 s later=0 [raw:item detail=1, raw:list untrusted detail=1, list:list untrusted detail=1]
+R mx-list-link-item, action to action2: animations at the release=0, 1.5 s later=0 [raw:item detail=1, raw:list untrusted detail=1, list:list untrusted detail=1]
+R mx-list-link-item, end to label: animations at the release=0, 1.5 s later=0 [raw:item detail=1, raw:list untrusted detail=1, list:list untrusted detail=1]
+K mx-list-link-item with actions, access key: [raw:item detail=0, item:item detail=0, list:item detail=0] active=item
+K mx-list-link-item without actions, access key: [raw:item detail=0, item:item detail=0, list:item detail=0] active=item
+G mx-list-link-item without actions, padding, press outside the native element: [raw:item detail=1, item:item detail=1, list:item detail=1] active=item
+G mx-list-link-item without actions, a taller block size, press outside the native element: [raw:item detail=1, item:item detail=1, list:item detail=1] active=item
+L mx-list-link-item in a summary, press on end: open=true toggle events=1
+L mx-list-link-item in a summary, press on end, cancelled by a capture listener: open=false toggle events=0
+L mx-list-link-item in a summary, press on between: open=true toggle events=1
+L mx-list-link-item in a summary, press on between, cancelled by a capture listener: open=false toggle events=0
+L mx-list-link-item in a summary, press on label: open=false toggle events=0
+L mx-list-link-item in a summary, press on label, cancelled by a capture listener: open=false toggle events=0
+L mx-list-link-item in a label, press on end: checked=true changes=1
+C mx-list-link-item, click() and a dispatched click with detail 1: [raw:item untrusted detail=0, item:item untrusted detail=0, list:item untrusted detail=0, raw:item untrusted detail=1, item:item untrusted detail=1, list:item untrusted detail=1]
+
+#### firefox, repair
+D mx-list-button-item, two presses on label: [raw:item detail=1, native:slot detail=1, item:item detail=1, list:item detail=1, raw:item detail=1, native:slot detail=1, item:item detail=1, list:item detail=1] active=item
+D mx-list-button-item, two presses on action: [raw:a1 detail=1, item:a1 detail=1, list:a1 detail=1, raw:a1 detail=1, item:a1 detail=1, list:a1 detail=1] active=a1
+D mx-list-button-item, two presses on end: [raw:item detail=1, raw:list untrusted detail=1, list:list untrusted detail=1, raw:item detail=1, raw:list untrusted detail=1, list:list untrusted detail=1] active=before
+D mx-list-button-item, two presses on between: [raw:item detail=1, raw:list untrusted detail=1, list:list untrusted detail=1, raw:item detail=1, raw:list untrusted detail=1, list:list untrusted detail=1] active=before
+R mx-list-button-item, label to label: animations at the release=2, 1.5 s later=0 [raw:item detail=1, native:slot detail=1, item:item detail=1, list:item detail=1]
+R mx-list-button-item, label to action: animations at the release=2, 1.5 s later=0 [raw:item detail=1, raw:list untrusted detail=1, list:list untrusted detail=1]
+R mx-list-button-item, label to end: animations at the release=2, 1.5 s later=0 [raw:item detail=1, raw:list untrusted detail=1, list:list untrusted detail=1]
+R mx-list-button-item, label to between: animations at the release=2, 1.5 s later=0 [raw:item detail=1, raw:list untrusted detail=1, list:list untrusted detail=1]
+R mx-list-button-item, action to label: animations at the release=0, 1.5 s later=0 [raw:item detail=1, raw:list untrusted detail=1, list:list untrusted detail=1]
+R mx-list-button-item, action to action2: animations at the release=0, 1.5 s later=0 [raw:item detail=1, raw:list untrusted detail=1, list:list untrusted detail=1]
+R mx-list-button-item, end to label: animations at the release=0, 1.5 s later=0 [raw:item detail=1, raw:list untrusted detail=1, list:list untrusted detail=1]
+K mx-list-button-item with actions, access key: [raw:item detail=0, item:item detail=0, list:item detail=0] active=item
+K mx-list-button-item without actions, access key: [raw:item detail=0, item:item detail=0, list:item detail=0] active=item
+G mx-list-button-item without actions, padding, press outside the native element: [raw:item detail=1, item:item detail=1, list:item detail=1] active=item
+G mx-list-button-item without actions, a taller block size, press outside the native element: [raw:item detail=1, item:item detail=1, list:item detail=1] active=item
+L mx-list-button-item in a summary, press on end: open=true toggle events=1
+L mx-list-button-item in a summary, press on end, cancelled by a capture listener: open=false toggle events=0
+L mx-list-button-item in a summary, press on between: open=true toggle events=1
+L mx-list-button-item in a summary, press on between, cancelled by a capture listener: open=false toggle events=0
+L mx-list-button-item in a summary, press on label: open=false toggle events=0
+L mx-list-button-item in a summary, press on label, cancelled by a capture listener: open=false toggle events=0
+L mx-list-button-item in a label, press on end: checked=true changes=1
+C mx-list-button-item, click() and a dispatched click with detail 1: [raw:item untrusted detail=0, item:item untrusted detail=0, list:item untrusted detail=0, raw:item untrusted detail=1, item:item untrusted detail=1, list:item untrusted detail=1]
+D mx-list-link-item, two presses on label: [raw:item detail=1, native:slot detail=1, item:item detail=1, list:item detail=1, raw:item detail=1, native:slot detail=1, item:item detail=1, list:item detail=1] active=item
+D mx-list-link-item, two presses on action: [raw:a1 detail=1, item:a1 detail=1, list:a1 detail=1, raw:a1 detail=1, item:a1 detail=1, list:a1 detail=1] active=a1
+D mx-list-link-item, two presses on end: [raw:item detail=1, raw:list untrusted detail=1, list:list untrusted detail=1, raw:item detail=1, raw:list untrusted detail=1, list:list untrusted detail=1] active=before
+D mx-list-link-item, two presses on between: [raw:item detail=1, raw:list untrusted detail=1, list:list untrusted detail=1, raw:item detail=1, raw:list untrusted detail=1, list:list untrusted detail=1] active=before
+R mx-list-link-item, label to label: animations at the release=2, 1.5 s later=0 [raw:item detail=1, native:slot detail=1, item:item detail=1, list:item detail=1]
+R mx-list-link-item, label to action: animations at the release=2, 1.5 s later=0 []
+R mx-list-link-item, label to end: animations at the release=2, 1.5 s later=0 []
+R mx-list-link-item, label to between: animations at the release=2, 1.5 s later=0 []
+R mx-list-link-item, action to label: animations at the release=0, 1.5 s later=0 [raw:item detail=1, raw:list untrusted detail=1, list:list untrusted detail=1]
+R mx-list-link-item, action to action2: animations at the release=0, 1.5 s later=0 [raw:item detail=1, raw:list untrusted detail=1, list:list untrusted detail=1]
+R mx-list-link-item, end to label: animations at the release=0, 1.5 s later=0 [raw:item detail=1, raw:list untrusted detail=1, list:list untrusted detail=1]
+K mx-list-link-item with actions, access key: [raw:item detail=0, item:item detail=0, list:item detail=0] active=item
+K mx-list-link-item without actions, access key: [raw:item detail=0, item:item detail=0, list:item detail=0] active=item
+G mx-list-link-item without actions, padding, press outside the native element: [raw:item detail=1, item:item detail=1, list:item detail=1] active=item
+G mx-list-link-item without actions, a taller block size, press outside the native element: [raw:item detail=1, item:item detail=1, list:item detail=1] active=item
+L mx-list-link-item in a summary, press on end: open=true toggle events=1
+L mx-list-link-item in a summary, press on end, cancelled by a capture listener: open=false toggle events=0
+L mx-list-link-item in a summary, press on between: open=true toggle events=1
+L mx-list-link-item in a summary, press on between, cancelled by a capture listener: open=false toggle events=0
+L mx-list-link-item in a summary, press on label: open=false toggle events=0
+L mx-list-link-item in a summary, press on label, cancelled by a capture listener: open=false toggle events=0
+L mx-list-link-item in a label, press on end: checked=true changes=1
+C mx-list-link-item, click() and a dispatched click with detail 1: [raw:item untrusted detail=0, item:item untrusted detail=0, list:item untrusted detail=0, raw:item untrusted detail=1, item:item untrusted detail=1, list:item untrusted detail=1]
+
+#### webkit, repair
+D mx-list-button-item, two presses on label: [raw:item detail=1, native:slot detail=1, item:item detail=1, list:item detail=1, raw:item detail=1, native:slot detail=1, item:item detail=1, list:item detail=1] active=item
+D mx-list-button-item, two presses on action: [raw:a1 detail=1, item:a1 detail=1, list:a1 detail=1, raw:a1 detail=1, item:a1 detail=1, list:a1 detail=1] active=a1
+D mx-list-button-item, two presses on end: [raw:item detail=1, raw:list untrusted detail=1, list:list untrusted detail=1, raw:item detail=1, raw:list untrusted detail=1, list:list untrusted detail=1] active=before
+D mx-list-button-item, two presses on between: [raw:item detail=1, raw:list untrusted detail=1, list:list untrusted detail=1, raw:item detail=1, raw:list untrusted detail=1, list:list untrusted detail=1] active=before
+R mx-list-button-item, label to label: animations at the release=2, 1.5 s later=0 [raw:item detail=1, native:slot detail=1, item:item detail=1, list:item detail=1]
+R mx-list-button-item, label to action: animations at the release=2, 1.5 s later=0 [raw:item detail=1, raw:list untrusted detail=1, list:list untrusted detail=1]
+R mx-list-button-item, label to end: animations at the release=2, 1.5 s later=0 [raw:item detail=1, raw:list untrusted detail=1, list:list untrusted detail=1]
+R mx-list-button-item, label to between: animations at the release=2, 1.5 s later=0 [raw:item detail=1, raw:list untrusted detail=1, list:list untrusted detail=1]
+R mx-list-button-item, action to label: animations at the release=1, 1.5 s later=0 [raw:item detail=1, raw:list untrusted detail=1, list:list untrusted detail=1]
+R mx-list-button-item, action to action2: animations at the release=0, 1.5 s later=0 [raw:item detail=1, raw:list untrusted detail=1, list:list untrusted detail=1]
+R mx-list-button-item, end to label: animations at the release=1, 1.5 s later=0 [raw:item detail=1, raw:list untrusted detail=1, list:list untrusted detail=1]
+K mx-list-button-item with actions, access key: [] active=before
+K mx-list-button-item without actions, access key: [] active=before
+G mx-list-button-item without actions, padding, press outside the native element: [raw:item detail=1, item:item detail=1, list:item detail=1] active=item
+G mx-list-button-item without actions, a taller block size, press outside the native element: [raw:item detail=1, item:item detail=1, list:item detail=1] active=item
+L mx-list-button-item in a summary, press on end: open=true toggle events=1
+L mx-list-button-item in a summary, press on end, cancelled by a capture listener: open=false toggle events=0
+L mx-list-button-item in a summary, press on between: open=true toggle events=1
+L mx-list-button-item in a summary, press on between, cancelled by a capture listener: open=false toggle events=0
+L mx-list-button-item in a summary, press on label: open=false toggle events=0
+L mx-list-button-item in a summary, press on label, cancelled by a capture listener: open=false toggle events=0
+L mx-list-button-item in a label, press on end: checked=true changes=1
+C mx-list-button-item, click() and a dispatched click with detail 1: [raw:item untrusted detail=0, item:item untrusted detail=0, list:item untrusted detail=0, raw:item untrusted detail=1, item:item untrusted detail=1, list:item untrusted detail=1]
+D mx-list-link-item, two presses on label: [raw:item detail=1, native:slot detail=1, item:item detail=1, list:item detail=1, raw:item detail=1, native:slot detail=1, item:item detail=1, list:item detail=1] active=item
+D mx-list-link-item, two presses on action: [raw:a1 detail=1, item:a1 detail=1, list:a1 detail=1, raw:a1 detail=1, item:a1 detail=1, list:a1 detail=1] active=a1
+D mx-list-link-item, two presses on end: [raw:item detail=1, raw:list untrusted detail=1, list:list untrusted detail=1, raw:item detail=1, raw:list untrusted detail=1, list:list untrusted detail=1] active=before
+D mx-list-link-item, two presses on between: [raw:item detail=1, raw:list untrusted detail=1, list:list untrusted detail=1, raw:item detail=1, raw:list untrusted detail=1, list:list untrusted detail=1] active=before
+R mx-list-link-item, label to label: animations at the release=2, 1.5 s later=0 [raw:item detail=1, native:slot detail=1, item:item detail=1, list:item detail=1]
+R mx-list-link-item, label to action: animations at the release=3, 1.5 s later=0 []
+R mx-list-link-item, label to end: animations at the release=2, 1.5 s later=0 []
+R mx-list-link-item, label to between: animations at the release=2, 1.5 s later=0 []
+R mx-list-link-item, action to label: animations at the release=1, 1.5 s later=0 [raw:item detail=1, raw:list untrusted detail=1, list:list untrusted detail=1]
+R mx-list-link-item, action to action2: animations at the release=0, 1.5 s later=0 [raw:item detail=1, raw:list untrusted detail=1, list:list untrusted detail=1]
+R mx-list-link-item, end to label: animations at the release=1, 1.5 s later=0 [raw:item detail=1, raw:list untrusted detail=1, list:list untrusted detail=1]
+K mx-list-link-item with actions, access key: [] active=before
+K mx-list-link-item without actions, access key: [] active=before
+G mx-list-link-item without actions, padding, press outside the native element: [raw:item detail=1, item:item detail=1, list:item detail=1] active=item
+G mx-list-link-item without actions, a taller block size, press outside the native element: [raw:item detail=1, item:item detail=1, list:item detail=1] active=item
+L mx-list-link-item in a summary, press on end: open=true toggle events=1
+L mx-list-link-item in a summary, press on end, cancelled by a capture listener: open=false toggle events=0
+L mx-list-link-item in a summary, press on between: open=true toggle events=1
+L mx-list-link-item in a summary, press on between, cancelled by a capture listener: open=false toggle events=0
+L mx-list-link-item in a summary, press on label: open=false toggle events=0
+L mx-list-link-item in a summary, press on label, cancelled by a capture listener: open=false toggle events=0
+L mx-list-link-item in a label, press on end: checked=true changes=1
+C mx-list-link-item, click() and a dispatched click with detail 1: [raw:item untrusted detail=0, item:item untrusted detail=0, list:item untrusted detail=0, raw:item untrusted detail=1, item:item untrusted detail=1, list:item untrusted detail=1]
+
+#### chromium, head, the rows that differ from repair
+R mx-list-button-item, label to label: animations at the release=3, 1.5 s later=0 [raw:item detail=1, native:slot detail=1, item:item detail=1, list:item detail=1]
+R mx-list-button-item, label to action: animations at the release=2, 1.5 s later=2 [raw:item detail=1, raw:list untrusted detail=1, list:list untrusted detail=1]
+R mx-list-button-item, label to end: animations at the release=2, 1.5 s later=2 [raw:item detail=1, raw:list untrusted detail=1, list:list untrusted detail=1]
+R mx-list-button-item, label to between: animations at the release=2, 1.5 s later=2 [raw:item detail=1, raw:list untrusted detail=1, list:list untrusted detail=1]
+K mx-list-button-item with actions, access key: [raw:item detail=0, raw:list untrusted detail=0, list:list untrusted detail=0] active=item
+K mx-list-button-item without actions, access key: [raw:item detail=0, raw:list untrusted detail=0, list:list untrusted detail=0] active=item
+G mx-list-button-item without actions, padding, press outside the native element: [raw:item detail=1, raw:list untrusted detail=1, list:list untrusted detail=1] active=before
+G mx-list-button-item without actions, a taller block size, press outside the native element: [raw:item detail=1, raw:list untrusted detail=1, list:list untrusted detail=1] active=before
+L mx-list-button-item in a summary, press on end: open=false toggle events=1
+L mx-list-button-item in a summary, press on between: open=false toggle events=1
+L mx-list-button-item in a label, press on end: checked=false changes=2
+R mx-list-link-item, label to action: animations at the release=2, 1.5 s later=2 [raw:item detail=1, raw:list untrusted detail=1, list:list untrusted detail=1]
+R mx-list-link-item, label to end: animations at the release=2, 1.5 s later=2 [raw:item detail=1, raw:list untrusted detail=1, list:list untrusted detail=1]
+R mx-list-link-item, label to between: animations at the release=2, 1.5 s later=2 [raw:item detail=1, raw:list untrusted detail=1, list:list untrusted detail=1]
+K mx-list-link-item with actions, access key: [raw:item detail=0, raw:list untrusted detail=0, list:list untrusted detail=0] active=item
+K mx-list-link-item without actions, access key: [raw:item detail=0, raw:list untrusted detail=0, list:list untrusted detail=0] active=item
+G mx-list-link-item without actions, padding, press outside the native element: [raw:item detail=1, raw:list untrusted detail=1, list:list untrusted detail=1] active=before
+G mx-list-link-item without actions, a taller block size, press outside the native element: [raw:item detail=1, raw:list untrusted detail=1, list:list untrusted detail=1] active=before
+L mx-list-link-item in a summary, press on end: open=false toggle events=1
+L mx-list-link-item in a summary, press on between: open=false toggle events=1
+L mx-list-link-item in a label, press on end: checked=false changes=2
+
+#### firefox, head, the rows that differ from repair
+R mx-list-button-item, label to action: animations at the release=2, 1.5 s later=2 [raw:item detail=1, raw:list untrusted detail=1, list:list untrusted detail=1]
+R mx-list-button-item, label to end: animations at the release=2, 1.5 s later=2 [raw:item detail=1, raw:list untrusted detail=1, list:list untrusted detail=1]
+R mx-list-button-item, label to between: animations at the release=2, 1.5 s later=2 [raw:item detail=1, raw:list untrusted detail=1, list:list untrusted detail=1]
+K mx-list-button-item with actions, access key: [raw:item detail=0, raw:list untrusted detail=0, list:list untrusted detail=0] active=item
+K mx-list-button-item without actions, access key: [raw:item detail=0, raw:list untrusted detail=0, list:list untrusted detail=0] active=item
+G mx-list-button-item without actions, padding, press outside the native element: [raw:item detail=1, raw:list untrusted detail=1, list:list untrusted detail=1] active=before
+G mx-list-button-item without actions, a taller block size, press outside the native element: [raw:item detail=1, raw:list untrusted detail=1, list:list untrusted detail=1] active=before
+L mx-list-button-item in a summary, press on end: open=false toggle events=1
+L mx-list-button-item in a summary, press on between: open=false toggle events=1
+L mx-list-button-item in a label, press on end: checked=false changes=2
+R mx-list-link-item, label to between: animations at the release=3, 1.5 s later=0 []
+K mx-list-link-item with actions, access key: [raw:item detail=0, raw:list untrusted detail=0, list:list untrusted detail=0] active=item
+K mx-list-link-item without actions, access key: [raw:item detail=0, raw:list untrusted detail=0, list:list untrusted detail=0] active=item
+G mx-list-link-item without actions, padding, press outside the native element: [raw:item detail=1, raw:list untrusted detail=1, list:list untrusted detail=1] active=before
+G mx-list-link-item without actions, a taller block size, press outside the native element: [raw:item detail=1, raw:list untrusted detail=1, list:list untrusted detail=1] active=before
+L mx-list-link-item in a summary, press on end: open=false toggle events=1
+L mx-list-link-item in a summary, press on between: open=false toggle events=1
+L mx-list-link-item in a label, press on end: checked=false changes=2
+
+#### webkit, head, the rows that differ from repair
+R mx-list-button-item, label to action: animations at the release=2, 1.5 s later=2 [raw:item detail=1, raw:list untrusted detail=1, list:list untrusted detail=1]
+R mx-list-button-item, label to end: animations at the release=3, 1.5 s later=2 [raw:item detail=1, raw:list untrusted detail=1, list:list untrusted detail=1]
+R mx-list-button-item, label to between: animations at the release=2, 1.5 s later=2 [raw:item detail=1, raw:list untrusted detail=1, list:list untrusted detail=1]
+G mx-list-button-item without actions, padding, press outside the native element: [raw:item detail=1, raw:list untrusted detail=1, list:list untrusted detail=1] active=before
+G mx-list-button-item without actions, a taller block size, press outside the native element: [raw:item detail=1, raw:list untrusted detail=1, list:list untrusted detail=1] active=before
+L mx-list-button-item in a summary, press on end: open=false toggle events=1
+L mx-list-button-item in a summary, press on between: open=false toggle events=1
+L mx-list-button-item in a label, press on end: checked=false changes=2
+R mx-list-link-item, label to action: animations at the release=3, 1.5 s later=2 []
+R mx-list-link-item, label to end: animations at the release=3, 1.5 s later=2 []
+R mx-list-link-item, label to between: animations at the release=2, 1.5 s later=2 []
+G mx-list-link-item without actions, padding, press outside the native element: [raw:item detail=1, raw:list untrusted detail=1, list:list untrusted detail=1] active=before
+G mx-list-link-item without actions, a taller block size, press outside the native element: [raw:item detail=1, raw:list untrusted detail=1, list:list untrusted detail=1] active=before
+L mx-list-link-item in a summary, press on end: open=false toggle events=1
+L mx-list-link-item in a summary, press on between: open=false toggle events=1
+L mx-list-link-item in a label, press on end: checked=false changes=2
+
+#### chromium, base, the rows that differ from repair
+D mx-list-button-item, two presses on end: [raw:list detail=1, list:list detail=1, raw:list detail=1, list:list detail=1] active=body
+D mx-list-button-item, two presses on between: [raw:list detail=1, list:list detail=1, raw:list detail=1, list:list detail=1] active=body
+R mx-list-button-item, label to action: animations at the release=2, 1.5 s later=0 [raw:item detail=1, item:item detail=1, list:item detail=1]
+R mx-list-button-item, label to end: animations at the release=2, 1.5 s later=0 [raw:list detail=1, list:list detail=1]
+R mx-list-button-item, label to between: animations at the release=2, 1.5 s later=0 [raw:list detail=1, list:list detail=1]
+R mx-list-button-item, action to label: animations at the release=0, 1.5 s later=0 [raw:item detail=1, item:item detail=1, list:item detail=1]
+R mx-list-button-item, action to action2: animations at the release=0, 1.5 s later=0 [raw:item detail=1, item:item detail=1, list:item detail=1]
+R mx-list-button-item, end to label: animations at the release=0, 1.5 s later=0 [raw:list detail=1, list:list detail=1]
+D mx-list-link-item, two presses on end: [raw:list detail=1, list:list detail=1, raw:list detail=1, list:list detail=1] active=body
+D mx-list-link-item, two presses on between: [raw:list detail=1, list:list detail=1, raw:list detail=1, list:list detail=1] active=body
+R mx-list-link-item, label to action: animations at the release=2, 1.5 s later=0 [raw:item detail=1, item:item detail=1, list:item detail=1]
+R mx-list-link-item, label to end: animations at the release=2, 1.5 s later=0 [raw:list detail=1, list:list detail=1]
+R mx-list-link-item, label to between: animations at the release=2, 1.5 s later=0 [raw:list detail=1, list:list detail=1]
+R mx-list-link-item, action to label: animations at the release=0, 1.5 s later=0 [raw:item detail=1, item:item detail=1, list:item detail=1]
+R mx-list-link-item, action to action2: animations at the release=0, 1.5 s later=0 [raw:item detail=1, item:item detail=1, list:item detail=1]
+R mx-list-link-item, end to label: animations at the release=0, 1.5 s later=0 [raw:list detail=1, list:list detail=1]
+
+#### firefox, base, the rows that differ from repair
+D mx-list-button-item, two presses on end: [raw:list detail=1, list:list detail=1, raw:list detail=1, list:list detail=1] active=body
+D mx-list-button-item, two presses on between: [raw:list detail=1, list:list detail=1, raw:list detail=1, list:list detail=1] active=body
+R mx-list-button-item, label to action: animations at the release=2, 1.5 s later=0 [raw:item detail=1, item:item detail=1, list:item detail=1]
+R mx-list-button-item, label to end: animations at the release=2, 1.5 s later=0 [raw:list detail=1, list:list detail=1]
+R mx-list-button-item, label to between: animations at the release=2, 1.5 s later=0 [raw:list detail=1, list:list detail=1]
+R mx-list-button-item, action to label: animations at the release=0, 1.5 s later=0 [raw:item detail=1, item:item detail=1, list:item detail=1]
+R mx-list-button-item, action to action2: animations at the release=0, 1.5 s later=0 [raw:item detail=1, item:item detail=1, list:item detail=1]
+R mx-list-button-item, end to label: animations at the release=0, 1.5 s later=0 [raw:list detail=1, list:list detail=1]
+D mx-list-link-item, two presses on end: [raw:list detail=1, list:list detail=1, raw:list detail=1, list:list detail=1] active=body
+D mx-list-link-item, two presses on between: [raw:list detail=1, list:list detail=1, raw:list detail=1, list:list detail=1] active=body
+R mx-list-link-item, action to label: animations at the release=0, 1.5 s later=0 [raw:item detail=1, item:item detail=1, list:item detail=1]
+R mx-list-link-item, action to action2: animations at the release=0, 1.5 s later=0 [raw:item detail=1, item:item detail=1, list:item detail=1]
+R mx-list-link-item, end to label: animations at the release=0, 1.5 s later=0 [raw:list detail=1, list:list detail=1]
+
+#### webkit, base, the rows that differ from repair
+D mx-list-button-item, two presses on end: [raw:list detail=1, list:list detail=1, raw:list detail=1, list:list detail=1] active=body
+D mx-list-button-item, two presses on between: [raw:list detail=1, list:list detail=1, raw:list detail=1, list:list detail=1] active=body
+R mx-list-button-item, label to action: animations at the release=2, 1.5 s later=0 [raw:item detail=1, item:item detail=1, list:item detail=1]
+R mx-list-button-item, label to end: animations at the release=2, 1.5 s later=0 [raw:list detail=1, list:list detail=1]
+R mx-list-button-item, label to between: animations at the release=2, 1.5 s later=0 [raw:list detail=1, list:list detail=1]
+R mx-list-button-item, action to label: animations at the release=1, 1.5 s later=0 [raw:item detail=1, item:item detail=1, list:item detail=1]
+R mx-list-button-item, action to action2: animations at the release=0, 1.5 s later=0 [raw:item detail=1, item:item detail=1, list:item detail=1]
+R mx-list-button-item, end to label: animations at the release=1, 1.5 s later=0 [raw:list detail=1, list:list detail=1]
+D mx-list-link-item, two presses on end: [raw:list detail=1, list:list detail=1, raw:list detail=1, list:list detail=1] active=body
+D mx-list-link-item, two presses on between: [raw:list detail=1, list:list detail=1, raw:list detail=1, list:list detail=1] active=body
+R mx-list-link-item, label to action: animations at the release=3, 1.5 s later=2 []
+R mx-list-link-item, action to label: animations at the release=1, 1.5 s later=0 [raw:item detail=1, item:item detail=1, list:item detail=1]
+R mx-list-link-item, action to action2: animations at the release=0, 1.5 s later=0 [raw:item detail=1, item:item detail=1, list:item detail=1]
+R mx-list-link-item, end to label: animations at the release=1, 1.5 s later=0 [raw:list detail=1, list:list detail=1]
+
+#### The present rows with the repair
+
+tests/list, the browser project, chromium: 401 passed. just typecheck reports
+nothing in the source.
+
+#### just size, in bytes, head and repair
+
+button/button               7853  7876
+button/icon-button          8199  8179
+button/link-button          7793  7818
+button/link-icon-button     8233  8285
+button/switch-button        8355  8407
+button/switch-icon-button   8823  8856
+button/split-button         11459  11481
+card/link-card              4081  4106
+card/button-card            4011  4004
+checkbox/checkbox           5543  5548
+chip/assist-chip            4548  4550
+chip/filter-chip            5085  5099
+chip/input-chip             5474  5498
+chip/suggestion-chip        4548  4563
+fab/fab                     5168  5173
+fab/link-fab                5191  5228
+navigation/navigation-item  4570  4566
+list/list-button-item       7481  7549
+list/list-link-item         7707  7757
+radio/radio                 4820  4840
+search/search-bar           3776  3797
+switch/switch               6865  6824
+tabs/tab                    4913  4945
+tabs/link-tab               4954  5013
+text-field/text-field       12012  12040
+complete                    56655  56752
+
+#### The repair, as read
+
+diff --git a/packages/material-x/src/core/animations/ripple/ripple.ts b/packages/material-x/src/core/animations/ripple/ripple.ts
+index b83d48aba..c1b82ae43 100644
+--- a/packages/material-x/src/core/animations/ripple/ripple.ts
++++ b/packages/material-x/src/core/animations/ripple/ripple.ts
+@@ -439,6 +439,11 @@ export function useRipple(
+     }
+   });
+   host.addEventListener('pointerup', (event: PointerEvent) => {
++    if (startEvent?.pointerId === event.pointerId && isOutside(event)) {
++      void endAnimation();
++      return;
++    }
++
+     if (
+       shouldIgnoreForForcedColors() ||
+       !shouldReactToEvent(event, host, startEvent)
+diff --git a/packages/material-x/src/list/ListInteractiveItemCore.ts b/packages/material-x/src/list/ListInteractiveItemCore.ts
+index 0c1d7ad30..7b96f3d10 100644
+--- a/packages/material-x/src/list/ListInteractiveItemCore.ts
++++ b/packages/material-x/src/list/ListInteractiveItemCore.ts
+@@ -90,8 +90,11 @@ export function useInteractiveListItemBehavior(
+   // An event on the space, which is the host's own box and the `actions` slot's,
+   // has the host as its target, as one on the label's text has, and hasn't
+   // passed through the native element.
++  const actions = host.shadowRoot!.querySelector<HTMLSlotElement>('.actions')!;
+   const isOnSpace = (event: Event) =>
+-    event.target === host && !event.composedPath().includes(target);
++    event.target === host &&
++    !event.composedPath().includes(target) &&
++    actions.assignedNodes().length > 0;
+ 
+   // The host delegates focus, so a press on its own box would focus the native
+   // element.
+@@ -106,8 +109,9 @@ export function useInteractiveListItemBehavior(
+   host.addEventListener(
+     'click',
+     (event) => {
+-      if (event.isTrusted && isOnSpace(event)) {
++      if (event.isTrusted && event.detail > 0 && isOnSpace(event)) {
+         event.stopImmediatePropagation();
++        event.preventDefault();
+         // A capture listener above the host may have removed it.
+         host.parentNode?.dispatchEvent(new PointerEvent('click', event));
+       }

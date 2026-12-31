@@ -1,6 +1,7 @@
 /**
- * The rows of the site's own fonts and of a page's wait for them, FN1 to FN10
- * (`repo:RD-183`, `repo:RD-185`, `.plan/site-fonts-1/site-fonts-plan.md`), and
+ * The rows of the site's own fonts and of a page's wait for them, FN1 to FN11
+ * (`repo:RD-183`, `repo:RD-185`, `.plan/site-fonts-1/site-fonts-plan.md`,
+ * `.plan/site-heading-font-1/site-heading-font-plan.md`), and
  * the rows of an address with a fragment (#860) and of a wait that ends before
  * the first frame (#895), in the engine of the project.
  */
@@ -20,6 +21,7 @@ import {
 import {
   DIST,
   ENGINE,
+  isRedirect,
   launchBrowser,
   openPage,
   readBuiltFile,
@@ -33,12 +35,12 @@ process.env['PW_TEST_SCREENSHOT_NO_FONTS_READY'] = '1';
 
 /** The pages whose text the rows read, one for each layout of the site. */
 const PATHS = [
-  '',
-  'get-started/',
-  'components/',
+  'material-x/',
+  'material-x/get-started/',
+  'material-x/components/',
   'roadmap/',
-  'spec/',
-  'spec/components/navigation-rail/',
+  'material-x/spec/',
+  'material-x/spec/components/navigation-rail/',
 ];
 
 const isFont = (path: string) => path.endsWith('.woff2');
@@ -209,7 +211,7 @@ async function readImage(page: Page): Promise<PNG> {
   return PNG.sync.read(await page.screenshot());
 }
 
-/** The colour of a pixel of `image`, as `r,g,b`. */
+/** The color of a pixel of `image`, as `r,g,b`. */
 function colorAt({ data, width }: PNG, x: number, y: number): string {
   const start = (Math.floor(y) * width + Math.floor(x)) * 4;
 
@@ -247,7 +249,7 @@ function countPixels(
 
 /**
  * The pixels of `image` that aren't the page's surface. WebKit draws the
- * image's first pixel in another colour, so it doesn't count.
+ * image's first pixel in another color, so it doesn't count.
  */
 function findInk(image: PNG) {
   const surface = colorAt(image, 20, 20);
@@ -291,7 +293,10 @@ const readFrames = (page: Page) => page.evaluate(() => window.__fontFrames!);
 describe("FN1: every font is the site's", () => {
   it('should name no other origin for a font or for a style sheet, and open no connection to one ahead of time, on any page', async () => {
     const files = (await readdir(DIST, { recursive: true })).filter(
-      (file) => /\.(?:html|css)$/u.test(file) && !file.startsWith('pagefind'),
+      (file) =>
+        /\.(?:html|css)$/u.test(file) &&
+        !file.startsWith('pagefind') &&
+        !isRedirect(file),
     );
 
     expect(files.length).toBeGreaterThan(80);
@@ -313,7 +318,7 @@ describe("FN1: every font is the site's", () => {
         file,
       ).toEqual([]);
       expect(
-        faces.filter(([face]) => !face.includes('src:url(/material-x/_astro/')),
+        faces.filter(([face]) => !face.includes('src:url(/_astro/')),
         file,
       ).toEqual([]);
 
@@ -327,11 +332,11 @@ describe("FN1: every font is the site's", () => {
     }
   });
 
-  it('should load the four files that every page draws with, and nothing from another origin, on /', async () => {
+  it('should load the four files that every page draws with, and nothing from another origin, on /material-x/', async () => {
     const requests: string[] = [];
 
     await withPage(
-      '',
+      'material-x/',
       {
         prepare: (page) => {
           page.on('request', (request) => requests.push(request.url()));
@@ -362,12 +367,12 @@ describe("FN1: every font is the site's", () => {
     );
   });
 
-  it("should publish each font's licence beside the files", async () => {
-    const licences = (await readdir(resolve(DIST, '_astro'))).filter((file) =>
+  it("should publish each font's license beside the files", async () => {
+    const licenses = (await readdir(resolve(DIST, '_astro'))).filter((file) =>
       file.startsWith('LICENSE-'),
     );
 
-    expect(new Set(licences)).toEqual(
+    expect(new Set(licenses)).toEqual(
       new Set([
         'LICENSE-material-symbols.txt',
         'LICENSE-roboto-flex.txt',
@@ -380,11 +385,14 @@ describe("FN1: every font is the site's", () => {
 
 describe('FN2: no font moves the page', () => {
   for (const [path, width] of [
-    ['', 440],
-    ['get-started/', 375],
+    // At these widths, / and /material-x/get-started/ move in every engine when
+    // the three text fonts replace their fallbacks late together. Roboto Flex
+    // moves nothing here when it alone is late.
+    ['material-x/', 1000],
+    ['material-x/get-started/', 700],
     ['roadmap/', 1280],
-    ['spec/', 1280],
-    ['spec/components/navigation-rail/', 700],
+    ['material-x/spec/', 1280],
+    ['material-x/spec/components/navigation-rail/', 700],
   ] as const) {
     for (const [when, delay] of [
       ['within the limit', 1000],
@@ -428,13 +436,13 @@ describe('FN2: no font moves the page', () => {
             ).resolves.toEqual([]);
 
             const [site, fallback] = await Promise.all([
-              readLineWidth(page, '1000 100px var(--site-display-font)'),
-              readLineWidth(page, '1000 100px Arial, Helvetica, sans-serif'),
+              readLineWidth(page, '680 100px var(--site-display-font)'),
+              readLineWidth(page, '680 100px Arial, Helvetica, sans-serif'),
             ]);
 
             if (delay < 3000) {
               expect(first.at).toBeGreaterThan(delay);
-              expect(site).toBeGreaterThan(fallback + 20);
+              expect(site).toBeLessThan(fallback - 10);
             } else {
               expect(first.at).toBeLessThan(delay);
               expect(site).toBe(fallback);
@@ -490,8 +498,9 @@ describe('FN3: the text without an answer', () => {
 });
 
 describe('FN4: the wait', () => {
-  // `/get-started/` has a selected tab, whose bar is visible in its own root.
-  for (const path of ['', 'get-started/']) {
+  // `/material-x/get-started/` has a selected tab, whose bar is visible in its
+  // own root.
+  for (const path of ['material-x/', 'material-x/get-started/']) {
     it(`should draw the surface alone on /${path} for 200 ms, and then the moving indicator`, async () => {
       await withPage(
         path,
@@ -672,9 +681,9 @@ describe('FN4: the wait', () => {
 });
 
 describe('FN5: a font that fails', () => {
-  it('should keep each place of / at 412px when Roboto Flex is missing and Roboto comes after 1.2 s', async () => {
+  it('should keep each place of /material-x/ at 412px when Roboto Flex is missing and Roboto comes after 1.2 s', async () => {
     await withPage(
-      '',
+      'material-x/',
       {
         width: 412,
         hold: (file) =>
@@ -720,15 +729,29 @@ describe('FN6: an icon that the font lacks', () => {
       'A rule in the icon font has the content var(--icon), which names no icon that src/fonts/icons.ts reads',
     ]);
   });
+
+  it("should fail the build from a roadmap whose entry isn't shown, naming the entry's icon and the recipe (#1061)", () => {
+    expect(inject('roadmapIconFailOutput') ?? '').toContain(
+      "The icon font doesn't hold paragliding: run `just fonts` in packages/site and commit its diff",
+    );
+  });
 });
 
 describe('FN7: the typefaces', () => {
-  it('should load the six faces of /, and draw a line in each text font as wide as that font does', async () => {
-    await withPage('', {}, async (page) => {
+  it('should load the six faces of /material-x/, and draw a line in each text font as wide as that font does', async () => {
+    // The page's timers don't run, so its limit on the wait can't turn the text
+    // fonts off when a busy machine is late with the page.
+    const prepare = async (page: Page) => {
+      await page.clock.install({ time: 0 });
+      await page.clock.pauseAt(1000);
+    };
+
+    await withPage('material-x/', { prepare }, async (page) => {
       await waitForFonts(page);
 
-      await expect(
-        page.evaluate(() =>
+      const readLoadedFaces = async () => {
+        await page.screenshot();
+        return await page.evaluate(() =>
           [...document.fonts]
             .filter(({ status }) => status === 'loaded')
             .map(
@@ -736,22 +759,29 @@ describe('FN7: the typefaces', () => {
                 `${family.replaceAll(/["']/gu, '')} ${weight}`,
             )
             .sort(),
-        ),
-      ).resolves.toEqual([
-        'Material Symbols Outlined 400',
-        'Roboto 400',
-        'Roboto 500',
-        'Roboto 700',
-        'Roboto Flex 1000',
-        'Roboto Mono 400',
-      ]);
+        );
+      };
+
+      // The icon font can start to load after the wait has ended. WebKit can
+      // also set every face back to `unloaded` once the page has loaded, and
+      // loads them again when it next draws the page, which the screenshot
+      // makes it do.
+      await expect
+        .poll(readLoadedFaces, { timeout: 10_000 })
+        .toEqual([
+          'Material Symbols Outlined 400',
+          'Roboto 400',
+          'Roboto 500',
+          'Roboto 700',
+          'Roboto Flex 680',
+          'Roboto Mono 400',
+        ]);
 
       for (const [font, width] of [
         ['400 100px "Roboto"', 1549.7],
         ['500 100px "Roboto"', 1562.8],
         ['700 100px "Roboto"', 1574],
-        // WebKit on Linux draws the font at another optical size.
-        ['1000 100px "Roboto Flex"', ENGINE === 'webkit' ? 1736.5 : 1864.8],
+        ['680 100px "Roboto Flex"', 1649.6],
         ['400 100px "Roboto Mono"', 1980.3],
       ] as const) {
         // oxlint-disable-next-line no-await-in-loop -- one line at a time
@@ -765,7 +795,7 @@ describe('FN7: the typefaces', () => {
 describe('FN8: scripts disabled', () => {
   it('should draw no indicator while the fonts are held', async () => {
     await withPage(
-      '',
+      'material-x/',
       {
         hold: (file) => (isFont(file) ? never : undefined),
         context: { javaScriptEnabled: false },
@@ -793,7 +823,7 @@ describe('FN9: reduced motion', () => {
     const scripts = Promise.withResolvers<null>();
 
     await withPage(
-      '',
+      'material-x/',
       {
         hold: (file) =>
           isScript(file)
@@ -827,9 +857,9 @@ describe('FN9: reduced motion', () => {
     );
   });
 
-  it('should give each indicator of /components/loading-indicator/ the rotation alone with scripts disabled', async () => {
+  it('should give each indicator of /material-x/components/loading-indicator/ the rotation alone with scripts disabled', async () => {
     await withPage(
-      'components/loading-indicator/',
+      'material-x/components/loading-indicator/',
       { context: { javaScriptEnabled: false, reducedMotion: 'reduce' } },
       async (page) => {
         await page.waitForLoadState();
@@ -870,10 +900,67 @@ describe("FN10: the document's sheets", () => {
   });
 });
 
+describe("FN11: the display text's letters", () => {
+  for (const [place, selector, pseudo, paths] of [
+    ['the page titles', 'main h1', null, PATHS],
+    ["Home's figures", '.why-figures strong', null, ['material-x/']],
+    [
+      'the coverage figures',
+      '.coverage-counts strong',
+      null,
+      ['material-x/', 'roadmap/'],
+    ],
+    [
+      'the step numbers',
+      '.steps > li',
+      '::before',
+      ['material-x/get-started/'],
+    ],
+  ] as const) {
+    for (const width of [360, 1280]) {
+      it(`should give ${place} Roboto Flex at weight 680 with a tracking of -0.02em at ${width}px`, async () => {
+        for (const path of paths) {
+          // oxlint-disable-next-line no-await-in-loop -- one page at a time
+          await withPage(path, { width }, async (page) => {
+            // A drawn frame has the page's style sheets. The load event waits
+            // for the images of other origins, which don't come here.
+            await page.waitForFunction(
+              () => window.__fontFrames!.at(-1)?.isDrawn,
+            );
+
+            const letters = await page.locator(selector).evaluateAll(
+              (elements, part) =>
+                elements.map((element) => {
+                  const { fontFamily, fontSize, fontWeight, letterSpacing } =
+                    getComputedStyle(element, part);
+                  return {
+                    // Some engines write the name in quotes.
+                    family: fontFamily.split(',')[0]!.replaceAll(/["']/gu, ''),
+                    weight: fontWeight,
+                    tracking: parseFloat(letterSpacing) / parseFloat(fontSize),
+                  };
+                }),
+              pseudo,
+            );
+
+            expect(letters.length, `/${path}`).toBeGreaterThan(0);
+
+            for (const { family, weight, tracking } of letters) {
+              expect(family, `/${path}`).toBe('Roboto Flex');
+              expect(weight, `/${path}`).toBe('680');
+              expect(tracking, `/${path}`).toBeCloseTo(-0.02, 3);
+            }
+          });
+        }
+      });
+    }
+  }
+});
+
 describe('#860: an address with a fragment', () => {
-  /** A heading of `/spec/` below the first screen. */
+  /** A heading of `/material-x/spec/` below the first screen. */
   const readId = async () => {
-    const html = await readBuiltFile('spec/index.html');
+    const html = await readBuiltFile('material-x/spec/index.html');
 
     return [
       ...html
@@ -886,9 +973,9 @@ describe('#860: an address with a fragment', () => {
       () => document.querySelector(':target')!.getBoundingClientRect().top,
     );
   /**
-   * Opens `/spec/` at the address of the heading `id` with the text fonts
-   * held by `hold`, without `withPage`'s record of each frame: its reads of the
-   * layout in every frame change when WebKit scrolls to the heading.
+   * Opens `/material-x/spec/` at the address of the heading `id` with the text
+   * fonts held by `hold`, without `withPage`'s record of each frame: its reads
+   * of the layout in every frame change when WebKit scrolls to the heading.
    */
   const read = async (
     id: string,
@@ -914,7 +1001,9 @@ describe('#860: an address with a fragment', () => {
 
         requestAnimationFrame(record);
       });
-      await page.goto(`${server.url}spec/#${id}`, { waitUntil: 'commit' });
+      await page.goto(`${server.url}material-x/spec/#${id}`, {
+        waitUntil: 'commit',
+      });
       await inspect(page);
     } finally {
       await Promise.all([page.context().close(), server.close()]);
@@ -1004,7 +1093,7 @@ describe('#895: a wait that ends before the first frame', () => {
   // WebKit first paints when the rest arrives, and this row fails. With text in
   // place of both SVGs, WebKit reports no first contentful paint, even once the
   // whole page has arrived, and this row fails too.
-  it('should draw / before the rest of its HTML arrives when its wait ends after the engine has read the page up to the end of its footer', async () => {
+  it('should draw /material-x/ before the rest of its HTML arrives when its wait ends after the engine has read the page up to the end of its footer', async () => {
     const { promise: waitEnded, resolve: endWait } =
       Promise.withResolvers<undefined>();
     let restSent = Infinity;
@@ -1048,7 +1137,7 @@ describe('#895: a wait that ends before the first frame', () => {
       });
 
       const start = Date.now();
-      await page.goto(server.url, { waitUntil: 'commit' });
+      await page.goto(`${server.url}material-x/`, { waitUntil: 'commit' });
       await page.waitForLoadState('domcontentloaded');
 
       const readPaint = () =>

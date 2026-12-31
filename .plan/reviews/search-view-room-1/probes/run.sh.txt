@@ -1,0 +1,54 @@
+#!/usr/bin/env bash
+# Feature proof of #920: the mutations of the docked view's height in one engine. run.sh <engine> <names>, from slot l at e13560797. One run at a time: the lock refuses a second.
+# Each mutation runs the window rows. P reads the new row's boxes, with the row alone in its run. The style is restored after each.
+set -uo pipefail
+e=${1:?engine}
+only=${2:?names}
+W=/workspaces/worktrees/l
+pkg="${W:?}/packages/material-x"
+css="${pkg:?}/src/search/styles/view/main.styles.css"
+W1=tests/search/search-view-window.browser.test.ts
+P1=tests/search/review-probe.browser.test.ts
+cd "${pkg:?}" || exit 1
+exec 9>"/tmp/feature-proof-920.lock"; flock -n 9 || { echo "ANOTHER RUN IS OPEN"; exit 1; }
+git -C "$W" diff --quiet HEAD || { echo "THE TREE IS NOT CLEAN"; exit 1; }
+sum=
+restore() { [[ -z ${sum:-} || $sum == "$(sha256sum < "$css")" ]] || echo "THE STYLE CHANGED DURING THE RUN"; sum=; git -C "${W:?}" checkout -q HEAD -- packages/material-x/src/search; rm -f "${pkg:?}/${P1:?}"; }
+trap restore EXIT
+replace() { python3 -I -c 'import sys
+p, a, b = sys.argv[1:]
+s = open(p).read()
+assert s.count(a) == 1, (p, a, s.count(a))
+open(p, "w").write(s.replace(a, b))' "$css" "$1" "$2" || { echo "MUTATION NOT APPLIED"; exit 1; }; sum=$(sha256sum < "$css"); }
+run() { MX_TEST_ENGINES=$e timeout 280 aube exec vitest run -c vitest.config.ts --reporter=verbose --silent=false "$@" 2>&1 | sed -E 's/\x1b\[[0-9;]*m//g'; }
+rows() { run "$W1" | grep -E '^ +(Test Files|Tests|Errors) |^ +× |AssertionError|Unhandled|Failed to (connect|run)' | sed -E 's/ [0-9]+ms$//' | awk '!/AssertionError/ || !seen[$0]++'; }
+probe() {
+  python3 -I - "$W1" "$P1" <<'PY'
+import sys
+s = open(sys.argv[1]).read()
+a = "    expect(boxOf(dialog)['bottom']).toBeCloseTo(innerHeight, 1);"
+i = s.rindex(a)
+log = """    const list = dialog.querySelector('.results')!;
+    const box = dialog.getBoundingClientRect();
+    console.log('@@' + JSON.stringify({ innerHeight, innerWidth, top: box.top, bottom: box.bottom, height: box.height, minBlockSize: getComputedStyle(dialog).minBlockSize, zoom: getComputedStyle(document.documentElement).zoom, resultsClient: list.clientHeight, resultsScroll: list.scrollHeight }));
+"""
+open(sys.argv[2], "w").write(s[:i] + log + s[i:])
+PY
+  run "$P1" -t 'an anchor low in the window' | grep -E '@@|^ +(Test Files|Tests|Errors) |^ +× |AssertionError|Error:'
+}
+want() { [[ " $only " == *" $1 "* ]]; }
+ROOM='100% - clamp(0px, var(--_anchor-top, 0px), var(--_docked-max-top))'
+TOP="${ROOM#100% - }"
+NEW="min(
+      200% / 3,
+      $ROOM
+    )"
+if want M0; then echo "### $e M0 unmutated"; rows; fi
+if want M1; then echo "### $e M1: #920's mutation, 100dvh for the 100% of the room"; replace "$NEW" "min(200% / 3, 100dvh - $TOP)"; git -C "$W" diff --stat | tail -1; rows; restore; fi
+if want M2; then echo "### $e M2: no limit of the room"; replace "$NEW" 'calc(200% / 3)'; rows; restore; fi
+if want M3; then echo "### $e M3: both limits multiplied by the zoom of 1.5, as #903 in Safari 27.2"; replace "$NEW" "calc(min(200%, ($ROOM) * 4.5) * 0.5)"; rows; restore; fi
+if want M4; then echo "### $e M4: 99% for the 100% of the room, a view that ends above the window's bottom"; replace "$NEW" "min(200% / 3, 99% - $TOP)"; rows; restore; fi
+if want M5; then echo "### $e M5: no limit of two thirds"; replace "$NEW" "calc($ROOM)"; rows; restore; fi
+if want P; then echo "### $e P: the row's boxes, the row alone"; probe; restore; fi
+if want P1; then echo "### $e P1: the row's boxes with M1"; replace "$NEW" "min(200% / 3, 100dvh - $TOP)"; probe; restore; fi
+git -C "${W:?}" status --short

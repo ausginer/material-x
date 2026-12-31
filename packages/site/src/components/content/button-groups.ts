@@ -3,6 +3,8 @@ import type { ContentEntry } from '../content.ts';
 const entry: ContentEntry = {
   summary:
     'Button groups hold related buttons in a row, and a connected group works as a single choice.',
+  replaces:
+    'Material 3 no longer recommends segmented buttons, and names the connected button group in their place. mx-connected-button-group is that group, and its value says which one of its switch buttons is checked.',
   preview: `<mx-connected-button-group value="week">
   <mx-switch-button value="day">Day</mx-switch-button>
   <mx-switch-button value="week" checked>Week</mx-switch-button></mx-connected-button-group>`,

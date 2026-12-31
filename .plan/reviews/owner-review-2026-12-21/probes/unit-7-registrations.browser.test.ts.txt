@@ -1,0 +1,77 @@
+
+import { it, expect } from 'vitest';
+import { commands } from 'vitest/browser';
+import '../src/badge/badge.ts';
+import '../src/button/button.ts';
+import '../src/button/icon-button.ts';
+import '../src/button/link-button.ts';
+import '../src/button/link-icon-button.ts';
+import '../src/button/switch-button.ts';
+import '../src/button/switch-icon-button.ts';
+import '../src/button/split-button.ts';
+import '../src/button-group/button-group.ts';
+import '../src/button-group/connected-button-group.ts';
+import '../src/card/card.ts';
+import '../src/card/link-card.ts';
+import '../src/card/button-card.ts';
+import '../src/checkbox/checkbox.ts';
+import '../src/chip/assist-chip.ts';
+import '../src/chip/chip-set.ts';
+import '../src/chip/filter-chip.ts';
+import '../src/chip/input-chip.ts';
+import '../src/chip/suggestion-chip.ts';
+import '../src/dialog/dialog.ts';
+import '../src/divider/divider.ts';
+import '../src/fab/fab.ts';
+import '../src/fab/link-fab.ts';
+import '../src/icon/icon.ts';
+import '../src/loading-indicator/loading-indicator.ts';
+import '../src/menu/menu.ts';
+import '../src/menu/menu-item.ts';
+import '../src/navigation/navigation-bar.ts';
+import '../src/navigation/navigation-item.ts';
+import '../src/navigation/navigation-rail.ts';
+import '../src/progress-indicator/linear-progress-indicator.ts';
+import '../src/progress-indicator/circular-progress-indicator.ts';
+import '../src/list/list.ts';
+import '../src/list/list-item.ts';
+import '../src/list/list-button-item.ts';
+import '../src/list/list-link-item.ts';
+import '../src/list/sortable-list.ts';
+import '../src/radio/radio.ts';
+import '../src/search/search-bar.ts';
+import '../src/search/search-view.ts';
+import '../src/select/option.ts';
+import '../src/select/select.ts';
+import '../src/slider/slider.ts';
+import '../src/snackbar/snackbar.ts';
+import '../src/switch/switch.ts';
+import '../src/tabs/tabs.ts';
+import '../src/tabs/tab.ts';
+import '../src/tabs/tab-panel.ts';
+import '../src/tabs/link-tabs.ts';
+import '../src/tabs/link-tab.ts';
+import '../src/text-field/multiline-text-field.ts';
+import '../src/text-field/text-field.ts';
+import '../src/toolbar/docked-toolbar.ts';
+import '../src/toolbar/floating-toolbar.ts';
+import '../src/tooltip/rich-tooltip.ts';
+import '../src/tooltip/tooltip.ts';
+import '../src/top-app-bar/top-app-bar.ts';
+const HOOKS = ['connected','disconnected','attrChanged','adopted','formAssociated','formDisabled','formReset','formStateRestore'];
+it('records', async () => {
+  const out: Record<string, unknown> = {};
+  const add = EventTarget.prototype.addEventListener; const push = Array.prototype.push;
+  for (const tag of ["mx-badge","mx-button","mx-icon-button","mx-link-button","mx-link-icon-button","mx-switch-button","mx-switch-icon-button","mx-split-button","mx-button-group","mx-connected-button-group","mx-card","mx-link-card","mx-button-card","mx-checkbox","mx-assist-chip","mx-chip-set","mx-filter-chip","mx-input-chip","mx-suggestion-chip","mx-dialog","mx-divider","mx-fab","mx-link-fab","mx-icon","mx-loading-indicator","mx-menu","mx-menu-item","mx-navigation-bar","mx-navigation-item","mx-navigation-rail","mx-linear-progress-indicator","mx-circular-progress-indicator","mx-list","mx-list-item","mx-list-button-item","mx-list-link-item","mx-sortable-list","mx-radio","mx-search-bar","mx-search-view","mx-option","mx-select","mx-slider","mx-snackbar","mx-switch","mx-tabs","mx-tab","mx-tab-panel","mx-link-tabs","mx-link-tab","mx-multiline-text-field","mx-text-field","mx-docked-toolbar","mx-floating-toolbar","mx-rich-tooltip","mx-tooltip","mx-top-app-bar"]) {
+    if (!customElements.get(tag)) { out[tag] = 'undefined'; continue; }
+    const raw: any[] = []; const hooks: any[] = [];
+    EventTarget.prototype.addEventListener = function (this: any, type: any, fn: any, o: any) { raw[raw.length] = [this, type, typeof o === 'object' ? !!o?.capture : !!o, String(fn)]; return add.call(this, type, fn, o); } as any;
+    Array.prototype.push = function (this: any, ...a: any[]) { for (const x of a) if (x && Object.getPrototypeOf(x) === Object.prototype) { const k = HOOKS.filter((h) => typeof x[h] === 'function'); if (k.length) hooks[hooks.length] = k.map((h) => [h, String(x[h])]); } return push.apply(this, a); };
+    let el: Element;
+    try { el = document.createElement(tag); } finally { EventTarget.prototype.addEventListener = add; Array.prototype.push = push; }
+    const name = (t: any) => t === el ? 'host' : t === el.shadowRoot ? 'root' : t instanceof Element ? (el.shadowRoot!.contains(t) ? t.localName + '.' + t.getAttribute('class') + '#' + t.id + '@' + t.getAttribute('name') : 'other ' + t.localName) : String(t);
+    out[tag] = { listeners: raw.map(([t, ...r]) => [name(t), ...r]), hooks };
+  }
+  await commands.writeFile('./u7c-out.json', JSON.stringify(out));
+  expect(1).toBe(1);
+});

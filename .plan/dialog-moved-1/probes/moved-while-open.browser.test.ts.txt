@@ -1,0 +1,137 @@
+import { afterEach, it } from 'vitest';
+import { commands, server, userEvent } from 'vitest/browser';
+import { createView } from '../search/search.fixtures.ts';
+import {
+  createDialog,
+  focusedHost,
+  open,
+  type Dialog,
+} from './dialog.fixtures.ts';
+
+// Reads what an open mx-dialog, or mx-search-view, is after a page takes it out of the document and
+// puts it back, or moves it, and what showModal(), Escape and close() then do.
+// Run as a file of packages/material-x/tests/dialog/. It asserts nothing.
+const lines: string[] = [];
+const settle = () =>
+  new Promise((resolve) => {
+    requestAnimationFrame(() => setTimeout(resolve, 100));
+  });
+
+type Move = (element: Element, to: Element) => void;
+const MOVES: Record<string, Move> = {
+  'none': () => {},
+  'removed and put back': (e) => {
+    const parent = e.parentElement!;
+    e.remove();
+    parent.append(e);
+  },
+  'appended elsewhere': (e, to) => { to.append(e); },
+  'its parent appended': (e, to) => { to.append(e.parentElement!); },
+  'moveBefore()': (e, to) => {
+    (to as unknown as { moveBefore: (n: Node, c: null) => void }).moveBefore(e, null);
+  },
+};
+
+afterEach(async () => {
+  document.body.replaceChildren();
+  await commands.writeFile('./zz-dialog-moved-' + server.browser + '.txt', lines.join('\n'));
+});
+
+type Page = Dialog & { events: string[]; page: HTMLButtonElement; clicks: () => number };
+
+type Kind = 'dialog, basic' | 'dialog, full-screen' | 'search view, full-screen' | 'search view, docked';
+const KINDS: readonly Kind[] = ['dialog, basic', 'dialog, full-screen', 'search view, full-screen', 'search view, docked'];
+
+async function create(kind: Kind): Promise<Dialog> {
+  if (kind === 'dialog, basic') return await createDialog();
+  if (kind === 'dialog, full-screen') return await createDialog({ layout: 'full-screen' });
+  const { view, dialog, field, opener } = await createView(kind === 'search view, docked' ? { layout: 'docked' } : {});
+  return { host: view, dialog, opener, actions: [field] } as unknown as Dialog;
+}
+
+async function moved(kind: Kind, move: Move): Promise<Page> {
+  const dialog = await create(kind);
+  const from = document.createElement('div');
+  const to = document.createElement('div');
+  const page = document.createElement('button');
+  let clicks = 0;
+  page.textContent = 'Page';
+  page.style.cssText = 'position: fixed; inset: 0 auto auto 0; width: 40px; height: 40px;';
+  page.addEventListener('click', () => { clicks += 1; });
+  document.body.append(page, from, to);
+  from.append(dialog.host);
+  dialog.opener.focus();
+  const events: string[] = [];
+  for (const type of ['cancel', 'close']) {
+    dialog.host.addEventListener(type, () => { events.push(type); });
+  }
+  await open(dialog);
+  await settle();
+  move(dialog.host, to);
+  await settle();
+  return { ...dialog, events, page, clicks: () => clicks };
+}
+
+const name = (d: Page, e: Element | null) =>
+  e === d.opener ? 'opener' : e === d.page ? 'page button' : e === d.host ? 'dialog'
+    : d.actions.includes(e as HTMLElement) ? 'action ' + d.actions.indexOf(e as HTMLElement) : (e?.localName ?? 'none');
+const state = (d: Page) => [
+  'open ' + (d.host.open ?? 'has none, the native one ' + d.dialog.open),
+  d.dialog.matches(':modal') ? 'modal' : 'not modal',
+  d.dialog.getClientRects().length > 0 ? 'drawn' : 'not drawn',
+  'focus ' + name(d, focusedHost()),
+  'events [' + d.events.join(', ') + ']',
+].join(', ');
+
+for (const kind of KINDS) {
+  for (const [label, move] of Object.entries(MOVES)) {
+    it(kind + ' ' + label, async () => {
+      const say = (what: string, text: string) => {
+        lines.push([kind, label, what, text].join(' | '));
+      };
+      if (label === 'moveBefore()' && !('moveBefore' in Element.prototype)) {
+        say('-', 'no moveBefore');
+        return;
+      }
+
+      let d = await moved(kind, move);
+      d.page.focus();
+      const takes = d.page.matches(':focus');
+      await commands.pointerPress(20, 20);
+      await commands.pointerRelease();
+      await settle();
+      say('page', 'takes focus ' + takes + ', a real click reaches it ' + (d.clicks() === 1));
+
+      // Each reading has an element of its own, because the press closes a docked view.
+      document.body.replaceChildren();
+      d = await moved(kind, move);
+      say('after', state(d));
+      let error = 'no error';
+      try { d.host.showModal(); } catch (e) { error = (e as DOMException).name; }
+      await settle();
+      say('showModal()', error + ', ' + state(d));
+
+      d.actions[0]!.focus();
+      await userEvent.keyboard('{Escape}');
+      await settle();
+      say('Escape with focus in it', state(d));
+
+      document.body.replaceChildren();
+      const again = await moved(kind, move);
+      again.host.close();
+      await settle();
+      say('close()', state(again));
+      again.host.showModal();
+      await settle();
+      say('close(), showModal()', state(again));
+    });
+  }
+}
+
+it('removed', async () => {
+  const d = await moved('dialog, basic', (e) => { e.remove(); });
+  lines.push('dialog, basic | removed, and left out | after | ' + state(d));
+  document.body.append(d.host);
+  await settle();
+  lines.push('dialog, basic | removed, and put back 100 ms later | after | ' + state(d));
+});

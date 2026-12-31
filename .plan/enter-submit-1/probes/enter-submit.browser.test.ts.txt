@@ -1,0 +1,74 @@
+// Whether Enter in a field submits its form: material-x's fields beside the native ones.
+//
+// Copy to packages/material-x/tests/enter-submit-probe.browser.test.ts, run `just _test-builds` at the root, and then in
+// packages/material-x, one engine at a time:
+//     MX_TEST_ENGINES=firefox aube exec vitest run -c vitest.config.ts --project browser/firefox tests/enter-submit-probe.browser.test.ts
+// The project is `browser` for Chromium. It writes __probe__/enter-submit-<engine>.txt.
+import '../src/button/button.ts';
+import '../src/slider/slider.ts';
+import '../src/text-field/multiline-text-field.ts';
+import '../src/text-field/text-field.ts';
+import { it } from 'vitest';
+import { commands, server, userEvent } from 'vitest/browser';
+
+const FIELDS = {
+  '<input>': '<input>',
+  'mx-text-field': '<mx-text-field></mx-text-field>',
+  '<input type=range>': '<input type="range">',
+  'mx-slider': '<mx-slider></mx-slider>',
+  '<textarea>': '<textarea></textarea>',
+  'mx-multiline-text-field':
+    '<mx-multiline-text-field></mx-multiline-text-field>',
+};
+const FORMS: Readonly<Record<string, (field: string) => string>> = {
+  'a native submit button': (field) => `${field}<button>Go</button>`,
+  'an mx-button': (field) => `${field}<mx-button>Go</mx-button>`,
+  'two fields and a native submit button': (field) =>
+    `${field}${field}<button>Go</button>`,
+  'two fields and an mx-button': (field) =>
+    `${field}${field}<mx-button>Go</mx-button>`,
+  'one field, no button': (field) => field,
+  'two fields, no button': (field) => `${field}${field}`,
+  'a disabled native submit button': (field) =>
+    `${field}<button disabled>Go</button>`,
+  'a disabled mx-button': (field) =>
+    `${field}<mx-button disabled>Go</mx-button>`,
+};
+
+it('should read what Enter does', async () => {
+  const out = [`===== ${server.browser} =====`];
+
+  for (const [form, build] of Object.entries(FORMS)) {
+    out.push(`## ${form}`);
+
+    for (const [name, field] of Object.entries(FIELDS)) {
+      document.body.innerHTML = `<form>${build(field)}</form>`;
+      const events: string[] = [];
+      const element = document.querySelector('form')!;
+      element.addEventListener('submit', (event) => {
+        event.preventDefault();
+        events.push(`submit by ${event.submitter?.localName ?? 'nothing'}`);
+      });
+      element.addEventListener('change', () => {
+        events.push('change');
+      });
+      element.addEventListener('click', ({ target }) => {
+        events.push(`click at ${(target as Element).localName}`);
+      });
+      const first = element.firstElementChild as HTMLElement & {
+        value: string;
+      };
+      first.focus();
+      await userEvent.keyboard('a{Enter}');
+      await new Promise((resolve) => setTimeout(resolve, 50));
+      out.push(
+        `${name}: ${events.join(', ') || 'nothing'}${first.value === 'a\n' ? ', a new line' : ''}`,
+      );
+    }
+  }
+
+  await commands.writeFile(
+    `__probe__/enter-submit-${server.browser}.txt`,
+    `${out.join('\n')}\n`,
+  );
+}, 120_000);

@@ -1,0 +1,46 @@
+import { files, run, load, err, say, ROOT, join, side, type Host } from './harness.ts';
+globalThis.HTMLElement ??= class {} as any;
+const H = "import { bound, compose, trait, type Composed } from '@ydinjs/core/traits/composition.js';\nimport { Nameable } from '@ydinjs/core/traits/nameable.js';\nimport { Disableable } from '@ydinjs/core/traits/disableable.js';\n";
+const named = (body: string, cls = '') => H + "class Base extends HTMLElement {}\nconst FooBase: Composed<typeof Base, [typeof Nameable]> = compose(Base);\nexport " + cls + " class Foo extends FooBase {\n" + body + "\n}\n";
+const own = (trait: string, body: string, cls = '', base = 'class Base {}') => H + "const Bound = bound<object>();\n@trait\nclass A extends Bound {\n" + trait + "\n}\n" + base + "\nconst FooBase: Composed<typeof Base, [typeof A]> = compose(Base);\nexport " + cls + " class Foo extends FooBase {\n" + body + "\n}\n";
+const C: Array<[string, string, (F: any) => unknown]> = [
+ ['getter spreading super', named("static get observedAttributes(): readonly string[] { return [...super.observedAttributes, 'label']; }"), (F) => F.observedAttributes],
+ ['getter spreading FooBase', named("static get observedAttributes(): readonly string[] { return [...FooBase.observedAttributes, 'label']; }"), (F) => F.observedAttributes],
+ ['getter alone', named("static get observedAttributes(): readonly string[] { return ['label']; }"), (F) => F.observedAttributes],
+ ['quoted getter', named("static get 'observedAttributes'(): readonly string[] { return ['label']; }"), (F) => F.observedAttributes],
+ ['computed literal getter', named("static get ['observedAttributes'](): readonly string[] { return ['label']; }"), (F) => F.observedAttributes],
+ ['computed const getter', named("static get [KEY](): readonly string[] { return ['label']; }") + "const KEY = 'observedAttributes';", (F) => F.observedAttributes],
+ ['setter', own("static make: readonly string[] = ['a'];", "static set make(v: any) {}"), (F) => F.make],
+ ['method', own("static make: readonly string[] = ['a'];", "static make() {}"), (F) => F.make],
+ ['accessor field', own("static make: Record<string,string> = {a:'a'};", "static accessor make = {b:'b'};"), (F) => F.make],
+ ['static block assign', own("static make: readonly string[] = ['a'];", "static { (this as any).other = 1; }"), (F) => F.make],
+ ['no value over attribute', named("name!: 'a' | null;"), (F) => Object.keys(new F())],
+ ['declare over attribute', named("declare name: 'a' | null;"), (F) => [typeof Object.getOwnPropertyDescriptor(F.prototype, 'name')?.get, F.observedAttributes]],
+ ['instance getter named as the static', named("get observedAttributes() { return 1; }"), (F) => [F.observedAttributes, new F().observedAttributes]],
+ ['instance field with no value named as the static', named("observedAttributes!: string;"), (F) => F.observedAttributes],
+ ['static no value named as an instance member', named("static name2: string; static disabled: string;"), (F) => F.observedAttributes],
+ ['trait declare, component no value', own("declare label: string;\n describe() { return this.label; }", "label!: string;"), (F) => new F().describe() ?? 'undefined'],
+ ['trait declare static, component no value', own("declare static label: string;\n describe() { return 1; }", "static label: string;"), (F) => new F().describe()],
+ ['trait no-value static, component no value', own("static label: string;\n describe() { return 1; }", "static label: string;"), (F) => new F().describe()],
+ ['trait private field of the name', own("#label = 1;\n describe() { return this.#label; }", "label?: string;"), (F) => new F().describe()],
+ ['component private field no value', own("label() { return 1; }", "#label!: string; get() { return this.#label; }"), (F) => new F().label()],
+ ['component private static getter', own("static make: readonly string[] = ['a'];", "static get #make() { return 1; } static read() { return this.#make; }"), (F) => [F.make, F.read()]],
+ ['overloads over a trait method', own("describe(): string { return 'a'; }", "describe(): string;\n describe(x: string): string;\n describe(x?: string): string { return 'foo'; }"), (F) => new F().describe()],
+ ['constructor overloads', own("describe(): string { return 'a'; }", "constructor();\n constructor(x: string);\n constructor(x?: string) { super(); }"), (F) => new F().describe()],
+ ['static overloads over simple static', own("static make: string = 'a';", "static make(): string;\n static make(x?: string): string { return 'foo'; }"), (F) => typeof F.make],
+ ['optional method no body', own("describe(): string { return 'a'; }", "describe?(): string;"), (F) => new F().describe()],
+ ['declare no semicolons', own("static make: string = 'a';\n describe() { return 'a'; }", "a = 1\n declare static make: string\n declare describe: () => string\n ['b'] = 2"), (F) => [F.make, new F().describe(), new F().a, new F().b]],
+ ['declare, comments and modifiers', own("static make: string = 'a';\n describe() { return 'a'; }", "/** doc */\n public declare static readonly make: 'a'; // t\n /* x */ protected override declare readonly describe: () => 'a';\n z = 1;"), (F) => [F.make, new F().describe(), new F().z]],
+ ['index signature', own("static make: string = 'a';", "static [k: string]: unknown; [k: string]: unknown;"), (F) => F.make],
+ ['abstract accessor', own("get v() { return 'a'; } set v(x) {}", "abstract accessor v: string;", 'abstract'), (F) => new (class extends F { })().v],
+ ['abstract get and set', own("get v() { return 'a'; } set v(x) {}", "abstract get v(): string; abstract set v(x: string);", 'abstract'), (F) => new (class extends F { })().v],
+ ['declare over a base getter and array', own("static make: readonly string[] = ['a'];", "declare static make: readonly string[];", '', "class Base { static get make(): readonly string[] { return ['base']; } }"), (F) => F.make],
+ ['no value over a base member alone', own("static make: readonly string[] = ['a'];", "label!: string;", '', "class Base { label = 'base'; }"), (F) => String(new F().label)],
+];
+const hosts = (process.env.HOSTS ?? 'rolldown,vite').split(',') as Host[];
+for (const [i, [name, src, read]] of C.entries()) for (const host of hosts) {
+  const d = join(ROOT, host + i);
+  await files(d, { 'package.json': '{"type":"module"}', 'foo.ts': src });
+  try { const w = await run(host, join(d, 'foo.ts'), join(d, 'out')); const m = await load(join(d, 'out')); say(side, host, '|', name, '| OK', read(m.Foo), w); }
+  catch (e) { say(side, host, '|', name, '| ERR', err(e)); }
+}

@@ -1,0 +1,17 @@
+# Mutations of packages/vite-traits-plugin/src at 15eb3eb57, each with the package's whole suite (727 rows).
+fp-3: the merged statics are checked after the layers: Test Files  1 failed | 15 passed (16) Tests  3 failed | 724 passed (727)
+fp-1: the constant's declaration isn't read: Test Files  2 failed | 14 passed (16) Tests  43 failed | 684 passed (727)
+fp-1: the declared constant isn't exported: Test Files  1 failed | 15 passed (16) Tests  1 failed | 726 passed (727)
+fp-1: the constant's export name isn't read: Test Files  1 failed | 15 passed (16) Tests  1 failed | 726 passed (727)
+fp-2: the subpath of the import isn't first: Test Files  1 failed | 15 passed (16) Tests  3 failed | 724 passed (727)
+fp-2: only the first path of an entry is tried: Test Files  1 failed | 15 passed (16) Tests  27 failed | 700 passed (727)
+fp-2: a path that has no file is taken: Test Files  1 failed | 15 passed (16) Tests  27 failed | 700 passed (727)
+fp-2: the declarations beside a path aren't tried: Test Files  1 failed | 15 passed (16) Tests  3 failed | 724 passed (727)
+fp-2: every condition matches: Test Files  16 passed (16) Tests  727 passed (727)
+fp-2: import isn't a condition: Test Files  1 failed | 15 passed (16) Tests  3 failed | 724 passed (727)
+fp-2: exports isn't read: Test Files  1 failed | 15 passed (16) Tests  33 failed | 694 passed (727)
+#1002: the import isn't resolved: Test Files  1 failed | 15 passed (16) Tests  6 failed | 721 passed (727)
+
+# "every condition matches" with probes/recheck-resolution.ts.txt, whose rows pass without it:
+require first, with other types: tsc types/index.d.ts, main types/index.d.ts, the mutation types/bad.d.ts
+node first: tsc types/index.d.ts, main types/index.d.ts, the mutation types/node.d.ts

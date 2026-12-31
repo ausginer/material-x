@@ -1,5 +1,3 @@
-import { fileURLToPath, pathToFileURL } from 'node:url';
-import { parsePartsParameter } from '@ydinjs/vite-traits-plugin/parts.js';
 import {
   RolldownMagicString,
   VERSION,
@@ -13,8 +11,8 @@ import {
   evaluate,
   releaseGeneration,
 } from './css/generation.ts';
-import { compileHTML, composeParts } from './html.ts';
-import { loadPropList } from './utils.ts';
+import { compileHTML, includeHTML } from './html.ts';
+import { asHost, loadPropList } from './utils.ts';
 
 export type ConstructCSSTokensOptions = Readonly<{
   isProd?: boolean;
@@ -24,20 +22,9 @@ export type ConstructCSSStylesOptions = Readonly<{
   isProd?: boolean;
 }>;
 
-function normalizePath(target: string, base?: string): string {
-  if (!base && !target.includes('?') && !target.includes('#')) {
-    return target;
-  }
-
-  const url = new URL(
-    target,
-    base ? pathToFileURL(base) : pathToFileURL(process.cwd()),
-  );
-
-  url.search = '';
-  url.hash = '';
-
-  return fileURLToPath(url);
+/** The module id without its query and hash. */
+function fileOf(id: string): string {
+  return id.split(/[?#]/u, 1)[0]!;
 }
 
 export function constructCSSStyles(
@@ -66,13 +53,9 @@ export function constructCSSStyles(
         },
       },
       async handler(id) {
-        const cleanId = normalizePath(id);
+        const cleanId = fileOf(id);
         const source = await this.fs.readFile(cleanId, { encoding: 'utf8' });
-        const { code, map } = await compileCSS(
-          pathToFileURL(cleanId),
-          source,
-          options,
-        );
+        const { code, map } = await compileCSS(cleanId, source, options);
 
         this.addWatchFile(cleanId);
 
@@ -87,9 +70,9 @@ export function constructCSSStyles(
 
 /**
  * Compiles each `.tpl.html` import to a module whose default export is an
- * `HTMLTemplateElement`. An import whose specifier has a `parts` parameter,
- * which `@ydinjs/vite-traits-plugin` writes, gets the template composed with
- * the parts that the parameter states, and the host watches every file read.
+ * `HTMLTemplateElement`. A comment `<!--#include "path"-->` in a template is
+ * replaced by the markup of the file at `path`, relative to the template, and
+ * the host watches every file read.
  */
 export function constructHTMLTemplate(): Plugin & RolldownPlugin {
   return {
@@ -107,23 +90,9 @@ export function constructHTMLTemplate(): Plugin & RolldownPlugin {
           return source;
         }
 
-        const query = source.indexOf('?');
-        const resolved = await this.resolve(
-          `${query < 0 ? source : source.slice(0, query)}?raw`,
-          importer,
-          {
-            skipSelf: true,
-          },
-        );
-
-        // A variant's query goes before `raw`: an id that ends in `.html`,
-        // as a part's path does, is an HTML entry to Vite's build.
-        return query < 0 || !resolved
-          ? resolved
-          : {
-              ...resolved,
-              id: `${resolved.id.split('?', 1)[0]!}?${source.slice(query + 1)}&raw`,
-            };
+        return await this.resolve(`${source}?raw`, importer, {
+          skipSelf: true,
+        });
       },
     },
     load: {
@@ -133,16 +102,15 @@ export function constructHTMLTemplate(): Plugin & RolldownPlugin {
         },
       },
       async handler(id) {
-        const cleanId = normalizePath(id);
+        const cleanId = fileOf(id);
         const read = async (file: string): Promise<string> => {
           this.addWatchFile(file);
 
           return await this.fs.readFile(file, { encoding: 'utf8' });
         };
         const source = await read(cleanId);
-        const parts = parsePartsParameter(id);
         const { code, map } = await compileHTML(
-          parts ? await composeParts(source, cleanId, parts, read) : source,
+          await includeHTML(source, cleanId, read),
           cleanId,
         );
 
@@ -227,7 +195,7 @@ export function constructCSSTokens(
         },
       },
       async handler(id) {
-        const cleanId = normalizePath(id);
+        const cleanId = fileOf(id);
 
         if (!acquired) {
           acquired = true;
@@ -239,15 +207,14 @@ export function constructCSSTokens(
         entries.add(cleanId);
 
         for (const dep of deps) {
-          tracked.add(dep);
-          this.addWatchFile(dep);
+          // Node gives the worker its paths, and the host names a changed file
+          // as it writes its ids.
+          const file = asHost(dep, cleanId);
+          tracked.add(file);
+          this.addWatchFile(file);
         }
 
-        const { code, map } = await compileCSS(
-          pathToFileURL(cleanId),
-          source,
-          options,
-        );
+        const { code, map } = await compileCSS(cleanId, source, options);
 
         this.addWatchFile(cleanId);
 
@@ -309,7 +276,7 @@ export function constructCSSTokens(
                     code: s.toString(),
                     map: s
                       .generateMap({
-                        source: normalizePath(id),
+                        source: fileOf(id),
                         includeContent: true,
                         hires: true,
                       })

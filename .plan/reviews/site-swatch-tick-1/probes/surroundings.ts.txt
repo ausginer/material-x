@@ -1,0 +1,38 @@
+// Run from packages/site after `just build`, as a .ts file there: node surroundings.ts
+import { chromium, type Page, type Locator } from 'playwright';
+import { PNG } from 'pngjs';
+import { serveSite } from './tests/support/serve.ts';
+import { DIST } from './tests/support/site.ts';
+const browser = await chromium.launch({ channel: 'chromium' });
+const server = await serveSite(DIST);
+const lum = (p: number[]) => { const [r,g,b]=p.map((c)=>{const v=c/255;return v<=0.04045?v/12.92:((v+0.055)/1.055)**2.4;}); return 0.2126*r!+0.7152*g!+0.0722*b!; };
+const ratio = (a: number[], b: number[]) => { const x=lum(a),y=lum(b); return (Math.max(x,y)+0.05)/(Math.min(x,y)+0.05); };
+const hex = (p: number[]) => p.map((c)=>c.toString(16).padStart(2,'0')).join('');
+async function at(page: Page, s: Locator, dx: number, dy: number) { const {x,y}=(await s.boundingBox())!; const {data}=PNG.sync.read(await page.screenshot({clip:{x:x+dx,y:y+dy,width:1,height:1}})); return [...data.subarray(0,3)]; }
+try {
+  for (const [path, root] of [['', '.recolour'], ['', '#picker'], ['components/chips/', '#picker']] as const)
+  for (const colorScheme of ['light','dark'] as const)
+  for (const layer of ['black','on-surface'] as const) {
+    if (path && layer === 'on-surface') continue;
+    const context = await browser.newContext({ colorScheme, deviceScaleFactor: 1, viewport: { width: 1280, height: 800 } });
+    await context.route(({ hostname }) => hostname !== '127.0.0.1', (r) => r.abort());
+    const page = await context.newPage();
+    await page.goto(server.url + path); await page.waitForTimeout(1500);
+    if (root === '#picker') { await page.locator('mx-icon-button.palette').click(); await page.waitForTimeout(800); }
+    if (layer === 'on-surface') await page.addStyleTag({ content: '.swatch .shape::after{background-color:var(--md-sys-color-on-surface) !important}' });
+    for (const variant of path ? ['tonal-spot'] : ['tonal-spot','vibrant','expressive']) {
+      await page.locator(root + ' mx-switch-button[value="' + variant + '"]').click();
+      for (const s of await page.locator(root + ' .swatch').all()) {
+        const radio = s.locator('input');
+        await radio.click(); await radio.blur(); await page.mouse.move(2,2); await page.waitForTimeout(500);
+        const bg = await at(page, s, 1, 1); const rest = await at(page, s, 14, 14);
+        await s.hover(); await page.waitForTimeout(400); const hover = await at(page, s, 14, 14);
+        await page.mouse.down(); await page.waitForTimeout(400); const pressed = await at(page, s, 14, 14); await page.mouse.up();
+        const box = (await s.boundingBox())!;
+        const f = (p: number[]) => hex(p) + ' tick ' + ratio(p,[255,255,255]).toFixed(2) + ' bg ' + ratio(p,bg).toFixed(2) + ' rest ' + ratio(p,rest).toFixed(2);
+        console.log(path || 'home', root, colorScheme, layer, variant, await radio.getAttribute('value'), box.width + 'x' + box.height, 'bg', hex(bg), '| rest', f(rest), '| hover', f(hover), '| pressed', f(pressed));
+      }
+    }
+    await context.close();
+  }
+} finally { await browser.close(); await server.close(); }

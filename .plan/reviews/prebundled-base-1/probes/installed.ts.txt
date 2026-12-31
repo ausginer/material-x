@@ -1,0 +1,21 @@
+
+import { run,comp,traitSrc,COMP,chromium } from './lib.ts';
+const only=new RegExp(process.argv[3]??'.');
+const P=process.argv[4]!;
+const T='@ydinjs/core/traits/';
+const component="import { compose, type Composed } from '"+COMP+"';\nimport { ControlledElement } from '@ydinjs/core/element.js';\nimport { converters } from '"+T+"attribute-traits.js';\nimport { Disableable } from '"+T+"disableable.js';\nimport { Linkable } from '"+T+"linkable.js';\nimport { Sized } from './sized.ts';\nconst B: Composed<typeof ControlledElement, [typeof Disableable, typeof Linkable, typeof Sized]> = compose(ControlledElement);\nexport class C extends B {}\nexport const table = converters(Disableable);\ncustomElements.define('x-c', C);\n";
+const sized="import { trait } from '"+COMP+"';\nimport { attribute, AnyElement } from '"+T+"attribute-traits.js';\nimport { Str } from '@ydinjs/core/attribute.js';\n@trait\nexport class Sized extends AnyElement {\n  @attribute(Str) accessor size!: string | null;\n}\n";
+const main="import { C, table } from './component.ts';\nimport { ControlledElement } from '@ydinjs/core/element.js';\nimport { Bool } from '@ydinjs/core/attribute.js';\nimport { Disableable } from '"+T+"disableable.js';\nimport { Sized } from './sized.ts';\nconst c: any = document.createElement('x-c'); document.body.append(c); c.disabled = true; c.href = '/x'; c.size = 'l';\n(globalThis as any).result = { base: Object.getPrototypeOf(C) === ControlledElement, dis: c instanceof Disableable, sized: c instanceof Sized, observed: (C as any).observedAttributes, html: c.outerHTML, table: (table as any).disabled === Bool };\n";
+const mx="import { compose, type Composed } from '"+COMP+"';\nimport Button from '@ydinjs/material-x/button/button.js';\nimport { Checkable } from '"+T+"checkable.js';\nconst B: Composed<typeof Button, [typeof Checkable]> = compose(Button);\nexport class C extends B {}\ncustomElements.define('x-c', C);\n";
+const mxmain="import { C } from './component.ts';\nimport Button from '@ydinjs/material-x/button/button.js';\nimport { Checkable } from '"+T+"checkable.js';\nimport { Disableable } from '"+T+"disableable.js';\nconst c: any = document.createElement('x-c'); document.body.append(c); c.checked = true; c.disabled = true;\n(globalThis as any).result = { base: Object.getPrototypeOf(C) === Button, chk: c instanceof Checkable, dis: c instanceof Disableable, observed: (C as any).observedAttributes, html: c.outerHTML, shadow: !!c.shadowRoot };\n";
+const files={'sized.ts':sized,'component.ts':component,'main.ts':main};
+const copy={'node_modules/@ydinjs/core':P+'/core'};
+const cases:Record<string,any>={
+ 'C1 @ydinjs/core installed':{files,copy,urls:/ydinjs|packages/},
+ 'C2 @ydinjs/core installed, cacheDir outside node_modules':{files,copy,config:{cacheDir:'.cache/vite'},noBuild:true,urls:/packages/},
+ 'C3 @ydinjs/core installed and excluded':{files,copy,config:{optimizeDeps:{exclude:['@ydinjs/core']}},noBuild:true,urls:/packages/},
+ 'C4 @ydinjs/material-x and core installed, a component over Button':{files:{'component.ts':mx,'main.ts':mxmain},copy:{...copy,'node_modules/@ydinjs/material-x':P+'/material-x'},urls:/packages/},
+};
+const browser=await chromium.launch();
+for(const[n,k]of Object.entries(cases))if(only.test(n))await run(n,k,browser);
+await browser.close();process.exit(0);

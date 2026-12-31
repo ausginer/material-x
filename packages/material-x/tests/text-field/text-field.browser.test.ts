@@ -1,8 +1,15 @@
 import { beforeAll, describe, expect, it } from 'vitest';
-import { commands, userEvent } from 'vitest/browser';
+import { commands, server, userEvent } from 'vitest/browser';
 import '../../src/text-field/multiline-text-field.ts';
 import '../../src/text-field/text-field.ts';
-import { nextFrame, nextPaint, pixels, settleAnimations } from '../browser.ts';
+import {
+  capture,
+  nextFrame,
+  nextPaint,
+  pixels,
+  settleAnimations,
+} from '../browser.ts';
+import type { AccessibilityNode } from '../support/accessibility-commands.node.ts';
 
 type FieldTag = 'mx-text-field' | 'mx-multiline-text-field';
 type FieldElement = HTMLElement & {
@@ -266,13 +273,15 @@ describe.each(FIELD_TAGS)('%s', (tag) => {
     addSlottedContent(field, 'support', 'Supporting text');
     addSlottedContent(field, 'counter', '1/10');
     field.setAttribute('aria-describedby', 'external-description');
-    document.body.append(field);
+    const external = document.createElement('p');
+    external.id = 'external-description';
+    document.body.append(external, field);
 
     await nextFrame();
 
     const input = getInput(field);
 
-    expect(input.getAttribute('aria-describedby')).toBe('external-description');
+    expect(input.ariaDescribedByElements).toEqual([external]);
 
     field.removeAttribute('aria-describedby');
 
@@ -312,13 +321,15 @@ describe.each(FIELD_TAGS)('%s', (tag) => {
     addSlottedContent(field, 'support', 'Supporting text');
     addSlottedContent(field, 'counter', '1/10');
     field.setAttribute('aria-describedby', 'external-description');
-    document.body.append(field);
+    const external = document.createElement('p');
+    external.id = 'external-description';
+    document.body.append(external, field);
 
     await nextFrame();
 
     const input = getInput(field);
 
-    expect(input.getAttribute('aria-describedby')).toBe('external-description');
+    expect(input.ariaDescribedByElements).toEqual([external]);
 
     field.remove();
     field.removeAttribute('aria-describedby');
@@ -646,6 +657,34 @@ function readSerializedDefault(field: HTMLElement): string {
     .defaultValue;
 }
 
+describe.each(FIELD_TAGS)('%s enterkeyhint (#1148)', (tag) => {
+  it("should give the native field the host's enterkeyhint, follow its change and remove it with the host's", () => {
+    const field = createField(tag);
+    const read = () => getInput(field).getAttribute('enterkeyhint');
+
+    field.setAttribute('enterkeyhint', 'search');
+    const set = read();
+    field.setAttribute('enterkeyhint', 'done');
+    const changed = read();
+    field.removeAttribute('enterkeyhint');
+
+    expect([set, changed, read()]).toEqual(['search', 'done', null]);
+  });
+
+  // WebKit has the property on Apple's platforms only, so its Linux build has it
+  // on no element, a native field included.
+  it.skipIf(!('enterKeyHint' in HTMLElement.prototype))(
+    "should give the native field the hint that a script sets on the host's enterKeyHint",
+    () => {
+      const field = createField(tag);
+
+      field.enterKeyHint = 'send';
+
+      expect(getInput(field).enterKeyHint).toBe('send');
+    },
+  );
+});
+
 describe.each(FIELD_TAGS)('%s default value in the root (#742)', (tag) => {
   it("should serialize the value attribute as the inner field's default value at upgrade", async () => {
     const { field } = await createFieldInForm(tag, 'value="a"');
@@ -727,6 +766,116 @@ describe.each(FIELD_TAGS)('%s default value in the root (#742)', (tag) => {
       [3, 3],
       [5, 5],
     ]);
+  });
+});
+
+describe('mx-text-field type change', () => {
+  /** The form value of a native input after the same steps. */
+  function readNativeFormValue(
+    attributes: string,
+    act: (input: HTMLInputElement) => void = () => {},
+  ): FormDataEntryValue | null {
+    const form = document.createElement('form');
+    form.innerHTML = `<input name="f" ${attributes}>`;
+    document.body.append(form);
+    act(form.querySelector('input')!);
+
+    return new FormData(form).get('f');
+  }
+
+  function readField(
+    form: HTMLFormElement,
+    field: FieldElement,
+  ): readonly [
+    value: string | null,
+    formValue: FormDataEntryValue | null,
+    populated: boolean,
+  ] {
+    return [
+      field.value,
+      new FormData(form).get('f'),
+      field.matches(':state(populated)'),
+    ];
+  }
+
+  it.each([
+    ['value="abc" type="number"', '', false],
+    ['value=" a@b.c " type="email"', 'a@b.c', true],
+  ])(
+    'should submit the value of a native input with %s in the markup',
+    async (attributes, value, populated) => {
+      const { form, field } = await createFieldInForm(
+        'mx-text-field',
+        attributes,
+      );
+
+      expect(readNativeFormValue(attributes)).toBe(value);
+      expect(readField(form, field)).toEqual([value, value, populated]);
+    },
+  );
+
+  it('should submit an empty value, as a native input does, when the type becomes number after a script set the value', async () => {
+    const { form, field } = await createFieldInForm('mx-text-field');
+    field.value = 'abc';
+    field.setAttribute('type', 'number');
+
+    expect(
+      readNativeFormValue('', (input) => {
+        input.value = 'abc';
+        input.type = 'number';
+      }),
+    ).toBe('');
+    expect(readField(form, field)).toEqual(['', '', false]);
+  });
+
+  it('should submit the text without its spaces, as a native input does, when the type becomes email after the user typed it', async () => {
+    const { form, field } = await createFieldInForm('mx-text-field');
+    await userEvent.click(field);
+    await userEvent.keyboard(' a@b.c ');
+
+    expect(new FormData(form).get('f')).toBe(' a@b.c ');
+
+    field.setAttribute('type', 'email');
+
+    expect(
+      readNativeFormValue('', (input) => {
+        input.value = ' a@b.c ';
+        input.type = 'email';
+      }),
+    ).toBe('a@b.c');
+    expect(readField(form, field)).toEqual(['a@b.c', 'a@b.c', true]);
+  });
+
+  // The browsers differ in the value that the native input has once the type
+  // is removed, so the row compares the element with itself.
+  it('should submit its value after the type is removed', async () => {
+    const { form, field } = await createFieldInForm(
+      'mx-text-field',
+      'value="abc" type="number"',
+    );
+    field.removeAttribute('type');
+
+    expect(readField(form, field)).toEqual([
+      field.value,
+      field.value,
+      !!field.value,
+    ]);
+  });
+
+  it('should fire no event and keep following the value attribute when the type changes', async () => {
+    const { field } = await createFieldInForm('mx-text-field', 'value="5"');
+    const events: string[] = [];
+
+    for (const type of ['input', 'change']) {
+      field.addEventListener(type, () => {
+        events.push(type);
+      });
+    }
+
+    field.setAttribute('type', 'number');
+    field.setAttribute('value', '6');
+
+    expect([field.value, events]).toEqual(['6', []]);
   });
 });
 
@@ -813,10 +962,10 @@ describe('mx-multiline-text-field', () => {
 });
 
 describe.each(FIELD_TAGS)('%s notched outline part', (tag) => {
-  it("should hold the notched outline's three sections where the template's marker stands", () => {
+  it("should hold the notched outline's three sections where the template includes them", () => {
     const field = createField(tag);
     document.body.append(field);
-    const outline = field.shadowRoot!.firstElementChild!;
+    const outline = getShadowElement(field, '.notched-outline');
 
     expect([
       outline.className,
@@ -825,6 +974,114 @@ describe.each(FIELD_TAGS)('%s notched outline part', (tag) => {
     ]).toEqual(['notched-outline', ['div', 'div', 'div'], 3]);
   });
 });
+
+describe.each([
+  ['filled', false],
+  ['outlined', true],
+] as const)(
+  'mx-text-field of the type number, %s, whose text is not a number (#819)',
+  (_, isOutlined) => {
+    /** Types `12e`, which the platform gives an empty value, and leaves. */
+    async function renderTyped(): Promise<
+      Readonly<{ form: HTMLFormElement; field: FieldElement }>
+    > {
+      const { form, field } = await createFieldInForm(
+        'mx-text-field',
+        `type="number" style="inline-size: 300px"${isOutlined ? ' outlined' : ''}`,
+      );
+      addSlottedContent(field, 'label', 'Weight');
+
+      await userEvent.click(getInput(field));
+      await userEvent.keyboard('12e');
+      getInput(field).blur();
+      await nextPaint();
+      await settleAnimations(field);
+
+      return { form, field };
+    }
+
+    it('should draw its label above the text', async () => {
+      const { field } = await renderTyped();
+      const label = field.querySelector('[slot=label]')!;
+
+      expect(label.getBoundingClientRect().bottom).toBeLessThanOrEqual(
+        getInput(field).getBoundingClientRect().top,
+      );
+    });
+
+    it('should have an empty value and form value, and not be populated', async () => {
+      const { form, field } = await renderTyped();
+
+      expect([
+        field.value,
+        new FormData(form).get('f'),
+        field.matches(':state(populated)'),
+      ]).toEqual(['', '', false]);
+    });
+  },
+);
+
+describe.each(FIELD_TAGS)('%s control over its container (#819)', (tag) => {
+  it("should paint a page's background of the field part over the filled container", async () => {
+    const style = document.createElement('style');
+    style.textContent = `${tag}::part(field) { background: rgb(255 200 0); }`;
+    const field = createField(tag);
+    field.style.inlineSize = '300px';
+    document.body.append(style, field);
+
+    const { data, width, height } = await capture(field);
+    const centre = (Math.floor(height / 2) * width + Math.floor(width / 2)) * 4;
+
+    expect([...data.slice(centre, centre + 4)]).toEqual([255, 200, 0, 255]);
+  });
+});
+
+function findTextbox(node: AccessibilityNode): AccessibilityNode | undefined {
+  return node.role === 'textbox'
+    ? node
+    : node.children.map(findTextbox).find(Boolean);
+}
+
+// Firefox exposes no accessibility name to the test.
+describe.runIf(server.browser === 'chromium' || server.browser === 'webkit')(
+  'accessible name and description of a control (#819)',
+  () => {
+    describe.each(FIELD_TAGS)('%s', (tag) => {
+      it.each([
+        [
+          'the label and the supporting text with them',
+          [
+            ['label', 'Weight'],
+            ['support', 'In kilograms'],
+          ],
+          { name: 'Weight', description: 'In kilograms' },
+        ],
+        ['nothing without them', [], { name: '', description: '' }],
+      ] as const)('should be %s', async (_, texts, expected) => {
+        const field = createField(tag);
+        field.id = 'field-host';
+
+        for (const [slot, text] of texts) {
+          addSlottedContent(field, slot, text);
+        }
+
+        document.body.append(field);
+        await nextFrame();
+
+        if (server.browser === 'webkit') {
+          // WebKit's inspector gives no description.
+          await expect(
+            commands.readWebKitAccessibility(tag, '.input'),
+          ).resolves.toMatchObject({ name: expected.name });
+        } else {
+          expect(
+            findTextbox(await commands.readAccessibilityTree('#field-host')),
+          ).toMatchObject(expected);
+        }
+      });
+    });
+  },
+);
 
 /** A label that needs more room than a field 300px wide has. */
 const LONG_LABEL = 'A label that is as long as the whole field and then some';
@@ -1331,7 +1588,10 @@ type HeightInit = Readonly<{
   hasLabel?: boolean;
   value?: string;
   hasIcons?: boolean;
+  hasAffixes?: boolean;
   isFocused?: boolean;
+  isInError?: boolean;
+  isDisabled?: boolean;
 }>;
 
 /**
@@ -1354,11 +1614,16 @@ async function renderHeightField(
     hasLabel = true,
     value,
     hasIcons = false,
+    hasAffixes = false,
     isFocused = false,
+    isInError = false,
+    isDisabled = false,
   }: HeightInit,
 ): Promise<FieldElement> {
   const field = createField(tag);
   field.toggleAttribute('outlined', isOutlined);
+  field.toggleAttribute('error', isInError);
+  field.toggleAttribute('disabled', isDisabled);
 
   for (const [name, propertyValue] of Object.entries(properties)) {
     field.style.setProperty(name, propertyValue);
@@ -1371,6 +1636,11 @@ async function renderHeightField(
   if (hasIcons) {
     addSlottedIcon(field, 'lead');
     addSlottedIcon(field, 'trail');
+  }
+
+  if (hasAffixes) {
+    addSlottedContent(field, 'prefix', 'USD');
+    addSlottedContent(field, 'suffix', 'kg');
   }
 
   if (value != null) {
@@ -1387,6 +1657,17 @@ async function renderHeightField(
   await settleAnimations(field);
 
   return field;
+}
+
+/** The block offsets of an element's edges from the host's top edge. */
+function readBlockEdges(
+  field: HTMLElement,
+  element: Element,
+): readonly [number, number] {
+  const { top } = field.getBoundingClientRect();
+  const box = element.getBoundingClientRect();
+
+  return [box.top - top, box.bottom - top];
 }
 
 /** The states of a field that the container height rows read. */
@@ -1563,17 +1844,6 @@ describe('mx-multiline-text-field above 56px (#887)', () => {
     ['outlined', true],
   ] as const;
 
-  /** The block offsets of an element's edges from the host's top edge. */
-  function readBlockEdges(
-    field: HTMLElement,
-    element: Element,
-  ): readonly [number, number] {
-    const { top } = field.getBoundingClientRect();
-    const box = element.getBoundingClientRect();
-
-    return [box.top - top, box.bottom - top];
-  }
-
   /** The block offset of an element's middle from the host's top edge. */
   function readMiddle(field: HTMLElement, element: Element): number {
     const [top, bottom] = readBlockEdges(field, element);
@@ -1658,12 +1928,16 @@ describe('mx-multiline-text-field above 56px (#887)', () => {
   );
 
   it.each([
-    ['filled', 24, 48, false],
-    ['outlined', 16, 40, true],
+    ['filled field with a label', 24, 48, false, true],
+    ['filled field without a label', 16, 40, false, false],
+    ['outlined field with a label', 16, 40, true, true],
+    ['outlined field without a label', 16, 40, true, false],
   ] as const)(
-    "should run the value's line of the %s field from %ipx to %ipx below the top edge in each state, with and without icons",
-    async (_, start, end, isOutlined) => {
-      for (const [name, init] of CASES) {
+    "should run the value's line of the %s from %ipx to %ipx below the top edge in each state, with and without icons",
+    async (_, start, end, isOutlined, hasLabel) => {
+      for (const [name, init] of CASES.filter(
+        ([, { hasLabel: isLabelled = true }]) => isLabelled === hasLabel,
+      )) {
         // oxlint-disable-next-line no-await-in-loop -- one field at a time keeps one focus
         const field = await renderHeightField('mx-multiline-text-field', {
           ...init,
@@ -1736,6 +2010,86 @@ describe('mx-multiline-text-field above 56px (#887)', () => {
       }
     },
   );
+});
+
+describe.each(FIELD_TAGS)('%s without a label (#1087)', (tag) => {
+  /** The states of a field that the rows read. */
+  const UNLABELLED_STATES = [
+    ['at rest', {}],
+    ['with a value', { value: 'Ann' }],
+    ['focused', { isFocused: true }],
+    ['focused with a value', { value: 'Ann', isFocused: true }],
+    ['in error', { isInError: true }],
+    ['in error with a value', { value: 'Ann', isInError: true }],
+    ['disabled', { isDisabled: true }],
+    ['disabled with a value', { value: 'Ann', isDisabled: true }],
+  ] as const;
+
+  it.each([
+    ['at 56px', {}, 56],
+    ...PLACE_CASES,
+    ['at 120px', { '--md-text-field-container-height': '120px' }, 120],
+  ] as const)(
+    "should place the value's line, the prefix and the suffix of a filled field where an outlined one has them, %s, in each state",
+    async (_, properties) => {
+      for (const [state, init] of UNLABELLED_STATES) {
+        const places: Array<ReadonlyArray<readonly [number, number]>> = [];
+
+        for (const isOutlined of [false, true]) {
+          // oxlint-disable-next-line no-await-in-loop -- one field at a time keeps one focus
+          const field = await renderHeightField(tag, {
+            ...init,
+            properties,
+            isOutlined,
+            hasLabel: false,
+            hasAffixes: true,
+          });
+
+          places.push(
+            ['.input', '[part=prefix]', '[part=suffix]'].map((selector) =>
+              readBlockEdges(field, getShadowElement(field, selector)),
+            ),
+          );
+          field.remove();
+        }
+
+        const [filled, outlined] = places;
+
+        for (const [index, part] of ['value', 'prefix', 'suffix'].entries()) {
+          for (const [edgeIndex, edge] of ['start', 'end'].entries()) {
+            expect(
+              filled![index]![edgeIndex],
+              `${state}, ${part} ${edge}`,
+            ).toBeCloseTo(outlined![index]![edgeIndex]!, 1);
+          }
+        }
+      }
+    },
+  );
+
+  it("should move the value's line of a filled field when a label is added and removed", async () => {
+    const field = await renderHeightField(tag, {
+      properties: {},
+      hasLabel: false,
+      value: 'Ann',
+    });
+    const expectLine = (state: string, start: number, end: number) => {
+      const [top, bottom] = readBlockEdges(field, getInput(field));
+
+      expect(top, `${state}, start`).toBeCloseTo(start, 1);
+      expect(bottom, `${state}, end`).toBeCloseTo(end, 1);
+    };
+
+    expectLine('without a label', 16, 40);
+
+    const label = addSlottedContent(field, 'label', 'Name');
+    await nextPaint();
+    expectLine('with a label', 24, 48);
+
+    label.remove();
+    await nextPaint();
+    expectLine('after the label is removed', 16, 40);
+  });
 });
 
 /** One word that has no break opportunity, so no column narrows it. */

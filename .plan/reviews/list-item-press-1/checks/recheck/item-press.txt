@@ -1,0 +1,184 @@
+Readings of the recheck of #940 at f749967f7. Run on 2026-12-22 in slot q, one
+engine at a time, with probes/recheck/item-press.browser.test.ts.txt, one section
+of it per run, and, for the access key in Chromium, probes/access-key.browser.test.ts.txt.
+The letters R, K, N, T, P, G, L, H and U are those of ../item-press.txt, which has
+the readings at c0c9118be and at the base.
+
+I  mx-input-chip, the other component whose ripple has a press area: a press that
+   starts on one of its buttons and ends at another place. "base" has the unit's
+   source files as at a016182f9.
+O  mx-sortable-list, an item with an action: a mouse press moved down by some px,
+   and what follows its release.
+
+#### chromium
+R mx-list-button-item, label to label: 1.5 s after the release [animations=0 wave=0.1 scale=none press=0] after the pointer left [animations=0 wave=0.1 scale=none press=0] events [native, item:item, list:item]
+R mx-list-button-item, label to action: 1.5 s after the release [animations=0 wave=0.1 scale=none press=0] after the pointer left [animations=0 wave=0.1 scale=none press=0] events [list:list untrusted]
+R mx-list-button-item, label to end: 1.5 s after the release [animations=0 wave=0.1 scale=none press=0] after the pointer left [animations=0 wave=0.1 scale=none press=0] events [list:list untrusted]
+R mx-list-button-item, label to between: 1.5 s after the release [animations=0 wave=0.1 scale=none press=0] after the pointer left [animations=0 wave=0.1 scale=none press=0] events [list:list untrusted]
+K mx-list-button-item with actions, access key: [] active=before
+K mx-list-button-item without actions, access key: [] active=before
+K mx-list-button-item control, a native button: []
+N mx-list-button-item, Enter: [native, item:item, list:item]
+T mx-list-button-item, action to action: [list:list untrusted]
+P mx-list-button-item, none on the action, press on it: [list:list untrusted] active=before
+P mx-list-button-item, none on an ancestor, auto on the first action, press on both: [item:a1, list:a1]
+G mx-list-button-item without actions, press on the page's padding: [item:item, list:item] active=item
+L mx-list-button-item in a summary, press on the space: clicks=1 open=true
+H mx-list-button-item removed by a capture listener: [] errors=[]
+U mx-list-button-item, a capture listener from before the upgrade: [early:item]
+R mx-list-link-item, label to label: 1.5 s after the release [animations=0 wave=0.1 scale=none press=0] after the pointer left [animations=0 wave=0.1 scale=none press=0] events [native, item:item, list:item]
+R mx-list-link-item, label to action: 1.5 s after the release [animations=0 wave=0.1 scale=none press=0] after the pointer left [animations=0 wave=0.1 scale=none press=0] events [list:list untrusted]
+R mx-list-link-item, label to end: 1.5 s after the release [animations=0 wave=0.1 scale=none press=0] after the pointer left [animations=0 wave=0.1 scale=none press=0] events [list:list untrusted]
+R mx-list-link-item, label to between: 1.5 s after the release [animations=0 wave=0.1 scale=none press=0] after the pointer left [animations=0 wave=0.1 scale=none press=0] events [list:list untrusted]
+K mx-list-link-item with actions, access key: [] active=before
+K mx-list-link-item without actions, access key: [] active=before
+K mx-list-link-item control, a native button: []
+N mx-list-link-item, Enter: [native, item:item, list:item]
+T mx-list-link-item, action to action: [list:list untrusted]
+P mx-list-link-item, none on the action, press on it: [list:list untrusted] active=before
+P mx-list-link-item, none on an ancestor, auto on the first action, press on both: [item:a1, list:a1]
+G mx-list-link-item without actions, press on the page's padding: [item:item, list:item] active=item
+L mx-list-link-item in a summary, press on the space: clicks=1 open=true
+H mx-list-link-item removed by a capture listener: [] errors=[]
+U mx-list-link-item, a capture listener from before the upgrade: [early:item]
+I mx-input-chip, primary to primary: wave during the press=true, 1.5 s after the release animations=0 scale=none events [click]
+I mx-input-chip, primary to remove: wave during the press=true, 1.5 s after the release animations=0 scale=none events [click untrusted]
+I mx-input-chip, remove to primary: wave during the press=false, 1.5 s after the release animations=0 scale=none events [click untrusted]
+I mx-input-chip, primary to outside: wave during the press=true, 1.5 s after the release animations=0 scale=none events []
+I mx-input-chip, remove to remove: wave during the press=false, 1.5 s after the release animations=0 scale=none events [remove]
+O mx-list-button-item, no handle, press on label moved by 0: lifted=false [native, item:item, list:item] animations 1.5 s later=0
+O mx-list-button-item, no handle, press on label moved by 2: lifted=false [native, item:item, list:item] animations 1.5 s later=0
+O mx-list-button-item, no handle, press on label moved by 14: lifted=true [] animations 1.5 s later=0
+O mx-list-button-item, no handle, press on end moved by 0: lifted=false [list:list] animations 1.5 s later=0
+O mx-list-button-item, a handle, press on label moved by 0: lifted=false [native, item:item, list:item] animations 1.5 s later=0
+O mx-list-button-item, a handle, press on label moved by 2: lifted=false [native, item:item, list:item] animations 1.5 s later=0
+O mx-list-button-item, a handle, press on label moved by 14: lifted=false [native, item:item, list:item] animations 1.5 s later=0
+O mx-list-button-item, a handle, press on end moved by 0: lifted=false [list:list] animations 1.5 s later=0
+O mx-list-link-item, no handle, press on label moved by 0: lifted=false [native, item:item, list:item] animations 1.5 s later=0
+O mx-list-link-item, no handle, press on label moved by 2: lifted=false [native, item:item, list:item] animations 1.5 s later=0
+O mx-list-link-item, no handle, press on label moved by 14: lifted=true [] animations 1.5 s later=0
+O mx-list-link-item, no handle, press on end moved by 0: lifted=false [list:list] animations 1.5 s later=0
+O mx-list-link-item, a handle, press on label moved by 0: lifted=false [native, item:item, list:item] animations 1.5 s later=0
+O mx-list-link-item, a handle, press on label moved by 2: lifted=false [native, item:item, list:item] animations 1.5 s later=0
+O mx-list-link-item, a handle, press on label moved by 14: lifted=false [native, item:item, list:item] animations 1.5 s later=0
+O mx-list-link-item, a handle, press on end moved by 0: lifted=false [list:list] animations 1.5 s later=0
+
+#### chromium, access key
+K mx- <button id="item" accesskey="k">Plain</button>: [item:item trusted=true, list:item trusted=true] active=item hash=
+K mx- <mx-list-button-item id="item" accesskey="k">Label</mx-list-button-item>: [item:item trusted=true, list:item trusted=true] active=item hash=
+K mx- <mx-list-button-item id="item" accesskey="k">Label<button slot="actions">One</button></mx-list-button-item>: [item:item trusted=true, list:item trusted=true] active=item hash=
+K mx- <mx-list-link-item href="#went" id="item" accesskey="k">Label</mx-list-link-item>: [item:item trusted=true, list:item trusted=true] active=item hash=
+K mx- <mx-list-link-item href="#went" id="item" accesskey="k">Label<button slot="actions">One</button></mx-list-link-item>: [item:item trusted=true, list:item trusted=true] active=item hash=
+
+#### chromium, base, input chip
+I mx-input-chip, primary to primary: wave during the press=true, 1.5 s after the release animations=0 scale=none events [click]
+I mx-input-chip, primary to remove: wave during the press=true, 1.5 s after the release animations=0 scale=none events [click untrusted]
+I mx-input-chip, remove to primary: wave during the press=false, 1.5 s after the release animations=0 scale=none events [click untrusted]
+I mx-input-chip, primary to outside: wave during the press=true, 1.5 s after the release animations=0 scale=none events []
+I mx-input-chip, remove to remove: wave during the press=false, 1.5 s after the release animations=0 scale=none events [remove]
+
+#### firefox
+R mx-list-button-item, label to label: 1.5 s after the release [animations=0 wave=0.1 scale=none press=0] after the pointer left [animations=0 wave=0.1 scale=none press=0] events [native, item:item, list:item]
+R mx-list-button-item, label to action: 1.5 s after the release [animations=0 wave=0.1 scale=none press=0] after the pointer left [animations=0 wave=0.1 scale=none press=0] events [list:list untrusted]
+R mx-list-button-item, label to end: 1.5 s after the release [animations=0 wave=0.1 scale=none press=0] after the pointer left [animations=0 wave=0.1 scale=none press=0] events [list:list untrusted]
+R mx-list-button-item, label to between: 1.5 s after the release [animations=0 wave=0.1 scale=none press=0] after the pointer left [animations=0 wave=0.1 scale=none press=0] events [list:list untrusted]
+K mx-list-button-item with actions, access key: [item:item, list:item] active=item
+K mx-list-button-item without actions, access key: [item:item, list:item] active=item
+K mx-list-button-item control, a native button: [plain]
+N mx-list-button-item, Enter: [native, item:item, list:item]
+T mx-list-button-item, action to action: [list:list untrusted]
+P mx-list-button-item, none on the action, press on it: [list:list untrusted] active=before
+P mx-list-button-item, none on an ancestor, auto on the first action, press on both: [item:a1, list:a1]
+G mx-list-button-item without actions, press on the page's padding: [item:item, list:item] active=item
+L mx-list-button-item in a summary, press on the space: clicks=1 open=true
+H mx-list-button-item removed by a capture listener: [] errors=[]
+U mx-list-button-item, a capture listener from before the upgrade: [early:item]
+R mx-list-link-item, label to label: 1.5 s after the release [animations=0 wave=0.1 scale=none press=0] after the pointer left [animations=0 wave=0.1 scale=none press=0] events [native, item:item, list:item]
+R mx-list-link-item, label to action: 1.5 s after the release [animations=0 wave=0.1 scale=none press=0] after the pointer left [animations=0 wave=0.1 scale=none press=0] events []
+R mx-list-link-item, label to end: 1.5 s after the release [animations=0 wave=0.1 scale=none press=0] after the pointer left [animations=0 wave=0.1 scale=none press=0] events []
+R mx-list-link-item, label to between: 1.5 s after the release [animations=0 wave=0.1 scale=none press=0] after the pointer left [animations=0 wave=0.1 scale=none press=0] events []
+K mx-list-link-item with actions, access key: [item:item, list:item] active=item
+K mx-list-link-item without actions, access key: [item:item, list:item] active=item
+K mx-list-link-item control, a native button: [plain]
+N mx-list-link-item, Enter: [native, item:item, list:item]
+T mx-list-link-item, action to action: [list:list untrusted]
+P mx-list-link-item, none on the action, press on it: [list:list untrusted] active=before
+P mx-list-link-item, none on an ancestor, auto on the first action, press on both: [item:a1, list:a1]
+G mx-list-link-item without actions, press on the page's padding: [item:item, list:item] active=item
+L mx-list-link-item in a summary, press on the space: clicks=1 open=true
+H mx-list-link-item removed by a capture listener: [] errors=[]
+U mx-list-link-item, a capture listener from before the upgrade: [early:item]
+I mx-input-chip, primary to primary: wave during the press=true, 1.5 s after the release animations=0 scale=none events [click]
+I mx-input-chip, primary to remove: wave during the press=true, 1.5 s after the release animations=0 scale=none events [click untrusted]
+I mx-input-chip, remove to primary: wave during the press=false, 1.5 s after the release animations=0 scale=none events [click untrusted]
+I mx-input-chip, primary to outside: wave during the press=true, 1.5 s after the release animations=0 scale=none events []
+I mx-input-chip, remove to remove: wave during the press=false, 1.5 s after the release animations=0 scale=none events [remove]
+O mx-list-button-item, no handle, press on label moved by 0: lifted=false [native, item:item, list:item] animations 1.5 s later=0
+O mx-list-button-item, no handle, press on label moved by 2: lifted=false [native, item:item, list:item] animations 1.5 s later=0
+O mx-list-button-item, no handle, press on label moved by 14: lifted=true [] animations 1.5 s later=0
+O mx-list-button-item, no handle, press on end moved by 0: lifted=false [list:list] animations 1.5 s later=0
+O mx-list-button-item, a handle, press on label moved by 0: lifted=false [native, item:item, list:item] animations 1.5 s later=0
+O mx-list-button-item, a handle, press on label moved by 2: lifted=false [native, item:item, list:item] animations 1.5 s later=0
+O mx-list-button-item, a handle, press on label moved by 14: lifted=false [native, item:item, list:item] animations 1.5 s later=0
+O mx-list-button-item, a handle, press on end moved by 0: lifted=false [list:list] animations 1.5 s later=0
+O mx-list-link-item, no handle, press on label moved by 0: lifted=false [native, item:item, list:item] animations 1.5 s later=0
+O mx-list-link-item, no handle, press on label moved by 2: lifted=false [native, item:item, list:item] animations 1.5 s later=0
+O mx-list-link-item, no handle, press on label moved by 14: lifted=true [] animations 1.5 s later=0
+O mx-list-link-item, no handle, press on end moved by 0: lifted=false [list:list] animations 1.5 s later=0
+O mx-list-link-item, a handle, press on label moved by 0: lifted=false [native, item:item, list:item] animations 1.5 s later=0
+O mx-list-link-item, a handle, press on label moved by 2: lifted=false [native, item:item, list:item] animations 1.5 s later=0
+O mx-list-link-item, a handle, press on label moved by 14: lifted=false [native, item:item, list:item] animations 1.5 s later=0
+O mx-list-link-item, a handle, press on end moved by 0: lifted=false [list:list] animations 1.5 s later=0
+
+#### webkit
+R mx-list-button-item, label to label: 1.5 s after the release [animations=0 wave=0.1 scale=none press=0] after the pointer left [animations=0 wave=0.1 scale=none press=0] events [native, item:item, list:item]
+R mx-list-button-item, label to action: 1.5 s after the release [animations=0 wave=0.1 scale=none press=0] after the pointer left [animations=0 wave=0.1 scale=none press=0] events [list:list untrusted]
+R mx-list-button-item, label to end: 1.5 s after the release [animations=0 wave=0.1 scale=none press=0] after the pointer left [animations=0 wave=0.1 scale=none press=0] events [list:list untrusted]
+R mx-list-button-item, label to between: 1.5 s after the release [animations=0 wave=0.1 scale=none press=0] after the pointer left [animations=0 wave=0.1 scale=none press=0] events [list:list untrusted]
+K mx-list-button-item with actions, access key: [] active=before
+K mx-list-button-item without actions, access key: [] active=before
+K mx-list-button-item control, a native button: []
+N mx-list-button-item, Enter: [native, item:item, list:item]
+T mx-list-button-item, action to action: [list:list untrusted]
+P mx-list-button-item, none on the action, press on it: [list:list untrusted] active=before
+P mx-list-button-item, none on an ancestor, auto on the first action, press on both: [item:a1, list:a1]
+G mx-list-button-item without actions, press on the page's padding: [item:item, list:item] active=item
+L mx-list-button-item in a summary, press on the space: clicks=1 open=true
+H mx-list-button-item removed by a capture listener: [] errors=[]
+U mx-list-button-item, a capture listener from before the upgrade: [early:item]
+R mx-list-link-item, label to label: 1.5 s after the release [animations=0 wave=0.1 scale=none press=0] after the pointer left [animations=0 wave=0.1 scale=none press=0] events [native, item:item, list:item]
+R mx-list-link-item, label to action: 1.5 s after the release [animations=0 wave=0.1 scale=none press=0] after the pointer left [animations=0 wave=0.1 scale=none press=0] events []
+R mx-list-link-item, label to end: 1.5 s after the release [animations=0 wave=0.1 scale=none press=0] after the pointer left [animations=0 wave=0.1 scale=none press=0] events []
+R mx-list-link-item, label to between: 1.5 s after the release [animations=0 wave=0.1 scale=none press=0] after the pointer left [animations=0 wave=0.1 scale=none press=0] events []
+K mx-list-link-item with actions, access key: [] active=before
+K mx-list-link-item without actions, access key: [] active=before
+K mx-list-link-item control, a native button: []
+N mx-list-link-item, Enter: [native, item:item, list:item]
+T mx-list-link-item, action to action: [list:list untrusted]
+P mx-list-link-item, none on the action, press on it: [list:list untrusted] active=before
+P mx-list-link-item, none on an ancestor, auto on the first action, press on both: [item:a1, list:a1]
+G mx-list-link-item without actions, press on the page's padding: [item:item, list:item] active=item
+L mx-list-link-item in a summary, press on the space: clicks=1 open=true
+H mx-list-link-item removed by a capture listener: [] errors=[]
+U mx-list-link-item, a capture listener from before the upgrade: [early:item]
+I mx-input-chip, primary to primary: wave during the press=true, 1.5 s after the release animations=0 scale=none events [click]
+I mx-input-chip, primary to remove: wave during the press=true, 1.5 s after the release animations=0 scale=none events [click untrusted]
+I mx-input-chip, remove to primary: wave during the press=false, 1.5 s after the release animations=0 scale=none events [click untrusted]
+I mx-input-chip, primary to outside: wave during the press=true, 1.5 s after the release animations=0 scale=none events []
+I mx-input-chip, remove to remove: wave during the press=false, 1.5 s after the release animations=0 scale=none events [remove]
+O mx-list-button-item, no handle, press on label moved by 0: lifted=false [native, item:item, list:item] animations 1.5 s later=0
+O mx-list-button-item, no handle, press on label moved by 2: lifted=false [native, item:item, list:item] animations 1.5 s later=0
+O mx-list-button-item, no handle, press on label moved by 14: lifted=true [] animations 1.5 s later=0
+O mx-list-button-item, no handle, press on end moved by 0: lifted=false [list:list] animations 1.5 s later=0
+O mx-list-button-item, a handle, press on label moved by 0: lifted=false [native, item:item, list:item] animations 1.5 s later=0
+O mx-list-button-item, a handle, press on label moved by 2: lifted=false [native, item:item, list:item] animations 1.5 s later=0
+O mx-list-button-item, a handle, press on label moved by 14: lifted=false [native, item:item, list:item] animations 1.5 s later=0
+O mx-list-button-item, a handle, press on end moved by 0: lifted=false [list:list] animations 1.5 s later=0
+O mx-list-link-item, no handle, press on label moved by 0: lifted=false [native, item:item, list:item] animations 1.5 s later=0
+O mx-list-link-item, no handle, press on label moved by 2: lifted=false [native, item:item, list:item] animations 1.5 s later=0
+O mx-list-link-item, no handle, press on label moved by 14: lifted=true [] animations 1.5 s later=0
+O mx-list-link-item, no handle, press on end moved by 0: lifted=false [list:list] animations 1.5 s later=0
+O mx-list-link-item, a handle, press on label moved by 0: lifted=false [native, item:item, list:item] animations 1.5 s later=0
+O mx-list-link-item, a handle, press on label moved by 2: lifted=false [native, item:item, list:item] animations 1.5 s later=0
+O mx-list-link-item, a handle, press on label moved by 14: lifted=false [native, item:item, list:item] animations 1.5 s later=0
+O mx-list-link-item, a handle, press on end moved by 0: lifted=false [list:list] animations 1.5 s later=0

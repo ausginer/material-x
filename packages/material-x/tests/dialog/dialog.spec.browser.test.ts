@@ -14,6 +14,7 @@ import {
 import {
   createDialog,
   createParagraph,
+  deepActiveElement,
   part,
   type Dialog,
   type DialogOptions,
@@ -408,10 +409,19 @@ describe.each(['ltr', 'rtl'] as const)('mx-dialog icon, %s (D3)', (dir) => {
 describe('mx-dialog scrim (D5)', () => {
   it('should draw the scrim', async () => {
     const scrim = await resolveMaterialToken(SCRIM);
-    const { dialog } = await openDialog();
+    const { layer } = await openDialog();
 
-    expect(paintedColor(dialog, 'background-color', '::backdrop')).toEqual(
+    expect(paintedColor(layer, 'background-color', '::backdrop')).toEqual(
       expectedColor(scrim, LITERALS.scrimOpacity.value),
+    );
+  });
+
+  it('should draw the scrim in the --md-sys-color-scrim set on the dialog', async () => {
+    const { host, layer } = await openDialog();
+    host.style.setProperty('--md-sys-color-scrim', 'rgb(10 20 30)');
+
+    expect(paintedColor(layer, 'background-color', '::backdrop')).toEqual(
+      expectedColor('rgb(10 20 30)', LITERALS.scrimOpacity.value),
     );
   });
 });
@@ -428,7 +438,7 @@ describe.each([
       ),
     ]);
     await page.viewport(width, height);
-    const { dialog } = await openDialog({ layout: 'full-screen' });
+    const { dialog, layer } = await openDialog({ layout: 'full-screen' });
     const style = getComputedStyle(dialog);
 
     expect([
@@ -439,7 +449,7 @@ describe.each([
       style.borderBottomRightRadius,
       style.borderBottomLeftRadius,
       style.boxShadow,
-      paintedColor(dialog, 'background-color', '::backdrop')[3],
+      paintedColor(layer, 'background-color', '::backdrop')[3],
     ]).toEqual([
       expect.objectContaining({ x: 0, y: 0, width, height }),
       resolveComputed('background-color', String(values['container.color'])),
@@ -742,6 +752,33 @@ describe.skipIf(server.browser === 'webkit')(
         resolveComputed('color', 'CanvasText'),
       ]);
     });
+
+    it.each([
+      ['basic', undefined, 'solid'],
+      ['full-screen', 'full-screen', 'none'],
+    ] as const)(
+      'should draw the browser’s ring on the %s dialog that the keyboard opened and focused, and not without the focus (#1052)',
+      async (_, layout, unfocused) => {
+        await commands.emulateForcedColors(true);
+        const { host, dialog, opener } = await createDialog({
+          layout,
+          actions: [],
+        });
+        opener.addEventListener('click', () => {
+          host.showModal();
+        });
+        await userEvent.keyboard('{Enter}');
+        const focused = deepActiveElement();
+        const { outlineStyle } = getComputedStyle(dialog);
+        dialog.blur();
+
+        expect([
+          focused,
+          outlineStyle,
+          getComputedStyle(dialog).outlineStyle,
+        ]).toEqual([dialog, 'auto', unfocused]);
+      },
+    );
 
     it('should draw a 1px CanvasText edge at the full-screen header’s block end while the content is scrolled', async () => {
       await commands.emulateForcedColors(true);

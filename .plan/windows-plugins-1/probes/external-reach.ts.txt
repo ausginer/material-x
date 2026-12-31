@@ -1,0 +1,96 @@
+// How a library build that leaves a package external reaches the package's traits
+// (#995 property 2): through a list alias, and through the list of another trait.
+// Copy to packages/vite-traits-plugin/tests/external-reach.node.test.ts and run
+// `aube exec -- vitest run -c vitest.config.ts tests/external-reach.node.test.ts`
+// there, at the commit and with external-reach.diff.txt applied.
+import { cp, mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
+import { dirname, join } from 'node:path';
+import { fileURLToPath, pathToFileURL } from 'node:url';
+import { rolldown } from 'rolldown';
+import { build as tsdown } from 'tsdown';
+import { build as vite } from 'vite';
+import { afterAll, describe, it } from 'vitest';
+import { viteTraitsPlugin } from '../src/plugin.ts';
+
+const HERE = import.meta.dirname;
+const TSCONFIG = fileURLToPath(new URL('../tsconfig.json', import.meta.url));
+const COMPOSITION = '@ydinjs/core/traits/composition.js';
+const LEFT = [/^published(\/|$)/u, /^@ydinjs\//u];
+const SOURCES: Record<string, string> = {
+  'traits.ts': `import { bound, trait, type Bound } from '${COMPOSITION}';
+const TBase: Bound<object> = bound();
+@trait
+export class Described extends TBase {
+  static readonly names: readonly string[] = ['described'];
+  describe(): string { return 'described'; }
+}
+export type Own = readonly [typeof Described];
+`,
+  'lists.ts': `import type { Described } from './traits.ts';
+export type Again = readonly [typeof Described];
+`,
+  'composed.ts': `import { bound, compose, trait, type Bound, type Composed } from '${COMPOSITION}';
+import type { Described } from './traits.ts';
+const TBase: Bound<object> = bound();
+const TOver: Composed<typeof TBase, [typeof Described]> = compose(TBase);
+@trait
+export class Over extends TOver { over(): string { return 'over'; } }
+`,
+};
+const byPath = (names: string[]) => Object.fromEntries(names.map((n) => [`./${n}.js`, { types: `./dist/${n}.d.ts`, default: `./dist/${n}.js` }]));
+const LAYOUTS: Record<string, object> = {
+  'exports by path': Object.fromEntries(['traits', 'lists', 'composed'].map((n) => [`./dist/${n}.js`, { types: `./dist/${n}.d.ts`, default: `./dist/${n}.js` }])),
+  'exports by other names': byPath(['traits', 'lists', 'composed']),
+  'the trait is not exported': byPath(['lists', 'composed']),
+};
+const dirs: string[] = [];
+afterAll(async () => { await Promise.all(dirs.map(async (dir) => { await rm(dir, { recursive: true, force: true }); })); });
+
+async function library(component: string, exports: object): Promise<string> {
+  const dir = await mkdtemp(join(HERE, 'fixtures/gen-external-reach-'));
+  dirs.push(dir);
+  const installed = join(dir, 'node_modules/published');
+  const files: Record<string, string> = {
+    [join(dir, 'package.json')]: JSON.stringify({ name: 'library', version: '1.0.0', type: 'module', dependencies: { published: '1.0.0', '@ydinjs/core': '1.0.0' } }),
+    [join(dir, 'component.ts')]: component,
+    [join(installed, 'package.json')]: JSON.stringify({ name: 'published', version: '1.0.0', type: 'module', exports }),
+    ...Object.fromEntries(Object.entries(SOURCES).map(([name, text]) => [join(dir, name), text])),
+  };
+  for (const [file, text] of Object.entries(files)) { await mkdir(dirname(file), { recursive: true }); await writeFile(file, text); }
+  await tsdown({ config: false, cwd: dir, entry: Object.keys(SOURCES).map((name) => join(dir, name)), outDir: join(dir, 'built'), format: 'esm', fixedExtension: false, platform: 'neutral', tsconfig: TSCONFIG, dts: true, plugins: viteTraitsPlugin(), logLevel: 'silent' });
+  await cp(join(dir, 'built'), join(installed, 'dist'), { recursive: true });
+  return dir;
+}
+const HOSTS: Record<string, (dir: string, external: RegExp[]) => Promise<unknown>> = {
+  tsdown: async (dir) => await tsdown({ config: false, cwd: dir, entry: join(dir, 'component.ts'), outDir: join(dir, 'out'), format: 'esm', fixedExtension: false, platform: 'neutral', tsconfig: TSCONFIG, dts: false, plugins: viteTraitsPlugin(), logLevel: 'silent' }),
+  async rolldown(dir, external) { const b = await rolldown({ input: join(dir, 'component.ts'), external, plugins: viteTraitsPlugin(), logLevel: 'silent' }); await b.write({ dir: join(dir, 'out'), format: 'es' }); await b.close(); },
+  Vite: async (dir, external) => await vite({ root: dir, configFile: false, logLevel: 'silent', plugins: viteTraitsPlugin(), build: { outDir: join(dir, 'out'), minify: false, lib: { entry: join(dir, 'component.ts'), formats: ['es'], fileName: 'component' }, rolldownOptions: { external } } }),
+};
+const CASES: Record<string, [string, string, string]> = {
+  'the trait itself': ['traits', 'Described', '[typeof Described]'],
+  "a list in its trait's module": ['traits', 'Own', 'Own'],
+  'a list in another module': ['lists', 'Again', 'Again'],
+  "a trait that composes another module's trait": ['composed', 'Over', '[typeof Over]'],
+};
+describe.each(Object.keys(HOSTS))('%s', (host) => {
+  describe.each(Object.keys(LAYOUTS))('%s', (layout) => {
+    it.each(Object.keys(CASES))('%s', async (name) => {
+      const [module, imported, list] = CASES[name]!;
+      const specifier = `published/${layout === 'exports by path' ? 'dist/' : ''}${module}.js`;
+      const dir = await library(`import { compose, type Composed } from '${COMPOSITION}';
+import type { ${imported} } from '${specifier}';
+class Base {}
+const B: Composed<typeof Base, ${list}> = compose(Base);
+export class Component extends B {}
+`, LAYOUTS[layout]!);
+      const label = `@@ ${host} | ${layout} | ${name}`;
+      const built = await HOSTS[host]!(dir, LEFT).then(() => null, (error: Error) => /trait-flattener \([^\n]*/u.exec(error.message)?.[0] ?? error.message);
+      if (built) { console.log(`${label} | fails: ${built.replaceAll(dir, '<dir>')}`); return; }
+      const out = join(dir, 'out/component.js');
+      const text = await readFile(out, 'utf8');
+      const { Component } = await import(pathToFileURL(out).href) as { Component: new () => object };
+      const { Described } = await import(pathToFileURL(join(dir, 'node_modules/published/dist/traits.js')).href) as { Described: new () => object };
+      console.log(`${label} | imports ${JSON.stringify([...text.matchAll(/from "(published[^"]*)"/gu)].map((m) => m[1]))} | a copy of the module: ${/Symbol\("Described"\)/u.test(text)} | instanceof Described: ${new Component() instanceof Described}`);
+    });
+  });
+});

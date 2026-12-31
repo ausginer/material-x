@@ -1,0 +1,201 @@
+The rows of #1079 and #851 and the row of the samples' colors on 9a84de1ac, 2026-12-25, one engine at a time. Each mutation is made in the built files.
+
+== chromium | no mutation (0 built files changed)
+      Tests  29 passed | 203 skipped (232)
+== chromium | the no-wrap rule on every first cell, as before (1 built files changed)
+  × #1079: a table's first column > should keep the first table of components/all-buttons inside its area at 1280px, with a first column that isn't the widest
+  × #1079: a table's first column > should keep the first table of foundations/content-design/style-guide inside its area at 1280px, with a first column that isn't the widest
+AssertionError: expected 80 to be +0 // Object.is equality
+AssertionError: expected 58 to be +0 // Object.is equality
+      Tests  2 failed | 27 passed | 203 skipped (232)
+== chromium | no no-wrap rule (1 built files changed)
+  × #1079: a table's first column > should keep each token's name on one line with its copy button at 360px
+  × #1079: a table's first column > should keep each token's name on one line with its copy button at 1280px
+AssertionError: expected [ …(152) ] to deeply equal []
+AssertionError: expected [ …(25) ] to deeply equal []
+      Tests  2 failed | 27 passed | 203 skipped (232)
+== chromium | the alt text in the page's color (1 built files changed)
+  × SP6: images > in the browser > should draw each image's alt text at 4.5:1 or more with its surface in the dark scheme (#1079)
+AssertionError: expected [ { …(3) }, { …(3) }, { …(3) }, …(47) ] to deeply equal []
+      Tests  1 failed | 28 passed | 203 skipped (232)
+== chromium | the sample may shrink (1 built files changed)
+  × #1079: the token tables' color samples > should draw each sample of /components/loading-indicator/ as a rounded square of 20px at 360px, before the color popup opens and after
+  × #1079: the token tables' color samples > should draw each sample of /components/loading-indicator/ as a rounded square of 20px at 1280px, before the color popup opens and after
+  × #1079: the token tables' color samples > should draw each sample of /components/progress-indicators/ as a rounded square of 20px at 360px, before the color popup opens and after
+  × #1079: the token tables' color samples > should draw each sample of /components/progress-indicators/ as a rounded square of 20px at 1280px, before the color popup opens and after
+AssertionError: expected { before: Set{ …(4) }, …(1) } to deeply equal { before: Set{ '20x20, 6px' }, …(1) }
+AssertionError: expected { …(2) } to deeply equal { before: Set{ '20x20, 6px' }, …(1) }
+AssertionError: expected { before: Set{ …(2) }, …(1) } to deeply equal { before: Set{ '20x20, 6px' }, …(1) }
+AssertionError: expected { …(2) } to deeply equal { before: Set{ '20x20, 6px' }, …(1) }
+      Tests  4 failed | 25 passed | 203 skipped (232)
+== chromium | the sample and its rule have the seeds' class name (24 built files changed)
+  × #1079: the token tables' color samples > should draw each sample of /components/loading-indicator/ as a rounded square of 20px at 360px, before the color popup opens and after
+  × #1079: the token tables' color samples > should keep the box of each row of /components/loading-indicator/'s token tables at 360px when the color popup opens
+  × #1079: the token tables' color samples > should draw each sample of /components/loading-indicator/ as a rounded square of 20px at 1280px, before the color popup opens and after
+  × #1079: the token tables' color samples > should keep the box of each row of /components/loading-indicator/'s token tables at 1280px when the color popup opens
+  × #1079: the token tables' color samples > should draw the popup's seeds on /components/loading-indicator/ with the border and the background that they have on its spec page
+  × #1079: the token tables' color samples > should draw each sample of /components/progress-indicators/ as a rounded square of 20px at 360px, before the color popup opens and after
+  × #1079: the token tables' color samples > should keep the box of each row of /components/progress-indicators/'s token tables at 360px when the color popup opens
+  × #1079: the token tables' color samples > should draw each sample of /components/progress-indicators/ as a rounded square of 20px at 1280px, before the color popup opens and after
+  × #1079: the token tables' color samples > should keep the box of each row of /components/progress-indicators/'s token tables at 1280px when the color popup opens
+  × #1079: the token tables' color samples > should draw the popup's seeds on /components/progress-indicators/ with the border and the background that they have on its spec page
+AssertionError: expected { before: Set{ '20x20, 6px' }, …(1) } to deeply equal { before: Set{ '20x20, 6px' }, …(1) }
+AssertionError: expected [ [ +0, +0, 404.359375, 36.5 ], …(8) ] to deeply equal [ [ +0, +0, 376.359375, 36.5 ], …(8) ]
+AssertionError: expected [ [ +0, +0, 864, 36.5 ], …(8) ] to deeply equal [ [ +0, +0, 864, 36.5 ], …(8) ]
+AssertionError: expected [ …(4) ] to deeply equal [ …(4) ]
+AssertionError: expected [ [ +0, +0, 431.0625, 36.5 ], …(10) ] to deeply equal [ [ +0, +0, 403.0625, 36.5 ], …(10) ]
+AssertionError: expected [ [ +0, +0, 864, 36.5 ], …(10) ] to deeply equal [ [ +0, +0, 864, 36.5 ], …(10) ]
+      Tests  10 failed | 19 passed | 203 skipped (232)
+== chromium | only the sample has the seeds' class name (23 built files changed)
+  × #1079: the token tables' color samples > should draw each sample of /components/loading-indicator/ as a rounded square of 20px at 360px, before the color popup opens and after
+  × #1079: the token tables' color samples > should keep the box of each row of /components/loading-indicator/'s token tables at 360px when the color popup opens
+  × #1079: the token tables' color samples > should draw each sample of /components/loading-indicator/ as a rounded square of 20px at 1280px, before the color popup opens and after
+  × #1079: the token tables' color samples > should keep the box of each row of /components/loading-indicator/'s token tables at 1280px when the color popup opens
+  × #1079: the token tables' color samples > should draw each sample of /components/progress-indicators/ as a rounded square of 20px at 360px, before the color popup opens and after
+  × #1079: the token tables' color samples > should keep the box of each row of /components/progress-indicators/'s token tables at 360px when the color popup opens
+  × #1079: the token tables' color samples > should draw each sample of /components/progress-indicators/ as a rounded square of 20px at 1280px, before the color popup opens and after
+  × #1079: the token tables' color samples > should keep the box of each row of /components/progress-indicators/'s token tables at 1280px when the color popup opens
+AssertionError: expected { before: Set{ '20x20, 6px' }, …(1) } to deeply equal { before: Set{ '20x20, 6px' }, …(1) }
+AssertionError: expected [ [ +0, +0, 404.359375, 36.5 ], …(8) ] to deeply equal [ [ +0, +0, 376.359375, 36.5 ], …(8) ]
+AssertionError: expected [ [ +0, +0, 864, 36.5 ], …(8) ] to deeply equal [ [ +0, +0, 864, 36.5 ], …(8) ]
+AssertionError: expected [ [ +0, +0, 431.0625, 36.5 ], …(10) ] to deeply equal [ [ +0, +0, 403.0625, 36.5 ], …(10) ]
+AssertionError: expected [ [ +0, +0, 864, 36.5 ], …(10) ] to deeply equal [ [ +0, +0, 864, 36.5 ], …(10) ]
+      Tests  8 failed | 21 passed | 203 skipped (232)
+== chromium | only the rule has the seeds' class name too (1 built files changed)
+  × #1079: the token tables' color samples > should draw the popup's seeds on /components/loading-indicator/ with the border and the background that they have on its spec page
+  × #1079: the token tables' color samples > should draw the popup's seeds on /components/progress-indicators/ with the border and the background that they have on its spec page
+AssertionError: expected [ …(4) ] to deeply equal [ …(4) ]
+      Tests  2 failed | 27 passed | 203 skipped (232)
+== firefox | no mutation (0 built files changed)
+      Tests  29 passed | 203 skipped (232)
+== firefox | the no-wrap rule on every first cell, as before (1 built files changed)
+  × #1079: a table's first column > should keep the first table of components/all-buttons inside its area at 1280px, with a first column that isn't the widest
+  × #1079: a table's first column > should keep the first table of foundations/content-design/style-guide inside its area at 1280px, with a first column that isn't the widest
+AssertionError: expected 80 to be +0 // Object.is equality
+AssertionError: expected 58 to be +0 // Object.is equality
+      Tests  2 failed | 27 passed | 203 skipped (232)
+== firefox | no no-wrap rule (1 built files changed)
+  × #1079: a table's first column > should keep each token's name on one line with its copy button at 360px
+  × #1079: a table's first column > should keep each token's name on one line with its copy button at 1280px
+AssertionError: expected [ …(152) ] to deeply equal []
+AssertionError: expected [ …(25) ] to deeply equal []
+      Tests  2 failed | 27 passed | 203 skipped (232)
+== firefox | the alt text in the page's color (1 built files changed)
+  × SP6: images > in the browser > should draw each image's alt text at 4.5:1 or more with its surface in the dark scheme (#1079)
+AssertionError: expected [ { …(3) }, { …(3) }, { …(3) }, …(47) ] to deeply equal []
+      Tests  1 failed | 28 passed | 203 skipped (232)
+== firefox | the sample may shrink (1 built files changed)
+  × #1079: the token tables' color samples > should draw each sample of /components/loading-indicator/ as a rounded square of 20px at 360px, before the color popup opens and after
+  × #1079: the token tables' color samples > should draw each sample of /components/loading-indicator/ as a rounded square of 20px at 1280px, before the color popup opens and after
+  × #1079: the token tables' color samples > should draw each sample of /components/progress-indicators/ as a rounded square of 20px at 360px, before the color popup opens and after
+  × #1079: the token tables' color samples > should draw each sample of /components/progress-indicators/ as a rounded square of 20px at 1280px, before the color popup opens and after
+AssertionError: expected { before: Set{ …(4) }, …(1) } to deeply equal { before: Set{ '20x20, 6px' }, …(1) }
+AssertionError: expected { …(2) } to deeply equal { before: Set{ '20x20, 6px' }, …(1) }
+AssertionError: expected { before: Set{ …(2) }, …(1) } to deeply equal { before: Set{ '20x20, 6px' }, …(1) }
+AssertionError: expected { …(2) } to deeply equal { before: Set{ '20x20, 6px' }, …(1) }
+      Tests  4 failed | 25 passed | 203 skipped (232)
+== firefox | the sample and its rule have the seeds' class name (24 built files changed)
+  × #1079: the token tables' color samples > should draw each sample of /components/loading-indicator/ as a rounded square of 20px at 360px, before the color popup opens and after
+  × #1079: the token tables' color samples > should keep the box of each row of /components/loading-indicator/'s token tables at 360px when the color popup opens
+  × #1079: the token tables' color samples > should draw each sample of /components/loading-indicator/ as a rounded square of 20px at 1280px, before the color popup opens and after
+  × #1079: the token tables' color samples > should keep the box of each row of /components/loading-indicator/'s token tables at 1280px when the color popup opens
+  × #1079: the token tables' color samples > should draw the popup's seeds on /components/loading-indicator/ with the border and the background that they have on its spec page
+  × #1079: the token tables' color samples > should draw each sample of /components/progress-indicators/ as a rounded square of 20px at 360px, before the color popup opens and after
+  × #1079: the token tables' color samples > should keep the box of each row of /components/progress-indicators/'s token tables at 360px when the color popup opens
+  × #1079: the token tables' color samples > should draw each sample of /components/progress-indicators/ as a rounded square of 20px at 1280px, before the color popup opens and after
+  × #1079: the token tables' color samples > should keep the box of each row of /components/progress-indicators/'s token tables at 1280px when the color popup opens
+  × #1079: the token tables' color samples > should draw the popup's seeds on /components/progress-indicators/ with the border and the background that they have on its spec page
+AssertionError: expected { before: Set{ '20x20, 6px' }, …(1) } to deeply equal { before: Set{ '20x20, 6px' }, …(1) }
+AssertionError: expected [ [ +0, +0, …(2) ], …(8) ] to deeply equal [ [ +0, +0, …(2) ], …(8) ]
+AssertionError: expected [ [ +0, +0, 864, 36.5 ], …(8) ] to deeply equal [ [ +0, +0, 864, 36.5 ], …(8) ]
+AssertionError: expected [ …(4) ] to deeply equal [ …(4) ]
+AssertionError: expected [ [ +0, +0, 431, 36.5 ], …(10) ] to deeply equal [ [ +0, +0, 403, 36.5 ], …(10) ]
+AssertionError: expected [ [ +0, +0, 864, 36.5 ], …(10) ] to deeply equal [ [ +0, +0, 864, 36.5 ], …(10) ]
+      Tests  10 failed | 19 passed | 203 skipped (232)
+== firefox | only the sample has the seeds' class name (23 built files changed)
+  × #1079: the token tables' color samples > should draw each sample of /components/loading-indicator/ as a rounded square of 20px at 360px, before the color popup opens and after
+  × #1079: the token tables' color samples > should keep the box of each row of /components/loading-indicator/'s token tables at 360px when the color popup opens
+  × #1079: the token tables' color samples > should draw each sample of /components/loading-indicator/ as a rounded square of 20px at 1280px, before the color popup opens and after
+  × #1079: the token tables' color samples > should keep the box of each row of /components/loading-indicator/'s token tables at 1280px when the color popup opens
+  × #1079: the token tables' color samples > should draw each sample of /components/progress-indicators/ as a rounded square of 20px at 360px, before the color popup opens and after
+  × #1079: the token tables' color samples > should keep the box of each row of /components/progress-indicators/'s token tables at 360px when the color popup opens
+  × #1079: the token tables' color samples > should draw each sample of /components/progress-indicators/ as a rounded square of 20px at 1280px, before the color popup opens and after
+  × #1079: the token tables' color samples > should keep the box of each row of /components/progress-indicators/'s token tables at 1280px when the color popup opens
+AssertionError: expected { before: Set{ '20x20, 6px' }, …(1) } to deeply equal { before: Set{ '20x20, 6px' }, …(1) }
+AssertionError: expected [ [ +0, +0, …(2) ], …(8) ] to deeply equal [ [ +0, +0, …(2) ], …(8) ]
+AssertionError: expected [ [ +0, +0, 864, 36.5 ], …(8) ] to deeply equal [ [ +0, +0, 864, 36.5 ], …(8) ]
+AssertionError: expected [ [ +0, +0, 431, 36.5 ], …(10) ] to deeply equal [ [ +0, +0, 403, 36.5 ], …(10) ]
+AssertionError: expected [ [ +0, +0, 864, 36.5 ], …(10) ] to deeply equal [ [ +0, +0, 864, 36.5 ], …(10) ]
+      Tests  8 failed | 21 passed | 203 skipped (232)
+== firefox | only the rule has the seeds' class name too (1 built files changed)
+  × #1079: the token tables' color samples > should draw the popup's seeds on /components/loading-indicator/ with the border and the background that they have on its spec page
+  × #1079: the token tables' color samples > should draw the popup's seeds on /components/progress-indicators/ with the border and the background that they have on its spec page
+AssertionError: expected [ …(4) ] to deeply equal [ …(4) ]
+      Tests  2 failed | 27 passed | 203 skipped (232)
+== webkit | no mutation (0 built files changed)
+      Tests  29 passed | 203 skipped (232)
+== webkit | the no-wrap rule on every first cell, as before (1 built files changed)
+  × #1079: a table's first column > should keep the first table of components/all-buttons inside its area at 1280px, with a first column that isn't the widest
+  × #1079: a table's first column > should keep the first table of foundations/content-design/style-guide inside its area at 1280px, with a first column that isn't the widest
+AssertionError: expected 80 to be +0 // Object.is equality
+AssertionError: expected 58 to be +0 // Object.is equality
+      Tests  2 failed | 27 passed | 203 skipped (232)
+== webkit | no no-wrap rule (1 built files changed)
+  × #1079: a table's first column > should keep each token's name on one line with its copy button at 360px
+  × #1079: a table's first column > should keep each token's name on one line with its copy button at 1280px
+AssertionError: expected [ …(152) ] to deeply equal []
+AssertionError: expected [ …(25) ] to deeply equal []
+      Tests  2 failed | 27 passed | 203 skipped (232)
+== webkit | the alt text in the page's color (1 built files changed)
+  × SP6: images > in the browser > should draw each image's alt text at 4.5:1 or more with its surface in the dark scheme (#1079)
+AssertionError: expected [ { …(3) }, { …(3) }, { …(3) }, …(47) ] to deeply equal []
+      Tests  1 failed | 28 passed | 203 skipped (232)
+== webkit | the sample may shrink (1 built files changed)
+  × #1079: the token tables' color samples > should draw each sample of /components/loading-indicator/ as a rounded square of 20px at 360px, before the color popup opens and after
+  × #1079: the token tables' color samples > should draw each sample of /components/loading-indicator/ as a rounded square of 20px at 1280px, before the color popup opens and after
+  × #1079: the token tables' color samples > should draw each sample of /components/progress-indicators/ as a rounded square of 20px at 360px, before the color popup opens and after
+  × #1079: the token tables' color samples > should draw each sample of /components/progress-indicators/ as a rounded square of 20px at 1280px, before the color popup opens and after
+AssertionError: expected { before: Set{ …(4) }, …(1) } to deeply equal { before: Set{ '20x20, 6px' }, …(1) }
+AssertionError: expected { before: Set{ …(4) }, …(1) } to deeply equal { before: Set{ '20x20, 6px' }, …(1) }
+AssertionError: expected { before: Set{ …(2) }, …(1) } to deeply equal { before: Set{ '20x20, 6px' }, …(1) }
+AssertionError: expected { …(2) } to deeply equal { before: Set{ '20x20, 6px' }, …(1) }
+      Tests  4 failed | 25 passed | 203 skipped (232)
+== webkit | the sample and its rule have the seeds' class name (24 built files changed)
+  × #1079: the token tables' color samples > should draw each sample of /components/loading-indicator/ as a rounded square of 20px at 360px, before the color popup opens and after
+  × #1079: the token tables' color samples > should keep the box of each row of /components/loading-indicator/'s token tables at 360px when the color popup opens
+  × #1079: the token tables' color samples > should draw each sample of /components/loading-indicator/ as a rounded square of 20px at 1280px, before the color popup opens and after
+  × #1079: the token tables' color samples > should keep the box of each row of /components/loading-indicator/'s token tables at 1280px when the color popup opens
+  × #1079: the token tables' color samples > should draw the popup's seeds on /components/loading-indicator/ with the border and the background that they have on its spec page
+  × #1079: the token tables' color samples > should draw each sample of /components/progress-indicators/ as a rounded square of 20px at 360px, before the color popup opens and after
+  × #1079: the token tables' color samples > should keep the box of each row of /components/progress-indicators/'s token tables at 360px when the color popup opens
+  × #1079: the token tables' color samples > should draw each sample of /components/progress-indicators/ as a rounded square of 20px at 1280px, before the color popup opens and after
+  × #1079: the token tables' color samples > should keep the box of each row of /components/progress-indicators/'s token tables at 1280px when the color popup opens
+  × #1079: the token tables' color samples > should draw the popup's seeds on /components/progress-indicators/ with the border and the background that they have on its spec page
+AssertionError: expected { before: Set{ '20x20, 6px' }, …(1) } to deeply equal { before: Set{ '20x20, 6px' }, …(1) }
+AssertionError: expected [ [ +0, +0, 404.359375, 36 ], …(8) ] to deeply equal [ [ +0, +0, 376.359375, 36 ], …(8) ]
+AssertionError: expected [ [ +0, +0, 864, 36 ], …(8) ] to deeply equal [ [ +0, +0, 864, 36 ], …(8) ]
+AssertionError: expected [ …(4) ] to deeply equal [ …(4) ]
+AssertionError: expected [ [ +0, +0, 431.0625, 36 ], …(10) ] to deeply equal [ [ +0, +0, 403.0625, 36 ], …(10) ]
+AssertionError: expected [ [ +0, +0, 864, 36 ], …(10) ] to deeply equal [ [ +0, +0, 864, 36 ], …(10) ]
+AssertionError: expected [ …(4) ] to deeply equal [ …(4) ]
+      Tests  10 failed | 19 passed | 203 skipped (232)
+== webkit | only the sample has the seeds' class name (23 built files changed)
+  × #1079: the token tables' color samples > should draw each sample of /components/loading-indicator/ as a rounded square of 20px at 360px, before the color popup opens and after
+  × #1079: the token tables' color samples > should keep the box of each row of /components/loading-indicator/'s token tables at 360px when the color popup opens
+  × #1079: the token tables' color samples > should draw each sample of /components/loading-indicator/ as a rounded square of 20px at 1280px, before the color popup opens and after
+  × #1079: the token tables' color samples > should keep the box of each row of /components/loading-indicator/'s token tables at 1280px when the color popup opens
+  × #1079: the token tables' color samples > should draw each sample of /components/progress-indicators/ as a rounded square of 20px at 360px, before the color popup opens and after
+  × #1079: the token tables' color samples > should keep the box of each row of /components/progress-indicators/'s token tables at 360px when the color popup opens
+  × #1079: the token tables' color samples > should draw each sample of /components/progress-indicators/ as a rounded square of 20px at 1280px, before the color popup opens and after
+  × #1079: the token tables' color samples > should keep the box of each row of /components/progress-indicators/'s token tables at 1280px when the color popup opens
+AssertionError: expected { before: Set{ '20x20, 6px' }, …(1) } to deeply equal { before: Set{ '20x20, 6px' }, …(1) }
+AssertionError: expected [ [ +0, +0, 404.359375, 36 ], …(8) ] to deeply equal [ [ +0, +0, 376.359375, 36 ], …(8) ]
+AssertionError: expected [ [ +0, +0, 864, 36 ], …(8) ] to deeply equal [ [ +0, +0, 864, 36 ], …(8) ]
+AssertionError: expected [ [ +0, +0, 431.0625, 36 ], …(10) ] to deeply equal [ [ +0, +0, 403.0625, 36 ], …(10) ]
+AssertionError: expected [ [ +0, +0, 864, 36 ], …(10) ] to deeply equal [ [ +0, +0, 864, 36 ], …(10) ]
+      Tests  8 failed | 21 passed | 203 skipped (232)
+== webkit | only the rule has the seeds' class name too (1 built files changed)
+  × #1079: the token tables' color samples > should draw the popup's seeds on /components/loading-indicator/ with the border and the background that they have on its spec page
+  × #1079: the token tables' color samples > should draw the popup's seeds on /components/progress-indicators/ with the border and the background that they have on its spec page
+AssertionError: expected [ …(4) ] to deeply equal [ …(4) ]
+      Tests  2 failed | 27 passed | 203 skipped (232)

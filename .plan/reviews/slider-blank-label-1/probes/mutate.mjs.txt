@@ -1,0 +1,27 @@
+import { readFileSync, writeFileSync } from 'node:fs';
+const [root, name] = process.argv.slice(2);
+const HOOK = root + '/packages/material-x/src/slider/hooks/useSliderARIA.ts';
+const TEMPLATE = root + '/packages/material-x/src/slider/slider.tpl.html';
+const sub = (file, from, to) => { const t = readFileSync(file, 'utf8'); const n = t.split(from).length - 1; if (n !== 1) throw new Error(name + ': ' + n + ' matches of ' + from); writeFileSync(file, t.replace(from, () => to)); };
+const s = (from, to) => sub(HOOK, from, to);
+const HAS_TEXT = 'content.some(({ textContent }) => textContent?.trim())';
+const RETURN = 'return content.length > 0 ? [label, ...labels] : labels;';
+const ARIA = 'host.ariaLabel?.trim()';
+const M = {
+  // The implementer's
+  'text-ignored': () => s(HAS_TEXT, 'content.length < 0'),
+  'space-is-text': () => s('textContent?.trim()', 'textContent'),
+  'textless-left-out': () => s(RETURN, 'return labels;'),
+  'container-only': () => s(RETURN, 'return content.length > 0 ? [label] : labels;'),
+  'label-first': () => s('[label, ...labels]', '[...labels, label]'),
+  'container-always': () => s(RETURN, 'return [label, ...labels];'),
+  'aria-label-ignored': () => s(ARIA, 'false'),
+  'no-focus': () => s("input.addEventListener('focus', resolveReferences);", ''),
+  'not-flattened': () => s('{ flatten: true }', ''),
+  // The reviewer's
+  'no-slotchange': () => s("labelSlot.addEventListener('slotchange', resolveReferences);", ''),
+  'blank-aria-label': () => s(ARIA, 'host.ariaLabel != null'),
+  'every-node': () => s(HAS_TEXT, 'content.length > 0 && content.every(({ textContent }) => textContent?.trim())'),
+  'own-label-lost': () => { s(RETURN, 'return labels;'); sub(TEMPLATE, ' for="input"', ''); },
+};
+M[name]();

@@ -1,0 +1,527 @@
+At f431a1c98, 2026-12-29, Playwright's engines, one at a time. probes/recheck.mjs. "f22b69630" is that commit's src/tabs with the head's tests.
+
+######## 1. My probes of the feature proof and the probe of the ruling, step "mine"
+Each reading is a page of its own, but for the ruling's probe. Firefox's "first frame" in a frame callback isn't a reading: the probe's observer runs before the bar's there.
+"To its end": the bar of the upgraded element is shorter than the probe's bar before the upgrade, so its end is at a lower number.
+
+== chromium, first-position, 36 pages, 36 readings
+2 x link-tabs | new bar: in a frame callback | 0 without a sheet | first frame: shown | later: shown
+2 x link-tabs | new bar: in a task | 0 without a sheet | first frame: shown | later: shown
+2 x link-tabs | observer: the page selects the third in its own resize observer | starts at first
+2 x link-tabs | shorter: no selection before, new tabs | first frame: shown | later: shown, scrollLeft 0
+2 x link-tabs | shorter: selects the last, then new tabs in one task | first frame: shown | later: shown, scrollLeft 0
+2 x link-tabs | shorter: selects the last, then new tabs, in a microtask each | first frame: shown | later: shown, scrollLeft 0
+2 x link-tabs | visitor: appends a selected tab | scrollLeft 300, then 300, later 300
+2 x link-tabs | visitor: selects a tab in view and replaces it with a selected one | scrollLeft 300, then 300, later 300
+2 x link-tabs | visitor: selects and leaves a tab in view, appends a selected one | scrollLeft 300, then 300, later 300
+2 x tabs | new bar: in a frame callback | 0 without a sheet | first frame: shown | later: shown
+2 x tabs | new bar: in a task | 0 without a sheet | first frame: shown | later: shown
+2 x tabs | observer: the page selects the third in its own resize observer | starts at first
+2 x tabs | shorter: no selection before, new tabs | first frame: shown | later: shown, scrollLeft 0
+2 x tabs | shorter: selects the last, then new tabs in one task | first frame: shown | later: shown, scrollLeft 0
+2 x tabs | shorter: selects the last, then new tabs, in a microtask each | first frame: shown | later: shown, scrollLeft 0
+2 x tabs | visitor: appends a selected tab | scrollLeft 300, then 300, later 300
+2 x tabs | visitor: selects a tab in view and replaces it with a selected one | scrollLeft 300, then 300, later 300
+2 x tabs | visitor: selects and leaves a tab in view, appends a selected one | scrollLeft 300, then 300, later 300
+
+== chromium, upgrade, 20 pages, 20 readings
+2 x link-tabs | scrolled by the visitor to its end: upgrade alone | before 1100, after 946
+2 x link-tabs | scrolled by the visitor: the page selects a tab in view and replaces the tabs, the last selected | before 300, after 300
+2 x link-tabs | scrolled by the visitor: the page selects a tab in view | before 300, after 300
+2 x link-tabs | scrolled by the visitor: the page selects a tab out of view | before 300, after 946
+2 x link-tabs | scrolled by the visitor: upgrade alone | before 300, after 300
+2 x tabs | scrolled by the visitor to its end: upgrade alone | before 1100, after 946
+2 x tabs | scrolled by the visitor: the page selects a tab in view and replaces the tabs, the last selected | before 300, after 300
+2 x tabs | scrolled by the visitor: the page selects a tab in view | before 300, after 300
+2 x tabs | scrolled by the visitor: the page selects a tab out of view | before 300, after 946
+2 x tabs | scrolled by the visitor: upgrade alone | before 300, after 300
+
+== chromium, latest-left, 4 pages, 4 readings
+1 x link-tabs | first position: selects, removes and appends in one task | cut off by 0/0
+1 x link-tabs | motion: selects, removes and appends | starts at the appended tab
+1 x tabs | first position: selects, removes and appends in one task | cut off by 0/0
+1 x tabs | motion: selects, removes and appends | starts at the appended tab
+
+== chromium, the ruling's probe, one page, 1 pages, 60 readings
+1 x ltr | shorter | first: shown at 0 | drawn: shown at 0 | later: shown at 0 | link-tabs
+1 x ltr | shorter | first: shown at 0 | drawn: shown at 0 | later: shown at 0 | tabs
+1 x ltr | shorter, a layout read between | first: shown at 0 | drawn: shown at 0 | later: shown at 0 | link-tabs
+1 x ltr | shorter, a layout read between | first: shown at 0 | drawn: shown at 0 | later: shown at 0 | tabs
+1 x ltr | shorter, two steps with layout reads | first: shown at 0 | drawn: shown at 0 | later: shown at 0 | link-tabs
+1 x ltr | shorter, two steps with layout reads | first: shown at 0 | drawn: shown at 0 | later: shown at 0 | tabs
+1 x ltr | smooth, selects the last | first: shown at 1020 | drawn: shown at 1020 | later: shown at 1020 | link-tabs
+1 x ltr | smooth, selects the last | first: shown at 1020 | drawn: shown at 1020 | later: shown at 1020 | tabs
+1 x ltr | start, selects and leaves, appends | first: shown at 1093 | drawn: shown at 1093 | later: shown at 1093 | link-tabs
+1 x ltr | start, selects and leaves, appends | first: shown at 1093 | drawn: shown at 1093 | later: shown at 1093 | tabs
+1 x ltr | start, selects and removes it, appends | first: shown at 1018 | drawn: shown at 1018 | later: shown at 1018 | link-tabs
+1 x ltr | start, selects and removes it, appends | first: shown at 1018 | drawn: shown at 1018 | later: shown at 1018 | tabs
+1 x ltr | the page observer on a deep element selects the last | first: cut 0/1020 at 0 | drawn: shown at 1020 | later: shown at 1020 | link-tabs
+1 x ltr | the page observer on a deep element selects the last | first: cut 0/1020 at 0 | drawn: shown at 1020 | later: shown at 1020 | tabs
+1 x ltr | the page observer on the container selects the last | first: cut 0/1020 at 0 | drawn: shown at 1020 | later: shown at 1020 | link-tabs
+1 x ltr | the page observer on the container selects the last | first: cut 0/1020 at 0 | drawn: shown at 1020 | later: shown at 1020 | tabs
+1 x ltr | visitor, appends | first: cut 0/793 at 300 | drawn: cut 0/793 at 300 | later: cut 0/793 at 300 | link-tabs
+1 x ltr | visitor, appends | first: cut 0/793 at 300 | drawn: cut 0/793 at 300 | later: cut 0/793 at 300 | tabs
+1 x ltr | visitor, selects a tab without its sheets | first: NO SHEET cut 0/671 at 300 | drawn: NO SHEET cut 0/671 at 300 | later: shown at 1020 | link-tabs
+1 x ltr | visitor, selects a tab without its sheets | first: NO SHEET cut 0/682 at 300 | drawn: NO SHEET cut 0/682 at 300 | later: shown at 1020 | tabs
+1 x ltr | visitor, selects in view and leaves, appends | first: cut 0/793 at 300 | drawn: cut 0/793 at 300 | later: cut 0/793 at 300 | link-tabs
+1 x ltr | visitor, selects in view and leaves, appends | first: cut 0/793 at 300 | drawn: cut 0/793 at 300 | later: cut 0/793 at 300 | tabs
+1 x ltr | visitor, selects in view and replaces it | first: cut 0/726 at 300 | drawn: cut 0/726 at 300 | later: cut 0/726 at 300 | link-tabs
+1 x ltr | visitor, selects in view and replaces it | first: cut 0/726 at 300 | drawn: cut 0/726 at 300 | later: cut 0/726 at 300 | tabs
+1 x ltr | visitor, selects in view | first: shown at 300 | drawn: shown at 300 | later: shown at 300 | link-tabs
+1 x ltr | visitor, selects in view | first: shown at 300 | drawn: shown at 300 | later: shown at 300 | tabs
+1 x ltr | visitor, selects out of view and leaves, appends | first: cut 0/793 at 300 | drawn: cut 0/793 at 300 | later: cut 0/793 at 300 | link-tabs
+1 x ltr | visitor, selects out of view and leaves, appends | first: cut 0/793 at 300 | drawn: cut 0/793 at 300 | later: cut 0/793 at 300 | tabs
+1 x ltr | visitor, selects out of view | first: shown at 1020 | drawn: shown at 1020 | later: shown at 1020 | link-tabs
+1 x ltr | visitor, selects out of view | first: shown at 1020 | drawn: shown at 1020 | later: shown at 1020 | tabs
+1 x rtl | shorter | first: shown at 0 | drawn: shown at 0 | later: shown at 0 | link-tabs
+1 x rtl | shorter | first: shown at 0 | drawn: shown at 0 | later: shown at 0 | tabs
+1 x rtl | shorter, a layout read between | first: shown at 0 | drawn: shown at 0 | later: shown at 0 | link-tabs
+1 x rtl | shorter, a layout read between | first: shown at 0 | drawn: shown at 0 | later: shown at 0 | tabs
+1 x rtl | shorter, two steps with layout reads | first: shown at 0 | drawn: shown at 0 | later: shown at 0 | link-tabs
+1 x rtl | shorter, two steps with layout reads | first: shown at 0 | drawn: shown at 0 | later: shown at 0 | tabs
+1 x rtl | smooth, selects the last | first: shown at -1020 | drawn: shown at -1020 | later: shown at -1020 | link-tabs
+1 x rtl | smooth, selects the last | first: shown at -1020 | drawn: shown at -1020 | later: shown at -1020 | tabs
+1 x rtl | start, selects and leaves, appends | first: shown at -1093 | drawn: shown at -1093 | later: shown at -1093 | link-tabs
+1 x rtl | start, selects and leaves, appends | first: shown at -1093 | drawn: shown at -1093 | later: shown at -1093 | tabs
+1 x rtl | start, selects and removes it, appends | first: shown at -1018 | drawn: shown at -1018 | later: shown at -1018 | link-tabs
+1 x rtl | start, selects and removes it, appends | first: shown at -1018 | drawn: shown at -1018 | later: shown at -1018 | tabs
+1 x rtl | the page observer on a deep element selects the last | first: cut 1020/0 at 0 | drawn: shown at -1020 | later: shown at -1020 | link-tabs
+1 x rtl | the page observer on a deep element selects the last | first: cut 1020/0 at 0 | drawn: shown at -1020 | later: shown at -1020 | tabs
+1 x rtl | the page observer on the container selects the last | first: cut 1020/0 at 0 | drawn: shown at -1020 | later: shown at -1020 | link-tabs
+1 x rtl | the page observer on the container selects the last | first: cut 1020/0 at 0 | drawn: shown at -1020 | later: shown at -1020 | tabs
+1 x rtl | visitor, appends | first: cut 793/0 at -300 | drawn: cut 793/0 at -300 | later: cut 793/0 at -300 | link-tabs
+1 x rtl | visitor, appends | first: cut 793/0 at -300 | drawn: cut 793/0 at -300 | later: cut 793/0 at -300 | tabs
+1 x rtl | visitor, selects a tab without its sheets | first: NO SHEET cut 671/0 at -300 | drawn: NO SHEET cut 671/0 at -300 | later: shown at -1020 | link-tabs
+1 x rtl | visitor, selects a tab without its sheets | first: NO SHEET cut 682/0 at -300 | drawn: NO SHEET cut 682/0 at -300 | later: shown at -1020 | tabs
+1 x rtl | visitor, selects in view and leaves, appends | first: cut 793/0 at -300 | drawn: cut 793/0 at -300 | later: cut 793/0 at -300 | link-tabs
+1 x rtl | visitor, selects in view and leaves, appends | first: cut 793/0 at -300 | drawn: cut 793/0 at -300 | later: cut 793/0 at -300 | tabs
+1 x rtl | visitor, selects in view and replaces it | first: cut 726/0 at -300 | drawn: cut 726/0 at -300 | later: cut 726/0 at -300 | link-tabs
+1 x rtl | visitor, selects in view and replaces it | first: cut 726/0 at -300 | drawn: cut 726/0 at -300 | later: cut 726/0 at -300 | tabs
+1 x rtl | visitor, selects in view | first: shown at -300 | drawn: shown at -300 | later: shown at -300 | link-tabs
+1 x rtl | visitor, selects in view | first: shown at -300 | drawn: shown at -300 | later: shown at -300 | tabs
+1 x rtl | visitor, selects out of view and leaves, appends | first: cut 793/0 at -300 | drawn: cut 793/0 at -300 | later: cut 793/0 at -300 | link-tabs
+1 x rtl | visitor, selects out of view and leaves, appends | first: cut 793/0 at -300 | drawn: cut 793/0 at -300 | later: cut 793/0 at -300 | tabs
+1 x rtl | visitor, selects out of view | first: shown at -1020 | drawn: shown at -1020 | later: shown at -1020 | link-tabs
+1 x rtl | visitor, selects out of view | first: shown at -1020 | drawn: shown at -1020 | later: shown at -1020 | tabs
+
+== firefox, first-position, 36 pages, 36 readings
+2 x link-tabs | new bar: in a frame callback | 0 without a sheet | first frame: cut off by 0/494px | later: shown
+2 x link-tabs | new bar: in a task | 0 without a sheet | first frame: shown | later: shown
+2 x link-tabs | observer: the page selects the third in its own resize observer | starts at first
+2 x link-tabs | shorter: no selection before, new tabs | first frame: shown | later: shown, scrollLeft 0
+2 x link-tabs | shorter: selects the last, then new tabs in one task | first frame: shown | later: shown, scrollLeft 0
+2 x link-tabs | shorter: selects the last, then new tabs, in a microtask each | first frame: shown | later: shown, scrollLeft 0
+2 x link-tabs | visitor: appends a selected tab | scrollLeft 300, then 300, later 300
+2 x link-tabs | visitor: selects a tab in view and replaces it with a selected one | scrollLeft 300, then 300, later 300
+2 x link-tabs | visitor: selects and leaves a tab in view, appends a selected one | scrollLeft 300, then 300, later 300
+2 x tabs | new bar: in a frame callback | 0 without a sheet | first frame: cut off by 0/494px | later: shown
+2 x tabs | new bar: in a task | 0 without a sheet | first frame: shown | later: shown
+2 x tabs | observer: the page selects the third in its own resize observer | starts at first
+2 x tabs | shorter: no selection before, new tabs | first frame: shown | later: shown, scrollLeft 0
+2 x tabs | shorter: selects the last, then new tabs in one task | first frame: shown | later: shown, scrollLeft 0
+2 x tabs | shorter: selects the last, then new tabs, in a microtask each | first frame: shown | later: shown, scrollLeft 0
+2 x tabs | visitor: appends a selected tab | scrollLeft 300, then 300, later 300
+2 x tabs | visitor: selects a tab in view and replaces it with a selected one | scrollLeft 300, then 300, later 300
+2 x tabs | visitor: selects and leaves a tab in view, appends a selected one | scrollLeft 300, then 300, later 300
+
+== firefox, upgrade, 20 pages, 20 readings
+2 x link-tabs | scrolled by the visitor to its end: upgrade alone | before 1100, after 1029
+2 x link-tabs | scrolled by the visitor: the page selects a tab in view and replaces the tabs, the last selected | before 300, after 300
+2 x link-tabs | scrolled by the visitor: the page selects a tab in view | before 300, after 300
+2 x link-tabs | scrolled by the visitor: the page selects a tab out of view | before 300, after 1029
+2 x link-tabs | scrolled by the visitor: upgrade alone | before 300, after 300
+2 x tabs | scrolled by the visitor to its end: upgrade alone | before 1100, after 1029
+2 x tabs | scrolled by the visitor: the page selects a tab in view and replaces the tabs, the last selected | before 300, after 300
+2 x tabs | scrolled by the visitor: the page selects a tab in view | before 300, after 300
+2 x tabs | scrolled by the visitor: the page selects a tab out of view | before 300, after 1029
+2 x tabs | scrolled by the visitor: upgrade alone | before 300, after 300
+
+== firefox, latest-left, 4 pages, 4 readings
+1 x link-tabs | first position: selects, removes and appends in one task | cut off by 0/0
+1 x link-tabs | motion: selects, removes and appends | starts at the appended tab
+1 x tabs | first position: selects, removes and appends in one task | cut off by 0/0
+1 x tabs | motion: selects, removes and appends | starts at the appended tab
+
+== firefox, the ruling's probe, one page, 1 pages, 60 readings
+1 x ltr | shorter | first: shown at 0 | drawn: shown at 0 | later: shown at 0 | link-tabs
+1 x ltr | shorter | first: shown at 0 | drawn: shown at 0 | later: shown at 0 | tabs
+1 x ltr | shorter, a layout read between | first: shown at 0 | drawn: shown at 0 | later: shown at 0 | link-tabs
+1 x ltr | shorter, a layout read between | first: shown at 0 | drawn: shown at 0 | later: shown at 0 | tabs
+1 x ltr | shorter, two steps with layout reads | first: shown at 0 | drawn: shown at 0 | later: shown at 0 | link-tabs
+1 x ltr | shorter, two steps with layout reads | first: shown at 0 | drawn: shown at 0 | later: shown at 0 | tabs
+1 x ltr | smooth, selects the last | first: shown at 1020 | drawn: shown at 1020 | later: shown at 1020 | link-tabs
+1 x ltr | smooth, selects the last | first: shown at 1020 | drawn: shown at 1020 | later: shown at 1020 | tabs
+1 x ltr | start, selects and leaves, appends | first: shown at 1093 | drawn: shown at 1093 | later: shown at 1093 | link-tabs
+1 x ltr | start, selects and leaves, appends | first: shown at 1093 | drawn: shown at 1093 | later: shown at 1093 | tabs
+1 x ltr | start, selects and removes it, appends | first: shown at 1018 | drawn: shown at 1018 | later: shown at 1018 | link-tabs
+1 x ltr | start, selects and removes it, appends | first: shown at 1018 | drawn: shown at 1018 | later: shown at 1018 | tabs
+1 x ltr | the page observer on a deep element selects the last | first: cut 0/1019 at 0 | drawn: shown at 1020 | later: shown at 1020 | link-tabs
+1 x ltr | the page observer on a deep element selects the last | first: cut 0/1019 at 0 | drawn: shown at 1020 | later: shown at 1020 | tabs
+1 x ltr | the page observer on the container selects the last | first: cut 0/1019 at 0 | drawn: shown at 1020 | later: shown at 1020 | link-tabs
+1 x ltr | the page observer on the container selects the last | first: cut 0/1019 at 0 | drawn: shown at 1020 | later: shown at 1020 | tabs
+1 x ltr | visitor, appends | first: cut 0/792 at 300 | drawn: cut 0/792 at 300 | later: cut 0/792 at 300 | link-tabs
+1 x ltr | visitor, appends | first: cut 0/792 at 300 | drawn: cut 0/792 at 300 | later: cut 0/792 at 300 | tabs
+1 x ltr | visitor, selects a tab without its sheets | first: NO SHEET cut 0/671 at 300 | drawn: NO SHEET cut 0/671 at 300 | later: shown at 1020 | link-tabs
+1 x ltr | visitor, selects a tab without its sheets | first: NO SHEET cut 0/677 at 300 | drawn: NO SHEET cut 0/677 at 300 | later: shown at 1020 | tabs
+1 x ltr | visitor, selects in view and leaves, appends | first: cut 0/792 at 300 | drawn: cut 0/792 at 300 | later: cut 0/792 at 300 | link-tabs
+1 x ltr | visitor, selects in view and leaves, appends | first: cut 0/792 at 300 | drawn: cut 0/792 at 300 | later: cut 0/792 at 300 | tabs
+1 x ltr | visitor, selects in view and replaces it | first: cut 0/725 at 300 | drawn: cut 0/725 at 300 | later: cut 0/725 at 300 | link-tabs
+1 x ltr | visitor, selects in view and replaces it | first: cut 0/725 at 300 | drawn: cut 0/725 at 300 | later: cut 0/725 at 300 | tabs
+1 x ltr | visitor, selects in view | first: shown at 300 | drawn: shown at 300 | later: shown at 300 | link-tabs
+1 x ltr | visitor, selects in view | first: shown at 300 | drawn: shown at 300 | later: shown at 300 | tabs
+1 x ltr | visitor, selects out of view and leaves, appends | first: cut 0/792 at 300 | drawn: cut 0/792 at 300 | later: cut 0/792 at 300 | link-tabs
+1 x ltr | visitor, selects out of view and leaves, appends | first: cut 0/792 at 300 | drawn: cut 0/792 at 300 | later: cut 0/792 at 300 | tabs
+1 x ltr | visitor, selects out of view | first: shown at 1020 | drawn: shown at 1020 | later: shown at 1020 | link-tabs
+1 x ltr | visitor, selects out of view | first: shown at 1020 | drawn: shown at 1020 | later: shown at 1020 | tabs
+1 x rtl | shorter | first: shown at 0 | drawn: shown at 0 | later: shown at 0 | link-tabs
+1 x rtl | shorter | first: shown at 0 | drawn: shown at 0 | later: shown at 0 | tabs
+1 x rtl | shorter, a layout read between | first: shown at 0 | drawn: shown at 0 | later: shown at 0 | link-tabs
+1 x rtl | shorter, a layout read between | first: shown at 0 | drawn: shown at 0 | later: shown at 0 | tabs
+1 x rtl | shorter, two steps with layout reads | first: shown at 0 | drawn: shown at 0 | later: shown at 0 | link-tabs
+1 x rtl | shorter, two steps with layout reads | first: shown at 0 | drawn: shown at 0 | later: shown at 0 | tabs
+1 x rtl | smooth, selects the last | first: shown at -1020 | drawn: shown at -1020 | later: shown at -1020 | link-tabs
+1 x rtl | smooth, selects the last | first: shown at -1020 | drawn: shown at -1020 | later: shown at -1020 | tabs
+1 x rtl | start, selects and leaves, appends | first: shown at -1093 | drawn: shown at -1093 | later: shown at -1093 | link-tabs
+1 x rtl | start, selects and leaves, appends | first: shown at -1093 | drawn: shown at -1093 | later: shown at -1093 | tabs
+1 x rtl | start, selects and removes it, appends | first: shown at -1018 | drawn: shown at -1018 | later: shown at -1018 | link-tabs
+1 x rtl | start, selects and removes it, appends | first: shown at -1018 | drawn: shown at -1018 | later: shown at -1018 | tabs
+1 x rtl | the page observer on a deep element selects the last | first: cut 1019/0 at 0 | drawn: shown at -1020 | later: shown at -1020 | link-tabs
+1 x rtl | the page observer on a deep element selects the last | first: cut 1019/0 at 0 | drawn: shown at -1020 | later: shown at -1020 | tabs
+1 x rtl | the page observer on the container selects the last | first: cut 1019/0 at 0 | drawn: shown at -1020 | later: shown at -1020 | link-tabs
+1 x rtl | the page observer on the container selects the last | first: cut 1019/0 at 0 | drawn: shown at -1020 | later: shown at -1020 | tabs
+1 x rtl | visitor, appends | first: cut 792/0 at -300 | drawn: cut 792/0 at -300 | later: cut 792/0 at -300 | link-tabs
+1 x rtl | visitor, appends | first: cut 792/0 at -300 | drawn: cut 792/0 at -300 | later: cut 792/0 at -300 | tabs
+1 x rtl | visitor, selects a tab without its sheets | first: NO SHEET cut 671/0 at -300 | drawn: NO SHEET cut 671/0 at -300 | later: shown at -1020 | link-tabs
+1 x rtl | visitor, selects a tab without its sheets | first: NO SHEET cut 677/0 at -300 | drawn: NO SHEET cut 677/0 at -300 | later: shown at -1020 | tabs
+1 x rtl | visitor, selects in view and leaves, appends | first: cut 792/0 at -300 | drawn: cut 792/0 at -300 | later: cut 792/0 at -300 | link-tabs
+1 x rtl | visitor, selects in view and leaves, appends | first: cut 792/0 at -300 | drawn: cut 792/0 at -300 | later: cut 792/0 at -300 | tabs
+1 x rtl | visitor, selects in view and replaces it | first: cut 725/0 at -300 | drawn: cut 725/0 at -300 | later: cut 725/0 at -300 | link-tabs
+1 x rtl | visitor, selects in view and replaces it | first: cut 725/0 at -300 | drawn: cut 725/0 at -300 | later: cut 725/0 at -300 | tabs
+1 x rtl | visitor, selects in view | first: shown at -300 | drawn: shown at -300 | later: shown at -300 | link-tabs
+1 x rtl | visitor, selects in view | first: shown at -300 | drawn: shown at -300 | later: shown at -300 | tabs
+1 x rtl | visitor, selects out of view and leaves, appends | first: cut 792/0 at -300 | drawn: cut 792/0 at -300 | later: cut 792/0 at -300 | link-tabs
+1 x rtl | visitor, selects out of view and leaves, appends | first: cut 792/0 at -300 | drawn: cut 792/0 at -300 | later: cut 792/0 at -300 | tabs
+1 x rtl | visitor, selects out of view | first: shown at -1020 | drawn: shown at -1020 | later: shown at -1020 | link-tabs
+1 x rtl | visitor, selects out of view | first: shown at -1020 | drawn: shown at -1020 | later: shown at -1020 | tabs
+
+== webkit, first-position, 108 pages, 108 readings
+6 x link-tabs | new bar: in a frame callback | 20 without a sheet | first frame: shown | later: shown
+6 x link-tabs | new bar: in a task | 0 without a sheet | first frame: shown | later: shown
+6 x link-tabs | observer: the page selects the third in its own resize observer | starts at first
+6 x link-tabs | shorter: no selection before, new tabs | first frame: shown | later: shown, scrollLeft 0
+6 x link-tabs | shorter: selects the last, then new tabs in one task | first frame: shown | later: shown, scrollLeft 0
+6 x link-tabs | shorter: selects the last, then new tabs, in a microtask each | first frame: shown | later: shown, scrollLeft 0
+6 x link-tabs | visitor: appends a selected tab | scrollLeft 300, then 300, later 300
+6 x link-tabs | visitor: selects a tab in view and replaces it with a selected one | scrollLeft 300, then 300, later 300
+6 x link-tabs | visitor: selects and leaves a tab in view, appends a selected one | scrollLeft 300, then 300, later 300
+6 x tabs | new bar: in a frame callback | 20 without a sheet | first frame: shown | later: shown
+6 x tabs | new bar: in a task | 0 without a sheet | first frame: shown | later: shown
+6 x tabs | observer: the page selects the third in its own resize observer | starts at first
+6 x tabs | shorter: no selection before, new tabs | first frame: shown | later: shown, scrollLeft 0
+6 x tabs | shorter: selects the last, then new tabs in one task | first frame: shown | later: shown, scrollLeft 0
+6 x tabs | shorter: selects the last, then new tabs, in a microtask each | first frame: shown | later: shown, scrollLeft 0
+6 x tabs | visitor: appends a selected tab | scrollLeft 300, then 300, later 300
+6 x tabs | visitor: selects a tab in view and replaces it with a selected one | scrollLeft 300, then 300, later 300
+6 x tabs | visitor: selects and leaves a tab in view, appends a selected one | scrollLeft 300, then 300, later 300
+
+== webkit, upgrade, 60 pages, 60 readings
+6 x link-tabs | scrolled by the visitor to its end: upgrade alone | before 1100, after 1029
+6 x link-tabs | scrolled by the visitor: the page selects a tab in view and replaces the tabs, the last selected | before 300, after 300
+6 x link-tabs | scrolled by the visitor: the page selects a tab in view | before 300, after 300
+6 x link-tabs | scrolled by the visitor: the page selects a tab out of view | before 300, after 1029
+6 x link-tabs | scrolled by the visitor: upgrade alone | before 300, after 300
+6 x tabs | scrolled by the visitor to its end: upgrade alone | before 1100, after 1029
+6 x tabs | scrolled by the visitor: the page selects a tab in view and replaces the tabs, the last selected | before 300, after 300
+6 x tabs | scrolled by the visitor: the page selects a tab in view | before 300, after 300
+6 x tabs | scrolled by the visitor: the page selects a tab out of view | before 300, after 1029
+6 x tabs | scrolled by the visitor: upgrade alone | before 300, after 300
+
+== webkit, latest-left, 4 pages, 4 readings
+1 x link-tabs | first position: selects, removes and appends in one task | cut off by 0/0
+1 x link-tabs | motion: selects, removes and appends | starts at the appended tab
+1 x tabs | first position: selects, removes and appends in one task | cut off by 0/0
+1 x tabs | motion: selects, removes and appends | starts at the appended tab
+
+== webkit, the ruling's probe, one page, 1 pages, 60 readings
+1 x ltr | shorter | first: shown at 0 | drawn: shown at 0 | later: shown at 0 | link-tabs
+1 x ltr | shorter | first: shown at 0 | drawn: shown at 0 | later: shown at 0 | tabs
+1 x ltr | shorter, a layout read between | first: shown at 0 | drawn: shown at 0 | later: shown at 0 | link-tabs
+1 x ltr | shorter, a layout read between | first: shown at 0 | drawn: shown at 0 | later: shown at 0 | tabs
+1 x ltr | shorter, two steps with layout reads | first: shown at 0 | drawn: shown at 0 | later: shown at 0 | link-tabs
+1 x ltr | shorter, two steps with layout reads | first: shown at 0 | drawn: shown at 0 | later: shown at 0 | tabs
+1 x ltr | smooth, selects the last | first: shown at 1020 | drawn: shown at 1020 | later: shown at 1020 | link-tabs
+1 x ltr | smooth, selects the last | first: shown at 1020 | drawn: shown at 1020 | later: shown at 1020 | tabs
+1 x ltr | start, selects and leaves, appends | first: NO SHEET cut 0/1066 at 0 | drawn: cut 0/1093 at 0 | later: shown at 1093 | link-tabs
+1 x ltr | start, selects and leaves, appends | first: NO SHEET cut 0/1079 at 0 | drawn: cut 0/1093 at 0 | later: shown at 1093 | tabs
+1 x ltr | start, selects and removes it, appends | first: NO SHEET cut 0/1004 at 0 | drawn: cut 0/1018 at 0 | later: shown at 1018 | tabs
+1 x ltr | start, selects and removes it, appends | first: NO SHEET cut 0/991 at 0 | drawn: cut 0/1018 at 0 | later: shown at 1018 | link-tabs
+1 x ltr | the page observer on a deep element selects the last | first: cut 0/1020 at 0 | drawn: shown at 1020 | later: shown at 1020 | link-tabs
+1 x ltr | the page observer on a deep element selects the last | first: cut 0/1020 at 0 | drawn: shown at 1020 | later: shown at 1020 | tabs
+1 x ltr | the page observer on the container selects the last | first: cut 0/1020 at 0 | drawn: shown at 1020 | later: shown at 1020 | link-tabs
+1 x ltr | the page observer on the container selects the last | first: cut 0/1020 at 0 | drawn: shown at 1020 | later: shown at 1020 | tabs
+1 x ltr | visitor, appends | first: cut 0/793 at 300 | drawn: cut 0/793 at 300 | later: cut 0/793 at 300 | link-tabs
+1 x ltr | visitor, appends | first: cut 0/793 at 300 | drawn: cut 0/793 at 300 | later: cut 0/793 at 300 | tabs
+1 x ltr | visitor, selects a tab without its sheets | first: NO SHEET cut 0/671 at 300 | drawn: NO SHEET cut 0/671 at 300 | later: shown at 1020 | link-tabs
+1 x ltr | visitor, selects a tab without its sheets | first: NO SHEET cut 0/686 at 300 | drawn: NO SHEET cut 0/686 at 300 | later: shown at 1020 | tabs
+1 x ltr | visitor, selects in view and leaves, appends | first: NO SHEET cut 0/766 at 300 | drawn: cut 0/793 at 300 | later: cut 0/793 at 300 | link-tabs
+1 x ltr | visitor, selects in view and leaves, appends | first: NO SHEET cut 0/779 at 300 | drawn: cut 0/793 at 300 | later: cut 0/793 at 300 | tabs
+1 x ltr | visitor, selects in view and replaces it | first: NO SHEET cut 0/699 at 300 | drawn: cut 0/726 at 300 | later: cut 0/726 at 300 | link-tabs
+1 x ltr | visitor, selects in view and replaces it | first: NO SHEET cut 0/712 at 300 | drawn: cut 0/726 at 300 | later: cut 0/726 at 300 | tabs
+1 x ltr | visitor, selects in view | first: shown at 300 | drawn: shown at 300 | later: shown at 300 | link-tabs
+1 x ltr | visitor, selects in view | first: shown at 300 | drawn: shown at 300 | later: shown at 300 | tabs
+1 x ltr | visitor, selects out of view and leaves, appends | first: NO SHEET cut 0/766 at 300 | drawn: cut 0/793 at 300 | later: cut 0/793 at 300 | link-tabs
+1 x ltr | visitor, selects out of view and leaves, appends | first: NO SHEET cut 0/779 at 300 | drawn: cut 0/793 at 300 | later: cut 0/793 at 300 | tabs
+1 x ltr | visitor, selects out of view | first: shown at 1020 | drawn: shown at 1020 | later: shown at 1020 | link-tabs
+1 x ltr | visitor, selects out of view | first: shown at 1020 | drawn: shown at 1020 | later: shown at 1020 | tabs
+1 x rtl | shorter | first: shown at 0 | drawn: shown at 0 | later: shown at 0 | link-tabs
+1 x rtl | shorter | first: shown at 0 | drawn: shown at 0 | later: shown at 0 | tabs
+1 x rtl | shorter, a layout read between | first: shown at 0 | drawn: shown at 0 | later: shown at 0 | link-tabs
+1 x rtl | shorter, a layout read between | first: shown at 0 | drawn: shown at 0 | later: shown at 0 | tabs
+1 x rtl | shorter, two steps with layout reads | first: shown at 0 | drawn: shown at 0 | later: shown at 0 | link-tabs
+1 x rtl | shorter, two steps with layout reads | first: shown at 0 | drawn: shown at 0 | later: shown at 0 | tabs
+1 x rtl | smooth, selects the last | first: shown at -1020 | drawn: shown at -1020 | later: shown at -1020 | link-tabs
+1 x rtl | smooth, selects the last | first: shown at -1020 | drawn: shown at -1020 | later: shown at -1020 | tabs
+1 x rtl | start, selects and leaves, appends | first: NO SHEET cut 1066/0 at 0 | drawn: cut 1093/0 at 0 | later: shown at -1093 | link-tabs
+1 x rtl | start, selects and leaves, appends | first: NO SHEET cut 1079/0 at 0 | drawn: cut 1093/0 at 0 | later: shown at -1093 | tabs
+1 x rtl | start, selects and removes it, appends | first: NO SHEET cut 1004/0 at 0 | drawn: cut 1018/0 at 0 | later: shown at -1018 | tabs
+1 x rtl | start, selects and removes it, appends | first: NO SHEET cut 991/0 at 0 | drawn: cut 1018/0 at 0 | later: shown at -1018 | link-tabs
+1 x rtl | the page observer on a deep element selects the last | first: cut 1020/0 at 0 | drawn: shown at -1020 | later: shown at -1020 | link-tabs
+1 x rtl | the page observer on a deep element selects the last | first: cut 1020/0 at 0 | drawn: shown at -1020 | later: shown at -1020 | tabs
+1 x rtl | the page observer on the container selects the last | first: cut 1020/0 at 0 | drawn: shown at -1020 | later: shown at -1020 | link-tabs
+1 x rtl | the page observer on the container selects the last | first: cut 1020/0 at 0 | drawn: shown at -1020 | later: shown at -1020 | tabs
+1 x rtl | visitor, appends | first: cut 793/0 at -300 | drawn: cut 793/0 at -300 | later: cut 793/0 at -300 | link-tabs
+1 x rtl | visitor, appends | first: cut 793/0 at -300 | drawn: cut 793/0 at -300 | later: cut 793/0 at -300 | tabs
+1 x rtl | visitor, selects a tab without its sheets | first: NO SHEET cut 671/0 at -300 | drawn: NO SHEET cut 671/0 at -300 | later: shown at -1020 | link-tabs
+1 x rtl | visitor, selects a tab without its sheets | first: NO SHEET cut 686/0 at -300 | drawn: NO SHEET cut 686/0 at -300 | later: shown at -1020 | tabs
+1 x rtl | visitor, selects in view and leaves, appends | first: NO SHEET cut 766/0 at -300 | drawn: cut 793/0 at -300 | later: cut 793/0 at -300 | link-tabs
+1 x rtl | visitor, selects in view and leaves, appends | first: NO SHEET cut 779/0 at -300 | drawn: cut 793/0 at -300 | later: cut 793/0 at -300 | tabs
+1 x rtl | visitor, selects in view and replaces it | first: NO SHEET cut 699/0 at -300 | drawn: cut 726/0 at -300 | later: cut 726/0 at -300 | link-tabs
+1 x rtl | visitor, selects in view and replaces it | first: NO SHEET cut 712/0 at -300 | drawn: NO SHEET cut 712/0 at -300 | later: cut 726/0 at -300 | tabs
+1 x rtl | visitor, selects in view | first: shown at -300 | drawn: shown at -300 | later: shown at -300 | link-tabs
+1 x rtl | visitor, selects in view | first: shown at -300 | drawn: shown at -300 | later: shown at -300 | tabs
+1 x rtl | visitor, selects out of view and leaves, appends | first: NO SHEET cut 766/0 at -300 | drawn: cut 793/0 at -300 | later: cut 793/0 at -300 | link-tabs
+1 x rtl | visitor, selects out of view and leaves, appends | first: NO SHEET cut 779/0 at -300 | drawn: cut 793/0 at -300 | later: cut 793/0 at -300 | tabs
+1 x rtl | visitor, selects out of view | first: shown at -1020 | drawn: shown at -1020 | later: shown at -1020 | link-tabs
+1 x rtl | visitor, selects out of view | first: shown at -1020 | drawn: shown at -1020 | later: shown at -1020 | tabs
+
+
+######## 2. The row of proof-3, step "proof3"
+
+== webkit, the row of proof-3, 160 times for each element, 1 pages, 2 readings
+1 x link-tabs {"one frame: NO sheet, cut off | laid out: shown":63,"one frame: sheet, shown | laid out: shown":97}
+1 x tabs {"one frame: sheet, shown | laid out: shown":104,"one frame: NO sheet, cut off | laid out: shown":56}
+
+
+######## 3. The remediation's rows, each alone in its page, step "alone"
+
+3 x webkit | mx-tabs | in which it selected another and left it | 1 passed | 99 skipped (100)
+3 x webkit | mx-tabs | in which it selected another and removed it | 1 passed | 99 skipped (100)
+3 x webkit | mx-tabs | fewer tabs that replace all others | 1 passed | 99 skipped (100)
+3 x webkit | mx-tabs | a tab that is in view, leaves it | 1 passed | 99 skipped (100)
+3 x webkit | mx-tabs | a tab that is out of view, leaves it | 1 passed | 99 skipped (100)
+3 x webkit | mx-tabs | selects without its sheets after the user scrolled | 1 passed | 99 skipped (100)
+3 x webkit | mx-tabs | of a declarative root when the page selects | 1 passed | 99 skipped (100)
+3 x webkit | mx-link-tabs | in which it selected another and left it | 1 passed | 99 skipped (100)
+3 x webkit | mx-link-tabs | in which it selected another and removed it | 1 passed | 99 skipped (100)
+3 x webkit | mx-link-tabs | fewer tabs that replace all others | 1 passed | 99 skipped (100)
+3 x webkit | mx-link-tabs | a tab that is in view, leaves it | 1 passed | 99 skipped (100)
+3 x webkit | mx-link-tabs | a tab that is out of view, leaves it | 1 passed | 99 skipped (100)
+3 x webkit | mx-link-tabs | selects without its sheets after the user scrolled | 1 passed | 99 skipped (100)
+3 x webkit | mx-link-tabs | of a declarative root when the page selects | 1 passed | 99 skipped (100)
+
+######## 4. A page that asks for no frame, webkit, step "idle": 8 pages with 120 readings each, summed
+
+2 x WITH THE STEP: selects a tab, leaves it, appends a selected one | in a frame callback | NO SHEET, NO OTHER FRAME | idle: CUT OFF by 0/1093, bar at 0 | asked: shown
+46 x WITH THE STEP: selects a tab, leaves it, appends a selected one | in a frame callback | no sheet at first, then a frame with it | idle: shown | asked: shown
+15 x WITH THE STEP: selects a tab, leaves it, appends a selected one | in a task | NO SHEET, NO OTHER FRAME | idle: CUT OFF by 0/1093, bar at 0 | asked: shown
+33 x WITH THE STEP: selects a tab, leaves it, appends a selected one | in a task | sheet | idle: shown | asked: shown
+48 x WITH THE STEP: selects a tab, removes it, appends a selected one | in a frame callback | no sheet at first, then a frame with it | idle: shown | asked: shown
+14 x WITH THE STEP: selects a tab, removes it, appends a selected one | in a task | NO SHEET, NO OTHER FRAME | idle: CUT OFF by 0/1018, bar at 0 | asked: shown
+2 x WITH THE STEP: selects a tab, removes it, appends a selected one | in a task | no sheet at first, then a frame with it | idle: shown | asked: shown
+32 x WITH THE STEP: selects a tab, removes it, appends a selected one | in a task | sheet | idle: shown | asked: shown
+48 x a new bar in place of the old, the last selected | in a frame callback | sheet | idle: shown | asked: shown
+48 x a new bar in place of the old, the last selected | in a task | sheet | idle: shown | asked: shown
+48 x appends a selected tab | in a frame callback | sheet | idle: shown | asked: shown
+48 x appends a selected tab | in a task | sheet | idle: shown | asked: shown
+48 x appends a tab, then selects it | in a frame callback | sheet | idle: shown | asked: shown
+48 x appends a tab, then selects it | in a task | sheet | idle: shown | asked: shown
+48 x appends three tabs, the last selected | in a frame callback | sheet | idle: shown | asked: shown
+48 x appends three tabs, the last selected | in a task | sheet | idle: shown | asked: shown
+48 x fixed, one selected: deselects it, appends a selected one, becomes scrollable | in a frame callback | sheet | idle: shown | asked: shown
+48 x fixed, one selected: deselects it, appends a selected one, becomes scrollable | in a task | sheet | idle: shown | asked: shown
+48 x replaces all tabs, the last selected | in a frame callback | sheet | idle: shown | asked: shown
+48 x replaces all tabs, the last selected | in a task | sheet | idle: shown | asked: shown
+48 x selects the last tab | in a frame callback | sheet | idle: shown | asked: shown
+48 x selects the last tab | in a task | sheet | idle: shown | asked: shown
+48 x selects the last tab, which is new | in a frame callback | sheet | idle: shown | asked: shown
+48 x selects the last tab, which is new | in a task | sheet | idle: shown | asked: shown
+
+######## 5. The three mutations that fail no row, step "survivors"
+
+== chromium, the head, 2 pages, 6 readings
+1 x link-tabs | an upgrade without a selected tab at 300, the visitor scrolls to 100, the page appends a selected tab | after the upgrade 300, then 100, in the end 100
+1 x link-tabs | the page appends a hidden, selected tab, and shows it later | hidden: 0, shown: 0, cut off by 0/1093
+1 x link-tabs | the page selects a hidden tab, and shows it later | hidden: 0, shown: 0, cut off by 0/1020
+1 x tabs | an upgrade without a selected tab at 300, the visitor scrolls to 100, the page appends a selected tab | after the upgrade 300, then 100, in the end 100
+1 x tabs | the page appends a hidden, selected tab, and shows it later | hidden: 0, shown: 0, cut off by 0/1093
+1 x tabs | the page selects a hidden tab, and shows it later | hidden: 0, shown: 0, cut off by 0/1020
+
+== chromium, f22b69630, 2 pages, 6 readings
+1 x link-tabs | an upgrade without a selected tab at 300, the visitor scrolls to 100, the page appends a selected tab | after the upgrade 300, then 100, in the end 100
+1 x link-tabs | the page appends a hidden, selected tab, and shows it later | hidden: 0, shown: 0, cut off by 0/1093
+1 x link-tabs | the page selects a hidden tab, and shows it later | hidden: 0, shown: 0, cut off by 0/1020
+1 x tabs | an upgrade without a selected tab at 300, the visitor scrolls to 100, the page appends a selected tab | after the upgrade 300, then 100, in the end 100
+1 x tabs | the page appends a hidden, selected tab, and shows it later | hidden: 0, shown: 0, cut off by 0/1093
+1 x tabs | the page selects a hidden tab, and shows it later | hidden: 0, shown: 0, cut off by 0/1020
+
+== chromium, mine: the kept position is given again in each frame until the first, 2 pages, 6 readings
+1 x link-tabs | an upgrade without a selected tab at 300, the visitor scrolls to 100, the page appends a selected tab | after the upgrade 300, then 100, in the end 300
+1 x link-tabs | the page appends a hidden, selected tab, and shows it later | hidden: 0, shown: 0, cut off by 0/1093
+1 x link-tabs | the page selects a hidden tab, and shows it later | hidden: 0, shown: 0, cut off by 0/1020
+1 x tabs | an upgrade without a selected tab at 300, the visitor scrolls to 100, the page appends a selected tab | after the upgrade 300, then 100, in the end 300
+1 x tabs | the page appends a hidden, selected tab, and shows it later | hidden: 0, shown: 0, cut off by 0/1093
+1 x tabs | the page selects a hidden tab, and shows it later | hidden: 0, shown: 0, cut off by 0/1020
+
+== chromium, mine: a selection of the page asks for no first position, 2 pages, 6 readings
+1 x link-tabs | an upgrade without a selected tab at 300, the visitor scrolls to 100, the page appends a selected tab | after the upgrade 300, then 100, in the end 100
+1 x link-tabs | the page appends a hidden, selected tab, and shows it later | hidden: 0, shown: 0, cut off by 0/1093
+1 x link-tabs | the page selects a hidden tab, and shows it later | hidden: 0, shown: 1020, cut off by 0/0
+1 x tabs | an upgrade without a selected tab at 300, the visitor scrolls to 100, the page appends a selected tab | after the upgrade 300, then 100, in the end 100
+1 x tabs | the page appends a hidden, selected tab, and shows it later | hidden: 0, shown: 0, cut off by 0/1093
+1 x tabs | the page selects a hidden tab, and shows it later | hidden: 0, shown: 1020, cut off by 0/0
+
+== chromium, mine: a read of the items asks for no first position, 2 pages, 6 readings
+1 x link-tabs | an upgrade without a selected tab at 300, the visitor scrolls to 100, the page appends a selected tab | after the upgrade 300, then 100, in the end 100
+1 x link-tabs | the page appends a hidden, selected tab, and shows it later | hidden: 0, shown: 1093, cut off by 0/0
+1 x link-tabs | the page selects a hidden tab, and shows it later | hidden: 0, shown: 0, cut off by 0/1020
+1 x tabs | an upgrade without a selected tab at 300, the visitor scrolls to 100, the page appends a selected tab | after the upgrade 300, then 100, in the end 100
+1 x tabs | the page appends a hidden, selected tab, and shows it later | hidden: 0, shown: 1093, cut off by 0/0
+1 x tabs | the page selects a hidden tab, and shows it later | hidden: 0, shown: 0, cut off by 0/1020
+
+== chromium, both of these two, 2 pages, 6 readings
+1 x link-tabs | an upgrade without a selected tab at 300, the visitor scrolls to 100, the page appends a selected tab | after the upgrade 300, then 100, in the end 100
+1 x link-tabs | the page appends a hidden, selected tab, and shows it later | hidden: 0, shown: 1093, cut off by 0/0
+1 x link-tabs | the page selects a hidden tab, and shows it later | hidden: 0, shown: 1020, cut off by 0/0
+1 x tabs | an upgrade without a selected tab at 300, the visitor scrolls to 100, the page appends a selected tab | after the upgrade 300, then 100, in the end 100
+1 x tabs | the page appends a hidden, selected tab, and shows it later | hidden: 0, shown: 1093, cut off by 0/0
+1 x tabs | the page selects a hidden tab, and shows it later | hidden: 0, shown: 1020, cut off by 0/0
+
+== firefox, the head, 2 pages, 6 readings
+1 x link-tabs | an upgrade without a selected tab at 300, the visitor scrolls to 100, the page appends a selected tab | after the upgrade 300, then 100, in the end 100
+1 x link-tabs | the page appends a hidden, selected tab, and shows it later | hidden: 0, shown: 0, cut off by 0/1092
+1 x link-tabs | the page selects a hidden tab, and shows it later | hidden: 0, shown: 0, cut off by 0/1019
+1 x tabs | an upgrade without a selected tab at 300, the visitor scrolls to 100, the page appends a selected tab | after the upgrade 300, then 100, in the end 100
+1 x tabs | the page appends a hidden, selected tab, and shows it later | hidden: 0, shown: 0, cut off by 0/1092
+1 x tabs | the page selects a hidden tab, and shows it later | hidden: 0, shown: 0, cut off by 0/1019
+
+== firefox, f22b69630, 2 pages, 6 readings
+1 x link-tabs | an upgrade without a selected tab at 300, the visitor scrolls to 100, the page appends a selected tab | after the upgrade 300, then 100, in the end 100
+1 x link-tabs | the page appends a hidden, selected tab, and shows it later | hidden: 0, shown: 0, cut off by 0/1092
+1 x link-tabs | the page selects a hidden tab, and shows it later | hidden: 0, shown: 0, cut off by 0/1019
+1 x tabs | an upgrade without a selected tab at 300, the visitor scrolls to 100, the page appends a selected tab | after the upgrade 300, then 100, in the end 100
+1 x tabs | the page appends a hidden, selected tab, and shows it later | hidden: 0, shown: 0, cut off by 0/1092
+1 x tabs | the page selects a hidden tab, and shows it later | hidden: 0, shown: 0, cut off by 0/1019
+
+== firefox, mine: the kept position is given again in each frame until the first, 2 pages, 6 readings
+1 x link-tabs | an upgrade without a selected tab at 300, the visitor scrolls to 100, the page appends a selected tab | after the upgrade 300, then 100, in the end 300
+1 x link-tabs | the page appends a hidden, selected tab, and shows it later | hidden: 0, shown: 0, cut off by 0/1092
+1 x link-tabs | the page selects a hidden tab, and shows it later | hidden: 0, shown: 0, cut off by 0/1019
+1 x tabs | an upgrade without a selected tab at 300, the visitor scrolls to 100, the page appends a selected tab | after the upgrade 300, then 100, in the end 300
+1 x tabs | the page appends a hidden, selected tab, and shows it later | hidden: 0, shown: 0, cut off by 0/1092
+1 x tabs | the page selects a hidden tab, and shows it later | hidden: 0, shown: 0, cut off by 0/1019
+
+== firefox, mine: a selection of the page asks for no first position, 2 pages, 6 readings
+1 x link-tabs | an upgrade without a selected tab at 300, the visitor scrolls to 100, the page appends a selected tab | after the upgrade 300, then 100, in the end 100
+1 x link-tabs | the page appends a hidden, selected tab, and shows it later | hidden: 0, shown: 0, cut off by 0/1092
+1 x link-tabs | the page selects a hidden tab, and shows it later | hidden: 0, shown: 1020, cut off by 0/0
+1 x tabs | an upgrade without a selected tab at 300, the visitor scrolls to 100, the page appends a selected tab | after the upgrade 300, then 100, in the end 100
+1 x tabs | the page appends a hidden, selected tab, and shows it later | hidden: 0, shown: 0, cut off by 0/1092
+1 x tabs | the page selects a hidden tab, and shows it later | hidden: 0, shown: 1020, cut off by 0/0
+
+== firefox, mine: a read of the items asks for no first position, 2 pages, 6 readings
+1 x link-tabs | an upgrade without a selected tab at 300, the visitor scrolls to 100, the page appends a selected tab | after the upgrade 300, then 100, in the end 100
+1 x link-tabs | the page appends a hidden, selected tab, and shows it later | hidden: 0, shown: 1093, cut off by 0/0
+1 x link-tabs | the page selects a hidden tab, and shows it later | hidden: 0, shown: 0, cut off by 0/1019
+1 x tabs | an upgrade without a selected tab at 300, the visitor scrolls to 100, the page appends a selected tab | after the upgrade 300, then 100, in the end 100
+1 x tabs | the page appends a hidden, selected tab, and shows it later | hidden: 0, shown: 1093, cut off by 0/0
+1 x tabs | the page selects a hidden tab, and shows it later | hidden: 0, shown: 0, cut off by 0/1019
+
+== firefox, both of these two, 2 pages, 6 readings
+1 x link-tabs | an upgrade without a selected tab at 300, the visitor scrolls to 100, the page appends a selected tab | after the upgrade 300, then 100, in the end 100
+1 x link-tabs | the page appends a hidden, selected tab, and shows it later | hidden: 0, shown: 1093, cut off by 0/0
+1 x link-tabs | the page selects a hidden tab, and shows it later | hidden: 0, shown: 1020, cut off by 0/0
+1 x tabs | an upgrade without a selected tab at 300, the visitor scrolls to 100, the page appends a selected tab | after the upgrade 300, then 100, in the end 100
+1 x tabs | the page appends a hidden, selected tab, and shows it later | hidden: 0, shown: 1093, cut off by 0/0
+1 x tabs | the page selects a hidden tab, and shows it later | hidden: 0, shown: 1020, cut off by 0/0
+
+== webkit, the head, 2 pages, 6 readings
+1 x link-tabs | an upgrade without a selected tab at 300, the visitor scrolls to 100, the page appends a selected tab | after the upgrade 300, then 100, in the end 100
+1 x link-tabs | the page appends a hidden, selected tab, and shows it later | hidden: 0, shown: 0, cut off by 0/1093
+1 x link-tabs | the page selects a hidden tab, and shows it later | hidden: 0, shown: 0, cut off by 0/1020
+1 x tabs | an upgrade without a selected tab at 300, the visitor scrolls to 100, the page appends a selected tab | after the upgrade 300, then 100, in the end 100
+1 x tabs | the page appends a hidden, selected tab, and shows it later | hidden: 0, shown: 0, cut off by 0/1093
+1 x tabs | the page selects a hidden tab, and shows it later | hidden: 0, shown: 0, cut off by 0/1020
+
+== webkit, f22b69630, 2 pages, 6 readings
+1 x link-tabs | an upgrade without a selected tab at 300, the visitor scrolls to 100, the page appends a selected tab | after the upgrade 300, then 100, in the end 100
+1 x link-tabs | the page appends a hidden, selected tab, and shows it later | hidden: 0, shown: 0, cut off by 0/1093
+1 x link-tabs | the page selects a hidden tab, and shows it later | hidden: 0, shown: 0, cut off by 0/1020
+1 x tabs | an upgrade without a selected tab at 300, the visitor scrolls to 100, the page appends a selected tab | after the upgrade 300, then 100, in the end 100
+1 x tabs | the page appends a hidden, selected tab, and shows it later | hidden: 0, shown: 0, cut off by 0/1093
+1 x tabs | the page selects a hidden tab, and shows it later | hidden: 0, shown: 0, cut off by 0/1020
+
+== webkit, mine: the kept position is given again in each frame until the first, 2 pages, 6 readings
+1 x link-tabs | an upgrade without a selected tab at 300, the visitor scrolls to 100, the page appends a selected tab | after the upgrade 300, then 100, in the end 300
+1 x link-tabs | the page appends a hidden, selected tab, and shows it later | hidden: 0, shown: 0, cut off by 0/1093
+1 x link-tabs | the page selects a hidden tab, and shows it later | hidden: 0, shown: 0, cut off by 0/1020
+1 x tabs | an upgrade without a selected tab at 300, the visitor scrolls to 100, the page appends a selected tab | after the upgrade 300, then 100, in the end 300
+1 x tabs | the page appends a hidden, selected tab, and shows it later | hidden: 0, shown: 0, cut off by 0/1093
+1 x tabs | the page selects a hidden tab, and shows it later | hidden: 0, shown: 0, cut off by 0/1020
+
+== webkit, mine: a selection of the page asks for no first position, 2 pages, 6 readings
+1 x link-tabs | an upgrade without a selected tab at 300, the visitor scrolls to 100, the page appends a selected tab | after the upgrade 300, then 100, in the end 100
+1 x link-tabs | the page appends a hidden, selected tab, and shows it later | hidden: 0, shown: 0, cut off by 0/1093
+1 x link-tabs | the page selects a hidden tab, and shows it later | hidden: 0, shown: 1020, cut off by 0/0
+1 x tabs | an upgrade without a selected tab at 300, the visitor scrolls to 100, the page appends a selected tab | after the upgrade 300, then 100, in the end 100
+1 x tabs | the page appends a hidden, selected tab, and shows it later | hidden: 0, shown: 0, cut off by 0/1093
+1 x tabs | the page selects a hidden tab, and shows it later | hidden: 0, shown: 1020, cut off by 0/0
+
+== webkit, mine: a read of the items asks for no first position, 2 pages, 6 readings
+1 x link-tabs | an upgrade without a selected tab at 300, the visitor scrolls to 100, the page appends a selected tab | after the upgrade 300, then 100, in the end 100
+1 x link-tabs | the page appends a hidden, selected tab, and shows it later | hidden: 0, shown: 1093, cut off by 0/0
+1 x link-tabs | the page selects a hidden tab, and shows it later | hidden: 0, shown: 0, cut off by 0/1020
+1 x tabs | an upgrade without a selected tab at 300, the visitor scrolls to 100, the page appends a selected tab | after the upgrade 300, then 100, in the end 100
+1 x tabs | the page appends a hidden, selected tab, and shows it later | hidden: 0, shown: 1093, cut off by 0/0
+1 x tabs | the page selects a hidden tab, and shows it later | hidden: 0, shown: 0, cut off by 0/1020
+
+== webkit, both of these two, 2 pages, 6 readings
+1 x link-tabs | an upgrade without a selected tab at 300, the visitor scrolls to 100, the page appends a selected tab | after the upgrade 300, then 100, in the end 100
+1 x link-tabs | the page appends a hidden, selected tab, and shows it later | hidden: 0, shown: 1093, cut off by 0/0
+1 x link-tabs | the page selects a hidden tab, and shows it later | hidden: 0, shown: 1020, cut off by 0/0
+1 x tabs | an upgrade without a selected tab at 300, the visitor scrolls to 100, the page appends a selected tab | after the upgrade 300, then 100, in the end 100
+1 x tabs | the page appends a hidden, selected tab, and shows it later | hidden: 0, shown: 1093, cut off by 0/0
+1 x tabs | the page selects a hidden tab, and shows it later | hidden: 0, shown: 1020, cut off by 0/0
+
+
+######## 6. The older row that failed once in WebKit, step "motion"
+
+== webkit, the former tab's motion, 3 pages, 6 readings
+1 x nothing else runs {"a motion starts, in the next frame it runs":400,"the longest wait for that frame, ms":186}
+1 x nothing else runs {"a motion starts, in the next frame it runs":400,"the longest wait for that frame, ms":232}
+1 x nothing else runs {"a motion starts, in the next frame it runs":400,"the longest wait for that frame, ms":300}
+1 x the page is busy for 500ms after the selection {"a motion starts, in the next frame it is over, after more than 350ms":10,"the longest wait for that frame, ms":584}
+1 x the page is busy for 500ms after the selection {"a motion starts, in the next frame it is over, after more than 350ms":10,"the longest wait for that frame, ms":603}
+1 x the page is busy for 500ms after the selection {"a motion starts, in the next frame it is over, after more than 350ms":10,"the longest wait for that frame, ms":665}
+
+== chromium, the former tab's motion, 3 pages, 6 readings
+1 x nothing else runs {"a motion starts, in the next frame it runs":400,"the longest wait for that frame, ms":34}
+1 x nothing else runs {"a motion starts, in the next frame it runs":400,"the longest wait for that frame, ms":35}
+1 x nothing else runs {"a motion starts, in the next frame it runs":400,"the longest wait for that frame, ms":40}
+2 x the page is busy for 500ms after the selection {"a motion starts, in the next frame it runs":10,"the longest wait for that frame, ms":511}
+1 x the page is busy for 500ms after the selection {"a motion starts, in the next frame it runs":10,"the longest wait for that frame, ms":514}
+
+
+######## 7. The case of #1255, chromium
+Two bars, the first with its first tab selected. In one task, the page moves that tab to the other bar and selects the third tab of the first bar.
+f431a1c98: no motion, for both elements.
+f431a1c98 with the change of useChildren.ts and useRemovedFocus.ts of #1255 at 25ffc3106: a motion starts, for both elements.

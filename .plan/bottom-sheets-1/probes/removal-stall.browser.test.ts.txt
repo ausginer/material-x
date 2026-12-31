@@ -1,0 +1,48 @@
+// Probe for the sheet (#682): why B3's row "should be false after a removal, with no change" can read no `close`.
+//
+// Copy it to packages/material-x/tests/bottom-sheet/removal-stall.browser.test.ts, and run it from packages/material-x:
+//   MX_TEST_ENGINES=webkit aube exec vitest run -c vitest.config.ts tests/bottom-sheet/removal-stall.browser.test.ts
+//
+// The row removes an open sheet and polls for the host's `close`, which the browser fires in a later task. Here the page
+// is busy for a time right after the poll's first look, as it is when the machine doesn't run it. Vitest's poll ends
+// after 1000ms with no last look. Each reading is the row's result, and the last event 50ms after a failure.
+import { expect, it } from 'vitest';
+import { createSheet, open } from './bottom-sheet.fixtures.ts';
+
+it.each([0, 500, 1200])('stall of %d ms after the first look', async (stall) => {
+  const readings: string[] = [];
+
+  for (let i = 0; i < 5; i++) {
+    const sheet = await createSheet();
+    await open(sheet, true, true);
+    let looks = 0;
+    sheet.host.remove();
+
+    try {
+      await expect
+        .poll(() => {
+          const seen = sheet.events.at(-1);
+
+          if (looks++ === 0) {
+            const end = performance.now() + stall;
+            while (performance.now() < end);
+          }
+
+          return seen;
+        })
+        .toBe('close');
+      readings.push('pass');
+    } catch (error) {
+      await new Promise((resolve) => {
+        setTimeout(resolve, 50);
+      });
+      readings.push(
+        `${(error as Error).message.split('\n')[0]}, then ${sheet.events.at(-1)}`,
+      );
+    }
+
+    sheet.opener.remove();
+  }
+
+  console.log('STALL', stall, JSON.stringify(readings));
+}, 60000);

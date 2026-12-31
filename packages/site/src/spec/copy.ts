@@ -1,7 +1,7 @@
 /**
- * The spec copy that `/spec/` serves (`repo:RD-162` property 1), read as
- * committed: its `manifest.json`, its `NOTICE` and each page's file under
- * `pages/`. The build reads nothing from the network (`repo:RD-139`
+ * The spec copy that `/material-x/spec/` serves (`repo:RD-162` property 1),
+ * read as committed: its `manifest.json`, its `NOTICE` and each page's file
+ * under `pages/`. The build reads nothing from the network (`repo:RD-139`
  * property 8).
  *
  * `SITE_SPEC_COPY` names the copy's directory, relative to the site's root,
@@ -10,12 +10,13 @@
  */
 import { readFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
+import { readOpening, readParagraph } from './sentence.ts';
 
 /** The copy's directory, relative to the site's root. */
 export const COPY_DIR: string =
   process.env['SITE_SPEC_COPY'] ?? '../../m3-spec';
 
-/** The licence that the copy's content is under. */
+/** The license that the copy's content is under. */
 export const LICENSE_URL = 'https://creativecommons.org/licenses/by/4.0/';
 
 /** The copy's groups, in the order of its index. */
@@ -45,30 +46,33 @@ export type SpecPage = Readonly<{
   /** The count of the page's token tables. */
   tokenTables: number;
   /**
-   * A component page's group on the copy's _Components_ page, such as
-   * _Navigation_, or `null`.
+   * What the page is about, as plain text (`repo:RD-240` property 2): the text
+   * that it opens with, else the _Components_ page's sentence of the component,
+   * else its title.
    */
-  componentGroup: string | null;
+  sentence: string;
 }>;
 
-/** A component that the copy's _Components_ page lists. */
+/**
+ * A component of the site: one that the copy's _Components_ page lists and
+ * whose page the copy holds (`repo:RD-272` property 1).
+ */
 export type CopyComponent = Readonly<{
-  /** Its group on the page, such as _Navigation_. */
-  group: string;
   title: string;
-  /**
-   * Its address, such as `components/navigation-rail`. A component whose
-   * page the copy doesn't hold has the address that its page would have,
-   * from Material's address of the page.
-   */
+  /** Its address, such as `components/navigation-rail`. */
   address: string;
-  /** Whether the copy holds its page. */
-  held: boolean;
-  /**
-   * For a component whose page the copy leaves out, the address of the
-   * component that the copy names instead, or `null`.
-   */
-  instead: string | null;
+  /** The page's sentence of the component, as plain text, or `null`. */
+  sentence: string | null;
+}>;
+
+/**
+ * A component that the copy's _Components_ page lists, whose page the copy
+ * leaves out, and for which the copy names another component.
+ */
+export type ReplacedComponent = Readonly<{
+  title: string;
+  /** The address of the component that the copy names instead. */
+  instead: string;
 }>;
 
 export type SpecCopy = Readonly<{
@@ -78,11 +82,10 @@ export type SpecCopy = Readonly<{
   notice: string;
   /** Each page that the copy holds, in the order of its index. */
   pages: readonly SpecPage[];
-  /**
-   * Each component of the copy's _Components_ page, in its groups and its
-   * order, including a component whose page the copy doesn't hold.
-   */
+  /** The components of the site, in the order of the _Components_ page. */
   components: readonly CopyComponent[];
+  /** The components that the copy leaves out for another one, in that order. */
+  replaced: readonly ReplacedComponent[];
 }>;
 
 type ManifestPage = Readonly<{
@@ -123,24 +126,29 @@ const COMPONENT_LINK =
   /^\*\*\[(?<title>[^\]]*)\]\((?:(?<held>components\/[^)#]+)\.md|https:\/\/m3\.material\.io\/(?<official>components\/[^)/#]+))[^)]*\)\*\*$/u;
 
 /**
- * Each component of the copy's _Components_ page, under the `###` heading
- * above its link.
+ * An entry of the copy's _Components_ page. One whose page the copy doesn't
+ * hold has the address that its page would have, from Material's address of
+ * the page.
  */
-export function readComponents(text: string): CopyComponent[] {
-  const components: CopyComponent[] = [];
-  let heading: string | null = null;
+type ListedComponent = CopyComponent & Readonly<{ held: boolean }>;
 
-  for (const line of text.split('\n')) {
-    heading = /^### (?<name>.+)$/u.exec(line)?.groups?.['name'] ?? heading;
+/** Each entry of the copy's _Components_ page. */
+function readListedComponents(text: string): ListedComponent[] {
+  const components: ListedComponent[] = [];
+  const lines = text.split('\n');
+
+  for (const [index, line] of lines.entries()) {
     const link = COMPONENT_LINK.exec(line)?.groups;
 
-    if (heading && link) {
+    if (link) {
+      const next = lines.slice(index + 1).find((each) => each !== '');
+
       components.push({
-        group: heading,
         title: link['title']!,
         address: (link['held'] ?? link['official'])!,
+        sentence:
+          next && !COMPONENT_LINK.test(next) ? readParagraph(next) : null,
         held: link['held'] !== undefined,
-        instead: null,
       });
     }
   }
@@ -166,7 +174,7 @@ export async function readCopy(dir: string = COPY_DIR): Promise<SpecCopy> {
   const componentsIndex = held.findIndex(
     ({ address }) => address === 'components',
   );
-  const components = readComponents(texts[componentsIndex] ?? '');
+  const components = readListedComponents(texts[componentsIndex] ?? '');
   const replacements = new Map(
     pages.flatMap(({ address, leftOut }) =>
       typeof leftOut === 'object' && leftOut.replacement
@@ -174,8 +182,8 @@ export async function readCopy(dir: string = COPY_DIR): Promise<SpecCopy> {
         : [],
     ),
   );
-  const componentGroups = new Map(
-    components.map(({ address, group }) => [address, group]),
+  const listed = new Map(
+    components.map((component) => [component.address, component]),
   );
 
   return {
@@ -189,12 +197,15 @@ export async function readCopy(dir: string = COPY_DIR): Promise<SpecCopy> {
       tabs,
       file: resolve(root, 'pages', `${address}.md`),
       tokenTables: texts[index]!.match(TOKEN_TABLE)?.length ?? 0,
-      componentGroup: componentGroups.get(address) ?? null,
+      sentence:
+        readOpening(texts[index]!) ?? listed.get(address)?.sentence ?? title,
     })),
-    components: components.map((component) => ({
-      ...component,
-      instead: replacements.get(component.address) ?? null,
-    })),
+    components: components.filter((component) => component.held),
+    replaced: components.flatMap(({ title, address, held: isHeld }) => {
+      const instead = replacements.get(address);
+
+      return !isHeld && instead ? [{ title, instead }] : [];
+    }),
   };
 }
 
@@ -219,10 +230,15 @@ export function releaseDay(release: string): string {
 
 /** The path of a page's rendered page under the site's base. */
 export function pagePath(address: string): string {
-  return `spec/${address}/`;
+  return `material-x/spec/${address}/`;
 }
 
 /** The path of a page's Markdown under the site's base. */
 export function markdownPath(address: string): string {
-  return `spec/${address}.md`;
+  return `material-x/spec/${address}.md`;
+}
+
+/** The path of a page's Markdown as highlighted HTML under the site's base. */
+export function highlightedPath(address: string): string {
+  return `material-x/spec/${address}.highlighted.txt`;
 }

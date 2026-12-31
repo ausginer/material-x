@@ -1,0 +1,53 @@
+# probes/recheck-resolution.ts.txt: the file that a base's declarations are read from. main is ed73d0c24, proof is 3157b554c, now is 15eb3eb57. "none": no declaration was read. rolldown 1.3.2, tsdown 0.23.7, Vite 8.4.0-beta.1, tsc 7.0.2.
+default, types
+    tsc types/index.d.ts | main types/index.d.ts | proof none | now types/index.d.ts
+two patterns, the narrow one last, default first
+    tsc subtypes/x.d.ts | main none | proof none | now types/sub/x.d.ts
+two patterns, the narrow one last, types first
+    tsc subtypes/x.d.ts | main none | proof subtypes/x.d.ts | now subtypes/x.d.ts
+two patterns, types first, reached relatively
+    tsc subtypes/x.d.ts | main none | proof types/sub/x.d.ts | now types/sub/x.d.ts
+two patterns, only the wide one has the file, types first, relative
+    tsc dist/sub/x.d.ts | main dist/sub/x.d.ts | proof types/sub/x.d.ts | now types/sub/x.d.ts
+a pattern and a null one, reached relatively
+    tsc none | main ERROR TypeError: Cannot read properties of null (reading 'default') | proof types/sub/x.d.ts | now types/sub/x.d.ts
+imports of the package, types after import
+    tsc types/child.d.ts, dist/index.js | main none | proof types/index.d.ts | now none
+imports of the package, types after default
+    tsc types/child.d.ts, dist/index.js | main none | proof none | now none
+imports of the package, types first
+    tsc types/child.d.ts, types/index.d.ts | main none | proof types/index.d.ts | now types/index.d.ts
+another name than the directory, two subpaths, default first
+    tsc types/b.d.ts | main types/a.d.ts | proof none | now types/a.d.ts
+another name than the directory, two subpaths, import first
+    tsc types/b.d.ts | main none | proof types/b.d.ts | now types/a.d.ts
+another name than the directory, one subpath, default first
+    tsc types/index.d.ts | main types/index.d.ts | proof none | now types/index.d.ts
+a .ts beside, default first
+    tsc dist/index.ts | main types/index.d.ts | proof dist/index.ts | now dist/index.ts
+a .ts beside, reached relatively, types after default
+    tsc dist/index.ts | main types/index.d.ts | proof types/index.d.ts | now types/index.d.ts
+types that has no file, after default
+    tsc dist/index.js | main none | proof none | now none
+types that names a .js
+    tsc types/index.d.ts | main none | proof none | now types/index.d.ts
+null, then types after default, in an array
+    tsc none | main none | proof none | now types/index.d.ts
+default null, types
+    tsc none | main none | proof types/index.d.ts | now types/index.d.ts
+mjs, .d.mts after default
+    tsc types/index.d.mts | main types/index.d.mts | proof none | now types/index.d.mts
+require first, with other types
+    tsc types/index.d.ts | main types/index.d.ts | proof none | now types/index.d.ts
+node first
+    tsc types/index.d.ts | main types/index.d.ts | proof none | now types/index.d.ts
+browser alone, types last
+    tsc types/index.d.ts | main types/index.d.ts | proof none | now types/index.d.ts
+main and types
+    tsc types/index.d.ts | main none | proof types/index.d.ts | now types/index.d.ts
+typesVersions
+    tsc dist/index.js | main none | proof none | now none
+types re-exports, after default
+    tsc types/index.d.ts, types/base.d.ts | main none | proof none | now none
+nothing but the one beside
+    tsc dist/index.d.ts | main dist/index.d.ts | proof dist/index.d.ts | now dist/index.d.ts

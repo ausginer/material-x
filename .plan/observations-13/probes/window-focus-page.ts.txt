@@ -1,0 +1,69 @@
+/* The architect's probe, 2026-12-28. build.mjs bundles it in packages/material-x/tests/ with the elements of one source
+ * tree. The page drives itself: run.mjs gives its commands to focus.py. */
+import '../src/snackbar/snackbar.ts';
+import '../src/menu/menu.ts';
+import '../src/button/button.ts';
+import '../src/button/icon-button.ts';
+
+const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
+const log = (m: string) => fetch('/log', { method: 'POST', body: m });
+const x = (c: string) => fetch('/x?' + encodeURIComponent(c)).then(() => wait(200));
+const name = (e: any) => (e === window ? 'window' : e === document ? 'document' : e ? e.id || e.localName : String(e));
+let events: string[] = [];
+window.addEventListener('blur', (e) => e.target === window && events.push('window blur'));
+window.addEventListener('focus', (e) => e.target === window && events.push('window focus'));
+for (const t of ['focusin', 'focusout']) document.addEventListener(t, (e: any) => events.push(t + ' ' + name(e.target) + ' related ' + name(e.relatedTarget) + ' (activeElement ' + name(document.activeElement) + ')'));
+
+const trip = async () => {
+  events = [];
+  await x('away');
+  const away = document.hasFocus();
+  await x('back');
+  await log('    window away (hasFocus ' + away + ') and back (hasFocus ' + document.hasFocus() + '): ' + events.join(', '));
+};
+const say = (m: string) => log('  ' + m + ': focus on ' + name(document.activeElement));
+
+async function snackbar(label: string, steps: string[]) {
+  document.body.innerHTML = '<button id=opener>Archive</button><mx-snackbar id=snackbar>Archived<mx-button id=action slot=action color=text>Undo</mx-button><mx-icon-button id=close slot=close aria-label=Close>x</mx-icon-button></mx-snackbar><button id=after>Next</button>';
+  await wait(200);
+  document.getElementById('opener')!.focus();
+  (document.getElementById('snackbar') as any).show();
+  await wait(100);
+  for (const s of steps) {
+    if (s === 'window') await trip();
+    else if (s === 'blur and focus') {
+      events = [];
+      const { activeElement } = document as any;
+      activeElement.blur();
+      activeElement.focus();
+      await log('    the action loses focus to no element, and gets it back: ' + events.join(', '));
+    } else await x('key ' + s);
+  }
+  await say('snackbar | ' + label + ' | open ' + (document.getElementById('snackbar') as any).open);
+}
+async function menu(label: string, steps: string[], dialog: boolean) {
+  document.body.innerHTML = '<button id=opener popovertarget=menu>Actions</button><mx-menu id=menu><mx-menu-item id=edit>Edit</mx-menu-item><mx-menu-item id=share>Share</mx-menu-item></mx-menu><dialog id=dialog><button id=in>In</button></dialog>';
+  await wait(200);
+  if (dialog) document.getElementById('edit')!.addEventListener('click', () => (document.getElementById('dialog') as any).showModal());
+  document.getElementById('opener')!.focus();
+  for (const s of steps) s === 'window' ? await trip() : await x('key ' + s);
+  await say('menu | ' + label + ' | menu open ' + document.getElementById('menu')!.matches(':popover-open') + ', dialog open ' + (document.getElementById('dialog') as any).open);
+}
+await customElements.whenDefined('mx-snackbar');
+await wait(1500);
+await log(navigator.userAgent);
+await x('click');
+if (location.search.includes('snackbar')) {
+  await snackbar('Tab to the action, Escape', ['Tab', 'Escape']);
+  await snackbar('Tab to the action, window, Escape', ['Tab', 'window', 'Escape']);
+  await snackbar('Tab to the action, window, Tab to the close button, Escape', ['Tab', 'window', 'Tab', 'Escape']);
+  await snackbar('Tab to the action, blur() and focus(), Escape', ['Tab', 'blur and focus', 'Escape']);
+  await snackbar('window with focus on the opener, Tab to the action, Escape', ['window', 'Tab', 'Escape']);
+}
+if (location.search.includes('menu')) {
+  await menu('Enter on the button, Escape', ['Enter', 'Escape'], false);
+  await menu('Enter on the button, window, Escape', ['Enter', 'window', 'Escape'], false);
+  await menu('an item opens a dialog, Escape in the dialog', ['Enter', 'Enter', 'Escape'], true);
+  await menu('window, an item opens a dialog, Escape in the dialog', ['Enter', 'window', 'Enter', 'Escape'], true);
+}
+await log('END');

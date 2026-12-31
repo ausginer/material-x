@@ -1,0 +1,61 @@
+// How often does a press in a standard button group force style, as main is and with the springs
+// of one press started together? Chromium's trace counts them, for each event.
+// node group-styles.mjs <the origin of main's Storybook> <a story of the button group>
+import { createRequire } from 'node:module';
+import { must, together } from './candidate.mjs';
+
+const [origin, story] = process.argv.slice(2);
+const playwright = createRequire('/workspaces/material-x/packages/material-x/package.json')('playwright');
+const wrap = (s, from) => must(s, from, 'startTogether(() => {' + from + '});');
+const patches = {
+  '/core/utils/spring.js': together,
+  '/animations/press/press.ts': (s) =>
+    must(wrap(wrap(s, 'spring.to(1);\n\t\t\tonChange?.(true);'), 'spring.to(0);\n\t\t\tonChange?.(false);'), 'import { Spring } from', 'import { Spring, startTogether } from'),
+};
+const browser = await playwright.chromium.launch();
+console.log('== chromium ' + browser.version() + ', headless');
+const cdp = await browser.newBrowserCDPSession();
+for (const isPatched of [false, true]) {
+  console.log(isPatched ? '-- started together' : '-- as it is');
+  const page = await browser.newPage({ viewport: { width: 1000, height: 600 } });
+  page.on('pageerror', (e) => console.log('PAGE ERROR', e.message));
+  if (isPatched)
+    for (const [path, patch] of Object.entries(patches))
+      await page.route((url) => url.pathname.endsWith(path), async (route) => {
+        const response = await route.fetch();
+        await route.fulfill({ response, body: patch(await response.text()) });
+      });
+  await page.goto(origin + '/iframe.html?id=' + story + '&viewMode=story');
+  await page.waitForSelector('mx-button-group');
+  await page.waitForTimeout(2000);
+  const [x, y, count] = await page.evaluate(() => {
+    const group = document.querySelector('mx-button-group');
+    const r = group.children[1].shadowRoot.querySelector('button, a').getBoundingClientRect();
+    return [r.x + r.width / 2, r.y + r.height / 2, group.children.length];
+  });
+  console.log('  the second of ' + count + ' buttons');
+  await page.mouse.move(x, y);
+  await page.waitForTimeout(400);
+  // The first press creates the neighbours' springs, so the second is read too.
+  for (const [label, types, act] of [1, 2].flatMap((n) => [
+    ['press ' + n, ['pointerdown'], () => page.mouse.down()],
+    ['release ' + n, ['pointerup', 'click'], () => page.mouse.up()],
+  ])) {
+    const events = [];
+    const take = ({ value }) => events.push(...value);
+    cdp.on('Tracing.dataCollected', take);
+    await cdp.send('Tracing.start', { transferMode: 'ReportEvents', categories: 'devtools.timeline' });
+    await act();
+    await page.waitForTimeout(700);
+    const done = new Promise((r) => cdp.once('Tracing.tracingComplete', r));
+    await cdp.send('Tracing.end');
+    await done;
+    cdp.off('Tracing.dataCollected', take);
+    for (const e of events.filter((e) => e.name === 'EventDispatch' && types.includes(e.args.data.type))) {
+      const styles = events.filter((o) => o.name === 'UpdateLayoutTree' && o.pid === e.pid && o.ts >= e.ts && o.ts + o.dur <= e.ts + e.dur);
+      console.log('  ' + label + ', ' + e.args.data.type + ': ' + styles.length + ' forced styles, of ' + styles.map((o) => o.args.elementCount).join(', ') + ' elements');
+    }
+  }
+  await page.close();
+}
+await browser.close();

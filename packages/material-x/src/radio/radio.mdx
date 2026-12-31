@@ -73,7 +73,7 @@ Use the live example below to inspect interaction states:
 - move focus with `Tab` / `Shift+Tab` to inspect keyboard focus
 - press `Space` to activate the focused radio
 
-<LinkTo kind="Radio" story="Playground">
+<LinkTo kind="Selection/Radio" story="Playground">
   Playground
 </LinkTo>
 
@@ -102,7 +102,7 @@ field.addEventListener('change', () => {
 
 ## Accessibility
 
-- **Keyboard:** `Tab` moves focus to each radio in turn; `Space` activates the focused radio, and no other key does. Arrow-key roving **is not implemented** — every radio is a separate tab stop, which departs from the expected radio-group keyboard pattern.
+- **Keyboard:** `Tab` moves focus to each radio in turn; `Space` activates the focused radio, and no other key does. To keep the key from the radio, cancel it with `preventDefault()` in a capture listener, on the radio or above it. A listener in the bubbling phase there runs after the radio has read the key. Arrow-key roving **is not implemented** — every radio is a separate tab stop, which departs from the expected radio-group keyboard pattern.
 - **Focus indicator:** Drawn around the radio icon (not the full touch target).
 - **Name:** the element is the radio button, named by a wrapping `<label>`, a `<label for>`, or `aria-label` or `aria-labelledby` on the element.
 - **Grouping:** `role="radiogroup"` is **not** provided automatically. Wrap a group in an element with `role="radiogroup"` and give it an accessible name, or assistive technology will announce each radio in isolation.

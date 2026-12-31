@@ -1,0 +1,44 @@
+**Base** `245c2c57f7b2102eb980cff5e2baacc59b127681` (also the merge base). **Head** `756d00f494fd06c8841ca1949b5e4036311fb426`.
+
+**Files read**
+- `/workspaces/worktrees/l/packages/core/src/utils/spring.ts`: whole at the head, plus the diff and the old lines it changed. It is the only code file that differs.
+- `/workspaces/worktrees/l/.agents/docs/documentation.md`: §5 only.
+- `/workspaces/worktrees/l/CONTRIBUTING.md`: _Comments and JSDoc_ only.
+
+**Growth report**
+```
+node .scripts/checks/jsdoc-growth.ts 245c2c57f7b2102eb980cff5e2baacc59b127681 756d00f494fd06c8841ca1949b5e4036311fb426
+packages/core/src/utils/spring.ts | Spring | 251 -> 232 words (-19) | growths in a row on main before it: 4, from 162 words
+packages/core/src/utils/spring.ts | Spring.animation | 108 -> 145 words (+37) | no growth on main before it
+packages/core/src/utils/spring.ts | Spring.set | 81 -> 90 words (+9) | no growth on main before it
+```
+
+## Findings
+
+**1. `Spring.set`, `spring.ts` lines 409–410: a false claim (question 1)**
+> "The value keeps its velocity, so the next spring starts with it."
+
+- The code does the opposite. `set` calls `this.#play(value, undefined)` (line 422), and `#play` stores that as `#motion` (line 427).
+- The next `to` starts with `current = 0` (line 382) and changes it only when `this.#motion` exists (line 386). It passes `velocity ?? current` (line 402), so after `set` the next spring starts at velocity 0 unless the caller gives one.
+- The base text at line 408, "holds it there, with no velocity", was correct.
+
+**2. Class `Spring`: a lost condition (question 2)**
+> "The element is connected when {@link Spring.to} is called, because `to` reads the stiffness and the damping from it." (base lines 270–271)
+
+- It is removed and not stated anywhere else in the head file. The code still reads both values from `getComputedStyle(this.#element)` (line 373).
+- From reading the code, not from running it: a disconnected element gives empty values, so they parse to `NaN`. `solve` then returns duration 0, and the value jumps to the target with no motion and no error. The caller has to connect the element first to get a spring.
+
+**3. `Spring.animation`, lines 336–338: a variant the reader does nothing with (questions 3 and 4)**
+> "`finished` never resolves during the call that made the `Animation`, so it can reject after {@link Spring.set} too, which has no motion."
+
+- The sentence before it (lines 335–336) already says that the next call rejects `finished` "unless that has already resolved". That covers `set`, and the reader handles the rejection the same way.
+- The first half explains how promise timing works, and calls for no other action.
+
+**4. `Spring.animation`, lines 338–339: no action for the reader (question 3)**
+> "While the `Animation` is paused, `finished` doesn't resolve, even at the end of the motion."
+
+- This is how any paused Web Animation behaves, not something specific to `Spring`.
+- The text names nothing to do about it, such as resuming. The getter's own "change nothing else of it" leaves the reader to work out what is allowed.
+- This is the weakest of the four.
+
+I changed nothing in the tree.

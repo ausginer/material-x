@@ -1,0 +1,31 @@
+import { expect, it } from 'vitest';
+import { nextFrame, nextPaint, resizeObserved } from '../browser.ts';
+import { barOf, createTab, createTabs, cutOf, indicatorOf } from './tabs.fixtures.ts';
+
+// The recheck's probe of the bar's first position. In one task the page
+// deselects the first tab, appends a selected one and makes the bar scrollable.
+// Each file is a page of its own. It fails on purpose: the message has the
+// reading.
+const KIND = '%KIND%' as 'tabs' | 'link-tabs';
+const WHEN = '%WHEN%' as string;
+
+it('reads the first position', async () => {
+  const added = createTab(KIND, 'Added');
+  added.toggleAttribute('selected', true);
+  const { tabs, items } = await createTabs({ kind: KIND, labels: Array.from({ length: 20 }, (_, i) => 'Tab ' + i), width: 400, selected: 0 });
+  if (WHEN === 'in a task') {
+    await nextPaint();
+    await new Promise((resolve) => { setTimeout(resolve); });
+  }
+  items[0]!.toggleAttribute('selected', false);
+  items[19]!.after(added);
+  tabs.setAttribute('layout', 'scrollable');
+  if (WHEN === 'in a task') await nextFrame();
+  await resizeObserved();
+  const box = indicatorOf(added).getBoundingClientRect().width > 0 ? '' : ' (no indicator box)';
+  const name = ([left, right]: readonly [number, number]) => (left === 0 && right === 0 ? 'shown' : 'cut off');
+  const first = name(cutOf(tabs, added));
+  await nextPaint();
+  await nextPaint();
+  expect.fail('READING #%N% ' + KIND + ' | joins ' + WHEN + ' | first frame: ' + first + box + ' | later: ' + name(cutOf(tabs, added)) + (barOf(tabs).scrollLeft > 0 ? '' : ', bar at its start') + ' ENDR');
+});

@@ -1,0 +1,19 @@
+
+const sel = (selector: string, message: string) => ({ meta: { type: 'problem' }, create(context: any) { return { [selector](node: any) { context.report({ node, message }); } }; } });
+function variableOf(context: any, id: any) { let scope = context.sourceCode.getScope(id); while (scope) { const v = scope.set.get(id.name); if (v) return v; scope = scope.upper; } return null; }
+export default {
+  meta: { name: 'ydin' },
+  rules: {
+    'host-first': sel("CallExpression[callee.name=/^(internals|use([A-Z].*)?)$/]:not([arguments.0.type='ThisExpression']):not([arguments.0.name='host'])", 'host-first'),
+    'no-use-this': sel("CallExpression[callee.name='use'][arguments.0.type='ThisExpression']", 'no-use-this'),
+    'no-mutation-observer': sel("NewExpression[callee.name='MutationObserver'], CallExpression[callee.name='useMutationObserver']", 'no-mutation-observer'),
+    'alias-private': sel("VariableDeclarator[init.type='MemberExpression'][init.object.type='ThisExpression'][init.property.type='PrivateIdentifier']", 'alias-private'),
+    'alias-identifier': sel("VariableDeclarator[id.type='Identifier'][init.type='Identifier']:not([init.name='undefined'])", 'alias-identifier'),
+    'alias-member': sel("VariableDeclarator[id.type='Identifier'][init.type='MemberExpression'][init.computed=false]:not([init.object.type='ThisExpression'])", 'alias-member'),
+    'alias-this-member': sel("VariableDeclarator[id.type='Identifier'][init.type='MemberExpression'][init.object.type='ThisExpression']:not([init.property.type='PrivateIdentifier'])", 'alias-this-member'),
+    'param-destructure': { meta: { type: 'problem' }, create(context: any) { return { "VariableDeclarator[id.type='ObjectPattern'][init.type='Identifier']"(node: any) { const v = variableOf(context, node.init); if (v?.defs[0]?.type === 'Parameter') context.report({ node, message: 'param-destructure' }); } }; } },
+    'private-from-local': { meta: { type: 'problem' }, create(context: any) { return { "AssignmentExpression[operator='='][left.property.type='PrivateIdentifier'][right.type='Identifier']"(node: any) { const v = variableOf(context, node.right); if (v?.defs[0]?.type === 'Variable') context.report({ node, message: 'private-from-local' }); } }; } },
+    'bind-overload': sel("MethodDefinition[value.type='TSEmptyBodyFunctionExpression'][value.params.0.name='this'][value.params.0.typeAnnotation.typeAnnotation.type='TSVoidKeyword'] + MethodDefinition:not(MethodDefinition[value.type='TSEmptyBodyFunctionExpression'][value.params.0.name='this'][value.params.0.typeAnnotation.typeAnnotation.type='TSVoidKeyword'], MethodDefinition[value.type='FunctionExpression']:has(> Decorator[expression.name='bind']))", 'bind-overload'),
+    'no-adding': sel("CallExpression > MemberExpression.callee[computed=false][property.name=/^(?:createElement|append|appendChild|prepend|insertBefore|replaceChildren|replaceWith|before|after|cloneNode|importNode)$/]", 'no-adding'),
+  },
+};

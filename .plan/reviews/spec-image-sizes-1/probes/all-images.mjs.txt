@@ -1,0 +1,24 @@
+
+import {readFileSync,readdirSync,existsSync,statSync} from 'node:fs';
+import {createServer} from 'node:http';
+import {deflateSync,crc32} from 'node:zlib';
+import {createRequire} from 'node:module';
+const require=createRequire('/workspaces/worktrees/i/packages/site/package.json');
+const pw=require('playwright');
+const D='/workspaces/worktrees/i/packages/site/dist', T={html:'text/html',js:'text/javascript',css:'text/css',svg:'image/svg+xml',json:'application/json'};
+const srv=createServer((q,r)=>{let p=D+decodeURIComponent(new URL(q.url,'http://x').pathname).replace(/^\/material-x/,''); if(existsSync(p)&&statSync(p).isDirectory())p+='/index.html'; if(!existsSync(p)){r.writeHead(404);return r.end();} r.writeHead(200,{'content-type':T[p.split('.').pop()]||'application/octet-stream'}); r.end(readFileSync(p));}).listen(0,'127.0.0.1'); await new Promise(r=>srv.on('listening',r)); const O='http://127.0.0.1:'+srv.address().port+'/material-x/';
+function png(w,h){const ch=(t,d)=>{const l=Buffer.alloc(4),c=Buffer.alloc(4),b=Buffer.concat([Buffer.from(t),d]);l.writeUInt32BE(d.length);c.writeUInt32BE(crc32(b));return Buffer.concat([l,b,c]);};const h1=Buffer.alloc(13);h1.writeUInt32BE(w,0);h1.writeUInt32BE(h,4);h1[8]=8;return Buffer.concat([Buffer.from([137,80,78,71,13,10,26,10]),ch('IHDR',h1),ch('IDAT',deflateSync(Buffer.alloc((w+1)*h))),ch('IEND',Buffer.alloc(0))]);}
+const root='/workspaces/worktrees/i/m3-spec/pages'; const IMG=/^!\[(?<alt>(?:\\.|[^\]\\])*)\]\(<(?<src>[^>]+)>\) — (?:(?<w>\d+)×(?<h>\d+)|size not given),/gmu;
+const pages=readdirSync(root,{recursive:true}).filter(f=>f.endsWith('.md')).map(f=>({a:f.slice(0,-3),imgs:[...readFileSync(root+'/'+f,'utf8').matchAll(IMG)].map(m=>({src:m.groups.src,w:+m.groups.w||0,h:+m.groups.h||0}))})).filter(p=>p.imgs.length);
+const un=[[1352,600],[2048,1200],[656,600],[4096,2400]]; const U=new Map(); let k=0; for(const p of pages) for(const i of p.imgs) if(!i.w&&!U.has(i.src)) U.set(i.src,un[k++%4]); const P=new Map(un.map(u=>[u.join(),png(...u)]));
+const rule=w=>Math.min(w/[2,4,8].find(d=>w/d<=1280),1024);
+for(const [e,W0,dpr] of [[process.argv[2],+process.argv[3],+process.argv[4]]]){
+ const b=await pw[e].launch(e==='chromium'?{channel:'chromium'}:{}); let n=0,bad=[],refs=0,reqs=0,over=0;
+ const c=await b.newContext({viewport:{width:W0,height:900},deviceScaleFactor:dpr});
+ await c.route(u=>u.hostname!=='127.0.0.1',async r=>{const u=r.request().url(); const s=U.get(u); if(s){reqs++; if((await r.request().allHeaders()).referer)refs++; await r.fulfill({contentType:'image/png',body:P.get(s.join())});} else {/* held: the request stays pending */}});
+ for(const p of pages){ const g=await c.newPage(); await g.goto(O+'spec/'+p.a+'/',{waitUntil:'domcontentloaded'});
+  const {art,boxes,scroll}=await g.evaluate(async srcs=>{const A=document.querySelector('.spec-article'); await Promise.all([...A.querySelectorAll('picture img')].map(async i=>{i.loading='eager'; try{await i.decode()}catch{}})); const m=new Map([...A.querySelectorAll('img')].map(i=>{const r=i.getBoundingClientRect(); return [i.getAttribute('src'),[r.width,r.height,!!i.closest('picture'),i.closest('.spec-image').getBoundingClientRect().width]]})); return {art:A.getBoundingClientRect().width,scroll:document.documentElement.scrollWidth-innerWidth,boxes:srcs.map(s=>m.get(s))}},p.imgs.map(i=>i.src));
+  if(scroll>0)over++;
+  p.imgs.forEach((i,j)=>{n++; const [w,h]=i.w?[i.w,i.h]:U.get(i.src); const x=Math.min(i.w?rule(w):Math.min(w/2,1024),art); const b=boxes[j]; const box=Math.min(x,b?.[3]??0); if(!b||Math.abs(b[0]-box)>1||Math.abs(b[1]-box*h/w)>2||b[2]!==!i.w) bad.push([p.a,i.w,w,h,x,b]);}); await g.close(); }
+ console.log(e,W0,'dpr',dpr,'images',n,'differing',bad.length,JSON.stringify(bad.slice(0,5)),'unsized requests',reqs,'with referer',refs,'pages wider than window',over); await b.close(); }
+srv.close();

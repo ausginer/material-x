@@ -1,0 +1,181 @@
+Each mutation written into the source alone and restored after its run, at 6a583b51c, one engine at a
+time. R1 to R4 ran on useFocusVisible, split-button, tooltip and rich-tooltip (.browser.test.ts), R5 to
+R7 on the two tooltip files. The skipped rows have an engine condition.
+
+Unmutated, Chromium, --project browser, on useFocusVisible.browser.test.ts and the folders button,
+tooltip, button-group, toolbar, core and list: 40 files, 2252 rows passed, 0 failed, 2 skipped.
+
+#### R1_no_hook_call: split-button.ts without useFocusVisible(this, root)
+== chromium: 4 files, 382 passed, 8 failed, 0 skipped
+== firefox: 4 files, 371 passed, 7 failed, 12 skipped
+== webkit: 4 files, 371 passed, 7 failed, 12 skipped
+The rows that fail in Chromium:
+   rich-tooltip: mx-rich-tooltip around each focusable element (#902) should show on a real Tab onto mx-split-button
+   tooltip: mx-tooltip around each focusable element (T22, #902) should show on a real Tab onto mx-split-button
+   useFocusVisible: the focus-visible state should equal the real :focus-visible of mx-split-button after Tab
+   useFocusVisible: the focus-visible state should equal the real :focus-visible of mx-split-button after a key that follows a click
+   useFocusVisible: the focus-visible state should go from mx-split-button when the focus leaves
+   useFocusVisible: the focus-visible state should go from a focused mx-split-button that leaves the document
+   useFocusVisible: the focus-visible state should equal the real :focus-visible of a focused mx-split-button that is disabled
+   useFocusVisible: the focus-visible state should be new in a focusin and a focusout listener on mx-split-button
+firefox: the same, without
+   useFocusVisible: the focus-visible state should equal the real :focus-visible of mx-split-button after a key that follows a click
+webkit: the same, without
+   useFocusVisible: the focus-visible state should equal the real :focus-visible of mx-split-button after a key that follows a click
+
+#### R2_delegatesFocus: split-button.ts with { delegatesFocus: true } for useCore
+== chromium: 4 files, 389 passed, 1 failed, 0 skipped
+== firefox: 4 files, 378 passed, 0 failed, 12 skipped
+== webkit: 4 files, 377 passed, 1 failed, 12 skipped
+The rows that fail in Chromium:
+   split-button: mx-split-button focus should focus nothing on a click between the parts or beside them
+firefox: the same, without
+   split-button: mx-split-button focus should focus nothing on a click between the parts or beside them
+webkit: the same rows
+
+#### R3_pointer_rule: the split button's sheet with pointer-events: none on .host and auto on .lead and .tail
+== chromium: 4 files, 385 passed, 5 failed, 0 skipped
+== firefox: 4 files, 373 passed, 5 failed, 12 skipped
+== webkit: 4 files, 373 passed, 5 failed, 12 skipped
+The rows that fail in Chromium:
+   split-button: mx-split-button focus should get the click between the parts and the one beside them
+   split-button: mx-split-button focus with the page's pointer-events: none on it should fire nothing and focus nothing on a press on the leading part
+   split-button: mx-split-button focus with the page's pointer-events: none on it should fire nothing and focus nothing on a press on the trailing part
+   split-button: mx-split-button focus with the page's pointer-events: none on an ancestor should fire nothing and focus nothing on a press on the leading part
+   split-button: mx-split-button focus with the page's pointer-events: none on an ancestor should fire nothing and focus nothing on a press on the trailing part
+firefox: the same rows
+webkit: the same rows
+
+#### R4_forward_to_detached: split-button.ts forwards focus() to a detached button
+== chromium: 4 files, 389 passed, 1 failed, 0 skipped
+== firefox: 4 files, 377 passed, 1 failed, 12 skipped
+== webkit: 4 files, 377 passed, 1 failed, 12 skipped
+The rows that fail in Chromium:
+   split-button: mx-split-button focus should focus the native button of the leading part on focus()
+firefox: the same rows
+webkit: the same rows
+
+#### R5_tooltip_any_focus: useTooltipBehavior.ts tests the anchor with ':focus-within'
+== chromium: 2 files, 133 passed, 29 failed, 0 skipped
+== firefox: 2 files, 125 passed, 29 failed, 8 skipped
+== webkit: 2 files, 125 passed, 29 failed, 8 skipped
+The rows that fail in Chromium:
+   tooltip: mx-tooltip on focus (T9, T20) should not show on a real click that focuses a native <button>
+   tooltip: mx-tooltip on focus (T9, T20) should not show on a real click that focuses an mx-icon-button
+   tooltip: mx-tooltip around each focusable element (T22, #902) should not show on a real click on button
+   tooltip: mx-tooltip around each focusable element (T22, #902) should not show on a real click on mx-checkbox
+   tooltip: mx-tooltip around each focusable element (T22, #902) should not show on a real click on mx-radio
+   tooltip: mx-tooltip around each focusable element (T22, #902) should not show on a real click on mx-switch
+   tooltip: mx-tooltip around each focusable element (T22, #902) should not show on a real click on mx-select
+   tooltip: mx-tooltip around each focusable element (T22, #902) should not show on a real click on mx-button
+   tooltip: mx-tooltip around each focusable element (T22, #902) should not show on a real click on mx-icon-button
+   tooltip: mx-tooltip around each focusable element (T22, #902) should not show on a real click on mx-link-button
+   tooltip: mx-tooltip around each focusable element (T22, #902) should not show on a real click on mx-link-icon-button
+   tooltip: mx-tooltip around each focusable element (T22, #902) should not show on a real click on mx-switch-button
+   tooltip: mx-tooltip around each focusable element (T22, #902) should not show on a real click on mx-switch-icon-button
+   tooltip: mx-tooltip around each focusable element (T22, #902) should not show on a real click on mx-split-button
+   tooltip: mx-tooltip around each focusable element (T22, #902) should not show on a real click on mx-fab
+   tooltip: mx-tooltip around each focusable element (T22, #902) should not show on a real click on mx-link-fab
+   tooltip: mx-tooltip around each focusable element (T22, #902) should not show on a real click on mx-navigation-item
+   tooltip: mx-tooltip around each focusable element (T22, #902) should not show on a real click on mx-search-bar
+   tooltip: mx-tooltip around each focusable element (T22, #902) should not show on a real click on mx-button-card
+   tooltip: mx-tooltip around each focusable element (T22, #902) should not show on a real click on mx-link-card
+   tooltip: mx-tooltip around each focusable element (T22, #902) should not show on a real click on mx-assist-chip
+   tooltip: mx-tooltip around each focusable element (T22, #902) should not show on a real click on mx-filter-chip
+   tooltip: mx-tooltip around each focusable element (T22, #902) should not show on a real click on mx-suggestion-chip
+   tooltip: mx-tooltip around each focusable element (T22, #902) should not show on a real click on mx-input-chip
+   tooltip: mx-tooltip around each focusable element (T22, #902) should not show on a real click on mx-list-button-item
+   tooltip: mx-tooltip around each focusable element (T22, #902) should not show on a real click on mx-list-link-item
+   tooltip: mx-tooltip around each focusable element (T22, #902) should not show on a real click on mx-slider
+   tooltip: mx-tooltip around each focusable element (T22, #902) should not show on a real click on mx-tab
+   tooltip: mx-tooltip around each focusable element (T22, #902) should not show on a real click on mx-link-tab
+firefox: the same rows
+webkit: the same rows
+
+#### R6_tooltip_state_alone: useTooltipBehavior.ts tests the anchor with ':state(focus-visible)' alone
+== chromium: 2 files, 144 passed, 18 failed, 0 skipped
+== firefox: 2 files, 136 passed, 18 failed, 8 skipped
+== webkit: 2 files, 136 passed, 18 failed, 8 skipped
+The rows that fail in Chromium:
+   rich-tooltip: mx-rich-tooltip on focus that another popover moves (#799) should show when a menu closes on Escape and returns focus to the anchor, with no error
+   rich-tooltip: mx-rich-tooltip on focus that another popover moves (#799) should show when a popover opens with its autofocus on the anchor, with no error
+   rich-tooltip: mx-rich-tooltip around each focusable element (#902) should show on a real Tab onto button
+   rich-tooltip: mx-rich-tooltip around each focusable element (#902) should show on a real Tab onto mx-checkbox
+   rich-tooltip: mx-rich-tooltip around each focusable element (#902) should show on a real Tab onto mx-radio
+   rich-tooltip: mx-rich-tooltip around each focusable element (#902) should show on a real Tab onto mx-switch
+   rich-tooltip: mx-rich-tooltip around each focusable element (#902) should show on a real Tab onto mx-select
+   tooltip: mx-tooltip on focus (T9, T20) should show at once on a real Tab onto a native <button>
+   tooltip: mx-tooltip on focus (T9, T20) should hide 1500 ms after Tab moves focus away
+   tooltip: mx-tooltip on focus (T9, T20) should stay open while the anchor has focus and the pointer leaves
+   tooltip: mx-tooltip on focus that another popover moves (#799) should show when a menu closes on Escape and returns focus to the anchor, with no error
+   tooltip: mx-tooltip on focus that another popover moves (#799) should show when a popover opens with its autofocus on the anchor, with no error
+   tooltip: mx-tooltip listeners (T18, T21) should show and hide on the input and its methods when the popover is manual, and add no listener
+   tooltip: mx-tooltip around each focusable element (T22, #902) should show on a real Tab onto button
+   tooltip: mx-tooltip around each focusable element (T22, #902) should show on a real Tab onto mx-checkbox
+   tooltip: mx-tooltip around each focusable element (T22, #902) should show on a real Tab onto mx-radio
+   tooltip: mx-tooltip around each focusable element (T22, #902) should show on a real Tab onto mx-switch
+   tooltip: mx-tooltip around each focusable element (T22, #902) should show on a real Tab onto mx-select
+firefox: the same rows
+webkit: the same rows
+
+#### R7_tooltip_pseudo_alone: useTooltipBehavior.ts tests the anchor with ':focus-visible' alone
+== chromium: 2 files, 108 passed, 54 failed, 0 skipped
+== firefox: 2 files, 100 passed, 54 failed, 8 skipped
+== webkit: 2 files, 100 passed, 54 failed, 8 skipped
+The rows that fail in Chromium:
+   rich-tooltip: mx-rich-tooltip around each focusable element (#902) should show on a real Tab onto mx-button
+   rich-tooltip: mx-rich-tooltip around each focusable element (#902) should show on a real Tab onto mx-icon-button
+   rich-tooltip: mx-rich-tooltip around each focusable element (#902) should show on a real Tab onto mx-link-button
+   rich-tooltip: mx-rich-tooltip around each focusable element (#902) should show on a real Tab onto mx-link-icon-button
+   rich-tooltip: mx-rich-tooltip around each focusable element (#902) should show on a real Tab onto mx-switch-button
+   rich-tooltip: mx-rich-tooltip around each focusable element (#902) should show on a real Tab onto mx-switch-icon-button
+   rich-tooltip: mx-rich-tooltip around each focusable element (#902) should show on a real Tab onto mx-split-button
+   rich-tooltip: mx-rich-tooltip around each focusable element (#902) should show on a real Tab onto mx-fab
+   rich-tooltip: mx-rich-tooltip around each focusable element (#902) should show on a real Tab onto mx-link-fab
+   rich-tooltip: mx-rich-tooltip around each focusable element (#902) should show on a real Tab onto mx-navigation-item
+   rich-tooltip: mx-rich-tooltip around each focusable element (#902) should show on a real Tab onto mx-search-bar
+   rich-tooltip: mx-rich-tooltip around each focusable element (#902) should show on a real Tab onto mx-button-card
+   rich-tooltip: mx-rich-tooltip around each focusable element (#902) should show on a real Tab onto mx-link-card
+   rich-tooltip: mx-rich-tooltip around each focusable element (#902) should show on a real Tab onto mx-assist-chip
+   rich-tooltip: mx-rich-tooltip around each focusable element (#902) should show on a real Tab onto mx-filter-chip
+   rich-tooltip: mx-rich-tooltip around each focusable element (#902) should show on a real Tab onto mx-suggestion-chip
+   rich-tooltip: mx-rich-tooltip around each focusable element (#902) should show on a real Tab onto mx-input-chip
+   rich-tooltip: mx-rich-tooltip around each focusable element (#902) should show on a real Tab onto mx-list-button-item
+   rich-tooltip: mx-rich-tooltip around each focusable element (#902) should show on a real Tab onto mx-list-link-item
+   rich-tooltip: mx-rich-tooltip around each focusable element (#902) should show on a real Tab onto mx-slider
+   rich-tooltip: mx-rich-tooltip around each focusable element (#902) should show on a real Tab onto mx-tab
+   rich-tooltip: mx-rich-tooltip around each focusable element (#902) should show on a real Tab onto mx-link-tab
+   rich-tooltip: mx-rich-tooltip around each focusable element (#902) should show on a real Tab onto mx-text-field
+   rich-tooltip: mx-rich-tooltip around each focusable element (#902) should show on a real Tab onto mx-multiline-text-field
+   rich-tooltip: mx-rich-tooltip focus order (T14) should reach the anchor, the two actions and the page button by Tab, and stay open until 1500 ms after focus leaves
+   rich-tooltip: mx-rich-tooltip focus order (T14) should go back the same way by Shift+Tab
+   rich-tooltip: mx-rich-tooltip focus order (T14) should close on Escape on an action and focus the anchor
+   rich-tooltip: mx-rich-tooltip focus order (T14) should focus the anchor on close() with focus on an action
+   rich-tooltip: mx-rich-tooltip focus order (T14) should focus the anchor when a plain tooltip that opens on hover closes it with focus on an action
+   tooltip: mx-tooltip on focus (T9, T20) should show at once on a real Tab onto an mx-icon-button
+   tooltip: mx-tooltip around each focusable element (T22, #902) should show on a real Tab onto mx-button
+   tooltip: mx-tooltip around each focusable element (T22, #902) should show on a real Tab onto mx-icon-button
+   tooltip: mx-tooltip around each focusable element (T22, #902) should show on a real Tab onto mx-link-button
+   tooltip: mx-tooltip around each focusable element (T22, #902) should show on a real Tab onto mx-link-icon-button
+   tooltip: mx-tooltip around each focusable element (T22, #902) should show on a real Tab onto mx-switch-button
+   tooltip: mx-tooltip around each focusable element (T22, #902) should show on a real Tab onto mx-switch-icon-button
+   tooltip: mx-tooltip around each focusable element (T22, #902) should show on a real Tab onto mx-split-button
+   tooltip: mx-tooltip around each focusable element (T22, #902) should show on a real Tab onto mx-fab
+   tooltip: mx-tooltip around each focusable element (T22, #902) should show on a real Tab onto mx-link-fab
+   tooltip: mx-tooltip around each focusable element (T22, #902) should show on a real Tab onto mx-navigation-item
+   tooltip: mx-tooltip around each focusable element (T22, #902) should show on a real Tab onto mx-search-bar
+   tooltip: mx-tooltip around each focusable element (T22, #902) should show on a real Tab onto mx-button-card
+   tooltip: mx-tooltip around each focusable element (T22, #902) should show on a real Tab onto mx-link-card
+   tooltip: mx-tooltip around each focusable element (T22, #902) should show on a real Tab onto mx-assist-chip
+   tooltip: mx-tooltip around each focusable element (T22, #902) should show on a real Tab onto mx-filter-chip
+   tooltip: mx-tooltip around each focusable element (T22, #902) should show on a real Tab onto mx-suggestion-chip
+   tooltip: mx-tooltip around each focusable element (T22, #902) should show on a real Tab onto mx-input-chip
+   tooltip: mx-tooltip around each focusable element (T22, #902) should show on a real Tab onto mx-list-button-item
+   tooltip: mx-tooltip around each focusable element (T22, #902) should show on a real Tab onto mx-list-link-item
+   tooltip: mx-tooltip around each focusable element (T22, #902) should show on a real Tab onto mx-slider
+   tooltip: mx-tooltip around each focusable element (T22, #902) should show on a real Tab onto mx-tab
+   tooltip: mx-tooltip around each focusable element (T22, #902) should show on a real Tab onto mx-link-tab
+   tooltip: mx-tooltip around each focusable element (T22, #902) should show on a real Tab onto mx-text-field
+   tooltip: mx-tooltip around each focusable element (T22, #902) should show on a real Tab onto mx-multiline-text-field
+firefox: the same rows
+webkit: the same rows

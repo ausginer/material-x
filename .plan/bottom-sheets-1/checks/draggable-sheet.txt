@@ -1,0 +1,138 @@
+Readings for the bottom sheets plan (#682) after P1: mx-bottom-sheet's drag as a behavior on @ydinjs/drag's draggable.
+Taken by the architect on 2026-12-20 in slot g, on material-x/bottom-sheets-1 at 7a9001b10, after `aube exec just build`
+in packages/drag. "P1" is the element at 7a9001b10; "on draggable" is probes/draggable-sheet/bottom-sheet.ts copied
+to packages/material-x/src/bottom-sheet/bottom-sheet.ts for the run, then restored with git checkout. The behavior uses
+the kernel's default threshold, 8px.
+
+== Size: aube exec just size --json, from packages/material-x, Brotli bytes ==
+
+Row                         P1      on draggable   no sheet (its files.json entry removed for the run)
+bottom-sheet/bottom-sheet   3947    5837           -
+complete                    56676   56573          55433
+dialog/dialog               3721    3721           3721
+list/sortable-list          10613   10613          10613
+
+P1's report read 3906 and 56520 on its commit's tree; the readings above are this run's, on one tree, with drag rebuilt.
+P1's two readings repeated exactly in a second run. The sheet's entry grows by 1890 B. complete shrinks by 103 B: it
+already holds draggable through list/sortable-list. The sheet adds 1243 B to complete as P1 and 1140 B on draggable.
+
+== drag's kernel, and what a gesture layer without the operation's parts would weigh ==
+
+A scratch copy of packages/drag's emitted draggable.js, fault.js, kernel/ and shared/focus.js, bundled from draggable.js
+by rolldown with minify, Brotli quality 11. Removed in the cut copy: Session's #requestVerdict (a drop always skips),
+the focus record and its restore (focusedWithin, restoreFocus and their calls), the verdict's abort, and Gesture's
+#command (no keyboard operation).
+
+draggable alone, as built           6531 B minified   2150 B Brotli   (drag's bench row "draggable alone" ceiling: 2142)
+draggable without those parts       5486 B minified   1823 B Brotli   (-327 B)
+draggable with Drag.timeStamp       6633 B minified   2179 B Brotli   (+29 B; drag:DRD-83's estimate)
+
+The last copy writes `timeStamp` where the session writes `x` and `y` (the press, each move, the release), and passes
+the press's or the key's `timeStamp` from Gesture's #open to the Session's constructor. An estimate on emitted code,
+not drag's size instrument.
+
+== P1's drag probe (probes/drag.ts), on draggable ==
+
+Every line matches P1's checks/drag.txt in the three engines. Output:
+
+chromium 158.0.8127.18
+  press: open true, expanded true, height 728, events [change]
+  scroll, mouse: page at 300, open true, expanded false, height 358, events []
+  scroll, touch: page at 300, open true, expanded false, height 358, events []
+  tap: open true, expanded true, height 728, events [change]
+  release, collapsed, down 150px, slow: open true, expanded false, height 400, events []
+  release, collapsed, down 190px, slow: open true, expanded false, height 400, events []
+  release, collapsed, down 220px, slow: open false, expanded false, height 0, events [cancel, close]
+  release, collapsed, down 80px, fast: open false, expanded false, height 0, events [cancel, close]
+  release, collapsed, up 100px, slow: open true, expanded false, height 400, events []
+  release, expanded, down 150px, slow: open true, expanded true, height 728, events []
+  release, expanded, down 200px, slow: open true, expanded false, height 400, events [change]
+  release, expanded, down 400px, slow: open true, expanded false, height 400, events [change]
+  release, expanded, down 150px, fast: open true, expanded false, height 400, events [change]
+  release, expanded, down 420px, fast: open false, expanded false, height 0, events [cancel, close]
+firefox 159.0
+  press: open true, expanded true, height 728, events [change]
+  scroll, mouse: page at 300, open true, expanded false, height 358, events []
+  scroll, touch: not given by the driver
+  tap: open true, expanded true, height 728, events [change]
+  release, collapsed, down 150px, slow: open true, expanded false, height 400, events []
+  release, collapsed, down 190px, slow: open true, expanded false, height 400, events []
+  release, collapsed, down 220px, slow: open false, expanded false, height 0, events [cancel, close]
+  release, collapsed, down 80px, fast: open false, expanded false, height 0, events [cancel, close]
+  release, collapsed, up 100px, slow: open true, expanded false, height 400, events []
+  release, expanded, down 150px, slow: open true, expanded true, height 728, events []
+  release, expanded, down 200px, slow: open true, expanded false, height 400, events [change]
+  release, expanded, down 400px, slow: open true, expanded false, height 400, events [change]
+  release, expanded, down 150px, fast: open true, expanded false, height 400, events [change]
+  release, expanded, down 420px, fast: open false, expanded false, height 0, events [cancel, close]
+webkit 27.2
+  press: open true, expanded true, height 728, events [change]
+  scroll, mouse: page at 300, open true, expanded false, height 358, events []
+  scroll, touch: not given by the driver
+  tap: open true, expanded true, height 728, events [change]
+  release, collapsed, down 150px, slow: open true, expanded false, height 400, events []
+  release, collapsed, down 190px, slow: open true, expanded false, height 400, events []
+  release, collapsed, down 220px, slow: open false, expanded false, height 0, events [cancel, close]
+  release, collapsed, down 80px, fast: open false, expanded false, height 0, events [cancel, close]
+  release, collapsed, up 100px, slow: open true, expanded false, height 400, events []
+  release, expanded, down 150px, slow: open true, expanded true, height 728, events []
+  release, expanded, down 200px, slow: open true, expanded false, height 400, events [change]
+  release, expanded, down 400px, slow: open true, expanded false, height 400, events [change]
+  release, expanded, down 150px, fast: open true, expanded false, height 400, events [change]
+  release, expanded, down 420px, fast: open false, expanded false, height 0, events [cancel, close]
+
+== The readings where the two may differ (probes/draggable-sheet/extra.ts) ==
+
+P1:
+
+chromium 158.0.8127.18
+  escape, dragging: after Escape open false, expanded false, height 0, events [cancel, close]; after the release open false, expanded false, height 0, events [cancel, close]
+  escape, pressed: open false, expanded true, height 0, events [cancel, close, change]
+  sideways 6px: open true, expanded true, height 728, events [change]
+  sideways 10px: open true, expanded true, height 728, events [change]
+  focus: button.handle, open true, expanded false, height 400, events [change]
+firefox 159.0
+  escape, dragging: after Escape open false, expanded false, height 0, events [cancel, close]; after the release open false, expanded false, height 0, events [cancel, close]
+  escape, pressed: open false, expanded true, height 0, events [cancel, close, change]
+  sideways 6px: open true, expanded true, height 728, events [change]
+  sideways 10px: open true, expanded true, height 728, events [change]
+  focus: button.handle, open true, expanded false, height 400, events [change]
+webkit 27.2
+  escape, dragging: after Escape open false, expanded false, height 0, events [cancel, close]; after the release open false, expanded false, height 0, events [cancel, close]
+  escape, pressed: open false, expanded true, height 0, events [cancel, close, change]
+  sideways 6px: open true, expanded true, height 728, events [change]
+  sideways 10px: open true, expanded true, height 728, events [change]
+  focus: button.handle, open true, expanded false, height 400, events [change]
+
+On draggable:
+
+chromium 158.0.8127.18
+  escape, dragging: after Escape open true, expanded false, height 350, events []; after the release open true, expanded false, height 400, events []
+  escape, pressed: open false, expanded false, height 0, events [cancel, close]
+  sideways 6px: open true, expanded true, height 728, events [change]
+  sideways 10px: open true, expanded false, height 400, events []
+  focus: button.handle, open true, expanded false, height 400, events [change]
+firefox 159.0
+  escape, dragging: after Escape open true, expanded false, height 350, events []; after the release open true, expanded false, height 400, events []
+  escape, pressed: open false, expanded false, height 0, events [cancel, close]
+  sideways 6px: open true, expanded true, height 728, events [change]
+  sideways 10px: open true, expanded false, height 400, events []
+  focus: button.handle, open true, expanded false, height 400, events [change]
+webkit 27.2
+  escape, dragging: after Escape open true, expanded false, height 316, events []; after the release open true, expanded false, height 400, events []
+  escape, pressed: open false, expanded false, height 0, events [cancel, close]
+  sideways 6px: open true, expanded true, height 728, events [change]
+  sideways 10px: open true, expanded false, height 400, events []
+  focus: button.handle, open true, expanded false, height 400, events [change]
+
+Notes:
+- escape, dragging: P1 closes the modal sheet on the Escape during the drag. On draggable, the kernel cancels the drag and
+  prevents the key's default, so the sheet returns to its height and stays open.
+- escape, pressed: P1 captures the pointer at the press, so the release's click reaches the handle of the closed sheet and
+  toggles expanded after close (expanded true on a closed sheet). draggable captures at activation, and the click after
+  Escape doesn't reach the handle.
+- sideways: P1's slop is vertical, so a move to the right is a press that toggles at any distance. draggable's threshold
+  is a distance: 6px is a press that toggles, and 10px a drag that settles collapsed, whose click the kernel swallows.
+- Earlier runs of the probe element, not kept: with a threshold of 4px, the release table read as above; with an empty
+  start(), "sideways" settled at the content's height (728, expanded), because the sample that activates reaches start,
+  not move. The probe's start() renders the first position.

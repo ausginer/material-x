@@ -1,0 +1,848 @@
+The witnesses of #1000 r0's repair, read on 2026-12-23 in the development container, on the site built at c0c661a77.
+Each run: SITE, ENGINE and the named variable, NODE_OPTIONS=--import probes/late-frames.mjs.txt, vitest run -c probes/row.config.mjs.txt. The load is probes/load.sh.txt 12 10,11.
+The skipped tests are left out. Other sessions' work ran on the same machine.
+
+Property 1, the delayed unfolding: the rows before the repair fail in the three engines (late-frames.txt, section 3), and the repaired ones pass.
+Property 1, WebKit under the load: the repaired row passes in its three ways, in 3 runs of 3. The row before the repair fails in 8 of 9 cases and not in all 9: in run 3, by a pointer that hovers, it passed. late-frames.txt has two more runs, in which its three ways fail.
+Properties 2 and 3, NEVER=open and NEVER=closed: both rows fail within their time limits, and the first line of each failure lists `extended` at each reading.
+
+======================================================================
+1. The rows before the repair, at a4fc39d7a, in WebKit under the load
+======================================================================
+
+=== webkit, before the repair, under the load, run 1
+
+ × tests/rows/fab-row-before.node.test.ts > #853: the extended FAB opens to the right, to the left and down > should open each FAB to its side, its icon still and nothing else moving, and close it, by a pointer that hovers 19631ms
+   → expected [ { side: 'right', …(7) }, …(2) ] to deeply equal [ { side: 'right', …(7) }, …(2) ]
+ × tests/rows/fab-row-before.node.test.ts > #853: the extended FAB opens to the right, to the left and down > should open each FAB to its side, its icon still and nothing else moving, and close it, by the keyboard 16043ms
+   → expected [ { side: 'right', …(7) }, …(2) ] to deeply equal [ { side: 'right', …(7) }, …(2) ]
+ × tests/rows/fab-row-before.node.test.ts > #853: the extended FAB opens to the right, to the left and down > should open each FAB to its side, its icon still and nothing else moving, and close it, by touch 23393ms
+   → expected [ { side: 'right', …(7) }, …(2) ] to deeply equal [ { side: 'right', …(7) }, …(2) ]
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/rows/fab-row-before.node.test.ts > #853: the extended FAB opens to the right, to the left and down > should open each FAB to its side, its icon still and nothing else moving, and close it, by a pointer that hovers
+AssertionError: expected [ { side: 'right', …(7) }, …(2) ] to deeply equal [ { side: 'right', …(7) }, …(2) ]
+
+- Expected
++ Received
+
+@@ -1,12 +1,12 @@
+  [
+    {
+      "closesAgain": true,
+      "framesWhileOpening": true,
+-     "grows": true,
++     "grows": false,
+      "iconDrift": true,
+-     "labelDrawn": true,
++     "labelDrawn": false,
+      "othersStill": true,
+      "side": "right",
+      "staysAtItsEdges": true,
+    },
+    {
+@@ -20,13 +20,13 @@
+      "staysAtItsEdges": true,
+    },
+    {
+      "closesAgain": true,
+      "framesWhileOpening": true,
+-     "grows": true,
++     "grows": false,
+      "iconDrift": true,
+-     "labelDrawn": true,
++     "labelDrawn": false,
+      "othersStill": true,
+      "side": "down",
+      "staysAtItsEdges": true,
+    },
+  ]
+
+ ❯ tests/rows/fab-row-before.node.test.ts:3955:27
+    3953|           }
+    3954|
+    3955|           expect(results).toEqual(
+       |                           ^
+    3956|             (['right', 'left', 'down'] as const).map((side) => ({
+    3957|               side,
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  tests/rows/fab-row-before.node.test.ts > #853: the extended FAB opens to the right, to the left and down > should open each FAB to its side, its icon still and nothing else moving, and close it, by the keyboard
+AssertionError: expected [ { side: 'right', …(7) }, …(2) ] to deeply equal [ { side: 'right', …(7) }, …(2) ]
+
+- Expected
++ Received
+
+@@ -1,29 +1,29 @@
+  [
+    {
+-     "closesAgain": true,
+-     "framesWhileOpening": true,
++     "closesAgain": false,
++     "framesWhileOpening": false,
+      "grows": true,
+      "iconDrift": true,
+      "labelDrawn": true,
+      "othersStill": true,
+      "side": "right",
+      "staysAtItsEdges": true,
+    },
+    {
+      "closesAgain": true,
+-     "framesWhileOpening": true,
++     "framesWhileOpening": false,
+      "grows": true,
+      "iconDrift": true,
+      "labelDrawn": true,
+      "othersStill": true,
+      "side": "left",
+      "staysAtItsEdges": true,
+    },
+    {
+-     "closesAgain": true,
+-     "framesWhileOpening": true,
++     "closesAgain": false,
++     "framesWhileOpening": false,
+      "grows": true,
+      "iconDrift": true,
+      "labelDrawn": true,
+      "othersStill": true,
+      "side": "down",
+
+ ❯ tests/rows/fab-row-before.node.test.ts:3955:27
+    3953|           }
+    3954|
+    3955|           expect(results).toEqual(
+       |                           ^
+    3956|             (['right', 'left', 'down'] as const).map((side) => ({
+    3957|               side,
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  tests/rows/fab-row-before.node.test.ts > #853: the extended FAB opens to the right, to the left and down > should open each FAB to its side, its icon still and nothing else moving, and close it, by touch
+AssertionError: expected [ { side: 'right', …(7) }, …(2) ] to deeply equal [ { side: 'right', …(7) }, …(2) ]
+
+- Expected
++ Received
+
+@@ -1,28 +1,28 @@
+  [
+    {
+-     "closesAgain": true,
++     "closesAgain": false,
+      "framesWhileOpening": true,
+      "grows": true,
+      "iconDrift": true,
+      "labelDrawn": true,
+      "othersStill": true,
+      "side": "right",
+      "staysAtItsEdges": true,
+    },
+    {
+-     "closesAgain": true,
++     "closesAgain": false,
+      "framesWhileOpening": true,
+      "grows": true,
+      "iconDrift": true,
+      "labelDrawn": true,
+      "othersStill": true,
+      "side": "left",
+      "staysAtItsEdges": true,
+    },
+    {
+-     "closesAgain": true,
++     "closesAgain": false,
+      "framesWhileOpening": true,
+      "grows": true,
+      "iconDrift": true,
+      "labelDrawn": true,
+      "othersStill": true,
+
+ ❯ tests/rows/fab-row-before.node.test.ts:3955:27
+    3953|           }
+    3954|
+    3955|           expect(results).toEqual(
+       |                           ^
+    3956|             (['right', 'left', 'down'] as const).map((side) => ({
+    3957|               side,
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+ Test Files  1 failed (1)
+      Tests  3 failed | 197 skipped (200)
+   Duration  85.68s (tests 75%, import 22%, transform 3%)
+
+=== webkit, before the repair, under the load, run 2
+
+ × tests/rows/fab-row-before.node.test.ts > #853: the extended FAB opens to the right, to the left and down > should open each FAB to its side, its icon still and nothing else moving, and close it, by a pointer that hovers 19948ms
+   → expected [ { side: 'right', …(7) }, …(2) ] to deeply equal [ { side: 'right', …(7) }, …(2) ]
+ × tests/rows/fab-row-before.node.test.ts > #853: the extended FAB opens to the right, to the left and down > should open each FAB to its side, its icon still and nothing else moving, and close it, by the keyboard 17673ms
+   → expected [ { side: 'right', …(7) }, …(2) ] to deeply equal [ { side: 'right', …(7) }, …(2) ]
+ × tests/rows/fab-row-before.node.test.ts > #853: the extended FAB opens to the right, to the left and down > should open each FAB to its side, its icon still and nothing else moving, and close it, by touch 24233ms
+   → expected [ { side: 'right', …(7) }, …(2) ] to deeply equal [ { side: 'right', …(7) }, …(2) ]
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/rows/fab-row-before.node.test.ts > #853: the extended FAB opens to the right, to the left and down > should open each FAB to its side, its icon still and nothing else moving, and close it, by a pointer that hovers
+AssertionError: expected [ { side: 'right', …(7) }, …(2) ] to deeply equal [ { side: 'right', …(7) }, …(2) ]
+
+- Expected
++ Received
+
+@@ -18,15 +18,15 @@
+      "othersStill": true,
+      "side": "left",
+      "staysAtItsEdges": true,
+    },
+    {
+-     "closesAgain": true,
++     "closesAgain": false,
+      "framesWhileOpening": true,
+-     "grows": true,
++     "grows": false,
+      "iconDrift": true,
+-     "labelDrawn": true,
++     "labelDrawn": false,
+      "othersStill": true,
+      "side": "down",
+      "staysAtItsEdges": true,
+    },
+  ]
+
+ ❯ tests/rows/fab-row-before.node.test.ts:3955:27
+    3953|           }
+    3954|
+    3955|           expect(results).toEqual(
+       |                           ^
+    3956|             (['right', 'left', 'down'] as const).map((side) => ({
+    3957|               side,
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  tests/rows/fab-row-before.node.test.ts > #853: the extended FAB opens to the right, to the left and down > should open each FAB to its side, its icon still and nothing else moving, and close it, by the keyboard
+AssertionError: expected [ { side: 'right', …(7) }, …(2) ] to deeply equal [ { side: 'right', …(7) }, …(2) ]
+
+- Expected
++ Received
+
+@@ -1,29 +1,29 @@
+  [
+    {
+      "closesAgain": true,
+-     "framesWhileOpening": true,
++     "framesWhileOpening": false,
+      "grows": true,
+      "iconDrift": true,
+      "labelDrawn": true,
+      "othersStill": true,
+      "side": "right",
+      "staysAtItsEdges": true,
+    },
+    {
+-     "closesAgain": true,
+-     "framesWhileOpening": true,
+-     "grows": true,
++     "closesAgain": false,
++     "framesWhileOpening": false,
++     "grows": false,
+      "iconDrift": true,
+      "labelDrawn": true,
+      "othersStill": true,
+      "side": "left",
+      "staysAtItsEdges": true,
+    },
+    {
+      "closesAgain": true,
+-     "framesWhileOpening": true,
++     "framesWhileOpening": false,
+      "grows": true,
+      "iconDrift": true,
+      "labelDrawn": true,
+      "othersStill": true,
+      "side": "down",
+
+ ❯ tests/rows/fab-row-before.node.test.ts:3955:27
+    3953|           }
+    3954|
+    3955|           expect(results).toEqual(
+       |                           ^
+    3956|             (['right', 'left', 'down'] as const).map((side) => ({
+    3957|               side,
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  tests/rows/fab-row-before.node.test.ts > #853: the extended FAB opens to the right, to the left and down > should open each FAB to its side, its icon still and nothing else moving, and close it, by touch
+AssertionError: expected [ { side: 'right', …(7) }, …(2) ] to deeply equal [ { side: 'right', …(7) }, …(2) ]
+
+- Expected
++ Received
+
+@@ -1,18 +1,18 @@
+  [
+    {
+-     "closesAgain": true,
++     "closesAgain": false,
+      "framesWhileOpening": true,
+      "grows": true,
+      "iconDrift": true,
+      "labelDrawn": true,
+      "othersStill": true,
+      "side": "right",
+      "staysAtItsEdges": true,
+    },
+    {
+-     "closesAgain": true,
++     "closesAgain": false,
+      "framesWhileOpening": true,
+      "grows": true,
+      "iconDrift": true,
+      "labelDrawn": true,
+      "othersStill": true,
+
+ ❯ tests/rows/fab-row-before.node.test.ts:3955:27
+    3953|           }
+    3954|
+    3955|           expect(results).toEqual(
+       |                           ^
+    3956|             (['right', 'left', 'down'] as const).map((side) => ({
+    3957|               side,
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+ Test Files  1 failed (1)
+      Tests  3 failed | 197 skipped (200)
+   Duration  86.22s (tests 78%, import 20%, transform 1%)
+
+=== webkit, before the repair, under the load, run 3
+
+ ✓ tests/rows/fab-row-before.node.test.ts > #853: the extended FAB opens to the right, to the left and down > should open each FAB to its side, its icon still and nothing else moving, and close it, by a pointer that hovers 15953ms
+ × tests/rows/fab-row-before.node.test.ts > #853: the extended FAB opens to the right, to the left and down > should open each FAB to its side, its icon still and nothing else moving, and close it, by the keyboard 16353ms
+   → expected [ { side: 'right', …(7) }, …(2) ] to deeply equal [ { side: 'right', …(7) }, …(2) ]
+ × tests/rows/fab-row-before.node.test.ts > #853: the extended FAB opens to the right, to the left and down > should open each FAB to its side, its icon still and nothing else moving, and close it, by touch 26021ms
+   → expected [ { side: 'right', …(7) }, …(2) ] to deeply equal [ { side: 'right', …(7) }, …(2) ]
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/rows/fab-row-before.node.test.ts > #853: the extended FAB opens to the right, to the left and down > should open each FAB to its side, its icon still and nothing else moving, and close it, by the keyboard
+AssertionError: expected [ { side: 'right', …(7) }, …(2) ] to deeply equal [ { side: 'right', …(7) }, …(2) ]
+
+- Expected
++ Received
+
+  [
+    {
+-     "closesAgain": true,
++     "closesAgain": false,
+      "framesWhileOpening": true,
+      "grows": true,
+      "iconDrift": true,
+      "labelDrawn": true,
+      "othersStill": true,
+      "side": "right",
+      "staysAtItsEdges": true,
+    },
+    {
+      "closesAgain": true,
+-     "framesWhileOpening": true,
++     "framesWhileOpening": false,
+      "grows": true,
+      "iconDrift": true,
+      "labelDrawn": true,
+      "othersStill": true,
+      "side": "left",
+      "staysAtItsEdges": true,
+    },
+    {
+      "closesAgain": true,
+-     "framesWhileOpening": true,
+-     "grows": true,
++     "framesWhileOpening": false,
++     "grows": false,
+      "iconDrift": true,
+-     "labelDrawn": true,
++     "labelDrawn": false,
+      "othersStill": true,
+      "side": "down",
+      "staysAtItsEdges": true,
+    },
+  ]
+
+ ❯ tests/rows/fab-row-before.node.test.ts:3955:27
+    3953|           }
+    3954|
+    3955|           expect(results).toEqual(
+       |                           ^
+    3956|             (['right', 'left', 'down'] as const).map((side) => ({
+    3957|               side,
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  tests/rows/fab-row-before.node.test.ts > #853: the extended FAB opens to the right, to the left and down > should open each FAB to its side, its icon still and nothing else moving, and close it, by touch
+AssertionError: expected [ { side: 'right', …(7) }, …(2) ] to deeply equal [ { side: 'right', …(7) }, …(2) ]
+
+- Expected
++ Received
+
+@@ -1,28 +1,28 @@
+  [
+    {
+-     "closesAgain": true,
++     "closesAgain": false,
+      "framesWhileOpening": true,
+      "grows": true,
+      "iconDrift": true,
+      "labelDrawn": true,
+      "othersStill": true,
+      "side": "right",
+      "staysAtItsEdges": true,
+    },
+    {
+-     "closesAgain": true,
++     "closesAgain": false,
+      "framesWhileOpening": true,
+      "grows": true,
+      "iconDrift": true,
+      "labelDrawn": true,
+      "othersStill": true,
+      "side": "left",
+      "staysAtItsEdges": true,
+    },
+    {
+-     "closesAgain": true,
++     "closesAgain": false,
+      "framesWhileOpening": true,
+      "grows": true,
+      "iconDrift": true,
+      "labelDrawn": true,
+      "othersStill": true,
+
+ ❯ tests/rows/fab-row-before.node.test.ts:3955:27
+    3953|           }
+    3954|
+    3955|           expect(results).toEqual(
+       |                           ^
+    3956|             (['right', 'left', 'down'] as const).map((side) => ({
+    3957|               side,
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 1 passed | 197 skipped (200)
+   Duration  83.23s (tests 76%, import 23%, transform 1%)
+
+
+======================================================================
+2. The repaired rows
+======================================================================
+
+=== chromium, repaired, nothing changed
+
+ ✓ tests/rows/components.node.test.ts > #853: the extended FAB opens to the right, to the left and down > should open each FAB to its side, its icon still and nothing else moving, and close it, by a pointer that hovers 3506ms
+ ✓ tests/rows/components.node.test.ts > #853: the extended FAB opens to the right, to the left and down > should open each FAB to its side, its icon still and nothing else moving, and close it, by the keyboard 3782ms
+ ✓ tests/rows/components.node.test.ts > #853: the extended FAB opens to the right, to the left and down > should open each FAB to its side, its icon still and nothing else moving, and close it, by touch 3418ms
+ ✓ tests/rows/components.node.test.ts > #853: the extended FAB opens to the right, to the left and down > should open each FAB to its side, its icon still and nothing else moving, and close it, by a pen that hovers 3051ms
+ ✓ tests/rows/components.node.test.ts > #853: the extended FAB opens to the right, to the left and down > should open each FAB to its side, its icon still and nothing else moving, and close it, by a pen that can't hover 3248ms
+ ✓ tests/rows/components.node.test.ts > #853: the extended FAB opens to the right, to the left and down > should open each FAB after a mouse is released over it, by a press beside it, a press on it that slips off and back, and a press on it released outside, and close it after the mouse leaves, with a click between 23992ms
+
+ Test Files  1 passed (1)
+      Tests  6 passed | 194 skipped (200)
+   Duration  45.02s (tests 93%, import 6%, transform 1%)
+
+=== chromium, repaired, DELAY=1500
+
+ ✓ tests/rows/components.node.test.ts > #853: the extended FAB opens to the right, to the left and down > should open each FAB to its side, its icon still and nothing else moving, and close it, by a pointer that hovers 10724ms
+ ✓ tests/rows/components.node.test.ts > #853: the extended FAB opens to the right, to the left and down > should open each FAB to its side, its icon still and nothing else moving, and close it, by the keyboard 13292ms
+ ✓ tests/rows/components.node.test.ts > #853: the extended FAB opens to the right, to the left and down > should open each FAB to its side, its icon still and nothing else moving, and close it, by touch 10328ms
+ ✓ tests/rows/components.node.test.ts > #853: the extended FAB opens to the right, to the left and down > should open each FAB to its side, its icon still and nothing else moving, and close it, by a pen that hovers 10024ms
+ ✓ tests/rows/components.node.test.ts > #853: the extended FAB opens to the right, to the left and down > should open each FAB to its side, its icon still and nothing else moving, and close it, by a pen that can't hover 10459ms
+ ✓ tests/rows/components.node.test.ts > #853: the extended FAB opens to the right, to the left and down > should open each FAB after a mouse is released over it, by a press beside it, a press on it that slips off and back, and a press on it released outside, and close it after the mouse leaves, with a click between 76621ms
+
+ Test Files  1 passed (1)
+      Tests  6 passed | 194 skipped (200)
+   Duration  135.35s (tests 98%, import 2%)
+
+=== chromium, repaired, STOP=1500
+
+ ✓ tests/rows/components.node.test.ts > #853: the extended FAB opens to the right, to the left and down > should open each FAB to its side, its icon still and nothing else moving, and close it, by a pointer that hovers 5239ms
+ ✓ tests/rows/components.node.test.ts > #853: the extended FAB opens to the right, to the left and down > should open each FAB to its side, its icon still and nothing else moving, and close it, by the keyboard 6938ms
+ ✓ tests/rows/components.node.test.ts > #853: the extended FAB opens to the right, to the left and down > should open each FAB to its side, its icon still and nothing else moving, and close it, by touch 5713ms
+ ✓ tests/rows/components.node.test.ts > #853: the extended FAB opens to the right, to the left and down > should open each FAB to its side, its icon still and nothing else moving, and close it, by a pen that hovers 4764ms
+ ✓ tests/rows/components.node.test.ts > #853: the extended FAB opens to the right, to the left and down > should open each FAB to its side, its icon still and nothing else moving, and close it, by a pen that can't hover 5199ms
+ ✓ tests/rows/components.node.test.ts > #853: the extended FAB opens to the right, to the left and down > should open each FAB after a mouse is released over it, by a press beside it, a press on it that slips off and back, and a press on it released outside, and close it after the mouse leaves, with a click between 37421ms
+
+ Test Files  1 passed (1)
+      Tests  6 passed | 194 skipped (200)
+   Duration  69.52s (tests 95%, import 4%)
+
+=== chromium, repaired, STOP_PEN=1500
+
+ ✓ tests/rows/components.node.test.ts > #853: the extended FAB opens to the right, to the left and down > should open each FAB to its side, its icon still and nothing else moving, and close it, by a pen that can't hover 6110ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed | 199 skipped (200)
+   Duration  11.56s (tests 63%, import 35%, transform 2%)
+
+=== chromium, repaired, NEVER=open
+
+ × tests/rows/components.node.test.ts > #853: the extended FAB opens to the right, to the left and down > should open each FAB to its side, its icon still and nothing else moving, and close it, by a pointer that hovers 18085ms
+   → `extended` at each reading: right: closed, closed, closed; left: closed, closed, closed; down: closed, closed, closed: expected [ { side: 'right', …(8) }, …(2) ] to deeply equal [ { side: 'right', …(8) }, …(2) ]
+ × tests/rows/components.node.test.ts > #853: the extended FAB opens to the right, to the left and down > should open each FAB to its side, its icon still and nothing else moving, and close it, by the keyboard 16427ms
+   → `extended` at each reading: right: closed, closed, closed; left: closed, closed, closed; down: closed, closed, closed: expected [ { side: 'right', …(8) }, …(2) ] to deeply equal [ { side: 'right', …(8) }, …(2) ]
+ × tests/rows/components.node.test.ts > #853: the extended FAB opens to the right, to the left and down > should open each FAB to its side, its icon still and nothing else moving, and close it, by touch 17669ms
+   → `extended` at each reading: right: closed, closed, closed; left: closed, closed, closed; down: closed, closed, closed: expected [ { side: 'right', …(8) }, …(2) ] to deeply equal [ { side: 'right', …(8) }, …(2) ]
+ × tests/rows/components.node.test.ts > #853: the extended FAB opens to the right, to the left and down > should open each FAB to its side, its icon still and nothing else moving, and close it, by a pen that hovers 17852ms
+   → `extended` at each reading: right: closed, closed, closed; left: closed, closed, closed; down: closed, closed, closed: expected [ { side: 'right', …(8) }, …(2) ] to deeply equal [ { side: 'right', …(8) }, …(2) ]
+ × tests/rows/components.node.test.ts > #853: the extended FAB opens to the right, to the left and down > should open each FAB to its side, its icon still and nothing else moving, and close it, by a pen that can't hover 17519ms
+   → `extended` at each reading: right: closed, closed, closed; left: closed, closed, closed; down: closed, closed, closed: expected [ { side: 'right', …(8) }, …(2) ] to deeply equal [ { side: 'right', …(8) }, …(2) ]
+ × tests/rows/components.node.test.ts > #853: the extended FAB opens to the right, to the left and down > should open each FAB after a mouse is released over it, by a press beside it, a press on it that slips off and back, and a press on it released outside, and close it after the mouse leaves, with a click between 17137ms
+   → `extended` at each reading: closed, closed, closed, closed, closed, closed: expected { side: 'right', way: 'beside', …(10) } to deeply equal { side: 'right', way: 'beside', …(10) }
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 6 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/rows/components.node.test.ts > #853: the extended FAB opens to the right, to the left and down > should open each FAB to its side, its icon still and nothing else moving, and close it, by a pointer that hovers
+ FAIL  tests/rows/components.node.test.ts > #853: the extended FAB opens to the right, to the left and down > should open each FAB to its side, its icon still and nothing else moving, and close it, by the keyboard
+ FAIL  tests/rows/components.node.test.ts > #853: the extended FAB opens to the right, to the left and down > should open each FAB to its side, its icon still and nothing else moving, and close it, by touch
+ FAIL  tests/rows/components.node.test.ts > #853: the extended FAB opens to the right, to the left and down > should open each FAB to its side, its icon still and nothing else moving, and close it, by a pen that hovers
+ FAIL  tests/rows/components.node.test.ts > #853: the extended FAB opens to the right, to the left and down > should open each FAB to its side, its icon still and nothing else moving, and close it, by a pen that can't hover
+AssertionError: `extended` at each reading: right: closed, closed, closed; left: closed, closed, closed; down: closed, closed, closed: expected [ { side: 'right', …(8) }, …(2) ] to deeply equal [ { side: 'right', …(8) }, …(2) ]
+
+- Expected
++ Received
+
+  [
+    {
+      "closesAgain": true,
+-     "extended": "closed, open, closed",
++     "extended": "closed, closed, closed",
+      "framesWhileOpening": true,
+-     "grows": true,
++     "grows": false,
+      "iconDrift": true,
+-     "labelDrawn": true,
++     "labelDrawn": false,
+      "othersStill": true,
+      "side": "right",
+      "staysAtItsEdges": true,
+    },
+    {
+      "closesAgain": true,
+-     "extended": "closed, open, closed",
++     "extended": "closed, closed, closed",
+      "framesWhileOpening": true,
+-     "grows": true,
++     "grows": false,
+      "iconDrift": true,
+-     "labelDrawn": true,
++     "labelDrawn": false,
+      "othersStill": true,
+      "side": "left",
+      "staysAtItsEdges": true,
+    },
+    {
+      "closesAgain": true,
+-     "extended": "closed, open, closed",
++     "extended": "closed, closed, closed",
+      "framesWhileOpening": true,
+-     "grows": true,
++     "grows": false,
+      "iconDrift": true,
+-     "labelDrawn": true,
++     "labelDrawn": false,
+      "othersStill": true,
+      "side": "down",
+      "staysAtItsEdges": true,
+    },
+  ]
+
+ ❯ tests/rows/components.node.test.ts:4000:13
+    3998|               .map(({ side, extended }) => `${side}: ${extended}`)
+    3999|               .join('; ')}`,
+    4000|           ).toEqual(
+       |             ^
+    4001|             (['right', 'left', 'down'] as const).map((side) => ({
+    4002|               side,
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/6]⎯
+
+ FAIL  tests/rows/components.node.test.ts > #853: the extended FAB opens to the right, to the left and down > should open each FAB after a mouse is released over it, by a press beside it, a press on it that slips off and back, and a press on it released outside, and close it after the mouse leaves, with a click between
+AssertionError: `extended` at each reading: closed, closed, closed, closed, closed, closed: expected { side: 'right', way: 'beside', …(10) } to deeply equal { side: 'right', way: 'beside', …(10) }
+
+- Expected
++ Received
+
+  {
+    "closedAfterLeaving": true,
+    "closedAfterLeavingAgain": true,
+-   "extended": "closed, open, open, closed, open, closed",
+-   "grows": true,
++   "extended": "closed, closed, closed, closed, closed, closed",
++   "grows": false,
+    "iconDrift": true,
+-   "openAfterClick": true,
+-   "openAfterHoverAndClick": true,
+-   "openAfterRelease": true,
++   "openAfterClick": false,
++   "openAfterHoverAndClick": false,
++   "openAfterRelease": false,
+    "pressedBeside": true,
+    "side": "right",
+    "staysAtItsEdges": true,
+    "way": "beside",
+  }
+
+ ❯ tests/rows/components.node.test.ts:4177:13
+    4175|             },
+    4176|             `\`extended\` at each reading: ${extended}`,
+    4177|           ).toEqual({
+       |             ^
+    4178|             side,
+    4179|             way,
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/6]⎯
+
+ Test Files  1 failed (1)
+      Tests  6 failed | 194 skipped (200)
+   Duration  111.30s (tests 95%, import 4%)
+
+=== chromium, repaired, NEVER=closed
+
+ × tests/rows/components.node.test.ts > #853: the extended FAB opens to the right, to the left and down > should open each FAB to its side, its icon still and nothing else moving, and close it, by a pointer that hovers 18251ms
+   → `extended` at each reading: right: closed, open, open; left: closed, open, open; down: closed, open, open: expected [ { side: 'right', …(8) }, …(2) ] to deeply equal [ { side: 'right', …(8) }, …(2) ]
+ × tests/rows/components.node.test.ts > #853: the extended FAB opens to the right, to the left and down > should open each FAB to its side, its icon still and nothing else moving, and close it, by the keyboard 26924ms
+   → `extended` at each reading: right: closed, open, open; left: open, open, open; down: open, open, open: expected [ { side: 'right', …(8) }, …(2) ] to deeply equal [ { side: 'right', …(8) }, …(2) ]
+ × tests/rows/components.node.test.ts > #853: the extended FAB opens to the right, to the left and down > should open each FAB to its side, its icon still and nothing else moving, and close it, by touch 18092ms
+   → `extended` at each reading: right: closed, open, open; left: closed, open, open; down: closed, open, open: expected [ { side: 'right', …(8) }, …(2) ] to deeply equal [ { side: 'right', …(8) }, …(2) ]
+ × tests/rows/components.node.test.ts > #853: the extended FAB opens to the right, to the left and down > should open each FAB to its side, its icon still and nothing else moving, and close it, by a pen that hovers 18251ms
+   → `extended` at each reading: right: closed, open, open; left: closed, open, open; down: closed, open, open: expected [ { side: 'right', …(8) }, …(2) ] to deeply equal [ { side: 'right', …(8) }, …(2) ]
+ × tests/rows/components.node.test.ts > #853: the extended FAB opens to the right, to the left and down > should open each FAB to its side, its icon still and nothing else moving, and close it, by a pen that can't hover 17986ms
+   → `extended` at each reading: right: closed, open, open; left: closed, open, open; down: closed, open, open: expected [ { side: 'right', …(8) }, …(2) ] to deeply equal [ { side: 'right', …(8) }, …(2) ]
+ × tests/rows/components.node.test.ts > #853: the extended FAB opens to the right, to the left and down > should open each FAB after a mouse is released over it, by a press beside it, a press on it that slips off and back, and a press on it released outside, and close it after the mouse leaves, with a click between 13173ms
+   → `extended` at each reading: closed, open, open, open, open, open: expected { side: 'right', way: 'beside', …(10) } to deeply equal { side: 'right', way: 'beside', …(10) }
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 6 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/rows/components.node.test.ts > #853: the extended FAB opens to the right, to the left and down > should open each FAB to its side, its icon still and nothing else moving, and close it, by a pointer that hovers
+ FAIL  tests/rows/components.node.test.ts > #853: the extended FAB opens to the right, to the left and down > should open each FAB to its side, its icon still and nothing else moving, and close it, by touch
+ FAIL  tests/rows/components.node.test.ts > #853: the extended FAB opens to the right, to the left and down > should open each FAB to its side, its icon still and nothing else moving, and close it, by a pen that hovers
+ FAIL  tests/rows/components.node.test.ts > #853: the extended FAB opens to the right, to the left and down > should open each FAB to its side, its icon still and nothing else moving, and close it, by a pen that can't hover
+AssertionError: `extended` at each reading: right: closed, open, open; left: closed, open, open; down: closed, open, open: expected [ { side: 'right', …(8) }, …(2) ] to deeply equal [ { side: 'right', …(8) }, …(2) ]
+
+- Expected
++ Received
+
+@@ -1,31 +1,31 @@
+  [
+    {
+-     "closesAgain": true,
+-     "extended": "closed, open, closed",
++     "closesAgain": false,
++     "extended": "closed, open, open",
+      "framesWhileOpening": true,
+      "grows": true,
+      "iconDrift": true,
+      "labelDrawn": true,
+      "othersStill": true,
+      "side": "right",
+      "staysAtItsEdges": true,
+    },
+    {
+-     "closesAgain": true,
+-     "extended": "closed, open, closed",
++     "closesAgain": false,
++     "extended": "closed, open, open",
+      "framesWhileOpening": true,
+      "grows": true,
+      "iconDrift": true,
+      "labelDrawn": true,
+      "othersStill": true,
+      "side": "left",
+      "staysAtItsEdges": true,
+    },
+    {
+-     "closesAgain": true,
+-     "extended": "closed, open, closed",
++     "closesAgain": false,
++     "extended": "closed, open, open",
+      "framesWhileOpening": true,
+      "grows": true,
+      "iconDrift": true,
+      "labelDrawn": true,
+      "othersStill": true,
+
+ ❯ tests/rows/components.node.test.ts:4000:13
+    3998|               .map(({ side, extended }) => `${side}: ${extended}`)
+    3999|               .join('; ')}`,
+    4000|           ).toEqual(
+       |             ^
+    4001|             (['right', 'left', 'down'] as const).map((side) => ({
+    4002|               side,
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/6]⎯
+
+ FAIL  tests/rows/components.node.test.ts > #853: the extended FAB opens to the right, to the left and down > should open each FAB to its side, its icon still and nothing else moving, and close it, by the keyboard
+AssertionError: `extended` at each reading: right: closed, open, open; left: open, open, open; down: open, open, open: expected [ { side: 'right', …(8) }, …(2) ] to deeply equal [ { side: 'right', …(8) }, …(2) ]
+
+- Expected
++ Received
+
+@@ -1,33 +1,33 @@
+  [
+    {
+-     "closesAgain": true,
+-     "extended": "closed, open, closed",
++     "closesAgain": false,
++     "extended": "closed, open, open",
+      "framesWhileOpening": true,
+      "grows": true,
+      "iconDrift": true,
+      "labelDrawn": true,
+      "othersStill": true,
+      "side": "right",
+      "staysAtItsEdges": true,
+    },
+    {
+      "closesAgain": true,
+-     "extended": "closed, open, closed",
++     "extended": "open, open, open",
+      "framesWhileOpening": true,
+-     "grows": true,
++     "grows": false,
+      "iconDrift": true,
+      "labelDrawn": true,
+      "othersStill": true,
+      "side": "left",
+      "staysAtItsEdges": true,
+    },
+    {
+      "closesAgain": true,
+-     "extended": "closed, open, closed",
++     "extended": "open, open, open",
+      "framesWhileOpening": true,
+-     "grows": true,
++     "grows": false,
+      "iconDrift": true,
+      "labelDrawn": true,
+      "othersStill": true,
+      "side": "down",
+      "staysAtItsEdges": true,
+
+ ❯ tests/rows/components.node.test.ts:4000:13
+    3998|               .map(({ side, extended }) => `${side}: ${extended}`)
+    3999|               .join('; ')}`,
+    4000|           ).toEqual(
+       |             ^
+    4001|             (['right', 'left', 'down'] as const).map((side) => ({
+    4002|               side,
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/6]⎯
+
+ FAIL  tests/rows/components.node.test.ts > #853: the extended FAB opens to the right, to the left and down > should open each FAB after a mouse is released over it, by a press beside it, a press on it that slips off and back, and a press on it released outside, and close it after the mouse leaves, with a click between
+AssertionError: `extended` at each reading: closed, open, open, open, open, open: expected { side: 'right', way: 'beside', …(10) } to deeply equal { side: 'right', way: 'beside', …(10) }
+
+- Expected
++ Received
+
+@@ -1,9 +1,9 @@
+  {
+-   "closedAfterLeaving": true,
+-   "closedAfterLeavingAgain": true,
+-   "extended": "closed, open, open, closed, open, closed",
++   "closedAfterLeaving": false,
++   "closedAfterLeavingAgain": false,
++   "extended": "closed, open, open, open, open, open",
+    "grows": true,
+    "iconDrift": true,
+    "openAfterClick": true,
+    "openAfterHoverAndClick": true,
+    "openAfterRelease": true,
+
+ ❯ tests/rows/components.node.test.ts:4177:13
+    4175|             },
+    4176|             `\`extended\` at each reading: ${extended}`,
+    4177|           ).toEqual({
+       |             ^
+    4178|             side,
+    4179|             way,
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/6]⎯
+
+ Test Files  1 failed (1)
+      Tests  6 failed | 194 skipped (200)
+   Duration  116.47s (tests 98%, import 2%)
+
+=== firefox, repaired, nothing changed
+
+ ✓ tests/rows/components.node.test.ts > #853: the extended FAB opens to the right, to the left and down > should open each FAB to its side, its icon still and nothing else moving, and close it, by a pointer that hovers 8424ms
+ ✓ tests/rows/components.node.test.ts > #853: the extended FAB opens to the right, to the left and down > should open each FAB to its side, its icon still and nothing else moving, and close it, by the keyboard 4958ms
+ ✓ tests/rows/components.node.test.ts > #853: the extended FAB opens to the right, to the left and down > should open each FAB to its side, its icon still and nothing else moving, and close it, by touch 4874ms
+ ✓ tests/rows/components.node.test.ts > #853: the extended FAB opens to the right, to the left and down > should open each FAB after a mouse is released over it, by a press beside it, a press on it that slips off and back, and a press on it released outside, and close it after the mouse leaves, with a click between 29491ms
+
+ Test Files  1 passed (1)
+      Tests  4 passed | 196 skipped (200)
+   Duration  54.72s (tests 92%, import 7%)
+
+=== firefox, repaired, DELAY=1500
+
+ ✓ tests/rows/components.node.test.ts > #853: the extended FAB opens to the right, to the left and down > should open each FAB to its side, its icon still and nothing else moving, and close it, by a pointer that hovers 17521ms
+ ✓ tests/rows/components.node.test.ts > #853: the extended FAB opens to the right, to the left and down > should open each FAB to its side, its icon still and nothing else moving, and close it, by the keyboard 15459ms
+ ✓ tests/rows/components.node.test.ts > #853: the extended FAB opens to the right, to the left and down > should open each FAB to its side, its icon still and nothing else moving, and close it, by touch 12258ms
+ ✓ tests/rows/components.node.test.ts > #853: the extended FAB opens to the right, to the left and down > should open each FAB after a mouse is released over it, by a press beside it, a press on it that slips off and back, and a press on it released outside, and close it after the mouse leaves, with a click between 79058ms
+
+ Test Files  1 passed (1)
+      Tests  4 passed | 196 skipped (200)
+   Duration  130.91s (tests 97%, import 3%)
+
+=== webkit, repaired, nothing changed
+
+ ✓ tests/rows/components.node.test.ts > #853: the extended FAB opens to the right, to the left and down > should open each FAB to its side, its icon still and nothing else moving, and close it, by a pointer that hovers 7604ms
+ ✓ tests/rows/components.node.test.ts > #853: the extended FAB opens to the right, to the left and down > should open each FAB to its side, its icon still and nothing else moving, and close it, by the keyboard 7911ms
+ ✓ tests/rows/components.node.test.ts > #853: the extended FAB opens to the right, to the left and down > should open each FAB to its side, its icon still and nothing else moving, and close it, by touch 9532ms
+ ✓ tests/rows/components.node.test.ts > #853: the extended FAB opens to the right, to the left and down > should open each FAB after a mouse is released over it, by a press beside it, a press on it that slips off and back, and a press on it released outside, and close it after the mouse leaves, with a click between 42630ms
+
+ Test Files  1 passed (1)
+      Tests  4 passed | 196 skipped (200)
+   Duration  72.46s (tests 95%, import 5%)
+
+=== webkit, repaired, DELAY=1500
+
+ ✓ tests/rows/components.node.test.ts > #853: the extended FAB opens to the right, to the left and down > should open each FAB to its side, its icon still and nothing else moving, and close it, by a pointer that hovers 14283ms
+ ✓ tests/rows/components.node.test.ts > #853: the extended FAB opens to the right, to the left and down > should open each FAB to its side, its icon still and nothing else moving, and close it, by the keyboard 18002ms
+ ✓ tests/rows/components.node.test.ts > #853: the extended FAB opens to the right, to the left and down > should open each FAB to its side, its icon still and nothing else moving, and close it, by touch 15283ms
+ ✓ tests/rows/components.node.test.ts > #853: the extended FAB opens to the right, to the left and down > should open each FAB after a mouse is released over it, by a press beside it, a press on it that slips off and back, and a press on it released outside, and close it after the mouse leaves, with a click between 85292ms
+
+ Test Files  1 passed (1)
+      Tests  4 passed | 196 skipped (200)
+   Duration  138.16s (tests 97%, import 3%)
+
+=== webkit, repaired, under the load, run 1
+
+ ✓ tests/rows/components.node.test.ts > #853: the extended FAB opens to the right, to the left and down > should open each FAB to its side, its icon still and nothing else moving, and close it, by a pointer that hovers 26882ms
+ ✓ tests/rows/components.node.test.ts > #853: the extended FAB opens to the right, to the left and down > should open each FAB to its side, its icon still and nothing else moving, and close it, by the keyboard 27916ms
+ ✓ tests/rows/components.node.test.ts > #853: the extended FAB opens to the right, to the left and down > should open each FAB to its side, its icon still and nothing else moving, and close it, by touch 27652ms
+
+ Test Files  1 passed (1)
+      Tests  3 passed | 197 skipped (200)
+   Duration  108.88s (tests 81%, import 17%, transform 1%)
+
+=== webkit, repaired, under the load, run 2
+
+ ✓ tests/rows/components.node.test.ts > #853: the extended FAB opens to the right, to the left and down > should open each FAB to its side, its icon still and nothing else moving, and close it, by a pointer that hovers 25375ms
+ ✓ tests/rows/components.node.test.ts > #853: the extended FAB opens to the right, to the left and down > should open each FAB to its side, its icon still and nothing else moving, and close it, by the keyboard 28511ms
+ ✓ tests/rows/components.node.test.ts > #853: the extended FAB opens to the right, to the left and down > should open each FAB to its side, its icon still and nothing else moving, and close it, by touch 22460ms
+
+ Test Files  1 passed (1)
+      Tests  3 passed | 197 skipped (200)
+   Duration  102.58s (tests 80%, import 18%, transform 1%)
+
+=== webkit, repaired, under the load, run 3
+
+ ✓ tests/rows/components.node.test.ts > #853: the extended FAB opens to the right, to the left and down > should open each FAB to its side, its icon still and nothing else moving, and close it, by a pointer that hovers 26809ms
+ ✓ tests/rows/components.node.test.ts > #853: the extended FAB opens to the right, to the left and down > should open each FAB to its side, its icon still and nothing else moving, and close it, by the keyboard 26856ms
+ ✓ tests/rows/components.node.test.ts > #853: the extended FAB opens to the right, to the left and down > should open each FAB to its side, its icon still and nothing else moving, and close it, by touch 26098ms
+
+ Test Files  1 passed (1)
+      Tests  3 passed | 197 skipped (200)
+   Duration  106.80s (tests 80%, import 19%, transform 1%)
+

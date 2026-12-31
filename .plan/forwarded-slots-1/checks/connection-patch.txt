@@ -1,0 +1,49 @@
+diff --git a/packages/material-x/src/core/polyfills/has-slotted.ts b/packages/material-x/src/core/polyfills/has-slotted.ts
+index 2a60274e2..bc5572e3b 100644
+--- a/packages/material-x/src/core/polyfills/has-slotted.ts
++++ b/packages/material-x/src/core/polyfills/has-slotted.ts
+@@ -1,3 +1,4 @@
++import { useConnected } from '@ydinjs/core/controllers/useConnected.js';
+ import { internals, type ControlledElement } from '@ydinjs/core/element.js';
+ import { toggleState } from '@ydinjs/core/utils/DOM.js';
+ import { hasSlottedContent } from '../utils/hasSlottedContent.ts';
+@@ -26,8 +27,7 @@ export function useHasSlottedPolyfill(
+ ): void {
+   const innards = internals(host);
+ 
+-  for (const slot of slots) {
+-    slot.addEventListener('slotchange', () => {
++  const mark = (slot: HTMLSlotElement) => {
+       const hasContent = hasSlottedContent(slot);
+ 
+       slot.classList.toggle('has-slotted', hasContent);
+@@ -36,6 +36,7 @@ export function useHasSlottedPolyfill(
+         `has-${slot.name || DEFAULT_SLOT_STATE_NAME}`,
+         hasContent,
+       );
+-    });
+-  }
++  };
++  for (const slot of slots) slot.addEventListener('slotchange', () => { mark(slot); });
++  useConnected(host, () => { for (const slot of slots) mark(slot); });
+ }
+diff --git a/packages/material-x/src/text-field/hooks/useTextFieldARIA.ts b/packages/material-x/src/text-field/hooks/useTextFieldARIA.ts
+index e93bdc7ce..c635f2f64 100644
+--- a/packages/material-x/src/text-field/hooks/useTextFieldARIA.ts
++++ b/packages/material-x/src/text-field/hooks/useTextFieldARIA.ts
+@@ -56,11 +56,13 @@ export function useTextFieldARIA(
+     return name === 'aria-labelledby' ? (value ?? getLabel()) : value;
+   });
+ 
+-  labelSlot.addEventListener('slotchange', () => {
++  const nameIt = () => {
+     if (!host.hasAttribute('aria-labelledby')) {
+       setAttribute(input, 'aria-labelledby', getLabel());
+     }
+-  });
++  };
++  labelSlot.addEventListener('slotchange', nameIt);
++  useConnected(host, nameIt);
+ 
+   for (const slot of supportingSlots) {
+     slot.addEventListener('slotchange', describe);

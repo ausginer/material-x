@@ -1,0 +1,3 @@
+
+import {pw} from './lib.mjs';
+for(const n of ['chromium','firefox','webkit']){const b=await pw[n].launch();const p=await b.newPage();for(const [k,inner] of [['slotted itself','<span class=w>x</span>'],['child of slotted','<span><b class=w>x</b></span>']])for(const outer of [true,false]){await p.setContent('<!doctype html><style>.o{'+(outer?'container-type:inline-size;':'')+'width:480px}.w{color:red}@container (inline-size > 150px){.w{color:lime}}</style><div class=o><div id=h>'+inner+'</div></div><script>h.attachShadow({mode:"open"}).innerHTML="<div style=\'container-type:inline-size;width:100px\'><slot></slot></div>"</script>');console.log(n,k,'page container',outer,await p.evaluate(()=>getComputedStyle(document.querySelector('.w')).color));}await b.close();}

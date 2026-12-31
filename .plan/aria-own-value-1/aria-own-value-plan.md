@@ -165,8 +165,30 @@ It takes these lines of `accessibility.md`, in its own pull request, after #248:
 | --- | --- |
 | 12 | _"applies `aria-disabled`"_ becomes _"gives the anchor its own `aria-disabled`"_ |
 | 14 | The last sentence: _"`aria-checked` is `"false"` from the first render and follows the host's `checked`, unless the host has an `aria-checked`, which comes first (`src/button/SwitchCore.ts`, `packages/core/src/controllers/useARIA.ts`)."_ |
-| 15 | The sentence from _`aria-checked`, the `checked` custom state_: _"The `checked` custom state, the form value and the button's own `aria-checked` change only when the consumer sets `checked`, so assistive technology announces the state that the switch draws, unless the consumer gives the host an `aria-checked` (`src/button/SwitchCore.ts`)."_ |
+| 15 | **Replaced on 2026-12-22 by [the amendment below](#amendment-of-line-15-a-switch-in-a-group).** The sentence from _`aria-checked`, the `checked` custom state_: _"The `checked` custom state, the form value and the button's own `aria-checked` change only when the consumer sets `checked`, so assistive technology announces the state that the switch draws, unless the consumer gives the host an `aria-checked` (`src/button/SwitchCore.ts`)."_ |
 | 16 | _"`useValidatable` writes them to the button directly, so neither state reaches a second node."_ becomes _"`useValidatable` sets them as the button's own values, so neither state reaches a second node. A host's `aria-invalid` or `aria-required` comes first, through `useARIA`."_ |
 | 118 | _"written to the field directly by `useValidatable`"_ becomes _"set as the field's own values by `useValidatable`. A host's `aria-invalid` or `aria-required` comes first, through `useARIA`"_ |
 
 Line 100, the radio's, stays: it has no mirror.
+
+#### Amendment of line 15: a switch in a group
+
+Ruled on 2026-12-22 by an architect, on [reviewer-8](../reviews/project-docs-1/review-claude.md#reviewer-8-c) of #930's review, with the branch at `7ea87f9f6`. **The finding is right, and line 15's words were this plan's error.** Read in `src/button/SwitchCore.ts`:
+
+- **A group sets `checked` too.** While a button group has a `value`, it sets each switch's `checked` when the switch joins and when that `value` changes. When the `value` is removed, the switch that it selected is unchecked.
+- **The form value has a second source, which the finding doesn't name.** It is written again when the switch's own `value` changes.
+
+The switch stays controlled, because the group's `value` is the consumer's state too, as `architecture.md`'s principle says. No behavior changes.
+
+**What the bullet must state:**
+
+1. The `checked` custom state and the button's own `aria-checked` follow the host's `checked`. The form value follows `checked` and the switch's own `value`.
+2. `checked` comes from the consumer: directly, or through the `value` of the button group that holds the switch.
+3. Assistive technology announces the state that the switch draws, unless the consumer gives the host an `aria-checked`.
+4. To toggle the switch, the application answers `change` by setting `checked`, or the group's `value` when the switch is in a group that has one.
+
+**The words,** from _The `checked` custom state_ to the end of the bullet: _"The `checked` custom state and the button's own `aria-checked` follow the host's `checked`, so assistive technology announces the state that the switch draws, unless the consumer gives the host an `aria-checked`. The form value follows `checked` and the switch's own `value`. The consumer sets `checked`, or sets the `value` of the button group that holds the switch, and the group sets `checked` from it (`src/button/SwitchCore.ts`). An application that wants the switch to toggle sets `checked` in a `change` handler, or the group's `value` when the group has one."_
+
+The bullet's first two sentences and line 14 stay.
+
+**Not in the documentation unit:** the JSDoc of `useSwitchBehavior`, from [item 5 of the implementer's list](#the-implementers-list), says that the form value follows `checked` _only_. That is wrong in the same way for the switch's own `value`. It is a comment in a source file, and #930 changes Markdown only.

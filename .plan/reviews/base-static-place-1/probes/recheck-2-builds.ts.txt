@@ -1,0 +1,34 @@
+// The second recheck's probe for #942 r3: the error and the conflict warning in Vite's build after
+// a valid map that has no text for the source of the place. Run from packages/vite-traits-plugin.
+import { mkdtemp, rm, writeFile } from 'node:fs/promises';
+import { join } from 'node:path';
+import { build } from 'vite';
+import { viteTraitsPlugin } from './src/plugin.ts';
+const HEAD = "import { compose, trait, type Composed } from '@ydinjs/core/traits/composition.js';\nimport { AnyElement } from '@ydinjs/core/traits/attribute-traits.js';\n";
+const ERROR = HEAD + "@trait\nexport class Named extends AnyElement {\n  static readonly names: readonly string[] = ['a'];\n}\nclass Base extends HTMLElement {\n  static readonly names: readonly ['a'] = ['a'];\n}\nconst B: Composed<typeof Base, [typeof Named]> = compose(Base);\nexport class C extends B {}\n";
+const WARNING = HEAD + "@trait\nexport class First extends AnyElement { static readonly variant: string = 'a'; }\n@trait\nexport class Second extends AnyElement { static readonly variant: string = 'b'; }\nclass Base extends HTMLElement {}\nconst B: Composed<typeof Base, [typeof First, typeof Second]> = compose(Base);\nexport class C extends B {}\n";
+const dir = await mkdtemp(join(import.meta.dirname, 'gen-'));
+const file = join(dir, 'consumer.ts');
+const CHARS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/';
+const vlq = (n: number) => { let v = n < 0 ? (-n << 1) | 1 : n << 1; let s = ''; do { let d = v & 31; v >>>= 5; if (v) d |= 32; s += CHARS[d]; } while (v); return s; };
+// Each line of the code, by character, at its line plus `down` of source `index`.
+const lines = (code: string, index: number, down: number) => { let src = 0, line = 0, col = 0; return code.split('\n').map((l, i) => { let gen = 0; const out: string[] = []; for (let c = 0; c <= l.length; c++) { out.push(vlq(c - gen) + vlq(index - src) + vlq(i + down - line) + vlq(c - col)); gen = c; src = index; line = i + down; col = c; } return out.join(','); }).join(';'); };
+const FORMS: Record<string, (code: string) => any> = {
+  'no other plugin': () => undefined,
+  'a banner from license.txt with its text, then the module with no text': (code) => ({ code: '/* banner */\n' + code, map: { version: 3, names: [], sources: [join(dir, 'license.txt'), file], sourcesContent: ['banner', null], mappings: 'AAAA;' + lines(code, 1, 0) } }),
+  'the module from 100 lines down in template.txt, with no text': (code) => ({ code, map: { version: 3, names: [], sources: [join(dir, 'template.txt')], mappings: lines(code, 0, 100) } }),
+  'the module from 100 lines down in template.txt, with its text': (code) => ({ code, map: { version: 3, names: [], sources: [join(dir, 'template.txt')], sourcesContent: ['//\n'.repeat(100) + code], mappings: lines(code, 0, 100) } }),
+  'the module with a text that is too short, which is wrong': (code) => ({ code, map: { version: 3, names: [], sources: [file], sourcesContent: ['x'], mappings: lines(code, 0, 0) } }),
+};
+try {
+  for (const [kind, code] of [['error', ERROR], ['warning', WARNING]] as const) for (const [form, change] of Object.entries(FORMS)) {
+    await writeFile(file, code);
+    const warnings: string[] = [];
+    let end = 'the build succeeded';
+    try {
+      await build({ root: dir, configFile: false, logLevel: 'silent', plugins: [{ name: 'before', enforce: 'pre', transform: (c: string, id: string) => id === file ? change(c) : undefined }, viteTraitsPlugin()] as any, build: { write: false, rolldownOptions: { input: file, external: [/^@ydinjs/], onwarn: (x: any) => { warnings.push(x.message.split('\n')[0]); } } } });
+    } catch (e: any) { end = 'the build failed: ' + String(e.message).trim().split('\n').filter(Boolean).slice(0, 3).join(' / '); }
+    console.log(('## the ' + kind + ', ' + form + '\n  ' + end + (warnings.length ? '\n  warned: ' + warnings.join(' | ') : '')).replaceAll(dir, '<dir>'));
+  }
+} finally { await rm(dir, { recursive: true, force: true }); }
+process.exit(0);

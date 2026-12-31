@@ -1,0 +1,611 @@
+MAIN C plain, Escape | {"ok":true,"at":"button#b ring","open":false,"itemFocused":false,"log":[],"inAtToggle":false,"moves":1}
+MAIN C plain, Escape after a press opened it | {"ok":true,"at":"button#b","open":false,"itemFocused":false,"log":[],"inAtToggle":false,"moves":5}
+MAIN C plain, hidePopover | {"ok":true,"at":"button#b","open":false,"itemFocused":false,"log":[],"inAtToggle":false,"moves":1}
+MAIN C plain, Enter | {"ok":true,"at":"button#b","open":false,"itemFocused":false,"log":[],"inAtToggle":false,"moves":1}
+MAIN C plain, press | {"ok":true,"at":"button#b","open":false,"itemFocused":false,"log":[],"inAtToggle":false,"moves":1}
+MAIN C plain, Enter, showModal, then closed | {"ok":false,"at":"body","open":false,"itemFocused":false,"log":["mx-menu-item#a"],"inAtToggle":false,"moves":1}
+MAIN C plain, press, showModal, then closed | {"ok":false,"at":"body","open":false,"itemFocused":false,"log":["mx-menu-item#a ring"],"inAtToggle":false,"moves":1}
+MAIN C plain, press outside on a button | {"ok":false,"at":"button#after","open":false,"itemFocused":false,"log":[],"inAtToggle":false,"moves":1}
+MAIN C plain, Tab | {"ok":false,"at":"button#after ring","open":false,"itemFocused":false,"log":[],"inAtToggle":false,"moves":1}
+MAIN C plain, script focuses #after, hidePopover | {"ok":false,"at":"button#after ring","open":false,"itemFocused":false,"log":[],"inAtToggle":false,"moves":1}
+MAIN C plain, opener disabled, Escape | {"ok":false,"at":"body","open":false,"itemFocused":false,"log":[],"inAtToggle":true,"moves":0}
+MAIN C plain, opener removed, Escape | {"ok":false,"at":"body","open":false,"itemFocused":false,"log":[],"inAtToggle":false,"moves":0}
+NEW  C plain, Escape | {"ok":true,"at":"button#b ring","open":false,"itemFocused":false,"log":[],"inAtToggle":false,"moves":1}
+NEW  C plain, Escape after a press opened it | {"ok":true,"at":"button#b","open":false,"itemFocused":false,"log":[],"inAtToggle":false,"moves":5}
+NEW  C plain, hidePopover | {"ok":true,"at":"button#b","open":false,"itemFocused":false,"log":[],"inAtToggle":false,"moves":1}
+NEW  C plain, Enter | {"ok":true,"at":"button#b ring","open":false,"itemFocused":false,"log":[],"inAtToggle":false,"moves":1}
+NEW  C plain, press | {"ok":true,"at":"button#b ring","open":false,"itemFocused":false,"log":[],"inAtToggle":false,"moves":1}
+NEW  C plain, Enter, showModal, then closed | {"ok":true,"at":"button#b ring","open":false,"itemFocused":false,"log":["button#b ring"],"inAtToggle":false,"moves":3}
+NEW  C plain, press, showModal, then closed | {"ok":true,"at":"button#b ring","open":false,"itemFocused":false,"log":["button#b ring"],"inAtToggle":false,"moves":3}
+NEW  C plain, press outside on a button | {"ok":false,"at":"button#after","open":false,"itemFocused":false,"log":[],"inAtToggle":false,"moves":1}
+NEW  C plain, Tab | {"ok":false,"at":"button#after ring","open":false,"itemFocused":false,"log":[],"inAtToggle":false,"moves":1}
+NEW  C plain, script focuses #after, hidePopover | {"ok":false,"at":"button#after ring","open":false,"itemFocused":false,"log":[],"inAtToggle":false,"moves":1}
+NEW  C plain, opener disabled, Escape | {"ok":false,"at":"body","open":false,"itemFocused":false,"log":[],"inAtToggle":true,"moves":0}
+NEW  C plain, opener removed, Escape | {"ok":false,"at":"body","open":false,"itemFocused":false,"log":[],"inAtToggle":true,"moves":0}
+MAIN C passed on, button outside, Escape | {"ok":false,"at":"body","open":false,"itemFocused":false,"log":[],"inAtToggle":false,"moves":0}
+MAIN C passed on, button outside, Escape after a press opened it | {"ok":false,"at":"body","open":false,"itemFocused":false,"log":[],"inAtToggle":true,"moves":3}
+MAIN C passed on, button outside, hidePopover | {"ok":false,"at":"body","open":false,"itemFocused":false,"log":[],"inAtToggle":true,"moves":0}
+MAIN C passed on, button outside, Enter | {"ok":false,"at":"body","open":false,"itemFocused":false,"log":[],"inAtToggle":true,"moves":0}
+MAIN C passed on, button outside, press | {"ok":false,"at":"body","open":false,"itemFocused":false,"log":[],"inAtToggle":true,"moves":0}
+MAIN C passed on, button outside, Enter, showModal, then closed | {"ok":false,"at":"body","open":false,"itemFocused":false,"log":["mx-menu-item#a"],"inAtToggle":false,"moves":1}
+MAIN C passed on, button outside, press, showModal, then closed | {"ok":false,"at":"body","open":false,"itemFocused":false,"log":["mx-menu-item#a ring"],"inAtToggle":false,"moves":1}
+MAIN C passed on, button outside, press outside on a button | {"ok":false,"at":"button#after","open":false,"itemFocused":false,"log":[],"inAtToggle":false,"moves":1}
+MAIN C passed on, button outside, Tab | {"ok":false,"at":"button#after ring","open":false,"itemFocused":false,"log":[],"inAtToggle":false,"moves":1}
+MAIN C passed on, button outside, script focuses #after, hidePopover | {"ok":false,"at":"button#after ring","open":false,"itemFocused":false,"log":[],"inAtToggle":false,"moves":1}
+MAIN C passed on, button outside, opener disabled, Escape | {"ok":false,"at":"body","open":false,"itemFocused":false,"log":[],"inAtToggle":true,"moves":0}
+MAIN C passed on, button outside, opener removed, Escape | {"ok":false,"at":"body","open":false,"itemFocused":false,"log":[],"inAtToggle":false,"moves":0}
+NEW  C passed on, button outside, Escape | {"ok":true,"at":"button#b ring","open":false,"itemFocused":false,"log":[],"inAtToggle":false,"moves":1}
+NEW  C passed on, button outside, Escape after a press opened it | {"ok":true,"at":"button#b","open":false,"itemFocused":false,"log":[],"inAtToggle":false,"moves":5}
+NEW  C passed on, button outside, hidePopover | {"ok":true,"at":"button#b","open":false,"itemFocused":false,"log":[],"inAtToggle":false,"moves":1}
+NEW  C passed on, button outside, Enter | {"ok":true,"at":"button#b ring","open":false,"itemFocused":false,"log":[],"inAtToggle":false,"moves":1}
+NEW  C passed on, button outside, press | {"ok":true,"at":"button#b ring","open":false,"itemFocused":false,"log":[],"inAtToggle":false,"moves":1}
+NEW  C passed on, button outside, Enter, showModal, then closed | {"ok":true,"at":"button#b ring","open":false,"itemFocused":false,"log":["button#b ring"],"inAtToggle":false,"moves":3}
+NEW  C passed on, button outside, press, showModal, then closed | {"ok":true,"at":"button#b ring","open":false,"itemFocused":false,"log":["button#b ring"],"inAtToggle":false,"moves":3}
+NEW  C passed on, button outside, press outside on a button | {"ok":false,"at":"button#after","open":false,"itemFocused":false,"log":[],"inAtToggle":false,"moves":1}
+NEW  C passed on, button outside, Tab | {"ok":false,"at":"button#after ring","open":false,"itemFocused":false,"log":[],"inAtToggle":false,"moves":1}
+NEW  C passed on, button outside, script focuses #after, hidePopover | {"ok":false,"at":"button#after ring","open":false,"itemFocused":false,"log":[],"inAtToggle":false,"moves":1}
+NEW  C passed on, button outside, opener disabled, Escape | {"ok":false,"at":"body","open":false,"itemFocused":false,"log":[],"inAtToggle":true,"moves":0}
+NEW  C passed on, button outside, opener removed, Escape | {"ok":false,"at":"body","open":false,"itemFocused":false,"log":[],"inAtToggle":true,"moves":0}
+MAIN C passed on, button inside, Escape | {"ok":false,"at":"body","open":false,"itemFocused":false,"log":[],"inAtToggle":true,"moves":0}
+MAIN C passed on, button inside, Escape after a press opened it | {"ok":false,"at":"body","open":false,"itemFocused":false,"log":[],"inAtToggle":true,"moves":3}
+MAIN C passed on, button inside, hidePopover | {"ok":false,"at":"body","open":false,"itemFocused":false,"log":[],"inAtToggle":false,"moves":0}
+MAIN C passed on, button inside, Enter | {"ok":false,"at":"body","open":false,"itemFocused":false,"log":[],"inAtToggle":true,"moves":0}
+MAIN C passed on, button inside, press | {"ok":false,"at":"body","open":false,"itemFocused":false,"log":[],"inAtToggle":true,"moves":0}
+MAIN C passed on, button inside, Enter, showModal, then closed | {"ok":false,"at":"body","open":false,"itemFocused":false,"log":["mx-menu-item#a"],"inAtToggle":false,"moves":1}
+MAIN C passed on, button inside, press, showModal, then closed | {"ok":false,"at":"body","open":false,"itemFocused":false,"log":["mx-menu-item#a ring"],"inAtToggle":false,"moves":1}
+MAIN C passed on, button inside, press outside on a button | {"ok":false,"at":"button#after","open":false,"itemFocused":false,"log":[],"inAtToggle":false,"moves":1}
+MAIN C passed on, button inside, Tab | {"ok":false,"at":"button#after ring","open":false,"itemFocused":false,"log":[],"inAtToggle":false,"moves":1}
+MAIN C passed on, button inside, script focuses #after, hidePopover | {"ok":false,"at":"button#after ring","open":false,"itemFocused":false,"log":[],"inAtToggle":false,"moves":1}
+MAIN C passed on, button inside, opener disabled, Escape | {"ok":false,"at":"body","open":false,"itemFocused":false,"log":[],"inAtToggle":true,"moves":0}
+MAIN C passed on, button inside, opener removed, Escape | {"ok":false,"at":"body","open":false,"itemFocused":false,"log":[],"inAtToggle":true,"moves":0}
+NEW  C passed on, button inside, Escape | {"ok":true,"at":"p-in#f>button#b ring","open":false,"itemFocused":false,"log":[],"inAtToggle":false,"moves":1}
+NEW  C passed on, button inside, Escape after a press opened it | {"ok":true,"at":"p-in#f>button#b","open":false,"itemFocused":false,"log":[],"inAtToggle":false,"moves":5}
+NEW  C passed on, button inside, hidePopover | {"ok":true,"at":"p-in#f>button#b","open":false,"itemFocused":false,"log":[],"inAtToggle":false,"moves":1}
+NEW  C passed on, button inside, Enter | {"ok":true,"at":"p-in#f>button#b ring","open":false,"itemFocused":false,"log":[],"inAtToggle":false,"moves":1}
+NEW  C passed on, button inside, press | {"ok":true,"at":"p-in#f>button#b ring","open":false,"itemFocused":false,"log":[],"inAtToggle":false,"moves":1}
+NEW  C passed on, button inside, Enter, showModal, then closed | {"ok":true,"at":"p-in#f>button#b ring","open":false,"itemFocused":false,"log":["p-in#f>button#b ring"],"inAtToggle":false,"moves":3}
+NEW  C passed on, button inside, press, showModal, then closed | {"ok":true,"at":"p-in#f>button#b ring","open":false,"itemFocused":false,"log":["p-in#f>button#b ring"],"inAtToggle":false,"moves":3}
+NEW  C passed on, button inside, press outside on a button | {"ok":false,"at":"button#after","open":false,"itemFocused":false,"log":[],"inAtToggle":false,"moves":1}
+NEW  C passed on, button inside, Tab | {"ok":false,"at":"button#after ring","open":false,"itemFocused":false,"log":[],"inAtToggle":false,"moves":1}
+NEW  C passed on, button inside, script focuses #after, hidePopover | {"ok":false,"at":"button#after ring","open":false,"itemFocused":false,"log":[],"inAtToggle":false,"moves":1}
+NEW  C passed on, button inside, opener disabled, Escape | {"ok":false,"at":"body","open":false,"itemFocused":false,"log":[],"inAtToggle":true,"moves":0}
+NEW  C passed on, button inside, opener removed, Escape | {"ok":false,"at":"body","open":false,"itemFocused":false,"log":[],"inAtToggle":true,"moves":0}
+MAIN C fallback content, Escape | {"ok":true,"at":"p-fall#f>button#b ring","open":false,"itemFocused":false,"log":[],"inAtToggle":false,"moves":0}
+MAIN C fallback content, Escape after a press opened it | {"ok":true,"at":"p-fall#f>button#b","open":false,"itemFocused":false,"log":[],"inAtToggle":false,"moves":2}
+MAIN C fallback content, hidePopover | {"ok":true,"at":"p-fall#f>button#b","open":false,"itemFocused":false,"log":[],"inAtToggle":false,"moves":0}
+MAIN C fallback content, Enter | {"ok":true,"at":"p-fall#f>button#b","open":false,"itemFocused":false,"log":[],"inAtToggle":false,"moves":0}
+MAIN C fallback content, press | {"ok":true,"at":"p-fall#f>button#b","open":false,"itemFocused":false,"log":[],"inAtToggle":false,"moves":0}
+MAIN C fallback content, Enter, showModal, then closed | {"ok":false,"at":"body","open":false,"itemFocused":false,"log":["p-fall#f>mx-menu-item#a"],"inAtToggle":false,"moves":1}
+MAIN C fallback content, press, showModal, then closed | {"ok":false,"at":"body","open":false,"itemFocused":false,"log":["p-fall#f>mx-menu-item#a ring"],"inAtToggle":false,"moves":1}
+MAIN C fallback content, press outside on a button | {"ok":false,"at":"button#after","open":false,"itemFocused":false,"log":[],"inAtToggle":false,"moves":1}
+MAIN C fallback content, Tab | {"ok":false,"at":"button#after ring","open":false,"itemFocused":false,"log":[],"inAtToggle":false,"moves":1}
+MAIN C fallback content, script focuses #after, hidePopover | {"ok":false,"at":"button#after ring","open":false,"itemFocused":false,"log":[],"inAtToggle":false,"moves":1}
+MAIN C fallback content, opener disabled, Escape | {"ok":false,"at":"body","open":false,"itemFocused":false,"log":[],"inAtToggle":false,"moves":0}
+MAIN C fallback content, opener removed, Escape | {"ok":false,"at":"body","open":false,"itemFocused":false,"log":[],"inAtToggle":true,"moves":0}
+NEW  C fallback content, Escape | {"ok":true,"at":"p-fall#f>button#b ring","open":false,"itemFocused":false,"log":[],"inAtToggle":false,"moves":0}
+NEW  C fallback content, Escape after a press opened it | {"ok":true,"at":"p-fall#f>button#b","open":false,"itemFocused":false,"log":[],"inAtToggle":false,"moves":2}
+NEW  C fallback content, hidePopover | {"ok":true,"at":"p-fall#f>button#b","open":false,"itemFocused":false,"log":[],"inAtToggle":false,"moves":0}
+NEW  C fallback content, Enter | {"ok":true,"at":"p-fall#f>button#b ring","open":false,"itemFocused":false,"log":[],"inAtToggle":false,"moves":0}
+NEW  C fallback content, press | {"ok":true,"at":"p-fall#f>button#b ring","open":false,"itemFocused":false,"log":[],"inAtToggle":false,"moves":0}
+NEW  C fallback content, Enter, showModal, then closed | {"ok":true,"at":"p-fall#f>button#b ring","open":false,"itemFocused":false,"log":["p-fall#f>button#b ring"],"inAtToggle":false,"moves":2}
+NEW  C fallback content, press, showModal, then closed | {"ok":true,"at":"p-fall#f>button#b ring","open":false,"itemFocused":false,"log":["p-fall#f>button#b ring"],"inAtToggle":false,"moves":2}
+NEW  C fallback content, press outside on a button | {"ok":false,"at":"button#after","open":false,"itemFocused":false,"log":[],"inAtToggle":false,"moves":1}
+NEW  C fallback content, Tab | {"ok":false,"at":"button#after ring","open":false,"itemFocused":false,"log":[],"inAtToggle":false,"moves":1}
+NEW  C fallback content, script focuses #after, hidePopover | {"ok":false,"at":"button#after ring","open":false,"itemFocused":false,"log":[],"inAtToggle":false,"moves":1}
+NEW  C fallback content, opener disabled, Escape | {"ok":false,"at":"body","open":false,"itemFocused":false,"log":[],"inAtToggle":true,"moves":0}
+NEW  C fallback content, opener removed, Escape | {"ok":false,"at":"body","open":false,"itemFocused":false,"log":[],"inAtToggle":true,"moves":0}
+MAIN C all in a shadow tree, Escape | {"ok":true,"at":"p-all#f>button#b ring","open":false,"itemFocused":false,"log":[],"inAtToggle":false,"moves":0}
+MAIN C all in a shadow tree, Escape after a press opened it | {"ok":true,"at":"p-all#f>button#b","open":false,"itemFocused":false,"log":[],"inAtToggle":false,"moves":2}
+MAIN C all in a shadow tree, hidePopover | {"ok":true,"at":"p-all#f>button#b","open":false,"itemFocused":false,"log":[],"inAtToggle":false,"moves":0}
+MAIN C all in a shadow tree, Enter | {"ok":true,"at":"p-all#f>button#b","open":false,"itemFocused":false,"log":[],"inAtToggle":false,"moves":0}
+MAIN C all in a shadow tree, press | {"ok":true,"at":"p-all#f>button#b","open":false,"itemFocused":false,"log":[],"inAtToggle":false,"moves":0}
+MAIN C all in a shadow tree, Enter, showModal, then closed | {"ok":false,"at":"body","open":false,"itemFocused":false,"log":["p-all#f>mx-menu-item#a"],"inAtToggle":false,"moves":1}
+MAIN C all in a shadow tree, press, showModal, then closed | {"ok":false,"at":"body","open":false,"itemFocused":false,"log":["p-all#f>mx-menu-item#a ring"],"inAtToggle":false,"moves":1}
+MAIN C all in a shadow tree, press outside on a button | {"ok":false,"at":"button#after","open":false,"itemFocused":false,"log":[],"inAtToggle":false,"moves":1}
+MAIN C all in a shadow tree, Tab | {"ok":false,"at":"button#after ring","open":false,"itemFocused":false,"log":[],"inAtToggle":false,"moves":1}
+MAIN C all in a shadow tree, script focuses #after, hidePopover | {"ok":false,"at":"button#after ring","open":false,"itemFocused":false,"log":[],"inAtToggle":false,"moves":1}
+MAIN C all in a shadow tree, opener disabled, Escape | {"ok":false,"at":"body","open":false,"itemFocused":false,"log":[],"inAtToggle":true,"moves":0}
+MAIN C all in a shadow tree, opener removed, Escape | {"ok":false,"at":"body","open":false,"itemFocused":false,"log":[],"inAtToggle":true,"moves":0}
+NEW  C all in a shadow tree, Escape | {"ok":true,"at":"p-all#f>button#b ring","open":false,"itemFocused":false,"log":[],"inAtToggle":false,"moves":0}
+NEW  C all in a shadow tree, Escape after a press opened it | {"ok":true,"at":"p-all#f>button#b","open":false,"itemFocused":false,"log":[],"inAtToggle":false,"moves":2}
+NEW  C all in a shadow tree, hidePopover | {"ok":true,"at":"p-all#f>button#b","open":false,"itemFocused":false,"log":[],"inAtToggle":false,"moves":0}
+NEW  C all in a shadow tree, Enter | {"ok":true,"at":"p-all#f>button#b ring","open":false,"itemFocused":false,"log":[],"inAtToggle":false,"moves":0}
+NEW  C all in a shadow tree, press | {"ok":true,"at":"p-all#f>button#b ring","open":false,"itemFocused":false,"log":[],"inAtToggle":false,"moves":0}
+NEW  C all in a shadow tree, Enter, showModal, then closed | {"ok":true,"at":"p-all#f>button#b ring","open":false,"itemFocused":false,"log":["p-all#f>button#b ring"],"inAtToggle":false,"moves":2}
+NEW  C all in a shadow tree, press, showModal, then closed | {"ok":true,"at":"p-all#f>button#b ring","open":false,"itemFocused":false,"log":["p-all#f>button#b ring"],"inAtToggle":false,"moves":2}
+NEW  C all in a shadow tree, press outside on a button | {"ok":false,"at":"button#after","open":false,"itemFocused":false,"log":[],"inAtToggle":false,"moves":1}
+NEW  C all in a shadow tree, Tab | {"ok":false,"at":"button#after ring","open":false,"itemFocused":false,"log":[],"inAtToggle":false,"moves":1}
+NEW  C all in a shadow tree, script focuses #after, hidePopover | {"ok":false,"at":"button#after ring","open":false,"itemFocused":false,"log":[],"inAtToggle":false,"moves":1}
+NEW  C all in a shadow tree, opener disabled, Escape | {"ok":false,"at":"body","open":false,"itemFocused":false,"log":[],"inAtToggle":true,"moves":0}
+NEW  C all in a shadow tree, opener removed, Escape | {"ok":false,"at":"body","open":false,"itemFocused":false,"log":[],"inAtToggle":true,"moves":0}
+MAIN C mx-button, passed on, Escape | {"ok":false,"at":"body","open":false,"itemFocused":false,"log":[],"inAtToggle":true,"moves":0}
+MAIN C mx-button, passed on, Escape after a press opened it | {"ok":false,"at":"body","open":false,"itemFocused":false,"log":[],"inAtToggle":true,"moves":3}
+MAIN C mx-button, passed on, hidePopover | {"ok":false,"at":"body","open":false,"itemFocused":false,"log":[],"inAtToggle":true,"moves":0}
+MAIN C mx-button, passed on, Enter | {"ok":false,"at":"body","open":false,"itemFocused":false,"log":[],"inAtToggle":true,"moves":0}
+MAIN C mx-button, passed on, press | {"ok":false,"at":"body","open":false,"itemFocused":false,"log":[],"inAtToggle":true,"moves":0}
+MAIN C mx-button, passed on, Enter, showModal, then closed | {"ok":false,"at":"body","open":false,"itemFocused":false,"log":["mx-menu-item#a"],"inAtToggle":false,"moves":1}
+MAIN C mx-button, passed on, press, showModal, then closed | {"ok":false,"at":"body","open":false,"itemFocused":false,"log":["mx-menu-item#a ring"],"inAtToggle":false,"moves":1}
+MAIN C mx-button, passed on, press outside on a button | {"ok":false,"at":"button#after","open":false,"itemFocused":false,"log":[],"inAtToggle":false,"moves":1}
+MAIN C mx-button, passed on, Tab | {"ok":false,"at":"button#after ring","open":false,"itemFocused":false,"log":[],"inAtToggle":false,"moves":1}
+MAIN C mx-button, passed on, script focuses #after, hidePopover | {"ok":false,"at":"button#after ring","open":false,"itemFocused":false,"log":[],"inAtToggle":false,"moves":1}
+MAIN C mx-button, passed on, opener disabled, Escape | {"ok":false,"at":"body","open":false,"itemFocused":false,"log":[],"inAtToggle":false,"moves":0}
+MAIN C mx-button, passed on, opener removed, Escape | {"ok":false,"at":"body","open":false,"itemFocused":false,"log":[],"inAtToggle":true,"moves":0}
+NEW  C mx-button, passed on, Escape | {"ok":true,"at":"mx-button#b>button ring","open":false,"itemFocused":false,"log":[],"inAtToggle":false,"moves":1}
+NEW  C mx-button, passed on, Escape after a press opened it | {"ok":true,"at":"mx-button#b>button","open":false,"itemFocused":false,"log":[],"inAtToggle":false,"moves":5}
+NEW  C mx-button, passed on, hidePopover | {"ok":true,"at":"mx-button#b>button","open":false,"itemFocused":false,"log":[],"inAtToggle":false,"moves":1}
+NEW  C mx-button, passed on, Enter | {"ok":true,"at":"mx-button#b>button ring","open":false,"itemFocused":false,"log":[],"inAtToggle":false,"moves":1}
+NEW  C mx-button, passed on, press | {"ok":true,"at":"mx-button#b>button ring","open":false,"itemFocused":false,"log":[],"inAtToggle":false,"moves":1}
+NEW  C mx-button, passed on, Enter, showModal, then closed | {"ok":true,"at":"mx-button#b>button ring","open":false,"itemFocused":false,"log":["mx-button#b>button ring"],"inAtToggle":false,"moves":3}
+NEW  C mx-button, passed on, press, showModal, then closed | {"ok":true,"at":"mx-button#b>button ring","open":false,"itemFocused":false,"log":["mx-button#b>button ring"],"inAtToggle":false,"moves":3}
+NEW  C mx-button, passed on, press outside on a button | {"ok":false,"at":"button#after","open":false,"itemFocused":false,"log":[],"inAtToggle":false,"moves":1}
+NEW  C mx-button, passed on, Tab | {"ok":false,"at":"button#after ring","open":false,"itemFocused":false,"log":[],"inAtToggle":false,"moves":1}
+NEW  C mx-button, passed on, script focuses #after, hidePopover | {"ok":false,"at":"button#after ring","open":false,"itemFocused":false,"log":[],"inAtToggle":false,"moves":1}
+NEW  C mx-button, passed on, opener disabled, Escape | {"ok":false,"at":"body","open":false,"itemFocused":false,"log":[],"inAtToggle":true,"moves":0}
+NEW  C mx-button, passed on, opener removed, Escape | {"ok":false,"at":"body","open":false,"itemFocused":false,"log":[],"inAtToggle":true,"moves":0}
+MAIN C split button, passed on, Escape | {"ok":false,"at":"body","open":false,"itemFocused":false,"log":[],"inAtToggle":true,"moves":0}
+MAIN C split button, passed on, Escape after a press opened it | {"ok":false,"at":"body","open":false,"itemFocused":false,"log":[],"inAtToggle":false,"moves":3}
+MAIN C split button, passed on, hidePopover | {"ok":false,"at":"body","open":false,"itemFocused":false,"log":[],"inAtToggle":true,"moves":0}
+MAIN C split button, passed on, Enter | {"ok":false,"at":"body","open":false,"itemFocused":false,"log":[],"inAtToggle":true,"moves":0}
+MAIN C split button, passed on, press | {"ok":false,"at":"body","open":false,"itemFocused":false,"log":[],"inAtToggle":false,"moves":0}
+MAIN C split button, passed on, Enter, showModal, then closed | {"ok":false,"at":"body","open":false,"itemFocused":false,"log":["mx-menu-item#a"],"inAtToggle":false,"moves":1}
+MAIN C split button, passed on, press, showModal, then closed | {"ok":false,"at":"body","open":false,"itemFocused":false,"log":["mx-menu-item#a ring"],"inAtToggle":false,"moves":1}
+MAIN C split button, passed on, press outside on a button | {"ok":false,"at":"button#after","open":false,"itemFocused":false,"log":[],"inAtToggle":false,"moves":1}
+MAIN C split button, passed on, Tab | {"ok":false,"at":"button#after ring","open":false,"itemFocused":false,"log":[],"inAtToggle":false,"moves":1}
+MAIN C split button, passed on, script focuses #after, hidePopover | {"ok":false,"at":"button#after ring","open":false,"itemFocused":false,"log":[],"inAtToggle":false,"moves":1}
+MAIN C split button, passed on, opener disabled, Escape | {"ok":false,"at":"body","open":false,"itemFocused":false,"log":[],"inAtToggle":true,"moves":0}
+MAIN C split button, passed on, opener removed, Escape | {"ok":false,"at":"body","open":false,"itemFocused":false,"log":[],"inAtToggle":true,"moves":0}
+NEW  C split button, passed on, Escape | {"ok":true,"at":"p-split#f>mx-split-button#s>mx-icon-button>button ring","open":false,"itemFocused":false,"log":[],"inAtToggle":false,"moves":1}
+NEW  C split button, passed on, Escape after a press opened it | {"ok":true,"at":"p-split#f>mx-split-button#s>mx-icon-button>button","open":false,"itemFocused":false,"log":[],"inAtToggle":false,"moves":5}
+NEW  C split button, passed on, hidePopover | {"ok":true,"at":"p-split#f>mx-split-button#s>mx-icon-button>button","open":false,"itemFocused":false,"log":[],"inAtToggle":false,"moves":1}
+NEW  C split button, passed on, Enter | {"ok":true,"at":"p-split#f>mx-split-button#s>mx-icon-button>button ring","open":false,"itemFocused":false,"log":[],"inAtToggle":false,"moves":1}
+NEW  C split button, passed on, press | {"ok":true,"at":"p-split#f>mx-split-button#s>mx-icon-button>button ring","open":false,"itemFocused":false,"log":[],"inAtToggle":false,"moves":1}
+NEW  C split button, passed on, Enter, showModal, then closed | {"ok":true,"at":"p-split#f>mx-split-button#s>mx-icon-button>button ring","open":false,"itemFocused":false,"log":["p-split#f>mx-split-button#s>mx-icon-button>button ring"],"inAtToggle":false,"moves":3}
+NEW  C split button, passed on, press, showModal, then closed | {"ok":true,"at":"p-split#f>mx-split-button#s>mx-icon-button>button ring","open":false,"itemFocused":false,"log":["p-split#f>mx-split-button#s>mx-icon-button>button ring"],"inAtToggle":false,"moves":3}
+NEW  C split button, passed on, press outside on a button | {"ok":false,"at":"button#after","open":false,"itemFocused":false,"log":[],"inAtToggle":false,"moves":1}
+NEW  C split button, passed on, Tab | {"ok":false,"at":"button#after ring","open":false,"itemFocused":false,"log":[],"inAtToggle":false,"moves":1}
+NEW  C split button, passed on, script focuses #after, hidePopover | {"ok":false,"at":"button#after ring","open":false,"itemFocused":false,"log":[],"inAtToggle":false,"moves":1}
+NEW  C split button, passed on, opener disabled, Escape | {"ok":false,"at":"body","open":false,"itemFocused":false,"log":[],"inAtToggle":true,"moves":0}
+NEW  C split button, passed on, opener removed, Escape | {"ok":false,"at":"body","open":false,"itemFocused":false,"log":[],"inAtToggle":true,"moves":0}
+RELT C split button, passed on, Escape | {"ok":false,"at":"p-split#f>mx-split-button#s>mx-button>button ring","open":false,"itemFocused":false,"log":[],"inAtToggle":false,"moves":1}
+RELT C split button, passed on, Escape after a press opened it | {"ok":false,"at":"p-split#f>mx-split-button#s>mx-button>button","open":false,"itemFocused":false,"log":[],"inAtToggle":false,"moves":5}
+RELT C split button, passed on, hidePopover | {"ok":false,"at":"p-split#f>mx-split-button#s>mx-button>button","open":false,"itemFocused":false,"log":[],"inAtToggle":false,"moves":1}
+RELT C split button, passed on, Enter | {"ok":false,"at":"p-split#f>mx-split-button#s>mx-button>button ring","open":false,"itemFocused":false,"log":[],"inAtToggle":false,"moves":1}
+RELT C split button, passed on, press | {"ok":false,"at":"p-split#f>mx-split-button#s>mx-button>button ring","open":false,"itemFocused":false,"log":[],"inAtToggle":false,"moves":1}
+RELT C split button, passed on, Enter, showModal, then closed | {"ok":false,"at":"p-split#f>mx-split-button#s>mx-button>button ring","open":false,"itemFocused":false,"log":["p-split#f>mx-split-button#s>mx-button>button ring"],"inAtToggle":false,"moves":3}
+RELT C split button, passed on, press, showModal, then closed | {"ok":false,"at":"p-split#f>mx-split-button#s>mx-button>button ring","open":false,"itemFocused":false,"log":["p-split#f>mx-split-button#s>mx-button>button ring"],"inAtToggle":false,"moves":3}
+RELT C split button, passed on, press outside on a button | {"ok":false,"at":"button#after","open":false,"itemFocused":false,"log":[],"inAtToggle":false,"moves":1}
+RELT C split button, passed on, Tab | {"ok":false,"at":"button#after ring","open":false,"itemFocused":false,"log":[],"inAtToggle":false,"moves":1}
+RELT C split button, passed on, script focuses #after, hidePopover | {"ok":false,"at":"button#after ring","open":false,"itemFocused":false,"log":[],"inAtToggle":false,"moves":1}
+RELT C split button, passed on, opener disabled, Escape | {"ok":false,"at":"p-split#f>mx-split-button#s>mx-button>button ring","open":false,"itemFocused":false,"log":[],"inAtToggle":false,"moves":1}
+RELT C split button, passed on, opener removed, Escape | {"ok":false,"at":"p-split#f>mx-split-button#s>mx-button>button ring","open":false,"itemFocused":false,"log":[],"inAtToggle":false,"moves":1}
+MAIN C split button, written by the page, Escape | {"ok":true,"at":"mx-split-button#s>mx-icon-button>button ring","open":false,"itemFocused":false,"log":[],"inAtToggle":false,"moves":1}
+MAIN C split button, written by the page, Escape after a press opened it | {"ok":true,"at":"mx-split-button#s>mx-icon-button>button","open":false,"itemFocused":false,"log":[],"inAtToggle":false,"moves":5}
+MAIN C split button, written by the page, hidePopover | {"ok":true,"at":"mx-split-button#s>mx-icon-button>button","open":false,"itemFocused":false,"log":[],"inAtToggle":false,"moves":1}
+MAIN C split button, written by the page, Enter | {"ok":true,"at":"mx-split-button#s>mx-icon-button>button","open":false,"itemFocused":false,"log":[],"inAtToggle":false,"moves":1}
+MAIN C split button, written by the page, press | {"ok":true,"at":"mx-split-button#s>mx-icon-button>button","open":false,"itemFocused":false,"log":[],"inAtToggle":false,"moves":1}
+MAIN C split button, written by the page, Enter, showModal, then closed | {"ok":false,"at":"body","open":false,"itemFocused":false,"log":["mx-menu-item#a"],"inAtToggle":false,"moves":1}
+MAIN C split button, written by the page, press, showModal, then closed | {"ok":false,"at":"body","open":false,"itemFocused":false,"log":["mx-menu-item#a ring"],"inAtToggle":false,"moves":1}
+MAIN C split button, written by the page, press outside on a button | {"ok":false,"at":"button#after","open":false,"itemFocused":false,"log":[],"inAtToggle":false,"moves":1}
+MAIN C split button, written by the page, Tab | {"ok":false,"at":"button#after ring","open":false,"itemFocused":false,"log":[],"inAtToggle":false,"moves":1}
+MAIN C split button, written by the page, script focuses #after, hidePopover | {"ok":false,"at":"button#after ring","open":false,"itemFocused":false,"log":[],"inAtToggle":false,"moves":1}
+MAIN C split button, written by the page, opener disabled, Escape | {"ok":false,"at":"body","open":false,"itemFocused":false,"log":[],"inAtToggle":true,"moves":0}
+MAIN C split button, written by the page, opener removed, Escape | {"ok":false,"at":"body","open":false,"itemFocused":false,"log":[],"inAtToggle":false,"moves":0}
+NEW  C split button, written by the page, Escape | {"ok":true,"at":"mx-split-button#s>mx-icon-button>button ring","open":false,"itemFocused":false,"log":[],"inAtToggle":false,"moves":1}
+NEW  C split button, written by the page, Escape after a press opened it | {"ok":true,"at":"mx-split-button#s>mx-icon-button>button","open":false,"itemFocused":false,"log":[],"inAtToggle":false,"moves":5}
+NEW  C split button, written by the page, hidePopover | {"ok":true,"at":"mx-split-button#s>mx-icon-button>button","open":false,"itemFocused":false,"log":[],"inAtToggle":false,"moves":1}
+NEW  C split button, written by the page, Enter | {"ok":true,"at":"mx-split-button#s>mx-icon-button>button ring","open":false,"itemFocused":false,"log":[],"inAtToggle":false,"moves":1}
+NEW  C split button, written by the page, press | {"ok":true,"at":"mx-split-button#s>mx-icon-button>button ring","open":false,"itemFocused":false,"log":[],"inAtToggle":false,"moves":1}
+NEW  C split button, written by the page, Enter, showModal, then closed | {"ok":true,"at":"mx-split-button#s>mx-icon-button>button ring","open":false,"itemFocused":false,"log":["mx-split-button#s>mx-icon-button>button ring"],"inAtToggle":false,"moves":3}
+NEW  C split button, written by the page, press, showModal, then closed | {"ok":true,"at":"mx-split-button#s>mx-icon-button>button ring","open":false,"itemFocused":false,"log":["mx-split-button#s>mx-icon-button>button ring"],"inAtToggle":false,"moves":3}
+NEW  C split button, written by the page, press outside on a button | {"ok":false,"at":"button#after","open":false,"itemFocused":false,"log":[],"inAtToggle":false,"moves":1}
+NEW  C split button, written by the page, Tab | {"ok":false,"at":"button#after ring","open":false,"itemFocused":false,"log":[],"inAtToggle":false,"moves":1}
+NEW  C split button, written by the page, script focuses #after, hidePopover | {"ok":false,"at":"button#after ring","open":false,"itemFocused":false,"log":[],"inAtToggle":false,"moves":1}
+NEW  C split button, written by the page, opener disabled, Escape | {"ok":false,"at":"body","open":false,"itemFocused":false,"log":[],"inAtToggle":false,"moves":0}
+NEW  C split button, written by the page, opener removed, Escape | {"ok":false,"at":"body","open":false,"itemFocused":false,"log":[],"inAtToggle":true,"moves":0}
+RELT C split button, written by the page, Escape | {"ok":false,"at":"mx-split-button#s>mx-button>button ring","open":false,"itemFocused":false,"log":[],"inAtToggle":false,"moves":1}
+RELT C split button, written by the page, Escape after a press opened it | {"ok":false,"at":"mx-split-button#s>mx-button>button","open":false,"itemFocused":false,"log":[],"inAtToggle":false,"moves":5}
+RELT C split button, written by the page, hidePopover | {"ok":false,"at":"mx-split-button#s>mx-button>button","open":false,"itemFocused":false,"log":[],"inAtToggle":false,"moves":1}
+RELT C split button, written by the page, Enter | {"ok":false,"at":"mx-split-button#s>mx-button>button ring","open":false,"itemFocused":false,"log":[],"inAtToggle":false,"moves":1}
+RELT C split button, written by the page, press | {"ok":false,"at":"mx-split-button#s>mx-button>button ring","open":false,"itemFocused":false,"log":[],"inAtToggle":false,"moves":1}
+RELT C split button, written by the page, Enter, showModal, then closed | {"ok":false,"at":"mx-split-button#s>mx-button>button ring","open":false,"itemFocused":false,"log":["mx-split-button#s>mx-button>button ring"],"inAtToggle":false,"moves":3}
+RELT C split button, written by the page, press, showModal, then closed | {"ok":false,"at":"mx-split-button#s>mx-button>button ring","open":false,"itemFocused":false,"log":["mx-split-button#s>mx-button>button ring"],"inAtToggle":false,"moves":3}
+RELT C split button, written by the page, press outside on a button | {"ok":false,"at":"button#after","open":false,"itemFocused":false,"log":[],"inAtToggle":false,"moves":1}
+RELT C split button, written by the page, Tab | {"ok":false,"at":"button#after ring","open":false,"itemFocused":false,"log":[],"inAtToggle":false,"moves":1}
+RELT C split button, written by the page, script focuses #after, hidePopover | {"ok":false,"at":"button#after ring","open":false,"itemFocused":false,"log":[],"inAtToggle":false,"moves":1}
+RELT C split button, written by the page, opener disabled, Escape | {"ok":false,"at":"mx-split-button#s>mx-button>button ring","open":false,"itemFocused":false,"log":[],"inAtToggle":false,"moves":1}
+RELT C split button, written by the page, opener removed, Escape | {"ok":false,"at":"mx-split-button#s>mx-button>button ring","open":false,"itemFocused":false,"log":[],"inAtToggle":false,"moves":1}
+MAIN C split button, all in a shadow tree, Escape | {"ok":true,"at":"p-splitall#f>mx-split-button#s>mx-icon-button>button ring","open":false,"itemFocused":false,"log":[],"inAtToggle":false,"moves":0}
+MAIN C split button, all in a shadow tree, Escape after a press opened it | {"ok":true,"at":"p-splitall#f>mx-split-button#s>mx-icon-button>button","open":false,"itemFocused":false,"log":[],"inAtToggle":false,"moves":2}
+MAIN C split button, all in a shadow tree, hidePopover | {"ok":true,"at":"p-splitall#f>mx-split-button#s>mx-icon-button>button","open":false,"itemFocused":false,"log":[],"inAtToggle":false,"moves":0}
+MAIN C split button, all in a shadow tree, Enter | {"ok":true,"at":"p-splitall#f>mx-split-button#s>mx-icon-button>button","open":false,"itemFocused":false,"log":[],"inAtToggle":false,"moves":0}
+MAIN C split button, all in a shadow tree, press | {"ok":true,"at":"p-splitall#f>mx-split-button#s>mx-icon-button>button","open":false,"itemFocused":false,"log":[],"inAtToggle":false,"moves":0}
+MAIN C split button, all in a shadow tree, Enter, showModal, then closed | {"ok":false,"at":"body","open":false,"itemFocused":false,"log":["p-splitall#f>mx-menu-item#a"],"inAtToggle":false,"moves":1}
+MAIN C split button, all in a shadow tree, press, showModal, then closed | {"ok":false,"at":"body","open":false,"itemFocused":false,"log":["p-splitall#f>mx-menu-item#a ring"],"inAtToggle":false,"moves":1}
+MAIN C split button, all in a shadow tree, press outside on a button | {"ok":false,"at":"button#after","open":false,"itemFocused":false,"log":[],"inAtToggle":false,"moves":1}
+MAIN C split button, all in a shadow tree, Tab | {"ok":false,"at":"button#after ring","open":false,"itemFocused":false,"log":[],"inAtToggle":false,"moves":1}
+MAIN C split button, all in a shadow tree, script focuses #after, hidePopover | {"ok":false,"at":"button#after ring","open":false,"itemFocused":false,"log":[],"inAtToggle":false,"moves":1}
+MAIN C split button, all in a shadow tree, opener disabled, Escape | {"ok":false,"at":"body","open":false,"itemFocused":false,"log":[],"inAtToggle":true,"moves":0}
+MAIN C split button, all in a shadow tree, opener removed, Escape | {"ok":false,"at":"body","open":false,"itemFocused":false,"log":[],"inAtToggle":true,"moves":0}
+NEW  C split button, all in a shadow tree, Escape | {"ok":true,"at":"p-splitall#f>mx-split-button#s>mx-icon-button>button ring","open":false,"itemFocused":false,"log":[],"inAtToggle":false,"moves":0}
+NEW  C split button, all in a shadow tree, Escape after a press opened it | {"ok":true,"at":"p-splitall#f>mx-split-button#s>mx-icon-button>button","open":false,"itemFocused":false,"log":[],"inAtToggle":false,"moves":2}
+NEW  C split button, all in a shadow tree, hidePopover | {"ok":true,"at":"p-splitall#f>mx-split-button#s>mx-icon-button>button","open":false,"itemFocused":false,"log":[],"inAtToggle":false,"moves":0}
+NEW  C split button, all in a shadow tree, Enter | {"ok":true,"at":"p-splitall#f>mx-split-button#s>mx-icon-button>button ring","open":false,"itemFocused":false,"log":[],"inAtToggle":false,"moves":0}
+NEW  C split button, all in a shadow tree, press | {"ok":true,"at":"p-splitall#f>mx-split-button#s>mx-icon-button>button ring","open":false,"itemFocused":false,"log":[],"inAtToggle":false,"moves":0}
+NEW  C split button, all in a shadow tree, Enter, showModal, then closed | {"ok":true,"at":"p-splitall#f>mx-split-button#s>mx-icon-button>button ring","open":false,"itemFocused":false,"log":["p-splitall#f>mx-split-button#s>mx-icon-button>button ring"],"inAtToggle":false,"moves":2}
+NEW  C split button, all in a shadow tree, press, showModal, then closed | {"ok":true,"at":"p-splitall#f>mx-split-button#s>mx-icon-button>button ring","open":false,"itemFocused":false,"log":["p-splitall#f>mx-split-button#s>mx-icon-button>button ring"],"inAtToggle":false,"moves":2}
+NEW  C split button, all in a shadow tree, press outside on a button | {"ok":false,"at":"button#after","open":false,"itemFocused":false,"log":[],"inAtToggle":false,"moves":1}
+NEW  C split button, all in a shadow tree, Tab | {"ok":false,"at":"button#after ring","open":false,"itemFocused":false,"log":[],"inAtToggle":false,"moves":1}
+NEW  C split button, all in a shadow tree, script focuses #after, hidePopover | {"ok":false,"at":"button#after ring","open":false,"itemFocused":false,"log":[],"inAtToggle":false,"moves":1}
+NEW  C split button, all in a shadow tree, opener disabled, Escape | {"ok":false,"at":"body","open":false,"itemFocused":false,"log":[],"inAtToggle":false,"moves":0}
+NEW  C split button, all in a shadow tree, opener removed, Escape | {"ok":false,"at":"body","open":false,"itemFocused":false,"log":[],"inAtToggle":false,"moves":0}
+RELT C split button, all in a shadow tree, Escape | {"ok":false,"at":"p-splitall#f>mx-split-button#s>mx-button>button ring","open":false,"itemFocused":false,"log":[],"inAtToggle":false,"moves":0}
+RELT C split button, all in a shadow tree, Escape after a press opened it | {"ok":false,"at":"p-splitall#f>mx-split-button#s>mx-button>button","open":false,"itemFocused":false,"log":[],"inAtToggle":false,"moves":2}
+RELT C split button, all in a shadow tree, hidePopover | {"ok":false,"at":"p-splitall#f>mx-split-button#s>mx-button>button","open":false,"itemFocused":false,"log":[],"inAtToggle":false,"moves":0}
+RELT C split button, all in a shadow tree, Enter | {"ok":false,"at":"p-splitall#f>mx-split-button#s>mx-button>button ring","open":false,"itemFocused":false,"log":[],"inAtToggle":false,"moves":0}
+RELT C split button, all in a shadow tree, press | {"ok":false,"at":"p-splitall#f>mx-split-button#s>mx-button>button ring","open":false,"itemFocused":false,"log":[],"inAtToggle":false,"moves":0}
+RELT C split button, all in a shadow tree, Enter, showModal, then closed | {"ok":false,"at":"p-splitall#f>mx-split-button#s>mx-button>button ring","open":false,"itemFocused":false,"log":["p-splitall#f>mx-split-button#s>mx-button>button ring"],"inAtToggle":false,"moves":2}
+RELT C split button, all in a shadow tree, press, showModal, then closed | {"ok":false,"at":"p-splitall#f>mx-split-button#s>mx-button>button ring","open":false,"itemFocused":false,"log":["p-splitall#f>mx-split-button#s>mx-button>button ring"],"inAtToggle":false,"moves":2}
+RELT C split button, all in a shadow tree, press outside on a button | {"ok":false,"at":"button#after","open":false,"itemFocused":false,"log":[],"inAtToggle":false,"moves":1}
+RELT C split button, all in a shadow tree, Tab | {"ok":false,"at":"button#after ring","open":false,"itemFocused":false,"log":[],"inAtToggle":false,"moves":1}
+RELT C split button, all in a shadow tree, script focuses #after, hidePopover | {"ok":false,"at":"button#after ring","open":false,"itemFocused":false,"log":[],"inAtToggle":false,"moves":1}
+RELT C split button, all in a shadow tree, opener disabled, Escape | {"ok":false,"at":"p-splitall#f>mx-split-button#s>mx-button>button ring","open":false,"itemFocused":false,"log":[],"inAtToggle":false,"moves":0}
+RELT C split button, all in a shadow tree, opener removed, Escape | {"ok":false,"at":"p-splitall#f>mx-split-button#s>mx-button>button ring","open":false,"itemFocused":false,"log":[],"inAtToggle":false,"moves":0}
+MAIN C tooltip around the button, Escape | {"ok":true,"at":"button#b ring","open":false,"itemFocused":false,"log":[],"inAtToggle":false,"moves":1,"tip":true}
+MAIN C tooltip around the button, Escape after a press opened it | {"ok":true,"at":"button#b","open":false,"itemFocused":false,"log":[],"inAtToggle":false,"moves":5,"tip":false}
+MAIN C tooltip around the button, hidePopover | {"ok":true,"at":"button#b","open":false,"itemFocused":false,"log":[],"inAtToggle":false,"moves":1,"tip":true}
+MAIN C tooltip around the button, Enter | {"ok":true,"at":"button#b","open":false,"itemFocused":false,"log":[],"inAtToggle":false,"moves":1,"tip":true}
+MAIN C tooltip around the button, press | {"ok":false,"at":"mx-menu-item#a","open":true,"itemFocused":true,"log":[],"moves":0,"tip":true,"errors":["ACT TimeoutError: locator.click: Timeout 1500ms exceeded.\nCall log:\n\u001b[2m  - waiting "]}
+MAIN C tooltip around the button, Enter, showModal, then closed | {"ok":false,"at":"body","open":false,"itemFocused":false,"log":["mx-menu-item#a"],"inAtToggle":false,"moves":1,"tip":false}
+MAIN C tooltip around the button, press, showModal, then closed | {"ok":false,"at":"body","open":false,"itemFocused":false,"log":["mx-menu-item#a ring"],"inAtToggle":false,"moves":1,"tip":false}
+MAIN C tooltip around the button, press outside on a button | {"ok":false,"at":"button#after","open":false,"itemFocused":false,"log":[],"inAtToggle":false,"moves":1,"tip":false}
+MAIN C tooltip around the button, Tab | {"ok":false,"at":"button#after ring","open":false,"itemFocused":false,"log":[],"inAtToggle":false,"moves":1,"tip":false}
+MAIN C tooltip around the button, script focuses #after, hidePopover | {"ok":false,"at":"button#after ring","open":false,"itemFocused":false,"log":[],"inAtToggle":false,"moves":1,"tip":false}
+MAIN C tooltip around the button, opener disabled, Escape | {"ok":false,"at":"body","open":false,"itemFocused":false,"log":[],"inAtToggle":false,"moves":0,"tip":false}
+MAIN C tooltip around the button, opener removed, Escape | {"ok":false,"at":"body","open":false,"itemFocused":false,"log":[],"inAtToggle":true,"moves":0,"tip":false}
+NEW  C tooltip around the button, Escape | {"ok":true,"at":"button#b ring","open":false,"itemFocused":false,"log":[],"inAtToggle":false,"moves":1,"tip":true}
+NEW  C tooltip around the button, Escape after a press opened it | {"ok":true,"at":"button#b","open":false,"itemFocused":false,"log":[],"inAtToggle":false,"moves":5,"tip":false}
+NEW  C tooltip around the button, hidePopover | {"ok":true,"at":"button#b","open":false,"itemFocused":false,"log":[],"inAtToggle":false,"moves":1,"tip":true}
+NEW  C tooltip around the button, Enter | {"ok":true,"at":"button#b ring","open":false,"itemFocused":false,"log":[],"inAtToggle":false,"moves":1,"tip":true}
+NEW  C tooltip around the button, press | {"ok":true,"at":"button#b ring","open":false,"itemFocused":false,"log":[],"inAtToggle":false,"moves":1,"tip":true}
+NEW  C tooltip around the button, Enter, showModal, then closed | {"ok":true,"at":"button#b ring","open":false,"itemFocused":false,"log":["button#b ring"],"inAtToggle":false,"moves":3,"tip":true}
+NEW  C tooltip around the button, press, showModal, then closed | {"ok":true,"at":"button#b ring","open":false,"itemFocused":false,"log":["button#b ring"],"inAtToggle":false,"moves":3,"tip":true}
+NEW  C tooltip around the button, press outside on a button | {"ok":false,"at":"button#after","open":false,"itemFocused":false,"log":[],"inAtToggle":false,"moves":1,"tip":false}
+NEW  C tooltip around the button, Tab | {"ok":false,"at":"button#after ring","open":false,"itemFocused":false,"log":[],"inAtToggle":false,"moves":1,"tip":false}
+NEW  C tooltip around the button, script focuses #after, hidePopover | {"ok":false,"at":"button#after ring","open":false,"itemFocused":false,"log":[],"inAtToggle":false,"moves":1,"tip":false}
+NEW  C tooltip around the button, opener disabled, Escape | {"ok":false,"at":"body","open":false,"itemFocused":false,"log":[],"inAtToggle":false,"moves":0,"tip":false}
+NEW  C tooltip around the button, opener removed, Escape | {"ok":false,"at":"body","open":false,"itemFocused":false,"log":[],"inAtToggle":false,"moves":0,"tip":false}
+MAIN C tooltip around the button, passed on, Escape | {"ok":false,"at":"body","open":false,"itemFocused":false,"log":[],"inAtToggle":true,"moves":0,"tip":false}
+MAIN C tooltip around the button, passed on, Escape after a press opened it | {"ok":false,"at":"body","open":false,"itemFocused":false,"log":[],"inAtToggle":true,"moves":3,"tip":false}
+MAIN C tooltip around the button, passed on, hidePopover | {"ok":false,"at":"body","open":false,"itemFocused":false,"log":[],"inAtToggle":true,"moves":0,"tip":true}
+MAIN C tooltip around the button, passed on, Enter | {"ok":false,"at":"body","open":false,"itemFocused":false,"log":[],"inAtToggle":true,"moves":0,"tip":true}
+MAIN C tooltip around the button, passed on, press | {"ok":false,"at":"mx-menu-item#a","open":true,"itemFocused":true,"log":[],"moves":0,"tip":true,"errors":["ACT TimeoutError: locator.click: Timeout 1500ms exceeded.\nCall log:\n\u001b[2m  - waiting "]}
+MAIN C tooltip around the button, passed on, Enter, showModal, then closed | {"ok":false,"at":"body","open":false,"itemFocused":false,"log":["mx-menu-item#a"],"inAtToggle":false,"moves":1,"tip":false}
+MAIN C tooltip around the button, passed on, press, showModal, then closed | {"ok":false,"at":"body","open":false,"itemFocused":false,"log":["mx-menu-item#a ring"],"inAtToggle":false,"moves":1,"tip":false}
+MAIN C tooltip around the button, passed on, press outside on a button | {"ok":false,"at":"button#after","open":false,"itemFocused":false,"log":[],"inAtToggle":false,"moves":1,"tip":false}
+MAIN C tooltip around the button, passed on, Tab | {"ok":false,"at":"button#after ring","open":false,"itemFocused":false,"log":[],"inAtToggle":false,"moves":1,"tip":false}
+MAIN C tooltip around the button, passed on, script focuses #after, hidePopover | {"ok":false,"at":"button#after ring","open":false,"itemFocused":false,"log":[],"inAtToggle":false,"moves":1,"tip":false}
+MAIN C tooltip around the button, passed on, opener disabled, Escape | {"ok":false,"at":"body","open":false,"itemFocused":false,"log":[],"inAtToggle":true,"moves":0,"tip":false}
+MAIN C tooltip around the button, passed on, opener removed, Escape | {"ok":false,"at":"body","open":false,"itemFocused":false,"log":[],"inAtToggle":true,"moves":0,"tip":false}
+NEW  C tooltip around the button, passed on, Escape | {"ok":true,"at":"button#b ring","open":false,"itemFocused":false,"log":[],"inAtToggle":false,"moves":1,"tip":true}
+NEW  C tooltip around the button, passed on, Escape after a press opened it | {"ok":true,"at":"button#b","open":false,"itemFocused":false,"log":[],"inAtToggle":false,"moves":5,"tip":false}
+NEW  C tooltip around the button, passed on, hidePopover | {"ok":true,"at":"button#b","open":false,"itemFocused":false,"log":[],"inAtToggle":false,"moves":1,"tip":true}
+NEW  C tooltip around the button, passed on, Enter | {"ok":true,"at":"button#b ring","open":false,"itemFocused":false,"log":[],"inAtToggle":false,"moves":1,"tip":true}
+NEW  C tooltip around the button, passed on, press | {"ok":true,"at":"button#b ring","open":false,"itemFocused":false,"log":[],"inAtToggle":false,"moves":1,"tip":true}
+NEW  C tooltip around the button, passed on, Enter, showModal, then closed | {"ok":true,"at":"button#b ring","open":false,"itemFocused":false,"log":["button#b ring"],"inAtToggle":false,"moves":3,"tip":true}
+NEW  C tooltip around the button, passed on, press, showModal, then closed | {"ok":true,"at":"button#b ring","open":false,"itemFocused":false,"log":["button#b ring"],"inAtToggle":false,"moves":3,"tip":true}
+NEW  C tooltip around the button, passed on, press outside on a button | {"ok":false,"at":"button#after","open":false,"itemFocused":false,"log":[],"inAtToggle":false,"moves":1,"tip":false}
+NEW  C tooltip around the button, passed on, Tab | {"ok":false,"at":"button#after ring","open":false,"itemFocused":false,"log":[],"inAtToggle":false,"moves":1,"tip":false}
+NEW  C tooltip around the button, passed on, script focuses #after, hidePopover | {"ok":false,"at":"button#after ring","open":false,"itemFocused":false,"log":[],"inAtToggle":false,"moves":1,"tip":false}
+NEW  C tooltip around the button, passed on, opener disabled, Escape | {"ok":false,"at":"body","open":false,"itemFocused":false,"log":[],"inAtToggle":false,"moves":0,"tip":false}
+NEW  C tooltip around the button, passed on, opener removed, Escape | {"ok":false,"at":"body","open":false,"itemFocused":false,"log":[],"inAtToggle":false,"moves":0,"tip":false}
+MAIN K plain, keep-open, Enter | {"at":"button#b ring","open":false,"itemFocused":false,"itemClicks":1,"openerClicks":0,"log":["mx-menu-item#a ring rect 58.80000305175781"]}
+NEW  K plain, keep-open, Enter | {"at":"mx-menu-item#a ring","open":true,"itemFocused":true,"itemClicks":1,"openerClicks":0,"log":["mx-menu-item#a ring rect 58.80000305175781"]}
+MAIN K plain, keep-open, press | {"at":"button#b ring","open":false,"itemFocused":false,"itemClicks":1,"openerClicks":0,"log":["mx-menu-item#a ring rect 58.80000305175781"]}
+NEW  K plain, keep-open, press | {"at":"mx-menu-item#a ring","open":true,"itemFocused":true,"itemClicks":1,"openerClicks":0,"log":["mx-menu-item#a ring rect 58.80000305175781"]}
+MAIN K plain, keep-open, twice, Enter | {"at":"button#b ring","open":false,"itemFocused":false,"itemClicks":1,"openerClicks":1,"log":["mx-menu-item#a ring rect 58.80000305175781"]}
+NEW  K plain, keep-open, twice, Enter | {"at":"mx-menu-item#a ring","open":true,"itemFocused":true,"itemClicks":2,"openerClicks":0,"log":["mx-menu-item#a ring rect 58.80000305175781","mx-menu-item#a ring rect 58.80000305175781"]}
+MAIN K plain, keep-open, twice, press | {"at":"button#b ring","open":false,"itemFocused":false,"itemClicks":1,"openerClicks":0,"log":["mx-menu-item#a ring rect 58.80000305175781"],"errors":["ACT TimeoutError: locator.click: Timeout 1500ms exceeded.\nCall log:\n\u001b[2m  - waiting "]}
+NEW  K plain, keep-open, twice, press | {"at":"mx-menu-item#a ring","open":true,"itemFocused":true,"itemClicks":2,"openerClicks":0,"log":["mx-menu-item#a ring rect 58.80000305175781","mx-menu-item#a ring rect 58.80000305175781"]}
+MAIN K plain, keep-open, item removed, Enter | {"at":"body","open":true,"itemFocused":false,"itemClicks":1,"openerClicks":0,"log":["mx-menu-item#a ring rect 58.80000305175781"]}
+NEW  K plain, keep-open, item removed, Enter | {"at":"body","open":true,"itemFocused":false,"itemClicks":1,"openerClicks":0,"log":["mx-menu-item#a ring rect 58.80000305175781"]}
+MAIN K plain, keep-open, item removed, press | {"at":"body","open":true,"itemFocused":false,"itemClicks":1,"openerClicks":0,"log":["mx-menu-item#a ring rect 58.80000305175781"]}
+NEW  K plain, keep-open, item removed, press | {"at":"body","open":true,"itemFocused":false,"itemClicks":1,"openerClicks":0,"log":["mx-menu-item#a ring rect 58.80000305175781"]}
+MAIN K plain, keep-open, showModal then closed, Enter | {"at":"body","open":false,"itemFocused":false,"itemClicks":1,"openerClicks":0,"log":["mx-menu-item#a ring rect 58.80000305175781"]}
+NEW  K plain, keep-open, showModal then closed, Enter | {"at":"body","open":false,"itemFocused":false,"itemClicks":1,"openerClicks":0,"log":["mx-menu-item#a ring rect 58.80000305175781"]}
+MAIN K plain, keep-open, showModal then closed, press | {"at":"body","open":false,"itemFocused":false,"itemClicks":1,"openerClicks":0,"log":["mx-menu-item#a ring rect 58.80000305175781"]}
+NEW  K plain, keep-open, showModal then closed, press | {"at":"body","open":false,"itemFocused":false,"itemClicks":1,"openerClicks":0,"log":["mx-menu-item#a ring rect 58.80000305175781"]}
+MAIN K plain, keep-open, listener calls hidePopover then showModal, closed, Enter | {"at":"button#b ring","open":false,"itemFocused":false,"itemClicks":1,"openerClicks":0,"log":["mx-menu-item#a ring rect 58.80000305175781"]}
+NEW  K plain, keep-open, listener calls hidePopover then showModal, closed, Enter | {"at":"button#b ring","open":false,"itemFocused":false,"itemClicks":1,"openerClicks":0,"log":["mx-menu-item#a ring rect 58.80000305175781"]}
+MAIN K plain, keep-open, listener calls hidePopover then showModal, closed, press | {"at":"button#b ring","open":false,"itemFocused":false,"itemClicks":1,"openerClicks":0,"log":["mx-menu-item#a ring rect 58.80000305175781"]}
+NEW  K plain, keep-open, listener calls hidePopover then showModal, closed, press | {"at":"button#b ring","open":false,"itemFocused":false,"itemClicks":1,"openerClicks":0,"log":["mx-menu-item#a ring rect 58.80000305175781"]}
+MAIN K plain, keep-open, manual, showModal then closed, Enter | {"at":"body","open":false,"itemFocused":false,"itemClicks":1,"openerClicks":0,"log":["mx-menu-item#a ring rect 58.80000305175781"]}
+NEW  K plain, keep-open, manual, showModal then closed, Enter | {"at":"mx-menu-item#a ring","open":true,"itemFocused":true,"itemClicks":1,"openerClicks":0,"log":["mx-menu-item#a ring rect 58.80000305175781"]}
+MAIN K plain, keep-open, manual, showModal then closed, press | {"at":"body","open":false,"itemFocused":false,"itemClicks":1,"openerClicks":0,"log":["mx-menu-item#a ring rect 58.80000305175781"]}
+NEW  K plain, keep-open, manual, showModal then closed, press | {"at":"mx-menu-item#a ring","open":true,"itemFocused":true,"itemClicks":1,"openerClicks":0,"log":["mx-menu-item#a ring rect 58.80000305175781"]}
+MAIN K plain, keep-open set by a capture listener on the document, Enter | {"at":"button#b ring","open":false,"itemFocused":false,"itemClicks":1,"openerClicks":0,"log":["mx-menu-item#a ring rect 58.80000305175781"]}
+NEW  K plain, keep-open set by a capture listener on the document, Enter | {"at":"mx-menu-item#a ring","open":true,"itemFocused":true,"itemClicks":1,"openerClicks":0,"log":["mx-menu-item#a ring rect 58.80000305175781"]}
+MAIN K plain, keep-open set by a capture listener on the document, press | {"at":"button#b ring","open":false,"itemFocused":false,"itemClicks":1,"openerClicks":0,"log":["mx-menu-item#a ring rect 58.80000305175781"]}
+NEW  K plain, keep-open set by a capture listener on the document, press | {"at":"mx-menu-item#a ring","open":true,"itemFocused":true,"itemClicks":1,"openerClicks":0,"log":["mx-menu-item#a ring rect 58.80000305175781"]}
+MAIN K plain, keep-open set by the item listener, Enter | {"at":"button#b ring","open":false,"itemFocused":false,"itemClicks":1,"openerClicks":0,"log":["mx-menu-item#a ring rect 58.80000305175781"]}
+NEW  K plain, keep-open set by the item listener, Enter | {"at":"button#b ring","open":false,"itemFocused":false,"itemClicks":1,"openerClicks":0,"log":["button#b ring rect 0"]}
+MAIN K plain, keep-open set by the item listener, press | {"at":"button#b ring","open":false,"itemFocused":false,"itemClicks":1,"openerClicks":0,"log":["mx-menu-item#a ring rect 58.80000305175781"]}
+NEW  K plain, keep-open set by the item listener, press | {"at":"button#b ring","open":false,"itemFocused":false,"itemClicks":1,"openerClicks":0,"log":["button#b ring rect 0"]}
+MAIN K plain, keep-open, then Escape, Enter | {"at":"button#b ring","open":false,"itemFocused":false,"itemClicks":1,"openerClicks":0,"log":["mx-menu-item#a ring rect 58.80000305175781"]}
+NEW  K plain, keep-open, then Escape, Enter | {"at":"button#b ring","open":false,"itemFocused":false,"itemClicks":1,"openerClicks":0,"log":["mx-menu-item#a ring rect 58.80000305175781"]}
+MAIN K plain, keep-open, then Escape, press | {"at":"button#b ring","open":false,"itemFocused":false,"itemClicks":1,"openerClicks":0,"log":["mx-menu-item#a ring rect 58.80000305175781"]}
+NEW  K plain, keep-open, then Escape, press | {"at":"button#b ring","open":false,"itemFocused":false,"itemClicks":1,"openerClicks":0,"log":["mx-menu-item#a ring rect 58.80000305175781"]}
+MAIN K plain, canceled, Enter | {"at":"mx-menu-item#a ring","open":true,"itemFocused":true,"itemClicks":1,"openerClicks":0,"log":["mx-menu-item#a ring rect 58.80000305175781"]}
+NEW  K plain, canceled, Enter | {"at":"button#b ring","open":false,"itemFocused":false,"itemClicks":1,"openerClicks":0,"log":["button#b ring rect 0"]}
+MAIN K plain, canceled, press | {"at":"mx-menu-item#a ring","open":true,"itemFocused":true,"itemClicks":1,"openerClicks":0,"log":["mx-menu-item#a ring rect 58.80000305175781"]}
+NEW  K plain, canceled, press | {"at":"button#b ring","open":false,"itemFocused":false,"itemClicks":1,"openerClicks":0,"log":["button#b ring rect 0"]}
+MAIN K plain, stopped at the item, Enter | {"at":"mx-menu-item#a ring","open":true,"itemFocused":true,"itemClicks":1,"openerClicks":0,"log":["mx-menu-item#a ring rect 58.80000305175781"]}
+NEW  K plain, stopped at the item, Enter | {"at":"button#b ring","open":false,"itemFocused":false,"itemClicks":1,"openerClicks":0,"log":["button#b ring rect 0"]}
+MAIN K plain, stopped at the item, press | {"at":"mx-menu-item#a ring","open":true,"itemFocused":true,"itemClicks":1,"openerClicks":0,"log":["mx-menu-item#a ring rect 58.80000305175781"]}
+NEW  K plain, stopped at the item, press | {"at":"button#b ring","open":false,"itemFocused":false,"itemClicks":1,"openerClicks":0,"log":["button#b ring rect 0"]}
+MAIN K plain, stopped in capture on the document, Enter | {"at":"mx-menu-item#a ring","open":true,"itemFocused":true,"itemClicks":0,"openerClicks":0,"log":[]}
+NEW  K plain, stopped in capture on the document, Enter | {"at":"mx-menu-item#a ring","open":true,"itemFocused":true,"itemClicks":0,"openerClicks":0,"log":[]}
+MAIN K plain, stopped in capture on the document, press | {"at":"mx-menu-item#a ring","open":true,"itemFocused":true,"itemClicks":0,"openerClicks":0,"log":[]}
+NEW  K plain, stopped in capture on the document, press | {"at":"mx-menu-item#a ring","open":true,"itemFocused":true,"itemClicks":0,"openerClicks":0,"log":[]}
+MAIN K plain, item removed, Enter | {"at":"body","open":true,"itemFocused":false,"itemClicks":1,"openerClicks":0,"log":["mx-menu-item#a ring rect 58.80000305175781"]}
+NEW  K plain, item removed, Enter | {"at":"button#b ring","open":false,"itemFocused":false,"itemClicks":1,"openerClicks":0,"log":["button#b ring rect 0"]}
+MAIN K plain, item removed, press | {"at":"body","open":true,"itemFocused":false,"itemClicks":1,"openerClicks":0,"log":["mx-menu-item#a ring rect 58.80000305175781"]}
+NEW  K plain, item removed, press | {"at":"button#b ring","open":false,"itemFocused":false,"itemClicks":1,"openerClicks":0,"log":["button#b ring rect 0"]}
+MAIN K plain, item replaced in a microtask, Enter | {"at":"body","open":false,"itemFocused":false,"itemClicks":1,"openerClicks":0,"log":["mx-menu-item#a ring rect 58.80000305175781"]}
+NEW  K plain, item replaced in a microtask, Enter | {"at":"button#b ring","open":false,"itemFocused":false,"itemClicks":1,"openerClicks":0,"log":["button#b ring rect 0"]}
+MAIN K plain, item replaced in a microtask, press | {"at":"body","open":true,"itemFocused":false,"itemClicks":1,"openerClicks":0,"log":["mx-menu-item#a ring rect 58.80000305175781"]}
+NEW  K plain, item replaced in a microtask, press | {"at":"button#b ring","open":false,"itemFocused":false,"itemClicks":1,"openerClicks":0,"log":["button#b ring rect 0"]}
+MAIN K plain, item removed in capture on the document, Enter | {"at":"body","open":true,"itemFocused":false,"itemClicks":1,"openerClicks":0,"log":["body rect 0"]}
+NEW  K plain, item removed in capture on the document, Enter | {"at":"body","open":false,"itemFocused":false,"itemClicks":1,"openerClicks":0,"log":["body rect 0"]}
+MAIN K plain, item removed in capture on the document, press | {"at":"body","open":true,"itemFocused":false,"itemClicks":1,"openerClicks":0,"log":["body rect 0"]}
+NEW  K plain, item removed in capture on the document, press | {"at":"body","open":false,"itemFocused":false,"itemClicks":1,"openerClicks":0,"log":["body rect 0"]}
+MAIN K plain, disabled item, Enter | {"at":"mx-menu-item#a ring","open":true,"itemFocused":true,"itemClicks":0,"openerClicks":0,"log":[]}
+NEW  K plain, disabled item, Enter | {"at":"mx-menu-item#a ring","open":true,"itemFocused":true,"itemClicks":0,"openerClicks":0,"log":[]}
+MAIN K plain, disabled item, press | {"at":"mx-menu-item#a ring","open":true,"itemFocused":true,"itemClicks":0,"openerClicks":0,"log":[]}
+NEW  K plain, disabled item, press | {"at":"mx-menu-item#a ring","open":true,"itemFocused":true,"itemClicks":0,"openerClicks":0,"log":[]}
+MAIN K plain, listener focuses the field, Enter | {"at":"input#field ring","open":false,"itemFocused":false,"itemClicks":1,"openerClicks":0,"log":["mx-menu-item#a ring rect 58.80000305175781"]}
+NEW  K plain, listener focuses the field, Enter | {"at":"input#field ring","open":false,"itemFocused":false,"itemClicks":1,"openerClicks":0,"log":["button#b ring rect 0"]}
+MAIN K plain, listener focuses the field, press | {"at":"input#field ring","open":false,"itemFocused":false,"itemClicks":1,"openerClicks":0,"log":["mx-menu-item#a ring rect 58.80000305175781"]}
+NEW  K plain, listener focuses the field, press | {"at":"input#field ring","open":false,"itemFocused":false,"itemClicks":1,"openerClicks":0,"log":["button#b ring rect 0"]}
+MAIN K plain, item.click() by a script, focus on #after, Enter | {"at":"button#after ring","open":false,"itemFocused":false,"itemClicks":1,"openerClicks":0,"log":["button#after ring rect 58.80000305175781"]}
+NEW  K plain, item.click() by a script, focus on #after, Enter | {"at":"button#after ring","open":false,"itemFocused":false,"itemClicks":1,"openerClicks":0,"log":["button#after ring rect 0"]}
+MAIN K plain, mousedown canceled, field outside has focus, Enter | {"at":"input#field ring","open":false,"itemFocused":false,"itemClicks":1,"openerClicks":0,"log":["input#field ring rect 58.80000305175781"]}
+NEW  K plain, mousedown canceled, field outside has focus, Enter | {"at":"input#field ring","open":false,"itemFocused":false,"itemClicks":1,"openerClicks":0,"log":["input#field ring rect 0"]}
+MAIN K plain, mousedown canceled, field in the menu has focus, Enter | {"at":"button#b ring","open":false,"itemFocused":false,"itemClicks":1,"openerClicks":0,"log":["input#mf ring rect 178"]}
+NEW  K plain, mousedown canceled, field in the menu has focus, Enter | {"at":"button#b ring","open":false,"itemFocused":false,"itemClicks":1,"openerClicks":0,"log":["button#b ring rect 0"]}
+MAIN K plain, page focuses item 2 after showPopover, Escape, Enter | {"at":"button#b ring","open":false,"itemFocused":false,"itemClicks":0,"openerClicks":0,"log":[]}
+NEW  K plain, page focuses item 2 after showPopover, Escape, Enter | {"at":"button#b ring","open":false,"itemFocused":false,"itemClicks":0,"openerClicks":0,"log":[]}
+MAIN K plain, reopened by a script with nothing focused, Escape, Enter | {"at":"body","open":false,"itemFocused":false,"itemClicks":0,"openerClicks":0,"log":[]}
+NEW  K plain, reopened by a script with nothing focused, Escape, Enter | {"at":"body","open":false,"itemFocused":false,"itemClicks":0,"openerClicks":0,"log":[]}
+MAIN K plain, item opens the second menu, Escape there, Enter | {"at":"body","open":false,"itemFocused":false,"itemClicks":1,"openerClicks":0,"log":["mx-menu-item#a ring rect 58.80000305175781"]}
+NEW  K plain, item opens the second menu, Escape there, Enter | {"at":"button#b ring","open":false,"itemFocused":false,"itemClicks":1,"openerClicks":0,"log":["button#b ring rect 0"]}
+MAIN K plain, item opens the second menu, Escape there, press | {"at":"body","open":false,"itemFocused":false,"itemClicks":1,"openerClicks":0,"log":["mx-menu-item#a ring rect 58.80000305175781"]}
+NEW  K plain, item opens the second menu, Escape there, press | {"at":"button#b ring","open":false,"itemFocused":false,"itemClicks":1,"openerClicks":0,"log":["button#b ring rect 0"]}
+MAIN K plain, keydown listener of the page clicks the item at Enter, Enter | {"at":"button#b ring","open":false,"itemFocused":false,"itemClicks":1,"openerClicks":0,"log":["mx-menu-item#a ring rect 58.80000305175781"]}
+NEW  K plain, keydown listener of the page clicks the item at Enter, Enter | {"at":"button#b ring","open":false,"itemFocused":false,"itemClicks":1,"openerClicks":1,"log":["button#b ring rect 0"]}
+MAIN K plain, moveBefore while open, Enter | {"at":"mx-menu-item#a ring","open":true,"itemFocused":true,"itemClicks":0,"openerClicks":0,"log":[]}
+NEW  K plain, moveBefore while open, Enter | {"at":"mx-menu-item#a ring","open":true,"itemFocused":true,"itemClicks":0,"openerClicks":0,"log":[]}
+MAIN K plain, removed while open, Enter | {"at":"body","open":false,"itemFocused":false,"itemClicks":0,"openerClicks":0,"log":[]}
+NEW  K plain, removed while open, Enter | {"at":"body","open":false,"itemFocused":false,"itemClicks":0,"openerClicks":0,"log":[]}
+MAIN K plain, fullscreen by a script, no click, Enter | {"at":"body","open":false,"itemFocused":false,"itemClicks":0,"openerClicks":0,"log":[]}
+NEW  K plain, fullscreen by a script, no click, Enter | {"at":"mx-menu-item#a ring","open":true,"itemFocused":true,"itemClicks":0,"openerClicks":0,"log":[]}
+MAIN K plain, showModal by a script, no click, then closed, Enter | {"at":"body","open":false,"itemFocused":false,"itemClicks":0,"openerClicks":0,"log":[]}
+NEW  K plain, showModal by a script, no click, then closed, Enter | {"at":"body","open":false,"itemFocused":false,"itemClicks":0,"openerClicks":0,"log":[]}
+MAIN K passed on, button inside, keep-open, Enter | {"at":"body","open":false,"itemFocused":false,"itemClicks":1,"openerClicks":0,"log":["mx-menu-item#a ring rect 58.80000305175781"]}
+NEW  K passed on, button inside, keep-open, Enter | {"at":"mx-menu-item#a ring","open":true,"itemFocused":true,"itemClicks":1,"openerClicks":0,"log":["mx-menu-item#a ring rect 58.80000305175781"]}
+MAIN K passed on, button inside, keep-open, press | {"at":"body","open":false,"itemFocused":false,"itemClicks":1,"openerClicks":0,"log":["mx-menu-item#a ring rect 58.80000305175781"]}
+NEW  K passed on, button inside, keep-open, press | {"at":"mx-menu-item#a ring","open":true,"itemFocused":true,"itemClicks":1,"openerClicks":0,"log":["mx-menu-item#a ring rect 58.80000305175781"]}
+MAIN K passed on, button inside, keep-open, twice, Enter | {"at":"body","open":false,"itemFocused":false,"itemClicks":1,"openerClicks":0,"log":["mx-menu-item#a ring rect 58.80000305175781"]}
+NEW  K passed on, button inside, keep-open, twice, Enter | {"at":"mx-menu-item#a ring","open":true,"itemFocused":true,"itemClicks":2,"openerClicks":0,"log":["mx-menu-item#a ring rect 58.80000305175781","mx-menu-item#a ring rect 58.80000305175781"]}
+MAIN K passed on, button inside, keep-open, twice, press | {"at":"body","open":false,"itemFocused":false,"itemClicks":1,"openerClicks":0,"log":["mx-menu-item#a ring rect 58.80000305175781"],"errors":["ACT TimeoutError: locator.click: Timeout 1500ms exceeded.\nCall log:\n\u001b[2m  - waiting "]}
+NEW  K passed on, button inside, keep-open, twice, press | {"at":"mx-menu-item#a ring","open":true,"itemFocused":true,"itemClicks":2,"openerClicks":0,"log":["mx-menu-item#a ring rect 58.80000305175781","mx-menu-item#a ring rect 58.80000305175781"]}
+MAIN K passed on, button inside, keep-open, item removed, Enter | {"at":"body","open":true,"itemFocused":false,"itemClicks":1,"openerClicks":0,"log":["mx-menu-item#a ring rect 58.80000305175781"]}
+NEW  K passed on, button inside, keep-open, item removed, Enter | {"at":"body","open":true,"itemFocused":false,"itemClicks":1,"openerClicks":0,"log":["mx-menu-item#a ring rect 58.80000305175781"]}
+MAIN K passed on, button inside, keep-open, item removed, press | {"at":"body","open":true,"itemFocused":false,"itemClicks":1,"openerClicks":0,"log":["mx-menu-item#a ring rect 58.80000305175781"]}
+NEW  K passed on, button inside, keep-open, item removed, press | {"at":"body","open":true,"itemFocused":false,"itemClicks":1,"openerClicks":0,"log":["mx-menu-item#a ring rect 58.80000305175781"]}
+MAIN K passed on, button inside, keep-open, showModal then closed, Enter | {"at":"body","open":false,"itemFocused":false,"itemClicks":1,"openerClicks":0,"log":["mx-menu-item#a ring rect 58.80000305175781"]}
+NEW  K passed on, button inside, keep-open, showModal then closed, Enter | {"at":"body","open":false,"itemFocused":false,"itemClicks":1,"openerClicks":0,"log":["mx-menu-item#a ring rect 58.80000305175781"]}
+MAIN K passed on, button inside, keep-open, showModal then closed, press | {"at":"body","open":false,"itemFocused":false,"itemClicks":1,"openerClicks":0,"log":["mx-menu-item#a ring rect 58.80000305175781"]}
+NEW  K passed on, button inside, keep-open, showModal then closed, press | {"at":"body","open":false,"itemFocused":false,"itemClicks":1,"openerClicks":0,"log":["mx-menu-item#a ring rect 58.80000305175781"]}
+MAIN K passed on, button inside, keep-open, listener calls hidePopover then showModal, closed, Enter | {"at":"body","open":false,"itemFocused":false,"itemClicks":1,"openerClicks":0,"log":["mx-menu-item#a ring rect 58.80000305175781"]}
+NEW  K passed on, button inside, keep-open, listener calls hidePopover then showModal, closed, Enter | {"at":"p-in#f>button#b ring","open":false,"itemFocused":false,"itemClicks":1,"openerClicks":0,"log":["mx-menu-item#a ring rect 58.80000305175781"]}
+MAIN K passed on, button inside, keep-open, listener calls hidePopover then showModal, closed, press | {"at":"body","open":false,"itemFocused":false,"itemClicks":1,"openerClicks":0,"log":["mx-menu-item#a ring rect 58.80000305175781"]}
+NEW  K passed on, button inside, keep-open, listener calls hidePopover then showModal, closed, press | {"at":"p-in#f>button#b ring","open":false,"itemFocused":false,"itemClicks":1,"openerClicks":0,"log":["mx-menu-item#a ring rect 58.80000305175781"]}
+MAIN K passed on, button inside, keep-open, manual, showModal then closed, Enter | {"at":"body","open":false,"itemFocused":false,"itemClicks":1,"openerClicks":0,"log":["mx-menu-item#a ring rect 58.80000305175781"]}
+NEW  K passed on, button inside, keep-open, manual, showModal then closed, Enter | {"at":"mx-menu-item#a ring","open":true,"itemFocused":true,"itemClicks":1,"openerClicks":0,"log":["mx-menu-item#a ring rect 58.80000305175781"]}
+MAIN K passed on, button inside, keep-open, manual, showModal then closed, press | {"at":"body","open":false,"itemFocused":false,"itemClicks":1,"openerClicks":0,"log":["mx-menu-item#a ring rect 58.80000305175781"]}
+NEW  K passed on, button inside, keep-open, manual, showModal then closed, press | {"at":"mx-menu-item#a ring","open":true,"itemFocused":true,"itemClicks":1,"openerClicks":0,"log":["mx-menu-item#a ring rect 58.80000305175781"]}
+MAIN K passed on, button inside, keep-open set by a capture listener on the document, Enter | {"at":"body","open":false,"itemFocused":false,"itemClicks":1,"openerClicks":0,"log":["mx-menu-item#a ring rect 58.80000305175781"]}
+NEW  K passed on, button inside, keep-open set by a capture listener on the document, Enter | {"at":"mx-menu-item#a ring","open":true,"itemFocused":true,"itemClicks":1,"openerClicks":0,"log":["mx-menu-item#a ring rect 58.80000305175781"]}
+MAIN K passed on, button inside, keep-open set by a capture listener on the document, press | {"at":"body","open":false,"itemFocused":false,"itemClicks":1,"openerClicks":0,"log":["mx-menu-item#a ring rect 58.80000305175781"]}
+NEW  K passed on, button inside, keep-open set by a capture listener on the document, press | {"at":"mx-menu-item#a ring","open":true,"itemFocused":true,"itemClicks":1,"openerClicks":0,"log":["mx-menu-item#a ring rect 58.80000305175781"]}
+MAIN K passed on, button inside, keep-open set by the item listener, Enter | {"at":"body","open":false,"itemFocused":false,"itemClicks":1,"openerClicks":0,"log":["mx-menu-item#a ring rect 58.80000305175781"]}
+NEW  K passed on, button inside, keep-open set by the item listener, Enter | {"at":"p-in#f>button#b ring","open":false,"itemFocused":false,"itemClicks":1,"openerClicks":0,"log":["p-in#f>button#b ring rect 0"]}
+MAIN K passed on, button inside, keep-open set by the item listener, press | {"at":"body","open":false,"itemFocused":false,"itemClicks":1,"openerClicks":0,"log":["mx-menu-item#a ring rect 58.80000305175781"]}
+NEW  K passed on, button inside, keep-open set by the item listener, press | {"at":"p-in#f>button#b ring","open":false,"itemFocused":false,"itemClicks":1,"openerClicks":0,"log":["p-in#f>button#b ring rect 0"]}
+MAIN K passed on, button inside, keep-open, then Escape, Enter | {"at":"body","open":false,"itemFocused":false,"itemClicks":1,"openerClicks":0,"log":["mx-menu-item#a ring rect 58.80000305175781"]}
+NEW  K passed on, button inside, keep-open, then Escape, Enter | {"at":"p-in#f>button#b ring","open":false,"itemFocused":false,"itemClicks":1,"openerClicks":0,"log":["mx-menu-item#a ring rect 58.80000305175781"]}
+MAIN K passed on, button inside, keep-open, then Escape, press | {"at":"body","open":false,"itemFocused":false,"itemClicks":1,"openerClicks":0,"log":["mx-menu-item#a ring rect 58.80000305175781"]}
+NEW  K passed on, button inside, keep-open, then Escape, press | {"at":"p-in#f>button#b ring","open":false,"itemFocused":false,"itemClicks":1,"openerClicks":0,"log":["mx-menu-item#a ring rect 58.80000305175781"]}
+MAIN K passed on, button inside, canceled, Enter | {"at":"mx-menu-item#a ring","open":true,"itemFocused":true,"itemClicks":1,"openerClicks":0,"log":["mx-menu-item#a ring rect 58.80000305175781"]}
+NEW  K passed on, button inside, canceled, Enter | {"at":"p-in#f>button#b ring","open":false,"itemFocused":false,"itemClicks":1,"openerClicks":0,"log":["p-in#f>button#b ring rect 0"]}
+MAIN K passed on, button inside, canceled, press | {"at":"mx-menu-item#a ring","open":true,"itemFocused":true,"itemClicks":1,"openerClicks":0,"log":["mx-menu-item#a ring rect 58.80000305175781"]}
+NEW  K passed on, button inside, canceled, press | {"at":"p-in#f>button#b ring","open":false,"itemFocused":false,"itemClicks":1,"openerClicks":0,"log":["p-in#f>button#b ring rect 0"]}
+MAIN K passed on, button inside, stopped at the item, Enter | {"at":"mx-menu-item#a ring","open":true,"itemFocused":true,"itemClicks":1,"openerClicks":0,"log":["mx-menu-item#a ring rect 58.80000305175781"]}
+NEW  K passed on, button inside, stopped at the item, Enter | {"at":"p-in#f>button#b ring","open":false,"itemFocused":false,"itemClicks":1,"openerClicks":0,"log":["p-in#f>button#b ring rect 0"]}
+MAIN K passed on, button inside, stopped at the item, press | {"at":"mx-menu-item#a ring","open":true,"itemFocused":true,"itemClicks":1,"openerClicks":0,"log":["mx-menu-item#a ring rect 58.80000305175781"]}
+NEW  K passed on, button inside, stopped at the item, press | {"at":"p-in#f>button#b ring","open":false,"itemFocused":false,"itemClicks":1,"openerClicks":0,"log":["p-in#f>button#b ring rect 0"]}
+MAIN K passed on, button inside, stopped in capture on the document, Enter | {"at":"mx-menu-item#a ring","open":true,"itemFocused":true,"itemClicks":0,"openerClicks":0,"log":[]}
+NEW  K passed on, button inside, stopped in capture on the document, Enter | {"at":"mx-menu-item#a ring","open":true,"itemFocused":true,"itemClicks":0,"openerClicks":0,"log":[]}
+MAIN K passed on, button inside, stopped in capture on the document, press | {"at":"mx-menu-item#a ring","open":true,"itemFocused":true,"itemClicks":0,"openerClicks":0,"log":[]}
+NEW  K passed on, button inside, stopped in capture on the document, press | {"at":"mx-menu-item#a ring","open":true,"itemFocused":true,"itemClicks":0,"openerClicks":0,"log":[]}
+MAIN K passed on, button inside, item removed, Enter | {"at":"body","open":true,"itemFocused":false,"itemClicks":1,"openerClicks":0,"log":["mx-menu-item#a ring rect 58.80000305175781"]}
+NEW  K passed on, button inside, item removed, Enter | {"at":"p-in#f>button#b ring","open":false,"itemFocused":false,"itemClicks":1,"openerClicks":0,"log":["p-in#f>button#b ring rect 0"]}
+MAIN K passed on, button inside, item removed, press | {"at":"body","open":true,"itemFocused":false,"itemClicks":1,"openerClicks":0,"log":["mx-menu-item#a ring rect 58.80000305175781"]}
+NEW  K passed on, button inside, item removed, press | {"at":"p-in#f>button#b ring","open":false,"itemFocused":false,"itemClicks":1,"openerClicks":0,"log":["p-in#f>button#b ring rect 0"]}
+MAIN K passed on, button inside, item replaced in a microtask, Enter | {"at":"body","open":false,"itemFocused":false,"itemClicks":1,"openerClicks":0,"log":["mx-menu-item#a ring rect 58.80000305175781"]}
+NEW  K passed on, button inside, item replaced in a microtask, Enter | {"at":"p-in#f>button#b ring","open":false,"itemFocused":false,"itemClicks":1,"openerClicks":0,"log":["p-in#f>button#b ring rect 0"]}
+MAIN K passed on, button inside, item replaced in a microtask, press | {"at":"body","open":true,"itemFocused":false,"itemClicks":1,"openerClicks":0,"log":["mx-menu-item#a ring rect 58.80000305175781"]}
+NEW  K passed on, button inside, item replaced in a microtask, press | {"at":"p-in#f>button#b ring","open":false,"itemFocused":false,"itemClicks":1,"openerClicks":0,"log":["p-in#f>button#b ring rect 0"]}
+MAIN K passed on, button inside, item removed in capture on the document, Enter | {"at":"body","open":true,"itemFocused":false,"itemClicks":1,"openerClicks":0,"log":["body rect 0"]}
+NEW  K passed on, button inside, item removed in capture on the document, Enter | {"at":"body","open":false,"itemFocused":false,"itemClicks":1,"openerClicks":0,"log":["body rect 0"]}
+MAIN K passed on, button inside, item removed in capture on the document, press | {"at":"body","open":true,"itemFocused":false,"itemClicks":1,"openerClicks":0,"log":["body rect 0"]}
+NEW  K passed on, button inside, item removed in capture on the document, press | {"at":"body","open":false,"itemFocused":false,"itemClicks":1,"openerClicks":0,"log":["body rect 0"]}
+MAIN K passed on, button inside, disabled item, Enter | {"at":"mx-menu-item#a ring","open":true,"itemFocused":true,"itemClicks":0,"openerClicks":0,"log":[]}
+NEW  K passed on, button inside, disabled item, Enter | {"at":"mx-menu-item#a ring","open":true,"itemFocused":true,"itemClicks":0,"openerClicks":0,"log":[]}
+MAIN K passed on, button inside, disabled item, press | {"at":"mx-menu-item#a ring","open":true,"itemFocused":true,"itemClicks":0,"openerClicks":0,"log":[]}
+NEW  K passed on, button inside, disabled item, press | {"at":"mx-menu-item#a ring","open":true,"itemFocused":true,"itemClicks":0,"openerClicks":0,"log":[]}
+MAIN K passed on, button inside, listener focuses the field, Enter | {"at":"input#field ring","open":false,"itemFocused":false,"itemClicks":1,"openerClicks":0,"log":["mx-menu-item#a ring rect 58.80000305175781"]}
+NEW  K passed on, button inside, listener focuses the field, Enter | {"at":"input#field ring","open":false,"itemFocused":false,"itemClicks":1,"openerClicks":0,"log":["p-in#f>button#b ring rect 0"]}
+MAIN K passed on, button inside, listener focuses the field, press | {"at":"input#field ring","open":false,"itemFocused":false,"itemClicks":1,"openerClicks":0,"log":["mx-menu-item#a ring rect 58.80000305175781"]}
+NEW  K passed on, button inside, listener focuses the field, press | {"at":"input#field ring","open":false,"itemFocused":false,"itemClicks":1,"openerClicks":0,"log":["p-in#f>button#b ring rect 0"]}
+MAIN K passed on, button inside, item.click() by a script, focus on #after, Enter | {"at":"button#after ring","open":false,"itemFocused":false,"itemClicks":1,"openerClicks":0,"log":["button#after ring rect 58.80000305175781"]}
+NEW  K passed on, button inside, item.click() by a script, focus on #after, Enter | {"at":"button#after ring","open":false,"itemFocused":false,"itemClicks":1,"openerClicks":0,"log":["button#after ring rect 0"]}
+MAIN K passed on, button inside, mousedown canceled, field outside has focus, Enter | {"at":"input#field ring","open":false,"itemFocused":false,"itemClicks":1,"openerClicks":0,"log":["input#field ring rect 58.80000305175781"]}
+NEW  K passed on, button inside, mousedown canceled, field outside has focus, Enter | {"at":"input#field ring","open":false,"itemFocused":false,"itemClicks":1,"openerClicks":0,"log":["input#field ring rect 0"]}
+MAIN K passed on, button inside, mousedown canceled, field in the menu has focus, Enter | {"at":"body","open":false,"itemFocused":false,"itemClicks":1,"openerClicks":0,"log":["input#mf ring rect 178"]}
+NEW  K passed on, button inside, mousedown canceled, field in the menu has focus, Enter | {"at":"p-in#f>button#b ring","open":false,"itemFocused":false,"itemClicks":1,"openerClicks":0,"log":["p-in#f>button#b ring rect 0"]}
+MAIN K passed on, button inside, page focuses item 2 after showPopover, Escape, Enter | {"at":"body","open":false,"itemFocused":false,"itemClicks":0,"openerClicks":0,"log":[]}
+NEW  K passed on, button inside, page focuses item 2 after showPopover, Escape, Enter | {"at":"p-in#f>button#b ring","open":false,"itemFocused":false,"itemClicks":0,"openerClicks":0,"log":[]}
+MAIN K passed on, button inside, reopened by a script with nothing focused, Escape, Enter | {"at":"body","open":false,"itemFocused":false,"itemClicks":0,"openerClicks":0,"log":[]}
+NEW  K passed on, button inside, reopened by a script with nothing focused, Escape, Enter | {"at":"body","open":false,"itemFocused":false,"itemClicks":0,"openerClicks":0,"log":[]}
+MAIN K passed on, button inside, item opens the second menu, Escape there, Enter | {"at":"body","open":false,"itemFocused":false,"itemClicks":1,"openerClicks":0,"log":["mx-menu-item#a ring rect 58.80000305175781"]}
+NEW  K passed on, button inside, item opens the second menu, Escape there, Enter | {"at":"p-in#f>button#b ring","open":false,"itemFocused":false,"itemClicks":1,"openerClicks":0,"log":["p-in#f>button#b ring rect 0"]}
+MAIN K passed on, button inside, item opens the second menu, Escape there, press | {"at":"body","open":false,"itemFocused":false,"itemClicks":1,"openerClicks":0,"log":["mx-menu-item#a ring rect 58.80000305175781"]}
+NEW  K passed on, button inside, item opens the second menu, Escape there, press | {"at":"p-in#f>button#b ring","open":false,"itemFocused":false,"itemClicks":1,"openerClicks":0,"log":["p-in#f>button#b ring rect 0"]}
+MAIN K passed on, button inside, keydown listener of the page clicks the item at Enter, Enter | {"at":"body","open":false,"itemFocused":false,"itemClicks":1,"openerClicks":0,"log":["mx-menu-item#a ring rect 58.80000305175781"]}
+NEW  K passed on, button inside, keydown listener of the page clicks the item at Enter, Enter | {"at":"p-in#f>button#b ring","open":false,"itemFocused":false,"itemClicks":1,"openerClicks":1,"log":["p-in#f>button#b ring rect 0"]}
+MAIN K passed on, button inside, moveBefore while open, Enter | {"at":"mx-menu-item#a ring","open":true,"itemFocused":true,"itemClicks":0,"openerClicks":0,"log":[]}
+NEW  K passed on, button inside, moveBefore while open, Enter | {"at":"mx-menu-item#a ring","open":true,"itemFocused":true,"itemClicks":0,"openerClicks":0,"log":[]}
+MAIN K passed on, button inside, removed while open, Enter | {"at":"body","open":false,"itemFocused":false,"itemClicks":0,"openerClicks":0,"log":[]}
+NEW  K passed on, button inside, removed while open, Enter | {"at":"body","open":false,"itemFocused":false,"itemClicks":0,"openerClicks":0,"log":[]}
+MAIN K passed on, button inside, fullscreen by a script, no click, Enter | {"at":"body","open":false,"itemFocused":false,"itemClicks":0,"openerClicks":0,"log":[]}
+NEW  K passed on, button inside, fullscreen by a script, no click, Enter | {"at":"mx-menu-item#a ring","open":true,"itemFocused":true,"itemClicks":0,"openerClicks":0,"log":[]}
+MAIN K passed on, button inside, showModal by a script, no click, then closed, Enter | {"at":"body","open":false,"itemFocused":false,"itemClicks":0,"openerClicks":0,"log":[]}
+NEW  K passed on, button inside, showModal by a script, no click, then closed, Enter | {"at":"body","open":false,"itemFocused":false,"itemClicks":0,"openerClicks":0,"log":[]}
+MAIN H key "Enter" held 0.9 s on an item, popovertarget button | {"itemClicks":8,"openerClicks":8,"toggles":16,"at":"mx-menu-item#a ring","open":true,"itemFocused":true}
+MAIN H key "Enter" held 0.9 s on an item, popovertarget button, keep-open | {"itemClicks":8,"openerClicks":8,"toggles":16,"at":"mx-menu-item#a ring","open":true,"itemFocused":true}
+NEW  H key "Enter" held 0.9 s on an item, popovertarget button | {"itemClicks":8,"openerClicks":8,"toggles":16,"at":"mx-menu-item#a ring","open":true,"itemFocused":true}
+NEW  H key "Enter" held 0.9 s on an item, popovertarget button, keep-open | {"itemClicks":16,"openerClicks":0,"toggles":0,"at":"mx-menu-item#a ring","open":true,"itemFocused":true}
+MAIN H key " " held 0.9 s on an item, popovertarget button | {"itemClicks":1,"openerClicks":1,"toggles":2,"at":"mx-menu-item#a ring","open":true,"itemFocused":true}
+MAIN H key " " held 0.9 s on an item, popovertarget button, keep-open | {"itemClicks":1,"openerClicks":1,"toggles":2,"at":"mx-menu-item#a ring","open":true,"itemFocused":true}
+NEW  H key " " held 0.9 s on an item, popovertarget button | {"itemClicks":1,"openerClicks":1,"toggles":2,"at":"mx-menu-item#a ring","open":true,"itemFocused":true}
+NEW  H key " " held 0.9 s on an item, popovertarget button, keep-open | {"itemClicks":16,"openerClicks":0,"toggles":0,"at":"mx-menu-item#a ring","open":true,"itemFocused":true}
+MAIN H key "Enter" held 0.9 s on the closed menu's popovertarget button | {"itemClicks":8,"openerClicks":8,"toggles":16,"at":"button#b ring","open":false,"itemFocused":false}
+NEW  H key "Enter" held 0.9 s on the closed menu's popovertarget button | {"itemClicks":8,"openerClicks":8,"toggles":16,"at":"button#b ring","open":false,"itemFocused":false}
+MAIN H key " " held 0.9 s on the closed menu's popovertarget button | {"itemClicks":0,"openerClicks":1,"toggles":1,"at":"mx-menu-item#a ring","open":true,"itemFocused":true}
+NEW  H key " " held 0.9 s on the closed menu's popovertarget button | {"itemClicks":0,"openerClicks":1,"toggles":1,"at":"mx-menu-item#a ring","open":true,"itemFocused":true}
+MAIN F written, nothing, Enter | {"at":"mx-fab-menu#m>mx-fab>button ring","open":false,"fabClicks":0,"itemClicks":1,"log":["mx-fab-menu#m>mx-fab>button ring"]}
+NEW  F written, nothing, Enter | {"at":"mx-fab-menu#m>mx-fab>button ring","open":false,"fabClicks":0,"itemClicks":1,"log":["mx-fab-menu#m>mx-fab>button ring"]}
+MAIN F written, nothing, press | {"at":"mx-fab-menu#m>mx-fab>button","open":false,"fabClicks":0,"itemClicks":1,"log":["mx-fab-menu#m>mx-fab>button"]}
+NEW  F written, nothing, press | {"at":"mx-fab-menu#m>mx-fab>button","open":false,"fabClicks":0,"itemClicks":1,"log":["mx-fab-menu#m>mx-fab>button"]}
+MAIN F written, keep-open, Enter | {"at":"mx-fab-menu#m>mx-fab>button ring","open":false,"fabClicks":0,"itemClicks":1,"log":["mx-fab-menu#m>mx-fab>button ring"]}
+NEW  F written, keep-open, Enter | {"at":"mx-fab-menu-item#a>button","open":true,"fabClicks":0,"itemClicks":1,"log":["mx-fab-menu-item#a>button"]}
+MAIN F written, keep-open, press | {"at":"mx-fab-menu#m>mx-fab>button","open":false,"fabClicks":0,"itemClicks":1,"log":["mx-fab-menu#m>mx-fab>button"]}
+NEW  F written, keep-open, press | {"at":"mx-fab-menu-item#a>button","open":true,"fabClicks":0,"itemClicks":1,"log":["mx-fab-menu-item#a>button"]}
+MAIN F written, keep-open, showModal then closed, Enter | {"at":"mx-fab-menu#m>mx-fab>button ring","open":false,"fabClicks":0,"itemClicks":1,"log":["mx-fab-menu#m>mx-fab>button ring"]}
+NEW  F written, keep-open, showModal then closed, Enter | {"at":"body","open":false,"fabClicks":0,"itemClicks":1,"log":["mx-fab-menu-item#a>button"]}
+MAIN F written, keep-open, showModal then closed, press | {"at":"mx-fab-menu#m>mx-fab>button","open":false,"fabClicks":0,"itemClicks":1,"log":["mx-fab-menu#m>mx-fab>button"]}
+NEW  F written, keep-open, showModal then closed, press | {"at":"body","open":false,"fabClicks":0,"itemClicks":1,"log":["mx-fab-menu-item#a>button"]}
+MAIN F written, keep-open, item removed, Enter | {"at":"mx-fab-menu#m>mx-fab>button ring","open":true,"fabClicks":0,"itemClicks":1,"log":["mx-fab-menu#m>mx-fab>button ring"]}
+NEW  F written, keep-open, item removed, Enter | {"at":"body","open":true,"fabClicks":0,"itemClicks":1,"log":["mx-fab-menu-item#a>button"]}
+MAIN F written, keep-open, item removed, press | {"at":"mx-fab-menu#m>mx-fab>button","open":true,"fabClicks":0,"itemClicks":1,"log":["mx-fab-menu#m>mx-fab>button"]}
+NEW  F written, keep-open, item removed, press | {"at":"body","open":true,"fabClicks":0,"itemClicks":1,"log":["mx-fab-menu-item#a>button"]}
+MAIN F written, canceled, Enter | {"at":"mx-fab-menu-item#a>button ring","open":true,"fabClicks":0,"itemClicks":1,"log":["mx-fab-menu#m>mx-fab>button ring"]}
+NEW  F written, canceled, Enter | {"at":"mx-fab-menu#m>mx-fab>button ring","open":false,"fabClicks":0,"itemClicks":1,"log":["mx-fab-menu#m>mx-fab>button ring"]}
+MAIN F written, canceled, press | {"at":"mx-fab-menu-item#a>button","open":true,"fabClicks":0,"itemClicks":1,"log":["mx-fab-menu#m>mx-fab>button"]}
+NEW  F written, canceled, press | {"at":"mx-fab-menu#m>mx-fab>button","open":false,"fabClicks":0,"itemClicks":1,"log":["mx-fab-menu#m>mx-fab>button"]}
+MAIN F written, showModal then closed, Enter | {"at":"mx-fab-menu#m>mx-fab>button ring","open":false,"fabClicks":0,"itemClicks":1,"log":["mx-fab-menu#m>mx-fab>button ring"]}
+NEW  F written, showModal then closed, Enter | {"at":"mx-fab-menu#m>mx-fab>button ring","open":false,"fabClicks":0,"itemClicks":1,"log":["mx-fab-menu#m>mx-fab>button ring"]}
+MAIN F written, showModal then closed, press | {"at":"mx-fab-menu#m>mx-fab>button","open":false,"fabClicks":0,"itemClicks":1,"log":["mx-fab-menu#m>mx-fab>button"]}
+NEW  F written, showModal then closed, press | {"at":"mx-fab-menu#m>mx-fab>button","open":false,"fabClicks":0,"itemClicks":1,"log":["mx-fab-menu#m>mx-fab>button"]}
+MAIN F written, item removed, Enter | {"at":"mx-fab-menu#m>mx-fab>button ring","open":true,"fabClicks":0,"itemClicks":1,"log":["mx-fab-menu#m>mx-fab>button ring"]}
+NEW  F written, item removed, Enter | {"at":"mx-fab-menu#m>mx-fab>button ring","open":false,"fabClicks":0,"itemClicks":1,"log":["mx-fab-menu#m>mx-fab>button ring"]}
+MAIN F written, item removed, press | {"at":"mx-fab-menu#m>mx-fab>button","open":true,"fabClicks":0,"itemClicks":1,"log":["mx-fab-menu#m>mx-fab>button"]}
+NEW  F written, item removed, press | {"at":"mx-fab-menu#m>mx-fab>button","open":false,"fabClicks":0,"itemClicks":1,"log":["mx-fab-menu#m>mx-fab>button"]}
+MAIN F written, item replaced in a microtask, Enter | {"at":"mx-fab-menu#m>mx-fab>button ring","open":false,"fabClicks":0,"itemClicks":1,"log":["mx-fab-menu#m>mx-fab>button ring"]}
+NEW  F written, item replaced in a microtask, Enter | {"at":"mx-fab-menu#m>mx-fab>button ring","open":false,"fabClicks":0,"itemClicks":1,"log":["mx-fab-menu#m>mx-fab>button ring"]}
+MAIN F written, item replaced in a microtask, press | {"at":"mx-fab-menu#m>mx-fab>button","open":true,"fabClicks":0,"itemClicks":1,"log":["mx-fab-menu#m>mx-fab>button"]}
+NEW  F written, item replaced in a microtask, press | {"at":"mx-fab-menu#m>mx-fab>button","open":false,"fabClicks":0,"itemClicks":1,"log":["mx-fab-menu#m>mx-fab>button"]}
+MAIN F written, item removed in capture on the document, Enter | {"at":"body","open":true,"fabClicks":0,"itemClicks":1,"log":["body"]}
+NEW  F written, item removed in capture on the document, Enter | {"at":"body","open":false,"fabClicks":0,"itemClicks":1,"log":["body"]}
+MAIN F written, item removed in capture on the document, press | {"at":"body","open":true,"fabClicks":0,"itemClicks":1,"log":["body"]}
+NEW  F written, item removed in capture on the document, press | {"at":"body","open":false,"fabClicks":0,"itemClicks":1,"log":["body"]}
+MAIN F written, listener focuses the field, Enter | {"at":"input#field ring","open":false,"fabClicks":0,"itemClicks":1,"log":["mx-fab-menu#m>mx-fab>button ring"]}
+NEW  F written, listener focuses the field, Enter | {"at":"input#field ring","open":false,"fabClicks":0,"itemClicks":1,"log":["mx-fab-menu#m>mx-fab>button ring"]}
+MAIN F written, listener focuses the field, press | {"at":"input#field ring","open":false,"fabClicks":0,"itemClicks":1,"log":["mx-fab-menu#m>mx-fab>button"]}
+NEW  F written, listener focuses the field, press | {"at":"input#field ring","open":false,"fabClicks":0,"itemClicks":1,"log":["mx-fab-menu#m>mx-fab>button"]}
+MAIN F written, mousedown canceled, field outside has focus, Enter | {"at":"input#field ring","open":false,"fabClicks":0,"itemClicks":1,"log":["input#field ring"]}
+NEW  F written, mousedown canceled, field outside has focus, Enter | {"at":"input#field ring","open":false,"fabClicks":0,"itemClicks":1,"log":["input#field ring"]}
+MAIN F written, Enter held 0.9 s, Enter | {"at":"mx-fab-menu#m>mx-fab>button ring","open":false,"fabClicks":0,"itemClicks":1,"log":["mx-fab-menu#m>mx-fab>button ring"]}
+NEW  F written, Enter held 0.9 s, Enter | {"at":"mx-fab-menu#m>mx-fab>button ring","open":false,"fabClicks":0,"itemClicks":1,"log":["mx-fab-menu#m>mx-fab>button ring"]}
+MAIN F written, Enter held 0.9 s, listener of 50 ms, Enter | {"at":"mx-fab-menu#m>mx-fab>button ring","open":false,"fabClicks":0,"itemClicks":1,"log":["mx-fab-menu#m>mx-fab>button ring"]}
+NEW  F written, Enter held 0.9 s, listener of 50 ms, Enter | {"at":"mx-fab-menu#m>mx-fab>button ring","open":false,"fabClicks":0,"itemClicks":1,"log":["mx-fab-menu#m>mx-fab>button ring"]}
+MAIN F written, Space held 0.9 s, Enter | {"at":"mx-fab-menu#m>mx-fab>button ring","open":false,"fabClicks":0,"itemClicks":1,"log":["mx-fab-menu#m>mx-fab>button ring"]}
+NEW  F written, Space held 0.9 s, Enter | {"at":"mx-fab-menu#m>mx-fab>button ring","open":false,"fabClicks":0,"itemClicks":1,"log":["mx-fab-menu#m>mx-fab>button ring"]}
+MAIN F written, keydown listener clicks the item at Enter, Enter | {"at":"mx-fab-menu#m>mx-fab>button ring","open":false,"fabClicks":0,"itemClicks":1,"log":["mx-fab-menu#m>mx-fab>button ring"]}
+NEW  F written, keydown listener clicks the item at Enter, Enter | {"at":"mx-fab-menu#m>mx-fab>button ring","open":true,"fabClicks":1,"itemClicks":1,"log":["mx-fab-menu#m>mx-fab>button ring"]}
+MAIN F written, keydown listener clicks the item at Enter and cancels the key, Enter | {"at":"mx-fab-menu#m>mx-fab>button ring","open":false,"fabClicks":0,"itemClicks":1,"log":["mx-fab-menu#m>mx-fab>button ring"]}
+NEW  F written, keydown listener clicks the item at Enter and cancels the key, Enter | {"at":"mx-fab-menu#m>mx-fab>button ring","open":false,"fabClicks":0,"itemClicks":1,"log":["mx-fab-menu#m>mx-fab>button ring"]}
+MAIN F written, keydown listener clicks the item at Space, Enter | {"at":"mx-fab-menu#m>mx-fab>button ring","open":false,"fabClicks":0,"itemClicks":1,"log":["mx-fab-menu#m>mx-fab>button ring"]}
+NEW  F written, keydown listener clicks the item at Space, Enter | {"at":"mx-fab-menu#m>mx-fab>button ring","open":false,"fabClicks":0,"itemClicks":1,"log":["mx-fab-menu#m>mx-fab>button ring"]}
+MAIN F written, keydown listener clicks the item at x, Enter | {"at":"mx-fab-menu#m>mx-fab>button ring","open":false,"fabClicks":0,"itemClicks":1,"log":["mx-fab-menu#m>mx-fab>button ring"]}
+NEW  F written, keydown listener clicks the item at x, Enter | {"at":"mx-fab-menu#m>mx-fab>button ring","open":false,"fabClicks":0,"itemClicks":1,"log":["mx-fab-menu#m>mx-fab>button ring"]}
+MAIN F passed on, nothing, Enter | {"at":"p-fab#f>mx-fab-menu#m>mx-fab>button ring","open":false,"fabClicks":0,"itemClicks":1,"log":["p-fab#f>mx-fab-menu#m>mx-fab>button ring"]}
+NEW  F passed on, nothing, Enter | {"at":"p-fab#f>mx-fab-menu#m>mx-fab>button ring","open":false,"fabClicks":0,"itemClicks":1,"log":["p-fab#f>mx-fab-menu#m>mx-fab>button ring"]}
+MAIN F passed on, nothing, press | {"at":"p-fab#f>mx-fab-menu#m>mx-fab>button","open":false,"fabClicks":0,"itemClicks":1,"log":["p-fab#f>mx-fab-menu#m>mx-fab>button"]}
+NEW  F passed on, nothing, press | {"at":"p-fab#f>mx-fab-menu#m>mx-fab>button","open":false,"fabClicks":0,"itemClicks":1,"log":["p-fab#f>mx-fab-menu#m>mx-fab>button"]}
+MAIN F passed on, keep-open, Enter | {"at":"p-fab#f>mx-fab-menu#m>mx-fab>button ring","open":false,"fabClicks":0,"itemClicks":1,"log":["p-fab#f>mx-fab-menu#m>mx-fab>button ring"]}
+NEW  F passed on, keep-open, Enter | {"at":"mx-fab-menu-item#a>button","open":true,"fabClicks":0,"itemClicks":1,"log":["mx-fab-menu-item#a>button"]}
+MAIN F passed on, keep-open, press | {"at":"p-fab#f>mx-fab-menu#m>mx-fab>button","open":false,"fabClicks":0,"itemClicks":1,"log":["p-fab#f>mx-fab-menu#m>mx-fab>button"]}
+NEW  F passed on, keep-open, press | {"at":"mx-fab-menu-item#a>button","open":true,"fabClicks":0,"itemClicks":1,"log":["mx-fab-menu-item#a>button"]}
+MAIN F passed on, keep-open, showModal then closed, Enter | {"at":"p-fab#f>mx-fab-menu#m>mx-fab>button ring","open":false,"fabClicks":0,"itemClicks":1,"log":["p-fab#f>mx-fab-menu#m>mx-fab>button ring"]}
+NEW  F passed on, keep-open, showModal then closed, Enter | {"at":"body","open":false,"fabClicks":0,"itemClicks":1,"log":["mx-fab-menu-item#a>button"]}
+MAIN F passed on, keep-open, showModal then closed, press | {"at":"p-fab#f>mx-fab-menu#m>mx-fab>button","open":false,"fabClicks":0,"itemClicks":1,"log":["p-fab#f>mx-fab-menu#m>mx-fab>button"]}
+NEW  F passed on, keep-open, showModal then closed, press | {"at":"body","open":false,"fabClicks":0,"itemClicks":1,"log":["mx-fab-menu-item#a>button"]}
+MAIN F passed on, keep-open, item removed, Enter | {"at":"p-fab#f>mx-fab-menu#m>mx-fab>button ring","open":true,"fabClicks":0,"itemClicks":1,"log":["p-fab#f>mx-fab-menu#m>mx-fab>button ring"]}
+NEW  F passed on, keep-open, item removed, Enter | {"at":"body","open":true,"fabClicks":0,"itemClicks":1,"log":["mx-fab-menu-item#a>button"]}
+MAIN F passed on, keep-open, item removed, press | {"at":"p-fab#f>mx-fab-menu#m>mx-fab>button","open":true,"fabClicks":0,"itemClicks":1,"log":["p-fab#f>mx-fab-menu#m>mx-fab>button"]}
+NEW  F passed on, keep-open, item removed, press | {"at":"body","open":true,"fabClicks":0,"itemClicks":1,"log":["mx-fab-menu-item#a>button"]}
+MAIN F passed on, canceled, Enter | {"at":"mx-fab-menu-item#a>button ring","open":true,"fabClicks":0,"itemClicks":1,"log":["p-fab#f>mx-fab-menu#m>mx-fab>button ring"]}
+NEW  F passed on, canceled, Enter | {"at":"p-fab#f>mx-fab-menu#m>mx-fab>button ring","open":false,"fabClicks":0,"itemClicks":1,"log":["p-fab#f>mx-fab-menu#m>mx-fab>button ring"]}
+MAIN F passed on, canceled, press | {"at":"mx-fab-menu-item#a>button","open":true,"fabClicks":0,"itemClicks":1,"log":["p-fab#f>mx-fab-menu#m>mx-fab>button"]}
+NEW  F passed on, canceled, press | {"at":"p-fab#f>mx-fab-menu#m>mx-fab>button","open":false,"fabClicks":0,"itemClicks":1,"log":["p-fab#f>mx-fab-menu#m>mx-fab>button"]}
+MAIN F passed on, showModal then closed, Enter | {"at":"p-fab#f>mx-fab-menu#m>mx-fab>button ring","open":false,"fabClicks":0,"itemClicks":1,"log":["p-fab#f>mx-fab-menu#m>mx-fab>button ring"]}
+NEW  F passed on, showModal then closed, Enter | {"at":"p-fab#f>mx-fab-menu#m>mx-fab>button ring","open":false,"fabClicks":0,"itemClicks":1,"log":["p-fab#f>mx-fab-menu#m>mx-fab>button ring"]}
+MAIN F passed on, showModal then closed, press | {"at":"p-fab#f>mx-fab-menu#m>mx-fab>button","open":false,"fabClicks":0,"itemClicks":1,"log":["p-fab#f>mx-fab-menu#m>mx-fab>button"]}
+NEW  F passed on, showModal then closed, press | {"at":"p-fab#f>mx-fab-menu#m>mx-fab>button","open":false,"fabClicks":0,"itemClicks":1,"log":["p-fab#f>mx-fab-menu#m>mx-fab>button"]}
+MAIN F passed on, item removed, Enter | {"at":"p-fab#f>mx-fab-menu#m>mx-fab>button ring","open":true,"fabClicks":0,"itemClicks":1,"log":["p-fab#f>mx-fab-menu#m>mx-fab>button ring"]}
+NEW  F passed on, item removed, Enter | {"at":"p-fab#f>mx-fab-menu#m>mx-fab>button ring","open":false,"fabClicks":0,"itemClicks":1,"log":["p-fab#f>mx-fab-menu#m>mx-fab>button ring"]}
+MAIN F passed on, item removed, press | {"at":"p-fab#f>mx-fab-menu#m>mx-fab>button","open":true,"fabClicks":0,"itemClicks":1,"log":["p-fab#f>mx-fab-menu#m>mx-fab>button"]}
+NEW  F passed on, item removed, press | {"at":"p-fab#f>mx-fab-menu#m>mx-fab>button","open":false,"fabClicks":0,"itemClicks":1,"log":["p-fab#f>mx-fab-menu#m>mx-fab>button"]}
+MAIN F passed on, item replaced in a microtask, Enter | {"at":"p-fab#f>mx-fab-menu#m>mx-fab>button ring","open":false,"fabClicks":0,"itemClicks":1,"log":["p-fab#f>mx-fab-menu#m>mx-fab>button ring"]}
+NEW  F passed on, item replaced in a microtask, Enter | {"at":"p-fab#f>mx-fab-menu#m>mx-fab>button ring","open":false,"fabClicks":0,"itemClicks":1,"log":["p-fab#f>mx-fab-menu#m>mx-fab>button ring"]}
+MAIN F passed on, item replaced in a microtask, press | {"at":"p-fab#f>mx-fab-menu#m>mx-fab>button","open":true,"fabClicks":0,"itemClicks":1,"log":["p-fab#f>mx-fab-menu#m>mx-fab>button"]}
+NEW  F passed on, item replaced in a microtask, press | {"at":"p-fab#f>mx-fab-menu#m>mx-fab>button","open":false,"fabClicks":0,"itemClicks":1,"log":["p-fab#f>mx-fab-menu#m>mx-fab>button"]}
+MAIN F passed on, item removed in capture on the document, Enter | {"at":"body","open":true,"fabClicks":0,"itemClicks":1,"log":["body"]}
+NEW  F passed on, item removed in capture on the document, Enter | {"at":"body","open":false,"fabClicks":0,"itemClicks":1,"log":["body"]}
+MAIN F passed on, item removed in capture on the document, press | {"at":"body","open":true,"fabClicks":0,"itemClicks":1,"log":["body"]}
+NEW  F passed on, item removed in capture on the document, press | {"at":"body","open":false,"fabClicks":0,"itemClicks":1,"log":["body"]}
+MAIN F passed on, listener focuses the field, Enter | {"at":"input#field ring","open":false,"fabClicks":0,"itemClicks":1,"log":["p-fab#f>mx-fab-menu#m>mx-fab>button ring"]}
+NEW  F passed on, listener focuses the field, Enter | {"at":"input#field ring","open":false,"fabClicks":0,"itemClicks":1,"log":["p-fab#f>mx-fab-menu#m>mx-fab>button ring"]}
+MAIN F passed on, listener focuses the field, press | {"at":"input#field ring","open":false,"fabClicks":0,"itemClicks":1,"log":["p-fab#f>mx-fab-menu#m>mx-fab>button"]}
+NEW  F passed on, listener focuses the field, press | {"at":"input#field ring","open":false,"fabClicks":0,"itemClicks":1,"log":["p-fab#f>mx-fab-menu#m>mx-fab>button"]}
+MAIN F passed on, mousedown canceled, field outside has focus, Enter | {"at":"input#field ring","open":false,"fabClicks":0,"itemClicks":1,"log":["input#field ring"]}
+NEW  F passed on, mousedown canceled, field outside has focus, Enter | {"at":"input#field ring","open":false,"fabClicks":0,"itemClicks":1,"log":["input#field ring"]}
+MAIN F passed on, Enter held 0.9 s, Enter | {"at":"p-fab#f>mx-fab-menu#m>mx-fab>button ring","open":false,"fabClicks":0,"itemClicks":1,"log":["p-fab#f>mx-fab-menu#m>mx-fab>button ring"]}
+NEW  F passed on, Enter held 0.9 s, Enter | {"at":"p-fab#f>mx-fab-menu#m>mx-fab>button ring","open":false,"fabClicks":0,"itemClicks":1,"log":["p-fab#f>mx-fab-menu#m>mx-fab>button ring"]}
+MAIN F passed on, Enter held 0.9 s, listener of 50 ms, Enter | {"at":"p-fab#f>mx-fab-menu#m>mx-fab>button ring","open":false,"fabClicks":0,"itemClicks":1,"log":["p-fab#f>mx-fab-menu#m>mx-fab>button ring"]}
+NEW  F passed on, Enter held 0.9 s, listener of 50 ms, Enter | {"at":"p-fab#f>mx-fab-menu#m>mx-fab>button ring","open":false,"fabClicks":0,"itemClicks":1,"log":["p-fab#f>mx-fab-menu#m>mx-fab>button ring"]}
+MAIN F passed on, Space held 0.9 s, Enter | {"at":"p-fab#f>mx-fab-menu#m>mx-fab>button ring","open":false,"fabClicks":0,"itemClicks":1,"log":["p-fab#f>mx-fab-menu#m>mx-fab>button ring"]}
+NEW  F passed on, Space held 0.9 s, Enter | {"at":"p-fab#f>mx-fab-menu#m>mx-fab>button ring","open":false,"fabClicks":0,"itemClicks":1,"log":["p-fab#f>mx-fab-menu#m>mx-fab>button ring"]}
+MAIN F passed on, keydown listener clicks the item at Enter, Enter | {"at":"p-fab#f>mx-fab-menu#m>mx-fab>button ring","open":false,"fabClicks":0,"itemClicks":1,"log":["p-fab#f>mx-fab-menu#m>mx-fab>button ring"]}
+NEW  F passed on, keydown listener clicks the item at Enter, Enter | {"at":"p-fab#f>mx-fab-menu#m>mx-fab>button ring","open":true,"fabClicks":1,"itemClicks":1,"log":["p-fab#f>mx-fab-menu#m>mx-fab>button ring"]}
+MAIN F passed on, keydown listener clicks the item at Enter and cancels the key, Enter | {"at":"p-fab#f>mx-fab-menu#m>mx-fab>button ring","open":false,"fabClicks":0,"itemClicks":1,"log":["p-fab#f>mx-fab-menu#m>mx-fab>button ring"]}
+NEW  F passed on, keydown listener clicks the item at Enter and cancels the key, Enter | {"at":"p-fab#f>mx-fab-menu#m>mx-fab>button ring","open":false,"fabClicks":0,"itemClicks":1,"log":["p-fab#f>mx-fab-menu#m>mx-fab>button ring"]}
+MAIN F passed on, keydown listener clicks the item at Space, Enter | {"at":"p-fab#f>mx-fab-menu#m>mx-fab>button ring","open":false,"fabClicks":0,"itemClicks":1,"log":["p-fab#f>mx-fab-menu#m>mx-fab>button ring"]}
+NEW  F passed on, keydown listener clicks the item at Space, Enter | {"at":"p-fab#f>mx-fab-menu#m>mx-fab>button ring","open":false,"fabClicks":0,"itemClicks":1,"log":["p-fab#f>mx-fab-menu#m>mx-fab>button ring"]}
+MAIN F passed on, keydown listener clicks the item at x, Enter | {"at":"p-fab#f>mx-fab-menu#m>mx-fab>button ring","open":false,"fabClicks":0,"itemClicks":1,"log":["p-fab#f>mx-fab-menu#m>mx-fab>button ring"]}
+NEW  F passed on, keydown listener clicks the item at x, Enter | {"at":"p-fab#f>mx-fab-menu#m>mx-fab>button ring","open":false,"fabClicks":0,"itemClicks":1,"log":["p-fab#f>mx-fab-menu#m>mx-fab>button ring"]}
+NEW  P dialog over popover=auto | {"reads":"auto","open":false,"events":["beforetoggle","toggle"],"at":"body"}
+NEW  P dialog over popover=manual | {"reads":"manual","open":true,"events":[],"at":"mx-menu-item#a ring"}
+NEW  P dialog over popover=hint | {"reads":"hint","open":false,"events":["beforetoggle","toggle"],"at":"body"}

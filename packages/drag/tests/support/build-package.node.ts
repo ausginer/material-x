@@ -30,7 +30,7 @@ const ROOT = resolve(import.meta.dirname, '../..');
 const BUILD = Symbol.for('@ydinjs/drag: the build of this run');
 
 const STEPS: ReadonlyArray<readonly [string, ...string[]]> = [
-  ['node', '../../.scripts/package-files.ts', 'clean', '--package', '.'],
+  ['node', '../../.scripts/build/package-files.ts', 'clean', '--package', '.'],
   ['aube', 'exec', '--', 'tsdown', '--config', 'tsdown.config.ts'],
 ];
 

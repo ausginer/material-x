@@ -1,0 +1,87 @@
+/**
+ * The painted color of a disabled element's label in forced colors, in a
+ * carousel's items and in `mx-link-button`, with and without a color of the
+ * page's. Copy to packages/material-x/tests/carousel/forced-label.spec.browser.test.ts
+ * and run with --project 'spec*'. It fails with its readings as the message.
+ */
+import { it } from 'vitest';
+import { commands, server } from 'vitest/browser';
+import '../../src/button/link-button.ts';
+import { capture, nextFrame, settleAnimations } from '../browser.ts';
+import { createCarousel } from './carousel.fixtures.ts';
+
+/** The three most common colors in the label's box, with their pixels. */
+async function ink(frame: HTMLElement, label: HTMLElement) {
+  const image = await capture(frame);
+  const outer = frame.getBoundingClientRect();
+  const box = label.getBoundingClientRect();
+  const seen = new Map<string, number>();
+  for (let y = Math.ceil(box.top - outer.top); y < box.bottom - outer.top; y++) {
+    for (let x = Math.ceil(box.left - outer.left); x < box.right - outer.left; x++) {
+      const at = (y * image.width + x) * 4;
+      const color = [...image.data.subarray(at, at + 3)].join(',');
+      seen.set(color, (seen.get(color) ?? 0) + 1);
+    }
+  }
+  return [...seen].sort((a, b) => b[1] - a[1]).slice(0, 3).map(([color, count]) => color + ' x' + count).join('  ');
+}
+
+/** What a rule of the shadow tree on the page's label would do. */
+const RULES = {
+  none: '',
+  plain: '.label::slotted(*) { color: GrayText; }',
+  adjust: '.label::slotted(*) { color: GrayText; forced-color-adjust: none; }',
+  important: '.label::slotted(*) { color: GrayText !important; }',
+};
+
+it('probe', { tags: ['playwright'] }, async () => {
+  await commands.emulateForcedColors(true);
+  const lines: string[] = [];
+  const read = async (tag: 'mx-carousel-button-item' | 'mx-carousel-link-item' | 'mx-link-button', color: string, when: string, rule: keyof typeof RULES) => {
+    let frame: HTMLElement;
+    let item: HTMLElement;
+    let label: HTMLElement;
+    if (tag === 'mx-link-button') {
+      frame = document.createElement('div');
+      frame.style.cssText = 'inline-size: max-content; padding: 16px;';
+      item = document.createElement(tag);
+      item.setAttribute('href', '#x');
+      label = document.createElement('span');
+      item.append(label);
+      frame.append(item);
+      document.body.append(frame);
+    } else {
+      const { carousel, items } = await createCarousel({ tags: [tag, tag, tag, tag] });
+      frame = carousel;
+      item = items[0]!;
+      label = item.querySelector('span')!;
+    }
+    label.textContent = 'III';
+    label.style.cssText = 'font: 900 32px/1 Roboto;' + (color && 'color: ' + color);
+    if (rule !== 'none') {
+      const sheet = new CSSStyleSheet();
+      sheet.replaceSync(RULES[rule]);
+      item.shadowRoot!.adoptedStyleSheets.push(sheet);
+    }
+    if (when === 'later') {
+      await ink(frame, label);
+    }
+    item.toggleAttribute('disabled', true);
+    await settleAnimations(item);
+    await nextFrame();
+    lines.push(tag + ', label color [' + color + '], disabled ' + when + ', added rule ' + rule + ': computed ' + getComputedStyle(label).color + ', painted ' + (await ink(frame, label)));
+    frame.remove();
+  };
+  for (const tag of ['mx-carousel-button-item', 'mx-carousel-link-item', 'mx-link-button'] as const) {
+    for (const color of ['white', '']) {
+      for (const when of ['before', 'later']) {
+        await read(tag, color, when, 'none');
+      }
+    }
+  }
+  for (const rule of ['plain', 'adjust', 'important'] as const) {
+    await read('mx-carousel-link-item', 'red', 'before', rule);
+  }
+  await commands.emulateForcedColors(false);
+  throw new Error('PROBE ' + server.browser + '\n' + lines.join('\n') + '\nENDPROBE');
+}, 60_000);

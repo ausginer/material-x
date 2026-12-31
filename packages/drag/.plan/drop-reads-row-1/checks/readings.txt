@@ -1,0 +1,103 @@
+Readings of drag:DRD-47's row in tests/hot-path.browser.test.ts, by the architect on
+2026-12-25, in the development container, at a load average of 30 to 56.
+
+The tree was d94d466f1. Its packages/drag/src, hot-path.browser.test.ts,
+tests/support/harness.ts and tests/support/commands.node.ts are main's at 3b120e9da.
+The probe's configuration names the path that .scripts/vitest-config.ts has on main;
+it was run with the path of d94d466f1.
+
+"few" is the list of 20 rows and "many" the one of 400. The modes are the moves
+after the activation, from y = 40 to y = 70, the row's own points:
+  row           pointerMove with 3 steps, then two frames, as the row does
+  oneMove       one move, then two frames
+  frameBetween  one move to 50, two frames, one move to 70, two frames
+PH is the placeholder. r1 is the confirmation's row.
+
+1. The committed row, 8 runs in WebKit
+  1. AssertionError: expected 1 to be 2 // Object.is equality
+  2. passed
+  3. AssertionError: expected 2 to be 1 // Object.is equality
+  4. AssertionError: expected 2 to be 1 // Object.is equality
+  5. passed
+  6. passed
+  7. AssertionError: expected 2 to be 1 // Object.is equality
+  8. AssertionError: expected 2 to be 1 // Object.is equality
+  drag:DRD-49's row passed in the 8 runs.
+
+2. The reads at the drop, WebKit, 25 pairs of drops per mode
+    9  row few ["r1","PH"]
+   14  row many ["r1"]
+   12  row equal=false
+   16  row few ["r1"]
+   13  row equal=true
+   11  row many ["r1","PH"]
+   25  oneMove few ["r1","PH"]
+   25  oneMove many ["r1","PH"]
+   25  oneMove equal=true
+   25  frameBetween few ["r1"]
+   25  frameBetween many ["r1"]
+   25  frameBetween equal=true
+  One example of each:
+  row few ["r1","PH"]
+    before the release: frame | move 50 | move 60 | move 70 | frame | read r2 | read r1 | frame | frame
+    release:            read r1 | read PH | UP | frame | frame | frame
+  row many ["r1"]
+    before the release: move 50 | frame | read r1 | move 60 | move 70 | frame | read PH | read r2 | frame
+    release:            read r1 | UP | frame | frame | frame
+  row few ["r1"]
+    before the release: move 50 | frame | read r1 | move 60 | move 70 | frame | read PH | read r2 | frame
+    release:            read r1 | UP | frame | frame | frame
+  row many ["r1","PH"]
+    before the release: move 50 | move 60 | move 70 | frame | read r2 | read r1 | frame
+    release:            read r1 | read PH | UP | frame | frame
+  oneMove few ["r1","PH"]
+    before the release: move 70 | frame | read r2 | read r1 | frame
+    release:            frame | read r1 | read PH | UP | frame | frame
+  oneMove many ["r1","PH"]
+    before the release: move 70 | frame | read r2 | read r1 | frame | frame
+    release:            read r1 | read PH | UP | frame | frame | frame
+  frameBetween few ["r1"]
+    before the release: frame | move 50 | frame | read r1 | frame | frame | move 70 | frame | read PH | read r2 | frame
+    release:            frame | read r1 | UP | frame | frame
+  frameBetween many ["r1"]
+    before the release: move 50 | frame | read r1 | frame | move 70 | frame | read PH | read r2 | frame
+    release:            read r1 | UP | frame | frame
+
+3. The same, mode "row", 25 pairs
+  Chromium
+   25  row few ["r1"]
+   25  row many ["r1"]
+   25  row equal=true
+  row few ["r1"]
+    before the release: move 50 | frame | read r1 | frame | frame | move 60 | frame | read PH | frame | move 70 | frame | read r2 | frame | frame | frame | frame
+    release:            read r1 | UP | frame | frame | frame
+  row many ["r1"]
+    before the release: move 50 | frame | read r1 | frame | move 60 | frame | read PH | frame | move 70 | frame | read r2 | frame | frame | frame
+    release:            read r1 | UP | frame | frame | frame
+  Firefox
+   25  row few ["r1"]
+   25  row many ["r1"]
+   25  row equal=true
+  row few ["r1"]
+    before the release: move 50 | frame | read r1 | move 60 | frame | read PH | move 70 | frame | read r2 | frame | frame
+    release:            read r1 | UP | frame | frame | frame
+  row many ["r1"]
+    before the release: move 50 | frame | read r1 | move 60 | frame | read PH | move 70 | frame | read r2 | frame | frame
+    release:            frame | read r1 | UP | frame | frame
+
+4. DRD-47's mutation M2 in Chromium: SortableOperation.drop calls axis.invalidate()
+   in place of axis.confirm()
+  The committed row passes.
+  The probe reads ["PH","r2"] at each of the 150 drops, in the three modes and at
+  both counts.
+
+5. The reads from the activation through its first frame, WebKit, 10 pairs per mode
+   10  row few ["r0","PH","r1"]
+   10  row many ["r0","PH","r1"]
+   10  row equal=true
+   10  oneMove few ["r0"]
+   10  oneMove many ["r0"]
+   10  oneMove equal=true
+   10  frameBetween few ["r0","PH","r1"]
+   10  frameBetween many ["r0","PH","r1"]
+   10  frameBetween equal=true

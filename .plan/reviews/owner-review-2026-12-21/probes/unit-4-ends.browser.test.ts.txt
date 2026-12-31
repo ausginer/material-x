@@ -1,0 +1,21 @@
+import { it } from 'vitest';
+import '../src/button-group/connected-button-group.ts';
+import '../src/button/button.ts';
+import { nextFrame } from './browser.ts';
+const roots=(n: Node): ShadowRoot[] => { const c=[...n.childNodes].flatMap(roots); const r=n instanceof Element? n.shadowRoot:null; return r?[r,...roots(r),...c]:c; };
+const ends=(g: Element)=>[...g.children].map((m)=>(m.matches(':state(group-first)')?'F':'')+(m.matches(':state(group-last)')?'L':'')||'-').join(' ');
+const trans=(g: Element)=>roots(g).flatMap((r)=>r.getAnimations()).filter((a)=>a instanceof CSSTransition && a.transitionProperty.endsWith('radius')).length;
+const btn=(t: string)=>{const b=document.createElement('mx-button'); b.textContent=t; return b;};
+it('empty shown group, appended one by one', async () => {
+  const g=document.createElement('mx-connected-button-group'); document.body.append(g); await nextFrame(); await nextFrame();
+  for (const t of ['One','Two','Three']) g.append(btn(t));
+  const sync=ends(g); getComputedStyle(g.children[0]!).borderRadius; (g.children[1] as HTMLElement).offsetWidth;
+  await nextFrame(); const n=trans(g); 
+  console.log('PROBE2 build', sync, '| transitions', n, '| later', ends(g)); g.remove();
+});
+it('innerHTML', async () => {
+  const d=document.createElement('div'); document.body.append(d);
+  d.innerHTML='<mx-connected-button-group><mx-button>One</mx-button><mx-button>Two</mx-button><mx-button>Three</mx-button></mx-connected-button-group>';
+  const g=d.firstElementChild!; const sync=ends(g); getComputedStyle(g.children[0]!).borderRadius; (g.children[1] as HTMLElement).offsetWidth;
+  await nextFrame(); console.log('PROBE2 html', sync, '| transitions', trans(g), '| later', ends(g)); d.remove();
+});

@@ -2,10 +2,41 @@
  * `repo:RD-151`: `mx-dialog`'s behaviour, rows D4, D5's clicks, D10 to D17 and
  * D20 of `.plan/dialog-1/dialog-plan.md`.
  */
-import { afterEach, describe, expect, it, vi, type Mock } from 'vitest';
+import {
+  afterEach,
+  describe,
+  expect,
+  it,
+  onTestFinished,
+  vi,
+  type Mock,
+} from 'vitest';
 import { commands, server, userEvent } from 'vitest/browser';
-import { nextFrame } from '../browser.ts';
+import { nextFrame, nextPaint, settleAnimations } from '../browser.ts';
+import {
+  CONTROL_HOLDER_CASES,
+  createTextFieldCase,
+} from '../dialog-focus.fixtures.ts';
+import { createFrameCase, FRAME_CASES } from '../dialog-frame.fixtures.ts';
 import { SHIFT_TAB, TAB } from '../focus-indicator.ts';
+import {
+  CLOSED,
+  keepsModal,
+  LAYOUT_READING_MOVE,
+  moveBefore,
+  MOVES,
+  OPEN,
+  openAndMove,
+  readDialog,
+  recordClosing,
+} from '../moved-dialog.fixtures.ts';
+import {
+  createLongField,
+  createLongText,
+  isAtEnd,
+  scrollSettled,
+  stopsAtScroller,
+} from '../scroller.fixtures.ts';
 import { findRole } from '../search/search.a11y.ts';
 import {
   createDialog,
@@ -88,6 +119,55 @@ describe('mx-dialog opening (D11)', () => {
     ]);
   });
 
+  it('should throw in another popover’s beforetoggle and change nothing, and open in its toggle', async () => {
+    const dialog = await createDialog();
+    await open(dialog);
+    dialog.host.close('ok');
+    await settleAnimations(dialog.host);
+    const popover = document.createElement('div');
+    popover.popover = 'manual';
+    document.body.append(popover);
+    popover.showPopover();
+    // The popover's own opening fires its `toggle` first.
+    await new Promise((resolve) => {
+      popover.addEventListener('toggle', resolve, { once: true });
+    });
+    let refused: readonly unknown[] = [];
+    popover.addEventListener('beforetoggle', () => {
+      let thrown: unknown;
+
+      try {
+        dialog.host.showModal();
+      } catch (error) {
+        thrown = (error as DOMException).name;
+      }
+
+      refused = [
+        thrown,
+        dialog.host.open,
+        dialog.host.returnValue,
+        dialog.dialog.getClientRects().length,
+      ];
+    });
+    const toggled = new Promise<void>((resolve) => {
+      popover.addEventListener(
+        'toggle',
+        () => {
+          dialog.host.showModal();
+          resolve();
+        },
+        { once: true },
+      );
+    });
+    popover.hidePopover();
+    await toggled;
+
+    expect([refused, readDialog(dialog.dialog)]).toEqual([
+      ['InvalidStateError', false, 'ok', 0],
+      OPEN,
+    ]);
+  });
+
   it('should read open as false once closed', async () => {
     const dialog = await createDialog();
     await open(dialog);
@@ -143,6 +223,64 @@ describe('mx-dialog initial focus (D12)', () => {
     await open(dialog);
 
     expect(deepActiveElement()).toBe(dialog.dialog);
+  });
+
+  it.each(FRAME_CASES)(
+    'should focus %s, and no other slotted element',
+    async (_name, create) => {
+      const { content, target, others, loaded } = create();
+      const dialog = await createDialog({ content, actions: [] });
+      await loaded;
+      await open(dialog);
+
+      expect([document.activeElement, others]).toEqual([target, []]);
+    },
+  );
+
+  it.each(CONTROL_HOLDER_CASES)('should focus %s', async (_name, create) => {
+    const { content, target, loaded } = create();
+    const dialog = await createDialog({ content, actions: [] });
+    await loaded;
+    await open(dialog);
+
+    expect(deepActiveElement()).toBe(target ?? dialog.dialog);
+  });
+
+  it('should focus a text field with no blur event on it', async () => {
+    const { content, field, events } = createTextFieldCase();
+    const dialog = await createDialog({ content, actions: [] });
+    await open(dialog);
+
+    expect([document.activeElement, events]).toEqual([field, ['focus']]);
+  });
+
+  it('should scroll a long text to its caret, as the browser does (repo:RD-273, #1230)', async () => {
+    const field = createLongField();
+    const dialog = await createDialog({ content: field, actions: [] });
+    await open(dialog);
+    await scrollSettled();
+
+    expect(document.activeElement).toBe(field);
+    expect(field.scrollTop).toBeGreaterThan(0);
+  });
+
+  // The document sees the closed tree's host alone. One element is enough,
+  // because the sheets share `focusDialog`.
+  it('should focus a frame with autofocus in a closed shadow tree of the page', async () => {
+    const { content, target, others, loaded } = createFrameCase({
+      attributes: ['autofocus'],
+    });
+    const wrapper = document.createElement('div');
+    const root = wrapper.attachShadow({ mode: 'closed' });
+    const host = document.createElement('mx-dialog');
+    host.append(...content);
+    root.append(host);
+    document.body.append(wrapper);
+    await loaded;
+    host.showModal();
+    await nextFrame();
+
+    expect([root.activeElement, others]).toEqual([target, []]);
   });
 });
 
@@ -242,6 +380,24 @@ describe('mx-dialog closing (D13)', () => {
       closed.mock.calls.length,
     ]).toEqual([false, false, false, 1]);
   });
+
+  it.each(['cancel', 'close'])(
+    'should fire no %s of its own for one that bubbles from a slotted element, and stay open',
+    async (type) => {
+      const input = document.createElement('input');
+      input.type = 'file';
+      const dialog = await createDialog({ content: input });
+      const targets: unknown[] = [];
+      dialog.host.addEventListener(type, ({ target }) => {
+        targets.push(target);
+      });
+      await open(dialog);
+      // A file input fires such a `cancel` when the user dismisses its picker.
+      input.dispatchEvent(new Event(type, { bubbles: true }));
+
+      expect([dialog.host.open, targets]).toEqual([true, [input]]);
+    },
+  );
 
   it('should return focus to the element that had it when the dialog opened', async () => {
     const dialog = await createDialog();
@@ -482,6 +638,50 @@ describe('mx-dialog scrolling (D4)', () => {
   });
 });
 
+describe.each([
+  ['basic', undefined],
+  ['full-screen', 'full-screen'],
+] as const)('mx-dialog long text, %s (#1051)', (_, layout) => {
+  it('should scroll from the keyboard after Tab from the dialog, where the browser stops at a scroller', async ({
+    skip,
+  }) => {
+    skip(!(await stopsAtScroller()), 'the browser stops at no scroller');
+    const dialog = await createDialog({
+      layout,
+      content: createLongText(),
+      actions: [],
+    });
+    await open(dialog);
+    const content = part(dialog.host, '.content');
+    const opened = deepActiveElement();
+    await userEvent.keyboard(TAB);
+
+    expect([opened, deepActiveElement()]).toEqual([dialog.dialog, content]);
+
+    await userEvent.keyboard('{End}');
+    await expect.poll(() => isAtEnd(content)).toBe(true);
+  });
+
+  it('should focus the first action at the opening', async () => {
+    const dialog = await createDialog({ layout, content: createLongText() });
+    await open(dialog);
+
+    expect(focusedHost()).toBe(dialog.actions[0]);
+  });
+
+  it('should focus a text with tabindex="0" at the opening, and scroll from the keyboard', async () => {
+    const text = createLongText();
+    text.tabIndex = 0;
+    const dialog = await createDialog({ layout, content: text });
+    await open(dialog);
+
+    expect(deepActiveElement()).toBe(text);
+
+    await userEvent.keyboard('{End}');
+    await expect.poll(() => isAtEnd(part(dialog.host, '.content'))).toBe(true);
+  });
+});
+
 describe('mx-dialog over a dialog (D14)', () => {
   async function stack(): Promise<[Dialog, Dialog]> {
     const fullScreen = await createDialog({
@@ -515,10 +715,10 @@ describe('mx-dialog over a dialog (D14)', () => {
         .map(async (animation) => await animation.finished),
     );
 
-    // The backdrop hit-tests as its dialog, retargeted to the host.
+    // The dialog's own backdrop hit-tests as the dialog, retargeted to the host.
     expect([
       document.elementFromPoint(4, 4),
-      Number(getComputedStyle(basic.dialog, '::backdrop').opacity),
+      Number(getComputedStyle(basic.layer, '::backdrop').opacity),
     ]).toEqual([basic.host, 1]);
   });
 
@@ -614,6 +814,41 @@ describe('mx-dialog role and name (D16)', () => {
     ]).toEqual(['Confirm', false]);
   });
 
+  it('should name the dialog by the headline slot again without the host’s aria-label', async () => {
+    const dialog = await createDialog();
+    dialog.host.setAttribute('aria-label', 'Confirm');
+    const replaced = dialog.dialog.getAttribute('aria-labelledby');
+    dialog.host.removeAttribute('aria-label');
+
+    expect([replaced, dialog.dialog.getAttribute('aria-labelledby')]).toEqual([
+      null,
+      'headline',
+    ]);
+  });
+
+  it('should drop the headline’s name at once for an aria-label set while the host is out of the document', async () => {
+    const dialog = await createDialog();
+    dialog.host.remove();
+
+    dialog.host.setAttribute('aria-label', 'Confirm');
+
+    expect(dialog.dialog.hasAttribute('aria-labelledby')).toBe(false);
+  });
+
+  it('should give the dialog the headline’s name again at once for an aria-label removed while the host is out of the document', async () => {
+    const dialog = await createDialog();
+    dialog.host.setAttribute('aria-label', 'Confirm');
+    dialog.host.remove();
+    const replaced = dialog.dialog.getAttribute('aria-labelledby');
+
+    dialog.host.removeAttribute('aria-label');
+
+    expect([replaced, dialog.dialog.getAttribute('aria-labelledby')]).toEqual([
+      null,
+      'headline',
+    ]);
+  });
+
   it('should give the dialog no role of its own, and alertdialog with alert', async () => {
     const dialog = await createDialog();
     const roles = [dialog.dialog.getAttribute('role')];
@@ -706,3 +941,105 @@ describe('mx-dialog hidden (D17)', () => {
     ]);
   });
 });
+
+describe.each([
+  ['basic', undefined],
+  ['full-screen', 'full-screen'],
+] as const)(
+  'mx-dialog moved or removed while open, %s layout (#1045)',
+  (_, layout) => {
+    describe.each(MOVES)('when it is appended elsewhere $way', (move) => {
+      it('should be closed with no box as the call returns', async () => {
+        const dialog = await createDialog({ layout });
+        await openAndMove(dialog.host, move);
+
+        expect(readDialog(dialog.dialog)).toEqual(CLOSED);
+      });
+
+      it('should fire one close at the host, and no cancel', async () => {
+        const dialog = await createDialog({ layout });
+        const events = recordClosing(dialog.host);
+        await openAndMove(dialog.host, move);
+        await nextPaint();
+
+        expect(events).toEqual(['close']);
+      });
+
+      it('should open as a modal dialog again on showModal()', async () => {
+        const dialog = await createDialog({ layout });
+        await openAndMove(dialog.host, move);
+        dialog.host.showModal();
+
+        expect(readDialog(dialog.dialog)).toEqual(OPEN);
+      });
+    });
+
+    it('should be closed as remove() returns, and fire one close', async () => {
+      const dialog = await createDialog({ layout });
+      const events = recordClosing(dialog.host);
+      await open(dialog);
+      dialog.host.remove();
+      const removed = readDialog(dialog.dialog);
+      await nextPaint();
+
+      expect([removed, events]).toEqual([CLOSED, ['close']]);
+    });
+
+    it('should fire one close and return the focus when the page closes it before the removal', async () => {
+      const dialog = await createDialog({ layout });
+      const events = recordClosing(dialog.host);
+      await open(dialog);
+      dialog.host.close();
+      dialog.host.remove();
+      await nextPaint();
+
+      expect([events, document.activeElement]).toEqual([
+        ['close'],
+        dialog.opener,
+      ]);
+    });
+
+    // The browsers differ: Chromium keeps the dialog modal, and Firefox doesn't.
+    it.runIf('moveBefore' in Element.prototype)(
+      'should stay open after moveBefore() where the browser keeps a dialog modal, and otherwise close',
+      async () => {
+        const kept = keepsModal();
+        const dialog = await createDialog({ layout });
+        const events = recordClosing(dialog.host);
+        await open(dialog);
+        moveBefore(dialog.host);
+        const moved = readDialog(dialog.dialog);
+        await nextPaint();
+        const fired = [...events];
+        dialog.host.showModal();
+
+        expect([moved, fired, readDialog(dialog.dialog)]).toEqual([
+          kept ? OPEN : CLOSED,
+          kept ? [] : ['close'],
+          OPEN,
+        ]);
+      },
+    );
+
+    it('should throw nothing when it moves with an infinite animation of the page on its part', async () => {
+      const dialog = await createDialog({ layout });
+      const style = document.createElement('style');
+      style.textContent = `
+        @keyframes page-pulse { to { outline-color: red; } }
+        mx-dialog::part(impl) { animation: page-pulse 1s infinite; }
+      `;
+      document.body.append(style);
+      const failed: Mock<(event: ErrorEvent) => void> = vi.fn(
+        (event: ErrorEvent) => event.preventDefault(),
+      );
+      window.addEventListener('error', failed);
+      onTestFinished(() => window.removeEventListener('error', failed));
+      await openAndMove(dialog.host, LAYOUT_READING_MOVE);
+
+      expect([failed.mock.calls.length, readDialog(dialog.dialog)]).toEqual([
+        0,
+        CLOSED,
+      ]);
+    });
+  },
+);

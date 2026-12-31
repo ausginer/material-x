@@ -1,0 +1,37 @@
+Bytes of Brotli, by `just size --json` in packages/material-x, on 2026-12-22:
+the source of 0031746d6, which unit 4 starts from, and unit 4's. The 58 rows
+that are measured, less those that don't differ.
+
+row                                       before   after difference
+button/button                               7915    7959 +44
+button/icon-button                          8197    8281 +84
+button/link-button                          7825    7928 +103
+button/link-icon-button                     8302    8382 +80
+button/switch-button                        8411    8515 +104
+button/switch-icon-button                   8930    8978 +48
+button/split-button                        11522   11613 +91
+button-group/button-group                   5514    4462 -1052
+button-group/connected-button-group         5925    5920 -5
+chip/assist-chip                            4633    4708 +75
+chip/chip-set                               4003    4067 +64
+chip/filter-chip                            5161    5248 +87
+chip/input-chip                             5508    5590 +82
+chip/suggestion-chip                        4636    4721 +85
+navigation/navigation-bar                   1947    1989 +42
+navigation/navigation-item                  4651    4747 +96
+navigation/navigation-rail                  2799    2842 +43
+list/list-item                              3389    3496 +107
+list/list-button-item                       7495    7615 +120
+list/list-link-item                         7748    7835 +87
+list/sortable-list                         10693   10776 +83
+select/option                               2523    2644 +121
+select/select                               9659    9813 +154
+tabs/tabs                                   4004    3945 -59
+tabs/tab                                    4991    5090 +99
+tabs/tab-panel                              1008    1139 +131
+tabs/link-tabs                              3574    3544 -30
+tabs/link-tab                               5041    5194 +153
+text-field/text-field                      12021   12103 +82
+toolbar/docked-toolbar                      3176    3221 +45
+toolbar/floating-toolbar                    3634    3688 +54
+complete                                   56610   56383 -227

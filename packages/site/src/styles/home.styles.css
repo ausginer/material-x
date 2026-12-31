@@ -134,7 +134,7 @@
   margin-block-start: 24px;
 }
 
-.recolour {
+.recolor {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -151,10 +151,6 @@
     align-items: center;
     gap: 12px 24px;
   }
-
-  .selection {
-    margin-inline-start: auto;
-  }
 }
 
 /*
@@ -164,18 +160,43 @@
  * Nothing after the bar is parsed until then, so nothing moves, and controls
  * that weren't displayed have no earlier style to run a transition from.
  */
-.recolour:not(:has(+ script + *)) .controls {
+.recolor:not(:has(+ script + *)) .controls {
   display: none;
 }
 
-.recolour-label {
+/* A line of its own, above the controls, until the bar fits on one line. */
+.recolor-label {
+  flex-basis: 100%;
   font-size: var(--md-sys-typescale-label-large-size);
   font-weight: var(--md-sys-typescale-label-large-weight);
 }
 
+/*
+ * One line of as many whole shapes as fit, and at most six. The first row takes
+ * the room's whole height, so the shapes that don't fit are in rows below the
+ * room, which clips them. A track's least width is a share of the room less one
+ * gap, a little under the width that the track gets, so rounding can't push a
+ * shape off the line.
+ */
 .home-shapes {
+  display: grid;
+  grid-template-rows: 100%;
+  grid-template-columns: repeat(
+    auto-fill,
+    minmax(max(140px, 100% / 6 - 8px), 1fr)
+  );
+  gap: 8px;
+  place-items: center;
   block-size: 200px;
   margin-block: 32px;
+  overflow: clip;
+  /* Forced colors would give each shape the page's background. */
+  forced-color-adjust: none;
+
+  > span {
+    inline-size: 100%;
+    aspect-ratio: 1;
+  }
 }
 
 /* The bands */
@@ -229,8 +250,9 @@
     color: var(--why-figure);
     font-family: var(--site-display-font);
     font-size: clamp(4rem, 3rem + 4vw, 6rem);
-    font-weight: 1000;
+    font-weight: var(--site-display-weight);
     line-height: 1;
+    letter-spacing: var(--site-display-tracking);
   }
 }
 
@@ -249,16 +271,17 @@
 
   li {
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     grid-template-rows: 160px 1fr auto;
     justify-items: center;
     row-gap: 4px;
     text-align: center;
   }
 
+  /* A word that is wider than its column goes past both edges, into the gaps. */
   code {
     font-size: 11px;
     letter-spacing: 0;
-    overflow-wrap: anywhere;
   }
 }
 
@@ -345,7 +368,7 @@
   background-color: var(--md-sys-color-tertiary-container);
   color: var(--md-sys-color-on-tertiary-container);
 
-  /* The buttons take the band's colours. */
+  /* The buttons take the band's colors. */
   --md-sys-color-primary: var(--md-sys-color-tertiary);
   --md-sys-color-on-primary: var(--md-sys-color-on-tertiary);
   --md-sys-color-on-surface-variant: var(--md-sys-color-on-tertiary-container);
@@ -555,7 +578,7 @@
   background-color: var(--md-sys-color-primary-container);
   color: var(--md-sys-color-on-primary-container);
 
-  /* The buttons take the band's colours. */
+  /* The buttons take the band's colors. */
   --md-sys-color-primary: var(--md-sys-color-on-primary-container);
   --md-sys-color-on-primary: var(--md-sys-color-primary-container);
   --md-sys-color-on-surface-variant: var(--md-sys-color-on-primary-container);
@@ -587,15 +610,24 @@
       grid-row: 5;
     }
 
-    > .recolour {
+    > .recolor {
       grid-row: 6;
     }
   }
 
   .home-shapes {
     grid-row: 3;
+    grid-template-columns: repeat(
+      auto-fill,
+      minmax(min(100px, 100% / 3 - 8px), 1fr)
+    );
     block-size: auto;
     margin-block: 0 24px;
+
+    /* The room's height, which a track can be wider than. */
+    > span {
+      inline-size: min(100%, 112px);
+    }
   }
 
   .home-band {
@@ -613,8 +645,13 @@
     flex: 1 1 100%;
   }
 
-  .recolour .selection {
-    margin-inline-start: 0;
+  /*
+   * The bar is wider at 599px than at 600px, where the rail takes room beside
+   * the page. The swatches keep a line of their own, so the wider window
+   * doesn't have more lines.
+   */
+  .recolor .seeds {
+    flex-basis: 100%;
   }
 }
 
@@ -687,6 +724,14 @@
 }
 
 @media (width >= 1200px) {
+  .recolor-label {
+    flex-basis: auto;
+  }
+
+  .recolor .selection {
+    margin-inline-start: auto;
+  }
+
   .size-chart {
     grid-template-columns: repeat(8, minmax(0, 1fr));
   }

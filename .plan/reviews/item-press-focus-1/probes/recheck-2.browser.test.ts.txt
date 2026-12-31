@@ -1,0 +1,184 @@
+// The reviewer's probe for the second recheck of RD-234 (#989): the cases of recheck.browser.test.ts.txt; each component of the package that can be disabled, by its own
+// attribute and by a <fieldset>; components that are disabled after their first render; disabled links; and the pointer events that a page hears for a press on something disabled.
+// Readings: ../checks/recheck-2.txt. Run: copy to packages/material-x/tests/zz-recheck-2.browser.test.ts, then, in packages/material-x, one engine at a time:
+// MX_TEST_ENGINES=chromium aube exec just test --project 'browser*' --silent=false tests/zz-recheck-2.browser.test.ts
+// Remove the copy afterwards.
+import { it } from 'vitest';
+import { cdp, commands, server, userEvent } from 'vitest/browser';
+import '../src/button/button.ts';
+import '../src/button/icon-button.ts';
+import '../src/button/link-button.ts';
+import '../src/button/link-icon-button.ts';
+import '../src/button/split-button.ts';
+import '../src/button/switch-button.ts';
+import '../src/button/switch-icon-button.ts';
+import '../src/button-group/button-group.ts';
+import '../src/button-group/connected-button-group.ts';
+import '../src/checkbox/checkbox.ts';
+import '../src/chip/assist-chip.ts';
+import '../src/chip/filter-chip.ts';
+import '../src/chip/input-chip.ts';
+import '../src/chip/chip-set.ts';
+import '../src/fab/fab.ts';
+import '../src/list/list.ts';
+import '../src/list/list-button-item.ts';
+import '../src/list/list-link-item.ts';
+import '../src/radio/radio.ts';
+import '../src/chip/suggestion-chip.ts';
+import '../src/select/select.ts';
+import '../src/select/option.ts';
+import '../src/slider/slider.ts';
+import '../src/switch/switch.ts';
+import '../src/text-field/text-field.ts';
+import '../src/text-field/multiline-text-field.ts';
+import '../src/tooltip/tooltip.ts';
+import { centreOf, nextPaint } from './browser.ts';
+
+const name = (t: EventTarget | null) => (t instanceof Element ? t.id || t.className || t.localName : t ? 'document' : 'null');
+const deep = () => { let e = document.activeElement; let s = name(e); while (e?.shadowRoot?.activeElement) { e = e.shadowRoot.activeElement; s += '>' + name(e); } return s; };
+const out: string[] = [];
+const $ = (s: string) => document.querySelector<HTMLElement>(s)!;
+type P = readonly [number, number];
+const centre = (e: Element): P => centreOf((e.getBoundingClientRect().width > 0 ? e : (e.shadowRoot?.querySelector('.host') ?? e)) as HTMLElement) as unknown as P;
+type Case = { html: string; direct?: true; keep?: 'item'; events?: true; at?: () => Element; later?: () => void };
+class HiddenDelegate extends HTMLElement { constructor() { super(); this.attachShadow({ mode: 'open', delegatesFocus: true }).innerHTML = '<slot></slot><button style="display:none">h</button>'; } }
+customElements.define('zz-hidden-delegate', HiddenDelegate);
+class ClosedInDelegate extends HTMLElement { constructor() { super(); this.attachShadow({ mode: 'open', delegatesFocus: true }).innerHTML = '<slot></slot><zz-closed></zz-closed>'; } }
+class Closed extends HTMLElement { constructor() { super(); this.attachShadow({ mode: 'closed', delegatesFocus: true }).innerHTML = '<input>'; } }
+customElements.define('zz-closed', Closed); customElements.define('zz-closed-in-delegate', ClosedInDelegate);
+class PlainRoot extends HTMLElement { constructor() { super(); this.attachShadow({ mode: 'open' }).innerHTML = '<slot></slot><button id="in">b</button>'; } }
+customElements.define('zz-plain-root', PlainRoot);
+const disable = (s: string) => () => { document.querySelector(s)!.setAttribute('disabled', ''); };
+const ICON = '<mx-icon-button id="a" aria-label="x">x</mx-icon-button>';
+const CASES: Record<string, Case> = {
+  // Disabled by the group alone.
+  'mx-icon-button in a disabled mx-button-group': { html: '<mx-button-group id="g" disabled>' + ICON + '<mx-icon-button aria-label="y">y</mx-icon-button></mx-button-group>' },
+  'the same, the group is the element in actions': { html: '<mx-button-group id="g" slot="actions" disabled>' + ICON + '</mx-button-group>', direct: true },
+  'mx-button in a disabled mx-button-group': { html: '<mx-button-group id="g" disabled><mx-button id="a">Go</mx-button></mx-button-group>' },
+  'mx-switch-icon-button in a disabled mx-connected-button-group': { html: '<mx-connected-button-group id="g" disabled><mx-switch-icon-button id="a" value="1" aria-label="x">x</mx-switch-icon-button><mx-switch-icon-button value="2" aria-label="y">y</mx-switch-icon-button></mx-connected-button-group>' },
+  'mx-link-icon-button in a disabled mx-button-group': { html: '<mx-button-group id="g" disabled><mx-link-icon-button id="a" href="#q" aria-label="x">x</mx-link-icon-button></mx-button-group>' },
+  'mx-icon-button, itself disabled, in a disabled mx-button-group': { html: '<mx-button-group id="g" disabled><mx-icon-button id="a" disabled aria-label="x">x</mx-icon-button></mx-button-group>' },
+  'mx-icon-button in an enabled mx-button-group': { html: '<mx-button-group id="g">' + ICON + '</mx-button-group>' },
+  // Disabled by a fieldset alone.
+  'mx-icon-button in a disabled fieldset': { html: '<fieldset disabled>' + ICON + '</fieldset>' },
+  'mx-fab in a disabled fieldset': { html: '<fieldset disabled><mx-fab id="a" aria-label="x">x</mx-fab></fieldset>' },
+  'mx-input-chip in a disabled fieldset': { html: '<fieldset disabled><mx-input-chip id="a" removelabel="r">Chip</mx-input-chip></fieldset>' },
+  // Each disabled element of the package without an earlier reading.
+  'disabled mx-link-button': { html: '<mx-link-button id="a" href="#q" disabled>Go</mx-link-button>' },
+  'disabled mx-link-icon-button': { html: '<mx-link-icon-button id="a" href="#q" disabled aria-label="x">x</mx-link-icon-button>' },
+  'disabled mx-switch-button': { html: '<mx-switch-button id="a" disabled>Go</mx-switch-button>' },
+  'disabled mx-assist-chip': { html: '<mx-assist-chip id="a" disabled>Chip</mx-assist-chip>' },
+  'disabled mx-filter-chip in an mx-chip-set': { html: '<mx-chip-set aria-label="c"><mx-filter-chip id="a" disabled>Chip</mx-filter-chip><mx-filter-chip>B</mx-filter-chip></mx-chip-set>' },
+  'disabled mx-fab': { html: '<mx-fab id="a" disabled aria-label="x">x</mx-fab>' },
+  'disabled mx-radio': { html: '<mx-radio id="a" disabled aria-label="x"></mx-radio>' },
+  'disabled mx-multiline-text-field': { html: '<mx-multiline-text-field id="a" disabled style="width:160px">L</mx-multiline-text-field>' },
+  // What only seems to be disabled, or to take focus.
+  'disabled button in a link with a disabled attribute': { html: '<a href="#q" id="w" disabled><button id="a" disabled>x</button></a>' },
+  'disabled button in a disabled fieldset with a tabindex': { html: '<fieldset disabled tabindex="0" id="w"><button id="a">x</button></fieldset>' },
+  'disabled button in a focusable span with tabindex=-1': { html: '<span id="w" tabindex="-1"><button id="a" disabled>x</button></span>' },
+  'disabled button in an enabled mx-tooltip in a focusable span': { html: '<span id="w" tabindex="0"><mx-tooltip><button id="a" disabled>x</button><span slot="tooltip">t</span></mx-tooltip></span>' },
+  // The recheck of the second amendment.
+  'own mx-button': { html: '<mx-button id="a" disabled>Go</mx-button>' },
+  'fieldset mx-button': { html: '<fieldset disabled><mx-button id="a">Go</mx-button></fieldset>' },
+  'own mx-switch-button': { html: '<mx-switch-button id="a" disabled>Go</mx-switch-button>' },
+  'fieldset mx-switch-button': { html: '<fieldset disabled><mx-switch-button id="a">Go</mx-switch-button></fieldset>' },
+  'own mx-link-button': { html: '<mx-link-button id="a" disabled href="#q">Go</mx-link-button>' },
+  'fieldset mx-link-button': { html: '<fieldset disabled><mx-link-button id="a" href="#q">Go</mx-link-button></fieldset>' },
+  'own mx-link-icon-button': { html: '<mx-link-icon-button id="a" disabled href="#q" aria-label="x">x</mx-link-icon-button>' },
+  'fieldset mx-link-icon-button': { html: '<fieldset disabled><mx-link-icon-button id="a" href="#q" aria-label="x">x</mx-link-icon-button></fieldset>' },
+  'own mx-switch-icon-button': { html: '<mx-switch-icon-button id="a" disabled aria-label="x">x</mx-switch-icon-button>' },
+  'fieldset mx-switch-icon-button': { html: '<fieldset disabled><mx-switch-icon-button id="a" aria-label="x">x</mx-switch-icon-button></fieldset>' },
+  'own mx-split-button': { html: '<mx-split-button id="a" disabled secondarylabel="m">Go</mx-split-button>' },
+  'fieldset mx-split-button': { html: '<fieldset disabled><mx-split-button id="a" secondarylabel="m">Go</mx-split-button></fieldset>' },
+  'own mx-text-field': { html: '<mx-text-field id="a" disabled style="width:120px">L</mx-text-field>' },
+  'fieldset mx-text-field': { html: '<fieldset disabled><mx-text-field id="a" style="width:120px">L</mx-text-field></fieldset>' },
+  'own mx-multiline-text-field': { html: '<mx-multiline-text-field id="a" disabled style="width:120px">L</mx-multiline-text-field>' },
+  'fieldset mx-multiline-text-field': { html: '<fieldset disabled><mx-multiline-text-field id="a" style="width:120px">L</mx-multiline-text-field></fieldset>' },
+  'own mx-slider': { html: '<mx-slider id="a" disabled style="width:120px" aria-label="s"></mx-slider>' },
+  'fieldset mx-slider': { html: '<fieldset disabled><mx-slider id="a" style="width:120px" aria-label="s"></mx-slider></fieldset>' },
+  'own mx-select': { html: '<mx-select id="a" disabled style="width:120px" aria-label="s"><mx-option value="1">One</mx-option></mx-select>' },
+  'fieldset mx-select': { html: '<fieldset disabled><mx-select id="a" style="width:120px" aria-label="s"><mx-option value="1">One</mx-option></mx-select></fieldset>' },
+  'own mx-assist-chip': { html: '<mx-assist-chip id="a" disabled>C</mx-assist-chip>' },
+  'fieldset mx-assist-chip': { html: '<fieldset disabled><mx-assist-chip id="a">C</mx-assist-chip></fieldset>' },
+  'own mx-suggestion-chip': { html: '<mx-suggestion-chip id="a" disabled>C</mx-suggestion-chip>' },
+  'fieldset mx-suggestion-chip': { html: '<fieldset disabled><mx-suggestion-chip id="a">C</mx-suggestion-chip></fieldset>' },
+  'own mx-filter-chip': { html: '<mx-filter-chip id="a" disabled>C</mx-filter-chip>' },
+  'fieldset mx-filter-chip': { html: '<fieldset disabled><mx-filter-chip id="a">C</mx-filter-chip></fieldset>' },
+  'own mx-checkbox': { html: '<mx-checkbox id="a" disabled aria-label="x"></mx-checkbox>' },
+  'fieldset mx-checkbox': { html: '<fieldset disabled><mx-checkbox id="a" aria-label="x"></mx-checkbox></fieldset>' },
+  'own mx-switch': { html: '<mx-switch id="a" disabled aria-label="x"></mx-switch>' },
+  'fieldset mx-switch': { html: '<fieldset disabled><mx-switch id="a" aria-label="x"></mx-switch></fieldset>' },
+
+  'link button second in a group, group disabled later': { html: '<mx-button-group id="g"><mx-link-button href="#q">A</mx-link-button><mx-link-button id="a" href="#q">B</mx-link-button></mx-button-group>', later: disable('#g') },
+  'link button second in a group, itself disabled later': { html: '<mx-button-group id="g"><mx-link-button href="#q">A</mx-link-button><mx-link-button id="a" href="#q">B</mx-link-button></mx-button-group>', later: disable('#a') },
+  'link button disabled later, then enabled': { html: '<mx-link-button id="a" href="#q">B</mx-link-button>', later: () => { const a = document.querySelector('#a')!; a.setAttribute('disabled', ''); a.removeAttribute('disabled'); } },
+  'group disabled later, then enabled': { html: '<mx-button-group id="g"><mx-button id="a">B</mx-button></mx-button-group>', later: () => { const a = document.querySelector('#g')!; a.setAttribute('disabled', ''); a.removeAttribute('disabled'); } },
+  'enabled button in trail of a disabled mx-text-field, press on the field': { html: '<mx-text-field id="a" disabled style="width:200px">L<button slot="trail">t</button></mx-text-field>', at: () => document.querySelector('#a')!.shadowRoot!.querySelector('input')! },
+  'disabled mx-link-button in trail of a disabled mx-text-field': { html: '<mx-text-field disabled style="width:200px">L<mx-link-button slot="trail" id="a" href="#q" disabled>t</mx-link-button></mx-text-field>' },
+  'enabled mx-link-button in trail of a disabled mx-text-field': { html: '<mx-text-field disabled style="width:200px">L<mx-link-button slot="trail" id="a" href="#q">t</mx-link-button></mx-text-field>' },
+  'enabled mx-icon-button in trail of a disabled mx-text-field': { html: '<mx-text-field disabled style="width:200px">L<mx-icon-button slot="trail" id="a" aria-label="x">t</mx-icon-button></mx-text-field>' },
+  'text beside a disabled mx-link-button': { html: '<b id="a">Text</b><mx-link-button href="#q" disabled>Go</mx-link-button>' },
+  'gap of an enabled mx-button-group with a disabled button': { html: '<mx-button-group id="g"><mx-button disabled>A</mx-button><mx-button>B</mx-button></mx-button-group><i id="a">t</i>' },
+  'text in a toolbar with aria-disabled': { html: '<div role="toolbar" aria-disabled="true"><b id="a">Text</b></div>' },
+  'aria-disabled link with an enabled button in it': { html: '<a aria-disabled="true"><button id="a">x</button></a>' },
+  'aria-disabled link without href, in a focusable span': { html: '<span tabindex="0" id="w"><a aria-disabled="true" id="a">x</a></span>' },
+  'text in a span in an aria-disabled link with href': { html: '<a aria-disabled="true" href="#q" id="w"><b id="a">x</b></a>' },
+  'disabled button in a root that delegates to a hidden button': { html: '<zz-hidden-delegate id="w"><button id="a" disabled>x</button></zz-hidden-delegate>' },
+  'disabled button in a root that delegates to a closed root': { html: '<zz-closed-in-delegate id="w"><button id="a" disabled>x</button></zz-closed-in-delegate>' },
+  'disabled button in an open root that does not delegate': { html: '<zz-plain-root id="w"><button id="a" disabled>x</button></zz-plain-root>' },
+  'events disabled mx-link-button': { html: '<mx-link-button id="a" href="#q" disabled>Go</mx-link-button>', events: true },
+  'events mx-button in a disabled group': { html: '<mx-button-group disabled><mx-button id="a">Go</mx-button></mx-button-group>', events: true },
+  // The item has the focus before the press.
+  'item has the focus, enabled button': { html: '<button id="a">x</button>', keep: 'item' },
+  'item has the focus, enabled mx-icon-button': { html: ICON, keep: 'item' },
+  'item has the focus, disabled button': { html: '<button id="a" disabled>x</button>', keep: 'item' },
+  'item has the focus, disabled button in a focusable span': { html: '<span id="w" tabindex="0"><button id="a" disabled>x</button></span>', keep: 'item' },
+};
+const tap = async (x: number, y: number) => {
+  const f = window.frameElement?.getBoundingClientRect();
+  const s = f ? f.width / window.innerWidth : 1;
+  const point = { x: (f?.left ?? 0) + x * s, y: (f?.top ?? 0) + y * s };
+  const c = cdp() as never as { send: (m: string, p: unknown) => Promise<unknown> };
+  await c.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [point] });
+  await c.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+  await new Promise((r) => { setTimeout(r, 100); });
+};
+
+it('probe', async () => {
+  for (const pointer of server.browser === 'chromium' ? ['mouse', 'touch'] : ['mouse']) {
+    for (const tag of ['mx-list-button-item', 'mx-list-link-item', 'outside']) {
+      for (const [label, c] of Object.entries(CASES)) {
+        if (tag === 'outside' && c.keep) { continue; }
+        const inner = c.direct && tag !== 'outside' ? c.html : '<span slot="actions" style="display:inline-block">' + c.html + '</span>';
+        document.body.innerHTML = '<input id="field">' + (tag === 'outside' ? '<div style="padding:20px">' + inner + '</div>'
+          : '<mx-list style="width:600px"><' + tag + ' id="item" href="#went">Item' + inner + '</' + tag + '></mx-list>');
+        const seen = new AbortController();
+        const ev: string[] = [];
+        let next = '';
+        try {
+          await nextPaint(); await nextPaint();
+          $(c.keep ? '#item' : '#field').focus(); await nextPaint();
+          for (const t of ['focusout', 'focusin']) { window.addEventListener(t, (e) => { ev.push(t + '@' + name(e.target) + '(' + name((e as FocusEvent).relatedTarget) + ')'); }, { capture: true, signal: seen.signal }); }
+          c.later?.(); await nextPaint(); await nextPaint();
+          if (c.events) { for (const t of ['pointerdown', 'mousedown', 'mouseup', 'click']) { window.addEventListener(t, (e) => { setTimeout(() => {}, 0); ev.push(t + (t === 'pointerdown' ? '' : '')); if (t === 'pointerdown') { queueMicrotask(() => { }); } }, { capture: true, signal: seen.signal }); window.addEventListener(t, (e) => { ev.push(t + '^' + (e.defaultPrevented ? '(cancelled)' : '')); }, { signal: seen.signal }); } }
+          const p = centre(c.at ? c.at() : $('#a'));
+          if (pointer === 'touch') { await tap(p[0], p[1]); } else { await commands.pointerPress(p[0], p[1]); await commands.pointerRelease(); }
+          await nextPaint();
+          const at = deep();
+          seen.abort();
+          if (tag !== 'outside') {
+            // What the next Enter does.
+            const clicks: string[] = [];
+            $('#item').addEventListener('click', (e) => { e.preventDefault(); clicks.push(name(e.target)); });
+            await userEvent.keyboard('{Enter}');
+            next = 'Enter: ' + (clicks.join(',') || 'no click');
+          }
+          out.push([pointer, tag, label, at, next, c.keep || c.events ? ev.join(' ') : ''].join(' | '));
+        } catch (error) { out.push([pointer, tag, label, 'ERROR ' + String(error).slice(0, 120)].join(' | ')); }
+        seen.abort();
+      }
+    }
+  }
+  document.body.replaceChildren();
+  console.log('PROBE ' + server.browser + ' ' + navigator.userAgent + '\n' + out.map((l) => 'R ' + l).join('\n'));
+}, 280000);

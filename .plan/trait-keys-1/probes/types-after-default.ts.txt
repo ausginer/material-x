@@ -1,0 +1,62 @@
+// What a build gives for a base from a package whose types come after `default`, beside TypeScript's own resolution (#1002, fp-2 of #1024's proof).
+// The architect, 2026-12-23. Run with node from a directory that has: node_modules (a link to the repository's), packages/core (a link, built),
+// and three copies of packages/vite-traits-plugin: packages/vtp-main at ed73d0c24, packages/vite-traits-plugin at 3157b554c, and
+// packages/vtp-proto, which is 3157b554c with types-after-default.patch.txt.
+import { mkdir, mkdtemp, writeFile, symlink } from 'node:fs/promises';
+import { dirname, join } from 'node:path';
+import { execFileSync } from 'node:child_process';
+import { rolldown } from 'rolldown';
+const ROOT = import.meta.dirname;
+const plugins: Record<string, any> = {};
+for (const [n, d] of [['main', 'vtp-main'], ['head', 'vite-traits-plugin'], ['proto', 'vtp-proto']]) plugins[n!] = (await import(join(ROOT, 'packages', d!, 'src/plugin.ts'))).viteTraitsPlugin;
+const js = './dist/index.js', ty = './types/index.d.ts', no = './types/other.d.ts';
+type F = { e: any; s?: string; rel?: boolean; f?: Record<string, string>; main?: any };
+const forms: Record<string, F> = {
+  'types, default': { e: { '.': { types: ty, default: js } } },
+  'default, types': { e: { '.': { default: js, types: ty } } },
+  'default, types, no subpath': { e: { default: js, types: ty } },
+  'import{default, types}': { e: { '.': { import: { default: js, types: ty } } } },
+  'import{default}, types': { e: { '.': { import: { default: js }, types: ty } } },
+  'default{import}, types': { e: { '.': { default: { import: js }, types: ty } } },
+  'default, types{import}': { e: { '.': { default: js, types: { import: ty } } } },
+  'pattern default, types': { e: { './*': { default: './dist/*.js', types: './types/*.d.ts' } }, s: 'pkg/index' },
+  'array [default, types]': { e: { '.': [{ default: js, types: ty }] } },
+  'array [js, {types}]': { e: { '.': [js, { types: ty }] } },
+  'default, types, .d.ts beside': { e: { '.': { default: js, types: no } }, f: { 'dist/index.d.ts': 'T' } },
+  'two subpaths, both default first': { e: { '.': { default: js, types: no }, './base': { default: js, types: ty } }, s: 'pkg/base' },
+  'two subpaths, the other types first': { e: { '.': { types: no, default: js }, './base': { default: js, types: ty } }, s: 'pkg/base' },
+  'relative, default first': { e: { '.': { types: './types/child.d.ts', default: './dist/child.js' }, './root': { default: js, types: ty } }, rel: true },
+  'relative, import first': { e: { '.': { types: './types/child.d.ts', default: './dist/child.js' }, './root': { import: js, types: ty } }, rel: true },
+  'versioned, default': { e: { '.': { 'types@>=5': ty, default: js } } },
+  'default, versioned': { e: { '.': { default: js, 'types@>=5': ty } } },
+};
+const d = (t: string) => 'export declare class Base {\n  static readonly names: ' + t + ';\n}\n';
+const H = "import { bound, compose, trait, type Composed } from '@ydinjs/core/traits/composition.js';\n";
+for (const [name, { e, s = 'pkg', rel, f = {} }] of Object.entries(forms)) for (const [kind, type, value] of [['array/call', 'readonly string[]', 'list()'], ['tuple/array', 'readonly [string]', "['base']"]] as const) {
+  await mkdir(join(ROOT, 'runs'), { recursive: true });
+  const dir = await mkdtemp(join(ROOT, 'runs', 'p-'));
+  const put = async (p: string, t: string) => { await mkdir(dirname(join(dir, p)), { recursive: true }); await writeFile(join(dir, p), t); };
+  await put('package.json', '{"name":"project","type":"module"}');
+  const k = 'node_modules/pkg/';
+  await put(k + 'package.json', JSON.stringify({ name: 'pkg', version: '1.0.0', type: 'module', exports: e }));
+  await put(k + 'dist/index.js', "const list = () => ['base'];\nexport class Base { static names = " + value + '; }\n');
+  await put(k + 'types/index.d.ts', d(type)); await put(k + 'types/other.d.ts', 'export declare const other: string;\n');
+  await put(k + 'dist/child.js', "import { Base as R } from './index.js';\nexport class Base extends R {}\n"); await put(k + 'types/child.d.ts', 'export declare class Base {}\n');
+  for (const [p, t] of Object.entries(f)) await put(k + p, t === 'T' ? d(type) : t);
+  await mkdir(join(dir, 'node_modules/@ydinjs'), { recursive: true }); await symlink(join(ROOT, 'packages/core'), join(dir, 'node_modules/@ydinjs/core'));
+  await put('c.ts', H + "import { Base } from '" + s + "';\nconst B = bound<object>();\n@trait\nclass Named extends B { static readonly names: readonly string[] = ['named']; }\nconst X: Composed<typeof Base, [typeof Named]> = compose(Base);\nexport class C extends X {}\n");
+  let ts = '';
+  if (!rel) {
+    await put('tsconfig.json', JSON.stringify({ compilerOptions: { module: 'esnext', moduleResolution: 'bundler', target: 'esnext', strict: true, noEmit: true, skipLibCheck: true, types: [] }, files: ['t.ts'] }));
+    await put('t.ts', "import { Base } from '" + s + "';\nexport const x = Base;\n");
+    try { ts = execFileSync(join(ROOT, 'node_modules/.bin/tsc'), ['-p', '.', '--traceResolution'], { cwd: dir, encoding: 'utf8' }); } catch (x: any) { ts = x.stdout; }
+    ts = /Module name '[^']*' was successfully resolved to '([^']*)'/.exec(ts)?.[1]?.split('node_modules/pkg/')[1] ?? 'none';
+  }
+  const out: string[] = [];
+  for (const [n, plugin] of Object.entries(plugins)) {
+    let r; try { const b = await rolldown({ input: join(dir, 'c.ts'), plugins: [plugin()], logLevel: 'silent' }); await b.write({ file: join(dir, n + '.mjs') }); r = 'builds ' + JSON.stringify((await import(join(dir, n + '.mjs'))).C.names); }
+    catch (x: any) { r = 'FAILS ' + (/\(([a-z-]+)\): ([^\n]*)/.exec(x.message)?.slice(1).join(' ').replace(dir + '/node_modules/pkg/', '') ?? x.message.slice(0, 200)); }
+    out.push(n + ': ' + r);
+  }
+  console.log(name + ' | ' + kind + ' | tsc ' + (rel ? '(relative)' : ts) + '\n    ' + out.join('\n    '));
+}

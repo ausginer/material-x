@@ -19,7 +19,7 @@ import type { DialogClosedBy, DialogLayout } from './dialog.ts';
 import './dialog.ts';
 
 const meta: Meta = {
-  title: 'Dialog',
+  title: 'Containment/Dialog',
 };
 
 export default meta;

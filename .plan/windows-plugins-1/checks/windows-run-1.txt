@@ -1,0 +1,1169 @@
+Run 1: https://github.com/ausginer/material-x/actions/runs/51337087705
+Taken from the job's log, without its colours.
+
+## The step "Environment"
+
+set +e
+node --version; aube --version; git --version; bash --version | head -1
+echo "BASH=$BASH"; type -a bash
+git config --show-origin --get-all core.autocrlf
+git ls-files --eol packages/macros/src | head -3
+aube store path
+ls -la node_modules/@ydinjs
+ls -la node_modules/.bin | grep -E ' (just|nx|vitest|tsdown)(\.|$| )'
+head -20 node_modules/.bin/just
+printf 'set shell := ["bash", "-c"]\nwhich:\n    echo "$BASH"; uname -a; cygpath -w "$BASH"\n' > "$RUNNER_TEMP/justfile"
+aube exec -- just --version
+aube exec -- just --justfile "$RUNNER_TEMP/justfile" which
+exit 0
+shell: C:\Program Files\Git\bin\bash.EXE --noprofile --norc -e -o pipefail {0}
+env:
+  NODE_VERSION: 26
+  AUBE_VERSION: 2.10.0
+v26.15.1
+2.10.0 windows-x64 (2026-11-09)
+git version 2.56.1.windows.2
+GNU bash, version 5.3.20(1)-release (x86_64-pc-cygwin)
+BASH=/usr/bin/bash
+bash is /usr/bin/bash
+bash is /bin/bash
+bash is /c/Windows/system32/bash
+bash is /usr/bin/bash
+file:C:/Program Files/Git/etc/gitconfig	true
+file:C:/Users/runneradmin/.gitconfig	false
+i/lf    w/lf    attr/                 	packages/macros/src/bind.macro.ts
+i/lf    w/lf    attr/                 	packages/macros/src/bind.ts
+i/lf    w/lf    attr/                 	packages/macros/src/expand.ts
+C:\Users\runneradmin\AppData\Local\aube\store/v1
+total 132
+drwxr-xr-x 1 runneradmin 197121  0 Dec 23 12:54 .
+drwxr-xr-x 1 runneradmin 197121  0 Dec 23 12:55 ..
+lrwxrwxrwx 1 runneradmin 197121 44 Dec 23 12:54 box-quad -> /d/a/material-x/material-x/packages/box-quad
+lrwxrwxrwx 1 runneradmin 197121 40 Dec 23 12:54 core -> /d/a/material-x/material-x/packages/core
+lrwxrwxrwx 1 runneradmin 197121 40 Dec 23 12:54 drag -> /d/a/material-x/material-x/packages/drag
+lrwxrwxrwx 1 runneradmin 197121 42 Dec 23 12:54 macros -> /d/a/material-x/material-x/packages/macros
+lrwxrwxrwx 1 runneradmin 197121 46 Dec 23 12:54 material-x -> /d/a/material-x/material-x/packages/material-x
+lrwxrwxrwx 1 runneradmin 197121 43 Dec 23 12:54 mutator -> /d/a/material-x/material-x/packages/mutator
+lrwxrwxrwx 1 runneradmin 197121 49 Dec 23 12:54 oxlint-plugin -> /d/a/material-x/material-x/packages/oxlint-plugin
+lrwxrwxrwx 1 runneradmin 197121 40 Dec 23 12:54 site -> /d/a/material-x/material-x/packages/site
+lrwxrwxrwx 1 runneradmin 197121 41 Dec 23 12:54 tproc -> /d/a/material-x/material-x/packages/tproc
+lrwxrwxrwx 1 runneradmin 197121 62 Dec 23 12:54 vite-custom-element-assets -> /d/a/material-x/material-x/packages/vite-custom-element-assets
+lrwxrwxrwx 1 runneradmin 197121 54 Dec 23 12:54 vite-traits-plugin -> /d/a/material-x/material-x/packages/vite-traits-plugin
+-rwxr-xr-x 1 runneradmin 197121 423 Dec 23 12:55 just
+-rw-r--r-- 1 runneradmin 197121 216 Dec 23 12:55 just.cmd
+-rwxr-xr-x 1 runneradmin 197121 688 Dec 23 12:55 just.ps1
+-rwxr-xr-x 1 runneradmin 197121 411 Dec 23 12:55 nx
+-rw-r--r-- 1 runneradmin 197121 204 Dec 23 12:55 nx.cmd
+-rwxr-xr-x 1 runneradmin 197121 664 Dec 23 12:55 nx.ps1
+-rwxr-xr-x 1 runneradmin 197121 415 Dec 23 12:55 tsdown
+-rw-r--r-- 1 runneradmin 197121 208 Dec 23 12:55 tsdown.cmd
+-rwxr-xr-x 1 runneradmin 197121 672 Dec 23 12:55 tsdown.ps1
+-rwxr-xr-x 1 runneradmin 197121 411 Dec 23 12:55 vitest
+-rw-r--r-- 1 runneradmin 197121 204 Dec 23 12:55 vitest.cmd
+-rwxr-xr-x 1 runneradmin 197121 664 Dec 23 12:55 vitest.ps1
+#!/bin/sh
+basedir=$(dirname "$(echo "$0" | sed -e 's,\\,/,g')")
+
+case `uname` in
+    *CYGWIN*|*MINGW*|*MSYS*)
+        if command -v cygpath > /dev/null 2>&1; then
+            basedir=`cygpath -w "$basedir"`
+        fi
+    ;;
+esac
+
+export NODE_PATH="$basedir/.."
+if [ -x "$basedir/node" ]; then
+  exec "$basedir/node" "$basedir/../rust-just/lib/index.mjs" "$@"
+else
+  exec node "$basedir/../rust-just/lib/index.mjs" "$@"
+fi
+just 1.59.0
+echo "$BASH"; uname -a; cygpath -w "$BASH"
+/usr/bin/bash
+MINGW64_NT-10.0-26100 runnervm8z2it 3.6.12-d25c02bd.x86_64 2026-11-13 15:51 UTC x86_64 Msys
+C:\Program Files\Git\usr\bin\bash.exe
+
+## The step "Paths", .plan/windows-plugins-1/probes/host-paths.ts.txt
+
+cp .plan/windows-plugins-1/probes/host-paths.ts.txt host-paths-probe.ts
+node host-paths-probe.ts
+shell: C:\Program Files\Git\bin\bash.EXE --noprofile --norc -e -o pipefail {0}
+env:
+  NODE_VERSION: 26
+  AUBE_VERSION: 2.10.0
+join D:\a\material-x\material-x\packages\macros\tests\gen-paths-qZKzha\main.ts
+rolldown | resolveId | D:\a\material-x\material-x\packages\macros\tests\gen-paths-qZKzha\main.ts | no importer
+rolldown | load | D:\a\material-x\material-x\packages\macros\tests\gen-paths-qZKzha\main.ts
+rolldown | transform | D:\a\material-x\material-x\packages\macros\tests\gen-paths-qZKzha\main.ts
+rolldown | this.resolve | ./a.ts | {"id":"D:\\a\\material-x\\material-x\\packages\\macros\\tests\\gen-paths-qZKzha\\a.ts","external":false}
+rolldown | this.resolve | ./a.ts?raw | {"id":"D:\\a\\material-x\\material-x\\packages\\macros\\tests\\gen-paths-qZKzha\\a.ts?raw","external":false}
+rolldown | this.resolve | pkg | {"id":"D:\\a\\material-x\\material-x\\packages\\macros\\tests\\gen-paths-qZKzha\\node_modules\\pkg\\index.js","external":false}
+rolldown | this.resolve | @ydinjs/core/attribute.js | {"id":"@ydinjs/core/attribute.js","external":true}
+rolldown | this.resolve | ./none.ts | null
+rolldown | this.resolve | D:\a\material-x\material-x\packages\macros\tests\gen-paths-qZKzha\main.ts | {"id":"D:\\a\\material-x\\material-x\\packages\\macros\\tests\\gen-paths-qZKzha\\main.ts","external":false}
+rolldown | this.resolve | D:\a\material-x\material-x\packages\macros\tests\gen-paths-qZKzha\a.ts | {"id":"D:\\a\\material-x\\material-x\\packages\\macros\\tests\\gen-paths-qZKzha\\a.ts","external":false}
+rolldown | resolveId | ./a.ts | D:\a\material-x\material-x\packages\macros\tests\gen-paths-qZKzha\main.ts
+rolldown | resolveId | pkg | D:\a\material-x\material-x\packages\macros\tests\gen-paths-qZKzha\main.ts
+rolldown | load | D:\a\material-x\material-x\packages\macros\tests\gen-paths-qZKzha\node_modules\pkg\index.js
+rolldown | load | D:\a\material-x\material-x\packages\macros\tests\gen-paths-qZKzha\a.ts
+rolldown | transform | D:\a\material-x\material-x\packages\macros\tests\gen-paths-qZKzha\node_modules\pkg\index.js
+rolldown | transform | D:\a\material-x\material-x\packages\macros\tests\gen-paths-qZKzha\a.ts
+rolldown | modules [
+  'D:\\a\\material-x\\material-x\\packages\\macros\\tests\\gen-paths-qZKzha\\main.ts'
+] [ '../packages/macros/tests/gen-paths-qZKzha/main.ts' ]
+tsdown | resolveId | D:\a\material-x\material-x\packages\macros\tests\gen-paths-qZKzha\main.ts | no importer
+tsdown | load | D:\a\material-x\material-x\packages\macros\tests\gen-paths-qZKzha\main.ts
+tsdown | transform | D:\a\material-x\material-x\packages\macros\tests\gen-paths-qZKzha\main.ts
+tsdown | this.resolve | ./a.ts | {"id":"D:\\a\\material-x\\material-x\\packages\\macros\\tests\\gen-paths-qZKzha\\a.ts","external":false}
+tsdown | transform | D:\a\material-x\material-x\packages\macros\tests\gen-paths-qZKzha\main.d.ts
+tsdown | this.resolve | ./a.ts?raw | {"id":"D:\\a\\material-x\\material-x\\packages\\macros\\tests\\gen-paths-qZKzha\\a.ts?raw","external":false}
+tsdown | this.resolve | pkg | {"id":"D:\\a\\material-x\\material-x\\packages\\macros\\tests\\gen-paths-qZKzha\\node_modules\\pkg\\index.js","external":false}
+tsdown | this.resolve | @ydinjs/core/attribute.js | {"id":"D:\\a\\material-x\\material-x\\packages\\core\\attribute.js","external":false}
+tsdown | this.resolve | ./none.ts | null
+tsdown | this.resolve | D:\a\material-x\material-x\packages\macros\tests\gen-paths-qZKzha\main.ts | {"id":"D:\\a\\material-x\\material-x\\packages\\macros\\tests\\gen-paths-qZKzha\\main.ts","external":false}
+tsdown | this.resolve | D:\a\material-x\material-x\packages\macros\tests\gen-paths-qZKzha\a.ts | {"id":"D:\\a\\material-x\\material-x\\packages\\macros\\tests\\gen-paths-qZKzha\\a.ts","external":false}
+tsdown | resolveId | ./a.ts | D:\a\material-x\material-x\packages\macros\tests\gen-paths-qZKzha\main.ts
+tsdown | resolveId | pkg | D:\a\material-x\material-x\packages\macros\tests\gen-paths-qZKzha\main.ts
+tsdown | load | D:\a\material-x\material-x\packages\macros\tests\gen-paths-qZKzha\node_modules\pkg\index.js
+tsdown | load | D:\a\material-x\material-x\packages\macros\tests\gen-paths-qZKzha\a.ts
+tsdown | transform | D:\a\material-x\material-x\packages\macros\tests\gen-paths-qZKzha\node_modules\pkg\index.js
+tsdown | transform | D:\a\material-x\material-x\packages\macros\tests\gen-paths-qZKzha\a.ts
+vite build | resolveId | D:\a\material-x\material-x\packages\macros\tests\gen-paths-qZKzha\main.ts | no importer
+vite build | load | D:/a/material-x/material-x/packages/macros/tests/gen-paths-qZKzha/main.ts
+vite build | transform | D:/a/material-x/material-x/packages/macros/tests/gen-paths-qZKzha/main.ts
+vite build | this.resolve | ./a.ts | {"id":"D:/a/material-x/material-x/packages/macros/tests/gen-paths-qZKzha/a.ts","external":false}
+vite build | this.resolve | ./a.ts?raw | {"id":"D:/a/material-x/material-x/packages/macros/tests/gen-paths-qZKzha/a.ts?raw","external":false}
+vite build | this.resolve | pkg | {"id":"D:/a/material-x/material-x/packages/macros/tests/gen-paths-qZKzha/node_modules/pkg/index.js","external":false}
+vite build | this.resolve | @ydinjs/core/attribute.js | {"id":"@ydinjs/core/attribute.js","external":true}
+vite build | this.resolve | ./none.ts | null
+vite build | this.resolve | D:/a/material-x/material-x/packages/macros/tests/gen-paths-qZKzha/main.ts | {"id":"D:/a/material-x/material-x/packages/macros/tests/gen-paths-qZKzha/main.ts","external":false}
+vite build | this.resolve | D:\a\material-x\material-x\packages\macros\tests\gen-paths-qZKzha\a.ts | {"id":"D:/a/material-x/material-x/packages/macros/tests/gen-paths-qZKzha/a.ts","external":false}
+vite build | resolveId | ./a.ts | D:/a/material-x/material-x/packages/macros/tests/gen-paths-qZKzha/main.ts
+vite build | resolveId | pkg | D:/a/material-x/material-x/packages/macros/tests/gen-paths-qZKzha/main.ts
+vite build | load | D:/a/material-x/material-x/packages/macros/tests/gen-paths-qZKzha/node_modules/pkg/index.js
+vite build | load | D:/a/material-x/material-x/packages/macros/tests/gen-paths-qZKzha/a.ts
+vite build | transform | D:/a/material-x/material-x/packages/macros/tests/gen-paths-qZKzha/node_modules/pkg/index.js
+vite build | transform | D:/a/material-x/material-x/packages/macros/tests/gen-paths-qZKzha/a.ts
+vite dev | config.root | D:/a/material-x/material-x/packages/macros/tests/gen-paths-qZKzha | cacheDir | D:/a/material-x/material-x/packages/macros/tests/gen-paths-qZKzha/node_modules/.vite
+vite dev | resolveId | index.html | D:\a\material-x\material-x\packages\macros\tests\gen-paths-qZKzha\index.html
+vite dev | resolveId | /main.ts | D:\a\material-x\material-x\packages\macros\tests\gen-paths-qZKzha\index.html
+vite dev | load | D:/a/material-x/material-x/packages/macros/tests/gen-paths-qZKzha/main.ts
+vite dev | transform | D:/a/material-x/material-x/packages/macros/tests/gen-paths-qZKzha/main.ts
+vite dev | this.resolve | ./a.ts | {"id":"D:/a/material-x/material-x/packages/macros/tests/gen-paths-qZKzha/a.ts"}
+vite dev | this.resolve | ./a.ts?raw | {"id":"D:/a/material-x/material-x/packages/macros/tests/gen-paths-qZKzha/a.ts?raw"}
+vite dev | this.resolve | pkg | {"id":"D:/a/material-x/material-x/packages/macros/tests/gen-paths-qZKzha/node_modules/.vite/deps/pkg.js?v=be7fa125"}
+vite dev | this.resolve | @ydinjs/core/attribute.js | {"id":"D:/a/material-x/material-x/packages/core/attribute.js"}
+vite dev | this.resolve | ./none.ts | null
+vite dev | this.resolve | D:/a/material-x/material-x/packages/macros/tests/gen-paths-qZKzha/main.ts | {"id":"D:/a/material-x/material-x/packages/macros/tests/gen-paths-qZKzha/main.ts"}
+vite dev | this.resolve | D:\a\material-x\material-x\packages\macros\tests\gen-paths-qZKzha\a.ts | {"id":"D:/a/material-x/material-x/packages/macros/tests/gen-paths-qZKzha/a.ts"}
+vite dev | resolveId | ./a.ts | D:/a/material-x/material-x/packages/macros/tests/gen-paths-qZKzha/main.ts
+vite dev | resolveId | pkg | D:/a/material-x/material-x/packages/macros/tests/gen-paths-qZKzha/main.ts
+vite dev | load | D:/a/material-x/material-x/packages/macros/tests/gen-paths-qZKzha/a.ts
+vite dev | transform | D:/a/material-x/material-x/packages/macros/tests/gen-paths-qZKzha/a.ts
+vite dev | optimizer | {"id":"pkg","file":"D:/a/material-x/material-x/packages/macros/tests/gen-paths-qZKzha/node_modules/.vite/deps/pkg.js","src":"D:/a/material-x/material-x/packages/macros/tests/gen-paths-qZKzha/node_modules/pkg/index.js"} | isOptimizedDepFile | true
+vite dev | createIdResolver | D:/a/material-x/material-x/packages/macros/tests/gen-paths-qZKzha/node_modules/pkg/index.js | D:/a/material-x/material-x/packages/macros/tests/gen-paths-qZKzha/a.ts
+vite dev | getWatched | ["D:\\a\\material-x\\material-x\\packages\\macros\\tests\\gen-paths-qZKzha","D:\\a\\material-x\\material-x\\packages\\macros\\tests\\gen-paths-qZKzha\\out"]
+vite dev | watchChange | D:/a/material-x/material-x/packages/macros/tests/gen-paths-qZKzha/a.ts
+vite dev | handleHotUpdate | D:/a/material-x/material-x/packages/macros/tests/gen-paths-qZKzha/a.ts
+rolldown watch | resolveId | D:\a\material-x\material-x\packages\macros\tests\gen-paths-qZKzha\main.ts | no importer
+rolldown watch | load | D:\a\material-x\material-x\packages\macros\tests\gen-paths-qZKzha\main.ts
+rolldown watch | transform | D:\a\material-x\material-x\packages\macros\tests\gen-paths-qZKzha\main.ts
+rolldown watch | this.resolve | ./a.ts | {"id":"D:\\a\\material-x\\material-x\\packages\\macros\\tests\\gen-paths-qZKzha\\a.ts","external":false}
+rolldown watch | this.resolve | ./a.ts?raw | {"id":"D:\\a\\material-x\\material-x\\packages\\macros\\tests\\gen-paths-qZKzha\\a.ts?raw","external":false}
+rolldown watch | this.resolve | pkg | {"id":"D:\\a\\material-x\\material-x\\packages\\macros\\tests\\gen-paths-qZKzha\\node_modules\\pkg\\index.js","external":false}
+rolldown watch | this.resolve | @ydinjs/core/attribute.js | {"id":"@ydinjs/core/attribute.js","external":true}
+rolldown watch | this.resolve | ./none.ts | null
+rolldown watch | this.resolve | D:\a\material-x\material-x\packages\macros\tests\gen-paths-qZKzha\main.ts | {"id":"D:\\a\\material-x\\material-x\\packages\\macros\\tests\\gen-paths-qZKzha\\main.ts","external":false}
+rolldown watch | this.resolve | D:\a\material-x\material-x\packages\macros\tests\gen-paths-qZKzha\a.ts | {"id":"D:\\a\\material-x\\material-x\\packages\\macros\\tests\\gen-paths-qZKzha\\a.ts","external":false}
+rolldown watch | resolveId | ./a.ts | D:\a\material-x\material-x\packages\macros\tests\gen-paths-qZKzha\main.ts
+rolldown watch | resolveId | pkg | D:\a\material-x\material-x\packages\macros\tests\gen-paths-qZKzha\main.ts
+rolldown watch | load | D:\a\material-x\material-x\packages\macros\tests\gen-paths-qZKzha\node_modules\pkg\index.js
+rolldown watch | load | D:\a\material-x\material-x\packages\macros\tests\gen-paths-qZKzha\a.ts
+rolldown watch | transform | D:\a\material-x\material-x\packages\macros\tests\gen-paths-qZKzha\node_modules\pkg\index.js
+rolldown watch | transform | D:\a\material-x\material-x\packages\macros\tests\gen-paths-qZKzha\a.ts
+rolldown watch | watchChange | D:\a\material-x\material-x\packages\macros\tests\gen-paths-qZKzha\a.ts
+Node import.meta.resolve D:\a\material-x\material-x\packages\core\attribute.js
+ResolverFactory D:\a\material-x\material-x\packages\macros\tests\gen-paths-qZKzha\node_modules\pkg\index.js
+worker by paths | answers "error: Only URLs with a scheme in: file, data, and node are supported by the default ESM loader. On Windows, absolute paths must be valid file:// URLs. Received protocol 'd:'"
+worker by URLs | reports D:\a\material-x\material-x\packages\vite-custom-element-assets\css\styles-import.js
+worker by URLs | reports D:\a\material-x\material-x\packages\vite-custom-element-assets\utils-Bxqo4fT1.js
+worker by URLs | reports D:\a\material-x\material-x\packages\vite-custom-element-assets\css\css-worker.js
+worker by URLs | reports D:\a\material-x\material-x\packages\macros\tests\gen-paths-qZKzha\main.css.ts
+worker by URLs | reports D:\a\material-x\material-x\packages\macros\tests\gen-paths-qZKzha\a.ts
+worker by URLs | answers {"id":1,"code":":host { order: 3; }"}
+
+## The recipe
+
+ RUN  v5.1.0 D:/a/material-x/material-x/packages/vite-traits-plugin
+ Test Files  7 failed | 9 passed (16)
+      Tests  130 failed | 300 passed | 23 skipped (453)
+   Duration  5.56s (tests 79%, import 14%, transform 6%, worker 1%)
+ RUN  v5.1.0 D:/a/material-x/material-x/packages/vite-custom-element-assets
+ Test Files  2 failed | 2 passed (4)
+      Tests  31 failed | 38 passed (69)
+   Duration  10.55s (tests 95%, import 3%, transform 2%)
+ RUN  v5.1.0 D:/a/material-x/material-x/packages/macros
+ Test Files  2 failed | 3 passed (5)
+      Tests  108 failed | 196 passed (304)
+   Duration  3.18s (tests 82%, import 10%, transform 8%)
+
+## The rows that failed (241), each with the first lines of its error
+
+tests/state.node.test.ts > a trait with private members and a constructor
+    Error: "./tests/fixtures/state-order.ts" is not exported under the conditions ["node", "development", "import"] from package D:/a/material-x/material-x/packages/vite-traits-plugin (see exports field in D:/a/material-x/material-x/packages/vite-traits-plugin\package.json)
+      Plugin: builtin:vite-resolve
+tests/declarations.node.test.ts > a trait's declarations through tsdown > should keep the JSDoc in front of a trait with @attribute accessors
+    AssertionError: expected 'import { AnyElement } from "@ydinjs/c…' to contain '/** An element with an `open` attribu…'
+    - Expected
+    + Received
+tests/declarations.node.test.ts > a trait's declarations through tsdown > should keep the JSDoc in front of @trait alone
+    AssertionError: expected 'import { AnyElement } from "@ydinjs/c…' to contain '/** An element that is only a trait. …'
+    - Expected
+    + Received
+tests/declarations.node.test.ts > a trait's declarations through tsdown > should keep the JSDoc that a line comment follows
+    AssertionError: expected 'import { AnyElement } from "@ydinjs/c…' to contain '/** A trait whose doc a line comment …'
+    - Expected
+    + Received
+tests/declarations.node.test.ts > a trait's declarations through tsdown > should keep the JSDoc that a block comment follows
+    AssertionError: expected 'import { AnyElement } from "@ydinjs/c…' to contain '/** A trait whose doc a block comment…'
+    - Expected
+    + Received
+tests/declarations.node.test.ts > a trait's declarations through tsdown > should keep the JSDoc of an export default class with a line comment after export
+    AssertionError: expected 'import { AnyElement } from "@ydinjs/c…' to contain '/** A default trait. */\nexport defau…'
+    - Expected
+    + Received
+tests/declarations.node.test.ts > a trait's declarations through tsdown > should keep the JSDoc of an abstract class
+    AssertionError: expected 'import { AnyElement } from "@ydinjs/c…' to contain '/** An abstract trait. */\nexport dec…'
+    - Expected
+    + Received
+tests/declarations.node.test.ts > the plugin's load stage > should move export before the decorators in a build
+    AssertionError: the given combination of arguments (undefined and string) is invalid for this assertion. You can use an array, a map, an object, a set, a string, or a weakset instead of a string
+        285|     const result = await loadHook('build')(join(dir, 'opened.ts'));
+        286|
+tests/declarations.node.test.ts > the plugin's load stage > should ask the host to watch the file it loaded
+    AssertionError: expected [] to deeply equal [ Array(1) ]
+    - Expected
+    + Received
+tests/declarations.node.test.ts > the plugin's load stage > should give each load of one id the text it read
+    AssertionError: expected [ undefined, undefined ] to deeply equal [ true, true ]
+    - Expected
+    + Received
+tests/diagnostics.node.test.ts > the load stage on a class that is not a trait > should build with a block comment between export and default, changed only by the kept doc
+    AssertionError: expected '// tests/fixtures/gen-plain-Nygeou/se…' to be '// tests/fixtures/gen-plain-Nygeou/se…' // Object.is equality
+    - Expected
+    + Received
+tests/diagnostics.node.test.ts > the load stage on a class that is not a trait > should build with a line comment between export and default, changed only by the kept doc
+    AssertionError: expected '// tests/fixtures/gen-plain-Nygeou/se…' to be '// tests/fixtures/gen-plain-Nygeou/se…' // Object.is equality
+    - Expected
+    + Received
+tests/hosts.node.test.ts > a component whose parts are in other files, with rolldown (#976) > should compose a trait, a base and the trait of a list alias
+    Error: Build failed with 1 error:
+    [plugin trait-flattener] D:\a\material-x\material-x\packages\vite-traits-plugin\tests\fixtures\gen-hosts-OM6yPz\case-oP1yjt\component.ts:6:6
+    RolldownError: trait-flattener (trait-unresolved): trait Named can't be resolved
+tests/hosts.node.test.ts > a component whose parts are in other files, with rolldown (#976) > should compose core's Nameable, whose module reads another of core's
+    Error: Build failed with 1 error:
+    [plugin trait-flattener] D:\a\material-x\material-x\packages\vite-traits-plugin\tests\fixtures\gen-hosts-OM6yPz\case-Qd9SCa\component.ts
+    RolldownError: trait-flattener (trait-unresolved): Nameable reads Str, imported from ../attribute.js, which no package specifier reaches, at D:\a\material-x\material-x\packages\core\traits\nameable.js:16:10
+tests/hosts.node.test.ts > a component whose parts are in other files, with tsdown (#976) > should compose a trait, a base and the trait of a list alias
+    Error: Build failed with 1 error:
+    [plugin trait-flattener] D:\a\material-x\material-x\packages\vite-traits-plugin\tests\fixtures\gen-hosts-OM6yPz\case-VyyWhH\component.ts:6:6
+    RolldownError: trait-flattener (trait-unresolved): trait Named can't be resolved
+tests/hosts.node.test.ts > a component whose parts are in other files, with tsdown (#976) > should compose core's Nameable, whose module reads another of core's
+    Error: Build failed with 1 error:
+    [plugin trait-flattener] D:\a\material-x\material-x\packages\vite-traits-plugin\tests\fixtures\gen-hosts-OM6yPz\case-adRWp6\component.ts
+    RolldownError: trait-flattener (trait-unresolved): Nameable reads Str, imported from ../attribute.js, which no package specifier reaches, at D:\a\material-x\material-x\packages\core\traits\nameable.js:16:10
+tests/hosts.node.test.ts > a component whose parts are in other files, with Vite's build (#976) > should compose a trait, a base and the trait of a list alias
+    Error: Build failed with 1 error:
+    [plugin trait-flattener] D:/a/material-x/material-x/packages/vite-traits-plugin/tests/fixtures/gen-hosts-OM6yPz/case-8VdSh3/component.ts:6:6
+    RolldownError: trait-flattener (trait-unresolved): trait Named can't be resolved
+tests/hosts.node.test.ts > a component whose parts are in other files, with Vite's build (#976) > should compose core's Nameable, whose module reads another of core's
+    Error: Build failed with 1 error:
+    [plugin trait-flattener] D:/a/material-x/material-x/packages/vite-traits-plugin/tests/fixtures/gen-hosts-OM6yPz/case-X6oWPg/component.ts
+    RolldownError: trait-flattener (trait-unresolved): Nameable reads Str, imported from ../attribute.js, which no package specifier reaches, at D:\a\material-x\material-x\packages\core\traits\nameable.js:16:10
+tests/hosts.node.test.ts > a component whose parts are in other files, with Vite's dev server (#976) > should compose a trait, a base and the trait of a list alias
+    Unknown Error: trait-flattener (trait-unresolved): trait Named can't be resolved
+    4  |  import type { Named } from './named.ts';
+    5  |
+tests/hosts.node.test.ts > a component whose parts are in other files, with Vite's dev server (#976) > should compose core's Nameable, whose module reads another of core's
+    Error: trait-flattener (trait-unresolved): Nameable reads Str, imported from ../attribute.js, which no package specifier reaches, at D:\a\material-x\material-x\packages\core\traits\nameable.js:16:10
+        804|           error.id !== cleanId
+        805|         ) {
+tests/hosts.node.test.ts > a trait that reads another module of the component's package (#976) > should be linked to that module by a relative path in a rolldown build
+    Error: Build failed with 1 error:
+    [plugin trait-flattener] D:\a\material-x\material-x\packages\vite-traits-plugin\tests\fixtures\gen-hosts-OM6yPz\case-bozHWe\component.ts:6:6
+    RolldownError: trait-flattener (trait-unresolved): trait Named can't be resolved
+tests/hosts.node.test.ts > a trait's declarations in a tsdown build (#976) > should keep the doc in front of the trait's decorators
+    AssertionError: expected 'export declare class Named {\n  stati…' to contain '/** A documented trait. */\nexport de…'
+    - Expected
+    + Received
+tests/optimizer.node.test.ts > a pre-bundled package with the default cacheDir > should serve a component over the package's base on the first start
+    AssertionError: expected { statuses: [ 200, 200, 500 ], …(2) } to deeply equal { statuses: [ 200, 200, 200 ], …(2) }
+    - Expected
+    + Received
+tests/optimizer.node.test.ts > a pre-bundled package with the default cacheDir > should refuse a static that the package's .d.ts declares as a tuple, at the .d.ts
+    AssertionError: expected '\u001b[31mInternal server error: trai…' to contain '(static-kind): Base.names is declared…'
+    - Expected
+    + Received
+tests/optimizer.node.test.ts > a pre-bundled package with cacheDir outside node_modules > should merge a static that the package's .d.ts declares as an array over a call's result
+    AssertionError: expected [ 500, false ] to deeply equal [ 200, true ]
+    - Expected
+    + Received
+tests/optimizer.node.test.ts > a pre-bundled package with the default cacheDir > should place an error about a refused value in the package's own file
+    AssertionError: expected '\u001b[31mInternal server error: trai…' to contain ', at D:/a/material-x/material-x/packa…'
+    - Expected
+    + Received
+tests/optimizer.node.test.ts > a pre-bundled package with the default cacheDir > should give the component the instance of the package that another module gets
+    AssertionError: expected [ [], …(1) ] to deeply equal [ …(2) ]
+    - Expected
+    + Received
+tests/optimizer.node.test.ts > a pre-bundled package with cacheDir outside node_modules > should link a trait that the package's tuple alias lists and its exports doesn't name to the instance that the package has
+    TypeError: Cannot read properties of undefined (reading 'file')
+        441|       entries.find(
+        442|         ({ src }) => src === viteJoin(dir, 'node_modules/pkg', name),
+tests/optimizer.node.test.ts > a pre-bundled package with cacheDir outside node_modules > should serve a component over the package's base on the first start
+    AssertionError: expected { statuses: [ 200, 200, 500 ], …(2) } to deeply equal { statuses: [ 200, 200, 200 ], …(2) }
+    - Expected
+    + Received
+tests/optimizer.node.test.ts > a pre-bundled package with cacheDir outside node_modules > should refuse a static that the package's .d.ts declares as a tuple, at the .d.ts
+    AssertionError: expected '\u001b[31mInternal server error: trai…' to contain '(static-kind): Base.names is declared…'
+    - Expected
+    + Received
+tests/optimizer.node.test.ts > a pre-bundled package with cacheDir outside node_modules > should place an error about a refused value in the package's own file
+    AssertionError: expected '\u001b[31mInternal server error: trai…' to contain ', at D:/a/material-x/material-x/packa…'
+    - Expected
+    + Received
+tests/optimizer.node.test.ts > a pre-bundled package with cacheDir outside node_modules > should give the component the instance of the package that another module gets
+    AssertionError: expected [ [], [ '/.cache/vite/deps/pkg.js' ] ] to deeply equal [ Array(2) ]
+    - Expected
+    + Received
+tests/optimizer.node.test.ts > a trait that a pre-bundled package's tuple alias lists > should be served on the first start and on the next when exports doesn't name its module
+    AssertionError: expected [ [ [ 200, 200, 500 ], …(3) ], …(1) ] to deeply equal [ …(2) ]
+    - Expected
+    + Received
+tests/optimizer.node.test.ts > a trait that a pre-bundled package's tuple alias lists > should be served on the first start and on the next when exports names its module with nested conditions
+    AssertionError: expected [ [ [ 200, 200, 500 ], …(3) ], …(1) ] to deeply equal [ …(2) ]
+    - Expected
+    + Received
+tests/optimizer.node.test.ts > a trait that a pre-bundled package's tuple alias lists > should be served on the first start and on the next when exports names its module with import and no default
+    AssertionError: expected [ [ [ 200, 200, 500 ], …(3) ], …(1) ] to deeply equal [ …(2) ]
+    - Expected
+    + Received
+tests/optimizer.node.test.ts > a trait that a pre-bundled package's tuple alias lists > should be served on the first start and on the next when exports names its module with a wildcard onto another directory
+    AssertionError: expected [ [ [ 200, 200, 500 ], …(3) ], …(1) ] to deeply equal [ …(2) ]
+    - Expected
+    + Received
+tests/optimizer.node.test.ts > a trait that a pre-bundled package's tuple alias lists > should be linked by the optimizer's own entry for its module
+    AssertionError: expected [ [ 200, 200, 500 ], …(1) ] to deeply equal [ [ 200, 200, 200 ], …(1) ]
+    - Expected
+    + Received
+tests/optimizer.node.test.ts > a trait that a pre-bundled package's tuple alias lists > should be served when it is a dependency's that the project can't resolve
+    AssertionError: expected [ [ [ 200, 200, 500 ], false ], …(1) ] to deeply equal [ [ [ 200, 200, 200 ], true ], …(1) ]
+    - Expected
+    + Received
+tests/optimizer.node.test.ts > a trait that a pre-bundled package's tuple alias lists > should be of the version that the package gets, not the project's
+    AssertionError: expected [ undefined, [] ] to deeply equal [ 'v2', …(1) ]
+    - Expected
+    + Received
+tests/optimizer.node.test.ts > a trait that a pre-bundled package's tuple alias lists > should be served from its own file when the optimizer takes no new entry
+    AssertionError: expected [ [ 200, 200, 500 ], …(2) ] to deeply equal [ [ 200, 200, 200 ], '', …(1) ]
+    - Expected
+    + Received
+tests/optimizer.node.test.ts > a trait that a pre-bundled package's tuple alias lists > should be served from its own file when it is of a package that the optimizer excludes, imported by a subpath
+    AssertionError: expected [ [ 200, 200, 500 ], [], [ 'pkg' ] ] to deeply equal [ [ 200, 200, 200 ], …(2) ]
+    - Expected
+    + Received
+tests/optimizer.node.test.ts > a linked package that the optimizer includes > should register no dependency for its base over a class of another package
+    AssertionError: expected { statuses: [ 200, 200, 500 ], …(3) } to deeply equal { statuses: [ 200, 200, 200 ], …(3) }
+    - Expected
+    + Received
+tests/optimizer.node.test.ts > a null target in a package's exports > should not stop the dev server from serving a component
+    AssertionError: expected [ [ 200, 200, 500 ], false ] to deeply equal [ [ 200, 200, 200 ], true ]
+    - Expected
+    + Received
+tests/optimizer.node.test.ts > a null target in a package's exports > should not stop a build of a component
+    Error: Build failed with 1 error:
+    [plugin trait-flattener] D:/a/material-x/material-x/packages/vite-traits-plugin/tests/fixtures/gen-huhalN/component.ts:4:6
+    RolldownError: trait-flattener (trait-unresolved): trait Named can't be resolved
+tests/trait-place.node.test.ts > a build's error about a trait of another module > should name the member's place, and have no position in the component's module
+    AssertionError: expected RolldownError: trait-flattener (trait-unr… { …(7) } to match object { …(2) }
+    (9 matching properties omitted from actual)
+    - Expected
+tests/trait-place.node.test.ts > a build's error about a trait of another module > should name the place in the file as written of a member after a line with @attribute accessors
+    AssertionError: expected 'trait-flattener (trait-unresolved): t…' to be 'trait-flattener (trait-member): Refus…' // Object.is equality
+    Expected: "trait-flattener (trait-member): Refused: a trait has no static block, at D:\a\material-x\material-x\packages\vite-traits-plugin\tests\fixtures\gen-place-kH0qzy\case-2-HghX47\refused.ts:8:3"
+    Received: "trait-flattener (trait-unresolved): trait Refused can't be resolved"
+tests/trait-place.node.test.ts > a build's error about a trait of another module > should name the place in the file as written of a member on the line of @attribute accessors
+    AssertionError: expected 'trait-flattener (trait-unresolved): t…' to be 'trait-flattener (trait-member): Refus…' // Object.is equality
+    Expected: "trait-flattener (trait-member): Refused: a trait has no static block, at D:\a\material-x\material-x\packages\vite-traits-plugin\tests\fixtures\gen-place-kH0qzy\case-3-4mnnhr\refused.ts:7:93"
+    Received: "trait-flattener (trait-unresolved): trait Refused can't be resolved"
+tests/trait-place.node.test.ts > a build's error about a trait of another module > should name the place in the file as written of a member on the line of the import that loses attribute
+    AssertionError: expected 'trait-flattener (trait-unresolved): t…' to be 'trait-flattener (trait-member): Refus…' // Object.is equality
+    Expected: "trait-flattener (trait-member): Refused: a trait has no static block, at D:\a\material-x\material-x\packages\vite-traits-plugin\tests\fixtures\gen-place-kH0qzy\case-4-8Sq0WS\refused.ts:3:131"
+    Received: "trait-flattener (trait-unresolved): trait Refused can't be resolved"
+tests/trait-place.node.test.ts > a build's error about a trait of another module > should name the place of a name that the component can't import, where a member reads it
+    AssertionError: expected [ 'trait-unresolved', …(1) ] to deeply equal [ 'trait-member', …(1) ]
+    - Expected
+    + Received
+tests/trait-place.node.test.ts > a build's error about a trait of another module > should name the place of a converter that the component can't import, at its accessor
+    AssertionError: expected [ 'trait-unresolved', …(1) ] to deeply equal [ 'trait-member', …(1) ]
+    - Expected
+    + Received
+tests/trait-place.node.test.ts > a build's error about a trait of another module > should name the place of a static whose type doesn't merge
+    AssertionError: expected [ 'trait-unresolved', …(1) ] to deeply equal [ 'static-kind', …(1) ]
+    - Expected
+    + Received
+tests/trait-place.node.test.ts > a build's error about a trait of another module > should name the place of a static whose value's kind can't be read
+    AssertionError: expected [ 'trait-unresolved', …(1) ] to deeply equal [ 'static-kind', …(1) ]
+    - Expected
+    + Received
+tests/trait-place.node.test.ts > a build's error about a trait of another module > should name the place of a public field
+    AssertionError: expected [ 'trait-unresolved', …(1) ] to deeply equal [ 'trait-field', …(1) ]
+    - Expected
+    + Received
+tests/trait-place.node.test.ts > a build's error about a trait of another module > should name the place of super in a member
+    AssertionError: expected [ 'trait-unresolved', …(1) ] to deeply equal [ 'trait-member', …(1) ]
+    - Expected
+    + Received
+tests/trait-place.node.test.ts > a build's error about @attribute in another module (#931) > should name the place of attribute-accessor, and have no position in the module that reads it
+    AssertionError: expected RolldownError: trait-flattener (trait-unr… { …(7) } to match object { message: StringMatching{…}, …(1) }
+    (9 matching properties omitted from actual)
+    - Expected
+tests/trait-place.node.test.ts > a build's error about @attribute in another module (#931) > should name the place of attribute-decorator, and have no position in the module that reads it
+    AssertionError: expected RolldownError: trait-flattener (trait-unr… { …(7) } to match object { message: StringMatching{…}, …(1) }
+    (9 matching properties omitted from actual)
+    - Expected
+tests/trait-place.node.test.ts > a build's error about @attribute in another module (#931) > should name the place for a converters() call that reads the trait's table
+    AssertionError: expected [ …(2) ] to deeply equal [ …(2) ]
+    - Expected
+    + Received
+tests/trait-place.node.test.ts > a build's error about @attribute in another module (#931) > should name the place for a component whose base class is in the module
+    AssertionError: expected [ …(2) ] to deeply equal [ …(2) ]
+    - Expected
+    + Received
+tests/trait-place.node.test.ts > a build's error about @attribute in another module (#931) > should name the place for a component whose trait list is the module's tuple alias
+    AssertionError: expected [ …(2) ] to deeply equal [ …(2) ]
+    - Expected
+    + Received
+tests/trait-place.node.test.ts > the dev server's error about a trait of another module > should name the place of trait-member, and show no line of the component's module
+    AssertionError: expected { …(7) } to match object { message: StringMatching{…} }
+    (9 matching properties omitted from actual)
+    - Expected
+tests/trait-place.node.test.ts > the dev server's error about a trait of another module > should name the place of attribute-accessor, and show no line of the component's module
+    AssertionError: expected { …(7) } to match object { message: StringMatching{…} }
+    (9 matching properties omitted from actual)
+    - Expected
+tests/trait-place.node.test.ts > the dev server's error about a trait of another module > should name the place of attribute-decorator, and show no line of the component's module
+    AssertionError: expected { …(7) } to match object { message: StringMatching{…} }
+    (9 matching properties omitted from actual)
+    - Expected
+tests/trait-place.node.test.ts > a build's error about the kind of a base's static (#942) > in the component's module, a module that nothing changed > should be at the static in the file as written, for a refused type
+    AssertionError: expected RolldownError: trait-flattener (trait-unr… { …(7) } to match object { …(3) }
+    (5 matching properties omitted from actual)
+    - Expected
+tests/trait-place.node.test.ts > a build's error about the kind of a base's static (#942) > in the component's module, a module that nothing changed > should be at the static in the file as written, for a refused value
+    AssertionError: expected RolldownError: trait-flattener (trait-unr… { …(7) } to match object { …(3) }
+    (5 matching properties omitted from actual)
+    - Expected
+tests/trait-place.node.test.ts > a build's error about the kind of a base's static (#942) > in the component's module, a module after its @attribute accessors, on their line > should be at the static in the file as written, for a refused type
+    AssertionError: expected RolldownError: trait-flattener (trait-unr… { …(7) } to match object { …(3) }
+    (5 matching properties omitted from actual)
+    - Expected
+tests/trait-place.node.test.ts > a build's error about the kind of a base's static (#942) > in the component's module, a module after its @attribute accessors, on their line > should be at the static in the file as written, for a refused value
+    AssertionError: expected RolldownError: trait-flattener (trait-unr… { …(7) } to match object { …(3) }
+    (5 matching properties omitted from actual)
+    - Expected
+tests/trait-place.node.test.ts > a build's error about the kind of a base's static (#942) > in the component's module, a module after a documented trait's decorator, on the line of its export > should be at the static in the file as written, for a refused type
+    AssertionError: expected RolldownError: trait-flattener (trait-unr… { …(7) } to match object { …(3) }
+    (5 matching properties omitted from actual)
+    - Expected
+tests/trait-place.node.test.ts > a build's error about the kind of a base's static (#942) > in the component's module, a module after a documented trait's decorator, on the line of its export > should be at the static in the file as written, for a refused value
+    AssertionError: expected RolldownError: trait-flattener (trait-unr… { …(7) } to match object { …(3) }
+    (5 matching properties omitted from actual)
+    - Expected
+tests/trait-place.node.test.ts > a build's error about the kind of a base's static (#942) > should name the place in the file as written in another module, on the line of an @attribute accessor, for a refused type
+    AssertionError: expected [ …(4) ] to deeply equal [ …(4) ]
+    - Expected
+    + Received
+tests/trait-place.node.test.ts > a build's error about the kind of a base's static (#942) > should name the place in the file as written in another module, on the line of an @attribute accessor, for a refused value
+    AssertionError: expected [ …(4) ] to deeply equal [ …(4) ]
+    - Expected
+    + Received
+tests/trait-place.node.test.ts > a build's error about the kind of a base's static (#942) > should name the superclass that declares the static, and its place, for a refused type
+    AssertionError: expected [ …(4) ] to deeply equal [ …(4) ]
+    - Expected
+    + Received
+tests/trait-place.node.test.ts > a build's error about the kind of a base's static (#942) > should name the superclass that declares the static, and its place, for a refused value
+    AssertionError: expected [ …(4) ] to deeply equal [ …(4) ]
+    - Expected
+    + Received
+tests/trait-place.node.test.ts > a build's error about the kind of a base's static (#942) > should name a base that the component imports under another name as its module does
+    AssertionError: expected [ …(4) ] to deeply equal [ …(4) ]
+    - Expected
+    + Received
+tests/trait-place.node.test.ts > a build's error about the kind of a base's static (#942) > should name the place in the .d.ts of a refused type in built JavaScript, with the field in the class
+    AssertionError: expected [ …(4) ] to deeply equal [ …(4) ]
+    - Expected
+    + Received
+tests/trait-place.node.test.ts > a build's error about the kind of a base's static (#942) > should name the place in the .d.ts of a refused type in built JavaScript, with an assignment after the class
+    AssertionError: expected [ …(4) ] to deeply equal [ …(4) ]
+    - Expected
+    + Received
+tests/trait-place.node.test.ts > a build's error about the kind of a base's static (#942) > should name the place in the .js of a refused value in built JavaScript with no .d.ts
+    AssertionError: expected [ …(4) ] to deeply equal [ …(4) ]
+    - Expected
+    + Received
+tests/trait-place.node.test.ts > a build's error about the kind of a base's static (#942) > should name the place in the .js of a refused value that the .d.ts declares with no type
+    AssertionError: expected [ …(4) ] to deeply equal [ …(4) ]
+    - Expected
+    + Received
+tests/trait-place.node.test.ts > a build's error about the kind of a base's static (#942) > should stay at the composition, and name the base, for a class chain that can't be read
+    AssertionError: expected RolldownError: trait-flattener (trait-unr… { …(7) } to match object { …(3) }
+    (5 matching properties omitted from actual)
+    - Expected
+tests/trait-place.node.test.ts > a build's error about the kind of a base's static (#942) > should stay at the composition, and name the base, for a class chain whose superclass can't be read
+    AssertionError: expected RolldownError: trait-flattener (trait-unr… { …(7) } to match object { …(3) }
+    (5 matching properties omitted from actual)
+    - Expected
+tests/trait-place.node.test.ts > a build's error about the kind of a base's static (#942) > should stay at the composition, and name the base, for a kind that differs from the trait's
+    AssertionError: expected RolldownError: trait-flattener (trait-unr… { …(7) } to match object { …(3) }
+    (5 matching properties omitted from actual)
+    - Expected
+tests/trait-place.node.test.ts > the dev server's error about the kind of a base's static (#942) > in the component's module, a module that nothing changed > should be at the static in the file as written, for a refused type
+    AssertionError: expected { …(7) } to match object { …(3) }
+    (4 matching properties omitted from actual)
+    - Expected
+tests/trait-place.node.test.ts > the dev server's error about the kind of a base's static (#942) > in the component's module, a module that nothing changed > should be at the static in the file as written, for a refused value
+    AssertionError: expected { …(7) } to match object { …(3) }
+    (4 matching properties omitted from actual)
+    - Expected
+tests/trait-place.node.test.ts > the dev server's error about the kind of a base's static (#942) > in the component's module, a module after its @attribute accessors, on their line > should be at the static in the file as written, for a refused type
+    AssertionError: expected { …(7) } to match object { …(3) }
+    (4 matching properties omitted from actual)
+    - Expected
+tests/trait-place.node.test.ts > the dev server's error about the kind of a base's static (#942) > in the component's module, a module after its @attribute accessors, on their line > should be at the static in the file as written, for a refused value
+    AssertionError: expected { …(7) } to match object { …(3) }
+    (4 matching properties omitted from actual)
+    - Expected
+tests/trait-place.node.test.ts > the dev server's error about the kind of a base's static (#942) > in the component's module, a module after a documented trait's decorator, on the line of its export > should be at the static in the file as written, for a refused type
+    AssertionError: expected { …(7) } to match object { …(3) }
+    (4 matching properties omitted from actual)
+    - Expected
+tests/trait-place.node.test.ts > the dev server's error about the kind of a base's static (#942) > in the component's module, a module after a documented trait's decorator, on the line of its export > should be at the static in the file as written, for a refused value
+    AssertionError: expected { …(7) } to match object { …(3) }
+    (4 matching properties omitted from actual)
+    - Expected
+tests/trait-place.node.test.ts > the dev server's error about the kind of a base's static (#942) > should name the place in the file as written in another module, on the line of an @attribute accessor, for a refused type
+    AssertionError: expected [ …(4) ] to deeply equal [ …(4) ]
+    - Expected
+    + Received
+tests/trait-place.node.test.ts > the dev server's error about the kind of a base's static (#942) > should name the place in the file as written in another module, on the line of an @attribute accessor, for a refused value
+    AssertionError: expected [ …(4) ] to deeply equal [ …(4) ]
+    - Expected
+    + Received
+tests/trait-place.node.test.ts > the dev server's error about the kind of a base's static (#942) > should name the superclass that declares the static, and its place, for a refused type
+    AssertionError: expected [ …(4) ] to deeply equal [ …(4) ]
+    - Expected
+    + Received
+tests/trait-place.node.test.ts > the dev server's error about the kind of a base's static (#942) > should name the superclass that declares the static, and its place, for a refused value
+    AssertionError: expected [ …(4) ] to deeply equal [ …(4) ]
+    - Expected
+    + Received
+tests/trait-place.node.test.ts > the dev server's error about the kind of a base's static (#942) > should name a base that the component imports under another name as its module does
+    AssertionError: expected [ …(4) ] to deeply equal [ …(4) ]
+    - Expected
+    + Received
+tests/trait-place.node.test.ts > the dev server's error about the kind of a base's static (#942) > should name the place in the .d.ts of a refused type in built JavaScript, with the field in the class
+    AssertionError: expected [ …(4) ] to deeply equal [ …(4) ]
+    - Expected
+    + Received
+tests/trait-place.node.test.ts > the dev server's error about the kind of a base's static (#942) > should name the place in the .d.ts of a refused type in built JavaScript, with an assignment after the class
+    AssertionError: expected [ …(4) ] to deeply equal [ …(4) ]
+    - Expected
+    + Received
+tests/trait-place.node.test.ts > the dev server's error about the kind of a base's static (#942) > should name the place in the .js of a refused value in built JavaScript with no .d.ts
+    AssertionError: expected [ …(4) ] to deeply equal [ …(4) ]
+    - Expected
+    + Received
+tests/trait-place.node.test.ts > the dev server's error about the kind of a base's static (#942) > should name the place in the .js of a refused value that the .d.ts declares with no type
+    AssertionError: expected [ …(4) ] to deeply equal [ …(4) ]
+    - Expected
+    + Received
+tests/trait-place.node.test.ts > the dev server's error about the kind of a base's static (#942) > should stay at the composition, and name the base, for a class chain that can't be read
+    AssertionError: expected { …(7) } to match object { …(3) }
+    (4 matching properties omitted from actual)
+    - Expected
+tests/trait-place.node.test.ts > the dev server's error about the kind of a base's static (#942) > should stay at the composition, and name the base, for a class chain whose superclass can't be read
+    AssertionError: expected { …(7) } to match object { …(3) }
+    (4 matching properties omitted from actual)
+    - Expected
+tests/trait-place.node.test.ts > the dev server's error about the kind of a base's static (#942) > should stay at the composition, and name the base, for a kind that differs from the trait's
+    AssertionError: expected { …(7) } to match object { …(3) }
+    (4 matching properties omitted from actual)
+    - Expected
+tests/trait-place.node.test.ts > a build's diagnostic in the component's own module (#942) > should have the offset and print the line of a base's static, for a module that nothing changed
+    AssertionError: expected 189 to be 133 // Object.is equality
+    - Expected
+    + Received
+tests/trait-place.node.test.ts > a build's diagnostic in the component's own module (#942) > should have the offset and print the line of a base's static, for a module after its @attribute accessors, on their line
+    AssertionError: expected 522 to be 466 // Object.is equality
+    - Expected
+    + Received
+tests/trait-place.node.test.ts > a build's diagnostic in the component's own module (#942) > should have the offset and print the line of a base's static, for a module after a documented trait's decorator, on the line of its export
+    AssertionError: expected 459 to be 403 // Object.is equality
+    - Expected
+    + Received
+tests/trait-place.node.test.ts > the place in the component's module after a plugin whose map has another form (#942) > on the dev server, for a module that nothing changed > should have the static's place as written and mark the static, after a map with no text
+    AssertionError: expected { …(3) } to deeply equal { …(3) }
+    - Expected
+    + Received
+tests/trait-place.node.test.ts > the place in the component's module after a plugin whose map has another form (#942) > on the dev server, for a module that nothing changed > should have the static's place as written and mark the static, after two maps with no text
+    AssertionError: expected { …(3) } to deeply equal { …(3) }
+    - Expected
+    + Received
+tests/trait-place.node.test.ts > the place in the component's module after a plugin whose map has another form (#942) > on the dev server, for a module after a documented trait's decorator, on the line of its export > should mark the static, after a plugin with map: null
+    AssertionError: expected false to be true // Object.is equality
+    - Expected
+    + Received
+tests/trait-place.node.test.ts > the place in the component's module after a plugin whose map has another form (#942) > on the dev server, for a module after its @attribute accessors, on their line > should have the static's place as written and mark the static, after a map with no text
+    AssertionError: expected { …(3) } to deeply equal { …(3) }
+    - Expected
+    + Received
+tests/trait-place.node.test.ts > the place in the component's module after a plugin whose map has another form (#942) > on the dev server, for a module after its @attribute accessors, on their line > should have the static's place as written and mark the static, after two maps with no text
+    AssertionError: expected { …(3) } to deeply equal { …(3) }
+    - Expected
+    + Received
+tests/trait-place.node.test.ts > the place in the component's module after a plugin whose map has another form (#942) > on the dev server, for a module after a documented trait's decorator, on the line of its export > should have the static's place as written and mark the static, after a map with no text
+    AssertionError: expected { …(3) } to deeply equal { …(3) }
+    - Expected
+    + Received
+tests/trait-place.node.test.ts > the place in the component's module after a plugin whose map has another form (#942) > on the dev server, for a module after a documented trait's decorator, on the line of its export > should have the static's place as written and mark the static, after two maps with no text
+    AssertionError: expected { …(3) } to deeply equal { …(3) }
+    - Expected
+    + Received
+tests/trait-place.node.test.ts > the place in the component's module after a plugin whose map has another form (#942) > should be at the static in its own source in a build, when the map names another source first
+    AssertionError: expected RolldownError: trait-flattener (trait-unr… { …(7) } to match object { …(2) }
+    (6 matching properties omitted from actual)
+    - Expected
+tests/trait-place.node.test.ts > the place in the component's module after a plugin whose map has another form (#942) > should be at the static in its own source in the dev server, when the map names another source first
+    AssertionError: expected { …(7) } to match object { …(2) }
+    (5 matching properties omitted from actual)
+    - Expected
+tests/trait-place.node.test.ts > the place in the component's module after a plugin whose map has another form (#942) > should be at the static in the other source that has it on the dev server, when the map has its text
+    AssertionError: expected { …(3) } to deeply equal { …(3) }
+    - Expected
+    + Received
+tests/trait-place.node.test.ts > the place in the component's module after a plugin whose map has another form (#942) > should be at the static in the other source that has it on the dev server, when the map has no text
+    AssertionError: expected { …(3) } to deeply equal { …(3) }
+    - Expected
+    + Received
+tests/trait-place.node.test.ts > a build's diagnostic by what the host's map has of the module (#942) > null for the text of the module > should give the error with its message, the file and no position
+    AssertionError: expected [ …(5) ] to deeply equal [ …(5) ]
+    - Expected
+    + Received
+tests/trait-place.node.test.ts > a build's diagnostic by what the host's map has of the module (#942) > no list of texts, from a load > should give the error with its message, the file and no position
+    AssertionError: expected [ …(5) ] to deeply equal [ …(5) ]
+    - Expected
+    + Received
+tests/trait-place.node.test.ts > a build's diagnostic by what the host's map has of the module (#942) > a text of the module without the place's line > should give the error with its message, the file and no position
+    AssertionError: expected [ …(5) ] to deeply equal [ …(5) ]
+    - Expected
+    + Received
+tests/trait-place.node.test.ts > a build's diagnostic by what the host's map has of the module (#942) > a text of the module where the place's line is too short > should give the error with its message, the file and no position
+    AssertionError: expected [ …(5) ] to deeply equal [ …(5) ]
+    - Expected
+    + Received
+tests/trait-place.node.test.ts > a build's diagnostic by what the host's map has of the module (#942) > the place in another source > should give the error with its message, the file and no position
+    AssertionError: expected [ …(5) ] to deeply equal [ …(5) ]
+    - Expected
+    + Received
+tests/trait-place.node.test.ts > a build's diagnostic by what the host's map has of the module (#942) > should have the line and the frame in a module whose id is no path on the disk
+    AssertionError: expected RolldownError: trait-flattener (trait-unr… { …(7) } to match object { …(5) }
+    (3 matching properties omitted from actual)
+    - Expected
+tests/trait-place.node.test.ts > a build's diagnostic by what the host's map has of the module (#942) > should have the line and the frame in Vite's build of a module imported with a query
+    AssertionError: expected Error: Build failed with 1 error:
+    [… { errors: [ RolldownError: … { …(7) } ] } to match object { errors: [ { …(4) } ] }
+    (4 matching properties omitted from actual)
+tests/vite.node.test.ts > the plugin in Vite > should flatten a component of a layer (b) trait from source in a build
+    Error: Build failed with 1 error:
+    [plugin trait-flattener] D:/a/material-x/material-x/packages/vite-traits-plugin/tests/fixtures/gen-CULuQh/open.ts:16:13
+    RolldownError: trait-flattener (attribute-converters): Opened isn't declared in the module or imported from the module that declares it
+tests/vite.node.test.ts > the plugin in Vite > should flatten a component of a layer (b) trait from source on the dev server
+    Unknown Error: trait-flattener (attribute-converters): Opened isn't declared in the module or imported from the module that declares it
+    14 |    typeof Object.getOwnPropertyDescriptor(Open.prototype, 'open')?.get,
+    15 |    new Open() instanceof Opened,
+tests/hosts.node.test.ts > with rolldown (#978) > should compile a template with an include
+    Error: Build failed with 1 error:
+    [plugin vite-construct-html-template]
+    TypeError: The URL must be of scheme file
+tests/hosts.node.test.ts > with rolldown (#978) > should compile a .ctr.css
+    Error: Build failed with 1 error:
+    [plugin vite-construct-css-styles]
+    TypeError: The URL must be of scheme file
+tests/hosts.node.test.ts > with rolldown (#978) > should compile a .css.ts that imports another module
+    Error: Build failed with 1 error:
+    [plugin vite-construct-css-tokens]
+    Error: Only URLs with a scheme in: file, data, and node are supported by the default ESM loader. On Windows, absolute paths must be valid file:// URLs. Received protocol 'd:'
+tests/hosts.node.test.ts > with Vite's build (#978) > should compile a template with an include
+    Error: Build failed with 1 error:
+    [plugin vite-construct-html-template]
+    TypeError: The URL must be of scheme file
+tests/hosts.node.test.ts > with Vite's build (#978) > should compile a .ctr.css
+    Error: Build failed with 1 error:
+    [plugin vite-construct-css-styles]
+    TypeError: The URL must be of scheme file
+tests/hosts.node.test.ts > with Vite's build (#978) > should compile a .css.ts that imports another module
+    Error: Build failed with 1 error:
+    [plugin vite-construct-css-tokens]
+    Error: Only URLs with a scheme in: file, data, and node are supported by the default ESM loader. On Windows, absolute paths must be valid file:// URLs. Received protocol 'd:'
+tests/hosts.node.test.ts > with Vite's dev server (#978) > should compile a template with an include
+    TypeError: The URL must be of scheme file
+         37|   url.hash = '';
+         38|
+tests/hosts.node.test.ts > with Vite's dev server (#978) > should compile a .ctr.css
+    TypeError: The URL must be of scheme file
+         37|   url.hash = '';
+         38|
+tests/hosts.node.test.ts > a stylesheet on Vite's dev server (#978) > should be served with the change of a module that it imports
+    Error: Only URLs with a scheme in: file, data, and node are supported by the default ESM loader. On Windows, absolute paths must be valid file:// URLs. Received protocol 'd:'
+tests/hosts.node.test.ts > a production build (#978) > should give a private property of a .css.ts the name that the list gives it, with rolldown
+    Error: Build failed with 1 error:
+    [plugin vite-construct-css-tokens] D:\a\material-x\material-x\packages\vite-custom-element-assets\tests\gen-hosts-uhuXPv\case-S418c6\main.ts
+    Error: Can't read the private-property list D:\a\material-x\material-x\packages\vite-custom-element-assets\tests\gen-hosts-uhuXPv\installed\node_modules\node_modules\.cache\css\css-private-props.json. `just build-prepare` in packages/material-x writes it.
+tests/hosts.node.test.ts > a production build (#978) > should give a private property of a .css.ts the name that the list gives it, with Vite's build
+    Error: Build failed with 1 error:
+    [plugin vite-construct-css-tokens] D:/a/material-x/material-x/packages/vite-custom-element-assets/tests/gen-hosts-uhuXPv/case-6JyrHK/main.ts
+    Error: Can't read the private-property list D:\a\material-x\material-x\packages\vite-custom-element-assets\tests\gen-hosts-uhuXPv\installed\node_modules\node_modules\.cache\css\css-private-props.json. `just build-prepare` in packages/material-x writes it.
+tests/includes.node.test.ts > an include in a template > should be replaced by the file's markup
+    AssertionError: promise rejected "Error: Build failed with 1 error:
+    [plugi… { errors: [ TypeError: … { …(4) } ] }" instead of resolving
+         91|     });
+tests/includes.node.test.ts > an include in a template > should resolve a nested include against the file that holds it
+    AssertionError: promise rejected "Error: Build failed with 1 error:
+    [plugi… { errors: [ TypeError: … { …(4) } ] }" instead of resolving
+        104|     });
+tests/includes.node.test.ts > an include in a template > should be replaced in each template that includes the file
+    AssertionError: promise rejected "Error: Build failed with 2 errors:
+    [plug… { errors: [ …(2) ] }" instead of resolving
+        117|     });
+tests/includes.node.test.ts > an include in a template > should be replaced at each place that includes one file, directly and through another
+    AssertionError: promise rejected "Error: Build failed with 1 error:
+    [plugi… { errors: [ TypeError: … { …(4) } ] }" instead of resolving
+        132|     });
+tests/includes.node.test.ts > an include in a template > should leave every other comment to the minifier, which drops it
+    AssertionError: promise rejected "Error: Build failed with 1 error:
+    [plugi… { errors: [ TypeError: … { …(4) } ] }" instead of resolving
+        143|     });
+tests/includes.node.test.ts > an include in a template > should be replaced in Vite's application build
+    Error: Build failed with 1 error:
+    [plugin vite-construct-html-template]
+    TypeError: The URL must be of scheme file
+tests/includes.node.test.ts > build errors of includes > should fail for a file that doesn't exist, and name the file and the path
+    AssertionError: expected [Function] to throw error including 'D:\a\material-x\material-x\packages\v…' but got 'Build failed with 1 error:\n\n[plugin…'
+    - Expected
+    + Received
+tests/includes.node.test.ts > build errors of includes > should fail for a file that doesn't exist, in an included file, and name the file and the path
+    AssertionError: expected [Function] to throw error including 'D:\a\material-x\material-x\packages\v…' but got 'Build failed with 1 error:\n\n[plugin…'
+    - Expected
+    + Received
+tests/includes.node.test.ts > build errors of includes > should fail for a file that includes itself, and name the file and the path
+    AssertionError: expected [Function] to throw error including 'D:\a\material-x\material-x\packages\v…' but got 'Build failed with 1 error:\n\n[plugin…'
+    - Expected
+    + Received
+tests/includes.node.test.ts > build errors of includes > should fail for a file that includes itself through another, and name the file and the path
+    AssertionError: expected [Function] to throw error including 'D:\a\material-x\material-x\packages\v…' but got 'Build failed with 1 error:\n\n[plugin…'
+    - Expected
+    + Received
+tests/includes.node.test.ts > build errors of includes > should fail for the comment <!--#inclued "./a.tpl.html"-->, and name the file and the path
+    AssertionError: expected [Function] to throw error including 'D:\a\material-x\material-x\packages\v…' but got 'Build failed with 1 error:\n\n[plugin…'
+    - Expected
+    + Received
+tests/includes.node.test.ts > build errors of includes > should fail for the comment <!--#include "./a.tpl.html" -->, and name the file and the path
+    AssertionError: expected [Function] to throw error including 'D:\a\material-x\material-x\packages\v…' but got 'Build failed with 1 error:\n\n[plugin…'
+    - Expected
+    + Received
+tests/includes.node.test.ts > build errors of includes > should fail for the comment <!--#include ./a.tpl.html-->, and name the file and the path
+    AssertionError: expected [Function] to throw error including 'D:\a\material-x\material-x\packages\v…' but got 'Build failed with 1 error:\n\n[plugin…'
+    - Expected
+    + Received
+tests/includes.node.test.ts > build errors of includes > should fail for the comment <!--#include ""-->, and name the file and the path
+    AssertionError: expected [Function] to throw error including 'D:\a\material-x\material-x\packages\v…' but got 'Build failed with 1 error:\n\n[plugin…'
+    - Expected
+    + Received
+tests/includes.node.test.ts > build errors of includes > should fail for the comment <!--#ripple-->, and name the file and the path
+    AssertionError: expected [Function] to throw error including 'D:\a\material-x\material-x\packages\v…' but got 'Build failed with 1 error:\n\n[plugin…'
+    - Expected
+    + Received
+tests/includes.node.test.ts > build errors of includes > should fail for a comment that never ends, and name the file and the path
+    AssertionError: expected [Function] to throw error including 'D:\a\material-x\material-x\packages\v…' but got 'Build failed with 1 error:\n\n[plugin…'
+    - Expected
+    + Received
+tests/includes.node.test.ts > an include on the dev server > should be replaced by the file's markup
+    AssertionError: promise rejected "TypeError: The URL must be of scheme file { code: '…' }" instead of resolving
+        296|
+        297|   it("should be replaced by the file's markup", async () => {
+tests/includes.node.test.ts > an include on the dev server > should be replaced again after an included file changes, directly and through another
+    TypeError: The URL must be of scheme file
+         37|   url.hash = '';
+         38|
+tests/includes.node.test.ts > an include in watch mode > should be replaced again after an included file changes, directly and through another
+    Error: ENOENT: no such file or directory, open 'D:\a\material-x\material-x\packages\vite-custom-element-assets\tests\gen-includes-Hos3TF\case-18\out\host.js'
+        325|       const dir = await tree(NESTED);
+        326|       const file = join(dir, 'out/host.js');
+tests/builds.node.test.ts > the macros and the flattener, with vite > the flattener first > should expand and run @bind in a component that composes traits
+    AssertionError: promise rejected "Error: Build failed with 1 error:
+    [… { errors: [ RolldownError: … { …(7) } ] }" instead of resolving
+        228|         const dir = await tree(TRAITS);
+tests/builds.node.test.ts > the macros and the flattener, with tsdown > the flattener first > should refuse @bind on a private method of a trait that the flattener reads from source, expanded, with trait-member
+    AssertionError: expected [ false, false ] to deeply equal [ true, false ]
+    - Expected
+    + Received
+tests/builds.node.test.ts > the macros and the flattener, with vite > the macros first > should refuse @bind on a public method of a trait that a library build expanded, with trait-field
+    AssertionError: expected '\u001b[31mBuild failed with 1 error:\…' to contain 'trait-field'
+    - Expected
+    + Received
+tests/builds.node.test.ts > the macros and the flattener, with vite > the macros first > should refuse @bind on a private method of a trait that a library build expanded, with trait-member
+    AssertionError: expected '\u001b[31mBuild failed with 1 error:\…' to contain 'trait-member'
+    - Expected
+    + Received
+tests/builds.node.test.ts > the macros and the flattener, with vite > the macros first > should refuse @bind in a component whose list has a trait with a constructor
+    AssertionError: expected '\u001b[31mBuild failed with 1 error:\…' to contain 'component-field'
+    - Expected
+    + Received
+tests/builds.node.test.ts > the macros and the flattener, with vite > the flattener first > should refuse @bind on a public method of a trait that a library build expanded, with trait-field
+    AssertionError: expected '\u001b[31mBuild failed with 1 error:\…' to contain 'trait-field'
+    - Expected
+    + Received
+tests/builds.node.test.ts > the macros and the flattener, with vite > the flattener first > should refuse @bind on a private method of a trait that a library build expanded, with trait-member
+    AssertionError: expected '\u001b[31mBuild failed with 1 error:\…' to contain 'trait-member'
+    - Expected
+    + Received
+tests/builds.node.test.ts > the macros and the flattener, with vite > the flattener first > should refuse @bind in a component whose list has a trait with a constructor
+    AssertionError: expected '\u001b[31mBuild failed with 1 error:\…' to contain 'component-field'
+    - Expected
+    + Received
+tests/builds.node.test.ts > the macros and the flattener, with tsdown > the flattener first > should expand and run @bind in a component that composes traits
+    AssertionError: promise rejected "Error: Build failed with 1 error:
+    [plugi… { errors: [ RolldownError: … { …(7) } ] }" instead of resolving
+        228|         const dir = await tree(TRAITS);
+tests/builds.node.test.ts > the macros and the flattener, with tsdown > the macros first > should refuse @bind on a public method of a trait that a library build expanded, with trait-field
+    AssertionError: expected 'Build failed with 1 error:\n\n[plugin…' to contain 'trait-field'
+    - Expected
+    + Received
+tests/builds.node.test.ts > the macros and the flattener, with tsdown > the macros first > should refuse @bind on a private method of a trait that a library build expanded, with trait-member
+    AssertionError: expected 'Build failed with 1 error:\n\n[plugin…' to contain 'trait-member'
+    - Expected
+    + Received
+tests/builds.node.test.ts > the macros and the flattener, with tsdown > the macros first > should refuse @bind in a component whose list has a trait with a constructor
+    AssertionError: expected 'Build failed with 1 error:\n\n[plugin…' to contain 'component-field'
+    - Expected
+    + Received
+tests/builds.node.test.ts > the macros and the flattener, with tsdown > the flattener first > should refuse @bind on a public method of a trait that a library build expanded, with trait-field
+    AssertionError: expected 'Build failed with 1 error:\n\n[plugin…' to contain 'trait-field'
+    - Expected
+    + Received
+tests/builds.node.test.ts > the macros and the flattener, with tsdown > the flattener first > should refuse @bind on a private method of a trait that a library build expanded, with trait-member
+    AssertionError: expected 'Build failed with 1 error:\n\n[plugin…' to contain 'trait-member'
+    - Expected
+    + Received
+tests/builds.node.test.ts > the macros and the flattener, with tsdown > the flattener first > should refuse @bind in a component whose list has a trait with a constructor
+    AssertionError: expected 'Build failed with 1 error:\n\n[plugin…' to contain 'component-field'
+    - Expected
+    + Received
+tests/builds.node.test.ts > the flattener reads a trait with its call macros expanded, with vite > the flattener first > should copy the expansion, and link the import that a macro adds, and run
+    AssertionError: promise rejected "Error: Build failed with 1 error:
+    [… { errors: [ RolldownError: … { …(7) } ] }" instead of resolving
+        746|         await expect(
+tests/builds.node.test.ts > the flattener reads a trait with its call macros expanded, with vite > the macros first > should fail with a call macro's diagnostic at the trait's file, line and column
+    AssertionError: expected '\u001b[31mBuild failed with 1 error:\…' to contain '[own-refusal] refused, at D:/a/materi…'
+    - Expected
+    + Received
+tests/builds.node.test.ts > the flattener reads a trait with its call macros expanded, with vite > the flattener first > should fail with a call macro's diagnostic at the trait's file, line and column
+    AssertionError: expected '\u001b[31mBuild failed with 1 error:\…' to contain '[own-refusal] refused, at D:/a/materi…'
+    - Expected
+    + Received
+tests/builds.node.test.ts > the flattener reads a trait with its call macros expanded, with tsdown > the flattener first > should copy the expansion, and link the import that a macro adds, and run
+    AssertionError: promise rejected "Error: Build failed with 1 error:
+    [plugi… { errors: [ RolldownError: … { …(7) } ] }" instead of resolving
+        746|         await expect(
+tests/builds.node.test.ts > the flattener reads a trait with its call macros expanded, with tsdown > the macros first > should fail with a call macro's diagnostic at the trait's file, line and column
+    AssertionError: expected 'Build failed with 1 error:\n\n[plugin…' to contain '[own-refusal] refused, at D:\a\materi…'
+    - Expected
+    + Received
+tests/builds.node.test.ts > the flattener reads a trait with its call macros expanded, with tsdown > the flattener first > should fail with a call macro's diagnostic at the trait's file, line and column
+    AssertionError: expected 'Build failed with 1 error:\n\n[plugin…' to contain '[own-refusal] refused, at D:\a\materi…'
+    - Expected
+    + Received
+tests/builds.node.test.ts > the flattener reads a module that it reads only for what it declares as written, with vite > the flattener first > should ask the host to resolve nothing for a module that a tuple alias names
+    AssertionError: promise rejected "Error: Build failed with 1 error:
+    [… { errors: [ RolldownError: … { …(7) } ] }" instead of resolving
+        828|             (values) => [values, spy.importers] as const,
+tests/builds.node.test.ts > the flattener reads a module that it reads only for what it declares as written, with tsdown > the flattener first > should ask the host to resolve nothing for a module that a tuple alias names
+    AssertionError: promise rejected "Error: Build failed with 1 error:
+    [plugi… { errors: [ RolldownError: … { …(7) } ] }" instead of resolving
+        828|             (values) => [values, spy.importers] as const,
+tests/builds.node.test.ts > the flattener on Vite's dev server, for a module that it reads only for what it declares > should leave the optimizer no new dependency after alias-consumer.ts is served
+    Unknown Error: trait-flattener (trait-list): Greeters isn't a tuple alias that can be read
+    3  |  import type { Greeters } from './declared.ts';
+    4  |
+tests/builds.node.test.ts > the flattener's diagnostic in a module whose macros it expanded, with vite > the macros first > should be at the place in the file as written, on a line of its own
+    AssertionError: expected '\u001b[31mBuild failed with 1 error:\…' to contain ', at D:/a/material-x/material-x/packa…'
+    - Expected
+    + Received
+tests/builds.node.test.ts > the flattener's diagnostic in a module whose macros it expanded, with vite > the macros first > should be at the place in the file as written, on the line of an accessor and of two macro calls
+    AssertionError: expected '\u001b[31mBuild failed with 1 error:\…' to contain ', at D:/a/material-x/material-x/packa…'
+    - Expected
+    + Received
+tests/builds.node.test.ts > the flattener's diagnostic in a module whose macros it expanded, with vite > the macros first > should be at the place in the file as written, in a macro's expansion, at the call
+    AssertionError: expected '\u001b[31mBuild failed with 1 error:\…' to contain ', at D:/a/material-x/material-x/packa…'
+    - Expected
+    + Received
+tests/builds.node.test.ts > the flattener's diagnostic in a module whose macros it expanded, with vite > the macros first > should be at the place in the file as written, of an @attribute that its lowering refuses, on a macro call's line
+    AssertionError: expected '\u001b[31mBuild failed with 1 error:\…' to contain ', at D:/a/material-x/material-x/packa…'
+    - Expected
+    + Received
+tests/builds.node.test.ts > the flattener's diagnostic in a module whose macros it expanded, with vite > the flattener first > should be at the place in the file as written, on a line of its own
+    AssertionError: expected '\u001b[31mBuild failed with 1 error:\…' to contain ', at D:/a/material-x/material-x/packa…'
+    - Expected
+    + Received
+tests/builds.node.test.ts > the flattener's diagnostic in a module whose macros it expanded, with vite > the flattener first > should be at the place in the file as written, on the line of an accessor and of two macro calls
+    AssertionError: expected '\u001b[31mBuild failed with 1 error:\…' to contain ', at D:/a/material-x/material-x/packa…'
+    - Expected
+    + Received
+tests/builds.node.test.ts > the flattener's diagnostic in a module whose macros it expanded, with vite > the flattener first > should be at the place in the file as written, in a macro's expansion, at the call
+    AssertionError: expected '\u001b[31mBuild failed with 1 error:\…' to contain ', at D:/a/material-x/material-x/packa…'
+    - Expected
+    + Received
+tests/builds.node.test.ts > the flattener's diagnostic in a module whose macros it expanded, with vite > the flattener first > should be at the place in the file as written, of an @attribute that its lowering refuses, on a macro call's line
+    AssertionError: expected '\u001b[31mBuild failed with 1 error:\…' to contain ', at D:/a/material-x/material-x/packa…'
+    - Expected
+    + Received
+tests/builds.node.test.ts > the flattener's diagnostic in a module whose macros it expanded, with tsdown > the macros first > should be at the place in the file as written, on a line of its own
+    AssertionError: expected 'Build failed with 1 error:\n\n[plugin…' to contain ', at D:\a\material-x\material-x\packa…'
+    - Expected
+    + Received
+tests/builds.node.test.ts > the flattener's diagnostic in a module whose macros it expanded, with tsdown > the macros first > should be at the place in the file as written, on the line of an accessor and of two macro calls
+    AssertionError: expected 'Build failed with 1 error:\n\n[plugin…' to contain ', at D:\a\material-x\material-x\packa…'
+    - Expected
+    + Received
+tests/builds.node.test.ts > the flattener's diagnostic in a module whose macros it expanded, with tsdown > the macros first > should be at the place in the file as written, in a macro's expansion, at the call
+    AssertionError: expected 'Build failed with 1 error:\n\n[plugin…' to contain ', at D:\a\material-x\material-x\packa…'
+    - Expected
+    + Received
+tests/builds.node.test.ts > the flattener's diagnostic in a module whose macros it expanded, with tsdown > the macros first > should be at the place in the file as written, of an @attribute that its lowering refuses, on a macro call's line
+    AssertionError: expected 'Build failed with 1 error:\n\n[plugin…' to contain ', at D:\a\material-x\material-x\packa…'
+    - Expected
+    + Received
+tests/builds.node.test.ts > the flattener's diagnostic in a module whose macros it expanded, with tsdown > the flattener first > should be at the place in the file as written, on a line of its own
+    AssertionError: expected 'Build failed with 1 error:\n\n[plugin…' to contain ', at D:\a\material-x\material-x\packa…'
+    - Expected
+    + Received
+tests/builds.node.test.ts > the flattener's diagnostic in a module whose macros it expanded, with tsdown > the flattener first > should be at the place in the file as written, on the line of an accessor and of two macro calls
+    AssertionError: expected 'Build failed with 1 error:\n\n[plugin…' to contain ', at D:\a\material-x\material-x\packa…'
+    - Expected
+    + Received
+tests/builds.node.test.ts > the flattener's diagnostic in a module whose macros it expanded, with tsdown > the flattener first > should be at the place in the file as written, in a macro's expansion, at the call
+    AssertionError: expected 'Build failed with 1 error:\n\n[plugin…' to contain ', at D:\a\material-x\material-x\packa…'
+    - Expected
+    + Received
+tests/builds.node.test.ts > the flattener's diagnostic in a module whose macros it expanded, with tsdown > the flattener first > should be at the place in the file as written, of an @attribute that its lowering refuses, on a macro call's line
+    AssertionError: expected 'Build failed with 1 error:\n\n[plugin…' to contain ', at D:\a\material-x\material-x\packa…'
+    - Expected
+    + Received
+tests/builds.node.test.ts > the flattener's diagnostic in a module that it reads as written, with vite > should be at the place in the file, the macros first
+    AssertionError: expected '\u001b[31mBuild failed with 1 error:\…' to contain ', at D:/a/material-x/material-x/packa…'
+    - Expected
+    + Received
+tests/builds.node.test.ts > the flattener's diagnostic in a module that it reads as written, with vite > should be at the place in the file, the flattener first
+    AssertionError: expected '\u001b[31mBuild failed with 1 error:\…' to contain ', at D:/a/material-x/material-x/packa…'
+    - Expected
+    + Received
+tests/builds.node.test.ts > the flattener's diagnostic in a module that it reads as written, with tsdown > should be at the place in the file, the macros first
+    AssertionError: expected 'Build failed with 1 error:\n\n[plugin…' to contain ', at D:\a\material-x\material-x\packa…'
+    - Expected
+    + Received
+tests/builds.node.test.ts > the flattener's diagnostic in a module that it reads as written, with tsdown > should be at the place in the file, the flattener first
+    AssertionError: expected 'Build failed with 1 error:\n\n[plugin…' to contain ', at D:\a\material-x\material-x\packa…'
+    - Expected
+    + Received
+tests/builds.node.test.ts > the flattener's error about the kind of a base's static, in a module whose macros it expanded, with vite (#942) > the macros first > should name the place in the file as written, for a refused type
+    AssertionError: expected '\u001b[31mBuild failed with 1 error:\…' to contain 'Base.names is declared as a tuple, wh…'
+    - Expected
+    + Received
+tests/builds.node.test.ts > the flattener's error about the kind of a base's static, in a module whose macros it expanded, with vite (#942) > the macros first > should name the place in the file as written, for a refused value
+    AssertionError: expected '\u001b[31mBuild failed with 1 error:\…' to contain 'Base.names has a value whose kind can…'
+    - Expected
+    + Received
+tests/builds.node.test.ts > the flattener's error about the kind of a base's static, in a module whose macros it expanded, with vite (#942) > the flattener first > should name the place in the file as written, for a refused type
+    AssertionError: expected '\u001b[31mBuild failed with 1 error:\…' to contain 'Base.names is declared as a tuple, wh…'
+    - Expected
+    + Received
+tests/builds.node.test.ts > the flattener's error about the kind of a base's static, in a module whose macros it expanded, with vite (#942) > the flattener first > should name the place in the file as written, for a refused value
+    AssertionError: expected '\u001b[31mBuild failed with 1 error:\…' to contain 'Base.names has a value whose kind can…'
+    - Expected
+    + Received
+tests/builds.node.test.ts > the flattener's error about the kind of a base's static, in a module whose macros it expanded, with tsdown (#942) > the macros first > should name the place in the file as written, for a refused type
+    AssertionError: expected 'Build failed with 1 error:\n\n[plugin…' to contain 'Base.names is declared as a tuple, wh…'
+    - Expected
+    + Received
+tests/builds.node.test.ts > the flattener's error about the kind of a base's static, in a module whose macros it expanded, with tsdown (#942) > the macros first > should name the place in the file as written, for a refused value
+    AssertionError: expected 'Build failed with 1 error:\n\n[plugin…' to contain 'Base.names has a value whose kind can…'
+    - Expected
+    + Received
+tests/builds.node.test.ts > the flattener's error about the kind of a base's static, in a module whose macros it expanded, with tsdown (#942) > the flattener first > should name the place in the file as written, for a refused type
+    AssertionError: expected 'Build failed with 1 error:\n\n[plugin…' to contain 'Base.names is declared as a tuple, wh…'
+    - Expected
+    + Received
+tests/builds.node.test.ts > the flattener's error about the kind of a base's static, in a module whose macros it expanded, with tsdown (#942) > the flattener first > should name the place in the file as written, for a refused value
+    AssertionError: expected 'Build failed with 1 error:\n\n[plugin…' to contain 'Base.names has a value whose kind can…'
+    - Expected
+    + Received
+tests/builds.node.test.ts > the flattener's error about the kind of a base's static in the component's module, the macros first (#942) > after accessors and macro calls > with vite > should print the line in the file as written, for a refused type
+    AssertionError: expected '\u001b[31mBuild failed with 1 error:\…' to contain 'D:/a/material-x/material-x/packages/m…'
+    - Expected
+    + Received
+tests/builds.node.test.ts > the flattener's error about the kind of a base's static in the component's module, the macros first (#942) > after accessors and macro calls > with vite > should print the line in the file as written, for a refused value
+    AssertionError: expected '\u001b[31mBuild failed with 1 error:\…' to contain 'D:/a/material-x/material-x/packages/m…'
+    - Expected
+    + Received
+tests/builds.node.test.ts > the flattener's error about the kind of a base's static in the component's module, the macros first (#942) > after accessors and macro calls > with tsdown > should print the line in the file as written, for a refused type
+    AssertionError: expected 'Build failed with 1 error:\n\n[plugin…' to contain 'D:\a\material-x\material-x\packages\m…'
+    - Expected
+    + Received
+tests/builds.node.test.ts > the flattener's error about the kind of a base's static in the component's module, the macros first (#942) > after accessors and macro calls > with tsdown > should print the line in the file as written, for a refused value
+    AssertionError: expected 'Build failed with 1 error:\n\n[plugin…' to contain 'D:\a\material-x\material-x\packages\m…'
+    - Expected
+    + Received
+tests/builds.node.test.ts > the flattener's error about the kind of a base's static in the component's module, the macros first (#942) > after accessors and macro calls > should have the line in the file as written on Vite's dev server, for a refused type
+    AssertionError: expected { …(7) } to match object { …(2) }
+    (5 matching properties omitted from actual)
+    - Expected
+tests/builds.node.test.ts > the flattener's error about the kind of a base's static in the component's module, the macros first (#942) > after accessors and macro calls > should have the line in the file as written on Vite's dev server, for a refused value
+    AssertionError: expected { …(7) } to match object { …(2) }
+    (5 matching properties omitted from actual)
+    - Expected
+tests/builds.node.test.ts > the flattener's error about the kind of a base's static in the component's module, the macros first (#942) > after a macro call alone > with vite > should print the line in the file as written, for a refused type
+    AssertionError: expected '\u001b[31mBuild failed with 1 error:\…' to contain 'D:/a/material-x/material-x/packages/m…'
+    - Expected
+    + Received
+tests/builds.node.test.ts > the flattener's error about the kind of a base's static in the component's module, the macros first (#942) > after a macro call alone > with vite > should print the line in the file as written, for a refused value
+    AssertionError: expected '\u001b[31mBuild failed with 1 error:\…' to contain 'D:/a/material-x/material-x/packages/m…'
+    - Expected
+    + Received
+tests/builds.node.test.ts > the flattener's error about the kind of a base's static in the component's module, the macros first (#942) > after a macro call alone > with tsdown > should print the line in the file as written, for a refused type
+    AssertionError: expected 'Build failed with 1 error:\n\n[plugin…' to contain 'D:\a\material-x\material-x\packages\m…'
+    - Expected
+    + Received
+tests/builds.node.test.ts > the flattener's error about the kind of a base's static in the component's module, the macros first (#942) > after a macro call alone > with tsdown > should print the line in the file as written, for a refused value
+    AssertionError: expected 'Build failed with 1 error:\n\n[plugin…' to contain 'D:\a\material-x\material-x\packages\m…'
+    - Expected
+    + Received
+tests/builds.node.test.ts > the flattener's error about the kind of a base's static in the component's module, the macros first (#942) > after a macro call alone > should have the line in the file as written on Vite's dev server, for a refused type
+    AssertionError: expected { …(7) } to match object { …(2) }
+    (5 matching properties omitted from actual)
+    - Expected
+tests/builds.node.test.ts > the flattener's error about the kind of a base's static in the component's module, the macros first (#942) > after a macro call alone > should have the line in the file as written on Vite's dev server, for a refused value
+    AssertionError: expected { …(7) } to match object { …(2) }
+    (5 matching properties omitted from actual)
+    - Expected
+tests/builds.node.test.ts > the flattener's error about the kind of a base's static in the component's module, the flattener first (#942) > after accessors and macro calls > with vite > should print the line in the file as written, for a refused type
+    AssertionError: expected '\u001b[31mBuild failed with 1 error:\…' to contain 'D:/a/material-x/material-x/packages/m…'
+    - Expected
+    + Received
+tests/builds.node.test.ts > the flattener's error about the kind of a base's static in the component's module, the flattener first (#942) > after accessors and macro calls > with vite > should print the line in the file as written, for a refused value
+    AssertionError: expected '\u001b[31mBuild failed with 1 error:\…' to contain 'D:/a/material-x/material-x/packages/m…'
+    - Expected
+    + Received
+tests/builds.node.test.ts > the flattener's error about the kind of a base's static in the component's module, the flattener first (#942) > after accessors and macro calls > with tsdown > should print the line in the file as written, for a refused type
+    AssertionError: expected 'Build failed with 1 error:\n\n[plugin…' to contain 'D:\a\material-x\material-x\packages\m…'
+    - Expected
+    + Received
+tests/builds.node.test.ts > the flattener's error about the kind of a base's static in the component's module, the flattener first (#942) > after accessors and macro calls > with tsdown > should print the line in the file as written, for a refused value
+    AssertionError: expected 'Build failed with 1 error:\n\n[plugin…' to contain 'D:\a\material-x\material-x\packages\m…'
+    - Expected
+    + Received
+tests/builds.node.test.ts > the flattener's error about the kind of a base's static in the component's module, the flattener first (#942) > after accessors and macro calls > should have the line in the file as written on Vite's dev server, for a refused type
+    AssertionError: expected { …(7) } to match object { …(2) }
+    (5 matching properties omitted from actual)
+    - Expected
+tests/builds.node.test.ts > the flattener's error about the kind of a base's static in the component's module, the flattener first (#942) > after accessors and macro calls > should have the line in the file as written on Vite's dev server, for a refused value
+    AssertionError: expected { …(7) } to match object { …(2) }
+    (5 matching properties omitted from actual)
+    - Expected
+tests/builds.node.test.ts > the flattener's error about the kind of a base's static in the component's module, the flattener first (#942) > after a macro call alone > with vite > should print the line in the file as written, for a refused type
+    AssertionError: expected '\u001b[31mBuild failed with 1 error:\…' to contain 'D:/a/material-x/material-x/packages/m…'
+    - Expected
+    + Received
+tests/builds.node.test.ts > the flattener's error about the kind of a base's static in the component's module, the flattener first (#942) > after a macro call alone > with vite > should print the line in the file as written, for a refused value
+    AssertionError: expected '\u001b[31mBuild failed with 1 error:\…' to contain 'D:/a/material-x/material-x/packages/m…'
+    - Expected
+    + Received
+tests/builds.node.test.ts > the flattener's error about the kind of a base's static in the component's module, the flattener first (#942) > after a macro call alone > with tsdown > should print the line in the file as written, for a refused type
+    AssertionError: expected 'Build failed with 1 error:\n\n[plugin…' to contain 'D:\a\material-x\material-x\packages\m…'
+    - Expected
+    + Received
+tests/builds.node.test.ts > the flattener's error about the kind of a base's static in the component's module, the flattener first (#942) > after a macro call alone > with tsdown > should print the line in the file as written, for a refused value
+    AssertionError: expected 'Build failed with 1 error:\n\n[plugin…' to contain 'D:\a\material-x\material-x\packages\m…'
+    - Expected
+    + Received
+tests/builds.node.test.ts > the flattener's error about the kind of a base's static in the component's module, the flattener first (#942) > after a macro call alone > should have the line in the file as written on Vite's dev server, for a refused type
+    AssertionError: expected { …(7) } to match object { …(2) }
+    (5 matching properties omitted from actual)
+    - Expected
+tests/builds.node.test.ts > the flattener's error about the kind of a base's static in the component's module, the flattener first (#942) > after a macro call alone > should have the line in the file as written on Vite's dev server, for a refused value
+    AssertionError: expected { …(7) } to match object { …(2) }
+    (5 matching properties omitted from actual)
+    - Expected
+tests/builds.node.test.ts > the flattener's error about the kind of a base's static on Vite's dev server, in a module whose macros it expanded (#942) > should name the place in the file as written, with no position in the component's module, for a refused type
+    AssertionError: expected [ …(3) ] to deeply equal [ …(3) ]
+    - Expected
+    + Received
+tests/builds.node.test.ts > the flattener's error about the kind of a base's static on Vite's dev server, in a module whose macros it expanded (#942) > should name the place in the file as written, with no position in the component's module, for a refused value
+    AssertionError: expected [ …(3) ] to deeply equal [ …(3) ]
+    - Expected
+    + Received
+tests/builds.node.test.ts > the flattener on Vite's dev server > should serve the component a new expansion of a trait's call after the call macro's module changes
+    Unknown Error: trait-flattener (trait-unresolved): trait Named can't be resolved
+    3  |  import type { Named } from './named.ts';
+    4  |
+tests/plugin.node.test.ts > where a macro may come from > should refuse a package under node_modules until allow names it
+    AssertionError: promise rejected "Error: the build succeeded" instead of resolving
+        283|     await expect(
+        284|       failure(buildWithVite(dir, 'main.ts', [macros()])),
+tests/plugin.node.test.ts > where a macro may come from > should refuse a package that a symlink into a store reaches
+    AssertionError: promise rejected "Error: the build succeeded" instead of resolving
+        298|     await expect(
+        299|       failure(buildWithVite(dir, 'main.ts', [macros()])),
+tests/plugin.node.test.ts > where a macro may come from > should judge an alias by the file that it resolves to
+    AssertionError: promise rejected "Error: the build succeeded" instead of resolving
+        322|     await expect(
+        323|       failure(buildWithVite(dir, 'other.ts', [macros()], alias)),
+tests/plugin.node.test.ts > where a macro may come from > should allow @ydinjs/macros's own macros from node_modules with allow empty
+    AssertionError: promise rejected "Error: the build succeeded" instead of resolving
+        352|     await expect(
+        353|       failure(buildWithVite(dir, 'other.ts', [macros()])),
+tests/plugin.node.test.ts > the dev server's dependency optimizer > should refuse a decorator macro of a dependency that allow doesn't name
+    AssertionError: promise rejected "Error: the build succeeded" instead of resolving
+        539|     await expect(
+        540|       failure(serve(dir, 'main.ts', [macros({ allow: [] })])),
+tests/plugin.node.test.ts > the dev server's dependency optimizer > should refuse a call of a name that the macro module of a dependency that allow doesn't name exports
+    AssertionError: promise rejected "Error: the build succeeded" instead of resolving
+        551|     await expect(
+        552|       failure(serve(dir, 'main.ts', [macros({ allow: [] })])),
+tests/plugin.node.test.ts > the dev server's dependency optimizer > should serve the optimizer's copy of a dependency as it bundled it, with the cache directory outside node_modules
+    Error: Failed to load url /@fsD:/a/material-x/material-x/packages/macros/tests/.fixtures/tree-bwTdQo/.cache/vite/deps/lib.js (resolved id: /@fsD:/a/material-x/material-x/packages/macros/tests/.fixtures/tree-bwTdQo/.cache/vite/deps/lib.js). Does the file exist?
+tests/plugin.node.test.ts > the dev server's dependency optimizer > should serve the optimizer's copy of a dependency as it bundled it, with the default cache directory
+    Error: Failed to load url /@fsD:/a/material-x/material-x/packages/macros/tests/.fixtures/tree-icmzKJ/node_modules/.vite/deps/lib.js (resolved id: /@fsD:/a/material-x/material-x/packages/macros/tests/.fixtures/tree-icmzKJ/node_modules/.vite/deps/lib.js). Does the file exist?
+tests/plugin.node.test.ts > a dependency's call macros > should refuse a call of a name that the macro module exports, with the package, without running it
+    AssertionError: promise rejected "Error: the build succeeded" instead of resolving
+        837|     await expect(
+        838|       failure(buildWithVite(dir, 'main.ts', [macros()])),
+tests/plugin.node.test.ts > a dependency's call macros > should refuse any call of the package when its macro module has export * from
+    AssertionError: promise rejected "Error: the build succeeded" instead of resolving
+        849|     await expect(
+        850|       failure(buildWithVite(dir, 'main.ts', [macros()])),
+tests/plugin.node.test.ts > where a macro may come from, with Vite's dev server (#979) > a call macro > should be refused with the package's name, and not run, in a dependency that allow doesn't name
+    AssertionError: promise rejected "Error: the build succeeded" instead of resolving
+        949|         const dir = await tree(installed());
+        950|

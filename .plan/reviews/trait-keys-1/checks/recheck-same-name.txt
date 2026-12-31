@@ -1,0 +1,325 @@
+# probes/recheck-same-name.ts.txt, with the plugin of 15eb3eb57 ("head"), of 3157b554c ("prev") and of ed73d0c24, main ("base"). rolldown 1.3.2, tsdown 0.23.7, Vite 8.4.0-beta.1, tsc 7.0.2.
+base rolldown str | one entry | compose in rolldown | ERR [PARSE_ERROR] Duplicated export '__mxflat_Made_make_e80f5078'
+base rolldown str | one entry | compose in vite | ERR [PARSE_ERROR] Duplicated export '__mxflat_Made_make_e80f5078'
+base rolldown str | one entry | component in rolldown | ERR [PARSE_ERROR] Duplicated export '__mxflat_Made_make_e80f5078'
+base rolldown str | one entry | component in vite | ERR [PARSE_ERROR] Duplicated export '__mxflat_Made_make_e80f5078'
+base rolldown str | shared chunk | compose in rolldown | ERR trait-flattener (trait-unresolved): Made isn't a class decorated @trait
+base rolldown str | shared chunk | compose in vite | ERR trait-flattener (trait-unresolved): Made isn't a class decorated @trait
+base rolldown str | shared chunk | component in rolldown | ERR [PARSE_ERROR] Identifier `__mxflat_Made_make_e80f5078` has already been declared
+base rolldown str | shared chunk | component in vite | ERR [PARSE_ERROR] Identifier `__mxflat_Made_make_e80f5078` has already been declared
+base rolldown str | the trait is an entry | compose in rolldown | ERR [PARSE_ERROR] Duplicated export '__mxflat_Made_make_e80f5078'
+base rolldown str | the trait is an entry | compose in vite | ERR [PARSE_ERROR] Duplicated export '__mxflat_Made_make_e80f5078'
+base rolldown str | the trait is an entry | component in rolldown | ERR [PARSE_ERROR] Duplicated export '__mxflat_Made_make_e80f5078'
+base rolldown str | the trait is an entry | component in vite | ERR [PARSE_ERROR] Duplicated export '__mxflat_Made_make_e80f5078'
+base rolldown arr | one entry | compose in rolldown | OK {"make":["b"],"hit":[1,1]}
+base rolldown arr | one entry | compose in vite | OK {"make":["b"],"hit":[1,1]}
+base rolldown arr | one entry | component in rolldown | OK [{"make":["a"],"hit":[1,1]},{"make":["b"],"hit":[1,1]}]
+base rolldown arr | one entry | component in vite | OK [{"make":["a"],"hit":[1,1]},{"make":["b"],"hit":[1,1]}]
+base rolldown arr | shared chunk | compose in rolldown | ERR trait-flattener (trait-unresolved): Made isn't a class decorated @trait
+base rolldown arr | shared chunk | compose in vite | ERR trait-flattener (trait-unresolved): Made isn't a class decorated @trait
+base rolldown arr | shared chunk | component in rolldown | OK [{"make":["a"],"hit":[1,1]},{"make":["b"],"hit":[1,1]}]
+base rolldown arr | shared chunk | component in vite | OK [{"make":["a"],"hit":[1,1]},{"make":["b"],"hit":[1,1]}]
+base rolldown arr | the trait is an entry | compose in rolldown | OK {"make":["b"],"hit":[1,1]}
+base rolldown arr | the trait is an entry | compose in vite | OK {"make":["b"],"hit":[1,1]}
+base rolldown arr | the trait is an entry | component in rolldown | OK {"make":["b"],"hit":[1,1]}
+base rolldown arr | the trait is an entry | component in vite | OK {"make":["b"],"hit":[1,1]}
+base rolldown mixed | one entry | compose in rolldown | ERR [PARSE_ERROR] Duplicated export '__mxflat_Made_make_e80f5078'
+base rolldown mixed | one entry | compose in vite | ERR [PARSE_ERROR] Duplicated export '__mxflat_Made_make_e80f5078'
+base rolldown mixed | one entry | component in rolldown | ERR [PARSE_ERROR] Duplicated export '__mxflat_Made_make_e80f5078'
+base rolldown mixed | one entry | component in vite | ERR [PARSE_ERROR] Duplicated export '__mxflat_Made_make_e80f5078'
+base rolldown mixed | shared chunk | compose in rolldown | ERR trait-flattener (trait-unresolved): Made isn't a class decorated @trait
+base rolldown mixed | shared chunk | compose in vite | ERR trait-flattener (trait-unresolved): Made isn't a class decorated @trait
+base rolldown mixed | shared chunk | component in rolldown | ERR [PARSE_ERROR] Identifier `__mxflat_Made_make_e80f5078` has already been declared
+base rolldown mixed | shared chunk | component in vite | ERR [PARSE_ERROR] Identifier `__mxflat_Made_make_e80f5078` has already been declared
+base rolldown mixed | the trait is an entry | compose in rolldown | ERR [PARSE_ERROR] Duplicated export '__mxflat_Made_make_e80f5078'
+base rolldown mixed | the trait is an entry | compose in vite | ERR [PARSE_ERROR] Duplicated export '__mxflat_Made_make_e80f5078'
+base rolldown mixed | the trait is an entry | component in rolldown | ERR [PARSE_ERROR] Duplicated export '__mxflat_Made_make_e80f5078'
+base rolldown mixed | the trait is an entry | component in vite | ERR [PARSE_ERROR] Duplicated export '__mxflat_Made_make_e80f5078'
+base tsdown str | one entry | compose in rolldown | ERR [PARSE_ERROR] Duplicated export '__mxflat_Made_make_e80f5078'
+base tsdown str | one entry | compose in vite | ERR [PARSE_ERROR] Duplicated export '__mxflat_Made_make_e80f5078'
+base tsdown str | one entry | component in rolldown | ERR [PARSE_ERROR] Duplicated export '__mxflat_Made_make_e80f5078'
+base tsdown str | one entry | component in vite | ERR [PARSE_ERROR] Duplicated export '__mxflat_Made_make_e80f5078'
+base tsdown str | shared chunk | compose in rolldown | ERR trait-flattener (trait-unresolved): Made isn't a class decorated @trait
+base tsdown str | shared chunk | compose in vite | ERR trait-flattener (trait-unresolved): Made isn't a class decorated @trait
+base tsdown str | shared chunk | component in rolldown | ERR [PARSE_ERROR] Identifier `__mxflat_Made_make_e80f5078` has already been declared
+base tsdown str | shared chunk | component in vite | ERR [PARSE_ERROR] Identifier `__mxflat_Made_make_e80f5078` has already been declared
+base tsdown str | the trait is an entry | compose in rolldown | ERR [PARSE_ERROR] Duplicated export '__mxflat_Made_make_e80f5078'
+base tsdown str | the trait is an entry | compose in vite | ERR [PARSE_ERROR] Duplicated export '__mxflat_Made_make_e80f5078'
+base tsdown str | the trait is an entry | component in rolldown | ERR [PARSE_ERROR] Duplicated export '__mxflat_Made_make_e80f5078'
+base tsdown str | the trait is an entry | component in vite | ERR [PARSE_ERROR] Duplicated export '__mxflat_Made_make_e80f5078'
+base tsdown arr | one entry | compose in rolldown | OK {"make":["b"],"hit":[1,1]}
+base tsdown arr | one entry | compose in vite | OK {"make":["b"],"hit":[1,1]}
+base tsdown arr | one entry | component in rolldown | OK [{"make":["a"],"hit":[1,1]},{"make":["b"],"hit":[1,1]}]
+base tsdown arr | one entry | component in vite | OK [{"make":["a"],"hit":[1,1]},{"make":["b"],"hit":[1,1]}]
+base tsdown arr | shared chunk | compose in rolldown | ERR trait-flattener (trait-unresolved): Made isn't a class decorated @trait
+base tsdown arr | shared chunk | compose in vite | ERR trait-flattener (trait-unresolved): Made isn't a class decorated @trait
+base tsdown arr | shared chunk | component in rolldown | OK [{"make":["a"],"hit":[1,1]},{"make":["b"],"hit":[1,1]}]
+base tsdown arr | shared chunk | component in vite | OK [{"make":["a"],"hit":[1,1]},{"make":["b"],"hit":[1,1]}]
+base tsdown arr | the trait is an entry | compose in rolldown | OK {"make":["b"],"hit":[1,1]}
+base tsdown arr | the trait is an entry | compose in vite | OK {"make":["b"],"hit":[1,1]}
+base tsdown arr | the trait is an entry | component in rolldown | OK {"make":["b"],"hit":[1,1]}
+base tsdown arr | the trait is an entry | component in vite | OK {"make":["b"],"hit":[1,1]}
+base tsdown mixed | one entry | compose in rolldown | ERR [PARSE_ERROR] Duplicated export '__mxflat_Made_make_e80f5078'
+base tsdown mixed | one entry | compose in vite | ERR [PARSE_ERROR] Duplicated export '__mxflat_Made_make_e80f5078'
+base tsdown mixed | one entry | component in rolldown | ERR [PARSE_ERROR] Duplicated export '__mxflat_Made_make_e80f5078'
+base tsdown mixed | one entry | component in vite | ERR [PARSE_ERROR] Duplicated export '__mxflat_Made_make_e80f5078'
+base tsdown mixed | shared chunk | compose in rolldown | ERR trait-flattener (trait-unresolved): Made isn't a class decorated @trait
+base tsdown mixed | shared chunk | compose in vite | ERR trait-flattener (trait-unresolved): Made isn't a class decorated @trait
+base tsdown mixed | shared chunk | component in rolldown | ERR [PARSE_ERROR] Identifier `__mxflat_Made_make_e80f5078` has already been declared
+base tsdown mixed | shared chunk | component in vite | ERR [PARSE_ERROR] Identifier `__mxflat_Made_make_e80f5078` has already been declared
+base tsdown mixed | the trait is an entry | compose in rolldown | ERR [PARSE_ERROR] Duplicated export '__mxflat_Made_make_e80f5078'
+base tsdown mixed | the trait is an entry | compose in vite | ERR [PARSE_ERROR] Duplicated export '__mxflat_Made_make_e80f5078'
+base tsdown mixed | the trait is an entry | component in rolldown | ERR [PARSE_ERROR] Duplicated export '__mxflat_Made_make_e80f5078'
+base tsdown mixed | the trait is an entry | component in vite | ERR [PARSE_ERROR] Duplicated export '__mxflat_Made_make_e80f5078'
+base vite str | one entry | compose in rolldown | ERR [PARSE_ERROR] Duplicated export '__mxflat_Made_make_e80f5078'
+base vite str | one entry | compose in vite | ERR [PARSE_ERROR] Duplicated export '__mxflat_Made_make_e80f5078'
+base vite str | one entry | component in rolldown | ERR [PARSE_ERROR] Duplicated export '__mxflat_Made_make_e80f5078'
+base vite str | one entry | component in vite | ERR [PARSE_ERROR] Duplicated export '__mxflat_Made_make_e80f5078'
+base vite str | shared chunk | compose in rolldown | ERR trait-flattener (trait-unresolved): Made isn't a class decorated @trait
+base vite str | shared chunk | compose in vite | ERR trait-flattener (trait-unresolved): Made isn't a class decorated @trait
+base vite str | shared chunk | component in rolldown | ERR [PARSE_ERROR] Identifier `__mxflat_Made_make_e80f5078` has already been declared
+base vite str | shared chunk | component in vite | ERR [PARSE_ERROR] Identifier `__mxflat_Made_make_e80f5078` has already been declared
+base vite str | the trait is an entry | compose in rolldown | ERR [PARSE_ERROR] Duplicated export '__mxflat_Made_make_e80f5078'
+base vite str | the trait is an entry | compose in vite | ERR [PARSE_ERROR] Duplicated export '__mxflat_Made_make_e80f5078'
+base vite str | the trait is an entry | component in rolldown | ERR [PARSE_ERROR] Duplicated export '__mxflat_Made_make_e80f5078'
+base vite str | the trait is an entry | component in vite | ERR [PARSE_ERROR] Duplicated export '__mxflat_Made_make_e80f5078'
+base vite arr | one entry | compose in rolldown | OK {"make":["b"],"hit":[1,1]}
+base vite arr | one entry | compose in vite | OK {"make":["b"],"hit":[1,1]}
+base vite arr | one entry | component in rolldown | OK [{"make":["a"],"hit":[1,1]},{"make":["b"],"hit":[1,1]}]
+base vite arr | one entry | component in vite | OK [{"make":["a"],"hit":[1,1]},{"make":["b"],"hit":[1,1]}]
+base vite arr | shared chunk | compose in rolldown | ERR trait-flattener (trait-unresolved): Made isn't a class decorated @trait
+base vite arr | shared chunk | compose in vite | ERR trait-flattener (trait-unresolved): Made isn't a class decorated @trait
+base vite arr | shared chunk | component in rolldown | OK [{"make":["a"],"hit":[1,1]},{"make":["b"],"hit":[1,1]}]
+base vite arr | shared chunk | component in vite | OK [{"make":["a"],"hit":[1,1]},{"make":["b"],"hit":[1,1]}]
+base vite arr | the trait is an entry | compose in rolldown | OK {"make":["b"],"hit":[1,1]}
+base vite arr | the trait is an entry | compose in vite | OK {"make":["b"],"hit":[1,1]}
+base vite arr | the trait is an entry | component in rolldown | OK {"make":["b"],"hit":[1,1]}
+base vite arr | the trait is an entry | component in vite | OK {"make":["b"],"hit":[1,1]}
+base vite mixed | one entry | compose in rolldown | ERR [PARSE_ERROR] Duplicated export '__mxflat_Made_make_e80f5078'
+base vite mixed | one entry | compose in vite | ERR [PARSE_ERROR] Duplicated export '__mxflat_Made_make_e80f5078'
+base vite mixed | one entry | component in rolldown | ERR [PARSE_ERROR] Duplicated export '__mxflat_Made_make_e80f5078'
+base vite mixed | one entry | component in vite | ERR [PARSE_ERROR] Duplicated export '__mxflat_Made_make_e80f5078'
+base vite mixed | shared chunk | compose in rolldown | ERR trait-flattener (trait-unresolved): Made isn't a class decorated @trait
+base vite mixed | shared chunk | compose in vite | ERR trait-flattener (trait-unresolved): Made isn't a class decorated @trait
+base vite mixed | shared chunk | component in rolldown | ERR [PARSE_ERROR] Identifier `__mxflat_Made_make_e80f5078` has already been declared
+base vite mixed | shared chunk | component in vite | ERR [PARSE_ERROR] Identifier `__mxflat_Made_make_e80f5078` has already been declared
+base vite mixed | the trait is an entry | compose in rolldown | ERR [PARSE_ERROR] Duplicated export '__mxflat_Made_make_e80f5078'
+base vite mixed | the trait is an entry | compose in vite | ERR [PARSE_ERROR] Duplicated export '__mxflat_Made_make_e80f5078'
+base vite mixed | the trait is an entry | component in rolldown | ERR [PARSE_ERROR] Duplicated export '__mxflat_Made_make_e80f5078'
+base vite mixed | the trait is an entry | component in vite | ERR [PARSE_ERROR] Duplicated export '__mxflat_Made_make_e80f5078'
+prev rolldown str | one entry | compose in rolldown | OK {"make":"b","hit":[1,1]}
+prev rolldown str | one entry | compose in vite | OK {"make":"b","hit":[1,1]}
+prev rolldown str | one entry | component in rolldown | OK [{"make":"a","hit":[1,1]},{"make":"b","hit":[1,1]}]
+prev rolldown str | one entry | component in vite | OK [{"make":"a","hit":[1,1]},{"make":"b","hit":[1,1]}]
+prev rolldown str | shared chunk | compose in rolldown | ERR trait-flattener (trait-unresolved): Made isn't a class decorated @trait
+prev rolldown str | shared chunk | compose in vite | ERR trait-flattener (trait-unresolved): Made isn't a class decorated @trait
+prev rolldown str | shared chunk | component in rolldown | ERR [PARSE_ERROR] Identifier `__mxflat_Made_make_e80f5078` has already been declared
+prev rolldown str | shared chunk | component in vite | ERR [PARSE_ERROR] Identifier `__mxflat_Made_make_e80f5078` has already been declared
+prev rolldown str | the trait is an entry | compose in rolldown | OK {"make":"b","hit":[1,1]}
+prev rolldown str | the trait is an entry | compose in vite | OK {"make":"b","hit":[1,1]}
+prev rolldown str | the trait is an entry | component in rolldown | OK {"make":"b","hit":[1,1]}
+prev rolldown str | the trait is an entry | component in vite | OK {"make":"b","hit":[1,1]}
+prev rolldown arr | one entry | compose in rolldown | OK {"make":["b"],"hit":[1,1]}
+prev rolldown arr | one entry | compose in vite | OK {"make":["b"],"hit":[1,1]}
+prev rolldown arr | one entry | component in rolldown | OK [{"make":["a"],"hit":[1,1]},{"make":["b"],"hit":[1,1]}]
+prev rolldown arr | one entry | component in vite | OK [{"make":["a"],"hit":[1,1]},{"make":["b"],"hit":[1,1]}]
+prev rolldown arr | shared chunk | compose in rolldown | ERR trait-flattener (trait-unresolved): Made isn't a class decorated @trait
+prev rolldown arr | shared chunk | compose in vite | ERR trait-flattener (trait-unresolved): Made isn't a class decorated @trait
+prev rolldown arr | shared chunk | component in rolldown | OK [{"make":["a"],"hit":[1,1]},{"make":["b"],"hit":[1,1]}]
+prev rolldown arr | shared chunk | component in vite | OK [{"make":["a"],"hit":[1,1]},{"make":["b"],"hit":[1,1]}]
+prev rolldown arr | the trait is an entry | compose in rolldown | OK {"make":["b"],"hit":[1,1]}
+prev rolldown arr | the trait is an entry | compose in vite | OK {"make":["b"],"hit":[1,1]}
+prev rolldown arr | the trait is an entry | component in rolldown | OK {"make":["b"],"hit":[1,1]}
+prev rolldown arr | the trait is an entry | component in vite | OK {"make":["b"],"hit":[1,1]}
+prev rolldown mixed | one entry | compose in rolldown | OK {"make":"b","n":2,"list":["b"],"o":{"b":"b"},"hit":[1,1]}
+prev rolldown mixed | one entry | compose in vite | OK {"make":"b","n":2,"list":["b"],"o":{"b":"b"},"hit":[1,1]}
+prev rolldown mixed | one entry | component in rolldown | OK [{"make":"a","n":1,"list":["a"],"o":{"a":"a"},"hit":[1,1]},{"make":"b","n":2,"list":["b"],"o":{"b":"b"},"hit":[1,1]}]
+prev rolldown mixed | one entry | component in vite | OK [{"make":"a","n":1,"list":["a"],"o":{"a":"a"},"hit":[1,1]},{"make":"b","n":2,"list":["b"],"o":{"b":"b"},"hit":[1,1]}]
+prev rolldown mixed | shared chunk | compose in rolldown | ERR trait-flattener (trait-unresolved): Made isn't a class decorated @trait
+prev rolldown mixed | shared chunk | compose in vite | ERR trait-flattener (trait-unresolved): Made isn't a class decorated @trait
+prev rolldown mixed | shared chunk | component in rolldown | ERR [PARSE_ERROR] Identifier `__mxflat_Made_make_e80f5078` has already been declared
+prev rolldown mixed | shared chunk | component in vite | ERR [PARSE_ERROR] Identifier `__mxflat_Made_make_e80f5078` has already been declared
+prev rolldown mixed | the trait is an entry | compose in rolldown | OK {"make":"b","n":2,"list":["b"],"o":{"b":"b"},"hit":[1,1]}
+prev rolldown mixed | the trait is an entry | compose in vite | OK {"make":"b","n":2,"list":["b"],"o":{"b":"b"},"hit":[1,1]}
+prev rolldown mixed | the trait is an entry | component in rolldown | OK {"make":"b","n":2,"list":["b"],"o":{"b":"b"},"hit":[1,1]}
+prev rolldown mixed | the trait is an entry | component in vite | OK {"make":"b","n":2,"list":["b"],"o":{"b":"b"},"hit":[1,1]}
+prev tsdown str | one entry | compose in rolldown | OK {"make":"b","hit":[1,1]}
+prev tsdown str | one entry | compose in vite | OK {"make":"b","hit":[1,1]}
+prev tsdown str | one entry | component in rolldown | OK [{"make":"a","hit":[1,1]},{"make":"b","hit":[1,1]}]
+prev tsdown str | one entry | component in vite | OK [{"make":"a","hit":[1,1]},{"make":"b","hit":[1,1]}]
+prev tsdown str | shared chunk | compose in rolldown | ERR trait-flattener (trait-unresolved): Made isn't a class decorated @trait
+prev tsdown str | shared chunk | compose in vite | ERR trait-flattener (trait-unresolved): Made isn't a class decorated @trait
+prev tsdown str | shared chunk | component in rolldown | ERR [PARSE_ERROR] Identifier `__mxflat_Made_make_e80f5078` has already been declared
+prev tsdown str | shared chunk | component in vite | ERR [PARSE_ERROR] Identifier `__mxflat_Made_make_e80f5078` has already been declared
+prev tsdown str | the trait is an entry | compose in rolldown | OK {"make":"b","hit":[1,1]}
+prev tsdown str | the trait is an entry | compose in vite | OK {"make":"b","hit":[1,1]}
+prev tsdown str | the trait is an entry | component in rolldown | OK {"make":"b","hit":[1,1]}
+prev tsdown str | the trait is an entry | component in vite | OK {"make":"b","hit":[1,1]}
+prev tsdown arr | one entry | compose in rolldown | OK {"make":["b"],"hit":[1,1]}
+prev tsdown arr | one entry | compose in vite | OK {"make":["b"],"hit":[1,1]}
+prev tsdown arr | one entry | component in rolldown | OK [{"make":["a"],"hit":[1,1]},{"make":["b"],"hit":[1,1]}]
+prev tsdown arr | one entry | component in vite | OK [{"make":["a"],"hit":[1,1]},{"make":["b"],"hit":[1,1]}]
+prev tsdown arr | shared chunk | compose in rolldown | ERR trait-flattener (trait-unresolved): Made isn't a class decorated @trait
+prev tsdown arr | shared chunk | compose in vite | ERR trait-flattener (trait-unresolved): Made isn't a class decorated @trait
+prev tsdown arr | shared chunk | component in rolldown | OK [{"make":["a"],"hit":[1,1]},{"make":["b"],"hit":[1,1]}]
+prev tsdown arr | shared chunk | component in vite | OK [{"make":["a"],"hit":[1,1]},{"make":["b"],"hit":[1,1]}]
+prev tsdown arr | the trait is an entry | compose in rolldown | OK {"make":["b"],"hit":[1,1]}
+prev tsdown arr | the trait is an entry | compose in vite | OK {"make":["b"],"hit":[1,1]}
+prev tsdown arr | the trait is an entry | component in rolldown | OK {"make":["b"],"hit":[1,1]}
+prev tsdown arr | the trait is an entry | component in vite | OK {"make":["b"],"hit":[1,1]}
+prev tsdown mixed | one entry | compose in rolldown | OK {"make":"b","n":2,"list":["b"],"o":{"b":"b"},"hit":[1,1]}
+prev tsdown mixed | one entry | compose in vite | OK {"make":"b","n":2,"list":["b"],"o":{"b":"b"},"hit":[1,1]}
+prev tsdown mixed | one entry | component in rolldown | OK [{"make":"a","n":1,"list":["a"],"o":{"a":"a"},"hit":[1,1]},{"make":"b","n":2,"list":["b"],"o":{"b":"b"},"hit":[1,1]}]
+prev tsdown mixed | one entry | component in vite | OK [{"make":"a","n":1,"list":["a"],"o":{"a":"a"},"hit":[1,1]},{"make":"b","n":2,"list":["b"],"o":{"b":"b"},"hit":[1,1]}]
+prev tsdown mixed | shared chunk | compose in rolldown | ERR trait-flattener (trait-unresolved): Made isn't a class decorated @trait
+prev tsdown mixed | shared chunk | compose in vite | ERR trait-flattener (trait-unresolved): Made isn't a class decorated @trait
+prev tsdown mixed | shared chunk | component in rolldown | ERR [PARSE_ERROR] Identifier `__mxflat_Made_make_e80f5078` has already been declared
+prev tsdown mixed | shared chunk | component in vite | ERR [PARSE_ERROR] Identifier `__mxflat_Made_make_e80f5078` has already been declared
+prev tsdown mixed | the trait is an entry | compose in rolldown | OK {"make":"b","n":2,"list":["b"],"o":{"b":"b"},"hit":[1,1]}
+prev tsdown mixed | the trait is an entry | compose in vite | OK {"make":"b","n":2,"list":["b"],"o":{"b":"b"},"hit":[1,1]}
+prev tsdown mixed | the trait is an entry | component in rolldown | OK {"make":"b","n":2,"list":["b"],"o":{"b":"b"},"hit":[1,1]}
+prev tsdown mixed | the trait is an entry | component in vite | OK {"make":"b","n":2,"list":["b"],"o":{"b":"b"},"hit":[1,1]}
+prev vite str | one entry | compose in rolldown | OK {"make":"b","hit":[1,1]}
+prev vite str | one entry | compose in vite | OK {"make":"b","hit":[1,1]}
+prev vite str | one entry | component in rolldown | OK [{"make":"a","hit":[1,1]},{"make":"b","hit":[1,1]}]
+prev vite str | one entry | component in vite | OK [{"make":"a","hit":[1,1]},{"make":"b","hit":[1,1]}]
+prev vite str | shared chunk | compose in rolldown | ERR trait-flattener (trait-unresolved): Made isn't a class decorated @trait
+prev vite str | shared chunk | compose in vite | ERR trait-flattener (trait-unresolved): Made isn't a class decorated @trait
+prev vite str | shared chunk | component in rolldown | ERR [PARSE_ERROR] Identifier `__mxflat_Made_make_e80f5078` has already been declared
+prev vite str | shared chunk | component in vite | ERR [PARSE_ERROR] Identifier `__mxflat_Made_make_e80f5078` has already been declared
+prev vite str | the trait is an entry | compose in rolldown | OK {"make":"b","hit":[1,1]}
+prev vite str | the trait is an entry | compose in vite | OK {"make":"b","hit":[1,1]}
+prev vite str | the trait is an entry | component in rolldown | OK {"make":"b","hit":[1,1]}
+prev vite str | the trait is an entry | component in vite | OK {"make":"b","hit":[1,1]}
+prev vite arr | one entry | compose in rolldown | OK {"make":["b"],"hit":[1,1]}
+prev vite arr | one entry | compose in vite | OK {"make":["b"],"hit":[1,1]}
+prev vite arr | one entry | component in rolldown | OK [{"make":["a"],"hit":[1,1]},{"make":["b"],"hit":[1,1]}]
+prev vite arr | one entry | component in vite | OK [{"make":["a"],"hit":[1,1]},{"make":["b"],"hit":[1,1]}]
+prev vite arr | shared chunk | compose in rolldown | ERR trait-flattener (trait-unresolved): Made isn't a class decorated @trait
+prev vite arr | shared chunk | compose in vite | ERR trait-flattener (trait-unresolved): Made isn't a class decorated @trait
+prev vite arr | shared chunk | component in rolldown | OK [{"make":["a"],"hit":[1,1]},{"make":["b"],"hit":[1,1]}]
+prev vite arr | shared chunk | component in vite | OK [{"make":["a"],"hit":[1,1]},{"make":["b"],"hit":[1,1]}]
+prev vite arr | the trait is an entry | compose in rolldown | OK {"make":["b"],"hit":[1,1]}
+prev vite arr | the trait is an entry | compose in vite | OK {"make":["b"],"hit":[1,1]}
+prev vite arr | the trait is an entry | component in rolldown | OK {"make":["b"],"hit":[1,1]}
+prev vite arr | the trait is an entry | component in vite | OK {"make":["b"],"hit":[1,1]}
+prev vite mixed | one entry | compose in rolldown | OK {"make":"b","n":2,"list":["b"],"o":{"b":"b"},"hit":[1,1]}
+prev vite mixed | one entry | compose in vite | OK {"make":"b","n":2,"list":["b"],"o":{"b":"b"},"hit":[1,1]}
+prev vite mixed | one entry | component in rolldown | OK [{"make":"a","n":1,"list":["a"],"o":{"a":"a"},"hit":[1,1]},{"make":"b","n":2,"list":["b"],"o":{"b":"b"},"hit":[1,1]}]
+prev vite mixed | one entry | component in vite | OK [{"make":"a","n":1,"list":["a"],"o":{"a":"a"},"hit":[1,1]},{"make":"b","n":2,"list":["b"],"o":{"b":"b"},"hit":[1,1]}]
+prev vite mixed | shared chunk | compose in rolldown | ERR trait-flattener (trait-unresolved): Made isn't a class decorated @trait
+prev vite mixed | shared chunk | compose in vite | ERR trait-flattener (trait-unresolved): Made isn't a class decorated @trait
+prev vite mixed | shared chunk | component in rolldown | ERR [PARSE_ERROR] Identifier `__mxflat_Made_make_e80f5078` has already been declared
+prev vite mixed | shared chunk | component in vite | ERR [PARSE_ERROR] Identifier `__mxflat_Made_make_e80f5078` has already been declared
+prev vite mixed | the trait is an entry | compose in rolldown | OK {"make":"b","n":2,"list":["b"],"o":{"b":"b"},"hit":[1,1]}
+prev vite mixed | the trait is an entry | compose in vite | OK {"make":"b","n":2,"list":["b"],"o":{"b":"b"},"hit":[1,1]}
+prev vite mixed | the trait is an entry | component in rolldown | OK {"make":"b","n":2,"list":["b"],"o":{"b":"b"},"hit":[1,1]}
+prev vite mixed | the trait is an entry | component in vite | OK {"make":"b","n":2,"list":["b"],"o":{"b":"b"},"hit":[1,1]}
+head rolldown str | one entry | compose in rolldown | OK {"make":"b","hit":[1,1]}
+head rolldown str | one entry | compose in vite | OK {"make":"b","hit":[1,1]}
+head rolldown str | one entry | component in rolldown | OK [{"make":"a","hit":[1,1]},{"make":"b","hit":[1,1]}]
+head rolldown str | one entry | component in vite | OK [{"make":"a","hit":[1,1]},{"make":"b","hit":[1,1]}]
+head rolldown str | shared chunk | compose in rolldown | ERR trait-flattener (trait-unresolved): Made isn't a class decorated @trait
+head rolldown str | shared chunk | compose in vite | ERR trait-flattener (trait-unresolved): Made isn't a class decorated @trait
+head rolldown str | shared chunk | component in rolldown | OK [{"make":"a","hit":[1,1]},{"make":"b","hit":[1,1]}]
+head rolldown str | shared chunk | component in vite | OK [{"make":"a","hit":[1,1]},{"make":"b","hit":[1,1]}]
+head rolldown str | the trait is an entry | compose in rolldown | OK {"make":"b","hit":[1,1]}
+head rolldown str | the trait is an entry | compose in vite | OK {"make":"b","hit":[1,1]}
+head rolldown str | the trait is an entry | component in rolldown | OK {"make":"b","hit":[1,1]}
+head rolldown str | the trait is an entry | component in vite | OK {"make":"b","hit":[1,1]}
+head rolldown arr | one entry | compose in rolldown | OK {"make":["b"],"hit":[1,1]}
+head rolldown arr | one entry | compose in vite | OK {"make":["b"],"hit":[1,1]}
+head rolldown arr | one entry | component in rolldown | OK [{"make":["a"],"hit":[1,1]},{"make":["b"],"hit":[1,1]}]
+head rolldown arr | one entry | component in vite | OK [{"make":["a"],"hit":[1,1]},{"make":["b"],"hit":[1,1]}]
+head rolldown arr | shared chunk | compose in rolldown | ERR trait-flattener (trait-unresolved): Made isn't a class decorated @trait
+head rolldown arr | shared chunk | compose in vite | ERR trait-flattener (trait-unresolved): Made isn't a class decorated @trait
+head rolldown arr | shared chunk | component in rolldown | OK [{"make":["a"],"hit":[1,1]},{"make":["b"],"hit":[1,1]}]
+head rolldown arr | shared chunk | component in vite | OK [{"make":["a"],"hit":[1,1]},{"make":["b"],"hit":[1,1]}]
+head rolldown arr | the trait is an entry | compose in rolldown | OK {"make":["b"],"hit":[1,1]}
+head rolldown arr | the trait is an entry | compose in vite | OK {"make":["b"],"hit":[1,1]}
+head rolldown arr | the trait is an entry | component in rolldown | OK {"make":["b"],"hit":[1,1]}
+head rolldown arr | the trait is an entry | component in vite | OK {"make":["b"],"hit":[1,1]}
+head rolldown mixed | one entry | compose in rolldown | OK {"make":"b","n":2,"list":["b"],"o":{"b":"b"},"hit":[1,1]}
+head rolldown mixed | one entry | compose in vite | OK {"make":"b","n":2,"list":["b"],"o":{"b":"b"},"hit":[1,1]}
+head rolldown mixed | one entry | component in rolldown | OK [{"make":"a","n":1,"list":["a"],"o":{"a":"a"},"hit":[1,1]},{"make":"b","n":2,"list":["b"],"o":{"b":"b"},"hit":[1,1]}]
+head rolldown mixed | one entry | component in vite | OK [{"make":"a","n":1,"list":["a"],"o":{"a":"a"},"hit":[1,1]},{"make":"b","n":2,"list":["b"],"o":{"b":"b"},"hit":[1,1]}]
+head rolldown mixed | shared chunk | compose in rolldown | ERR trait-flattener (trait-unresolved): Made isn't a class decorated @trait
+head rolldown mixed | shared chunk | compose in vite | ERR trait-flattener (trait-unresolved): Made isn't a class decorated @trait
+head rolldown mixed | shared chunk | component in rolldown | OK [{"make":"a","n":1,"list":["a"],"o":{"a":"a"},"hit":[1,1]},{"make":"b","n":2,"list":["b"],"o":{"b":"b"},"hit":[1,1]}]
+head rolldown mixed | shared chunk | component in vite | OK [{"make":"a","n":1,"list":["a"],"o":{"a":"a"},"hit":[1,1]},{"make":"b","n":2,"list":["b"],"o":{"b":"b"},"hit":[1,1]}]
+head rolldown mixed | the trait is an entry | compose in rolldown | OK {"make":"b","n":2,"list":["b"],"o":{"b":"b"},"hit":[1,1]}
+head rolldown mixed | the trait is an entry | compose in vite | OK {"make":"b","n":2,"list":["b"],"o":{"b":"b"},"hit":[1,1]}
+head rolldown mixed | the trait is an entry | component in rolldown | OK {"make":"b","n":2,"list":["b"],"o":{"b":"b"},"hit":[1,1]}
+head rolldown mixed | the trait is an entry | component in vite | OK {"make":"b","n":2,"list":["b"],"o":{"b":"b"},"hit":[1,1]}
+head tsdown str | one entry | compose in rolldown | OK {"make":"b","hit":[1,1]}
+head tsdown str | one entry | compose in vite | OK {"make":"b","hit":[1,1]}
+head tsdown str | one entry | component in rolldown | OK [{"make":"a","hit":[1,1]},{"make":"b","hit":[1,1]}]
+head tsdown str | one entry | component in vite | OK [{"make":"a","hit":[1,1]},{"make":"b","hit":[1,1]}]
+head tsdown str | shared chunk | compose in rolldown | ERR trait-flattener (trait-unresolved): Made isn't a class decorated @trait
+head tsdown str | shared chunk | compose in vite | ERR trait-flattener (trait-unresolved): Made isn't a class decorated @trait
+head tsdown str | shared chunk | component in rolldown | OK [{"make":"a","hit":[1,1]},{"make":"b","hit":[1,1]}]
+head tsdown str | shared chunk | component in vite | OK [{"make":"a","hit":[1,1]},{"make":"b","hit":[1,1]}]
+head tsdown str | the trait is an entry | compose in rolldown | OK {"make":"b","hit":[1,1]}
+head tsdown str | the trait is an entry | compose in vite | OK {"make":"b","hit":[1,1]}
+head tsdown str | the trait is an entry | component in rolldown | OK {"make":"b","hit":[1,1]}
+head tsdown str | the trait is an entry | component in vite | OK {"make":"b","hit":[1,1]}
+head tsdown arr | one entry | compose in rolldown | OK {"make":["b"],"hit":[1,1]}
+head tsdown arr | one entry | compose in vite | OK {"make":["b"],"hit":[1,1]}
+head tsdown arr | one entry | component in rolldown | OK [{"make":["a"],"hit":[1,1]},{"make":["b"],"hit":[1,1]}]
+head tsdown arr | one entry | component in vite | OK [{"make":["a"],"hit":[1,1]},{"make":["b"],"hit":[1,1]}]
+head tsdown arr | shared chunk | compose in rolldown | ERR trait-flattener (trait-unresolved): Made isn't a class decorated @trait
+head tsdown arr | shared chunk | compose in vite | ERR trait-flattener (trait-unresolved): Made isn't a class decorated @trait
+head tsdown arr | shared chunk | component in rolldown | OK [{"make":["a"],"hit":[1,1]},{"make":["b"],"hit":[1,1]}]
+head tsdown arr | shared chunk | component in vite | OK [{"make":["a"],"hit":[1,1]},{"make":["b"],"hit":[1,1]}]
+head tsdown arr | the trait is an entry | compose in rolldown | OK {"make":["b"],"hit":[1,1]}
+head tsdown arr | the trait is an entry | compose in vite | OK {"make":["b"],"hit":[1,1]}
+head tsdown arr | the trait is an entry | component in rolldown | OK {"make":["b"],"hit":[1,1]}
+head tsdown arr | the trait is an entry | component in vite | OK {"make":["b"],"hit":[1,1]}
+head tsdown mixed | one entry | compose in rolldown | OK {"make":"b","n":2,"list":["b"],"o":{"b":"b"},"hit":[1,1]}
+head tsdown mixed | one entry | compose in vite | OK {"make":"b","n":2,"list":["b"],"o":{"b":"b"},"hit":[1,1]}
+head tsdown mixed | one entry | component in rolldown | OK [{"make":"a","n":1,"list":["a"],"o":{"a":"a"},"hit":[1,1]},{"make":"b","n":2,"list":["b"],"o":{"b":"b"},"hit":[1,1]}]
+head tsdown mixed | one entry | component in vite | OK [{"make":"a","n":1,"list":["a"],"o":{"a":"a"},"hit":[1,1]},{"make":"b","n":2,"list":["b"],"o":{"b":"b"},"hit":[1,1]}]
+head tsdown mixed | shared chunk | compose in rolldown | ERR trait-flattener (trait-unresolved): Made isn't a class decorated @trait
+head tsdown mixed | shared chunk | compose in vite | ERR trait-flattener (trait-unresolved): Made isn't a class decorated @trait
+head tsdown mixed | shared chunk | component in rolldown | OK [{"make":"a","n":1,"list":["a"],"o":{"a":"a"},"hit":[1,1]},{"make":"b","n":2,"list":["b"],"o":{"b":"b"},"hit":[1,1]}]
+head tsdown mixed | shared chunk | component in vite | OK [{"make":"a","n":1,"list":["a"],"o":{"a":"a"},"hit":[1,1]},{"make":"b","n":2,"list":["b"],"o":{"b":"b"},"hit":[1,1]}]
+head tsdown mixed | the trait is an entry | compose in rolldown | OK {"make":"b","n":2,"list":["b"],"o":{"b":"b"},"hit":[1,1]}
+head tsdown mixed | the trait is an entry | compose in vite | OK {"make":"b","n":2,"list":["b"],"o":{"b":"b"},"hit":[1,1]}
+head tsdown mixed | the trait is an entry | component in rolldown | OK {"make":"b","n":2,"list":["b"],"o":{"b":"b"},"hit":[1,1]}
+head tsdown mixed | the trait is an entry | component in vite | OK {"make":"b","n":2,"list":["b"],"o":{"b":"b"},"hit":[1,1]}
+head vite str | one entry | compose in rolldown | OK {"make":"b","hit":[1,1]}
+head vite str | one entry | compose in vite | OK {"make":"b","hit":[1,1]}
+head vite str | one entry | component in rolldown | OK [{"make":"a","hit":[1,1]},{"make":"b","hit":[1,1]}]
+head vite str | one entry | component in vite | OK [{"make":"a","hit":[1,1]},{"make":"b","hit":[1,1]}]
+head vite str | shared chunk | compose in rolldown | ERR trait-flattener (trait-unresolved): Made isn't a class decorated @trait
+head vite str | shared chunk | compose in vite | ERR trait-flattener (trait-unresolved): Made isn't a class decorated @trait
+head vite str | shared chunk | component in rolldown | OK [{"make":"a","hit":[1,1]},{"make":"b","hit":[1,1]}]
+head vite str | shared chunk | component in vite | OK [{"make":"a","hit":[1,1]},{"make":"b","hit":[1,1]}]
+head vite str | the trait is an entry | compose in rolldown | OK {"make":"b","hit":[1,1]}
+head vite str | the trait is an entry | compose in vite | OK {"make":"b","hit":[1,1]}
+head vite str | the trait is an entry | component in rolldown | OK {"make":"b","hit":[1,1]}
+head vite str | the trait is an entry | component in vite | OK {"make":"b","hit":[1,1]}
+head vite arr | one entry | compose in rolldown | OK {"make":["b"],"hit":[1,1]}
+head vite arr | one entry | compose in vite | OK {"make":["b"],"hit":[1,1]}
+head vite arr | one entry | component in rolldown | OK [{"make":["a"],"hit":[1,1]},{"make":["b"],"hit":[1,1]}]
+head vite arr | one entry | component in vite | OK [{"make":["a"],"hit":[1,1]},{"make":["b"],"hit":[1,1]}]
+head vite arr | shared chunk | compose in rolldown | ERR trait-flattener (trait-unresolved): Made isn't a class decorated @trait
+head vite arr | shared chunk | compose in vite | ERR trait-flattener (trait-unresolved): Made isn't a class decorated @trait
+head vite arr | shared chunk | component in rolldown | OK [{"make":["a"],"hit":[1,1]},{"make":["b"],"hit":[1,1]}]
+head vite arr | shared chunk | component in vite | OK [{"make":["a"],"hit":[1,1]},{"make":["b"],"hit":[1,1]}]
+head vite arr | the trait is an entry | compose in rolldown | OK {"make":["b"],"hit":[1,1]}
+head vite arr | the trait is an entry | compose in vite | OK {"make":["b"],"hit":[1,1]}
+head vite arr | the trait is an entry | component in rolldown | OK {"make":["b"],"hit":[1,1]}
+head vite arr | the trait is an entry | component in vite | OK {"make":["b"],"hit":[1,1]}
+head vite mixed | one entry | compose in rolldown | OK {"make":"b","n":2,"list":["b"],"o":{"b":"b"},"hit":[1,1]}
+head vite mixed | one entry | compose in vite | OK {"make":"b","n":2,"list":["b"],"o":{"b":"b"},"hit":[1,1]}
+head vite mixed | one entry | component in rolldown | OK [{"make":"a","n":1,"list":["a"],"o":{"a":"a"},"hit":[1,1]},{"make":"b","n":2,"list":["b"],"o":{"b":"b"},"hit":[1,1]}]
+head vite mixed | one entry | component in vite | OK [{"make":"a","n":1,"list":["a"],"o":{"a":"a"},"hit":[1,1]},{"make":"b","n":2,"list":["b"],"o":{"b":"b"},"hit":[1,1]}]
+head vite mixed | shared chunk | compose in rolldown | ERR trait-flattener (trait-unresolved): Made isn't a class decorated @trait
+head vite mixed | shared chunk | compose in vite | ERR trait-flattener (trait-unresolved): Made isn't a class decorated @trait
+head vite mixed | shared chunk | component in rolldown | OK [{"make":"a","n":1,"list":["a"],"o":{"a":"a"},"hit":[1,1]},{"make":"b","n":2,"list":["b"],"o":{"b":"b"},"hit":[1,1]}]
+head vite mixed | shared chunk | component in vite | OK [{"make":"a","n":1,"list":["a"],"o":{"a":"a"},"hit":[1,1]},{"make":"b","n":2,"list":["b"],"o":{"b":"b"},"hit":[1,1]}]
+head vite mixed | the trait is an entry | compose in rolldown | OK {"make":"b","n":2,"list":["b"],"o":{"b":"b"},"hit":[1,1]}
+head vite mixed | the trait is an entry | compose in vite | OK {"make":"b","n":2,"list":["b"],"o":{"b":"b"},"hit":[1,1]}
+head vite mixed | the trait is an entry | component in rolldown | OK {"make":"b","n":2,"list":["b"],"o":{"b":"b"},"hit":[1,1]}
+head vite mixed | the trait is an entry | component in vite | OK {"make":"b","n":2,"list":["b"],"o":{"b":"b"},"hit":[1,1]}

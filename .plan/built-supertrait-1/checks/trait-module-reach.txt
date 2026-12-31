@@ -1,0 +1,125 @@
+# probes/trait-module-reach.ts.txt, on Linux, 2026-12-23, with rolldown and tsdown, by the architect at 88c0ae213.
+# Described has describe() and names, and the trait Over composes it. The component composes Over, except in the last form.
+# Each form gives the package's files, the lines that say where the two classes are, and the component with the package bundled and external.
+## core bundled, entries traits and composed (the finding)
+files: composed.d.ts composed.js composition-C2IQ-moq.js traits-DJb8mRnI.d.ts traits.d.ts traits.js
+  composed.d.ts: import { i as Composed, r as Bound, t as Described } from "./traits-DJb8mRnI.js";
+  composed.d.ts: export declare class Over extends TOver {
+  composed.d.ts: export {};
+  composed.js: import { n as compose, t as bound } from "./composition-C2IQ-moq.js";
+  composed.js: export { $over, Over };
+  traits-DJb8mRnI.d.ts: declare class Described extends TBase {
+  traits-DJb8mRnI.d.ts: export { Composed as i, List as n, Bound as r, Described as t };
+  traits.d.ts: import { n as List, t as Described } from "./traits-DJb8mRnI.js";
+  traits.d.ts: export { Described, List };
+  traits.js: import { t as bound } from "./composition-C2IQ-moq.js";
+  traits.js: export { $described, Described, __mxflat_Described_names_227c9ebb };
+bundled | fails: trait-flattener (trait-unresolved): trait Described can't be resolved from <dir>/node_modules/published/composed.js
+external | fails: trait-flattener (trait-unresolved): trait Described can't be resolved from <dir>/node_modules/published/composed.js
+
+## core external, entries traits and composed
+files: composed.d.ts composed.js traits.d.ts traits.js
+  composed.d.ts: import { Described } from "./traits.js";
+  composed.d.ts: import { Bound, Composed } from "@ydinjs/core/traits/composition.js";
+  composed.d.ts: export declare class Over extends TOver {
+  composed.d.ts: export {};
+  composed.js: import { bound, compose } from "@ydinjs/core/traits/composition.js";
+  composed.js: export { $over, Over };
+  traits.d.ts: import { Bound } from "@ydinjs/core/traits/composition.js";
+  traits.d.ts: export declare class Described extends TBase {
+  traits.d.ts: export {};
+  traits.js: import { bound } from "@ydinjs/core/traits/composition.js";
+  traits.js: export { $described, Described, __mxflat_Described_names_227c9ebb };
+bundled | over over, describe described, names ["described"]
+external | over over, describe described, names ["described"]
+
+## core external, entries index and composed, Over from composed
+files: composed-Da6xK7Gn.d.ts composed.d.ts composed.js index.d.ts index.js
+  composed-Da6xK7Gn.d.ts: import { Bound, Composed } from "@ydinjs/core/traits/composition.js";
+  composed-Da6xK7Gn.d.ts: declare class Described extends TBase$1 {
+  composed-Da6xK7Gn.d.ts: declare class Over extends TOver {
+  composed-Da6xK7Gn.d.ts: export { Described as n, List as r, Over as t };
+  composed.d.ts: import { t as Over } from "./composed-Da6xK7Gn.js";
+  composed.d.ts: export { Over };
+  composed.js: import { bound, compose } from "@ydinjs/core/traits/composition.js";
+  composed.js: export { $over, Over };
+  index.d.ts: import { n as Described, r as List, t as Over } from "./composed-Da6xK7Gn.js";
+  index.d.ts: export { Described, List, Over };
+  index.js: import { $over, Over } from "./composed.js";
+  index.js: import { bound } from "@ydinjs/core/traits/composition.js";
+  index.js: export { $described, $over, Described, Over, __mxflat_Described_names_227c9ebb };
+bundled | fails: trait-flattener (trait-list): Over composes other traits, and the declarations of <dir>/node_modules/published/composed.js don't give their list
+external | fails: trait-flattener (trait-list): Over composes other traits, and the declarations of <dir>/node_modules/published/composed.js don't give their list
+
+## core external, entries index and composed, Over from index
+files: composed-Da6xK7Gn.d.ts composed.d.ts composed.js index.d.ts index.js
+  composed-Da6xK7Gn.d.ts: import { Bound, Composed } from "@ydinjs/core/traits/composition.js";
+  composed-Da6xK7Gn.d.ts: declare class Described extends TBase$1 {
+  composed-Da6xK7Gn.d.ts: declare class Over extends TOver {
+  composed-Da6xK7Gn.d.ts: export { Described as n, List as r, Over as t };
+  composed.d.ts: import { t as Over } from "./composed-Da6xK7Gn.js";
+  composed.d.ts: export { Over };
+  composed.js: import { bound, compose } from "@ydinjs/core/traits/composition.js";
+  composed.js: export { $over, Over };
+  index.d.ts: import { n as Described, r as List, t as Over } from "./composed-Da6xK7Gn.js";
+  index.d.ts: export { Described, List, Over };
+  index.js: import { $over, Over } from "./composed.js";
+  index.js: import { bound } from "@ydinjs/core/traits/composition.js";
+  index.js: export { $described, $over, Described, Over, __mxflat_Described_names_227c9ebb };
+bundled | fails: trait-flattener (trait-unresolved): Over isn't a class decorated @trait
+external | fails: trait-flattener (trait-unresolved): Over isn't a class decorated @trait
+
+## core external, entry composed alone, Described not exported
+files: composed.d.ts composed.js
+  composed.d.ts: import { Bound, Composed } from "@ydinjs/core/traits/composition.js";
+  composed.d.ts: declare class Described extends TBase$1 {
+  composed.d.ts: export declare class Over extends TOver {
+  composed.d.ts: export {};
+  composed.js: import { bound, compose } from "@ydinjs/core/traits/composition.js";
+  composed.js: export { $over, Over };
+bundled | fails: trait-flattener (trait-unresolved): trait Described can't be resolved from <dir>/node_modules/published/composed.js
+external | fails: trait-flattener (trait-unresolved): trait Described can't be resolved from <dir>/node_modules/published/composed.js
+
+## core external, entries index and composed, index without Described
+files: composed-CJ9Evjjl.d.ts composed.d.ts composed.js index.d.ts index.js
+  composed-CJ9Evjjl.d.ts: import { Bound, Composed } from "@ydinjs/core/traits/composition.js";
+  composed-CJ9Evjjl.d.ts: declare class Described extends TBase$1 {
+  composed-CJ9Evjjl.d.ts: declare class Over extends TOver {
+  composed-CJ9Evjjl.d.ts: export { Over as t };
+  composed.d.ts: import { t as Over } from "./composed-CJ9Evjjl.js";
+  composed.d.ts: export { Over };
+  composed.js: import { bound, compose } from "@ydinjs/core/traits/composition.js";
+  composed.js: export { $over, Over };
+  index.d.ts: import { t as Over } from "./composed-CJ9Evjjl.js";
+  index.d.ts: export { Over };
+  index.js: export { $over, Over } from "./composed.js";
+bundled | fails: trait-flattener (trait-list): Over composes other traits, and the declarations of <dir>/node_modules/published/composed.js don't give their list
+external | fails: trait-flattener (trait-list): Over composes other traits, and the declarations of <dir>/node_modules/published/composed.js don't give their list
+
+## one index.js, one .d.ts for each source (#1033)
+files: composed.d.ts index.d.ts index.js traits.d.ts
+  composed.d.ts: import { Described } from "./traits.js";
+  composed.d.ts: import { Bound, Composed } from "@ydinjs/core/traits/composition.js";
+  composed.d.ts: export declare class Over extends TOver {
+  composed.d.ts: export {};
+  index.js: import { bound, compose } from "@ydinjs/core/traits/composition.js";
+  index.js: export { $described, $over, Described, Over, __mxflat_Described_names_227c9ebb };
+  traits.d.ts: import { Bound } from "@ydinjs/core/traits/composition.js";
+  traits.d.ts: export declare class Described extends TBase {
+  traits.d.ts: export {};
+bundled | fails: trait-flattener (trait-list): Over composes other traits, and the declarations of <dir>/node_modules/published/index.js don't give their list
+external | fails: trait-flattener (trait-list): Over composes other traits, and the declarations of <dir>/node_modules/published/index.js don't give their list
+
+## one index.js, one .d.ts for each source (#1033), the component lists List
+files: composed.d.ts index.d.ts index.js traits.d.ts
+  composed.d.ts: import { Described } from "./traits.js";
+  composed.d.ts: import { Bound, Composed } from "@ydinjs/core/traits/composition.js";
+  composed.d.ts: export declare class Over extends TOver {
+  composed.d.ts: export {};
+  index.js: import { bound, compose } from "@ydinjs/core/traits/composition.js";
+  index.js: export { $described, $over, Described, Over, __mxflat_Described_names_227c9ebb };
+  traits.d.ts: import { Bound } from "@ydinjs/core/traits/composition.js";
+  traits.d.ts: export declare class Described extends TBase {
+  traits.d.ts: export {};
+bundled | fails: trait-flattener (trait-list): List isn't a tuple alias that can be read
+external | fails: trait-flattener (trait-list): List isn't a tuple alias that can be read

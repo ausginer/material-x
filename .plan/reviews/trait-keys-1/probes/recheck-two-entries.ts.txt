@@ -1,0 +1,24 @@
+// Two entries of "exports" that give one JavaScript file, with declarations that disagree. right: the entry that TypeScript
+// reads has an array; wrong: it has a tuple, which the build must refuse. The other entry has the opposite.
+import { files, run, load, err, say, ROOT, join, side, type Host } from './harness.ts'; // SIDE=prev reads the plugin of 3157b554c in ../src-prev; TSC is the path of tsc
+import { execFileSync } from 'node:child_process';
+import { mkdirSync, symlinkSync } from 'node:fs';
+const H = "import { bound, compose, trait, type Composed } from '@ydinjs/core/traits/composition.js';\n";
+const comp = (s: string) => H + "import { Base } from '" + s + "';\nconst Bound = bound<object>();\n@trait\nclass Named extends Bound {\n static readonly names: readonly string[] = ['named'];\n}\nconst FooBase: Composed<typeof Base, [typeof Named]> = compose(Base);\nexport class Foo extends FooBase {}\n";
+const dts = (t: string) => 'export declare class Base { static readonly names: ' + t + '; }\n', arr = 'readonly string[]', tup = 'readonly [string]';
+const e = (js: string, ty: string, order: string) => order === 'types first' ? { types: ty, default: js } : order === 'import, types' ? { import: js, types: ty } : { default: js, types: ty };
+for (const order of ['types first', 'import, types', 'default, types']) for (const shape of ['own name, two subpaths', 'another name, two subpaths', 'two patterns, narrow last', 'two patterns, narrow first']) for (const verdict of ['array', 'tuple']) {
+  const pat = shape.startsWith('two patterns'), J = pat ? 'dist/sub/x.js' : 'dist/index.js', other = pat ? 'types/sub/x.d.ts' : 'types/a.d.ts', mine = pat ? 'subtypes/x.d.ts' : 'types/b.d.ts';
+  const wide = ['./*', e('./dist/*.js', './types/*.d.ts', order)], narrow = ['./sub/*', e('./dist/sub/*.js', './subtypes/*.d.ts', order)];
+  const exports = pat ? Object.fromEntries(shape.endsWith('last') ? [wide, narrow] : [narrow, wide]) : { './a': e('./' + J, './' + other, order), './b': e('./' + J, './' + mine, order) };
+  const d = join(ROOT, (order + shape + verdict).replaceAll(/\W+/g, '-')), s = pat ? 'pkg/sub/x' : 'pkg/b';
+  await files(d, { 'package.json': '{"name":"project","type":"module"}', 'foo.ts': comp(s), 't.ts': "import { Base } from '" + s + "';\nexport const x = Base;\n",
+    'tsconfig.json': JSON.stringify({ compilerOptions: { module: 'esnext', moduleResolution: 'bundler', target: 'esnext', strict: true, noEmit: true, types: [] }, files: ['t.ts'] }) });
+  await files(join(d, 'node_modules/pkg'), { 'package.json': JSON.stringify({ name: shape.startsWith('another') ? 'real' : 'pkg', version: '1.0.0', type: 'module', exports }), [J]: 'const make = () => [\'base\'];\nexport class Base { static names = ' + (verdict === 'array' ? 'make()' : "['base']") + '; }\n', [mine]: dts(verdict === 'array' ? arr : tup), [other]: dts(verdict === 'array' ? tup : arr) });
+  let ts = ''; try { ts = execFileSync(process.env.TSC!, ['-p', '.', '--traceResolution'], { cwd: d, encoding: 'utf8' }); } catch (x: any) { ts = x.stdout; }
+  ts = /Module name '[^']*' was successfully resolved to '[^']*node_modules\/pkg\/([^']*)'/.exec(ts)?.[1] ?? 'none';
+  const r: string[] = [];
+  for (const host of ['rolldown', 'tsdown', 'vite'] as Host[]) { try { await run(host, join(d, 'foo.ts'), join(d, 'out' + host)); r.push('builds ' + JSON.stringify((await load(join(d, 'out' + host))).Foo.names)); } catch (x) { r.push('FAILS ' + (/declared as a tuple.*?at \S*pkg\/(\S+?):/.exec(err(x))?.[1] ?? err(x).split('\n')[0]!.slice(0, 150))); } }
+  const want = verdict === 'array' ? /^builds/.test(r[0]!) : /^FAILS/.test(r[0]!);
+  say(side, shape, '|', order, '|', verdict, '| tsc', ts, '|', new Set(r).size === 1 ? r[0] : r.join(' || '), want ? '' : '  <-- not as TypeScript');
+}

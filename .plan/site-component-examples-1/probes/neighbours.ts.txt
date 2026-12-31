@@ -1,0 +1,66 @@
+// Reads, on the published site, the previous and next links of every component
+// page: how many rows they take, and whether a title runs past its card. Then
+// reads them with two equal columns at every width, and with a smaller title too.
+// To run it, copy it to neighbours.ts beside this file. Then, from the
+// repository's root: node .plan/site-component-examples-1/probes/neighbours.ts [base]
+import { chromium, firefox } from 'playwright';
+
+const BASE = process.argv[2] ?? 'https://ausginer.github.io/material-x/';
+
+for (const type of [chromium, firefox]) {
+  const browser = await type.launch(type === chromium ? { channel: 'chromium' } : {});
+  const page = await (await browser.newContext({ colorScheme: 'dark' })).newPage();
+  await page.goto(`${BASE}components/`);
+  const paths = await page.evaluate(() => [
+    ...new Set(
+      [...document.querySelectorAll('main [href]')]
+        .map((link) => link.getAttribute('href')!)
+        .filter((href) => /(?<!\/spec)\/components\/[\w-]+\/$/u.test(href)),
+    ),
+  ]);
+  const totals = new Map<string, { pages: number; oneRow: number; past: string[]; heights: number[]; sideways: number }>();
+  for (const path of paths) {
+    await page.goto(new URL(path, BASE).href);
+    await page.evaluate(() => document.fonts.ready);
+    for (const label of ['now', 'two columns', 'two columns, smaller title under 600']) {
+      if (label === 'two columns') {
+        await page.addStyleTag({ content: '.neighbours { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }' });
+      }
+      if (label.includes('smaller')) {
+        await page.addStyleTag({ content: '@media (width < 600px) { .neighbour-title { font-size: var(--md-sys-typescale-title-medium-size) !important; line-height: var(--md-sys-typescale-title-medium-line-height) !important; } }' });
+      }
+      for (const width of [320, 360, 412, 480, 600, 840, 1280]) {
+        await page.setViewportSize({ width, height: 900 });
+        const { tops, past, height, sideways } = await page.evaluate(() => {
+          const nav = document.querySelector('.neighbours')!;
+          const cards = [...nav.querySelectorAll('mx-link-card')];
+          return {
+            tops: cards.map((card) => card.getBoundingClientRect().top),
+            height: Math.round(nav.getBoundingClientRect().height),
+            sideways: document.documentElement.scrollWidth > innerWidth,
+            past: cards.flatMap((card) => {
+              const title = card.querySelector('.neighbour-title')!;
+              const range = document.createRange();
+              range.selectNodeContents(title);
+              const text = range.getBoundingClientRect();
+              const box = card.getBoundingClientRect();
+              return text.left < box.left + 15 || text.right > box.right - 15 ? [title.textContent!] : [];
+            }),
+          };
+        });
+        const key = `${label} ${width}`;
+        const total = totals.get(key) ?? { pages: 0, oneRow: 0, past: [], heights: [], sideways: 0 };
+        total.pages += 1;
+        total.oneRow += tops[0] === tops[1] ? 1 : 0;
+        total.sideways += sideways ? 1 : 0;
+        total.past.push(...past);
+        total.heights.push(height);
+        totals.set(key, total);
+      }
+    }
+  }
+  for (const [key, { pages, oneRow, past, heights, sideways }] of totals) {
+    console.log(`${type.name()} ${key}: ${oneRow} of ${pages} in one row, height ${Math.min(...heights)}-${Math.max(...heights)}, titles past the padding: ${[...new Set(past)].join(', ') || 'none'}, pages that scroll sideways: ${sideways}`);
+  }
+  await browser.close();
+}

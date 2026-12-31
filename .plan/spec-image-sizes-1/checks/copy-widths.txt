@@ -1,0 +1,60 @@
+Read 2026-12-29 by the architect, on repo/spec-image-sizes-1 at 413bec902, from m3-spec/pages.
+The copy's images with a size in their note (` — W×H, `), counted by width, then by the density that RD-282 property 1 gives:
+the smallest of 2, 4 and 8 at which W / density is at most 1280.
+
+count width
+    638 1352
+    411 2048
+    396 656
+    327 1004
+     63 2704
+     33 1120
+     29 1353
+     24 4096
+     16 1312
+     15 658
+     15 657
+     13 960
+     11 1304
+     11 1005
+     10 328
+      6 2900
+      5 672
+      5 2049
+      5 1006
+      4 676
+      4 4056
+      4 2624
+      4 1212
+      3 670
+      3 5408
+      3 2050
+      2 3012
+      2 1540
+      2 1354
+      1 985
+      1 840
+      1 664
+      1 5204
+      1 2712
+      1 2672
+      1 2106
+      1 2046
+      1 2028
+      1 1600
+      1 1398
+      1 1390
+      1 1026
+      1 1024
+      1 1023
+      1 1002
+images with a size: 2080
+by density: {"2":1971,"4":105,"8":4}
+drawn width (W / density, at most 1024), the twelve commonest: [["676",704],["1024",444],["328",396],["502",327],["560",33],["677",31],["329",30],["656",20],["503",16],["480",13],["652",11],["164",10]]
+
+The widest file at density 2 is 2106 (drawn 1053). The narrowest at density 4 is 2624 (drawn 656).
+Any limit from 1053 to 1311 gives the same densities to today's copy.
+
+Corrected 2026-12-30 by the architect, on the feature proof's reviewer-2: the line above looked only at the boundary between densities
+2 and 4. The limits that give today's copy the same densities are 1053 to 1300. At 1301, the 5,204px file of foundations/desktop goes
+from density 8 to 4 (5204 / 4 = 1301).

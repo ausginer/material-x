@@ -1,0 +1,171 @@
+Read on 2026-12-24 at 5c165b840 in slot d, on a fresh build of its site (13:56), in the development container.
+One engine at a time. Load averages of 15 to 53 from other sessions. Each run is a process and a browser of its own.
+row.config.mjs and held-html.mjs are .plan/site-fonts-row-1/probes', held2.mjs is .plan/site-fonts-row-2/probes'.
+Columns: engine, file, condition, result, time, error, the diff of the list.
+  fonts      the head's row
+  zz-base    the row and the wait of 458ef2d87
+  zz-ready   the head without readyState in waitForFonts
+  zz-poll    the head with one read of the list in place of the poll
+  zz-both    zz-ready and zz-poll together
+  zz-clock   the head without the held timers
+  zz-shot    the head without the screenshot
+  zz-wait    ../probes/wait.node.test.ts: two tests, of which "repaired" passed and "mutated" failed in each engine
+
+chromium · zz-wait · none · FAIL · 4s · AssertionError: expected 3532.222607 to be greater than Infinity ·  · WAIT mutated BEFORE
+chromium · fonts · BYTES=16 · pass · 3s
+chromium · fonts · BYTES=760 · pass · 3s
+chromium · fonts · BYTES=19200 · pass · 2s
+chromium · fonts · BYTES=33000 · pass · 2s
+chromium · fonts · BYTES=33000 CSS=700 · pass · 3s
+chromium · fonts · BYTES=33000 HOLD=0 CSS=700 ICONS=1200 · pass · 3s
+chromium · fonts · WHOLE=1 CSS=4000 · pass · 5s
+chromium · fonts · WHOLE=1 CSS=2000 TEXT=1000 · pass · 3s
+chromium · fonts · WHOLE=1 TEXT=4000 · pass · 5s
+chromium · fonts · WHOLE=1 ICONS=4000 · pass · 6s
+chromium · fonts · WHOLE=1 ICONS=14000 · pass · 16s
+chromium · fonts · WHOLE=1 CSS=6000 ICONS=14000 · pass · 16s
+chromium · fonts · WHOLE=1 MISSING=roboto-mono-latin · FAIL · 12s · AssertionError: expected [ …(5) ] to deeply equal [ …(6) ] · -   "Roboto Mono 400",
+chromium · fonts · WHOLE=1 MISSING=material-symbols · FAIL · 13s · AssertionError: expected [ 'Roboto 400', 'Roboto 500', …(3) ] to deeply equal [ …(6) ] · -   "Material Symbols Outlined 400",
+webkit · zz-wait · none · FAIL · 5s · AssertionError: expected 4705.427811 to be greater than Infinity ·  · WAIT mutated BEFORE
+webkit · fonts · BYTES=16 · pass · 7s
+webkit · fonts · BYTES=760 · pass · 6s
+webkit · fonts · BYTES=19200 · pass · 5s
+webkit · fonts · BYTES=33000 · pass · 5s
+webkit · fonts · BYTES=33000 CSS=700 · pass · 5s
+webkit · fonts · BYTES=33000 HOLD=0 CSS=700 ICONS=1200 · pass · 5s
+webkit · fonts · WHOLE=1 CSS=4000 · pass · 9s
+webkit · fonts · WHOLE=1 CSS=2000 TEXT=1000 · pass · 7s
+webkit · fonts · WHOLE=1 TEXT=4000 · pass · 8s
+webkit · fonts · WHOLE=1 ICONS=4000 · pass · 8s
+webkit · fonts · WHOLE=1 ICONS=14000 · pass · 18s
+webkit · fonts · WHOLE=1 CSS=6000 ICONS=14000 · pass · 18s
+webkit · fonts · WHOLE=1 MISSING=roboto-mono-latin · FAIL · 13s · AssertionError: expected [ …(5) ] to deeply equal [ …(6) ] · -   "Roboto Mono 400",
+webkit · fonts · WHOLE=1 MISSING=material-symbols · FAIL · 15s · AssertionError: expected [ 'Roboto 400', 'Roboto 500', …(3) ] to deeply equal [ …(6) ] · -   "Material Symbols Outlined 400",
+firefox · zz-wait · none · FAIL · 11s · AssertionError: expected 9592.070744 to be greater than Infinity ·  · WAIT mutated BEFORE
+firefox · fonts · BYTES=16 · pass · 6s
+firefox · fonts · BYTES=760 · pass · 5s
+firefox · fonts · BYTES=19200 · pass · 5s
+firefox · fonts · BYTES=33000 · pass · 7s
+firefox · fonts · BYTES=33000 CSS=700 · pass · 7s
+firefox · fonts · BYTES=33000 HOLD=0 CSS=700 ICONS=1200 · pass · 7s
+firefox · fonts · WHOLE=1 CSS=4000 · pass · 10s
+firefox · fonts · WHOLE=1 CSS=2000 TEXT=1000 · pass · 9s
+firefox · fonts · WHOLE=1 TEXT=4000 · pass · 9s
+firefox · fonts · WHOLE=1 ICONS=4000 · pass · 10s
+firefox · fonts · WHOLE=1 ICONS=14000 · pass · 18s
+firefox · fonts · WHOLE=1 CSS=6000 ICONS=14000 · pass · 19s
+firefox · fonts · WHOLE=1 MISSING=roboto-mono-latin · FAIL · 16s · AssertionError: expected [ …(5) ] to deeply equal [ …(6) ] · -   "Roboto Mono 400",
+firefox · fonts · WHOLE=1 MISSING=material-symbols · FAIL · 17s · AssertionError: expected [ 'Roboto 400', 'Roboto 500', …(3) ] to deeply equal [ …(6) ] · -   "Material Symbols Outlined 400",
+chromium · zz-base · BYTES=16 · FAIL · 2s · Error: page.evaluate: TypeError: Cannot read properties of null (reading 'hasAttribute')
+chromium · zz-base · BYTES=760 · FAIL · 1s · AssertionError: expected [] to deeply equal [ …(6) ] · - [;-   "Material Symbols Outlined 400",;-   "Roboto 400",;-   "Roboto 500",;-   "Roboto 700",;-   "Roboto Flex 1000",;-   "Roboto Mono 400",;+ []
+chromium · zz-base · BYTES=19200 · FAIL · 1s · AssertionError: expected [] to deeply equal [ …(6) ] · - [;-   "Material Symbols Outlined 400",;-   "Roboto 400",;-   "Roboto 500",;-   "Roboto 700",;-   "Roboto Flex 1000",;-   "Roboto Mono 400",;+ []
+chromium · zz-base · BYTES=33000 · FAIL · 1s · AssertionError: expected [ 'Roboto 400', 'Roboto 500', …(3) ] to deeply equal [ …(6) ] · -   "Material Symbols Outlined 400",
+chromium · zz-base · BYTES=33000 CSS=700 · FAIL · 2s · AssertionError: expected [ 'Roboto 400', 'Roboto 500', …(3) ] to deeply equal [ …(6) ] · -   "Material Symbols Outlined 400",
+chromium · zz-base · BYTES=33000 HOLD=0 CSS=700 ICONS=1200 · pass · 3s
+chromium · zz-ready · BYTES=760 · pass · 3s
+chromium · zz-ready · BYTES=19200 · pass · 3s
+chromium · zz-poll · BYTES=760 · pass · 2s
+chromium · zz-poll · BYTES=33000 HOLD=0 CSS=700 ICONS=1200 · pass · 3s
+chromium · zz-poll · WHOLE=1 ICONS=4000 · pass · 6s
+chromium · zz-both · BYTES=760 · pass · 2s
+chromium · zz-both · BYTES=19200 · pass · 2s
+chromium · zz-both · BYTES=33000 · pass · 2s
+chromium · zz-clock · WHOLE=1 CSS=4000 · pass · 6s
+chromium · zz-clock · WHOLE=1 CSS=2000 TEXT=1000 · pass · 4s
+chromium · zz-clock · WHOLE=1 TEXT=4000 · FAIL · 15s · AssertionError: expected [ 'Material Symbols Outlined 400' ] to deeply equal [ …(6) ] · -   "Roboto 400",;-   "Roboto 500",;-   "Roboto 700",;-   "Roboto Flex 1000",;-   "Roboto Mono 400",
+chromium · zz-shot · BYTES=16 · pass · 3s
+webkit · zz-base · BYTES=16 · pass · 5s
+webkit · zz-base · BYTES=760 · FAIL · 2s · AssertionError: expected [] to deeply equal [ …(6) ] · - [;-   "Material Symbols Outlined 400",;-   "Roboto 400",;-   "Roboto 500",;-   "Roboto 700",;-   "Roboto Flex 1000",;-   "Roboto Mono 400",;+ []
+webkit · zz-base · BYTES=19200 · FAIL · 3s · AssertionError: expected [] to deeply equal [ …(6) ] · - [;-   "Material Symbols Outlined 400",;-   "Roboto 400",;-   "Roboto 500",;-   "Roboto 700",;-   "Roboto Flex 1000",;-   "Roboto Mono 400",;+ []
+webkit · zz-base · BYTES=33000 · pass · 2s
+webkit · zz-base · BYTES=33000 CSS=700 · pass · 2s
+webkit · zz-base · BYTES=33000 HOLD=0 CSS=700 ICONS=1200 · FAIL · 2s · AssertionError: expected [ 'Roboto 400', 'Roboto 500', …(3) ] to deeply equal [ …(6) ] · -   "Material Symbols Outlined 400",
+webkit · zz-ready · BYTES=760 · pass · 4s
+webkit · zz-ready · BYTES=19200 · pass · 3s
+webkit · zz-poll · BYTES=760 · pass · 4s
+webkit · zz-poll · BYTES=33000 HOLD=0 CSS=700 ICONS=1200 · pass · 5s
+webkit · zz-poll · WHOLE=1 ICONS=4000 · FAIL · 7s · AssertionError: expected [ 'Roboto 400' ] to deeply equal [ …(6) ] · -   "Material Symbols Outlined 400",;-   "Roboto 500",;-   "Roboto 700",;-   "Roboto Flex 1000",;-   "Roboto Mono 400",
+webkit · zz-both · BYTES=760 · FAIL · 2s · AssertionError: expected [] to deeply equal [ …(6) ] · - [;-   "Material Symbols Outlined 400",;-   "Roboto 400",;-   "Roboto 500",;-   "Roboto 700",;-   "Roboto Flex 1000",;-   "Roboto Mono 400",;+ []
+webkit · zz-both · BYTES=19200 · FAIL · 2s · AssertionError: expected [] to deeply equal [ …(6) ] · - [;-   "Material Symbols Outlined 400",;-   "Roboto 400",;-   "Roboto 500",;-   "Roboto 700",;-   "Roboto Flex 1000",;-   "Roboto Mono 400",;+ []
+webkit · zz-both · BYTES=33000 · FAIL · 2s · AssertionError: expected [] to deeply equal [ …(6) ] · - [;-   "Material Symbols Outlined 400",;-   "Roboto 400",;-   "Roboto 500",;-   "Roboto 700",;-   "Roboto Flex 1000",;-   "Roboto Mono 400",;+ []
+webkit · zz-clock · WHOLE=1 CSS=4000 · pass · 8s
+webkit · zz-clock · WHOLE=1 CSS=2000 TEXT=1000 · pass · 5s
+webkit · zz-clock · WHOLE=1 TEXT=4000 · FAIL · 16s · AssertionError: expected [ 'Material Symbols Outlined 400' ] to deeply equal [ …(6) ] · -   "Roboto 400",;-   "Roboto 500",;-   "Roboto 700",;-   "Roboto Flex 1000",;-   "Roboto Mono 400",
+webkit · zz-shot · BYTES=16 · pass · 3s
+firefox · zz-base · BYTES=16 · pass · 7s
+firefox · zz-base · BYTES=760 · FAIL · 6s · AssertionError: expected [] to deeply equal [ …(6) ] · - [;-   "Material Symbols Outlined 400",;-   "Roboto 400",;-   "Roboto 500",;-   "Roboto 700",;-   "Roboto Flex 1000",;-   "Roboto Mono 400",;+ []
+firefox · zz-base · BYTES=19200 · FAIL · 5s · AssertionError: expected [] to deeply equal [ …(6) ] · - [;-   "Material Symbols Outlined 400",;-   "Roboto 400",;-   "Roboto 500",;-   "Roboto 700",;-   "Roboto Flex 1000",;-   "Roboto Mono 400",;+ []
+firefox · zz-base · BYTES=33000 · pass · 6s
+firefox · zz-base · BYTES=33000 CSS=700 · pass · 5s
+firefox · zz-base · BYTES=33000 HOLD=0 CSS=700 ICONS=1200 · pass · 5s
+firefox · zz-ready · BYTES=760 · pass · 7s
+firefox · zz-ready · BYTES=19200 · pass · 6s
+firefox · zz-poll · BYTES=760 · pass · 6s
+firefox · zz-poll · BYTES=33000 HOLD=0 CSS=700 ICONS=1200 · pass · 7s
+firefox · zz-poll · WHOLE=1 ICONS=4000 · pass · 11s
+firefox · zz-both · BYTES=760 · pass · 7s
+firefox · zz-both · BYTES=19200 · pass · 8s
+firefox · zz-both · BYTES=33000 · pass · 7s
+firefox · zz-clock · WHOLE=1 CSS=4000 · FAIL · 20s · AssertionError: expected [ 'Material Symbols Outlined 400' ] to deeply equal [ …(6) ] · -   "Roboto 400",;-   "Roboto 500",;-   "Roboto 700",;-   "Roboto Flex 1000",;-   "Roboto Mono 400",
+firefox · zz-clock · WHOLE=1 CSS=2000 TEXT=1000 · FAIL · 19s · AssertionError: expected [ 'Material Symbols Outlined 400' ] to deeply equal [ …(6) ] · -   "Roboto 400",;-   "Roboto 500",;-   "Roboto 700",;-   "Roboto Flex 1000",;-   "Roboto Mono 400",
+firefox · zz-clock · WHOLE=1 TEXT=4000 · FAIL · 18s · AssertionError: expected [ 'Material Symbols Outlined 400' ] to deeply equal [ …(6) ] · -   "Roboto 400",;-   "Roboto 500",;-   "Roboto 700",;-   "Roboto Flex 1000",;-   "Roboto Mono 400",
+firefox · zz-shot · BYTES=16 · pass · 7s
+webkit · zz-shot · WHOLE=1 ICONS=4000 · pass · 6s
+webkit · zz-shot · WHOLE=1 ICONS=4000 · pass · 6s
+webkit · zz-shot · WHOLE=1 ICONS=4000 · pass · 6s
+webkit · zz-shot · WHOLE=1 ICONS=4000 · pass · 7s
+webkit · zz-shot · WHOLE=1 ICONS=4000 · pass · 7s
+webkit · zz-shot · WHOLE=1 ICONS=4000 · pass · 7s
+webkit · zz-shot · WHOLE=1 ICONS=4000 · pass · 7s
+webkit · zz-shot · WHOLE=1 ICONS=4000 · pass · 7s
+webkit · fonts · WHOLE=1 ICONS=4000 · pass · 7s
+webkit · fonts · WHOLE=1 ICONS=4000 · pass · 7s
+webkit · fonts · WHOLE=1 ICONS=4000 · pass · 8s
+webkit · fonts · WHOLE=1 ICONS=4000 · pass · 8s
+webkit · fonts · WHOLE=1 ICONS=4000 · pass · 7s
+webkit · fonts · WHOLE=1 ICONS=4000 · pass · 7s
+webkit · fonts · WHOLE=1 ICONS=4000 · pass · 8s
+webkit · fonts · WHOLE=1 ICONS=4000 · pass · 8s
+webkit · zz-poll · WHOLE=1 ICONS=4000 · pass · 8s
+webkit · zz-poll · WHOLE=1 ICONS=4000 · pass · 7s
+webkit · zz-poll · WHOLE=1 ICONS=4000 · pass · 8s
+webkit · zz-poll · WHOLE=1 ICONS=4000 · pass · 8s
+webkit · zz-shot · BYTES=19200 · pass · 4s
+webkit · zz-shot · BYTES=19200 · pass · 4s
+webkit · zz-shot · BYTES=19200 · pass · 4s
+webkit · zz-shot · BYTES=19200 · pass · 4s
+webkit · zz-shot · BYTES=19200 · pass · 4s
+webkit · zz-shot · BYTES=19200 · pass · 5s
+webkit · zz-shot · BYTES=19200 · pass · 5s
+webkit · zz-shot · BYTES=19200 · pass · 6s
+webkit · fonts · BYTES=19200 · pass · 11s
+webkit · fonts · BYTES=19200 · pass · 14s
+webkit · fonts · BYTES=19200 · pass · 12s
+webkit · fonts · BYTES=19200 · pass · 12s
+webkit · fonts · BYTES=19200 · pass · 14s
+webkit · fonts · BYTES=19200 · pass · 12s
+webkit · fonts · BYTES=19200 · pass · 13s
+webkit · fonts · BYTES=19200 · pass · 14s
+webkit · fonts · none · pass · 10s
+webkit · fonts · none · pass · 11s
+webkit · fonts · none · pass · 9s
+webkit · fonts · none · pass · 8s
+webkit · fonts · none · pass · 9s
+webkit · fonts · none · pass · 8s
+webkit · fonts · none · pass · 8s
+webkit · fonts · none · pass · 7s
+webkit · fonts · none · pass · 9s
+webkit · fonts · none · pass · 12s
+webkit · fonts · none · pass · 12s
+webkit · fonts · none · pass · 14s
+webkit · fonts · none · pass · 13s
+webkit · fonts · none · pass · 13s
+webkit · fonts · none · pass · 14s
+
+unloaded-faces.mjs, webkit, 91 loads:
+  load 0, cut 16:   0, 0, 0, 0 of 40 | 2 s later 0 | after a screenshot 6, 6, 6, 6, 6
+  load 36, cut 16:  6, 0, 0, 0 of 40 | 2 s later 0 | after a screenshot 6, 6, 6, 6, 6
+after-screenshot.mjs, webkit, 111 loads: six faces before the screenshot and in each of the ten reads after it, and a width of 1549.7 for Roboto's line, read once after it. No load met the state of unloaded-faces.mjs
+
+The affected file with chrome, picker, home and code-card, chromium, just test: 253 of 253 pass.
+load.sh with 2 loops: 2 run beside the command, 0 after its end, 0 after SIGKILL of the script.

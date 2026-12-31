@@ -1,0 +1,116 @@
+The output of the two probes in ../probes, 2026-12-28, Playwright's Chromium, Firefox and WebKit on Linux, one engine at a time.
+Each line: engine | case, with the expected value where there is one | what was read. A pair is [clicks at the FAB, whether the FAB menu is open].
+
+== held-key.browser.test.ts, at 0c0753922 ==
+PROBE|chromium|A Enter|["keydown Enter Enter  t 13","keypress Enter Enter  t 13","click    t ","keydown Enter Enter R t 13","keypress Enter Enter R t 13","click    t ","keydown Enter Enter R t 13","keypress Enter Enter R t 13","click    t ","keyup Enter Enter  t 13"]
+PROBE|chromium|A userEvent Enter|["keydown Enter Enter  t 13","keypress Enter Enter  t 13","click    t ","keyup Enter Enter  t 13","keydown Enter Enter  t 13","keypress Enter Enter  t 13","click    t ","keyup Enter Enter  t 13"]
+PROBE|chromium|A Space|["keydown   Space  t 32","keypress   Space  t 32","keydown   Space R t 32","keypress   Space R t 32","keydown   Space R t 32","keypress   Space R t 32","keyup   Space  t 32","click    t "]
+PROBE|chromium|A userEvent Space|["keydown   Space  t 32","keypress   Space  t 32","keyup   Space  t 32","click    t ","keydown   Space  t 32","keypress   Space  t 32","keyup   Space  t 32","click    t "]
+PROBE|chromium|B [mouse: 1,false][held: 1,false][new: 2,true]|[[1,false,true],[1,false],[2,true]]
+PROBE|chromium|B2 [1,false][1,false][2,true][2,true]|[[1,false],[1,false],[2,true],[2,true]]
+PROBE|chromium|C [open true][1,false]|[true,[1,false]]
+PROBE|chromium|C2 clicks by held key after focus returned|[3,false]
+PROBE|chromium|C3 [1,false]|[true,1,false]
+PROBE|chromium|C4 [1,false]|[1,false]
+PROBE|chromium|E [1,false][1,false]|[[1,false],[1,false]]
+PROBE|chromium|E2 [1,false] then Enter repeats|[[1,false],[4,true]]
+PROBE|chromium|G first,held; plain FAB|[1,3,3]
+PROBE|chromium|H after state Enter,Space; plain Enter,Space|[[0,true],[0,true],1,2]
+PROBE|chromium|J false [0,false][1,true]|[false,[0,false],[1,true]]
+PROBE|chromium|L item 0, fab, [1,false]|["0/MX-FAB-MENU-ITEM",true,1,false]
+PROBE|chromium|M sync [0,true,true][1,false]|[[0,true,true],[1,false]]
+PROBE|chromium|M microtask [0,true,true][1,false]|[[0,true,true],[1,false]]
+PROBE|chromium|M task [0,true,true][1,false]|[[0,true,true],[1,false]]
+PROBE|chromium|M 10ms after [0,true,true][1,false]|[[0,true,true],[1,false]]
+PROBE|chromium|O closed, then the held key acts (7.2)|[true,0,true]
+PROBE|chromium|Q|[[true,true],[1,false]]
+PROBE|chromium|R [1,false]|[1,false]
+PROBE|chromium|S focus back on item|[true,0,true]
+PROBE|firefox|A Enter|["keydown Enter Enter  t 13","keypress Enter Enter  t 13","click    t ","keydown Enter Enter R t 13","keypress Enter Enter R t 13","click    t ","keydown Enter Enter R t 13","keypress Enter Enter R t 13","click    t ","keyup Enter Enter  t 13"]
+PROBE|firefox|A userEvent Enter|["keydown Enter Enter  t 13","keypress Enter Enter  t 13","click    t ","keyup Enter Enter  t 13","keydown Enter Enter  t 13","keypress Enter Enter  t 13","click    t ","keyup Enter Enter  t 13"]
+PROBE|firefox|A Space|["keydown   Space  t 32","keypress   Space  t 32","keydown   Space R t 32","keypress   Space R t 32","keydown   Space R t 32","keypress   Space R t 32","keyup   Space  t 32","click    t "]
+PROBE|firefox|A userEvent Space|["keydown   Space  t 32","keypress   Space  t 32","keyup   Space  t 32","click    t ","keydown   Space  t 32","keypress   Space  t 32","keyup   Space  t 32","click    t "]
+PROBE|firefox|B [mouse: 1,false][held: 1,false][new: 2,true]|[[1,false,true],[1,false],[2,true]]
+PROBE|firefox|B2 [1,false][1,false][2,true][2,true]|[[1,false],[1,false],[2,true],[2,true]]
+PROBE|firefox|C [open true][1,false]|[true,[1,false]]
+PROBE|firefox|C2 clicks by held key after focus returned|[3,false]
+PROBE|firefox|C3 [1,false]|[true,1,false]
+PROBE|firefox|C4 [1,false]|[1,false]
+PROBE|firefox|E [1,false][1,false]|[[1,false],[1,false]]
+PROBE|firefox|E2 [1,false] then Enter repeats|[[1,false],[4,true]]
+PROBE|firefox|G first,held; plain FAB|[1,3,3]
+PROBE|firefox|H after state Enter,Space; plain Enter,Space|[[0,true],[0,true],1,2]
+PROBE|firefox|J false [0,false][1,true]|[false,[0,false],[1,true]]
+PROBE|firefox|L item 0, fab, [1,false]|["0/MX-FAB-MENU-ITEM",true,1,false]
+PROBE|firefox|M sync [0,true,true][1,false]|[[0,true,true],[1,false]]
+PROBE|firefox|M microtask [0,true,true][1,false]|[[0,true,true],[1,false]]
+PROBE|firefox|M task [0,true,true][1,false]|[[0,true,true],[1,false]]
+PROBE|firefox|M 10ms after [0,true,true][1,false]|[[0,true,true],[1,false]]
+PROBE|firefox|O closed, then the held key acts (7.2)|[true,0,true]
+PROBE|firefox|Q|[[true,true],[1,false]]
+PROBE|firefox|S focus back on item|[true,0,true]
+PROBE|webkit|A Enter|["keydown Enter Enter  t 13","keypress Enter Enter  t 13","click    t ","keydown Enter Enter R t 13","keypress Enter Enter R t 13","click    t ","keydown Enter Enter R t 13","keypress Enter Enter R t 13","click    t ","keyup Enter Enter  t 13"]
+PROBE|webkit|A userEvent Enter|["keydown Enter Enter  t 13","keypress Enter Enter  t 13","click    t ","keyup Enter Enter  t 13","keydown Enter Enter  t 13","keypress Enter Enter  t 13","click    t ","keyup Enter Enter  t 13"]
+PROBE|webkit|A Space|["keydown   Space  t 32","keypress   Space  t 32","keydown   Space R t 32","keypress   Space R t 32","keydown   Space R t 32","keypress   Space R t 32","keyup   Space  t 32","click    t "]
+PROBE|webkit|A userEvent Space|["keydown   Space  t 32","keypress   Space  t 32","keyup   Space  t 32","click    t ","keydown   Space  t 32","keypress   Space  t 32","keyup   Space  t 32","click    t "]
+PROBE|webkit|B [mouse: 1,false][held: 1,false][new: 2,true]|[[1,false,true],[1,false],[2,true]]
+PROBE|webkit|B2 [1,false][1,false][2,true][2,true]|[[1,false],[1,false],[2,true],[2,true]]
+PROBE|webkit|C [open true][1,false]|[true,[1,false]]
+PROBE|webkit|C2 clicks by held key after focus returned|[3,false]
+PROBE|webkit|C3 [1,false]|[true,1,false]
+PROBE|webkit|C4 [1,false]|[1,false]
+PROBE|webkit|E [1,false][1,false]|[[1,false],[1,false]]
+PROBE|webkit|E2 [1,false] then Enter repeats|[[1,false],[4,true]]
+PROBE|webkit|G first,held; plain FAB|[1,3,3]
+PROBE|webkit|H after state Enter,Space; plain Enter,Space|[[0,true],[0,true],1,2]
+PROBE|webkit|J false [0,false][1,true]|[false,[0,false],[1,true]]
+PROBE|webkit|L item 0, fab, [1,false]|["0/MX-FAB-MENU-ITEM",true,1,false]
+PROBE|webkit|M sync [0,true,true][1,false]|[[0,true,true],[1,false]]
+PROBE|webkit|M microtask [0,true,true][1,false]|[[0,true,true],[1,false]]
+PROBE|webkit|M task [0,true,true][1,false]|[[0,true,true],[1,false]]
+PROBE|webkit|M 10ms after [0,true,true][1,false]|[[0,true,true],[1,false]]
+PROBE|webkit|O closed, then the held key acts (7.2)|[true,0,true]
+PROBE|webkit|Q|[[true,true],[1,false]]
+PROBE|webkit|S focus back on item|[true,0,true]
+PROBE|chromium|U [0,true] focus on item|[0,true,true]
+PROBE|chromium|V open after a press on an item that removes itself, not canceled|[0,true]
+
+== held-key.browser.test.ts, the cases C, C2, E2, H, O, U and V, with useItemClickFocus.ts of f22b69630 ==
+PROBE|chromium|C [open true][1,false]|[true,[1,false]]
+PROBE|chromium|C2 clicks by held key after focus returned|[3,false]
+PROBE|chromium|E2 [1,false] then Enter repeats|[[1,false],[4,true]]
+PROBE|chromium|H after state Enter,Space; plain Enter,Space|[[1,false],[2,true],1,2]
+PROBE|chromium|O closed, then the held key acts (7.2)|[true,3,false]
+PROBE|chromium|U [0,true] focus on item|[0,true,true]
+PROBE|chromium|V open after a press on an item that removes itself, not canceled|[0,true]
+PROBE|firefox|C [open true][1,false]|[true,[1,false]]
+PROBE|firefox|C2 clicks by held key after focus returned|[3,false]
+PROBE|firefox|E2 [1,false] then Enter repeats|[[1,false],[4,true]]
+PROBE|firefox|H after state Enter,Space; plain Enter,Space|[[1,false],[2,true],1,2]
+PROBE|firefox|O closed, then the held key acts (7.2)|[true,3,false]
+PROBE|firefox|U [0,true] focus on item|[0,true,true]
+PROBE|firefox|V open after a press on an item that removes itself, not canceled|[0,true]
+PROBE|webkit|C [open true][1,false]|[true,[1,false]]
+PROBE|webkit|C2 clicks by held key after focus returned|[3,false]
+PROBE|webkit|E2 [1,false] then Enter repeats|[[1,false],[4,true]]
+PROBE|webkit|H after state Enter,Space; plain Enter,Space|[[1,false],[2,true],1,2]
+PROBE|webkit|O closed, then the held key acts (7.2)|[true,3,false]
+PROBE|webkit|U [0,true] focus on item|[0,true,true]
+PROBE|webkit|V open after a press on an item that removes itself, not canceled|[0,true]
+
+== item-removes-itself.browser.test.ts, at 0c0753922 ==
+PROBE|chromium|W menu none|{"reachedHost":1,"open":false}
+PROBE|chromium|W menu remove|{"reachedHost":1,"open":true}
+PROBE|chromium|X fab-menu none|{"reachedHost":1,"prevented":false,"open":false}
+PROBE|chromium|X fab-menu remove|{"reachedHost":1,"prevented":false,"open":true}
+PROBE|chromium|X fab-menu hide|{"reachedHost":1,"prevented":false,"open":false}
+PROBE|firefox|W menu none|{"reachedHost":1,"open":false}
+PROBE|firefox|W menu remove|{"reachedHost":1,"open":true}
+PROBE|firefox|X fab-menu none|{"reachedHost":1,"prevented":false,"open":false}
+PROBE|firefox|X fab-menu remove|{"reachedHost":1,"prevented":false,"open":true}
+PROBE|firefox|X fab-menu hide|{"reachedHost":1,"prevented":false,"open":false}
+PROBE|webkit|W menu none|{"reachedHost":1,"open":false}
+PROBE|webkit|W menu remove|{"reachedHost":1,"open":true}
+PROBE|webkit|X fab-menu none|{"reachedHost":1,"prevented":false,"open":false}
+PROBE|webkit|X fab-menu remove|{"reachedHost":1,"prevented":false,"open":true}
+PROBE|webkit|X fab-menu hide|{"reachedHost":1,"prevented":false,"open":false}

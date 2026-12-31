@@ -1,0 +1,105 @@
+// What a component can learn of a closed wrapper, what a slot in the list of a
+// button gives, and whether a focus event tells that focus was inside before.
+// Copy it to the repository's root as a .mjs file and run it with node there.
+import { chromium, firefox, webkit } from 'playwright';
+
+const run = async () => {
+  const out = [];
+  const define = (name, shadow) => {
+    if (!customElements.get(name)) {
+      customElements.define(name, class extends HTMLElement {
+        root = Object.assign(this.attachShadow({ mode: 'open' }), { innerHTML: shadow });
+      });
+    }
+  };
+  define('c-box', '<div id="box"><slot></slot><slot name="action"></slot></div>');
+  define('c-tip', '<slot></slot><div popover><slot name="text"></slot></div>');
+  const wrap = (host, mode, shadow) => {
+    const root = host.attachShadow({ mode });
+    root.innerHTML = shadow;
+    return root;
+  };
+
+  // A: from the component's own slot down, through a closed wrapper.
+  for (const mode of ['open', 'closed']) {
+    document.body.innerHTML = '<div id="w1"><button id="x">x</button></div>';
+    const outer = wrap(w1, mode, '<div id="w2"><slot id="s1" hidden></slot></div>');
+    const inner = wrap(outer.querySelector('#w2'), mode, '<c-box><slot id="s2"></slot></c-box>');
+    const slot = inner.querySelector('c-box').root.querySelector('slot');
+    const path = [];
+    for (let nodes = slot.assignedElements(); nodes.length; nodes = nodes[0].localName === 'slot' ? nodes[0].assignedElements() : []) {
+      path.push(nodes[0].id + (nodes[0].hidden ? ' hidden' : '') + ' ' + getComputedStyle(nodes[0]).display);
+    }
+    out.push('A ' + mode + ': down ' + JSON.stringify(path) + ', assignedSlot ' + (x.assignedSlot?.id ?? null) + ', in the light tree of the component ' + inner.querySelector('c-box').querySelectorAll('slot').length);
+  }
+
+  // B: focus that moves between two buttons that the page passes into one
+  // element of the wrapper. The last focusout's target against relatedTarget.
+  for (const mode of ['open', 'closed']) {
+    document.body.innerHTML = '<button id="before">b</button><div id="w"><button id="a">a</button><button id="b">b</button></div>';
+    const root = wrap(w, mode, '<c-box><div slot="action"><slot></slot></div></c-box>');
+    const box = root.querySelector('c-box').root.querySelector('#box');
+    let left;
+    const seen = [];
+    box.addEventListener('focusout', (e) => { left = e.target; });
+    box.addEventListener('focusin', (e) => {
+      seen.push(e.target.id + ' from ' + (e.relatedTarget?.id ?? null) + ', from inside ' + (!!left && e.relatedTarget === left));
+    });
+    for (const id of ['before', 'a', 'b', 'before', 'b']) document.getElementById(id).focus();
+    out.push('B ' + mode + ': ' + JSON.stringify(seen));
+  }
+  return out;
+};
+
+// C: the description of the wrapper's button by the slot that a text is
+// assigned to, in Chromium's tree. The popover is closed.
+const CASES = [
+  ['text', 'Explains the field', '<c-tip><button id="t">?</button><slot id="s" slot="text"></slot></c-tip>'],
+  ['text and an element', 'Explains <b>this</b> field', '<c-tip><button id="t">?</button><slot id="s" slot="text"></slot></c-tip>'],
+  ['fallback text', '', '<c-tip><button id="t">?</button><slot id="s" name="n" slot="text">Fallback</slot></c-tip>'],
+  ['white space alone', ' ', '<c-tip><button id="t">?</button><slot id="s" slot="text"></slot></c-tip>'],
+];
+const build = ([, light, shadow]) => {
+  document.body.innerHTML = '<div id="w"></div>';
+  w.innerHTML = light;
+  const root = w.attachShadow({ mode: 'open' });
+  root.innerHTML = shadow;
+  root.querySelector('#t').ariaDescribedByElements = [root.querySelector('#s')];
+};
+// The outer wrapper has the button and passes the page's text to the inner.
+const buildTwo = (which) => {
+  document.body.innerHTML = '<div id="w">Explains the field</div>';
+  const outer = w.attachShadow({ mode: 'open' });
+  outer.innerHTML = '<div id="w2"><button id="t">?</button><slot id="s1" slot="text"></slot></div>';
+  const inner = outer.querySelector('#w2').attachShadow({ mode: 'open' });
+  inner.innerHTML = '<c-tip><slot></slot><slot id="s2" name="text" slot="text"></slot></c-tip>';
+  const button = outer.querySelector('#t');
+  button.ariaDescribedByElements = [(which === 's1' ? outer : inner).querySelector('#' + which)];
+  return button.ariaDescribedByElements.length;
+};
+
+for (const [name, engine] of Object.entries({ chromium, firefox, webkit })) {
+  const browser = await engine.launch();
+  const page = await browser.newPage();
+  console.log('# ' + name + ' ' + browser.version());
+  console.log((await page.evaluate(run)).join('\n'));
+  const describe = async () => {
+    const cdp = await page.context().newCDPSession(page);
+    const { nodes } = await cdp.send('Accessibility.getFullAXTree');
+    return JSON.stringify(nodes.find((n) => n.role?.value === 'button')?.description?.value ?? '');
+  };
+  for (const c of CASES) {
+    await page.evaluate(build, c);
+    if (name === 'chromium') console.log('C ' + c[0] + ': ' + await describe());
+  }
+  if (name === 'chromium') {
+    await page.evaluate(build, CASES[3]);
+    await page.evaluate(() => { w.firstChild.data = 'Later'; });
+    console.log('C white space that becomes a text: ' + await describe());
+  }
+  for (const which of ['s1', 's2']) {
+    const length = await page.evaluate(buildTwo, which);
+    console.log('D two wrappers, button in the outer, list of ' + which + ': length ' + length + (name === 'chromium' ? ', ' + await describe() : ''));
+  }
+  await browser.close();
+}

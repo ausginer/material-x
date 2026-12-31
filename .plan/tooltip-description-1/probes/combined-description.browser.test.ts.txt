@@ -1,0 +1,56 @@
+// Probe for repo:RD-223: whether a control can have its own description and the text of a tooltip together, in each form that the decision needs.
+// Readings: ../checks/combined-description.txt.
+// Run: copy to packages/material-x/tests/combined-description.browser.test.ts, build the workspace's packages that material-x needs, then, in
+// packages/material-x: MX_TEST_ENGINES=chromium,firefox,webkit aube exec vitest run -c vitest.config.ts --project 'browser*' --silent=false tests/combined-description.browser.test.ts
+// The probe sets the lists by hand, in the place of the repair. It has no tooltip element. Remove the copy afterwards.
+import { it } from 'vitest';
+import { commands, server } from 'vitest/browser';
+import { internals } from '@ydinjs/core/element.js';
+import '../src/button/split-button.ts';
+import '../src/select/option.ts';
+import '../src/select/select.ts';
+import '../src/text-field/multiline-text-field.ts';
+import '../src/text-field/text-field.ts';
+import { nextFrame } from './browser.ts';
+const rows: string[] = [];
+const settle = async () => { await nextFrame(); await nextFrame(); await nextFrame(); };
+async function tree(): Promise<string> {
+  if (server.browser !== 'chromium') return 'not read';
+  const found: string[] = [];
+  const visit = (node: any) => { if (!node || typeof node !== 'object') return; if (Array.isArray(node)) { node.forEach(visit); return; }
+    if (['button','textbox','combobox','group'].includes(node.role)) found.push(node.role + ' ' + JSON.stringify(node.name) + ' described ' + JSON.stringify(node.description ?? '')); visit(node.children); };
+  visit(await commands.readAccessibilityTree('#wrap')); return found.join('; ');
+}
+const wrap = (h: string) => { document.body.innerHTML = '<p id="page">Page text</p><div id="wrap" role="group" aria-label="Wrap">' + h + '</div><div popover id="pop"><span id="tip">Tip text</span></div>'; };
+const list = (l: any) => l == null ? String(l) : '[' + [...l].map((e: any) => e.id || e.localName).join(',') + ']';
+const S = '<span id="own" slot="support">Own support</span>', C = '<span id="cnt" slot="counter">3/10</span>';
+const $q = (s: string) => document.querySelector<any>(s)!;
+it('probe', async () => {
+  for (const tag of ['mx-text-field', 'mx-multiline-text-field']) {
+    wrap('<' + tag + ' id="host" aria-label="Label">' + S + C + '</' + tag + '>'); await settle();
+    const field = $q('#host').shadowRoot.querySelector('.input');
+    rows.push(tag + ' as is: attr=' + field.getAttribute('aria-describedby') + ' ' + list(field.ariaDescribedByElements) + ' ' + await tree());
+    const own = [...field.ariaDescribedByElements ?? []];
+    field.ariaDescribedByElements = [...own, $q('#tip')]; await settle();
+    rows.push(tag + ' own+tip: attr=' + JSON.stringify(field.getAttribute('aria-describedby')) + ' ' + list(field.ariaDescribedByElements) + ' ' + await tree());
+    $q('#own').textContent = 'Changed'; await settle();
+    rows.push(tag + ' own text changed: ' + await tree());
+    field.ariaDescribedByElements = [$q('#page')]; await settle();
+    rows.push(tag + ' page elements: ' + list(field.ariaDescribedByElements) + ' ' + await tree());
+    field.setAttribute('aria-describedby', 'support counter'); await settle();
+    rows.push(tag + ' ids again: ' + list(field.ariaDescribedByElements) + ' ' + await tree());
+  }
+  wrap('<mx-select id="host" aria-label="Label">' + S + '<mx-option>Apple</mx-option></mx-select>'); await settle();
+  const i = internals($q('#host'));
+  i.ariaDescribedByElements = [$q('#own'), $q('#tip')]; await settle();
+  rows.push('select internals own+tip: ' + list(i.ariaDescribedByElements) + ' hostAttr=' + $q('#host').getAttribute('aria-describedby') + ' ' + await tree());
+  $q('#host').setAttribute('aria-describedby', 'page'); await settle(); rows.push('select page attr over internals: ' + await tree());
+  $q('#host').setAttribute('aria-describedby', 'page own'); await settle(); rows.push('select page names own support too: ' + await tree());
+  wrap('<mx-split-button id="host" secondarylabel="More">Label</mx-split-button>'); await settle();
+  const h = $q('#host'), lead = h.shadowRoot.querySelector('mx-button'), nat = lead.shadowRoot.querySelector('button');
+  h.ariaDescribedByElements = [$q('#tip')]; lead.ariaDescribedByElements = h.ariaDescribedByElements; await settle();
+  rows.push('split leading chain: lead=' + list(lead.ariaDescribedByElements) + ' native=' + list(nat.ariaDescribedByElements) + ' ' + await tree());
+  h.ariaDescribedByElements = null; lead.ariaDescribedByElements = null; await settle();
+  rows.push('split withdrawn: native=' + list(nat.ariaDescribedByElements) + ' ' + await tree());
+  console.log('ENGINE ' + server.browser + '\n' + rows.join('\n'));
+});

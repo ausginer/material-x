@@ -75,14 +75,14 @@ export const roundedSnippet = `mx-docked-toolbar {
 
 ## Playground
 
-<LinkTo kind="Docked toolbar" story="Playground">
+<LinkTo kind="Actions/Toolbar/Docked" story="Playground">
   Playground
 </LinkTo>
 
 ## When to use it
 
-- A docked toolbar holds global actions of the page, such as those of a message that the page shows, across the bottom of the window. A <LinkTo kind="Floating toolbar">floating toolbar</LinkTo> holds contextual ones over the content.
-- Don't show a toolbar and a <LinkTo kind="Navigation bar">navigation bar</LinkTo> on the same screen.
+- A docked toolbar holds global actions of the page, such as those of a message that the page shows, across the bottom of the window. A <LinkTo kind="Actions/Toolbar/Floating" story="Playground">floating toolbar</LinkTo> holds contextual ones over the content.
+- Don't show a toolbar and a <LinkTo kind="Navigation/Navigation bar" story="Playground">navigation bar</LinkTo> on the same screen.
 
 ## Position
 
@@ -98,7 +98,7 @@ The toolbar is as wide as its containing block, and doesn't position itself. The
 
 <Source code={arrangementSnippet} language="js" />
 
-- A key action in the middle, with the others at the edges, is the page's CSS. The host of a button or an icon button has no box, so the page gives the margin to the `impl` part of the one with the class `key`:
+- A key action in the middle, with the others at the edges, is the page's CSS. With the example below, the key action is in the middle of the toolbar when the items before it and the items after it take up the same width. Otherwise, it is nearer to the narrower side. The host of a button or an icon button has no box, so the page gives the margin to the `impl` part of the one with the class `key`:
 
 <Source code={keyActionSnippet} language="css" />
 
@@ -114,7 +114,7 @@ Put the actions that don't fit in an `mx-menu` that an icon button at the traili
 
 ## Dividers
 
-Separate groups of actions with an <LinkTo kind="Divider">`mx-divider`</LinkTo> with `orientation="vertical"`. The divider is no button, and the arrow keys pass over it.
+Separate groups of actions with an <LinkTo kind="Containment/Divider" story="Playground">`mx-divider`</LinkTo> with `orientation="vertical"`. The divider is no button, and the arrow keys pass over it.
 
 ## Styling
 

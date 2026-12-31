@@ -1,0 +1,40 @@
+// Probe for #924: is mx-split-button as wide as its two buttons, and does it sit in a line of content as mx-button does? Readings:
+// ../checks/split-width.txt.
+// Run: copy to packages/material-x/tests/button/split-width.browser.test.ts, then, in packages/material-x:
+// MX_TEST_ENGINES=chromium,firefox,webkit aube exec vitest run -c vitest.config.ts --silent=false tests/button/split-width.browser.test.ts
+// It writes the readings to the console. Remove the copy afterwards.
+import { it } from 'vitest';
+import { server } from 'vitest/browser';
+import '../../src/button/button.ts';
+import '../../src/button/split-button.ts';
+
+const frame = () => new Promise((r) => requestAnimationFrame(() => r(undefined)));
+const box = (e: Element) => { const r = e.getBoundingClientRect(); return { x: Math.round(r.x * 10) / 10, y: Math.round(r.y * 10) / 10, w: Math.round(r.width * 10) / 10, h: Math.round(r.height * 10) / 10 }; };
+
+it('split button width and flow', async () => {
+  const root = document.createElement('div');
+  root.style.cssText = 'width: 600px; font: 16px sans-serif; margin: 0; padding: 0';
+  root.innerHTML = `
+    <div id="one"><mx-split-button secondarylabel="More">Save</mx-split-button></div>
+    <div id="two"><mx-split-button secondarylabel="More">Save</mx-split-button> <mx-split-button secondarylabel="More">Send</mx-split-button></div>
+    <div id="btns"><mx-button>Save</mx-button> <mx-button>Send</mx-button></div>
+    <p id="text">Before <mx-split-button secondarylabel="More">Save</mx-split-button> after</p>`;
+  document.body.append(root);
+  await customElements.whenDefined('mx-split-button');
+  await frame(); await frame();
+  const parts = (s: Element) => {
+    const sr = s.shadowRoot!;
+    const group = sr.querySelector('mx-connected-button-group')!;
+    const lead = sr.querySelector('mx-button')!.shadowRoot!.querySelector('.host')!;
+    const tail = sr.querySelector('mx-icon-button')!.shadowRoot!.querySelector('.host')!;
+    return { hostDisplay: getComputedStyle(s).display, groupDisplay: getComputedStyle(group).display, group: box(group), lead: box(lead), tail: box(tail) };
+  };
+  const one = parts(root.querySelector('#one mx-split-button')!);
+  const two = [...root.querySelectorAll('#two mx-split-button')].map(parts);
+  const btns = [...root.querySelectorAll('#btns mx-button')].map((b) => ({ hostDisplay: getComputedStyle(b).display, inner: box(b.shadowRoot!.querySelector('.host')!) }));
+  const textSb = parts(root.querySelector('#text mx-split-button')!);
+  const textBox = box(root.querySelector('#text')!);
+  const reading = { ua: navigator.userAgent, container: box(root), one, two, btns, text: { p: textBox, split: textSb } };
+  console.log(`READING ${server.browser} ${JSON.stringify(reading)}`);
+  root.remove();
+});

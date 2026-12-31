@@ -1,0 +1,275 @@
+
+## FRAMEWORK_SNIPPETS / React as tsx: 0 of 330 characters without a scope
+  keyword.control.import.tsx: import
+  punctuation.definition.block.tsx: {
+  variable.other.readwrite.alias.tsx: useState
+  keyword.control.from.tsx: from
+  punctuation.definition.string.begin.tsx: '
+  string.quoted.single.tsx: react
+  punctuation.definition.string.end.tsx: '
+  punctuation.terminator.statement.tsx: ;
+  punctuation.definition.comment.tsx: //
+  comment.line.double-slash.tsx: The JSX types of the elements, for TypeScript
+  keyword.control.type.tsx: type
+  keyword.control.export.tsx: export
+  storage.type.function.tsx: function
+  entity.name.function.tsx: Notifications
+  punctuation.definition.parameters.begin.tsx: (
+  punctuation.definition.parameters.end.tsx: )
+  storage.type.tsx: const
+  punctuation.definition.binding-pattern.array.tsx: [
+  variable.other.constant.tsx: checked
+  punctuation.separator.comma.tsx: ,
+  keyword.operator.assignment.tsx: =
+  meta.brace.round.tsx: (
+  constant.language.boolean.false.tsx: false
+  keyword.control.flow.tsx: return
+  punctuation.definition.tag.begin.tsx: <
+  support.class.component.tsx: mx-switch
+  entity.other.attribute-name.tsx: aria-label
+  string.quoted.double.tsx: Notifications
+  punctuation.section.embedded.begin.tsx: {
+  variable.other.readwrite.tsx: checked
+  punctuation.section.embedded.end.tsx: }
+  storage.type.function.arrow.tsx: =>
+  keyword.operator.logical.tsx: !
+  punctuation.definition.tag.end.tsx: />
+
+## FRAMEWORK_SNIPPETS / React as jsx: 0 of 330 characters without a scope
+  keyword.control.import.js.jsx: import
+  punctuation.definition.block.js.jsx: {
+  variable.other.readwrite.alias.js.jsx: useState
+  keyword.control.from.js.jsx: from
+  punctuation.definition.string.begin.js.jsx: '
+  string.quoted.single.js.jsx: react
+  punctuation.definition.string.end.js.jsx: '
+  punctuation.terminator.statement.js.jsx: ;
+  punctuation.definition.comment.js.jsx: //
+  comment.line.double-slash.js.jsx: The JSX types of the elements, for TypeScript
+  keyword.control.type.js.jsx: type
+  keyword.control.export.js.jsx: export
+  storage.type.function.js.jsx: function
+  entity.name.function.js.jsx: Notifications
+  punctuation.definition.parameters.begin.js.jsx: (
+  punctuation.definition.parameters.end.js.jsx: )
+  storage.type.js.jsx: const
+  punctuation.definition.binding-pattern.array.js.jsx: [
+  variable.other.constant.js.jsx: checked
+  punctuation.separator.comma.js.jsx: ,
+  keyword.operator.assignment.js.jsx: =
+  meta.brace.round.js.jsx: (
+  constant.language.boolean.false.js.jsx: false
+  keyword.control.flow.js.jsx: return
+  punctuation.definition.tag.begin.js.jsx: <
+  support.class.component.js.jsx: mx-switch
+  entity.other.attribute-name.js.jsx: aria-label
+  string.quoted.double.js.jsx: Notifications
+  punctuation.section.embedded.begin.js.jsx: {
+  variable.other.readwrite.js.jsx: checked
+  punctuation.section.embedded.end.js.jsx: }
+  storage.type.function.arrow.js.jsx: =>
+  keyword.operator.logical.js.jsx: !
+  punctuation.definition.tag.end.js.jsx: />
+
+## FRAMEWORK_SNIPPETS / Vue as vue: 178 of 416 characters without a scope
+  text.html.vue: // vite.config.js
+  punctuation.definition.comment.vue: <!--
+  comment.block.vue: Notifications.vue
+  punctuation.definition.tag.begin.html.vue: <
+  entity.name.tag.script.html.vue: script
+  entity.other.attribute-name.html: setup
+  punctuation.definition.tag.end.html.vue: >
+  keyword.control.import.js: import
+  punctuation.definition.block.js: {
+  variable.other.readwrite.alias.js: ref
+  keyword.control.from.js: from
+  punctuation.definition.string.begin.js: '
+  string.quoted.single.js: vue
+  punctuation.definition.string.end.js: '
+  punctuation.terminator.statement.js: ;
+  storage.type.js: const
+  variable.other.constant.js: checked
+  keyword.operator.assignment.js: =
+  entity.name.function.js: ref
+  meta.brace.round.js: (
+  constant.language.boolean.false.js: false
+  entity.name.tag.template.html.vue: template
+  punctuation.definition.tag.begin.html: <
+  entity.name.tag.html: mx-switch
+  punctuation.separator.key-value.html: =
+  punctuation.definition.string.begin.html: "
+  string.quoted.double.html: Notifications
+  punctuation.definition.string.end.html: "
+  punctuation.definition.tag.end.html: />
+
+## FRAMEWORK_SNIPPETS / Angular as ts: 0 of 359 characters without a scope
+  keyword.control.import.ts: import
+  punctuation.definition.block.ts: {
+  variable.other.readwrite.alias.ts: Component
+  punctuation.separator.comma.ts: ,
+  keyword.control.from.ts: from
+  punctuation.definition.string.begin.ts: '
+  string.quoted.single.ts: @angular/core
+  punctuation.definition.string.end.ts: '
+  punctuation.terminator.statement.ts: ;
+  punctuation.decorator.ts: @
+  entity.name.function.ts: Component
+  meta.brace.round.ts: (
+  meta.object-literal.key.ts: selector
+  punctuation.separator.key-value.ts: :
+  meta.brace.square.ts: [
+  variable.other.constant.ts: CUSTOM_ELEMENTS_SCHEMA
+  punctuation.definition.string.template.begin.ts: `
+  string.template.ts: <mx-switch
+  punctuation.definition.string.template.end.ts: `
+  keyword.control.export.ts: export
+  storage.type.class.ts: class
+  entity.name.type.class.ts: Notifications
+  storage.modifier.ts: readonly
+  variable.object.property.ts: checked
+  keyword.operator.assignment.ts: =
+  constant.language.boolean.false.ts: false
+
+## FRAMEWORK_SNIPPETS / Angular as angular-ts: 0 of 359 characters without a scope
+  keyword.control.import.ts: import
+  punctuation.definition.block.ts: {
+  variable.other.readwrite.alias.ts: Component
+  punctuation.separator.comma.ts: ,
+  keyword.control.from.ts: from
+  punctuation.definition.string.begin.ts: '
+  string.quoted.single.ts: @angular/core
+  punctuation.definition.string.end.ts: '
+  punctuation.terminator.statement.ts: ;
+  punctuation.decorator.ts: @
+  entity.name.function.ts: Component
+  meta.brace.round.ts: (
+  meta.object-literal.key.ts: selector
+  punctuation.separator.key-value.ts: :
+  meta.brace.square.ts: [
+  variable.other.constant.ts: CUSTOM_ELEMENTS_SCHEMA
+  string: `
+  punctuation.definition.tag.begin.html: <
+  entity.name.tag.html: mx-switch
+  entity.other.attribute-name.html: aria-label
+  punctuation.separator.key-value.html: =
+  punctuation.definition.string.begin.html: "
+  string.quoted.double.html: Notifications
+  punctuation.definition.string.end.html: "
+  punctuation.definition.tag.end.html: >
+  keyword.control.export.ts: export
+  storage.type.class.ts: class
+  entity.name.type.class.ts: Notifications
+  storage.modifier.ts: readonly
+  variable.object.property.ts: checked
+  keyword.operator.assignment.ts: =
+  constant.language.boolean.false.ts: false
+
+## HERO_SNIPPETS / HTML as html: 4 of 101 characters without a scope
+  punctuation.definition.tag.begin.html: <
+  entity.name.tag.html: script
+  entity.other.attribute-name.html: type
+  punctuation.separator.key-value.html: =
+  punctuation.definition.string.begin.html: "
+  string.quoted.double.html: module
+  punctuation.definition.string.end.html: "
+  punctuation.definition.tag.end.html: >
+  keyword.control.import.js: import
+  punctuation.definition.string.begin.js: '
+  string.quoted.single.js: @ydinjs/material-x/button/button.js
+  punctuation.definition.string.end.js: '
+  punctuation.terminator.statement.js: ;
+  source.js-ignored-vscode: <
+  text.html.basic: Save
+
+## HERO_SNIPPETS / React as tsx: 0 of 92 characters without a scope
+  keyword.control.import.tsx: import
+  punctuation.definition.string.begin.tsx: '
+  string.quoted.single.tsx: @ydinjs/material-x/button/button.js
+  punctuation.definition.string.end.tsx: '
+  punctuation.terminator.statement.tsx: ;
+  keyword.control.export.tsx: export
+  storage.type.tsx: const
+  entity.name.function.tsx: Save
+  keyword.operator.assignment.tsx: =
+  punctuation.definition.parameters.begin.tsx: (
+  punctuation.definition.parameters.end.tsx: )
+  storage.type.function.arrow.tsx: =>
+  punctuation.definition.tag.begin.tsx: <
+  support.class.component.tsx: mx-button
+  punctuation.definition.tag.end.tsx: >
+  meta.jsx.children.tsx: Save
+
+## HERO_SNIPPETS / React as jsx: 0 of 92 characters without a scope
+  keyword.control.import.js.jsx: import
+  punctuation.definition.string.begin.js.jsx: '
+  string.quoted.single.js.jsx: @ydinjs/material-x/button/button.js
+  punctuation.definition.string.end.js.jsx: '
+  punctuation.terminator.statement.js.jsx: ;
+  keyword.control.export.js.jsx: export
+  storage.type.js.jsx: const
+  entity.name.function.js.jsx: Save
+  keyword.operator.assignment.js.jsx: =
+  punctuation.definition.parameters.begin.js.jsx: (
+  punctuation.definition.parameters.end.js.jsx: )
+  storage.type.function.arrow.js.jsx: =>
+  punctuation.definition.tag.begin.js.jsx: <
+  support.class.component.js.jsx: mx-button
+  punctuation.definition.tag.end.js.jsx: >
+  meta.jsx.children.js.jsx: Save
+
+## HERO_SNIPPETS / Vue as vue: 0 of 114 characters without a scope
+  punctuation.definition.tag.begin.html.vue: <
+  entity.name.tag.script.html.vue: script
+  entity.other.attribute-name.html: setup
+  punctuation.definition.tag.end.html.vue: >
+  keyword.control.import.js: import
+  punctuation.definition.string.begin.js: '
+  string.quoted.single.js: @ydinjs/material-x/button/button.js
+  punctuation.definition.string.end.js: '
+  punctuation.terminator.statement.js: ;
+  entity.name.tag.template.html.vue: template
+  punctuation.definition.tag.begin.html: <
+  entity.name.tag.html: mx-button
+  punctuation.definition.tag.end.html: >
+  text.html.derivative: Save
+
+## IMPORT_SNIPPETS / JavaScript as js: 0 of 95 characters without a scope
+  keyword.control.import.js: import
+  punctuation.definition.string.begin.js: '
+  string.quoted.single.js: @ydinjs/material-x/button/button.js
+  punctuation.definition.string.end.js: '
+  punctuation.terminator.statement.js: ;
+
+## INSTALL_SNIPPETS / npm as shellscript: 0 of 28 characters without a scope
+  entity.name.command.shell: npm
+  string.unquoted.argument.shell: install
+
+## INSTALL_SNIPPETS / pnpm as shellscript: 0 of 25 characters without a scope
+  entity.name.command.shell: pnpm
+  string.unquoted.argument.shell: add
+
+## INSTALL_SNIPPETS / yarn as shellscript: 0 of 25 characters without a scope
+  entity.name.command.shell: yarn
+  string.unquoted.argument.shell: add
+
+## THEME_SNIPPETS / CSS as css: 0 of 72 characters without a scope
+  punctuation.definition.entity.css: :
+  entity.other.attribute-name.pseudo-class.css: root
+  punctuation.section.property-list.begin.bracket.curly.css: {
+  variable.css: --md-sys-color-primary
+  punctuation.separator.key-value.css: :
+  punctuation.definition.constant.css: #
+  constant.other.color.rgb-value.hex.css: 3f6900
+  punctuation.terminator.rule.css: ;
+  punctuation.section.property-list.end.bracket.curly.css: }
+
+## USE_SNIPPETS / HTML as html: 23 of 126 characters without a scope
+  punctuation.definition.tag.begin.html: <
+  entity.name.tag.html: mx-button
+  punctuation.definition.tag.end.html: >
+  text.html.basic: Save
+  entity.other.attribute-name.html: color
+  punctuation.separator.key-value.html: =
+  punctuation.definition.string.begin.html: "
+  string.quoted.double.html: tonal
+  punctuation.definition.string.end.html: "

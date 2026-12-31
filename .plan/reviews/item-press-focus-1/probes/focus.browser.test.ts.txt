@@ -1,0 +1,117 @@
+// The reviewer's probe for RD-234 (#989): elements in `actions` that the architect's probes don't have, and what the repair could change around them.
+// Readings: ../checks/readings.txt. Run: copy to packages/material-x/tests/zz-focus.browser.test.ts, then, in packages/material-x, one engine at a time:
+// MX_TEST_ENGINES=chromium aube exec just test --project 'browser*' --silent=false tests/zz-focus.browser.test.ts
+// Once with the reviewed source and once with ListInteractiveItemCore.ts of 46a493889. Remove the copy afterwards.
+import { it } from 'vitest';
+import { commands, server } from 'vitest/browser';
+import '../src/button/button.ts';
+import '../src/button/icon-button.ts';
+import '../src/button/split-button.ts';
+import '../src/checkbox/checkbox.ts';
+import '../src/chip/input-chip.ts';
+import '../src/list/list.ts';
+import '../src/list/list-button-item.ts';
+import '../src/list/list-link-item.ts';
+import '../src/menu/menu.ts';
+import '../src/menu/menu-item.ts';
+import '../src/select/select.ts';
+import '../src/slider/slider.ts';
+import '../src/switch/switch.ts';
+import '../src/text-field/text-field.ts';
+import '../src/tooltip/tooltip.ts';
+import { centreOf, nextPaint } from './browser.ts';
+
+customElements.define('x-face', class extends HTMLElement {
+  static formAssociated = true;
+  constructor() { super(); this.attachShadow({ mode: 'open' }).innerHTML = '<slot></slot><input class="inner" style="width:60px">'; }
+});
+const name = (t: EventTarget | null) => (t instanceof Element ? t.id || t.className || t.localName : t ? 'document' : 'null');
+const deep = () => { let e = document.activeElement; let s = name(e); while (e?.shadowRoot?.activeElement) { e = e.shadowRoot.activeElement; s += '>' + name(e); } return s; };
+const out: string[] = [];
+const $ = (s: string) => document.querySelector<HTMLElement>(s)!;
+type P = readonly [number, number];
+const press = async (p: P, button?: 'right') => { await commands.pointerPress(...(p as [number, number]), ...((button ? [button] : []) as never[])); await commands.pointerRelease(...((button ? [button] : []) as never[])); await nextPaint(); };
+// A host with display: contents has no box, so its inner one is pressed.
+const centre = (e: Element): P => centreOf((e.getBoundingClientRect().width > 0 ? e : (e.shadowRoot?.querySelector('.host') ?? e)) as HTMLElement) as unknown as P;
+const inRoot = (host: string, inner: string) => $(host).shadowRoot!.querySelector(inner)!;
+type Case = { html: string; at?: () => P; before?: () => void; button?: 'right'; attrs?: string; wrap?: (h: string) => string; after?: () => string };
+const optionAt = (i: number, n: number) => (): P => { const r = $('#s').getBoundingClientRect(); return [r.left + 12, r.top + (r.height * (i + 0.5)) / n]; };
+const CASES: Record<string, Case> = {
+  'select listbox, enabled option': { html: '<select id="s" size="3"><option>one<option disabled>two<option>three</select>', at: optionAt(0, 3) },
+  'select listbox, disabled option': { html: '<select id="s" size="3"><option>one<option disabled>two<option>three</select>', at: optionAt(1, 3) },
+  'select listbox, disabled optgroup': { html: '<select id="s" size="3"><optgroup label="g" disabled><option>one<option>two</optgroup></select>', at: optionAt(1, 3) },
+  'link in a disabled page FACE': { html: '<x-face id="f" disabled><a href="#q" id="a">link</a></x-face>' },
+  'enabled input in the root of a disabled page FACE': { html: '<x-face id="f" disabled></x-face>', at: () => centre(inRoot('#f', '.inner')) },
+  'enabled input in the root of a page FACE in a disabled fieldset': { html: '<fieldset disabled><x-face id="f"></x-face></fieldset>', at: () => centre(inRoot('#f', '.inner')) },
+  'enabled native button in trail of a disabled mx-text-field': { html: '<mx-text-field id="f" disabled style="width:200px">L<button slot="trail" id="a">b</button></mx-text-field>' },
+  'disabled button in a focusable span': { html: '<span id="w" tabindex="0"><button id="a" disabled>x</button></span>' },
+  'mx-icon-button in a focusable span, disabled': { html: '<span id="w" tabindex="0"><mx-icon-button id="a" disabled aria-label="x">x</mx-icon-button></span>' },
+  'button that cancels its mousedown, item had focus': { html: '<button id="a">x</button>', before: () => { $('#item').focus(); $('#a').addEventListener('mousedown', (e) => e.preventDefault()); } },
+  'button that cancels its mousedown, field had focus': { html: '<button id="a">x</button>', before: () => { $('#a').addEventListener('mousedown', (e) => e.preventDefault()); } },
+  'mousedown listener calls item.focus() and cancels': { html: '<button id="a">x</button>', before: () => { $('#a').addEventListener('mousedown', (e) => { e.preventDefault(); $('#item').focus(); }); } },
+  'click listener calls item.focus()': { html: '<button id="a">x</button>', before: () => { $('#a').addEventListener('click', () => { $('#item').focus(); }); } },
+  'right press on a text': { html: '<span id="a">text</span>', button: 'right' },
+  'right press on a disabled button': { html: '<button id="a" disabled>x</button>', button: 'right' },
+  'right press on a button': { html: '<button id="a">x</button>', button: 'right' },
+  'mx-checkbox': { html: '<mx-checkbox id="a" aria-label="c"></mx-checkbox>' },
+  'mx-checkbox disabled': { html: '<mx-checkbox id="a" disabled aria-label="c"></mx-checkbox>' },
+  'mx-switch': { html: '<mx-switch id="a" aria-label="c"></mx-switch>' },
+  'mx-switch disabled': { html: '<mx-switch id="a" disabled aria-label="c"></mx-switch>' },
+  'mx-switch in a disabled fieldset': { html: '<fieldset disabled><mx-switch id="a" aria-label="c"></mx-switch></fieldset>' },
+  'mx-button disabled': { html: '<mx-button id="a" disabled>x</mx-button>' },
+  'mx-slider': { html: '<mx-slider id="a" aria-label="c" style="width:120px"></mx-slider>' },
+  'mx-slider disabled': { html: '<mx-slider id="a" disabled aria-label="c" style="width:120px"></mx-slider>' },
+  'mx-text-field': { html: '<mx-text-field id="a" style="width:120px">L</mx-text-field>' },
+  'mx-text-field disabled': { html: '<mx-text-field id="a" disabled style="width:120px">L</mx-text-field>' },
+  'mx-select disabled': { html: '<mx-select id="a" disabled style="width:120px">L</mx-select>' },
+  'disabled item of an open mx-menu': { html: '<mx-menu id="m"><mx-menu-item>one</mx-menu-item><mx-menu-item id="a" disabled>two</mx-menu-item></mx-menu>', before: () => $('#m').showPopover(), after: () => 'open=' + $('#m').matches(':popover-open') },
+  'item of an open mx-menu': { html: '<mx-menu id="m"><mx-menu-item id="a">one</mx-menu-item></mx-menu>', before: () => $('#m').showPopover(), after: () => 'open=' + $('#m').matches(':popover-open') },
+  'disabled mx-icon-button in an mx-tooltip': { html: '<mx-tooltip><mx-icon-button id="a" disabled aria-label="x">x</mx-icon-button><span slot="tooltip">t</span></mx-tooltip>' },
+  'disabled mx-input-chip': { html: '<mx-input-chip id="a" disabled removelabel="r">Chip</mx-input-chip>' },
+  'button, item had focus': { html: '<button id="a">x</button>', before: () => $('#item').focus() },
+  'button right after a press on a disabled one': { html: '<button id="b" disabled>y</button><button id="a">x</button>', before: undefined, at: () => centre($('#a')) },
+  'label of the item': { html: '<button>x</button>', at: () => { const r = $('#item').getBoundingClientRect(); return [r.left + 30, r.top + r.height / 2]; } },
+  'label of a disabled item': { html: '<button>x</button>', attrs: 'href="#w" disabled', at: () => { const r = $('#item').getBoundingClientRect(); return [r.left + 30, r.top + r.height / 2]; } },
+  'label of an item in a disabled fieldset': { html: '<button>x</button>', wrap: (h) => '<fieldset disabled>' + h + '</fieldset>', at: () => { const r = $('#item').getBoundingClientRect(); return [r.left + 30, r.top + r.height / 2]; } },
+};
+
+it('probe', async () => {
+  for (const [tag, isRight] of [['mx-list-button-item', false], ['mx-list-link-item', false], ['outside', false], ['mx-list-button-item', true], ['outside', true]] as const) {
+    for (const [label, c] of Object.entries(CASES)) {
+      if (Boolean(c.button) !== isRight) { continue; }
+      if (tag === 'outside' && /item/.test(label)) { continue; }
+      const inner = '<span slot="actions" id="slot" style="display:inline-block">' + c.html + '</span>';
+      const html = tag === 'outside' ? '<div style="padding:20px">' + inner + '</div>'
+        : '<mx-list id="list" style="width:600px"><' + tag + ' id="item" ' + (c.attrs ?? 'href="#went"') + '>Item' + inner + '</' + tag + '></mx-list>';
+      document.body.innerHTML = '<input id="field">' + (c.wrap ?? ((h: string) => h))(html);
+      try {
+        await nextPaint(); await nextPaint();
+        $('#field').focus(); c.before?.(); await nextPaint();
+        const ev: string[] = [];
+        for (const t of ['blur', 'focus']) { window.addEventListener(t, (e) => { if (e.target instanceof Element) { ev.push(t + '@' + name(e.target)); } }, { capture: true, signal: AbortSignal.timeout(3000) }); }
+        let hit = ''; const seen = new AbortController();
+        for (const t of ['pointerdown', 'mousedown']) { window.addEventListener(t, (e) => { hit += t + '@' + e.composedPath().slice(0, 4).map(name).join('<') + ' '; }, { capture: true, signal: seen.signal }); }
+        const p = c.at ? c.at() : centre($('#a'));
+        await press(p, c.button);
+        seen.abort();
+        out.push([tag, label, deep(), ev.join(' '), hit, c.after?.() ?? ''].join(' | '));
+      } catch (error) { out.push([tag, label, 'ERROR ' + String(error).slice(0, 120)].join(' | ')); }
+      await commands.pointerRelease().catch(() => {});
+    }
+    if (tag === 'outside' || isRight) { continue; }
+    // A selection that a drag starts on a text in actions and ends on the label.
+    document.body.innerHTML = '<mx-list style="width:600px"><' + tag + ' id="item" href="#w">Label text<span slot="actions" id="a">selectable</span></' + tag + '></mx-list><p id="p">Text below</p>';
+    await nextPaint();
+    for (const [label, to] of [['the label', $('#item')], ['a text below', $('#p')]] as const) {
+      getSelection()!.removeAllRanges();
+      const r = $('#a').getBoundingClientRect(); const t = to.getBoundingClientRect();
+      await commands.pointerPress(r.left + 20, (r.top + r.bottom) / 2);
+      await commands.pointerMove(t.left + 30, (t.top + t.bottom) / 2, 5);
+      const s = String(getSelection());
+      await commands.pointerRelease(); await nextPaint();
+      out.push([tag, 'selection by a drag from a text in actions to ' + label, JSON.stringify(s), deep()].join(' | '));
+    }
+  }
+  document.body.replaceChildren();
+  console.log('PROBE ' + server.browser + ' ' + navigator.userAgent + '\n' + out.map((l) => 'R ' + l).join('\n'));
+}, 240000);

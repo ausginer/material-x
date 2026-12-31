@@ -4,7 +4,8 @@
     "className": "AssistChip",
     "observedAttributes": [
       "elevated",
-      "disabled"
+      "disabled",
+      "hidden"
     ],
     "reflection": [
       {
@@ -38,6 +39,22 @@
           "\"x\"": true,
           "\"1\"": true
         }
+      },
+      {
+        "name": "hidden",
+        "property": {
+          "1": "",
+          "true": "",
+          "false": null,
+          "\"x\"": "",
+          "null": null
+        },
+        "attribute": {
+          "null": false,
+          "\"\"": true,
+          "\"x\"": true,
+          "\"1\"": true
+        }
       }
     ],
     "instanceOf": {
@@ -51,11 +68,15 @@
       "ButtonLike": false,
       "IconButtonLike": false,
       "FABLike": false,
+      "FABMenuLike": false,
+      "KeepOpen": false,
       "SelectLike": false,
+      "ScrollFieldLike": false,
       "SliderLike": false,
       "SplitButtonLike": false,
       "ButtonGroupLike": false,
       "CardLike": false,
+      "CarouselLike": false,
       "BadgeLike": false,
       "Indeterminable": false,
       "DividerLike": false,
@@ -65,6 +86,8 @@
       "NavigationBarLike": false,
       "NavigationRailLike": false,
       "SearchViewLike": false,
+      "BottomSheetLike": false,
+      "SideSheetLike": false,
       "DialogLike": false,
       "RichTooltipLike": false,
       "ChipLike": true,
@@ -167,11 +190,15 @@
       "ButtonLike": false,
       "IconButtonLike": false,
       "FABLike": false,
+      "FABMenuLike": false,
+      "KeepOpen": false,
       "SelectLike": false,
+      "ScrollFieldLike": false,
       "SliderLike": false,
       "SplitButtonLike": false,
       "ButtonGroupLike": false,
       "CardLike": false,
+      "CarouselLike": false,
       "BadgeLike": true,
       "Indeterminable": false,
       "DividerLike": false,
@@ -181,6 +208,8 @@
       "NavigationBarLike": false,
       "NavigationRailLike": false,
       "SearchViewLike": false,
+      "BottomSheetLike": false,
+      "SideSheetLike": false,
       "DialogLike": false,
       "RichTooltipLike": false,
       "ChipLike": false,
@@ -229,6 +258,165 @@
     ]
   },
   {
+    "tag": "mx-bottom-sheet",
+    "className": "BottomSheet",
+    "observedAttributes": [
+      "handle",
+      "handlelabel"
+    ],
+    "reflection": [
+      {
+        "name": "handle",
+        "property": {
+          "1": "",
+          "true": "",
+          "false": null,
+          "\"x\"": "",
+          "null": null
+        },
+        "attribute": {
+          "null": false,
+          "\"\"": true,
+          "\"x\"": true,
+          "\"1\"": true
+        }
+      },
+      {
+        "name": "handlelabel",
+        "property": {
+          "1": "1",
+          "true": "true",
+          "false": "false",
+          "\"x\"": "x",
+          "null": null
+        },
+        "attribute": {
+          "null": null,
+          "\"\"": "",
+          "\"x\"": "x",
+          "\"1\"": "1"
+        }
+      }
+    ],
+    "instanceOf": {
+      "Checkable": false,
+      "Disableable": false,
+      "Linkable": false,
+      "Nameable": false,
+      "Selectable": false,
+      "Typeable": false,
+      "Valuable": false,
+      "ButtonLike": false,
+      "IconButtonLike": false,
+      "FABLike": false,
+      "FABMenuLike": false,
+      "KeepOpen": false,
+      "SelectLike": false,
+      "ScrollFieldLike": false,
+      "SliderLike": false,
+      "SplitButtonLike": false,
+      "ButtonGroupLike": false,
+      "CardLike": false,
+      "CarouselLike": false,
+      "BadgeLike": false,
+      "Indeterminable": false,
+      "DividerLike": false,
+      "LoadingIndicatorLike": false,
+      "ProgressIndicatorLike": false,
+      "TextFieldLike": false,
+      "NavigationBarLike": false,
+      "NavigationRailLike": false,
+      "SearchViewLike": false,
+      "BottomSheetLike": true,
+      "SideSheetLike": false,
+      "DialogLike": false,
+      "RichTooltipLike": false,
+      "ChipLike": false,
+      "InputChipLike": false,
+      "SnackbarLike": false,
+      "TabsLike": false,
+      "FocusForwarding": false
+    },
+    "statics": [
+      {
+        "key": "length",
+        "value": 0
+      },
+      {
+        "key": "name",
+        "value": "BottomSheet"
+      },
+      {
+        "key": "observedAttributes"
+      },
+      {
+        "key": "prototype"
+      }
+    ],
+    "prototype": [
+      {
+        "constructor": "BottomSheet",
+        "keys": [
+          {
+            "key": "close",
+            "kind": "function",
+            "enumerable": false
+          },
+          {
+            "key": "constructor",
+            "kind": "function",
+            "enumerable": false
+          },
+          {
+            "key": "expanded",
+            "kind": "get+set",
+            "enumerable": false
+          },
+          {
+            "key": "handle",
+            "kind": "get+set",
+            "enumerable": false
+          },
+          {
+            "key": "handlelabel",
+            "kind": "get+set",
+            "enumerable": false
+          },
+          {
+            "key": "open",
+            "kind": "get",
+            "enumerable": false
+          },
+          {
+            "key": "requestClose",
+            "kind": "function",
+            "enumerable": false
+          },
+          {
+            "key": "returnValue",
+            "kind": "get+set",
+            "enumerable": false
+          },
+          {
+            "key": "show",
+            "kind": "function",
+            "enumerable": false
+          },
+          {
+            "key": "showModal",
+            "kind": "function",
+            "enumerable": false
+          },
+          {
+            "key": "symbol:BottomSheetLike",
+            "kind": "value",
+            "enumerable": false
+          }
+        ]
+      }
+    ]
+  },
+  {
     "tag": "mx-button",
     "className": "Button",
     "observedAttributes": [
@@ -237,7 +425,8 @@
       "shape",
       "disabled",
       "name",
-      "type"
+      "type",
+      "hidden"
     ],
     "reflection": [
       {
@@ -335,6 +524,22 @@
           "\"x\"": "x",
           "\"1\"": "1"
         }
+      },
+      {
+        "name": "hidden",
+        "property": {
+          "1": "",
+          "true": "",
+          "false": null,
+          "\"x\"": "",
+          "null": null
+        },
+        "attribute": {
+          "null": false,
+          "\"\"": true,
+          "\"x\"": true,
+          "\"1\"": true
+        }
       }
     ],
     "instanceOf": {
@@ -348,11 +553,15 @@
       "ButtonLike": true,
       "IconButtonLike": false,
       "FABLike": false,
+      "FABMenuLike": false,
+      "KeepOpen": false,
       "SelectLike": false,
+      "ScrollFieldLike": false,
       "SliderLike": false,
       "SplitButtonLike": false,
       "ButtonGroupLike": false,
       "CardLike": false,
+      "CarouselLike": false,
       "BadgeLike": false,
       "Indeterminable": false,
       "DividerLike": false,
@@ -362,6 +571,8 @@
       "NavigationBarLike": false,
       "NavigationRailLike": false,
       "SearchViewLike": false,
+      "BottomSheetLike": false,
+      "SideSheetLike": false,
       "DialogLike": false,
       "RichTooltipLike": false,
       "ChipLike": false,
@@ -498,11 +709,15 @@
       "ButtonLike": false,
       "IconButtonLike": false,
       "FABLike": false,
+      "FABMenuLike": false,
+      "KeepOpen": false,
       "SelectLike": false,
+      "ScrollFieldLike": false,
       "SliderLike": false,
       "SplitButtonLike": false,
       "ButtonGroupLike": false,
       "CardLike": true,
+      "CarouselLike": false,
       "BadgeLike": false,
       "Indeterminable": false,
       "DividerLike": false,
@@ -512,13 +727,15 @@
       "NavigationBarLike": false,
       "NavigationRailLike": false,
       "SearchViewLike": false,
+      "BottomSheetLike": false,
+      "SideSheetLike": false,
       "DialogLike": false,
       "RichTooltipLike": false,
       "ChipLike": false,
       "InputChipLike": false,
       "SnackbarLike": false,
       "TabsLike": false,
-      "FocusForwarding": true
+      "FocusForwarding": false
     },
     "statics": [
       {
@@ -546,17 +763,7 @@
             "enumerable": false
           },
           {
-            "key": "focus",
-            "kind": "function",
-            "enumerable": false
-          },
-          {
             "key": "symbol:CardLike",
-            "kind": "value",
-            "enumerable": false
-          },
-          {
-            "key": "symbol:FocusForwarding",
             "kind": "value",
             "enumerable": false
           },
@@ -672,11 +879,15 @@
       "ButtonLike": true,
       "IconButtonLike": false,
       "FABLike": false,
+      "FABMenuLike": false,
+      "KeepOpen": false,
       "SelectLike": false,
+      "ScrollFieldLike": false,
       "SliderLike": false,
       "SplitButtonLike": false,
       "ButtonGroupLike": true,
       "CardLike": false,
+      "CarouselLike": false,
       "BadgeLike": false,
       "Indeterminable": false,
       "DividerLike": false,
@@ -686,6 +897,8 @@
       "NavigationBarLike": false,
       "NavigationRailLike": false,
       "SearchViewLike": false,
+      "BottomSheetLike": false,
+      "SideSheetLike": false,
       "DialogLike": false,
       "RichTooltipLike": false,
       "ChipLike": false,
@@ -803,11 +1016,15 @@
       "ButtonLike": false,
       "IconButtonLike": false,
       "FABLike": false,
+      "FABMenuLike": false,
+      "KeepOpen": false,
       "SelectLike": false,
+      "ScrollFieldLike": false,
       "SliderLike": false,
       "SplitButtonLike": false,
       "ButtonGroupLike": false,
       "CardLike": true,
+      "CarouselLike": false,
       "BadgeLike": false,
       "Indeterminable": false,
       "DividerLike": false,
@@ -817,6 +1034,8 @@
       "NavigationBarLike": false,
       "NavigationRailLike": false,
       "SearchViewLike": false,
+      "BottomSheetLike": false,
+      "SideSheetLike": false,
       "DialogLike": false,
       "RichTooltipLike": false,
       "ChipLike": false,
@@ -857,6 +1076,509 @@
           },
           {
             "key": "variant",
+            "kind": "get+set",
+            "enumerable": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "tag": "mx-carousel",
+    "className": "Carousel",
+    "observedAttributes": [
+      "layout",
+      "largemaxwidth"
+    ],
+    "reflection": [
+      {
+        "name": "layout",
+        "property": {
+          "1": "1",
+          "true": "true",
+          "false": "false",
+          "\"x\"": "x",
+          "null": null
+        },
+        "attribute": {
+          "null": null,
+          "\"\"": "",
+          "\"x\"": "x",
+          "\"1\"": "1"
+        }
+      },
+      {
+        "name": "largemaxwidth",
+        "property": {
+          "1": "1",
+          "true": "true",
+          "false": "false",
+          "\"x\"": null,
+          "null": null
+        },
+        "attribute": {
+          "null": null,
+          "\"\"": null,
+          "\"x\"": null,
+          "\"1\"": 1
+        }
+      }
+    ],
+    "instanceOf": {
+      "Checkable": false,
+      "Disableable": false,
+      "Linkable": false,
+      "Nameable": false,
+      "Selectable": false,
+      "Typeable": false,
+      "Valuable": false,
+      "ButtonLike": false,
+      "IconButtonLike": false,
+      "FABLike": false,
+      "FABMenuLike": false,
+      "KeepOpen": false,
+      "SelectLike": false,
+      "ScrollFieldLike": false,
+      "SliderLike": false,
+      "SplitButtonLike": false,
+      "ButtonGroupLike": false,
+      "CardLike": false,
+      "CarouselLike": true,
+      "BadgeLike": false,
+      "Indeterminable": false,
+      "DividerLike": false,
+      "LoadingIndicatorLike": false,
+      "ProgressIndicatorLike": false,
+      "TextFieldLike": false,
+      "NavigationBarLike": false,
+      "NavigationRailLike": false,
+      "SearchViewLike": false,
+      "BottomSheetLike": false,
+      "SideSheetLike": false,
+      "DialogLike": false,
+      "RichTooltipLike": false,
+      "ChipLike": false,
+      "InputChipLike": false,
+      "SnackbarLike": false,
+      "TabsLike": false,
+      "FocusForwarding": false
+    },
+    "statics": [
+      {
+        "key": "length",
+        "value": 0
+      },
+      {
+        "key": "name",
+        "value": "Carousel"
+      },
+      {
+        "key": "observedAttributes"
+      },
+      {
+        "key": "prototype"
+      }
+    ],
+    "prototype": [
+      {
+        "constructor": "Carousel",
+        "keys": [
+          {
+            "key": "constructor",
+            "kind": "function",
+            "enumerable": false
+          },
+          {
+            "key": "largemaxwidth",
+            "kind": "get+set",
+            "enumerable": false
+          },
+          {
+            "key": "layout",
+            "kind": "get+set",
+            "enumerable": false
+          },
+          {
+            "key": "symbol:CarouselLike",
+            "kind": "value",
+            "enumerable": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "tag": "mx-carousel-button-item",
+    "className": "CarouselButtonItem",
+    "observedAttributes": [
+      "disabled",
+      "hidden"
+    ],
+    "reflection": [
+      {
+        "name": "disabled",
+        "property": {
+          "1": "",
+          "true": "",
+          "false": null,
+          "\"x\"": "",
+          "null": null
+        },
+        "attribute": {
+          "null": false,
+          "\"\"": true,
+          "\"x\"": true,
+          "\"1\"": true
+        }
+      },
+      {
+        "name": "hidden",
+        "property": {
+          "1": "",
+          "true": "",
+          "false": null,
+          "\"x\"": "",
+          "null": null
+        },
+        "attribute": {
+          "null": false,
+          "\"\"": true,
+          "\"x\"": true,
+          "\"1\"": true
+        }
+      }
+    ],
+    "instanceOf": {
+      "Checkable": false,
+      "Disableable": true,
+      "Linkable": false,
+      "Nameable": false,
+      "Selectable": false,
+      "Typeable": false,
+      "Valuable": false,
+      "ButtonLike": false,
+      "IconButtonLike": false,
+      "FABLike": false,
+      "FABMenuLike": false,
+      "KeepOpen": false,
+      "SelectLike": false,
+      "ScrollFieldLike": false,
+      "SliderLike": false,
+      "SplitButtonLike": false,
+      "ButtonGroupLike": false,
+      "CardLike": false,
+      "CarouselLike": false,
+      "BadgeLike": false,
+      "Indeterminable": false,
+      "DividerLike": false,
+      "LoadingIndicatorLike": false,
+      "ProgressIndicatorLike": false,
+      "TextFieldLike": false,
+      "NavigationBarLike": false,
+      "NavigationRailLike": false,
+      "SearchViewLike": false,
+      "BottomSheetLike": false,
+      "SideSheetLike": false,
+      "DialogLike": false,
+      "RichTooltipLike": false,
+      "ChipLike": false,
+      "InputChipLike": false,
+      "SnackbarLike": false,
+      "TabsLike": false,
+      "FocusForwarding": false
+    },
+    "statics": [
+      {
+        "key": "length",
+        "value": 0
+      },
+      {
+        "key": "name",
+        "value": "CarouselButtonItem"
+      },
+      {
+        "key": "observedAttributes"
+      },
+      {
+        "key": "prototype"
+      }
+    ],
+    "prototype": [
+      {
+        "constructor": "CarouselButtonItem",
+        "keys": [
+          {
+            "key": "constructor",
+            "kind": "function",
+            "enumerable": false
+          },
+          {
+            "key": "disabled",
+            "kind": "get+set",
+            "enumerable": false
+          },
+          {
+            "key": "symbol:Disableable",
+            "kind": "value",
+            "enumerable": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "tag": "mx-carousel-item",
+    "className": "CarouselItem",
+    "observedAttributes": [
+      "hidden"
+    ],
+    "reflection": [
+      {
+        "name": "hidden",
+        "property": {
+          "1": "",
+          "true": "",
+          "false": null,
+          "\"x\"": "",
+          "null": null
+        },
+        "attribute": {
+          "null": false,
+          "\"\"": true,
+          "\"x\"": true,
+          "\"1\"": true
+        }
+      }
+    ],
+    "instanceOf": {
+      "Checkable": false,
+      "Disableable": false,
+      "Linkable": false,
+      "Nameable": false,
+      "Selectable": false,
+      "Typeable": false,
+      "Valuable": false,
+      "ButtonLike": false,
+      "IconButtonLike": false,
+      "FABLike": false,
+      "FABMenuLike": false,
+      "KeepOpen": false,
+      "SelectLike": false,
+      "ScrollFieldLike": false,
+      "SliderLike": false,
+      "SplitButtonLike": false,
+      "ButtonGroupLike": false,
+      "CardLike": false,
+      "CarouselLike": false,
+      "BadgeLike": false,
+      "Indeterminable": false,
+      "DividerLike": false,
+      "LoadingIndicatorLike": false,
+      "ProgressIndicatorLike": false,
+      "TextFieldLike": false,
+      "NavigationBarLike": false,
+      "NavigationRailLike": false,
+      "SearchViewLike": false,
+      "BottomSheetLike": false,
+      "SideSheetLike": false,
+      "DialogLike": false,
+      "RichTooltipLike": false,
+      "ChipLike": false,
+      "InputChipLike": false,
+      "SnackbarLike": false,
+      "TabsLike": false,
+      "FocusForwarding": false
+    },
+    "statics": [
+      {
+        "key": "length",
+        "value": 0
+      },
+      {
+        "key": "name",
+        "value": "CarouselItem"
+      },
+      {
+        "key": "observedAttributes"
+      },
+      {
+        "key": "prototype"
+      }
+    ],
+    "prototype": [
+      {
+        "constructor": "CarouselItem",
+        "keys": [
+          {
+            "key": "constructor",
+            "kind": "function",
+            "enumerable": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "tag": "mx-carousel-link-item",
+    "className": "CarouselLinkItem",
+    "observedAttributes": [
+      "disabled",
+      "href",
+      "target",
+      "hidden"
+    ],
+    "reflection": [
+      {
+        "name": "disabled",
+        "property": {
+          "1": "",
+          "true": "",
+          "false": null,
+          "\"x\"": "",
+          "null": null
+        },
+        "attribute": {
+          "null": false,
+          "\"\"": true,
+          "\"x\"": true,
+          "\"1\"": true
+        }
+      },
+      {
+        "name": "href",
+        "property": {
+          "1": "1",
+          "true": "true",
+          "false": "false",
+          "\"x\"": "x",
+          "null": null
+        },
+        "attribute": {
+          "null": null,
+          "\"\"": "",
+          "\"x\"": "x",
+          "\"1\"": "1"
+        }
+      },
+      {
+        "name": "target",
+        "property": {
+          "1": "1",
+          "true": "true",
+          "false": "false",
+          "\"x\"": "x",
+          "null": null
+        },
+        "attribute": {
+          "null": null,
+          "\"\"": "",
+          "\"x\"": "x",
+          "\"1\"": "1"
+        }
+      },
+      {
+        "name": "hidden",
+        "property": {
+          "1": "",
+          "true": "",
+          "false": null,
+          "\"x\"": "",
+          "null": null
+        },
+        "attribute": {
+          "null": false,
+          "\"\"": true,
+          "\"x\"": true,
+          "\"1\"": true
+        }
+      }
+    ],
+    "instanceOf": {
+      "Checkable": false,
+      "Disableable": true,
+      "Linkable": true,
+      "Nameable": false,
+      "Selectable": false,
+      "Typeable": false,
+      "Valuable": false,
+      "ButtonLike": false,
+      "IconButtonLike": false,
+      "FABLike": false,
+      "FABMenuLike": false,
+      "KeepOpen": false,
+      "SelectLike": false,
+      "ScrollFieldLike": false,
+      "SliderLike": false,
+      "SplitButtonLike": false,
+      "ButtonGroupLike": false,
+      "CardLike": false,
+      "CarouselLike": false,
+      "BadgeLike": false,
+      "Indeterminable": false,
+      "DividerLike": false,
+      "LoadingIndicatorLike": false,
+      "ProgressIndicatorLike": false,
+      "TextFieldLike": false,
+      "NavigationBarLike": false,
+      "NavigationRailLike": false,
+      "SearchViewLike": false,
+      "BottomSheetLike": false,
+      "SideSheetLike": false,
+      "DialogLike": false,
+      "RichTooltipLike": false,
+      "ChipLike": false,
+      "InputChipLike": false,
+      "SnackbarLike": false,
+      "TabsLike": false,
+      "FocusForwarding": false
+    },
+    "statics": [
+      {
+        "key": "length",
+        "value": 0
+      },
+      {
+        "key": "name",
+        "value": "CarouselLinkItem"
+      },
+      {
+        "key": "observedAttributes"
+      },
+      {
+        "key": "prototype"
+      }
+    ],
+    "prototype": [
+      {
+        "constructor": "CarouselLinkItem",
+        "keys": [
+          {
+            "key": "constructor",
+            "kind": "function",
+            "enumerable": false
+          },
+          {
+            "key": "disabled",
+            "kind": "get+set",
+            "enumerable": false
+          },
+          {
+            "key": "href",
+            "kind": "get+set",
+            "enumerable": false
+          },
+          {
+            "key": "symbol:Disableable",
+            "kind": "value",
+            "enumerable": false
+          },
+          {
+            "key": "symbol:Linkable",
+            "kind": "value",
+            "enumerable": false
+          },
+          {
+            "key": "target",
             "kind": "get+set",
             "enumerable": false
           }
@@ -1001,11 +1723,15 @@
       "ButtonLike": false,
       "IconButtonLike": false,
       "FABLike": false,
+      "FABMenuLike": false,
+      "KeepOpen": false,
       "SelectLike": false,
+      "ScrollFieldLike": false,
       "SliderLike": false,
       "SplitButtonLike": false,
       "ButtonGroupLike": false,
       "CardLike": false,
+      "CarouselLike": false,
       "BadgeLike": false,
       "Indeterminable": true,
       "DividerLike": false,
@@ -1015,6 +1741,8 @@
       "NavigationBarLike": false,
       "NavigationRailLike": false,
       "SearchViewLike": false,
+      "BottomSheetLike": false,
+      "SideSheetLike": false,
       "DialogLike": false,
       "RichTooltipLike": false,
       "ChipLike": false,
@@ -1177,11 +1905,15 @@
       "ButtonLike": false,
       "IconButtonLike": false,
       "FABLike": false,
+      "FABMenuLike": false,
+      "KeepOpen": false,
       "SelectLike": false,
+      "ScrollFieldLike": false,
       "SliderLike": false,
       "SplitButtonLike": false,
       "ButtonGroupLike": false,
       "CardLike": false,
+      "CarouselLike": false,
       "BadgeLike": false,
       "Indeterminable": false,
       "DividerLike": false,
@@ -1191,6 +1923,8 @@
       "NavigationBarLike": false,
       "NavigationRailLike": false,
       "SearchViewLike": false,
+      "BottomSheetLike": false,
+      "SideSheetLike": false,
       "DialogLike": false,
       "RichTooltipLike": false,
       "ChipLike": false,
@@ -1294,11 +2028,15 @@
       "ButtonLike": false,
       "IconButtonLike": false,
       "FABLike": false,
+      "FABMenuLike": false,
+      "KeepOpen": false,
       "SelectLike": false,
+      "ScrollFieldLike": false,
       "SliderLike": false,
       "SplitButtonLike": false,
       "ButtonGroupLike": false,
       "CardLike": false,
+      "CarouselLike": false,
       "BadgeLike": false,
       "Indeterminable": false,
       "DividerLike": false,
@@ -1308,6 +2046,8 @@
       "NavigationBarLike": false,
       "NavigationRailLike": false,
       "SearchViewLike": false,
+      "BottomSheetLike": false,
+      "SideSheetLike": false,
       "DialogLike": false,
       "RichTooltipLike": false,
       "ChipLike": false,
@@ -1468,11 +2208,15 @@
       "ButtonLike": true,
       "IconButtonLike": false,
       "FABLike": false,
+      "FABMenuLike": false,
+      "KeepOpen": false,
       "SelectLike": false,
+      "ScrollFieldLike": false,
       "SliderLike": false,
       "SplitButtonLike": false,
       "ButtonGroupLike": true,
       "CardLike": false,
+      "CarouselLike": false,
       "BadgeLike": false,
       "Indeterminable": false,
       "DividerLike": false,
@@ -1482,6 +2226,8 @@
       "NavigationBarLike": false,
       "NavigationRailLike": false,
       "SearchViewLike": false,
+      "BottomSheetLike": false,
+      "SideSheetLike": false,
       "DialogLike": false,
       "RichTooltipLike": false,
       "ChipLike": false,
@@ -1570,7 +2316,8 @@
     "observedAttributes": [
       "layout",
       "alert",
-      "closedby"
+      "closedby",
+      "aria-label"
     ],
     "reflection": [
       {
@@ -1633,11 +2380,15 @@
       "ButtonLike": false,
       "IconButtonLike": false,
       "FABLike": false,
+      "FABMenuLike": false,
+      "KeepOpen": false,
       "SelectLike": false,
+      "ScrollFieldLike": false,
       "SliderLike": false,
       "SplitButtonLike": false,
       "ButtonGroupLike": false,
       "CardLike": false,
+      "CarouselLike": false,
       "BadgeLike": false,
       "Indeterminable": false,
       "DividerLike": false,
@@ -1647,6 +2398,8 @@
       "NavigationBarLike": false,
       "NavigationRailLike": false,
       "SearchViewLike": false,
+      "BottomSheetLike": false,
+      "SideSheetLike": false,
       "DialogLike": true,
       "RichTooltipLike": false,
       "ChipLike": false,
@@ -1781,11 +2534,15 @@
       "ButtonLike": false,
       "IconButtonLike": false,
       "FABLike": false,
+      "FABMenuLike": false,
+      "KeepOpen": false,
       "SelectLike": false,
+      "ScrollFieldLike": false,
       "SliderLike": false,
       "SplitButtonLike": false,
       "ButtonGroupLike": false,
       "CardLike": false,
+      "CarouselLike": false,
       "BadgeLike": false,
       "Indeterminable": false,
       "DividerLike": true,
@@ -1795,6 +2552,8 @@
       "NavigationBarLike": false,
       "NavigationRailLike": false,
       "SearchViewLike": false,
+      "BottomSheetLike": false,
+      "SideSheetLike": false,
       "DialogLike": false,
       "RichTooltipLike": false,
       "ChipLike": false,
@@ -1899,11 +2658,15 @@
       "ButtonLike": false,
       "IconButtonLike": false,
       "FABLike": false,
+      "FABMenuLike": false,
+      "KeepOpen": false,
       "SelectLike": false,
+      "ScrollFieldLike": false,
       "SliderLike": false,
       "SplitButtonLike": false,
       "ButtonGroupLike": false,
       "CardLike": false,
+      "CarouselLike": false,
       "BadgeLike": false,
       "Indeterminable": false,
       "DividerLike": false,
@@ -1913,6 +2676,8 @@
       "NavigationBarLike": false,
       "NavigationRailLike": false,
       "SearchViewLike": false,
+      "BottomSheetLike": false,
+      "SideSheetLike": false,
       "DialogLike": false,
       "RichTooltipLike": false,
       "ChipLike": false,
@@ -2083,11 +2848,15 @@
       "ButtonLike": false,
       "IconButtonLike": false,
       "FABLike": true,
+      "FABMenuLike": false,
+      "KeepOpen": false,
       "SelectLike": false,
+      "ScrollFieldLike": false,
       "SliderLike": false,
       "SplitButtonLike": false,
       "ButtonGroupLike": false,
       "CardLike": false,
+      "CarouselLike": false,
       "BadgeLike": false,
       "Indeterminable": false,
       "DividerLike": false,
@@ -2097,6 +2866,8 @@
       "NavigationBarLike": false,
       "NavigationRailLike": false,
       "SearchViewLike": false,
+      "BottomSheetLike": false,
+      "SideSheetLike": false,
       "DialogLike": false,
       "RichTooltipLike": false,
       "ChipLike": false,
@@ -2184,12 +2955,272 @@
     ]
   },
   {
+    "tag": "mx-fab-menu",
+    "className": "FABMenu",
+    "observedAttributes": [
+      "size",
+      "color",
+      "tonal",
+      "aria-label"
+    ],
+    "reflection": [
+      {
+        "name": "size",
+        "property": {
+          "1": "1",
+          "true": "true",
+          "false": "false",
+          "\"x\"": "x",
+          "null": null
+        },
+        "attribute": {
+          "null": null,
+          "\"\"": "",
+          "\"x\"": "x",
+          "\"1\"": "1"
+        }
+      },
+      {
+        "name": "color",
+        "property": {
+          "1": "1",
+          "true": "true",
+          "false": "false",
+          "\"x\"": "x",
+          "null": null
+        },
+        "attribute": {
+          "null": null,
+          "\"\"": "",
+          "\"x\"": "x",
+          "\"1\"": "1"
+        }
+      },
+      {
+        "name": "tonal",
+        "property": {
+          "1": "",
+          "true": "",
+          "false": null,
+          "\"x\"": "",
+          "null": null
+        },
+        "attribute": {
+          "null": false,
+          "\"\"": true,
+          "\"x\"": true,
+          "\"1\"": true
+        }
+      }
+    ],
+    "instanceOf": {
+      "Checkable": false,
+      "Disableable": false,
+      "Linkable": false,
+      "Nameable": false,
+      "Selectable": false,
+      "Typeable": false,
+      "Valuable": false,
+      "ButtonLike": false,
+      "IconButtonLike": false,
+      "FABLike": false,
+      "FABMenuLike": true,
+      "KeepOpen": false,
+      "SelectLike": false,
+      "ScrollFieldLike": false,
+      "SliderLike": false,
+      "SplitButtonLike": false,
+      "ButtonGroupLike": false,
+      "CardLike": false,
+      "CarouselLike": false,
+      "BadgeLike": false,
+      "Indeterminable": false,
+      "DividerLike": false,
+      "LoadingIndicatorLike": false,
+      "ProgressIndicatorLike": false,
+      "TextFieldLike": false,
+      "NavigationBarLike": false,
+      "NavigationRailLike": false,
+      "SearchViewLike": false,
+      "BottomSheetLike": false,
+      "SideSheetLike": false,
+      "DialogLike": false,
+      "RichTooltipLike": false,
+      "ChipLike": false,
+      "InputChipLike": false,
+      "SnackbarLike": false,
+      "TabsLike": false,
+      "FocusForwarding": false
+    },
+    "statics": [
+      {
+        "key": "length",
+        "value": 0
+      },
+      {
+        "key": "name",
+        "value": "FABMenu"
+      },
+      {
+        "key": "observedAttributes"
+      },
+      {
+        "key": "prototype"
+      }
+    ],
+    "prototype": [
+      {
+        "constructor": "FABMenu",
+        "keys": [
+          {
+            "key": "color",
+            "kind": "get+set",
+            "enumerable": false
+          },
+          {
+            "key": "constructor",
+            "kind": "function",
+            "enumerable": false
+          },
+          {
+            "key": "size",
+            "kind": "get+set",
+            "enumerable": false
+          },
+          {
+            "key": "symbol:FABMenuLike",
+            "kind": "value",
+            "enumerable": false
+          },
+          {
+            "key": "tonal",
+            "kind": "get+set",
+            "enumerable": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "tag": "mx-fab-menu-item",
+    "className": "FABMenuItem",
+    "observedAttributes": [
+      "keepopen"
+    ],
+    "reflection": [
+      {
+        "name": "keepopen",
+        "property": {
+          "1": "",
+          "true": "",
+          "false": null,
+          "\"x\"": "",
+          "null": null
+        },
+        "attribute": {
+          "null": false,
+          "\"\"": true,
+          "\"x\"": true,
+          "\"1\"": true
+        }
+      }
+    ],
+    "instanceOf": {
+      "Checkable": false,
+      "Disableable": false,
+      "Linkable": false,
+      "Nameable": false,
+      "Selectable": false,
+      "Typeable": false,
+      "Valuable": false,
+      "ButtonLike": false,
+      "IconButtonLike": false,
+      "FABLike": false,
+      "FABMenuLike": false,
+      "KeepOpen": true,
+      "SelectLike": false,
+      "ScrollFieldLike": false,
+      "SliderLike": false,
+      "SplitButtonLike": false,
+      "ButtonGroupLike": false,
+      "CardLike": false,
+      "CarouselLike": false,
+      "BadgeLike": false,
+      "Indeterminable": false,
+      "DividerLike": false,
+      "LoadingIndicatorLike": false,
+      "ProgressIndicatorLike": false,
+      "TextFieldLike": false,
+      "NavigationBarLike": false,
+      "NavigationRailLike": false,
+      "SearchViewLike": false,
+      "BottomSheetLike": false,
+      "SideSheetLike": false,
+      "DialogLike": false,
+      "RichTooltipLike": false,
+      "ChipLike": false,
+      "InputChipLike": false,
+      "SnackbarLike": false,
+      "TabsLike": false,
+      "FocusForwarding": true
+    },
+    "statics": [
+      {
+        "key": "length",
+        "value": 0
+      },
+      {
+        "key": "name",
+        "value": "FABMenuItem"
+      },
+      {
+        "key": "observedAttributes"
+      },
+      {
+        "key": "prototype"
+      }
+    ],
+    "prototype": [
+      {
+        "constructor": "FABMenuItem",
+        "keys": [
+          {
+            "key": "constructor",
+            "kind": "function",
+            "enumerable": false
+          },
+          {
+            "key": "focus",
+            "kind": "function",
+            "enumerable": false
+          },
+          {
+            "key": "keepopen",
+            "kind": "get+set",
+            "enumerable": false
+          },
+          {
+            "key": "symbol:FocusForwarding",
+            "kind": "value",
+            "enumerable": false
+          },
+          {
+            "key": "symbol:KeepOpen",
+            "kind": "value",
+            "enumerable": false
+          }
+        ]
+      }
+    ]
+  },
+  {
     "tag": "mx-filter-chip",
     "className": "FilterChip",
     "observedAttributes": [
       "elevated",
       "disabled",
-      "selected"
+      "selected",
+      "hidden"
     ],
     "reflection": [
       {
@@ -2239,6 +3270,22 @@
           "\"x\"": true,
           "\"1\"": true
         }
+      },
+      {
+        "name": "hidden",
+        "property": {
+          "1": "",
+          "true": "",
+          "false": null,
+          "\"x\"": "",
+          "null": null
+        },
+        "attribute": {
+          "null": false,
+          "\"\"": true,
+          "\"x\"": true,
+          "\"1\"": true
+        }
       }
     ],
     "instanceOf": {
@@ -2252,11 +3299,15 @@
       "ButtonLike": false,
       "IconButtonLike": false,
       "FABLike": false,
+      "FABMenuLike": false,
+      "KeepOpen": false,
       "SelectLike": false,
+      "ScrollFieldLike": false,
       "SliderLike": false,
       "SplitButtonLike": false,
       "ButtonGroupLike": false,
       "CardLike": false,
+      "CarouselLike": false,
       "BadgeLike": false,
       "Indeterminable": false,
       "DividerLike": false,
@@ -2266,6 +3317,8 @@
       "NavigationBarLike": false,
       "NavigationRailLike": false,
       "SearchViewLike": false,
+      "BottomSheetLike": false,
+      "SideSheetLike": false,
       "DialogLike": false,
       "RichTooltipLike": false,
       "ChipLike": true,
@@ -2395,11 +3448,15 @@
       "ButtonLike": false,
       "IconButtonLike": false,
       "FABLike": false,
+      "FABMenuLike": false,
+      "KeepOpen": false,
       "SelectLike": false,
+      "ScrollFieldLike": false,
       "SliderLike": false,
       "SplitButtonLike": false,
       "ButtonGroupLike": false,
       "CardLike": false,
+      "CarouselLike": false,
       "BadgeLike": false,
       "Indeterminable": false,
       "DividerLike": false,
@@ -2409,6 +3466,8 @@
       "NavigationBarLike": false,
       "NavigationRailLike": false,
       "SearchViewLike": false,
+      "BottomSheetLike": false,
+      "SideSheetLike": false,
       "DialogLike": false,
       "RichTooltipLike": false,
       "ChipLike": false,
@@ -2492,11 +3551,15 @@
       "ButtonLike": false,
       "IconButtonLike": false,
       "FABLike": false,
+      "FABMenuLike": false,
+      "KeepOpen": false,
       "SelectLike": false,
+      "ScrollFieldLike": false,
       "SliderLike": false,
       "SplitButtonLike": false,
       "ButtonGroupLike": false,
       "CardLike": false,
+      "CarouselLike": false,
       "BadgeLike": false,
       "Indeterminable": false,
       "DividerLike": false,
@@ -2506,6 +3569,8 @@
       "NavigationBarLike": false,
       "NavigationRailLike": false,
       "SearchViewLike": false,
+      "BottomSheetLike": false,
+      "SideSheetLike": false,
       "DialogLike": false,
       "RichTooltipLike": false,
       "ChipLike": false,
@@ -2549,7 +3614,8 @@
       "shape",
       "disabled",
       "width",
-      "type"
+      "type",
+      "hidden"
     ],
     "reflection": [
       {
@@ -2647,6 +3713,22 @@
           "\"x\"": "x",
           "\"1\"": "1"
         }
+      },
+      {
+        "name": "hidden",
+        "property": {
+          "1": "",
+          "true": "",
+          "false": null,
+          "\"x\"": "",
+          "null": null
+        },
+        "attribute": {
+          "null": false,
+          "\"\"": true,
+          "\"x\"": true,
+          "\"1\"": true
+        }
       }
     ],
     "instanceOf": {
@@ -2660,11 +3742,15 @@
       "ButtonLike": true,
       "IconButtonLike": true,
       "FABLike": false,
+      "FABMenuLike": false,
+      "KeepOpen": false,
       "SelectLike": false,
+      "ScrollFieldLike": false,
       "SliderLike": false,
       "SplitButtonLike": false,
       "ButtonGroupLike": false,
       "CardLike": false,
+      "CarouselLike": false,
       "BadgeLike": false,
       "Indeterminable": false,
       "DividerLike": false,
@@ -2674,6 +3760,8 @@
       "NavigationBarLike": false,
       "NavigationRailLike": false,
       "SearchViewLike": false,
+      "BottomSheetLike": false,
+      "SideSheetLike": false,
       "DialogLike": false,
       "RichTooltipLike": false,
       "ChipLike": false,
@@ -2781,7 +3869,8 @@
     "observedAttributes": [
       "removelabel",
       "removeonly",
-      "disabled"
+      "disabled",
+      "hidden"
     ],
     "reflection": [
       {
@@ -2831,6 +3920,22 @@
           "\"x\"": true,
           "\"1\"": true
         }
+      },
+      {
+        "name": "hidden",
+        "property": {
+          "1": "",
+          "true": "",
+          "false": null,
+          "\"x\"": "",
+          "null": null
+        },
+        "attribute": {
+          "null": false,
+          "\"\"": true,
+          "\"x\"": true,
+          "\"1\"": true
+        }
       }
     ],
     "instanceOf": {
@@ -2844,11 +3949,15 @@
       "ButtonLike": false,
       "IconButtonLike": false,
       "FABLike": false,
+      "FABMenuLike": false,
+      "KeepOpen": false,
       "SelectLike": false,
+      "ScrollFieldLike": false,
       "SliderLike": false,
       "SplitButtonLike": false,
       "ButtonGroupLike": false,
       "CardLike": false,
+      "CarouselLike": false,
       "BadgeLike": false,
       "Indeterminable": false,
       "DividerLike": false,
@@ -2858,6 +3967,8 @@
       "NavigationBarLike": false,
       "NavigationRailLike": false,
       "SearchViewLike": false,
+      "BottomSheetLike": false,
+      "SideSheetLike": false,
       "DialogLike": false,
       "RichTooltipLike": false,
       "ChipLike": false,
@@ -2999,11 +4110,15 @@
       "ButtonLike": false,
       "IconButtonLike": false,
       "FABLike": false,
+      "FABMenuLike": false,
+      "KeepOpen": false,
       "SelectLike": false,
+      "ScrollFieldLike": false,
       "SliderLike": false,
       "SplitButtonLike": false,
       "ButtonGroupLike": false,
       "CardLike": false,
+      "CarouselLike": false,
       "BadgeLike": false,
       "Indeterminable": false,
       "DividerLike": false,
@@ -3013,6 +4128,8 @@
       "NavigationBarLike": false,
       "NavigationRailLike": false,
       "SearchViewLike": false,
+      "BottomSheetLike": false,
+      "SideSheetLike": false,
       "DialogLike": false,
       "RichTooltipLike": false,
       "ChipLike": false,
@@ -3079,7 +4196,8 @@
       "shape",
       "disabled",
       "href",
-      "target"
+      "target",
+      "hidden"
     ],
     "reflection": [
       {
@@ -3177,6 +4295,22 @@
           "\"x\"": "x",
           "\"1\"": "1"
         }
+      },
+      {
+        "name": "hidden",
+        "property": {
+          "1": "",
+          "true": "",
+          "false": null,
+          "\"x\"": "",
+          "null": null
+        },
+        "attribute": {
+          "null": false,
+          "\"\"": true,
+          "\"x\"": true,
+          "\"1\"": true
+        }
       }
     ],
     "instanceOf": {
@@ -3190,11 +4324,15 @@
       "ButtonLike": true,
       "IconButtonLike": false,
       "FABLike": false,
+      "FABMenuLike": false,
+      "KeepOpen": false,
       "SelectLike": false,
+      "ScrollFieldLike": false,
       "SliderLike": false,
       "SplitButtonLike": false,
       "ButtonGroupLike": false,
       "CardLike": false,
+      "CarouselLike": false,
       "BadgeLike": false,
       "Indeterminable": false,
       "DividerLike": false,
@@ -3204,6 +4342,8 @@
       "NavigationBarLike": false,
       "NavigationRailLike": false,
       "SearchViewLike": false,
+      "BottomSheetLike": false,
+      "SideSheetLike": false,
       "DialogLike": false,
       "RichTooltipLike": false,
       "ChipLike": false,
@@ -3365,11 +4505,15 @@
       "ButtonLike": false,
       "IconButtonLike": false,
       "FABLike": false,
+      "FABMenuLike": false,
+      "KeepOpen": false,
       "SelectLike": false,
+      "ScrollFieldLike": false,
       "SliderLike": false,
       "SplitButtonLike": false,
       "ButtonGroupLike": false,
       "CardLike": true,
+      "CarouselLike": false,
       "BadgeLike": false,
       "Indeterminable": false,
       "DividerLike": false,
@@ -3379,13 +4523,15 @@
       "NavigationBarLike": false,
       "NavigationRailLike": false,
       "SearchViewLike": false,
+      "BottomSheetLike": false,
+      "SideSheetLike": false,
       "DialogLike": false,
       "RichTooltipLike": false,
       "ChipLike": false,
       "InputChipLike": false,
       "SnackbarLike": false,
       "TabsLike": false,
-      "FocusForwarding": true
+      "FocusForwarding": false
     },
     "statics": [
       {
@@ -3413,22 +4559,12 @@
             "enumerable": false
           },
           {
-            "key": "focus",
-            "kind": "function",
-            "enumerable": false
-          },
-          {
             "key": "href",
             "kind": "get+set",
             "enumerable": false
           },
           {
             "key": "symbol:CardLike",
-            "kind": "value",
-            "enumerable": false
-          },
-          {
-            "key": "symbol:FocusForwarding",
             "kind": "value",
             "enumerable": false
           },
@@ -3571,11 +4707,15 @@
       "ButtonLike": false,
       "IconButtonLike": false,
       "FABLike": true,
+      "FABMenuLike": false,
+      "KeepOpen": false,
       "SelectLike": false,
+      "ScrollFieldLike": false,
       "SliderLike": false,
       "SplitButtonLike": false,
       "ButtonGroupLike": false,
       "CardLike": false,
+      "CarouselLike": false,
       "BadgeLike": false,
       "Indeterminable": false,
       "DividerLike": false,
@@ -3585,6 +4725,8 @@
       "NavigationBarLike": false,
       "NavigationRailLike": false,
       "SearchViewLike": false,
+      "BottomSheetLike": false,
+      "SideSheetLike": false,
       "DialogLike": false,
       "RichTooltipLike": false,
       "ChipLike": false,
@@ -3683,7 +4825,8 @@
       "width",
       "href",
       "target",
-      "download"
+      "download",
+      "hidden"
     ],
     "reflection": [
       {
@@ -3813,6 +4956,22 @@
           "\"x\"": "x",
           "\"1\"": "1"
         }
+      },
+      {
+        "name": "hidden",
+        "property": {
+          "1": "",
+          "true": "",
+          "false": null,
+          "\"x\"": "",
+          "null": null
+        },
+        "attribute": {
+          "null": false,
+          "\"\"": true,
+          "\"x\"": true,
+          "\"1\"": true
+        }
       }
     ],
     "instanceOf": {
@@ -3826,11 +4985,15 @@
       "ButtonLike": true,
       "IconButtonLike": true,
       "FABLike": false,
+      "FABMenuLike": false,
+      "KeepOpen": false,
       "SelectLike": false,
+      "ScrollFieldLike": false,
       "SliderLike": false,
       "SplitButtonLike": false,
       "ButtonGroupLike": false,
       "CardLike": false,
+      "CarouselLike": false,
       "BadgeLike": false,
       "Indeterminable": false,
       "DividerLike": false,
@@ -3840,6 +5003,8 @@
       "NavigationBarLike": false,
       "NavigationRailLike": false,
       "SearchViewLike": false,
+      "BottomSheetLike": false,
+      "SideSheetLike": false,
       "DialogLike": false,
       "RichTooltipLike": false,
       "ChipLike": false,
@@ -3958,7 +5123,8 @@
     "observedAttributes": [
       "href",
       "target",
-      "selected"
+      "selected",
+      "hidden"
     ],
     "reflection": [
       {
@@ -4008,6 +5174,22 @@
           "\"x\"": true,
           "\"1\"": true
         }
+      },
+      {
+        "name": "hidden",
+        "property": {
+          "1": "",
+          "true": "",
+          "false": null,
+          "\"x\"": "",
+          "null": null
+        },
+        "attribute": {
+          "null": false,
+          "\"\"": true,
+          "\"x\"": true,
+          "\"1\"": true
+        }
       }
     ],
     "instanceOf": {
@@ -4021,11 +5203,15 @@
       "ButtonLike": false,
       "IconButtonLike": false,
       "FABLike": false,
+      "FABMenuLike": false,
+      "KeepOpen": false,
       "SelectLike": false,
+      "ScrollFieldLike": false,
       "SliderLike": false,
       "SplitButtonLike": false,
       "ButtonGroupLike": false,
       "CardLike": false,
+      "CarouselLike": false,
       "BadgeLike": false,
       "Indeterminable": false,
       "DividerLike": false,
@@ -4035,6 +5221,8 @@
       "NavigationBarLike": false,
       "NavigationRailLike": false,
       "SearchViewLike": false,
+      "BottomSheetLike": false,
+      "SideSheetLike": false,
       "DialogLike": false,
       "RichTooltipLike": false,
       "ChipLike": false,
@@ -4159,11 +5347,15 @@
       "ButtonLike": false,
       "IconButtonLike": false,
       "FABLike": false,
+      "FABMenuLike": false,
+      "KeepOpen": false,
       "SelectLike": false,
+      "ScrollFieldLike": false,
       "SliderLike": false,
       "SplitButtonLike": false,
       "ButtonGroupLike": false,
       "CardLike": false,
+      "CarouselLike": false,
       "BadgeLike": false,
       "Indeterminable": false,
       "DividerLike": false,
@@ -4173,6 +5365,8 @@
       "NavigationBarLike": false,
       "NavigationRailLike": false,
       "SearchViewLike": false,
+      "BottomSheetLike": false,
+      "SideSheetLike": false,
       "DialogLike": false,
       "RichTooltipLike": false,
       "ChipLike": false,
@@ -4241,11 +5435,15 @@
       "ButtonLike": false,
       "IconButtonLike": false,
       "FABLike": false,
+      "FABMenuLike": false,
+      "KeepOpen": false,
       "SelectLike": false,
+      "ScrollFieldLike": false,
       "SliderLike": false,
       "SplitButtonLike": false,
       "ButtonGroupLike": false,
       "CardLike": false,
+      "CarouselLike": false,
       "BadgeLike": false,
       "Indeterminable": false,
       "DividerLike": false,
@@ -4255,6 +5453,8 @@
       "NavigationBarLike": false,
       "NavigationRailLike": false,
       "SearchViewLike": false,
+      "BottomSheetLike": false,
+      "SideSheetLike": false,
       "DialogLike": false,
       "RichTooltipLike": false,
       "ChipLike": false,
@@ -4341,11 +5541,15 @@
       "ButtonLike": false,
       "IconButtonLike": false,
       "FABLike": false,
+      "FABMenuLike": false,
+      "KeepOpen": false,
       "SelectLike": false,
+      "ScrollFieldLike": false,
       "SliderLike": false,
       "SplitButtonLike": false,
       "ButtonGroupLike": false,
       "CardLike": false,
+      "CarouselLike": false,
       "BadgeLike": false,
       "Indeterminable": false,
       "DividerLike": false,
@@ -4355,6 +5559,8 @@
       "NavigationBarLike": false,
       "NavigationRailLike": false,
       "SearchViewLike": false,
+      "BottomSheetLike": false,
+      "SideSheetLike": false,
       "DialogLike": false,
       "RichTooltipLike": false,
       "ChipLike": false,
@@ -4428,11 +5634,15 @@
       "ButtonLike": false,
       "IconButtonLike": false,
       "FABLike": false,
+      "FABMenuLike": false,
+      "KeepOpen": false,
       "SelectLike": false,
+      "ScrollFieldLike": false,
       "SliderLike": false,
       "SplitButtonLike": false,
       "ButtonGroupLike": false,
       "CardLike": false,
+      "CarouselLike": false,
       "BadgeLike": false,
       "Indeterminable": false,
       "DividerLike": false,
@@ -4442,6 +5652,8 @@
       "NavigationBarLike": false,
       "NavigationRailLike": false,
       "SearchViewLike": false,
+      "BottomSheetLike": false,
+      "SideSheetLike": false,
       "DialogLike": false,
       "RichTooltipLike": false,
       "ChipLike": false,
@@ -4562,11 +5774,15 @@
       "ButtonLike": false,
       "IconButtonLike": false,
       "FABLike": false,
+      "FABMenuLike": false,
+      "KeepOpen": false,
       "SelectLike": false,
+      "ScrollFieldLike": false,
       "SliderLike": false,
       "SplitButtonLike": false,
       "ButtonGroupLike": false,
       "CardLike": false,
+      "CarouselLike": false,
       "BadgeLike": false,
       "Indeterminable": false,
       "DividerLike": false,
@@ -4576,6 +5792,8 @@
       "NavigationBarLike": false,
       "NavigationRailLike": false,
       "SearchViewLike": false,
+      "BottomSheetLike": false,
+      "SideSheetLike": false,
       "DialogLike": false,
       "RichTooltipLike": false,
       "ChipLike": false,
@@ -4683,11 +5901,15 @@
       "ButtonLike": false,
       "IconButtonLike": false,
       "FABLike": false,
+      "FABMenuLike": false,
+      "KeepOpen": false,
       "SelectLike": false,
+      "ScrollFieldLike": false,
       "SliderLike": false,
       "SplitButtonLike": false,
       "ButtonGroupLike": false,
       "CardLike": false,
+      "CarouselLike": false,
       "BadgeLike": false,
       "Indeterminable": false,
       "DividerLike": false,
@@ -4697,6 +5919,8 @@
       "NavigationBarLike": false,
       "NavigationRailLike": false,
       "SearchViewLike": false,
+      "BottomSheetLike": false,
+      "SideSheetLike": false,
       "DialogLike": false,
       "RichTooltipLike": false,
       "ChipLike": false,
@@ -4779,11 +6003,15 @@
       "ButtonLike": false,
       "IconButtonLike": false,
       "FABLike": false,
+      "FABMenuLike": false,
+      "KeepOpen": false,
       "SelectLike": false,
+      "ScrollFieldLike": false,
       "SliderLike": false,
       "SplitButtonLike": false,
       "ButtonGroupLike": false,
       "CardLike": false,
+      "CarouselLike": false,
       "BadgeLike": false,
       "Indeterminable": false,
       "DividerLike": false,
@@ -4793,6 +6021,8 @@
       "NavigationBarLike": false,
       "NavigationRailLike": false,
       "SearchViewLike": false,
+      "BottomSheetLike": false,
+      "SideSheetLike": false,
       "DialogLike": false,
       "RichTooltipLike": false,
       "ChipLike": false,
@@ -4844,11 +6074,28 @@
     "tag": "mx-menu-item",
     "className": "MenuItem",
     "observedAttributes": [
-      "disabled"
+      "disabled",
+      "keepopen"
     ],
     "reflection": [
       {
         "name": "disabled",
+        "property": {
+          "1": "",
+          "true": "",
+          "false": null,
+          "\"x\"": "",
+          "null": null
+        },
+        "attribute": {
+          "null": false,
+          "\"\"": true,
+          "\"x\"": true,
+          "\"1\"": true
+        }
+      },
+      {
+        "name": "keepopen",
         "property": {
           "1": "",
           "true": "",
@@ -4875,11 +6122,15 @@
       "ButtonLike": false,
       "IconButtonLike": false,
       "FABLike": false,
+      "FABMenuLike": false,
+      "KeepOpen": true,
       "SelectLike": false,
+      "ScrollFieldLike": false,
       "SliderLike": false,
       "SplitButtonLike": false,
       "ButtonGroupLike": false,
       "CardLike": false,
+      "CarouselLike": false,
       "BadgeLike": false,
       "Indeterminable": false,
       "DividerLike": false,
@@ -4889,6 +6140,8 @@
       "NavigationBarLike": false,
       "NavigationRailLike": false,
       "SearchViewLike": false,
+      "BottomSheetLike": false,
+      "SideSheetLike": false,
       "DialogLike": false,
       "RichTooltipLike": false,
       "ChipLike": false,
@@ -4928,7 +6181,17 @@
             "enumerable": false
           },
           {
+            "key": "keepopen",
+            "kind": "get+set",
+            "enumerable": false
+          },
+          {
             "key": "symbol:Disableable",
+            "kind": "value",
+            "enumerable": false
+          },
+          {
+            "key": "symbol:KeepOpen",
             "kind": "value",
             "enumerable": false
           }
@@ -4948,7 +6211,8 @@
       "value",
       "name",
       "error",
-      "required"
+      "required",
+      "enterkeyhint"
     ],
     "reflection": [
       {
@@ -5107,11 +6371,15 @@
       "ButtonLike": false,
       "IconButtonLike": false,
       "FABLike": false,
+      "FABMenuLike": false,
+      "KeepOpen": false,
       "SelectLike": false,
+      "ScrollFieldLike": false,
       "SliderLike": false,
       "SplitButtonLike": false,
       "ButtonGroupLike": false,
       "CardLike": false,
+      "CarouselLike": false,
       "BadgeLike": false,
       "Indeterminable": false,
       "DividerLike": false,
@@ -5121,6 +6389,8 @@
       "NavigationBarLike": false,
       "NavigationRailLike": false,
       "SearchViewLike": false,
+      "BottomSheetLike": false,
+      "SideSheetLike": false,
       "DialogLike": false,
       "RichTooltipLike": false,
       "ChipLike": false,
@@ -5319,11 +6589,15 @@
       "ButtonLike": false,
       "IconButtonLike": false,
       "FABLike": false,
+      "FABMenuLike": false,
+      "KeepOpen": false,
       "SelectLike": false,
+      "ScrollFieldLike": false,
       "SliderLike": false,
       "SplitButtonLike": false,
       "ButtonGroupLike": false,
       "CardLike": false,
+      "CarouselLike": false,
       "BadgeLike": false,
       "Indeterminable": false,
       "DividerLike": false,
@@ -5333,6 +6607,8 @@
       "NavigationBarLike": true,
       "NavigationRailLike": false,
       "SearchViewLike": false,
+      "BottomSheetLike": false,
+      "SideSheetLike": false,
       "DialogLike": false,
       "RichTooltipLike": false,
       "ChipLike": false,
@@ -5459,11 +6735,15 @@
       "ButtonLike": false,
       "IconButtonLike": false,
       "FABLike": false,
+      "FABMenuLike": false,
+      "KeepOpen": false,
       "SelectLike": false,
+      "ScrollFieldLike": false,
       "SliderLike": false,
       "SplitButtonLike": false,
       "ButtonGroupLike": false,
       "CardLike": false,
+      "CarouselLike": false,
       "BadgeLike": false,
       "Indeterminable": false,
       "DividerLike": false,
@@ -5473,6 +6753,8 @@
       "NavigationBarLike": false,
       "NavigationRailLike": false,
       "SearchViewLike": false,
+      "BottomSheetLike": false,
+      "SideSheetLike": false,
       "DialogLike": false,
       "RichTooltipLike": false,
       "ChipLike": false,
@@ -5580,11 +6862,15 @@
       "ButtonLike": false,
       "IconButtonLike": false,
       "FABLike": false,
+      "FABMenuLike": false,
+      "KeepOpen": false,
       "SelectLike": false,
+      "ScrollFieldLike": false,
       "SliderLike": false,
       "SplitButtonLike": false,
       "ButtonGroupLike": false,
       "CardLike": false,
+      "CarouselLike": false,
       "BadgeLike": false,
       "Indeterminable": false,
       "DividerLike": false,
@@ -5594,6 +6880,8 @@
       "NavigationBarLike": false,
       "NavigationRailLike": true,
       "SearchViewLike": false,
+      "BottomSheetLike": false,
+      "SideSheetLike": false,
       "DialogLike": false,
       "RichTooltipLike": false,
       "ChipLike": false,
@@ -5703,11 +6991,15 @@
       "ButtonLike": false,
       "IconButtonLike": false,
       "FABLike": false,
+      "FABMenuLike": false,
+      "KeepOpen": false,
       "SelectLike": false,
+      "ScrollFieldLike": false,
       "SliderLike": false,
       "SplitButtonLike": false,
       "ButtonGroupLike": false,
       "CardLike": false,
+      "CarouselLike": false,
       "BadgeLike": false,
       "Indeterminable": false,
       "DividerLike": false,
@@ -5717,6 +7009,8 @@
       "NavigationBarLike": false,
       "NavigationRailLike": false,
       "SearchViewLike": false,
+      "BottomSheetLike": false,
+      "SideSheetLike": false,
       "DialogLike": false,
       "RichTooltipLike": false,
       "ChipLike": false,
@@ -5894,11 +7188,15 @@
       "ButtonLike": false,
       "IconButtonLike": false,
       "FABLike": false,
+      "FABMenuLike": false,
+      "KeepOpen": false,
       "SelectLike": false,
+      "ScrollFieldLike": false,
       "SliderLike": false,
       "SplitButtonLike": false,
       "ButtonGroupLike": false,
       "CardLike": false,
+      "CarouselLike": false,
       "BadgeLike": false,
       "Indeterminable": false,
       "DividerLike": false,
@@ -5908,6 +7206,8 @@
       "NavigationBarLike": false,
       "NavigationRailLike": false,
       "SearchViewLike": false,
+      "BottomSheetLike": false,
+      "SideSheetLike": false,
       "DialogLike": false,
       "RichTooltipLike": false,
       "ChipLike": false,
@@ -6079,11 +7379,15 @@
       "ButtonLike": false,
       "IconButtonLike": false,
       "FABLike": false,
+      "FABMenuLike": false,
+      "KeepOpen": false,
       "SelectLike": false,
+      "ScrollFieldLike": false,
       "SliderLike": false,
       "SplitButtonLike": false,
       "ButtonGroupLike": false,
       "CardLike": false,
+      "CarouselLike": false,
       "BadgeLike": false,
       "Indeterminable": false,
       "DividerLike": false,
@@ -6093,6 +7397,8 @@
       "NavigationBarLike": false,
       "NavigationRailLike": false,
       "SearchViewLike": false,
+      "BottomSheetLike": false,
+      "SideSheetLike": false,
       "DialogLike": false,
       "RichTooltipLike": true,
       "ChipLike": false,
@@ -6156,6 +7462,391 @@
     ]
   },
   {
+    "tag": "mx-scroll-field",
+    "className": "ScrollField",
+    "observedAttributes": [
+      "value",
+      "min",
+      "max",
+      "step",
+      "loop",
+      "mode",
+      "mindigits",
+      "disabled",
+      "name",
+      "error",
+      "required",
+      "enterkeyhint",
+      "lang"
+    ],
+    "reflection": [
+      {
+        "name": "value",
+        "property": {
+          "1": null,
+          "true": null,
+          "false": null,
+          "\"x\"": {
+            "error": "TypeError"
+          },
+          "null": null
+        },
+        "attribute": {
+          "null": 0,
+          "\"\"": 0,
+          "\"x\"": 0,
+          "\"1\"": 1
+        }
+      },
+      {
+        "name": "min",
+        "property": {
+          "1": "1",
+          "true": "true",
+          "false": "false",
+          "\"x\"": null,
+          "null": null
+        },
+        "attribute": {
+          "null": null,
+          "\"\"": null,
+          "\"x\"": null,
+          "\"1\"": 1
+        }
+      },
+      {
+        "name": "max",
+        "property": {
+          "1": "1",
+          "true": "true",
+          "false": "false",
+          "\"x\"": null,
+          "null": null
+        },
+        "attribute": {
+          "null": null,
+          "\"\"": null,
+          "\"x\"": null,
+          "\"1\"": 1
+        }
+      },
+      {
+        "name": "step",
+        "property": {
+          "1": "1",
+          "true": "true",
+          "false": "false",
+          "\"x\"": null,
+          "null": null
+        },
+        "attribute": {
+          "null": null,
+          "\"\"": null,
+          "\"x\"": null,
+          "\"1\"": 1
+        }
+      },
+      {
+        "name": "loop",
+        "property": {
+          "1": "",
+          "true": "",
+          "false": null,
+          "\"x\"": "",
+          "null": null
+        },
+        "attribute": {
+          "null": false,
+          "\"\"": true,
+          "\"x\"": true,
+          "\"1\"": true
+        }
+      },
+      {
+        "name": "mode",
+        "property": {
+          "1": "1",
+          "true": "true",
+          "false": "false",
+          "\"x\"": "x",
+          "null": null
+        },
+        "attribute": {
+          "null": null,
+          "\"\"": "",
+          "\"x\"": "x",
+          "\"1\"": "1"
+        }
+      },
+      {
+        "name": "mindigits",
+        "property": {
+          "1": "1",
+          "true": "true",
+          "false": "false",
+          "\"x\"": null,
+          "null": null
+        },
+        "attribute": {
+          "null": null,
+          "\"\"": null,
+          "\"x\"": null,
+          "\"1\"": 1
+        }
+      },
+      {
+        "name": "disabled",
+        "property": {
+          "1": "",
+          "true": "",
+          "false": null,
+          "\"x\"": "",
+          "null": null
+        },
+        "attribute": {
+          "null": false,
+          "\"\"": true,
+          "\"x\"": true,
+          "\"1\"": true
+        }
+      },
+      {
+        "name": "name",
+        "property": {
+          "1": "1",
+          "true": "true",
+          "false": "false",
+          "\"x\"": "x",
+          "null": null
+        },
+        "attribute": {
+          "null": null,
+          "\"\"": "",
+          "\"x\"": "x",
+          "\"1\"": "1"
+        }
+      },
+      {
+        "name": "error",
+        "property": {
+          "1": "",
+          "true": "",
+          "false": null,
+          "\"x\"": "",
+          "null": null
+        },
+        "attribute": {
+          "null": false,
+          "\"\"": true,
+          "\"x\"": true,
+          "\"1\"": true
+        }
+      },
+      {
+        "name": "required",
+        "property": {
+          "1": "",
+          "true": "",
+          "false": null,
+          "\"x\"": "",
+          "null": null
+        },
+        "attribute": {
+          "null": false,
+          "\"\"": true,
+          "\"x\"": true,
+          "\"1\"": true
+        }
+      }
+    ],
+    "instanceOf": {
+      "Checkable": false,
+      "Disableable": true,
+      "Linkable": false,
+      "Nameable": true,
+      "Selectable": false,
+      "Typeable": false,
+      "Valuable": false,
+      "ButtonLike": false,
+      "IconButtonLike": false,
+      "FABLike": false,
+      "FABMenuLike": false,
+      "KeepOpen": false,
+      "SelectLike": false,
+      "ScrollFieldLike": true,
+      "SliderLike": false,
+      "SplitButtonLike": false,
+      "ButtonGroupLike": false,
+      "CardLike": false,
+      "CarouselLike": false,
+      "BadgeLike": false,
+      "Indeterminable": false,
+      "DividerLike": false,
+      "LoadingIndicatorLike": false,
+      "ProgressIndicatorLike": false,
+      "TextFieldLike": false,
+      "NavigationBarLike": false,
+      "NavigationRailLike": false,
+      "SearchViewLike": false,
+      "BottomSheetLike": false,
+      "SideSheetLike": false,
+      "DialogLike": false,
+      "RichTooltipLike": false,
+      "ChipLike": false,
+      "InputChipLike": false,
+      "SnackbarLike": false,
+      "TabsLike": false,
+      "FocusForwarding": false
+    },
+    "statics": [
+      {
+        "key": "formAssociated",
+        "value": true
+      },
+      {
+        "key": "length",
+        "value": 0
+      },
+      {
+        "key": "name",
+        "value": "ScrollField"
+      },
+      {
+        "key": "observedAttributes"
+      },
+      {
+        "key": "prototype"
+      }
+    ],
+    "prototype": [
+      {
+        "constructor": "ScrollField",
+        "keys": [
+          {
+            "key": "checkValidity",
+            "kind": "function",
+            "enumerable": false
+          },
+          {
+            "key": "constructor",
+            "kind": "function",
+            "enumerable": false
+          },
+          {
+            "key": "disabled",
+            "kind": "get+set",
+            "enumerable": false
+          },
+          {
+            "key": "error",
+            "kind": "get+set",
+            "enumerable": false
+          },
+          {
+            "key": "form",
+            "kind": "get",
+            "enumerable": false
+          },
+          {
+            "key": "labels",
+            "kind": "get",
+            "enumerable": false
+          },
+          {
+            "key": "loop",
+            "kind": "get+set",
+            "enumerable": false
+          },
+          {
+            "key": "max",
+            "kind": "get+set",
+            "enumerable": false
+          },
+          {
+            "key": "min",
+            "kind": "get+set",
+            "enumerable": false
+          },
+          {
+            "key": "mindigits",
+            "kind": "get+set",
+            "enumerable": false
+          },
+          {
+            "key": "mode",
+            "kind": "get+set",
+            "enumerable": false
+          },
+          {
+            "key": "name",
+            "kind": "get+set",
+            "enumerable": false
+          },
+          {
+            "key": "reportValidity",
+            "kind": "function",
+            "enumerable": false
+          },
+          {
+            "key": "required",
+            "kind": "get+set",
+            "enumerable": false
+          },
+          {
+            "key": "setCustomValidity",
+            "kind": "function",
+            "enumerable": false
+          },
+          {
+            "key": "step",
+            "kind": "get+set",
+            "enumerable": false
+          },
+          {
+            "key": "symbol:Disableable",
+            "kind": "value",
+            "enumerable": false
+          },
+          {
+            "key": "symbol:Nameable",
+            "kind": "value",
+            "enumerable": false
+          },
+          {
+            "key": "symbol:ScrollFieldLike",
+            "kind": "value",
+            "enumerable": false
+          },
+          {
+            "key": "symbol:Validatable",
+            "kind": "value",
+            "enumerable": false
+          },
+          {
+            "key": "validationMessage",
+            "kind": "get",
+            "enumerable": false
+          },
+          {
+            "key": "validity",
+            "kind": "get",
+            "enumerable": false
+          },
+          {
+            "key": "value",
+            "kind": "get+set",
+            "enumerable": false
+          },
+          {
+            "key": "willValidate",
+            "kind": "get",
+            "enumerable": false
+          }
+        ]
+      }
+    ]
+  },
+  {
     "tag": "mx-search-bar",
     "className": "SearchBar",
     "observedAttributes": [],
@@ -6171,11 +7862,15 @@
       "ButtonLike": false,
       "IconButtonLike": false,
       "FABLike": false,
+      "FABMenuLike": false,
+      "KeepOpen": false,
       "SelectLike": false,
+      "ScrollFieldLike": false,
       "SliderLike": false,
       "SplitButtonLike": false,
       "ButtonGroupLike": false,
       "CardLike": false,
+      "CarouselLike": false,
       "BadgeLike": false,
       "Indeterminable": false,
       "DividerLike": false,
@@ -6185,6 +7880,8 @@
       "NavigationBarLike": false,
       "NavigationRailLike": false,
       "SearchViewLike": false,
+      "BottomSheetLike": false,
+      "SideSheetLike": false,
       "DialogLike": false,
       "RichTooltipLike": false,
       "ChipLike": false,
@@ -6281,11 +7978,15 @@
       "ButtonLike": false,
       "IconButtonLike": false,
       "FABLike": false,
+      "FABMenuLike": false,
+      "KeepOpen": false,
       "SelectLike": false,
+      "ScrollFieldLike": false,
       "SliderLike": false,
       "SplitButtonLike": false,
       "ButtonGroupLike": false,
       "CardLike": false,
+      "CarouselLike": false,
       "BadgeLike": false,
       "Indeterminable": false,
       "DividerLike": false,
@@ -6295,6 +7996,8 @@
       "NavigationBarLike": false,
       "NavigationRailLike": false,
       "SearchViewLike": true,
+      "BottomSheetLike": false,
+      "SideSheetLike": false,
       "DialogLike": false,
       "RichTooltipLike": false,
       "ChipLike": false,
@@ -6382,7 +8085,10 @@
       "disabled",
       "name",
       "error",
-      "required"
+      "required",
+      "aria-label",
+      "aria-labelledby",
+      "aria-describedby"
     ],
     "reflection": [
       {
@@ -6509,11 +8215,15 @@
       "ButtonLike": false,
       "IconButtonLike": false,
       "FABLike": false,
+      "FABMenuLike": false,
+      "KeepOpen": false,
       "SelectLike": true,
+      "ScrollFieldLike": false,
       "SliderLike": false,
       "SplitButtonLike": false,
       "ButtonGroupLike": false,
       "CardLike": false,
+      "CarouselLike": false,
       "BadgeLike": false,
       "Indeterminable": false,
       "DividerLike": false,
@@ -6523,6 +8233,8 @@
       "NavigationBarLike": false,
       "NavigationRailLike": false,
       "SearchViewLike": false,
+      "BottomSheetLike": false,
+      "SideSheetLike": false,
       "DialogLike": false,
       "RichTooltipLike": false,
       "ChipLike": false,
@@ -6663,6 +8375,161 @@
           {
             "key": "willValidate",
             "kind": "get",
+            "enumerable": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "tag": "mx-side-sheet",
+    "className": "SideSheet",
+    "observedAttributes": [
+      "detached",
+      "divider",
+      "aria-label"
+    ],
+    "reflection": [
+      {
+        "name": "detached",
+        "property": {
+          "1": "",
+          "true": "",
+          "false": null,
+          "\"x\"": "",
+          "null": null
+        },
+        "attribute": {
+          "null": false,
+          "\"\"": true,
+          "\"x\"": true,
+          "\"1\"": true
+        }
+      },
+      {
+        "name": "divider",
+        "property": {
+          "1": "",
+          "true": "",
+          "false": null,
+          "\"x\"": "",
+          "null": null
+        },
+        "attribute": {
+          "null": false,
+          "\"\"": true,
+          "\"x\"": true,
+          "\"1\"": true
+        }
+      }
+    ],
+    "instanceOf": {
+      "Checkable": false,
+      "Disableable": false,
+      "Linkable": false,
+      "Nameable": false,
+      "Selectable": false,
+      "Typeable": false,
+      "Valuable": false,
+      "ButtonLike": false,
+      "IconButtonLike": false,
+      "FABLike": false,
+      "FABMenuLike": false,
+      "KeepOpen": false,
+      "SelectLike": false,
+      "ScrollFieldLike": false,
+      "SliderLike": false,
+      "SplitButtonLike": false,
+      "ButtonGroupLike": false,
+      "CardLike": false,
+      "CarouselLike": false,
+      "BadgeLike": false,
+      "Indeterminable": false,
+      "DividerLike": false,
+      "LoadingIndicatorLike": false,
+      "ProgressIndicatorLike": false,
+      "TextFieldLike": false,
+      "NavigationBarLike": false,
+      "NavigationRailLike": false,
+      "SearchViewLike": false,
+      "BottomSheetLike": false,
+      "SideSheetLike": true,
+      "DialogLike": false,
+      "RichTooltipLike": false,
+      "ChipLike": false,
+      "InputChipLike": false,
+      "SnackbarLike": false,
+      "TabsLike": false,
+      "FocusForwarding": false
+    },
+    "statics": [
+      {
+        "key": "length",
+        "value": 0
+      },
+      {
+        "key": "name",
+        "value": "SideSheet"
+      },
+      {
+        "key": "observedAttributes"
+      },
+      {
+        "key": "prototype"
+      }
+    ],
+    "prototype": [
+      {
+        "constructor": "SideSheet",
+        "keys": [
+          {
+            "key": "close",
+            "kind": "function",
+            "enumerable": false
+          },
+          {
+            "key": "constructor",
+            "kind": "function",
+            "enumerable": false
+          },
+          {
+            "key": "detached",
+            "kind": "get+set",
+            "enumerable": false
+          },
+          {
+            "key": "divider",
+            "kind": "get+set",
+            "enumerable": false
+          },
+          {
+            "key": "open",
+            "kind": "get",
+            "enumerable": false
+          },
+          {
+            "key": "requestClose",
+            "kind": "function",
+            "enumerable": false
+          },
+          {
+            "key": "returnValue",
+            "kind": "get+set",
+            "enumerable": false
+          },
+          {
+            "key": "show",
+            "kind": "function",
+            "enumerable": false
+          },
+          {
+            "key": "showModal",
+            "kind": "function",
+            "enumerable": false
+          },
+          {
+            "key": "symbol:SideSheetLike",
+            "kind": "value",
             "enumerable": false
           }
         ]
@@ -6874,11 +8741,15 @@
       "ButtonLike": false,
       "IconButtonLike": false,
       "FABLike": false,
+      "FABMenuLike": false,
+      "KeepOpen": false,
       "SelectLike": false,
+      "ScrollFieldLike": false,
       "SliderLike": true,
       "SplitButtonLike": false,
       "ButtonGroupLike": false,
       "CardLike": false,
+      "CarouselLike": false,
       "BadgeLike": false,
       "Indeterminable": false,
       "DividerLike": false,
@@ -6888,6 +8759,8 @@
       "NavigationBarLike": false,
       "NavigationRailLike": false,
       "SearchViewLike": false,
+      "BottomSheetLike": false,
+      "SideSheetLike": false,
       "DialogLike": false,
       "RichTooltipLike": false,
       "ChipLike": false,
@@ -7096,11 +8969,15 @@
       "ButtonLike": false,
       "IconButtonLike": false,
       "FABLike": false,
+      "FABMenuLike": false,
+      "KeepOpen": false,
       "SelectLike": false,
+      "ScrollFieldLike": false,
       "SliderLike": false,
       "SplitButtonLike": false,
       "ButtonGroupLike": false,
       "CardLike": false,
+      "CarouselLike": false,
       "BadgeLike": false,
       "Indeterminable": false,
       "DividerLike": false,
@@ -7110,6 +8987,8 @@
       "NavigationBarLike": false,
       "NavigationRailLike": false,
       "SearchViewLike": false,
+      "BottomSheetLike": false,
+      "SideSheetLike": false,
       "DialogLike": false,
       "RichTooltipLike": false,
       "ChipLike": false,
@@ -7193,11 +9072,15 @@
       "ButtonLike": false,
       "IconButtonLike": false,
       "FABLike": false,
+      "FABMenuLike": false,
+      "KeepOpen": false,
       "SelectLike": false,
+      "ScrollFieldLike": false,
       "SliderLike": false,
       "SplitButtonLike": false,
       "ButtonGroupLike": false,
       "CardLike": false,
+      "CarouselLike": false,
       "BadgeLike": false,
       "Indeterminable": false,
       "DividerLike": false,
@@ -7207,6 +9090,8 @@
       "NavigationBarLike": false,
       "NavigationRailLike": false,
       "SearchViewLike": false,
+      "BottomSheetLike": false,
+      "SideSheetLike": false,
       "DialogLike": false,
       "RichTooltipLike": false,
       "ChipLike": false,
@@ -7361,11 +9246,15 @@
       "ButtonLike": true,
       "IconButtonLike": false,
       "FABLike": false,
+      "FABMenuLike": false,
+      "KeepOpen": false,
       "SelectLike": false,
+      "ScrollFieldLike": false,
       "SliderLike": false,
       "SplitButtonLike": true,
       "ButtonGroupLike": false,
       "CardLike": false,
+      "CarouselLike": false,
       "BadgeLike": false,
       "Indeterminable": false,
       "DividerLike": false,
@@ -7375,13 +9264,15 @@
       "NavigationBarLike": false,
       "NavigationRailLike": false,
       "SearchViewLike": false,
+      "BottomSheetLike": false,
+      "SideSheetLike": false,
       "DialogLike": false,
       "RichTooltipLike": false,
       "ChipLike": false,
       "InputChipLike": false,
       "SnackbarLike": false,
       "TabsLike": false,
-      "FocusForwarding": false
+      "FocusForwarding": true
     },
     "statics": [
       {
@@ -7423,6 +9314,11 @@
             "enumerable": false
           },
           {
+            "key": "focus",
+            "kind": "function",
+            "enumerable": false
+          },
+          {
             "key": "open",
             "kind": "get+set",
             "enumerable": false
@@ -7453,6 +9349,11 @@
             "enumerable": false
           },
           {
+            "key": "symbol:FocusForwarding",
+            "kind": "value",
+            "enumerable": false
+          },
+          {
             "key": "symbol:SplitButtonLike",
             "kind": "value",
             "enumerable": false
@@ -7466,7 +9367,8 @@
     "className": "SuggestionChip",
     "observedAttributes": [
       "elevated",
-      "disabled"
+      "disabled",
+      "hidden"
     ],
     "reflection": [
       {
@@ -7500,6 +9402,22 @@
           "\"x\"": true,
           "\"1\"": true
         }
+      },
+      {
+        "name": "hidden",
+        "property": {
+          "1": "",
+          "true": "",
+          "false": null,
+          "\"x\"": "",
+          "null": null
+        },
+        "attribute": {
+          "null": false,
+          "\"\"": true,
+          "\"x\"": true,
+          "\"1\"": true
+        }
       }
     ],
     "instanceOf": {
@@ -7513,11 +9431,15 @@
       "ButtonLike": false,
       "IconButtonLike": false,
       "FABLike": false,
+      "FABMenuLike": false,
+      "KeepOpen": false,
       "SelectLike": false,
+      "ScrollFieldLike": false,
       "SliderLike": false,
       "SplitButtonLike": false,
       "ButtonGroupLike": false,
       "CardLike": false,
+      "CarouselLike": false,
       "BadgeLike": false,
       "Indeterminable": false,
       "DividerLike": false,
@@ -7527,6 +9449,8 @@
       "NavigationBarLike": false,
       "NavigationRailLike": false,
       "SearchViewLike": false,
+      "BottomSheetLike": false,
+      "SideSheetLike": false,
       "DialogLike": false,
       "RichTooltipLike": false,
       "ChipLike": true,
@@ -7714,11 +9638,15 @@
       "ButtonLike": false,
       "IconButtonLike": false,
       "FABLike": false,
+      "FABMenuLike": false,
+      "KeepOpen": false,
       "SelectLike": false,
+      "ScrollFieldLike": false,
       "SliderLike": false,
       "SplitButtonLike": false,
       "ButtonGroupLike": false,
       "CardLike": false,
+      "CarouselLike": false,
       "BadgeLike": false,
       "Indeterminable": false,
       "DividerLike": false,
@@ -7728,6 +9656,8 @@
       "NavigationBarLike": false,
       "NavigationRailLike": false,
       "SearchViewLike": false,
+      "BottomSheetLike": false,
+      "SideSheetLike": false,
       "DialogLike": false,
       "RichTooltipLike": false,
       "ChipLike": false,
@@ -7875,7 +9805,8 @@
       "checked",
       "value",
       "error",
-      "required"
+      "required",
+      "hidden"
     ],
     "reflection": [
       {
@@ -8005,6 +9936,22 @@
           "\"x\"": true,
           "\"1\"": true
         }
+      },
+      {
+        "name": "hidden",
+        "property": {
+          "1": "",
+          "true": "",
+          "false": null,
+          "\"x\"": "",
+          "null": null
+        },
+        "attribute": {
+          "null": false,
+          "\"\"": true,
+          "\"x\"": true,
+          "\"1\"": true
+        }
       }
     ],
     "instanceOf": {
@@ -8018,11 +9965,15 @@
       "ButtonLike": true,
       "IconButtonLike": false,
       "FABLike": false,
+      "FABMenuLike": false,
+      "KeepOpen": false,
       "SelectLike": false,
+      "ScrollFieldLike": false,
       "SliderLike": false,
       "SplitButtonLike": false,
       "ButtonGroupLike": false,
       "CardLike": false,
+      "CarouselLike": false,
       "BadgeLike": false,
       "Indeterminable": false,
       "DividerLike": false,
@@ -8032,6 +9983,8 @@
       "NavigationBarLike": false,
       "NavigationRailLike": false,
       "SearchViewLike": false,
+      "BottomSheetLike": false,
+      "SideSheetLike": false,
       "DialogLike": false,
       "RichTooltipLike": false,
       "ChipLike": false,
@@ -8200,7 +10153,8 @@
       "value",
       "error",
       "required",
-      "width"
+      "width",
+      "hidden"
     ],
     "reflection": [
       {
@@ -8346,6 +10300,22 @@
           "\"x\"": "x",
           "\"1\"": "1"
         }
+      },
+      {
+        "name": "hidden",
+        "property": {
+          "1": "",
+          "true": "",
+          "false": null,
+          "\"x\"": "",
+          "null": null
+        },
+        "attribute": {
+          "null": false,
+          "\"\"": true,
+          "\"x\"": true,
+          "\"1\"": true
+        }
       }
     ],
     "instanceOf": {
@@ -8359,11 +10329,15 @@
       "ButtonLike": true,
       "IconButtonLike": true,
       "FABLike": false,
+      "FABMenuLike": false,
+      "KeepOpen": false,
       "SelectLike": false,
+      "ScrollFieldLike": false,
       "SliderLike": false,
       "SplitButtonLike": false,
       "ButtonGroupLike": false,
       "CardLike": false,
+      "CarouselLike": false,
       "BadgeLike": false,
       "Indeterminable": false,
       "DividerLike": false,
@@ -8373,6 +10347,8 @@
       "NavigationBarLike": false,
       "NavigationRailLike": false,
       "SearchViewLike": false,
+      "BottomSheetLike": false,
+      "SideSheetLike": false,
       "DialogLike": false,
       "RichTooltipLike": false,
       "ChipLike": false,
@@ -8543,11 +10519,28 @@
     "tag": "mx-tab",
     "className": "Tab",
     "observedAttributes": [
-      "selected"
+      "selected",
+      "hidden"
     ],
     "reflection": [
       {
         "name": "selected",
+        "property": {
+          "1": "",
+          "true": "",
+          "false": null,
+          "\"x\"": "",
+          "null": null
+        },
+        "attribute": {
+          "null": false,
+          "\"\"": true,
+          "\"x\"": true,
+          "\"1\"": true
+        }
+      },
+      {
+        "name": "hidden",
         "property": {
           "1": "",
           "true": "",
@@ -8574,11 +10567,15 @@
       "ButtonLike": false,
       "IconButtonLike": false,
       "FABLike": false,
+      "FABMenuLike": false,
+      "KeepOpen": false,
       "SelectLike": false,
+      "ScrollFieldLike": false,
       "SliderLike": false,
       "SplitButtonLike": false,
       "ButtonGroupLike": false,
       "CardLike": false,
+      "CarouselLike": false,
       "BadgeLike": false,
       "Indeterminable": false,
       "DividerLike": false,
@@ -8588,6 +10585,8 @@
       "NavigationBarLike": false,
       "NavigationRailLike": false,
       "SearchViewLike": false,
+      "BottomSheetLike": false,
+      "SideSheetLike": false,
       "DialogLike": false,
       "RichTooltipLike": false,
       "ChipLike": false,
@@ -8661,11 +10660,15 @@
       "ButtonLike": false,
       "IconButtonLike": false,
       "FABLike": false,
+      "FABMenuLike": false,
+      "KeepOpen": false,
       "SelectLike": false,
+      "ScrollFieldLike": false,
       "SliderLike": false,
       "SplitButtonLike": false,
       "ButtonGroupLike": false,
       "CardLike": false,
+      "CarouselLike": false,
       "BadgeLike": false,
       "Indeterminable": false,
       "DividerLike": false,
@@ -8675,6 +10678,8 @@
       "NavigationBarLike": false,
       "NavigationRailLike": false,
       "SearchViewLike": false,
+      "BottomSheetLike": false,
+      "SideSheetLike": false,
       "DialogLike": false,
       "RichTooltipLike": false,
       "ChipLike": false,
@@ -8761,11 +10766,15 @@
       "ButtonLike": false,
       "IconButtonLike": false,
       "FABLike": false,
+      "FABMenuLike": false,
+      "KeepOpen": false,
       "SelectLike": false,
+      "ScrollFieldLike": false,
       "SliderLike": false,
       "SplitButtonLike": false,
       "ButtonGroupLike": false,
       "CardLike": false,
+      "CarouselLike": false,
       "BadgeLike": false,
       "Indeterminable": false,
       "DividerLike": false,
@@ -8775,6 +10784,8 @@
       "NavigationBarLike": false,
       "NavigationRailLike": false,
       "SearchViewLike": false,
+      "BottomSheetLike": false,
+      "SideSheetLike": false,
       "DialogLike": false,
       "RichTooltipLike": false,
       "ChipLike": false,
@@ -8839,7 +10850,8 @@
       "value",
       "name",
       "error",
-      "required"
+      "required",
+      "enterkeyhint"
     ],
     "reflection": [
       {
@@ -8998,11 +11010,15 @@
       "ButtonLike": false,
       "IconButtonLike": false,
       "FABLike": false,
+      "FABMenuLike": false,
+      "KeepOpen": false,
       "SelectLike": false,
+      "ScrollFieldLike": false,
       "SliderLike": false,
       "SplitButtonLike": false,
       "ButtonGroupLike": false,
       "CardLike": false,
+      "CarouselLike": false,
       "BadgeLike": false,
       "Indeterminable": false,
       "DividerLike": false,
@@ -9012,6 +11028,8 @@
       "NavigationBarLike": false,
       "NavigationRailLike": false,
       "SearchViewLike": false,
+      "BottomSheetLike": false,
+      "SideSheetLike": false,
       "DialogLike": false,
       "RichTooltipLike": false,
       "ChipLike": false,
@@ -9191,11 +11209,15 @@
       "ButtonLike": false,
       "IconButtonLike": false,
       "FABLike": false,
+      "FABMenuLike": false,
+      "KeepOpen": false,
       "SelectLike": false,
+      "ScrollFieldLike": false,
       "SliderLike": false,
       "SplitButtonLike": false,
       "ButtonGroupLike": false,
       "CardLike": false,
+      "CarouselLike": false,
       "BadgeLike": false,
       "Indeterminable": false,
       "DividerLike": false,
@@ -9205,6 +11227,8 @@
       "NavigationBarLike": false,
       "NavigationRailLike": false,
       "SearchViewLike": false,
+      "BottomSheetLike": false,
+      "SideSheetLike": false,
       "DialogLike": false,
       "RichTooltipLike": false,
       "ChipLike": false,
@@ -9270,11 +11294,15 @@
       "ButtonLike": false,
       "IconButtonLike": false,
       "FABLike": false,
+      "FABMenuLike": false,
+      "KeepOpen": false,
       "SelectLike": false,
+      "ScrollFieldLike": false,
       "SliderLike": false,
       "SplitButtonLike": false,
       "ButtonGroupLike": false,
       "CardLike": false,
+      "CarouselLike": false,
       "BadgeLike": false,
       "Indeterminable": false,
       "DividerLike": false,
@@ -9284,6 +11312,8 @@
       "NavigationBarLike": false,
       "NavigationRailLike": false,
       "SearchViewLike": false,
+      "BottomSheetLike": false,
+      "SideSheetLike": false,
       "DialogLike": false,
       "RichTooltipLike": false,
       "ChipLike": false,

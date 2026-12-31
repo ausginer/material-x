@@ -1,6 +1,5 @@
 import { useAttributes } from '@ydinjs/core/controllers/useAttributes.js';
 import { useConnected } from '@ydinjs/core/controllers/useConnected.js';
-import { useMutationObserver } from '@ydinjs/core/controllers/useMutationObserver.js';
 import {
   ControlledElement,
   internals,
@@ -9,6 +8,7 @@ import {
 import { compose, type Composed } from '@ydinjs/core/traits/composition.js';
 import { toggleState } from '@ydinjs/core/utils/DOM.js';
 import type { EmptyObject } from 'type-fest';
+import { followSlottedText } from '../core/utils/followSlottedText.ts';
 import { useCore } from '../core/utils/useCore.ts';
 import type { BadgeLike, BadgeLikeProps } from './badge-like.ts';
 import template from './badge.tpl.html' with { type: 'html' };
@@ -26,12 +26,6 @@ const BadgeConstructor: Composed<
   [typeof BadgeLike]
 > = compose(ControlledElement);
 
-const TEXT_OBSERVER_OPTIONS: MutationObserverInit = {
-  childList: true,
-  characterData: true,
-  subtree: true,
-};
-
 /**
  * With no text, or only white space, the badge is the small badge, a dot. With
  * text it is the large badge, which grows with its text. Material limits the
@@ -46,7 +40,7 @@ const TEXT_OBSERVER_OPTIONS: MutationObserverInit = {
  * text. A small badge announces nothing without `label`: Material's
  * announcement for it is "New notification", in the page's language.
  *
- * The default colours keep a 3:1 contrast with their surroundings, as Material
+ * The default colors keep a 3:1 contrast with their surroundings, as Material
  * asks of a badge. A page that changes them keeps that contrast.
  *
  * @tag mx-badge
@@ -71,14 +65,18 @@ export default class Badge extends BadgeConstructor {
     const slot = root.querySelector('slot')!;
     const label = root.querySelector<HTMLElement>('.label')!;
 
-    // A framework changes a text node's data rather than replacing the node,
-    // which dispatches no `slotchange`.
     const updateVariant = () => {
-      toggleState(innards, 'large', this.textContent.trim() !== '');
+      toggleState(
+        innards,
+        'large',
+        slot
+          .assignedNodes({ flatten: true })
+          .some((node) => node.textContent!.trim() !== ''),
+      );
     };
-    useMutationObserver(this, updateVariant, TEXT_OBSERVER_OPTIONS);
-    // The observer runs only while the badge is connected, and an element that
-    // upgrades after its markup already has its text.
+    followSlottedText(slot, updateVariant);
+    // The first `slotchange` comes after the task that inserts the badge, and
+    // the page can read its size in that task.
     useConnected(this, updateVariant);
 
     useAttributes(this, {

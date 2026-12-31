@@ -1232,13 +1232,13 @@ const INJECTIONS: ReadonlyArray<
     expect: /FLAG slower/u,
   },
   {
-    // `#up` writes the same two lines, so the comment that follows them here is
+    // `#up` writes the same three lines, so the comment that follows them here is
     // part of the text.
     name: '1 KB allocated per move',
     file: 'kernel/session.ts',
-    find: 'this.#drag.x = event.clientX;\n    this.#drag.y = event.clientY;\n\n    // Motion is open',
+    find: 'this.#drag.x = event.clientX;\n    this.#drag.y = event.clientY;\n    this.#drag.timeStamp = event.timeStamp;\n\n    // Motion is open',
     replace:
-      "(globalThis as Record<string, unknown>)['__kept'] = new Array(256).fill(this);\n    this.#drag.x = event.clientX;\n    this.#drag.y = event.clientY;\n\n    // Motion is open",
+      "(globalThis as Record<string, unknown>)['__kept'] = new Array(256).fill(this);\n    this.#drag.x = event.clientX;\n    this.#drag.y = event.clientY;\n    this.#drag.timeStamp = event.timeStamp;\n\n    // Motion is open",
     scenario: 'bytes per move by function, 20 items',
     expect: /FLAG/u,
   },
@@ -1306,9 +1306,9 @@ const FLOORS: ReadonlyArray<Injection & Readonly<{ scenario: string }>> = [
   {
     name: "one object with two number properties per sample, in Session's #move",
     file: 'kernel/session.ts',
-    find: 'this.#drag.x = event.clientX;\n    this.#drag.y = event.clientY;\n\n    // Motion is open',
+    find: 'this.#drag.x = event.clientX;\n    this.#drag.y = event.clientY;\n    this.#drag.timeStamp = event.timeStamp;\n\n    // Motion is open',
     replace:
-      'floorObject = { x: event.clientX, y: event.clientY };\n    this.#drag.x = event.clientX;\n    this.#drag.y = event.clientY;\n\n    // Motion is open',
+      'floorObject = { x: event.clientX, y: event.clientY };\n    this.#drag.x = event.clientX;\n    this.#drag.y = event.clientY;\n    this.#drag.timeStamp = event.timeStamp;\n\n    // Motion is open',
     declaration: 'let floorObject: object | null = null;\n',
     scenario: 'bytes per move by function, 20 items',
   },

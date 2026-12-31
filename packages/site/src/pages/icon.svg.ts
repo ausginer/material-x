@@ -5,7 +5,7 @@ const { light, dark } = theme.schemes;
 
 /**
  * The site's icon (`repo:RD-192` property 6): the brand book's mark on a
- * rounded plate, in the default theme's colours, dark on light and, where the
+ * rounded plate, in the default theme's colors, dark on light and, where the
  * browser's scheme is dark, light on dark. The mark takes 70 of the plate's
  * 100 units, and the plate's corners have a radius of 27.5.
  */

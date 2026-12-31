@@ -1,0 +1,40 @@
+import { useConnected } from '@ydinjs/core/controllers/useConnected.js';
+import { useMutationObserver } from '@ydinjs/core/controllers/useMutationObserver.js';
+import { internals, type ControlledElement } from '@ydinjs/core/element.js';
+
+/**
+ * Names and describes the host by the elements of two slots, only while the
+ * host has no name or description of its own: the internals' references are
+ * the default for `aria-labelledby`, which the name computation takes before a
+ * host `aria-label`.
+ */
+export function useSlottedReferences(
+  host: ControlledElement,
+  labelSlot: HTMLSlotElement,
+  supportSlot: HTMLSlotElement,
+): void {
+  const innards = internals(host);
+
+  const sync = () => {
+    const labels = labelSlot.assignedElements();
+    innards.ariaLabelledByElements =
+      labels.length > 0 &&
+      !host.hasAttribute('aria-labelledby') &&
+      !host.hasAttribute('aria-label')
+        ? labels
+        : null;
+
+    const descriptions = supportSlot.assignedElements();
+    innards.ariaDescribedByElements =
+      descriptions.length > 0 && !host.hasAttribute('aria-describedby')
+        ? descriptions
+        : null;
+  };
+
+  useConnected(host, sync);
+  useMutationObserver(host, sync, {
+    attributeFilter: ['aria-label', 'aria-labelledby', 'aria-describedby'],
+  });
+  labelSlot.addEventListener('slotchange', sync);
+  supportSlot.addEventListener('slotchange', sync);
+}

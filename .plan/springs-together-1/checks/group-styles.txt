@@ -1,0 +1,17 @@
+== chromium 158.0.8127.18, headless
+-- as it is
+  the second of 3 buttons
+  press 1, pointerdown: 5 forced styles, of 1, 1, 1, 1, 1 elements
+  release 1, pointerup: 3 forced styles, of 1, 1, 1 elements
+  release 1, click: 1 forced styles, of 1 elements
+  press 2, pointerdown: 5 forced styles, of 1, 1, 1, 1, 1 elements
+  release 2, pointerup: 3 forced styles, of 1, 1, 1 elements
+  release 2, click: 1 forced styles, of 1 elements
+-- started together
+  the second of 3 buttons
+  press 1, pointerdown: 3 forced styles, of 1, 3, 1 elements
+  release 1, pointerup: 1 forced styles, of 1 elements
+  release 1, click: 1 forced styles, of 3 elements
+  press 2, pointerdown: 3 forced styles, of 1, 3, 1 elements
+  release 2, pointerup: 1 forced styles, of 1 elements
+  release 2, click: 1 forced styles, of 3 elements

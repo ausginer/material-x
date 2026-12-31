@@ -1,0 +1,57 @@
+// Recheck of #1020 at 8862e7d1e: what the state of the select's listener keeps after a press that doesn't end in a click.
+import '../../src/select/option.ts';
+import '../../src/select/select.ts';
+import { it } from 'vitest';
+import { commands as c, server, userEvent } from 'vitest/browser';
+const commands = c as any;
+const E = server.browser;
+const out: string[] = ['===== ' + E + ' ====='];
+const log = (...a: unknown[]) => { out.push(a.map((x) => (typeof x === 'string' ? x : JSON.stringify(x))).join(' ')); };
+const save = () => commands.writeFile('__probe__/state-' + E + '.txt', out.join('\n') + '\n');
+const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
+type P = [number, number];
+const q = (s: string) => document.querySelector(s) as HTMLElement;
+const sel = () => q('mx-select') as HTMLElement & { disabled: boolean };
+const part = (s: string) => sel().shadowRoot!.querySelector<HTMLElement>(s)!;
+const isOpen = () => part('.menu').matches(':popover-open');
+const text = (): P => { const r = part('.input').getBoundingClientRect(); return [r.left + 10, r.top + r.height / 2]; };
+const arrow = (): P => { const r = part('.notched-outline').getBoundingClientRect(); return [r.right - 24, r.top + 28]; };
+const mid = (e: Element): P => { const r = e.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; };
+const OUT: P = [700, 500];
+const across = async (a: P, b: P) => { await commands.pointerPress(...a); await commands.pointerMove(...b, 2); await commands.pointerRelease(); await wait(20); };
+const O = '<mx-option value="1">One</mx-option><mx-option value="2">Two</mx-option><mx-option value="3">Three</mx-option>';
+const S = (attrs = '', extra = '') => '<mx-select id="s" value="1" ' + attrs + ' style="inline-size:240px">' + extra + O + '</mx-select>';
+const FOR = '<label for="s" id="l">Fruit</label>';
+let seen: string[] = [];
+const put = async (html: string) => { document.body.innerHTML = '<div style="position:fixed;left:100px;top:100px;display:grid;justify-items:start;gap:20px">' + html + '</div>'; seen = []; for (const t of ['pointerdown', 'pointerup', 'pointercancel', 'click', 'focusout']) sel().addEventListener(t, (e) => { const n = e.composedPath()[0] as Element; seen.push(t + '@' + (n === sel() ? 'HOST' : n.localName)); }); await wait(60); };
+const state = () => (isOpen() ? 'OPEN' : 'closed');
+const ENDS: Array<[string, () => Promise<void>]> = [
+  ["a press on the label", async () => { await across(mid(q('#l')), mid(q('#l'))); }],
+  ["label.click()", async () => { q('#l').click(); await wait(20); }],
+];
+const run = async (title: string, html: string, act: () => Promise<unknown>) => { for (const [end, go] of ENDS) { await put(html); await act(); const before = state(); const ev = seen.splice(0); await go(); log('##', title, '|', before, ev, '| then', end + ':', state(), document.activeElement === sel() ? 'focused' : 'not focused'); await save(); } };
+
+it('state', { timeout: 300000 }, async () => {
+  await run('nothing before', FOR + S(), async () => {});
+  await run('a press on the text while disabled, then enabled', FOR + S('disabled'), async () => { await across(text(), text()); sel().disabled = false; await wait(30); });
+  await run('a press from the text to the arrow while disabled, then enabled', FOR + S('disabled'), async () => { await across(text(), arrow()); sel().disabled = false; await wait(30); });
+  await run('a press on the arrow in a disabled fieldset, then enabled', FOR + '<fieldset disabled>' + S() + '</fieldset>', async () => { await across(arrow(), arrow()); (q('fieldset') as HTMLFieldSetElement).disabled = false; await wait(30); });
+  await run('disabled while the press is held, then enabled', FOR + S(), async () => { await commands.pointerPress(...text()); sel().disabled = true; await wait(30); await commands.pointerMove(...arrow(), 2); await commands.pointerRelease(); await wait(30); sel().disabled = false; await wait(30); });
+  await run('enabled while the press is held', FOR + S('disabled'), async () => { await commands.pointerPress(...text()); sel().disabled = false; await wait(30); await commands.pointerMove(...arrow(), 2); await commands.pointerRelease(); await wait(30); if (isOpen()) { await userEvent.keyboard('{Escape}'); await wait(30); if (isOpen()) part('.menu').hidePopover(); } });
+  await run('a press that ended outside', FOR + S(), async () => { await across(text(), OUT); });
+  await run('a press that ended outside, while disabled, then enabled', FOR + S('disabled'), async () => { await across(text(), OUT); sel().disabled = false; await wait(30); });
+  const IMG = '<img slot="lead" style="inline-size:24px;block-size:24px" src="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2224%22 height=%2224%22%3E%3Crect width=%2224%22 height=%2224%22/%3E%3C/svg%3E">';
+  // WebKit's page crashes on the drag, so it isn't read there.
+  if (E !== 'webkit') await run('a native drag of an image in lead', FOR + S('', IMG), async () => { let d = 0; q('img').addEventListener('dragstart', () => { d++; }); await commands.pointerPress(...mid(q('img'))); await commands.pointerMove(...arrow(), 8); await wait(50); await commands.pointerRelease(); await wait(50); log('   dragstart', d); });
+  await run('the select left the document while the press was held', FOR + S(), async () => { await commands.pointerPress(...text()); const s = sel(); const p = s.parentElement!; s.remove(); await wait(20); p.append(s); await wait(20); await commands.pointerRelease(); await wait(30); });
+  await run('the page stops the click before the select', FOR + S(), async () => { const stop = (e: Event) => e.stopPropagation(); document.addEventListener('click', stop, true); await across(text(), text()); document.removeEventListener('click', stop, true); });
+  await run('the pressed element is replaced at pointerdown', FOR + S('', '<b slot="lead" id="b">b</b>'), async () => { q('#b').addEventListener('pointerdown', () => { q('#b').outerHTML = '<b slot="lead" id="b">b</b>'; }); await across(mid(q('#b')), mid(q('#b'))); });
+  const AROUND = '<label id="l"><span id="t">Fruit</span>' + S('disabled') + '</label>';
+  await put(AROUND); await across(text(), text()); sel().disabled = false; await wait(30); await across(mid(q('#t')), mid(q('#t'))); log('## around: a press on the text while disabled, enabled, then a press on the label text:', state());
+  await put(AROUND); await across(text(), OUT); sel().disabled = false; await wait(30); await across(mid(q('#t')), text()); log('## around: a press while disabled that ended outside, enabled, then a press from the label text to the field:', state());
+  await put(FOR + S()); q('#l').addEventListener('mousedown', (e) => e.preventDefault()); await across(text(), OUT); await across(mid(q('#l')), mid(q('#l'))); log('## a label that keeps the focus, after a press that ended outside:', state());
+  await put(FOR + S('', '<span slot="support" id="p">Choose one</span><button slot="lead" id="b">b</button>'));
+  for (const [t, a, b] of [['text to support', text, () => mid(q('#p'))], ['support to text', () => mid(q('#p')), text], ['text to the button in lead', text, () => mid(q('#b'))], ['the button in lead to the arrow', () => mid(q('#b')), arrow]] as const) { if (isOpen()) part('.menu').hidePopover(); await wait(300); await across(a(), b()); log('## ' + t + ':', state()); }
+  for (const [t, dir] of [['the open field to an option', 0], ['an option to the open field', 1]] as const) { await put(FOR + S()); sel().focus(); await userEvent.keyboard('{ArrowDown}'); await wait(400); let ch = 0; sel().addEventListener('change', () => { ch++; }); const o = mid(document.querySelectorAll('mx-option')[1]!); await (dir ? across(o, arrow()) : across(arrow(), o)); await wait(300); log('## ' + t + ':', state(), 'change', ch); await across(mid(q('#l')), mid(q('#l'))); log('   then the label:', state()); }
+  await save();
+});

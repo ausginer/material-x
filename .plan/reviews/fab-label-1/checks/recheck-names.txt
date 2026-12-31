@@ -1,0 +1,67 @@
+The names of probes/recheck.browser.test.ts.txt at 067819338, 2026-12-22. Names: closed, none, absent, open.
+"same" compares closed with none and with absent.
+
+=== webkit
+same  mx-fab, text and an element: ["Create file","Create file","Create file","Create file"]
+same  mx-fab, an element that wraps, with text and an element: ["Createfile","Createfile","Createfile","Create file"]
+same  mx-fab, elements that each wrap: ["Create new file","Create new file","Create new file","Create new file"]
+same  mx-fab, an element with pre-line: ["Createnewfile","Createnewfile","Createnewfile","Create new file"]
+same  mx-fab, blocks: ["Create file","Create file","Create file","Create file"]
+same  mx-fab, an inline flex box: ["Create file","Create file","Create file","Create file"]
+same  mx-fab, an inline block with text and an element: ["Create file","Create file","Create file","Create file"]
+same  mx-fab, a wbr: ["Createfile","Createfile","Createfile","Createfile"]
+same  mx-fab, a visually hidden element: ["Create a new file","Create a new file","Create a new file","Create a new file"]
+same  mx-link-fab, text and an element: ["Create file","Create file","Create file","Create file"]
+same  mx-link-fab, an element that wraps, with text and an element: ["Createfile","Createfile","Createfile","Create file"]
+same  mx-link-fab, elements that each wrap: ["Create new file","Create new file","Create new file","Create new file"]
+same  mx-link-fab, an element with pre-line: ["Createnewfile","Createnewfile","Createnewfile","Create new file"]
+same  mx-link-fab, blocks: ["Create file","Create file","Create file","Create file"]
+same  mx-link-fab, an inline flex box: ["Create file","Create file","Create file","Create file"]
+same  mx-link-fab, an inline block with text and an element: ["Create file","Create file","Create file","Create file"]
+same  mx-link-fab, a wbr: ["Createfile","Createfile","Createfile","Createfile"]
+same  mx-link-fab, a visually hidden element: ["Create a new file","Create a new file","Create a new file","Create a new file"]
+control, aria-label on the host: {"role":"button","name":"Add"}
+control, no label: {"role":"button","name":""}
+control, the frame is aria-hidden: {"role":"button","name":"Create file"}
+control, the frame is inert: {"role":"button","name":"Create file"}
+control, the frame has visibility: hidden: {"role":"button","name":""}
+control, the frame has display: none: {"role":"","name":""}
+control, no such host: "THROWS Error: Protocol error (DOM.requestNode): Missing node for given objectId"
+control, no such element in the shadow tree: "THROWS Error: Protocol error (DOM.requestNode): Some arguments of method 'DOM.requestNode' can't be processed"
+control, after both errors: {"role":"button","name":"Create"}
+control, clicks through the provider around two readings: 2
+
+=== chromium
+same  mx-fab, text and an element: ["Create file","Create file","Create file","Create file"]
+same  mx-fab, an element that wraps, with text and an element: ["Create file","Create file","Create file","Create file"]
+same  mx-fab, elements that each wrap: ["Create new file","Create new file","Create new file","Create new file"]
+same  mx-fab, an element with pre-line: ["Create new file","Create new file","Create new file","Create new file"]
+same  mx-fab, blocks: ["Create file","Create file","Create file","Create file"]
+same  mx-fab, an inline flex box: ["Create file","Create file","Create file","Create file"]
+same  mx-fab, an inline block with text and an element: ["Create file","Create file","Create file","Create file"]
+same  mx-fab, a wbr: ["Create file","Create file","Create file","Create file"]
+same  mx-fab, a visually hidden element: ["Create a new file","Create a new file","Create a new file","Create a new file"]
+same  mx-link-fab, text and an element: ["Create file","Create file","Create file","Create file"]
+same  mx-link-fab, an element that wraps, with text and an element: ["Create file","Create file","Create file","Create file"]
+same  mx-link-fab, elements that each wrap: ["Create new file","Create new file","Create new file","Create new file"]
+same  mx-link-fab, an element with pre-line: ["Create new file","Create new file","Create new file","Create new file"]
+same  mx-link-fab, blocks: ["Create file","Create file","Create file","Create file"]
+same  mx-link-fab, an inline flex box: ["Create file","Create file","Create file","Create file"]
+same  mx-link-fab, an inline block with text and an element: ["Create file","Create file","Create file","Create file"]
+same  mx-link-fab, a wbr: ["Create file","Create file","Create file","Create file"]
+same  mx-link-fab, a visually hidden element: ["Create a new file","Create a new file","Create a new file","Create a new file"]
+control, aria-label on the host: {"role":"button","name":"Add"}
+control, no label: {"role":"button","name":""}
+control, the frame is aria-hidden: {}
+control, the frame is inert: {}
+control, the frame has visibility: hidden: {}
+control, the frame has display: none: {}
+control, clicks through the provider around two readings: 2
+
+=== probes/webkit-hidden.mjs.txt, what the inspector itself gives for a button in such a frame
+# webkit 27.2
+plain                {"exists":true,"role":"button","label":"Create file"}
+aria-hidden          {"exists":true,"ignored":true,"ignoredByDefault":true,"hidden":true,"role":"button","label":"Create file"}
+inert                {"exists":true,"ignored":true,"ignoredByDefault":true,"role":"button","label":"Create file"}
+visibility: hidden   {"exists":true,"ignored":true,"ignoredByDefault":true,"hidden":true,"role":"button","label":""}
+display: none        {"exists":false,"role":"","label":""}

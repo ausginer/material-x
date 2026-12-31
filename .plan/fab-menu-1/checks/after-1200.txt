@@ -1,0 +1,153 @@
+mx-fab-menu with #1200 and #1175, read by the architect on 2026-12-28 in Playwright's Chromium, Firefox and
+WebKit. The tree is this branch at a43577f55 merged with main at 764018422, not committed. The probe is
+../probes/after-1200.browser.test.ts.txt.
+
+# 1. The present rows on the merged tree
+Chromium, tests/fab-menu and tests/fab: 1 row fails, "should keep the state layer of a pointer that rests on the
+  button in every frame by the keyboard": it reads 0.08 and 0.1 where it expects 0.08.
+Firefox, tests/fab-menu (without the spec file) and tests/fab: no row fails.
+WebKit, the same files without the accessibility file: 3 rows fail, that one (it reads 0.1 alone) and "should have no
+  step in the size and shape of a large | regular button when the pointer arrives and the press follows", on opening:
+  no transition of the level is there to hold.
+Not run: the visual file, the spec files of tests/fab in Chromium and WebKit, and fab-menu-a11y in WebKit.
+fab-menu.spec.browser.test.ts with "pressed" added to the close button's elevations and "focused" to its layers: every row passes in
+  the three engines.
+
+# 2. The button in each frame, "size=large"
+Each reading is: the opacity of the state layer / fv while the button matches :focus-visible / the elevation in
+dp, where 6 is level 3 and 8 is level 4 / the width. A reading that repeats is left out.
+chromium key rest true before 0.080/-/8.00/96
+chromium key open true 0.080/fv/8.00/96 0.100/fv/8.00/96 0.100/fv/8.00/94 0.100/fv/8.00/90 0.100/fv/8.00/85 0.100/fv/8.00/79 0.100/fv/8.00/74 0.100/fv/8.00/70 0.100/fv/8.00/66 0.100/fv/8.00/63 0.100/fv/8.00/60 0.100/fv/8.00/59 0.100/fv/8.00/57 0.100/fv/8.00/56 0.100/fv/8.00/55 0.100/fv/8.00/56
+chromium key close true 0.100/fv/8.00/56 0.100/fv/8.00/58 0.100/fv/8.00/62 0.100/fv/8.00/67 0.100/fv/8.00/73 0.100/fv/8.00/78 0.100/fv/8.00/82 0.100/fv/8.00/86 0.100/fv/8.00/89 0.100/fv/8.00/92 0.100/fv/8.00/93 0.100/fv/8.00/95 0.100/fv/8.00/96 0.100/fv/8.00/97 0.100/fv/8.00/96
+chromium key rest false before 0.000/-/6.00/96
+chromium key open false 0.100/fv/6.00/96 0.100/fv/6.00/94 0.100/fv/6.00/90 0.100/fv/6.00/85 0.100/fv/6.00/79 0.100/fv/6.00/74 0.100/fv/6.00/70 0.100/fv/6.00/66 0.100/fv/6.00/63 0.100/fv/6.00/60 0.100/fv/6.00/59 0.100/fv/6.00/57 0.100/fv/6.00/56 0.100/fv/6.00/55 0.100/fv/6.00/56
+chromium key close false 0.100/fv/6.00/56 0.100/fv/6.00/58 0.100/fv/6.00/62 0.100/fv/6.00/67 0.100/fv/6.00/73 0.100/fv/6.00/78 0.100/fv/6.00/82 0.100/fv/6.00/86 0.100/fv/6.00/89 0.100/fv/6.00/92 0.100/fv/6.00/93 0.100/fv/6.00/95 0.100/fv/6.00/96 0.100/fv/6.00/97 0.100/fv/6.00/96
+chromium mouse open 0.080/-/8.00/96 0.080/-/8.00/94 0.080/-/8.00/90 0.080/-/8.00/85 0.080/-/8.00/79 0.080/-/8.00/74 0.080/-/8.00/70 0.080/-/8.00/66 0.080/-/8.00/63 0.080/-/8.00/60 0.080/-/8.00/59 0.080/-/8.00/57 0.080/-/8.00/56 0.080/-/8.00/55 0.080/-/8.00/56
+chromium mouse close 0.080/-/8.00/56 0.080/-/8.00/58 0.080/-/8.00/62 0.080/-/8.00/67 0.080/-/8.00/73 0.080/-/8.00/78 0.080/-/8.00/82 0.080/-/8.00/86 0.080/-/8.00/89 0.080/-/8.00/92 0.080/-/8.00/93 0.080/-/8.00/95 0.080/-/8.00/96 0.080/-/8.00/97 0.080/-/8.00/96
+chromium mouse open, Escape 0.080/fv/8.00/56 0.100/fv/8.00/58 0.100/fv/8.00/62 0.100/fv/8.00/67 0.100/fv/8.00/73 0.100/fv/8.00/78 0.100/fv/8.00/82 0.100/fv/8.00/86 0.100/fv/8.00/89 0.100/fv/8.00/92 0.100/fv/8.00/93 0.100/fv/8.00/95 0.100/fv/8.00/96 0.100/fv/8.00/97 0.100/fv/8.00/96
+firefox key rest true before 0.080/-/8.00/96
+firefox key open true 0.100/fv/8.00/96 0.100/fv/8.00/94 0.100/fv/8.00/90 0.100/fv/8.00/85 0.100/fv/8.00/79 0.100/fv/8.00/74 0.100/fv/8.00/70 0.100/fv/8.00/66 0.100/fv/8.00/63 0.100/fv/8.00/60 0.100/fv/8.00/59 0.100/fv/8.00/57 0.100/fv/8.00/56 0.100/fv/8.00/55 0.100/fv/8.00/56
+firefox key close true 0.100/fv/8.00/56 0.100/fv/8.00/58 0.100/fv/8.00/62 0.100/fv/8.00/67 0.100/fv/8.00/73 0.100/fv/8.00/78 0.100/fv/8.00/82 0.100/fv/8.00/86 0.100/fv/8.00/89 0.100/fv/8.00/92 0.100/fv/8.00/93 0.100/fv/8.00/95 0.100/fv/8.00/96 0.100/fv/8.00/97 0.100/fv/8.00/96
+firefox key rest false before 0.000/-/6.00/96
+firefox key open false 0.100/fv/6.00/96 0.100/fv/6.00/94 0.100/fv/6.00/90 0.100/fv/6.00/85 0.100/fv/6.00/79 0.100/fv/6.00/74 0.100/fv/6.00/70 0.100/fv/6.00/66 0.100/fv/6.00/63 0.100/fv/6.00/60 0.100/fv/6.00/59 0.100/fv/6.00/57 0.100/fv/6.00/56 0.100/fv/6.00/55 0.100/fv/6.00/56
+firefox key close false 0.100/fv/6.00/56 0.100/fv/6.00/58 0.100/fv/6.00/62 0.100/fv/6.00/67 0.100/fv/6.00/73 0.100/fv/6.00/78 0.100/fv/6.00/82 0.100/fv/6.00/86 0.100/fv/6.00/89 0.100/fv/6.00/92 0.100/fv/6.00/93 0.100/fv/6.00/95 0.100/fv/6.00/96 0.100/fv/6.00/97 0.100/fv/6.00/96
+firefox mouse open 0.080/-/8.00/96 0.080/-/7.82/96 0.080/-/7.32/96 0.080/-/8.04/94 0.080/-/8.00/90 0.080/-/8.00/79 0.080/-/8.00/74 0.080/-/8.00/70 0.080/-/8.00/66 0.080/-/8.00/60 0.080/-/8.00/59 0.080/-/8.00/57 0.080/-/8.00/56 0.080/-/8.00/55 0.080/-/8.00/56
+firefox mouse close 0.080/-/8.00/56 0.080/-/8.00/58 0.080/-/8.00/62 0.080/-/8.00/67 0.080/-/8.00/73 0.080/-/8.00/82 0.080/-/8.00/86 0.080/-/8.00/92 0.080/-/8.00/93 0.080/-/8.00/95 0.080/-/8.00/96 0.080/-/8.00/97 0.080/-/8.00/96
+firefox mouse open, Escape 0.080/-/8.00/56 0.080/-/8.00/58 0.080/-/8.00/62 0.080/-/8.00/67 0.080/-/8.00/73 0.080/-/8.00/86 0.080/-/8.00/89 0.080/-/8.00/93 0.080/-/8.00/96 0.080/-/8.00/97 0.080/-/8.00/96
+webkit key rest true before 0.080/-/8.00/96
+webkit key open true 0.100/fv/8.00/84 0.100/fv/8.00/56
+webkit key close true 0.100/fv/8.00/56 0.100/fv/8.00/90 0.100/fv/8.00/97 0.100/fv/8.00/96
+webkit key rest false before 0.000/-/6.00/96
+webkit key open false 0.100/fv/6.00/83 0.100/fv/6.00/61 0.100/fv/6.00/55 0.100/fv/6.00/56
+webkit key close false 0.100/fv/6.00/56 0.100/fv/6.00/92 0.100/fv/6.00/96
+webkit mouse open 0.080/-/8.00/96 0.080/-/8.00/87 0.080/-/8.00/59 0.080/-/8.00/56
+webkit mouse close 0.080/-/8.00/56 0.080/-/8.00/79 0.080/-/8.00/96
+webkit mouse open, Escape 0.080/-/8.00/56 0.080/fv/8.00/56 0.100/fv/8.00/94 0.100/fv/8.00/96
+
+"held": the button is held down for 250ms before the release.
+chromium held open 0.080/-/8.00/96 0.080/-/7.82/96 0.080/-/7.41/96 0.080/-/6.94/96 0.080/-/6.52/96 0.080/-/6.20/96 0.080/-/5.98/96 0.080/-/5.86/96 0.080/-/5.81/96 0.080/-/5.82/96 0.080/-/5.85/96 0.080/-/5.90/96 0.080/-/5.94/96 0.080/-/5.97/96 0.080/-/6.00/96 0.080/-/6.01/96 0.080/-/6.19/94 0.080/-/6.60/90 0.080/-/7.06/85 0.080/-/7.48/79 0.080/-/7.81/74 0.080/-/8.02/70 0.080/-/8.14/66 0.080/-/8.19/63 0.080/-/8.18/60 0.080/-/8.14/59 0.080/-/8.10/57 0.080/-/8.06/56 0.080/-/8.03/56 0.080/-/8.00/56 0.080/-/7.99/55 0.080/-/7.98/55 0.080/-/7.99/55 0.080/-/7.99/56 0.080/-/8.00/56
+chromium held close 0.080/-/8.00/56 0.080/-/7.45/56 0.080/-/6.78/56 0.080/-/6.38/56 0.080/-/6.17/56 0.080/-/6.07/56 0.080/-/6.03/56 0.080/-/6.01/56 0.080/-/6.00/56 0.080/-/6.55/58 0.080/-/7.22/62 0.080/-/7.62/67 0.080/-/7.83/73 0.080/-/7.93/78 0.080/-/7.97/82 0.080/-/7.99/86 0.080/-/8.00/89 0.080/-/8.00/92 0.080/-/8.00/93 0.080/-/8.00/95 0.080/-/8.00/96 0.080/-/8.00/97 0.080/-/8.00/96
+firefox held open 0.080/-/8.00/96 0.080/-/7.83/96 0.080/-/7.41/96 0.080/-/6.97/96 0.080/-/6.53/96 0.080/-/6.20/96 0.080/-/5.98/96 0.080/-/5.86/96 0.080/-/5.81/96 0.080/-/5.82/96 0.080/-/5.85/96 0.080/-/5.89/96 0.080/-/5.94/96 0.080/-/5.97/96 0.080/-/6.00/96 0.080/-/6.01/96 0.080/-/6.02/96 0.080/-/6.20/94 0.080/-/6.59/90 0.080/-/7.07/85 0.080/-/7.48/79 0.080/-/7.81/74 0.080/-/8.02/70 0.080/-/8.14/66 0.080/-/8.19/63 0.080/-/8.18/60 0.080/-/8.14/59 0.080/-/8.10/57 0.080/-/8.06/57 0.080/-/8.03/56 0.080/-/8.00/56 0.080/-/7.99/55 0.080/-/7.98/55 0.080/-/7.99/55 0.080/-/7.99/56 0.080/-/8.00/56
+firefox held close 0.080/-/8.00/56 0.080/-/7.48/56 0.080/-/6.79/56 0.080/-/6.37/56 0.080/-/6.17/56 0.080/-/6.08/56 0.080/-/6.03/56 0.080/-/6.01/56 0.080/-/6.00/56 0.080/-/6.57/58 0.080/-/7.24/62 0.080/-/7.63/67 0.080/-/7.84/73 0.080/-/7.93/78 0.080/-/7.97/83 0.080/-/7.99/86 0.080/-/8.00/89 0.080/-/8.00/92 0.080/-/8.00/93 0.080/-/8.00/95 0.080/-/8.00/96 0.080/-/8.00/97 0.080/-/8.00/96
+webkit held open 0.080/-/8.00/96 0.080/-/7.83/96 0.080/-/6.86/96 0.080/-/6.22/96 0.080/-/5.86/96 0.080/-/5.81/96 0.080/-/5.82/96 0.080/-/5.87/96 0.080/-/5.92/96 0.080/-/5.96/96 0.080/-/6.00/96 0.080/-/7.95/72 0.080/-/8.00/62 0.080/-/8.00/58 0.080/-/8.00/56 0.080/-/8.00/55 0.080/-/8.00/56
+webkit held close 0.080/-/8.00/56 0.080/-/7.48/56 0.080/-/6.49/56 0.080/-/6.11/56 0.080/-/6.06/56 0.080/-/6.02/56 0.080/-/6.00/56 0.080/-/7.27/62 0.080/-/7.89/76 0.080/-/7.98/85 0.080/-/8.00/91 0.080/-/8.00/94 0.080/-/8.00/95 0.080/-/8.00/96 0.080/-/8.00/97 0.080/-/8.00/96
+
+# 3. Items that a page's own element gives the FAB menu, "open" and "closed" being its shadow root
+"passed on": the wrapper's <slot> passes the page's items on. "fallback": the items are that slot's fallback content.
+"opacity": of the three items, with their transitions held at 60ms and at 120ms. "in listener": where focus is in the
+click listener of an item activated by Enter. "cancelled click": whether the FAB menu is open after a press on the
+second item whose click a listener cancels, and where focus is. It has to be: true item1.
+
+As the unit is:
+chromium forwarded open passed on opacity 0.00,0.55,0.88 | 0.88,0.97,0.99 tab fab>item0>item1>item2 open true in listener fab after Enter open false fab
+chromium forwarded open passed on cancelled click true item1
+chromium forwarded open fallback opacity 1.00,1.00,1.00 | 1.00,1.00,1.00 tab fab>item0>item1>item2 open true in listener fab after Enter open false fab
+chromium forwarded open fallback cancelled click false -
+chromium forwarded closed passed on opacity 0.00,0.55,0.88 | 0.88,0.97,0.99 tab fab>item0>item1>item2 open true in listener fab after Enter open false fab
+chromium forwarded closed passed on cancelled click true item1
+chromium forwarded closed fallback opacity 1.00,1.00,1.00 | 1.00,1.00,1.00 tab fab>item0>item1>item2 open true in listener fab after Enter open false fab
+chromium forwarded closed fallback cancelled click false -
+firefox forwarded open passed on opacity 0.00,0.55,0.88 | 0.88,0.97,0.99 tab fab>item0>item1>item2 open true in listener fab after Enter open false fab
+firefox forwarded open passed on cancelled click true item1
+firefox forwarded open fallback opacity 1.00,1.00,1.00 | 1.00,1.00,1.00 tab fab>item0>item1>item2 open true in listener fab after Enter open false fab
+firefox forwarded open fallback cancelled click false -
+firefox forwarded closed passed on opacity 0.00,0.55,0.88 | 0.88,0.97,0.99 tab fab>item0>item1>item2 open true in listener fab after Enter open false fab
+firefox forwarded closed passed on cancelled click true item1
+firefox forwarded closed fallback opacity 1.00,1.00,1.00 | 1.00,1.00,1.00 tab fab>item0>item1>item2 open true in listener fab after Enter open false fab
+firefox forwarded closed fallback cancelled click false -
+webkit forwarded open passed on opacity 0.00,0.55,0.88 | 0.88,0.97,0.99 tab fab>item0>item1>item2 open true in listener fab after Enter open false fab
+webkit forwarded open passed on cancelled click true item1
+webkit forwarded open fallback opacity 1.00,1.00,1.00 | 1.00,1.00,1.00 tab fab>item0>item1>item2 open true in listener fab after Enter open false fab
+webkit forwarded open fallback cancelled click false -
+webkit forwarded closed passed on opacity 0.00,0.55,0.88 | 0.88,0.97,0.99 tab fab>item0>item1>item2 open true in listener fab after Enter open false fab
+webkit forwarded closed passed on cancelled click true item1
+webkit forwarded closed fallback opacity 1.00,1.00,1.00 | 1.00,1.00,1.00 tab fab>item0>item1>item2 open true in listener fab after Enter open false fab
+webkit forwarded closed fallback cancelled click false -
+
+With the change below, which is evidence and not the unit's code:
+chromium forwarded open passed on opacity 0.00,0.55,0.88 | 0.88,0.97,0.99 tab fab>item0>item1>item2 open true in listener fab after Enter open false fab
+chromium forwarded open passed on cancelled click true item1
+chromium forwarded open fallback opacity 0.00,0.00,0.00 | 0.00,0.00,0.00 tab fab>item0>item1>item2 open true in listener fab after Enter open false fab
+chromium forwarded open fallback cancelled click true item1
+chromium forwarded closed passed on opacity 0.00,0.55,0.88 | 0.88,0.97,0.99 tab fab>item0>item1>item2 open true in listener fab after Enter open false fab
+chromium forwarded closed passed on cancelled click true item1
+chromium forwarded closed fallback opacity 0.00,0.00,0.00 | 0.00,0.00,0.00 tab fab>item0>item1>item2 open true in listener fab after Enter open false fab
+chromium forwarded closed fallback cancelled click true item1
+firefox forwarded open passed on opacity 0.00,0.55,0.88 | 0.88,0.97,0.99 tab fab>item0>item1>item2 open true in listener fab after Enter open false fab
+firefox forwarded open passed on cancelled click true item1
+firefox forwarded open fallback opacity 0.00,0.00,0.00 | 0.00,0.00,0.00 tab fab>item0>item1>item2 open true in listener fab after Enter open false fab
+firefox forwarded open fallback cancelled click true item1
+firefox forwarded closed passed on opacity 0.00,0.55,0.88 | 0.88,0.97,0.99 tab fab>item0>item1>item2 open true in listener fab after Enter open false fab
+firefox forwarded closed passed on cancelled click true item1
+firefox forwarded closed fallback opacity 0.00,0.00,0.00 | 0.00,0.00,0.00 tab fab>item0>item1>item2 open true in listener fab after Enter open false fab
+firefox forwarded closed fallback cancelled click true item1
+webkit forwarded open passed on opacity 0.00,0.55,0.88 | 0.88,0.97,0.99 tab fab>item0>item1>item2 open true in listener fab after Enter open false fab
+webkit forwarded open passed on cancelled click true item1
+webkit forwarded open fallback opacity 0.00,0.00,0.00 | 0.00,0.00,0.00 tab fab>item0>item1>item2 open true in listener fab after Enter open false fab
+webkit forwarded open fallback cancelled click true item1
+webkit forwarded closed passed on opacity 0.00,0.55,0.88 | 0.88,0.97,0.99 tab fab>item0>item1>item2 open true in listener fab after Enter open false fab
+webkit forwarded closed passed on cancelled click true item1
+webkit forwarded closed fallback opacity 0.00,0.00,0.00 | 0.00,0.00,0.00 tab fab>item0>item1>item2 open true in listener fab after Enter open false fab
+webkit forwarded closed fallback cancelled click true item1
+
+diff --git a/packages/material-x/src/fab-menu/styles/default/main.styles.css b/packages/material-x/src/fab-menu/styles/default/main.styles.css
+index 5f68fd929..d5e6a5d0d 100644
+--- a/packages/material-x/src/fab-menu/styles/default/main.styles.css
++++ b/packages/material-x/src/fab-menu/styles/default/main.styles.css
+@@ -214,9 +214,6 @@
+   }
+ }
+ 
+-.items ::slotted(*) {
+-  pointer-events: auto;
+-}
+ 
+ /*
+  * An item's place in the order in which the items move, which delays it. On
+diff --git a/packages/material-x/src/fab-menu/styles/item/main.styles.css b/packages/material-x/src/fab-menu/styles/item/main.styles.css
+index 92e86670a..e9c8053f9 100644
+--- a/packages/material-x/src/fab-menu/styles/item/main.styles.css
++++ b/packages/material-x/src/fab-menu/styles/item/main.styles.css
+@@ -11,6 +11,7 @@
+ 
+ .host {
+   all: unset;
++  pointer-events: auto;
+   --_level: var(--_fab-menu-item-container-elevation);
+   --_shadow-color: var(--_fab-menu-item-container-shadow-color);
+   --_ripple-color: var(--_fab-menu-item-state-layer-color);
+@@ -51,11 +52,11 @@
+   transform-origin: bottom right;
+   transition:
+     opacity var(--_fab-menu-effects-duration) var(--_fab-menu-effects-easing)
+-      calc(var(--_fab-menu-item-order) * 30ms),
++      calc(var(--_fab-menu-item-order, 5) * 30ms),
+     scale var(--_fab-menu-spatial-duration) var(--_fab-menu-spatial-easing)
+-      calc(var(--_fab-menu-item-order) * 30ms),
++      calc(var(--_fab-menu-item-order, 5) * 30ms),
+     translate var(--_fab-menu-spatial-duration) var(--_fab-menu-spatial-easing)
+-      calc(var(--_fab-menu-item-order) * 30ms),
++      calc(var(--_fab-menu-item-order, 5) * 30ms),
+     --_level var(--_fab-menu-effects-duration) var(--_fab-menu-effects-easing);
+ 
+   &::before,

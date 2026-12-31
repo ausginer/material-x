@@ -1,0 +1,99 @@
+// Run from packages/vite-traits-plugin: copy this file there as probe.ts, then
+// `node probe.ts`. Two sources of one member in a flattened class: two traits,
+// or a trait and the component. Each case is built by rolldown, Vite, tsdown
+// and Vite's dev server, and the built class is run with a stand-in `impl`.
+import { mkdtemp, readdir, readFile, rm, writeFile } from 'node:fs/promises';
+import { join } from 'node:path';
+import { stripVTControlCharacters } from 'node:util';
+import { rolldown, type Plugin } from 'rolldown';
+import { build as tsdown } from 'tsdown';
+import { build, createServer } from 'vite';
+import { viteTraitsPlugin } from './src/plugin.ts';
+
+const HEAD = `import { bound, compose, trait, type Composed } from '@ydinjs/core/traits/composition.js';
+class Base { value = 'base'; }
+const Bound = bound<Base>();
+`;
+const trait = (name: string, body: string): string =>
+  `@trait\nclass ${name} extends Bound {\n${body}\n}\n`;
+const component = (list: string, body = ''): string =>
+  `const CBase: Composed<typeof Base, [${list}]> = compose(Base);\nexport class C extends CBase {\n${body}\n}\n`;
+const method = (text: string): string => `  describe() { return '${text}'; }`;
+const pair = (text: string): string =>
+  `  get label() { return '${text}'; }\n  set label(_value) {}`;
+const two = 'typeof First, typeof Second';
+
+const CASES: Record<string, string> = {
+  'control, one trait': HEAD + trait('First', method('first')) + component('typeof First'),
+  'two traits, a method': HEAD + trait('First', method('first')) + trait('Second', method('second')) + component(two),
+  'two traits, an accessor pair': HEAD + trait('First', pair('first')) + trait('Second', pair('second')) + component(two),
+  'two traits, a static method': HEAD + trait('First', "  static make() { return 'first'; }") + trait('Second', "  static make() { return 'second'; }") + component(two),
+  'a trait and the component, a method': HEAD + trait('First', method('first')) + component('typeof First', method('own')),
+  'a trait and the component, an accessor pair': HEAD + trait('First', pair('first')) + component('typeof First', pair('own')),
+};
+const EXTERNAL = [/^@ydinjs/u];
+const lines = (error: unknown): string =>
+  stripVTControlCharacters(String((error as Error).message)).split('\n').map((l) => l.trim())
+    .filter((l) => /PARSE_ERROR|already been declared|trait-flattener|Error/u.test(l)).slice(0, 3).join(' | ');
+/** What the built class answers. */
+async function answer(code: string): Promise<string> {
+  const text = code.replaceAll(/import \{([^}]*)\} from "@ydinjs[^"]*";/gu, (_, names: string) =>
+    names.split(',').map((n) => n.trim().split(' as ')).map(([imported, local = imported]) => `const ${local} = () => {};`).join('\n'));
+  const module = (await import(`data:text/javascript,${encodeURIComponent(text)}`)) as { C: any };
+  const c = new module.C();
+  return JSON.stringify({ describe: c.describe?.(), label: c.label, make: module.C.make?.() });
+}
+const dir = await mkdtemp(join(import.meta.dirname, 'gen-'));
+let warned = false;
+const note = (message: string): void => { warned ||= message.includes('trait-member-conflict'); };
+async function report(host: string, run: () => Promise<string>): Promise<void> {
+  warned = false;
+  let result: string;
+  try {
+    const code = await run();
+    result = host === 'dev' ? 'serves it' : `builds, gives ${await answer(code).catch((e) => `(not run: ${e.message})`)}`;
+  } catch (error) { result = `FAILS: ${lines(error)}`; }
+  console.log(`  ${host.padEnd(9)} ${result}${warned ? ', and warns' : ''}`);
+}
+try {
+  await writeFile(join(dir, 'package.json'), '{"name":"x","version":"1.0.0","type":"module"}');
+  await writeFile(join(dir, 'tsconfig.json'), '{"compilerOptions":{"module":"nodenext","target":"esnext","skipLibCheck":true}}');
+  let index = 0;
+  for (const [name, source] of Object.entries(CASES)) {
+    index += 1;
+    const input = join(dir, `c${index}.ts`);
+    await writeFile(input, source);
+    console.log(`## ${name}, .ts`);
+    await report('rolldown', async () => {
+      const bundle = await rolldown({ input, external: EXTERNAL, plugins: viteTraitsPlugin() as unknown as Plugin[], onLog: (_l, log) => note(log.message) });
+      return (await bundle.generate({ format: 'es' })).output[0].code;
+    });
+    await report('vite', async () => {
+      const customLogger: any = { info() {}, warn: note, warnOnce: note, error() {}, clearScreen() {}, hasErrorLogged: () => false, hasWarned: false };
+      const out = (await build({ root: dir, configFile: false, customLogger, plugins: viteTraitsPlugin(), build: { write: false, minify: false, lib: { entry: input, formats: ['es'] }, rolldownOptions: { external: EXTERNAL } } })) as any;
+      return [out].flat()[0].output[0].code;
+    });
+    await report('tsdown', async () => {
+      // tsdown prints a plugin's warning itself.
+      const { log, warn } = console;
+      console.log = console.warn = (...m: unknown[]): void => note(m.join(' '));
+      try {
+        await tsdown({ cwd: dir, config: false, entry: input, dts: false, clean: false, outDir: `out${index}`, plugins: viteTraitsPlugin(), deps: { neverBundle: EXTERNAL }, tsconfig: 'tsconfig.json' } as any);
+      } finally { console.log = log; console.warn = warn; }
+      const [file] = (await readdir(join(dir, `out${index}`))).filter((name) => /\.m?js$/u.test(name));
+      return readFile(join(dir, `out${index}`, file!), 'utf8');
+    });
+    await report('dev', async () => {
+      const server = await createServer({ root: dir, configFile: false, logLevel: 'silent', plugins: viteTraitsPlugin(), optimizeDeps: { noDiscovery: true }, server: { middlewareMode: true, ws: false } });
+      try { return (await server.environments.client.transformRequest(`/c${index}.ts`))!.code; } finally { await server.close(); }
+    });
+  }
+  // Which step refuses it: the same class written by hand, with no plugin.
+  for (const extension of ['ts', 'js']) {
+    const input = join(dir, `hand.${extension}`);
+    await writeFile(input, "export class C {\n  describe() { return 'first'; }\n  describe() { return 'second'; }\n}\n");
+    console.log(`## no plugin, a class written with the method twice, .${extension}`);
+    await report('rolldown', async () => (await (await rolldown({ input })).generate({ format: 'es' })).output[0].code);
+  }
+} finally { await rm(dir, { recursive: true, force: true }); }
+process.exit(0);

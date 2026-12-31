@@ -1,0 +1,139 @@
+$ node .plan/bottom-sheets-1/probes/tab-order.ts
+chromium 158.0.8127.18
+  x-plain standard short: Tab [handle content after] Shift+Tab [content handle before]
+  x-plain modal short: from dialog Tab [handle content body handle content] Shift+Tab [body content handle body content]
+  x-plain standard long: Tab [handle content after] Shift+Tab [content handle before]
+  x-plain modal long: from dialog Tab [handle content body handle content] Shift+Tab [body content handle body content]
+  x-plain standard text: Tab [handle after] Shift+Tab [handle before]
+  x-plain modal text: from dialog Tab [handle body handle body handle] Shift+Tab [body handle body handle body]
+  x-plain standard stop: Tab [handle content after] Shift+Tab [content handle before]
+  x-plain modal stop: from dialog Tab [handle content body handle content] Shift+Tab [body content handle body content]
+  x-layer standard short: Tab [handle content after] Shift+Tab [content handle before]
+  x-layer modal short: from dialog Tab [handle content body handle content] Shift+Tab [body content handle body content]
+  x-layer standard long: Tab [handle content after] Shift+Tab [content handle before]
+  x-layer modal long: from dialog Tab [handle content body handle content] Shift+Tab [body content handle body content]
+  x-layer standard text: Tab [handle after] Shift+Tab [handle before]
+  x-layer modal text: from dialog Tab [handle body handle body handle] Shift+Tab [body handle body handle body]
+  x-layer standard stop: Tab [handle content after] Shift+Tab [content handle before]
+  x-layer modal stop: from dialog Tab [handle content body handle content] Shift+Tab [body content handle body content]
+  x-tabindex standard short: Tab [handle content after] Shift+Tab [content handle before]
+  x-tabindex modal short: from dialog Tab [handle content body handle content] Shift+Tab [body content handle body content]
+  x-tabindex standard long: Tab [handle content after] Shift+Tab [content handle before]
+  x-tabindex modal long: from dialog Tab [handle content body handle content] Shift+Tab [body content handle body content]
+  x-tabindex standard text: Tab [handle after] Shift+Tab [handle before]
+  x-tabindex modal text: from dialog Tab [handle body handle body handle] Shift+Tab [body handle body handle body]
+  x-tabindex standard stop: Tab [handle content after] Shift+Tab [content handle before]
+  x-tabindex modal stop: from dialog Tab [handle content body handle content] Shift+Tab [body content handle body content]
+  x-chosen standard short: Tab [handle content after] Shift+Tab [content handle before]
+  x-chosen modal short: from dialog Tab [handle content body handle content] Shift+Tab [body content handle body content]
+  x-chosen standard long: Tab [handle content after] Shift+Tab [content handle before]
+  x-chosen modal long: from dialog Tab [handle content body handle content] Shift+Tab [body content handle body content]
+  x-chosen standard text: Tab [handle scroller after] Shift+Tab [scroller handle before]
+  x-chosen modal text: from dialog Tab [handle scroller body handle scroller] Shift+Tab [body scroller handle body scroller]
+  x-chosen standard stop: Tab [handle content after] Shift+Tab [content handle before]
+  x-chosen modal stop: from dialog Tab [handle content body handle content] Shift+Tab [body content handle body content]
+  focus x-layer none elsewhere: focused false focus-visible false outline none 3px rgb(0, 0, 0)
+  focus x-layer none by Tab: focused false focus-visible false outline none 3px rgb(0, 0, 0)
+  focus x-layer none by focus(): focused true focus-visible true outline auto 1px rgb(16, 16, 16)
+  focus x-layer active elsewhere: focused false focus-visible false outline solid 1px rgb(0, 0, 0)
+  focus x-layer active by Tab: focused false focus-visible false outline solid 1px rgb(0, 0, 0)
+  focus x-layer active by focus(): focused true focus-visible true outline solid 1px rgb(0, 0, 0)
+  focus x-chosen active elsewhere: focused false focus-visible false outline solid 1px rgb(0, 0, 0)
+  focus x-chosen active by Tab: focused false focus-visible false outline solid 1px rgb(0, 0, 0)
+  focus x-chosen active by focus(): focused true focus-visible true outline auto 1px rgba(5, 0, 73, 0.8)
+  scroll x-layer text: handle 0
+  scroll x-layer stop: handle 0, content 821
+  scroll x-chosen text: handle 0, scroller 821
+  scroll x-chosen stop: handle 0, content 821
+firefox 159.0
+  x-plain standard short: Tab [dialog handle content after] Shift+Tab [content handle dialog before]
+  x-plain modal short: from dialog Tab [handle content body dialog handle] Shift+Tab [body content handle dialog body]
+  x-plain standard long: Tab [dialog handle scroller content after] Shift+Tab [content scroller handle dialog before]
+  x-plain modal long: from dialog Tab [handle scroller content content body] Shift+Tab [body content scroller handle dialog]
+  x-plain standard text: Tab [dialog handle scroller after] Shift+Tab [scroller handle dialog before]
+  x-plain modal text: from dialog Tab [handle scroller scroller body dialog] Shift+Tab [body scroller handle dialog body]
+  x-plain standard stop: Tab [dialog handle scroller content after] Shift+Tab [content scroller handle dialog before]
+  x-plain modal stop: from dialog Tab [handle scroller content content body] Shift+Tab [body content scroller handle dialog]
+  x-layer standard short: Tab [dialog handle content after] Shift+Tab [content handle dialog before]
+  x-layer modal short: from dialog Tab [handle content content body dialog] Shift+Tab [body content handle dialog body]
+  x-layer standard long: Tab [dialog handle scroller content after] Shift+Tab [content scroller handle dialog before]
+  x-layer modal long: from dialog Tab [handle scroller content content body] Shift+Tab [body content scroller handle dialog]
+  x-layer standard text: Tab [dialog handle scroller after] Shift+Tab [scroller handle dialog before]
+  x-layer modal text: from dialog Tab [handle scroller scroller body dialog] Shift+Tab [body scroller handle dialog body]
+  x-layer standard stop: Tab [dialog handle scroller content after] Shift+Tab [content scroller handle dialog before]
+  x-layer modal stop: from dialog Tab [handle scroller content content body] Shift+Tab [body content scroller handle dialog]
+  x-tabindex standard short: Tab [handle content after] Shift+Tab [content handle before]
+  x-tabindex modal short: from dialog Tab [handle content content body handle] Shift+Tab [content handle body content handle]
+  x-tabindex standard long: Tab [handle scroller content after] Shift+Tab [content scroller handle before]
+  x-tabindex modal long: from dialog Tab [handle scroller content content body] Shift+Tab [content scroller handle body content]
+  x-tabindex standard text: Tab [handle scroller after] Shift+Tab [scroller handle before]
+  x-tabindex modal text: from dialog Tab [handle scroller scroller body handle] Shift+Tab [scroller handle body scroller handle]
+  x-tabindex standard stop: Tab [handle scroller content after] Shift+Tab [content scroller handle before]
+  x-tabindex modal stop: from dialog Tab [handle scroller content content body] Shift+Tab [content scroller handle body content]
+  x-chosen standard short: Tab [dialog handle content after] Shift+Tab [content handle dialog before]
+  x-chosen modal short: from dialog Tab [handle content content body dialog] Shift+Tab [body content handle dialog body]
+  x-chosen standard long: Tab [dialog handle scroller content after] Shift+Tab [content scroller handle dialog before]
+  x-chosen modal long: from dialog Tab [handle scroller content content body] Shift+Tab [body content scroller handle dialog]
+  x-chosen standard text: Tab [dialog handle scroller after] Shift+Tab [scroller handle dialog before]
+  x-chosen modal text: from dialog Tab [handle scroller scroller body dialog] Shift+Tab [body scroller handle dialog body]
+  x-chosen standard stop: Tab [dialog handle scroller content after] Shift+Tab [content scroller handle dialog before]
+  x-chosen modal stop: from dialog Tab [handle scroller content content body] Shift+Tab [body content scroller handle dialog]
+  focus x-layer none elsewhere: focused false focus-visible false outline none 3px rgb(0, 0, 0)
+  focus x-layer none by Tab: focused true focus-visible true outline auto 1px rgb(0, 0, 0)
+  focus x-layer none by focus(): focused true focus-visible true outline auto 1px rgb(0, 0, 0)
+  focus x-layer active elsewhere: focused false focus-visible false outline solid 1px rgb(0, 0, 0)
+  focus x-layer active by Tab: focused true focus-visible true outline solid 1px rgb(0, 0, 0)
+  focus x-layer active by focus(): focused true focus-visible true outline solid 1px rgb(0, 0, 0)
+  focus x-chosen active elsewhere: focused false focus-visible false outline solid 1px rgb(0, 0, 0)
+  focus x-chosen active by Tab: focused true focus-visible true outline auto 1px rgb(0, 0, 0)
+  focus x-chosen active by focus(): focused true focus-visible true outline auto 1px rgb(0, 0, 0)
+  scroll x-layer text: dialog 0, handle 0, scroller 823
+  scroll x-layer stop: dialog 0, handle 0, scroller 823, content 823
+  scroll x-chosen text: dialog 0, handle 0, scroller 823
+  scroll x-chosen stop: dialog 0, handle 0, scroller 823, content 823
+webkit 27.2
+  x-plain standard short: Tab [dialog handle content after] Shift+Tab [content handle dialog before]
+  x-plain modal short: from dialog Tab [handle content body dialog handle] Shift+Tab [body content handle dialog body]
+  x-plain standard long: Tab [dialog handle content after] Shift+Tab [content handle dialog before]
+  x-plain modal long: from dialog Tab [handle content body dialog handle] Shift+Tab [body content handle dialog body]
+  x-plain standard text: Tab [dialog handle after] Shift+Tab [handle dialog before]
+  x-plain modal text: from dialog Tab [handle body dialog handle body] Shift+Tab [body handle dialog body handle]
+  x-plain standard stop: Tab [dialog handle content after] Shift+Tab [content handle dialog before]
+  x-plain modal stop: from dialog Tab [handle content body dialog handle] Shift+Tab [body content handle dialog body]
+  x-layer standard short: Tab [dialog handle content after] Shift+Tab [content handle dialog before]
+  x-layer modal short: from dialog Tab [handle content body dialog handle] Shift+Tab [body content handle dialog body]
+  x-layer standard long: Tab [dialog handle content after] Shift+Tab [content handle dialog before]
+  x-layer modal long: from dialog Tab [handle content body dialog handle] Shift+Tab [body content handle dialog body]
+  x-layer standard text: Tab [dialog handle after] Shift+Tab [handle dialog before]
+  x-layer modal text: from dialog Tab [handle body dialog handle body] Shift+Tab [body handle dialog body handle]
+  x-layer standard stop: Tab [dialog handle content after] Shift+Tab [content handle dialog before]
+  x-layer modal stop: from dialog Tab [handle content body dialog handle] Shift+Tab [body content handle dialog body]
+  x-tabindex standard short: Tab [handle content after] Shift+Tab [content handle before]
+  x-tabindex modal short: from dialog Tab [handle content body handle content] Shift+Tab [body content handle body content]
+  x-tabindex standard long: Tab [handle content after] Shift+Tab [content handle before]
+  x-tabindex modal long: from dialog Tab [handle content body handle content] Shift+Tab [body content handle body content]
+  x-tabindex standard text: Tab [handle after] Shift+Tab [handle before]
+  x-tabindex modal text: from dialog Tab [handle body handle body handle] Shift+Tab [body handle body handle body]
+  x-tabindex standard stop: Tab [handle content after] Shift+Tab [content handle before]
+  x-tabindex modal stop: from dialog Tab [handle content body handle content] Shift+Tab [body content handle body content]
+  x-chosen standard short: Tab [dialog handle content after] Shift+Tab [content handle dialog before]
+  x-chosen modal short: from dialog Tab [handle content body dialog handle] Shift+Tab [body content handle dialog body]
+  x-chosen standard long: Tab [dialog handle content after] Shift+Tab [content handle dialog before]
+  x-chosen modal long: from dialog Tab [handle content body dialog handle] Shift+Tab [body content handle dialog body]
+  x-chosen standard text: Tab [dialog handle after] Shift+Tab [handle dialog before]
+  x-chosen modal text: from dialog Tab [handle body dialog handle body] Shift+Tab [body handle dialog body handle]
+  x-chosen standard stop: Tab [dialog handle content after] Shift+Tab [content handle dialog before]
+  x-chosen modal stop: from dialog Tab [handle content body dialog handle] Shift+Tab [body content handle dialog body]
+  focus x-layer none elsewhere: focused false focus-visible false outline none 3px rgb(0, 0, 0)
+  focus x-layer none by Tab: focused true focus-visible true outline auto 3px rgb(0, 0, 0)
+  focus x-layer none by focus(): focused true focus-visible true outline auto 3px rgb(0, 0, 0)
+  focus x-layer active elsewhere: focused false focus-visible false outline solid 1px rgb(0, 0, 0)
+  focus x-layer active by Tab: focused true focus-visible true outline solid 1px rgb(0, 0, 0)
+  focus x-layer active by focus(): focused true focus-visible true outline solid 1px rgb(0, 0, 0)
+  focus x-chosen active elsewhere: focused false focus-visible false outline solid 1px rgb(0, 0, 0)
+  focus x-chosen active by Tab: focused true focus-visible true outline auto 3px rgb(0, 0, 0)
+  focus x-chosen active by focus(): focused true focus-visible true outline auto 3px rgb(0, 0, 0)
+  scroll x-layer text: dialog 0, handle 0
+  scroll x-layer stop: dialog 0, handle 0, content 830
+  scroll x-chosen text: dialog 0, handle 0
+  scroll x-chosen stop: dialog 0, handle 0, content 830

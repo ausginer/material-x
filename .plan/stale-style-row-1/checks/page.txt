@@ -1,0 +1,21 @@
+light mem before 10748563456 MemTotal: 49007328 MemAvailable: 27486760 after 10078937088 MemTotal: 49007328 MemAvailable: 26732592
+webkit 27.2
+light, idle 0 to reduce {"at":{"matches":true,"root":"0"},"later":{"matches":true,"root":"0"},"stale":false,"staleLater":false}
+light, idle 1 to no preference {"at":{"matches":false,"root":""},"later":{"matches":false,"root":""},"stale":false,"staleLater":false}
+light, idle 2 to reduce {"at":{"matches":true,"root":"0"},"later":{"matches":true,"root":"0"},"stale":false,"staleLater":false}
+light, idle 3 to no preference {"at":{"matches":false,"root":""},"later":{"matches":false,"root":""},"stale":false,"staleLater":false}
+== light, idle 0 MB stale 0 of 4
+held mem before 10079268864 MemTotal: 49007328 MemAvailable: 26733032 after 9831350272 MemTotal: 49007328 MemAvailable: 27185924
+webkit 27.2
+held, idle 0 to reduce {"at":{"matches":true,"root":""},"later":{"matches":true,"root":""},"stale":true,"staleLater":true}
+held, idle 1 to no preference {"at":{"matches":false,"root":"0"},"later":{"matches":false,"root":"0"},"stale":true,"staleLater":true}
+held, idle 2 to reduce {"at":{"matches":true,"root":""},"later":{"matches":true,"root":""},"stale":true,"staleLater":true}
+held, idle 3 to no preference {"at":{"matches":false,"root":"0"},"later":{"matches":false,"root":"0"},"stale":true,"staleLater":true}
+== held, idle 1800 MB stale 4 of 4
+resolved mem before 9823322112 MemTotal: 49007328 MemAvailable: 27197456 after 10284687360 MemTotal: 49007328 MemAvailable: 27216984
+webkit 27.2
+held, style resolved before 0 to reduce {"at":{"matches":true,"root":"0"},"later":{"matches":true,"root":"0"},"stale":false,"staleLater":false}
+held, style resolved before 1 to no preference {"at":{"matches":false,"root":""},"later":{"matches":false,"root":""},"stale":false,"staleLater":false}
+held, style resolved before 2 to reduce {"at":{"matches":true,"root":"0"},"later":{"matches":true,"root":"0"},"stale":false,"staleLater":false}
+held, style resolved before 3 to no preference {"at":{"matches":false,"root":""},"later":{"matches":false,"root":""},"stale":false,"staleLater":false}
+== held, style resolved before 1800 MB stale 0 of 4

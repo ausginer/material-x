@@ -1,0 +1,86 @@
+// The feature proof's probe for #942. Run from packages/vite-traits-plugin, in that
+// directory: node <this file> [plugin module]
+import { mkdir, mkdtemp, rm, writeFile } from 'node:fs/promises';
+import { dirname, join } from 'node:path';
+import { stripVTControlCharacters } from 'node:util';
+import { rolldown } from 'rolldown';
+import { build as viteBuild, createServer } from 'vite';
+import { macros } from '../macros/src/vite.ts';
+const { viteTraitsPlugin } = await import(process.argv[2] ?? './src/plugin.ts');
+
+const BOM = String.fromCharCode(0xfeff);
+const A = "import { trait } from '@ydinjs/core/traits/composition.js';\n";
+const LA = "import { compose, trait, type Composed } from '@ydinjs/core/traits/composition.js';\n";
+const LB = "import { AnyElement, attribute } from '@ydinjs/core/traits/attribute-traits.js';\nimport { Bool } from '@ydinjs/core/attribute.js';\n";
+const NAMED = A + LB.replace(', attribute', '').split('\n')[0] + "\n@trait\nexport class Named extends AnyElement {\n  static readonly names: readonly string[] = ['a'];\n}\n";
+const comp = (base: string, before = '') => LA + before + "import type { Named } from './named.ts';\n" + base + "\nconst B: Composed<typeof Base, [typeof Named]> = compose(Base);\nexport class C extends B {}\n" + '// A comment.\n'.repeat(30);
+const TYPE = "static readonly names: readonly ['a'] = ['a'];";
+const VALUE = 'static readonly names = new Map();';
+const OPEN = '@trait\nexport class Open extends AnyElement {\n  @attribute(Bool) accessor open!: boolean;\n}\n';
+const LONG = {
+  'long.ts': "export function long(): number {\n  throw new Error('unexpanded');\n}\n",
+  'long.macro.ts': "export const long = {\n  call(context) {\n    context.replace('[\\n1,\\n2,\\n].length');\n  },\n};\n",
+};
+const TS = comp("import { Base } from './base.ts';\n");
+const JS = comp("import { Base } from './base.js';\n");
+const DTS = "export declare class Base {\n  static readonly names: readonly ['a'];\n}\n";
+// [files, the file and the text where the place is expected]
+const cases: Record<string, [Record<string, string>, string, string]> = {
+  'own module, plain': [{ 'consumer.ts': comp('class Base {\n  ' + TYPE + '\n}') }, 'consumer.ts', TYPE],
+  'own module, after an accessor only': [{ 'consumer.ts': comp(OPEN + 'class Base {\n  ' + TYPE + '\n}', LB) }, 'consumer.ts', TYPE],
+  'own module, after a macro only': [{ ...LONG, 'consumer.ts': comp('class Base {\n  size(): number { return long(); }\n  ' + VALUE + '\n}', "import { long } from './long.ts';\n") }, 'consumer.ts', VALUE],
+  'cycle: Root in the component module': [{ 'base.ts': "import { Root } from './consumer.ts';\nexport class Base extends Root {}\n", 'consumer.ts': comp("import { Base } from './base.ts';\nexport class Root {\n  " + TYPE + '\n}') }, 'consumer.ts', TYPE],
+  'package by name, exports with types': [{ 'node_modules/pkg/package.json': JSON.stringify({ name: 'pkg', version: '1.0.0', type: 'module', exports: { '.': { types: './types/index.d.ts', default: './index.js' } } }), 'node_modules/pkg/index.js': "export class Base {\n  static names = ['a'];\n}\n", 'node_modules/pkg/types/index.d.ts': DTS, 'consumer.ts': comp("import { Base } from 'pkg';\n") }, 'node_modules/pkg/types/index.d.ts', 'static readonly'],
+  'package by name, refused value, no d.ts': [{ 'node_modules/pkg/package.json': JSON.stringify({ name: 'pkg', version: '1.0.0', type: 'module', exports: { '.': './index.js' } }), 'node_modules/pkg/index.js': 'export class Base {\n  static names = new Map();\n}\n', 'consumer.ts': comp("import { Base } from 'pkg';\n") }, 'node_modules/pkg/index.js', 'static names'],
+  'bundled class expression': [{ 'base.js': "var Base = class {\n  static names = ['a'];\n};\nexport { Base };\n", 'base.d.ts': "declare class Base {\n  static readonly names: readonly ['a'];\n}\nexport { Base };\n", 'consumer.ts': JS }, 'base.d.ts', 'static readonly'],
+  'renamed export, value': [{ 'base.js': 'class Base$1 {\n  static names = new Map();\n}\nexport { Base$1 as Base };\n', 'consumer.ts': JS }, 'base.js', 'static names'],
+  'built Root in its own module': [{ 'root.js': "export class Root {\n  static names = ['a'];\n}\n", 'root.d.ts': DTS.replace('Base', 'Root'), 'base.js': "import { Root } from './root.js';\nexport class Base extends Root {}\n", 'base.d.ts': "import { Root } from './root.js';\nexport declare class Base extends Root {}\n", 'consumer.ts': JS }, 'root.d.ts', 'static readonly'],
+  'mjs and d.mts': [{ 'base.mjs': "export class Base {\n  static names = ['a'];\n}\n", 'base.d.mts': DTS, 'consumer.ts': comp("import { Base } from './base.mjs';\n") }, 'base.d.mts', 'static readonly'],
+  'd.ts without a type, refused value in js': [{ 'base.js': 'export class Base {\n  run() {}\n  static names = new Map();\n}\n', 'base.d.ts': 'export declare class Base {\n  static names;\n}\n', 'consumer.ts': JS }, 'base.js', 'static names'],
+  'd.ts without the static, refused value in js': [{ 'base.js': 'export class Base {\n  static names = new Map();\n}\n', 'base.d.ts': 'export declare class Base {\n}\n', 'consumer.ts': JS }, 'base.js', 'static names'],
+  'js with no d.ts, assignment after the class': [{ 'base.js': 'export class Base {}\nBase.names = new Map();\n', 'consumer.ts': JS }, 'base.js', 'Base.names'],
+  'd.ts that imports attribute': [{ 'base.js': "export class Base {}\nBase.names = ['a'];\n", 'base.d.ts': "import { attribute } from '@ydinjs/core/traits/attribute-traits.js';\nexport declare const x: typeof attribute;\n" + DTS, 'consumer.ts': JS }, 'base.d.ts', 'static readonly'],
+  'export default class': [{ 'base.ts': 'export default class Base {\n  ' + TYPE + '\n}\n', 'consumer.ts': comp("import Base from './base.ts';\n") }, 'base.ts', TYPE],
+  'CRLF': [{ 'base.ts': '// a\r\nexport class Base {\r\n  /* b */ ' + TYPE + '\r\n}\r\n', 'consumer.ts': TS }, 'base.ts', TYPE],
+  'BOM': [{ 'base.ts': BOM + 'export class Base { ' + TYPE + ' }\n', 'consumer.ts': TS }, 'base.ts', TYPE],
+  'non-ASCII before the static': [{ 'base.ts': '// é 𝒳\nexport class Base { /* 𝒳é */ ' + TYPE + ' }\n', 'consumer.ts': TS }, 'base.ts', TYPE],
+  'doc comment and declare': [{ 'base.ts': 'export class Base {\n  /** The names. */\n  declare static names: Map<string, string>;\n}\n', 'consumer.ts': TS }, 'base.ts', 'declare static'],
+  'mixed union': [{ 'base.ts': "export class Base {\n  static names: readonly string[] | string = 'a';\n}\n", 'consumer.ts': TS }, 'base.ts', 'static names'],
+  'as const': [{ 'base.ts': "export class Base {\n  static names = ['a'] as const;\n}\n", 'consumer.ts': TS }, 'base.ts', 'static names'],
+  'macro in the value': [{ ...LONG, 'base.ts': "import { long } from './long.ts';\nexport class Base { a = long(); static names = long(); }\n", 'consumer.ts': TS }, 'base.ts', 'static names'],
+  'getter': [{ 'base.ts': "export class Base {\n  static get names(): Map<string, string> { return new Map(); }\n}\n", 'consumer.ts': TS }, 'base.ts', 'static get'],
+  'quoted key': [{ 'base.ts': "export class Base {\n  static 'names' = new Map();\n}\n", 'consumer.ts': TS }, 'base.ts', "static 'names'"],
+  'control: readable base': [{ 'base.ts': "export class Base {\n  static names: readonly string[] = ['b'];\n}\n", 'consumer.ts': TS }, 'base.ts', 'static'],
+};
+const at = (text: string, pos: number) => { const l = text.slice(0, pos).split('\n'); return l.length + ':' + (l.at(-1)!.length + 1); };
+const root = await mkdtemp(join(import.meta.dirname, 'gen-'));
+try {
+  for (const [name, [files, file, needle]] of Object.entries(cases)) {
+    const dir = await mkdtemp(join(root, 'case-'));
+    for (const [f, text] of Object.entries({ 'named.ts': NAMED, ...files })) {
+      await mkdir(dirname(join(dir, f)), { recursive: true });
+      await writeFile(join(dir, f), text);
+    }
+    const clean = (v: unknown) => stripVTControlCharacters(String(v)).replaceAll(dir, '<dir>');
+    const show = (host: string, e: any) => console.log('  ' + host + ': ' + clean(e.message).split('\n')[0] + ' | pos ' + e.pos + (e.pos === undefined ? '' : ' = ' + at(files['consumer.ts']!, e.pos) + ' as written') + ', loc ' + (e.loc ? e.loc.line + ':' + (e.loc.column + 1) : e.loc));
+    console.log('## ' + name + '\n  expected ' + file + ':' + at(files[file]!, files[file]!.indexOf(needle)));
+    const plugins = () => [macros(), viteTraitsPlugin()] as any;
+    try {
+      const b = await rolldown({ input: join(dir, 'consumer.ts'), plugins: plugins(), external: [/^@ydinjs\//u], logLevel: 'silent' });
+      await b.generate({});
+      console.log('  build: succeeded');
+    } catch (e: any) { show('build', e.errors?.[0] ?? e); }
+    if (name.startsWith('own')) {
+      try {
+        await viteBuild({ root: dir, configFile: false, logLevel: 'silent', plugins: plugins(), build: { write: false, lib: { entry: join(dir, 'consumer.ts'), formats: ['es'] }, rolldownOptions: { external: [/^@ydinjs\//u] } } });
+      } catch (e: any) { show('vite build', e.errors?.[0] ?? e); console.log('    printed: ' + clean(e.message).split('\n').filter((l) => !l.startsWith('    at ')).join(' / ') + ' frame ' + e.frame); }
+    }
+    const server = await createServer({ root: dir, configFile: false, logLevel: 'silent', plugins: plugins(), server: { middlewareMode: true } });
+    try {
+      await server.environments.client.transformRequest('/consumer.ts');
+      console.log('  dev: succeeded');
+    } catch (e) { show('dev', e); }
+    await server.close();
+  }
+} finally { await rm(root, { recursive: true, force: true }); }
+process.exit(0);

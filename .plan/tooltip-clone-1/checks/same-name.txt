@@ -1,0 +1,21 @@
+# Probe: ../probes/same-name.browser.test.ts.txt, for the sixteenth amendment of repo:RD-155.
+# Playwright's Chromium, Firefox and WebKit, one at a time, the architect, 2026-12-23, in slot n, at f7614ab1c, while other sessions ran tests in the container.
+# In brackets, the text of the elements in the anchor's ariaDescribedByElements. The name and the description are Chromium's accessibility tree's. Those of Firefox and WebKit weren't read, and neither was a screen reader.
+
+#### chromium
+mx-icon-button: [Settings], name "Settings", description "Settings" -> the text replaced: [Preferences], name "Settings", description "Preferences"
+mx-icon-button, aria-describedby="" in the markup: [], name "Settings", description "" -> the text replaced: [], name "Settings", description ""
+button: [Settings], name "Settings", description "Settings" -> the text replaced: [Preferences], name "Settings", description "Preferences"
+button, aria-describedby="" in the markup: [], name "Settings", description "" -> the text replaced: [], name "Settings", description ""
+
+#### firefox
+mx-icon-button: [Settings] -> the text replaced: [Preferences]
+mx-icon-button, aria-describedby="" in the markup: [] -> the text replaced: []
+button: [Settings] -> the text replaced: [Preferences]
+button, aria-describedby="" in the markup: [] -> the text replaced: []
+
+#### webkit
+mx-icon-button: [Settings] -> the text replaced: [Preferences]
+mx-icon-button, aria-describedby="" in the markup: [] -> the text replaced: []
+button: [Settings] -> the text replaced: [Preferences]
+button, aria-describedby="" in the markup: [] -> the text replaced: []

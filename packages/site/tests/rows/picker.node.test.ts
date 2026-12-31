@@ -1,18 +1,23 @@
 /*
  * The seed picker's rows, PK1 to PK12 (`repo:RD-170`,
- * `.plan/site-picker-1/site-picker-plan.md`), and HM9, Home's recolour bar
- * (`repo:RD-173`, `.plan/site-home-1/site-home-plan.md`). PK1 reads the generated schemes
- * in Node, and the others drive the built site served at its base.
+ * `.plan/site-picker-1/site-picker-plan.md`), and HM9, Home's recolor bar
+ * (`repo:RD-173`, `.plan/site-home-1/site-home-plan.md`), and SM3 to SM5, the
+ * popover's motion (`repo:RD-244`, `.plan/site-motion-1/site-motion-plan.md`).
+ * PK1 reads the generated schemes in Node, and the others drive the built site
+ * served at its base.
  */
 import { createHash } from 'node:crypto';
 import { readdir } from 'node:fs/promises';
-import type { Browser, BrowserContextOptions, Page } from 'playwright';
+import motion from '@ydinjs/tproc/default/motion-effects.js';
+import type { Browser, BrowserContextOptions, Locator, Page } from 'playwright';
 import { PNG } from 'pngjs';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import theme from '../../material-theme.json' with { type: 'json' };
+import { MATERIAL_X, PROJECTS } from '../../src/projects/projects.ts';
 import { SCHEME_KEY } from '../../src/theme/apply-stored-scheme.ts';
 import type { ColorPair, Schemes } from '../../src/theme/schemes.ts';
 import {
+  PICKED_THEME_ID,
   schemeKey,
   SEEDS,
   STARTING_SEED,
@@ -20,16 +25,32 @@ import {
   THEME_KEY,
   VARIANTS,
 } from '../../src/theme/seeds.ts';
+import { contrast } from '../support/contrast.ts';
 import { serveSite, type SiteServer } from '../support/serve.ts';
 import {
+  CHOOSES_DARK,
+  CHOOSES_LIGHT,
   DIST,
+  ENGINE,
   launchBrowser,
   openPage,
+  openPicker,
+  pressSchemeButton,
   readBuiltFile,
+  readSchemeButton,
   waitForChrome,
   waitForFonts,
 } from '../support/site.ts';
 import { readAnimations } from '../support/snapshot.ts';
+import {
+  isWholeSwatch,
+  readFlatColors,
+  readLineColor,
+  readSwatch,
+  SWATCH_SCALE,
+  type DrawnSwatch,
+} from '../support/swatch.ts';
+import { stringifyEntry } from '../support/theme.ts';
 
 let browser: Browser;
 let server: SiteServer;
@@ -61,7 +82,7 @@ function toRGB(hex: string): string {
 
 type Mode = 'light' | 'dark';
 
-/** Each role's colour under `mode`, as `rgb()`, by role. */
+/** Each role's color under `mode`, as `rgb()`, by role. */
 function expectedColors(
   pairs: readonly ColorPair[],
   mode: Mode,
@@ -75,7 +96,7 @@ function expectedColors(
 }
 
 function schemeOf(seed: string, variant: string): readonly ColorPair[] {
-  return data.schemes[schemeKey(seed, variant)]!;
+  return data.schemes[schemeKey(MATERIAL_X.id, seed, variant)]!;
 }
 
 /** The export's roles under `mode`, as `rgb()`, by role. */
@@ -90,16 +111,7 @@ function exportColors(mode: Mode): Record<string, string> {
 
 /** A stored entry, as the picker writes it. */
 function entryOf(seed: string, variant: string): string {
-  const pairs = schemeOf(seed, variant);
-
-  return JSON.stringify({
-    version: data.version,
-    seed,
-    variant,
-    colors: Object.fromEntries(
-      data.roles.map((role, index) => [role, pairs[index]]),
-    ),
-  });
+  return stringifyEntry(data, seed, variant);
 }
 
 type OpenOptions = Readonly<{
@@ -111,7 +123,7 @@ type OpenOptions = Readonly<{
 }>;
 
 async function open({
-  path = 'components/',
+  path = 'material-x/components/',
   context = {},
   entry,
   hasStorage = true,
@@ -161,7 +173,7 @@ async function waitForEarlyLoads(page: Page): Promise<void> {
   await page.waitForTimeout(500);
 }
 
-/** Each colour role on the root as the page draws it, as `rgb()`. */
+/** Each color role on the root as the page draws it, as `rgb()`. */
 function readColors(page: Page): Promise<Record<string, string>> {
   return page.evaluate((roles) => {
     const probe = document.createElement('div');
@@ -177,12 +189,11 @@ function readColors(page: Page): Promise<Record<string, string>> {
   }, data.roles);
 }
 
-/** The `--md-sys-color-` properties that the root's style sets. */
-function readRootRoles(page: Page): Promise<string[]> {
-  return page.evaluate(() =>
-    [...document.documentElement.style].filter((name) =>
-      name.startsWith('--md-sys-color-'),
-    ),
+/** The style sheet of the picked theme. */
+function readPickedCSS(page: Page): Promise<string> {
+  return page.evaluate(
+    (id) => document.getElementById(id)!.textContent,
+    PICKED_THEME_ID,
   );
 }
 
@@ -196,10 +207,10 @@ function isOpen(page: Page): Promise<boolean> {
     .evaluate((popover) => popover.matches(':popover-open'));
 }
 
-async function openPicker(page: Page): Promise<void> {
-  await page.locator('mx-icon-button.palette').click();
-  await page.waitForFunction(() =>
-    document.querySelector('#picker')!.matches(':popover-open'),
+/** Waits until no animation of the popover runs, so its box is at rest. */
+async function waitForMotion(page: Page): Promise<void> {
+  await page.waitForFunction(
+    () => document.querySelector('#picker')!.getAnimations().length === 0,
   );
 }
 
@@ -251,10 +262,12 @@ async function withPage(
 }
 
 describe('PK1: the schemes', () => {
-  it('should have a scheme for each seed and variant', () => {
+  it('should have a scheme for each project, seed and variant', () => {
     expect(Object.keys(data.schemes).sort()).toEqual(
-      SEEDS.flatMap((seed) =>
-        VARIANTS.map((variant) => schemeKey(seed.id, variant.id)),
+      PROJECTS.flatMap((project) =>
+        SEEDS.flatMap((seed) =>
+          VARIANTS.map((variant) => schemeKey(project.id, seed.id, variant.id)),
+        ),
       ).sort(),
     );
   });
@@ -266,7 +279,7 @@ describe('PK1: the schemes', () => {
     );
   });
 
-  it('should give each role a #rrggbb colour in light and dark', () => {
+  it('should give each role a #rrggbb color in light and dark', () => {
     for (const pairs of Object.values(data.schemes)) {
       expect(pairs).toHaveLength(data.roles.length);
 
@@ -288,7 +301,7 @@ describe('PK1: the schemes', () => {
 
   it('should derive the version from the schemes', async () => {
     const { roles, schemes } = data;
-    const html = await readBuiltFile('components/index.html');
+    const html = await readBuiltFile('material-x/components/index.html');
 
     expect(data.version).toBe(
       createHash('sha256')
@@ -300,7 +313,7 @@ describe('PK1: the schemes', () => {
   });
 });
 
-/** Strings of the colour library that a minifier keeps: its colours' names. */
+/** Strings of the color library that a minifier keeps: its colors' names. */
 const LIBRARY_MARKERS = ['primary_palette_key_color', 'surface_container_low'];
 
 async function listClientFiles(dir: string): Promise<string[]> {
@@ -317,7 +330,7 @@ const PICKER_ELEMENTS = [
 ];
 
 describe('PK2: nothing before use', () => {
-  it('should have the colour library in no built client file', async () => {
+  it('should have the color library in no built client file', async () => {
     const files = await listClientFiles(DIST);
     const found: string[] = [];
 
@@ -335,8 +348,9 @@ describe('PK2: nothing before use', () => {
     expect(found).toEqual([]);
   });
 
-  // `/components/` shares the picker's elements, and `/roadmap/` doesn't.
-  it.each(['components/', 'roadmap/'])(
+  // `/material-x/components/` shares the picker's elements, and `/roadmap/`
+  // doesn't.
+  it.each(['material-x/components/', 'roadmap/'])(
     "should request neither the picker's script nor the schemes on /%s before a press",
     async (path) => {
       const start = server.requests.length;
@@ -360,7 +374,7 @@ describe('PK2: nothing before use', () => {
     },
   );
 
-  // `/components/` defines these elements for its own controls.
+  // `/material-x/components/` defines these elements for its own controls.
   it("should leave the picker's elements undefined before a press on a page that draws none", async () => {
     await withPage(await open({ path: 'roadmap/' }), async (page) => {
       await waitForEarlyLoads(page);
@@ -427,6 +441,17 @@ describe('PK3: the popover', () => {
   // The icon has focus when the popover opens, so each engine's popover
   // returns focus to it on Escape, with or without the picker's
   // `palette.focus()`. The next row is the one that needs the call.
+  it("should be a dialog named 'Recolor this page', which a button of the same name opens", async () => {
+    await withPage(await open(), async (page) => {
+      const name = 'Recolor this page';
+
+      await page.getByRole('button', { name, exact: true }).click();
+      await page.getByRole('dialog', { name, exact: true }).waitFor();
+
+      await expect(isOpen(page)).resolves.toBe(true);
+    });
+  });
+
   it('should close on Escape and return focus to the palette icon', async () => {
     await withPage(await open(), async (page) => {
       await openPicker(page);
@@ -490,6 +515,7 @@ describe('PK3: the popover', () => {
   it('should be below the top app bar at the inline end at 1280px', async () => {
     await withPage(await open(), async (page) => {
       await openPicker(page);
+      await waitForMotion(page);
 
       const box = await readPopoverBox(page);
 
@@ -506,6 +532,7 @@ describe('PK3: the popover', () => {
       await open({ context: { viewport: { width: 599, height: 800 } } }),
       async (page) => {
         await openPicker(page);
+        await waitForMotion(page);
 
         const box = await readPopoverBox(page);
 
@@ -513,6 +540,295 @@ describe('PK3: the popover', () => {
       },
     );
   });
+});
+
+declare global {
+  interface Window {
+    /** The popover's transitions as its opening started them, held. */
+    __opening?: readonly CSSTransition[];
+    /** The palette icon's `aria-expanded` at the opening's `toggle` event. */
+    __openingExpanded?: string | null;
+    /** What `holdClosing` read as the popover closed. */
+    __closing?: Closing;
+  }
+}
+
+type Closing = Readonly<{
+  expanded: string | null;
+  focus: string | null;
+  /** The properties that animate on the popover. */
+  moving: readonly string[];
+  /** Whether the popover is in the top layer, where the engine says so. */
+  overlay: string;
+}>;
+
+/**
+ * Holds the popover's transitions at the start of its next opening. The
+ * opening focuses a swatch in the call that shows the popover. The read of
+ * `aria-expanded` is in a `toggle` listener that runs after the palette
+ * icon's.
+ */
+async function holdOpening(page: Page): Promise<void> {
+  await page.locator('#picker').evaluate((popover) => {
+    popover.addEventListener(
+      'focusin',
+      () => {
+        window.__opening = popover.getAnimations() as CSSTransition[];
+
+        for (const transition of window.__opening) {
+          transition.pause();
+        }
+      },
+      { once: true },
+    );
+    popover.addEventListener(
+      'toggle',
+      () => {
+        window.__openingExpanded = document
+          .querySelector('.palette')!
+          .getAttribute('aria-expanded');
+      },
+      { once: true },
+    );
+  });
+}
+
+/**
+ * Closes the popover with Escape and holds its transitions early in the exit.
+ * The read is in a `toggle` listener that runs after the palette icon's.
+ */
+async function holdClosing(page: Page): Promise<Closing> {
+  await page.locator('#picker').evaluate((popover) => {
+    popover.addEventListener(
+      'toggle',
+      () => {
+        const transitions = popover.getAnimations() as CSSTransition[];
+
+        window.__closing = {
+          expanded: document
+            .querySelector('.palette')!
+            .getAttribute('aria-expanded'),
+          focus: document.activeElement!.getAttribute('class'),
+          moving: transitions
+            .map(({ transitionProperty }) => transitionProperty)
+            .sort(),
+          overlay: getComputedStyle(popover).getPropertyValue('overlay'),
+        };
+
+        for (const transition of transitions) {
+          transition.pause();
+          transition.currentTime = 20;
+        }
+      },
+      { once: true },
+    );
+  });
+  await page.keyboard.press('Escape');
+  await page.waitForFunction(() => window.__closing);
+
+  return await page.evaluate(() => window.__closing!);
+}
+
+type Shape = Readonly<{ opacity: string; top: number; height: number }>;
+
+/** The held opening: its transitions, and the popover through its course. */
+function readOpening(page: Page) {
+  return page.evaluate(() => {
+    const popover = document.querySelector('#picker')!;
+    const transitions = window.__opening!;
+    const read = (): Shape => {
+      const { top, height } = popover.getBoundingClientRect();
+
+      return { opacity: getComputedStyle(popover).opacity, top, height };
+    };
+    const readAt = (time: number): Shape => {
+      for (const transition of transitions) {
+        transition.currentTime = time;
+      }
+
+      return read();
+    };
+    const durations = Object.fromEntries(
+      transitions.map(({ transitionProperty, effect }) => [
+        transitionProperty,
+        effect!.getTiming().duration,
+      ]),
+    );
+    const easings = Object.fromEntries(
+      transitions.map(({ transitionProperty, effect }) => [
+        transitionProperty,
+        effect!.getTiming().easing,
+      ]),
+    );
+    const start = readAt(0);
+    const middle = readAt(50);
+
+    for (const transition of transitions) {
+      transition.finish();
+    }
+
+    return { durations, easings, start, middle, end: read() };
+  });
+}
+
+/**
+ * tproc's curves of the opening, by property, as the engine reports them. An
+ * engine can report a curve's numbers with fewer digits than tproc has.
+ */
+function readExpectedEasings(page: Page): Promise<Record<string, string>> {
+  return page.evaluate(
+    (easings) =>
+      Object.fromEntries(
+        Object.entries(easings).map(([property, easing]) => [
+          property,
+          new KeyframeEffect(null, null, { easing }).getTiming().easing!,
+        ]),
+      ),
+    {
+      opacity: motion['expressive.fast-effects'],
+      scale: motion['expressive.fast-spatial'],
+    },
+  );
+}
+
+const FADE = Number.parseFloat(motion['expressive.fast-effects.duration']);
+const GROWTH = Number.parseFloat(motion['expressive.fast-spatial.duration']);
+
+describe('SM3: the opening', () => {
+  for (const { width, left, right } of [
+    { width: 1280, left: null, right: 1264 },
+    { width: 400, left: 0, right: 400 },
+  ]) {
+    it(`should fade in and grow from its top edge, on tproc's springs, at ${width}px`, async () => {
+      await withPage(
+        await open({ context: { viewport: { width, height: 800 } } }),
+        async (page) => {
+          await holdOpening(page);
+          await openPicker(page);
+
+          const { durations, easings, start, middle, end } =
+            await readOpening(page);
+
+          expect(durations).toEqual({ opacity: FADE, scale: GROWTH });
+          expect(easings).toEqual(await readExpectedEasings(page));
+          expect(start.opacity).toBe('0');
+          expect(start.height / end.height).toBeCloseTo(0.8, 3);
+          expect(Number(middle.opacity)).toBeGreaterThan(0);
+          expect(middle.height).toBeGreaterThan(start.height);
+          expect(end.opacity).toBe('1');
+
+          for (const { top } of [start, middle, end]) {
+            expect(top).toBeCloseTo(64, 2);
+          }
+
+          const box = await readPopoverBox(page);
+
+          expect(box.right).toBeCloseTo(right, 1);
+
+          if (left !== null) {
+            expect(box.left).toBe(left);
+          }
+        },
+      );
+    });
+  }
+
+  it('should set aria-expanded without waiting for the motion', async () => {
+    await withPage(await open(), async (page) => {
+      await holdOpening(page);
+      await openPicker(page);
+      await page.waitForFunction(() => window.__openingExpanded !== undefined);
+
+      await expect(page.evaluate(() => window.__openingExpanded)).resolves.toBe(
+        'true',
+      );
+    });
+  });
+});
+
+describe('SM4: reduced motion', () => {
+  it('should animate the opacity alone when it opens and when it closes', async () => {
+    await withPage(
+      await open({ context: { reducedMotion: 'reduce' } }),
+      async (page) => {
+        await holdOpening(page);
+        await openPicker(page);
+
+        const { durations, start, end } = await readOpening(page);
+
+        expect(durations).toEqual({ opacity: FADE });
+        expect(start.height).toBe(end.height);
+
+        const { moving } = await holdClosing(page);
+
+        // Where the engine keeps a closing popover, these keep it drawn.
+        expect(
+          moving.filter((name) => name !== 'display' && name !== 'overlay'),
+        ).toEqual(ENGINE === 'chromium' ? ['opacity'] : []);
+      },
+    );
+  });
+});
+
+describe('SM5: the closing', () => {
+  it('should return the focus, set aria-expanded, take no press and open again without waiting for the motion', async () => {
+    await withPage(await open(), async (page) => {
+      await openPicker(page);
+      await waitForMotion(page);
+
+      const { left, top, right, bottom } = await readPopoverBox(page);
+
+      await expect(holdClosing(page)).resolves.toMatchObject({
+        expanded: 'false',
+        focus: 'palette',
+      });
+      await expect(
+        page.evaluate(
+          ([x, y]) =>
+            document.elementFromPoint(x, y)!.closest('#picker') === null,
+          [(left + right) / 2, (top + bottom) / 2] as const,
+        ),
+      ).resolves.toBe(true);
+
+      await openPicker(page);
+
+      await expect
+        .poll(() =>
+          page.locator('mx-icon-button.palette').getAttribute('aria-expanded'),
+        )
+        .toBe('true');
+      await waitForMotion(page);
+      await expect(isOpen(page)).resolves.toBe(true);
+    });
+  });
+
+  it.runIf(ENGINE === 'chromium')(
+    'should be drawn in the top layer until its motion ends',
+    async () => {
+      await withPage(await open(), async (page) => {
+        const clip = { x: 700, y: 72, width: 560, height: 200 };
+        const closed = await page.screenshot({ clip });
+
+        await openPicker(page);
+        await waitForMotion(page);
+
+        const { moving, overlay } = await holdClosing(page);
+
+        expect(moving).toEqual(['display', 'opacity', 'overlay', 'scale']);
+        expect(overlay).toBe('auto');
+        expect(closed.equals(await page.screenshot({ clip }))).toBe(false);
+
+        await page.evaluate(() => {
+          for (const transition of document
+            .querySelector('#picker')!
+            .getAnimations()) {
+            transition.finish();
+          }
+        });
+        expect(closed.equals(await page.screenshot({ clip }))).toBe(true);
+      });
+    },
+  );
 });
 
 const STARTING_TEXT = '#63A002 · Tonal spot';
@@ -550,8 +866,8 @@ describe('PK4: the controls show the state', () => {
   });
 });
 
-describe('PK5: recolour', () => {
-  it('should recolour the page, store the entry and show the selection', async () => {
+describe('PK5: recolor', () => {
+  it('should recolor the page, store the entry and show the selection', async () => {
     await withPage(await open(), async (page) => {
       await openPicker(page);
       await chooseSeed(page, 'blue');
@@ -572,7 +888,7 @@ describe('PK5: recolour', () => {
       });
 
       await page.keyboard.press('Escape');
-      await page.locator('mx-switch-icon-button.scheme').click();
+      await pressSchemeButton(page);
 
       await expect(readColors(page)).resolves.toEqual(
         expectedColors(pairs, 'dark'),
@@ -604,7 +920,7 @@ describe('PK6: reset', () => {
         await chooseVariant(page, STARTING_VARIANT);
 
         await expect(readEntry(page)).resolves.toBeNull();
-        await expect(readRootRoles(page)).resolves.toEqual([]);
+        await expect(readPickedCSS(page)).resolves.toBe('');
         await expect(readColors(page)).resolves.toEqual(exportColors('light'));
       },
     );
@@ -615,7 +931,7 @@ declare global {
   interface Window {
     /** The body's background at the first frame that has a body. */
     firstBackground?: string;
-    /** The root's `--md-sys-color-surface` when the body is inserted. */
+    /** The picked theme's `surface` on the root when the body is inserted. */
     surfaceAtBody?: string;
   }
 }
@@ -639,15 +955,19 @@ function recordFirstBackground(): void {
 }
 
 /**
- * Records the root's own `--md-sys-color-surface` once the parser has
- * inserted the body, before the scripts that wait for the end of parsing.
+ * Records the `surface` of the picked theme's rule for the root once the parser
+ * has inserted the body, before the scripts that wait for the end of parsing.
  */
-function recordSurfaceAtBody(): void {
+function recordSurfaceAtBody(styleId: string): void {
   const observer = new MutationObserver(() => {
     if (document.querySelector('body')) {
-      window.surfaceAtBody = document.documentElement.style.getPropertyValue(
-        '--md-sys-color-surface',
-      );
+      const { sheet } = document.getElementById(styleId) as HTMLStyleElement;
+      const [rule] = sheet!.cssRules;
+
+      window.surfaceAtBody =
+        (rule as CSSStyleRule | undefined)?.style.getPropertyValue(
+          '--md-sys-color-surface',
+        ) ?? '';
       observer.disconnect();
     }
   });
@@ -673,8 +993,8 @@ describe('PK7: theme before paint', () => {
         [THEME_KEY, entryOf('blue', 'vibrant')] as const,
       );
       await page.addInitScript(recordFirstBackground);
-      await page.addInitScript(recordSurfaceAtBody);
-      await page.goto(`${server.url}components/`);
+      await page.addInitScript(recordSurfaceAtBody, PICKED_THEME_ID);
+      await page.goto(`${server.url}material-x/components/`);
       await page.waitForFunction(
         () => window.firstBackground && window.surfaceAtBody !== undefined,
       );
@@ -683,13 +1003,31 @@ describe('PK7: theme before paint', () => {
         toRGB(dark),
       );
       await expect(page.evaluate(() => window.surfaceAtBody)).resolves.toBe(
-        `light-dark(${light}, ${dark})`,
+        `light-dark(${light},${dark})`,
       );
     });
   });
 });
 
 type StoredEntry = Readonly<{ colors: Readonly<Record<string, unknown>> }>;
+
+/** Gives `change` the entry with the colors of Material X alone. */
+function changeMaterialX(
+  text: string,
+  change: (entry: StoredEntry) => object,
+): string {
+  const { colors, ...entry } = JSON.parse(text) as StoredEntry;
+  const { [MATERIAL_X.id]: own, ...others } = colors;
+  const changed = change({
+    ...entry,
+    colors: own as StoredEntry['colors'],
+  }) as StoredEntry;
+
+  return JSON.stringify({
+    ...changed,
+    colors: { [MATERIAL_X.id]: changed.colors, ...others },
+  });
+}
 
 /** Each change that makes the head's script refuse an entry, by its name. */
 const BAD_ENTRIES: Readonly<Record<string, (entry: StoredEntry) => object>> = {
@@ -733,19 +1071,17 @@ const BAD_ENTRIES: Readonly<Record<string, (entry: StoredEntry) => object>> = {
 describe('PK8: the entry is checked', () => {
   for (const [name, change] of Object.entries(BAD_ENTRIES)) {
     it(`should refuse and remove an entry with ${name}`, async () => {
-      const entry = JSON.stringify(
-        change(JSON.parse(entryOf('blue', 'vibrant')) as StoredEntry),
-      );
+      const entry = changeMaterialX(entryOf('blue', 'vibrant'), change);
 
       await withPage(await open({ entry }), async (page) => {
-        await expect(readRootRoles(page)).resolves.toEqual([]);
+        await expect(readPickedCSS(page)).resolves.toBe('');
         await expect(readEntry(page)).resolves.toBeNull();
         await expect(readColors(page)).resolves.toEqual(exportColors('light'));
       });
     });
   }
 
-  it('should recolour the page for the visit when storage throws', async () => {
+  it('should recolor the page for the visit when storage throws', async () => {
     await withPage(await open({ hasStorage: false }), async (page) => {
       await openPicker(page);
       await chooseSeed(page, 'blue');
@@ -757,19 +1093,14 @@ describe('PK8: the entry is checked', () => {
   });
 });
 
-function readSwitches(page: Page): Promise<readonly [boolean, boolean]> {
-  return page.evaluate(() => [
-    document.querySelector<HTMLElementTagNameMap['mx-switch-icon-button']>(
-      'mx-switch-icon-button.scheme',
-    )!.checked,
-    document.querySelector<HTMLElementTagNameMap['mx-switch']>(
-      '#picker mx-switch',
-    )!.checked,
-  ]);
+function readDarkSwitch(page: Page): Promise<boolean> {
+  return page
+    .locator('#picker mx-switch')
+    .evaluate((control: HTMLElementTagNameMap['mx-switch']) => control.checked);
 }
 
 describe('PK9: one scheme choice', () => {
-  it("should choose the other scheme with the popover's switch, and show it in both", async () => {
+  it("should choose the other scheme with the popover's switch, and show the choice in both controls", async () => {
     await withPage(await open(), async (page) => {
       await openPicker(page);
       await page.locator('#picker mx-switch').click();
@@ -778,12 +1109,14 @@ describe('PK9: one scheme choice', () => {
         page.evaluate(() => document.documentElement.dataset['scheme']),
       ).resolves.toBe('dark');
       await expect(readColors(page)).resolves.toEqual(exportColors('dark'));
-      await expect(readSwitches(page)).resolves.toEqual([true, true]);
+      await expect(readDarkSwitch(page)).resolves.toBe(true);
+      await expect(readSchemeButton(page)).resolves.toEqual(CHOOSES_LIGHT);
 
       await page.keyboard.press('Escape');
-      await page.locator('mx-switch-icon-button.scheme').click();
+      await pressSchemeButton(page);
 
-      await expect(readSwitches(page)).resolves.toEqual([false, false]);
+      await expect(readDarkSwitch(page)).resolves.toBe(false);
+      await expect(readSchemeButton(page)).resolves.toEqual(CHOOSES_DARK);
       await expect(
         page.evaluate(() => document.documentElement.dataset['scheme']),
       ).resolves.toBeUndefined();
@@ -792,11 +1125,11 @@ describe('PK9: one scheme choice', () => {
 });
 
 describe('PK10: swatches', () => {
-  it("should be a radio group named 'Seed colour' of radios named as the board labels them", async () => {
+  it("should be a radio group named 'Seed color' of radios named as the board labels them", async () => {
     await withPage(await open(), async (page) => {
       await openPicker(page);
 
-      const group = page.getByRole('radiogroup', { name: 'Seed colour' });
+      const group = page.getByRole('radiogroup', { name: 'Seed color' });
 
       await expect(
         group
@@ -817,7 +1150,7 @@ describe('PK10: swatches', () => {
     });
   });
 
-  it('should select the next swatch with an arrow key and recolour the page', async () => {
+  it('should select the next swatch with an arrow key and recolor the page', async () => {
     await withPage(await open(), async (page) => {
       await openPicker(page);
       await page.keyboard.press('ArrowRight');
@@ -977,7 +1310,7 @@ async function readPaletteBoxes(
   const after = await open({ context: { viewport } });
 
   try {
-    await before.goto(`${server.url}components/`);
+    await before.goto(`${server.url}material-x/components/`);
     await waitForFonts(before);
 
     return await Promise.all([readPaletteBox(before), readPaletteBox(after)]);
@@ -1014,7 +1347,7 @@ function readControlsOf(page: Page, root: string): Promise<Controls> {
   }));
 }
 
-const BAR = '.recolour';
+const BAR = '.recolor';
 
 /** What Home's bar shows as a frame begins, and what runs in it. */
 type Frame = Readonly<{
@@ -1043,7 +1376,7 @@ function isPickerFile(path: string): boolean {
 
 describe("PK12: Home's bar", () => {
   it("should have the popover's controls", async () => {
-    await withPage(await open({ path: '' }), async (page) => {
+    await withPage(await open({ path: 'material-x/' }), async (page) => {
       await openPicker(page);
 
       const [bar, popover] = await Promise.all(
@@ -1067,8 +1400,8 @@ describe("PK12: Home's bar", () => {
     });
   });
 
-  it("should show a change in the bar in the popover and in the page's colours", async () => {
-    await withPage(await open({ path: '' }), async (page) => {
+  it("should show a change in the bar in the popover and in the page's colors", async () => {
+    await withPage(await open({ path: 'material-x/' }), async (page) => {
       await page.locator(`${BAR} input[value="coral"]`).click();
       await page.locator(`${BAR} mx-switch-button[value="vibrant"]`).click();
       await page.locator(`${BAR} mx-switch`).click();
@@ -1091,7 +1424,7 @@ describe("PK12: Home's bar", () => {
   });
 
   it('should show a change in the popover in the bar', async () => {
-    await withPage(await open({ path: '' }), async (page) => {
+    await withPage(await open({ path: 'material-x/' }), async (page) => {
       await openPicker(page);
       await chooseSeed(page, 'violet');
       await chooseVariant(page, 'expressive');
@@ -1255,7 +1588,7 @@ describe("PK12: Home's bar", () => {
     const arriving = await serveSite(DIST, undefined, {
       isWithoutExpect: true,
       splitPage: (html) => {
-        const start = html.indexOf('<section class="recolour"');
+        const start = html.indexOf('<section class="recolor"');
         const end = html.indexOf('</section>', start);
 
         return [
@@ -1388,7 +1721,7 @@ describe("PK12: Home's bar", () => {
         seed === STARTING_SEED ? null : entryOf(seed, STARTING_VARIANT);
 
       await recordFrames(page);
-      await page.goto(server.url);
+      await page.goto(`${server.url}material-x/`);
       await waitForChrome(page);
       await blue.click();
       await expect.poll(() => readEntry(page)).toBe(blueEntry);
@@ -1396,7 +1729,7 @@ describe("PK12: Home's bar", () => {
       const elsewhere =
         way === 'a step back' ? page : await page.context().newPage();
 
-      await elsewhere.goto(`${server.url}components/`);
+      await elsewhere.goto(`${server.url}material-x/components/`);
       await waitForChrome(elsewhere);
       await openPicker(elsewhere);
       await chooseSeed(elsewhere, seed);
@@ -1458,7 +1791,7 @@ describe("PK12: Home's bar", () => {
     const otherEntry = entryOf('coral', otherVariant);
     const isOtherStored = Promise.withResolvers<null>();
     const held = await serveSite(DIST, undefined, {
-      splitPage: (html) => [html.indexOf('<section class="recolour"')],
+      splitPage: (html) => [html.indexOf('<section class="recolor"')],
       pause: async (part) => {
         if (part === 0) {
           await isOtherStored.promise;
@@ -1489,7 +1822,7 @@ describe("PK12: Home's bar", () => {
           await page.waitForFunction(() => window.__frames!.length > 0);
           await route.fallback();
         });
-        await page.goto(held.url, { waitUntil: 'commit' });
+        await page.goto(`${held.url}material-x/`, { waitUntil: 'commit' });
         await page.waitForFunction(() => document.querySelector('main'));
         await expect(page.locator(BAR).count()).resolves.toBe(0);
 
@@ -1587,10 +1920,10 @@ describe("PK12: Home's bar", () => {
   }
 
   it('should draw the check on the selected swatch alone', async () => {
-    await withPage(await open({ path: '' }), async (page) => {
+    await withPage(await open({ path: 'material-x/' }), async (page) => {
       const whites = await Promise.all(
         (await page.locator(`${BAR} .swatch`).all()).map(async (swatch) => {
-          // The centre, where the check is and the shape has one colour.
+          // The center, where the check is and the shape has one color.
           const { x, y } = (await swatch.boundingBox())!;
           const { data } = PNG.sync.read(
             await page.screenshot({
@@ -1611,7 +1944,7 @@ describe("PK12: Home's bar", () => {
   });
 });
 
-describe('HM9: the recolour bar loads nothing before its first pick', () => {
+describe('HM9: the recolor bar loads nothing before its first pick', () => {
   /** Presses the switch, and then `control`, which picks `seed` and `variant`. */
   const expectFirstPick = async (
     control: string,
@@ -1622,7 +1955,7 @@ describe('HM9: the recolour bar loads nothing before its first pick', () => {
     const readRequests = () =>
       server.requests.slice(start).filter(isPickerFile).length;
 
-    await withPage(await open({ path: '' }), async (page) => {
+    await withPage(await open({ path: 'material-x/' }), async (page) => {
       await waitForEarlyLoads(page);
       expect(readRequests()).toBe(0);
 
@@ -1656,7 +1989,7 @@ describe('HM9: the recolour bar loads nothing before its first pick', () => {
     const start = server.requests.length;
 
     await withPage(
-      await open({ path: '', entry: entryOf('violet', 'vibrant') }),
+      await open({ path: 'material-x/', entry: entryOf('violet', 'vibrant') }),
       async (page) => {
         await waitForEarlyLoads(page);
 
@@ -1668,4 +2001,455 @@ describe('HM9: the recolour bar loads nothing before its first pick', () => {
       },
     );
   });
+});
+
+// Playwright emulates forced colors in Chromium and Firefox, not WebKit.
+describe.skipIf(ENGINE === 'webkit')(
+  '#1042: the swatches in forced colors',
+  () => {
+    /** Home with forced colors on, and with the popover open. */
+    const openForced = async (colorScheme: Mode): Promise<Page> => {
+      const page = await open({
+        path: 'material-x/',
+        context: { colorScheme, forcedColors: 'active' },
+      });
+
+      await openPicker(page);
+      await expect(
+        page.evaluate(() => matchMedia('(forced-colors: active)').matches),
+      ).resolves.toBe(true);
+      return page;
+    };
+
+    const readSwatches = (page: Page, root: string) =>
+      page.locator(`${root} .swatch`).evaluateAll((swatches) =>
+        swatches.map((swatch) => {
+          const check = getComputedStyle(swatch.querySelector('mx-icon')!);
+
+          return {
+            shape: getComputedStyle(swatch.querySelector('.shape')!)
+              .backgroundColor,
+            check: check.visibility === 'visible' ? check.color : null,
+          };
+        }),
+      );
+
+    for (const colorScheme of ['light', 'dark'] as const) {
+      // An engine paints the page's background behind text in forced colors,
+      // which no computed value shows, so the row reads the drawing.
+      it(`should draw each seed's color around its check in the ${colorScheme} scheme`, async () => {
+        const context = { colorScheme, forcedColors: 'active' } as const;
+
+        await withPage(
+          await open({ path: 'material-x/', context }),
+          async (page) => {
+            const swatches = await page.locator(`${BAR} .swatch`).all();
+
+            for (const [index, swatch] of swatches.entries()) {
+              // A point in the check's box that the check leaves empty.
+              // oxlint-disable-next-line no-await-in-loop -- one swatch at a time
+              const { x, y } = (await swatch.boundingBox())!;
+              const { data: pixel } = PNG.sync.read(
+                // oxlint-disable-next-line no-await-in-loop -- one swatch at a time
+                await page.screenshot({
+                  clip: { x: x + 14, y: y + 14, width: 1, height: 1 },
+                }),
+              );
+
+              expect(`rgb(${[...pixel.subarray(0, 3)].join(', ')})`).toBe(
+                toRGB(SEEDS[index]!.hex),
+              );
+            }
+
+            // A screenshot can turn the emulation off.
+            await expect(
+              page.evaluate(
+                () => matchMedia('(forced-colors: active)').matches,
+              ),
+            ).resolves.toBe(true);
+            expect(swatches).toHaveLength(SEEDS.length);
+          },
+        );
+      });
+
+      for (const [name, root] of [
+        ["Home's bar", BAR],
+        ['the popover', '#picker'],
+      ] as const) {
+        it(`should draw only the visitor's background around the seed's color on each swatch of ${name} in the ${colorScheme} scheme`, async () => {
+          const context = {
+            colorScheme,
+            forcedColors: 'active',
+            deviceScaleFactor: SWATCH_SCALE,
+          } as const;
+
+          await withPage(
+            await open({ path: 'material-x/', context }),
+            async (page) => {
+              if (root === '#picker') {
+                await openPicker(page);
+                await waitForMotion(page);
+              }
+
+              await page.mouse.move(2, 2);
+              const background = await page.evaluate(() => {
+                const probe = document.createElement('div');
+
+                probe.style.backgroundColor = 'Canvas';
+                document.body.append(probe);
+                const color = getComputedStyle(probe).backgroundColor;
+
+                probe.remove();
+                return color;
+              });
+              const drawn: Array<ReadonlySet<string>> = [];
+
+              for (const swatch of await page
+                .locator(`${root} .swatch`)
+                .all()) {
+                // oxlint-disable-next-line no-await-in-loop -- one swatch at a time
+                drawn.push(await readFlatColors(page, swatch));
+              }
+
+              // A screenshot can turn the emulation off.
+              await expect(
+                page.evaluate(
+                  () => matchMedia('(forced-colors: active)').matches,
+                ),
+              ).resolves.toBe(true);
+              expect(drawn).toEqual(
+                SEEDS.map(({ hex }) => new Set([background, toRGB(hex)])),
+              );
+            },
+          );
+        });
+
+        it(`should show each swatch of ${name} in its seed's color in the ${colorScheme} scheme`, async () => {
+          await withPage(await openForced(colorScheme), async (page) => {
+            const swatches = await readSwatches(page, root);
+
+            expect(swatches.map(({ shape }) => shape)).toEqual(
+              SEEDS.map(({ hex }) => toRGB(hex)),
+            );
+          });
+        });
+
+        it(`should show the check of ${name} on the chosen swatch alone, at 3:1 or more with each seed, in the ${colorScheme} scheme`, async () => {
+          await withPage(await openForced(colorScheme), async (page) => {
+            for (const { id, hex } of SEEDS) {
+              // oxlint-disable-next-line no-await-in-loop -- one pick at a time
+              await page.locator(`${root} input[value="${id}"]`).click();
+              // oxlint-disable-next-line no-await-in-loop -- one pick at a time
+              const checks = (await readSwatches(page, root)).map(
+                ({ check }) => check,
+              );
+
+              expect(checks.map((check) => check !== null)).toEqual(
+                SEEDS.map((seed) => seed.id === id),
+              );
+              expect(
+                contrast(
+                  checks.find((check) => check !== null)!,
+                  toRGB(hex),
+                ),
+              ).toBeGreaterThanOrEqual(3);
+            }
+          });
+        });
+      }
+    }
+  },
+);
+
+type State = 'rest' | 'hover' | 'pressed' | 'focus';
+
+type Tick = Readonly<{
+  /** The color drawn beside the tick, in its box. */
+  under: string;
+  /** The tick's contrast with that color. */
+  ratio: number;
+}>;
+
+describe('#1057: the tick of the chosen swatch in each state', () => {
+  /**
+   * The tick as `swatch` draws it. No computed value has the state layer over
+   * the seed, so this reads the pixels.
+   */
+  const readTick = async (page: Page, swatch: Locator): Promise<Tick> => {
+    const { x, y } = (await swatch.boundingBox())!;
+    const { data: pixels } = PNG.sync.read(
+      await page.screenshot({
+        clip: { x: x + 14, y: y + 14, width: 20, height: 20 },
+      }),
+    );
+    const colors = Array.from(
+      { length: pixels.length / 4 },
+      (_, index) =>
+        `rgb(${[...pixels.subarray(index * 4, index * 4 + 3)].join(', ')})`,
+    );
+    // The tick leaves the corner of its box empty, and the pixels that it
+    // covers whole differ most from that corner.
+    const under = colors[0]!;
+
+    return {
+      under,
+      ratio: Math.max(...colors.map((color) => contrast(color, under))),
+    };
+  };
+
+  /** Chooses the seed of `swatch`, and reads its tick in each state. */
+  const readStates = async (
+    page: Page,
+    swatch: Locator,
+  ): Promise<Readonly<Record<State, Tick>>> => {
+    const radio = swatch.locator('input');
+
+    await radio.click();
+    await radio.blur();
+    await page.mouse.move(2, 2);
+    const rest = await readTick(page, swatch);
+
+    await swatch.hover();
+    const hover = await readTick(page, swatch);
+
+    await page.mouse.down();
+    const pressed = await readTick(page, swatch);
+
+    await page.mouse.up();
+    await page.mouse.move(2, 2);
+    // The arrow keys choose the seed beside this one, and then this one again.
+    // In WebKit they don't go from the last seed to the first or back.
+    const isFirst = (await radio.getAttribute('value')) === SEEDS[0]!.id;
+
+    await radio.focus();
+    await page.keyboard.press(isFirst ? 'ArrowRight' : 'ArrowLeft');
+    await page.keyboard.press(isFirst ? 'ArrowLeft' : 'ArrowRight');
+    const focus = await readTick(page, swatch);
+
+    return { rest, hover, pressed, focus };
+  };
+
+  // Playwright emulates forced colors in Chromium and Firefox, not WebKit.
+  const forcedModes =
+    ENGINE === 'webkit' ? (['none'] as const) : (['none', 'active'] as const);
+
+  for (const forcedColors of forcedModes) {
+    for (const colorScheme of ['light', 'dark'] as const) {
+      for (const [name, root] of [
+        ["Home's bar", BAR],
+        ['the popover', '#picker'],
+      ] as const) {
+        it(`should be at 3:1 or more with what is drawn under it, and each state should draw its layer, in ${name} in the ${colorScheme} scheme with forced colors ${forcedColors}`, async () => {
+          const context = { colorScheme, forcedColors } as const;
+
+          await withPage(
+            await open({ path: 'material-x/', context }),
+            async (page) => {
+              if (root === '#picker') {
+                await openPicker(page);
+                await waitForMotion(page);
+              }
+
+              const faint: string[] = [];
+              const unlayered: string[] = [];
+
+              for (const { id } of SEEDS) {
+                const swatch = page.locator(`${root} .swatch`, {
+                  has: page.locator(`input[value="${id}"]`),
+                });
+                // oxlint-disable-next-line no-await-in-loop -- one seed at a time
+                const ticks = await readStates(page, swatch);
+
+                for (const [state, { under, ratio }] of Object.entries(ticks)) {
+                  if (ratio < 3) {
+                    faint.push(`${id}, ${state}: ${ratio.toFixed(2)}`);
+                  }
+
+                  if (state !== 'rest' && under === ticks.rest.under) {
+                    unlayered.push(`${id}, ${state}`);
+                  }
+                }
+              }
+
+              expect(faint).toEqual([]);
+              expect(unlayered).toEqual([]);
+              // A screenshot can turn the emulation off.
+              await expect(
+                page.evaluate(
+                  () => matchMedia('(forced-colors: active)').matches,
+                ),
+              ).resolves.toBe(forcedColors === 'active');
+            },
+          );
+          // Sixteen screenshots, which take up to 21 s in WebKit on a busy machine.
+        }, 60_000);
+      }
+    }
+  }
+});
+
+describe('#1261: the line and the gap of each swatch', () => {
+  const PLACES = [
+    ["Home's bar", BAR],
+    ['the popover', '#picker'],
+  ] as const;
+
+  const swatchOf = (page: Page, root: string, id: string): Locator =>
+    page.locator(`${root} .swatch`, {
+      has: page.locator(`input[value="${id}"]`),
+    });
+
+  /** Reads `swatch` once nothing in `root` moves. */
+  const readStill = async (
+    page: Page,
+    root: string,
+    swatch: Locator,
+  ): Promise<DrawnSwatch> => {
+    await page.waitForFunction(
+      (selector) =>
+        document.querySelector(selector)!.getAnimations({ subtree: true })
+          .length === 0,
+      root,
+    );
+
+    return await readSwatch(page, swatch);
+  };
+
+  /** Reads `swatch` at rest, under the pointer and when pressed. */
+  const readPointerStates = async (
+    page: Page,
+    root: string,
+    swatch: Locator,
+  ): Promise<Readonly<Record<Exclude<State, 'focus'>, DrawnSwatch>>> => {
+    await page.mouse.move(2, 2);
+    const rest = await readStill(page, root, swatch);
+
+    await swatch.hover();
+    const hover = await readStill(page, root, swatch);
+
+    await page.mouse.down();
+    const pressed = await readStill(page, root, swatch);
+
+    // This chooses the swatch.
+    await page.mouse.up();
+
+    return { rest, hover, pressed };
+  };
+
+  /** Focuses the chosen `radio` as the arrow keys do. */
+  const focusWithKeys = async (page: Page, radio: Locator): Promise<void> => {
+    // In WebKit the keys don't go from the last seed to the first or back.
+    const isFirst = (await radio.getAttribute('value')) === SEEDS[0]!.id;
+
+    await radio.focus();
+    await page.keyboard.press(isFirst ? 'ArrowRight' : 'ArrowLeft');
+    await page.keyboard.press(isFirst ? 'ArrowLeft' : 'ArrowRight');
+  };
+
+  for (const colorScheme of ['light', 'dark'] as const) {
+    for (const [name, root] of PLACES) {
+      it(`should have the seed's darker or lighter color in the line and the panel's in the gap, all around, in each state in ${name} in the ${colorScheme} scheme`, async () => {
+        const context = { colorScheme, deviceScaleFactor: SWATCH_SCALE };
+
+        await withPage(
+          await open({ path: 'material-x/', context }),
+          async (page) => {
+            if (root === '#picker') {
+              await openPicker(page);
+            }
+
+            const wrong: string[] = [];
+
+            for (const [index, { id, hex }] of SEEDS.entries()) {
+              const other = SEEDS[(index + 1) % SEEDS.length]!;
+              const chosenSwatch = swatchOf(page, root, id);
+              const radio = chosenSwatch.locator('input');
+
+              /* oxlint-disable no-await-in-loop -- one seed at a time */
+              await radio.click();
+              await radio.blur();
+              const pointerStates = await readPointerStates(
+                page,
+                root,
+                chosenSwatch,
+              );
+
+              await focusWithKeys(page, radio);
+              const chosen = {
+                ...pointerStates,
+                focus: await readStill(page, root, chosenSwatch),
+              };
+
+              await radio.blur();
+              const unchosen = await readPointerStates(
+                page,
+                root,
+                swatchOf(page, root, other.id),
+              );
+              const chosenLine = await readLineColor(page, hex, colorScheme);
+              const unchosenLine = await readLineColor(
+                page,
+                other.hex,
+                colorScheme,
+              );
+              /* oxlint-enable no-await-in-loop */
+              // The panel has the color of the chosen seed's theme.
+              const panel = expectedColors(
+                schemeOf(id, STARTING_VARIANT),
+                colorScheme,
+              )['surface-container-high']!;
+
+              for (const [swatch, line, states] of [
+                [`${id}, chosen`, chosenLine, chosen],
+                [
+                  `${other.id}, not chosen beside ${id}`,
+                  unchosenLine,
+                  unchosen,
+                ],
+              ] as const) {
+                for (const [state, drawn] of Object.entries(states)) {
+                  if (
+                    !isWholeSwatch(drawn, panel, line) ||
+                    // The state's layer shows that the swatch is in the state.
+                    (state !== 'rest' && drawn.middle === states.rest.middle)
+                  ) {
+                    wrong.push(`${swatch}, ${state}: ${JSON.stringify(drawn)}`);
+                  }
+                }
+              }
+            }
+
+            expect(wrong).toEqual([]);
+          },
+        );
+        // 28 screenshots.
+      }, 120_000);
+    }
+  }
+
+  for (const [name, root] of PLACES) {
+    it(`should keep the boxes of the swatches of ${name} at 48px and 56px apart`, async () => {
+      await withPage(await open({ path: 'material-x/' }), async (page) => {
+        if (root === '#picker') {
+          await openPicker(page);
+        }
+
+        const boxes = await page
+          .locator(`${root} .swatch`)
+          .evaluateAll((swatches) =>
+            (swatches as HTMLElement[]).map((swatch) => ({
+              left: swatch.offsetLeft - (swatches[0] as HTMLElement).offsetLeft,
+              box: [swatch.offsetWidth, swatch.offsetHeight],
+            })),
+          );
+
+        expect(boxes).toEqual(
+          SEEDS.map((_, index) => ({
+            left: index * 56,
+            box: [48, 48],
+          })),
+        );
+      });
+    });
+  }
 });

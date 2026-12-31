@@ -1,0 +1,288 @@
+The presses on mx-split-button, its focus() and what a press in a list item's
+actions does. Run by the architect on 2026-12-22, in slot d at 2e1ad1c53, with
+probes/split-button-press.browser.test.ts.txt from packages/material-x/tests/,
+one engine at a time. Each form below was written into the source and taken out
+again.
+
+Rows. P: a real press at a place of the split button, with another button
+focused before it. The events are those that a listener on the split button
+hears. I: a press in the gap of a split button in a list item's actions, heard on
+the item. F: focus() and Tab. M: a native dialog's initial focus. L: a press on a
+label of the split button. A: a list item's own native element pressed, what has
+focus then, and a press on the element in its actions, heard on the item.
+
+The forms:
+ruled   no delegatesFocus and no pointer-events rule, FocusForwarding as at the
+        head, and the split button calls useFocusVisible(this, root) itself.
+base    split-button.ts and its sheet as at b284ab5dc, the rest as at the head.
+head    2e1ad1c53.
+cancel  delegatesFocus and FocusForwarding as at the head, no pointer-events
+        rule, and preventDefault() on a mousedown whose target in the root is
+        the group.
+
+#### chromium, ruled
+P none on the host, leading: events=[] active=body
+P none on the host, trailing: events=[] active=body
+P none on the host, gap: events=[] active=body
+P none on the host, beside: events=[] active=body
+P none on an ancestor, leading: events=[] active=body
+P none on an ancestor, trailing: events=[] active=body
+P none on an ancestor, gap: events=[] active=body
+P none on an ancestor, beside: events=[] active=body
+P none on an ancestor, auto on the host, leading: events=[pointerdown,click] active=mx-split-button>lead>host
+P none on an ancestor, auto on the host, trailing: events=[pointerdown,secondaryaction] active=mx-split-button>tail>host
+P none on an ancestor, auto on the host, gap: events=[pointerdown,click] active=body
+P none on an ancestor, auto on the host, beside: events=[pointerdown,click] active=body
+P no rule of the page, leading: events=[pointerdown,click] active=mx-split-button>lead>host
+P no rule of the page, trailing: events=[pointerdown,secondaryaction] active=mx-split-button>tail>host
+P no rule of the page, gap: events=[pointerdown,click] active=body
+P no rule of the page, beside: events=[pointerdown,click] active=body
+I gap in a list item: click targets=[mx-split-button] active=mx-list-button-item>host
+F focus(): mx-split-button>lead>host
+F Tab: mx-split-button>lead>host host :focus=true :focus-within=true state=true
+M showModal(), split button first: mx-split-button>lead>host
+M showModal(), autofocus on the split button: first
+L press on its label: body
+A mx-list-button-item, none on the item, a native button: item, then action: [mx-list-button-item,/mx-list-button-item>host/,act] active=act
+A mx-list-button-item, none on the item, a span: item, then action: [mx-list-button-item,/mx-list-button-item>host/,act] active=mx-list-button-item>host
+A mx-list-button-item, none on the item, a connected group, its gap: item, then action: [mx-list-button-item,/mx-list-button-item>host/,act] active=mx-list-button-item>host
+A mx-list-button-item, none on an ancestor, a native button: item, then action: [mx-list-button-item,/mx-list-button-item>host/,act] active=act
+A mx-list-button-item, none on an ancestor, a span: item, then action: [mx-list-button-item,/mx-list-button-item>host/,act] active=mx-list-button-item>host
+A mx-list-button-item, none on an ancestor, a connected group, its gap: item, then action: [mx-list-button-item,/mx-list-button-item>host/,act] active=mx-list-button-item>host
+A mx-list-button-item, no rule of the page, a native button: item, then action: [mx-list-button-item,/mx-list-button-item>host/,act] active=act
+A mx-list-button-item, no rule of the page, a span: item, then action: [mx-list-button-item,/mx-list-button-item>host/,act] active=mx-list-button-item>host
+A mx-list-button-item, no rule of the page, a connected group, its gap: item, then action: [mx-list-button-item,/mx-list-button-item>host/,act] active=mx-list-button-item>host
+A mx-list-link-item, none on the item, a native button: item, then action: [mx-list-link-item,/mx-list-link-item>host/,act] active=act
+A mx-list-link-item, none on the item, a span: item, then action: [mx-list-link-item,/mx-list-link-item>host/,act] active=mx-list-link-item>host
+A mx-list-link-item, none on the item, a connected group, its gap: item, then action: [mx-list-link-item,/mx-list-link-item>host/,act] active=mx-list-link-item>host
+A mx-list-link-item, none on an ancestor, a native button: item, then action: [mx-list-link-item,/mx-list-link-item>host/,act] active=act
+A mx-list-link-item, none on an ancestor, a span: item, then action: [mx-list-link-item,/mx-list-link-item>host/,act] active=mx-list-link-item>host
+A mx-list-link-item, none on an ancestor, a connected group, its gap: item, then action: [mx-list-link-item,/mx-list-link-item>host/,act] active=mx-list-link-item>host
+A mx-list-link-item, no rule of the page, a native button: item, then action: [mx-list-link-item,/mx-list-link-item>host/,act] active=act
+A mx-list-link-item, no rule of the page, a span: item, then action: [mx-list-link-item,/mx-list-link-item>host/,act] active=mx-list-link-item>host
+A mx-list-link-item, no rule of the page, a connected group, its gap: item, then action: [mx-list-link-item,/mx-list-link-item>host/,act] active=mx-list-link-item>host
+
+-- base, the rows that differ from ruled
+    F focus(): body
+    F Tab: mx-split-button>lead>host host :focus=true :focus-within=true state=false
+-- head, the rows that differ from ruled
+    P none on the host, leading: events=[pointerdown,click] active=mx-split-button>lead>host
+    P none on the host, trailing: events=[pointerdown,secondaryaction] active=mx-split-button>tail>host
+    P none on an ancestor, leading: events=[pointerdown,click] active=mx-split-button>lead>host
+    P none on an ancestor, trailing: events=[pointerdown,secondaryaction] active=mx-split-button>tail>host
+    P none on an ancestor, auto on the host, gap: events=[] active=body
+    P none on an ancestor, auto on the host, beside: events=[] active=body
+    P no rule of the page, gap: events=[] active=body
+    P no rule of the page, beside: events=[] active=body
+    I gap in a list item: click targets=[] active=body
+    L press on its label: s>lead>host
+-- cancel, the rows that differ from ruled
+    P none on an ancestor, auto on the host, gap: events=[pointerdown,click] active=before
+    P none on an ancestor, auto on the host, beside: events=[pointerdown,click] active=before
+    P no rule of the page, gap: events=[pointerdown,click] active=before
+    P no rule of the page, beside: events=[pointerdown,click] active=before
+    I gap in a list item: click targets=[mx-split-button] active=body
+    L press on its label: s>lead>host
+
+#### firefox, ruled
+P none on the host, leading: events=[] active=body
+P none on the host, trailing: events=[] active=body
+P none on the host, gap: events=[] active=body
+P none on the host, beside: events=[] active=body
+P none on an ancestor, leading: events=[] active=body
+P none on an ancestor, trailing: events=[] active=body
+P none on an ancestor, gap: events=[] active=body
+P none on an ancestor, beside: events=[] active=body
+P none on an ancestor, auto on the host, leading: events=[pointerdown,click] active=mx-split-button>lead>host
+P none on an ancestor, auto on the host, trailing: events=[pointerdown,secondaryaction] active=mx-split-button>tail>host
+P none on an ancestor, auto on the host, gap: events=[pointerdown,click] active=body
+P none on an ancestor, auto on the host, beside: events=[pointerdown,click] active=body
+P no rule of the page, leading: events=[pointerdown,click] active=mx-split-button>lead>host
+P no rule of the page, trailing: events=[pointerdown,secondaryaction] active=mx-split-button>tail>host
+P no rule of the page, gap: events=[pointerdown,click] active=body
+P no rule of the page, beside: events=[pointerdown,click] active=body
+I gap in a list item: click targets=[mx-split-button] active=mx-list-button-item>host
+F focus(): mx-split-button>lead>host
+F Tab: mx-split-button>lead>host host :focus=true :focus-within=true state=true
+M showModal(), split button first: second
+M showModal(), autofocus on the split button: first
+L press on its label: body
+A mx-list-button-item, none on the item, a native button: item, then action: [mx-list-button-item,/mx-list-button-item>host/,act] active=act
+A mx-list-button-item, none on the item, a span: item, then action: [mx-list-button-item,/mx-list-button-item>host/,act] active=mx-list-button-item>host
+A mx-list-button-item, none on the item, a connected group, its gap: item, then action: [mx-list-button-item,/mx-list-button-item>host/,act] active=mx-list-button-item>host
+A mx-list-button-item, none on an ancestor, a native button: item, then action: [mx-list-button-item,/mx-list-button-item>host/,act] active=act
+A mx-list-button-item, none on an ancestor, a span: item, then action: [mx-list-button-item,/mx-list-button-item>host/,act] active=mx-list-button-item>host
+A mx-list-button-item, none on an ancestor, a connected group, its gap: item, then action: [mx-list-button-item,/mx-list-button-item>host/,act] active=mx-list-button-item>host
+A mx-list-button-item, no rule of the page, a native button: item, then action: [mx-list-button-item,/mx-list-button-item>host/,act] active=act
+A mx-list-button-item, no rule of the page, a span: item, then action: [mx-list-button-item,/mx-list-button-item>host/,act] active=mx-list-button-item>host
+A mx-list-button-item, no rule of the page, a connected group, its gap: item, then action: [mx-list-button-item,/mx-list-button-item>host/,act] active=mx-list-button-item>host
+A mx-list-link-item, none on the item, a native button: item, then action: [mx-list-link-item,/mx-list-link-item>host/,act] active=act
+A mx-list-link-item, none on the item, a span: item, then action: [mx-list-link-item,/mx-list-link-item>host/,act] active=mx-list-link-item>host
+A mx-list-link-item, none on the item, a connected group, its gap: item, then action: [mx-list-link-item,/mx-list-link-item>host/,act] active=mx-list-link-item>host
+A mx-list-link-item, none on an ancestor, a native button: item, then action: [mx-list-link-item,/mx-list-link-item>host/,act] active=act
+A mx-list-link-item, none on an ancestor, a span: item, then action: [mx-list-link-item,/mx-list-link-item>host/,act] active=mx-list-link-item>host
+A mx-list-link-item, none on an ancestor, a connected group, its gap: item, then action: [mx-list-link-item,/mx-list-link-item>host/,act] active=mx-list-link-item>host
+A mx-list-link-item, no rule of the page, a native button: item, then action: [mx-list-link-item,/mx-list-link-item>host/,act] active=act
+A mx-list-link-item, no rule of the page, a span: item, then action: [mx-list-link-item,/mx-list-link-item>host/,act] active=mx-list-link-item>host
+A mx-list-link-item, no rule of the page, a connected group, its gap: item, then action: [mx-list-link-item,/mx-list-link-item>host/,act] active=mx-list-link-item>host
+
+-- base, the rows that differ from ruled
+    F focus(): body
+    F Tab: mx-split-button>lead>host host :focus=true :focus-within=true state=false
+-- head, the rows that differ from ruled
+    P none on the host, leading: events=[pointerdown,click] active=mx-split-button>lead>host
+    P none on the host, trailing: events=[pointerdown,secondaryaction] active=mx-split-button>tail>host
+    P none on an ancestor, leading: events=[pointerdown,click] active=mx-split-button>lead>host
+    P none on an ancestor, trailing: events=[pointerdown,secondaryaction] active=mx-split-button>tail>host
+    P none on an ancestor, auto on the host, gap: events=[] active=body
+    P none on an ancestor, auto on the host, beside: events=[] active=body
+    P no rule of the page, gap: events=[] active=body
+    P no rule of the page, beside: events=[] active=body
+    I gap in a list item: click targets=[] active=body
+    M showModal(), split button first: mx-split-button>lead>host
+    M showModal(), autofocus on the split button: mx-split-button>lead>host
+-- cancel, the rows that differ from ruled
+    P none on an ancestor, auto on the host, gap: events=[pointerdown,click] active=before
+    P none on an ancestor, auto on the host, beside: events=[pointerdown,click] active=before
+    P no rule of the page, gap: events=[pointerdown,click] active=before
+    P no rule of the page, beside: events=[pointerdown,click] active=before
+    I gap in a list item: click targets=[mx-split-button] active=body
+    M showModal(), split button first: mx-split-button>lead>host
+    M showModal(), autofocus on the split button: mx-split-button>lead>host
+
+#### webkit, ruled
+P none on the host, leading: events=[] active=body
+P none on the host, trailing: events=[] active=body
+P none on the host, gap: events=[] active=body
+P none on the host, beside: events=[] active=body
+P none on an ancestor, leading: events=[] active=body
+P none on an ancestor, trailing: events=[] active=body
+P none on an ancestor, gap: events=[] active=body
+P none on an ancestor, beside: events=[] active=body
+P none on an ancestor, auto on the host, leading: events=[pointerdown,click] active=mx-split-button>lead>host
+P none on an ancestor, auto on the host, trailing: events=[pointerdown,secondaryaction] active=mx-split-button>tail>host
+P none on an ancestor, auto on the host, gap: events=[pointerdown,click] active=body
+P none on an ancestor, auto on the host, beside: events=[pointerdown,click] active=body
+P no rule of the page, leading: events=[pointerdown,click] active=mx-split-button>lead>host
+P no rule of the page, trailing: events=[pointerdown,secondaryaction] active=mx-split-button>tail>host
+P no rule of the page, gap: events=[pointerdown,click] active=body
+P no rule of the page, beside: events=[pointerdown,click] active=body
+I gap in a list item: click targets=[mx-split-button] active=mx-list-button-item>host
+F focus(): mx-split-button>lead>host
+F Tab: mx-split-button>lead>host host :focus=true :focus-within=true state=true
+M showModal(), split button first: second
+M showModal(), autofocus on the split button: first
+L press on its label: body
+A mx-list-button-item, none on the item, a native button: item, then action: [mx-list-button-item,/mx-list-button-item>host/,act] active=act
+A mx-list-button-item, none on the item, a span: item, then action: [mx-list-button-item,/mx-list-button-item>host/,act] active=mx-list-button-item>host
+A mx-list-button-item, none on the item, a connected group, its gap: item, then action: [mx-list-button-item,/mx-list-button-item>host/,act] active=mx-list-button-item>host
+A mx-list-button-item, none on an ancestor, a native button: item, then action: [mx-list-button-item,/mx-list-button-item>host/,act] active=act
+A mx-list-button-item, none on an ancestor, a span: item, then action: [mx-list-button-item,/mx-list-button-item>host/,act] active=mx-list-button-item>host
+A mx-list-button-item, none on an ancestor, a connected group, its gap: item, then action: [mx-list-button-item,/mx-list-button-item>host/,act] active=mx-list-button-item>host
+A mx-list-button-item, no rule of the page, a native button: item, then action: [mx-list-button-item,/mx-list-button-item>host/,act] active=act
+A mx-list-button-item, no rule of the page, a span: item, then action: [mx-list-button-item,/mx-list-button-item>host/,act] active=mx-list-button-item>host
+A mx-list-button-item, no rule of the page, a connected group, its gap: item, then action: [mx-list-button-item,/mx-list-button-item>host/,act] active=mx-list-button-item>host
+A mx-list-link-item, none on the item, a native button: item, then action: [mx-list-link-item,/mx-list-link-item>host/,act] active=act
+A mx-list-link-item, none on the item, a span: item, then action: [mx-list-link-item,/mx-list-link-item>host/,act] active=mx-list-link-item>host
+A mx-list-link-item, none on the item, a connected group, its gap: item, then action: [mx-list-link-item,/mx-list-link-item>host/,act] active=mx-list-link-item>host
+A mx-list-link-item, none on an ancestor, a native button: item, then action: [mx-list-link-item,/mx-list-link-item>host/,act] active=act
+A mx-list-link-item, none on an ancestor, a span: item, then action: [mx-list-link-item,/mx-list-link-item>host/,act] active=mx-list-link-item>host
+A mx-list-link-item, none on an ancestor, a connected group, its gap: item, then action: [mx-list-link-item,/mx-list-link-item>host/,act] active=mx-list-link-item>host
+A mx-list-link-item, no rule of the page, a native button: item, then action: [mx-list-link-item,/mx-list-link-item>host/,act] active=act
+A mx-list-link-item, no rule of the page, a span: item, then action: [mx-list-link-item,/mx-list-link-item>host/,act] active=mx-list-link-item>host
+A mx-list-link-item, no rule of the page, a connected group, its gap: item, then action: [mx-list-link-item,/mx-list-link-item>host/,act] active=mx-list-link-item>host
+
+-- base, the rows that differ from ruled
+    F focus(): body
+    F Tab: mx-split-button>lead>host host :focus=true :focus-within=true state=false
+-- head, the rows that differ from ruled
+    P none on the host, leading: events=[pointerdown,click] active=mx-split-button>lead>host
+    P none on the host, trailing: events=[pointerdown,secondaryaction] active=mx-split-button>tail>host
+    P none on an ancestor, leading: events=[pointerdown,click] active=mx-split-button>lead>host
+    P none on an ancestor, trailing: events=[pointerdown,secondaryaction] active=mx-split-button>tail>host
+    P none on an ancestor, auto on the host, gap: events=[] active=body
+    P none on an ancestor, auto on the host, beside: events=[] active=body
+    P no rule of the page, gap: events=[] active=body
+    P no rule of the page, beside: events=[] active=body
+    I gap in a list item: click targets=[] active=body
+    M showModal(), split button first: mx-split-button>lead>host
+    M showModal(), autofocus on the split button: mx-split-button>lead>host
+-- cancel, the rows that differ from ruled
+    P none on an ancestor, auto on the host, gap: events=[pointerdown,click] active=before
+    P none on an ancestor, auto on the host, beside: events=[pointerdown,click] active=before
+    P no rule of the page, gap: events=[pointerdown,click] active=before
+    P no rule of the page, beside: events=[pointerdown,click] active=before
+    I gap in a list item: click targets=[mx-split-button] active=body
+    M showModal(), split button first: mx-split-button>lead>host
+    M showModal(), autofocus on the split button: mx-split-button>lead>host
+
+#### The rows of the unit with the ruled form
+
+useFocusVisible, split-button, tooltip and rich-tooltip .browser.test.ts, as at
+the head:
+chromium: 370 passed. firefox: 358 passed, 12 skipped. webkit: the same.
+In Chromium, tests/button, button-group, toolbar, menu, list, core and tooltip:
+73 files, 4205 passed, 4 skipped. just typecheck passes.
+
+#### just size, in bytes
+
+instanceof is the ruled form with useCore as the hook's only caller, for a root
+that delegates focus and for a host that is an instance of FocusForwarding.
+
+entry                 head    ruled   instanceof
+button/split-button   11522   11522   11579
+icon/icon             1065    1065    1172
+complete              56610   56608   56707
+With instanceof, every other entry grows, by 23 to 121. With ruled, none changes.
+
+#### The ruled form, as read
+
+diff --git a/packages/material-x/src/button/split-button.ts b/packages/material-x/src/button/split-button.ts
+index 2f879f6df..5566c1fcb 100644
+--- a/packages/material-x/src/button/split-button.ts
++++ b/packages/material-x/src/button/split-button.ts
+@@ -16,6 +16,7 @@ import type { Simplify } from 'type-fest';
+ import '../button-group/connected-button-group.ts';
+ import { useFocusForwarding } from '../core/traits/focus-forwarding.ts';
+ import { useCore } from '../core/utils/useCore.ts';
++import { useFocusVisible } from '../core/utils/useFocusVisible.ts';
+ import '../icon/icon.ts';
+ import './button.ts';
+ import {
+@@ -93,9 +94,8 @@ export default class SplitButton extends SplitButtonConstructor {
+ 
+   constructor() {
+     super();
+-    const root = useCore(this, [splitButtonTemplate], {}, [splitButtonStyles], {
+-      delegatesFocus: true,
+-    });
++    const root = useCore(this, [splitButtonTemplate], {}, [splitButtonStyles]);
++    useFocusVisible(this, root);
+ 
+     useFocusForwarding(this, root.querySelector('mx-button')!);
+ 
+diff --git a/packages/material-x/src/button/styles/split/main.styles.css b/packages/material-x/src/button/styles/split/main.styles.css
+index 66944fcbe..db7409c9c 100644
+--- a/packages/material-x/src/button/styles/split/main.styles.css
++++ b/packages/material-x/src/button/styles/split/main.styles.css
+@@ -26,20 +26,6 @@
+   --_menu-icon-offset: 0px;
+ }
+ 
+-/*
+- * Only the two buttons take a press. The group is as wide as a block container
+- * makes it, and the root delegates focus, so in Chromium and WebKit a press
+- * beside or between the buttons would focus the leading one.
+- */
+-.host {
+-  pointer-events: none;
+-}
+-
+-.lead,
+-.tail {
+-  pointer-events: auto;
+-}
+-
+ .lead {
+   --_leading-space: var(--_leading-button-leading-space);
+   --_trailing-space: var(--_leading-button-trailing-space);

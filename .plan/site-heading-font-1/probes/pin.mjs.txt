@@ -1,0 +1,29 @@
+/**
+ * Pins Google's variable Roboto Flex to one instance, and prints each file's
+ * size and its axes. Usage: node pin.mjs <dir with q1-<subset>.woff2> <out>
+ */
+import { readFile, writeFile } from 'node:fs/promises';
+import { createRequire } from 'node:module';
+import subsetFont from 'subset-font';
+const fontverter = createRequire(createRequire(import.meta.url).resolve('subset-font'))('fontverter');
+const [,, dir, out] = process.argv;
+const axes = async (font) => {
+  const b = await fontverter.convert(font, 'truetype');
+  const tables = {};
+  for (let i = 0; i < b.readUInt16BE(4); i++) { const p = 12 + 16 * i; tables[b.toString('latin1', p, p + 4)] = b.readUInt32BE(p + 8); }
+  const f = tables.fvar; const glyphs = b.readUInt16BE(tables.maxp + 4);
+  if (f === undefined) return `${glyphs} glyphs, no axes, ${'GPOS' in tables ? 'GPOS' : 'no GPOS'}`;
+  const a = f + b.readUInt16BE(f + 4); const n = b.readUInt16BE(f + 8); const s = b.readUInt16BE(f + 10);
+  return `${glyphs} glyphs, axes ` + Array.from({ length: n }, (_, i) => { const p = a + i * s; return b.toString('latin1', p, p + 4) + ' ' + [4, 8, 12].map((o) => b.readInt32BE(p + o) / 65536).join('/'); }).join(', ');
+};
+for (const subset of ['latin', 'latin-ext', 'cyrillic', 'cyrillic-ext', 'greek', 'vietnamese']) {
+  const font = await readFile(`${dir}/q1-${subset}.woff2`);
+  console.log(subset, font.length, await axes(font));
+  for (const [name, variationAxes] of [['pinned', { opsz: 72, wdth: 112, wght: 680 }], ['opsz-free', { wdth: 112, wght: 680 }]]) {
+    const all = await subsetFont(font, undefined, { targetFormat: 'woff2', keepAllGlyphs: true, variationAxes });
+    const again = await subsetFont(font, undefined, { targetFormat: 'woff2', keepAllGlyphs: true, variationAxes });
+    await writeFile(`${out}/${name}-${subset}.woff2`, all);
+    console.log('  ', name, all.length, all.equals(again) ? 'same twice' : 'DIFFERS', await axes(all));
+  }
+}
+for (const q of ['q0', 'q3']) console.log(q, 'latin', await axes(await readFile(`${dir}/${q}-latin.woff2`)));

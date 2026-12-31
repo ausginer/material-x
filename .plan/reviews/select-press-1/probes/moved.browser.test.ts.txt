@@ -1,0 +1,54 @@
+// Fourth recheck of #1020 at 8ed5947f2: a select that the page moves in the document while the pointer rests on it.
+import '../../src/select/option.ts';
+import '../../src/select/select.ts';
+import { it } from 'vitest';
+import { commands as c, server } from 'vitest/browser';
+const commands = c as any;
+const E = server.browser;
+const out: string[] = ['===== ' + E + ' ====='];
+const log = (...a: unknown[]) => { out.push(a.map((x) => (typeof x === 'string' ? x : JSON.stringify(x))).join(' ')); };
+const save = () => commands.writeFile('__probe__/moved-' + E + '.txt', out.join('\n') + '\n');
+const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
+type P = [number, number];
+const q = (s: string) => document.querySelector(s) as HTMLElement;
+const sel = () => q('mx-select') as HTMLElement & { disabled: boolean };
+const part = (s: string) => sel().shadowRoot!.querySelector<HTMLElement>(s)!;
+const isOpen = () => part('.menu').matches(':popover-open');
+const text = (): P => { const r = part('.input').getBoundingClientRect(); return [r.left + 10, r.top + r.height / 2]; };
+const arrow = (): P => { const r = part('.notched-outline').getBoundingClientRect(); return [r.right - 24, r.top + 28]; };
+const mid = (e: Element): P => { const r = e.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; };
+const OUT: P = [700, 500];
+const across = async (a: P, b: P) => { await commands.pointerPress(...a); await commands.pointerMove(...b, 2); await commands.pointerRelease(); await wait(20); };
+const O = '<mx-option value="1">One</mx-option><mx-option value="2">Two</mx-option><mx-option value="3">Three</mx-option>';
+const S = (attrs = '', extra = '') => '<mx-select id="s" value="1" ' + attrs + ' style="inline-size:240px">' + extra + O + '</mx-select>';
+let seen: string[] = [];
+const put = async (html: string) => { document.body.innerHTML = '<div style="position:fixed;left:100px;top:100px;display:grid;justify-items:start;gap:20px">' + html + '</div>'; seen = []; for (const t of ['pointerdown', 'pointerleave', 'pointerup', 'pointercancel', 'click', 'focusout']) sel().addEventListener(t, (e) => { const n = e.composedPath()[0] as Element; seen.push(t + '@' + (n === sel() ? 'HOST' : n.localName)); }); await wait(60); };
+const state = () => (isOpen() ? 'OPEN' : 'closed');
+
+const LABEL = '<label id="l"><span id="t" style="user-select:none;-webkit-user-select:none">Fruit</span>' + S() + '</label>';
+const keep = (e: Event) => e.preventDefault();
+const stop = (e: Event) => { if ((e.target as Element).id === 't') e.stopImmediatePropagation(); };
+const label = (): P => mid(q('#t'));
+/** Presses at the first point, moves through the others with the button held, and releases at the last. */
+const via = async (...points: P[]) => { const [from, ...rest] = points; await commands.pointerPress(...from!); for (const p of rest) await commands.pointerMove(...p, 2); await commands.pointerRelease(); await wait(20); };
+const report = async (title: string) => { log('## ' + title + ':', state(), seen.splice(0)); if (isOpen()) part('.menu').hidePopover(); await save(); };
+const drag = async (title: string) => { if (isOpen()) part('.menu').hidePopover(); const before = seen.splice(0); await via(label(), text()); log('## ' + title + ' | before:', before, '| the label text to the text:', state(), seen.splice(0)); if (isOpen()) part('.menu').hidePopover(); await save(); };
+const twice = async () => { await via(text(), text()); await wait(300); await via(text(), text()); await wait(300); };
+const again = async () => { const s = sel(); s.remove(); q('#l').append(s); await wait(80); };
+it('moved', { timeout: 200000 }, async () => {
+  for (const cancel of [false, true]) {
+    const n = cancel ? 'mousedown canceled on the label text, ' : 'nothing canceled, ';
+    const fresh = async () => { await put(LABEL); if (cancel) q('#t').addEventListener('mousedown', keep); };
+    await fresh(); await twice(); await drag(n + 'the select not moved');
+    await fresh(); await twice(); await again(); await drag(n + 'taken out and put back in one task after two presses');
+    await fresh(); await via(text(), text()); await again(); await drag(n + 'the same while its list is open, after one press');
+    await fresh(); await twice(); { const l = q('#l'); const p = l.parentElement!; l.remove(); p.append(l); await wait(80); } await drag(n + 'its label is taken out and put back with it');
+    await fresh(); await twice(); { const l = q('#l') as any; if (l.moveBefore) { l.moveBefore(sel(), null); await wait(80); await drag(n + 'moved by moveBefore()'); } else log('## no moveBefore()'); }
+    await fresh(); await twice(); await again(); await commands.pointerMove(...arrow(), 2); await wait(30); await commands.pointerMove(...OUT, 2); await wait(30); await drag(n + 'taken out and put back, and the pointer then moves on the select and leaves it');
+    await fresh(); await twice(); await again(); await commands.pointerMove(...OUT, 2); await wait(30); await drag(n + 'taken out and put back, and the pointer then leaves without a move on the select');
+    await fresh(); await via(text(), OUT); await again(); await drag(n + 'taken out and put back after a press that ended outside');
+  }
+  // The label's own press after it, which a user does more often than the drag.
+  await put(LABEL); await twice(); await again(); await via(label(), label()); log('## taken out and put back, then a press on the label text itself:', state());
+  await save();
+});

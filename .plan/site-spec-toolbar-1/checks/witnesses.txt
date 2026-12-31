@@ -1,0 +1,104 @@
+The witnesses of site-spec-toolbar-report.md, in Chromium, 2026-12-21, on ebdad94da: just test spec-page snapshot.node -t TB (import: -t TB1).
+
+== div ==
+     × should keep the focus on the toolbar's download across the upgrade, and leave the actions one tab stop, with the containers defined first
+     × should keep the focus on the toolbar's download across the upgrade, and leave the actions one tab stop, with the items defined first
+     × should hold the choice, Copy as Markdown, the download and Original on each page, in one toolbar
+     × should be a toolbar named Page tools, with a group named View in it
+     × should be one row at 1280px, with the choice at its start and the actions together at its end
+     × should wrap onto rows 8px apart at 360px, each from the toolbar's start, with every control whole
+     × should wrap onto rows 8px apart at 600px, each from the toolbar's start, with every control whole
+     × should wrap onto rows 8px apart at 840px, each from the toolbar's start, with every control whole
+     × should take Tab from the breadcrumbs to the choice, the actions and the article, one stop each
+     × should move from Copy as Markdown to the download and to Original with ArrowRight
+      Tests  10 failed | 12 passed | 150 skipped (172)
+exit 1
+
+== nowrap ==
+     × should wrap onto rows 8px apart at 360px, each from the toolbar's start, with every control whole
+     × should wrap onto rows 8px apart at 600px, each from the toolbar's start, with every control whole
+     × should wrap onto rows 8px apart at 840px, each from the toolbar's start, with every control whole
+     × should keep every control whole in the toolbar at 320px
+      Tests  4 failed | 18 passed | 150 skipped (172)
+exit 1
+
+== nospace ==
+     × should be one row at 1280px, with the choice at its start and the actions together at its end
+      Tests  1 failed | 21 passed | 150 skipped (172)
+exit 1
+
+== wrapped ==
+     × should take Tab from Copy as Markdown to the download and to Original, scripts off
+     × should keep the focus on the toolbar's download across the upgrade, and leave the actions one tab stop, with the containers defined first
+     × should keep the focus on the toolbar's download across the upgrade, and leave the actions one tab stop, with the items defined first
+     × should hold the choice, Copy as Markdown, the download and Original on each page, in one toolbar
+     × should be one row at 1280px, with the choice at its start and the actions together at its end
+     × should take Tab from the breadcrumbs to the choice, the actions and the article, one stop each
+     × should move from Copy as Markdown to the download and to Original with ArrowRight
+      Tests  7 failed | 15 passed | 150 skipped (172)
+exit 1
+
+== serializer ==
+     × should be a tab stop in each serialized root of the build
+     × should take Tab from Copy as Markdown to the download and to Original, scripts off
+     × should reach each link of the section bar with Tab, scripts off
+     × should keep the focus on the toolbar's download across the upgrade, and leave the actions one tab stop, with the containers defined first
+     × should keep the focus on the toolbar's download across the upgrade, and leave the actions one tab stop, with the items defined first
+      Tests  5 failed | 17 passed | 150 skipped (172)
+exit 1
+
+== undefinedpad ==
+     × should draw the section's elements on /spec/components/navigation-rail/ at 599px, off, as upgraded
+     × should draw the section's elements on /spec/components/navigation-rail/ at 599px, held, as upgraded
+     × should draw the section's elements on /spec/components/navigation-rail/ at 1280px, off, as upgraded
+     × should draw the section's elements on /spec/components/navigation-rail/ at 1280px, held, as upgraded
+      Tests  4 failed | 18 passed | 150 skipped (172)
+exit 1
+
+== import ==
+      Tests  no tests
+exit 1
+
+== import: the build's failure, first lines ==
+Error: The snapshot failed:
+spec/components/all-buttons/index.html: mx-docked-toolbar.spec-toolbar is still undefined
+spec/components/app-bars/index.html: mx-docked-toolbar.spec-toolbar is still undefined
+spec/components/badges/index.html: mx-docked-toolbar.spec-toolbar is still undefined
+
+The witnesses of TB2's added readings, in Chromium, 2026-12-22, on e561fc5f5 with the change of spec-page.node.test.ts: just test spec-page snapshot.node -t TB. Each mutation removes one declaration of .spec-toolbar in src/styles/spec.styles.css.
+
+== none ==
+      Tests  23 passed | 150 skipped (173)
+exit 0
+
+== radius: border-radius: 32px removed ==
+     × should round each corner of the toolbar by 32px at 1280px
+      Tests  1 failed | 22 passed | 150 skipped (173)
+expected (-) and received (+):
+-   "32px",
+-   "32px",
+-   "32px",
+-   "32px",
++   "0px",
++   "0px",
++   "0px",
++   "0px",
+exit 1
+
+== justify: justify-content: start removed ==
+     × should wrap onto rows 8px apart at 360px, each from the toolbar's start, with every control whole
+     × should wrap onto rows 8px apart at 600px, each from the toolbar's start, with every control whole
+     × should wrap onto rows 8px apart at 840px, each from the toolbar's start, with every control whole
+      Tests  3 failed | 20 passed | 150 skipped (173)
+expected (-) and received (+), at 360, 600 and 840px in turn:
+-       4,
++       51,
+-       4,
+-       4,
++       43,
++       43,
+-       4,
+-       4,
++       27,
++       27,
+exit 1

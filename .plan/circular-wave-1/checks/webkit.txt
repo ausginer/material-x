@@ -1,0 +1,35 @@
+WebKit 27.2, on 2026-12-24, at 3e6891cd3, whose progress-indicator source and tests are those of 458ef2d87.
+A shortened form of the probe: 2 rounds of each end state, 60 rounds of the row, without the variants that stall after the creation. The second run: in the first, the end states ran past their 120 s, and no round of the row was tied.
+"first" is the wave's troughs, in dp, at 20° and 60°, 1200 ms after the change. "later" is the same 800 ms after one more change, to 0.6, or to 0.06 in the last case.
+18.8 is the whole wave, and 22 is the flat ring. "t" has the begin times of the two <animate>s, and the SVG's time, in seconds, right after the change.
+"equal" counts the rounds in which both began at the same time, and "min" to "max" are the SVG's time at the change, in ms.
+
+ENDSTATES
+created at 0.5 (control, wave) | {"t":{"grow":0.00030700000934302807,"shrink":null,"now":0.008081000298261642},"first":[18.81,18.79],"later":[18.81,18.79]}
+created at 0.5 (control, wave) | {"t":{"grow":0.003918999806046486,"shrink":null,"now":0.004133000038564205},"first":[18.81,18.79],"later":[18.81,18.79]}
+connected at 0.05, 0.5 in the same task | {"t":{"grow":0.0024049999192357063,"shrink":0.00008499994874000549,"now":0.0025470000691711903},"first":[18.81,18.79],"later":[18.81,18.79]}
+connected at 0.05, 0.5 in the same task | {"t":{"grow":0.00028000003658235073,"shrink":0.0000730000901967287,"now":0.00036200007889419794},"first":[18.81,18.79],"later":[18.81,18.79]}
+connected at 0.05, 0.5 in a microtask | {"t":{"grow":0.0008239999879151583,"shrink":0.00006999995093792677,"now":0.0009369999170303345},"first":[18.81,18.79],"later":[18.81,18.79]}
+connected at 0.05, 0.5 in a microtask | {"t":{"grow":0.0003560000332072377,"shrink":0.00009300000965595245,"now":0.00045299995690584183},"first":[18.81,18.79],"later":[18.81,18.79]}
+connected at 0.05, 0.5 after 1 frame | {"t":{"grow":0.006292999722063541,"shrink":0.00011599995195865631,"now":0.006370999850332737},"first":[18.81,18.79],"later":[18.81,18.79]}
+connected at 0.05, 0.5 after 1 frame | {"t":{"grow":0.002439000178128481,"shrink":0.00005000003147870302,"now":0.002509000012651086},"first":[18.81,18.79],"later":[18.81,18.79]}
+connected at 0.05, 0.5 after 2 frames | {"t":{"grow":0.06269899755716324,"shrink":0.00007700000423938036,"now":0.06277699768543243},"first":[18.81,18.79],"later":[18.81,18.79]}
+connected at 0.05, 0.5 after 2 frames | {"t":{"grow":0.11292900145053864,"shrink":0.00018099998123943806,"now":0.11313199996948242},"first":[18.81,18.79],"later":[18.81,18.79]}
+connected at 0.05, 0.5 after 300 ms (control, wave) | {"t":{"grow":0.3566280007362366,"shrink":0.0034190001897513866,"now":0.3665280044078827},"first":[18.81,18.79],"later":[18.81,18.79]}
+connected at 0.05, 0.5 after 300 ms (control, wave) | {"t":{"grow":0.30113500356674194,"shrink":0.00008099991828203201,"now":0.30127599835395813},"first":[18.81,18.79],"later":[18.81,18.79]}
+connected flat at 0.5, wavy in the same task | {"t":{"grow":0.00019799999427050352,"shrink":0.00012700003571808338,"now":0.0002660000463947654},"first":[18.81,18.79],"later":[18.81,18.79]}
+connected flat at 0.5, wavy in the same task | {"t":{"grow":0.00014299992471933365,"shrink":0.00007999991066753864,"now":0.00020100001711398363},"first":[18.81,18.79],"later":[18.81,18.79]}
+connected bare, value 0.5 then wavy in the same task | {"t":{"grow":0.004378000274300575,"shrink":0.00013800000306218863,"now":0.0045380000956356525},"first":[18.81,18.79],"later":[18.81,18.79]}
+connected bare, value 0.5 then wavy in the same task | {"t":{"grow":0.0007530000293627381,"shrink":0.00011600006837397814,"now":0.0008750000270083547},"first":[18.81,18.79],"later":[18.81,18.79]}
+drawn at 0.5, 0.97 and 0.5 in one task | {"t":{"grow":0.3084680140018463,"shrink":0.30817100405693054,"now":0.30861398577690125},"first":[18.81,18.79],"later":[18.81,18.79]}
+drawn at 0.5, 0.97 and 0.5 in one task | {"t":{"grow":0.00006500002928078175,"shrink":0.30228298902511597,"now":0.3026370108127594},"first":[18.81,18.79],"later":[18.81,18.79]}
+drawn at 0.5, 0.05 in the same task as connection (flat expected) | {"t":{"grow":0.000139000010676682,"shrink":0.00036100007127970457,"now":0.0004990000743418932},"first":[21.95,null],"later":[21.97,null]}
+drawn at 0.5, 0.05 in the same task as connection (flat expected) | {"t":{"grow":0.000050999922677874565,"shrink":0.0002479999093338847,"now":0.0003239999059587717},"first":[21.95,null],"later":[21.97,null]}
+END
+
+ROWSEQ
+2 frames, no stall | {"N":60,"equal":0,"min":41,"p10":92,"median":129,"max":235,"rowReads":[]}
+2 frames, 60 ms stall before creation | {"N":60,"equal":0,"min":62,"p10":81,"median":107,"max":193,"rowReads":[]}
+2 frames, idle 300 ms before | {"N":60,"equal":0,"min":47,"p10":54,"median":81,"max":738,"rowReads":[]}
+1 frame, no stall | {"N":60,"equal":0,"min":20,"p10":39,"median":57,"max":167,"rowReads":[]}
+ROWEND

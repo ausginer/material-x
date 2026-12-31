@@ -1,0 +1,193 @@
+Each mutation alone, at 7051f05ba, whose source is that of 03d07e52d. spring.ts by spring.browser.test.ts in
+the three engines. S1 to S8 are the implementer's, written again, and R1 to R3 are the review's.
+
+== S1 startTogether only calls the callback
+-- chromium
+  × should keep the value and the animation of a spring until the callback returns
+  × should start the springs of an inner startTogether with the outer one
+  × should update the style at most 5 times for 40 springs on 40 elements
+      Tests  3 failed | 65 passed (68)
+-- firefox
+  × should keep the value and the animation of a spring until the callback returns
+  × should start the springs of an inner startTogether with the outer one
+      Tests  2 failed | 65 passed | 1 skipped (68)
+-- webkit
+  × should keep the value and the animation of a spring until the callback returns
+  × should start the springs of an inner startTogether with the outer one
+      Tests  2 failed | 65 passed | 1 skipped (68)
+
+== S2 a spring keeps its first place
+-- chromium
+  × should show the spring of one property that was called last
+      Tests  1 failed | 67 passed (68)
+-- firefox
+  × should show the spring of one property that was called last
+      Tests  1 failed | 66 passed | 1 skipped (68)
+-- webkit
+  × should show the spring of one property that was called last
+      Tests  1 failed | 66 passed | 1 skipped (68)
+
+== S3 a waiting spring reads its replaced animation
+-- chromium
+  × should give the values of calls one after another for set and then to
+  × should give the values of calls one after another for two calls of to, the first with a velocity
+  × should give the values of calls one after another for two calls of to on a spring interrupted at 60 ms
+  × should start a spring that is set and then moved at the set value
+      Tests  4 failed | 64 passed (68)
+-- firefox
+  × should give the values of calls one after another for set and then to
+  × should give the values of calls one after another for two calls of to, the first with a velocity
+  × should give the values of calls one after another for two calls of to on a spring interrupted at 60 ms
+  × should start a spring that is set and then moved at the set value
+      Tests  4 failed | 63 passed | 1 skipped (68)
+-- webkit
+  × should give the values of calls one after another for set and then to
+  × should give the values of calls one after another for two calls of to, the first with a velocity
+  × should give the values of calls one after another for two calls of to on a spring interrupted at 60 ms
+  × should start a spring that is set and then moved at the set value
+      Tests  4 failed | 63 passed | 1 skipped (68)
+
+== S4 no finally
+-- chromium
+  × should start the springs that moved before the callback throws, and throw its error
+      Tests  1 failed | 67 passed (68)
+-- firefox
+  × should start the springs that moved before the callback throws, and throw its error
+      Tests  1 failed | 66 passed | 1 skipped (68)
+-- webkit
+  × should start the springs that moved before the callback throws, and throw its error
+      Tests  1 failed | 66 passed | 1 skipped (68)
+
+== S5 an inner call starts its own
+-- chromium
+  × should start the springs of an inner startTogether with the outer one
+      Tests  1 failed | 67 passed (68)
+-- firefox
+  × should start the springs of an inner startTogether with the outer one
+      Tests  1 failed | 66 passed | 1 skipped (68)
+-- webkit
+  × should start the springs of an inner startTogether with the outer one
+      Tests  1 failed | 66 passed | 1 skipped (68)
+
+== S6 the state changes only at the start
+-- chromium
+  × should give the values of calls one after another for set and then to
+  × should give the values of calls one after another for two calls of to, the first with a velocity
+  × should give the values of calls one after another for two calls of to on a spring interrupted at 60 ms
+  × should start a spring that is set and then moved at the set value
+      Tests  4 failed | 64 passed (68)
+-- firefox
+  × should give the values of calls one after another for set and then to
+  × should give the values of calls one after another for two calls of to, the first with a velocity
+  × should give the values of calls one after another for two calls of to on a spring interrupted at 60 ms
+  × should start a spring that is set and then moved at the set value
+      Tests  4 failed | 63 passed | 1 skipped (68)
+-- webkit
+  × should give the values of calls one after another for set and then to
+  × should give the values of calls one after another for two calls of to, the first with a velocity
+  × should give the values of calls one after another for two calls of to on a spring interrupted at 60 ms
+  × should start a spring that is set and then moved at the set value
+      Tests  4 failed | 63 passed | 1 skipped (68)
+
+== S7 animation is undefined
+-- chromium
+  × should be the animation that to made
+  × should be the animation that set made
+  × should keep the value and the animation of a spring until the callback returns
+      Tests  3 failed | 65 passed (68)
+-- firefox
+  × should be the animation that to made
+  × should be the animation that set made
+  × should keep the value and the animation of a spring until the callback returns
+      Tests  3 failed | 64 passed | 1 skipped (68)
+-- webkit
+  × should be the animation that to made
+  × should be the animation that set made
+  × should keep the value and the animation of a spring until the callback returns
+      Tests  3 failed | 64 passed | 1 skipped (68)
+
+== S8 the scope never ends
+-- chromium
+  × should give the values of calls one after another from rest
+  × should give the values of calls one after another from a spring interrupted at 60 ms
+  × should give the values of calls one after another for set and then to
+  × should give the values of calls one after another for two calls of to, the first with a velocity
+  × should give the values of calls one after another for two calls of to on a spring interrupted at 60 ms
+  × should start a spring that is set and then moved at the set value
+  × should show the spring of one property that was called last
+  × should keep the value and the animation of a spring until the callback returns
+  × should start the springs of an inner startTogether with the outer one
+  × should start the springs that moved before the callback throws, and throw its error
+  × should leave a call after it to start at once
+      Tests  11 failed | 57 passed (68)
+-- firefox
+  × should give the values of calls one after another from rest
+  × should give the values of calls one after another from a spring interrupted at 60 ms
+  × should give the values of calls one after another for set and then to
+  × should give the values of calls one after another for two calls of to, the first with a velocity
+  × should give the values of calls one after another for two calls of to on a spring interrupted at 60 ms
+  × should start a spring that is set and then moved at the set value
+  × should show the spring of one property that was called last
+  × should keep the value and the animation of a spring until the callback returns
+  × should start the springs of an inner startTogether with the outer one
+  × should start the springs that moved before the callback throws, and throw its error
+  × should leave a call after it to start at once
+      Tests  11 failed | 56 passed | 1 skipped (68)
+-- webkit
+  × should give the values of calls one after another from rest
+  × should give the values of calls one after another from a spring interrupted at 60 ms
+  × should give the values of calls one after another for set and then to
+  × should give the values of calls one after another for two calls of to, the first with a velocity
+  × should give the values of calls one after another for two calls of to on a spring interrupted at 60 ms
+  × should start a spring that is set and then moved at the set value
+  × should show the spring of one property that was called last
+  × should keep the value and the animation of a spring until the callback returns
+  × should start the springs of an inner startTogether with the outer one
+  × should start the springs that moved before the callback throws, and throw its error
+  × should leave a call after it to start at once
+      Tests  11 failed | 56 passed | 1 skipped (68)
+
+== R1 every covered call makes an Animation
+-- chromium
+      Tests  68 passed (68)
+-- firefox
+      Tests  67 passed | 1 skipped (68)
+-- webkit
+      Tests  67 passed | 1 skipped (68)
+
+== R2 the error is swallowed
+-- chromium
+  × should start the springs that moved before the callback throws, and throw its error
+      Tests  1 failed | 67 passed (68)
+-- firefox
+  × should start the springs that moved before the callback throws, and throw its error
+      Tests  1 failed | 66 passed | 1 skipped (68)
+-- webkit
+  × should start the springs that moved before the callback throws, and throw its error
+      Tests  1 failed | 66 passed | 1 skipped (68)
+
+== R3 a covered call keeps the start of the calls before it only in position
+-- chromium
+  × should give the values of calls one after another for two calls of to, the first with a velocity
+  × should give the values of calls one after another for two calls of to on a spring interrupted at 60 ms
+      Tests  2 failed | 66 passed (68)
+-- firefox
+  × should give the values of calls one after another for two calls of to, the first with a velocity
+  × should give the values of calls one after another for two calls of to on a spring interrupted at 60 ms
+      Tests  2 failed | 65 passed | 1 skipped (68)
+-- webkit
+  × should give the values of calls one after another for two calls of to, the first with a velocity
+  × should give the values of calls one after another for two calls of to on a spring interrupted at 60 ms
+      Tests  2 failed | 65 passed | 1 skipped (68)
+
+R1 with the review's probe sequences.browser.test.ts: "Animations made: one for each covered spring" fails in
+Chromium, Firefox and WebKit, 1 of 8 in each. Unmutated, 8 of 8 pass in each.
+
+== press.ts, by button-group-press-styles.browser.test.ts, in Chromium, the one engine that has the count
+-- P1 no scope at the start of a press
+  × should update the style once in the keydown of Space that presses it
+-- P2 no scope at its end
+  × should update the style once in the pointerup that releases it
+-- P3 no scope at the disconnection
+  × should update the style once when it leaves the document pressed
+Each: 1 failed | 2 passed (3). Unmutated: 3 passed (3).

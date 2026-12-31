@@ -66,7 +66,11 @@ describe.skipIf(ENGINE === 'firefox')('PC1: the first frame', () => {
       const paints: number[] = [];
 
       // The first page is a load, and the others are steps from a page.
-      for (const path of ['spec/', 'roadmap/', 'components/']) {
+      for (const path of [
+        'material-x/spec/',
+        'roadmap/',
+        'material-x/components/',
+      ]) {
         // oxlint-disable-next-line no-await-in-loop -- one page after another
         paints.push(await readFirstPaint(page, `${server.url}${path}`));
       }
@@ -195,7 +199,7 @@ async function goAndReturn(
 ): Promise<Reveal[]> {
   const page = await context.newPage();
 
-  await page.goto(`${url}components/`);
+  await page.goto(`${url}material-x/components/`);
   await page
     .locator('.frame > mx-navigation-rail > mx-navigation-item[href$="/spec/"]')
     .click();

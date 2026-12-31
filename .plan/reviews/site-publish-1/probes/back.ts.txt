@@ -1,0 +1,15 @@
+
+import { createRequire } from 'node:module';
+import { servePages } from './pages-server.ts';
+const require = createRequire('/workspaces/worktrees/r/package.json'); const pw = require('playwright');
+const { port } = await servePages(process.argv[2]!, '/tmp/claude-1000/s/466461883500/scratchpad'); const O='https://ausginer.github.io/material-x/';
+const browser = await pw.chromium.launch({channel:'chromium',args:['--host-resolver-rules=MAP ausginer.github.io 127.0.0.1:'+port,'--ignore-certificate-errors']});
+for (const [via,a] of [['redirect','?path=/docs/reference-api--docs'],['redirect','?path=/docs/reference-api--docs#x'],['direct','storybook/?path=/docs/reference-api--docs#x'],['direct','storybook/?path=/docs/button-regular--docs#x'],['redirect','?path=/docs/button-regular--docs#x'],['redirect','?path=/story/STORY&full=1'],['redirect','?path=/story/STORY&args=disabled:!true']] as const) {
+  const c=await browser.newContext({ignoreHTTPSErrors:true}); const page=await c.newPage(); await page.goto(O+'components/');
+  const story = a.includes('STORY') ? await page.evaluate(async()=>Object.values((await (await fetch('/material-x/storybook/index.json')).json()).entries).find((e:any)=>e.type==='story'&&e.id.startsWith('button-regular')) as any) : null;
+  await page.evaluate((u:string)=>{location.href=u;},O+a.replace('STORY',story?.id)); await page.waitForURL('**/storybook/**'); const seen=[page.url()]; page.on('framenavigated',(f:any)=>{ if(f===page.mainFrame()) seen.push(f.url()); });
+  await page.waitForTimeout(12000); const len=await page.evaluate(()=>history.length);
+  const kids=await page.evaluate(()=>{const f=document.querySelector('iframe#storybook-preview-iframe') as any;return f?.contentDocument.body.className.slice(0,60)+' '+(f?.contentDocument.querySelector('#storybook-root')?.childElementCount)+' '+(f?.contentDocument.querySelector('#storybook-docs h1')?.textContent)});
+  await page.goBack().catch(()=>{}); await page.waitForTimeout(500); console.log(JSON.stringify({via,a,story:story?.id,len,seen,kids,back:page.url()})); await c.close();
+}
+await browser.close(); process.exit(0);

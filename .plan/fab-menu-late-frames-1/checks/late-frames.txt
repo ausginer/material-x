@@ -1,0 +1,193 @@
+The FAB menu's rows while the browser draws no frame (#1280), 2026-12-30.
+Playwright's WebKit on Linux, 12 cores, in the development container. The sources and the tests are those of c55101975, whose
+fab-menu directories are the same as those of 4852842dc, where the row failed in verify.
+
+Run: save ../probes/withhold-frames.mjs.txt as an .mjs file outside the repository, then
+  node <file>.mjs <worktree> --project browser/material-x/webkit <test file> [-t <title>]
+It stops WebKit's UI process, which gives the page its frames, when a test asks for it. The page's own process runs on.
+
+1. Closings by an item's click that opens a modal dialog: ../probes/closings.browser.test.ts.txt, copied into
+   packages/material-x/tests/fab-menu/. Load 36.37 at the start.
+   Each line is one closing: whether vi.waitFor passed within the limit, after how many ms and polls, and the last poll that
+   didn't find the FAB menu closed, with the frames that had come since the wait began and the opacity of the two icons.
+   The last word is whether the FAB menu closed in the end.
+   "no frame for": the pause starts with the wait. "busy": the page's thread is busy, and the frames aren't withheld.
+
+## undisturbed, limit 1000
+pass after 493 polls 10 | last reading that isn't closed: at 440 frames 2 layer true icons 1 0 | closes
+pass after 490 polls 10 | last reading that isn't closed: at 430 frames 2 layer true icons 1 0 | closes
+pass after 492 polls 10 | last reading that isn't closed: at 439 frames 3 layer true icons 1 0 | closes
+pass after 435 polls 9 | last reading that isn't closed: at 383 frames 3 layer true icons 1 0 | closes
+pass after 419 polls 9 | last reading that isn't closed: at 365 frames 4 layer true icons 1 0 | closes
+pass after 460 polls 10 | last reading that isn't closed: at 408 frames 5 layer true icons 1 0 | closes
+pass after 465 polls 10 | last reading that isn't closed: at 412 frames 3 layer true icons 1 0 | closes
+pass after 468 polls 10 | last reading that isn't closed: at 414 frames 2 layer true icons 1 0 | closes
+pass after 295 polls 6 | last reading that isn't closed: at 245 frames 1 layer true icons 1 0 | closes
+pass after 489 polls 10 | last reading that isn't closed: at 433 frames 2 layer true icons 1 0 | closes
+pass after 423 polls 9 | last reading that isn't closed: at 372 frames 1 layer true icons 1 0 | closes
+pass after 434 polls 9 | last reading that isn't closed: at 372 frames 2 layer true icons 1 0 | closes
+pass after 464 polls 10 | last reading that isn't closed: at 411 frames 8 layer true icons 1 0 | closes
+pass after 429 polls 9 | last reading that isn't closed: at 377 frames 7 layer true icons 1 0 | closes
+pass after 464 polls 10 | last reading that isn't closed: at 411 frames 7 layer true icons 1 0 | closes
+pass after 419 polls 9 | last reading that isn't closed: at 365 frames 4 layer true icons 1 0 | closes
+pass after 418 polls 9 | last reading that isn't closed: at 355 frames 3 layer true icons 1 0 | closes
+pass after 420 polls 9 | last reading that isn't closed: at 362 frames 5 layer true icons 1 0 | closes
+pass after 465 polls 10 | last reading that isn't closed: at 412 frames 4 layer true icons 1 0 | closes
+pass after 466 polls 10 | last reading that isn't closed: at 413 frames 4 layer true icons 1 0 | closes
+pass after 524 polls 11 | last reading that isn't closed: at 472 frames 2 layer true icons 1 0 | closes
+pass after 451 polls 9 | last reading that isn't closed: at 397 frames 2 layer true icons 1 0 | closes
+pass after 426 polls 9 | last reading that isn't closed: at 373 frames 2 layer true icons 1 0 | closes
+pass after 419 polls 9 | last reading that isn't closed: at 366 frames 3 layer true icons 1 0 | closes
+pass after 428 polls 9 | last reading that isn't closed: at 375 frames 3 layer true icons 1 0 | closes
+pass after 458 polls 9 | last reading that isn't closed: at 406 frames 1 layer true icons 1 0 | closes
+pass after 417 polls 9 | last reading that isn't closed: at 364 frames 4 layer true icons 1 0 | closes
+pass after 458 polls 10 | last reading that isn't closed: at 405 frames 3 layer true icons 1 0 | closes
+pass after 465 polls 10 | last reading that isn't closed: at 412 frames 2 layer true icons 1 0 | closes
+pass after 453 polls 9 | last reading that isn't closed: at 400 frames 2 layer true icons 1 0 | closes
+pass after 424 polls 9 | last reading that isn't closed: at 372 frames 3 layer true icons 1 0 | closes
+pass after 322 polls 7 | last reading that isn't closed: at 269 frames 3 layer true icons 1 0 | closes
+pass after 466 polls 9 | last reading that isn't closed: at 414 frames 4 layer true icons 1 0 | closes
+pass after 470 polls 10 | last reading that isn't closed: at 417 frames 4 layer true icons 1 0 | closes
+pass after 528 polls 10 | last reading that isn't closed: at 473 frames 4 layer true icons 1 0 | closes
+pass after 454 polls 9 | last reading that isn't closed: at 393 frames 4 layer true icons 1 0 | closes
+pass after 311 polls 7 | last reading that isn't closed: at 260 frames 1 layer true icons 1 0 | closes
+pass after 464 polls 10 | last reading that isn't closed: at 410 frames 2 layer true icons 1 0 | closes
+pass after 424 polls 9 | last reading that isn't closed: at 369 frames 2 layer true icons 1 0 | closes
+pass after 450 polls 9 | last reading that isn't closed: at 393 frames 3 layer true icons 1 0 | closes
+pass after 466 polls 9 | last reading that isn't closed: at 398 frames 2 layer true icons 1 0 | closes
+pass after 400 polls 8 | last reading that isn't closed: at 337 frames 1 layer true icons 1 0 | closes
+pass after 444 polls 9 | last reading that isn't closed: at 384 frames 2 layer true icons 1 0 | closes
+pass after 482 polls 10 | last reading that isn't closed: at 429 frames 3 layer true icons 1 0 | closes
+pass after 442 polls 9 | last reading that isn't closed: at 390 frames 4 layer true icons 1 0 | closes
+pass after 465 polls 10 | last reading that isn't closed: at 412 frames 4 layer true icons 1 0 | closes
+pass after 429 polls 9 | last reading that isn't closed: at 375 frames 4 layer true icons 1 0 | closes
+pass after 473 polls 10 | last reading that isn't closed: at 420 frames 5 layer true icons 1 0 | closes
+pass after 469 polls 10 | last reading that isn't closed: at 417 frames 3 layer true icons 1 0 | closes
+pass after 410 polls 9 | last reading that isn't closed: at 358 frames 3 layer true icons 1 0 | closes
+pass after 444 polls 9 | last reading that isn't closed: at 386 frames 4 layer true icons 1 0 | closes
+pass after 319 polls 7 | last reading that isn't closed: at 268 frames 2 layer true icons 1 0 | closes
+pass after 418 polls 9 | last reading that isn't closed: at 353 frames 2 layer true icons 1 0 | closes
+pass after 632 polls 13 | last reading that isn't closed: at 581 frames 2 layer true icons 1 0 | closes
+pass after 435 polls 9 | last reading that isn't closed: at 381 frames 5 layer true icons 1 0 | closes
+pass after 443 polls 9 | last reading that isn't closed: at 385 frames 3 layer true icons 1 0 | closes
+pass after 333 polls 7 | last reading that isn't closed: at 277 frames 4 layer true icons 1 0 | closes
+pass after 419 polls 9 | last reading that isn't closed: at 366 frames 6 layer true icons 1 0 | closes
+pass after 467 polls 10 | last reading that isn't closed: at 415 frames 2 layer true icons 1 0 | closes
+pass after 421 polls 9 | last reading that isn't closed: at 365 frames 4 layer true icons 1 0 | closes
+## no frame for 500, limit 1000
+pass after 778 polls 16 | last reading that isn't closed: at 725 frames 1 layer true icons 0.996415 0.003585 | closes
+pass after 701 polls 13 | last reading that isn't closed: at 608 frames 1 layer true icons 0.937723 0.062277 | closes
+pass after 778 polls 15 | last reading that isn't closed: at 727 frames 1 layer true icons 1 0 | closes
+pass after 760 polls 15 | last reading that isn't closed: at 696 frames 1 layer true icons 1 0 | closes
+pass after 690 polls 13 | last reading that isn't closed: at 570 frames 1 layer true icons 0.990496 0.009504 | closes
+pass after 706 polls 14 | last reading that isn't closed: at 651 frames 1 layer true icons 0.987591 0.012409 | closes
+## no frame for 900, limit 1000
+FAIL after 1017 polls 19 | last reading that isn't closed: at 956 frames 1 layer true icons 0.985625 0.014375 | closes
+pass after 1085 polls 20 | last reading that isn't closed: at 935 frames 1 layer true icons 0.970732 0.029268 | closes
+FAIL after 1011 polls 20 | last reading that isn't closed: at 998 frames 1 layer true icons 1 0 | closes
+FAIL after 1005 polls 19 | last reading that isn't closed: at 957 frames 1 layer true icons 0.99566 0.00434 | closes
+FAIL after 1007 polls 19 | last reading that isn't closed: at 955 frames 1 layer true icons 0.970732 0.029268 | closes
+FAIL after 1002 polls 20 | last reading that isn't closed: at 980 frames 1 layer true icons 0.974143 0.025857 | closes
+## no frame for 1500, limit 1000
+FAIL after 1002 polls 20 | last reading that isn't closed: at 990 frames 1 layer true icons 0.902055 0.097945 | closes
+FAIL after 1007 polls 20 | last reading that isn't closed: at 1007 frames 1 layer true icons 1 0 | closes
+FAIL after 1007 polls 19 | last reading that isn't closed: at 958 frames 1 layer true icons 0.989043 0.010957 | closes
+FAIL after 1002 polls 20 | last reading that isn't closed: at 991 frames 1 layer true icons 0.995283 0.004717 | closes
+FAIL after 1003 polls 19 | last reading that isn't closed: at 952 frames 1 layer true icons 0.90536 0.09464 | closes
+FAIL after 1005 polls 19 | last reading that isn't closed: at 964 frames 1 layer true icons 1 0 | closes
+## no frame for 1500, limit 10000
+pass after 1619 polls 32 | last reading that isn't closed: at 1564 frames 1 layer true icons 0.888832 0.111168 | closes
+pass after 1747 polls 34 | last reading that isn't closed: at 1695 frames 0 layer true icons 0.983391 0.016609 | closes
+pass after 1697 polls 33 | last reading that isn't closed: at 1644 frames 1 layer true icons 0.958694 0.041306 | closes
+pass after 1692 polls 33 | last reading that isn't closed: at 1640 frames 1 layer true icons 0.991077 0.008923 | closes
+pass after 1702 polls 33 | last reading that isn't closed: at 1649 frames 1 layer true icons 0.9873 0.0127 | closes
+pass after 1793 polls 35 | last reading that isn't closed: at 1739 frames 1 layer true icons 0.998113 0.001887 | closes
+## busy for 600 from 0, limit 1000
+pass after 651 polls 2 | last reading that isn't closed: at 0 frames 0 layer true icons 0.99717 0.001698 | closes
+pass after 626 polls 2 | last reading that isn't closed: at 0 frames 0 layer true icons 0 1 | closes
+pass after 610 polls 2 | last reading that isn't closed: at 0 frames 0 layer true icons 0 1 | closes
+pass after 614 polls 2 | last reading that isn't closed: at 0 frames 0 layer true icons 0 1 | closes
+pass after 614 polls 2 | last reading that isn't closed: at 0 frames 0 layer true icons 0 1 | closes
+## busy for 600 from 60, limit 1000
+pass after 668 polls 3 | last reading that isn't closed: at 52 frames 0 layer true icons 0 1 | closes
+pass after 672 polls 3 | last reading that isn't closed: at 53 frames 0 layer true icons 0 1 | closes
+pass after 667 polls 3 | last reading that isn't closed: at 52 frames 0 layer true icons 0 1 | closes
+pass after 667 polls 3 | last reading that isn't closed: at 54 frames 0 layer true icons 0 1 | closes
+pass after 664 polls 2 | last reading that isn't closed: at 0 frames 0 layer true icons 1 0 | closes
+## busy for 900 from 0, limit 1000
+pass after 912 polls 2 | last reading that isn't closed: at 0 frames 0 layer true icons 0 1 | closes
+pass after 917 polls 2 | last reading that isn't closed: at 1 frames 0 layer true icons 0 1 | closes
+pass after 922 polls 2 | last reading that isn't closed: at 1 frames 0 layer true icons 0 1 | closes
+pass after 937 polls 2 | last reading that isn't closed: at 0 frames 0 layer true icons 0.985625 0.014375 | closes
+pass after 909 polls 2 | last reading that isn't closed: at 0 frames 0 layer true icons 0 1 | closes
+## busy for 900 from 60, limit 1000
+pass after 968 polls 3 | last reading that isn't closed: at 57 frames 0 layer true icons 0 1 | closes
+pass after 969 polls 3 | last reading that isn't closed: at 51 frames 0 layer true icons 0 1 | closes
+pass after 968 polls 3 | last reading that isn't closed: at 52 frames 0 layer true icons 0 1 | closes
+pass after 965 polls 3 | last reading that isn't closed: at 54 frames 0 layer true icons 0 1 | closes
+pass after 965 polls 3 | last reading that isn't closed: at 51 frames 0 layer true icons 0 1 | closes
+## busy for 1200 from 0, limit 1000
+pass after 1215 polls 2 | last reading that isn't closed: at 1 frames 0 layer true icons 0 1 | closes
+pass after 1208 polls 2 | last reading that isn't closed: at 0 frames 0 layer true icons 0 1 | closes
+pass after 1214 polls 2 | last reading that isn't closed: at 0 frames 0 layer true icons 0 1 | closes
+pass after 1210 polls 2 | last reading that isn't closed: at 0 frames 0 layer true icons 0 1 | closes
+pass after 1214 polls 2 | last reading that isn't closed: at 0 frames 0 layer true icons 0 1 | closes
+## busy for 1200 from 60, limit 1000
+pass after 1267 polls 3 | last reading that isn't closed: at 51 frames 0 layer true icons 0 1 | closes
+pass after 1266 polls 3 | last reading that isn't closed: at 54 frames 0 layer true icons 0 1 | closes
+pass after 1276 polls 3 | last reading that isn't closed: at 51 frames 0 layer true icons 0 1 | closes
+pass after 1270 polls 3 | last reading that isn't closed: at 57 frames 0 layer true icons 0 1 | closes
+pass after 1268 polls 3 | last reading that isn't closed: at 52 frames 0 layer true icons 0 1 | closes
+## busy tasks of 250, limit 1000
+pass after 524 polls 3 | last reading that isn't closed: at 265 frames 1 layer true icons 1 0 | closes
+pass after 538 polls 3 | last reading that isn't closed: at 269 frames 1 layer true icons 1 0 | closes
+pass after 526 polls 3 | last reading that isn't closed: at 268 frames 1 layer true icons 1 0 | closes
+pass after 288 polls 2 | last reading that isn't closed: at 0 frames 0 layer true icons 0.986741 0.013258 | closes
+pass after 529 polls 3 | last reading that isn't closed: at 272 frames 1 layer true icons 1 0 | closes
+## busy tasks of 500, limit 1000
+pass after 515 polls 2 | last reading that isn't closed: at 0 frames 0 layer true icons 0 1 | closes
+pass after 519 polls 2 | last reading that isn't closed: at 0 frames 0 layer true icons 0 1 | closes
+pass after 524 polls 2 | last reading that isn't closed: at 1 frames 0 layer true icons 0 1 | closes
+pass after 531 polls 2 | last reading that isn't closed: at 0 frames 0 layer true icons 0.974143 0.025857 | closes
+pass after 515 polls 2 | last reading that isn't closed: at 0 frames 0 layer true icons 0 1 | closes
+
+2. The eleven rows of packages/material-x/tests/fab-menu/fab-menu.browser.test.ts. ✓ passes, × fails.
+
+2.1 ../probes/withhold-in-rows.patch.txt applied: no frame for 1.5 s from the start of each wait, and the default limit of 1 s. Load 26.93 and 36.47.
+× mx-fab-menu and a dialog > should be closed under a dialog that opens and after it by showModal() in an item's click, and open by the next press 2041ms
+× mx-fab-menu and a dialog > should be closed under a dialog that opens and after it by show() in an item's click, and open by the next press 1985ms
+× mx-fab-menu and a dialog > should be closed under a dialog that opens and after it by showModal() in a script, and open by the next press 1822ms
+× mx-fab-menu and a dialog > should be closed under a dialog that opens and after it by showModal() in an item's click under reduced motion 2520ms
+× mx-fab-menu and a dialog > should be closed under a dialog that opens and after it by show() in an item's click under reduced motion 1887ms
+× mx-fab-menu and a dialog > should be closed under a dialog that opens and after it by showModal() in a script under reduced motion 1875ms
+× mx-fab-menu and a dialog > should be closed in a modal dialog that closes over the open FAB menu and opens again 1470ms
+× mx-fab-menu motion > should end by itself 2314ms
+× mx-fab-menu motion > should end when it closes before a frame has drawn it 1605ms
+× mx-fab-menu motion > should keep the state layer of a pointer that rests on the button in every frame by a press 4320ms
+× mx-fab-menu motion > should keep the state layer of a pointer that rests on the button in every frame by the keyboard 3549ms
+
+2.2 The same, with { timeout: 10_000 } as the last argument of the four waits that the patch marks. Load 26.78 and 31.70.
+✓ mx-fab-menu and a dialog > should be closed under a dialog that opens and after it by showModal() in an item's click, and open by the next press 4015ms
+✓ mx-fab-menu and a dialog > should be closed under a dialog that opens and after it by show() in an item's click, and open by the next press 3501ms
+✓ mx-fab-menu and a dialog > should be closed under a dialog that opens and after it by showModal() in a script, and open by the next press 3514ms
+✓ mx-fab-menu and a dialog > should be closed under a dialog that opens and after it by showModal() in an item's click under reduced motion 4301ms
+✓ mx-fab-menu and a dialog > should be closed under a dialog that opens and after it by show() in an item's click under reduced motion 3966ms
+✓ mx-fab-menu and a dialog > should be closed under a dialog that opens and after it by showModal() in a script under reduced motion 4068ms
+✓ mx-fab-menu and a dialog > should be closed in a modal dialog that closes over the open FAB menu and opens again 2153ms
+✓ mx-fab-menu motion > should end by itself 2429ms
+✓ mx-fab-menu motion > should end when it closes before a frame has drawn it 1718ms
+✓ mx-fab-menu motion > should keep the state layer of a pointer that rests on the button in every frame by a press 3541ms
+✓ mx-fab-menu motion > should keep the state layer of a pointer that rests on the button in every frame by the keyboard 3438ms
+
+2.3 Without a pause, with that limit, and with ../probes/layer-never-hidden.patch.txt applied. Load 28.37 and 32.90.
+× mx-fab-menu and a dialog > should be closed under a dialog that opens and after it by showModal() in an item's click, and open by the next press 11833ms
+× mx-fab-menu and a dialog > should be closed under a dialog that opens and after it by show() in an item's click, and open by the next press 10977ms
+× mx-fab-menu and a dialog > should be closed under a dialog that opens and after it by showModal() in a script, and open by the next press 10609ms
+× mx-fab-menu and a dialog > should be closed under a dialog that opens and after it by showModal() in an item's click under reduced motion 10858ms
+× mx-fab-menu and a dialog > should be closed under a dialog that opens and after it by show() in an item's click under reduced motion 10645ms
+× mx-fab-menu and a dialog > should be closed under a dialog that opens and after it by showModal() in a script under reduced motion 10480ms
+× mx-fab-menu and a dialog > should be closed in a modal dialog that closes over the open FAB menu and opens again 10680ms
+× mx-fab-menu motion > should end by itself 11165ms
+× mx-fab-menu motion > should end when it closes before a frame has drawn it 10205ms
+× mx-fab-menu motion > should keep the state layer of a pointer that rests on the button in every frame by a press 10816ms
+× mx-fab-menu motion > should keep the state layer of a pointer that rests on the button in every frame by the keyboard 10628ms

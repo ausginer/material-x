@@ -1,0 +1,82 @@
+# The short recheck of #1241 at a205bbef8, 2026-12-30 (probes/recheck-2.mjs), on 12 cores with a load of about 26 from other work at the start
+
+# The tabs' three behavior files, step suites
+
+== chromium, unmutated
+Tests  193 passed (193)
+
+== firefox, unmutated
+Tests  186 passed | 7 skipped (193)
+
+== webkit, unmutated
+Tests  181 passed | 12 skipped (193)
+
+# With each nextFrame() of packages/material-x/tests/browser.ts 500ms late, step late
+
+== chromium, the motion file, each nextFrame() 500ms late
+Tests  77 passed (77)
+
+== chromium, the new rows of the first frame, each nextFrame() 500ms late
+Tests  6 passed | 100 skipped (106)
+
+== chromium, #1274's two rows as at 22d49fb15, each nextFrame() 500ms late
+Tests  2 passed | 75 skipped (77)
+
+== firefox, the motion file, each nextFrame() 500ms late
+Tests  77 passed (77)
+
+== firefox, the new rows of the first frame, each nextFrame() 500ms late
+Tests  6 passed | 100 skipped (106)
+
+== firefox, #1274's two rows as at 22d49fb15, each nextFrame() 500ms late
+Tests  2 failed | 75 skipped (77)
+FAIL mx-tabs indicator motion > should move the indicator from the former tab's place and width in expressive.fast-spatial's duration
+TypeError: can't access property "pause", animation is undefined
+FAIL mx-tabs indicator motion > should move it again when the page selects another tab during the motion
+AssertionError: expected +0 to be 1 // Object.is equality
+
+== webkit, the motion file, each nextFrame() 500ms late
+Tests  72 passed | 5 skipped (77)
+
+== webkit, the new rows of the first frame, each nextFrame() 500ms late
+Tests  6 passed | 100 skipped (106)
+
+== webkit, #1274's two rows as at 22d49fb15, each nextFrame() 500ms late
+Tests  2 failed | 75 skipped (77)
+FAIL mx-tabs indicator motion > should move the indicator from the former tab's place and width in expressive.fast-spatial's duration
+TypeError: undefined is not an object (evaluating 'animation.pause')
+FAIL mx-tabs indicator motion > should move it again when the page selects another tab during the motion
+AssertionError: expected +0 to be 1 // Object.is equality
+
+# The three new rows for both elements, alone, step repeat
+
+chromium | Tests  6 passed | 100 skipped (106)
+chromium | Tests  6 passed | 100 skipped (106)
+chromium | Tests  6 passed | 100 skipped (106)
+chromium | Tests  6 passed | 100 skipped (106)
+chromium | Tests  6 passed | 100 skipped (106)
+chromium | Tests  6 passed | 100 skipped (106)
+chromium | Tests  6 passed | 100 skipped (106)
+chromium | Tests  6 passed | 100 skipped (106)
+chromium | Tests  6 passed | 100 skipped (106)
+chromium | Tests  6 passed | 100 skipped (106)
+firefox | Tests  6 passed | 100 skipped (106)
+firefox | Tests  6 passed | 100 skipped (106)
+firefox | Tests  6 passed | 100 skipped (106)
+firefox | Tests  6 passed | 100 skipped (106)
+firefox | Tests  6 passed | 100 skipped (106)
+firefox | Tests  6 passed | 100 skipped (106)
+firefox | Tests  6 passed | 100 skipped (106)
+firefox | Tests  6 passed | 100 skipped (106)
+firefox | Tests  6 passed | 100 skipped (106)
+firefox | Tests  6 passed | 100 skipped (106)
+webkit | Tests  6 passed | 100 skipped (106)
+webkit | Tests  6 passed | 100 skipped (106)
+webkit | Tests  6 passed | 100 skipped (106)
+webkit | Tests  6 passed | 100 skipped (106)
+webkit | Tests  6 passed | 100 skipped (106)
+webkit | Tests  6 passed | 100 skipped (106)
+webkit | Tests  6 passed | 100 skipped (106)
+webkit | Tests  6 passed | 100 skipped (106)
+webkit | Tests  6 passed | 100 skipped (106)
+webkit | Tests  6 passed | 100 skipped (106)

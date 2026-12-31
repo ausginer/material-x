@@ -1,0 +1,5 @@
+import { defineConfig } from 'vitest/config';
+import { createDragTestConfig, DRAG_CONSUMER, DRAG_NODE_BUILD } from '../../.scripts/vitest/vitest-config.ts';
+import { dragBrowserCommands } from './tests/support/commands.node.ts';
+export default defineConfig(() =>
+  createDragTestConfig(new URL('./', import.meta.url), dragBrowserCommands, ['tests/drop-reads.browser.test.ts', 'tests/activation-reads.browser.test.ts', 'tests/hot-path.browser.test.ts'], DRAG_NODE_BUILD, DRAG_CONSUMER));

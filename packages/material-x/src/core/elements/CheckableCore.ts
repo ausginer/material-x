@@ -1,12 +1,8 @@
 import { Bool } from '@ydinjs/core/attribute.js';
 import { useAttributes, via } from '@ydinjs/core/controllers/useAttributes.js';
-import { useConnected } from '@ydinjs/core/controllers/useConnected.js';
 import { useFormDisabled } from '@ydinjs/core/controllers/useFormDisabled.js';
-import {
-  internals,
-  use,
-  type ControlledElement,
-} from '@ydinjs/core/element.js';
+import { useFormStateRestore } from '@ydinjs/core/controllers/useFormStateRestore.js';
+import { internals, type ControlledElement } from '@ydinjs/core/element.js';
 import type {
   Checkable,
   CheckableProps,
@@ -23,10 +19,10 @@ import {
   useValidatable,
 } from '@ydinjs/core/traits/validatable.js';
 import type { Valuable, ValuableProps } from '@ydinjs/core/traits/valuable.js';
-import { AttributeClaimer } from '@ydinjs/core/utils/AttributeClaimer.js';
 import { toggleState } from '@ydinjs/core/utils/DOM.js';
 import pressTargetStyles from '../styles/press-target/press-target.css.ts' with { type: 'css' };
 import { useCore } from '../utils/useCore.ts';
+import { useDefaultAttributes } from '../utils/useDefaultAttributes.ts';
 import activatorStyles from './styles/activator.css.ts' with { type: 'css' };
 
 export type CheckableCoreProps = CheckableProps &
@@ -53,9 +49,10 @@ export type CheckableCore = InstanceType<
  */
 export interface CheckableReports {
   /**
-   * Takes `true` when `Space` goes down on the host, and `false` when that
-   * hold ends: at its `keyup`, at the host's `blur` or when the control is
-   * disabled.
+   * Takes `true` when a hold of `Space` starts on the host, and `false` when
+   * that hold ends: at its `keyup`, canceled or not, at the host's `blur` or
+   * when the control is disabled. A `keydown` that is canceled when it reaches
+   * the host starts no hold.
    */
   readonly space?: (held: boolean) => void;
   /**
@@ -99,7 +96,9 @@ export function useCheckableCore(
  *   `tabindex`.
  * - `Space` activates it at its `keyup` if it went down on the host, and
  *   matches `:state(pressed)` while it is down. Each key of `keys` activates
- *   it at its `keydown`.
+ *   it at its `keydown`. A key that is canceled when it reaches the host
+ *   activates nothing: a canceled `keydown` is ignored, and a canceled `keyup`
+ *   of `Space` only ends the hold.
  * - Activation is one `click` at the host. Once the `click`'s dispatch has
  *   ended, after every listener, in the same task, and so before `click()`
  *   returns, the host fires `input` and then `change`, unless a listener
@@ -149,7 +148,7 @@ export function useCheckableBehavior(
   // A restore after a navigation may write another element's state into the
   // form value, so the form value is written again from the state, which only
   // the consumer changes (#214).
-  use(host, { formStateRestore: writeFormValue });
+  useFormStateRestore(host, writeFormValue);
 
   useAttributes(host, {
     checked: via(Bool, (_, value) => {
@@ -190,14 +189,13 @@ export function useCheckableBehavior(
     reports?.disabled?.(disabled);
   });
 
-  // The consumer's `tabindex` stands.
-  const claims = new AttributeClaimer(host);
-
-  useConnected(host, () => {
-    claims.set({ tabindex: '0' });
-  });
+  useDefaultAttributes(host, { tabindex: '0' });
 
   host.addEventListener('keydown', (event) => {
+    if (event.defaultPrevented) {
+      return;
+    }
+
     if (event.key === ' ') {
       // The page doesn't scroll.
       event.preventDefault();
@@ -216,12 +214,15 @@ export function useCheckableBehavior(
   });
   host.addEventListener('keyup', (event) => {
     if (event.key === ' ') {
-      event.preventDefault();
-
       if (isSpaceDown) {
         releaseSpace();
-        activator.click();
+
+        if (!event.defaultPrevented) {
+          activator.click();
+        }
       }
+
+      event.preventDefault();
     }
   });
   host.addEventListener('blur', releaseSpace);

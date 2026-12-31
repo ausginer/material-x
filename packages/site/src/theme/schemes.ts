@@ -1,7 +1,7 @@
 /*
- * The picker's twelve schemes, generated at build time (`repo:RD-170`
- * property 2). Only the prerender imports this module, so no page's script
- * contains the colour library. The library imports one of its modules without
+ * The picker's schemes, twelve for each project, generated at build time
+ * (`repo:RD-170` property 2, `repo:RD-277` property 1). Only the prerender imports this module, so no page's script
+ * contains the color library. The library imports one of its modules without
  * an extension, which Node refuses, so `astro.config.ts` has Vite bundle it.
  */
 import { createHash } from 'node:crypto';
@@ -16,19 +16,20 @@ import {
   type DynamicScheme,
 } from '@material/material-color-utilities';
 import theme from '../../material-theme.json' with { type: 'json' };
-import { schemeKey, SEEDS, VARIANTS } from './seeds.ts';
+import { PROJECTS, type Project } from '../projects/projects.ts';
+import { schemeKey, SEEDS, VARIANTS, type Seed } from './seeds.ts';
 
 type Role = keyof typeof theme.schemes.light;
 
-/** A role's light and dark colours, each `#rrggbb`. */
+/** A role's light and dark colors, each `#rrggbb`. */
 export type ColorPair = readonly [light: string, dark: string];
 
 export type Schemes = Readonly<{
   /** Derived from the schemes, so it changes whenever they do. */
   version: string;
-  /** The colour roles, in kebab case, in the export's order. */
+  /** The color roles, in kebab case, in the export's order. */
   roles: readonly string[];
-  /** Each scheme's colours in the order of `roles`, by `schemeKey`. */
+  /** Each scheme's colors in the order of `roles`, by `schemeKey`. */
   schemes: Readonly<Record<string, readonly ColorPair[]>>;
 }>;
 
@@ -46,7 +47,7 @@ const SCHEMES: Readonly<Record<string, SchemeConstructor>> = {
 };
 
 /**
- * The colour specification that reproduces the export with the starting
+ * The color specification that reproduces the export with the starting
  * selection (`repo:RD-170` property 3). The other variants use it too.
  */
 const SPEC_VERSION = '2021';
@@ -58,7 +59,20 @@ function kebabCase(name: string): string {
   return name.replaceAll(/[A-Z]/gu, (letter) => `-${letter.toLowerCase()}`);
 }
 
-function generateScheme(seedHex: string, variant: string): ColorPair[] {
+/**
+ * The color that `project` gets from `seed`: the seed with its HCT hue turned
+ * by the project's angle.
+ */
+export function projectSeed({ hueOffset }: Project, { hex }: Seed): string {
+  const { hue, chroma, tone } = Hct.fromInt(argbFromHex(hex));
+
+  return hexFromArgb(
+    Hct.from((hue + hueOffset) % 360, chroma, tone).toInt(),
+  ).toUpperCase();
+}
+
+/** The colors of the scheme that `variant` gives from `seedHex`, by role. */
+export function generateScheme(seedHex: string, variant: string): ColorPair[] {
   const Scheme = SCHEMES[variant]!;
   const source = Hct.fromInt(argbFromHex(seedHex));
   const colors = new MaterialDynamicColors();
@@ -79,11 +93,13 @@ function generateScheme(seedHex: string, variant: string): ColorPair[] {
 function generate(): Schemes {
   const roles = ROLES.map(kebabCase);
   const schemes = Object.fromEntries(
-    SEEDS.flatMap((seed) =>
-      VARIANTS.map((variant) => [
-        schemeKey(seed.id, variant.id),
-        generateScheme(seed.hex, variant.id),
-      ]),
+    PROJECTS.flatMap((project) =>
+      SEEDS.flatMap((seed) =>
+        VARIANTS.map((variant) => [
+          schemeKey(project.id, seed.id, variant.id),
+          generateScheme(projectSeed(project, seed), variant.id),
+        ]),
+      ),
     ),
   );
   const version = createHash('sha256')

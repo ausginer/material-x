@@ -1,0 +1,62 @@
+Read on 2026-12-25. dist-base is the build of 3ba4feb34's packages/site/src, dist-head that of 140e1cf30.
+
+== probes/compare.mjs.txt dist-base dist-head
+added 79 [] removed []
+changed non-html []
+fragments 112 112 words 164276 different 0 []
+
+== probes/sizes.mjs.txt dist-base dist-head: bytes more, with gzip
+index.html 241
+get-started/index.html 448
+spec/index.html 143
+/^components\/.+\/index.html$/ 164
+/^spec\/.+\/index.html$/ 168
+highlighted 79 215 679 2855238
+{
+  '_astro/components-entry': [ 122318, 25985 ],
+  '_astro/spec-entry': [ 7953, 2535 ]
+} {
+  '_astro/components-entry': [ 122508, 26083 ],
+  '_astro/spec-entry': [ 7997, 2564 ]
+}
+
+== probes/wrap.ts.txt: each block against its own plain text, at 1280px and 400px
+chromium visible blocks 84 differences 0
+firefox visible blocks 84 differences 0
+webkit visible blocks 84 differences 0
+
+== probes/colors.ts.txt: the colors in forced colors, with scripts disabled, and in the Markdown view in the dark scheme
+chromium forced / {"block":["rgb(0, 0, 0)"],"o":{"syntax-name":["rgb(0, 0, 0)"],"syntax-attribute":["rgb(0, 0, 0)"],"syntax-string":["rgb(0, 0, 0)"],"syntax-keyword":["rgb(0, 0, 0)"],"syntax-comment":["rgb(0, 0, 0)"]}}
+chromium forced get-started/ {"block":["rgb(0, 0, 0)"],"o":{"syntax-name":["rgb(0, 0, 0)"],"syntax-string":["rgb(0, 0, 0)"],"syntax-keyword":["rgb(0, 0, 0)"],"syntax-attribute":["rgb(0, 0, 0)"],"syntax-constant":["rgb(0, 0, 0)"],"syntax-comment":["rgb(0, 0, 0)"]}}
+chromium forced components/buttons/ {"block":["rgb(0, 0, 0)"],"o":{"syntax-name":["rgb(0, 0, 0)"],"syntax-attribute":["rgb(0, 0, 0)"],"syntax-string":["rgb(0, 0, 0)"]}}
+chromium forced spec/ {"block":["rgb(0, 0, 0)"],"o":{"syntax-name":["rgb(0, 0, 0)"],"syntax-string":["rgb(0, 0, 0)"]}}
+chromium forced spec/components/navigation-rail/ {"block":["rgb(0, 0, 0)"],"o":{"syntax-name":["rgb(0, 0, 0)"],"syntax-string":["rgb(0, 0, 0)"],"syntax-comment":["rgb(0, 0, 0)"]}}
+chromium noscript / {"block":["rgb(26, 28, 22)"],"o":{"syntax-name":["rgb(36, 96, 168)"],"syntax-attribute":["rgb(142, 78, 0)"],"syntax-string":["rgb(36, 115, 44)"],"syntax-keyword":["rgb(114, 74, 155)"],"syntax-comment":["rgb(68, 72, 61)"]}}
+chromium noscript get-started/ {"block":["rgb(26, 28, 22)"],"o":{"syntax-name":["rgb(36, 96, 168)"],"syntax-string":["rgb(36, 115, 44)"],"syntax-keyword":["rgb(114, 74, 155)"],"syntax-attribute":["rgb(142, 78, 0)"],"syntax-constant":["rgb(155, 58, 79)"],"syntax-comment":["rgb(68, 72, 61)"]}}
+chromium noscript components/buttons/ {"block":["rgb(26, 28, 22)"],"o":{"syntax-name":["rgb(36, 96, 168)"],"syntax-attribute":["rgb(142, 78, 0)"],"syntax-string":["rgb(36, 115, 44)"]}}
+chromium noscript spec/ {"block":["rgb(26, 28, 22)"],"o":{"syntax-name":["rgb(36, 96, 168)"],"syntax-string":["rgb(36, 115, 44)"]}}
+chromium noscript spec/components/navigation-rail/ {"block":["rgb(26, 28, 22)"],"o":{"syntax-name":["rgb(36, 96, 168)"],"syntax-string":["rgb(36, 115, 44)"]}}
+chromium markdown-dark spec/components/navigation-rail/ {"block":["rgb(226, 227, 216)"],"o":{"syntax-name":["rgb(157, 199, 254)"],"syntax-string":["rgb(155, 214, 156)"],"syntax-comment":["rgb(197, 200, 186)"]}}
+firefox forced / {"block":["rgb(0, 0, 0)"],"o":{"syntax-name":["rgb(0, 0, 0)"],"syntax-attribute":["rgb(0, 0, 0)"],"syntax-string":["rgb(0, 0, 0)"],"syntax-keyword":["rgb(0, 0, 0)"],"syntax-comment":["rgb(0, 0, 0)"]}}
+firefox forced get-started/ {"block":["rgb(0, 0, 0)"],"o":{"syntax-name":["rgb(0, 0, 0)"],"syntax-string":["rgb(0, 0, 0)"],"syntax-keyword":["rgb(0, 0, 0)"],"syntax-attribute":["rgb(0, 0, 0)"],"syntax-constant":["rgb(0, 0, 0)"],"syntax-comment":["rgb(0, 0, 0)"]}}
+firefox forced components/buttons/ {"block":["rgb(0, 0, 0)"],"o":{"syntax-name":["rgb(0, 0, 0)"],"syntax-attribute":["rgb(0, 0, 0)"],"syntax-string":["rgb(0, 0, 0)"]}}
+firefox forced spec/ {"block":["rgb(0, 0, 0)"],"o":{"syntax-name":["rgb(0, 0, 0)"],"syntax-string":["rgb(0, 0, 0)"]}}
+firefox forced spec/components/navigation-rail/ {"block":["rgb(0, 0, 0)"],"o":{"syntax-name":["rgb(0, 0, 0)"],"syntax-string":["rgb(0, 0, 0)"],"syntax-comment":["rgb(0, 0, 0)"]}}
+firefox noscript / {"block":["rgb(26, 28, 22)"],"o":{"syntax-name":["rgb(36, 96, 168)"],"syntax-attribute":["rgb(142, 78, 0)"],"syntax-string":["rgb(36, 115, 44)"],"syntax-keyword":["rgb(114, 74, 155)"],"syntax-comment":["rgb(68, 72, 61)"]}}
+firefox noscript get-started/ {"block":["rgb(26, 28, 22)"],"o":{"syntax-name":["rgb(36, 96, 168)"],"syntax-string":["rgb(36, 115, 44)"],"syntax-keyword":["rgb(114, 74, 155)"],"syntax-attribute":["rgb(142, 78, 0)"],"syntax-constant":["rgb(155, 58, 79)"],"syntax-comment":["rgb(68, 72, 61)"]}}
+firefox noscript components/buttons/ {"block":["rgb(26, 28, 22)"],"o":{"syntax-name":["rgb(36, 96, 168)"],"syntax-attribute":["rgb(142, 78, 0)"],"syntax-string":["rgb(36, 115, 44)"]}}
+firefox noscript spec/ {"block":["rgb(26, 28, 22)"],"o":{"syntax-name":["rgb(36, 96, 168)"],"syntax-string":["rgb(36, 115, 44)"]}}
+firefox noscript spec/components/navigation-rail/ {"block":["rgb(26, 28, 22)"],"o":{"syntax-name":["rgb(36, 96, 168)"],"syntax-string":["rgb(36, 115, 44)"]}}
+firefox markdown-dark spec/components/navigation-rail/ {"block":["rgb(226, 227, 216)"],"o":{"syntax-name":["rgb(157, 199, 254)"],"syntax-string":["rgb(155, 214, 156)"],"syntax-comment":["rgb(197, 200, 186)"]}}
+webkit noscript / {"block":["rgb(26, 28, 22)"],"o":{"syntax-name":["rgb(36, 96, 168)"],"syntax-attribute":["rgb(142, 78, 0)"],"syntax-string":["rgb(36, 115, 44)"],"syntax-keyword":["rgb(114, 74, 155)"],"syntax-comment":["rgb(68, 72, 61)"]}}
+webkit noscript get-started/ {"block":["rgb(26, 28, 22)"],"o":{"syntax-name":["rgb(36, 96, 168)"],"syntax-string":["rgb(36, 115, 44)"],"syntax-keyword":["rgb(114, 74, 155)"],"syntax-attribute":["rgb(142, 78, 0)"],"syntax-constant":["rgb(155, 58, 79)"],"syntax-comment":["rgb(68, 72, 61)"]}}
+webkit noscript components/buttons/ {"block":["rgb(26, 28, 22)"],"o":{"syntax-name":["rgb(36, 96, 168)"],"syntax-attribute":["rgb(142, 78, 0)"],"syntax-string":["rgb(36, 115, 44)"]}}
+webkit noscript spec/ {"block":["rgb(26, 28, 22)"],"o":{"syntax-name":["rgb(36, 96, 168)"],"syntax-string":["rgb(36, 115, 44)"]}}
+webkit noscript spec/components/navigation-rail/ {"block":["rgb(26, 28, 22)"],"o":{"syntax-name":["rgb(36, 96, 168)"],"syntax-string":["rgb(36, 115, 44)"]}}
+webkit markdown-dark spec/components/navigation-rail/ {"block":["rgb(226, 227, 216)"],"o":{"syntax-name":["rgb(157, 199, 254)"],"syntax-string":["rgb(155, 214, 156)"],"syntax-comment":["rgb(197, 200, 186)"]}}
+
+== astro build with the CSS example's language replaced, and removed
+unknown: exit 1
+14:52:02   ├─ /get-started/index.html14:52:03 [ERROR] Error: Shiki has no language no-such, which this example names:
+missing: exit 1
+14:52:13   ├─ /get-started/index.html14:52:14 [ERROR] Error: Shiki has no language undefined, which this example names:

@@ -1,0 +1,19 @@
+# probes/dev-server-and-page.ts.txt, with the plugin of 3157b554c ("head") and of ed73d0c24, main ("base"). rolldown 1.3.2, tsdown 0.23.7, Vite 8.4.0-beta.1.
+head DEV exclude=0 good | null | errors ["Failed to load resource: the server responded with a status of 500 (Internal Server Error)"] | overlay [plugin:trait-flattener] ENOENT: no such file or directory, open 'good/.cache0/deps/pkg.js' @ main.ts
+head DEV exclude=2 good | {"make":"pa","n":5,"hello":"hello","oa":["name","label"],"seen":[["label","l"],["name","n"]],"names":["base","named"]} | errors [] | overlay  @
+head APP good | {"make":"pa","n":5,"hello":"hello","oa":["name","label"],"seen":[["label","l"],["name","n"]],"names":["base","named"]} | errors [] | overlay  @
+head DEV exclude=0 getter | null | errors ["Failed to load resource: the server responded with a status of 500 (Internal Server Error)"] | overlay [plugin:trait-flattener] trait-flattener (static-kind-mismatch): observedAttributes is array in Nameable and a static getter in the component, which doesn't merge; write a static field, whose value merges with the trait's @ main.ts:6:1
+head DEV exclude=2 getter | null | errors ["Failed to load resource: the server responded with a status of 500 (Internal Server Error)"] | overlay [plugin:trait-flattener] trait-flattener (static-kind-mismatch): observedAttributes is array in Nameable and a static getter in the component, which doesn't merge; write a static field, whose value merges with the trait's @ main.ts:6:1
+head APP ERR getter trait-flattener (static-kind-mismatch): observedAttributes is array in Nameable and a static getter in the component, which doesn't merge; write a static field, whose value merges with the trait's
+head DEV exclude=0 novalue | null | errors ["Failed to load resource: the server responded with a status of 500 (Internal Server Error)"] | overlay [plugin:trait-flattener] trait-flattener (component-field): the component's field name has no value, and trait Nameable supplies the key; write declare to change only its type, or give the field a value @ main.ts:6:1
+head DEV exclude=2 novalue | null | errors ["Failed to load resource: the server responded with a status of 500 (Internal Server Error)"] | overlay [plugin:trait-flattener] trait-flattener (component-field): the component's field name has no value, and trait Nameable supplies the key; write declare to change only its type, or give the field a value @ main.ts:6:1
+head APP ERR novalue trait-flattener (component-field): the component's field name has no value, and trait Nameable supplies the key; write declare to change only its type, or give the field a value
+base DEV exclude=0 good | null | errors ["Failed to load resource: the server responded with a status of 500 (Internal Server Error)"] | overlay [plugin:trait-flattener] ENOENT: no such file or directory, open 'good/.cache0/deps/pkg.js' @ main.ts
+base DEV exclude=2 good | null | errors ["Failed to load resource: the server responded with a status of 500 (Internal Server Error)"] | overlay [plugin:trait-flattener] trait-flattener (static-kind): PBase.names has a value whose kind can't be read, at good/node_modules/pbase/dist/index.js:2:22 @ main.ts
+base APP ERR good trait-flattener (static-kind): PBase.names has a value whose kind can't be read, at good/node_modules/pbase/dist/index.js:2:22
+base DEV exclude=0 getter | ["name"] | errors [] | overlay  @
+base DEV exclude=2 getter | ["name"] | errors [] | overlay  @
+base APP getter | ["name"] | errors [] | overlay  @
+base DEV exclude=0 novalue | ["name"] | errors [] | overlay  @
+base DEV exclude=2 novalue | ["name"] | errors [] | overlay  @
+base APP novalue | ["name"] | errors [] | overlay  @

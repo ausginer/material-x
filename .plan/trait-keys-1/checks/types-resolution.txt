@@ -1,0 +1,24 @@
+# probes/types-resolution.ts.txt, with tsc 7.0.2 and rolldown 1.3.2. "none" is no TypeScript file found.
+same T1 | tsc /node_modules/pkg/types/index.d.ts | rolldown /node_modules/pkg/types/index.d.ts
+same T2 | tsc /node_modules/pkg/types/index.d.ts | rolldown /node_modules/pkg/types/index.d.ts
+same T3 | tsc /node_modules/pkg/types/index.d.ts | rolldown /node_modules/pkg/types/index.d.ts
+same T4 | tsc /node_modules/pkg/types/index.d.ts | rolldown /node_modules/pkg/types/index.d.ts
+same T5 | tsc /node_modules/pkg/types/index.d.ts | rolldown /node_modules/pkg/types/index.d.ts
+same T6 | tsc /node_modules/pkg/types/index.d.ts | rolldown /node_modules/pkg/types/index.d.ts
+same T7 | tsc /node_modules/pkg/types/index.d.ts | rolldown /node_modules/pkg/types/index.d.ts
+same typings | tsc /node_modules/pkg/types/index.d.ts | rolldown /node_modules/pkg/types/index.d.ts
+same mainOnlySibling | tsc /node_modules/pkg/dist/index.d.ts | rolldown /node_modules/pkg/dist/index.d.ts
+same typesAfterImport | tsc /node_modules/pkg/types/index.d.ts | rolldown /node_modules/pkg/types/index.d.ts
+DIFF typesAfterDefault | tsc /node_modules/pkg/types/index.d.ts | rolldown none
+same nullFirst | tsc /node_modules/pkg/types/index.d.ts | rolldown /node_modules/pkg/types/index.d.ts
+same deepNest | tsc /node_modules/pkg/types/index.d.ts | rolldown /node_modules/pkg/types/index.d.ts
+DIFF versioned | tsc /node_modules/pkg/types/index.d.ts | rolldown none
+same versionedNo | tsc /node_modules/pkg/types/index.d.ts | rolldown /node_modules/pkg/types/index.d.ts
+same typesVersions | tsc /node_modules/pkg/types/index.d.ts | rolldown /node_modules/pkg/types/index.d.ts
+same typesVersionsRoot | tsc /node_modules/pkg/types/index.d.ts | rolldown /node_modules/pkg/types/index.d.ts
+same subdir | tsc /node_modules/pkg/types/index.d.ts | rolldown /node_modules/pkg/types/index.d.ts
+same subdirTypeModule | tsc /node_modules/pkg/types/index.d.ts | rolldown /node_modules/pkg/types/index.d.ts
+same special | tsc /node_modules/pkg/special.d.ts | rolldown /node_modules/pkg/special.d.ts
+same atTypes | tsc /node_modules/@types/pkg/index.d.ts | rolldown /node_modules/@types/pkg/index.d.ts
+same sibling | tsc /node_modules/pkg/dist/index.d.ts | rolldown /node_modules/pkg/dist/index.d.ts
+same tsSource | tsc /node_modules/pkg/src/index.ts | rolldown /node_modules/pkg/src/index.ts

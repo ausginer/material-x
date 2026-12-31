@@ -1,0 +1,104 @@
+Readings of unit 8 by the implementer, 2026-12-25, in slot d on core/roving-children-1.
+
+1. SIZE. Bytes of Brotli, by size-limit: main at 42c8d6a58, which the unit is merged
+up to, and the unit's source at 5de6f200b. Every row of 59 that differs. No row is
+over its limit.
+
+row                                              main   unit difference
+button/button                                    8126   8095 -31
+button/icon-button                               8434   8451 +17
+button/link-button                               8075   8133 +58
+button/link-icon-button                          8550   8537 -13
+button/switch-button                             8662   8675 +13
+button/switch-icon-button                        9145   9146 +1
+button/split-button                             11932  11659 -273
+button-group/connected-button-group              5982   5647 -335
+chip/assist-chip                                 4903   4902 -1
+chip/chip-set                                    4107   3807 -300
+chip/filter-chip                                 5431   5442 +11
+chip/input-chip                                  5960   5980 +20
+chip/suggestion-chip                             4912   4915 +3
+list/list-item                                   3493   3505 +12
+list/list-button-item                            8060   8063 +3
+list/list-link-item                              8287   8284 -3
+list/sortable-list                              10785  10753 -32
+search/search-view                               4656   4671 +15
+tabs/tabs                                        3966   3722 -244
+tabs/tab                                         5074   5073 -1
+tabs/link-tabs                                   3551   3307 -244
+tabs/link-tab                                    5124   5113 -11
+text-field/text-field                           12281  12327 +46
+toolbar/docked-toolbar                           3235   2925 -310
+toolbar/floating-toolbar                         3634   3335 -299
+complete                                        57396  57425 +29
+
+mx-split-button imports the connected group, so its row carries that one's change.
+
+2. ROWS, one engine at a time, on 5de6f200b.
+Chromium: core's whole suite, 599 pass. material-x's behaviour, spec and node
+projects, 10755 pass and 23 are skipped, on the working tree before the last edits of
+lint and rows. The affected files again on 5de6f200b: 3805 pass.
+Firefox: core's useRovingTabindex, 187 pass. The affected files, 3744 pass, 1 is an
+expected failure and 60 are skipped.
+WebKit: core's useRovingTabindex, 187 pass. The affected files, 3717 pass and 88 are
+skipped.
+The affected files are roving-children, parent-child, parent-child-sequences,
+traits-baseline, and the folders tabs, toolbar, chip, button-group, list, search and
+button of packages/material-x/tests, in the projects browser and spec.
+Not run: the visual project, which is CI's.
+
+3. MUTATIONS, in Chromium. Each is of the source, and was undone.
+
+core, tests/controllers/useRovingTabindex.browser.test.ts
+  the controller keeps the items of its last choice: 2 rows fail
+  a key's item comes from the event's target: 1 fails, the arrow in the host's
+    own shadow tree
+  the focus events are heard at the host: 1 fails, the focus that moves inside the
+    host's own shadow tree
+  each call makes its choice at once: 1 fails
+  the item that focus was in last isn't checked against the items: 1 fails
+  no tabindex is given back: 17 fail
+material-x, tests/roving-children.browser.test.ts
+  no hidden in the 12 classes' observedAttributes: 12 of 12 rows of hidden fail
+  no report of disabled: 10 of 10 rows of disabled fail
+material-x, tests/tabs
+  each report of a selected tab is a new selection (the plan's first trap): 3 fail
+  the prototype's guard, for the tab that was drawn last only: 1 fails
+material-x, tests/list/sortable-list.browser.test.ts
+  the semantics run before the item writes its state (the second trap): 6 fail
+material-x, tests/manifest-exports.node.test.ts
+  the manifest's plugin leaves hidden in: 1 fails
+lint
+  a suppression that names another rule: ydin/no-mutation-observer reports the line
+
+4. AFTER THE FEATURE PROOF, 2026-12-25, on the repairs of reviewer-1 to reviewer-4.
+
+SIZE. Every row that the repairs change, in bytes of Brotli. The other rows of
+section 1 stand.
+
+row                                              main before  after after - main
+button/split-button                             11932  11659  11681 -251
+button-group/connected-button-group              5982   5647   5701 -281
+chip/chip-set                                    4107   3807   3817 -290
+search/search-view                               4656   4671   4674 +18
+tabs/tabs                                        3966   3722   3729 -237
+tabs/link-tabs                                   3551   3307   3311 -240
+toolbar/docked-toolbar                           3235   2925   2938 -297
+toolbar/floating-toolbar                         3634   3335   3339 -295
+complete                                        57396  57425  57350 -46
+
+ROWS, one engine at a time.
+                                            Chromium  Firefox          WebKit
+core's useRovingTabindex                    191       191              191
+tests/search and tests/tabs of material-x,  477       464, 13 skipped  458, 19 skipped
+  projects browser and spec
+Chromium alone: roving-children, parent-child, parent-child-sequences, and the folders
+toolbar, chip, button-group and list, in the projects browser and spec: 2377 pass.
+The row of tabs-reduced-motion on nested tabs, which failed once in the feature proof,
+passed in each engine.
+
+MUTATIONS, in Chromium. Each is of the source, and was undone.
+  a focusin's item comes from the event's target: 3 rows of core fail
+  focusout ignored: 4 rows of core fail
+  no look at an appended tab: 2 rows of tests/tabs fail
+  the search view ignores a change of its items: 1 row of tests/search fails

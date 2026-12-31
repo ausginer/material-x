@@ -1,0 +1,179 @@
+# The repair of the second recheck's findings, slot n, 2026-12-22, Node v26.13.1.
+
+# 1. The rows, of 384 in vite-traits-plugin and 280 in macros, whose suite reads the built plugin, built for each line
+# here. Each mutation is of the repaired source, alone, with the rows that fail. m10 to m19 replace those of
+# recheck-repair.txt. The others there are of code that this repair doesn't change, and weren't run again.
+the repair | vite-traits-plugin 0 of 384 | macros 0 of 280
+m10 a build's place without the host's map | vite-traits-plugin 37 of 384 | macros 16 of 280
+m11 a build's diagnostic without the line and column | vite-traits-plugin 26 of 384 | macros 16 of 280
+m12 a build's diagnostic without the frame | vite-traits-plugin 23 of 384 | macros 16 of 280
+m13 a build's offset in the flattener's text | vite-traits-plugin 13 of 384 | macros 0 of 280
+m14 the text's own place when a build's map has nothing | vite-traits-plugin 3 of 384 | macros 0 of 280
+m15 the dev server given the place as in a build | vite-traits-plugin 14 of 384 | macros 4 of 280
+m17 a build's place in another source at the module (reviewer-5) | vite-traits-plugin 6 of 384 | macros 0 of 280
+m18 a source by its name taken for another one | vite-traits-plugin 4 of 384 | macros 0 of 280
+m19 the first source's text for the module | vite-traits-plugin 11 of 384 | macros 0 of 280
+m22 null taken as a text (reviewer-7) | vite-traits-plugin 2 of 384 | macros 0 of 280
+m23 the list of texts taken as always there | vite-traits-plugin 2 of 384 | macros 0 of 280
+m24 the line taken as always in the text (reviewer-7) | vite-traits-plugin 4 of 384 | macros 0 of 280
+m25 the column taken as always in the line | vite-traits-plugin 2 of 384 | macros 0 of 280
+m26 a source with no name taken for a file | vite-traits-plugin 2 of 384 | macros 0 of 280
+m27 a source's name with its query (reviewer-8) | vite-traits-plugin 3 of 384 | macros 0 of 280
+m28 the module's file: URL taken for another source | vite-traits-plugin 3 of 384 | macros 0 of 280
+m29 a URL taken as a path | vite-traits-plugin 4 of 384 | macros 0 of 280
+m30 a name without the map's sourceRoot | vite-traits-plugin 2 of 384 | macros 0 of 280
+m31 the sourceRoot before a URL | vite-traits-plugin 1 of 384 | macros 0 of 280
+m32 the sourceRoot before an absolute name | vite-traits-plugin 1 of 384 | macros 0 of 280
+m33 no position when the map has no text | vite-traits-plugin 5 of 384 | macros 0 of 280
+source of 859666eed | vite-traits-plugin 20 of 384 | macros 0 of 280
+
+# 2. Random maps (probes/map-random.ts.txt): 2500 for the error and 2500 for the warning, seed 11, each in a rolldown
+# build, against the plugin of 6a73c437c, which reads no map. LOST: that plugin reported, and this one didn't.
+## the repair
+{
+  'error: reported': 2377,
+  'warning: the host refuses the map, at the other commit too': 128,
+  'warning: reported': 2372,
+  'error: the host refuses the map, at the other commit too': 123
+}
+## 859666eed
+{
+  'error: reported': 2185,
+  'warning: the host refuses the map, at the other commit too': 128,
+  'warning: reported': 2086,
+  'warning: LOST': 286,
+  'error: the host refuses the map, at the other commit too': 123,
+  'error: LOST': 192
+}
+
+# 3. The second recheck's probes
+# (.plan/reviews/base-static-place-1/probes/) at the repair. No output has a TypeError.
+## recheck-2-builds.ts.txt
+## the error, no other plugin
+  the build failed: Build failed with 1 error: / [plugin trait-flattener] <dir>/consumer.ts:8:2 / RolldownError: trait-flattener (static-kind): Base.names is declared as a tuple, which doesn't merge
+## the error, a banner from license.txt with its text, then the module with no text
+  the build failed: Build failed with 1 error: / [plugin trait-flattener] <dir>/consumer.ts:8:2 / RolldownError: trait-flattener (static-kind): Base.names is declared as a tuple, which doesn't merge
+## the error, the module from 100 lines down in template.txt, with no text
+  the build failed: Build failed with 1 error: / [plugin trait-flattener] <dir>/consumer.ts / RolldownError: trait-flattener (static-kind): Base.names is declared as a tuple, which doesn't merge
+## the error, the module from 100 lines down in template.txt, with its text
+  the build failed: Build failed with 1 error: / [plugin trait-flattener] <dir>/consumer.ts:108:2 / RolldownError: trait-flattener (static-kind): Base.names is declared as a tuple, which doesn't merge
+## the error, the module with a text that is too short, which is wrong
+  the build failed: Build failed with 1 error: / [plugin trait-flattener] <dir>/consumer.ts / RolldownError: trait-flattener (static-kind): Base.names is declared as a tuple, which doesn't merge
+## the warning, no other plugin
+  the build succeeded
+  warned: trait-flattener (trait-member-conflict): traits First and Second both supply variant; Second's wins
+## the warning, a banner from license.txt with its text, then the module with no text
+  the build succeeded
+  warned: trait-flattener (trait-member-conflict): traits First and Second both supply variant; Second's wins
+## the warning, the module from 100 lines down in template.txt, with no text
+  the build succeeded
+  warned: trait-flattener (trait-member-conflict): traits First and Second both supply variant; Second's wins
+## the warning, the module from 100 lines down in template.txt, with its text
+  the build succeeded
+  warned: trait-flattener (trait-member-conflict): traits First and Second both supply variant; Second's wins
+## the warning, the module with a text that is too short, which is wrong
+  the build succeeded
+  warned: trait-flattener (trait-member-conflict): traits First and Second both supply variant; Second's wins
+
+## recheck-2-one-source.ts.txt
+## transform, the static is at source.tpl:6:2, the map has its text
+  build: trait-flattener (static-kind): Base.names … | loc <dir>/consumer.ts:6:2, frame "6 |   static readonly names: readonly ['a'] = ['a'];"
+  dev: trait-flattener (static-kind): Base.names … | loc <dir>/source.tpl:6:2, frame "4  |    static readonly names: readonly ['a'] = ['a'];"
+## transform, the static is at source.tpl:6:2, the map has no text
+  build: trait-flattener (static-kind): Base.names … | loc <dir>/consumer.ts:6:2, frame "6 | const B: Composed<typeof Base, [typeof Named]> = compose(Base);"
+  dev: trait-flattener (static-kind): Base.names … | loc <dir>/source.tpl:6:2, frame "4  |    static readonly names: readonly ['a'] = ['a'];"
+## transform, the static is at source.tpl:104:2, the map has its text
+  build: trait-flattener (static-kind): Base.names … | loc <dir>/consumer.ts:104:2, frame "104 |   static readonly names: readonly ['a'] = ['a'];"
+  dev: trait-flattener (static-kind): Base.names … | loc <dir>/source.tpl:104:2, frame "4  |    static readonly names: readonly ['a'] = ['a'];"
+## transform, the static is at source.tpl:104:2, the map has no text
+  build: trait-flattener (static-kind): Base.names … | loc undefined, frame none
+  dev: trait-flattener (static-kind): Base.names … | loc <dir>/source.tpl:104:2, frame "4  |    static readonly names: readonly ['a'] = ['a'];"
+## load, the static is at source.tpl:6:2, the map has its text
+  build: trait-flattener (static-kind): Base.names …, at <dir>/source.tpl:6:3 | loc undefined, frame none
+  dev: trait-flattener (static-kind): Base.names … | loc <dir>/source.tpl:6:2, frame "4  |    static readonly names: readonly ['a'] = ['a'];"
+## load, the static is at source.tpl:6:2, the map has no text
+  build: trait-flattener (static-kind): Base.names …, at <dir>/source.tpl:6:3 | loc undefined, frame none
+  dev: trait-flattener (static-kind): Base.names … | loc <dir>/source.tpl:6:2, frame "4  |    static readonly names: readonly ['a'] = ['a'];"
+## load, the static is at source.tpl:104:2, the map has its text
+  build: trait-flattener (static-kind): Base.names …, at <dir>/source.tpl:104:3 | loc undefined, frame none
+  dev: trait-flattener (static-kind): Base.names … | loc <dir>/source.tpl:104:2, frame "4  |    static readonly names: readonly ['a'] = ['a'];"
+## load, the static is at source.tpl:104:2, the map has no text
+  build: trait-flattener (static-kind): Base.names …, at <dir>/source.tpl:104:3 | loc undefined, frame none
+  dev: trait-flattener (static-kind): Base.names … | loc <dir>/source.tpl:104:2, frame "4  |    static readonly names: readonly ['a'] = ['a'];"
+
+## recheck-2-sources.ts.txt
+## plain, imported as consumer.ts, want 4:2
+  rolldown: trait-flattener (static-kind): Base.names … | pos 133, loc <dir>/consumer.ts:4:2, frame "4 |   static readonly names: readonly ['a'] = ['a'];"
+  vite build: trait-flattener (static-kind): Base.names … | pos 133, loc <dir>/consumer.ts:4:2, frame "4 |   static readonly names: readonly ['a'] = ['a'];"
+  dev: trait-flattener (static-kind): Base.names … | pos 133, loc <dir>/consumer.ts:4:2, frame "4  |    static readonly names: readonly ['a'] = ['a'];"
+## plain, imported as consumer.ts?x, want 4:2
+  rolldown: [UNLOADABLE_DEPENDENCY] Could not load gen-toG1g1/consumer.ts?x | pos 14, loc gen-toG1g1/entry.ts:1:14, frame "no mark: 1: export * from './consumer.ts?x';\n                 ^"
+  vite build: trait-flattener (static-kind): Base.names … | pos 133, loc <dir>/consumer.ts:4:2, frame "4 |   static readonly names: readonly ['a'] = ['a'];"
+  dev: trait-flattener (static-kind): Base.names … | pos 133, loc <dir>/consumer.ts:4:2, frame "4  |    static readonly names: readonly ['a'] = ['a'];"
+## plain, imported as consumer.ts?v=1, want 4:2
+  rolldown: [UNLOADABLE_DEPENDENCY] Could not load gen-toG1g1/consumer.ts?v=1 | pos 14, loc gen-toG1g1/entry.ts:1:14, frame "no mark: 1: export * from './consumer.ts?v=1';\n                 ^"
+  vite build: trait-flattener (static-kind): Base.names … | pos 133, loc <dir>/consumer.ts:4:2, frame "4 |   static readonly names: readonly ['a'] = ['a'];"
+  dev: trait-flattener (static-kind): Base.names … | pos 133, loc <dir>/consumer.ts:4:2, frame "4  |    static readonly names: readonly ['a'] = ['a'];"
+## after an accessor, imported as consumer.ts, want 9:2
+  rolldown: trait-flattener (static-kind): Base.names … | pos 414, loc <dir>/consumer.ts:9:2, frame " 9 |   static readonly names: readonly ['a'] = ['a'];"
+  vite build: trait-flattener (static-kind): Base.names … | pos 414, loc <dir>/consumer.ts:9:2, frame " 9 |   static readonly names: readonly ['a'] = ['a'];"
+  dev: trait-flattener (static-kind): Base.names … | pos 685, loc <dir>/consumer.ts:9:2, frame "13 |    static readonly names: readonly ['a'] = ['a'];"
+## after an accessor, imported as consumer.ts?x, want 9:2
+  rolldown: [UNLOADABLE_DEPENDENCY] Could not load gen-toG1g1/consumer.ts?x | pos 14, loc gen-toG1g1/entry.ts:1:14, frame "no mark: 1: export * from './consumer.ts?x';\n                 ^"
+  vite build: trait-flattener (static-kind): Base.names … | pos 414, loc <dir>/consumer.ts:9:2, frame " 9 |   static readonly names: readonly ['a'] = ['a'];"
+  dev: trait-flattener (static-kind): Base.names … | pos 685, loc <dir>/consumer.ts:9:2, frame "13 |    static readonly names: readonly ['a'] = ['a'];"
+## after an accessor, imported as consumer.ts?v=1, want 9:2
+  rolldown: [UNLOADABLE_DEPENDENCY] Could not load gen-toG1g1/consumer.ts?v=1 | pos 14, loc gen-toG1g1/entry.ts:1:14, frame "no mark: 1: export * from './consumer.ts?v=1';\n                 ^"
+  vite build: trait-flattener (static-kind): Base.names … | pos 414, loc <dir>/consumer.ts:9:2, frame " 9 |   static readonly names: readonly ['a'] = ['a'];"
+  dev: trait-flattener (static-kind): Base.names … | pos 685, loc <dir>/consumer.ts:9:2, frame "13 |    static readonly names: readonly ['a'] = ['a'];"
+## two sources, the static in its own, want 4:2; its own first; text of its own text, of partial.ts text
+  rolldown: trait-flattener (static-kind): Base.names … | pos 133, loc <dir>/consumer.ts:4:2, frame "4 |   static readonly names: readonly ['a'] = ['a'];"
+  dev: trait-flattener (static-kind): Base.names … | pos 146, loc <dir>/consumer.ts:4:2, frame "5  |    static readonly names: readonly ['a'] = ['a'];"
+## two sources, the static in its own, want 4:2; its own first; text of its own text, of partial.ts null
+  rolldown: trait-flattener (static-kind): Base.names … | pos 133, loc <dir>/consumer.ts:4:2, frame "4 |   static readonly names: readonly ['a'] = ['a'];"
+  dev: trait-flattener (static-kind): Base.names … | pos 146, loc <dir>/consumer.ts:4:2, frame "5  |    static readonly names: readonly ['a'] = ['a'];"
+## two sources, the static in its own, want 4:2; its own first; text of its own null, of partial.ts text
+  rolldown: trait-flattener (static-kind): Base.names … | pos 133, loc <dir>/consumer.ts:4:2, frame "4 |   static readonly names: readonly ['a'] = ['a'];"
+  dev: trait-flattener (static-kind): Base.names … | pos 146, loc <dir>/consumer.ts:4:2, frame "5  |    static readonly names: readonly ['a'] = ['a'];"
+## two sources, the static in its own, want 4:2; its own first; text of its own null, of partial.ts null
+  rolldown: trait-flattener (static-kind): Base.names … | pos 133, loc <dir>/consumer.ts:4:2, frame "4 |   static readonly names: readonly ['a'] = ['a'];"
+  dev: trait-flattener (static-kind): Base.names … | pos 146, loc <dir>/consumer.ts:4:2, frame "5  |    static readonly names: readonly ['a'] = ['a'];"
+## two sources, the static in its own, want 4:2; partial.ts first; text of its own text, of partial.ts text
+  rolldown: trait-flattener (static-kind): Base.names … | pos 133, loc <dir>/consumer.ts:4:2, frame "4 |   static readonly names: readonly ['a'] = ['a'];"
+  dev: trait-flattener (static-kind): Base.names … | pos 146, loc <dir>/consumer.ts:4:2, frame "5  |    static readonly names: readonly ['a'] = ['a'];"
+## two sources, the static in its own, want 4:2; partial.ts first; text of its own text, of partial.ts null
+  rolldown: trait-flattener (static-kind): Base.names … | pos undefined, loc <dir>/consumer.ts:4:2, frame none
+  dev: trait-flattener (static-kind): Base.names … | pos 146, loc <dir>/consumer.ts:4:2, frame "5  |    static readonly names: readonly ['a'] = ['a'];"
+## two sources, the static in its own, want 4:2; partial.ts first; text of its own null, of partial.ts text
+  rolldown: trait-flattener (static-kind): Base.names … | pos undefined, loc <dir>/consumer.ts:4:2, frame none
+  dev: trait-flattener (static-kind): Base.names … | pos 146, loc <dir>/consumer.ts:4:2, frame "5  |    static readonly names: readonly ['a'] = ['a'];"
+## two sources, the static in its own, want 4:2; partial.ts first; text of its own null, of partial.ts null
+  rolldown: trait-flattener (static-kind): Base.names … | pos undefined, loc <dir>/consumer.ts:4:2, frame none
+  dev: trait-flattener (static-kind): Base.names … | pos 146, loc <dir>/consumer.ts:4:2, frame "5  |    static readonly names: readonly ['a'] = ['a'];"
+## two sources, the static in partial.ts, want partial.ts:104; its own first; text of its own text, of partial.ts text
+  rolldown: trait-flattener (static-kind): Base.names …, at <dir>/partial.ts:104:3 | pos undefined, loc undefined, frame none
+  dev: trait-flattener (static-kind): Base.names … | pos 146, loc <dir>/partial.ts:104:2, frame "5  |    static readonly names: readonly ['a'] = ['a'];"
+## two sources, the static in partial.ts, want partial.ts:104; its own first; text of its own text, of partial.ts null
+  rolldown: trait-flattener (static-kind): Base.names …, at <dir>/partial.ts:104:3 | pos undefined, loc undefined, frame none
+  dev: trait-flattener (static-kind): Base.names … | pos 146, loc <dir>/partial.ts:104:2, frame "5  |    static readonly names: readonly ['a'] = ['a'];"
+## two sources, the static in partial.ts, want partial.ts:104; its own first; text of its own null, of partial.ts text
+  rolldown: trait-flattener (static-kind): Base.names …, at <dir>/partial.ts:104:3 | pos undefined, loc undefined, frame none
+  dev: trait-flattener (static-kind): Base.names … | pos 146, loc <dir>/partial.ts:104:2, frame "5  |    static readonly names: readonly ['a'] = ['a'];"
+## two sources, the static in partial.ts, want partial.ts:104; its own first; text of its own null, of partial.ts null
+  rolldown: trait-flattener (static-kind): Base.names …, at <dir>/partial.ts:104:3 | pos undefined, loc undefined, frame none
+  dev: trait-flattener (static-kind): Base.names … | pos 146, loc <dir>/partial.ts:104:2, frame "5  |    static readonly names: readonly ['a'] = ['a'];"
+## two sources, the static in partial.ts, want partial.ts:104; partial.ts first; text of its own text, of partial.ts text
+  rolldown: trait-flattener (static-kind): Base.names …, at <dir>/partial.ts:104:3 | pos undefined, loc undefined, frame none
+  dev: trait-flattener (static-kind): Base.names … | pos 146, loc <dir>/partial.ts:104:2, frame "5  |    static readonly names: readonly ['a'] = ['a'];"
+## two sources, the static in partial.ts, want partial.ts:104; partial.ts first; text of its own text, of partial.ts null
+  rolldown: trait-flattener (static-kind): Base.names …, at <dir>/partial.ts:104:3 | pos undefined, loc undefined, frame none
+  dev: trait-flattener (static-kind): Base.names … | pos 146, loc <dir>/partial.ts:104:2, frame "5  |    static readonly names: readonly ['a'] = ['a'];"
+## two sources, the static in partial.ts, want partial.ts:104; partial.ts first; text of its own null, of partial.ts text
+  rolldown: trait-flattener (static-kind): Base.names …, at <dir>/partial.ts:104:3 | pos undefined, loc undefined, frame none
+  dev: trait-flattener (static-kind): Base.names … | pos 146, loc <dir>/partial.ts:104:2, frame "5  |    static readonly names: readonly ['a'] = ['a'];"
+## two sources, the static in partial.ts, want partial.ts:104; partial.ts first; text of its own null, of partial.ts null
+  rolldown: trait-flattener (static-kind): Base.names …, at <dir>/partial.ts:104:3 | pos undefined, loc undefined, frame none
+  dev: trait-flattener (static-kind): Base.names … | pos 146, loc <dir>/partial.ts:104:2, frame "5  |    static readonly names: readonly ['a'] = ['a'];"
+
+# 4. The built files of @ydinjs/core (93) and @ydinjs/material-x (655), built with the plugin of 6a73c437c and with the
+# repair, compared by sha256sum: no differences.

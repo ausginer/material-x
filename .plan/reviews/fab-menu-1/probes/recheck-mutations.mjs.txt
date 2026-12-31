@@ -1,0 +1,30 @@
+import { readFileSync, writeFileSync, existsSync, rmSync } from 'node:fs'; import { execSync, spawnSync } from 'node:child_process';
+const R='<repo>/packages/material-x/', S='<scratch>/';
+const H='src/fab-menu/hooks/useItemClickFocus.ts', B='tests/fab-menu/fab-menu.browser.test.ts';
+const G="if (hasBorrowedFocus && event.key !== 'Escape')", END="          hasBorrowedFocus = false;\n\n";
+const L=[
+ ['never-end',[[END,'']]],
+ ['end-early',[[END,''],["      setTimeout(() => {\n        setTimeout(() => {","      setTimeout(() => {\n        hasBorrowedFocus = false;\n        setTimeout(() => {"]]],
+ ['no-keyup',[["  fab.addEventListener('keyup', cancelKey);\n",'']]],
+ ['no-keydown',[["  fab.addEventListener('keydown', cancelKey);\n",'']]],
+ ['no-keypress',[["  fab.addEventListener('keypress', cancelKey);\n",'']]],
+ ['no-rule',[[G,"if (hasBorrowedFocus && event.key === 'x-none')"]]],
+ ['escape-too',[[G,"if (hasBorrowedFocus)"]]],
+ ['enter-space-only',[[G,"if (hasBorrowedFocus && (event.key === 'Enter' || event.key === ' '))"]]],
+ ['end-only-when-open',[[END,"          if (popover.matches(':popover-open')) {\n            hasBorrowedFocus = false;\n          }\n\n"]]],
+ ['end-late',[[END,"          setTimeout(() => {\n            hasBorrowedFocus = false;\n          }, 1000);\n\n"]]],
+];
+if (execSync('git status --porcelain -- src',{cwd:R}).toString()) { console.log('dirty source'); process.exit(1); }
+const src=readFileSync(R+H,'utf8'); const only=process.argv.slice(3);
+const e=process.argv[2];
+for (const [name,eds] of L) { if (only.length&&!only.includes(name)) continue;
+  try {
+    let s=src, bad=false; for (const [a,b] of eds) { if(!s.includes(a)){console.log(name,'NO MATCH');bad=true;} s=s.replace(a,()=>b); }
+    if (bad) continue; writeFileSync(R+H,s);
+    const out=S+'mut-'+name+'-'+e+'.json'; rmSync(out,{force:true});
+    spawnSync('aube',['exec','just','test',B,'--reporter=json','--outputFile.json='+out],{cwd:R,env:{...process.env,MX_TEST_ENGINES:e},shell:true,stdio:'ignore'});
+    const j=existsSync(out)?JSON.parse(readFileSync(out,'utf8')):null; const all=j?.testResults.flatMap(x=>x.assertionResults)??[]; const fail=all.filter(x=>x.status==='failed');
+    console.log(name+' | '+e+' | '+fail.length+' of '+all.filter(x=>x.status==='passed'||x.status==='failed').length+' fail'); for (const x of fail) console.log('    '+x.fullName);
+  } finally { writeFileSync(R+H,src); }
+}
+console.log('git:',execSync('git status --porcelain',{cwd:R}).toString()||'clean');

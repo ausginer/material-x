@@ -1,0 +1,31 @@
+import { it } from 'vitest';
+import { cdp } from 'vitest/browser';
+import '../src/list/list.ts';
+import '../src/list/list-button-item.ts';
+import '../src/list/list-link-item.ts';
+import { nextFrame } from './browser.ts';
+const rows: string[] = [];
+const key = async () => {
+  const s = cdp() as any;
+  await s.send('Input.dispatchKeyEvent', { type: 'rawKeyDown', modifiers: 1, key: 'k', code: 'KeyK', windowsVirtualKeyCode: 75 });
+  await s.send('Input.dispatchKeyEvent', { type: 'char', modifiers: 1, key: 'k', text: 'k', unmodifiedText: 'k' });
+  await s.send('Input.dispatchKeyEvent', { type: 'keyUp', modifiers: 1, key: 'k', code: 'KeyK', windowsVirtualKeyCode: 75 });
+  await new Promise((r) => setTimeout(r, 100));
+};
+it('key', async () => {
+  for (const html of ['<button id="item" accesskey="k">Plain</button>', ...['mx-list-button-item', 'mx-list-link-item href="#went"'].flatMap((t) => { const n = t.split(' ')[0]; return ['', '<button slot="actions">One</button>'].map((a) => '<' + t + ' id="item" accesskey="k">Label' + a + '</' + n + '>'); })]) {
+    location.hash = '';
+    document.body.innerHTML = '<input id="before"><mx-list id="list">' + html + '</mx-list>';
+    await nextFrame();
+    await nextFrame();
+    const item = document.querySelector<HTMLElement>('#item')!;
+    const ev: string[] = [];
+    item.addEventListener('click', (e) => ev.push('item:' + (e.target as Element).id + ' trusted=' + e.isTrusted));
+    item.shadowRoot?.querySelector('.host')!.addEventListener('click', () => ev.push('native'));
+    document.querySelector('#list')!.addEventListener('click', (e) => ev.push('list:' + (e.target as Element).id + ' trusted=' + e.isTrusted));
+    document.querySelector<HTMLElement>('#before')!.focus();
+    await key();
+    rows.push('K mx- ' + html + ': [' + ev.join(', ') + '] active=' + document.activeElement!.id + ' hash=' + location.hash);
+  }
+  throw new Error(rows.join('\n'));
+});

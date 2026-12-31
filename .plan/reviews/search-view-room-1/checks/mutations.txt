@@ -1,0 +1,140 @@
+### chromium M0 unmutated
+ Test Files  1 passed (1)
+      Tests  60 passed (60)
+### chromium M1: #920's mutation, 100dvh for the 100% of the room
+ × |browser (chromium)| tests/search/search-view-window.browser.test.ts:727 > mx-search-view docked under a CSS zoom > should end at the window’s bottom with 30 results and an anchor low in the window
+AssertionError: expected 779.984375 to be close to 720, received difference is 59.984375, but expected 0.05
+ Test Files  1 failed (1)
+      Tests  1 failed | 59 passed (60)
+### chromium M2: no limit of the room
+ × |browser (chromium)| tests/search/search-view-window.browser.test.ts:127 > mx-search-view docked in the window, ltr > should be whole with the anchor in the middle, under 30 results
+ × |browser (chromium)| tests/search/search-view-window.browser.test.ts:127 > mx-search-view docked in the window, rtl > should be whole with the anchor in the middle, under 30 results
+ × |browser (chromium)| tests/search/search-view-window.browser.test.ts:194 > mx-search-view docked with changing results > should be whole in the window with 30 results
+ × |browser (chromium)| tests/search/search-view-window.browser.test.ts:727 > mx-search-view docked under a CSS zoom > should end at the window’s bottom with 30 results and an anchor low in the window
+AssertionError: expected { left: +0, top: +0, right: +0, …(1) } to deeply equal { left: +0, top: +0, right: +0, …(1) }
+AssertionError: expected 780 to be close to 720, received difference is 60, but expected 0.05
+ Test Files  1 failed (1)
+      Tests  4 failed | 56 passed (60)
+### chromium M3: both limits multiplied by the zoom of 1.5, as #903 in Safari 27.2
+ × |browser (chromium)| tests/search/search-view-window.browser.test.ts:127 > mx-search-view docked in the window, ltr > should be whole with the anchor in the middle, under 30 results
+ × |browser (chromium)| tests/search/search-view-window.browser.test.ts:127 > mx-search-view docked in the window, rtl > should be whole with the anchor in the middle, under 30 results
+ × |browser (chromium)| tests/search/search-view-window.browser.test.ts:194 > mx-search-view docked with changing results > should be whole in the window with 30 results
+ × |browser (chromium)| tests/search/search-view-window.browser.test.ts:712 > mx-search-view docked under a CSS zoom > should be two thirds of the window tall with 30 results
+ × |browser (chromium)| tests/search/search-view-window.browser.test.ts:727 > mx-search-view docked under a CSS zoom > should end at the window’s bottom with 30 results and an anchor low in the window
+AssertionError: expected { left: +0, top: +0, right: +0, …(1) } to deeply equal { left: +0, top: +0, right: +0, …(1) }
+AssertionError: expected 720 to be close to 480, received difference is 240, but expected 0.05
+AssertionError: expected 1020 to be close to 720, received difference is 300, but expected 0.05
+ Test Files  1 failed (1)
+      Tests  5 failed | 55 passed (60)
+### chromium M4: 99% for the 100% of the room, a view that ends above the window's bottom
+ × |browser (chromium)| tests/search/search-view-window.browser.test.ts:727 > mx-search-view docked under a CSS zoom > should end at the window’s bottom with 30 results and an anchor low in the window
+AssertionError: expected 712.796875 to be close to 720, received difference is 7.203125, but expected 0.05
+ Test Files  1 failed (1)
+      Tests  1 failed | 59 passed (60)
+### chromium M5: no limit of two thirds
+ × |browser (chromium)| tests/search/search-view-window.browser.test.ts:712 > mx-search-view docked under a CSS zoom > should be two thirds of the window tall with 30 results
+AssertionError: expected 708 to be close to 480, received difference is 228, but expected 0.05
+ Test Files  1 failed (1)
+      Tests  1 failed | 59 passed (60)
+### chromium P: the row's boxes, the row alone
+@@{"innerHeight":720,"innerWidth":1280,"top":300,"bottom":720,"height":420,"minBlockSize":"240px","zoom":"1.5","resultsClient":222,"resultsScroll":1738}
+ Test Files  1 passed (1)
+      Tests  1 passed | 59 skipped (60)
+### chromium P1: the row's boxes with M1
+@@{"innerHeight":720,"innerWidth":1280,"top":300,"bottom":779.984375,"height":479.984375,"minBlockSize":"240px","zoom":"1.5","resultsClient":262,"resultsScroll":1738}
+ × |browser (chromium)| tests/search/review-probe.browser.test.ts:727 > mx-search-view docked under a CSS zoom > should end at the window’s bottom with 30 results and an anchor low in the window 436ms
+AssertionError: expected 779.984375 to be close to 720, received difference is 59.984375, but expected 0.05
+ Test Files  1 failed (1)
+      Tests  1 failed | 59 skipped (60)
+
+### firefox M1: #920's mutation, 100dvh for the 100% of the room
+ × |browser/firefox (firefox)| tests/search/search-view-window.browser.test.ts:727 > mx-search-view docked under a CSS zoom > should end at the window’s bottom with 30 results and an anchor low in the window
+AssertionError: expected 780 to be close to 720, received difference is 60, but expected 0.05
+ Test Files  1 failed (1)
+      Tests  1 failed | 59 passed (60)
+### firefox M2: no limit of the room
+ × |browser/firefox (firefox)| tests/search/search-view-window.browser.test.ts:127 > mx-search-view docked in the window, ltr > should be whole with the anchor in the middle, under 30 results
+ × |browser/firefox (firefox)| tests/search/search-view-window.browser.test.ts:127 > mx-search-view docked in the window, rtl > should be whole with the anchor in the middle, under 30 results
+ × |browser/firefox (firefox)| tests/search/search-view-window.browser.test.ts:194 > mx-search-view docked with changing results > should be whole in the window with 30 results
+ × |browser/firefox (firefox)| tests/search/search-view-window.browser.test.ts:727 > mx-search-view docked under a CSS zoom > should end at the window’s bottom with 30 results and an anchor low in the window
+AssertionError: expected { left: +0, top: +0, right: +0, …(1) } to deeply equal { left: +0, top: +0, right: +0, …(1) }
+AssertionError: expected 780 to be close to 720, received difference is 60, but expected 0.05
+ Test Files  1 failed (1)
+      Tests  4 failed | 56 passed (60)
+### firefox M3: both limits multiplied by the zoom of 1.5, as #903 in Safari 27.2
+ × |browser/firefox (firefox)| tests/search/search-view-window.browser.test.ts:127 > mx-search-view docked in the window, ltr > should be whole with the anchor in the middle, under 30 results
+ × |browser/firefox (firefox)| tests/search/search-view-window.browser.test.ts:127 > mx-search-view docked in the window, rtl > should be whole with the anchor in the middle, under 30 results
+ × |browser/firefox (firefox)| tests/search/search-view-window.browser.test.ts:194 > mx-search-view docked with changing results > should be whole in the window with 30 results
+ × |browser/firefox (firefox)| tests/search/search-view-window.browser.test.ts:712 > mx-search-view docked under a CSS zoom > should be two thirds of the window tall with 30 results
+ × |browser/firefox (firefox)| tests/search/search-view-window.browser.test.ts:727 > mx-search-view docked under a CSS zoom > should end at the window’s bottom with 30 results and an anchor low in the window
+AssertionError: expected { left: +0, top: +0, right: +0, …(1) } to deeply equal { left: +0, top: +0, right: +0, …(1) }
+AssertionError: expected 720 to be close to 480, received difference is 240, but expected 0.05
+AssertionError: expected 1020 to be close to 720, received difference is 300, but expected 0.05
+ Test Files  1 failed (1)
+      Tests  5 failed | 55 passed (60)
+### firefox M4: 99% for the 100% of the room, a view that ends above the window's bottom
+ × |browser/firefox (firefox)| tests/search/search-view-window.browser.test.ts:727 > mx-search-view docked under a CSS zoom > should end at the window’s bottom with 30 results and an anchor low in the window
+AssertionError: expected 712.7999877929688 to be close to 720, received difference is 7.20001220703125, but expected 0.05
+ Test Files  1 failed (1)
+      Tests  1 failed | 59 passed (60)
+### firefox M5: no limit of two thirds
+ × |browser/firefox (firefox)| tests/search/search-view-window.browser.test.ts:712 > mx-search-view docked under a CSS zoom > should be two thirds of the window tall with 30 results
+AssertionError: expected 708 to be close to 480, received difference is 228, but expected 0.05
+ Test Files  1 failed (1)
+      Tests  1 failed | 59 passed (60)
+### firefox P: the row's boxes, the row alone
+@@{"innerHeight":720,"innerWidth":1280,"top":300,"bottom":720,"height":420,"minBlockSize":"240px","zoom":"1.5","resultsClient":222,"resultsScroll":1738}
+ Test Files  1 passed (1)
+      Tests  1 passed | 59 skipped (60)
+### firefox P1: the row's boxes with M1
+@@{"innerHeight":720,"innerWidth":1280,"top":300,"bottom":780,"height":480,"minBlockSize":"240px","zoom":"1.5","resultsClient":262,"resultsScroll":1738}
+ × |browser/firefox (firefox)| tests/search/review-probe.browser.test.ts:727 > mx-search-view docked under a CSS zoom > should end at the window’s bottom with 30 results and an anchor low in the window 402ms
+AssertionError: expected 780 to be close to 720, received difference is 60, but expected 0.05
+ Test Files  1 failed (1)
+      Tests  1 failed | 59 skipped (60)
+
+### webkit M1: #920's mutation, 100dvh for the 100% of the room
+ × |browser/webkit (webkit)| tests/search/search-view-window.browser.test.ts:727 > mx-search-view docked under a CSS zoom > should end at the window’s bottom with 30 results and an anchor low in the window
+AssertionError: expected 780 to be close to 720, received difference is 60, but expected 0.05
+ Test Files  1 failed (1)
+      Tests  1 failed | 59 passed (60)
+### webkit M2: no limit of the room
+ × |browser/webkit (webkit)| tests/search/search-view-window.browser.test.ts:127 > mx-search-view docked in the window, ltr > should be whole with the anchor in the middle, under 30 results
+ × |browser/webkit (webkit)| tests/search/search-view-window.browser.test.ts:127 > mx-search-view docked in the window, rtl > should be whole with the anchor in the middle, under 30 results
+ × |browser/webkit (webkit)| tests/search/search-view-window.browser.test.ts:194 > mx-search-view docked with changing results > should be whole in the window with 30 results
+ × |browser/webkit (webkit)| tests/search/search-view-window.browser.test.ts:727 > mx-search-view docked under a CSS zoom > should end at the window’s bottom with 30 results and an anchor low in the window
+AssertionError: expected { left: +0, top: +0, right: +0, …(1) } to deeply equal { left: +0, top: +0, right: +0, …(1) }
+AssertionError: expected 780 to be close to 720, received difference is 60, but expected 0.05
+ Test Files  1 failed (1)
+      Tests  4 failed | 56 passed (60)
+### webkit M3: both limits multiplied by the zoom of 1.5, as #903 in Safari 27.2
+ × |browser/webkit (webkit)| tests/search/search-view-window.browser.test.ts:127 > mx-search-view docked in the window, ltr > should be whole with the anchor in the middle, under 30 results
+ × |browser/webkit (webkit)| tests/search/search-view-window.browser.test.ts:127 > mx-search-view docked in the window, rtl > should be whole with the anchor in the middle, under 30 results
+ × |browser/webkit (webkit)| tests/search/search-view-window.browser.test.ts:194 > mx-search-view docked with changing results > should be whole in the window with 30 results
+ × |browser/webkit (webkit)| tests/search/search-view-window.browser.test.ts:712 > mx-search-view docked under a CSS zoom > should be two thirds of the window tall with 30 results
+ × |browser/webkit (webkit)| tests/search/search-view-window.browser.test.ts:727 > mx-search-view docked under a CSS zoom > should end at the window’s bottom with 30 results and an anchor low in the window
+AssertionError: expected { left: +0, top: +0, right: +0, …(1) } to deeply equal { left: +0, top: +0, right: +0, …(1) }
+AssertionError: expected 720 to be close to 480, received difference is 240, but expected 0.05
+AssertionError: expected 1020 to be close to 720, received difference is 300, but expected 0.05
+ Test Files  1 failed (1)
+      Tests  5 failed | 55 passed (60)
+### webkit M4: 99% for the 100% of the room, a view that ends above the window's bottom
+ × |browser/webkit (webkit)| tests/search/search-view-window.browser.test.ts:727 > mx-search-view docked under a CSS zoom > should end at the window’s bottom with 30 results and an anchor low in the window
+AssertionError: expected 712.796875 to be close to 720, received difference is 7.203125, but expected 0.05
+ Test Files  1 failed (1)
+      Tests  1 failed | 59 passed (60)
+### webkit M5: no limit of two thirds
+ × |browser/webkit (webkit)| tests/search/search-view-window.browser.test.ts:712 > mx-search-view docked under a CSS zoom > should be two thirds of the window tall with 30 results
+AssertionError: expected 708 to be close to 480, received difference is 228, but expected 0.05
+ Test Files  1 failed (1)
+      Tests  1 failed | 59 passed (60)
+### webkit P: the row's boxes, the row alone
+@@{"innerHeight":720,"innerWidth":1280,"top":300,"bottom":720,"height":420,"minBlockSize":"240px","zoom":"1.5","resultsClient":222,"resultsScroll":1738}
+ Test Files  1 passed (1)
+      Tests  1 passed | 59 skipped (60)
+### webkit P1: the row's boxes with M1
+@@{"innerHeight":720,"innerWidth":1280,"top":300,"bottom":780,"height":480,"minBlockSize":"240px","zoom":"1.5","resultsClient":262,"resultsScroll":1738}
+ × |browser/webkit (webkit)| tests/search/review-probe.browser.test.ts:727 > mx-search-view docked under a CSS zoom > should end at the window’s bottom with 30 results and an anchor low in the window 355ms
+AssertionError: expected 780 to be close to 720, received difference is 60, but expected 0.05
+ Test Files  1 failed (1)
+      Tests  1 failed | 59 skipped (60)

@@ -1,0 +1,6 @@
+probes/held-space.browser.test.ts.txt on the unit, 2026-12-29. The same line in Chromium, Firefox and WebKit.
+Space is pressed on an item, repeated twice and released. afterDown is [FAB menu open, FAB has focus] after the first keydown. clicks are the FAB's.
+
+The page stops each repeat's keydown                              {"afterDown":[true,false],"open":false,"fab":true,"clicks":0}
+The page stops nothing                                            {"afterDown":[true,false],"open":false,"fab":true,"clicks":0}
+The page stops each repeat and clicks the item at the first keydown {"afterDown":[false,true],"open":true,"fab":true,"clicks":1}

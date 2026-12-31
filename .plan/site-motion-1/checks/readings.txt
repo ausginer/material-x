@@ -1,0 +1,62 @@
+Read on 2026-12-24 by the architect. The published site is the build of main that
+GitHub Pages served that day (last-modified 17:27:34 GMT). 1280 by 800, no
+preference for reduced motion.
+
+$ node .plan/site-motion-1/probes/motion.ts
+
+The candidate's times are ten times the real ones. Each line has the popover's
+state, and then the properties that are animating on the popover or on the
+search view's dialog.
+
+## chromium 158.0.8127.18
+published | opened | {"open":true,"display":"block","opacity":"1.00","scale":"none","focus":"input","expanded":"true"} []
+published | open, at rest | {"open":true,"display":"block","opacity":"1.00","scale":"none","focus":"input","expanded":"true"} []
+published | closed by Escape | {"open":false,"display":"none","opacity":"1.00","scale":"none","focus":"mx-icon-button","expanded":"true"} []
+published | 300 ms later | {"open":false,"display":"none","opacity":"1.00","scale":"none","focus":"mx-icon-button","expanded":"false"} []
+  the popover is still drawn: false
+published | search opened | open: true []
+published | search closed | open: false []
+palette, switch, button with two icons: 40x40, 40x40, 40x40
+candidate | opened | {"open":true,"display":"block","opacity":"0.00","scale":"1 0.8","focus":"input","expanded":"true"} ["opacity","scale"]
+candidate | open, at rest | {"open":true,"display":"block","opacity":"1.00","scale":"1","focus":"input","expanded":"true"} []
+candidate | closed by Escape | {"open":false,"display":"block","opacity":"1.00","scale":"1","focus":"mx-icon-button","expanded":"true"} ["display","opacity","overlay","scale"]
+candidate | 300 ms later | {"open":false,"display":"block","opacity":"0.37","scale":"1 0.936399","focus":"mx-icon-button","expanded":"false"} ["display","opacity","overlay","scale"]
+  the popover is still drawn: true
+candidate | opened again inside the exit | {"open":true,"display":"block","opacity":"0.47","scale":"1 0.942771","focus":"input","expanded":"true"} ["opacity","scale"]
+candidate | after the exit | {"open":false,"display":"none","opacity":"0.00","scale":"1 0.8","focus":"mx-icon-button","expanded":"false"} []
+
+## firefox 159.0
+published | opened | {"open":true,"display":"block","opacity":"1.00","scale":"none","focus":"input","expanded":"true"} []
+published | open, at rest | {"open":true,"display":"block","opacity":"1.00","scale":"none","focus":"input","expanded":"true"} []
+published | closed by Escape | {"open":false,"display":"none","opacity":"1.00","scale":"none","focus":"mx-icon-button","expanded":"false"} []
+published | 300 ms later | {"open":false,"display":"none","opacity":"1.00","scale":"none","focus":"mx-icon-button","expanded":"false"} []
+  the popover is still drawn: false
+published | search opened | open: true []
+published | search closed | open: false []
+palette, switch, button with two icons: 40x40, 40x40, 40x40
+candidate | opened | {"open":true,"display":"block","opacity":"0.00","scale":"1 0.8","focus":"input","expanded":"true"} ["opacity","scale"]
+candidate | open, at rest | {"open":true,"display":"block","opacity":"1.00","scale":"1","focus":"input","expanded":"true"} []
+candidate | closed by Escape | {"open":false,"display":"none","opacity":"0.00","scale":"1 0.8","focus":"mx-icon-button","expanded":"false"} []
+candidate | 300 ms later | {"open":false,"display":"none","opacity":"0.00","scale":"1 0.8","focus":"mx-icon-button","expanded":"false"} []
+  the popover is still drawn: false
+candidate | opened again inside the exit | {"open":true,"display":"block","opacity":"0.13","scale":"1 0.8073","focus":"input","expanded":"true"} ["opacity","scale"]
+candidate | after the exit | {"open":false,"display":"none","opacity":"0.00","scale":"1 0.8","focus":"mx-icon-button","expanded":"false"} []
+
+## webkit 27.2
+published | opened | {"open":true,"display":"block","opacity":"1.00","scale":"none","focus":"input","expanded":"false"} []
+published | open, at rest | {"open":true,"display":"block","opacity":"1.00","scale":"none","focus":"input","expanded":"true"} []
+published | closed by Escape | {"open":false,"display":"none","opacity":"1.00","scale":"none","focus":"mx-icon-button","expanded":"false"} []
+published | 300 ms later | {"open":false,"display":"none","opacity":"1.00","scale":"none","focus":"mx-icon-button","expanded":"false"} []
+  the popover is still drawn: false
+published | search opened | open: true []
+published | search closed | open: false []
+palette, switch, button with two icons: 40x40, 40x40, 40x40
+candidate | opened | {"open":true,"display":"block","opacity":"0.00","scale":"1 0.8","focus":"input","expanded":"false"} ["opacity","scale"]
+candidate | open, at rest | {"open":true,"display":"block","opacity":"1.00","scale":"1","focus":"input","expanded":"true"} []
+candidate | closed by Escape | {"open":false,"display":"none","opacity":"0.00","scale":"1 0.8","focus":"mx-icon-button","expanded":"false"} []
+candidate | 300 ms later | {"open":false,"display":"none","opacity":"0.00","scale":"1 0.8","focus":"mx-icon-button","expanded":"false"} []
+  the popover is still drawn: false
+candidate | opened again inside the exit | {"open":true,"display":"block","opacity":"0.15","scale":"1 0.808849","focus":"input","expanded":"true"} ["opacity","scale"]
+candidate | after the exit | {"open":false,"display":"none","opacity":"0.00","scale":"1 0.8","focus":"mx-icon-button","expanded":"false"} []
+
+The candidate's CSS, at its real times: 1252 bytes, 475 with Brotli.

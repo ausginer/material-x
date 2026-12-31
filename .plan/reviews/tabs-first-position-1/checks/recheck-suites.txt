@@ -1,0 +1,28 @@
+At f431a1c98, 2026-12-29, unmutated, one engine at a time, load average 25 to 40. probes/recheck.mjs, steps "suite" and "site".
+The 15 files are tests/tabs, parent-child, parent-child-sequences, roving-children, forwarded-slots, axe, forwarded-children, default-keywords, reduced-motion, core/hidden and first-paint.
+The site's rows are the six of #1173 and the one of #1174, with material-x and the site built by each run.
+
+== material-x, the 15 files: chromium
+Test Files  15 passed (15)
+Tests  1394 passed (1394)
+
+== material-x, the 15 files: firefox
+Test Files  14 passed | 1 skipped (15)
+Tests  1203 passed | 191 skipped (1394)
+
+== material-x, the 15 files: webkit
+Test Files  14 passed | 1 skipped (15)
+Tests  1198 passed | 196 skipped (1394)
+
+== site, -t "#1173|#1174": chromium
+Test Files  2 passed (2)
+Tests  7 passed | 294 skipped (301)
+
+== site, -t "#1173|#1174": firefox
+Test Files  2 passed (2)
+Tests  7 passed | 294 skipped (301)
+
+== site, -t "#1173|#1174": webkit
+Test Files  2 passed (2)
+Tests  7 passed | 294 skipped (301)
+

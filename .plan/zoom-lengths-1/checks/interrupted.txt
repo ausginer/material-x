@@ -1,0 +1,10 @@
+Changes that interrupt a motion of a list item's corner, main (6f5c959b2) against 53dec11f1, by the architect's
+../probes/one-corner.browser.test.ts.txt, "interrupted": 128 changes at each zoom, in each engine. "Jump" is one-corner.txt's, over 0.6px.
+
+chromium: jumps on main 0 at zoom 1 and 0 at 1.5; now 0 and 0. Other than main at zoom 1: 16, by at most 3.03px, in 10% > 30px > none and 12px > 10% > 30px. At 1.5 other than at 1: 0.
+firefox: jumps on main 0 at zoom 1 and 124 at 1.5; now 0 and 0. Other than main at zoom 1: 16, by at most 3.03px, in 10% > 30px > none and 12px > 10% > 30px. At 1.5 other than at 1: 0.
+webkit: jumps on main 0 at zoom 1 and 0 at 1.5; now 0 and 0. Other than main at zoom 1: 16, by at most 3.03px, in 10% > 30px > none and 12px > 10% > 30px. At 1.5 other than at 1: 0.
+
+WebKit was read three times. In the first reading, 6 changes at zoom 1 had a box 133.33px wide, 200 divided by the 1.5 of
+an earlier case, and the probe turns a percentage into px by that width. Two of them counted as jumps, from 20 to 13.33px.
+The length and the percentage themselves gave main's corner for a box of 200px. The second and third readings, of which the third is above, have no such box.

@@ -1,0 +1,195 @@
+Runs of 2026-12-23 at 846c54ef4: probes/mutate.ts on the built site, one engine at a time.
+In Firefox, "none" and each HM13 mutation also have the failure of reviewer-1.
+
+== [chromium] none
+exit 0; Tests  53 passed | 56 skipped (109)
+== [chromium] P2 least width under 600px removed, six columns
+exit 1; Tests  2 failed | 34 passed | 73 skipped (109)
+  |rows| tests/rows/home.node.test.ts:1088 > HM12: the shape row fits > at 320px > should draw the first 3 shapes and no part of another
+  |rows| tests/rows/home.node.test.ts:1088 > HM12: the shape row fits > at 412px > should draw the first 3 shapes and no part of another
+== [chromium] P2 clip of the shapes that do not fit removed
+exit 1; Tests  17 failed | 19 passed | 73 skipped (109)
+  |rows| tests/rows/home.node.test.ts:1088 > HM12: the shape row fits > at 320px > should draw the first 3 shapes and no part of another
+  |rows| tests/rows/home.node.test.ts:1088 > HM12: the shape row fits > at 412px > should draw the first 3 shapes and no part of another
+  |rows| tests/rows/home.node.test.ts:1096 > HM12: the shape row fits > at 320px > should draw each shape whole
+  |rows| tests/rows/home.node.test.ts:1108 > HM12: the shape row fits > at 320px > should draw square shapes of one size on one line
+  |rows| tests/rows/home.node.test.ts:1118 > HM12: the shape row fits > at 320px > should take the room's width, with gaps from 8px to a third of a shape
+  |rows| tests/rows/home.node.test.ts:1096 > HM12: the shape row fits > at 412px > should draw each shape whole
+  |rows| tests/rows/home.node.test.ts:1108 > HM12: the shape row fits > at 412px > should draw square shapes of one size on one line
+  |rows| tests/rows/home.node.test.ts:1118 > HM12: the shape row fits > at 412px > should take the room's width, with gaps from 8px to a third of a shape
+  |rows| tests/rows/home.node.test.ts:1096 > HM12: the shape row fits > at 599px > should draw each shape whole
+  |rows| tests/rows/home.node.test.ts:1108 > HM12: the shape row fits > at 599px > should draw square shapes of one size on one line
+  |rows| tests/rows/home.node.test.ts:1118 > HM12: the shape row fits > at 599px > should take the room's width, with gaps from 8px to a third of a shape
+  |rows| tests/rows/home.node.test.ts:1096 > HM12: the shape row fits > at 600px > should draw each shape whole
+  |rows| tests/rows/home.node.test.ts:1108 > HM12: the shape row fits > at 600px > should draw square shapes of one size on one line
+  |rows| tests/rows/home.node.test.ts:1118 > HM12: the shape row fits > at 600px > should take the room's width, with gaps from 8px to a third of a shape
+  |rows| tests/rows/home.node.test.ts:1096 > HM12: the shape row fits > at 840px > should draw each shape whole
+  |rows| tests/rows/home.node.test.ts:1108 > HM12: the shape row fits > at 840px > should draw square shapes of one size on one line
+  |rows| tests/rows/home.node.test.ts:1118 > HM12: the shape row fits > at 840px > should take the room's width, with gaps from 8px to a third of a shape
+== [chromium] P2 gap removed
+exit 1; Tests  6 failed | 30 passed | 73 skipped (109)
+  |rows| tests/rows/home.node.test.ts:1118 > HM12: the shape row fits > at 320px > should take the room's width, with gaps from 8px to a third of a shape
+  |rows| tests/rows/home.node.test.ts:1118 > HM12: the shape row fits > at 600px > should take the room's width, with gaps from 8px to a third of a shape
+  |rows| tests/rows/home.node.test.ts:1118 > HM12: the shape row fits > at 840px > should take the room's width, with gaps from 8px to a third of a shape
+  |rows| tests/rows/home.node.test.ts:1118 > HM12: the shape row fits > at 1280px > should take the room's width, with gaps from 8px to a third of a shape
+  |rows| tests/rows/home.node.test.ts:1118 > HM12: the shape row fits > at 1920px > should take the room's width, with gaps from 8px to a third of a shape
+  |rows| tests/rows/home.node.test.ts:1118 > HM12: the shape row fits > at 599px > should take the room's width, with gaps from 8px to a third of a shape
+== [chromium] P2 the 112px cap of a shape under 600px removed
+exit 1; Tests  1 failed | 35 passed | 73 skipped (109)
+  |rows| tests/rows/home.node.test.ts:1096 > HM12: the shape row fits > at 412px > should draw each shape whole
+== [chromium] P3 room height 200px to 180px
+exit 1; Tests  4 failed | 32 passed | 73 skipped (109)
+  |rows| tests/rows/home.node.test.ts:1134 > HM12: the shape row fits > at 600px > should have a room 200px high
+  |rows| tests/rows/home.node.test.ts:1134 > HM12: the shape row fits > at 840px > should have a room 200px high
+  |rows| tests/rows/home.node.test.ts:1134 > HM12: the shape row fits > at 1280px > should have a room 200px high
+  |rows| tests/rows/home.node.test.ts:1134 > HM12: the shape row fits > at 1920px > should have a room 200px high
+== [chromium] P1 two shapes swapped with their roles
+exit 1; Tests  1 failed | 6 passed | 102 skipped (109)
+  |rows| tests/rows/home.node.test.ts:1238 > HM13: the shape row's colours > should give each shape its shape's outline
+== [chromium] P4 a role replaced by its default value
+exit 1; Tests  2 failed | 5 passed | 102 skipped (109)
+  |rows| tests/rows/home.node.test.ts:1198 > HM13: the shape row's colours > should give each shape the new scheme's colour after a pick of Blue in the bar in the light scheme
+  |rows| tests/rows/home.node.test.ts:1198 > HM13: the shape row's colours > should give each shape the new scheme's colour after a pick of Blue in the bar in the dark scheme
+== [chromium] P5 forced-color-adjust removed
+exit 1; Tests  2 failed | 5 passed | 102 skipped (109)
+  |rows| tests/rows/home.node.test.ts:1213 > HM13: the shape row's colours > should keep the scheme's colours in forced colours in the light scheme
+  |rows| tests/rows/home.node.test.ts:1213 > HM13: the shape row's colours > should keep the scheme's colours in forced colours in the dark scheme
+== [chromium] P6 aria-hidden removed
+exit 1; Tests  1 failed | 9 passed | 99 skipped (109)
+  |rows| tests/rows/home.node.test.ts:187 > HM1: Home's sections > should keep the shape row's room out of the accessibility tree
+== [chromium] P6 a word of text
+exit 1; Tests  1 failed | 9 passed | 99 skipped (109)
+  |rows| tests/rows/home.node.test.ts:193 > HM1: Home's sections > should have no text in the shape row's room
+== [chromium] P6 a shape that takes focus
+exit 1; Tests  1 failed | 9 passed | 99 skipped (109)
+  |rows| tests/rows/home.node.test.ts:199 > HM1: Home's sections > should have nothing that takes focus in the shape row's room
+exit 0
+
+== [firefox] none
+exit 1; Tests  1 failed | 52 passed | 56 skipped (109)
+  |rows/firefox| tests/rows/home.node.test.ts:1213 > HM13: the shape row's colours > should keep the scheme's colours in forced colours in the dark scheme
+== [firefox] P2 least width under 600px removed, six columns
+exit 1; Tests  2 failed | 34 passed | 73 skipped (109)
+  |rows/firefox| tests/rows/home.node.test.ts:1088 > HM12: the shape row fits > at 320px > should draw the first 3 shapes and no part of another
+  |rows/firefox| tests/rows/home.node.test.ts:1088 > HM12: the shape row fits > at 412px > should draw the first 3 shapes and no part of another
+== [firefox] P2 clip of the shapes that do not fit removed
+exit 1; Tests  17 failed | 19 passed | 73 skipped (109)
+  |rows/firefox| tests/rows/home.node.test.ts:1088 > HM12: the shape row fits > at 320px > should draw the first 3 shapes and no part of another
+  |rows/firefox| tests/rows/home.node.test.ts:1088 > HM12: the shape row fits > at 412px > should draw the first 3 shapes and no part of another
+  |rows/firefox| tests/rows/home.node.test.ts:1096 > HM12: the shape row fits > at 320px > should draw each shape whole
+  |rows/firefox| tests/rows/home.node.test.ts:1108 > HM12: the shape row fits > at 320px > should draw square shapes of one size on one line
+  |rows/firefox| tests/rows/home.node.test.ts:1118 > HM12: the shape row fits > at 320px > should take the room's width, with gaps from 8px to a third of a shape
+  |rows/firefox| tests/rows/home.node.test.ts:1096 > HM12: the shape row fits > at 412px > should draw each shape whole
+  |rows/firefox| tests/rows/home.node.test.ts:1108 > HM12: the shape row fits > at 412px > should draw square shapes of one size on one line
+  |rows/firefox| tests/rows/home.node.test.ts:1118 > HM12: the shape row fits > at 412px > should take the room's width, with gaps from 8px to a third of a shape
+  |rows/firefox| tests/rows/home.node.test.ts:1096 > HM12: the shape row fits > at 599px > should draw each shape whole
+  |rows/firefox| tests/rows/home.node.test.ts:1108 > HM12: the shape row fits > at 599px > should draw square shapes of one size on one line
+  |rows/firefox| tests/rows/home.node.test.ts:1118 > HM12: the shape row fits > at 599px > should take the room's width, with gaps from 8px to a third of a shape
+  |rows/firefox| tests/rows/home.node.test.ts:1096 > HM12: the shape row fits > at 600px > should draw each shape whole
+  |rows/firefox| tests/rows/home.node.test.ts:1108 > HM12: the shape row fits > at 600px > should draw square shapes of one size on one line
+  |rows/firefox| tests/rows/home.node.test.ts:1118 > HM12: the shape row fits > at 600px > should take the room's width, with gaps from 8px to a third of a shape
+  |rows/firefox| tests/rows/home.node.test.ts:1096 > HM12: the shape row fits > at 840px > should draw each shape whole
+  |rows/firefox| tests/rows/home.node.test.ts:1108 > HM12: the shape row fits > at 840px > should draw square shapes of one size on one line
+  |rows/firefox| tests/rows/home.node.test.ts:1118 > HM12: the shape row fits > at 840px > should take the room's width, with gaps from 8px to a third of a shape
+== [firefox] P2 gap removed
+exit 1; Tests  6 failed | 30 passed | 73 skipped (109)
+  |rows/firefox| tests/rows/home.node.test.ts:1118 > HM12: the shape row fits > at 320px > should take the room's width, with gaps from 8px to a third of a shape
+  |rows/firefox| tests/rows/home.node.test.ts:1118 > HM12: the shape row fits > at 600px > should take the room's width, with gaps from 8px to a third of a shape
+  |rows/firefox| tests/rows/home.node.test.ts:1118 > HM12: the shape row fits > at 840px > should take the room's width, with gaps from 8px to a third of a shape
+  |rows/firefox| tests/rows/home.node.test.ts:1118 > HM12: the shape row fits > at 599px > should take the room's width, with gaps from 8px to a third of a shape
+  |rows/firefox| tests/rows/home.node.test.ts:1118 > HM12: the shape row fits > at 1280px > should take the room's width, with gaps from 8px to a third of a shape
+  |rows/firefox| tests/rows/home.node.test.ts:1118 > HM12: the shape row fits > at 1920px > should take the room's width, with gaps from 8px to a third of a shape
+== [firefox] P2 the 112px cap of a shape under 600px removed
+exit 1; Tests  1 failed | 35 passed | 73 skipped (109)
+  |rows/firefox| tests/rows/home.node.test.ts:1096 > HM12: the shape row fits > at 412px > should draw each shape whole
+== [firefox] P3 room height 200px to 180px
+exit 1; Tests  4 failed | 32 passed | 73 skipped (109)
+  |rows/firefox| tests/rows/home.node.test.ts:1134 > HM12: the shape row fits > at 600px > should have a room 200px high
+  |rows/firefox| tests/rows/home.node.test.ts:1134 > HM12: the shape row fits > at 840px > should have a room 200px high
+  |rows/firefox| tests/rows/home.node.test.ts:1134 > HM12: the shape row fits > at 1280px > should have a room 200px high
+  |rows/firefox| tests/rows/home.node.test.ts:1134 > HM12: the shape row fits > at 1920px > should have a room 200px high
+== [firefox] P1 two shapes swapped with their roles
+exit 1; Tests  2 failed | 5 passed | 102 skipped (109)
+  |rows/firefox| tests/rows/home.node.test.ts:1213 > HM13: the shape row's colours > should keep the scheme's colours in forced colours in the dark scheme
+  |rows/firefox| tests/rows/home.node.test.ts:1238 > HM13: the shape row's colours > should give each shape its shape's outline
+== [firefox] P4 a role replaced by its default value
+exit 1; Tests  3 failed | 4 passed | 102 skipped (109)
+  |rows/firefox| tests/rows/home.node.test.ts:1198 > HM13: the shape row's colours > should give each shape the new scheme's colour after a pick of Blue in the bar in the light scheme
+  |rows/firefox| tests/rows/home.node.test.ts:1198 > HM13: the shape row's colours > should give each shape the new scheme's colour after a pick of Blue in the bar in the dark scheme
+  |rows/firefox| tests/rows/home.node.test.ts:1213 > HM13: the shape row's colours > should keep the scheme's colours in forced colours in the dark scheme
+== [firefox] P5 forced-color-adjust removed
+exit 1; Tests  2 failed | 5 passed | 102 skipped (109)
+  |rows/firefox| tests/rows/home.node.test.ts:1213 > HM13: the shape row's colours > should keep the scheme's colours in forced colours in the light scheme
+  |rows/firefox| tests/rows/home.node.test.ts:1213 > HM13: the shape row's colours > should keep the scheme's colours in forced colours in the dark scheme
+== [firefox] P6 aria-hidden removed
+exit 1; Tests  1 failed | 9 passed | 99 skipped (109)
+  |rows/firefox| tests/rows/home.node.test.ts:187 > HM1: Home's sections > should keep the shape row's room out of the accessibility tree
+== [firefox] P6 a word of text
+exit 1; Tests  1 failed | 9 passed | 99 skipped (109)
+  |rows/firefox| tests/rows/home.node.test.ts:193 > HM1: Home's sections > should have no text in the shape row's room
+== [firefox] P6 a shape that takes focus
+exit 1; Tests  1 failed | 9 passed | 99 skipped (109)
+  |rows/firefox| tests/rows/home.node.test.ts:199 > HM1: Home's sections > should have nothing that takes focus in the shape row's room
+exit 0
+
+== [webkit] none
+exit 0; Tests  51 passed | 58 skipped (109)
+== [webkit] P2 least width under 600px removed, six columns
+exit 1; Tests  2 failed | 34 passed | 73 skipped (109)
+  |rows/webkit| tests/rows/home.node.test.ts:1088 > HM12: the shape row fits > at 320px > should draw the first 3 shapes and no part of another
+  |rows/webkit| tests/rows/home.node.test.ts:1088 > HM12: the shape row fits > at 412px > should draw the first 3 shapes and no part of another
+== [webkit] P2 clip of the shapes that do not fit removed
+exit 1; Tests  17 failed | 19 passed | 73 skipped (109)
+  |rows/webkit| tests/rows/home.node.test.ts:1088 > HM12: the shape row fits > at 320px > should draw the first 3 shapes and no part of another
+  |rows/webkit| tests/rows/home.node.test.ts:1088 > HM12: the shape row fits > at 412px > should draw the first 3 shapes and no part of another
+  |rows/webkit| tests/rows/home.node.test.ts:1096 > HM12: the shape row fits > at 320px > should draw each shape whole
+  |rows/webkit| tests/rows/home.node.test.ts:1108 > HM12: the shape row fits > at 320px > should draw square shapes of one size on one line
+  |rows/webkit| tests/rows/home.node.test.ts:1118 > HM12: the shape row fits > at 320px > should take the room's width, with gaps from 8px to a third of a shape
+  |rows/webkit| tests/rows/home.node.test.ts:1096 > HM12: the shape row fits > at 412px > should draw each shape whole
+  |rows/webkit| tests/rows/home.node.test.ts:1108 > HM12: the shape row fits > at 412px > should draw square shapes of one size on one line
+  |rows/webkit| tests/rows/home.node.test.ts:1118 > HM12: the shape row fits > at 412px > should take the room's width, with gaps from 8px to a third of a shape
+  |rows/webkit| tests/rows/home.node.test.ts:1096 > HM12: the shape row fits > at 599px > should draw each shape whole
+  |rows/webkit| tests/rows/home.node.test.ts:1108 > HM12: the shape row fits > at 599px > should draw square shapes of one size on one line
+  |rows/webkit| tests/rows/home.node.test.ts:1118 > HM12: the shape row fits > at 599px > should take the room's width, with gaps from 8px to a third of a shape
+  |rows/webkit| tests/rows/home.node.test.ts:1096 > HM12: the shape row fits > at 600px > should draw each shape whole
+  |rows/webkit| tests/rows/home.node.test.ts:1108 > HM12: the shape row fits > at 600px > should draw square shapes of one size on one line
+  |rows/webkit| tests/rows/home.node.test.ts:1118 > HM12: the shape row fits > at 600px > should take the room's width, with gaps from 8px to a third of a shape
+  |rows/webkit| tests/rows/home.node.test.ts:1096 > HM12: the shape row fits > at 840px > should draw each shape whole
+  |rows/webkit| tests/rows/home.node.test.ts:1108 > HM12: the shape row fits > at 840px > should draw square shapes of one size on one line
+  |rows/webkit| tests/rows/home.node.test.ts:1118 > HM12: the shape row fits > at 840px > should take the room's width, with gaps from 8px to a third of a shape
+== [webkit] P2 gap removed
+exit 1; Tests  6 failed | 30 passed | 73 skipped (109)
+  |rows/webkit| tests/rows/home.node.test.ts:1118 > HM12: the shape row fits > at 320px > should take the room's width, with gaps from 8px to a third of a shape
+  |rows/webkit| tests/rows/home.node.test.ts:1118 > HM12: the shape row fits > at 600px > should take the room's width, with gaps from 8px to a third of a shape
+  |rows/webkit| tests/rows/home.node.test.ts:1118 > HM12: the shape row fits > at 840px > should take the room's width, with gaps from 8px to a third of a shape
+  |rows/webkit| tests/rows/home.node.test.ts:1118 > HM12: the shape row fits > at 1280px > should take the room's width, with gaps from 8px to a third of a shape
+  |rows/webkit| tests/rows/home.node.test.ts:1118 > HM12: the shape row fits > at 1920px > should take the room's width, with gaps from 8px to a third of a shape
+  |rows/webkit| tests/rows/home.node.test.ts:1118 > HM12: the shape row fits > at 599px > should take the room's width, with gaps from 8px to a third of a shape
+== [webkit] P2 the 112px cap of a shape under 600px removed
+exit 1; Tests  1 failed | 35 passed | 73 skipped (109)
+  |rows/webkit| tests/rows/home.node.test.ts:1096 > HM12: the shape row fits > at 412px > should draw each shape whole
+== [webkit] P3 room height 200px to 180px
+exit 1; Tests  4 failed | 32 passed | 73 skipped (109)
+  |rows/webkit| tests/rows/home.node.test.ts:1134 > HM12: the shape row fits > at 600px > should have a room 200px high
+  |rows/webkit| tests/rows/home.node.test.ts:1134 > HM12: the shape row fits > at 840px > should have a room 200px high
+  |rows/webkit| tests/rows/home.node.test.ts:1134 > HM12: the shape row fits > at 1280px > should have a room 200px high
+  |rows/webkit| tests/rows/home.node.test.ts:1134 > HM12: the shape row fits > at 1920px > should have a room 200px high
+== [webkit] P1 two shapes swapped with their roles
+exit 1; Tests  1 failed | 4 passed | 104 skipped (109)
+  |rows/webkit| tests/rows/home.node.test.ts:1238 > HM13: the shape row's colours > should give each shape its shape's outline
+== [webkit] P4 a role replaced by its default value
+exit 1; Tests  2 failed | 3 passed | 104 skipped (109)
+  |rows/webkit| tests/rows/home.node.test.ts:1198 > HM13: the shape row's colours > should give each shape the new scheme's colour after a pick of Blue in the bar in the light scheme
+  |rows/webkit| tests/rows/home.node.test.ts:1198 > HM13: the shape row's colours > should give each shape the new scheme's colour after a pick of Blue in the bar in the dark scheme
+== [webkit] P5 forced-color-adjust removed
+exit 0; Tests  5 passed | 104 skipped (109)
+== [webkit] P6 aria-hidden removed
+exit 1; Tests  1 failed | 9 passed | 99 skipped (109)
+  |rows/webkit| tests/rows/home.node.test.ts:187 > HM1: Home's sections > should keep the shape row's room out of the accessibility tree
+== [webkit] P6 a word of text
+exit 1; Tests  1 failed | 9 passed | 99 skipped (109)
+  |rows/webkit| tests/rows/home.node.test.ts:193 > HM1: Home's sections > should have no text in the shape row's room
+== [webkit] P6 a shape that takes focus
+exit 1; Tests  1 failed | 9 passed | 99 skipped (109)
+  |rows/webkit| tests/rows/home.node.test.ts:199 > HM1: Home's sections > should have nothing that takes focus in the shape row's room
+exit 0

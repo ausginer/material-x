@@ -1,0 +1,229 @@
+# probes/component-forms.ts.txt, with the plugin of 3157b554c ("head") and of ed73d0c24, main ("base"). rolldown 1.3.2, tsdown 0.23.7, Vite 8.4.0-beta.1.
+head rolldown | getter spreading super | ERR trait-flattener (class-super-trait-member): the component uses super.observedAttributes, which a trait supplies
+head vite | getter spreading super | ERR trait-flattener (class-super-trait-member): the component uses super.observedAttributes, which a trait supplies
+head rolldown | getter spreading FooBase | ERR trait-flattener (composition-shape): FooBase is used as the superclass of one class, and nowhere else
+head vite | getter spreading FooBase | ERR trait-flattener (composition-shape): FooBase is used as the superclass of one class, and nowhere else
+head rolldown | getter alone | ERR trait-flattener (static-kind-mismatch): observedAttributes is array in Nameable and a static getter in the component, which doesn't merge; write a static field, whose value merges with the trait's
+head vite | getter alone | ERR trait-flattener (static-kind-mismatch): observedAttributes is array in Nameable and a static getter in the component, which doesn't merge; write a static field, whose value merges with the trait's
+head rolldown | quoted getter | ERR trait-flattener (static-kind-mismatch): observedAttributes is array in Nameable and a static getter in the component, which doesn't merge; write a static field, whose value merges with the trait's
+head vite | quoted getter | ERR trait-flattener (static-kind-mismatch): observedAttributes is array in Nameable and a static getter in the component, which doesn't merge; write a static field, whose value merges with the trait's
+head rolldown | computed literal getter | ERR trait-flattener (static-kind-mismatch): observedAttributes is array in Nameable and a static getter in the component, which doesn't merge; write a static field, whose value merges with the trait's
+head vite | computed literal getter | ERR trait-flattener (static-kind-mismatch): observedAttributes is array in Nameable and a static getter in the component, which doesn't merge; write a static field, whose value merges with the trait's
+head rolldown | computed const getter | ERR Cannot access 'KEY' before initialization
+head vite | computed const getter | OK ["name"] []
+head rolldown | setter | ERR trait-flattener (static-kind-mismatch): make is array in A and a static setter in the component, which doesn't merge; write a static field, whose value merges with the trait's
+head vite | setter | ERR trait-flattener (static-kind-mismatch): make is array in A and a static setter in the component, which doesn't merge; write a static field, whose value merges with the trait's
+head rolldown | method | ERR trait-flattener (static-kind-mismatch): make is array in A and a static method in the component, which doesn't merge; write a static field, whose value merges with the trait's
+head vite | method | ERR trait-flattener (static-kind-mismatch): make is array in A and a static method in the component, which doesn't merge; write a static field, whose value merges with the trait's
+head rolldown | accessor field | ERR trait-flattener (static-kind-mismatch): make is object in A and a static accessor field in the component, which doesn't merge; write a static field, whose value merges with the trait's
+head vite | accessor field | ERR trait-flattener (static-kind-mismatch): make is object in A and a static accessor field in the component, which doesn't merge; write a static field, whose value merges with the trait's
+head rolldown | static block assign | OK ["a"] []
+head vite | static block assign | OK ["a"] []
+head rolldown | no value over attribute | ERR trait-flattener (component-field): the component's field name has no value, and trait Nameable supplies the key; write declare to change only its type, or give the field a value
+head vite | no value over attribute | ERR trait-flattener (component-field): the component's field name has no value, and trait Nameable supplies the key; write declare to change only its type, or give the field a value
+head rolldown | declare over attribute | OK ["function",["name"]] []
+head vite | declare over attribute | OK ["function",["name"]] []
+head rolldown | instance getter named as the static | OK [["name"],1] []
+head vite | instance getter named as the static | OK [["name"],1] []
+head rolldown | instance field with no value named as the static | OK ["name"] []
+head vite | instance field with no value named as the static | OK ["name"] []
+head rolldown | static no value named as an instance member | OK ["name"] []
+head vite | static no value named as an instance member | OK ["name"] []
+head rolldown | trait declare, component no value | OK undefined []
+head vite | trait declare, component no value | OK undefined []
+head rolldown | trait declare static, component no value | OK 1 []
+head vite | trait declare static, component no value | OK 1 []
+head rolldown | trait no-value static, component no value | OK 1 []
+head vite | trait no-value static, component no value | OK 1 []
+head rolldown | trait private field of the name | OK 1 []
+head vite | trait private field of the name | OK 1 []
+head rolldown | component private field no value | OK 1 []
+head vite | component private field no value | OK 1 []
+head rolldown | component private static getter | OK [["a"],1] []
+head vite | component private static getter | OK [["a"],1] []
+head rolldown | overloads over a trait method | OK foo []
+head vite | overloads over a trait method | OK foo []
+head rolldown | constructor overloads | OK a []
+head vite | constructor overloads | OK a []
+head rolldown | static overloads over simple static | OK function []
+head vite | static overloads over simple static | OK function []
+head rolldown | optional method no body | OK a []
+head vite | optional method no body | OK a []
+head rolldown | declare no semicolons | OK ["a","a",1,2] []
+head vite | declare no semicolons | OK ["a","a",1,2] []
+head rolldown | declare, comments and modifiers | OK ["a","a",1] []
+head vite | declare, comments and modifiers | OK ["a","a",1] []
+head rolldown | index signature | OK a []
+head vite | index signature | OK a []
+head rolldown | abstract accessor | OK a []
+head vite | abstract accessor | OK a []
+head rolldown | abstract get and set | OK a []
+head vite | abstract get and set | OK a []
+head rolldown | declare over a base getter and array | OK ["base","a"] []
+head vite | declare over a base getter and array | OK ["base","a"] []
+head rolldown | no value over a base member alone | OK undefined []
+head vite | no value over a base member alone | OK undefined []
+base rolldown | getter spreading super | ERR trait-flattener (class-super-trait-member): the component uses super.observedAttributes, which a trait supplies
+base vite | getter spreading super | ERR trait-flattener (class-super-trait-member): the component uses super.observedAttributes, which a trait supplies
+base rolldown | getter spreading FooBase | ERR trait-flattener (composition-shape): FooBase is used as the superclass of one class, and nowhere else
+base vite | getter spreading FooBase | ERR trait-flattener (composition-shape): FooBase is used as the superclass of one class, and nowhere else
+base rolldown | getter alone | ERR [PARSE_ERROR] Identifier `observedAttributes` has already been declared
+         ╭─[ probe/gen-base-a.ts/rolldown2/foo.ts:12:10 ]
+         │
+      12 │   static observedAttributes = [...(Base.observedAttributes ?? []), ...__mxflat_lnk_7e18b8d8];
+         │          ─────────┬────────
+         │                   ╰────────── `observedAttributes` has already been declared here
+         │
+      23 │ static get observedAttributes(): readonly string[] { return ['label']; }
+         │            ─────────┬────────
+base vite | getter alone | OK ["name"] []
+base rolldown | quoted getter | ERR [PARSE_ERROR] Identifier `observedAttributes` has already been declared
+         ╭─[ probe/gen-base-a.ts/rolldown3/foo.ts:12:10 ]
+         │
+      12 │   static observedAttributes = [...(Base.observedAttributes ?? []), ...__mxflat_lnk_7e18b8d8];
+         │          ─────────┬────────
+         │                   ╰────────── `observedAttributes` has already been declared here
+         │
+      23 │ static get 'observedAttributes'(): readonly string[] { return ['label']; }
+         │            ──────────┬─────────
+base vite | quoted getter | OK ["name"] []
+base rolldown | computed literal getter | ERR [PARSE_ERROR] Identifier `observedAttributes` has already been declared
+         ╭─[ probe/gen-base-a.ts/rolldown4/foo.ts:12:10 ]
+         │
+      12 │   static observedAttributes = [...(Base.observedAttributes ?? []), ...__mxflat_lnk_7e18b8d8];
+         │          ─────────┬────────
+         │                   ╰────────── `observedAttributes` has already been declared here
+         │
+      23 │ static get ['observedAttributes'](): readonly string[] { return ['label']; }
+         │             ──────────┬─────────
+base vite | computed literal getter | OK ["name"] []
+base rolldown | computed const getter | ERR Cannot access 'KEY' before initialization
+base vite | computed const getter | OK ["name"] []
+base rolldown | setter | ERR [PARSE_ERROR] Identifier `make` has already been declared
+         ╭─[ probe/gen-base-a.ts/rolldown6/foo.ts:18:10 ]
+         │
+      18 │   static make = [...(Base.make ?? []), ...__mxflat_A_make_2570a546];
+         │          ──┬─
+         │            ╰─── `make` has already been declared here
+         │
+      23 │ static set make(v: any) {}
+         │            ──┬─
+base vite | setter | OK ["a"] []
+base rolldown | method | ERR [PARSE_ERROR] Identifier `make` has already been declared
+         ╭─[ probe/gen-base-a.ts/rolldown7/foo.ts:18:10 ]
+         │
+      18 │   static make = [...(Base.make ?? []), ...__mxflat_A_make_2570a546];
+         │          ──┬─
+         │            ╰─── `make` has already been declared here
+         │
+      23 │ static make() {}
+         │        ──┬─
+base vite | method | OK ["a"] []
+base rolldown | accessor field | ERR [PARSE_ERROR] Identifier `make` has already been declared
+         ╭─[ probe/gen-base-a.ts/rolldown8/foo.ts:18:10 ]
+         │
+      18 │   static make = { ...(Base.make ?? {}), ...__mxflat_A_make_2570a546 };
+         │          ──┬─
+         │            ╰─── `make` has already been declared here
+         │
+      23 │ static accessor make = {b:'b'};
+         │                 ──┬─
+base vite | accessor field | ERR Unexpected identifier 'make'
+base rolldown | static block assign | OK ["a"] []
+base vite | static block assign | OK ["a"] []
+base rolldown | no value over attribute | ERR [PARSE_ERROR] Identifier `name` has already been declared
+         ╭─[ probe/gen-base-a.ts/rolldown10/foo.ts:16:7 ]
+         │
+      16 │   set name(value) {
+         │       ──┬─
+         │         ╰─── `name` has already been declared here
+         │
+      23 │ name!: 'a' | null;
+         │ ──┬─
+base vite | no value over attribute | OK ["name"] []
+base rolldown | declare over attribute | ERR [PARSE_ERROR] Identifier `name` has already been declared
+         ╭─[ probe/gen-base-a.ts/rolldown11/foo.ts:16:7 ]
+         │
+      16 │   set name(value) {
+         │       ──┬─
+         │         ╰─── `name` has already been declared here
+         │
+      23 │ declare name: 'a' | null;
+         │         ──┬─
+base vite | declare over attribute | OK ["function",["name"]] []
+base rolldown | instance getter named as the static | OK [["name"],1] []
+base vite | instance getter named as the static | OK [["name"],1] []
+base rolldown | instance field with no value named as the static | OK ["name"] []
+base vite | instance field with no value named as the static | OK ["name"] []
+base rolldown | static no value named as an instance member | OK ["name"] []
+base vite | static no value named as an instance member | OK ["name"] []
+base rolldown | trait declare, component no value | OK undefined []
+base vite | trait declare, component no value | OK undefined []
+base rolldown | trait declare static, component no value | OK 1 []
+base vite | trait declare static, component no value | OK 1 []
+base rolldown | trait no-value static, component no value | OK 1 []
+base vite | trait no-value static, component no value | OK 1 []
+base rolldown | trait private field of the name | OK 1 []
+base vite | trait private field of the name | OK 1 []
+base rolldown | component private field no value | OK 1 []
+base vite | component private field no value | OK 1 []
+base rolldown | component private static getter | OK [["a"],1] []
+base vite | component private static getter | OK [["a"],1] []
+base rolldown | overloads over a trait method | OK foo []
+base vite | overloads over a trait method | OK foo []
+base rolldown | constructor overloads | OK a []
+base vite | constructor overloads | OK a []
+base rolldown | static overloads over simple static | OK function []
+base vite | static overloads over simple static | OK function []
+base rolldown | optional method no body | OK a []
+base vite | optional method no body | OK a []
+base rolldown | declare no semicolons | ERR [PARSE_ERROR] Identifier `describe` has already been declared
+         ╭─[ probe/gen-base-a.ts/rolldown25/foo.ts:19:3 ]
+         │
+      19 │   describe() { return 'a'; }
+         │   ────┬───
+         │       ╰───── `describe` has already been declared here
+         │
+      26 │  declare describe: () => string
+         │          ────┬───
+base vite | declare no semicolons | OK [null,"a",1,2] []
+base rolldown | declare, comments and modifiers | ERR [PARSE_ERROR] 'override' modifier cannot be used in an ambient context.
+         ╭─[ probe/gen-base-a.ts/rolldown26/foo.ts:26:29 ]
+         │
+      26 │  /* x */ protected override declare readonly describe: () => 'a';
+         │                             ───┬───
+         │                                ╰─────
+     ────╯
+base vite | declare, comments and modifiers | ERR [builtin:vite-transform] 'override' modifier cannot be used in an ambient context.
+         ╭─[ probe/gen-base-a.ts/vite26/foo.ts:26:29 ]
+         │
+      26 │  /* x */ protected override declare readonly describe: () => 'a';
+         │                             ───┬───
+         │                                ╰─────
+     ────╯
+base rolldown | index signature | OK a []
+base vite | index signature | OK a []
+base rolldown | abstract accessor | ERR [PARSE_ERROR] Identifier `v` has already been declared
+         ╭─[ probe/gen-base-a.ts/rolldown28/foo.ts:18:7 ]
+         │
+      18 │   set v(x) {}
+         │       ┬
+         │       ╰── `v` has already been declared here
+         │
+      23 │ abstract accessor v: string;
+         │                   ┬
+base vite | abstract accessor | OK a []
+base rolldown | abstract get and set | OK a []
+base vite | abstract get and set | OK a []
+base rolldown | declare over a base getter and array | ERR [PARSE_ERROR] Identifier `make` has already been declared
+         ╭─[ probe/gen-base-a.ts/rolldown30/foo.ts:18:10 ]
+         │
+      18 │   static make = [...(Base.make ?? []), ...__mxflat_A_make_2570a546];
+         │          ──┬─
+         │            ╰─── `make` has already been declared here
+         │
+      23 │ declare static make: readonly string[];
+         │                ──┬─
+base vite | declare over a base getter and array | OK ["base","a"] []
+base rolldown | no value over a base member alone | OK undefined []
+base vite | no value over a base member alone | OK undefined []

@@ -1,0 +1,236 @@
+# The architect, 2026-12-24, on Linux, with rolldown, tsdown and Vite as the branch has them.
+# "main" is 29c2de1b7's plugin, "before" is 71293140d, "head" is a3dd7cc40, and "sketch" is head with probes/named-manifest.patch.txt.
+
+## probes/named-manifest.ts.txt
+# dist/package.json is {"name":"pkg-esm","type":"module"} in the first four forms, in "types and default" linked from the workspace, and in the first trait.
+# "readonly string[]" and "readonly [string]" are the type that the package's .d.ts gives the base's static. The first has to build, and the second has to be refused.
+# The JavaScript of an array has a value whose kind can't be read, and that of a tuple has an array of two strings, "base" and "x".
+# In "whose module differs from its main", tsdown takes main, and rolldown and Vite take module.
+
+### main
+types and default; readonly string[]
+  all three: trait-flattener (static-kind): Base.names has a value whose kind can't be read, at /node_modules/pkg/dist/index.js:2:21
+types and default; readonly [string]
+  all three: ["base","x","named"]
+types and default in import; readonly string[]
+  all three: trait-flattener (static-kind): Base.names has a value whose kind can't be read, at /node_modules/pkg/dist/index.js:2:21
+types and default in import; readonly [string]
+  all three: ["base","x","named"]
+types after default; readonly string[]
+  all three: trait-flattener (static-kind): Base.names has a value whose kind can't be read, at /node_modules/pkg/dist/index.js:2:21
+types after default; readonly [string]
+  all three: ["base","x","named"]
+main and types, no exports; readonly string[]
+  all three: trait-flattener (static-kind): Base.names has a value whose kind can't be read, at /node_modules/pkg/dist/index.js:2:21
+main and types, no exports; readonly [string]
+  all three: ["base","x","named"]
+a directory for a subpath, with a named manifest that leads out of it; readonly string[]
+  all three: trait-flattener (static-kind): Base.names has a value whose kind can't be read, at /node_modules/pkg/esm/sub.js:2:21
+a directory for a subpath, with a named manifest that leads out of it; readonly [string]
+  all three: ["base","x","named"]
+the same, whose module differs from its main; readonly string[]
+  rolldown: trait-flattener (static-kind): Base.names has a value whose kind can't be read, at /node_modules/pkg/esm/sub.js:2:21
+  tsdown: ["main","named"]
+  vite: trait-flattener (static-kind): Base.names has a value whose kind can't be read, at /node_modules/pkg/esm/sub.js:2:21
+the same, whose module differs from its main; readonly [string]
+  rolldown: ["base","x","named"]
+  tsdown: ["main","named"]
+  vite: ["base","x","named"]
+no name in dist; readonly string[]
+  all three: trait-flattener (static-kind): Base.names has a value whose kind can't be read, at /node_modules/pkg/dist/index.js:2:21
+no name in dist; readonly [string]
+  all three: ["base","x","named"]
+linked from the workspace, types and default; readonly string[]
+  all three: trait-flattener (static-kind): Base.names has a value whose kind can't be read, at /packages/pkg/dist/index.js:2:21
+linked from the workspace, types and default; readonly [string]
+  all three: ["base","x","named"]
+linked from the workspace, no manifest in dist; readonly string[]
+  all three: ["base","named"]
+linked from the workspace, no manifest in dist; readonly [string]
+  all three: trait-flattener (static-kind): Base.names is declared as a tuple, which doesn't merge, at /packages/pkg/types/index.d.ts:1:29
+an alias to the project's own file; readonly string[]
+  all three: ["shim","named"]
+an alias to the project's own file; readonly [string]
+  all three: trait-flattener (static-kind): Base.names is declared as a tuple, which doesn't merge, at /shim.d.ts:1:29
+an alias to the project's own file, pkg linked from the workspace; readonly string[]
+  all three: ["shim","named"]
+an alias to the project's own file, pkg linked from the workspace; readonly [string]
+  all three: trait-flattener (static-kind): Base.names is declared as a tuple, which doesn't merge, at /shim.d.ts:1:29
+a trait, with a named manifest in dist, rolldown: Cannot find package 'pkg-esm' imported from /out/foo.js
+a trait, with a named manifest in dist, tsdown: Cannot find package 'pkg-esm' imported from /out/foo.js
+a trait, with a named manifest in dist, vite: Build failed with 1 error:  Error: [vite]: Rolldown failed to resolve import "pkg-esm/text.js" from "/foo.ts". This is most likely unintended because it can break your application at 
+a trait, with no manifest in dist, rolldown: ["text"]
+a trait, with no manifest in dist, tsdown: ["text"]
+a trait, with no manifest in dist, vite: ["text"]
+
+### before
+types and default; readonly string[]
+  all three: ["base","named"]
+types and default; readonly [string]
+  all three: trait-flattener (static-kind): Base.names is declared as a tuple, which doesn't merge, at /node_modules/pkg/types/index.d.ts:1:29
+types and default in import; readonly string[]
+  all three: ["base","named"]
+types and default in import; readonly [string]
+  all three: trait-flattener (static-kind): Base.names is declared as a tuple, which doesn't merge, at /node_modules/pkg/types/index.d.ts:1:29
+types after default; readonly string[]
+  all three: trait-flattener (static-kind): Base.names has a value whose kind can't be read, at /node_modules/pkg/dist/index.js:2:21
+types after default; readonly [string]
+  all three: ["base","x","named"]
+main and types, no exports; readonly string[]
+  all three: ["base","named"]
+main and types, no exports; readonly [string]
+  all three: trait-flattener (static-kind): Base.names is declared as a tuple, which doesn't merge, at /node_modules/pkg/types/index.d.ts:1:29
+a directory for a subpath, with a named manifest that leads out of it; readonly string[]
+  all three: ["base","named"]
+a directory for a subpath, with a named manifest that leads out of it; readonly [string]
+  all three: trait-flattener (static-kind): Base.names is declared as a tuple, which doesn't merge, at /node_modules/pkg/sub/index.d.ts:1:29
+the same, whose module differs from its main; readonly string[]
+  rolldown: ["base","named"]
+  tsdown: ["main","named"]
+  vite: ["base","named"]
+the same, whose module differs from its main; readonly [string]
+  all three: trait-flattener (static-kind): Base.names is declared as a tuple, which doesn't merge, at /node_modules/pkg/sub/index.d.ts:1:29
+no name in dist; readonly string[]
+  all three: ["base","named"]
+no name in dist; readonly [string]
+  all three: trait-flattener (static-kind): Base.names is declared as a tuple, which doesn't merge, at /node_modules/pkg/types/index.d.ts:1:29
+linked from the workspace, types and default; readonly string[]
+  all three: ["base","named"]
+linked from the workspace, types and default; readonly [string]
+  all three: trait-flattener (static-kind): Base.names is declared as a tuple, which doesn't merge, at /packages/pkg/types/index.d.ts:1:29
+linked from the workspace, no manifest in dist; readonly string[]
+  all three: ["base","named"]
+linked from the workspace, no manifest in dist; readonly [string]
+  all three: trait-flattener (static-kind): Base.names is declared as a tuple, which doesn't merge, at /packages/pkg/types/index.d.ts:1:29
+an alias to the project's own file; readonly string[]
+  all three: trait-flattener (static-kind): Base.names is declared as a tuple, which doesn't merge, at /node_modules/pkg/types/index.d.ts:1:29
+an alias to the project's own file; readonly [string]
+  all three: trait-flattener (static-kind): Base.names is declared as a tuple, which doesn't merge, at /node_modules/pkg/types/index.d.ts:1:29
+an alias to the project's own file, pkg linked from the workspace; readonly string[]
+  all three: trait-flattener (static-kind): Base.names is declared as a tuple, which doesn't merge, at /packages/pkg/types/index.d.ts:1:29
+an alias to the project's own file, pkg linked from the workspace; readonly [string]
+  all three: trait-flattener (static-kind): Base.names is declared as a tuple, which doesn't merge, at /packages/pkg/types/index.d.ts:1:29
+a trait, with a named manifest in dist, rolldown: Cannot find package 'pkg-esm' imported from /out/foo.js
+a trait, with a named manifest in dist, tsdown: Cannot find package 'pkg-esm' imported from /out/foo.js
+a trait, with a named manifest in dist, vite: Build failed with 1 error:  Error: [vite]: Rolldown failed to resolve import "pkg-esm/text.js" from "/foo.ts". This is most likely unintended because it can break your application at 
+a trait, with no manifest in dist, rolldown: ["text"]
+a trait, with no manifest in dist, tsdown: ["text"]
+a trait, with no manifest in dist, vite: ["text"]
+
+### head
+types and default; readonly string[]
+  all three: trait-flattener (static-kind): Base.names has a value whose kind can't be read, at /node_modules/pkg/dist/index.js:2:21
+types and default; readonly [string]
+  all three: ["base","x","named"]
+types and default in import; readonly string[]
+  all three: trait-flattener (static-kind): Base.names has a value whose kind can't be read, at /node_modules/pkg/dist/index.js:2:21
+types and default in import; readonly [string]
+  all three: ["base","x","named"]
+types after default; readonly string[]
+  all three: trait-flattener (static-kind): Base.names has a value whose kind can't be read, at /node_modules/pkg/dist/index.js:2:21
+types after default; readonly [string]
+  all three: ["base","x","named"]
+main and types, no exports; readonly string[]
+  all three: ["base","named"]
+main and types, no exports; readonly [string]
+  all three: trait-flattener (static-kind): Base.names is declared as a tuple, which doesn't merge, at /node_modules/pkg/types/index.d.ts:1:29
+a directory for a subpath, with a named manifest that leads out of it; readonly string[]
+  all three: ["base","named"]
+a directory for a subpath, with a named manifest that leads out of it; readonly [string]
+  all three: trait-flattener (static-kind): Base.names is declared as a tuple, which doesn't merge, at /node_modules/pkg/sub/index.d.ts:1:29
+the same, whose module differs from its main; readonly string[]
+  rolldown: ["base","named"]
+  tsdown: ["main","named"]
+  vite: ["base","named"]
+the same, whose module differs from its main; readonly [string]
+  rolldown: trait-flattener (static-kind): Base.names is declared as a tuple, which doesn't merge, at /node_modules/pkg/sub/index.d.ts:1:29
+  tsdown: ["main","named"]
+  vite: trait-flattener (static-kind): Base.names is declared as a tuple, which doesn't merge, at /node_modules/pkg/sub/index.d.ts:1:29
+no name in dist; readonly string[]
+  all three: ["base","named"]
+no name in dist; readonly [string]
+  all three: trait-flattener (static-kind): Base.names is declared as a tuple, which doesn't merge, at /node_modules/pkg/types/index.d.ts:1:29
+linked from the workspace, types and default; readonly string[]
+  all three: trait-flattener (static-kind): Base.names has a value whose kind can't be read, at /packages/pkg/dist/index.js:2:21
+linked from the workspace, types and default; readonly [string]
+  all three: ["base","x","named"]
+linked from the workspace, no manifest in dist; readonly string[]
+  all three: ["base","named"]
+linked from the workspace, no manifest in dist; readonly [string]
+  all three: trait-flattener (static-kind): Base.names is declared as a tuple, which doesn't merge, at /packages/pkg/types/index.d.ts:1:29
+an alias to the project's own file; readonly string[]
+  all three: ["shim","named"]
+an alias to the project's own file; readonly [string]
+  all three: trait-flattener (static-kind): Base.names is declared as a tuple, which doesn't merge, at /shim.d.ts:1:29
+an alias to the project's own file, pkg linked from the workspace; readonly string[]
+  all three: ["shim","named"]
+an alias to the project's own file, pkg linked from the workspace; readonly [string]
+  all three: trait-flattener (static-kind): Base.names is declared as a tuple, which doesn't merge, at /shim.d.ts:1:29
+a trait, with a named manifest in dist, rolldown: Cannot find package 'pkg-esm' imported from /out/foo.js
+a trait, with a named manifest in dist, tsdown: Cannot find package 'pkg-esm' imported from /out/foo.js
+a trait, with a named manifest in dist, vite: Build failed with 1 error:  Error: [vite]: Rolldown failed to resolve import "pkg-esm/text.js" from "/foo.ts". This is most likely unintended because it can break your application at 
+a trait, with no manifest in dist, rolldown: ["text"]
+a trait, with no manifest in dist, tsdown: ["text"]
+a trait, with no manifest in dist, vite: ["text"]
+
+### sketch
+types and default; readonly string[]
+  all three: ["base","named"]
+types and default; readonly [string]
+  all three: trait-flattener (static-kind): Base.names is declared as a tuple, which doesn't merge, at /node_modules/pkg/types/index.d.ts:1:29
+types and default in import; readonly string[]
+  all three: ["base","named"]
+types and default in import; readonly [string]
+  all three: trait-flattener (static-kind): Base.names is declared as a tuple, which doesn't merge, at /node_modules/pkg/types/index.d.ts:1:29
+types after default; readonly string[]
+  all three: ["base","named"]
+types after default; readonly [string]
+  all three: trait-flattener (static-kind): Base.names is declared as a tuple, which doesn't merge, at /node_modules/pkg/types/index.d.ts:1:29
+main and types, no exports; readonly string[]
+  all three: ["base","named"]
+main and types, no exports; readonly [string]
+  all three: trait-flattener (static-kind): Base.names is declared as a tuple, which doesn't merge, at /node_modules/pkg/types/index.d.ts:1:29
+a directory for a subpath, with a named manifest that leads out of it; readonly string[]
+  all three: ["base","named"]
+a directory for a subpath, with a named manifest that leads out of it; readonly [string]
+  all three: trait-flattener (static-kind): Base.names is declared as a tuple, which doesn't merge, at /node_modules/pkg/sub/index.d.ts:1:29
+the same, whose module differs from its main; readonly string[]
+  rolldown: ["base","named"]
+  tsdown: ["main","named"]
+  vite: ["base","named"]
+the same, whose module differs from its main; readonly [string]
+  all three: trait-flattener (static-kind): Base.names is declared as a tuple, which doesn't merge, at /node_modules/pkg/sub/index.d.ts:1:29
+no name in dist; readonly string[]
+  all three: ["base","named"]
+no name in dist; readonly [string]
+  all three: trait-flattener (static-kind): Base.names is declared as a tuple, which doesn't merge, at /node_modules/pkg/types/index.d.ts:1:29
+linked from the workspace, types and default; readonly string[]
+  all three: trait-flattener (static-kind): Base.names has a value whose kind can't be read, at /packages/pkg/dist/index.js:2:21
+linked from the workspace, types and default; readonly [string]
+  all three: ["base","x","named"]
+linked from the workspace, no manifest in dist; readonly string[]
+  all three: ["base","named"]
+linked from the workspace, no manifest in dist; readonly [string]
+  all three: trait-flattener (static-kind): Base.names is declared as a tuple, which doesn't merge, at /packages/pkg/types/index.d.ts:1:29
+an alias to the project's own file; readonly string[]
+  all three: ["shim","named"]
+an alias to the project's own file; readonly [string]
+  all three: trait-flattener (static-kind): Base.names is declared as a tuple, which doesn't merge, at /shim.d.ts:1:29
+an alias to the project's own file, pkg linked from the workspace; readonly string[]
+  all three: ["shim","named"]
+an alias to the project's own file, pkg linked from the workspace; readonly [string]
+  all three: trait-flattener (static-kind): Base.names is declared as a tuple, which doesn't merge, at /shim.d.ts:1:29
+a trait, with a named manifest in dist, rolldown: ["text"]
+a trait, with a named manifest in dist, tsdown: ["text"]
+a trait, with a named manifest in dist, vite: ["text"]
+a trait, with no manifest in dist, rolldown: ["text"]
+a trait, with no manifest in dist, tsdown: ["text"]
+a trait, with no manifest in dist, vite: ["text"]
+
+## The plugin's rows with the sketch
+Test Files  20 passed (20)
+     Tests  869 passed (869)
+
+## Packages installed in this repository that have a manifest with a name in a directory of their own
+# 1219 packages read. Left out: the workspace's fixtures, vendored copies, and the tests and benchmarks of a package.
+rxjs@7.8.2: ajax, fetch, operators, testing and webSocket, each with main and module in ../dist, outside the directory. Its exports come first.

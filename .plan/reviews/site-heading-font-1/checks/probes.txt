@@ -1,0 +1,104 @@
+The reviewer's probes of 2026-12-24, on a build of d836adf3f.
+
+## The six files, pinned again with subset-font from the files that Google sent that day (pin.mjs)
+latin 195612 15776 15776 equal true
+latin-ext 143828 10188 10188 equal true
+cyrillic 104156 6084 6084 equal true
+cyrillic-ext 66536 4200 4200 equal true
+greek 67944 4568 4568 equal true
+vietnamese 53664 4172 4172 equal true
+
+## The characters of each committed file, at d44576a9a and now
+latin before 234 now 234 lost 0
+latin-ext before 236 now 236 lost 0
+cyrillic before 104 now 104 lost 0
+cyrillic-ext before 59 now 59 lost 0
+greek before 81 now 81 lost 0
+vietnamese before 114 now 114 lost 0
+
+## Every built page (letters.ts). "icons as wide as text" lists each icon whose text isn't as wide as its
+## font size: the ones here are narrower, in tiles that tile.styles.css draws with zoom: 0.65. "platform fonts" is what Chromium says that it drew the text with.
+chromium 158.0.8127.18 pages 113 widths 360,700,1000,1280 readings 504 icons 6345
+kinds [["h1",452],["step",20],["span in h1",8],["figure",8],["coverage",16]]
+platform fonts [["Roboto Flex custom RobotoFlex-Regular",5023]]
+characters  "&(),-./03569ABCDEFGILMNOPRSTUWXZabcdefghiklmnoprstuvwxyz
+cmap sizes {"roboto-flex-cyrillic-ext":59,"roboto-flex-cyrillic":104,"roboto-flex-greek":81,"roboto-flex-latin-ext":236,"roboto-flex-latin":234,"roboto-flex-vietnamese":114}
+faults 0
+icons as wide as text 6 components/index.html home 15.59375/24; inbox 15.59375/24; edit 15.59375/24; share 15.59375/24; bookmark 15.59375/24; add 15.59375/24
+pages that scroll sideways 0
+
+firefox 159.0 pages 113 widths 360,1280 readings 252 icons 3116
+kinds [["h1",226],["step",10],["span in h1",4],["figure",4],["coverage",8]]
+characters  "&(),-./03569ABCDEFGILMNOPRSTUWXZabcdefghiklmnoprstuvwxyz
+faults 0
+icons as wide as text 8, each on components/index.html, 15.6/24
+pages that scroll sideways 0
+
+webkit 27.2 pages 113 widths 360,1280 readings 252 icons 3116
+kinds [["h1",226],["step",10],["span in h1",4],["figure",4],["coverage",8]]
+platform fonts []
+characters  "&(),-./03569ABCDEFGILMNOPRSTUWXZabcdefghiklmnoprstuvwxyz
+cmap sizes {"roboto-flex-cyrillic-ext":59,"roboto-flex-cyrillic":104,"roboto-flex-greek":81,"roboto-flex-latin-ext":236,"roboto-flex-latin":234,"roboto-flex-vietnamese":114}
+faults 0
+
+icons as wide as text 12 components/index.html home 15.593719482421875/24; components/index.html inbox 15.593719482421875/24; components/index.html edit 15.593719482421875/24; components/index.html share 15.593719482421875/24; components/index.html bookmark 15.593719482421875/24; components/index.html add 15.593719482421875/24; components/index.html home 15.59375/24; components/index.html inbox 15.59375/24; components/index.html edit 15.59375/24; components/index.html share 15.59375/24
+pages that scroll sideways 0
+
+## FN7's line in the committed file and in four other files (axes.ts)
+chromium {"committed":1650.109375,"opsz 14":1686.78125,"wdth 100":1539.5625,"wght 700":1668.5625,"google":1644.65625}
+firefox {"committed":1650.13330078125,"opsz 14":1686.75,"wdth 100":1539.5999755859375,"wght 700":1668.5,"google":1644.6500244140625}
+webkit {"committed":1650.09765625,"opsz 14":1686.767578125,"wdth 100":1539.55078125,"wght 700":1668.5546875,"google":1686.7529296875}
+
+## The display text as served, against the same page with Google's variable file at 680, 112 and 72,
+## and against that file with the engine's own optical size (shapes.ts)
+chromium 360 / main h1 | widths 328 328 | the variable file: 0 px differ of 51168, most 0 | its automatic opsz: 328 5563 px differ of 51168, most 223
+chromium 360 / .why-figures p:first-child strong | widths 37.05 37.05 | the variable file: 0 px differ of 14560, most 0 | its automatic opsz: 36.95 224 px differ of 14560, most 84
+chromium 360 / .coverage-counts strong | widths 151.59 151.59 | the variable file: 0 px differ of 10336, most 0 | its automatic opsz: 150.22 size 152x68 / 151x68
+chromium 360 /get-started/ main h1 | widths 186.05 186.05 | the variable file: 0 px differ of 12792, most 0 | its automatic opsz: 186.64 1158 px differ of 12792, most 223
+chromium 360 /get-started/ .steps > li:first-child | widths 340.28 340.28 | the variable file: 0 px differ of 258792, most 0 | its automatic opsz: 340.28 150 px differ of 258792, most 73
+chromium 360 /roadmap/ main h1 | widths 246.05 246.05 | the variable file: 0 px differ of 19968, most 0 | its automatic opsz: 248.05 2034 px differ of 19968, most 223
+chromium 360 /spec/ main h1 | widths 71.86 71.86 | the variable file: 0 px differ of 12480, most 0 | its automatic opsz: 73.45 614 px differ of 12480, most 223
+chromium 360 /spec/components/navigation-rail/ main h1 | widths 206.11 206.13 | the variable file: 0 px differ of 12480, most 0 | its automatic opsz: 209.64 2517 px differ of 12480, most 223
+chromium 1280 / main h1 | widths 1120 1120 | the variable file: 0 px differ of 163520, most 0 | its automatic opsz: 1120 6658 px differ of 163520, most 168
+chromium 1280 / .why-figures p:first-child strong | widths 55.56 55.56 | the variable file: 0 px differ of 21340, most 0 | its automatic opsz: 55.89 386 px differ of 21340, most 83
+chromium 1280 / .coverage-counts strong | widths 151.59 151.59 | the variable file: 0 px differ of 10336, most 0 | its automatic opsz: 150.22 size 152x68 / 151x68
+chromium 1280 /get-started/ main h1 | widths 289.92 289.91 | the variable file: 0 px differ of 71680, most 0 | its automatic opsz: 290.34 2075 px differ of 71680, most 223
+chromium 1280 /get-started/ .steps > li:first-child | widths 1024 1024 | the variable file: 0 px differ of 577920, most 0 | its automatic opsz: 1024 150 px differ of 577920, most 73
+chromium 1280 /roadmap/ main h1 | widths 246.05 246.05 | the variable file: 0 px differ of 72704, most 0 | its automatic opsz: 248.05 2034 px differ of 72704, most 223
+chromium 1280 /spec/ main h1 | widths 127.98 127.98 | the variable file: 173 px differ of 50688, most 58 | its automatic opsz: 128.94 1052 px differ of 50688, most 223
+chromium 1280 /spec/components/navigation-rail/ main h1 | widths 367.13 367.14 | the variable file: 0 px differ of 55296, most 0 | its automatic opsz: 369.11 3673 px differ of 55296, most 223
+chromium ydin outlines {"l":20,"r":184,"t":67,"b":148,"sum":4874} site text {"l":20,"r":184,"t":310,"b":392,"sum":4925} advance 166.8125 pixels more than half apart 169
+firefox 360 / main h1 | widths 328 328 | the variable file: 36 px differ of 51168, most 4 | its automatic opsz: 328 5745 px differ of 51168, most 223
+firefox 360 / .why-figures p:first-child strong | widths 37.03 37.03 | the variable file: 0 px differ of 14560, most 0 | its automatic opsz: 36.93 238 px differ of 14560, most 66
+firefox 360 / .coverage-counts strong | widths 151.58 151.58 | the variable file: 0 px differ of 10336, most 0 | its automatic opsz: 150.27 size 152x68 / 151x68
+firefox 360 /get-started/ main h1 | widths 186.1 186.08 | the variable file: 3 px differ of 12792, most 3 | its automatic opsz: 186.73 1261 px differ of 12792, most 223
+firefox 360 /get-started/ .steps > li:first-child | widths 340.28 340.28 | the variable file: 11 px differ of 251248, most 6 | its automatic opsz: 340.28 152 px differ of 251248, most 70
+firefox 360 /roadmap/ main h1 | widths 246.08 246.08 | the variable file: 9 px differ of 19968, most 2 | its automatic opsz: 248.08 2117 px differ of 19968, most 223
+firefox 360 /spec/ main h1 | widths 71.88 71.88 | the variable file: 3 px differ of 12480, most 2 | its automatic opsz: 73.48 620 px differ of 12480, most 223
+firefox 360 /spec/components/navigation-rail/ main h1 | widths 206.18 206.2 | the variable file: 104 px differ of 12792, most 57 | its automatic opsz: 209.77 2522 px differ of 12792, most 223
+firefox 1280 / main h1 | widths 1120 1120 | the variable file: 89 px differ of 163520, most 4 | its automatic opsz: 1120 7469 px differ of 163520, most 186
+firefox 1280 / .why-figures p:first-child strong | widths 55.55 55.55 | the variable file: 0 px differ of 21340, most 0 | its automatic opsz: 55.88 410 px differ of 21340, most 65
+firefox 1280 / .coverage-counts strong | widths 151.58 151.58 | the variable file: 0 px differ of 10336, most 0 | its automatic opsz: 150.27 size 152x68 / 151x68
+firefox 1280 /get-started/ main h1 | widths 290 289.98 | the variable file: 2 px differ of 71680, most 1 | its automatic opsz: 290.38 2178 px differ of 71680, most 223
+firefox 1280 /get-started/ .steps > li:first-child | widths 1024 1024 | the variable file: 11 px differ of 551040, most 6 | its automatic opsz: 1024 152 px differ of 551040, most 70
+firefox 1280 /roadmap/ main h1 | widths 246.08 246.08 | the variable file: 9 px differ of 72704, most 2 | its automatic opsz: 248.08 2117 px differ of 72704, most 223
+firefox 1280 /spec/ main h1 | widths 128 128 | the variable file: 8 px differ of 50688, most 2 | its automatic opsz: 128.95 1133 px differ of 50688, most 223
+firefox 1280 /spec/components/navigation-rail/ main h1 | widths 367.25 367.25 | the variable file: 6 px differ of 55296, most 1 | its automatic opsz: 369.18 3746 px differ of 55296, most 223
+firefox ydin outlines {"l":20,"r":184,"t":67,"b":148,"sum":4876} site text {"l":20,"r":184,"t":311,"b":393,"sum":4937} advance 166.78334045410156 pixels more than half apart 158
+webkit 360 / main h1 | widths 328 328 | the variable file: 36 px differ of 51168, most 4 | its automatic opsz: 328 9003 px differ of 51168, most 223
+webkit 360 / .why-figures p:first-child strong | widths 37.03 37.03 | the variable file: 0 px differ of 14560, most 0 | its automatic opsz: 35.72 386 px differ of 14560, most 160
+webkit 360 / .coverage-counts strong | widths 151.58 151.58 | the variable file: 0 px differ of 10336, most 0 | its automatic opsz: 143.45 size 152x68 / 144x68
+webkit 360 /get-started/ main h1 | widths 186.12 186.12 | the variable file: 3 px differ of 12792, most 3 | its automatic opsz: 187.55 2015 px differ of 12792, most 223
+webkit 360 /get-started/ .steps > li:first-child | widths 340.28 340.28 | the variable file: 11 px differ of 258792, most 6 | its automatic opsz: 340.28 187 px differ of 258792, most 196
+webkit 360 /roadmap/ main h1 | widths 246.04 246.04 | the variable file: 9 px differ of 19968, most 2 | its automatic opsz: 257.9 5075 px differ of 19968, most 223
+webkit 360 /spec/ main h1 | widths 71.85 71.85 | the variable file: 3 px differ of 12480, most 2 | its automatic opsz: 74.92 825 px differ of 12480, most 223
+webkit 360 /spec/components/navigation-rail/ main h1 | widths 206.1 206.11 | the variable file: 2 px differ of 12792, most 1 | its automatic opsz: 212.95 3251 px differ of 12792, most 223
+webkit 1280 / main h1 | widths 1120 1120 | the variable file: 88 px differ of 163520, most 4 | its automatic opsz: 1120 27016 px differ of 163520, most 223
+webkit 1280 / .why-figures p:first-child strong | widths 55.55 55.55 | the variable file: 0 px differ of 21340, most 0 | its automatic opsz: 53.58 678 px differ of 21340, most 160
+webkit 1280 / .coverage-counts strong | widths 151.58 151.58 | the variable file: 0 px differ of 10336, most 0 | its automatic opsz: 143.45 size 152x68 / 144x68
+webkit 1280 /get-started/ main h1 | widths 289.91 289.91 | the variable file: 2 px differ of 71680, most 1 | its automatic opsz: 292.14 3382 px differ of 71680, most 223
+webkit 1280 /get-started/ .steps > li:first-child | widths 1024 1024 | the variable file: 11 px differ of 577920, most 6 | its automatic opsz: 1024 187 px differ of 577920, most 196
+webkit 1280 /roadmap/ main h1 | widths 246.04 246.04 | the variable file: 9 px differ of 72704, most 2 | its automatic opsz: 257.9 5075 px differ of 72704, most 223
+webkit 1280 /spec/ main h1 | widths 127.98 127.98 | the variable file: 187 px differ of 50688, most 56 | its automatic opsz: 133.46 1995 px differ of 50688, most 223
+webkit 1280 /spec/components/navigation-rail/ main h1 | widths 367.12 367.14 | the variable file: 6 px differ of 55296, most 1 | its automatic opsz: 379.31 8831 px differ of 55296, most 223
+webkit ydin outlines {"l":20,"r":184,"t":67,"b":148,"sum":4876} site text {"l":20,"r":184,"t":311,"b":393,"sum":4937} advance 166.8125 pixels more than half apart 158

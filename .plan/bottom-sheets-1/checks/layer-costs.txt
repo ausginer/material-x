@@ -1,0 +1,14 @@
+$ node .plan/bottom-sheets-1/probes/layer-costs.ts
+declared: --_scrim-color: var(--md-sys-color-scrim, #000000);
+chromium 158.0.8127.18
+  scrim plain: default color(srgb 0 0 0 / 0.32); :root while open color(srgb 1 0 0 / 0.32); :root before color(srgb 0 0 1 / 0.32); host color(srgb 0 1 0 / 0.32); part rgb(9, 9, 9)
+  scrim layer: default color(srgb 0 0 0 / 0.32); :root while open color(srgb 1 0 0 / 0.32); :root before color(srgb 0 0 1 / 0.32); host color(srgb 0 1 0 / 0.32); part color(srgb 0 1 0 / 0.32)
+  throws: show in beforetoggle of showPopover: throws InvalidStateError, open false; show in toggle of showPopover: opens, open true; show in beforetoggle of hidePopover: throws InvalidStateError, open false; show in toggle of hidePopover: opens, open true; showModal in beforetoggle of showPopover: throws InvalidStateError, open false; showModal in toggle of showPopover: opens, open true; showModal in beforetoggle of hidePopover: throws InvalidStateError, open false; showModal in toggle of hidePopover: opens, open true
+firefox 159.0
+  scrim plain: default color(srgb 0 0 0 / 0.32); :root while open color(srgb 1 0 0 / 0.32); :root before color(srgb 0 0 1 / 0.32); host color(srgb 0 1 0 / 0.32); part rgb(9, 9, 9)
+  scrim layer: default color(srgb 0 0 0 / 0.32); :root while open color(srgb 1 0 0 / 0.32); :root before color(srgb 0 0 1 / 0.32); host color(srgb 0 1 0 / 0.32); part color(srgb 0 1 0 / 0.32)
+  throws: show in beforetoggle of showPopover: throws InvalidStateError, open false; show in toggle of showPopover: opens, open true; show in beforetoggle of hidePopover: throws InvalidStateError, open false; show in toggle of hidePopover: opens, open true; showModal in beforetoggle of showPopover: throws InvalidStateError, open false; showModal in toggle of showPopover: opens, open true; showModal in beforetoggle of hidePopover: throws InvalidStateError, open false; showModal in toggle of hidePopover: opens, open true
+webkit 27.2
+  scrim plain: default color(srgb 0 0 0 / 0.32); :root while open color(srgb 1 0 0 / 0.32); :root before color(srgb 0 0 1 / 0.32); host color(srgb 0 1 0 / 0.32); part rgb(9, 9, 9)
+  scrim layer: default color(srgb 0 0 0 / 0.32); :root while open color(srgb 1 0 0 / 0.32); :root before color(srgb 0 0 1 / 0.32); host color(srgb 0 1 0 / 0.32); part color(srgb 0 1 0 / 0.32)
+  throws: show in beforetoggle of showPopover: throws InvalidStateError, open false; show in toggle of showPopover: opens, open true; show in beforetoggle of hidePopover: throws InvalidStateError, open false; show in toggle of hidePopover: opens, open true; showModal in beforetoggle of showPopover: throws InvalidStateError, open false; showModal in toggle of showPopover: opens, open true; showModal in beforetoggle of hidePopover: throws InvalidStateError, open false; showModal in toggle of hidePopover: opens, open true

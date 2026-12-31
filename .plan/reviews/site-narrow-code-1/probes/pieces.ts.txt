@@ -1,0 +1,88 @@
+// node review-probe.ts <engine>: readings of the built site beyond the rows.
+import { resolve } from 'node:path';
+import * as playwright from 'playwright';
+import { readContentEntries } from './src/components/content.ts';
+import { serveSite } from './tests/support/serve.ts';
+const engine = process.argv[2]! as 'chromium'|'firefox'|'webkit';
+const browser = await playwright[engine].launch(engine === 'chromium' ? { channel: 'chromium' } : {});
+const server = await serveSite(resolve('dist'));
+const content = await readContentEntries(resolve('src/components/content'));
+const read = () => {
+  const code = document.querySelector('.code-block code')!;
+  const block = code.closest('pre')!;
+  const b = block.getBoundingClientRect();
+  const out: string[] = [];
+  let past = 0;
+  const w = document.createTreeWalker(code, NodeFilter.SHOW_TEXT);
+  const r = document.createRange();
+  while (w.nextNode()) {
+    const n = w.currentNode as Text;
+    for (let i = 0; i < n.length; i++) {
+      r.setStart(n, i); r.setEnd(n, i + 1);
+      const x = [...r.getClientRects()].find((q) => q.width > 0);
+      if (!x) continue;
+      if (x.right > b.right + 0.5) past++;
+      out.push(n.data[i] + (x.left - b.left).toFixed(1) + ',' + (x.top - b.top).toFixed(1));
+    }
+  }
+  return { out, past, height: b.height };
+};
+const total: Record<string, number> = { pages: 0, gtDiffers: 0, textRuleDiffers: 0, past: 0, selectionChars: 0, selectionIsMarkup: 0, selectionBreaks: 0, widthsRead: 0 };
+const notes: string[] = [];
+for (const [name, { entry }] of content) {
+  const context = await browser.newContext({ viewport: { width: 412, height: 900 }, deviceScaleFactor: 1 });
+  await context.route(({ hostname, protocol }) => protocol.startsWith('http') && hostname !== '127.0.0.1', (x) => x.abort());
+  const page = await context.newPage();
+  await page.goto(server.url + 'components/' + name + '/');
+  await page.waitForFunction(() => document.readyState === 'complete' && document.fonts.status === 'loaded' && !document.documentElement.hasAttribute('data-fonts'));
+  total.pages!++;
+  const selected = await page.evaluate(() => {
+    const code = document.querySelector('.code-block code')!;
+    getSelection()!.selectAllChildren(code);
+    const s = getSelection()!.toString();
+    getSelection()!.removeAllRanges();
+    return s;
+  });
+  const bare = (s: string) => s.replace(/\s/gu, '');
+  if (bare(selected) === bare(entry.playground.markup)) total.selectionChars!++; else notes.push(name + ': selection ' + JSON.stringify(selected.slice(0, 200)));
+  if (selected === entry.playground.markup) total.selectionIsMarkup!++;
+  if (/\n/u.test(selected)) total.selectionBreaks!++;
+  if (name === 'navigation-rail') notes.push('selection of navigation-rail: ' + JSON.stringify(selected.slice(0, 120)));
+  for (let width = 360; width < 600; width += 7) {
+    await page.setViewportSize({ width, height: 900 });
+    const { past } = await page.evaluate(read);
+    total.widthsRead!++;
+    if (past) { total.past!++; notes.push(name + ' ' + width + ': ' + past + ' characters past the edge'); }
+  }
+  for (const width of [360, 412, 599]) {
+    await page.setViewportSize({ width, height: 900 });
+    const before = await page.evaluate(read);
+    // The plan's form: the ">" in an element, a block after an attribute.
+    await page.evaluate(() => {
+      const s = document.createElement('style'); s.id = 'rv';
+      s.textContent = '.playground-attribute ~ .rv-end { display: block }';
+      document.head.append(s);
+      for (const tag of document.querySelectorAll('.code-block .playground-tag')) {
+        const last = tag.lastChild as Text;
+        const end = document.createElement('span'); end.className = 'rv-end'; end.textContent = '>';
+        last.data = last.data.slice(0, -1); tag.append(end);
+      }
+    });
+    const planned = await page.evaluate(read);
+    if (JSON.stringify(before) !== JSON.stringify(planned)) { total.gtDiffers!++; notes.push(name + ' ' + width + ': ">" differs'); }
+    await page.evaluate(() => {
+      document.querySelector('#rv')!.remove();
+      for (const e of document.querySelectorAll('.rv-end')) { const p = e.parentNode!; e.replaceWith('>'); p.normalize(); }
+      const s = document.createElement('style'); s.id = 'rv';
+      s.textContent = '.code-block .playground-text { display: inline }';
+      document.head.append(s);
+    });
+    const inlineText = await page.evaluate(read);
+    if (JSON.stringify(before) !== JSON.stringify(inlineText)) { total.textRuleDiffers!++; notes.push(name + ' ' + width + ': text rule matters'); }
+    await page.evaluate(() => document.querySelector('#rv')!.remove());
+  }
+  await context.close();
+}
+console.log(engine, browser.version(), JSON.stringify(total));
+console.log(notes.slice(0, 25).join('\n'));
+await browser.close(); await server.close();

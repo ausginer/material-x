@@ -1,0 +1,17 @@
+#!/usr/bin/env bash
+set -uo pipefail
+S=/tmp/claude-1000/s/116306827829/scratchpad; H="$S/head"; W=/workspaces/worktrees/p; P="$H/packages/material-x"
+CSS=packages/material-x/src/core/styles/field/field.styles.css; POLY=packages/material-x/src/core/polyfills/has-slotted.ts
+restore() { cp "$W/$CSS" "$H/$CSS"; cp "$W/$POLY" "$H/$POLY"; }
+cd "$P"; mkdir -p "$S/out"
+t() { MX_TEST_ENGINES="$1" timeout 580 aube exec just test "${@:3}" > "$S/logs/$2.txt" 2>&1; echo "$2 exit $? $(grep -aE '^ +Tests ' "$S/logs/$2.txt")"; }
+restore
+case "$1" in
+probe) for e in chromium firefox webkit; do for v in head base; do
+  restore; [ "$v" = base ] && git -C "$W" show 8bbc48fc7:$CSS > "$H/$CSS"
+  sed "s/NAME/$v-$e/g" "$S/probe.ts" > tests/text-field/zz-probe.browser.test.ts
+  t $e probe-$v-$e tests/text-field/zz-probe.browser.test.ts; done; done; rm -f tests/text-field/zz-probe.browser.test.ts; cp tests/text-field/zz-out/* "$S/out/";;
+affected) t chromium affected-chromium tests/text-field tests/select tests/forced-colors/forced-colors.spec tests/slotted-content tests/private-properties tests/default-keywords tests/core/polyfills tests/reduced-motion tests/entered-value tests/validatable tests/closing-place tests/fieldset-disabled tests/dialog/dialog.spec;;
+mutate) for e in $2; do for m in band-always band-never label-sticks affixes-low whole-middle band-for-lead; do restore; node "$S/mutate.mjs" "$H" $m || exit 1; t $e mut-$m-$e tests/text-field/text-field.browser.test.ts tests/select/select.browser.test.ts; done; done;;
+esac
+restore

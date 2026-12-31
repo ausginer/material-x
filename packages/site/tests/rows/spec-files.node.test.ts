@@ -1,7 +1,7 @@
 /**
- * `/spec/`'s files (`repo:RD-162` properties 1, 2, 9 and 10): rows SP1, SP2,
- * SP14 and SP15 of `.plan/site-spec-1/site-spec-plan.md`, read from the built
- * site and from the site built from the fixture copy.
+ * `/material-x/spec/`'s files (`repo:RD-162` properties 1, 2, 9 and 10): rows
+ * SP1, SP2, SP14 and SP15 of `.plan/site-spec-1/site-spec-plan.md`, read from
+ * the built site and from the site built from the fixture copy.
  */
 import { createHash } from 'node:crypto';
 import { readdir, readFile } from 'node:fs/promises';
@@ -13,7 +13,7 @@ import { DIST } from '../support/site.ts';
 const ROOT = resolve(import.meta.dirname, '../..');
 const COPY = resolve(ROOT, '../../m3-spec');
 const FIXTURE_DIST = resolve(ROOT, 'tests/fixture/dist/spec-copy');
-const ORIGIN = 'https://ausginer.github.io/material-x/';
+const ORIGIN = 'https://ydinjs.ausginer.com/';
 
 type CopyManifest = Readonly<{
   store: Readonly<{ release: string }>;
@@ -35,9 +35,9 @@ const copyManifest = JSON.parse(
 /** The copy's pages, in its index's order: the manifest's pages with a file. */
 const PAGES = copyManifest.pages.filter(({ sha256 }) => sha256 !== undefined);
 
-/** Every file that a build writes under `/spec/`, by its path from there. */
+/** Every file that a build writes under `/material-x/spec/`, by its path from there. */
 async function specFiles(dist: string): Promise<string[]> {
-  const spec = resolve(dist, 'spec');
+  const spec = resolve(dist, 'material-x/spec');
   const entries = await readdir(spec, { recursive: true, withFileTypes: true });
 
   return entries
@@ -48,13 +48,14 @@ async function specFiles(dist: string): Promise<string[]> {
     .sort();
 }
 
-/** The `/spec/` paths that the copy's pages give, with the section's own. */
+/** The `/material-x/spec/` paths that the copy's pages give, with the section's own. */
 function expectedFiles(addresses: readonly string[]): string[] {
   return [
     'index.html',
     'manifest.json',
     ...addresses.flatMap((address) => [
       `${address}.md`,
+      `${address}.highlighted.txt`,
       `${address}/index.html`,
     ]),
   ].sort();
@@ -69,7 +70,7 @@ function builtPath(address: string): string {
 }
 
 describe('SP1: routes', () => {
-  it('should write a rendered page and a Markdown file for each page, /spec/, its manifest, and nothing else under /spec/', async () => {
+  it('should write a rendered page, a Markdown file and its highlighted copy for each page, /material-x/spec/, its manifest, and nothing else under /material-x/spec/', async () => {
     await expect(specFiles(DIST)).resolves.toEqual(
       expectedFiles(PAGES.map(({ address }) => address)),
     );
@@ -99,7 +100,7 @@ describe("SP2: the Markdown is the copy's file", () => {
     await Promise.all(
       PAGES.map(async ({ address }) => {
         const [served, file] = await Promise.all([
-          readFile(resolve(DIST, 'spec', `${address}.md`)),
+          readFile(resolve(DIST, 'material-x/spec', `${address}.md`)),
           readFile(resolve(COPY, 'pages', `${address}.md`)),
         ]);
 
@@ -116,7 +117,7 @@ describe("SP2: the Markdown is the copy's file", () => {
     const pages = await Promise.all(
       PAGES.map(async ({ address }) => {
         const html = await readFile(
-          resolve(DIST, 'spec', address, 'index.html'),
+          resolve(DIST, 'material-x/spec', address, 'index.html'),
           'utf8',
         );
         const head = html.slice(0, html.indexOf('</head>'));
@@ -148,8 +149,8 @@ describe('SP14: llms.txt', () => {
     expect({
       titles: lines.filter((line) => line.startsWith('# ')).length,
       google: summary.includes('Google'),
-      licence: summary.includes('CC BY 4.0'),
-    }).toEqual({ titles: 1, google: true, licence: true });
+      license: summary.includes('CC BY 4.0'),
+    }).toEqual({ titles: 1, google: true, license: true });
   });
 
   it("should list each group's pages by title and the absolute address of their Markdown", async () => {
@@ -172,7 +173,7 @@ describe('SP14: llms.txt', () => {
           address.startsWith(title.toLowerCase()),
         ).map(({ address, title: pageTitle }) => [
           pageTitle,
-          `${ORIGIN}spec/${address}.md`,
+          `${ORIGIN}material-x/spec/${address}.md`,
         ]),
       ]),
     );
@@ -212,10 +213,10 @@ describe('SP15: manifest.json', () => {
 
   const read = async () =>
     JSON.parse(
-      await readFile(resolve(DIST, 'spec/manifest.json'), 'utf8'),
+      await readFile(resolve(DIST, 'material-x/spec/manifest.json'), 'utf8'),
     ) as Manifest;
 
-  it("should give the format's version, the store's release, and the notice with its licence", async () => {
+  it("should give the format's version, the store's release, and the notice with its license", async () => {
     const { version, storeRelease, notice, license } = await read();
 
     expect({ version, storeRelease, notice, license }).toEqual({
@@ -236,8 +237,8 @@ describe('SP15: manifest.json', () => {
         group: address.split('/')[0],
         release,
         tabs,
-        page: `${ORIGIN}spec/${address}/`,
-        markdown: `${ORIGIN}spec/${address}.md`,
+        page: `${ORIGIN}material-x/spec/${address}/`,
+        markdown: `${ORIGIN}material-x/spec/${address}.md`,
       })),
     );
   });

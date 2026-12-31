@@ -29,6 +29,10 @@ tooltip.show();
 tooltip.querySelector('[slot=action]').addEventListener('click', () => {
   tooltip.close();
 });`;
+export const dialogSnippet = `action.addEventListener('click', () => {
+  tooltip.close();
+  dialog.showModal();
+});`;
 export const placeSnippet = `.above::part(impl) {
   position-area: top right;
   margin-block: 0 4px;
@@ -76,7 +80,7 @@ The anchor is the first element in the default slot, one element. The subhead, t
 
 ## Playground
 
-<LinkTo kind="Rich tooltip" story="Playground">
+<LinkTo kind="Communication/Tooltip/Rich" story="Playground">
   Playground
 </LinkTo>
 
@@ -88,14 +92,15 @@ The anchor is the first element in the default slot, one element. The subhead, t
 
 ## Transient and persistent
 
-- **Transient**, the default: as the plain tooltip, it shows 250 ms after a mouse or a pen enters the anchor, at once on focus from the keyboard, and after a touch holds the anchor for 500 ms, which then doesn't click it. It hides 1500 ms after the pointer, focus and the touch have left the anchor and the tooltip. Escape and a press outside close it, and opening another tooltip closes it.
+- **Transient**, the default: as the plain tooltip, it shows 250 ms after a mouse or a pen enters the anchor, at once on focus from the keyboard, and after a touch holds the anchor for 500 ms, which then doesn't click it. A press on the anchor before the 250 ms shows nothing until the pointer has left and come back. Hover, focus and a long press don't show it while the anchor has the custom state `open`, as an `mx-select` has while its list is open. The same holds for a page's own element with that state. `show()` opens it in either case. It hides 1500 ms after the pointer, focus and the touch have left the anchor and the tooltip. Escape and a press outside close it, and opening another tooltip closes it.
 - **`persistent`:** a click on the anchor shows it, and a second click closes it. Hover, focus and a touch don't. It stays open until a press outside it, Escape or `close()`. A change of `persistent` takes effect the next time it opens.
 - Don't make a tooltip on an icon button persistent: its click is the button's action.
+- Don't make a tooltip persistent on an anchor whose press opens a list of its own, such as an `mx-select`: one press would ask for both.
 - A page that introduces a new feature opens a persistent tooltip with `show()` when it loads, and closes it from its action:
 
 <Source code={newFeatureSnippet} language="js" />
 
-- `open` reads whether the tooltip is open, and the host fires `close` each time it closes, with two exceptions: a tooltip that is removed from the document while open, and one that shows again before the `close` has fired, in the same task or in a later one.
+- `open` reads whether the tooltip is open, and the host fires `close` each time it closes, with three exceptions: a tooltip that is removed from the document while open, one that shows again before the `close` has fired, in the same task or in a later one, and, in WebKit, one that a dialog closes and that is removed or moved before the browser's next frame.
 - `show()` of a closed tooltip throws an `InvalidStateError` while another popover, such as a menu, is opening or closing, for example in that popover's `beforetoggle` listener. Call `show()` from that popover's `toggle` listener instead.
 - A tooltip that shows while a press outside it is held, other than the long press on its anchor that shows it, closes when the press is released. For example, a press on a page button closes an open menu while the button is still held, so a tooltip that the menu's `toggle` listener shows closes at the release.
 - **Released Safari before 27.3** reads a transient tooltip's popover as `manual`: there, two tooltips can be open together, and Escape and a press outside don't close a transient one.
@@ -104,10 +109,14 @@ The anchor is the first element in the default slot, one element. The subhead, t
 
 - Opening doesn't move focus. The actions take focus after the anchor, and focus in them keeps a transient tooltip open.
 - Escape and `close()` with focus on an action put focus on the anchor. A press outside leaves focus where it put it.
+- When a `keydown` listener on an action closes the tooltip, the tooltip cancels that `keydown`, so the key doesn't also press the anchor or type in it. The next key acts at the anchor. So do the repeats of a key that is still held.
+- An action that opens a dialog calls `close()` on the tooltip first, so that the anchor has focus when the dialog opens and gets it back when the dialog closes. Otherwise the dialog returns focus to the action, which is in a closed tooltip by then, and focus is lost:
+
+<Source code={dialogSnippet} language="js" />
 
 ## Anchors and layout
 
-The rich tooltip takes the same anchors as the plain tooltip: one that takes focus itself, such as a `<button>`, and the package's buttons, FABs, navigation items and search bars show it on focus. A page's own element of `display: contents`, and `mx-split-button`, show it on hover, a long press or a click only.
+The rich tooltip takes the same anchors as the plain tooltip: every focusable element of the package, and every other anchor that takes focus itself, such as a `<button>`, shows it on focus. A page's own element of `display: contents` shows it on hover, a long press or a click only.
 
 The tooltip's box is its anchor's, and the tooltip is the item of the page's flex or grid container: write an item's properties, such as `flex`, `grid-area`, `align-self`, `order`, its margins, and `position` and its insets, on the tooltip, size the tooltip for a percentage size on the anchor, and put a page's `anchor-name` on the anchor.
 
@@ -118,12 +127,18 @@ The tooltip is at its anchor's bottom inline-end corner, outside it, 4px below i
 <Source code={placeSnippet} language="css" />
 
 - **Firefox misplaces a tooltip whose direction isn't the page's,** such as one in a right-to-left part of a left-to-right page, or a left-to-right part of a right-to-left page: the tooltip lands far from its anchor, often outside the window. That is Mozilla's bug 2019601, and it applies to a placement that the page gives through `impl` too. A page that is right-to-left throughout is placed right.
-- **Firefox ignores a transform on the tooltip or on an element around it,** and places the tooltip where its anchor would be without the transform. For example, in a card centred with `translate(-50%, -50%)`, the tooltip is half the card's width and half its height away from its place. Centre the card with `inset: 0` and `margin: auto` instead. If the card has no height or no width of its own, those two stretch it, so add `height: fit-content` or `width: fit-content`. With `width: fit-content`, a long text can make the card wider than it was with the transform, and a `max-width` limits that. Firefox's fault is Mozilla's bug 1993692.
+- **Firefox ignores a transform on the tooltip or on an element around it,** and places the tooltip where its anchor would be without the transform. For example, in a card centered with `translate(-50%, -50%)`, the tooltip is half the card's width and half its height away from its place. Center the card with `inset: 0` and `margin: auto` instead. If the card has no height or no width of its own, those two stretch it, so add `height: fit-content` or `width: fit-content`. With `width: fit-content`, a long text can make the card wider than it was with the transform, and a `max-width` limits that. Firefox's fault is Mozilla's bug 1993692.
 
 ## Accessibility
 
 - **Role:** the tooltip's popover has the role `tooltip`, and its actions keep their own roles.
 - **Description:** the tooltip sets its anchor's `ariaDescribedByElements` to the slotted subhead, then the text, so a screen reader reads them with the anchor, while the tooltip is closed too. The actions aren't in it: they are reached by Tab. An anchor with a description of the page's, an `aria-describedby` attribute or `ariaDescribedByElements`, keeps it, and the tooltip adds nothing.
+- **When the page removes its own description,** by removing `aria-describedby` or by setting `ariaDescribedByElements` to null, the tooltip's text describes the anchor again. The tooltip's text also comes back when the page removes it in one of these ways.
+- **For an anchor without a description,** write an empty `aria-describedby` in its markup. An anchor that has it before the tooltip describes it gets no text from the tooltip, in every engine. On an anchor that the tooltip already describes, set `ariaDescribedByElements` to an empty list, `[]`. In WebKit, Safari's engine, an empty `aria-describedby` that the page writes over the tooltip's text changes nothing, and the anchor keeps the text.
+- **A copy of a button:** a button that the tooltip describes has the attribute `data-mx-described`. A copy of the button, from `cloneNode()` or from its markup, has that attribute too, and the tooltip around the copy describes it. A page that wants no description on a copy sets the empty list after it has inserted the copy, in a later task, because the tooltip describes the copy just after the insertion.
+- **In an element of your own,** such as `<my-tooltip>` around a button that the page passes on through a `<slot>`, a text in that element's shadow tree doesn't describe the button, because an element can't refer to one of a shadow tree that it isn't in. The tooltip still shows the text. The element's author gives the button its description: pass the text on from the page too, or write an `aria-description` on the button. A text that the page passes on together with the button has to be in an element, such as a `<span>`, to describe it.
+- **An anchor with supporting text of its own,** an `mx-text-field`, an `mx-multiline-text-field` or an `mx-select`, is described by its supporting text, such as an error message, and then by the tooltip's text. The host's `ariaDescribedByElements` doesn't have the tooltip's text.
+- **An `mx-split-button`** has the description on its leading button. The trailing button has none, and `secondarylabel` is its name.
 - **Keyboard:** Tab onto the anchor shows a transient tooltip, Tab reaches its actions, and Escape closes it.
 
 ## Anatomy
@@ -136,7 +151,7 @@ The tooltip is at its anchor's bottom inline-end corner, outside it, 4px below i
 
 ## Theming
 
-Uses Material 3 rich tooltip tokens, and works with the global Storybook light/dark theme toggle. The slotted text buttons draw the set's action colours.
+Uses Material 3 rich tooltip tokens, and works with the global Storybook light/dark theme toggle. The slotted text buttons draw the set's action colors.
 
 <ThemeToggleLink>{THEME_TOGGLE_LABEL}</ThemeToggleLink>
 

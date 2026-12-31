@@ -1,0 +1,43 @@
+// The architect's probe for #1007: which list the tooltip takes for its own. Readings, no expectation.
+// Run: copy to packages/material-x/tests/tooltip/zz-own-list.browser.test.ts, then, in packages/material-x, one engine at a time:
+// MX_TEST_ENGINES=chromium aube exec just test --project 'browser*' --silent=false tests/tooltip/zz-own-list.browser.test.ts
+import { it } from 'vitest';
+import { server } from 'vitest/browser';
+import '../../src/button/button.ts';
+import '../../src/tooltip/tooltip.ts';
+
+const $ = (s: string) => document.querySelector<HTMLElement>(s)!;
+const settle = () => new Promise<void>((resolve) => { requestAnimationFrame(() => { setTimeout(resolve); }); });
+const own = (e: Element) => (e.hasAttribute('aria-describedby') ? '[' + (e.ariaDescribedByElements ?? []).map((x) => x.textContent).join(' + ') + ']' : 'none');
+const span = (text: string) => { const e = document.createElement('span'); e.slot = 'supporting-text'; e.textContent = text; return e; };
+const out: string[] = [];
+
+it('probe', async () => {
+  for (const [name, html] of [['native', '<button id="a">Save</button>'], ['mx-button', '<mx-button id="a">Save</mx-button>']]) {
+    let v: string[] = []; let a: HTMLElement;
+    const read = async () => { await settle(); await settle(); v.push(own(a)); };
+    const run = async (what: string, body: () => Promise<void>) => {
+      document.body.innerHTML = '<p id="p">Page</p><div id="w"><mx-tooltip id="t">' + html + '<span slot="supporting-text">Tip</span></mx-tooltip><mx-tooltip id="t2"><span slot="supporting-text">Tip 2</span></mx-tooltip></div>';
+      a = $('#a'); v = []; await read(); await body(); out.push(name + ', ' + what + ': ' + v.join(' -> '));
+    };
+    const text = () => $('#t > [slot]');
+    await run('the anchor moved out in one step', async () => { $('#w').append(a); await read(); });
+    await run('the anchor removed, later inserted outside', async () => { a.remove(); await read(); $('#w').append(a); await read(); });
+    await run('the anchor removed, later inserted in a second tooltip', async () => { a.remove(); await read(); $('#t2').append(a); await read(); });
+    await run('the anchor removed and inserted in a second tooltip in one task', async () => { a.remove(); $('#t2').append(a); await read(); });
+    await run('the anchor removed, later inserted again', async () => { a.remove(); await read(); $('#t').prepend(a); await read(); });
+    await run('the anchor removed, the text replaced, the anchor inserted again', async () => { a.remove(); await read(); text().replaceWith(span('New')); await read(); $('#t').prepend(a); await read(); });
+    await run('the tooltip removed, its text replaced, inserted again', async () => { const t = $('#t'); t.remove(); await read(); t.querySelector('[slot]')!.replaceWith(span('New')); await read(); $('#w').append(t); await read(); });
+    await run('the text replaced', async () => { text().replaceWith(span('New')); await read(); });
+    await run('the text removed, then a new one', async () => { text().remove(); await read(); $('#t').append(span('New')); await read(); });
+    await run('the text removed and the anchor moved out', async () => { text().remove(); $('#w').append(a); await read(); });
+    await run("the page's empty list, then the text replaced", async () => { a.ariaDescribedByElements = []; await read(); text().replaceWith(span('New')); await read(); });
+    await run("the page's empty list and the text replaced in one task", async () => { a.ariaDescribedByElements = []; text().replaceWith(span('New')); await read(); });
+    await run("the text replaced and the page's empty list in one task", async () => { text().replaceWith(span('New')); a.ariaDescribedByElements = []; await read(); });
+    await run('the text removed, the empty list, then a new text', async () => { text().remove(); await read(); a.ariaDescribedByElements = []; await read(); $('#t').append(span('New')); await read(); });
+    await run("the page's id and the text replaced in one task", async () => { a.setAttribute('aria-describedby', 'p'); text().replaceWith(span('New')); await read(); });
+    await run('an empty attribute, then the text replaced', async () => { a.setAttribute('aria-describedby', ''); await read(); text().replaceWith(span('New')); await read(); });
+    await run('the anchor replaced, then the page id given and removed', async () => { const b = a.cloneNode(true) as HTMLElement; b.removeAttribute('aria-describedby'); a.replaceWith(b); a = b; await read(); a.setAttribute('aria-describedby', 'p'); await read(); a.removeAttribute('aria-describedby'); await read(); });
+  }
+  console.log('PROBE ' + server.browser + ' ' + navigator.userAgent + '\n' + out.join('\n') + '\nEND');
+}, 200000);

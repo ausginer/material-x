@@ -1,0 +1,145 @@
+The form that the ruling's readings are of, as an experiment and not as a proposal of the code. The patch is against f22b69630. Its carousel part was read first ("pin"), and then replaced ("ruler") in the bundle:
+
+- "pin": the patch below, in which .pin has a width of 40px. In Chromium, 44 of 576 states then differ from main at zoom 1, those traced by at most 4 of 255, in the items' gradients. The width causes it, and not the container.
+- "ruler": .pin keeps its width of 0, and each of the three templates has <div class="ruler"> between .pin and .place, with inline-size: 40px and container-type: inline-size. Everything else is as in the patch. The readings of the ruling are of this one, and the indicator's part is the patch's.
+
+diff --git a/packages/material-x/src/carousel/motion.runtime.ts b/packages/material-x/src/carousel/motion.runtime.ts
+index 23fc5941f..df0669e7a 100644
+--- a/packages/material-x/src/carousel/motion.runtime.ts
++++ b/packages/material-x/src/carousel/motion.runtime.ts
+@@ -14,6 +14,7 @@
+  *   numbers, because Firefox applies a CSS `zoom` twice to a registered length.
+  */
+ for (const name of [
++  '--_carousel-zoom',
+   '--_yield-before',
+   '--_yield-after',
+   '--_rearrange',
+diff --git a/packages/material-x/src/carousel/styles/item/main.styles.css b/packages/material-x/src/carousel/styles/item/main.styles.css
+index 88fa4cb1d..b03d7ea1b 100644
+--- a/packages/material-x/src/carousel/styles/item/main.styles.css
++++ b/packages/material-x/src/carousel/styles/item/main.styles.css
+@@ -45,10 +45,14 @@
+     position: sticky;
+     inset-block: auto;
+     inset-inline: var(--_carousel-padding) auto;
+-    inline-size: 0;
++    inline-size: 40px;
++    container-type: inline-size;
+     block-size: 100%;
+   }
+ 
++  .place { --_carousel-zoom: calc(100cqi / 40px); }
++  .label { opacity: progress(100cqi / var(--_carousel-zoom), var(--_label-hidden-width, 0px), var(--_label-shown-width, 1px)); }
++
+   /*
+    * What moves the visible box beside the scroll: a press, which widens the
+    * item by 4px at each side while its neighbors give way, and a motion to a
+diff --git a/packages/material-x/src/progress-indicator/linear-progress-indicator.runtime.ts b/packages/material-x/src/progress-indicator/linear-progress-indicator.runtime.ts
+index 184036128..e3aa19d6d 100644
+--- a/packages/material-x/src/progress-indicator/linear-progress-indicator.runtime.ts
++++ b/packages/material-x/src/progress-indicator/linear-progress-indicator.runtime.ts
+@@ -5,6 +5,7 @@
+  */
+ for (const name of [
+   '--_progress-indicator-amplitude',
++  '--_progress-indicator-zoom',
+   '--_progress-indicator-head1',
+   '--_progress-indicator-tail1',
+   '--_progress-indicator-head2',
+diff --git a/packages/material-x/src/progress-indicator/linear-progress-indicator.tpl.html b/packages/material-x/src/progress-indicator/linear-progress-indicator.tpl.html
+index 394abafcb..20920a482 100644
+--- a/packages/material-x/src/progress-indicator/linear-progress-indicator.tpl.html
++++ b/packages/material-x/src/progress-indicator/linear-progress-indicator.tpl.html
+@@ -1,4 +1,4 @@
+-<div class="indicator">
++<div class="ruler"><div class="indicator">
+   <div class="track"></div>
+   <div class="line">
+     <svg>
+@@ -15,4 +15,4 @@
+     </svg>
+   </div>
+   <div class="stop"></div>
+-</div>
++</div></div>
+diff --git a/packages/material-x/src/progress-indicator/styles/linear/main.styles.css b/packages/material-x/src/progress-indicator/styles/linear/main.styles.css
+index 6dfac7d0b..c0dcad789 100644
+--- a/packages/material-x/src/progress-indicator/styles/linear/main.styles.css
++++ b/packages/material-x/src/progress-indicator/styles/linear/main.styles.css
+@@ -24,6 +24,8 @@
+   block-size: var(--_with-wave-height);
+ }
+ 
++.ruler { inline-size: 64px; container-type: inline-size; }
++
+ .indicator {
+   --_r: calc(var(--_active-indicator-thickness) / 2);
+   --_center: calc(var(--_height) / 2);
+@@ -32,7 +34,7 @@
+   --_gap: tan(
+     atan2(
+       var(--_track-active-indicator-space) + var(--_active-indicator-thickness),
+-      100cqw
++      var(--_width)
+     )
+   );
+   --_line1: clamp(
+@@ -48,6 +50,9 @@
+     1
+   );
+   --_progress-indicator-head1: var(--_progress-indicator-progress);
++  --_progress-indicator-zoom: calc(100cqw / 64px);
++  --_width: calc(100cqw / var(--_progress-indicator-zoom));
++  container-type: inline-size;
+   position: absolute;
+   inset: 0;
+   color: var(--md-progress-indicator-color, var(--_active-indicator-color));
+@@ -77,14 +82,14 @@
+     0
+       clamp(
+         0px,
+-        (1 - var(--_to)) * 100cqw - var(--_track-r),
+-        100cqw - 2 * var(--_track-r)
++        (1 - var(--_to)) * var(--_width) - var(--_track-r),
++        var(--_width) - 2 * var(--_track-r)
+       )
+       0
+       clamp(
+         0px,
+-        var(--_from) * 100cqw - var(--_track-r),
+-        100cqw - 2 * var(--_track-r)
++        var(--_from) * var(--_width) - var(--_track-r),
++        var(--_width) - 2 * var(--_track-r)
+       )
+       round var(--_track-r)
+   );
+@@ -116,8 +121,8 @@
+ .line {
+   --_head: var(--_progress-indicator-head1);
+   --_tail: var(--_progress-indicator-tail1);
+-  --_head-x: clamp(var(--_r), var(--_head) * 100cqw, 100cqw - var(--_r));
+-  --_tail-x: clamp(var(--_r), var(--_tail) * 100cqw, 100cqw - var(--_r));
++  --_head-x: clamp(var(--_r), var(--_head) * var(--_width), var(--_width) - var(--_r));
++  --_tail-x: clamp(var(--_r), var(--_tail) * var(--_width), var(--_width) - var(--_r));
+   position: absolute;
+   inset: 0;
+   opacity: clamp(0, (var(--_head) - var(--_tail)) * 100000, 1);
+@@ -134,7 +139,7 @@ svg {
+   inline-size: 100%;
+   block-size: 100%;
+   overflow: visible;
+-  clip-path: inset(0 calc(100cqw - var(--_head-x)) 0 var(--_tail-x));
++  clip-path: inset(0 calc(var(--_width) - var(--_head-x)) 0 var(--_tail-x));
+ }
+ 
+ /*
+@@ -210,7 +215,7 @@ path {
+       0,
+       tan(
+         atan2(
+-          (1 - var(--_progress-indicator-progress)) * 100cqw,
++          (1 - var(--_progress-indicator-progress)) * var(--_width),
+           var(--_stop-indicator-size)
+         )
+       ),

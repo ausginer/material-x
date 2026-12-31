@@ -1,0 +1,28 @@
+import { it } from 'vitest';
+import { server, userEvent } from 'vitest/browser';
+import '../src/button/button.ts'; import '../src/text-field/text-field.ts'; import '../src/tooltip/tooltip.ts'; import '../src/tooltip/rich-tooltip.ts';
+import { clickCentre, nextFrame } from './browser.ts';
+const wait = async (ms: number) => await new Promise((r) => { setTimeout(r, ms); });
+const $ = (s: string): any => document.querySelector(s);
+const act = () => { const e = document.activeElement; return e ? e.localName + (e.id ? '#' + e.id : '') : null; };
+const out = (n: string, v: unknown) => console.log('PROBE ' + server.browser + ' ' + n + ' | ' + JSON.stringify(v));
+const render = async (h: string) => { document.body.innerHTML = h; await nextFrame(); await nextFrame(); };
+it('6 a page action that calls click() from its keydown, by anchor', async () => {
+  const anchors: Record<string, string> = { button: '<button type="button" id="b">b</button>', 'mx-button': '<mx-button id="b">b</mx-button>', 'submit button': '<button id="b">b</button>', link: '<a id="b" href="#gone">b</a>', input: '<input id="b">', 'mx-text-field': '<mx-text-field id="b" name="n"><span slot="label">L</span></mx-text-field>' };
+  for (const persistent of ['', 'persistent']) for (const [k, html] of Object.entries(anchors)) for (const cancel of [false, true]) { if (persistent && (k === 'input' || k === 'mx-text-field')) continue;
+    location.hash = ''; await render(`<form id="f"><mx-rich-tooltip id="t" ${persistent}>${html}<span slot="supporting-text">T</span><div id="a" slot="action" role="button" tabindex="0">Go</div></mx-rich-tooltip></form>`);
+    let submits = 0, clicks = 0, actions = 0; $('#f').addEventListener('submit', (e: Event) => { e.preventDefault(); submits++; }); $('#b').addEventListener('click', () => clicks++); $('#a').addEventListener('click', () => actions++);
+    $('#a').addEventListener('keydown', (e: KeyboardEvent) => { if (e.key === 'Enter') { if (cancel) e.preventDefault(); $('#a').click(); } });
+    $('#t').show(); await wait(250); $('#a').focus(); await userEvent.keyboard('{Enter}'); await wait(250);
+    out('6 ' + persistent + ' anchor ' + k + ', keydown ' + (cancel ? 'canceled' : 'not canceled'), { actions, anchorClicks: clicks, submits, hash: location.hash, open: $('#t').open, act: act() }); }
+}, 120000);
+it('7 a tooltip that a dialog closes and that leaves the document', async () => {
+  for (const tag of ['mx-tooltip', 'mx-rich-tooltip']) for (const by of ['dialog', 'close()']) for (const how of ['stays', 'removed in the task', 'removed in the next task']) {
+    await render(`<${tag} id="t"><button id="b">b</button><span slot="supporting-text">T</span></${tag}><dialog id="d"><button>OK</button></dialog>`);
+    const t = $('#t'); let n = 0; t.addEventListener('close', () => n++); t.show(); await wait(250);
+    if (by === 'dialog') $('#d').showModal(); else t.close(); if (how === 'removed in the task') t.remove(); if (how === 'removed in the next task') { await wait(0); t.remove(); } await wait(300); out('7 ' + tag + ' closed by ' + by + ', ' + how, { closes: n }); }
+}, 60000);
+it('8 a label with a checkbox as the action', async () => {
+  for (const how of ['press the text', 'press the box', 'Space']) { await render('<mx-rich-tooltip id="t"><button id="b">b</button><span slot="supporting-text">T</span><label id="l" slot="action"><input type="checkbox" id="c"><span id="s">Never again</span></label></mx-rich-tooltip>');
+    $('#t').show(); await wait(300); if (how === 'Space') { $('#c').focus(); await userEvent.keyboard(' '); } else await clickCentre(how === 'press the text' ? $('#s') : $('#c')); await wait(300); out('8 ' + how, { checked: $('#c').checked, act: act(), open: $('#t').open }); }
+}, 60000);

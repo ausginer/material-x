@@ -11,10 +11,14 @@ import {
   DESTINATIONS,
   GET_STARTED,
   REPOSITORY_URL,
+  SECTION_LABELS,
   type Section,
   url,
 } from '../site.ts';
+import { absoluteURL } from '../spec/addresses.ts';
 import ThemeControls from '../picker/ThemeControls.astro';
+import { PICTURE } from '../preview/picture.ts';
+import { PROJECTS, type Project } from '../projects/projects.ts';
 import {
   MARK_DOT_RADIUS,
   MARK_SQUARES,
@@ -23,18 +27,35 @@ import {
 } from './logo.ts';
 import { applyStoredScheme, SCHEME_KEY } from '../theme/apply-stored-scheme.ts';
 import { applyStoredTheme } from '../theme/apply-stored-theme.ts';
+import { renderColors } from '../theme/render-colors.ts';
 import { SCHEMES_DATA } from '../theme/schemes.ts';
-import { THEME_KEY } from '../theme/seeds.ts';
+import { PICKED_THEME_ID, THEME_KEY } from '../theme/seeds.ts';
 import '../styles/chrome.styles.css';
 
 type Props = {
   /** The page's title, which is its `<h1>` unless the `heading` slot has one. */
   title: string;
   /**
+   * What the page is, as plain text, for a search engine and the preview of a
+   * link to the page (`repo:RD-240`). No other page has the same. A page with
+   * `null` has no preview.
+   */
+  description: string | null;
+  /**
+   * Whether the `<title>` also names the section, for a page whose title is
+   * that of another section's page.
+   */
+  isSectionInTitle?: boolean;
+  /**
    * The page's section, which selects its navigation item and tags its
    * search results. Pagefind indexes only a page that has one.
    */
   section?: Section;
+  /**
+   * The project that the page is about, whose colors it has. A page without one
+   * has Material X's.
+   */
+  project?: Project;
   /**
    * Whether `<main>` is what Pagefind indexes. A page that indexes a part of
    * its main puts `data-pagefind-body` on that part, and the section's filter
@@ -45,7 +66,31 @@ type Props = {
   mainClass?: string;
 };
 
-const { title, section, indexMain = true, mainClass } = Astro.props;
+const {
+  title,
+  description,
+  isSectionInTitle = false,
+  section,
+  project,
+  indexMain = true,
+  mainClass,
+} = Astro.props;
+const documentTitle = [
+  title,
+  ...(isSectionInTitle && section ? [SECTION_LABELS[section]] : []),
+  ...(section === 'home' ? [] : ['Material X']),
+].join(' · ');
+const preview = {
+  'og:title': documentTitle,
+  'og:description': description,
+  'og:type': 'website',
+  'og:site_name': 'Material X',
+  'og:url': new URL(Astro.url.pathname, Astro.site).href,
+  'og:image': absoluteURL(Astro.site, PICTURE.path),
+  'og:image:width': String(PICTURE.width),
+  'og:image:height': String(PICTURE.height),
+  'og:image:alt': PICTURE.alt,
+};
 
 /** The id of the style element with the text fonts' rules. */
 const TEXT_FONTS_ID = 'text-fonts';
@@ -56,7 +101,7 @@ const TEXT_FONTS_ID = 'text-fonts';
 const FOOTER_ID = 'site-footer';
 const headScript = [
   `(${applyStoredScheme.toString()})(${JSON.stringify(SCHEME_KEY)})`,
-  `(${applyStoredTheme.toString()})(${[THEME_KEY, SCHEMES_DATA.version, SCHEMES_DATA.roles.join()].map((value) => JSON.stringify(value)).join()})`,
+  `(${applyStoredTheme.toString()})(${[THEME_KEY, PICKED_THEME_ID, SCHEMES_DATA.version, PROJECTS.map(({ id }) => id), SCHEMES_DATA.roles].map((value) => JSON.stringify(value)).join()},${renderColors.toString()})`,
   `(${waitForTextFonts.toString()})(${JSON.stringify(TEXT_FONTS_ID)},${JSON.stringify(AWAITED_FONTS)})`,
 ].join(';');
 const githubLabel =
@@ -64,7 +109,7 @@ const githubLabel =
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang="en" data-project={project?.id}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -75,7 +120,16 @@ const githubLabel =
     Chromium stops waiting at the named element's start tag. */}
     <link rel="expect" href={`#${FOOTER_ID}`} blocking="render" />
     <link rel="icon" href={url('icon.svg')} type="image/svg+xml" />
-    <title>{section === 'home' ? title : `${title} · Material X`}</title>
+    <title>{documentTitle}</title>
+    {description !== null && (
+      <>
+        <meta name="description" content={description} />
+        {Object.entries(preview).map(([property, content]) => (
+          <meta property={property} content={content} />
+        ))}
+        <meta name="twitter:card" content="summary_large_image" />
+      </>
+    )}
     {PRELOADED_FONTS.map((href) => (
       <link rel="preload" href={href} as="font" type="font/woff2" crossorigin />
     ))}
@@ -85,6 +139,8 @@ const githubLabel =
     for those. */}
     <style is:inline id={TEXT_FONTS_ID} set:html={TEXT_FONT_RULES}></style>
     <style is:inline set:html={ICON_FONT_RULES}></style>
+    {/* The head's script and the picker write the picked theme's colors here. */}
+    <style is:inline id={PICKED_THEME_ID}></style>
     <script is:inline set:html={headScript} />
     <link rel="stylesheet" href={url('theme.css')} />
     <slot name="head" />
@@ -103,7 +159,7 @@ const githubLabel =
     ></mx-loading-indicator>
     <mx-top-app-bar role="banner">
       {/* The name is drawn from outlines, so it needs no font. */}
-      <a class="logo" href={url('')} aria-label="ydinjs">
+      <a class="logo" href={url('material-x/')} aria-label="ydinjs">
         <svg
           class="logo-mark"
           width="32"
@@ -166,20 +222,24 @@ const githubLabel =
         slot="trail"
         class="palette"
         color="standard"
-        aria-label="Recolour this page"
+        aria-label="Recolor this page"
         aria-haspopup="dialog"
         aria-expanded="false"
       >
         <mx-icon>palette</mx-icon>
       </mx-icon-button>
-      <mx-switch-icon-button
+      {/* The icon and the name say what a press does. The chrome's styles
+      display one of the two icons before any script runs, and
+      `scheme-switch.ts` writes the name. */}
+      <mx-icon-button
         slot="trail"
         class="scheme"
         color="standard"
-        aria-label="Dark theme"
+        aria-label="Switch to dark theme"
       >
-        <mx-icon>dark_mode</mx-icon>
-      </mx-switch-icon-button>
+        <mx-icon class="to-dark">dark_mode</mx-icon>
+        <mx-icon class="to-light">light_mode</mx-icon>
+      </mx-icon-button>
       <mx-link-button
         slot="trail"
         class="wide"
@@ -229,7 +289,8 @@ const githubLabel =
           <p class="notices">
             Apache-2.0. Material Design is a design system by Google; ydinjs
             isn't affiliated with, sponsored by or endorsed by Google. Material
-            3 content in /spec/ is by Google LLC, under CC BY 4.0, modified.
+            3 content in /material-x/spec/ is by Google LLC, under CC BY 4.0,
+            modified.
           </p>
           <nav aria-label="Project" class="links">
             <a href={REPOSITORY_URL}>GitHub</a>
@@ -259,10 +320,10 @@ const githubLabel =
       class="picker"
       popover
       role="dialog"
-      aria-label="Recolour this page"
+      aria-label="Recolor this page"
     >
       <template>
-        <ThemeControls />
+        <ThemeControls project={project} />
       </template>
     </div>
     <mx-search-view placeholder="Search the site" layout="docked">

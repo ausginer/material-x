@@ -1,0 +1,101 @@
+Read 2026-12-25 in the devcontainer, on repo/legacy-scan-1 at main's 8bbc48fc7,
+with modern-web-guidance 1.0.5 installed by aube 2.10.0 and node 26.13.1.
+Every run has no network.
+
+# 1. All of packages/
+
+$ time DISABLE_TELEMETRY=1 unshare -rn aube exec modern-web-guidance legacy-scan packages
+Modern Web Guidance legacy-scan — packages
+Found 2 modernization opportunities across 2 guides (scanned 38 guides with deterministic rules; ~20% of the guidance corpus):
+Note: Static analysis results are provisional — verify against the Keep/Drop criteria below.
+Skipped 47 unsupported files (.mdx: 47).
+Skipped 541 docs and test files (pass --include-docs-and-tests to scan).
+
+* ime-safe-enter-submit (1 finding)
+  Flag keydown event listeners on inputs or textareas intercepting Enter (event.key or event.code "Enter") to submit forms, send messages, or trigger actions without checking event.isComposing or event.keyCode === 229, breaking IME input in CJK languages.
+  Keep when: Keydown event listeners on inputs or textareas checking event.key === "Enter" or event.code === "Enter" to tr…
+  Drop when: Keyup or keypress event listeners (composition has already ended by keyup); Handlers that check event.isCompo…
+  - site/src/search/search-results.ts:140
+    if (event.key === 'Enter' && event.target === view && firstURL) {
+
+* js (1 finding)
+  Replace deferred new Promise() executors that assign resolve/reject externally with Promise.withResolvers().
+  Keep when: new Promise((resolve[, reject]) => { ... }) is used to expose resolve and/or reject outside the promise const…
+  Drop when: Visible project configuration in the snippet targets an environment before ES2024 (explicit engines.node < 22…
+  - drag/src/kernel/gesture.ts:248
+    this.#destroyed = new Promise((resolve) => {
+
+Retrieve a guide: npx modern-web-guidance retrieve <guide-id>
+
+real	0m14.509s
+user	0m5.732s
+sys	0m0.449s
+
+# 2. Telemetry, with no opt-out: a second node process, and sockets for its DNS queries
+
+$ .plan/legacy-scan-1/probes/telemetry.sh aube exec modern-web-guidance retrieve ime-safe-enter-submit | sed -n '/^---.*code/,$p'
+--- exit code: 0
+--- started programs:
+execve("/usr/local/bin/aube", ["aube", "exec", "modern-web-guidance", "retrieve", "ime-safe-enter-submit"]
+execve("/workspaces/worktrees/l/node_modules/.bin/modern-web-guidance", ["/workspaces/worktrees/l/node_mod"..., "retrieve", "ime-safe-enter-submit"]
+execve("/usr/local/bin/node", ["node", "/workspaces/worktrees/l/node_mod"..., "retrieve", "ime-safe-enter-submit"]
+execve("/usr/local/bin/node", ["/usr/local/bin/node", "/workspaces/worktrees/l/node_mod"...]
+--- internet sockets: 4
+$ .plan/legacy-scan-1/probes/telemetry.sh aube exec modern-web-guidance legacy-scan packages/box-quad/src | sed -n '/^---.*code/,$p'
+--- exit code: 0
+--- started programs:
+execve("/usr/local/bin/aube", ["aube", "exec", "modern-web-guidance", "legacy-scan", "packages/box-quad/src"]
+execve("/workspaces/worktrees/l/node_modules/.bin/modern-web-guidance", ["/workspaces/worktrees/l/node_mod"..., "legacy-scan", "packages/box-quad/src"]
+execve("/usr/local/bin/node", ["node", "/workspaces/worktrees/l/node_mod"..., "legacy-scan", "packages/box-quad/src"]
+execve("/usr/bin/git", ["git", "ls-files", "-z", "-t", "-s", "--cached", "--others", "--exclude-standard"]
+execve("/usr/local/bin/node", ["/usr/local/bin/node", "/workspaces/worktrees/l/node_mod"...]
+--- internet sockets: 4
+
+# 3. The same, with a .mwgrc at the root that says { "telemetry": false }
+
+$ .plan/legacy-scan-1/probes/telemetry.sh aube exec modern-web-guidance retrieve ime-safe-enter-submit | sed -n '/^---.*code/,$p'
+--- exit code: 0
+--- started programs:
+execve("/usr/local/bin/aube", ["aube", "exec", "modern-web-guidance", "retrieve", "ime-safe-enter-submit"]
+execve("/workspaces/worktrees/l/node_modules/.bin/modern-web-guidance", ["/workspaces/worktrees/l/node_mod"..., "retrieve", "ime-safe-enter-submit"]
+execve("/usr/local/bin/node", ["node", "/workspaces/worktrees/l/node_mod"..., "retrieve", "ime-safe-enter-submit"]
+--- internet sockets: 0
+$ .plan/legacy-scan-1/probes/telemetry.sh aube exec modern-web-guidance legacy-scan packages/box-quad/src | sed -n '/^---.*code/,$p'
+--- exit code: 0
+--- started programs:
+execve("/usr/local/bin/aube", ["aube", "exec", "modern-web-guidance", "legacy-scan", "packages/box-quad/src"]
+execve("/workspaces/worktrees/l/node_modules/.bin/modern-web-guidance", ["/workspaces/worktrees/l/node_mod"..., "legacy-scan", "packages/box-quad/src"]
+execve("/usr/local/bin/node", ["node", "/workspaces/worktrees/l/node_mod"..., "legacy-scan", "packages/box-quad/src"]
+execve("/usr/bin/git", ["git", "ls-files", "-z", "-t", "-s", "--cached", "--others", "--exclude-standard"]
+--- internet sockets: 0
+$ cd packages/site && ../../.plan/legacy-scan-1/probes/telemetry.sh aube exec modern-web-guidance retrieve ime-safe-enter-submit | sed -n '/^---.*code/,$p'
+--- exit code: 0
+--- started programs:
+execve("/usr/local/bin/aube", ["aube", "exec", "modern-web-guidance", "retrieve", "ime-safe-enter-submit"]
+execve("/workspaces/worktrees/l/node_modules/.bin/modern-web-guidance", ["/workspaces/worktrees/l/node_mod"..., "retrieve", "ime-safe-enter-submit"]
+execve("/usr/local/bin/node", ["node", "/workspaces/worktrees/l/node_mod"..., "retrieve", "ime-safe-enter-submit"]
+--- internet sockets: 0
+
+# 4. Which files are read: a file that is named is read, a test in a directory is skipped, and one missing path stops the scan
+
+$ unshare -rn aube exec modern-web-guidance legacy-scan packages/material-x/tests/search/search.fixtures.ts
+Modern Web Guidance legacy-scan — packages/material-x/tests/search/search.fixtures.ts
+Found 1 modernization opportunity across 1 guide (scanned 38 guides with deterministic rules; ~20% of the guidance corpus):
+Note: Static analysis results are provisional — verify against the Keep/Drop criteria below.
+
+* declarative-dialog-popover-control (1 finding)
+  Detect pure JS click event listeners that only call showModal(), close(), showPopover(), hidePopover(), or togglePopover().
+  Keep when: A click event listener is attached to a button solely to call 0-argument `.showModal()`, `.close()`, `.showPo…
+  Drop when: The click listener performs additional logic (validation, network requests, analytics, classList or state upd…
+  - packages/material-x/tests/search/search.fixtures.ts:192
+    opener.addEventListener('click', () => view.showModal());
+
+Retrieve a guide: npx modern-web-guidance retrieve <guide-id>
+$ unshare -rn aube exec modern-web-guidance legacy-scan packages/material-x/tests/search | head -5
+Modern Web Guidance legacy-scan — packages/material-x/tests/search
+Found 1 modernization opportunity across 1 guide (scanned 38 guides with deterministic rules; ~20% of the guidance corpus):
+Note: Static analysis results are provisional — verify against the Keep/Drop criteria below.
+Skipped 6 docs and test files (pass --include-docs-and-tests to scan).
+$ unshare -rn aube exec modern-web-guidance legacy-scan packages/drag/src/kernel/gesture.ts packages/drag/src/missing.ts; echo "exit $?"
+Error: Target path not found: packages/drag/src/missing.ts
+exit 1

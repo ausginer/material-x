@@ -1,0 +1,49 @@
+
+import { mkdir } from 'node:fs/promises';
+import { launch, open, serveSite } from './lib.mts';
+const [engine, dist, out] = process.argv.slice(2) as [string, string, string];
+await mkdir(out, { recursive: true });
+const b = await launch(engine), s = await serveSite(dist);
+const read = (p: any) => p.evaluate(() => {
+  const a = document.querySelector('.code-preview')!.getBoundingClientRect();
+  const span = document.querySelector('.code-preview > span')!;
+  const g = document.createRange(); g.selectNodeContents(span); const l = g.getBoundingClientRect();
+  const items = [...document.querySelectorAll('.code-well > *')].map((e) => e.shadowRoot!.querySelector('[part="impl"]')!.getBoundingClientRect());
+  const lines = Map.groupBy(items, (r) => Math.round(r.top));
+  const card = document.querySelector('.code-card:has(.code-preview)')!.getBoundingClientRect();
+  const st = getComputedStyle(document.querySelector('.code-preview')!), sc = getComputedStyle(span);
+  return JSON.stringify({ w: Math.round(a.width), h: Math.round(a.height), last: Math.abs(card.bottom - a.bottom) < .5 && Math.abs(card.width - a.width) < .5,
+    label: [l.left - a.left, l.top - a.top, l.bottom - a.top].map((n) => +n.toFixed(1)), labelOneLine: g.getClientRects().length,
+    lines: [...lines.values()].map((r) => [r.length, +((Math.min(...r.map((x) => x.left)) + Math.max(...r.map((x) => x.right)) - a.left - a.right) / 2).toFixed(2), +(r[0]!.top - a.top).toFixed(1)]),
+    overlap: items.some((i) => i.top < l.bottom && i.bottom > l.top && i.left < l.right && i.right > l.left),
+    inside: items.every((i) => i.left >= a.left && i.right <= a.right && i.bottom <= a.bottom),
+    grid: st.backgroundImage.slice(0, 48), color: sc.color, bg: sc.backgroundColor, scrolls: document.documentElement.scrollWidth > innerWidth });
+});
+const shots = engine === 'chromium' || engine === 'firefox' || engine === 'webkit';
+for (const [n, path] of [['home', ''], ['start', 'get-started/']] as const) {
+  for (const scheme of ['light', 'dark']) for (const width of [320, 360, 599, 600, 839, 840, 1280, 1600]) {
+    if (scheme === 'dark' && ![320, 840, 1280].includes(width)) continue;
+    const p = await open(b, s, path, { viewport: { width, height: 900 }, colorScheme: scheme, deviceScaleFactor: 2 });
+    console.log(engine, n, width, scheme, await read(p));
+    if (shots && [320, 840, 1280].includes(width)) await p.locator('.code-card:has(.code-preview)').screenshot({ path: `${out}/${engine}-${n}-${width}-${scheme}.png` });
+    await p.context().close();
+  }
+  for (const scheme of ['light', 'dark']) for (const width of [320, 840, 1280]) {
+    const p = await open(b, s, path, { viewport: { width, height: 900 }, colorScheme: scheme, forcedColors: 'active', deviceScaleFactor: 2 });
+    console.log(engine, n, width, 'forced-' + scheme, await read(p));
+    if (shots) await p.locator('.code-card:has(.code-preview)').screenshot({ path: `${out}/${engine}-${n}-${width}-forced-${scheme}.png` });
+    await p.context().close();
+  }
+  for (const width of [320, 840, 1280]) {
+    const p = await open(b, s, path, { viewport: { width, height: 900 }, deviceScaleFactor: 2 });
+    await p.evaluate(() => { const r = getComputedStyle(document.documentElement);
+      for (const k of ['label-medium', 'label-large']) for (const q of ['size', 'line-height']) { const v = '--md-sys-typescale-' + k + '-' + q; document.documentElement.style.setProperty(v, 'calc(2 * ' + r.getPropertyValue(v) + ')'); } });
+    await p.waitForTimeout(400);
+    console.log(engine, n, width, 'all-text-200', await read(p));
+    if (shots) await p.locator('.code-card:has(.code-preview)').screenshot({ path: `${out}/${engine}-${n}-${width}-text200.png` });
+    await p.context().close();
+  }
+  const p = await open(b, s, path, { viewport: { width: 320, height: 900 }, javaScriptEnabled: false });
+  console.log(engine, n, 320, 'no-script', await read(p)); await p.context().close();
+}
+await b.close(); await s.close();

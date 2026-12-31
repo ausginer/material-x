@@ -98,7 +98,7 @@ export async function settle(page: Page): Promise<void> {
   await waitForFonts(page);
   // `readAnimations` leaves out a sheet's infinite CSS animation, such as a
   // loading indicator's, which is the page's steady state (`repo:RD-175`
-  // property 1). The predicate polls on each frame.
+  // property 1), and one on a scroll timeline (`repo:RD-256`). The predicate polls on each frame.
   await page.waitForFunction(`(${readAnimations.toString()})().length === 0`);
   await page.evaluate(async () => {
     const frame = () =>
@@ -187,7 +187,8 @@ export async function openState(
 /**
  * Each animation that runs or is pending in `scope`, the document by default,
  * or in any shadow root below it, but a sheet's infinite CSS animation
- * (`repo:RD-175` property 1), as its host, its target and its property, such
+ * (`repo:RD-175` property 1) and one on a scroll timeline (`repo:RD-256`), as
+ * its host, its target and its property, such
  * as `mx-link-fab > a: box-shadow`. `getAnimations()` alone lists none of a
  * root's.
  */
@@ -207,6 +208,7 @@ export function readAnimations(scope: Document | Element = document): string[] {
     .filter(
       (animation) =>
         (animation.playState === 'running' || animation.pending) &&
+        !(animation.timeline instanceof ScrollTimeline) &&
         !(
           animation instanceof CSSAnimation &&
           animation.effect?.getComputedTiming().iterations === Infinity
@@ -278,11 +280,13 @@ export type Boxes = Readonly<Record<string, Box>>;
 
 /**
  * The border box of each element of the light DOM that has a root, of each
- * anchor in its root, and of an outlined field's notch, the gap in its
- * outline's top edge, keyed by the element's name and index. An element that
+ * anchor in its root, of an outlined field's notch, the gap in its outline's
+ * top edge, and of the box that a carousel's item draws, keyed by the element's
+ * name and index. An element that
  * draws no box is left out.
  */
 export function readBoxes(): Boxes {
+  const CAROUSEL_ITEM = /^mx-carousel-(?:button-|link-)?item$/u;
   const boxes: Record<string, Box> = {};
   const counts = new Map<string, number>();
   const read = (element: Element, key: string) => {
@@ -312,6 +316,12 @@ export function readBoxes(): Boxes {
 
       if (notch && host.hasAttribute('outlined')) {
         read(notch, `${key} notch`);
+      }
+
+      // The host is a cell of the carousel's scroll, and the item draws its box
+      // elsewhere.
+      if (CAROUSEL_ITEM.test(host.localName)) {
+        read(host.shadowRoot.querySelector('.host')!, `${key} drawn`);
       }
     }
   }
@@ -372,7 +382,7 @@ export function compareBoxes(before: Boxes, after: Boxes): string[] {
  * The most that a pixel on an antialiased edge may differ, in levels of a
  * channel, and still count as unchanged. Chromium antialiases one edge in two
  * ways in two documents with the same boxes and styles: the switch's outline
- * by up to 16 levels (#863). A changed colour of an area or of an outline two
+ * by up to 16 levels (#863). A changed color of an area or of an outline two
  * pixels wide changes pixels that aren't on such an edge, which count at any
  * difference.
  */
@@ -458,7 +468,9 @@ type Reads = Readonly<{
 
 /**
  * Defines the held elements of `page` in one task, in `order`, and reads the
- * boxes before, after the definitions' microtasks and in the first frame.
+ * boxes before, after the definitions' microtasks and in the first frame, once
+ * its animation callbacks and its resize observers have run, which is what the
+ * frame draws.
  */
 export function defineAndRead(page: Page, order: Order): Promise<Reads> {
   return page.evaluate(async (chosen) => {
@@ -467,9 +479,16 @@ export function defineAndRead(page: Page, order: Order): Promise<Reads> {
     const before = read();
     const names = window.__release!(chosen);
     // Registered after the definitions, so it runs after the elements' own
-    // callbacks of that frame.
+    // callbacks of that frame. The observer is the newest, so its first delivery
+    // comes after theirs.
     const frame = new Promise<Boxes>((resolve) => {
-      requestAnimationFrame(() => resolve(read()));
+      requestAnimationFrame(() => {
+        const observer = new ResizeObserver(() => {
+          observer.disconnect();
+          resolve(read());
+        });
+        observer.observe(document.documentElement);
+      });
     });
 
     // A chain of microtasks, still in the task of the definitions, which
@@ -501,7 +520,7 @@ export type Difference = Readonly<{
 
 /**
  * Makes `page` draw itself anew. Chromium now and then draws the edge of a
- * button that has just upgraded with colours that differ by up to 2 of 255
+ * button that has just upgraded with colors that differ by up to 2 of 255
  * from those of every later drawing, and the images are compared exactly.
  */
 function redraw(page: Page): Promise<void> {

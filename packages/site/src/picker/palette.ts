@@ -1,7 +1,7 @@
 /*
  * The palette icon, which opens the picker in a popover (`repo:RD-170`
  * properties 4, 6 and 7). Its first press loads the picker's module and the
- * schemes, so a page that isn't recoloured loads neither.
+ * schemes, so a page that isn't recolored loads neither.
  */
 import { loadPicker } from './load-picker.ts';
 

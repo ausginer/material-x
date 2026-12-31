@@ -1,0 +1,58 @@
+# probes/external-list.ts.txt, on Linux, 2026-12-23. A library build that leaves the package external.
+# rolldown 1.3.2, Vite 8.4.0-beta.1.
+
+## a41a0324f, the package is named published
+tsdown | the trait itself (control) | imports ["@ydinjs/core/traits/composition.js","published/traits.js"] | the file declares the trait's brand: false | instanceof the package's trait: true
+tsdown | a list in its trait's module | imports ["@ydinjs/core/traits/composition.js"] | the file declares the trait's brand: true | instanceof the package's trait: false
+tsdown | a list in another module | imports ["@ydinjs/core/traits/composition.js"] | the file declares the trait's brand: true | instanceof the package's trait: false
+tsdown | the unit's row, the trait and the other module's list | imports ["@ydinjs/core/traits/composition.js","published/traits.js"] | the file declares the trait's brand: false | instanceof the package's trait: true
+rolldown | the trait itself (control) | imports ["@ydinjs/core/traits/composition.js","published/traits.js"] | the file declares the trait's brand: false | instanceof the package's trait: true
+rolldown | a list in its trait's module | imports ["@ydinjs/core/traits/composition.js"] | the file declares the trait's brand: true | instanceof the package's trait: false
+rolldown | a list in another module | imports ["@ydinjs/core/traits/composition.js"] | the file declares the trait's brand: true | instanceof the package's trait: false
+rolldown | the unit's row, the trait and the other module's list | imports ["@ydinjs/core/traits/composition.js","published/traits.js"] | the file declares the trait's brand: false | instanceof the package's trait: true
+Vite | the trait itself (control) | imports ["@ydinjs/core/traits/composition.js","published/traits.js"] | the file declares the trait's brand: false | instanceof the package's trait: true
+Vite | a list in its trait's module | imports ["@ydinjs/core/traits/composition.js"] | the file declares the trait's brand: true | instanceof the package's trait: false
+Vite | a list in another module | imports ["@ydinjs/core/traits/composition.js"] | the file declares the trait's brand: true | instanceof the package's trait: false
+Vite | the unit's row, the trait and the other module's list | imports ["@ydinjs/core/traits/composition.js","published/traits.js"] | the file declares the trait's brand: false | instanceof the package's trait: true
+
+## main at ed73d0c24, the package is named published
+tsdown | the trait itself (control) | fails: trait-flattener (trait-unresolved): trait Described can't be resolved
+tsdown | a list in its trait's module | fails: trait-flattener (trait-list): Own isn't a tuple alias that can be read
+tsdown | a list in another module | fails: trait-flattener (trait-list): Again isn't a tuple alias that can be read
+tsdown | the unit's row, the trait and the other module's list | fails: trait-flattener (trait-unresolved): trait Described can't be resolved
+rolldown | the trait itself (control) | fails: trait-flattener (trait-unresolved): trait Described can't be resolved
+rolldown | a list in its trait's module | fails: trait-flattener (trait-list): Own isn't a tuple alias that can be read
+rolldown | a list in another module | fails: trait-flattener (trait-list): Again isn't a tuple alias that can be read
+rolldown | the unit's row, the trait and the other module's list | fails: trait-flattener (trait-unresolved): trait Described can't be resolved
+Vite | the trait itself (control) | fails: trait-flattener (trait-unresolved): trait Described can't be resolved
+Vite | a list in its trait's module | fails: trait-flattener (trait-list): Own isn't a tuple alias that can be read
+Vite | a list in another module | fails: trait-flattener (trait-list): Again isn't a tuple alias that can be read
+Vite | the unit's row, the trait and the other module's list | fails: trait-flattener (trait-unresolved): trait Described can't be resolved
+
+## a41a0324f, the package is named @ydinjs/published
+tsdown | the trait itself (control) | imports ["@ydinjs/core/traits/composition.js","@ydinjs/published/traits.js"] | the file declares the trait's brand: false | instanceof the package's trait: true
+tsdown | a list in its trait's module | imports ["@ydinjs/core/traits/composition.js"] | the file declares the trait's brand: true | instanceof the package's trait: false
+tsdown | a list in another module | imports ["@ydinjs/core/traits/composition.js"] | the file declares the trait's brand: true | instanceof the package's trait: false
+tsdown | the unit's row, the trait and the other module's list | imports ["@ydinjs/core/traits/composition.js","@ydinjs/published/traits.js"] | the file declares the trait's brand: false | instanceof the package's trait: true
+rolldown | the trait itself (control) | imports ["@ydinjs/core/traits/composition.js","@ydinjs/published/traits.js"] | the file declares the trait's brand: false | instanceof the package's trait: true
+rolldown | a list in its trait's module | imports ["@ydinjs/core/traits/composition.js"] | the file declares the trait's brand: true | instanceof the package's trait: false
+rolldown | a list in another module | imports ["@ydinjs/core/traits/composition.js"] | the file declares the trait's brand: true | instanceof the package's trait: false
+rolldown | the unit's row, the trait and the other module's list | imports ["@ydinjs/core/traits/composition.js","@ydinjs/published/traits.js"] | the file declares the trait's brand: false | instanceof the package's trait: true
+Vite | the trait itself (control) | imports ["@ydinjs/core/traits/composition.js","@ydinjs/published/traits.js"] | the file declares the trait's brand: false | instanceof the package's trait: true
+Vite | a list in its trait's module | imports ["@ydinjs/core/traits/composition.js"] | the file declares the trait's brand: true | instanceof the package's trait: false
+Vite | a list in another module | imports ["@ydinjs/core/traits/composition.js"] | the file declares the trait's brand: true | instanceof the package's trait: false
+Vite | the unit's row, the trait and the other module's list | imports ["@ydinjs/core/traits/composition.js","@ydinjs/published/traits.js"] | the file declares the trait's brand: false | instanceof the package's trait: true
+
+## main at ed73d0c24, the package is named @ydinjs/published
+tsdown | the trait itself (control) | imports ["@ydinjs/core/traits/composition.js","@ydinjs/published/traits.js"] | the file declares the trait's brand: false | instanceof the package's trait: true
+tsdown | a list in its trait's module | imports ["@ydinjs/core/traits/composition.js"] | the file declares the trait's brand: true | instanceof the package's trait: false
+tsdown | a list in another module | imports ["@ydinjs/core/traits/composition.js"] | the file declares the trait's brand: true | instanceof the package's trait: false
+tsdown | the unit's row, the trait and the other module's list | imports ["@ydinjs/core/traits/composition.js","@ydinjs/published/traits.js"] | the file declares the trait's brand: false | instanceof the package's trait: true
+rolldown | the trait itself (control) | imports ["@ydinjs/core/traits/composition.js","@ydinjs/published/traits.js"] | the file declares the trait's brand: false | instanceof the package's trait: true
+rolldown | a list in its trait's module | imports ["@ydinjs/core/traits/composition.js"] | the file declares the trait's brand: true | instanceof the package's trait: false
+rolldown | a list in another module | imports ["@ydinjs/core/traits/composition.js"] | the file declares the trait's brand: true | instanceof the package's trait: false
+rolldown | the unit's row, the trait and the other module's list | imports ["@ydinjs/core/traits/composition.js","@ydinjs/published/traits.js"] | the file declares the trait's brand: false | instanceof the package's trait: true
+Vite | the trait itself (control) | imports ["@ydinjs/core/traits/composition.js","@ydinjs/published/traits.js"] | the file declares the trait's brand: false | instanceof the package's trait: true
+Vite | a list in its trait's module | imports ["@ydinjs/core/traits/composition.js"] | the file declares the trait's brand: true | instanceof the package's trait: false
+Vite | a list in another module | imports ["@ydinjs/core/traits/composition.js"] | the file declares the trait's brand: true | instanceof the package's trait: false
+Vite | the unit's row, the trait and the other module's list | imports ["@ydinjs/core/traits/composition.js","@ydinjs/published/traits.js"] | the file declares the trait's brand: false | instanceof the package's trait: true

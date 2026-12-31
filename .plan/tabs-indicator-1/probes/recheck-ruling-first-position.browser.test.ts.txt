@@ -1,0 +1,39 @@
+import { expect, it } from 'vitest';
+import { nextPaint, resizeObserved } from '../browser.ts';
+import { barOf, createTab, createTabs, cutOf, implOf, indicatorOf } from './tabs.fixtures.ts';
+
+// The architect's probe for recheck-3 of #1228: which condition makes WebKit
+// give the bar a first position from a tab without its sheet. The selected tab
+// joins in a frame's callback. Each file is a page of its own. It fails on
+// purpose: the message has the reading.
+const KIND = '%KIND%' as 'tabs' | 'link-tabs';
+// When the page creates the tab: before the container, or after it is drawn.
+const CREATED = '%CREATED%' as 'before' | 'after';
+// Whether the bar is scrollable from the start, or becomes so with the append.
+const LAYOUT = '%LAYOUT%' as 'from the start' | 'with the append';
+// Whether another tab was selected, which the page deselects with the append.
+const FORMER = '%FORMER%' as 'a former tab' | 'no former tab';
+
+it('reads the first position', async () => {
+  const create = () => { const item = createTab(KIND, 'Added'); item.toggleAttribute('selected', true); return item; };
+  let added = CREATED === 'before' ? create() : undefined;
+  const { tabs, items } = await createTabs({
+    kind: KIND,
+    labels: Array.from({ length: 20 }, (_, i) => 'Tab ' + i),
+    width: 400,
+    selected: FORMER === 'a former tab' ? 0 : undefined,
+    layout: LAYOUT === 'from the start' ? 'scrollable' : undefined,
+  });
+  added ??= create();
+  items[0]!.toggleAttribute('selected', false);
+  items[19]!.after(added);
+  tabs.setAttribute('layout', 'scrollable');
+  await resizeObserved();
+  const widths = () => Math.round(implOf(added).getBoundingClientRect().width);
+  const width = widths();
+  const box = indicatorOf(added).getBoundingClientRect().width > 0 ? '' : ' (no indicator box, ' + width + 'px wide)';
+  await nextPaint();
+  await nextPaint();
+  const [left, right] = cutOf(tabs, added);
+  expect.fail('READING #%N% ' + KIND + ' | created ' + CREATED + ' | scrollable ' + LAYOUT + ' | ' + FORMER + ' | first frame' + box + ' | later: ' + (left + right > 0 ? 'cut off by ' + (left + right) + 'px of ' + widths() : 'shown') + (barOf(tabs).scrollLeft > 0 ? '' : ', bar at its start') + ' ENDR');
+});

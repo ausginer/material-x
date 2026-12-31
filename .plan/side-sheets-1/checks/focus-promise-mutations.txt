@@ -1,0 +1,255 @@
+# The mutations of the repair of the recheck (#1164), each made alone and restored, in the three engines.
+# Files: side-sheet-change.browser, side-sheet.browser and useDialogLayer.browser. "unmutated" is every file of tests/side-sheet and
+# tests/bottom-sheet but the visual ones, with useDialogLayer's.
+## unmutated | chromium | exit 0 | Test Files  9 passed (9) ; Tests  477 passed (477)
+## unmutated | firefox | exit 0 | Test Files  9 passed (9) ; Tests  466 passed | 11 skipped (477)
+## unmutated | webkit | exit 0 | Test Files  9 passed (9) ; Tests  446 passed | 31 skipped (477)
+## focus on the slotted element that has the tree | chromium | exit 1 | Test Files  1 failed | 2 passed (3) ; Tests  11 failed | 176 passed (187)
+  tests/side-sheet/side-sheet-change.browser.test.ts:118 > mx-side-sheet focus inside a slotted element, at a change to the modal sheet (S22) > should keep the caret and the selection of a field that a person types in, mx-text-field
+  tests/side-sheet/side-sheet-change.browser.test.ts:118 > mx-side-sheet focus inside a slotted element, at a change to the standard sheet (S22) > should keep the caret and the selection of a field that a person types in, mx-text-field
+  tests/side-sheet/side-sheet-change.browser.test.ts:138 > mx-side-sheet focus inside a slotted element, at a change to the modal sheet (S22) > should keep focus on the remove button of an input chip
+  tests/side-sheet/side-sheet-change.browser.test.ts:138 > mx-side-sheet focus inside a slotted element, at a change to the standard sheet (S22) > should keep focus on the remove button of an input chip
+  tests/side-sheet/side-sheet-change.browser.test.ts:152 > mx-side-sheet focus inside a slotted element, at a change to the modal sheet (S22) > should keep focus on the second field of test-fields, reached by Tab from its first
+  tests/side-sheet/side-sheet-change.browser.test.ts:152 > mx-side-sheet focus inside a slotted element, at a change to the standard sheet (S22) > should keep focus on the second field of test-fields, reached by Tab from its first
+  tests/side-sheet/side-sheet-change.browser.test.ts:152 > mx-side-sheet focus inside a slotted element, at a change to the modal sheet (S22) > should keep focus on the second field of test-delegating-fields, reached by Tab from its first
+  tests/side-sheet/side-sheet-change.browser.test.ts:152 > mx-side-sheet focus inside a slotted element, at a change to the standard sheet (S22) > should keep focus on the second field of test-delegating-fields, reached by Tab from its first
+  tests/side-sheet/side-sheet-change.browser.test.ts:204 > mx-side-sheet focus inside a slotted element, at a change to the modal sheet (S22) > should keep focus on the scroller that Tab reached, where the browser stops at one
+  tests/side-sheet/side-sheet-change.browser.test.ts:204 > mx-side-sheet focus inside a slotted element, at a change to the standard sheet (S22) > should keep focus on the scroller that Tab reached, where the browser stops at one
+  tests/side-sheet/side-sheet-change.browser.test.ts:353 > mx-side-sheet change with the page’s dialog open over it (S8, S23) > should keep the caret when the page changes the sheet in the dialog’s close event
+## focus on the slotted element that has the tree | firefox | exit 1 | Test Files  1 failed | 2 passed (3) ; Tests  8 failed | 173 passed | 6 skipped (187)
+  tests/side-sheet/side-sheet-change.browser.test.ts:138 > mx-side-sheet focus inside a slotted element, at a change to the modal sheet (S22) > should keep focus on the remove button of an input chip
+  tests/side-sheet/side-sheet-change.browser.test.ts:138 > mx-side-sheet focus inside a slotted element, at a change to the standard sheet (S22) > should keep focus on the remove button of an input chip
+  tests/side-sheet/side-sheet-change.browser.test.ts:152 > mx-side-sheet focus inside a slotted element, at a change to the modal sheet (S22) > should keep focus on the second field of test-fields, reached by Tab from its first
+  tests/side-sheet/side-sheet-change.browser.test.ts:152 > mx-side-sheet focus inside a slotted element, at a change to the standard sheet (S22) > should keep focus on the second field of test-fields, reached by Tab from its first
+  tests/side-sheet/side-sheet-change.browser.test.ts:152 > mx-side-sheet focus inside a slotted element, at a change to the modal sheet (S22) > should keep focus on the second field of test-delegating-fields, reached by Tab from its first
+  tests/side-sheet/side-sheet-change.browser.test.ts:152 > mx-side-sheet focus inside a slotted element, at a change to the standard sheet (S22) > should keep focus on the second field of test-delegating-fields, reached by Tab from its first
+  tests/side-sheet/side-sheet-change.browser.test.ts:204 > mx-side-sheet focus inside a slotted element, at a change to the modal sheet (S22) > should keep focus on the scroller that Tab reached, where the browser stops at one
+  tests/side-sheet/side-sheet-change.browser.test.ts:204 > mx-side-sheet focus inside a slotted element, at a change to the standard sheet (S22) > should keep focus on the scroller that Tab reached, where the browser stops at one
+## focus on the slotted element that has the tree | webkit | exit 1 | Test Files  1 failed | 2 passed (3) ; Tests  6 failed | 167 passed | 14 skipped (187)
+  tests/side-sheet/side-sheet-change.browser.test.ts:138 > mx-side-sheet focus inside a slotted element, at a change to the modal sheet (S22) > should keep focus on the remove button of an input chip
+  tests/side-sheet/side-sheet-change.browser.test.ts:152 > mx-side-sheet focus inside a slotted element, at a change to the modal sheet (S22) > should keep focus on the second field of test-fields, reached by Tab from its first
+  tests/side-sheet/side-sheet-change.browser.test.ts:152 > mx-side-sheet focus inside a slotted element, at a change to the standard sheet (S22) > should keep focus on the second field of test-fields, reached by Tab from its first
+  tests/side-sheet/side-sheet-change.browser.test.ts:152 > mx-side-sheet focus inside a slotted element, at a change to the modal sheet (S22) > should keep focus on the second field of test-delegating-fields, reached by Tab from its first
+  tests/side-sheet/side-sheet-change.browser.test.ts:152 > mx-side-sheet focus inside a slotted element, at a change to the standard sheet (S22) > should keep focus on the second field of test-delegating-fields, reached by Tab from its first
+  tests/side-sheet/side-sheet-change.browser.test.ts:138 > mx-side-sheet focus inside a slotted element, at a change to the standard sheet (S22) > should keep focus on the remove button of an input chip
+## :focus-within alone | chromium | exit 1 | Test Files  1 failed | 2 passed (3) ; Tests  2 failed | 185 passed (187)
+  tests/side-sheet/side-sheet-change.browser.test.ts:187 > mx-side-sheet focus inside a slotted element, at a change to the modal sheet (S22) > should keep focus in a frame whose field a press focused
+  tests/side-sheet/side-sheet-change.browser.test.ts:267 > mx-side-sheet focus inside a slotted element, at a change to the standard sheet (S22) > should move focus to the first control from the item of an auto popover, which closes
+## :focus-within alone | firefox | exit 1 | Test Files  1 failed | 2 passed (3) ; Tests  1 failed | 180 passed | 6 skipped (187)
+  tests/side-sheet/side-sheet-change.browser.test.ts:187 > mx-side-sheet focus inside a slotted element, at a change to the modal sheet (S22) > should keep focus in a frame whose field a press focused
+## :focus-within alone | webkit | exit 1 | Test Files  1 failed | 2 passed (3) ; Tests  2 failed | 171 passed | 14 skipped (187)
+  tests/side-sheet/side-sheet-change.browser.test.ts:187 > mx-side-sheet focus inside a slotted element, at a change to the modal sheet (S22) > should keep focus in a frame whose field a press focused
+  tests/side-sheet/side-sheet-change.browser.test.ts:267 > mx-side-sheet focus inside a slotted element, at a change to the standard sheet (S22) > should move focus to the first control from the item of an auto popover, which closes
+## searched from the document inwards | chromium | exit 1 | Test Files  1 failed | 2 passed (3) ; Tests  2 failed | 185 passed (187)
+  tests/side-sheet/side-sheet-change.browser.test.ts:171 > mx-side-sheet focus inside a slotted element, at a change to the modal sheet (S22) > should keep focus and the caret in a closed shadow tree around the sheet
+  tests/side-sheet/side-sheet-change.browser.test.ts:171 > mx-side-sheet focus inside a slotted element, at a change to the standard sheet (S22) > should keep focus and the caret in a closed shadow tree around the sheet
+## searched from the document inwards | firefox | exit 1 | Test Files  1 failed | 2 passed (3) ; Tests  2 failed | 179 passed | 6 skipped (187)
+  tests/side-sheet/side-sheet-change.browser.test.ts:171 > mx-side-sheet focus inside a slotted element, at a change to the modal sheet (S22) > should keep focus and the caret in a closed shadow tree around the sheet
+  tests/side-sheet/side-sheet-change.browser.test.ts:171 > mx-side-sheet focus inside a slotted element, at a change to the standard sheet (S22) > should keep focus and the caret in a closed shadow tree around the sheet
+## searched from the document inwards | webkit | exit 1 | Test Files  1 failed | 2 passed (3) ; Tests  2 failed | 171 passed | 14 skipped (187)
+  tests/side-sheet/side-sheet-change.browser.test.ts:171 > mx-side-sheet focus inside a slotted element, at a change to the modal sheet (S22) > should keep focus and the caret in a closed shadow tree around the sheet
+  tests/side-sheet/side-sheet-change.browser.test.ts:171 > mx-side-sheet focus inside a slotted element, at a change to the standard sheet (S22) > should keep focus and the caret in a closed shadow tree around the sheet
+## the scroller focused as it is | chromium | exit 0 | Test Files  3 passed (3) ; Tests  187 passed (187)
+## the scroller focused as it is | firefox | exit 1 | Test Files  1 failed | 2 passed (3) ; Tests  2 failed | 179 passed | 6 skipped (187)
+  tests/side-sheet/side-sheet-change.browser.test.ts:204 > mx-side-sheet focus inside a slotted element, at a change to the modal sheet (S22) > should keep focus on the scroller that Tab reached, where the browser stops at one
+  tests/side-sheet/side-sheet-change.browser.test.ts:204 > mx-side-sheet focus inside a slotted element, at a change to the standard sheet (S22) > should keep focus on the scroller that Tab reached, where the browser stops at one
+## the scroller focused as it is | webkit | exit 0 | Test Files  3 passed (3) ; Tests  173 passed | 14 skipped (187)
+## the scroller keeps its tabindex | chromium | exit 1 | Test Files  1 failed | 2 passed (3) ; Tests  2 failed | 185 passed (187)
+  tests/side-sheet/side-sheet-change.browser.test.ts:204 > mx-side-sheet focus inside a slotted element, at a change to the modal sheet (S22) > should keep focus on the scroller that Tab reached, where the browser stops at one
+  tests/side-sheet/side-sheet-change.browser.test.ts:204 > mx-side-sheet focus inside a slotted element, at a change to the standard sheet (S22) > should keep focus on the scroller that Tab reached, where the browser stops at one
+## the scroller keeps its tabindex | firefox | exit 1 | Test Files  1 failed | 2 passed (3) ; Tests  2 failed | 179 passed | 6 skipped (187)
+  tests/side-sheet/side-sheet-change.browser.test.ts:204 > mx-side-sheet focus inside a slotted element, at a change to the modal sheet (S22) > should keep focus on the scroller that Tab reached, where the browser stops at one
+  tests/side-sheet/side-sheet-change.browser.test.ts:204 > mx-side-sheet focus inside a slotted element, at a change to the standard sheet (S22) > should keep focus on the scroller that Tab reached, where the browser stops at one
+## the scroller keeps its tabindex | webkit | exit 0 | Test Files  3 passed (3) ; Tests  173 passed | 14 skipped (187)
+## an element that still has focus focused again | chromium | exit 0 | Test Files  3 passed (3) ; Tests  187 passed (187)
+## an element that still has focus focused again | firefox | exit 0 | Test Files  3 passed (3) ; Tests  181 passed | 6 skipped (187)
+## an element that still has focus focused again | webkit | exit 0 | Test Files  3 passed (3) ; Tests  173 passed | 14 skipped (187)
+## focus outside the sheet not put back | chromium | exit 1 | Test Files  1 failed | 2 passed (3) ; Tests  1 failed | 186 passed (187)
+  tests/side-sheet/side-sheet-change.browser.test.ts:323 > mx-side-sheet change with the page’s dialog open over it (S8, S23) > should leave focus in a dialog of the page at a change to the standard sheet
+## focus outside the sheet not put back | firefox | exit 1 | Test Files  2 failed | 1 passed (3) ; Tests  2 failed | 179 passed | 6 skipped (187)
+  tests/side-sheet/side-sheet.browser.test.ts:409 > mx-side-sheet change of variant (S8) > should leave focus on nothing at a change to the standard sheet
+  tests/core/utils/useDialogLayer.browser.test.ts:925 > useDialogLayer: an in-page dialog > should leave no element focused at a change to the standard dialog when none was
+## focus outside the sheet not put back | webkit | exit 1 | Test Files  2 failed | 1 passed (3) ; Tests  2 failed | 171 passed | 14 skipped (187)
+  tests/side-sheet/side-sheet.browser.test.ts:409 > mx-side-sheet change of variant (S8) > should leave focus on nothing at a change to the standard sheet
+  tests/core/utils/useDialogLayer.browser.test.ts:925 > useDialogLayer: an in-page dialog > should leave no element focused at a change to the standard dialog when none was
+## no focus put back | chromium | exit 1 | Test Files  3 failed (3) ; Tests  41 failed | 146 passed (187)
+  tests/side-sheet/side-sheet-change.browser.test.ts:118 > mx-side-sheet focus inside a slotted element, at a change to the modal sheet (S22) > should keep the caret and the selection of a field that a person types in, mx-text-field
+  tests/side-sheet/side-sheet-change.browser.test.ts:118 > mx-side-sheet focus inside a slotted element, at a change to the modal sheet (S22) > should keep the caret and the selection of a field that a person types in, mx-multiline-text-field
+  tests/side-sheet/side-sheet-change.browser.test.ts:118 > mx-side-sheet focus inside a slotted element, at a change to the modal sheet (S22) > should keep the caret and the selection of a field that a person types in, textarea
+  tests/side-sheet/side-sheet-change.browser.test.ts:118 > mx-side-sheet focus inside a slotted element, at a change to the modal sheet (S22) > should keep the caret and the selection of a field that a person types in, input type="text"
+  tests/side-sheet/side-sheet-change.browser.test.ts:118 > mx-side-sheet focus inside a slotted element, at a change to the modal sheet (S22) > should keep the caret and the selection of a field that a person types in, input type="search"
+  tests/side-sheet/side-sheet-change.browser.test.ts:118 > mx-side-sheet focus inside a slotted element, at a change to the modal sheet (S22) > should keep the caret and the selection of a field that a person types in, input type="password"
+  tests/side-sheet/side-sheet-change.browser.test.ts:118 > mx-side-sheet focus inside a slotted element, at a change to the modal sheet (S22) > should keep the caret and the selection of a field that a person types in, input type="email"
+  tests/side-sheet/side-sheet-change.browser.test.ts:118 > mx-side-sheet focus inside a slotted element, at a change to the modal sheet (S22) > should keep the caret and the selection of a field that a person types in, input type="number"
+  tests/side-sheet/side-sheet-change.browser.test.ts:118 > mx-side-sheet focus inside a slotted element, at a change to the modal sheet (S22) > should keep the caret and the selection of a field that a person types in, input type="tel"
+  tests/side-sheet/side-sheet-change.browser.test.ts:118 > mx-side-sheet focus inside a slotted element, at a change to the modal sheet (S22) > should keep the caret and the selection of a field that a person types in, input type="url"
+  tests/side-sheet/side-sheet-change.browser.test.ts:118 > mx-side-sheet focus inside a slotted element, at a change to the standard sheet (S22) > should keep the caret and the selection of a field that a person types in, mx-text-field
+  tests/side-sheet/side-sheet-change.browser.test.ts:118 > mx-side-sheet focus inside a slotted element, at a change to the standard sheet (S22) > should keep the caret and the selection of a field that a person types in, mx-multiline-text-field
+  tests/side-sheet/side-sheet-change.browser.test.ts:118 > mx-side-sheet focus inside a slotted element, at a change to the standard sheet (S22) > should keep the caret and the selection of a field that a person types in, textarea
+  tests/side-sheet/side-sheet-change.browser.test.ts:118 > mx-side-sheet focus inside a slotted element, at a change to the standard sheet (S22) > should keep the caret and the selection of a field that a person types in, input type="text"
+  tests/side-sheet/side-sheet-change.browser.test.ts:118 > mx-side-sheet focus inside a slotted element, at a change to the standard sheet (S22) > should keep the caret and the selection of a field that a person types in, input type="search"
+  tests/side-sheet/side-sheet-change.browser.test.ts:118 > mx-side-sheet focus inside a slotted element, at a change to the standard sheet (S22) > should keep the caret and the selection of a field that a person types in, input type="password"
+  tests/side-sheet/side-sheet-change.browser.test.ts:118 > mx-side-sheet focus inside a slotted element, at a change to the standard sheet (S22) > should keep the caret and the selection of a field that a person types in, input type="email"
+  tests/side-sheet/side-sheet-change.browser.test.ts:118 > mx-side-sheet focus inside a slotted element, at a change to the standard sheet (S22) > should keep the caret and the selection of a field that a person types in, input type="number"
+  tests/side-sheet/side-sheet-change.browser.test.ts:118 > mx-side-sheet focus inside a slotted element, at a change to the standard sheet (S22) > should keep the caret and the selection of a field that a person types in, input type="tel"
+  tests/side-sheet/side-sheet-change.browser.test.ts:118 > mx-side-sheet focus inside a slotted element, at a change to the standard sheet (S22) > should keep the caret and the selection of a field that a person types in, input type="url"
+  tests/side-sheet/side-sheet-change.browser.test.ts:138 > mx-side-sheet focus inside a slotted element, at a change to the modal sheet (S22) > should keep focus on the remove button of an input chip
+  tests/side-sheet/side-sheet-change.browser.test.ts:138 > mx-side-sheet focus inside a slotted element, at a change to the standard sheet (S22) > should keep focus on the remove button of an input chip
+  tests/side-sheet/side-sheet-change.browser.test.ts:152 > mx-side-sheet focus inside a slotted element, at a change to the modal sheet (S22) > should keep focus on the second field of test-fields, reached by Tab from its first
+  tests/side-sheet/side-sheet-change.browser.test.ts:152 > mx-side-sheet focus inside a slotted element, at a change to the modal sheet (S22) > should keep focus on the second field of test-delegating-fields, reached by Tab from its first
+  tests/side-sheet/side-sheet-change.browser.test.ts:152 > mx-side-sheet focus inside a slotted element, at a change to the standard sheet (S22) > should keep focus on the second field of test-fields, reached by Tab from its first
+  tests/side-sheet/side-sheet-change.browser.test.ts:152 > mx-side-sheet focus inside a slotted element, at a change to the standard sheet (S22) > should keep focus on the second field of test-delegating-fields, reached by Tab from its first
+  tests/side-sheet/side-sheet-change.browser.test.ts:171 > mx-side-sheet focus inside a slotted element, at a change to the modal sheet (S22) > should keep focus and the caret in a closed shadow tree around the sheet
+  tests/side-sheet/side-sheet-change.browser.test.ts:171 > mx-side-sheet focus inside a slotted element, at a change to the standard sheet (S22) > should keep focus and the caret in a closed shadow tree around the sheet
+  tests/side-sheet/side-sheet-change.browser.test.ts:204 > mx-side-sheet focus inside a slotted element, at a change to the modal sheet (S22) > should keep focus on the scroller that Tab reached, where the browser stops at one
+  tests/side-sheet/side-sheet-change.browser.test.ts:204 > mx-side-sheet focus inside a slotted element, at a change to the standard sheet (S22) > should keep focus on the scroller that Tab reached, where the browser stops at one
+  tests/side-sheet/side-sheet-change.browser.test.ts:238 > mx-side-sheet focus inside a slotted element, at a change to the modal sheet (S22) > should focus no other element of the sheet meanwhile
+  tests/side-sheet/side-sheet-change.browser.test.ts:238 > mx-side-sheet focus inside a slotted element, at a change to the standard sheet (S22) > should focus no other element of the sheet meanwhile
+  tests/side-sheet/side-sheet-change.browser.test.ts:187 > mx-side-sheet focus inside a slotted element, at a change to the standard sheet (S22) > should keep focus in a frame whose field a press focused
+  tests/side-sheet/side-sheet-change.browser.test.ts:323 > mx-side-sheet change with the page’s dialog open over it (S8, S23) > should leave focus in a dialog of the page at a change to the standard sheet
+  tests/side-sheet/side-sheet-change.browser.test.ts:323 > mx-side-sheet change with the page’s dialog open over it (S8, S23) > should leave focus in a dialog slotted in the sheet at a change to the standard sheet
+  tests/side-sheet/side-sheet-change.browser.test.ts:353 > mx-side-sheet change with the page’s dialog open over it (S8, S23) > should keep the caret when the page changes the sheet in the dialog’s close event
+  tests/side-sheet/side-sheet.browser.test.ts:332 > mx-side-sheet change of variant (S8) > to the modal sheet > should keep the focus, the caret, the scroll position and returnValue, fire nothing and move nothing
+  tests/side-sheet/side-sheet.browser.test.ts:332 > mx-side-sheet change of variant (S8) > to the standard sheet > should keep the focus, the caret, the scroll position and returnValue, fire nothing and move nothing
+  tests/core/utils/useDialogLayer.browser.test.ts:878 > useDialogLayer: an in-page dialog > a change to the modal dialog > should keep the focus and the caret, draw no motion and fire nothing
+  tests/core/utils/useDialogLayer.browser.test.ts:878 > useDialogLayer: an in-page dialog > a change to the standard dialog > should keep the focus and the caret, draw no motion and fire nothing
+  tests/core/utils/useDialogLayer.browser.test.ts:906 > useDialogLayer: an in-page dialog > a change to the standard dialog > should return focus to the opener and fire one close at a later close, in the same task too
+## no focus put back | firefox | exit 1 | Test Files  3 failed (3) ; Tests  41 failed | 140 passed | 6 skipped (187)
+  tests/side-sheet/side-sheet-change.browser.test.ts:118 > mx-side-sheet focus inside a slotted element, at a change to the modal sheet (S22) > should keep the caret and the selection of a field that a person types in, mx-text-field
+  tests/side-sheet/side-sheet-change.browser.test.ts:118 > mx-side-sheet focus inside a slotted element, at a change to the modal sheet (S22) > should keep the caret and the selection of a field that a person types in, mx-multiline-text-field
+  tests/side-sheet/side-sheet-change.browser.test.ts:118 > mx-side-sheet focus inside a slotted element, at a change to the modal sheet (S22) > should keep the caret and the selection of a field that a person types in, textarea
+  tests/side-sheet/side-sheet-change.browser.test.ts:118 > mx-side-sheet focus inside a slotted element, at a change to the modal sheet (S22) > should keep the caret and the selection of a field that a person types in, input type="text"
+  tests/side-sheet/side-sheet-change.browser.test.ts:118 > mx-side-sheet focus inside a slotted element, at a change to the modal sheet (S22) > should keep the caret and the selection of a field that a person types in, input type="search"
+  tests/side-sheet/side-sheet-change.browser.test.ts:118 > mx-side-sheet focus inside a slotted element, at a change to the modal sheet (S22) > should keep the caret and the selection of a field that a person types in, input type="password"
+  tests/side-sheet/side-sheet-change.browser.test.ts:118 > mx-side-sheet focus inside a slotted element, at a change to the modal sheet (S22) > should keep the caret and the selection of a field that a person types in, input type="email"
+  tests/side-sheet/side-sheet-change.browser.test.ts:118 > mx-side-sheet focus inside a slotted element, at a change to the modal sheet (S22) > should keep the caret and the selection of a field that a person types in, input type="number"
+  tests/side-sheet/side-sheet-change.browser.test.ts:118 > mx-side-sheet focus inside a slotted element, at a change to the modal sheet (S22) > should keep the caret and the selection of a field that a person types in, input type="tel"
+  tests/side-sheet/side-sheet-change.browser.test.ts:118 > mx-side-sheet focus inside a slotted element, at a change to the modal sheet (S22) > should keep the caret and the selection of a field that a person types in, input type="url"
+  tests/side-sheet/side-sheet-change.browser.test.ts:118 > mx-side-sheet focus inside a slotted element, at a change to the standard sheet (S22) > should keep the caret and the selection of a field that a person types in, mx-text-field
+  tests/side-sheet/side-sheet-change.browser.test.ts:118 > mx-side-sheet focus inside a slotted element, at a change to the standard sheet (S22) > should keep the caret and the selection of a field that a person types in, mx-multiline-text-field
+  tests/side-sheet/side-sheet-change.browser.test.ts:118 > mx-side-sheet focus inside a slotted element, at a change to the standard sheet (S22) > should keep the caret and the selection of a field that a person types in, textarea
+  tests/side-sheet/side-sheet-change.browser.test.ts:118 > mx-side-sheet focus inside a slotted element, at a change to the standard sheet (S22) > should keep the caret and the selection of a field that a person types in, input type="text"
+  tests/side-sheet/side-sheet-change.browser.test.ts:118 > mx-side-sheet focus inside a slotted element, at a change to the standard sheet (S22) > should keep the caret and the selection of a field that a person types in, input type="search"
+  tests/side-sheet/side-sheet-change.browser.test.ts:118 > mx-side-sheet focus inside a slotted element, at a change to the standard sheet (S22) > should keep the caret and the selection of a field that a person types in, input type="password"
+  tests/side-sheet/side-sheet-change.browser.test.ts:118 > mx-side-sheet focus inside a slotted element, at a change to the standard sheet (S22) > should keep the caret and the selection of a field that a person types in, input type="email"
+  tests/side-sheet/side-sheet-change.browser.test.ts:118 > mx-side-sheet focus inside a slotted element, at a change to the standard sheet (S22) > should keep the caret and the selection of a field that a person types in, input type="number"
+  tests/side-sheet/side-sheet-change.browser.test.ts:118 > mx-side-sheet focus inside a slotted element, at a change to the standard sheet (S22) > should keep the caret and the selection of a field that a person types in, input type="tel"
+  tests/side-sheet/side-sheet-change.browser.test.ts:118 > mx-side-sheet focus inside a slotted element, at a change to the standard sheet (S22) > should keep the caret and the selection of a field that a person types in, input type="url"
+  tests/side-sheet/side-sheet-change.browser.test.ts:138 > mx-side-sheet focus inside a slotted element, at a change to the modal sheet (S22) > should keep focus on the remove button of an input chip
+  tests/side-sheet/side-sheet-change.browser.test.ts:138 > mx-side-sheet focus inside a slotted element, at a change to the standard sheet (S22) > should keep focus on the remove button of an input chip
+  tests/side-sheet/side-sheet-change.browser.test.ts:152 > mx-side-sheet focus inside a slotted element, at a change to the modal sheet (S22) > should keep focus on the second field of test-fields, reached by Tab from its first
+  tests/side-sheet/side-sheet-change.browser.test.ts:152 > mx-side-sheet focus inside a slotted element, at a change to the modal sheet (S22) > should keep focus on the second field of test-delegating-fields, reached by Tab from its first
+  tests/side-sheet/side-sheet-change.browser.test.ts:152 > mx-side-sheet focus inside a slotted element, at a change to the standard sheet (S22) > should keep focus on the second field of test-fields, reached by Tab from its first
+  tests/side-sheet/side-sheet-change.browser.test.ts:152 > mx-side-sheet focus inside a slotted element, at a change to the standard sheet (S22) > should keep focus on the second field of test-delegating-fields, reached by Tab from its first
+  tests/side-sheet/side-sheet-change.browser.test.ts:171 > mx-side-sheet focus inside a slotted element, at a change to the modal sheet (S22) > should keep focus and the caret in a closed shadow tree around the sheet
+  tests/side-sheet/side-sheet-change.browser.test.ts:171 > mx-side-sheet focus inside a slotted element, at a change to the standard sheet (S22) > should keep focus and the caret in a closed shadow tree around the sheet
+  tests/side-sheet/side-sheet-change.browser.test.ts:187 > mx-side-sheet focus inside a slotted element, at a change to the modal sheet (S22) > should keep focus in a frame whose field a press focused
+  tests/side-sheet/side-sheet-change.browser.test.ts:187 > mx-side-sheet focus inside a slotted element, at a change to the standard sheet (S22) > should keep focus in a frame whose field a press focused
+  tests/side-sheet/side-sheet-change.browser.test.ts:204 > mx-side-sheet focus inside a slotted element, at a change to the modal sheet (S22) > should keep focus on the scroller that Tab reached, where the browser stops at one
+  tests/side-sheet/side-sheet-change.browser.test.ts:204 > mx-side-sheet focus inside a slotted element, at a change to the standard sheet (S22) > should keep focus on the scroller that Tab reached, where the browser stops at one
+  tests/side-sheet/side-sheet-change.browser.test.ts:238 > mx-side-sheet focus inside a slotted element, at a change to the modal sheet (S22) > should focus no other element of the sheet meanwhile
+  tests/side-sheet/side-sheet-change.browser.test.ts:238 > mx-side-sheet focus inside a slotted element, at a change to the standard sheet (S22) > should focus no other element of the sheet meanwhile
+  tests/side-sheet/side-sheet-change.browser.test.ts:353 > mx-side-sheet change with the page’s dialog open over it (S8, S23) > should keep the caret when the page changes the sheet in the dialog’s close event
+  tests/side-sheet/side-sheet.browser.test.ts:332 > mx-side-sheet change of variant (S8) > to the modal sheet > should keep the focus, the caret, the scroll position and returnValue, fire nothing and move nothing
+  tests/side-sheet/side-sheet.browser.test.ts:332 > mx-side-sheet change of variant (S8) > to the standard sheet > should keep the focus, the caret, the scroll position and returnValue, fire nothing and move nothing
+  tests/side-sheet/side-sheet.browser.test.ts:409 > mx-side-sheet change of variant (S8) > should leave focus on nothing at a change to the standard sheet
+  tests/core/utils/useDialogLayer.browser.test.ts:878 > useDialogLayer: an in-page dialog > a change to the modal dialog > should keep the focus and the caret, draw no motion and fire nothing
+  tests/core/utils/useDialogLayer.browser.test.ts:878 > useDialogLayer: an in-page dialog > a change to the standard dialog > should keep the focus and the caret, draw no motion and fire nothing
+  tests/core/utils/useDialogLayer.browser.test.ts:925 > useDialogLayer: an in-page dialog > should leave no element focused at a change to the standard dialog when none was
+## no focus put back | webkit | exit 1 | Test Files  3 failed (3) ; Tests  38 failed | 135 passed | 14 skipped (187)
+  tests/side-sheet/side-sheet-change.browser.test.ts:118 > mx-side-sheet focus inside a slotted element, at a change to the modal sheet (S22) > should keep the caret and the selection of a field that a person types in, mx-text-field
+  tests/side-sheet/side-sheet-change.browser.test.ts:118 > mx-side-sheet focus inside a slotted element, at a change to the modal sheet (S22) > should keep the caret and the selection of a field that a person types in, mx-multiline-text-field
+  tests/side-sheet/side-sheet-change.browser.test.ts:118 > mx-side-sheet focus inside a slotted element, at a change to the modal sheet (S22) > should keep the caret and the selection of a field that a person types in, textarea
+  tests/side-sheet/side-sheet-change.browser.test.ts:118 > mx-side-sheet focus inside a slotted element, at a change to the modal sheet (S22) > should keep the caret and the selection of a field that a person types in, input type="text"
+  tests/side-sheet/side-sheet-change.browser.test.ts:118 > mx-side-sheet focus inside a slotted element, at a change to the modal sheet (S22) > should keep the caret and the selection of a field that a person types in, input type="search"
+  tests/side-sheet/side-sheet-change.browser.test.ts:118 > mx-side-sheet focus inside a slotted element, at a change to the modal sheet (S22) > should keep the caret and the selection of a field that a person types in, input type="password"
+  tests/side-sheet/side-sheet-change.browser.test.ts:118 > mx-side-sheet focus inside a slotted element, at a change to the modal sheet (S22) > should keep the caret and the selection of a field that a person types in, input type="email"
+  tests/side-sheet/side-sheet-change.browser.test.ts:118 > mx-side-sheet focus inside a slotted element, at a change to the modal sheet (S22) > should keep the caret and the selection of a field that a person types in, input type="number"
+  tests/side-sheet/side-sheet-change.browser.test.ts:118 > mx-side-sheet focus inside a slotted element, at a change to the modal sheet (S22) > should keep the caret and the selection of a field that a person types in, input type="tel"
+  tests/side-sheet/side-sheet-change.browser.test.ts:118 > mx-side-sheet focus inside a slotted element, at a change to the modal sheet (S22) > should keep the caret and the selection of a field that a person types in, input type="url"
+  tests/side-sheet/side-sheet-change.browser.test.ts:118 > mx-side-sheet focus inside a slotted element, at a change to the standard sheet (S22) > should keep the caret and the selection of a field that a person types in, mx-text-field
+  tests/side-sheet/side-sheet-change.browser.test.ts:118 > mx-side-sheet focus inside a slotted element, at a change to the standard sheet (S22) > should keep the caret and the selection of a field that a person types in, mx-multiline-text-field
+  tests/side-sheet/side-sheet-change.browser.test.ts:118 > mx-side-sheet focus inside a slotted element, at a change to the standard sheet (S22) > should keep the caret and the selection of a field that a person types in, textarea
+  tests/side-sheet/side-sheet-change.browser.test.ts:118 > mx-side-sheet focus inside a slotted element, at a change to the standard sheet (S22) > should keep the caret and the selection of a field that a person types in, input type="text"
+  tests/side-sheet/side-sheet-change.browser.test.ts:118 > mx-side-sheet focus inside a slotted element, at a change to the standard sheet (S22) > should keep the caret and the selection of a field that a person types in, input type="search"
+  tests/side-sheet/side-sheet-change.browser.test.ts:118 > mx-side-sheet focus inside a slotted element, at a change to the standard sheet (S22) > should keep the caret and the selection of a field that a person types in, input type="password"
+  tests/side-sheet/side-sheet-change.browser.test.ts:118 > mx-side-sheet focus inside a slotted element, at a change to the standard sheet (S22) > should keep the caret and the selection of a field that a person types in, input type="email"
+  tests/side-sheet/side-sheet-change.browser.test.ts:118 > mx-side-sheet focus inside a slotted element, at a change to the standard sheet (S22) > should keep the caret and the selection of a field that a person types in, input type="number"
+  tests/side-sheet/side-sheet-change.browser.test.ts:118 > mx-side-sheet focus inside a slotted element, at a change to the standard sheet (S22) > should keep the caret and the selection of a field that a person types in, input type="tel"
+  tests/side-sheet/side-sheet-change.browser.test.ts:118 > mx-side-sheet focus inside a slotted element, at a change to the standard sheet (S22) > should keep the caret and the selection of a field that a person types in, input type="url"
+  tests/side-sheet/side-sheet-change.browser.test.ts:138 > mx-side-sheet focus inside a slotted element, at a change to the modal sheet (S22) > should keep focus on the remove button of an input chip
+  tests/side-sheet/side-sheet-change.browser.test.ts:152 > mx-side-sheet focus inside a slotted element, at a change to the modal sheet (S22) > should keep focus on the second field of test-fields, reached by Tab from its first
+  tests/side-sheet/side-sheet-change.browser.test.ts:152 > mx-side-sheet focus inside a slotted element, at a change to the modal sheet (S22) > should keep focus on the second field of test-delegating-fields, reached by Tab from its first
+  tests/side-sheet/side-sheet-change.browser.test.ts:152 > mx-side-sheet focus inside a slotted element, at a change to the standard sheet (S22) > should keep focus on the second field of test-fields, reached by Tab from its first
+  tests/side-sheet/side-sheet-change.browser.test.ts:152 > mx-side-sheet focus inside a slotted element, at a change to the standard sheet (S22) > should keep focus on the second field of test-delegating-fields, reached by Tab from its first
+  tests/side-sheet/side-sheet-change.browser.test.ts:171 > mx-side-sheet focus inside a slotted element, at a change to the modal sheet (S22) > should keep focus and the caret in a closed shadow tree around the sheet
+  tests/side-sheet/side-sheet-change.browser.test.ts:171 > mx-side-sheet focus inside a slotted element, at a change to the standard sheet (S22) > should keep focus and the caret in a closed shadow tree around the sheet
+  tests/side-sheet/side-sheet-change.browser.test.ts:238 > mx-side-sheet focus inside a slotted element, at a change to the modal sheet (S22) > should focus no other element of the sheet meanwhile
+  tests/side-sheet/side-sheet-change.browser.test.ts:238 > mx-side-sheet focus inside a slotted element, at a change to the standard sheet (S22) > should focus no other element of the sheet meanwhile
+  tests/side-sheet/side-sheet-change.browser.test.ts:138 > mx-side-sheet focus inside a slotted element, at a change to the standard sheet (S22) > should keep focus on the remove button of an input chip
+  tests/side-sheet/side-sheet-change.browser.test.ts:187 > mx-side-sheet focus inside a slotted element, at a change to the standard sheet (S22) > should keep focus in a frame whose field a press focused
+  tests/side-sheet/side-sheet-change.browser.test.ts:353 > mx-side-sheet change with the page’s dialog open over it (S8, S23) > should keep the caret when the page changes the sheet in the dialog’s close event
+  tests/side-sheet/side-sheet.browser.test.ts:332 > mx-side-sheet change of variant (S8) > to the modal sheet > should keep the focus, the caret, the scroll position and returnValue, fire nothing and move nothing
+  tests/side-sheet/side-sheet.browser.test.ts:332 > mx-side-sheet change of variant (S8) > to the standard sheet > should keep the focus, the caret, the scroll position and returnValue, fire nothing and move nothing
+  tests/side-sheet/side-sheet.browser.test.ts:409 > mx-side-sheet change of variant (S8) > should leave focus on nothing at a change to the standard sheet
+  tests/core/utils/useDialogLayer.browser.test.ts:878 > useDialogLayer: an in-page dialog > a change to the modal dialog > should keep the focus and the caret, draw no motion and fire nothing
+  tests/core/utils/useDialogLayer.browser.test.ts:878 > useDialogLayer: an in-page dialog > a change to the standard dialog > should keep the focus and the caret, draw no motion and fire nothing
+  tests/core/utils/useDialogLayer.browser.test.ts:925 > useDialogLayer: an in-page dialog > should leave no element focused at a change to the standard dialog when none was
+## focus left on the opener when the element takes none | chromium | exit 1 | Test Files  1 failed | 2 passed (3) ; Tests  2 failed | 185 passed (187)
+  tests/side-sheet/side-sheet-change.browser.test.ts:252 > mx-side-sheet focus inside a slotted element, at a change to the standard sheet (S22) > should move focus to the first control when a closed shadow tree takes none
+  tests/side-sheet/side-sheet-change.browser.test.ts:267 > mx-side-sheet focus inside a slotted element, at a change to the standard sheet (S22) > should move focus to the first control from the item of an auto popover, which closes
+## focus left on the opener when the element takes none | firefox | exit 1 | Test Files  1 failed | 2 passed (3) ; Tests  2 failed | 179 passed | 6 skipped (187)
+  tests/side-sheet/side-sheet-change.browser.test.ts:252 > mx-side-sheet focus inside a slotted element, at a change to the standard sheet (S22) > should move focus to the first control when a closed shadow tree takes none
+  tests/side-sheet/side-sheet-change.browser.test.ts:267 > mx-side-sheet focus inside a slotted element, at a change to the standard sheet (S22) > should move focus to the first control from the item of an auto popover, which closes
+## focus left on the opener when the element takes none | webkit | exit 1 | Test Files  1 failed | 2 passed (3) ; Tests  2 failed | 171 passed | 14 skipped (187)
+  tests/side-sheet/side-sheet-change.browser.test.ts:252 > mx-side-sheet focus inside a slotted element, at a change to the standard sheet (S22) > should move focus to the first control when a closed shadow tree takes none
+  tests/side-sheet/side-sheet-change.browser.test.ts:267 > mx-side-sheet focus inside a slotted element, at a change to the standard sheet (S22) > should move focus to the first control from the item of an auto popover, which closes
+## focus() and blur() of the dialog left out | chromium | exit 0 | Test Files  3 passed (3) ; Tests  187 passed (187)
+## focus() and blur() of the dialog left out | firefox | exit 1 | Test Files  2 failed | 1 passed (3) ; Tests  2 failed | 179 passed | 6 skipped (187)
+  tests/side-sheet/side-sheet.browser.test.ts:409 > mx-side-sheet change of variant (S8) > should leave focus on nothing at a change to the standard sheet
+  tests/core/utils/useDialogLayer.browser.test.ts:925 > useDialogLayer: an in-page dialog > should leave no element focused at a change to the standard dialog when none was
+## focus() and blur() of the dialog left out | webkit | exit 1 | Test Files  2 failed | 1 passed (3) ; Tests  2 failed | 171 passed | 14 skipped (187)
+  tests/side-sheet/side-sheet.browser.test.ts:409 > mx-side-sheet change of variant (S8) > should leave focus on nothing at a change to the standard sheet
+  tests/core/utils/useDialogLayer.browser.test.ts:925 > useDialogLayer: an in-page dialog > should leave no element focused at a change to the standard dialog when none was
+## the dialog not inert while it changes | chromium | exit 1 | Test Files  1 failed | 2 passed (3) ; Tests  4 failed | 183 passed (187)
+  tests/side-sheet/side-sheet-change.browser.test.ts:238 > mx-side-sheet focus inside a slotted element, at a change to the modal sheet (S22) > should focus no other element of the sheet meanwhile
+  tests/side-sheet/side-sheet-change.browser.test.ts:238 > mx-side-sheet focus inside a slotted element, at a change to the standard sheet (S22) > should focus no other element of the sheet meanwhile
+  tests/side-sheet/side-sheet-change.browser.test.ts:252 > mx-side-sheet focus inside a slotted element, at a change to the modal sheet (S22) > should move focus to the first control when a closed shadow tree takes none
+  tests/side-sheet/side-sheet-change.browser.test.ts:252 > mx-side-sheet focus inside a slotted element, at a change to the standard sheet (S22) > should move focus to the first control when a closed shadow tree takes none
+## the dialog not inert while it changes | firefox | exit 1 | Test Files  1 failed | 2 passed (3) ; Tests  2 failed | 179 passed | 6 skipped (187)
+  tests/side-sheet/side-sheet-change.browser.test.ts:238 > mx-side-sheet focus inside a slotted element, at a change to the modal sheet (S22) > should focus no other element of the sheet meanwhile
+  tests/side-sheet/side-sheet-change.browser.test.ts:238 > mx-side-sheet focus inside a slotted element, at a change to the standard sheet (S22) > should focus no other element of the sheet meanwhile
+## the dialog not inert while it changes | webkit | exit 1 | Test Files  1 failed | 2 passed (3) ; Tests  2 failed | 171 passed | 14 skipped (187)
+  tests/side-sheet/side-sheet-change.browser.test.ts:238 > mx-side-sheet focus inside a slotted element, at a change to the modal sheet (S22) > should focus no other element of the sheet meanwhile
+  tests/side-sheet/side-sheet-change.browser.test.ts:238 > mx-side-sheet focus inside a slotted element, at a change to the standard sheet (S22) > should focus no other element of the sheet meanwhile
+## focus on the page not moved at a change to modal | chromium | exit 1 | Test Files  1 failed | 2 passed (3) ; Tests  1 failed | 186 passed (187)
+  tests/side-sheet/side-sheet.browser.test.ts:394 > mx-side-sheet change of variant (S8) > should move focus from the page into the modal sheet, and return it there at a close
+## focus on the page not moved at a change to modal | firefox | exit 1 | Test Files  1 failed | 2 passed (3) ; Tests  1 failed | 180 passed | 6 skipped (187)
+  tests/side-sheet/side-sheet.browser.test.ts:394 > mx-side-sheet change of variant (S8) > should move focus from the page into the modal sheet, and return it there at a close
+## focus on the page not moved at a change to modal | webkit | exit 1 | Test Files  1 failed | 2 passed (3) ; Tests  1 failed | 172 passed | 14 skipped (187)
+  tests/side-sheet/side-sheet.browser.test.ts:394 > mx-side-sheet change of variant (S8) > should move focus from the page into the modal sheet, and return it there at a close
+## initial ignored by the return | chromium | exit 1 | Test Files  1 failed | 2 passed (3) ; Tests  1 failed | 186 passed (187)
+  tests/side-sheet/side-sheet.browser.test.ts:572 > mx-side-sheet initial (S11) > should leave focus where it is, and run no animation
+## initial ignored by the return | firefox | exit 1 | Test Files  1 failed | 2 passed (3) ; Tests  1 failed | 180 passed | 6 skipped (187)
+  tests/side-sheet/side-sheet.browser.test.ts:572 > mx-side-sheet initial (S11) > should leave focus where it is, and run no animation
+## initial ignored by the return | webkit | exit 1 | Test Files  1 failed | 2 passed (3) ; Tests  1 failed | 172 passed | 14 skipped (187)
+  tests/side-sheet/side-sheet.browser.test.ts:572 > mx-side-sheet initial (S11) > should leave focus where it is, and run no animation
+## closedby kept at a change | chromium | exit 1 | Test Files  1 failed | 2 passed (3) ; Tests  2 failed | 185 passed (187)
+  tests/side-sheet/side-sheet.browser.test.ts:422 > mx-side-sheet change of variant (S8) > should close on Escape as the modal sheet, and on neither as the standard one
+  tests/side-sheet/side-sheet.browser.test.ts:422 > mx-side-sheet change of variant (S8) > should close on a click on the scrim as the modal sheet, and on neither as the standard one
+## closedby kept at a change | firefox | exit 1 | Test Files  1 failed | 2 passed (3) ; Tests  2 failed | 179 passed | 6 skipped (187)
+  tests/side-sheet/side-sheet.browser.test.ts:422 > mx-side-sheet change of variant (S8) > should close on Escape as the modal sheet, and on neither as the standard one
+  tests/side-sheet/side-sheet.browser.test.ts:422 > mx-side-sheet change of variant (S8) > should close on a click on the scrim as the modal sheet, and on neither as the standard one
+## closedby kept at a change | webkit | exit 1 | Test Files  1 failed | 2 passed (3) ; Tests  2 failed | 171 passed | 14 skipped (187)
+  tests/side-sheet/side-sheet.browser.test.ts:422 > mx-side-sheet change of variant (S8) > should close on Escape as the modal sheet, and on neither as the standard one
+  tests/side-sheet/side-sheet.browser.test.ts:422 > mx-side-sheet change of variant (S8) > should close on a click on the scrim as the modal sheet, and on neither as the standard one
+## returnValue reset at a change | chromium | exit 1 | Test Files  1 failed | 2 passed (3) ; Tests  2 failed | 185 passed (187)
+  tests/side-sheet/side-sheet.browser.test.ts:332 > mx-side-sheet change of variant (S8) > to the modal sheet > should keep the focus, the caret, the scroll position and returnValue, fire nothing and move nothing
+  tests/side-sheet/side-sheet.browser.test.ts:332 > mx-side-sheet change of variant (S8) > to the standard sheet > should keep the focus, the caret, the scroll position and returnValue, fire nothing and move nothing
+## returnValue reset at a change | firefox | exit 1 | Test Files  1 failed | 2 passed (3) ; Tests  2 failed | 179 passed | 6 skipped (187)
+  tests/side-sheet/side-sheet.browser.test.ts:332 > mx-side-sheet change of variant (S8) > to the modal sheet > should keep the focus, the caret, the scroll position and returnValue, fire nothing and move nothing
+  tests/side-sheet/side-sheet.browser.test.ts:332 > mx-side-sheet change of variant (S8) > to the standard sheet > should keep the focus, the caret, the scroll position and returnValue, fire nothing and move nothing
+## returnValue reset at a change | webkit | exit 1 | Test Files  1 failed | 2 passed (3) ; Tests  2 failed | 171 passed | 14 skipped (187)
+  tests/side-sheet/side-sheet.browser.test.ts:332 > mx-side-sheet change of variant (S8) > to the modal sheet > should keep the focus, the caret, the scroll position and returnValue, fire nothing and move nothing
+  tests/side-sheet/side-sheet.browser.test.ts:332 > mx-side-sheet change of variant (S8) > to the standard sheet > should keep the focus, the caret, the scroll position and returnValue, fire nothing and move nothing
+DONE

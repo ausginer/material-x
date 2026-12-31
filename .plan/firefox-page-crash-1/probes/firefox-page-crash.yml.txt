@@ -1,0 +1,100 @@
+# TEMPORARY, for the reading of #941 on `repo/firefox-page-crash-1`, and removed
+# from the branch once the reading is done. One job repeats the change of project
+# at which Firefox's page crashed, and keeps the core and the signals of a crash.
+# It runs only when this file changes on that branch.
+name: firefox-page-crash
+
+on:
+  push:
+    branches: [repo/firefox-page-crash-1]
+    paths: [.github/workflows/firefox-page-crash.yml]
+
+permissions:
+  contents: read
+
+env:
+  NODE_VERSION: 26
+  AUBE_VERSION: 2.10.0
+  PROBES: .plan/firefox-page-crash-1/probes
+
+jobs:
+  read:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+      - name: Install aube
+        id: aube
+        working-directory: ${{ runner.temp }}
+        run: |
+          npm install -g "@endevco/aube@$AUBE_VERSION"
+          echo "store=$(aube store path)" >> "$GITHUB_OUTPUT"
+      - uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ${{ steps.aube.outputs.store }}
+          key: aube-${{ runner.os }}-${{ env.AUBE_VERSION }}-${{ hashFiles('package-lock.json') }}
+      - run: aube ci
+      - uses: ./.github/actions/browser
+        with:
+          engine: firefox
+      # `verify`'s `firefox` job installs Chromium's packages too.
+      - uses: ./.github/actions/browser
+        with:
+          engine: chromium
+      - run: aube exec -- just _test-builds
+      - name: Set up the capture
+        run: $PROBES/set-up.sh
+      # Without a capture that works, the loop would give no reading, so the job
+      # stops here.
+      - name: Kill a page on purpose
+        env:
+          EXPECT_CORE: 1
+          # `sortable` hangs after another page has crashed: its input doesn't
+          # reach the page.
+          PROBE_CONSUMER: classes
+        timeout-minutes: 3
+        run: |
+          $PROBES/kill-page.sh "$RUNNER_TEMP/out"
+          $PROBES/backtrace.sh > "$RUNNER_TEMP/out/killed-backtrace.txt"
+          grep -E '^reason|^#0|^#1 ' "$RUNNER_TEMP/out/killed-backtrace.txt"
+          sudo rm -rf /var/crash-reading
+          sudo mkdir -p /var/crash-reading
+      - name: Loop
+        run: |
+          sudo dmesg -C
+          sudo bpftrace "$PROBES/signals.bt" > "$RUNNER_TEMP/out/signals.txt" 2>&1 &
+          sleep 5
+          head -2 "$RUNNER_TEMP/out/signals.txt"
+          # The crash comes while a page opens, before a test file loads. Two
+          # lanes open pages and run no test. The third runs the suite's history
+          # and then opens pages in the same Firefox.
+          $PROBES/open-loop.sh open-1 170 1000 3 "$RUNNER_TEMP/out" &
+          lanes+=($!)
+          sleep 20
+          $PROBES/open-loop.sh open-2 170 1000 3 "$RUNNER_TEMP/out" &
+          lanes+=($!)
+          sleep 20
+          PROBE_HISTORY=1 $PROBES/loop.sh history 170 150 3 "$RUNNER_TEMP/out" &
+          lanes+=($!)
+          wait "${lanes[@]}"
+      - name: Read the crashes
+        if: always()
+        run: |
+          mkdir -p "$RUNNER_TEMP/out"
+          sudo pkill -INT bpftrace || true
+          sudo dmesg > "$RUNNER_TEMP/out/kernel.txt" || true
+          grep -iE 'segfault|trap|oom|killed' "$RUNNER_TEMP/out/kernel.txt" | head -20 || true
+          tail -20 "$RUNNER_TEMP/out/signals.txt" || true
+          $PROBES/backtrace.sh > "$RUNNER_TEMP/out/backtrace.txt" || true
+          head -150 "$RUNNER_TEMP/out/backtrace.txt" || true
+          sudo chown -R "$(id -un)" /var/crash-reading || true
+          tar -C /var -cf - crash-reading | zstd -q -T0 -o "$RUNNER_TEMP/out/cores.tar.zst" || true
+      - if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: firefox-page-crash
+          path: ${{ runner.temp }}/out
+          retention-days: 30

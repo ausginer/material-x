@@ -1,0 +1,39 @@
+// Copy to packages/material-x/tests/progress-indicator/zz-same-task.browser.test.ts. The test ends in an error, whose message is the reading:
+// the troughs' radius in dp, on a paused clock, before two changes in one task and 1 ms after them. 18.8 is the whole wave, and 22 is the ring.
+import { it } from 'vitest';
+import { nextFrame } from '../browser.ts';
+import { createIndicator, pauseAt, read, seekShape, SIZE } from './circle.ts';
+
+it('two changes in one task', { timeout: 60000 }, async () => {
+  const out: string[] = [];
+
+  for (const [connection, rest, first, second] of [
+    ['0.05', '0.5', '1', '0.2'],
+    ['0.5', '0.97', '0.5', '0.97'],
+  ] as const) {
+    const indicator = createIndicator({ value: connection, wavy: '' });
+    const troughs = async () => {
+      pauseAt(indicator, 2000);
+      const circle = await read(indicator);
+      return (
+        (circle.centre('active', 20)! + circle.centre('active', 60)!) /
+        2 /
+        (SIZE / 48)
+      ).toFixed(2);
+    };
+
+    await nextFrame();
+    indicator.setAttribute('value', rest);
+    seekShape(indicator, 700);
+    await nextFrame();
+    const before = await troughs();
+    indicator.setAttribute('value', first);
+    indicator.setAttribute('value', second);
+    seekShape(indicator, 1);
+    await nextFrame();
+    out.push(`connected at ${connection}, at rest at ${rest}: ${before}, then ${first} and ${second}: ${await troughs()}`);
+    indicator.parentElement!.remove();
+  }
+
+  throw new Error('SAME TASK\n' + out.join('\n') + '\nEND');
+});

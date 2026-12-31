@@ -1,0 +1,153 @@
+/**
+ * The state after moves and removals, the tooltip around #902's anchors, and the
+ * split button under a page's `pointer-events: none`. Run from
+ * packages/material-x/tests/.
+ */
+import { it } from 'vitest';
+import { commands, server, userEvent } from 'vitest/browser';
+import '../src/button-group/connected-button-group.ts';
+import '../src/checkbox/checkbox.ts';
+import '../src/list/list.ts';
+import '../src/menu/menu.ts';
+import '../src/radio/radio.ts';
+import '../src/search/search-view.ts';
+import '../src/select/option.ts';
+import '../src/select/select.ts';
+import '../src/switch/switch.ts';
+import { nextFrame } from './browser.ts';
+import { TAB } from './focus-indicator.ts';
+import { PRESSABLE } from './focusable.fixtures.ts';
+import { anchorOf, click, createRichTooltip, createTooltip, deepActiveElement, hoverAway, NATIVE_BUTTON, tabOnto } from './tooltip/tooltip.fixtures.ts';
+
+const rows: string[] = [];
+const st = (h: Element) => h.matches(':state(focus-visible)');
+const real = (h: Element) => {
+  const a = deepActiveElement();
+  let n: Node | null = a;
+  while (n && n !== h) { const r = n.getRootNode(); n = r instanceof ShadowRoot ? r.host : null; }
+  return !!n && !!a?.matches(':focus-visible');
+};
+const pr = async (x: number, y: number) => { await commands.pointerPress(x, y); await commands.pointerRelease(); await nextFrame(); };
+const native = (h: Element, s: string) => h.shadowRoot!.querySelector(s)!.shadowRoot!.querySelector<HTMLElement>('.host')!;
+
+it('probe', { timeout: 300000 }, async () => {
+  // A: the anchors of #902 that no row covers
+  const extra: Array<readonly [string, string]> = [
+    ['button', NATIVE_BUTTON],
+    ['mx-checkbox', '<mx-checkbox aria-label="A"></mx-checkbox>'],
+    ['mx-radio', '<mx-radio aria-label="A"></mx-radio>'],
+    ['mx-switch', '<mx-switch aria-label="A"></mx-switch>'],
+    ['mx-select', '<mx-select aria-label="A"><mx-option value="a">A</mx-option></mx-select>'],
+  ];
+  for (const [tag, m] of extra) {
+    const r: string[] = [];
+    for (const kind of ['plain', 'rich']) {
+      document.body.replaceChildren();
+      let h: any = kind === 'plain' ? await createTooltip(m) : await createRichTooltip({ anchor: m });
+      await tabOnto(h);
+      r.push(kind + ' tab open=' + h.open);
+      document.body.replaceChildren();
+      await hoverAway();
+      h = kind === 'plain' ? await createTooltip(m) : await createRichTooltip({ anchor: m });
+      await click(anchorOf(h));
+      r.push(kind + ' click at once open=' + h.open);
+      await hoverAway();
+    }
+    rows.push('A ' + tag + ': ' + r.join(' | '));
+  }
+  // A2: a rich tooltip and a click on each component that delegates
+  const opened: string[] = [];
+  for (const [tag, m] of PRESSABLE) {
+    document.body.replaceChildren(); await hoverAway();
+    const h = await createRichTooltip({ anchor: m });
+    const a = anchorOf(h);
+    await click(a.shadowRoot!.querySelector('mx-button') ?? a);
+    if (h.open) opened.push(tag);
+    await hoverAway();
+  }
+  rows.push('A2 rich tooltips that a click opened at once: [' + opened + ']');
+
+  // B: a page's own pointer-events: none
+  for (const [name, wrap, style] of [['none on the host', '', 'pointer-events:none'], ['none on an ancestor', 'pointer-events:none', ''], ['auto', '', '']] as const)
+    for (const [tag, m] of [
+      ['mx-button', '<mx-button id=t style="' + style + '">A</mx-button>'],
+      ['mx-connected-button-group', '<mx-connected-button-group id=t style="' + style + '"><mx-button>A</mx-button><mx-button>B</mx-button></mx-connected-button-group>'],
+      ['mx-split-button', '<mx-split-button id=t secondarylabel=More style="' + style + '">Send</mx-split-button>'],
+    ] as const) {
+      document.body.innerHTML = '<div style="' + wrap + '">' + m + '</div>';
+      await nextFrame();
+      const h = document.querySelector('#t')!;
+      const ev: string[] = [];
+      for (const t of ['pointerdown', 'click', 'secondaryaction']) h.addEventListener(t, () => ev.push(t));
+      const targets = tag === 'mx-button' ? [h.shadowRoot!.querySelector('.host')!] : tag === 'mx-split-button' ? [native(h, '.lead'), native(h, '.tail')] : [...h.children].map((c) => c.shadowRoot!.querySelector('.host')!);
+      for (const t of targets) { const b = t.getBoundingClientRect(); await pr(b.x + b.width / 2, b.y + b.height / 2); ev.push('/'); }
+      rows.push('B ' + name + ' ' + tag + ': ' + ev.join(' ') + ' active=' + document.activeElement?.localName);
+    }
+
+  // C: the gap and the space beside, over something that takes a press
+  {
+    document.body.innerHTML = '<mx-list><mx-list-button-item>Item<mx-split-button slot="actions" secondarylabel="More">Send</mx-split-button></mx-list-button-item></mx-list>';
+    await nextFrame();
+    const item = document.querySelector('mx-list-button-item')!;
+    const sb = document.querySelector('mx-split-button')!;
+    const ev: string[] = [];
+    item.addEventListener('click', (e) => ev.push('click target=' + (e.target as Element).localName));
+    const l = native(sb, '.lead').getBoundingClientRect(), t = native(sb, '.tail').getBoundingClientRect();
+    await pr((l.right + t.left) / 2, l.top + l.height / 2);
+    rows.push('C list item actions, gap press: events=[' + ev + '] active=' + document.activeElement?.localName + ' hit=' + document.elementFromPoint((l.right + t.left) / 2, l.top + l.height / 2)?.localName);
+  }
+  {
+    document.body.innerHTML = '<a href="#" id=behind style="display:block;position:relative;inline-size:400px;block-size:80px"></a><div style="position:absolute;inset:0 auto auto 0;inline-size:400px"><mx-split-button secondarylabel="More">Send</mx-split-button></div>';
+    await nextFrame();
+    const sb = document.querySelector('mx-split-button')!;
+    const l = native(sb, '.lead').getBoundingClientRect(), t = native(sb, '.tail').getBoundingClientRect();
+    const pts = [(l.right + t.left) / 2, t.right + 20].map((x) => document.elementFromPoint(x, l.top + l.height / 2)?.localName);
+    rows.push('C overlay without pointer-events of its own, hit at gap, beside: ' + pts);
+  }
+
+  // D: the state
+  const make = async (m: string) => { document.body.innerHTML = '<button id=b>b</button>' + m + '<div id=d></div>'; await nextFrame(); (document.querySelector('#b') as HTMLElement).focus(); await userEvent.keyboard(TAB); return document.querySelector('#b')!.nextElementSibling as HTMLElement; };
+  const show = (h: Element) => 's=' + +st(h) + ' r=' + +real(h);
+  for (const m of ['<mx-button>A</mx-button>', '<mx-split-button secondarylabel=More>A</mx-split-button>', '<mx-text-field aria-label=A></mx-text-field>']) {
+    const h = await make(m);
+    const c = [show(h)];
+    const d = document.querySelector('#d')! as any;
+    if (d.moveBefore) { d.moveBefore(h, null); c.push('moveBefore ' + show(h)); await nextFrame(); c.push(show(h)); } else c.push('no moveBefore');
+    const h2 = await make(m);
+    h2.remove(); c.push('removed ' + show(h2)); document.body.append(h2); c.push('back ' + show(h2)); h2.focus(); c.push('focus() ' + show(h2));
+    const h3 = await make('<div>' + m + '</div>');
+    const k = h3.firstElementChild!; h3.remove(); c.push('ancestor removed ' + show(k));
+    rows.push('D ' + h.localName + ': ' + c.join(' | '));
+  }
+  {
+    const h = await make('<mx-split-button secondarylabel=More>A</mx-split-button>');
+    const lead = h.shadowRoot!.querySelector('mx-button')!, tail = h.shadowRoot!.querySelector('mx-icon-button')!;
+    const c = ['lead ' + show(h) + ' own ' + st(lead) + st(tail)];
+    await userEvent.keyboard(TAB); c.push('tail ' + show(h) + ' own ' + st(lead) + st(tail));
+    const t = tail.shadowRoot!.querySelector('.host')!.getBoundingClientRect(); const l = lead.shadowRoot!.querySelector('.host')!.getBoundingClientRect();
+    await pr(l.x + l.width / 2, l.y + l.height / 2); c.push('press lead ' + show(h) + ' own ' + st(lead) + st(tail));
+    await pr(t.x + t.width / 2, t.y + t.height / 2); c.push('press tail ' + show(h));
+    await userEvent.keyboard('{Shift}'); c.push('key ' + show(h));
+    rows.push('D split inner moves: ' + c.join(' | '));
+  }
+  {
+    const h = await make('<mx-input-chip removelabel=R>A</mx-input-chip>');
+    const c = [show(h)]; h.setAttribute('removeonly', ''); c.push('removeonly at once ' + show(h));
+    for (let i = 0; i < 4; i++) await nextFrame();
+    c.push('after 4 frames ' + show(h));
+    const g = await make('<mx-input-chip removeonly removelabel=R>A</mx-input-chip>'); c.push('removeonly tab ' + show(g));
+    rows.push('D chip: ' + c.join(' | '));
+  }
+  // E: a real press on each part fires and focuses
+  {
+    document.body.innerHTML = '<mx-split-button secondarylabel=More>Send</mx-split-button>'; await nextFrame();
+    const h = document.querySelector('mx-split-button')!;
+    for (const s of ['.lead', '.tail']) {
+      const ev: string[] = []; const ac = new AbortController();
+      for (const t of ['click', 'secondaryaction']) h.addEventListener(t, () => ev.push(t), { signal: ac.signal });
+      const b = native(h, s).getBoundingClientRect(); await pr(b.x + b.width / 2, b.y + b.height / 2); ac.abort();
+      rows.push('E press ' + s + ': fired=[' + ev + '] focus=' + h.shadowRoot!.activeElement?.className);
+    }
+  }
+  throw new Error(server.browser + '\n' + rows.join('\n'));
+});

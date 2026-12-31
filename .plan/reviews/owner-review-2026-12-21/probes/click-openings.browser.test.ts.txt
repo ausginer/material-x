@@ -1,0 +1,35 @@
+/**
+ * The `beforetoggle` events of a tooltip during a real click on its anchor. Run
+ * from packages/material-x/tests/.
+ */
+import { it } from 'vitest';
+import { server } from 'vitest/browser';
+import '../src/checkbox/checkbox.ts';
+import '../src/radio/radio.ts';
+import '../src/select/option.ts';
+import '../src/select/select.ts';
+import '../src/switch/switch.ts';
+import { PRESSABLE, TEXT_FIELDS, clickTargetOf } from './focusable.fixtures.ts';
+import { anchorOf, click, createRichTooltip, createTooltip, hoverAway, NATIVE_BUTTON, popoverOf } from './tooltip/tooltip.fixtures.ts';
+it('probe3', { timeout: 120000 }, async () => {
+  const rows: string[] = [];
+  const all: Array<readonly [string, string]> = [...PRESSABLE, ...TEXT_FIELDS, ['button', NATIVE_BUTTON],
+    ['mx-checkbox', '<mx-checkbox aria-label="A"></mx-checkbox>'], ['mx-radio', '<mx-radio aria-label="A"></mx-radio>'],
+    ['mx-switch', '<mx-switch aria-label="A"></mx-switch>'], ['mx-select', '<mx-select aria-label="A"><mx-option value="a">A</mx-option></mx-select>']];
+  for (const kind of ['plain', 'rich']) {
+    const opened: string[] = [], none: string[] = [];
+    for (const [tag, m] of all) {
+      document.body.replaceChildren(); await hoverAway();
+      const h: any = kind === 'plain' ? await createTooltip(m) : await createRichTooltip({ anchor: m });
+      const o: string[] = [];
+      popoverOf(h).addEventListener('beforetoggle', (e) => o.push((e as ToggleEvent).newState));
+      const a = anchorOf(h);
+      const t0 = performance.now();
+      await click(a.shadowRoot && a.localName === 'mx-split-button' ? clickTargetOf(a) : a);
+      const ms = performance.now() - t0;
+      (o.length ? opened : none).push(tag + (o.length ? '(' + o + ' end open=' + h.open + (ms > 250 ? ' slow' : '') + ')' : ''));
+    }
+    rows.push('G ' + kind + ' opened by the click: [' + opened.join(' ') + '] none: ' + none.length);
+  }
+  throw new Error(server.browser + '\n' + rows.join('\n'));
+});

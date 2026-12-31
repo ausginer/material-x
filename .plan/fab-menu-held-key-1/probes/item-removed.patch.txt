@@ -1,0 +1,25 @@
+diff --git a/packages/material-x/src/core/utils/useCloseOnItemClick.ts b/packages/material-x/src/core/utils/useCloseOnItemClick.ts
+index 22922cd87..b5923a646 100644
+--- a/packages/material-x/src/core/utils/useCloseOnItemClick.ts
++++ b/packages/material-x/src/core/utils/useCloseOnItemClick.ts
+@@ -12,10 +12,18 @@ export function useCloseOnItemClick(
+   popover: HTMLElement,
+   getItems: () => readonly HTMLElement[],
+ ): void {
+-  host.addEventListener('click', (event) => {
+-    const items: readonly EventTarget[] = getItems();
++  let clicked = false;
++  host.addEventListener(
++    'click',
++    (event) => {
++      const items: readonly EventTarget[] = getItems();
++      clicked = event.composedPath().some((node) => items.includes(node));
++    },
++    { capture: true },
++  );
+ 
+-    if (!event.composedPath().some((node) => items.includes(node))) {
++  host.addEventListener('click', (event) => {
++    if (!clicked) {
+       return;
+     }

@@ -1,0 +1,150 @@
+Readings of the architect's probe for the ruling on proof-2 of #1104, 2026-12-25, in a detached worktree at 62e3c9adf.
+"42c8d6a58" and "62e3c9adf" are that commit's hooks/useArcShape.ts, and "computed" is ../probes/computed-shape.patch.txt, which reads no geometry. The rest is 62e3c9adf's.
+The machine was under a heavy load from other sessions (load average 10 to 44), so compare the versions and not the absolute numbers.
+
+## progress-indicator/circular-progress-indicator.browser.test.ts, computed
+chromium: 60 passed
+firefox: 60 passed
+webkit: 59 passed, 1 skipped
+
+## The review's probes (.plan/reviews/circular-turn-back-1/probes), computed
+review-1104-frame: all 20 cases are right in chromium, firefox and webkit.
+review-1104, paths: 96 cases, wrong 0 in chromium and firefox. In webkit, wrong 1 in one run and 0 in the next.
+  The one: shrink grow 0 4: 21.87/22.00 20.34/20.40 19.18/19.19 18.80/18.80. For its time 0 the probe leaves the clock running for a frame, and counts none of it as due.
+review-1104, running clock: 30 cases, wrong 0 in each engine, worst 0.005, 0.006 and 0.005.
+review-1104, drift: 30 turns, worst 0.029 in each engine.
+review-1104, reads of the geometry: 0 in every case in each engine, a change that turns back included.
+review-1104, not drawn: right in each engine, display: none in firefox included.
+
+## ../probes/same-task.browser.test.ts.txt: the troughs' radius in dp, before two changes in one task and 1 ms after them, on a paused clock
+42c8d6a58 chromium: connected at 0.05, at rest at 0.5: 18.80, then 1 and 0.2: 21.99 | connected at 0.5, at rest at 0.97: 21.99, then 0.5 and 0.97: 18.80
+42c8d6a58 firefox: connected at 0.05, at rest at 0.5: 18.80, then 1 and 0.2: 21.99 | connected at 0.5, at rest at 0.97: 21.99, then 0.5 and 0.97: 18.80
+42c8d6a58 webkit: connected at 0.05, at rest at 0.5: 18.80, then 1 and 0.2: 21.99 | connected at 0.5, at rest at 0.97: 21.99, then 0.5 and 0.97: 18.80
+62e3c9adf chromium: connected at 0.05, at rest at 0.5: 18.80, then 1 and 0.2: 18.80 | connected at 0.5, at rest at 0.97: 21.99, then 0.5 and 0.97: 21.99
+62e3c9adf firefox: connected at 0.05, at rest at 0.5: 18.80, then 1 and 0.2: 18.80 | connected at 0.5, at rest at 0.97: 21.99, then 0.5 and 0.97: 21.99
+62e3c9adf webkit: connected at 0.05, at rest at 0.5: 18.80, then 1 and 0.2: 21.99 | connected at 0.5, at rest at 0.97: 21.99, then 0.5 and 0.97: 18.80
+computed chromium: connected at 0.05, at rest at 0.5: 18.80, then 1 and 0.2: 18.80 | connected at 0.5, at rest at 0.97: 21.99, then 0.5 and 0.97: 21.99
+computed firefox: connected at 0.05, at rest at 0.5: 18.80, then 1 and 0.2: 18.80 | connected at 0.5, at rest at 0.97: 21.99, then 0.5 and 0.97: 21.99
+computed webkit: connected at 0.05, at rest at 0.5: 18.80, then 1 and 0.2: 18.80 | connected at 0.5, at rest at 0.97: 21.99, then 0.5 and 0.97: 21.99
+
+## The review's cost probe (review-1104-cost), in ms for one task: medians and ranges
+
+### chromium
+42c8d6a58
+  1 indicators, from rest, to the ring: median 0.2, 0.1 to 2.4
+  1 indicators, from rest, to the wave: median 0.2, 0.1 to 0.3
+  1 indicators, during a change, to the ring: median 0.2, 0.1 to 0.9
+  1 indicators, during a change, to the wave: median 0.2, 0.1 to 0.3
+  100 indicators, from rest, to the ring: median 3.1, 1.9 to 7.2
+  100 indicators, from rest, to the wave: median 5.5, 1.6 to 15.7
+  100 indicators, during a change, to the ring: median 3.1, 1.8 to 6.2
+  100 indicators, during a change, to the wave: median 4.0, 2.1 to 11.7
+62e3c9adf
+  1 indicators, from rest, to the ring: median 0.2, 0.1 to 0.3
+  1 indicators, from rest, to the wave: median 0.3, 0.2 to 0.4
+  1 indicators, during a change, to the ring: median 3.7, 1.1 to 8.4
+  1 indicators, during a change, to the wave: median 1.3, 1.2 to 6.0
+  100 indicators, from rest, to the ring: median 2.8, 2.0 to 4.0
+  100 indicators, from rest, to the wave: median 3.6, 1.9 to 11.8
+  100 indicators, during a change, to the ring: median 90.1, 69.4 to 123.1
+  100 indicators, during a change, to the wave: median 92.7, 42.6 to 138.7
+computed
+  1 indicators, from rest, to the ring: median 0.5, 0.3 to 0.5
+  1 indicators, from rest, to the wave: median 0.5, 0.4 to 1.4
+  1 indicators, during a change, to the ring: median 0.4, 0.3 to 0.7
+  1 indicators, during a change, to the wave: median 0.4, 0.3 to 0.6
+  100 indicators, from rest, to the ring: median 15.5, 8.9 to 20.8
+  100 indicators, from rest, to the wave: median 18.6, 14.8 to 31.2
+  100 indicators, during a change, to the ring: median 20.0, 15.8 to 32.5
+  100 indicators, during a change, to the wave: median 20.5, 13.5 to 28.3
+
+### webkit
+42c8d6a58
+  1 indicators, from rest, to the ring: median 0.0, 0.0 to 1.0
+  1 indicators, from rest, to the wave: median 0.0, 0.0 to 1.0
+  1 indicators, during a change, to the ring: median 0.0, 0.0 to 1.0
+  1 indicators, during a change, to the wave: median 0.0, 0.0 to 2.0
+  100 indicators, from rest, to the ring: median 9.0, 6.0 to 25.0
+  100 indicators, from rest, to the wave: median 9.0, 6.0 to 17.0
+  100 indicators, during a change, to the ring: median 7.0, 4.0 to 22.0
+  100 indicators, during a change, to the wave: median 6.0, 3.0 to 14.0
+62e3c9adf
+  1 indicators, from rest, to the ring: median 0.0, 0.0 to 1.0
+  1 indicators, from rest, to the wave: median 0.0, 0.0 to 1.0
+  1 indicators, during a change, to the ring: median 2.0, 1.0 to 3.0
+  1 indicators, during a change, to the wave: median 2.0, 1.0 to 3.0
+  100 indicators, from rest, to the ring: median 6.0, 3.0 to 24.0
+  100 indicators, from rest, to the wave: median 6.0, 5.0 to 18.0
+  100 indicators, during a change, to the ring: median 181.0, 141.0 to 204.0
+  100 indicators, during a change, to the wave: median 193.0, 144.0 to 241.0
+computed
+  1 indicators, from rest, to the ring: median 1.0, 0.0 to 2.0
+  1 indicators, from rest, to the wave: median 1.0, 0.0 to 1.0
+  1 indicators, during a change, to the ring: median 0.0, 0.0 to 1.0
+  1 indicators, during a change, to the wave: median 1.0, 0.0 to 1.0
+  100 indicators, from rest, to the ring: median 22.0, 19.0 to 52.0
+  100 indicators, from rest, to the wave: median 22.0, 14.0 to 32.0
+  100 indicators, during a change, to the ring: median 25.0, 15.0 to 33.0
+  100 indicators, during a change, to the wave: median 23.0, 16.0 to 37.0
+
+### firefox, first run
+42c8d6a58
+  1 indicators, from rest, to the ring: median 0.0, 0.0 to 1.0
+  1 indicators, from rest, to the wave: median 0.0, 0.0 to 2.0
+  1 indicators, during a change, to the ring: median 0.0, 0.0 to 1.0
+  1 indicators, during a change, to the wave: median 0.0, 0.0 to 1.0
+  100 indicators, from rest, to the ring: median 113.0, 88.0 to 149.0
+  100 indicators, from rest, to the wave: median 110.0, 96.0 to 208.0
+  100 indicators, during a change, to the ring: median 146.0, 95.0 to 171.0
+  100 indicators, during a change, to the wave: median 144.0, 115.0 to 222.0
+62e3c9adf
+  1 indicators, from rest, to the ring: median 1.0, 0.0 to 1.0
+  1 indicators, from rest, to the wave: median 1.0, 0.0 to 1.0
+  1 indicators, during a change, to the ring: median 2.0, 1.0 to 6.0
+  1 indicators, during a change, to the wave: median 2.0, 1.0 to 6.0
+  100 indicators, from rest, to the ring: median 90.0, 75.0 to 127.0
+  100 indicators, from rest, to the wave: median 92.0, 73.0 to 150.0
+  100 indicators, during a change, to the ring: median 578.0, 530.0 to 741.0
+  100 indicators, during a change, to the wave: median 79.0, 62.0 to 147.0
+computed
+  1 indicators, from rest, to the ring: median 1.0, 0.0 to 2.0
+  1 indicators, from rest, to the wave: median 1.0, 0.0 to 4.0
+  1 indicators, during a change, to the ring: median 1.0, 0.0 to 2.0
+  1 indicators, during a change, to the wave: median 1.0, 0.0 to 2.0
+  100 indicators, from rest, to the ring: median 141.0, 118.0 to 225.0
+  100 indicators, from rest, to the wave: median 140.0, 101.0 to 204.0
+  100 indicators, during a change, to the ring: median 153.0, 126.0 to 196.0
+  100 indicators, during a change, to the wave: median 147.0, 113.0 to 213.0
+
+### firefox, second run
+42c8d6a58
+  1 indicators, from rest, to the ring: median 0.0, 0.0 to 1.0
+  1 indicators, from rest, to the wave: median 1.0, 0.0 to 2.0
+  1 indicators, during a change, to the ring: median 0.0, 0.0 to 0.0
+  1 indicators, during a change, to the wave: median 0.0, 0.0 to 1.0
+  100 indicators, from rest, to the ring: median 65.0, 43.0 to 86.0
+  100 indicators, from rest, to the wave: median 63.0, 41.0 to 87.0
+  100 indicators, during a change, to the ring: median 72.0, 44.0 to 85.0
+  100 indicators, during a change, to the wave: median 53.0, 48.0 to 80.0
+62e3c9adf
+  1 indicators, from rest, to the ring: median 1.0, 0.0 to 2.0
+  1 indicators, from rest, to the wave: median 1.0, 0.0 to 2.0
+  1 indicators, during a change, to the ring: median 2.0, 1.0 to 3.0
+  1 indicators, during a change, to the wave: median 2.0, 1.0 to 3.0
+  100 indicators, from rest, to the ring: median 67.0, 50.0 to 97.0
+  100 indicators, from rest, to the wave: median 66.0, 45.0 to 101.0
+  100 indicators, during a change, to the ring: median 316.0, 62.0 to 782.0
+  100 indicators, during a change, to the wave: median 315.0, 37.0 to 487.0
+computed
+  1 indicators, from rest, to the ring: median 1.0, 0.0 to 1.0
+  1 indicators, from rest, to the wave: median 1.0, 0.0 to 2.0
+  1 indicators, during a change, to the ring: median 0.0, 0.0 to 1.0
+  1 indicators, during a change, to the wave: median 0.0, 0.0 to 1.0
+  100 indicators, from rest, to the ring: median 71.0, 52.0 to 100.0
+  100 indicators, from rest, to the wave: median 61.0, 45.0 to 76.0
+  100 indicators, during a change, to the ring: median 78.0, 51.0 to 110.0
+  100 indicators, during a change, to the wave: median 79.0, 47.0 to 102.0
+
+## Size, in Brotli bytes, each from its own build
+62e3c9adf: the entry 3960, complete 57662
+computed: the entry 4008, complete 57575

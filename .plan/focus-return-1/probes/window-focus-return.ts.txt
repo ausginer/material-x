@@ -1,0 +1,63 @@
+/* The architect's probe for #1191 and `repo:RD-152` property 6, 2026-12-28. build.mjs of ../../observations-13/probes bundles
+ * it in packages/material-x/tests/, and run.mjs there runs it with focus.py. The page drives itself. */
+import '../src/snackbar/snackbar.ts';
+import '../src/button/button.ts';
+import '../src/button/icon-button.ts';
+
+const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
+const log = (m: string) => fetch('/log', { method: 'POST', body: m });
+const x = (c: string) => fetch('/x?' + encodeURIComponent(c)).then(() => wait(200));
+const by = (id: string): any => document.getElementById(id);
+const name = (e: any) => (e ? e.id || e.localName : String(e));
+let left: string[] = [];
+document.addEventListener('focusout', (e: any) => {
+  left.push(name(e.target) + ' to ' + name(e.relatedTarget) + ', :focus ' + e.target.matches(':focus') + ', activeElement ' + name(document.activeElement));
+});
+
+const steps: Record<string, () => unknown> = {
+  Tab: () => x('key Tab'),
+  Escape: () => x('key Escape'),
+  window: async () => {
+    left = [];
+    await x('away');
+    const away = document.hasFocus();
+    await x('back');
+    await log('    window: hasFocus ' + away + ', then ' + document.hasFocus() + '; focusout ' + (left.join('; ') || 'none'));
+  },
+  events: () => ['focusout', 'focusin'].forEach((type) => by('action').dispatchEvent(new FocusEvent(type, { bubbles: true, composed: true }))),
+  'action.blur()': async () => {
+    left = [];
+    by('action').blur();
+    await log('    action.blur(): focusout ' + left.join('; '));
+  },
+  'action.focus()': () => by('action').focus(),
+  'close.focus()': () => by('close').focus(),
+  'after.focus()': () => by('after').focus(),
+  'after.blur()': () => by('after').blur(),
+};
+
+async function run(...names: string[]) {
+  document.body.innerHTML = '<button id=opener>Archive</button><mx-snackbar id=snackbar>Archived<mx-button id=action slot=action color=text>Undo</mx-button><mx-icon-button id=close slot=close aria-label=Close>x</mx-icon-button></mx-snackbar><button id=after>Next</button>';
+  await wait(200);
+  by('opener').focus();
+  by('snackbar').show();
+  await wait(100);
+  for (const step of names) await steps[step]!();
+  await log('  ' + names.join(', ') + ' | open ' + by('snackbar').open + ' | focus on ' + name(document.activeElement));
+}
+
+await customElements.whenDefined('mx-snackbar');
+await wait(1500);
+await log(navigator.userAgent);
+await x('click');
+await run('Tab', 'Escape');
+await run('Tab', 'window', 'Escape');
+await run('Tab', 'window', 'window', 'Escape');
+await run('Tab', 'window', 'Tab', 'Escape');
+await run('Tab', 'Tab', 'window', 'Escape');
+await run('window', 'Tab', 'Escape');
+await run('Tab', 'events', 'Escape');
+await run('Tab', 'action.blur()', 'action.focus()', 'Escape');
+await run('Tab', 'action.blur()', 'close.focus()', 'Escape');
+await run('Tab', 'after.focus()', 'after.blur()', 'action.focus()', 'Escape');
+await log('END');

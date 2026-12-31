@@ -1,0 +1,57 @@
+diff --git a/packages/vite-traits-plugin/tests/optimizer.node.test.ts b/packages/vite-traits-plugin/tests/optimizer.node.test.ts
+index 11b6fe2d3..d2abe6f87 100644
+--- a/packages/vite-traits-plugin/tests/optimizer.node.test.ts
++++ b/packages/vite-traits-plugin/tests/optimizer.node.test.ts
+@@ -1,4 +1,5 @@
+ import { mkdir, mkdtemp, rm, symlink, writeFile } from 'node:fs/promises';
++import type { AddressInfo } from 'node:net';
+ import { dirname, join } from 'node:path';
+ import { fileURLToPath, pathToFileURL } from 'node:url';
+ import {
+@@ -217,13 +218,18 @@ async function serve(
+     configFile: false,
+     customLogger,
+     plugins: [viteTraitsPlugin()],
+-    server: { host: '127.0.0.1', port: 0 },
+     ...config,
+   });
+   try {
+-    await server.listen();
++    const http = server.httpServer!;
++    await new Promise<void>((resolve, reject) => {
++      http.once('error', reject);
++      http.once('listening', resolve);
++      http.listen(0, '127.0.0.1');
++    });
++    const origin = `http://127.0.0.1:${(http.address() as AddressInfo).port}`;
+     const ask = async (path: string): Promise<Response> =>
+-      await fetch(new URL(path, server.resolvedUrls!.local[0]), {
++      await fetch(new URL(path, origin), {
+         headers: { accept: path === '/' ? 'text/html' : '*/*' },
+       });
+     const statuses: number[] = [];
+@@ -434,17 +440,18 @@ describe.each(CACHES)('a pre-bundled package with %s', (_, cache) => {
+     const copyOf = (name: string): string =>
+       entries.find(({ src }) => src === join(dir, 'node_modules/pkg', name))!
+         .file;
+-    const [trait, pkg] = (await Promise.all(
+-      [copyOf('named.js'), copyOf('index.js')].map(
+-        async (path) => await import(pathToFileURL(path).href),
+-      ),
+-    )) as ReadonlyArray<Readonly<{ Named: unknown }>>;
++    const trait: Readonly<{ Named: unknown }> = await import(
++      pathToFileURL(copyOf('named.js')).href
++    );
++    const pkg: Readonly<{ Named: unknown }> = await import(
++      pathToFileURL(copyOf('index.js')).href
++    );
+ 
+     expect([statuses, traitPaths(code)]).toEqual([
+       [200, 200, 200],
+       [copyOf('named.js').slice(dir.length)],
+     ]);
+-    expect(trait!.Named).toBe(pkg!.Named);
++    expect(trait.Named).toBe(pkg.Named);
+   });
+ 
+   it("should link a trait that the module of the package's tuple alias declares to the copy", async () => {

@@ -75,10 +75,6 @@
     margin-block: var(--_input-margin-block);
   }
 
-  .label {
-    anchor-name: --label;
-  }
-
   .notched-outline {
     --_notched-outline-border: var(--_outline-width) solid
       color-mix(
@@ -87,7 +83,6 @@
         transparent
       );
     --_notched-outline-border-radius: var(--_container-shape);
-    --_notched-outline-notch-padding: var(--_label-populated-padding);
     --_notched-outline-start-width: var(--_padding-inline-start);
     --_notched-outline-notch-scale: var(--_label-text-populated-scale);
     --_notched-outline-transition-easing: var(--_outline-transition-easing);
@@ -98,46 +93,23 @@
   }
 }
 
-:host(:dir(rtl)) {
-  --_label-translate-direction: -1;
+/*
+ * The outline's gap is as wide as the label's box and the padding on each side
+ * of it. A field without a label gives the outline neither, so its outline is
+ * closed in every state.
+ */
+:host(:state(outlined)):has(.label :has-slotted) {
+  .label {
+    anchor-name: --label;
+  }
+
+  .notched-outline {
+    --_notched-outline-notch-padding: var(--_label-populated-padding);
+  }
 }
 
-:host([outlined]:focus-within),
-:host([outlined]:state(populated)) {
-  --_notched-outline-notch-open: 1;
-
-  .label :has-slotted {
-    /*
-     * Since the populated label should be placed at the border of the text
-     * field, we have to do some sophisticated computations here.
-     *
-     * So, the idea, considering the schema on the top, is the following:
-     * - move label to the left edge of the field (x1 = -1 * (b + I + c)); no
-     * `o` here because border is _inside_ the padding (border-box).
-     * - move label back to where the notch is placed (x = x1 + b + e)
-     *
-     * So, the final formula is the following:
-     * x = b + e - b - I - c       | b is removed; let's reduce.
-     *
-     * x = e - I - c               | note that `I` could be 0 if there is no
-     *                             | leading icon.
-     *
-     * `translate` is physical, so in right-to-left text x has the opposite
-     * sign.
-     */
-    translate: calc(
-        var(--_label-translate-direction, 1) *
-          (
-            var(--_label-populated-padding) -
-              var(
-                --md-text-field-leading-icon-size,
-                var(--_leading-icon-size-actual, 0px)
-              ) -
-              var(--_leading-icon-gap, 0px)
-          )
-      )
-      calc(-1 * (var(--_placement-height) / 2) - var(--_outline-width-max));
-  }
+:host(:dir(rtl)) {
+  --_label-translate-direction: -1;
 }
 
 @media (forced-colors: active) {

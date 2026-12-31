@@ -1,0 +1,31 @@
+# The two unsound things in packages/vite-traits-plugin/tests/optimizer.node.test.ts, reviewer-8 and reviewer-9 of #988.
+# The architect, 2026-12-23, at b12929e29 in a separate worktree. Vite 8.4.0-beta.1, Vitest 5.1.0.
+# [now] is the file at b12929e29. [var] is the same with ../probes/rows-repaired.diff.txt. The plugin's source is the same.
+
+## Each port that Vite is about to bind is taken first (../probes/take-port.mjs.txt), the whole file
+[now]  30 of 31 rows fail, "Port ... is already in use". The one that passes starts no server.
+[var]  31 pass
+
+## The copy of the trait's module takes 300 ms to transform (../probes/slow-copy.config.ts.txt), the row on one instance
+## with both cacheDirs, 20 runs, four at once
+[now]  9 of 20 runs fail, each with "expected [Function Named] to be [Function Named]"
+[var]  0 of 20 runs fail
+
+## [var], the whole file
+alone                    31 pass
+60 runs, six at once     0 fail
+
+## [var], one of the two imports with "?second" after its URL, so that Vitest evaluates the module again
+the row on one instance fails with both cacheDirs, with the same message
+
+## Also tried
+Vite in middlewareMode on an HTTP server of the test: 4 rows fail, because Vite then answers a refused module with 404 and
+not with 500, and its web socket binds port 24678.
+
+## Read in the source
+Vite, httpServerStart: for port 0, getAvailableEphemeralPort binds a free port, closes it and gives its number. The server
+then binds that number, and throws "Port ... is already in use" when it can't. httpServer.listen(0) starts Vite's
+environments first too, because Vite wraps that method, and binds in one step.
+Vite's module runner: a module is fetched once per URL. The row's two imports ask for the trait's copy by a file: URL and by
+the path that the package's copy imports. Both requests start before the module has a transform, so the answer that comes
+second invalidates the module that the first one evaluated, and it is evaluated again.

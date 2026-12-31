@@ -1,0 +1,23 @@
+import { it, onTestFinished } from 'vitest';
+import { commands, server, userEvent } from 'vitest/browser';
+import '../../src/fab-menu/fab-menu.ts';
+import '../../src/icon/icon.ts';
+import '../../src/divider/divider.ts';
+import '../../src/button/button.ts';
+import { nextFrame } from '../browser.ts';
+import { TAB } from '../focus-indicator.ts';
+import { createWrapper } from '../wrapper.fixtures.ts';
+import { CORNER, partsOf, settle, stopAt, isOpen } from './fab-menu.fixtures.ts';
+import { deepActiveElement, hoverAway } from '../tooltip/tooltip.fixtures.ts';
+const out = (id: string, v: unknown) => { console.log('PROBE ' + server.browser + ' ' + id + ' ' + JSON.stringify(v)); };
+const wait = async (ms: number) => await new Promise((q) => { setTimeout(q, ms); });
+const I = (n: string, a = '') => '<mx-fab-menu-item ' + a + '>' + n + '</mx-fab-menu-item>';
+const deepAt = (x: number, y: number) => { let e = document.elementFromPoint(x, y); const path: string[] = []; while (e) { path.push(e.localName + (e.id ? '#' + e.id : '')); const n: Element | null = e.shadowRoot?.elementFromPoint(x, y) ?? null; if (!n || n === e) break; e = n; } return path.join('>'); };
+/* P4: a second opening in real time: the lowest opacity that each item is drawn with, and the frames. */
+for (const kind of ['own', 'passed on', 'fallback']) for (const pause of [0, 500, 900]) it('P4 ' + kind + pause, async () => {
+  const items = I('A') + I('Two') + I('Three'); const light = kind === 'passed on';
+  const w = createWrapper('<mx-fab-menu aria-label="A" size="large" style="' + CORNER + '">' + (kind === 'own' ? items : '<slot>' + (light ? '' : items) + '</slot>') + '</mx-fab-menu>', light ? items : ''); onTestFinished(() => { w.wrapper.remove(); });
+  await nextFrame(); await nextFrame(); const p = partsOf(w.find('mx-fab-menu'), w.findAll('mx-fab-menu-item'));
+  const run = async () => { p.fab.click(); const f: string[] = []; const t0 = performance.now(); while (performance.now() - t0 < 350) { await nextFrame(); f.push(p.buttons.map((e) => Number(getComputedStyle(e).opacity).toFixed(2)).join('/')); } return f.filter((v, i) => v !== f[i - 1]).slice(0, 8); };
+  const first = await run(); await wait(300); p.fab.click(); await wait(pause); out('P4 ' + kind + ' again after ' + pause, { first, again: await run() });
+});

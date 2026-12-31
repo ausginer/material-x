@@ -1,0 +1,41 @@
+import { files, run, load, err, say, ROOT, join, side, readdir, readFile, viteTraitsPlugin, type Host } from './harness.ts';
+const CORE = '@ydinjs/core/traits/composition.js';
+const H = "import { bound, compose, trait, type Composed } from '" + CORE + "';\n";
+// 1. declarations with dts
+{
+  const d = join(ROOT, 'dts');
+  await files(d, { 'package.json': '{"type":"module"}', 'foo.ts': H + "const Bound = bound<object>();\n@trait\nexport class A extends Bound {\n static make: string = 'a';\n describe(): string { return 'a'; }\n}\nclass Base {}\nconst FooBase: Composed<typeof Base, [typeof A]> = compose(Base);\n/** Foo */\nexport abstract class Foo extends FooBase {\n /** narrower */\n declare static make: 'a';\n /** d */\n declare describe: () => 'a';\n z: number = 1;\n abstract accessor q: string;\n}\n" });
+  try { await run('tsdown', join(d, 'foo.ts'), join(d, 'out'), { dts: true }); const fs = await readdir(join(d, 'out')); const f = fs.find((x) => x.endsWith('.d.mts') || x.endsWith('.d.ts'))!; say(side, 'DTS', (await readFile(join(d, 'out', f), 'utf8')).replace(/[\s\S]*?(?=\/\*\* Foo)/, '')); } catch (e) { say(side, 'DTS ERR', err(e)); }
+}
+// 2. diagnostic place
+{
+  const d = join(ROOT, 'place');
+  for (const [n, body] of [['getter', " x = 1;\n static get make(): readonly string[] { return []; }"], ['novalue', " x = 1;\n static make: readonly string[];"]] as const) for (const host of ['rolldown', 'vite'] as Host[]) {
+    const p = join(d, host + n);
+    await files(p, { 'package.json': '{"type":"module"}', 'foo.ts': H + "const Bound = bound<object>();\n@trait\nclass A extends Bound {\n static make: readonly string[] = ['a'];\n}\nclass Base {}\nconst FooBase: Composed<typeof Base, [typeof A]> = compose(Base);\nexport class Foo extends FooBase {\n" + body + "\n}\n" });
+    try { await run(host, join(p, 'foo.ts'), join(p, 'out')); say('PLACE none'); } catch (e: any) { const x = e.errors?.[0] ?? e; say(side, 'PLACE', host, n, x.loc, String(x.frame)); }
+  }
+}
+// 3. a built trait package in more forms
+const VALUES = { str: "string = 'pa'", num: 'number = 5', nul: 'string | null = null', arr: "readonly string[] = ['pa']", un: "string | undefined = undefined", big: 'bigint = 5n', neg: 'boolean = !0', long: "string = '" + 'x'.repeat(90) + "'" , obj: "Record<string, string> = { a: 'b' }", key: "string = Shared.k" };
+const consumer = (from: string, name = 'PA') => H + "import type { " + name + " } from '" + from + "';\nclass Base {}\nconst FooBase: Composed<typeof Base, [typeof " + name + "]> = compose(Base);\nexport class Foo extends FooBase {}\n";
+const traitSrc = (v: string) => "import { bound, trait } from '" + CORE + "';\nconst Shared = { k: 'sk' };\nconst Bound = bound<object>();\n@trait\nexport class PA extends Bound {\n static make: " + v + ";\n}\n";
+const dtsOf = (v: string) => "import type { Bound as B } from '" + CORE + "';\ndeclare const Bound: B<object>;\nexport declare class PA extends Bound {\n static make: " + v.replace(/ = [\s\S]*/, '') + ";\n}\n";
+const results: Record<string, string> = {};
+async function attempt(label: string, f: () => Promise<unknown>) { let r; try { r = 'OK ' + JSON.stringify(await f(), (_k, v) => typeof v === 'bigint' ? v + 'n' : v === undefined ? 'undef' : v); } catch (e) { r = 'ERR ' + err(e).split('\n')[0]; } say(side, label, '|', r); }
+for (const host of ['rolldown', 'tsdown', 'vite'] as Host[]) for (const minify of [false, true]) for (const layout of ['single', 'chunk', 'barrel']) for (const [vn, v] of Object.entries(VALUES)) {
+  if ((minify || layout !== 'single') && !['str', 'nul', 'arr'].includes(vn)) continue;
+  const d = join(ROOT, ['pk', host, minify ? 'min' : 'raw', layout, vn].join('-'));
+  await attempt(['built', host, minify ? 'min' : 'raw', layout, vn].join(' '), async () => {
+    await files(d, { 'package.json': '{"type":"module"}', 't/pa.ts': traitSrc(v), 't/a.ts': "export * from './pa.ts';\nexport const a = 1;\n", 't/b.ts': "import { PA } from './pa.ts';\nexport const b = () => PA;\n", 't/barrel.ts': "export { PA } from './pa.ts';\n" });
+    const input = layout === 'single' ? join(d, 't/pa.ts') : layout === 'barrel' ? join(d, 't/barrel.ts') : { a: join(d, 't/a.ts'), b: join(d, 't/b.ts') };
+    await run(host, input, join(d, 'node_modules/pkg'), { minify });
+    const built = await readdir(join(d, 'node_modules/pkg'));
+    let entry = built.filter((x) => /js$/.test(x)); let target = entry.length === 1 ? entry[0]! : undefined;
+    if (!target) for (const x of entry) if (/class/.test(await readFile(join(d, 'node_modules/pkg', x), 'utf8'))) target = x;
+    await files(d, { 'node_modules/pkg/package.json': JSON.stringify({ name: 'pkg', version: '1.0.0', type: 'module', exports: { '.': { types: './index.d.ts', default: './' + target } } }), 'node_modules/pkg/index.d.ts': dtsOf(v), 'l/foo.ts': consumer('pkg') });
+    await run('rolldown', join(d, 'l/foo.ts'), join(d, 'l/out'));
+    const first = (await load(join(d, 'l/out'))).Foo.make;
+    return first;
+  });
+}

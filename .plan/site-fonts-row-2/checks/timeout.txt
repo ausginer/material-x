@@ -1,0 +1,76 @@
+FN7's row in WebKit at cf145726f: where a run stops that times out. Read by the architect on 2026-12-24, in the development container.
+Each run is a process and a browser of its own, on the built site, with row.config.mjs of site-fonts-row-1 and DEBUG=pw:api,pw:browser.
+
+The runs
+  the row            35, of which 33 passed and 2 timed out ("Test timed out in 30000ms")
+  the control         2, of which 1 passed and 1 timed out in the same way
+  The control is the row with the recommended repair alone: its timers aren't held, and it takes no screenshot.
+  33 of the row's runs came first, on 10 of the 12 cores. Then the row and the control ran in turn, on all 12.
+
+The machine
+  Load averages of 68 to 109, from other sessions' work and 38 busy loops that load.sh had left on two cores until 12:30:03.
+  At 12:36: swap full (8191 of 8191 MB), 50 to 60 runnable tasks on 12 cores, and in the last minute at least one task
+  waited for memory for 37 % of the time (/proc/pressure/memory, some avg60).
+
+The three timeouts, by Playwright's calls
+  A. the row, before its first screenshot. The browser and its page took 14 s, and one read in waitForFonts 16 s:
+    12:30:22.044 pw:api => browserType.launch started
+    12:30:26.770 pw:api <= browserType.launch succeeded
+    12:30:29.005 pw:api => browserContext.newPage started
+    12:30:36.263 pw:api <= browserContext.newPage succeeded
+    12:30:36.791 pw:api => page.goto started
+    12:30:37.353 pw:api <= page.goto succeeded
+    12:30:37.389 pw:api => page.evaluate started
+    12:30:38.428 pw:api <= page.evaluate succeeded
+    12:30:38.524 pw:api => page.evaluate started
+    12:30:54.794 pw:api <= page.evaluate succeeded
+    12:30:54.849 pw:api => page.evaluate started
+    12:30:56.861 pw:api => browser.close started
+    12:30:56.862 pw:browser  <gracefully close start>
+    12:30:56.948 pw:api <= page.evaluate failed
+    12:30:57.000 pw:api => browserContext.close started
+    12:31:01.215 pw:browser  <process did exit: exitCode=0, signal=null>
+    12:31:01.242 pw:api <= browserContext.close failed
+    12:31:01.245 pw:browser  <gracefully close end>
+    12:31:01.252 pw:api <= browser.close succeeded
+  B. the control, in a read of waitForFonts. The browser didn't close, and Playwright killed it 30 s later:
+    12:32:27.820 pw:api <= page.evaluate succeeded
+    12:32:27.886 pw:api => page.evaluate started
+    12:32:27.998 pw:api <= page.evaluate succeeded
+    12:32:28.061 pw:api => page.evaluate started
+    12:32:42.293 pw:api => browser.close started
+    12:32:42.452 pw:browser  <gracefully close start>
+    12:32:43.965 pw:api <= page.evaluate failed
+    12:32:44.251 pw:api => browserContext.close started
+    12:33:12.454 pw:browser  <kill>
+    12:33:12.522 pw:browser  <will force kill>
+    12:33:13.435 pw:browser  <process did exit: exitCode=null, signal=SIGKILL>
+    12:33:14.038 pw:api <= browserContext.close failed
+    12:33:14.291 pw:browser  <gracefully close end>
+    12:33:14.292 pw:api <= browser.close succeeded
+  C. the row, in its first screenshot, which took more than the poll's 10 s. The browser was killed 30 s later:
+    12:34:23.090 pw:api <= page.evaluate succeeded
+    12:34:23.152 pw:api => page.evaluate started
+    12:34:27.028 pw:api <= page.evaluate succeeded
+    12:34:27.060 pw:api => page.screenshot started
+    12:34:37.152 pw:api => browserContext.close started
+    12:34:39.598 pw:api => browser.close started
+    12:34:39.647 pw:browser  <gracefully close start>
+    12:34:40.663 pw:api <= page.screenshot failed
+    12:34:40.859 pw:api <= browserContext.close succeeded
+    12:35:09.665 pw:browser  <kill>
+    12:35:09.665 pw:browser  <will force kill>
+    12:35:09.969 pw:browser  <process did exit: exitCode=0, signal=null>
+    12:35:10.030 pw:browser  <gracefully close end>
+    12:35:10.033 pw:api <= browser.close succeeded
+
+What they say
+  The timeout needs neither the held timers nor the screenshot: A and B stopped before a screenshot, and B has neither.
+  B and C have the sign of the implementer's timeout, 30 s and then 30 s more, which are Playwright's limit on closing the browser.
+  In A the browser was slow and answered. In B and C it didn't answer within the row's time.
+  The implementer's run has no trace, so that it had this cause is concluded and not read.
+
+The row's own time
+  In the 33 runs that passed: 3.6 to 15.9 s from the page's context to the browser's close, with 0.9 to 3.8 s for the slowest screenshot.
+  In CI, run 51391978027: 1707 ms in webkit, 777 ms in firefox, 672 ms in chromium. The limit is 30 s.
+  In 6 of the 35 runs the first read of the list wasn't complete, and the second was.

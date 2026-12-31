@@ -1,0 +1,22 @@
+##### node spring-start.mjs chromium, with packages/core at c0c661a77
+== chromium 158.0.8127.18, headless
+nothing beside it, fill forwards: 0 of 40 starts have a frame at the style's own value
+nothing beside it, fill forwards, a first frame of 30ms: 0 of 40 starts have a frame at the style's own value
+an opacity transition starts, fill forwards: 0 of 40 starts have a frame at the style's own value
+an opacity transition starts, fill forwards, a first frame of 30ms: 0 of 40 starts have a frame at the style's own value
+another element scrolls, an opacity transition starts, fill forwards: 3 of 40 starts have a frame at the style's own value
+  value, current time, width: 1.00 0ms 300px, 0.00 -0.02400002240676713ms 100px, 0.91 16.64399997760313ms 282px, 0.71 33.34399997758908ms 241px, 0.47 50.009999977589814ms 195px, 0.26 66.67599997759055ms 152px
+  value, current time, width: 1.00 0ms 300px, 0.00 -0.004000063057674197ms 100px, 0.91 16.695999936942485ms 282px, 0.71 33.36199993694322ms 241px, 0.47 50.02799993694396ms 194px, 0.26 66.69599993693964ms 152px
+another element scrolls, an opacity transition starts, fill forwards, a first frame of 30ms: 0 of 40 starts have a frame at the style's own value
+another element scrolls, a scroll-driven animation of an opacity starts, fill forwards: 0 of 40 starts have a frame at the style's own value
+another element scrolls, a scroll-driven animation of an opacity starts, fill forwards, a first frame of 30ms: 0 of 40 starts have a frame at the style's own value
+a scroll-driven animation of an opacity starts, an opacity transition starts, fill forwards: 0 of 40 starts have a frame at the style's own value
+a scroll-driven animation of an opacity starts, an opacity transition starts, fill forwards, a first frame of 30ms: 0 of 40 starts have a frame at the style's own value
+another element scrolls, a scroll-driven animation of an opacity starts, an opacity transition starts, fill forwards: 2 of 40 starts have a frame at the style's own value
+  value, current time, width: 1.00 0ms 300px, 0.00 -0.03400005627440805ms 100px, 0.91 16.73399994373881ms 282px, 0.70 33.399999943725334ms 241px, 0.47 50.06599994374028ms 194px, 0.26 66.7319999437268ms 152px
+  value, current time, width: 1.00 0ms 300px, 0.00 -0.00800001154743768ms 100px, 0.91 16.69199998843851ms 282px, 0.70 33.39199998845288ms 241px, 0.47 50.057999988439406ms 194px, 0.26 66.72399998845435ms 152px
+another element scrolls, a scroll-driven animation of an opacity starts, an opacity transition starts, fill forwards, a first frame of 30ms: 3 of 40 starts have a frame at the style's own value
+  value, current time, width: 1.00 0ms 300px, 0.00 -0.015999995014226442ms 100px, 0.91 16.65200000499567ms 282px, 0.71 33.35200000498162ms 241px, 0.47 50.05200000499599ms 194px, 0.26 66.75200000498194ms 152px
+  value, current time, width: 1.00 0ms 300px, 0.00 -0.02799997369606899ms 100px, 0.91 16.640000026313828ms 282px, 0.71 33.340000026299776ms 241px, 0.47 50.04000002631415ms 194px, 0.26 66.70600002630067ms 152px
+another element scrolls, a scroll-driven animation of an opacity starts, an opacity transition starts, fill both: 0 of 40 starts have a frame at the style's own value
+another element scrolls, a scroll-driven animation of an opacity starts, an opacity transition starts, fill both, a first frame of 30ms: 0 of 40 starts have a frame at the style's own value

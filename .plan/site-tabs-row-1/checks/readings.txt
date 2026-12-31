@@ -1,0 +1,87 @@
+What the row "CC4: the section bar > should draw no tab while the page of #tokens stalls inside the section bar's script, and then as selected only the tab of the section shown, with the script refused" reads.
+Read on 2026-12-24 in the development container (12 cores, shared with other sessions, load average 19 to 27), in Playwright's Firefox 159.0, Chromium 158.0.8127.18 and WebKit 27.2, one engine at a time.
+The probe is ../probes/stall.ts.txt. It copies the row's server, recorder and filter, and doesn't run the row itself. It uses packages/site/tests/support/serve.ts of main, last changed by b23549615.
+The build is the one of slot r on 2026-12-24, whose code is 014c5a6e0. The page's template and the section bar's script there are main's at 6b64f4e93.
+
+Fields: "wrong" counts the frames that the row refuses: the first section isn't parsed, and the tabs are drawn. "ranInWrong" counts those in which the script had run, by the hold's sheet, which the script disables. "drawnBeforeState" counts the frames that draw the tabs while history.state is null, which the script sets in the same run. "drawn" is the tab drawn as selected. "nodes" is the count of elements, and of .component-body's children. "inside" counts the frames that the row calls "inside" and in which the script hadn't run.
+
+======================================================================
+1. The failure in CI
+======================================================================
+Run 51602342923, attempt 1, pull_request, 4009d6d8e, job firefox (159494215393), the one failed row of the job.
+AssertionError: expected [ { loading: true, …(5) }, …(59) ] to deeply equal []
+Each of the 60 frames:
+  { bar: true, current: ["#tokens"], drawn: ["#tokens"], loading: true, shown: [], stage: "inside" }
+The build marks #playground, and only the script marks #tokens. So the script had run in each of the 60.
+Its time, beside the five rows of the same loop in the same job:
+  bare address, held     3658ms   passed
+  #tokens,      held     2620ms   passed
+  bare address, refused  2479ms   passed
+  #tokens,      refused  3536ms   FAILED
+  bare address, served   3225ms   passed
+  #tokens,      served   3553ms   passed
+The chromium and webkit jobs of the run passed all six.
+
+======================================================================
+2. The state, made: one more cut of the HTML right after the script's end tag, and 1000 ms there
+   and the page without the hold's rule, with the row's own cut
+======================================================================
+node stall.ts <engine> after 2 1 <hash>, and own with the rule taken out of the page
+{"engine":"chromium","version":"158.0.8127.18","mode":"after","hash":"#tokens","loads":2,"cores":12,"rest":573414,"failed":2,"drawnBeforeRun":0,"drawnBeforeState":0}
+{"wrong":60,"span":982,"drawnBeforeState":0,"ranInWrong":60,"drawnBeforeRun":0,"drawn":"#tokens","nodes":"215/7","inside":48}
+{"wrong":61,"span":999,"drawnBeforeState":0,"ranInWrong":61,"drawnBeforeRun":0,"drawn":"#tokens","nodes":"215/7","inside":46}
+without the hold:
+{"engine":"chromium","version":"158.0.8127.18","mode":"own","hash":"#tokens","loads":2,"cores":12,"rest":573414,"failed":2,"drawnBeforeRun":105,"drawnBeforeState":105}
+{"wrong":52,"span":843,"drawnBeforeState":52,"ranInWrong":0,"drawnBeforeRun":52,"drawn":"#playground","nodes":"215/7","inside":52}
+{"wrong":53,"span":855,"drawnBeforeState":53,"ranInWrong":0,"drawnBeforeRun":53,"drawn":"#playground","nodes":"215/7","inside":53}
+
+{"engine":"chromium","version":"158.0.8127.18","mode":"after","hash":"","loads":2,"cores":12,"rest":573414,"failed":2,"drawnBeforeRun":0,"drawnBeforeState":0}
+{"wrong":60,"span":987,"drawnBeforeState":0,"ranInWrong":60,"drawnBeforeRun":0,"drawn":"#playground","nodes":"215/7","inside":56}
+{"wrong":61,"span":999,"drawnBeforeState":0,"ranInWrong":61,"drawnBeforeRun":0,"drawn":"#playground","nodes":"215/7","inside":55}
+without the hold:
+{"engine":"chromium","version":"158.0.8127.18","mode":"own","hash":"","loads":2,"cores":12,"rest":573414,"failed":2,"drawnBeforeRun":112,"drawnBeforeState":112}
+{"wrong":55,"span":908,"drawnBeforeState":55,"ranInWrong":0,"drawnBeforeRun":55,"drawn":"#playground","nodes":"215/7","inside":55}
+{"wrong":57,"span":913,"drawnBeforeState":57,"ranInWrong":0,"drawnBeforeRun":57,"drawn":"#playground","nodes":"215/7","inside":57}
+
+{"engine":"firefox","version":"159.0","mode":"after","hash":"#tokens","loads":2,"cores":12,"rest":573414,"failed":2,"drawnBeforeRun":0,"drawnBeforeState":0}
+{"wrong":60,"span":983,"drawnBeforeState":0,"ranInWrong":60,"drawnBeforeRun":0,"drawn":"#tokens","nodes":"215/7","inside":40}
+{"wrong":61,"span":999,"drawnBeforeState":0,"ranInWrong":61,"drawnBeforeRun":0,"drawn":"#tokens","nodes":"215/7","inside":54}
+without the hold:
+{"engine":"firefox","version":"159.0","mode":"own","hash":"#tokens","loads":2,"cores":12,"rest":573414,"failed":2,"drawnBeforeRun":62,"drawnBeforeState":62}
+{"wrong":17,"span":281,"drawnBeforeState":17,"ranInWrong":0,"drawnBeforeRun":17,"drawn":"#playground","nodes":"215/7","inside":18}
+{"wrong":45,"span":749,"drawnBeforeState":45,"ranInWrong":0,"drawnBeforeRun":45,"drawn":"#playground","nodes":"215/7","inside":46}
+
+{"engine":"firefox","version":"159.0","mode":"after","hash":"","loads":2,"cores":12,"rest":573414,"failed":2,"drawnBeforeRun":0,"drawnBeforeState":0}
+{"wrong":61,"span":1025,"drawnBeforeState":0,"ranInWrong":61,"drawnBeforeRun":0,"drawn":"#playground","nodes":"215/7","inside":13}
+{"wrong":61,"span":1000,"drawnBeforeState":0,"ranInWrong":61,"drawnBeforeRun":0,"drawn":"#playground","nodes":"215/7","inside":47}
+without the hold:
+{"engine":"firefox","version":"159.0","mode":"own","hash":"","loads":2,"cores":12,"rest":573414,"failed":2,"drawnBeforeRun":98,"drawnBeforeState":98}
+{"wrong":53,"span":882,"drawnBeforeState":53,"ranInWrong":0,"drawnBeforeRun":53,"drawn":"#playground","nodes":"215/7","inside":54}
+{"wrong":45,"span":750,"drawnBeforeState":45,"ranInWrong":0,"drawnBeforeRun":45,"drawn":"#playground","nodes":"215/7","inside":46}
+
+{"engine":"webkit","version":"27.2","mode":"after","hash":"#tokens","loads":2,"cores":12,"rest":573414,"failed":2,"drawnBeforeRun":0,"drawnBeforeState":0}
+{"wrong":61,"span":959,"drawnBeforeState":0,"ranInWrong":61,"drawnBeforeRun":0,"drawn":"#tokens","nodes":"215/7","inside":45}
+{"wrong":60,"span":953,"drawnBeforeState":0,"ranInWrong":60,"drawnBeforeRun":0,"drawn":"#tokens","nodes":"215/7","inside":48}
+without the hold:
+{"engine":"webkit","version":"27.2","mode":"own","hash":"#tokens","loads":2,"cores":12,"rest":573414,"failed":2,"drawnBeforeRun":89,"drawnBeforeState":89}
+{"wrong":43,"span":744,"drawnBeforeState":43,"ranInWrong":0,"drawnBeforeRun":43,"drawn":"#playground","nodes":"215/7","inside":43}
+{"wrong":46,"span":819,"drawnBeforeState":46,"ranInWrong":0,"drawnBeforeRun":46,"drawn":"#playground","nodes":"215/7","inside":46}
+
+{"engine":"webkit","version":"27.2","mode":"after","hash":"","loads":2,"cores":12,"rest":573414,"failed":2,"drawnBeforeRun":0,"drawnBeforeState":0}
+{"wrong":62,"span":972,"drawnBeforeState":0,"ranInWrong":62,"drawnBeforeRun":0,"drawn":"#playground","nodes":"215/7","inside":46}
+{"wrong":60,"span":949,"drawnBeforeState":0,"ranInWrong":60,"drawnBeforeRun":0,"drawn":"#playground","nodes":"215/7","inside":45}
+without the hold:
+{"engine":"webkit","version":"27.2","mode":"own","hash":"","loads":2,"cores":12,"rest":573414,"failed":2,"drawnBeforeRun":96,"drawnBeforeState":96}
+{"wrong":48,"span":847,"drawnBeforeState":48,"ranInWrong":0,"drawnBeforeRun":48,"drawn":"#playground","nodes":"215/7","inside":48}
+{"wrong":48,"span":824,"drawnBeforeState":48,"ranInWrong":0,"drawnBeforeRun":48,"drawn":"#playground","nodes":"215/7","inside":48}
+
+======================================================================
+3. The state without the extra cut, in Firefox: the row's own cut, #tokens, the scripts refused
+======================================================================
+60 loads, 4 at a time: none has a frame that the row refuses.
+320 loads, 8 at a time: 2 have one, each a single frame:
+{"wrong":1,"span":0,"ranInWrong":1,"drawnBeforeRun":0,"drawn":"#tokens","nodes":"215/7","inside":1}
+{"wrong":1,"span":0,"ranInWrong":1,"drawnBeforeRun":0,"drawn":"#tokens","nodes":"215/7","inside":1}
+120 loads, 2 at a time: none.
+In all 500, no frame draws the tabs before the script has run.
+The length in CI, 60 frames, wasn't met.

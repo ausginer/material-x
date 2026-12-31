@@ -6,7 +6,7 @@ import {
   DRAG_CONSUMER,
   DRAG_NODE_BUILD,
   DRAG_SHIPPED_BROWSER_TESTS,
-} from '../../.scripts/vitest-config.ts';
+} from '../../.scripts/vitest/vitest-config.ts';
 import { dragBrowserCommands } from './tests/support/commands.node.ts';
 
 const config: UserConfigFnObject = defineConfig(() =>

@@ -1,0 +1,127 @@
+# probes/error-places.ts.txt on the unit's code, slot n, 2026-12-22, Node v26.13.1
+
+## type, component's module
+build: trait-flattener (static-kind): Base.names is declared as a tuple, which doesn't merge
+  id <dir>/consumer.ts, pos 140, loc undefined
+dev: trait-flattener (static-kind): Base.names is declared as a tuple, which doesn't merge
+  id <dir>/consumer.ts, pos 140, loc {"file":"<dir>/consumer.ts","line":4,"column":2}
+2  |  import type { Named } from './named.ts';
+3  |  class Base {
+4  |    static readonly names: readonly ['a'] = ['a'];
+   |    ^
+5  |  }
+6  |  const B: Composed<typeof Base, [typeof Named]> = compose(Base);
+
+## value, component's module
+build: trait-flattener (static-kind): Base.names has a value whose kind can't be read
+  id <dir>/consumer.ts, pos 140, loc undefined
+dev: trait-flattener (static-kind): Base.names has a value whose kind can't be read
+  id <dir>/consumer.ts, pos 140, loc {"file":"<dir>/consumer.ts","line":4,"column":2}
+2  |  import type { Named } from './named.ts';
+3  |  class Base {
+4  |    static readonly names = new Map();
+   |    ^
+5  |  }
+6  |  const B: Composed<typeof Base, [typeof Named]> = compose(Base);
+
+## type, component's module, after an accessor and a macro
+build: trait-flattener (static-kind): Base.names is declared as a tuple, which doesn't merge
+  id <dir>/consumer.ts, pos 682, loc undefined
+dev: trait-flattener (static-kind): Base.names is declared as a tuple, which doesn't merge
+  id <dir>/consumer.ts, pos 682, loc {"file":"<dir>/consumer.ts","line":12,"column":2}
+16 |  2,
+17 |  ].length); }
+18 |    static readonly names: readonly ['a'] = ['a'];
+   |    ^
+19 |  }
+20 |  const B: Composed<typeof Base, [typeof Named]> = compose(Base);
+
+## control: trait's member, component's module, after an accessor and a macro
+build: trait-flattener (trait-member): Bad: a trait has no static block
+  id <dir>/consumer.ts, pos 707, loc undefined
+dev: trait-flattener (trait-member): Bad: a trait has no static block
+  id <dir>/consumer.ts, pos 707, loc {"file":"<dir>/consumer.ts","line":13,"column":2}
+17 |  2,
+18 |  ].length); }
+19 |    static {}
+   |    ^
+20 |  }
+21 |  class Base {}
+
+## type, other module
+build: trait-flattener (static-kind): Base.names is declared as a tuple, which doesn't merge, at <dir>/base.ts:2:3
+  id <dir>/consumer.ts, pos undefined, loc undefined
+dev: trait-flattener (static-kind): Base.names is declared as a tuple, which doesn't merge, at <dir>/base.ts:2:3
+  id <dir>/consumer.ts, pos undefined, loc undefined
+
+## value, other module
+build: trait-flattener (static-kind): Base.names has a value whose kind can't be read, at <dir>/base.ts:2:3
+  id <dir>/consumer.ts, pos undefined, loc undefined
+dev: trait-flattener (static-kind): Base.names has a value whose kind can't be read, at <dir>/base.ts:2:3
+  id <dir>/consumer.ts, pos undefined, loc undefined
+
+## type, other module, after an accessor and a macro
+build: trait-flattener (static-kind): Base.names is declared as a tuple, which doesn't merge, at <dir>/base.ts:11:3
+  id <dir>/consumer.ts, pos undefined, loc undefined
+dev: trait-flattener (static-kind): Base.names is declared as a tuple, which doesn't merge, at <dir>/base.ts:11:3
+  id <dir>/consumer.ts, pos undefined, loc undefined
+
+## type, Root
+build: trait-flattener (static-kind): Root.names is declared as a tuple, which doesn't merge, at <dir>/root.ts:2:3
+  id <dir>/consumer.ts, pos undefined, loc undefined
+dev: trait-flattener (static-kind): Root.names is declared as a tuple, which doesn't merge, at <dir>/root.ts:2:3
+  id <dir>/consumer.ts, pos undefined, loc undefined
+
+## type, the base is imported under another name
+build: trait-flattener (static-kind): Widget.names is declared as a tuple, which doesn't merge, at <dir>/base.ts:2:3
+  id <dir>/consumer.ts, pos undefined, loc undefined
+dev: trait-flattener (static-kind): Widget.names is declared as a tuple, which doesn't merge, at <dir>/base.ts:2:3
+  id <dir>/consumer.ts, pos undefined, loc undefined
+
+## type, built base with its field
+build: trait-flattener (static-kind): Base.names is declared as a tuple, which doesn't merge, at <dir>/base.d.ts:4:3
+  id <dir>/consumer.ts, pos undefined, loc undefined
+dev: trait-flattener (static-kind): Base.names is declared as a tuple, which doesn't merge, at <dir>/base.d.ts:4:3
+  id <dir>/consumer.ts, pos undefined, loc undefined
+
+## type, built base whose field is an assignment
+build: trait-flattener (static-kind): Base.names is declared as a tuple, which doesn't merge, at <dir>/base.d.ts:2:3
+  id <dir>/consumer.ts, pos undefined, loc undefined
+dev: trait-flattener (static-kind): Base.names is declared as a tuple, which doesn't merge, at <dir>/base.d.ts:2:3
+  id <dir>/consumer.ts, pos undefined, loc undefined
+
+## value, built base with no declarations
+build: trait-flattener (static-kind): Base.names has a value whose kind can't be read, at <dir>/base.js:2:3
+  id <dir>/consumer.ts, pos undefined, loc undefined
+dev: trait-flattener (static-kind): Base.names has a value whose kind can't be read, at <dir>/base.js:2:3
+  id <dir>/consumer.ts, pos undefined, loc undefined
+
+## type, an alias of a third module
+build: trait-flattener (static-kind): Base.names is declared as a tuple, which doesn't merge, at <dir>/base.ts:3:3
+  id <dir>/consumer.ts, pos undefined, loc undefined
+dev: trait-flattener (static-kind): Base.names is declared as a tuple, which doesn't merge, at <dir>/base.ts:3:3
+  id <dir>/consumer.ts, pos undefined, loc undefined
+
+## control: unreadable chain
+build: trait-flattener (static-kind): Base.names: the base's class chain can't be read to find its kind
+  id <dir>/consumer.ts, pos 167, loc undefined
+dev: trait-flattener (static-kind): Base.names: the base's class chain can't be read to find its kind
+  id <dir>/consumer.ts, pos 167, loc {"file":"<dir>/consumer.ts","line":4,"column":6}
+2  |  import type { Named } from './named.ts';
+3  |  const Base = (globalThis as any).X;
+4  |  const B: Composed<typeof Base, [typeof Named]> = compose(Base);
+   |        ^
+5  |  export class C extends B {}
+6  |  // A comment.
+
+## control: mismatch
+build: trait-flattener (static-kind-mismatch): names is simple in the base Base and array in Named
+  id <dir>/consumer.ts, pos 166, loc undefined
+dev: trait-flattener (static-kind-mismatch): names is simple in the base Base and array in Named
+  id <dir>/consumer.ts, pos 166, loc {"file":"<dir>/consumer.ts","line":5,"column":6}
+3  |  import { Base } from './base.ts';
+4  |
+5  |  const B: Composed<typeof Base, [typeof Named]> = compose(Base);
+   |        ^
+6  |  export class C extends B {}
+7  |  // A comment.

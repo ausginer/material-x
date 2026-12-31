@@ -1,0 +1,80 @@
+What a FAB draws on focus, hover and press: readings by the architect, 2026-12-26
+
+At 1e6a905ef, without a patch, in Playwright's Chromium, Firefox and WebKit. The probe is
+probes/fab-states.browser.test.ts.txt.
+
+"level" is the computed elevation, in the store's DIPS: level 1 is 1, level 2 is 3, level 3
+is 6 and level 4 is 8. "layer" is the computed opacity of the state layer. Focus is by Tab,
+with the pointer away. Hover and press are by the mouse. The press wave isn't in "layer".
+
+The sets md.comp.fab.<color> and md.comp.extended-fab.<color> give 8 hovered, 6 focused and 6
+pressed, and a focused state layer of 0.1, in each color and each container color.
+
+PROBE chromium mx-fab tertiary {"rest":"level 6, layer 0","focused":"level 6, layer 0","hovered":"level 8, layer 0.08","pressed":"level 8, layer 0.08"}
+PROBE chromium mx-fab tertiary extended="open" {"rest":"level 6, layer 0","focused":"level 6, layer 0","hovered":"level 8, layer 0.08","pressed":"level 8, layer 0.08"}
+PROBE chromium mx-fab tertiary tonal {"rest":"level 6, layer 0","focused":"level 6, layer 0","hovered":"level 8, layer 0.08","pressed":"level 8, layer 0.08"}
+PROBE chromium mx-fab tertiary tonal extended="open" {"rest":"level 6, layer 0","focused":"level 6, layer 0","hovered":"level 8, layer 0.08","pressed":"level 8, layer 0.08"}
+PROBE chromium mx-fab primary {"rest":"level 6, layer 0","focused":"level 6, layer 0","hovered":"level 8, layer 0.08","pressed":"level 8, layer 0.08"}
+PROBE chromium mx-fab primary extended="open" {"rest":"level 6, layer 0","focused":"level 6, layer 0","hovered":"level 8, layer 0.08","pressed":"level 8, layer 0.08"}
+PROBE chromium mx-fab primary tonal {"rest":"level 6, layer 0","focused":"level 6, layer 0","hovered":"level 8, layer 0.08","pressed":"level 8, layer 0.08"}
+PROBE chromium mx-fab primary tonal extended="open" {"rest":"level 6, layer 0","focused":"level 6, layer 0","hovered":"level 8, layer 0.08","pressed":"level 8, layer 0.08"}
+PROBE chromium mx-fab secondary {"rest":"level 6, layer 0","focused":"level 6, layer 0","hovered":"level 8, layer 0.08","pressed":"level 8, layer 0.08"}
+PROBE chromium mx-fab secondary extended="open" {"rest":"level 6, layer 0","focused":"level 6, layer 0","hovered":"level 8, layer 0.08","pressed":"level 8, layer 0.08"}
+PROBE chromium mx-fab secondary tonal {"rest":"level 6, layer 0","focused":"level 6, layer 0","hovered":"level 8, layer 0.08","pressed":"level 8, layer 0.08"}
+PROBE chromium mx-fab secondary tonal extended="open" {"rest":"level 6, layer 0","focused":"level 6, layer 0","hovered":"level 8, layer 0.08","pressed":"level 8, layer 0.08"}
+PROBE chromium mx-link-fab {"rest":"level 6, layer 0","focused":"level 6, layer 0","hovered":"level 8, layer 0.08","pressed":"level 8, layer 0.08"}
+PROBE chromium mx-fab in a toolbar {"rest":"level 1, layer 0","focused":"level 1, layer 0","hovered":"level 1, layer 0.08","pressed":"level 1, layer 0.08"}
+PROBE chromium mx-button {"rest":"level 0, layer 0","focused":"level 0, layer 0.1","hovered":"level 0, layer 0.08","pressed":"level 0, layer 0.08"}
+PROBE chromium mx-button elevated {"rest":"level 1, layer 0","focused":"level 1, layer 0.1","hovered":"level 3, layer 0.08","pressed":"level 1, layer 0.08"}
+PROBE chromium mx-button-card {"rest":"level 0, layer 0","focused":"level 0, layer 0.1","hovered":"level 1, layer 0.08","pressed":"level 0, layer 0.1"}
+PROBE chromium mx-button-card elevated {"rest":"level 0, layer 0","focused":"level 0, layer 0.1","hovered":"level 1, layer 0.08","pressed":"level 0, layer 0.1"}
+PROBE chromium mx-button-card variant {"rest":"level 1, layer 0","focused":"level 1, layer 0.1","hovered":"level 3, layer 0.08","pressed":"level 1, layer 0.1"}
+PROBE chromium mx-assist-chip {"rest":"level 0, layer 0","focused":"level 0, layer 0.1","hovered":"level 0, layer 0.08","pressed":"level 0, layer 0.1"}
+PROBE chromium mx-assist-chip elevated {"rest":"level 1, layer 0","focused":"level 1, layer 0.1","hovered":"level 3, layer 0.08","pressed":"level 1, layer 0.1"}
+      Tests  1 passed (1)
+
+PROBE firefox mx-fab tertiary {"rest":"level 6, layer 0","focused":"level 6, layer 0","hovered":"level 8, layer 0.08","pressed":"level 8, layer 0.08"}
+PROBE firefox mx-fab tertiary extended="open" {"rest":"level 6, layer 0","focused":"level 6, layer 0","hovered":"level 8, layer 0.08","pressed":"level 8, layer 0.08"}
+PROBE firefox mx-fab tertiary tonal {"rest":"level 6, layer 0","focused":"level 6, layer 0","hovered":"level 8, layer 0.08","pressed":"level 8, layer 0.08"}
+PROBE firefox mx-fab tertiary tonal extended="open" {"rest":"level 6, layer 0","focused":"level 6, layer 0","hovered":"level 8, layer 0.08","pressed":"level 8, layer 0.08"}
+PROBE firefox mx-fab primary {"rest":"level 6, layer 0","focused":"level 6, layer 0","hovered":"level 8, layer 0.08","pressed":"level 8, layer 0.08"}
+PROBE firefox mx-fab primary extended="open" {"rest":"level 6, layer 0","focused":"level 6, layer 0","hovered":"level 8, layer 0.08","pressed":"level 8, layer 0.08"}
+PROBE firefox mx-fab primary tonal {"rest":"level 6, layer 0","focused":"level 6, layer 0","hovered":"level 8, layer 0.08","pressed":"level 8, layer 0.08"}
+PROBE firefox mx-fab primary tonal extended="open" {"rest":"level 6, layer 0","focused":"level 6, layer 0","hovered":"level 8, layer 0.08","pressed":"level 8, layer 0.08"}
+PROBE firefox mx-fab secondary {"rest":"level 6, layer 0","focused":"level 6, layer 0","hovered":"level 8, layer 0.08","pressed":"level 8, layer 0.08"}
+PROBE firefox mx-fab secondary extended="open" {"rest":"level 6, layer 0","focused":"level 6, layer 0","hovered":"level 8, layer 0.08","pressed":"level 8, layer 0.08"}
+PROBE firefox mx-fab secondary tonal {"rest":"level 6, layer 0","focused":"level 6, layer 0","hovered":"level 8, layer 0.08","pressed":"level 8, layer 0.08"}
+PROBE firefox mx-fab secondary tonal extended="open" {"rest":"level 6, layer 0","focused":"level 6, layer 0","hovered":"level 8, layer 0.08","pressed":"level 8, layer 0.08"}
+PROBE firefox mx-link-fab {"rest":"level 6, layer 0","focused":"level 6, layer 0","hovered":"level 8, layer 0.08","pressed":"level 8, layer 0.08"}
+PROBE firefox mx-fab in a toolbar {"rest":"level 1, layer 0","focused":"level 1, layer 0","hovered":"level 1, layer 0.08","pressed":"level 1, layer 0.08"}
+PROBE firefox mx-button {"rest":"level 0, layer 0","focused":"level 0, layer 0.1","hovered":"level 0, layer 0.08","pressed":"level 0, layer 0.08"}
+PROBE firefox mx-button elevated {"rest":"level 1, layer 0","focused":"level 1, layer 0.1","hovered":"level 3, layer 0.08","pressed":"level 1, layer 0.08"}
+PROBE firefox mx-button-card {"rest":"level 0, layer 0","focused":"level 0, layer 0.1","hovered":"level 1, layer 0.08","pressed":"level 0, layer 0.1"}
+PROBE firefox mx-button-card elevated {"rest":"level 0, layer 0","focused":"level 0, layer 0.1","hovered":"level 1, layer 0.08","pressed":"level 0, layer 0.1"}
+PROBE firefox mx-button-card variant {"rest":"level 1, layer 0","focused":"level 1, layer 0.1","hovered":"level 3, layer 0.08","pressed":"level 1, layer 0.1"}
+PROBE firefox mx-assist-chip {"rest":"level 0, layer 0","focused":"level 0, layer 0.1","hovered":"level 0, layer 0.08","pressed":"level 0, layer 0.1"}
+PROBE firefox mx-assist-chip elevated {"rest":"level 1, layer 0","focused":"level 1, layer 0.1","hovered":"level 3, layer 0.08","pressed":"level 1, layer 0.1"}
+      Tests  1 passed (1)
+
+PROBE webkit mx-fab tertiary {"rest":"level 6, layer 0","focused":"level 6, layer 0","hovered":"level 8, layer 0.08","pressed":"level 8, layer 0.08"}
+PROBE webkit mx-fab tertiary extended="open" {"rest":"level 6, layer 0","focused":"level 6, layer 0","hovered":"level 8, layer 0.08","pressed":"level 8, layer 0.08"}
+PROBE webkit mx-fab tertiary tonal {"rest":"level 6, layer 0","focused":"level 6, layer 0","hovered":"level 8, layer 0.08","pressed":"level 8, layer 0.08"}
+PROBE webkit mx-fab tertiary tonal extended="open" {"rest":"level 6, layer 0","focused":"level 6, layer 0","hovered":"level 8, layer 0.08","pressed":"level 8, layer 0.08"}
+PROBE webkit mx-fab primary {"rest":"level 6, layer 0","focused":"level 6, layer 0","hovered":"level 8, layer 0.08","pressed":"level 8, layer 0.08"}
+PROBE webkit mx-fab primary extended="open" {"rest":"level 6, layer 0","focused":"level 6, layer 0","hovered":"level 8, layer 0.08","pressed":"level 8, layer 0.08"}
+PROBE webkit mx-fab primary tonal {"rest":"level 6, layer 0","focused":"level 6, layer 0","hovered":"level 8, layer 0.08","pressed":"level 8, layer 0.08"}
+PROBE webkit mx-fab primary tonal extended="open" {"rest":"level 6, layer 0","focused":"level 6, layer 0","hovered":"level 8, layer 0.08","pressed":"level 8, layer 0.08"}
+PROBE webkit mx-fab secondary {"rest":"level 6, layer 0","focused":"level 6, layer 0","hovered":"level 8, layer 0.08","pressed":"level 8, layer 0.08"}
+PROBE webkit mx-fab secondary extended="open" {"rest":"level 6, layer 0","focused":"level 6, layer 0","hovered":"level 8, layer 0.08","pressed":"level 8, layer 0.08"}
+PROBE webkit mx-fab secondary tonal {"rest":"level 6, layer 0","focused":"level 6, layer 0","hovered":"level 8, layer 0.08","pressed":"level 8, layer 0.08"}
+PROBE webkit mx-fab secondary tonal extended="open" {"rest":"level 6, layer 0","focused":"level 6, layer 0","hovered":"level 8, layer 0.08","pressed":"level 8, layer 0.08"}
+PROBE webkit mx-link-fab {"rest":"level 6, layer 0","focused":"level 6, layer 0","hovered":"level 8, layer 0.08","pressed":"level 8, layer 0.08"}
+PROBE webkit mx-fab in a toolbar {"rest":"level 1, layer 0","focused":"level 1, layer 0","hovered":"level 1, layer 0.08","pressed":"level 1, layer 0.08"}
+PROBE webkit mx-button {"rest":"level 0, layer 0","focused":"level 0, layer 0.1","hovered":"level 0, layer 0.08","pressed":"level 0, layer 0.08"}
+PROBE webkit mx-button elevated {"rest":"level 1, layer 0","focused":"level 1, layer 0.1","hovered":"level 3, layer 0.08","pressed":"level 1, layer 0.08"}
+PROBE webkit mx-button-card {"rest":"level 0, layer 0","focused":"level 0, layer 0.1","hovered":"level 1, layer 0.08","pressed":"level 0, layer 0.1"}
+PROBE webkit mx-button-card elevated {"rest":"level 0, layer 0","focused":"level 0, layer 0.1","hovered":"level 1, layer 0.08","pressed":"level 0, layer 0.1"}
+PROBE webkit mx-button-card variant {"rest":"level 1, layer 0","focused":"level 1, layer 0.1","hovered":"level 3, layer 0.08","pressed":"level 1, layer 0.1"}
+PROBE webkit mx-assist-chip {"rest":"level 0, layer 0","focused":"level 0, layer 0.1","hovered":"level 0, layer 0.08","pressed":"level 0, layer 0.1"}
+PROBE webkit mx-assist-chip elevated {"rest":"level 1, layer 0","focused":"level 1, layer 0.1","hovered":"level 3, layer 0.08","pressed":"level 1, layer 0.1"}
+      Tests  1 passed (1)

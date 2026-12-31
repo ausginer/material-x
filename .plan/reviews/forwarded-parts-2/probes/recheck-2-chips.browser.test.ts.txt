@@ -1,0 +1,49 @@
+import { it } from 'vitest';
+import { commands, server, userEvent } from 'vitest/browser';
+import '../src/chip/chip-set.ts';
+import '../src/chip/assist-chip.ts';
+import '../src/chip/filter-chip.ts';
+import '../src/chip/input-chip.ts';
+import '../src/chip/suggestion-chip.ts';
+import { nextFrame } from './browser.ts';
+const at = () => { const a = document.activeElement!; return (a.id || a.localName) + (a.shadowRoot?.activeElement ? '.' + a.shadowRoot.activeElement.className : ''); };
+const mk = (tag: string, id: string, s = '') => '<' + tag + ' id="' + id + '" removelabel="R" ' + s + '>' + id + '</' + tag + '>';
+const I = 'mx-input-chip';
+it('chips', { timeout: 300000 }, async () => {
+  const o: string[] = [];
+  const go = async (name: string, chips: string, start: string, prepare?: (set: HTMLElement) => void, onRemove?: (chip: HTMLElement) => void, key = '{Delete}') => {
+    document.body.innerHTML = '<button id="out">o</button><mx-chip-set aria-label="N">' + chips + '</mx-chip-set>';
+    const set = document.querySelector('mx-chip-set') as HTMLElement;
+    await nextFrame(); await nextFrame();
+    set.addEventListener('remove', (e) => { const c = e.target as HTMLElement; if (onRemove) onRemove(c); else c.remove(); });
+    document.getElementById(start)!.focus();
+    prepare?.(set);
+    const log: string[] = [];
+    document.addEventListener('focusin', (e) => log.push((e.target as Element).id), true);
+    const before = at();
+    await userEvent.keyboard(key);
+    await nextFrame(); await nextFrame();
+    const stops = [...set.children].map((c) => c.id + ':' + [...c.shadowRoot!.querySelectorAll('button')].map((b) => b.getAttribute('tabindex') ?? '0').join('/')).join(' ');
+    o.push(name + ': ' + before + ' -> ' + at() + ' | focusin ' + log.join(',') + ' | ' + stops);
+  };
+  for (const kind of ['mx-assist-chip', 'mx-filter-chip', I, 'mx-suggestion-chip']) for (const s of ['', 'disabled', 'hidden', 'style="display: none"', 'style="visibility: hidden"', 'inert', 'removeonly'])
+    for (const place of ['next', 'before']) {
+      const x = mk(kind, 'x', s);
+      await go([kind, s || 'plain', place].join(' '), place === 'next' ? mk(I, 'a') + x + mk(I, 'c') : mk(I, 'c') + x + mk(I, 'a'), 'a');
+    }
+  await go('every other chip disabled', mk(I, 'a') + mk(I, 'b', 'disabled') + mk('mx-filter-chip', 'c', 'disabled'), 'a');
+  await go('the last chip', mk(I, 'a'), 'a');
+  await go('two in the way, forward then back', mk(I, 'z') + mk(I, 'y', 'hidden') + mk(I, 'a') + mk(I, 'b', 'hidden') + mk(I, 'c', 'disabled'), 'a');
+  await go('back takes the nearest', mk(I, 'z') + mk(I, 'y') + mk(I, 'a'), 'a');
+  await go('focus moved out in the handler, before the removal', mk(I, 'a') + mk(I, 'b'), 'a', undefined, (c) => { document.getElementById('out')!.focus(); c.remove(); });
+  await go('focus moved out in the handler, after the removal', mk(I, 'a') + mk(I, 'b'), 'a', undefined, (c) => { c.remove(); document.getElementById('out')!.focus(); });
+  await go('focus moved out after the handler has set a timer for the removal, before it runs', mk(I, 'a') + mk(I, 'b'), 'a', undefined, (c) => { setTimeout(() => c.remove()); document.getElementById('out')!.focus(); });
+  await go('focus moved out 20 ms before the removal', mk(I, 'a') + mk(I, 'b'), 'a', undefined, (c) => { document.getElementById('out')!.focus(); setTimeout(() => c.remove(), 20); });
+  await new Promise((r) => setTimeout(r, 60)); o.push('  then ' + at());
+  await go('removed 20 ms later', mk(I, 'a') + mk(I, 'b', 'style="display: none"') + mk(I, 'c'), 'a', undefined, (c) => { setTimeout(() => c.remove(), 20); });
+  await new Promise((r) => setTimeout(r, 60)); o.push('  then ' + at());
+  await go('the next chip moves focus out in its focus listener', mk(I, 'a') + mk(I, 'b') + mk(I, 'c'), 'a', (set) => set.querySelector('#b')!.addEventListener('focus', () => document.getElementById('out')!.focus()));
+  await go('the set moves focus out in its focusin listener', mk(I, 'a') + mk(I, 'b') + mk(I, 'c'), 'a', (set) => set.addEventListener('focusin', () => document.getElementById('out')!.focus()));
+  await go('Enter on the remove button', mk(I, 'a') + mk(I, 'b', 'style="display: none"') + mk(I, 'c'), 'a', () => { (document.getElementById('a')!.shadowRoot!.querySelector('.remove') as HTMLElement).focus(); }, undefined, '{Enter}');
+  await commands.writeFile('zz-out/chips-' + server.browser + '.txt', o.join('\n') + '\n');
+});

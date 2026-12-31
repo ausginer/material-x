@@ -10,22 +10,32 @@ import { describe, expect, it } from 'vitest';
 import { commands, server, userEvent } from 'vitest/browser';
 import {
   nextFrame,
+  nextPaint,
   resolveComputed,
   setReducedMotion,
   settleAnimations,
+  slotChanged,
 } from '../browser.ts';
 import { focusFirst } from '../focus-indicator.ts';
+import { createWrapper } from '../wrapper.fixtures.ts';
 import {
   barOf,
+  createTab,
   createTabs,
   implOf,
+  indicatorDrawn,
   indicatorOf,
+  nextTask,
+  openPrerenderedTabs,
   readFocusedIndicator,
   select,
+  type TabsFixture,
+  type TabsKind,
   type TabsOptions,
 } from './tabs.fixtures.ts';
 
 const MOTION = 'expressive.fast-spatial' as const;
+const DURATION = Number.parseFloat(motionEffects[`${MOTION}.duration`]);
 
 /** The indicator's running animations. */
 function animationsOf(item: HTMLElement): Animation[] {
@@ -36,9 +46,88 @@ function animationsOf(item: HTMLElement): Animation[] {
     );
 }
 
+/** Holds the indicator's motion at `time`, in ms from the motion's start. */
+function holdMotion(item: HTMLElement, time: number): void {
+  const [animation] = animationsOf(item);
+  animation!.pause();
+  animation!.currentTime = time;
+}
+
+/**
+ * Reads the indicator now and on each frame until the motion's duration has
+ * passed, and returns the readings where it isn't at `rest` or has an
+ * animation.
+ */
+async function readOutOfPlace(
+  item: HTMLElement,
+  rest: number,
+): Promise<readonly unknown[]> {
+  const end = performance.now() + DURATION;
+  const outOfPlace: unknown[] = [];
+
+  do {
+    const { left } = indicatorOf(item).getBoundingClientRect();
+    const animations = animationsOf(item).length;
+
+    if (left !== rest || animations > 0) {
+      outOfPlace.push({ shift: left - rest, animations });
+    }
+
+    // oxlint-disable-next-line no-await-in-loop -- the frames follow each other
+    await nextFrame();
+  } while (performance.now() < end);
+
+  return outOfPlace;
+}
+
+/** Resolves when the indicator's next motion starts. */
+async function motionStarted(item: HTMLElement): Promise<void> {
+  await new Promise<void>((resolve) => {
+    indicatorOf(item).addEventListener('transitionstart', () => resolve(), {
+      once: true,
+    });
+  });
+}
+
+/**
+ * {@link createTabs}, in the frame after the first one that draws the selected
+ * tab's indicator, or after the first frame if none is selected. So the visitor
+ * has seen the line there.
+ */
+async function createDrawnTabs(
+  options: TabsOptions = {},
+): Promise<TabsFixture> {
+  const fixture = await createTabs(options);
+
+  if (options.selected === undefined) {
+    await nextFrame();
+  } else {
+    await indicatorDrawn(fixture.items[options.selected]!);
+  }
+
+  return fixture;
+}
+
+/** A secondary container, `inner`, in the shown panel of a primary one. */
+type NestedTabs = Readonly<{ outer: TabsFixture; inner: TabsFixture }>;
+
+async function createNestedTabs(kind: TabsKind = 'tabs'): Promise<NestedTabs> {
+  const outer = await createDrawnTabs({ labels: ['One', 'Two'], selected: 0 });
+  const inner = await createDrawnTabs({
+    kind,
+    variant: 'secondary',
+    selected: 0,
+    width: 800,
+  });
+  outer.panels[0]!.replaceChildren(inner.tabs);
+  await nextFrame();
+
+  return { outer, inner };
+}
+
 describe('mx-tabs indicator motion', () => {
   it('should draw the first selection in place', async () => {
-    const { items } = await createTabs();
+    const { items } = await createDrawnTabs();
 
     select(items, items[1]!);
     await nextFrame();
@@ -47,18 +136,18 @@ describe('mx-tabs indicator motion', () => {
   });
 
   it(`should move the indicator from the former tab's place and width in ${MOTION}'s duration`, async () => {
-    const { items } = await createTabs({ selected: 0, width: 800 });
+    const { items } = await createDrawnTabs({ selected: 0, width: 800 });
     const from = indicatorOf(items[0]!).getBoundingClientRect();
     const to = indicatorOf(items[2]!).getBoundingClientRect();
 
     select(items, items[2]!);
-    await nextFrame();
+    // The motion is read in the task of the selection, because it can end before
+    // a late frame.
     const [animation] = animationsOf(items[2]!);
     animation!.pause();
     // The easing overshoots the end past its middle: an early sample lies
     // between the two.
-    animation!.currentTime =
-      Number.parseFloat(motionEffects[`${MOTION}.duration`]) / 8;
+    animation!.currentTime = DURATION / 8;
     const during = indicatorOf(items[2]!).getBoundingClientRect();
 
     expect([
@@ -67,33 +156,458 @@ describe('mx-tabs indicator motion', () => {
       from.left < during.left && during.left < to.left,
       Math.min(from.width, to.width) <= during.width &&
         during.width <= Math.max(from.width, to.width),
-    ]).toEqual([
-      1,
-      Number.parseFloat(motionEffects[`${MOTION}.duration`]),
-      true,
-      true,
-    ]);
+    ]).toEqual([1, DURATION, true, true]);
   });
 
   it('should move it again when the page selects another tab during the motion', async () => {
-    const { items } = await createTabs({ selected: 0, width: 800 });
+    const { items } = await createDrawnTabs({ selected: 0, width: 800 });
 
     select(items, items[2]!);
-    await nextFrame();
-    select(items, items[1]!);
-    await nextFrame();
+    // A late frame doesn't end a motion that is held.
+    holdMotion(items[2]!, DURATION / 2);
+    await nextPaint();
 
-    // The former tab's motion, hidden with its indicator, runs out.
+    select(items, items[1]!);
+
     expect(animationsOf(items[1]!).length).toBe(1);
   });
 
-  it('should draw the indicator in place when its container is shown again after the motion', async () => {
-    const { tabs, items } = await createTabs({ selected: 0, width: 800 });
+  it('should move it from the former tab when the page selects a tab again during its own motion', async () => {
+    const { items } = await createDrawnTabs({ selected: 0, width: 800 });
+    // Each motion is held halfway, so that the two indicators are apart.
+    select(items, items[3]!);
+    holdMotion(items[3]!, DURATION / 2);
+    await nextPaint();
+    select(items, items[1]!);
+    holdMotion(items[1]!, DURATION / 2);
+    await nextPaint();
+    const from = indicatorOf(items[1]!).getBoundingClientRect().left;
+
+    select(items, items[3]!);
+    holdMotion(items[3]!, 0);
+
+    expect(indicatorOf(items[3]!).getBoundingClientRect().left).toBeCloseTo(
+      from,
+      0,
+    );
+  });
+
+  it('should move it from the tab that the page selected last, also after the page hid the former tab before it deselected it', async () => {
+    const { items } = await createDrawnTabs({ selected: 0, width: 800 });
+    items[2]!.toggleAttribute('selected', true);
+    items[0]!.hidden = true;
+    items[0]!.toggleAttribute('selected', false);
+    await nextFrame();
+    await settleAnimations(items[2]!);
+    const from = indicatorOf(items[2]!).getBoundingClientRect().left;
+
+    select(items, items[3]!);
+    holdMotion(items[3]!, 0);
+
+    expect(indicatorOf(items[3]!).getBoundingClientRect().left).toBeCloseTo(
+      from,
+      0,
+    );
+  });
+
+  describe.each(['tabs', 'link-tabs'] as const)(
+    'mx-%s whose page adds a tab',
+    (kind) => {
+      type Change = (fixture: Fixture) => Promise<void> | void;
+
+      /** Four tabs, whose first is selected, and one that isn't in the page. */
+      type Fixture = TabsFixture & Readonly<{ added: HTMLElement }>;
+
+      async function createFixture(isAddedSelected: boolean): Promise<Fixture> {
+        const added = createTab(kind, 'Added');
+        added.toggleAttribute('selected', isAddedSelected);
+
+        return {
+          ...(await createDrawnTabs({ kind, selected: 0, width: 800 })),
+          added,
+        };
+      }
+
+      const deselectThenAppend = ({ tabs, items, added }: Fixture): void => {
+        items[0]!.toggleAttribute('selected', false);
+        tabs.append(added);
+      };
+
+      const deselectThenAppendLater: Change = async ({
+        tabs,
+        items,
+        added,
+      }) => {
+        items[0]!.toggleAttribute('selected', false);
+        await nextPaint();
+        tabs.append(added);
+      };
+
+      const appendThenDeselect: Change = async ({ tabs, items, added }) => {
+        tabs.append(added);
+        await nextFrame();
+        items[0]!.toggleAttribute('selected', false);
+      };
+
+      /**
+       * Selects the tab at `next`, and reads where its motion starts and where
+       * the indicators of the first and the added tab were before it.
+       */
+      function readStart({ items, added }: Fixture, next: number) {
+        const first = indicatorOf(items[0]!).getBoundingClientRect().left;
+        const addedLeft = indicatorOf(added).getBoundingClientRect().left;
+
+        select([...items, added], items[next]!);
+        holdMotion(items[next]!, 0);
+
+        return {
+          first,
+          addedLeft,
+          start: indicatorOf(items[next]!).getBoundingClientRect().left,
+        };
+      }
+
+      it.each<readonly [name: string, change: Change, next: number]>([
+        ['selects a third tab', deselectThenAppend, 2],
+        [
+          'deselects the first tab a frame later and selects a third',
+          appendThenDeselect,
+          2,
+        ],
+        [
+          'deselects the first tab two frames before the append and selects a third',
+          deselectThenAppendLater,
+          2,
+        ],
+        ['selects the first tab again', deselectThenAppend, 0],
+      ])(
+        'should move the indicator from the appended, selected tab when the page %s',
+        async (_, change, next) => {
+          const fixture = await createFixture(true);
+          await change(fixture);
+          await indicatorDrawn(fixture.added);
+
+          const { addedLeft, start } = readStart(fixture, next);
+
+          expect(start).toBeCloseTo(addedLeft, 0);
+        },
+      );
+
+      it.each<readonly [name: string, change: Change]>([
+        [
+          'deselects the first tab, appends a selected one and selects a third in one task',
+          deselectThenAppend,
+        ],
+        [
+          'appends a selected tab, deselects the first and selects a third in one task',
+          ({ tabs, items, added }) => {
+            tabs.append(added);
+            items[0]!.toggleAttribute('selected', false);
+          },
+        ],
+        [
+          'deselects the first tab, inserts a selected one before the others and selects a third in one task',
+          ({ tabs, items, added }) => {
+            items[0]!.toggleAttribute('selected', false);
+            tabs.prepend(added);
+          },
+        ],
+        [
+          'deselects the first tab and appends a selected one, and selects a third before a frame is drawn',
+          async (fixture) => {
+            // The fixture is ready in a frame's callback. That frame would draw
+            // a tab that is added there, so the page adds it in a later task.
+            await nextTask();
+            deselectThenAppend(fixture);
+            // The container has read the added tab, and the next frame's callbacks
+            // run before the frame is drawn.
+            await slotChanged();
+            await nextFrame();
+          },
+        ],
+      ])(
+        'should move the indicator from the first tab when the page %s',
+        async (_, change) => {
+          const fixture = await createFixture(true);
+          // Only a change that waits is awaited: the others are one task.
+          const changed = change(fixture);
+
+          if (changed) {
+            await changed;
+          }
+
+          const { first, start } = readStart(fixture, 2);
+
+          expect(start).toBeCloseTo(first, 0);
+        },
+      );
+
+      it('should move the indicator from a selected tab that the page inserts before the others', async () => {
+        const fixture = await createFixture(true);
+        fixture.items[0]!.toggleAttribute('selected', false);
+        fixture.tabs.prepend(fixture.added);
+        await indicatorDrawn(fixture.added);
+
+        const { addedLeft, start } = readStart(fixture, 2);
+
+        expect(start).toBeCloseTo(addedLeft, 0);
+      });
+
+      it('should move the indicator from the appended, selected tab when the page removed the first tab in place of deselecting it', async () => {
+        const fixture = await createFixture(true);
+        fixture.items[0]!.remove();
+        fixture.tabs.append(fixture.added);
+        await indicatorDrawn(fixture.added);
+
+        const { addedLeft, start } = readStart(fixture, 2);
+
+        expect(start).toBeCloseTo(addedLeft, 0);
+      });
+
+      it('should move the indicator from the first tab when the appended, selected tab is hidden', async () => {
+        const fixture = await createFixture(true);
+        fixture.added.hidden = true;
+        deselectThenAppend(fixture);
+        await nextPaint();
+
+        const { first, start } = readStart(fixture, 2);
+
+        expect(start).toBeCloseTo(first, 0);
+      });
+
+      it('should move the indicator from the first tab when the appended tab is unselected', async () => {
+        const fixture = await createFixture(false);
+        deselectThenAppend(fixture);
+        await indicatorDrawn(fixture.added);
+
+        const { first, start } = readStart(fixture, 2);
+
+        expect(start).toBeCloseTo(first, 0);
+      });
+    },
+  );
+
+  describe.each(['tabs', 'link-tabs'] as const)(
+    'mx-%s and the tab that a frame drew last (#1233)',
+    (kind) => {
+      const isMoving = (item: HTMLElement) => animationsOf(item).length > 0;
+
+      it('should draw the indicator in place when the page adds a container and selects another tab before a frame has drawn it', async () => {
+        await nextTask();
+        // The fixture is ready in the next frame's callback.
+        const { items } = await createTabs({ kind, selected: 0, width: 800 });
+
+        select(items, items[2]!);
+
+        expect(isMoving(items[2]!)).toBe(false);
+      });
+
+      it('should draw the indicator in place when the page replaces the selected tab with a selected one and selects a third before a frame has drawn it', async () => {
+        const added = createTab(kind, 'Added');
+        added.toggleAttribute('selected', true);
+        const { tabs, items } = await createDrawnTabs({
+          kind,
+          selected: 0,
+          width: 800,
+        });
+        await nextTask();
+        items[0]!.remove();
+        tabs.append(added);
+        await nextFrame();
+
+        select([...items, added], items[2]!);
+
+        expect(isMoving(items[2]!)).toBe(false);
+      });
+
+      it('should draw the indicator in place when the page selects the first tab and then a third in one task, where none was selected', async () => {
+        const { items } = await createDrawnTabs({ kind, width: 800 });
+
+        select(items, items[0]!);
+        select(items, items[2]!);
+
+        expect(isMoving(items[2]!)).toBe(false);
+      });
+
+      it('should draw the indicator in place when the page moved the drawn tab to another container', async () => {
+        const { items } = await createDrawnTabs({
+          kind,
+          selected: 0,
+          width: 800,
+        });
+        const { tabs: other } = await createDrawnTabs({ kind, width: 400 });
+        other.append(items[0]!);
+        await nextPaint();
+
+        select(items, items[2]!);
+
+        expect(isMoving(items[2]!)).toBe(false);
+      });
+
+      it('should draw the indicator in place when the page removed the drawn tab and put it back unselected', async () => {
+        const { tabs, items } = await createDrawnTabs({
+          kind,
+          selected: 0,
+          width: 800,
+        });
+        items[0]!.remove();
+        await nextPaint();
+        items[0]!.toggleAttribute('selected', false);
+        tabs.prepend(items[0]!);
+        await nextPaint();
+
+        select(items, items[2]!);
+
+        expect(isMoving(items[2]!)).toBe(false);
+      });
+
+      it('should start no motion when the page selects another tab and the drawn one again in one task', async () => {
+        const { items } = await createDrawnTabs({
+          kind,
+          selected: 0,
+          width: 800,
+        });
+
+        select(items, items[2]!);
+        select(items, items[0]!);
+
+        expect(isMoving(items[0]!)).toBe(false);
+      });
+
+      it('should move the indicator from the first tab of a new container once a frame has drawn it', async () => {
+        const { items } = await createDrawnTabs({
+          kind,
+          selected: 0,
+          width: 800,
+        });
+        const from = indicatorOf(items[0]!).getBoundingClientRect().left;
+
+        select(items, items[2]!);
+        holdMotion(items[2]!, 0);
+
+        expect(indicatorOf(items[2]!).getBoundingClientRect().left).toBeCloseTo(
+          from,
+          0,
+        );
+      });
+
+      it('should move the indicator from a tab that the page selected, left and selected again', async () => {
+        const { items } = await createDrawnTabs({
+          kind,
+          selected: 0,
+          width: 800,
+        });
+        // The page leaves the tab with none selected, before a frame.
+        select(items, items[3]!);
+        items[3]!.toggleAttribute('selected', false);
+        await nextPaint();
+        select(items, items[3]!);
+        await nextPaint();
+        await settleAnimations(items[3]!);
+        const from = indicatorOf(items[3]!).getBoundingClientRect().left;
+
+        select(items, items[2]!);
+        holdMotion(items[2]!, 0);
+
+        expect(indicatorOf(items[2]!).getBoundingClientRect().left).toBeCloseTo(
+          from,
+          0,
+        );
+      });
+
+      it.each([0, 3])(
+        'should move the indicator from the tab at %i, which the markup of a declarative root has selected, when the page selects a third in the task of the upgrade',
+        async (selected) => {
+          const { items: upgraded, upgrade } = await openPrerenderedTabs({
+            kind,
+            selected,
+            width: 800,
+          });
+
+          upgrade();
+          const from = indicatorOf(upgraded[selected]!).getBoundingClientRect()
+            .left;
+          select(upgraded, upgraded[2]!);
+          holdMotion(upgraded[2]!, 0);
+
+          expect(
+            indicatorOf(upgraded[2]!).getBoundingClientRect().left,
+          ).toBeCloseTo(from, 0);
+        },
+      );
+    },
+  );
+
+  it.each(['tabs', 'link-tabs'] as const)(
+    'should start no motion when the page moves the selected tab to another mx-%s and selects another tab in one task (#1218)',
+    async (kind) => {
+      const { items } = await createDrawnTabs({
+        kind,
+        selected: 0,
+        width: 800,
+      });
+      const other = await createTabs({ kind, width: 800 });
+      const rest = indicatorOf(items[2]!).getBoundingClientRect().width;
+
+      other.tabs.append(items[0]!);
+      items[2]!.toggleAttribute('selected', true);
+
+      // The moved tab has a box in the other bar, which a motion could start
+      // from.
+      expect([
+        indicatorOf(items[0]!).getBoundingClientRect().width > 0,
+        animationsOf(items[2]!),
+        indicatorOf(items[2]!).getBoundingClientRect().width,
+      ]).toEqual([true, [], rest]);
+    },
+  );
+
+  it.each(['tabs', 'link-tabs'] as const)(
+    "should start no motion when the selected tab's slot attribute moves it to another mx-%s and the page selects another tab in one task (#1218)",
+    async (kind) => {
+      const container = (slot: string) =>
+        `<mx-${kind} style="inline-size: 800px">${slot}</mx-${kind}>`;
+      const { wrapper } = createWrapper(
+        container('<slot></slot>') + container('<slot name="other"></slot>'),
+      );
+      const items = ['One', 'Two', 'Three'].map((label) =>
+        createTab(kind, label),
+      );
+      items[0]!.toggleAttribute('selected', true);
+      wrapper.append(...items);
+      await indicatorDrawn(items[0]!);
+      const rest = indicatorOf(items[2]!).getBoundingClientRect().width;
+
+      items[0]!.slot = 'other';
+      items[2]!.toggleAttribute('selected', true);
+
+      expect([
+        indicatorOf(items[0]!).getBoundingClientRect().width > 0,
+        animationsOf(items[2]!),
+        indicatorOf(items[2]!).getBoundingClientRect().width,
+      ]).toEqual([true, [], rest]);
+    },
+  );
+
+  it('should start no motion when the page hides and shows the selected tab', async () => {
+    const { items } = await createDrawnTabs({ selected: 0, width: 800 });
     select(items, items[2]!);
     await nextFrame();
     await settleAnimations(items[2]!);
-    // The motion's `animationend` arrives in the next frame.
+
+    items[2]!.hidden = true;
     await nextFrame();
+    items[2]!.hidden = false;
+    await nextFrame();
+
+    expect(animationsOf(items[2]!)).toEqual([]);
+  });
+
+  it('should draw the indicator in place when its container is shown again after the motion', async () => {
+    const { tabs, items } = await createDrawnTabs({ selected: 0, width: 800 });
+    select(items, items[2]!);
+    await nextFrame();
+    await settleAnimations(items[2]!);
     const rest = indicatorOf(items[2]!).getBoundingClientRect().left;
 
     tabs.style.display = 'none';
@@ -111,21 +625,14 @@ describe('mx-tabs indicator motion', () => {
     'secondary tabs in a primary tab’s panel, %s the motion',
     (moment) => {
       it('should draw the indicator in place when the primary tab is selected again', async () => {
-        const outer = await createTabs({ labels: ['One', 'Two'], selected: 0 });
-        const inner = await createTabs({
-          variant: 'secondary',
-          selected: 0,
-          width: 800,
-        });
-        outer.panels[0]!.replaceChildren(inner.tabs);
-        await nextFrame();
+        const { outer, inner } = await createNestedTabs();
         const rest = indicatorOf(inner.items[3]!).getBoundingClientRect().left;
+        const started = motionStarted(inner.items[3]!);
         select(inner.items, inner.items[3]!);
-        await nextFrame();
+        await started;
 
         if (moment === 'after') {
           await settleAnimations(inner.items[3]!);
-          await nextFrame();
         }
 
         select(outer.items, outer.items[1]!);
@@ -141,10 +648,257 @@ describe('mx-tabs indicator motion', () => {
     },
   );
 
+  type Step = (fixture: NestedTabs) => void;
+
+  // How the indicator's box is lost, and how it returns.
+  const LOSSES = {
+    'its panel is hidden': [
+      ({ outer }) => {
+        select(outer.items, outer.items[1]!);
+      },
+      ({ outer }) => {
+        select(outer.items, outer.items[0]!);
+      },
+    ],
+    'its container has no display': [
+      ({ inner }) => {
+        inner.tabs.style.display = 'none';
+      },
+      ({ inner }) => {
+        inner.tabs.style.display = '';
+      },
+    ],
+    'its container is removed': [
+      ({ inner }) => {
+        inner.tabs.remove();
+      },
+      ({ outer, inner }) => {
+        outer.panels[0]!.append(inner.tabs);
+      },
+    ],
+  } satisfies Record<string, readonly [lose: Step, restore: Step]>;
+
+  it.each([
+    ['tabs', 'its panel is hidden', 'in the selection’s task', 3],
+    ['tabs', 'its container has no display', 'in the selection’s task', 3],
+    ['tabs', 'its container is removed', 'in the selection’s task', 3],
+    ['tabs', 'its container is removed', 'in the selection’s task', 0],
+    ['link-tabs', 'its container has no display', 'in the selection’s task', 3],
+    ['tabs', 'its panel is hidden', 'once the motion has started', 3],
+    ['tabs', 'its container is removed', 'once the motion has started', 0],
+  ] as const)(
+    'should draw the indicator of mx-%s in place when %s %s, and it returns %i frames later',
+    async (kind, loss, moment, frames) => {
+      const fixture = await createNestedTabs(kind);
+      const [lose, restore] = LOSSES[loss];
+      const item = fixture.inner.items[3]!;
+      const rest = indicatorOf(item).getBoundingClientRect().left;
+      const started = motionStarted(item);
+      select(fixture.inner.items, item);
+
+      if (moment === 'once the motion has started') {
+        await started;
+      }
+
+      lose(fixture);
+
+      for (let frame = 0; frame < frames; frame++) {
+        // oxlint-disable-next-line no-await-in-loop -- the frames follow each other
+        await nextFrame();
+      }
+
+      restore(fixture);
+
+      expect(await readOutOfPlace(item, rest)).toEqual([]);
+    },
+  );
+
+  describe('a former tab without a box', () => {
+    // The tabs of a scrollable bar keep their widths, so the second tab stays
+    // in its place when the third one closes.
+    const OPTIONS = { layout: 'scrollable', width: 800 } as const;
+
+    const CLOSINGS = {
+      removed: (item) => {
+        item.remove();
+      },
+      hidden: (item) => {
+        item.style.display = 'none';
+      },
+    } satisfies Record<string, (item: HTMLElement) => void>;
+
+    it.each([
+      ['tabs', 'removed', 0],
+      ['tabs', 'hidden', 0],
+      ['tabs', 'hidden', 3],
+      ['link-tabs', 'removed', 0],
+    ] as const)(
+      'should draw the indicator of mx-%s in place when the former tab was %s %i frames before the selection',
+      async (kind, closing, frames) => {
+        const { items } = await createDrawnTabs({
+          ...OPTIONS,
+          kind,
+          selected: 2,
+        });
+        const rest = indicatorOf(items[1]!).getBoundingClientRect().left;
+
+        CLOSINGS[closing](items[2]!);
+
+        for (let frame = 0; frame < frames; frame++) {
+          // oxlint-disable-next-line no-await-in-loop -- the frames follow each other
+          await nextFrame();
+        }
+
+        select(items, items[1]!);
+
+        expect(await readOutOfPlace(items[1]!, rest)).toEqual([]);
+      },
+    );
+
+    it('should draw the indicator in place when the page removes the former tab and selects a tab again during its own motion', async () => {
+      const { items } = await createDrawnTabs({ ...OPTIONS, selected: 0 });
+      const rest = indicatorOf(items[1]!).getBoundingClientRect().left;
+      select(items, items[1]!);
+      holdMotion(items[1]!, DURATION / 2);
+      await nextPaint();
+      select(items, items[2]!);
+      await nextPaint();
+
+      items[2]!.remove();
+      select(items, items[1]!);
+
+      expect(await readOutOfPlace(items[1]!, rest)).toEqual([]);
+    });
+
+    it('should draw the indicator in place when the page selects a tab again during its own motion, after the container has read that the former tab is gone', async () => {
+      const { items } = await createDrawnTabs({ ...OPTIONS, selected: 0 });
+      const rest = indicatorOf(items[1]!).getBoundingClientRect().left;
+      select(items, items[1]!);
+      holdMotion(items[1]!, DURATION / 2);
+      await nextPaint();
+      select(items, items[2]!);
+      await nextPaint();
+
+      items[2]!.remove();
+      await slotChanged();
+      select(items, items[1]!);
+
+      expect(await readOutOfPlace(items[1]!, rest)).toEqual([]);
+    });
+
+    it('should draw the indicator in place when the former tab is hidden and the page selects two tabs in one task', async () => {
+      const { items } = await createDrawnTabs({ ...OPTIONS, selected: 2 });
+      items[2]!.style.display = 'none';
+      await nextPaint();
+      const rest = indicatorOf(items[1]!).getBoundingClientRect().left;
+
+      select(items, items[0]!);
+      select(items, items[1]!);
+
+      expect(await readOutOfPlace(items[1]!, rest)).toEqual([]);
+    });
+  });
+
+  it('should draw the indicator in place when the page selects a tab while `content-visibility: auto` skips its tabs', async () => {
+    const { tabs, items } = await createDrawnTabs({ selected: 0, width: 800 });
+    const box = document.createElement('div');
+    box.style.contentVisibility = 'auto';
+    const spacer = document.createElement('div');
+    spacer.style.blockSize = '20000px';
+    document.body.append(box, spacer);
+    box.append(tabs);
+    // The browser skips the box until it has found it in view.
+    await nextFrame();
+    await nextFrame();
+    const rest = indicatorOf(items[2]!).getBoundingClientRect().left;
+    window.scrollTo(0, 15000);
+    await nextFrame();
+    await nextFrame();
+    const drawn = indicatorOf(items[2]!).checkVisibility({
+      contentVisibilityAuto: true,
+    });
+
+    select(items, items[2]!);
+    await nextFrame();
+    window.scrollTo(0, 0);
+
+    expect({
+      drawn,
+      outOfPlace: await readOutOfPlace(items[2]!, rest),
+    }).toEqual({ drawn: false, outOfPlace: [] });
+  });
+
+  // A closed `<details>` keeps its content's boxes, and doesn't draw them.
+  describe('tabs in a <details>', () => {
+    async function createDetails() {
+      const { tabs, items } = await createDrawnTabs({
+        selected: 0,
+        width: 800,
+      });
+      const details = document.createElement('details');
+      details.open = true;
+      document.body.append(details);
+      details.append(tabs);
+      await nextFrame();
+
+      return {
+        details,
+        items,
+        rest: indicatorOf(items[2]!).getBoundingClientRect().left,
+      };
+    }
+
+    it('should draw the indicator in place when the page selects a tab while it is closed', async () => {
+      const { details, items, rest } = await createDetails();
+      details.open = false;
+      await nextFrame();
+
+      select(items, items[2]!);
+      await nextFrame();
+      details.open = true;
+
+      expect(await readOutOfPlace(items[2]!, rest)).toEqual([]);
+    });
+
+    it('should draw the indicator in place when the page selects a tab again while it is closed, during the tab’s own motion', async () => {
+      const { details, items, rest } = await createDetails();
+      select(items, items[2]!);
+      holdMotion(items[2]!, DURATION / 2);
+      details.open = false;
+      await nextFrame();
+
+      select(items, items[0]!);
+      select(items, items[2]!);
+      details.open = true;
+
+      expect(await readOutOfPlace(items[2]!, rest)).toEqual([]);
+    });
+
+    it('should end the motion in its duration when it closes in the selection’s task', async () => {
+      const { details, items, rest } = await createDetails();
+
+      select(items, items[2]!);
+      details.open = false;
+      await new Promise((resolve) => {
+        setTimeout(resolve, 2 * DURATION);
+      });
+      details.open = true;
+
+      // The browser may draw the transition as it was when the box closed, for
+      // at most two frames.
+      for (let frame = 0; frame < 3; frame++) {
+        // oxlint-disable-next-line no-await-in-loop -- the frames follow each other
+        await nextFrame();
+      }
+
+      expect(await readOutOfPlace(items[2]!, rest)).toEqual([]);
+    });
+  });
+
   describe('reduced motion', { tags: ['playwright'] }, () => {
     it('should take no time', async () => {
       await setReducedMotion(true);
-      const { items } = await createTabs({ selected: 0, width: 800 });
+      const { items } = await createDrawnTabs({ selected: 0, width: 800 });
 
       select(items, items[2]!);
       await nextFrame();

@@ -1,6 +1,12 @@
+# A text file has LF on disk whatever `core.autocrlf` and `core.eol` say: a
+# shell script doesn't start with CRLF, oxfmt refuses it, and tproc's token
+# store compares its files with checksums. Git finds the binary files itself.
+* text=auto eol=lf
+
 # Saved transcripts under a record's checks/ keep their output byte for byte,
-# so `git diff --check` doesn't report their trailing whitespace.
-**/.plan/**/checks/** -whitespace
+# so git converts no line end in them, and `git diff --check` doesn't report
+# their trailing whitespace.
+**/.plan/**/checks/** -text -whitespace
 
 # tproc's token store is written by its update script, and only by it.
 packages/tproc/tokens/** linguist-generated

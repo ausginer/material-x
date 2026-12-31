@@ -1,0 +1,306 @@
+# The architect, 2026-12-24, with rolldown 1.3.2, tsdown 0.23.7, Vite 8.4.0-beta.1 and tsc 7.0.2, on Linux.
+# "main" is 458ef2d87's plugin, "head" is 71293140d, and "sketch" is head with probes/aliased-package.patch.txt.
+
+## probes/aliased-package.ts.txt
+# "pkg" is what the component imports. A component builds with the list of its merged static, whose first value names the module that the build took.
+# "another copy" in Vite: the probe's alias had no effect there, and the build took "pkg" itself.
+
+### head
+the other declares an array
+  rolldown trait-flattener (static-kind): Base.names is declared as a tuple, which doesn't merge, at /node_modules/pkg/types/index.d.ts:1:29
+  tsdown   trait-flattener (static-kind): Base.names is declared as a tuple, which doesn't merge, at /node_modules/pkg/types/index.d.ts:1:29
+  vite     trait-flattener (static-kind): Base.names is declared as a tuple, which doesn't merge, at /node_modules/pkg/types/index.d.ts:1:29
+the other declares a tuple
+  rolldown ["other","named"]
+  tsdown   ["other","named"]
+  vite     ["other","named"]
+an array, types after default
+  rolldown trait-flattener (static-kind): Base.names is declared as a tuple, which doesn't merge, at /node_modules/pkg/types/index.d.ts:1:29
+  tsdown   trait-flattener (static-kind): Base.names is declared as a tuple, which doesn't merge, at /node_modules/pkg/types/index.d.ts:1:29
+  vite     trait-flattener (static-kind): Base.names is declared as a tuple, which doesn't merge, at /node_modules/pkg/types/index.d.ts:1:29
+a tuple, types after default
+  rolldown ["other","named"]
+  tsdown   ["other","named"]
+  vite     ["other","named"]
+a tuple, main and types
+  rolldown ["other","named"]
+  tsdown   ["other","named"]
+  vite     ["other","named"]
+an array that only the declarations give, main and types
+  rolldown ["other","named"]
+  tsdown   ["other","named"]
+  vite     ["other","named"]
+another copy of the package, which declares an array
+  rolldown trait-flattener (static-kind): Base.names is declared as a tuple, which doesn't merge, at /node_modules/pkg/types/index.d.ts:1:29
+  tsdown   trait-flattener (static-kind): Base.names is declared as a tuple, which doesn't merge, at /node_modules/pkg/types/index.d.ts:1:29
+  vite     trait-flattener (static-kind): Base.names is declared as a tuple, which doesn't merge, at /node_modules/pkg/types/index.d.ts:1:29
+another copy of the package, which declares a tuple
+  rolldown ["copy","named"]
+  tsdown   ["copy","named"]
+  vite     ["pkg","named"]
+another module of the package, which declares an array
+  rolldown trait-flattener (static-kind): Base.names is declared as a tuple, which doesn't merge, at /node_modules/pkg/types/index.d.ts:1:29
+  tsdown   trait-flattener (static-kind): Base.names is declared as a tuple, which doesn't merge, at /node_modules/pkg/types/index.d.ts:1:29
+  vite     trait-flattener (static-kind): Base.names is declared as a tuple, which doesn't merge, at /node_modules/pkg/types/index.d.ts:1:29
+a tuple, main and types, pkg not installed
+  rolldown ["other","named"]
+  tsdown   ["other","named"]
+  vite     ["other","named"]
+a tuple, scoped
+  rolldown ["other","named"]
+  tsdown   ["other","named"]
+  vite     ["other","named"]
+no alias, an array
+  rolldown ["pkg","named"]
+  tsdown   ["pkg","named"]
+  vite     ["pkg","named"]
+no alias, a tuple
+  rolldown trait-flattener (static-kind): Base.names is declared as a tuple, which doesn't merge, at /node_modules/pkg/types/index.d.ts:1:29
+  tsdown   trait-flattener (static-kind): Base.names is declared as a tuple, which doesn't merge, at /node_modules/pkg/types/index.d.ts:1:29
+  vite     trait-flattener (static-kind): Base.names is declared as a tuple, which doesn't merge, at /node_modules/pkg/types/index.d.ts:1:29
+no alias, a tuple under @types
+  rolldown trait-flattener (static-kind): Base.names is declared as a tuple, which doesn't merge, at /node_modules/@types/pkg/types/index.d.ts:1:29
+  tsdown   trait-flattener (static-kind): Base.names is declared as a tuple, which doesn't merge, at /node_modules/@types/pkg/types/index.d.ts:1:29
+  vite     trait-flattener (static-kind): Base.names is declared as a tuple, which doesn't merge, at /node_modules/@types/pkg/types/index.d.ts:1:29
+no alias, a tuple, main, module and types
+  rolldown trait-flattener (static-kind): Base.names is declared as a tuple, which doesn't merge, at /node_modules/pkg/types/index.d.ts:1:29
+  tsdown   trait-flattener (static-kind): Base.names: the base's class chain can't be read to find its kind
+  vite     trait-flattener (static-kind): Base.names is declared as a tuple, which doesn't merge, at /node_modules/pkg/types/index.d.ts:1:29
+no alias, a tuple, installed under another name
+  rolldown trait-flattener (static-kind): Base.names is declared as a tuple, which doesn't merge, at /node_modules/pkg/types/index.d.ts:1:29
+  tsdown   trait-flattener (static-kind): Base.names is declared as a tuple, which doesn't merge, at /node_modules/pkg/types/index.d.ts:1:29
+  vite     trait-flattener (static-kind): Base.names is declared as a tuple, which doesn't merge, at /node_modules/pkg/types/index.d.ts:1:29
+paths alone, the other declares an array
+  rolldown trait-flattener (static-kind): Base.names is declared as a tuple, which doesn't merge, at /node_modules/pkg/types/index.d.ts:1:29
+  tsdown   trait-flattener (static-kind): Base.names is declared as a tuple, which doesn't merge, at /node_modules/pkg/types/index.d.ts:1:29
+paths alone, the other declares a tuple
+  rolldown ["other","named"]
+  tsdown   ["other","named"]
+
+### sketch
+the other declares an array
+  rolldown ["other","named"]
+  tsdown   ["other","named"]
+  vite     ["other","named"]
+the other declares a tuple
+  rolldown trait-flattener (static-kind): Base.names is declared as a tuple, which doesn't merge, at /node_modules/other/types/index.d.ts:1:29
+  tsdown   trait-flattener (static-kind): Base.names is declared as a tuple, which doesn't merge, at /node_modules/other/types/index.d.ts:1:29
+  vite     trait-flattener (static-kind): Base.names is declared as a tuple, which doesn't merge, at /node_modules/other/types/index.d.ts:1:29
+an array, types after default
+  rolldown ["other","named"]
+  tsdown   ["other","named"]
+  vite     ["other","named"]
+a tuple, types after default
+  rolldown trait-flattener (static-kind): Base.names is declared as a tuple, which doesn't merge, at /node_modules/other/types/index.d.ts:1:29
+  tsdown   trait-flattener (static-kind): Base.names is declared as a tuple, which doesn't merge, at /node_modules/other/types/index.d.ts:1:29
+  vite     trait-flattener (static-kind): Base.names is declared as a tuple, which doesn't merge, at /node_modules/other/types/index.d.ts:1:29
+a tuple, main and types
+  rolldown ["other","named"]
+  tsdown   ["other","named"]
+  vite     ["other","named"]
+an array that only the declarations give, main and types
+  rolldown trait-flattener (static-kind): Base.names has a value whose kind can't be read, at /node_modules/other/dist/index.js:1:21
+  tsdown   trait-flattener (static-kind): Base.names has a value whose kind can't be read, at /node_modules/other/dist/index.js:1:21
+  vite     trait-flattener (static-kind): Base.names has a value whose kind can't be read, at /node_modules/other/dist/index.js:1:21
+another copy of the package, which declares an array
+  rolldown ["copy","named"]
+  tsdown   ["copy","named"]
+  vite     trait-flattener (static-kind): Base.names is declared as a tuple, which doesn't merge, at /node_modules/pkg/types/index.d.ts:1:29
+another copy of the package, which declares a tuple
+  rolldown trait-flattener (static-kind): Base.names is declared as a tuple, which doesn't merge, at /node_modules/x/node_modules/pkg/types/index.d.ts:1:29
+  tsdown   trait-flattener (static-kind): Base.names is declared as a tuple, which doesn't merge, at /node_modules/x/node_modules/pkg/types/index.d.ts:1:29
+  vite     ["pkg","named"]
+another module of the package, which declares an array
+  rolldown trait-flattener (static-kind): Base.names is declared as a tuple, which doesn't merge, at /node_modules/pkg/types/index.d.ts:1:29
+  tsdown   trait-flattener (static-kind): Base.names is declared as a tuple, which doesn't merge, at /node_modules/pkg/types/index.d.ts:1:29
+  vite     trait-flattener (static-kind): Base.names is declared as a tuple, which doesn't merge, at /node_modules/pkg/types/index.d.ts:1:29
+a tuple, main and types, pkg not installed
+  rolldown ["other","named"]
+  tsdown   ["other","named"]
+  vite     ["other","named"]
+a tuple, scoped
+  rolldown trait-flattener (static-kind): Base.names is declared as a tuple, which doesn't merge, at /node_modules/@s/other/types/index.d.ts:1:29
+  tsdown   trait-flattener (static-kind): Base.names is declared as a tuple, which doesn't merge, at /node_modules/@s/other/types/index.d.ts:1:29
+  vite     trait-flattener (static-kind): Base.names is declared as a tuple, which doesn't merge, at /node_modules/@s/other/types/index.d.ts:1:29
+no alias, an array
+  rolldown ["pkg","named"]
+  tsdown   ["pkg","named"]
+  vite     ["pkg","named"]
+no alias, a tuple
+  rolldown trait-flattener (static-kind): Base.names is declared as a tuple, which doesn't merge, at /node_modules/pkg/types/index.d.ts:1:29
+  tsdown   trait-flattener (static-kind): Base.names is declared as a tuple, which doesn't merge, at /node_modules/pkg/types/index.d.ts:1:29
+  vite     trait-flattener (static-kind): Base.names is declared as a tuple, which doesn't merge, at /node_modules/pkg/types/index.d.ts:1:29
+no alias, a tuple under @types
+  rolldown trait-flattener (static-kind): Base.names is declared as a tuple, which doesn't merge, at /node_modules/@types/pkg/types/index.d.ts:1:29
+  tsdown   trait-flattener (static-kind): Base.names is declared as a tuple, which doesn't merge, at /node_modules/@types/pkg/types/index.d.ts:1:29
+  vite     trait-flattener (static-kind): Base.names is declared as a tuple, which doesn't merge, at /node_modules/@types/pkg/types/index.d.ts:1:29
+no alias, a tuple, main, module and types
+  rolldown trait-flattener (static-kind): Base.names is declared as a tuple, which doesn't merge, at /node_modules/pkg/types/index.d.ts:1:29
+  tsdown   trait-flattener (static-kind): Base.names: the base's class chain can't be read to find its kind
+  vite     trait-flattener (static-kind): Base.names is declared as a tuple, which doesn't merge, at /node_modules/pkg/types/index.d.ts:1:29
+no alias, a tuple, installed under another name
+  rolldown trait-flattener (static-kind): Base.names is declared as a tuple, which doesn't merge, at /node_modules/pkg/types/index.d.ts:1:29
+  tsdown   trait-flattener (static-kind): Base.names is declared as a tuple, which doesn't merge, at /node_modules/pkg/types/index.d.ts:1:29
+  vite     trait-flattener (static-kind): Base.names is declared as a tuple, which doesn't merge, at /node_modules/pkg/types/index.d.ts:1:29
+paths alone, the other declares an array
+  rolldown ["other","named"]
+  tsdown   ["other","named"]
+paths alone, the other declares a tuple
+  rolldown trait-flattener (static-kind): Base.names is declared as a tuple, which doesn't merge, at /node_modules/other/index.d.ts:1:29
+  tsdown   trait-flattener (static-kind): Base.names is declared as a tuple, which doesn't merge, at /node_modules/other/index.d.ts:1:29
+
+### main
+the other declares an array
+  rolldown ["other","named"]
+  tsdown   ["other","named"]
+  vite     ["other","named"]
+the other declares a tuple
+  rolldown trait-flattener (static-kind): Base.names is declared as a tuple, which doesn't merge, at /node_modules/other/types/index.d.ts:1:29
+  tsdown   trait-flattener (static-kind): Base.names is declared as a tuple, which doesn't merge, at /node_modules/other/types/index.d.ts:1:29
+  vite     trait-flattener (static-kind): Base.names is declared as a tuple, which doesn't merge, at /node_modules/other/types/index.d.ts:1:29
+an array, types after default
+  rolldown ["other","named"]
+  tsdown   ["other","named"]
+  vite     ["other","named"]
+a tuple, types after default
+  rolldown trait-flattener (static-kind): Base.names is declared as a tuple, which doesn't merge, at /node_modules/other/types/index.d.ts:1:29
+  tsdown   trait-flattener (static-kind): Base.names is declared as a tuple, which doesn't merge, at /node_modules/other/types/index.d.ts:1:29
+  vite     trait-flattener (static-kind): Base.names is declared as a tuple, which doesn't merge, at /node_modules/other/types/index.d.ts:1:29
+a tuple, main and types
+  rolldown ["other","named"]
+  tsdown   ["other","named"]
+  vite     ["other","named"]
+an array that only the declarations give, main and types
+  rolldown trait-flattener (static-kind): Base.names has a value whose kind can't be read, at /node_modules/other/dist/index.js:1:21
+  tsdown   trait-flattener (static-kind): Base.names has a value whose kind can't be read, at /node_modules/other/dist/index.js:1:21
+  vite     trait-flattener (static-kind): Base.names has a value whose kind can't be read, at /node_modules/other/dist/index.js:1:21
+another copy of the package, which declares an array
+  rolldown ["copy","named"]
+  tsdown   ["copy","named"]
+  vite     trait-flattener (static-kind): Base.names is declared as a tuple, which doesn't merge, at /node_modules/pkg/types/index.d.ts:1:29
+another copy of the package, which declares a tuple
+  rolldown trait-flattener (static-kind): Base.names is declared as a tuple, which doesn't merge, at /node_modules/x/node_modules/pkg/types/index.d.ts:1:29
+  tsdown   trait-flattener (static-kind): Base.names is declared as a tuple, which doesn't merge, at /node_modules/x/node_modules/pkg/types/index.d.ts:1:29
+  vite     ["pkg","named"]
+another module of the package, which declares an array
+  rolldown ["lite","named"]
+  tsdown   ["lite","named"]
+  vite     ["lite","named"]
+a tuple, main and types, pkg not installed
+  rolldown ["other","named"]
+  tsdown   ["other","named"]
+  vite     ["other","named"]
+a tuple, scoped
+  rolldown trait-flattener (static-kind): Base.names is declared as a tuple, which doesn't merge, at /node_modules/@s/other/types/index.d.ts:1:29
+  tsdown   trait-flattener (static-kind): Base.names is declared as a tuple, which doesn't merge, at /node_modules/@s/other/types/index.d.ts:1:29
+  vite     trait-flattener (static-kind): Base.names is declared as a tuple, which doesn't merge, at /node_modules/@s/other/types/index.d.ts:1:29
+no alias, an array
+  rolldown ["pkg","named"]
+  tsdown   ["pkg","named"]
+  vite     ["pkg","named"]
+no alias, a tuple
+  rolldown trait-flattener (static-kind): Base.names is declared as a tuple, which doesn't merge, at /node_modules/pkg/types/index.d.ts:1:29
+  tsdown   trait-flattener (static-kind): Base.names is declared as a tuple, which doesn't merge, at /node_modules/pkg/types/index.d.ts:1:29
+  vite     trait-flattener (static-kind): Base.names is declared as a tuple, which doesn't merge, at /node_modules/pkg/types/index.d.ts:1:29
+no alias, a tuple under @types
+  rolldown ["pkg","named"]
+  tsdown   ["pkg","named"]
+  vite     ["pkg","named"]
+no alias, a tuple, main, module and types
+  rolldown ["pkg","named"]
+  tsdown   trait-flattener (static-kind): Base.names: the base's class chain can't be read to find its kind
+  vite     ["pkg","named"]
+no alias, a tuple, installed under another name
+  rolldown trait-flattener (static-kind): Base.names is declared as a tuple, which doesn't merge, at /node_modules/pkg/types/index.d.ts:1:29
+  tsdown   trait-flattener (static-kind): Base.names is declared as a tuple, which doesn't merge, at /node_modules/pkg/types/index.d.ts:1:29
+  vite     trait-flattener (static-kind): Base.names is declared as a tuple, which doesn't merge, at /node_modules/pkg/types/index.d.ts:1:29
+paths alone, the other declares an array
+  rolldown ["other","named"]
+  tsdown   ["other","named"]
+paths alone, the other declares a tuple
+  rolldown trait-flattener (static-kind): Base.names is declared as a tuple, which doesn't merge, at /node_modules/other/index.d.ts:1:29
+  tsdown   trait-flattener (static-kind): Base.names is declared as a tuple, which doesn't merge, at /node_modules/other/index.d.ts:1:29
+
+## probes/paths-resolution.ts.txt
+# The file that TypeScript finds, and the one that rolldown's resolver finds, as it is and with `tsconfig: 'auto'`.
+no paths
+  TypeScript    /node_modules/pkg/index.d.ts
+  as it is      /node_modules/pkg/index.d.ts
+  tsconfig auto /node_modules/pkg/index.d.ts
+paths
+  TypeScript    /node_modules/other/index.d.ts
+  as it is      /node_modules/pkg/index.d.ts
+  tsconfig auto /node_modules/pkg/index.d.ts
+paths, pkg not installed
+  TypeScript    /node_modules/other/index.d.ts
+  as it is      error: Cannot find module 'pkg'
+  tsconfig auto error: Cannot find module 'pkg'
+paths in an extended file
+  TypeScript    /node_modules/other/index.d.ts
+  as it is      /node_modules/pkg/index.d.ts
+  tsconfig auto /node_modules/pkg/index.d.ts
+paths in a referenced project
+  TypeScript    /node_modules/other/index.d.ts
+  as it is      /node_modules/pkg/index.d.ts
+  tsconfig auto /node_modules/pkg/index.d.ts
+paths to a declaration file
+  TypeScript    /types/pkg.d.ts
+  as it is      /node_modules/pkg/index.d.ts
+  tsconfig auto /node_modules/pkg/index.d.ts
+paths to a source
+  TypeScript    /lib/x.ts
+  as it is      error: Cannot find module '@/x'
+  tsconfig auto error: Cannot find module '@/x'
+paths, first target missing
+  TypeScript    /node_modules/other/index.d.ts
+  as it is      /node_modules/pkg/index.d.ts
+  tsconfig auto /node_modules/pkg/index.d.ts
+extends a missing file
+  TypeScript    /node_modules/pkg/index.d.ts
+  as it is      /node_modules/pkg/index.d.ts
+  tsconfig auto /node_modules/pkg/index.d.ts
+paths only in tsconfig.build.json
+  TypeScript    /node_modules/other/index.d.ts
+  as it is      /node_modules/pkg/index.d.ts
+  tsconfig auto /node_modules/pkg/index.d.ts
+no tsconfig
+  TypeScript    none
+  as it is      /node_modules/pkg/index.d.ts
+  tsconfig auto /node_modules/pkg/index.d.ts
+
+## The rows, with probes/merge-recheck-rows.patch.txt
+# The two rows of an alias fail without the sketch, so they are in each list but the last.
+=== head
+ FAIL  |node| tests/optimizer.node.test.ts:723 > an import that an alias takes to another package > should read the declarations of the package that the build takes
+AssertionError: expected [ [ 200, 200, 500 ], false ] to deeply equal [ [ 200, 200, 200 ], true ]
+ FAIL  |node| tests/optimizer.node.test.ts:728 > an import that an alias takes to another package > should refuse a tuple of it
+AssertionError: expected [ 200, 200, 200 ] to deeply equal [ 200, 200, 500 ]
+      Tests  2 failed | 115 passed (117)
+=== pathsOf without its null case
+ FAIL  |node| tests/optimizer.node.test.ts:723 > an import that an alias takes to another package > should read the declarations of the package that the build takes
+AssertionError: expected [ [ 200, 200, 500 ], false ] to deeply equal [ [ 200, 200, 200 ], true ]
+ FAIL  |node| tests/optimizer.node.test.ts:728 > an import that an alias takes to another package > should refuse a tuple of it
+AssertionError: expected [ 200, 200, 200 ] to deeply equal [ 200, 200, 500 ]
+ FAIL  |node| tests/optimizer.node.test.ts:750 > a null target in a package's exports > should not stop the dev server from serving a component
+AssertionError: expected [ [ 200, 200, 500 ], false ] to deeply equal [ [ 200, 200, 200 ], true ]
+ FAIL  |node| tests/optimizer.node.test.ts:756 > a null target in a package's exports > should not stop a build of a component
+TypeError: Cannot convert undefined or null to object
+ FAIL  |node| tests/package-types.node.test.ts:294 > a package's declarations through rolldown > should give the kind of a base's static with types after default and a null target in an array of targets
+ FAIL  |node| tests/package-types.node.test.ts:294 > a package's declarations through tsdown > should give the kind of a base's static with types after default and a null target in an array of targets
+ FAIL  |node| tests/package-types.node.test.ts:294 > a package's declarations through vite > should give the kind of a base's static with types after default and a null target in an array of targets
+AssertionError: promise rejected "Error: Build failed with 1 error:
+TypeError: Cannot convert undefined or null to object
+      Tests  7 failed | 110 passed (117)
+=== triedPaths without ?? {}
+ FAIL  |node| tests/optimizer.node.test.ts:723 > an import that an alias takes to another package > should read the declarations of the package that the build takes
+AssertionError: expected [ [ 200, 200, 500 ], false ] to deeply equal [ [ 200, 200, 200 ], true ]
+ FAIL  |node| tests/optimizer.node.test.ts:728 > an import that an alias takes to another package > should refuse a tuple of it
+AssertionError: expected [ 200, 200, 200 ] to deeply equal [ 200, 200, 500 ]
+ FAIL  |node| tests/package-types.node.test.ts:294 > a package's declarations through rolldown > should give the kind of a base's static with types after default and a null target in an array of targets
+ FAIL  |node| tests/package-types.node.test.ts:294 > a package's declarations through tsdown > should give the kind of a base's static with types after default and a null target in an array of targets
+ FAIL  |node| tests/package-types.node.test.ts:294 > a package's declarations through vite > should give the kind of a base's static with types after default and a null target in an array of targets
+AssertionError: promise rejected "Error: Build failed with 1 error:
+TypeError: Cannot convert undefined or null to object
+      Tests  5 failed | 112 passed (117)
+=== sketch, every row
+      Tests  763 passed (763)

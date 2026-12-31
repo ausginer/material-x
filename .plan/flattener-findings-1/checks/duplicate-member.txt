@@ -1,0 +1,54 @@
+probes/duplicate-member.ts.txt at 4cae95967 (main), rolldown 1.3.2, Vite 8.4.0-beta.1, tsdown 0.23.7, Node 26.13.1, 2026-12-22
+
+## control, one trait, .ts
+  rolldown  builds, gives {"describe":"first"}
+transforming...
+✓ 2 modules transformed.
+rendering chunks...
+  vite      builds, gives {"describe":"first"}
+  tsdown    builds, gives {"describe":"first"}
+  dev       serves it
+## two traits, a method, .ts
+  rolldown  FAILS: [PARSE_ERROR] Identifier `describe` has already been declared | │       ╰───── `describe` has already been declared here, and warns
+transforming...
+✓ 2 modules transformed.
+rendering chunks...
+  vite      builds, gives {"describe":"second"}, and warns
+  tsdown    FAILS: [PARSE_ERROR] Identifier `describe` has already been declared | │       ╰───── `describe` has already been declared here, and warns
+  dev       serves it
+## two traits, an accessor pair, .ts
+  rolldown  builds, gives {"label":"second"}, and warns
+transforming...
+✓ 2 modules transformed.
+rendering chunks...
+  vite      builds, gives {"label":"second"}, and warns
+  tsdown    builds, gives {"label":"second"}, and warns
+  dev       serves it
+## two traits, a static method, .ts
+  rolldown  FAILS: [PARSE_ERROR] Identifier `make` has already been declared | │            ╰─── `make` has already been declared here, and warns
+transforming...
+✓ 2 modules transformed.
+rendering chunks...
+  vite      builds, gives {"make":"second"}, and warns
+  tsdown    FAILS: [PARSE_ERROR] Identifier `make` has already been declared | │            ╰─── `make` has already been declared here, and warns
+  dev       serves it
+## a trait and the component, a method, .ts
+  rolldown  FAILS: [PARSE_ERROR] Identifier `describe` has already been declared | │       ╰───── `describe` has already been declared here
+transforming...
+✓ 2 modules transformed.
+rendering chunks...
+  vite      builds, gives {"describe":"own"}
+  tsdown    FAILS: [PARSE_ERROR] Identifier `describe` has already been declared | │       ╰───── `describe` has already been declared here
+  dev       serves it
+## a trait and the component, an accessor pair, .ts
+  rolldown  builds, gives {"label":"own"}
+transforming...
+✓ 2 modules transformed.
+rendering chunks...
+  vite      builds, gives {"label":"own"}
+  tsdown    builds, gives {"label":"own"}
+  dev       serves it
+## no plugin, a class written with the method twice, .ts
+  rolldown  FAILS: [PARSE_ERROR] Identifier `describe` has already been declared | │       ╰───── `describe` has already been declared here
+## no plugin, a class written with the method twice, .js
+  rolldown  builds, gives {"describe":"second"}

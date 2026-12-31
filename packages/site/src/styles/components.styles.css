@@ -1,6 +1,6 @@
 /*
- * `/components/` and the component pages (`repo:RD-172` properties 3, 5,
- * 6 and 14). CSS chooses the columns before any script runs.
+ * `/material-x/components/` and the component pages (`repo:RD-172` properties
+ * 3, 5, 6 and 14). CSS chooses the columns before any script runs.
  */
 
 /* The Components page */
@@ -120,6 +120,15 @@
 }
 
 /*
+ * One width in every window, because the build arranges the items for the width
+ * that it sees. A narrower area scrolls.
+ */
+:is(.playground-instance, .variant-instance) > mx-carousel {
+  flex: none;
+  inline-size: 412px;
+}
+
+/*
  * A component page's columns: one under 840px, with the tree as a closed
  * disclosure above the article, and the tree beside the article from 840px.
  */
@@ -170,7 +179,8 @@
   }
 }
 
-.component-summary {
+.component-summary,
+.component-replaces {
   max-inline-size: 72ch;
   margin: 0;
 }
@@ -316,11 +326,6 @@
   min-block-size: 200px;
   padding: 32px;
   box-sizing: border-box;
-  background-image: radial-gradient(
-    var(--md-sys-color-outline-variant) 1px,
-    transparent 1px
-  );
-  background-size: 16px 16px;
 }
 
 .playground-opener {
@@ -345,6 +350,34 @@
   line-height: var(--md-sys-typescale-body-medium-line-height);
   white-space: pre-wrap;
   overflow-wrap: anywhere;
+}
+
+/*
+ * In a narrow window each attribute, text and end tag of the code is on a line
+ * of its own (`repo:RD-255`). The white space between the pieces collapses, and
+ * each level is indented by the padding of the element that holds it. A text and
+ * the `>` after a tag's attributes need no rule: what stands beside a block has
+ * its own line.
+ */
+@media (width < 600px) {
+  .code-block {
+    white-space: normal;
+  }
+
+  .playground-tag,
+  .playground-attribute,
+  .playground-content,
+  .playground-end-tag {
+    display: block;
+  }
+
+  /* `ch` leaves out the letter spacing, which the code inherits from the body. */
+  .playground-attribute,
+  .playground-content {
+    padding-inline-start: calc(
+      2 * (1ch + var(--md-sys-typescale-body-large-tracking))
+    );
+  }
 }
 
 .playground-controls {
@@ -410,6 +443,11 @@
  */
 .entry-row .variant-instance > * {
   inline-size: 160px;
+  /*
+   * A closed FAB's size. The block size of a vertical element is its width, and
+   * Chromium keeps the width that it computed before the FAB arrived (#1088).
+   */
+  min-block-size: 56px;
   text-align: start;
 }
 
@@ -424,21 +462,25 @@
   font-size: var(--md-sys-typescale-body-medium-size);
 }
 
-.swatch-cell {
+.color-sample-cell {
   display: inline-flex;
   align-items: center;
   gap: 8px;
 }
 
-/* A colour role's swatch, which its custom property colours. */
-.swatch {
-  display: inline-block;
+/*
+ * A sample of a color role, in the color of its custom property. It keeps its
+ * size beside a long name of a role. The picker's seeds are `.swatch`, whose
+ * styles reach every page once the popup opens.
+ */
+.color-sample {
+  flex: none;
   inline-size: 20px;
   block-size: 20px;
   box-sizing: border-box;
   border: 1px solid var(--md-sys-color-outline-variant);
   border-radius: 6px;
-  background-color: var(--swatch);
+  background-color: var(--sample-color);
 }
 
 .notes {
@@ -477,9 +519,9 @@
 
 /* Previous and next */
 
-.neighbours {
+.neighbors {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 12px;
   margin-block-start: 24px;
 
@@ -494,17 +536,25 @@
   }
 }
 
-.neighbour-label,
-.neighbour-title {
+.neighbor-label,
+.neighbor-title {
   display: block;
 }
 
-.neighbour-label {
+.neighbor-label {
   color: var(--md-sys-color-on-surface-variant);
   font-size: var(--md-sys-typescale-label-medium-size);
 }
 
-.neighbour-title {
+.neighbor-title {
   font-size: var(--md-sys-typescale-title-large-size);
   line-height: var(--md-sys-typescale-title-large-line-height);
+}
+
+/* At the large size, a word of a title is wider than its card's content at 360px. */
+@media (width < 600px) {
+  .neighbor-title {
+    font-size: var(--md-sys-typescale-title-medium-size);
+    line-height: var(--md-sys-typescale-title-medium-line-height);
+  }
 }

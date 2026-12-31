@@ -2,9 +2,7 @@ import {
   ControlledElement,
   type ControlledElementConstructor,
 } from '@ydinjs/core/element.js';
-import { withParts } from '@ydinjs/core/parts.js';
 import { compose, type Composed } from '@ydinjs/core/traits/composition.js';
-import { $ripple } from '../core/animations/ripple/ripple.ts';
 import template from './button-card.tpl.html' with { type: 'html' };
 import {
   type InteractiveCardCoreCSSProperties,
@@ -55,6 +53,9 @@ const ButtonCardConstructor: Composed<
  *
  * @csspart impl - Internal native button element, the card's box.
  *
+ * @cssstate focus-visible - The native button matches `:focus-visible`, which the
+ * element itself never does.
+ *
  * @cssprop --md-card-container-color - Overrides the container color.
  * @cssprop --md-card-container-shape - Overrides the container corner radius.
  * @cssprop --md-card-outline-color - Overrides the outline color of the
@@ -68,7 +69,6 @@ const ButtonCardConstructor: Composed<
  *
  * @event click - Fired when the card is activated.
  */
-@withParts($ripple)
 export default class ButtonCard extends ButtonCardConstructor {
   constructor() {
     super();

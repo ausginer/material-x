@@ -1,0 +1,33 @@
+/** Applies each mutation of the forced colours to the built site (dist), runs HM13 in the engine of argv[2] without a build, and puts dist back. */
+import { execFile } from 'node:child_process';
+import { readFile, readdir, writeFile } from 'node:fs/promises';
+import { promisify } from 'node:util';
+const SITE = '<root>/packages/site';
+const engine = process.argv[2]!;
+const run = promisify(execFile);
+const sheets = (await readdir(SITE + '/dist/_astro')).filter((f) => f.endsWith('.css')).map((f) => SITE + '/dist/_astro/' + f);
+const texts = await Promise.all(sheets.map((f) => readFile(f, 'utf8')));
+const found = sheets.filter((_, i) => texts[i]!.includes('.home-shapes{'));
+if (found.length !== 1) throw new Error('sheets: ' + found.length);
+const css = found[0]!;
+const forced = (rule: string) => (t: string) => t + '@media (forced-colors:active){' + rule + '}';
+const RULE = '.home-shapes{forced-color-adjust:none;';
+const M: ReadonlyArray<readonly [string, (t: string) => string]> = [
+  ['unmutated', (t) => t],
+  ['the forced-colours rule removed', (t) => { if (t.split(RULE).length !== 2) throw new Error('rule not found once'); return t.replace(RULE, '.home-shapes{'); }],
+  ['one shape alone loses its colour', forced('.home-shapes>span:last-child{forced-color-adjust:auto}')],
+  ['the shapes take the system text colour', forced('.home-shapes>span{background-color:CanvasText!important}')],
+  ['one shape takes the dark scheme\'s value always', forced('.home-shapes>span:first-child{background-color:rgb(177,209,138)!important}')],
+  ['the row chooses the light scheme', forced('.home-shapes{color-scheme:light}')],
+  ['the row chooses the dark scheme', forced('.home-shapes{color-scheme:dark}')],
+];
+const original = await readFile(css, 'utf8');
+for (const [name, change] of M) {
+  await writeFile(css, change(original));
+  try {
+    const r: any = await run('aube', ['exec', '--', 'vitest', 'run', '-c', '<S>/nobuild.config.ts', 'tests/rows/home.node.test.ts', '-t', 'HM13:', '--testTimeout=180000'], { cwd: SITE, env: { ...process.env, NO_COLOR: '1', MX_TEST_ENGINES: engine }, maxBuffer: 1 << 28 }).then((x) => ({ code: 0, ...x }), (e) => e);
+    const lines: string[] = (r.stdout + '\n' + r.stderr).split('\n');
+    console.log('== [' + engine + '] ' + name + '\nexit ' + r.code + '; ' + (lines.find((l) => /^\s+Tests\s/u.test(l))?.trim() ?? 'no test ran\n' + lines.slice(-30).join('\n')));
+    for (const l of new Set(lines.map((l) => l.trim()).filter((l) => /^(FAIL|AssertionError|Error:)/u.test(l)))) console.log('  ' + l);
+  } finally { await writeFile(css, original); }
+}

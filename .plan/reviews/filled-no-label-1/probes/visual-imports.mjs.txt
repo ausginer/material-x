@@ -1,0 +1,5 @@
+
+import { readFileSync, existsSync, globSync } from 'node:fs'; import { dirname, resolve } from 'node:path';
+const root = process.argv[2]; const seen = (f, s = new Set()) => { if (s.has(f) || !existsSync(f)) return s; s.add(f); if (!f.endsWith('.ts')) return s; for (const m of readFileSync(f, 'utf8').matchAll(/(?:from|import)\s*\(?\s*['"](\.[^'"?]+)/g)) seen(resolve(dirname(f), m[1]), s); return s; };
+const files = globSync(root + '/packages/material-x/tests/**/*.visual.browser.test.ts').filter((f) => !f.includes('__screenshots__')); console.log(files.length);
+for (const f of files) { const hit = [...seen(f)].filter((x) => /src\/(text-field\/(multiline-)?text-field|select\/select)\.ts$/.test(x)); if (hit.length) console.log(f.replace(root, ''), hit.map((x) => x.split('/').pop()).join(',')); }

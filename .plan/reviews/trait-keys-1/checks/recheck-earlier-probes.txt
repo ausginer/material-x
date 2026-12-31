@@ -1,0 +1,79 @@
+# The proof's probes and the architect's super-in-a-getter.ts.txt with the plugin of 15eb3eb57. For the proof's: only the rows that differ from the readings at 3157b554c. rolldown 1.3.2, tsdown 0.23.7, Vite 8.4.0-beta.1, tsc 7.0.2.
+## shared-chunks
+head CHUNK rolldown str consumer of b in rolldown | OK false
+head CHUNK rolldown str consumer of b in vite | OK false
+head CHUNK rolldown str consumer of c in rolldown | OK pa
+head CHUNK rolldown str consumer of c in vite | OK pa
+head CHUNK tsdown str consumer of b in rolldown | OK false
+head CHUNK tsdown str consumer of b in vite | OK false
+head CHUNK tsdown str consumer of c in rolldown | OK pa
+head CHUNK tsdown str consumer of c in vite | OK pa
+head CHUNK vite str consumer of b in rolldown | OK false
+head CHUNK vite str consumer of b in vite | OK false
+head CHUNK vite str consumer of c in rolldown | OK pa
+head CHUNK vite str consumer of c in vite | OK pa
+## types-after-default
+head rolldown | default, types | array/call | builds ["base","named"]
+head rolldown | default, types | tuple/array | FAILS trait-flattener (static-kind): Base.names is declared as a tuple, which doesn't merge, at node_modules/pkg/types/index.d.ts:1:29
+head tsdown | default, types | array/call | builds ["base","named"]
+head tsdown | default, types | tuple/array | FAILS trait-flattener (static-kind): Base.names is declared as a tuple, which doesn't merge, at node_modules/pkg/types/index.d.ts:1:29
+head vite | default, types | array/call | builds ["base","named"]
+head vite | default, types | tuple/array | FAILS trait-flattener (static-kind): Base.names is declared as a tuple, which doesn't merge, at node_modules/pkg/types/index.d.ts:1:29
+## component-forms
+head rolldown | getter spreading super | ERR trait-flattener (static-kind-mismatch): observedAttributes is array in Nameable and a static getter in the component, which doesn't merge; write a static field with only the component's own value, which merges with the trait's
+head vite | getter spreading super | ERR trait-flattener (static-kind-mismatch): observedAttributes is array in Nameable and a static getter in the component, which doesn't merge; write a static field with only the component's own value, which merges with the trait's
+head rolldown | getter alone | ERR trait-flattener (static-kind-mismatch): observedAttributes is array in Nameable and a static getter in the component, which doesn't merge; write a static field with only the component's own value, which merges with the trait's
+head vite | getter alone | ERR trait-flattener (static-kind-mismatch): observedAttributes is array in Nameable and a static getter in the component, which doesn't merge; write a static field with only the component's own value, which merges with the trait's
+head rolldown | quoted getter | ERR trait-flattener (static-kind-mismatch): observedAttributes is array in Nameable and a static getter in the component, which doesn't merge; write a static field with only the component's own value, which merges with the trait's
+head vite | quoted getter | ERR trait-flattener (static-kind-mismatch): observedAttributes is array in Nameable and a static getter in the component, which doesn't merge; write a static field with only the component's own value, which merges with the trait's
+head rolldown | computed literal getter | ERR trait-flattener (static-kind-mismatch): observedAttributes is array in Nameable and a static getter in the component, which doesn't merge; write a static field with only the component's own value, which merges with the trait's
+head vite | computed literal getter | ERR trait-flattener (static-kind-mismatch): observedAttributes is array in Nameable and a static getter in the component, which doesn't merge; write a static field with only the component's own value, which merges with the trait's
+head rolldown | setter | ERR trait-flattener (static-kind-mismatch): make is array in A and a static setter in the component, which doesn't merge; write a static field with only the component's own value, which merges with the trait's
+head vite | setter | ERR trait-flattener (static-kind-mismatch): make is array in A and a static setter in the component, which doesn't merge; write a static field with only the component's own value, which merges with the trait's
+head rolldown | method | ERR trait-flattener (static-kind-mismatch): make is array in A and a static method in the component, which doesn't merge; write a static field with only the component's own value, which merges with the trait's
+head vite | method | ERR trait-flattener (static-kind-mismatch): make is array in A and a static method in the component, which doesn't merge; write a static field with only the component's own value, which merges with the trait's
+head rolldown | accessor field | ERR trait-flattener (static-kind-mismatch): make is object in A and a static accessor field in the component, which doesn't merge; write a static field with only the component's own value, which merges with the trait's
+head vite | accessor field | ERR trait-flattener (static-kind-mismatch): make is object in A and a static accessor field in the component, which doesn't merge; write a static field with only the component's own value, which merges with the trait's
+## built-traits
+head PLACE rolldown getter {"file":"place/rolldowngetter/foo.ts","line":11,"column":1}  9 | export class Foo extends FooBase {
+head PLACE vite getter {"file":"place/vitegetter/foo.ts","line":11,"column":1}  9 | export class Foo extends FooBase {
+head PLACE rolldown novalue {"file":"place/rolldownnovalue/foo.ts","line":11,"column":1}  9 | export class Foo extends FooBase {
+head PLACE vite novalue {"file":"place/vitenovalue/foo.ts","line":11,"column":1}  9 | export class Foo extends FooBase {
+head built rolldown raw chunk str | OK "pa"
+head built rolldown raw chunk nul | OK null
+head built tsdown raw chunk str | OK "pa"
+head built tsdown raw chunk nul | OK null
+head built vite raw chunk str | OK "pa"
+head built vite raw chunk nul | OK null
+## manifest-forms
+head rolldown | versioned only | ERR trait-flattener (static-kind): Base.names has a value whose kind can't be read, at rolldownversioned-only/node_modules/pkg/dist/index.js:2:21
+head rolldown | versioned, then a plain types of another kind | ERR trait-flattener (static-kind): Base.names is declared as a tuple, which doesn't merge, at rolldownversioned-then-a-plain-types-of-another-kind/node_modules/pkg/types/old.d.ts:1:29
+head rolldown | types after default | OK ["base","named"] []
+head vite | versioned only | ERR trait-flattener (static-kind): Base.names has a value whose kind can't be read, at viteversioned-only/node_modules/pkg/dist/index.js:2:21
+head vite | versioned, then a plain types of another kind | ERR trait-flattener (static-kind): Base.names is declared as a tuple, which doesn't merge, at viteversioned-then-a-plain-types-of-another-kind/node_modules/pkg/types/old.d.ts:1:29
+head vite | types after default | OK ["base","named"] []
+head REBUILD declarations appear | first ["ERR","trait-flattener (static-kind): Base.names has a value whose kind can't be read, at …"] | same plugin ["OK",["base","named"]] | new plugin ["OK",["base","named"]]
+head REBUILD manifest gains types | first ["ERR","trait-flattener (static-kind): Base.names has a value whose kind can't be read, at …"] | same plugin ["OK",["base","named"]] | new plugin ["OK",["base","named"]]
+head REBUILD manifest moves types | first ["ERR","trait-flattener (static-kind): Base.names is declared as a tuple, which doesn't merge, at …"] | same plugin ["OK",["base","named"]] | new plugin ["OK",["base","named"]]
+## dev-server-and-page, every row, in Chromium
+head DEV exclude=0 good | null | errors ["Failed to load resource: the server responded with a status of 500 (Internal Server Error)"] | overlay [plugin:trait-flattener] ENOENT: no such file or directory, open 'good/.cache0/deps/pkg.js' @ main.ts
+head DEV exclude=2 good | {"make":"pa","n":5,"hello":"hello","oa":["name","label"],"seen":[["label","l"],["name","n"]],"names":["base","named"]} | errors [] | overlay  @ 
+head APP good | {"make":"pa","n":5,"hello":"hello","oa":["name","label"],"seen":[["label","l"],["name","n"]],"names":["base","named"]} | errors [] | overlay  @ 
+head DEV exclude=0 getter | null | errors ["Failed to load resource: the server responded with a status of 500 (Internal Server Error)"] | overlay [plugin:trait-flattener] trait-flattener (static-kind-mismatch): observedAttributes is array in Nameable and a static getter in the component, which doesn't merge; write a static field with only the component's own value, which merges with the trait's @ main.ts:6:1
+head DEV exclude=2 getter | null | errors ["Failed to load resource: the server responded with a status of 500 (Internal Server Error)"] | overlay [plugin:trait-flattener] trait-flattener (static-kind-mismatch): observedAttributes is array in Nameable and a static getter in the component, which doesn't merge; write a static field with only the component's own value, which merges with the trait's @ main.ts:6:1
+head APP ERR getter trait-flattener (static-kind-mismatch): observedAttributes is array in Nameable and a static getter in the component, which doesn't merge; write a static field with only the component's own value, which merges with the trait's
+head DEV exclude=0 novalue | null | errors ["Failed to load resource: the server responded with a status of 500 (Internal Server Error)"] | overlay [plugin:trait-flattener] trait-flattener (component-field): the component's field name has no value, and trait Nameable supplies the key; write declare to change only its type, or give the field a value @ main.ts:6:1
+head DEV exclude=2 novalue | null | errors ["Failed to load resource: the server responded with a status of 500 (Internal Server Error)"] | overlay [plugin:trait-flattener] trait-flattener (component-field): the component's field name has no value, and trait Nameable supplies the key; write declare to change only its type, or give the field a value @ main.ts:6:1
+head APP ERR novalue trait-flattener (component-field): the component's field name has no value, and trait Nameable supplies the key; write declare to change only its type, or give the field a value
+## super-in-a-getter
+getter, super.names | FAILS (static-kind-mismatch): names is array in A and a static getter in the component, which doesn't merge; write a static field with only the component's own value, which merges with the trait's
+getter, super['names'] | FAILS (static-kind-mismatch): names is array in A and a static getter in the component, which doesn't merge; write a static field with only the component's own value, which merges with the trait's
+getter, no super | FAILS (static-kind-mismatch): names is array in A and a static getter in the component, which doesn't merge; write a static field with only the component's own value, which merges with the trait's
+method, super.names | FAILS (static-kind-mismatch): names is array in A and a static method in the component, which doesn't merge; write a static field with only the component's own value, which merges with the trait's
+accessor field, super.names | FAILS (static-kind-mismatch): names is array in A and a static accessor field in the component, which doesn't merge; write a static field with only the component's own value, which merges with the trait's
+static field, super.names | FAILS (class-super-trait-member): the component uses super.names, which a trait supplies
+static field | builds ["a","c"]
+another static getter, super.names | FAILS (class-super-trait-member): the component uses super.names, which a trait supplies
+getter without super, and a method with super.run | FAILS (static-kind-mismatch): names is array in A and a static getter in the component, which doesn't merge; write a static field with only the component's own value, which merges with the trait's
+a later trait: getter, super.names | FAILS (trait-member): Z.names: super is the component's base, not the trait's bound
+an earlier trait: getter, super.names | FAILS (trait-member): Z.names: super is the component's base, not the trait's bound

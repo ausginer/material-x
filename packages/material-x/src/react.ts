@@ -6,6 +6,12 @@ import type {
   BadgeEvents,
   BadgeProperties,
 } from './badge/badge.ts';
+import type BottomSheet from './bottom-sheet/bottom-sheet.ts';
+import type {
+  BottomSheetCSSProperties,
+  BottomSheetEvents,
+  BottomSheetProperties,
+} from './bottom-sheet/bottom-sheet.ts';
 import type Button from './button/button.ts';
 import type {
   ButtonCSSProperties,
@@ -76,6 +82,30 @@ import type {
   LinkCardEvents,
   LinkCardProperties,
 } from './card/link-card.ts';
+import type CarouselButtonItem from './carousel/carousel-button-item.ts';
+import type {
+  CarouselButtonItemCSSProperties,
+  CarouselButtonItemEvents,
+  CarouselButtonItemProperties,
+} from './carousel/carousel-button-item.ts';
+import type CarouselItem from './carousel/carousel-item.ts';
+import type {
+  CarouselItemCSSProperties,
+  CarouselItemEvents,
+  CarouselItemProperties,
+} from './carousel/carousel-item.ts';
+import type CarouselLinkItem from './carousel/carousel-link-item.ts';
+import type {
+  CarouselLinkItemCSSProperties,
+  CarouselLinkItemEvents,
+  CarouselLinkItemProperties,
+} from './carousel/carousel-link-item.ts';
+import type {
+  CarouselCSSProperties,
+  CarouselEvents,
+  CarouselProperties,
+} from './carousel/carousel.ts';
+import type Carousel from './carousel/carousel.ts';
 import type Checkbox from './checkbox/checkbox.ts';
 import type {
   CheckboxCSSProperties,
@@ -120,6 +150,18 @@ import type {
   LinkFABEvents,
   LinkFABProperties,
 } from './fab/link-fab.ts';
+import type FABMenuItem from './fab-menu/fab-menu-item.ts';
+import type {
+  FABMenuItemCSSProperties,
+  FABMenuItemEvents,
+  FABMenuItemProperties,
+} from './fab-menu/fab-menu-item.ts';
+import type FABMenu from './fab-menu/fab-menu.ts';
+import type {
+  FABMenuCSSProperties,
+  FABMenuEvents,
+  FABMenuProperties,
+} from './fab-menu/fab-menu.ts';
 import type Icon from './icon/icon.ts';
 import type {
   IconCSSProperties,
@@ -209,6 +251,11 @@ import type {
   RadioProperties,
 } from './radio/radio.ts';
 import type {
+  ScrollFieldEvents,
+  ScrollFieldProperties,
+} from './scroll-field/scroll-field.ts';
+import type ScrollField from './scroll-field/scroll-field.ts';
+import type {
   SearchBarEvents,
   SearchBarProperties,
 } from './search/search-bar.ts';
@@ -230,6 +277,12 @@ import type {
   SelectEvents,
   SelectProperties,
 } from './select/select.ts';
+import type SideSheet from './side-sheet/side-sheet.ts';
+import type {
+  SideSheetCSSProperties,
+  SideSheetEvents,
+  SideSheetProperties,
+} from './side-sheet/side-sheet.ts';
 import type Slider from './slider/slider.ts';
 import type {
   SliderCSSProperties,
@@ -325,6 +378,12 @@ type JSXWrapper<
 
 type BadgeJSX = JSXWrapper<Badge, BadgeProperties, BadgeEvents>;
 
+type BottomSheetJSX = JSXWrapper<
+  BottomSheet,
+  BottomSheetProperties,
+  BottomSheetEvents
+>;
+
 type ButtonJSX = JSXWrapper<Button, ButtonProperties, ButtonEvents>;
 
 type IconButtonJSX = JSXWrapper<
@@ -391,6 +450,13 @@ type SuggestionChipJSX = JSXWrapper<
 type FABJSX = JSXWrapper<FAB, FABProperties, FABEvents>;
 type LinkFABJSX = JSXWrapper<LinkFAB, LinkFABProperties, LinkFABEvents>;
 
+type FABMenuJSX = JSXWrapper<FABMenu, FABMenuProperties, FABMenuEvents>;
+type FABMenuItemJSX = JSXWrapper<
+  FABMenuItem,
+  FABMenuItemProperties,
+  FABMenuItemEvents
+>;
+
 type IconJSX = JSXWrapper<Icon, IconProperties, IconEvents>;
 
 type LoadingIndicatorJSX = JSXWrapper<
@@ -422,6 +488,23 @@ type ButtonCardJSX = JSXWrapper<
   ButtonCardEvents
 >;
 
+type CarouselJSX = JSXWrapper<Carousel, CarouselProperties, CarouselEvents>;
+type CarouselItemJSX = JSXWrapper<
+  CarouselItem,
+  CarouselItemProperties,
+  CarouselItemEvents
+>;
+type CarouselButtonItemJSX = JSXWrapper<
+  CarouselButtonItem,
+  CarouselButtonItemProperties,
+  CarouselButtonItemEvents
+>;
+type CarouselLinkItemJSX = JSXWrapper<
+  CarouselLinkItem,
+  CarouselLinkItemProperties,
+  CarouselLinkItemEvents
+>;
+
 type CheckboxJSX = JSXWrapper<Checkbox, CheckboxProperties, CheckboxEvents>;
 
 type DialogJSX = JSXWrapper<Dialog, DialogProperties, DialogEvents>;
@@ -433,6 +516,8 @@ type RadioJSX = JSXWrapper<Radio, RadioProperties, RadioEvents>;
 type SelectJSX = JSXWrapper<Select, SelectProperties, SelectEvents>;
 
 type OptionJSX = JSXWrapper<Option, OptionProperties, OptionEvents>;
+
+type SideSheetJSX = JSXWrapper<SideSheet, SideSheetProperties, SideSheetEvents>;
 
 type SliderJSX = JSXWrapper<Slider, SliderProperties, SliderEvents>;
 
@@ -479,6 +564,12 @@ type NavigationItemJSX = JSXWrapper<
   NavigationItem,
   NavigationItemProperties,
   NavigationItemEvents
+>;
+
+type ScrollFieldJSX = JSXWrapper<
+  ScrollField,
+  ScrollFieldProperties,
+  ScrollFieldEvents
 >;
 
 type SearchBarJSX = JSXWrapper<SearchBar, SearchBarProperties, SearchBarEvents>;
@@ -530,6 +621,7 @@ declare module 'react' {
   namespace JSX {
     interface IntrinsicElements {
       'mx-badge': BadgeJSX;
+      'mx-bottom-sheet': BottomSheetJSX;
       'mx-button': ButtonJSX;
       'mx-icon-button': IconButtonJSX;
       'mx-link-button': LinkButtonJSX;
@@ -542,6 +634,10 @@ declare module 'react' {
       'mx-card': CardJSX;
       'mx-link-card': LinkCardJSX;
       'mx-button-card': ButtonCardJSX;
+      'mx-carousel': CarouselJSX;
+      'mx-carousel-item': CarouselItemJSX;
+      'mx-carousel-button-item': CarouselButtonItemJSX;
+      'mx-carousel-link-item': CarouselLinkItemJSX;
       'mx-checkbox': CheckboxJSX;
       'mx-assist-chip': AssistChipJSX;
       'mx-chip-set': ChipSetJSX;
@@ -552,16 +648,20 @@ declare module 'react' {
       'mx-divider': DividerJSX;
       'mx-fab': FABJSX;
       'mx-link-fab': LinkFABJSX;
+      'mx-fab-menu': FABMenuJSX;
+      'mx-fab-menu-item': FABMenuItemJSX;
       'mx-list': ListJSX;
       'mx-list-item': ListItemJSX;
       'mx-list-button-item': ListButtonItemJSX;
       'mx-list-link-item': ListLinkItemJSX;
       'mx-sortable-list': SortableListJSX;
       'mx-radio': RadioJSX;
+      'mx-scroll-field': ScrollFieldJSX;
       'mx-search-bar': SearchBarJSX;
       'mx-search-view': SearchViewJSX;
       'mx-select': SelectJSX;
       'mx-option': OptionJSX;
+      'mx-side-sheet': SideSheetJSX;
       'mx-slider': SliderJSX;
       'mx-snackbar': SnackbarJSX;
       'mx-switch': SwitchJSX;
@@ -591,6 +691,7 @@ declare module 'react' {
   export interface CSSProperties
     extends
       BadgeCSSProperties,
+      BottomSheetCSSProperties,
       ButtonCSSProperties,
       IconButtonCSSProperties,
       LinkButtonCSSProperties,
@@ -603,10 +704,16 @@ declare module 'react' {
       CardCSSProperties,
       LinkCardCSSProperties,
       ButtonCardCSSProperties,
+      CarouselCSSProperties,
+      CarouselItemCSSProperties,
+      CarouselButtonItemCSSProperties,
+      CarouselLinkItemCSSProperties,
       CheckboxCSSProperties,
       DividerCSSProperties,
       FABCSSProperties,
       LinkFABCSSProperties,
+      FABMenuCSSProperties,
+      FABMenuItemCSSProperties,
       IconCSSProperties,
       ListCSSProperties,
       LoadingIndicatorCSSProperties,
@@ -624,6 +731,7 @@ declare module 'react' {
       RadioCSSProperties,
       SelectCSSProperties,
       OptionCSSProperties,
+      SideSheetCSSProperties,
       SliderCSSProperties,
       SwitchCSSProperties,
       TabsCSSProperties,

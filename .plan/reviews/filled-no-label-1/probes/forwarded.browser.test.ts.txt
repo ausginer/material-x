@@ -1,0 +1,18 @@
+
+import { it } from 'vitest';
+import '../../src/text-field/text-field.ts';
+import '../../src/select/select.ts';
+import { nextFrame } from '../browser.ts';
+it('forwarded', async () => {
+  const out = ['native :has-slotted ' + CSS.supports('selector(:has-slotted)')];
+  for (const tag of ['mx-text-field', 'mx-select']) for (const outlined of [false, true]) for (const slot of ['label', 'lead', 'support']) for (const mode of ['none', 'forwarded empty', 'forwarded full']) {
+    const w = document.createElement('div'); w.style.inlineSize = '260px'; w.attachShadow({ mode: 'open' });
+    w.shadowRoot.innerHTML = '<' + tag + (outlined ? ' outlined' : '') + '>' + (mode === 'none' ? '' : '<slot name="x" slot="' + slot + '"></slot>') + '</' + tag + '>';
+    if (mode === 'forwarded full') w.innerHTML = '<span slot="x">Text</span>';
+    document.body.append(w); const f = w.shadowRoot.firstElementChild; if (tag === 'mx-text-field') f.value = 'Ann'; await nextFrame(); await nextFrame();
+    const h = f.getBoundingClientRect(), b = f.shadowRoot.querySelector('.input').getBoundingClientRect(); const s = f.shadowRoot.querySelector('slot[name=' + slot + ']');
+    let native = 'n/a'; try { const probe = document.createElement('style'); native = s.matches(':has-slotted'); } catch {}
+    out.push([tag, outlined ? 'outlined' : 'filled', slot, mode + ':', 'line top', (b.top - h.top).toFixed(1), 'line left', (b.left - h.left).toFixed(1), 'field height', h.height.toFixed(1), 'native match', native].join(' ')); w.remove();
+  }
+  console.log('FWD\n' + out.join('\n') + '\nEND');
+}, 60000);

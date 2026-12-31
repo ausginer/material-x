@@ -1,0 +1,63 @@
+diff --git a/packages/site/tests/rows/fonts.node.test.ts b/packages/site/tests/rows/fonts.node.test.ts
+index 289fb0b15..7f4294497 100644
+--- a/packages/site/tests/rows/fonts.node.test.ts
++++ b/packages/site/tests/rows/fonts.node.test.ts
+@@ -727,24 +727,28 @@ describe('FN7: the typefaces', () => {
+     await withPage('', {}, async (page) => {
+       await waitForFonts(page);
+ 
+-      await expect(
+-        page.evaluate(() =>
+-          [...document.fonts]
+-            .filter(({ status }) => status === 'loaded')
+-            .map(
+-              ({ family, weight }) =>
+-                `${family.replaceAll(/["']/gu, '')} ${weight}`,
+-            )
+-            .sort(),
+-        ),
+-      ).resolves.toEqual([
+-        'Material Symbols Outlined 400',
+-        'Roboto 400',
+-        'Roboto 500',
+-        'Roboto 700',
+-        'Roboto Flex 1000',
+-        'Roboto Mono 400',
+-      ]);
++      await expect
++        .poll(
++          () =>
++            page.evaluate(() =>
++              [...document.fonts]
++                .filter(({ status }) => status === 'loaded')
++                .map(
++                  ({ family, weight }) =>
++                    `${family.replaceAll(/["']/gu, '')} ${weight}`,
++                )
++                .sort(),
++            ),
++          { timeout: 10000 },
++        )
++        .toEqual([
++          'Material Symbols Outlined 400',
++          'Roboto 400',
++          'Roboto 500',
++          'Roboto 700',
++          'Roboto Flex 1000',
++          'Roboto Mono 400',
++        ]);
+ 
+       for (const [font, width] of [
+         ['400 100px "Roboto"', 1549.7],
+diff --git a/packages/site/tests/support/site.ts b/packages/site/tests/support/site.ts
+index 01feb586e..fdac314fb 100644
+--- a/packages/site/tests/support/site.ts
++++ b/packages/site/tests/support/site.ts
+@@ -146,6 +146,7 @@ export async function waitForChrome(page: Page): Promise<void> {
+ export async function waitForFonts(page: Page): Promise<void> {
+   const isDone = await page.evaluate(
+     () =>
++      document.readyState === 'complete' &&
+       document.fonts.status === 'loaded' &&
+       !document.documentElement.hasAttribute('data-fonts'),
+   );

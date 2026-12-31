@@ -1,0 +1,25 @@
+# probes/super-in-a-getter.ts.txt: rolldown builds, with rolldown 1.3.2. The architect, 2026-12-23.
+## 3157b554c
+getter, super.names | FAILS (class-super-trait-member): the component uses super.names, which a trait supplies
+getter, super['names'] | FAILS (class-computed-super): the component uses a computed super member
+getter, no super | FAILS (static-kind-mismatch): names is array in A and a static getter in the component, which doesn't merge; write a static field, whose value merges with the trait's
+method, super.names | FAILS (class-super-trait-member): the component uses super.names, which a trait supplies
+accessor field, super.names | FAILS (class-super-trait-member): the component uses super.names, which a trait supplies
+static field, super.names | FAILS (class-super-trait-member): the component uses super.names, which a trait supplies
+static field | builds ["a","c"]
+another static getter, super.names | FAILS (class-super-trait-member): the component uses super.names, which a trait supplies
+getter without super, and a method with super.run | FAILS (class-super-trait-member): the component uses super.run, which a trait supplies
+a later trait: getter, super.names | FAILS (trait-member): Z.names: super is the component's base, not the trait's bound
+an earlier trait: getter, super.names | FAILS (trait-member): Z.names: super is the component's base, not the trait's bound
+## 3157b554c with probes/types-after-default.patch.txt, which runs checkMergedStatics before checkLayers
+getter, super.names | FAILS (static-kind-mismatch): names is array in A and a static getter in the component, which doesn't merge; write a static field, whose value merges with the trait's
+getter, super['names'] | FAILS (static-kind-mismatch): names is array in A and a static getter in the component, which doesn't merge; write a static field, whose value merges with the trait's
+getter, no super | FAILS (static-kind-mismatch): names is array in A and a static getter in the component, which doesn't merge; write a static field, whose value merges with the trait's
+method, super.names | FAILS (static-kind-mismatch): names is array in A and a static method in the component, which doesn't merge; write a static field, whose value merges with the trait's
+accessor field, super.names | FAILS (static-kind-mismatch): names is array in A and a static accessor field in the component, which doesn't merge; write a static field, whose value merges with the trait's
+static field, super.names | FAILS (class-super-trait-member): the component uses super.names, which a trait supplies
+static field | builds ["a","c"]
+another static getter, super.names | FAILS (class-super-trait-member): the component uses super.names, which a trait supplies
+getter without super, and a method with super.run | FAILS (static-kind-mismatch): names is array in A and a static getter in the component, which doesn't merge; write a static field, whose value merges with the trait's
+a later trait: getter, super.names | FAILS (trait-member): Z.names: super is the component's base, not the trait's bound
+an earlier trait: getter, super.names | FAILS (trait-member): Z.names: super is the component's base, not the trait's bound

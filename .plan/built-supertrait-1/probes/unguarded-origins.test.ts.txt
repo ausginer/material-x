@@ -1,0 +1,66 @@
+// Two tests of the plugin's source that no row guards, at 6a3f7d294: where the import of a listed trait starts (#1107, A3),
+// and a subpath that exports names in full beside a pattern (#1032 property 2, D3).
+// Usage: save as packages/vite-traits-plugin/tests/unguarded-origins.node.test.ts, build core and vite-custom-element-assets, and
+// there run ARCH_OUT=<file> aube exec vitest run -c vitest.config.ts tests/unguarded-origins. The readings go to <file>, and the rows assert nothing.
+import { appendFileSync } from 'node:fs';
+import { mkdtemp, rm } from 'node:fs/promises';
+import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { rolldown } from 'rolldown';
+import { build as tsdown } from 'tsdown';
+import { afterAll, beforeAll, describe, expect, it } from 'vitest';
+import { viteTraitsPlugin } from '../src/plugin.ts';
+import { buildAndImport, BUILDS, writeFiles } from './builds.ts';
+import { FIXTURES } from './helpers.ts';
+const C = '@ydinjs/core/traits/composition.js';
+const rec = (l: any) => appendFileSync(process.env['ARCH_OUT']!, l + '\n');
+let root: string;
+beforeAll(async () => { root = await mkdtemp(join(fileURLToPath(FIXTURES), 'gen-arch-')); });
+afterAll(async () => { await rm(root, { recursive: true, force: true }); });
+const base = (t: string) => 'export declare class Base {\n  static readonly names: ' + t + ';\n}\n';
+const A = 'readonly string[]', T = 'readonly [string]';
+const COMP = "import { bound, compose, trait, type Composed } from '" + C + "';\nimport { Base } from 'pkg/index';\nconst Bound = bound<object>();\n@trait\nclass Named extends Bound { static readonly names: readonly string[] = ['named']; }\nconst FooBase: Composed<typeof Base, [typeof Named]> = compose(Base);\nexport class Foo extends FooBase {}\n";
+describe.each(Object.entries(BUILDS))('exact before pattern, %s', (host, build) => {
+  it.each([['pattern first', true], ['pattern last', false]] as const)('%s', async (n, first) => {
+    const run = async (exact: string, pattern: string, code: string) => {
+      const work = join(root, [host, first, exact === A].join('-'));
+      const p = { './*': { default: './dist/*.js', types: './types/wide/*.d.ts' } };
+      const e = { './index': { default: './dist/index.js', types: './types/index.d.ts' } };
+      await writeFiles(work, { 'package.json': '{"type":"module"}', 'foo.ts': COMP,
+        'node_modules/pkg/package.json': JSON.stringify({ name: 'pkg', version: '1.0.0', type: 'module', exports: first ? { ...p, ...e } : { ...e, ...p } }),
+        'node_modules/pkg/dist/index.js': 'const make = () => ["base"];\nexport class Base {\n  static names = ' + code + ';\n}\n',
+        'node_modules/pkg/types/index.d.ts': base(exact), 'node_modules/pkg/types/wide/index.d.ts': base(pattern) });
+      return (await buildAndImport<any>(build, join(work, 'foo.ts'))).module.Foo.names;
+    };
+    const say = async (p: Promise<any>) => await p.then((v) => JSON.stringify(v), (e) => 'ERR ' + /\(static-kind[^\n]*/u.exec(e.message)?.[0].replace(root, ''));
+    rec(['D3', host, n, 'exact array, pattern tuple:', await say(run(A, T, 'make()')), '| exact tuple, pattern array:', await say(run(T, A, "['base']"))].join(' '));
+  });
+});
+const H = "import { compose, bound, trait, type Bound, type Composed } from '" + C + "';\nconst TBase: Bound<object> = bound();\n";
+const DH = "import type { Bound, Composed } from '" + C + "';\ndeclare const TBase: Bound<object>;\n";
+describe.each(['bundled', 'external'])('listed trait, %s', (mode) => {
+  it.each(['chain', 'tuple static'])('%s', async (kind) => {
+    const dir = join(root, mode + kind.replace(' ', '')); const pkg = join(dir, 'node_modules/published');
+    const m = (n: string) => ' ' + n + "(): string { return '" + n + "'; } }\n", d = (n: string) => ' ' + n + '(): string; }\n';
+    const ty = kind === 'chain' ? A : T;
+    await writeFiles(dir, { 'package.json': '{"name":"own","type":"module"}',
+      'a.ts': H + "@trait\nexport class A extends TBase { static readonly names: readonly string[] = ['a'];" + m('a'),
+      'b.ts': H + (kind === 'chain' ? "import type { A } from './a.ts';\nconst TB: Composed<typeof TBase, [typeof A]> = compose(TBase);\n@trait\nexport class B extends TB {" : '@trait\nexport class B extends TBase {') + m('b'),
+      'c.ts': H + (kind === 'chain' ? "import type { B } from './b.ts';\nconst TC: Composed<typeof TBase, [typeof B]> = compose(TBase);" : "import type { A } from './a.ts';\nconst TC: Composed<typeof TBase, [typeof A]> = compose(TBase);") + '\n@trait\nexport class C extends TC {' + m('c'),
+      'node_modules/published/package.json': '{"name":"published","type":"module"}',
+      'component.ts': "import { compose, type Composed } from '" + C + "';\nimport type { C } from 'published';\nclass Base {}\nconst K: Composed<typeof Base, [typeof C]> = compose(Base);\nexport class Component extends K {}\n" });
+    await tsdown({ config: false, cwd: dir, entry: ['a', 'b', 'c'].map((n) => join(dir, n + '.ts')), outDir: pkg, clean: false, format: 'esm', fixedExtension: false, platform: 'neutral', tsconfig: fileURLToPath(new URL('../tsconfig.json', import.meta.url)), dts: false, deps: { neverBundle: [/^@ydinjs\//u] }, plugins: viteTraitsPlugin(), logLevel: 'silent' } as any);
+    await writeFiles(pkg, { 'package.json': JSON.stringify({ name: 'published', version: '1.0.0', type: 'module', main: './c.js', types: './types/c.d.ts' }),
+      'types/a.d.ts': DH + 'export declare class A extends TBase { static readonly names: ' + ty + ';' + d('a'),
+      'types/b.d.ts': DH + (kind === 'chain' ? "import type { A } from './a.js';\ndeclare const TB: Composed<typeof TBase, [typeof A]>;\nexport declare class B extends TB {" : 'export declare class B extends TBase {') + d('b'),
+      'types/c.d.ts': DH + (kind === 'chain' ? "import type { B } from './b.js';\ndeclare const TC: Composed<typeof TBase, [typeof B]>;" : "import type { A } from './a.js';\ndeclare const TC: Composed<typeof TBase, [typeof A]>;") + '\nexport declare class C extends TC {' + d('c') });
+    let line = '';
+    try {
+      const b = await rolldown({ input: join(dir, 'component.ts'), external: [/^@ydinjs\//u, ...(mode === 'external' ? [/^published(?:\/|$)/u] : [])], plugins: viteTraitsPlugin(), logLevel: 'silent' });
+      await b.write({ dir: join(dir, 'out'), format: 'es' }); await b.close();
+      const { Component } = await import(join(dir, 'out/component.js'));
+      line = Object.getOwnPropertyNames(Component.prototype).join() + ' ' + JSON.stringify(Component.names);
+    } catch (e: any) { line = 'ERR ' + (/\(trait-list[^\n]*|\(static-kind[^\n]*|\(trait-unres[^\n]*/u.exec(e.message)?.[0] ?? e.message.slice(0, 300)).replaceAll(root, ''); }
+    rec(['A3', mode, kind, line].join(' '));
+  });
+});

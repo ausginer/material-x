@@ -1,0 +1,29 @@
+2026-12-24, Playwright's WebKit 27.2, at b7d5240d1.
+
+$ probes/removal-stall.browser.test.ts.txt, with probes/window-width.patch.txt applied
+STALL 0 ["pass","pass","pass","pass","pass"]
+STALL 500 ["pass","pass","pass","pass","pass"]
+STALL 1200 ["expected undefined to be 'close' // Object.is equality, then close","expected undefined to be 'close' // Object.is equality, then close","expected undefined to be 'close' // Object.is equality, then close","expected undefined to be 'close' // Object.is equality, then close","expected undefined to be 'close' // Object.is equality, then close"]
+      Tests  3 passed (3)
+
+$ the same, with the styles of c6e8cfff6
+STALL 0 ["pass","pass","pass","pass","pass"]
+STALL 500 ["pass","pass","pass","pass","pass"]
+STALL 1200 ["expected undefined to be 'close' // Object.is equality, then close","expected undefined to be 'close' // Object.is equality, then close","expected undefined to be 'close' // Object.is equality, then close","expected undefined to be 'close' // Object.is equality, then close","expected undefined to be 'close' // Object.is equality, then close"]
+      Tests  3 passed (3)
+
+The same row polled 200 times, with the patch, in one run each. WebKit's processes were stopped from outside
+(SIGSTOP, then SIGCONT) and not from the page:
+  no stop:                              0 of 200 fail
+  62 stops of 1.5s, 0.4s between them:  1 of 200 fails:
+    "expected undefined to be 'close' // Object.is equality at 1513, close at 1514" (ms after the removal)
+
+The time from a removal to the host's `close`, 150 removals per variant and run, with the patch; none lost:
+  the row's file alone:                 modal median 2ms, max 57ms; standard median 2ms, max 22ms
+  beside the five files:                modal median 2ms, max 16ms; standard median 2ms, max 17ms
+  beside the five files, on one CPU:    modal median 5ms, max 81ms; standard median 7ms, max 126ms
+
+The sheet's four files and useDialogLayer's, with the patch, one engine at a time:
+  WebKit:   194 passed, 13 skipped of 207, in 7 runs of 7, in 1 run on two CPUs and in 1 run on one CPU
+  Firefox:  202 passed, 5 skipped of 207, 1 run
+  Chromium: 207 passed of 207, 1 run

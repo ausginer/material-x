@@ -1,0 +1,68 @@
+// Run from packages/site after `just build`, as a .ts file there: node contrast.ts <engine>
+import { chromium, firefox, webkit, type Locator } from 'playwright';
+import { PNG } from 'pngjs';
+import { serveSite } from './tests/support/serve.ts';
+import { DIST } from './tests/support/site.ts';
+
+const engine = (process.argv[2] ?? 'chromium') as 'chromium' | 'firefox' | 'webkit';
+const browser = await { chromium, firefox, webkit }[engine].launch(engine === 'chromium' ? { channel: 'chromium' } : {});
+const server = await serveSite(DIST);
+
+/** The contrast of white with the drawn colour at (14, 14) of the swatch, an empty place beside the tick. */
+function whiteContrast(pixel: readonly number[]): number {
+  const [r, g, b] = pixel.map((channel) => {
+    const value = channel / 255;
+    return value <= 0.04045 ? value / 12.92 : ((value + 0.055) / 1.055) ** 2.4;
+  });
+  return 1.05 / (0.2126 * r! + 0.7152 * g! + 0.0722 * b! + 0.05);
+}
+
+console.log('==', engine, browser.version());
+try {
+  for (const forcedColors of engine === 'webkit' ? (['none'] as const) : (['none', 'active'] as const)) {
+    for (const colorScheme of ['light', 'dark'] as const) {
+      for (const root of ['.recolour', '#picker']) {
+        const context = await browser.newContext({ colorScheme, forcedColors, deviceScaleFactor: 1, viewport: { width: 1280, height: 800 } });
+        await context.route(({ hostname }) => hostname !== '127.0.0.1', (route) => route.abort());
+        const page = await context.newPage();
+        await page.goto(server.url);
+        await page.waitForTimeout(1500);
+        if (root === '#picker') {
+          await page.locator('mx-icon-button.palette').click();
+          await page.waitForTimeout(800);
+        }
+        const read = async (swatch: Locator) => {
+          await page.waitForTimeout(400);
+          const { x, y } = (await swatch.boundingBox())!;
+          const { data } = PNG.sync.read(await page.screenshot({ clip: { x: x + 14, y: y + 14, width: 1, height: 1 } }));
+          const pixel = [...data.subarray(0, 3)];
+          return `${pixel.map((channel) => channel.toString(16).padStart(2, '0')).join('')} ${whiteContrast(pixel).toFixed(2)}`;
+        };
+        for (const swatch of await page.locator(`${root} .swatch`).all()) {
+          const radio = swatch.locator('input');
+          await radio.click();
+          await radio.blur();
+          await page.mouse.move(2, 2);
+          const rest = await read(swatch);
+          await swatch.hover();
+          const hover = await read(swatch);
+          await page.mouse.down();
+          const pressed = await read(swatch);
+          await page.mouse.up();
+          await page.mouse.move(2, 2);
+          await radio.focus();
+          // WebKit's arrow keys don't wrap.
+          const isFirst = (await radio.getAttribute('value')) === 'green';
+          await page.keyboard.press(isFirst ? 'ArrowRight' : 'ArrowLeft');
+          await page.keyboard.press(isFirst ? 'ArrowLeft' : 'ArrowRight');
+          const focus = await read(swatch);
+          console.log('forced', forcedColors, '|', colorScheme, '|', root, '|', await radio.getAttribute('value'), '| rest', rest, '| hover', hover, '| pressed', pressed, '| focus', focus, '| chosen', await radio.isChecked());
+        }
+        await context.close();
+      }
+    }
+  }
+} finally {
+  await browser.close();
+  await server.close();
+}

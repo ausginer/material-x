@@ -104,8 +104,8 @@ export function restSizeOf(element: Switch): readonly [number, number] {
   const style = getComputedStyle(handleOf(element), '::before');
 
   return [
-    pixels(style.getPropertyValue('--_rest-inline-size')),
-    pixels(style.getPropertyValue('--_rest-block-size')),
+    Number(style.getPropertyValue('--_rest-inline-size')),
+    Number(style.getPropertyValue('--_rest-block-size')),
   ];
 }
 

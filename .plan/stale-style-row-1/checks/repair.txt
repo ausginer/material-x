@@ -1,0 +1,284 @@
+# #671 r5 property 6. The two witnesses in WebKit without and with the repair, on 2026-12-24, on ed945f20f. The repair is
+# the style that emulateReducedMotion in packages/material-x/tests/support/playwright-commands.ts reads before it changes
+# the setting. One browser ran at a time.
+#
+# held: ../probes/row-pressure.browser.test.ts.txt with __MODE__ = held, run with its header's command.
+# media: tests/reduced-motion-document.browser.test.ts, with "@container style(--_motion: 0) {" of
+#   src/progress-indicator/styles/circular/main.styles.css replaced by "@media (prefers-reduced-motion: reduce) {".
+# held, the root's style only: the repair reads getComputedStyle(document.documentElement).color in place of the style of a
+#   new element.
+#
+#   held, without the repair            2 failed, 2 passed
+#   held, with the repair               4 passed
+#   held, the root's style only         2 failed, 2 passed
+#   media, without the repair           5 failed, 37 passed
+#   media, with the repair              5 failed, 37 passed, the same 5 rows
+#   the file unmutated, with the repair 42 passed
+#
+# In Chromium, with the repair, the 16 test files that change the setting: 1041 passed, 4 skipped.
+
+## held, without the repair, exit 1
+RUN  v5.1.0 /workspaces/worktrees/d/packages/material-x
+
+ ❯ |browser/webkit (webkit)| tests/zz-671-pressure.browser.test.ts (4 tests | 2 failed) 68486ms
+   ❯ #671 an element connected at a change of reduced motion (2)
+     ❯ mx-circular-progress-indicator (2)
+       × should follow reduce for a new element in a microtask that the p… 33256ms
+       × should follow no preference for a new element in a microtask that the p… 33189ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |browser/webkit (webkit)| tests/zz-671-pressure.browser.test.ts:301 > #671 an element connected at a change of reduced motion > mx-circular-progress-indicator > should follow reduce for a new element in a microtask that the p…
+AssertionError: at the reading {"matches of the page’s query":true,"matches of a new query":true,"--_motion on the root":"","--_motion on the element":""}, a frame later {"matches of the page’s query":true,"matches of a new query":true,"--_motion on the root":"","--_motion on the element":""}: expected 'spins' to be 'none' // Object.is equality
+
+Expected: [32m"none"[39m
+Received: [31m"spins"[39m
+
+ ❯ tests/zz-671-pressure.browser.test.ts:309:34
+    307|         );
+    308|
+    309|         expect(reading, message).toBe(kind.reduced);
+       |                                  ^
+    310|       });
+    311|
+
+
+Trace:
+  step   locator         start  duration  location
+  hover  locator('div')   +1ms      45ms  tests/support/browser-setup.ts:77:19
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  |browser/webkit (webkit)| tests/zz-671-pressure.browser.test.ts:313 > #671 an element connected at a change of reduced motion > mx-circular-progress-indicator > should follow no preference for a new element in a microtask that the p…
+AssertionError: at the reading {"matches of the page’s query":false,"matches of a new query":false,"--_motion on the root":"0","--_motion on the element":"0"}, a frame later {"matches of the page’s query":false,"matches of a new query":false,"--_motion on the root":"0","--_motion on the element":"0"}: expected 'none' to be 'spins' // Object.is equality
+
+Expected: [32m"spins"[39m
+Received: [31m"none"[39m
+
+ ❯ tests/zz-671-pressure.browser.test.ts:322:36
+    320|           );
+    321|
+    322|           expect(reading, message).toBe(kind.plain);
+       |                                    ^
+    323|         },
+    324|       );
+
+
+Trace:
+  step   locator         start  duration  location
+  hover  locator('div')   +7ms      59ms  tests/support/browser-setup.ts:77:19
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 2 passed (4)
+   Start at  16:30:48
+   Duration  69.68s (tests 99%, worker 1%)
+
+## held, with the repair, exit 0
+RUN  v5.1.0 /workspaces/worktrees/d/packages/material-x
+
+
+ Test Files  1 passed (1)
+      Tests  4 passed (4)
+   Start at  16:32:10
+   Duration  70.03s (tests 99%, worker 1%)
+
+## held, the root's style only, exit 1
+RUN  v5.1.0 /workspaces/worktrees/d/packages/material-x
+
+ ❯ |browser/webkit (webkit)| tests/zz-671-pressure.browser.test.ts (4 tests | 2 failed) 68500ms
+   ❯ #671 an element connected at a change of reduced motion (2)
+     ❯ mx-circular-progress-indicator (2)
+       × should follow reduce for a new element in a microtask that the p… 33218ms
+       × should follow no preference for a new element in a microtask that the p… 33171ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |browser/webkit (webkit)| tests/zz-671-pressure.browser.test.ts:301 > #671 an element connected at a change of reduced motion > mx-circular-progress-indicator > should follow reduce for a new element in a microtask that the p…
+AssertionError: at the reading {"matches of the page’s query":true,"matches of a new query":true,"--_motion on the root":"","--_motion on the element":""}, a frame later {"matches of the page’s query":true,"matches of a new query":true,"--_motion on the root":"","--_motion on the element":""}: expected 'spins' to be 'none' // Object.is equality
+
+Expected: [32m"none"[39m
+Received: [31m"spins"[39m
+
+ ❯ tests/zz-671-pressure.browser.test.ts:309:34
+    307|         );
+    308|
+    309|         expect(reading, message).toBe(kind.reduced);
+       |                                  ^
+    310|       });
+    311|
+
+
+Trace:
+  step   locator         start  duration  location
+  hover  locator('div')   +1ms      44ms  tests/support/browser-setup.ts:77:19
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  |browser/webkit (webkit)| tests/zz-671-pressure.browser.test.ts:313 > #671 an element connected at a change of reduced motion > mx-circular-progress-indicator > should follow no preference for a new element in a microtask that the p…
+AssertionError: at the reading {"matches of the page’s query":false,"matches of a new query":false,"--_motion on the root":"0","--_motion on the element":"0"}, a frame later {"matches of the page’s query":false,"matches of a new query":false,"--_motion on the root":"0","--_motion on the element":"0"}: expected 'none' to be 'spins' // Object.is equality
+
+Expected: [32m"spins"[39m
+Received: [31m"none"[39m
+
+ ❯ tests/zz-671-pressure.browser.test.ts:322:36
+    320|           );
+    321|
+    322|           expect(reading, message).toBe(kind.plain);
+       |                                    ^
+    323|         },
+    324|       );
+
+
+Trace:
+  step   locator         start  duration  location
+  hover  locator('div')   +4ms      48ms  tests/support/browser-setup.ts:77:19
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 2 passed (4)
+   Start at  16:33:52
+   Duration  69.45s (tests 99%, worker 1%)
+
+## media, without the repair, exit 1
+RUN  v5.1.0 /workspaces/worktrees/d/packages/material-x
+
+ ❯ |browser/webkit (webkit)| tests/reduced-motion-document.browser.test.ts (42 tests | 5 failed) 6565ms
+   ❯ #671 an element connected at a change of reduced motion (40)
+     ❯ mx-circular-progress-indicator (10)
+       × should follow reduce for a new element in the page’s listener 247ms
+       × should follow reduce for the element drawn before, connected aga… 140ms
+       × should follow reduce for a new element in a microtask that the p… 144ms
+       × should follow reduce for a new element after the change 161ms
+       × should follow reduce for the element drawn before, connected aga… 144ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 5 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |browser/webkit (webkit)| tests/reduced-motion-document.browser.test.ts:277 > #671 an element connected at a change of reduced motion > mx-circular-progress-indicator > should follow reduce for a new element in the page’s listener
+ FAIL  |browser/webkit (webkit)| tests/reduced-motion-document.browser.test.ts:277 > #671 an element connected at a change of reduced motion > mx-circular-progress-indicator > should follow reduce for the element drawn before, connected aga…
+ FAIL  |browser/webkit (webkit)| tests/reduced-motion-document.browser.test.ts:277 > #671 an element connected at a change of reduced motion > mx-circular-progress-indicator > should follow reduce for a new element in a microtask that the p…
+ FAIL  |browser/webkit (webkit)| tests/reduced-motion-document.browser.test.ts:277 > #671 an element connected at a change of reduced motion > mx-circular-progress-indicator > should follow reduce for a new element after the change
+ FAIL  |browser/webkit (webkit)| tests/reduced-motion-document.browser.test.ts:277 > #671 an element connected at a change of reduced motion > mx-circular-progress-indicator > should follow reduce for the element drawn before, connected aga…
+AssertionError: at the reading {"matches of the page’s query":true,"matches of a new query":true,"--_motion on the root":"0","--_motion on the element":"0"}, a frame later {"matches of the page’s query":true,"matches of a new query":true,"--_motion on the root":"0","--_motion on the element":"0"}: expected 'spins' to be 'none' // Object.is equality
+
+Expected: [32m"none"[39m
+Received: [31m"spins"[39m
+
+ ❯ tests/reduced-motion-document.browser.test.ts:285:34
+    283|         );
+    284|
+    285|         expect(reading, message).toBe(kind.reduced);
+       |                                  ^
+    286|       });
+    287|
+
+
+Trace:
+  step   locator         start  duration  location
+  hover  locator('div')   +1ms      45ms  tests/support/browser-setup.ts:77:19
+
+
+Trace:
+  step   locator         start  duration  location
+  hover  locator('div')   +1ms      55ms  tests/support/browser-setup.ts:77:19
+
+
+Trace:
+  step   locator         start  duration  location
+  hover  locator('div')   +1ms      43ms  tests/support/browser-setup.ts:77:19
+
+
+Trace:
+  step   locator         start  duration  location
+  hover  locator('div')   +1ms      45ms  tests/support/browser-setup.ts:77:19
+
+
+Trace:
+  step   locator         start  duration  location
+  hover  locator('div')   +1ms      44ms  tests/support/browser-setup.ts:77:19
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/5]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  5 failed | 37 passed (42)
+   Start at  16:32:00
+   Duration  7.66s (tests 90%, worker 9%)
+
+## media, with the repair, exit 1
+RUN  v5.1.0 /workspaces/worktrees/d/packages/material-x
+
+ ❯ |browser/webkit (webkit)| tests/reduced-motion-document.browser.test.ts (42 tests | 5 failed) 5826ms
+   ❯ #671 an element connected at a change of reduced motion (40)
+     ❯ mx-circular-progress-indicator (10)
+       × should follow reduce for a new element in the page’s listener 208ms
+       × should follow reduce for the element drawn before, connected aga… 138ms
+       × should follow reduce for a new element in a microtask that the p… 144ms
+       × should follow reduce for a new element after the change 160ms
+       × should follow reduce for the element drawn before, connected aga… 145ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 5 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |browser/webkit (webkit)| tests/reduced-motion-document.browser.test.ts:277 > #671 an element connected at a change of reduced motion > mx-circular-progress-indicator > should follow reduce for a new element in the page’s listener
+ FAIL  |browser/webkit (webkit)| tests/reduced-motion-document.browser.test.ts:277 > #671 an element connected at a change of reduced motion > mx-circular-progress-indicator > should follow reduce for the element drawn before, connected aga…
+ FAIL  |browser/webkit (webkit)| tests/reduced-motion-document.browser.test.ts:277 > #671 an element connected at a change of reduced motion > mx-circular-progress-indicator > should follow reduce for a new element in a microtask that the p…
+ FAIL  |browser/webkit (webkit)| tests/reduced-motion-document.browser.test.ts:277 > #671 an element connected at a change of reduced motion > mx-circular-progress-indicator > should follow reduce for a new element after the change
+ FAIL  |browser/webkit (webkit)| tests/reduced-motion-document.browser.test.ts:277 > #671 an element connected at a change of reduced motion > mx-circular-progress-indicator > should follow reduce for the element drawn before, connected aga…
+AssertionError: at the reading {"matches of the page’s query":true,"matches of a new query":true,"--_motion on the root":"0","--_motion on the element":"0"}, a frame later {"matches of the page’s query":true,"matches of a new query":true,"--_motion on the root":"0","--_motion on the element":"0"}: expected 'spins' to be 'none' // Object.is equality
+
+Expected: [32m"none"[39m
+Received: [31m"spins"[39m
+
+ ❯ tests/reduced-motion-document.browser.test.ts:285:34
+    283|         );
+    284|
+    285|         expect(reading, message).toBe(kind.reduced);
+       |                                  ^
+    286|       });
+    287|
+
+
+Trace:
+  step   locator         start  duration  location
+  hover  locator('div')   +0ms      55ms  tests/support/browser-setup.ts:77:19
+
+
+Trace:
+  step   locator         start  duration  location
+  hover  locator('div')   +1ms      55ms  tests/support/browser-setup.ts:77:19
+
+
+Trace:
+  step   locator         start  duration  location
+  hover  locator('div')   +0ms      45ms  tests/support/browser-setup.ts:77:19
+
+
+Trace:
+  step   locator         start  duration  location
+  hover  locator('div')   +1ms      45ms  tests/support/browser-setup.ts:77:19
+
+
+Trace:
+  step   locator         start  duration  location
+  hover  locator('div')   +1ms      46ms  tests/support/browser-setup.ts:77:19
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/5]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  5 failed | 37 passed (42)
+   Start at  16:33:22
+   Duration  6.65s (tests 92%, worker 8%)
+
+## the file unmutated, with the repair, exit 0
+RUN  v5.1.0 /workspaces/worktrees/d/packages/material-x
+
+
+ Test Files  1 passed (1)
+      Tests  42 passed (42)
+   Start at  16:33:32
+   Duration  8.55s (tests 84%, worker 15%, setup 1%)

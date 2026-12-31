@@ -1,0 +1,100 @@
+Read 2026-12-29 by the reviewer at 338f10d58 ("head") against f22b69630 ("base"), in Playwright's Chromium, Firefox and WebKit, on esbuild bundles of a `just build-lib` of each source. Other sessions worked on the machine.
+
+## The indicator (../../probes/zoom-indicator.mjs.txt). The cases named "BAD" are in Chromium's base too, and are read engine against engine
+chromium base ltr value=0.5 BAD 3:1.00 | self1.5:120.00 | outer1.25self0.8:90.00
+chromium base ltr value=0.5 wavy BAD 3:1.00 | self1.5:120.00 | outer1.25self0.8:90.00
+chromium base ltr (none) BAD self1.5:120.00 | outer1.25self0.8:90.00
+chromium base ltr value=0.97 wavy BAD 3:1.00 | self1.5:{"a":[[0,234.66666666666666],[236,240]],"t":[]} | outer1.25self0.8:90.00 | 0.5:{"a":[[0,350],[356,360]],"t":[]} | 0.3:{"a":[[0,350],[356.6666666666667,360]],"t":[]}
+chromium base rtl value=0.5 BAD 3:1.00 | self1.5:120.00 | outer1.25self0.8:90.00
+chromium base rtl value=0.5 wavy BAD 3:1.00 | self1.5:120.00 | outer1.25self0.8:90.00
+chromium base rtl (none) BAD self1.5:119.00 | outer1.25self0.8:89.00
+chromium base rtl value=0.97 wavy BAD 3:1.00 | self1.5:{"a":[[0,4],[5.333333333333333,240]],"t":[]} | outer1.25self0.8:90.00 | 0.5:{"a":[[0,4],[10,360]],"t":[]} | 0.3:{"a":[[0,3.3333333333333335],[10,360]],"t":[]}
+chromium head ltr value=0.5 BAD 3:1.00 | self1.5:120.00 | outer1.25self0.8:90.00
+chromium head ltr value=0.5 wavy BAD 3:1.00 | self1.5:120.00 | outer1.25self0.8:90.00
+chromium head ltr (none) BAD self1.5:120.00 | outer1.25self0.8:90.00
+chromium head ltr value=0.97 wavy BAD 3:1.00 | self1.5:{"a":[[0,234.66666666666666],[236,240]],"t":[]} | outer1.25self0.8:90.00 | 0.5:{"a":[[0,350],[356,360]],"t":[]} | 0.3:{"a":[[0,350],[356.6666666666667,360]],"t":[]}
+chromium head rtl value=0.5 BAD 3:1.00 | self1.5:120.00 | outer1.25self0.8:90.00
+chromium head rtl value=0.5 wavy BAD 3:1.00 | self1.5:120.00 | outer1.25self0.8:90.00
+chromium head rtl (none) BAD self1.5:119.00 | outer1.25self0.8:89.00
+chromium head rtl value=0.97 wavy BAD 3:1.00 | self1.5:{"a":[[0,4],[5.333333333333333,240]],"t":[]} | outer1.25self0.8:90.00 | 0.5:{"a":[[0,4],[10,360]],"t":[]} | 0.3:{"a":[[0,3.3333333333333335],[10,360]],"t":[]}
+firefox base ltr value=0.5 BAD 3:1.00 | nested1.25x1.6:1.00 | self1.5:120.00 | outer1.25self0.8:90.00
+firefox base ltr value=0.5 wavy BAD 3:1.00 | nested1.25x1.6:1.00 | self1.5:120.00 | outer1.25self0.8:90.00
+firefox base ltr (none) BAD self1.5:120.00 | outer1.25self0.8:90.00
+firefox base ltr value=0.97 wavy BAD 3:1.00 | nested1.25x1.6:1.00 | self1.5:{"a":[[0,234.66666666666666],[236,240]],"t":[]} | outer1.25self0.8:90.00 | 0.5:{"a":[[0,352],[356,360]],"t":[]} | 0.3:{"a":[[0,350],[356.6666666666667,360]],"t":[]}
+firefox base rtl value=0.5 BAD 3:1.00 | nested1.25x1.6:1.00 | self1.5:120.00 | outer1.25self0.8:90.00
+firefox base rtl value=0.5 wavy BAD 3:1.00 | nested1.25x1.6:1.00 | self1.5:120.00 | outer1.25self0.8:90.00
+firefox base rtl (none) BAD self1.5:119.00 | outer1.25self0.8:90.00
+firefox base rtl value=0.97 wavy BAD 3:1.00 | nested1.25x1.6:1.00 | self1.5:{"a":[[0,4],[5.333333333333333,240]],"t":[]} | outer1.25self0.8:90.00 | 0.5:{"a":[[0,4],[8,360]],"t":[]} | 0.3:{"a":[[0,3.3333333333333335],[10,360]],"t":[]}
+firefox head ltr value=0.5 BAD 3:1.00 | nested1.25x1.6:1.00 | self1.5:120.00 | outer1.25self0.8:90.00
+firefox head ltr value=0.5 wavy BAD 3:1.00 | nested1.25x1.6:1.00 | self1.5:120.00 | outer1.25self0.8:90.00
+firefox head ltr (none) BAD self1.5:120.00 | outer1.25self0.8:90.00
+firefox head ltr value=0.97 wavy BAD 3:1.00 | nested1.25x1.6:1.00 | self1.5:{"a":[[0,234.66666666666666],[236,240]],"t":[]} | outer1.25self0.8:90.00 | 0.5:{"a":[[0,352],[356,360]],"t":[]} | 0.3:{"a":[[0,350],[356.6666666666667,360]],"t":[]}
+firefox head rtl value=0.5 BAD 3:1.00 | nested1.25x1.6:1.00 | self1.5:120.00 | outer1.25self0.8:90.00
+firefox head rtl value=0.5 wavy BAD 3:1.00 | nested1.25x1.6:1.00 | self1.5:120.00 | outer1.25self0.8:90.00
+firefox head rtl (none) BAD self1.5:119.00 | outer1.25self0.8:90.00
+firefox head rtl value=0.97 wavy BAD 3:1.00 | nested1.25x1.6:1.00 | self1.5:{"a":[[0,4],[5.333333333333333,240]],"t":[]} | outer1.25self0.8:90.00 | 0.5:{"a":[[0,4],[8,360]],"t":[]} | 0.3:{"a":[[0,3.3333333333333335],[10,360]],"t":[]}
+webkit base ltr value=0.5 BAD 3:{"a":[[0,4],[356,360]],"t":[]} | 1.25:{"a":[[0,135.2],[223.2,227.2],[356,360]],"t":[[231.2,356.8]]} | 0.8:34.25 | nested1.25x1.6:{"a":[[0,4],[356,360]],"t":[]} | nested1.5x0.5:43.33 | self1.5:{"a":[[0,60],[178,182],[236,240]],"t":[[186,236.66666666666666]]} | outer1.25self0.8:90.00 | changing:{"a":[[0,90],[268,272],[356,360]],"t":[[276,356.6666666666667]]} | 0.5:88.00 | 0.3:124.67
+webkit base ltr value=0.5 wavy BAD 3:{"a":[[0,4],[356,360]],"t":[]} | 1.25:{"a":[[0,135.2],[223.2,227.2],[356,360]],"t":[[231.2,356.8]]} | 0.8:{"a":[[0,216.25],[356.25,360]],"t":[[151.25,168.75],[173.75,186.25],[191.25,208.75],[213.75,356.25]]} | nested1.25x1.6:{"a":[[0,4],[356,360]],"t":[]} | nested1.5x0.5:{"a":[[0,225.33333333333334],[356,360]],"t":[[141.33333333333334,146.66666666666666],[152,168],[173.33333333333334,186.66666666666666],[192,208],[213.33333333333334,356]]} | self1.5:{"a":[[0,60],[178,182],[236,240]],"t":[[186,236.66666666666666]]} | outer1.25self0.8:90.00 | changing:{"a":[[0,90],[268,272],[356,360]],"t":[[276,356.6666666666667]]} | 0.5:{"a":[[0,270],[356,360]],"t":[[96,108],[116,124],[130,148],[156,164],[170,188],[196,204],[210,228],[236,244],[250,268],[270,356]]} | 0.3:124.67
+webkit base ltr (none) BAD 3:{"a":[[6.333333333333333,10.333333333333334],[106.66666666666667,110.66666666666667]],"t":[]} | 1.25:{"a":[[1.6,5.6],[43.2,47.2],[180.8,358.4]],"t":[[51.2,86.4]]} | 0.8:63.25 | nested1.25x1.6:285.50 | nested1.5x0.5:{"a":[[0,358.6666666666667]],"t":[]} | self1.5:322.00 | outer1.25self0.8:90.00 | changing:304.00 | 0.5:{"a":[[0,358]],"t":[]} | 0.3:{"a":[[0,356.6666666666667]],"t":[]}
+webkit base ltr value=0.97 wavy BAD 3:{"a":[[0,327.6666666666667],[356,360]],"t":[]} | 1.25:{"a":[[0,346.4],[356,360]],"t":[]} | 0.8:3.75 | nested1.25x1.6:{"a":[[0,338.5],[356,360]],"t":[]} | nested1.5x0.5:3.00 | self1.5:{"a":[[0,229.33333333333334],[236,240]],"t":[]} | outer1.25self0.8:90.00 | changing:{"a":[[0,344],[356,360]],"t":[]} | 0.5:{"a":[[0,354],[356,360]],"t":[]} | 0.3:{"a":[[0,356.6666666666667]],"t":[]}
+webkit base rtl value=0.5 BAD 3:{"a":[[0,4],[356,360]],"t":[]} | 1.25:{"a":[[0,4],[132.8,136.8],[224.8,360]],"t":[[3.2,128.8]]} | 0.8:34.25 | nested1.25x1.6:{"a":[[0,4],[356,360]],"t":[]} | nested1.5x0.5:43.33 | self1.5:{"a":[[0,4],[58,62],[180,240]],"t":[[3.3333333333333335,54]]} | outer1.25self0.8:90.00 | changing:{"a":[[0,4],[88,92],[270,360]],"t":[[3.3333333333333335,84]]} | 0.5:88.00 | 0.3:124.67
+webkit base rtl value=0.5 wavy BAD 3:{"a":[[0,4],[356,360]],"t":[]} | 1.25:{"a":[[0,4],[132.8,136.8],[224.8,360]],"t":[[3.2,128.8]]} | 0.8:{"a":[[0,3.75],[143.75,360]],"t":[[3.75,146.25],[151.25,168.75],[173.75,186.25],[191.25,208.75]]} | nested1.25x1.6:{"a":[[0,4],[356,360]],"t":[]} | nested1.5x0.5:{"a":[[0,4],[134.66666666666666,360]],"t":[[4,146.66666666666666],[152,168],[173.33333333333334,186.66666666666666],[192,208],[213.33333333333334,218.66666666666666]]} | self1.5:{"a":[[0,4],[58,62],[180,240]],"t":[[3.3333333333333335,54]]} | outer1.25self0.8:90.00 | changing:{"a":[[0,4],[88,92],[270,360]],"t":[[3.3333333333333335,84]]} | 0.5:{"a":[[0,4],[90,360]],"t":[[4,90],[92,108],[116,124],[130,148],[156,164],[170,188],[196,204],[210,228],[236,244],[250,264]]} | 0.3:124.67
+webkit base rtl (none) BAD 3:{"a":[[249.33333333333334,253.33333333333334],[349.6666666666667,353.6666666666667]],"t":[]} | 1.25:{"a":[[1.6,179.2],[312.8,316.8],[354.4,358.4]],"t":[[273.6,308.8]]} | 0.8:63.25 | nested1.25x1.6:146.00 | nested1.5x0.5:{"a":[[1.3333333333333333,360]],"t":[]} | self1.5:153.00 | outer1.25self0.8:89.00 | changing:134.00 | 0.5:{"a":[[2,360]],"t":[]} | 0.3:{"a":[[3.3333333333333335,360]],"t":[]}
+webkit base rtl value=0.97 wavy BAD 3:{"a":[[0,4],[32.333333333333336,360]],"t":[]} | 1.25:{"a":[[0,4],[13.6,360]],"t":[]} | 0.8:3.75 | nested1.25x1.6:{"a":[[0,4],[21.5,360]],"t":[]} | nested1.5x0.5:3.00 | self1.5:{"a":[[0,4],[10.666666666666666,240]],"t":[]} | outer1.25self0.8:90.00 | changing:{"a":[[0,4],[16,360]],"t":[]} | 0.5:{"a":[[0,4],[6,360]],"t":[]} | 0.3:{"a":[[3.3333333333333335,360]],"t":[]}
+webkit head ltr value=0.5 BAD 3:1.00 | self1.5:120.00 | outer1.25self0.8:90.00
+webkit head ltr value=0.5 wavy BAD 3:1.00 | self1.5:120.00 | outer1.25self0.8:90.00
+webkit head ltr (none) BAD self1.5:120.00 | outer1.25self0.8:90.00
+webkit head ltr value=0.97 wavy BAD 3:1.00 | self1.5:{"a":[[0,234.66666666666666],[236,240]],"t":[]} | outer1.25self0.8:90.00 | 0.5:{"a":[[0,350],[356,360]],"t":[]} | 0.3:{"a":[[0,350],[356.6666666666667,360]],"t":[]}
+webkit head rtl value=0.5 BAD 3:1.00 | self1.5:120.00 | outer1.25self0.8:90.00
+webkit head rtl value=0.5 wavy BAD 3:1.00 | self1.5:120.00 | outer1.25self0.8:90.00
+webkit head rtl (none) BAD self1.5:119.00 | outer1.25self0.8:89.00
+webkit head rtl value=0.97 wavy BAD 3:1.00 | self1.5:{"a":[[0,4],[5.333333333333333,240]],"t":[]} | outer1.25self0.8:90.00 | 0.5:{"a":[[0,4],[10,360]],"t":[]} | 0.3:{"a":[[0,3.3333333333333335],[10,360]],"t":[]}
+
+## The labels' opacity, the largest difference from zoom 1 (../../probes/zoom-label.mjs.txt)
+chromium base ltr mx-carousel-item [1,1,0,0,1,1] 3:0.000  1.25:0.003  0.8:0.003  1.25x1.6:0.000  2x0.5:0.000  .3:0.005  self1:0.000  change:0.000
+chromium base ltr mx-carousel-link-item [1,1,0,0,1,1] 3:0.000  1.25:0.003  0.8:0.003  1.25x1.6:0.000  2x0.5:0.000  .3:0.005  self1:0.000  change:0.000
+chromium base rtl mx-carousel-item [1,1,0,0,1,1] 3:0.000  1.25:0.002  0.8:0.003  1.25x1.6:0.000  2x0.5:0.000  .3:0.005  self1:0.000  change:0.000
+chromium base rtl mx-carousel-link-item [1,1,0,0,1,1] 3:0.000  1.25:0.002  0.8:0.003  1.25x1.6:0.000  2x0.5:0.000  .3:0.005  self1:0.000  change:0.000
+chromium head ltr mx-carousel-item [1,1,0,0,1,1] 3:0.000  1.25:0.003  0.8:0.003  1.25x1.6:0.000  2x0.5:0.000  .3:0.005  self1:0.000  change:0.000
+chromium head ltr mx-carousel-link-item [1,1,0,0,1,1] 3:0.000  1.25:0.003  0.8:0.003  1.25x1.6:0.000  2x0.5:0.000  .3:0.005  self1:0.000  change:0.000
+chromium head rtl mx-carousel-item [1,1,0,0,1,1] 3:0.000  1.25:0.002  0.8:0.003  1.25x1.6:0.000  2x0.5:0.000  .3:0.005  self1:0.000  change:0.000
+chromium head rtl mx-carousel-link-item [1,1,0,0,1,1] 3:0.000  1.25:0.002  0.8:0.003  1.25x1.6:0.000  2x0.5:0.000  .3:0.005  self1:0.000  change:0.000
+firefox base ltr mx-carousel-item [1,1,0,0,1,1] 3:0.000  1.25:0.001  0.8:0.002  1.25x1.6:0.000  2x0.5:0.000  .3:0.001  self1:0.001  change:0.001
+firefox base ltr mx-carousel-link-item [1,1,0,0,1,1] 3:0.000  1.25:0.001  0.8:0.002  1.25x1.6:0.000  2x0.5:0.000  .3:0.001  self1:0.001  change:0.001
+firefox base rtl mx-carousel-item [1,1,0,0,1,1] 3:0.000  1.25:0.001  0.8:0.002  1.25x1.6:0.000  2x0.5:0.000  .3:0.001  self1:0.001  change:0.001
+firefox base rtl mx-carousel-link-item [1,1,0,0,1,1] 3:0.000  1.25:0.001  0.8:0.002  1.25x1.6:0.000  2x0.5:0.000  .3:0.001  self1:0.001  change:0.001
+firefox head ltr mx-carousel-item [1,1,0,0,1,1] 3:0.000  1.25:0.001  0.8:0.002  1.25x1.6:0.000  2x0.5:0.000  .3:0.001  self1:0.001  change:0.001
+firefox head ltr mx-carousel-link-item [1,1,0,0,1,1] 3:0.000  1.25:0.001  0.8:0.002  1.25x1.6:0.000  2x0.5:0.000  .3:0.001  self1:0.001  change:0.001
+firefox head rtl mx-carousel-item [1,1,0,0,1,1] 3:0.000  1.25:0.001  0.8:0.002  1.25x1.6:0.000  2x0.5:0.000  .3:0.001  self1:0.001  change:0.001
+firefox head rtl mx-carousel-link-item [1,1,0,0,1,1] 3:0.000  1.25:0.001  0.8:0.002  1.25x1.6:0.000  2x0.5:0.000  .3:0.001  self1:0.001  change:0.001
+webkit base ltr mx-carousel-item [1,1,0,0,1,1] 3:1.000 [1,1,1,1,1,1]  1.25:0.225 [1,1,0.221,0.221,1,1]  0.8:0.377 [1,0.623,0,0,1,1]  1.25x1.6:0.885 [1,1,0.885,0.885,1,1]  2x0.5:0.000  .3:1.000 [0,0,0,0,0,0]  self1:0.443 [1,1,0.442,0.442,1,1]  change:0.443 [1,1,0.442,0.442,1,1]
+webkit base ltr mx-carousel-link-item [1,1,0,0,1,1] 3:1.000 [1,1,1,1,1,1]  1.25:0.225 [1,1,0.221,0.221,1,1]  0.8:0.377 [1,0.623,0,0,1,1]  1.25x1.6:0.885 [1,1,0.885,0.885,1,1]  2x0.5:0.000  .3:1.000 [0,0,0,0,0,0]  self1:0.443 [1,1,0.442,0.442,1,1]  change:0.443 [1,1,0.442,0.442,1,1]
+webkit base rtl mx-carousel-item [1,1,0,0,1,1] 3:1.000 [1,1,1,1,1,1]  1.25:0.224 [1,1,0.221,0.221,1,1]  0.8:0.377 [1,0.623,0,0,1,1]  1.25x1.6:0.885 [1,1,0.885,0.885,1,1]  2x0.5:0.000  .3:1.000 [0,0,0,0,0,0]  self1:0.443 [1,1,0.442,0.442,1,1]  change:0.443 [1,1,0.442,0.442,1,1]
+webkit base rtl mx-carousel-link-item [1,1,0,0,1,1] 3:1.000 [1,1,1,1,1,1]  1.25:0.224 [1,1,0.221,0.221,1,1]  0.8:0.377 [1,0.623,0,0,1,1]  1.25x1.6:0.885 [1,1,0.885,0.885,1,1]  2x0.5:0.000  .3:1.000 [0,0,0,0,0,0]  self1:0.443 [1,1,0.442,0.442,1,1]  change:0.443 [1,1,0.442,0.442,1,1]
+webkit head ltr mx-carousel-item [1,1,0,0,1,1] 3:0.000  1.25:0.003  0.8:0.003  1.25x1.6:0.000  2x0.5:0.000  .3:0.005  self1:0.001  change:0.001
+webkit head ltr mx-carousel-link-item [1,1,0,0,1,1] 3:0.000  1.25:0.003  0.8:0.003  1.25x1.6:0.000  2x0.5:0.000  .3:0.005  self1:0.001  change:0.001
+webkit head rtl mx-carousel-item [1,1,0,0,1,1] 3:0.000  1.25:0.002  0.8:0.003  1.25x1.6:0.000  2x0.5:0.000  .3:0.005  self1:0.001  change:0.001
+webkit head rtl mx-carousel-link-item [1,1,0,0,1,1] 3:0.000  1.25:0.002  0.8:0.003  1.25x1.6:0.000  2x0.5:0.000  .3:0.005  self1:0.001  change:0.001
+
+## A label's content in a page's size container of 500 x 300 (../../probes/page-container.mjs.txt)
+chromium base {"font10cqh":"30px","heightQuery":"block","inlineQuery":"none","orientation":"block","cqmin10":"13.5938px","cqmax10":"30px","item":136}
+chromium head {"font10cqh":"30px","heightQuery":"block","inlineQuery":"none","orientation":"block","cqmin10":"13.5938px","cqmax10":"30px","item":136}
+aria - text: T low land T low land T low land T low land T low land T low land
+firefox base {"font10cqh":"30px","heightQuery":"block","inlineQuery":"none","orientation":"block","cqmin10":"13.6px","cqmax10":"30px","item":136}
+firefox head {"font10cqh":"30px","heightQuery":"block","inlineQuery":"none","orientation":"block","cqmin10":"13.6px","cqmax10":"30px","item":136}
+webkit base {"font10cqh":"30px","heightQuery":"block","inlineQuery":"block","orientation":"block","cqmin10":"13.59375px","cqmax10":"30px","item":136}
+webkit head {"font10cqh":"30px","heightQuery":"block","inlineQuery":"block","orientation":"block","cqmin10":"13.59375px","cqmax10":"30px","item":136}
+
+## A page's @container rule in a page's inline-size container (../../../../container-units-zoom-1/probes/ruling-label-container.mjs.txt)
+chromium base page container: true 186:in=block,self=block,own=block | 122:in=none,self=none,own=none | 56:in=none,self=none,own=none | 56:in=none,self=none,own=none | 186:in=block,self=block,own=block
+chromium base page container: false 186:in=block,self=block,own=block | 122:in=none,self=none,own=none | 56:in=none,self=none,own=none | 56:in=none,self=none,own=none | 186:in=block,self=block,own=block
+chromium head page container: true 186:in=block,self=block,own=block | 122:in=none,self=none,own=none | 56:in=none,self=none,own=none | 56:in=none,self=none,own=none | 186:in=block,self=block,own=block
+chromium head page container: false 186:in=block,self=block,own=block | 122:in=none,self=none,own=none | 56:in=none,self=none,own=none | 56:in=none,self=none,own=none | 186:in=block,self=block,own=block
+firefox base page container: true 186:in=block,self=block,own=block | 122:in=none,self=none,own=none | 56:in=none,self=none,own=none | 56:in=none,self=none,own=none | 186:in=block,self=block,own=block
+firefox base page container: false 186:in=block,self=block,own=block | 122:in=none,self=none,own=none | 56:in=none,self=none,own=none | 56:in=none,self=none,own=none | 186:in=block,self=block,own=block
+firefox head page container: true 186:in=block,self=block,own=block | 122:in=none,self=none,own=none | 56:in=none,self=none,own=none | 56:in=none,self=none,own=none | 186:in=block,self=block,own=block
+firefox head page container: false 186:in=block,self=block,own=block | 122:in=none,self=none,own=none | 56:in=none,self=none,own=none | 56:in=none,self=none,own=none | 186:in=block,self=block,own=block
+webkit base page container: true 186:in=block,self=block,own=block | 122:in=block,self=none,own=none | 56:in=block,self=none,own=none | 56:in=block,self=none,own=none | 186:in=block,self=block,own=block
+webkit base page container: false 186:in=block,self=block,own=block | 122:in=none,self=none,own=none | 56:in=none,self=none,own=none | 56:in=none,self=none,own=none | 186:in=block,self=block,own=block
+webkit head page container: true 186:in=block,self=block,own=block | 122:in=block,self=none,own=none | 56:in=block,self=none,own=none | 56:in=block,self=none,own=none | 186:in=block,self=block,own=block
+webkit head page container: false 186:in=block,self=block,own=block | 122:in=none,self=none,own=none | 56:in=none,self=none,own=none | 56:in=none,self=none,own=none | 186:in=block,self=block,own=block

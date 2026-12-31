@@ -1,0 +1,163 @@
+// Reads a build of the site in one engine: how many tables without tokens are
+// wider than their area on the spec pages, the first tables of the two pages
+// that #1079 names, the box of each color sample before and after the color
+// popup opens, and the alt text's color on its surface. It also draws the
+// screenshots of a build when it is given a directory for them.
+// To run it, copy it to built.ts beside this file. Then, from the repository's
+// root: node .plan/site-spec-tables-1/probes/built.ts <engine> <dist> [screenshots prefix]
+import { readdir } from 'node:fs/promises';
+import { resolve } from 'node:path';
+import * as playwright from 'playwright';
+import { serveSite } from '../../../packages/site/tests/support/serve.ts';
+
+const [engine, dist, prefix] = process.argv.slice(2) as [
+  'chromium' | 'firefox' | 'webkit',
+  string,
+  string?,
+];
+const server = await serveSite(resolve(dist));
+const browser = await playwright[engine].launch(
+  engine === 'chromium' ? { channel: 'chromium' } : {},
+);
+console.log(`${engine} ${browser.version()}`);
+
+async function openPage(options: playwright.BrowserContextOptions) {
+  const context = await browser.newContext(options);
+  await context.route(
+    ({ hostname }) => hostname !== '127.0.0.1',
+    (route) => route.abort('blockedbyclient'),
+  );
+  return await context.newPage();
+}
+
+const settle = (page: playwright.Page) =>
+  page.waitForFunction(
+    () =>
+      document.readyState === 'complete' &&
+      document.fonts.status === 'loaded' &&
+      !document.documentElement.hasAttribute('data-fonts'),
+  );
+const pagesOf = async (folder: string) =>
+  (await readdir(resolve(dist, folder), { recursive: true }))
+    .filter((path) => path.endsWith('/index.html'))
+    .map((path) => `${folder}/${path.slice(0, -'index.html'.length)}`)
+    .sort();
+const tally = (values: readonly string[]) =>
+  JSON.stringify(
+    Object.fromEntries(
+      [...Map.groupBy(values, (value) => value)].map(([value, all]) => [
+        value,
+        all.length,
+      ]),
+    ),
+  );
+
+const page = await openPage({ viewport: { width: 1280, height: 900 } });
+
+// The tables of the spec pages.
+const overflowing = new Map<number, string[]>();
+let plain = 0;
+for (const path of await pagesOf('spec')) {
+  await page.goto(server.url + path);
+  await settle(page);
+  for (const width of [840, 1280]) {
+    await page.setViewportSize({ width, height: 900 });
+    const tables = await page.evaluate(() =>
+      [...document.querySelectorAll('.spec-article .table-scroll')]
+        .filter((area) => !area.querySelector('.copy-token'))
+        .map((area) => ({
+          overflow: area.scrollWidth - area.clientWidth,
+          height: Math.round(area.getBoundingClientRect().height),
+          columns: Array.from(area.querySelectorAll('tbody tr:first-child > *'), (cell) =>
+            Math.round(cell.getBoundingClientRect().width),
+          ),
+        })),
+    );
+    plain += width === 1280 ? tables.length : 0;
+    overflowing.set(width, [
+      ...(overflowing.get(width) ?? []),
+      ...tables.filter(({ overflow }) => overflow > 0).map(({ overflow }) => `${path} by ${overflow}px`),
+    ]);
+    if (width === 1280 && /all-buttons|style-guide/u.test(path)) {
+      console.log(`first table, ${path} at 1280px`, JSON.stringify(tables[0]));
+    }
+  }
+}
+for (const [width, tables] of overflowing) {
+  console.log(`${tables.length} of ${plain} tables without tokens are wider than their area at ${width}px`, tables);
+}
+
+// The color samples of the component pages.
+const readSamples = () =>
+  page.evaluate(() =>
+    [...document.querySelectorAll('.token-table :is(.color-sample, .swatch)')].map((sample) => {
+      const { width, height } = sample.getBoundingClientRect();
+      return `${Math.round(width)}x${Math.round(height)}, ${getComputedStyle(sample).borderRadius}`;
+    }),
+  );
+const samples = new Map<string, string[]>();
+const note = async (state: string) => {
+  for (const width of [360, 600, 840, 1280, 1920]) {
+    await page.setViewportSize({ width, height: 900 });
+    const key = `samples at ${width}px, ${state}`;
+    samples.set(key, [...(samples.get(key) ?? []), ...(await readSamples())]);
+  }
+};
+for (const path of await pagesOf('components')) {
+  await page.goto(`${server.url}${path}#tokens`);
+  await settle(page);
+  if ((await readSamples()).length > 0) {
+    await note('popup closed');
+    await page.locator('mx-icon-button.palette').click();
+    await page.locator('#picker:popover-open .swatch').first().waitFor();
+    await note('popup open');
+  }
+}
+for (const [key, values] of samples) {
+  console.log(key, tally(values));
+}
+
+// The alt text and the screenshots.
+for (const colorScheme of ['light', 'dark'] as const) {
+  const drawn = await openPage({ viewport: { width: 1280, height: 900 }, colorScheme });
+  await drawn.goto(`${server.url}spec/components/all-buttons/`);
+  await settle(drawn);
+  console.log(
+    `alt text, ${colorScheme}`,
+    tally(
+      await drawn.evaluate(() =>
+        Array.from(document.querySelectorAll('.spec-article img'), (image) => {
+          const { color, backgroundColor } = getComputedStyle(image);
+          return `${color} on ${backgroundColor}`;
+        }),
+      ),
+    ),
+  );
+  if (prefix && colorScheme === 'light') {
+    // The whole table is in the window, so the top bar doesn't cover it.
+    await drawn.setViewportSize({ width: 1280, height: 4000 });
+    await drawn.locator('.spec-article .table-scroll').first().screenshot({ path: `${prefix}-all-buttons-table.png` });
+  }
+  if (prefix && colorScheme === 'dark') {
+    await drawn.locator('.spec-article .spec-image').first().screenshot({ path: `${prefix}-alt-text.png` });
+  }
+  await drawn.context().close();
+}
+if (prefix) {
+  for (const name of ['loading-indicator', 'progress-indicators']) {
+    const drawn = await openPage({ viewport: { width: 840, height: 900 } });
+    await drawn.goto(`${server.url}components/${name}/#tokens`);
+    await settle(drawn);
+    const table = drawn.locator('.token-table', { has: drawn.locator('.color-sample, .swatch') }).first();
+    await table.screenshot({ path: `${prefix}-samples-${name}.png` });
+    await drawn.locator('mx-icon-button.palette').click();
+    await drawn.locator('#picker:popover-open .swatch').first().waitFor();
+    // The styles of the popup stay after it closes.
+    await drawn.keyboard.press('Escape');
+    await drawn.locator('#picker:popover-open').waitFor({ state: 'detached' });
+    await table.screenshot({ path: `${prefix}-samples-${name}-after-popup.png` });
+    await drawn.context().close();
+  }
+}
+await browser.close();
+await server.close();

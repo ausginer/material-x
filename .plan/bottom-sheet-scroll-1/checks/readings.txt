@@ -1,0 +1,258 @@
+Readings of 2026-12-28 at 2fff6f9a6, in Playwright 1.65.0's engines, one at a time.
+"0->23" is the page's scrollY before the opening and 40 to 45 frames after it, then the active element.
+
+# probes/cause
+
+## webkit
+plain|show => sync 0 rect 600 ; 0/600 ; 23/593 ; 23/592 ; 23/589 ; 23/586 ; 23/583 end 23 x
+plain|showModal => sync 0 rect 600 ; 0/600 ; 23/598 ; 23/595 ; 23/591 ; 23/588 ; 23/585 end 23 x
+no translate|show => sync 0 rect 573 ; 0/573 ; 0/573 ; 0/573 ; 0/573 ; 0/573 ; 0/573 end 0 x
+no translate|showModal => sync 0 rect 573 ; 0/573 ; 0/573 ; 0/573 ; 0/573 ; 0/573 ; 0/573 end 0 x
+no transition|show => sync 0 rect 573 ; 0/573 ; 0/573 ; 0/573 ; 0/573 ; 0/573 ; 0/573 end 0 x
+no transition|showModal => sync 0 rect 573 ; 0/573 ; 0/573 ; 0/573 ; 0/573 ; 0/573 ; 0/573 end 0 x
+from left|show => sync 0 rect 573 ; 0/573 ; 0/573 ; 0/573 ; 0/573 ; 0/573 ; 0/573 end 0 x
+from left|showModal => sync 0 rect 573 ; 0/573 ; 0/573 ; 0/573 ; 0/573 ; 0/573 ; 0/573 end 0 x
+
+# probes/contents-layouts. The four cases with "prep TypeError" selected nothing: probes/repairs reads those
+
+## webkit
+input empty => show 0->0 x ; again@500 500->500 x ; showModal 500->500 x ; again@500 500->500 x
+PS input empty => show 0->0 x ; again@500 500->500 x ; showModal 500->500 x ; again@500 500->500 x
+input value untouched => show 0->23 x ; again@500 500->523 x ; showModal 523->546 x ; again@500 500->523 x
+PS input value untouched => show 0->0 x ; again@500 500->500 x ; showModal 500->500 x ; again@500 500->500 x
+input value set by script => show 0->0 x ; again@500 500->500 x ; showModal 500->500 x ; again@500 500->500 x
+PS input value set by script => show 0->0 x ; again@500 500->500 x ; showModal 500->500 x ; again@500 500->500 x
+input caret 2,2 => show 0->0 x ; again@500 500->500 x ; showModal 500->500 x ; again@500 500->500 x
+PS input caret 2,2 => show 0->0 x ; again@500 500->500 x ; showModal 500->500 x ; again@500 500->500 x
+input caret 0,0 => show 0->0 x ; again@500 500->500 x ; showModal 500->500 x ; again@500 500->500 x
+PS input caret 0,0 => show 0->0 x ; again@500 500->500 x ; showModal 500->500 x ; again@500 500->500 x
+input sel 1,3 => show 0->23 x ; again@500 500->523 x ; showModal 523->546 x ; again@500 500->522 x
+PS input sel 1,3 => show 0->0 x ; again@500 500->500 x ; showModal 500->500 x ; again@500 500->500 x
+input select() => show 0->23 x ; again@500 500->523 x ; showModal 523->546 x ; again@500 500->523 x
+PS input select() => show 0->0 x ; again@500 500->500 x ; showModal 500->500 x ; again@500 500->500 x
+textarea untouched => show 0->0 x ; again@500 500->500 x ; showModal 500->500 x ; again@500 500->500 x
+PS textarea untouched => show 0->0 x ; again@500 500->500 x ; showModal 500->500 x ; again@500 500->500 x
+textarea caret => show 0->0 x ; again@500 500->500 x ; showModal 500->500 x ; again@500 500->500 x
+PS textarea caret => show 0->0 x ; again@500 500->500 x ; showModal 500->500 x ; again@500 500->500 x
+textarea sel => show 0->23 x ; again@500 500->523 x ; showModal 523->545 x ; again@500 500->522 x
+PS textarea sel => show 0->0 x ; again@500 500->500 x ; showModal 500->500 x ; again@500 500->500 x
+mx-text-field sel => prep TypeError: h.querySelector("#x").setSelectionRange is not a function. (In 'h.querySelector("#x").setSelectionRange(a, b)', 'h.querySelector("#x").setSelectionRange' is undefined) ; show 0->0 x ; again@500 500->500 x ; prep TypeError: h.querySelector("#x").setSelectionRange is not a function. (In 'h.querySelector("#x").setSelectionRange(a, b)', 'h.querySelector("#x").setSelectionRange' is undefined) ; showModal 500->500 x ; again@500 500->500 x
+PS mx-text-field sel => prep TypeError: h.querySelector("#x").setSelectionRange is not a function. (In 'h.querySelector("#x").setSelectionRange(a, b)', 'h.querySelector("#x").setSelectionRange' is undefined) ; show 0->0 x ; again@500 500->500 x ; prep TypeError: h.querySelector("#x").setSelectionRange is not a function. (In 'h.querySelector("#x").setSelectionRange(a, b)', 'h.querySelector("#x").setSelectionRange' is undefined) ; showModal 500->500 x ; again@500 500->500 x
+mx-text-field untouched => show 0->0 x ; again@500 500->500 x ; showModal 500->500 x ; again@500 500->500 x
+PS mx-text-field untouched => show 0->0 x ; again@500 500->500 x ; showModal 500->500 x ; again@500 500->500 x
+mx-multiline sel => prep TypeError: h.querySelector("#x").setSelectionRange is not a function. (In 'h.querySelector("#x").setSelectionRange(a, b)', 'h.querySelector("#x").setSelectionRange' is undefined) ; show 0->0 x ; again@500 500->500 x ; prep TypeError: h.querySelector("#x").setSelectionRange is not a function. (In 'h.querySelector("#x").setSelectionRange(a, b)', 'h.querySelector("#x").setSelectionRange' is undefined) ; showModal 500->500 x ; again@500 500->500 x
+PS mx-multiline sel => prep TypeError: h.querySelector("#x").setSelectionRange is not a function. (In 'h.querySelector("#x").setSelectionRange(a, b)', 'h.querySelector("#x").setSelectionRange' is undefined) ; show 0->0 x ; again@500 500->500 x ; prep TypeError: h.querySelector("#x").setSelectionRange is not a function. (In 'h.querySelector("#x").setSelectionRange(a, b)', 'h.querySelector("#x").setSelectionRange' is undefined) ; showModal 500->500 x ; again@500 500->500 x
+contenteditable => show 0->0 x ; again@500 500->500 x ; showModal 500->500 x ; again@500 500->500 x
+PS contenteditable => show 0->0 x ; again@500 500->500 x ; showModal 500->500 x ; again@500 500->500 x
+button => show 0->0 x ; again@500 500->500 x ; showModal 500->500 x ; again@500 500->500 x
+PS button => show 0->0 x ; again@500 500->500 x ; showModal 500->500 x ; again@500 500->500 x
+person: double click in the open sheet, then close and reopen => 0,6 0->23 x 0,6
+layout body child before show => 0->23 x scroller undefined
+layout body child before showModal => 0->23 x scroller undefined
+layout body child after show => 0->23 x scroller undefined
+layout body child after showModal => 0->23 x scroller undefined
+layout relative in the middle show => 0->23 x scroller undefined
+layout relative in the middle showModal => 0->23 x scroller undefined
+layout in a scroller show => 0->23 x scroller 0
+layout in a scroller showModal => 0->20 x scroller 0
+layout page with no scroll show => 0->23 x scroller undefined
+layout page with no scroll showModal => 0->23 x scroller undefined
+dialog 1000 => 0->0 x
+dialog 400 => 0->0 x
+dialog full 1000 => 0->0 x
+dialog full 400 => 0->0 x
+side 1000 => 0->0 x
+side 400 => 0->0 x
+
+# probes/repairs
+
+## webkit
+top input sel | native => show page 0->23 x content 0 own 0,0 inview true ; showModal page 23->45 x content 0 own 0,0 inview true
+top input sel | PS => show page 0->0 x content 0 own 0,0 inview true ; showModal page 0->0 x content 0 own 0,0 inview true
+top input sel | PS+into => show page 0->0 x content 0 own 0,0 inview true ; showModal page 0->0 x content 0 own 0,0 inview true
+deep input sel | native => show page 0->156 x content 1064 own 0,0 inview true ; showModal page 156->303 x content 1064 own 0,0 inview true
+deep input sel | PS => show page 0->0 x content 1064 own 0,0 inview true ; showModal page 0->0 x content 1064 own 0,0 inview true
+deep input sel | PS+into => show page 0->0 x content 927 own 0,0 inview true ; showModal page 0->0 x content 927 own 0,0 inview true
+just below input sel | native => show page 0->293 x content 17 own 0,0 inview true ; showModal page 293->576 x content 17 own 0,0 inview true
+just below input sel | PS => show page 0->0 x content 17 own 0,0 inview true ; showModal page 0->0 x content 17 own 0,0 inview true
+just below input sel | PS+into => show page 0->0 x content 17 own 0,0 inview true ; showModal page 0->0 x content 17 own 0,0 inview true
+deep button | native => show page 0->0 x content 1065 own 0,0 inview true ; showModal page 0->0 x content 1065 own 0,0 inview true
+deep button | PS => show page 0->0 x content 1065 own 0,0 inview true ; showModal page 0->0 x content 1065 own 0,0 inview true
+deep button | PS+into => show page 0->0 x content 930 own 0,0 inview true ; showModal page 0->0 x content 930 own 0,0 inview true
+tall block | native => show page 0->0 x content 200 own 0,0 inview false ; showModal page 0->0 x content 200 own 0,0 inview false
+tall block | PS => show page 0->0 x content 200 own 0,0 inview false ; showModal page 0->0 x content 200 own 0,0 inview false
+tall block | PS+into => show page 0->0 x content 200 own 0,0 inview false ; showModal page 0->0 x content 200 own 0,0 inview false
+deep mx-text-field | native => show page 0->298 x content 937 own 0,0 inview false ; showModal page 298->446 x content 1078 own 0,0 inview true
+deep mx-text-field | PS => show page 0->0 x content 1079 own 0,0 inview true ; showModal page 0->0 x content 1078 own 0,0 inview true
+deep mx-text-field | PS+into => show page 0->0 x content 956 own 0,0 inview true ; showModal page 0->0 x content 956 own 0,0 inview true
+top mx-text-field sel | native => show page 0->37 x content 0 own 0,0 inview true ; showModal page 37->72 x content 0 own 0,0 inview true
+top mx-text-field sel | PS => show page 0->0 x content 0 own 0,0 inview true ; showModal page 0->0 x content 0 own 0,0 inview true
+top mx-text-field sel | PS+into => show page 0->0 x content 0 own 0,0 inview true ; showModal page 0->0 x content 0 own 0,0 inview true
+top mx-multiline sel | native => show page 0->36 x content 0 own 0,0 inview true ; showModal page 36->73 x content 0 own 0,0 inview true
+top mx-multiline sel | PS => show page 0->0 x content 0 own 0,0 inview true ; showModal page 0->0 x content 0 own 0,0 inview true
+top mx-multiline sel | PS+into => show page 0->0 x content 0 own 0,0 inview true ; showModal page 0->0 x content 0 own 0,0 inview true
+textarea sel at end | native => show page 0->47 x content 0 own 1215,0 inview true ; showModal page 47->92 x content 0 own 1215,0 inview true
+textarea sel at end | PS => show page 0->0 x content 0 own 0,0 inview true ; showModal page 0->0 x content 0 own 0,0 inview true
+textarea sel at end | PS+into => show page 0->0 x content 0 own 0,0 inview true ; showModal page 0->0 x content 0 own 0,0 inview true
+textarea caret at end | native => show page 0->0 x content 0 own 1216,0 inview true ; showModal page 0->0 x content 0 own 1215,0 inview true
+textarea caret at end | PS => show page 0->0 x content 0 own 0,0 inview true ; showModal page 0->0 x content 0 own 0,0 inview true
+textarea caret at end | PS+into => show page 0->0 x content 0 own 0,0 inview true ; showModal page 0->0 x content 0 own 0,0 inview true
+long input sel at end | native => show page 0->23 x content 0 own 0,1864 inview true ; showModal page 23->45 x content 0 own 0,1864 inview true
+long input sel at end | PS => show page 0->0 x content 0 own 0,0 inview true ; showModal page 0->0 x content 0 own 0,0 inview true
+long input sel at end | PS+into => show page 0->0 x content 0 own 0,0 inview true ; showModal page 0->0 x content 0 own 0,0 inview true
+
+## chromium
+top input sel | native => show page 0->0 x content 0 own 0,0 inview true ; showModal page 0->0 x content 0 own 0,0 inview true
+top input sel | PS => show page 0->0 x content 0 own 0,0 inview true ; showModal page 0->0 x content 0 own 0,0 inview true
+top input sel | PS+into => show page 0->0 x content 0 own 0,0 inview true ; showModal page 0->0 x content 0 own 0,0 inview true
+deep input sel | native => show page 0->0 x content 1061 own 0,0 inview true ; showModal page 0->0 x content 1061 own 0,0 inview true
+deep input sel | PS => show page 0->0 x content 0 own 0,0 inview false ; showModal page 0->0 x content 0 own 0,0 inview false
+deep input sel | PS+into => show page 0->0 x content 921 own 0,0 inview true ; showModal page 0->0 x content 921 own 0,0 inview true
+just below input sel | native => show page 0->0 x content 11 own 0,0 inview true ; showModal page 0->0 x content 11 own 0,0 inview true
+just below input sel | PS => show page 0->0 x content 0 own 0,0 inview false ; showModal page 0->0 x content 0 own 0,0 inview false
+just below input sel | PS+into => show page 0->0 x content 11 own 0,0 inview true ; showModal page 0->0 x content 11 own 0,0 inview true
+deep button | native => show page 0->0 x content 1061 own 0,0 inview true ; showModal page 0->0 x content 1061 own 0,0 inview true
+deep button | PS => show page 0->0 x content 0 own 0,0 inview false ; showModal page 0->0 x content 0 own 0,0 inview false
+deep button | PS+into => show page 0->0 x content 921 own 0,0 inview true ; showModal page 0->0 x content 921 own 0,0 inview true
+tall block | native => show page 0->0 x content 200 own 0,0 inview false ; showModal page 0->0 x content 200 own 0,0 inview false
+tall block | PS => show page 0->0 x content 0 own 0,0 inview false ; showModal page 0->0 x content 0 own 0,0 inview false
+tall block | PS+into => show page 0->0 x content 200 own 0,0 inview false ; showModal page 0->0 x content 200 own 0,0 inview false
+deep mx-text-field | native => show page 0->0 x content 1078 own 0,0 inview true ; showModal page 0->0 x content 1078 own 0,0 inview true
+deep mx-text-field | PS => show page 0->0 x content 0 own 0,0 inview false ; showModal page 0->0 x content 0 own 0,0 inview false
+deep mx-text-field | PS+into => show page 0->0 x content 956 own 0,0 inview true ; showModal page 0->0 x content 956 own 0,0 inview true
+top mx-text-field sel | native => show page 0->0 x content 0 own 0,0 inview true ; showModal page 0->0 x content 0 own 0,0 inview true
+top mx-text-field sel | PS => show page 0->0 x content 0 own 0,0 inview true ; showModal page 0->0 x content 0 own 0,0 inview true
+top mx-text-field sel | PS+into => show page 0->0 x content 0 own 0,0 inview true ; showModal page 0->0 x content 0 own 0,0 inview true
+top mx-multiline sel | native => show page 0->0 x content 0 own 0,0 inview true ; showModal page 0->0 x content 0 own 0,0 inview true
+top mx-multiline sel | PS => show page 0->0 x content 0 own 0,0 inview true ; showModal page 0->0 x content 0 own 0,0 inview true
+top mx-multiline sel | PS+into => show page 0->0 x content 0 own 0,0 inview true ; showModal page 0->0 x content 0 own 0,0 inview true
+textarea sel at end | native => show page 0->0 x content 0 own 0,0 inview true ; showModal page 0->0 x content 0 own 0,0 inview true
+textarea sel at end | PS => show page 0->0 x content 0 own 0,0 inview true ; showModal page 0->0 x content 0 own 0,0 inview true
+textarea sel at end | PS+into => show page 0->0 x content 0 own 0,0 inview true ; showModal page 0->0 x content 0 own 0,0 inview true
+textarea caret at end | native => show page 0->0 x content 0 own 1044,0 inview true ; showModal page 0->0 x content 0 own 1044,0 inview true
+textarea caret at end | PS => show page 0->0 x content 0 own 0,0 inview true ; showModal page 0->0 x content 0 own 0,0 inview true
+textarea caret at end | PS+into => show page 0->0 x content 0 own 0,0 inview true ; showModal page 0->0 x content 0 own 0,0 inview true
+long input sel at end | native => show page 0->0 x content 0 own 0,0 inview true ; showModal page 0->0 x content 0 own 0,0 inview true
+long input sel at end | PS => show page 0->0 x content 0 own 0,0 inview true ; showModal page 0->0 x content 0 own 0,0 inview true
+long input sel at end | PS+into => show page 0->0 x content 0 own 0,0 inview true ; showModal page 0->0 x content 0 own 0,0 inview true
+
+## firefox
+top input sel | native => show page 0->0 x content 0 own 0,0 inview true ; showModal page 0->0 x content 0 own 0,0 inview true
+top input sel | PS => show page 0->0 x content 0 own 0,0 inview true ; showModal page 0->0 x content 0 own 0,0 inview true
+top input sel | PS+into => show page 0->0 x content 0 own 0,0 inview true ; showModal page 0->0 x content 0 own 0,0 inview true
+deep input sel | native => show page 0->0 x content 1062 own 0,0 inview true ; showModal page 0->0 x content 1062 own 0,0 inview true
+deep input sel | PS => show page 0->0 x content 0 own 0,0 inview false ; showModal page 0->0 x content 0 own 0,0 inview false
+deep input sel | PS+into => show page 0->0 x content 923 own 0,0 inview true ; showModal page 0->0 x content 923 own 0,0 inview true
+just below input sel | native => show page 0->0 x content 152 own 0,0 inview true ; showModal page 0->0 x content 152 own 0,0 inview true
+just below input sel | PS => show page 0->0 x content 0 own 0,0 inview false ; showModal page 0->0 x content 0 own 0,0 inview false
+just below input sel | PS+into => show page 0->0 x content 13 own 0,0 inview true ; showModal page 0->0 x content 13 own 0,0 inview true
+deep button | native => show page 0->0 x content 1062 own 0,0 inview true ; showModal page 0->0 x content 1062 own 0,0 inview true
+deep button | PS => show page 0->0 x content 0 own 0,0 inview false ; showModal page 0->0 x content 0 own 0,0 inview false
+deep button | PS+into => show page 0->0 x content 923 own 0,0 inview true ; showModal page 0->0 x content 923 own 0,0 inview true
+tall block | native => show page 0->0 x content 0 own 0,0 inview false ; showModal page 0->0 x content 0 own 0,0 inview false
+tall block | PS => show page 0->0 x content 0 own 0,0 inview false ; showModal page 0->0 x content 0 own 0,0 inview false
+tall block | PS+into => show page 0->0 x content 200 own 0,0 inview false ; showModal page 0->0 x content 200 own 0,0 inview false
+deep mx-text-field | native => show page 0->0 x content 1078 own 0,0 inview true ; showModal page 0->0 x content 1078 own 0,0 inview true
+deep mx-text-field | PS => show page 0->0 x content 0 own 0,0 inview false ; showModal page 0->0 x content 0 own 0,0 inview false
+deep mx-text-field | PS+into => show page 0->0 x content 956 own 0,0 inview true ; showModal page 0->0 x content 956 own 0,0 inview true
+top mx-text-field sel | native => show page 0->0 x content 0 own 0,0 inview true ; showModal page 0->0 x content 0 own 0,0 inview true
+top mx-text-field sel | PS => show page 0->0 x content 0 own 0,0 inview true ; showModal page 0->0 x content 0 own 0,0 inview true
+top mx-text-field sel | PS+into => show page 0->0 x content 0 own 0,0 inview true ; showModal page 0->0 x content 0 own 0,0 inview true
+top mx-multiline sel | native => show page 0->0 x content 0 own 0,0 inview true ; showModal page 0->0 x content 0 own 0,0 inview true
+top mx-multiline sel | PS => show page 0->0 x content 0 own 0,0 inview true ; showModal page 0->0 x content 0 own 0,0 inview true
+top mx-multiline sel | PS+into => show page 0->0 x content 0 own 0,0 inview true ; showModal page 0->0 x content 0 own 0,0 inview true
+textarea sel at end | native => show page 0->0 x content 0 own 926,0 inview true ; showModal page 0->0 x content 0 own 926,0 inview true
+textarea sel at end | PS => show page 0->0 x content 0 own 0,0 inview true ; showModal page 0->0 x content 0 own 0,0 inview true
+textarea sel at end | PS+into => show page 0->0 x content 0 own 0,0 inview true ; showModal page 0->0 x content 0 own 0,0 inview true
+textarea caret at end | native => show page 0->0 x content 0 own 926,0 inview true ; showModal page 0->0 x content 0 own 926,0 inview true
+textarea caret at end | PS => show page 0->0 x content 0 own 0,0 inview true ; showModal page 0->0 x content 0 own 0,0 inview true
+textarea caret at end | PS+into => show page 0->0 x content 0 own 0,0 inview true ; showModal page 0->0 x content 0 own 0,0 inview true
+long input sel at end | native => show page 0->0 x content 0 own 0,1555 inview true ; showModal page 0->0 x content 0 own 0,1555 inview true
+long input sel at end | PS => show page 0->0 x content 0 own 0,0 inview true ; showModal page 0->0 x content 0 own 0,0 inview true
+long input sel at end | PS+into => show page 0->0 x content 0 own 0,0 inview true ; showModal page 0->0 x content 0 own 0,0 inview true
+
+# probes/repairs-2
+
+## webkit
+top input sel | PS+focus => show page 0->0 x content 0 own 0,0 inview true ; showModal page 0->0 x content 0 own 0,0 inview true ; events selectionchange,focus,selectionchange,focus
+top input sel | in place, flush => show page 0->23 x content 0 own 0,0 inview true ; showModal page 23->46 x content 0 own 0,0 inview true ; events selectionchange,focus,selectionchange,focus
+deep input sel | PS+focus => show page 0->0 x content 1064 own 0,0 inview true ; showModal page 0->0 x content 1064 own 0,0 inview true ; events selectionchange,focus,selectionchange,focus
+deep input sel | in place, flush => show page 0->157 x content 1064 own 0,0 inview true ; showModal page 157->456 x content 924 own 0,0 inview false ; events selectionchange,focus,selectionchange,focus
+just below input sel | PS+focus => show page 0->0 x content 17 own 0,0 inview true ; showModal page 0->0 x content 17 own 0,0 inview true ; events selectionchange,focus,selectionchange,focus
+just below input sel | in place, flush => show page 0->294 x content 17 own 0,0 inview true ; showModal page 294->594 x content 13 own 0,0 inview false ; events selectionchange,focus,selectionchange,focus
+deep button | PS+focus => show page 0->0 x content 1065 own 0,0 inview true ; showModal page 0->0 x content 1065 own 0,0 inview true ; events focus,focus
+deep button | in place, flush => show page 0->0 x content 1065 own 0,0 inview true ; showModal page 0->0 x content 1065 own 0,0 inview true ; events focus,focus
+tall block | PS+focus => show page 0->0 x content 200 own 0,0 inview false ; showModal page 0->0 x content 200 own 0,0 inview false ; events focus,focus
+tall block | in place, flush => show page 0->0 x content 200 own 0,0 inview false ; showModal page 0->0 x content 200 own 0,0 inview false ; events focus,focus
+deep mx-text-field | PS+focus => show page 0->0 x content 1078 own 0,0 inview true ; showModal page 0->0 x content 1078 own 0,0 inview true ; events focus,focus
+deep mx-text-field | in place, flush => show page 0->159 x content 1078 own 0,0 inview true ; showModal page 159->458 x content 937 own 0,0 inview false ; events focus,focus
+top mx-text-field sel | PS+focus => show page 0->0 x content 0 own 0,0 inview true ; showModal page 0->0 x content 0 own 0,0 inview true ; events focus,focus
+top mx-text-field sel | in place, flush => show page 0->37 x content 0 own 0,0 inview true ; showModal page 37->74 x content 0 own 0,0 inview true ; events focus,focus
+top mx-multiline sel | PS+focus => show page 0->0 x content 0 own 0,0 inview true ; showModal page 0->0 x content 0 own 0,0 inview true ; events focus,focus
+top mx-multiline sel | in place, flush => show page 0->37 x content 0 own 0,0 inview true ; showModal page 37->74 x content 0 own 0,0 inview true ; events focus,focus
+textarea sel at end | PS+focus => show page 0->0 x content 0 own 0,0 inview true ; showModal page 0->0 x content 0 own 0,0 inview true ; events selectionchange,focus,selectionchange,focus
+textarea sel at end | in place, flush => show page 0->46 x content 0 own 1216,0 inview true ; showModal page 46->92 x content 0 own 1216,0 inview true ; events selectionchange,focus,selectionchange,focus
+textarea caret at end | PS+focus => show page 0->0 x content 0 own 0,0 inview true ; showModal page 0->0 x content 0 own 0,0 inview true ; events selectionchange,focus,selectionchange,focus
+textarea caret at end | in place, flush => show page 0->0 x content 0 own 1215,0 inview true ; showModal page 0->0 x content 0 own 1215,0 inview true ; events selectionchange,focus,selectionchange,focus
+long input sel at end | PS+focus => show page 0->0 x content 0 own 0,0 inview true ; showModal page 0->0 x content 0 own 0,0 inview true ; events selectionchange,focus,selectionchange,focus
+long input sel at end | in place, flush => show page 0->23 x content 0 own 0,1864 inview true ; showModal page 23->46 x content 0 own 0,1864 inview true ; events selectionchange,focus,selectionchange,focus
+
+## chromium
+top input sel | PS+focus => show page 0->0 x content 0 own 0,0 inview true ; showModal page 0->0 x content 0 own 0,0 inview true ; events selectionchange,focus,selectionchange,blur,selectionchange,focus,selectionchange
+top input sel | in place, flush => show page 0->0 x content 0 own 0,0 inview true ; showModal page 0->0 x content 0 own 0,0 inview true ; events selectionchange,focus,selectionchange,blur,selectionchange,focus,selectionchange
+deep input sel | PS+focus => show page 0->0 x content 0 own 0,0 inview false ; showModal page 0->0 x content 0 own 0,0 inview false ; events selectionchange,focus,selectionchange,blur,selectionchange,focus,selectionchange
+deep input sel | in place, flush => show page 0->0 x content 1061 own 0,0 inview true ; showModal page 0->0 x content 1061 own 0,0 inview true ; events selectionchange,focus,selectionchange,blur,selectionchange,focus,selectionchange
+just below input sel | PS+focus => show page 0->0 x content 0 own 0,0 inview false ; showModal page 0->0 x content 0 own 0,0 inview false ; events selectionchange,focus,selectionchange,blur,selectionchange,focus,selectionchange
+just below input sel | in place, flush => show page 0->0 x content 11 own 0,0 inview true ; showModal page 0->0 x content 11 own 0,0 inview true ; events selectionchange,focus,selectionchange,blur,selectionchange,focus,selectionchange
+deep button | PS+focus => show page 0->0 x content 0 own 0,0 inview false ; showModal page 0->0 x content 0 own 0,0 inview false ; events focus,blur,focus
+deep button | in place, flush => show page 0->0 x content 1061 own 0,0 inview true ; showModal page 0->0 x content 1061 own 0,0 inview true ; events focus,blur,focus
+tall block | PS+focus => show page 0->0 x content 0 own 0,0 inview false ; showModal page 0->0 x content 0 own 0,0 inview false ; events focus,blur,focus
+tall block | in place, flush => show page 0->0 x content 200 own 0,0 inview false ; showModal page 0->0 x content 200 own 0,0 inview false ; events focus,blur,focus
+deep mx-text-field | PS+focus => show page 0->0 x content 0 own 0,0 inview false ; showModal page 0->0 x content 0 own 0,0 inview false ; events focus,blur,focus
+deep mx-text-field | in place, flush => show page 0->0 x content 1078 own 0,0 inview true ; showModal page 0->0 x content 1078 own 0,0 inview true ; events focus,blur,focus
+top mx-text-field sel | PS+focus => show page 0->0 x content 0 own 0,0 inview true ; showModal page 0->0 x content 0 own 0,0 inview true ; events focus,blur,focus
+top mx-text-field sel | in place, flush => show page 0->0 x content 0 own 0,0 inview true ; showModal page 0->0 x content 0 own 0,0 inview true ; events focus,blur,focus
+top mx-multiline sel | PS+focus => show page 0->0 x content 0 own 0,0 inview true ; showModal page 0->0 x content 0 own 0,0 inview true ; events focus,blur,focus
+top mx-multiline sel | in place, flush => show page 0->0 x content 0 own 0,0 inview true ; showModal page 0->0 x content 0 own 0,0 inview true ; events focus,blur,focus
+textarea sel at end | PS+focus => show page 0->0 x content 0 own 0,0 inview true ; showModal page 0->0 x content 0 own 0,0 inview true ; events selectionchange,focus,selectionchange,blur,selectionchange,focus,selectionchange
+textarea sel at end | in place, flush => show page 0->0 x content 0 own 0,0 inview true ; showModal page 0->0 x content 0 own 0,0 inview true ; events selectionchange,focus,selectionchange,blur,selectionchange,focus,selectionchange
+textarea caret at end | PS+focus => show page 0->0 x content 0 own 0,0 inview true ; showModal page 0->0 x content 0 own 0,0 inview true ; events selectionchange,focus,selectionchange,blur,selectionchange,focus,selectionchange
+textarea caret at end | in place, flush => show page 0->0 x content 0 own 1044,0 inview true ; showModal page 0->0 x content 0 own 1044,0 inview true ; events selectionchange,focus,selectionchange,blur,selectionchange,focus,selectionchange
+long input sel at end | PS+focus => show page 0->0 x content 0 own 0,0 inview true ; showModal page 0->0 x content 0 own 0,0 inview true ; events selectionchange,focus,selectionchange,blur,selectionchange,focus,selectionchange
+long input sel at end | in place, flush => show page 0->0 x content 0 own 0,0 inview true ; showModal page 0->0 x content 0 own 0,0 inview true ; events selectionchange,focus,selectionchange,blur,selectionchange,focus,selectionchange
+
+## firefox
+top input sel | PS+focus => show page 0->0 x content 0 own 0,0 inview true ; showModal page 0->0 x content 0 own 0,0 inview true ; events selectionchange,focus,selectionchange,focus
+top input sel | in place, flush => show page 0->0 x content 0 own 0,0 inview true ; showModal page 0->0 x content 0 own 0,0 inview true ; events selectionchange,focus,selectionchange,focus
+deep input sel | PS+focus => show page 0->0 x content 0 own 0,0 inview false ; showModal page 0->0 x content 0 own 0,0 inview false ; events selectionchange,focus,selectionchange,focus
+deep input sel | in place, flush => show page 0->0 x content 1062 own 0,0 inview true ; showModal page 0->0 x content 1062 own 0,0 inview true ; events selectionchange,focus,selectionchange,focus
+just below input sel | PS+focus => show page 0->0 x content 0 own 0,0 inview false ; showModal page 0->0 x content 0 own 0,0 inview false ; events selectionchange,focus,selectionchange,focus
+just below input sel | in place, flush => show page 0->0 x content 152 own 0,0 inview true ; showModal page 0->0 x content 152 own 0,0 inview true ; events selectionchange,focus,selectionchange,focus
+deep button | PS+focus => show page 0->0 x content 0 own 0,0 inview false ; showModal page 0->0 x content 0 own 0,0 inview false ; events focus,focus
+deep button | in place, flush => show page 0->0 x content 1062 own 0,0 inview true ; showModal page 0->0 x content 1062 own 0,0 inview true ; events focus,focus
+tall block | PS+focus => show page 0->0 x content 0 own 0,0 inview false ; showModal page 0->0 x content 0 own 0,0 inview false ; events focus,focus
+tall block | in place, flush => show page 0->0 x content 0 own 0,0 inview false ; showModal page 0->0 x content 0 own 0,0 inview false ; events focus,focus
+deep mx-text-field | PS+focus => show page 0->0 x content 0 own 0,0 inview false ; showModal page 0->0 x content 0 own 0,0 inview false ; events focus,focus
+deep mx-text-field | in place, flush => show page 0->0 x content 1078 own 0,0 inview true ; showModal page 0->0 x content 1078 own 0,0 inview true ; events focus,focus
+top mx-text-field sel | PS+focus => show page 0->0 x content 0 own 0,0 inview true ; showModal page 0->0 x content 0 own 0,0 inview true ; events focus,focus
+top mx-text-field sel | in place, flush => show page 0->0 x content 0 own 0,0 inview true ; showModal page 0->0 x content 0 own 0,0 inview true ; events focus,focus
+top mx-multiline sel | PS+focus => show page 0->0 x content 0 own 0,0 inview true ; showModal page 0->0 x content 0 own 0,0 inview true ; events focus,focus
+top mx-multiline sel | in place, flush => show page 0->0 x content 0 own 0,0 inview true ; showModal page 0->0 x content 0 own 0,0 inview true ; events focus,focus
+textarea sel at end | PS+focus => show page 0->0 x content 0 own 0,0 inview true ; showModal page 0->0 x content 0 own 0,0 inview true ; events selectionchange,focus,selectionchange,focus
+textarea sel at end | in place, flush => show page 0->0 x content 0 own 926,0 inview true ; showModal page 0->0 x content 0 own 926,0 inview true ; events selectionchange,focus,selectionchange,focus
+textarea caret at end | PS+focus => show page 0->0 x content 0 own 0,0 inview true ; showModal page 0->0 x content 0 own 0,0 inview true ; events selectionchange,focus,selectionchange,focus
+textarea caret at end | in place, flush => show page 0->0 x content 0 own 926,0 inview true ; showModal page 0->0 x content 0 own 926,0 inview true ; events selectionchange,focus,selectionchange,focus
+long input sel at end | PS+focus => show page 0->0 x content 0 own 0,0 inview true ; showModal page 0->0 x content 0 own 0,0 inview true ; events selectionchange,focus,selectionchange,focus
+long input sel at end | in place, flush => show page 0->0 x content 0 own 0,1555 inview true ; showModal page 0->0 x content 0 own 0,1555 inview true ; events selectionchange,focus,selectionchange,focus
+
+# probes/held-slide
+
+## webkit
+slide held for 0 frames | show => 0->23 ; 0->23 ; 0->23 ; 0->23 ; 0->23
+slide held for 0 frames | showModal => 0->23 ; 0->23 ; 0->23 ; 0->23 ; 0->23
+slide held for 1 frames | show => 0->23 ; 0->23 ; 0->23 ; 0->23 ; 0->23
+slide held for 1 frames | showModal => 0->23 ; 0->23 ; 0->23 ; 0->23 ; 0->23
+slide held for 2 frames | show => 0->0 ; 0->0 ; 0->0 ; 0->0 ; 0->0
+slide held for 2 frames | showModal => 0->0 ; 0->0 ; 0->0 ; 0->0 ; 0->0
+slide held for 3 frames | show => 0->0 ; 0->0 ; 0->0 ; 0->0 ; 0->0
+slide held for 3 frames | showModal => 0->0 ; 0->0 ; 0->0 ; 0->0 ; 0->0

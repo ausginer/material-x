@@ -1,0 +1,158 @@
+# Probe: ../probes/press-across.browser.test.ts.txt, for #945. Playwright's Chromium 158, Firefox 159 and WebKit 27.2, the architect, 2026-12-22,
+# at c47272b22. The run's three tests passed, which says only that the probe ran. Vitest's own lines are left out.
+# first and second are the component's two buttons: the primary and the remove button of mx-input-chip, the leading and the trailing button of
+# mx-split-button, and the two native buttons in a <div> of the native pair, which is the control. outside is a point of the page beside them.
+# S: a real mouse press that starts at the first place and is released at the second, with a text field focused before it. host: is what a
+# listener on the component, or on the <div>, hears of click, remove and secondaryaction. above-capture: is what a capture listener for click on
+# an element around it hears, which comes before the component's own listeners. untrusted: a script dispatched the event. active: the element
+# that has focus afterwards, and after the > the one in its shadow tree.
+# B: which element takes a press at each point of the box, on a grid of 0.5px. first and second as above, host the component's own box, page the
+# page behind the box's corner, and mx-connected-button-group the gap and the empty part of the split button's group. The first few points that
+# neither button takes follow.
+
+ENGINE chromium Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36
+S input chip, first to first: [above-capture:click detail=1 target=host, host:click detail=1 target=host] active=host>primary
+S input chip, second to second: [above-capture:click detail=1 target=host, host:remove untrusted target=host] active=host>remove
+S input chip, first to second: [above-capture:click detail=1 target=host, above-capture:click untrusted detail=0 target=host, host:click untrusted detail=0 target=host] active=host>primary
+S input chip, second to first: [above-capture:click detail=1 target=host, above-capture:click untrusted detail=0 target=host, host:click untrusted detail=0 target=host] active=host>remove
+S input chip, first to outside: [] active=host>primary
+S input chip, second to outside: [] active=host>remove
+S input chip, outside to first: [] active=
+B input chip box 116.7x32.0 points 14912 {"first":9536,"second":5376} e.g.
+S input chip rtl, first to first: [above-capture:click detail=1 target=host, host:click detail=1 target=host] active=host>primary
+S input chip rtl, second to second: [above-capture:click detail=1 target=host, host:remove untrusted target=host] active=host>remove
+S input chip rtl, first to second: [above-capture:click detail=1 target=host, above-capture:click untrusted detail=0 target=host, host:click untrusted detail=0 target=host] active=host>primary
+S input chip rtl, second to first: [above-capture:click detail=1 target=host, above-capture:click untrusted detail=0 target=host, host:click untrusted detail=0 target=host] active=host>remove
+S input chip rtl, first to outside: [] active=host>primary
+S input chip rtl, second to outside: [] active=host>remove
+S input chip rtl, outside to first: [] active=
+B input chip rtl box 116.7x32.0 points 14912 {"second":5248,"first":9536,"page":28,"host":100} e.g. page@115.75,0.25 page@115.75,0.75 page@115.75,1.25 page@115.75,1.75 page@115.75,2.25 host@115.75,2.75
+S remove-only chip, first to first: [above-capture:click detail=1 target=host] active=host>remove
+S remove-only chip, second to second: [above-capture:click detail=1 target=host, host:remove untrusted target=host] active=host>remove
+S remove-only chip, first to second: [above-capture:click detail=1 target=host] active=host>remove
+S remove-only chip, second to first: [above-capture:click detail=1 target=host] active=host>remove
+S remove-only chip, first to outside: [] active=host>remove
+S remove-only chip, second to outside: [] active=host>remove
+S remove-only chip, outside to first: [] active=
+B remove-only chip box 116.7x32.0 points 14912 {"page":47,"host":9489,"second":5376} e.g. page@0.25,0.25 page@0.25,0.75 page@0.25,1.25 page@0.25,1.75 page@0.25,2.25 host@0.25,2.75
+S disabled chip, first to first: [] active=
+S disabled chip, second to second: [] active=
+S disabled chip, first to second: [above-capture:click detail=1 target=host] active=
+S disabled chip, second to first: [above-capture:click detail=1 target=host] active=
+S disabled chip, first to outside: [] active=
+S disabled chip, second to outside: [] active=
+S disabled chip, outside to first: [] active=
+B disabled chip box 116.7x32.0 points 14912 {"first":9536,"second":5376} e.g.
+S split button, first to first: [above-capture:click detail=1 target=host, host:click detail=1 target=host] active=host>lead
+S split button, second to second: [above-capture:click detail=1 target=host, host:secondaryaction untrusted target=host] active=host>tail
+S split button, first to second: [above-capture:click detail=1 target=host, host:click detail=1 target=host] active=host>lead
+S split button, second to first: [above-capture:click detail=1 target=host, host:click detail=1 target=host] active=host>tail
+S split button, first to outside: [] active=host>lead
+S split button, second to outside: [] active=host>tail
+S split button, outside to first: [] active=
+B split button box 1152.0x40.0 points 184320 {"first":15760,"mx-connected-button-group":160720,"second":7840} e.g. mx-connected-button-group@98.75,0.25 mx-connected-button-group@98.75,0.75 mx-connected-button-group@98.75,1.25 mx-connected-button-group@98.75,1.75 mx-connected-button-group@98.75,2.25 mx-connected-button-group@98.75,2.75
+S native pair, first to first: [above-capture:click detail=1 target=one, host:click detail=1 target=one] active=one
+S native pair, second to second: [above-capture:click detail=1 target=two, host:click detail=1 target=two] active=two
+S native pair, first to second: [above-capture:click detail=1 target=host, host:click detail=1 target=host] active=one
+S native pair, second to first: [above-capture:click detail=1 target=host, host:click detail=1 target=host] active=two
+S native pair, first to outside: [] active=one
+S native pair, second to outside: [] active=two
+S native pair, outside to first: [] active=
+
+ENGINE firefox Mozilla/5.0 (X11; Linux x86_64; rv:159.0) Gecko/20100101 Firefox/159.0
+S input chip, first to first: [above-capture:click detail=1 target=host, host:click detail=1 target=host] active=host>primary
+S input chip, second to second: [above-capture:click detail=1 target=host, host:remove untrusted target=host] active=host>remove
+S input chip, first to second: [above-capture:click detail=1 target=host, above-capture:click untrusted detail=0 target=host, host:click untrusted detail=0 target=host] active=host>primary
+S input chip, second to first: [above-capture:click detail=1 target=host, above-capture:click untrusted detail=0 target=host, host:click untrusted detail=0 target=host] active=host>remove
+S input chip, first to outside: [] active=host>primary
+S input chip, second to outside: [] active=host>remove
+S input chip, outside to first: [] active=
+B input chip box 116.7x32.0 points 14912 {"page":42,"host":86,"first":9536,"second":5248} e.g. page@0.25,0.25 page@0.25,0.75 page@0.25,1.25 page@0.25,1.75 page@0.25,2.25 page@0.25,2.75
+S input chip rtl, first to first: [above-capture:click detail=1 target=host, host:click detail=1 target=host] active=host>primary
+S input chip rtl, second to second: [above-capture:click detail=1 target=host, host:remove untrusted target=host] active=host>remove
+S input chip rtl, first to second: [above-capture:click detail=1 target=host, above-capture:click untrusted detail=0 target=host, host:click untrusted detail=0 target=host] active=host>primary
+S input chip rtl, second to first: [above-capture:click detail=1 target=host, above-capture:click untrusted detail=0 target=host, host:click untrusted detail=0 target=host] active=host>remove
+S input chip rtl, first to outside: [] active=host>primary
+S input chip rtl, second to outside: [] active=host>remove
+S input chip rtl, outside to first: [] active=
+B input chip rtl box 116.7x32.0 points 14912 {"second":5248,"first":9536,"page":40,"host":88} e.g. page@115.75,0.25 page@115.75,0.75 page@115.75,1.25 page@115.75,1.75 page@115.75,2.25 page@115.75,2.75
+S remove-only chip, first to first: [above-capture:click detail=1 target=host] active=host>remove
+S remove-only chip, second to second: [above-capture:click detail=1 target=host, host:remove untrusted target=host] active=host>remove
+S remove-only chip, first to second: [above-capture:click detail=1 target=host] active=host>remove
+S remove-only chip, second to first: [above-capture:click detail=1 target=host] active=host>remove
+S remove-only chip, first to outside: [] active=host>remove
+S remove-only chip, second to outside: [] active=host>remove
+S remove-only chip, outside to first: [] active=
+B remove-only chip box 116.7x32.0 points 14912 {"page":106,"host":9558,"second":5248} e.g. page@0.25,0.25 page@0.25,0.75 page@0.25,1.25 page@0.25,1.75 page@0.25,2.25 page@0.25,2.75
+S disabled chip, first to first: [] active=
+S disabled chip, second to second: [] active=
+S disabled chip, first to second: [above-capture:click detail=1 target=host] active=
+S disabled chip, second to first: [above-capture:click detail=1 target=host] active=
+S disabled chip, first to outside: [] active=
+S disabled chip, second to outside: [] active=
+S disabled chip, outside to first: [] active=
+B disabled chip box 116.7x32.0 points 14912 {"page":42,"host":86,"first":9536,"second":5248} e.g. page@0.25,0.25 page@0.25,0.75 page@0.25,1.25 page@0.25,1.75 page@0.25,2.25 page@0.25,2.75
+S split button, first to first: [above-capture:click detail=1 target=host, host:click detail=1 target=host] active=host>lead
+S split button, second to second: [above-capture:click detail=1 target=host, host:secondaryaction untrusted target=host] active=host>tail
+S split button, first to second: [above-capture:click detail=1 target=host, host:click detail=1 target=host] active=host>lead
+S split button, second to first: [above-capture:click detail=1 target=host, host:click detail=1 target=host] active=host>tail
+S split button, first to outside: [] active=host>lead
+S split button, second to outside: [] active=host>tail
+S split button, outside to first: [] active=
+B split button box 1152.0x40.0 points 184320 {"first":15760,"mx-connected-button-group":160880,"second":7680} e.g. mx-connected-button-group@98.75,0.25 mx-connected-button-group@98.75,0.75 mx-connected-button-group@98.75,1.25 mx-connected-button-group@98.75,1.75 mx-connected-button-group@98.75,2.25 mx-connected-button-group@98.75,2.75
+S native pair, first to first: [above-capture:click detail=1 target=one, host:click detail=1 target=one] active=one
+S native pair, second to second: [above-capture:click detail=1 target=two, host:click detail=1 target=two] active=two
+S native pair, first to second: [above-capture:click detail=1 target=host, host:click detail=1 target=host] active=one
+S native pair, second to first: [above-capture:click detail=1 target=host, host:click detail=1 target=host] active=two
+S native pair, first to outside: [] active=one
+S native pair, second to outside: [] active=two
+S native pair, outside to first: [] active=
+
+ENGINE webkit Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Safari/605.1.15
+S input chip, first to first: [above-capture:click detail=1 target=host, host:click detail=1 target=host] active=host>primary
+S input chip, second to second: [above-capture:click detail=1 target=host, host:remove untrusted target=host] active=host>remove
+S input chip, first to second: [above-capture:click detail=1 target=host, above-capture:click untrusted detail=0 target=host, host:click untrusted detail=0 target=host] active=host>primary
+S input chip, second to first: [above-capture:click detail=1 target=host, above-capture:click untrusted detail=0 target=host, host:click untrusted detail=0 target=host] active=host>remove
+S input chip, first to outside: [] active=host>primary
+S input chip, second to outside: [] active=host>remove
+S input chip, outside to first: [] active=
+B input chip box 116.7x32.0 points 14912 {"first":9536,"second":5376} e.g.
+S input chip rtl, first to first: [above-capture:click detail=1 target=host, host:click detail=1 target=host] active=host>primary
+S input chip rtl, second to second: [above-capture:click detail=1 target=host, host:remove untrusted target=host] active=host>remove
+S input chip rtl, first to second: [above-capture:click detail=1 target=host, above-capture:click untrusted detail=0 target=host, host:click untrusted detail=0 target=host] active=host>primary
+S input chip rtl, second to first: [above-capture:click detail=1 target=host, above-capture:click untrusted detail=0 target=host, host:click untrusted detail=0 target=host] active=host>remove
+S input chip rtl, first to outside: [] active=host>primary
+S input chip rtl, second to outside: [] active=host>remove
+S input chip rtl, outside to first: [] active=
+B input chip rtl box 116.7x32.0 points 14912 {"second":5248,"first":9536,"page":36,"host":92} e.g. page@115.75,0.25 page@115.75,0.75 page@115.75,1.25 page@115.75,1.75 page@115.75,2.25 page@115.75,2.75
+S remove-only chip, first to first: [above-capture:click detail=1 target=host] active=host>remove
+S remove-only chip, second to second: [above-capture:click detail=1 target=host, host:remove untrusted target=host] active=host>remove
+S remove-only chip, first to second: [above-capture:click detail=1 target=host] active=host>remove
+S remove-only chip, second to first: [above-capture:click detail=1 target=host] active=host>remove
+S remove-only chip, first to outside: [] active=host>remove
+S remove-only chip, second to outside: [] active=host>remove
+S remove-only chip, outside to first: [] active=
+B remove-only chip box 116.7x32.0 points 14912 {"page":47,"host":9489,"second":5376} e.g. page@0.25,0.25 page@0.25,0.75 page@0.25,1.25 page@0.25,1.75 page@0.25,2.25 host@0.25,2.75
+S disabled chip, first to first: [] active=
+S disabled chip, second to second: [] active=
+S disabled chip, first to second: [above-capture:click detail=1 target=host] active=
+S disabled chip, second to first: [above-capture:click detail=1 target=host] active=
+S disabled chip, first to outside: [] active=
+S disabled chip, second to outside: [] active=
+S disabled chip, outside to first: [] active=
+B disabled chip box 116.7x32.0 points 14912 {"first":9536,"second":5376} e.g.
+S split button, first to first: [above-capture:click detail=1 target=host, host:click detail=1 target=host] active=host>lead
+S split button, second to second: [above-capture:click detail=1 target=host, host:secondaryaction untrusted target=host] active=host>tail
+S split button, first to second: [above-capture:click detail=1 target=host, host:click detail=1 target=host] active=host>lead
+S split button, second to first: [above-capture:click detail=1 target=host, host:click detail=1 target=host] active=host>tail
+S split button, first to outside: [] active=host>lead
+S split button, second to outside: [] active=host>tail
+S split button, outside to first: [] active=
+B split button box 1152.0x40.0 points 184320 {"first":15760,"mx-connected-button-group":160720,"second":7840} e.g. mx-connected-button-group@98.75,0.25 mx-connected-button-group@98.75,0.75 mx-connected-button-group@98.75,1.25 mx-connected-button-group@98.75,1.75 mx-connected-button-group@98.75,2.25 mx-connected-button-group@98.75,2.75
+S native pair, first to first: [above-capture:click detail=1 target=one, host:click detail=1 target=one] active=one
+S native pair, second to second: [above-capture:click detail=1 target=two, host:click detail=1 target=two] active=two
+S native pair, first to second: [above-capture:click detail=1 target=host, host:click detail=1 target=host] active=one
+S native pair, second to first: [above-capture:click detail=1 target=host, host:click detail=1 target=host] active=two
+S native pair, first to outside: [] active=one
+S native pair, second to outside: [] active=two
+S native pair, outside to first: [] active=

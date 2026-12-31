@@ -1,0 +1,687 @@
+# The build beside the dev server's page in Chromium, on the first start and the next one, with the unit's plugin ("now").
+# In each round: repair.ts.txt; trait-modules.ts.txt, cases A, E, N and X; the reviewer's linked.ts.txt and installed.ts.txt.
+# "loads" counts the page's loads. "reloading" in a log is the one reload that #966 r2 allows on a first start.
+### round 1
+## R1 a package that exclude names, under a pre-bundled one [now]
+  build ok {"hi":1,"names":["d","Named"],"inst":true}
+  dev first: {"hi":1,"names":["d","Named"],"inst":true} loads 1 errors [] | deps pkg
+  dev next: {"hi":1,"names":["d","Named"],"inst":true} loads 1 errors [] | deps pkg
+## R2 as R1, with nothing excluded [now]
+  build ok {"hi":1,"names":["d","Named"],"inst":true}
+  dev first: {"hi":1,"names":["d","Named"],"inst":true} loads 1 errors [] | deps dep/named.js pkg
+  dev next: {"hi":1,"names":["d","Named"],"inst":true} loads 1 errors [] | deps dep/named.js pkg
+## R3 the package is outside the project root, not in exports [now]
+  build ok {"hi":1,"names":["Named"],"inst":true}
+  dev first: {"hi":1,"names":["Named"],"inst":true} loads 2 errors [] | deps mxflat<probe>/outside-root/node_modules/pkg/named.js pkg named-CBBWn6dZ
+     log: dependency optimized: mxflat<probe>/outside-root/node_modules/pkg/named.js
+     log: optimized dependencies changed. reloading
+  dev next: {"hi":1,"names":["Named"],"inst":true} loads 1 errors [] | deps mxflat<probe>/outside-root/node_modules/pkg/named.js pkg named-CBBWn6dZ
+## R4 a path with a space, a plus and parentheses, not in exports [now]
+  build ok {"hi":1,"names":["Named"],"inst":true}
+  dev first: {"hi":1,"names":["Named"],"inst":true} loads 2 errors [] | deps mxflat<probe>/gen-9Y2EB4/node_modules/.store/pkg@1 (peer+x)/node_modules/pkg/named.js pkg named-BF0rAtMt
+     log: dependency optimized: mxflat<dir>/node_modules/.store/pkg@1 (peer+x)/node_modules/pkg/named.js
+     log: optimized dependencies changed. reloading
+  dev next: {"hi":1,"names":["Named"],"inst":true} loads 1 errors [] | deps mxflat<probe>/gen-9Y2EB4/node_modules/.store/pkg@1 (peer+x)/node_modules/pkg/named.js pkg named-BF0rAtMt
+## A1 unexported, index re-exports all of it (export *) [now]
+  build ok {"hi":1,"names":["Named"],"inst":true}
+  dev first: {"hi":1,"names":["Named"],"inst":true} loads 2 errors [] | deps mxflat<probe>/gen-psEbR1/node_modules/pkg/named.js pkg named-C9d_FX1d
+     log: dependency optimized: mxflat<dir>/node_modules/pkg/named.js
+     log: optimized dependencies changed. reloading
+  dev next: {"hi":1,"names":["Named"],"inst":true} loads 1 errors [] | deps mxflat<probe>/gen-psEbR1/node_modules/pkg/named.js pkg named-C9d_FX1d
+## A2 unexported, index re-exports the class by name [now]
+  build ok {"hi":1,"names":["Named"],"inst":true}
+  dev first: {"hi":1,"names":["Named"],"inst":true} loads 2 errors [] | deps mxflat<probe>/gen-DJzpfU/node_modules/pkg/named.js pkg named-BcwMpGWo
+     log: dependency optimized: mxflat<dir>/node_modules/pkg/named.js
+     log: optimized dependencies changed. reloading
+  dev next: {"hi":1,"names":["Named"],"inst":true} loads 1 errors [] | deps mxflat<probe>/gen-DJzpfU/node_modules/pkg/named.js pkg named-BcwMpGWo
+## A3 unexported, no runtime entry reaches it [now]
+  build ok {"hi":1,"names":["Named"],"x":1}
+  dev first: {"hi":1,"names":["Named"],"x":1} loads 1 errors [] | deps mxflat<probe>/gen-pWs5UB/node_modules/pkg/named.js pkg
+     log: dependencies optimized: mxflat<dir>/node_modules/pkg/named.js, pkg
+  dev next: {"hi":1,"names":["Named"],"x":1} loads 1 errors [] | deps mxflat<probe>/gen-pWs5UB/node_modules/pkg/named.js pkg
+## E1 exports null for a subpath, base in the package [now]
+  build ok {"hi":1,"names":["base","Named"],"x":1}
+  dev first: {"hi":1,"names":["base","Named"],"x":1} loads 1 errors [] | deps pkg
+  dev next: {"hi":1,"names":["base","Named"],"x":1} loads 1 errors [] | deps pkg
+## E2 exports nested conditions [now]
+  build ok {"hi":1,"names":["Named"],"x":1}
+  dev first: {"hi":1,"names":["Named"],"x":1} loads 1 errors [] | deps mxflat<probe>/gen-hRjaby/node_modules/pkg/named.js pkg
+     log: dependencies optimized: mxflat<dir>/node_modules/pkg/named.js, pkg
+  dev next: {"hi":1,"names":["Named"],"x":1} loads 1 errors [] | deps mxflat<probe>/gen-hRjaby/node_modules/pkg/named.js pkg
+## E3 exports import/require strings [now]
+  build ok {"hi":1,"names":["Named"],"x":1}
+  dev first: {"hi":1,"names":["Named"],"x":1} loads 1 errors [] | deps mxflat<probe>/gen-eYudL7/node_modules/pkg/named.js pkg
+  dev next: {"hi":1,"names":["Named"],"x":1} loads 1 errors [] | deps mxflat<probe>/gen-eYudL7/node_modules/pkg/named.js pkg
+## E4 exports wildcard onto dist [now]
+  build ok {"hi":1,"names":["Named"],"x":1}
+  dev first: {"hi":1,"names":["Named"],"x":1} loads 1 errors [] | deps mxflat<probe>/gen-loJaYK/node_modules/pkg/dist/named.js pkg
+     log: dependencies optimized: mxflat<dir>/node_modules/pkg/dist/named.js, pkg
+  dev next: {"hi":1,"names":["Named"],"x":1} loads 1 errors [] | deps mxflat<probe>/gen-loJaYK/node_modules/pkg/dist/named.js pkg
+## E5 exports wildcard identity [now]
+  build ok {"hi":1,"names":["Named"],"x":1}
+  dev first: {"hi":1,"names":["Named"],"x":1} loads 1 errors [] | deps mxflat<probe>/gen-tczZBJ/node_modules/pkg/named.js pkg
+     log: dependencies optimized: mxflat<dir>/node_modules/pkg/named.js, pkg
+  dev next: {"hi":1,"names":["Named"],"x":1} loads 1 errors [] | deps mxflat<probe>/gen-tczZBJ/node_modules/pkg/named.js pkg
+## E6 no exports field (main) [now]
+  build ok {"hi":1,"names":["Named"],"x":1}
+  dev first: {"hi":1,"names":["Named"],"x":1} loads 1 errors [] | deps mxflat<probe>/gen-8CZT5e/node_modules/pkg/named.js pkg
+     log: dependencies optimized: mxflat<dir>/node_modules/pkg/named.js, pkg
+  dev next: {"hi":1,"names":["Named"],"x":1} loads 1 errors [] | deps mxflat<probe>/gen-8CZT5e/node_modules/pkg/named.js pkg
+## N1 null subpath after the entry, base in the entry [now]
+  build ok {"hi":1,"names":["base","Named"],"x":1}
+  dev first: {"hi":1,"names":["base","Named"],"x":1} loads 1 errors [] | deps pkg
+  dev next: {"hi":1,"names":["base","Named"],"x":1} loads 1 errors [] | deps pkg
+## E7 null subpath, alias [now]
+  build ok {"hi":1,"names":["Named"],"x":1}
+  dev first: {"hi":1,"names":["Named"],"x":1} loads 1 errors [] | deps mxflat<probe>/gen-CJv9Kp/node_modules/pkg/named.js pkg
+     log: dependencies optimized: mxflat<dir>/node_modules/pkg/named.js, pkg
+  dev next: {"hi":1,"names":["Named"],"x":1} loads 1 errors [] | deps mxflat<probe>/gen-CJv9Kp/node_modules/pkg/named.js pkg
+## X8 as X7, the alias lists the trait by its specifier [now]
+  build ok {"nested":2,"names":["v1"]}
+  dev first: {"nested":2,"names":["v1"]} loads 1 errors [] | deps dep/named.js pkg
+  dev next: {"nested":2,"names":["v1"]} loads 1 errors [] | deps dep/named.js pkg
+## X11 a trait of the package calls a function of its dependency, two versions [now]
+  build ok {"copied":"v1"}
+  dev first: {"copied":"v1","own":"v2"} loads 1 errors [] | deps dep pkg
+     log: dependency optimized: dep
+  dev next: {"copied":"v1","own":"v2"} loads 1 errors [] | deps dep pkg
+## X12 as X11, strict layout, one version [now]
+  build FAIL Build failed with 1 error: /  / Error: [vite]: Rolldown failed to resolve import "dep" from "<dir>/component.ts".
+  dev first: undefined loads 1 errors ["500 /component.ts"] | deps pkg
+     log: Internal server error: Failed to resolve import "dep" from "gen-EcqzMK/component.ts". Does the file exist?
+  dev next: undefined loads 1 errors ["500 /component.ts"] | deps pkg
+     log: Internal server error: Failed to resolve import "dep" from "gen-EcqzMK/component.ts". Does the file exist?
+## X7 two versions of the package that holds the trait [now]
+  build ok {"nested":2,"names":["v2"],"own":1,"ownNames":["v1"]}
+  dev first: {"nested":2,"names":["v2"],"own":1,"ownNames":["v1"]} loads 1 errors [] | deps dep mxflat<probe>/gen-IJz5C6/node_modules/dep/named.js mxflat<probe>/gen-IJz5C6/node_modules/pkg/node_modules/dep/named.js pkg composition-BTZSXA5K
+     log: dependencies optimized: dep, mxflat<dir>/node_modules/dep/named.js, mxflat<dir>/node_modules/pkg/node_modules/dep/named.js, pkg
+  dev next: {"nested":2,"names":["v2"],"own":1,"ownNames":["v1"]} loads 1 errors [] | deps dep mxflat<probe>/gen-IJz5C6/node_modules/dep/named.js mxflat<probe>/gen-IJz5C6/node_modules/pkg/node_modules/dep/named.js pkg composition-BTZSXA5K
+## X1 as E4, the page imports the trait by its exported subpath [now]
+  build ok {"hi":1,"names":["Named"],"inst":true}
+  dev first: {"hi":1,"names":["Named"],"inst":true} loads 1 errors [] | deps pkg pkg/named
+  dev next: {"hi":1,"names":["Named"],"inst":true} loads 1 errors [] | deps pkg pkg/named
+## X2 as E4, the page imports it on a click [now]
+  build ok {"inst":true}
+  dev first: {"inst":true} loads 1 after click: reloads 0, page state "kept" errors [] | deps pkg pkg/named
+     log: dependency optimized: pkg
+  dev next: {"inst":true} loads 1 after click: reloads 0, page state "kept" errors [] | deps pkg pkg/named
+## X3 the exported subpath named.js is another file [now]
+  build ok {"hi":1,"names":["Named"],"x":1}
+  dev first: {"hi":1,"names":["Named"],"x":1} loads 1 errors [] | deps mxflat<probe>/gen-zSZI6k/node_modules/pkg/named.js pkg
+     log: dependencies optimized: mxflat<dir>/node_modules/pkg/named.js, pkg
+  dev next: {"hi":1,"names":["Named"],"x":1} loads 1 errors [] | deps mxflat<probe>/gen-zSZI6k/node_modules/pkg/named.js pkg
+## X4 as A1, the component imported on a click [now]
+  build ok {"inst":true}
+  dev first: "idle" loads 2 after click: reloads 1, page state undefined errors [] | deps mxflat<probe>/gen-lYFDS4/node_modules/pkg/named.js pkg named-CYv57WnQ
+     log: dependency optimized: mxflat<dir>/node_modules/pkg/named.js
+     log: optimized dependencies changed. reloading
+  dev next: {"inst":true} loads 1 after click: reloads 0, page state "kept" errors [] | deps mxflat<probe>/gen-lYFDS4/node_modules/pkg/named.js pkg named-CYv57WnQ
+## X5 as A1, noDiscovery with include [now]
+  build ok {"hi":1,"names":["Named"],"inst":true}
+  dev first: {"hi":1,"names":["Named"],"inst":false} loads 1 errors [] | deps pkg
+  dev next: {"hi":1,"names":["Named"],"inst":false} loads 1 errors [] | deps pkg
+## X6 as A1, cacheDir outside node_modules [now]
+  build ok {"hi":1,"names":["Named"],"inst":true}
+  dev first: {"hi":1,"names":["Named"],"inst":true} loads 2 errors [] | deps mxflat<probe>/gen-eEziiQ/node_modules/pkg/named.js pkg named-3_vX8RJq
+     log: dependency optimized: mxflat<dir>/node_modules/pkg/named.js
+     log: optimized dependencies changed. reloading
+  dev next: {"hi":1,"names":["Named"],"inst":true} loads 1 errors [] | deps mxflat<probe>/gen-eEziiQ/node_modules/pkg/named.js pkg named-3_vX8RJq
+## G1 a copied member uses a module that the package does not export [now]
+  build FAIL Build failed with 1 error: /  / [rolldown:vite-resolve] plugin `rolldown:vite-resolve` threw an error
+  dev first: undefined loads 1 errors ["500 /component.ts"] | deps pkg/named.js
+     log: Internal server error: "./helper.js" is not exported under the conditions ["module", "browser", "production", "import"] from package <dir>/node_modules/pkg (see exports field in <dir>/node_modules/pkg/package.json)
+     log: dependency optimized: pkg/named.js
+  dev next: undefined loads 1 errors ["500 /component.ts"] | deps pkg/named.js
+     log: Internal server error: "./helper.js" is not exported under the conditions ["module", "browser", "production", "import"] from package <dir>/node_modules/pkg (see exports field in <dir>/node_modules/pkg/package.json)
+## G2 a copied member uses a module that the package exports [now]
+  build ok {"names":["Named"],"hi":1}
+  dev first: {"names":["Named"],"hi":1} loads 1 errors [] | deps pkg/helper.js pkg/named.js
+     log: dependencies optimized: pkg/helper.js, pkg/named.js
+  dev next: {"names":["Named"],"hi":1} loads 1 errors [] | deps pkg/helper.js pkg/named.js
+## L1 linked, include, alias lists an exported trait module [now]
+  build ok {"names":["Named"],"inst":true}
+  dev first: {"names":["Named"],"inst":true} loads 1 errors [] | deps mxflat<probe>/gen-NnvnSs/linked/named.js pkg named-F6fFMq_0
+     log: dependency optimized: mxflat<dir>/linked/named.js
+     log: optimized dependencies changed. reloading
+  dev next: {"names":["Named"],"inst":true} loads 1 errors [] | deps mxflat<probe>/gen-NnvnSs/linked/named.js pkg named-F6fFMq_0
+## L4 as L1, the component imports the trait itself [now]
+  build ok {"names":["Named"],"inst":true}
+  dev first: {"names":["Named"],"inst":false} loads 1 errors [] | deps pkg
+  dev next: {"names":["Named"],"inst":false} loads 1 errors [] | deps pkg
+## L2 as L1, both entries included [now]
+  build ok {"names":["Named"],"inst":true}
+  dev first: {"names":["Named"],"inst":true} loads 1 errors [] | deps pkg pkg/named.js named-DvFDo4AN
+  dev next: {"names":["Named"],"inst":true} loads 1 errors [] | deps pkg pkg/named.js named-DvFDo4AN
+## L3 linked, no include, alias [now]
+  build ok {"names":["Named"],"inst":true}
+  dev first: {"names":["Named"],"inst":true} loads 1 errors [] | deps
+  dev next: {"names":["Named"],"inst":true} loads 1 errors [] | deps
+## H1 hoisted, the alias spreads the alias of a dep, whose trait is relative [now]
+  build ok {"names":["Named"],"hi":1}
+  dev first: {"names":["Named"],"hi":1} loads 1 errors [] | deps mxflat<probe>/gen-v0r1Ad/node_modules/dep/named.js pkg
+     log: dependencies optimized: mxflat<dir>/node_modules/dep/named.js, pkg
+  dev next: {"names":["Named"],"hi":1} loads 1 errors [] | deps mxflat<probe>/gen-v0r1Ad/node_modules/dep/named.js pkg
+## B1 linked, optimizeDeps.include, eager [now]
+  build ok {"names":["d","Named"],"hi":1}
+  dev first: {"names":["d","Named"],"hi":1} loads 1 errors [] | deps pkg
+  dev next: {"names":["d","Named"],"hi":1} loads 1 errors [] | deps pkg
+## B2 linked, optimizeDeps.include, component imported on a click [now]
+  build ok {"names":["d","Named"],"hi":1}
+  dev first: {"names":["d","Named"],"hi":1} loads 1 after click: reloads 0, page state "kept" errors [] | deps pkg
+  dev next: {"names":["d","Named"],"hi":1} loads 1 after click: reloads 0, page state "kept" errors [] | deps pkg
+## B3 linked, no include, component imported on a click [now]
+  build ok {"names":["d","Named"],"hi":1}
+  dev first: {"names":["d","Named"],"hi":1} loads 1 after click: reloads 0, page state "kept" errors [] | deps dep
+  dev next: {"names":["d","Named"],"hi":1} loads 1 after click: reloads 0, page state "kept" errors [] | deps dep
+## B4 installed base over a dep, component imported on a click [now]
+  build ok {"names":["d","Named"],"hi":1}
+  dev first: {"names":["d","Named"],"hi":1} loads 1 after click: reloads 0, page state "kept" errors [] | deps pkg
+  dev next: {"names":["d","Named"],"hi":1} loads 1 after click: reloads 0, page state "kept" errors [] | deps pkg
+## D1 strict layout, base over a dep of the package [now]
+  build ok {"names":["d","Named"],"hi":1}
+  dev first: {"names":["d","Named"],"hi":1} loads 1 errors [] | deps pkg
+  dev next: {"names":["d","Named"],"hi":1} loads 1 errors [] | deps pkg
+## D2 strict layout, the alias spreads the alias of a dep, whose trait is relative [now]
+  build ok {"names":["Named"],"hi":1}
+  dev first: {"names":["Named"],"hi":1} loads 1 errors [] | deps mxflat<probe>/gen-Lkb5H0/node_modules/.store/dep@1/node_modules/dep/named.js pkg
+     log: dependencies optimized: mxflat<dir>/node_modules/.store/dep@1/node_modules/dep/named.js, pkg
+  dev next: {"names":["Named"],"hi":1} loads 1 errors [] | deps mxflat<probe>/gen-Lkb5H0/node_modules/.store/dep@1/node_modules/dep/named.js pkg
+## D3 strict layout, the alias lists a trait of a dep by its specifier [now]
+  build FAIL Build failed with 1 error: /  / Error: [vite]: Rolldown failed to resolve import "dep/named.js" from "<dir>/component.ts".
+  dev first: undefined loads 1 errors ["500 /component.ts"] | deps pkg
+     log: Internal server error: Failed to resolve import "dep/named.js" from "gen-m9ylkr/component.ts". Does the file exist?
+     log: dependency optimized: pkg
+  dev next: undefined loads 1 errors ["500 /component.ts"] | deps pkg
+     log: Internal server error: Failed to resolve import "dep/named.js" from "gen-m9ylkr/component.ts". Does the file exist?
+## D4 the alias of an exported trait, component imported on a click [now]
+  build ok {"names":["Named"],"hi":1}
+  dev first: {"names":["Named"],"hi":1} loads 1 after click: reloads 0, page state "kept" errors [] | deps mxflat<probe>/gen-NcRBp6/node_modules/.store/pkg@1/node_modules/pkg/named.js pkg
+     log: dependencies optimized: mxflat<dir>/node_modules/.store/pkg@1/node_modules/pkg/named.js, pkg
+  dev next: {"names":["Named"],"hi":1} loads 1 after click: reloads 0, page state "kept" errors [] | deps mxflat<probe>/gen-NcRBp6/node_modules/.store/pkg@1/node_modules/pkg/named.js pkg
+## C1 @ydinjs/core installed [now]
+  build ok {"base":true,"dis":true,"sized":true,"observed":["disabled","href","target","size"],"html":"<x-c disabled=\"\" href=\"/x\" size=\"l\"></x-c>","table":true}
+  dev first: {"base":true,"dis":true,"sized":true,"observed":["disabled","href","target","size"],"html":"<x-c disabled=\"\" href=\"/x\" size=\"l\"></x-c>","table":true} loads 1 errors [] | deps @ydinjs/core/attribute.js @ydinjs/core/element.js @ydinjs/core/traits/attribute-traits.js @ydinjs/core/traits/composition.js @ydinjs/core/traits/disableable.js @ydinjs/core/traits/linkable.js element-NGizsSeq useAttributes-CqbpfHum
+     log: dependency optimized: @ydinjs/core/traits/linkable.js
+     log: optimized dependencies changed. reloading
+     urls: /node_modules/.vite/deps/@ydinjs_core_element__js.js?v=3153f0ff /node_modules/.vite/deps/@ydinjs_core_attribute__js.js?v=28bb6cb4 /node_modules/.vite/deps/@ydinjs_core_traits_disableable__js.js?v=e82f91e4 /node_modules/.vite/deps/@ydinjs_core_traits_attribute-traits__js.js?v=3fe308ec /node_modules/.vite/deps/@ydinjs_core_traits_composition__js.js?v=f79b2a0f /node_modules/.vite/deps/@ydinjs_core_traits_linkable__js.js?v=1827a418 /node_modules/.vite/deps/@ydinjs_core_attribute__js.js?v=638adea4 /node_modules/.vite/deps/@ydinjs_core_traits_attribute-traits__js.js?v=638adea4 /node_modules/.vite/deps/@ydinjs_core_traits_composition__js.js?v=638adea4 /node_modules/.vite/deps/@ydinjs_core_element__js.js?v=638adea4 /node_modules/.vite/deps/@ydinjs_core_traits_disableable__js.js?v=638adea4 /node_modules/.vite/deps/@ydinjs_core_traits_linkable__js.js?v=638adea4
+  dev next: {"base":true,"dis":true,"sized":true,"observed":["disabled","href","target","size"],"html":"<x-c disabled=\"\" href=\"/x\" size=\"l\"></x-c>","table":true} loads 1 errors [] | deps @ydinjs/core/attribute.js @ydinjs/core/element.js @ydinjs/core/traits/attribute-traits.js @ydinjs/core/traits/composition.js @ydinjs/core/traits/disableable.js @ydinjs/core/traits/linkable.js element-NGizsSeq useAttributes-CqbpfHum
+     urls: /node_modules/.vite/deps/@ydinjs_core_attribute__js.js?v=638adea4 /node_modules/.vite/deps/@ydinjs_core_element__js.js?v=638adea4 /node_modules/.vite/deps/@ydinjs_core_traits_disableable__js.js?v=638adea4 /node_modules/.vite/deps/@ydinjs_core_traits_attribute-traits__js.js?v=638adea4 /node_modules/.vite/deps/@ydinjs_core_traits_composition__js.js?v=638adea4 /node_modules/.vite/deps/@ydinjs_core_traits_linkable__js.js?v=638adea4
+## C2 @ydinjs/core installed, cacheDir outside node_modules [now]
+  dev first: {"base":true,"dis":true,"sized":true,"observed":["disabled","href","target","size"],"html":"<x-c disabled=\"\" href=\"/x\" size=\"l\"></x-c>","table":true} loads 1 errors [] | deps @ydinjs/core/attribute.js @ydinjs/core/element.js @ydinjs/core/traits/attribute-traits.js @ydinjs/core/traits/composition.js @ydinjs/core/traits/disableable.js @ydinjs/core/traits/linkable.js element-ByD5FAnY useAttributes-ijVBOCJH
+     log: dependency optimized: @ydinjs/core/traits/linkable.js
+     log: optimized dependencies changed. reloading
+     urls:
+  dev next: {"base":true,"dis":true,"sized":true,"observed":["disabled","href","target","size"],"html":"<x-c disabled=\"\" href=\"/x\" size=\"l\"></x-c>","table":true} loads 1 errors [] | deps @ydinjs/core/attribute.js @ydinjs/core/element.js @ydinjs/core/traits/attribute-traits.js @ydinjs/core/traits/composition.js @ydinjs/core/traits/disableable.js @ydinjs/core/traits/linkable.js element-ByD5FAnY useAttributes-ijVBOCJH
+     urls:
+## C3 @ydinjs/core installed and excluded [now]
+  dev first: {"base":true,"dis":true,"sized":true,"observed":["disabled","href","target","size"],"html":"<x-c disabled=\"\" href=\"/x\" size=\"l\"></x-c>","table":true} loads 1 errors [] | deps
+     urls:
+  dev next: {"base":true,"dis":true,"sized":true,"observed":["disabled","href","target","size"],"html":"<x-c disabled=\"\" href=\"/x\" size=\"l\"></x-c>","table":true} loads 1 errors [] | deps
+     urls:
+## C4 @ydinjs/material-x and core installed, a component over Button [now]
+  build ok {"base":true,"chk":true,"dis":true,"observed":["color","size","shape","disabled","name","type","checked"],"html":"<x-c checked=\"\" disabled=\"\"></x-c>","shadow":true}
+  dev first: {"base":true,"chk":true,"dis":true,"observed":["color","size","shape","disabled","name","type","checked"],"html":"<x-c checked=\"\" disabled=\"\"></x-c>","shadow":true} loads 2 errors [] | deps @ydinjs/core/attribute.js @ydinjs/core/traits/checkable.js @ydinjs/core/traits/composition.js @ydinjs/core/traits/disableable.js @ydinjs/material-x/button/button.js attribute-traits-5_tT0NbG
+     log: dependency optimized: @ydinjs/core/attribute.js
+     log: optimized dependencies changed. reloading
+     urls:
+  dev next: {"base":true,"chk":true,"dis":true,"observed":["color","size","shape","disabled","name","type","checked"],"html":"<x-c checked=\"\" disabled=\"\"></x-c>","shadow":true} loads 1 errors [] | deps @ydinjs/core/attribute.js @ydinjs/core/traits/checkable.js @ydinjs/core/traits/composition.js @ydinjs/core/traits/disableable.js @ydinjs/material-x/button/button.js attribute-traits-5_tT0NbG
+     urls:
+### round 2
+## R1 a package that exclude names, under a pre-bundled one [now]
+  build ok {"hi":1,"names":["d","Named"],"inst":true}
+  dev first: {"hi":1,"names":["d","Named"],"inst":true} loads 1 errors [] | deps pkg
+  dev next: {"hi":1,"names":["d","Named"],"inst":true} loads 1 errors [] | deps pkg
+## R2 as R1, with nothing excluded [now]
+  build ok {"hi":1,"names":["d","Named"],"inst":true}
+  dev first: {"hi":1,"names":["d","Named"],"inst":true} loads 1 errors [] | deps dep/named.js pkg
+  dev next: {"hi":1,"names":["d","Named"],"inst":true} loads 1 errors [] | deps dep/named.js pkg
+## R3 the package is outside the project root, not in exports [now]
+  build ok {"hi":1,"names":["Named"],"inst":true}
+  dev first: {"hi":1,"names":["Named"],"inst":true} loads 2 errors [] | deps mxflat<probe>/outside-root/node_modules/pkg/named.js pkg named-CBBWn6dZ
+     log: dependency optimized: mxflat<probe>/outside-root/node_modules/pkg/named.js
+     log: optimized dependencies changed. reloading
+  dev next: {"hi":1,"names":["Named"],"inst":true} loads 1 errors [] | deps mxflat<probe>/outside-root/node_modules/pkg/named.js pkg named-CBBWn6dZ
+## R4 a path with a space, a plus and parentheses, not in exports [now]
+  build ok {"hi":1,"names":["Named"],"inst":true}
+  dev first: {"hi":1,"names":["Named"],"inst":true} loads 2 errors [] | deps mxflat<probe>/gen-rQh4zt/node_modules/.store/pkg@1 (peer+x)/node_modules/pkg/named.js pkg named-Dn_YlQX1
+     log: dependency optimized: mxflat<dir>/node_modules/.store/pkg@1 (peer+x)/node_modules/pkg/named.js
+     log: optimized dependencies changed. reloading
+  dev next: {"hi":1,"names":["Named"],"inst":true} loads 1 errors [] | deps mxflat<probe>/gen-rQh4zt/node_modules/.store/pkg@1 (peer+x)/node_modules/pkg/named.js pkg named-Dn_YlQX1
+## A1 unexported, index re-exports all of it (export *) [now]
+  build ok {"hi":1,"names":["Named"],"inst":true}
+  dev first: {"hi":1,"names":["Named"],"inst":true} loads 2 errors [] | deps mxflat<probe>/gen-UUjcxy/node_modules/pkg/named.js pkg named-C5FTzrJu
+     log: dependency optimized: mxflat<dir>/node_modules/pkg/named.js
+     log: optimized dependencies changed. reloading
+  dev next: {"hi":1,"names":["Named"],"inst":true} loads 1 errors [] | deps mxflat<probe>/gen-UUjcxy/node_modules/pkg/named.js pkg named-C5FTzrJu
+## A2 unexported, index re-exports the class by name [now]
+  build ok {"hi":1,"names":["Named"],"inst":true}
+  dev first: {"hi":1,"names":["Named"],"inst":true} loads 2 errors [] | deps mxflat<probe>/gen-5FjEx5/node_modules/pkg/named.js pkg named-CE4hizP3
+     log: dependency optimized: mxflat<dir>/node_modules/pkg/named.js
+     log: optimized dependencies changed. reloading
+  dev next: {"hi":1,"names":["Named"],"inst":true} loads 1 errors [] | deps mxflat<probe>/gen-5FjEx5/node_modules/pkg/named.js pkg named-CE4hizP3
+## A3 unexported, no runtime entry reaches it [now]
+  build ok {"hi":1,"names":["Named"],"x":1}
+  dev first: {"hi":1,"names":["Named"],"x":1} loads 1 errors [] | deps mxflat<probe>/gen-IdzzhT/node_modules/pkg/named.js pkg
+     log: dependencies optimized: mxflat<dir>/node_modules/pkg/named.js, pkg
+  dev next: {"hi":1,"names":["Named"],"x":1} loads 1 errors [] | deps mxflat<probe>/gen-IdzzhT/node_modules/pkg/named.js pkg
+## E1 exports null for a subpath, base in the package [now]
+  build ok {"hi":1,"names":["base","Named"],"x":1}
+  dev first: {"hi":1,"names":["base","Named"],"x":1} loads 1 errors [] | deps pkg
+  dev next: {"hi":1,"names":["base","Named"],"x":1} loads 1 errors [] | deps pkg
+## E2 exports nested conditions [now]
+  build ok {"hi":1,"names":["Named"],"x":1}
+  dev first: {"hi":1,"names":["Named"],"x":1} loads 1 errors [] | deps mxflat<probe>/gen-Z9mvtq/node_modules/pkg/named.js pkg
+     log: dependencies optimized: mxflat<dir>/node_modules/pkg/named.js, pkg
+  dev next: {"hi":1,"names":["Named"],"x":1} loads 1 errors [] | deps mxflat<probe>/gen-Z9mvtq/node_modules/pkg/named.js pkg
+## E3 exports import/require strings [now]
+  build ok {"hi":1,"names":["Named"],"x":1}
+  dev first: {"hi":1,"names":["Named"],"x":1} loads 1 errors [] | deps mxflat<probe>/gen-eWmfa8/node_modules/pkg/named.js pkg
+     log: dependencies optimized: mxflat<dir>/node_modules/pkg/named.js, pkg
+  dev next: {"hi":1,"names":["Named"],"x":1} loads 1 errors [] | deps mxflat<probe>/gen-eWmfa8/node_modules/pkg/named.js pkg
+## E4 exports wildcard onto dist [now]
+  build ok {"hi":1,"names":["Named"],"x":1}
+  dev first: {"hi":1,"names":["Named"],"x":1} loads 1 errors [] | deps mxflat<probe>/gen-cQWQlz/node_modules/pkg/dist/named.js pkg
+     log: dependencies optimized: mxflat<dir>/node_modules/pkg/dist/named.js, pkg
+  dev next: {"hi":1,"names":["Named"],"x":1} loads 1 errors [] | deps mxflat<probe>/gen-cQWQlz/node_modules/pkg/dist/named.js pkg
+## E5 exports wildcard identity [now]
+  build ok {"hi":1,"names":["Named"],"x":1}
+  dev first: {"hi":1,"names":["Named"],"x":1} loads 1 errors [] | deps mxflat<probe>/gen-tXkbFv/node_modules/pkg/named.js pkg
+     log: dependencies optimized: mxflat<dir>/node_modules/pkg/named.js, pkg
+  dev next: {"hi":1,"names":["Named"],"x":1} loads 1 errors [] | deps mxflat<probe>/gen-tXkbFv/node_modules/pkg/named.js pkg
+## E6 no exports field (main) [now]
+  build ok {"hi":1,"names":["Named"],"x":1}
+  dev first: {"hi":1,"names":["Named"],"x":1} loads 1 errors [] | deps mxflat<probe>/gen-Lno0Ut/node_modules/pkg/named.js pkg
+     log: dependencies optimized: mxflat<dir>/node_modules/pkg/named.js, pkg
+  dev next: {"hi":1,"names":["Named"],"x":1} loads 1 errors [] | deps mxflat<probe>/gen-Lno0Ut/node_modules/pkg/named.js pkg
+## N1 null subpath after the entry, base in the entry [now]
+  build ok {"hi":1,"names":["base","Named"],"x":1}
+  dev first: {"hi":1,"names":["base","Named"],"x":1} loads 1 errors [] | deps pkg
+  dev next: {"hi":1,"names":["base","Named"],"x":1} loads 1 errors [] | deps pkg
+## E7 null subpath, alias [now]
+  build ok {"hi":1,"names":["Named"],"x":1}
+  dev first: {"hi":1,"names":["Named"],"x":1} loads 1 errors [] | deps mxflat<probe>/gen-e1TvH7/node_modules/pkg/named.js pkg
+     log: dependencies optimized: mxflat<dir>/node_modules/pkg/named.js, pkg
+  dev next: {"hi":1,"names":["Named"],"x":1} loads 1 errors [] | deps mxflat<probe>/gen-e1TvH7/node_modules/pkg/named.js pkg
+## X8 as X7, the alias lists the trait by its specifier [now]
+  build ok {"nested":2,"names":["v1"]}
+  dev first: {"nested":2,"names":["v1"]} loads 1 errors [] | deps dep/named.js pkg
+     log: dependencies optimized: dep/named.js, pkg
+  dev next: {"nested":2,"names":["v1"]} loads 1 errors [] | deps dep/named.js pkg
+## X11 a trait of the package calls a function of its dependency, two versions [now]
+  build ok {"copied":"v1"}
+  dev first: {"copied":"v1","own":"v2"} loads 1 errors [] | deps dep pkg
+     log: dependency optimized: dep
+  dev next: {"copied":"v1","own":"v2"} loads 1 errors [] | deps dep pkg
+## X12 as X11, strict layout, one version [now]
+  build FAIL Build failed with 1 error: /  / Error: [vite]: Rolldown failed to resolve import "dep" from "<dir>/component.ts".
+  dev first: undefined loads 1 errors ["500 /component.ts"] | deps pkg
+     log: Internal server error: Failed to resolve import "dep" from "gen-ICI372/component.ts". Does the file exist?
+  dev next: undefined loads 1 errors ["500 /component.ts"] | deps pkg
+     log: Internal server error: Failed to resolve import "dep" from "gen-ICI372/component.ts". Does the file exist?
+## X7 two versions of the package that holds the trait [now]
+  build ok {"nested":2,"names":["v2"],"own":1,"ownNames":["v1"]}
+  dev first: {"nested":2,"names":["v2"],"own":1,"ownNames":["v1"]} loads 1 errors [] | deps dep mxflat<probe>/gen-WjZ4BE/node_modules/dep/named.js mxflat<probe>/gen-WjZ4BE/node_modules/pkg/node_modules/dep/named.js pkg composition-BTZSXA5K
+     log: dependencies optimized: dep, mxflat<dir>/node_modules/dep/named.js, mxflat<dir>/node_modules/pkg/node_modules/dep/named.js, pkg
+  dev next: {"nested":2,"names":["v2"],"own":1,"ownNames":["v1"]} loads 1 errors [] | deps dep mxflat<probe>/gen-WjZ4BE/node_modules/dep/named.js mxflat<probe>/gen-WjZ4BE/node_modules/pkg/node_modules/dep/named.js pkg composition-BTZSXA5K
+## X1 as E4, the page imports the trait by its exported subpath [now]
+  build ok {"hi":1,"names":["Named"],"inst":true}
+  dev first: {"hi":1,"names":["Named"],"inst":true} loads 1 errors [] | deps pkg pkg/named
+     log: dependency optimized: pkg
+  dev next: {"hi":1,"names":["Named"],"inst":true} loads 1 errors [] | deps pkg pkg/named
+## X2 as E4, the page imports it on a click [now]
+  build ok {"inst":true}
+  dev first: {"inst":true} loads 1 after click: reloads 0, page state "kept" errors [] | deps pkg pkg/named
+     log: dependency optimized: pkg
+  dev next: {"inst":true} loads 1 after click: reloads 0, page state "kept" errors [] | deps pkg pkg/named
+## X3 the exported subpath named.js is another file [now]
+  build ok {"hi":1,"names":["Named"],"x":1}
+  dev first: {"hi":1,"names":["Named"],"x":1} loads 1 errors [] | deps mxflat<probe>/gen-dfDUP3/node_modules/pkg/named.js pkg
+     log: dependencies optimized: mxflat<dir>/node_modules/pkg/named.js, pkg
+  dev next: {"hi":1,"names":["Named"],"x":1} loads 1 errors [] | deps mxflat<probe>/gen-dfDUP3/node_modules/pkg/named.js pkg
+## X4 as A1, the component imported on a click [now]
+  build ok {"inst":true}
+  dev first: "idle" loads 2 after click: reloads 1, page state undefined errors [] | deps mxflat<probe>/gen-8w8y8D/node_modules/pkg/named.js pkg named-Cp2XhekM
+     log: dependency optimized: mxflat<dir>/node_modules/pkg/named.js
+     log: optimized dependencies changed. reloading
+  dev next: {"inst":true} loads 1 after click: reloads 0, page state "kept" errors [] | deps mxflat<probe>/gen-8w8y8D/node_modules/pkg/named.js pkg named-Cp2XhekM
+## X5 as A1, noDiscovery with include [now]
+  build ok {"hi":1,"names":["Named"],"inst":true}
+  dev first: {"hi":1,"names":["Named"],"inst":false} loads 1 errors [] | deps pkg
+  dev next: {"hi":1,"names":["Named"],"inst":false} loads 1 errors [] | deps pkg
+## X6 as A1, cacheDir outside node_modules [now]
+  build ok {"hi":1,"names":["Named"],"inst":true}
+  dev first: {"hi":1,"names":["Named"],"inst":true} loads 2 errors [] | deps mxflat<probe>/gen-XlZCsW/node_modules/pkg/named.js pkg named-mZu9gH7O
+     log: dependency optimized: mxflat<dir>/node_modules/pkg/named.js
+     log: optimized dependencies changed. reloading
+  dev next: {"hi":1,"names":["Named"],"inst":true} loads 1 errors [] | deps mxflat<probe>/gen-XlZCsW/node_modules/pkg/named.js pkg named-mZu9gH7O
+## G1 a copied member uses a module that the package does not export [now]
+  build FAIL Build failed with 1 error: /  / [rolldown:vite-resolve] plugin `rolldown:vite-resolve` threw an error
+  dev first: undefined loads 1 errors ["500 /component.ts"] | deps pkg/named.js
+     log: Internal server error: "./helper.js" is not exported under the conditions ["module", "browser", "production", "import"] from package <dir>/node_modules/pkg (see exports field in <dir>/node_modules/pkg/package.json)
+     log: dependency optimized: pkg/named.js
+  dev next: undefined loads 1 errors ["500 /component.ts"] | deps pkg/named.js
+     log: Internal server error: "./helper.js" is not exported under the conditions ["module", "browser", "production", "import"] from package <dir>/node_modules/pkg (see exports field in <dir>/node_modules/pkg/package.json)
+## G2 a copied member uses a module that the package exports [now]
+  build ok {"names":["Named"],"hi":1}
+  dev first: {"names":["Named"],"hi":1} loads 1 errors [] | deps pkg/helper.js pkg/named.js
+     log: dependencies optimized: pkg/helper.js, pkg/named.js
+  dev next: {"names":["Named"],"hi":1} loads 1 errors [] | deps pkg/helper.js pkg/named.js
+## L1 linked, include, alias lists an exported trait module [now]
+  build ok {"names":["Named"],"inst":true}
+  dev first: {"names":["Named"],"inst":true} loads 2 errors [] | deps mxflat<probe>/gen-IIWHda/linked/named.js pkg named-OR2uC51a
+     log: dependency optimized: mxflat<dir>/linked/named.js
+     log: optimized dependencies changed. reloading
+  dev next: {"names":["Named"],"inst":true} loads 1 errors [] | deps mxflat<probe>/gen-IIWHda/linked/named.js pkg named-OR2uC51a
+## L4 as L1, the component imports the trait itself [now]
+  build ok {"names":["Named"],"inst":true}
+  dev first: {"names":["Named"],"inst":false} loads 1 errors [] | deps pkg
+  dev next: {"names":["Named"],"inst":false} loads 1 errors [] | deps pkg
+## L2 as L1, both entries included [now]
+  build ok {"names":["Named"],"inst":true}
+  dev first: {"names":["Named"],"inst":true} loads 1 errors [] | deps pkg pkg/named.js named-Drwt3Lj8
+  dev next: {"names":["Named"],"inst":true} loads 1 errors [] | deps pkg pkg/named.js named-Drwt3Lj8
+## L3 linked, no include, alias [now]
+  build ok {"names":["Named"],"inst":true}
+  dev first: {"names":["Named"],"inst":true} loads 1 errors [] | deps
+  dev next: {"names":["Named"],"inst":true} loads 1 errors [] | deps
+## H1 hoisted, the alias spreads the alias of a dep, whose trait is relative [now]
+  build ok {"names":["Named"],"hi":1}
+  dev first: {"names":["Named"],"hi":1} loads 1 errors [] | deps mxflat<probe>/gen-3eAiCN/node_modules/dep/named.js pkg
+     log: dependencies optimized: mxflat<dir>/node_modules/dep/named.js, pkg
+  dev next: {"names":["Named"],"hi":1} loads 1 errors [] | deps mxflat<probe>/gen-3eAiCN/node_modules/dep/named.js pkg
+## B1 linked, optimizeDeps.include, eager [now]
+  build ok {"names":["d","Named"],"hi":1}
+  dev first: {"names":["d","Named"],"hi":1} loads 1 errors [] | deps pkg
+  dev next: {"names":["d","Named"],"hi":1} loads 1 errors [] | deps pkg
+## B2 linked, optimizeDeps.include, component imported on a click [now]
+  build ok {"names":["d","Named"],"hi":1}
+  dev first: {"names":["d","Named"],"hi":1} loads 1 after click: reloads 0, page state "kept" errors [] | deps pkg
+  dev next: {"names":["d","Named"],"hi":1} loads 1 after click: reloads 0, page state "kept" errors [] | deps pkg
+## B3 linked, no include, component imported on a click [now]
+  build ok {"names":["d","Named"],"hi":1}
+  dev first: {"names":["d","Named"],"hi":1} loads 1 after click: reloads 0, page state "kept" errors [] | deps dep
+  dev next: {"names":["d","Named"],"hi":1} loads 1 after click: reloads 0, page state "kept" errors [] | deps dep
+## B4 installed base over a dep, component imported on a click [now]
+  build ok {"names":["d","Named"],"hi":1}
+  dev first: {"names":["d","Named"],"hi":1} loads 1 after click: reloads 0, page state "kept" errors [] | deps pkg
+  dev next: {"names":["d","Named"],"hi":1} loads 1 after click: reloads 0, page state "kept" errors [] | deps pkg
+## D1 strict layout, base over a dep of the package [now]
+  build ok {"names":["d","Named"],"hi":1}
+  dev first: {"names":["d","Named"],"hi":1} loads 1 errors [] | deps pkg
+  dev next: {"names":["d","Named"],"hi":1} loads 1 errors [] | deps pkg
+## D2 strict layout, the alias spreads the alias of a dep, whose trait is relative [now]
+  build ok {"names":["Named"],"hi":1}
+  dev first: {"names":["Named"],"hi":1} loads 1 errors [] | deps mxflat<probe>/gen-B79ejf/node_modules/.store/dep@1/node_modules/dep/named.js pkg
+  dev next: {"names":["Named"],"hi":1} loads 1 errors [] | deps mxflat<probe>/gen-B79ejf/node_modules/.store/dep@1/node_modules/dep/named.js pkg
+## D3 strict layout, the alias lists a trait of a dep by its specifier [now]
+  build FAIL Build failed with 1 error: /  / Error: [vite]: Rolldown failed to resolve import "dep/named.js" from "<dir>/component.ts".
+  dev first: undefined loads 1 errors ["500 /component.ts"] | deps pkg
+     log: Internal server error: Failed to resolve import "dep/named.js" from "gen-OI31hj/component.ts". Does the file exist?
+     log: dependency optimized: pkg
+  dev next: undefined loads 1 errors ["500 /component.ts"] | deps pkg
+     log: Internal server error: Failed to resolve import "dep/named.js" from "gen-OI31hj/component.ts". Does the file exist?
+## D4 the alias of an exported trait, component imported on a click [now]
+  build ok {"names":["Named"],"hi":1}
+  dev first: {"names":["Named"],"hi":1} loads 1 after click: reloads 0, page state "kept" errors [] | deps mxflat<probe>/gen-0BdgVo/node_modules/.store/pkg@1/node_modules/pkg/named.js pkg
+     log: dependencies optimized: mxflat<dir>/node_modules/.store/pkg@1/node_modules/pkg/named.js, pkg
+  dev next: {"names":["Named"],"hi":1} loads 1 after click: reloads 0, page state "kept" errors [] | deps mxflat<probe>/gen-0BdgVo/node_modules/.store/pkg@1/node_modules/pkg/named.js pkg
+## C1 @ydinjs/core installed [now]
+  build ok {"base":true,"dis":true,"sized":true,"observed":["disabled","href","target","size"],"html":"<x-c disabled=\"\" href=\"/x\" size=\"l\"></x-c>","table":true}
+  dev first: {"base":true,"dis":true,"sized":true,"observed":["disabled","href","target","size"],"html":"<x-c disabled=\"\" href=\"/x\" size=\"l\"></x-c>","table":true} loads 1 errors [] | deps @ydinjs/core/attribute.js @ydinjs/core/element.js @ydinjs/core/traits/attribute-traits.js @ydinjs/core/traits/composition.js @ydinjs/core/traits/disableable.js @ydinjs/core/traits/linkable.js element-BX_WFUHt useAttributes-4KSyyNVY
+     log: dependency optimized: @ydinjs/core/traits/linkable.js
+     log: optimized dependencies changed. reloading
+     urls: /node_modules/.vite/deps/@ydinjs_core_element__js.js?v=aa8c98ab /node_modules/.vite/deps/@ydinjs_core_attribute__js.js?v=41dbe33c /node_modules/.vite/deps/@ydinjs_core_traits_disableable__js.js?v=6242b9dc /node_modules/.vite/deps/@ydinjs_core_traits_attribute-traits__js.js?v=35972b5f /node_modules/.vite/deps/@ydinjs_core_traits_composition__js.js?v=93ed6972 /node_modules/.vite/deps/@ydinjs_core_traits_linkable__js.js?v=3c62343f /node_modules/.vite/deps/@ydinjs_core_attribute__js.js?v=58bd9d29 /node_modules/.vite/deps/@ydinjs_core_traits_attribute-traits__js.js?v=58bd9d29 /node_modules/.vite/deps/@ydinjs_core_traits_composition__js.js?v=58bd9d29 /node_modules/.vite/deps/@ydinjs_core_element__js.js?v=58bd9d29 /node_modules/.vite/deps/@ydinjs_core_traits_disableable__js.js?v=58bd9d29 /node_modules/.vite/deps/@ydinjs_core_traits_linkable__js.js?v=58bd9d29
+  dev next: {"base":true,"dis":true,"sized":true,"observed":["disabled","href","target","size"],"html":"<x-c disabled=\"\" href=\"/x\" size=\"l\"></x-c>","table":true} loads 1 errors [] | deps @ydinjs/core/attribute.js @ydinjs/core/element.js @ydinjs/core/traits/attribute-traits.js @ydinjs/core/traits/composition.js @ydinjs/core/traits/disableable.js @ydinjs/core/traits/linkable.js element-BX_WFUHt useAttributes-4KSyyNVY
+     urls: /node_modules/.vite/deps/@ydinjs_core_element__js.js?v=58bd9d29 /node_modules/.vite/deps/@ydinjs_core_attribute__js.js?v=58bd9d29 /node_modules/.vite/deps/@ydinjs_core_traits_disableable__js.js?v=58bd9d29 /node_modules/.vite/deps/@ydinjs_core_traits_attribute-traits__js.js?v=58bd9d29 /node_modules/.vite/deps/@ydinjs_core_traits_composition__js.js?v=58bd9d29 /node_modules/.vite/deps/@ydinjs_core_traits_linkable__js.js?v=58bd9d29
+## C2 @ydinjs/core installed, cacheDir outside node_modules [now]
+  dev first: {"base":true,"dis":true,"sized":true,"observed":["disabled","href","target","size"],"html":"<x-c disabled=\"\" href=\"/x\" size=\"l\"></x-c>","table":true} loads 1 errors [] | deps @ydinjs/core/attribute.js @ydinjs/core/element.js @ydinjs/core/traits/attribute-traits.js @ydinjs/core/traits/composition.js @ydinjs/core/traits/disableable.js @ydinjs/core/traits/linkable.js element-Rihgq6RF useAttributes-CK1lTiFI
+     log: dependency optimized: @ydinjs/core/traits/linkable.js
+     log: optimized dependencies changed. reloading
+     urls:
+  dev next: {"base":true,"dis":true,"sized":true,"observed":["disabled","href","target","size"],"html":"<x-c disabled=\"\" href=\"/x\" size=\"l\"></x-c>","table":true} loads 1 errors [] | deps @ydinjs/core/attribute.js @ydinjs/core/element.js @ydinjs/core/traits/attribute-traits.js @ydinjs/core/traits/composition.js @ydinjs/core/traits/disableable.js @ydinjs/core/traits/linkable.js element-Rihgq6RF useAttributes-CK1lTiFI
+     urls:
+## C3 @ydinjs/core installed and excluded [now]
+  dev first: {"base":true,"dis":true,"sized":true,"observed":["disabled","href","target","size"],"html":"<x-c disabled=\"\" href=\"/x\" size=\"l\"></x-c>","table":true} loads 1 errors [] | deps
+     urls:
+  dev next: {"base":true,"dis":true,"sized":true,"observed":["disabled","href","target","size"],"html":"<x-c disabled=\"\" href=\"/x\" size=\"l\"></x-c>","table":true} loads 1 errors [] | deps
+     urls:
+## C4 @ydinjs/material-x and core installed, a component over Button [now]
+  build ok {"base":true,"chk":true,"dis":true,"observed":["color","size","shape","disabled","name","type","checked"],"html":"<x-c checked=\"\" disabled=\"\"></x-c>","shadow":true}
+  dev first: {"base":true,"chk":true,"dis":true,"observed":["color","size","shape","disabled","name","type","checked"],"html":"<x-c checked=\"\" disabled=\"\"></x-c>","shadow":true} loads 2 errors [] | deps @ydinjs/core/attribute.js @ydinjs/core/traits/checkable.js @ydinjs/core/traits/composition.js @ydinjs/core/traits/disableable.js @ydinjs/material-x/button/button.js attribute-traits-L8pwzD16
+     log: dependency optimized: @ydinjs/core/attribute.js
+     log: optimized dependencies changed. reloading
+     urls:
+  dev next: {"base":true,"chk":true,"dis":true,"observed":["color","size","shape","disabled","name","type","checked"],"html":"<x-c checked=\"\" disabled=\"\"></x-c>","shadow":true} loads 1 errors [] | deps @ydinjs/core/attribute.js @ydinjs/core/traits/checkable.js @ydinjs/core/traits/composition.js @ydinjs/core/traits/disableable.js @ydinjs/material-x/button/button.js attribute-traits-L8pwzD16
+     urls:
+### round 3
+## R1 a package that exclude names, under a pre-bundled one [now]
+  build ok {"hi":1,"names":["d","Named"],"inst":true}
+  dev first: {"hi":1,"names":["d","Named"],"inst":true} loads 1 errors [] | deps pkg
+  dev next: {"hi":1,"names":["d","Named"],"inst":true} loads 1 errors [] | deps pkg
+## R2 as R1, with nothing excluded [now]
+  build ok {"hi":1,"names":["d","Named"],"inst":true}
+  dev first: {"hi":1,"names":["d","Named"],"inst":true} loads 1 errors [] | deps dep/named.js pkg
+  dev next: {"hi":1,"names":["d","Named"],"inst":true} loads 1 errors [] | deps dep/named.js pkg
+## R3 the package is outside the project root, not in exports [now]
+  build ok {"hi":1,"names":["Named"],"inst":true}
+  dev first: {"hi":1,"names":["Named"],"inst":true} loads 2 errors [] | deps mxflat<probe>/outside-root/node_modules/pkg/named.js pkg named-CBBWn6dZ
+     log: dependency optimized: mxflat<probe>/outside-root/node_modules/pkg/named.js
+     log: optimized dependencies changed. reloading
+  dev next: {"hi":1,"names":["Named"],"inst":true} loads 1 errors [] | deps mxflat<probe>/outside-root/node_modules/pkg/named.js pkg named-CBBWn6dZ
+## R4 a path with a space, a plus and parentheses, not in exports [now]
+  build ok {"hi":1,"names":["Named"],"inst":true}
+  dev first: {"hi":1,"names":["Named"],"inst":true} loads 1 errors [] | deps mxflat<probe>/gen-CfgOyc/node_modules/.store/pkg@1 (peer+x)/node_modules/pkg/named.js pkg named-CDoZcOrs
+  dev next: {"hi":1,"names":["Named"],"inst":true} loads 1 errors [] | deps mxflat<probe>/gen-CfgOyc/node_modules/.store/pkg@1 (peer+x)/node_modules/pkg/named.js pkg named-CDoZcOrs
+## A1 unexported, index re-exports all of it (export *) [now]
+  build ok {"hi":1,"names":["Named"],"inst":true}
+  dev first: {"hi":1,"names":["Named"],"inst":true} loads 1 errors [] | deps mxflat<probe>/gen-iMIEn9/node_modules/pkg/named.js pkg named-CEjAPWNA
+     log: dependency optimized: mxflat<dir>/node_modules/pkg/named.js
+     log: optimized dependencies changed. reloading
+  dev next: {"hi":1,"names":["Named"],"inst":true} loads 1 errors [] | deps mxflat<probe>/gen-iMIEn9/node_modules/pkg/named.js pkg named-CEjAPWNA
+## A2 unexported, index re-exports the class by name [now]
+  build ok {"hi":1,"names":["Named"],"inst":true}
+  dev first: {"hi":1,"names":["Named"],"inst":true} loads 2 errors [] | deps mxflat<probe>/gen-ymEt4j/node_modules/pkg/named.js pkg named-ltM3QLL-
+     log: dependency optimized: mxflat<dir>/node_modules/pkg/named.js
+     log: optimized dependencies changed. reloading
+  dev next: {"hi":1,"names":["Named"],"inst":true} loads 1 errors [] | deps mxflat<probe>/gen-ymEt4j/node_modules/pkg/named.js pkg named-ltM3QLL-
+## A3 unexported, no runtime entry reaches it [now]
+  build ok {"hi":1,"names":["Named"],"x":1}
+  dev first: {"hi":1,"names":["Named"],"x":1} loads 1 errors [] | deps mxflat<probe>/gen-0UrUL4/node_modules/pkg/named.js pkg
+     log: dependencies optimized: mxflat<dir>/node_modules/pkg/named.js, pkg
+  dev next: {"hi":1,"names":["Named"],"x":1} loads 1 errors [] | deps mxflat<probe>/gen-0UrUL4/node_modules/pkg/named.js pkg
+## E1 exports null for a subpath, base in the package [now]
+  build ok {"hi":1,"names":["base","Named"],"x":1}
+  dev first: {"hi":1,"names":["base","Named"],"x":1} loads 1 errors [] | deps pkg
+  dev next: {"hi":1,"names":["base","Named"],"x":1} loads 1 errors [] | deps pkg
+## E2 exports nested conditions [now]
+  build ok {"hi":1,"names":["Named"],"x":1}
+  dev first: {"hi":1,"names":["Named"],"x":1} loads 1 errors [] | deps mxflat<probe>/gen-LKrOIf/node_modules/pkg/named.js pkg
+     log: dependencies optimized: mxflat<dir>/node_modules/pkg/named.js, pkg
+  dev next: {"hi":1,"names":["Named"],"x":1} loads 1 errors [] | deps mxflat<probe>/gen-LKrOIf/node_modules/pkg/named.js pkg
+## E3 exports import/require strings [now]
+  build ok {"hi":1,"names":["Named"],"x":1}
+  dev first: {"hi":1,"names":["Named"],"x":1} loads 1 errors [] | deps mxflat<probe>/gen-LOSUHb/node_modules/pkg/named.js pkg
+     log: dependencies optimized: mxflat<dir>/node_modules/pkg/named.js, pkg
+  dev next: {"hi":1,"names":["Named"],"x":1} loads 1 errors [] | deps mxflat<probe>/gen-LOSUHb/node_modules/pkg/named.js pkg
+## E4 exports wildcard onto dist [now]
+  build ok {"hi":1,"names":["Named"],"x":1}
+  dev first: {"hi":1,"names":["Named"],"x":1} loads 1 errors [] | deps mxflat<probe>/gen-HMZEKx/node_modules/pkg/dist/named.js pkg
+     log: dependencies optimized: mxflat<dir>/node_modules/pkg/dist/named.js, pkg
+  dev next: {"hi":1,"names":["Named"],"x":1} loads 1 errors [] | deps mxflat<probe>/gen-HMZEKx/node_modules/pkg/dist/named.js pkg
+## E5 exports wildcard identity [now]
+  build ok {"hi":1,"names":["Named"],"x":1}
+  dev first: {"hi":1,"names":["Named"],"x":1} loads 1 errors [] | deps mxflat<probe>/gen-kyaYFh/node_modules/pkg/named.js pkg
+     log: dependencies optimized: mxflat<dir>/node_modules/pkg/named.js, pkg
+  dev next: {"hi":1,"names":["Named"],"x":1} loads 1 errors [] | deps mxflat<probe>/gen-kyaYFh/node_modules/pkg/named.js pkg
+## E6 no exports field (main) [now]
+  build ok {"hi":1,"names":["Named"],"x":1}
+  dev first: {"hi":1,"names":["Named"],"x":1} loads 1 errors [] | deps mxflat<probe>/gen-Dv5rb4/node_modules/pkg/named.js pkg
+     log: dependencies optimized: mxflat<dir>/node_modules/pkg/named.js, pkg
+  dev next: {"hi":1,"names":["Named"],"x":1} loads 1 errors [] | deps mxflat<probe>/gen-Dv5rb4/node_modules/pkg/named.js pkg
+## N1 null subpath after the entry, base in the entry [now]
+  build ok {"hi":1,"names":["base","Named"],"x":1}
+  dev first: {"hi":1,"names":["base","Named"],"x":1} loads 1 errors [] | deps pkg
+  dev next: {"hi":1,"names":["base","Named"],"x":1} loads 1 errors [] | deps pkg
+## E7 null subpath, alias [now]
+  build ok {"hi":1,"names":["Named"],"x":1}
+  dev first: {"hi":1,"names":["Named"],"x":1} loads 1 errors [] | deps mxflat<probe>/gen-iK3sTU/node_modules/pkg/named.js pkg
+     log: dependencies optimized: mxflat<dir>/node_modules/pkg/named.js, pkg
+  dev next: {"hi":1,"names":["Named"],"x":1} loads 1 errors [] | deps mxflat<probe>/gen-iK3sTU/node_modules/pkg/named.js pkg
+## X8 as X7, the alias lists the trait by its specifier [now]
+  build ok {"nested":2,"names":["v1"]}
+  dev first: {"nested":2,"names":["v1"]} loads 1 errors [] | deps dep/named.js pkg
+     log: dependencies optimized: dep/named.js, pkg
+  dev next: {"nested":2,"names":["v1"]} loads 1 errors [] | deps dep/named.js pkg
+## X11 a trait of the package calls a function of its dependency, two versions [now]
+  build ok {"copied":"v1"}
+  dev first: {"copied":"v1","own":"v2"} loads 1 errors [] | deps dep pkg
+     log: dependency optimized: dep
+  dev next: {"copied":"v1","own":"v2"} loads 1 errors [] | deps dep pkg
+## X12 as X11, strict layout, one version [now]
+  build FAIL Build failed with 1 error: /  / Error: [vite]: Rolldown failed to resolve import "dep" from "<dir>/component.ts".
+  dev first: undefined loads 1 errors ["500 /component.ts"] | deps pkg
+     log: Internal server error: Failed to resolve import "dep" from "gen-zfm2PB/component.ts". Does the file exist?
+  dev next: undefined loads 1 errors ["500 /component.ts"] | deps pkg
+     log: Internal server error: Failed to resolve import "dep" from "gen-zfm2PB/component.ts". Does the file exist?
+## X7 two versions of the package that holds the trait [now]
+  build ok {"nested":2,"names":["v2"],"own":1,"ownNames":["v1"]}
+  dev first: {"nested":2,"names":["v2"],"own":1,"ownNames":["v1"]} loads 1 errors [] | deps dep mxflat<probe>/gen-0E8cQW/node_modules/dep/named.js mxflat<probe>/gen-0E8cQW/node_modules/pkg/node_modules/dep/named.js pkg composition-BTZSXA5K
+     log: dependencies optimized: dep, mxflat<dir>/node_modules/dep/named.js, mxflat<dir>/node_modules/pkg/node_modules/dep/named.js, pkg
+  dev next: {"nested":2,"names":["v2"],"own":1,"ownNames":["v1"]} loads 1 errors [] | deps dep mxflat<probe>/gen-0E8cQW/node_modules/dep/named.js mxflat<probe>/gen-0E8cQW/node_modules/pkg/node_modules/dep/named.js pkg composition-BTZSXA5K
+## X1 as E4, the page imports the trait by its exported subpath [now]
+  build ok {"hi":1,"names":["Named"],"inst":true}
+  dev first: {"hi":1,"names":["Named"],"inst":true} loads 1 errors [] | deps pkg pkg/named
+     log: dependency optimized: pkg
+  dev next: {"hi":1,"names":["Named"],"inst":true} loads 1 errors [] | deps pkg pkg/named
+## X2 as E4, the page imports it on a click [now]
+  build ok {"inst":true}
+  dev first: {"inst":true} loads 1 after click: reloads 0, page state "kept" errors [] | deps pkg pkg/named
+     log: dependency optimized: pkg
+  dev next: {"inst":true} loads 1 after click: reloads 0, page state "kept" errors [] | deps pkg pkg/named
+## X3 the exported subpath named.js is another file [now]
+  build ok {"hi":1,"names":["Named"],"x":1}
+  dev first: {"hi":1,"names":["Named"],"x":1} loads 1 errors [] | deps mxflat<probe>/gen-XhSVkY/node_modules/pkg/named.js pkg
+     log: dependencies optimized: mxflat<dir>/node_modules/pkg/named.js, pkg
+  dev next: {"hi":1,"names":["Named"],"x":1} loads 1 errors [] | deps mxflat<probe>/gen-XhSVkY/node_modules/pkg/named.js pkg
+## X4 as A1, the component imported on a click [now]
+  build ok {"inst":true}
+  dev first: "idle" loads 2 after click: reloads 1, page state undefined errors [] | deps mxflat<probe>/gen-gx10jW/node_modules/pkg/named.js pkg named-CeE-LcP1
+     log: dependency optimized: mxflat<dir>/node_modules/pkg/named.js
+     log: optimized dependencies changed. reloading
+  dev next: {"inst":true} loads 1 after click: reloads 0, page state "kept" errors [] | deps mxflat<probe>/gen-gx10jW/node_modules/pkg/named.js pkg named-CeE-LcP1
+## X5 as A1, noDiscovery with include [now]
+  build ok {"hi":1,"names":["Named"],"inst":true}
+  dev first: {"hi":1,"names":["Named"],"inst":false} loads 1 errors [] | deps pkg
+  dev next: {"hi":1,"names":["Named"],"inst":false} loads 1 errors [] | deps pkg
+## X6 as A1, cacheDir outside node_modules [now]
+  build ok {"hi":1,"names":["Named"],"inst":true}
+  dev first: {"hi":1,"names":["Named"],"inst":true} loads 2 errors [] | deps mxflat<probe>/gen-wtgxMR/node_modules/pkg/named.js pkg named-Df7RgDyT
+     log: dependency optimized: mxflat<dir>/node_modules/pkg/named.js
+     log: optimized dependencies changed. reloading
+  dev next: {"hi":1,"names":["Named"],"inst":true} loads 1 errors [] | deps mxflat<probe>/gen-wtgxMR/node_modules/pkg/named.js pkg named-Df7RgDyT
+## G1 a copied member uses a module that the package does not export [now]
+  build FAIL Build failed with 1 error: /  / [rolldown:vite-resolve] plugin `rolldown:vite-resolve` threw an error
+  dev first: undefined loads 1 errors ["500 /component.ts"] | deps pkg/named.js
+     log: Internal server error: "./helper.js" is not exported under the conditions ["module", "browser", "production", "import"] from package <dir>/node_modules/pkg (see exports field in <dir>/node_modules/pkg/package.json)
+     log: dependency optimized: pkg/named.js
+  dev next: undefined loads 1 errors ["500 /component.ts"] | deps pkg/named.js
+     log: Internal server error: "./helper.js" is not exported under the conditions ["module", "browser", "production", "import"] from package <dir>/node_modules/pkg (see exports field in <dir>/node_modules/pkg/package.json)
+## G2 a copied member uses a module that the package exports [now]
+  build ok {"names":["Named"],"hi":1}
+  dev first: {"names":["Named"],"hi":1} loads 1 errors [] | deps pkg/helper.js pkg/named.js
+     log: dependencies optimized: pkg/helper.js, pkg/named.js
+  dev next: {"names":["Named"],"hi":1} loads 1 errors [] | deps pkg/helper.js pkg/named.js
+## L1 linked, include, alias lists an exported trait module [now]
+  build ok {"names":["Named"],"inst":true}
+  dev first: {"names":["Named"],"inst":true} loads 2 errors [] | deps mxflat<probe>/gen-64kACl/linked/named.js pkg named-BXLYY4jn
+     log: dependency optimized: mxflat<dir>/linked/named.js
+     log: optimized dependencies changed. reloading
+  dev next: {"names":["Named"],"inst":true} loads 1 errors [] | deps mxflat<probe>/gen-64kACl/linked/named.js pkg named-BXLYY4jn
+## L4 as L1, the component imports the trait itself [now]
+  build ok {"names":["Named"],"inst":true}
+  dev first: {"names":["Named"],"inst":false} loads 1 errors [] | deps pkg
+  dev next: {"names":["Named"],"inst":false} loads 1 errors [] | deps pkg
+## L2 as L1, both entries included [now]
+  build ok {"names":["Named"],"inst":true}
+  dev first: {"names":["Named"],"inst":true} loads 1 errors [] | deps pkg pkg/named.js named-Bi7cCm7Y
+  dev next: {"names":["Named"],"inst":true} loads 1 errors [] | deps pkg pkg/named.js named-Bi7cCm7Y
+## L3 linked, no include, alias [now]
+  build ok {"names":["Named"],"inst":true}
+  dev first: {"names":["Named"],"inst":true} loads 1 errors [] | deps
+  dev next: {"names":["Named"],"inst":true} loads 1 errors [] | deps
+## H1 hoisted, the alias spreads the alias of a dep, whose trait is relative [now]
+  build ok {"names":["Named"],"hi":1}
+  dev first: {"names":["Named"],"hi":1} loads 1 errors [] | deps mxflat<probe>/gen-WoGpii/node_modules/dep/named.js pkg
+  dev next: {"names":["Named"],"hi":1} loads 1 errors [] | deps mxflat<probe>/gen-WoGpii/node_modules/dep/named.js pkg
+## B1 linked, optimizeDeps.include, eager [now]
+  build ok {"names":["d","Named"],"hi":1}
+  dev first: {"names":["d","Named"],"hi":1} loads 1 errors [] | deps pkg
+  dev next: {"names":["d","Named"],"hi":1} loads 1 errors [] | deps pkg
+## B2 linked, optimizeDeps.include, component imported on a click [now]
+  build ok {"names":["d","Named"],"hi":1}
+  dev first: {"names":["d","Named"],"hi":1} loads 1 after click: reloads 0, page state "kept" errors [] | deps pkg
+  dev next: {"names":["d","Named"],"hi":1} loads 1 after click: reloads 0, page state "kept" errors [] | deps pkg
+## B3 linked, no include, component imported on a click [now]
+  build ok {"names":["d","Named"],"hi":1}
+  dev first: {"names":["d","Named"],"hi":1} loads 1 after click: reloads 0, page state "kept" errors [] | deps dep
+  dev next: {"names":["d","Named"],"hi":1} loads 1 after click: reloads 0, page state "kept" errors [] | deps dep
+## B4 installed base over a dep, component imported on a click [now]
+  build ok {"names":["d","Named"],"hi":1}
+  dev first: {"names":["d","Named"],"hi":1} loads 1 after click: reloads 0, page state "kept" errors [] | deps pkg
+  dev next: {"names":["d","Named"],"hi":1} loads 1 after click: reloads 0, page state "kept" errors [] | deps pkg
+## D1 strict layout, base over a dep of the package [now]
+  build ok {"names":["d","Named"],"hi":1}
+  dev first: {"names":["d","Named"],"hi":1} loads 1 errors [] | deps pkg
+  dev next: {"names":["d","Named"],"hi":1} loads 1 errors [] | deps pkg
+## D2 strict layout, the alias spreads the alias of a dep, whose trait is relative [now]
+  build ok {"names":["Named"],"hi":1}
+  dev first: {"names":["Named"],"hi":1} loads 1 errors [] | deps mxflat<probe>/gen-CE9zN7/node_modules/.store/dep@1/node_modules/dep/named.js pkg
+     log: dependencies optimized: mxflat<dir>/node_modules/.store/dep@1/node_modules/dep/named.js, pkg
+  dev next: {"names":["Named"],"hi":1} loads 1 errors [] | deps mxflat<probe>/gen-CE9zN7/node_modules/.store/dep@1/node_modules/dep/named.js pkg
+## D3 strict layout, the alias lists a trait of a dep by its specifier [now]
+  build FAIL Build failed with 1 error: /  / Error: [vite]: Rolldown failed to resolve import "dep/named.js" from "<dir>/component.ts".
+  dev first: undefined loads 1 errors ["500 /component.ts"] | deps pkg
+     log: Internal server error: Failed to resolve import "dep/named.js" from "gen-w6oSu9/component.ts". Does the file exist?
+     log: dependency optimized: pkg
+  dev next: undefined loads 1 errors ["500 /component.ts"] | deps pkg
+     log: Internal server error: Failed to resolve import "dep/named.js" from "gen-w6oSu9/component.ts". Does the file exist?
+## D4 the alias of an exported trait, component imported on a click [now]
+  build ok {"names":["Named"],"hi":1}
+  dev first: {"names":["Named"],"hi":1} loads 1 after click: reloads 0, page state "kept" errors [] | deps mxflat<probe>/gen-IcGqJj/node_modules/.store/pkg@1/node_modules/pkg/named.js pkg
+     log: dependencies optimized: mxflat<dir>/node_modules/.store/pkg@1/node_modules/pkg/named.js, pkg
+  dev next: {"names":["Named"],"hi":1} loads 1 after click: reloads 0, page state "kept" errors [] | deps mxflat<probe>/gen-IcGqJj/node_modules/.store/pkg@1/node_modules/pkg/named.js pkg
+## C1 @ydinjs/core installed [now]
+  build ok {"base":true,"dis":true,"sized":true,"observed":["disabled","href","target","size"],"html":"<x-c disabled=\"\" href=\"/x\" size=\"l\"></x-c>","table":true}
+  dev first: {"base":true,"dis":true,"sized":true,"observed":["disabled","href","target","size"],"html":"<x-c disabled=\"\" href=\"/x\" size=\"l\"></x-c>","table":true} loads 1 errors [] | deps @ydinjs/core/attribute.js @ydinjs/core/element.js @ydinjs/core/traits/attribute-traits.js @ydinjs/core/traits/composition.js @ydinjs/core/traits/disableable.js @ydinjs/core/traits/linkable.js element-BamFdALq useAttributes-D7xc9Rsv
+     log: dependency optimized: @ydinjs/core/traits/linkable.js
+     log: optimized dependencies changed. reloading
+     urls: /node_modules/.vite/deps/@ydinjs_core_element__js.js?v=cb57bf1c /node_modules/.vite/deps/@ydinjs_core_attribute__js.js?v=5548a1e4 /node_modules/.vite/deps/@ydinjs_core_traits_disableable__js.js?v=0cea811b /node_modules/.vite/deps/@ydinjs_core_traits_attribute-traits__js.js?v=e908e3cf /node_modules/.vite/deps/@ydinjs_core_traits_composition__js.js?v=55035a12 /node_modules/.vite/deps/@ydinjs_core_traits_linkable__js.js?v=f4552987 /node_modules/.vite/deps/@ydinjs_core_attribute__js.js?v=b61dcd07 /node_modules/.vite/deps/@ydinjs_core_traits_attribute-traits__js.js?v=b61dcd07 /node_modules/.vite/deps/@ydinjs_core_traits_composition__js.js?v=b61dcd07 /node_modules/.vite/deps/@ydinjs_core_element__js.js?v=b61dcd07 /node_modules/.vite/deps/@ydinjs_core_traits_disableable__js.js?v=b61dcd07 /node_modules/.vite/deps/@ydinjs_core_traits_linkable__js.js?v=b61dcd07
+  dev next: {"base":true,"dis":true,"sized":true,"observed":["disabled","href","target","size"],"html":"<x-c disabled=\"\" href=\"/x\" size=\"l\"></x-c>","table":true} loads 1 errors [] | deps @ydinjs/core/attribute.js @ydinjs/core/element.js @ydinjs/core/traits/attribute-traits.js @ydinjs/core/traits/composition.js @ydinjs/core/traits/disableable.js @ydinjs/core/traits/linkable.js element-BamFdALq useAttributes-D7xc9Rsv
+     urls: /node_modules/.vite/deps/@ydinjs_core_element__js.js?v=b61dcd07 /node_modules/.vite/deps/@ydinjs_core_attribute__js.js?v=b61dcd07 /node_modules/.vite/deps/@ydinjs_core_traits_disableable__js.js?v=b61dcd07 /node_modules/.vite/deps/@ydinjs_core_traits_attribute-traits__js.js?v=b61dcd07 /node_modules/.vite/deps/@ydinjs_core_traits_composition__js.js?v=b61dcd07 /node_modules/.vite/deps/@ydinjs_core_traits_linkable__js.js?v=b61dcd07
+## C2 @ydinjs/core installed, cacheDir outside node_modules [now]
+  dev first: {"base":true,"dis":true,"sized":true,"observed":["disabled","href","target","size"],"html":"<x-c disabled=\"\" href=\"/x\" size=\"l\"></x-c>","table":true} loads 1 errors [] | deps @ydinjs/core/attribute.js @ydinjs/core/element.js @ydinjs/core/traits/attribute-traits.js @ydinjs/core/traits/composition.js @ydinjs/core/traits/disableable.js @ydinjs/core/traits/linkable.js element-8DoUAuiX useAttributes-BFSP3sfu
+     log: dependency optimized: @ydinjs/core/traits/linkable.js
+     log: optimized dependencies changed. reloading
+     urls:
+  dev next: {"base":true,"dis":true,"sized":true,"observed":["disabled","href","target","size"],"html":"<x-c disabled=\"\" href=\"/x\" size=\"l\"></x-c>","table":true} loads 1 errors [] | deps @ydinjs/core/attribute.js @ydinjs/core/element.js @ydinjs/core/traits/attribute-traits.js @ydinjs/core/traits/composition.js @ydinjs/core/traits/disableable.js @ydinjs/core/traits/linkable.js element-8DoUAuiX useAttributes-BFSP3sfu
+     urls:
+## C3 @ydinjs/core installed and excluded [now]
+  dev first: {"base":true,"dis":true,"sized":true,"observed":["disabled","href","target","size"],"html":"<x-c disabled=\"\" href=\"/x\" size=\"l\"></x-c>","table":true} loads 1 errors [] | deps
+     urls:
+  dev next: {"base":true,"dis":true,"sized":true,"observed":["disabled","href","target","size"],"html":"<x-c disabled=\"\" href=\"/x\" size=\"l\"></x-c>","table":true} loads 1 errors [] | deps
+     urls:
+## C4 @ydinjs/material-x and core installed, a component over Button [now]
+  build ok {"base":true,"chk":true,"dis":true,"observed":["color","size","shape","disabled","name","type","checked"],"html":"<x-c checked=\"\" disabled=\"\"></x-c>","shadow":true}
+  dev first: {"base":true,"chk":true,"dis":true,"observed":["color","size","shape","disabled","name","type","checked"],"html":"<x-c checked=\"\" disabled=\"\"></x-c>","shadow":true} loads 2 errors [] | deps @ydinjs/core/attribute.js @ydinjs/core/traits/checkable.js @ydinjs/core/traits/composition.js @ydinjs/core/traits/disableable.js @ydinjs/material-x/button/button.js attribute-traits-CFoqGkp5
+     log: dependency optimized: @ydinjs/core/attribute.js
+     log: optimized dependencies changed. reloading
+     urls:
+  dev next: {"base":true,"chk":true,"dis":true,"observed":["color","size","shape","disabled","name","type","checked"],"html":"<x-c checked=\"\" disabled=\"\"></x-c>","shadow":true} loads 1 errors [] | deps @ydinjs/core/attribute.js @ydinjs/core/traits/checkable.js @ydinjs/core/traits/composition.js @ydinjs/core/traits/disableable.js @ydinjs/material-x/button/button.js attribute-traits-CFoqGkp5
+     urls:
+
+### R1 without the check of optimizeDeps.exclude ("noex")
+## R1 a package that exclude names, under a pre-bundled one [noex]
+  build ok {"hi":1,"names":["d","Named"],"inst":true}
+  dev first: {"hi":1,"names":["d","Named"],"inst":false} loads 1 errors [] | deps mxflat<probe>/gen-ralLXj/node_modules/dep/named.js pkg
+     log: dependency optimized: mxflat<dir>/node_modules/dep/named.js
+  dev next: {"hi":1,"names":["d","Named"],"inst":false} loads 1 errors [] | deps mxflat<probe>/gen-ralLXj/node_modules/dep/named.js pkg

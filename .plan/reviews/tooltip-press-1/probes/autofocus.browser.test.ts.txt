@@ -1,0 +1,14 @@
+/** Probe of the review of #1103: what the first row of a page's own element finds after its setup, with and without `autofocus`. */
+import { expect, it } from 'vitest';
+import { nextFrame } from '../browser.ts';
+import { createTooltip } from './tooltip.fixtures.ts';
+
+class OwnElement extends HTMLElement {}
+customElements.define('own-element', OwnElement);
+
+it.each(['', ' autofocus'])('own element with "%s"', async (attribute) => {
+  const host = await createTooltip(`<own-element tabindex="0"${attribute} style="display: inline-block">Page</own-element>`);
+  await nextFrame();
+  const anchor = host.querySelector('own-element')!;
+  expect({ focused: document.activeElement === anchor, visible: anchor.matches(':focus-visible'), tooltip: host.open }).toEqual({ focused: false, visible: false, tooltip: false });
+});

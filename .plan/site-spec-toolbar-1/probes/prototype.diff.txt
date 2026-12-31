@@ -1,0 +1,101 @@
+diff --git a/packages/site/src/pages/spec/[...address].astro b/packages/site/src/pages/spec/[...address].astro
+index 15fc30b70..430cffaf5 100644
+--- a/packages/site/src/pages/spec/[...address].astro
++++ b/packages/site/src/pages/spec/[...address].astro
+@@ -72,8 +72,8 @@ const component = (await readComponentStates()).find(
+       </li>
+     </ol>
+   </nav>
+-  <div slot="lead" class="spec-toolbar">
+-    <mx-connected-button-group class="spec-view" value="rendered">
++  <mx-docked-toolbar slot="lead" class="spec-toolbar" aria-label="Page tools">
++    <mx-connected-button-group class="spec-view" aria-label="View" value="rendered">
+       <mx-switch-button value="rendered" checked="">
+         <mx-icon slot="icon">article</mx-icon>
+         Rendered
+@@ -83,7 +83,7 @@ const component = (await readComponentStates()).find(
+         Markdown
+       </mx-switch-button>
+     </mx-connected-button-group>
+-    <mx-button class="copy-markdown" color="tonal">
++    <mx-button class="copy-markdown" color="filled">
+       <mx-icon slot="icon" class="copy-icon">
+         content_copy
+       </mx-icon>
+@@ -94,18 +94,17 @@ const component = (await readComponentStates()).find(
+     </mx-button>
+     <mx-link-icon-button
+       class="download"
+-      color="standard"
+       href={markdown}
+       download={fileName}
+       aria-label={`Download ${fileName}`}
+     >
+       <mx-icon>download</mx-icon>
+     </mx-link-icon-button>
+-    <mx-link-button color="text" href={page.tabs[0]?.url}>
++    <mx-link-button href={page.tabs[0]?.url}>
+       <mx-icon slot="icon">open_in_new</mx-icon>
+       Original
+     </mx-link-button>
+-  </div>
++  </mx-docked-toolbar>
+   <mx-snackbar slot="lead" class="copy-status"></mx-snackbar>
+   <ul slot="lead" class="stamps" aria-label="Stamps">
+     {page.componentGroup && <li class="stamp-group">{page.componentGroup}</li>}
+diff --git a/packages/site/src/snapshot/page.ts b/packages/site/src/snapshot/page.ts
+index e0e90398d..056cefe38 100644
+--- a/packages/site/src/snapshot/page.ts
++++ b/packages/site/src/snapshot/page.ts
+@@ -367,6 +367,10 @@ export function serialize([name, marker]: readonly [
+       return style;
+     });
+ 
++    for (const link of root.querySelectorAll('a[href][tabindex="-1"]')) {
++      link.removeAttribute('tabindex');
++    }
++
+     // First, so that the parser puts each node of the root after every style
+     // of the root, and no frame draws a node without them.
+     root.prepend(...styles);
+diff --git a/packages/site/src/spec/spec-entry.ts b/packages/site/src/spec/spec-entry.ts
+index 116bbd676..15c1279d6 100644
+--- a/packages/site/src/spec/spec-entry.ts
++++ b/packages/site/src/spec/spec-entry.ts
+@@ -9,6 +9,7 @@ import '@ydinjs/material-x/button/link-icon-button.js';
+ import '@ydinjs/material-x/button/switch-button.js';
+ import '@ydinjs/material-x/snackbar/snackbar.js';
+ import '@ydinjs/material-x/text-field/text-field.js';
++import '@ydinjs/material-x/toolbar/docked-toolbar.js';
+ import { setUpTokenCopy } from './token-copy.ts';
+ import { setUpTreeFilter } from './tree-filter.ts';
+ import { setUpView } from './view.ts';
+diff --git a/packages/site/src/styles/spec.styles.css b/packages/site/src/styles/spec.styles.css
+index d93995cf8..d5af51720 100644
+--- a/packages/site/src/styles/spec.styles.css
++++ b/packages/site/src/styles/spec.styles.css
+@@ -361,18 +361,16 @@
+ }
+ 
+ .spec-toolbar {
+-  display: flex;
+   flex-wrap: wrap;
+-  align-items: center;
+-  gap: 8px;
++  justify-content: start;
++  row-gap: 8px;
+   margin-block-start: 16px;
+-  padding: 8px;
+-  border-radius: 28px;
+-  background-color: var(--md-sys-color-surface-container);
++  padding-block: 12px;
++  border-radius: 32px;
+ }
+ 
+-.copy-markdown {
+-  margin-inline-start: auto;
++.spec-view {
++  margin-inline-end: auto;
+ }
+ 
+ .stamps {

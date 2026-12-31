@@ -1,0 +1,50 @@
+import { it } from 'vitest';
+import { server, userEvent } from 'vitest/browser';
+import '../src/button/button.ts'; import '../src/dialog/dialog.ts'; import '../src/menu/menu.ts'; import '../src/menu/menu-item.ts'; import '../src/text-field/text-field.ts'; import '../src/tooltip/rich-tooltip.ts';
+import { nextFrame } from './browser.ts';
+const wait = async (ms: number) => await new Promise((r) => { setTimeout(r, ms); });
+const out = (n: string, v: unknown) => console.log('PROBE ' + server.browser + ' ' + n + ' | ' + JSON.stringify(v));
+const $ = (s: string): any => document.querySelector(s);
+const act = () => { const e = document.activeElement; return e ? e.localName + (e.id ? '#' + e.id : '') : null; };
+const ACT: Record<string, string> = { button: '<button type="button" id="a" slot="action">Go</button>', div: '<div id="a" slot="action" role="button" tabindex="0">Go</div>', 'mx-button': '<mx-button id="a" slot="action">Go</mx-button>', 'button in a div': '<div slot="action"><button type="button" id="a">Go</button></div>', 'link in the text': '<a href="#x" id="a" slot="supporting-text">Go</a>' };
+const ANCHOR: Record<string, string> = { button: '<button id="b" type="button">b</button>', 'mx-button': '<mx-button id="b">b</mx-button>', 'mx-text-field': '<mx-text-field id="b"><span slot="label">L</span></mx-text-field>' };
+const REST = '<button id="after">after</button><dialog id="d"><button id="in">in</button></dialog><mx-dialog id="md">Text</mx-dialog><div popover id="p"><button id="pb">p</button></div>';
+const OPENS: Record<string, [() => void, () => void]> = { showModal: [() => $('#d').showModal(), () => $('#d').close()], 'mx-dialog': [() => { $('#md').showModal ? $('#md').showModal() : $('#md').show(); }, () => $('#md').close()], popover: [() => { $('#p').showPopover(); $('#pb').focus(); }, () => $('#p').hidePopover()] };
+const isUp = (what: string) => what === 'showModal' ? $('#d').open : what === 'popover' ? $('#p').matches(':popover-open') : $('#md').open;
+const later = (when: number, f: () => void) => { if (when < 0) f(); else setTimeout(f, when); };
+async function finish(what: string, how: string) { if (how === 'Escape') await userEvent.keyboard('{Escape}'); else OPENS[what]![1](); await wait(500); }
+async function around(id: string) { const r: any = { act: act() }; await userEvent.keyboard('{Tab}'); await wait(30); r.tab = act(); $(id).focus(); await userEvent.keyboard('{Shift>}{Tab}{/Shift}'); await wait(30); r.back = act(); return r; }
+it('T tooltip', async () => {
+  for (const attrs of ['', 'persistent']) for (const what of Object.keys(OPENS)) for (const when of [-1, 0, 20]) for (const action of what === 'showModal' ? Object.keys(ACT) : ['button']) for (const anchor of action === 'button' ? Object.keys(ANCHOR) : ['button']) for (const how of ['key', 'press']) for (const end of ['Escape', 'close()']) {
+    if (attrs && (what !== 'showModal' || action !== 'button' || anchor !== 'button')) continue; if (end === 'close()' && (action !== 'button' || anchor !== 'button')) continue;
+    document.body.innerHTML = '<mx-rich-tooltip id="t" ' + attrs + '>' + ANCHOR[anchor] + '<span slot="supporting-text">T</span>' + ACT[action] + '</mx-rich-tooltip>' + REST; await nextFrame(); await nextFrame();
+    const seen: string[] = []; $('#b').addEventListener('focusin', () => seen.push('F')); $('#b').addEventListener('click', () => seen.push('C'));
+    if (action === 'div') $('#a').addEventListener('keydown', (e: KeyboardEvent) => { if (e.key === 'Enter') $('#a').click(); });
+    $('#a').addEventListener('click', (e: Event) => { e.preventDefault(); seen.push('at ' + act()); later(when, OPENS[what]![0]); });
+    $('#t').show(); await wait(200); if (how === 'key') { $('#a').focus(); await userEvent.keyboard('{Enter}'); } else await userEvent.click($('#a')); await wait(500);
+    const up = isUp(what), tip = $('#t').open; await finish(what, end); const r = await around('#after');
+    out('T ' + what + ' when ' + when + ', ' + action + ' in ' + anchor + ' ' + attrs + ', ' + how + ', ' + end, { ok: r.act.endsWith('#b'), up, tip, ...r, seen: seen.join(' ') });
+  }
+}, 900000);
+it('M menu', async () => {
+  for (const what of Object.keys(OPENS)) for (const when of [-1, 0, 20]) for (const cancel of [false, true]) for (const anchor of ['button', 'mx-button']) for (const how of ['key', 'press']) for (const end of ['Escape', 'close()']) {
+    if (end === 'close()' && anchor !== 'button') continue;
+    document.body.innerHTML = ANCHOR[anchor] + '<mx-menu id="m"><mx-menu-item id="a">One</mx-menu-item><mx-menu-item>Two</mx-menu-item></mx-menu>' + REST; await nextFrame(); await nextFrame();
+    const seen: string[] = []; $('#b').addEventListener('focusin', () => seen.push('F')); $('#b').addEventListener('click', () => seen.push('C'));
+    $('#a').addEventListener('click', (e: Event) => { if (cancel) e.preventDefault(); seen.push('at ' + act()); later(when, OPENS[what]![0]); });
+    $('#b').focus(); $('#m').showPopover(); await wait(300); if (how === 'key') { $('#a').focus(); await userEvent.keyboard('{Enter}'); } else await userEvent.click($('#a')); await wait(500);
+    const up = isUp(what), menu = $('#m').matches(':popover-open'); await finish(what, end); const r = await around('#after');
+    out('M ' + what + ' when ' + when + (cancel ? ' canceled' : '') + ', opener ' + anchor + ', ' + how + ', ' + end, { ok: r.act.endsWith('#b'), up, menu, ...r, seen: seen.join(' ') });
+  }
+}, 900000);
+it('X the unseen part', async () => {
+  for (const kind of ['tooltip', 'menu']) for (const end of ['the dialog is removed', 'the page focuses another element', 'Escape on the popup, no dialog', 'anchor removed']) {
+    document.body.innerHTML = '<button id="before">x</button>' + (kind === 'tooltip' ? '<mx-rich-tooltip id="t"><button id="b">b</button><span slot="supporting-text">T</span><button id="a" slot="action">Go</button></mx-rich-tooltip>' : '<button id="b">b</button><mx-menu id="t"><mx-menu-item id="a">One</mx-menu-item></mx-menu>') + REST; await nextFrame(); await nextFrame();
+    if (!end.startsWith('Escape')) $('#a').addEventListener('click', () => $('#d').showModal());
+    $('#b').focus(); if (kind === 'tooltip') $('#t').show(); else $('#t').showPopover(); await wait(300); $('#a').focus(); if (!end.startsWith('Escape')) await userEvent.keyboard('{Enter}'); else await userEvent.keyboard('{Escape}'); await wait(600);
+    const box = () => { const r = $('#a')?.getBoundingClientRect(); return r ? Math.round(r.width) : null; }; const during = box();
+    if (end.startsWith('the dialog')) $('#d').remove(); else if (end.startsWith('the page')) { $('#d').close(); $('#before').focus(); } else if (end.startsWith('anchor')) { $('#b').remove(); $('#d').close(); } await wait(400);
+    const at = act(), width = box(); const order: any[] = []; $('#before').focus(); for (let i = 0; i < 4; i++) { await userEvent.keyboard('{Tab}'); await wait(30); order.push(act()); }
+    out('X ' + kind + ', ' + end, { at, during, width, order, later: box(), scroll: [document.documentElement.scrollWidth - innerWidth, document.documentElement.scrollHeight - innerHeight] });
+  }
+}, 120000);

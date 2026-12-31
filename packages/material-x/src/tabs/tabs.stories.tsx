@@ -10,7 +10,7 @@ import type { TabsLayout, TabsVariant } from './tabs-like.ts';
 import './tabs.ts';
 
 const meta: Meta = {
-  title: 'Tabs',
+  title: 'Navigation/Tabs',
 };
 
 export default meta;
@@ -146,7 +146,7 @@ export const LinkTabs = (): JSX.Element => (
     layout="scrollable"
     style={{ inlineSize: '600px' }}
   >
-    {['Playground', 'Colours, sizes and shapes', 'Tokens', 'Accessibility'].map(
+    {['Playground', 'Colors, sizes and shapes', 'Tokens', 'Accessibility'].map(
       (label, index) => (
         <mx-link-tab
           key={label}

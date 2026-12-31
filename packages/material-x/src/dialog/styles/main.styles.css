@@ -6,6 +6,12 @@
  * header's row, above the content, which scrolls under the header. The close
  * slot is drawn only full-screen, and the icon slot only basic.
  *
+ * The dialog is in the layer of `core/styles/dialog-layer`, which keeps it above
+ * the page until its fade out has been drawn, draws the scrim, and hides the
+ * closed dialog. The browser's styles of `:modal` stop applying at the close, so
+ * the dialog's place, its `display` and its size limits are the same open and
+ * closed.
+ *
  * The elevation's layers are computed on the host, where the level is set.
  */
 :host {
@@ -15,10 +21,13 @@
 }
 
 .host {
+  position: fixed;
+  inset: 0;
   box-sizing: border-box;
   margin: auto;
   border: 0;
   padding: var(--_container-padding);
+  display: flex;
   flex-direction: column;
   min-inline-size: var(--_container-min-width);
   max-inline-size: max(
@@ -39,38 +48,16 @@
   line-height: var(--_supporting-text-line-height);
   letter-spacing: var(--_supporting-text-tracking);
   opacity: 0;
-  /* The exit: the closed dialog's transitions, through which it keeps its
-   * layout. */
-  transition:
-    opacity var(--_exit-duration) var(--_exit-easing),
-    display var(--_exit-duration) allow-discrete,
-    overlay var(--_exit-duration) allow-discrete;
-}
-
-.host[open] {
-  display: flex;
-  opacity: 1;
-  transition: opacity var(--_enter-duration) var(--_enter-easing);
-}
-
-.host::backdrop {
-  background-color: color-mix(
-    in srgb,
-    var(--_scrim-color) calc(var(--_scrim-opacity) * 100%),
-    transparent
-  );
-  opacity: 0;
   transition: opacity var(--_exit-duration) var(--_exit-easing);
 }
 
-.host[open]::backdrop {
+.host[open] {
   opacity: 1;
   transition: opacity var(--_enter-duration) var(--_enter-easing);
 }
 
 @starting-style {
-  .host[open],
-  .host[open]::backdrop {
+  .host[open] {
     opacity: 0;
   }
 }
@@ -113,9 +100,9 @@
   font: inherit;
 }
 
-/* The content's scrolling doesn't reach the page. */
+/* The content's scrolling doesn't reach the page. The scroller isn't the slot,
+ * which Chromium doesn't make a Tab stop for the keyboard to scroll. */
 .content {
-  display: block;
   flex: 1 1 auto;
   min-block-size: 0;
   overflow: auto;
@@ -140,9 +127,9 @@
   --_level: var(--_header-container-elevation);
 
   .host {
-    inset: 0;
     margin: 0;
     padding: 0;
+    display: grid;
     inline-size: 100%;
     block-size: 100%;
     min-inline-size: 0;
@@ -158,10 +145,6 @@
       / var(--_header-headline-leading-space) minmax(0, 1fr) auto;
   }
 
-  .host[open] {
-    display: grid;
-  }
-
   /* The header's box, under the header's slots and over the content. */
   .host::before {
     content: '';
@@ -173,7 +156,7 @@
       var(--_elevation-ambient);
   }
 
-  .host::backdrop {
+  .layer::backdrop {
     background-color: transparent;
   }
 
@@ -248,15 +231,12 @@
 
 /* Forced colors replace the container's fill and its elevation, so the basic
  * container keeps an edge, and the full-screen header one while the content
- * is scrolled under it. */
+ * is scrolled under it. The container's edge would hide the dialog's focus
+ * ring, so it gives way to it. */
 @media (forced-colors: active) {
-  .host {
+  :host(:not([layout='full-screen'])) .host:not(:focus-visible) {
     outline: 1px solid CanvasText;
     outline-offset: -1px;
-  }
-
-  :host([layout='full-screen']) .host {
-    outline: none;
   }
 
   :host([layout='full-screen']:state(scrolled)) .host::before {

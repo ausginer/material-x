@@ -14,12 +14,12 @@ export type FormDisabledCallback = (disabled: boolean) => void;
  * disabled `<fieldset>` around it. The host's class sets the static
  * `formAssociated` to `true`.
  *
- * @param element - Form-associated host element.
+ * @param host - Form-associated host element.
  * @param callback - Callback invoked with the host's new disabled state.
  */
 export function useFormDisabled(
-  element: ControlledElement,
+  host: ControlledElement,
   callback: FormDisabledCallback,
 ): void {
-  use(element, { formDisabled: callback });
+  use(host, { formDisabled: callback });
 }

@@ -22,14 +22,25 @@ dev:
 preview *ARGS:
     astro preview {{ ARGS }}
 
+# Build the site with a page of each project and serve it: open
+# `/projects/drag/`, whose links lead to the other three. The pages
+# are `tests/fixture/project-page.astro`, and no deployed build has them
+# (`repo:RD-277`). It reads material-x's build: build that package first. The
+# build takes about two minutes.
+projects *ARGS:
+    SITE_PROJECT_PAGE="$PWD/tests/fixture/project-page.astro" astro build --outDir tests/fixture/dist/projects
+    astro preview --outDir tests/fixture/dist/projects {{ ARGS }}
+
 # Write `roadmap-reading.json` from the public `Work queue` board, for the
 # entries of `roadmap.json` (`repo:RD-169` property 3). No credential is
 # needed. Commit its diff in a pull request.
 roadmap:
     node src/roadmap/read-board.ts
 
-# Write `fonts/` from Google Fonts: the text fonts' files, an icon font with the
-# icons that the built pages name, and `fonts.json` (`repo:RD-183` property 3).
+# Write `fonts/` from Google Fonts: the text fonts' files, with Roboto Flex
+# pinned to the display text's instance, an icon font with the icons that the
+# built pages and the entries of `roadmap.json` name, shown or not, and
+# `fonts.json` (`repo:RD-183` property 3).
 # Run it when a build names an icon that the font doesn't hold. Commit its diff.
 # It builds the site and takes the icons that the check of the icons read in
 # that build, which the check may fail, so it goes on after a failed build. It

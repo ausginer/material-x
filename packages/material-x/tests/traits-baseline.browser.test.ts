@@ -48,12 +48,17 @@ const { Valuable } = await import('@ydinjs/core/traits/valuable.js');
 const { ButtonLike } = await import('../src/button/ButtonCore.ts');
 const { IconButtonLike } = await import('../src/button/IconButtonCore.ts');
 const { FABLike } = await import('../src/fab/fab-like.ts');
+const { FABMenuLike } = await import('../src/fab-menu/fab-menu-like.ts');
+const { KeepOpen } = await import('../src/core/traits/keep-open.ts');
 const { SelectLike } = await import('../src/select/select-like.ts');
+const { ScrollFieldLike } =
+  await import('../src/scroll-field/scroll-field-like.ts');
 const { SliderLike } = await import('../src/slider/slider-like.ts');
 const { SplitButtonLike } = await import('../src/button/split-button-like.ts');
 const { ButtonGroupLike } =
   await import('../src/button-group/ButtonGroupCore.ts');
 const { CardLike } = await import('../src/card/card-like.ts');
+const { CarouselLike } = await import('../src/carousel/carousel-like.ts');
 const { Indeterminable } = await import('../src/checkbox/indeterminable.ts');
 const { BadgeLike } = await import('../src/badge/badge-like.ts');
 const { DividerLike } = await import('../src/divider/divider-like.ts');
@@ -67,6 +72,8 @@ const { NavigationBarLike } =
 const { NavigationRailLike } =
   await import('../src/navigation/navigation-rail-like.ts');
 const { SearchViewLike } = await import('../src/search/search-view.ts');
+const { BottomSheetLike } = await import('../src/bottom-sheet/bottom-sheet.ts');
+const { SideSheetLike } = await import('../src/side-sheet/side-sheet.ts');
 const { DialogLike } = await import('../src/dialog/dialog.ts');
 const { RichTooltipLike } = await import('../src/tooltip/rich-tooltip.ts');
 const { ChipLike } = await import('../src/chip/ChipCore.ts');
@@ -88,11 +95,15 @@ const TRAITS: Readonly<Record<string, unknown>> = {
   ButtonLike,
   IconButtonLike,
   FABLike,
+  FABMenuLike,
+  KeepOpen,
   SelectLike,
+  ScrollFieldLike,
   SliderLike,
   SplitButtonLike,
   ButtonGroupLike,
   CardLike,
+  CarouselLike,
   BadgeLike,
   Indeterminable,
   DividerLike,
@@ -102,6 +113,8 @@ const TRAITS: Readonly<Record<string, unknown>> = {
   NavigationBarLike,
   NavigationRailLike,
   SearchViewLike,
+  BottomSheetLike,
+  SideSheetLike,
   DialogLike,
   RichTooltipLike,
   ChipLike,
@@ -131,7 +144,8 @@ function attempt(read: () => unknown): Reading {
   try {
     return encode(read());
   } catch (error) {
-    return { error: String(error) };
+    // Each engine words the message in its own way.
+    return { error: (error as Error).name };
   }
 }
 
@@ -211,11 +225,10 @@ function reflection(tag: string, name: string) {
 }
 
 /**
- * An object's own keys, sorted by name. Engines list them in different
- * orders: a class constructor's `length`, `name` and `prototype`, and a key
- * that one class body defines twice, which WebKit places at its last
- * definition and Chromium at its first. So the order isn't part of the shape;
- * `observedAttributes` keeps the traits' order.
+ * An object's own keys, sorted by name. Engines list some of them in different
+ * orders, such as a class constructor's `length`, `name` and `prototype`. So
+ * the order isn't part of the shape; `observedAttributes` keeps the traits'
+ * order.
  */
 function sortedKeys(target: object): Array<string | symbol> {
   return Reflect.ownKeys(target).toSorted((a, b) => {
@@ -292,6 +305,9 @@ function elementShape(tag: string, constructor: CustomElementConstructor) {
     observedAttributes: observed,
     reflection: observed
       .filter((name) => hasAccessor(sample, name))
+      // A scroll field throws at a `lang` that is no language tag, as the
+      // samples are.
+      .filter((name) => name !== 'lang')
       .map((name) => reflection(tag, name)),
     instanceOf: Object.fromEntries(
       Object.entries(TRAITS).map(([name, trait]) => [

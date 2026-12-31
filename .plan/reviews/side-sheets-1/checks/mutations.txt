@@ -1,0 +1,635 @@
+# m1 closing not held: the layer goes at the close (src/core/utils/useDialogLayer.ts)
+chromium: 17 failed
+  FAIL side-sheet-motion > mx-side-sheet standard opening (S12) > should never scroll the page sideways while a detached sheet closes
+  FAIL side-sheet-motion > mx-side-sheet closing (S13) > should be drawn between its places on close() of a modal sheet, and then not at all
+  FAIL side-sheet-motion > mx-side-sheet closing (S13) > should be drawn between its places on close() of a standard sheet, and then not at all
+  FAIL side-sheet-motion > mx-side-sheet closing (S13) > should be drawn between its places on Escape, and then not at all
+  FAIL side-sheet-motion > mx-side-sheet closing (S13) > should be drawn between its places on a click on the scrim, and then not at all
+  FAIL side-sheet-motion > mx-side-sheet closing (S13) > should take no press or focus while a modal sheet closes, and have fired close and returned focus
+  FAIL side-sheet-motion > mx-side-sheet closing (S13) > should take no press or focus while a standard sheet closes, and have fired close and returned focus
+  FAIL side-sheet-motion > mx-side-sheet interrupted closing (S14) > a modal sheet > should continue from its drawn place when the same method opens it again
+  FAIL side-sheet-motion > mx-side-sheet interrupted closing (S14) > a modal sheet > should open at once as the other variant
+  FAIL side-sheet-motion > mx-side-sheet interrupted closing (S14) > a standard sheet > should open at once as the other variant
+  FAIL side-sheet-motion > mx-side-sheet interrupted closing (S14) > a modal sheet > should be closed with no box once it is removed and connected again, and open as before
+  FAIL side-sheet-motion > mx-side-sheet interrupted closing (S14) > a standard sheet > should be closed with no box once it is removed and connected again, and open as before
+  FAIL side-sheet-motion > mx-side-sheet order above the page (S18) > should close under a dialog that was opened over it
+  FAIL side-sheet-motion > mx-side-sheet order above the page (S18) > should close under a popover that was opened over it
+  FAIL side-sheet-motion > mx-side-sheet order above the page (S18) > should close under an mx-snackbar that was opened over it
+  FAIL side-sheet-motion > mx-side-sheet order above the page (S18) > should close under a dialog that opens while it closes
+  FAIL side-sheet-motion > mx-side-sheet order above the page (S18) > should cover what was opened over it when it opens again while it closes
+firefox: 17 failed
+  FAIL side-sheet-motion > mx-side-sheet standard opening (S12) > should never scroll the page sideways while a detached sheet closes
+  FAIL side-sheet-motion > mx-side-sheet closing (S13) > should be drawn between its places on close() of a modal sheet, and then not at all
+  FAIL side-sheet-motion > mx-side-sheet closing (S13) > should be drawn between its places on close() of a standard sheet, and then not at all
+  FAIL side-sheet-motion > mx-side-sheet closing (S13) > should be drawn between its places on Escape, and then not at all
+  FAIL side-sheet-motion > mx-side-sheet closing (S13) > should be drawn between its places on a click on the scrim, and then not at all
+  FAIL side-sheet-motion > mx-side-sheet closing (S13) > should take no press or focus while a modal sheet closes, and have fired close and returned focus
+  FAIL side-sheet-motion > mx-side-sheet closing (S13) > should take no press or focus while a standard sheet closes, and have fired close and returned focus
+  FAIL side-sheet-motion > mx-side-sheet interrupted closing (S14) > a modal sheet > should continue from its drawn place when the same method opens it again
+  FAIL side-sheet-motion > mx-side-sheet interrupted closing (S14) > a modal sheet > should open at once as the other variant
+  FAIL side-sheet-motion > mx-side-sheet interrupted closing (S14) > a standard sheet > should open at once as the other variant
+  FAIL side-sheet-motion > mx-side-sheet interrupted closing (S14) > a modal sheet > should be closed with no box once it is removed and connected again, and open as before
+  FAIL side-sheet-motion > mx-side-sheet interrupted closing (S14) > a standard sheet > should be closed with no box once it is removed and connected again, and open as before
+  FAIL side-sheet-motion > mx-side-sheet order above the page (S18) > should close under a dialog that was opened over it
+  FAIL side-sheet-motion > mx-side-sheet order above the page (S18) > should close under a popover that was opened over it
+  FAIL side-sheet-motion > mx-side-sheet order above the page (S18) > should close under an mx-snackbar that was opened over it
+  FAIL side-sheet-motion > mx-side-sheet order above the page (S18) > should close under a dialog that opens while it closes
+  FAIL side-sheet-motion > mx-side-sheet order above the page (S18) > should cover what was opened over it when it opens again while it closes
+webkit: 17 failed
+  FAIL side-sheet-motion > mx-side-sheet standard opening (S12) > should never scroll the page sideways while a detached sheet closes
+  FAIL side-sheet-motion > mx-side-sheet closing (S13) > should be drawn between its places on close() of a modal sheet, and then not at all
+  FAIL side-sheet-motion > mx-side-sheet closing (S13) > should be drawn between its places on close() of a standard sheet, and then not at all
+  FAIL side-sheet-motion > mx-side-sheet closing (S13) > should be drawn between its places on Escape, and then not at all
+  FAIL side-sheet-motion > mx-side-sheet closing (S13) > should be drawn between its places on a click on the scrim, and then not at all
+  FAIL side-sheet-motion > mx-side-sheet closing (S13) > should take no press or focus while a modal sheet closes, and have fired close and returned focus
+  FAIL side-sheet-motion > mx-side-sheet closing (S13) > should take no press or focus while a standard sheet closes, and have fired close and returned focus
+  FAIL side-sheet-motion > mx-side-sheet interrupted closing (S14) > a modal sheet > should continue from its drawn place when the same method opens it again
+  FAIL side-sheet-motion > mx-side-sheet interrupted closing (S14) > a modal sheet > should open at once as the other variant
+  FAIL side-sheet-motion > mx-side-sheet interrupted closing (S14) > a standard sheet > should open at once as the other variant
+  FAIL side-sheet-motion > mx-side-sheet interrupted closing (S14) > a modal sheet > should be closed with no box once it is removed and connected again, and open as before
+  FAIL side-sheet-motion > mx-side-sheet interrupted closing (S14) > a standard sheet > should be closed with no box once it is removed and connected again, and open as before
+  FAIL side-sheet-motion > mx-side-sheet order above the page (S18) > should close under a dialog that was opened over it
+  FAIL side-sheet-motion > mx-side-sheet order above the page (S18) > should close under a popover that was opened over it
+  FAIL side-sheet-motion > mx-side-sheet order above the page (S18) > should close under an mx-snackbar that was opened over it
+  FAIL side-sheet-motion > mx-side-sheet order above the page (S18) > should close under a dialog that opens while it closes
+  FAIL side-sheet-motion > mx-side-sheet order above the page (S18) > should cover what was opened over it when it opens again while it closes
+
+# m2 focus not put back at a change (src/core/utils/useDialogLayer.ts)
+chromium: 6 failed
+  FAIL side-sheet > mx-side-sheet change of variant (S8) > to the modal sheet > should keep the focus, the caret, the scroll position and returnValue, fire nothing and move nothing
+  FAIL side-sheet > mx-side-sheet change of variant (S8) > to the standard sheet > should keep the focus, the caret, the scroll position and returnValue, fire nothing and move nothing
+  FAIL side-sheet > mx-side-sheet change of variant (S8) > to the standard sheet > should return focus to the opener and fire one close at a later close
+  FAIL useDialogLayer > useDialogLayer: an in-page dialog > a change to the modal dialog > should keep the focus and the caret, draw no motion and fire nothing
+  FAIL useDialogLayer > useDialogLayer: an in-page dialog > a change to the standard dialog > should keep the focus and the caret, draw no motion and fire nothing
+  FAIL useDialogLayer > useDialogLayer: an in-page dialog > a change to the standard dialog > should return focus to the opener and fire one close at a later close, in the same task too
+firefox: 4 failed
+  FAIL side-sheet > mx-side-sheet change of variant (S8) > to the modal sheet > should keep the focus, the caret, the scroll position and returnValue, fire nothing and move nothing
+  FAIL side-sheet > mx-side-sheet change of variant (S8) > to the standard sheet > should keep the focus, the caret, the scroll position and returnValue, fire nothing and move nothing
+  FAIL useDialogLayer > useDialogLayer: an in-page dialog > a change to the modal dialog > should keep the focus and the caret, draw no motion and fire nothing
+  FAIL useDialogLayer > useDialogLayer: an in-page dialog > a change to the standard dialog > should keep the focus and the caret, draw no motion and fire nothing
+webkit: 4 failed
+  FAIL side-sheet > mx-side-sheet change of variant (S8) > to the modal sheet > should keep the focus, the caret, the scroll position and returnValue, fire nothing and move nothing
+  FAIL side-sheet > mx-side-sheet change of variant (S8) > to the standard sheet > should keep the focus, the caret, the scroll position and returnValue, fire nothing and move nothing
+  FAIL useDialogLayer > useDialogLayer: an in-page dialog > a change to the modal dialog > should keep the focus and the caret, draw no motion and fire nothing
+  FAIL useDialogLayer > useDialogLayer: an in-page dialog > a change to the standard dialog > should keep the focus and the caret, draw no motion and fire nothing
+
+# m3 change's native close forwarded (src/core/utils/useDialogLayer.ts)
+chromium: 12 failed
+  FAIL side-sheet > mx-side-sheet change of variant (S8) > to the modal sheet > should keep the focus, the caret, the scroll position and returnValue, fire nothing and move nothing
+  FAIL side-sheet > mx-side-sheet change of variant (S8) > to the standard sheet > should keep the focus, the caret, the scroll position and returnValue, fire nothing and move nothing
+  FAIL side-sheet > mx-side-sheet change of variant (S8) > to the modal sheet > should return focus to the opener and fire one close at a later close
+  FAIL side-sheet > mx-side-sheet change of variant (S8) > to the standard sheet > should return focus to the opener and fire one close at a later close
+  FAIL side-sheet > mx-side-sheet change of variant (S8) > to the modal sheet > should fire one close when the page closes it in the same task
+  FAIL side-sheet > mx-side-sheet change of variant (S8) > to the standard sheet > should fire one close when the page closes it in the same task
+  FAIL side-sheet > mx-side-sheet change of variant (S8) > should close on Escape as the modal sheet, and not as the standard one
+  FAIL side-sheet > mx-side-sheet opening inside another popover’s change (S19) > should throw from showModal(), leave a standard sheet as it was, and change it after the event
+  FAIL useDialogLayer > useDialogLayer: an in-page dialog > a change to the modal dialog > should keep the focus and the caret, draw no motion and fire nothing
+  FAIL useDialogLayer > useDialogLayer: an in-page dialog > a change to the standard dialog > should keep the focus and the caret, draw no motion and fire nothing
+  FAIL useDialogLayer > useDialogLayer: an in-page dialog > a change to the modal dialog > should return focus to the opener and fire one close at a later close, in the same task too
+  FAIL useDialogLayer > useDialogLayer: an in-page dialog > a change to the standard dialog > should return focus to the opener and fire one close at a later close, in the same task too
+firefox: 11 failed
+  FAIL side-sheet > mx-side-sheet change of variant (S8) > to the modal sheet > should keep the focus, the caret, the scroll position and returnValue, fire nothing and move nothing
+  FAIL side-sheet > mx-side-sheet change of variant (S8) > to the standard sheet > should keep the focus, the caret, the scroll position and returnValue, fire nothing and move nothing
+  FAIL side-sheet > mx-side-sheet change of variant (S8) > to the modal sheet > should return focus to the opener and fire one close at a later close
+  FAIL side-sheet > mx-side-sheet change of variant (S8) > to the modal sheet > should fire one close when the page closes it in the same task
+  FAIL side-sheet > mx-side-sheet change of variant (S8) > to the standard sheet > should fire one close when the page closes it in the same task
+  FAIL side-sheet > mx-side-sheet change of variant (S8) > should close on Escape as the modal sheet, and not as the standard one
+  FAIL side-sheet > mx-side-sheet opening inside another popover’s change (S19) > should throw from showModal(), leave a standard sheet as it was, and change it after the event
+  FAIL useDialogLayer > useDialogLayer: an in-page dialog > a change to the modal dialog > should keep the focus and the caret, draw no motion and fire nothing
+  FAIL useDialogLayer > useDialogLayer: an in-page dialog > a change to the standard dialog > should keep the focus and the caret, draw no motion and fire nothing
+  FAIL useDialogLayer > useDialogLayer: an in-page dialog > a change to the modal dialog > should return focus to the opener and fire one close at a later close, in the same task too
+  FAIL useDialogLayer > useDialogLayer: an in-page dialog > a change to the standard dialog > should return focus to the opener and fire one close at a later close, in the same task too
+webkit: 12 failed
+  FAIL side-sheet > mx-side-sheet change of variant (S8) > to the modal sheet > should keep the focus, the caret, the scroll position and returnValue, fire nothing and move nothing
+  FAIL side-sheet > mx-side-sheet change of variant (S8) > to the standard sheet > should keep the focus, the caret, the scroll position and returnValue, fire nothing and move nothing
+  FAIL side-sheet > mx-side-sheet change of variant (S8) > to the modal sheet > should return focus to the opener and fire one close at a later close
+  FAIL side-sheet > mx-side-sheet change of variant (S8) > to the standard sheet > should return focus to the opener and fire one close at a later close
+  FAIL side-sheet > mx-side-sheet change of variant (S8) > to the modal sheet > should fire one close when the page closes it in the same task
+  FAIL side-sheet > mx-side-sheet change of variant (S8) > to the standard sheet > should fire one close when the page closes it in the same task
+  FAIL side-sheet > mx-side-sheet change of variant (S8) > should close on Escape as the modal sheet, and not as the standard one
+  FAIL side-sheet > mx-side-sheet opening inside another popover’s change (S19) > should throw from showModal(), leave a standard sheet as it was, and change it after the event
+  FAIL useDialogLayer > useDialogLayer: an in-page dialog > a change to the modal dialog > should keep the focus and the caret, draw no motion and fire nothing
+  FAIL useDialogLayer > useDialogLayer: an in-page dialog > a change to the standard dialog > should keep the focus and the caret, draw no motion and fire nothing
+  FAIL useDialogLayer > useDialogLayer: an in-page dialog > a change to the modal dialog > should return focus to the opener and fire one close at a later close, in the same task too
+  FAIL useDialogLayer > useDialogLayer: an in-page dialog > a change to the standard dialog > should return focus to the opener and fire one close at a later close, in the same task too
+
+# m4 motion left to run at a change (src/core/utils/useDialogLayer.ts)
+chromium: 4 failed
+  FAIL side-sheet > mx-side-sheet change of variant (S8) > to the modal sheet > should keep the focus, the caret, the scroll position and returnValue, fire nothing and move nothing
+  FAIL side-sheet > mx-side-sheet change of variant (S8) > to the standard sheet > should keep the focus, the caret, the scroll position and returnValue, fire nothing and move nothing
+  FAIL useDialogLayer > useDialogLayer: an in-page dialog > a change to the modal dialog > should keep the focus and the caret, draw no motion and fire nothing
+  FAIL useDialogLayer > useDialogLayer: an in-page dialog > a change to the standard dialog > should keep the focus and the caret, draw no motion and fire nothing
+firefox: 5 failed
+  FAIL side-sheet > mx-side-sheet change of variant (S8) > to the modal sheet > should keep the focus, the caret, the scroll position and returnValue, fire nothing and move nothing
+  FAIL side-sheet > mx-side-sheet change of variant (S8) > to the standard sheet > should keep the focus, the caret, the scroll position and returnValue, fire nothing and move nothing
+  FAIL useDialogLayer > useDialogLayer: an in-page dialog > a change to the modal dialog > should keep the focus and the caret, draw no motion and fire nothing
+  FAIL useDialogLayer > useDialogLayer: an in-page dialog > a change to the modal dialog > should return focus to the opener and fire one close at a later close, in the same task too
+  FAIL useDialogLayer > useDialogLayer: an in-page dialog > a change to the standard dialog > should keep the focus and the caret, draw no motion and fire nothing
+webkit: 4 failed
+  FAIL side-sheet > mx-side-sheet change of variant (S8) > to the modal sheet > should keep the focus, the caret, the scroll position and returnValue, fire nothing and move nothing
+  FAIL side-sheet > mx-side-sheet change of variant (S8) > to the standard sheet > should keep the focus, the caret, the scroll position and returnValue, fire nothing and move nothing
+  FAIL useDialogLayer > useDialogLayer: an in-page dialog > a change to the modal dialog > should keep the focus and the caret, draw no motion and fire nothing
+  FAIL useDialogLayer > useDialogLayer: an in-page dialog > a change to the standard dialog > should keep the focus and the caret, draw no motion and fire nothing
+
+# m5 initial focus step removed (src/side-sheet/side-sheet.ts)
+chromium: 72 passed (72)
+
+firefox: 5 failed
+  FAIL side-sheet > mx-side-sheet change of variant (S8) > should leave focus on nothing at a change to the standard sheet
+  FAIL side-sheet > mx-side-sheet focus (S9) > a modal sheet > should focus a slotted element with autofocus
+  FAIL side-sheet > mx-side-sheet focus (S9) > a modal sheet > should focus the first slotted element that takes focus, in the template’s order
+  FAIL side-sheet > mx-side-sheet focus (S9) > a standard sheet > should focus a slotted element with autofocus
+  FAIL side-sheet > mx-side-sheet focus (S9) > a standard sheet > should focus the first slotted element that takes focus, in the template’s order
+webkit: 4 failed
+  FAIL side-sheet > mx-side-sheet focus (S9) > a modal sheet > should focus a slotted element with autofocus
+  FAIL side-sheet > mx-side-sheet focus (S9) > a modal sheet > should focus the first slotted element that takes focus, in the template’s order
+  FAIL side-sheet > mx-side-sheet focus (S9) > a standard sheet > should focus a slotted element with autofocus
+  FAIL side-sheet > mx-side-sheet focus (S9) > a standard sheet > should focus the first slotted element that takes focus, in the template’s order
+
+# m6 standard sheet closed at each disconnection (src/core/utils/useDialogLayer.ts)
+chromium: 6 failed | 134 passed (140)
+  FAIL side-sheet > mx-side-sheet move or removal (S21) > should keep a standard sheet open, at its width with no motion, when it is appended to another layout
+  FAIL side-sheet > mx-side-sheet move or removal (S21) > should keep a standard sheet open, at its width with no motion, when it is removed, and connected again a frame later
+  FAIL side-sheet > mx-side-sheet move or removal (S21) > should read a standard sheet as open while it is out of the document
+  FAIL side-sheet > mx-side-sheet moveBefore() (S21) > should keep a standard sheet open
+  FAIL useDialogLayer > useDialogLayer: an in-page dialog > should stay open, with no motion, when the page moves it by append
+  FAIL useDialogLayer > useDialogLayer: an in-page dialog > should stay open, with no motion, when the page moves it by remove
+firefox: 6 failed | 128 passed | 6 skipped (140)
+  FAIL side-sheet > mx-side-sheet move or removal (S21) > should keep a standard sheet open, at its width with no motion, when it is appended to another layout
+  FAIL side-sheet > mx-side-sheet move or removal (S21) > should keep a standard sheet open, at its width with no motion, when it is removed, and connected again a frame later
+  FAIL side-sheet > mx-side-sheet move or removal (S21) > should read a standard sheet as open while it is out of the document
+  FAIL side-sheet > mx-side-sheet moveBefore() (S21) > should keep a standard sheet open
+  FAIL useDialogLayer > useDialogLayer: an in-page dialog > should stay open, with no motion, when the page moves it by append
+  FAIL useDialogLayer > useDialogLayer: an in-page dialog > should stay open, with no motion, when the page moves it by remove
+webkit: 5 failed | 123 passed | 12 skipped (140)
+  FAIL side-sheet > mx-side-sheet move or removal (S21) > should keep a standard sheet open, at its width with no motion, when it is appended to another layout
+  FAIL side-sheet > mx-side-sheet move or removal (S21) > should keep a standard sheet open, at its width with no motion, when it is removed, and connected again a frame later
+  FAIL side-sheet > mx-side-sheet move or removal (S21) > should read a standard sheet as open while it is out of the document
+  FAIL useDialogLayer > useDialogLayer: an in-page dialog > should stay open, with no motion, when the page moves it by append
+  FAIL useDialogLayer > useDialogLayer: an in-page dialog > should stay open, with no motion, when the page moves it by remove
+
+# m7 opening motion left to run after a move (src/core/utils/useDialogLayer.ts)
+chromium: 4 failed | 136 passed (140)
+  FAIL side-sheet > mx-side-sheet move or removal (S21) > should keep a standard sheet open, at its width with no motion, when it is appended to another layout
+  FAIL side-sheet > mx-side-sheet move or removal (S21) > should keep a standard sheet open, at its width with no motion, when it is removed, and connected again a frame later
+  FAIL useDialogLayer > useDialogLayer: an in-page dialog > should stay open, with no motion, when the page moves it by append
+  FAIL useDialogLayer > useDialogLayer: an in-page dialog > should stay open, with no motion, when the page moves it by remove
+firefox: 5 failed | 129 passed | 6 skipped (140)
+  FAIL side-sheet > mx-side-sheet move or removal (S21) > should keep a standard sheet open, at its width with no motion, when it is appended to another layout
+  FAIL side-sheet > mx-side-sheet move or removal (S21) > should keep a standard sheet open, at its width with no motion, when it is removed, and connected again a frame later
+  FAIL side-sheet > mx-side-sheet moveBefore() (S21) > should keep a standard sheet open
+  FAIL useDialogLayer > useDialogLayer: an in-page dialog > should stay open, with no motion, when the page moves it by append
+  FAIL useDialogLayer > useDialogLayer: an in-page dialog > should stay open, with no motion, when the page moves it by remove
+webkit: 4 failed | 124 passed | 12 skipped (140)
+  FAIL side-sheet > mx-side-sheet move or removal (S21) > should keep a standard sheet open, at its width with no motion, when it is appended to another layout
+  FAIL side-sheet > mx-side-sheet move or removal (S21) > should keep a standard sheet open, at its width with no motion, when it is removed, and connected again a frame later
+  FAIL useDialogLayer > useDialogLayer: an in-page dialog > should stay open, with no motion, when the page moves it by append
+  FAIL useDialogLayer > useDialogLayer: an in-page dialog > should stay open, with no motion, when the page moves it by remove
+
+# m8 modal sheet left open after a move (src/core/utils/useDialogLayer.ts)
+chromium: 7 failed | 163 passed (170)
+  FAIL side-sheet > mx-side-sheet move or removal (S21) > should close a modal sheet when it is appended to another layout, and open it again as a modal one
+  FAIL side-sheet > mx-side-sheet move or removal (S21) > should close a modal sheet when it is removed, and connected again a frame later, and open it again as a modal one
+  FAIL useDialogLayer > useDialogLayer: leaving the document > should close an open modal dialog, with no box once connected again
+  FAIL useDialogLayer > useDialogLayer: leaving the document > should close an open standard dialog, with no box once connected again
+  FAIL useDialogLayer > useDialogLayer: leaving the document > should close an open modal dialog that is appended to another parent
+  FAIL useDialogLayer > useDialogLayer: leaving the document > should close an open standard dialog that is appended to another parent
+  FAIL useDialogLayer > useDialogLayer: an in-page dialog > should close the modal dialog when it leaves the document
+firefox: 10 failed | 154 passed | 6 skipped (170)
+  FAIL side-sheet > mx-side-sheet move or removal (S21) > should close a modal sheet when it is appended to another layout, and open it again as a modal one
+  FAIL side-sheet > mx-side-sheet move or removal (S21) > should close a modal sheet when it is removed, and connected again a frame later, and open it again as a modal one
+  FAIL side-sheet > mx-side-sheet moveBefore() (S21) > should keep a modal sheet open and modal where the browser keeps its layer, and close it otherwise
+  FAIL useDialogLayer > useDialogLayer: leaving the document > should close an open modal dialog, with no box once connected again
+  FAIL useDialogLayer > useDialogLayer: leaving the document > should close an open standard dialog, with no box once connected again
+  FAIL useDialogLayer > useDialogLayer: leaving the document > should close an open modal dialog that is appended to another parent
+  FAIL useDialogLayer > useDialogLayer: leaving the document > should close an open standard dialog that is appended to another parent
+  FAIL useDialogLayer > useDialogLayer: moveBefore() > should keep a modal dialog open where the browser keeps its layer, and close it otherwise
+  FAIL useDialogLayer > useDialogLayer: moveBefore() > should keep a standard dialog open where the browser keeps its layer, and close it otherwise
+  FAIL useDialogLayer > useDialogLayer: an in-page dialog > should close the modal dialog when it leaves the document
+webkit: 7 failed | 151 passed | 12 skipped (170)
+  FAIL side-sheet > mx-side-sheet move or removal (S21) > should close a modal sheet when it is appended to another layout, and open it again as a modal one
+  FAIL side-sheet > mx-side-sheet move or removal (S21) > should close a modal sheet when it is removed, and connected again a frame later, and open it again as a modal one
+  FAIL useDialogLayer > useDialogLayer: leaving the document > should close an open modal dialog, with no box once connected again
+  FAIL useDialogLayer > useDialogLayer: leaving the document > should close an open standard dialog, with no box once connected again
+  FAIL useDialogLayer > useDialogLayer: leaving the document > should close an open modal dialog that is appended to another parent
+  FAIL useDialogLayer > useDialogLayer: leaving the document > should close an open standard dialog that is appended to another parent
+  FAIL useDialogLayer > useDialogLayer: an in-page dialog > should close the modal dialog when it leaves the document
+
+# m9 closing dialog not inert (src/core/utils/useDialogLayer.ts)
+chromium: 57 failed | 113 passed (170)
+  FAIL side-sheet-motion > mx-side-sheet standard opening (S12) > should never scroll the page sideways while a detached sheet closes
+  FAIL side-sheet-motion > mx-side-sheet closing (S13) > should be drawn between its places on close() of a modal sheet, and then not at all
+  FAIL side-sheet-motion > mx-side-sheet closing (S13) > should be drawn between its places on close() of a standard sheet, and then not at all
+  FAIL side-sheet-motion > mx-side-sheet closing (S13) > should be drawn between its places on Escape, and then not at all
+  FAIL side-sheet-motion > mx-side-sheet closing (S13) > should be drawn between its places on a click on the scrim, and then not at all
+  FAIL side-sheet-motion > mx-side-sheet closing (S13) > should take no press or focus while a modal sheet closes, and have fired close and returned focus
+  FAIL side-sheet-motion > mx-side-sheet closing (S13) > should take no press or focus while a standard sheet closes, and have fired close and returned focus
+  FAIL side-sheet-motion > mx-side-sheet interrupted closing (S14) > a modal sheet > should open at once as the other variant
+  FAIL side-sheet-motion > mx-side-sheet interrupted closing (S14) > a standard sheet > should open at once as the other variant
+  FAIL side-sheet-motion > mx-side-sheet interrupted closing (S14) > a modal sheet > should be closed with no box once it is removed and connected again, and open as before
+  FAIL side-sheet-motion > mx-side-sheet interrupted closing (S14) > a standard sheet > should be closed with no box once it is removed and connected again, and open as before
+  FAIL side-sheet-motion > mx-side-sheet order above the page (S18) > should close under a dialog that was opened over it
+  FAIL side-sheet-motion > mx-side-sheet order above the page (S18) > should close under a popover that was opened over it
+  FAIL side-sheet-motion > mx-side-sheet order above the page (S18) > should close under an mx-snackbar that was opened over it
+  FAIL side-sheet-motion > mx-side-sheet order above the page (S18) > should close under a dialog that opens while it closes
+  FAIL side-sheet-motion > mx-side-sheet order above the page (S18) > should cover what was opened over it when it opens again while it closes
+  FAIL side-sheet > mx-side-sheet names (S10) > in the tree > a modal sheet > should expose a dialog, with aria-label null named Filters, and nothing while it closes
+  FAIL side-sheet > mx-side-sheet names (S10) > in the tree > a modal sheet > should expose a dialog, with aria-label Options named Options, and nothing while it closes
+  FAIL side-sheet > mx-side-sheet names (S10) > in the tree > a standard sheet > should expose a dialog, with aria-label null named Filters, and nothing while it closes
+  FAIL side-sheet > mx-side-sheet names (S10) > in the tree > a standard sheet > should expose a dialog, with aria-label Options named Options, and nothing while it closes
+  FAIL useDialogLayer > useDialogLayer: a closing > should draw the dialog between its places, above the page, on close() of a modal dialog, and then nothing
+  FAIL useDialogLayer > useDialogLayer: a closing > should draw the dialog between its places, above the page, on Escape in a modal dialog, and then nothing
+  FAIL useDialogLayer > useDialogLayer: a closing > should draw the dialog between its places, above the page, on a click on the scrim, and then nothing
+  FAIL useDialogLayer > useDialogLayer: a closing > should draw the dialog between its places, above the page, on close() of a standard dialog, and then nothing
+  FAIL useDialogLayer > useDialogLayer: a closing > should have fired close and returned focus before the motion ends, on close() of a modal dialog
+  FAIL useDialogLayer > useDialogLayer: a closing > should have fired close and returned focus before the motion ends, on Escape in a modal dialog
+  FAIL useDialogLayer > useDialogLayer: a closing > should have fired close and returned focus before the motion ends, on a click on the scrim
+  FAIL useDialogLayer > useDialogLayer: a closing > should have fired close and returned focus before the motion ends, on close() of a standard dialog
+  FAIL useDialogLayer > useDialogLayer: a closing > should give a closing modal dialog no focus and no press, which the page gets
+  FAIL useDialogLayer > useDialogLayer: a closing > should give a closing standard dialog no focus and no press, which the page gets
+  FAIL useDialogLayer > useDialogLayer: a closing > should fade the scrim out, and draw none for a standard dialog
+  FAIL useDialogLayer > useDialogLayer: a closing > should end with a host that is hidden while the dialog closes
+  FAIL useDialogLayer > useDialogLayer: the order above the page > a modal dialog > should stay under a dialog opened over it while it closes
+  FAIL useDialogLayer > useDialogLayer: the order above the page > a modal dialog > should stay under a manual opened over it while it closes
+  FAIL useDialogLayer > useDialogLayer: the order above the page > a modal dialog > should stay under a auto opened over it while it closes
+  FAIL useDialogLayer > useDialogLayer: the order above the page > a standard dialog > should stay under a dialog opened over it while it closes
+  FAIL useDialogLayer > useDialogLayer: the order above the page > a standard dialog > should stay under a manual opened over it while it closes
+  FAIL useDialogLayer > useDialogLayer: the order above the page > a standard dialog > should stay under a auto opened over it while it closes
+  FAIL useDialogLayer > useDialogLayer: the order above the page > a modal dialog > should stay under a dialog opened while it closes
+  FAIL useDialogLayer > useDialogLayer: the order above the page > a standard dialog > should stay under a dialog opened while it closes
+  FAIL useDialogLayer > useDialogLayer: the order above the page > a modal dialog > should cover what was opened over it once opened again while it closes
+  FAIL useDialogLayer > useDialogLayer: the order above the page > a standard dialog > should cover what was opened over it once opened again while it closes
+  FAIL useDialogLayer > useDialogLayer: an opening during a closing > should end the closing of a modal dialog, and open the other one from its start
+  FAIL useDialogLayer > useDialogLayer: an opening during a closing > should end the closing of a standard dialog, and open the other one from its start
+  FAIL useDialogLayer > useDialogLayer: an opening during a closing > should hold a closing that follows an opening and an earlier closing at once
+  FAIL useDialogLayer > useDialogLayer: leaving the document > should end the closing of a modal dialog, which opens again
+  FAIL useDialogLayer > useDialogLayer: leaving the document > should end the closing of a standard dialog, which opens again
+  FAIL useDialogLayer > useDialogLayer: moveBefore() > should end the closing of a moved modal dialog
+  FAIL useDialogLayer > useDialogLayer: moveBefore() > should end the closing of a moved standard dialog
+  FAIL useDialogLayer > useDialogLayer: the opening > should move no focus and draw no motion with initial, and close with its motion
+  FAIL useDialogLayer > useDialogLayer: an in-page dialog > should be a box of the page with the layer hidden, and hold its closing there
+  FAIL useDialogLayer > useDialogLayer: an in-page dialog > should have fired close and returned focus before the motion ends, and give the page the press
+  FAIL useDialogLayer > useDialogLayer: an in-page dialog > should end the closing of the modal dialog, and open in the page from no width
+  FAIL useDialogLayer > useDialogLayer: an in-page dialog > should end its closing, and open the modal dialog from outside the window
+  FAIL useDialogLayer > useDialogLayer: an in-page dialog > a change to the modal dialog > should return focus to the opener and fire one close at a later close, in the same task too
+  FAIL useDialogLayer > useDialogLayer: an in-page dialog > a change to the standard dialog > should return focus to the opener and fire one close at a later close, in the same task too
+  FAIL useDialogLayer > useDialogLayer: an in-page dialog > should end the closing of a dialog that leaves the document
+firefox: 53 failed | 111 passed | 6 skipped (170)
+  FAIL side-sheet-motion > mx-side-sheet standard opening (S12) > should never scroll the page sideways while a detached sheet closes
+  FAIL side-sheet-motion > mx-side-sheet closing (S13) > should be drawn between its places on close() of a modal sheet, and then not at all
+  FAIL side-sheet-motion > mx-side-sheet closing (S13) > should be drawn between its places on close() of a standard sheet, and then not at all
+  FAIL side-sheet-motion > mx-side-sheet closing (S13) > should be drawn between its places on Escape, and then not at all
+  FAIL side-sheet-motion > mx-side-sheet closing (S13) > should be drawn between its places on a click on the scrim, and then not at all
+  FAIL side-sheet-motion > mx-side-sheet closing (S13) > should take no press or focus while a modal sheet closes, and have fired close and returned focus
+  FAIL side-sheet-motion > mx-side-sheet closing (S13) > should take no press or focus while a standard sheet closes, and have fired close and returned focus
+  FAIL side-sheet-motion > mx-side-sheet interrupted closing (S14) > a modal sheet > should open at once as the other variant
+  FAIL side-sheet-motion > mx-side-sheet interrupted closing (S14) > a standard sheet > should open at once as the other variant
+  FAIL side-sheet-motion > mx-side-sheet interrupted closing (S14) > a modal sheet > should be closed with no box once it is removed and connected again, and open as before
+  FAIL side-sheet-motion > mx-side-sheet interrupted closing (S14) > a standard sheet > should be closed with no box once it is removed and connected again, and open as before
+  FAIL side-sheet-motion > mx-side-sheet order above the page (S18) > should close under a dialog that was opened over it
+  FAIL side-sheet-motion > mx-side-sheet order above the page (S18) > should close under a popover that was opened over it
+  FAIL side-sheet-motion > mx-side-sheet order above the page (S18) > should close under an mx-snackbar that was opened over it
+  FAIL side-sheet-motion > mx-side-sheet order above the page (S18) > should close under a dialog that opens while it closes
+  FAIL side-sheet-motion > mx-side-sheet order above the page (S18) > should cover what was opened over it when it opens again while it closes
+  FAIL useDialogLayer > useDialogLayer: a closing > should draw the dialog between its places, above the page, on close() of a modal dialog, and then nothing
+  FAIL useDialogLayer > useDialogLayer: a closing > should draw the dialog between its places, above the page, on Escape in a modal dialog, and then nothing
+  FAIL useDialogLayer > useDialogLayer: a closing > should draw the dialog between its places, above the page, on a click on the scrim, and then nothing
+  FAIL useDialogLayer > useDialogLayer: a closing > should draw the dialog between its places, above the page, on close() of a standard dialog, and then nothing
+  FAIL useDialogLayer > useDialogLayer: a closing > should have fired close and returned focus before the motion ends, on close() of a modal dialog
+  FAIL useDialogLayer > useDialogLayer: a closing > should have fired close and returned focus before the motion ends, on a click on the scrim
+  FAIL useDialogLayer > useDialogLayer: a closing > should have fired close and returned focus before the motion ends, on close() of a standard dialog
+  FAIL useDialogLayer > useDialogLayer: a closing > should have fired close and returned focus before the motion ends, on Escape in a modal dialog
+  FAIL useDialogLayer > useDialogLayer: a closing > should give a closing modal dialog no focus and no press, which the page gets
+  FAIL useDialogLayer > useDialogLayer: a closing > should give a closing standard dialog no focus and no press, which the page gets
+  FAIL useDialogLayer > useDialogLayer: a closing > should fade the scrim out, and draw none for a standard dialog
+  FAIL useDialogLayer > useDialogLayer: a closing > should end with a host that is hidden while the dialog closes
+  FAIL useDialogLayer > useDialogLayer: the order above the page > a modal dialog > should stay under a dialog opened over it while it closes
+  FAIL useDialogLayer > useDialogLayer: the order above the page > a modal dialog > should stay under a manual opened over it while it closes
+  FAIL useDialogLayer > useDialogLayer: the order above the page > a modal dialog > should stay under a auto opened over it while it closes
+  FAIL useDialogLayer > useDialogLayer: the order above the page > a standard dialog > should stay under a dialog opened over it while it closes
+  FAIL useDialogLayer > useDialogLayer: the order above the page > a standard dialog > should stay under a manual opened over it while it closes
+  FAIL useDialogLayer > useDialogLayer: the order above the page > a standard dialog > should stay under a auto opened over it while it closes
+  FAIL useDialogLayer > useDialogLayer: the order above the page > a modal dialog > should stay under a dialog opened while it closes
+  FAIL useDialogLayer > useDialogLayer: the order above the page > a standard dialog > should stay under a dialog opened while it closes
+  FAIL useDialogLayer > useDialogLayer: the order above the page > a modal dialog > should cover what was opened over it once opened again while it closes
+  FAIL useDialogLayer > useDialogLayer: the order above the page > a standard dialog > should cover what was opened over it once opened again while it closes
+  FAIL useDialogLayer > useDialogLayer: an opening during a closing > should end the closing of a modal dialog, and open the other one from its start
+  FAIL useDialogLayer > useDialogLayer: an opening during a closing > should end the closing of a standard dialog, and open the other one from its start
+  FAIL useDialogLayer > useDialogLayer: an opening during a closing > should hold a closing that follows an opening and an earlier closing at once
+  FAIL useDialogLayer > useDialogLayer: leaving the document > should end the closing of a modal dialog, which opens again
+  FAIL useDialogLayer > useDialogLayer: leaving the document > should end the closing of a standard dialog, which opens again
+  FAIL useDialogLayer > useDialogLayer: moveBefore() > should end the closing of a moved modal dialog
+  FAIL useDialogLayer > useDialogLayer: moveBefore() > should end the closing of a moved standard dialog
+  FAIL useDialogLayer > useDialogLayer: the opening > should move no focus and draw no motion with initial, and close with its motion
+  FAIL useDialogLayer > useDialogLayer: an in-page dialog > should be a box of the page with the layer hidden, and hold its closing there
+  FAIL useDialogLayer > useDialogLayer: an in-page dialog > should have fired close and returned focus before the motion ends, and give the page the press
+  FAIL useDialogLayer > useDialogLayer: an in-page dialog > should end the closing of the modal dialog, and open in the page from no width
+  FAIL useDialogLayer > useDialogLayer: an in-page dialog > should end its closing, and open the modal dialog from outside the window
+  FAIL useDialogLayer > useDialogLayer: an in-page dialog > a change to the modal dialog > should return focus to the opener and fire one close at a later close, in the same task too
+  FAIL useDialogLayer > useDialogLayer: an in-page dialog > a change to the standard dialog > should return focus to the opener and fire one close at a later close, in the same task too
+  FAIL useDialogLayer > useDialogLayer: an in-page dialog > should end the closing of a dialog that leaves the document
+webkit: 51 failed | 107 passed | 12 skipped (170)
+  FAIL side-sheet-motion > mx-side-sheet standard opening (S12) > should never scroll the page sideways while a detached sheet closes
+  FAIL side-sheet-motion > mx-side-sheet closing (S13) > should be drawn between its places on close() of a modal sheet, and then not at all
+  FAIL side-sheet-motion > mx-side-sheet closing (S13) > should be drawn between its places on close() of a standard sheet, and then not at all
+  FAIL side-sheet-motion > mx-side-sheet closing (S13) > should be drawn between its places on Escape, and then not at all
+  FAIL side-sheet-motion > mx-side-sheet closing (S13) > should be drawn between its places on a click on the scrim, and then not at all
+  FAIL side-sheet-motion > mx-side-sheet closing (S13) > should take no press or focus while a modal sheet closes, and have fired close and returned focus
+  FAIL side-sheet-motion > mx-side-sheet closing (S13) > should take no press or focus while a standard sheet closes, and have fired close and returned focus
+  FAIL side-sheet-motion > mx-side-sheet interrupted closing (S14) > a modal sheet > should open at once as the other variant
+  FAIL side-sheet-motion > mx-side-sheet interrupted closing (S14) > a standard sheet > should open at once as the other variant
+  FAIL side-sheet-motion > mx-side-sheet interrupted closing (S14) > a modal sheet > should be closed with no box once it is removed and connected again, and open as before
+  FAIL side-sheet-motion > mx-side-sheet interrupted closing (S14) > a standard sheet > should be closed with no box once it is removed and connected again, and open as before
+  FAIL side-sheet-motion > mx-side-sheet order above the page (S18) > should close under a dialog that was opened over it
+  FAIL side-sheet-motion > mx-side-sheet order above the page (S18) > should close under a popover that was opened over it
+  FAIL side-sheet-motion > mx-side-sheet order above the page (S18) > should close under an mx-snackbar that was opened over it
+  FAIL side-sheet-motion > mx-side-sheet order above the page (S18) > should close under a dialog that opens while it closes
+  FAIL side-sheet-motion > mx-side-sheet order above the page (S18) > should cover what was opened over it when it opens again while it closes
+  FAIL useDialogLayer > useDialogLayer: a closing > should draw the dialog between its places, above the page, on close() of a modal dialog, and then nothing
+  FAIL useDialogLayer > useDialogLayer: a closing > should draw the dialog between its places, above the page, on Escape in a modal dialog, and then nothing
+  FAIL useDialogLayer > useDialogLayer: a closing > should draw the dialog between its places, above the page, on a click on the scrim, and then nothing
+  FAIL useDialogLayer > useDialogLayer: a closing > should draw the dialog between its places, above the page, on close() of a standard dialog, and then nothing
+  FAIL useDialogLayer > useDialogLayer: a closing > should have fired close and returned focus before the motion ends, on close() of a modal dialog
+  FAIL useDialogLayer > useDialogLayer: a closing > should have fired close and returned focus before the motion ends, on Escape in a modal dialog
+  FAIL useDialogLayer > useDialogLayer: a closing > should have fired close and returned focus before the motion ends, on a click on the scrim
+  FAIL useDialogLayer > useDialogLayer: a closing > should have fired close and returned focus before the motion ends, on close() of a standard dialog
+  FAIL useDialogLayer > useDialogLayer: a closing > should give a closing modal dialog no focus and no press, which the page gets
+  FAIL useDialogLayer > useDialogLayer: a closing > should give a closing standard dialog no focus and no press, which the page gets
+  FAIL useDialogLayer > useDialogLayer: a closing > should fade the scrim out, and draw none for a standard dialog
+  FAIL useDialogLayer > useDialogLayer: a closing > should end with a host that is hidden while the dialog closes
+  FAIL useDialogLayer > useDialogLayer: the order above the page > a modal dialog > should stay under a dialog opened over it while it closes
+  FAIL useDialogLayer > useDialogLayer: the order above the page > a modal dialog > should stay under a manual opened over it while it closes
+  FAIL useDialogLayer > useDialogLayer: the order above the page > a modal dialog > should stay under a auto opened over it while it closes
+  FAIL useDialogLayer > useDialogLayer: the order above the page > a standard dialog > should stay under a dialog opened over it while it closes
+  FAIL useDialogLayer > useDialogLayer: the order above the page > a standard dialog > should stay under a manual opened over it while it closes
+  FAIL useDialogLayer > useDialogLayer: the order above the page > a standard dialog > should stay under a auto opened over it while it closes
+  FAIL useDialogLayer > useDialogLayer: the order above the page > a modal dialog > should stay under a dialog opened while it closes
+  FAIL useDialogLayer > useDialogLayer: the order above the page > a standard dialog > should stay under a dialog opened while it closes
+  FAIL useDialogLayer > useDialogLayer: the order above the page > a modal dialog > should cover what was opened over it once opened again while it closes
+  FAIL useDialogLayer > useDialogLayer: the order above the page > a standard dialog > should cover what was opened over it once opened again while it closes
+  FAIL useDialogLayer > useDialogLayer: an opening during a closing > should end the closing of a modal dialog, and open the other one from its start
+  FAIL useDialogLayer > useDialogLayer: an opening during a closing > should end the closing of a standard dialog, and open the other one from its start
+  FAIL useDialogLayer > useDialogLayer: an opening during a closing > should hold a closing that follows an opening and an earlier closing at once
+  FAIL useDialogLayer > useDialogLayer: leaving the document > should end the closing of a modal dialog, which opens again
+  FAIL useDialogLayer > useDialogLayer: leaving the document > should end the closing of a standard dialog, which opens again
+  FAIL useDialogLayer > useDialogLayer: the opening > should move no focus and draw no motion with initial, and close with its motion
+  FAIL useDialogLayer > useDialogLayer: an in-page dialog > should be a box of the page with the layer hidden, and hold its closing there
+  FAIL useDialogLayer > useDialogLayer: an in-page dialog > should have fired close and returned focus before the motion ends, and give the page the press
+  FAIL useDialogLayer > useDialogLayer: an in-page dialog > should end the closing of the modal dialog, and open in the page from no width
+  FAIL useDialogLayer > useDialogLayer: an in-page dialog > should end its closing, and open the modal dialog from outside the window
+  FAIL useDialogLayer > useDialogLayer: an in-page dialog > a change to the modal dialog > should return focus to the opener and fire one close at a later close, in the same task too
+  FAIL useDialogLayer > useDialogLayer: an in-page dialog > a change to the standard dialog > should return focus to the opener and fire one close at a later close, in the same task too
+  FAIL useDialogLayer > useDialogLayer: an in-page dialog > should end the closing of a dialog that leaves the document
+
+# m10 closedby not changed with the variant (src/side-sheet/side-sheet.ts)
+chromium: 1 failed | 71 passed (72)
+  FAIL side-sheet > mx-side-sheet change of variant (S8) > should close on Escape as the modal sheet, and not as the standard one
+firefox: 1 failed | 65 passed | 6 skipped (72)
+  FAIL side-sheet > mx-side-sheet change of variant (S8) > should close on Escape as the modal sheet, and not as the standard one
+webkit: 1 failed | 63 passed | 8 skipped (72)
+  FAIL side-sheet > mx-side-sheet change of variant (S8) > should close on Escape as the modal sheet, and not as the standard one
+
+# m11 the slot as the scroller (src/side-sheet/side-sheet.tpl.html)
+chromium: 10 failed | 62 passed (72)
+  FAIL side-sheet > mx-side-sheet scrolling, modal (S2) > should keep the page in place when the wheel scrolls the content past its end
+  FAIL side-sheet > mx-side-sheet scrolling, standard (S2) > should keep the page in place when the wheel scrolls the content past its end
+  FAIL side-sheet > mx-side-sheet standard sheet (S5) > should give its place to the page under the page’s pointer-events: none
+  FAIL side-sheet > mx-side-sheet modal sheet (S6) > should stay open on a click on its own box
+  FAIL side-sheet > mx-side-sheet change of variant (S8) > to the modal sheet > should keep the focus, the caret, the scroll position and returnValue, fire nothing and move nothing
+  FAIL side-sheet > mx-side-sheet change of variant (S8) > to the standard sheet > should keep the focus, the caret, the scroll position and returnValue, fire nothing and move nothing
+  FAIL side-sheet > mx-side-sheet long text (S20) > a modal sheet > should scroll from the keyboard after Tab from the close button, where the browser stops at a scroller
+  FAIL side-sheet > mx-side-sheet long text (S20) > a modal sheet > should scroll from the keyboard with focus on a text with tabindex="0"
+  FAIL side-sheet > mx-side-sheet long text (S20) > a standard sheet > should scroll from the keyboard with focus on a text with tabindex="0"
+  FAIL side-sheet > mx-side-sheet long text (S20) > a standard sheet > should scroll from the keyboard after Tab from the close button, where the browser stops at a scroller
+firefox: 8 failed | 58 passed | 6 skipped (72)
+  FAIL side-sheet > mx-side-sheet standard sheet (S5) > should give its place to the page under the page’s pointer-events: none
+  FAIL side-sheet > mx-side-sheet modal sheet (S6) > should stay open on a click on its own box
+  FAIL side-sheet > mx-side-sheet change of variant (S8) > to the modal sheet > should keep the focus, the caret, the scroll position and returnValue, fire nothing and move nothing
+  FAIL side-sheet > mx-side-sheet change of variant (S8) > to the standard sheet > should keep the focus, the caret, the scroll position and returnValue, fire nothing and move nothing
+  FAIL side-sheet > mx-side-sheet long text (S20) > a modal sheet > should scroll from the keyboard after Tab from the close button, where the browser stops at a scroller
+  FAIL side-sheet > mx-side-sheet long text (S20) > a modal sheet > should scroll from the keyboard with focus on a text with tabindex="0"
+  FAIL side-sheet > mx-side-sheet long text (S20) > a standard sheet > should scroll from the keyboard with focus on a text with tabindex="0"
+  FAIL side-sheet > mx-side-sheet long text (S20) > a standard sheet > should scroll from the keyboard after Tab from the close button, where the browser stops at a scroller
+webkit: 8 failed | 56 passed | 8 skipped (72)
+  FAIL side-sheet > mx-side-sheet scrolling, modal (S2) > should keep the page in place when the wheel scrolls the content past its end
+  FAIL side-sheet > mx-side-sheet scrolling, standard (S2) > should keep the page in place when the wheel scrolls the content past its end
+  FAIL side-sheet > mx-side-sheet standard sheet (S5) > should give its place to the page under the page’s pointer-events: none
+  FAIL side-sheet > mx-side-sheet modal sheet (S6) > should stay open on a click on its own box
+  FAIL side-sheet > mx-side-sheet change of variant (S8) > to the modal sheet > should keep the focus, the caret, the scroll position and returnValue, fire nothing and move nothing
+  FAIL side-sheet > mx-side-sheet change of variant (S8) > to the standard sheet > should keep the focus, the caret, the scroll position and returnValue, fire nothing and move nothing
+  FAIL side-sheet > mx-side-sheet long text (S20) > a modal sheet > should scroll from the keyboard with focus on a text with tabindex="0"
+  FAIL side-sheet > mx-side-sheet long text (S20) > a standard sheet > should scroll from the keyboard with focus on a text with tabindex="0"
+
+# m12 no overscroll containment (src/side-sheet/styles/main.styles.css)
+chromium: 4 failed | 68 passed (72)
+  FAIL side-sheet > mx-side-sheet scrolling, modal (S2) > should keep the page in place when the wheel scrolls the content past its end
+  FAIL side-sheet > mx-side-sheet scrolling, standard (S2) > should keep the page in place when the wheel scrolls the content past its end
+  FAIL side-sheet > mx-side-sheet scrolling, modal (S2) > should contain the content’s scrolling
+  FAIL side-sheet > mx-side-sheet scrolling, standard (S2) > should contain the content’s scrolling
+firefox: 2 failed | 64 passed | 6 skipped (72)
+  FAIL side-sheet > mx-side-sheet scrolling, modal (S2) > should contain the content’s scrolling
+  FAIL side-sheet > mx-side-sheet scrolling, standard (S2) > should contain the content’s scrolling
+webkit: 4 failed | 60 passed | 8 skipped (72)
+  FAIL side-sheet > mx-side-sheet scrolling, modal (S2) > should keep the page in place when the wheel scrolls the content past its end
+  FAIL side-sheet > mx-side-sheet scrolling, modal (S2) > should contain the content’s scrolling
+  FAIL side-sheet > mx-side-sheet scrolling, standard (S2) > should contain the content’s scrolling
+  FAIL side-sheet > mx-side-sheet scrolling, standard (S2) > should keep the page in place when the wheel scrolls the content past its end
+
+# m13 the dialog not inert while it changes its variant (src/core/utils/useDialogLayer.ts)
+chromium: 2 failed | 138 passed (140)
+  FAIL side-sheet > mx-side-sheet change of variant (S8) > to the modal sheet > should keep the focus, the caret, the scroll position and returnValue, fire nothing and move nothing
+  FAIL side-sheet > mx-side-sheet change of variant (S8) > to the standard sheet > should keep the focus, the caret, the scroll position and returnValue, fire nothing and move nothing
+firefox: 6 failed | 128 passed | 6 skipped (140)
+  FAIL side-sheet > mx-side-sheet change of variant (S8) > to the modal sheet > should keep the focus, the caret, the scroll position and returnValue, fire nothing and move nothing
+  FAIL side-sheet > mx-side-sheet change of variant (S8) > to the standard sheet > should keep the focus, the caret, the scroll position and returnValue, fire nothing and move nothing
+  FAIL side-sheet > mx-side-sheet change of variant (S8) > should move focus from the page into the modal sheet, and return it there at a close
+  FAIL useDialogLayer > useDialogLayer: an in-page dialog > a change to the modal dialog > should keep the focus and the caret, draw no motion and fire nothing
+  FAIL useDialogLayer > useDialogLayer: an in-page dialog > a change to the modal dialog > should return focus to the opener and fire one close at a later close, in the same task too
+  FAIL useDialogLayer > useDialogLayer: an in-page dialog > a change to the standard dialog > should keep the focus and the caret, draw no motion and fire nothing
+webkit: 5 failed | 123 passed | 12 skipped (140)
+  FAIL side-sheet > mx-side-sheet change of variant (S8) > to the modal sheet > should keep the focus, the caret, the scroll position and returnValue, fire nothing and move nothing
+  FAIL side-sheet > mx-side-sheet change of variant (S8) > to the standard sheet > should keep the focus, the caret, the scroll position and returnValue, fire nothing and move nothing
+  FAIL side-sheet > mx-side-sheet change of variant (S8) > should move focus from the page into the modal sheet, and return it there at a close
+  FAIL useDialogLayer > useDialogLayer: an in-page dialog > a change to the modal dialog > should keep the focus and the caret, draw no motion and fire nothing
+  FAIL useDialogLayer > useDialogLayer: an in-page dialog > a change to the standard dialog > should keep the focus and the caret, draw no motion and fire nothing
+
+# m14 focus not taken from the page after a change to standard (src/core/utils/useDialogLayer.ts)
+chromium: 140 passed (140)
+
+firefox: 2 failed | 132 passed | 6 skipped (140)
+  FAIL side-sheet > mx-side-sheet change of variant (S8) > should leave focus on nothing at a change to the standard sheet
+  FAIL useDialogLayer > useDialogLayer: an in-page dialog > should leave no element focused at a change to the standard dialog when none was
+webkit: 2 failed | 126 passed | 12 skipped (140)
+  FAIL side-sheet > mx-side-sheet change of variant (S8) > should leave focus on nothing at a change to the standard sheet
+  FAIL useDialogLayer > useDialogLayer: an in-page dialog > should leave no element focused at a change to the standard dialog when none was
+
+# m15 the page's focus not moved at a change to modal (src/side-sheet/side-sheet.ts)
+chromium: 1 failed | 71 passed (72)
+  FAIL side-sheet > mx-side-sheet change of variant (S8) > should move focus from the page into the modal sheet, and return it there at a close
+firefox: 1 failed | 65 passed | 6 skipped (72)
+  FAIL side-sheet > mx-side-sheet change of variant (S8) > should move focus from the page into the modal sheet, and return it there at a close
+webkit: 1 failed | 63 passed | 8 skipped (72)
+  FAIL side-sheet > mx-side-sheet change of variant (S8) > should move focus from the page into the modal sheet, and return it there at a close
+
+# m16 layer shown after the open dialog is touched (src/core/utils/useDialogLayer.ts)
+chromium: 2 failed | 138 passed (140)
+  FAIL side-sheet > mx-side-sheet opening inside another popover’s change (S19) > should throw from showModal(), leave a standard sheet as it was, and change it after the event
+  FAIL useDialogLayer > useDialogLayer: an in-page dialog > should leave an open dialog as it was when the change to the modal one is refused
+firefox: 2 failed | 132 passed | 6 skipped (140)
+  FAIL side-sheet > mx-side-sheet opening inside another popover’s change (S19) > should throw from showModal(), leave a standard sheet as it was, and change it after the event
+  FAIL useDialogLayer > useDialogLayer: an in-page dialog > should leave an open dialog as it was when the change to the modal one is refused
+webkit: 2 failed | 126 passed | 12 skipped (140)
+  FAIL side-sheet > mx-side-sheet opening inside another popover’s change (S19) > should throw from showModal(), leave a standard sheet as it was, and change it after the event
+  FAIL useDialogLayer > useDialogLayer: an in-page dialog > should leave an open dialog as it was when the change to the modal one is refused
+
+# m17 no reflow before the other variant opens during a closing (src/core/utils/useDialogLayer.ts)
+chromium: 6 failed | 92 passed (98)
+  FAIL side-sheet-motion > mx-side-sheet interrupted closing (S14) > a modal sheet > should open at once as the other variant
+  FAIL side-sheet-motion > mx-side-sheet interrupted closing (S14) > a standard sheet > should open at once as the other variant
+  FAIL useDialogLayer > useDialogLayer: an opening during a closing > should end the closing of a modal dialog, and open the other one from its start
+  FAIL useDialogLayer > useDialogLayer: an opening during a closing > should end the closing of a standard dialog, and open the other one from its start
+  FAIL useDialogLayer > useDialogLayer: an in-page dialog > should end the closing of the modal dialog, and open in the page from no width
+  FAIL useDialogLayer > useDialogLayer: an in-page dialog > should end its closing, and open the modal dialog from outside the window
+firefox: 7 failed | 91 passed (98)
+  FAIL side-sheet-motion > mx-side-sheet interrupted closing (S14) > a modal sheet > should open at once as the other variant
+  FAIL side-sheet-motion > mx-side-sheet interrupted closing (S14) > a standard sheet > should open at once as the other variant
+  FAIL useDialogLayer > useDialogLayer: an opening during a closing > should end the closing of a modal dialog, and open the other one from its start
+  FAIL useDialogLayer > useDialogLayer: an opening during a closing > should end the closing of a standard dialog, and open the other one from its start
+  FAIL useDialogLayer > useDialogLayer: an in-page dialog > should end the closing of the modal dialog, and open in the page from no width
+  FAIL useDialogLayer > useDialogLayer: an in-page dialog > should end its closing, and open the modal dialog from outside the window
+  FAIL useDialogLayer > useDialogLayer: an in-page dialog > a change to the standard dialog > should return focus to the opener and fire one close at a later close, in the same task too
+webkit: 6 failed | 88 passed | 4 skipped (98)
+  FAIL side-sheet-motion > mx-side-sheet interrupted closing (S14) > a modal sheet > should open at once as the other variant
+  FAIL side-sheet-motion > mx-side-sheet interrupted closing (S14) > a standard sheet > should open at once as the other variant
+  FAIL useDialogLayer > useDialogLayer: an opening during a closing > should end the closing of a modal dialog, and open the other one from its start
+  FAIL useDialogLayer > useDialogLayer: an opening during a closing > should end the closing of a standard dialog, and open the other one from its start
+  FAIL useDialogLayer > useDialogLayer: an in-page dialog > should end the closing of the modal dialog, and open in the page from no width
+  FAIL useDialogLayer > useDialogLayer: an in-page dialog > should end its closing, and open the modal dialog from outside the window
+
+# m18 in-page class kept at the other variant (src/core/utils/useDialogLayer.ts)
+chromium: 2 failed | 168 passed (170)
+  FAIL side-sheet-motion > mx-side-sheet interrupted closing (S14) > a standard sheet > should open at once as the other variant
+  FAIL useDialogLayer > useDialogLayer: an in-page dialog > should end its closing, and open the modal dialog from outside the window
+firefox: 2 failed | 162 passed | 6 skipped (170)
+  FAIL side-sheet-motion > mx-side-sheet interrupted closing (S14) > a standard sheet > should open at once as the other variant
+  FAIL useDialogLayer > useDialogLayer: an in-page dialog > should end its closing, and open the modal dialog from outside the window
+webkit: 4 failed | 154 passed | 12 skipped (170)
+  FAIL side-sheet-motion > mx-side-sheet interrupted closing (S14) > a standard sheet > should open at once as the other variant
+  FAIL side-sheet > mx-side-sheet change of variant (S8) > to the standard sheet > should fire one close when the page closes it in the same task
+  FAIL useDialogLayer > useDialogLayer: an in-page dialog > should end its closing, and open the modal dialog from outside the window
+  FAIL useDialogLayer > useDialogLayer: an in-page dialog > a change to the modal dialog > should return focus to the opener and fire one close at a later close, in the same task too
+
+# m19 the content sized by the dialog's width (src/side-sheet/styles/main.styles.css)
+chromium: 3 failed | 27 passed (30)
+  FAIL side-sheet-motion > mx-side-sheet standard opening (S12) > should start where the body ends and end at the layout’s end in each frame, with its content at one width, ltr, detached false
+  FAIL side-sheet-motion > mx-side-sheet standard opening (S12) > should start where the body ends and end at the layout’s end in each frame, with its content at one width, rtl, detached false
+  FAIL side-sheet-motion > mx-side-sheet standard opening (S12) > should start where the body ends and end at the layout’s end in each frame, with its content at one width, ltr, detached true
+firefox: 3 failed | 27 passed (30)
+  FAIL side-sheet-motion > mx-side-sheet standard opening (S12) > should start where the body ends and end at the layout’s end in each frame, with its content at one width, ltr, detached false
+  FAIL side-sheet-motion > mx-side-sheet standard opening (S12) > should start where the body ends and end at the layout’s end in each frame, with its content at one width, rtl, detached false
+  FAIL side-sheet-motion > mx-side-sheet standard opening (S12) > should start where the body ends and end at the layout’s end in each frame, with its content at one width, ltr, detached true
+webkit: 3 failed | 27 passed (30)
+  FAIL side-sheet-motion > mx-side-sheet standard opening (S12) > should start where the body ends and end at the layout’s end in each frame, with its content at one width, ltr, detached false
+  FAIL side-sheet-motion > mx-side-sheet standard opening (S12) > should start where the body ends and end at the layout’s end in each frame, with its content at one width, rtl, detached false
+  FAIL side-sheet-motion > mx-side-sheet standard opening (S12) > should start where the body ends and end at the layout’s end in each frame, with its content at one width, ltr, detached true
+
+# m20 no shadow for the overshoot (src/side-sheet/styles/main.styles.css)
+chromium: 2 failed | 28 passed (30)
+  FAIL side-sheet-motion > mx-side-sheet modal opening (S12) > should reach the window’s edge at the spring’s overshoot, ltr
+  FAIL side-sheet-motion > mx-side-sheet modal opening (S12) > should reach the window’s edge at the spring’s overshoot, rtl
+firefox: 2 failed | 28 passed (30)
+  FAIL side-sheet-motion > mx-side-sheet modal opening (S12) > should reach the window’s edge at the spring’s overshoot, ltr
+  FAIL side-sheet-motion > mx-side-sheet modal opening (S12) > should reach the window’s edge at the spring’s overshoot, rtl
+webkit: 2 failed | 28 passed (30)
+  FAIL side-sheet-motion > mx-side-sheet modal opening (S12) > should reach the window’s edge at the spring’s overshoot, ltr
+  FAIL side-sheet-motion > mx-side-sheet modal opening (S12) > should reach the window’s edge at the spring’s overshoot, rtl
+
+# m21 the slide written for LTR alone (src/side-sheet/styles/main.styles.css)
+chromium: 3 failed | 106 passed (109)
+  FAIL side-sheet-motion > mx-side-sheet modal opening (S12) > should slide in from beyond the window’s end on the spatial spring while the scrim fades in, rtl, detached false
+  FAIL side-sheet-motion > mx-side-sheet modal opening (S12) > should slide in from beyond the window’s end on the spatial spring while the scrim fades in, rtl, detached true
+  FAIL side-sheet-motion > mx-side-sheet modal opening (S12) > should reach the window’s edge at the spring’s overshoot, rtl
+firefox: 5 failed | 104 passed (109)
+  FAIL side-sheet-motion > mx-side-sheet modal opening (S12) > should slide in from beyond the window’s end on the spatial spring while the scrim fades in, rtl, detached false
+  FAIL side-sheet-motion > mx-side-sheet modal opening (S12) > should slide in from beyond the window’s end on the spatial spring while the scrim fades in, rtl, detached true
+  FAIL side-sheet-motion > mx-side-sheet modal opening (S12) > should reach the window’s edge at the spring’s overshoot, rtl
+webkit: 3 failed | 100 passed | 6 skipped (109)
+  FAIL side-sheet-motion > mx-side-sheet modal opening (S12) > should slide in from beyond the window’s end on the spatial spring while the scrim fades in, rtl, detached false
+  FAIL side-sheet-motion > mx-side-sheet modal opening (S12) > should slide in from beyond the window’s end on the spatial spring while the scrim fades in, rtl, detached true
+  FAIL side-sheet-motion > mx-side-sheet modal opening (S12) > should reach the window’s edge at the spring’s overshoot, rtl
+
+# m22 pointer-events auto on the dialog (src/side-sheet/styles/main.styles.css)
+chromium: 2 failed | 149 passed (151)
+  FAIL side-sheet > mx-side-sheet standard sheet (S5) > should give its place to the page under the page’s pointer-events: none
+  FAIL side-sheet.spec > mx-side-sheet scrim (S6) > should give the modal dialog the page’s pointer-events: none
+firefox: 4 failed | 141 passed | 6 skipped (151)
+  FAIL side-sheet > mx-side-sheet standard sheet (S5) > should give its place to the page under the page’s pointer-events: none
+  FAIL side-sheet.spec > mx-side-sheet scrim (S6) > should give the modal dialog the page’s pointer-events: none
+webkit: 2 failed | 135 passed | 14 skipped (151)
+  FAIL side-sheet > mx-side-sheet standard sheet (S5) > should give its place to the page under the page’s pointer-events: none
+  FAIL side-sheet.spec > mx-side-sheet scrim (S6) > should give the modal dialog the page’s pointer-events: none
+
+# m23 the standard sheet over the page (src/side-sheet/styles/main.styles.css)
+chromium: 8 failed | 71 passed (79)
+  FAIL side-sheet.spec > mx-side-sheet container, standard (S1) > should be at the end of its place, as tall as it, rtl, detached false
+  FAIL side-sheet.spec > mx-side-sheet container, standard (S1) > should be at the end of its place, as tall as it, rtl, detached true
+  FAIL side-sheet.spec > mx-side-sheet in the page’s layout, flex (S4) > should take no room closed, and end the body where the open sheet starts, ltr
+  FAIL side-sheet.spec > mx-side-sheet in the page’s layout, grid (S4) > should take no room closed, and end the body where the open sheet starts, ltr
+  FAIL side-sheet.spec > mx-side-sheet in the page’s layout, sticky (S4) > should take no room closed, and end the body where the open sheet starts, ltr
+  FAIL side-sheet.spec > mx-side-sheet in the page’s layout, flex (S4) > should take no room closed, and end the body where the open sheet starts, rtl
+  FAIL side-sheet.spec > mx-side-sheet in the page’s layout, grid (S4) > should take no room closed, and end the body where the open sheet starts, rtl
+  FAIL side-sheet.spec > mx-side-sheet in the page’s layout, sticky (S4) > should take no room closed, and end the body where the open sheet starts, rtl
+firefox: 11 failed | 68 passed (79)
+  FAIL side-sheet.spec > mx-side-sheet container, standard (S1) > should be at the end of its place, as tall as it, rtl, detached false
+  FAIL side-sheet.spec > mx-side-sheet container, standard (S1) > should be at the end of its place, as tall as it, rtl, detached true
+  FAIL side-sheet.spec > mx-side-sheet in the page’s layout, flex (S4) > should take no room closed, and end the body where the open sheet starts, ltr
+  FAIL side-sheet.spec > mx-side-sheet in the page’s layout, grid (S4) > should take no room closed, and end the body where the open sheet starts, ltr
+  FAIL side-sheet.spec > mx-side-sheet in the page’s layout, sticky (S4) > should take no room closed, and end the body where the open sheet starts, ltr
+  FAIL side-sheet.spec > mx-side-sheet in the page’s layout, flex (S4) > should take no room closed, and end the body where the open sheet starts, rtl
+  FAIL side-sheet.spec > mx-side-sheet in the page’s layout, grid (S4) > should take no room closed, and end the body where the open sheet starts, rtl
+  FAIL side-sheet.spec > mx-side-sheet in the page’s layout, sticky (S4) > should take no room closed, and end the body where the open sheet starts, rtl
+webkit: 8 failed | 65 passed | 6 skipped (79)
+  FAIL side-sheet.spec > mx-side-sheet container, standard (S1) > should be at the end of its place, as tall as it, rtl, detached false
+  FAIL side-sheet.spec > mx-side-sheet container, standard (S1) > should be at the end of its place, as tall as it, rtl, detached true
+  FAIL side-sheet.spec > mx-side-sheet in the page’s layout, flex (S4) > should take no room closed, and end the body where the open sheet starts, ltr
+  FAIL side-sheet.spec > mx-side-sheet in the page’s layout, grid (S4) > should take no room closed, and end the body where the open sheet starts, ltr
+  FAIL side-sheet.spec > mx-side-sheet in the page’s layout, sticky (S4) > should take no room closed, and end the body where the open sheet starts, ltr
+  FAIL side-sheet.spec > mx-side-sheet in the page’s layout, flex (S4) > should take no room closed, and end the body where the open sheet starts, rtl
+  FAIL side-sheet.spec > mx-side-sheet in the page’s layout, grid (S4) > should take no room closed, and end the body where the open sheet starts, rtl
+  FAIL side-sheet.spec > mx-side-sheet in the page’s layout, sticky (S4) > should take no room closed, and end the body where the open sheet starts, rtl
+
+# m24 the headline doesn't name the dialog (src/side-sheet/side-sheet.ts)
+chromium: 3 failed | 69 passed (72)
+  FAIL side-sheet > mx-side-sheet names (S10) > should name the dialog by its headline, and by the host’s aria-label instead
+  FAIL side-sheet > mx-side-sheet names (S10) > in the tree > a modal sheet > should expose a dialog, with aria-label null named Filters, and nothing while it closes
+  FAIL side-sheet > mx-side-sheet names (S10) > in the tree > a standard sheet > should expose a dialog, with aria-label null named Filters, and nothing while it closes
+firefox: 1 failed | 65 passed | 6 skipped (72)
+  FAIL side-sheet > mx-side-sheet names (S10) > should name the dialog by its headline, and by the host’s aria-label instead
+webkit: 1 failed | 63 passed | 8 skipped (72)
+  FAIL side-sheet > mx-side-sheet names (S10) > should name the dialog by its headline, and by the host’s aria-label instead
+
+# m25 the edge on the focused dialog in forced colors (src/side-sheet/styles/main.styles.css)
+chromium: 1 failed | 78 passed (79)
+  FAIL side-sheet.spec > mx-side-sheet forced colors (S17) > should draw the browser’s ring, and not the edge, on the dialog that the keyboard opened and focused
+firefox: 3 failed | 76 passed (79)
+  FAIL side-sheet.spec > mx-side-sheet forced colors (S17) > should draw the browser’s ring, and not the edge, on the dialog that the keyboard opened and focused
+webkit: 73 passed | 6 skipped (79)
+
+# m26 initial moves focus (src/core/utils/useDialogLayer.ts)
+chromium: 2 failed | 138 passed (140)
+  FAIL side-sheet > mx-side-sheet initial (S11) > should leave focus where it is, and run no animation
+  FAIL useDialogLayer > useDialogLayer: the opening > should move no focus and draw no motion with initial, and close with its motion
+firefox: 2 failed | 132 passed | 6 skipped (140)
+  FAIL side-sheet > mx-side-sheet initial (S11) > should leave focus where it is, and run no animation
+  FAIL useDialogLayer > useDialogLayer: the opening > should move no focus and draw no motion with initial, and close with its motion
+webkit: 2 failed | 126 passed | 12 skipped (140)
+  FAIL side-sheet > mx-side-sheet initial (S11) > should leave focus where it is, and run no animation
+  FAIL useDialogLayer > useDialogLayer: the opening > should move no focus and draw no motion with initial, and close with its motion
+
+# m27 the corners written for LTR alone (src/side-sheet/styles/main.styles.css)
+chromium: 1 failed | 78 passed (79)
+  FAIL side-sheet.spec > mx-side-sheet container, modal (S1) > should round the corners as its docked shape says, rtl
+firefox: 3 failed | 76 passed (79)
+  FAIL side-sheet.spec > mx-side-sheet container, modal (S1) > should round the corners as its docked shape says, rtl
+webkit: 1 failed | 72 passed | 6 skipped (79)
+  FAIL side-sheet.spec > mx-side-sheet container, modal (S1) > should round the corners as its docked shape says, rtl

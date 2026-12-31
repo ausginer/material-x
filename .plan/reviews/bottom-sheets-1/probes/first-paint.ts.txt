@@ -1,0 +1,28 @@
+
+import { chromium, firefox, webkit } from 'playwright';
+import { loadavg } from 'node:os';
+import { serveSite } from './support/serve.ts';
+const [engine, rounds, ...dists] = process.argv.slice(2);
+const PATHS = ['components/', 'spec/components/navigation-rail/', 'get-started/'];
+const never = new Promise(() => {});
+const b = await ({ chromium: () => chromium.launch({ channel: 'chromium' }), firefox: () => firefox.launch(), webkit: () => webkit.launch() })[engine]();
+const out = {};
+console.log(engine, b.version(), 'load', loadavg()[0].toFixed(1));
+for (let r = 0; r < Number(rounds); r++) for (const path of PATHS) {
+  const order = r % 2 ? dists : [...dists].reverse();
+  for (const d of order) {
+    const [name, dir] = d.split('=');
+    const server = await serveSite(dir, undefined, { hold: (p) => p.endsWith('.woff2') ? never : undefined, maxAge: 600 });
+    const c = await b.newContext({ viewport: { width: 1280, height: 900 }, deviceScaleFactor: 1, javaScriptEnabled: false });
+    const page = await c.newPage();
+    await page.route(({ origin }) => origin !== new URL(server.url).origin, () => undefined);
+    await page.goto(server.url + path, { waitUntil: 'commit' });
+    let v = null; const t = Date.now();
+    while (v === null && Date.now() - t < 15000) { v = await page.evaluate(() => performance.getEntriesByName('first-contentful-paint')[0]?.startTime ?? null); if (v === null) await new Promise((x) => setTimeout(x, 20)); }
+    (out[path + ' ' + name] ??= []).push(v ?? Infinity);
+    await c.close(); await server.close();
+  }
+}
+for (const [k, v] of Object.entries(out)) { const s = [...v].sort((a, b) => a - b); const q = (p) => Math.round(s[Math.min(s.length - 1, Math.floor(p * s.length))]); console.log(k.padEnd(46), 'n', s.length, 'min', q(0), 'median', q(.5), 'p90', q(.9), 'max', Math.round(s.at(-1)), 'over1000', s.filter((x) => x >= 1000).length); }
+console.log('load', loadavg()[0].toFixed(1));
+await b.close(); process.exit(0);

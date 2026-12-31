@@ -1,0 +1,118 @@
+probes/global-names.ts.txt at 55f1570bb (main) and at ac2014080 (#962), with the same output, rolldown 1.3.2, Vite 8.4.0-beta.1, Node 26.13.1, Linux, 2026-12-22
+
+## Nameable on HTMLElement
+  rolldown  FAILS: (static-kind): HTMLElement.observedAttributes: the base's class chain can't be read to find its kind
+  vite      FAILS: (static-kind): HTMLElement.observedAttributes: the base's class chain can't be read to find its kind
+  dev       FAILS: (static-kind): HTMLElement.observedAttributes: the base's class chain can't be read to find its kind
+## control: Nameable on a class that extends HTMLElement
+  rolldown  builds
+  vite      builds
+  dev       builds
+## the same, and another variable annotated with HTMLElement
+  rolldown  FAILS: (static-kind): B.observedAttributes: the base's class chain can't be read to find its kind
+  vite      FAILS: (static-kind): B.observedAttributes: the base's class chain can't be read to find its kind
+  dev       FAILS: (static-kind): B.observedAttributes: the base's class chain can't be read to find its kind
+## a trait with a private field and no static, on HTMLElement
+  rolldown  FAILS: (trait-list): the base's class chain can't be read to find the traits it composes
+  vite      FAILS: (trait-list): the base's class chain can't be read to find the traits it composes
+  dev       FAILS: (trait-list): the base's class chain can't be read to find the traits it composes
+## control: a trait with neither, on HTMLElement
+  rolldown  builds
+  vite      builds
+  dev       builds
+## a trait reads Map, which its module's annotation names
+  rolldown  FAILS: (trait-member): T reads Map, which isn't an import or a module variable, at t.ts:5:69
+  vite      FAILS: (trait-member): T reads Map, which isn't an import or a module variable, at t.ts:5:69
+  dev       FAILS: (trait-member): T reads Map, which isn't an import or a module variable, at t.ts:5:69
+## control: the same with no annotation
+  rolldown  builds
+  vite      builds
+  dev       builds
+## a trait reads HTMLElement, which its bound's annotation names
+  rolldown  FAILS: (trait-member): T reads HTMLElement, which isn't an import or a module variable, at t.ts:4:78
+  vite      FAILS: (trait-member): T reads HTMLElement, which isn't an import or a module variable, at t.ts:4:78
+  dev       FAILS: (trait-member): T reads HTMLElement, which isn't an import or a module variable, at t.ts:4:78
+## a trait reads Map, which the component's module has in an annotation
+  rolldown  FAILS: (trait-binding-shadowed): a trait member reads the global Map, which the component's module binds
+  vite      FAILS: (trait-binding-shadowed): a trait member reads the global Map, which the component's module binds
+  dev       FAILS: (trait-binding-shadowed): a trait member reads the global Map, which the component's module binds
+## ... as a key of a destructuring
+  rolldown  FAILS: (trait-binding-shadowed): a trait member reads the global Map, which the component's module binds
+  vite      FAILS: (trait-binding-shadowed): a trait member reads the global Map, which the component's module binds
+  dev       FAILS: (trait-binding-shadowed): a trait member reads the global Map, which the component's module binds
+## ... as a default value of a destructuring
+  rolldown  FAILS: (trait-binding-shadowed): a trait member reads the global Map, which the component's module binds
+  vite      FAILS: (trait-binding-shadowed): a trait member reads the global Map, which the component's module binds
+  dev       FAILS: (trait-binding-shadowed): a trait member reads the global Map, which the component's module binds
+## must fail: ... as a variable
+  rolldown  FAILS: (trait-binding-shadowed): a trait member reads the global Map, which the component's module binds
+  vite      FAILS: (trait-binding-shadowed): a trait member reads the global Map, which the component's module binds
+  dev       FAILS: (trait-binding-shadowed): a trait member reads the global Map, which the component's module binds
+## must fail: ... as a variable of a destructuring
+  rolldown  FAILS: (trait-binding-shadowed): a trait member reads the global Map, which the component's module binds
+  vite      FAILS: (trait-binding-shadowed): a trait member reads the global Map, which the component's module binds
+  dev       FAILS: (trait-binding-shadowed): a trait member reads the global Map, which the component's module binds
+## must fail: Nameable on a variable with a call's result
+  rolldown  FAILS: (static-kind): M.observedAttributes: the base's class chain can't be read to find its kind
+  vite      FAILS: (static-kind): M.observedAttributes: the base's class chain can't be read to find its kind
+  dev       FAILS: (static-kind): M.observedAttributes: the base's class chain can't be read to find its kind
+
+----------------------------------------------------------------------
+The same with --repaired, at 55f1570bb (main): collectTopLevelNames changed in memory, no file changed
+
+## Nameable on HTMLElement
+  rolldown  builds
+  vite      builds
+  dev       builds
+## control: Nameable on a class that extends HTMLElement
+  rolldown  builds
+  vite      builds
+  dev       builds
+## the same, and another variable annotated with HTMLElement
+  rolldown  builds
+  vite      builds
+  dev       builds
+## a trait with a private field and no static, on HTMLElement
+  rolldown  builds
+  vite      builds
+  dev       builds
+## control: a trait with neither, on HTMLElement
+  rolldown  builds
+  vite      builds
+  dev       builds
+## a trait reads Map, which its module's annotation names
+  rolldown  builds
+  vite      builds
+  dev       builds
+## control: the same with no annotation
+  rolldown  builds
+  vite      builds
+  dev       builds
+## a trait reads HTMLElement, which its bound's annotation names
+  rolldown  builds
+  vite      builds
+  dev       builds
+## a trait reads Map, which the component's module has in an annotation
+  rolldown  builds
+  vite      builds
+  dev       builds
+## ... as a key of a destructuring
+  rolldown  builds
+  vite      builds
+  dev       builds
+## ... as a default value of a destructuring
+  rolldown  builds
+  vite      builds
+  dev       builds
+## must fail: ... as a variable
+  rolldown  FAILS: (trait-binding-shadowed): a trait member reads the global Map, which the component's module binds
+  vite      FAILS: (trait-binding-shadowed): a trait member reads the global Map, which the component's module binds
+  dev       FAILS: (trait-binding-shadowed): a trait member reads the global Map, which the component's module binds
+## must fail: ... as a variable of a destructuring
+  rolldown  FAILS: (trait-binding-shadowed): a trait member reads the global Map, which the component's module binds
+  vite      FAILS: (trait-binding-shadowed): a trait member reads the global Map, which the component's module binds
+  dev       FAILS: (trait-binding-shadowed): a trait member reads the global Map, which the component's module binds
+## must fail: Nameable on a variable with a call's result
+  rolldown  FAILS: (static-kind): M.observedAttributes: the base's class chain can't be read to find its kind
+  vite      FAILS: (static-kind): M.observedAttributes: the base's class chain can't be read to find its kind
+  dev       FAILS: (static-kind): M.observedAttributes: the base's class chain can't be read to find its kind

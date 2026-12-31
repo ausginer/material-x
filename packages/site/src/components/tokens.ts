@@ -2,7 +2,7 @@
  * A token set's table on a component page (`repo:RD-172` property 10):
  * each token of the set in tproc's store, its value as the store selects it in
  * the rendered context, and its resolved value, as the spec copy's values
- * come from the same store. A colour that a colour role gives is the role's,
+ * come from the same store. A color that a color role gives is the role's,
  * so the page draws it with the role's custom property, which follows the
  * scheme and the theme.
  */
@@ -15,7 +15,7 @@ type Token = NonNullable<ReturnType<typeof store.getToken>>;
 type Entry = NonNullable<NonNullable<ReturnType<typeof store.select>>['entry']>;
 type Tree = Entry['referenceTree'];
 
-/** A token's resolved value: a colour role's, or text. */
+/** A token's resolved value: a color role's, or text. */
 export type Resolved =
   | Readonly<{ role: string; property: string }>
   | Readonly<{ text: string }>;
@@ -53,7 +53,7 @@ function formatValue(value: ReturnType<typeof toCSSValue>): string {
   return String(value);
 }
 
-/** The first colour role on the tree's path, such as `md.sys.color.primary`. */
+/** The first color role on the tree's path, such as `md.sys.color.primary`. */
 function findRole({ tokenName, childNodes = [] }: Tree): string | undefined {
   return tokenName.startsWith(COLOR_ROLE)
     ? tokenName

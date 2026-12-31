@@ -1,0 +1,17 @@
+import { readFileSync, writeFileSync } from 'node:fs';
+const [root, name] = process.argv.slice(2);
+const css = root + '/packages/material-x/src/core/styles/field/outlined.styles.css';
+const poly = root + '/packages/material-x/src/core/polyfills/has-slotted.ts';
+const sub = (file, from, to) => { const t = readFileSync(file, 'utf8'); const n = t.split(from).length - 1; if (n !== 1) throw new Error(name + ': ' + n + ' matches'); writeFileSync(file, t.replace(from, () => to)); };
+const RULE = ':host(:state(outlined)):has(.label :has-slotted) {';
+const PAD = '    --_notched-outline-notch-padding: var(--_label-populated-padding);\n';
+const M = {
+  base: () => writeFileSync(css, readFileSync(process.argv[4], 'utf8')),
+  'padding-always': () => sub(css, '    --_notched-outline-start-width: var(--_padding-inline-start);\n', '    --_notched-outline-start-width: var(--_padding-inline-start);\n' + PAD),
+  'anchor-always': () => sub(css, ':host(:state(outlined)) {\n  .input {', ':host(:state(outlined)) {\n  .label {\n    anchor-name: --label;\n  }\n\n  .input {'),
+  'rule-never': () => sub(css, RULE, ':host(:state(outlined)):has(.no-such-label :has-slotted) {'),
+  'rule-for-lead': () => sub(css, RULE, ':host(:state(outlined)):has(.lead:has-slotted) {'),
+  'padding-only': () => sub(css, '  .label {\n    anchor-name: --label;\n  }\n\n  .notched-outline {\n    --_notched-outline-notch-padding', '  .notched-outline {\n    --_notched-outline-notch-padding'),
+  'label-sticks': () => sub(poly, 'const hasNodes = slot.assignedNodes().length > 0;', "const hasNodes = slot.assignedNodes().length > 0 || (slot.name === 'label' && slot.classList.contains('has-slotted'));"),
+};
+M[name]();

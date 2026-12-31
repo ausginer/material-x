@@ -1,0 +1,56 @@
+Step 4's witnesses, 2026-12-28, for the rows that the design with one button has. Each change was made alone and
+restored. Chromium unless a line says otherwise. The number is of rows that fail. The rows were run by the name of
+their group, so a change can fail other rows of the file too.
+
+=== tests/fab-menu/fab-menu.browser.test.ts
+FM-T1   no focus to the FAB at its click                               1, a script's click while another element has focus
+FM-T1   the corner of a regular FAB for every size                     4, the box and shape of the closed medium and large FAB
+FM-T2   the FAB after the items in the shadow tree                     4
+FM-T3   no close on an item's click                                    1
+FM-T3   no return of focus to an item whose click is canceled          2, canceled and stopped
+FM-T4   color not given to the FAB                                     3
+FM-T4   tonal left on the open FAB                                     1
+FM-T5   no anchor                                                      15
+FM-T5   the open button at the area's end by its own height            9, medium and large among them
+FM-T6   the area ends at the close button                              10, the large FAB's area among them
+FM-T6   no scroll at an opening                                        6
+FM-T6   a margin in place of the area's padding                        4, the button above an item that is behind it among them
+FM-T6   a scroll padding with the close button's height                2, Tab with the large FAB, with zoom 1 and 1.5
+FM-T6   no reveal of the focused item                                  Firefox: 3
+FM-T6   the reveal not scaled by zoom                                  Firefox: 2, with zoom 1.5
+FM-T6   the reveal reads the drawn box                                 WebKit: 2, Tab during the opening
+FM-T7   no popover on the open part and its layer                      6
+FM-T7, FM-T10  the layer hidden at the close                           49, the drawing during the closing among them
+FM-T10  no transitions of the button's size and corner                 33
+FM-T10  no transition of the elevation                                 9, the pointer that leaves and the 8 rows on the elevation
+FM-T10  the FAB menu's icon hidden at once                             2, an icon in every frame of the opening
+FM-T10  every item's delay at 0                                        12, the items one after the other
+FM-T10  padding and border-radius in the transitions                   WebKit: 21, the 8 rows on the elevation among them.
+                                                                       Chromium: 0 of the 8
+FM-T11  the end of a closing not checked against a new opening         1
+FM-T12, FM-T15  no reaction to the removal                             2
+FM-T13  the layer hidden and shown again at the close                  3
+FM-T14  a manual popover in place of the auto one                      2, in a page's popover and in a modal dialog
+FM-T15, FM-T16  the state cleared at the end of the closing            8, the focus that Escape returns among them
+FM-T17  no state open for the tooltip                                  2
+FM-T18  the close by the popover's events alone                        WebKit: 7
+FM-T19  no focus to the FAB before an item's click                     2
+FM-T20  no wrapping in an item                                         1
+FM-T21  no pointer on the button during the closing                    5, the hover layer in both rows among them
+
+=== tests/fab-menu/fab-menu-a11y.browser.test.ts
+no forwarding of names and descriptions by reference                   3
+
+=== tests/fab-menu/fab-menu.spec.browser.test.ts
+the button on the effects spring, and the close icon 24 wide           3, the icon's size and the two motion rows
+
+=== the package's sweeps
+reduced-motion: the FAB menu's icon hidden at once                     1
+forced-colors: no color of its own for the close icon                  1
+forced-colors: no edge on an mx-fab                                    2, the closed and the open button
+first-paint, WebKit: anchor() on the closed open part                  0, also with its whole fixed placement
+first-paint, WebKit: anchor() on the closed list                       2, before the element's script and after
+
+The closed open part has display: contents, and WebKit doesn't hold the page's first frame for it. The list has
+display: none, and WebKit does. So the row sees such a rule, and the rule that keeps the insets to the shown layer
+isn't what it holds.

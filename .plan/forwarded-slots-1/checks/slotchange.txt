@@ -1,0 +1,99 @@
+What a component's own slot reads and hears while a wrapper forwards a slot to it.
+Plain DOM without the package's code (probes/slotchange.browser.test.ts.txt), read at 788327334.
+The Chromium lines are below. Firefox and WebKit give the same lines, all 90 of them.
+
+depth: the wrappers. Then the outer forwarded slot's fallback content at the start, and the step.
+events: the slotchange events that a listener on the component's slot heard in the step.
+assigned: assignedNodes().length. flat: assignedNodes({ flatten: true }).
+The component's own slot has fallback text, which is what flat reads once the forwarded slot is gone.
+
+depth1 none start events=1 assigned=1 flat=
+depth1 none add events=1 assigned=1 flat=I
+depth1 none slot attr off events=1 assigned=1 flat=
+depth1 none slot attr on events=1 assigned=1 flat=I
+depth1 none remove events=1 assigned=1 flat=
+depth1 none add+remove in a task events=1 assigned=1 flat=
+depth1 none fallback text added events=1 assigned=1 flat=#text
+depth1 none fallback cleared events=1 assigned=1 flat=
+depth1 none innermost fallback added events=1 assigned=1 flat=U
+depth1 none innermost fallback cleared events=1 assigned=1 flat=
+depth1 none add while out events=1 assigned=1 flat=I
+depth1 none back events=0 assigned=1 flat=I
+depth1 none forwarder renamed events=1 assigned=1 flat=
+depth1 none name back events=1 assigned=1 flat=I
+depth1 none forwarder removed events=1 assigned=0 flat=#text
+depth1 text start events=2 assigned=1 flat=#text
+depth1 text add events=1 assigned=1 flat=I
+depth1 text slot attr off events=1 assigned=1 flat=#text
+depth1 text slot attr on events=1 assigned=1 flat=I
+depth1 text remove events=1 assigned=1 flat=#text
+depth1 text add+remove in a task events=1 assigned=1 flat=#text
+depth1 text fallback text added events=1 assigned=1 flat=#text,#text
+depth1 text fallback cleared events=1 assigned=1 flat=
+depth1 text innermost fallback added events=1 assigned=1 flat=U
+depth1 text innermost fallback cleared events=1 assigned=1 flat=
+depth1 text add while out events=1 assigned=1 flat=I
+depth1 text back events=0 assigned=1 flat=I
+depth1 text forwarder renamed events=1 assigned=1 flat=
+depth1 text name back events=1 assigned=1 flat=I
+depth1 text forwarder removed events=1 assigned=0 flat=#text
+depth1 element start events=2 assigned=1 flat=B
+depth1 element add events=1 assigned=1 flat=I
+depth1 element slot attr off events=1 assigned=1 flat=B
+depth1 element slot attr on events=1 assigned=1 flat=I
+depth1 element remove events=1 assigned=1 flat=B
+depth1 element add+remove in a task events=1 assigned=1 flat=B
+depth1 element fallback text added events=1 assigned=1 flat=B,#text
+depth1 element fallback cleared events=1 assigned=1 flat=
+depth1 element innermost fallback added events=1 assigned=1 flat=U
+depth1 element innermost fallback cleared events=1 assigned=1 flat=
+depth1 element add while out events=1 assigned=1 flat=I
+depth1 element back events=0 assigned=1 flat=I
+depth1 element forwarder renamed events=1 assigned=1 flat=
+depth1 element name back events=1 assigned=1 flat=I
+depth1 element forwarder removed events=1 assigned=0 flat=#text
+depth2 none start events=2 assigned=1 flat=
+depth2 none add events=1 assigned=1 flat=I
+depth2 none slot attr off events=1 assigned=1 flat=
+depth2 none slot attr on events=1 assigned=1 flat=I
+depth2 none remove events=1 assigned=1 flat=
+depth2 none add+remove in a task events=1 assigned=1 flat=
+depth2 none fallback text added events=1 assigned=1 flat=#text
+depth2 none fallback cleared events=1 assigned=1 flat=
+depth2 none innermost fallback added events=0 assigned=1 flat=
+depth2 none innermost fallback cleared events=0 assigned=1 flat=
+depth2 none add while out events=1 assigned=1 flat=I
+depth2 none back events=0 assigned=1 flat=I
+depth2 none forwarder renamed events=1 assigned=1 flat=
+depth2 none name back events=1 assigned=1 flat=I
+depth2 none forwarder removed events=1 assigned=0 flat=#text
+depth2 text start events=3 assigned=1 flat=#text
+depth2 text add events=1 assigned=1 flat=I
+depth2 text slot attr off events=1 assigned=1 flat=#text
+depth2 text slot attr on events=1 assigned=1 flat=I
+depth2 text remove events=1 assigned=1 flat=#text
+depth2 text add+remove in a task events=1 assigned=1 flat=#text
+depth2 text fallback text added events=1 assigned=1 flat=#text,#text
+depth2 text fallback cleared events=1 assigned=1 flat=
+depth2 text innermost fallback added events=0 assigned=1 flat=
+depth2 text innermost fallback cleared events=0 assigned=1 flat=
+depth2 text add while out events=1 assigned=1 flat=I
+depth2 text back events=0 assigned=1 flat=I
+depth2 text forwarder renamed events=1 assigned=1 flat=
+depth2 text name back events=1 assigned=1 flat=I
+depth2 text forwarder removed events=1 assigned=0 flat=#text
+depth2 element start events=3 assigned=1 flat=B
+depth2 element add events=1 assigned=1 flat=I
+depth2 element slot attr off events=1 assigned=1 flat=B
+depth2 element slot attr on events=1 assigned=1 flat=I
+depth2 element remove events=1 assigned=1 flat=B
+depth2 element add+remove in a task events=1 assigned=1 flat=B
+depth2 element fallback text added events=1 assigned=1 flat=B,#text
+depth2 element fallback cleared events=1 assigned=1 flat=
+depth2 element innermost fallback added events=0 assigned=1 flat=
+depth2 element innermost fallback cleared events=0 assigned=1 flat=
+depth2 element add while out events=1 assigned=1 flat=I
+depth2 element back events=0 assigned=1 flat=I
+depth2 element forwarder renamed events=1 assigned=1 flat=
+depth2 element name back events=1 assigned=1 flat=I
+depth2 element forwarder removed events=1 assigned=0 flat=#text

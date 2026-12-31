@@ -20,7 +20,7 @@ const entry: ContentEntry = {
     {
       icon: 'percent',
       title: 'Value',
-      text: 'While determinate, its value is value, from 0 to max. Without value, it is indeterminate and has none.',
+      text: 'With value, the indicator is determinate and reports that value, from 0 to max. Without value, it is indeterminate and reports none.',
     },
     {
       icon: 'motion_photos_off',

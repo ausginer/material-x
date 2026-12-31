@@ -1,0 +1,3 @@
+export function setup(project: any): void {
+  for (const k of ['siteBuildFailure','fixtureFailOutput','roadmapFailOutput','iconFailOutput','contentFailOutput','releaseFailOutput','excerptFailOutput','tilesFailOutput']) project.provide(k, null);
+}

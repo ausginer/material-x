@@ -4,9 +4,9 @@
   "private": true,
   "description": "Private Vite plugins for custom-element CSS and HTML assets",
   "files": [
-    "index.js",
-    "index.js.map",
-    "index.d.ts",
+    "*.js",
+    "*.js.map",
+    "*.d.ts",
     "css"
   ],
   "type": "module",
@@ -33,7 +33,6 @@
   "dependencies": {
     "@jridgewell/gen-mapping": "0.3.13",
     "@minify-html/node": "0.18.1",
-    "@ydinjs/vite-traits-plugin": "0.1.0",
     "lightningcss": "1.33.0",
     "oxfmt": "0.78.0",
     "sorcery": "1.0.0"

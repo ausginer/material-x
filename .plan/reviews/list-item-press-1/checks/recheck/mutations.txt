@@ -1,0 +1,90 @@
+The unit's rows against eight mutations of its source files, at f749967f7, run on
+2026-12-22 in slot q, one engine at a time:
+tests/list/list-item-actions.browser.test.ts and
+tests/list/sortable-list.browser.test.ts, with the names that match
+"with an action|with actions|press that moves|trailing space", 54 rows, of which
+WebKit skips the 4 of the access key.
+Unmutated in Chromium, tests/list, tests/chip and tests/core/animations, with the
+behavior, spec and Node rows: 19 files, 1598 passed.
+
+#### chromium
+unmutated: Tests  54 passed | 242 skipped (296)
+no end of the wave at the release: Tests  4 failed | 50 passed | 242 skipped (296)
+no test of detail: Tests  2 failed | 52 passed | 242 skipped (296)
+the browser's click not cancelled: Tests  4 failed | 50 passed | 242 skipped (296)
+the space without the test for actions: Tests  2 failed | 52 passed | 242 skipped (296)
+a script's click treated as a user's: Tests  2 failed | 52 passed | 242 skipped (296)
+the click not stopped: Tests  9 failed | 45 passed | 242 skipped (296)
+no click for the parent: Tests  8 failed | 46 passed | 242 skipped (296)
+the space without the slot's box: Tests  4 failed | 50 passed | 242 skipped (296)
+
+#### firefox
+unmutated: Tests  54 passed | 242 skipped (296)
+no end of the wave at the release: Tests  2 failed | 52 passed | 242 skipped (296)
+  fails in Chromium and not here: mx-list-link-item with actions and the pointer > should end its ripple after a press from its label to the action
+  fails in Chromium and not here: mx-list-link-item with actions and the pointer > should end its ripple after a press from its label to the trailing space
+no test of detail: Tests  2 failed | 52 passed | 242 skipped (296)
+the browser's click not cancelled: Tests  4 failed | 50 passed | 242 skipped (296)
+the space without the test for actions: Tests  2 failed | 52 passed | 242 skipped (296)
+a script's click treated as a user's: Tests  2 failed | 52 passed | 242 skipped (296)
+the click not stopped: Tests  9 failed | 45 passed | 242 skipped (296)
+no click for the parent: Tests  8 failed | 46 passed | 242 skipped (296)
+the space without the slot's box: Tests  4 failed | 50 passed | 242 skipped (296)
+
+#### webkit
+unmutated: Tests  50 passed | 246 skipped (296)
+no end of the wave at the release: Tests  4 failed | 46 passed | 246 skipped (296)
+no test of detail: Tests  50 passed | 246 skipped (296)
+  fails in Chromium and not here: mx-list-button-item with actions and the pointer > should fire its click on its access key with an element in actions
+  fails in Chromium and not here: mx-list-link-item with actions and the pointer > should fire its click on its access key with an element in actions
+the browser's click not cancelled: Tests  4 failed | 46 passed | 246 skipped (296)
+the space without the test for actions: Tests  2 failed | 48 passed | 246 skipped (296)
+a script's click treated as a user's: Tests  2 failed | 48 passed | 246 skipped (296)
+the click not stopped: Tests  9 failed | 41 passed | 246 skipped (296)
+no click for the parent: Tests  8 failed | 42 passed | 246 skipped (296)
+the space without the slot's box: Tests  4 failed | 46 passed | 246 skipped (296)
+
+#### The rows that fail in Chromium
+no end of the wave at the release:
+  mx-list-button-item with actions and the pointer > should end its ripple after a press from its label to the action
+  mx-list-button-item with actions and the pointer > should end its ripple after a press from its label to the trailing space
+  mx-list-link-item with actions and the pointer > should end its ripple after a press from its label to the action
+  mx-list-link-item with actions and the pointer > should end its ripple after a press from its label to the trailing space
+no test of detail:
+  mx-list-button-item with actions and the pointer > should fire its click on its access key with an element in actions
+  mx-list-link-item with actions and the pointer > should fire its click on its access key with an element in actions
+the browser's click not cancelled:
+  mx-list-button-item with actions and the pointer > should open the details whose summary holds the list on a press in its trailing space when the page lets the click be
+  mx-list-link-item with actions and the pointer > should open the details whose summary holds the list on a press in its trailing space when the page lets the click be
+  mx-list-button-item with actions and the pointer > should keep closed the details whose summary holds the list on a press in its trailing space when the list cancels the click
+  mx-list-link-item with actions and the pointer > should keep closed the details whose summary holds the list on a press in its trailing space when the list cancels the click
+the space without the test for actions:
+  mx-list-button-item with actions and the pointer > should fire its click on a press on the page's padding without actions
+  mx-list-link-item with actions and the pointer > should fire its click on a press on the page's padding without actions
+a script's click treated as a user's:
+  mx-list-button-item with actions and the pointer > should fire its click on a dispatched click with the detail of a press
+  mx-list-link-item with actions and the pointer > should fire its click on a dispatched click with the detail of a press
+the click not stopped:
+  mx-list-button-item with an action > should fire no click on a press in its trailing space
+  mx-list-link-item with an action > should fire no click on a press in its trailing space
+  mx-list-button-item with actions and the pointer > should give the click of a press in its trailing space to the list
+  mx-list-button-item with actions and the pointer > should give the click of a press in its gap between the actions to the list
+  mx-list-link-item with actions and the pointer > should give the click of a press in its trailing space to the list
+  mx-list-link-item with actions and the pointer > should give the click of a press in its gap between the actions to the list
+  a press that moves between an interactive item and its action > should fire no click on an mx-list-button-item on a press that starts on its label and ends on the other one
+  a press that moves between an interactive item and its action > should fire no click on an mx-list-button-item on a press that starts on its action and ends on the other one
+  a press that moves between an interactive item and its action > should fire no click on an mx-list-link-item on a press that starts on its action and ends on the other one
+no click for the parent:
+  mx-list-button-item with actions and the pointer > should give the click of a press in its trailing space to the list
+  mx-list-button-item with actions and the pointer > should give the click of a press in its gap between the actions to the list
+  mx-list-button-item with actions and the pointer > should give the list a click with the values of the press
+  mx-list-link-item with actions and the pointer > should give the list a click with the values of the press
+  mx-list-button-item with actions and the pointer > should open the details whose summary holds the list on a press in its trailing space when the page lets the click be
+  mx-list-link-item with actions and the pointer > should open the details whose summary holds the list on a press in its trailing space when the page lets the click be
+  mx-list-link-item with actions and the pointer > should give the click of a press in its trailing space to the list
+  mx-list-link-item with actions and the pointer > should give the click of a press in its gap between the actions to the list
+the space without the slot's box:
+  mx-list-button-item with actions and the pointer > should give the click of a press in its gap between the actions to the list
+  mx-list-button-item with actions and the pointer > should move no focus on a press in its gap between the actions
+  mx-list-link-item with actions and the pointer > should give the click of a press in its gap between the actions to the list
+  mx-list-link-item with actions and the pointer > should move no focus on a press in its gap between the actions

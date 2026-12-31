@@ -1,0 +1,73 @@
+Local runs at 86c31c30b on 2026-12-30, one engine at a time.
+zz-examples is the implementer's probe, spring-examples.browser.test.ts.txt. It ran in packages/core/tests/utils/ and was removed.
+
+== typecheck of core, with zz-examples
+tsrs -p tsconfig.json --noEmit
+exit 0
+
+== chromium: zz-examples, spring.browser
+vitest run -c vitest.config.ts tests/utils/zz-examples.browser.test.ts tests/utils/spring.browser.test.ts
+Testing types with tsc and vue-tsc is an experimental feature.
+Breaking changes might not follow SemVer, please pin Vitest's version when using it.
+
+ RUN  v5.1.0 /workspaces/worktrees/d/packages/core
+
+
+ Test Files  2 passed (2)
+      Tests  76 passed (76)
+Type Errors  no errors
+   Start at  19:01:00
+   Duration  3.38s (worker 57%, tests 27%, setup 14%, import 2%)
+
+exit 0
+
+== firefox: zz-examples, spring.browser
+vitest run -c vitest.config.ts tests/utils/zz-examples.browser.test.ts tests/utils/spring.browser.test.ts
+Testing types with tsc and vue-tsc is an experimental feature.
+Breaking changes might not follow SemVer, please pin Vitest's version when using it.
+
+ RUN  v5.1.0 /workspaces/worktrees/d/packages/core
+
+
+ Test Files  2 passed (2)
+      Tests  75 passed | 1 skipped (76)
+Type Errors  no errors
+   Start at  19:01:06
+   Duration  7.39s (worker 46%, tests 39%, setup 12%, import 3%)
+
+exit 0
+
+== webkit: zz-examples, spring.browser
+vitest run -c vitest.config.ts tests/utils/zz-examples.browser.test.ts tests/utils/spring.browser.test.ts
+Testing types with tsc and vue-tsc is an experimental feature.
+Breaking changes might not follow SemVer, please pin Vitest's version when using it.
+
+ RUN  v5.1.0 /workspaces/worktrees/d/packages/core
+
+
+ Test Files  2 passed (2)
+      Tests  75 passed | 1 skipped (76)
+Type Errors  no errors
+   Start at  19:01:17
+   Duration  3.93s (worker 55%, tests 29%, setup 13%, import 2%)
+
+exit 0
+
+== same-program.mjs, against b0bb76cc5 and then 47e153c14
+the sources are equal: false
+a comment is left: false
+without comments, base and head are equal: true
+without comments, base and the head with 0.002 changed to 0.003 are equal: false
+the sources are equal: false
+a comment is left: false
+without comments, base and head are equal: true
+without comments, base and the head with 0.002 changed to 0.003 are equal: false
+
+== scripts
+quotations in spring-trial.md: 40, missing from spring.ts: 0
+each example is in the probe word for word: true, true
+the hover is equal to checks/spring-hover.txt: true
+
+== typedoc, the last line
+[warning] Found 0 errors and 10 warnings
+a warning names spring: false

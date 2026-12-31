@@ -11,7 +11,6 @@ import {
   type FocusForwarding,
   useFocusForwarding,
 } from '../core/traits/focus-forwarding.ts';
-import { nativeElements } from '../core/utils/nativeElements.ts';
 import {
   useARIAReferences,
   withoutReferences,
@@ -23,6 +22,7 @@ import defaultStyles from './styles/default/main.css.ts' with { type: 'css' };
 import extendedStyles from './styles/extended/main.css.ts' with { type: 'css' };
 import sizeStyles from './styles/size/main.css.ts' with { type: 'css' };
 import tonalStyles from './styles/tonal/main.css.ts' with { type: 'css' };
+import './unfold.runtime.ts';
 
 export type FABCSSProperties = Readonly<{
   '--md-fab-container-height'?: string;
@@ -79,7 +79,6 @@ export function useFABBehavior(
   useARIAReferences(host, [target], [target]);
 
   useFocusForwarding(host, target);
-  nativeElements.set(host, target);
 
   useRipple(host, ripple, target);
 
@@ -92,7 +91,7 @@ export function useFABBehavior(
         'extended',
         newValue === 'open' || newValue === 'closed',
       );
-      toggleState(innards, 'open', newValue === 'open');
+      toggleState(innards, 'expanded', newValue === 'open');
     },
     color: (oldValue, newValue) => switchState(innards, oldValue, newValue),
     size: (oldValue, newValue) => switchState(innards, oldValue, newValue),

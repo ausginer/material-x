@@ -1,0 +1,23 @@
+
+import { serveSite } from './tests/support/serve.ts';
+import { DIST, launchBrowser, openPage, waitForChrome, listPages } from './tests/support/site.ts';
+const [b,s]=await Promise.all([launchBrowser(),serveSite(DIST)]);
+let blocks=0, bad:string[]=[];
+const paths=(await listPages()).filter(p=>/^(index|get-started|components\/.+\/|spec\/index|spec\/components\/(buttons|navigation-rail)\/|spec\/styles\/typography\/)/.test(p));
+for (const width of [1280,400]) for (const p of paths){
+  const page=await openPage(b,{viewport:{width,height:900}}); await page.goto(s.url+p.replace(/index\.html$/,'')); await waitForChrome(page);
+  if(p.startsWith('spec/')&&p!=='spec/index.html'){ await page.locator('mx-switch-button[value="markdown"]').click(); await page.waitForFunction(()=>document.querySelector('.spec-markdown code')!.textContent!==''); }
+  const r=await page.evaluate(()=>{ const out:any[]=[]; for(const t of document.querySelectorAll('mx-tab')) {}
+    for(const code of document.querySelectorAll<HTMLElement>('main pre code')){ if(!code.querySelector('[class^=syntax-]'))continue;
+      const read=()=>{const texts=[];const w=document.createTreeWalker(code,4);const rows:string[]=[];let n;const rg=document.createRange();while((n=w.nextNode())){const len=n.textContent!.length;for(let i=0;i<len;i++){rg.setStart(n,i);rg.setEnd(n,i+1);const q=rg.getBoundingClientRect();rows.push(/\s/.test(n.textContent![i]!)?null as any:[q.left,q.top] as any)}}return rows};
+      if(!code.getClientRects().length||!code.offsetParent) { out.push(null); continue; }
+      const html=code.innerHTML; const h1=code.getBoundingClientRect().height; const cp=getComputedStyle(code); const st=new Set([...code.querySelectorAll('span')].map(e=>{const c=getComputedStyle(e);return [c.fontWeight,c.fontStyle,c.fontSize,c.fontFamily,c.backgroundColor,c.textDecorationLine].join('|')}));
+      const long=code.textContent!.length>40000; const a=long?[h1+'']:read(); const sel=getSelection()!; sel.selectAllChildren(code); const s1=sel.toString(); code.textContent=code.textContent; const z=long?[code.getBoundingClientRect().height+'']:read(); sel.selectAllChildren(code); const s2=sel.toString(); sel.removeAllRanges(); code.innerHTML=html;
+      let d=0; for(let i=0;i<Math.max(a.length,z.length);i++) {const u:any=a[i],v:any=z[i]; if(!u&&!v) continue; if(typeof u==='string'?u!==v:(!u||!v||Math.abs(u[0]-v[0])>1||Math.abs(u[1]-v[1])>1)) d++;}
+      out.push({chars:a.length,d,sel:s1===s2,styles:st.size}); }
+    return out; });
+  for(const x of r){ if(!x) continue; blocks++; if(x.d||!x.sel||x.styles!==1) bad.push(width+' '+p+' '+JSON.stringify(x)); }
+  await page.context().close();
+}
+console.log(process.env.SITE_ENGINE??'chromium','visible blocks',blocks,'differences',bad.length); console.log(bad.slice(0,15).join('\n'));
+await b.close(); await s.close();

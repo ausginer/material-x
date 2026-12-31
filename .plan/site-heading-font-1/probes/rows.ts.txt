@@ -1,0 +1,24 @@
+/**
+ * The line of the rows FN2 and FN7 in the pinned file and in their fallback.
+ * Usage: node rows.ts <repo> <pinned file>
+ */
+import { readFile } from 'node:fs/promises';
+import { createRequire } from 'node:module';
+const [, , repo, pinned] = process.argv;
+const pw = createRequire(repo + '/packages/site/package.json')('playwright');
+const font = (await readFile(pinned)).toString('base64');
+for (const engine of ['chromium', 'firefox', 'webkit']) {
+  const browser = await pw[engine].launch(); const page = await browser.newPage();
+  await page.setContent(`<style>@font-face{font-family:"Roboto Flex";font-weight:680;font-stretch:112%;src:url(data:font/woff2;base64,${font})}</style>`);
+  console.log(engine, JSON.stringify(await page.evaluate(async () => {
+    const out: any = {};
+    await document.fonts.load('680 16px "Roboto Flex"');
+    for (const font of ['680 100px "Roboto Flex"', '1000 100px "Roboto Flex"', '680 100px Arial, Helvetica, sans-serif', '1000 100px Arial, Helvetica, sans-serif']) {
+      const line = document.createElement('span'); line.textContent = 'Material 3 Expressive, components';
+      line.style.cssText = `position:absolute;white-space:nowrap;letter-spacing:0;font:${font}`; document.body.append(line);
+      out[font] = line.getBoundingClientRect().width; line.remove();
+    }
+    return out;
+  })));
+  await browser.close();
+}

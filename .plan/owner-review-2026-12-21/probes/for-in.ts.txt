@@ -1,0 +1,32 @@
+// for…in against Object.keys and Object.entries, over one form of object in
+// each process: node for-in.ts literal|assigned|dictionary <keys>
+const [form, count] = [process.argv[2]!, Number(process.argv[3])];
+const N = 300_000;
+type R = Record<string, number>;
+const names = Array.from({ length: count }, (_, i) => 'key' + i);
+const literal = new Function('shift', 'return {' + names.map((n, i) => n + ': ' + i + ' + shift').join(', ') + '}') as (shift: number) => R;
+const make = (shift: number): R => {
+  if (form === 'literal') return literal(shift);
+  const o: R = {};
+  if (form === 'dictionary') o['first'] = 0;
+  names.forEach((n, i) => { o[n] = i + shift; });
+  // Deleting a key that isn't the last makes V8 keep the object as a dictionary.
+  if (form === 'dictionary') delete o['first'];
+  return o;
+};
+let sink = 0;
+const runs: ReadonlyArray<readonly [string, (o: R) => void]> = [
+  ['for…in', (o) => { for (const k in o) sink += o[k]!; }],
+  ['Object.keys', (o) => { for (const k of Object.keys(o)) sink += o[k]!; }],
+  ['Object.entries', (o) => { for (const [, v] of Object.entries(o)) sink += v; }],
+];
+const objects = Array.from({ length: 16 }, (_, i) => make(i));
+const times = runs.map(() => [] as number[]);
+for (let round = 0; round < 15; round++)
+  runs.forEach(([, run], r) => {
+    const t = performance.now();
+    for (let i = 0; i < N; i++) run(objects[i & 15]!);
+    times[r]!.push(((performance.now() - t) * 1e6) / N);
+  });
+console.log(form.padEnd(11), String(count).padStart(2) + ' keys', ...runs.map(([n], r) => (n + ' ' + times[r]!.sort((a, b) => a - b)[7]!.toFixed(0) + ' ns').padEnd(24)));
+if (sink === 0) throw new Error('nothing was read');

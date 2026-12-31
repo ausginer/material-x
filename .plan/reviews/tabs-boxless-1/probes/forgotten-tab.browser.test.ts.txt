@@ -1,0 +1,55 @@
+import { it } from 'vitest';
+import { nextFrame, setReducedMotion } from '../browser.ts';
+import { createTabs, indicatorOf, select, type TabsOptions } from './tabs.fixtures.ts';
+const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
+type Fx = { tabs: HTMLElement; items: readonly HTMLElement[]; other: Awaited<ReturnType<typeof createTabs>>; host: HTMLElement; details: HTMLDetailsElement };
+const frames = async (n: number) => { for (let i = 0; i < n; i++) await nextFrame(); };
+const anims = (x: HTMLElement) => x.shadowRoot!.getAnimations().filter((a) => (a.effect as KeyframeEffect).target === indicatorOf(x));
+const box = (x: HTMLElement) => indicatorOf(x).getBoundingClientRect();
+async function setup(o: TabsOptions, wrap?: 'details' | 'div'): Promise<Fx> {
+  document.body.replaceChildren(); window.scrollTo(0, 0);
+  const other = await createTabs({ ...o, labels: ['Alpha', 'Beta'], selected: 0 });
+  other.tabs.style.marginInlineStart = '300px';
+  const { tabs, items } = await createTabs({ ...o, width: 800, selected: 2 });
+  tabs.style.marginInlineStart = '200px';
+  const host = document.createElement('div'); document.body.append(host);
+  const details = document.createElement('details'); details.open = true; document.body.append(details);
+  if (wrap === 'details') details.append(tabs); if (wrap === 'div') host.append(tabs);
+  await frames(3);
+  return { tabs, items, other, host, details };
+}
+// Per frame: shift and width difference from the place at the end, and animations.
+async function trace(x: HTMLElement): Promise<string> {
+  const raw: [number, number, number][] = [];
+  const read = () => { const b = box(x); raw.push([b.left, b.width, anims(x).length]); };
+  read(); const end = performance.now() + 450; do { await nextFrame(); read(); } while (performance.now() < end);
+  await wait(50); const r = box(x);
+  const bad = raw.filter(([l, w, a]) => Math.abs(l - r.left) > 0.01 || Math.abs(w - r.width) > 0.01 || a > 0);
+  const [l, w, a] = raw[0]!;
+  return bad.length === 0 ? 'in place' : 'MOVES ' + bad.length + ' frames, first ' + (l - r.left).toFixed(1) + '/' + (w - r.width).toFixed(1) + ' anim ' + a;
+}
+
+const read = (x: HTMLElement) => { const b = box(x); return [b.left, anims(x).length] as const; };
+it('gap', { timeout: 200_000 }, async () => {
+  const out: string[] = [];
+  const steps: Record<string, (f: Fx) => void> = {
+    'c removed (the row)': (f) => { f.items[2]!.remove(); },
+    'c moved into a hidden set': (f) => { f.other.tabs.style.display = 'none'; f.other.tabs.append(f.items[2]!); },
+    'c moved into a visible set': (f) => { f.other.tabs.append(f.items[2]!); },
+    'c replaced by a new tab': (f) => { const n = document.createElement(f.items[2]!.localName); n.textContent = 'New'; f.items[2]!.replaceWith(n); },
+    'c removed, a new tab added last': (f) => { f.items[2]!.remove(); const n = document.createElement(f.items[3]!.localName); n.textContent = 'New'; f.items[3]!.after(n); },
+    'c removed, a new tab added first': (f) => { f.items[2]!.remove(); const n = document.createElement(f.items[0]!.localName); n.textContent = 'New'; f.items[3]!.before(n); },
+    'c hidden, a new tab added before the last': (f) => { f.items[2]!.style.display = 'none'; const n = document.createElement(f.items[0]!.localName); n.textContent = 'New'; f.items[3]!.before(n); },
+  };
+  for (const kind of ['tabs', 'link-tabs'] as const) for (const [name, step] of Object.entries(steps)) for (const motion of ['none', 'running'] as const) {
+    const f = await setup({ kind, layout: 'scrollable' }); const b = f.items[1]!;
+    if (motion === 'running') { select(f.items, f.items[0]!); await wait(500); select(f.items, b); await frames(4); }
+    select(f.items, f.items[2]!); if (motion === 'none') await wait(500);
+    step(f); select(f.items, b);
+    const raw = [read(b)]; for (let i = 0; i < 24; i++) { await nextFrame(); raw.push(read(b)); }
+    await wait(300); const rest = box(b).left;
+    const bad = raw.filter(([l, a]) => Math.abs(l - rest) > 0.01 || a > 0);
+    out.push([kind, name, 'earlier motion ' + motion, bad.length ? 'MOVES ' + bad.length + ' frames, from ' + (raw[0]![0] - rest).toFixed(1) + ' anim ' + raw[0]![1] : 'in place'].join(' | '));
+  }
+  const e = new Error('PROBE'); e.stack = 'PROBE\n' + out.join('\n') + '\nEND'; throw e;
+});

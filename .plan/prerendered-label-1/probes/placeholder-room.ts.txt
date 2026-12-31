@@ -1,0 +1,55 @@
+// The room that a placeholder of one space takes in an empty control whose
+// size follows its content, for each way to take that room away, beside a
+// control without a placeholder.
+//
+// node placeholder-room.ts
+import { chromium, firefox, webkit } from 'playwright';
+
+const WAYS: Readonly<Record<string, string>> = {
+  'the space alone': '',
+  'font-size: 0': 'font-size:0',
+  'font-size: 0; line-height: 0': 'font-size:0;line-height:0',
+  'letter-spacing: -1em': 'letter-spacing:-1em',
+  'word-spacing: -1em': 'word-spacing:-1em',
+  'white-space: normal': 'white-space:normal',
+  'white-space-collapse: collapse': 'white-space-collapse:collapse',
+  'position: absolute': 'position:absolute',
+  'inline-size: 0; overflow: hidden': 'inline-size:0;overflow:hidden',
+};
+
+for (const [name, type] of Object.entries({ chromium, firefox, webkit })) {
+  const browser = await type.launch();
+  const page = await browser.newPage();
+  await page.setContent('<!doctype html><style>.c{all:unset;field-sizing:content;font:16px/24px sans-serif;letter-spacing:.5px;min-block-size:1lh;min-inline-size:0;inline-size:100%}textarea.c{white-space:pre-wrap;overflow-wrap:break-word}.g{display:inline-grid;inline-size:max-content}</style><main></main>');
+  for (const tag of ['input', 'textarea']) {
+    const rows = await page.evaluate(([tag, ways]) => {
+      const main = document.querySelector('main')!;
+      const read = (css: string | null) => {
+        const id = 'w' + Math.random().toString(36).slice(2);
+        const style = document.createElement('style');
+        style.textContent = css === null ? '' : '#' + id + '::placeholder{' + css + '}';
+        const out = ['max-content', '300px'].map((size) => {
+          const box = document.createElement('div');
+          box.className = 'g';
+          box.style.inlineSize = size;
+          const c = document.createElement(tag as string) as HTMLInputElement;
+          c.className = 'c';
+          c.id = id;
+          if (tag === 'textarea') c.setAttribute('rows', '1');
+          if (css !== null) c.setAttribute('placeholder', ' ');
+          box.append(style, c);
+          main.append(box);
+          const r = c.getBoundingClientRect();
+          const text = [r.width, r.height, c.scrollHeight].map((n) => Math.round(n * 100) / 100).join(' x ');
+          box.remove();
+          return text;
+        });
+        return out.join('  |  ');
+      };
+      return [['no placeholder', read(null)], ...Object.entries(ways as Record<string, string>).map(([k, v]) => [k, read(v)])];
+    }, [tag, WAYS] as const);
+    for (const [way, value] of rows) console.log(name.padEnd(9), tag.padEnd(9), String(way).padEnd(34), value);
+  }
+  console.log(name, browser.version());
+  await browser.close();
+}

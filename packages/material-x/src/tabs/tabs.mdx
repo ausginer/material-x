@@ -89,7 +89,7 @@ The page owns `selected`. Neither the container nor a tab changes it: a tab fire
 
 <Source code={selectionSnippet} language="js" />
 
-When the page moves `selected` from one tab to another, the indicator moves from the former tab to the new one, and a scrollable bar scrolls until the new tab is in view.
+When the page moves `selected` from one tab to another, the indicator moves from the former tab to the new one, and a scrollable bar scrolls until the new tab is in view. A scrollable bar also starts with its selected tab in view.
 
 ## Panels
 
@@ -129,7 +129,7 @@ Link tabs lead to destinations. For the sections of one page, the page sets `ari
 
 ## Playground
 
-<LinkTo kind="Tabs" story="Playground">
+<LinkTo kind="Navigation/Tabs" story="Playground">
   Playground
 </LinkTo>
 
@@ -145,9 +145,10 @@ Link tabs lead to destinations. For the sections of one page, the page sets `ari
 
 - **Names:** name the container with `aria-label`, or with `aria-labelledby` that references a heading of the page. Name a tab that shows only an icon with `aria-label`.
 - **Tabs:** each tab of an `mx-tabs` is a tab, named by its label and its badge, selected or not, which controls its panel. Each panel is a tab panel, named by its tab.
+- **In an element of your own** that has the tabs in its shadow tree and passes the page's panels on through a `<slot>`, a tab doesn't name its panel in Safari. Name such a panel with `aria-label`.
 - **Link tabs:** the container is a `navigation` landmark, each tab a link, and the current one has `aria-current`.
 - **Keyboard:** the set takes one tab stop, the selected tab. ArrowLeft and ArrowRight move focus between the tabs, mirrored in right-to-left text, and wrap. Home and End reach the first and the last tab. A tab with `hidden` is skipped. Focus that moves selects nothing: Enter or Space on an `mx-tab` fires `click`. Enter on an `mx-link-tab` follows the link, and Space doesn't, as for every link.
-- **Selection** shows through the indicator, which forced colors draw in a system colour, with the divider.
+- **Selection** shows through the indicator, which forced colors draw in a system color, with the divider.
 
 <Source code={iconOnlySnippet} language="html" />
 
@@ -164,7 +165,7 @@ Link tabs lead to destinations. For the sections of one page, the page sets `ari
 
 ## Theming
 
-Uses Material 3 Expressive primary and secondary navigation tab tokens and works with the global Storybook light/dark theme toggle. `--md-tabs-container-color` on a container colours its bar.
+Uses Material 3 Expressive primary and secondary navigation tab tokens and works with the global Storybook light/dark theme toggle. `--md-tabs-container-color` on a container colors its bar.
 
 <Source code={colorSnippet} language="css" />
 

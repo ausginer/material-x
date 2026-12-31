@@ -1,0 +1,35 @@
+import { afterEach, it, vi } from 'vitest';
+import { commands, server, userEvent } from 'vitest/browser';
+import '../src/fab-menu/fab-menu.ts';
+import '../src/fab-menu/fab-menu-item.ts';
+import '../src/icon/icon.ts';
+import { nextFrame } from './browser.ts';
+/* Which keys act at the FAB of mx-fab-menu while it has the focus only for the click of an item. */
+type Steps = Array<[string, string, number]>;
+const keys = (commands as any).timedKeys as (steps: Steps) => Promise<void>;
+const wait = async (ms: number) => await new Promise((r) => { setTimeout(r, ms); });
+const $ = (s: string): any => document.querySelector(s);
+const act = () => { const e = document.activeElement; return e ? e.localName + (e.id ? '#' + e.id : '') : null; };
+const out = (n: string, v: unknown) => console.log('PROBE ' + server.browser + ' ' + n + ' | ' + JSON.stringify(v));
+const held = (key: string): Steps => [['down', key, 500], ...Array.from({ length: 15 }, (): [string, string, number] => ['down', key, 33]), ['up', key, 0]];
+const once = (key: string): Steps => [['down', key, 40], ['up', key, 0]];
+let ends = new AbortController();
+afterEach(() => { vi.useRealTimers(); ends.abort(); });
+async function setUp(mode: string, busy: number) {
+  ends.abort(); ends = new AbortController();
+  document.body.innerHTML = '<div style="position:fixed;right:20px;bottom:20px"><mx-fab-menu id="m" aria-label="M"><mx-icon slot="icon">add</mx-icon><mx-fab-menu-item id="a">One</mx-fab-menu-item><mx-fab-menu-item id="z">Two</mx-fab-menu-item></mx-fab-menu></div><dialog id="d"><button id="ok">OK</button></dialog>';
+  await nextFrame(); await nextFrame();
+  const fab = $('#m').shadowRoot.querySelector('.fab'); const n = { item: 0, fab: 0, toggles: 0 };
+  fab.click(); await wait(700); const isOpen = () => $('#m').matches(':state(open)');
+  fab.addEventListener('click', () => n.fab++); $('#m').shadowRoot.querySelector('.popover').addEventListener('beforetoggle', () => n.toggles++);
+  $('#a').addEventListener('click', (e: Event) => { n.item++; if (mode === 'canceled') e.preventDefault(); if (mode === 'stopped') e.stopPropagation(); const end = performance.now() + busy; while (performance.now() < end); });
+  $('#a').focus(); return { n, isOpen, end: () => ({ ...n, open: isOpen(), act: act() }) };
+}
+const show = (k: string) => (k === ' ' ? 'Space' : k);
+it('F1 held', async () => { for (const key of ['Enter', ' ']) for (const mode of ['canceled', 'stopped', 'plain']) for (const busy of [0, 50, 100]) for (let i = 0; i < 2; i++) { const s = await setUp(mode, busy); await keys(held(key)); await wait(300 + busy); out('F1 ' + show(key) + ' held, click ' + mode + ', busy ' + busy + ' #' + i, s.end()); } }, 300000);
+it('F2 a keydown listener clicks the item', async () => { for (const key of ['Enter', ' ', 'r']) for (const how of ['on the item', 'capture on the document', 'capture, stopped', 'passive']) for (const steps of ['once', 'held']) { const s = await setUp('canceled', steps === 'held' ? 50 : 0); const go = (e: KeyboardEvent) => { if (e.key !== key || (steps === 'once' && e.repeat)) return; if (how.endsWith('stopped')) e.stopPropagation(); $('#a').click(); }; (how.startsWith('capture') ? document : $('#a')).addEventListener('keydown', go, { signal: ends.signal, capture: how.startsWith('capture'), passive: how === 'passive' }); await keys(steps === 'held' ? held(key) : once(key)); await wait(300); out('F2 ' + show(key) + ' ' + steps + ', listener ' + how, s.end()); } }, 300000);
+it('F3 a key while the listener runs', async () => { for (const mode of ['canceled', 'plain']) for (const key of ['Enter', ' ', 'Tab', 'Escape']) { const s = await setUp(mode, 200); await keys([...once('Enter'), ['down', key, 30], ['up', key, 0]]); await wait(700); out('F3 Enter, click ' + mode + ', busy 200, then ' + show(key), s.end()); } }, 60000);
+it('F4 dialogs', async () => { for (const mode of ['canceled', 'plain']) for (const later of [false, true]) { const s = await setUp(mode, 0); $('#a').addEventListener('click', () => { if (later) setTimeout(() => $('#d').showModal()); else $('#d').showModal(); }); await userEvent.keyboard('{Enter}'); await wait(300); const dialog = $('#d').open; await userEvent.keyboard('{Escape}'); await wait(500); out('F4 Enter, click ' + mode + ', dialog ' + (later ? 'in a task' : 'at once'), { dialog, ...s.end() }); } }, 60000);
+it('F5 after an ordinary click', async () => { const s = await setUp('plain', 0); await userEvent.keyboard('{Enter}'); await wait(500); const closed = s.end(); await userEvent.keyboard('{Enter}'); await wait(500); out('F5 Enter, wait, Enter', { closed, then: s.end() }); }, 60000);
+const fake = () => vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] });
+it('F6 no task of the click has run', async () => { for (const mode of ['canceled', 'stopped', 'plain']) for (const next of ['a repeat', 'Enter', 'Escape']) { const s = await setUp(mode, 0); fake(); await userEvent.keyboard('{Enter>}'); if (next !== 'a repeat') await userEvent.keyboard('{/Enter}'); await userEvent.keyboard(next === 'Escape' ? '{Escape}' : '{Enter>}'); await userEvent.keyboard('{/Enter}'); const r = s.end(); vi.useRealTimers(); out('F6 click ' + mode + ', then ' + next, r); } }, 60000);

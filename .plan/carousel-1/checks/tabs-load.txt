@@ -1,0 +1,41 @@
+Read 2026-12-26 on `material-x/carousel-1` at 7892a566e, with probes/tabs-load.mjs, over a copy of
+the site that the implementer's build wrote, one engine at a time, at 320x800, with the load at 32
+to 58. The sources of the tabs, the rail and useShadowDOM run as main's at b0bb76cc5 do.
+
+== chromium 158.0.8127.18
+mx-tabs of six tabs, containers first, before the upgrade > after it: 60 > 0 > 0
+mx-tabs of six tabs, items first, before the upgrade > after it: 60 > 0 > 0
+mx-link-tabs at #accessibility, prerendered (100 roots in the file as served): 107 of 113px of "Accessibility" out of view, the bar at 0
+  selected again by the page: 0 of 113px of "Accessibility" out of view, the bar at 107
+mx-tabs with the last of six tabs selected in the HTML, prerendered (87 roots in the file as served): 60 of 60px of "npm" out of view, the bar at 0
+  selected again by the page: 0 of 60px of "npm" out of view, the bar at 145
+mx-link-tabs at #accessibility, without roots (0 roots in the file as served): 107 of 113px of "Accessibility" out of view, the bar at 0
+  selected again by the page: 0 of 113px of "Accessibility" out of view, the bar at 107
+mx-tabs with the last of six tabs selected in the HTML, without roots (0 roots in the file as served): 60 of 60px of "npm" out of view, the bar at 0
+  selected again by the page: 0 of 60px of "npm" out of view, the bar at 145
+320x800: mx-carousel, its host on 2 pages (components/, components/carousel/)
+320x800: mx-link-tabs, its div.bar on 30 pages
+1280x260: mx-navigation-rail, its host on 32 pages
+1280x260: mx-carousel, its host on 2 pages (components/, components/carousel/)
+== firefox 159.0
+mx-tabs of six tabs, containers first, before the upgrade > after it: 60 > 0 > 0
+mx-tabs of six tabs, items first, before the upgrade > after it: 60 > 0 > 0
+mx-link-tabs at #accessibility, prerendered (100 roots in the file as served): 107 of 113px of "Accessibility" out of view, the bar at 0
+  selected again by the page: 0 of 113px of "Accessibility" out of view, the bar at 107
+mx-tabs with the last of six tabs selected in the HTML, prerendered (87 roots in the file as served): 60 of 60px of "npm" out of view, the bar at 0
+  selected again by the page: 0 of 60px of "npm" out of view, the bar at 145
+mx-link-tabs at #accessibility, without roots (0 roots in the file as served): 107 of 113px of "Accessibility" out of view, the bar at 0
+  selected again by the page: 0 of 113px of "Accessibility" out of view, the bar at 107
+mx-tabs with the last of six tabs selected in the HTML, without roots (0 roots in the file as served): 60 of 60px of "npm" out of view, the bar at 0
+  selected again by the page: 0 of 60px of "npm" out of view, the bar at 145
+== webkit 27.2
+mx-tabs of six tabs, containers first, before the upgrade > after it: 60 > 0 > 0
+mx-tabs of six tabs, items first, before the upgrade > after it: 60 > 0 > 0
+mx-link-tabs at #accessibility, prerendered (100 roots in the file as served): 107 of 113px of "Accessibility" out of view, the bar at 0
+  selected again by the page: 0 of 113px of "Accessibility" out of view, the bar at 107
+mx-tabs with the last of six tabs selected in the HTML, prerendered (87 roots in the file as served): 60 of 60px of "npm" out of view, the bar at 0
+  selected again by the page: 0 of 60px of "npm" out of view, the bar at 145
+mx-link-tabs at #accessibility, without roots (0 roots in the file as served): 107 of 113px of "Accessibility" out of view, the bar at 0
+  selected again by the page: 0 of 113px of "Accessibility" out of view, the bar at 107
+mx-tabs with the last of six tabs selected in the HTML, without roots (0 roots in the file as served): 60 of 60px of "npm" out of view, the bar at 0
+  selected again by the page: 0 of 60px of "npm" out of view, the bar at 145

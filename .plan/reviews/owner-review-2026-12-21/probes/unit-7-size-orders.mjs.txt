@@ -1,0 +1,10 @@
+
+import {createRequire} from 'node:module'; import {brotliCompressSync,constants} from 'node:zlib'; import {writeFileSync,readFileSync} from 'node:fs';
+const [root,n]=process.argv.slice(2); const req=createRequire(root+'/packages/size-limit-preset-rolldown/package.json');
+const {rolldown}=await import(req.resolve('rolldown')); const mx=root+'/packages/material-x/';
+const lines=readFileSync(mx+'node_modules/.cache/size-limit/complete.js','utf8').trim().split('\n');
+let seed=7; const rnd=()=>(seed=(seed*1103515245+12345)&0x7fffffff)/0x7fffffff; const res=[];
+for(let k=0;k<+n;k++){ const l=[...lines]; if(k)for(let i=l.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[l[i],l[j]]=[l[j],l[i]];}
+ const e=mx+'node_modules/.cache/size-limit/order.js'; writeFileSync(e,l.join('\n')); const b=await rolldown({input:[e],platform:'neutral',logLevel:'silent'}); const {output}=await b.generate({format:'es',minify:true});
+ const buf=Buffer.from(output[0].code); res.push([buf.length,brotliCompressSync(buf,{params:{[constants.BROTLI_PARAM_QUALITY]:11}}).length]); }
+console.log(JSON.stringify(res));

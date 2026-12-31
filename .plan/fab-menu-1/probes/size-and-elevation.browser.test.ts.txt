@@ -1,0 +1,45 @@
+import { it } from 'vitest';
+import { commands, server } from 'vitest/browser';
+import '../src/fab/fab.ts';
+import '../src/icon/icon.ts';
+import { centreOf, nextFrame } from './browser.ts';
+
+/* A size that moves while a registered custom property of the same element moves. */
+const out = (id: string, value: unknown) => { console.log('PROBE ' + server.browser + ' ' + id + ' ' + JSON.stringify(value)); };
+const wait = async (ms: number) => await new Promise((r) => { setTimeout(r, ms); });
+const r1 = (v: number) => Math.round(v * 10) / 10;
+CSS.registerProperty({ name: '--lvl', syntax: '<number>', inherits: true, initialValue: '0' });
+CSS.registerProperty({ name: '--side', syntax: '<length>', inherits: false, initialValue: '0px' });
+
+/* [name, the rules of .b at rest and of .on .b]. The width goes from 96 to 56 in 400 ms, linear, and is read after 120 ms. */
+const L = '--lvl 400ms linear';
+const PAGE: ReadonlyArray<readonly [string, string, string]> = [
+  ['padding of two values by var, one constant, no level', 'padding:10px calc(var(--w) / 2);transition:padding 400ms linear', ''],
+  ['the same, with the level', 'padding:10px calc(var(--w) / 2);--lvl:1;transition:padding 400ms linear,' + L, '--lvl:4'],
+  ['both values move', 'padding:calc(var(--w) / 2) calc(var(--w) / 2);--lvl:1;transition:padding 400ms linear,' + L, '--lvl:4'],
+  ['both values move, and another declaration by var is constant', 'padding:calc(var(--w) / 2) calc(var(--w) / 2);border-radius:var(--c);--lvl:1;transition:padding 400ms linear,' + L, '--lvl:4'],
+  ['logical longhands', 'padding:0;padding-inline-start:calc(var(--w) / 2);padding-inline-end:calc(var(--w) / 2);--lvl:1;transition:padding-inline-start 400ms linear,padding-inline-end 400ms linear,' + L, '--lvl:4'],
+  ['inline-size', 'padding:0;inline-size:var(--w);height:20px;--lvl:1;transition:inline-size 400ms linear,' + L, '--lvl:4'],
+  ['literal values', 'padding:10px 48px;--lvl:1;transition:padding 400ms linear,' + L, 'padding:10px 28px;--lvl:4'],
+  ['the level with no transition', 'padding:10px calc(var(--w) / 2);--lvl:1;transition:padding 400ms linear', '--lvl:4'],
+  ['the level on the parent', 'padding:10px calc(var(--w) / 2);transition:padding 400ms linear', 'PARENT'],
+  ['the size by a registered property that moves', '--side:calc(var(--w) / 2);padding:10px var(--side);--lvl:1;transition:--side 400ms linear,' + L, '--lvl:4'],
+];
+it('page', async () => {
+  for (const [name, rest, on] of PAGE) {
+    document.body.innerHTML = '<style>.r{--w:96px;--c:4px;display:flex;' + (on === 'PARENT' ? '--lvl:1;transition:' + L : '') + '} .r.on{--w:56px;' + (on === 'PARENT' ? '--lvl:4' : '') + '} .b{border:0;' + rest + '} .on .b{' + (on === 'PARENT' ? '' : on) + '}</style><div class="r"><button class="b"></button></div>';
+    const b = document.querySelector('.b')!; const w = () => r1(b.getBoundingClientRect().width); await wait(100); const from = w(); document.querySelector('.r')!.classList.add('on'); await wait(120); const mid = w(); await wait(400);
+    out('page | ' + name, { from, mid, end: w() });
+  }
+}, 30000);
+/* Each frame: ms, the width, one inline padding, the gap, the level. */
+it('extended mx-fab', async () => {
+  for (const size of ['regular', 'medium', 'large']) for (const to of ['open', 'closed']) for (const way of ['the pointer is away', 'the pointer arrives']) {
+    await commands.pointerMove(0, 0, 1);
+    document.body.innerHTML = '<div style="padding:40px"><mx-fab size="' + size + '" extended="' + (to === 'open' ? 'closed' : 'open') + '"><mx-icon slot="icon">add</mx-icon>Compose</mx-fab></div>';
+    const f = document.querySelector('mx-fab')!; const b = f.shadowRoot!.querySelector<HTMLElement>('.host')!; const c = centreOf(b); await wait(200); const before = r1(b.getBoundingClientRect().width);
+    if (way === 'the pointer arrives') await commands.pointerMove(...c, 1);
+    f.setAttribute('extended', to); const l: string[] = []; const t0 = performance.now(); while (performance.now() - t0 < 420) { const s = getComputedStyle(b); l.push([Math.round(performance.now() - t0), r1(b.getBoundingClientRect().width), r1(parseFloat(s.paddingLeft)), r1(parseFloat(s.columnGap)), r1(Number(s.getPropertyValue('--_level')))].join(' ')); await nextFrame(); }
+    out(['extended', size, to, way].join(' | '), { before, frames: [...l.slice(0, 10), '…', l.at(-1)!] });
+  }
+}, 60000);

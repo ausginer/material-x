@@ -1,6 +1,12 @@
 # Technical English and self-documenting code
 
-Write for a developer who knows programming but does not know this implementation and may not speak English as a first language. These guidelines apply to new identifiers, comments, documentation, agent instructions and reports. They use ideas from Simplified Technical English without requiring formal STE compliance. Russian conversation with the owner does not need simplified language.
+Write for a developer who knows programming but does not know this implementation and may not speak English as a first language. These guidelines apply to new identifiers, comments, documentation, the site's texts, agent instructions and reports. They use ideas from Simplified Technical English without requiring formal STE compliance. Russian conversation with the owner does not need simplified language.
+
+## Spell in American English
+
+Use American spelling, such as `color`, `behavior`, `center`, `canceled`, `labeled`, `license` and `organize`. This holds for everything that the project writes in English: identifiers, file names, comments, documentation, the site's texts, commit messages and what goes to GitHub. CSS, the DOM and Material's pages use it, so a text has the same word as the code beside it.
+
+Keep the other spelling where the word isn't ours: in a quotation, in Material's own text under `m3-spec/`, and in a name that another project owns, such as the token `md.ref.palette.grey-variant0`. Don't change a file for its spelling alone, unless your task is that change.
 
 ## Name the concept clearly
 
@@ -19,7 +25,7 @@ Do not add wrappers, allocations or abstraction layers solely to make an explana
 
 ## Keep the comments a reader needs
 
-[CONTRIBUTING.md](../../CONTRIBUTING.md#comments-and-jsdoc) owns what a comment contains, and [the documentation model](documentation.md#5-source-comments) owns the distinction between published JSDoc and internal comments. State a rule where the reader needs it, without repeating the same argument at every call site.
+[CONTRIBUTING.md](../../CONTRIBUTING.md#comments-and-jsdoc) owns what a comment contains, and [the documentation model](documentation.md#5-source-comments) owns the distinction between published JSDoc and internal comments, and how a JSDoc is built. State a rule where the reader needs it, without repeating the same argument at every call site.
 
 Compare a rewrite with both the original meaning and the current code. Preserve negation, conditions, order and certainty: “may” does not mean “always”, and examples do not establish a complete list. Report a false or disputed claim for the appropriate fix; simpler English must not make it look proven.
 

@@ -1,0 +1,102 @@
+import type { ControlledElement } from '@ydinjs/core/element.js';
+import type { ActiveDescendant } from '@ydinjs/core/utils/ActiveDescendant.js';
+import { Typeahead } from '@ydinjs/core/utils/Typeahead.js';
+import type Option from './option.ts';
+import type { Listbox } from './useListbox.ts';
+import { label, type Selection } from './useSelection.ts';
+
+/** The options that a page key moves by. */
+const PAGE = 10;
+
+/** The offset of each key that moves the active option while open. */
+const MOVES: Readonly<Record<string, number>> = {
+  ArrowDown: 1,
+  ArrowUp: -1,
+  PageDown: PAGE,
+  PageUp: -PAGE,
+  Home: -Infinity,
+  End: Infinity,
+};
+
+/**
+ * A key that types a character: one code point, with no `Alt`. The caller
+ * leaves out `Ctrl` and `Meta`.
+ */
+function isCharacter(key: string, altKey: boolean): boolean {
+  return (
+    !altKey && key.length === String.fromCodePoint(key.codePointAt(0)!).length
+  );
+}
+
+/** The keys of the select, as the ARIA Authoring Practices' select-only combobox. */
+export function useSelectKeyboard(
+  host: ControlledElement,
+  active: ActiveDescendant<Option>,
+  { getEnabled, getSelected }: Selection,
+  { isOpen, open, choose }: Listbox,
+): void {
+  const typeahead = new Typeahead<Option>(label);
+
+  // Each returns whether it handled the key.
+  const pressClosed = ({ key, altKey, timeStamp }: KeyboardEvent): boolean => {
+    if (
+      altKey
+        ? key === 'ArrowDown'
+        : ['ArrowDown', 'ArrowUp', 'Enter', ' '].includes(key)
+    ) {
+      open();
+    } else if (!altKey && (key === 'Home' || key === 'End')) {
+      open(getEnabled().at(key === 'Home' ? 0 : -1));
+    } else if (isCharacter(key, altKey)) {
+      open(typeahead.find(key, timeStamp, getEnabled(), getSelected()));
+    } else {
+      return false;
+    }
+
+    return true;
+  };
+
+  const pressOpen = ({ key, altKey, timeStamp }: KeyboardEvent): boolean => {
+    if (key === 'Tab') {
+      // Focus moves on, as the default action of the key.
+      choose(active.active);
+      return false;
+    }
+
+    if (
+      altKey
+        ? key === 'ArrowUp'
+        : key === 'Enter' || (key === ' ' && !typeahead.isTyping(timeStamp))
+    ) {
+      choose(active.active);
+    } else if (!altKey && Object.hasOwn(MOVES, key)) {
+      active.move(getEnabled(), MOVES[key]!);
+    } else if (isCharacter(key, altKey)) {
+      const match = typeahead.find(
+        key,
+        timeStamp,
+        getEnabled(),
+        active.active ?? undefined,
+      );
+
+      if (match) {
+        active.set(match);
+      }
+    } else {
+      // `Escape` is the popover's close request.
+      return false;
+    }
+
+    return true;
+  };
+
+  host.addEventListener('keydown', (event) => {
+    if (
+      !event.ctrlKey &&
+      !event.metaKey &&
+      (isOpen() ? pressOpen(event) : pressClosed(event))
+    ) {
+      event.preventDefault();
+    }
+  });
+}

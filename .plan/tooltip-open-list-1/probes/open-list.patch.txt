@@ -1,0 +1,81 @@
+diff --git a/packages/material-x/src/fab/FABCore.ts b/packages/material-x/src/fab/FABCore.ts
+index e38d6d69f..52284fc88 100644
+--- a/packages/material-x/src/fab/FABCore.ts
++++ b/packages/material-x/src/fab/FABCore.ts
+@@ -90,7 +90,7 @@ export function useFABBehavior(
+         'extended',
+         newValue === 'open' || newValue === 'closed',
+       );
+-      toggleState(innards, 'open', newValue === 'open');
++      toggleState(innards, 'expanded', newValue === 'open');
+     },
+     color: (oldValue, newValue) => switchState(innards, oldValue, newValue),
+     size: (oldValue, newValue) => switchState(innards, oldValue, newValue),
+diff --git a/packages/material-x/src/fab/styles/extended/main.styles.css b/packages/material-x/src/fab/styles/extended/main.styles.css
+index a3b93c72b..4fddc6a82 100644
+--- a/packages/material-x/src/fab/styles/extended/main.styles.css
++++ b/packages/material-x/src/fab/styles/extended/main.styles.css
+@@ -40,7 +40,7 @@
+   }
+ }
+ 
+-:host(:state(open)) {
++:host(:state(expanded)) {
+   .host {
+     grid-template-columns: var(--md-fab-icon-size, var(--_icon-size)) 1fr;
+     gap: var(--md-fab-icon-label-space, var(--_icon-label-space));
+diff --git a/packages/material-x/src/tooltip/useTooltipBehavior.ts b/packages/material-x/src/tooltip/useTooltipBehavior.ts
+index 54e747f96..a901f0413 100644
+--- a/packages/material-x/src/tooltip/useTooltipBehavior.ts
++++ b/packages/material-x/src/tooltip/useTooltipBehavior.ts
+@@ -110,6 +110,14 @@ export function useTooltipBehavior(
+     popover.showPopover();
+   };
+ 
++  // Shows the tooltip on an input at the anchor, unless the anchor has a
++  // surface of its own open.
++  const showOnInput = () => {
++    if (!anchor?.matches(':state(open)')) {
++      show();
++    }
++  };
++
+   const close = () => {
+     if (isOpen()) {
+       popover.hidePopover();
+@@ -202,7 +210,7 @@ export function useTooltipBehavior(
+     update();
+ 
+     if (!isOpen()) {
+-      showTimer = setTimeout(show, HOVER_DELAY);
++      showTimer = setTimeout(showOnInput, HOVER_DELAY);
+     }
+   });
+   // A pointer that moves to an element of the anchor or the tooltip, which
+@@ -232,11 +240,11 @@ export function useTooltipBehavior(
+       // The platform refuses to show a popover while another popover's opening
+       // or closing moves focus here, and the tooltip then shows in a task.
+       try {
+-        show();
++        showOnInput();
+       } catch {
+         setTimeout(() => {
+           if (focused) {
+-            show();
++            showOnInput();
+           }
+         });
+       }
+@@ -261,8 +269,10 @@ export function useTooltipBehavior(
+       touching = true;
+       update();
+       showTimer = setTimeout(() => {
+-        held = true;
+-        show();
++        if (!anchor!.matches(':state(open)')) {
++          held = true;
++          show();
++        }
+       }, LONG_PRESS);
+     }
+   });

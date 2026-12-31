@@ -1,0 +1,173 @@
+A tooltip whose anchor is pressed before and after the 250 ms of the hover, 2026-12-23, on
+main at c0c661a77, with probes/tooltip-pressed.browser.test.ts.txt as
+packages/material-x/tests/tooltip/probe-pressed.browser.test.ts. One engine at a time.
+  cd packages/material-x
+  MX_TEST_ENGINES=<engine> aube exec vitest run -c vitest.config.ts --project 'browser*' tests/tooltip/probe-pressed.browser.test.ts --maxWorkers=1
+
+"tip" is the tooltip's :popover-open and "menu" the mx-menu's. The pointer arrives at the
+anchor with the press, except where the line says hover.
+
+################ main at c0c661a77 ################
+===== chromium =====
+## mx-tooltip 1 pressed at once: tip false clicks 1
+500 ms later: tip true
+away and back, 400 ms: tip true
+## 1b shown by the hover: tip true
+pressed: tip false
+600 ms later, the pointer unmoved: tip false
+moved inside the button, 400 ms: tip false
+## mx-rich-tooltip 1 pressed at once: tip false clicks 1
+500 ms later: tip true
+away and back, 400 ms: tip true
+## 1b shown by the hover: tip true
+pressed: tip false
+600 ms later, the pointer unmoved: tip false
+moved inside the button, 400 ms: tip false
+## 2 top 300 pressed at once: menu true tip false
+600 ms later: menu true tip true over the menu by 0px of its height
+Escape 1: menu true tip false
+Escape 2: menu false tip true
+## 2 top 8 pressed at once: menu true tip false
+600 ms later: menu true tip true over the menu by 24px of its height
+Escape 1: menu true tip false
+Escape 2: menu false tip true
+## 3 menu true tip false
+away and back: menu true tip true
+Escape 1: menu true tip false
+## 4 mx-icon-button: menu true tip true
+Escape 1: menu true tip false
+## 5 dialog true tip false
+Escape 1: dialog false tip true
+## 6 held 450 ms: tip true
+released: menu true tip false
+## 7 right button: tip true
+pen: menu true tip true
+## 8 pressed, then focus by Tab: focused b tip true
+a text field pressed: tip at once false
+500 ms later false
+## 9 Tab: tip true
+Enter: menu true tip false
+Escape 1: menu false tip true################ main at c0c661a77 ################
+===== firefox =====
+## mx-tooltip 1 pressed at once: tip false clicks 1
+500 ms later: tip true
+away and back, 400 ms: tip true
+## 1b shown by the hover: tip true
+pressed: tip false
+600 ms later, the pointer unmoved: tip false
+moved inside the button, 400 ms: tip false
+## mx-rich-tooltip 1 pressed at once: tip false clicks 1
+500 ms later: tip true
+away and back, 400 ms: tip true
+## 1b shown by the hover: tip true
+pressed: tip false
+600 ms later, the pointer unmoved: tip false
+moved inside the button, 400 ms: tip false
+## 2 top 300 pressed at once: menu true tip false
+600 ms later: menu true tip true over the menu by 0px of its height
+Escape 1: menu true tip false
+Escape 2: menu false tip false
+## 2 top 8 pressed at once: menu true tip false
+600 ms later: menu true tip true over the menu by 24px of its height
+Escape 1: menu true tip false
+Escape 2: menu false tip false
+## 3 menu true tip false
+away and back: menu true tip true
+Escape 1: menu true tip false
+## 4 mx-icon-button: menu true tip true
+Escape 1: menu true tip false
+## 5 dialog true tip false
+Escape 1: dialog false tip false
+## 6 held 450 ms: tip true
+released: menu true tip false
+## 7 right button: tip true
+## 8 pressed, then focus by Tab: focused b tip true
+a text field pressed: tip at once false
+500 ms later false
+## 9 Tab: tip true
+Enter: menu true tip false
+Escape 1: menu false tip true################ main at c0c661a77 ################
+===== webkit =====
+## mx-tooltip 1 pressed at once: tip false clicks 1
+500 ms later: tip true
+away and back, 400 ms: tip true
+## 1b shown by the hover: tip true
+pressed: tip false
+600 ms later, the pointer unmoved: tip false
+moved inside the button, 400 ms: tip false
+## mx-rich-tooltip 1 pressed at once: tip false clicks 1
+500 ms later: tip true
+away and back, 400 ms: tip true
+## 1b shown by the hover: tip true
+pressed: tip false
+600 ms later, the pointer unmoved: tip false
+moved inside the button, 400 ms: tip false
+## 2 top 300 pressed at once: menu true tip false
+600 ms later: menu true tip true over the menu by 0px of its height
+Escape 1: menu false tip true
+Escape 2: menu false tip false
+## 2 top 8 pressed at once: menu true tip false
+600 ms later: menu true tip true over the menu by 24px of its height
+Escape 1: menu false tip true
+Escape 2: menu false tip false
+## 3 menu true tip false
+away and back: menu true tip true
+Escape 1: menu true tip false
+## 4 mx-icon-button: menu true tip true
+Escape 1: menu true tip false
+## 5 dialog true tip false
+Escape 1: dialog false tip true
+## 6 held 450 ms: tip true
+released: menu true tip false
+## 7 right button: tip true
+## 8 pressed, then focus by Tab: focused  tip true
+a text field pressed: tip at once false
+500 ms later false
+## 9 Tab: tip true
+Enter: menu true tip false
+Escape 1: menu false tip true
+WebKit's first Escape in case 2 isn't steady. In two more runs of cases 2 to 4, it closed
+the tooltip at top 300, and at top 8 the menu, with the tooltip open afterwards. The cause
+wasn't looked for.
+
+################ with probes/tooltip-pressed.patch.txt, main's line => the patch's ################
+===== chromium =====
+3: 500 ms later: tip true => 500 ms later: tip false
+10: 500 ms later: tip true => 500 ms later: tip false
+17: 600 ms later: menu true tip true over the menu by 0px of its height => 600 ms later: menu true tip false 
+18: Escape 1: menu true tip false => Escape 1: menu false tip true
+19: Escape 2: menu false tip true => Escape 2: menu false tip false
+21: 600 ms later: menu true tip true over the menu by 24px of its height => 600 ms later: menu true tip false 
+22: Escape 1: menu true tip false => Escape 1: menu false tip true
+23: Escape 2: menu false tip true => Escape 2: menu false tip false
+27: ## 4 mx-icon-button: menu true tip true => ## 4 mx-icon-button: menu true tip false
+28: Escape 1: menu true tip false => Escape 1: menu false tip true
+31: ## 6 held 450 ms: tip true => ## 6 held 450 ms: tip false
+33: ## 7 right button: tip true => ## 7 right button: tip false
+34: pen: menu true tip true => pen: menu true tip false
+===== firefox =====
+3: 500 ms later: tip true => 500 ms later: tip false
+10: 500 ms later: tip true => 500 ms later: tip false
+17: 600 ms later: menu true tip true over the menu by 0px of its height => 600 ms later: menu true tip false 
+18: Escape 1: menu true tip false => Escape 1: menu false tip false
+21: 600 ms later: menu true tip true over the menu by 24px of its height => 600 ms later: menu true tip false 
+22: Escape 1: menu true tip false => Escape 1: menu false tip false
+27: ## 4 mx-icon-button: menu true tip true => ## 4 mx-icon-button: menu true tip false
+28: Escape 1: menu true tip false => Escape 1: menu false tip false
+31: ## 6 held 450 ms: tip true => ## 6 held 450 ms: tip false
+33: ## 7 right button: tip true => ## 7 right button: tip false
+===== webkit =====
+3: 500 ms later: tip true => 500 ms later: tip false
+10: 500 ms later: tip true => 500 ms later: tip false
+17: 600 ms later: menu true tip true over the menu by 0px of its height => 600 ms later: menu true tip false 
+21: 600 ms later: menu true tip true over the menu by 24px of its height => 600 ms later: menu true tip false 
+27: ## 4 mx-icon-button: menu true tip true => ## 4 mx-icon-button: menu true tip false
+28: Escape 1: menu true tip false => Escape 1: menu false tip true
+31: ## 6 held 450 ms: tip true => ## 6 held 450 ms: tip false
+33: ## 7 right button: tip true => ## 7 right button: tip false
+34: ## 8 pressed, then focus by Tab: focused  tip true => ## 8 pressed, then focus by Tab: focused  tip false
+
+"Escape 1: menu false tip true" with the patch is the tooltip that shows because the closed
+menu gives focus back to its button after a key, which main does too (#799).
+
+The package's rows with the patch are in select-press.txt.

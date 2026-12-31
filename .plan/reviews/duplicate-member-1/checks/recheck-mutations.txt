@@ -1,0 +1,68 @@
+Mutations of packages/vite-traits-plugin/src/composition/rules.ts at f90bc34fb, each with vitest run of the package's suite, in Node
+
+unmutated: Tests  412 passed (412)
+
+
+macros:       Tests  280 passed (280)
+
+no type-only element is excepted (removes the repair): Tests  13 failed | 399 passed (412)
+     × should keep the trait's method under a declare field of the component
+     × should keep the trait's method under a method with no body of the component
+     × should keep the trait's method under a field with no value of the component
+     × should keep the trait's method under a declare field with a value of the component
+     × should give the trait's method under the component's method with no body
+     × should give the trait's static method under the component's with no body
+     × should give the trait's method under the component's method with no body
+     × should give the trait's static method under the component's with no body
+     × should give the trait's method under the component's method with no body
+     × should give the trait's static method under the component's with no body
+     × should give the trait's method with useDefineForClassFields off
+     × should give the trait's accessor pair with useDefineForClassFields off
+     × should give the trait's static method with useDefineForClassFields off
+ FAIL  |node| tests/diagnostics.node.test.ts:885 > the conflict warning > should keep the trait's method under a declare field of the component
+
+a method with no body counts: Tests  7 failed | 405 passed (412)
+     × should keep the trait's method under a method with no body of the component
+     × should give the trait's method under the component's method with no body
+     × should give the trait's static method under the component's with no body
+     × should give the trait's method under the component's method with no body
+     × should give the trait's static method under the component's with no body
+     × should give the trait's method under the component's method with no body
+     × should give the trait's static method under the component's with no body
+ FAIL  |node| tests/diagnostics.node.test.ts:898 > the conflict warning > should keep the trait's method under a method with no body of the component
+ FAIL  |node| tests/shared-key.node.test.ts:304 > a shared key through rolldown > should give the trait's method under the component's method with no body
+ FAIL  |node| tests/shared-key.node.test.ts:304 > a shared key through tsdown > should give the trait's method under the component's method with no body
+ FAIL  |node| tests/shared-key.node.test.ts:304 > a shared key through vite > should give the trait's method under the component's method with no body
+ FAIL  |node| tests/shared-key.node.test.ts:304 > a shared key through rolldown > should give the trait's static method under the component's with no body
+ FAIL  |node| tests/shared-key.node.test.ts:304 > a shared key through tsdown > should give the trait's static method under the component's with no body
+ FAIL  |node| tests/shared-key.node.test.ts:304 > a shared key through vite > should give the trait's static method under the component's with no body
+
+a field with no value counts: Tests  4 failed | 408 passed (412)
+     × should keep the trait's method under a field with no value of the component
+     × should give the trait's method with useDefineForClassFields off
+     × should give the trait's accessor pair with useDefineForClassFields off
+     × should give the trait's static method with useDefineForClassFields off
+ FAIL  |node| tests/diagnostics.node.test.ts:898 > the conflict warning > should keep the trait's method under a field with no value of the component
+ FAIL  |node| tests/shared-key.node.test.ts:317 > a component's field with no value through vite > should give the trait's method with useDefineForClassFields off
+ FAIL  |node| tests/shared-key.node.test.ts:317 > a component's field with no value through vite > should give the trait's accessor pair with useDefineForClassFields off
+ FAIL  |node| tests/shared-key.node.test.ts:317 > a component's field with no value through vite > should give the trait's static method with useDefineForClassFields off
+
+a declare field counts: Tests  1 failed | 411 passed (412)
+     × should keep the trait's method under a declare field with a value of the component
+ FAIL  |node| tests/diagnostics.node.test.ts:898 > the conflict warning > should keep the trait's method under a declare field with a value of the component
+
+own key no longer wins: Tests  7 failed | 405 passed (412)
+     × should emit no trait's method when the component defines the key
+     × should give the component's method over a trait's
+     × should give the component's method over two traits'
+     × should give the component's field over a trait's method
+     × should give the component's method over a trait's
+     × should give the component's method over two traits'
+     × should give the component's field over a trait's method
+ FAIL  |node| tests/diagnostics.node.test.ts:876 > the conflict warning > should emit no trait's method when the component defines the key
+ FAIL  |node| tests/shared-key.node.test.ts:304 > a shared key through rolldown > should give the component's method over a trait's
+ FAIL  |node| tests/shared-key.node.test.ts:304 > a shared key through rolldown > should give the component's method over two traits'
+ FAIL  |node| tests/shared-key.node.test.ts:304 > a shared key through rolldown > should give the component's field over a trait's method
+ FAIL  |node| tests/shared-key.node.test.ts:304 > a shared key through tsdown > should give the component's method over a trait's
+ FAIL  |node| tests/shared-key.node.test.ts:304 > a shared key through tsdown > should give the component's method over two traits'
+ FAIL  |node| tests/shared-key.node.test.ts:304 > a shared key through tsdown > should give the component's field over a trait's method

@@ -1,0 +1,449 @@
+# The feature proof's readings for #966 at dafb56ebb, slot n, 2026-12-23. Vite 8.4.0-beta.1, Playwright's Chromium.
+# [head] is the plugin's source at dafb56ebb, [main] at c0c661a77. "build" is Vite's application build, opened in the page through its preview server.
+# "loads" counts the page's load events: 1 is the first load, 2 is one reload.
+
+### probes/aliases.ts.txt, head
+## A1 unexported, index re-exports all of it (export *) [head]
+  build ok {"hi":1,"names":["Named"],"inst":true} 
+  dev first: undefined loads 1 errors ["500 /component.ts"] | deps pkg
+     log: Internal server error: "./named.js" is not exported under the conditions ["module", "browser", "production", "import"] from package <dir>/node_modules/pkg (see exports field in <dir>/node_modules/pkg/package.json)
+  dev next: undefined loads 1 errors ["500 /component.ts"] | deps pkg
+     log: Internal server error: "./named.js" is not exported under the conditions ["module", "browser", "production", "import"] from package <dir>/node_modules/pkg (see exports field in <dir>/node_modules/pkg/package.json)
+## A2 unexported, index re-exports the class by name [head]
+  build ok {"hi":1,"names":["Named"],"inst":true} 
+  dev first: undefined loads 1 errors ["500 /component.ts"] | deps pkg
+     log: Internal server error: "./named.js" is not exported under the conditions ["module", "browser", "production", "import"] from package <dir>/node_modules/pkg (see exports field in <dir>/node_modules/pkg/package.json)
+  dev next: undefined loads 1 errors ["500 /component.ts"] | deps pkg
+     log: Internal server error: "./named.js" is not exported under the conditions ["module", "browser", "production", "import"] from package <dir>/node_modules/pkg (see exports field in <dir>/node_modules/pkg/package.json)
+## A3 unexported, no runtime entry reaches it [head]
+  build ok {"hi":1,"names":["Named"],"x":1} 
+  dev first: undefined loads 1 errors ["500 /component.ts"] | deps pkg
+     log: Internal server error: "./named.js" is not exported under the conditions ["module", "browser", "production", "import"] from package <dir>/node_modules/pkg (see exports field in <dir>/node_modules/pkg/package.json)
+     log: dependency optimized: pkg
+  dev next: undefined loads 1 errors ["500 /component.ts"] | deps pkg
+     log: Internal server error: "./named.js" is not exported under the conditions ["module", "browser", "production", "import"] from package <dir>/node_modules/pkg (see exports field in <dir>/node_modules/pkg/package.json)
+## E1 exports null for a subpath, base in the package [head]
+  build FAIL Build failed with 1 error: /  / [plugin trait-flattener] <dir>/component.ts
+  dev first: undefined loads 1 errors ["500 /component.ts"] | deps pkg
+     log: Internal server error: Cannot read properties of null (reading 'default')
+  dev next: undefined loads 1 errors ["500 /component.ts"] | deps pkg
+     log: Internal server error: Cannot read properties of null (reading 'default')
+## E2 exports nested conditions [head]
+  build ok {"hi":1,"names":["Named"],"x":1} 
+  dev first: undefined loads 1 errors ["500 /component.ts"] | deps pkg
+     log: Internal server error: "./named.js" is not exported under the conditions ["module", "browser", "production", "import"] from package <dir>/node_modules/pkg (see exports field in <dir>/node_modules/pkg/package.json)
+     log: dependency optimized: pkg
+  dev next: undefined loads 1 errors ["500 /component.ts"] | deps pkg
+     log: Internal server error: "./named.js" is not exported under the conditions ["module", "browser", "production", "import"] from package <dir>/node_modules/pkg (see exports field in <dir>/node_modules/pkg/package.json)
+## E3 exports import/require strings [head]
+  build ok {"hi":1,"names":["Named"],"x":1} 
+  dev first: undefined loads 1 errors ["500 /component.ts"] | deps pkg
+     log: Internal server error: "./named.js" is not exported under the conditions ["module", "browser", "production", "import"] from package <dir>/node_modules/pkg (see exports field in <dir>/node_modules/pkg/package.json)
+  dev next: undefined loads 1 errors ["500 /component.ts"] | deps pkg
+     log: Internal server error: "./named.js" is not exported under the conditions ["module", "browser", "production", "import"] from package <dir>/node_modules/pkg (see exports field in <dir>/node_modules/pkg/package.json)
+## E4 exports wildcard onto dist [head]
+  build ok {"hi":1,"names":["Named"],"x":1} 
+  dev first: undefined loads 1 errors ["500 /component.ts"] | deps pkg
+     log: Internal server error: Failed to resolve import "pkg/dist/named.js" from "gen-o3v9Qd/component.ts". Does the file exist?
+  dev next: undefined loads 1 errors ["500 /component.ts"] | deps pkg
+     log: Internal server error: Failed to resolve import "pkg/dist/named.js" from "gen-o3v9Qd/component.ts". Does the file exist?
+## E5 exports wildcard identity [head]
+  build ok {"hi":1,"names":["Named"],"x":1} 
+  dev first: {"hi":1,"names":["Named"],"x":1} loads 1 errors [] | deps pkg pkg/named.js
+  dev next: {"hi":1,"names":["Named"],"x":1} loads 1 errors [] | deps pkg pkg/named.js
+## E6 no exports field (main) [head]
+  build ok {"hi":1,"names":["Named"],"x":1} 
+  dev first: {"hi":1,"names":["Named"],"x":1} loads 1 errors [] | deps pkg pkg/named.js
+     log: dependencies optimized: pkg, pkg/named.js
+  dev next: {"hi":1,"names":["Named"],"x":1} loads 1 errors [] | deps pkg pkg/named.js
+## E7 null subpath, alias [head]
+  build FAIL Build failed with 1 error: /  / [plugin trait-flattener] <dir>/component.ts
+  dev first: undefined loads 1 errors ["500 /component.ts"] | deps pkg
+     log: Internal server error: Cannot read properties of null (reading 'default')
+     log: dependency optimized: pkg
+  dev next: undefined loads 1 errors ["500 /component.ts"] | deps pkg
+     log: Internal server error: Cannot read properties of null (reading 'default')
+## FA1 as A1, with an optimizer entry registered for the module [head]
+  build ok {"hi":1,"names":["Named"],"inst":true} 
+  dev first: {"hi":1,"names":["Named"],"inst":true} loads 2 errors [] | deps pkg pkg/named.js named-CTYz1bZh
+     log: dependency optimized: pkg/named.js
+     log: optimized dependencies changed. reloading
+  dev next: {"hi":1,"names":["Named"],"inst":true} loads 1 errors [] | deps pkg pkg/named.js named-CTYz1bZh
+## FA2 as A2, with an optimizer entry registered for the module [head]
+  build ok {"hi":1,"names":["Named"],"inst":true} 
+  dev first: {"hi":1,"names":["Named"],"inst":true} loads 1 errors [] | deps pkg pkg/named.js named-D9UylaC3
+  dev next: {"hi":1,"names":["Named"],"inst":true} loads 1 errors [] | deps pkg pkg/named.js named-D9UylaC3
+## FA3 as A3, with an optimizer entry registered for the module [head]
+  build ok {"hi":1,"names":["Named"],"x":1} 
+  dev first: {"hi":1,"names":["Named"],"x":1} loads 1 errors [] | deps pkg pkg/named.js
+  dev next: {"hi":1,"names":["Named"],"x":1} loads 1 errors [] | deps pkg pkg/named.js
+
+### probes/aliases.ts.txt, main (without the F cases, which add an optimizer entry to head)
+## A1 unexported, index re-exports all of it (export *) [main]
+  build ok {"hi":1,"names":["Named"],"inst":true} 
+  dev first: undefined loads 1 errors ["500 /component.ts"] | deps pkg
+     log: Internal server error: trait-flattener (trait-list): List isn't a tuple alias that can be read
+  dev next: undefined loads 1 errors ["500 /component.ts"] | deps pkg
+     log: Internal server error: trait-flattener (trait-list): List isn't a tuple alias that can be read
+## A2 unexported, index re-exports the class by name [main]
+  build ok {"hi":1,"names":["Named"],"inst":true} 
+  dev first: undefined loads 1 errors ["500 /component.ts"] | deps pkg
+     log: Internal server error: trait-flattener (trait-list): List isn't a tuple alias that can be read
+  dev next: undefined loads 1 errors ["500 /component.ts"] | deps pkg
+     log: Internal server error: trait-flattener (trait-list): List isn't a tuple alias that can be read
+## A3 unexported, no runtime entry reaches it [main]
+  build ok {"hi":1,"names":["Named"],"x":1} 
+  dev first: undefined loads 1 errors ["500 /component.ts"] | deps pkg
+     log: Internal server error: trait-flattener (trait-list): List isn't a tuple alias that can be read
+  dev next: undefined loads 1 errors ["500 /component.ts"] | deps pkg
+     log: Internal server error: trait-flattener (trait-list): List isn't a tuple alias that can be read
+## E1 exports null for a subpath, base in the package [main]
+  build FAIL Build failed with 1 error: /  / [plugin trait-flattener] <dir>/component.ts
+  dev first: undefined loads 1 errors ["500 /component.ts"] | deps pkg
+     log: Internal server error: ENOENT: no such file or directory, open '<dir>/node_modules/.vite/deps/pkg.js'
+  dev next: {"hi":1,"names":["base","Named"],"x":1} loads 1 errors [] | deps pkg
+## E2 exports nested conditions [main]
+  build ok {"hi":1,"names":["Named"],"x":1} 
+  dev first: undefined loads 1 errors ["500 /component.ts"] | deps pkg
+     log: Internal server error: trait-flattener (trait-list): List isn't a tuple alias that can be read
+  dev next: undefined loads 1 errors ["500 /component.ts"] | deps pkg
+     log: Internal server error: trait-flattener (trait-list): List isn't a tuple alias that can be read
+## E3 exports import/require strings [main]
+  build ok {"hi":1,"names":["Named"],"x":1} 
+  dev first: undefined loads 1 errors ["500 /component.ts"] | deps pkg
+     log: Internal server error: trait-flattener (trait-list): List isn't a tuple alias that can be read
+  dev next: undefined loads 1 errors ["500 /component.ts"] | deps pkg
+     log: Internal server error: trait-flattener (trait-list): List isn't a tuple alias that can be read
+## E4 exports wildcard onto dist [main]
+  build ok {"hi":1,"names":["Named"],"x":1} 
+  dev first: undefined loads 1 errors ["500 /component.ts"] | deps pkg
+     log: Internal server error: trait-flattener (trait-list): List isn't a tuple alias that can be read
+     log: dependency optimized: pkg
+  dev next: undefined loads 1 errors ["500 /component.ts"] | deps pkg
+     log: Internal server error: trait-flattener (trait-list): List isn't a tuple alias that can be read
+## E5 exports wildcard identity [main]
+  build ok {"hi":1,"names":["Named"],"x":1} 
+  dev first: undefined loads 1 errors ["500 /component.ts"] | deps pkg
+     log: Internal server error: trait-flattener (trait-list): List isn't a tuple alias that can be read
+     log: dependency optimized: pkg
+  dev next: undefined loads 1 errors ["500 /component.ts"] | deps pkg
+     log: Internal server error: trait-flattener (trait-list): List isn't a tuple alias that can be read
+## E6 no exports field (main) [main]
+  build ok {"hi":1,"names":["Named"],"x":1} 
+  dev first: undefined loads 1 errors ["500 /component.ts"] | deps pkg
+     log: Internal server error: trait-flattener (trait-list): List isn't a tuple alias that can be read
+  dev next: undefined loads 1 errors ["500 /component.ts"] | deps pkg
+     log: Internal server error: trait-flattener (trait-list): List isn't a tuple alias that can be read
+## E7 null subpath, alias [main]
+  build FAIL Build failed with 1 error: /  / [plugin trait-flattener] <dir>/component.ts
+  dev first: undefined loads 1 errors ["500 /component.ts"] | deps pkg
+     log: Internal server error: trait-flattener (trait-list): List isn't a tuple alias that can be read
+     log: dependency optimized: pkg
+  dev next: undefined loads 1 errors ["500 /component.ts"] | deps pkg
+     log: Internal server error: trait-flattener (trait-list): List isn't a tuple alias that can be read
+
+### probes/aliases.ts.txt, head, the component imports the trait from 'pkg/named' itself
+## E2 exports nested conditions [head]
+  build ok {"hi":1,"names":["Named"],"x":1} 
+  dev first: {"hi":1,"names":["Named"],"x":1} loads 1 errors [] | deps pkg/named
+     log: dependency optimized: pkg/named
+  dev next: {"hi":1,"names":["Named"],"x":1} loads 1 errors [] | deps pkg/named
+## E3 exports import/require strings [head]
+  build ok {"hi":1,"names":["Named"],"x":1} 
+  dev first: {"hi":1,"names":["Named"],"x":1} loads 1 errors [] | deps pkg/named
+     log: dependency optimized: pkg/named
+  dev next: {"hi":1,"names":["Named"],"x":1} loads 1 errors [] | deps pkg/named
+## E4 exports wildcard onto dist [head]
+  build ok {"hi":1,"names":["Named"],"x":1} 
+  dev first: {"hi":1,"names":["Named"],"x":1} loads 1 errors [] | deps pkg/named
+     log: dependency optimized: pkg/named
+  dev next: {"hi":1,"names":["Named"],"x":1} loads 1 errors [] | deps pkg/named
+
+### probes/aliases.ts.txt, head, a null subpath after the module's own
+## N1 null subpath after the entry, base in the entry [head]
+  build ok {"hi":1,"names":["base","Named"],"x":1} 
+  dev first: {"hi":1,"names":["base","Named"],"x":1} loads 1 errors [] | deps pkg
+  dev next: {"hi":1,"names":["base","Named"],"x":1} loads 1 errors [] | deps pkg
+
+### probes/linked.ts.txt, head
+## B1 linked, optimizeDeps.include, eager [head]
+  build ok {"names":["d","Named"],"hi":1} 
+  dev first: {"names":["d","Named"],"hi":1} loads 2 errors [] | deps dep pkg
+     log: dependency optimized: dep
+     log: optimized dependencies changed. reloading
+  dev next: {"names":["d","Named"],"hi":1} loads 1 errors [] | deps dep pkg
+## B2 linked, optimizeDeps.include, component imported on a click [head]
+  build ok {"names":["d","Named"],"hi":1} 
+  dev first: "not loaded" loads 2 after click: reloads 1, page state undefined errors [] | deps dep pkg
+     log: dependency optimized: dep
+     log: optimized dependencies changed. reloading
+  dev next: {"names":["d","Named"],"hi":1} loads 1 after click: reloads 0, page state "kept" errors [] | deps dep pkg
+## B3 linked, no include, component imported on a click [head]
+  build ok {"names":["d","Named"],"hi":1} 
+  dev first: {"names":["d","Named"],"hi":1} loads 1 after click: reloads 0, page state "kept" errors [] | deps dep
+  dev next: {"names":["d","Named"],"hi":1} loads 1 after click: reloads 0, page state "kept" errors [] | deps dep
+## B4 installed base over a dep, component imported on a click [head]
+  build ok {"names":["d","Named"],"hi":1} 
+  dev first: {"names":["d","Named"],"hi":1} loads 1 after click: reloads 0, page state "kept" errors [] | deps pkg
+  dev next: {"names":["d","Named"],"hi":1} loads 1 after click: reloads 0, page state "kept" errors [] | deps pkg
+## D1 strict layout, base over a dep of the package [head]
+  build ok {"names":["d","Named"],"hi":1} 
+  dev first: {"names":["d","Named"],"hi":1} loads 1 errors [] | deps pkg
+  dev next: {"names":["d","Named"],"hi":1} loads 1 errors [] | deps pkg
+## D2 strict layout, the alias spreads the alias of a dep, whose trait is relative [head]
+  build ok {"names":["Named"],"hi":1} 
+  dev first: undefined loads 1 errors ["500 /component.ts"] | deps pkg
+     log: Internal server error: Failed to resolve import "dep/named.js" from "gen-D4bjQh/component.ts". Does the file exist?
+     log: dependency optimized: pkg
+  dev next: undefined loads 1 errors ["500 /component.ts"] | deps pkg
+     log: Internal server error: Failed to resolve import "dep/named.js" from "gen-D4bjQh/component.ts". Does the file exist?
+## D3 strict layout, the alias lists a trait of a dep by its specifier [head]
+  build FAIL Build failed with 1 error: /  / Error: [vite]: Rolldown failed to resolve import "dep/named.js" from "<dir>/component.ts".
+  dev first: undefined loads 1 errors ["500 /component.ts"] | deps pkg
+     log: Internal server error: Failed to resolve import "dep/named.js" from "gen-lEkDIM/component.ts". Does the file exist?
+     log: dependency optimized: pkg
+  dev next: undefined loads 1 errors ["500 /component.ts"] | deps pkg
+     log: Internal server error: Failed to resolve import "dep/named.js" from "gen-lEkDIM/component.ts". Does the file exist?
+## D4 the alias of an exported trait, component imported on a click [head]
+  build ok {"names":["Named"],"hi":1} 
+  dev first: {"names":["Named"],"hi":1} loads 1 after click: reloads 0, page state "kept" errors [] | deps pkg pkg/named.js
+     log: dependencies optimized: pkg, pkg/named.js
+  dev next: {"names":["Named"],"hi":1} loads 1 after click: reloads 0, page state "kept" errors [] | deps pkg pkg/named.js
+
+### probes/linked.ts.txt, main
+## B1 linked, optimizeDeps.include, eager [main]
+  build ok {"names":["d","Named"],"hi":1} 
+  dev first: {"names":["d","Named"],"hi":1} loads 1 errors [] | deps pkg
+  dev next: {"names":["d","Named"],"hi":1} loads 1 errors [] | deps pkg
+## B2 linked, optimizeDeps.include, component imported on a click [main]
+  build ok {"names":["d","Named"],"hi":1} 
+  dev first: {"names":["d","Named"],"hi":1} loads 1 after click: reloads 0, page state "kept" errors [] | deps pkg
+  dev next: {"names":["d","Named"],"hi":1} loads 1 after click: reloads 0, page state "kept" errors [] | deps pkg
+## B3 linked, no include, component imported on a click [main]
+  build ok {"names":["d","Named"],"hi":1} 
+  dev first: {"names":["d","Named"],"hi":1} loads 1 after click: reloads 0, page state "kept" errors [] | deps dep
+  dev next: {"names":["d","Named"],"hi":1} loads 1 after click: reloads 0, page state "kept" errors [] | deps dep
+## B4 installed base over a dep, component imported on a click [main]
+  build ok {"names":["d","Named"],"hi":1} 
+  dev first: {"names":["d","Named"],"hi":1} loads 1 after click: reloads 0, page state "kept" errors [] | deps pkg
+  dev next: {"names":["d","Named"],"hi":1} loads 1 after click: reloads 0, page state "kept" errors [] | deps pkg
+## D1 strict layout, base over a dep of the package [main]
+  build ok {"names":["d","Named"],"hi":1} 
+  dev first: undefined loads 1 errors ["500 /component.ts"] | deps pkg
+     log: Internal server error: ENOENT: no such file or directory, open '<dir>/node_modules/.vite/deps/pkg.js'
+  dev next: {"names":["d","Named"],"hi":1} loads 1 errors [] | deps pkg
+## D2 strict layout, the alias spreads the alias of a dep, whose trait is relative [main]
+  build ok {"names":["Named"],"hi":1} 
+  dev first: undefined loads 1 errors ["500 /component.ts"] | deps pkg
+     log: Internal server error: trait-flattener (trait-list): List isn't a tuple alias that can be read
+  dev next: undefined loads 1 errors ["500 /component.ts"] | deps pkg
+     log: Internal server error: trait-flattener (trait-list): List isn't a tuple alias that can be read
+## D3 strict layout, the alias lists a trait of a dep by its specifier [main]
+  build FAIL Build failed with 1 error: /  / Error: [vite]: Rolldown failed to resolve import "dep/named.js" from "<dir>/component.ts".
+  dev first: undefined loads 1 errors ["500 /component.ts"] | deps pkg
+     log: Internal server error: trait-flattener (trait-list): List isn't a tuple alias that can be read
+  dev next: undefined loads 1 errors ["500 /component.ts"] | deps pkg
+     log: Internal server error: trait-flattener (trait-list): List isn't a tuple alias that can be read
+## D4 the alias of an exported trait, component imported on a click [main]
+  build ok {"names":["Named"],"hi":1} 
+  dev first: "not loaded" loads 1 after click: reloads 0, page state "kept" errors ["500 /component.ts","Failed to fetch dynamically imported module: http://127.0.0.1:35033/component.ts"] | deps pkg
+     log: Internal server error: trait-flattener (trait-list): List isn't a tuple alias that can be read
+     log: [Unhandled rejection] TypeError: Failed to fetch dynamically imported module: http://127.0.0.1:35033/component.ts
+     log: dependency optimized: pkg
+  dev next: "not loaded" loads 1 after click: reloads 0, page state "kept" errors ["500 /component.ts","Failed to fetch dynamically imported module: http://127.0.0.1:34581/component.ts"] | deps pkg
+     log: Internal server error: trait-flattener (trait-list): List isn't a tuple alias that can be read
+     log: [Unhandled rejection] TypeError: Failed to fetch dynamically imported module: http://127.0.0.1:34581/component.ts
+
+### probes/linked.ts.txt, head, B1 and B2 three more times, each with no cache
+round 1
+## B1 linked, optimizeDeps.include, eager [head]
+  build ok {"names":["d","Named"],"hi":1} 
+  dev first: {"names":["d","Named"],"hi":1} loads 2 errors [] | deps dep pkg
+     log: dependency optimized: dep
+     log: optimized dependencies changed. reloading
+  dev next: {"names":["d","Named"],"hi":1} loads 1 errors [] | deps dep pkg
+## B2 linked, optimizeDeps.include, component imported on a click [head]
+  build ok {"names":["d","Named"],"hi":1} 
+  dev first: "not loaded" loads 2 after click: reloads 1, page state undefined errors [] | deps dep pkg
+     log: dependency optimized: dep
+     log: optimized dependencies changed. reloading
+  dev next: {"names":["d","Named"],"hi":1} loads 1 after click: reloads 0, page state "kept" errors [] | deps dep pkg
+round 2
+## B1 linked, optimizeDeps.include, eager [head]
+  build ok {"names":["d","Named"],"hi":1} 
+  dev first: {"names":["d","Named"],"hi":1} loads 2 errors [] | deps dep pkg
+     log: dependency optimized: dep
+     log: optimized dependencies changed. reloading
+  dev next: {"names":["d","Named"],"hi":1} loads 1 errors [] | deps dep pkg
+## B2 linked, optimizeDeps.include, component imported on a click [head]
+  build ok {"names":["d","Named"],"hi":1} 
+  dev first: "not loaded" loads 2 after click: reloads 1, page state undefined errors [] | deps dep pkg
+     log: dependency optimized: dep
+     log: optimized dependencies changed. reloading
+  dev next: {"names":["d","Named"],"hi":1} loads 1 after click: reloads 0, page state "kept" errors [] | deps dep pkg
+round 3
+## B1 linked, optimizeDeps.include, eager [head]
+  build ok {"names":["d","Named"],"hi":1} 
+  dev first: {"names":["d","Named"],"hi":1} loads 2 errors [] | deps dep pkg
+     log: dependency optimized: dep
+     log: optimized dependencies changed. reloading
+  dev next: {"names":["d","Named"],"hi":1} loads 1 errors [] | deps dep pkg
+## B2 linked, optimizeDeps.include, component imported on a click [head]
+  build ok {"names":["d","Named"],"hi":1} 
+  dev first: "not loaded" loads 2 after click: reloads 1, page state undefined errors [] | deps dep pkg
+     log: dependency optimized: dep
+     log: optimized dependencies changed. reloading
+  dev next: {"names":["d","Named"],"hi":1} loads 1 after click: reloads 0, page state "kept" errors [] | deps dep pkg
+
+### probes/linked.ts.txt, head, the G, H and L cases
+## G1 a copied member uses a module that the package does not export [head]
+  build FAIL Build failed with 1 error: /  / [rolldown:vite-resolve] plugin `rolldown:vite-resolve` threw an error
+  dev first: undefined loads 1 errors ["500 /component.ts"] | deps pkg/named.js
+     log: Internal server error: "./helper.js" is not exported under the conditions ["module", "browser", "production", "import"] from package <dir>/node_modules/pkg (see exports field in <dir>/node_modules/pkg/package.json)
+     log: dependency optimized: pkg/named.js
+  dev next: undefined loads 1 errors ["500 /component.ts"] | deps pkg/named.js
+     log: Internal server error: "./helper.js" is not exported under the conditions ["module", "browser", "production", "import"] from package <dir>/node_modules/pkg (see exports field in <dir>/node_modules/pkg/package.json)
+## G2 a copied member uses a module that the package exports [head]
+  build ok {"names":["Named"],"hi":1} 
+  dev first: {"names":["Named"],"hi":1} loads 1 errors [] | deps pkg/helper.js pkg/named.js
+     log: dependencies optimized: pkg/helper.js, pkg/named.js
+  dev next: {"names":["Named"],"hi":1} loads 1 errors [] | deps pkg/helper.js pkg/named.js
+## L1 linked, include, alias lists an exported trait module [head]
+  build ok {"names":["Named"],"inst":true} 
+  dev first: {"names":["Named"],"inst":false} loads 1 errors [] | deps pkg
+  dev next: {"names":["Named"],"inst":false} loads 1 errors [] | deps pkg
+## L4 as L1, the component imports the trait itself [head]
+  build ok {"names":["Named"],"inst":true} 
+  dev first: {"names":["Named"],"inst":false} loads 1 errors [] | deps pkg
+  dev next: {"names":["Named"],"inst":false} loads 1 errors [] | deps pkg
+## L2 as L1, both entries included [head]
+  build ok {"names":["Named"],"inst":true} 
+  dev first: {"names":["Named"],"inst":true} loads 1 errors [] | deps pkg pkg/named.js named-DWZvqsWR
+  dev next: {"names":["Named"],"inst":true} loads 1 errors [] | deps pkg pkg/named.js named-DWZvqsWR
+## L3 linked, no include, alias [head]
+  build ok {"names":["Named"],"inst":true} 
+  dev first: {"names":["Named"],"inst":true} loads 1 errors [] | deps 
+  dev next: {"names":["Named"],"inst":true} loads 1 errors [] | deps 
+## H1 hoisted, the alias spreads the alias of a dep, whose trait is relative [head]
+  build ok {"names":["Named"],"hi":1} 
+  dev first: {"names":["Named"],"hi":1} loads 1 errors [] | deps dep/named.js pkg
+     log: dependencies optimized: dep/named.js, pkg
+  dev next: {"names":["Named"],"hi":1} loads 1 errors [] | deps dep/named.js pkg
+
+### probes/linked.ts.txt, main, the G, H and L cases
+## G1 a copied member uses a module that the package does not export [main]
+  build FAIL Build failed with 1 error: /  / [rolldown:vite-resolve] plugin `rolldown:vite-resolve` threw an error
+  dev first: undefined loads 1 errors ["500 /component.ts"] | deps pkg/named.js
+     log: Internal server error: ENOENT: no such file or directory, open '<dir>/node_modules/.vite/deps/pkg_named__js.js'
+     log: dependency optimized: pkg/named.js
+  dev next: undefined loads 1 errors ["The requested module '/node_modules/.vite/deps/pkg_named__js.js?v=68a14b3b' does not provide an export named '__mxflat_help_92005ecf'"] | deps pkg/named.js
+     log: [Unhandled error] SyntaxError: The requested module '/node_modules/.vite/deps/pkg_named__js.js?v=68a14b3b' does not provide an export named '__mxflat_help_92005ecf'
+## G2 a copied member uses a module that the package exports [main]
+  build ok {"names":["Named"],"hi":1} 
+  dev first: undefined loads 1 errors ["500 /component.ts"] | deps pkg/named.js
+     log: Internal server error: ENOENT: no such file or directory, open '<dir>/node_modules/.vite/deps/pkg_named__js.js'
+     log: dependency optimized: pkg/named.js
+  dev next: undefined loads 1 errors ["The requested module '/node_modules/.vite/deps/pkg_named__js.js?v=b6edc13b' does not provide an export named '__mxflat_help_92005ecf'"] | deps pkg/named.js
+     log: [Unhandled error] SyntaxError: The requested module '/node_modules/.vite/deps/pkg_named__js.js?v=b6edc13b' does not provide an export named '__mxflat_help_92005ecf'
+## L1 linked, include, alias lists an exported trait module [main]
+  build ok {"names":["Named"],"inst":true} 
+  dev first: undefined loads 1 errors ["500 /component.ts"] | deps pkg
+     log: Internal server error: trait-flattener (trait-list): List isn't a tuple alias that can be read
+  dev next: undefined loads 1 errors ["500 /component.ts"] | deps pkg
+     log: Internal server error: trait-flattener (trait-list): List isn't a tuple alias that can be read
+## L4 as L1, the component imports the trait itself [main]
+  build ok {"names":["Named"],"inst":true} 
+  dev first: {"names":["Named"],"inst":false} loads 1 errors [] | deps pkg
+  dev next: {"names":["Named"],"inst":false} loads 1 errors [] | deps pkg
+## L2 as L1, both entries included [main]
+  build ok {"names":["Named"],"inst":true} 
+  dev first: undefined loads 1 errors ["500 /component.ts"] | deps pkg pkg/named.js named-v-A00PA9
+     log: Internal server error: trait-flattener (trait-list): List isn't a tuple alias that can be read
+  dev next: undefined loads 1 errors ["500 /component.ts"] | deps pkg pkg/named.js named-v-A00PA9
+     log: Internal server error: trait-flattener (trait-list): List isn't a tuple alias that can be read
+## L3 linked, no include, alias [main]
+  build ok {"names":["Named"],"inst":true} 
+  dev first: {"names":["Named"],"inst":true} loads 1 errors [] | deps 
+  dev next: {"names":["Named"],"inst":true} loads 1 errors [] | deps 
+## H1 hoisted, the alias spreads the alias of a dep, whose trait is relative [main]
+  build ok {"names":["Named"],"hi":1} 
+  dev first: undefined loads 1 errors ["500 /component.ts"] | deps pkg
+     log: Internal server error: trait-flattener (trait-list): List isn't a tuple alias that can be read
+     log: dependency optimized: pkg
+  dev next: undefined loads 1 errors ["500 /component.ts"] | deps pkg
+     log: Internal server error: trait-flattener (trait-list): List isn't a tuple alias that can be read
+
+### probes/installed.ts.txt, head
+## C1 @ydinjs/core installed [head]
+  build ok {"base":true,"dis":true,"sized":true,"observed":["disabled","href","target","size"],"html":"<x-c disabled=\"\" href=\"/x\" size=\"l\"></x-c>","table":true} 
+  dev first: {"base":true,"dis":true,"sized":true,"observed":["disabled","href","target","size"],"html":"<x-c disabled=\"\" href=\"/x\" size=\"l\"></x-c>","table":true} loads 2 errors [] | deps @ydinjs/core/attribute.js @ydinjs/core/element.js @ydinjs/core/traits/attribute-traits.js @ydinjs/core/traits/composition.js @ydinjs/core/traits/disableable.js @ydinjs/core/traits/linkable.js element-DGe25uQj useAttributes-BXKa7WAG
+     log: dependency optimized: @ydinjs/core/traits/linkable.js
+     log: optimized dependencies changed. reloading
+     urls: /node_modules/.vite/deps/@ydinjs_core_element__js.js?v=e38245f9 /node_modules/.vite/deps/@ydinjs_core_attribute__js.js?v=96f2a9bd /node_modules/.vite/deps/@ydinjs_core_traits_disableable__js.js?v=73d56ce4 /node_modules/.vite/deps/@ydinjs_core_traits_attribute-traits__js.js?v=bc97f98f /node_modules/.vite/deps/@ydinjs_core_traits_composition__js.js?v=27cc1faf /node_modules/.vite/deps/@ydinjs_core_traits_linkable__js.js?v=cf979d1a /node_modules/.vite/deps/@ydinjs_core_attribute__js.js?v=0ccf9e9d /node_modules/.vite/deps/@ydinjs_core_traits_attribute-traits__js.js?v=0ccf9e9d /node_modules/.vite/deps/@ydinjs_core_traits_composition__js.js?v=0ccf9e9d /node_modules/.vite/deps/@ydinjs_core_element__js.js?v=0ccf9e9d /node_modules/.vite/deps/@ydinjs_core_traits_disableable__js.js?v=0ccf9e9d /node_modules/.vite/deps/@ydinjs_core_traits_linkable__js.js?v=0ccf9e9d
+  dev next: {"base":true,"dis":true,"sized":true,"observed":["disabled","href","target","size"],"html":"<x-c disabled=\"\" href=\"/x\" size=\"l\"></x-c>","table":true} loads 1 errors [] | deps @ydinjs/core/attribute.js @ydinjs/core/element.js @ydinjs/core/traits/attribute-traits.js @ydinjs/core/traits/composition.js @ydinjs/core/traits/disableable.js @ydinjs/core/traits/linkable.js element-DGe25uQj useAttributes-BXKa7WAG
+     urls: /node_modules/.vite/deps/@ydinjs_core_element__js.js?v=0ccf9e9d /node_modules/.vite/deps/@ydinjs_core_attribute__js.js?v=0ccf9e9d /node_modules/.vite/deps/@ydinjs_core_traits_disableable__js.js?v=0ccf9e9d /node_modules/.vite/deps/@ydinjs_core_traits_attribute-traits__js.js?v=0ccf9e9d /node_modules/.vite/deps/@ydinjs_core_traits_composition__js.js?v=0ccf9e9d /node_modules/.vite/deps/@ydinjs_core_traits_linkable__js.js?v=0ccf9e9d
+## C2 @ydinjs/core installed, cacheDir outside node_modules [head]
+  dev first: {"base":true,"dis":true,"sized":true,"observed":["disabled","href","target","size"],"html":"<x-c disabled=\"\" href=\"/x\" size=\"l\"></x-c>","table":true} loads 1 errors [] | deps @ydinjs/core/attribute.js @ydinjs/core/element.js @ydinjs/core/traits/attribute-traits.js @ydinjs/core/traits/composition.js @ydinjs/core/traits/disableable.js @ydinjs/core/traits/linkable.js element-B9Ac5rVT useAttributes-CZJ2XOu5
+     log: dependency optimized: @ydinjs/core/traits/linkable.js
+     log: optimized dependencies changed. reloading
+     urls: 
+  dev next: {"base":true,"dis":true,"sized":true,"observed":["disabled","href","target","size"],"html":"<x-c disabled=\"\" href=\"/x\" size=\"l\"></x-c>","table":true} loads 1 errors [] | deps @ydinjs/core/attribute.js @ydinjs/core/element.js @ydinjs/core/traits/attribute-traits.js @ydinjs/core/traits/composition.js @ydinjs/core/traits/disableable.js @ydinjs/core/traits/linkable.js element-B9Ac5rVT useAttributes-CZJ2XOu5
+     urls: 
+## C3 @ydinjs/core installed and excluded [head]
+  dev first: {"base":true,"dis":true,"sized":true,"observed":["disabled","href","target","size"],"html":"<x-c disabled=\"\" href=\"/x\" size=\"l\"></x-c>","table":true} loads 1 errors [] | deps 
+     urls: 
+  dev next: {"base":true,"dis":true,"sized":true,"observed":["disabled","href","target","size"],"html":"<x-c disabled=\"\" href=\"/x\" size=\"l\"></x-c>","table":true} loads 1 errors [] | deps 
+     urls: 
+## C4 @ydinjs/material-x and core installed, a component over Button [head]
+  build ok {"base":true,"chk":true,"dis":true,"observed":["color","size","shape","disabled","name","type","checked"],"html":"<x-c checked=\"\" disabled=\"\"></x-c>","shadow":true} 
+  dev first: {"base":true,"chk":true,"dis":true,"observed":["color","size","shape","disabled","name","type","checked"],"html":"<x-c checked=\"\" disabled=\"\"></x-c>","shadow":true} loads 2 errors [] | deps @ydinjs/core/attribute.js @ydinjs/core/traits/checkable.js @ydinjs/core/traits/composition.js @ydinjs/core/traits/disableable.js @ydinjs/material-x/button/button.js attribute-traits--8JYxlkM
+     log: dependency optimized: @ydinjs/core/attribute.js
+     log: optimized dependencies changed. reloading
+     urls: 
+  dev next: {"base":true,"chk":true,"dis":true,"observed":["color","size","shape","disabled","name","type","checked"],"html":"<x-c checked=\"\" disabled=\"\"></x-c>","shadow":true} loads 1 errors [] | deps @ydinjs/core/attribute.js @ydinjs/core/traits/checkable.js @ydinjs/core/traits/composition.js @ydinjs/core/traits/disableable.js @ydinjs/material-x/button/button.js attribute-traits--8JYxlkM
+     urls:
+
+### probes/installed.ts.txt, main
+## C1 @ydinjs/core installed [main]
+  build ok {"base":true,"dis":true,"sized":true,"observed":["disabled","href","target","size"],"html":"<x-c disabled=\"\" href=\"/x\" size=\"l\"></x-c>","table":true} 
+  dev first: undefined loads 2 errors ["500 /component.ts"] | deps @ydinjs/core/attribute.js @ydinjs/core/element.js @ydinjs/core/traits/attribute-traits.js @ydinjs/core/traits/composition.js @ydinjs/core/traits/disableable.js @ydinjs/core/traits/linkable.js element-BR2n41bw useAttributes-BPjv1-XZ
+     log: Internal server error: ENOENT: no such file or directory, open '<dir>/node_modules/.vite/deps/@ydinjs_core_traits_linkable__js.js'
+     log: dependency optimized: @ydinjs/core/traits/linkable.js
+     log: optimized dependencies changed. reloading
+     log: Internal server error: trait-flattener (static-kind): ControlledElement.observedAttributes: the base's class chain can't be read to find its kind
+     urls: /node_modules/.vite/deps/@ydinjs_core_element__js.js?v=e49aeb04 /node_modules/.vite/deps/@ydinjs_core_attribute__js.js?v=83f7c7ea /node_modules/.vite/deps/@ydinjs_core_traits_disableable__js.js?v=4395dc98 /node_modules/.vite/deps/@ydinjs_core_traits_attribute-traits__js.js?v=d5e790e7 /node_modules/.vite/deps/@ydinjs_core_element__js.js?v=f83df154 /node_modules/.vite/deps/@ydinjs_core_attribute__js.js?v=f83df154 /node_modules/.vite/deps/@ydinjs_core_traits_disableable__js.js?v=f83df154 /node_modules/.vite/deps/@ydinjs_core_traits_attribute-traits__js.js?v=f83df154 /node_modules/.vite/deps/@ydinjs_core_traits_composition__js.js?v=f83df154
+  dev next: undefined loads 1 errors ["500 /component.ts"] | deps @ydinjs/core/attribute.js @ydinjs/core/element.js @ydinjs/core/traits/attribute-traits.js @ydinjs/core/traits/composition.js @ydinjs/core/traits/disableable.js @ydinjs/core/traits/linkable.js element-BR2n41bw useAttributes-BPjv1-XZ
+     log: Internal server error: trait-flattener (static-kind): ControlledElement.observedAttributes: the base's class chain can't be read to find its kind
+     urls: /node_modules/.vite/deps/@ydinjs_core_element__js.js?v=f83df154 /node_modules/.vite/deps/@ydinjs_core_attribute__js.js?v=f83df154 /node_modules/.vite/deps/@ydinjs_core_traits_disableable__js.js?v=f83df154 /node_modules/.vite/deps/@ydinjs_core_traits_attribute-traits__js.js?v=f83df154 /node_modules/.vite/deps/@ydinjs_core_traits_composition__js.js?v=f83df154
+## C2 @ydinjs/core installed, cacheDir outside node_modules [main]
+  dev first: undefined loads 1 errors ["500 /component.ts"] | deps @ydinjs/core/attribute.js @ydinjs/core/element.js @ydinjs/core/traits/attribute-traits.js @ydinjs/core/traits/composition.js @ydinjs/core/traits/disableable.js element-DCZWv2P2
+     log: Internal server error: ENOENT: no such file or directory, open '<dir>/.cache/vite/deps/@ydinjs_core_traits_disableable__js.js'
+     urls: 
+  dev next: undefined loads 2 errors ["500 /component.ts"] | deps @ydinjs/core/attribute.js @ydinjs/core/element.js @ydinjs/core/traits/attribute-traits.js @ydinjs/core/traits/composition.js @ydinjs/core/traits/disableable.js @ydinjs/core/traits/linkable.js element-DCZWv2P2 useAttributes-PdZunrhc
+     log: Internal server error: ENOENT: no such file or directory, open '<dir>/.cache/vite/deps/@ydinjs_core_traits_linkable__js.js'
+     log: dependency optimized: @ydinjs/core/traits/linkable.js
+     log: optimized dependencies changed. reloading
+     log: Internal server error: trait-flattener (static-kind): ControlledElement.observedAttributes: the base's class chain can't be read to find its kind
+     urls: 
+## C3 @ydinjs/core installed and excluded [main]
+  dev first: {"base":true,"dis":true,"sized":true,"observed":["disabled","href","target","size"],"html":"<x-c disabled=\"\" href=\"/x\" size=\"l\"></x-c>","table":true} loads 1 errors [] | deps 
+     urls: 
+  dev next: {"base":true,"dis":true,"sized":true,"observed":["disabled","href","target","size"],"html":"<x-c disabled=\"\" href=\"/x\" size=\"l\"></x-c>","table":true} loads 1 errors [] | deps 
+     urls: 
+## C4 @ydinjs/material-x and core installed, a component over Button [main]
+  build ok {"base":true,"chk":true,"dis":true,"observed":["color","size","shape","disabled","name","type","checked"],"html":"<x-c checked=\"\" disabled=\"\"></x-c>","shadow":true} 
+  dev first: undefined loads 1 errors ["500 /component.ts"] | deps @ydinjs/core/traits/checkable.js @ydinjs/core/traits/composition.js @ydinjs/core/traits/disableable.js @ydinjs/material-x/button/button.js attribute-traits-B5u10CJj
+     log: Internal server error: ENOENT: no such file or directory, open '<dir>/node_modules/.vite/deps/@ydinjs_core_traits_checkable__js.js'
+     urls: 
+  dev next: {"base":true,"chk":true,"dis":true,"observed":["color","size","shape","disabled","name","type","checked"],"html":"<x-c checked=\"\" disabled=\"\"></x-c>","shadow":true} loads 1 errors [] | deps @ydinjs/core/traits/checkable.js @ydinjs/core/traits/composition.js @ydinjs/core/traits/disableable.js @ydinjs/material-x/button/button.js attribute-traits-B5u10CJj
+     urls:
+
+### Tests, in Node: vitest run -c vitest.config.ts, in a copy of the package
+unmutated: 388 of 388 pass in 14 files
+tests/optimizer.node.test.ts, 18 rows, with one mutation each:
+  M1 the loader keeps the copy's path: 15 fail in the first run. In 3 of 7 runs, "should serve a component over the package's base on the first start" with the default cacheDir passes
+  M2 the path test in place of the optimizer's check: 1 fails, the untransformed copy with cacheDir moved
+  M3 no package specifier for a bundled module: 4 fail, the alias rows
+  M4 no reading of exports: 2 fail, the rows whose alias is in another module
+  M5 an entry with no src throws in place of null: none fails
+  M6 a file that a bundled file imports isn't recorded: 2 fail, the rows whose alias is in another module

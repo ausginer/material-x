@@ -1,0 +1,233 @@
+# probes/recheck-forms.ts.txt, on Linux, 2026-12-25. Vite 8.4.0-beta.1, rolldown 1.3.2, in Node.
+# [base] is the plugin of c491047ec, which main has too, [old] of b2b2df714 and [head] of 7be53503c.
+# A result is [the method, the static, instanceof against the trait's class, the method of that class's own instance].
+# The number after the version counts how often a dep/helper.js was evaluated up to then.
+
+## P first start, noExternal and discovery
+[base] own one version first ["v:2",["own"],true,"v:2"] loads 2
+[base] own one version next ["v:1",["own"],true,"v:1"] loads 1
+[base] own one version third ["v:1",["own"],true,"v:1"] loads 1
+[base] own one version one server, request 1 ["v:2",["own"],true,"v:2"] loads 2
+[base] own one version one server, request 2 ["v:0",["own"],true,"v:0"] loads 0
+[base] own one version one server, request 3 ["v:0",["own"],true,"v:0"] loads 0
+[base] list one version first ERR There is a new version of the pre-bundle for "<dir>/node_modules/.vite/deps_ssr/dep_named__js.js?v=<hash>", a page reload is going to ask for it.
+[base] list one version next ["v:1",["v"],true,"v:1"] loads 1
+[base] list one version third ["v:1",["v"],true,"v:1"] loads 1
+[base] list one version one server, request 1 ERR There is a new version of the pre-bundle for "<dir>/node_modules/.vite/deps_ssr/dep_named__js.js?v=<hash>", a page reload is going to ask for it.
+[base] list one version one server, request 2 ERR There is a new version of the pre-bundle for "<dir>/node_modules/.vite/deps_ssr/dep_named__js.js?v=<hash>", a page reload is going to ask for it.
+[base] list one version one server, request 3 ERR There is a new version of the pre-bundle for "<dir>/node_modules/.vite/deps_ssr/dep_named__js.js?v=<hash>", a page reload is going to ask for it.
+[base] own two versions first ["v1:2",["own"],true,"v2:2"] loads 2
+[base] own two versions next ["v1:2",["own"],true,"v2:2"] loads 2
+[base] own two versions third ["v1:2",["own"],true,"v2:2"] loads 2
+[base] own two versions one server, request 1 ["v1:2",["own"],true,"v2:2"] loads 2
+[base] own two versions one server, request 2 ["v1:2",["own"],true,"v2:2"] loads 0
+[base] own two versions one server, request 3 ["v1:2",["own"],true,"v2:2"] loads 0
+[base] list two versions first ["v1:2",["v"],false,"v2:2"] loads 2
+[base] list two versions next ["v1:2",["v"],false,"v2:2"] loads 2
+[base] list two versions third ["v1:2",["v"],false,"v2:2"] loads 2
+[base] list two versions one server, request 1 ["v1:2",["v"],false,"v2:2"] loads 2
+[base] list two versions one server, request 2 ["v1:2",["v"],false,"v2:2"] loads 0
+[base] list two versions one server, request 3 ["v1:2",["v"],false,"v2:2"] loads 0
+[base] Vite alone first [1,"v:1"] loads 1
+[base] Vite alone next [1,"v:1"] loads 1
+[base] Vite alone, dep in a second module first [1,"v:1"] loads 1
+[base] Vite alone, dep in a second module next [1,"v:1"] loads 1
+## Q virtual module with an absolute id
+[base] in the project, app ["virtual",["own"],true] | imports 
+[base] in the project module runner ["virtual",["own"],true,"virtual"] loads 0
+[base] in the project page /@fs<repo>/packages/core/traits/composition.js, /sub/named.ts, /sub/named.ts, /__t.js
+[base]    that import export const t = 'virtual';
+## R external package with the name of a built-in
+[base] one version, application ["v",["own"],true] | imports 
+[base] one version, a library, pkg bundled, then an application of it ["v",["own"],true] | imports 
+[base] one version, a library, pkg and events external, then an application of it ["v",["own"],true] | imports 
+[base] two versions, application ["v1",["own"],true] | imports 
+[base] two versions, a library, pkg bundled, then an application of it ["v1",["own"],true] | imports 
+[base] two versions, a library, pkg and events external, then an application of it ["v1",["own"],true] | imports 
+## S Vitest with the environment of a page
+[base] own one version environment client ["v:1",["own"],true,"v:1"]
+[base] own one version environment ssr ["v:1",["own"],true,"v:1"]
+[base] list one version environment client ["v:1",["v"],true,"v:1"]
+[base] list one version environment ssr ["v:1",["v"],true,"v:1"]
+[base] own two versions environment client ["v1:2",["own"],true,"v2:2"]
+[base] own two versions environment ssr ["v1:2",["own"],true,"v2:2"]
+[base] list two versions environment client ["v1:2",["v"],false,"v2:2"]
+[base] list two versions environment ssr ["v1:2",["v"],false,"v2:2"]
+## T supertrait and a text with a query, module runner
+[base] text ?raw ERR Unknown file extension ".txt" for <dir>/node_modules/dep/text.txt
+[base] dep linked, one version ["v:2",["v"],false,"v:2"] loads 2
+## U a plugin gives a virtual module for an installed package
+[base] app ["virtual",["own"],true] | imports 
+[base] module runner ["v:1",["own"],true,"v:1"] loads 1
+[base] page /@fs<repo>/packages/core/traits/composition.js, /sub/named.ts, /sub/named.ts, /@id/__x00__dep
+## V a built-in, and the project has a package of its name, module runner
+[base] path module runner ["built-in",["own"],true,"built-in"] loads 0
+[base] path, vite ssr build ["built-in",["own"],true] | imports path
+[base] path, rolldown, external ["built-in",["own"],true] | imports path
+[base] node:path module runner ["built-in",["own"],true,"built-in"] loads 0
+[base] node:path, vite ssr build ["built-in",["own"],true] | imports node:path
+[base] node:path, rolldown, external ["built-in",["own"],true] | imports node:path
+## W the runner of the environment, several requests
+[base] one version request 1 ERR There is a new version of the pre-bundle for "<dir>/node_mod
+[base] one version request 2 ["v:2",["v"],true,"v:2"]
+[base] one version request 3 ["v:2",["v"],true,"v:2"]
+[base] one version request 4 ["v:2",["v"],true,"v:2"]
+[base] two versions request 1 ["v1:2",["v"],false,"v2:2"]
+[base] two versions request 2 ["v1:2",["v"],false,"v2:2"]
+[base] two versions request 3 ["v1:2",["v"],false,"v2:2"]
+[base] two versions request 4 ["v1:2",["v"],false,"v2:2"]
+[base] Vite alone, ssrLoadModule, request 1 [false]
+[base] Vite alone, ssrLoadModule, request 2 [true]
+[base] Vite alone, ssrLoadModule, request 3 [true]
+
+## P first start, noExternal and discovery
+[old] own one version first ["v:2",["own"],true,"v:2"] loads 2
+[old] own one version next ["v:1",["own"],true,"v:1"] loads 1
+[old] own one version third ["v:1",["own"],true,"v:1"] loads 1
+[old] own one version one server, request 1 ["v:2",["own"],true,"v:2"] loads 2
+[old] own one version one server, request 2 ["v:0",["own"],true,"v:0"] loads 0
+[old] own one version one server, request 3 ["v:0",["own"],true,"v:0"] loads 0
+[old] list one version first ERR There is a new version of the pre-bundle for "<dir>/node_modules/.vite/deps_ssr/mxflat_<dir>_node___modules_dep_named__js.js?v=<hash>", a page reload is going to ask for it.
+[old] list one version next ["v:1",["v"],true,"v:1"] loads 1
+[old] list one version third ["v:1",["v"],true,"v:1"] loads 1
+[old] list one version one server, request 1 ERR There is a new version of the pre-bundle for "<dir>/node_modules/.vite/deps_ssr/mxflat_<dir>_node___modules_dep_named__js.js?v=<hash>", a page reload is going to ask for it.
+[old] list one version one server, request 2 ERR There is a new version of the pre-bundle for "<dir>/node_modules/.vite/deps_ssr/mxflat_<dir>_node___modules_dep_named__js.js?v=<hash>", a page reload is going to ask for it.
+[old] list one version one server, request 3 ERR There is a new version of the pre-bundle for "<dir>/node_modules/.vite/deps_ssr/mxflat_<dir>_node___modules_dep_named__js.js?v=<hash>", a page reload is going to ask for it.
+[old] own two versions first ["v2:2",["own"],true,"v2:2"] loads 2
+[old] own two versions next ["v2:1",["own"],true,"v2:1"] loads 1
+[old] own two versions third ["v2:1",["own"],true,"v2:1"] loads 1
+[old] own two versions one server, request 1 ["v2:2",["own"],true,"v2:2"] loads 2
+[old] own two versions one server, request 2 ["v2:0",["own"],true,"v2:0"] loads 0
+[old] own two versions one server, request 3 ["v2:0",["own"],true,"v2:0"] loads 0
+[old] list two versions first ERR There is a new version of the pre-bundle for "<dir>/node_modules/.vite/deps_ssr/mxflat_<dir>_node___modules_pkg_node___modules_dep_named__js.js?v=<hash>", a page reload is going to ask for it.
+[old] list two versions next ["v2:1",["v"],true,"v2:1"] loads 1
+[old] list two versions third ["v2:1",["v"],true,"v2:1"] loads 1
+[old] list two versions one server, request 1 ERR There is a new version of the pre-bundle for "<dir>/node_modules/.vite/deps_ssr/mxflat_<dir>_node___modules_pkg_node___modules_dep_named__js.js?v=<hash>", a page reload is going to ask for it.
+[old] list two versions one server, request 2 ERR There is a new version of the pre-bundle for "<dir>/node_modules/.vite/deps_ssr/mxflat_<dir>_node___modules_pkg_node___modules_dep_named__js.js?v=<hash>", a page reload is going to ask for it.
+[old] list two versions one server, request 3 ERR There is a new version of the pre-bundle for "<dir>/node_modules/.vite/deps_ssr/mxflat_<dir>_node___modules_pkg_node___modules_dep_named__js.js?v=<hash>", a page reload is going to ask for it.
+[old] Vite alone first [1,"v:1"] loads 1
+[old] Vite alone next [1,"v:1"] loads 1
+[old] Vite alone, dep in a second module first [1,"v:1"] loads 1
+[old] Vite alone, dep in a second module next [1,"v:1"] loads 1
+## Q virtual module with an absolute id
+[old] in the project, app ["virtual",["own"],true] | imports 
+[old] in the project module runner ERR Failed to load url ../../../../../../../../../../__t.js (resolved id: ../../../../../../../../../../__t.js) in <dir>/component.ts. Does the file exist?
+[old] in the project page ERR Failed to resolve import "../../../../../../../../../../__t.js" from "gen/component.ts". Does the file exist?
+## R external package with the name of a built-in
+[old] one version, application ["v",["own"],true] | imports 
+[old] one version, a library, pkg bundled, then an application of it ["v",["own"],true] | imports 
+[old] one version, a library, pkg and events external, then an application of it ["v",["own"],true] | imports 
+[old] two versions, application ["v2",["own"],true] | imports 
+[old] two versions a library, pkg bundled Build failed with 1 error: / [plugin trait-flattener] <dir>/component.ts
+[old] two versions a library, pkg and events external Build failed with 1 error: / [plugin trait-flattener] <dir>/component.ts
+## S Vitest with the environment of a page
+[old] own one version environment client ["v:1",["own"],true,"v:1"]
+[old] own one version environment ssr ["v:1",["own"],true,"v:1"]
+[old] list one version environment client ["v:1",["v"],true,"v:1"]
+[old] list one version environment ssr ["v:1",["v"],true,"v:1"]
+[old] own two versions environment client ["v2:1",["own"],true,"v2:1"]
+[old] own two versions environment ssr ["v2:1",["own"],true,"v2:1"]
+[old] list two versions environment client ["v2:1",["v"],true,"v2:1"]
+[old] list two versions environment ssr ["v2:1",["v"],true,"v2:1"]
+## T supertrait and a text with a query, module runner
+[old] text ?raw ERR Unknown file extension ".txt" for <dir>/node_modules/dep/text.txt
+[old] dep linked, one version ["v:2",["v"],false,"v:2"] loads 2
+## U a plugin gives a virtual module for an installed package
+[old] app ["virtual",["own"],true] | imports 
+[old] module runner ["v:1",["own"],true,"v:1"] loads 1
+[old] page /@fs<repo>/packages/core/traits/composition.js, /sub/named.ts, /sub/named.ts, /@id/__x00__dep
+## V a built-in, and the project has a package of its name, module runner
+[old] path module runner ["the package",["own"],true,"built-in"] loads 0
+[old] path, vite ssr build ["built-in",["own"],true] | imports path
+[old] path, rolldown, external ["built-in",["own"],true] | imports path
+[old] node:path module runner ["built-in",["own"],true,"built-in"] loads 0
+[old] node:path, vite ssr build ["built-in",["own"],true] | imports node:path
+[old] node:path, rolldown, external ["built-in",["own"],true] | imports node:path
+## W the runner of the environment, several requests
+[old] one version request 1 ERR There is a new version of the pre-bundle for "<dir>/node_mod
+[old] one version request 2 ["v:2",["v"],true,"v:2"]
+[old] one version request 3 ["v:2",["v"],true,"v:2"]
+[old] one version request 4 ["v:2",["v"],true,"v:2"]
+[old] two versions request 1 ERR There is a new version of the pre-bundle for "<dir>/node_mod
+[old] two versions request 2 ["v2:2",["v"],true,"v2:2"]
+[old] two versions request 3 ["v2:2",["v"],true,"v2:2"]
+[old] two versions request 4 ["v2:2",["v"],true,"v2:2"]
+[old] Vite alone, ssrLoadModule, request 1 [false]
+[old] Vite alone, ssrLoadModule, request 2 [true]
+[old] Vite alone, ssrLoadModule, request 3 [true]
+
+## P first start, noExternal and discovery
+[head] own one version first ["v:2",["own"],true,"v:2"] loads 2
+[head] own one version next ["v:1",["own"],true,"v:1"] loads 1
+[head] own one version third ["v:1",["own"],true,"v:1"] loads 1
+[head] own one version one server, request 1 ["v:2",["own"],true,"v:2"] loads 2
+[head] own one version one server, request 2 ["v:0",["own"],true,"v:0"] loads 0
+[head] own one version one server, request 3 ["v:0",["own"],true,"v:0"] loads 0
+[head] list one version first ERR There is a new version of the pre-bundle for "<dir>/node_modules/.vite/deps_ssr/dep_named__js.js?v=<hash>", a page reload is going to ask for it.
+[head] list one version next ["v:1",["v"],true,"v:1"] loads 1
+[head] list one version third ["v:1",["v"],true,"v:1"] loads 1
+[head] list one version one server, request 1 ERR There is a new version of the pre-bundle for "<dir>/node_modules/.vite/deps_ssr/dep_named__js.js?v=<hash>", a page reload is going to ask for it.
+[head] list one version one server, request 2 ERR There is a new version of the pre-bundle for "<dir>/node_modules/.vite/deps_ssr/dep_named__js.js?v=<hash>", a page reload is going to ask for it.
+[head] list one version one server, request 3 ERR There is a new version of the pre-bundle for "<dir>/node_modules/.vite/deps_ssr/dep_named__js.js?v=<hash>", a page reload is going to ask for it.
+[head] own two versions first ["v2:2",["own"],true,"v2:2"] loads 2
+[head] own two versions next ["v2:1",["own"],true,"v2:1"] loads 1
+[head] own two versions third ["v2:1",["own"],true,"v2:1"] loads 1
+[head] own two versions one server, request 1 ["v2:2",["own"],true,"v2:2"] loads 2
+[head] own two versions one server, request 2 ["v2:0",["own"],true,"v2:0"] loads 0
+[head] own two versions one server, request 3 ["v2:0",["own"],true,"v2:0"] loads 0
+[head] list two versions first ERR There is a new version of the pre-bundle for "<dir>/node_modules/.vite/deps_ssr/mxflat_<dir>_node___modules_pkg_node___modules_dep_named__js.js?v=<hash>", a page reload is going to ask for it.
+[head] list two versions next ["v2:1",["v"],true,"v2:1"] loads 1
+[head] list two versions third ["v2:1",["v"],true,"v2:1"] loads 1
+[head] list two versions one server, request 1 ERR There is a new version of the pre-bundle for "<dir>/node_modules/.vite/deps_ssr/mxflat_<dir>_node___modules_pkg_node___modules_dep_named__js.js?v=<hash>", a page reload is going to ask for it.
+[head] list two versions one server, request 2 ERR There is a new version of the pre-bundle for "<dir>/node_modules/.vite/deps_ssr/mxflat_<dir>_node___modules_pkg_node___modules_dep_named__js.js?v=<hash>", a page reload is going to ask for it.
+[head] list two versions one server, request 3 ERR There is a new version of the pre-bundle for "<dir>/node_modules/.vite/deps_ssr/mxflat_<dir>_node___modules_pkg_node___modules_dep_named__js.js?v=<hash>", a page reload is going to ask for it.
+[head] Vite alone first [1,"v:1"] loads 1
+[head] Vite alone next [1,"v:1"] loads 1
+[head] Vite alone, dep in a second module first [1,"v:1"] loads 1
+[head] Vite alone, dep in a second module next [1,"v:1"] loads 1
+## Q virtual module with an absolute id
+[head] in the project, app ["virtual",["own"],true] | imports 
+[head] in the project module runner ERR Failed to load url ../../../../../../../../../../__t.js (resolved id: ../../../../../../../../../../__t.js) in <dir>/component.ts. Does the file exist?
+[head] in the project page ERR Failed to resolve import "../../../../../../../../../../__t.js" from "gen/component.ts". Does the file exist?
+## R external package with the name of a built-in
+[head] one version, application ["v",["own"],true] | imports 
+[head] one version, a library, pkg bundled, then an application of it ["v",["own"],true] | imports 
+[head] one version, a library, pkg and events external, then an application of it ["v",["own"],true] | imports 
+[head] two versions, application ["v2",["own"],true] | imports 
+[head] two versions, a library, pkg bundled, then an application of it ["v1",["own"],true] | imports 
+[head] two versions, a library, pkg and events external, then an application of it ["v1",["own"],true] | imports 
+## S Vitest with the environment of a page
+[head] own one version environment client ["v:1",["own"],true,"v:1"]
+[head] own one version environment ssr ["v:1",["own"],true,"v:1"]
+[head] list one version environment client ["v:1",["v"],true,"v:1"]
+[head] list one version environment ssr ["v:1",["v"],true,"v:1"]
+[head] own two versions environment client ["v2:1",["own"],true,"v2:1"]
+[head] own two versions environment ssr ["v2:1",["own"],true,"v2:1"]
+[head] list two versions environment client ["v2:1",["v"],true,"v2:1"]
+[head] list two versions environment ssr ["v2:1",["v"],true,"v2:1"]
+## T supertrait and a text with a query, module runner
+[head] text ?raw ERR Unknown file extension ".txt" for <dir>/node_modules/dep/text.txt
+[head] dep linked, one version ["v:2",["v"],false,"v:2"] loads 2
+## U a plugin gives a virtual module for an installed package
+[head] app ["virtual",["own"],true] | imports 
+[head] module runner ERR trait-flattener (trait-unresolved): Named reads help, imported from dep, and no specifier gives the component the module that this gives the trait, at <dir>/sub/named.ts:6:17
+[head] page ERR trait-flattener (trait-unresolved): Named reads help, imported from dep, and no specifier gives the component the module that this gives the trait, at <dir>/sub/named.ts:6:17
+## V a built-in, and the project has a package of its name, module runner
+[head] path module runner ["built-in",["own"],true,"built-in"] loads 0
+[head] path, vite ssr build ["built-in",["own"],true] | imports path
+[head] path, rolldown, external ["built-in",["own"],true] | imports path
+[head] node:path module runner ["built-in",["own"],true,"built-in"] loads 0
+[head] node:path, vite ssr build ["built-in",["own"],true] | imports node:path
+[head] node:path, rolldown, external ["built-in",["own"],true] | imports node:path
+## W the runner of the environment, several requests
+[head] one version request 1 ERR There is a new version of the pre-bundle for "<dir>/node_mod
+[head] one version request 2 ["v:2",["v"],true,"v:2"]
+[head] one version request 3 ["v:2",["v"],true,"v:2"]
+[head] one version request 4 ["v:2",["v"],true,"v:2"]
+[head] two versions request 1 ERR There is a new version of the pre-bundle for "<dir>/node_mod
+[head] two versions request 2 ["v2:2",["v"],true,"v2:2"]
+[head] two versions request 3 ["v2:2",["v"],true,"v2:2"]
+[head] two versions request 4 ["v2:2",["v"],true,"v2:2"]
+[head] Vite alone, ssrLoadModule, request 1 [false]
+[head] Vite alone, ssrLoadModule, request 2 [true]
+[head] Vite alone, ssrLoadModule, request 3 [true]

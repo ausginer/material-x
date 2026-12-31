@@ -1,0 +1,170 @@
+Read at cd8ac593c, one engine at a time. s is the state focus-visible, r the real :focus-visible.
+
+#### probes/focus-and-pointer, the head. A and A2 read `open` after the click only, which
+#### says nothing about an opening that the click then closed: probes/click-openings does.
+== chromium
+A button: plain tab open=true | plain click at once open=false | rich tab open=true | rich click at once open=false
+A mx-checkbox: plain tab open=true | plain click at once open=false | rich tab open=true | rich click at once open=false
+A mx-radio: plain tab open=true | plain click at once open=false | rich tab open=true | rich click at once open=false
+A mx-switch: plain tab open=true | plain click at once open=false | rich tab open=true | rich click at once open=false
+A mx-select: plain tab open=true | plain click at once open=false | rich tab open=true | rich click at once open=false
+A2 rich tooltips that a click opened at once: []
+B none on the host mx-button: / active=body
+B none on the host mx-connected-button-group: / / active=body
+B none on the host mx-split-button: pointerdown click / pointerdown secondaryaction / active=mx-split-button
+B none on an ancestor mx-button: / active=body
+B none on an ancestor mx-connected-button-group: / / active=body
+B none on an ancestor mx-split-button: pointerdown click / pointerdown secondaryaction / active=mx-split-button
+B auto mx-button: pointerdown click / active=mx-button
+B auto mx-connected-button-group: pointerdown click / pointerdown click / active=mx-button
+B auto mx-split-button: pointerdown click / pointerdown secondaryaction / active=mx-split-button
+C list item actions, gap press: events=[] active=body hit=mx-list
+C overlay without pointer-events of its own, hit at gap, beside: div,div
+D mx-button: s=1 r=1 | moveBefore s=1 r=1 | s=1 r=1 | removed s=0 r=0 | back s=0 r=0 | focus() s=1 r=1 | ancestor removed s=0 r=0
+D mx-split-button: s=1 r=1 | moveBefore s=1 r=1 | s=1 r=1 | removed s=0 r=0 | back s=0 r=0 | focus() s=1 r=1 | ancestor removed s=0 r=0
+D mx-text-field: s=1 r=1 | moveBefore s=1 r=1 | s=1 r=1 | removed s=0 r=0 | back s=0 r=0 | focus() s=1 r=1 | ancestor removed s=0 r=0
+D split inner moves: lead s=1 r=1 own truefalse | tail s=1 r=1 own falsetrue | press lead s=0 r=0 own falsefalse | press tail s=0 r=0 | key s=1 r=1
+D chip: s=1 r=1 | removeonly at once s=1 r=1 | after 4 frames s=0 r=0 | removeonly tab s=1 r=1
+E press .lead: fired=[click] focus=lead
+E press .tail: fired=[secondaryaction] focus=tail
+== firefox
+A button: plain tab open=true | plain click at once open=false | rich tab open=true | rich click at once open=false
+A mx-checkbox: plain tab open=true | plain click at once open=false | rich tab open=true | rich click at once open=false
+A mx-radio: plain tab open=true | plain click at once open=false | rich tab open=true | rich click at once open=false
+A mx-switch: plain tab open=true | plain click at once open=false | rich tab open=true | rich click at once open=false
+A mx-select: plain tab open=true | plain click at once open=false | rich tab open=true | rich click at once open=false
+A2 rich tooltips that a click opened at once: []
+B none on the host mx-button: / active=body
+B none on the host mx-connected-button-group: / / active=body
+B none on the host mx-split-button: pointerdown click / pointerdown secondaryaction / active=mx-split-button
+B none on an ancestor mx-button: / active=body
+B none on an ancestor mx-connected-button-group: / / active=body
+B none on an ancestor mx-split-button: pointerdown click / pointerdown secondaryaction / active=mx-split-button
+B auto mx-button: pointerdown click / active=mx-button
+B auto mx-connected-button-group: pointerdown click / pointerdown click / active=mx-button
+B auto mx-split-button: pointerdown click / pointerdown secondaryaction / active=mx-split-button
+C list item actions, gap press: events=[] active=body hit=mx-list
+C overlay without pointer-events of its own, hit at gap, beside: div,div
+D mx-button: s=1 r=1 | moveBefore s=1 r=1 | s=1 r=1 | removed s=0 r=0 | back s=0 r=0 | focus() s=1 r=1 | ancestor removed s=0 r=0
+D mx-split-button: s=1 r=1 | moveBefore s=1 r=1 | s=1 r=1 | removed s=0 r=0 | back s=0 r=0 | focus() s=1 r=1 | ancestor removed s=0 r=0
+D mx-text-field: s=1 r=1 | moveBefore s=1 r=1 | s=1 r=1 | removed s=0 r=0 | back s=0 r=0 | focus() s=1 r=1 | ancestor removed s=0 r=0
+D split inner moves: lead s=1 r=1 own truefalse | tail s=1 r=1 own falsetrue | press lead s=0 r=0 own falsefalse | press tail s=0 r=0 | key s=0 r=0
+D chip: s=1 r=1 | removeonly at once s=1 r=1 | after 4 frames s=0 r=0 | removeonly tab s=1 r=1
+E press .lead: fired=[click] focus=lead
+E press .tail: fired=[secondaryaction] focus=tail
+== webkit
+A button: plain tab open=true | plain click at once open=false | rich tab open=true | rich click at once open=false
+A mx-checkbox: plain tab open=true | plain click at once open=false | rich tab open=true | rich click at once open=false
+A mx-radio: plain tab open=true | plain click at once open=false | rich tab open=true | rich click at once open=false
+A mx-switch: plain tab open=true | plain click at once open=false | rich tab open=true | rich click at once open=false
+A mx-select: plain tab open=true | plain click at once open=false | rich tab open=true | rich click at once open=false
+A2 rich tooltips that a click opened at once: []
+B none on the host mx-button: / active=body
+B none on the host mx-connected-button-group: / / active=body
+B none on the host mx-split-button: pointerdown click / pointerdown secondaryaction / active=mx-split-button
+B none on an ancestor mx-button: / active=body
+B none on an ancestor mx-connected-button-group: / / active=body
+B none on an ancestor mx-split-button: pointerdown click / pointerdown secondaryaction / active=mx-split-button
+B auto mx-button: pointerdown click / active=mx-button
+B auto mx-connected-button-group: pointerdown click / pointerdown click / active=mx-button
+B auto mx-split-button: pointerdown click / pointerdown secondaryaction / active=mx-split-button
+C list item actions, gap press: events=[] active=body hit=mx-list
+C overlay without pointer-events of its own, hit at gap, beside: div,div
+D mx-button: s=1 r=1 | no moveBefore | removed s=0 r=0 | back s=0 r=0 | focus() s=1 r=1 | ancestor removed s=0 r=0
+D mx-split-button: s=1 r=1 | no moveBefore | removed s=0 r=0 | back s=0 r=0 | focus() s=1 r=1 | ancestor removed s=0 r=0
+D mx-text-field: s=1 r=1 | no moveBefore | removed s=0 r=0 | back s=0 r=0 | focus() s=1 r=1 | ancestor removed s=0 r=0
+D split inner moves: lead s=1 r=1 own truefalse | tail s=1 r=1 own falsetrue | press lead s=0 r=0 own falsefalse | press tail s=0 r=0 | key s=0 r=0
+D chip: s=1 r=1 | removeonly at once s=1 r=1 | after 4 frames s=0 r=0 | removeonly tab s=1 r=1
+E press .lead: fired=[click] focus=lead
+E press .tail: fired=[secondaryaction] focus=tail
+
+#### The same, with split/main.styles.css as at b284ab5dc, lines B and C only
+== chromium
+B none on the host mx-button: / active=body
+B none on the host mx-connected-button-group: / / active=body
+B none on the host mx-split-button: / / active=body
+B none on an ancestor mx-button: / active=body
+B none on an ancestor mx-connected-button-group: / / active=body
+B none on an ancestor mx-split-button: / / active=body
+C list item actions, gap press: events=[click target=mx-split-button] active=mx-split-button hit=mx-split-button
+C overlay without pointer-events of its own, hit at gap, beside: mx-split-button,mx-split-button
+== firefox
+B none on the host mx-button: / active=body
+B none on the host mx-connected-button-group: / / active=body
+B none on the host mx-split-button: / / active=body
+B none on an ancestor mx-button: / active=body
+B none on an ancestor mx-connected-button-group: / / active=body
+B none on an ancestor mx-split-button: / / active=body
+C list item actions, gap press: events=[click target=mx-split-button] active=mx-list-button-item hit=mx-split-button
+C overlay without pointer-events of its own, hit at gap, beside: mx-split-button,mx-split-button
+== webkit
+B none on the host mx-button: / active=body
+B none on the host mx-connected-button-group: / / active=body
+B none on the host mx-split-button: / / active=body
+B none on an ancestor mx-button: / active=body
+B none on an ancestor mx-connected-button-group: / / active=body
+B none on an ancestor mx-split-button: / / active=body
+C list item actions, gap press: events=[click target=mx-split-button] active=mx-split-button hit=mx-split-button
+C overlay without pointer-events of its own, hit at gap, beside: mx-split-button,mx-split-button
+
+#### probes/list-item-and-hover, the head
+== chromium
+B2 none on an ancestor, list item without actions: clicks=[]
+B2 none on an ancestor, list item with actions: clicks=[mx-list-button-item,button]
+F hover leading button (group ends 0px after the trailing button): open=true
+F hover gap (group ends 0px after the trailing button): open=true
+F hover beside (group ends 0px after the trailing button): open=false
+== firefox
+B2 none on an ancestor, list item without actions: clicks=[]
+B2 none on an ancestor, list item with actions: clicks=[mx-list-button-item,button]
+F hover leading button (group ends 0px after the trailing button): open=true
+F hover gap (group ends 0px after the trailing button): open=true
+F hover beside (group ends 0px after the trailing button): open=false
+== webkit
+B2 none on an ancestor, list item without actions: clicks=[]
+B2 none on an ancestor, list item with actions: clicks=[mx-list-button-item,button]
+F hover leading button (group ends 0px after the trailing button): open=true
+F hover gap (group ends 0px after the trailing button): open=true
+F hover beside (group ends 0px after the trailing button): open=false
+
+#### The same, with split/main.styles.css as at b284ab5dc
+== chromium
+B2 none on an ancestor, list item without actions: clicks=[]
+B2 none on an ancestor, list item with actions: clicks=[mx-list-button-item,button]
+F hover leading button (group ends 0px after the trailing button): open=true
+F hover gap (group ends 0px after the trailing button): open=true
+F hover beside (group ends 0px after the trailing button): open=false
+== firefox
+B2 none on an ancestor, list item without actions: clicks=[]
+B2 none on an ancestor, list item with actions: clicks=[mx-list-button-item,button]
+F hover leading button (group ends 0px after the trailing button): open=true
+F hover gap (group ends 0px after the trailing button): open=true
+F hover beside (group ends 0px after the trailing button): open=false
+== webkit
+B2 none on an ancestor, list item without actions: clicks=[]
+B2 none on an ancestor, list item with actions: clicks=[mx-list-button-item,button]
+F hover leading button (group ends 0px after the trailing button): open=true
+F hover gap (group ends 0px after the trailing button): open=true
+F hover beside (group ends 0px after the trailing button): open=false
+
+#### probes/click-openings, the head
+== chromium
+G plain opened by the click: [mx-text-field(open,closed end open=false) mx-multiline-text-field(open,closed end open=false)] none: 27
+G rich opened by the click: [mx-text-field(open,closed end open=false) mx-multiline-text-field(open,closed end open=false)] none: 27
+== firefox
+G plain opened by the click: [mx-text-field(open,closed end open=false) mx-multiline-text-field(open,closed end open=false)] none: 27
+G rich opened by the click: [mx-text-field(open,closed end open=false) mx-multiline-text-field(open,closed end open=false)] none: 27
+== webkit
+G plain opened by the click: [mx-text-field(open,closed end open=false) mx-multiline-text-field(open,closed end open=false)] none: 27
+G rich opened by the click: [mx-text-field(open,closed end open=false) mx-multiline-text-field(open,closed end open=false)] none: 27
+
+#### The same, with the tooltip testing its anchor with :focus
+== chromium
+G plain opened by the click: [mx-button(open,closed end open=false) mx-icon-button(open,closed end open=false) mx-link-button(open,closed end open=false) mx-link-icon-button(open,closed end open=false) mx-switch-button(open,closed end open=false) mx-switch-icon-button(open,closed end open=false) mx-split-button(open,closed end open=false) mx-fab(open,closed end open=false) mx-link-fab(open,closed end open=false) mx-navigation-item(open,closed end open=false) mx-search-bar(open,closed end open=false) mx-button-card(open,closed end open=false) mx-link-card(open,closed end open=false) mx-assist-chip(open,closed end open=false) mx-filter-chip(open,closed end open=false) mx-suggestion-chip(open,closed end open=false) mx-input-chip(open,closed end open=false) mx-list-button-item(open,closed end open=false) mx-list-link-item(open,closed end open=false) mx-slider(open,closed end open=false) mx-tab(open,closed end open=false) mx-link-tab(open,closed end open=false) mx-text-field(open,closed end open=false) mx-multiline-text-field(open,closed end open=false) button(open,closed end open=false) mx-checkbox(open,closed end open=false) mx-radio(open,closed end open=false) mx-switch(open,closed end open=false) mx-select(open,closed end open=false)] none: 0
+G rich opened by the click: [mx-button(open,closed end open=false) mx-icon-button(open,closed end open=false) mx-link-button(open,closed end open=false) mx-link-icon-button(open,closed end open=false) mx-switch-button(open,closed end open=false) mx-switch-icon-button(open,closed end open=false) mx-split-button(open,closed end open=false) mx-fab(open,closed end open=false) mx-link-fab(open,closed end open=false) mx-navigation-item(open,closed end open=false) mx-search-bar(open,closed end open=false) mx-button-card(open,closed end open=false) mx-link-card(open,closed end open=false) mx-assist-chip(open,closed end open=false) mx-filter-chip(open,closed end open=false) mx-suggestion-chip(open,closed end open=false) mx-input-chip(open,closed end open=false) mx-list-button-item(open,closed end open=false) mx-list-link-item(open,closed end open=false) mx-slider(open,closed end open=false) mx-tab(open,closed end open=false) mx-link-tab(open,closed end open=false) mx-text-field(open,closed end open=false) mx-multiline-text-field(open,closed end open=false) button(open,closed end open=false) mx-checkbox(open,closed end open=false) mx-radio(open,closed end open=false) mx-switch(open,closed end open=false) mx-select(open,closed end open=false)] none: 0
+== firefox
+G plain opened by the click: [mx-button(open,closed end open=false) mx-icon-button(open,closed end open=false) mx-link-button(open,closed end open=false) mx-link-icon-button(open,closed end open=false) mx-switch-button(open,closed end open=false) mx-switch-icon-button(open,closed end open=false) mx-split-button(open,closed end open=false) mx-fab(open,closed end open=false) mx-link-fab(open,closed end open=false) mx-navigation-item(open,closed end open=false) mx-search-bar(open,closed end open=false) mx-button-card(open,closed end open=false) mx-link-card(open,closed end open=false) mx-assist-chip(open,closed end open=false) mx-filter-chip(open,closed end open=false) mx-suggestion-chip(open,closed end open=false) mx-input-chip(open,closed end open=false) mx-list-button-item(open,closed end open=false) mx-list-link-item(open,closed end open=false) mx-slider(open,closed end open=false) mx-tab(open,closed end open=false) mx-link-tab(open,closed end open=false) mx-text-field(open,closed end open=false) mx-multiline-text-field(open,closed end open=false) button(open,closed end open=false) mx-checkbox(open,closed end open=false) mx-radio(open,closed end open=false) mx-switch(open,closed end open=false) mx-select(open,closed end open=false)] none: 0
+G rich opened by the click: [mx-button(open,closed end open=false) mx-icon-button(open,closed end open=false) mx-link-button(open,closed end open=false) mx-link-icon-button(open,closed end open=false) mx-switch-button(open,closed end open=false) mx-switch-icon-button(open,closed end open=false) mx-split-button(open,closed end open=false) mx-fab(open,closed end open=false) mx-link-fab(open,closed end open=false) mx-navigation-item(open,closed end open=false) mx-search-bar(open,closed end open=false) mx-button-card(open,closed end open=false) mx-link-card(open,closed end open=false) mx-assist-chip(open,closed end open=false) mx-filter-chip(open,closed end open=false) mx-suggestion-chip(open,closed end open=false) mx-input-chip(open,closed end open=false) mx-list-button-item(open,closed end open=false) mx-list-link-item(open,closed end open=false) mx-slider(open,closed end open=false) mx-tab(open,closed end open=false) mx-link-tab(open,closed end open=false) mx-text-field(open,closed end open=false) mx-multiline-text-field(open,closed end open=false) button(open,closed end open=false) mx-checkbox(open,closed end open=false) mx-radio(open,closed end open=false) mx-switch(open,closed end open=false) mx-select(open,closed end open=false)] none: 0
+== webkit
+G plain opened by the click: [mx-button(open,closed end open=false) mx-icon-button(open,closed end open=false) mx-link-button(open,closed end open=false) mx-link-icon-button(open,closed end open=false) mx-switch-button(open,closed end open=false) mx-switch-icon-button(open,closed end open=false) mx-split-button(open,closed end open=false) mx-fab(open,closed end open=false) mx-link-fab(open,closed end open=false) mx-navigation-item(open,closed end open=false) mx-search-bar(open,closed end open=false) mx-button-card(open,closed end open=false) mx-link-card(open,closed end open=false) mx-assist-chip(open,closed end open=false) mx-filter-chip(open,closed end open=false) mx-suggestion-chip(open,closed end open=false) mx-input-chip(open,closed end open=false) mx-list-button-item(open,closed end open=false) mx-list-link-item(open,closed end open=false) mx-slider(open,closed end open=false) mx-tab(open,closed end open=false) mx-link-tab(open,closed end open=false) mx-text-field(open,closed end open=false) mx-multiline-text-field(open,closed end open=false) button(open,closed end open=false) mx-checkbox(open,closed end open=false) mx-radio(open,closed end open=false) mx-switch(open,closed end open=false) mx-select(open,closed end open=false)] none: 0
+G rich opened by the click: [mx-button(open,closed end open=false) mx-icon-button(open,closed end open=false) mx-link-button(open,closed end open=false) mx-link-icon-button(open,closed end open=false) mx-switch-button(open,closed end open=false) mx-switch-icon-button(open,closed end open=false) mx-split-button(open,closed end open=false) mx-fab(open,closed end open=false) mx-link-fab(open,closed end open=false) mx-navigation-item(open,closed end open=false) mx-search-bar(open,closed end open=false) mx-button-card(open,closed end open=false) mx-link-card(open,closed end open=false) mx-assist-chip(open,closed end open=false) mx-filter-chip(open,closed end open=false) mx-suggestion-chip(open,closed end open=false) mx-input-chip(open,closed end open=false) mx-list-button-item(open,closed end open=false) mx-list-link-item(open,closed end open=false) mx-slider(open,closed end open=false) mx-tab(open,closed end open=false) mx-link-tab(open,closed end open=false) mx-text-field(open,closed end open=false) mx-multiline-text-field(open,closed end open=false) button(open,closed end open=false) mx-checkbox(open,closed end open=false) mx-radio(open,closed end open=false) mx-switch(open,closed end open=false) mx-select(open,closed end open=false)] none: 0

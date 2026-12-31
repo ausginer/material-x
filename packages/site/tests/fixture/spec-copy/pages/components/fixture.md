@@ -11,11 +11,15 @@ Left out of this copy:
 
 - "Baseline" and its parts, Specs tab — <https://m3.material.io/components/fixture/specs#baseline>
 
+The _fixture_ opens with **marks**, `code`, a [link](https://example.com/), and an escaped \*
+
 ## Overview
 
 Text <script>window.fixtureScript = true</script> and <img src=x onerror="window.fixtureOnerror = true"> and <a href="javascript:window.fixtureLink = true">a link</a> and <style>body { display: none }</style> and a<br>break.
 
 Addresses: [one](javascript:alert(1)), [two](JAVASCRIPT:alert(1)), [three](java&#9;script:alert(1)), [four](vbscript:x), [five](data:text/html;base64,PGI+eDwvYj4=), ![six](javascript:alert(2)), ![seven](data:image/svg+xml;base64,PHN2Zy8+), [eight](https://example.com/) and ![nine](https://example.com/nine.png).
+
+![ten](<javascript:alert(3)>) — size not given, `just m3-spec-images components/fixture` → `.m3-spec-cache/images/components/fixture/overview-1.png`
 
 ## Specs
 

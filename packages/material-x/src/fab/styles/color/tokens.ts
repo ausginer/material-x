@@ -45,6 +45,7 @@ export const defaultColorTokens: ReadonlySignal<TokenPackage> = computed(() => {
         'elevation.hovered': `${setName}.hovered.container.elevation`,
         'state-layer.color': `${setName}.pressed.state-layer.color`,
         'state-layer.opacity': `${setName}.hovered.state-layer.opacity`,
+        'focus-layer.opacity': `${setName}.focused.state-layer.opacity`,
         'press-layer.opacity': `${setName}.pressed.state-layer.opacity`,
       })
       .renderDeclarations(createFABScopedDeclarationRenderer())

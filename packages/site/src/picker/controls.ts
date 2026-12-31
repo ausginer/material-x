@@ -1,13 +1,13 @@
 /*
  * The picker's controls (`repo:RD-170` property 8), which the popover and
- * Home's recolour bar hold with one state. This module shows and changes the
- * selection. `picker.ts`, which loads on demand, recolours the page with it.
+ * Home's recolor bar hold with one state. This module shows and changes the
+ * selection. `picker.ts`, which loads on demand, recolors the page with it.
  */
 import { computed, effect, signal, type Signal } from '@preact/signals-core';
 import '@ydinjs/material-x/button-group/connected-button-group.js';
 import '@ydinjs/material-x/button/switch-button.js';
 import '@ydinjs/material-x/switch/switch.js';
-import { bindSchemeControl } from '../theme/scheme-switch.ts';
+import { bindSchemeSwitch } from '../theme/scheme-switch.ts';
 import {
   SEEDS,
   STARTING_SEED,
@@ -65,9 +65,6 @@ addEventListener('pageshow', ({ persisted }) => {
   }
 });
 
-const seed = computed(() =>
-  SEEDS.find(({ id }) => id === selection.value.seed)!,
-);
 const variant = computed(() =>
   VARIANTS.find(({ id }) => id === selection.value.variant)!,
 );
@@ -82,6 +79,8 @@ export function bindControls(root: HTMLElement): void {
   const radios = seeds.querySelectorAll('input');
   const group = root.querySelector('mx-connected-button-group')!;
   const text = root.querySelector('.selection')!;
+  // Only a package's page has this line.
+  const source = root.querySelector('.seed-source');
 
   // WebKit doesn't match `:focus-visible` on a radio that an arrow key focuses,
   // so the group notes that an arrow key moved the focus, until the next press
@@ -105,17 +104,22 @@ export function bindControls(root: HTMLElement): void {
 
   effect(() => {
     for (const radio of radios) {
-      radio.checked = radio.value === seed.value.id;
+      radio.checked = radio.value === selection.value.seed;
     }
 
     if (group.value !== variant.value.id) {
       group.value = variant.value.id;
     }
 
-    const shown = `${seed.value.hex} · ${variant.value.label}`;
+    const { dataset } = seeds.querySelector<HTMLInputElement>('input:checked')!;
+    const shown = `${dataset['color']} · ${variant.value.label}`;
 
     if (text.textContent !== shown) {
       text.textContent = shown;
+    }
+
+    if (source) {
+      source.textContent = dataset['source']!;
     }
   });
 
@@ -134,5 +138,5 @@ export function bindControls(root: HTMLElement): void {
     selection.value = { seed: selection.value.seed, variant: member.value! };
   });
 
-  bindSchemeControl(root.querySelector('mx-switch')!);
+  bindSchemeSwitch(root.querySelector('mx-switch')!);
 }

@@ -1,0 +1,81 @@
+# probes/external-reach.ts.txt, on Linux, 2026-12-23. rolldown 1.3.2, Vite 8.4.0-beta.1.
+# The rows of "a trait that composes another module's trait" show another fault, which
+# main has too: checks/built-supertrait.txt.
+
+## 4798a3c06
+@@ tsdown | exports by path | the trait itself | imports ["published/dist/traits.js"] | a copy of the module: false | instanceof Described: true
+@@ tsdown | exports by path | a list in its trait's module | imports [] | a copy of the module: true | instanceof Described: false
+@@ tsdown | exports by path | a list in another module | imports [] | a copy of the module: true | instanceof Described: false
+@@ tsdown | exports by path | a trait that composes another module's trait | imports ["published/dist/composed.js"] | a copy of the module: false | instanceof Described: false
+@@ tsdown | exports by other names | the trait itself | imports ["published/traits.js"] | a copy of the module: false | instanceof Described: true
+@@ tsdown | exports by other names | a list in its trait's module | imports [] | a copy of the module: true | instanceof Described: false
+@@ tsdown | exports by other names | a list in another module | imports [] | a copy of the module: true | instanceof Described: false
+@@ tsdown | exports by other names | a trait that composes another module's trait | imports ["published/composed.js"] | a copy of the module: false | instanceof Described: false
+@@ tsdown | the trait is not exported | the trait itself | fails: trait-flattener (trait-unresolved): trait Described can't be resolved
+@@ tsdown | the trait is not exported | a list in its trait's module | fails: trait-flattener (trait-list): Own isn't a tuple alias that can be read
+@@ tsdown | the trait is not exported | a list in another module | imports [] | a copy of the module: true | instanceof Described: false
+@@ tsdown | the trait is not exported | a trait that composes another module's trait | imports ["published/composed.js"] | a copy of the module: false | instanceof Described: false
+@@ rolldown | exports by path | the trait itself | imports ["published/dist/traits.js"] | a copy of the module: false | instanceof Described: true
+@@ rolldown | exports by path | a list in its trait's module | imports [] | a copy of the module: true | instanceof Described: false
+@@ rolldown | exports by path | a list in another module | imports [] | a copy of the module: true | instanceof Described: false
+@@ rolldown | exports by path | a trait that composes another module's trait | imports ["published/dist/composed.js"] | a copy of the module: false | instanceof Described: false
+@@ rolldown | exports by other names | the trait itself | imports ["published/traits.js"] | a copy of the module: false | instanceof Described: true
+@@ rolldown | exports by other names | a list in its trait's module | imports [] | a copy of the module: true | instanceof Described: false
+@@ rolldown | exports by other names | a list in another module | imports [] | a copy of the module: true | instanceof Described: false
+@@ rolldown | exports by other names | a trait that composes another module's trait | imports ["published/composed.js"] | a copy of the module: false | instanceof Described: false
+@@ rolldown | the trait is not exported | the trait itself | fails: trait-flattener (trait-unresolved): trait Described can't be resolved
+@@ rolldown | the trait is not exported | a list in its trait's module | fails: trait-flattener (trait-list): Own isn't a tuple alias that can be read
+@@ rolldown | the trait is not exported | a list in another module | imports [] | a copy of the module: true | instanceof Described: false
+@@ rolldown | the trait is not exported | a trait that composes another module's trait | imports ["published/composed.js"] | a copy of the module: false | instanceof Described: false
+@@ Vite | exports by path | the trait itself | imports ["published/dist/traits.js"] | a copy of the module: false | instanceof Described: true
+@@ Vite | exports by path | a list in its trait's module | imports [] | a copy of the module: true | instanceof Described: false
+@@ Vite | exports by path | a list in another module | imports [] | a copy of the module: true | instanceof Described: false
+@@ Vite | exports by path | a trait that composes another module's trait | imports ["published/dist/composed.js"] | a copy of the module: false | instanceof Described: false
+@@ Vite | exports by other names | the trait itself | imports ["published/traits.js"] | a copy of the module: false | instanceof Described: true
+@@ Vite | exports by other names | a list in its trait's module | imports [] | a copy of the module: true | instanceof Described: false
+@@ Vite | exports by other names | a list in another module | imports [] | a copy of the module: true | instanceof Described: false
+@@ Vite | exports by other names | a trait that composes another module's trait | imports ["published/composed.js"] | a copy of the module: false | instanceof Described: false
+@@ Vite | the trait is not exported | the trait itself | fails: trait-flattener (trait-unresolved): trait Described can't be resolved
+@@ Vite | the trait is not exported | a list in its trait's module | fails: trait-flattener (trait-list): Own isn't a tuple alias that can be read
+@@ Vite | the trait is not exported | a list in another module | imports [] | a copy of the module: true | instanceof Described: false
+@@ Vite | the trait is not exported | a trait that composes another module's trait | imports ["published/composed.js"] | a copy of the module: false | instanceof Described: false
+
+## 4798a3c06 with probes/external-reach.diff.txt
+@@ tsdown | exports by path | the trait itself | imports ["published/dist/traits.js"] | a copy of the module: false | instanceof Described: true
+@@ tsdown | exports by path | a list in its trait's module | imports ["published/dist/traits.js"] | a copy of the module: false | instanceof Described: true
+@@ tsdown | exports by path | a list in another module | imports ["published/dist/traits.js"] | a copy of the module: false | instanceof Described: true
+@@ tsdown | exports by path | a trait that composes another module's trait | imports ["published/dist/composed.js"] | a copy of the module: false | instanceof Described: false
+@@ tsdown | exports by other names | the trait itself | imports ["published/traits.js"] | a copy of the module: false | instanceof Described: true
+@@ tsdown | exports by other names | a list in its trait's module | imports ["published/traits.js"] | a copy of the module: false | instanceof Described: true
+@@ tsdown | exports by other names | a list in another module | imports ["published/traits.js"] | a copy of the module: false | instanceof Described: true
+@@ tsdown | exports by other names | a trait that composes another module's trait | imports ["published/composed.js"] | a copy of the module: false | instanceof Described: false
+@@ tsdown | the trait is not exported | the trait itself | fails: trait-flattener (trait-unresolved): trait Described can't be resolved
+@@ tsdown | the trait is not exported | a list in its trait's module | fails: trait-flattener (trait-list): Own isn't a tuple alias that can be read
+@@ tsdown | the trait is not exported | a list in another module | fails: trait-flattener (trait-unresolved): no specifier of its package gives <dir>/node_modules/published/dist/traits.js from the component
+@@ tsdown | the trait is not exported | a trait that composes another module's trait | imports ["published/composed.js"] | a copy of the module: false | instanceof Described: false
+@@ rolldown | exports by path | the trait itself | imports ["published/dist/traits.js"] | a copy of the module: false | instanceof Described: true
+@@ rolldown | exports by path | a list in its trait's module | imports ["published/dist/traits.js"] | a copy of the module: false | instanceof Described: true
+@@ rolldown | exports by path | a list in another module | imports ["published/dist/traits.js"] | a copy of the module: false | instanceof Described: true
+@@ rolldown | exports by path | a trait that composes another module's trait | imports ["published/dist/composed.js"] | a copy of the module: false | instanceof Described: false
+@@ rolldown | exports by other names | the trait itself | imports ["published/traits.js"] | a copy of the module: false | instanceof Described: true
+@@ rolldown | exports by other names | a list in its trait's module | imports ["published/traits.js"] | a copy of the module: false | instanceof Described: true
+@@ rolldown | exports by other names | a list in another module | imports ["published/traits.js"] | a copy of the module: false | instanceof Described: true
+@@ rolldown | exports by other names | a trait that composes another module's trait | imports ["published/composed.js"] | a copy of the module: false | instanceof Described: false
+@@ rolldown | the trait is not exported | the trait itself | fails: trait-flattener (trait-unresolved): trait Described can't be resolved
+@@ rolldown | the trait is not exported | a list in its trait's module | fails: trait-flattener (trait-list): Own isn't a tuple alias that can be read
+@@ rolldown | the trait is not exported | a list in another module | fails: trait-flattener (trait-unresolved): no specifier of its package gives <dir>/node_modules/published/dist/traits.js from the component
+@@ rolldown | the trait is not exported | a trait that composes another module's trait | imports ["published/composed.js"] | a copy of the module: false | instanceof Described: false
+@@ Vite | exports by path | the trait itself | imports ["published/dist/traits.js"] | a copy of the module: false | instanceof Described: true
+@@ Vite | exports by path | a list in its trait's module | imports ["published/dist/traits.js"] | a copy of the module: false | instanceof Described: true
+@@ Vite | exports by path | a list in another module | imports ["published/dist/traits.js"] | a copy of the module: false | instanceof Described: true
+@@ Vite | exports by path | a trait that composes another module's trait | imports ["published/dist/composed.js"] | a copy of the module: false | instanceof Described: false
+@@ Vite | exports by other names | the trait itself | imports ["published/traits.js"] | a copy of the module: false | instanceof Described: true
+@@ Vite | exports by other names | a list in its trait's module | imports ["published/traits.js"] | a copy of the module: false | instanceof Described: true
+@@ Vite | exports by other names | a list in another module | imports ["published/traits.js"] | a copy of the module: false | instanceof Described: true
+@@ Vite | exports by other names | a trait that composes another module's trait | imports ["published/composed.js"] | a copy of the module: false | instanceof Described: false
+@@ Vite | the trait is not exported | the trait itself | fails: trait-flattener (trait-unresolved): trait Described can't be resolved
+@@ Vite | the trait is not exported | a list in its trait's module | fails: trait-flattener (trait-list): Own isn't a tuple alias that can be read
+@@ Vite | the trait is not exported | a list in another module | fails: trait-flattener (trait-unresolved): no specifier of its package gives <dir>/node_modules/published/dist/traits.js from the component
+@@ Vite | the trait is not exported | a trait that composes another module's trait | imports ["published/composed.js"] | a copy of the module: false | instanceof Described: false
+
+The package's 491 rows pass with the change, and its typecheck does.

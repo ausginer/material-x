@@ -1,0 +1,434 @@
+Readings of 2026-12-29 of the repair by repo:RD-273 as amended, on 9e0d50d00 with the change of the commit that adds this file.
+Playwright's engines, one at a time. Each mutation was reverted.
+
+# The behavior files of mx-bottom-sheet, mx-side-sheet and mx-dialog, unmutated
+chromium: 3 files, passed 288 failed 0 skipped 0
+firefox: 3 files, passed 275 failed 0 skipped 13
+webkit: 3 files, passed 270 failed 0 skipped 18
+
+# A wider set, in Chromium: tests/bottom-sheet, tests/side-sheet, tests/dialog, tests/search, tests/core/utils, and
+# tests/forwarded-slots, reduced-motion, closing-place, slotted-content and axe
+chromium: 26 files, passed 1925 failed 0 skipped 4
+
+# The mutations, on the three behavior files
+
+## Mutation 1: the browser’s own focus() in both sheets
+chromium: 3 files, passed 286 failed 2 skipped 0
+  FAIL mx-bottom-sheet opening on a page that scrolls (repo:RD-273) should bring the control of an element without a box to the lower edge of the content’s view, and keep the page where it is (#1230)
+  FAIL mx-side-sheet modal opening on a page that scrolls (repo:RD-273) should bring the control of an element without a box to the lower edge of the content’s view, and keep the page where it is (#1230)
+firefox: 3 files, passed 273 failed 2 skipped 13
+  FAIL mx-bottom-sheet opening on a page that scrolls (repo:RD-273) should bring the control of an element without a box to the lower edge of the content’s view, and keep the page where it is (#1230)
+  FAIL mx-side-sheet modal opening on a page that scrolls (repo:RD-273) should bring the control of an element without a box to the lower edge of the content’s view, and keep the page where it is (#1230)
+webkit: 3 files, passed 264 failed 6 skipped 18
+  FAIL mx-bottom-sheet opening on a page that scrolls (repo:RD-273) should keep the page where it is when a field with a selection gets the focus in a modal sheet (#1230)
+  FAIL mx-bottom-sheet opening on a page that scrolls (repo:RD-273) should keep the page where it is when a field with a selection gets the focus in a standard sheet (#1230)
+  FAIL mx-bottom-sheet opening on a page that scrolls (repo:RD-273) should bring the control of an element without a box to the lower edge of the content’s view, and keep the page where it is (#1230)
+  FAIL mx-bottom-sheet opening on a page that scrolls (repo:RD-273) should bring the whole box of a text field far below into the content’s view (#1230)
+  FAIL mx-side-sheet modal opening on a page that scrolls (repo:RD-273) should keep the page where it is when a field with a selection gets the focus (#1230)
+  FAIL mx-side-sheet modal opening on a page that scrolls (repo:RD-273) should bring the control of an element without a box to the lower edge of the content’s view, and keep the page where it is (#1230)
+
+## Mutation 2: preventScroll, and no scrollIntoView()
+chromium: 3 files, passed 284 failed 4 skipped 0
+  FAIL mx-bottom-sheet opening on a page that scrolls (repo:RD-273) should bring the control of an element without a box to the lower edge of the content’s view, and keep the page where it is (#1230)
+  FAIL mx-bottom-sheet opening on a page that scrolls (repo:RD-273) should bring the control far below the top of a tall element of the page into the content’s view (#1230)
+  FAIL mx-bottom-sheet opening on a page that scrolls (repo:RD-273) should bring the whole box of a text field far below into the content’s view (#1230)
+  FAIL mx-side-sheet modal opening on a page that scrolls (repo:RD-273) should bring the control of an element without a box to the lower edge of the content’s view, and keep the page where it is (#1230)
+firefox: 3 files, passed 271 failed 4 skipped 13
+  FAIL mx-bottom-sheet opening on a page that scrolls (repo:RD-273) should bring the control of an element without a box to the lower edge of the content’s view, and keep the page where it is (#1230)
+  FAIL mx-bottom-sheet opening on a page that scrolls (repo:RD-273) should bring the control far below the top of a tall element of the page into the content’s view (#1230)
+  FAIL mx-bottom-sheet opening on a page that scrolls (repo:RD-273) should bring the whole box of a text field far below into the content’s view (#1230)
+  FAIL mx-side-sheet modal opening on a page that scrolls (repo:RD-273) should bring the control of an element without a box to the lower edge of the content’s view, and keep the page where it is (#1230)
+webkit: 3 files, passed 267 failed 3 skipped 18
+  FAIL mx-bottom-sheet opening on a page that scrolls (repo:RD-273) should bring the control of an element without a box to the lower edge of the content’s view, and keep the page where it is (#1230)
+  FAIL mx-bottom-sheet opening on a page that scrolls (repo:RD-273) should bring the whole box of a text field far below into the content’s view (#1230)
+  FAIL mx-side-sheet modal opening on a page that scrolls (repo:RD-273) should bring the control of an element without a box to the lower edge of the content’s view, and keep the page where it is (#1230)
+
+## Mutation 3: mx-dialog focuses as the sheets do
+chromium: 3 files, passed 287 failed 1 skipped 0
+  FAIL mx-dialog initial focus (D12) should scroll a long text to its caret, as the browser does (repo:RD-273, #1230)
+firefox: 3 files, passed 274 failed 1 skipped 13
+  FAIL mx-dialog initial focus (D12) should scroll a long text to its caret, as the browser does (repo:RD-273, #1230)
+webkit: 3 files, passed 269 failed 1 skipped 18
+  FAIL mx-dialog initial focus (D12) should scroll a long text to its caret, as the browser does (repo:RD-273, #1230)
+
+## Mutation 4: the standard side sheet focuses as the modal one does
+chromium: 3 files, passed 288 failed 0 skipped 0
+firefox: 3 files, passed 274 failed 1 skipped 13
+  FAIL mx-side-sheet scroll position at an opening (repo:RD-271) should bring an action with autofocus below the window’s edge into view
+webkit: 3 files, passed 270 failed 0 skipped 18
+
+## Mutation 5: scrollIntoView() on the slotted element alone
+chromium: 3 files, passed 285 failed 3 skipped 0
+  FAIL mx-bottom-sheet opening on a page that scrolls (repo:RD-273) should bring the control of an element without a box to the lower edge of the content’s view, and keep the page where it is (#1230)
+  FAIL mx-bottom-sheet opening on a page that scrolls (repo:RD-273) should bring the control far below the top of a tall element of the page into the content’s view (#1230)
+  FAIL mx-side-sheet modal opening on a page that scrolls (repo:RD-273) should bring the control of an element without a box to the lower edge of the content’s view, and keep the page where it is (#1230)
+firefox: 3 files, passed 272 failed 3 skipped 13
+  FAIL mx-bottom-sheet opening on a page that scrolls (repo:RD-273) should bring the control of an element without a box to the lower edge of the content’s view, and keep the page where it is (#1230)
+  FAIL mx-bottom-sheet opening on a page that scrolls (repo:RD-273) should bring the control far below the top of a tall element of the page into the content’s view (#1230)
+  FAIL mx-side-sheet modal opening on a page that scrolls (repo:RD-273) should bring the control of an element without a box to the lower edge of the content’s view, and keep the page where it is (#1230)
+webkit: 3 files, passed 267 failed 3 skipped 18
+  FAIL mx-bottom-sheet opening on a page that scrolls (repo:RD-273) should bring the control of an element without a box to the lower edge of the content’s view, and keep the page where it is (#1230)
+  FAIL mx-bottom-sheet opening on a page that scrolls (repo:RD-273) should bring the control far below the top of a tall element of the page into the content’s view (#1230)
+  FAIL mx-side-sheet modal opening on a page that scrolls (repo:RD-273) should bring the control of an element without a box to the lower edge of the content’s view, and keep the page where it is (#1230)
+
+## Mutation 6: scrollIntoView() on the innermost focused element alone
+chromium: 3 files, passed 287 failed 1 skipped 0
+  FAIL mx-bottom-sheet opening on a page that scrolls (repo:RD-273) should bring the whole box of a text field far below into the content’s view (#1230)
+firefox: 3 files, passed 274 failed 1 skipped 13
+  FAIL mx-bottom-sheet opening on a page that scrolls (repo:RD-273) should bring the whole box of a text field far below into the content’s view (#1230)
+webkit: 3 files, passed 269 failed 1 skipped 18
+  FAIL mx-bottom-sheet opening on a page that scrolls (repo:RD-273) should bring the whole box of a text field far below into the content’s view (#1230)
+
+## Mutation 7: the same walk with block: 'center'
+chromium: 3 files, passed 286 failed 2 skipped 0
+  FAIL mx-bottom-sheet opening on a page that scrolls (repo:RD-273) should bring the control of an element without a box to the lower edge of the content’s view, and keep the page where it is (#1230)
+  FAIL mx-side-sheet modal opening on a page that scrolls (repo:RD-273) should bring the control of an element without a box to the lower edge of the content’s view, and keep the page where it is (#1230)
+firefox: 3 files, passed 273 failed 2 skipped 13
+  FAIL mx-bottom-sheet opening on a page that scrolls (repo:RD-273) should bring the control of an element without a box to the lower edge of the content’s view, and keep the page where it is (#1230)
+  FAIL mx-side-sheet modal opening on a page that scrolls (repo:RD-273) should bring the control of an element without a box to the lower edge of the content’s view, and keep the page where it is (#1230)
+webkit: 3 files, passed 268 failed 2 skipped 18
+  FAIL mx-bottom-sheet opening on a page that scrolls (repo:RD-273) should bring the control of an element without a box to the lower edge of the content’s view, and keep the page where it is (#1230)
+  FAIL mx-side-sheet modal opening on a page that scrolls (repo:RD-273) should bring the control of an element without a box to the lower edge of the content’s view, and keep the page where it is (#1230)
+
+## Mutation 8: the walk with nearest, then the control with block: 'center'
+chromium: 3 files, passed 286 failed 2 skipped 0
+  FAIL mx-bottom-sheet opening on a page that scrolls (repo:RD-273) should bring the control of an element without a box to the lower edge of the content’s view, and keep the page where it is (#1230)
+  FAIL mx-side-sheet modal opening on a page that scrolls (repo:RD-273) should bring the control of an element without a box to the lower edge of the content’s view, and keep the page where it is (#1230)
+firefox: 3 files, passed 273 failed 2 skipped 13
+  FAIL mx-bottom-sheet opening on a page that scrolls (repo:RD-273) should bring the control of an element without a box to the lower edge of the content’s view, and keep the page where it is (#1230)
+  FAIL mx-side-sheet modal opening on a page that scrolls (repo:RD-273) should bring the control of an element without a box to the lower edge of the content’s view, and keep the page where it is (#1230)
+webkit: 3 files, passed 268 failed 2 skipped 18
+  FAIL mx-bottom-sheet opening on a page that scrolls (repo:RD-273) should bring the control of an element without a box to the lower edge of the content’s view, and keep the page where it is (#1230)
+  FAIL mx-side-sheet modal opening on a page that scrolls (repo:RD-273) should bring the control of an element without a box to the lower edge of the content’s view, and keep the page where it is (#1230)
+
+## Mutation 9: the browser’s own focus(), then the walk
+chromium: 3 files, passed 286 failed 2 skipped 0
+  FAIL mx-bottom-sheet opening on a page that scrolls (repo:RD-273) should bring the control of an element without a box to the lower edge of the content’s view, and keep the page where it is (#1230)
+  FAIL mx-side-sheet modal opening on a page that scrolls (repo:RD-273) should bring the control of an element without a box to the lower edge of the content’s view, and keep the page where it is (#1230)
+firefox: 3 files, passed 273 failed 2 skipped 13
+  FAIL mx-bottom-sheet opening on a page that scrolls (repo:RD-273) should bring the control of an element without a box to the lower edge of the content’s view, and keep the page where it is (#1230)
+  FAIL mx-side-sheet modal opening on a page that scrolls (repo:RD-273) should bring the control of an element without a box to the lower edge of the content’s view, and keep the page where it is (#1230)
+webkit: 3 files, passed 267 failed 3 skipped 18
+  FAIL mx-bottom-sheet opening on a page that scrolls (repo:RD-273) should keep the page where it is when a field with a selection gets the focus in a modal sheet (#1230)
+  FAIL mx-bottom-sheet opening on a page that scrolls (repo:RD-273) should keep the page where it is when a field with a selection gets the focus in a standard sheet (#1230)
+  FAIL mx-side-sheet modal opening on a page that scrolls (repo:RD-273) should keep the page where it is when a field with a selection gets the focus (#1230)
+
+# The feature proof's probe, .plan/reviews/bottom-sheet-scroll-1/probes/into-view.browser.test.ts.txt
+
+## chromium
+mx-bottom-sheet | deep <button>
+    show: page 0,0 -> 0,0, focus yes on button, IN VIEW (579..600 in 300..600), content 0,921, layer/host 0,0/0,0
+    showModal: page 0,0 -> 0,0, focus yes on button, IN VIEW (579..600 in 300..600), content 0,921, layer/host 0,0/0,0
+mx-side-sheet | deep <button>
+    showModal: page 0,0 -> 0,0, focus yes on button, IN VIEW (579..600 in 0..600), content 0,645, layer/host 0,0/0,0
+mx-bottom-sheet | deep mx-button
+    show: page 0,0 -> 0,0, focus yes on button, IN VIEW (560..600 in 300..600), content 0,940, layer/host 0,0/0,0
+    showModal: page 0,0 -> 0,0, focus yes on button, IN VIEW (560..600 in 300..600), content 0,940, layer/host 0,0/0,0
+mx-side-sheet | deep mx-button
+    showModal: page 0,0 -> 0,0, focus yes on button, IN VIEW (560..600 in 0..600), content 0,664, layer/host 0,0/0,0
+mx-bottom-sheet | last mx-button
+    show: page 0,0 -> 0,0, focus yes on button, IN VIEW (560..600 in 300..600), content 0,940, layer/host 0,0/0,0
+    showModal: page 0,0 -> 0,0, focus yes on button, IN VIEW (560..600 in 300..600), content 0,940, layer/host 0,0/0,0
+mx-side-sheet | last mx-button
+    showModal: page 0,0 -> 0,0, focus yes on button, IN VIEW (560..600 in 0..600), content 0,664, layer/host 0,0/0,0
+mx-bottom-sheet | deep mx-icon-button
+    show: page 0,0 -> 0,0, focus yes on button, IN VIEW (564..600 in 300..600), content 0,936, layer/host 0,0/0,0
+    showModal: page 0,0 -> 0,0, focus yes on button, IN VIEW (564..600 in 300..600), content 0,936, layer/host 0,0/0,0
+mx-side-sheet | deep mx-icon-button
+    showModal: page 0,0 -> 0,0, focus yes on button, IN VIEW (564..600 in 0..600), content 0,660, layer/host 0,0/0,0
+mx-bottom-sheet | deep mx-switch-button
+    show: page 0,0 -> 0,0, focus yes on button, IN VIEW (560..600 in 300..600), content 0,940, layer/host 0,0/0,0
+    showModal: page 0,0 -> 0,0, focus yes on button, IN VIEW (560..600 in 300..600), content 0,940, layer/host 0,0/0,0
+mx-side-sheet | deep mx-switch-button
+    showModal: page 0,0 -> 0,0, focus yes on button, IN VIEW (560..600 in 0..600), content 0,664, layer/host 0,0/0,0
+mx-bottom-sheet | deep mx-split-button
+    show: page 0,0 -> 0,0, focus yes on button, IN VIEW (560..600 in 300..600), content 0,940, layer/host 0,0/0,0
+    showModal: page 0,0 -> 0,0, focus yes on button, IN VIEW (560..600 in 300..600), content 0,940, layer/host 0,0/0,0
+mx-side-sheet | deep mx-split-button
+    showModal: page 0,0 -> 0,0, focus yes on button, IN VIEW (560..600 in 0..600), content 0,664, layer/host 0,0/0,0
+mx-bottom-sheet | deep mx-assist-chip
+    show: page 0,0 -> 0,0, focus yes on button, IN VIEW (568..600 in 300..600), content 0,932, layer/host 0,0/0,0
+    showModal: page 0,0 -> 0,0, focus yes on button, IN VIEW (568..600 in 300..600), content 0,932, layer/host 0,0/0,0
+mx-side-sheet | deep mx-assist-chip
+    showModal: page 0,0 -> 0,0, focus yes on button, IN VIEW (568..600 in 0..600), content 0,656, layer/host 0,0/0,0
+mx-bottom-sheet | deep mx-fab
+    show: page 0,0 -> 0,0, focus yes on button, IN VIEW (568..600 in 300..600), content 0,932, layer/host 0,0/0,0
+    showModal: page 0,0 -> 0,0, focus yes on button, IN VIEW (568..600 in 300..600), content 0,932, layer/host 0,0/0,0
+mx-side-sheet | deep mx-fab
+    showModal: page 0,0 -> 0,0, focus yes on button, IN VIEW (568..600 in 0..600), content 0,656, layer/host 0,0/0,0
+mx-bottom-sheet | deep mx-switch
+    show: page 0,0 -> 0,0, focus yes on mx-switch, IN VIEW (568..600 in 300..600), content 0,932, layer/host 0,0/0,0
+    showModal: page 0,0 -> 0,0, focus yes on mx-switch, IN VIEW (568..600 in 300..600), content 0,932, layer/host 0,0/0,0
+mx-side-sheet | deep mx-switch
+    showModal: page 0,0 -> 0,0, focus yes on mx-switch, IN VIEW (568..600 in 0..600), content 0,656, layer/host 0,0/0,0
+mx-bottom-sheet | deep mx-list-button-item
+    show: page 0,0 -> 0,0, focus yes on button, IN VIEW (544..600 in 300..600), content 0,956, layer/host 0,0/0,0
+    showModal: page 0,0 -> 0,0, focus yes on button, IN VIEW (544..600 in 300..600), content 0,956, layer/host 0,0/0,0
+mx-side-sheet | deep mx-list-button-item
+    showModal: page 0,0 -> 0,0, focus yes on button, IN VIEW (544..600 in 0..600), content 0,680, layer/host 0,0/0,0
+mx-bottom-sheet | deep mx-text-field
+    show: page 0,0 -> 0,0, focus yes on input, IN VIEW (560..584 in 300..600), content 0,956, layer/host 0,0/0,0
+    showModal: page 0,0 -> 0,0, focus yes on input, IN VIEW (560..584 in 300..600), content 0,956, layer/host 0,0/0,0
+mx-side-sheet | deep mx-text-field
+    showModal: page 0,0 -> 0,0, focus yes on input, IN VIEW (560..584 in 0..600), content 0,680, layer/host 0,0/0,0
+mx-bottom-sheet | deep mx-button autofocus after a button
+    show: page 0,0 -> 0,0, focus yes on button, IN VIEW (560..600 in 300..600), content 0,961, layer/host 0,0/0,0
+    showModal: page 0,0 -> 0,0, focus yes on button, IN VIEW (560..600 in 300..600), content 0,961, layer/host 0,0/0,0
+mx-side-sheet | deep mx-button autofocus after a button
+    showModal: page 0,0 -> 0,0, focus yes on button, IN VIEW (560..600 in 0..600), content 0,685, layer/host 0,0/0,0
+mx-bottom-sheet | page element, tall, its button at 900px
+    show: page 0,0 -> 0,0, focus yes on button, IN VIEW (579..600 in 300..600), content 0,621, layer/host 0,0/0,0
+    showModal: page 0,0 -> 0,0, focus yes on button, IN VIEW (579..600 in 300..600), content 0,621, layer/host 0,0/0,0
+mx-side-sheet | page element, tall, its button at 900px
+    showModal: page 0,0 -> 0,0, focus yes on button, IN VIEW (579..600 in 0..600), content 0,345, layer/host 0,0/0,0
+mx-bottom-sheet | top <input value>
+    show: page 0,0 -> 0,0, focus yes on input, IN VIEW (579..600 in 579..600), content 0,0, layer/host 0,0/0,0
+    showModal: page 0,0 -> 0,0, focus yes on input, IN VIEW (579..600 in 579..600), content 0,0, layer/host 0,0/0,0
+mx-side-sheet | top <input value>
+    showModal: page 0,0 -> 0,0, focus yes on input, IN VIEW (24..45 in 0..600), content 0,0, layer/host 0,0/0,0
+mx-bottom-sheet | top mx-text-field, selected
+    show: page 0,0 -> 0,0, focus yes on input, IN VIEW (560..584 in 544..600), content 0,0, layer/host 0,0/0,0
+    showModal: page 0,0 -> 0,0, focus yes on input, IN VIEW (560..584 in 544..600), content 0,0, layer/host 0,0/0,0
+mx-side-sheet | top mx-text-field, selected
+    showModal: page 0,0 -> 0,0, focus yes on input, IN VIEW (40..64 in 0..600), content 0,0, layer/host 0,0/0,0
+mx-bottom-sheet | deep <input value>
+    show: page 0,0 -> 0,0, focus yes on input, IN VIEW (579..600 in 300..600), content 0,921, layer/host 0,0/0,0
+    showModal: page 0,0 -> 0,0, focus yes on input, IN VIEW (579..600 in 300..600), content 0,921, layer/host 0,0/0,0
+mx-side-sheet | deep <input value>
+    showModal: page 0,0 -> 0,0, focus yes on input, IN VIEW (579..600 in 0..600), content 0,645, layer/host 0,0/0,0
+page at 300,500  | deep <button>
+    show: page 300,500 -> 300,500, focus yes on button, IN VIEW (579..600 in 300..600), content 0,921, layer/host 0,0/0,0
+    showModal: page 300,500 -> 300,500, focus yes on button, IN VIEW (579..600 in 300..600), content 0,921, layer/host 0,0/0,0
+    side showModal: page 300,500 -> 300,500, focus yes on button, IN VIEW (579..600 in 0..600), content 0,645, layer/host 0,0/0,0
+page at 300,500 scroll-behavior: smooth | deep <button>
+    show: page 300,500 -> 300,500, focus yes on button, IN VIEW (579..600 in 300..600), content 0,921, layer/host 0,0/0,0
+    showModal: page 300,500 -> 300,500, focus yes on button, IN VIEW (579..600 in 300..600), content 0,921, layer/host 0,0/0,0
+    side showModal: page 300,500 -> 300,500, focus yes on button, IN VIEW (579..600 in 0..600), content 0,645, layer/host 0,0/0,0
+page at 300,500  | top <input value>
+    show: page 300,500 -> 300,500, focus yes on input, IN VIEW (579..600 in 579..600), content 0,0, layer/host 0,0/0,0
+    showModal: page 300,500 -> 300,500, focus yes on input, IN VIEW (579..600 in 579..600), content 0,0, layer/host 0,0/0,0
+    side showModal: page 300,500 -> 300,500, focus yes on input, IN VIEW (24..45 in 0..600), content 0,0, layer/host 0,0/0,0
+page at 300,500 scroll-behavior: smooth | top <input value>
+    show: page 300,500 -> 300,500, focus yes on input, IN VIEW (579..600 in 579..600), content 0,0, layer/host 0,0/0,0
+    showModal: page 300,500 -> 300,500, focus yes on input, IN VIEW (579..600 in 579..600), content 0,0, layer/host 0,0/0,0
+    side showModal: page 300,500 -> 300,500, focus yes on input, IN VIEW (24..45 in 0..600), content 0,0, layer/host 0,0/0,0
+page at 300,500  | deep <input value>
+    show: page 300,500 -> 300,500, focus yes on input, IN VIEW (579..600 in 300..600), content 0,921, layer/host 0,0/0,0
+    showModal: page 300,500 -> 300,500, focus yes on input, IN VIEW (579..600 in 300..600), content 0,921, layer/host 0,0/0,0
+    side showModal: page 300,500 -> 300,500, focus yes on input, IN VIEW (579..600 in 0..600), content 0,645, layer/host 0,0/0,0
+page at 300,500 scroll-behavior: smooth | deep <input value>
+    show: page 300,500 -> 300,500, focus yes on input, IN VIEW (579..600 in 300..600), content 0,921, layer/host 0,0/0,0
+    showModal: page 300,500 -> 300,500, focus yes on input, IN VIEW (579..600 in 300..600), content 0,921, layer/host 0,0/0,0
+    side showModal: page 300,500 -> 300,500, focus yes on input, IN VIEW (579..600 in 0..600), content 0,645, layer/host 0,0/0,0
+
+## firefox
+mx-bottom-sheet | deep <button>
+    show: page 0,0 -> 0,0, focus yes on button, IN VIEW (577..600 in 300..600), content 0,923, layer/host 0,0/0,0
+    showModal: page 0,0 -> 0,0, focus yes on button, IN VIEW (577..600 in 300..600), content 0,923, layer/host 0,0/0,0
+mx-side-sheet | deep <button>
+    showModal: page 0,0 -> 0,0, focus yes on button, IN VIEW (577..600 in 0..600), content 0,647, layer/host 0,0/0,0
+mx-bottom-sheet | deep mx-button
+    show: page 0,0 -> 0,0, focus yes on button, IN VIEW (560..600 in 300..600), content 0,940, layer/host 0,0/0,0
+    showModal: page 0,0 -> 0,0, focus yes on button, IN VIEW (560..600 in 300..600), content 0,940, layer/host 0,0/0,0
+mx-side-sheet | deep mx-button
+    showModal: page 0,0 -> 0,0, focus yes on button, IN VIEW (560..600 in 0..600), content 0,664, layer/host 0,0/0,0
+mx-bottom-sheet | last mx-button
+    show: page 0,0 -> 0,0, focus yes on button, IN VIEW (560..600 in 300..600), content 0,940, layer/host 0,0/0,0
+    showModal: page 0,0 -> 0,0, focus yes on button, IN VIEW (560..600 in 300..600), content 0,940, layer/host 0,0/0,0
+mx-side-sheet | last mx-button
+    showModal: page 0,0 -> 0,0, focus yes on button, IN VIEW (560..600 in 0..600), content 0,664, layer/host 0,0/0,0
+mx-bottom-sheet | deep mx-icon-button
+    show: page 0,0 -> 0,0, focus yes on button, IN VIEW (564..600 in 300..600), content 0,936, layer/host 0,0/0,0
+    showModal: page 0,0 -> 0,0, focus yes on button, IN VIEW (564..600 in 300..600), content 0,936, layer/host 0,0/0,0
+mx-side-sheet | deep mx-icon-button
+    showModal: page 0,0 -> 0,0, focus yes on button, IN VIEW (564..600 in 0..600), content 0,660, layer/host 0,0/0,0
+mx-bottom-sheet | deep mx-switch-button
+    show: page 0,0 -> 0,0, focus yes on button, IN VIEW (560..600 in 300..600), content 0,940, layer/host 0,0/0,0
+    showModal: page 0,0 -> 0,0, focus yes on button, IN VIEW (560..600 in 300..600), content 0,940, layer/host 0,0/0,0
+mx-side-sheet | deep mx-switch-button
+    showModal: page 0,0 -> 0,0, focus yes on button, IN VIEW (560..600 in 0..600), content 0,664, layer/host 0,0/0,0
+mx-bottom-sheet | deep mx-split-button
+    show: page 0,0 -> 0,0, focus yes on button, IN VIEW (560..600 in 300..600), content 0,940, layer/host 0,0/0,0
+    showModal: page 0,0 -> 0,0, focus yes on button, IN VIEW (560..600 in 300..600), content 0,940, layer/host 0,0/0,0
+mx-side-sheet | deep mx-split-button
+    showModal: page 0,0 -> 0,0, focus yes on button, IN VIEW (560..600 in 0..600), content 0,664, layer/host 0,0/0,0
+mx-bottom-sheet | deep mx-assist-chip
+    show: page 0,0 -> 0,0, focus yes on button, IN VIEW (568..600 in 300..600), content 0,932, layer/host 0,0/0,0
+    showModal: page 0,0 -> 0,0, focus yes on button, IN VIEW (568..600 in 300..600), content 0,932, layer/host 0,0/0,0
+mx-side-sheet | deep mx-assist-chip
+    showModal: page 0,0 -> 0,0, focus yes on button, IN VIEW (568..600 in 0..600), content 0,656, layer/host 0,0/0,0
+mx-bottom-sheet | deep mx-fab
+    show: page 0,0 -> 0,0, focus yes on button, IN VIEW (568..600 in 300..600), content 0,932, layer/host 0,0/0,0
+    showModal: page 0,0 -> 0,0, focus yes on button, IN VIEW (568..600 in 300..600), content 0,932, layer/host 0,0/0,0
+mx-side-sheet | deep mx-fab
+    showModal: page 0,0 -> 0,0, focus yes on button, IN VIEW (568..600 in 0..600), content 0,656, layer/host 0,0/0,0
+mx-bottom-sheet | deep mx-switch
+    show: page 0,0 -> 0,0, focus yes on mx-switch, IN VIEW (568..600 in 300..600), content 0,932, layer/host 0,0/0,0
+    showModal: page 0,0 -> 0,0, focus yes on mx-switch, IN VIEW (568..600 in 300..600), content 0,932, layer/host 0,0/0,0
+mx-side-sheet | deep mx-switch
+    showModal: page 0,0 -> 0,0, focus yes on mx-switch, IN VIEW (568..600 in 0..600), content 0,656, layer/host 0,0/0,0
+mx-bottom-sheet | deep mx-list-button-item
+    show: page 0,0 -> 0,0, focus yes on button, IN VIEW (544..600 in 300..600), content 0,956, layer/host 0,0/0,0
+    showModal: page 0,0 -> 0,0, focus yes on button, IN VIEW (544..600 in 300..600), content 0,956, layer/host 0,0/0,0
+mx-side-sheet | deep mx-list-button-item
+    showModal: page 0,0 -> 0,0, focus yes on button, IN VIEW (544..600 in 0..600), content 0,680, layer/host 0,0/0,0
+mx-bottom-sheet | deep mx-text-field
+    show: page 0,0 -> 0,0, focus yes on input, IN VIEW (560..584 in 300..600), content 0,956, layer/host 0,0/0,0
+    showModal: page 0,0 -> 0,0, focus yes on input, IN VIEW (560..584 in 300..600), content 0,956, layer/host 0,0/0,0
+mx-side-sheet | deep mx-text-field
+    showModal: page 0,0 -> 0,0, focus yes on input, IN VIEW (560..584 in 0..600), content 0,680, layer/host 0,0/0,0
+mx-bottom-sheet | deep mx-button autofocus after a button
+    show: page 0,0 -> 0,0, focus yes on button, IN VIEW (560..600 in 300..600), content 0,963, layer/host 0,0/0,0
+    showModal: page 0,0 -> 0,0, focus yes on button, IN VIEW (560..600 in 300..600), content 0,963, layer/host 0,0/0,0
+mx-side-sheet | deep mx-button autofocus after a button
+    showModal: page 0,0 -> 0,0, focus yes on button, IN VIEW (560..600 in 0..600), content 0,687, layer/host 0,0/0,0
+mx-bottom-sheet | page element, tall, its button at 900px
+    show: page 0,0 -> 0,0, focus yes on button, IN VIEW (577..600 in 300..600), content 0,623, layer/host 0,0/0,0
+    showModal: page 0,0 -> 0,0, focus yes on button, IN VIEW (577..600 in 300..600), content 0,623, layer/host 0,0/0,0
+mx-side-sheet | page element, tall, its button at 900px
+    showModal: page 0,0 -> 0,0, focus yes on button, IN VIEW (577..600 in 0..600), content 0,347, layer/host 0,0/0,0
+mx-bottom-sheet | top <input value>
+    show: page 0,0 -> 0,0, focus yes on input, IN VIEW (577..600 in 577..600), content 0,0, layer/host 0,0/0,0
+    showModal: page 0,0 -> 0,0, focus yes on input, IN VIEW (577..600 in 577..600), content 0,0, layer/host 0,0/0,0
+mx-side-sheet | top <input value>
+    showModal: page 0,0 -> 0,0, focus yes on input, IN VIEW (24..47 in 0..600), content 0,0, layer/host 0,0/0,0
+mx-bottom-sheet | top mx-text-field, selected
+    show: page 0,0 -> 0,0, focus yes on input, IN VIEW (560..584 in 544..600), content 0,0, layer/host 0,0/0,0
+    showModal: page 0,0 -> 0,0, focus yes on input, IN VIEW (560..584 in 544..600), content 0,0, layer/host 0,0/0,0
+mx-side-sheet | top mx-text-field, selected
+    showModal: page 0,0 -> 0,0, focus yes on input, IN VIEW (40..64 in 0..600), content 0,0, layer/host 0,0/0,0
+mx-bottom-sheet | deep <input value>
+    show: page 0,0 -> 0,0, focus yes on input, IN VIEW (577..600 in 300..600), content 0,923, layer/host 0,0/0,0
+    showModal: page 0,0 -> 0,0, focus yes on input, IN VIEW (577..600 in 300..600), content 0,923, layer/host 0,0/0,0
+mx-side-sheet | deep <input value>
+    showModal: page 0,0 -> 0,0, focus yes on input, IN VIEW (577..600 in 0..600), content 0,647, layer/host 0,0/0,0
+page at 300,500  | deep <button>
+    show: page 300,500 -> 300,500, focus yes on button, IN VIEW (577..600 in 300..600), content 0,923, layer/host 0,0/0,0
+    showModal: page 300,500 -> 300,500, focus yes on button, IN VIEW (577..600 in 300..600), content 0,923, layer/host 0,0/0,0
+    side showModal: page 300,500 -> 300,500, focus yes on button, IN VIEW (577..600 in 0..600), content 0,647, layer/host 0,0/0,0
+page at 300,500 scroll-behavior: smooth | deep <button>
+    show: page 300,500 -> 300,500, focus yes on button, IN VIEW (577..600 in 300..600), content 0,923, layer/host 0,0/0,0
+    showModal: page 300,500 -> 300,500, focus yes on button, IN VIEW (577..600 in 300..600), content 0,923, layer/host 0,0/0,0
+    side showModal: page 300,500 -> 300,500, focus yes on button, IN VIEW (577..600 in 0..600), content 0,647, layer/host 0,0/0,0
+page at 300,500  | top <input value>
+    show: page 300,500 -> 300,500, focus yes on input, IN VIEW (577..600 in 577..600), content 0,0, layer/host 0,0/0,0
+    showModal: page 300,500 -> 300,500, focus yes on input, IN VIEW (577..600 in 577..600), content 0,0, layer/host 0,0/0,0
+    side showModal: page 300,500 -> 300,500, focus yes on input, IN VIEW (24..47 in 0..600), content 0,0, layer/host 0,0/0,0
+page at 300,500 scroll-behavior: smooth | top <input value>
+    show: page 300,500 -> 300,500, focus yes on input, IN VIEW (577..600 in 577..600), content 0,0, layer/host 0,0/0,0
+    showModal: page 300,500 -> 300,500, focus yes on input, IN VIEW (577..600 in 577..600), content 0,0, layer/host 0,0/0,0
+    side showModal: page 300,500 -> 300,500, focus yes on input, IN VIEW (24..47 in 0..600), content 0,0, layer/host 0,0/0,0
+page at 300,500  | deep <input value>
+    show: page 300,500 -> 300,500, focus yes on input, IN VIEW (577..600 in 300..600), content 0,923, layer/host 0,0/0,0
+    showModal: page 300,500 -> 300,500, focus yes on input, IN VIEW (577..600 in 300..600), content 0,923, layer/host 0,0/0,0
+    side showModal: page 300,500 -> 300,500, focus yes on input, IN VIEW (577..600 in 0..600), content 0,647, layer/host 0,0/0,0
+page at 300,500 scroll-behavior: smooth | deep <input value>
+    show: page 300,500 -> 300,500, focus yes on input, IN VIEW (577..600 in 300..600), content 0,923, layer/host 0,0/0,0
+    showModal: page 300,500 -> 300,500, focus yes on input, IN VIEW (577..600 in 300..600), content 0,923, layer/host 0,0/0,0
+    side showModal: page 300,500 -> 300,500, focus yes on input, IN VIEW (577..600 in 0..600), content 0,647, layer/host 0,0/0,0
+
+## webkit
+mx-bottom-sheet | deep <button>
+    show: page 0,0 -> 0,0, focus yes on button, IN VIEW (570..600 in 300..600), content 0,930, layer/host 0,0/0,0
+    showModal: page 0,0 -> 0,0, focus yes on button, IN VIEW (570..600 in 300..600), content 0,930, layer/host 0,0/0,0
+mx-side-sheet | deep <button>
+    showModal: page 0,0 -> 0,0, focus yes on button, IN VIEW (570..600 in 0..600), content 0,654, layer/host 0,0/0,0
+mx-bottom-sheet | deep mx-button
+    show: page 0,0 -> 0,0, focus yes on button, IN VIEW (560..600 in 300..600), content 0,940, layer/host 0,0/0,0
+    showModal: page 0,0 -> 0,0, focus yes on button, IN VIEW (560..600 in 300..600), content 0,940, layer/host 0,0/0,0
+mx-side-sheet | deep mx-button
+    showModal: page 0,0 -> 0,0, focus yes on button, IN VIEW (560..600 in 0..600), content 0,664, layer/host 0,0/0,0
+mx-bottom-sheet | last mx-button
+    show: page 0,0 -> 0,0, focus yes on button, IN VIEW (560..600 in 300..600), content 0,940, layer/host 0,0/0,0
+    showModal: page 0,0 -> 0,0, focus yes on button, IN VIEW (560..600 in 300..600), content 0,940, layer/host 0,0/0,0
+mx-side-sheet | last mx-button
+    showModal: page 0,0 -> 0,0, focus yes on button, IN VIEW (560..600 in 0..600), content 0,664, layer/host 0,0/0,0
+mx-bottom-sheet | deep mx-icon-button
+    show: page 0,0 -> 0,0, focus yes on button, IN VIEW (564..600 in 300..600), content 0,936, layer/host 0,0/0,0
+    showModal: page 0,0 -> 0,0, focus yes on button, IN VIEW (564..600 in 300..600), content 0,936, layer/host 0,0/0,0
+mx-side-sheet | deep mx-icon-button
+    showModal: page 0,0 -> 0,0, focus yes on button, IN VIEW (564..600 in 0..600), content 0,660, layer/host 0,0/0,0
+mx-bottom-sheet | deep mx-switch-button
+    show: page 0,0 -> 0,0, focus yes on button, IN VIEW (560..600 in 300..600), content 0,940, layer/host 0,0/0,0
+    showModal: page 0,0 -> 0,0, focus yes on button, IN VIEW (560..600 in 300..600), content 0,940, layer/host 0,0/0,0
+mx-side-sheet | deep mx-switch-button
+    showModal: page 0,0 -> 0,0, focus yes on button, IN VIEW (560..600 in 0..600), content 0,664, layer/host 0,0/0,0
+mx-bottom-sheet | deep mx-split-button
+    show: page 0,0 -> 0,0, focus yes on button, IN VIEW (560..600 in 300..600), content 0,940, layer/host 0,0/0,0
+    showModal: page 0,0 -> 0,0, focus yes on button, IN VIEW (560..600 in 300..600), content 0,940, layer/host 0,0/0,0
+mx-side-sheet | deep mx-split-button
+    showModal: page 0,0 -> 0,0, focus yes on button, IN VIEW (560..600 in 0..600), content 0,664, layer/host 0,0/0,0
+mx-bottom-sheet | deep mx-assist-chip
+    show: page 0,0 -> 0,0, focus yes on button, IN VIEW (568..600 in 300..600), content 0,932, layer/host 0,0/0,0
+    showModal: page 0,0 -> 0,0, focus yes on button, IN VIEW (568..600 in 300..600), content 0,932, layer/host 0,0/0,0
+mx-side-sheet | deep mx-assist-chip
+    showModal: page 0,0 -> 0,0, focus yes on button, IN VIEW (568..600 in 0..600), content 0,656, layer/host 0,0/0,0
+mx-bottom-sheet | deep mx-fab
+    show: page 0,0 -> 0,0, focus yes on button, IN VIEW (568..600 in 300..600), content 0,932, layer/host 0,0/0,0
+    showModal: page 0,0 -> 0,0, focus yes on button, IN VIEW (568..600 in 300..600), content 0,932, layer/host 0,0/0,0
+mx-side-sheet | deep mx-fab
+    showModal: page 0,0 -> 0,0, focus yes on button, IN VIEW (568..600 in 0..600), content 0,656, layer/host 0,0/0,0
+mx-bottom-sheet | deep mx-switch
+    show: page 0,0 -> 0,0, focus yes on mx-switch, IN VIEW (568..600 in 300..600), content 0,932, layer/host 0,0/0,0
+    showModal: page 0,0 -> 0,0, focus yes on mx-switch, IN VIEW (568..600 in 300..600), content 0,932, layer/host 0,0/0,0
+mx-side-sheet | deep mx-switch
+    showModal: page 0,0 -> 0,0, focus yes on mx-switch, IN VIEW (568..600 in 0..600), content 0,656, layer/host 0,0/0,0
+mx-bottom-sheet | deep mx-list-button-item
+    show: page 0,0 -> 0,0, focus yes on button, IN VIEW (544..600 in 300..600), content 0,956, layer/host 0,0/0,0
+    showModal: page 0,0 -> 0,0, focus yes on button, IN VIEW (544..600 in 300..600), content 0,956, layer/host 0,0/0,0
+mx-side-sheet | deep mx-list-button-item
+    showModal: page 0,0 -> 0,0, focus yes on button, IN VIEW (544..600 in 0..600), content 0,680, layer/host 0,0/0,0
+mx-bottom-sheet | deep mx-text-field
+    show: page 0,0 -> 0,0, focus yes on input, IN VIEW (560..584 in 300..600), content 0,956, layer/host 0,0/0,0
+    showModal: page 0,0 -> 0,0, focus yes on input, IN VIEW (560..584 in 300..600), content 0,956, layer/host 0,0/0,0
+mx-side-sheet | deep mx-text-field
+    showModal: page 0,0 -> 0,0, focus yes on input, IN VIEW (560..584 in 0..600), content 0,680, layer/host 0,0/0,0
+mx-bottom-sheet | deep mx-button autofocus after a button
+    show: page 0,0 -> 0,0, focus yes on button, IN VIEW (560..600 in 300..600), content 0,970, layer/host 0,0/0,0
+    showModal: page 0,0 -> 0,0, focus yes on button, IN VIEW (560..600 in 300..600), content 0,970, layer/host 0,0/0,0
+mx-side-sheet | deep mx-button autofocus after a button
+    showModal: page 0,0 -> 0,0, focus yes on button, IN VIEW (560..600 in 0..600), content 0,694, layer/host 0,0/0,0
+mx-bottom-sheet | page element, tall, its button at 900px
+    show: page 0,0 -> 0,0, focus yes on button, IN VIEW (570..600 in 300..600), content 0,630, layer/host 0,0/0,0
+    showModal: page 0,0 -> 0,0, focus yes on button, IN VIEW (570..600 in 300..600), content 0,630, layer/host 0,0/0,0
+mx-side-sheet | page element, tall, its button at 900px
+    showModal: page 0,0 -> 0,0, focus yes on button, IN VIEW (570..600 in 0..600), content 0,354, layer/host 0,0/0,0
+mx-bottom-sheet | top <input value>
+    show: page 0,0 -> 0,0, focus yes on input, IN VIEW (573..600 in 573..600), content 0,0, layer/host 0,0/0,0
+    showModal: page 0,0 -> 0,0, focus yes on input, IN VIEW (573..600 in 573..600), content 0,0, layer/host 0,0/0,0
+mx-side-sheet | top <input value>
+    showModal: page 0,0 -> 0,0, focus yes on input, IN VIEW (24..51 in 0..600), content 0,0, layer/host 0,0/0,0
+mx-bottom-sheet | top mx-text-field, selected
+    show: page 0,0 -> 0,0, focus yes on input, IN VIEW (560..584 in 544..600), content 0,0, layer/host 0,0/0,0
+    showModal: page 0,0 -> 0,0, focus yes on input, IN VIEW (560..584 in 544..600), content 0,0, layer/host 0,0/0,0
+mx-side-sheet | top mx-text-field, selected
+    showModal: page 0,0 -> 0,0, focus yes on input, IN VIEW (40..64 in 0..600), content 0,0, layer/host 0,0/0,0
+mx-bottom-sheet | deep <input value>
+    show: page 0,0 -> 0,0, focus yes on input, IN VIEW (573..600 in 300..600), content 0,927, layer/host 0,0/0,0
+    showModal: page 0,0 -> 0,0, focus yes on input, IN VIEW (573..600 in 300..600), content 0,927, layer/host 0,0/0,0
+mx-side-sheet | deep <input value>
+    showModal: page 0,0 -> 0,0, focus yes on input, IN VIEW (573..600 in 0..600), content 0,651, layer/host 0,0/0,0
+page at 300,500  | deep <button>
+    show: page 300,500 -> 300,500, focus yes on button, IN VIEW (570..600 in 300..600), content 0,930, layer/host 0,0/0,0
+    showModal: page 300,500 -> 300,500, focus yes on button, IN VIEW (570..600 in 300..600), content 0,930, layer/host 0,0/0,0
+    side showModal: page 300,500 -> 300,500, focus yes on button, IN VIEW (570..600 in 0..600), content 0,654, layer/host 0,0/0,0
+page at 300,500 scroll-behavior: smooth | deep <button>
+    show: page 300,500 -> 300,500, focus yes on button, IN VIEW (570..600 in 300..600), content 0,930, layer/host 0,0/0,0
+    showModal: page 300,500 -> 300,500, focus yes on button, IN VIEW (570..600 in 300..600), content 0,930, layer/host 0,0/0,0
+    side showModal: page 300,500 -> 300,500, focus yes on button, IN VIEW (570..600 in 0..600), content 0,654, layer/host 0,0/0,0
+page at 300,500  | top <input value>
+    show: page 300,500 -> 300,500, focus yes on input, IN VIEW (573..600 in 573..600), content 0,0, layer/host 0,0/0,0
+    showModal: page 300,500 -> 300,500, focus yes on input, IN VIEW (573..600 in 573..600), content 0,0, layer/host 0,0/0,0
+    side showModal: page 300,500 -> 300,500, focus yes on input, IN VIEW (24..51 in 0..600), content 0,0, layer/host 0,0/0,0
+page at 300,500 scroll-behavior: smooth | top <input value>
+    show: page 300,500 -> 300,500, focus yes on input, IN VIEW (573..600 in 573..600), content 0,0, layer/host 0,0/0,0
+    showModal: page 300,500 -> 300,500, focus yes on input, IN VIEW (573..600 in 573..600), content 0,0, layer/host 0,0/0,0
+    side showModal: page 300,500 -> 300,500, focus yes on input, IN VIEW (24..51 in 0..600), content 0,0, layer/host 0,0/0,0
+page at 300,500  | deep <input value>
+    show: page 300,500 -> 300,500, focus yes on input, IN VIEW (573..600 in 300..600), content 0,927, layer/host 0,0/0,0
+    showModal: page 300,500 -> 300,500, focus yes on input, IN VIEW (573..600 in 300..600), content 0,927, layer/host 0,0/0,0
+    side showModal: page 300,500 -> 300,500, focus yes on input, IN VIEW (573..600 in 0..600), content 0,651, layer/host 0,0/0,0
+page at 300,500 scroll-behavior: smooth | deep <input value>
+    show: page 300,500 -> 300,500, focus yes on input, IN VIEW (573..600 in 300..600), content 0,927, layer/host 0,0/0,0
+    showModal: page 300,500 -> 300,500, focus yes on input, IN VIEW (573..600 in 300..600), content 0,927, layer/host 0,0/0,0
+    side showModal: page 300,500 -> 300,500, focus yes on input, IN VIEW (573..600 in 0..600), content 0,651, layer/host 0,0/0,0

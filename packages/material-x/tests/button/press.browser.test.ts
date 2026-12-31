@@ -212,6 +212,53 @@ describe('repo:RD-156 property 3: keys', () => {
     });
   });
 
+  it.each([
+    ['bubbling', false],
+    ['capture', true],
+  ])(
+    'should be at rest while Space is held after a listener in the %s phase canceled its keydown (#1313)',
+    async (_, capture) => {
+      const host = await mountButton();
+      host.addEventListener('keydown', (event) => event.preventDefault(), {
+        capture,
+      });
+      implementationOf(host).focus();
+      await userEvent.keyboard('[Space>]');
+      onTestFinished(async () => {
+        await userEvent.keyboard('[/Space]');
+      });
+      await settleAnimations(host);
+
+      expect(
+        getComputedStyle(implementationOf(host)).getPropertyValue('--_press'),
+      ).toBe('0');
+    },
+  );
+
+  it('should press by a Space that follows a canceled one in the same task (#1313)', async () => {
+    const host = await mountButton();
+    host.addEventListener('keydown', (event) => event.preventDefault(), {
+      once: true,
+    });
+
+    // Dispatched events reach this case in each engine. Real keys reach it
+    // when the main thread is busy, but no reading in WebKit showed that.
+    for (const type of ['keydown', 'keyup', 'keydown']) {
+      implementationOf(host).dispatchEvent(
+        new KeyboardEvent(type, {
+          key: ' ',
+          bubbles: true,
+          cancelable: true,
+          composed: true,
+        }),
+      );
+    }
+
+    await settleAnimations(host);
+
+    expect(targetOf(host)).toBe(1);
+  });
+
   it.each(['[Space>]', '[Enter>]'])(
     'should not press mx-link-button by %s',
     async (key) => {
@@ -274,6 +321,21 @@ describe('repo:RD-156 property 3: a touch', () => {
     touch(document, 'pointerup');
 
     expect(targetOf(host)).toBe(0);
+  });
+
+  it('should stay pressed at the release of another pointer', async () => {
+    const host = await mountButton();
+    vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] });
+    touch(implementationOf(host), 'pointerdown');
+    vi.advanceTimersByTime(150);
+
+    document.dispatchEvent(
+      new PointerEvent('pointerup', { pointerId: 8, pointerType: 'touch' }),
+    );
+    const afterOther = targetOf(host);
+    touch(document, 'pointerup');
+
+    expect([afterOther, targetOf(host)]).toEqual([1, 0]);
   });
 
   it('should show no change of shape for a touch released before the delay', async () => {

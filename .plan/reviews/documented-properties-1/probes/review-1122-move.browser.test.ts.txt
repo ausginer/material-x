@@ -1,0 +1,56 @@
+// Copy to packages/material-x/tests/menu/review-1122-move.browser.test.ts, and run in packages/material-x:
+//   MX_TEST_ENGINES=firefox aube exec just test tests/menu/review-1122-move.browser.test.ts
+// The documentation's split button and menu, removed or moved while the menu is open, and then the page's step from
+// split-button.mdx, in the same task as the move. It asserts nothing, and writes packages/material-x/zz-review-1122-move-<engine>.txt.
+import { internals } from '@ydinjs/core/element.js';
+import { afterAll, afterEach, it } from 'vitest';
+import { commands, server, userEvent } from 'vitest/browser';
+import '../../src/button/split-button.ts';
+import '../../src/menu/menu.ts';
+import type Menu from '../../src/menu/menu.ts';
+
+const lines: string[] = [];
+const settle = () => new Promise((r) => { requestAnimationFrame(() => setTimeout(r, 80)); });
+const rootOf = (e: Element) => internals(e as Menu).shadowRoot!;
+const HTML = '<mx-split-button secondarylabel="More">Save</mx-split-button><mx-menu><mx-menu-item>One</mx-menu-item></mx-menu>';
+type Mover = Element & { moveBefore: (n: Node, c: null) => void };
+afterEach(() => { document.body.replaceChildren(); });
+afterAll(async () => { await commands.writeFile('./zz-review-1122-move-' + server.browser + '.txt', lines.join('\n') + '\n'); });
+
+for (const where of ['in the page', 'in a shadow root', 'slotted into a shadow root'])
+  for (const what of ['the menu', 'the host', 'its parent'])
+    for (const how of ['remove()', 'append()', 'moveBefore()']) {
+      it.runIf(how !== 'moveBefore()' || 'moveBefore' in Element.prototype)([where, what, how].join(), async () => {
+        document.body.innerHTML = '<div id="q"></div><div id="parent"><div id="host"></div></div>';
+        const host = document.querySelector('#host')!;
+        if (where === 'in the page') { host.innerHTML = HTML; }
+        else {
+          const root = host.attachShadow({ mode: 'open' });
+          if (where === 'in a shadow root') { root.innerHTML = HTML; } else { root.innerHTML = '<slot></slot>'; host.innerHTML = HTML; }
+        }
+        const tree = where === 'in a shadow root' ? host.shadowRoot! : host;
+        const split = tree.querySelector('mx-split-button')!;
+        const menu = tree.querySelector('mx-menu')!;
+        const inner = document.createElement('div');
+        tree.append(inner);
+        const events: string[] = [];
+        menu.addEventListener('beforetoggle', (e) => events.push('beforetoggle ' + e.newState));
+        menu.addEventListener('toggle', (e) => { events.push('toggle ' + e.newState); split.open = e.newState === 'open'; });
+        split.addEventListener('secondaryaction', () => { menu.togglePopover({ source: split }); });
+        await settle();
+        await userEvent.click(rootOf(rootOf(split).querySelector('mx-icon-button')!).querySelector('button')!);
+        await settle();
+        const expanded = () => 'expanded ' + rootOf(split).querySelector('mx-icon-button')!.getAttribute('aria-expanded');
+        const state = () => (menu.matches(':popover-open') ? 'menu open' : 'menu closed') + ', ' + expanded();
+        const before = state(); events.length = 0;
+        const node = what === 'the menu' ? menu : what === 'the host' ? host : host.parentElement!;
+        const target = (what === 'the menu' ? inner : document.querySelector('#q')!) as Mover;
+        if (how === 'remove()') { node.remove(); } else if (how === 'append()') { target.append(node); } else { target.moveBefore(node, null); }
+        const atOnce = menu.matches(':popover-open');
+        await settle();
+        const after = state();
+        split.open = atOnce;
+        await settle();
+        lines.push([server.browser, where, how + ' of ' + what, before, 'then ' + after, 'after the step ' + state(), 'events ' + (events.join() || 'none')].join(' | '));
+      });
+    }

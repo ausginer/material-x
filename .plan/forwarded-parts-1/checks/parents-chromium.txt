@@ -1,0 +1,63 @@
+Built packages of #1138 at 343c4bd29.
+
+# chromium 158.0.8127.18
+
+mx-select
+  direct     field "One", value "1", list opens: true, chosen by keys: 2, by a click: 2
+  forwarded  field "", value "1", list opens: true, chosen by keys: undefined, by a click: undefined
+
+mx-tabs
+  direct     panels shown: PA; Tab stops: t1; ArrowRight twice: t2 t3
+  forwarded  panels shown: none; Tab stops: t1 t2 t3; ArrowRight twice: t1 t1
+
+mx-link-tabs
+  direct     Tab stops: t1
+  forwarded  Tab stops: t1 t2
+
+mx-chip-set
+  direct     Tab stops: c1; ArrowRight twice: c2 c3
+  forwarded  Tab stops: c1 c2 c3; ArrowRight twice: c1 c1
+
+mx-docked-toolbar
+  direct     Tab stops: b1; ArrowRight twice: b2 b3
+  forwarded  Tab stops: b1 b2 b3; ArrowRight twice: b1 b1
+
+mx-connected-button-group
+  direct     checked: b, button height 96px; Tab stops: b2; ArrowRight: b3
+  forwarded  checked: none, button height 40px; Tab stops: b1 b2 b3; ArrowRight: b1
+
+mx-button-group
+  direct     button height 96px; with the group disabled, Tab stops: none
+  forwarded  button height 40px; with the group disabled, Tab stops: b1 b2
+
+mx-navigation-bar, horizontal
+  direct     label beside the icon
+  forwarded  label below the icon
+
+mx-sortable-list
+  direct     Tab stops: i1 i2 i3; moves proposed by ArrowDown: 1, by a drag: 1
+  forwarded  Tab stops: none; moves proposed by ArrowDown: 0, by a drag: 0
+
+mx-search-view
+  direct     ArrowDown twice from the field: r1 r2
+  forwarded  ArrowDown twice from the field: input input
+
+mx-menu (control)
+  direct     focus at the opening: m1, ArrowDown: m2
+  forwarded  focus at the opening: m1, ArrowDown: m2
+
+mx-dialog (control)
+  direct     focus at the opening: d1
+  forwarded  focus at the opening: d1
+
+an item's handle in mx-sortable-list
+  direct     Tab stops: handle i2
+  forwarded  Tab stops: i1 i2
+
+mx-option's label in mx-select
+  direct     field "One", value "1"
+  forwarded  field "", value "1"
+
+mx-menu-item's label in mx-menu
+  direct     typing b: m2
+  forwarded  typing b: m1

@@ -1,0 +1,44 @@
+// Probe: focus() of the interactive cards (own) against HTMLElement's focus() on the same host (native): the options, the focus-visible
+// state, the scroll, a link card without href, and a host that a page rule makes `display: contents`.
+// Run: copy to packages/material-x/tests/card-focus-probe.browser.test.ts and, in packages/material-x, one engine at a time:
+// MX_TEST_ENGINES=chromium aube exec vitest run -c vitest.config.ts --project 'browser*' --silent=false tests/card-focus-probe.browser.test.ts
+import { it } from 'vitest';
+import { server, userEvent } from 'vitest/browser';
+import '../src/button/button.ts';
+import '../src/card/button-card.ts';
+import '../src/card/link-card.ts';
+import { nextFrame } from './browser.ts';
+
+const rows: string[] = [];
+const FORMS: Record<string, string> = {
+  'mx-button-card': '<mx-button-card id="host">Label</mx-button-card>',
+  'mx-link-card': '<mx-link-card id="host" href="#">Label</mx-link-card>',
+  'mx-link-card without href': '<mx-link-card id="host">Label</mx-link-card>',
+  'mx-button-card, page display: contents': '<mx-button-card id="host" style="display: contents">Label</mx-button-card>',
+};
+const OPTIONS: ReadonlyArray<FocusOptions | undefined> = [undefined, { preventScroll: true }, { focusVisible: true } as FocusOptions, { focusVisible: false } as FocusOptions];
+
+it('reads', async () => {
+  for (const [label, html] of Object.entries(FORMS)) {
+    for (const input of ['keyboard', 'pointer'] as const) {
+      for (const options of OPTIONS) {
+        const readings: string[] = [];
+        for (const way of ['own', 'native'] as const) {
+          document.body.innerHTML = '<button id="before">Before</button><div style="block-size: 3000px"></div>' + html;
+          scrollTo(0, 0);
+          await nextFrame(); await nextFrame();
+          const host = document.querySelector<HTMLElement>('#host')!;
+          const before = document.querySelector<HTMLElement>('#before')!;
+          if (input === 'pointer') await userEvent.click(before);
+          else { await userEvent.click(before); await userEvent.keyboard('a'); }
+          if (way === 'own') host.focus(options);
+          else HTMLElement.prototype.focus.call(host, options);
+          await nextFrame(); await nextFrame();
+          readings.push(JSON.stringify({ active: document.activeElement?.id, inner: host.shadowRoot!.activeElement?.className ?? null, visible: host.shadowRoot!.querySelector('.host')!.matches(':focus-visible'), state: host.matches(':state(focus-visible)'), scrolled: scrollY > 0 }));
+        }
+        rows.push((readings[0] === readings[1] ? 'SAME ' : 'DIFF ') + label + ', ' + input + ', ' + JSON.stringify(options ?? null) + ': ' + (readings[0] === readings[1] ? readings[0] : 'own ' + readings[0] + ' native ' + readings[1]));
+      }
+    }
+  }
+});
+it('prints', () => { console.log('ENGINE ' + server.browser + ' ' + navigator.userAgent + '\n' + rows.join('\n')); });

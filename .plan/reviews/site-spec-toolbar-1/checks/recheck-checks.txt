@@ -1,0 +1,94 @@
+The recheck of #915's feature proof, 2026-12-22, at 001b22fbb (repo/site-spec-toolbar-1, slot k).
+Commands are run from packages/site. The driver, the config and the setup are probes/mutate.mjs.txt,
+probes/vitest.config.ts.txt and probes/setup.ts.txt of the feature proof, with only the scratch path changed.
+
+== 1. The changed file, unmutated, Chromium, the package's own config ==
+MX_TEST_ENGINES=chromium aube exec just test spec-page
+ Test Files  1 passed (1)
+      Tests  73 passed (73)
+
+== 2. Mutations ==
+node mutate.mjs radius,justify,none chromium,firefox,webkit
+radius removes "border-radius: 32px" and justify removes "justify-content: start", both from .spec-toolbar in
+src/styles/spec.styles.css. Each is built, then read by the TB rows (-t TB on spec-page and snapshot.node).
+
+== radius == build exit 0 56s
+-- chromium exit 1
+     × should round each corner of the toolbar by 32px at 1280px 390ms
+ Test Files  1 failed | 1 passed | 1 skipped (3)
+      Tests  1 failed | 22 passed | 150 skipped (173)
+-- firefox exit 1
+     × should round each corner of the toolbar by 32px at 1280px 853ms
+ Test Files  1 failed | 1 passed (2)
+      Tests  1 failed | 21 passed | 119 skipped (141)
+-- webkit exit 1
+     × should round each corner of the toolbar by 32px at 1280px 723ms
+ Test Files  1 failed | 1 passed (2)
+      Tests  1 failed | 21 passed | 119 skipped (141)
+
+== justify == build exit 0 62s
+-- chromium exit 1
+     × should wrap onto rows 8px apart at 360px, each from the toolbar's start, with every control whole 418ms
+     × should wrap onto rows 8px apart at 600px, each from the toolbar's start, with every control whole 380ms
+     × should wrap onto rows 8px apart at 840px, each from the toolbar's start, with every control whole 413ms
+ Test Files  1 failed | 1 passed | 1 skipped (3)
+      Tests  3 failed | 20 passed | 150 skipped (173)
+-- firefox exit 1
+     × should wrap onto rows 8px apart at 360px, each from the toolbar's start, with every control whole 821ms
+     × should wrap onto rows 8px apart at 600px, each from the toolbar's start, with every control whole 804ms
+     × should wrap onto rows 8px apart at 840px, each from the toolbar's start, with every control whole 680ms
+ Test Files  1 failed | 1 passed (2)
+      Tests  3 failed | 19 passed | 119 skipped (141)
+-- webkit exit 1
+     × should wrap onto rows 8px apart at 360px, each from the toolbar's start, with every control whole 889ms
+     × should wrap onto rows 8px apart at 600px, each from the toolbar's start, with every control whole 709ms
+     × should wrap onto rows 8px apart at 840px, each from the toolbar's start, with every control whole 593ms
+ Test Files  1 failed | 1 passed (2)
+      Tests  3 failed | 19 passed | 119 skipped (141)
+
+== none == build exit 0 64s
+-- chromium exit 0
+ Test Files  2 passed | 1 skipped (3)
+      Tests  23 passed | 150 skipped (173)
+-- firefox exit 0
+ Test Files  2 passed (2)
+      Tests  22 passed | 119 skipped (141)
+-- webkit exit 0
+ Test Files  2 passed (2)
+      Tests  22 passed | 119 skipped (141)
+
+DONE radius,justify,none
+
+The failing assertions, expected (-) and received (+), the same in the three engines:
+radius, the four corners:       - 32px 32px 32px 32px   + 0px 0px 0px 0px
+justify, laterGaps at 360px:    - 4      + 51
+justify, laterGaps at 600px:    - 4 4    + 43 43
+justify, laterGaps at 840px:    - 4 4    + 27 27
+No other key of the object that the wrapped rows compare differs.
+
+== 3. CI: verify 50994976669 on 001b22fbb, conclusion success ==
+Jobs: chromium 157436014572, firefox 157436014615, webkit 157436014571.
+== chromium
+✓  rows/site  tests/rows/spec-page.node.test.ts (73 tests) 92389ms
+✓  rows/site  tests/rows/components.node.test.ts (200 tests) 370641ms
+✓  rows/site  tests/rows/snapshot-fixture.node.test.ts (54 tests) 33042ms
+✓  rows/site  tests/rows/snapshot.node.test.ts (68 tests) 89764ms
+✓  rows/site  tests/rows/snapshot-rest.node.test.ts (10 tests) 5698ms
+✓  rows/site  tests/rows/page-change.node.test.ts (4 tests) 8520ms
+Test Files  398 passed (398)
+== firefox
+✓  rows/site/firefox  tests/rows/spec-page.node.test.ts (73 tests | 1 skipped) 95075ms
+✓  rows/site/firefox  tests/rows/snapshot-fixture.node.test.ts (54 tests | 2 skipped) 56427ms
+✓  rows/site/firefox  tests/rows/snapshot.node.test.ts (68 tests) 87502ms
+✓  rows/site/firefox  tests/rows/components.node.test.ts (200 tests | 2 skipped) 500943ms
+✓  rows/site/firefox  tests/rows/page-change.node.test.ts (4 tests | 3 skipped) 3651ms
+✓  rows/site/firefox  tests/rows/snapshot-rest.node.test.ts (10 tests) 11181ms
+Test Files  284 passed | 3 skipped (287)
+== webkit
+✓  rows/site/webkit  tests/rows/spec-page.node.test.ts (73 tests | 1 skipped) 75465ms
+✓  rows/site/webkit  tests/rows/snapshot-fixture.node.test.ts (54 tests | 2 skipped) 29546ms
+✓  rows/site/webkit  tests/rows/snapshot.node.test.ts (68 tests) 71375ms
+✓  rows/site/webkit  tests/rows/components.node.test.ts (200 tests | 2 skipped) 398863ms
+✓  rows/site/webkit  tests/rows/snapshot-rest.node.test.ts (10 tests) 5930ms
+✓  rows/site/webkit  tests/rows/page-change.node.test.ts (4 tests) 9242ms
+Test Files  283 passed | 4 skipped (287)

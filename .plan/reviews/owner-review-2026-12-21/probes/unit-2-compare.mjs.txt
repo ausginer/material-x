@@ -1,0 +1,14 @@
+import { readdirSync, readFileSync, statSync } from 'node:fs'; import { join } from 'node:path';
+const [a,b]=process.argv.slice(2);
+const skip=/^(node_modules|src|tests|docs|\.|coverage|storybook|project\.json|tsconfig|package\.json|Justfile|README|LICENSE|.*config\.ts$)/;
+const list=d=>new Set(readdirSync(d,{recursive:true}).filter(f=>!skip.test(f)&&!f.includes('node_modules')&&statSync(join(d,f)).isFile()));
+const A=list(a),B=list(b); const R=(d,f)=>readFileSync(join(d,f),'utf8');
+console.log('files',A.size,B.size,'only base',[...A].filter(f=>!B.has(f)),'only head',[...B].filter(f=>!A.has(f)));
+const ent=new Set(JSON.parse(R(b,'files.json')).runtime.concat(Object.values(JSON.parse(R(b,'files.json'))).flat().filter(x=>typeof x==='string')));
+const diff=[...A].filter(f=>B.has(f)&&R(a,f)!==R(b,f)); const out={};
+for(const f of diff){ let k;
+ if(f.endsWith('.map')){const x=JSON.parse(R(a,f)),y=JSON.parse(R(b,f)); k='map: '+Object.keys({...x,...y}).filter(k=>JSON.stringify(x[k])!==JSON.stringify(y[k])).join('+')}
+ else {const x=R(a,f).split('\n'),y=R(b,f).split('\n'); const d=x.map((l,i)=>[l,y[i]]).filter(([l,m])=>l!==m); k=(ent.has(f.replace(/\.(js|d\.ts)$/,''))?'ENTRY ':'')+f.match(/\.[^/]*$/)[0].replace(/^.*(\.tpl\.html\.js|\.js|\.d\.ts|\.css|\.json)$/,'$1')+(x.length===y.length&&d.every(([l,m])=>/^\/\/#region/.test(l)&&/^\/\/#region/.test(m))?' region comment only':' MORE');}
+ (out[k]??=[]).push(f);}
+for(const [k,v] of Object.entries(out)) console.log(k,v.length,v.length<6||/MORE|ENTRY/.test(k)?v:'');
+console.log('entries',ent.size);

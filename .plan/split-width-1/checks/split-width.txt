@@ -1,0 +1,35 @@
+# Probe: ../probes/split-width.browser.test.ts.txt, for #924. Playwright's Chromium 158, Firefox 159 and WebKit 27.2, the architect, 2026-12-22,
+# at a016182f9. The run's three tests passed, which says only that the probe ran. Vitest's own lines are left out.
+# x and y are the left and top edges of a bounding rectangle, w and h its width and height, in px, rounded to 0.1. group: the split button's
+# mx-connected-button-group. lead and tail: the drawn boxes of its leading and trailing buttons. inner: the drawn box of an mx-button.
+# The first reading of #924, on 2026-12-21 at 2e39e163a, kept no output. No file under src/button or src/button-group differs between the two.
+
+ENGINE chromium Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36
+container {"x":24,"y":24,"w":600,"h":252}
+one split button: {"hostDisplay":"contents","groupDisplay":"flex","group":{"x":24,"y":24,"w":600,"h":40},"lead":{"x":24,"y":24,"w":58.7,"h":40},"tail":{"x":84.7,"y":24,"w":48,"h":40}}
+two split buttons, 1: {"hostDisplay":"contents","groupDisplay":"flex","group":{"x":24,"y":64,"w":600,"h":40},"lead":{"x":24,"y":64,"w":58.7,"h":40},"tail":{"x":84.7,"y":64,"w":48,"h":40}}
+two split buttons, 2: {"hostDisplay":"contents","groupDisplay":"flex","group":{"x":24,"y":104,"w":600,"h":40},"lead":{"x":24,"y":104,"w":60.1,"h":40},"tail":{"x":86.1,"y":104,"w":48,"h":40}}
+two mx-buttons, 1: {"hostDisplay":"contents","inner":{"x":24,"y":144,"w":62.7,"h":40}}
+two mx-buttons, 2: {"hostDisplay":"contents","inner":{"x":91.1,"y":144,"w":64.1,"h":40}}
+paragraph: {"x":24,"y":200,"w":600,"h":76}
+the split button in it: {"hostDisplay":"contents","groupDisplay":"flex","group":{"x":24,"y":218,"w":600,"h":40},"lead":{"x":24,"y":218,"w":58.7,"h":40},"tail":{"x":84.7,"y":218,"w":48,"h":40}}
+
+ENGINE firefox Mozilla/5.0 (X11; Linux x86_64; rv:159.0) Gecko/20100101 Firefox/159.0
+container {"x":24,"y":24,"w":600,"h":258}
+one split button: {"hostDisplay":"contents","groupDisplay":"flex","group":{"x":24,"y":24,"w":600,"h":40},"lead":{"x":24,"y":24,"w":58.7,"h":40},"tail":{"x":84.7,"y":24,"w":48,"h":40}}
+two split buttons, 1: {"hostDisplay":"contents","groupDisplay":"flex","group":{"x":24,"y":64,"w":600,"h":40},"lead":{"x":24,"y":64,"w":58.7,"h":40},"tail":{"x":84.7,"y":64,"w":48,"h":40}}
+two split buttons, 2: {"hostDisplay":"contents","groupDisplay":"flex","group":{"x":24,"y":104,"w":600,"h":40},"lead":{"x":24,"y":104,"w":60.1,"h":40},"tail":{"x":86.1,"y":104,"w":48,"h":40}}
+two mx-buttons, 1: {"hostDisplay":"contents","inner":{"x":24,"y":144,"w":62.7,"h":40}}
+two mx-buttons, 2: {"hostDisplay":"contents","inner":{"x":91.5,"y":144,"w":64.1,"h":40}}
+paragraph: {"x":24,"y":200,"w":600,"h":82}
+the split button in it: {"hostDisplay":"contents","groupDisplay":"flex","group":{"x":24,"y":221,"w":600,"h":40},"lead":{"x":24,"y":221,"w":58.7,"h":40},"tail":{"x":84.7,"y":221,"w":48,"h":40}}
+
+ENGINE webkit Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Safari/605.1.15
+container {"x":24,"y":24,"w":600,"h":258}
+one split button: {"hostDisplay":"contents","groupDisplay":"flex","group":{"x":24,"y":24,"w":600,"h":40},"lead":{"x":24,"y":24,"w":58.7,"h":40},"tail":{"x":84.7,"y":24,"w":48,"h":40}}
+two split buttons, 1: {"hostDisplay":"contents","groupDisplay":"flex","group":{"x":24,"y":64,"w":600,"h":40},"lead":{"x":24,"y":64,"w":58.7,"h":40},"tail":{"x":84.7,"y":64,"w":48,"h":40}}
+two split buttons, 2: {"hostDisplay":"contents","groupDisplay":"flex","group":{"x":24,"y":104,"w":600,"h":40},"lead":{"x":24,"y":104,"w":60.1,"h":40},"tail":{"x":86.1,"y":104,"w":48,"h":40}}
+two mx-buttons, 1: {"hostDisplay":"contents","inner":{"x":24,"y":144,"w":62.7,"h":40}}
+two mx-buttons, 2: {"hostDisplay":"contents","inner":{"x":91.5,"y":144,"w":64.1,"h":40}}
+paragraph: {"x":24,"y":200,"w":600,"h":82}
+the split button in it: {"hostDisplay":"contents","groupDisplay":"flex","group":{"x":24,"y":221,"w":600,"h":40},"lead":{"x":24,"y":221,"w":58.7,"h":40},"tail":{"x":84.7,"y":221,"w":48,"h":40}}

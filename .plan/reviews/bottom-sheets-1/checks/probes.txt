@@ -1,0 +1,224 @@
+# edges.browser.test.ts, then flick.browser.test.ts, in each engine
+
+PROBE chromium | synthetic bubbling cancel of a slotted input | {"seen":[["host",false,false],["input",false,true]],"open":true}
+PROBE chromium | real file chooser canceled | {"seen":[["host",false,false],["input",false,true]],"open":true}
+PROBE chromium | fling | {"n":4,"px":12,"ms":12,"moves":5,"span":86,"meanLast50":-0.71,"rest":19,"expanded":true}
+PROBE chromium | fling | {"n":4,"px":10,"ms":16,"moves":5,"span":89,"meanLast50":-0.57,"rest":13,"expanded":false}
+PROBE chromium | fling | {"n":3,"px":14,"ms":16,"moves":4,"span":70,"meanLast50":-0.88,"rest":23,"expanded":false}
+PROBE chromium | fling | {"n":6,"px":10,"ms":8,"moves":7,"span":120,"meanLast50":-0.84,"rest":13,"expanded":true}
+PROBE chromium | fling | {"n":6,"px":12,"ms":16,"moves":7,"span":124,"meanLast50":-0.73,"rest":18,"expanded":true}
+PROBE chromium | fling | {"n":10,"px":12,"ms":16,"moves":11,"span":185,"meanLast50":-0.73,"rest":16,"expanded":true}
+PROBE chromium | pointercancel | {"from":"collapsed","d":-200,"open":true,"expanded":true,"h":728,"events":["change"],"cls":"host"}
+PROBE chromium | pointercancel | {"from":"collapsed","d":-60,"open":true,"expanded":false,"h":400,"events":[],"cls":"host"}
+PROBE chromium | pointercancel | {"from":"collapsed","d":300,"open":true,"expanded":false,"h":400,"events":[],"cls":"host"}
+PROBE chromium | pointercancel | {"from":"expanded","d":250,"open":true,"expanded":false,"h":400,"events":["change"],"cls":"host"}
+PROBE chromium | up fast from 300 to 220 below | {"open":false,"events":["cancel","close"]}
+PROBE chromium | in the beforetoggle of a popover that opens | {"modal":true,"r":["InvalidStateError",false,false]}
+PROBE chromium | in the beforetoggle of a popover that opens | {"modal":false,"r":["InvalidStateError",false,false]}
+PROBE chromium | initial | {"afterEsc":true,"open":false,"rv":"x","events":["cancel","close"]}
+PROBE chromium | close partway | {"modal":true,"before":660,"after":660,"later":697,"shown":false,"box":false}
+PROBE chromium | close partway | {"modal":false,"before":660,"after":660,"later":700,"shown":false,"box":false}
+PROBE chromium | heights drawn while closing | {"distinct":[400,0],"shown":false}
+PROBE chromium | moveBefore during a drag | {"h1":500,"h2":600,"end":728,"expanded":true,"cls":"host","events":["change"]}
+PROBE chromium | during a drag: handle | {"open":true,"h":728,"expanded":true,"cls":"host","events":["change"]}
+PROBE chromium | during a drag: hidden | {"open":false,"h":0,"expanded":false,"cls":"host","events":["cancel","close"]}
+PROBE chromium | exact | {"dir":"up","v":0.6,"moves":2,"travel":19,"result":"collapsed"}
+PROBE chromium | exact | {"dir":"up","v":0.6,"moves":3,"travel":29,"result":"collapsed"}
+PROBE chromium | exact | {"dir":"up","v":0.6,"moves":4,"travel":38,"result":"collapsed"}
+PROBE chromium | exact | {"dir":"up","v":0.6,"moves":5,"travel":48,"result":"collapsed"}
+PROBE chromium | exact | {"dir":"up","v":0.6,"moves":8,"travel":77,"result":"expanded"}
+PROBE chromium | exact | {"dir":"up","v":0.8,"moves":2,"travel":26,"result":"collapsed"}
+PROBE chromium | exact | {"dir":"up","v":0.8,"moves":3,"travel":38,"result":"collapsed"}
+PROBE chromium | exact | {"dir":"up","v":0.8,"moves":4,"travel":51,"result":"expanded"}
+PROBE chromium | exact | {"dir":"up","v":0.8,"moves":5,"travel":64,"result":"expanded"}
+PROBE chromium | exact | {"dir":"up","v":0.8,"moves":8,"travel":102,"result":"expanded"}
+PROBE chromium | exact | {"dir":"up","v":0.9,"moves":2,"travel":29,"result":"collapsed"}
+PROBE chromium | exact | {"dir":"up","v":0.9,"moves":3,"travel":43,"result":"collapsed"}
+PROBE chromium | exact | {"dir":"up","v":0.9,"moves":4,"travel":58,"result":"expanded"}
+PROBE chromium | exact | {"dir":"up","v":0.9,"moves":5,"travel":72,"result":"expanded"}
+PROBE chromium | exact | {"dir":"up","v":0.9,"moves":8,"travel":115,"result":"expanded"}
+PROBE chromium | exact | {"dir":"up","v":1.2,"moves":2,"travel":38,"result":"collapsed"}
+PROBE chromium | exact | {"dir":"up","v":1.2,"moves":3,"travel":58,"result":"expanded"}
+PROBE chromium | exact | {"dir":"up","v":1.2,"moves":4,"travel":77,"result":"expanded"}
+PROBE chromium | exact | {"dir":"up","v":1.2,"moves":5,"travel":96,"result":"expanded"}
+PROBE chromium | exact | {"dir":"up","v":1.2,"moves":8,"travel":154,"result":"expanded"}
+PROBE chromium | exact | {"dir":"up","v":1.5,"moves":2,"travel":48,"result":"collapsed"}
+PROBE chromium | exact | {"dir":"up","v":1.5,"moves":3,"travel":72,"result":"expanded"}
+PROBE chromium | exact | {"dir":"up","v":1.5,"moves":4,"travel":96,"result":"expanded"}
+PROBE chromium | exact | {"dir":"up","v":1.5,"moves":5,"travel":120,"result":"expanded"}
+PROBE chromium | exact | {"dir":"up","v":1.5,"moves":8,"travel":192,"result":"expanded"}
+PROBE chromium | exact | {"dir":"down","v":0.6,"moves":2,"travel":19,"result":"collapsed"}
+PROBE chromium | exact | {"dir":"down","v":0.6,"moves":3,"travel":29,"result":"collapsed"}
+PROBE chromium | exact | {"dir":"down","v":0.6,"moves":4,"travel":38,"result":"collapsed"}
+PROBE chromium | exact | {"dir":"down","v":0.6,"moves":5,"travel":48,"result":"collapsed"}
+PROBE chromium | exact | {"dir":"down","v":0.6,"moves":8,"travel":77,"result":"closed"}
+PROBE chromium | exact | {"dir":"down","v":0.8,"moves":2,"travel":26,"result":"collapsed"}
+PROBE chromium | exact | {"dir":"down","v":0.8,"moves":3,"travel":38,"result":"collapsed"}
+PROBE chromium | exact | {"dir":"down","v":0.8,"moves":4,"travel":51,"result":"closed"}
+PROBE chromium | exact | {"dir":"down","v":0.8,"moves":5,"travel":64,"result":"closed"}
+PROBE chromium | exact | {"dir":"down","v":0.8,"moves":8,"travel":102,"result":"closed"}
+PROBE chromium | exact | {"dir":"down","v":0.9,"moves":2,"travel":29,"result":"collapsed"}
+PROBE chromium | exact | {"dir":"down","v":0.9,"moves":3,"travel":43,"result":"collapsed"}
+PROBE chromium | exact | {"dir":"down","v":0.9,"moves":4,"travel":58,"result":"closed"}
+PROBE chromium | exact | {"dir":"down","v":0.9,"moves":5,"travel":72,"result":"closed"}
+PROBE chromium | exact | {"dir":"down","v":0.9,"moves":8,"travel":115,"result":"closed"}
+PROBE chromium | exact | {"dir":"down","v":1.2,"moves":2,"travel":38,"result":"collapsed"}
+PROBE chromium | exact | {"dir":"down","v":1.2,"moves":3,"travel":58,"result":"closed"}
+PROBE chromium | exact | {"dir":"down","v":1.2,"moves":4,"travel":77,"result":"closed"}
+PROBE chromium | exact | {"dir":"down","v":1.2,"moves":5,"travel":96,"result":"closed"}
+PROBE chromium | exact | {"dir":"down","v":1.2,"moves":8,"travel":154,"result":"closed"}
+PROBE chromium | exact | {"dir":"down","v":1.5,"moves":2,"travel":48,"result":"collapsed"}
+PROBE chromium | exact | {"dir":"down","v":1.5,"moves":3,"travel":72,"result":"closed"}
+PROBE chromium | exact | {"dir":"down","v":1.5,"moves":4,"travel":96,"result":"closed"}
+PROBE chromium | exact | {"dir":"down","v":1.5,"moves":5,"travel":120,"result":"closed"}
+PROBE chromium | exact | {"dir":"down","v":1.5,"moves":8,"travel":192,"result":"closed"}
+PROBE chromium | mx-dialog: cancel of a slotted file input | ["host","input"]
+PROBE chromium | native dialog: the same | ["input"]
+
+PROBE firefox | synthetic bubbling cancel of a slotted input | {"seen":[["host",false,false],["input",false,true]],"open":true}
+PROBE firefox | fling | {"n":4,"px":12,"ms":12,"moves":5,"span":67,"meanLast50":-0.82,"rest":16,"expanded":true}
+PROBE firefox | fling | {"n":4,"px":10,"ms":16,"moves":5,"span":69,"meanLast50":-0.63,"rest":18,"expanded":false}
+PROBE firefox | fling | {"n":3,"px":14,"ms":16,"moves":4,"span":78,"meanLast50":-0.64,"rest":11,"expanded":false}
+PROBE firefox | fling | {"n":6,"px":10,"ms":8,"moves":7,"span":97,"meanLast50":-0.6,"rest":17,"expanded":true}
+PROBE firefox | fling | {"n":6,"px":12,"ms":16,"moves":7,"span":153,"meanLast50":-1,"rest":17,"expanded":false}
+PROBE firefox | fling | {"n":10,"px":12,"ms":16,"moves":11,"span":183,"meanLast50":-0.75,"rest":16,"expanded":true}
+PROBE firefox | pointercancel | {"from":"collapsed","d":-200,"open":true,"expanded":true,"h":728,"events":["change"],"cls":"host"}
+PROBE firefox | pointercancel | {"from":"collapsed","d":-60,"open":true,"expanded":false,"h":400,"events":[],"cls":"host"}
+PROBE firefox | pointercancel | {"from":"collapsed","d":300,"open":true,"expanded":false,"h":400,"events":[],"cls":"host"}
+PROBE firefox | pointercancel | {"from":"expanded","d":250,"open":true,"expanded":false,"h":400,"events":["change"],"cls":"host"}
+PROBE firefox | up fast from 300 to 220 below | {"open":false,"events":["cancel","close"]}
+PROBE firefox | in the beforetoggle of a popover that opens | {"modal":true,"r":["InvalidStateError",false,false]}
+PROBE firefox | in the beforetoggle of a popover that opens | {"modal":false,"r":["InvalidStateError",false,false]}
+PROBE firefox | initial | {"afterEsc":true,"open":false,"rv":"x","events":["cancel","close"]}
+PROBE firefox | close partway | {"modal":true,"before":660,"after":659,"later":694,"shown":false,"box":false}
+PROBE firefox | close partway | {"modal":false,"before":660,"after":659,"later":694,"shown":false,"box":false}
+PROBE firefox | heights drawn while closing | {"distinct":[400,0],"shown":false}
+PROBE firefox | moveBefore during a drag | {"h1":500,"h2":0,"end":false,"expanded":false,"cls":"host","events":["close"]}
+PROBE firefox | during a drag: handle | {"open":true,"h":728,"expanded":true,"cls":"host","events":["change"]}
+PROBE firefox | during a drag: hidden | {"open":false,"h":0,"expanded":false,"cls":"host","events":["cancel","close"]}
+PROBE firefox | exact | {"dir":"up","v":0.6,"moves":2,"travel":19,"result":"collapsed"}
+PROBE firefox | exact | {"dir":"up","v":0.6,"moves":3,"travel":29,"result":"collapsed"}
+PROBE firefox | exact | {"dir":"up","v":0.6,"moves":4,"travel":38,"result":"collapsed"}
+PROBE firefox | exact | {"dir":"up","v":0.6,"moves":5,"travel":48,"result":"collapsed"}
+PROBE firefox | exact | {"dir":"up","v":0.6,"moves":8,"travel":77,"result":"expanded"}
+PROBE firefox | exact | {"dir":"up","v":0.8,"moves":2,"travel":26,"result":"collapsed"}
+PROBE firefox | exact | {"dir":"up","v":0.8,"moves":3,"travel":38,"result":"collapsed"}
+PROBE firefox | exact | {"dir":"up","v":0.8,"moves":4,"travel":51,"result":"expanded"}
+PROBE firefox | exact | {"dir":"up","v":0.8,"moves":5,"travel":64,"result":"expanded"}
+PROBE firefox | exact | {"dir":"up","v":0.8,"moves":8,"travel":102,"result":"expanded"}
+PROBE firefox | exact | {"dir":"up","v":0.9,"moves":2,"travel":29,"result":"collapsed"}
+PROBE firefox | exact | {"dir":"up","v":0.9,"moves":3,"travel":43,"result":"collapsed"}
+PROBE firefox | exact | {"dir":"up","v":0.9,"moves":4,"travel":58,"result":"expanded"}
+PROBE firefox | exact | {"dir":"up","v":0.9,"moves":5,"travel":72,"result":"expanded"}
+PROBE firefox | exact | {"dir":"up","v":0.9,"moves":8,"travel":115,"result":"expanded"}
+PROBE firefox | exact | {"dir":"up","v":1.2,"moves":2,"travel":38,"result":"collapsed"}
+PROBE firefox | exact | {"dir":"up","v":1.2,"moves":3,"travel":58,"result":"expanded"}
+PROBE firefox | exact | {"dir":"up","v":1.2,"moves":4,"travel":77,"result":"expanded"}
+PROBE firefox | exact | {"dir":"up","v":1.2,"moves":5,"travel":96,"result":"expanded"}
+PROBE firefox | exact | {"dir":"up","v":1.2,"moves":8,"travel":154,"result":"expanded"}
+PROBE firefox | exact | {"dir":"up","v":1.5,"moves":2,"travel":48,"result":"collapsed"}
+PROBE firefox | exact | {"dir":"up","v":1.5,"moves":3,"travel":72,"result":"expanded"}
+PROBE firefox | exact | {"dir":"up","v":1.5,"moves":4,"travel":96,"result":"expanded"}
+PROBE firefox | exact | {"dir":"up","v":1.5,"moves":5,"travel":120,"result":"expanded"}
+PROBE firefox | exact | {"dir":"up","v":1.5,"moves":8,"travel":192,"result":"expanded"}
+PROBE firefox | exact | {"dir":"down","v":0.6,"moves":2,"travel":19,"result":"collapsed"}
+PROBE firefox | exact | {"dir":"down","v":0.6,"moves":3,"travel":29,"result":"collapsed"}
+PROBE firefox | exact | {"dir":"down","v":0.6,"moves":4,"travel":38,"result":"collapsed"}
+PROBE firefox | exact | {"dir":"down","v":0.6,"moves":5,"travel":48,"result":"collapsed"}
+PROBE firefox | exact | {"dir":"down","v":0.6,"moves":8,"travel":77,"result":"closed"}
+PROBE firefox | exact | {"dir":"down","v":0.8,"moves":2,"travel":26,"result":"collapsed"}
+PROBE firefox | exact | {"dir":"down","v":0.8,"moves":3,"travel":38,"result":"collapsed"}
+PROBE firefox | exact | {"dir":"down","v":0.8,"moves":4,"travel":51,"result":"closed"}
+PROBE firefox | exact | {"dir":"down","v":0.8,"moves":5,"travel":64,"result":"closed"}
+PROBE firefox | exact | {"dir":"down","v":0.8,"moves":8,"travel":102,"result":"closed"}
+PROBE firefox | exact | {"dir":"down","v":0.9,"moves":2,"travel":29,"result":"collapsed"}
+PROBE firefox | exact | {"dir":"down","v":0.9,"moves":3,"travel":43,"result":"collapsed"}
+PROBE firefox | exact | {"dir":"down","v":0.9,"moves":4,"travel":58,"result":"closed"}
+PROBE firefox | exact | {"dir":"down","v":0.9,"moves":5,"travel":72,"result":"closed"}
+PROBE firefox | exact | {"dir":"down","v":0.9,"moves":8,"travel":115,"result":"closed"}
+PROBE firefox | exact | {"dir":"down","v":1.2,"moves":2,"travel":38,"result":"collapsed"}
+PROBE firefox | exact | {"dir":"down","v":1.2,"moves":3,"travel":58,"result":"closed"}
+PROBE firefox | exact | {"dir":"down","v":1.2,"moves":4,"travel":77,"result":"closed"}
+PROBE firefox | exact | {"dir":"down","v":1.2,"moves":5,"travel":96,"result":"closed"}
+PROBE firefox | exact | {"dir":"down","v":1.2,"moves":8,"travel":154,"result":"closed"}
+PROBE firefox | exact | {"dir":"down","v":1.5,"moves":2,"travel":48,"result":"collapsed"}
+PROBE firefox | exact | {"dir":"down","v":1.5,"moves":3,"travel":72,"result":"closed"}
+PROBE firefox | exact | {"dir":"down","v":1.5,"moves":4,"travel":96,"result":"closed"}
+PROBE firefox | exact | {"dir":"down","v":1.5,"moves":5,"travel":120,"result":"closed"}
+PROBE firefox | exact | {"dir":"down","v":1.5,"moves":8,"travel":192,"result":"closed"}
+PROBE firefox | mx-dialog: cancel of a slotted file input | ["host","input"]
+PROBE firefox | native dialog: the same | ["input"]
+
+PROBE webkit | synthetic bubbling cancel of a slotted input | {"seen":[["host",false,false],["input",false,true]],"open":true}
+PROBE webkit | fling | {"n":4,"px":12,"ms":12,"moves":5,"span":61,"meanLast50":-1,"rest":12,"expanded":true}
+PROBE webkit | fling | {"n":4,"px":10,"ms":16,"moves":5,"span":73,"meanLast50":-0.59,"rest":13,"expanded":false}
+PROBE webkit | fling | {"n":3,"px":14,"ms":16,"moves":4,"span":51,"meanLast50":-0.88,"rest":16,"expanded":false}
+PROBE webkit | fling | {"n":6,"px":10,"ms":8,"moves":7,"span":59,"meanLast50":-1.22,"rest":7,"expanded":true}
+PROBE webkit | fling | {"n":6,"px":12,"ms":16,"moves":7,"span":102,"meanLast50":-0.75,"rest":15,"expanded":true}
+PROBE webkit | fling | {"n":10,"px":12,"ms":16,"moves":11,"span":173,"meanLast50":-0.75,"rest":16,"expanded":true}
+PROBE webkit | pointercancel | {"from":"collapsed","d":-200,"open":true,"expanded":true,"h":728,"events":["change"],"cls":"host"}
+PROBE webkit | pointercancel | {"from":"collapsed","d":-60,"open":true,"expanded":false,"h":400,"events":[],"cls":"host"}
+PROBE webkit | pointercancel | {"from":"collapsed","d":300,"open":true,"expanded":false,"h":400,"events":[],"cls":"host"}
+PROBE webkit | pointercancel | {"from":"expanded","d":250,"open":true,"expanded":false,"h":400,"events":["change"],"cls":"host"}
+PROBE webkit | up fast from 300 to 220 below | {"open":false,"events":["cancel","close"]}
+PROBE webkit | in the beforetoggle of a popover that opens | {"modal":true,"r":["InvalidStateError",false,false]}
+PROBE webkit | in the beforetoggle of a popover that opens | {"modal":false,"r":["InvalidStateError",false,false]}
+PROBE webkit | initial | {"afterEsc":true,"open":false,"rv":"x","events":["cancel","close"]}
+PROBE webkit | close partway | {"modal":true,"before":660,"after":659,"later":700,"shown":false,"box":false}
+PROBE webkit | close partway | {"modal":false,"before":660,"after":660,"later":700,"shown":false,"box":false}
+PROBE webkit | heights drawn while closing | {"distinct":[400,0],"shown":false}
+PROBE webkit | moveBefore during a drag | "none"
+PROBE webkit | during a drag: handle | {"open":true,"h":728,"expanded":true,"cls":"host","events":["change"]}
+PROBE webkit | during a drag: hidden | {"open":false,"h":0,"expanded":false,"cls":"host","events":["cancel","close"]}
+PROBE webkit | exact | {"dir":"up","v":0.6,"moves":2,"travel":19,"result":"collapsed"}
+PROBE webkit | exact | {"dir":"up","v":0.6,"moves":3,"travel":29,"result":"collapsed"}
+PROBE webkit | exact | {"dir":"up","v":0.6,"moves":4,"travel":38,"result":"collapsed"}
+PROBE webkit | exact | {"dir":"up","v":0.6,"moves":5,"travel":48,"result":"collapsed"}
+PROBE webkit | exact | {"dir":"up","v":0.6,"moves":8,"travel":77,"result":"expanded"}
+PROBE webkit | exact | {"dir":"up","v":0.8,"moves":2,"travel":26,"result":"collapsed"}
+PROBE webkit | exact | {"dir":"up","v":0.8,"moves":3,"travel":38,"result":"collapsed"}
+PROBE webkit | exact | {"dir":"up","v":0.8,"moves":4,"travel":51,"result":"expanded"}
+PROBE webkit | exact | {"dir":"up","v":0.8,"moves":5,"travel":64,"result":"expanded"}
+PROBE webkit | exact | {"dir":"up","v":0.8,"moves":8,"travel":102,"result":"expanded"}
+PROBE webkit | exact | {"dir":"up","v":0.9,"moves":2,"travel":29,"result":"collapsed"}
+PROBE webkit | exact | {"dir":"up","v":0.9,"moves":3,"travel":43,"result":"collapsed"}
+PROBE webkit | exact | {"dir":"up","v":0.9,"moves":4,"travel":58,"result":"expanded"}
+PROBE webkit | exact | {"dir":"up","v":0.9,"moves":5,"travel":72,"result":"expanded"}
+PROBE webkit | exact | {"dir":"up","v":0.9,"moves":8,"travel":115,"result":"expanded"}
+PROBE webkit | exact | {"dir":"up","v":1.2,"moves":2,"travel":38,"result":"collapsed"}
+PROBE webkit | exact | {"dir":"up","v":1.2,"moves":3,"travel":58,"result":"expanded"}
+PROBE webkit | exact | {"dir":"up","v":1.2,"moves":4,"travel":77,"result":"expanded"}
+PROBE webkit | exact | {"dir":"up","v":1.2,"moves":5,"travel":96,"result":"expanded"}
+PROBE webkit | exact | {"dir":"up","v":1.2,"moves":8,"travel":154,"result":"expanded"}
+PROBE webkit | exact | {"dir":"up","v":1.5,"moves":2,"travel":48,"result":"collapsed"}
+PROBE webkit | exact | {"dir":"up","v":1.5,"moves":3,"travel":72,"result":"expanded"}
+PROBE webkit | exact | {"dir":"up","v":1.5,"moves":4,"travel":96,"result":"expanded"}
+PROBE webkit | exact | {"dir":"up","v":1.5,"moves":5,"travel":120,"result":"expanded"}
+PROBE webkit | exact | {"dir":"up","v":1.5,"moves":8,"travel":192,"result":"expanded"}
+PROBE webkit | exact | {"dir":"down","v":0.6,"moves":2,"travel":19,"result":"collapsed"}
+PROBE webkit | exact | {"dir":"down","v":0.6,"moves":3,"travel":29,"result":"collapsed"}
+PROBE webkit | exact | {"dir":"down","v":0.6,"moves":4,"travel":38,"result":"collapsed"}
+PROBE webkit | exact | {"dir":"down","v":0.6,"moves":5,"travel":48,"result":"collapsed"}
+PROBE webkit | exact | {"dir":"down","v":0.6,"moves":8,"travel":77,"result":"closed"}
+PROBE webkit | exact | {"dir":"down","v":0.8,"moves":2,"travel":26,"result":"collapsed"}
+PROBE webkit | exact | {"dir":"down","v":0.8,"moves":3,"travel":38,"result":"collapsed"}
+PROBE webkit | exact | {"dir":"down","v":0.8,"moves":4,"travel":51,"result":"closed"}
+PROBE webkit | exact | {"dir":"down","v":0.8,"moves":5,"travel":64,"result":"closed"}
+PROBE webkit | exact | {"dir":"down","v":0.8,"moves":8,"travel":102,"result":"closed"}
+PROBE webkit | exact | {"dir":"down","v":0.9,"moves":2,"travel":29,"result":"collapsed"}
+PROBE webkit | exact | {"dir":"down","v":0.9,"moves":3,"travel":43,"result":"collapsed"}
+PROBE webkit | exact | {"dir":"down","v":0.9,"moves":4,"travel":58,"result":"closed"}
+PROBE webkit | exact | {"dir":"down","v":0.9,"moves":5,"travel":72,"result":"closed"}
+PROBE webkit | exact | {"dir":"down","v":0.9,"moves":8,"travel":115,"result":"closed"}
+PROBE webkit | exact | {"dir":"down","v":1.2,"moves":2,"travel":38,"result":"collapsed"}
+PROBE webkit | exact | {"dir":"down","v":1.2,"moves":3,"travel":58,"result":"closed"}
+PROBE webkit | exact | {"dir":"down","v":1.2,"moves":4,"travel":77,"result":"closed"}
+PROBE webkit | exact | {"dir":"down","v":1.2,"moves":5,"travel":96,"result":"closed"}
+PROBE webkit | exact | {"dir":"down","v":1.2,"moves":8,"travel":154,"result":"closed"}
+PROBE webkit | exact | {"dir":"down","v":1.5,"moves":2,"travel":48,"result":"collapsed"}
+PROBE webkit | exact | {"dir":"down","v":1.5,"moves":3,"travel":72,"result":"closed"}
+PROBE webkit | exact | {"dir":"down","v":1.5,"moves":4,"travel":96,"result":"closed"}
+PROBE webkit | exact | {"dir":"down","v":1.5,"moves":5,"travel":120,"result":"closed"}
+PROBE webkit | exact | {"dir":"down","v":1.5,"moves":8,"travel":192,"result":"closed"}
+PROBE webkit | mx-dialog: cancel of a slotted file input | ["host","input"]
+PROBE webkit | native dialog: the same | ["input"]

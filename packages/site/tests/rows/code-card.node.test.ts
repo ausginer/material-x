@@ -1,6 +1,7 @@
 /**
  * The code card's rows, CC1 to CC5 (`repo:RD-173` property 4,
- * `.plan/site-home-1/site-home-plan.md`), on Home and Get started.
+ * `.plan/site-home-1/site-home-plan.md`) and #1131's (`repo:RD-250`), on Home and
+ * Get started.
  */
 import { access, readdir, readFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
@@ -15,6 +16,7 @@ import {
   byClass,
   byTag,
   CONTENT_PAGES,
+  plainText,
   readPage,
 } from '../support/home.ts';
 import { serveSite, type SiteServer } from '../support/serve.ts';
@@ -87,8 +89,8 @@ function readCards(page: Page): Promise<CardState[]> {
 
 describe('CC1: tabs', () => {
   for (const [path, labels] of [
-    ['', ['HTML']],
-    ['get-started/', ['From the repository', 'React']],
+    ['material-x/', ['HTML']],
+    ['material-x/get-started/', ['From the repository', 'React']],
   ] as const) {
     it(`should have the first tab selected and only its panel displayed on /${path} with scripts disabled`, async () => {
       const page = await open(path, { javaScriptEnabled: false });
@@ -104,7 +106,7 @@ describe('CC1: tabs', () => {
   }
 
   it('should select a clicked tab, deselect the other and show its panel only', async () => {
-    const page = await open('');
+    const page = await open('material-x/');
 
     try {
       await page.locator('.code-card mx-tab').nth(2).click();
@@ -118,7 +120,7 @@ describe('CC1: tabs', () => {
   });
 
   it('should select a tab activated by the keyboard', async () => {
-    const page = await open('');
+    const page = await open('material-x/');
 
     try {
       await page.locator('.code-card mx-tab').first().click();
@@ -136,7 +138,7 @@ describe('CC1: tabs', () => {
 
 describe('CC2: copy', () => {
   it('should copy the shown snippet as written, and after a tab change the one then shown, and say so', async () => {
-    const page = await open('');
+    const page = await open('material-x/');
     const card = page.locator('.code-card');
     const copy = page.getByRole('button', { name: 'Copy code', exact: true });
     const readClipboard = () =>
@@ -165,7 +167,7 @@ describe('CC2: copy', () => {
   });
 
   it('should copy the snippet of a card without tabs', async () => {
-    const page = await open('get-started/');
+    const page = await open('material-x/get-started/');
     const card = page.locator('.code-card:not(:has(mx-tabs))').first();
 
     try {
@@ -356,9 +358,175 @@ describe('CC5: long lines', () => {
   }
 });
 
+type Preview = Readonly<{
+  /** The space from the preview's start edge to the label's text. */
+  labelStart: number;
+  /** The space from the label's text to the example's first line. */
+  labelGap: number;
+  /** The distance from each line's middle to the preview's, in order. */
+  offsets: readonly number[];
+  isInside: boolean;
+}>;
+
+describe('#1131: the preview', () => {
+  /** Reads the boxes of the label's text and of the example's elements. */
+  const readPreview = (page: Page): Promise<Preview> =>
+    page.locator('.code-preview').evaluate((preview) => {
+      const area = preview.getBoundingClientRect();
+      const range = document.createRange();
+      range.selectNodeContents(preview.querySelector('span')!);
+      const label = range.getBoundingClientRect();
+      // The elements have no box of their own.
+      const boxes = [...preview.querySelectorAll('.code-well > *')].map(
+        (element) =>
+          element
+            .shadowRoot!.querySelector('[part="impl"]')!
+            .getBoundingClientRect(),
+      );
+      const lines = Map.groupBy(boxes, ({ top }) => Math.round(top));
+
+      return {
+        labelStart: label.left - area.left,
+        labelGap: Math.min(...boxes.map(({ top }) => top)) - label.bottom,
+        offsets: [...lines.values()].map(
+          (line) =>
+            (Math.min(...line.map(({ left }) => left)) +
+              Math.max(...line.map(({ right }) => right)) -
+              area.left -
+              area.right) /
+            2,
+        ),
+        isInside: [label, ...boxes].every(
+          ({ left, right, top, bottom }) =>
+            left >= area.left &&
+            right <= area.right &&
+            top >= area.top &&
+            bottom <= area.bottom,
+        ),
+      };
+    });
+
+  /** Expects `lines` lines in the middle, under a label at the start. */
+  const expectPreview = (preview: Preview, lines: number) => {
+    expect(preview.offsets).toHaveLength(lines);
+
+    for (const offset of preview.offsets) {
+      expect(Math.abs(offset)).toBeLessThanOrEqual(1);
+    }
+
+    expect(preview.labelStart).toBeCloseTo(24, 0);
+    expect(preview.labelGap).toBeGreaterThan(0);
+    expect(preview.isInside).toBe(true);
+  };
+
+  for (const path of CONTENT_PAGES) {
+    it(`should have the label Preview and no other text beside the example on /${path}`, async () => {
+      const previews = byClass(
+        await readPage(path, ASTRO_DIST),
+        'code-preview',
+      );
+
+      expect(previews).toHaveLength(1);
+
+      const [preview] = previews;
+
+      // The markup has no space between the label and the example.
+      expect(plainText(preview!)).toBe(
+        `Preview${plainText(byClass(preview!, 'code-well')[0]!)}`,
+      );
+    });
+
+    for (const width of [320, 840, 1280]) {
+      it(`should have each line of the example in the middle, under the label, on /${path} at ${width}px`, async () => {
+        const page = await open(path, { width });
+
+        try {
+          // Get started's three buttons need two lines in the narrow card.
+          expectPreview(
+            await readPreview(page),
+            path === 'material-x/get-started/' && width === 320 ? 2 : 1,
+          );
+        } finally {
+          await page.context().close();
+        }
+      });
+    }
+  }
+
+  it("should keep the label above the example with the label's text at 200% at 320px", async () => {
+    const page = await open('material-x/get-started/', { width: 320 });
+
+    try {
+      await page.locator('.code-preview > span').evaluate((label) => {
+        const { fontSize, lineHeight } = getComputedStyle(label);
+        label.style.fontSize = `calc(2 * ${fontSize})`;
+        label.style.lineHeight = `calc(2 * ${lineHeight})`;
+      });
+
+      expectPreview(await readPreview(page), 2);
+    } finally {
+      await page.context().close();
+    }
+  });
+
+  it("should draw the playground's grid, inside the card's corners", async () => {
+    const readGrid = async (path: string, selector: string) => {
+      const page = await open(path);
+
+      try {
+        return await page.locator(selector).evaluate((element) => {
+          const { backgroundImage, backgroundSize } = getComputedStyle(element);
+
+          return { backgroundImage, backgroundSize };
+        });
+      } finally {
+        await page.context().close();
+      }
+    };
+    const grid = await readGrid(
+      'material-x/components/buttons/',
+      '.playground-instance',
+    );
+
+    expect(grid.backgroundImage).toContain('radial-gradient');
+
+    for (const path of CONTENT_PAGES) {
+      // oxlint-disable-next-line no-await-in-loop -- a page at a time
+      await expect(readGrid(path, '.code-preview')).resolves.toEqual(grid);
+    }
+
+    const page = await open('material-x/');
+
+    try {
+      await expect(
+        page.locator('.code-card').evaluate((card) => {
+          const readCorners = (element: HTMLElement | SVGElement) => {
+            const { borderEndStartRadius, borderEndEndRadius } =
+              getComputedStyle(element);
+
+            return [borderEndStartRadius, borderEndEndRadius];
+          };
+
+          return {
+            card: readCorners(card),
+            preview: readCorners(
+              card.querySelector<HTMLElement>('.code-preview')!,
+            ),
+          };
+        }),
+      ).resolves.toEqual({
+        card: ['28px', '28px'],
+        preview: ['28px', '28px'],
+      });
+    } finally {
+      await page.context().close();
+    }
+  });
+});
+
 describe('the well', () => {
   it('should give a pressed switch button its other value', async () => {
-    const page = await open('get-started/');
+    const page = await open('material-x/get-started/');
     const control = page.locator('.code-well mx-switch-button');
     const isChecked = () =>
       control.evaluate((element) => element.hasAttribute('checked'));

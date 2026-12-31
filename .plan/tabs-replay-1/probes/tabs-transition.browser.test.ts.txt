@@ -1,0 +1,118 @@
+/**
+ * Probe for #745's design: the readings of the tabs' active indicator after its
+ * box was lost and returned, for the source that is checked out, whether its
+ * motion is a CSS animation or a CSS transition. Run it from
+ * `packages/material-x/tests/tabs/` as `zz-probe.browser.test.ts`, with
+ * `MX_TEST_ENGINES=<engine> vitest run -c vitest.config.ts --project browser`.
+ * It always fails: the readings are in the failure's message.
+ */
+import { expect, it } from 'vitest';
+import { nextFrame } from '../browser.ts';
+import { createTabs, indicatorOf, select, type TabsKind } from './tabs.fixtures.ts';
+
+type How = 'panel' | 'display' | 'ancestor display' | 'remove' | 'ancestor remove';
+/** When the box is lost: in the selection's task, in it after a layout read, or once the motion has started. */
+type When = 'same task' | 'same task, after a read' | 'after the start';
+/** The number of frames until the return, or the return in the task of the loss, with or without a layout read between. */
+type Away = 10 | 'same task' | 'same task, after a read';
+
+const HOWS: readonly How[] = ['panel', 'display', 'ancestor display', 'remove', 'ancestor remove'];
+const WHENS: readonly When[] = ['same task', 'same task, after a read', 'after the start'];
+const AWAYS: readonly Away[] = [10, 'same task', 'same task, after a read'];
+const RUNS = 3;
+
+async function setup(kind: TabsKind) {
+  document.body.replaceChildren();
+  const outer = await createTabs({ labels: ['One', 'Two'], selected: 0 });
+  const inner = await createTabs({ kind, variant: 'secondary', selected: 0, width: 800 });
+  outer.panels[0]!.replaceChildren(inner.tabs);
+  await nextFrame();
+  return { outer, inner };
+}
+
+function started(indicator: HTMLElement) {
+  return new Promise<void>((resolve) => {
+    for (const name of ['animationstart', 'transitionstart']) {
+      indicator.addEventListener(name, () => resolve(), { once: true });
+    }
+  });
+}
+
+async function run(kind: TabsKind, how: How, when: When, away: Away) {
+  const { outer, inner } = await setup(kind);
+  const parent = outer.panels[0]!;
+  const item = inner.items[3]!;
+  const indicator = indicatorOf(item);
+  const rest = indicator.getBoundingClientRect().left;
+  const start = started(indicator);
+  const read = () => Math.round(indicator.getBoundingClientRect().left - rest);
+
+  select(inner.items, item);
+  if (when === 'same task, after a read') read();
+  if (when === 'after the start') { await start; await nextFrame(); }
+  const moving = item.shadowRoot!.getAnimations().length;
+
+  if (how === 'panel') select(outer.items, outer.items[1]!);
+  else if (how === 'display') inner.tabs.style.display = 'none';
+  else if (how === 'ancestor display') outer.tabs.style.display = 'none';
+  else if (how === 'remove') inner.tabs.remove();
+  else outer.tabs.remove();
+  if (away === 10) for (let i = 0; i < 10; i++) await nextFrame();
+  if (away === 'same task, after a read') read();
+  if (how === 'panel') select(outer.items, outer.items[0]!);
+  else if (how === 'display') inner.tabs.style.display = '';
+  else if (how === 'ancestor display') outer.tabs.style.display = '';
+  else if (how === 'remove') parent.append(inner.tabs);
+  else document.body.append(outer.tabs);
+
+  const lefts = [read()];
+  const running = [item.shadowRoot!.getAnimations().length];
+  for (let i = 0; i < 26; i++) {
+    await nextFrame();
+    lefts.push(read());
+    running.push(item.shadowRoot!.getAnimations().length);
+  }
+  return { moving, inPlace: lefts.every((left) => left === 0) && running.every((n) => n === 0), lefts, running };
+}
+
+it('probe', { timeout: 300_000 }, async () => {
+  const lines: string[] = [];
+  for (const kind of ['tabs', 'link-tabs'] as const) {
+    for (const how of HOWS) for (const when of WHENS) for (const away of AWAYS) {
+      // Without a read between, a box that leaves and returns by its style is never lost.
+      if (away === 'same task' && how !== 'remove' && how !== 'ancestor remove') continue;
+      if (kind === 'link-tabs' && how !== 'display') continue;
+      const runs = [];
+      for (let i = 0; i < RUNS; i++) runs.push(await run(kind, how, when, away));
+      const inPlace = runs.filter((r) => r.inPlace).length;
+      const example = runs.find((r) => !r.inPlace) ?? runs[0]!;
+      lines.push(`${inPlace === RUNS ? 'ok  ' : 'FAIL'} ${kind}, ${how}, lost ${when}, away ${away}: in place ${inPlace} of ${RUNS}; from the task of the return: ${example.lefts.slice(0, 7).join(' ')}; animations: ${example.running.slice(0, 7).join(' ')}`);
+    }
+  }
+
+  // A tab that is selected again while its own earlier motion runs.
+  for (let i = 0; i < RUNS; i++) {
+    const { inner } = await setup('tabs');
+    const [, second, , last] = inner.items;
+    const start = started(indicatorOf(last!));
+    select(inner.items, last!);
+    await start;
+    for (let j = 0; j < 4; j++) await nextFrame();
+    select(inner.items, second!);
+    const from = indicatorOf(second!).getBoundingClientRect().left;
+    select(inner.items, last!);
+    lines.push(`selected again during its motion: starts ${Math.round(indicatorOf(last!).getBoundingClientRect().left - from)}px from the former tab's indicator`);
+  }
+
+  // A plain selection: the motion plays, once, and ends in place.
+  for (const width of [800]) {
+    const { inner } = await setup('tabs');
+    const item = inner.items[3]!;
+    const rest = indicatorOf(item).getBoundingClientRect().left;
+    select(inner.items, item);
+    const lefts = [];
+    for (let i = 0; i < 40; i++) { lefts.push(Math.round(indicatorOf(item).getBoundingClientRect().left - rest)); await nextFrame(); }
+    lines.push(`a selection, ${width}px: ${lefts.join(' ')}`);
+  }
+  expect.fail('PROBE\n' + lines.join('\n') + '\nEND');
+});

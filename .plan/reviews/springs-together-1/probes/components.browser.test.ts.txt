@@ -1,0 +1,121 @@
+// Copy to packages/material-x/tests/button-group/ without .txt, and run it with --silent=false.
+// @ts-nocheck
+import { describe, expect, it, onTestFinished } from 'vitest';
+import { cdp, commands, server, userEvent } from 'vitest/browser';
+import '../../src/button-group/button-group.ts';
+import '../../src/button/button.ts';
+import { nextFrame, settleAnimations } from '../browser.ts';
+
+/*
+ * How often the style is computed while the middle of three buttons starts or
+ * ends its press, which moves its own spring and one in each neighbour
+ * (`repo:RD-233` property 2). Chromium's trace is the only instrument that
+ * counts the style updates within one event.
+ */
+
+type TraceEvent = Readonly<{
+  name: string;
+  pid: number;
+  ts: number;
+  dur?: number;
+  args: Readonly<{ data?: Readonly<{ type?: string }> }>;
+}>;
+
+const events: TraceEvent[] = [];
+let onComplete: () => void = () => {};
+
+// Vitest's session can't take a listener away, so the file adds each once.
+if (server.browser === 'chromium') {
+  const session = cdp();
+
+  session.on('Tracing.dataCollected', ({ value }) => {
+    // oxlint-disable-next-line typescript/no-unsafe-type-assertion -- the protocol leaves the trace's events untyped
+    events.push(...(value as unknown as TraceEvent[]));
+  });
+  session.on('Tracing.tracingComplete', () => {
+    onComplete();
+  });
+}
+
+/**
+ * The number of style updates during each event of `type` that `act`
+ * dispatches in this page.
+ */
+async function countStyleUpdates(
+  type: string,
+  act: () => Promise<void> | void,
+): Promise<readonly number[]> {
+  const session = cdp();
+  // The trace has the pages of other test files too, each in its process.
+  const mark = crypto.randomUUID();
+
+  events.length = 0;
+  await session.send('Tracing.start', {
+    transferMode: 'ReportEvents',
+    categories: 'devtools.timeline,blink.user_timing',
+  });
+  performance.mark(mark);
+  await act();
+
+  const complete = new Promise<void>((resolve) => {
+    onComplete = resolve;
+  });
+
+  await session.send('Tracing.end');
+  await complete;
+
+  const { pid } = events.find(({ name }) => name === mark)!;
+  const own = events.filter((event) => event.pid === pid);
+
+  return own
+    .filter(
+      ({ name, args }) => name === 'EventDispatch' && args.data?.type === type,
+    )
+    .map(
+      ({ ts, dur = 0 }) =>
+        own.filter(
+          (event) =>
+            event.name === 'UpdateLayoutTree' &&
+            event.ts >= ts &&
+            event.ts <= ts + dur,
+        ).length,
+    );
+}
+
+
+import '../../src/switch/switch.ts';
+import '../../src/list/list.ts';
+import '../../src/list/list-button-item.ts';
+const B = (n, a = '') => '<mx-button ' + a + '>' + n + '</mx-button>';
+const cases = {
+  standalone: [B('One'), 'mx-button', 0],
+  group: ['<mx-button-group>' + B(1) + B(2) + B(3) + '</mx-button-group>', 'mx-button', 1],
+  'connected group': ['<mx-connected-button-group>' + B(1) + B(2) + B(3) + '</mx-connected-button-group>', 'mx-button', 1],
+  switch: ['<mx-switch></mx-switch>', 'mx-switch', 0],
+  'list item': ['<mx-list><mx-list-button-item>One</mx-list-button-item></mx-list>', 'mx-list-button-item', 0],
+};
+it.each(Object.entries(cases))('PRINT %s', async (name, [html, tag, i]) => {
+  document.body.innerHTML = html;
+  await nextFrame();
+  const x = document.querySelectorAll(tag)[i];
+  const t = x.shadowRoot.querySelector('button, input, .host') ?? x;
+  const { left, top, width, height } = t.getBoundingClientRect();
+  const out = [];
+  for (const round of [1, 2]) {
+    out.push('down ' + await countStyleUpdates('pointerdown', () => commands.pointerPress(left + width / 2, top + height / 2)));
+    await settleAnimations(document.body); await nextFrame();
+    out.push('up ' + await countStyleUpdates('pointerup', () => commands.pointerRelease()));
+    await settleAnimations(document.body); await nextFrame();
+  }
+  x.focus(); await settleAnimations(document.body); await nextFrame();
+  out.push('keydown ' + await countStyleUpdates('keydown', () => userEvent.keyboard('{ >}')));
+  await settleAnimations(document.body); await nextFrame();
+  out.push('keyup ' + await countStyleUpdates('keyup', () => userEvent.keyboard('{/ }')));
+  if ('disabled' in x) {
+    await commands.pointerPress(left + width / 2, top + height / 2); await settleAnimations(document.body); await nextFrame();
+    x.addEventListener('test-disable', () => { x.disabled = true; });
+    out.push('disable ' + await countStyleUpdates('test-disable', () => { x.dispatchEvent(new Event('test-disable')); }));
+    await commands.pointerRelease();
+  }
+  console.log('PRINT ' + name + ': ' + out.join(', '));
+});

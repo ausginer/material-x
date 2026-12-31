@@ -1,0 +1,56 @@
+// Reads the padding of the real snackbar, opened on its page of the published
+// site. Then draws a real, closed snackbar in the Components page's tile by CSS
+// alone, in place of the card that the tile has now, and reads it.
+// To run it, copy it to snackbar.ts beside this file. Then, from the repository's
+// root: node .plan/site-component-examples-1/probes/snackbar.ts [base] [directory for images]
+import { chromium, firefox, webkit } from 'playwright';
+
+const BASE = process.argv[2] ?? 'https://ausginer.github.io/material-x/';
+const images = process.argv[3];
+
+for (const type of [chromium, firefox, webkit]) {
+  const browser = await type.launch(type === chromium ? { channel: 'chromium' } : {});
+  const page = await (await browser.newContext({ colorScheme: 'dark', viewport: { width: 360, height: 900 } })).newPage();
+  const read = (selector: string) =>
+    page.locator(selector).evaluate((host) => {
+      const box = host.shadowRoot!.querySelector('.host')!.getBoundingClientRect();
+      const range = document.createRange();
+      range.selectNodeContents([...host.childNodes].find((node) => node.textContent!.trim())!);
+      const text = range.getBoundingClientRect();
+      const action = host.querySelector('[slot=action]')!.shadowRoot!.querySelector('.host')!.getBoundingClientRect();
+      const round = (value: number) => Math.round(value * 10) / 10;
+      return `${round(box.width)}x${round(box.height)}, text ${round(text.left - box.left)} from the start, text's centre ${round(text.top + text.height / 2 - box.top - box.height / 2)} from the centre, ${text.bottom > action.top && text.top < action.bottom ? 'one line' : 'two lines'}`;
+    });
+
+  await page.goto(`${BASE}components/snackbar/`);
+  await page.evaluate(() => document.fonts.ready);
+  await page.locator('.playground-show').click();
+  await page.waitForTimeout(500);
+  console.log(`${type.name()} the open snackbar, 360: ${await read('.playground-instance mx-snackbar')}`);
+
+  await page.goto(`${BASE}components/`);
+  await page.evaluate(() => document.fonts.ready);
+  await page.evaluate(() => {
+    const card = [...document.querySelectorAll('.tile-preview mx-card')].find((each) => each.textContent!.includes('Email archived'))!;
+    const snackbar = document.createElement('mx-snackbar');
+    snackbar.innerHTML = 'Email archived <mx-button slot="action" color="text">Undo</mx-button>';
+    card.replaceWith(snackbar);
+  });
+  await page.addStyleTag({
+    content:
+      '.tile-preview > mx-snackbar { position: static; inline-size: auto; block-size: auto; max-inline-size: 100%; } .tile-preview > mx-snackbar::part(impl) { position: static; display: flex; opacity: 1; margin: 0; }',
+  });
+  for (const width of [360, 412, 600, 840, 1280]) {
+    await page.setViewportSize({ width, height: 900 });
+    const cut = await page.locator('.tile-preview > mx-snackbar').evaluate((host) => {
+      const area = host.parentElement!.getBoundingClientRect();
+      const box = host.shadowRoot!.querySelector('.host')!.getBoundingClientRect();
+      return box.left < area.left || box.right > area.right || box.top < area.top || box.bottom > area.bottom;
+    });
+    console.log(`${type.name()} in the tile, ${width}: ${await read('.tile-preview > mx-snackbar')}${cut ? ', CUT' : ''}`);
+    if (images && (width === 360 || width === 1280)) {
+      await page.locator('mx-link-card.tile', { has: page.locator('mx-snackbar') }).screenshot({ path: `${images}/real-${type.name()}-${width}.png` });
+    }
+  }
+  await browser.close();
+}

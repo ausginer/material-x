@@ -1,0 +1,14 @@
+The colors that probes/list-fill.ts reads, Chromium, 412x800, 2026-12-25.
+An item's reading is "its host / its box in the shadow tree". "behind" is the
+page's own list. "selected" is the first item with the attribute set by the probe.
+
+light actions {"sheet":"rgb(243, 244, 233)","items":["rgba(0, 0, 0, 0) / color(srgb 0 0 0 / 0)"],"behind":"rgb(249, 250, 239) / none","selected":"rgba(0, 0, 0, 0) / color(srgb 0.862745 0.905882 0.784314)"}
+light long-list {"sheet":"rgb(243, 244, 233)","items":["rgba(0, 0, 0, 0) / color(srgb 0 0 0 / 0)"],"behind":"rgb(249, 250, 239) / none","selected":"rgba(0, 0, 0, 0) / color(srgb 0.862745 0.905882 0.784314)"}
+light player {"sheet":"rgb(243, 244, 233)","items":["rgba(0, 0, 0, 0) / none"],"behind":"rgb(249, 250, 239) / none","selected":"rgb(249, 250, 239) / none"}
+light page-controls {"sheet":"rgb(243, 244, 233)","items":["rgba(0, 0, 0, 0) / color(srgb 0 0 0 / 0)"],"behind":"rgb(249, 250, 239) / none","selected":"rgba(0, 0, 0, 0) / color(srgb 0.862745 0.905882 0.784314)"}
+light site {"sheet":"rgb(243, 244, 233)","items":["rgba(0, 0, 0, 0) / color(srgb 0 0 0 / 0)"],"selected":"rgba(0, 0, 0, 0) / color(srgb 0 0 0 / 0)"}
+dark actions {"sheet":"rgb(26, 28, 22)","items":["rgba(0, 0, 0, 0) / color(srgb 0 0 0 / 0)"],"behind":"rgb(18, 20, 14) / none","selected":"rgba(0, 0, 0, 0) / color(srgb 0.25098 0.290196 0.2)"}
+dark long-list {"sheet":"rgb(26, 28, 22)","items":["rgba(0, 0, 0, 0) / color(srgb 0 0 0 / 0)"],"behind":"rgb(18, 20, 14) / none","selected":"rgba(0, 0, 0, 0) / color(srgb 0.25098 0.290196 0.2)"}
+dark player {"sheet":"rgb(26, 28, 22)","items":["rgba(0, 0, 0, 0) / none"],"behind":"rgb(18, 20, 14) / none","selected":"rgb(18, 20, 14) / none"}
+dark page-controls {"sheet":"rgb(26, 28, 22)","items":["rgba(0, 0, 0, 0) / color(srgb 0 0 0 / 0)"],"behind":"rgb(18, 20, 14) / none","selected":"rgba(0, 0, 0, 0) / color(srgb 0.25098 0.290196 0.2)"}
+dark site {"sheet":"rgb(26, 28, 22)","items":["rgba(0, 0, 0, 0) / color(srgb 0 0 0 / 0)"],"selected":"rgba(0, 0, 0, 0) / color(srgb 0 0 0 / 0)"}

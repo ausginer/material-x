@@ -9,26 +9,31 @@ export type Edit = Readonly<
 >;
 
 /**
- * The value that the user entered in the `.input` control of the host's
- * declarative root before the host upgraded, or `undefined` when the root has
- * none or its control holds the value that its default value gives it. Call it
- * before the host attaches its own root, which discards the control.
+ * The value that the user entered in `control`, which the component finds in
+ * its declarative root, before the host upgraded. It is `undefined` when there
+ * is no such control, or when the control holds the value that its default
+ * value gives it. Call it before the host attaches its own root, which discards
+ * the control.
  *
  * The control's default value is written to its value and compared, because
  * the engine sanitizes it as it did at the parse: a range without a `value`
  * has its midpoint, and an `email` drops the spaces around it.
  */
-export function readEdit(host: HTMLElement): Edit | undefined {
-  const control = host.shadowRoot?.querySelector<Control>('.input');
-
+export function readEdit(
+  control: Control | null | undefined,
+): Edit | undefined {
   if (!control) {
     return undefined;
   }
 
-  const { value, selectionStart, selectionEnd, selectionDirection } = control;
+  // What the user entered, which the write below replaces.
+  const edit: Edit = {
+    value: control.value,
+    selectionStart: control.selectionStart,
+    selectionEnd: control.selectionEnd,
+    selectionDirection: control.selectionDirection,
+  };
   control.value = control.defaultValue;
 
-  return control.value === value
-    ? undefined
-    : { value, selectionStart, selectionEnd, selectionDirection };
+  return control.value === edit.value ? undefined : edit;
 }

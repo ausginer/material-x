@@ -1,0 +1,62 @@
+/**
+ * The split button without delegated focus: what a press on its empty space
+ * takes focus from, a focusable ancestor, and a disabled one. Run from
+ * packages/material-x/tests/.
+ */
+import { it } from 'vitest';
+import { commands, server, userEvent } from 'vitest/browser';
+import '../src/button/split-button.ts';
+import '../src/text-field/text-field.ts';
+import { nextFrame } from './browser.ts';
+import { TAB } from './focus-indicator.ts';
+
+const rows: string[] = [];
+const native = (h: Element, s: string) => h.shadowRoot!.querySelector(s)!.shadowRoot!.querySelector<HTMLElement>('.host')!;
+const press = async (x: number, y: number) => { await commands.pointerPress(x, y); await commands.pointerRelease(); await nextFrame(); };
+const active = () => { let a = document.activeElement!; const n = [a.id || a.localName]; while (a.shadowRoot?.activeElement) { a = a.shadowRoot.activeElement; n.push(a.className || a.localName); } return n.join('>'); };
+const places = (h: Element) => { const l = native(h, '.lead').getBoundingClientRect(); const t = native(h, '.tail').getBoundingClientRect(); const y = l.top + l.height / 2; return [['leading', l.left + l.width / 2, y], ['trailing', t.left + t.width / 2, y], ['gap', (l.right + t.left) / 2, y], ['beside', t.right + 20, y]] as const; };
+const SPLIT = (a = '') => '<mx-split-button secondarylabel="More" ' + a + '>Send</mx-split-button>';
+
+it('probe', { timeout: 120000 }, async () => {
+  for (const [name, before, open, close, attrs] of [
+    ['a text field has focus', '<mx-text-field id="f" aria-label="N"></mx-text-field>', '', '', ''],
+    ['in a focusable ancestor', '<button id="f">b</button>', '<div tabindex="0" id="wrap">', '</div>', ''],
+    ['disabled', '<button id="f">b</button>', '', '', 'disabled'],
+    ['none on it, in a focusable ancestor', '<button id="f">b</button>', '<div tabindex="0" id="wrap">', '</div>', 'style="pointer-events:none"'],
+  ] as const) {
+    document.body.innerHTML = before + open + SPLIT(attrs) + close;
+    await nextFrame();
+    const h = document.querySelector('mx-split-button')!;
+    let ev: string[] = [];
+    for (const t of ['pointerdown', 'click', 'secondaryaction']) h.addEventListener(t, () => ev.push(t));
+    for (const [place, x, y] of places(h)) {
+      document.querySelector<HTMLElement>('#f')!.focus();
+      ev = [];
+      await press(x, y);
+      rows.push('S ' + name + ', ' + place + ': events=[' + ev + '] active=' + active());
+    }
+    document.querySelector<HTMLElement>('#f')!.focus();
+    h.focus();
+    rows.push('S ' + name + ', focus(): ' + active() + ' state=' + h.matches(':state(focus-visible)'));
+  }
+  {
+    // The page turns presses off while a button has a visible focus.
+    document.body.innerHTML = '<button id="f">b</button>' + SPLIT();
+    await nextFrame();
+    const h = document.querySelector<HTMLElement>('mx-split-button')!;
+    document.querySelector<HTMLElement>('#f')!.focus();
+    await userEvent.keyboard(TAB);
+    let ev: string[] = [];
+    for (const t of ['pointerdown', 'click', 'secondaryaction']) h.addEventListener(t, () => ev.push(t));
+    h.style.pointerEvents = 'none';
+    await userEvent.keyboard('{Enter}');
+    rows.push('S none on it, Enter on the focused leading button: events=[' + ev + '] active=' + active() + ' state=' + h.matches(':state(focus-visible)'));
+    h.style.pointerEvents = '';
+    ev = [];
+    const [, tail] = places(h);
+    await press(tail[1], tail[2]);
+    rows.push('S none taken off again, a press on trailing: events=[' + ev + '] active=' + active() + ' state=' + h.matches(':state(focus-visible)'));
+    rows.push('S delegatesFocus=' + h.shadowRoot!.delegatesFocus + ' tabIndex=' + h.tabIndex);
+  }
+  throw new Error(server.browser + '\n' + rows.join('\n'));
+});

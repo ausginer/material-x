@@ -1,0 +1,27 @@
+// What readStories does with a title that isn't a plain literal. Run from <slot>/packages/site.
+import { mkdir, writeFile } from 'node:fs/promises';
+const root = process.argv[2]!;
+const { readStories, checkSections } = await import(process.cwd() + '/src/components/stories.ts');
+const body = {
+  'plain': "const meta = { title: 'Actions/Probe' };",
+  'variable': "const meta = { title: TITLE };",
+  'template literal': "const meta = { title: `Actions/Probe` };",
+  'variable, and a story with a title of its own': "const meta = { title: TITLE };\nexport const A = { args: { title: 'Containment/x' } };",
+  'template literal, and a story with a title of its own': "const meta = { title: `Actions/Probe` };\nexport const A = { args: { title: 'Containment' } };",
+  'an apostrophe in double quotes': "const meta = { title: \"Actions/Don't\" };",
+  'a comment with a title above': "// title: 'Containment/Old'\nconst meta = { title: 'Actions/Probe' };",
+  'no title': "const meta = {};",
+};
+let i = 0;
+for (const [name, text] of Object.entries(body)) {
+  const dir = 'src/p' + i++;
+  await mkdir(root + '/' + dir, { recursive: true });
+  await writeFile(root + '/' + dir + '/x.stories.tsx', text);
+  const declaration = { path: dir + '/el.ts' };
+  try {
+    const stories = await readStories([declaration], root);
+    let verdict = 'passes';
+    try { checkSections([{ address: 'components/x', category: 'Containment', elements: ['mx-x'] }], new Map([['mx-x', declaration]]), stories); } catch (error) { verdict = 'fails: ' + error.message.slice(0, 90); }
+    console.log(name, '| read as', JSON.stringify(stories.get(dir)[0].title), '| in Containment the check', verdict);
+  } catch (error) { console.log(name, '| throws:', error.message); }
+}

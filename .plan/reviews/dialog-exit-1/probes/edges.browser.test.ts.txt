@@ -1,0 +1,152 @@
+/* Review probe of #1259: what no row of the unit reads. Logs readings, asserts nothing but that it ran. */
+import { describe, expect, it } from 'vitest';
+import { commands, page, server, userEvent } from 'vitest/browser';
+import '../../src/select/select.ts';
+import '../../src/select/option.ts';
+import '../../src/menu/menu.ts';
+import '../../src/menu/menu-item.ts';
+import '../../src/progress-indicator/circular-progress-indicator.ts';
+import { nextFrame, settleAnimations, clickCentre } from '../browser.ts';
+import { createDialog, open, type Dialog } from './dialog.fixtures.ts';
+
+const wait = async (ms: number) => await new Promise((r) => { setTimeout(r, ms); });
+const report = (name: string, value: unknown) => { console.log('PROBE ' + server.browser + ' | ' + name + ' | ' + JSON.stringify(value)); expect(true).toBe(true); };
+const root = (d: Dialog) => d.host.shadowRoot!;
+const layerOf = (d: Dialog) => root(d).querySelector<HTMLElement>('.layer') ?? d.dialog;
+const box = (d: Dialog) => { const r = d.dialog.getClientRects()[0]; return r ? [r.x, r.y, r.width, r.height].map((v) => Math.round(v * 100) / 100) : null; };
+const op = (d: Dialog) => Math.round(Number(getComputedStyle(d.dialog).opacity) * 1000) / 1000;
+const scrim = (d: Dialog) => Math.round(Number(getComputedStyle(layerOf(d), '::backdrop').opacity) * 1000) / 1000;
+async function settled(d: Dialog) { await open(d); await settleAnimations(d.host); }
+async function pause(d: Dialog) {
+  await expect.poll(() => d.host.open).toBe(false);
+  for (const a of root(d).getAnimations()) { a.pause(); a.currentTime = 40; }
+}
+async function gone(d: Dialog, ms = 1500) { const s = performance.now(); while (box(d) && performance.now() - s < ms) await nextFrame(); return box(d) === null; }
+
+describe('probe', () => {
+  it('scrim press', async () => {
+    const d = await createDialog();
+    const b = document.createElement('button'); b.style.cssText = 'position:fixed;left:0;top:0;width:12px;height:12px'; document.body.append(b);
+    let n = 0; b.addEventListener('click', () => { n += 1; });
+    await settled(d); d.host.close(); await pause(d);
+    await commands.pointerPress(4, 4); await commands.pointerRelease(); await nextFrame();
+    report('scrim press during the fade reaches the page', { clicks: n, box: !!box(d), scrim: scrim(d) });
+  });
+  it('tab', async () => {
+    const d = await createDialog(); const after = document.createElement('button'); after.textContent = 'after'; document.body.append(after);
+    await settled(d); d.host.close(); await pause(d);
+    const seen: string[] = [];
+    for (let i = 0; i < 4; i += 1) { await userEvent.keyboard('{Tab}'); const a = document.activeElement!; seen.push(d.host.contains(a) || a === d.host ? 'DIALOG' : a.localName + ':' + (a.textContent ?? '').slice(0, 6)); }
+    report('Tab during the fade', { seen, box: !!box(d) });
+  });
+  it.each(['transform: translateX(30px) scale(.8)', 'filter: blur(1px)', 'contain: strict; width: 50px; height: 50px', 'opacity: .5; overflow: hidden; width: 10px; height: 10px', 'will-change: transform; direction: rtl', 'container-type: size; width: 90px; height: 90px', 'perspective: 100px'])('ancestor %s', async (css) => {
+    const out: unknown[] = [];
+    for (const layout of [undefined, 'full-screen'] as const) {
+      const d = await createDialog({ layout }); const w = document.createElement('div'); w.style.cssText = css; d.host.before(w); w.append(d.host);
+      await settled(d); const b = box(d); d.host.close(); await pause(d); const c = box(d);
+      out.push([JSON.stringify(b) === JSON.stringify(c), b, c]); await settleAnimations(d.host); out.push(await gone(d));
+    }
+    report('box under ' + css, out);
+  });
+  it('scrollbars and a scrolled page', async () => {
+    const tall = document.createElement('div'); tall.style.cssText = 'height:4000px;width:3000px'; document.body.append(tall);
+    const out: unknown[] = [];
+    for (const layout of [undefined, 'full-screen'] as const) {
+      const d = await createDialog({ layout }); window.scrollTo(100, 700); await settled(d); const b = box(d); const y = scrollY; d.host.close(); await pause(d); out.push([JSON.stringify(b) === JSON.stringify(box(d)), b, y, scrollY]);
+    }
+    report('box in a scrolled page', out); window.scrollTo(0, 0); tall.remove();
+  });
+  it('placed part', async () => {
+    const style = document.createElement('style'); style.textContent = '#placed::part(impl) { inset: 16px 16px auto auto; margin: 0; }'; document.head.append(style);
+    const d = await createDialog(); d.host.id = 'placed'; await settled(d); const b = box(d); d.host.close(); await pause(d);
+    report('placed by inset and margin', [JSON.stringify(b) === JSON.stringify(box(d)), b, innerWidth]); style.remove();
+  });
+  it('long content', async () => {
+    const p = document.createElement('p'); p.textContent = 'word '.repeat(6000); p.tabIndex = 0;
+    const out: unknown[] = [];
+    for (const layout of [undefined, 'full-screen'] as const) {
+      const d = await createDialog({ layout, content: p.cloneNode(true) }); await settled(d); const c = root(d).querySelector('.content')!; c.scrollTop = 500; await nextFrame(); const b = box(d); d.host.close(); await pause(d); out.push([JSON.stringify(b) === JSON.stringify(box(d)), b, c.scrollTop]);
+      await settleAnimations(d.host); await gone(d); await settled(d); out.push(c.scrollTop, d.host.matches(':state(scrolled)'));
+    }
+    report('scrolled long content, box and scrollTop during the fade, then after an opening', out);
+  });
+  it('refused opening during the fade', async () => {
+    const d = await createDialog(); await settled(d); const pop = document.createElement('div'); pop.popover = 'manual'; document.body.append(pop);
+    d.host.close('kept'); await pause(d); let r: unknown;
+    pop.addEventListener('beforetoggle', () => { let t = 'none'; const before = op(d); try { d.host.showModal(); } catch (e) { t = (e as DOMException).name; } r ??= [t, d.host.open, d.host.returnValue, before, op(d), scrim(d), !!box(d), d.dialog.inert]; });
+    pop.showPopover(); await wait(30); await settleAnimations(d.host);
+    report('refused opening during the fade', { r, ended: await gone(d) });
+  });
+  it('slotted endless animation', async () => {
+    const c = document.createElement('mx-circular-progress-indicator'); const d = await createDialog({ content: c });
+    await settled(d); d.host.close(); await nextFrame(); const during = !!box(d); const s = performance.now(); const g = await gone(d);
+    report('slotted endless animation', { during, gone: g, ms: Math.round(performance.now() - s) });
+  });
+  it('endless page animation on the part', async () => {
+    const style = document.createElement('style'); style.textContent = '@keyframes zz { to { outline-color: red } } .zz::part(impl) { animation: zz 1s infinite }'; document.head.append(style);
+    const d = await createDialog(); d.host.classList.add('zz'); await open(d); await wait(400); d.host.close(); await nextFrame(); const g = await gone(d, 1000);
+    const o = [op(d), scrim(d), !!box(d)]; let after = 0; const b = document.createElement('button'); b.style.cssText = 'position:fixed;inset:0;margin:auto;width:40px;height:40px'; b.addEventListener('click', () => { after += 1; }); document.body.append(b); await clickCentre(b);
+    d.host.showModal(); await wait(400);
+    report('endless animation of the page on the part', { gone: g, drawn: o, pressReachesPage: after, reopened: [d.host.open, d.dialog.matches(':modal'), op(d)] }); style.remove();
+  });
+  it('hidden during the fade', async () => {
+    const d = await createDialog(); await settled(d); d.host.close(); await pause(d); d.host.hidden = true; await wait(60); d.host.hidden = false; await nextFrame();
+    const b = !!box(d); await settled(d);
+    report('hidden during the fade', { boxAfter: b, reopened: [d.host.open, op(d), !!box(d)] });
+  });
+  it('layout changed during the fade', async () => {
+    const out: unknown[] = [];
+    for (const to of ['full-screen', null]) { const d = await createDialog(to ? {} : { layout: 'full-screen' }); await settled(d); d.host.close(); await pause(d); if (to) d.host.setAttribute('layout', to); else d.host.removeAttribute('layout'); await nextFrame(); out.push([box(d), op(d)]); await settleAnimations(d.host); out.push(await gone(d)); }
+    report('layout changed during the fade', out);
+  });
+  it('close and open in one task', async () => {
+    const d = await createDialog(); let closes = 0; d.host.addEventListener('close', () => { closes += 1; }); await settled(d);
+    d.host.close('a'); d.host.showModal(); const now = [d.host.open, op(d), d.host.returnValue]; await wait(300); const later = [d.host.open, op(d), d.dialog.inert, closes]; d.host.close(); await wait(20); const f = document.activeElement === d.opener;
+    report('close() and showModal() in one task', { now, later, focus: f, gone: await gone(d), closes });
+  });
+  it('open and close in one task', async () => {
+    const d = await createDialog(); let closes = 0; d.host.addEventListener('close', () => { closes += 1; }); d.host.showModal(); d.host.close(); const g = await gone(d); await wait(30);
+    report('showModal() and close() in one task', { gone: g, closes, shown: layerOf(d).matches(':popover-open'), focus: document.activeElement === d.opener });
+  });
+  it('removed in its close listener', async () => {
+    const errors: string[] = []; const on = (e: ErrorEvent | PromiseRejectionEvent) => { errors.push(String((e as ErrorEvent).message ?? (e as PromiseRejectionEvent).reason)); }; addEventListener('error', on); addEventListener('unhandledrejection', on);
+    const d = await createDialog(); d.host.addEventListener('close', () => { d.host.remove(); }); await settled(d); d.host.close(); await wait(250); removeEventListener('error', on); removeEventListener('unhandledrejection', on);
+    report('removed in its close listener', { errors, connected: d.host.isConnected, focus: document.activeElement === d.opener });
+  });
+  it('two dialogs close together', async () => {
+    const full = await createDialog({ layout: 'full-screen' }); const basic = await createDialog(); full.host.append(basic.host); full.opener.focus();
+    await settled(full); await settled(basic); basic.host.close(); full.host.close(); await nextFrame(); const during = [!!box(full), !!box(basic)];
+    report('a nested basic dialog and its full-screen one close together', { during, gone: [await gone(basic), await gone(full)], focus: document.activeElement?.textContent });
+  });
+  it('nested open confirm when the outer closes', async () => {
+    const full = await createDialog({ layout: 'full-screen' }); const basic = await createDialog(); full.host.append(basic.host); full.opener.focus();
+    await settled(full); await settled(basic); full.host.close(); await nextFrame(); const during = [!!box(full), !!box(basic), op(basic)]; await gone(full); const after = [!!box(full), !!box(basic), basic.host.open];
+    basic.host.close(); await wait(250); await settled(full); const re = [!!box(full), !!box(basic)];
+    report('the outer dialog closes under a nested open one', { during, after, re });
+  });
+  it('select open in a closing dialog', async () => {
+    const s = document.createElement('mx-select'); s.setAttribute('label', 'Size');
+    for (const v of ['a', 'b']) { const o = document.createElement('mx-option'); o.setAttribute('value', v); o.textContent = v; s.append(o); }
+    const events: string[] = []; for (const t of ['beforetoggle', 'toggle', 'open', 'close', 'change']) s.addEventListener(t, () => { events.push(t); }, true);
+    const d = await createDialog({ content: s }); await settled(d); await clickCentre(s); await wait(400);
+    const pop = [...s.shadowRoot!.querySelectorAll<HTMLElement>('[popover]')]; const isOpen = () => [s.matches(':state(open)'), pop.map((p) => { try { return p.matches(':popover-open'); } catch { return 'x'; } }), pop.map((p) => p.getClientRects().length)];
+    const opened = isOpen(); d.host.close(); await nextFrame(); const during = isOpen(); await gone(d); await wait(200); const after = isOpen(); await settled(d); await wait(200); const re = isOpen();
+    report('a select open in the dialog that closes', { opened, during, after, re, events });
+  });
+  it('menu open in a closing dialog', async () => {
+    const m = document.createElement('mx-menu'); m.id = 'zzm'; const i = document.createElement('mx-menu-item'); i.textContent = 'Edit'; m.append(i); const b = document.createElement('button'); b.textContent = 'menu'; b.setAttribute('popovertarget', 'zzm'); const w = document.createElement('div'); w.append(b, m);
+    const events: string[] = []; for (const t of ['beforetoggle', 'toggle']) m.addEventListener(t, (e) => { events.push(t + ':' + (e as ToggleEvent).newState); });
+    const d = await createDialog({ content: w }); await settled(d); await clickCentre(b); await wait(400); const st = () => [m.matches(':popover-open'), m.getClientRects().length, Number(getComputedStyle(m).opacity)];
+    const opened = st(); d.host.close(); await nextFrame(); const during = st(); await gone(d); await wait(300); const after = st(); await settled(d); await wait(300); const re = st();
+    report('a menu open in the dialog that closes', { opened, during, after, re, events });
+  });
+  it('frames without pausing', async () => {
+    const out: unknown[] = [];
+    for (const layout of [undefined, 'full-screen'] as const) { const d = await createDialog({ layout }); await settled(d); d.host.close(); const s = performance.now(); const f: unknown[] = []; while (box(d) && performance.now() - s < 1500) { await nextFrame(); if (box(d)) f.push([Math.round(performance.now() - s), op(d), scrim(d)]); } out.push(f, Math.round(performance.now() - s)); }
+    report('frames of the fade, unpaused', out);
+  });
+  it('print of the closed layer', async () => {
+    const d = await createDialog(); const s = getComputedStyle(layerOf(d)); report('a never opened dialog', { layerDisplay: s.display, box: box(d) });
+  });
+});
+void page;

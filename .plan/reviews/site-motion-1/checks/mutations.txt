@@ -1,0 +1,296 @@
+The mutations of the review of #1091 at d0d1e9253, each on a build of the mutated site. "head" is the site unmutated.
+M1 to M9 are the plan's. X1 to X4 are the review's:
+X1  the button's click listener removed
+X2  both easings replaced by "linear" in motion.ts
+X3  "display" left out of the popover's transition
+X4  aria-expanded written when the popover's animations have ended
+The scheme file's rows SM1, SM2 and G7 ran for M1 to M5 and X1, and the picker file's SM3 to SM5 and PK3 for the others.
+
+## chromium head
+      Tests  24 passed | 71 skipped (95)
+finished chromium  14:46:32 up 1 day,  1:17,  0 users,  load average: 36.35, 33.54, 41.33
+## chromium M1_noSystem
+      Tests  4 failed | 7 passed | 3 skipped (14)
+     × should display dark_mode alone, in one box, before and after the scripts run with the system light and no choice 1618ms
+     × should display light_mode alone, in one box, before and after the scripts run with the system dark and no choice 1626ms
+     × should follow the system's scheme when it changes 2635ms
+     × should show that a press chooses the scheme that is not in effect 2185ms
+AssertionError: expected [ 'dark_mode', 'light_mode' ] to deeply equal [ 'dark_mode' ]
+AssertionError: expected [ 'dark_mode', 'light_mode' ] to deeply equal [ 'light_mode' ]
+AssertionError: expected { icons: [ 'dark_mode', …(1) ], …(1) } to deeply equal { icons: [ 'light_mode' ], …(1) }
+finished chromium  14:47:00 up 1 day,  1:17,  0 users,  load average: 35.66, 33.60, 41.14
+## chromium M2_noStored
+      Tests  4 failed | 7 passed | 3 skipped (14)
+     × should be a button named after what a press does, without a state, with the system dark 1904ms
+     × should be a button named after what a press does, without a state, with the system light 1818ms
+     × should display dark_mode alone, in one box, before and after the scripts run with the system dark and light choice 1965ms
+     × should display light_mode alone, in one box, before and after the scripts run with the system light and dark choice 2203ms
+AssertionError: expected [ 'dark_mode', 'light_mode' ] to deeply equal [ 'dark_mode' ]
+AssertionError: expected [ 'dark_mode', 'light_mode' ] to deeply equal [ 'light_mode' ]
+AssertionError: expected { icons: [ 'dark_mode', …(1) ], …(1) } to deeply equal { icons: [ 'dark_mode' ], …(1) }
+AssertionError: expected { icons: [ 'dark_mode', …(1) ], …(1) } to deeply equal { icons: [ 'light_mode' ], …(1) }
+finished chromium  14:47:24 up 1 day,  1:18,  0 users,  load average: 35.56, 33.73, 40.98
+## chromium M3_iconByScript
+      Tests  2 failed | 9 passed | 3 skipped (14)
+     × should display light_mode alone, in one box, before and after the scripts run with the system dark and no choice 1270ms
+     × should display light_mode alone, in one box, before and after the scripts run with the system light and dark choice 1270ms
+AssertionError: expected [ 'dark_mode' ] to deeply equal [ 'light_mode' ]
+finished chromium  14:48:05 up 1 day,  1:18,  0 users,  load average: 32.14, 33.12, 40.47
+## chromium M4_fixedName
+      Tests  6 failed | 5 passed | 3 skipped (14)
+     × should be a button named after what a press does, without a state, with the system dark 1641ms
+     × should be a button named after what a press does, without a state, with the system light 2177ms
+     × should display light_mode alone, in one box, before and after the scripts run with the system dark and no choice 2210ms
+     × should display light_mode alone, in one box, before and after the scripts run with the system light and dark choice 2037ms
+     × should follow the system's scheme when it changes 2670ms
+     × should show that a press chooses the scheme that is not in effect 2385ms
+AssertionError: expected [ '- button "Switch to dark theme"' ] to deeply equal [ '- button "Switch to light theme"' ]
+AssertionError: expected { icons: [ 'light_mode' ], …(1) } to deeply equal { icons: [ 'light_mode' ], …(1) }
+finished chromium  14:50:06 up 1 day,  1:20,  0 users,  load average: 40.48, 35.22, 40.29
+## chromium M5_switchBack
+      Tests  11 failed | 3 skipped (14)
+     × should be a button named after what a press does, without a state, with the system dark 1516ms
+     × should be a button named after what a press does, without a state, with the system light 1329ms
+     × should change the scheme for the visit when storage throws 30001ms
+     × should display dark_mode alone, in one box, before and after the scripts run with the system dark and light choice 30001ms
+     × should display dark_mode alone, in one box, before and after the scripts run with the system light and no choice 30001ms
+     × should display light_mode alone, in one box, before and after the scripts run with the system dark and no choice 30001ms
+     × should display light_mode alone, in one box, before and after the scripts run with the system light and dark choice 30002ms
+     × should follow the system's scheme when it changes 2097ms
+     × should remove the choice when pressed back to the system's scheme 30005ms
+     × should show that a press chooses the scheme that is not in effect 30012ms
+     × should store the other scheme when pressed 30002ms
+AssertionError: expected [ '- switch "Switch to dark theme"' ] to deeply equal [ '- button "Switch to dark theme"' ]
+AssertionError: expected [ '- switch "Switch to light theme"' ] to deeply equal [ '- button "Switch to light theme"' ]
+Error: Test timed out in 30000ms.
+Error: expect.poll() function didn't resolve in time.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+finished chromium  14:55:40 up 1 day,  1:26,  0 users,  load average: 18.58, 23.70, 33.65
+## chromium M6_noStarting
+      Tests  3 failed | 9 passed | 69 skipped (81)
+     × should animate the opacity alone when it opens and when it closes 1174ms
+     × should fade in and grow from its top edge at 1280px 1603ms
+     × should fade in and grow from its top edge at 400px 1411ms
+AssertionError: expected {} to deeply equal { opacity: 138 }
+AssertionError: expected {} to deeply equal { opacity: 138, scale: 348 }
+finished chromium  14:56:00 up 1 day,  1:26,  0 users,  load average: 19.19, 23.51, 33.37
+## chromium M7_centre
+      Tests  2 failed | 10 passed | 69 skipped (81)
+     × should fade in and grow from its top edge at 1280px 920ms
+     × should fade in and grow from its top edge at 400px 1132ms
+AssertionError: expected 87.19999694824219 to be close to 64, received difference is 23.199996948242188, but expected 0.005
+finished chromium  14:56:20 up 1 day,  1:27,  0 users,  load average: 19.28, 23.23, 33.07
+## chromium M8_noReducedRule
+      Tests  1 failed | 11 passed | 69 skipped (81)
+     × should animate the opacity alone when it opens and when it closes 1337ms
+AssertionError: expected { opacity: 138, scale: 348 } to deeply equal { opacity: 138 }
+finished chromium  14:56:42 up 1 day,  1:27,  0 users,  load average: 19.85, 23.03, 32.74
+## chromium M9_noOverlay
+      Tests  1 failed | 11 passed | 69 skipped (81)
+     × should be drawn in the top layer until its motion ends 1446ms
+AssertionError: expected [ 'display', 'opacity', 'scale' ] to deeply equal [ 'display', 'opacity', …(2) ]
+finished chromium  14:57:48 up 1 day,  1:28,  0 users,  load average: 19.37, 21.89, 31.66
+## chromium X1_noPress
+      Tests  4 failed | 7 passed | 3 skipped (14)
+     × should be a button named after what a press does, without a state, with the system dark 638ms
+     × should be a button named after what a press does, without a state, with the system light 729ms
+     × should change the scheme for the visit when storage throws 1056ms
+     × should store the other scheme when pressed 1072ms
+AssertionError: expected 'rgb(249, 250, 239)' to be 'rgb(18, 20, 14)' // Object.is equality
+AssertionError: expected [ '- button "Switch to dark theme"' ] to deeply equal [ '- button "Switch to light theme"' ]
+AssertionError: expected [ '- button "Switch to light theme"' ] to deeply equal [ '- button "Switch to dark theme"' ]
+AssertionError: expected null to be 'dark' // Object.is equality
+finished chromium  14:58:53 up 1 day,  1:29,  0 users,  load average: 13.41, 19.53, 30.18
+## chromium X2_easing
+      Tests  12 passed | 69 skipped (81)
+finished chromium  14:59:58 up 1 day,  1:30,  0 users,  load average: 8.73, 17.16, 28.65
+## chromium X3_noDisplay
+      Tests  2 failed | 10 passed | 69 skipped (81)
+     × should animate the opacity alone when it opens and when it closes 594ms
+     × should be drawn in the top layer until its motion ends 901ms
+AssertionError: expected [] to deeply equal [ 'display', 'opacity', …(2) ]
+AssertionError: expected [] to deeply equal [ 'opacity' ]
+finished chromium  15:00:49 up 1 day,  1:31,  0 users,  load average: 5.99, 15.05, 27.33
+## chromium X4_lateExpanded
+      Tests  1 failed | 11 passed | 69 skipped (81)
+     × should return the focus, set aria-expanded, take no press and open again without waiting for the motion 805ms
+AssertionError: expected { expanded: 'true', …(3) } to match object { expanded: 'false', focus: 'palette' }
+finished chromium  15:01:42 up 1 day,  1:32,  0 users,  load average: 3.60, 12.84, 25.86
+## firefox head
+      Tests  23 passed | 72 skipped (95)
+## firefox M1_noSystem
+      Tests  4 failed | 7 passed | 3 skipped (14)
+     × should display dark_mode alone, in one box, before and after the scripts run with the system light and no choice 547ms
+     × should display light_mode alone, in one box, before and after the scripts run with the system dark and no choice 674ms
+     × should follow the system's scheme when it changes 1527ms
+     × should show that a press chooses the scheme that is not in effect 1624ms
+AssertionError: expected [ 'dark_mode', 'light_mode' ] to deeply equal [ 'dark_mode' ]
+AssertionError: expected [ 'dark_mode', 'light_mode' ] to deeply equal [ 'light_mode' ]
+AssertionError: expected { icons: [ 'dark_mode', …(1) ], …(1) } to deeply equal { icons: [ 'light_mode' ], …(1) }
+## firefox M2_noStored
+      Tests  4 failed | 7 passed | 3 skipped (14)
+     × should be a button named after what a press does, without a state, with the system dark 1410ms
+     × should be a button named after what a press does, without a state, with the system light 727ms
+     × should display dark_mode alone, in one box, before and after the scripts run with the system dark and light choice 708ms
+     × should display light_mode alone, in one box, before and after the scripts run with the system light and dark choice 662ms
+AssertionError: expected [ 'dark_mode', 'light_mode' ] to deeply equal [ 'dark_mode' ]
+AssertionError: expected [ 'dark_mode', 'light_mode' ] to deeply equal [ 'light_mode' ]
+AssertionError: expected { icons: [ 'dark_mode', …(1) ], …(1) } to deeply equal { icons: [ 'dark_mode' ], …(1) }
+AssertionError: expected { icons: [ 'dark_mode', …(1) ], …(1) } to deeply equal { icons: [ 'light_mode' ], …(1) }
+## firefox M3_iconByScript
+      Tests  2 failed | 9 passed | 3 skipped (14)
+     × should display light_mode alone, in one box, before and after the scripts run with the system dark and no choice 729ms
+     × should display light_mode alone, in one box, before and after the scripts run with the system light and dark choice 862ms
+AssertionError: expected [ 'dark_mode' ] to deeply equal [ 'light_mode' ]
+## firefox M4_fixedName
+      Tests  6 failed | 5 passed | 3 skipped (14)
+     × should be a button named after what a press does, without a state, with the system dark 1371ms
+     × should be a button named after what a press does, without a state, with the system light 1004ms
+     × should display light_mode alone, in one box, before and after the scripts run with the system dark and no choice 925ms
+     × should display light_mode alone, in one box, before and after the scripts run with the system light and dark choice 1202ms
+     × should follow the system's scheme when it changes 1821ms
+     × should show that a press chooses the scheme that is not in effect 2120ms
+AssertionError: expected [ '- button "Switch to dark theme"' ] to deeply equal [ '- button "Switch to light theme"' ]
+AssertionError: expected { icons: [ 'light_mode' ], …(1) } to deeply equal { icons: [ 'light_mode' ], …(1) }
+## firefox M5_switchBack
+      Tests  11 failed | 3 skipped (14)
+     × should be a button named after what a press does, without a state, with the system dark 2031ms
+     × should be a button named after what a press does, without a state, with the system light 1205ms
+     × should change the scheme for the visit when storage throws 30001ms
+     × should display dark_mode alone, in one box, before and after the scripts run with the system dark and light choice 30000ms
+     × should display dark_mode alone, in one box, before and after the scripts run with the system light and no choice 30000ms
+     × should display light_mode alone, in one box, before and after the scripts run with the system dark and no choice 30001ms
+     × should display light_mode alone, in one box, before and after the scripts run with the system light and dark choice 30002ms
+     × should follow the system's scheme when it changes 2242ms
+     × should remove the choice when pressed back to the system's scheme 30002ms
+     × should show that a press chooses the scheme that is not in effect 30004ms
+     × should store the other scheme when pressed 30001ms
+AssertionError: expected [ '- switch "Switch to dark theme"' ] to deeply equal [ '- button "Switch to dark theme"' ]
+AssertionError: expected [ '- switch "Switch to light theme"' ] to deeply equal [ '- button "Switch to light theme"' ]
+Error: Test timed out in 30000ms.
+Error: expect.poll() function didn't resolve in time.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+## firefox M6_noStarting
+      Tests  3 failed | 8 passed | 70 skipped (81)
+     × should animate the opacity alone when it opens and when it closes 1157ms
+     × should fade in and grow from its top edge at 1280px 868ms
+     × should fade in and grow from its top edge at 400px 740ms
+AssertionError: expected {} to deeply equal { opacity: 138 }
+AssertionError: expected {} to deeply equal { opacity: 138, scale: 348 }
+## firefox M7_centre
+      Tests  2 failed | 9 passed | 70 skipped (81)
+     × should fade in and grow from its top edge at 1280px 1061ms
+     × should fade in and grow from its top edge at 400px 1052ms
+AssertionError: expected 87.19999694824219 to be close to 64, received difference is 23.199996948242188, but expected 0.005
+## firefox M8_noReducedRule
+      Tests  1 failed | 10 passed | 70 skipped (81)
+     × should animate the opacity alone when it opens and when it closes 1350ms
+AssertionError: expected { opacity: 138, scale: 348 } to deeply equal { opacity: 138 }
+## firefox M9_noOverlay
+      Tests  11 passed | 70 skipped (81)
+## firefox X1_noPress
+      Tests  4 failed | 7 passed | 3 skipped (14)
+     × should be a button named after what a press does, without a state, with the system dark 1399ms
+     × should be a button named after what a press does, without a state, with the system light 666ms
+     × should change the scheme for the visit when storage throws 568ms
+     × should store the other scheme when pressed 669ms
+AssertionError: expected 'rgb(249, 250, 239)' to be 'rgb(18, 20, 14)' // Object.is equality
+AssertionError: expected [ '- button "Switch to dark theme"' ] to deeply equal [ '- button "Switch to light theme"' ]
+AssertionError: expected [ '- button "Switch to light theme"' ] to deeply equal [ '- button "Switch to dark theme"' ]
+AssertionError: expected null to be 'dark' // Object.is equality
+## firefox X2_easing
+      Tests  11 passed | 70 skipped (81)
+## firefox X3_noDisplay
+      Tests  11 passed | 70 skipped (81)
+## firefox X4_lateExpanded
+      Tests  11 passed | 70 skipped (81)
+finished firefox  15:08:55 up 1 day,  1:39,  0 users,  load average: 7.55, 7.59, 18.29
+## webkit head
+      Tests  23 passed | 68 skipped (91)
+## webkit M1_noSystem
+      Tests  4 failed | 7 passed | 3 skipped (14)
+     × should display dark_mode alone, in one box, before and after the scripts run with the system light and no choice 2154ms
+     × should display light_mode alone, in one box, before and after the scripts run with the system dark and no choice 1721ms
+     × should follow the system's scheme when it changes 2318ms
+     × should show that a press chooses the scheme that is not in effect 1915ms
+AssertionError: expected [ 'dark_mode', 'light_mode' ] to deeply equal [ 'dark_mode' ]
+AssertionError: expected [ 'dark_mode', 'light_mode' ] to deeply equal [ 'light_mode' ]
+AssertionError: expected { icons: [ 'dark_mode', …(1) ], …(1) } to deeply equal { icons: [ 'light_mode' ], …(1) }
+## webkit M2_noStored
+      Tests  4 failed | 7 passed | 3 skipped (14)
+     × should be a button named after what a press does, without a state, with the system dark 1653ms
+     × should be a button named after what a press does, without a state, with the system light 1871ms
+     × should display dark_mode alone, in one box, before and after the scripts run with the system dark and light choice 1248ms
+     × should display light_mode alone, in one box, before and after the scripts run with the system light and dark choice 1601ms
+AssertionError: expected [ 'dark_mode', 'light_mode' ] to deeply equal [ 'dark_mode' ]
+AssertionError: expected [ 'dark_mode', 'light_mode' ] to deeply equal [ 'light_mode' ]
+AssertionError: expected { icons: [ 'dark_mode', …(1) ], …(1) } to deeply equal { icons: [ 'dark_mode' ], …(1) }
+AssertionError: expected { icons: [ 'dark_mode', …(1) ], …(1) } to deeply equal { icons: [ 'light_mode' ], …(1) }
+## webkit M3_iconByScript
+      Tests  2 failed | 9 passed | 3 skipped (14)
+     × should display light_mode alone, in one box, before and after the scripts run with the system dark and no choice 3922ms
+     × should display light_mode alone, in one box, before and after the scripts run with the system light and dark choice 4136ms
+AssertionError: expected [ 'dark_mode' ] to deeply equal [ 'light_mode' ]
+## webkit M4_fixedName
+      Tests  6 failed | 5 passed | 3 skipped (14)
+     × should be a button named after what a press does, without a state, with the system dark 3342ms
+     × should be a button named after what a press does, without a state, with the system light 3327ms
+     × should display light_mode alone, in one box, before and after the scripts run with the system dark and no choice 2947ms
+     × should display light_mode alone, in one box, before and after the scripts run with the system light and dark choice 2622ms
+     × should follow the system's scheme when it changes 4245ms
+     × should show that a press chooses the scheme that is not in effect 3531ms
+AssertionError: expected [ '- button "Switch to dark theme"' ] to deeply equal [ '- button "Switch to light theme"' ]
+AssertionError: expected { icons: [ 'light_mode' ], …(1) } to deeply equal { icons: [ 'light_mode' ], …(1) }
+## webkit M5_switchBack
+      Tests  11 failed | 3 skipped (14)
+     × should be a button named after what a press does, without a state, with the system dark 1890ms
+     × should be a button named after what a press does, without a state, with the system light 2136ms
+     × should change the scheme for the visit when storage throws 30001ms
+     × should display dark_mode alone, in one box, before and after the scripts run with the system dark and light choice 30001ms
+     × should display dark_mode alone, in one box, before and after the scripts run with the system light and no choice 30003ms
+     × should display light_mode alone, in one box, before and after the scripts run with the system dark and no choice 30001ms
+     × should display light_mode alone, in one box, before and after the scripts run with the system light and dark choice 30002ms
+     × should follow the system's scheme when it changes 2887ms
+     × should remove the choice when pressed back to the system's scheme 30002ms
+     × should show that a press chooses the scheme that is not in effect 30016ms
+     × should store the other scheme when pressed 30008ms
+AssertionError: expected [ '- switch "Switch to dark theme"' ] to deeply equal [ '- button "Switch to dark theme"' ]
+AssertionError: expected [ '- switch "Switch to light theme"' ] to deeply equal [ '- button "Switch to light theme"' ]
+Error: Test timed out in 30000ms.
+Error: expect.poll() function didn't resolve in time.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+## webkit M6_noStarting
+      Tests  3 failed | 8 passed | 66 skipped (77)
+     × should animate the opacity alone when it opens and when it closes 4075ms
+     × should fade in and grow from its top edge at 1280px 2344ms
+     × should fade in and grow from its top edge at 400px 2708ms
+AssertionError: expected {} to deeply equal { opacity: 138 }
+AssertionError: expected {} to deeply equal { opacity: 138, scale: 348 }
+## webkit M7_centre
+      Tests  2 failed | 9 passed | 66 skipped (77)
+     × should fade in and grow from its top edge at 1280px 2348ms
+     × should fade in and grow from its top edge at 400px 2188ms
+AssertionError: expected 87.19999694824219 to be close to 64, received difference is 23.199996948242188, but expected 0.005
+## webkit M8_noReducedRule
+      Tests  1 failed | 10 passed | 66 skipped (77)
+     × should animate the opacity alone when it opens and when it closes 1668ms
+AssertionError: expected { opacity: 138, scale: 348 } to deeply equal { opacity: 138 }
+## webkit M9_noOverlay
+      Tests  11 passed | 66 skipped (77)
+## webkit X1_noPress
+      Tests  4 failed | 7 passed | 3 skipped (14)
+     × should be a button named after what a press does, without a state, with the system dark 2156ms
+     × should be a button named after what a press does, without a state, with the system light 2889ms
+     × should change the scheme for the visit when storage throws 2531ms
+     × should store the other scheme when pressed 2784ms
+AssertionError: expected 'rgb(249, 250, 239)' to be 'rgb(18, 20, 14)' // Object.is equality
+AssertionError: expected [ '- button "Switch to dark theme"' ] to deeply equal [ '- button "Switch to light theme"' ]
+AssertionError: expected [ '- button "Switch to light theme"' ] to deeply equal [ '- button "Switch to dark theme"' ]
+AssertionError: expected null to be 'dark' // Object.is equality
+## webkit X2_easing
+      Tests  11 passed | 66 skipped (77)
+## webkit X3_noDisplay
+      Tests  11 passed | 66 skipped (77)
+## webkit X4_lateExpanded
+      Tests  11 passed | 66 skipped (77)
+finished webkit  15:19:14 up 1 day,  1:49,  0 users,  load average: 17.37, 29.23, 27.68

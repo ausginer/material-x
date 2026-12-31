@@ -1,0 +1,6 @@
+probes/page.ts.txt, Vite 8.4.0-beta.1, Playwright's Chromium, 2026-12-23
+
+node_modules/.vite first start: {"extendsBase":true,"named":true,"listed":true,"names":["base","Named","Listed"],"calls":2} loads 1 errors []
+node_modules/.vite next start: {"extendsBase":true,"named":true,"listed":true,"names":["base","Named","Listed"],"calls":2} loads 1 errors []
+.cache/vite first start: {"extendsBase":true,"named":true,"listed":true,"names":["base","Named","Listed"],"calls":2} loads 1 errors []
+.cache/vite next start: {"extendsBase":true,"named":true,"listed":true,"names":["base","Named","Listed"],"calls":2} loads 1 errors []

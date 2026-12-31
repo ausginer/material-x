@@ -1,13 +1,21 @@
 /**
  * `repo:RD-143`'s rows on the site's pages, in the project's engine: the
  * serialized elements before their upgrade, with scripts off and with their
- * definitions held, against the upgraded page.
+ * definitions held, against the upgraded page. TB4, of
+ * `.plan/site-spec-toolbar-1/site-spec-toolbar-plan.md`, reads the links of a
+ * container with one tab stop (`repo:RD-213`).
  */
+import { parse, type DefaultTreeAdapterMap } from 'parse5';
 import type { Browser, Page, ViewportSize } from 'playwright';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { MARKER } from '../../src/snapshot/page.ts';
 import { serveSite, type SiteServer } from '../support/serve.ts';
-import { DIST, launchBrowser } from '../support/site.ts';
+import {
+  DIST,
+  launchBrowser,
+  listPages,
+  readBuiltFile,
+} from '../support/site.ts';
 import {
   compareBoxes,
   COMPARISON_TIMEOUT,
@@ -19,6 +27,7 @@ import {
   type Difference,
   type LoadState,
 } from '../support/snapshot.ts';
+import { attribute, findAll } from '../support/spec.ts';
 
 let browser: Browser;
 let server: SiteServer;
@@ -143,7 +152,7 @@ async function readTabOrder(page: Page): Promise<string[]> {
 }
 
 describe('PL-1: a link before the upgrade', () => {
-  for (const path of ['', 'components/']) {
+  for (const path of ['material-x/', 'material-x/components/']) {
     for (const state of ['off', 'held'] as const) {
       describe(`/${path}, ${state}`, () => {
         // A constant binding, which the rows of the loop below read.
@@ -193,7 +202,7 @@ describe('PL-1: a link before the upgrade', () => {
   }
 
   it("should give a selected navigation item's anchor aria-current, scripts off", async () => {
-    const page = await open('components/', 'off', WIDE);
+    const page = await open('material-x/components/', 'off', WIDE);
 
     try {
       await expect(
@@ -225,19 +234,17 @@ describe('PL-1: a link before the upgrade', () => {
     ] as const) {
       for (const how of ['click', 'Enter'] as const) {
         it(`should follow the href of ${selector} on ${how}, ${state}`, async () => {
-          const page = await open('components/', state, viewport);
+          const page = await open('material-x/components/', state, viewport);
 
           try {
             // The last one of the site: the first item leads to the page
             // itself.
-            const host = page
-              .locator(`${selector}[href^="/material-x/"]`)
-              .last();
+            const host = page.locator(`${selector}[href^="/"]`).last();
             const href = await host.evaluate(
               (element) => element.shadowRoot!.querySelector('a')!.href,
             );
 
-            expect(href).toMatch(/^http:\/\/127\.0\.0\.1:\d+\/material-x\//u);
+            expect(href).toMatch(/^http:\/\/127\.0\.0\.1:\d+\/\w/u);
 
             if (how === 'click') {
               await host.click();
@@ -255,6 +262,128 @@ describe('PL-1: a link before the upgrade', () => {
         });
       }
     }
+  }
+});
+
+describe('TB4: a link in a container with one tab stop', () => {
+  it('should be a tab stop in each serialized root of the build', async () => {
+    const files = await listPages();
+    const readings = await Promise.all(
+      files.map(async (file) => {
+        const links = findAll(
+          parse(await readBuiltFile(file)),
+          (element) =>
+            element.tagName === 'template' &&
+            attribute(element, 'shadowrootmode') !== undefined,
+        ).flatMap((root) =>
+          findAll(
+            (root as DefaultTreeAdapterMap['template']).content,
+            (element) =>
+              element.tagName === 'a' &&
+              attribute(element, 'href') !== undefined,
+          ),
+        );
+
+        return {
+          file,
+          hasLinks: links.length > 0,
+          out: links
+            .filter((link) => attribute(link, 'tabindex') === '-1')
+            .map((link) => attribute(link, 'href')),
+        };
+      }),
+    );
+
+    expect(readings.length).toBeGreaterThan(0);
+    // The chrome of every page has links.
+    expect(readings.filter(({ hasLinks }) => !hasLinks)).toEqual([]);
+    expect(readings.filter(({ out }) => out.length > 0)).toEqual([]);
+  }, 60_000);
+
+  const RAIL = 'material-x/spec/components/navigation-rail/';
+
+  it('should take Tab from Copy as Markdown to the download and to Original, scripts off', async () => {
+    const page = await open(RAIL, 'off', WIDE);
+    const pressTab = async () => {
+      await page.keyboard.press('Tab');
+      return await page.evaluate(() => {
+        const { localName, parentElement } = document.activeElement!;
+        return `${parentElement!.className} > ${localName}`;
+      });
+    };
+
+    try {
+      await page.locator('.copy-markdown button').focus();
+
+      expect([await pressTab(), await pressTab()]).toEqual([
+        'spec-toolbar > mx-link-icon-button',
+        'spec-toolbar > mx-link-button',
+      ]);
+    } finally {
+      await page.context().close();
+    }
+  });
+
+  it('should reach each link of the section bar with Tab, scripts off', async () => {
+    const page = await open('material-x/components/buttons/', 'off', WIDE);
+
+    try {
+      const count = await page.locator('.section-bar mx-link-tab').count();
+      const order = await readTabOrder(page);
+
+      expect(count).toBeGreaterThan(1);
+      expect(order.filter((stop) => stop.startsWith('mx-link-tab '))).toEqual(
+        Array.from({ length: count }, (_, index) => `mx-link-tab #${index}`),
+      );
+    } finally {
+      await page.context().close();
+    }
+  });
+
+  for (const order of ['containers', 'items'] as const) {
+    it(`should keep the focus on the toolbar's download across the upgrade, and leave the actions one tab stop, with the ${order} defined first`, async () => {
+      const page = await open(RAIL, 'held', WIDE);
+      const read = () =>
+        page.evaluate(() => {
+          const actions = [
+            ...document.querySelectorAll(
+              '.spec-toolbar > :is(mx-button, mx-link-icon-button, mx-link-button)',
+            ),
+          ].map((action) => action.shadowRoot!.querySelector('button, a')!);
+
+          return {
+            isDefined: customElements.get('mx-docked-toolbar') !== undefined,
+            focused: actions.map(
+              (action) =>
+                (action.getRootNode() as ShadowRoot).activeElement === action,
+            ),
+            stops: actions.filter(
+              (action) => action.getAttribute('tabindex') !== '-1',
+            ).length,
+          };
+        });
+
+      try {
+        await page.locator('.download a').focus();
+        const before = await read();
+        await page.evaluate((chosen) => {
+          window.__release!(chosen);
+        }, order);
+        await page.evaluate(
+          () =>
+            new Promise((resolve) => {
+              requestAnimationFrame(resolve);
+            }),
+        );
+
+        expect([before, await read()]).toEqual([
+          { isDefined: false, focused: [false, true, false], stops: 3 },
+          { isDefined: true, focused: [false, true, false], stops: 1 },
+        ]);
+      } finally {
+        await page.context().close();
+      }
+    });
   }
 });
 
@@ -283,7 +412,7 @@ function readRoots(page: Page): Promise<Array<readonly [string, string]>> {
 }
 
 describe('PL-2: one tree', () => {
-  for (const path of ['', 'components/']) {
+  for (const path of ['material-x/', 'material-x/components/']) {
     it(`should upgrade each root of /${path} to the root of the page without the snapshot`, async () => {
       const [serialized, astro] = await Promise.all([
         open(path, 'on', WIDE),
@@ -306,7 +435,7 @@ describe('PL-2: one tree', () => {
 });
 
 describe('PL-3: no jump and no flash', () => {
-  for (const path of ['', 'components/']) {
+  for (const path of ['material-x/', 'material-x/components/']) {
     for (const width of [412, 800, 1280]) {
       for (const state of ['off', 'held'] as const) {
         it(
@@ -325,15 +454,17 @@ describe('PL-3: no jump and no flash', () => {
     }
   }
 
-  it('should run no transition on a host or in a root of / while it arrives in parts, scripts off', async () => {
-    await expect(readArrivalAnimations(browser, DIST, '')).resolves.toEqual([]);
+  it('should run no transition on a host or in a root of /material-x/ while it arrives in parts, scripts off', async () => {
+    await expect(
+      readArrivalAnimations(browser, DIST, 'material-x/'),
+    ).resolves.toEqual([]);
   });
 });
 
 describe('PL-4: the upgrade', () => {
   for (const { name, selector } of LINKS) {
     it(`should keep the focus on a serialized ${name}'s anchor across its upgrade`, async () => {
-      const page = await open('', 'held', WIDE);
+      const page = await open('material-x/', 'held', WIDE);
 
       try {
         const host = page.locator(selector).last();
@@ -377,7 +508,7 @@ describe('PL-4: the upgrade', () => {
     });
   }
 
-  for (const path of ['', 'components/']) {
+  for (const path of ['material-x/', 'material-x/components/']) {
     for (const width of [800, 1280]) {
       for (const order of ['containers', 'items'] as const) {
         it(`should keep the layout of /${path} at ${width}px with the ${order} defined first`, async () => {
@@ -390,7 +521,11 @@ describe('PL-4: the upgrade', () => {
             expect(names.length).toBeGreaterThan(0);
             expect({
               animations,
-              microtasks: compareBoxes(before, microtasks),
+              // A carousel arranges its items at its resize observer's first
+              // delivery, which each frame makes before it draws.
+              microtasks: compareBoxes(before, microtasks).filter(
+                (key) => !/^mx-carousel-(?:button-|link-)?item /u.test(key),
+              ),
               frame: compareBoxes(before, frame),
             }).toEqual({ animations: [], microtasks: [], frame: [] });
           } finally {
@@ -398,6 +533,147 @@ describe('PL-4: the upgrade', () => {
           }
         });
       }
+    }
+  }
+});
+
+describe('C30: a scroll of the carousel before its upgrade', () => {
+  // With scripts on, a component page shows one section, and these rows need
+  // each layout.
+  const EVERY_SECTION =
+    '.component-section { display: block !important; min-block-size: 0 !important; }';
+
+  type Scroll = Readonly<{
+    /** `scrollLeft` and `scrollTop`. */
+    position: readonly [number, number];
+    /** The left, the top and the width of each item's box, in the carousel. */
+    boxes: ReadonlyArray<readonly number[]>;
+  }>;
+
+  /**
+   * Scrolls the carousel that `selector` finds by two items, or by 150px in
+   * `uncontained`, and reads it in the first frame after that, once the frame's
+   * resize observers have run, and 30 frames later. With `order`, it defines the
+   * held elements after the scroll.
+   */
+  function scrollAndRead(
+    page: Page,
+    selector: string,
+    order?: 'containers' | 'items',
+  ): Promise<Readonly<{ set: Scroll['position']; reads: readonly Scroll[] }>> {
+    return page.evaluate(
+      async ([chosen, definitions]) => {
+        const carousel = document.querySelector<HTMLElement>(chosen)!;
+        const [first, , third] =
+          carousel.children as HTMLCollectionOf<HTMLElement>;
+        const position = () =>
+          [
+            Math.round(carousel.scrollLeft),
+            Math.round(carousel.scrollTop),
+          ] as const;
+        const frame = () =>
+          new Promise((resolve) => {
+            requestAnimationFrame(resolve);
+          });
+        const read = () => {
+          const outer = carousel.getBoundingClientRect();
+
+          return {
+            position: position(),
+            boxes: [...carousel.children].map((item) => {
+              const box = item
+                .shadowRoot!.querySelector('.host')!
+                .getBoundingClientRect();
+
+              return [
+                box.left - outer.left,
+                box.top - outer.top,
+                box.width,
+              ].map((value) => Math.round(value * 2) / 2);
+            }),
+          };
+        };
+
+        carousel.scrollTo({
+          left:
+            carousel.getAttribute('layout') === 'uncontained'
+              ? 150
+              : third!.offsetLeft - first!.offsetLeft,
+          top: third!.offsetTop - first!.offsetTop,
+          behavior: 'instant',
+        });
+        await frame();
+        await frame();
+        const set = position();
+
+        if (definitions) {
+          window.__release!(definitions);
+        }
+
+        const drawn = await new Promise<ReturnType<typeof read>>((resolve) => {
+          requestAnimationFrame(() => {
+            const observer = new ResizeObserver(() => {
+              observer.disconnect();
+              resolve(read());
+            });
+            observer.observe(document.documentElement);
+          });
+        });
+
+        for (let turn = 0; turn < 30; turn += 1) {
+          // oxlint-disable-next-line no-await-in-loop -- one frame a turn
+          await frame();
+        }
+
+        return { set, reads: [drawn, read()] };
+      },
+      [selector, order] as const,
+    );
+  }
+
+  /** The page of the carousel with every section, in `state`. */
+  const openCarousel = (state: LoadState) =>
+    openState(
+      browser,
+      `${server.url}material-x/components/carousel/`,
+      state,
+      { width: 1280, height: 900 },
+      { style: EVERY_SECTION },
+    );
+
+  const variant = (layout: string) =>
+    `.variant-instance > mx-carousel[layout="${layout}"]`;
+
+  for (const [layout, selector] of [
+    ['multi-browse', '.playground-instance > mx-carousel'],
+    ['hero', variant('hero')],
+    ['center-aligned-hero', variant('center-aligned-hero')],
+    ['uncontained', variant('uncontained')],
+    ['full-screen', variant('full-screen')],
+  ] as const) {
+    for (const order of ['containers', 'items'] as const) {
+      it(`should keep the scroll position of ${layout} with the ${order} defined first`, async () => {
+        const [held, upgraded] = await Promise.all([
+          openCarousel('held'),
+          openCarousel('on'),
+        ]);
+
+        try {
+          const { set, reads } = await scrollAndRead(held, selector, order);
+          const {
+            reads: [, expected],
+          } = await scrollAndRead(upgraded, selector);
+
+          expect(Math.max(...set)).toBeGreaterThan(100);
+          expect(expected!.position).toEqual(set);
+          expect(reads).toEqual([expected, expected]);
+        } finally {
+          await Promise.all([
+            held.context().close(),
+            upgraded.context().close(),
+          ]);
+        }
+      });
     }
   }
 });
@@ -430,7 +706,7 @@ describe('PL-6: the site', () => {
     );
   }
 
-  for (const path of ['', 'components/']) {
+  for (const path of ['material-x/', 'material-x/components/']) {
     for (const width of [412, 1280] as const) {
       it(`should write no element's state on /${path} at ${width}px before the elements upgrade`, async () => {
         const page = await open(path, 'held', {

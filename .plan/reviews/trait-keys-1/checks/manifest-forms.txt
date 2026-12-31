@@ -1,0 +1,69 @@
+# probes/manifest-forms.ts.txt, with the plugin of 3157b554c ("head") and of ed73d0c24, main ("base"). rolldown 1.3.2, tsdown 0.23.7, Vite 8.4.0-beta.1.
+head rolldown | T6 main+types | OK ["base","named"] []
+head rolldown | main+types, chain relative | OK ["base","named"] []
+head rolldown | main+types, chain relative, d.ts drops the import | OK ["base","named"] []
+head rolldown | bundled js, unbundled types | OK ["base","named"] []
+head rolldown | bundled js, types export * | OK ["base","named"] []
+head rolldown | sibling d.ts of another kind than exports types | OK ["base","named"] []
+head rolldown | versioned only | ERR trait-flattener (static-kind): Base.names has a value whose kind can't be read, at rolldownversioned-only/node_modules/pkg/dist/index.js:2:21
+head rolldown | versioned only, tuple passes | OK ["base","named"] []
+head rolldown | versioned, then a plain types of another kind | ERR trait-flattener (static-kind): Base.names is declared as a tuple, which doesn't merge, at rolldownversioned-then-a-plain-types-of-another-kind/node_modules/pkg/types/old.d.ts:1:29
+head rolldown | types after default | ERR trait-flattener (static-kind): Base.names has a value whose kind can't be read, at rolldowntypes-after-default/node_modules/pkg/dist/index.js:2:21
+head rolldown | types after default, sibling | OK ["base","named"] []
+head rolldown | mjs with d.mts | OK ["base","named"] []
+head rolldown | import and require of two types | OK ["base","named"] []
+head rolldown | #imports in the package | OK ["base","named"] []
+head rolldown | scoped @types | OK ["base","named"] []
+head vite | T6 main+types | OK ["base","named"] []
+head vite | main+types, chain relative | OK ["base","named"] []
+head vite | main+types, chain relative, d.ts drops the import | OK ["base","named"] []
+head vite | bundled js, unbundled types | OK ["base","named"] []
+head vite | bundled js, types export * | OK ["base","named"] []
+head vite | sibling d.ts of another kind than exports types | OK ["base","named"] []
+head vite | versioned only | ERR trait-flattener (static-kind): Base.names has a value whose kind can't be read, at viteversioned-only/node_modules/pkg/dist/index.js:2:21
+head vite | versioned only, tuple passes | OK ["base","named"] []
+head vite | versioned, then a plain types of another kind | ERR trait-flattener (static-kind): Base.names is declared as a tuple, which doesn't merge, at viteversioned-then-a-plain-types-of-another-kind/node_modules/pkg/types/old.d.ts:1:29
+head vite | types after default | ERR trait-flattener (static-kind): Base.names has a value whose kind can't be read, at vitetypes-after-default/node_modules/pkg/dist/index.js:2:21
+head vite | types after default, sibling | OK ["base","named"] []
+head vite | mjs with d.mts | OK ["base","named"] []
+head vite | import and require of two types | OK ["base","named"] []
+head vite | #imports in the package | OK ["base","named"] []
+head vite | scoped @types | OK ["base","named"] []
+head REBUILD declarations appear | first ["ERR","trait-flattener (static-kind): Base.names has a value whose kind can't be read, at head"] | same plugin ["OK",["base","named"]] | new plugin ["OK",["base","named"]]
+head REBUILD manifest gains types | first ["ERR","trait-flattener (static-kind): Base.names has a value whose kind can't be read, at head"] | same plugin ["OK",["base","named"]] | new plugin ["OK",["base","named"]]
+head REBUILD manifest moves types | first ["ERR","trait-flattener (static-kind): Base.names is declared as a tuple, which doesn't merge, at …"] | same plugin ["OK",["base","named"]] | new plugin ["OK",["base","named"]]
+head BARREL OK false
+base rolldown | T6 main+types | ERR trait-flattener (static-kind): Base.names has a value whose kind can't be read, at rolldownT6-main-types/node_modules/pkg/dist/index.js:2:21
+base rolldown | main+types, chain relative | ERR trait-flattener (static-kind): Base.names has a value whose kind can't be read, at rolldownmain-types-chain-relative/node_modules/pkg/dist/root.js:2:21
+base rolldown | main+types, chain relative, d.ts drops the import | ERR trait-flattener (static-kind): Base.names has a value whose kind can't be read, at rolldownmain-types-chain-relative-d-ts-drops-the-import/node_modules/pkg/dist/root.js:2:21
+base rolldown | bundled js, unbundled types | OK ["base","named"] []
+base rolldown | bundled js, types export * | OK ["base","named"] []
+base rolldown | sibling d.ts of another kind than exports types | ERR trait-flattener (static-kind): Base.names is declared as a tuple, which doesn't merge, at rolldownsibling-d-ts-of-another-kind-than-exports-types/node_modules/pkg/dist/index.d.ts:1:29
+base rolldown | versioned only | ERR trait-flattener (static-kind): Base.names has a value whose kind can't be read, at rolldownversioned-only/node_modules/pkg/dist/index.js:2:21
+base rolldown | versioned only, tuple passes | OK ["base","named"] []
+base rolldown | versioned, then a plain types of another kind | ERR trait-flattener (static-kind): Base.names is declared as a tuple, which doesn't merge, at rolldownversioned-then-a-plain-types-of-another-kind/node_modules/pkg/types/old.d.ts:1:29
+base rolldown | types after default | OK ["base","named"] []
+base rolldown | types after default, sibling | ERR trait-flattener (static-kind): Base.names has a value whose kind can't be read, at rolldowntypes-after-default-sibling/node_modules/pkg/dist/index.js:2:21
+base rolldown | mjs with d.mts | ERR trait-flattener (static-kind): Base.names has a value whose kind can't be read, at rolldownmjs-with-d-mts/node_modules/pkg/dist/index.mjs:2:21
+base rolldown | import and require of two types | ERR trait-flattener (static-kind): Base.names has a value whose kind can't be read, at rolldownimport-and-require-of-two-types/node_modules/pkg/dist/index.js:2:21
+base rolldown | #imports in the package | ERR trait-flattener (static-kind): Base.names has a value whose kind can't be read, at rolldown-imports-in-the-package/node_modules/pkg/dist/root.js:2:21
+base rolldown | scoped @types | ERR trait-flattener (static-kind): Base.names has a value whose kind can't be read, at rolldownscoped-types/node_modules/pkg/dist/index.js:2:21
+base vite | T6 main+types | ERR trait-flattener (static-kind): Base.names has a value whose kind can't be read, at viteT6-main-types/node_modules/pkg/dist/index.js:2:21
+base vite | main+types, chain relative | ERR trait-flattener (static-kind): Base.names has a value whose kind can't be read, at vitemain-types-chain-relative/node_modules/pkg/dist/root.js:2:21
+base vite | main+types, chain relative, d.ts drops the import | ERR trait-flattener (static-kind): Base.names has a value whose kind can't be read, at vitemain-types-chain-relative-d-ts-drops-the-import/node_modules/pkg/dist/root.js:2:21
+base vite | bundled js, unbundled types | OK ["base","named"] []
+base vite | bundled js, types export * | OK ["base","named"] []
+base vite | sibling d.ts of another kind than exports types | ERR trait-flattener (static-kind): Base.names is declared as a tuple, which doesn't merge, at vitesibling-d-ts-of-another-kind-than-exports-types/node_modules/pkg/dist/index.d.ts:1:29
+base vite | versioned only | ERR trait-flattener (static-kind): Base.names has a value whose kind can't be read, at viteversioned-only/node_modules/pkg/dist/index.js:2:21
+base vite | versioned only, tuple passes | OK ["base","named"] []
+base vite | versioned, then a plain types of another kind | ERR trait-flattener (static-kind): Base.names is declared as a tuple, which doesn't merge, at viteversioned-then-a-plain-types-of-another-kind/node_modules/pkg/types/old.d.ts:1:29
+base vite | types after default | OK ["base","named"] []
+base vite | types after default, sibling | ERR trait-flattener (static-kind): Base.names has a value whose kind can't be read, at vitetypes-after-default-sibling/node_modules/pkg/dist/index.js:2:21
+base vite | mjs with d.mts | ERR trait-flattener (static-kind): Base.names has a value whose kind can't be read, at vitemjs-with-d-mts/node_modules/pkg/dist/index.mjs:2:21
+base vite | import and require of two types | ERR trait-flattener (static-kind): Base.names has a value whose kind can't be read, at viteimport-and-require-of-two-types/node_modules/pkg/dist/index.js:2:21
+base vite | #imports in the package | ERR trait-flattener (static-kind): Base.names has a value whose kind can't be read, at vite-imports-in-the-package/node_modules/pkg/dist/root.js:2:21
+base vite | scoped @types | ERR trait-flattener (static-kind): Base.names has a value whose kind can't be read, at vitescoped-types/node_modules/pkg/dist/index.js:2:21
+base REBUILD declarations appear | first ["ERR","trait-flattener (static-kind): Base.names has a value whose kind can't be read, at head"] | same plugin ["OK",["base","named"]] | new plugin ["OK",["base","named"]]
+base REBUILD manifest gains types | first ["ERR","trait-flattener (static-kind): Base.names has a value whose kind can't be read, at head"] | same plugin ["ERR","trait-flattener (static-kind): Base.names has a value whose kind can't be read, at head"] | new plugin ["ERR","trait-flattener (static-kind): Base.names has a value whose kind can't be read, at head"]
+base REBUILD manifest moves types | first ["ERR","trait-flattener (static-kind): Base.names is declared as a tuple, which doesn't merge, at …"] | same plugin ["OK",["base","named"]] | new plugin ["OK",["base","named"]]
+base BARREL OK false

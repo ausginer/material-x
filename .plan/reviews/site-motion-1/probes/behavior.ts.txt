@@ -1,0 +1,43 @@
+import * as pw from 'playwright';
+import motion from '@ydinjs/tproc/default/motion-effects.js';
+import { serveSite } from './tests/support/serve.ts';
+import { readdirSync, readFileSync } from 'node:fs';
+const engine = process.argv[2] as 'chromium';
+const D='$SCRATCH/dists/head';
+const s = await serveSite(D);
+const slow = await serveSite(D, '/material-x/', { hold: (p) => p.endsWith('.js') ? new Promise((r) => setTimeout(r, 700)) : undefined });
+const b = await pw[engine].launch(engine === 'chromium' ? { channel: 'chromium' } : {});
+const ready = async (p) => { await p.waitForFunction(() => customElements.get('mx-icon-button') && customElements.get('mx-top-app-bar') && !document.documentElement.hasAttribute('data-fonts') && document.querySelector('mx-icon-button.scheme').shadowRoot); await p.waitForTimeout(300); };
+const say = (k, v) => console.log(engine, '|', k, '|', JSON.stringify(v));
+const open = async (o = {}, path = 'components/', server = s, init?) => { const c = await b.newContext({ viewport: { width: 1280, height: 800 }, ...o }); if (init) await c.addInitScript(init); const p = await c.newPage(); p.on('pageerror', (e) => say('PAGEERROR', String(e))); await p.goto(server.url + path); return p; };
+// frames
+for (const [sys, choice] of [['dark', null], ['light', 'dark'], ['dark', 'light']] as const) {
+  const p = await open({ colorScheme: sys }, 'components/', slow, new Function(`${choice ? "localStorage.setItem('mx-site-scheme','" + choice + "');" : ''} window.__f = new Set(); const t = () => { const h = document.querySelector('mx-icon-button.scheme'); if (h) window.__f.add([...h.querySelectorAll('mx-icon')].filter(i => i.checkVisibility()).map(i => i.textContent).join('+')); requestAnimationFrame(t); }; requestAnimationFrame(t);`));
+  await ready(p); say('frames ' + sys + '/' + choice, await p.evaluate(() => [...window.__f])); await p.context().close();
+}
+// keyboard + focus
+{ const p = await open({ colorScheme: 'light' }); await ready(p);
+  const st = () => p.evaluate(() => [document.documentElement.dataset.scheme ?? null, document.querySelector('.scheme').ariaLabel, document.activeElement.className, localStorage.getItem('mx-site-scheme')]);
+  await p.locator('mx-icon-button.palette').evaluate((e) => e.focus()); await p.keyboard.press(engine === 'webkit' ? 'Alt+Tab' : 'Tab'); say('Tab from the palette icon', await st()); await p.keyboard.press('Enter'); say('Enter', await st()); await p.keyboard.press('Space'); say('Space', await st());
+  // popover
+  const pal = p.locator('mx-icon-button.palette');
+  await p.evaluate(() => { const q = document.querySelector('#picker'); window.__s = []; q.addEventListener('focusin', () => { const t0 = performance.now(); window.__a = q.getAnimations().map(a => [a.transitionProperty, a.effect.getTiming().duration, a.effect.getTiming().easing]); const t = () => { const c = getComputedStyle(q); window.__s.push([Math.round(performance.now() - t0), +(+c.opacity).toFixed(2), c.scale, Math.round(q.getBoundingClientRect().top)]); if (performance.now() - t0 < 700) requestAnimationFrame(t); }; t(); }, { once: true }); });
+  await pal.click(); await p.waitForFunction(() => document.querySelector('#picker').matches(':popover-open')); await p.waitForTimeout(900);
+  const a = await p.evaluate(() => window.__a); say('opening animations', a.map(([n, d]) => [n, d]));
+  say('easing is tproc\'s', [a.find(x => x[0] === 'opacity')?.[2].replace(/\s|%/g, '').slice(0, 40), motion['expressive.fast-effects'].replace(/\s|%/g, '').slice(0, 40), a.find(x => x[0] === 'scale')?.[2].replace(/\s|%/g, '').slice(0, 40), motion['expressive.fast-spatial'].replace(/\s|%/g, '').slice(0, 40)]);
+  const sm = await p.evaluate(() => window.__s); say('samples', sm.filter((_, i) => i % Math.ceil(sm.length / 8) === 0));
+  const pst = () => p.evaluate(() => { const q = document.querySelector('#picker'); return { open: q.matches(':popover-open'), exp: document.querySelector('.palette').getAttribute('aria-expanded'), focus: document.activeElement.className || document.activeElement.localName, anim: q.getAnimations().length }; });
+  await p.keyboard.press('Escape'); say('Escape', await pst());
+  await pal.click(); say('reopen at once', await pst()); await p.waitForTimeout(700); say('reopen settled', await pst());
+  await p.locator('mx-icon-button.scheme').click(); say('scheme press while open', [await pst(), await st()]); await p.waitForTimeout(600); say('settled', await pst());
+  await pal.click(); await p.waitForTimeout(600); await pal.click(); say('palette press closes', await pst()); await p.waitForTimeout(600); say('settled', await pst());
+  for (let i = 0; i < 7; i++) await pal.click({ delay: 0 }); await p.waitForTimeout(900); say('after 7 quick presses (expected open)', await pst());
+  await p.emulateMedia({ reducedMotion: 'reduce' }); await p.keyboard.press('Escape'); await p.waitForTimeout(500); say('reduce close', await pst());
+  await p.context().close(); }
+{ const p = await open({ forcedColors: 'active', colorScheme: 'dark' }); await ready(p); await p.screenshot({ path: '$SCRATCH/shots/forced-' + engine + '.png', clip: { x: 700, y: 0, width: 580, height: 72 } });
+  await p.locator('mx-icon-button.palette').click(); await p.waitForTimeout(1200); await p.screenshot({ path: '$SCRATCH/shots/open-' + engine + '.png', clip: { x: 600, y: 0, width: 680, height: 420 } }); await p.context().close(); }
+if (engine === 'chromium') { // every page: undefined elements
+  const pages = readdirSync(D, { recursive: true }).map(String).filter((f) => f.endsWith('.html') && readFileSync(D + '/' + f, 'utf8').includes('<mx-switch-icon-button'));
+  say('pages with the switch icon button', pages);
+  for (const f of pages) { const p = await open({}, f.replace('index.html', '')); await ready(p); say(f, await p.evaluate(() => [...new Set([...document.querySelectorAll(':not(:defined)')].map((e) => e.localName))])); await p.context().close(); } }
+await b.close(); await s.close(); await slow.close();

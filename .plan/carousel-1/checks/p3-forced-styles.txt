@@ -1,0 +1,41 @@
+== chromium 158.0.8127.18, headless
+-- as it is
+  layout to hero: 5 forced styles, 2 layouts, 9.7ms:  (132);  (121);  (1);  (1);  (130)
+  layout to center-aligned-hero: 5 forced styles, 2 layouts, 10.2ms:  (132);  (121);  (1);  (1);  (130)
+  layout to multi-browse: 5 forced styles, 2 layouts, 6.9ms:  (132);  (121);  (1);  (1);  (130)
+  largemaxwidth to 120: 5 forced styles, 2 layouts, 10.2ms:  (121);  (121);  (1);  (1);  (130)
+  largemaxwidth removed: 5 forced styles, 2 layouts, 8.8ms:  (121);  (121);  (1);  (1);  (130)
+  layout to uncontained: 1 forced styles, 1 layouts, 2.6ms:  (132)
+  layout back to multi-browse: 1 forced styles, 1 layouts, 2.9ms:  (132)
+  the first item removed: 5 forced styles, 2 layouts, 5.6ms:  (0);  (109);  (1);  (1);  (117)
+  an item put first: 2 forced styles, 2 layouts, 3.4ms:  (13);  (117)
+  the second item hidden: 5 forced styles, 2 layouts, 6.5ms:  (1);  (98);  (1);  (1);  (104)
+  press, pointerdown: 5 forced styles, 1 layouts, 1.6ms:  (12);  (1);  (1);  (1);  (1)
+  press, mousedown: 0 forced styles, 0 layouts, 0.0ms: 
+  release, pointerup: 3 forced styles, 0 layouts, 1.2ms:  (12);  (1);  (1)
+  release, mouseup: 0 forced styles, 0 layouts, 0.0ms: 
+  release, click: 1 forced styles, 0 layouts, 0.2ms:  (1)
+-- started together
+  layout to hero: 1 forced styles, 1 layouts, 2.3ms:  (132)
+  layout to center-aligned-hero: 1 forced styles, 1 layouts, 2.8ms:  (132)
+  layout to multi-browse: 1 forced styles, 1 layouts, 2.7ms:  (132)
+  largemaxwidth to 120: 1 forced styles, 1 layouts, 2.7ms:  (121)
+  largemaxwidth removed: 1 forced styles, 1 layouts, 2.6ms:  (121)
+  layout to uncontained: 0 forced styles, 0 layouts, 0.0ms: 
+  layout back to multi-browse: 0 forced styles, 0 layouts, 0.0ms: 
+  the first item removed: 2 forced styles, 2 layouts, 5.7ms:  (0);  (118)
+  an item put first: 2 forced styles, 2 layouts, 4.4ms:  (13);  (117)
+  the second item hidden: 2 forced styles, 2 layouts, 6.2ms:  (1);  (106)
+  press, pointerdown: 3 forced styles, 1 layouts, 1.8ms:  (12);  (3);  (1)
+  press, mousedown: 0 forced styles, 0 layouts, 0.0ms: 
+  release, pointerup: 1 forced styles, 0 layouts, 1.0ms:  (12)
+  release, mouseup: 0 forced styles, 0 layouts, 0.0ms: 
+  release, click: 1 forced styles, 0 layouts, 0.4ms:  (3)
+boxes, layout: 23 states, greatest difference 0.000px, greatest change from one state to the next 1600.0px
+boxes, press: 7 states, greatest difference 0.000px, greatest change from one state to the next 4.8px
+== firefox 159.0, headless
+boxes, layout: 23 states, greatest difference 0.000px, greatest change from one state to the next 1600.0px
+boxes, press: 7 states, greatest difference 0.000px, greatest change from one state to the next 4.8px
+== webkit 27.2, headless
+boxes, layout: 23 states, greatest difference 0.000px, greatest change from one state to the next 1600.0px
+boxes, press: 7 states, greatest difference 0.000px, greatest change from one state to the next 4.8px

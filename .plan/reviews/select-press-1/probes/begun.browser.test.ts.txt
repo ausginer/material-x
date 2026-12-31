@@ -1,0 +1,53 @@
+// Recheck of #1020 at 67ae62595: a press that is dragged from a label into the field, and when the click comes.
+import '../../src/select/option.ts';
+import '../../src/select/select.ts';
+import { it } from 'vitest';
+import { commands as c, server, userEvent } from 'vitest/browser';
+const commands = c as any;
+const E = server.browser;
+const out: string[] = ['===== ' + E + ' ====='];
+const log = (...a: unknown[]) => { out.push(a.map((x) => (typeof x === 'string' ? x : JSON.stringify(x))).join(' ')); };
+const save = () => commands.writeFile('__probe__/begun-' + E + '.txt', out.join('\n') + '\n');
+const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
+type P = [number, number];
+const q = (s: string) => document.querySelector(s) as HTMLElement;
+const sel = () => q('mx-select') as HTMLElement & { disabled: boolean };
+const part = (s: string) => sel().shadowRoot!.querySelector<HTMLElement>(s)!;
+const isOpen = () => part('.menu').matches(':popover-open');
+const text = (): P => { const r = part('.input').getBoundingClientRect(); return [r.left + 10, r.top + r.height / 2]; };
+const arrow = (): P => { const r = part('.notched-outline').getBoundingClientRect(); return [r.right - 24, r.top + 28]; };
+const mid = (e: Element): P => { const r = e.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; };
+const OUT: P = [700, 500];
+const across = async (a: P, b: P) => { await commands.pointerPress(...a); await commands.pointerMove(...b, 2); await commands.pointerRelease(); await wait(20); };
+const O = '<mx-option value="1">One</mx-option><mx-option value="2">Two</mx-option><mx-option value="3">Three</mx-option>';
+const S = (attrs = '', extra = '') => '<mx-select id="s" value="1" ' + attrs + ' style="inline-size:240px">' + extra + O + '</mx-select>';
+const FOR = '<label for="s" id="l">Fruit</label>';
+let seen: string[] = [];
+const put = async (html: string) => { document.body.innerHTML = '<div style="position:fixed;left:100px;top:100px;display:grid;justify-items:start;gap:20px">' + html + '</div>'; seen = []; for (const t of ['pointerdown', 'pointerup', 'pointercancel', 'click', 'focusout']) sel().addEventListener(t, (e) => { const n = e.composedPath()[0] as Element; seen.push(t + '@' + (n === sel() ? 'HOST' : n.localName)); }); await wait(60); };
+const state = () => (isOpen() ? 'OPEN' : 'closed');
+const ENDS: Array<[string, () => Promise<void>]> = [
+  ["a press on the label", async () => { await across(mid(q('#l')), mid(q('#l'))); }],
+  ["label.click()", async () => { q('#l').click(); await wait(20); }],
+];
+const run = async (title: string, html: string, act: () => Promise<unknown>) => { for (const [end, go] of ENDS) { await put(html); await act(); const before = state(); const ev = seen.splice(0); await go(); log('##', title, '|', before, ev, '| then', end + ':', state(), document.activeElement === sel() ? 'focused' : 'not focused'); await save(); } };
+
+const label = (style: string) => '<label id="l"><span id="t" style="' + style + '">Fruit</span>' + S() + '</label>';
+const NONE = 'user-select:none;-webkit-user-select:none';
+const keep = (e: Event) => e.preventDefault();
+const toField = async (title: string) => { seen.splice(0); await across(mid(q('#t')), text()); log('## ' + title + ' | then from the label text to the field:', state(), seen.splice(0)); if (isOpen()) part('.menu').hidePopover(); await save(); };
+it('begun', { timeout: 200000 }, async () => {
+  for (const [name, style] of [['label text that can be selected', ''], ['label text that can not be selected', NONE]] as const) {
+    await put(label(style)); await toField(name + ', nothing before');
+    await put(label(style)); await across(text(), text()); await across(text(), text()); await toField(name + ', two presses on the field');
+    await put(label(style)); await across(text(), OUT); await toField(name + ', a press that ended outside');
+    await put(label(style)); sel().addEventListener('mousedown', keep); await across(text(), OUT); await toField(name + ', the page cancels mousedown on the field, a press that ended outside');
+    await put(label(style)); sel().addEventListener('mousedown', keep); await across(text(), text()); await wait(300); await across(text(), text()); await toField(name + ', the page cancels mousedown on the field, two presses on the field');
+    await put(label(style)); q('#t').addEventListener('mousedown', keep); await across(text(), text()); await wait(300); await across(text(), text()); await toField(name + ', the page cancels mousedown on the label text, two presses on the field');
+    await put(label(style)); q('#t').addEventListener('mousedown', keep); await across(text(), OUT); await toField(name + ', the page cancels mousedown on the label text, a press that ended outside');
+    if (E === 'chromium') { await put(label(style)); const [x, y] = text(); await commands.touch('touchStart', [x, y]); for (let k = 1; k < 9; k++) { await commands.touch('touchMove', [x, y + k * 20]); await wait(16); } await commands.touch('touchEnd'); await wait(300); await toField(name + ', a touch that scrolls'); }
+  }
+  await put(FOR + S()); q('#l').id = 't'; sel().addEventListener('mousedown', keep); await across(text(), OUT); await toField('a label by for, the page cancels mousedown on the field, a press that ended outside');
+  for (const type of ['pointerup', 'mouseup']) { await put(FOR + S()); sel().addEventListener(type, () => { const t = performance.now(); while (performance.now() - t < 120); }); let up = 0, tick = false; sel().addEventListener('pointerup', () => { up = performance.now(); setTimeout(() => { tick = true; }); }); let before = false; sel().addEventListener('click', () => { before = tick; }, true); await across(text(), arrow()); log('## a page that works 120ms at ' + type + ', a press on two parts:', state(), 'a timer ran before the click', before); }
+  await put(FOR + S()); let n = 0, late = 0; sel().addEventListener('pointerup', () => { let t = false; setTimeout(() => { t = true; }); sel().addEventListener('click', () => { n++; if (t) late++; }, { capture: true, once: true }); }); for (let k = 0; k < 40; k++) await across(k % 2 ? arrow() : text(), k % 2 ? text() : arrow()); log('## 40 presses on two parts: clicks', n, 'after a timer', late, state());
+  await save();
+});

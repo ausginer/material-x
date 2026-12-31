@@ -1,0 +1,53 @@
+// Probe: what the visual rows' 16px frame leaves out of the floating toolbar's shadow, and whether a changed shadow shows only there.
+// Readings: ../checks/feature-proof-recheck.txt. Run: copy to packages/material-x/tests/review-cut.browser.test.ts, then in packages/material-x:
+// MX_TEST_ENGINES=chromium aube exec vitest run -c vitest.config.ts --silent=false tests/review-cut
+// It prints each frame as base64 for frame-cut-compare.ts.txt. Remove the copy afterwards.
+import { it } from 'vitest';
+import { page } from 'vitest/browser';
+import '../src/button/icon-button.ts';
+import '../src/fab/fab.ts';
+import '../src/icon/icon.ts';
+import '../src/toolbar/floating-toolbar.ts';
+import { nextFrame } from './browser.ts';
+const ITEMS = '<mx-icon-button aria-label="A"></mx-icon-button>'.repeat(4) + '<mx-fab slot="fab" aria-label="Add"></mx-fab>';
+const LAYOUTS = { standard: '', vibrant: 'color="vibrant"', vertical: 'layout="vertical"', rtl: 'dir="rtl"' };
+type Layer = { color: string; y: number; blur: number };
+const read = (box: Element): Layer[] =>
+  getComputedStyle(box).boxShadow.split(/, (?![^(]*\))/u).map((layer) => {
+    const [, color, y, blur] = /^(.*\)) 0px ([\d.]+)px ([\d.]+)px 0px$/u.exec(layer)!;
+    return { color: color!, y: Number(y), blur: Number(blur) };
+  });
+const css = (layers: readonly Layer[]) => layers.map(({ color, y, blur }) => `0 ${y}px ${blur}px 0 ${color}`).join(', ');
+const alpha = (color: string, factor: number) => `color-mix(in srgb, ${color} ${factor * 100}%, transparent)`;
+const last = (change: (layer: Layer) => Layer) => ([a, b, c]: Layer[]) => [a!, b!, change(c!)];
+const CHANGES: Record<string, (layers: Layer[]) => Layer[]> = {
+  'same': (l) => l,
+  'no umbra': (l) => l.slice(1),
+  'no penumbra': ([a, , c]) => [a!, c!],
+  'no ambient': (l) => l.slice(0, 2),
+  'ambient 1px lower': last((l) => ({ ...l, y: l.y + 1 })),
+  'ambient 0.5px lower': last((l) => ({ ...l, y: l.y + 0.5 })),
+  'ambient blur +1px': last((l) => ({ ...l, blur: l.blur + 1 })),
+  'ambient blur +2px': last((l) => ({ ...l, blur: l.blur + 2 })),
+  'ambient blur +4px': last((l) => ({ ...l, blur: l.blur + 4 })),
+  'ambient alpha x0.9': last((l) => ({ ...l, color: alpha(l.color, 0.9) })),
+  'ambient alpha x0.8': last((l) => ({ ...l, color: alpha(l.color, 0.8) })),
+  'every layer x1.1': (l) => l.map((x) => ({ ...x, y: x.y * 1.1, blur: x.blur * 1.1 })),
+  'a fourth layer, 14px down, blur 12px': (l) => [...l, { ...l[2]!, y: 14 }],
+};
+it('shoots', async () => {
+  for (const [layout, attributes] of Object.entries(LAYOUTS)) {
+    document.body.innerHTML = '<div id="frame" style="inline-size:fit-content;padding:40px"><mx-floating-toolbar id="host" aria-label="Actions" ' + attributes + '>' + ITEMS + '</mx-floating-toolbar></div>';
+    await nextFrame();
+    await nextFrame();
+    const box = document.querySelector('#host')!.shadowRoot!.querySelector<HTMLElement>('[part=container]')!;
+    const layers = read(box);
+    console.log('LAYERS ' + layout + ' ' + css(layers) + ' background ' + getComputedStyle(document.body).backgroundColor);
+    for (const [name, change] of Object.entries(CHANGES)) {
+      box.style.boxShadow = css(change(layers));
+      await nextFrame();
+      const shot: unknown = await page.elementLocator(document.querySelector('#frame')!).screenshot({ base64: true, save: false } as never);
+      console.log('SHOT|' + layout + '|' + name + '|' + (typeof shot === 'string' ? shot : (shot as { base64: string }).base64) + '|');
+    }
+  }
+});

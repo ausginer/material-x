@@ -1,0 +1,7 @@
+import { readFile, writeFile } from 'node:fs/promises'; import { createRequire } from 'node:module'; import { createHash } from 'node:crypto';
+const [,,repo,S]=process.argv; const req=createRequire(repo+'/packages/site/package.json'); const subset=req('subset-font');
+for (const n of ['latin','latin-ext','cyrillic','cyrillic-ext','greek','vietnamese']) {
+  const src=await readFile(S+'/google/'+n+'.woff2'); const pin=(opsz,wdth,wght)=>subset(src,undefined,{targetFormat:'woff2',keepAllGlyphs:true,variationAxes:{opsz,wdth,wght}});
+  const a=await pin(72,112,680); const c=await readFile(repo+'/packages/site/fonts/roboto-flex-'+n+'.woff2'); console.log(n,src.length,a.length,c.length,'equal',a.equals(c));
+  if(n==='latin'){ await writeFile(S+'/pins/opsz14.woff2',await pin(14,112,680)); await writeFile(S+'/pins/wdth100.woff2',await pin(72,100,680)); await writeFile(S+'/pins/wght700.woff2',await pin(72,112,700)); }
+}

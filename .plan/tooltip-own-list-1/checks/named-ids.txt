@@ -1,0 +1,135 @@
+# Probe: ../probes/named-ids.browser.test.ts.txt, for the fifteenth amendment of repo:RD-155 and #1007.
+# Playwright's Chromium, Firefox and WebKit, one at a time, the architect, 2026-12-23, in slot h, while other sessions ran tests in the container.
+# "head" is 0b1c5412e. "form" is 0b1c5412e with the source change at the end of this file. It isn't a required text.
+# "value" [Tip] is the anchor's aria-describedby and the text of the elements in its ariaDescribedByElements, and none an anchor without the attribute.
+# "a -> b" are the readings before and after each step.
+
+#### The witnesses, as the rows W11 to W13 of the probe
+head: W11 and W12 fail and W13 passes, in the three engines.
+form: W11, W12 and W13 pass, in the three engines.
+form, with the elements compared without their order: W13 fails, and W11, W12 and rich-tooltip.browser.test.ts pass, in Chromium.
+
+#### The rows of tests/tooltip, with this probe and the two below in the directory (4, 1 and 1 tests)
+form: chromium 246 passed, 2 skipped; firefox 209 passed, 39 skipped; webkit 209 passed, 39 skipped.
+
+#### head: chromium
+ids, then the attribute removed, the text replaced: "" [Tip] -> "" [Tip] -> "" [Tip] -> "" [New]
+ids, then null, the button moved out: "" [Tip] -> "" [Tip] -> "" [Tip] -> none
+ids and the tooltip moved in one task, the note later: "" [Tip] -> "" [Tip] -> "" [Tip]
+ids and the button removed in one task, later outside: "" [Tip] -> "help" [] -> "help" [Tip]
+ids, then an empty attribute in one task, the text replaced: "" [Tip] -> "" [] -> "" []
+ids, later an empty attribute, the button moved out: "" [Tip] -> "" [Tip] -> "" [] -> "" []
+a space, the text replaced: "" [Tip] -> " " [] -> " " []
+the id of an element that never comes, the button moved out: "" [Tip] -> "nothing" [] -> "nothing" []
+the id of the text, the text replaced by one without it: "" [Tip] -> "" [Tip] -> "" [New]
+elements: the text and a note, the note later: "" [Tip] -> "" [Tip] -> "" [Tip]
+elements: the text and a note, both there, the text replaced: "" [Tip] -> "" [Tip + note] -> "" [note]
+
+#### form: chromium
+ids, then the attribute removed, the text replaced: "" [Tip] -> "help note" [Tip] -> "" [Tip] -> "" [New]
+ids, then null, the button moved out: "" [Tip] -> "help note" [Tip] -> "" [Tip] -> none
+ids and the tooltip moved in one task, the note later: "" [Tip] -> "help note" [Tip] -> "help note" [Tip + note]
+ids and the button removed in one task, later outside: "" [Tip] -> "help" [] -> "help" [Tip]
+ids, then an empty attribute in one task, the text replaced: "" [Tip] -> "" [] -> "" []
+ids, later an empty attribute, the button moved out: "" [Tip] -> "help" [Tip] -> "" [] -> "" []
+a space, the text replaced: "" [Tip] -> " " [] -> " " []
+the id of an element that never comes, the button moved out: "" [Tip] -> "nothing" [] -> "nothing" []
+the id of the text, the text replaced by one without it: "" [Tip] -> "help" [Tip] -> "help" []
+elements: the text and a note, the note later: "" [Tip] -> "" [Tip] -> "" [Tip]
+elements: the text and a note, both there, the text replaced: "" [Tip] -> "" [Tip + note] -> "" [note]
+
+#### head: firefox
+ids, then the attribute removed, the text replaced: "" [Tip] -> "" [Tip] -> "" [Tip] -> "" [New]
+ids, then null, the button moved out: "" [Tip] -> "" [Tip] -> "" [Tip] -> none
+ids and the tooltip moved in one task, the note later: "" [Tip] -> "" [Tip] -> "" [Tip]
+ids and the button removed in one task, later outside: "" [Tip] -> "help" [] -> "help" [Tip]
+ids, then an empty attribute in one task, the text replaced: "" [Tip] -> "" [] -> "" []
+ids, later an empty attribute, the button moved out: "" [Tip] -> "" [Tip] -> "" [] -> "" []
+a space, the text replaced: "" [Tip] -> " " [] -> " " []
+the id of an element that never comes, the button moved out: "" [Tip] -> "nothing" [] -> "nothing" []
+the id of the text, the text replaced by one without it: "" [Tip] -> "" [Tip] -> "" [New]
+elements: the text and a note, the note later: "" [Tip] -> "" [Tip] -> "" [Tip]
+elements: the text and a note, both there, the text replaced: "" [Tip] -> "" [Tip + note] -> "" [note]
+
+#### form: firefox
+ids, then the attribute removed, the text replaced: "" [Tip] -> "help note" [Tip] -> "" [Tip] -> "" [New]
+ids, then null, the button moved out: "" [Tip] -> "help note" [Tip] -> "" [Tip] -> none
+ids and the tooltip moved in one task, the note later: "" [Tip] -> "help note" [Tip] -> "help note" [Tip + note]
+ids and the button removed in one task, later outside: "" [Tip] -> "help" [] -> "help" [Tip]
+ids, then an empty attribute in one task, the text replaced: "" [Tip] -> "" [] -> "" []
+ids, later an empty attribute, the button moved out: "" [Tip] -> "help" [Tip] -> "" [] -> "" []
+a space, the text replaced: "" [Tip] -> " " [] -> " " []
+the id of an element that never comes, the button moved out: "" [Tip] -> "nothing" [] -> "nothing" []
+the id of the text, the text replaced by one without it: "" [Tip] -> "help" [Tip] -> "help" []
+elements: the text and a note, the note later: "" [Tip] -> "" [Tip] -> "" [Tip]
+elements: the text and a note, both there, the text replaced: "" [Tip] -> "" [Tip + note] -> "" [note]
+
+#### head: webkit
+ids, then the attribute removed, the text replaced: "" [Tip] -> "" [Tip] -> "" [Tip] -> "" [New]
+ids, then null, the button moved out: "" [Tip] -> "" [Tip] -> "" [Tip] -> none
+ids and the tooltip moved in one task, the note later: "" [Tip] -> "" [Tip] -> "" [Tip]
+ids and the button removed in one task, later outside: "" [Tip] -> "help" [] -> "help" [Tip]
+ids, then an empty attribute in one task, the text replaced: "" [Tip] -> "" [] -> "" []
+ids, later an empty attribute, the button moved out: "" [Tip] -> "" [Tip] -> "" [Tip] -> none
+a space, the text replaced: "" [Tip] -> " " [] -> " " []
+the id of an element that never comes, the button moved out: "" [Tip] -> "nothing" [] -> "nothing" []
+the id of the text, the text replaced by one without it: "" [Tip] -> "" [Tip] -> "" [New]
+elements: the text and a note, the note later: "" [Tip] -> "" [Tip] -> "" [Tip]
+elements: the text and a note, both there, the text replaced: "" [Tip] -> "" [Tip + note] -> "" [note]
+
+#### form: webkit
+ids, then the attribute removed, the text replaced: "" [Tip] -> "help note" [Tip] -> "" [Tip] -> "" [New]
+ids, then null, the button moved out: "" [Tip] -> "help note" [Tip] -> "" [Tip] -> none
+ids and the tooltip moved in one task, the note later: "" [Tip] -> "help note" [Tip] -> "help note" [Tip + note]
+ids and the button removed in one task, later outside: "" [Tip] -> "help" [] -> "help" [Tip]
+ids, then an empty attribute in one task, the text replaced: "" [Tip] -> "" [] -> "" []
+ids, later an empty attribute, the button moved out: "" [Tip] -> "help" [Tip] -> "" [] -> "" []
+a space, the text replaced: "" [Tip] -> " " [] -> " " []
+the id of an element that never comes, the button moved out: "" [Tip] -> "nothing" [] -> "nothing" []
+the id of the text, the text replaced by one without it: "" [Tip] -> "help" [Tip] -> "help" []
+elements: the text and a note, the note later: "" [Tip] -> "" [Tip] -> "" [Tip]
+elements: the text and a note, both there, the text replaced: "" [Tip] -> "" [Tip + note] -> "" [note]
+
+#### ../../reviews/tooltip-own-list-1/probes/page-writes.browser.test.ts.txt with the form
+# Only the lines that differ from the reviewer's readings at 0b1c5412e. The mx-button's lines are the native button's.
+
+#### form: chromium
+ids of the text and of a note, the note inserted later, the text replaced under its id: [Tip] -> [Tip] -> [Tip + Note] -> [New + Note]
+ids of the text and of a note, the note inserted later, a second text added: [Tip] -> [Tip] -> [Tip + Note] -> [Tip + Note]
+ids of the text and of a note, the note inserted later, the anchor moved out: [Tip] -> [Tip] -> [Tip + Note] -> [Tip + Note]
+ids of the text and of a note, the text replaced under its id, the note inserted later: [Tip] -> [Tip] -> [New] -> [New + Note]
+ids of the text and of a note, the tooltip moved, the note inserted later: [Tip] -> [Tip] -> [Tip] -> [Tip + Note]
+ids of the text and of a note, the note inserted in a microtask: [Tip] -> [Tip + Note] -> [New + Note]
+ids of the text and of a present note, the note removed in that task and back later, a second text added: [Tip] -> [Tip] -> [Tip + Note] -> [Tip + Note]
+id of the text, the text replaced: [Tip] -> [Tip] -> []
+id of the text, the anchor moved out: [Tip] -> [Tip] -> [Tip]
+
+#### form: firefox
+ids of the text and of a note, the note inserted later, the text replaced under its id: [Tip] -> [Tip] -> [Tip + Note] -> [New + Note]
+ids of the text and of a note, the note inserted later, a second text added: [Tip] -> [Tip] -> [Tip + Note] -> [Tip + Note]
+ids of the text and of a note, the note inserted later, the anchor moved out: [Tip] -> [Tip] -> [Tip + Note] -> [Tip + Note]
+ids of the text and of a note, the text replaced under its id, the note inserted later: [Tip] -> [Tip] -> [New] -> [New + Note]
+ids of the text and of a note, the tooltip moved, the note inserted later: [Tip] -> [Tip] -> [Tip] -> [Tip + Note]
+ids of the text and of a note, the note inserted in a microtask: [Tip] -> [Tip + Note] -> [New + Note]
+ids of the text and of a present note, the note removed in that task and back later, a second text added: [Tip] -> [Tip] -> [Tip + Note] -> [Tip + Note]
+id of the text, the text replaced: [Tip] -> [Tip] -> []
+id of the text, the anchor moved out: [Tip] -> [Tip] -> [Tip]
+
+#### form: webkit
+ids of the text and of a note, the note inserted later, the text replaced under its id: [Tip] -> [Tip] -> [Tip + Note] -> [New + Note]
+ids of the text and of a note, the note inserted later, a second text added: [Tip] -> [Tip] -> [Tip + Note] -> [Tip + Note]
+ids of the text and of a note, the note inserted later, the anchor moved out: [Tip] -> [Tip] -> [Tip + Note] -> [Tip + Note]
+ids of the text and of a note, the text replaced under its id, the note inserted later: [Tip] -> [Tip] -> [New] -> [New + Note]
+ids of the text and of a note, the tooltip moved, the note inserted later: [Tip] -> [Tip] -> [Tip] -> [Tip + Note]
+ids of the text and of a note, the note inserted in a microtask: [Tip] -> [Tip + Note] -> [New + Note]
+ids of the text and of a present note, the note removed in that task and back later, a second text added: [Tip] -> [Tip] -> [Tip + Note] -> [Tip + Note]
+id of the text, the text replaced: [Tip] -> [Tip] -> []
+id of the text, the anchor moved out: [Tip] -> [Tip] -> [Tip]
+
+#### ../probes/same-list.browser.test.ts.txt with the form
+Each line is the one of the form in same-list.txt, in the three engines.
+
+#### The form, against 0b1c5412e, in readPageWrite of src/tooltip/useTooltipBehavior.ts
+     if (
++      described?.getAttribute('aria-describedby') ||
+       list?.length !== written?.length ||

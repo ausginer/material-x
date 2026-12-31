@@ -1,0 +1,9 @@
+# Brotli bytes by `aube exec just size --json` at be828b75c, the reviewer, 2026-12-22.
+# Columns: tooltip/tooltip  tooltip/rich-tooltip  complete
+head                                     3021  3733  56613
+head, measured again at the end          3021  3733  56613
+without `append: describe`               3020  3712  56694
+checks/direct-link.patch.txt             2714  3407  56671
+# The implementer's "before", 20e19bf77:  2562  3271  56550
+# At the head, split-button 11625, select 9856, multiline-text-field 5787, text-field 12078: the implementer's figures.
+# With the direct-link patch, tooltip-description, tooltip, rich-tooltip and the reviewer's 28-row probe pass in Chromium, 236 of 236.

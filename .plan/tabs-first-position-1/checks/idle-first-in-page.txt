@@ -1,0 +1,43 @@
+The architect's readings for the ruling on a page that asks for no frame, 2026-12-29. WebKit of Playwright, headless, in the runner's iframe.
+"created before, appends" is #1234's main case, and the others vary it. Each is the first in its page: the tab joins in a frame's callback, right after the container's first frame.
+Then the probe asks for no frame for 400ms. "idle" is read then, and "asked" after the probe has asked for two frames.
+"indicator widths while idle" are the reports of the probe's own observer: a 0 is a frame that lays the tab out without its sheet.
+probes/idle-first-in-page.browser.test.ts.txt, 10 pages for each case.
+
+# 1. 2f711e512
+  10 x link-tabs, created after, appends | indicator widths while idle [37] | idle shown | asked shown
+  10 x link-tabs, created after, leaves | indicator widths while idle [0,37] | idle shown | asked shown
+   7 x link-tabs, created before, appends | indicator widths while idle [0,37] | idle shown | asked shown
+   3 x link-tabs, created before, appends | indicator widths while idle [37] | idle shown | asked shown
+   4 x link-tabs, created before, leaves | indicator widths while idle [0,37] | idle shown | asked shown
+   6 x link-tabs, created before, leaves | indicator widths while idle [37] | idle shown | asked shown
+  10 x tabs, created after, appends | indicator widths while idle [37] | idle shown | asked shown
+  10 x tabs, created after, leaves | indicator widths while idle [0,37] | idle shown | asked shown
+   7 x tabs, created before, appends | indicator widths while idle [0,37] | idle shown | asked shown
+   3 x tabs, created before, appends | indicator widths while idle [37] | idle shown | asked shown
+   8 x tabs, created before, leaves | indicator widths while idle [0,37] | idle shown | asked shown
+   2 x tabs, created before, leaves | indicator widths while idle [37] | idle shown | asked shown
+
+# 2. The same, with src/tabs/ of f22b69630
+  10 x link-tabs, created after, appends | indicator widths while idle [37] | idle shown | asked shown
+  10 x link-tabs, created after, leaves | indicator widths while idle [0,37] | idle at 345 cut 0/748 | asked at 345 cut 0/748
+   8 x link-tabs, created before, appends | indicator widths while idle [0,37] | idle at 1066 cut 0/27 | asked at 1066 cut 0/27
+   2 x link-tabs, created before, appends | indicator widths while idle [37] | idle shown | asked shown
+   4 x link-tabs, created before, leaves | indicator widths while idle [0,37] | idle at 345 cut 0/748 | asked at 345 cut 0/748
+   6 x link-tabs, created before, leaves | indicator widths while idle [37] | idle at 345 cut 0/748 | asked at 345 cut 0/748
+  10 x tabs, created after, appends | indicator widths while idle [37] | idle shown | asked shown
+  10 x tabs, created after, leaves | indicator widths while idle [0,37] | idle at 345 cut 0/748 | asked at 345 cut 0/748
+  10 x tabs, created before, appends | indicator widths while idle [0,37] | idle at 1080 cut 0/13 | asked at 1080 cut 0/13
+   9 x tabs, created before, leaves | indicator widths while idle [0,37] | idle at 345 cut 0/748 | asked at 345 cut 0/748
+   1 x tabs, created before, leaves | indicator widths while idle [37] | idle at 345 cut 0/748 | asked at 345 cut 0/748
+
+# 3. 2f711e512, where the probe waits for two frames and a task before the tab joins, in a task or in a frame's callback. The tab is
+# created before the container, 8 pages for each case. No frame without the sheet came, so this says nothing about the ruling's case.
+   8 x link-tabs, joins in a frame, appends | indicator widths while idle [37] | idle shown | asked shown
+   8 x link-tabs, joins in a frame, leaves | indicator widths while idle [37] | idle shown | asked shown
+   8 x link-tabs, joins in a task, appends | indicator widths while idle [37] | idle shown | asked shown
+   8 x link-tabs, joins in a task, leaves | indicator widths while idle [37] | idle shown | asked shown
+   8 x tabs, joins in a frame, appends | indicator widths while idle [37] | idle shown | asked shown
+   8 x tabs, joins in a frame, leaves | indicator widths while idle [37] | idle shown | asked shown
+   8 x tabs, joins in a task, appends | indicator widths while idle [37] | idle shown | asked shown
+   8 x tabs, joins in a task, leaves | indicator widths while idle [37] | idle shown | asked shown

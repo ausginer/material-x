@@ -39,7 +39,7 @@ import {
 import css from './stories.module.css';
 
 const meta: Meta = {
-  title: 'Box Quad',
+  title: 'Other packages/Box Quad',
   tags: ['autodocs'],
   parameters: {
     docs: {
@@ -178,7 +178,7 @@ type RangeProps = Readonly<{
   onChange: (value: number) => void;
 }>;
 
-/** A labelled native range with its current value beside it. */
+/** A labeled native range with its current value beside it. */
 function Range({
   label,
   name,

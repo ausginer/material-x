@@ -1,0 +1,35 @@
+# probes/built-supertrait.ts.txt, on Linux, 2026-12-23, in a rolldown build that bundles the package.
+# here is 4798a3c06, main is ed73d0c24, and #1024 is 15eb3eb57.
+# Described has describe() and names, and the trait Over composes it. The component composes Over.
+
+@@ here | built package | over: function | describe: undefined | names: undefined
+@@ here | own source | over: function | describe: function | names: ["described"]
+@@ main | built package | over: function | describe: undefined | names: undefined
+@@ main | own source | over: function | describe: function | names: ["described"]
+@@ #1024 | built package | over: function | describe: undefined | names: undefined
+@@ #1024 | own source | over: function | describe: function | names: ["described"]
+
+BUILT
+import { a as compose, i as bound } from "./traits-DnL5EO8G.js";
+// composed.ts
+const TBase = bound();
+const TOver = compose(TBase);
+const $over = Symbol("Over");
+var Over = class extends TOver {
+	static [Symbol.hasInstance](o) {
+		return o != null && o[$over] === true;
+	}
+	over() {
+		return "over";
+	}
+};
+export { $over, Over };
+
+DTS
+import { n as Bound, r as Composed, t as Described } from "./traits-BFrEF7Am.js";
+declare const TBase: Bound<object>;
+declare const TOver: Composed<typeof TBase, [typeof Described]>;
+export declare class Over extends TOver {
+  over(): string;
+}
+export {};

@@ -1,0 +1,134 @@
+# The reviewer's readings for the second recheck of RD-234 at 190586723, 2026-12-24, in slot n. Playwright's Chromium, Firefox and WebKit, one at a time.
+
+#### ../probes/recheck-2.browser.test.ts.txt
+# Each line: the case | the focus after the press outside a list | in the item ; what the next Enter clicks ; focus events or, for "events", what a window listener hears: "^" in the bubble phase.
+# mx-list-button-item and mx-list-link-item gave the same readings in every line. One reading means that the three engines agree.
+# A text field, "field", has the focus before each press unless the case says otherwise. "mx-test-body" is no element. a and w are elements of the case, "item>host" is the item's native element.
+
+## a mouse
+mx-icon-button in a disabled mx-button-group | mx-test-body | field ; Enter: no click
+the same, the group is the element in actions | mx-test-body | field ; Enter: no click
+mx-button in a disabled mx-button-group | mx-test-body | field ; Enter: no click
+mx-switch-icon-button in a disabled mx-connected-button-group | mx-test-body | field ; Enter: no click
+mx-link-icon-button in a disabled mx-button-group | mx-test-body | field ; Enter: no click
+mx-icon-button, itself disabled, in a disabled mx-button-group | mx-test-body | field ; Enter: no click
+mx-icon-button in an enabled mx-button-group | a>host | a>host ; Enter: a
+mx-icon-button in a disabled fieldset | mx-test-body | field ; Enter: no click
+mx-fab in a disabled fieldset | mx-test-body | field ; Enter: no click
+mx-input-chip in a disabled fieldset | a>primary | a>primary ; Enter: a
+disabled mx-link-button | mx-test-body | field ; Enter: no click
+disabled mx-link-icon-button | mx-test-body | field ; Enter: no click
+disabled mx-switch-button | mx-test-body | field ; Enter: no click
+disabled mx-assist-chip | mx-test-body | field ; Enter: no click
+disabled mx-filter-chip in an mx-chip-set | mx-test-body | field ; Enter: no click
+disabled mx-fab | mx-test-body | field ; Enter: no click
+disabled mx-radio | mx-test-body | mx-test-body ; Enter: no click
+disabled mx-multiline-text-field | mx-test-body | field ; Enter: no click
+disabled button in a link with a disabled attribute | w | w ; Enter: w
+disabled button in a disabled fieldset with a tabindex | chromium w || firefox mx-test-body || webkit w | chromium w ; Enter: no click || firefox mx-test-body ; Enter: no click || webkit w ; Enter: no click
+disabled button in a focusable span with tabindex=-1 | w | w ; Enter: no click
+disabled button in an enabled mx-tooltip in a focusable span | w | w ; Enter: no click
+own mx-button | mx-test-body | field ; Enter: no click
+fieldset mx-button | mx-test-body | field ; Enter: no click
+own mx-switch-button | mx-test-body | field ; Enter: no click
+fieldset mx-switch-button | mx-test-body | field ; Enter: no click
+own mx-link-button | mx-test-body | field ; Enter: no click
+fieldset mx-link-button | a>host | a>host ; Enter: a
+own mx-link-icon-button | mx-test-body | field ; Enter: no click
+fieldset mx-link-icon-button | a>host | a>host ; Enter: a
+own mx-switch-icon-button | mx-test-body | field ; Enter: no click
+fieldset mx-switch-icon-button | mx-test-body | field ; Enter: no click
+own mx-split-button | mx-test-body | field ; Enter: no click
+fieldset mx-split-button | mx-test-body | field ; Enter: no click
+own mx-text-field | mx-test-body | field ; Enter: no click
+fieldset mx-text-field | mx-test-body | field ; Enter: no click
+own mx-multiline-text-field | mx-test-body | field ; Enter: no click
+fieldset mx-multiline-text-field | mx-test-body | field ; Enter: no click
+own mx-slider | mx-test-body | field ; Enter: no click
+fieldset mx-slider | mx-test-body | field ; Enter: no click
+own mx-select | mx-test-body | field ; Enter: no click
+fieldset mx-select | mx-test-body | field ; Enter: no click
+own mx-assist-chip | mx-test-body | field ; Enter: no click
+fieldset mx-assist-chip | a>host | a>host ; Enter: a
+own mx-suggestion-chip | mx-test-body | field ; Enter: no click
+fieldset mx-suggestion-chip | a>host | a>host ; Enter: a
+own mx-filter-chip | mx-test-body | field ; Enter: no click
+fieldset mx-filter-chip | a>host | a>host ; Enter: a
+own mx-checkbox | mx-test-body | mx-test-body ; Enter: no click
+fieldset mx-checkbox | mx-test-body | mx-test-body ; Enter: no click
+own mx-switch | mx-test-body | field ; Enter: no click
+fieldset mx-switch | mx-test-body | field ; Enter: no click
+link button second in a group, group disabled later | mx-test-body | field ; Enter: no click
+link button second in a group, itself disabled later | mx-test-body | field ; Enter: no click
+link button disabled later, then enabled | a>host | a>host ; Enter: a
+group disabled later, then enabled | a>host | a>host ; Enter: a
+enabled button in trail of a disabled mx-text-field, press on the field | mx-test-body | field ; Enter: no click
+disabled mx-link-button in trail of a disabled mx-text-field | mx-test-body | field ; Enter: no click
+enabled mx-link-button in trail of a disabled mx-text-field | a>host | chromium a>host ; Enter: a || firefox a>host ; Enter: no click || webkit a>host ; Enter: no click
+enabled mx-icon-button in trail of a disabled mx-text-field | a>host | chromium a>host ; Enter: a || firefox a>host ; Enter: no click || webkit a>host ; Enter: no click
+text beside a disabled mx-link-button | mx-test-body | mx-test-body ; Enter: no click
+gap of an enabled mx-button-group with a disabled button | mx-test-body | mx-test-body ; Enter: no click
+text in a toolbar with aria-disabled | mx-test-body | mx-test-body ; Enter: no click
+aria-disabled link with an enabled button in it | a | a ; Enter: a
+aria-disabled link without href, in a focusable span | w | w ; Enter: no click
+text in a span in an aria-disabled link with href | w | w ; Enter: w
+disabled button in a root that delegates to a hidden button | mx-test-body | mx-test-body ; Enter: no click
+disabled button in a root that delegates to a closed root | w>zz-closed | field ; Enter: no click
+disabled button in an open root that does not delegate | mx-test-body | field ; Enter: no click
+events disabled mx-link-button | chromium mx-test-body ; pointerdown pointerdown^ mousedown mousedown^ focusout@field(a) mouseup mouseup^ click || firefox mx-test-body ; pointerdown pointerdown^ mousedown mousedown^ focusout@field(null) mouseup mouseup^ click || webkit mx-test-body ; pointerdown pointerdown^ mousedown mousedown^ focusout@field(null) mouseup mouseup^ click | field ; Enter: no click ; pointerdown pointerdown^(cancelled) click
+events mx-button in a disabled group | chromium mx-test-body ; pointerdown pointerdown^ focusout@field(a) || firefox mx-test-body ; pointerdown pointerdown^ focusout@field(null) || webkit mx-test-body ; pointerdown pointerdown^ focusout@field(null) | field ; Enter: no click ; pointerdown pointerdown^(cancelled)
+item has the focus, enabled button | - | a ; Enter: a ; focusout@item(a) focusin@a(item)
+item has the focus, enabled mx-icon-button | - | a>host ; Enter: a ; focusout@item(a) focusin@a(item)
+item has the focus, disabled button | - | item>host ; Enter: item
+item has the focus, disabled button in a focusable span | - | w ; Enter: no click ; focusout@item(w) focusin@w(item)
+
+## a touch, Chromium, a tap by the DevTools protocol: only the lines that differ from the mouse in Chromium
+mx-list-button-item | gap of an enabled mx-button-group with a disabled button | mouse mx-test-body ; Enter: no click | touch field ; Enter: no click
+mx-list-button-item | item has the focus, disabled button in a focusable span | mouse w ; Enter: no click ; focusout@item(w) focusin@w(item) | touch w ; Enter: no click ; focusout@item(null) focusin@w(null)
+
+#### list-item-actions.browser.test.ts, all rows, each mutation of ../probes/recheck-2-mutations.txt alone: failed rows in Chromium / Firefox / WebKit, and each different row name once
+# "none" is the source of 190586723: 114 rows pass, and WebKit skips 4 of them, which are the rows of the access key.
+none: 0 / 0 / 0
+00-cancelled-whatever-takes-focus: 13 / 13 / 13 | should leave the focus to a button in trail of a disabled mx-text-field; should leave the focus to a link in a disabled form-associated element; should leave the focus to a checkbox in a disabled form-associated element; should leave the focus to a read-only textarea in a disabled form-associated element; and others
+01-list-without-ahref: 2 / 2 / 2 | should leave the focus to a link in a disabled form-associated element; should leave the focus to a link with a disabled attribute around a disabled button
+02-list-without-button: 1 / 1 / 1 | should leave the focus to a button in trail of a disabled mx-text-field
+03-list-without-input: 1 / 1 / 1 | should leave the focus to a checkbox in a disabled form-associated element
+04-list-without-select: 1 / 1 / 1 | should leave the focus to a select drawn as a list, on its disabled option
+05-list-without-textarea: 1 / 1 / 1 | should leave the focus to a read-only textarea in a disabled form-associated element
+06-list-without-summary: 1 / 1 / 1 | should leave the focus to a summary in a disabled form-associated element
+07-list-without-tabindex: 3 / 3 / 3 | should leave the focus to an element with tabindex="-1" in a disabled form-associated element; should leave the focus to a focusable span around a disabled button; should take the focus from the text field and not have it after a press on a disabled button in a disabled fieldset with a tabindex
+08-list-without-read-write: 1 / 1 / 1 | should leave the focus to an editable element in a disabled form-associated element
+09-list-without-delegating-root: 2 / 2 / 2 | should leave the focus to an mx-text-field with a disabled button in trail; should leave the focus to an input that a root around a disabled button delegates to through another root
+10-disabled-attribute-counted-again: 2 / 2 / 2 | should leave the focus to a link with a disabled attribute around a disabled button; should take the focus from the text field and not have it after a press on a disabled button in a disabled fieldset with a tabindex
+11-takesFocus-does-not-read-disabled: 7 / 7 / 7 | should move no focus on a press on a disabled native button; should move no focus on a press on a disabled mx-icon-button; should move no focus on a press on a disabled mx-input-chip; should move no focus on a press on an mx-icon-button in a disabled mx-button-group; and others
+12-not-inert-in-pointerdown: 1 / 2 / 1 | should not have the focus after a press on a disabled button in a span whose tabindex is empty; should take the focus from the text field and not have it after a press on a disabled button in a disabled fieldset with a tabindex
+13-inert-for-every-press: 2 / 2 / 2 | should have the focus after a press on its label
+14-whole-path: 9 / 9 / 9 | should move no focus on a press on a disabled native button; should move no focus on a press on a disabled mx-icon-button; should move no focus on a press on a disabled mx-input-chip; should move no focus on a press on an mx-icon-button in a disabled mx-button-group; and others
+15-no-Math-max: 1 / 1 / 1 | should leave the focus to nothing on a press on its label while it is disabled
+16-fieldset-something-disabled: 1 / 1 / 1 | should leave the focus to nothing on a press on a text in a disabled fieldset
+17-disabled-not-cancelled: 9 / 9 / 9 | should move no focus on a press on a disabled native button; should move no focus on a press on a disabled mx-icon-button; should move no focus on a press on a disabled mx-input-chip; should move no focus on a press on an mx-icon-button in a disabled mx-button-group; and others
+18-every-pointerdown-cancelled: 31 / 31 / 31 | should give the list the click of a press on an mx-split-button from its first button to its second one; should give the list the click of a press on an mx-split-button from its second button to its first one; should give the list the click of a press on an mx-input-chip from its first button to its second one; should give the list the click of a press on an mx-input-chip from its second button to its first one; and others
+19-never-inert: 5 / 6 / 5 | should not have the focus after a press in the gap of a split button; should not have the focus after a press on a disabled button in a span whose tabindex is empty; should leave the focus to nothing on a press on a text in a disabled fieldset; should not have the focus after a press on a text in an element that stops the events of the press; and others
+20-left-inert: 4 / 4 / 4 | should start no ripple on a press and on Enter on the action; should take the focus from focus() after a press in the gap of a split button
+21-inert-ends-in-microtask: 5 / 6 / 5 | should not have the focus after a press in the gap of a split button; should not have the focus after a press on a disabled button in a span whose tabindex is empty; should leave the focus to nothing on a press on a text in a disabled fieldset; should not have the focus after a press on a text in an element that stops the events of the press; and others
+22-mousedown-not-capture: 1 / 1 / 1 | should not have the focus after a press on a text in an element that stops the events of the press
+23-pointerdown-not-capture: 1 / 1 / 1 | should not have the focus after a press on a disabled button in an element that stops the events of the press
+24-given-click-any-target: 2 / 2 / 2 | should leave the click of such a press to the element in actions around the component
+25-space-mousedown-not-cancelled: 4 / 4 / 4 | should move no focus on a press in its trailing space; should move no focus on a press in its gap between the actions
+26-root-counted-whatever-in-it: 4 / 4 / 4 | should move no focus on a press on a disabled mx-input-chip; should move no focus on a press on an mx-icon-button in a disabled mx-button-group; should move no focus on a press on a disabled mx-link-button; should move no focus on a press on the first button of a disabled mx-split-button
+27-nested-root-not-looked-into: 1 / 1 / 1 | should leave the focus to an input that a root around a disabled button delegates to through another root
+28-disabled-link-not-disabled: 1 / 1 / 1 | should move no focus on a press on a disabled mx-link-button
+29-disabled-fieldset-tabindex-takes-none: 1 / 1 / 1 | should take the focus from the text field and not have it after a press on a disabled button in a disabled fieldset with a tabindex
+30-any-aria-disabled-is-disabled: 0 / 0 / 0
+31-disabled-link-with-href-takes-none: 0 / 0 / 0
+# Firefox's one row more in 12, 19 and 21 is the disabled fieldset with a tabindex. Firefox gives such a fieldset no focus, so there the item gets it when it isn't inert.
+
+#### the two mutations that no row fails, by the probe, in Chromium with a mouse: the source of 190586723 ==> mutated
+30-any-aria-disabled-is-disabled: text in a toolbar with aria-disabled | mx-test-body ==> field
+31-disabled-link-with-href-takes-none: text in a span in an aria-disabled link with href | w ==> field
+
+#### sizes, bytes of Brotli, "just size --json" on the tree of 190586723, with ListInteractiveItemCore.ts of 46a493889, which main has at the merge base 3621694307 too, of 92c68a249 and of 190586723
+list/list-button-item: 7773, 7902, 7933 | the second amendment +31, the whole unit +160
+list/list-link-item: 7978, 8102, 8177 | the second amendment +75, the whole unit +199
+complete: 56769, 56897, 56942 | the second amendment +45, the whole unit +173
+The other 55 rows are the same.

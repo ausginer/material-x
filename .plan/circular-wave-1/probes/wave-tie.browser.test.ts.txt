@@ -1,0 +1,88 @@
+// Copy to packages/material-x/tests/progress-indicator/wave-tie.browser.test.ts, and run from the root:
+//   MX_TEST_ENGINES=firefox aube exec -- vitest run --project 'browser/material-x*' tests/progress-indicator/wave-tie.browser.test.ts
+// Both tests end in an error, whose message is the reading.
+import { describe, it } from 'vitest';
+import { nextFrame } from '../browser.ts';
+import { animatesOf, createIndicator, pauseAt, read, svgOf, SIZE } from './circle.ts';
+
+const DP = SIZE / 48;
+const wait = (ms: number) => new Promise<void>((r) => { setTimeout(r, ms); });
+type I = ReturnType<typeof createIndicator>;
+const start = (a: SVGAnimateElement) => { try { return a.getStartTime(); } catch { return null; } };
+const times = (i: I) => { const [g, s] = animatesOf(i); return { grow: start(g), shrink: start(s), now: svgOf(i).getCurrentTime() }; };
+async function troughs(i: I) {
+  pauseAt(i, 2000);
+  const c = await read(i);
+  return [20, 60].map((a) => Number(((c.centre('active', a) ?? NaN) / DP).toFixed(2)));
+}
+const cases: Record<string, () => Promise<I>> = {
+  'created at 0.5 (control, wave)': async () => createIndicator({ value: '0.5', wavy: '' }),
+  'connected at 0.05, 0.5 in the same task': async () => { const i = createIndicator({ value: '0.05', wavy: '' }); i.setAttribute('value', '0.5'); return i; },
+  'connected at 0.05, 0.5 in a microtask': async () => { const i = createIndicator({ value: '0.05', wavy: '' }); await Promise.resolve(); i.setAttribute('value', '0.5'); return i; },
+  'connected at 0.05, 0.5 after 1 frame': async () => { const i = createIndicator({ value: '0.05', wavy: '' }); await nextFrame(); i.setAttribute('value', '0.5'); return i; },
+  'connected at 0.05, 0.5 after 2 frames': async () => { const i = createIndicator({ value: '0.05', wavy: '' }); await nextFrame(); await nextFrame(); i.setAttribute('value', '0.5'); return i; },
+  'connected at 0.05, 0.5 after 300 ms (control, wave)': async () => { const i = createIndicator({ value: '0.05', wavy: '' }); await wait(300); i.setAttribute('value', '0.5'); return i; },
+  'connected flat at 0.5, wavy in the same task': async () => { const i = createIndicator({ value: '0.5' }); i.setAttribute('wavy', ''); return i; },
+  'connected bare, value 0.5 then wavy in the same task': async () => { const i = createIndicator({}); i.setAttribute('value', '0.5'); i.setAttribute('wavy', ''); return i; },
+  'drawn at 0.5, 0.97 and 0.5 in one task': async () => { const i = createIndicator({ value: '0.5', wavy: '' }); await wait(300); i.setAttribute('value', '0.97'); i.setAttribute('value', '0.5'); return i; },
+  'drawn at 0.5, 0.05 in the same task as connection (flat expected)': async () => { const i = createIndicator({ value: '0.5', wavy: '' }); i.setAttribute('value', '0.05'); return i; },
+};
+describe('probe', () => {
+  it('end states', { timeout: 120000 }, async () => {
+    const out: string[] = [];
+    for (const [name, make] of Object.entries(cases)) {
+      for (let n = 0; n < 3; n++) {
+        const i = await make();
+        const t = times(i);
+        await wait(1200);
+        const first = await troughs(i);
+        i.setAttribute('value', name.includes('flat expected') ? '0.06' : '0.6');
+        await wait(800);
+        const later = await troughs(i);
+        out.push(name + ' | ' + JSON.stringify({ t, first, later }));
+        i.parentElement!.remove();
+      }
+    }
+    throw new Error('ENDSTATES\n' + out.join('\n') + '\nEND');
+  });
+  it('row sequence', { timeout: 400000 }, async () => {
+    const busy = (ms: number) => { const t = performance.now(); while (performance.now() - t < ms); };
+    const variants: Record<string, [number, () => void | Promise<void>, () => void]> = {
+      '2 frames, no stall': [2, () => {}, () => {}],
+      '2 frames, 60 ms stall before creation': [2, () => busy(60), () => {}],
+      '2 frames, 60 ms stall after creation': [2, () => {}, () => busy(60)],
+      '2 frames, 200 ms stall after creation': [2, () => {}, () => busy(200)],
+      '2 frames, idle 300 ms before': [2, () => wait(300), () => {}],
+      '2 frames, idle 300 ms before, 60 ms stall after': [2, () => wait(300), () => busy(60)],
+      '1 frame, no stall': [1, () => {}, () => {}],
+    };
+    const out: string[] = [];
+    for (const [name, [frames, before, after]] of Object.entries(variants)) {
+      const N = 100; let equal = 0; const now: number[] = []; const flat: unknown[] = [];
+      for (let n = 0; n < N; n++) {
+        await before();
+        const i = createIndicator({ value: '0.05', wavy: '' });
+        after();
+        for (let f = 0; f < frames; f++) await nextFrame();
+        i.setAttribute('value', '0.5');
+        const t = times(i);
+        now.push(Math.round(t.now * 1000));
+        if (t.grow === t.shrink) {
+          equal++;
+          if (flat.length < 3) {
+            // The row's own steps from here.
+            pauseAt(i, 2000);
+            const svg = svgOf(i); svg.pauseAnimations(); svg.setCurrentTime(animatesOf(i)[0].getStartTime() + 0.25);
+            const c = await read(i);
+            const r = [20, 60].map((a) => (c.centre('active', a) ?? NaN) / DP);
+            flat.push((r[0]! + r[1]!) / 2 - 19.190932464608766);
+          }
+        }
+        i.parentElement!.remove();
+      }
+      now.sort((a, b) => a - b);
+      out.push(name + ' | ' + JSON.stringify({ N, equal, min: now[0], p10: now[10], median: now[50], max: now[99], rowReads: flat }));
+    }
+    throw new Error('ROWSEQ\n' + out.join('\n') + '\nROWEND');
+  });
+});

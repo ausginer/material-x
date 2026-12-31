@@ -18,6 +18,7 @@ export function useMutationObserver(
   options?: MutationObserverInit,
   target: HTMLElement = host,
 ): void {
+  // oxlint-disable-next-line ydin/no-mutation-observer -- the hook itself, whose callers answer for what they observe
   const observer = new MutationObserver(callback);
 
   use(host, {

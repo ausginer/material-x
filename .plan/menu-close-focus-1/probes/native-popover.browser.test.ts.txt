@@ -1,0 +1,12 @@
+import { it } from 'vitest';
+import { server, userEvent } from 'vitest/browser';
+import { nextFrame } from './browser.ts';
+/* The same with a native popover and a native button in it, without the package. */
+const wait = async (ms: number) => await new Promise((r) => { setTimeout(r, ms); });
+const out = (n: string, v: unknown) => console.log('PROBE ' + server.browser + ' ' + n + ' | ' + JSON.stringify(v));
+const deep = () => { let e: Element | null = document.activeElement; while (e?.shadowRoot?.activeElement) e = e.shadowRoot.activeElement; return e ? e.localName + (e.id ? '#' + e.id : '') : null; };
+it('J3', async () => { for (const kind of ['own', 'passed on', 'fallback', 'own, in a page element', 'own, button outside the page element']) for (const how of ['Escape', 'hidePopover()']) {
+  const host = document.createElement('div'); document.body.append(host); const I = '<button id="a">One</button>'; const B = '<button id="b">b</button>'; const outside = kind.endsWith('outside the page element');
+  let root: ParentNode = host; if (kind === 'own') host.innerHTML = B + '<div popover id="m">' + I + '</div>'; else { host.innerHTML = (outside ? B : '') + '<x-w>' + (kind === 'passed on' ? I : '') + '</x-w>'; const r = host.querySelector('x-w')!.attachShadow({ mode: 'open' }); r.innerHTML = (outside ? '' : B) + '<div popover id="m">' + (kind.startsWith('own') ? I : '<slot>' + (kind === 'fallback' ? I : '') + '</slot>') + '</div>'; root = r; }
+  await nextFrame(); const m = root.querySelector<HTMLElement>('#m')!; const b = (outside ? host : root).querySelector<HTMLElement>('#b')!; const a = (kind === 'passed on' ? host : root).querySelector<HTMLElement>('#a')!; b.focus(); m.showPopover(); a.focus(); await wait(50); const during = deep(); if (how === 'Escape') await userEvent.keyboard('{Escape}'); else m.hidePopover(); await wait(200); out('J3 native popover, ' + kind + ', closed by ' + how, { during, open: m.matches(':popover-open'), focus: deep() }); host.remove();
+} }, 60000);

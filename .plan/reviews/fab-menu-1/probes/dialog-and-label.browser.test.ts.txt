@@ -1,0 +1,57 @@
+import { it } from 'vitest';
+import { server, userEvent } from 'vitest/browser';
+import '../../src/menu/menu.ts';
+import '../../src/fab/fab.ts';
+import '../../src/dialog/dialog.ts';
+import { clickCentre, nextFrame } from '../browser.ts';
+import { TAB } from '../focus-indicator.ts';
+import { deepActiveElement, frameAndTask } from '../tooltip/tooltip.fixtures.ts';
+import { CORNER, isOpen, markup, open, render, settle, setWindow } from './fab-menu.fixtures.ts';
+const out = (id: string, value: unknown) => { console.log('PROBE ' + server.browser + ' ' + id + ' ' + JSON.stringify(value)); };
+const act = () => { const e = deepActiveElement() as HTMLElement | null; return e ? e.localName + '.' + e.className + '#' + e.id : null; };
+const box = (e: Element) => { const r = e.getBoundingClientRect(); return [r.left, r.top, r.right, r.bottom].map((v) => Math.round(v)); };
+const D = '<dialog id="d"><button id="ok">OK</button></dialog>';
+const finish = async (d: HTMLDialogElement) => { await frameAndTask(); const during = act(); await new Promise((r) => { setTimeout(r, 600); }); await userEvent.keyboard('{Escape}'); await frameAndTask(); return { during, open: d.open, after: act() }; };
+it('Q1 fab menu', async () => {
+  for (const how of ['press', 'key', 'later'] as const) {
+    const parts = await render(markup() + D);
+    const d = document.querySelector('dialog')!;
+    const seen: string[] = [];
+    document.addEventListener('focusin', () => seen.push(String(act())), { once: false });
+    parts.items[0]!.addEventListener('click', () => { if (how === 'later') { setTimeout(() => d.showModal(), 20); } else { d.showModal(); } });
+    parts.fab.focus();
+    await userEvent.keyboard('{Enter}'); await nextFrame();
+    if (how === 'press') { await settle(parts); await clickCentre(parts.buttons[0]!); } else { await userEvent.keyboard(TAB); await userEvent.keyboard('{Enter}'); }
+    await new Promise((r) => { setTimeout(r, 60); });
+    out('Q1 ' + how, { ...(await finish(d)), seen: seen.slice(-6) });
+  }
+});
+it('Q2 mx-menu from an mx-fab and from a button', async () => {
+  for (const tag of ['mx-fab', 'button']) {
+    document.body.innerHTML = '<' + tag + ' id="b">b</' + tag + '><mx-menu><mx-menu-item id="i">a</mx-menu-item></mx-menu>' + D;
+    await nextFrame();
+    const b = document.querySelector<HTMLElement>('#b')!; const m = document.querySelector('mx-menu')!; const d = document.querySelector('dialog')!;
+    b.addEventListener('click', () => m.showPopover({ source: b }));
+    document.querySelector('#i')!.addEventListener('click', () => d.showModal());
+    b.focus(); await userEvent.keyboard('{Enter}'); await frameAndTask(); await userEvent.keyboard('{Enter}');
+    out('Q2 ' + tag, await finish(d));
+  }
+});
+it('Q3 a native popover with a button', async () => {
+  document.body.innerHTML = '<button id="b" popovertarget="p">b</button><div id="p" popover><button id="i" autofocus>a</button></div>' + D;
+  const d = document.querySelector('dialog')!;
+  document.querySelector('#i')!.addEventListener('click', () => d.showModal());
+  document.querySelector<HTMLElement>('#b')!.focus(); await userEvent.keyboard('{Enter}'); await frameAndTask(); await userEvent.keyboard('{Enter}');
+  out('Q3', await finish(d));
+});
+it('Q4 long label in a menu, and the FAB menu at 320', async () => {
+  await setWindow(320, 480);
+  const L = 'Share with everyone in the organization';
+  const parts = await render(markup('style="' + CORNER + '"', [L, 'Share']));
+  await open(parts);
+  const f = parts.buttons.map(box);
+  document.body.innerHTML = '<button id="b" style="anchor-name:--b">b</button><mx-menu style="position-anchor:--b"><mx-menu-item id="i">' + 'A very long label that is longer than the window is wide, and goes on' + '</mx-menu-item></mx-menu>';
+  await nextFrame();
+  const m = document.querySelector('mx-menu')!; m.showPopover(); await nextFrame();
+  out('Q4', { f, menu: box(m) });
+});

@@ -1,0 +1,568 @@
+probes/mutate.ts at 9bb394ad4, 2026-12-30, in a copy of the tree outside slot f. Each part has one engine and one mutation of the built style at a time.
+The rows are #1261's and B-6's that draw or compute a swatch. "forced colors" runs #1042's and #1057's, and "the focus ring" #1261's and PK10's.
+
+=== Chromium, first part: #1261's rows alone, because the filter missed B-6's. B-6's are in the author's record.
+
+## none (chromium)
+6 pass, 0 fail
+## the swatch's own color in the line (chromium)
+2 pass, 4 fail
+  - #1261: the line and the gap of each swatch should have the seed's darker or lighter color in the line and the panel's in the gap, all around, in each state in Home's bar in the light scheme
+  - #1261: the line and the gap of each swatch should have the seed's darker or lighter color in the line and the panel's in the gap, all around, in each state in the popover in the light scheme
+  - #1261: the line and the gap of each swatch should have the seed's darker or lighter color in the line and the panel's in the gap, all around, in each state in Home's bar in the dark scheme
+  - #1261: the line and the gap of each swatch should have the seed's darker or lighter color in the line and the panel's in the gap, all around, in each state in the popover in the dark scheme
+## black in both schemes (chromium)
+4 pass, 2 fail
+  - #1261: the line and the gap of each swatch should have the seed's darker or lighter color in the line and the panel's in the gap, all around, in each state in Home's bar in the dark scheme
+  - #1261: the line and the gap of each swatch should have the seed's darker or lighter color in the line and the panel's in the gap, all around, in each state in the popover in the dark scheme
+## the state layer over the line (chromium)
+2 pass, 4 fail
+  - #1261: the line and the gap of each swatch should have the seed's darker or lighter color in the line and the panel's in the gap, all around, in each state in Home's bar in the light scheme
+  - #1261: the line and the gap of each swatch should have the seed's darker or lighter color in the line and the panel's in the gap, all around, in each state in the popover in the light scheme
+  - #1261: the line and the gap of each swatch should have the seed's darker or lighter color in the line and the panel's in the gap, all around, in each state in Home's bar in the dark scheme
+  - #1261: the line and the gap of each swatch should have the seed's darker or lighter color in the line and the panel's in the gap, all around, in each state in the popover in the dark scheme
+## no gap (chromium)
+2 pass, 4 fail
+  - #1261: the line and the gap of each swatch should have the seed's darker or lighter color in the line and the panel's in the gap, all around, in each state in Home's bar in the light scheme
+  - #1261: the line and the gap of each swatch should have the seed's darker or lighter color in the line and the panel's in the gap, all around, in each state in the popover in the light scheme
+  - #1261: the line and the gap of each swatch should have the seed's darker or lighter color in the line and the panel's in the gap, all around, in each state in Home's bar in the dark scheme
+  - #1261: the line and the gap of each swatch should have the seed's darker or lighter color in the line and the panel's in the gap, all around, in each state in the popover in the dark scheme
+## the line 3px larger than the shape (chromium)
+2 pass, 4 fail
+  - #1261: the line and the gap of each swatch should have the seed's darker or lighter color in the line and the panel's in the gap, all around, in each state in Home's bar in the light scheme
+  - #1261: the line and the gap of each swatch should have the seed's darker or lighter color in the line and the panel's in the gap, all around, in each state in the popover in the light scheme
+  - #1261: the line and the gap of each swatch should have the seed's darker or lighter color in the line and the panel's in the gap, all around, in each state in Home's bar in the dark scheme
+  - #1261: the line and the gap of each swatch should have the seed's darker or lighter color in the line and the panel's in the gap, all around, in each state in the popover in the dark scheme
+## the gap without the shape's turn (chromium)
+2 pass, 4 fail
+  - #1261: the line and the gap of each swatch should have the seed's darker or lighter color in the line and the panel's in the gap, all around, in each state in Home's bar in the light scheme
+  - #1261: the line and the gap of each swatch should have the seed's darker or lighter color in the line and the panel's in the gap, all around, in each state in the popover in the light scheme
+  - #1261: the line and the gap of each swatch should have the seed's darker or lighter color in the line and the panel's in the gap, all around, in each state in Home's bar in the dark scheme
+  - #1261: the line and the gap of each swatch should have the seed's darker or lighter color in the line and the panel's in the gap, all around, in each state in the popover in the dark scheme
+## the gap sized and not scaled (chromium)
+2 pass, 4 fail
+  - #1261: the line and the gap of each swatch should have the seed's darker or lighter color in the line and the panel's in the gap, all around, in each state in Home's bar in the light scheme
+  - #1261: the line and the gap of each swatch should have the seed's darker or lighter color in the line and the panel's in the gap, all around, in each state in the popover in the light scheme
+  - #1261: the line and the gap of each swatch should have the seed's darker or lighter color in the line and the panel's in the gap, all around, in each state in Home's bar in the dark scheme
+  - #1261: the line and the gap of each swatch should have the seed's darker or lighter color in the line and the panel's in the gap, all around, in each state in the popover in the dark scheme
+
+=== Chromium, second part
+
+## none (chromium), run on its own before this part
+26 pass, 0 fail
+
+## a gap of 1px: the middle 5px smaller (chromium), run on its own before this part
+18 pass, 8 fail: #1261's four rows of the states, and B-6's rows of the line of material-x and drag, light and dark
+
+## no stacking context (chromium)
+24 pass, 2 fail
+  - #1261: the line and the gap of each swatch should have the seed's darker or lighter color in the line and the panel's in the gap, all around, in each state in Home's bar in the light scheme
+      AssertionError: expected [ …(28) ] to deeply equal []
+  - #1261: the line and the gap of each swatch should have the seed's darker or lighter color in the line and the panel's in the gap, all around, in each state in Home's bar in the dark scheme
+      AssertionError: expected [ …(28) ] to deeply equal []
+## a gap of 3px: the middle 9px smaller (chromium)
+22 pass, 4 fail
+  - B-6: the swatches should draw the line and the gap of each swatch of box-quad inside the shape in the light scheme
+      AssertionError: expected [ { regions: 4, …(7) }, …(3) ] to deeply equal []
+  - B-6: the swatches should draw the line and the gap of each swatch of box-quad inside the shape in the dark scheme
+      AssertionError: expected [ { regions: 4, …(7) }, …(3) ] to deeply equal []
+  - B-6: the swatches should draw the line and the gap of each swatch of drag inside the shape in the light scheme
+      AssertionError: expected [ { regions: 4, …(7) }, …(3) ] to deeply equal []
+  - B-6: the swatches should draw the line and the gap of each swatch of drag inside the shape in the dark scheme
+      AssertionError: expected [ { regions: 4, …(7) }, …(3) ] to deeply equal []
+## a line of 1px and a gap of 2.5px (chromium)
+18 pass, 8 fail
+  - #1261: the line and the gap of each swatch should have the seed's darker or lighter color in the line and the panel's in the gap, all around, in each state in Home's bar in the light scheme
+      AssertionError: expected [ …(28) ] to deeply equal []
+  - #1261: the line and the gap of each swatch should have the seed's darker or lighter color in the line and the panel's in the gap, all around, in each state in the popover in the light scheme
+      AssertionError: expected [ …(28) ] to deeply equal []
+  - #1261: the line and the gap of each swatch should have the seed's darker or lighter color in the line and the panel's in the gap, all around, in each state in Home's bar in the dark scheme
+      AssertionError: expected [ …(28) ] to deeply equal []
+  - #1261: the line and the gap of each swatch should have the seed's darker or lighter color in the line and the panel's in the gap, all around, in each state in the popover in the dark scheme
+      AssertionError: expected [ …(28) ] to deeply equal []
+  - B-6: the swatches should draw the line and the gap of each swatch of material-x inside the shape in the light scheme
+      AssertionError: expected [ { regions: 4, …(7) }, …(3) ] to deeply equal []
+  - B-6: the swatches should draw the line and the gap of each swatch of material-x inside the shape in the dark scheme
+      AssertionError: expected [ { regions: 4, …(7) }, …(3) ] to deeply equal []
+  - B-6: the swatches should draw the line and the gap of each swatch of drag inside the shape in the light scheme
+      AssertionError: expected [ { regions: 4, …(7) }, …(3) ] to deeply equal []
+  - B-6: the swatches should draw the line and the gap of each swatch of drag inside the shape in the dark scheme
+      AssertionError: expected [ { regions: 4, …(7) }, …(3) ] to deeply equal []
+## a line of 2px and a gap of 1.5px (chromium)
+22 pass, 4 fail
+  - B-6: the swatches should draw the line and the gap of each swatch of box-quad inside the shape in the light scheme
+      AssertionError: expected [ { regions: 4, …(7) }, …(3) ] to deeply equal []
+  - B-6: the swatches should draw the line and the gap of each swatch of box-quad inside the shape in the dark scheme
+      AssertionError: expected [ { regions: 4, …(7) }, …(3) ] to deeply equal []
+  - B-6: the swatches should draw the line and the gap of each swatch of drag inside the shape in the light scheme
+      AssertionError: expected [ { regions: 4, …(7) }, …(3) ] to deeply equal []
+  - B-6: the swatches should draw the line and the gap of each swatch of drag inside the shape in the dark scheme
+      AssertionError: expected [ { regions: 4, …(7) }, …(3) ] to deeply equal []
+## the middle in the color of the line (chromium)
+22 pass, 4 fail
+  - B-6: the swatches should paint each swatch of material-x in the project's color
+      AssertionError: expected { green: 'rgb(85, 139, 1)', …(3) } to deeply equal { green: 'rgb(99, 160, 2)', …(3) }
+  - B-6: the swatches should paint each swatch of box-quad in the project's color
+      AssertionError: expected { green: 'rgb(0, 129, 209)', …(3) } to deeply equal { green: 'rgb(0, 149, 240)', …(3) }
+  - B-6: the swatches should paint each swatch of drag in the project's color
+      AssertionError: expected { green: 'rgb(184, 85, 185)', …(3) } to deeply equal { green: 'rgb(212, 99, 213)', …(3) }
+  - B-6: the swatches should paint each swatch of core in the project's color
+      AssertionError: expected { green: 'rgb(197, 96, 0)', …(3) } to deeply equal { green: 'rgb(227, 112, 0)', …(3) }
+## the line and the gap keep their colors in forced colors (chromium)
+18 pass, 0 fail
+## the focus ring over the line (chromium)
+8 pass, 4 fail
+  - #1261: the line and the gap of each swatch should have the seed's darker or lighter color in the line and the panel's in the gap, all around, in each state in Home's bar in the light scheme
+      AssertionError: expected [ …(4) ] to deeply equal []
+  - #1261: the line and the gap of each swatch should have the seed's darker or lighter color in the line and the panel's in the gap, all around, in each state in the popover in the light scheme
+      AssertionError: expected [ …(4) ] to deeply equal []
+  - #1261: the line and the gap of each swatch should have the seed's darker or lighter color in the line and the panel's in the gap, all around, in each state in Home's bar in the dark scheme
+      AssertionError: expected [ …(4) ] to deeply equal []
+  - #1261: the line and the gap of each swatch should have the seed's darker or lighter color in the line and the panel's in the gap, all around, in each state in the popover in the dark scheme
+      AssertionError: expected [ …(4) ] to deeply equal []
+## the gap turns without a transition (chromium)
+26 pass, 0 fail
+
+=== Firefox
+
+## none (firefox)
+26 pass, 0 fail
+## the swatch's own color in the line (firefox)
+14 pass, 12 fail
+  - #1261: the line and the gap of each swatch should have the seed's darker or lighter color in the line and the panel's in the gap, all around, in each state in Home's bar in the light scheme
+      AssertionError: expected [ …(28) ] to deeply equal []
+  - #1261: the line and the gap of each swatch should have the seed's darker or lighter color in the line and the panel's in the gap, all around, in each state in the popover in the light scheme
+      AssertionError: expected [ …(28) ] to deeply equal []
+  - #1261: the line and the gap of each swatch should have the seed's darker or lighter color in the line and the panel's in the gap, all around, in each state in Home's bar in the dark scheme
+      AssertionError: expected [ …(28) ] to deeply equal []
+  - #1261: the line and the gap of each swatch should have the seed's darker or lighter color in the line and the panel's in the gap, all around, in each state in the popover in the dark scheme
+      AssertionError: expected [ …(28) ] to deeply equal []
+  - B-6: the swatches should draw the line and the gap of each swatch of material-x inside the shape in the light scheme
+      AssertionError: expected [ { regions: 4, …(7) }, …(3) ] to deeply equal []
+  - B-6: the swatches should draw the line and the gap of each swatch of material-x inside the shape in the dark scheme
+      AssertionError: expected [ { regions: 4, …(7) }, …(3) ] to deeply equal []
+  - B-6: the swatches should draw the line and the gap of each swatch of box-quad inside the shape in the light scheme
+      AssertionError: expected [ { regions: 4, …(7) }, …(3) ] to deeply equal []
+  - B-6: the swatches should draw the line and the gap of each swatch of box-quad inside the shape in the dark scheme
+      AssertionError: expected [ { regions: 4, …(7) }, …(3) ] to deeply equal []
+  - B-6: the swatches should draw the line and the gap of each swatch of drag inside the shape in the light scheme
+      AssertionError: expected [ { regions: 4, …(7) }, …(3) ] to deeply equal []
+  - B-6: the swatches should draw the line and the gap of each swatch of drag inside the shape in the dark scheme
+      AssertionError: expected [ { regions: 4, …(7) }, …(3) ] to deeply equal []
+  - B-6: the swatches should draw the line and the gap of each swatch of core inside the shape in the light scheme
+      AssertionError: expected [ { regions: 4, …(7) }, …(3) ] to deeply equal []
+  - B-6: the swatches should draw the line and the gap of each swatch of core inside the shape in the dark scheme
+      AssertionError: expected [ { regions: 4, …(7) }, …(3) ] to deeply equal []
+## black in both schemes (firefox)
+20 pass, 6 fail
+  - #1261: the line and the gap of each swatch should have the seed's darker or lighter color in the line and the panel's in the gap, all around, in each state in Home's bar in the dark scheme
+      AssertionError: expected [ …(28) ] to deeply equal []
+  - #1261: the line and the gap of each swatch should have the seed's darker or lighter color in the line and the panel's in the gap, all around, in each state in the popover in the dark scheme
+      AssertionError: expected [ …(28) ] to deeply equal []
+  - B-6: the swatches should draw the line and the gap of each swatch of material-x inside the shape in the dark scheme
+      AssertionError: expected [ { regions: 4, …(7) }, …(3) ] to deeply equal []
+  - B-6: the swatches should draw the line and the gap of each swatch of box-quad inside the shape in the dark scheme
+      AssertionError: expected [ { regions: 4, …(7) }, …(3) ] to deeply equal []
+  - B-6: the swatches should draw the line and the gap of each swatch of drag inside the shape in the dark scheme
+      AssertionError: expected [ { regions: 4, …(7) }, …(3) ] to deeply equal []
+  - B-6: the swatches should draw the line and the gap of each swatch of core inside the shape in the dark scheme
+      AssertionError: expected [ { regions: 4, …(7) }, …(3) ] to deeply equal []
+## the state layer over the line (firefox)
+22 pass, 4 fail
+  - #1261: the line and the gap of each swatch should have the seed's darker or lighter color in the line and the panel's in the gap, all around, in each state in Home's bar in the light scheme
+      AssertionError: expected [ …(20) ] to deeply equal []
+  - #1261: the line and the gap of each swatch should have the seed's darker or lighter color in the line and the panel's in the gap, all around, in each state in the popover in the light scheme
+      AssertionError: expected [ …(20) ] to deeply equal []
+  - #1261: the line and the gap of each swatch should have the seed's darker or lighter color in the line and the panel's in the gap, all around, in each state in Home's bar in the dark scheme
+      AssertionError: expected [ …(20) ] to deeply equal []
+  - #1261: the line and the gap of each swatch should have the seed's darker or lighter color in the line and the panel's in the gap, all around, in each state in the popover in the dark scheme
+      AssertionError: expected [ …(20) ] to deeply equal []
+## no gap (firefox)
+14 pass, 12 fail
+  - #1261: the line and the gap of each swatch should have the seed's darker or lighter color in the line and the panel's in the gap, all around, in each state in Home's bar in the light scheme
+      AssertionError: expected [ …(28) ] to deeply equal []
+  - #1261: the line and the gap of each swatch should have the seed's darker or lighter color in the line and the panel's in the gap, all around, in each state in the popover in the light scheme
+      AssertionError: expected [ …(28) ] to deeply equal []
+  - #1261: the line and the gap of each swatch should have the seed's darker or lighter color in the line and the panel's in the gap, all around, in each state in Home's bar in the dark scheme
+      AssertionError: expected [ …(28) ] to deeply equal []
+  - #1261: the line and the gap of each swatch should have the seed's darker or lighter color in the line and the panel's in the gap, all around, in each state in the popover in the dark scheme
+      AssertionError: expected [ …(28) ] to deeply equal []
+  - B-6: the swatches should draw the line and the gap of each swatch of material-x inside the shape in the light scheme
+      AssertionError: expected [ { regions: 2, …(7) }, …(3) ] to deeply equal []
+  - B-6: the swatches should draw the line and the gap of each swatch of material-x inside the shape in the dark scheme
+      AssertionError: expected [ { regions: 2, …(7) }, …(3) ] to deeply equal []
+  - B-6: the swatches should draw the line and the gap of each swatch of box-quad inside the shape in the light scheme
+      AssertionError: expected [ { regions: 2, …(7) }, …(3) ] to deeply equal []
+  - B-6: the swatches should draw the line and the gap of each swatch of box-quad inside the shape in the dark scheme
+      AssertionError: expected [ { regions: 2, …(7) }, …(3) ] to deeply equal []
+  - B-6: the swatches should draw the line and the gap of each swatch of drag inside the shape in the light scheme
+      AssertionError: expected [ { regions: 2, …(7) }, …(3) ] to deeply equal []
+  - B-6: the swatches should draw the line and the gap of each swatch of drag inside the shape in the dark scheme
+      AssertionError: expected [ { regions: 2, …(7) }, …(3) ] to deeply equal []
+  - B-6: the swatches should draw the line and the gap of each swatch of core inside the shape in the light scheme
+      AssertionError: expected [ { regions: 2, …(7) }, …(3) ] to deeply equal []
+  - B-6: the swatches should draw the line and the gap of each swatch of core inside the shape in the dark scheme
+      AssertionError: expected [ { regions: 2, …(7) }, …(3) ] to deeply equal []
+## the line 3px larger than the shape (firefox)
+14 pass, 12 fail
+  - #1261: the line and the gap of each swatch should have the seed's darker or lighter color in the line and the panel's in the gap, all around, in each state in Home's bar in the light scheme
+      AssertionError: expected [ …(28) ] to deeply equal []
+  - #1261: the line and the gap of each swatch should have the seed's darker or lighter color in the line and the panel's in the gap, all around, in each state in the popover in the light scheme
+      AssertionError: expected [ …(28) ] to deeply equal []
+  - #1261: the line and the gap of each swatch should have the seed's darker or lighter color in the line and the panel's in the gap, all around, in each state in Home's bar in the dark scheme
+      AssertionError: expected [ …(28) ] to deeply equal []
+  - #1261: the line and the gap of each swatch should have the seed's darker or lighter color in the line and the panel's in the gap, all around, in each state in the popover in the dark scheme
+      AssertionError: expected [ …(28) ] to deeply equal []
+  - B-6: the swatches should draw the line and the gap of each swatch of material-x inside the shape in the light scheme
+      AssertionError: expected [ { regions: 4, …(7) }, …(3) ] to deeply equal []
+  - B-6: the swatches should draw the line and the gap of each swatch of material-x inside the shape in the dark scheme
+      AssertionError: expected [ { regions: 4, …(7) }, …(3) ] to deeply equal []
+  - B-6: the swatches should draw the line and the gap of each swatch of box-quad inside the shape in the light scheme
+      AssertionError: expected [ { regions: 4, …(7) }, …(3) ] to deeply equal []
+  - B-6: the swatches should draw the line and the gap of each swatch of box-quad inside the shape in the dark scheme
+      AssertionError: expected [ { regions: 4, …(7) }, …(3) ] to deeply equal []
+  - B-6: the swatches should draw the line and the gap of each swatch of drag inside the shape in the light scheme
+      AssertionError: expected [ { regions: 4, …(7) }, …(3) ] to deeply equal []
+  - B-6: the swatches should draw the line and the gap of each swatch of drag inside the shape in the dark scheme
+      AssertionError: expected [ { regions: 4, …(7) }, …(3) ] to deeply equal []
+  - B-6: the swatches should draw the line and the gap of each swatch of core inside the shape in the light scheme
+      AssertionError: expected [ { regions: 4, …(7) }, …(3) ] to deeply equal []
+  - B-6: the swatches should draw the line and the gap of each swatch of core inside the shape in the dark scheme
+      AssertionError: expected [ { regions: 4, …(7) }, …(3) ] to deeply equal []
+## the gap without the shape's turn (firefox)
+20 pass, 6 fail
+  - #1261: the line and the gap of each swatch should have the seed's darker or lighter color in the line and the panel's in the gap, all around, in each state in Home's bar in the light scheme
+      AssertionError: expected [ …(16) ] to deeply equal []
+  - #1261: the line and the gap of each swatch should have the seed's darker or lighter color in the line and the panel's in the gap, all around, in each state in the popover in the light scheme
+      AssertionError: expected [ …(16) ] to deeply equal []
+  - #1261: the line and the gap of each swatch should have the seed's darker or lighter color in the line and the panel's in the gap, all around, in each state in Home's bar in the dark scheme
+      AssertionError: expected [ …(16) ] to deeply equal []
+  - #1261: the line and the gap of each swatch should have the seed's darker or lighter color in the line and the panel's in the gap, all around, in each state in the popover in the dark scheme
+      AssertionError: expected [ …(16) ] to deeply equal []
+  - B-6: the swatches should draw the line and the gap of each swatch of material-x inside the shape in the light scheme
+      AssertionError: expected [ { regions: 4, …(7) } ] to deeply equal []
+  - B-6: the swatches should draw the line and the gap of each swatch of material-x inside the shape in the dark scheme
+      AssertionError: expected [ { regions: 4, …(7) } ] to deeply equal []
+## the gap sized and not scaled (firefox)
+14 pass, 12 fail
+  - #1261: the line and the gap of each swatch should have the seed's darker or lighter color in the line and the panel's in the gap, all around, in each state in Home's bar in the light scheme
+      AssertionError: expected [ …(28) ] to deeply equal []
+  - #1261: the line and the gap of each swatch should have the seed's darker or lighter color in the line and the panel's in the gap, all around, in each state in the popover in the light scheme
+      AssertionError: expected [ …(28) ] to deeply equal []
+  - #1261: the line and the gap of each swatch should have the seed's darker or lighter color in the line and the panel's in the gap, all around, in each state in Home's bar in the dark scheme
+      AssertionError: expected [ …(28) ] to deeply equal []
+  - #1261: the line and the gap of each swatch should have the seed's darker or lighter color in the line and the panel's in the gap, all around, in each state in the popover in the dark scheme
+      AssertionError: expected [ …(28) ] to deeply equal []
+  - B-6: the swatches should draw the line and the gap of each swatch of material-x inside the shape in the light scheme
+      AssertionError: expected [ { regions: 4, …(7) }, …(3) ] to deeply equal []
+  - B-6: the swatches should draw the line and the gap of each swatch of material-x inside the shape in the dark scheme
+      AssertionError: expected [ { regions: 4, …(7) }, …(3) ] to deeply equal []
+  - B-6: the swatches should draw the line and the gap of each swatch of box-quad inside the shape in the light scheme
+      AssertionError: expected [ { regions: 4, …(7) }, …(3) ] to deeply equal []
+  - B-6: the swatches should draw the line and the gap of each swatch of box-quad inside the shape in the dark scheme
+      AssertionError: expected [ { regions: 4, …(7) }, …(3) ] to deeply equal []
+  - B-6: the swatches should draw the line and the gap of each swatch of drag inside the shape in the light scheme
+      AssertionError: expected [ { regions: 4, …(7) }, …(3) ] to deeply equal []
+  - B-6: the swatches should draw the line and the gap of each swatch of drag inside the shape in the dark scheme
+      AssertionError: expected [ { regions: 4, …(7) }, …(3) ] to deeply equal []
+  - B-6: the swatches should draw the line and the gap of each swatch of core inside the shape in the light scheme
+      AssertionError: expected [ { regions: 4, …(7) }, …(3) ] to deeply equal []
+  - B-6: the swatches should draw the line and the gap of each swatch of core inside the shape in the dark scheme
+      AssertionError: expected [ { regions: 4, …(7) }, …(3) ] to deeply equal []
+## no stacking context (firefox)
+24 pass, 2 fail
+  - #1261: the line and the gap of each swatch should have the seed's darker or lighter color in the line and the panel's in the gap, all around, in each state in Home's bar in the light scheme
+      AssertionError: expected [ …(28) ] to deeply equal []
+  - #1261: the line and the gap of each swatch should have the seed's darker or lighter color in the line and the panel's in the gap, all around, in each state in Home's bar in the dark scheme
+      AssertionError: expected [ …(28) ] to deeply equal []
+## a gap of 1px: the middle 5px smaller (firefox)
+18 pass, 8 fail
+  - #1261: the line and the gap of each swatch should have the seed's darker or lighter color in the line and the panel's in the gap, all around, in each state in Home's bar in the light scheme
+      AssertionError: expected [ …(28) ] to deeply equal []
+  - #1261: the line and the gap of each swatch should have the seed's darker or lighter color in the line and the panel's in the gap, all around, in each state in the popover in the light scheme
+      AssertionError: expected [ …(28) ] to deeply equal []
+  - #1261: the line and the gap of each swatch should have the seed's darker or lighter color in the line and the panel's in the gap, all around, in each state in Home's bar in the dark scheme
+      AssertionError: expected [ …(28) ] to deeply equal []
+  - #1261: the line and the gap of each swatch should have the seed's darker or lighter color in the line and the panel's in the gap, all around, in each state in the popover in the dark scheme
+      AssertionError: expected [ …(28) ] to deeply equal []
+  - B-6: the swatches should draw the line and the gap of each swatch of material-x inside the shape in the light scheme
+      AssertionError: expected [ { regions: 4, …(7) }, …(3) ] to deeply equal []
+  - B-6: the swatches should draw the line and the gap of each swatch of material-x inside the shape in the dark scheme
+      AssertionError: expected [ { regions: 4, …(7) }, …(3) ] to deeply equal []
+  - B-6: the swatches should draw the line and the gap of each swatch of drag inside the shape in the light scheme
+      AssertionError: expected [ { regions: 4, …(7) }, …(3) ] to deeply equal []
+  - B-6: the swatches should draw the line and the gap of each swatch of drag inside the shape in the dark scheme
+      AssertionError: expected [ { regions: 4, …(7) }, …(3) ] to deeply equal []
+## a gap of 3px: the middle 9px smaller (firefox)
+22 pass, 4 fail
+  - B-6: the swatches should draw the line and the gap of each swatch of box-quad inside the shape in the light scheme
+      AssertionError: expected [ { regions: 4, …(7) }, …(3) ] to deeply equal []
+  - B-6: the swatches should draw the line and the gap of each swatch of box-quad inside the shape in the dark scheme
+      AssertionError: expected [ { regions: 4, …(7) }, …(3) ] to deeply equal []
+  - B-6: the swatches should draw the line and the gap of each swatch of drag inside the shape in the light scheme
+      AssertionError: expected [ { regions: 4, …(7) }, …(3) ] to deeply equal []
+  - B-6: the swatches should draw the line and the gap of each swatch of drag inside the shape in the dark scheme
+      AssertionError: expected [ { regions: 4, …(7) }, …(3) ] to deeply equal []
+## a line of 1px and a gap of 2.5px (firefox)
+18 pass, 8 fail
+  - #1261: the line and the gap of each swatch should have the seed's darker or lighter color in the line and the panel's in the gap, all around, in each state in Home's bar in the light scheme
+      AssertionError: expected [ …(28) ] to deeply equal []
+  - #1261: the line and the gap of each swatch should have the seed's darker or lighter color in the line and the panel's in the gap, all around, in each state in the popover in the light scheme
+      AssertionError: expected [ …(28) ] to deeply equal []
+  - #1261: the line and the gap of each swatch should have the seed's darker or lighter color in the line and the panel's in the gap, all around, in each state in Home's bar in the dark scheme
+      AssertionError: expected [ …(28) ] to deeply equal []
+  - #1261: the line and the gap of each swatch should have the seed's darker or lighter color in the line and the panel's in the gap, all around, in each state in the popover in the dark scheme
+      AssertionError: expected [ …(28) ] to deeply equal []
+  - B-6: the swatches should draw the line and the gap of each swatch of material-x inside the shape in the light scheme
+      AssertionError: expected [ { regions: 4, …(7) }, …(3) ] to deeply equal []
+  - B-6: the swatches should draw the line and the gap of each swatch of material-x inside the shape in the dark scheme
+      AssertionError: expected [ { regions: 4, …(7) }, …(3) ] to deeply equal []
+  - B-6: the swatches should draw the line and the gap of each swatch of drag inside the shape in the light scheme
+      AssertionError: expected [ { regions: 4, …(7) }, …(3) ] to deeply equal []
+  - B-6: the swatches should draw the line and the gap of each swatch of drag inside the shape in the dark scheme
+      AssertionError: expected [ { regions: 4, …(7) }, …(3) ] to deeply equal []
+## a line of 2px and a gap of 1.5px (firefox)
+22 pass, 4 fail
+  - B-6: the swatches should draw the line and the gap of each swatch of box-quad inside the shape in the light scheme
+      AssertionError: expected [ { regions: 4, …(7) }, …(3) ] to deeply equal []
+  - B-6: the swatches should draw the line and the gap of each swatch of box-quad inside the shape in the dark scheme
+      AssertionError: expected [ { regions: 4, …(7) }, …(3) ] to deeply equal []
+  - B-6: the swatches should draw the line and the gap of each swatch of drag inside the shape in the light scheme
+      AssertionError: expected [ { regions: 4, …(7) }, …(3) ] to deeply equal []
+  - B-6: the swatches should draw the line and the gap of each swatch of drag inside the shape in the dark scheme
+      AssertionError: expected [ { regions: 4, …(7) }, …(3) ] to deeply equal []
+## the middle in the color of the line (firefox)
+22 pass, 4 fail
+  - B-6: the swatches should paint each swatch of material-x in the project's color
+      AssertionError: expected { green: 'rgb(85, 139, 1)', …(3) } to deeply equal { green: 'rgb(99, 160, 2)', …(3) }
+  - B-6: the swatches should paint each swatch of box-quad in the project's color
+      AssertionError: expected { green: 'rgb(0, 129, 209)', …(3) } to deeply equal { green: 'rgb(0, 149, 240)', …(3) }
+  - B-6: the swatches should paint each swatch of drag in the project's color
+      AssertionError: expected { green: 'rgb(184, 85, 185)', …(3) } to deeply equal { green: 'rgb(212, 99, 213)', …(3) }
+  - B-6: the swatches should paint each swatch of core in the project's color
+      AssertionError: expected { green: 'rgb(197, 96, 0)', …(3) } to deeply equal { green: 'rgb(227, 112, 0)', …(3) }
+## the line and the gap keep their colors in forced colors (firefox)
+18 pass, 0 fail
+## the focus ring over the line (firefox)
+8 pass, 4 fail
+  - #1261: the line and the gap of each swatch should have the seed's darker or lighter color in the line and the panel's in the gap, all around, in each state in Home's bar in the light scheme
+      AssertionError: expected [ …(4) ] to deeply equal []
+  - #1261: the line and the gap of each swatch should have the seed's darker or lighter color in the line and the panel's in the gap, all around, in each state in the popover in the light scheme
+      AssertionError: expected [ …(4) ] to deeply equal []
+  - #1261: the line and the gap of each swatch should have the seed's darker or lighter color in the line and the panel's in the gap, all around, in each state in Home's bar in the dark scheme
+      AssertionError: expected [ …(4) ] to deeply equal []
+  - #1261: the line and the gap of each swatch should have the seed's darker or lighter color in the line and the panel's in the gap, all around, in each state in the popover in the dark scheme
+      AssertionError: expected [ …(4) ] to deeply equal []
+## the gap turns without a transition (firefox)
+26 pass, 0 fail
+
+=== WebKit. The unmutated run's one failure is a timeout of Playwright's hover on the busy machine. The row passes in the full run, and in 3 of 3 runs of its group on its own.
+
+## none (webkit)
+25 pass, 1 fail
+  - #1261: the line and the gap of each swatch should have the seed's darker or lighter color in the line and the panel's in the gap, all around, in each state in Home's bar in the light scheme
+      locator.hover: Timeout 30000ms exceeded.
+## the swatch's own color in the line (webkit)
+14 pass, 12 fail
+  - #1261: the line and the gap of each swatch should have the seed's darker or lighter color in the line and the panel's in the gap, all around, in each state in Home's bar in the light scheme
+      AssertionError: expected [ …(28) ] to deeply equal []
+  - #1261: the line and the gap of each swatch should have the seed's darker or lighter color in the line and the panel's in the gap, all around, in each state in the popover in the light scheme
+      AssertionError: expected [ …(28) ] to deeply equal []
+  - #1261: the line and the gap of each swatch should have the seed's darker or lighter color in the line and the panel's in the gap, all around, in each state in Home's bar in the dark scheme
+      AssertionError: expected [ …(28) ] to deeply equal []
+  - #1261: the line and the gap of each swatch should have the seed's darker or lighter color in the line and the panel's in the gap, all around, in each state in the popover in the dark scheme
+      AssertionError: expected [ …(28) ] to deeply equal []
+  - B-6: the swatches should draw the line and the gap of each swatch of material-x inside the shape in the light scheme
+      AssertionError: expected [ { regions: 4, …(7) }, …(3) ] to deeply equal []
+  - B-6: the swatches should draw the line and the gap of each swatch of material-x inside the shape in the dark scheme
+      AssertionError: expected [ { regions: 4, …(7) }, …(3) ] to deeply equal []
+  - B-6: the swatches should draw the line and the gap of each swatch of box-quad inside the shape in the light scheme
+      AssertionError: expected [ { regions: 4, …(7) }, …(3) ] to deeply equal []
+  - B-6: the swatches should draw the line and the gap of each swatch of box-quad inside the shape in the dark scheme
+      AssertionError: expected [ { regions: 4, …(7) }, …(3) ] to deeply equal []
+  - B-6: the swatches should draw the line and the gap of each swatch of drag inside the shape in the light scheme
+      AssertionError: expected [ { regions: 4, …(7) }, …(3) ] to deeply equal []
+  - B-6: the swatches should draw the line and the gap of each swatch of drag inside the shape in the dark scheme
+      AssertionError: expected [ { regions: 4, …(7) }, …(3) ] to deeply equal []
+  - B-6: the swatches should draw the line and the gap of each swatch of core inside the shape in the light scheme
+      AssertionError: expected [ { regions: 4, …(7) }, …(3) ] to deeply equal []
+  - B-6: the swatches should draw the line and the gap of each swatch of core inside the shape in the dark scheme
+      AssertionError: expected [ { regions: 4, …(7) }, …(3) ] to deeply equal []
+## black in both schemes (webkit)
+20 pass, 6 fail
+  - #1261: the line and the gap of each swatch should have the seed's darker or lighter color in the line and the panel's in the gap, all around, in each state in Home's bar in the dark scheme
+      AssertionError: expected [ …(28) ] to deeply equal []
+  - #1261: the line and the gap of each swatch should have the seed's darker or lighter color in the line and the panel's in the gap, all around, in each state in the popover in the dark scheme
+      AssertionError: expected [ …(28) ] to deeply equal []
+  - B-6: the swatches should draw the line and the gap of each swatch of material-x inside the shape in the dark scheme
+      AssertionError: expected [ { regions: 4, …(7) }, …(3) ] to deeply equal []
+  - B-6: the swatches should draw the line and the gap of each swatch of box-quad inside the shape in the dark scheme
+      AssertionError: expected [ { regions: 4, …(7) }, …(3) ] to deeply equal []
+  - B-6: the swatches should draw the line and the gap of each swatch of drag inside the shape in the dark scheme
+      AssertionError: expected [ { regions: 4, …(7) }, …(3) ] to deeply equal []
+  - B-6: the swatches should draw the line and the gap of each swatch of core inside the shape in the dark scheme
+      AssertionError: expected [ { regions: 4, …(7) }, …(3) ] to deeply equal []
+## the state layer over the line (webkit)
+22 pass, 4 fail
+  - #1261: the line and the gap of each swatch should have the seed's darker or lighter color in the line and the panel's in the gap, all around, in each state in Home's bar in the light scheme
+      AssertionError: expected [ …(20) ] to deeply equal []
+  - #1261: the line and the gap of each swatch should have the seed's darker or lighter color in the line and the panel's in the gap, all around, in each state in the popover in the light scheme
+      AssertionError: expected [ …(20) ] to deeply equal []
+  - #1261: the line and the gap of each swatch should have the seed's darker or lighter color in the line and the panel's in the gap, all around, in each state in Home's bar in the dark scheme
+      AssertionError: expected [ …(20) ] to deeply equal []
+  - #1261: the line and the gap of each swatch should have the seed's darker or lighter color in the line and the panel's in the gap, all around, in each state in the popover in the dark scheme
+      AssertionError: expected [ …(20) ] to deeply equal []
+## no gap (webkit)
+14 pass, 12 fail
+  - #1261: the line and the gap of each swatch should have the seed's darker or lighter color in the line and the panel's in the gap, all around, in each state in Home's bar in the light scheme
+      AssertionError: expected [ …(28) ] to deeply equal []
+  - #1261: the line and the gap of each swatch should have the seed's darker or lighter color in the line and the panel's in the gap, all around, in each state in the popover in the light scheme
+      AssertionError: expected [ …(28) ] to deeply equal []
+  - #1261: the line and the gap of each swatch should have the seed's darker or lighter color in the line and the panel's in the gap, all around, in each state in Home's bar in the dark scheme
+      AssertionError: expected [ …(28) ] to deeply equal []
+  - #1261: the line and the gap of each swatch should have the seed's darker or lighter color in the line and the panel's in the gap, all around, in each state in the popover in the dark scheme
+      AssertionError: expected [ …(28) ] to deeply equal []
+  - B-6: the swatches should draw the line and the gap of each swatch of material-x inside the shape in the light scheme
+      AssertionError: expected [ { regions: 2, …(7) }, …(3) ] to deeply equal []
+  - B-6: the swatches should draw the line and the gap of each swatch of material-x inside the shape in the dark scheme
+      AssertionError: expected [ { regions: 2, …(7) }, …(3) ] to deeply equal []
+  - B-6: the swatches should draw the line and the gap of each swatch of box-quad inside the shape in the light scheme
+      AssertionError: expected [ { regions: 2, …(7) }, …(3) ] to deeply equal []
+  - B-6: the swatches should draw the line and the gap of each swatch of box-quad inside the shape in the dark scheme
+      AssertionError: expected [ { regions: 2, …(7) }, …(3) ] to deeply equal []
+  - B-6: the swatches should draw the line and the gap of each swatch of drag inside the shape in the light scheme
+      AssertionError: expected [ { regions: 2, …(7) }, …(3) ] to deeply equal []
+  - B-6: the swatches should draw the line and the gap of each swatch of drag inside the shape in the dark scheme
+      AssertionError: expected [ { regions: 2, …(7) }, …(3) ] to deeply equal []
+  - B-6: the swatches should draw the line and the gap of each swatch of core inside the shape in the light scheme
+      AssertionError: expected [ { regions: 2, …(7) }, …(3) ] to deeply equal []
+  - B-6: the swatches should draw the line and the gap of each swatch of core inside the shape in the dark scheme
+      AssertionError: expected [ { regions: 2, …(7) }, …(3) ] to deeply equal []
+## the line 3px larger than the shape (webkit)
+14 pass, 12 fail
+  - #1261: the line and the gap of each swatch should have the seed's darker or lighter color in the line and the panel's in the gap, all around, in each state in Home's bar in the light scheme
+      AssertionError: expected [ …(28) ] to deeply equal []
+  - #1261: the line and the gap of each swatch should have the seed's darker or lighter color in the line and the panel's in the gap, all around, in each state in the popover in the light scheme
+      AssertionError: expected [ …(28) ] to deeply equal []
+  - #1261: the line and the gap of each swatch should have the seed's darker or lighter color in the line and the panel's in the gap, all around, in each state in Home's bar in the dark scheme
+      AssertionError: expected [ …(28) ] to deeply equal []
+  - #1261: the line and the gap of each swatch should have the seed's darker or lighter color in the line and the panel's in the gap, all around, in each state in the popover in the dark scheme
+      AssertionError: expected [ …(28) ] to deeply equal []
+  - B-6: the swatches should draw the line and the gap of each swatch of material-x inside the shape in the light scheme
+      AssertionError: expected [ { regions: 4, …(7) }, …(3) ] to deeply equal []
+  - B-6: the swatches should draw the line and the gap of each swatch of material-x inside the shape in the dark scheme
+      AssertionError: expected [ { regions: 4, …(7) }, …(3) ] to deeply equal []
+  - B-6: the swatches should draw the line and the gap of each swatch of box-quad inside the shape in the light scheme
+      AssertionError: expected [ { regions: 4, …(7) }, …(3) ] to deeply equal []
+  - B-6: the swatches should draw the line and the gap of each swatch of box-quad inside the shape in the dark scheme
+      AssertionError: expected [ { regions: 4, …(7) }, …(3) ] to deeply equal []
+  - B-6: the swatches should draw the line and the gap of each swatch of drag inside the shape in the light scheme
+      AssertionError: expected [ { regions: 4, …(7) }, …(3) ] to deeply equal []
+  - B-6: the swatches should draw the line and the gap of each swatch of drag inside the shape in the dark scheme
+      AssertionError: expected [ { regions: 4, …(7) }, …(3) ] to deeply equal []
+  - B-6: the swatches should draw the line and the gap of each swatch of core inside the shape in the light scheme
+      AssertionError: expected [ { regions: 4, …(7) }, …(3) ] to deeply equal []
+  - B-6: the swatches should draw the line and the gap of each swatch of core inside the shape in the dark scheme
+      AssertionError: expected [ { regions: 4, …(7) }, …(3) ] to deeply equal []
+## the gap without the shape's turn (webkit)
+20 pass, 6 fail
+  - #1261: the line and the gap of each swatch should have the seed's darker or lighter color in the line and the panel's in the gap, all around, in each state in Home's bar in the light scheme
+      AssertionError: expected [ …(16) ] to deeply equal []
+  - #1261: the line and the gap of each swatch should have the seed's darker or lighter color in the line and the panel's in the gap, all around, in each state in the popover in the light scheme
+      AssertionError: expected [ …(16) ] to deeply equal []
+  - #1261: the line and the gap of each swatch should have the seed's darker or lighter color in the line and the panel's in the gap, all around, in each state in Home's bar in the dark scheme
+      AssertionError: expected [ …(16) ] to deeply equal []
+  - #1261: the line and the gap of each swatch should have the seed's darker or lighter color in the line and the panel's in the gap, all around, in each state in the popover in the dark scheme
+      AssertionError: expected [ …(16) ] to deeply equal []
+  - B-6: the swatches should draw the line and the gap of each swatch of material-x inside the shape in the light scheme
+      AssertionError: expected [ { regions: 4, …(7) } ] to deeply equal []
+  - B-6: the swatches should draw the line and the gap of each swatch of material-x inside the shape in the dark scheme
+      AssertionError: expected [ { regions: 4, …(7) } ] to deeply equal []
+## the gap sized and not scaled (webkit)
+26 pass, 0 fail
+## no stacking context (webkit)
+24 pass, 2 fail
+  - #1261: the line and the gap of each swatch should have the seed's darker or lighter color in the line and the panel's in the gap, all around, in each state in Home's bar in the light scheme
+      AssertionError: expected [ …(28) ] to deeply equal []
+  - #1261: the line and the gap of each swatch should have the seed's darker or lighter color in the line and the panel's in the gap, all around, in each state in Home's bar in the dark scheme
+      AssertionError: expected [ …(28) ] to deeply equal []
+## a gap of 1px: the middle 5px smaller (webkit)
+18 pass, 8 fail
+  - #1261: the line and the gap of each swatch should have the seed's darker or lighter color in the line and the panel's in the gap, all around, in each state in Home's bar in the light scheme
+      AssertionError: expected [ …(28) ] to deeply equal []
+  - #1261: the line and the gap of each swatch should have the seed's darker or lighter color in the line and the panel's in the gap, all around, in each state in the popover in the light scheme
+      AssertionError: expected [ …(28) ] to deeply equal []
+  - #1261: the line and the gap of each swatch should have the seed's darker or lighter color in the line and the panel's in the gap, all around, in each state in Home's bar in the dark scheme
+      AssertionError: expected [ …(28) ] to deeply equal []
+  - #1261: the line and the gap of each swatch should have the seed's darker or lighter color in the line and the panel's in the gap, all around, in each state in the popover in the dark scheme
+      AssertionError: expected [ …(28) ] to deeply equal []
+  - B-6: the swatches should draw the line and the gap of each swatch of material-x inside the shape in the light scheme
+      AssertionError: expected [ { regions: 4, …(7) }, …(3) ] to deeply equal []
+  - B-6: the swatches should draw the line and the gap of each swatch of material-x inside the shape in the dark scheme
+      AssertionError: expected [ { regions: 4, …(7) }, …(3) ] to deeply equal []
+  - B-6: the swatches should draw the line and the gap of each swatch of drag inside the shape in the light scheme
+      AssertionError: expected [ { regions: 4, …(7) }, …(3) ] to deeply equal []
+  - B-6: the swatches should draw the line and the gap of each swatch of drag inside the shape in the dark scheme
+      AssertionError: expected [ { regions: 4, …(7) }, …(3) ] to deeply equal []
+## a gap of 3px: the middle 9px smaller (webkit)
+22 pass, 4 fail
+  - B-6: the swatches should draw the line and the gap of each swatch of box-quad inside the shape in the light scheme
+      AssertionError: expected [ { regions: 4, …(7) }, …(3) ] to deeply equal []
+  - B-6: the swatches should draw the line and the gap of each swatch of box-quad inside the shape in the dark scheme
+      AssertionError: expected [ { regions: 4, …(7) }, …(3) ] to deeply equal []
+  - B-6: the swatches should draw the line and the gap of each swatch of drag inside the shape in the light scheme
+      AssertionError: expected [ { regions: 4, …(7) }, …(3) ] to deeply equal []
+  - B-6: the swatches should draw the line and the gap of each swatch of drag inside the shape in the dark scheme
+      AssertionError: expected [ { regions: 4, …(7) }, …(3) ] to deeply equal []
+## a line of 1px and a gap of 2.5px (webkit)
+18 pass, 8 fail
+  - #1261: the line and the gap of each swatch should have the seed's darker or lighter color in the line and the panel's in the gap, all around, in each state in Home's bar in the light scheme
+      AssertionError: expected [ …(28) ] to deeply equal []
+  - #1261: the line and the gap of each swatch should have the seed's darker or lighter color in the line and the panel's in the gap, all around, in each state in the popover in the light scheme
+      AssertionError: expected [ …(28) ] to deeply equal []
+  - #1261: the line and the gap of each swatch should have the seed's darker or lighter color in the line and the panel's in the gap, all around, in each state in Home's bar in the dark scheme
+      AssertionError: expected [ …(28) ] to deeply equal []
+  - #1261: the line and the gap of each swatch should have the seed's darker or lighter color in the line and the panel's in the gap, all around, in each state in the popover in the dark scheme
+      AssertionError: expected [ …(28) ] to deeply equal []
+  - B-6: the swatches should draw the line and the gap of each swatch of material-x inside the shape in the light scheme
+      AssertionError: expected [ { regions: 4, …(7) }, …(3) ] to deeply equal []
+  - B-6: the swatches should draw the line and the gap of each swatch of material-x inside the shape in the dark scheme
+      AssertionError: expected [ { regions: 4, …(7) }, …(3) ] to deeply equal []
+  - B-6: the swatches should draw the line and the gap of each swatch of drag inside the shape in the light scheme
+      AssertionError: expected [ { regions: 4, …(7) }, …(3) ] to deeply equal []
+  - B-6: the swatches should draw the line and the gap of each swatch of drag inside the shape in the dark scheme
+      AssertionError: expected [ { regions: 4, …(7) }, …(3) ] to deeply equal []
+## a line of 2px and a gap of 1.5px (webkit)
+22 pass, 4 fail
+  - B-6: the swatches should draw the line and the gap of each swatch of box-quad inside the shape in the light scheme
+      AssertionError: expected [ { regions: 4, …(7) }, …(3) ] to deeply equal []
+  - B-6: the swatches should draw the line and the gap of each swatch of box-quad inside the shape in the dark scheme
+      AssertionError: expected [ { regions: 4, …(7) }, …(3) ] to deeply equal []
+  - B-6: the swatches should draw the line and the gap of each swatch of drag inside the shape in the light scheme
+      AssertionError: expected [ { regions: 4, …(7) }, …(3) ] to deeply equal []
+  - B-6: the swatches should draw the line and the gap of each swatch of drag inside the shape in the dark scheme
+      AssertionError: expected [ { regions: 4, …(7) }, …(3) ] to deeply equal []
+## the middle in the color of the line (webkit)
+22 pass, 4 fail
+  - B-6: the swatches should paint each swatch of material-x in the project's color
+      AssertionError: expected { green: 'rgb(85, 139, 1)', …(3) } to deeply equal { green: 'rgb(99, 160, 2)', …(3) }
+  - B-6: the swatches should paint each swatch of box-quad in the project's color
+      AssertionError: expected { green: 'rgb(0, 129, 209)', …(3) } to deeply equal { green: 'rgb(0, 149, 240)', …(3) }
+  - B-6: the swatches should paint each swatch of drag in the project's color
+      AssertionError: expected { green: 'rgb(184, 85, 185)', …(3) } to deeply equal { green: 'rgb(212, 99, 213)', …(3) }
+  - B-6: the swatches should paint each swatch of core in the project's color
+      AssertionError: expected { green: 'rgb(197, 96, 0)', …(3) } to deeply equal { green: 'rgb(227, 112, 0)', …(3) }
+## the line and the gap keep their colors in forced colors (webkit)
+4 pass, 0 fail
+## the focus ring over the line (webkit)
+8 pass, 4 fail
+  - #1261: the line and the gap of each swatch should have the seed's darker or lighter color in the line and the panel's in the gap, all around, in each state in Home's bar in the light scheme
+      AssertionError: expected [ …(4) ] to deeply equal []
+  - #1261: the line and the gap of each swatch should have the seed's darker or lighter color in the line and the panel's in the gap, all around, in each state in the popover in the light scheme
+      AssertionError: expected [ …(4) ] to deeply equal []
+  - #1261: the line and the gap of each swatch should have the seed's darker or lighter color in the line and the panel's in the gap, all around, in each state in Home's bar in the dark scheme
+      AssertionError: expected [ …(4) ] to deeply equal []
+  - #1261: the line and the gap of each swatch should have the seed's darker or lighter color in the line and the panel's in the gap, all around, in each state in the popover in the dark scheme
+      AssertionError: expected [ …(4) ] to deeply equal []
+## the gap turns without a transition (webkit)
+26 pass, 0 fail

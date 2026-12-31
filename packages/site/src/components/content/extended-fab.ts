@@ -56,12 +56,12 @@ const entry: ContentEntry = {
     {
       icon: 'label',
       title: 'Name',
-      text: 'The label names the extended FAB. A closed one shows only its icon, so give it an aria-label.',
+      text: 'The label names the extended FAB, open and closed.',
     },
     {
       icon: 'keyboard',
       title: 'Keyboard',
-      text: 'Tab reaches the FAB, and Enter or Space activates it, as a native button.',
+      text: 'Tab reaches the FAB, and Enter or Space activates it, as on a native button.',
     },
     {
       icon: 'unfold_more',

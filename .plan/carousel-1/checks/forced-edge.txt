@@ -1,0 +1,171 @@
+Read 2026-12-28 at 63d351c36 by probes/forced-edge.spec.browser.test.ts.txt, in Playwright's Chromium and Firefox with forced
+colors emulated, at a load of about 25. Playwright doesn't emulate them in WebKit. The source wasn't changed.
+
+The edge of an item in forced colors, drawn in three ways over a picture that fills the item. For each item shown: its width, the
+computed opacity of its label, the text's place from the item's left, and what is painted at the middle of each side. "left" has the
+first and the second pixel, and "outside" the third pixel before the item. The second item is disabled.
+
+What it shows:
+  - the border, as the source is: the edge is painted, the label is at 0.97 and 0.5, and the text is 1px further in;
+  - an outline inside the box, as mx-card and mx-fab have it: the picture hides it, in each layout and in both engines;
+  - a pseudo-element after the item's content: the edge is painted, also in full-screen and beside the focus indicator, the label is
+    opaque and the text is where it is without forced colors.
+
+The probe adds its style after the items are drawn. In Firefox the label of "outline" is at 0.97 and 0.5 with no border left, so
+Firefox most likely keeps the container's old width there. This wasn't followed, because that way is rejected for its hidden edge.
+
+PROBE chromium
+none, no forced colors / multi-browse:
+    186px opacity 1.000 text at 16.0 left picture|picture right picture top picture bottom picture outside 255,255,255
+    122px disabled opacity 1.000 text at 16.0 left 158,219,158|158,219,158 right 158,219,158 top 158,219,158 bottom 158,219,158 outside 255,255,255
+    56px opacity 0.000 text at 16.0 left picture|picture right picture top 10,163,9 bottom 17,166,16 outside 255,255,255
+    56px opacity 0.000 text at 16.0 left 255,255,255|255,255,255 right picture top 255,255,255 bottom 255,255,255 outside 255,255,255
+none, no forced colors / multi-browse largemaxwidth 70:
+    56px opacity 0.000 text at 16.0 left picture|picture right picture top 10,163,9 bottom 17,166,16 outside 255,255,255
+    56px disabled opacity 0.000 text at 16.0 left 158,219,158|158,219,158 right 158,219,158 top 161,220,161 bottom 164,221,163 outside 255,255,255
+    56px opacity 0.000 text at 16.0 left picture|picture right picture top 10,163,9 bottom 17,166,16 outside 255,255,255
+    56px opacity 0.000 text at 16.0 left picture|picture right picture top 10,163,9 bottom 17,166,16 outside 255,255,255
+    60px opacity 1.000 text at 16.0 left picture|picture right picture top picture bottom picture outside 255,255,255
+    56px opacity 0.000 text at 16.0 left picture|picture right picture top 10,163,9 bottom 17,166,16 outside 255,255,255
+none, no forced colors / full-screen:
+    412px opacity 1.000 text at 16.0 left picture|picture right picture top picture bottom picture outside -
+none, no forced colors / multi-browse focused:
+    186px opacity 1.000 text at 16.0 left 3,146,2|3,146,2 right 3,146,2 top 3,146,2 bottom 3,146,2 outside 88,98,73
+    122px disabled opacity 1.000 text at 16.0 left 158,219,158|158,219,158 right 158,219,158 top 158,219,158 bottom 158,219,158 outside 255,255,255
+    56px opacity 0.000 text at 16.0 left picture|picture right picture top 10,163,9 bottom 17,166,16 outside 255,255,255
+    56px opacity 0.000 text at 16.0 left 255,255,255|255,255,255 right 3,146,2 top 255,255,255 bottom 255,255,255 outside 255,255,255
+border, as it is / multi-browse:
+    186px opacity 1.000 text at 17.0 left CanvasText|picture right CanvasText top CanvasText bottom CanvasText outside 255,255,255
+    122px disabled opacity 0.970 text at 17.0 left GrayText|picture right GrayText top GrayText bottom GrayText outside 255,255,255
+    56px opacity 0.000 text at 17.0 left CanvasText|picture right CanvasText top 12,12,12 bottom 12,12,12 outside 255,255,255
+    56px opacity 0.000 text at 17.0 left 255,255,255|255,255,255 right picture top 255,255,255 bottom 255,255,255 outside 255,255,255
+border, as it is / multi-browse largemaxwidth 70:
+    56px opacity 0.000 text at 17.0 left CanvasText|picture right CanvasText top 12,12,12 bottom 12,12,12 outside 255,255,255
+    56px disabled opacity 0.000 text at 17.0 left GrayText|picture right GrayText top 103,12,12 bottom 103,12,12 outside 255,255,255
+    56px opacity 0.000 text at 17.0 left CanvasText|picture right CanvasText top 12,12,12 bottom 12,12,12 outside 255,255,255
+    56px opacity 0.000 text at 17.0 left CanvasText|picture right CanvasText top 12,12,12 bottom 12,12,12 outside 255,255,255
+    60px opacity 0.500 text at 17.0 left CanvasText|picture right CanvasText top CanvasText bottom CanvasText outside 255,255,255
+    56px opacity 0.000 text at 17.0 left CanvasText|picture right CanvasText top 12,12,12 bottom 12,12,12 outside 255,255,255
+border, as it is / full-screen:
+    412px opacity 1.000 text at 17.0 left CanvasText|picture right CanvasText top CanvasText bottom CanvasText outside -
+border, as it is / multi-browse focused:
+    186px opacity 1.000 text at 17.0 left CanvasText|picture right CanvasText top CanvasText bottom CanvasText outside 55,51,109
+    122px disabled opacity 0.970 text at 17.0 left GrayText|picture right GrayText top GrayText bottom GrayText outside 255,255,255
+    56px opacity 0.000 text at 17.0 left CanvasText|picture right CanvasText top 12,12,12 bottom 12,12,12 outside 255,255,255
+    56px opacity 0.000 text at 17.0 left 255,255,255|255,255,255 right picture top 255,255,255 bottom 255,255,255 outside 255,255,255
+outline, as mx-card / multi-browse:
+    186px opacity 1.000 text at 16.0 left picture|picture right picture top picture bottom picture outside 255,255,255
+    122px disabled opacity 1.000 text at 16.0 left picture|picture right picture top picture bottom picture outside 255,255,255
+    56px opacity 0.000 text at 16.0 left picture|picture right picture top 0,153,0 bottom 0,149,0 outside 255,255,255
+    56px opacity 0.000 text at 16.0 left 255,255,255|255,255,255 right picture top 255,255,255 bottom 255,255,255 outside 255,255,255
+outline, as mx-card / multi-browse largemaxwidth 70:
+    56px opacity 0.000 text at 16.0 left picture|picture right picture top 0,153,0 bottom 0,149,0 outside 255,255,255
+    56px disabled opacity 0.000 text at 16.0 left picture|picture right picture top 4,153,0 bottom 7,149,0 outside 255,255,255
+    56px opacity 0.000 text at 16.0 left picture|picture right picture top 0,153,0 bottom 0,149,0 outside 255,255,255
+    56px opacity 0.000 text at 16.0 left picture|picture right picture top 0,153,0 bottom 0,149,0 outside 255,255,255
+    60px opacity 1.000 text at 16.0 left picture|picture right picture top picture bottom picture outside 255,255,255
+    56px opacity 0.000 text at 16.0 left picture|picture right picture top 0,153,0 bottom 0,149,0 outside 255,255,255
+outline, as mx-card / full-screen:
+    412px opacity 1.000 text at 16.0 left picture|picture right picture top picture bottom picture outside -
+outline, as mx-card / multi-browse focused:
+    186px opacity 1.000 text at 16.0 left picture|picture right picture top picture bottom picture outside 55,51,109
+    122px disabled opacity 1.000 text at 16.0 left picture|picture right picture top picture bottom picture outside 255,255,255
+    56px opacity 0.000 text at 16.0 left picture|picture right picture top 0,153,0 bottom 0,149,0 outside 255,255,255
+    56px opacity 0.000 text at 16.0 left 255,255,255|255,255,255 right picture top 255,255,255 bottom 255,255,255 outside 255,255,255
+pseudo-element / multi-browse:
+    186px opacity 1.000 text at 16.0 left CanvasText|picture right CanvasText top CanvasText bottom CanvasText outside 255,255,255
+    122px disabled opacity 1.000 text at 16.0 left GrayText|picture right GrayText top GrayText bottom GrayText outside 255,255,255
+    56px opacity 0.000 text at 16.0 left CanvasText|picture right CanvasText top 0,14,0 bottom 1,18,1 outside 255,255,255
+    56px opacity 0.000 text at 16.0 left 255,255,255|255,255,255 right picture top 255,255,255 bottom 255,255,255 outside 255,255,255
+pseudo-element / multi-browse largemaxwidth 70:
+    56px opacity 0.000 text at 16.0 left CanvasText|picture right CanvasText top 0,14,0 bottom 1,18,1 outside 255,255,255
+    56px disabled opacity 0.000 text at 16.0 left GrayText|picture right GrayText top 87,14,0 bottom 86,18,1 outside 255,255,255
+    56px opacity 0.000 text at 16.0 left CanvasText|picture right CanvasText top 0,14,0 bottom 1,18,1 outside 255,255,255
+    56px opacity 0.000 text at 16.0 left CanvasText|picture right CanvasText top 0,14,0 bottom 1,18,1 outside 255,255,255
+    60px opacity 1.000 text at 16.0 left CanvasText|picture right CanvasText top CanvasText bottom CanvasText outside 255,255,255
+    56px opacity 0.000 text at 16.0 left CanvasText|picture right CanvasText top 0,14,0 bottom 1,18,1 outside 255,255,255
+pseudo-element / full-screen:
+    412px opacity 1.000 text at 16.0 left CanvasText|picture right CanvasText top CanvasText bottom CanvasText outside -
+pseudo-element / multi-browse focused:
+    186px opacity 1.000 text at 16.0 left CanvasText|picture right CanvasText top CanvasText bottom CanvasText outside 55,51,109
+    122px disabled opacity 1.000 text at 16.0 left GrayText|picture right GrayText top GrayText bottom GrayText outside 255,255,255
+    56px opacity 0.000 text at 16.0 left CanvasText|picture right CanvasText top 0,14,0 bottom 1,18,1 outside 255,255,255
+    56px opacity 0.000 text at 16.0 left 255,255,255|255,255,255 right picture top 255,255,255 bottom 255,255,255 outside 255,255,255
+
+PROBE firefox
+none, no forced colors / multi-browse:
+    186px opacity 1.000 text at 16.0 left picture|picture right picture top picture bottom picture outside 255,255,255
+    122px disabled opacity 1.000 text at 16.0 left 157,218,157|157,218,157 right 157,218,157 top 157,218,157 bottom 157,218,157 outside 255,255,255
+    56px opacity 0.000 text at 16.0 left picture|picture right picture top 10,163,10 bottom 10,163,10 outside 255,255,255
+    56px opacity 0.000 text at 16.0 left 255,255,255|255,255,255 right picture top 255,255,255 bottom 255,255,255 outside 255,255,255
+none, no forced colors / multi-browse largemaxwidth 70:
+    56px opacity 0.000 text at 16.0 left picture|picture right picture top 10,163,10 bottom 10,163,10 outside 255,255,255
+    56px disabled opacity 0.000 text at 16.0 left 157,218,157|157,218,157 right 157,218,157 top 161,219,160 bottom 161,219,160 outside 255,255,255
+    56px opacity 0.000 text at 16.0 left picture|picture right picture top 10,163,10 bottom 10,163,10 outside 255,255,255
+    56px opacity 0.000 text at 16.0 left picture|picture right picture top 10,163,10 bottom 10,163,10 outside 255,255,255
+    60px opacity 1.000 text at 16.0 left picture|picture right picture top picture bottom picture outside 255,255,255
+    56px opacity 0.000 text at 16.0 left picture|picture right picture top 10,163,10 bottom 10,163,10 outside 255,255,255
+none, no forced colors / full-screen:
+    412px opacity 1.000 text at 16.0 left picture|picture right picture top picture bottom picture outside -
+none, no forced colors / multi-browse focused:
+    186px opacity 1.000 text at 16.0 left 2,146,2|2,146,2 right 2,146,2 top 2,146,2 bottom 2,146,2 outside 88,98,73
+    122px disabled opacity 1.000 text at 16.0 left 157,218,157|157,218,157 right 157,218,157 top 157,218,157 bottom 157,218,157 outside 255,255,255
+    56px opacity 0.000 text at 16.0 left picture|picture right picture top 10,163,10 bottom 10,163,10 outside 255,255,255
+    56px opacity 0.000 text at 16.0 left 255,255,255|255,255,255 right 2,146,2 top 255,255,255 bottom 255,255,255 outside 255,255,255
+border, as it is / multi-browse:
+    186px opacity 1.000 text at 17.0 left CanvasText|picture right CanvasText top CanvasText bottom CanvasText outside 255,255,255
+    122px disabled opacity 0.970 text at 17.0 left GrayText|picture right GrayText top GrayText bottom GrayText outside 255,255,255
+    56px opacity 0.000 text at 17.0 left CanvasText|picture right CanvasText top 10,10,10 bottom 10,10,10 outside 255,255,255
+    56px opacity 0.000 text at 17.0 left 255,255,255|255,255,255 right picture top 255,255,255 bottom 255,255,255 outside 255,255,255
+border, as it is / multi-browse largemaxwidth 70:
+    56px opacity 0.000 text at 17.0 left CanvasText|picture right CanvasText top 10,10,10 bottom 10,10,10 outside 255,255,255
+    56px disabled opacity 0.000 text at 17.0 left GrayText|picture right GrayText top 114,114,114 bottom 114,114,114 outside 255,255,255
+    56px opacity 0.000 text at 17.0 left CanvasText|picture right CanvasText top 10,10,10 bottom 10,10,10 outside 255,255,255
+    56px opacity 0.000 text at 17.0 left CanvasText|picture right CanvasText top 10,10,10 bottom 10,10,10 outside 255,255,255
+    60px opacity 0.500 text at 17.0 left CanvasText|picture right CanvasText top CanvasText bottom CanvasText outside 255,255,255
+    56px opacity 0.000 text at 17.0 left CanvasText|picture right CanvasText top 10,10,10 bottom 10,10,10 outside 255,255,255
+border, as it is / full-screen:
+    412px opacity 1.000 text at 17.0 left CanvasText|picture right CanvasText top CanvasText bottom CanvasText outside -
+border, as it is / multi-browse focused:
+    186px opacity 1.000 text at 17.0 left CanvasText|picture right CanvasText top CanvasText bottom CanvasText outside CanvasText
+    122px disabled opacity 0.970 text at 17.0 left GrayText|picture right GrayText top GrayText bottom GrayText outside 255,255,255
+    56px opacity 0.000 text at 17.0 left CanvasText|picture right CanvasText top 10,10,10 bottom 10,10,10 outside 255,255,255
+    56px opacity 0.000 text at 17.0 left 255,255,255|255,255,255 right picture top 255,255,255 bottom 255,255,255 outside 255,255,255
+outline, as mx-card / multi-browse:
+    186px opacity 1.000 text at 16.0 left picture|picture right picture top picture bottom picture outside 255,255,255
+    122px disabled opacity 0.970 text at 16.0 left picture|picture right picture top picture bottom picture outside 255,255,255
+    56px opacity 0.000 text at 16.0 left picture|picture right picture top 0,153,0 bottom 0,153,0 outside 255,255,255
+    56px opacity 0.000 text at 16.0 left 255,255,255|255,255,255 right picture top 255,255,255 bottom 255,255,255 outside 255,255,255
+outline, as mx-card / multi-browse largemaxwidth 70:
+    56px opacity 0.000 text at 16.0 left picture|picture right picture top 0,153,0 bottom 0,153,0 outside 255,255,255
+    56px disabled opacity 0.000 text at 16.0 left picture|picture right picture top 4,157,4 bottom 4,157,4 outside 255,255,255
+    56px opacity 0.000 text at 16.0 left picture|picture right picture top 0,153,0 bottom 0,153,0 outside 255,255,255
+    56px opacity 0.000 text at 16.0 left picture|picture right picture top 0,153,0 bottom 0,153,0 outside 255,255,255
+    60px opacity 0.500 text at 16.0 left picture|picture right picture top picture bottom picture outside 255,255,255
+    56px opacity 0.000 text at 16.0 left picture|picture right picture top 0,153,0 bottom 0,153,0 outside 255,255,255
+outline, as mx-card / full-screen:
+    412px opacity 1.000 text at 16.0 left picture|picture right picture top picture bottom picture outside -
+outline, as mx-card / multi-browse focused:
+    186px opacity 1.000 text at 16.0 left picture|picture right picture top picture bottom picture outside CanvasText
+    122px disabled opacity 0.970 text at 16.0 left picture|picture right picture top picture bottom picture outside 255,255,255
+    56px opacity 0.000 text at 16.0 left picture|picture right picture top 0,153,0 bottom 0,153,0 outside 255,255,255
+    56px opacity 0.000 text at 16.0 left 255,255,255|255,255,255 right picture top 255,255,255 bottom 255,255,255 outside 255,255,255
+pseudo-element / multi-browse:
+    186px opacity 1.000 text at 16.0 left CanvasText|picture right CanvasText top CanvasText bottom CanvasText outside 255,255,255
+    122px disabled opacity 1.000 text at 16.0 left GrayText|picture right GrayText top GrayText bottom GrayText outside 255,255,255
+    56px opacity 0.000 text at 16.0 left CanvasText|picture right CanvasText top 0,13,0 bottom 0,13,0 outside 255,255,255
+    56px opacity 0.000 text at 16.0 left 255,255,255|255,255,255 right picture top 255,255,255 bottom 255,255,255 outside 255,255,255
+pseudo-element / multi-browse largemaxwidth 70:
+    56px opacity 0.000 text at 16.0 left CanvasText|picture right CanvasText top 0,13,0 bottom 0,13,0 outside 255,255,255
+    56px disabled opacity 0.000 text at 16.0 left GrayText|picture right GrayText top 100,113,100 bottom 100,113,100 outside 255,255,255
+    56px opacity 0.000 text at 16.0 left CanvasText|picture right CanvasText top 0,13,0 bottom 0,13,0 outside 255,255,255
+    56px opacity 0.000 text at 16.0 left CanvasText|picture right CanvasText top 0,13,0 bottom 0,13,0 outside 255,255,255
+    60px opacity 1.000 text at 16.0 left CanvasText|picture right CanvasText top CanvasText bottom CanvasText outside 255,255,255
+    56px opacity 0.000 text at 16.0 left CanvasText|picture right CanvasText top 0,13,0 bottom 0,13,0 outside 255,255,255
+pseudo-element / full-screen:
+    412px opacity 1.000 text at 16.0 left CanvasText|picture right CanvasText top CanvasText bottom CanvasText outside -
+pseudo-element / multi-browse focused:
+    186px opacity 1.000 text at 16.0 left CanvasText|picture right CanvasText top CanvasText bottom CanvasText outside CanvasText
+    122px disabled opacity 1.000 text at 16.0 left GrayText|picture right GrayText top GrayText bottom GrayText outside 255,255,255
+    56px opacity 0.000 text at 16.0 left CanvasText|picture right CanvasText top 0,13,0 bottom 0,13,0 outside 255,255,255
+    56px opacity 0.000 text at 16.0 left 255,255,255|255,255,255 right picture top 255,255,255 bottom 255,255,255 outside 255,255,255

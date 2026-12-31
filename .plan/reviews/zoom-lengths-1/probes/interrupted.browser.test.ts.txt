@@ -1,0 +1,91 @@
+
+import { it } from 'vitest';
+import { commands, server } from 'vitest/browser';
+import { ACT, I, S, cases, q } from './zz-fp-common.ts';
+import { drawingOf, mountZoomed as mountRaw, pressAt } from './zoom.fixtures.ts';
+const mountZoomed=async(h:string,z:number)=>{await commands.pointerMove(1200,700,1);return mountRaw(h,z);};
+import { nextFrame, setReducedMotion } from './browser.ts';
+
+const deep=(n:ParentNode):Element[]=>[...n.querySelectorAll('*')].flatMap((e)=>[e,...(e.shadowRoot?deep(e.shadowRoot):[])]);
+const trans=(f:HTMLElement)=>[...new Set(deep(f).flatMap((e)=>e.getAnimations({subtree:true})))].filter((a)=>a instanceof CSSTransition);
+const changeAt=async(f:HTMLElement,go:()=>void,ms:number)=>{ drawingOf(f); go(); drawingOf(f); const t=trans(f); for(const a of t) if(a.playState!=='paused') a.pause(); await Promise.all(t.map((a)=>a.ready.catch(()=>{}))); for(const a of trans(f)){ if(!t.includes(a)) a.pause(); a.currentTime= started.has(a)?started.get(a)!:ms; started.set(a,a.currentTime as number);} await nextFrame(); await nextFrame(); };
+const started=new WeakMap<Animation,number>();
+type F=HTMLElement; type Ch=(f:F)=>void;
+const at=(s:string,k:string,v:string|null)=>(f:F)=>v===null?q(f,s).removeAttribute(k):q(f,s).setAttribute(k,v);
+const sh=(v:string|null)=>(f:F)=>{const e=f.querySelector<HTMLElement>('mx-list-button-item,mx-list-link-item')!; v===null?e.style.removeProperty(S):e.style.setProperty(S,v);};
+const sel=(v:boolean)=>(f:F)=>f.querySelector('mx-list-button-item,mx-list-link-item')!.toggleAttribute('selected',v);
+// [name, html, initial, first change, second change]
+const seqs:[string,string,Ch|null,Ch,Ch,string][]=[];
+for(const t of ['mx-list-button-item','mx-list-link-item']) for(const a of ['',ACT]){
+ const h='<mx-list style="width:200px"><'+t+' href="#a">Label'+a+'</'+t+'></mx-list>'; const n=t+(a?' actions':'');
+ const add=(k:string,i:Ch|null,x:Ch,y:Ch)=>seqs.push([n+' | '+k,h,i,x,y,t]);
+ add('selected, unselected',null,sel(true),sel(false));
+ add('none>30px, none',null,sh('30px'),sh(null));
+ add('none>30px, 12px',null,sh('30px'),sh('12px'));
+ add('12px>30px, 12px',sh('12px'),sh('30px'),sh('12px'));
+ add('12px>30px, none',sh('12px'),sh('30px'),sh(null));
+ add('12px>50%, 12px',sh('12px'),sh('50%'),sh('12px'));
+ add('30px>none, 30px',sh('30px'),sh(null),sh('30px'));
+ add('selected, 30px',null,sel(true),sh('30px'));
+ add('none>30px, selected',null,sh('30px'),sel(true));
+ add('30px>none, selected',sh('30px'),sh(null),sel(true));
+ add('none>30px, disabled',null,sh('30px'),(f)=>q(f,t).toggleAttribute('disabled',true));
+}
+const b=(k:string,h:string,x:Ch,y:Ch,p:string)=>seqs.push([k,h,null,x,y,p]);
+b('button size','<mx-button>Label</mx-button>',at('mx-button','size','xlarge'),at('mx-button','size','small'),'mx-button');
+b('button shape','<mx-button size="large">Label</mx-button>',at('mx-button','shape','square'),at('mx-button','shape','round'),'mx-button');
+b('switch-button','<mx-switch-button>Label</mx-switch-button>',at('mx-switch-button','checked',''),at('mx-switch-button','checked',null),'mx-switch-button');
+b('switch-icon-button','<mx-switch-icon-button aria-label="a">'+I+'</mx-switch-icon-button>',at('mx-switch-icon-button','checked',''),at('mx-switch-icon-button','width','wide'),'mx-switch-icon-button');
+b('link-icon-button','<mx-link-icon-button href="#a" aria-label="a">'+I+'</mx-link-icon-button>',at('mx-link-icon-button','width','wide'),at('mx-link-icon-button','width','narrow'),'mx-link-icon-button');
+b('split','<mx-split-button>Label</mx-split-button>',at('mx-split-button','open',''),at('mx-split-button','open',null),'.tail');
+b('connected','<mx-connected-button-group><mx-switch-button value="a">One</mx-switch-button><mx-switch-button id="p" value="b">Two</mx-switch-button><mx-switch-button value="c">Three</mx-switch-button></mx-connected-button-group>',at('mx-connected-button-group','value','b'),at('mx-connected-button-group','value','c'),'#p');
+b('group','<mx-button-group><mx-switch-button>One</mx-switch-button><mx-switch-button id="p">Two</mx-switch-button><mx-button>Three</mx-button></mx-button-group>',at('#p','checked',''),at('mx-button-group','size','large'),'#p');
+b('group space','<mx-button-group><mx-button>One</mx-button><mx-button id="p" style="--md-button-leading-space:2em;--md-button-trailing-space:calc(1rem + 3px)">Two</mx-button></mx-button-group>',(f)=>q(f,'#p').style.setProperty('--md-button-leading-space','5vw'),(f)=>q(f,'#p').style.setProperty('--md-button-leading-space','0'),'#p');
+b('connected inner','<mx-connected-button-group style="--md-button-group-inner-corner-size:1em"><mx-switch-button id="p" value="a">One</mx-switch-button><mx-switch-button value="b">Two</mx-switch-button></mx-connected-button-group>',(f)=>q(f,'mx-connected-button-group').style.setProperty('--md-button-group-inner-corner-size','2px'),(f)=>q(f,'mx-connected-button-group').style.removeProperty('--md-button-group-inner-corner-size'),'#p');
+b('switch','<mx-switch aria-label="a"></mx-switch>',at('mx-switch','checked',''),at('mx-switch','checked',null),'mx-switch');
+const out:Record<string,Record<string,number|string>>={};
+const live:Record<string,unknown>={};
+it('interrupted',{timeout:900000},async()=>{
+ for(const dir of ['ltr','rtl']) for(const [n,h,i,x,y,p] of seqs) for(const pressed of dir==='ltr'?[false,true]:[false]){
+  for(const ms of [0,50,139,250]){
+   const f=await mountZoomed('<div dir="'+dir+'" style="width:max-content">'+h+'</div>',1);
+   if(i){ i(f); drawingOf(f); for(const a of trans(f)) a.finish(); await nextFrame(); await nextFrame(); for(const a of trans(f)) a.finish(); await nextFrame(); }
+   if(pressed) await pressAt(f,q(f,p),70);
+   await changeAt(f,()=>x(f),80);
+   if(ms===0) out[[dir,n,pressed?'pressed':'rest','first at 80'].join(' | ')]=drawingOf(f) as never;
+   await changeAt(f,()=>y(f),ms);
+   out[[dir,n,pressed?'pressed':'rest','second at '+ms].join(' | ')]=drawingOf(f) as never;
+   await commands.pointerRelease(); f.remove();
+  }
+ }
+ // right to left: every component at rest, in a press and in a change
+ for(const c of cases) for(const [sn,go] of [['rest',async()=>{}],['press 100',(f:F)=>pressAt(f,q(f,c.press),100)],['change 100',(f:F)=>c.change?changeAt(f,()=>c.change!(f),100):Promise.resolve()]] as [string,(f:F)=>Promise<void>][]){
+  const f=await mountZoomed('<div dir="rtl" style="width:max-content">'+c.html('',200)+'</div>',1); await go(f);
+  out['rtl | '+c.name+' | '+sn]=drawingOf(f) as never; await commands.pointerRelease(); f.remove();
+ }
+});
+it('reduced',{timeout:900000,tags:['playwright']},async()=>{
+ await setReducedMotion(true);
+ try{
+  for(const [n,h,i,x,y] of seqs){
+   const f=await mountZoomed(h,1); if(i){i(f); await nextFrame();}
+   drawingOf(f); x(f); await nextFrame(); out['reduced | '+n+' | first']=drawingOf(f) as never;
+   out['reduced | '+n+' | first anims']={n:document.getAnimations().filter((a)=>a instanceof CSSTransition&&/shape|corner|space|size|radius/.test(a.transitionProperty)).length};
+   y(f); await nextFrame(); out['reduced | '+n+' | second']=drawingOf(f) as never; f.remove();
+  }
+ } finally { await setReducedMotion(false); }
+});
+it('live hover',{timeout:120000},async()=>{
+ const wait=async(ms:number,tick:()=>void)=>{const t=performance.now(); while(performance.now()-t<ms){await new Promise(requestAnimationFrame); tick();}};
+ for(const t of ['mx-list-button-item','mx-list-link-item']) for(const a of ['',ACT]) for(const kind of ['in 40 out','in 400 out 40 in','selected 40 in','in 400 out 40 selected']){
+  const f=await mountZoomed('<style>.h{'+S+':30px}</style><mx-list style="width:200px"><'+t+' href="#a">Label'+a+'</'+t+'></mx-list>',1);
+  const e=f.querySelector<HTMLElement>(t)!; const box=a?e:e.shadowRoot!.querySelector('.host')!;
+  const r:[number,number,string][]=[]; const t0=performance.now(); let phase='before';
+  const tick=()=>{r.push([Math.round(performance.now()-t0),Number.parseFloat(getComputedStyle(box).borderTopLeftRadius),phase]);};
+  const h=(v:boolean)=>()=>e.classList.toggle('h',v); const s=()=>e.toggleAttribute('selected',true);
+  const plan:[()=>void,number][]=kind==='in 40 out'?[[h(true),40],[h(false),400]]:kind==='in 400 out 40 in'?[[h(true),420],[h(false),40],[h(true),400]]:kind==='selected 40 in'?[[s,40],[h(true),400]]:[[h(true),420],[h(false),40],[s,400]];
+  tick(); for(const [i,[go,ms]] of plan.entries()){ go(); phase=String(i+1); await wait(ms,tick); }
+  live[t+(a?' actions':'')+' | '+kind]=r; f.remove();
+ }
+ await commands.writeFile('./zz-out/two-'+server.browser+'-'+import.meta.env['VITE_ZZ']+'.json',JSON.stringify({out,live}));
+});

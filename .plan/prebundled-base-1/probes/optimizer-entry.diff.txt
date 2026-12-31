@@ -1,0 +1,66 @@
+--- src/plugin.ts
++++ proto/src/plugin.ts
+@@ -1,3 +1,4 @@
++import { createIdResolver } from 'vite';
+ import { readFile } from 'node:fs/promises';
+ import {
+   SourceMap,
+@@ -381,6 +382,14 @@
+  * from a module that the host never loads registers a dependency that the
+  * optimizer didn't find, which reloads the page.
+  */
++const optimizer0 = (c: any): any => c.environment.config;
++const resolvers = new WeakMap<object, any>();
++async function vendorResolver(c: any, s: string, i: string): Promise<string | undefined> {
++  const env = c.environment;
++  let r = resolvers.get(env);
++  if (!r) resolvers.set(env, (r = createIdResolver(env.getTopLevelConfig(), { asSrc: false, scan: true })));
++  return r(env, s, i);
++}
+ function hostLoader(
+   context: PluginContext,
+   macros: MacrosApi | undefined,
+@@ -395,6 +404,14 @@
+
+   const loader: ReturnType<typeof hostLoader> = {
+     resolve: async (specifier, importer) => {
++      if (bundled.has(importer)) {
++        const found = await vendorResolver(context, specifier, importer);
++        if (found) {
++          const f = found.split('?', 1)[0]!;
++          if (!bundled.has(f)) bundled.set(f, null);
++          return f;
++        }
++      }
+       const resolved = await context.resolve(specifier, importer, {
+         skipSelf: true,
+       });
+@@ -451,18 +468,21 @@
+       if (specifier !== null) {
+         return specifier ?? null;
+       }
++      const optimizer = optimizerOf(context)!;
++      await optimizer.scanProcessing;
++      const known = optimizer.metadata.depInfoList.find(({ src }) => src === id);
++      if (known) {
++        return known.id;
++      }
+       const manifest = await packageOf(loader, id);
+       if (!manifest) {
+         return null;
+       }
+-      const path = `./${relative(manifest.dir, id)}`;
+-      const [subpath = path] =
+-        Object.entries(manifest.exports ?? {}).find(
+-          ([, target]) =>
+-            (typeof target === 'string' ? target : target.default) === path,
+-        ) ?? [];
++      const name = `mxflat/${relative(optimizer0(context).root, id)}`;
++      if (optimizer.options.noDiscovery) return null;
++      optimizer.registerMissingImport(name, id);
+
+-      return manifest.name + subpath.slice(1);
++      return name;
+     },
+     /**
+      * Offset `pos` of the text that the loader read from module `file`, as

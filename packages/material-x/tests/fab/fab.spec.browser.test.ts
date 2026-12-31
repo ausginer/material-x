@@ -2,7 +2,14 @@ import { afterEach, describe, expect, it } from 'vitest';
 import { commands, userEvent } from 'vitest/browser';
 import '../../src/fab/fab.ts';
 import '../../src/fab/link-fab.ts';
-import { nextFrame, pixels, resolveComputed } from '../browser.ts';
+import {
+  centreOf,
+  nextFrame,
+  pixels,
+  resolveComputed,
+  settleAnimations,
+} from '../browser.ts';
+import { focusFirst } from '../focus-indicator.ts';
 import { expectedLayers, renderedLayers } from '../support/elevation-layers.ts';
 import {
   FAB_COLOR_CASES,
@@ -33,6 +40,12 @@ async function createFAB({
   extended = null,
 }: FABOptions = {}): Promise<HTMLElement> {
   const fab = document.createElement(tag);
+
+  // An anchor without a reference takes no focus.
+  if (tag === 'mx-link-fab') {
+    fab.setAttribute('href', '#');
+  }
+
   const icon = document.createElement('span');
   icon.slot = 'icon';
   icon.style.cssText =
@@ -123,6 +136,172 @@ async function hover(fab: HTMLElement): Promise<HTMLElement> {
   await expect.poll(() => fab.matches(':hover')).toBe(true);
   return hovered;
 }
+
+/**
+ * Presses `fab`'s box with the mouse, reads it while the button is down, and
+ * releases the button. `fab` changes its level at once.
+ */
+async function readPressed<T>(
+  fab: HTMLElement,
+  read: (box: HTMLElement) => T,
+): Promise<T> {
+  const box = await hover(fab);
+  await commands.pointerPress(...centreOf(box));
+
+  try {
+    await expect.poll(() => fab.matches(':active')).toBe(true);
+    await nextFrame();
+    return read(box);
+  } finally {
+    await commands.pointerRelease();
+  }
+}
+
+type StateLayer = Readonly<{ color: string; opacity: number }>;
+
+/** The state layer that `fab` draws, once its transition has ended. */
+async function stateLayerOf(fab: HTMLElement): Promise<StateLayer> {
+  await nextFrame();
+  await settleAnimations(fab);
+  const { backgroundColor, opacity } = getComputedStyle(
+    fab.shadowRoot!.querySelector('.ripple')!,
+    '::before',
+  );
+
+  return { color: backgroundColor, opacity: Number(opacity) };
+}
+
+/** The state layer that `set` gives a focused FAB. */
+async function focusedLayer(set: string): Promise<StateLayer> {
+  const [color, opacity] = await Promise.all(
+    ['color', 'opacity'].map(
+      async (name) => await materialToken(`${set}.focused.state-layer.${name}`),
+    ),
+  );
+
+  return {
+    color: resolveComputed('background-color', String(color)),
+    opacity: Number(opacity),
+  };
+}
+
+/** What `mx-fab` and `mx-link-fab` draw focused and pressed (#1176). */
+const STATE_CASES = [
+  ...FAB_COLOR_CASES.map((testCase) => ({
+    ...testCase,
+    tag: 'mx-fab' as const,
+  })),
+  { ...FAB_COLOR_CASES[0]!, tag: 'mx-link-fab' as const },
+].flatMap(({ extendedContract, extendedSet, ...testCase }) => [
+  { ...testCase, form: 'regular', extended: null },
+  {
+    ...testCase,
+    form: 'extended',
+    extended: 'open' as const,
+    contract: extendedContract,
+    set: extendedSet,
+  },
+]);
+
+describe.each(STATE_CASES)(
+  '#1176: $form $tag $name state contract',
+  ({ set, contract: name, ...options }) => {
+    it("should draw its set's focused state layer on keyboard focus", async () => {
+      const fab = await createFAB(options);
+      await focusFirst(fab);
+
+      expect(await stateLayerOf(fab)).toEqual(await focusedLayer(set));
+    });
+
+    it("should draw its set's pressed elevation level under a press of the mouse", async () => {
+      const values = await contract(name, ['container.shadow-color']);
+      const level = await materialToken(`${set}.pressed.container.elevation`);
+
+      expect(
+        await readPressed(await createFAB(options), renderedLayers),
+      ).toEqual(expectedLayers(level, values['container.shadow-color']!));
+    });
+  },
+);
+
+describe('#1176: mx-fab focused and pressed', () => {
+  const [{ set, contract: name }] = FAB_COLOR_CASES as readonly [FABColorCase];
+
+  it('should draw the focused state layer on keyboard focus with the pointer on it', async () => {
+    const fab = await createFAB();
+    await focusFirst(fab);
+    await hover(fab);
+
+    expect(await stateLayerOf(fab)).toEqual(await focusedLayer(set));
+  });
+
+  it('should draw no state layer after a click of the mouse, with the pointer away', async () => {
+    const fab = await createFAB();
+    await userEvent.click(boxOf(fab));
+    await commands.pointerMove(0, 0, 1);
+
+    expect((await stateLayerOf(fab)).opacity).toBe(0);
+  });
+
+  it("should draw the pressed elevation level with the page's --md-fab-level", async () => {
+    const values = await contract(name, ['container.shadow-color']);
+    const fab = await createFAB();
+    fab.style.setProperty('--md-fab-level', '2');
+    fab.style.setProperty('--md-fab-hover-level', '9');
+
+    expect(await readPressed(fab, renderedLayers)).toEqual(
+      expectedLayers(2, values['container.shadow-color']!),
+    );
+  });
+
+  it('should move the level to the pressed one and back by the unfold duration', async () => {
+    const fab = await createFAB();
+    await hover(fab);
+    await nextFrame();
+    fab.style.setProperty('--md-fab-unfold-duration', '60s');
+
+    // Reads the running moves of the level, and brings them to their end.
+    const takeMoves = () => {
+      // Applies the change of state, which starts the transition.
+      renderedLayers(boxOf(fab));
+
+      return fab
+        .shadowRoot!.getAnimations()
+        .filter((animation) => animation instanceof CSSTransition)
+        .filter(({ transitionProperty }) => transitionProperty === '--_level')
+        .map((animation) => {
+          const { duration } = animation.effect!.getComputedTiming();
+          animation.finish();
+
+          return [
+            duration,
+            Number(getComputedStyle(boxOf(fab)).getPropertyValue('--_level')),
+          ];
+        });
+    };
+
+    const pressed = await readPressed(fab, takeMoves);
+    await expect.poll(() => fab.matches(':active')).toBe(false);
+    const levels = await Promise.all(
+      ['pressed', 'hovered'].map(
+        async (state) =>
+          await materialToken(`${set}.${state}.container.elevation`),
+      ),
+    );
+
+    expect([pressed, takeMoves()]).toEqual(
+      levels.map((level) => [[60_000, Number(level)]]),
+    );
+  });
+
+  it('should keep the elevation of a disabled FAB under a press of the mouse', async () => {
+    const fab = await createFAB();
+    fab.toggleAttribute('disabled', true);
+    const before = renderedLayers(await hover(fab));
+
+    expect(await readPressed(fab, renderedLayers)).toEqual(before);
+  });
+});
 
 describe.each(FAB_COLOR_CASES)(
   'mx-fab $name colour contract',

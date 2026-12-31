@@ -1,0 +1,80 @@
+# Readings at f014de932, with the base's style sheet (8bbc48fc7) for the comparison.
+
+## 1. The matrix (probes/fields.browser.test.ts.txt)
+872 fields in each of Chromium, Firefox and WebKit: 3 elements x filled/outlined x with/without a label x with/without icons, affixes and supporting text x 6 sizes
+(56px, 20px, 40px, 72px, 120px, input line of 30px) x 6 states (rest, value, focus, focus and value, error and value, disabled and value), and a multiline field with six lines.
+Boxes of the host, the line, the prefix, the suffix, the icons, the label, the outline and the supporting text, to 0.1px. The three engines give the same counts.
+
+group                       same as the base   changed
+filled with a label         218                0
+outlined with a label       218                0
+outlined without a label    218                0
+filled without a label      24                 194   (the 24: text field and select at 72px, where the two places coincide)
+
+filled without a label: host size as on the base in all 218; line, prefix, suffix and icons at the outlined field's places in all 218.
+The line moves up by 8px at every size but 72px and 120px of a text field and a select: 0px at 72px, and down by 24px at 120px, to the middle.
+
+## 2. The label slot's content changes (same probe; Chromium; Firefox and WebKit give the same file)
+Each figure is the line's start-end from the top edge, read after the microtasks and again in the next frame, before it is painted. A step whose readings differ would name each; none does.
+mx-text-field filled value start none:16-40 | append:24-48 | second:24-48 | remove one:24-48 | remove last:16-40 | child, no slot:16-40 | slot attribute set:24-48 | slot attribute off:16-40 | append:24-48 | replace:24-48 | text emptied:24-48 | hidden:24-48 | removed while detached:16-40 | added while detached:24-48 | add and remove in a task:16-40 | attribute outlined toggled:16-40
+mx-text-field filled empty start none:16-40 | append:24-48 | second:24-48 | remove one:24-48 | remove last:16-40 | child, no slot:16-40 | slot attribute set:24-48 | slot attribute off:16-40 | append:24-48 | replace:24-48 | text emptied:24-48 | hidden:24-48 | removed while detached:16-40 | added while detached:24-48 | add and remove in a task:16-40 | attribute outlined toggled:16-40
+mx-text-field filled focus start none:16-40 | append:24-48 | second:24-48 | remove one:24-48 | remove last:16-40 | child, no slot:16-40 | slot attribute set:24-48 | slot attribute off:16-40 | append:24-48 | replace:24-48 | text emptied:24-48 | hidden:24-48 | removed while detached:16-40 | added while detached:24-48 | add and remove in a task:16-40 | attribute outlined toggled:16-40
+mx-text-field outlined value start none:16-40 | append:16-40 | second:16-40 | remove one:16-40 | remove last:16-40 | child, no slot:16-40 | slot attribute set:16-40 | slot attribute off:16-40 | append:16-40 | replace:16-40 | text emptied:16-40 | hidden:16-40 | removed while detached:16-40 | added while detached:16-40 | add and remove in a task:16-40 | attribute outlined toggled:16-40
+mx-text-field outlined empty start none:16-40 | append:16-40 | second:16-40 | remove one:16-40 | remove last:16-40 | child, no slot:16-40 | slot attribute set:16-40 | slot attribute off:16-40 | append:16-40 | replace:16-40 | text emptied:16-40 | hidden:16-40 | removed while detached:16-40 | added while detached:16-40 | add and remove in a task:16-40 | attribute outlined toggled:16-40
+mx-text-field outlined focus start none:16-40 | append:16-40 | second:16-40 | remove one:16-40 | remove last:16-40 | child, no slot:16-40 | slot attribute set:16-40 | slot attribute off:16-40 | append:16-40 | replace:16-40 | text emptied:16-40 | hidden:16-40 | removed while detached:16-40 | added while detached:16-40 | add and remove in a task:16-40 | attribute outlined toggled:16-40
+mx-multiline-text-field filled value start none:16-40 | append:24-48 | second:24-48 | remove one:24-48 | remove last:16-40 | child, no slot:16-40 | slot attribute set:24-48 | slot attribute off:16-40 | append:24-48 | replace:24-48 | text emptied:24-48 | hidden:24-48 | removed while detached:16-40 | added while detached:24-48 | add and remove in a task:16-40 | attribute outlined toggled:16-40
+mx-multiline-text-field filled empty start none:16-40 | append:24-48 | second:24-48 | remove one:24-48 | remove last:16-40 | child, no slot:16-40 | slot attribute set:24-48 | slot attribute off:16-40 | append:24-48 | replace:24-48 | text emptied:24-48 | hidden:24-48 | removed while detached:16-40 | added while detached:24-48 | add and remove in a task:16-40 | attribute outlined toggled:16-40
+mx-multiline-text-field filled focus start none:16-40 | append:24-48 | second:24-48 | remove one:24-48 | remove last:16-40 | child, no slot:16-40 | slot attribute set:24-48 | slot attribute off:16-40 | append:24-48 | replace:24-48 | text emptied:24-48 | hidden:24-48 | removed while detached:16-40 | added while detached:24-48 | add and remove in a task:16-40 | attribute outlined toggled:16-40
+mx-multiline-text-field outlined value start none:16-40 | append:16-40 | second:16-40 | remove one:16-40 | remove last:16-40 | child, no slot:16-40 | slot attribute set:16-40 | slot attribute off:16-40 | append:16-40 | replace:16-40 | text emptied:16-40 | hidden:16-40 | removed while detached:16-40 | added while detached:16-40 | add and remove in a task:16-40 | attribute outlined toggled:16-40
+mx-multiline-text-field outlined empty start none:16-40 | append:16-40 | second:16-40 | remove one:16-40 | remove last:16-40 | child, no slot:16-40 | slot attribute set:16-40 | slot attribute off:16-40 | append:16-40 | replace:16-40 | text emptied:16-40 | hidden:16-40 | removed while detached:16-40 | added while detached:16-40 | add and remove in a task:16-40 | attribute outlined toggled:16-40
+mx-multiline-text-field outlined focus start none:16-40 | append:16-40 | second:16-40 | remove one:16-40 | remove last:16-40 | child, no slot:16-40 | slot attribute set:16-40 | slot attribute off:16-40 | append:16-40 | replace:16-40 | text emptied:16-40 | hidden:16-40 | removed while detached:16-40 | added while detached:16-40 | add and remove in a task:16-40 | attribute outlined toggled:16-40
+mx-select filled value start none:16-40 | append:24-48 | second:24-48 | remove one:24-48 | remove last:16-40 | append:24-48 | replace:24-48 | text emptied:24-48 | hidden:24-48 | removed while detached:16-40 | added while detached:24-48 | add and remove in a task:16-40 | attribute outlined toggled:16-40
+mx-select filled empty start none:16-40 | append:24-48 | second:24-48 | remove one:24-48 | remove last:16-40 | append:24-48 | replace:24-48 | text emptied:24-48 | hidden:24-48 | removed while detached:16-40 | added while detached:24-48 | add and remove in a task:16-40 | attribute outlined toggled:16-40
+mx-select filled focus start none:16-40 | append:24-48 | second:24-48 | remove one:24-48 | remove last:16-40 | append:24-48 | replace:24-48 | text emptied:24-48 | hidden:24-48 | removed while detached:16-40 | added while detached:24-48 | add and remove in a task:16-40 | attribute outlined toggled:16-40
+mx-select outlined value start none:16-40 | append:16-40 | second:16-40 | remove one:16-40 | remove last:16-40 | append:16-40 | replace:16-40 | text emptied:16-40 | hidden:16-40 | removed while detached:16-40 | added while detached:16-40 | add and remove in a task:16-40 | attribute outlined toggled:16-40
+mx-select outlined empty start none:16-40 | append:16-40 | second:16-40 | remove one:16-40 | remove last:16-40 | append:16-40 | replace:16-40 | text emptied:16-40 | hidden:16-40 | removed while detached:16-40 | added while detached:16-40 | add and remove in a task:16-40 | attribute outlined toggled:16-40
+mx-select outlined focus start none:16-40 | append:16-40 | second:16-40 | remove one:16-40 | remove last:16-40 | append:16-40 | replace:16-40 | text emptied:16-40 | hidden:16-40 | removed while detached:16-40 | added while detached:16-40 | add and remove in a task:16-40 | attribute outlined toggled:16-40
+first frames, labelled mx-text-field sync 16-40 24-48,24-48,24-48
+first frames, labelled mx-multiline-text-field sync 16-40 24-48,24-48,24-48
+first frames, labelled mx-select sync 16-40 24-48,24-48,24-48
+forwarded slot mx-text-field empty 24-48 with a label 24-48 emptied 24-48
+forwarded slot mx-multiline-text-field empty 24-48 with a label 24-48 emptied 24-48
+forwarded slot mx-select empty 24-48 with a label 24-48 emptied 24-48
+
+## 3. A wrapper that forwards a slot (probes/forwarded.browser.test.ts.txt, Chromium)
+mx-text-field filled label none: line top 16.0 line left 16.0 field height 56.0
+mx-text-field filled label forwarded empty: line top 24.0 line left 16.0 field height 56.0
+mx-text-field filled label forwarded full: line top 24.0 line left 16.0 field height 56.0
+mx-text-field filled lead none: line top 16.0 line left 16.0 field height 56.0
+mx-text-field filled lead forwarded empty: line top 16.0 line left 28.0 field height 56.0
+mx-text-field filled lead forwarded full: line top 16.0 line left 73.7 field height 56.0
+mx-text-field filled support none: line top 16.0 line left 16.0 field height 56.0
+mx-text-field filled support forwarded empty: line top 16.0 line left 16.0 field height 60.0
+mx-text-field filled support forwarded full: line top 16.0 line left 16.0 field height 76.0
+mx-text-field outlined label none: line top 16.0 line left 16.0 field height 56.0
+mx-text-field outlined label forwarded empty: line top 16.0 line left 16.0 field height 56.0
+mx-text-field outlined label forwarded full: line top 16.0 line left 16.0 field height 56.0
+mx-text-field outlined lead none: line top 16.0 line left 16.0 field height 56.0
+mx-text-field outlined lead forwarded empty: line top 16.0 line left 28.0 field height 56.0
+mx-text-field outlined lead forwarded full: line top 16.0 line left 73.7 field height 56.0
+mx-text-field outlined support none: line top 16.0 line left 16.0 field height 56.0
+mx-text-field outlined support forwarded empty: line top 16.0 line left 16.0 field height 60.0
+mx-text-field outlined support forwarded full: line top 16.0 line left 16.0 field height 76.0
+mx-select filled label none: line top 16.0 line left 16.0 field height 56.0
+mx-select filled label forwarded empty: line top 24.0 line left 16.0 field height 56.0
+mx-select filled label forwarded full: line top 24.0 line left 16.0 field height 56.0
+mx-select filled lead none: line top 16.0 line left 16.0 field height 56.0
+mx-select filled lead forwarded empty: line top 16.0 line left 28.0 field height 56.0
+mx-select filled lead forwarded full: line top 16.0 line left 73.7 field height 56.0
+mx-select filled support none: line top 16.0 line left 16.0 field height 56.0
+mx-select filled support forwarded empty: line top 16.0 line left 16.0 field height 60.0
+mx-select filled support forwarded full: line top 16.0 line left 16.0 field height 76.0
+mx-select outlined label none: line top 16.0 line left 16.0 field height 56.0
+mx-select outlined label forwarded empty: line top 16.0 line left 16.0 field height 56.0
+mx-select outlined label forwarded full: line top 16.0 line left 16.0 field height 56.0
+mx-select outlined lead none: line top 16.0 line left 16.0 field height 56.0
+mx-select outlined lead forwarded empty: line top 16.0 line left 28.0 field height 56.0
+mx-select outlined lead forwarded full: line top 16.0 line left 73.7 field height 56.0
+mx-select outlined support none: line top 16.0 line left 16.0 field height 56.0
+mx-select outlined support forwarded empty: line top 16.0 line left 16.0 field height 60.0
+mx-select outlined support forwarded full: line top 16.0 line left 16.0 field height 76.0

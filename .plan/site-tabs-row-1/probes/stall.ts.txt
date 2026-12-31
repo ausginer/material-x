@@ -1,0 +1,122 @@
+// How the parser can be past the section bar's script while the first section isn't parsed.
+// node stall.ts <engine> <own|after> <loads> <parallel> [hash]
+//   own:   the row's own cut, inside the script's text, with its pause of 1000 ms
+//   after: one more cut right after the script's end tag
+import { createRequire } from 'node:module';
+import { cpus } from 'node:os';
+import { serveSite } from './serve.ts';
+const require = createRequire(process.env.SITE! + '/package.json');
+const pw = require('playwright');
+const [engine, mode, loads, parallel, hash = '#tokens'] = process.argv.slice(2);
+const browser = await (engine === 'chromium'
+  ? pw.chromium.launch({ channel: 'chromium' })
+  : pw[engine!].launch());
+let rest = 0;
+const site = await serveSite(process.env.DIST!, undefined, {
+  isWithoutExpect: true,
+  splitPage: (html: string) => {
+    const start = html.indexOf('<script', html.indexOf('</mx-link-tabs>'));
+    const end = html.indexOf('</script>', start);
+    rest = html.length - Math.round((start + end) / 2);
+    return [
+      Math.round((start + end) / 2),
+      ...(mode === 'after' ? [end + 9] : []),
+    ];
+  },
+  pause: 1000,
+});
+async function load() {
+  const context = await browser.newContext({
+    viewport: { width: 1280, height: 900 },
+    deviceScaleFactor: 1,
+  });
+  const page = await context.newPage();
+  await context.route(
+    ({ origin }: URL) => origin !== new URL(site.url).origin,
+    (r: any) => r.abort(),
+  );
+  await context.route(/\/_astro\/.*\.js$/u, (r: any) => r.abort());
+  await context.addInitScript(() => {
+    const frames: any[] = [];
+    (window as any).__f = frames;
+    const visible = (e: any) =>
+      e?.checkVisibility({ opacityProperty: true, visibilityProperty: true }) ??
+      false;
+    const record = () => {
+      const bar = document.querySelector('.section-bar');
+      const tabs = [...document.querySelectorAll('.section-bar mx-link-tab')];
+      const hold = bar?.previousElementSibling as HTMLStyleElement | null;
+      frames.push({
+        t: Math.round(performance.now()),
+        stage: document.getElementById('playground')
+          ? 'after'
+          : document.querySelector('.section-bar + style + script')
+            ? 'inside'
+            : 'before',
+        ran: hold?.sheet?.disabled === true,
+        state: history.state,
+        bar:
+          visible(bar) &&
+          tabs.some((t) => visible(t.shadowRoot?.querySelector('a'))),
+        drawn: tabs
+          .filter((t) =>
+            t.shadowRoot
+              ?.querySelector('.indicator')
+              ?.checkVisibility({
+                opacityProperty: true,
+                visibilityProperty: true,
+              }),
+          )
+          .map((t) => t.getAttribute('href'))
+          .join(),
+        nodes: document.querySelectorAll('*').length,
+        body: document.querySelector('.component-body')?.children.length ?? 0,
+      });
+      requestAnimationFrame(record);
+    };
+    requestAnimationFrame(record);
+  });
+  await page.goto(site.url + 'components/buttons/' + hash, {
+    waitUntil: 'commit',
+  });
+  await page.waitForSelector('#accessibility', { state: 'attached' });
+  await page.waitForTimeout(800);
+  const frames: any[] = await page.evaluate(() => (window as any).__f);
+  await context.close();
+  const wrong = frames.filter((f) => f.stage !== 'after' && f.bar);
+  return {
+    wrong: wrong.length,
+    span: wrong.length ? wrong.at(-1).t - wrong[0].t : 0,
+    drawnBeforeState: frames.filter((f) => f.bar && f.state === null).length,
+    ranInWrong: wrong.filter((f) => f.ran).length,
+    drawnBeforeRun: frames.filter((f) => f.bar && !f.ran).length,
+    drawn: [...new Set(wrong.map((f) => f.drawn))].join('|'),
+    nodes: [...new Set(wrong.map((f) => f.nodes + '/' + f.body))].join(' '),
+    inside: frames.filter((f) => f.stage === 'inside' && !f.ran).length,
+  };
+}
+const out: any[] = [];
+let left = Number(loads);
+await Promise.all(
+  Array.from({ length: Number(parallel) }, async () => {
+    while (left-- > 0) out.push(await load());
+  }),
+);
+const bad = out.filter((o) => o.wrong);
+console.log(
+  JSON.stringify({
+    engine,
+    version: browser.version(),
+    mode,
+    hash,
+    loads: out.length,
+    cores: cpus().length,
+    rest,
+    failed: bad.length,
+    drawnBeforeRun: out.reduce((a, o) => a + o.drawnBeforeRun, 0),
+    drawnBeforeState: out.reduce((a, o) => a + o.drawnBeforeState, 0),
+  }),
+);
+for (const b of bad.slice(0, 12)) console.log(JSON.stringify(b));
+await browser.close();
+await site.close();

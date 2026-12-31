@@ -1,0 +1,135 @@
+Runs of the review of #918 at a66b797a4, 2026-12-21, in slot e, one engine at a time.
+The script is probes/run.sh.txt, and probes/mutate.mjs.txt writes each mutation of
+packages/material-x/src/fab/styles/default/main.styles.css:
+
+  M1  the rule removed
+  M2  the rule's declarations replaced by `display: none`
+  M3  the rule without `overflow: hidden`
+  M5  the rule's declarations replaced by `display: block; position: absolute; visibility: hidden`
+  M6  the rule's selector widened to `:host .label`, so it applies to every FAB
+
+"base" is tests/fab/ unmutated, with the probe probes/label-content.browser.test.ts.txt
+copied in as tests/fab/zz-probe.browser.test.ts. "probe" is that file alone. The
+mutation runs are tests/fab/fab* and tests/fab/link-fab*, without the probe. Each
+line counts the rows that didn't pass, by file and title.
+
+=== chromium base: 331 passed, 0 failed, 0 skipped
+
+=== chromium probe: 70 passed, 0 failed, 0 skipped
+
+=== chromium M1: 189 passed, 72 failed, 0 skipped
+  fab-label.browser.test.ts | should have the container that it has with an empty slot | failed: 36
+  fab-label.browser.test.ts | should paint nothing of the label | failed: 36
+=== chromium M2: 253 passed, 8 failed, 0 skipped
+  fab-hover.browser.test.ts | should draw the elevation level in at least 20 of 40 frames of a hover | failed: 2
+  fab-label.browser.test.ts | should be its label, an element, | failed: 6
+=== chromium M3: 225 passed, 36 failed, 0 skipped
+  fab-label.browser.test.ts | should paint nothing of the label | failed: 36
+=== chromium M5: 255 passed, 6 failed, 0 skipped
+  fab-label.browser.test.ts | should be its label, an element, | failed: 6
+=== chromium M6: 261 passed, 0 failed, 0 skipped
+
+=== firefox base: 316 passed, 0 failed, 15 skipped
+  fab-label.browser.test.ts | should be its label, text, | skipped: 6
+  fab-label.browser.test.ts | should be its label, an element, | skipped: 6
+  link-fab.browser.test.ts | should be a link named by the host's aria-label | skipped: 1
+  link-fab.browser.test.ts | should not be a link without href | skipped: 1
+  link-fab.browser.test.ts | should name the open extended link by its label | skipped: 1
+=== firefox probe: 70 passed, 0 failed, 0 skipped
+
+=== firefox M1: 174 passed, 72 failed, 15 skipped
+  fab-label.browser.test.ts | should have the container that it has with an empty slot | failed: 36
+  fab-label.browser.test.ts | should paint nothing of the label | failed: 36
+  fab-label.browser.test.ts | should be its label, text, | skipped: 6
+  fab-label.browser.test.ts | should be its label, an element, | skipped: 6
+  link-fab.browser.test.ts | should be a link named by the host's aria-label | skipped: 1
+  link-fab.browser.test.ts | should not be a link without href | skipped: 1
+  link-fab.browser.test.ts | should name the open extended link by its label | skipped: 1
+=== firefox M2: 244 passed, 2 failed, 15 skipped
+  fab-hover.browser.test.ts | should draw the elevation level in at least 20 of 40 frames of a hover | failed: 2
+  fab-label.browser.test.ts | should be its label, text, | skipped: 6
+  fab-label.browser.test.ts | should be its label, an element, | skipped: 6
+  link-fab.browser.test.ts | should be a link named by the host's aria-label | skipped: 1
+  link-fab.browser.test.ts | should not be a link without href | skipped: 1
+  link-fab.browser.test.ts | should name the open extended link by its label | skipped: 1
+=== firefox M3: 210 passed, 36 failed, 15 skipped
+  fab-label.browser.test.ts | should paint nothing of the label | failed: 36
+  fab-label.browser.test.ts | should be its label, text, | skipped: 6
+  fab-label.browser.test.ts | should be its label, an element, | skipped: 6
+  link-fab.browser.test.ts | should be a link named by the host's aria-label | skipped: 1
+  link-fab.browser.test.ts | should not be a link without href | skipped: 1
+  link-fab.browser.test.ts | should name the open extended link by its label | skipped: 1
+=== firefox M5: 246 passed, 0 failed, 15 skipped
+  fab-label.browser.test.ts | should be its label, text, | skipped: 6
+  fab-label.browser.test.ts | should be its label, an element, | skipped: 6
+  link-fab.browser.test.ts | should be a link named by the host's aria-label | skipped: 1
+  link-fab.browser.test.ts | should not be a link without href | skipped: 1
+  link-fab.browser.test.ts | should name the open extended link by its label | skipped: 1
+=== firefox M6: 246 passed, 0 failed, 15 skipped
+  fab-label.browser.test.ts | should be its label, text, | skipped: 6
+  fab-label.browser.test.ts | should be its label, an element, | skipped: 6
+  link-fab.browser.test.ts | should be a link named by the host's aria-label | skipped: 1
+  link-fab.browser.test.ts | should not be a link without href | skipped: 1
+  link-fab.browser.test.ts | should name the open extended link by its label | skipped: 1
+=== webkit base: 316 passed, 0 failed, 15 skipped
+  fab-label.browser.test.ts | should be its label, text, | skipped: 6
+  fab-label.browser.test.ts | should be its label, an element, | skipped: 6
+  link-fab.browser.test.ts | should be a link named by the host's aria-label | skipped: 1
+  link-fab.browser.test.ts | should not be a link without href | skipped: 1
+  link-fab.browser.test.ts | should name the open extended link by its label | skipped: 1
+=== webkit probe: 70 passed, 0 failed, 0 skipped
+
+=== webkit M1: 174 passed, 72 failed, 15 skipped
+  fab-label.browser.test.ts | should have the container that it has with an empty slot | failed: 36
+  fab-label.browser.test.ts | should paint nothing of the label | failed: 36
+  fab-label.browser.test.ts | should be its label, text, | skipped: 6
+  fab-label.browser.test.ts | should be its label, an element, | skipped: 6
+  link-fab.browser.test.ts | should be a link named by the host's aria-label | skipped: 1
+  link-fab.browser.test.ts | should not be a link without href | skipped: 1
+  link-fab.browser.test.ts | should name the open extended link by its label | skipped: 1
+=== webkit M2: 244 passed, 2 failed, 15 skipped
+  fab-hover.browser.test.ts | should draw the elevation level in at least 20 of 40 frames of a hover | failed: 2
+  fab-label.browser.test.ts | should be its label, text, | skipped: 6
+  fab-label.browser.test.ts | should be its label, an element, | skipped: 6
+  link-fab.browser.test.ts | should be a link named by the host's aria-label | skipped: 1
+  link-fab.browser.test.ts | should not be a link without href | skipped: 1
+  link-fab.browser.test.ts | should name the open extended link by its label | skipped: 1
+=== webkit M3: 210 passed, 36 failed, 15 skipped
+  fab-label.browser.test.ts | should paint nothing of the label | failed: 36
+  fab-label.browser.test.ts | should be its label, text, | skipped: 6
+  fab-label.browser.test.ts | should be its label, an element, | skipped: 6
+  link-fab.browser.test.ts | should be a link named by the host's aria-label | skipped: 1
+  link-fab.browser.test.ts | should not be a link without href | skipped: 1
+  link-fab.browser.test.ts | should name the open extended link by its label | skipped: 1
+=== webkit M5: 246 passed, 0 failed, 15 skipped
+  fab-label.browser.test.ts | should be its label, text, | skipped: 6
+  fab-label.browser.test.ts | should be its label, an element, | skipped: 6
+  link-fab.browser.test.ts | should be a link named by the host's aria-label | skipped: 1
+  link-fab.browser.test.ts | should not be a link without href | skipped: 1
+  link-fab.browser.test.ts | should name the open extended link by its label | skipped: 1
+=== webkit M6: 246 passed, 0 failed, 15 skipped
+  fab-label.browser.test.ts | should be its label, text, | skipped: 6
+  fab-label.browser.test.ts | should be its label, an element, | skipped: 6
+  link-fab.browser.test.ts | should be a link named by the host's aria-label | skipped: 1
+  link-fab.browser.test.ts | should not be a link without href | skipped: 1
+  link-fab.browser.test.ts | should name the open extended link by its label | skipped: 1
+
+=== chromium, the other files that render a FAB, unmutated
+=== chromium rest: 1594 passed, 0 failed, 0 skipped
+
+  files: tests/axe.browser.test.ts, tests/default-keywords.browser.test.ts, tests/fieldset-disabled.browser.test.ts, tests/private-properties.browser.test.ts, tests/reduced-motion-document.browser.test.ts, tests/reduced-motion.browser.test.ts, tests/traits-baseline.browser.test.ts, tests/core/hidden.browser.test.ts, tests/icon/icon.browser.test.ts, tests/tooltip/tooltip.browser.test.ts, tests/core/animations/ripple-wiring.browser.test.ts, tests/core/animations/ripple.browser.test.ts, tests/core/traits/focus-forwarding.browser.test.ts, tests/core/utils/useARIAReferences.browser.test.ts, tests/core/elevation.spec.browser.test.ts, tests/core/hover-layer.spec.browser.test.ts, tests/forced-colors/forced-colors.spec.browser.test.ts, tests/navigation/navigation-rail.spec.browser.test.ts, tests/toolbar/floating-toolbar.spec.browser.test.ts
+
+=== chromium visual (MX_TEST_VISUAL=1), tests/forced-colors and tests/navigation/navigation-rail,
+unmutated and with M6. Every row fails both times, because the local environment
+doesn't match the runner's baselines, so only the change in the differing pixels
+is read:
+  base
+    should match the link FABs in every color, size and extended form | 1071 pixels (ratio 0.01) differ.
+    should match the FABs in every color, size and extended form | 1256 pixels (ratio 0.01) differ.
+    should match an expanded rail | 2844 pixels (ratio 0.03) differ.
+    should match an expanded rail right to left | 2927 pixels (ratio 0.03) differ.
+  M6
+    should match the link FABs in every color, size and extended form | 1429 pixels (ratio 0.02) differ.
+    should match the FABs in every color, size and extended form | 2190 pixels (ratio 0.02) differ.
+    should match an expanded rail | 6383 pixels (ratio 0.05) differ.
+    should match an expanded rail right to left | 6473 pixels (ratio 0.05) differ.

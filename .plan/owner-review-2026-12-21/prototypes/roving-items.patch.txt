@@ -1,0 +1,1040 @@
+diff --git a/packages/core/files.json b/packages/core/files.json
+index bd9f9fc27..e080a3e87 100644
+--- a/packages/core/files.json
++++ b/packages/core/files.json
+@@ -13,6 +13,7 @@
+     "controllers/useMutationObserver",
+     "controllers/useResizeObserver",
+     "controllers/useRovingTabindex",
++    "controllers/useSlottedItems",
+     "controllers/useShadowDOM",
+     "element",
+     "traits/attribute-traits",
+diff --git a/packages/core/package.json b/packages/core/package.json
+index fe189e82b..fe161cb28 100644
+--- a/packages/core/package.json
++++ b/packages/core/package.json
+@@ -63,6 +63,10 @@
+       "types": "./controllers/useRovingTabindex.d.ts",
+       "default": "./controllers/useRovingTabindex.js"
+     },
++    "./controllers/useSlottedItems.js": {
++      "types": "./controllers/useSlottedItems.d.ts",
++      "default": "./controllers/useSlottedItems.js"
++    },
+     "./controllers/useShadowDOM.js": {
+       "types": "./controllers/useShadowDOM.d.ts",
+       "default": "./controllers/useShadowDOM.js"
+diff --git a/packages/core/src/controllers/useRovingTabindex.ts b/packages/core/src/controllers/useRovingTabindex.ts
+index a87bb08b6..6c473457f 100644
+--- a/packages/core/src/controllers/useRovingTabindex.ts
++++ b/packages/core/src/controllers/useRovingTabindex.ts
+@@ -27,23 +27,6 @@ export type RovingEnd = 'first' | 'last';
+  * @typeParam T - The component's items.
+  */
+ export interface RovingTabindexOptions<T extends HTMLElement> {
+-  /**
+-   * Selector of the slot whose elements are the items, in the host's shadow
+-   * root. Defaults to the first `slot`.
+-   */
+-  readonly slot?: string;
+-  /**
+-   * Accepts the slot's elements that are items. Without it, every element
+-   * assigned to the slot is an item.
+-   */
+-  readonly isItem?: (element: Element) => element is T;
+-  /**
+-   * Takes the items from the slot's elements and their light-DOM descendants,
+-   * in tree order, rather than from the slot's elements alone. The items of
+-   * all the slot's elements are one group. Give `isItem` with it: without it,
+-   * every element is an item. Shadow trees are not searched.
+-   */
+-  readonly nested?: boolean;
+   /**
+    * Returns the component's current item, such as its selected one, or nothing.
+    * It is called with the items, in slot order, each time the tab stop is
+@@ -96,10 +79,6 @@ export interface RovingTabindexOptions<T extends HTMLElement> {
+  */
+ export type RovingTabStopUpdate = () => void;
+ 
+-function isHTMLElement(element: Element): element is HTMLElement {
+-  return element instanceof HTMLElement;
+-}
+-
+ function canTakeFocus(item: HTMLElement, host: ControlledElement): boolean {
+   if (item.hasAttribute('disabled')) {
+     return false;
+@@ -134,30 +113,35 @@ function hasKeyModifier(event: KeyboardEvent): boolean {
+  */
+ class RovingItems<T extends HTMLElement> {
+   readonly #host: ControlledElement;
++  readonly #getItems: () => readonly T[];
+   readonly #applyTabStop: (item: T, isTabStop: boolean) => void;
+-  #items: readonly T[] = [];
+   // The item that focus was in last, while it is an item.
+   #chosen: T | undefined;
+ 
+   constructor(
+     host: ControlledElement,
++    getItems: () => readonly T[],
+     applyTabStop: (item: T, isTabStop: boolean) => void,
+   ) {
+     this.#host = host;
++    this.#getItems = getItems;
+     this.#applyTabStop = applyTabStop;
+   }
+ 
+-  // Signal-style API: avoids `items.items` at the call site.
+-  // oxlint-disable-next-line accessor-pairs
+-  set value(value: readonly T[]) {
+-    this.#items = value;
++  get #items(): readonly T[] {
++    return this.#getItems();
++  }
+ 
+-    // An item that is focused in the task that adds it has no `focusin` as an
+-    // item.
++  /**
++   * Forgets the chosen item when it left, and remembers one that is focused in
++   * the task that adds it, which has no `focusin` as an item.
++   */
++  sync(): void {
+     const { focused } = this;
+     this.#chosen =
+-      (focused && canTakeFocus(focused, this.#host) ? focused : undefined) ??
+-      value.find((item) => item === this.#chosen);
++      focused && canTakeFocus(focused, this.#host)
++        ? focused
++        : this.#items.find((item) => item === this.#chosen);
+   }
+ 
+   /**
+@@ -211,14 +195,10 @@ class RovingItems<T extends HTMLElement> {
+     focused: T | undefined,
+     getCurrent?: (items: readonly T[]) => T | null | undefined,
+   ): T | undefined {
+-    const { eligible } = this;
+     const current = getCurrent?.(this.#items);
+ 
+-    return (
+-      eligible.find((item) => item === focused) ??
+-      eligible.find((item) => item === current) ??
+-      eligible.find((item) => item === this.#chosen) ??
+-      eligible[0]
++    return [focused, current, this.#chosen, ...this.#items].find(
++      (item): item is T => !!item && canTakeFocus(item, this.#host),
+     );
+   }
+ 
+@@ -298,13 +278,9 @@ class RovingItems<T extends HTMLElement> {
+  */
+ export function useRovingTabindex<T extends HTMLElement = HTMLElement>(
+   host: ControlledElement,
++  getItems: () => readonly T[],
+   {
+-    slot: slotSelector = 'slot',
+-    // The default guard accepts every element, which `T` then describes.
+-    // oxlint-disable-next-line typescript/no-unsafe-type-assertion
+-    isItem = isHTMLElement as (element: Element) => element is T,
+     getCurrent,
+-    nested,
+     getAxis,
+     onKeyFocus,
+     stopAtEnds = false,
+@@ -319,6 +295,7 @@ export function useRovingTabindex<T extends HTMLElement = HTMLElement>(
+ 
+   const items = new RovingItems<T>(
+     host,
++    getItems,
+     applyTabStop ??
+       ((item, isTabStop) => {
+         if (!former.has(item)) {
+@@ -334,40 +311,8 @@ export function useRovingTabindex<T extends HTMLElement = HTMLElement>(
+   };
+ 
+   const update = () => {
+-    chooseTabStop(items.focused);
+-  };
+-
+-  const slot = host.shadowRoot!.querySelector<HTMLSlotElement>(slotSelector)!;
+-  let assigned: readonly Node[] = [];
+-  // The names whose definition is awaited. A wait holds the name and not the
+-  // element, so an element that leaves the items isn't kept reachable when its
+-  // name is never defined.
+-  const awaited = new Set<string>();
+-
+-  const observer = new MutationObserver((records) => {
+-    // Only nested items observe a subtree's elements.
+-    if (records.some(({ type }) => type === 'childList')) {
+-      read();
+-    } else {
+-      update();
+-    }
+-  });
+-
+-  const getCandidates = () =>
+-    nested
+-      ? assigned.flatMap((node) =>
+-          node instanceof Element ? [node, ...node.querySelectorAll('*')] : [],
+-        )
+-      : assigned;
+-
+-  const read = () => {
+-    const candidates = getCandidates();
+-    const value = candidates.filter(
+-      (node): node is T => node instanceof Element && isItem(node),
+-    );
+-
+     if (former.size > 0) {
+-      const kept = new Set(value);
++      const kept = new Set(getItems());
+ 
+       for (const [element, attribute] of former) {
+         if (!kept.has(element)) {
+@@ -377,73 +322,13 @@ export function useRovingTabindex<T extends HTMLElement = HTMLElement>(
+       }
+     }
+ 
+-    items.value = value;
+-    update();
+-
+-    observer.disconnect();
+-
+-    if (nested) {
+-      for (const node of assigned) {
+-        if (node instanceof Element) {
+-          observer.observe(node, {
+-            attributeFilter: ['hidden', 'disabled'],
+-            childList: true,
+-            subtree: true,
+-          });
+-        }
+-      }
+-    } else {
+-      for (const item of value) {
+-        observer.observe(item, { attributeFilter: ['hidden', 'disabled'] });
+-      }
+-    }
+-
+-    for (const node of candidates) {
+-      // A customized built-in element is never an item, and its local name is
+-      // no name that `whenDefined` accepts.
+-      if (
+-        node instanceof HTMLElement &&
+-        node.localName.includes('-') &&
+-        !node.matches(':defined') &&
+-        !awaited.has(node.localName)
+-      ) {
+-        const name = node.localName;
+-        awaited.add(name);
+-        void customElements.whenDefined(name).then(() => {
+-          readDefined(name);
+-        });
+-      }
+-    }
+-  };
+-
+-  const readDefined = (name: string) => {
+-    awaited.delete(name);
+-    assigned = slot.assignedNodes();
+-
+-    const named = getCandidates().filter(
+-      (node): node is Element =>
+-        node instanceof Element && node.localName === name,
+-    );
+-
+-    if (named.length > 0) {
+-      for (const node of named) {
+-        // A node cloned from a template isn't upgraded by its definition until
+-        // it is connected.
+-        customElements.upgrade(node);
+-      }
+-
+-      read();
+-    }
++    items.sync();
++    chooseTabStop(items.focused);
+   };
+ 
+   // While the host was out, no item had a computed `display`.
+   useConnected(host, update);
+ 
+-  slot.addEventListener('slotchange', () => {
+-    assigned = slot.assignedNodes();
+-    read();
+-  });
+-
+   host.addEventListener('keydown', (event) => {
+     const { key } = event;
+     const isEdge = key === 'Home' || key === 'End';
+@@ -516,5 +401,16 @@ export function useRovingTabindex<T extends HTMLElement = HTMLElement>(
+     }
+   });
+ 
+-  return update;
++  let queued = false;
++  const later = () => {
++    if (!queued) {
++      queued = true;
++      queueMicrotask(() => {
++        queued = false;
++        update();
++      });
++    }
++  };
++
++  return later;
+ }
+diff --git a/packages/core/src/controllers/useSlottedItems.ts b/packages/core/src/controllers/useSlottedItems.ts
+new file mode 100644
+index 000000000..140915cda
+--- /dev/null
++++ b/packages/core/src/controllers/useSlottedItems.ts
+@@ -0,0 +1,111 @@
++export interface SlottedItemsOptions<T extends HTMLElement> {
++  readonly isItem?: (element: Element) => element is T;
++  readonly nested?: boolean;
++}
++
++function isHTMLElement(element: Element): element is HTMLElement {
++  return element instanceof HTMLElement;
++}
++
++export function useSlottedItems<T extends HTMLElement = HTMLElement>(
++  slot: HTMLSlotElement,
++  update: () => void,
++  {
++    // oxlint-disable-next-line typescript/no-unsafe-type-assertion
++    isItem = isHTMLElement as (element: Element) => element is T,
++    nested,
++  }: SlottedItemsOptions<T> = {},
++): () => readonly T[] {
++  let items: readonly T[] = [];
++  let assigned: readonly Node[] = [];
++  // The names whose definition is awaited. A wait holds the name and not the
++  // element, so an element that leaves the items isn't kept reachable when its
++  // name is never defined.
++  const awaited = new Set<string>();
++
++  const observer = new MutationObserver((records) => {
++    // Only nested items observe a subtree's elements.
++    if (records.some(({ type }) => type === 'childList')) {
++      read();
++    } else {
++      update();
++    }
++  });
++
++  const getCandidates = () =>
++    nested
++      ? assigned.flatMap((node) =>
++          node instanceof Element ? [node, ...node.querySelectorAll('*')] : [],
++        )
++      : assigned;
++
++  const read = () => {
++    const candidates = getCandidates();
++    items = candidates.filter(
++      (node): node is T => node instanceof Element && isItem(node),
++    );
++    update();
++
++    observer.disconnect();
++
++    if (nested) {
++      for (const node of assigned) {
++        if (node instanceof Element) {
++          observer.observe(node, {
++            attributeFilter: ['hidden', 'disabled'],
++            childList: true,
++            subtree: true,
++          });
++        }
++      }
++    } else {
++      for (const item of items) {
++        observer.observe(item, { attributeFilter: ['hidden', 'disabled'] });
++      }
++    }
++
++    for (const node of candidates) {
++      // A customized built-in element is never an item, and its local name is
++      // no name that `whenDefined` accepts.
++      if (
++        node instanceof HTMLElement &&
++        node.localName.includes('-') &&
++        !node.matches(':defined') &&
++        !awaited.has(node.localName)
++      ) {
++        const name = node.localName;
++        awaited.add(name);
++        void customElements.whenDefined(name).then(() => {
++          readDefined(name);
++        });
++      }
++    }
++  };
++
++  const readDefined = (name: string) => {
++    awaited.delete(name);
++    assigned = slot.assignedNodes();
++
++    const named = getCandidates().filter(
++      (node): node is Element =>
++        node instanceof Element && node.localName === name,
++    );
++
++    if (named.length > 0) {
++      for (const node of named) {
++        // A node cloned from a template isn't upgraded by its definition until
++        // it is connected.
++        customElements.upgrade(node);
++      }
++
++      read();
++    }
++  };
++
++  slot.addEventListener('slotchange', () => {
++    assigned = slot.assignedNodes();
++    read();
++  });
++
++  return () => items;
++}
+diff --git a/packages/core/tests/controllers/useRovingTabindex.browser.test.ts b/packages/core/tests/controllers/useRovingTabindex.browser.test.ts
+index a36c101bf..f6efdf266 100644
+--- a/packages/core/tests/controllers/useRovingTabindex.browser.test.ts
++++ b/packages/core/tests/controllers/useRovingTabindex.browser.test.ts
+@@ -15,6 +15,7 @@ import {
+   type RovingTabindexOptions,
+   type RovingTabStopUpdate,
+ } from '../../src/controllers/useRovingTabindex.ts';
++import { useSlottedItems } from '../../src/controllers/useSlottedItems.ts';
+ import { ControlledElement } from '../../src/element.ts';
+ import { Checkable } from '../../src/traits/checkable.ts';
+ import { compose, type Composed } from '../../src/traits/composition.ts';
+@@ -117,15 +118,14 @@ function createHost(options?: {
+       h.dir = options.dir;
+     }
+ 
+-    update = useRovingTabindex(
+-      h,
+-      options?.roving ?? {
++    const { slot, isItem: guard, nested, ...rest } = (options?.roving ?? {
+         slot: options?.slotSelector,
+         isItem,
+-        getCurrent: (items) =>
++        getCurrent: (items: readonly HTMLElement[]) =>
+           items.find((item) => isItem(item) && item.value === h.value),
+-      },
+-    );
++      }) as any;
++    const getItems = useSlottedItems(root.querySelector(slot ?? 'slot')!, () => update(), { isItem: guard, nested });
++    update = useRovingTabindex(h, getItems, rest);
+     useAttributes(h, { value: update });
+   }, HostBase);
+ 
+diff --git a/packages/material-x/src/button-group/connected-button-group.ts b/packages/material-x/src/button-group/connected-button-group.ts
+index 27da0dedc..c4462dde7 100644
+--- a/packages/material-x/src/button-group/connected-button-group.ts
++++ b/packages/material-x/src/button-group/connected-button-group.ts
+@@ -1,5 +1,8 @@
+ import { useAttributes } from '@ydinjs/core/controllers/useAttributes.js';
+-import { useRovingTabindex } from '@ydinjs/core/controllers/useRovingTabindex.js';
++import {
++  type RovingTabStopUpdate,
++  useRovingTabindex,
++} from '@ydinjs/core/controllers/useRovingTabindex.js';
+ import {
+   ControlledElement,
+   internals,
+@@ -79,8 +82,7 @@ export default class ConnectedButtonGroup extends ConnectedButtonGroupConstructo
+       [connectedStyles],
+     );
+ 
+-    const updateTabStop = useRovingTabindex(this, {
+-      isItem: canTakeTabStop,
++    const updateTabStop: RovingTabStopUpdate = useRovingTabindex(this, () => members.get().filter(canTakeTabStop), {
+       getCurrent: (items) => items.find((item) => item.value === this.value),
+       // Selection follows focus, as in a native radio group. The group is
+       // controlled: it dispatches the events and leaves `value` to the page.
+@@ -92,9 +94,6 @@ export default class ConnectedButtonGroup extends ConnectedButtonGroupConstructo
+           member.dispatchEvent(new Event('change', { bubbles: true }));
+         }
+       },
+-      // The controller reads the slot apart from the group, so an item may not
+-      // be a member yet, or be held by another group since. `giveTo` then
+-      // gives nothing.
+       applyTabStop(member, tabStop) {
+         members.giveTo(member, { tabStop });
+       },
+@@ -135,23 +134,14 @@ export default class ConnectedButtonGroup extends ConnectedButtonGroupConstructo
+       }
+     };
+ 
+-    // It observes the members alone, for the group's whole life, so a
+-    // member's `hidden` that changes while the group is out is heard.
+-    const observer = new MutationObserver(markEnds);
++    const settle = () => {
++      markEnds();
++      updateTabStop();
++    };
+ 
+     const members = useButtonGroupMembers(this, root.querySelector('slot')!, {
+-      update(current) {
+-        observer.disconnect();
+-
+-        for (const member of current) {
+-          observer.observe(member, { attributeFilter: ['hidden'] });
+-        }
+-
+-        markEnds();
+-        // The tab stop follows the members at once: a member that joins after
+-        // the controller's read of the same change gets its own.
+-        updateTabStop();
+-      },
++      update: settle,
++      change: settle,
+       // A member that joins after the last one gets its end in the task that
+       // inserts it, so its first frame has its final corners. The read that
+       // the join queues observes it and moves the tab stop.
+diff --git a/packages/material-x/src/button/button.ts b/packages/material-x/src/button/button.ts
+index a397218c4..3c6860eab 100644
+--- a/packages/material-x/src/button/button.ts
++++ b/packages/material-x/src/button/button.ts
+@@ -74,6 +74,8 @@ const ButtonConstructor: Composed<
+  *   and then its replacement.
+  */
+ export default class Button extends ButtonConstructor {
++  static override readonly observedAttributes: readonly string[] = ['hidden'];
++
+   static override formAssociated = true;
+ 
+   constructor() {
+diff --git a/packages/material-x/src/button/icon-button.ts b/packages/material-x/src/button/icon-button.ts
+index 33bad93a4..e3cd2e7c6 100644
+--- a/packages/material-x/src/button/icon-button.ts
++++ b/packages/material-x/src/button/icon-button.ts
+@@ -60,6 +60,8 @@ const IconButtonConstructor: Composed<
+  *   and then its replacement.
+  */
+ export default class IconButton extends IconButtonConstructor {
++  static override readonly observedAttributes: readonly string[] = ['hidden'];
++
+   static override formAssociated = true;
+ 
+   constructor() {
+diff --git a/packages/material-x/src/button/link-button.ts b/packages/material-x/src/button/link-button.ts
+index 79d7e6ac0..c90d2ad49 100644
+--- a/packages/material-x/src/button/link-button.ts
++++ b/packages/material-x/src/button/link-button.ts
+@@ -69,6 +69,8 @@ const LinkButtonConstructor: Composed<
+  * @event click - Fired when the link button is activated.
+  */
+ export default class LinkButton extends LinkButtonConstructor {
++  static override readonly observedAttributes: readonly string[] = ['hidden'];
++
+   constructor() {
+     super();
+     const root = useButtonCore(this, linkButtonTemplate, [
+diff --git a/packages/material-x/src/button/link-icon-button.ts b/packages/material-x/src/button/link-icon-button.ts
+index 93276bd18..94436d67b 100644
+--- a/packages/material-x/src/button/link-icon-button.ts
++++ b/packages/material-x/src/button/link-icon-button.ts
+@@ -90,6 +90,8 @@ const LinkIconButtonConstructor: Composed<
+  * @event click - Fired when the link is activated.
+  */
+ export default class LinkIconButton extends LinkIconButtonConstructor {
++  static override readonly observedAttributes: readonly string[] = ['hidden'];
++
+   constructor() {
+     super();
+     const root = useButtonCore(this, linkIconButtonTemplate, [
+diff --git a/packages/material-x/src/button/switch-button.ts b/packages/material-x/src/button/switch-button.ts
+index 12df1b268..df2a3f813 100644
+--- a/packages/material-x/src/button/switch-button.ts
++++ b/packages/material-x/src/button/switch-button.ts
+@@ -96,6 +96,8 @@ const SwitchButtonConstructor: Composed<
+  * @event change - Fired after `input` when the switch is activated.
+  */
+ export default class SwitchButton extends SwitchButtonConstructor {
++  static override readonly observedAttributes: readonly string[] = ['hidden'];
++
+   static override formAssociated = true;
+ 
+   constructor() {
+diff --git a/packages/material-x/src/button/switch-icon-button.ts b/packages/material-x/src/button/switch-icon-button.ts
+index 6d408fa1a..f4f7d2bef 100644
+--- a/packages/material-x/src/button/switch-icon-button.ts
++++ b/packages/material-x/src/button/switch-icon-button.ts
+@@ -84,6 +84,8 @@ const SwitchIconButtonConstructor: Composed<
+  * @event change - Fired after `input` when the switch is activated.
+  */
+ export default class SwitchIconButton extends SwitchIconButtonConstructor {
++  static override readonly observedAttributes: readonly string[] = ['hidden'];
++
+   static override formAssociated = true;
+ 
+   constructor() {
+diff --git a/packages/material-x/src/button/useGroupMember.ts b/packages/material-x/src/button/useGroupMember.ts
+index c04e231f7..859a3738a 100644
+--- a/packages/material-x/src/button/useGroupMember.ts
++++ b/packages/material-x/src/button/useGroupMember.ts
+@@ -180,6 +180,8 @@ export function useGroupMember(
+     { isPressed: () => isPressed },
+   );
+ 
++  useAttributes(host, { disabled: notify, hidden: notify });
++
+   return (pressed) => {
+     isPressed = pressed;
+     notify();
+diff --git a/packages/material-x/src/chip/ChipCore.ts b/packages/material-x/src/chip/ChipCore.ts
+index 226946298..db918792c 100644
+--- a/packages/material-x/src/chip/ChipCore.ts
++++ b/packages/material-x/src/chip/ChipCore.ts
+@@ -119,7 +119,7 @@ export function useChipBehavior(
+     }),
+   });
+ 
+-  useChildContext(
++  const notify = useChildContext(
+     host,
+     chipContext,
+     {
+@@ -133,4 +133,6 @@ export function useChipBehavior(
+       },
+     },
+   );
++
++  useAttributes(host, { disabled: notify, hidden: notify });
+ }
+diff --git a/packages/material-x/src/chip/assist-chip.ts b/packages/material-x/src/chip/assist-chip.ts
+index 62e945810..895583dc3 100644
+--- a/packages/material-x/src/chip/assist-chip.ts
++++ b/packages/material-x/src/chip/assist-chip.ts
+@@ -42,6 +42,8 @@ const AssistChipConstructor: Composed<
+  * @event click - Fired when the chip is activated.
+  */
+ export default class AssistChip extends AssistChipConstructor {
++  static override readonly observedAttributes: readonly string[] = ['hidden'];
++
+   constructor() {
+     super();
+     const root = useChipCore(this, chipTemplate, [assistStyles]);
+diff --git a/packages/material-x/src/chip/chip-set.ts b/packages/material-x/src/chip/chip-set.ts
+index 28010fbff..31c5355b3 100644
+--- a/packages/material-x/src/chip/chip-set.ts
++++ b/packages/material-x/src/chip/chip-set.ts
+@@ -1,4 +1,7 @@
+-import { useRovingTabindex } from '@ydinjs/core/controllers/useRovingTabindex.js';
++import {
++  type RovingTabStopUpdate,
++  useRovingTabindex,
++} from '@ydinjs/core/controllers/useRovingTabindex.js';
+ import {
+   ControlledElement,
+   type ControlledElementConstructor,
+@@ -15,10 +18,6 @@ export type ChipSetProperties = EmptyObject;
+ export type ChipSetEvents = EmptyObject;
+ export type ChipSetCSSProperties = EmptyObject;
+ 
+-function isChip(element: Element): element is ControlledElement {
+-  return chipContext.has(element);
+-}
+-
+ const ChipSetConstructor: Composed<ControlledElementConstructor, []> =
+   compose(ControlledElement);
+ 
+@@ -63,17 +62,13 @@ export default class ChipSet extends ChipSetConstructor {
+         (key === 'ArrowLeft') === (getComputedStyle(this).direction !== 'rtl');
+     });
+ 
+-    const updateTabStop = useRovingTabindex(this, {
+-      isItem: isChip,
++    const updateTabStop: RovingTabStopUpdate = useRovingTabindex(this, () => chips.get(), {
+       getAxis: () => 'horizontal',
+       onKeyFocus(chip) {
+         if (isBackward) {
+           chips.actionsOf(chip).focusLast();
+         }
+       },
+-      // The controller reads the slot apart from the set, so an item may not
+-      // be a chip of this set yet, or be held by another set since. `giveTo`
+-      // then gives nothing.
+       applyTabStop(chip, tabStop) {
+         chips.giveTo(chip, { tabStop });
+       },
+@@ -121,9 +116,8 @@ export default class ChipSet extends ChipSetConstructor {
+     });
+ 
+     const chips = useChildren(this, root.querySelector('slot')!, chipContext, {
++      change: updateTabStop,
+       update(current) {
+-        // The tab stop follows the chips at once: a chip that joins after the
+-        // controller's read of the same change gets its own.
+         updateTabStop();
+ 
+         if (removed && !current.includes(removed.chip)) {
+diff --git a/packages/material-x/src/chip/filter-chip.ts b/packages/material-x/src/chip/filter-chip.ts
+index 047703597..f2244cbb1 100644
+--- a/packages/material-x/src/chip/filter-chip.ts
++++ b/packages/material-x/src/chip/filter-chip.ts
+@@ -70,6 +70,8 @@ const FilterChipConstructor: Composed<
+  * @event change - Fired after `input`.
+  */
+ export default class FilterChip extends FilterChipConstructor {
++  static override readonly observedAttributes: readonly string[] = ['hidden'];
++
+   constructor() {
+     super();
+     const root = useChipCore(this, filterChipTemplate, [filterStyles]);
+diff --git a/packages/material-x/src/chip/input-chip.ts b/packages/material-x/src/chip/input-chip.ts
+index b4cfe1ca4..78af3914d 100644
+--- a/packages/material-x/src/chip/input-chip.ts
++++ b/packages/material-x/src/chip/input-chip.ts
+@@ -97,6 +97,8 @@ const InputChipConstructor: Composed<
+  *   and isn't cancelable. The chip doesn't remove itself.
+  */
+ export default class InputChip extends InputChipConstructor {
++  static override readonly observedAttributes: readonly string[] = ['hidden'];
++
+   constructor() {
+     super();
+     const root = useCore(
+@@ -150,7 +152,7 @@ export default class InputChip extends InputChipConstructor {
+       }),
+     });
+ 
+-    useChildContext(
++    const notify = useChildContext(
+       this,
+       chipContext,
+       {
+@@ -166,6 +168,8 @@ export default class InputChip extends InputChipConstructor {
+       },
+     );
+ 
++    useAttributes(this, { disabled: notify, hidden: notify });
++
+     const dispatchRemove = () => {
+       this.dispatchEvent(new Event('remove', { bubbles: true }));
+     };
+diff --git a/packages/material-x/src/chip/suggestion-chip.ts b/packages/material-x/src/chip/suggestion-chip.ts
+index 316a61caf..2e3e666cb 100644
+--- a/packages/material-x/src/chip/suggestion-chip.ts
++++ b/packages/material-x/src/chip/suggestion-chip.ts
+@@ -42,6 +42,8 @@ const SuggestionChipConstructor: Composed<
+  * @event click - Fired when the chip is activated.
+  */
+ export default class SuggestionChip extends SuggestionChipConstructor {
++  static override readonly observedAttributes: readonly string[] = ['hidden'];
++
+   constructor() {
+     super();
+     const root = useChipCore(this, chipTemplate, [suggestionStyles]);
+diff --git a/packages/material-x/src/list/ListInteractiveItemCore.ts b/packages/material-x/src/list/ListInteractiveItemCore.ts
+index 996f48d01..fdf8fcd76 100644
+--- a/packages/material-x/src/list/ListInteractiveItemCore.ts
++++ b/packages/material-x/src/list/ListInteractiveItemCore.ts
+@@ -88,6 +88,7 @@ export function useInteractiveListItemBehavior(
+   ripple: HTMLElement,
+   actions: HTMLSlotElement,
+   current: 'page' | 'true',
++  onDisabled: () => void,
+ ): void {
+   useDisableable(host, target);
+   useARIA(host, target, withoutReferences);
+@@ -141,6 +142,8 @@ export function useInteractiveListItemBehavior(
+       if (newValue) {
+         press.end();
+       }
++
++      onDisabled();
+     }),
+   });
+ }
+diff --git a/packages/material-x/src/list/ListItemCore.ts b/packages/material-x/src/list/ListItemCore.ts
+index 4e17858fa..0f1e93d13 100644
+--- a/packages/material-x/src/list/ListItemCore.ts
++++ b/packages/material-x/src/list/ListItemCore.ts
+@@ -70,7 +70,7 @@ export function useListItemBehavior(
+   trail: HTMLSlotElement,
+   actions: HTMLSlotElement,
+   slots: Iterable<HTMLSlotElement>,
+-): void {
++): () => void {
+   useHasSlottedPolyfill(host, slots);
+ 
+   // While a sortable list is the item's parent, its writer applies the
+@@ -83,6 +83,8 @@ export function useListItemBehavior(
+   let writer: SortableItemWriter | undefined;
+   let item: SortableItem | undefined;
+ 
++  const update = () => item?.update();
++
+   const sort = () => {
+     item?.release();
+     item = writer?.(host, box);
+@@ -117,9 +119,11 @@ export function useListItemBehavior(
+         .assignedNodes()
+         .some((n) => n instanceof HTMLElement && 'large' in n.dataset),
+     );
+-    item?.update();
++    update();
+   });
+ 
+-  trail.addEventListener('slotchange', () => item?.update());
+-  actions.addEventListener('slotchange', () => item?.update());
++  trail.addEventListener('slotchange', update);
++  actions.addEventListener('slotchange', update);
++
++  return update;
+ }
+diff --git a/packages/material-x/src/list/list-button-item.ts b/packages/material-x/src/list/list-button-item.ts
+index 143a78ff1..1f474323f 100644
+--- a/packages/material-x/src/list/list-button-item.ts
++++ b/packages/material-x/src/list/list-button-item.ts
+@@ -67,7 +67,7 @@ export default class ListButtonItem extends ListButtonItemConstructor {
+     const root = useInteractiveListItemCore(this, template);
+     const target = root.querySelector<HTMLButtonElement>('.host')!;
+     const actions = root.querySelector<HTMLSlotElement>('.actions')!;
+-    useListItemBehavior(
++    const update = useListItemBehavior(
+       this,
+       target,
+       root.querySelector<HTMLSlotElement>('.lead')!,
+@@ -81,6 +81,7 @@ export default class ListButtonItem extends ListButtonItemConstructor {
+       root.querySelector<HTMLElement>('.ripple')!,
+       actions,
+       'true',
++      update,
+     );
+   }
+ }
+diff --git a/packages/material-x/src/list/list-link-item.ts b/packages/material-x/src/list/list-link-item.ts
+index 0b93d0648..0f5306544 100644
+--- a/packages/material-x/src/list/list-link-item.ts
++++ b/packages/material-x/src/list/list-link-item.ts
+@@ -78,7 +78,7 @@ export default class ListLinkItem extends ListLinkItemConstructor {
+     const root = useInteractiveListItemCore(this, template);
+     const target = root.querySelector<HTMLAnchorElement>('.host')!;
+     const actions = root.querySelector<HTMLSlotElement>('.actions')!;
+-    useListItemBehavior(
++    const update = useListItemBehavior(
+       this,
+       target,
+       root.querySelector<HTMLSlotElement>('.lead')!,
+@@ -92,6 +92,7 @@ export default class ListLinkItem extends ListLinkItemConstructor {
+       root.querySelector<HTMLElement>('.ripple')!,
+       actions,
+       'page',
++      update,
+     );
+     useLinkable(this, target);
+     const setDisabledTreatment = useDisableableLinkable(this, target);
+diff --git a/packages/material-x/src/list/useSortable.ts b/packages/material-x/src/list/useSortable.ts
+index b83a6033e..24054eed2 100644
+--- a/packages/material-x/src/list/useSortable.ts
++++ b/packages/material-x/src/list/useSortable.ts
+@@ -130,13 +130,6 @@ function sortItem(host: HTMLElement, control: HTMLElement): SortableItem {
+     }
+   };
+ 
+-  const state = new MutationObserver(update);
+-
+-  // A static item has no disabled state.
+-  if (control !== host) {
+-    state.observe(host, { attributeFilter: ['disabled'] });
+-  }
+-
+   // The anchor is in the item's shadow tree, so no one else writes it.
+   const link = control instanceof HTMLAnchorElement;
+ 
+@@ -157,7 +150,6 @@ function sortItem(host: HTMLElement, control: HTMLElement): SortableItem {
+         control.removeAttribute('draggable');
+       }
+ 
+-      state.disconnect();
+       handle = null;
+     },
+     handle: () => handle,
+diff --git a/packages/material-x/src/search/search-view.ts b/packages/material-x/src/search/search-view.ts
+index 4f1511bfb..d70603407 100644
+--- a/packages/material-x/src/search/search-view.ts
++++ b/packages/material-x/src/search/search-view.ts
+@@ -1,7 +1,11 @@
+ import { Str, type ConverterOf } from '@ydinjs/core/attribute.js';
+ import { setOwnARIA, useARIA } from '@ydinjs/core/controllers/useARIA.js';
+ import { useAttributes } from '@ydinjs/core/controllers/useAttributes.js';
+-import { useRovingTabindex } from '@ydinjs/core/controllers/useRovingTabindex.js';
++import {
++  type RovingTabStopUpdate,
++  useRovingTabindex,
++} from '@ydinjs/core/controllers/useRovingTabindex.js';
++import { useSlottedItems } from '@ydinjs/core/controllers/useSlottedItems.js';
+ import {
+   ControlledElement,
+   use,
+@@ -246,10 +250,7 @@ export default class SearchView extends SearchViewConstructor {
+     // property 9, `RD-116`). ArrowUp on the first returns to the field, and
+     // ArrowDown on the last moves nothing. The results are the scroll
+     // container of the items that a key focuses.
+-    useRovingTabindex(this, {
+-      slot: '.results',
+-      isItem: isResultItem,
+-      nested: true,
++    const updateTabStop: RovingTabStopUpdate = useRovingTabindex(this, () => getItems(), {
+       getAxis: () => 'vertical',
+       stopAtEnds: true,
+       onKeyFocus: (item) => revealItem(results, item),
+@@ -260,6 +261,10 @@ export default class SearchView extends SearchViewConstructor {
+         }
+       },
+     });
++    const getItems = useSlottedItems(results, updateTabStop, {
++      isItem: isResultItem,
++      nested: true,
++    });
+ 
+     // ArrowDown in the field doesn't come from an item, so the view moves
+     // focus to the first item itself, which makes it the tab stop.
+diff --git a/packages/material-x/src/tabs/TabCore.ts b/packages/material-x/src/tabs/TabCore.ts
+index de0e25473..822ac09e9 100644
+--- a/packages/material-x/src/tabs/TabCore.ts
++++ b/packages/material-x/src/tabs/TabCore.ts
+@@ -127,5 +127,6 @@ export function useTabBehavior(
+       writeSelected(selected);
+       notify();
+     }),
++    hidden: notify,
+   });
+ }
+diff --git a/packages/material-x/src/tabs/TabsCore.ts b/packages/material-x/src/tabs/TabsCore.ts
+index 41bc5c113..afb244c13 100644
+--- a/packages/material-x/src/tabs/TabsCore.ts
++++ b/packages/material-x/src/tabs/TabsCore.ts
+@@ -51,15 +51,11 @@ export function useTabsBehavior(
+   // The item whose indicator was drawn last, while it is an item: the place
+   // that the next selected item's indicator moves from.
+   let shown: TabItem | undefined;
++  let isShownSelected = false;
+ 
+-  const updateTabStop: RovingTabStopUpdate = useRovingTabindex<TabItem>(host, {
+-    slot: '.bar > slot',
+-    isItem: (element): element is TabItem => context.has(element),
++  const updateTabStop: RovingTabStopUpdate = useRovingTabindex<TabItem>(host, () => items.get(), {
+     getCurrent: (current) => current.find((item) => item.selected),
+     getAxis: () => 'horizontal',
+-    // The controller reads the slot apart from the container, so an item may
+-    // not be joined yet, or be held by another container since. `giveTo` then
+-    // gives nothing.
+     applyTabStop(item, tabStop) {
+       items.giveTo(item, { tabStop });
+     },
+@@ -87,7 +83,7 @@ export function useTabsBehavior(
+   };
+ 
+   const change = (item: TabItem) => {
+-    if (item.selected) {
++    if (item.selected && !(item === shown && isShownSelected)) {
+       if (shown && shown !== item) {
+         items
+           .actionsOf(item)
+@@ -98,6 +94,7 @@ export function useTabsBehavior(
+       reveal(item);
+     }
+ 
++    isShownSelected = !!shown?.selected;
+     updateTabStop();
+     update?.(items.get());
+   };
+@@ -113,6 +110,8 @@ export function useTabsBehavior(
+           shown = current.find((item) => item.selected);
+         }
+ 
++        isShownSelected = !!shown?.selected;
++
+         updateTabStop();
+         update?.(current);
+       },
+diff --git a/packages/material-x/src/tabs/link-tab.ts b/packages/material-x/src/tabs/link-tab.ts
+index b2f6d9f4e..4290103d4 100644
+--- a/packages/material-x/src/tabs/link-tab.ts
++++ b/packages/material-x/src/tabs/link-tab.ts
+@@ -58,6 +58,8 @@ const LinkTabConstructor: Composed<
+  * element itself never does.
+  */
+ export default class LinkTab extends LinkTabConstructor {
++  static override readonly observedAttributes: readonly string[] = ['hidden'];
++
+   constructor() {
+     super();
+ 
+diff --git a/packages/material-x/src/tabs/tab.ts b/packages/material-x/src/tabs/tab.ts
+index e09bf5065..3de2fb931 100644
+--- a/packages/material-x/src/tabs/tab.ts
++++ b/packages/material-x/src/tabs/tab.ts
+@@ -50,6 +50,8 @@ const TabConstructor: Composed<
+  * element itself never does.
+  */
+ export default class Tab extends TabConstructor {
++  static override readonly observedAttributes: readonly string[] = ['hidden'];
++
+   constructor() {
+     super();
+ 
+diff --git a/packages/material-x/src/toolbar/ToolbarCore.ts b/packages/material-x/src/toolbar/ToolbarCore.ts
+index 0a4a7bc4f..b74177cec 100644
+--- a/packages/material-x/src/toolbar/ToolbarCore.ts
++++ b/packages/material-x/src/toolbar/ToolbarCore.ts
+@@ -1,5 +1,6 @@
+ import {
+   type RovingAxis,
++  type RovingTabStopUpdate,
+   useRovingTabindex,
+ } from '@ydinjs/core/controllers/useRovingTabindex.js';
+ import { ControlledElement } from '@ydinjs/core/element.js';
+@@ -7,11 +8,6 @@ import { groupContext } from '../button/useGroupMember.ts';
+ import { useChildren } from '../core/utils/useChildren.ts';
+ import { useCore } from '../core/utils/useCore.ts';
+ 
+-/** Accepts an element of the button family, which a toolbar roves over. */
+-function isButton(element: Element): element is ControlledElement {
+-  return groupContext.has(element);
+-}
+-
+ /**
+  * A toolbar: a host box with the role `toolbar`, and one tab stop over the
+  * buttons assigned to its default slot.
+@@ -33,13 +29,8 @@ export class ToolbarCore extends ControlledElement {
+     const root = useCore(this, [template], { role: 'toolbar' }, styles);
+     const slot = 'slot:not([name])';
+ 
+-    const updateTabStop = useRovingTabindex(this, {
+-      slot,
+-      isItem: isButton,
++    const updateTabStop: RovingTabStopUpdate = useRovingTabindex(this, () => buttons.get(), {
+       getAxis: () => getAxis(this),
+-      // The controller reads the slot apart from the toolbar, so an item may
+-      // not be held by this toolbar yet, or be held by another parent since.
+-      // `giveTo` then gives nothing.
+       applyTabStop(button, tabStop) {
+         buttons.giveTo(button, { tabStop });
+       },
+@@ -49,13 +40,7 @@ export class ToolbarCore extends ControlledElement {
+       this,
+       root.querySelector<HTMLSlotElement>(slot)!,
+       groupContext,
+-      {
+-        update() {
+-          // The tab stop follows the buttons at once: a button that joins after
+-          // the controller's read of the same change gets its own.
+-          updateTabStop();
+-        },
+-      },
++      { update: updateTabStop, change: updateTabStop },
+     );
+   }
+ }

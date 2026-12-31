@@ -1,5 +1,6 @@
 /** The kinds of page, which select a navigation item and tag search results. */
 export type Section =
+  | 'api'
   | 'home'
   | 'components'
   | 'get-started'
@@ -14,21 +15,26 @@ export type Destination = Readonly<{
   icon: string;
 }>;
 
-/** The pages' base path, `/material-x/`. */
+/** The base path of the site, `/`. */
 export const BASE: string = import.meta.env.BASE_URL;
 
 export const REPOSITORY_URL = 'https://github.com/ausginer/material-x';
 
 /** The rail's and the bar's items, in order (`repo:RD-108` property 3). */
 export const DESTINATIONS: readonly Destination[] = [
-  { section: 'home', label: 'Home', path: '', icon: 'home' },
+  { section: 'home', label: 'Home', path: 'material-x/', icon: 'home' },
   {
     section: 'components',
     label: 'Components',
-    path: 'components/',
+    path: 'material-x/components/',
     icon: 'widgets',
   },
-  { section: 'spec', label: 'Spec', path: 'spec/', icon: 'menu_book' },
+  {
+    section: 'spec',
+    label: 'Spec',
+    path: 'material-x/spec/',
+    icon: 'menu_book',
+  },
   { section: 'roadmap', label: 'Roadmap', path: 'roadmap/', icon: 'flag' },
 ];
 
@@ -36,12 +42,13 @@ export const DESTINATIONS: readonly Destination[] = [
 export const GET_STARTED: Destination = {
   section: 'get-started',
   label: 'Get started',
-  path: 'get-started/',
+  path: 'material-x/get-started/',
   icon: 'rocket_launch',
 };
 
 /** A search result's section label. */
 export const SECTION_LABELS: Readonly<Record<Section, string>> = {
+  api: 'API',
   home: 'Home',
   components: 'Components',
   'get-started': 'Get started',

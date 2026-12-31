@@ -1,0 +1,92 @@
+import { useAttributes } from '@ydinjs/core/controllers/useAttributes.js';
+import { internals, use, type ControlledElement } from '@ydinjs/core/element.js';
+import type { ActiveDescendant } from '@ydinjs/core/utils/ActiveDescendant.js';
+import { toggleState } from '@ydinjs/core/utils/DOM.js';
+import { useChildren } from '../core/utils/useChildren.ts';
+import type Option from './option.ts';
+import { optionReceivers, type OptionReceiver } from './utils.ts';
+
+/** The option's label, which the field shows and typeahead matches. */
+export const label = (option: Option): string =>
+  optionReceivers.get(option)!.label();
+
+export function isEnabled(option: Option): boolean {
+  return !option.disabled;
+}
+
+function setSelected(option: Option, isSelected: boolean): void {
+  const innards = internals(option);
+  toggleState(innards, 'selected', isSelected);
+  innards.ariaSelected = String(isSelected);
+}
+
+export type Selection = Readonly<{
+  getOptions: () => readonly Option[];
+  getEnabled: () => readonly Option[];
+  getSelected: () => Option | undefined;
+}>;
+
+/**
+ * Keeps the select's options and the one that its `value` selects: the
+ * option's states, its label in `field`, and the form value.
+ */
+export function useSelection(
+  host: ControlledElement,
+  slot: HTMLSlotElement,
+  field: HTMLElement,
+  active: ActiveDescendant<Option>,
+): Selection {
+  const innards = internals(host);
+  let selected: Option | undefined;
+
+  const writeFormValue = () => {
+    innards.setFormValue(selected ? selected.value : null);
+  };
+
+  const update = () => {
+    const value = host.getAttribute('value');
+    selected =
+      value == null
+        ? undefined
+        : getOptions().find((option) => option.value === value);
+
+    for (const option of getOptions()) {
+      setSelected(option, option === selected);
+    }
+
+    field.textContent = selected ? label(selected) : '';
+    toggleState(innards, 'populated', !!selected);
+    writeFormValue();
+  };
+
+  // An option calls `update` when its label, `value` or `disabled` changes.
+  const getOptions = useChildren<OptionReceiver, Option>(
+    host,
+    slot,
+    optionReceivers,
+    {
+      join: (_, receiver) => receiver.watch(update),
+      leave(option, receiver) {
+        receiver.watch(null);
+        setSelected(option, false);
+
+        if (active.active === option) {
+          active.set(null);
+        }
+      },
+      update,
+    },
+  );
+
+  useAttributes(host, { value: update });
+
+  // A restore after a navigation may write another element's state into the
+  // form value (#214).
+  use(host, { formStateRestore: writeFormValue });
+
+  return {
+    getOptions,
+    getEnabled: () => getOptions().filter(isEnabled),
+    getSelected: () => selected,
+  };
+}

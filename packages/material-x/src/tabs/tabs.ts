@@ -1,11 +1,9 @@
 import { useARIA } from '@ydinjs/core/controllers/useARIA.js';
 import {
   ControlledElement,
-  internals,
   type ControlledElementConstructor,
 } from '@ydinjs/core/element.js';
 import { compose, type Composed } from '@ydinjs/core/traits/composition.js';
-import { toggleState } from '@ydinjs/core/utils/DOM.js';
 import type { EmptyObject } from 'type-fest';
 import {
   useARIAReferences,
@@ -14,8 +12,8 @@ import {
 import { useChildren } from '../core/utils/useChildren.ts';
 import type { TabsLike } from './tabs-like.ts';
 import template from './tabs.tpl.html' with { type: 'html' };
-import { type TabItem, useTabsBehavior, useTabsCore } from './TabsCore.ts';
-import { type PanelPart, panelParts, SHOWN_STATE, tabParts } from './utils.ts';
+import { useTabsBehavior, useTabsCore } from './TabsCore.ts';
+import { panelContext, readPrerenderedBar, tabContext } from './utils.ts';
 
 export type { TabsLayout, TabsVariant } from './tabs-like.ts';
 export type { TabsLikeProps as TabsProperties } from './tabs-like.ts';
@@ -57,6 +55,7 @@ export default class Tabs extends TabsConstructor {
   constructor() {
     super();
 
+    const prerendered = readPrerenderedBar(this);
     const root = useTabsCore(this, template, {});
     const bar = root.querySelector<HTMLElement>('.bar')!;
 
@@ -65,44 +64,33 @@ export default class Tabs extends TabsConstructor {
     useARIA(this, bar, withoutReferences);
     useARIAReferences(this, [bar], [bar]);
 
-    let tabs: readonly TabItem[] = [];
-    let panels: readonly ControlledElement[] = [];
-
     // Pairs the tabs and the panels by their order, and shows the panel of
     // each selected tab.
     const pair = () => {
-      tabs.forEach((tab, index) => {
-        tabParts.get(tab)!.setPanel!(panels[index] ?? null);
+      tabs.get().forEach((tab, index) => {
+        tabs.giveTo(tab, { panel: panels.get()[index] });
       });
 
-      panels.forEach((panel, index) => {
-        const tab = tabs[index];
-        panelParts.get(panel)!.setTab(tab ?? null);
-        toggleState(internals(panel), SHOWN_STATE, !!tab?.selected);
+      panels.get().forEach((panel, index) => {
+        const tab = tabs.get()[index];
+        panels.giveTo(panel, { tab, shown: tab?.selected });
       });
     };
 
-    useTabsBehavior(this, bar, root.querySelector('.bar > slot')!, tabParts, {
-      update(current) {
-        tabs = current;
-        pair();
-      },
-    });
+    const tabs = useTabsBehavior(
+      this,
+      bar,
+      root.querySelector('.bar > slot')!,
+      tabContext,
+      prerendered,
+      { update: pair },
+    );
 
-    useChildren<PanelPart>(
+    const panels = useChildren(
       this,
       root.querySelector('slot[name="panel"]')!,
-      panelParts,
-      {
-        leave(panel, part) {
-          part.setTab(null);
-          toggleState(internals(panel), SHOWN_STATE, false);
-        },
-        update(current) {
-          panels = current;
-          pair();
-        },
-      },
+      panelContext,
+      { update: pair },
     );
   }
 }

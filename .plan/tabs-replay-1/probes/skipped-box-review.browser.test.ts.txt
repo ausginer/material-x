@@ -1,0 +1,48 @@
+
+import { expect, it } from 'vitest';
+import { nextFrame } from '../browser.ts';
+import { createTabs, indicatorOf, select } from './tabs.fixtures.ts';
+const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
+it('probe', { timeout: 300_000 }, async () => {
+  const out: string[] = [];
+  const setup = async (box: string) => {
+    document.body.replaceChildren();
+    const { tabs, items } = await createTabs({ variant: 'secondary', width: 800, selected: 0 });
+    const d = document.createElement(box === 'details' ? 'details' : 'div');
+    document.body.append(d); d.append(tabs);
+    const set = (open: boolean) => { if (box === 'details') (d as HTMLDetailsElement).open = open; else d.style.contentVisibility = open ? '' : 'hidden'; };
+    set(true); await wait(100); await nextFrame();
+    const item = items[3]!, indicator = indicatorOf(item), rest = indicator.getBoundingClientRect().left;
+    const read = () => Math.round(indicator.getBoundingClientRect().left - rest) + (indicator.getAnimations().length ? 'a' : '');
+    const trace = async () => { const at = ['task ' + read()]; for (let i = 0; i < 8; i++) { await nextFrame(); at.push(read()); } return at.join(' '); };
+    return { items, item, set, trace, d, tabs };
+  };
+  const CASES: Record<string, (c: Awaited<ReturnType<typeof setup>>) => Promise<string>> = {
+    'close and select in one task, open after 100ms': async ({ items, item, set, trace }) => { set(false); select(items, item); await wait(100); set(true); return trace(); },
+    'close and select in one task, open after 1000ms': async ({ items, item, set, trace }) => { set(false); select(items, item); await wait(1000); set(true); return trace(); },
+    'closed 100ms, select and open in one task': async ({ items, item, set, trace }) => { set(false); await wait(100); select(items, item); set(true); return trace(); },
+    'closed 100ms, open and select in one task': async ({ items, item, set, trace }) => { set(false); await wait(100); set(true); select(items, item); return trace(); },
+    'select 4, close in the task, then 1 and 4 while closed, open after 100ms': async ({ items, item, set, trace }) => { select(items, item); set(false); await wait(50); select(items, items[0]!); select(items, item); await wait(50); set(true); return trace(); },
+    'select 4, close in the task, then 1 and 4 while closed, open after 1000ms': async ({ items, item, set, trace }) => { select(items, item); set(false); await wait(50); select(items, items[0]!); await wait(100); select(items, item); await wait(850); set(true); return trace(); },
+    'select 4, two frames, close, 1000ms, then 1 and 4 while closed, open': async ({ items, item, set, trace }) => { select(items, item); await nextFrame(); await nextFrame(); set(false); await wait(1000); select(items, items[0]!); await wait(50); select(items, item); await wait(50); set(true); return trace(); },
+    'control: select 4, two frames, close, 1000ms, open': async ({ items, item, set, trace }) => { select(items, item); await nextFrame(); await nextFrame(); set(false); await wait(1000); set(true); return trace(); },
+  };
+  for (const box of ['details', 'content-visibility hidden'])
+    for (const [name, run] of Object.entries(CASES)) {
+      const runs: string[] = [];
+      for (let n = 0; n < 3; n++) runs.push(await run(await setup(box)));
+      out.push(box + ', ' + name + ': ' + runs.join(' | '));
+    }
+  // Selecting in a content-visibility: auto box that is on screen.
+  for (const fresh of [true, false]) {
+    document.body.replaceChildren();
+    const { tabs, items } = await createTabs({ variant: 'secondary', width: 800, selected: 0 });
+    const d = document.createElement('div'); d.style.contentVisibility = 'auto'; document.body.append(d); d.append(tabs);
+    if (!fresh) { await wait(100); await nextFrame(); }
+    select(items, items[3]!);
+    const at: string[] = [];
+    for (let i = 0; i < 6; i++) { await nextFrame(); at.push(String(Math.round(indicatorOf(items[3]!).getBoundingClientRect().left)) + (indicatorOf(items[3]!).getAnimations().length ? 'a' : '')); }
+    out.push('auto on screen, ' + (fresh ? 'in the task that inserts it' : 'rendered before') + ': ' + at.join(' '));
+  }
+  expect.fail('PROBE\n' + out.join('\n') + '\nEND');
+});

@@ -19,6 +19,7 @@
   ],
   "entryPointStrategy": "resolve",
   "readme": "none",
+  "navigationLinks": { "All packages": "/api/" },
   "skipErrorChecking": true,
   "excludePrivate": true,
   "excludeProtected": true,

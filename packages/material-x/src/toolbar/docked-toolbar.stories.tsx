@@ -6,7 +6,7 @@ import type { ToolbarArrangement, ToolbarColor } from './docked-toolbar.ts';
 import './docked-toolbar.ts';
 
 const meta: Meta = {
-  title: 'Docked toolbar',
+  title: 'Actions/Toolbar/Docked',
 };
 
 export default meta;

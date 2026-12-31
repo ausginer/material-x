@@ -1,0 +1,36 @@
+
+import json,os,glob,collections,re,time
+base='/agents/claude/projects'
+out=[]
+cut=time.time()-8*86400
+for f in set(glob.glob(base+'/*/*.jsonl')):
+    if os.path.getmtime(f)<cut: continue
+    title=None; seen={}; first=last=None; prompt=None; files=set(); srcw=set(); cwd=None; prompts=[]
+    for line in open(f,errors='replace'):
+        try: o=json.loads(line)
+        except Exception: continue
+        for k in ('customTitle','agentName','title'):
+            if isinstance(o.get(k),str) and o[k].startswith('Mx '): title=o[k]
+        cwd=o.get('cwd') or cwd
+        ts=o.get('timestamp')
+        if ts: first=first or ts; last=ts
+        m=o.get('message') or {}
+        if o.get('type')=='assistant':
+            if m.get('usage') and m.get('id'): seen[m['id']]=m['usage']
+            for b in (m.get('content') or []):
+                if isinstance(b,dict) and b.get('type')=='tool_use':
+                    s=json.dumps(b.get('input'))
+                    for p in re.findall(r'packages/[\w.-]+/(?:src|tests)/[\w./-]+\.(?:css\.ts|html|ts|css)',s): files.add(p)
+        elif o.get('type')=='user' and 'material-x' in (cwd or '') or o.get('type')=='user' and 'worktrees' in (cwd or ''):
+            c=m.get('content')
+            if isinstance(c,list): c=' '.join(b.get('text','') for b in c if isinstance(b,dict) and b.get('type')=='text')
+            if isinstance(c,str) and 'Mx Coordinator' in c and len(c)>200: prompts.append(c)
+    if not title or not seen: continue
+    u=collections.Counter()
+    for x in seen.values():
+        u['out']+=x.get('output_tokens',0); u['cw']+=x.get('cache_creation_input_tokens',0); u['cr']+=x.get('cache_read_input_tokens',0); u['calls']+=1
+    txt=' '.join(prompts)
+    br=re.findall(r'(?:material-x|repo|proto|site|contributing|drag|core)/[a-z0-9-]+-\d+',txt)
+    out.append(dict(title=title,id=os.path.basename(f)[:8],first=first,last=last,u=u,files=sorted(files),branch=(collections.Counter(br).most_common(1) or [(None,0)])[0][0],prompts=[p[:1500] for p in prompts]))
+json.dump(out,open('/workspaces/material-x/.coordinator/role-trial/out.json','w'))
+print(len(out))
