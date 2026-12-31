@@ -219,3 +219,157 @@ The first two frames that "repaired:norule" reports:
 +     "texts": [],
 +     "variants": [],
 +   },
+
+# Property 4 of #1330 r1, read on 2026-12-31 with the same build of the site, whose sources are those of the branch.
+# "repaired" is this unit's file with the poll after Coral at the row's own limit, and "base" the file at 530e24e10.
+# "case picker" makes schemes.json late, by 1.5 s where a heading names no other time. A changed copy of the
+# repaired file was loaded for the two headings that say so. Repeated lines are left out.
+
+## base:picker  [chromium; base,picker] exit 1 load 11.47
+case base: the rows of <scratch>/base.ts
+case picker: 1500 ms late, schemes.json
+ × |rows| picker:1909 > OTHER TAB, a stored theme 3721ms
+case picker: 1500 ms late, schemes.json
+ × |rows| picker:1909 > OTHER TAB, no stored theme 3510ms
+AssertionError: expected { Object (primary, surface-tint, ...) } to deeply equal { Object (primary, surface-tint, ...) }
+Caused by: Error: Matcher did not succeed in time.
+AssertionError: expected { Object (primary, surface-tint, ...) } to deeply equal { Object (primary, surface-tint, ...) }
+Caused by: Error: Matcher did not succeed in time.
+      Tests  2 failed | 89 skipped (91)
+
+## repaired:picker  [chromium; picker] exit 0 load 13.18
+case picker: 1500 ms late, schemes.json
+ ✓ |rows| picker:1943 > OTHER TAB, a stored theme 3591ms
+case picker: 1500 ms late, schemes.json
+ ✓ |rows| picker:1943 > OTHER TAB, no stored theme 3506ms
+      Tests  2 passed | 89 skipped (91)
+
+## base:picker  [firefox; base,picker] exit 1 load 13.01
+case base: the rows of <scratch>/base.ts
+case picker: 1500 ms late, schemes.json
+ × |rows/firefox| picker:1909 > OTHER TAB, a stored theme 6989ms
+case picker: 1500 ms late, schemes.json
+ × |rows/firefox| picker:1909 > OTHER TAB, no stored theme 3944ms
+AssertionError: expected { Object (primary, surface-tint, ...) } to deeply equal { Object (primary, surface-tint, ...) }
+Caused by: Error: Matcher did not succeed in time.
+AssertionError: expected { Object (primary, surface-tint, ...) } to deeply equal { Object (primary, surface-tint, ...) }
+Caused by: Error: Matcher did not succeed in time.
+      Tests  2 failed | 89 skipped (91)
+
+## repaired:picker  [firefox; picker] exit 0 load 12.78
+case picker: 1500 ms late, schemes.json
+ ✓ |rows/firefox| picker:1943 > OTHER TAB, a stored theme 6979ms
+case picker: 1500 ms late, schemes.json
+ ✓ |rows/firefox| picker:1943 > OTHER TAB, no stored theme 5166ms
+      Tests  2 passed | 89 skipped (91)
+
+## base:picker  [webkit; base,picker] exit 1 load 13.52
+case base: the rows of <scratch>/base.ts
+case picker: 1500 ms late, schemes.json
+ × |rows/webkit| picker:1909 > OTHER TAB, a stored theme 4161ms
+case picker: 1500 ms late, schemes.json
+ × |rows/webkit| picker:1909 > OTHER TAB, no stored theme 3801ms
+AssertionError: expected { Object (primary, surface-tint, ...) } to deeply equal { Object (primary, surface-tint, ...) }
+Caused by: Error: Matcher did not succeed in time.
+AssertionError: expected { Object (primary, surface-tint, ...) } to deeply equal { Object (primary, surface-tint, ...) }
+Caused by: Error: Matcher did not succeed in time.
+      Tests  2 failed | 85 skipped (87)
+
+## repaired:picker  [webkit; picker] exit 0 load 12.76
+case picker: 1500 ms late, schemes.json
+ ✓ |rows/webkit| picker:1943 > OTHER TAB, a stored theme 4522ms
+case picker: 1500 ms late, schemes.json
+ ✓ |rows/webkit| picker:1943 > OTHER TAB, no stored theme 4306ms
+      Tests  2 passed | 85 skipped (87)
+
+## repaired:picker, 10 s late  [chromium; picker] exit 0 load 12.10
+case picker: 10000 ms late, schemes.json
+ ✓ |rows| picker:1943 > OTHER TAB, a stored theme 12266ms
+case picker: 10000 ms late, schemes.json
+ ✓ |rows| picker:1943 > OTHER TAB, no stored theme 12069ms
+      Tests  2 passed | 89 skipped (91)
+
+## repaired, and the colors after Coral expected to be those of Blue  [chromium; nothing late] exit 1 load 11.46
+ × |rows| picker:1943 > OTHER TAB, a stored theme 30004ms
+ × |rows| picker:1943 > OTHER TAB, no stored theme 30001ms
+Error: Test timed out in 30000ms.
+      Tests  2 failed | 89 skipped (91)
+
+## file:picker  [chromium; picker] exit 1 load 9.40
+case picker: 1500 ms late, schemes.json
+ × |rows| picker:1395 > PK12: Home's bar > should show a change in the bar in the popover and in the page's colors 1623ms
+case picker: 1500 ms late, schemes.json
+ × |rows| picker:1670 > PK12: Home's bar > should take a seed pressed before its elements upgrade as a pick, and mark no other from the press on 1333ms
+case picker: 1500 ms late, schemes.json
+ × |rows| picker:1791 > PK12: Home's bar > should mark the page's seed alone after a step back when another seed was picked elsewhere, and pick the earlier one with one press 1314ms
+case picker: 1500 ms late, schemes.json
+ × |rows| picker:1791 > PK12: Home's bar > should mark the page's seed alone after a step back when the starting seed was picked elsewhere, and pick the earlier one with one press 1359ms
+case picker: 1500 ms late, schemes.json
+ × |rows| picker:1791 > PK12: Home's bar > should mark the page's seed alone after a reload when another seed was picked elsewhere, and pick the earlier one with one press 1631ms
+case picker: 1500 ms late, schemes.json
+ × |rows| picker:1791 > PK12: Home's bar > should mark the page's seed alone after a reload when the starting seed was picked elsewhere, and pick the earlier one with one press 1385ms
+case picker: 1500 ms late, schemes.json
+ × |rows| picker:2011 > HM9: the recolor bar loads nothing before its first pick > should request neither the picker's script nor the schemes on load and on a press on Dark, and then both on the first pick, of a seed 2420ms
+case picker: 1500 ms late, schemes.json
+ × |rows| picker:2011 > HM9: the recolor bar loads nothing before its first pick > should request neither the picker's script nor the schemes on load and on a press on Dark, and then both on the first pick, of a variant 2430ms
+case picker: 1500 ms late, schemes.json
+ × |rows| picker:2454 > #1071: the line around each swatch > should have the theme's outline color all around, 1 to 2px wide and at 3:1 or more with what is beside it, in each state in Home's bar in the light scheme 11203ms
+case picker: 1500 ms late, schemes.json
+AssertionError: expected { Object (primary, surface-tint, ...) } to deeply equal { Object (primary, surface-tint, ...) }
+ ❯ picker:1411:10
+Caused by: Error: Matcher did not succeed in time.
+AssertionError: expected { Object (primary, surface-tint, ...) } to deeply equal { Object (primary, surface-tint, ...) }
+ ❯ picker:1694:10
+Caused by: Error: Matcher did not succeed in time.
+AssertionError: expected null to be '{"version":"2c2a76a6d0ae","seed":"blu…' // Object.is equality
+ ❯ picker:1743:48
+Caused by: Error: Matcher did not succeed in time.
+AssertionError: expected { Object (primary, surface-tint, ...) } to deeply equal { Object (primary, surface-tint, ...) }
+ ❯ picker:2002:10
+Caused by: Error: Matcher did not succeed in time.
+AssertionError: expected { Object (primary, surface-tint, ...) } to deeply equal { primary: 'rgb(138, 220, 0)', …(48) }
+ ❯ picker:2002:10
+Caused by: Error: Matcher did not succeed in time.
+AssertionError: expected [ Array(1) ] to deeply equal []
++   "blue, chosen, rest: {\"beside\":[\"rgb(232, 233, 222)\"],\"line\":[\"rgb(117, 121, 108)\"],\"widths\":[1.0962912017836262,1.75],\"fill\":\"rgb(47, 107, 255)\"}",
+ ❯ picker:2517:27
+      Tests  9 failed | 82 passed (91)
+
+## file, nothing late  [chromium; nothing] exit 0 load 4.10
+      Tests  91 passed (91)
+
+## The rows "should mark the page's seed alone", with 20 s for their two polls of the entry  [chromium; picker] exit 1 load 6.22
+case picker: 1500 ms late, schemes.json
+ × |rows| picker:1791 > PK12: Home's bar > should mark the page's seed alone after a step back when another seed was picked elsewhere, and pick the earlier one with one press 6817ms
+case picker: 1500 ms late, schemes.json
+ × |rows| picker:1791 > PK12: Home's bar > should mark the page's seed alone after a step back when the starting seed was picked elsewhere, and pick the earlier one with one press 6799ms
+case picker: 1500 ms late, schemes.json
+ × |rows| picker:1791 > PK12: Home's bar > should mark the page's seed alone after a reload when another seed was picked elsewhere, and pick the earlier one with one press 7007ms
+case picker: 1500 ms late, schemes.json
+ × |rows| picker:1791 > PK12: Home's bar > should mark the page's seed alone after a reload when the starting seed was picked elsewhere, and pick the earlier one with one press 7170ms
+AssertionError: expected { primary: 'rgb(144, 75, 62)', …(48) } to deeply equal { primary: 'rgb(76, 92, 146)', …(48) }
+ ❯ picker:1781:10
+Caused by: Error: Matcher did not succeed in time.
+AssertionError: expected { primary: 'rgb(76, 102, 43)', …(48) } to deeply equal { primary: 'rgb(76, 92, 146)', …(48) }
+ ❯ picker:1781:10
+Caused by: Error: Matcher did not succeed in time.
+      Tests  4 failed | 87 skipped (91)
+
+## The rows of the outline, 4 s late  [chromium; picker] exit 1 load 7.56
+case picker: 4000 ms late, schemes.json
+ × |rows| picker:2454 > #1071: the line around each swatch > should have the theme's outline color all around, 1 to 2px wide and at 3:1 or more with what is beside it, in each state in Home's bar in the light scheme 17079ms
+case picker: 4000 ms late, schemes.json
+ ✓ |rows| picker:2454 > #1071: the line around each swatch > should have the theme's outline color all around, 1 to 2px wide and at 3:1 or more with what is beside it, in each state in the popover in the light scheme 37016ms
+case picker: 4000 ms late, schemes.json
+ × |rows| picker:2454 > #1071: the line around each swatch > should have the theme's outline color all around, 1 to 2px wide and at 3:1 or more with what is beside it, in each state in Home's bar in the dark scheme 31284ms
+case picker: 4000 ms late, schemes.json
+ ✓ |rows| picker:2454 > #1071: the line around each swatch > should have the theme's outline color all around, 1 to 2px wide and at 3:1 or more with what is beside it, in each state in the popover in the dark scheme 33328ms
+AssertionError: expected [ …(3) ] to deeply equal []
++   "blue, chosen, rest: {\"beside\":[\"rgb(232, 233, 222)\"],\"line\":[\"rgb(117, 121, 108)\"],\"widths\":[1.0962912017836262,1.75],\"fill\":\"rgb(47, 107, 255)\"}",
++   "blue, chosen, hover: {\"beside\":[\"rgb(232, 233, 222)\"],\"line\":[\"rgb(117, 121, 108)\"],\"widths\":[1.0962912017836262,1.75],\"fill\":\"rgb(43, 98, 235)\"}",
++   "blue, chosen, pressed: {\"beside\":[\"rgb(232, 233, 222)\"],\"line\":[\"rgb(117, 121, 108)\"],\"widths\":[1.0962912017836262,1.75],\"fill\":\"rgb(42, 96, 229)\"}",
+ ❯ picker:2517:27
+AssertionError: expected [ Array(1) ] to deeply equal []
++   "blue, chosen, rest: {\"beside\":[\"rgb(40, 43, 36)\"],\"line\":[\"rgb(143, 146, 133)\"],\"widths\":[1.0247548783981963,1.75],\"fill\":\"rgb(47, 107, 255)\"}",
+ ❯ picker:2517:27
+      Tests  2 failed | 2 passed | 87 skipped (91)

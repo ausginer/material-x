@@ -10,6 +10,7 @@
  * - busy: the page's thread is busy for BUSY ms, 2000 by default, before the
  *   parser starts
  * - fonts: each font file 2 s late
+ * - picker: the picker's `schemes.json` PICKER ms late, 1500 by default
  * - norule: without the rule that hides the bar's controls until their script
  */
 import { readFileSync } from 'node:fs';
@@ -63,6 +64,18 @@ const plugin = {
           if (path.endsWith('.woff2')) {
             console.log('case fonts: 2 s late,', path);
             await setTimeout(2000);
+          }`,
+        );
+      }
+
+      if (cases.has('picker')) {
+        code = replace(
+          code,
+          'await hold?.(path);',
+          `await hold?.(path);
+          if (path === 'schemes.json') {
+            console.log('case picker: ${Number(process.env['PICKER'] ?? 1500)} ms late,', path);
+            await setTimeout(${Number(process.env['PICKER'] ?? 1500)});
           }`,
         );
       }

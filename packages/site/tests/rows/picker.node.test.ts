@@ -1798,10 +1798,12 @@ describe("PK12: Home's bar", () => {
    * Loads Home with `stored`, or with no theme, while another tab stores
    * Coral with `otherVariant` and the dark choice. The other tab stores them
    * between the head's script and the bar's, so the modules run later too.
+   * `limit` is the row's time limit.
    */
   const expectPageSelection = async (
     stored: readonly [seed: string, variant: string] | null,
     otherVariant: string,
+    limit: number,
   ): Promise<void> => {
     const [seed, variant] = stored ?? [STARTING_SEED, STARTING_VARIANT];
     const otherEntry = entryOf('coral', otherVariant);
@@ -1921,9 +1923,11 @@ describe("PK12: Home's bar", () => {
         ).resolves.toBe('dark');
         expect(held.requests.filter(isPickerFile)).toEqual([]);
 
+        // The first press that loads the picker's files, so its colors may take
+        // as long as the row has.
         await page.locator(`${BAR} input[value="coral"]`).click();
         await expect
-          .poll(() => readColors(page))
+          .poll(() => readColors(page), { timeout: limit })
           .toEqual(expectedColors(schemeOf('coral', variant), 'dark'));
         await expect(readEntry(page)).resolves.toBe(entryOf('coral', variant));
       });
@@ -1936,8 +1940,10 @@ describe("PK12: Home's bar", () => {
     ['a stored theme', ['violet', 'vibrant'], 'expressive'],
     ['no stored theme', null, STARTING_VARIANT],
   ] as const) {
-    it(`should show the page's selection and scheme when another tab stores its own while Home loads with ${name}, keep the theme on a press on Dark, and pick that tab's seed with one press`, async () => {
-      await expectPageSelection(stored, otherVariant);
+    it(`should show the page's selection and scheme when another tab stores its own while Home loads with ${name}, keep the theme on a press on Dark, and pick that tab's seed with one press`, async ({
+      task,
+    }) => {
+      await expectPageSelection(stored, otherVariant, task.timeout);
     });
   }
 
