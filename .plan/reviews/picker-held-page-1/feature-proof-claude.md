@@ -1,5 +1,7 @@
 # PR #1335, three rows of Home's bar: feature proof
 
+**The [recheck at `c050ae01e`](#recheck-of-the-repair-at-c050ae01e) accepts the unit against #1330 r1.** What comes before it is the review of `eb9f0df91`.
+
 **Files were read at:** `eb9f0df91`, the head of `repo/picker-held-page-1` and of PR #1335, against the base `530e24e10`.
 
 **Governing record:** issue #1330 r0. The [unit's report](../../picker-held-page-1/picker-held-page-report.md) was read as a claim.
@@ -107,3 +109,72 @@ The agent `comments` read `packages/site/tests/rows/picker.node.test.ts`, the on
 - **Not read:** the row of `page-change.node.test.ts` that #1330 leaves out, and the rows of #1075.
 
 The cases are in [`rows.config.mts`](probes/rows.config.mts.txt).
+
+## Recheck of the repair, at `c050ae01e`
+
+**Verdict: accepted against #1330 r1.** Property 4 holds in the three engines, held-1 to held-3 are closed, and `verify` passes on this head. One new finding, held-4, is tier C, is on the text of #1345, and doesn't hold the merge.
+
+**Read at** `c050ae01e`, 2026-12-31, against `33624ede5`. **Scope:** the whole diff of the repair, which is one test file and the unit's records. The [readings](checks/recheck-readings.txt) are this review's, and the implementer's were tested as claims.
+
+| Finding | Reading |
+| --- | --- |
+| held-1 | Closed by property 4. The poll of the colors after the press on Coral has the row's own limit |
+| held-2 | Closed. The title and the claims now say what the rows wait for, and what was read in which engine |
+| held-3 | Closed by the amendment. The issue and the report both name the late fonts as the witness that fails each time |
+
+### Property 4
+
+| Case, on the two rows with another tab | At `530e24e10` | At `c050ae01e` |
+| --- | --- | --- |
+| `schemes.json` 1.5 s late | Both fail in the three engines, at the colors after Coral | Both pass in the three engines |
+| The picker's script and `schemes.json` 5 s late | Not run | Both pass in the three engines |
+| Nothing late, the row with a stored theme, WebKit on one core that is busy with other work | Fails 6 times of 8, at the same colors | Passes 8 times of 8 |
+
+- **The last case is the random failure itself,** with no file delayed. The runs of the two commits alternated.
+- **On one core with no other work,** the row passed 12 times of 12 at the head. The base wasn't run so, and the machine was quieter than in the first review, so this alone shows little.
+- **The timeout in WebKit that the first review saw on one core** didn't come back in these 20 runs at the head. Its cause is still not known.
+- **Colors that never come right** fail both rows with `Test timed out in 30000ms` and without the difference, as the report says. The row after them still passes. #1330 recommends this limit, and #1345 property 3 asks for the difference.
+
+### New finding
+
+#### held-4 (C), on the text of #1345: a part of its witness doesn't fail each time, and its outline rows have another name on `main`
+
+- **Contract:** #1345 r0 says that with `schemes.json` 1.5 s late nine rows fail in Chromium at `c050ae01e`, the outline row of Home's bar in the light scheme among them.
+- **Current behavior:** the eight rows that poll failed in this review's run too. The outline row passed, in Chromium, Firefox and WebKit. It takes its image right after the press, so the load decides.
+- **The name:** on `main` at `99a70c674`, #1302 has replaced the four rows _"should have the theme's outline color all around …"_ with _"should have the seed's darker or lighter color in the line and the panel's in the gap …"_. By reading, they still take each image after a press with no wait for the theme. They weren't run.
+- **Why it is a problem:** a pass of the outline row with 1.5 s doesn't show a repair, and whoever looks for the named rows after the merge doesn't find them.
+- **Required property:** the issue names the rows that `main` has, and its witness for the row of Home's bar in the light scheme is one that fails each time without the repair.
+
+### The implementer's other rows
+
+**They are #1345's and not this unit's.** Its _Not read_ has Firefox and WebKit, and this review read them: with `schemes.json` 1.5 s late, the same eight rows fail in each of the three engines, and the four outline rows pass.
+
+### Runs of the whole file
+
+`picker.node.test.ts` at `c050ae01e`, unmutated and with nothing late, one engine at a time while other sessions used the machine:
+
+| Engine   | Passed | Skipped |
+| -------- | ------ | ------- |
+| Chromium | 91     | 0       |
+| Firefox  | 90     | 1       |
+| WebKit   | 76     | 11      |
+
+### Mutations
+
+- **Repeated in the three engines:** the poll at its old limit, as the file of `530e24e10` with `schemes.json` late.
+- **Repeated in Chromium:** the colors of Blue expected after the press on Coral.
+- **Read from the implementer's record:** `schemes.json` 10 s late, in Chromium.
+- **Not repeated:** the mutations of properties 1 to 3. The repair changes nothing that they read.
+
+### The `comments` agent
+
+It has no findings on `33624ede5` to `c050ae01e`. It read `packages/site/tests/rows/picker.node.test.ts` in part: lines 1 to 330 and most of 1600 to 1960, with a search of the rest. Its growth report: "No JSDoc of an exported declaration or its member changed." The repair adds two comments and removes none. This review read both against the code and agrees: the row's call passes `task.timeout`, and the row checks that no picker file was requested before the press on Coral.
+
+### CI, `main` and scope
+
+- **`verify` [run 52869720937](https://github.com/ausginer/material-x/actions/runs/52869720937) passes on `c050ae01e`,** with the site's rows in Chromium only.
+- **`main` at `99a70c674` merges with no conflict,** and the merged file has the waits of properties 1 and 4. The merged tree wasn't run. The merge queue runs it.
+- **The build** was the one in slot e again. No source of the site has changed since, so no new build was made.
+- **Baselines:** the unit changes nothing that a page draws, so there is no proposal.
+
+The cases are in [`recheck.rows.config.mts`](probes/recheck.rows.config.mts.txt).
