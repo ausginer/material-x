@@ -21,7 +21,8 @@ const MOVES: Readonly<Record<string, number>> = {
 
 /**
  * Handles the select's keys as the ARIA Authoring Practices' select-only
- * combobox does. A key that is canceled when it reaches the host does nothing.
+ * combobox does. A key that is canceled when it reaches the host does nothing,
+ * and neither do the repeats of a held Enter or Space (#1340).
  */
 export function useSelectKeyboard(
   host: ControlledElement,
@@ -89,13 +90,19 @@ export function useSelectKeyboard(
     return true;
   };
 
+  // Whether the event is a repeat of a held Enter or Space, which would open and
+  // close the menu in turn.
+  const isHeldPress = ({ key, repeat }: KeyboardEvent): boolean =>
+    repeat && (key === 'Enter' || key === ' ');
+
   host.addEventListener('keydown', (event) => {
     if (
       !event.defaultPrevented &&
       !event.ctrlKey &&
       !event.metaKey &&
-      (isOpen() ? pressOpen(event) : pressClosed(event))
+      (isHeldPress(event) || (isOpen() ? pressOpen(event) : pressClosed(event)))
     ) {
+      // A repeat of Space scrolls the page unless it is canceled.
       event.preventDefault();
     }
   });
