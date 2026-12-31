@@ -197,3 +197,124 @@ AssertionError: expected [ true, 1, true ] to deeply equal [ true, +0, false ]
 AssertionError: expected [ true, <mx-option></mx-option>, [] ] to deeply equal [ true, <mx-option></mx-option>, [] ]
  Test Files  1 failed (1)
       Tests  1 failed | 5 passed | 304 skipped (310)
+
+The sections below were read after the feature proof of a29bfa9df, with one more row: a held Space that was first pressed on another element. The mutations are in fab-menu-item.ts, so the FAB keeps the whole rule.
+
+item alone, unmutated: the sources as they are.
+item alone, no rule: the item without cancelKeyRepeats(), as in fab-menu-item.ts of 1d0c92426.
+item alone, Enter only, Space only: the item's rule for this key.
+item alone, no keydown listener: the item's rule at keypress only.
+
+## item alone: unmutated, chromium
+ Test Files  1 passed (1)
+      Tests  14 passed | 230 skipped (244)
+
+## item alone: unmutated, firefox
+ Test Files  1 passed (1)
+      Tests  14 passed | 230 skipped (244)
+
+## item alone: unmutated, webkit
+ Test Files  1 passed (1)
+      Tests  14 passed | 230 skipped (244)
+
+## item alone: no rule, chromium
+       × should give the item one click for each hold of Enter 451ms
+       × should give the item one click by a held Enter when the page stops each keydown 272ms
+       × should give the item no click by a held Enter that was first pressed on another element 250ms
+       × should give the item no click by a held Space that was first pressed on another element 251ms
+AssertionError: expected [ 4, 8, true ] to deeply equal [ 1, 2, true ]
+AssertionError: expected "vi.fn()" to be called once, but got 4 times
+AssertionError: expected [ 3, true ] to deeply equal [ +0, true ]
+AssertionError: expected [ 1, true ] to deeply equal [ +0, true ]
+ Test Files  1 failed (1)
+      Tests  4 failed | 10 passed | 230 skipped (244)
+
+## item alone: no rule, firefox
+       × should give the item one click for each hold of Enter 450ms
+       × should give the item one click by a held Enter when the page stops each keydown 200ms
+       × should give the item no click by a held Enter that was first pressed on another element 336ms
+       × should give the item no click by a held Space that was first pressed on another element 221ms
+AssertionError: expected [ 4, 8, true ] to deeply equal [ 1, 2, true ]
+AssertionError: expected "vi.fn()" to be called once, but got 4 times
+AssertionError: expected [ 3, true ] to deeply equal [ +0, true ]
+AssertionError: expected [ 1, true ] to deeply equal [ +0, true ]
+ Test Files  1 failed (1)
+      Tests  4 failed | 10 passed | 230 skipped (244)
+
+## item alone: no rule, webkit
+       × should give the item one click for each hold of Enter 311ms
+       × should give the item one click by a held Enter when the page stops each keydown 164ms
+       × should give the item no click by a held Enter that was first pressed on another element 166ms
+       × should give the item no click by a held Space that was first pressed on another element 190ms
+AssertionError: expected [ 4, 8, true ] to deeply equal [ 1, 2, true ]
+AssertionError: expected "vi.fn()" to be called once, but got 4 times
+AssertionError: expected [ 3, true ] to deeply equal [ +0, true ]
+AssertionError: expected [ 1, true ] to deeply equal [ +0, true ]
+ Test Files  1 failed (1)
+      Tests  4 failed | 10 passed | 230 skipped (244)
+
+## item alone: Enter only, chromium
+       × should give the item no click by a held Space that was first pressed on another element 318ms
+AssertionError: expected [ 1, true ] to deeply equal [ +0, true ]
+ Test Files  1 failed (1)
+      Tests  1 failed | 13 passed | 230 skipped (244)
+
+## item alone: Enter only, firefox
+       × should give the item no click by a held Space that was first pressed on another element 239ms
+AssertionError: expected [ 1, true ] to deeply equal [ +0, true ]
+ Test Files  1 failed (1)
+      Tests  1 failed | 13 passed | 230 skipped (244)
+
+## item alone: Enter only, webkit
+       × should give the item no click by a held Space that was first pressed on another element 278ms
+AssertionError: expected [ 1, true ] to deeply equal [ +0, true ]
+ Test Files  1 failed (1)
+      Tests  1 failed | 13 passed | 230 skipped (244)
+
+## item alone: Space only, chromium
+       × should give the item one click for each hold of Enter 446ms
+       × should give the item one click by a held Enter when the page stops each keydown 256ms
+       × should give the item no click by a held Enter that was first pressed on another element 256ms
+AssertionError: expected [ 4, 8, true ] to deeply equal [ 1, 2, true ]
+AssertionError: expected "vi.fn()" to be called once, but got 4 times
+AssertionError: expected [ 3, true ] to deeply equal [ +0, true ]
+ Test Files  1 failed (1)
+      Tests  3 failed | 11 passed | 230 skipped (244)
+
+## item alone: Space only, firefox
+       × should give the item one click for each hold of Enter 319ms
+       × should give the item one click by a held Enter when the page stops each keydown 175ms
+       × should give the item no click by a held Enter that was first pressed on another element 247ms
+AssertionError: expected [ 4, 8, true ] to deeply equal [ 1, 2, true ]
+AssertionError: expected "vi.fn()" to be called once, but got 4 times
+AssertionError: expected [ 3, true ] to deeply equal [ +0, true ]
+ Test Files  1 failed (1)
+      Tests  3 failed | 11 passed | 230 skipped (244)
+
+## item alone: Space only, webkit
+       × should give the item one click for each hold of Enter 305ms
+       × should give the item one click by a held Enter when the page stops each keydown 140ms
+       × should give the item no click by a held Enter that was first pressed on another element 175ms
+AssertionError: expected [ 4, 8, true ] to deeply equal [ 1, 2, true ]
+AssertionError: expected "vi.fn()" to be called once, but got 4 times
+AssertionError: expected [ 3, true ] to deeply equal [ +0, true ]
+ Test Files  1 failed (1)
+      Tests  3 failed | 11 passed | 230 skipped (244)
+
+## item alone: no keydown listener, chromium
+       × should give the item no click by a held Space that was first pressed on another element 347ms
+AssertionError: expected [ 1, true ] to deeply equal [ +0, true ]
+ Test Files  1 failed (1)
+      Tests  1 failed | 13 passed | 230 skipped (244)
+
+## item alone: no keydown listener, firefox
+       × should give the item no click by a held Space that was first pressed on another element 294ms
+AssertionError: expected [ 1, true ] to deeply equal [ +0, true ]
+ Test Files  1 failed (1)
+      Tests  1 failed | 13 passed | 230 skipped (244)
+
+## item alone: no keydown listener, webkit
+       × should give the item no click by a held Space that was first pressed on another element 220ms
+AssertionError: expected [ 1, true ] to deeply equal [ +0, true ]
+ Test Files  1 failed (1)
+      Tests  1 failed | 13 passed | 230 skipped (244)

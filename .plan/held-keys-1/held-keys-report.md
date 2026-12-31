@@ -1,6 +1,6 @@
 # A held key in `mx-select` and at an item of `mx-fab-menu` — implementation report
 
-By the implementer, on the coordinator's task for [#1340](https://github.com/ausginer/material-x/issues/1340) r1 and [#1341](https://github.com/ausginer/material-x/issues/1341) r1, from `main` at `1d0c92426`. **Status: implemented.** Neither issue has a decision or a plan.
+By the implementer, on the coordinator's task for [#1340](https://github.com/ausginer/material-x/issues/1340) r2 and [#1341](https://github.com/ausginer/material-x/issues/1341) r2, from `main` at `1d0c92426`. **Status: implemented.** Neither issue has a decision or a plan.
 
 ## The change
 
@@ -41,12 +41,14 @@ By the implementer, on the coordinator's task for [#1340](https://github.com/aus
 | Item: <kbd>Space</kbd> held twice | No | None of the mutations, as #1341 says: it guards the `click` at the release |
 | Item: <kbd>Enter</kbd> held while the page stops each `keydown` | Yes | The `keypress` listener |
 | Item: <kbd>Enter</kbd> first pressed on another element | Yes | The rule for <kbd>Enter</kbd> |
+| Item: <kbd>Space</kbd> first pressed on another element | Yes | The rule for <kbd>Space</kbd>, or the `keydown` listener |
 | Item: <kbd>Tab</kbd> held | No | A rule for every key |
 
 - **The runs:** `main`'s sources, the missing cancellation and each missing listener were read in the three engines, and the other mutations in Chromium.
-- **The `keydown` listener** is proved by a row of #1224 for the FAB. No row of an item fails without it.
+- **The item's rule alone:** the item's rule was also changed while the FAB kept the whole rule, in the three engines. With the rule for <kbd>Enter</kbd> alone, or without the `keydown` listener, only the row for <kbd>Space</kbd> first pressed on another element fails: the item gets one `click` at the release.
+- **The `keydown` listener** is proved by that row for an item, and by a row of #1224 for the FAB.
 
-**A departure from #1340's witness, for the architect.** The issue's typed row has the options `Newark` and `New York`, and can't fail when a repeat of <kbd>Space</kbd> is typed: `New York` is already active before the `Y`. The row passed with that mutation. It has a third option now, `New Delhi`, which the first space names, so the `Y` finds `New York` only after one space.
+**The typed row of #1340** has the options of r2. With those of r1, `Newark` and `New York`, it couldn't fail when a repeat of <kbd>Space</kbd> is typed: `New York` is already active before the `Y`. The third option, `New Delhi`, is the one that the first space names, so the `Y` finds `New York` only after one space.
 
 ## Checks
 
@@ -57,5 +59,7 @@ The behavior and accessibility files of `tests/select` and `tests/fab-menu`, and
 | Chromium |  802 |       3 |    0 |
 | Firefox  |  588 |     217 |    0 |
 | WebKit   |  586 |     219 |    0 |
+
+These runs are from before the row for <kbd>Space</kbd> first pressed on another element. With it, `tests/fab-menu/fab-menu.browser.test.ts` passes in each of the three engines, all 244 rows.
 
 **Not read:** Safari itself, a real keyboard's repeat, a screen reader, and an item that a page's own element passes on.
