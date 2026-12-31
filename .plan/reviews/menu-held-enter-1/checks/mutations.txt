@@ -1,0 +1,181 @@
+tests/menu/menu-closing.browser.test.ts with a changed useMenuKeyboard.ts, at 0cf16657c.
+
+main hook: the hook of 62552e821.
+no cancel: a repeat is ignored and not canceled.
+Enter only, Space only: the rule for one of the two keys.
+typeahead first: a repeat of Space is typed while a label is typed.
+no open check: Enter and Space also activate an item of a closed menu.
+
+## main hook, chromium (exit 1)
+     × should give an item one click by Enter held on it 415ms
+     × should give no item a click by Enter held on its button, and stay open 276ms
+     × should give an item with keepopen one click for each hold of Enter and of Space 287ms
+     × should type one space by Space held while a label is typed 227ms
+ Test Files  1 failed (1)
+      Tests  4 failed | 40 passed (44)
+AssertionError: expected "vi.fn()" to be called once, but got 2 times
+AssertionError: expected [ 2, false, false ] to deeply equal [ +0, true, true ]
+AssertionError: expected [ 4, 8, true ] to deeply equal [ 1, 2, true ]
+AssertionError: expected [ +0, false ] to deeply equal [ +0, true ]
+
+## main hook, firefox (exit 1)
+     × should give an item one click by Enter held on it 1836ms
+     × should give no item a click by Enter held on its button, and stay open 1192ms
+     × should give an item with keepopen one click for each hold of Enter and of Space 1455ms
+     × should type one space by Space held while a label is typed 1223ms
+ Test Files  1 failed (1)
+      Tests  4 failed | 40 passed (44)
+AssertionError: expected "vi.fn()" to be called once, but got 2 times
+AssertionError: expected [ 2, false, false ] to deeply equal [ +0, true, true ]
+AssertionError: expected [ 4, 8, true ] to deeply equal [ 1, 2, true ]
+AssertionError: expected [ +0, false ] to deeply equal [ +0, true ]
+
+## main hook, webkit (exit 1)
+     × should give an item one click by Enter held on it 2001ms
+     × should give no item a click by Enter held on its button, and stay open 719ms
+     × should give an item with keepopen one click for each hold of Enter and of Space 1041ms
+     × should type one space by Space held while a label is typed 705ms
+ Test Files  1 failed (1)
+      Tests  4 failed | 40 passed (44)
+AssertionError: expected "vi.fn()" to be called once, but got 2 times
+AssertionError: expected [ 2, false, false ] to deeply equal [ +0, true, true ]
+AssertionError: expected [ 4, 8, true ] to deeply equal [ 1, 2, true ]
+AssertionError: expected [ +0, false ] to deeply equal [ +0, true ]
+
+## no cancel, chromium (exit 0)
+ Test Files  1 passed (1)
+      Tests  44 passed (44)
+
+## no cancel, firefox (exit 1)
+     × should scroll nothing by Space held on an item with keepopen 1630ms
+ Test Files  1 failed (1)
+      Tests  1 failed | 43 passed (44)
+AssertionError: expected 291.8166809082031 to be +0 // Object.is equality
+
+## no cancel, webkit (exit 1)
+     × should scroll nothing by Space held on an item with keepopen 1659ms
+ Test Files  1 failed (1)
+      Tests  1 failed | 43 passed (44)
+AssertionError: expected 1613 to be +0 // Object.is equality
+
+## Enter only, chromium (exit 1)
+     × should give an item with keepopen one click for each hold of Enter and of Space 964ms
+     × should type one space by Space held while a label is typed 361ms
+ Test Files  1 failed (1)
+      Tests  2 failed | 42 passed (44)
+AssertionError: expected [ 1, 5, true ] to deeply equal [ 1, 2, true ]
+AssertionError: expected [ +0, false ] to deeply equal [ +0, true ]
+
+## Enter only, firefox (exit 1)
+     × should give an item with keepopen one click for each hold of Enter and of Space 1165ms
+     × should type one space by Space held while a label is typed 712ms
+ Test Files  1 failed (1)
+      Tests  2 failed | 42 passed (44)
+AssertionError: expected [ 1, 5, true ] to deeply equal [ 1, 2, true ]
+AssertionError: expected [ +0, false ] to deeply equal [ +0, true ]
+
+## Enter only, webkit (exit 1)
+     × should give an item with keepopen one click for each hold of Enter and of Space 2801ms
+     × should type one space by Space held while a label is typed 558ms
+ Test Files  1 failed (1)
+      Tests  2 failed | 42 passed (44)
+AssertionError: expected [ 1, 5, true ] to deeply equal [ 1, 2, true ]
+AssertionError: expected [ +0, false ] to deeply equal [ +0, true ]
+
+## Space only, chromium (exit 1)
+     × should give an item one click by Enter held on it 1216ms
+     × should give no item a click by Enter held on its button, and stay open 443ms
+     × should give an item with keepopen one click for each hold of Enter and of Space 696ms
+ Test Files  1 failed (1)
+      Tests  3 failed | 41 passed (44)
+AssertionError: expected "vi.fn()" to be called once, but got 2 times
+AssertionError: expected [ 2, false, false ] to deeply equal [ +0, true, true ]
+AssertionError: expected [ 4, 5, true ] to deeply equal [ 1, 2, true ]
+
+## Space only, firefox (exit 1)
+     × should give an item one click by Enter held on it 1413ms
+     × should give no item a click by Enter held on its button, and stay open 1338ms
+     × should give an item with keepopen one click for each hold of Enter and of Space 1917ms
+ Test Files  1 failed (1)
+      Tests  3 failed | 41 passed (44)
+AssertionError: expected "vi.fn()" to be called once, but got 2 times
+AssertionError: expected [ 2, false, false ] to deeply equal [ +0, true, true ]
+AssertionError: expected [ 4, 5, true ] to deeply equal [ 1, 2, true ]
+
+## Space only, webkit (exit 1)
+     × should give an item one click by Enter held on it 684ms
+     × should give no item a click by Enter held on its button, and stay open 265ms
+     × should give an item with keepopen one click for each hold of Enter and of Space 550ms
+ Test Files  1 failed (1)
+      Tests  3 failed | 41 passed (44)
+AssertionError: expected "vi.fn()" to be called once, but got 2 times
+AssertionError: expected [ 2, false, false ] to deeply equal [ +0, true, true ]
+AssertionError: expected [ 4, 5, true ] to deeply equal [ 1, 2, true ]
+
+## typeahead first, chromium (exit 1)
+     × should type one space by Space held while a label is typed 320ms
+ Test Files  1 failed (1)
+      Tests  1 failed | 43 passed (44)
+AssertionError: expected [ +0, false ] to deeply equal [ +0, true ]
+
+## typeahead first, firefox (exit 1)
+     × should type one space by Space held while a label is typed 918ms
+ Test Files  1 failed (1)
+      Tests  1 failed | 43 passed (44)
+AssertionError: expected [ +0, false ] to deeply equal [ +0, true ]
+
+## typeahead first, webkit (exit 1)
+     × should type one space by Space held while a label is typed 327ms
+ Test Files  1 failed (1)
+      Tests  1 failed | 43 passed (44)
+AssertionError: expected [ +0, false ] to deeply equal [ +0, true ]
+
+## no open check, chromium (exit 1)
+     × should give an item one click by Enter, and stay closed, when a keydown listener of the page on the item clicks it 549ms
+     × should give an item one click by Space, and stay closed, when a keydown listener of the page on the item clicks it 241ms
+ Test Files  1 failed (1)
+      Tests  2 failed | 42 passed (44)
+AssertionError: expected [ 2, false ] to deeply equal [ 1, false ]
+
+## no open check, firefox (exit 1)
+     × should give an item one click by Enter, and stay closed, when a keydown listener of the page on the item clicks it 565ms
+     × should give an item one click by Space, and stay closed, when a keydown listener of the page on the item clicks it 571ms
+ Test Files  1 failed (1)
+      Tests  2 failed | 42 passed (44)
+AssertionError: expected [ 2, false ] to deeply equal [ 1, false ]
+
+## no open check, webkit (exit 1)
+     × should give an item one click by Enter, and stay closed, when a keydown listener of the page on the item clicks it 615ms
+     × should give an item one click by Space, and stay closed, when a keydown listener of the page on the item clicks it 359ms
+ Test Files  1 failed (1)
+      Tests  2 failed | 42 passed (44)
+AssertionError: expected [ 2, false ] to deeply equal [ 1, false ]
+
+## no open check second, webkit (exit 1)
+     × should give an item one click by Enter, and stay closed, when a keydown listener of the page on the item clicks it 631ms
+     × should give an item one click by Space, and stay closed, when a keydown listener of the page on the item clicks it 417ms
+     × should give an item one click by three presses of Enter when its button is disabled by then 585ms
+ Test Files  1 failed (1)
+      Tests  3 failed | 41 passed (44)
+AssertionError: expected [ 2, false ] to deeply equal [ 1, false ]
+AssertionError: expected "vi.fn()" to be called once, but got 3 times
+
+# The row "... when its button is disabled by then" without the open check, WebKit, 8 runs of the file each.
+# new row: this unit's row and hook. old row: the row and the hook of 62552e821.
+
+new row 1: row passes | Tests  2 failed | 42 passed (44) | 
+new row 2: row FAILS | Tests  3 failed | 41 passed (44) | called once, but got 3 times
+new row 3: row FAILS | Tests  3 failed | 41 passed (44) | called once, but got 3 times
+new row 4: row FAILS | Tests  3 failed | 41 passed (44) | called once, but got 3 times
+new row 5: row FAILS | Tests  3 failed | 41 passed (44) | called once, but got 3 times
+new row 6: row passes | Tests  2 failed | 42 passed (44) | 
+new row 7: row FAILS | Tests  3 failed | 41 passed (44) | called once, but got 3 times
+new row 8: row FAILS | Tests  3 failed | 41 passed (44) | called once, but got 3 times
+old row 1: row FAILS | Tests  3 failed | 36 passed (39) | called once, but got 3 times
+old row 2: row FAILS | Tests  3 failed | 36 passed (39) | called once, but got 2 times
+old row 3: row FAILS | Tests  3 failed | 36 passed (39) | called once, but got 2 times
+old row 4: row FAILS | Tests  3 failed | 36 passed (39) | called once, but got 4 times
+old row 5: row FAILS | Tests  3 failed | 36 passed (39) | called once, but got 4 times
+old row 6: row FAILS | Tests  3 failed | 36 passed (39) | called once, but got 4 times
+old row 7: row FAILS | Tests  3 failed | 36 passed (39) | called once, but got 4 times
+old row 8: row FAILS | Tests  3 failed | 36 passed (39) | called once, but got 2 times
