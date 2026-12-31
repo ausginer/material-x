@@ -1,0 +1,378 @@
+Read at a29bfa9df with changed sources, one engine at a time. The rows of #1340, and those of #1341 and #1224.
+
+sel-main: useSelectKeyboard.ts of 1d0c92426.
+sel-no-cancel: a repeat is ignored and not canceled. scroll-read-later: the row reads the scroll position 700 ms later.
+sel-enter-only, sel-space-only, sel-every-key: the rule for these keys.
+sel-typed-repeat: a repeat of Space is typed while a label is typed. issue-options: the row with the options of #1340 r1, Newark and New York.
+fab-item-none: the item without cancelKeyRepeats().
+fab-no-keypress, fab-no-keydown: cancelKeyRepeats() without that listener, at the FAB and at the items.
+fab-enter-only, fab-space-only, fab-every-key: the rule of cancelKeyRepeats() for these keys, at the FAB and at the items.
+fab-item-only-enter-only, fab-item-only-no-keydown: the same at the items alone. The FAB keeps the whole rule.
+
+## sel-main-chromium (anon 7444) exit 1
+      Tests  4 failed | 2 passed | 304 skipped (310)
+     × should choose the active option once and stay closed by Enter held on its open menu 323ms
+     × should open by one hold of Space, and choose the active option once by the next 438ms
+     × should open once and choose nothing by Enter held on it 406ms
+     × should type one space by Space held while a label is typed 97ms
+ Test Files  1 failed (1)
+AssertionError: expected [ [ false, true, false, true ], …(2) ] to deeply equal [ Array(3) ]
+AssertionError: expected [ [ true, false, true, false ], …(2) ] to deeply equal [ Array(3) ]
+AssertionError: expected [ true, <mx-option></mx-option>, [] ] to deeply equal [ true, <mx-option></mx-option>, [] ]
+AssertionError: expected { opened: [ true, false, …(2) ], …(3) } to deeply equal { …(4) }
+
+## sel-main-firefox (anon 7471) exit 1
+      Tests  4 failed | 2 passed | 304 skipped (310)
+     × should choose the active option once and stay closed by Enter held on its open menu 308ms
+     × should open by one hold of Space, and choose the active option once by the next 563ms
+     × should open once and choose nothing by Enter held on it 358ms
+     × should type one space by Space held while a label is typed 91ms
+ Test Files  1 failed (1)
+AssertionError: expected [ [ false, true, false, true ], …(2) ] to deeply equal [ Array(3) ]
+AssertionError: expected [ [ true, false, true, false ], …(2) ] to deeply equal [ Array(3) ]
+AssertionError: expected [ true, <mx-option></mx-option>, [] ] to deeply equal [ true, <mx-option></mx-option>, [] ]
+AssertionError: expected { opened: [ true, false, …(2) ], …(3) } to deeply equal { …(4) }
+
+## sel-main-webkit (anon 6764) exit 1
+      Tests  4 failed | 2 passed | 304 skipped (310)
+     × should choose the active option once and stay closed by Enter held on its open menu 250ms
+     × should open by one hold of Space, and choose the active option once by the next 313ms
+     × should open once and choose nothing by Enter held on it 398ms
+     × should type one space by Space held while a label is typed 61ms
+ Test Files  1 failed (1)
+AssertionError: expected [ [ false, true, false, true ], …(2) ] to deeply equal [ Array(3) ]
+AssertionError: expected [ [ true, false, true, false ], …(2) ] to deeply equal [ Array(3) ]
+AssertionError: expected [ true, <mx-option></mx-option>, [] ] to deeply equal [ true, <mx-option></mx-option>, [] ]
+AssertionError: expected { opened: [ true, false, …(2) ], …(3) } to deeply equal { …(4) }
+
+## sel-no-cancel-chromium (anon 7342) exit 1
+      Tests  1 failed | 5 passed | 304 skipped (310)
+     × should scroll nothing by Space held on its open menu 339ms
+ Test Files  1 failed (1)
+AssertionError: expected 950 to be +0 // Object.is equality
+
+## sel-no-cancel-firefox (anon 6500) exit 0
+      Tests  6 passed | 304 skipped (310)
+ Test Files  1 passed (1)
+
+## sel-no-cancel-webkit (anon 6459) exit 1
+      Tests  1 failed | 5 passed | 304 skipped (310)
+     × should scroll nothing by Space held on its open menu 210ms
+ Test Files  1 failed (1)
+AssertionError: expected 512 to be +0 // Object.is equality
+
+## sel-no-cancel-scroll-read-later-chromium (anon 6469) exit 1
+      Tests  1 failed | 5 passed | 304 skipped (310)
+     × should scroll nothing by Space held on its open menu 1065ms
+ Test Files  1 failed (1)
+AssertionError: expected 1890 to be +0 // Object.is equality
+
+## sel-no-cancel-scroll-read-later-firefox (anon 7630) exit 0
+      Tests  6 passed | 304 skipped (310)
+ Test Files  1 passed (1)
+
+## sel-no-cancel-scroll-read-later-webkit (anon 7815) exit 1
+      Tests  1 failed | 5 passed | 304 skipped (310)
+     × should scroll nothing by Space held on its open menu 970ms
+ Test Files  1 failed (1)
+AssertionError: expected 1728 to be +0 // Object.is equality
+
+## sel-enter-only-chromium (anon 7658) exit 1
+      Tests  2 failed | 4 passed | 304 skipped (310)
+     × should open by one hold of Space, and choose the active option once by the next 490ms
+     × should type one space by Space held while a label is typed 96ms
+ Test Files  1 failed (1)
+AssertionError: expected [ true, <mx-option></mx-option>, [] ] to deeply equal [ true, <mx-option></mx-option>, [] ]
+AssertionError: expected { opened: [ true, false, …(2) ], …(3) } to deeply equal { …(4) }
+
+## sel-enter-only-firefox (anon 7168) exit 1
+      Tests  2 failed | 4 passed | 304 skipped (310)
+     × should open by one hold of Space, and choose the active option once by the next 376ms
+     × should type one space by Space held while a label is typed 90ms
+ Test Files  1 failed (1)
+AssertionError: expected [ true, <mx-option></mx-option>, [] ] to deeply equal [ true, <mx-option></mx-option>, [] ]
+AssertionError: expected { opened: [ true, false, …(2) ], …(3) } to deeply equal { …(4) }
+
+## sel-enter-only-webkit (anon 7139) exit 1
+      Tests  2 failed | 4 passed | 304 skipped (310)
+     × should open by one hold of Space, and choose the active option once by the next 467ms
+     × should type one space by Space held while a label is typed 70ms
+ Test Files  1 failed (1)
+AssertionError: expected [ true, <mx-option></mx-option>, [] ] to deeply equal [ true, <mx-option></mx-option>, [] ]
+AssertionError: expected { opened: [ true, false, …(2) ], …(3) } to deeply equal { …(4) }
+
+## sel-space-only-chromium (anon 7173) exit 1
+      Tests  2 failed | 4 passed | 304 skipped (310)
+     × should choose the active option once and stay closed by Enter held on its open menu 292ms
+     × should open once and choose nothing by Enter held on it 330ms
+ Test Files  1 failed (1)
+AssertionError: expected [ [ false, true, false, true ], …(2) ] to deeply equal [ Array(3) ]
+AssertionError: expected [ [ true, false, true, false ], …(2) ] to deeply equal [ Array(3) ]
+
+## sel-space-only-firefox (anon 7194) exit 1
+      Tests  2 failed | 4 passed | 304 skipped (310)
+     × should choose the active option once and stay closed by Enter held on its open menu 466ms
+     × should open once and choose nothing by Enter held on it 398ms
+ Test Files  1 failed (1)
+AssertionError: expected [ [ false, true, false, true ], …(2) ] to deeply equal [ Array(3) ]
+AssertionError: expected [ [ true, false, true, false ], …(2) ] to deeply equal [ Array(3) ]
+
+## sel-space-only-webkit (anon 7805) exit 1
+      Tests  2 failed | 4 passed | 304 skipped (310)
+     × should choose the active option once and stay closed by Enter held on its open menu 376ms
+     × should open once and choose nothing by Enter held on it 556ms
+ Test Files  1 failed (1)
+AssertionError: expected [ [ false, true, false, true ], …(2) ] to deeply equal [ Array(3) ]
+AssertionError: expected [ [ true, false, true, false ], …(2) ] to deeply equal [ Array(3) ]
+
+## sel-every-key-chromium (anon 6557) exit 1
+      Tests  1 failed | 5 passed | 304 skipped (310)
+     × should move the active option at each repeat of ArrowDown 346ms
+ Test Files  1 failed (1)
+AssertionError: expected [ 'Banana', 'Banana', 'Banana', …(1) ] to deeply equal [ 'Banana', 'Cherry', 'Date', …(1) ]
+
+## sel-every-key-firefox (anon 7330) exit 1
+      Tests  1 failed | 5 passed | 304 skipped (310)
+     × should move the active option at each repeat of ArrowDown 476ms
+ Test Files  1 failed (1)
+AssertionError: expected [ 'Banana', 'Banana', 'Banana', …(1) ] to deeply equal [ 'Banana', 'Cherry', 'Date', …(1) ]
+
+## sel-every-key-webkit (anon 6712) exit 1
+      Tests  1 failed | 5 passed | 304 skipped (310)
+     × should move the active option at each repeat of ArrowDown 303ms
+ Test Files  1 failed (1)
+AssertionError: expected [ 'Banana', 'Banana', 'Banana', …(1) ] to deeply equal [ 'Banana', 'Cherry', 'Date', …(1) ]
+
+## sel-typed-repeat-chromium (anon 8575) exit 1
+      Tests  1 failed | 5 passed | 304 skipped (310)
+     × should type one space by Space held while a label is typed 212ms
+ Test Files  1 failed (1)
+AssertionError: expected [ true, <mx-option></mx-option>, [] ] to deeply equal [ true, <mx-option></mx-option>, [] ]
+
+## sel-typed-repeat-firefox (anon 7990) exit 1
+      Tests  1 failed | 5 passed | 304 skipped (310)
+     × should type one space by Space held while a label is typed 168ms
+ Test Files  1 failed (1)
+AssertionError: expected [ true, <mx-option></mx-option>, [] ] to deeply equal [ true, <mx-option></mx-option>, [] ]
+
+## sel-typed-repeat-webkit (anon 8737) exit 1
+      Tests  1 failed | 5 passed | 304 skipped (310)
+     × should type one space by Space held while a label is typed 171ms
+ Test Files  1 failed (1)
+AssertionError: expected [ true, <mx-option></mx-option>, [] ] to deeply equal [ true, <mx-option></mx-option>, [] ]
+
+## sel-typed-repeat-issue-options-chromium (anon 8712) exit 0
+      Tests  6 passed | 304 skipped (310)
+ Test Files  1 passed (1)
+
+## sel-typed-repeat-issue-options-firefox (anon 8598) exit 0
+      Tests  6 passed | 304 skipped (310)
+ Test Files  1 passed (1)
+
+## sel-typed-repeat-issue-options-webkit (anon 8589) exit 0
+      Tests  6 passed | 304 skipped (310)
+ Test Files  1 passed (1)
+
+## fab-item-none-chromium (anon 7037) exit 1
+       × should give the item no click by an Enter that was first pressed on another element 251ms
+       × should give the item one click by a held Enter when the page stops each keydown 257ms
+       × should give the item one click for each hold of Enter 519ms
+      Tests  3 failed | 10 passed | 230 skipped (243)
+ Test Files  1 failed (1)
+AssertionError: expected "vi.fn()" to be called once, but got 4 times
+AssertionError: expected [ 3, true ] to deeply equal [ +0, true ]
+AssertionError: expected [ 4, 8, true ] to deeply equal [ 1, 2, true ]
+
+## fab-item-none-firefox (anon 8401) exit 1
+       × should give the item no click by an Enter that was first pressed on another element 252ms
+       × should give the item one click by a held Enter when the page stops each keydown 172ms
+       × should give the item one click for each hold of Enter 227ms
+      Tests  3 failed | 10 passed | 230 skipped (243)
+ Test Files  1 failed (1)
+AssertionError: expected "vi.fn()" to be called once, but got 4 times
+AssertionError: expected [ 3, true ] to deeply equal [ +0, true ]
+AssertionError: expected [ 4, 8, true ] to deeply equal [ 1, 2, true ]
+
+## fab-item-none-webkit (anon 6152) exit 1
+       × should give the item no click by an Enter that was first pressed on another element 145ms
+       × should give the item one click by a held Enter when the page stops each keydown 137ms
+       × should give the item one click for each hold of Enter 279ms
+      Tests  3 failed | 10 passed | 230 skipped (243)
+ Test Files  1 failed (1)
+AssertionError: expected "vi.fn()" to be called once, but got 4 times
+AssertionError: expected [ 3, true ] to deeply equal [ +0, true ]
+AssertionError: expected [ 4, 8, true ] to deeply equal [ 1, 2, true ]
+
+## fab-no-keypress-chromium (anon 6194) exit 1
+       × should give the item one click by a held Enter when the page stops each keydown 252ms
+      Tests  3 failed | 10 passed | 230 skipped (243)
+     × should stay closed by a held Enter after an item's click, and open by a new press of Enter, when the page stops each keydown (#1224) 392ms
+     × should stay closed by a held Enter after an item's click, and open by a new press of Space, when the page stops each keydown (#1224) 286ms
+ Test Files  1 failed (1)
+AssertionError: expected "vi.fn()" to be called once, but got 4 times
+AssertionError: expected { isFocusOnFAB: true, …(2) } to deeply equal { isFocusOnFAB: true, …(2) }
+
+## fab-no-keypress-firefox (anon 6646) exit 1
+       × should give the item one click by a held Enter when the page stops each keydown 182ms
+      Tests  3 failed | 10 passed | 230 skipped (243)
+     × should stay closed by a held Enter after an item's click, and open by a new press of Enter, when the page stops each keydown (#1224) 549ms
+     × should stay closed by a held Enter after an item's click, and open by a new press of Space, when the page stops each keydown (#1224) 395ms
+ Test Files  1 failed (1)
+AssertionError: expected "vi.fn()" to be called once, but got 4 times
+AssertionError: expected { isFocusOnFAB: true, …(2) } to deeply equal { isFocusOnFAB: true, …(2) }
+
+## fab-no-keypress-webkit (anon 7420) exit 1
+       × should give the item one click by a held Enter when the page stops each keydown 155ms
+      Tests  3 failed | 10 passed | 230 skipped (243)
+     × should stay closed by a held Enter after an item's click, and open by a new press of Enter, when the page stops each keydown (#1224) 317ms
+     × should stay closed by a held Enter after an item's click, and open by a new press of Space, when the page stops each keydown (#1224) 191ms
+ Test Files  1 failed (1)
+AssertionError: expected "vi.fn()" to be called once, but got 4 times
+AssertionError: expected { isFocusOnFAB: true, …(2) } to deeply equal { isFocusOnFAB: true, …(2) }
+
+## fab-no-keydown-chromium (anon 7537) exit 1
+      Tests  1 failed | 12 passed | 230 skipped (243)
+     × should stay closed by a held Space whose keydown a listener of the page turns into an item's click (#1224) 304ms
+ Test Files  1 failed (1)
+AssertionError: expected [ true, 1, true ] to deeply equal [ true, +0, false ]
+
+## fab-no-keydown-firefox (anon 7523) exit 1
+      Tests  1 failed | 12 passed | 230 skipped (243)
+     × should stay closed by a held Space whose keydown a listener of the page turns into an item's click (#1224) 397ms
+ Test Files  1 failed (1)
+AssertionError: expected [ true, 1, true ] to deeply equal [ true, +0, false ]
+
+## fab-no-keydown-webkit (anon 7544) exit 1
+      Tests  1 failed | 12 passed | 230 skipped (243)
+     × should stay closed by a held Space whose keydown a listener of the page turns into an item's click (#1224) 297ms
+ Test Files  1 failed (1)
+AssertionError: expected [ true, 1, true ] to deeply equal [ true, +0, false ]
+
+## fab-enter-only-chromium (anon 7529) exit 1
+      Tests  1 failed | 12 passed | 230 skipped (243)
+     × should stay closed by a held Space whose keydown a listener of the page turns into an item's click (#1224) 303ms
+ Test Files  1 failed (1)
+AssertionError: expected [ true, 1, true ] to deeply equal [ true, +0, false ]
+
+## fab-enter-only-firefox (anon 7522) exit 1
+      Tests  1 failed | 12 passed | 230 skipped (243)
+     × should stay closed by a held Space whose keydown a listener of the page turns into an item's click (#1224) 403ms
+ Test Files  1 failed (1)
+AssertionError: expected [ true, 1, true ] to deeply equal [ true, +0, false ]
+
+## fab-enter-only-webkit (anon 7526) exit 1
+      Tests  1 failed | 12 passed | 230 skipped (243)
+     × should stay closed by a held Space whose keydown a listener of the page turns into an item's click (#1224) 241ms
+ Test Files  1 failed (1)
+AssertionError: expected [ true, 1, true ] to deeply equal [ true, +0, false ]
+
+## fab-space-only-chromium (anon 7534) exit 1
+       × should give the item no click by an Enter that was first pressed on another element 249ms
+       × should give the item one click by a held Enter when the page stops each keydown 255ms
+       × should give the item one click for each hold of Enter 356ms
+      Tests  9 failed | 4 passed | 230 skipped (243)
+     × should open once by a held Enter on the FAB (#1224) 150ms
+     × should stay closed by a held Enter after an item's click that closed it (#1224) 247ms
+     × should stay closed by a held Enter after an item's click, and open by a new press of Enter, when the page stops each keydown (#1224) 274ms
+     × should stay closed by a held Enter after an item's click, and open by a new press of Space, when the page stops each keydown (#1224) 285ms
+     × should stay closed by a held Enter when focus leaves the FAB and comes back after an item's click (#1224) 260ms
+     × should stay open by a held Enter after the click of an item with keepopen whose listener focuses the FAB (#1224) 386ms
+ Test Files  1 failed (1)
+AssertionError: expected "vi.fn()" to be called once, but got 4 times
+AssertionError: expected [ 3, true ] to deeply equal [ +0, false ]
+AssertionError: expected [ 3, true ] to deeply equal [ +0, true ]
+AssertionError: expected [ 4, 8, true ] to deeply equal [ 1, 2, true ]
+AssertionError: expected [ 4, false ] to deeply equal [ 1, true ]
+AssertionError: expected [ true, 3, false ] to deeply equal [ true, +0, true ]
+AssertionError: expected [ true, 3, true ] to deeply equal [ true, +0, false ]
+AssertionError: expected { isFocusOnFAB: true, …(2) } to deeply equal { isFocusOnFAB: true, …(2) }
+
+## fab-space-only-firefox (anon 7540) exit 1
+       × should give the item no click by an Enter that was first pressed on another element 328ms
+       × should give the item one click by a held Enter when the page stops each keydown 174ms
+       × should give the item one click for each hold of Enter 306ms
+      Tests  9 failed | 4 passed | 230 skipped (243)
+     × should open once by a held Enter on the FAB (#1224) 293ms
+     × should stay closed by a held Enter after an item's click that closed it (#1224) 212ms
+     × should stay closed by a held Enter after an item's click, and open by a new press of Enter, when the page stops each keydown (#1224) 349ms
+     × should stay closed by a held Enter after an item's click, and open by a new press of Space, when the page stops each keydown (#1224) 403ms
+     × should stay closed by a held Enter when focus leaves the FAB and comes back after an item's click (#1224) 509ms
+     × should stay open by a held Enter after the click of an item with keepopen whose listener focuses the FAB (#1224) 479ms
+ Test Files  1 failed (1)
+AssertionError: expected "vi.fn()" to be called once, but got 4 times
+AssertionError: expected [ 3, true ] to deeply equal [ +0, false ]
+AssertionError: expected [ 3, true ] to deeply equal [ +0, true ]
+AssertionError: expected [ 4, 8, true ] to deeply equal [ 1, 2, true ]
+AssertionError: expected [ 4, false ] to deeply equal [ 1, true ]
+AssertionError: expected [ true, 3, false ] to deeply equal [ true, +0, true ]
+AssertionError: expected [ true, 3, true ] to deeply equal [ true, +0, false ]
+AssertionError: expected { isFocusOnFAB: true, …(2) } to deeply equal { isFocusOnFAB: true, …(2) }
+
+## fab-space-only-webkit (anon 6564) exit 1
+       × should give the item no click by an Enter that was first pressed on another element 168ms
+       × should give the item one click by a held Enter when the page stops each keydown 153ms
+       × should give the item one click for each hold of Enter 210ms
+      Tests  9 failed | 4 passed | 230 skipped (243)
+     × should open once by a held Enter on the FAB (#1224) 135ms
+     × should stay closed by a held Enter after an item's click that closed it (#1224) 206ms
+     × should stay closed by a held Enter after an item's click, and open by a new press of Enter, when the page stops each keydown (#1224) 259ms
+     × should stay closed by a held Enter after an item's click, and open by a new press of Space, when the page stops each keydown (#1224) 259ms
+     × should stay closed by a held Enter when focus leaves the FAB and comes back after an item's click (#1224) 221ms
+     × should stay open by a held Enter after the click of an item with keepopen whose listener focuses the FAB (#1224) 426ms
+ Test Files  1 failed (1)
+AssertionError: expected "vi.fn()" to be called once, but got 4 times
+AssertionError: expected [ 3, true ] to deeply equal [ +0, false ]
+AssertionError: expected [ 3, true ] to deeply equal [ +0, true ]
+AssertionError: expected [ 4, 8, true ] to deeply equal [ 1, 2, true ]
+AssertionError: expected [ 4, false ] to deeply equal [ 1, true ]
+AssertionError: expected [ true, 3, false ] to deeply equal [ true, +0, true ]
+AssertionError: expected [ true, 3, true ] to deeply equal [ true, +0, false ]
+AssertionError: expected { isFocusOnFAB: true, …(2) } to deeply equal { isFocusOnFAB: true, …(2) }
+
+## fab-every-key-chromium (anon 7007) exit 1
+       × should move focus on from the item at each repeat of Tab 224ms
+      Tests  2 failed | 11 passed | 230 skipped (243)
+     × should let a held Tab move focus past the FAB (#1224) 194ms
+ Test Files  1 failed (1)
+AssertionError: expected [ true, false ] to deeply equal [ true, true ]
+AssertionError: expected [ true, false, false ] to deeply equal [ true, true, true ]
+
+## fab-every-key-firefox (anon 7391) exit 1
+       × should move focus on from the item at each repeat of Tab 170ms
+      Tests  2 failed | 11 passed | 230 skipped (243)
+     × should let a held Tab move focus past the FAB (#1224) 184ms
+ Test Files  1 failed (1)
+AssertionError: expected [ true, false ] to deeply equal [ true, true ]
+AssertionError: expected [ true, false, false ] to deeply equal [ true, true, true ]
+
+## fab-every-key-webkit (anon 7072) exit 1
+       × should move focus on from the item at each repeat of Tab 132ms
+      Tests  2 failed | 11 passed | 230 skipped (243)
+     × should let a held Tab move focus past the FAB (#1224) 176ms
+ Test Files  1 failed (1)
+AssertionError: expected [ true, false ] to deeply equal [ true, true ]
+AssertionError: expected [ true, false, false ] to deeply equal [ true, true, true ]
+
+## fab-item-only-enter-only-chromium (anon 7677) exit 0
+      Tests  13 passed | 230 skipped (243)
+ Test Files  1 passed (1)
+
+## fab-item-only-enter-only-firefox (anon 7547) exit 0
+      Tests  13 passed | 230 skipped (243)
+ Test Files  1 passed (1)
+
+## fab-item-only-enter-only-webkit (anon 7561) exit 0
+      Tests  13 passed | 230 skipped (243)
+ Test Files  1 passed (1)
+
+## fab-item-only-no-keydown-chromium (anon 7450) exit 0
+      Tests  13 passed | 230 skipped (243)
+ Test Files  1 passed (1)
+
+## fab-item-only-no-keydown-firefox (anon 7006) exit 0
+      Tests  13 passed | 230 skipped (243)
+ Test Files  1 passed (1)
+
+## fab-item-only-no-keydown-webkit (anon 7510) exit 0
+      Tests  13 passed | 230 skipped (243)
+ Test Files  1 passed (1)
