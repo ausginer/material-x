@@ -1,0 +1,120 @@
+tests/menu/menu-closing.browser.test.ts with a changed useMenuKeyboard.ts.
+
+main hook: the hook of 62552e821.
+Enter only, Space only: the rule for one of the two keys.
+no cancel: a repeat is ignored and not canceled.
+typeahead first: only the click is skipped at a repeat, so a repeat of Space is typed.
+no check that the menu is open: Enter and Space also activate an item of a closed menu.
+
+## main hook, chromium
+     × should give an item one click by Enter held on it 780ms
+     × should give no item a click by Enter held on its button, and stay open 495ms
+     × should give an item with keepopen one click for each hold of Enter and of Space 467ms
+     × should type one space by Space held while a label is typed 267ms
+ FAIL  |browser (chromium)| tests/menu/menu-closing.browser.test.ts:588 > mx-menu and a held key (#1260) > should give an item one click by Enter held on it
+AssertionError: expected "vi.fn()" to be called once, but got 2 times
+ FAIL  |browser (chromium)| tests/menu/menu-closing.browser.test.ts:597 > mx-menu and a held key (#1260) > should give no item a click by Enter held on its button, and stay open
+AssertionError: expected [ 2, false, false ] to deeply equal [ +0, true, true ]
+ FAIL  |browser (chromium)| tests/menu/menu-closing.browser.test.ts:611 > mx-menu and a held key (#1260) > should give an item with keepopen one click for each hold of Enter and of Space
+AssertionError: expected [ 4, 8, true ] to deeply equal [ 1, 2, true ]
+ FAIL  |browser (chromium)| tests/menu/menu-closing.browser.test.ts:628 > mx-menu and a held key (#1260) > should type one space by Space held while a label is typed
+AssertionError: expected [ +0, false ] to deeply equal [ +0, true ]
+ Test Files  1 failed (1)
+      Tests  4 failed | 40 passed (44)
+
+## Enter only, chromium
+     × should give an item with keepopen one click for each hold of Enter and of Space 1116ms
+     × should type one space by Space held while a label is typed 475ms
+ FAIL  |browser (chromium)| tests/menu/menu-closing.browser.test.ts:611 > mx-menu and a held key (#1260) > should give an item with keepopen one click for each hold of Enter and of Space
+AssertionError: expected [ 1, 5, true ] to deeply equal [ 1, 2, true ]
+ FAIL  |browser (chromium)| tests/menu/menu-closing.browser.test.ts:628 > mx-menu and a held key (#1260) > should type one space by Space held while a label is typed
+AssertionError: expected [ +0, false ] to deeply equal [ +0, true ]
+ Test Files  1 failed (1)
+      Tests  2 failed | 42 passed (44)
+
+## Space only, chromium
+     × should give an item one click by Enter held on it 1049ms
+     × should give no item a click by Enter held on its button, and stay open 447ms
+     × should give an item with keepopen one click for each hold of Enter and of Space 527ms
+ FAIL  |browser (chromium)| tests/menu/menu-closing.browser.test.ts:588 > mx-menu and a held key (#1260) > should give an item one click by Enter held on it
+AssertionError: expected "vi.fn()" to be called once, but got 2 times
+ FAIL  |browser (chromium)| tests/menu/menu-closing.browser.test.ts:597 > mx-menu and a held key (#1260) > should give no item a click by Enter held on its button, and stay open
+AssertionError: expected [ 2, false, false ] to deeply equal [ +0, true, true ]
+ FAIL  |browser (chromium)| tests/menu/menu-closing.browser.test.ts:611 > mx-menu and a held key (#1260) > should give an item with keepopen one click for each hold of Enter and of Space
+AssertionError: expected [ 4, 5, true ] to deeply equal [ 1, 2, true ]
+ Test Files  1 failed (1)
+      Tests  3 failed | 41 passed (44)
+
+## no cancel, chromium
+ Test Files  1 passed (1)
+      Tests  44 passed (44)
+
+## typeahead first, chromium
+     × should type one space by Space held while a label is typed 476ms
+ FAIL  |browser (chromium)| tests/menu/menu-closing.browser.test.ts:628 > mx-menu and a held key (#1260) > should type one space by Space held while a label is typed
+AssertionError: expected [ +0, false ] to deeply equal [ +0, true ]
+ Test Files  1 failed (1)
+      Tests  1 failed | 43 passed (44)
+
+## main hook, firefox
+     × should give an item one click by Enter held on it 1880ms
+     × should give no item a click by Enter held on its button, and stay open 883ms
+     × should give an item with keepopen one click for each hold of Enter and of Space 1098ms
+     × should type one space by Space held while a label is typed 965ms
+ FAIL  |browser/firefox (firefox)| tests/menu/menu-closing.browser.test.ts:588 > mx-menu and a held key (#1260) > should give an item one click by Enter held on it
+AssertionError: expected "vi.fn()" to be called once, but got 2 times
+ FAIL  |browser/firefox (firefox)| tests/menu/menu-closing.browser.test.ts:597 > mx-menu and a held key (#1260) > should give no item a click by Enter held on its button, and stay open
+AssertionError: expected [ 2, false, false ] to deeply equal [ +0, true, true ]
+ FAIL  |browser/firefox (firefox)| tests/menu/menu-closing.browser.test.ts:611 > mx-menu and a held key (#1260) > should give an item with keepopen one click for each hold of Enter and of Space
+AssertionError: expected [ 4, 8, true ] to deeply equal [ 1, 2, true ]
+ FAIL  |browser/firefox (firefox)| tests/menu/menu-closing.browser.test.ts:628 > mx-menu and a held key (#1260) > should type one space by Space held while a label is typed
+AssertionError: expected [ +0, false ] to deeply equal [ +0, true ]
+ Test Files  1 failed (1)
+      Tests  4 failed | 40 passed (44)
+
+## main hook, webkit
+     × should give an item one click by Enter held on it 874ms
+     × should give no item a click by Enter held on its button, and stay open 573ms
+     × should give an item with keepopen one click for each hold of Enter and of Space 726ms
+     × should type one space by Space held while a label is typed 528ms
+ FAIL  |browser/webkit (webkit)| tests/menu/menu-closing.browser.test.ts:588 > mx-menu and a held key (#1260) > should give an item one click by Enter held on it
+AssertionError: expected "vi.fn()" to be called once, but got 2 times
+ FAIL  |browser/webkit (webkit)| tests/menu/menu-closing.browser.test.ts:597 > mx-menu and a held key (#1260) > should give no item a click by Enter held on its button, and stay open
+AssertionError: expected [ 2, false, false ] to deeply equal [ +0, true, true ]
+ FAIL  |browser/webkit (webkit)| tests/menu/menu-closing.browser.test.ts:611 > mx-menu and a held key (#1260) > should give an item with keepopen one click for each hold of Enter and of Space
+AssertionError: expected [ 4, 8, true ] to deeply equal [ 1, 2, true ]
+ FAIL  |browser/webkit (webkit)| tests/menu/menu-closing.browser.test.ts:628 > mx-menu and a held key (#1260) > should type one space by Space held while a label is typed
+AssertionError: expected [ +0, false ] to deeply equal [ +0, true ]
+ Test Files  1 failed (1)
+      Tests  4 failed | 40 passed (44)
+
+## no cancel, firefox
+     × should scroll nothing by Space held on an item with keepopen 968ms
+ FAIL  |browser/firefox (firefox)| tests/menu/menu-closing.browser.test.ts:666 > mx-menu and a held key (#1260) > should scroll nothing by Space held on an item with keepopen
+AssertionError: expected 485.6000061035156 to be +0 // Object.is equality
+ Test Files  1 failed (1)
+      Tests  1 failed | 43 passed (44)
+
+## no cancel, webkit
+     × should scroll nothing by Space held on an item with keepopen 996ms
+ FAIL  |browser/webkit (webkit)| tests/menu/menu-closing.browser.test.ts:666 > mx-menu and a held key (#1260) > should scroll nothing by Space held on an item with keepopen
+AssertionError: expected 1436 to be +0 // Object.is equality
+ Test Files  1 failed (1)
+      Tests  1 failed | 43 passed (44)
+
+## no check that the menu is open, webkit
+     × should give an item one click by Enter, and stay closed, when a keydown listener of the page on the item clicks it 928ms
+     × should give an item one click by Space, and stay closed, when a keydown listener of the page on the item clicks it 475ms
+     × should give an item one click by two presses of Enter when its button is disabled by then 392ms
+ FAIL  |browser/webkit (webkit)| tests/menu/menu-closing.browser.test.ts:503 > mx-menu return of focus (#1225) > should give an item one click by Enter, and stay closed, when a keydown listener of the page on the item clicks it
+ FAIL  |browser/webkit (webkit)| tests/menu/menu-closing.browser.test.ts:503 > mx-menu return of focus (#1225) > should give an item one click by Space, and stay closed, when a keydown listener of the page on the item clicks it
+AssertionError: expected [ 2, false ] to deeply equal [ 1, false ]
+ FAIL  |browser/webkit (webkit)| tests/menu/menu-closing.browser.test.ts:523 > mx-menu return of focus (#1225) > should give an item one click by two presses of Enter when its button is disabled by then
+AssertionError: expected "vi.fn()" to be called once, but got 3 times
+ Test Files  1 failed (1)
+      Tests  3 failed | 41 passed (44)
+
+## no cancel, scroll position at four keydown events and 0.6 s later (../probes/scroll.browser.test.ts.txt)
+PROBE chromium {"at":"a","pd":[true,false,false,false],"ys":[0,0,0,0,0],"h":3069,"inner":720}
+PROBE firefox {"at":"a","pd":[true,false,false,false],"ys":[0,1.7833333015441895,164.76666259765625,466.8999938964844,2034],"h":3071,"inner":720}
+PROBE webkit {"at":"a","pd":[true,false,false,false],"ys":[0,31,538,864,1728],"h":3078,"inner":720}

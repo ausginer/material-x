@@ -111,6 +111,12 @@
    * page from drawing anything until every image and font has loaded (#858).
    * `position-area` would misplace it in Firefox where its direction isn't the
    * page's.
+   *
+   * When the popover enters or leaves the top layer, WebKit lays it out once
+   * without its anchor, and then again with it. The fallbacks are for that
+   * layout alone: they leave the popover no height and no width. Without them,
+   * the items have more room there, and the list loses its scroll position
+   * (#1318).
    */
   .popover {
     --_fab-menu-item-shown: 1;
@@ -123,13 +129,13 @@
     /* An ancestor that clips the FAB's place doesn't hide the open part. */
     position-visibility: always;
     top: 0;
-    right: anchor(right);
-    bottom: anchor(bottom);
+    right: anchor(right, 100%);
+    bottom: anchor(bottom, 100%);
     left: 16px;
 
     &:dir(rtl) {
       right: 16px;
-      left: anchor(left);
+      left: anchor(left, 100%);
     }
 
     /* Its start tells the script of a close that WebKit fires no event for. */
@@ -195,6 +201,15 @@
     overflow-y: auto;
     overscroll-behavior: contain;
     scrollbar-width: none;
+    /*
+     * WebKit's scroll anchoring follows the items as the motion moves them, and
+     * changes the scroll position (#1318). So it is off while the FAB menu
+     * closes, and an opening keeps that value until its last item has stopped:
+     * 150ms is the latest start. At rest it is on, so that the items in view
+     * keep their place when the page changes one out of view.
+     */
+    transition: overflow-anchor 0s linear
+      calc(var(--_fab-menu-spatial-duration) + 150ms) allow-discrete;
   }
 }
 
@@ -208,6 +223,7 @@
 
   /* Until the last of the items has faded: 150ms is the latest start. */
   .items {
+    overflow-anchor: none;
     visibility: hidden;
     transition: visibility 0s linear
       calc(var(--_fab-menu-effects-duration) + 150ms);

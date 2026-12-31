@@ -5124,7 +5124,8 @@
       "href",
       "target",
       "selected",
-      "hidden"
+      "hidden",
+      "slot"
     ],
     "reflection": [
       {
@@ -5189,6 +5190,22 @@
           "\"\"": true,
           "\"x\"": true,
           "\"1\"": true
+        }
+      },
+      {
+        "name": "slot",
+        "property": {
+          "1": "1",
+          "true": "true",
+          "false": "false",
+          "\"x\"": "x",
+          "null": "null"
+        },
+        "attribute": {
+          "null": "",
+          "\"\"": "",
+          "\"x\"": "x",
+          "\"1\"": "1"
         }
       }
     ],
@@ -10520,7 +10537,8 @@
     "className": "Tab",
     "observedAttributes": [
       "selected",
-      "hidden"
+      "hidden",
+      "slot"
     ],
     "reflection": [
       {
@@ -10553,6 +10571,22 @@
           "\"\"": true,
           "\"x\"": true,
           "\"1\"": true
+        }
+      },
+      {
+        "name": "slot",
+        "property": {
+          "1": "1",
+          "true": "true",
+          "false": "false",
+          "\"x\"": "x",
+          "null": "null"
+        },
+        "attribute": {
+          "null": "",
+          "\"\"": "",
+          "\"x\"": "x",
+          "\"1\"": "1"
         }
       }
     ],
