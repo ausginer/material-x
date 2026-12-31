@@ -1,7 +1,8 @@
 /**
- * Shows the button to the top while the page tree, a closed disclosure under
- * 840px, isn't in view (`repo:RD-288` property 6). From 840px the styles never
- * display the button.
+ * The button to the top (`repo:RD-288` property 6): it is shown while the page
+ * tree, a closed disclosure under 840px, isn't in view, and Back returns the
+ * reader to where they were at each press. From 840px the styles never display
+ * the button.
  */
 
 /** The top app bar covers this part of the window, `--site-top-bar-height`. */
@@ -26,4 +27,15 @@ export function setUpToTop(document: Document): void {
     },
     { rootMargin: COVERED_MARGIN },
   ).observe(document.querySelector('.spec-tree')!);
+
+  button.addEventListener('click', () => {
+    // A link to the address that the page already has adds no step to the
+    // history. Taking the fragment from the address first lets the link add its
+    // step, and the step that the reader leaves keeps their place. A step with
+    // the same address added here isn't enough: Chromium's Back then stays at
+    // the top.
+    if (location.hash === button.getAttribute('href')) {
+      history.replaceState(null, '', location.pathname + location.search);
+    }
+  });
 }

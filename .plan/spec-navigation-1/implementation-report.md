@@ -2,7 +2,7 @@
 
 By the implementer on 2026-12-30, on the coordinator's task for #1322 and #1325 r1, by the [plan](spec-navigation-plan.md), under [`repo:RD-288`](../decisions/RD-288.md) and [`repo:RD-289`](../decisions/RD-289.md) properties 1 to 4. The pull request is #1343. The input is `2300d004c` with `repo/spec-rows-1` at `67e7f983c` merged.
 
-**Status: implemented.** `RD-289` property 5 is #1324's and isn't here. The feature proof and the owner's look at the pages follow.
+**Status: implemented.** `RD-289` property 5 is #1324's and isn't here. The [rulings on the feature proof](spec-navigation-plan.md#rulings-on-the-feature-proof) are answered in [the last section](#the-repair-after-the-feature-proof). A recheck and the owner's look at the pages follow.
 
 ## What there is
 
@@ -51,3 +51,20 @@ By the implementer on 2026-12-30, on the coordinator's task for #1322 and #1325 
 
 - **The copy writes one set's title as** `**Type scale - Emphasized **` on _Typography_. It isn't valid bold, so the page shows the asterisks, as before this unit. The set is read from the code in the parentheses, so the names there are drawn right. The repair is the converter's, and a finding is proposed in the closing message.
 - **SP13's first search** of a run can take longer than the row's 1 second on a busy machine. It failed in two of the runs and passed alone. This unit doesn't change the search.
+
+## The repair after the feature proof
+
+By an implementer on 2026-12-31, on the coordinator's task, from `f533cf7d1`. It is the plan's [work that is left](spec-navigation-plan.md#the-work-that-is-left) and nothing else.
+
+- **Back after each press** (reviewer-1). `to-top.ts` listens to the button's `click`. When the page's address already has the button's fragment, the listener takes it from the current step, and the link then adds its own. The button is still a link, and its comment says that Back needs the page's script.
+- **Witness 11's new row** is eight cases: two windows, two addresses at the start, and presses by mouse and by Enter.
+- **The two comments** (reviewer-4 and reviewer-5): `type Box` is one element's box, and `hidden` has its reason.
+
+| Rows | Engine | Result |
+| --- | --- | --- |
+| `spec-page.node.test.ts`, whole | Chromium | 129 pass |
+| Its group _Navigation (repo:RD-288)_, with witnesses 11 and 13 | Firefox, WebKit | All pass |
+
+- **The mutations** ([checks/mutations.txt](checks/mutations.txt), 11d and 11e): the link alone fails the eight cases in the three engines. A step with the same address added first fails them in Chromium.
+- **In WebKit, the second mutation passes,** although the architect's probe found its second Back at the top on a page opened at the button's address. A likely cause, which wasn't checked, is that the row stops at the first right position while the probe waits 700 ms. So the probe was run on the repaired site too, and each Back is right in the three engines ([checks/back-after-each-press.txt](checks/back-after-each-press.txt)).
+- Format, lint and typecheck pass on the changed files. The scan for legacy patterns has nothing from this change. The site's other row files weren't run.

@@ -61,6 +61,10 @@ Built without the snapshot except 3a, 3b, 8 and 13. 14b and 10 are their second 
 11c | The link leads to the tree itself (Firefox) | firefox | Tests  2 failed | 175 skipped (177)
     × should lead to the top with a button once the Pages disclosure is out of view, in a window of 390×844
     × should lead to the top with a button once the Pages disclosure is out of view, in a window of 800×900
+11d | The link alone, without the listener of the press (2026-12-31) | chromium, firefox and webkit, the same in each | Tests  8 failed | 2 passed | 119 skipped (129)
+    × should return with Back to the place of each of two presses (all 8: by mouse and by Enter, with no fragment and at the button's address, 390×844 and 800×900)
+11e | A step with the same address added before the link's own (2026-12-31) | chromium | Tests  8 failed | 2 passed | 119 skipped (129)
+    × the same 8. Firefox and WebKit pass all 10
 12a | The page’s end without its room | chromium | Tests  2 failed | 1 passed | 174 skipped (177)
     × should cover no link or control with the button at the page's end, nor lie under a message, at 390px
     × should cover no link or control with the button at the page's end, nor lie under a message, at 800px

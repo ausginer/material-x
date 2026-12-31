@@ -1773,7 +1773,7 @@ describe('#838: a page no wider than its window', () => {
   }
 });
 
-/** The boxes of `selector`'s elements that the page displays. */
+/** An element's box, in pixels from the window's top and left edges. */
 type Box = Readonly<{
   top: number;
   bottom: number;
@@ -2409,6 +2409,23 @@ describe('Navigation (repo:RD-288)', () => {
     });
   }
 
+  const PRESSES = ['mouse', 'Enter'] as const;
+
+  /** Presses the button to the top, and waits until the page is there. */
+  async function pressButton(
+    page: Page,
+    press: (typeof PRESSES)[number],
+  ): Promise<void> {
+    if (press === 'mouse') {
+      await page.locator('.to-top').click();
+    } else {
+      await page.locator('.to-top a').focus();
+      await page.keyboard.press('Enter');
+    }
+
+    await expect.poll(() => page.evaluate(() => scrollY)).toBe(0);
+  }
+
   for (const [width, height] of [
     [390, 844],
     [800, 900],
@@ -2419,7 +2436,7 @@ describe('Navigation (repo:RD-288)', () => {
       try {
         await expect(readButton(page)).resolves.toBeNull();
 
-        for (const press of ['mouse', 'Enter']) {
+        for (const press of PRESSES) {
           // oxlint-disable-next-line no-await-in-loop -- one press at a time
           await scrollPage(page, 3000);
           // oxlint-disable-next-line no-await-in-loop -- one press at a time
@@ -2437,18 +2454,8 @@ describe('Navigation (repo:RD-288)', () => {
 
           expect([end - box.bottom, width - box.right]).toEqual([16, 16]);
 
-          if (press === 'mouse') {
-            // oxlint-disable-next-line no-await-in-loop -- one press at a time
-            await page.locator('.to-top').click();
-          } else {
-            // oxlint-disable-next-line no-await-in-loop -- one press at a time
-            await page.locator('.to-top a').focus();
-            // oxlint-disable-next-line no-await-in-loop -- one press at a time
-            await page.keyboard.press('Enter');
-          }
-
           // oxlint-disable-next-line no-await-in-loop -- one press at a time
-          await expect.poll(() => page.evaluate(() => scrollY)).toBe(0);
+          await pressButton(page, press);
           // oxlint-disable-next-line no-await-in-loop -- one press at a time
           await expect.poll(() => readButton(page)).toBeNull();
           // oxlint-disable-next-line no-await-in-loop -- one press at a time
@@ -2468,6 +2475,33 @@ describe('Navigation (repo:RD-288)', () => {
         await page.context().close();
       }
     });
+  }
+
+  for (const [width, height] of [
+    [390, 844],
+    [800, 900],
+  ] as const) {
+    for (const fragment of ['', '#page-start']) {
+      for (const press of PRESSES) {
+        it(`should return with Back to the place of each of two presses by ${press}, on a page opened ${fragment ? "at the button's address" : 'with no fragment'}, in a window of ${width}×${height}`, async () => {
+          const page = await open(`${BUTTONS}${fragment}`, width, height);
+
+          try {
+            await scrollPage(page, 3000);
+            await pressButton(page, press);
+            await scrollPage(page, 5000);
+            await pressButton(page, press);
+
+            await page.goBack();
+            await expect.poll(() => page.evaluate(() => scrollY)).toBe(5000);
+            await page.goBack();
+            await expect.poll(() => page.evaluate(() => scrollY)).toBe(3000);
+          } finally {
+            await page.context().close();
+          }
+        });
+      }
+    }
   }
 
   it('should have a name for the button that says where it leads', () => {

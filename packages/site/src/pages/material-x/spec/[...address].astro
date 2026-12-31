@@ -208,9 +208,9 @@ const component = (await readComponentStates()).find(
       </div>
     </dl>
   </aside>
-  {/* Hidden at the top of the page, where the build writes it. A link works
-  without scripts, moves the place from which Tab goes on, and Back undoes
-  it. */}
+  {/* `hidden`, because a page opens at its top, where the button leads
+  nowhere. A link works without scripts and moves the place from which Tab goes
+  on. With the page's script, Back undoes each press. */}
   <mx-link-icon-button
     class="to-top"
     color="elevated"
