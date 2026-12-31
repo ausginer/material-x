@@ -3,7 +3,7 @@ import { useArrowKeyNote } from './hooks/useArrowKeyNote.ts';
 
 /**
  * The picker's group of seeds (`repo:RD-285`), in the palette's popover and in
- * Home's recolor bar. `ThemeControls.astro` writes its content, a labelled
+ * Home's recolor bar. `ThemeControls.astro` writes its content, a labeled
  * native radio for each seed, and `controls.styles.css` has its styles. It has
  * no shadow root, so a radio that a visitor chose or focused before the upgrade
  * stays as it is, and the radios' native `change` bubbles to the element. It

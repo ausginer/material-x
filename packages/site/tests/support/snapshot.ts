@@ -24,8 +24,9 @@ export const FIXTURE_BASE = '/fixture/';
 /**
  * A page's state:
  * - `off`, scripts disabled;
- * - `held`, scripts on and every `customElements.define` held back, so the
- *   page's scripts have run and no element is defined;
+ * - `held`, scripts on and every `customElements.define` held back but those of
+ *   the site's own elements, so the page's scripts have run and only the
+ *   elements whose names begin with `site-` are defined;
  * - `on`, every element upgraded and the page settled.
  */
 export type LoadState = 'off' | 'held' | 'on';
