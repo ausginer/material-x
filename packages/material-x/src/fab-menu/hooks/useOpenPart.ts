@@ -27,9 +27,10 @@ export type OpenPart = Readonly<{
  * which only a closed FAB takes from the host. Each opening scrolls the items to
  * their end, which is next to the FAB.
  *
- * A held Enter or Space presses the FAB at most once. Otherwise it would open and
- * close the FAB menu in turn, also when it was first pressed on an item whose
- * `click` moved focus to the FAB.
+ * A held Enter or Space presses the FAB at most once, and not at all when it was
+ * first pressed on another element, such as an item whose `click` moved focus to
+ * the FAB. Otherwise each repeat of Enter would open or close the FAB menu, and
+ * the release of a Space that was first pressed elsewhere would press the FAB.
  *
  * An `auto` popover leaves the top layer when it closes, before its closing is
  * drawn. So the layer around it stays shown until the motion has ended, and

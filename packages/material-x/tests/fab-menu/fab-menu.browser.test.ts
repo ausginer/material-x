@@ -896,22 +896,25 @@ describe('mx-fab-menu closing', () => {
         expect(onClick).toHaveBeenCalledOnce();
       });
 
-      it('should give the item no click by an Enter that was first pressed on another element', async () => {
-        const { parts, onClick } = await openAtKeepOpen(
-          `${PAGE_BUTTONS}${markup()}`,
-        );
-        document.querySelector<HTMLElement>('#before')!.focus();
-        await commands.keyPress('Enter');
-        parts.items[1]!.focus();
-        await repeatKey('Enter');
-        await commands.keyRelease('Enter');
-        await frameAndTask();
+      it.each(['Enter', 'Space'])(
+        'should give the item no click by a held %s that was first pressed on another element',
+        async (key) => {
+          const { parts, onClick } = await openAtKeepOpen(
+            `${PAGE_BUTTONS}${markup()}`,
+          );
+          document.querySelector<HTMLElement>('#before')!.focus();
+          await commands.keyPress(key);
+          parts.items[1]!.focus();
+          await repeatKey(key);
+          await commands.keyRelease(key);
+          await frameAndTask();
 
-        expect([
-          onClick.mock.calls.length,
-          hasFocus(parts.buttons[1]!),
-        ]).toEqual([0, true]);
-      });
+          expect([
+            onClick.mock.calls.length,
+            hasFocus(parts.buttons[1]!),
+          ]).toEqual([0, true]);
+        },
+      );
 
       it('should move focus on from the item at each repeat of Tab', async () => {
         const { parts } = await openAtKeepOpen();
