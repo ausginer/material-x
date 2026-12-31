@@ -2,7 +2,7 @@
 
 By the reviewer, on the coordinator's task, 2026-12-30.
 
-**Verdict: accepted. The required property of #1260 r1 holds in Chromium, Firefox and WebKit.** Two findings of tier C are for the implementer, and neither blocks the merge.
+**Verdict: accepted. The required property of #1260 r1 holds in Chromium, Firefox and WebKit.** The proof had two findings of tier C. Both are repaired at `48e0e4e53`, and the [recheck](#recheck-at-48e0e4e53) has no new finding.
 
 - **Read at** `0cf16657c`, the head of `material-x/menu-held-enter-1` and of #1338, against `62552e821`.
 - **Contract:** [#1260](https://github.com/ausginer/material-x/issues/1260) r1. The [report](../../menu-held-enter-1/menu-held-enter-report.md) is the implementer's.
@@ -98,3 +98,30 @@ The agent had three findings. The one on the hook is proof-2. **I don't report t
 The implementer had read the third, the fourth and the fifth in Chromium only, and the last in WebKit only. **None is read from his record alone.**
 
 **Images:** the unit changes no style and no image, and I found no baselines proposal on the pull request. The visual rows are CI's.
+
+## Recheck at `48e0e4e53`
+
+By the reviewer, on the coordinator's task, 2026-12-31. **Verdict: accepted. proof-1 and proof-2 are closed, and there is no new finding.**
+
+- **Read at** `48e0e4e53`, the head of #1338, against `e81157487`. The repair changes one row and its comment, the JSDoc of `useMenuKeyboard`, and the implementer's record. No line of code in `src` changes, so the cases and the other mutations above stand and weren't run again.
+- **proof-1 is closed.** Without the check that the menu is open, the row fails in each of 12 WebKit runs, and in the one run in Chromium and in Firefox ([output](checks/recheck.txt)). The two presses are in one task, so no real key's delay decides the result any more. The row also reads that the item still has the focus after the first press, so it keeps the case of a closed menu's item that has the focus. Its comment no longer names an engine.
+- **proof-2 is closed.** _"The repeats of a held Enter or Space do nothing at an item"_ is true wherever the key was first pressed: the condition reads only `event.repeat` and the key, and returns before the `click`, the typeahead and the move of focus.
+- **No condition is lost in the JSDoc.** The old text has five facts: the keys move focus between the items of `getItems`, they activate the focused item only while the menu is open, a key that the page has canceled does neither, a repeat does nothing at an item, and `slot` is the scroll container. Each is in the new text. _Activates an item once_ follows from the second and the fourth.
+
+**Runs,** local, one engine at a time, of `tests/menu/menu-closing.browser.test.ts`, the one test file that the repair changes:
+
+| Engine   | At the head | Without the check that the menu is open |
+| -------- | ----------- | --------------------------------------- |
+| Chromium | 44 pass     | 3 fail, 1 run                           |
+| Firefox  | 44 pass     | 3 fail, 1 run                           |
+| WebKit   | 44 pass     | 3 fail in each of 12 runs               |
+
+The three are the repaired row, and the two in which a `keydown` listener of the page clicks the item. That mutation is the only one that the repair touches, and it was repeated in the three engines. None is read from the implementer's record alone.
+
+**The agent `comments`** had no findings. It read `useMenuKeyboard.ts`, `menu-closing.browser.test.ts` and `menu-opener.ts` whole. The growth report:
+
+```
+packages/material-x/src/menu/hooks/useMenuKeyboard.ts | useMenuKeyboard | 78 -> 61 words (-17) | growths in a row on main before it: 1, from 28 words
+```
+
+**`verify`** passes on `48e0e4e53`, in [run 52863717475](https://github.com/ausginer/material-x/actions/runs/52863717475). It has no Firefox or WebKit job, so those two engines are read from the local runs.
