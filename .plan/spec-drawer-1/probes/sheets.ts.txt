@@ -1,0 +1,46 @@
+/** Run: node sheets.ts <packages/site> <a directory for the screenshots>. Its question and its output are in ../checks/sheets.txt. */
+import { createRequire } from 'node:module'; import { pathToFileURL } from 'node:url'; import { readdirSync } from 'node:fs';
+const root=process.argv[2]!, out=process.argv[3]!;
+const pw=createRequire(root+'/package.json')('playwright');
+const {serveSite}=await import(pathToFileURL(root+'/tests/support/serve.ts').href);
+const s=await serveSite(root+'/dist');
+const entry='/_astro/'+readdirSync(root+'/dist/_astro').find(f=>f.startsWith('components-entry'));
+for(const name of ['chromium','firefox','webkit']){
+ const b=await pw[name].launch(name==='chromium'?{channel:'chromium'}:{});console.log(name,b.version());
+ for(const kind of ['side','bottom']) for(const [w,h] of [[390,844],[320,568],[700,900],[800,360]]){
+  const c=await b.newContext({viewport:{width:w,height:h}});
+  await c.route((u:URL)=>u.protocol.startsWith('http')&&u.hostname!=='127.0.0.1',()=>{});
+  const p=await c.newPage();const errs:string[]=[];
+  await p.goto(s.url+'material-x/spec/components/tooltips/',{waitUntil:'domcontentloaded'});
+  await p.waitForFunction(()=>customElements.get('mx-text-field')&&!document.documentElement.hasAttribute('data-fonts'));
+  await p.evaluate(async([e,k]:string[])=>{
+   try{await import(e)}catch(x){(window as any).importError=String(x)}
+   const sheet=document.createElement('mx-'+k+'-sheet') as any;sheet.id='t';
+   if(k==='side'){sheet.style.setProperty('--md-side-sheet-container-width','320px');sheet.innerHTML='<h2 slot="headline">Pages</h2><mx-icon-button slot="close" color="standard" aria-label="Close"><mx-icon>close</mx-icon></mx-icon-button>';}
+   else {sheet.setAttribute('handle','');sheet.setAttribute('handlelabel','Resize');sheet.setAttribute('aria-label','Pages');}
+   document.body.append(sheet);
+   const nav=document.querySelector('.spec-tree > nav')!;sheet.append(nav);
+   (window as any).openTree=()=>{if(k==='bottom')sheet.expanded=true;sheet.showModal();
+     const a=nav.querySelector('[aria-current="page"]')!;a.scrollIntoView({block:'center'});};
+   nav.addEventListener('click',(ev)=>{if((ev.target as Element).closest('.tree-sections a'))sheet.close();});
+  },[entry,kind]);
+  await p.evaluate(()=>scrollTo(0,9000));await p.waitForTimeout(500);
+  const y=()=>p.evaluate(()=>Math.round(scrollY));const log:string[]=[];const y0=await y();log.push('at '+y0);
+  await p.evaluate(()=>{(document.querySelector('.to-top') as any).focus?.();(window as any).openTree()});await p.waitForTimeout(700);
+  log.push('open '+await y());
+  log.push(JSON.stringify(await p.evaluate(()=>{const t=document.querySelector('#t') as any;const d=t.shadowRoot.querySelector('dialog').getBoundingClientRect();
+   const vis=[...t.querySelectorAll('.tree-list a')].filter((e:any)=>{const r=e.getBoundingClientRect();return r.height&&r.top>=Math.max(d.top,0)&&r.bottom<=Math.min(d.bottom,innerHeight)&&document.elementFromPoint(r.left+r.width/2,r.top+r.height/2)?.closest('a')===e}).length;
+   const cur=t.querySelector('[aria-current="page"]').getBoundingClientRect();
+   return {box:[d.left,d.top,d.right,d.bottom].map(Math.round),links:vis,cur:Math.round(cur.top),focus:document.activeElement?.tagName+' '+(document.activeElement?.getAttribute('aria-label')??''),mark:t.querySelector('[aria-current="true"]')?.textContent.trim(),err:(window as any).importError}})));
+  if(name==='chromium')await p.screenshot({path:out+'/'+kind+'-'+w+'x'+h+'.png'});
+  await p.keyboard.press('Escape');await p.waitForTimeout(500);log.push('Escape '+await y()+' open='+await p.evaluate(()=>(document.querySelector('#t') as any).open));
+  await p.evaluate(()=>(window as any).openTree());await p.waitForTimeout(600);
+  await p.locator('#t .tree-sections a',{hasText:'Accessibility'}).click();await p.waitForTimeout(700);
+  log.push('section '+await y()+' open='+await p.evaluate(()=>(document.querySelector('#t') as any).open)+' heading '+await p.evaluate(()=>Math.round(document.getElementById(location.hash.slice(1))!.getBoundingClientRect().top)));
+  await p.goBack({waitUntil:'commit'});await p.waitForTimeout(700);log.push('Back '+await y());
+  console.log(' ',kind,w+'x'+h,log.join(' | '));
+  await c.close();
+ }
+ await b.close();
+}
+await s.close();process.exit(0);

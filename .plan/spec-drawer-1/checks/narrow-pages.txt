@@ -1,0 +1,21 @@
+The narrow pages today: the logo, the top app bar, the closed and the open tree, the list's height with the current group open (lh) and with every group open (all), the widest link's text, and the page's height.
+probes/narrow-pages.ts.txt, 2026-12-31, on the build of ec4be609d.
+
+390x844 spec/components/buttons/ {"logo":[16,16,126,48],"bar":[0,0,390,64],"closed":[24,88,366,136],"open":[24,88,366,1883],"lh":1667,"all":3179,"widest":179,"page":55389,"sw":390}
+390x844 spec/styles/typography/ {"logo":[16,16,126,48],"bar":[0,0,390,64],"closed":[24,88,366,136],"open":[24,88,366,1087],"lh":871,"all":3211,"widest":179,"page":75127,"sw":390}
+390x844 components/buttons/ {"logo":[16,16,126,48],"bar":[0,0,390,64],"closed":[24,88,366,136],"open":[24,88,366,664],"lh":528,"all":1392,"widest":203,"page":2376,"sw":390}
+360x640 spec/components/buttons/ {"logo":[16,16,126,48],"bar":[0,0,360,64],"closed":[24,88,336,136],"open":[24,88,336,1883],"lh":1667,"all":3179,"widest":179,"page":54910,"sw":360}
+360x640 spec/styles/typography/ {"logo":[16,16,126,48],"bar":[0,0,360,64],"closed":[24,88,336,136],"open":[24,88,336,1087],"lh":871,"all":3211,"widest":179,"page":75666,"sw":360}
+360x640 components/buttons/ {"logo":[16,16,126,48],"bar":[0,0,360,64],"closed":[24,88,336,136],"open":[24,88,336,664],"lh":528,"all":1392,"widest":203,"page":2432,"sw":360}
+320x568 spec/components/buttons/ {"logo":[16,16,126,48],"bar":[0,0,320,64],"closed":[24,88,296,136],"open":[24,88,296,1883],"lh":1667,"all":3179,"widest":179,"page":55037,"sw":320}
+320x568 spec/styles/typography/ {"logo":[16,16,126,48],"bar":[0,0,320,64],"closed":[24,88,296,136],"open":[24,88,296,1087],"lh":871,"all":3211,"widest":179,"page":77100,"sw":320}
+320x568 components/buttons/ {"logo":[16,16,126,48],"bar":[0,0,320,64],"closed":[24,88,296,136],"open":[24,88,296,664],"lh":528,"all":1392,"widest":203,"page":2548,"sw":320}
+240x427 spec/components/buttons/ {"logo":[16,16,126,48],"bar":[0,0,240,64],"closed":[24,88,216,136],"open":[24,88,216,1883],"lh":1667,"all":3339,"widest":131,"page":57671,"sw":289}
+240x427 spec/styles/typography/ {"logo":[16,16,126,48],"bar":[0,0,240,64],"closed":[24,88,216,136],"open":[24,88,216,1207],"lh":991,"all":3411,"widest":131,"page":84331,"sw":289}
+240x427 components/buttons/ {"logo":[16,16,126,48],"bar":[0,0,240,64],"closed":[24,88,216,136],"open":[24,88,216,684],"lh":548,"all":1412,"widest":131,"page":2708,"sw":273}
+700x900 spec/components/buttons/ {"logo":[16,16,126,48],"bar":[0,0,700,64],"closed":[120,88,676,136],"open":[120,88,676,1883],"lh":1667,"all":3179,"widest":179,"page":60859,"sw":700}
+700x900 spec/styles/typography/ {"logo":[16,16,126,48],"bar":[0,0,700,64],"closed":[120,88,676,136],"open":[120,88,676,1087],"lh":871,"all":3211,"widest":179,"page":77091,"sw":700}
+700x900 components/buttons/ {"logo":[16,16,126,48],"bar":[0,0,700,64],"closed":[120,88,676,136],"open":[120,88,676,664],"lh":528,"all":1392,"widest":203,"page":1928,"sw":700}
+839x600 spec/components/buttons/ {"logo":[16,16,126,48],"bar":[0,0,839,64],"closed":[120,88,815,136],"open":[120,88,815,1883],"lh":1667,"all":3179,"widest":179,"page":65594,"sw":839}
+839x600 spec/styles/typography/ {"logo":[16,16,126,48],"bar":[0,0,839,64],"closed":[120,88,815,136],"open":[120,88,815,1087],"lh":871,"all":3211,"widest":179,"page":80200,"sw":839}
+839x600 components/buttons/ {"logo":[16,16,126,48],"bar":[0,0,839,64],"closed":[120,88,815,136],"open":[120,88,815,664],"lh":528,"all":1392,"widest":203,"page":1736,"sw":839}

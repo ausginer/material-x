@@ -1,0 +1,29 @@
+/** Run: node narrow-pages.ts <packages/site> <a directory for the screenshots>. Its question and its output are in ../checks/narrow-pages.txt. */
+import { createRequire } from 'node:module'; import { pathToFileURL } from 'node:url';
+const root=process.argv[2]!, out=process.argv[3]!;
+const pw=createRequire(root+'/package.json')('playwright');
+const {serveSite}=await import(pathToFileURL(root+'/tests/support/serve.ts').href);
+const s=await serveSite(root+'/dist');
+const b=await pw.chromium.launch({channel:'chromium'});
+const c=await b.newContext({viewport:{width:390,height:844},deviceScaleFactor:1,hasTouch:true,isMobile:true});
+await c.route((u:URL)=>u.protocol.startsWith('http')&&u.hostname!=='127.0.0.1',()=>{});
+const p=await c.newPage();
+for(const [w,h] of [[390,844],[360,640],[320,568],[240,427],[700,900],[839,600]]){
+ await p.setViewportSize({width:w,height:h});
+ for(const a of ['spec/components/buttons/','spec/styles/typography/','components/buttons/']){
+  await p.goto(s.url+'material-x/'+a,{waitUntil:'domcontentloaded'});
+  await p.waitForFunction(()=>customElements.get('mx-navigation-bar')&&!document.documentElement.hasAttribute('data-fonts'));
+  await p.waitForTimeout(300);
+  console.log(w+'x'+h,a,JSON.stringify(await p.evaluate(()=>{const r=(q:string)=>{const e=document.querySelector(q);if(!e)return null;const x=e.getBoundingClientRect();return [x.left,x.top,x.right,x.bottom].map(Math.round)};
+   const t=document.querySelector<HTMLDetailsElement>('.spec-tree')!;const closed=r('.spec-tree');t.open=true;const open=r('.spec-tree');const list=document.querySelector('.tree-list')!;const lh=list.scrollHeight;
+   document.querySelectorAll<HTMLDetailsElement>('.tree-group').forEach(g=>g.open=true);const all=list.scrollHeight;const widest=Math.max(...[...list.querySelectorAll('a')].map(e=>{const g=document.createRange();g.selectNodeContents(e);return g.getBoundingClientRect().width}));t.open=false;
+   const icons=[...document.querySelectorAll('mx-top-app-bar > [slot=trail]')].filter(e=>e.getBoundingClientRect().width).map(e=>e.className+':'+Math.round(e.getBoundingClientRect().left)+'-'+Math.round(e.getBoundingClientRect().right));
+   return {logo:r('.logo'),icons,bar:r('mx-top-app-bar'),closed,open,lh,all,widest:Math.round(widest),page:document.documentElement.scrollHeight,sw:document.documentElement.scrollWidth}})));
+ }
+}
+await p.setViewportSize({width:390,height:844});
+await p.goto(s.url+'material-x/spec/components/buttons/',{waitUntil:'domcontentloaded'});await p.waitForTimeout(1500);
+await p.screenshot({path:out+'/top.png'});
+await p.evaluate(()=>scrollTo(0,6000));await p.waitForTimeout(600);await p.screenshot({path:out+'/mid.png'});
+await p.goto(s.url+'material-x/components/buttons/',{waitUntil:'domcontentloaded'});await p.waitForTimeout(1500);await p.screenshot({path:out+'/component.png'});
+await b.close();await s.close();process.exit(0);

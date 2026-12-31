@@ -1,0 +1,32 @@
+Can each of material-x's sheets hold the page tree, and what does it do to the reader's place?
+probes/sheets.ts.txt, 2026-12-31, on the build of ec4be609d, page Tooltips (its link is far down in the tree), page scrolled to 9000.
+box: the sheet's left, top, right, bottom. links: whole links of the tree in view, without the tree's own styles, which are keyed on .spec-tree.
+cur: the top of the current page's link. mark: the marked section. heading: the heading's top after a press on the section Accessibility.
+
+chromium 158.0.8127.18
+  side 390x844 at 9000 | open 9000 | {"box":[70,0,390,844],"links":27,"cur":549,"focus":"MX-ICON-BUTTON Close","mark":"Guidelines"} | Escape 9000 open=false | section 16772 open=false heading 64 | Back 9000
+  side 320x568 at 9000 | open 9000 | {"box":[0,0,320,568],"links":16,"cur":310,"focus":"MX-ICON-BUTTON Close","mark":"Specs"} | Escape 9000 open=false | section 17022 open=false heading 64 | Back 9000
+  side 700x900 at 9000 | open 9000 | {"box":[380,0,700,900],"links":29,"cur":605,"focus":"MX-ICON-BUTTON Close","mark":"Guidelines"} | Escape 9000 open=false | section 18257 open=false heading 64 | Back 9000
+  side 800x360 at 9000 | open 9000 | {"box":[480,0,800,360],"links":11,"cur":206,"focus":"MX-ICON-BUTTON Close","mark":"Specs"} | Escape 9000 open=false | section 19270 open=false heading 64 | Back 9000
+  bottom 390x844 at 9000 | open 9000 | {"box":[0,72,390,844],"links":25,"cur":549,"focus":"MX-BOTTOM-SHEET Pages","mark":"Guidelines"} | Escape 9000 open=false | section 16772 open=false heading 64 | Back 9000
+  bottom 320x568 at 9000 | open 9000 | {"box":[0,72,320,568],"links":14,"cur":334,"focus":"MX-BOTTOM-SHEET Pages","mark":"Specs"} | Escape 9000 open=false | section 17022 open=false heading 64 | Back 9000
+  bottom 700x900 at 9000 | open 9000 | {"box":[56,56,644,900],"links":28,"cur":605,"focus":"MX-BOTTOM-SHEET Pages","mark":"Guidelines"} | Escape 9000 open=false | section 18257 open=false heading 64 | Back 9000
+  bottom 800x360 at 9000 | open 9000 | {"box":[80,56,720,360],"links":10,"cur":222,"focus":"MX-BOTTOM-SHEET Pages","mark":"Specs"} | Escape 9000 open=false | section 19270 open=false heading 64 | Back 9000
+firefox 159.0
+  side 390x844 at 9000 | open 9000 | {"box":[70,0,390,844],"links":26,"cur":547,"focus":"MX-ICON-BUTTON Close","mark":"Guidelines"} | Escape 9000 open=false | section 16683 open=false heading 64 | Back 9000
+  side 320x568 at 9000 | open 9000 | {"box":[0,0,320,568],"links":16,"cur":312,"focus":"MX-ICON-BUTTON Close","mark":"Specs"} | Escape 9000 open=false | section 17048 open=false heading 64 | Back 9000
+  side 700x900 at 9000 | open 9000 | {"box":[380,0,700,900],"links":29,"cur":603,"focus":"MX-ICON-BUTTON Close","mark":"Guidelines"} | Escape 9000 open=false | section 18288 open=false heading 64 | Back 9000
+  side 800x360 at 9000 | open 9000 | {"box":[480,0,800,360],"links":10,"cur":208,"focus":"MX-ICON-BUTTON Close","mark":"Specs"} | Escape 9000 open=false | section 19281 open=false heading 64 | Back 9000
+  bottom 390x844 at 9000 | open 9000 | {"box":[0,72,390,844],"links":24,"cur":547,"focus":"MX-BOTTOM-SHEET Pages","mark":"Guidelines"} | Escape 9000 open=false | section 16683 open=false heading 64 | Back 9000
+  bottom 320x568 at 9000 | open 9000 | {"box":[0,72,320,568],"links":14,"cur":336,"focus":"MX-BOTTOM-SHEET Pages","mark":"Specs"} | Escape 9000 open=false | section 17048 open=false heading 64 | Back 9000
+  bottom 700x900 at 9000 | open 9000 | {"box":[56,56,644,900],"links":27,"cur":603,"focus":"MX-BOTTOM-SHEET Pages","mark":"Guidelines"} | Escape 9000 open=false | section 18288 open=false heading 64 | Back 9000
+  bottom 800x360 at 9000 | open 9000 | {"box":[80,56,720,360],"links":10,"cur":224,"focus":"MX-BOTTOM-SHEET Pages","mark":"Specs"} | Escape 9000 open=false | section 19281 open=false heading 64 | Back 9000
+webkit 27.2
+  side 390x844 at 9000 | open 9000 | {"box":[70,0,390,844],"links":27,"cur":550,"focus":"MX-ICON-BUTTON Close","mark":"Guidelines"} | Escape 9000 open=false | section 16772 open=false heading 64 | Back 9000
+  side 320x568 at 9000 | open 9000 | {"box":[0,0,320,568],"links":16,"cur":311,"focus":"MX-ICON-BUTTON Close","mark":"Specs"} | Escape 9000 open=false | section 17023 open=false heading 64 | Back 9000
+  side 700x900 at 9000 | open 9000 | {"box":[380,0,700,900],"links":29,"cur":606,"focus":"MX-ICON-BUTTON Close","mark":"Guidelines"} | Escape 9000 open=false | section 18277 open=false heading 64 | Back 9000
+  side 800x360 at 9000 | open 9000 | {"box":[480,0,800,360],"links":11,"cur":207,"focus":"MX-ICON-BUTTON Close","mark":"Specs"} | Escape 9000 open=false | section 19270 open=false heading 64 | Back 9000
+  bottom 390x844 at 9000 | open 9000 | {"box":[0,72,390,844],"links":25,"cur":550,"focus":"MX-BOTTOM-SHEET Pages","mark":"Guidelines"} | Escape 9000 open=false | section 16772 open=false heading 64 | Back 9000
+  bottom 320x568 at 9000 | open 9000 | {"box":[0,72,320,568],"links":14,"cur":335,"focus":"MX-BOTTOM-SHEET Pages","mark":"Specs"} | Escape 9000 open=false | section 17023 open=false heading 64 | Back 9000
+  bottom 700x900 at 9000 | open 9000 | {"box":[56,56,644,900],"links":28,"cur":606,"focus":"MX-BOTTOM-SHEET Pages","mark":"Guidelines"} | Escape 9000 open=false | section 18277 open=false heading 64 | Back 9000
+  bottom 800x360 at 9000 | open 9000 | {"box":[80,56,720,360],"links":10,"cur":223,"focus":"MX-BOTTOM-SHEET Pages","mark":"Specs"} | Escape 9000 open=false | section 19270 open=false heading 64 | Back 9000
