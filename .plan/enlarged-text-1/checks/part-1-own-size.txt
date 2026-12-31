@@ -1,0 +1,878 @@
+chromium /material-x/ 320:8 of 1185 differ 
+     /li0/code1 47.19 2082.63 39.61 32.00
+  -> 43.19 2082.63 47.61 32.00 
+     /li1/code1 102.00 2082.63 54.00 32.00
+  -> 98.00 2082.63 62.00 32.00 
+     /li2/code1 171.19 2082.63 39.61 32.00
+  -> 167.19 2082.63 47.61 32.00 
+     /li3/code1 226.59 2082.63 52.81 32.00
+  -> 222.59 2082.63 60.81 32.00 
+     /li4/code1 47.19 2314.63 39.61 32.00
+  -> 43.19 2314.63 47.61 32.00 
+     /li5/code1 115.80 2314.63 26.41 32.00
+  -> 111.80 2314.63 34.41 32.00 
+     /li6/code1 164.00 2314.63 54.00 32.00
+  -> 160.00 2314.63 62.00 32.00 
+     /li7/code1 239.80 2314.63 26.41 32.00
+  -> 235.80 2314.63 34.41 32.00 
+     360:8 of 1185 differ 
+     /li0/code1 52.19 2053.13 39.61 32.00
+  -> 48.19 2053.13 47.61 32.00 
+     /li1/code1 112.00 2053.13 64.00 32.00
+  -> 108.00 2053.13 72.00 32.00 
+     /li2/code1 196.19 2053.13 39.61 32.00
+  -> 192.19 2053.13 47.61 32.00 
+     /li3/code1 261.59 2053.13 52.81 32.00
+  -> 257.59 2053.13 60.81 32.00 
+     /li4/code1 52.19 2285.13 39.61 32.00
+  -> 48.19 2285.13 47.61 32.00 
+     /li5/code1 130.80 2285.13 26.41 32.00
+  -> 126.80 2285.13 34.41 32.00 
+     /li6/code1 184.00 2285.13 64.00 32.00
+  -> 180.00 2285.13 72.00 32.00 
+     /li7/code1 274.80 2285.13 26.41 32.00
+  -> 270.80 2285.13 34.41 32.00 
+     412:8 of 1185 differ 
+     /li0/code1 58.69 1955.13 39.61 16.00
+  -> 54.69 1955.13 47.61 16.00 
+     /li1/code1 127.19 1955.13 72.63 16.00
+  -> 123.19 1955.13 80.63 16.00 
+     /li2/code1 228.69 1955.13 39.61 16.00
+  -> 224.69 1955.13 47.61 16.00 
+     /li3/code1 307.09 1955.13 52.81 16.00
+  -> 303.09 1955.13 60.81 16.00 
+     /li4/code1 58.69 2171.13 39.61 16.00
+  -> 54.69 2171.13 47.61 16.00 
+     /li5/code1 150.30 2171.13 26.41 16.00
+  -> 146.30 2171.13 34.41 16.00 
+     /li6/code1 215.48 2171.13 66.02 16.00
+  -> 211.48 2171.13 74.02 16.00 
+     /li7/code1 320.30 2171.13 26.41 16.00
+  -> 316.30 2171.13 34.41 16.00 
+     599:8 of 1185 differ 
+     /li0/code1 82.06 1742.27 39.61 16.00
+  -> 78.06 1742.27 47.61 16.00 
+     /li1/code1 197.31 1742.27 72.63 16.00
+  -> 193.31 1742.27 80.63 16.00 
+     /li2/code1 345.56 1742.27 39.61 16.00
+  -> 341.56 1742.27 47.61 16.00 
+     /li3/code1 470.72 1742.27 52.81 16.00
+  -> 466.72 1742.27 60.81 16.00 
+     /li4/code1 82.06 1958.27 39.61 16.00
+  -> 78.06 1958.27 47.61 16.00 
+     /li5/code1 220.42 1958.27 26.41 16.00
+  -> 216.42 1958.27 34.41 16.00 
+     /li6/code1 332.36 1958.27 66.02 16.00
+  -> 328.36 1958.27 74.02 16.00 
+     /li7/code1 483.92 1958.27 26.41 16.00
+  -> 479.92 1958.27 34.41 16.00 
+     600:8 of 1185 differ 
+     /li0/code1 172.19 1796.38 39.61 16.00
+  -> 168.19 1796.38 47.61 16.00 
+     /li1/code1 259.69 1796.38 72.63 16.00
+  -> 255.69 1796.38 80.63 16.00 
+     /li2/code1 380.19 1796.38 39.61 16.00
+  -> 376.19 1796.38 47.61 16.00 
+     /li3/code1 477.59 1796.38 52.81 16.00
+  -> 473.59 1796.38 60.81 16.00 
+     /li4/code1 172.19 2012.38 39.61 16.00
+  -> 168.19 2012.38 47.61 16.00 
+     /li5/code1 282.80 2012.38 26.41 16.00
+  -> 278.80 2012.38 34.41 16.00 
+     /li6/code1 366.98 2012.38 66.02 16.00
+  -> 362.98 2012.38 74.02 16.00 
+     /li7/code1 490.80 2012.38 26.41 16.00
+  -> 486.80 2012.38 34.41 16.00 
+     840:8 of 1185 differ 
+     /li0/code1 194.19 1704.41 39.61 32.00
+  -> 190.19 1704.41 47.61 32.00 
+     /li1/code1 252.00 1704.41 60.00 32.00
+  -> 248.00 1704.41 68.00 32.00 
+     /li2/code1 330.19 1704.41 39.61 32.00
+  -> 326.19 1704.41 47.61 32.00 
+     /li3/code1 391.59 1704.41 52.81 32.00
+  -> 387.59 1704.41 60.81 32.00 
+     /li4/code1 194.19 1936.41 39.61 32.00
+  -> 190.19 1936.41 47.61 32.00 
+     /li5/code1 268.80 1936.41 26.41 32.00
+  -> 264.80 1936.41 34.41 32.00 
+     /li6/code1 320.00 1936.41 60.00 32.00
+  -> 316.00 1936.41 68.00 32.00 
+     /li7/code1 404.80 1936.41 26.41 32.00
+  -> 400.80 1936.41 34.41 32.00 
+     1200:8 of 1185 differ 
+     /li0/code1 188.97 1496.91 39.61 32.00
+  -> 184.97 1496.91 47.61 32.00 
+     /li1/code1 241.56 1496.91 49.58 32.00
+  -> 237.56 1496.91 57.58 32.00 
+     /li2/code1 304.11 1496.91 39.61 32.00
+  -> 300.11 1496.91 47.61 32.00 
+     /li3/code1 355.09 1496.91 52.81 32.00
+  -> 351.09 1496.91 60.81 32.00 
+     /li4/code1 419.25 1496.91 39.61 32.00
+  -> 415.25 1496.91 47.61 32.00 
+     /li5/code1 483.42 1496.91 26.41 32.00
+  -> 479.42 1496.91 34.41 32.00 
+     /li6/code1 529.42 1496.91 49.56 32.00
+  -> 525.42 1496.91 57.56 32.00 
+     /li7/code1 598.56 1496.91 26.41 32.00
+  -> 594.56 1496.91 34.41 32.00 
+     1440:16 of 1185 differ 
+     /li0/code1 279.06 1509.63 39.61 32.00
+  -> 275.06 1509.63 47.61 32.00 
+     /li1/code1 333.75 1509.63 53.77 32.00
+  -> 329.75 1509.63 61.77 32.00 
+     /ul.size-chart0/li2 395.52 1345.63 53.77 216.00
+  -> 395.52 1345.63 53.75 216.00 
+     /li2/span.size-bar0 395.52 1371.77 53.77 133.86
+  -> 395.52 1371.77 53.75 133.86 
+     /li2/code1 402.59 1509.63 39.61 32.00
+  -> 398.58 1509.63 47.61 32.00 
+     /li2/span.size-value2 404.00 1545.63 36.80 16.00
+  -> 403.98 1545.63 36.80 16.00 
+     /ul.size-chart0/li3 457.28 1345.63 53.77 216.00
+  -> 457.27 1345.63 53.77 216.00 
+     /li3/span.size-bar0 457.28 1399.56 53.77 106.06
+  -> 457.27 1399.56 53.77 106.06 
+     /li3/code1 457.75 1509.63 52.81 32.00
+  -> 453.73 1509.63 60.81 32.00 
+     /li3/span.size-value2 465.77 1545.63 36.80 16.00
+  -> 465.75 1545.63 36.80 16.00 
+     /ul.size-chart0/li4 519.05 1345.63 53.75 216.00
+  -> 519.03 1345.63 53.77 216.00 
+     /li4/span.size-bar0 519.05 1417.42 53.75 88.20
+  -> 519.03 1417.42 53.77 88.20 
+     /li4/code1 526.11 1509.63 39.61 32.00
+  -> 522.11 1509.63 47.61 32.00 
+     /li5/code1 594.47 1509.63 26.41 32.00
+  -> 590.47 1509.63 34.41 32.00 
+     /li6/code1 642.56 1509.63 53.77 32.00
+  -> 638.56 1509.63 61.77 32.00 
+     /li7/code1 718.00 1509.63 26.41 32.00
+  -> 714.00 1509.63 34.41 32.00 
+    
+chromium /material-x/components/ 320:same 360:same 412:same 599:same 600:same 840:same 1200:same 1440:same
+chromium /material-x/components/navigation-bar/ 320:8 of 1956 differ 
+     /main.component-page0/h13 24.00 250.00 272.00 128.00
+  -> 24.00 250.00 276.00 128.00 
+     /mx-card.component-header2/div.table-scroll0 48.00 490.00 224.86 331.00
+  -> 48.00 490.00 224.00 331.00 
+     /mx-card.component-header2/dl.component-facts1 48.00 837.00 224.86 180.00
+  -> 48.00 837.00 224.00 180.00 
+     /dl.component-facts1/div1 48.00 893.00 224.86 124.00
+  -> 48.00 893.00 224.00 124.00 
+     /div1/dt0 48.00 893.00 224.86 24.00
+  -> 48.00 893.00 224.00 24.00 
+     /div1/dd1 48.00 917.00 224.86 100.00
+  -> 48.00 917.00 224.00 100.00 
+     /dd1/a.spec-link0 48.00 917.00 224.86 72.00
+  -> 48.00 917.00 224.00 72.00 
+     /mx-card.component-header2/div.component-links2 48.00 1033.00 224.86 145.00
+  -> 48.00 1033.00 225.00 145.00 
+     360:same 412:same 599:same 600:same 840:same 1200:same 1440:same
+chromium /material-x/components/buttons/ 320:8 of 2512 differ 
+     /main.component-page0/h13 24.00 226.00 272.00 64.00
+  -> 24.00 226.00 276.00 64.00 
+     /mx-card.component-header2/div.table-scroll0 48.00 402.00 224.86 448.00
+  -> 48.00 402.00 224.00 448.00 
+     /mx-card.component-header2/dl.component-facts1 48.00 866.00 224.86 156.00
+  -> 48.00 866.00 224.00 156.00 
+     /dl.component-facts1/div1 48.00 922.00 224.86 100.00
+  -> 48.00 922.00 224.00 100.00 
+     /div1/dt0 48.00 922.00 224.86 24.00
+  -> 48.00 922.00 224.00 24.00 
+     /div1/dd1 48.00 946.00 224.86 76.00
+  -> 48.00 946.00 224.00 76.00 
+     /dd1/a.spec-link0 48.00 946.00 224.86 48.00
+  -> 48.00 946.00 224.00 48.00 
+     /mx-card.component-header2/div.component-links2 48.00 1038.00 224.86 145.00
+  -> 48.00 1038.00 225.00 145.00 
+     360:same 412:same 599:same 600:same 840:same 1200:same 1440:same
+chromium /material-x/get-started/ 320:same 360:same 412:same 599:same 600:same 840:same 1200:same 1440:same
+chromium /roadmap/ 320:same 360:same 412:same 599:same 600:same 840:same 1200:same 1440:same
+chromium /material-x/spec/components/buttons/ 320:same 360:same 412:same 599:same 600:same 840:same 1200:same 1440:same
+chromium /api/ 320:same 360:same 412:same 599:same 600:same 840:same 1200:same 1440:same
+chromium /404.html 320:same 360:same 412:same 599:same 600:same 840:same 1200:same 1440:same
+chromium 9 pages read
+
+All 118 pages at 320px
+chromium /404.html 320:same
+chromium /api/ 320:same
+chromium /material-x/components/app-bars/ 320:8 of 808 differ 
+     /main.component-page0/h13 24.00 250.00 272.00 64.00
+  -> 24.00 250.00 276.00 64.00 
+     /mx-card.component-header2/div.table-scroll0 48.00 426.00 224.86 214.00
+  -> 48.00 426.00 224.00 214.00 
+     /mx-card.component-header2/dl.component-facts1 48.00 656.00 224.86 156.00
+  -> 48.00 656.00 224.00 156.00 
+     /dl.component-facts1/div1 48.00 712.00 224.86 100.00
+  -> 48.00 712.00 224.00 100.00 
+     /div1/dt0 48.00 712.00 224.86 24.00
+  -> 48.00 712.00 224.00 24.00 
+     /div1/dd1 48.00 736.00 224.86 76.00
+  -> 48.00 736.00 224.00 76.00 
+     /dd1/a.spec-link0 48.00 736.00 224.86 48.00
+  -> 48.00 736.00 224.00 48.00 
+     /mx-card.component-header2/div.component-links2 48.00 828.00 224.86 145.00
+  -> 48.00 828.00 225.00 145.00 
+    
+chromium /material-x/components/badges/ 320:8 of 858 differ 
+     /main.component-page0/h13 24.00 250.00 272.00 64.00
+  -> 24.00 250.00 276.00 64.00 
+     /mx-card.component-header2/div.table-scroll0 48.00 402.00 224.86 174.00
+  -> 48.00 402.00 224.00 174.00 
+     /mx-card.component-header2/dl.component-facts1 48.00 592.00 224.86 156.00
+  -> 48.00 592.00 224.00 156.00 
+     /dl.component-facts1/div1 48.00 648.00 224.86 100.00
+  -> 48.00 648.00 224.00 100.00 
+     /div1/dt0 48.00 648.00 224.86 24.00
+  -> 48.00 648.00 224.00 24.00 
+     /div1/dd1 48.00 672.00 224.86 76.00
+  -> 48.00 672.00 224.00 76.00 
+     /dd1/a.spec-link0 48.00 672.00 224.86 48.00
+  -> 48.00 672.00 224.00 48.00 
+     /mx-card.component-header2/div.component-links2 48.00 764.00 224.86 145.00
+  -> 48.00 764.00 225.00 145.00 
+    
+chromium /material-x/components/bottom-sheets/ 320:8 of 1099 differ 
+     /main.component-page0/h13 24.00 250.00 272.00 128.00
+  -> 24.00 250.00 276.00 128.00 
+     /mx-card.component-header2/div.table-scroll0 48.00 514.00 224.86 214.00
+  -> 48.00 514.00 224.00 214.00 
+     /mx-card.component-header2/dl.component-facts1 48.00 744.00 224.86 180.00
+  -> 48.00 744.00 224.00 180.00 
+     /dl.component-facts1/div1 48.00 800.00 224.86 124.00
+  -> 48.00 800.00 224.00 124.00 
+     /div1/dt0 48.00 800.00 224.86 24.00
+  -> 48.00 800.00 224.00 24.00 
+     /div1/dd1 48.00 824.00 224.86 100.00
+  -> 48.00 824.00 224.00 100.00 
+     /dd1/a.spec-link0 48.00 824.00 224.86 72.00
+  -> 48.00 824.00 224.00 72.00 
+     /mx-card.component-header2/div.component-links2 48.00 940.00 224.86 145.00
+  -> 48.00 940.00 225.00 145.00 
+    
+chromium /material-x/components/button-groups/ 320:8 of 1354 differ 
+     /main.component-page0/h13 24.00 250.00 272.00 128.00
+  -> 24.00 250.00 276.00 128.00 
+     /mx-card.component-header3/div.table-scroll0 48.00 674.00 224.86 391.00
+  -> 48.00 674.00 224.00 391.00 
+     /mx-card.component-header3/dl.component-facts1 48.00 1081.00 224.86 180.00
+  -> 48.00 1081.00 224.00 180.00 
+     /dl.component-facts1/div1 48.00 1137.00 224.86 124.00
+  -> 48.00 1137.00 224.00 124.00 
+     /div1/dt0 48.00 1137.00 224.86 24.00
+  -> 48.00 1137.00 224.00 24.00 
+     /div1/dd1 48.00 1161.00 224.86 100.00
+  -> 48.00 1161.00 224.00 100.00 
+     /dd1/a.spec-link0 48.00 1161.00 224.86 72.00
+  -> 48.00 1161.00 224.00 72.00 
+     /mx-card.component-header3/div.component-links2 48.00 1277.00 224.86 145.00
+  -> 48.00 1277.00 225.00 145.00 
+    
+chromium /material-x/components/buttons/ 320:8 of 2512 differ 
+     /main.component-page0/h13 24.00 226.00 272.00 64.00
+  -> 24.00 226.00 276.00 64.00 
+     /mx-card.component-header2/div.table-scroll0 48.00 402.00 224.86 448.00
+  -> 48.00 402.00 224.00 448.00 
+     /mx-card.component-header2/dl.component-facts1 48.00 866.00 224.86 156.00
+  -> 48.00 866.00 224.00 156.00 
+     /dl.component-facts1/div1 48.00 922.00 224.86 100.00
+  -> 48.00 922.00 224.00 100.00 
+     /div1/dt0 48.00 922.00 224.86 24.00
+  -> 48.00 922.00 224.00 24.00 
+     /div1/dd1 48.00 946.00 224.86 76.00
+  -> 48.00 946.00 224.00 76.00 
+     /dd1/a.spec-link0 48.00 946.00 224.86 48.00
+  -> 48.00 946.00 224.00 48.00 
+     /mx-card.component-header2/div.component-links2 48.00 1038.00 224.86 145.00
+  -> 48.00 1038.00 225.00 145.00 
+    
+chromium /material-x/components/cards/ 320:8 of 1422 differ 
+     /main.component-page0/h13 24.00 250.00 272.00 64.00
+  -> 24.00 250.00 276.00 64.00 
+     /mx-card.component-header2/div.table-scroll0 48.00 426.00 224.86 448.00
+  -> 48.00 426.00 224.00 448.00 
+     /mx-card.component-header2/dl.component-facts1 48.00 890.00 224.86 156.00
+  -> 48.00 890.00 224.00 156.00 
+     /dl.component-facts1/div1 48.00 946.00 224.86 100.00
+  -> 48.00 946.00 224.00 100.00 
+     /div1/dt0 48.00 946.00 224.86 24.00
+  -> 48.00 946.00 224.00 24.00 
+     /div1/dd1 48.00 970.00 224.86 76.00
+  -> 48.00 970.00 224.00 76.00 
+     /dd1/a.spec-link0 48.00 970.00 224.86 48.00
+  -> 48.00 970.00 224.00 48.00 
+     /mx-card.component-header2/div.component-links2 48.00 1062.00 224.86 145.00
+  -> 48.00 1062.00 225.00 145.00 
+    
+chromium /material-x/components/carousel/ 320:8 of 2078 differ 
+     /main.component-page0/h13 24.00 250.00 272.00 64.00
+  -> 24.00 250.00 276.00 64.00 
+     /mx-card.component-header2/div.table-scroll0 48.00 426.00 224.86 625.00
+  -> 48.00 426.00 224.00 625.00 
+     /mx-card.component-header2/dl.component-facts1 48.00 1067.00 224.86 156.00
+  -> 48.00 1067.00 224.00 156.00 
+     /dl.component-facts1/div1 48.00 1123.00 224.86 100.00
+  -> 48.00 1123.00 224.00 100.00 
+     /div1/dt0 48.00 1123.00 224.86 24.00
+  -> 48.00 1123.00 224.00 24.00 
+     /div1/dd1 48.00 1147.00 224.86 76.00
+  -> 48.00 1147.00 224.00 76.00 
+     /dd1/a.spec-link0 48.00 1147.00 224.86 48.00
+  -> 48.00 1147.00 224.00 48.00 
+     /mx-card.component-header2/div.component-links2 48.00 1239.00 224.86 145.00
+  -> 48.00 1239.00 225.00 145.00 
+    
+chromium /material-x/components/checkbox/ 320:8 of 2471 differ 
+     /main.component-page0/h13 24.00 250.00 272.00 64.00
+  -> 24.00 250.00 276.00 64.00 
+     /mx-card.component-header2/div.table-scroll0 48.00 426.00 224.86 174.00
+  -> 48.00 426.00 224.00 174.00 
+     /mx-card.component-header2/dl.component-facts1 48.00 616.00 224.86 156.00
+  -> 48.00 616.00 224.00 156.00 
+     /dl.component-facts1/div1 48.00 672.00 224.86 100.00
+  -> 48.00 672.00 224.00 100.00 
+     /div1/dt0 48.00 672.00 224.86 24.00
+  -> 48.00 672.00 224.00 24.00 
+     /div1/dd1 48.00 696.00 224.86 76.00
+  -> 48.00 696.00 224.00 76.00 
+     /dd1/a.spec-link0 48.00 696.00 224.86 48.00
+  -> 48.00 696.00 224.00 48.00 
+     /mx-card.component-header2/div.component-links2 48.00 788.00 224.86 145.00
+  -> 48.00 788.00 225.00 145.00 
+    
+chromium /material-x/components/chips/ 320:8 of 1855 differ 
+     /main.component-page0/h13 24.00 226.00 272.00 64.00
+  -> 24.00 226.00 276.00 64.00 
+     /mx-card.component-header2/div.table-scroll0 48.00 402.00 224.86 702.00
+  -> 48.00 402.00 224.00 702.00 
+     /mx-card.component-header2/dl.component-facts1 48.00 1120.00 224.86 156.00
+  -> 48.00 1120.00 224.00 156.00 
+     /dl.component-facts1/div1 48.00 1176.00 224.86 100.00
+  -> 48.00 1176.00 224.00 100.00 
+     /div1/dt0 48.00 1176.00 224.86 24.00
+  -> 48.00 1176.00 224.00 24.00 
+     /div1/dd1 48.00 1200.00 224.86 76.00
+  -> 48.00 1200.00 224.00 76.00 
+     /dd1/a.spec-link0 48.00 1200.00 224.86 48.00
+  -> 48.00 1200.00 224.00 48.00 
+     /mx-card.component-header2/div.component-links2 48.00 1292.00 224.86 145.00
+  -> 48.00 1292.00 225.00 145.00 
+    
+chromium /material-x/components/dialogs/ 320:8 of 1738 differ 
+     /main.component-page0/h13 24.00 250.00 272.00 64.00
+  -> 24.00 250.00 276.00 64.00 
+     /mx-card.component-header2/div.table-scroll0 48.00 426.00 224.86 174.00
+  -> 48.00 426.00 224.00 174.00 
+     /mx-card.component-header2/dl.component-facts1 48.00 616.00 224.86 156.00
+  -> 48.00 616.00 224.00 156.00 
+     /dl.component-facts1/div1 48.00 672.00 224.86 100.00
+  -> 48.00 672.00 224.00 100.00 
+     /div1/dt0 48.00 672.00 224.86 24.00
+  -> 48.00 672.00 224.00 24.00 
+     /div1/dd1 48.00 696.00 224.86 76.00
+  -> 48.00 696.00 224.00 76.00 
+     /dd1/a.spec-link0 48.00 696.00 224.86 48.00
+  -> 48.00 696.00 224.00 48.00 
+     /mx-card.component-header2/div.component-links2 48.00 788.00 224.86 145.00
+  -> 48.00 788.00 225.00 145.00 
+    
+chromium /material-x/components/divider/ 320:8 of 775 differ 
+     /main.component-page0/h13 24.00 250.00 272.00 64.00
+  -> 24.00 250.00 276.00 64.00 
+     /mx-card.component-header2/div.table-scroll0 48.00 402.00 224.86 174.00
+  -> 48.00 402.00 224.00 174.00 
+     /mx-card.component-header2/dl.component-facts1 48.00 592.00 224.86 156.00
+  -> 48.00 592.00 224.00 156.00 
+     /dl.component-facts1/div1 48.00 648.00 224.86 100.00
+  -> 48.00 648.00 224.00 100.00 
+     /div1/dt0 48.00 648.00 224.86 24.00
+  -> 48.00 648.00 224.00 24.00 
+     /div1/dd1 48.00 672.00 224.86 76.00
+  -> 48.00 672.00 224.00 76.00 
+     /dd1/a.spec-link0 48.00 672.00 224.86 48.00
+  -> 48.00 672.00 224.00 48.00 
+     /mx-card.component-header2/div.component-links2 48.00 764.00 224.86 145.00
+  -> 48.00 764.00 225.00 145.00 
+    
+chromium /material-x/components/extended-fab/ 320:8 of 1005 differ 
+     /main.component-page0/h13 24.00 250.00 272.00 128.00
+  -> 24.00 250.00 276.00 128.00 
+     /mx-card.component-header2/div.table-scroll0 48.00 490.00 224.86 311.00
+  -> 48.00 490.00 224.00 311.00 
+     /mx-card.component-header2/dl.component-facts1 48.00 817.00 224.86 180.00
+  -> 48.00 817.00 224.00 180.00 
+     /dl.component-facts1/div1 48.00 873.00 224.86 124.00
+  -> 48.00 873.00 224.00 124.00 
+     /div1/dt0 48.00 873.00 224.86 24.00
+  -> 48.00 873.00 224.00 24.00 
+     /div1/dd1 48.00 897.00 224.86 100.00
+  -> 48.00 897.00 224.00 100.00 
+     /dd1/a.spec-link0 48.00 897.00 224.86 72.00
+  -> 48.00 897.00 224.00 72.00 
+     /mx-card.component-header2/div.component-links2 48.00 1013.00 224.86 145.00
+  -> 48.00 1013.00 225.00 145.00 
+    
+chromium /material-x/components/fab-menu/ 320:8 of 1271 differ 
+     /main.component-page0/h13 24.00 250.00 272.00 64.00
+  -> 24.00 250.00 276.00 64.00 
+     /mx-card.component-header2/div.table-scroll0 48.00 450.00 224.86 351.00
+  -> 48.00 450.00 224.00 351.00 
+     /mx-card.component-header2/dl.component-facts1 48.00 817.00 224.86 156.00
+  -> 48.00 817.00 224.00 156.00 
+     /dl.component-facts1/div1 48.00 873.00 224.86 100.00
+  -> 48.00 873.00 224.00 100.00 
+     /div1/dt0 48.00 873.00 224.86 24.00
+  -> 48.00 873.00 224.00 24.00 
+     /div1/dd1 48.00 897.00 224.86 76.00
+  -> 48.00 897.00 224.00 76.00 
+     /dd1/a.spec-link0 48.00 897.00 224.86 48.00
+  -> 48.00 897.00 224.00 48.00 
+     /mx-card.component-header2/div.component-links2 48.00 989.00 224.86 145.00
+  -> 48.00 989.00 225.00 145.00 
+    
+chromium /material-x/components/floating-action-button/ 320:8 of 834 differ 
+     /main.component-page0/h13 24.00 250.00 272.00 64.00
+  -> 24.00 250.00 276.00 64.00 
+     /mx-card.component-header2/div.table-scroll0 48.00 426.00 224.86 311.00
+  -> 48.00 426.00 224.00 311.00 
+     /mx-card.component-header2/dl.component-facts1 48.00 753.00 224.86 180.00
+  -> 48.00 753.00 224.00 180.00 
+     /dl.component-facts1/div1 48.00 809.00 224.86 124.00
+  -> 48.00 809.00 224.00 124.00 
+     /div1/dt0 48.00 809.00 224.86 24.00
+  -> 48.00 809.00 224.00 24.00 
+     /div1/dd1 48.00 833.00 224.86 100.00
+  -> 48.00 833.00 224.00 100.00 
+     /dd1/a.spec-link0 48.00 833.00 224.86 72.00
+  -> 48.00 833.00 224.00 72.00 
+     /mx-card.component-header2/div.component-links2 48.00 949.00 224.86 145.00
+  -> 48.00 949.00 225.00 145.00 
+    
+chromium /material-x/components/icon-buttons/ 320:8 of 2101 differ 
+     /main.component-page0/h13 24.00 250.00 272.00 128.00
+  -> 24.00 250.00 276.00 128.00 
+     /mx-card.component-header2/div.table-scroll0 48.00 490.00 224.86 488.00
+  -> 48.00 490.00 224.00 488.00 
+     /mx-card.component-header2/dl.component-facts1 48.00 994.00 224.86 180.00
+  -> 48.00 994.00 224.00 180.00 
+     /dl.component-facts1/div1 48.00 1050.00 224.86 124.00
+  -> 48.00 1050.00 224.00 124.00 
+     /div1/dt0 48.00 1050.00 224.86 24.00
+  -> 48.00 1050.00 224.00 24.00 
+     /div1/dd1 48.00 1074.00 224.86 100.00
+  -> 48.00 1074.00 224.00 100.00 
+     /dd1/a.spec-link0 48.00 1074.00 224.86 72.00
+  -> 48.00 1074.00 224.00 72.00 
+     /mx-card.component-header2/div.component-links2 48.00 1190.00 224.86 145.00
+  -> 48.00 1190.00 225.00 145.00 
+    
+chromium /material-x/components/ 320:same
+chromium /material-x/components/lists/ 320:8 of 4699 differ 
+     /main.component-page0/h13 24.00 250.00 272.00 64.00
+  -> 24.00 250.00 276.00 64.00 
+     /mx-card.component-header2/div.table-scroll0 48.00 426.00 224.86 762.00
+  -> 48.00 426.00 224.00 762.00 
+     /mx-card.component-header2/dl.component-facts1 48.00 1204.00 224.86 156.00
+  -> 48.00 1204.00 224.00 156.00 
+     /dl.component-facts1/div1 48.00 1260.00 224.86 100.00
+  -> 48.00 1260.00 224.00 100.00 
+     /div1/dt0 48.00 1260.00 224.86 24.00
+  -> 48.00 1260.00 224.00 24.00 
+     /div1/dd1 48.00 1284.00 224.86 76.00
+  -> 48.00 1284.00 224.00 76.00 
+     /dd1/a.spec-link0 48.00 1284.00 224.86 48.00
+  -> 48.00 1284.00 224.00 48.00 
+     /mx-card.component-header2/div.component-links2 48.00 1376.00 224.86 145.00
+  -> 48.00 1376.00 225.00 145.00 
+    
+chromium /material-x/components/loading-indicator/ 320:8 of 739 differ 
+     /main.component-page0/h13 24.00 250.00 272.00 128.00
+  -> 24.00 250.00 276.00 128.00 
+     /mx-card.component-header2/div.table-scroll0 48.00 490.00 224.86 214.00
+  -> 48.00 490.00 224.00 214.00 
+     /mx-card.component-header2/dl.component-facts1 48.00 720.00 224.86 180.00
+  -> 48.00 720.00 224.00 180.00 
+     /dl.component-facts1/div1 48.00 776.00 224.86 124.00
+  -> 48.00 776.00 224.00 124.00 
+     /div1/dt0 48.00 776.00 224.86 24.00
+  -> 48.00 776.00 224.00 24.00 
+     /div1/dd1 48.00 800.00 224.86 100.00
+  -> 48.00 800.00 224.00 100.00 
+     /dd1/a.spec-link0 48.00 800.00 224.86 72.00
+  -> 48.00 800.00 224.00 72.00 
+     /mx-card.component-header2/div.component-links2 48.00 916.00 224.86 145.00
+  -> 48.00 916.00 225.00 145.00 
+    
+chromium /material-x/components/menus/ 320:8 of 3034 differ 
+     /main.component-page0/h13 24.00 250.00 272.00 64.00
+  -> 24.00 250.00 276.00 64.00 
+     /mx-card.component-header2/div.table-scroll0 48.00 426.00 224.86 525.00
+  -> 48.00 426.00 224.00 525.00 
+     /mx-card.component-header2/dl.component-facts1 48.00 967.00 224.86 156.00
+  -> 48.00 967.00 224.00 156.00 
+     /dl.component-facts1/div1 48.00 1023.00 224.86 100.00
+  -> 48.00 1023.00 224.00 100.00 
+     /div1/dt0 48.00 1023.00 224.86 24.00
+  -> 48.00 1023.00 224.00 24.00 
+     /div1/dd1 48.00 1047.00 224.86 76.00
+  -> 48.00 1047.00 224.00 76.00 
+     /dd1/a.spec-link0 48.00 1047.00 224.86 48.00
+  -> 48.00 1047.00 224.00 48.00 
+     /mx-card.component-header2/div.component-links2 48.00 1139.00 224.86 145.00
+  -> 48.00 1139.00 225.00 145.00 
+    
+chromium /material-x/components/navigation-bar/ 320:8 of 1956 differ 
+     /main.component-page0/h13 24.00 250.00 272.00 128.00
+  -> 24.00 250.00 276.00 128.00 
+     /mx-card.component-header2/div.table-scroll0 48.00 490.00 224.86 331.00
+  -> 48.00 490.00 224.00 331.00 
+     /mx-card.component-header2/dl.component-facts1 48.00 837.00 224.86 180.00
+  -> 48.00 837.00 224.00 180.00 
+     /dl.component-facts1/div1 48.00 893.00 224.86 124.00
+  -> 48.00 893.00 224.00 124.00 
+     /div1/dt0 48.00 893.00 224.86 24.00
+  -> 48.00 893.00 224.00 24.00 
+     /div1/dd1 48.00 917.00 224.86 100.00
+  -> 48.00 917.00 224.00 100.00 
+     /dd1/a.spec-link0 48.00 917.00 224.86 72.00
+  -> 48.00 917.00 224.00 72.00 
+     /mx-card.component-header2/div.component-links2 48.00 1033.00 224.86 145.00
+  -> 48.00 1033.00 225.00 145.00 
+    
+chromium /material-x/components/navigation-rail/ 320:8 of 827 differ 
+     /main.component-page0/h13 24.00 250.00 272.00 128.00
+  -> 24.00 250.00 276.00 128.00 
+     /mx-card.component-header3/div.table-scroll0 48.00 698.00 224.86 331.00
+  -> 48.00 698.00 224.00 331.00 
+     /mx-card.component-header3/dl.component-facts1 48.00 1045.00 224.86 180.00
+  -> 48.00 1045.00 224.00 180.00 
+     /dl.component-facts1/div1 48.00 1101.00 224.86 124.00
+  -> 48.00 1101.00 224.00 124.00 
+     /div1/dt0 48.00 1101.00 224.86 24.00
+  -> 48.00 1101.00 224.00 24.00 
+     /div1/dd1 48.00 1125.00 224.86 100.00
+  -> 48.00 1125.00 224.00 100.00 
+     /dd1/a.spec-link0 48.00 1125.00 224.86 72.00
+  -> 48.00 1125.00 224.00 72.00 
+     /mx-card.component-header3/div.component-links2 48.00 1241.00 224.86 145.00
+  -> 48.00 1241.00 225.00 145.00 
+    
+chromium /material-x/components/progress-indicators/ 320:8 of 804 differ 
+     /main.component-page0/h13 24.00 250.00 272.00 128.00
+  -> 24.00 250.00 276.00 128.00 
+     /mx-card.component-header2/div.table-scroll0 48.00 490.00 224.86 411.00
+  -> 48.00 490.00 224.00 411.00 
+     /mx-card.component-header2/dl.component-facts1 48.00 917.00 224.86 180.00
+  -> 48.00 917.00 224.00 180.00 
+     /dl.component-facts1/div1 48.00 973.00 224.86 124.00
+  -> 48.00 973.00 224.00 124.00 
+     /div1/dt0 48.00 973.00 224.86 24.00
+  -> 48.00 973.00 224.00 24.00 
+     /div1/dd1 48.00 997.00 224.86 100.00
+  -> 48.00 997.00 224.00 100.00 
+     /dd1/a.spec-link0 48.00 997.00 224.86 72.00
+  -> 48.00 997.00 224.00 72.00 
+     /mx-card.component-header2/div.component-links2 48.00 1113.00 224.86 145.00
+  -> 48.00 1113.00 225.00 145.00 
+    
+chromium /material-x/components/radio-button/ 320:8 of 1317 differ 
+     /main.component-page0/h13 24.00 250.00 272.00 128.00
+  -> 24.00 250.00 276.00 128.00 
+     /mx-card.component-header2/div.table-scroll0 48.00 466.00 224.86 174.00
+  -> 48.00 466.00 224.00 174.00 
+     /mx-card.component-header2/dl.component-facts1 48.00 656.00 224.86 180.00
+  -> 48.00 656.00 224.00 180.00 
+     /dl.component-facts1/div1 48.00 712.00 224.86 124.00
+  -> 48.00 712.00 224.00 124.00 
+     /div1/dt0 48.00 712.00 224.86 24.00
+  -> 48.00 712.00 224.00 24.00 
+     /div1/dd1 48.00 736.00 224.86 100.00
+  -> 48.00 736.00 224.00 100.00 
+     /dd1/a.spec-link0 48.00 736.00 224.86 72.00
+  -> 48.00 736.00 224.00 72.00 
+     /mx-card.component-header2/div.component-links2 48.00 852.00 224.86 145.00
+  -> 48.00 852.00 225.00 145.00 
+    
+chromium /material-x/components/search/ 320:8 of 1655 differ 
+     /main.component-page0/h13 24.00 250.00 272.00 64.00
+  -> 24.00 250.00 276.00 64.00 
+     /mx-card.component-header2/div.table-scroll0 48.00 426.00 224.86 331.00
+  -> 48.00 426.00 224.00 331.00 
+     /mx-card.component-header2/dl.component-facts1 48.00 773.00 224.86 156.00
+  -> 48.00 773.00 224.00 156.00 
+     /dl.component-facts1/div1 48.00 829.00 224.86 100.00
+  -> 48.00 829.00 224.00 100.00 
+     /div1/dt0 48.00 829.00 224.86 24.00
+  -> 48.00 829.00 224.00 24.00 
+     /div1/dd1 48.00 853.00 224.86 76.00
+  -> 48.00 853.00 224.00 76.00 
+     /dd1/a.spec-link0 48.00 853.00 224.86 48.00
+  -> 48.00 853.00 224.00 48.00 
+     /mx-card.component-header2/div.component-links2 48.00 945.00 224.86 145.00
+  -> 48.00 945.00 225.00 145.00 
+    
+chromium /material-x/components/side-sheets/ 320:8 of 1507 differ 
+     /main.component-page0/h13 24.00 250.00 272.00 128.00
+  -> 24.00 250.00 276.00 128.00 
+     /mx-card.component-header2/div.table-scroll0 48.00 514.00 224.86 214.00
+  -> 48.00 514.00 224.00 214.00 
+     /mx-card.component-header2/dl.component-facts1 48.00 744.00 224.86 180.00
+  -> 48.00 744.00 224.00 180.00 
+     /dl.component-facts1/div1 48.00 800.00 224.86 124.00
+  -> 48.00 800.00 224.00 124.00 
+     /div1/dt0 48.00 800.00 224.86 24.00
+  -> 48.00 800.00 224.00 24.00 
+     /div1/dd1 48.00 824.00 224.86 100.00
+  -> 48.00 824.00 224.00 100.00 
+     /dd1/a.spec-link0 48.00 824.00 224.86 72.00
+  -> 48.00 824.00 224.00 72.00 
+     /mx-card.component-header2/div.component-links2 48.00 940.00 224.86 145.00
+  -> 48.00 940.00 225.00 145.00 
+    
+chromium /material-x/components/sliders/ 320:8 of 2854 differ 
+     /main.component-page0/h13 24.00 250.00 272.00 64.00
+  -> 24.00 250.00 276.00 64.00 
+     /mx-card.component-header2/div.table-scroll0 48.00 426.00 224.86 174.00
+  -> 48.00 426.00 224.00 174.00 
+     /mx-card.component-header2/dl.component-facts1 48.00 616.00 224.86 156.00
+  -> 48.00 616.00 224.00 156.00 
+     /dl.component-facts1/div1 48.00 672.00 224.86 100.00
+  -> 48.00 672.00 224.00 100.00 
+     /div1/dt0 48.00 672.00 224.86 24.00
+  -> 48.00 672.00 224.00 24.00 
+     /div1/dd1 48.00 696.00 224.86 76.00
+  -> 48.00 696.00 224.00 76.00 
+     /dd1/a.spec-link0 48.00 696.00 224.86 48.00
+  -> 48.00 696.00 224.00 48.00 
+     /mx-card.component-header2/div.component-links2 48.00 788.00 224.86 145.00
+  -> 48.00 788.00 225.00 145.00 
+    
+chromium /material-x/components/snackbar/ 320:8 of 1564 differ 
+     /main.component-page0/h13 24.00 250.00 272.00 64.00
+  -> 24.00 250.00 276.00 64.00 
+     /mx-card.component-header2/div.table-scroll0 48.00 426.00 224.86 174.00
+  -> 48.00 426.00 224.00 174.00 
+     /mx-card.component-header2/dl.component-facts1 48.00 616.00 224.86 156.00
+  -> 48.00 616.00 224.00 156.00 
+     /dl.component-facts1/div1 48.00 672.00 224.86 100.00
+  -> 48.00 672.00 224.00 100.00 
+     /div1/dt0 48.00 672.00 224.86 24.00
+  -> 48.00 672.00 224.00 24.00 
+     /div1/dd1 48.00 696.00 224.86 76.00
+  -> 48.00 696.00 224.00 76.00 
+     /dd1/a.spec-link0 48.00 696.00 224.86 48.00
+  -> 48.00 696.00 224.00 48.00 
+     /mx-card.component-header2/div.component-links2 48.00 788.00 224.86 145.00
+  -> 48.00 788.00 225.00 145.00 
+    
+chromium /material-x/components/split-button/ 320:8 of 1306 differ 
+     /main.component-page0/h13 24.00 250.00 272.00 128.00
+  -> 24.00 250.00 276.00 128.00 
+     /mx-card.component-header2/div.table-scroll0 48.00 490.00 224.86 194.00
+  -> 48.00 490.00 224.00 194.00 
+     /mx-card.component-header2/dl.component-facts1 48.00 700.00 224.86 180.00
+  -> 48.00 700.00 224.00 180.00 
+     /dl.component-facts1/div1 48.00 756.00 224.86 124.00
+  -> 48.00 756.00 224.00 124.00 
+     /div1/dt0 48.00 756.00 224.86 24.00
+  -> 48.00 756.00 224.00 24.00 
+     /div1/dd1 48.00 780.00 224.86 100.00
+  -> 48.00 780.00 224.00 100.00 
+     /dd1/a.spec-link0 48.00 780.00 224.86 72.00
+  -> 48.00 780.00 224.00 72.00 
+     /mx-card.component-header2/div.component-links2 48.00 896.00 224.86 145.00
+  -> 48.00 896.00 225.00 145.00 
+    
+chromium /material-x/components/switch/ 320:8 of 2372 differ 
+     /main.component-page0/h13 24.00 250.00 272.00 64.00
+  -> 24.00 250.00 276.00 64.00 
+     /mx-card.component-header2/div.table-scroll0 48.00 402.00 224.86 174.00
+  -> 48.00 402.00 224.00 174.00 
+     /mx-card.component-header2/dl.component-facts1 48.00 592.00 224.86 156.00
+  -> 48.00 592.00 224.00 156.00 
+     /dl.component-facts1/div1 48.00 648.00 224.86 100.00
+  -> 48.00 648.00 224.00 100.00 
+     /div1/dt0 48.00 648.00 224.86 24.00
+  -> 48.00 648.00 224.00 24.00 
+     /div1/dd1 48.00 672.00 224.86 76.00
+  -> 48.00 672.00 224.00 76.00 
+     /dd1/a.spec-link0 48.00 672.00 224.86 48.00
+  -> 48.00 672.00 224.00 48.00 
+     /mx-card.component-header2/div.component-links2 48.00 764.00 224.86 145.00
+  -> 48.00 764.00 225.00 145.00 
+    
+chromium /material-x/components/tabs/ 320:8 of 2064 differ 
+     /main.component-page0/h13 24.00 250.00 272.00 64.00
+  -> 24.00 250.00 276.00 64.00 
+     /mx-card.component-header2/div.table-scroll0 48.00 426.00 224.86 702.00
+  -> 48.00 426.00 224.00 702.00 
+     /mx-card.component-header2/dl.component-facts1 48.00 1144.00 224.86 156.00
+  -> 48.00 1144.00 224.00 156.00 
+     /dl.component-facts1/div1 48.00 1200.00 224.86 100.00
+  -> 48.00 1200.00 224.00 100.00 
+     /div1/dt0 48.00 1200.00 224.86 24.00
+  -> 48.00 1200.00 224.00 24.00 
+     /div1/dd1 48.00 1224.00 224.86 76.00
+  -> 48.00 1224.00 224.00 76.00 
+     /dd1/a.spec-link0 48.00 1224.00 224.86 48.00
+  -> 48.00 1224.00 224.00 48.00 
+     /mx-card.component-header2/div.component-links2 48.00 1316.00 224.86 145.00
+  -> 48.00 1316.00 225.00 145.00 
+    
+chromium /material-x/components/text-fields/ 320:8 of 2700 differ 
+     /main.component-page0/h13 24.00 250.00 272.00 64.00
+  -> 24.00 250.00 276.00 64.00 
+     /mx-card.component-header2/div.table-scroll0 48.00 402.00 224.86 391.00
+  -> 48.00 402.00 224.00 391.00 
+     /mx-card.component-header2/dl.component-facts1 48.00 809.00 224.86 180.00
+  -> 48.00 809.00 224.00 180.00 
+     /dl.component-facts1/div1 48.00 865.00 224.86 124.00
+  -> 48.00 865.00 224.00 124.00 
+     /div1/dt0 48.00 865.00 224.86 24.00
+  -> 48.00 865.00 224.00 24.00 
+     /div1/dd1 48.00 889.00 224.86 100.00
+  -> 48.00 889.00 224.00 100.00 
+     /dd1/a.spec-link0 48.00 889.00 224.86 72.00
+  -> 48.00 889.00 224.00 72.00 
+     /mx-card.component-header2/div.component-links2 48.00 1005.00 224.86 145.00
+  -> 48.00 1005.00 225.00 145.00 
+    
+chromium /material-x/components/toolbars/ 320:8 of 3294 differ 
+     /main.component-page0/h13 24.00 250.00 272.00 64.00
+  -> 24.00 250.00 276.00 64.00 
+     /mx-card.component-header2/div.table-scroll0 48.00 450.00 224.86 331.00
+  -> 48.00 450.00 224.00 331.00 
+     /mx-card.component-header2/dl.component-facts1 48.00 797.00 224.86 156.00
+  -> 48.00 797.00 224.00 156.00 
+     /dl.component-facts1/div1 48.00 853.00 224.86 100.00
+  -> 48.00 853.00 224.00 100.00 
+     /div1/dt0 48.00 853.00 224.86 24.00
+  -> 48.00 853.00 224.00 24.00 
+     /div1/dd1 48.00 877.00 224.86 76.00
+  -> 48.00 877.00 224.00 76.00 
+     /dd1/a.spec-link0 48.00 877.00 224.86 48.00
+  -> 48.00 877.00 224.00 48.00 
+     /mx-card.component-header2/div.component-links2 48.00 969.00 224.86 145.00
+  -> 48.00 969.00 225.00 145.00 
+    
+chromium /material-x/components/tooltips/ 320:8 of 945 differ 
+     /main.component-page0/h13 24.00 250.00 272.00 64.00
+  -> 24.00 250.00 276.00 64.00 
+     /mx-card.component-header2/div.table-scroll0 48.00 426.00 224.86 311.00
+  -> 48.00 426.00 224.00 311.00 
+     /mx-card.component-header2/dl.component-facts1 48.00 753.00 224.86 156.00
+  -> 48.00 753.00 224.00 156.00 
+     /dl.component-facts1/div1 48.00 809.00 224.86 100.00
+  -> 48.00 809.00 224.00 100.00 
+     /div1/dt0 48.00 809.00 224.86 24.00
+  -> 48.00 809.00 224.00 24.00 
+     /div1/dd1 48.00 833.00 224.86 76.00
+  -> 48.00 833.00 224.00 76.00 
+     /dd1/a.spec-link0 48.00 833.00 224.86 48.00
+  -> 48.00 833.00 224.00 48.00 
+     /mx-card.component-header2/div.component-links2 48.00 925.00 224.86 145.00
+  -> 48.00 925.00 225.00 145.00 
+    
+chromium /material-x/get-started/ 320:same
+chromium /material-x/ 320:8 of 1185 differ 
+     /li0/code1 47.19 2082.63 39.61 32.00
+  -> 43.19 2082.63 47.61 32.00 
+     /li1/code1 102.00 2082.63 54.00 32.00
+  -> 98.00 2082.63 62.00 32.00 
+     /li2/code1 171.19 2082.63 39.61 32.00
+  -> 167.19 2082.63 47.61 32.00 
+     /li3/code1 226.59 2082.63 52.81 32.00
+  -> 222.59 2082.63 60.81 32.00 
+     /li4/code1 47.19 2314.63 39.61 32.00
+  -> 43.19 2314.63 47.61 32.00 
+     /li5/code1 115.80 2314.63 26.41 32.00
+  -> 111.80 2314.63 34.41 32.00 
+     /li6/code1 164.00 2314.63 54.00 32.00
+  -> 160.00 2314.63 62.00 32.00 
+     /li7/code1 239.80 2314.63 26.41 32.00
+  -> 235.80 2314.63 34.41 32.00 
+    
+chromium /material-x/spec/components/all-buttons/ 320:same
+chromium /material-x/spec/components/app-bars/ 320:same
+chromium /material-x/spec/components/badges/ 320:same
+chromium /material-x/spec/components/bottom-sheets/ 320:same
+chromium /material-x/spec/components/button-groups/ 320:same
+chromium /material-x/spec/components/buttons/ 320:same
+chromium /material-x/spec/components/cards/ 320:same
+chromium /material-x/spec/components/carousel/ 320:same
+chromium /material-x/spec/components/checkbox/ 320:same
+chromium /material-x/spec/components/chips/ 320:same
+chromium /material-x/spec/components/date-pickers/ 320:same
+chromium /material-x/spec/components/dialogs/ 320:same
+chromium /material-x/spec/components/divider/ 320:same
+chromium /material-x/spec/components/extended-fab/ 320:same
+chromium /material-x/spec/components/fab-menu/ 320:same
+chromium /material-x/spec/components/floating-action-button/ 320:same
+chromium /material-x/spec/components/icon-buttons/ 320:same
+chromium /material-x/spec/components/ 320:same
+chromium /material-x/spec/components/lists/ 320:same
+chromium /material-x/spec/components/loading-indicator/ 320:same
+chromium /material-x/spec/components/menus/ 320:same
+chromium /material-x/spec/components/navigation-bar/ 320:same
+chromium /material-x/spec/components/navigation-rail/ 320:same
+chromium /material-x/spec/components/progress-indicators/ 320:same
+chromium /material-x/spec/components/radio-button/ 320:same
+chromium /material-x/spec/components/scroll-fields/ 320:same
+chromium /material-x/spec/components/search/ 320:same
+chromium /material-x/spec/components/side-sheets/ 320:same
+chromium /material-x/spec/components/sliders/ 320:same
+chromium /material-x/spec/components/snackbar/ 320:same
+chromium /material-x/spec/components/split-button/ 320:same
+chromium /material-x/spec/components/switch/ 320:same
+chromium /material-x/spec/components/tabs/ 320:same
+chromium /material-x/spec/components/text-fields/ 320:same
+chromium /material-x/spec/components/time-pickers/ 320:same
+chromium /material-x/spec/components/toolbars/ 320:same
+chromium /material-x/spec/components/tooltips/ 320:same
+chromium /material-x/spec/foundations/building-for-all/ 320:same
+chromium /material-x/spec/foundations/content-design/alt-text/ 320:same
+chromium /material-x/spec/foundations/content-design/global-writing/ 320:same
+chromium /material-x/spec/foundations/content-design/notifications/ 320:same
+chromium /material-x/spec/foundations/content-design/overview/ 320:same
+chromium /material-x/spec/foundations/content-design/style-guide/ 320:same
+chromium /material-x/spec/foundations/customization/ 320:same
+chromium /material-x/spec/foundations/design-tokens/ 320:same
+chromium /material-x/spec/foundations/designing/ 320:same
+chromium /material-x/spec/foundations/desktop/ 320:same
+chromium /material-x/spec/foundations/glossary/ 320:same
+chromium /material-x/spec/foundations/ 320:same
+chromium /material-x/spec/foundations/interaction/gestures/ 320:same
+chromium /material-x/spec/foundations/interaction/inputs/ 320:same
+chromium /material-x/spec/foundations/interaction/selection/ 320:same
+chromium /material-x/spec/foundations/interaction/states/ 320:same
+chromium /material-x/spec/foundations/layout/bidirectionality-rtl/ 320:same
+chromium /material-x/spec/foundations/layout/breakpoints/ 320:same
+chromium /material-x/spec/foundations/layout/canonical-examples/ 320:same
+chromium /material-x/spec/foundations/layout/grids-spacing/ 320:same
+chromium /material-x/spec/foundations/layout/layout-overview/ 320:same
+chromium /material-x/spec/foundations/layout/scaffold/ 320:same
+chromium /material-x/spec/foundations/overview/ 320:same
+chromium /material-x/spec/foundations/usability/ 320:same
+chromium /material-x/spec/foundations/watches/ 320:same
+chromium /material-x/spec/foundations/writing/ 320:same
+chromium /material-x/spec/foundations/xr/components/ 320:same
+chromium /material-x/spec/foundations/xr/design/ 320:same
+chromium /material-x/spec/ 320:same
+chromium /material-x/spec/styles/color/advanced/ 320:same
+chromium /material-x/spec/styles/color/choosing-a-scheme/ 320:same
+chromium /material-x/spec/styles/color/dynamic/ 320:same
+chromium /material-x/spec/styles/color/resources/ 320:same
+chromium /material-x/spec/styles/color/roles/ 320:same
+chromium /material-x/spec/styles/color/static/ 320:same
+chromium /material-x/spec/styles/color/system/ 320:same
+chromium /material-x/spec/styles/elevation/ 320:same
+chromium /material-x/spec/styles/icons/ 320:same
+chromium /material-x/spec/styles/ 320:same
+chromium /material-x/spec/styles/motion/overview/ 320:same
+chromium /material-x/spec/styles/shape/ 320:same
+chromium /material-x/spec/styles/spacing/ 320:same
+chromium /material-x/spec/styles/typography/ 320:same
+chromium /roadmap/ 320:same
+chromium 118 pages read
