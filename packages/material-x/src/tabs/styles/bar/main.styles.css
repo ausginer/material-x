@@ -33,33 +33,44 @@
   --_flex: none;
 }
 
+.divider {
+  display: none;
+}
+
 /*
  * Forced colors remove the divider's image, so the divider is a box of its own
  * in a system color, and the bar's background is forced as any element's. A
  * border of the bar would be outside its padding box, where a scrollable bar
- * clips the tabs' targets.
+ * clips the tabs' targets. The box is an element, because a page can style a
+ * pseudo-element of the part `bar`, and its styles would mix with the
+ * divider's.
  */
 @media (forced-colors: active) {
+  /* It places the divider whatever `position` the page gives the bar. */
   .bar {
-    position: relative;
+    contain: layout;
+  }
 
-    /* A border image, because it can reach beyond its box and gives the bar
-     * nothing to scroll. Firefox draws one only outside forced colors. The box
-     * takes no press from the tabs' targets. */
-    &::after {
-      content: '';
-      position: absolute;
-      inset: auto 0 0;
-      block-size: var(--_divider-thickness);
-      border-image: linear-gradient(CanvasText 0 0) fill 0;
-      forced-color-adjust: none;
-      pointer-events: none;
-    }
+  /* The size covers the room that the bar leaves for the divider. The border
+   * is inside it, and keeps the box at least one pixel of the screen thick
+   * under a CSS `zoom` below 1. The image fills both, because it can reach
+   * beyond its box and gives the bar nothing to scroll. Firefox draws one only
+   * outside forced colors. The box takes no press from the tabs' targets. */
+  .divider {
+    display: block;
+    position: absolute;
+    inset: auto 0 0;
+    box-sizing: border-box;
+    block-size: var(--_divider-thickness);
+    border-block-end: var(--_divider-thickness) solid;
+    border-image: linear-gradient(CanvasText 0 0) fill 0 / 0;
+    forced-color-adjust: none;
+    pointer-events: none;
   }
 
   /* The box scrolls with the tabs, so its image reaches past any scroll
    * position at both ends. The bar clips it. */
-  :host([layout='scrollable']) .bar::after {
+  :host([layout='scrollable']) .divider {
     border-image-outset: 0 100000px;
   }
 }
