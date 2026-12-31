@@ -23,9 +23,20 @@
 
 /* The value's text. A value longer than the field is cut with an ellipsis. */
 .input {
+  /* One line, which gives the row a its height. */
+  grid-area: I;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
+}
+
+/* The leading icon and the arrow stand in the middle of the band and the
+ * value's line. */
+.lead {
+  grid-row: b / a;
+  align-self: center;
+  min-block-size: 1em;
+  margin-block: calc((var(--_field-height) - 1em) / 2);
 }
 
 /* The supporting text is alone in its row, so its part is the row's box and has
@@ -56,7 +67,8 @@
 :host::after {
   content: '';
   pointer-events: none;
-  grid-area: T;
+  grid-area: b / T / a / T;
+  align-self: center;
   inline-size: var(
     --md-text-field-trailing-icon-size,
     var(--_trailing-icon-size)

@@ -252,13 +252,18 @@ export function renderRaisedLabel(populated: string): string {
   const conditions = [':host(:focus-within)', populated];
 
   /*
-   * The label scales from its bottom edge, so its line box ends at its resting
-   * bottom plus the translation, and is its resting line height scaled. The
-   * translation centres that box in the band of the populated line height,
-   * which starts at the filled padding (#162):
+   * The label scales around its middle, so the translation is the distance
+   * from the middle at rest to the middle of the band of the populated line
+   * height, which starts at the filled padding (#162):
    *
-   *   padding + (populated line height + scale × line height) / 2
-   *     − (margin + line height)
+   *   padding + populated line height / 2 − placement height / 2
+   *
+   * Where a phone's browser enlarges the text, the input's line grows, and the
+   * distance grows by half of that. No length has that growth, but a percentage
+   * is of the label's enlarged height. So the formula subtracts 50% and adds
+   * half of the label's line height, which cancel each other at the text's own
+   * size. It is exact while the input's line height is the label's, as in the
+   * tokens.
    *
    * TODO: restore after https://bugzilla.mozilla.org/show_bug.cgi?id=1827404
    * is closed.
@@ -277,10 +282,9 @@ ${selectParts(conditions, '.label :has-slotted')} {
       var(--_filled-padding-block-start) +
         (
           var(--_label-text-populated-line-height) +
-            var(--_label-text-populated-scale) *
-            var(--_label-text-line-height)
+            var(--_label-text-line-height) - var(--_placement-height)
         ) /
-        2 - var(--_label-margin-block) - var(--_label-text-line-height)
+        2 - 50%
     );
   scale: var(--_label-text-populated-scale);
 }`;
@@ -317,6 +321,9 @@ export function renderRaisedOutlinedLabel(
    *                             | leading icon.
    *
    * `translate` is physical, so in right-to-left text x has the opposite sign.
+   *
+   * The label's middle goes from the middle of the placement height to the top
+   * edge, with a percentage as in `renderRaisedLabel()`.
    */
   return `
 ${focused},
@@ -336,6 +343,6 @@ ${selectParts([focused, populated], '.label :has-slotted')} {
             var(--_leading-icon-gap, 0px)
         )
     )
-    calc(-1 * (var(--_placement-height) / 2) - var(--_outline-width-max));
+    calc((var(--_label-text-line-height) - var(--_placement-height)) / 2 - 50%);
 }`;
 }

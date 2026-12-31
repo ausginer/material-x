@@ -1,0 +1,39 @@
+// Does the repair of #1347 move or redraw a field at the text's own size, and what does it do at 130% and 200%?
+// Run from a copy in packages/material-x, with a bundle of the entries before and after the repair in S (before.js, after.js):
+// ENG=<engine> BUILDS=before,after node compare.mts. It writes the boxes and the images of each case to S/cmp-<engine>.json.
+import { chromium, firefox, webkit } from 'playwright';
+import { readFile, writeFile, mkdir } from 'node:fs/promises';
+const S='<scratch>';
+const engine = process.env.ENG ?? 'chromium';
+const font=(await readFile('tests/support/fonts/material-symbols-subset.ttf')).toString('base64');
+const rob=(await readFile('<repository>/node_modules/@fontsource/roboto/files/roboto-latin-400-normal.woff2')).toString('base64');
+const cases:[string,string][]=[];
+const L='<span slot="label">Name</span>',SU='<span slot="support">Support</span>',C='<span slot="counter">4/20</span>';
+const I=(s:string)=>'<mx-icon slot="'+s+'">archive</mx-icon>';
+const O='<mx-option value="Text">Text</mx-option>';
+const styles:Record<string,string>={plain:'',d40:'--md-text-field-container-height:40px','d48 l20':'--md-text-field-container-height:48px;--md-text-field-input-line-height:20px',h72:'--md-text-field-container-height:72px',h120:'--md-text-field-container-height:120px',lh30:'--md-text-field-input-line-height:30px','host 100':'block-size:100px','host 48':'block-size:48px','min 100':'min-block-size:100px',gap20:'--md-text-field-supporting-text-row-gap:20px', ic40:'--md-text-field-leading-icon-size:40px;--md-text-field-trailing-icon-size:32px'};
+for (const tag of ['mx-text-field','mx-multiline-text-field','mx-select']) for (const o of ['','outlined']) for (const [sn,st] of Object.entries(styles)) for (const [cn,inner,val] of [['value',L+SU+C,1],['rest',L,0],['nolabel',I('lead'),1],['icons',L+I('lead')+I('trail')+'<span slot="prefix">$</span><span slot="suffix">kg</span>'+SU,1],['icons rest',L+I('lead')+I('trail'),0],['big trail',L+'<mx-icon-button slot="trail" aria-label="x"><mx-icon>archive</mx-icon></mx-icon-button>'+'<svg slot="lead" width="20" height="20"><rect width="20" height="20"/></svg>',1]] as [string,string,number][]) for (const dir of sn==='plain'?['ltr','rtl']:['ltr']) for (const two of tag.includes('multi')&&val?[0,1]:[0])
+ cases.push([[tag,o||'filled',sn,cn,dir,two?'2 lines':''].join(' | '),'<'+tag+' '+o+' dir="'+dir+'"'+(val?' value="'+(two?'One&#10;Two':'Text')+'"':'')+' style="inline-size:260px;'+st+'">'+inner+(tag==='mx-select'?O:'')+'</'+tag+'>']);
+const b=await ({chromium,firefox,webkit} as any)[engine].launch();
+const out:any={};
+for (const build of (process.env.BUILDS??'before,after').split(',')) {
+ const ctx=await b.newContext({viewport:{width:412,height:900},deviceScaleFactor:1,...(engine==='chromium'?{isMobile:true,hasTouch:true}:{}),reducedMotion:'reduce'});
+ const p=await ctx.newPage();
+ p.on('pageerror',(e:any)=>console.log('ERR',e.message));
+ await p.setContent('<!doctype html><meta name=viewport content="width=device-width"><style>@font-face{font-family:"Material Symbols Outlined";src:url(data:font/ttf;base64,'+font+')}@font-face{font-family:Roboto;src:url(data:font/woff2;base64,'+rob+')}:root{--md-ref-typeface-plain:Roboto;--md-ref-typeface-brand:Roboto}body{font-family:Roboto;margin:16px}.c{margin-block-end:16px;padding-block-start:12px;display:flow-root}</style><style id=z></style><body>'+cases.map(c=>'<div class=c>'+c[1]+'</div>').join(''));
+ await p.evaluate(()=>{document.querySelectorAll('mx-text-field,mx-multiline-text-field,mx-select').forEach((e:any)=>e.style.setProperty('--md-text-field-focus-duration','0s'))});
+ await p.addScriptTag({type:'module',content:await readFile(S+'/'+build+'.js','utf8')});
+ await p.evaluate(()=>document.fonts.load('24px "Material Symbols Outlined"')); await p.evaluate(()=>document.fonts.load('16px Roboto'));
+ await p.waitForTimeout(800);
+ for (const k of engine==='chromium'?[100,130,200]:[100]) {
+  await p.evaluate((k:any)=>{document.querySelector('#z')!.textContent='html{-webkit-text-size-adjust:'+k+'%;text-size-adjust:'+k+'%}'},k); await p.waitForTimeout(700);
+  out[build+k]=await p.evaluate(()=>[...document.querySelectorAll('.c')].map((c:any)=>{const h=c.firstElementChild,r=h.shadowRoot,H=h.getBoundingClientRect();const y=(e:any)=>{if(!e)return null;const q=e.getBoundingClientRect();return [q.top-H.top,q.bottom-H.top,q.left-H.left,q.right-H.left].map(v=>Math.round(v*10)/10)};
+   if(!r.querySelector('.arrow-probe')&&h.localName==='mx-select'){const s=new CSSStyleSheet();s.replaceSync(':host::after{anchor-name:--arrow}.arrow-probe{position:absolute;visibility:hidden;top:anchor(--arrow top);bottom:anchor(--arrow bottom);left:anchor(--arrow left);right:anchor(--arrow right)}');r.adoptedStyleSheets.push(s);const d=document.createElement('div');d.className='arrow-probe';r.append(d)}
+   return {host:[H.width,H.height],box:y(r.querySelector('.notched-outline')),input:y(r.querySelector('.input')),label:h.querySelector('[slot=label]')?y(r.querySelector('.label slot')):null,lead:y(h.querySelector('[slot=lead]')),trail:y(h.querySelector('[slot=trail]:not(mx-select *)')),leadpart:y(r.querySelector('.lead')),prefix:y(h.querySelector('[slot=prefix]')),suffix:y(h.querySelector('[slot=suffix]')),support:y(h.querySelector('[slot=support]')),arrow:h.localName==='mx-select'?y(r.querySelector('.arrow-probe')):null}}));
+  if(k===100||process.env.SHOTS){const N=20;await mkdir(S+'/shots',{recursive:true});for(let i=0;i<cases.length;i++){ if(k!==100&&!cases[i][0].includes('| plain |'))continue; const s=await p.locator('.c').nth(i).screenshot({path:k!==100?S+'/shots/'+build+k+'-'+cases[i][0].replaceAll(/[ |]+/g,'_')+'.png':undefined}); (out['px'+build]??={})[(k===100?'':k+' ')+i]=s.toString('base64');}}
+ }
+ await ctx.close();
+}
+await b.close();
+await writeFile(S+'/cmp-'+engine+'.json',JSON.stringify({cases,out}));
+console.log('done',cases.length);
