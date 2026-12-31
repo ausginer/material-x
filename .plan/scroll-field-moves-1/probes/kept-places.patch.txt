@@ -1,0 +1,190 @@
+--- useScrolling.ts
++++ useScrolling.ts
+@@ -134,6 +134,9 @@
+   // How many places there are, and the index that the first one has.
+   let places = 1;
+   let base = 0;
++  let first = 0;
++  let isKept = false;
++  let isStill = true;
+   // The place in the middle, the one of the chosen row, which is ahead of it on
+   // the field's own way, and the one where the last movement ended.
+   let middle = 0;
+@@ -177,7 +180,7 @@
+   const { reach, rowHeight, placeOf, draw, redraw } = createCells(
+     scroller,
+     (place) =>
+-      place < 0 || place >= places ? null : rows.text(indexAt(place)),
++      place < first || place >= places ? null : rows.text(indexAt(place)),
+   );
+   const hasPosition = () => isPlaced && scroller.clientHeight > 0;
+   // `?? 1` may be removed once `currentCSSZoom` is widely available. WebKit
+@@ -190,7 +193,7 @@
+   const placeAt = (distance: number) =>
+     clamp(
+       Math.round((scroller.scrollTop + distance) / rowHeight()),
+-      0,
++      first,
+       places - 1,
+     );
+   const distanceTo = (place: number) =>
+@@ -237,6 +240,8 @@
+       : clamp(at - wanted, 0, rows.count - places);
+     middle = at - base;
+     chosen = middle;
++    first = 0;
++    isKept = false;
+ 
+     scroller.style.setProperty('--_places', String(places));
+     scroller.style.setProperty('--_middle', String(middle));
+@@ -311,35 +316,18 @@
+    * that the scrolling has reached, and lets the scrolling go on. When the
+    * list's start has moved, the scroll position moves with it.
+    */
+-  const relay = (wanted?: number) => {
+-    // Read before the container has another height, which can move it.
+-    const position = scroller.scrollTop;
+-    const ahead = chosen - middle;
+-    const reached = middle;
+-    lay(index - ahead, wanted);
+-    chosen = middle + ahead;
+-    const shift = middle - reached;
+-
+-    if (shift) {
+-      const way = shift * rowHeight();
+-      top += way;
+-      turn &&= {
+-        ...turn,
+-        start: turn.start + shift,
+-        asked: turn.asked + way,
+-      };
+-      step = undefined;
+-      scroller.scrollTo({ top: position + way, behavior: 'instant' });
+-
+-      if (destination !== null) {
+-        destination = chosen;
+-        goOnOwnWay();
+-      }
+-    }
++  const relay = () => {
++    base = index - chosen;
++    places = rows.isLooping ? MAX_PLACES : Math.min(rows.count - base, MAX_PLACES);
++    first = rows.isLooping ? 0 : Math.max(0, -base);
++    isKept = true;
++    scroller.style.setProperty('--_places', String(places));
++    redraw(middle);
+   };
+ 
+   /** Scrolls to a place and chooses its row. */
+   const travel = (next: number) => {
++    isStill = false;
+     if (hold === 'until-rest') {
+       // The older scroll would take a smooth one along.
+       take(next);
+@@ -400,12 +388,12 @@
+           ? Math.ceil((Math.max(asked, scroller.scrollTop) - 1) / rowHeight())
+           : Math.floor((Math.min(asked, scroller.scrollTop) + 1) / rowHeight());
+ 
+-      return clamp(next, 0, places - 1);
++      return clamp(next, first, places - 1);
+     }
+ 
+     // No step that the browser scrolled by is without an effect.
+     return closest === start && distanceTo(start) >= 1
+-      ? clamp(start + Math.sign(delta), 0, places - 1)
++      ? clamp(start + Math.sign(delta), first, places - 1)
+       : closest;
+   };
+   /** Goes to a row, or ends the movement on the one in the middle. */
+@@ -435,6 +423,7 @@
+     // near and the list's may not be.
+     if (
+       (destination !== null && distanceTo(destination) >= 1) ||
++      isKept ||
+       (places === MAX_PLACES &&
+         Math.abs(middle - MAX_PLACES / 2) > MAX_PLACES / 4)
+     ) {
+@@ -444,6 +433,7 @@
+     destination = null;
+     turn = undefined;
+     rested = middle;
++    isStill = true;
+     report();
+   };
+   const wait = () => {
+@@ -467,7 +457,10 @@
+     let next = current() + delta;
+     const last = clamp(next - middle, -reach, reach);
+ 
+-    if (last !== next - middle) {
++    if (isKept && (next < first || next >= places || next < 0)) {
++      place(indexAt(destination ?? middle));
++      next = middle + delta;
++    } else if (last !== next - middle) {
+       // Farther than the cells reach: the field scrolls the last part of the
+       // way.
+       place(indexAt(next - last));
+@@ -521,6 +514,7 @@
+     }
+ 
+     dropPrevented();
++    isStill = false;
+ 
+     const now = performance.now();
+     const previous = way;
+@@ -532,6 +526,12 @@
+     draw(middle);
+     wait();
+ 
++    if (first && scroller.scrollTop < first * rowHeight() - 1) {
++      take(first);
++      present();
++      return;
++    }
++
+     if (destination !== null) {
+       const left = distanceTo(destination);
+       nearest = Math.min(nearest, left);
+@@ -600,6 +600,7 @@
+       }
+ 
+       hold = null;
++      isStill = false;
+       dropPrevented();
+       step = { event, turn, destination };
+ 
+@@ -627,7 +628,7 @@
+ 
+       turn = {
+         start,
+-        asked: clamp(from + delta, 0, (places - 1) * height),
++        asked: clamp(from + delta, first * height, (places - 1) * height),
+         delta,
+         isOnOwnWay: destination !== null || turn?.isOnOwnWay === true,
+         isFromOwnWay: destination !== null || turn?.isFromOwnWay === true,
+@@ -648,6 +649,7 @@
+     () => {
+       dropPrevented();
+       hold = null;
++      isStill = false;
+       isTouched = true;
+       turn = undefined;
+       step = undefined;
+@@ -717,15 +719,13 @@
+         return;
+       }
+ 
+-      const isGoingOn = isKept && isPlaced && !followZoom() && !hold;
+-      // A list that begins or ends to loop has other places.
+-      const wanted = nextRows.isLooping === rows.isLooping ? middle : undefined;
++      const isGoingOn = isKept && isPlaced && !followZoom() && !hold && !isStill;
+       rows = nextRows;
+       index = nextIndex;
+       isMoved &&= isKept;
+ 
+       if (isGoingOn) {
+-        relay(wanted);
++        relay();
+       } else if (isPlaced) {
+         present();
+       } else {
