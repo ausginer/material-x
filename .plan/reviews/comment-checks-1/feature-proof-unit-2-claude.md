@@ -1,5 +1,7 @@
 # Feature proof of the three checks (#1298 unit 2, #1333)
 
+**The [recheck at `9723f53a5`](#recheck-of-the-repair-at-9723f53a5) accepts the unit.** What comes before it is the review of `76eb9a3ed`.
+
 **Verdict at `76eb9a3ed`: not accepted yet. One finding is to repair before the merge.** `reviewer-1` (tier B): in a `js` example, only the first name on the fence's line gets its type, so mistakes on the others pass. The example of `mx-rich-tooltip` is one of them today. `reviewer-2` to `reviewer-4` are tier C. Everything else that properties 3 to 5 ask for holds, and `verify` passes on this head.
 
 **Read at** `76eb9a3ed`, against the merge base `62552e821`. **Contract:** [`repo:RD-286`](../../decisions/RD-286.md) properties 3 to 5, and the [plan](../../comment-checks-1/comment-checks-plan.md)'s unit 2. The implementer's [readings](../../comment-checks-1/checks/unit-2.md) were tested as claims.
@@ -100,3 +102,52 @@ packages/tproc/src/store/schema.ts | ManifestTable.tokenSetNames | 12 -> 9 words
 - **No run in Chromium, Firefox or WebKit was owed or made.** The four files are Node tests, and the changed sources of the components differ only in comments. The mutator's output names Chromium because its file has to name an engine.
 - **`verify` [run 52848552069](https://github.com/ausginer/material-x/actions/runs/52848552069) passes on `76eb9a3ed`.** Its `static` job runs the full `lint`, `typecheck` and `typecheck-declarations`, so the lint that the implementer ran before the merge of `main` is repeated on this head.
 - **Baselines:** the unit draws nothing, so there is no proposal.
+
+## Recheck of the repair, at `9723f53a5`
+
+**Verdict: accepted.** `reviewer-1` to `reviewer-4` and #1334 are closed, and `verify` passes on this head. Two new findings, `reviewer-5` and `reviewer-6`, are tier C, and neither holds the merge.
+
+**Read at** `9723f53a5`, 2026-12-30, against `e638dcc2a`. **Scope:** the whole diff of the repair, against `RD-286` properties 3 to 5 and [#1334](https://github.com/ausginer/material-x/issues/1334) r0, and the implementer's [record](../../comment-checks-1/checks/unit-2.md#the-repair-after-the-review), tested as claims. The [readings](checks/unit-2-recheck-readings.txt) and the [fixtures](probes/unit-2-recheck.mts.txt) are this review's.
+
+| Finding | Reading |
+| --- | --- |
+| `reviewer-1` | Closed. In a `js` list, a misspelled member and a missing type fail at each place, and a wrong type at the first and the last. Types with commas of their own are read right. One mistake on each of `action`, `tooltip` and `dialog` in `mx-rich-tooltip`'s example gives three errors, each at its line. |
+| `reviewer-2` | Closed. The limit of 60 s holds for all 30 rows of the file: with 50 ms in its place, all 30 fail. No row timed out in this recheck, with a load average of up to 43. |
+| `reviewer-3` | Closed. `#121212` and `#333333` pass, and `#1298` and `#12` are still reported. The script's text on the shorter colors is `reviewer-5`. |
+| `reviewer-4` | Closed, with one case left, which the review accepts. See below. |
+| #1334 | Closed by its own witness: all 42 rows pass in both runs, and 19 fail in each with the helper of `e638dcc2a`. `reviewer-6` is on the issue's text. |
+
+**The case left of `reviewer-4`.** A default export is in scope under the name of its declaration, and not under the name that the module imports it by. It is a little wider than the record says: `import Spring from './b.ts'` with `export { Spring as default }` is one too, when `b.ts` declares its default with another name or with none. The review agrees to leave it. No source of `packages/` exports a default through `as default` or `export { default }`, also after the trial merge below. An example that meets it fails with _"Cannot find name"_ at its line, so nothing wrong passes, and an import in the example is a way out. Property 3 doesn't say under which name a default is in scope, so the plan needs no change.
+
+### New findings
+
+#### reviewer-5 (C): the comment on `POINTER` says that `#000` is reported, and it isn't
+
+- **Current behavior.** The JSDoc in `declaration-comments.ts` says _"A color of three or four digits alone, such as `#333`, is reported as an issue."_ `#000` and `#0123` pass, because an issue's number doesn't start with a zero.
+- **Why it is a problem.** `#000` is the most usual color of that form, and the sentence is wrong for it. It misleads only a person who changes the pattern, and nothing fails because of it.
+- **Required property.** The sentence is true of a color that starts with a zero.
+
+#### reviewer-6 (C), on the text of #1334: its property is wider than its witness
+
+- **Current behavior.** Property 1 says that a row's result doesn't depend on `PATH`. With no `node` on `PATH`, and Vitest started by `node`'s full path, 19 of the 42 rows fail with _"exit status: 127"_: `tsgolint.js` starts with `#!/usr/bin/env node`.
+- **How much it reaches.** No run of the repository is known to start this way, and the failure is loud. The issue's two witness runs pass, and its evidence names the way that the repair took.
+- **Required property.** The issue's property excepts `node` itself. The code needs no change for it.
+
+### The `comments` agent
+
+It ran on `claude-opus-5-6`, for 57 seconds and 55,569 tokens. It read whole `declaration-comments.ts`, `jsdoc-examples.ts` and `support/lint.ts`, and in part the two test files. Its growth report: `No JSDoc of an exported declaration or its member changed.` It found no lost condition, and the diff shows none: the repair removes no sentence.
+
+**It has one finding, on the sentence of `reviewer-5`,** in two parts. The part that the sentence is false for a color with a zero first is confirmed, and is `reviewer-5`. The other part is that the sentence names nothing that the reader does. That isn't a finding of this review: `reviewer-3` asked that the text say which colors fail, and it tells a maintainer that the report on `#333` is known.
+
+### Mutations, engines, CI and `main`
+
+- **All 36 mutations were run by the reviewer at `9723f53a5`,** and none is read from the implementer's record. Each comes out as predicted ([output](checks/unit-2-recheck-mutations.txt)), so the 32 that he didn't repeat on his last code hold there too. The two of `.oxlintrc.json` now run in the mutator's copy, started without `tsgolint` on `PATH`. The 91 unmutated rows pass.
+- **No run in Chromium, Firefox or WebKit was owed or made.** The four files are Node tests, and the repair changes no source of a package.
+- **`verify` [run 52860947078](https://github.com/ausginer/material-x/actions/runs/52860947078) passes on `9723f53a5`,** with `static`, `windows` and `chromium`.
+- **`main` has moved, and the unit still holds on it.** In a trial merge of `3e21ccba5`, which has no conflict, `typecheck` and `typecheck-declarations` pass with the two checks in them, and so do the 91 rows. `oxlint` passes on `material-x`, `core`, the plugin and `.scripts/`. The full `lint` on the merge is the merge queue's.
+- **Baselines:** the unit draws nothing, so there is no proposal.
+
+### Not covered
+
+- The parts of the unit that the repair doesn't change, except through the mutations and the trial merge.
+- A dispatched run of `mutations.yml`, which #1334 doesn't read either.
