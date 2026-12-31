@@ -650,7 +650,7 @@
    * the page. The swatches keep a line of their own, so the wider window
    * doesn't have more lines.
    */
-  .recolor .seeds {
+  .recolor site-seeds {
     flex-basis: 100%;
   }
 }
