@@ -1,0 +1,610 @@
+Where the content of the slots lead and trail stands, before the repair of #1400 and with the trial of its plan, at cbfb0121e.
+By probes/places.browser.test.ts.txt, which runs as a file in packages/material-x/tests/text-field/.
+
+Each line is a case, then the reading before, then the one of the trial, or "the same".
+All numbers are in px from the top of the field. "container" and "content" are the top and the bottom of a box, and "middle" is the middle of the content.
+"value" is the top of the value's line, and "other icon" is the middle of an mx-icon in the other slot.
+The styles: "container N" is --md-text-field-container-height, "icon size 40" is the size of the leading and the trailing icon.
+
+Chromium. Firefox and WebKit have the same readings in each of the 400 cases at 100%, before and with the trial. Only Chromium enlarges the text.
+
+100% | mx-multiline-text-field | filled | label | block-size 100 | lead | box 20 | container 0..100, content 16..36, middle 26, value 24, other icon 28 | container 0..100, content 18..38, middle 28, value 24, other icon 28
+100% | mx-multiline-text-field | filled | label | block-size 100 | lead | box 56 | container 0..100, content 16..72, middle 44, value 24, other icon 28 | container 0..100, content 0..56, middle 28, value 24, other icon 28
+100% | mx-multiline-text-field | filled | label | block-size 100 | lead | box 72 | container 0..104, content 16..88, middle 52, value 24, other icon 28 | container 0..100, content 0..72, middle 36, value 24, other icon 28
+100% | mx-multiline-text-field | filled | label | block-size 100 | lead | button | container 0..100, content 16..56, middle 36, value 24, other icon 28 | container 0..100, content 8..48, middle 28, value 24, other icon 28
+100% | mx-multiline-text-field | filled | label | block-size 100 | lead | icon | container 0..100, content 16..40, middle 28, value 24, other icon 28 | the same
+100% | mx-multiline-text-field | filled | label | block-size 100 | trail | box 20 | container 0..100, content 16..36, middle 26, value 24, other icon 28 | container 0..100, content 18..38, middle 28, value 24, other icon 28
+100% | mx-multiline-text-field | filled | label | block-size 100 | trail | box 56 | container 0..100, content 16..72, middle 44, value 24, other icon 28 | container 0..100, content 0..56, middle 28, value 24, other icon 28
+100% | mx-multiline-text-field | filled | label | block-size 100 | trail | box 72 | container 0..104, content 16..88, middle 52, value 24, other icon 28 | container 0..100, content 0..72, middle 36, value 24, other icon 28
+100% | mx-multiline-text-field | filled | label | block-size 100 | trail | button | container 0..100, content 16..56, middle 36, value 24, other icon 28 | container 0..100, content 8..48, middle 28, value 24, other icon 28
+100% | mx-multiline-text-field | filled | label | block-size 100 | trail | icon | container 0..100, content 16..40, middle 28, value 24, other icon 28 | the same
+100% | mx-multiline-text-field | filled | label | container 120 | lead | box 20 | container 0..120, content 16..36, middle 26, value 24, other icon 28 | container 0..120, content 18..38, middle 28, value 24, other icon 28
+100% | mx-multiline-text-field | filled | label | container 120 | lead | box 56 | container 0..152, content 16..72, middle 44, value 24, other icon 28 | container 0..120, content 0..56, middle 28, value 24, other icon 28
+100% | mx-multiline-text-field | filled | label | container 120 | lead | box 72 | container 0..168, content 16..88, middle 52, value 24, other icon 28 | container 0..120, content 0..72, middle 36, value 24, other icon 28
+100% | mx-multiline-text-field | filled | label | container 120 | lead | button | container 0..136, content 16..56, middle 36, value 24, other icon 28 | container 0..120, content 8..48, middle 28, value 24, other icon 28
+100% | mx-multiline-text-field | filled | label | container 120 | lead | icon | container 0..120, content 16..40, middle 28, value 24, other icon 28 | the same
+100% | mx-multiline-text-field | filled | label | container 120 | trail | box 20 | container 0..120, content 16..36, middle 26, value 24, other icon 28 | container 0..120, content 18..38, middle 28, value 24, other icon 28
+100% | mx-multiline-text-field | filled | label | container 120 | trail | box 56 | container 0..152, content 16..72, middle 44, value 24, other icon 28 | container 0..120, content 0..56, middle 28, value 24, other icon 28
+100% | mx-multiline-text-field | filled | label | container 120 | trail | box 72 | container 0..168, content 16..88, middle 52, value 24, other icon 28 | container 0..120, content 0..72, middle 36, value 24, other icon 28
+100% | mx-multiline-text-field | filled | label | container 120 | trail | button | container 0..136, content 16..56, middle 36, value 24, other icon 28 | container 0..120, content 8..48, middle 28, value 24, other icon 28
+100% | mx-multiline-text-field | filled | label | container 120 | trail | icon | container 0..120, content 16..40, middle 28, value 24, other icon 28 | the same
+100% | mx-multiline-text-field | filled | label | container 40 | lead | box 20 | container 0..40, content 8..28, middle 18, value 16, other icon 20 | container 0..40, content 10..30, middle 20, value 16, other icon 20
+100% | mx-multiline-text-field | filled | label | container 40 | lead | box 56 | container 0..72, content 8..64, middle 36, value 16, other icon 20 | container 0..56, content 0..56, middle 28, value 16, other icon 20
+100% | mx-multiline-text-field | filled | label | container 40 | lead | box 72 | container 0..88, content 8..80, middle 44, value 16, other icon 20 | container 0..72, content 0..72, middle 36, value 16, other icon 20
+100% | mx-multiline-text-field | filled | label | container 40 | lead | button | container 0..56, content 8..48, middle 28, value 16, other icon 20 | container 0..40, content 0..40, middle 20, value 16, other icon 20
+100% | mx-multiline-text-field | filled | label | container 40 | lead | icon | container 0..40, content 8..32, middle 20, value 16, other icon 20 | the same
+100% | mx-multiline-text-field | filled | label | container 40 | trail | box 20 | container 0..40, content 8..28, middle 18, value 16, other icon 20 | container 0..40, content 10..30, middle 20, value 16, other icon 20
+100% | mx-multiline-text-field | filled | label | container 40 | trail | box 56 | container 0..72, content 8..64, middle 36, value 16, other icon 20 | container 0..56, content 0..56, middle 28, value 16, other icon 20
+100% | mx-multiline-text-field | filled | label | container 40 | trail | box 72 | container 0..88, content 8..80, middle 44, value 16, other icon 20 | container 0..72, content 0..72, middle 36, value 16, other icon 20
+100% | mx-multiline-text-field | filled | label | container 40 | trail | button | container 0..56, content 8..48, middle 28, value 16, other icon 20 | container 0..40, content 0..40, middle 20, value 16, other icon 20
+100% | mx-multiline-text-field | filled | label | container 40 | trail | icon | container 0..40, content 8..32, middle 20, value 16, other icon 20 | the same
+100% | mx-multiline-text-field | filled | label | container 72 | lead | box 20 | container 0..72, content 16..36, middle 26, value 24, other icon 28 | container 0..72, content 18..38, middle 28, value 24, other icon 28
+100% | mx-multiline-text-field | filled | label | container 72 | lead | box 56 | container 0..104, content 16..72, middle 44, value 24, other icon 28 | container 0..72, content 0..56, middle 28, value 24, other icon 28
+100% | mx-multiline-text-field | filled | label | container 72 | lead | box 72 | container 0..120, content 16..88, middle 52, value 24, other icon 28 | container 0..72, content 0..72, middle 36, value 24, other icon 28
+100% | mx-multiline-text-field | filled | label | container 72 | lead | button | container 0..88, content 16..56, middle 36, value 24, other icon 28 | container 0..72, content 8..48, middle 28, value 24, other icon 28
+100% | mx-multiline-text-field | filled | label | container 72 | lead | icon | container 0..72, content 16..40, middle 28, value 24, other icon 28 | the same
+100% | mx-multiline-text-field | filled | label | container 72 | trail | box 20 | container 0..72, content 16..36, middle 26, value 24, other icon 28 | container 0..72, content 18..38, middle 28, value 24, other icon 28
+100% | mx-multiline-text-field | filled | label | container 72 | trail | box 56 | container 0..104, content 16..72, middle 44, value 24, other icon 28 | container 0..72, content 0..56, middle 28, value 24, other icon 28
+100% | mx-multiline-text-field | filled | label | container 72 | trail | box 72 | container 0..120, content 16..88, middle 52, value 24, other icon 28 | container 0..72, content 0..72, middle 36, value 24, other icon 28
+100% | mx-multiline-text-field | filled | label | container 72 | trail | button | container 0..88, content 16..56, middle 36, value 24, other icon 28 | container 0..72, content 8..48, middle 28, value 24, other icon 28
+100% | mx-multiline-text-field | filled | label | container 72 | trail | icon | container 0..72, content 16..40, middle 28, value 24, other icon 28 | the same
+100% | mx-multiline-text-field | filled | label | icon size 40 | lead | box 20 | container 0..56, content 8..28, middle 18, value 24, other icon 28 | container 0..56, content 18..38, middle 28, value 24, other icon 28
+100% | mx-multiline-text-field | filled | label | icon size 40 | lead | box 56 | container 0..72, content 8..64, middle 36, value 24, other icon 28 | container 0..56, content 0..56, middle 28, value 24, other icon 28
+100% | mx-multiline-text-field | filled | label | icon size 40 | lead | box 72 | container 0..88, content 8..80, middle 44, value 24, other icon 28 | container 0..72, content 0..72, middle 36, value 24, other icon 28
+100% | mx-multiline-text-field | filled | label | icon size 40 | lead | button | container 0..56, content 8..48, middle 28, value 24, other icon 28 | the same
+100% | mx-multiline-text-field | filled | label | icon size 40 | lead | icon | container 0..56, content 8..48, middle 28, value 24, other icon 28 | the same
+100% | mx-multiline-text-field | filled | label | icon size 40 | trail | box 20 | container 0..56, content 8..28, middle 18, value 24, other icon 28 | container 0..56, content 18..38, middle 28, value 24, other icon 28
+100% | mx-multiline-text-field | filled | label | icon size 40 | trail | box 56 | container 0..72, content 8..64, middle 36, value 24, other icon 28 | container 0..56, content 0..56, middle 28, value 24, other icon 28
+100% | mx-multiline-text-field | filled | label | icon size 40 | trail | box 72 | container 0..88, content 8..80, middle 44, value 24, other icon 28 | container 0..72, content 0..72, middle 36, value 24, other icon 28
+100% | mx-multiline-text-field | filled | label | icon size 40 | trail | button | container 0..56, content 8..48, middle 28, value 24, other icon 28 | the same
+100% | mx-multiline-text-field | filled | label | icon size 40 | trail | icon | container 0..56, content 8..48, middle 28, value 24, other icon 28 | the same
+100% | mx-multiline-text-field | filled | label | own | lead | box 20 | container 0..56, content 16..36, middle 26, value 24, other icon 28 | container 0..56, content 18..38, middle 28, value 24, other icon 28
+100% | mx-multiline-text-field | filled | label | own | lead | box 56 | container 0..88, content 16..72, middle 44, value 24, other icon 28 | container 0..56, content 0..56, middle 28, value 24, other icon 28
+100% | mx-multiline-text-field | filled | label | own | lead | box 72 | container 0..104, content 16..88, middle 52, value 24, other icon 28 | container 0..72, content 0..72, middle 36, value 24, other icon 28
+100% | mx-multiline-text-field | filled | label | own | lead | button | container 0..72, content 16..56, middle 36, value 24, other icon 28 | container 0..56, content 8..48, middle 28, value 24, other icon 28
+100% | mx-multiline-text-field | filled | label | own | lead | icon | container 0..56, content 16..40, middle 28, value 24, other icon 28 | the same
+100% | mx-multiline-text-field | filled | label | own | trail | box 20 | container 0..56, content 16..36, middle 26, value 24, other icon 28 | container 0..56, content 18..38, middle 28, value 24, other icon 28
+100% | mx-multiline-text-field | filled | label | own | trail | box 56 | container 0..88, content 16..72, middle 44, value 24, other icon 28 | container 0..56, content 0..56, middle 28, value 24, other icon 28
+100% | mx-multiline-text-field | filled | label | own | trail | box 72 | container 0..104, content 16..88, middle 52, value 24, other icon 28 | container 0..72, content 0..72, middle 36, value 24, other icon 28
+100% | mx-multiline-text-field | filled | label | own | trail | button | container 0..72, content 16..56, middle 36, value 24, other icon 28 | container 0..56, content 8..48, middle 28, value 24, other icon 28
+100% | mx-multiline-text-field | filled | label | own | trail | icon | container 0..56, content 16..40, middle 28, value 24, other icon 28 | the same
+100% | mx-multiline-text-field | filled | no label | container 72 | lead | box 20 | container 0..72, content 16..36, middle 26, value 16, other icon 28 | container 0..72, content 18..38, middle 28, value 16, other icon 28
+100% | mx-multiline-text-field | filled | no label | container 72 | lead | box 56 | container 0..104, content 16..72, middle 44, value 16, other icon 28 | container 0..72, content 0..56, middle 28, value 16, other icon 28
+100% | mx-multiline-text-field | filled | no label | container 72 | lead | box 72 | container 0..120, content 16..88, middle 52, value 16, other icon 28 | container 0..72, content 0..72, middle 36, value 16, other icon 28
+100% | mx-multiline-text-field | filled | no label | container 72 | lead | button | container 0..88, content 16..56, middle 36, value 16, other icon 28 | container 0..72, content 8..48, middle 28, value 16, other icon 28
+100% | mx-multiline-text-field | filled | no label | container 72 | lead | icon | container 0..72, content 16..40, middle 28, value 16, other icon 28 | the same
+100% | mx-multiline-text-field | filled | no label | container 72 | trail | box 20 | container 0..72, content 16..36, middle 26, value 16, other icon 28 | container 0..72, content 18..38, middle 28, value 16, other icon 28
+100% | mx-multiline-text-field | filled | no label | container 72 | trail | box 56 | container 0..104, content 16..72, middle 44, value 16, other icon 28 | container 0..72, content 0..56, middle 28, value 16, other icon 28
+100% | mx-multiline-text-field | filled | no label | container 72 | trail | box 72 | container 0..120, content 16..88, middle 52, value 16, other icon 28 | container 0..72, content 0..72, middle 36, value 16, other icon 28
+100% | mx-multiline-text-field | filled | no label | container 72 | trail | button | container 0..88, content 16..56, middle 36, value 16, other icon 28 | container 0..72, content 8..48, middle 28, value 16, other icon 28
+100% | mx-multiline-text-field | filled | no label | container 72 | trail | icon | container 0..72, content 16..40, middle 28, value 16, other icon 28 | the same
+100% | mx-multiline-text-field | filled | no label | own | lead | box 20 | container 0..56, content 16..36, middle 26, value 16, other icon 28 | container 0..56, content 18..38, middle 28, value 16, other icon 28
+100% | mx-multiline-text-field | filled | no label | own | lead | box 56 | container 0..88, content 16..72, middle 44, value 16, other icon 28 | container 0..56, content 0..56, middle 28, value 16, other icon 28
+100% | mx-multiline-text-field | filled | no label | own | lead | box 72 | container 0..104, content 16..88, middle 52, value 16, other icon 28 | container 0..72, content 0..72, middle 36, value 16, other icon 28
+100% | mx-multiline-text-field | filled | no label | own | lead | button | container 0..72, content 16..56, middle 36, value 16, other icon 28 | container 0..56, content 8..48, middle 28, value 16, other icon 28
+100% | mx-multiline-text-field | filled | no label | own | lead | icon | container 0..56, content 16..40, middle 28, value 16, other icon 28 | the same
+100% | mx-multiline-text-field | filled | no label | own | trail | box 20 | container 0..56, content 16..36, middle 26, value 16, other icon 28 | container 0..56, content 18..38, middle 28, value 16, other icon 28
+100% | mx-multiline-text-field | filled | no label | own | trail | box 56 | container 0..88, content 16..72, middle 44, value 16, other icon 28 | container 0..56, content 0..56, middle 28, value 16, other icon 28
+100% | mx-multiline-text-field | filled | no label | own | trail | box 72 | container 0..104, content 16..88, middle 52, value 16, other icon 28 | container 0..72, content 0..72, middle 36, value 16, other icon 28
+100% | mx-multiline-text-field | filled | no label | own | trail | button | container 0..72, content 16..56, middle 36, value 16, other icon 28 | container 0..56, content 8..48, middle 28, value 16, other icon 28
+100% | mx-multiline-text-field | filled | no label | own | trail | icon | container 0..56, content 16..40, middle 28, value 16, other icon 28 | the same
+100% | mx-multiline-text-field | outlined | label | block-size 100 | lead | box 20 | container 0..100, content 16..36, middle 26, value 16, other icon 28 | container 0..100, content 18..38, middle 28, value 16, other icon 28
+100% | mx-multiline-text-field | outlined | label | block-size 100 | lead | box 56 | container 0..100, content 16..72, middle 44, value 16, other icon 28 | container 0..100, content 0..56, middle 28, value 16, other icon 28
+100% | mx-multiline-text-field | outlined | label | block-size 100 | lead | box 72 | container 0..104, content 16..88, middle 52, value 16, other icon 28 | container 0..100, content 0..72, middle 36, value 16, other icon 28
+100% | mx-multiline-text-field | outlined | label | block-size 100 | lead | button | container 0..100, content 16..56, middle 36, value 16, other icon 28 | container 0..100, content 8..48, middle 28, value 16, other icon 28
+100% | mx-multiline-text-field | outlined | label | block-size 100 | lead | icon | container 0..100, content 16..40, middle 28, value 16, other icon 28 | the same
+100% | mx-multiline-text-field | outlined | label | block-size 100 | trail | box 20 | container 0..100, content 16..36, middle 26, value 16, other icon 28 | container 0..100, content 18..38, middle 28, value 16, other icon 28
+100% | mx-multiline-text-field | outlined | label | block-size 100 | trail | box 56 | container 0..100, content 16..72, middle 44, value 16, other icon 28 | container 0..100, content 0..56, middle 28, value 16, other icon 28
+100% | mx-multiline-text-field | outlined | label | block-size 100 | trail | box 72 | container 0..104, content 16..88, middle 52, value 16, other icon 28 | container 0..100, content 0..72, middle 36, value 16, other icon 28
+100% | mx-multiline-text-field | outlined | label | block-size 100 | trail | button | container 0..100, content 16..56, middle 36, value 16, other icon 28 | container 0..100, content 8..48, middle 28, value 16, other icon 28
+100% | mx-multiline-text-field | outlined | label | block-size 100 | trail | icon | container 0..100, content 16..40, middle 28, value 16, other icon 28 | the same
+100% | mx-multiline-text-field | outlined | label | container 120 | lead | box 20 | container 0..120, content 16..36, middle 26, value 16, other icon 28 | container 0..120, content 18..38, middle 28, value 16, other icon 28
+100% | mx-multiline-text-field | outlined | label | container 120 | lead | box 56 | container 0..152, content 16..72, middle 44, value 16, other icon 28 | container 0..120, content 0..56, middle 28, value 16, other icon 28
+100% | mx-multiline-text-field | outlined | label | container 120 | lead | box 72 | container 0..168, content 16..88, middle 52, value 16, other icon 28 | container 0..120, content 0..72, middle 36, value 16, other icon 28
+100% | mx-multiline-text-field | outlined | label | container 120 | lead | button | container 0..136, content 16..56, middle 36, value 16, other icon 28 | container 0..120, content 8..48, middle 28, value 16, other icon 28
+100% | mx-multiline-text-field | outlined | label | container 120 | lead | icon | container 0..120, content 16..40, middle 28, value 16, other icon 28 | the same
+100% | mx-multiline-text-field | outlined | label | container 120 | trail | box 20 | container 0..120, content 16..36, middle 26, value 16, other icon 28 | container 0..120, content 18..38, middle 28, value 16, other icon 28
+100% | mx-multiline-text-field | outlined | label | container 120 | trail | box 56 | container 0..152, content 16..72, middle 44, value 16, other icon 28 | container 0..120, content 0..56, middle 28, value 16, other icon 28
+100% | mx-multiline-text-field | outlined | label | container 120 | trail | box 72 | container 0..168, content 16..88, middle 52, value 16, other icon 28 | container 0..120, content 0..72, middle 36, value 16, other icon 28
+100% | mx-multiline-text-field | outlined | label | container 120 | trail | button | container 0..136, content 16..56, middle 36, value 16, other icon 28 | container 0..120, content 8..48, middle 28, value 16, other icon 28
+100% | mx-multiline-text-field | outlined | label | container 120 | trail | icon | container 0..120, content 16..40, middle 28, value 16, other icon 28 | the same
+100% | mx-multiline-text-field | outlined | label | container 40 | lead | box 20 | container 0..40, content 8..28, middle 18, value 8, other icon 20 | container 0..40, content 10..30, middle 20, value 8, other icon 20
+100% | mx-multiline-text-field | outlined | label | container 40 | lead | box 56 | container 0..72, content 8..64, middle 36, value 8, other icon 20 | container 0..56, content 0..56, middle 28, value 8, other icon 20
+100% | mx-multiline-text-field | outlined | label | container 40 | lead | box 72 | container 0..88, content 8..80, middle 44, value 8, other icon 20 | container 0..72, content 0..72, middle 36, value 8, other icon 20
+100% | mx-multiline-text-field | outlined | label | container 40 | lead | button | container 0..56, content 8..48, middle 28, value 8, other icon 20 | container 0..40, content 0..40, middle 20, value 8, other icon 20
+100% | mx-multiline-text-field | outlined | label | container 40 | lead | icon | container 0..40, content 8..32, middle 20, value 8, other icon 20 | the same
+100% | mx-multiline-text-field | outlined | label | container 40 | trail | box 20 | container 0..40, content 8..28, middle 18, value 8, other icon 20 | container 0..40, content 10..30, middle 20, value 8, other icon 20
+100% | mx-multiline-text-field | outlined | label | container 40 | trail | box 56 | container 0..72, content 8..64, middle 36, value 8, other icon 20 | container 0..56, content 0..56, middle 28, value 8, other icon 20
+100% | mx-multiline-text-field | outlined | label | container 40 | trail | box 72 | container 0..88, content 8..80, middle 44, value 8, other icon 20 | container 0..72, content 0..72, middle 36, value 8, other icon 20
+100% | mx-multiline-text-field | outlined | label | container 40 | trail | button | container 0..56, content 8..48, middle 28, value 8, other icon 20 | container 0..40, content 0..40, middle 20, value 8, other icon 20
+100% | mx-multiline-text-field | outlined | label | container 40 | trail | icon | container 0..40, content 8..32, middle 20, value 8, other icon 20 | the same
+100% | mx-multiline-text-field | outlined | label | container 72 | lead | box 20 | container 0..72, content 16..36, middle 26, value 16, other icon 28 | container 0..72, content 18..38, middle 28, value 16, other icon 28
+100% | mx-multiline-text-field | outlined | label | container 72 | lead | box 56 | container 0..104, content 16..72, middle 44, value 16, other icon 28 | container 0..72, content 0..56, middle 28, value 16, other icon 28
+100% | mx-multiline-text-field | outlined | label | container 72 | lead | box 72 | container 0..120, content 16..88, middle 52, value 16, other icon 28 | container 0..72, content 0..72, middle 36, value 16, other icon 28
+100% | mx-multiline-text-field | outlined | label | container 72 | lead | button | container 0..88, content 16..56, middle 36, value 16, other icon 28 | container 0..72, content 8..48, middle 28, value 16, other icon 28
+100% | mx-multiline-text-field | outlined | label | container 72 | lead | icon | container 0..72, content 16..40, middle 28, value 16, other icon 28 | the same
+100% | mx-multiline-text-field | outlined | label | container 72 | trail | box 20 | container 0..72, content 16..36, middle 26, value 16, other icon 28 | container 0..72, content 18..38, middle 28, value 16, other icon 28
+100% | mx-multiline-text-field | outlined | label | container 72 | trail | box 56 | container 0..104, content 16..72, middle 44, value 16, other icon 28 | container 0..72, content 0..56, middle 28, value 16, other icon 28
+100% | mx-multiline-text-field | outlined | label | container 72 | trail | box 72 | container 0..120, content 16..88, middle 52, value 16, other icon 28 | container 0..72, content 0..72, middle 36, value 16, other icon 28
+100% | mx-multiline-text-field | outlined | label | container 72 | trail | button | container 0..88, content 16..56, middle 36, value 16, other icon 28 | container 0..72, content 8..48, middle 28, value 16, other icon 28
+100% | mx-multiline-text-field | outlined | label | container 72 | trail | icon | container 0..72, content 16..40, middle 28, value 16, other icon 28 | the same
+100% | mx-multiline-text-field | outlined | label | icon size 40 | lead | box 20 | container 0..56, content 8..28, middle 18, value 16, other icon 28 | container 0..56, content 18..38, middle 28, value 16, other icon 28
+100% | mx-multiline-text-field | outlined | label | icon size 40 | lead | box 56 | container 0..72, content 8..64, middle 36, value 16, other icon 28 | container 0..56, content 0..56, middle 28, value 16, other icon 28
+100% | mx-multiline-text-field | outlined | label | icon size 40 | lead | box 72 | container 0..88, content 8..80, middle 44, value 16, other icon 28 | container 0..72, content 0..72, middle 36, value 16, other icon 28
+100% | mx-multiline-text-field | outlined | label | icon size 40 | lead | button | container 0..56, content 8..48, middle 28, value 16, other icon 28 | the same
+100% | mx-multiline-text-field | outlined | label | icon size 40 | lead | icon | container 0..56, content 8..48, middle 28, value 16, other icon 28 | the same
+100% | mx-multiline-text-field | outlined | label | icon size 40 | trail | box 20 | container 0..56, content 8..28, middle 18, value 16, other icon 28 | container 0..56, content 18..38, middle 28, value 16, other icon 28
+100% | mx-multiline-text-field | outlined | label | icon size 40 | trail | box 56 | container 0..72, content 8..64, middle 36, value 16, other icon 28 | container 0..56, content 0..56, middle 28, value 16, other icon 28
+100% | mx-multiline-text-field | outlined | label | icon size 40 | trail | box 72 | container 0..88, content 8..80, middle 44, value 16, other icon 28 | container 0..72, content 0..72, middle 36, value 16, other icon 28
+100% | mx-multiline-text-field | outlined | label | icon size 40 | trail | button | container 0..56, content 8..48, middle 28, value 16, other icon 28 | the same
+100% | mx-multiline-text-field | outlined | label | icon size 40 | trail | icon | container 0..56, content 8..48, middle 28, value 16, other icon 28 | the same
+100% | mx-multiline-text-field | outlined | label | own | lead | box 20 | container 0..56, content 16..36, middle 26, value 16, other icon 28 | container 0..56, content 18..38, middle 28, value 16, other icon 28
+100% | mx-multiline-text-field | outlined | label | own | lead | box 56 | container 0..88, content 16..72, middle 44, value 16, other icon 28 | container 0..56, content 0..56, middle 28, value 16, other icon 28
+100% | mx-multiline-text-field | outlined | label | own | lead | box 72 | container 0..104, content 16..88, middle 52, value 16, other icon 28 | container 0..72, content 0..72, middle 36, value 16, other icon 28
+100% | mx-multiline-text-field | outlined | label | own | lead | button | container 0..72, content 16..56, middle 36, value 16, other icon 28 | container 0..56, content 8..48, middle 28, value 16, other icon 28
+100% | mx-multiline-text-field | outlined | label | own | lead | icon | container 0..56, content 16..40, middle 28, value 16, other icon 28 | the same
+100% | mx-multiline-text-field | outlined | label | own | trail | box 20 | container 0..56, content 16..36, middle 26, value 16, other icon 28 | container 0..56, content 18..38, middle 28, value 16, other icon 28
+100% | mx-multiline-text-field | outlined | label | own | trail | box 56 | container 0..88, content 16..72, middle 44, value 16, other icon 28 | container 0..56, content 0..56, middle 28, value 16, other icon 28
+100% | mx-multiline-text-field | outlined | label | own | trail | box 72 | container 0..104, content 16..88, middle 52, value 16, other icon 28 | container 0..72, content 0..72, middle 36, value 16, other icon 28
+100% | mx-multiline-text-field | outlined | label | own | trail | button | container 0..72, content 16..56, middle 36, value 16, other icon 28 | container 0..56, content 8..48, middle 28, value 16, other icon 28
+100% | mx-multiline-text-field | outlined | label | own | trail | icon | container 0..56, content 16..40, middle 28, value 16, other icon 28 | the same
+100% | mx-multiline-text-field | outlined | no label | container 72 | lead | box 20 | container 0..72, content 16..36, middle 26, value 16, other icon 28 | container 0..72, content 18..38, middle 28, value 16, other icon 28
+100% | mx-multiline-text-field | outlined | no label | container 72 | lead | box 56 | container 0..104, content 16..72, middle 44, value 16, other icon 28 | container 0..72, content 0..56, middle 28, value 16, other icon 28
+100% | mx-multiline-text-field | outlined | no label | container 72 | lead | box 72 | container 0..120, content 16..88, middle 52, value 16, other icon 28 | container 0..72, content 0..72, middle 36, value 16, other icon 28
+100% | mx-multiline-text-field | outlined | no label | container 72 | lead | button | container 0..88, content 16..56, middle 36, value 16, other icon 28 | container 0..72, content 8..48, middle 28, value 16, other icon 28
+100% | mx-multiline-text-field | outlined | no label | container 72 | lead | icon | container 0..72, content 16..40, middle 28, value 16, other icon 28 | the same
+100% | mx-multiline-text-field | outlined | no label | container 72 | trail | box 20 | container 0..72, content 16..36, middle 26, value 16, other icon 28 | container 0..72, content 18..38, middle 28, value 16, other icon 28
+100% | mx-multiline-text-field | outlined | no label | container 72 | trail | box 56 | container 0..104, content 16..72, middle 44, value 16, other icon 28 | container 0..72, content 0..56, middle 28, value 16, other icon 28
+100% | mx-multiline-text-field | outlined | no label | container 72 | trail | box 72 | container 0..120, content 16..88, middle 52, value 16, other icon 28 | container 0..72, content 0..72, middle 36, value 16, other icon 28
+100% | mx-multiline-text-field | outlined | no label | container 72 | trail | button | container 0..88, content 16..56, middle 36, value 16, other icon 28 | container 0..72, content 8..48, middle 28, value 16, other icon 28
+100% | mx-multiline-text-field | outlined | no label | container 72 | trail | icon | container 0..72, content 16..40, middle 28, value 16, other icon 28 | the same
+100% | mx-multiline-text-field | outlined | no label | own | lead | box 20 | container 0..56, content 16..36, middle 26, value 16, other icon 28 | container 0..56, content 18..38, middle 28, value 16, other icon 28
+100% | mx-multiline-text-field | outlined | no label | own | lead | box 56 | container 0..88, content 16..72, middle 44, value 16, other icon 28 | container 0..56, content 0..56, middle 28, value 16, other icon 28
+100% | mx-multiline-text-field | outlined | no label | own | lead | box 72 | container 0..104, content 16..88, middle 52, value 16, other icon 28 | container 0..72, content 0..72, middle 36, value 16, other icon 28
+100% | mx-multiline-text-field | outlined | no label | own | lead | button | container 0..72, content 16..56, middle 36, value 16, other icon 28 | container 0..56, content 8..48, middle 28, value 16, other icon 28
+100% | mx-multiline-text-field | outlined | no label | own | lead | icon | container 0..56, content 16..40, middle 28, value 16, other icon 28 | the same
+100% | mx-multiline-text-field | outlined | no label | own | trail | box 20 | container 0..56, content 16..36, middle 26, value 16, other icon 28 | container 0..56, content 18..38, middle 28, value 16, other icon 28
+100% | mx-multiline-text-field | outlined | no label | own | trail | box 56 | container 0..88, content 16..72, middle 44, value 16, other icon 28 | container 0..56, content 0..56, middle 28, value 16, other icon 28
+100% | mx-multiline-text-field | outlined | no label | own | trail | box 72 | container 0..104, content 16..88, middle 52, value 16, other icon 28 | container 0..72, content 0..72, middle 36, value 16, other icon 28
+100% | mx-multiline-text-field | outlined | no label | own | trail | button | container 0..72, content 16..56, middle 36, value 16, other icon 28 | container 0..56, content 8..48, middle 28, value 16, other icon 28
+100% | mx-multiline-text-field | outlined | no label | own | trail | icon | container 0..56, content 16..40, middle 28, value 16, other icon 28 | the same
+100% | mx-select | filled | label | block-size 100 | lead | box 20 | container 0..100, content 16..36, middle 26, value 24 | container 0..100, content 18..38, middle 28, value 24
+100% | mx-select | filled | label | block-size 100 | lead | box 56 | container 0..100, content 16..72, middle 44, value 24 | container 0..100, content 0..56, middle 28, value 24
+100% | mx-select | filled | label | block-size 100 | lead | box 72 | container 0..104, content 16..88, middle 52, value 24 | container 0..100, content 0..72, middle 36, value 24
+100% | mx-select | filled | label | block-size 100 | lead | button | container 0..100, content 16..56, middle 36, value 24 | container 0..100, content 8..48, middle 28, value 24
+100% | mx-select | filled | label | block-size 100 | lead | icon | container 0..100, content 16..40, middle 28, value 24 | the same
+100% | mx-select | filled | label | container 120 | lead | box 20 | container 0..120, content 48..68, middle 58, value 24 | container 0..120, content 50..70, middle 60, value 24
+100% | mx-select | filled | label | container 120 | lead | box 56 | container 0..152, content 48..104, middle 76, value 24 | container 0..120, content 32..88, middle 60, value 24
+100% | mx-select | filled | label | container 120 | lead | box 72 | container 0..168, content 48..120, middle 84, value 24 | container 0..120, content 24..96, middle 60, value 24
+100% | mx-select | filled | label | container 120 | lead | button | container 0..136, content 48..88, middle 68, value 24 | container 0..120, content 40..80, middle 60, value 24
+100% | mx-select | filled | label | container 120 | lead | icon | container 0..120, content 48..72, middle 60, value 24 | the same
+100% | mx-select | filled | label | container 40 | lead | box 20 | container 0..40, content 8..28, middle 18, value 16 | container 0..40, content 10..30, middle 20, value 16
+100% | mx-select | filled | label | container 40 | lead | box 56 | container 0..72, content 8..64, middle 36, value 16 | container 0..56, content 0..56, middle 28, value 16
+100% | mx-select | filled | label | container 40 | lead | box 72 | container 0..88, content 8..80, middle 44, value 16 | container 0..72, content 0..72, middle 36, value 16
+100% | mx-select | filled | label | container 40 | lead | button | container 0..56, content 8..48, middle 28, value 16 | container 0..40, content 0..40, middle 20, value 16
+100% | mx-select | filled | label | container 40 | lead | icon | container 0..40, content 8..32, middle 20, value 16 | the same
+100% | mx-select | filled | label | container 72 | lead | box 20 | container 0..72, content 24..44, middle 34, value 24 | container 0..72, content 26..46, middle 36, value 24
+100% | mx-select | filled | label | container 72 | lead | box 56 | container 0..104, content 24..80, middle 52, value 24 | container 0..72, content 8..64, middle 36, value 24
+100% | mx-select | filled | label | container 72 | lead | box 72 | container 0..120, content 24..96, middle 60, value 24 | container 0..72, content 0..72, middle 36, value 24
+100% | mx-select | filled | label | container 72 | lead | button | container 0..88, content 24..64, middle 44, value 24 | container 0..72, content 16..56, middle 36, value 24
+100% | mx-select | filled | label | container 72 | lead | icon | container 0..72, content 24..48, middle 36, value 24 | the same
+100% | mx-select | filled | label | icon size 40 | lead | box 20 | container 0..56, content 8..28, middle 18, value 24 | container 0..56, content 18..38, middle 28, value 24
+100% | mx-select | filled | label | icon size 40 | lead | box 56 | container 0..72, content 8..64, middle 36, value 24 | container 0..56, content 0..56, middle 28, value 24
+100% | mx-select | filled | label | icon size 40 | lead | box 72 | container 0..88, content 8..80, middle 44, value 24 | container 0..72, content 0..72, middle 36, value 24
+100% | mx-select | filled | label | icon size 40 | lead | button | container 0..56, content 8..48, middle 28, value 24 | the same
+100% | mx-select | filled | label | icon size 40 | lead | icon | container 0..56, content 8..48, middle 28, value 24 | the same
+100% | mx-select | filled | label | own | lead | box 20 | container 0..56, content 16..36, middle 26, value 24 | container 0..56, content 18..38, middle 28, value 24
+100% | mx-select | filled | label | own | lead | box 56 | container 0..88, content 16..72, middle 44, value 24 | container 0..56, content 0..56, middle 28, value 24
+100% | mx-select | filled | label | own | lead | box 72 | container 0..104, content 16..88, middle 52, value 24 | container 0..72, content 0..72, middle 36, value 24
+100% | mx-select | filled | label | own | lead | button | container 0..72, content 16..56, middle 36, value 24 | container 0..56, content 8..48, middle 28, value 24
+100% | mx-select | filled | label | own | lead | icon | container 0..56, content 16..40, middle 28, value 24 | the same
+100% | mx-select | filled | no label | container 72 | lead | box 20 | container 0..72, content 24..44, middle 34, value 24 | container 0..72, content 26..46, middle 36, value 24
+100% | mx-select | filled | no label | container 72 | lead | box 56 | container 0..104, content 24..80, middle 52, value 24 | container 0..72, content 8..64, middle 36, value 24
+100% | mx-select | filled | no label | container 72 | lead | box 72 | container 0..120, content 24..96, middle 60, value 24 | container 0..72, content 0..72, middle 36, value 24
+100% | mx-select | filled | no label | container 72 | lead | button | container 0..88, content 24..64, middle 44, value 24 | container 0..72, content 16..56, middle 36, value 24
+100% | mx-select | filled | no label | container 72 | lead | icon | container 0..72, content 24..48, middle 36, value 24 | the same
+100% | mx-select | filled | no label | own | lead | box 20 | container 0..56, content 16..36, middle 26, value 16 | container 0..56, content 18..38, middle 28, value 16
+100% | mx-select | filled | no label | own | lead | box 56 | container 0..88, content 16..72, middle 44, value 16 | container 0..56, content 0..56, middle 28, value 16
+100% | mx-select | filled | no label | own | lead | box 72 | container 0..104, content 16..88, middle 52, value 16 | container 0..72, content 0..72, middle 36, value 16
+100% | mx-select | filled | no label | own | lead | button | container 0..72, content 16..56, middle 36, value 16 | container 0..56, content 8..48, middle 28, value 16
+100% | mx-select | filled | no label | own | lead | icon | container 0..56, content 16..40, middle 28, value 16 | the same
+100% | mx-select | outlined | label | block-size 100 | lead | box 20 | container 0..100, content 16..36, middle 26, value 16 | container 0..100, content 18..38, middle 28, value 16
+100% | mx-select | outlined | label | block-size 100 | lead | box 56 | container 0..100, content 16..72, middle 44, value 16 | container 0..100, content 0..56, middle 28, value 16
+100% | mx-select | outlined | label | block-size 100 | lead | box 72 | container 0..104, content 16..88, middle 52, value 16 | container 0..100, content 0..72, middle 36, value 16
+100% | mx-select | outlined | label | block-size 100 | lead | button | container 0..100, content 16..56, middle 36, value 16 | container 0..100, content 8..48, middle 28, value 16
+100% | mx-select | outlined | label | block-size 100 | lead | icon | container 0..100, content 16..40, middle 28, value 16 | the same
+100% | mx-select | outlined | label | container 120 | lead | box 20 | container 0..120, content 48..68, middle 58, value 48 | container 0..120, content 50..70, middle 60, value 48
+100% | mx-select | outlined | label | container 120 | lead | box 56 | container 0..152, content 48..104, middle 76, value 48 | container 0..120, content 32..88, middle 60, value 48
+100% | mx-select | outlined | label | container 120 | lead | box 72 | container 0..168, content 48..120, middle 84, value 48 | container 0..120, content 24..96, middle 60, value 48
+100% | mx-select | outlined | label | container 120 | lead | button | container 0..136, content 48..88, middle 68, value 48 | container 0..120, content 40..80, middle 60, value 48
+100% | mx-select | outlined | label | container 120 | lead | icon | container 0..120, content 48..72, middle 60, value 48 | the same
+100% | mx-select | outlined | label | container 40 | lead | box 20 | container 0..40, content 8..28, middle 18, value 8 | container 0..40, content 10..30, middle 20, value 8
+100% | mx-select | outlined | label | container 40 | lead | box 56 | container 0..72, content 8..64, middle 36, value 8 | container 0..56, content 0..56, middle 28, value 8
+100% | mx-select | outlined | label | container 40 | lead | box 72 | container 0..88, content 8..80, middle 44, value 8 | container 0..72, content 0..72, middle 36, value 8
+100% | mx-select | outlined | label | container 40 | lead | button | container 0..56, content 8..48, middle 28, value 8 | container 0..40, content 0..40, middle 20, value 8
+100% | mx-select | outlined | label | container 40 | lead | icon | container 0..40, content 8..32, middle 20, value 8 | the same
+100% | mx-select | outlined | label | container 72 | lead | box 20 | container 0..72, content 24..44, middle 34, value 24 | container 0..72, content 26..46, middle 36, value 24
+100% | mx-select | outlined | label | container 72 | lead | box 56 | container 0..104, content 24..80, middle 52, value 24 | container 0..72, content 8..64, middle 36, value 24
+100% | mx-select | outlined | label | container 72 | lead | box 72 | container 0..120, content 24..96, middle 60, value 24 | container 0..72, content 0..72, middle 36, value 24
+100% | mx-select | outlined | label | container 72 | lead | button | container 0..88, content 24..64, middle 44, value 24 | container 0..72, content 16..56, middle 36, value 24
+100% | mx-select | outlined | label | container 72 | lead | icon | container 0..72, content 24..48, middle 36, value 24 | the same
+100% | mx-select | outlined | label | icon size 40 | lead | box 20 | container 0..56, content 8..28, middle 18, value 16 | container 0..56, content 18..38, middle 28, value 16
+100% | mx-select | outlined | label | icon size 40 | lead | box 56 | container 0..72, content 8..64, middle 36, value 16 | container 0..56, content 0..56, middle 28, value 16
+100% | mx-select | outlined | label | icon size 40 | lead | box 72 | container 0..88, content 8..80, middle 44, value 16 | container 0..72, content 0..72, middle 36, value 16
+100% | mx-select | outlined | label | icon size 40 | lead | button | container 0..56, content 8..48, middle 28, value 16 | the same
+100% | mx-select | outlined | label | icon size 40 | lead | icon | container 0..56, content 8..48, middle 28, value 16 | the same
+100% | mx-select | outlined | label | own | lead | box 20 | container 0..56, content 16..36, middle 26, value 16 | container 0..56, content 18..38, middle 28, value 16
+100% | mx-select | outlined | label | own | lead | box 56 | container 0..88, content 16..72, middle 44, value 16 | container 0..56, content 0..56, middle 28, value 16
+100% | mx-select | outlined | label | own | lead | box 72 | container 0..104, content 16..88, middle 52, value 16 | container 0..72, content 0..72, middle 36, value 16
+100% | mx-select | outlined | label | own | lead | button | container 0..72, content 16..56, middle 36, value 16 | container 0..56, content 8..48, middle 28, value 16
+100% | mx-select | outlined | label | own | lead | icon | container 0..56, content 16..40, middle 28, value 16 | the same
+100% | mx-select | outlined | no label | container 72 | lead | box 20 | container 0..72, content 24..44, middle 34, value 24 | container 0..72, content 26..46, middle 36, value 24
+100% | mx-select | outlined | no label | container 72 | lead | box 56 | container 0..104, content 24..80, middle 52, value 24 | container 0..72, content 8..64, middle 36, value 24
+100% | mx-select | outlined | no label | container 72 | lead | box 72 | container 0..120, content 24..96, middle 60, value 24 | container 0..72, content 0..72, middle 36, value 24
+100% | mx-select | outlined | no label | container 72 | lead | button | container 0..88, content 24..64, middle 44, value 24 | container 0..72, content 16..56, middle 36, value 24
+100% | mx-select | outlined | no label | container 72 | lead | icon | container 0..72, content 24..48, middle 36, value 24 | the same
+100% | mx-select | outlined | no label | own | lead | box 20 | container 0..56, content 16..36, middle 26, value 16 | container 0..56, content 18..38, middle 28, value 16
+100% | mx-select | outlined | no label | own | lead | box 56 | container 0..88, content 16..72, middle 44, value 16 | container 0..56, content 0..56, middle 28, value 16
+100% | mx-select | outlined | no label | own | lead | box 72 | container 0..104, content 16..88, middle 52, value 16 | container 0..72, content 0..72, middle 36, value 16
+100% | mx-select | outlined | no label | own | lead | button | container 0..72, content 16..56, middle 36, value 16 | container 0..56, content 8..48, middle 28, value 16
+100% | mx-select | outlined | no label | own | lead | icon | container 0..56, content 16..40, middle 28, value 16 | the same
+100% | mx-text-field | filled | label | block-size 100 | lead | box 20 | container 0..100, content 16..36, middle 26, value 24, other icon 28 | container 0..100, content 18..38, middle 28, value 24, other icon 28
+100% | mx-text-field | filled | label | block-size 100 | lead | box 56 | container 0..100, content 16..72, middle 44, value 24, other icon 28 | container 0..100, content 0..56, middle 28, value 24, other icon 28
+100% | mx-text-field | filled | label | block-size 100 | lead | box 72 | container 0..104, content 16..88, middle 52, value 24, other icon 28 | container 0..100, content 0..72, middle 36, value 24, other icon 28
+100% | mx-text-field | filled | label | block-size 100 | lead | button | container 0..100, content 16..56, middle 36, value 24, other icon 28 | container 0..100, content 8..48, middle 28, value 24, other icon 28
+100% | mx-text-field | filled | label | block-size 100 | lead | icon | container 0..100, content 16..40, middle 28, value 24, other icon 28 | the same
+100% | mx-text-field | filled | label | block-size 100 | trail | box 20 | container 0..100, content 16..36, middle 26, value 24, other icon 28 | container 0..100, content 18..38, middle 28, value 24, other icon 28
+100% | mx-text-field | filled | label | block-size 100 | trail | box 56 | container 0..100, content 16..72, middle 44, value 24, other icon 28 | container 0..100, content 0..56, middle 28, value 24, other icon 28
+100% | mx-text-field | filled | label | block-size 100 | trail | box 72 | container 0..104, content 16..88, middle 52, value 24, other icon 28 | container 0..100, content 0..72, middle 36, value 24, other icon 28
+100% | mx-text-field | filled | label | block-size 100 | trail | button | container 0..100, content 16..56, middle 36, value 24, other icon 28 | container 0..100, content 8..48, middle 28, value 24, other icon 28
+100% | mx-text-field | filled | label | block-size 100 | trail | icon | container 0..100, content 16..40, middle 28, value 24, other icon 28 | the same
+100% | mx-text-field | filled | label | container 120 | lead | box 20 | container 0..120, content 48..68, middle 58, value 24, other icon 60 | container 0..120, content 50..70, middle 60, value 24, other icon 60
+100% | mx-text-field | filled | label | container 120 | lead | box 56 | container 0..152, content 48..104, middle 76, value 24, other icon 60 | container 0..120, content 32..88, middle 60, value 24, other icon 60
+100% | mx-text-field | filled | label | container 120 | lead | box 72 | container 0..168, content 48..120, middle 84, value 24, other icon 60 | container 0..120, content 24..96, middle 60, value 24, other icon 60
+100% | mx-text-field | filled | label | container 120 | lead | button | container 0..136, content 48..88, middle 68, value 24, other icon 60 | container 0..120, content 40..80, middle 60, value 24, other icon 60
+100% | mx-text-field | filled | label | container 120 | lead | icon | container 0..120, content 48..72, middle 60, value 24, other icon 60 | the same
+100% | mx-text-field | filled | label | container 120 | trail | box 20 | container 0..120, content 48..68, middle 58, value 24, other icon 60 | container 0..120, content 50..70, middle 60, value 24, other icon 60
+100% | mx-text-field | filled | label | container 120 | trail | box 56 | container 0..152, content 48..104, middle 76, value 24, other icon 60 | container 0..120, content 32..88, middle 60, value 24, other icon 60
+100% | mx-text-field | filled | label | container 120 | trail | box 72 | container 0..168, content 48..120, middle 84, value 24, other icon 60 | container 0..120, content 24..96, middle 60, value 24, other icon 60
+100% | mx-text-field | filled | label | container 120 | trail | button | container 0..136, content 48..88, middle 68, value 24, other icon 60 | container 0..120, content 40..80, middle 60, value 24, other icon 60
+100% | mx-text-field | filled | label | container 120 | trail | icon | container 0..120, content 48..72, middle 60, value 24, other icon 60 | the same
+100% | mx-text-field | filled | label | container 40 | lead | box 20 | container 0..40, content 8..28, middle 18, value 16, other icon 20 | container 0..40, content 10..30, middle 20, value 16, other icon 20
+100% | mx-text-field | filled | label | container 40 | lead | box 56 | container 0..72, content 8..64, middle 36, value 16, other icon 20 | container 0..56, content 0..56, middle 28, value 16, other icon 20
+100% | mx-text-field | filled | label | container 40 | lead | box 72 | container 0..88, content 8..80, middle 44, value 16, other icon 20 | container 0..72, content 0..72, middle 36, value 16, other icon 20
+100% | mx-text-field | filled | label | container 40 | lead | button | container 0..56, content 8..48, middle 28, value 16, other icon 20 | container 0..40, content 0..40, middle 20, value 16, other icon 20
+100% | mx-text-field | filled | label | container 40 | lead | icon | container 0..40, content 8..32, middle 20, value 16, other icon 20 | the same
+100% | mx-text-field | filled | label | container 40 | trail | box 20 | container 0..40, content 8..28, middle 18, value 16, other icon 20 | container 0..40, content 10..30, middle 20, value 16, other icon 20
+100% | mx-text-field | filled | label | container 40 | trail | box 56 | container 0..72, content 8..64, middle 36, value 16, other icon 20 | container 0..56, content 0..56, middle 28, value 16, other icon 20
+100% | mx-text-field | filled | label | container 40 | trail | box 72 | container 0..88, content 8..80, middle 44, value 16, other icon 20 | container 0..72, content 0..72, middle 36, value 16, other icon 20
+100% | mx-text-field | filled | label | container 40 | trail | button | container 0..56, content 8..48, middle 28, value 16, other icon 20 | container 0..40, content 0..40, middle 20, value 16, other icon 20
+100% | mx-text-field | filled | label | container 40 | trail | icon | container 0..40, content 8..32, middle 20, value 16, other icon 20 | the same
+100% | mx-text-field | filled | label | container 72 | lead | box 20 | container 0..72, content 24..44, middle 34, value 24, other icon 36 | container 0..72, content 26..46, middle 36, value 24, other icon 36
+100% | mx-text-field | filled | label | container 72 | lead | box 56 | container 0..104, content 24..80, middle 52, value 24, other icon 36 | container 0..72, content 8..64, middle 36, value 24, other icon 36
+100% | mx-text-field | filled | label | container 72 | lead | box 72 | container 0..120, content 24..96, middle 60, value 24, other icon 36 | container 0..72, content 0..72, middle 36, value 24, other icon 36
+100% | mx-text-field | filled | label | container 72 | lead | button | container 0..88, content 24..64, middle 44, value 24, other icon 36 | container 0..72, content 16..56, middle 36, value 24, other icon 36
+100% | mx-text-field | filled | label | container 72 | lead | icon | container 0..72, content 24..48, middle 36, value 24, other icon 36 | the same
+100% | mx-text-field | filled | label | container 72 | trail | box 20 | container 0..72, content 24..44, middle 34, value 24, other icon 36 | container 0..72, content 26..46, middle 36, value 24, other icon 36
+100% | mx-text-field | filled | label | container 72 | trail | box 56 | container 0..104, content 24..80, middle 52, value 24, other icon 36 | container 0..72, content 8..64, middle 36, value 24, other icon 36
+100% | mx-text-field | filled | label | container 72 | trail | box 72 | container 0..120, content 24..96, middle 60, value 24, other icon 36 | container 0..72, content 0..72, middle 36, value 24, other icon 36
+100% | mx-text-field | filled | label | container 72 | trail | button | container 0..88, content 24..64, middle 44, value 24, other icon 36 | container 0..72, content 16..56, middle 36, value 24, other icon 36
+100% | mx-text-field | filled | label | container 72 | trail | icon | container 0..72, content 24..48, middle 36, value 24, other icon 36 | the same
+100% | mx-text-field | filled | label | icon size 40 | lead | box 20 | container 0..56, content 8..28, middle 18, value 24, other icon 28 | container 0..56, content 18..38, middle 28, value 24, other icon 28
+100% | mx-text-field | filled | label | icon size 40 | lead | box 56 | container 0..72, content 8..64, middle 36, value 24, other icon 28 | container 0..56, content 0..56, middle 28, value 24, other icon 28
+100% | mx-text-field | filled | label | icon size 40 | lead | box 72 | container 0..88, content 8..80, middle 44, value 24, other icon 28 | container 0..72, content 0..72, middle 36, value 24, other icon 28
+100% | mx-text-field | filled | label | icon size 40 | lead | button | container 0..56, content 8..48, middle 28, value 24, other icon 28 | the same
+100% | mx-text-field | filled | label | icon size 40 | lead | icon | container 0..56, content 8..48, middle 28, value 24, other icon 28 | the same
+100% | mx-text-field | filled | label | icon size 40 | trail | box 20 | container 0..56, content 8..28, middle 18, value 24, other icon 28 | container 0..56, content 18..38, middle 28, value 24, other icon 28
+100% | mx-text-field | filled | label | icon size 40 | trail | box 56 | container 0..72, content 8..64, middle 36, value 24, other icon 28 | container 0..56, content 0..56, middle 28, value 24, other icon 28
+100% | mx-text-field | filled | label | icon size 40 | trail | box 72 | container 0..88, content 8..80, middle 44, value 24, other icon 28 | container 0..72, content 0..72, middle 36, value 24, other icon 28
+100% | mx-text-field | filled | label | icon size 40 | trail | button | container 0..56, content 8..48, middle 28, value 24, other icon 28 | the same
+100% | mx-text-field | filled | label | icon size 40 | trail | icon | container 0..56, content 8..48, middle 28, value 24, other icon 28 | the same
+100% | mx-text-field | filled | label | own | lead | box 20 | container 0..56, content 16..36, middle 26, value 24, other icon 28 | container 0..56, content 18..38, middle 28, value 24, other icon 28
+100% | mx-text-field | filled | label | own | lead | box 56 | container 0..88, content 16..72, middle 44, value 24, other icon 28 | container 0..56, content 0..56, middle 28, value 24, other icon 28
+100% | mx-text-field | filled | label | own | lead | box 72 | container 0..104, content 16..88, middle 52, value 24, other icon 28 | container 0..72, content 0..72, middle 36, value 24, other icon 28
+100% | mx-text-field | filled | label | own | lead | button | container 0..72, content 16..56, middle 36, value 24, other icon 28 | container 0..56, content 8..48, middle 28, value 24, other icon 28
+100% | mx-text-field | filled | label | own | lead | icon | container 0..56, content 16..40, middle 28, value 24, other icon 28 | the same
+100% | mx-text-field | filled | label | own | trail | box 20 | container 0..56, content 16..36, middle 26, value 24, other icon 28 | container 0..56, content 18..38, middle 28, value 24, other icon 28
+100% | mx-text-field | filled | label | own | trail | box 56 | container 0..88, content 16..72, middle 44, value 24, other icon 28 | container 0..56, content 0..56, middle 28, value 24, other icon 28
+100% | mx-text-field | filled | label | own | trail | box 72 | container 0..104, content 16..88, middle 52, value 24, other icon 28 | container 0..72, content 0..72, middle 36, value 24, other icon 28
+100% | mx-text-field | filled | label | own | trail | button | container 0..72, content 16..56, middle 36, value 24, other icon 28 | container 0..56, content 8..48, middle 28, value 24, other icon 28
+100% | mx-text-field | filled | label | own | trail | icon | container 0..56, content 16..40, middle 28, value 24, other icon 28 | the same
+100% | mx-text-field | filled | no label | container 72 | lead | box 20 | container 0..72, content 24..44, middle 34, value 24, other icon 36 | container 0..72, content 26..46, middle 36, value 24, other icon 36
+100% | mx-text-field | filled | no label | container 72 | lead | box 56 | container 0..104, content 24..80, middle 52, value 24, other icon 36 | container 0..72, content 8..64, middle 36, value 24, other icon 36
+100% | mx-text-field | filled | no label | container 72 | lead | box 72 | container 0..120, content 24..96, middle 60, value 24, other icon 36 | container 0..72, content 0..72, middle 36, value 24, other icon 36
+100% | mx-text-field | filled | no label | container 72 | lead | button | container 0..88, content 24..64, middle 44, value 24, other icon 36 | container 0..72, content 16..56, middle 36, value 24, other icon 36
+100% | mx-text-field | filled | no label | container 72 | lead | icon | container 0..72, content 24..48, middle 36, value 24, other icon 36 | the same
+100% | mx-text-field | filled | no label | container 72 | trail | box 20 | container 0..72, content 24..44, middle 34, value 24, other icon 36 | container 0..72, content 26..46, middle 36, value 24, other icon 36
+100% | mx-text-field | filled | no label | container 72 | trail | box 56 | container 0..104, content 24..80, middle 52, value 24, other icon 36 | container 0..72, content 8..64, middle 36, value 24, other icon 36
+100% | mx-text-field | filled | no label | container 72 | trail | box 72 | container 0..120, content 24..96, middle 60, value 24, other icon 36 | container 0..72, content 0..72, middle 36, value 24, other icon 36
+100% | mx-text-field | filled | no label | container 72 | trail | button | container 0..88, content 24..64, middle 44, value 24, other icon 36 | container 0..72, content 16..56, middle 36, value 24, other icon 36
+100% | mx-text-field | filled | no label | container 72 | trail | icon | container 0..72, content 24..48, middle 36, value 24, other icon 36 | the same
+100% | mx-text-field | filled | no label | own | lead | box 20 | container 0..56, content 16..36, middle 26, value 16, other icon 28 | container 0..56, content 18..38, middle 28, value 16, other icon 28
+100% | mx-text-field | filled | no label | own | lead | box 56 | container 0..88, content 16..72, middle 44, value 16, other icon 28 | container 0..56, content 0..56, middle 28, value 16, other icon 28
+100% | mx-text-field | filled | no label | own | lead | box 72 | container 0..104, content 16..88, middle 52, value 16, other icon 28 | container 0..72, content 0..72, middle 36, value 16, other icon 28
+100% | mx-text-field | filled | no label | own | lead | button | container 0..72, content 16..56, middle 36, value 16, other icon 28 | container 0..56, content 8..48, middle 28, value 16, other icon 28
+100% | mx-text-field | filled | no label | own | lead | icon | container 0..56, content 16..40, middle 28, value 16, other icon 28 | the same
+100% | mx-text-field | filled | no label | own | trail | box 20 | container 0..56, content 16..36, middle 26, value 16, other icon 28 | container 0..56, content 18..38, middle 28, value 16, other icon 28
+100% | mx-text-field | filled | no label | own | trail | box 56 | container 0..88, content 16..72, middle 44, value 16, other icon 28 | container 0..56, content 0..56, middle 28, value 16, other icon 28
+100% | mx-text-field | filled | no label | own | trail | box 72 | container 0..104, content 16..88, middle 52, value 16, other icon 28 | container 0..72, content 0..72, middle 36, value 16, other icon 28
+100% | mx-text-field | filled | no label | own | trail | button | container 0..72, content 16..56, middle 36, value 16, other icon 28 | container 0..56, content 8..48, middle 28, value 16, other icon 28
+100% | mx-text-field | filled | no label | own | trail | icon | container 0..56, content 16..40, middle 28, value 16, other icon 28 | the same
+100% | mx-text-field | outlined | label | block-size 100 | lead | box 20 | container 0..100, content 16..36, middle 26, value 16, other icon 28 | container 0..100, content 18..38, middle 28, value 16, other icon 28
+100% | mx-text-field | outlined | label | block-size 100 | lead | box 56 | container 0..100, content 16..72, middle 44, value 16, other icon 28 | container 0..100, content 0..56, middle 28, value 16, other icon 28
+100% | mx-text-field | outlined | label | block-size 100 | lead | box 72 | container 0..104, content 16..88, middle 52, value 16, other icon 28 | container 0..100, content 0..72, middle 36, value 16, other icon 28
+100% | mx-text-field | outlined | label | block-size 100 | lead | button | container 0..100, content 16..56, middle 36, value 16, other icon 28 | container 0..100, content 8..48, middle 28, value 16, other icon 28
+100% | mx-text-field | outlined | label | block-size 100 | lead | icon | container 0..100, content 16..40, middle 28, value 16, other icon 28 | the same
+100% | mx-text-field | outlined | label | block-size 100 | trail | box 20 | container 0..100, content 16..36, middle 26, value 16, other icon 28 | container 0..100, content 18..38, middle 28, value 16, other icon 28
+100% | mx-text-field | outlined | label | block-size 100 | trail | box 56 | container 0..100, content 16..72, middle 44, value 16, other icon 28 | container 0..100, content 0..56, middle 28, value 16, other icon 28
+100% | mx-text-field | outlined | label | block-size 100 | trail | box 72 | container 0..104, content 16..88, middle 52, value 16, other icon 28 | container 0..100, content 0..72, middle 36, value 16, other icon 28
+100% | mx-text-field | outlined | label | block-size 100 | trail | button | container 0..100, content 16..56, middle 36, value 16, other icon 28 | container 0..100, content 8..48, middle 28, value 16, other icon 28
+100% | mx-text-field | outlined | label | block-size 100 | trail | icon | container 0..100, content 16..40, middle 28, value 16, other icon 28 | the same
+100% | mx-text-field | outlined | label | container 120 | lead | box 20 | container 0..120, content 48..68, middle 58, value 48, other icon 60 | container 0..120, content 50..70, middle 60, value 48, other icon 60
+100% | mx-text-field | outlined | label | container 120 | lead | box 56 | container 0..152, content 48..104, middle 76, value 48, other icon 60 | container 0..120, content 32..88, middle 60, value 48, other icon 60
+100% | mx-text-field | outlined | label | container 120 | lead | box 72 | container 0..168, content 48..120, middle 84, value 48, other icon 60 | container 0..120, content 24..96, middle 60, value 48, other icon 60
+100% | mx-text-field | outlined | label | container 120 | lead | button | container 0..136, content 48..88, middle 68, value 48, other icon 60 | container 0..120, content 40..80, middle 60, value 48, other icon 60
+100% | mx-text-field | outlined | label | container 120 | lead | icon | container 0..120, content 48..72, middle 60, value 48, other icon 60 | the same
+100% | mx-text-field | outlined | label | container 120 | trail | box 20 | container 0..120, content 48..68, middle 58, value 48, other icon 60 | container 0..120, content 50..70, middle 60, value 48, other icon 60
+100% | mx-text-field | outlined | label | container 120 | trail | box 56 | container 0..152, content 48..104, middle 76, value 48, other icon 60 | container 0..120, content 32..88, middle 60, value 48, other icon 60
+100% | mx-text-field | outlined | label | container 120 | trail | box 72 | container 0..168, content 48..120, middle 84, value 48, other icon 60 | container 0..120, content 24..96, middle 60, value 48, other icon 60
+100% | mx-text-field | outlined | label | container 120 | trail | button | container 0..136, content 48..88, middle 68, value 48, other icon 60 | container 0..120, content 40..80, middle 60, value 48, other icon 60
+100% | mx-text-field | outlined | label | container 120 | trail | icon | container 0..120, content 48..72, middle 60, value 48, other icon 60 | the same
+100% | mx-text-field | outlined | label | container 40 | lead | box 20 | container 0..40, content 8..28, middle 18, value 8, other icon 20 | container 0..40, content 10..30, middle 20, value 8, other icon 20
+100% | mx-text-field | outlined | label | container 40 | lead | box 56 | container 0..72, content 8..64, middle 36, value 8, other icon 20 | container 0..56, content 0..56, middle 28, value 8, other icon 20
+100% | mx-text-field | outlined | label | container 40 | lead | box 72 | container 0..88, content 8..80, middle 44, value 8, other icon 20 | container 0..72, content 0..72, middle 36, value 8, other icon 20
+100% | mx-text-field | outlined | label | container 40 | lead | button | container 0..56, content 8..48, middle 28, value 8, other icon 20 | container 0..40, content 0..40, middle 20, value 8, other icon 20
+100% | mx-text-field | outlined | label | container 40 | lead | icon | container 0..40, content 8..32, middle 20, value 8, other icon 20 | the same
+100% | mx-text-field | outlined | label | container 40 | trail | box 20 | container 0..40, content 8..28, middle 18, value 8, other icon 20 | container 0..40, content 10..30, middle 20, value 8, other icon 20
+100% | mx-text-field | outlined | label | container 40 | trail | box 56 | container 0..72, content 8..64, middle 36, value 8, other icon 20 | container 0..56, content 0..56, middle 28, value 8, other icon 20
+100% | mx-text-field | outlined | label | container 40 | trail | box 72 | container 0..88, content 8..80, middle 44, value 8, other icon 20 | container 0..72, content 0..72, middle 36, value 8, other icon 20
+100% | mx-text-field | outlined | label | container 40 | trail | button | container 0..56, content 8..48, middle 28, value 8, other icon 20 | container 0..40, content 0..40, middle 20, value 8, other icon 20
+100% | mx-text-field | outlined | label | container 40 | trail | icon | container 0..40, content 8..32, middle 20, value 8, other icon 20 | the same
+100% | mx-text-field | outlined | label | container 72 | lead | box 20 | container 0..72, content 24..44, middle 34, value 24, other icon 36 | container 0..72, content 26..46, middle 36, value 24, other icon 36
+100% | mx-text-field | outlined | label | container 72 | lead | box 56 | container 0..104, content 24..80, middle 52, value 24, other icon 36 | container 0..72, content 8..64, middle 36, value 24, other icon 36
+100% | mx-text-field | outlined | label | container 72 | lead | box 72 | container 0..120, content 24..96, middle 60, value 24, other icon 36 | container 0..72, content 0..72, middle 36, value 24, other icon 36
+100% | mx-text-field | outlined | label | container 72 | lead | button | container 0..88, content 24..64, middle 44, value 24, other icon 36 | container 0..72, content 16..56, middle 36, value 24, other icon 36
+100% | mx-text-field | outlined | label | container 72 | lead | icon | container 0..72, content 24..48, middle 36, value 24, other icon 36 | the same
+100% | mx-text-field | outlined | label | container 72 | trail | box 20 | container 0..72, content 24..44, middle 34, value 24, other icon 36 | container 0..72, content 26..46, middle 36, value 24, other icon 36
+100% | mx-text-field | outlined | label | container 72 | trail | box 56 | container 0..104, content 24..80, middle 52, value 24, other icon 36 | container 0..72, content 8..64, middle 36, value 24, other icon 36
+100% | mx-text-field | outlined | label | container 72 | trail | box 72 | container 0..120, content 24..96, middle 60, value 24, other icon 36 | container 0..72, content 0..72, middle 36, value 24, other icon 36
+100% | mx-text-field | outlined | label | container 72 | trail | button | container 0..88, content 24..64, middle 44, value 24, other icon 36 | container 0..72, content 16..56, middle 36, value 24, other icon 36
+100% | mx-text-field | outlined | label | container 72 | trail | icon | container 0..72, content 24..48, middle 36, value 24, other icon 36 | the same
+100% | mx-text-field | outlined | label | icon size 40 | lead | box 20 | container 0..56, content 8..28, middle 18, value 16, other icon 28 | container 0..56, content 18..38, middle 28, value 16, other icon 28
+100% | mx-text-field | outlined | label | icon size 40 | lead | box 56 | container 0..72, content 8..64, middle 36, value 16, other icon 28 | container 0..56, content 0..56, middle 28, value 16, other icon 28
+100% | mx-text-field | outlined | label | icon size 40 | lead | box 72 | container 0..88, content 8..80, middle 44, value 16, other icon 28 | container 0..72, content 0..72, middle 36, value 16, other icon 28
+100% | mx-text-field | outlined | label | icon size 40 | lead | button | container 0..56, content 8..48, middle 28, value 16, other icon 28 | the same
+100% | mx-text-field | outlined | label | icon size 40 | lead | icon | container 0..56, content 8..48, middle 28, value 16, other icon 28 | the same
+100% | mx-text-field | outlined | label | icon size 40 | trail | box 20 | container 0..56, content 8..28, middle 18, value 16, other icon 28 | container 0..56, content 18..38, middle 28, value 16, other icon 28
+100% | mx-text-field | outlined | label | icon size 40 | trail | box 56 | container 0..72, content 8..64, middle 36, value 16, other icon 28 | container 0..56, content 0..56, middle 28, value 16, other icon 28
+100% | mx-text-field | outlined | label | icon size 40 | trail | box 72 | container 0..88, content 8..80, middle 44, value 16, other icon 28 | container 0..72, content 0..72, middle 36, value 16, other icon 28
+100% | mx-text-field | outlined | label | icon size 40 | trail | button | container 0..56, content 8..48, middle 28, value 16, other icon 28 | the same
+100% | mx-text-field | outlined | label | icon size 40 | trail | icon | container 0..56, content 8..48, middle 28, value 16, other icon 28 | the same
+100% | mx-text-field | outlined | label | own | lead | box 20 | container 0..56, content 16..36, middle 26, value 16, other icon 28 | container 0..56, content 18..38, middle 28, value 16, other icon 28
+100% | mx-text-field | outlined | label | own | lead | box 56 | container 0..88, content 16..72, middle 44, value 16, other icon 28 | container 0..56, content 0..56, middle 28, value 16, other icon 28
+100% | mx-text-field | outlined | label | own | lead | box 72 | container 0..104, content 16..88, middle 52, value 16, other icon 28 | container 0..72, content 0..72, middle 36, value 16, other icon 28
+100% | mx-text-field | outlined | label | own | lead | button | container 0..72, content 16..56, middle 36, value 16, other icon 28 | container 0..56, content 8..48, middle 28, value 16, other icon 28
+100% | mx-text-field | outlined | label | own | lead | icon | container 0..56, content 16..40, middle 28, value 16, other icon 28 | the same
+100% | mx-text-field | outlined | label | own | trail | box 20 | container 0..56, content 16..36, middle 26, value 16, other icon 28 | container 0..56, content 18..38, middle 28, value 16, other icon 28
+100% | mx-text-field | outlined | label | own | trail | box 56 | container 0..88, content 16..72, middle 44, value 16, other icon 28 | container 0..56, content 0..56, middle 28, value 16, other icon 28
+100% | mx-text-field | outlined | label | own | trail | box 72 | container 0..104, content 16..88, middle 52, value 16, other icon 28 | container 0..72, content 0..72, middle 36, value 16, other icon 28
+100% | mx-text-field | outlined | label | own | trail | button | container 0..72, content 16..56, middle 36, value 16, other icon 28 | container 0..56, content 8..48, middle 28, value 16, other icon 28
+100% | mx-text-field | outlined | label | own | trail | icon | container 0..56, content 16..40, middle 28, value 16, other icon 28 | the same
+100% | mx-text-field | outlined | no label | container 72 | lead | box 20 | container 0..72, content 24..44, middle 34, value 24, other icon 36 | container 0..72, content 26..46, middle 36, value 24, other icon 36
+100% | mx-text-field | outlined | no label | container 72 | lead | box 56 | container 0..104, content 24..80, middle 52, value 24, other icon 36 | container 0..72, content 8..64, middle 36, value 24, other icon 36
+100% | mx-text-field | outlined | no label | container 72 | lead | box 72 | container 0..120, content 24..96, middle 60, value 24, other icon 36 | container 0..72, content 0..72, middle 36, value 24, other icon 36
+100% | mx-text-field | outlined | no label | container 72 | lead | button | container 0..88, content 24..64, middle 44, value 24, other icon 36 | container 0..72, content 16..56, middle 36, value 24, other icon 36
+100% | mx-text-field | outlined | no label | container 72 | lead | icon | container 0..72, content 24..48, middle 36, value 24, other icon 36 | the same
+100% | mx-text-field | outlined | no label | container 72 | trail | box 20 | container 0..72, content 24..44, middle 34, value 24, other icon 36 | container 0..72, content 26..46, middle 36, value 24, other icon 36
+100% | mx-text-field | outlined | no label | container 72 | trail | box 56 | container 0..104, content 24..80, middle 52, value 24, other icon 36 | container 0..72, content 8..64, middle 36, value 24, other icon 36
+100% | mx-text-field | outlined | no label | container 72 | trail | box 72 | container 0..120, content 24..96, middle 60, value 24, other icon 36 | container 0..72, content 0..72, middle 36, value 24, other icon 36
+100% | mx-text-field | outlined | no label | container 72 | trail | button | container 0..88, content 24..64, middle 44, value 24, other icon 36 | container 0..72, content 16..56, middle 36, value 24, other icon 36
+100% | mx-text-field | outlined | no label | container 72 | trail | icon | container 0..72, content 24..48, middle 36, value 24, other icon 36 | the same
+100% | mx-text-field | outlined | no label | own | lead | box 20 | container 0..56, content 16..36, middle 26, value 16, other icon 28 | container 0..56, content 18..38, middle 28, value 16, other icon 28
+100% | mx-text-field | outlined | no label | own | lead | box 56 | container 0..88, content 16..72, middle 44, value 16, other icon 28 | container 0..56, content 0..56, middle 28, value 16, other icon 28
+100% | mx-text-field | outlined | no label | own | lead | box 72 | container 0..104, content 16..88, middle 52, value 16, other icon 28 | container 0..72, content 0..72, middle 36, value 16, other icon 28
+100% | mx-text-field | outlined | no label | own | lead | button | container 0..72, content 16..56, middle 36, value 16, other icon 28 | container 0..56, content 8..48, middle 28, value 16, other icon 28
+100% | mx-text-field | outlined | no label | own | lead | icon | container 0..56, content 16..40, middle 28, value 16, other icon 28 | the same
+100% | mx-text-field | outlined | no label | own | trail | box 20 | container 0..56, content 16..36, middle 26, value 16, other icon 28 | container 0..56, content 18..38, middle 28, value 16, other icon 28
+100% | mx-text-field | outlined | no label | own | trail | box 56 | container 0..88, content 16..72, middle 44, value 16, other icon 28 | container 0..56, content 0..56, middle 28, value 16, other icon 28
+100% | mx-text-field | outlined | no label | own | trail | box 72 | container 0..104, content 16..88, middle 52, value 16, other icon 28 | container 0..72, content 0..72, middle 36, value 16, other icon 28
+100% | mx-text-field | outlined | no label | own | trail | button | container 0..72, content 16..56, middle 36, value 16, other icon 28 | container 0..56, content 8..48, middle 28, value 16, other icon 28
+100% | mx-text-field | outlined | no label | own | trail | icon | container 0..56, content 16..40, middle 28, value 16, other icon 28 | the same
+200% | mx-multiline-text-field | filled | label | container 72 | lead | box 20 | container 0..112, content 36..56, middle 46, value 40, other icon 48 | container 0..112, content 38..58, middle 48, value 40, other icon 48
+200% | mx-multiline-text-field | filled | label | container 72 | lead | box 56 | container 0..124, content 36..92, middle 64, value 40, other icon 48 | container 0..112, content 20..76, middle 48, value 40, other icon 48
+200% | mx-multiline-text-field | filled | label | container 72 | lead | box 72 | container 0..140, content 36..108, middle 72, value 40, other icon 48 | container 0..112, content 12..84, middle 48, value 40, other icon 48
+200% | mx-multiline-text-field | filled | label | container 72 | lead | button | container 0..112, content 36..76, middle 56, value 40, other icon 48 | container 0..112, content 28..68, middle 48, value 40, other icon 48
+200% | mx-multiline-text-field | filled | label | container 72 | lead | icon | container 0..112, content 36..60, middle 48, value 40, other icon 48 | the same
+200% | mx-multiline-text-field | filled | label | container 72 | trail | box 20 | container 0..112, content 36..56, middle 46, value 40, other icon 48 | container 0..112, content 38..58, middle 48, value 40, other icon 48
+200% | mx-multiline-text-field | filled | label | container 72 | trail | box 56 | container 0..124, content 36..92, middle 64, value 40, other icon 48 | container 0..112, content 20..76, middle 48, value 40, other icon 48
+200% | mx-multiline-text-field | filled | label | container 72 | trail | box 72 | container 0..140, content 36..108, middle 72, value 40, other icon 48 | container 0..112, content 12..84, middle 48, value 40, other icon 48
+200% | mx-multiline-text-field | filled | label | container 72 | trail | button | container 0..112, content 36..76, middle 56, value 40, other icon 48 | container 0..112, content 28..68, middle 48, value 40, other icon 48
+200% | mx-multiline-text-field | filled | label | container 72 | trail | icon | container 0..112, content 36..60, middle 48, value 40, other icon 48 | the same
+200% | mx-multiline-text-field | filled | label | own | lead | box 20 | container 0..96, content 36..56, middle 46, value 40, other icon 48 | container 0..96, content 38..58, middle 48, value 40, other icon 48
+200% | mx-multiline-text-field | filled | label | own | lead | box 56 | container 0..108, content 36..92, middle 64, value 40, other icon 48 | container 0..96, content 20..76, middle 48, value 40, other icon 48
+200% | mx-multiline-text-field | filled | label | own | lead | box 72 | container 0..124, content 36..108, middle 72, value 40, other icon 48 | container 0..96, content 12..84, middle 48, value 40, other icon 48
+200% | mx-multiline-text-field | filled | label | own | lead | button | container 0..96, content 36..76, middle 56, value 40, other icon 48 | container 0..96, content 28..68, middle 48, value 40, other icon 48
+200% | mx-multiline-text-field | filled | label | own | lead | icon | container 0..96, content 36..60, middle 48, value 40, other icon 48 | the same
+200% | mx-multiline-text-field | filled | label | own | trail | box 20 | container 0..96, content 36..56, middle 46, value 40, other icon 48 | container 0..96, content 38..58, middle 48, value 40, other icon 48
+200% | mx-multiline-text-field | filled | label | own | trail | box 56 | container 0..108, content 36..92, middle 64, value 40, other icon 48 | container 0..96, content 20..76, middle 48, value 40, other icon 48
+200% | mx-multiline-text-field | filled | label | own | trail | box 72 | container 0..124, content 36..108, middle 72, value 40, other icon 48 | container 0..96, content 12..84, middle 48, value 40, other icon 48
+200% | mx-multiline-text-field | filled | label | own | trail | button | container 0..96, content 36..76, middle 56, value 40, other icon 48 | container 0..96, content 28..68, middle 48, value 40, other icon 48
+200% | mx-multiline-text-field | filled | label | own | trail | icon | container 0..96, content 36..60, middle 48, value 40, other icon 48 | the same
+200% | mx-multiline-text-field | filled | no label | container 72 | lead | box 20 | container 0..96, content 28..48, middle 38, value 16, other icon 40 | container 0..96, content 30..50, middle 40, value 16, other icon 40
+200% | mx-multiline-text-field | filled | no label | container 72 | lead | box 56 | container 0..116, content 28..84, middle 56, value 16, other icon 40 | container 0..96, content 12..68, middle 40, value 16, other icon 40
+200% | mx-multiline-text-field | filled | no label | container 72 | lead | box 72 | container 0..132, content 28..100, middle 64, value 16, other icon 40 | container 0..96, content 4..76, middle 40, value 16, other icon 40
+200% | mx-multiline-text-field | filled | no label | container 72 | lead | button | container 0..100, content 28..68, middle 48, value 16, other icon 40 | container 0..96, content 20..60, middle 40, value 16, other icon 40
+200% | mx-multiline-text-field | filled | no label | container 72 | lead | icon | container 0..96, content 28..52, middle 40, value 16, other icon 40 | the same
+200% | mx-multiline-text-field | filled | no label | container 72 | trail | box 20 | container 0..96, content 28..48, middle 38, value 16, other icon 40 | container 0..96, content 30..50, middle 40, value 16, other icon 40
+200% | mx-multiline-text-field | filled | no label | container 72 | trail | box 56 | container 0..116, content 28..84, middle 56, value 16, other icon 40 | container 0..96, content 12..68, middle 40, value 16, other icon 40
+200% | mx-multiline-text-field | filled | no label | container 72 | trail | box 72 | container 0..132, content 28..100, middle 64, value 16, other icon 40 | container 0..96, content 4..76, middle 40, value 16, other icon 40
+200% | mx-multiline-text-field | filled | no label | container 72 | trail | button | container 0..100, content 28..68, middle 48, value 16, other icon 40 | container 0..96, content 20..60, middle 40, value 16, other icon 40
+200% | mx-multiline-text-field | filled | no label | container 72 | trail | icon | container 0..96, content 28..52, middle 40, value 16, other icon 40 | the same
+200% | mx-multiline-text-field | filled | no label | own | lead | box 20 | container 0..80, content 28..48, middle 38, value 16, other icon 40 | container 0..80, content 30..50, middle 40, value 16, other icon 40
+200% | mx-multiline-text-field | filled | no label | own | lead | box 56 | container 0..100, content 28..84, middle 56, value 16, other icon 40 | container 0..80, content 12..68, middle 40, value 16, other icon 40
+200% | mx-multiline-text-field | filled | no label | own | lead | box 72 | container 0..116, content 28..100, middle 64, value 16, other icon 40 | container 0..80, content 4..76, middle 40, value 16, other icon 40
+200% | mx-multiline-text-field | filled | no label | own | lead | button | container 0..84, content 28..68, middle 48, value 16, other icon 40 | container 0..80, content 20..60, middle 40, value 16, other icon 40
+200% | mx-multiline-text-field | filled | no label | own | lead | icon | container 0..80, content 28..52, middle 40, value 16, other icon 40 | the same
+200% | mx-multiline-text-field | filled | no label | own | trail | box 20 | container 0..80, content 28..48, middle 38, value 16, other icon 40 | container 0..80, content 30..50, middle 40, value 16, other icon 40
+200% | mx-multiline-text-field | filled | no label | own | trail | box 56 | container 0..100, content 28..84, middle 56, value 16, other icon 40 | container 0..80, content 12..68, middle 40, value 16, other icon 40
+200% | mx-multiline-text-field | filled | no label | own | trail | box 72 | container 0..116, content 28..100, middle 64, value 16, other icon 40 | container 0..80, content 4..76, middle 40, value 16, other icon 40
+200% | mx-multiline-text-field | filled | no label | own | trail | button | container 0..84, content 28..68, middle 48, value 16, other icon 40 | container 0..80, content 20..60, middle 40, value 16, other icon 40
+200% | mx-multiline-text-field | filled | no label | own | trail | icon | container 0..80, content 28..52, middle 40, value 16, other icon 40 | the same
+200% | mx-multiline-text-field | outlined | label | container 72 | lead | box 20 | container 0..96, content 28..48, middle 38, value 16, other icon 40 | container 0..96, content 30..50, middle 40, value 16, other icon 40
+200% | mx-multiline-text-field | outlined | label | container 72 | lead | box 56 | container 0..116, content 28..84, middle 56, value 16, other icon 40 | container 0..96, content 12..68, middle 40, value 16, other icon 40
+200% | mx-multiline-text-field | outlined | label | container 72 | lead | box 72 | container 0..132, content 28..100, middle 64, value 16, other icon 40 | container 0..96, content 4..76, middle 40, value 16, other icon 40
+200% | mx-multiline-text-field | outlined | label | container 72 | lead | button | container 0..100, content 28..68, middle 48, value 16, other icon 40 | container 0..96, content 20..60, middle 40, value 16, other icon 40
+200% | mx-multiline-text-field | outlined | label | container 72 | lead | icon | container 0..96, content 28..52, middle 40, value 16, other icon 40 | the same
+200% | mx-multiline-text-field | outlined | label | container 72 | trail | box 20 | container 0..96, content 28..48, middle 38, value 16, other icon 40 | container 0..96, content 30..50, middle 40, value 16, other icon 40
+200% | mx-multiline-text-field | outlined | label | container 72 | trail | box 56 | container 0..116, content 28..84, middle 56, value 16, other icon 40 | container 0..96, content 12..68, middle 40, value 16, other icon 40
+200% | mx-multiline-text-field | outlined | label | container 72 | trail | box 72 | container 0..132, content 28..100, middle 64, value 16, other icon 40 | container 0..96, content 4..76, middle 40, value 16, other icon 40
+200% | mx-multiline-text-field | outlined | label | container 72 | trail | button | container 0..100, content 28..68, middle 48, value 16, other icon 40 | container 0..96, content 20..60, middle 40, value 16, other icon 40
+200% | mx-multiline-text-field | outlined | label | container 72 | trail | icon | container 0..96, content 28..52, middle 40, value 16, other icon 40 | the same
+200% | mx-multiline-text-field | outlined | label | own | lead | box 20 | container 0..80, content 28..48, middle 38, value 16, other icon 40 | container 0..80, content 30..50, middle 40, value 16, other icon 40
+200% | mx-multiline-text-field | outlined | label | own | lead | box 56 | container 0..100, content 28..84, middle 56, value 16, other icon 40 | container 0..80, content 12..68, middle 40, value 16, other icon 40
+200% | mx-multiline-text-field | outlined | label | own | lead | box 72 | container 0..116, content 28..100, middle 64, value 16, other icon 40 | container 0..80, content 4..76, middle 40, value 16, other icon 40
+200% | mx-multiline-text-field | outlined | label | own | lead | button | container 0..84, content 28..68, middle 48, value 16, other icon 40 | container 0..80, content 20..60, middle 40, value 16, other icon 40
+200% | mx-multiline-text-field | outlined | label | own | lead | icon | container 0..80, content 28..52, middle 40, value 16, other icon 40 | the same
+200% | mx-multiline-text-field | outlined | label | own | trail | box 20 | container 0..80, content 28..48, middle 38, value 16, other icon 40 | container 0..80, content 30..50, middle 40, value 16, other icon 40
+200% | mx-multiline-text-field | outlined | label | own | trail | box 56 | container 0..100, content 28..84, middle 56, value 16, other icon 40 | container 0..80, content 12..68, middle 40, value 16, other icon 40
+200% | mx-multiline-text-field | outlined | label | own | trail | box 72 | container 0..116, content 28..100, middle 64, value 16, other icon 40 | container 0..80, content 4..76, middle 40, value 16, other icon 40
+200% | mx-multiline-text-field | outlined | label | own | trail | button | container 0..84, content 28..68, middle 48, value 16, other icon 40 | container 0..80, content 20..60, middle 40, value 16, other icon 40
+200% | mx-multiline-text-field | outlined | label | own | trail | icon | container 0..80, content 28..52, middle 40, value 16, other icon 40 | the same
+200% | mx-multiline-text-field | outlined | no label | container 72 | lead | box 20 | container 0..96, content 28..48, middle 38, value 16, other icon 40 | container 0..96, content 30..50, middle 40, value 16, other icon 40
+200% | mx-multiline-text-field | outlined | no label | container 72 | lead | box 56 | container 0..116, content 28..84, middle 56, value 16, other icon 40 | container 0..96, content 12..68, middle 40, value 16, other icon 40
+200% | mx-multiline-text-field | outlined | no label | container 72 | lead | box 72 | container 0..132, content 28..100, middle 64, value 16, other icon 40 | container 0..96, content 4..76, middle 40, value 16, other icon 40
+200% | mx-multiline-text-field | outlined | no label | container 72 | lead | button | container 0..100, content 28..68, middle 48, value 16, other icon 40 | container 0..96, content 20..60, middle 40, value 16, other icon 40
+200% | mx-multiline-text-field | outlined | no label | container 72 | lead | icon | container 0..96, content 28..52, middle 40, value 16, other icon 40 | the same
+200% | mx-multiline-text-field | outlined | no label | container 72 | trail | box 20 | container 0..96, content 28..48, middle 38, value 16, other icon 40 | container 0..96, content 30..50, middle 40, value 16, other icon 40
+200% | mx-multiline-text-field | outlined | no label | container 72 | trail | box 56 | container 0..116, content 28..84, middle 56, value 16, other icon 40 | container 0..96, content 12..68, middle 40, value 16, other icon 40
+200% | mx-multiline-text-field | outlined | no label | container 72 | trail | box 72 | container 0..132, content 28..100, middle 64, value 16, other icon 40 | container 0..96, content 4..76, middle 40, value 16, other icon 40
+200% | mx-multiline-text-field | outlined | no label | container 72 | trail | button | container 0..100, content 28..68, middle 48, value 16, other icon 40 | container 0..96, content 20..60, middle 40, value 16, other icon 40
+200% | mx-multiline-text-field | outlined | no label | container 72 | trail | icon | container 0..96, content 28..52, middle 40, value 16, other icon 40 | the same
+200% | mx-multiline-text-field | outlined | no label | own | lead | box 20 | container 0..80, content 28..48, middle 38, value 16, other icon 40 | container 0..80, content 30..50, middle 40, value 16, other icon 40
+200% | mx-multiline-text-field | outlined | no label | own | lead | box 56 | container 0..100, content 28..84, middle 56, value 16, other icon 40 | container 0..80, content 12..68, middle 40, value 16, other icon 40
+200% | mx-multiline-text-field | outlined | no label | own | lead | box 72 | container 0..116, content 28..100, middle 64, value 16, other icon 40 | container 0..80, content 4..76, middle 40, value 16, other icon 40
+200% | mx-multiline-text-field | outlined | no label | own | lead | button | container 0..84, content 28..68, middle 48, value 16, other icon 40 | container 0..80, content 20..60, middle 40, value 16, other icon 40
+200% | mx-multiline-text-field | outlined | no label | own | lead | icon | container 0..80, content 28..52, middle 40, value 16, other icon 40 | the same
+200% | mx-multiline-text-field | outlined | no label | own | trail | box 20 | container 0..80, content 28..48, middle 38, value 16, other icon 40 | container 0..80, content 30..50, middle 40, value 16, other icon 40
+200% | mx-multiline-text-field | outlined | no label | own | trail | box 56 | container 0..100, content 28..84, middle 56, value 16, other icon 40 | container 0..80, content 12..68, middle 40, value 16, other icon 40
+200% | mx-multiline-text-field | outlined | no label | own | trail | box 72 | container 0..116, content 28..100, middle 64, value 16, other icon 40 | container 0..80, content 4..76, middle 40, value 16, other icon 40
+200% | mx-multiline-text-field | outlined | no label | own | trail | button | container 0..84, content 28..68, middle 48, value 16, other icon 40 | container 0..80, content 20..60, middle 40, value 16, other icon 40
+200% | mx-multiline-text-field | outlined | no label | own | trail | icon | container 0..80, content 28..52, middle 40, value 16, other icon 40 | the same
+200% | mx-select | filled | label | container 72 | lead | box 20 | container 0..112, content 44..64, middle 54, value 40 | container 0..112, content 46..66, middle 56, value 40
+200% | mx-select | filled | label | container 72 | lead | box 56 | container 0..112, content 28..84, middle 56, value 40 | the same
+200% | mx-select | filled | label | container 72 | lead | box 72 | container 0..120, content 24..96, middle 60, value 40 | container 0..112, content 20..92, middle 56, value 40
+200% | mx-select | filled | label | container 72 | lead | button | container 0..112, content 36..76, middle 56, value 40 | the same
+200% | mx-select | filled | label | container 72 | lead | icon | container 0..112, content 44..68, middle 56, value 40 | the same
+200% | mx-select | filled | label | own | lead | box 20 | container 0..96, content 36..56, middle 46, value 40 | container 0..96, content 38..58, middle 48, value 40
+200% | mx-select | filled | label | own | lead | box 56 | container 0..96, content 20..76, middle 48, value 40 | the same
+200% | mx-select | filled | label | own | lead | box 72 | container 0..104, content 16..88, middle 52, value 40 | container 0..96, content 12..84, middle 48, value 40
+200% | mx-select | filled | label | own | lead | button | container 0..96, content 28..68, middle 48, value 40 | the same
+200% | mx-select | filled | label | own | lead | icon | container 0..96, content 36..60, middle 48, value 40 | the same
+200% | mx-select | filled | no label | container 72 | lead | box 20 | container 0..96, content 36..56, middle 46, value 24 | container 0..96, content 38..58, middle 48, value 24
+200% | mx-select | filled | no label | container 72 | lead | box 56 | container 0..104, content 24..80, middle 52, value 24 | container 0..96, content 20..76, middle 48, value 24
+200% | mx-select | filled | no label | container 72 | lead | box 72 | container 0..120, content 24..96, middle 60, value 24 | container 0..96, content 12..84, middle 48, value 24
+200% | mx-select | filled | no label | container 72 | lead | button | container 0..96, content 28..68, middle 48, value 24 | the same
+200% | mx-select | filled | no label | container 72 | lead | icon | container 0..96, content 36..60, middle 48, value 24 | the same
+200% | mx-select | filled | no label | own | lead | box 20 | container 0..80, content 28..48, middle 38, value 16 | container 0..80, content 30..50, middle 40, value 16
+200% | mx-select | filled | no label | own | lead | box 56 | container 0..88, content 16..72, middle 44, value 16 | container 0..80, content 12..68, middle 40, value 16
+200% | mx-select | filled | no label | own | lead | box 72 | container 0..104, content 16..88, middle 52, value 16 | container 0..80, content 4..76, middle 40, value 16
+200% | mx-select | filled | no label | own | lead | button | container 0..80, content 20..60, middle 40, value 16 | the same
+200% | mx-select | filled | no label | own | lead | icon | container 0..80, content 28..52, middle 40, value 16 | the same
+200% | mx-select | outlined | label | container 72 | lead | box 20 | container 0..96, content 36..56, middle 46, value 24 | container 0..96, content 38..58, middle 48, value 24
+200% | mx-select | outlined | label | container 72 | lead | box 56 | container 0..104, content 24..80, middle 52, value 24 | container 0..96, content 20..76, middle 48, value 24
+200% | mx-select | outlined | label | container 72 | lead | box 72 | container 0..120, content 24..96, middle 60, value 24 | container 0..96, content 12..84, middle 48, value 24
+200% | mx-select | outlined | label | container 72 | lead | button | container 0..96, content 28..68, middle 48, value 24 | the same
+200% | mx-select | outlined | label | container 72 | lead | icon | container 0..96, content 36..60, middle 48, value 24 | the same
+200% | mx-select | outlined | label | own | lead | box 20 | container 0..80, content 28..48, middle 38, value 16 | container 0..80, content 30..50, middle 40, value 16
+200% | mx-select | outlined | label | own | lead | box 56 | container 0..88, content 16..72, middle 44, value 16 | container 0..80, content 12..68, middle 40, value 16
+200% | mx-select | outlined | label | own | lead | box 72 | container 0..104, content 16..88, middle 52, value 16 | container 0..80, content 4..76, middle 40, value 16
+200% | mx-select | outlined | label | own | lead | button | container 0..80, content 20..60, middle 40, value 16 | the same
+200% | mx-select | outlined | label | own | lead | icon | container 0..80, content 28..52, middle 40, value 16 | the same
+200% | mx-select | outlined | no label | container 72 | lead | box 20 | container 0..96, content 36..56, middle 46, value 24 | container 0..96, content 38..58, middle 48, value 24
+200% | mx-select | outlined | no label | container 72 | lead | box 56 | container 0..104, content 24..80, middle 52, value 24 | container 0..96, content 20..76, middle 48, value 24
+200% | mx-select | outlined | no label | container 72 | lead | box 72 | container 0..120, content 24..96, middle 60, value 24 | container 0..96, content 12..84, middle 48, value 24
+200% | mx-select | outlined | no label | container 72 | lead | button | container 0..96, content 28..68, middle 48, value 24 | the same
+200% | mx-select | outlined | no label | container 72 | lead | icon | container 0..96, content 36..60, middle 48, value 24 | the same
+200% | mx-select | outlined | no label | own | lead | box 20 | container 0..80, content 28..48, middle 38, value 16 | container 0..80, content 30..50, middle 40, value 16
+200% | mx-select | outlined | no label | own | lead | box 56 | container 0..88, content 16..72, middle 44, value 16 | container 0..80, content 12..68, middle 40, value 16
+200% | mx-select | outlined | no label | own | lead | box 72 | container 0..104, content 16..88, middle 52, value 16 | container 0..80, content 4..76, middle 40, value 16
+200% | mx-select | outlined | no label | own | lead | button | container 0..80, content 20..60, middle 40, value 16 | the same
+200% | mx-select | outlined | no label | own | lead | icon | container 0..80, content 28..52, middle 40, value 16 | the same
+200% | mx-text-field | filled | label | container 72 | lead | box 20 | container 0..112, content 44..64, middle 54, value 40, other icon 56 | container 0..112, content 46..66, middle 56, value 40, other icon 56
+200% | mx-text-field | filled | label | container 72 | lead | box 56 | container 0..124, content 44..100, middle 72, value 40, other icon 56 | container 0..112, content 28..84, middle 56, value 40, other icon 56
+200% | mx-text-field | filled | label | container 72 | lead | box 72 | container 0..140, content 44..116, middle 80, value 40, other icon 56 | container 0..112, content 20..92, middle 56, value 40, other icon 56
+200% | mx-text-field | filled | label | container 72 | lead | button | container 0..112, content 44..84, middle 64, value 40, other icon 56 | container 0..112, content 36..76, middle 56, value 40, other icon 56
+200% | mx-text-field | filled | label | container 72 | lead | icon | container 0..112, content 44..68, middle 56, value 40, other icon 56 | the same
+200% | mx-text-field | filled | label | container 72 | trail | box 20 | container 0..112, content 44..64, middle 54, value 40, other icon 56 | container 0..112, content 46..66, middle 56, value 40, other icon 56
+200% | mx-text-field | filled | label | container 72 | trail | box 56 | container 0..124, content 44..100, middle 72, value 40, other icon 56 | container 0..112, content 28..84, middle 56, value 40, other icon 56
+200% | mx-text-field | filled | label | container 72 | trail | box 72 | container 0..140, content 44..116, middle 80, value 40, other icon 56 | container 0..112, content 20..92, middle 56, value 40, other icon 56
+200% | mx-text-field | filled | label | container 72 | trail | button | container 0..112, content 44..84, middle 64, value 40, other icon 56 | container 0..112, content 36..76, middle 56, value 40, other icon 56
+200% | mx-text-field | filled | label | container 72 | trail | icon | container 0..112, content 44..68, middle 56, value 40, other icon 56 | the same
+200% | mx-text-field | filled | label | own | lead | box 20 | container 0..96, content 36..56, middle 46, value 40, other icon 48 | container 0..96, content 38..58, middle 48, value 40, other icon 48
+200% | mx-text-field | filled | label | own | lead | box 56 | container 0..108, content 36..92, middle 64, value 40, other icon 48 | container 0..96, content 20..76, middle 48, value 40, other icon 48
+200% | mx-text-field | filled | label | own | lead | box 72 | container 0..124, content 36..108, middle 72, value 40, other icon 48 | container 0..96, content 12..84, middle 48, value 40, other icon 48
+200% | mx-text-field | filled | label | own | lead | button | container 0..96, content 36..76, middle 56, value 40, other icon 48 | container 0..96, content 28..68, middle 48, value 40, other icon 48
+200% | mx-text-field | filled | label | own | lead | icon | container 0..96, content 36..60, middle 48, value 40, other icon 48 | the same
+200% | mx-text-field | filled | label | own | trail | box 20 | container 0..96, content 36..56, middle 46, value 40, other icon 48 | container 0..96, content 38..58, middle 48, value 40, other icon 48
+200% | mx-text-field | filled | label | own | trail | box 56 | container 0..108, content 36..92, middle 64, value 40, other icon 48 | container 0..96, content 20..76, middle 48, value 40, other icon 48
+200% | mx-text-field | filled | label | own | trail | box 72 | container 0..124, content 36..108, middle 72, value 40, other icon 48 | container 0..96, content 12..84, middle 48, value 40, other icon 48
+200% | mx-text-field | filled | label | own | trail | button | container 0..96, content 36..76, middle 56, value 40, other icon 48 | container 0..96, content 28..68, middle 48, value 40, other icon 48
+200% | mx-text-field | filled | label | own | trail | icon | container 0..96, content 36..60, middle 48, value 40, other icon 48 | the same
+200% | mx-text-field | filled | no label | container 72 | lead | box 20 | container 0..96, content 36..56, middle 46, value 24, other icon 48 | container 0..96, content 38..58, middle 48, value 24, other icon 48
+200% | mx-text-field | filled | no label | container 72 | lead | box 56 | container 0..116, content 36..92, middle 64, value 24, other icon 48 | container 0..96, content 20..76, middle 48, value 24, other icon 48
+200% | mx-text-field | filled | no label | container 72 | lead | box 72 | container 0..132, content 36..108, middle 72, value 24, other icon 48 | container 0..96, content 12..84, middle 48, value 24, other icon 48
+200% | mx-text-field | filled | no label | container 72 | lead | button | container 0..100, content 36..76, middle 56, value 24, other icon 48 | container 0..96, content 28..68, middle 48, value 24, other icon 48
+200% | mx-text-field | filled | no label | container 72 | lead | icon | container 0..96, content 36..60, middle 48, value 24, other icon 48 | the same
+200% | mx-text-field | filled | no label | container 72 | trail | box 20 | container 0..96, content 36..56, middle 46, value 24, other icon 48 | container 0..96, content 38..58, middle 48, value 24, other icon 48
+200% | mx-text-field | filled | no label | container 72 | trail | box 56 | container 0..116, content 36..92, middle 64, value 24, other icon 48 | container 0..96, content 20..76, middle 48, value 24, other icon 48
+200% | mx-text-field | filled | no label | container 72 | trail | box 72 | container 0..132, content 36..108, middle 72, value 24, other icon 48 | container 0..96, content 12..84, middle 48, value 24, other icon 48
+200% | mx-text-field | filled | no label | container 72 | trail | button | container 0..100, content 36..76, middle 56, value 24, other icon 48 | container 0..96, content 28..68, middle 48, value 24, other icon 48
+200% | mx-text-field | filled | no label | container 72 | trail | icon | container 0..96, content 36..60, middle 48, value 24, other icon 48 | the same
+200% | mx-text-field | filled | no label | own | lead | box 20 | container 0..80, content 28..48, middle 38, value 16, other icon 40 | container 0..80, content 30..50, middle 40, value 16, other icon 40
+200% | mx-text-field | filled | no label | own | lead | box 56 | container 0..100, content 28..84, middle 56, value 16, other icon 40 | container 0..80, content 12..68, middle 40, value 16, other icon 40
+200% | mx-text-field | filled | no label | own | lead | box 72 | container 0..116, content 28..100, middle 64, value 16, other icon 40 | container 0..80, content 4..76, middle 40, value 16, other icon 40
+200% | mx-text-field | filled | no label | own | lead | button | container 0..84, content 28..68, middle 48, value 16, other icon 40 | container 0..80, content 20..60, middle 40, value 16, other icon 40
+200% | mx-text-field | filled | no label | own | lead | icon | container 0..80, content 28..52, middle 40, value 16, other icon 40 | the same
+200% | mx-text-field | filled | no label | own | trail | box 20 | container 0..80, content 28..48, middle 38, value 16, other icon 40 | container 0..80, content 30..50, middle 40, value 16, other icon 40
+200% | mx-text-field | filled | no label | own | trail | box 56 | container 0..100, content 28..84, middle 56, value 16, other icon 40 | container 0..80, content 12..68, middle 40, value 16, other icon 40
+200% | mx-text-field | filled | no label | own | trail | box 72 | container 0..116, content 28..100, middle 64, value 16, other icon 40 | container 0..80, content 4..76, middle 40, value 16, other icon 40
+200% | mx-text-field | filled | no label | own | trail | button | container 0..84, content 28..68, middle 48, value 16, other icon 40 | container 0..80, content 20..60, middle 40, value 16, other icon 40
+200% | mx-text-field | filled | no label | own | trail | icon | container 0..80, content 28..52, middle 40, value 16, other icon 40 | the same
+200% | mx-text-field | outlined | label | container 72 | lead | box 20 | container 0..96, content 36..56, middle 46, value 24, other icon 48 | container 0..96, content 38..58, middle 48, value 24, other icon 48
+200% | mx-text-field | outlined | label | container 72 | lead | box 56 | container 0..116, content 36..92, middle 64, value 24, other icon 48 | container 0..96, content 20..76, middle 48, value 24, other icon 48
+200% | mx-text-field | outlined | label | container 72 | lead | box 72 | container 0..132, content 36..108, middle 72, value 24, other icon 48 | container 0..96, content 12..84, middle 48, value 24, other icon 48
+200% | mx-text-field | outlined | label | container 72 | lead | button | container 0..100, content 36..76, middle 56, value 24, other icon 48 | container 0..96, content 28..68, middle 48, value 24, other icon 48
+200% | mx-text-field | outlined | label | container 72 | lead | icon | container 0..96, content 36..60, middle 48, value 24, other icon 48 | the same
+200% | mx-text-field | outlined | label | container 72 | trail | box 20 | container 0..96, content 36..56, middle 46, value 24, other icon 48 | container 0..96, content 38..58, middle 48, value 24, other icon 48
+200% | mx-text-field | outlined | label | container 72 | trail | box 56 | container 0..116, content 36..92, middle 64, value 24, other icon 48 | container 0..96, content 20..76, middle 48, value 24, other icon 48
+200% | mx-text-field | outlined | label | container 72 | trail | box 72 | container 0..132, content 36..108, middle 72, value 24, other icon 48 | container 0..96, content 12..84, middle 48, value 24, other icon 48
+200% | mx-text-field | outlined | label | container 72 | trail | button | container 0..100, content 36..76, middle 56, value 24, other icon 48 | container 0..96, content 28..68, middle 48, value 24, other icon 48
+200% | mx-text-field | outlined | label | container 72 | trail | icon | container 0..96, content 36..60, middle 48, value 24, other icon 48 | the same
+200% | mx-text-field | outlined | label | own | lead | box 20 | container 0..80, content 28..48, middle 38, value 16, other icon 40 | container 0..80, content 30..50, middle 40, value 16, other icon 40
+200% | mx-text-field | outlined | label | own | lead | box 56 | container 0..100, content 28..84, middle 56, value 16, other icon 40 | container 0..80, content 12..68, middle 40, value 16, other icon 40
+200% | mx-text-field | outlined | label | own | lead | box 72 | container 0..116, content 28..100, middle 64, value 16, other icon 40 | container 0..80, content 4..76, middle 40, value 16, other icon 40
+200% | mx-text-field | outlined | label | own | lead | button | container 0..84, content 28..68, middle 48, value 16, other icon 40 | container 0..80, content 20..60, middle 40, value 16, other icon 40
+200% | mx-text-field | outlined | label | own | lead | icon | container 0..80, content 28..52, middle 40, value 16, other icon 40 | the same
+200% | mx-text-field | outlined | label | own | trail | box 20 | container 0..80, content 28..48, middle 38, value 16, other icon 40 | container 0..80, content 30..50, middle 40, value 16, other icon 40
+200% | mx-text-field | outlined | label | own | trail | box 56 | container 0..100, content 28..84, middle 56, value 16, other icon 40 | container 0..80, content 12..68, middle 40, value 16, other icon 40
+200% | mx-text-field | outlined | label | own | trail | box 72 | container 0..116, content 28..100, middle 64, value 16, other icon 40 | container 0..80, content 4..76, middle 40, value 16, other icon 40
+200% | mx-text-field | outlined | label | own | trail | button | container 0..84, content 28..68, middle 48, value 16, other icon 40 | container 0..80, content 20..60, middle 40, value 16, other icon 40
+200% | mx-text-field | outlined | label | own | trail | icon | container 0..80, content 28..52, middle 40, value 16, other icon 40 | the same
+200% | mx-text-field | outlined | no label | container 72 | lead | box 20 | container 0..96, content 36..56, middle 46, value 24, other icon 48 | container 0..96, content 38..58, middle 48, value 24, other icon 48
+200% | mx-text-field | outlined | no label | container 72 | lead | box 56 | container 0..116, content 36..92, middle 64, value 24, other icon 48 | container 0..96, content 20..76, middle 48, value 24, other icon 48
+200% | mx-text-field | outlined | no label | container 72 | lead | box 72 | container 0..132, content 36..108, middle 72, value 24, other icon 48 | container 0..96, content 12..84, middle 48, value 24, other icon 48
+200% | mx-text-field | outlined | no label | container 72 | lead | button | container 0..100, content 36..76, middle 56, value 24, other icon 48 | container 0..96, content 28..68, middle 48, value 24, other icon 48
+200% | mx-text-field | outlined | no label | container 72 | lead | icon | container 0..96, content 36..60, middle 48, value 24, other icon 48 | the same
+200% | mx-text-field | outlined | no label | container 72 | trail | box 20 | container 0..96, content 36..56, middle 46, value 24, other icon 48 | container 0..96, content 38..58, middle 48, value 24, other icon 48
+200% | mx-text-field | outlined | no label | container 72 | trail | box 56 | container 0..116, content 36..92, middle 64, value 24, other icon 48 | container 0..96, content 20..76, middle 48, value 24, other icon 48
+200% | mx-text-field | outlined | no label | container 72 | trail | box 72 | container 0..132, content 36..108, middle 72, value 24, other icon 48 | container 0..96, content 12..84, middle 48, value 24, other icon 48
+200% | mx-text-field | outlined | no label | container 72 | trail | button | container 0..100, content 36..76, middle 56, value 24, other icon 48 | container 0..96, content 28..68, middle 48, value 24, other icon 48
+200% | mx-text-field | outlined | no label | container 72 | trail | icon | container 0..96, content 36..60, middle 48, value 24, other icon 48 | the same
+200% | mx-text-field | outlined | no label | own | lead | box 20 | container 0..80, content 28..48, middle 38, value 16, other icon 40 | container 0..80, content 30..50, middle 40, value 16, other icon 40
+200% | mx-text-field | outlined | no label | own | lead | box 56 | container 0..100, content 28..84, middle 56, value 16, other icon 40 | container 0..80, content 12..68, middle 40, value 16, other icon 40
+200% | mx-text-field | outlined | no label | own | lead | box 72 | container 0..116, content 28..100, middle 64, value 16, other icon 40 | container 0..80, content 4..76, middle 40, value 16, other icon 40
+200% | mx-text-field | outlined | no label | own | lead | button | container 0..84, content 28..68, middle 48, value 16, other icon 40 | container 0..80, content 20..60, middle 40, value 16, other icon 40
+200% | mx-text-field | outlined | no label | own | lead | icon | container 0..80, content 28..52, middle 40, value 16, other icon 40 | the same
+200% | mx-text-field | outlined | no label | own | trail | box 20 | container 0..80, content 28..48, middle 38, value 16, other icon 40 | container 0..80, content 30..50, middle 40, value 16, other icon 40
+200% | mx-text-field | outlined | no label | own | trail | box 56 | container 0..100, content 28..84, middle 56, value 16, other icon 40 | container 0..80, content 12..68, middle 40, value 16, other icon 40
+200% | mx-text-field | outlined | no label | own | trail | box 72 | container 0..116, content 28..100, middle 64, value 16, other icon 40 | container 0..80, content 4..76, middle 40, value 16, other icon 40
+200% | mx-text-field | outlined | no label | own | trail | button | container 0..84, content 28..68, middle 48, value 16, other icon 40 | container 0..80, content 20..60, middle 40, value 16, other icon 40
+200% | mx-text-field | outlined | no label | own | trail | icon | container 0..80, content 28..52, middle 40, value 16, other icon 40 | the same

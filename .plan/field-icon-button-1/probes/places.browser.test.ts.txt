@@ -1,0 +1,89 @@
+import { afterAll, describe, expect, it } from 'vitest';
+import { server } from 'vitest/browser';
+import '../../src/button/icon-button.ts';
+import '../../src/icon/icon.ts';
+import '../../src/select/select.ts';
+import '../../src/text-field/multiline-text-field.ts';
+import '../../src/text-field/text-field.ts';
+import { nextPaint, settleAnimations } from '../browser.ts';
+import { enlargeText, restoreText } from '../enlarged-text.fixtures.ts';
+
+const rows: string[] = [];
+afterAll(() => {
+  throw new Error('\n' + rows.join('\n'));
+});
+
+const icon = (slot: string) => '<mx-icon slot="' + slot + '">close</mx-icon>';
+const button = (slot: string) =>
+  '<mx-icon-button slot="' + slot + '" aria-label="x"><mx-icon>close</mx-icon></mx-icon-button>';
+const box = (slot: string, size: number) =>
+  '<div slot="' + slot + '" style="inline-size:24px;block-size:' + size + 'px"></div>';
+const CONTENT: Record<string, (slot: string) => string> = {
+  icon,
+  button,
+  'box 20': (slot) => box(slot, 20),
+  'box 56': (slot) => box(slot, 56),
+  'box 72': (slot) => box(slot, 72),
+};
+const STYLES: Record<string, string> = {
+  own: '',
+  'container 40': '--md-text-field-container-height:40px',
+  'container 72': '--md-text-field-container-height:72px',
+  'container 120': '--md-text-field-container-height:120px',
+  'block-size 100': 'block-size:100px',
+  'icon size 40': '--md-text-field-leading-icon-size:40px;--md-text-field-trailing-icon-size:40px',
+};
+
+const round = (n: number) => Math.round(n * 10) / 10;
+
+describe('probe', () => {
+  it('reads', async () => {
+    for (const percent of server.browser === 'chromium' ? [100, 200] : [100]) {
+      for (const tag of ['mx-text-field', 'mx-multiline-text-field', 'mx-select'])
+        for (const outlined of [false, true])
+          for (const label of [true, false])
+            for (const slot of tag === 'mx-select' ? ['lead'] : ['lead', 'trail'])
+              for (const [style, css] of Object.entries(STYLES))
+                for (const [name, html] of Object.entries(CONTENT)) {
+                  if ((percent === 200 || !label) && !/own|container 72/.test(style)) continue;
+                  const field: any = document.createElement(tag);
+                  field.toggleAttribute('outlined', outlined);
+                  field.style.cssText = 'inline-size:300px;margin:40px;' + css;
+                  const other = slot === 'lead' ? 'trail' : 'lead';
+                  field.innerHTML =
+                    (label ? '<span slot="label">Name</span>' : '') +
+                    html(slot) +
+                    (tag === 'mx-select' ? '<mx-option>Ann</mx-option>' : icon(other));
+                  document.body.append(field);
+                  field.value = 'Ann';
+                  await nextPaint();
+                  await settleAnimations(field);
+                  if (percent !== 100) await enlargeText(percent);
+                  const top = field.getBoundingClientRect().top;
+                  const read = (e: Element) => {
+                    const r = e.getBoundingClientRect();
+                    return [round(r.top - top), round(r.bottom - top)];
+                  };
+                  const mid = ([a, b]: number[]) => round((a! + b!) / 2);
+                  const slotted = field.querySelector('[slot=' + slot + ']');
+                  // The host of an `mx-icon-button` has no box.
+                  const content = read(name === 'button' ? slotted.shadowRoot.querySelector('.host') : slotted);
+                  const opposite = field.querySelector('mx-icon[slot=' + other + ']');
+                  rows.push(
+                    '@@' +
+                      [
+                        server.browser, percent + '%', tag, outlined ? 'outlined' : 'filled',
+                        label ? 'label' : 'no label', style, slot, name,
+                        'container ' + read(field.shadowRoot.querySelector('.notched-outline')).join('..') +
+                          ', content ' + content.join('..') + ', middle ' + mid(content) +
+                          ', value ' + read(field.shadowRoot.querySelector('.input'))[0] +
+                          (opposite ? ', other icon ' + mid(read(opposite)) : ''),
+                      ].join(' | '),
+                  );
+                  if (percent !== 100) await restoreText();
+                  field.remove();
+                }
+    }
+    expect(1).toBe(1);
+  }, 600000);
+});
