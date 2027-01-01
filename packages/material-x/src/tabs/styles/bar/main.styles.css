@@ -46,16 +46,16 @@
  * divider's.
  */
 @media (forced-colors: active) {
-  /* It places the divider whatever `position` the page gives the bar. */
   .bar {
-    contain: layout;
+    position: relative;
   }
 
   /* The size covers the room that the bar leaves for the divider. The border
    * is inside it, and keeps the box at least one pixel of the screen thick
-   * under a CSS `zoom` below 1. The image fills both, because it can reach
-   * beyond its box and gives the bar nothing to scroll. Firefox draws one only
-   * outside forced colors. The box takes no press from the tabs' targets. */
+   * under a CSS `zoom` below 1. The image fills both. It is a border image,
+   * because one can reach beyond its box and gives the bar nothing to scroll.
+   * Firefox draws one only outside forced colors. The box takes no press from
+   * the tabs' targets. */
   .divider {
     display: block;
     position: absolute;

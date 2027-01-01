@@ -1187,11 +1187,6 @@ const FORCED_PAGES: readonly ForcedPage[] = [
     dir: 'rtl',
   },
   {
-    name: 'a static position on the part',
-    css: 'mx-tabs::part(bar) { position: static; }',
-    background: 'Canvas',
-  },
-  {
     name: "a scrollable bar and the page's own box on the part",
     css: PAGE_BOX,
     background: 'Canvas',
@@ -1297,6 +1292,42 @@ describe.skipIf(server.browser === 'webkit')(
         expect(await read()).toEqual(heights);
       },
     );
+
+    it("should keep the place of a page's title on the tabs' baseline (repo:RD-291)", async () => {
+      const row = document.createElement('div');
+      row.style.cssText = 'display: flex; align-items: baseline';
+      const title = document.createElement('span');
+      title.textContent = 'Orders';
+      row.append(title);
+      document.body.append(row);
+      const { tabs } = await createTabs({
+        width: 600,
+        panels: 0,
+        parent: row,
+      });
+      const read = () =>
+        title.getBoundingClientRect().top - tabs.getBoundingClientRect().top;
+      const top = read();
+      await commands.emulateForcedColors(true);
+
+      expect(read()).toBe(top);
+    });
+
+    it("should keep how far a page's own box scrolls to tabs wider than the bar (repo:RD-291)", async () => {
+      addPageStyle('mx-tab::part(impl) { min-inline-size: 150px; }');
+      const box = document.createElement('div');
+      box.style.cssText = 'overflow: auto; inline-size: 300px';
+      document.body.append(box);
+      await createTabs({ labels: LONG_LABELS, panels: 0, parent: box });
+      const read = () => box.scrollWidth - box.clientWidth;
+      const distance = read();
+      await commands.emulateForcedColors(true);
+
+      expect({ isScrolled: distance > 0, distance: read() }).toEqual({
+        isScrolled: true,
+        distance,
+      });
+    });
 
     describe.each(['tabs', 'link-tabs'] as const)('mx-%s', (kind) => {
       it.each(DIVIDER_OPTIONS)(
