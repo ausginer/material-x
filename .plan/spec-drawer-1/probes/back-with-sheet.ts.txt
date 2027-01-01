@@ -1,0 +1,71 @@
+/** Run: node back-with-sheet.ts <packages/site>. Its question and its output are in ../checks/back-with-sheet.txt. */
+import { createRequire } from 'node:module';
+import { pathToFileURL } from 'node:url';
+import { readdirSync } from 'node:fs';
+const root = process.argv[2]!;
+const pw = createRequire(root + '/package.json')('playwright');
+const { serveSite } = await import(pathToFileURL(root + '/tests/support/serve.ts').href);
+const s = await serveSite(root + '/dist');
+const entry = '/_astro/' + readdirSync(root + '/dist/_astro').find((f) => f.startsWith('components-entry'));
+// What the page does to the step that the reader leaves, before the link adds its own.
+const WAYS = ['link alone', 'fragment taken', 'place kept'];
+const SPEC = 'material-x/spec/components/buttons/', COMPONENT = 'material-x/components/buttons/';
+type Case = { name: string; path: string; tab?: string; link: string; ways: string[] };
+const CASES: Case[] = [
+  { name: 'spec, at #specs, to Accessibility', path: SPEC + '#specs', link: '.tree-sections a[href="#accessibility"]', ways: WAYS.slice(0, 2) },
+  { name: 'spec, at #specs, to Specs again', path: SPEC + '#specs', link: '.tree-sections a[href="#specs"]', ways: WAYS.slice(0, 2) },
+  { name: 'spec, at #specs, to the page', path: SPEC + '#specs', link: 'a[aria-current="page"]', ways: WAYS.slice(0, 2) },
+  { name: 'component, no fragment, to the page', path: COMPONENT, link: 'a[aria-current="page"]', ways: WAYS },
+  { name: 'component, opened at #tokens, to the page', path: COMPONENT + '#tokens', link: 'a[aria-current="page"]', ways: WAYS },
+  { name: 'component, Tokens pressed, to the page', path: COMPONENT, tab: '#tokens', link: 'a[aria-current="page"]', ways: WAYS },
+];
+for (const name of ['chromium', 'firefox', 'webkit']) {
+  const b = await pw[name].launch(name === 'chromium' ? { channel: 'chromium' } : {});
+  console.log(name, b.version());
+  for (const { name: title, path, tab, link, ways } of CASES) for (const way of ways) {
+    const c = await b.newContext({ viewport: { width: 390, height: 844 } });
+    await c.route((u: URL) => u.protocol.startsWith('http') && u.hostname !== '127.0.0.1', () => {/* Never answered: WebKit collapses an image whose request fails. */});
+    const p = await c.newPage();
+    await p.goto(s.url + path, { waitUntil: 'domcontentloaded' });
+    await p.waitForFunction(() => customElements.get('mx-link-card') && !document.documentElement.hasAttribute('data-fonts'));
+    await p.evaluate(async ([e, way]: string[]) => {
+      try { await import(e!); } catch {}
+      const main = document.querySelector('main')!;
+      if (!document.getElementById('page-start')) main.insertAdjacentHTML('afterbegin', '<span id="page-start" style="position:absolute;scroll-margin-block-start:24px"></span>');
+      const sheet = document.createElement('mx-side-sheet') as any;
+      sheet.id = 't';
+      sheet.innerHTML = '<h2 slot="headline">Pages</h2>';
+      main.append(sheet);
+      const nav = document.querySelector('.spec-tree > nav')!;
+      (window as any).openTree = () => { if (nav.parentElement !== sheet) sheet.append(nav); sheet.showModal(); };
+      nav.addEventListener('click', (ev) => {
+        const a = (ev.target as Element).closest('a');
+        if (!a) return;
+        const isPage = a.getAttribute('aria-current') === 'page';
+        if (isPage) ev.preventDefault();
+        sheet.close();
+        if (way === 'fragment taken' && location.hash) history.replaceState(null, '', location.pathname);
+        if (way === 'place kept') { history.replaceState({ place: scrollY }, ''); history.scrollRestoration = 'manual'; }
+        if (isPage) location.hash = 'page-start';
+      });
+      // The section bar's listener is older, so the section is shown by now.
+      if (way === 'place kept') addEventListener('popstate', () => { if (history.state?.place !== undefined) scrollTo(0, history.state.place); });
+    }, [entry, way]);
+    const at = () => p.evaluate(() => Math.round(scrollY) + location.hash + ([...document.querySelectorAll('.component-section')].filter((e) => e.checkVisibility()).map((e) => ' (' + e.id + ')').join('')));
+    const out: string[] = [];
+    const read = async (from: number) => { await p.evaluate((y: number) => scrollTo(0, y), from); await p.waitForTimeout(500); out.push('read on to ' + await at()); };
+    const press = async () => { await p.evaluate(() => (window as any).openTree()); await p.waitForTimeout(600); await p.locator('#t ' + link).click(); await p.waitForTimeout(600); out.push('press ' + await at()); };
+    const back = async () => { await p.goBack({ waitUntil: 'commit' }); await p.waitForTimeout(700); out.push('Back ' + await at()); };
+    await p.waitForTimeout(500);
+    if (tab) { await p.locator('.section-bar mx-link-tab[href="' + tab + '"]').click(); await p.waitForTimeout(500); }
+    const start = await p.evaluate(() => Math.round(scrollY));
+    await read(start + 1500);
+    await press();
+    await back();
+    console.log(' ', title.padEnd(42), way.padEnd(15), out.join(' | '));
+    await c.close();
+  }
+  await b.close();
+}
+await s.close();
+process.exit(0);
