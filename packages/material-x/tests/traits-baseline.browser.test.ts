@@ -73,7 +73,7 @@ const { NavigationRailLike } =
   await import('../src/navigation/navigation-rail-like.ts');
 const { SearchViewLike } = await import('../src/search/search-view.ts');
 const { BottomSheetLike } = await import('../src/bottom-sheet/bottom-sheet.ts');
-const { DatePickerLike } =
+const { DatePickerLike, DateRangePickerLike } =
   await import('../src/date-picker/date-picker-like.ts');
 const { SideSheetLike } = await import('../src/side-sheet/side-sheet.ts');
 const { DialogLike } = await import('../src/dialog/dialog.ts');
@@ -117,6 +117,7 @@ const TRAITS: Readonly<Record<string, unknown>> = {
   SearchViewLike,
   BottomSheetLike,
   DatePickerLike,
+  DateRangePickerLike,
   SideSheetLike,
   DialogLike,
   RichTooltipLike,

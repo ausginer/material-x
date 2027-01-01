@@ -1,7 +1,8 @@
 import type { ContentEntry } from '../content.ts';
 
 const entry: ContentEntry = {
-  summary: 'Date pickers let people choose a date from a calendar, or type it.',
+  summary:
+    'Date pickers let people choose a date or a range of dates from a calendar, or type them.',
   preview: `<mx-card variant="elevated">
   <p>Select date</p>
   <strong>Sun, Aug 17</strong>
@@ -22,22 +23,22 @@ const entry: ContentEntry = {
     {
       icon: 'chat_bubble',
       title: 'Role',
-      text: "The picker's role is dialog, named by its label slot. Its month is a grid, and each day's name is its full date.",
+      text: "The picker's role is dialog, named by its label slot. Each month is a grid, and each day's name is its full date.",
     },
     {
       icon: 'title',
       title: 'Names',
-      text: 'Name the two buttons that show only an icon with pickerlabel and inputlabel.',
+      text: 'Name the buttons that show only an icon with pickerlabel and inputlabel, and the close button of a range picker that fills the window with closelabel.',
     },
     {
       icon: 'keyboard',
       title: 'Keyboard',
-      text: 'The arrow keys move by a day and by a week, and PageUp and PageDown by a month, with Shift by a year. Enter selects a day, and Enter on the selected day confirms it.',
+      text: 'The arrow keys move by a day and by a week, and PageUp and PageDown by a month, with Shift by a year. Enter selects a day. In the picker for one date, Enter on the selected day confirms it.',
     },
     {
       icon: 'edit',
       title: 'Typing',
-      text: 'The text field gives the date without the calendar, in the order and the digits of the page’s language.',
+      text: 'A text field gives a date without the calendar, in the order and the digits of the page’s language.',
     },
   ],
 };

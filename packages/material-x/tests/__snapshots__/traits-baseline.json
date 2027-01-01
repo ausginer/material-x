@@ -54,6 +54,7 @@
       "SearchViewLike": false,
       "BottomSheetLike": false,
       "DatePickerLike": false,
+      "DateRangePickerLike": false,
       "SideSheetLike": false,
       "DialogLike": false,
       "RichTooltipLike": false,
@@ -174,6 +175,7 @@
       "SearchViewLike": false,
       "BottomSheetLike": true,
       "DatePickerLike": false,
+      "DateRangePickerLike": false,
       "SideSheetLike": false,
       "DialogLike": false,
       "RichTooltipLike": false,
@@ -419,6 +421,7 @@
       "SearchViewLike": false,
       "BottomSheetLike": false,
       "DatePickerLike": false,
+      "DateRangePickerLike": false,
       "SideSheetLike": false,
       "DialogLike": false,
       "RichTooltipLike": false,
@@ -576,6 +579,7 @@
       "SearchViewLike": false,
       "BottomSheetLike": false,
       "DatePickerLike": false,
+      "DateRangePickerLike": false,
       "SideSheetLike": false,
       "DialogLike": false,
       "RichTooltipLike": false,
@@ -747,6 +751,7 @@
       "SearchViewLike": false,
       "BottomSheetLike": false,
       "DatePickerLike": false,
+      "DateRangePickerLike": false,
       "SideSheetLike": false,
       "DialogLike": false,
       "RichTooltipLike": false,
@@ -885,6 +890,7 @@
       "SearchViewLike": false,
       "BottomSheetLike": false,
       "DatePickerLike": false,
+      "DateRangePickerLike": false,
       "SideSheetLike": false,
       "DialogLike": false,
       "RichTooltipLike": false,
@@ -1005,6 +1011,7 @@
       "SearchViewLike": false,
       "BottomSheetLike": false,
       "DatePickerLike": false,
+      "DateRangePickerLike": false,
       "SideSheetLike": false,
       "DialogLike": false,
       "RichTooltipLike": false,
@@ -1130,6 +1137,7 @@
       "SearchViewLike": false,
       "BottomSheetLike": false,
       "DatePickerLike": false,
+      "DateRangePickerLike": false,
       "SideSheetLike": false,
       "DialogLike": false,
       "RichTooltipLike": false,
@@ -1233,6 +1241,7 @@
       "SearchViewLike": false,
       "BottomSheetLike": false,
       "DatePickerLike": false,
+      "DateRangePickerLike": false,
       "SideSheetLike": false,
       "DialogLike": false,
       "RichTooltipLike": false,
@@ -1377,6 +1386,7 @@
       "SearchViewLike": false,
       "BottomSheetLike": false,
       "DatePickerLike": false,
+      "DateRangePickerLike": false,
       "SideSheetLike": false,
       "DialogLike": false,
       "RichTooltipLike": false,
@@ -1597,6 +1607,7 @@
       "SearchViewLike": false,
       "BottomSheetLike": false,
       "DatePickerLike": false,
+      "DateRangePickerLike": false,
       "SideSheetLike": false,
       "DialogLike": false,
       "RichTooltipLike": false,
@@ -1780,6 +1791,7 @@
       "SearchViewLike": false,
       "BottomSheetLike": false,
       "DatePickerLike": false,
+      "DateRangePickerLike": false,
       "SideSheetLike": false,
       "DialogLike": false,
       "RichTooltipLike": false,
@@ -1904,6 +1916,7 @@
       "SearchViewLike": false,
       "BottomSheetLike": false,
       "DatePickerLike": false,
+      "DateRangePickerLike": false,
       "SideSheetLike": false,
       "DialogLike": false,
       "RichTooltipLike": false,
@@ -2085,6 +2098,7 @@
       "SearchViewLike": false,
       "BottomSheetLike": false,
       "DatePickerLike": false,
+      "DateRangePickerLike": false,
       "SideSheetLike": false,
       "DialogLike": false,
       "RichTooltipLike": false,
@@ -2258,6 +2272,7 @@
       "SearchViewLike": false,
       "BottomSheetLike": false,
       "DatePickerLike": false,
+      "DateRangePickerLike": false,
       "SideSheetLike": false,
       "DialogLike": true,
       "RichTooltipLike": false,
@@ -2413,6 +2428,7 @@
       "SearchViewLike": false,
       "BottomSheetLike": false,
       "DatePickerLike": false,
+      "DateRangePickerLike": false,
       "SideSheetLike": false,
       "DialogLike": false,
       "RichTooltipLike": false,
@@ -2538,6 +2554,7 @@
       "SearchViewLike": false,
       "BottomSheetLike": false,
       "DatePickerLike": false,
+      "DateRangePickerLike": false,
       "SideSheetLike": false,
       "DialogLike": false,
       "RichTooltipLike": false,
@@ -2729,6 +2746,7 @@
       "SearchViewLike": false,
       "BottomSheetLike": false,
       "DatePickerLike": false,
+      "DateRangePickerLike": false,
       "SideSheetLike": false,
       "DialogLike": false,
       "RichTooltipLike": false,
@@ -2906,6 +2924,7 @@
       "SearchViewLike": false,
       "BottomSheetLike": false,
       "DatePickerLike": false,
+      "DateRangePickerLike": false,
       "SideSheetLike": false,
       "DialogLike": false,
       "RichTooltipLike": false,
@@ -3019,6 +3038,7 @@
       "SearchViewLike": false,
       "BottomSheetLike": false,
       "DatePickerLike": false,
+      "DateRangePickerLike": false,
       "SideSheetLike": false,
       "DialogLike": false,
       "RichTooltipLike": false,
@@ -3183,6 +3203,7 @@
       "SearchViewLike": false,
       "BottomSheetLike": false,
       "DatePickerLike": false,
+      "DateRangePickerLike": false,
       "SideSheetLike": false,
       "DialogLike": false,
       "RichTooltipLike": false,
@@ -3333,6 +3354,7 @@
       "SearchViewLike": false,
       "BottomSheetLike": false,
       "DatePickerLike": false,
+      "DateRangePickerLike": false,
       "SideSheetLike": false,
       "DialogLike": false,
       "RichTooltipLike": false,
@@ -3437,6 +3459,7 @@
       "SearchViewLike": false,
       "BottomSheetLike": false,
       "DatePickerLike": false,
+      "DateRangePickerLike": false,
       "SideSheetLike": false,
       "DialogLike": false,
       "RichTooltipLike": false,
@@ -3629,6 +3652,7 @@
       "SearchViewLike": false,
       "BottomSheetLike": false,
       "DatePickerLike": false,
+      "DateRangePickerLike": false,
       "SideSheetLike": false,
       "DialogLike": false,
       "RichTooltipLike": false,
@@ -3837,6 +3861,7 @@
       "SearchViewLike": false,
       "BottomSheetLike": false,
       "DatePickerLike": false,
+      "DateRangePickerLike": false,
       "SideSheetLike": false,
       "DialogLike": false,
       "RichTooltipLike": false,
@@ -3999,6 +4024,7 @@
       "SearchViewLike": false,
       "BottomSheetLike": false,
       "DatePickerLike": false,
+      "DateRangePickerLike": false,
       "SideSheetLike": false,
       "DialogLike": false,
       "RichTooltipLike": false,
@@ -4214,6 +4240,7 @@
       "SearchViewLike": false,
       "BottomSheetLike": false,
       "DatePickerLike": false,
+      "DateRangePickerLike": false,
       "SideSheetLike": false,
       "DialogLike": false,
       "RichTooltipLike": false,
@@ -4396,6 +4423,7 @@
       "SearchViewLike": false,
       "BottomSheetLike": false,
       "DatePickerLike": false,
+      "DateRangePickerLike": false,
       "SideSheetLike": false,
       "DialogLike": false,
       "RichTooltipLike": false,
@@ -4599,6 +4627,7 @@
       "SearchViewLike": false,
       "BottomSheetLike": false,
       "DatePickerLike": false,
+      "DateRangePickerLike": false,
       "SideSheetLike": false,
       "DialogLike": false,
       "RichTooltipLike": false,
@@ -4878,6 +4907,7 @@
       "SearchViewLike": false,
       "BottomSheetLike": false,
       "DatePickerLike": false,
+      "DateRangePickerLike": false,
       "SideSheetLike": false,
       "DialogLike": false,
       "RichTooltipLike": false,
@@ -5114,6 +5144,7 @@
       "SearchViewLike": false,
       "BottomSheetLike": false,
       "DatePickerLike": false,
+      "DateRangePickerLike": false,
       "SideSheetLike": false,
       "DialogLike": false,
       "RichTooltipLike": false,
@@ -5259,6 +5290,7 @@
       "SearchViewLike": false,
       "BottomSheetLike": false,
       "DatePickerLike": false,
+      "DateRangePickerLike": false,
       "SideSheetLike": false,
       "DialogLike": false,
       "RichTooltipLike": false,
@@ -5348,6 +5380,7 @@
       "SearchViewLike": false,
       "BottomSheetLike": false,
       "DatePickerLike": false,
+      "DateRangePickerLike": false,
       "SideSheetLike": false,
       "DialogLike": false,
       "RichTooltipLike": false,
@@ -5455,6 +5488,7 @@
       "SearchViewLike": false,
       "BottomSheetLike": false,
       "DatePickerLike": false,
+      "DateRangePickerLike": false,
       "SideSheetLike": false,
       "DialogLike": false,
       "RichTooltipLike": false,
@@ -5549,6 +5583,7 @@
       "SearchViewLike": false,
       "BottomSheetLike": false,
       "DatePickerLike": false,
+      "DateRangePickerLike": false,
       "SideSheetLike": false,
       "DialogLike": false,
       "RichTooltipLike": false,
@@ -5690,6 +5725,7 @@
       "SearchViewLike": false,
       "BottomSheetLike": false,
       "DatePickerLike": false,
+      "DateRangePickerLike": false,
       "SideSheetLike": false,
       "DialogLike": false,
       "RichTooltipLike": false,
@@ -5818,6 +5854,7 @@
       "SearchViewLike": false,
       "BottomSheetLike": false,
       "DatePickerLike": false,
+      "DateRangePickerLike": false,
       "SideSheetLike": false,
       "DialogLike": false,
       "RichTooltipLike": false,
@@ -5921,6 +5958,7 @@
       "SearchViewLike": false,
       "BottomSheetLike": false,
       "DatePickerLike": false,
+      "DateRangePickerLike": false,
       "SideSheetLike": false,
       "DialogLike": false,
       "RichTooltipLike": false,
@@ -6041,6 +6079,7 @@
       "SearchViewLike": false,
       "BottomSheetLike": false,
       "DatePickerLike": false,
+      "DateRangePickerLike": false,
       "SideSheetLike": false,
       "DialogLike": false,
       "RichTooltipLike": false,
@@ -6252,6 +6291,7 @@
       "SearchViewLike": false,
       "BottomSheetLike": false,
       "DatePickerLike": true,
+      "DateRangePickerLike": false,
       "SideSheetLike": false,
       "DialogLike": false,
       "RichTooltipLike": false,
@@ -6344,6 +6384,333 @@
           {
             "key": "value",
             "kind": "get+set",
+            "enumerable": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "tag": "mx-modal-date-range-picker",
+    "className": "ModalDateRangePicker",
+    "observedAttributes": [
+      "mode",
+      "pickerlabel",
+      "inputlabel",
+      "layout",
+      "closelabel",
+      "start",
+      "end",
+      "min",
+      "max",
+      "lang"
+    ],
+    "reflection": [
+      {
+        "name": "mode",
+        "property": {
+          "1": "1",
+          "true": "true",
+          "false": "false",
+          "\"x\"": "x",
+          "null": null
+        },
+        "attribute": {
+          "null": null,
+          "\"\"": "",
+          "\"x\"": "x",
+          "\"1\"": "1"
+        }
+      },
+      {
+        "name": "pickerlabel",
+        "property": {
+          "1": "1",
+          "true": "true",
+          "false": "false",
+          "\"x\"": "x",
+          "null": null
+        },
+        "attribute": {
+          "null": null,
+          "\"\"": "",
+          "\"x\"": "x",
+          "\"1\"": "1"
+        }
+      },
+      {
+        "name": "inputlabel",
+        "property": {
+          "1": "1",
+          "true": "true",
+          "false": "false",
+          "\"x\"": "x",
+          "null": null
+        },
+        "attribute": {
+          "null": null,
+          "\"\"": "",
+          "\"x\"": "x",
+          "\"1\"": "1"
+        }
+      },
+      {
+        "name": "layout",
+        "property": {
+          "1": "1",
+          "true": "true",
+          "false": "false",
+          "\"x\"": "x",
+          "null": null
+        },
+        "attribute": {
+          "null": null,
+          "\"\"": "",
+          "\"x\"": "x",
+          "\"1\"": "1"
+        }
+      },
+      {
+        "name": "closelabel",
+        "property": {
+          "1": "1",
+          "true": "true",
+          "false": "false",
+          "\"x\"": "x",
+          "null": null
+        },
+        "attribute": {
+          "null": null,
+          "\"\"": "",
+          "\"x\"": "x",
+          "\"1\"": "1"
+        }
+      },
+      {
+        "name": "start",
+        "property": {
+          "1": {
+            "error": "TypeError"
+          },
+          "true": {
+            "error": "TypeError"
+          },
+          "false": null,
+          "\"x\"": null,
+          "null": null
+        },
+        "attribute": {
+          "null": null,
+          "\"\"": null,
+          "\"x\"": null,
+          "\"1\"": null
+        }
+      },
+      {
+        "name": "end",
+        "property": {
+          "1": {
+            "error": "TypeError"
+          },
+          "true": {
+            "error": "TypeError"
+          },
+          "false": null,
+          "\"x\"": null,
+          "null": null
+        },
+        "attribute": {
+          "null": null,
+          "\"\"": null,
+          "\"x\"": null,
+          "\"1\"": null
+        }
+      },
+      {
+        "name": "min",
+        "property": {
+          "1": {
+            "error": "TypeError"
+          },
+          "true": {
+            "error": "TypeError"
+          },
+          "false": null,
+          "\"x\"": null,
+          "null": null
+        },
+        "attribute": {
+          "null": null,
+          "\"\"": null,
+          "\"x\"": null,
+          "\"1\"": null
+        }
+      },
+      {
+        "name": "max",
+        "property": {
+          "1": {
+            "error": "TypeError"
+          },
+          "true": {
+            "error": "TypeError"
+          },
+          "false": null,
+          "\"x\"": null,
+          "null": null
+        },
+        "attribute": {
+          "null": null,
+          "\"\"": null,
+          "\"x\"": null,
+          "\"1\"": null
+        }
+      }
+    ],
+    "instanceOf": {
+      "Checkable": false,
+      "Disableable": false,
+      "Linkable": false,
+      "Nameable": false,
+      "Selectable": false,
+      "Typeable": false,
+      "Valuable": false,
+      "ButtonLike": false,
+      "IconButtonLike": false,
+      "FABLike": false,
+      "FABMenuLike": false,
+      "KeepOpen": false,
+      "SelectLike": false,
+      "ScrollFieldLike": false,
+      "SliderLike": false,
+      "SplitButtonLike": false,
+      "ButtonGroupLike": false,
+      "CardLike": false,
+      "CarouselLike": false,
+      "BadgeLike": false,
+      "Indeterminable": false,
+      "DividerLike": false,
+      "LoadingIndicatorLike": false,
+      "ProgressIndicatorLike": false,
+      "TextFieldLike": false,
+      "NavigationBarLike": false,
+      "NavigationRailLike": false,
+      "SearchViewLike": false,
+      "BottomSheetLike": false,
+      "DatePickerLike": true,
+      "DateRangePickerLike": true,
+      "SideSheetLike": false,
+      "DialogLike": false,
+      "RichTooltipLike": false,
+      "FilterChipLike": false,
+      "InputChipLike": false,
+      "SnackbarLike": false,
+      "TabsLike": false,
+      "FocusForwarding": false
+    },
+    "statics": [
+      {
+        "key": "length",
+        "value": 0
+      },
+      {
+        "key": "name",
+        "value": "ModalDateRangePicker"
+      },
+      {
+        "key": "observedAttributes"
+      },
+      {
+        "key": "prototype"
+      }
+    ],
+    "prototype": [
+      {
+        "constructor": "ModalDateRangePicker",
+        "keys": [
+          {
+            "key": "close",
+            "kind": "function",
+            "enumerable": false
+          },
+          {
+            "key": "closelabel",
+            "kind": "get+set",
+            "enumerable": false
+          },
+          {
+            "key": "constructor",
+            "kind": "function",
+            "enumerable": false
+          },
+          {
+            "key": "end",
+            "kind": "get+set",
+            "enumerable": false
+          },
+          {
+            "key": "inputlabel",
+            "kind": "get+set",
+            "enumerable": false
+          },
+          {
+            "key": "isDateDisabled",
+            "kind": "get+set",
+            "enumerable": false
+          },
+          {
+            "key": "layout",
+            "kind": "get+set",
+            "enumerable": false
+          },
+          {
+            "key": "max",
+            "kind": "get+set",
+            "enumerable": false
+          },
+          {
+            "key": "min",
+            "kind": "get+set",
+            "enumerable": false
+          },
+          {
+            "key": "mode",
+            "kind": "get+set",
+            "enumerable": false
+          },
+          {
+            "key": "open",
+            "kind": "get",
+            "enumerable": false
+          },
+          {
+            "key": "pickerlabel",
+            "kind": "get+set",
+            "enumerable": false
+          },
+          {
+            "key": "requestClose",
+            "kind": "function",
+            "enumerable": false
+          },
+          {
+            "key": "showModal",
+            "kind": "function",
+            "enumerable": false
+          },
+          {
+            "key": "start",
+            "kind": "get+set",
+            "enumerable": false
+          },
+          {
+            "key": "symbol:DatePickerLike",
+            "kind": "value",
+            "enumerable": false
+          },
+          {
+            "key": "symbol:DateRangePickerLike",
+            "kind": "value",
             "enumerable": false
           }
         ]
@@ -6542,6 +6909,7 @@
       "SearchViewLike": false,
       "BottomSheetLike": false,
       "DatePickerLike": false,
+      "DateRangePickerLike": false,
       "SideSheetLike": false,
       "DialogLike": false,
       "RichTooltipLike": false,
@@ -6761,6 +7129,7 @@
       "SearchViewLike": false,
       "BottomSheetLike": false,
       "DatePickerLike": false,
+      "DateRangePickerLike": false,
       "SideSheetLike": false,
       "DialogLike": false,
       "RichTooltipLike": false,
@@ -6908,6 +7277,7 @@
       "SearchViewLike": false,
       "BottomSheetLike": false,
       "DatePickerLike": false,
+      "DateRangePickerLike": false,
       "SideSheetLike": false,
       "DialogLike": false,
       "RichTooltipLike": false,
@@ -7036,6 +7406,7 @@
       "SearchViewLike": false,
       "BottomSheetLike": false,
       "DatePickerLike": false,
+      "DateRangePickerLike": false,
       "SideSheetLike": false,
       "DialogLike": false,
       "RichTooltipLike": false,
@@ -7166,6 +7537,7 @@
       "SearchViewLike": false,
       "BottomSheetLike": false,
       "DatePickerLike": false,
+      "DateRangePickerLike": false,
       "SideSheetLike": false,
       "DialogLike": false,
       "RichTooltipLike": false,
@@ -7364,6 +7736,7 @@
       "SearchViewLike": false,
       "BottomSheetLike": false,
       "DatePickerLike": false,
+      "DateRangePickerLike": false,
       "SideSheetLike": false,
       "DialogLike": false,
       "RichTooltipLike": false,
@@ -7556,6 +7929,7 @@
       "SearchViewLike": false,
       "BottomSheetLike": false,
       "DatePickerLike": false,
+      "DateRangePickerLike": false,
       "SideSheetLike": false,
       "DialogLike": false,
       "RichTooltipLike": true,
@@ -7848,6 +8222,7 @@
       "SearchViewLike": false,
       "BottomSheetLike": false,
       "DatePickerLike": false,
+      "DateRangePickerLike": false,
       "SideSheetLike": false,
       "DialogLike": false,
       "RichTooltipLike": false,
@@ -8041,6 +8416,7 @@
       "SearchViewLike": false,
       "BottomSheetLike": false,
       "DatePickerLike": false,
+      "DateRangePickerLike": false,
       "SideSheetLike": false,
       "DialogLike": false,
       "RichTooltipLike": false,
@@ -8158,6 +8534,7 @@
       "SearchViewLike": true,
       "BottomSheetLike": false,
       "DatePickerLike": false,
+      "DateRangePickerLike": false,
       "SideSheetLike": false,
       "DialogLike": false,
       "RichTooltipLike": false,
@@ -8396,6 +8773,7 @@
       "SearchViewLike": false,
       "BottomSheetLike": false,
       "DatePickerLike": false,
+      "DateRangePickerLike": false,
       "SideSheetLike": false,
       "DialogLike": false,
       "RichTooltipLike": false,
@@ -8616,6 +8994,7 @@
       "SearchViewLike": false,
       "BottomSheetLike": false,
       "DatePickerLike": false,
+      "DateRangePickerLike": false,
       "SideSheetLike": true,
       "DialogLike": false,
       "RichTooltipLike": false,
@@ -8924,6 +9303,7 @@
       "SearchViewLike": false,
       "BottomSheetLike": false,
       "DatePickerLike": false,
+      "DateRangePickerLike": false,
       "SideSheetLike": false,
       "DialogLike": false,
       "RichTooltipLike": false,
@@ -9153,6 +9533,7 @@
       "SearchViewLike": false,
       "BottomSheetLike": false,
       "DatePickerLike": false,
+      "DateRangePickerLike": false,
       "SideSheetLike": false,
       "DialogLike": false,
       "RichTooltipLike": false,
@@ -9257,6 +9638,7 @@
       "SearchViewLike": false,
       "BottomSheetLike": false,
       "DatePickerLike": false,
+      "DateRangePickerLike": false,
       "SideSheetLike": false,
       "DialogLike": false,
       "RichTooltipLike": false,
@@ -9432,6 +9814,7 @@
       "SearchViewLike": false,
       "BottomSheetLike": false,
       "DatePickerLike": false,
+      "DateRangePickerLike": false,
       "SideSheetLike": false,
       "DialogLike": false,
       "RichTooltipLike": false,
@@ -9669,6 +10052,7 @@
       "SearchViewLike": false,
       "BottomSheetLike": false,
       "DatePickerLike": false,
+      "DateRangePickerLike": false,
       "SideSheetLike": false,
       "DialogLike": false,
       "RichTooltipLike": false,
@@ -9997,6 +10381,7 @@
       "SearchViewLike": false,
       "BottomSheetLike": false,
       "DatePickerLike": false,
+      "DateRangePickerLike": false,
       "SideSheetLike": false,
       "DialogLike": false,
       "RichTooltipLike": false,
@@ -10362,6 +10747,7 @@
       "SearchViewLike": false,
       "BottomSheetLike": false,
       "DatePickerLike": false,
+      "DateRangePickerLike": false,
       "SideSheetLike": false,
       "DialogLike": false,
       "RichTooltipLike": false,
@@ -10618,6 +11004,7 @@
       "SearchViewLike": false,
       "BottomSheetLike": false,
       "DatePickerLike": false,
+      "DateRangePickerLike": false,
       "SideSheetLike": false,
       "DialogLike": false,
       "RichTooltipLike": false,
@@ -10712,6 +11099,7 @@
       "SearchViewLike": false,
       "BottomSheetLike": false,
       "DatePickerLike": false,
+      "DateRangePickerLike": false,
       "SideSheetLike": false,
       "DialogLike": false,
       "RichTooltipLike": false,
@@ -10819,6 +11207,7 @@
       "SearchViewLike": false,
       "BottomSheetLike": false,
       "DatePickerLike": false,
+      "DateRangePickerLike": false,
       "SideSheetLike": false,
       "DialogLike": false,
       "RichTooltipLike": false,
@@ -11064,6 +11453,7 @@
       "SearchViewLike": false,
       "BottomSheetLike": false,
       "DatePickerLike": false,
+      "DateRangePickerLike": false,
       "SideSheetLike": false,
       "DialogLike": false,
       "RichTooltipLike": false,
@@ -11264,6 +11654,7 @@
       "SearchViewLike": false,
       "BottomSheetLike": false,
       "DatePickerLike": false,
+      "DateRangePickerLike": false,
       "SideSheetLike": false,
       "DialogLike": false,
       "RichTooltipLike": false,
@@ -11350,6 +11741,7 @@
       "SearchViewLike": false,
       "BottomSheetLike": false,
       "DatePickerLike": false,
+      "DateRangePickerLike": false,
       "SideSheetLike": false,
       "DialogLike": false,
       "RichTooltipLike": false,

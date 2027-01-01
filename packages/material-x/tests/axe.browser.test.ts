@@ -123,6 +123,15 @@ const DATE_PICKER = (attributes = '') =>
 function openDatePicker(fixture: HTMLElement): void {
   fixture.querySelector('mx-modal-date-picker')!.showModal();
 }
+
+/** A range dialog with its texts, and a range in it. */
+const DATE_RANGE_PICKER = (attributes = '') =>
+  `<mx-modal-date-range-picker style="--md-icon-font: ${DATE_PICKER_FAMILY}" lang="en-US" start="2025-08-17" end="2025-08-23" pickerlabel="Show the calendar" inputlabel="Type the dates" closelabel="Close"${attributes}><span slot="label">Select dates</span><span slot="empty">No dates</span><span slot="start">Start date</span><span slot="end">End date</span><span slot="error">Enter a date that you can choose</span><span slot="cancel">Cancel</span><span slot="confirm">Save</span></mx-modal-date-range-picker>`;
+
+function openDateRangePicker(fixture: HTMLElement): void {
+  fixture.querySelector('mx-modal-date-range-picker')!.showModal();
+}
+
 /** A side sheet's header, its text and its actions. */
 const SIDE_SHEET_CONTENT = `<mx-icon-button slot="back" color="standard" aria-label="Back">${ICON}</mx-icon-button><h2 slot="headline">Filters</h2><mx-icon-button slot="close" color="standard" aria-label="Close">${ICON}</mx-icon-button><p>Sort by date.</p><mx-button slot="actions">Save</mx-button><mx-button slot="actions" color="outlined">Cancel</mx-button>`;
 
@@ -751,6 +760,35 @@ const ROWS: Readonly<Record<string, readonly Row[]>> = {
       state: 'open, with disabled days',
       html: DATE_PICKER(' min="2025-08-10"'),
       change: openDatePicker,
+    },
+  ],
+  'mx-modal-date-range-picker': [
+    {
+      state: 'open, full-screen, with a calendar',
+      html: DATE_RANGE_PICKER(),
+      change: openDateRangePicker,
+    },
+    {
+      state: 'open, basic, with the years',
+      html: DATE_RANGE_PICKER(' layout="basic"'),
+      change(fixture) {
+        openDateRangePicker(fixture);
+        fixture
+          .querySelector('mx-modal-date-range-picker')!
+          .shadowRoot!.querySelector('.day[tabindex="0"]')!
+          .dispatchEvent(
+            new KeyboardEvent('keydown', {
+              key: 'Y',
+              shiftKey: true,
+              bubbles: true,
+            }),
+          );
+      },
+    },
+    {
+      state: 'open, with the text fields',
+      html: DATE_RANGE_PICKER(' mode="input"'),
+      change: openDateRangePicker,
     },
   ],
   'mx-tooltip': [
