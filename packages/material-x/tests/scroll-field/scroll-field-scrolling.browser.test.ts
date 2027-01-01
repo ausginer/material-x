@@ -1630,7 +1630,7 @@ describe('A list that the page changes during a movement', () => {
     {
       stage: 'a scroll',
       act: async (field: ScrollField) => {
-        await glide(getScroller(field), 13, 6);
+        await glide(getScroller(field), 13, 5);
       },
     },
     {
@@ -1919,35 +1919,6 @@ describe('A list that the page changes during a movement', () => {
     });
   });
 
-  it.each([
-    { from: '5', to: 3, sign: 1, end: '43' },
-    { from: '7', to: 5, sign: 1, end: '43' },
-    { from: '5', to: 7, sign: -1, end: '37' },
-    { from: '3', to: 5, sign: -1, end: '37' },
-  ])(
-    'should end a notch on $end right after the lowest number became $to for $from at rest',
-    async ({ from, to, sign, end }) => {
-      const field = await createField({ value: '40', min: from });
-      const scroller = getScroller(field);
-      await whenFree();
-
-      field.min = to;
-      await nextFrame();
-      scroller.dispatchEvent(new WheelEvent('wheel', { deltaY: sign * NOTCH }));
-
-      // A glide with an uneven start, which ends at the place that the notch
-      // asks for.
-      for (const way of [4, 3, 63, 46, 4]) {
-        // oxlint-disable-next-line no-await-in-loop -- each step follows the last
-        await glide(scroller, sign * way, 1);
-      }
-
-      await whenRested(field);
-
-      expect(readMiddle(field).text).toBe(end);
-    },
-  );
-
   /** Scrolls by 25 numbers towards the start, as a fast wheel does. */
   async function scrollFarUp(field: ScrollField): Promise<void> {
     const scroller = getScroller(field);
@@ -2026,10 +1997,14 @@ describe('The glide of a notch', () => {
   /**
    * Stands in for the browser's scrolling: the test alone gives the wheel's
    * event, the scroll positions and the `scrollend`. `goings` are the
-   * positions that the field scrolls to by itself.
+   * positions that the field scrolls to by itself after `prepare`.
    */
-  async function createGlide(container?: Element) {
+  async function createGlide(
+    container?: Element,
+    prepare?: (field: ScrollField) => Promise<void>,
+  ) {
     const field = await createField({ value: '40' }, container);
+    await prepare?.(field);
     const scroller = getScroller(field);
     const goings: Array<number | undefined> = [];
     const spy = vi.spyOn(scroller, 'scrollTo');
@@ -2104,6 +2079,36 @@ describe('The glide of a notch', () => {
       goings: [43 * ROW],
     });
   });
+
+  it.each([
+    { from: 5, to: 3, sign: 1, end: 43 },
+    { from: 7, to: 5, sign: 1, end: 43 },
+    { from: 5, to: 7, sign: -1, end: 37 },
+    { from: 3, to: 5, sign: -1, end: 37 },
+  ])(
+    'should go on to $end right after the lowest number became $to for $from at rest',
+    async ({ from, to, sign, end }) => {
+      const { goings, notch, scroll } = await createGlide(
+        undefined,
+        async (field) => {
+          field.min = from;
+          await whenFree();
+          field.min = to;
+          await nextFrame();
+        },
+      );
+      notch(false, { deltaY: sign * NOTCH });
+
+      // A glide with an uneven start, which ends at the place that the notch
+      // asks for.
+      for (const way of [4, 3, 63, 46, 4]) {
+        // oxlint-disable-next-line no-await-in-loop -- each step follows the last
+        await scroll(sign * way);
+      }
+
+      expect(goings).toStrictEqual([(end - to) * ROW]);
+    },
+  );
 
   it.each([
     {
