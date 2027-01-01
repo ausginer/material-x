@@ -185,8 +185,8 @@ function shouldReactToEvent(
 
 /**
  * Draws the press ripple of a component: a wave that spreads from where the
- * user presses. A component that reacts to a press calls it once, in its
- * constructor.
+ * user presses. A component that reacts to a press calls it in its constructor,
+ * once for each part that has a ripple of its own.
  *
  * @param host - The component. Its shadow root gets the ripple's sheet.
  * @param rippleElement - The component's own `.ripple` element, which draws the
@@ -195,9 +195,9 @@ function shouldReactToEvent(
  *   origin.
  * @param isInArea - Whether a press or a `click` is on the part of the
  *   component that has the ripple. Give it when the component has another
- *   control beside that part (`repo:RD-146`), and draw the hover from the same
- *   part in the component's sheet. A press or a `click` outside the part starts
- *   no wave, and a release outside it ends the wave.
+ *   control or another ripple beside that part (`repo:RD-146`), and draw the
+ *   hover from the same part in the component's sheet. A press or a `click`
+ *   outside the part starts no wave, and a release outside it ends the wave.
  * @param moveHost - Runs before each read of the box of `rippleHost`. Give it
  *   in a component of many items, to move its one box to the pressed item.
  */

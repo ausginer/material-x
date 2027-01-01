@@ -29,7 +29,8 @@ export type ScrollPool = Readonly<{
   has(index: number): boolean;
   /**
    * Scrolls to `row`. An instant scroll draws the row before it returns. A
-   * smooth one draws it before it returns if the row is next to the shown one.
+   * smooth one draws rows only on its way, so the row may have no element when
+   * it returns. Ask `has` first when the row needs one at once.
    */
   scrollTo(row: number, behavior: 'instant' | 'smooth'): void;
   /** Draws every element again. */

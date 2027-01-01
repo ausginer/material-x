@@ -1,8 +1,8 @@
 import { use, type ControlledElement } from '@ydinjs/core/element.js';
 
 /**
- * The windows that the month doesn't fit in below the header, and that are wide
- * enough for the header beside it.
+ * The windows in which the days would be lower than 48px below the header, and
+ * that are wide enough for the header beside the month.
  */
 const LOW_WINDOW = matchMedia('(min-width: 560px) and (height < 564px)');
 

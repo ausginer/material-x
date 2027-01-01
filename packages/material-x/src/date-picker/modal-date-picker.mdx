@@ -170,7 +170,12 @@ The attribute `value` gives the initial date. The picker follows it until the us
 
 Such a day takes focus, is announced as disabled and can't be selected. Without `min`, the calendar starts at 1900, and without `max` it ends with 2100. A `value` or a typed date outside these years extends them.
 
-**A selected date that the page excludes can't be confirmed.** When a write of `min`, `max` or `isDateDisabled` excludes the selected date of an open picker, or when the picker opens with such a `value`, the date stays selected and the confirm action is disabled. The user selects another day or cancels. Once the page allows the date again, it can be confirmed.
+**A selected date that the page excludes can't be confirmed.** A write of `min`, `max` or `isDateDisabled` can exclude the selected date of an open picker, and a picker can open with such a `value`. That doesn't clear the date, and what the confirm action does depends on the view:
+
+- **With the calendar or the years in view,** it is disabled.
+- **With the text field in view,** it is enabled. It keeps the dialog open and shows the text of the slot `error`.
+
+The user chooses another date or cancels. Once the page allows the date again, it can be confirmed.
 
 ## Texts and languages
 

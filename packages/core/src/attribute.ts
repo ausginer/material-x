@@ -15,7 +15,8 @@ export type AttributeValue = AttributePrimitive | object;
  * `boolean` attributes are presence-based and therefore stay non-nullable,
  * while the other attributes may be absent.
  *
- * @typeParam T - The primitive value represented by the attribute.
+ * @typeParam T - The value represented by the attribute, a primitive or an
+ *   object.
  */
 export type NullablePrimitive<T extends AttributeValue> = T extends boolean
   ? T
@@ -27,14 +28,16 @@ export type NullablePrimitive<T extends AttributeValue> = T extends boolean
  * `undefined` is accepted as a framework-friendly absent value and serializes
  * like `null` for nullable converters.
  *
- * @typeParam T - The primitive value represented by the attribute.
+ * @typeParam T - The value represented by the attribute, a primitive or an
+ *   object.
  */
 type WritablePrimitive<T extends AttributeValue> = T extends boolean
   ? T
   : T | null | undefined;
 
 /**
- * Generic attribute converter tuple for a primitive value type.
+ * Generic attribute converter tuple for a type of value, a primitive or an
+ * object.
  *
  * This helper allows built-in converters such as {@link Str} to be narrowed
  * at compile time, for example `Str as ConverterOf<'primary' | 'secondary'>`.
@@ -42,7 +45,8 @@ type WritablePrimitive<T extends AttributeValue> = T extends boolean
  * @remarks This narrowing affects only the static type contract. Runtime
  * conversion stays unchanged and does not validate string unions.
  *
- * @typeParam T - The primitive value represented by the converter.
+ * @typeParam T - The value represented by the converter, a primitive or an
+ *   object.
  */
 export interface ConverterOf<T extends AttributeValue> {
   readonly from: (value: string | null) => NullablePrimitive<T>;

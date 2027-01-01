@@ -54,10 +54,12 @@ const ModalDatePickerConstructor: Composed<
  * the user sees, and a write of another date replaces also the selection in an
  * open dialog. No write fires an event. `min` and `max` take the same values.
  *
- * **Dates that can't be chosen.** The confirm action is disabled while `min`,
- * `max` or `isDateDisabled` excludes the selected date, also when it is the
- * present `value`. A date that the page excludes while the dialog is open stays
- * selected, and can be confirmed once the page allows it again.
+ * **Dates that can't be chosen.** A date that `min`, `max` or `isDateDisabled`
+ * excludes can't be confirmed, also when it is the present `value`. With the
+ * calendar or the years in view, the confirm action is disabled. With the text
+ * field in view it isn't: it keeps the dialog open and shows the slot `error`.
+ * Excluding a date while the dialog is open doesn't clear it, and it can be
+ * confirmed once the page allows it again.
  *
  * **Closing.** Escape, a click on the scrim, the cancel action and
  * `requestClose()` are close requests: the picker fires `cancel`, which the

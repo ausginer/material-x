@@ -227,7 +227,8 @@ export function useDateDialog(
     const row = getMonthIndex(state, date);
 
     state.cursor = date;
-    // A smooth scroll draws only the months beside the shown one.
+    // The focus may go to the day next, and a smooth scroll draws no month before
+    // it returns. So the scroll is smooth only to a month that has an element.
     pool.scrollTo(
       row,
       behavior === 'smooth' && pool.has(row) ? 'smooth' : 'instant',
