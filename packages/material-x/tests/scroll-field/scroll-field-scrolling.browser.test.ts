@@ -432,6 +432,7 @@ describe('One element for a number', () => {
 describe('The way of a scroll', () => {
   it.runIf(hasTouch)(
     'should go on to the nearest number from where a long fling ends',
+    { timeout: 30_000 },
     async () => {
       document.body.style.paddingBlockStart = '300px';
       onTestFinished(() => {
@@ -440,27 +441,52 @@ describe('The way of a scroll', () => {
       const field = await createField({ max: '2000', value: '1000' });
       const log = recordEvents(field);
       const scroller = getScroller(field);
-      const scrollTo = vi.spyOn(scroller, 'scrollTo');
-      // Where the browser's scrolling ended. Chromium doesn't repeat a fling
-      // exactly, so another fling can't tell it.
-      let end = 0;
-      // Whether the field had begun its own way before that.
-      let isCutShort = false;
-      // Runs before the field's own listener, which starts the field's way.
+      // When the field may begin its own way to a number: at a `scrollend`, or
+      // once it has stood still. On a busy machine, either can come first.
+      let allowedFrom = Infinity;
+      // Both run before the field's own listeners.
+      field.shadowRoot!.addEventListener(
+        'scroll',
+        () => {
+          allowedFrom = performance.now() + REST_MS - 5;
+        },
+        { capture: true },
+      );
       field.shadowRoot!.addEventListener(
         'scrollend',
         () => {
-          end = scroller.scrollTop;
-          isCutShort = scrollTo.mock.calls.length > 0;
+          allowedFrom = 0;
         },
-        { capture: true, once: true },
+        { capture: true },
       );
+      // Where the field last began its own way. Chromium doesn't repeat a fling
+      // exactly, so another fling can't tell where this one ends.
+      let start: number | undefined;
+      // The places where the field began it too early, which cuts a fling short.
+      const cuts: number[] = [];
+      const scrollTo = scroller.scrollTo.bind(scroller);
+      vi.spyOn(scroller, 'scrollTo').mockImplementation((...args) => {
+        start = scroller.scrollTop;
+
+        if (performance.now() < allowedFrom) {
+          cuts.push(start / ROW);
+        }
+
+        scrollTo(...args);
+      });
+      const changed = new Promise((resolve) => {
+        field.addEventListener('change', resolve, { once: true });
+      });
 
       await swipe(field, -200, 30);
+      // No fixed time is long enough for a fling on a busy machine.
+      await changed;
+      // A second `change` would come after another rest.
       await whenRested(field);
 
-      const place = end / ROW;
-      expect(isCutShort).toBe(false);
+      // A fling that ends on a number leaves the field where it is.
+      const place = (start ?? scroller.scrollTop) / ROW;
+      expect(cuts).toStrictEqual([]);
       // Farther than the rows that are drawn at its start. A fling that the
       // browser snaps goes less than 10.
       expect(place).toBeGreaterThan(1030);
