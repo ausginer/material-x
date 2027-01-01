@@ -1,0 +1,186 @@
+=== The affected files, unmutated, at ad6b34b38 ===
+tests/list
+tests/core/animations
+tests/core/hover-layer.spec.browser.test.ts
+tests/button/press-wave.spec.browser.test.ts
+tests/button/press.browser.test.ts
+tests/switch/switch-press.browser.test.ts
+tests/navigation/navigation-rail.spec.browser.test.ts
+tests/private-properties.browser.test.ts
+tests/press-target.browser.test.ts
+tests/reduced-motion.browser.test.ts
+chromium: Test Files 24 passed (24) Tests 2185 passed | 11 skipped (2196)
+firefox: Test Files 24 passed (24) Tests 2162 passed | 34 skipped (2196)
+webkit: Test Files 24 passed (24) Tests 2158 passed | 38 skipped (2196)
+
+=== The new rows with the page's CPU slowed by DevTools' Emulation.setCPUThrottlingRate, in Chromium ===
+rate 6 tests/list/sortable-list.spec.browser.test.ts -t 'state layer': 38 passed | 35 skipped (73) Duration  65.48s (tests 93%, import 4%, worker 2%, setup 1%)
+rate 6 tests/list/sortable-list.browser.test.ts -t 'press wave': 5 passed | 241 skipped (246) Duration  15.91s (tests 54%, import 25%, worker 17%, setup 4%)
+rate 20 tests/list/sortable-list.spec.browser.test.ts -t 'state layer': 38 passed | 35 skipped (73) Duration  136.86s (tests 97%, import 2%, worker 1%)
+rate 20 tests/list/sortable-list.browser.test.ts -t 'press wave': 5 passed | 241 skipped (246) Duration  22.93s (tests 73%, import 12%, worker 12%, setup 3%)
+
+=== Mutations ===
+the layer is never drawn | chromium | tests/list/sortable-list.spec.browser.test.ts -t 'state layer': 24 failed | 14 passed | 35 skipped (73)
+    mx-sortable-list reorder contract > of the state layer on a button item > should draw it on the item held for 300 ms, at rest (#1366)
+    mx-sortable-list reorder contract > of the state layer on a button item > should draw it on the item held for 1000 ms, at rest (#1366)
+    mx-sortable-list reorder contract > of the state layer on a button item > should draw it on the item held for 1000 ms, after a further move (#1366)
+    mx-sortable-list reorder contract > of the state layer on a button item by its handle > should draw it on the item held for 300 ms, at rest (#1366)
+    mx-sortable-list reorder contract > of the state layer on a button item by its handle > should draw it on the item held for 1000 ms, at rest (#1366)
+    mx-sortable-list reorder contract > of the state layer on a button item by its handle > should draw it on the item held for 1000 ms, after a further move (#1366)
+    mx-sortable-list reorder contract > of the state layer on a selected button item > should draw it on the item held for 300 ms, at rest (#1366)
+    mx-sortable-list reorder contract > of the state layer on a selected button item > should draw it on the item held for 1000 ms, at rest (#1366)
+    mx-sortable-list reorder contract > of the state layer on a selected button item > should draw it on the item held for 1000 ms, after a further move (#1366)
+    mx-sortable-list reorder contract > of the state layer on a link item > should draw it on the item held for 300 ms, at rest (#1366)
+    mx-sortable-list reorder contract > of the state layer on a link item > should draw it on the item held for 1000 ms, at rest (#1366)
+    mx-sortable-list reorder contract > of the state layer on a link item > should draw it on the item held for 1000 ms, after a further move (#1366)
+    mx-sortable-list reorder contract > of the state layer on a link item by its handle > should draw it on the item held for 300 ms, at rest (#1366)
+    mx-sortable-list reorder contract > of the state layer on a link item by its handle > should draw it on the item held for 1000 ms, at rest (#1366)
+    mx-sortable-list reorder contract > of the state layer on a link item by its handle > should draw it on the item held for 1000 ms, after a further move (#1366)
+    mx-sortable-list reorder contract > of the state layer on a selected link item by its handle > should draw it on the item held for 300 ms, at rest (#1366)
+    mx-sortable-list reorder contract > of the state layer on a selected link item by its handle > should draw it on the item held for 1000 ms, at rest (#1366)
+    mx-sortable-list reorder contract > of the state layer on a selected link item by its handle > should draw it on the item held for 1000 ms, after a further move (#1366)
+    mx-sortable-list reorder contract > of the state layer on a button item > should draw it without the press wave, whose opacity would add to it
+    mx-sortable-list reorder contract > of the state layer on a button item by its handle > should draw it without the press wave, whose opacity would add to it
+    mx-sortable-list reorder contract > of the state layer on a selected button item > should draw it without the press wave, whose opacity would add to it
+    mx-sortable-list reorder contract > of the state layer on a link item > should draw it without the press wave, whose opacity would add to it
+    mx-sortable-list reorder contract > of the state layer on a link item by its handle > should draw it without the press wave, whose opacity would add to it
+    mx-sortable-list reorder contract > of the state layer on a selected link item by its handle > should draw it without the press wave, whose opacity would add to it
+the layer is never drawn | firefox | tests/list/sortable-list.spec.browser.test.ts -t 'state layer': 24 failed | 14 passed | 35 skipped (73)
+    mx-sortable-list reorder contract > of the state layer on a button item > should draw it on the item held for 300 ms, at rest (#1366)
+    mx-sortable-list reorder contract > of the state layer on a button item > should draw it on the item held for 1000 ms, at rest (#1366)
+    mx-sortable-list reorder contract > of the state layer on a button item > should draw it on the item held for 1000 ms, after a further move (#1366)
+    mx-sortable-list reorder contract > of the state layer on a button item by its handle > should draw it on the item held for 300 ms, at rest (#1366)
+    mx-sortable-list reorder contract > of the state layer on a button item by its handle > should draw it on the item held for 1000 ms, at rest (#1366)
+    mx-sortable-list reorder contract > of the state layer on a button item by its handle > should draw it on the item held for 1000 ms, after a further move (#1366)
+    mx-sortable-list reorder contract > of the state layer on a selected button item > should draw it on the item held for 300 ms, at rest (#1366)
+    mx-sortable-list reorder contract > of the state layer on a selected button item > should draw it on the item held for 1000 ms, at rest (#1366)
+    mx-sortable-list reorder contract > of the state layer on a selected button item > should draw it on the item held for 1000 ms, after a further move (#1366)
+    mx-sortable-list reorder contract > of the state layer on a link item > should draw it on the item held for 300 ms, at rest (#1366)
+    mx-sortable-list reorder contract > of the state layer on a link item > should draw it on the item held for 1000 ms, at rest (#1366)
+    mx-sortable-list reorder contract > of the state layer on a link item > should draw it on the item held for 1000 ms, after a further move (#1366)
+    mx-sortable-list reorder contract > of the state layer on a link item by its handle > should draw it on the item held for 300 ms, at rest (#1366)
+    mx-sortable-list reorder contract > of the state layer on a link item by its handle > should draw it on the item held for 1000 ms, at rest (#1366)
+    mx-sortable-list reorder contract > of the state layer on a link item by its handle > should draw it on the item held for 1000 ms, after a further move (#1366)
+    mx-sortable-list reorder contract > of the state layer on a selected link item by its handle > should draw it on the item held for 300 ms, at rest (#1366)
+    mx-sortable-list reorder contract > of the state layer on a selected link item by its handle > should draw it on the item held for 1000 ms, after a further move (#1366)
+    mx-sortable-list reorder contract > of the state layer on a button item > should draw it without the press wave, whose opacity would add to it
+    mx-sortable-list reorder contract > of the state layer on a button item by its handle > should draw it without the press wave, whose opacity would add to it
+    mx-sortable-list reorder contract > of the state layer on a selected button item > should draw it without the press wave, whose opacity would add to it
+    mx-sortable-list reorder contract > of the state layer on a link item > should draw it without the press wave, whose opacity would add to it
+    mx-sortable-list reorder contract > of the state layer on a link item by its handle > should draw it without the press wave, whose opacity would add to it
+    mx-sortable-list reorder contract > of the state layer on a selected link item by its handle > should draw it without the press wave, whose opacity would add to it
+    mx-sortable-list reorder contract > of the state layer on a selected link item by its handle > should draw it on the item held for 1000 ms, at rest (#1366)
+the layer is never drawn | webkit | tests/list/sortable-list.spec.browser.test.ts -t 'state layer': 24 failed | 14 passed | 35 skipped (73)
+    mx-sortable-list reorder contract > of the state layer on a button item > should draw it on the item held for 300 ms, at rest (#1366)
+    mx-sortable-list reorder contract > of the state layer on a button item > should draw it on the item held for 1000 ms, at rest (#1366)
+    mx-sortable-list reorder contract > of the state layer on a button item > should draw it on the item held for 1000 ms, after a further move (#1366)
+    mx-sortable-list reorder contract > of the state layer on a button item by its handle > should draw it on the item held for 300 ms, at rest (#1366)
+    mx-sortable-list reorder contract > of the state layer on a button item by its handle > should draw it on the item held for 1000 ms, at rest (#1366)
+    mx-sortable-list reorder contract > of the state layer on a button item by its handle > should draw it on the item held for 1000 ms, after a further move (#1366)
+    mx-sortable-list reorder contract > of the state layer on a selected button item > should draw it on the item held for 300 ms, at rest (#1366)
+    mx-sortable-list reorder contract > of the state layer on a selected button item > should draw it on the item held for 1000 ms, at rest (#1366)
+    mx-sortable-list reorder contract > of the state layer on a selected button item > should draw it on the item held for 1000 ms, after a further move (#1366)
+    mx-sortable-list reorder contract > of the state layer on a link item > should draw it on the item held for 300 ms, at rest (#1366)
+    mx-sortable-list reorder contract > of the state layer on a link item > should draw it on the item held for 1000 ms, at rest (#1366)
+    mx-sortable-list reorder contract > of the state layer on a link item > should draw it on the item held for 1000 ms, after a further move (#1366)
+    mx-sortable-list reorder contract > of the state layer on a link item by its handle > should draw it on the item held for 300 ms, at rest (#1366)
+    mx-sortable-list reorder contract > of the state layer on a link item by its handle > should draw it on the item held for 1000 ms, at rest (#1366)
+    mx-sortable-list reorder contract > of the state layer on a link item by its handle > should draw it on the item held for 1000 ms, after a further move (#1366)
+    mx-sortable-list reorder contract > of the state layer on a selected link item by its handle > should draw it on the item held for 300 ms, at rest (#1366)
+    mx-sortable-list reorder contract > of the state layer on a selected link item by its handle > should draw it on the item held for 1000 ms, at rest (#1366)
+    mx-sortable-list reorder contract > of the state layer on a selected link item by its handle > should draw it on the item held for 1000 ms, after a further move (#1366)
+    mx-sortable-list reorder contract > of the state layer on a button item > should draw it without the press wave, whose opacity would add to it
+    mx-sortable-list reorder contract > of the state layer on a button item by its handle > should draw it without the press wave, whose opacity would add to it
+    mx-sortable-list reorder contract > of the state layer on a selected button item > should draw it without the press wave, whose opacity would add to it
+    mx-sortable-list reorder contract > of the state layer on a link item > should draw it without the press wave, whose opacity would add to it
+    mx-sortable-list reorder contract > of the state layer on a link item by its handle > should draw it without the press wave, whose opacity would add to it
+    mx-sortable-list reorder contract > of the state layer on a selected link item by its handle > should draw it without the press wave, whose opacity would add to it
+the wave is drawn with the layer | chromium | tests/list/sortable-list.spec.browser.test.ts -t 'state layer': 6 failed | 32 passed | 35 skipped (73)
+    mx-sortable-list reorder contract > of the state layer on a button item > should draw it without the press wave, whose opacity would add to it
+    mx-sortable-list reorder contract > of the state layer on a button item by its handle > should draw it without the press wave, whose opacity would add to it
+    mx-sortable-list reorder contract > of the state layer on a selected button item > should draw it without the press wave, whose opacity would add to it
+    mx-sortable-list reorder contract > of the state layer on a link item > should draw it without the press wave, whose opacity would add to it
+    mx-sortable-list reorder contract > of the state layer on a link item by its handle > should draw it without the press wave, whose opacity would add to it
+    mx-sortable-list reorder contract > of the state layer on a selected link item by its handle > should draw it without the press wave, whose opacity would add to it
+the wave is drawn with the layer | firefox | tests/list/sortable-list.spec.browser.test.ts -t 'state layer': 6 failed | 32 passed | 35 skipped (73)
+    mx-sortable-list reorder contract > of the state layer on a button item > should draw it without the press wave, whose opacity would add to it
+    mx-sortable-list reorder contract > of the state layer on a button item by its handle > should draw it without the press wave, whose opacity would add to it
+    mx-sortable-list reorder contract > of the state layer on a selected button item > should draw it without the press wave, whose opacity would add to it
+    mx-sortable-list reorder contract > of the state layer on a link item > should draw it without the press wave, whose opacity would add to it
+    mx-sortable-list reorder contract > of the state layer on a link item by its handle > should draw it without the press wave, whose opacity would add to it
+    mx-sortable-list reorder contract > of the state layer on a selected link item by its handle > should draw it without the press wave, whose opacity would add to it
+the wave is drawn with the layer | webkit | tests/list/sortable-list.spec.browser.test.ts -t 'state layer': 6 failed | 32 passed | 35 skipped (73)
+    mx-sortable-list reorder contract > of the state layer on a button item > should draw it without the press wave, whose opacity would add to it
+    mx-sortable-list reorder contract > of the state layer on a button item by its handle > should draw it without the press wave, whose opacity would add to it
+    mx-sortable-list reorder contract > of the state layer on a selected button item > should draw it without the press wave, whose opacity would add to it
+    mx-sortable-list reorder contract > of the state layer on a link item > should draw it without the press wave, whose opacity would add to it
+    mx-sortable-list reorder contract > of the state layer on a link item by its handle > should draw it without the press wave, whose opacity would add to it
+    mx-sortable-list reorder contract > of the state layer on a selected link item by its handle > should draw it without the press wave, whose opacity would add to it
+the layer stays after the drop | chromium | tests/list/sortable-list.spec.browser.test.ts -t 'state layer': 8 failed | 30 passed | 35 skipped (73)
+    mx-sortable-list reorder contract > of the state layer on a button item > should draw none after the drop, with the pointer away
+    mx-sortable-list reorder contract > of the state layer on a button item by its handle > should draw none after the drop, with the pointer away
+    mx-sortable-list reorder contract > of the state layer on a link item > should draw none after the drop, with the pointer away
+    mx-sortable-list reorder contract > of the state layer on a link item by its handle > should draw none after the drop, with the pointer away
+    mx-sortable-list reorder contract > of the state layer on a selected button item > should draw none after the drop, with the pointer away
+    mx-sortable-list reorder contract > of the state layer on a selected link item by its handle > should draw none after the drop, with the pointer away
+    mx-sortable-list reorder contract > should draw no state layer on mx-list-button-item in a key move
+    mx-sortable-list reorder contract > should draw no state layer on mx-list-link-item in a key move
+the layer stays after the drop | firefox | tests/list/sortable-list.spec.browser.test.ts -t 'state layer': 8 failed | 30 passed | 35 skipped (73)
+    mx-sortable-list reorder contract > of the state layer on a button item > should draw none after the drop, with the pointer away
+    mx-sortable-list reorder contract > of the state layer on a button item by its handle > should draw none after the drop, with the pointer away
+    mx-sortable-list reorder contract > of the state layer on a link item > should draw none after the drop, with the pointer away
+    mx-sortable-list reorder contract > of the state layer on a link item by its handle > should draw none after the drop, with the pointer away
+    mx-sortable-list reorder contract > of the state layer on a selected button item > should draw none after the drop, with the pointer away
+    mx-sortable-list reorder contract > of the state layer on a selected link item by its handle > should draw none after the drop, with the pointer away
+    mx-sortable-list reorder contract > should draw no state layer on mx-list-button-item in a key move
+    mx-sortable-list reorder contract > should draw no state layer on mx-list-link-item in a key move
+the layer stays after the drop | webkit | tests/list/sortable-list.spec.browser.test.ts -t 'state layer': 8 failed | 30 passed | 35 skipped (73)
+    mx-sortable-list reorder contract > of the state layer on a button item > should draw none after the drop, with the pointer away
+    mx-sortable-list reorder contract > of the state layer on a button item by its handle > should draw none after the drop, with the pointer away
+    mx-sortable-list reorder contract > of the state layer on a link item > should draw none after the drop, with the pointer away
+    mx-sortable-list reorder contract > of the state layer on a link item by its handle > should draw none after the drop, with the pointer away
+    mx-sortable-list reorder contract > of the state layer on a selected button item > should draw none after the drop, with the pointer away
+    mx-sortable-list reorder contract > of the state layer on a selected link item by its handle > should draw none after the drop, with the pointer away
+    mx-sortable-list reorder contract > should draw no state layer on mx-list-button-item in a key move
+    mx-sortable-list reorder contract > should draw no state layer on mx-list-link-item in a key move
+the lifted look in a key move too | chromium | tests/list/sortable-list.spec.browser.test.ts -t 'state layer': 2 failed | 36 passed | 35 skipped (73)
+    mx-sortable-list reorder contract > should draw no state layer on mx-list-button-item in a key move
+    mx-sortable-list reorder contract > should draw no state layer on mx-list-link-item in a key move
+the lifted look in a key move too | firefox | tests/list/sortable-list.spec.browser.test.ts -t 'state layer': 2 failed | 36 passed | 35 skipped (73)
+    mx-sortable-list reorder contract > should draw no state layer on mx-list-button-item in a key move
+    mx-sortable-list reorder contract > should draw no state layer on mx-list-link-item in a key move
+the lifted look in a key move too | webkit | tests/list/sortable-list.spec.browser.test.ts -t 'state layer': 2 failed | 36 passed | 35 skipped (73)
+    mx-sortable-list reorder contract > should draw no state layer on mx-list-button-item in a key move
+    mx-sortable-list reorder contract > should draw no state layer on mx-list-link-item in a key move
+the ripple is drawn in forced colors | chromium | tests/list/sortable-list.spec.browser.test.ts -t 'state layer': 6 failed | 32 passed | 35 skipped (73)
+    mx-sortable-list reorder contract > in forced colors > should draw no state layer on a button item in a pointer drag
+    mx-sortable-list reorder contract > in forced colors > should draw no state layer on a button item by its handle in a pointer drag
+    mx-sortable-list reorder contract > in forced colors > should draw no state layer on a selected button item in a pointer drag
+    mx-sortable-list reorder contract > in forced colors > should draw no state layer on a link item in a pointer drag
+    mx-sortable-list reorder contract > in forced colors > should draw no state layer on a link item by its handle in a pointer drag
+    mx-sortable-list reorder contract > in forced colors > should draw no state layer on a selected link item by its handle in a pointer drag
+the ripple is drawn in forced colors | firefox | tests/list/sortable-list.spec.browser.test.ts -t 'state layer': 6 failed | 32 passed | 35 skipped (73)
+    mx-sortable-list reorder contract > in forced colors > should draw no state layer on a button item in a pointer drag
+    mx-sortable-list reorder contract > in forced colors > should draw no state layer on a button item by its handle in a pointer drag
+    mx-sortable-list reorder contract > in forced colors > should draw no state layer on a selected button item in a pointer drag
+    mx-sortable-list reorder contract > in forced colors > should draw no state layer on a link item in a pointer drag
+    mx-sortable-list reorder contract > in forced colors > should draw no state layer on a link item by its handle in a pointer drag
+    mx-sortable-list reorder contract > in forced colors > should draw no state layer on a selected link item by its handle in a pointer drag
+the ripple is drawn in forced colors | webkit | tests/list/sortable-list.spec.browser.test.ts -t 'state layer': 6 failed | 32 passed | 35 skipped (73)
+    mx-sortable-list reorder contract > in forced colors > should draw no state layer on a button item in a pointer drag
+    mx-sortable-list reorder contract > in forced colors > should draw no state layer on a button item by its handle in a pointer drag
+    mx-sortable-list reorder contract > in forced colors > should draw no state layer on a selected button item in a pointer drag
+    mx-sortable-list reorder contract > in forced colors > should draw no state layer on a link item in a pointer drag
+    mx-sortable-list reorder contract > in forced colors > should draw no state layer on a link item by its handle in a pointer drag
+    mx-sortable-list reorder contract > in forced colors > should draw no state layer on a selected link item by its handle in a pointer drag
+the ripple ignores the lost capture | chromium | tests/list/sortable-list.browser.test.ts -t 'mx-sortable-list touch': 4 failed | 13 passed | 229 skipped (246)
+    mx-sortable-list touch > should end the press wave of a button item after a touch with which the page scrolls (#1366)
+    mx-sortable-list touch > should end the press wave of a button item after a touch with which the item moves (#1366)
+    mx-sortable-list touch > should draw no press wave on an icon button whose touch drags the item after the delay of its wave (#1372)
+    mx-sortable-list touch > should draw no press wave on an icon button whose touch drags the item during the delay of its wave (#1372)
+the loss after a release ends the press too | chromium | tests/list/sortable-list.browser.test.ts -t 'mx-sortable-list touch': 1 failed | 16 passed | 229 skipped (246)
+    mx-sortable-list touch > should start one press wave on an icon button that is tapped (#1372)
+the loss during the delay ends nothing | chromium | tests/list/sortable-list.browser.test.ts -t 'mx-sortable-list touch': 1 failed | 16 passed | 229 skipped (246)
+    mx-sortable-list touch > should draw no press wave on an icon button whose touch drags the item during the delay of its wave (#1372)
+another pointer's loss ends the press too | chromium | tests/list/sortable-list.browser.test.ts -t 'mx-sortable-list touch': 17 passed | 229 skipped (246)
+another pointer's loss ends the press too | chromium | tests/core/animations: 50 passed (50)
