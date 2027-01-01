@@ -1,0 +1,77 @@
+import { expect, it, onTestFinished } from 'vitest';
+import { commands, server } from 'vitest/browser';
+import { capture, nextFrame, whenFontsReady } from './browser.ts';
+import { addBadge, barOf, createTabs, implOf } from './tabs/tabs.fixtures.ts';
+const out = (k: string, v: unknown) => console.log('PROBE ' + server.browser + ' ' + k + ' ' + JSON.stringify(v));
+const css = (text: string) => { const e = document.createElement('style'); e.textContent = text; document.head.append(e); onTestFinished(() => e.remove()); };
+const bar = 'mx-tabs::part(bar)';
+const PAGE: Record<string, string> = {
+  none: '',
+  'background: red': bar + '{ background: red }',
+  'background: transparent': bar + '{ background: transparent }',
+  'background-size: auto': bar + '{ background-size: auto }',
+  'background-color: Highlight': bar + '{ background-color: Highlight }',
+  'background: Highlight !important': bar + '{ background: Highlight !important }',
+  'background-image: none': bar + '{ background-image: none }',
+  'border-block-end: 0': bar + '{ border-block-end: 0 }',
+  'part unforced, red': bar + '{ forced-color-adjust: none; background-color: red }',
+  'container color transparent on Highlight': 'mx-tabs { --md-tabs-container-color: transparent; background-color: Highlight }',
+  'host unforced': 'mx-tabs { forced-color-adjust: none }',
+  'padding-inline-start: 52px': bar + '{ padding-inline-start: 52px }',
+};
+it.skipIf(server.browser === 'webkit').each(Object.keys(PAGE))('forced %s', { tags: ['playwright'] }, async (name) => {
+  css(PAGE[name]!);
+  await commands.emulateForcedColors(true);
+  const { tabs, items } = await createTabs({ selected: 1, width: 400 });
+  await whenFontsReady(); await nextFrame();
+  const b = barOf(tabs); const image = await capture(b);
+  const at = (x: number, y: number) => [...image.data.slice((y * image.width + x) * 4, (y * image.width + x) * 4 + 3)].join(' ');
+  const h = Math.round(b.getBoundingClientRect().height);
+  const label = implOf(items[0]!).querySelector('.label')!;
+  out('forced | ' + name, { height: h, middle: at(3, 10), aboveLine: at(3, h - 2), line: at(3, h - 1), lineEnd: at(396, h - 1), label: getComputedStyle(label).color });
+  await commands.emulateForcedColors(false);
+});
+it('two lines', async () => {
+  for (const variant of [undefined, 'secondary'] as const) {
+    const { tabs, items } = await createTabs({ variant, icon: 'flight', width: 200 });
+    items[0]!.append(' and a second line'); await whenFontsReady(); await nextFrame();
+    const top = barOf(tabs).getBoundingClientRect().top;
+    const l = implOf(items[0]!).querySelector('.label')!; const r = document.createRange(); r.selectNodeContents(l);
+    out('two lines ' + (variant ?? 'primary'), { bar: barOf(tabs).getBoundingClientRect().height, tab: implOf(items[0]!).getBoundingClientRect().height, label: l.getBoundingClientRect().height, labelTop: l.getBoundingClientRect().top - top, iconTop: items[0]!.querySelector('mx-icon')!.getBoundingClientRect().top - top });
+    tabs.remove();
+  }
+});
+it('hover and press on the last pixel', async () => {
+  const { tabs, items } = await createTabs({ selected: 1, width: 400 });
+  tabs.style.marginTop = '20px'; await nextFrame();
+  const b = barOf(tabs).getBoundingClientRect(); const impl = implOf(items[0]!); const t = impl.getBoundingClientRect(); const x = t.left + t.width / 2;
+  await commands.pointerPress(x, b.bottom - 0.5); await nextFrame();
+  const down = { hover: impl.matches(':hover'), active: impl.matches(':active') };
+  await commands.pointerRelease(); await nextFrame();
+  const after = impl.matches(':hover');
+  await commands.pointerPress(x, b.bottom + 0.5); await nextFrame();
+  const below = { hover: impl.matches(':hover'), active: impl.matches(':active') };
+  await commands.pointerRelease();
+  await commands.pointerPress(x, b.top - 0.5); await nextFrame();
+  const above = { hover: impl.matches(':hover'), active: impl.matches(':active') };
+  await commands.pointerRelease();
+  out('last pixel', { down, after, below, above });
+});
+it.each([0.9, 1.1, 1.25, 1.5, 1.75])('zoom %s', async (zoom) => {
+  const res: unknown[] = [];
+  for (const variant of [undefined, 'secondary'] as const) for (const icon of [undefined, 'flight']) {
+    const { tabs } = await createTabs({ variant, icon, layout: 'scrollable', width: 200 });
+    tabs.style.zoom = String(zoom); await nextFrame();
+    const b = barOf(tabs); b.scrollTop = 10; await nextFrame();
+    res.push([b.scrollHeight - b.clientHeight, b.scrollTop]); tabs.remove();
+  }
+  out('zoom ' + zoom + ' [overflow, scrollTop]', res);
+});
+it.each([['primary', 'flight'], ['secondary', 'flight'], ['primary', undefined], ['secondary', undefined]] as const)('badge %s %s', async (variant, icon) => {
+  const { tabs, items } = await createTabs({ variant: variant === 'secondary' ? 'secondary' : undefined, selected: 1, width: 400, icon });
+  const badge = addBadge(items[0]!, '3'); await whenFontsReady(); await nextFrame(); await nextFrame();
+  const b = barOf(tabs); const image = await capture(b); const br = b.getBoundingClientRect(); const bb = badge.getBoundingClientRect(); const cx = Math.floor(bb.left - br.left + bb.width / 2); const y0 = Math.max(0, Math.floor(bb.top - br.top) - 1); const dump: string[] = [];
+  for (let y = y0; y < y0 + 19; y++) { let s = ''; for (let x = cx - 9; x <= cx + 9; x++) { const g = image.data[(y * image.width + x) * 4 + 1]!; s += g > 180 ? '#' : g > 100 ? '+' : '.'; } dump.push(y + ':' + s); }
+  out('badge ' + variant + ' ' + (icon ?? 'label'), { badgeTop: bb.top - br.top, dump });
+  expect(true).toBe(true);
+});

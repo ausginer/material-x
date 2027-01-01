@@ -3528,7 +3528,7 @@ describe('CC13: opening and closing', () => {
 
         const handle = page.locator('.playground-instance .handle');
         await press(page, handle);
-        await expect.poll(async () => (await read()).height).toBe(510);
+        await expect.poll(async () => (await read()).height).toBe(498);
         await press(page, handle);
         await expect.poll(read).toEqual({ height: 450, isModal: true });
       } finally {

@@ -7,15 +7,17 @@
  */
 import { setAttribute } from '@ydinjs/core/attribute.js';
 import motionEffects from '@ydinjs/tproc/default/motion-effects.js';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, onTestFinished } from 'vitest';
 import { commands, server, userEvent } from 'vitest/browser';
 import {
+  capture,
   nextFrame,
   nextPaint,
   resolveComputed,
   setReducedMotion,
   settleAnimations,
   slotChanged,
+  srgb,
 } from '../browser.ts';
 import { focusFirst } from '../focus-indicator.ts';
 import { createWrapper } from '../wrapper.fixtures.ts';
@@ -24,11 +26,13 @@ import {
   createSlottedBars,
   createTab,
   createTabs,
+  DIVIDER_OPTIONS,
   implOf,
   indicatorDrawn,
   indicatorOf,
   nextTask,
   openPrerenderedTabs,
+  pressDivider,
   readFocusedIndicator,
   select,
   type TabsFixture,
@@ -1113,25 +1117,348 @@ describe.each(['ltr', 'rtl'] as const)(
   },
 );
 
+/** A page's style on the bar or on its host, in forced colors. */
+type ForcedPage = Readonly<{
+  name: string;
+  css: string;
+  /** The bar's background there, by default the variant's container color. */
+  background?: string;
+  layout?: 'scrollable';
+  dir?: 'rtl';
+  /** Whether the style takes the tabs out of forced colors. */
+  isUnforced?: boolean;
+}>;
+
+/** The inline size of the box that {@link PAGE_BOX} draws, in pixels. */
+const PAGE_BOX_WIDTH = 24;
+
+/** A page's own box on the part, as tall as the bar and at its right end. */
+const PAGE_BOX = `mx-tabs::part(bar)::after { content: ''; position: absolute; inset: 0 0 0 auto; block-size: 100%; inline-size: ${PAGE_BOX_WIDTH}px; background: linear-gradient(to right, transparent, white); }`;
+
+const FORCED_PAGES: readonly ForcedPage[] = [
+  { name: 'no style', css: '', background: 'Canvas' },
+  {
+    name: 'a background on the part',
+    css: 'mx-tabs::part(bar) { background: red; }',
+    background: 'Canvas',
+  },
+  {
+    name: 'a transparent background on the part',
+    css: 'mx-tabs::part(bar) { background: transparent; }',
+    background: 'Canvas',
+  },
+  {
+    name: 'a system color on the part',
+    css: 'mx-tabs::part(bar) { background-color: Highlight; }',
+    background: 'Highlight',
+  },
+  {
+    name: 'no border on the part',
+    css: 'mx-tabs::part(bar) { border-block-end: 0; }',
+    background: 'Canvas',
+  },
+  {
+    name: 'the part out of forced colors',
+    css: 'mx-tabs::part(bar) { forced-color-adjust: none; background-color: red; }',
+    background: 'red',
+    isUnforced: true,
+  },
+  {
+    name: 'a transparent container on a system color',
+    css: 'mx-tabs { --md-tabs-container-color: transparent; background-color: Highlight; }',
+    background: 'Highlight',
+  },
+  {
+    name: 'the host out of forced colors',
+    css: 'mx-tabs { forced-color-adjust: none; }',
+    isUnforced: true,
+  },
+  {
+    name: 'a scrollable bar and its padding',
+    css: 'mx-tabs::part(bar) { padding-inline-start: 52px; }',
+    background: 'Canvas',
+    layout: 'scrollable',
+  },
+  {
+    name: 'a scrollable bar right to left',
+    css: '',
+    background: 'Canvas',
+    layout: 'scrollable',
+    dir: 'rtl',
+  },
+  {
+    name: "a scrollable bar and the page's own box on the part",
+    css: PAGE_BOX,
+    background: 'Canvas',
+    layout: 'scrollable',
+  },
+];
+
+const LONG_LABELS: readonly string[] = [
+  'First destination',
+  'Second destination',
+  'Third destination',
+  'Fourth destination',
+];
+
+/** Adds a page's style sheet for the row that calls it. */
+function addPageStyle(css: string): void {
+  const sheet = document.createElement('style');
+  sheet.textContent = css;
+  document.head.append(sheet);
+  onTestFinished(() => sheet.remove());
+}
+
+/** The color of a pixel of `image`, without its alpha. */
+function colorAt(image: ImageData, x: number, y: number): readonly number[] {
+  const index = (y * image.width + x) * 4;
+  return [...image.data.slice(index, index + 3)];
+}
+
+/** What {@link readDividerAt} reads of a bar in forced colors. */
+type ZoomedDivider = Readonly<{
+  /** Whether the divider is drawn at the bar's right end. */
+  isDrawn: boolean;
+  /** Whether the pixel above it is the indicator's, at the indicator's center. */
+  isUnderIndicator: boolean;
+}>;
+
+/**
+ * Draws a bar with a selected first tab under `zoom`, `offset` pixels of the
+ * screen below a whole one, and reads the divider.
+ */
+async function readDividerAt(
+  zoom: number,
+  offset: number,
+  layout?: 'scrollable',
+): Promise<ZoomedDivider> {
+  const box = document.createElement('div');
+  box.style.cssText = 'padding: 20px; inline-size: 440px';
+  document.body.append(box);
+  const { tabs, items } = await createTabs({
+    layout,
+    width: 200,
+    labels: LONG_LABELS,
+    selected: 0,
+    panels: 0,
+    parent: box,
+  });
+  tabs.style.zoom = `${zoom}`;
+  tabs.style.marginBlockStart = `${offset / zoom}px`;
+  await nextFrame();
+  const image = await capture(box);
+  const origin = box.getBoundingClientRect();
+  const bar = barOf(tabs).getBoundingClientRect();
+  const indicator = indicatorOf(items[0]!).getBoundingClientRect();
+  box.remove();
+  const line = srgb(resolveComputed('color', 'CanvasText')).slice(0, 3);
+  const isLine = (x: number, y: number) =>
+    colorAt(image, Math.round(x - origin.left), y).every(
+      (channel, index) => channel === line[index],
+    );
+  // The labels end higher than these rows, at every zoom that is read.
+  const bottom = Math.round(bar.bottom - origin.top);
+  const top = [-3, -2, -1, 0, 1]
+    .map((row) => bottom + row)
+    .find((y) => isLine(bar.right - 5, y));
+
+  return {
+    isDrawn: top !== undefined,
+    // Both are in `CanvasText`, so a row of the bar between them is what
+    // tells them apart.
+    isUnderIndicator:
+      top !== undefined &&
+      isLine((indicator.left + indicator.right) / 2, top - 1),
+  };
+}
+
 describe.skipIf(server.browser === 'webkit')(
   'mx-tabs forced colors',
   { tags: ['playwright'] },
   () => {
-    it('should draw the selected indicator and the divider in CanvasText', async () => {
-      await commands.emulateForcedColors(true);
-      const { tabs, items } = await createTabs({ selected: 1 });
-      const bar = getComputedStyle(barOf(tabs));
+    it.each([undefined, 'secondary'] as const)(
+      'should keep the heights of the bar and its tabs, variant %s',
+      async (variant) => {
+        const read = async () => {
+          const { tabs, items } = await createTabs({ variant });
 
-      expect([
-        getComputedStyle(indicatorOf(items[1]!)).backgroundColor,
-        bar.borderBottomStyle,
-        bar.borderBottomColor,
-      ]).toEqual([
-        resolveComputed('color', 'CanvasText'),
-        'solid',
-        resolveComputed('color', 'CanvasText'),
-      ]);
+          return [barOf(tabs), implOf(items[0]!)].map(
+            (element) => element.getBoundingClientRect().height,
+          );
+        };
+        const heights = await read();
+        await commands.emulateForcedColors(true);
+
+        expect(await read()).toEqual(heights);
+      },
+    );
+
+    it("should keep the place of a page's title on the tabs' baseline (repo:RD-291)", async () => {
+      const row = document.createElement('div');
+      row.style.cssText = 'display: flex; align-items: baseline';
+      const title = document.createElement('span');
+      title.textContent = 'Orders';
+      row.append(title);
+      document.body.append(row);
+      const { tabs } = await createTabs({
+        width: 600,
+        panels: 0,
+        parent: row,
+      });
+      const read = () =>
+        title.getBoundingClientRect().top - tabs.getBoundingClientRect().top;
+      const top = read();
+      await commands.emulateForcedColors(true);
+
+      expect(read()).toBe(top);
     });
+
+    it("should keep how far a page's own box scrolls to tabs wider than the bar (repo:RD-291)", async () => {
+      addPageStyle('mx-tab::part(impl) { min-inline-size: 150px; }');
+      const box = document.createElement('div');
+      box.style.cssText = 'overflow: auto; inline-size: 300px';
+      document.body.append(box);
+      await createTabs({ labels: LONG_LABELS, panels: 0, parent: box });
+      const read = () => box.scrollWidth - box.clientWidth;
+      const distance = read();
+      await commands.emulateForcedColors(true);
+
+      expect({ isScrolled: distance > 0, distance: read() }).toEqual({
+        isScrolled: true,
+        distance,
+      });
+    });
+
+    describe.each(['tabs', 'link-tabs'] as const)('mx-%s', (kind) => {
+      it.each(DIVIDER_OPTIONS)(
+        'should click the tab above the divider, and none below the bar, variant $variant, layout $layout (repo:RD-291)',
+        async (options) => {
+          await commands.emulateForcedColors(true);
+
+          expect(await pressDivider({ ...options, kind })).toEqual({
+            onDivider: 1,
+            belowBar: 0,
+            blockScroll: 0,
+          });
+        },
+      );
+    });
+
+    it('should draw the selected indicator in CanvasText', async () => {
+      await commands.emulateForcedColors(true);
+      const { items } = await createTabs({ selected: 1 });
+
+      expect(getComputedStyle(indicatorOf(items[1]!)).backgroundColor).toBe(
+        resolveComputed('background-color', 'CanvasText'),
+      );
+    });
+
+    it.each(FORCED_PAGES)(
+      "should keep the bar's background and draw the divider across the bar, with $name (repo:RD-291)",
+      async ({ css, background, layout, dir, isUnforced = false }) => {
+        addPageStyle(css);
+        const { tabs, items } = await createTabs({
+          layout,
+          dir,
+          // Its indicator is at neither end of the bar, at any scroll position.
+          selected: 3,
+          width: 300,
+          labels: LONG_LABELS,
+        });
+        const bar = barOf(tabs);
+        const label = implOf(items[0]!).querySelector('.label')!;
+        const ownBackground = getComputedStyle(bar).backgroundColor;
+        const ownLabel = getComputedStyle(label).color;
+        await commands.emulateForcedColors(true);
+        const { height, width } = bar.getBoundingClientRect();
+        // A system color can be translucent, so the row reads it as painted.
+        const swatch = document.createElement('div');
+        swatch.style.cssText = `forced-color-adjust: none; block-size: 8px; background-color: ${background ?? ownBackground}`;
+        document.body.append(swatch);
+        const above = colorAt(await capture(swatch), 1, 1);
+        const line = srgb(resolveComputed('color', 'CanvasText')).slice(0, 3);
+        const ends = [
+          [above, above],
+          [line, line],
+        ];
+        // The container and not the bar: `capture` contains the paint of what
+        // it takes, which would place and clip the divider's box by itself.
+        const read = async (scrollLeft: number) => {
+          bar.scrollLeft = scrollLeft;
+          const image = await capture(tabs);
+
+          return [height - 2, height - 1].map((y) =>
+            [1, width - 2].map((x) => colorAt(image, x, y)),
+          );
+        };
+
+        expect({
+          height,
+          start: await read(0),
+          end: await read(dir === 'rtl' ? -bar.scrollWidth : bar.scrollWidth),
+          label: getComputedStyle(label).color,
+        }).toEqual({
+          height: 48,
+          start: ends,
+          end: ends,
+          label: isUnforced ? ownLabel : resolveComputed('color', 'CanvasText'),
+        });
+      },
+    );
+
+    it("should draw a scrollable bar beside the page's own box on the part as without that box (repo:RD-291)", async () => {
+      const { tabs } = await createTabs({
+        layout: 'scrollable',
+        width: 300,
+        labels: LONG_LABELS,
+      });
+      await commands.emulateForcedColors(true);
+      const { height, width } = barOf(tabs).getBoundingClientRect();
+      // Every row above the divider, up to the page's box.
+      const read = async () => {
+        const image = await capture(tabs);
+
+        return Array.from({ length: height - 1 }, (_, y) =>
+          image.data
+            .slice(
+              y * image.width * 4,
+              (y * image.width + width - PAGE_BOX_WIDTH) * 4,
+            )
+            .join(' '),
+        );
+      };
+      const without = await read();
+      addPageStyle(PAGE_BOX);
+      const beside = await read();
+
+      // The rows that differ, because the pixels are too many to print.
+      expect(
+        beside.flatMap((row, y) => (row === without[y] ? [] : [y])),
+      ).toEqual([]);
+    });
+
+    it.each(
+      [0.5, 0.9, 1.25].flatMap((zoom) =>
+        ([undefined, 'scrollable'] as const).map(
+          (layout) => [zoom, layout] as const,
+        ),
+      ),
+    )(
+      'should draw the divider right below the indicator at every position, zoom %s, layout %s (repo:RD-291)',
+      async (zoom, layout) => {
+        await commands.emulateForcedColors(true);
+        const readings: ZoomedDivider[] = [];
+
+        for (let step = 0; step < 10; step++) {
+          // oxlint-disable-next-line no-await-in-loop -- one bar at a time is in the page
+          readings.push(await readDividerAt(zoom, step / 10, layout));
+        }
+
+        expect(readings).toEqual(
+          readings.map(() => ({ isDrawn: true, isUnderIndicator: true })),
+        );
+      },
+    );
 
     it.each([
       ['a primary tab', {}],
