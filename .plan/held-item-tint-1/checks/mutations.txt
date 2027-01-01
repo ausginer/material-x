@@ -1,0 +1,214 @@
+
+the source as it is
+  chromium, tests/list/sortable-list.spec.browser.test.ts: 38 passed | 35 skipped (73)
+  firefox, tests/list/sortable-list.spec.browser.test.ts: 38 passed | 35 skipped (73)
+  webkit, tests/list/sortable-list.spec.browser.test.ts: 38 passed | 35 skipped (73)
+  chromium, tests/list/sortable-list.browser.test.ts: 14 passed | 229 skipped (243)
+
+the source of the base
+  chromium, tests/list/sortable-list.spec.browser.test.ts: 24 failed | 14 passed | 35 skipped (73)
+    mx-sortable-list reorder contract > of the state layer on a button item > should draw it on the item held for 300 ms, at rest (#1366)
+    mx-sortable-list reorder contract > of the state layer on a button item > should draw it on the item held for 1000 ms, at rest (#1366)
+    mx-sortable-list reorder contract > of the state layer on a button item > should draw it on the item held for 1000 ms, after a further move (#1366)
+    mx-sortable-list reorder contract > of the state layer on a button item by its handle > should draw it on the item held for 300 ms, at rest (#1366)
+    mx-sortable-list reorder contract > of the state layer on a button item by its handle > should draw it on the item held for 1000 ms, at rest (#1366)
+    mx-sortable-list reorder contract > of the state layer on a button item by its handle > should draw it on the item held for 1000 ms, after a further move (#1366)
+    mx-sortable-list reorder contract > of the state layer on a selected button item > should draw it on the item held for 300 ms, at rest (#1366)
+    mx-sortable-list reorder contract > of the state layer on a selected button item > should draw it on the item held for 1000 ms, at rest (#1366)
+    mx-sortable-list reorder contract > of the state layer on a selected button item > should draw it on the item held for 1000 ms, after a further move (#1366)
+    mx-sortable-list reorder contract > of the state layer on a link item > should draw it on the item held for 300 ms, at rest (#1366)
+    mx-sortable-list reorder contract > of the state layer on a link item > should draw it on the item held for 1000 ms, at rest (#1366)
+    mx-sortable-list reorder contract > of the state layer on a link item > should draw it on the item held for 1000 ms, after a further move (#1366)
+    mx-sortable-list reorder contract > of the state layer on a link item by its handle > should draw it on the item held for 300 ms, at rest (#1366)
+    mx-sortable-list reorder contract > of the state layer on a link item by its handle > should draw it on the item held for 1000 ms, at rest (#1366)
+    mx-sortable-list reorder contract > of the state layer on a link item by its handle > should draw it on the item held for 1000 ms, after a further move (#1366)
+    mx-sortable-list reorder contract > of the state layer on a selected link item by its handle > should draw it on the item held for 300 ms, at rest (#1366)
+    mx-sortable-list reorder contract > of the state layer on a selected link item by its handle > should draw it on the item held for 1000 ms, at rest (#1366)
+    mx-sortable-list reorder contract > of the state layer on a selected link item by its handle > should draw it on the item held for 1000 ms, after a further move (#1366)
+    mx-sortable-list reorder contract > of the state layer on a button item > should draw it without the press wave, whose opacity would add to it
+    mx-sortable-list reorder contract > of the state layer on a button item by its handle > should draw it without the press wave, whose opacity would add to it
+    mx-sortable-list reorder contract > of the state layer on a selected button item > should draw it without the press wave, whose opacity would add to it
+    mx-sortable-list reorder contract > of the state layer on a link item > should draw it without the press wave, whose opacity would add to it
+    mx-sortable-list reorder contract > of the state layer on a link item by its handle > should draw it without the press wave, whose opacity would add to it
+    mx-sortable-list reorder contract > of the state layer on a selected link item by its handle > should draw it without the press wave, whose opacity would add to it
+    > AssertionError: expected [ 188, 236, 231 ] to deeply equal [ …(3) ]
+    > AssertionError: expected [ false, true ] to deeply equal [ true, false ]
+  firefox, tests/list/sortable-list.spec.browser.test.ts: 24 failed | 14 passed | 35 skipped (73)
+    mx-sortable-list reorder contract > of the state layer on a button item > should draw it on the item held for 300 ms, at rest (#1366)
+    mx-sortable-list reorder contract > of the state layer on a button item > should draw it on the item held for 1000 ms, at rest (#1366)
+    mx-sortable-list reorder contract > of the state layer on a button item > should draw it on the item held for 1000 ms, after a further move (#1366)
+    mx-sortable-list reorder contract > of the state layer on a button item by its handle > should draw it on the item held for 300 ms, at rest (#1366)
+    mx-sortable-list reorder contract > of the state layer on a button item by its handle > should draw it on the item held for 1000 ms, at rest (#1366)
+    mx-sortable-list reorder contract > of the state layer on a button item by its handle > should draw it on the item held for 1000 ms, after a further move (#1366)
+    mx-sortable-list reorder contract > of the state layer on a selected button item > should draw it on the item held for 300 ms, at rest (#1366)
+    mx-sortable-list reorder contract > of the state layer on a selected button item > should draw it on the item held for 1000 ms, at rest (#1366)
+    mx-sortable-list reorder contract > of the state layer on a selected button item > should draw it on the item held for 1000 ms, after a further move (#1366)
+    mx-sortable-list reorder contract > of the state layer on a link item > should draw it on the item held for 300 ms, at rest (#1366)
+    mx-sortable-list reorder contract > of the state layer on a link item > should draw it on the item held for 1000 ms, at rest (#1366)
+    mx-sortable-list reorder contract > of the state layer on a link item > should draw it on the item held for 1000 ms, after a further move (#1366)
+    mx-sortable-list reorder contract > of the state layer on a link item by its handle > should draw it on the item held for 300 ms, at rest (#1366)
+    mx-sortable-list reorder contract > of the state layer on a link item by its handle > should draw it on the item held for 1000 ms, at rest (#1366)
+    mx-sortable-list reorder contract > of the state layer on a link item by its handle > should draw it on the item held for 1000 ms, after a further move (#1366)
+    mx-sortable-list reorder contract > of the state layer on a selected link item by its handle > should draw it on the item held for 300 ms, at rest (#1366)
+    mx-sortable-list reorder contract > of the state layer on a selected link item by its handle > should draw it on the item held for 1000 ms, at rest (#1366)
+    mx-sortable-list reorder contract > of the state layer on a selected link item by its handle > should draw it on the item held for 1000 ms, after a further move (#1366)
+    mx-sortable-list reorder contract > of the state layer on a button item > should draw it without the press wave, whose opacity would add to it
+    mx-sortable-list reorder contract > of the state layer on a button item by its handle > should draw it without the press wave, whose opacity would add to it
+    mx-sortable-list reorder contract > of the state layer on a selected button item > should draw it without the press wave, whose opacity would add to it
+    mx-sortable-list reorder contract > of the state layer on a link item > should draw it without the press wave, whose opacity would add to it
+    mx-sortable-list reorder contract > of the state layer on a link item by its handle > should draw it without the press wave, whose opacity would add to it
+    mx-sortable-list reorder contract > of the state layer on a selected link item by its handle > should draw it without the press wave, whose opacity would add to it
+    > AssertionError: expected [ 188, 236, 231 ] to deeply equal [ …(3) ]
+    > AssertionError: expected [ false, true ] to deeply equal [ true, false ]
+  webkit, tests/list/sortable-list.spec.browser.test.ts: 24 failed | 14 passed | 35 skipped (73)
+    mx-sortable-list reorder contract > of the state layer on a button item > should draw it on the item held for 300 ms, at rest (#1366)
+    mx-sortable-list reorder contract > of the state layer on a button item > should draw it on the item held for 1000 ms, at rest (#1366)
+    mx-sortable-list reorder contract > of the state layer on a button item > should draw it on the item held for 1000 ms, after a further move (#1366)
+    mx-sortable-list reorder contract > of the state layer on a button item by its handle > should draw it on the item held for 300 ms, at rest (#1366)
+    mx-sortable-list reorder contract > of the state layer on a button item by its handle > should draw it on the item held for 1000 ms, at rest (#1366)
+    mx-sortable-list reorder contract > of the state layer on a button item by its handle > should draw it on the item held for 1000 ms, after a further move (#1366)
+    mx-sortable-list reorder contract > of the state layer on a selected button item > should draw it on the item held for 300 ms, at rest (#1366)
+    mx-sortable-list reorder contract > of the state layer on a selected button item > should draw it on the item held for 1000 ms, at rest (#1366)
+    mx-sortable-list reorder contract > of the state layer on a selected button item > should draw it on the item held for 1000 ms, after a further move (#1366)
+    mx-sortable-list reorder contract > of the state layer on a link item > should draw it on the item held for 300 ms, at rest (#1366)
+    mx-sortable-list reorder contract > of the state layer on a link item > should draw it on the item held for 1000 ms, at rest (#1366)
+    mx-sortable-list reorder contract > of the state layer on a link item > should draw it on the item held for 1000 ms, after a further move (#1366)
+    mx-sortable-list reorder contract > of the state layer on a link item by its handle > should draw it on the item held for 300 ms, at rest (#1366)
+    mx-sortable-list reorder contract > of the state layer on a link item by its handle > should draw it on the item held for 1000 ms, at rest (#1366)
+    mx-sortable-list reorder contract > of the state layer on a link item by its handle > should draw it on the item held for 1000 ms, after a further move (#1366)
+    mx-sortable-list reorder contract > of the state layer on a selected link item by its handle > should draw it on the item held for 300 ms, at rest (#1366)
+    mx-sortable-list reorder contract > of the state layer on a selected link item by its handle > should draw it on the item held for 1000 ms, at rest (#1366)
+    mx-sortable-list reorder contract > of the state layer on a selected link item by its handle > should draw it on the item held for 1000 ms, after a further move (#1366)
+    mx-sortable-list reorder contract > of the state layer on a button item > should draw it without the press wave, whose opacity would add to it
+    mx-sortable-list reorder contract > of the state layer on a button item by its handle > should draw it without the press wave, whose opacity would add to it
+    mx-sortable-list reorder contract > of the state layer on a selected button item > should draw it without the press wave, whose opacity would add to it
+    mx-sortable-list reorder contract > of the state layer on a link item > should draw it without the press wave, whose opacity would add to it
+    mx-sortable-list reorder contract > of the state layer on a link item by its handle > should draw it without the press wave, whose opacity would add to it
+    mx-sortable-list reorder contract > of the state layer on a selected link item by its handle > should draw it without the press wave, whose opacity would add to it
+    > AssertionError: expected [ 188, 236, 231 ] to deeply equal [ …(3) ]
+    > AssertionError: expected [ 188, 236, 231 ] to deeply equal [ …(3) ]
+    > AssertionError: expected [ false, true ] to deeply equal [ true, false ]
+  chromium, tests/list/sortable-list.browser.test.ts: 2 failed | 12 passed | 229 skipped (243)
+    mx-sortable-list touch > should end the press wave of a button item after a touch with which the page scrolls (#1366)
+    mx-sortable-list touch > should end the press wave of a button item after a touch with which the item moves (#1366)
+    > AssertionError: expected 2 to be +0 // Object.is equality
+    > Caused by: Error: Matcher did not succeed in time.
+
+the lifted look in a key move too
+  chromium, tests/list/sortable-list.spec.browser.test.ts: 2 failed | 36 passed | 35 skipped (73)
+    mx-sortable-list reorder contract > should draw no state layer on mx-list-button-item in a key move
+    mx-sortable-list reorder contract > should draw no state layer on mx-list-link-item in a key move
+    > AssertionError: expected [ [ true, true, '0px' ] ] to deeply equal [ [ true, false, '0px' ] ]
+  firefox, tests/list/sortable-list.spec.browser.test.ts: 2 failed | 36 passed | 35 skipped (73)
+    mx-sortable-list reorder contract > should draw no state layer on mx-list-button-item in a key move
+    mx-sortable-list reorder contract > should draw no state layer on mx-list-link-item in a key move
+    > AssertionError: expected [ [ true, true, '0px' ] ] to deeply equal [ [ true, false, '0px' ] ]
+  webkit, tests/list/sortable-list.spec.browser.test.ts: 2 failed | 36 passed | 35 skipped (73)
+    mx-sortable-list reorder contract > should draw no state layer on mx-list-button-item in a key move
+    mx-sortable-list reorder contract > should draw no state layer on mx-list-link-item in a key move
+    > AssertionError: expected [ [ true, true, '0px' ] ] to deeply equal [ [ true, false, '0px' ] ]
+  chromium, tests/list/sortable-list.browser.test.ts: 14 passed | 229 skipped (243)
+
+the layer stays after the drop
+  chromium, tests/list/sortable-list.spec.browser.test.ts: 8 failed | 30 passed | 35 skipped (73)
+    mx-sortable-list reorder contract > of the state layer on a button item > should draw none after the drop, with the pointer away
+    mx-sortable-list reorder contract > of the state layer on a button item by its handle > should draw none after the drop, with the pointer away
+    mx-sortable-list reorder contract > of the state layer on a link item > should draw none after the drop, with the pointer away
+    mx-sortable-list reorder contract > of the state layer on a link item by its handle > should draw none after the drop, with the pointer away
+    mx-sortable-list reorder contract > of the state layer on a selected button item > should draw none after the drop, with the pointer away
+    mx-sortable-list reorder contract > of the state layer on a selected link item by its handle > should draw none after the drop, with the pointer away
+    mx-sortable-list reorder contract > should draw no state layer on mx-list-button-item in a key move
+    mx-sortable-list reorder contract > should draw no state layer on mx-list-link-item in a key move
+    > AssertionError: expected [ 231, 232, 222 ] to deeply equal [ 249, 250, 239 ]
+    > AssertionError: expected [ 204, 214, 186 ] to deeply equal [ 220, 231, 200 ]
+    > AssertionError: expected [ [ true, true, '0px' ] ] to deeply equal [ [ true, false, '0px' ] ]
+  firefox, tests/list/sortable-list.spec.browser.test.ts: 8 failed | 30 passed | 35 skipped (73)
+    mx-sortable-list reorder contract > of the state layer on a button item > should draw none after the drop, with the pointer away
+    mx-sortable-list reorder contract > of the state layer on a button item by its handle > should draw none after the drop, with the pointer away
+    mx-sortable-list reorder contract > of the state layer on a link item > should draw none after the drop, with the pointer away
+    mx-sortable-list reorder contract > of the state layer on a link item by its handle > should draw none after the drop, with the pointer away
+    mx-sortable-list reorder contract > of the state layer on a selected button item > should draw none after the drop, with the pointer away
+    mx-sortable-list reorder contract > of the state layer on a selected link item by its handle > should draw none after the drop, with the pointer away
+    mx-sortable-list reorder contract > should draw no state layer on mx-list-button-item in a key move
+    mx-sortable-list reorder contract > should draw no state layer on mx-list-link-item in a key move
+    > AssertionError: expected [ 230, 231, 221 ] to deeply equal [ 249, 250, 239 ]
+    > AssertionError: expected [ 204, 214, 185 ] to deeply equal [ 220, 231, 200 ]
+    > AssertionError: expected [ [ true, true, '0px' ] ] to deeply equal [ [ true, false, '0px' ] ]
+  webkit, tests/list/sortable-list.spec.browser.test.ts: 8 failed | 30 passed | 35 skipped (73)
+    mx-sortable-list reorder contract > of the state layer on a button item > should draw none after the drop, with the pointer away
+    mx-sortable-list reorder contract > of the state layer on a button item by its handle > should draw none after the drop, with the pointer away
+    mx-sortable-list reorder contract > of the state layer on a link item > should draw none after the drop, with the pointer away
+    mx-sortable-list reorder contract > of the state layer on a link item by its handle > should draw none after the drop, with the pointer away
+    mx-sortable-list reorder contract > of the state layer on a selected button item > should draw none after the drop, with the pointer away
+    mx-sortable-list reorder contract > of the state layer on a selected link item by its handle > should draw none after the drop, with the pointer away
+    mx-sortable-list reorder contract > should draw no state layer on mx-list-button-item in a key move
+    mx-sortable-list reorder contract > should draw no state layer on mx-list-link-item in a key move
+    > AssertionError: expected [ 230, 231, 221 ] to deeply equal [ 249, 250, 239 ]
+    > AssertionError: expected [ 204, 214, 185 ] to deeply equal [ 220, 231, 200 ]
+    > AssertionError: expected [ [ true, true, '0px' ] ] to deeply equal [ [ true, false, '0px' ] ]
+  chromium, tests/list/sortable-list.browser.test.ts: 14 passed | 229 skipped (243)
+
+the wave is drawn with the layer
+  chromium, tests/list/sortable-list.spec.browser.test.ts: 6 failed | 32 passed | 35 skipped (73)
+    mx-sortable-list reorder contract > of the state layer on a button item > should draw it without the press wave, whose opacity would add to it
+    mx-sortable-list reorder contract > of the state layer on a button item by its handle > should draw it without the press wave, whose opacity would add to it
+    mx-sortable-list reorder contract > of the state layer on a selected button item > should draw it without the press wave, whose opacity would add to it
+    mx-sortable-list reorder contract > of the state layer on a link item > should draw it without the press wave, whose opacity would add to it
+    mx-sortable-list reorder contract > of the state layer on a link item by its handle > should draw it without the press wave, whose opacity would add to it
+    mx-sortable-list reorder contract > of the state layer on a selected link item by its handle > should draw it without the press wave, whose opacity would add to it
+    > AssertionError: expected [ true, true ] to deeply equal [ true, false ]
+  firefox, tests/list/sortable-list.spec.browser.test.ts: 6 failed | 32 passed | 35 skipped (73)
+    mx-sortable-list reorder contract > of the state layer on a button item > should draw it without the press wave, whose opacity would add to it
+    mx-sortable-list reorder contract > of the state layer on a button item by its handle > should draw it without the press wave, whose opacity would add to it
+    mx-sortable-list reorder contract > of the state layer on a link item > should draw it without the press wave, whose opacity would add to it
+    mx-sortable-list reorder contract > of the state layer on a link item by its handle > should draw it without the press wave, whose opacity would add to it
+    mx-sortable-list reorder contract > of the state layer on a selected link item by its handle > should draw it without the press wave, whose opacity would add to it
+    mx-sortable-list reorder contract > of the state layer on a selected button item > should draw it without the press wave, whose opacity would add to it
+    > AssertionError: expected [ true, true ] to deeply equal [ true, false ]
+    > AssertionError: expected [ true, true ] to deeply equal [ true, false ]
+  webkit, tests/list/sortable-list.spec.browser.test.ts: 6 failed | 32 passed | 35 skipped (73)
+    mx-sortable-list reorder contract > of the state layer on a button item > should draw it without the press wave, whose opacity would add to it
+    mx-sortable-list reorder contract > of the state layer on a button item by its handle > should draw it without the press wave, whose opacity would add to it
+    mx-sortable-list reorder contract > of the state layer on a selected button item > should draw it without the press wave, whose opacity would add to it
+    mx-sortable-list reorder contract > of the state layer on a link item > should draw it without the press wave, whose opacity would add to it
+    mx-sortable-list reorder contract > of the state layer on a link item by its handle > should draw it without the press wave, whose opacity would add to it
+    mx-sortable-list reorder contract > of the state layer on a selected link item by its handle > should draw it without the press wave, whose opacity would add to it
+    > AssertionError: expected [ true, true ] to deeply equal [ true, false ]
+  chromium, tests/list/sortable-list.browser.test.ts: 14 passed | 229 skipped (243)
+
+the ripple is drawn in forced colors
+  chromium, tests/list/sortable-list.spec.browser.test.ts: 6 failed | 32 passed | 35 skipped (73)
+    mx-sortable-list reorder contract > in forced colors > should draw no state layer on a button item in a pointer drag
+    mx-sortable-list reorder contract > in forced colors > should draw no state layer on a button item by its handle in a pointer drag
+    mx-sortable-list reorder contract > in forced colors > should draw no state layer on a selected button item in a pointer drag
+    mx-sortable-list reorder contract > in forced colors > should draw no state layer on a link item in a pointer drag
+    mx-sortable-list reorder contract > in forced colors > should draw no state layer on a link item by its handle in a pointer drag
+    mx-sortable-list reorder contract > in forced colors > should draw no state layer on a selected link item by its handle in a pointer drag
+    > AssertionError: expected 'block' to be 'none' // Object.is equality
+  firefox, tests/list/sortable-list.spec.browser.test.ts: 6 failed | 32 passed | 35 skipped (73)
+    mx-sortable-list reorder contract > in forced colors > should draw no state layer on a button item in a pointer drag
+    mx-sortable-list reorder contract > in forced colors > should draw no state layer on a button item by its handle in a pointer drag
+    mx-sortable-list reorder contract > in forced colors > should draw no state layer on a selected button item in a pointer drag
+    mx-sortable-list reorder contract > in forced colors > should draw no state layer on a link item in a pointer drag
+    mx-sortable-list reorder contract > in forced colors > should draw no state layer on a link item by its handle in a pointer drag
+    mx-sortable-list reorder contract > in forced colors > should draw no state layer on a selected link item by its handle in a pointer drag
+    > AssertionError: expected 'block' to be 'none' // Object.is equality
+  webkit, tests/list/sortable-list.spec.browser.test.ts: 6 failed | 32 passed | 35 skipped (73)
+    mx-sortable-list reorder contract > in forced colors > should draw no state layer on a button item in a pointer drag
+    mx-sortable-list reorder contract > in forced colors > should draw no state layer on a button item by its handle in a pointer drag
+    mx-sortable-list reorder contract > in forced colors > should draw no state layer on a selected button item in a pointer drag
+    mx-sortable-list reorder contract > in forced colors > should draw no state layer on a link item in a pointer drag
+    mx-sortable-list reorder contract > in forced colors > should draw no state layer on a link item by its handle in a pointer drag
+    mx-sortable-list reorder contract > in forced colors > should draw no state layer on a selected link item by its handle in a pointer drag
+    > AssertionError: expected 'block' to be 'none' // Object.is equality
+  chromium, tests/list/sortable-list.browser.test.ts: 14 passed | 229 skipped (243)
+
+the drag ends no wave
+  chromium, tests/list/sortable-list.spec.browser.test.ts: 38 passed | 35 skipped (73)
+  firefox, tests/list/sortable-list.spec.browser.test.ts: 38 passed | 35 skipped (73)
+  webkit, tests/list/sortable-list.spec.browser.test.ts: 38 passed | 35 skipped (73)
+  chromium, tests/list/sortable-list.browser.test.ts: 2 failed | 12 passed | 229 skipped (243)
+    mx-sortable-list touch > should end the press wave of a button item after a touch with which the page scrolls (#1366)
+    mx-sortable-list touch > should end the press wave of a button item after a touch with which the item moves (#1366)
+    > AssertionError: expected 2 to be +0 // Object.is equality
+    > Caused by: Error: Matcher did not succeed in time.
