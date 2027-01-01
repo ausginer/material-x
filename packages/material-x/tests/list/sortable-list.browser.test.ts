@@ -3649,6 +3649,43 @@ describe.runIf(server.browser === 'chromium')('mx-sortable-list touch', () => {
       expect(events).toEqual([]);
     },
   );
+
+  // Drag takes the touch's capture in both, so the item hears no release.
+  it.each([
+    ['the page scrolls', 'auto', 0],
+    ['the item moves', 'none', 1],
+  ] as const)(
+    'should end the press wave of a button item after a touch with which %s (#1366)',
+    async (_, touchAction, moves) => {
+      const [list, [a, b]] = await createTouchList(
+        null,
+        'lead',
+        'mx-list-button-item',
+      );
+      a!.style.touchAction = touchAction;
+      const events = recordReorders(list);
+      const ripple = a!.shadowRoot!.querySelector('.ripple')!;
+      const animations = () => ripple.getAnimations({ subtree: true }).length;
+      const [x, y] = centerOf(visualOf(a!));
+      const [, toY] = centerOf(visualOf(b!));
+
+      await commands.touch('touchStart', [x, y]);
+      // The wave starts after the ripple's touch delay.
+      await expect.poll(animations).toBeGreaterThan(0);
+      await commands.touch('touchMove', [x, y + 12]);
+      await nextFrame();
+      await commands.touch('touchMove', [x, toY + 10]);
+      await nextFrame();
+      await commands.touch('touchEnd');
+      await whenSettled(list, a!);
+
+      await expect.poll(animations).toBe(0);
+      expect([
+        events.length,
+        getComputedStyle(ripple, '::after').width,
+      ]).toEqual([moves, '0px']);
+    },
+  );
 });
 
 describe('mx-sortable-list live region part', () => {

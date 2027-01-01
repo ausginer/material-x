@@ -188,13 +188,17 @@ function shouldReactToEvent(
  * starts no wave, as on a control beside the component's own (`repo:RD-146`),
  * and the release outside it of a press that started in it ends the wave.
  * The component's sheet then draws the hover from `pressArea` too.
+ *
+ * @returns The function that ends the wave of a press in progress, as its
+ * release does. A component calls it when something else takes the press over,
+ * such as a drag, because the release of a touch then never reaches the host.
  */
 export function useRipple(
   host: ControlledElement,
   rippleElement: HTMLElement,
   rippleHost: HTMLElement = host,
   pressArea?: HTMLElement,
-): void {
+): () => void {
   host.shadowRoot!.adoptedStyleSheets.push(css);
 
   let state: State = INACTIVE;
@@ -329,6 +333,12 @@ export function useRipple(
     opacityAnimation.cancel();
   };
 
+  const endPress = () => {
+    if (state !== INACTIVE) {
+      void endAnimation();
+    }
+  };
+
   // An element out of the document shows no ripple, so its press ends.
   use(host, {
     disconnected() {
@@ -427,9 +437,7 @@ export function useRipple(
     }
 
     // release a held mouse or pen press that moves outside the element
-    if (state !== INACTIVE) {
-      void endAnimation();
-    }
+    endPress();
   });
   host.addEventListener('pointerup', (event: PointerEvent) => {
     // The browser gives the `click` of such a press to an ancestor of
@@ -466,4 +474,6 @@ export function useRipple(
 
     void endAnimation();
   });
+
+  return endPress;
 }
