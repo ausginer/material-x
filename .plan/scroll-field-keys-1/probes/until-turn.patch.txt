@@ -1,35 +1,14 @@
 --- a/useScrolling.ts
 +++ b/useScrolling.ts
-@@ -136,6 +136,9 @@
-   // the user's, and how near to it the scroll position has come.
-   let destination: number | null = null;
-   let nearest = 0;
+@@ -138,0 +139,3 @@
 +  // The way of the scroll that the field's own one replaced, which goes on for a
 +  // while: -1, 1 or 0, and undefined until the next scroll event tells.
 +  let carried: number | undefined = 0;
-   let turn: Turn | undefined;
-   // The last event of the wheel, with what it replaced.
-   let step:
-@@ -297,6 +300,7 @@
-     }
- 
-     hold = null;
+@@ -299,0 +303 @@
 +    carried = destination === null ? 0 : undefined;
-     destination = next;
-     nearest = distanceTo(next);
-     turn = undefined;
-@@ -472,6 +476,7 @@
- 
-     const now = performance.now();
-     const previous = way;
+@@ -474,0 +479 @@
 +    const sign = Math.sign(scroller.scrollTop - top);
-     way = Math.abs(scroller.scrollTop - top);
-     speed = way / clamp(now - time, 1, FRAME_MS);
-     top = scroller.scrollTop;
-@@ -482,7 +487,13 @@
- 
-     if (destination !== null) {
-       const left = distanceTo(destination);
+@@ -485 +490,7 @@
 -      nearest = Math.min(nearest, left);
 +      carried ??= sign;
 +
@@ -38,6 +17,3 @@
 +      }
 +
 +      nearest = carried ? left : Math.min(nearest, left);
- 
-       if (left - nearest < rowHeight() / 2) {
-         return;
