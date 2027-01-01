@@ -67,7 +67,7 @@ Bytes, and with Brotli. _Before_ is the published site on 2026-12-29.
 
 ## To look at the pages
 
-In `packages/site`, `aube exec just projects` builds the site with the four pages and serves it. Open `http://localhost:4321/material-x/projects/drag/`, whose links lead to the other three. The build takes about two minutes, and needs material-x's build.
+In `packages/site`, `aube exec just projects` builds the site with the four pages and serves it. Open `http://localhost:4321/projects/drag/`, whose links lead to the other three. The build takes about two minutes, and needs material-x's build.
 
 The rail and the top bar there are today's. Unit C changes them.
 

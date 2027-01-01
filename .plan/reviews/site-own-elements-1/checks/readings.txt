@@ -1,0 +1,122 @@
+Readings at e352382df, 2026-12-31, on a fresh build of that head in slot s.
+
+# 1. The affected files, unmutated, one engine at a time (passed, skipped)
+chromium: gates 5, snapshot 112, back-forward-cache 8, home 125, picker 93, project-colors 63, scheme 14, snapshot-fixture 79, snapshot-rest 14
+firefox: back-forward-cache 0 (8 skipped), home 125, picker 92 (1 skipped), project-colors 63, scheme 14, snapshot-fixture 77 (2 skipped), snapshot-rest 14, snapshot 78
+webkit: back-forward-cache 0 (8 skipped), home 123 (2 skipped), picker 74 (15 skipped), project-colors 63, scheme 14, snapshot-fixture 77 (2 skipped), snapshot-rest 14, snapshot 78
+snapshot in Chromium is two files: 78 of tests/rows and 34 of tests.
+No test fails. The skipped ones have an engine condition in the row: #807's and SM5's closing outside Chromium, #778's outside Chromium, #1042's and HM13's forced colors in WebKit.
+
+# 2. The pictures: node .plan/site-own-elements-1/probes/look.ts <engine> <before> <after>
+before: e12dc14bc. after: e352382df. Both with their own project page and with the snapshot.
+
+## chromium
+equal  401ccf72dcdf  401ccf72dcdf  home, light, bar at 360px
+equal  b183c6c27b06  b183c6c27b06  home, light, bar at 700px
+equal  31463a4fbaa7  31463a4fbaa7  home, light, bar
+equal  d6ed80e7fb6d  d6ed80e7fb6d  home, light, bar after an arrow key
+equal  c4c36a337de1  c4c36a337de1  home, light, popover
+equal  d7114afc9e50  d7114afc9e50  home, light, popover after an arrow key
+equal  c94fa95b17b0  c94fa95b17b0  home, dark, bar at 360px
+equal  a4c957dcd0c3  a4c957dcd0c3  home, dark, bar at 700px
+equal  aad78624ef69  aad78624ef69  home, dark, bar
+equal  304faca041c1  304faca041c1  home, dark, bar after an arrow key
+equal  bcd902cb2317  bcd902cb2317  home, dark, popover
+equal  8dd1222a93d5  8dd1222a93d5  home, dark, popover after an arrow key
+equal  5fa2fa6d1b0a  5fa2fa6d1b0a  material-x, light, popover
+equal  cfdedff9ae72  cfdedff9ae72  material-x, light, popover after an arrow key
+equal  d69d1987da31  d69d1987da31  material-x, dark, popover
+equal  948c668513c0  948c668513c0  material-x, dark, popover after an arrow key
+equal  f37a16abf4b0  f37a16abf4b0  box-quad, light, popover
+equal  8b487452822a  8b487452822a  box-quad, light, popover after an arrow key
+equal  19f9374a149f  19f9374a149f  box-quad, dark, popover
+equal  5a300e4a2441  5a300e4a2441  box-quad, dark, popover after an arrow key
+equal  dfb9e4dfca56  dfb9e4dfca56  drag, light, popover
+equal  a31e72d42a8d  a31e72d42a8d  drag, light, popover after an arrow key
+equal  9579bfe65a28  9579bfe65a28  drag, dark, popover
+equal  d393051c25f3  d393051c25f3  drag, dark, popover after an arrow key
+equal  18e374ce1003  18e374ce1003  core, light, popover
+equal  d3ed6ee44492  d3ed6ee44492  core, light, popover after an arrow key
+equal  b61396337b4d  b61396337b4d  core, dark, popover
+equal  00d9e2473bb4  00d9e2473bb4  core, dark, popover after an arrow key
+chromium: 28 pictures, 0 different
+
+## firefox
+equal  0525d9d118aa  0525d9d118aa  home, light, bar at 360px
+equal  d4dc49591cef  d4dc49591cef  home, light, bar at 700px
+equal  685bad561f32  685bad561f32  home, light, bar
+equal  e7e20834fc62  e7e20834fc62  home, light, bar after an arrow key
+equal  198d3ef0c48d  198d3ef0c48d  home, light, popover
+equal  725625b367e8  725625b367e8  home, light, popover after an arrow key
+equal  0f273d35c3db  0f273d35c3db  home, dark, bar at 360px
+equal  fa9f1c6c2c33  fa9f1c6c2c33  home, dark, bar at 700px
+equal  2fd47ad08c7e  2fd47ad08c7e  home, dark, bar
+equal  61daa48dedd2  61daa48dedd2  home, dark, bar after an arrow key
+equal  2154738c2988  2154738c2988  home, dark, popover
+equal  77e956ac9741  77e956ac9741  home, dark, popover after an arrow key
+equal  3b0bbde03c9d  3b0bbde03c9d  material-x, light, popover
+equal  2325cf8f7401  2325cf8f7401  material-x, light, popover after an arrow key
+equal  934b472ad319  934b472ad319  material-x, dark, popover
+equal  4623ac61cb81  4623ac61cb81  material-x, dark, popover after an arrow key
+equal  5592e9e8f44f  5592e9e8f44f  box-quad, light, popover
+equal  d8b42b9633c8  d8b42b9633c8  box-quad, light, popover after an arrow key
+equal  48583cca4f13  48583cca4f13  box-quad, dark, popover
+equal  c0a56544f386  c0a56544f386  box-quad, dark, popover after an arrow key
+equal  acb42a450da2  acb42a450da2  drag, light, popover
+equal  e1c887f6181b  e1c887f6181b  drag, light, popover after an arrow key
+equal  965f3e6f1296  965f3e6f1296  drag, dark, popover
+equal  72a8f040921c  72a8f040921c  drag, dark, popover after an arrow key
+equal  14fcd6e4e6ed  14fcd6e4e6ed  core, light, popover
+equal  c95b9878768f  c95b9878768f  core, light, popover after an arrow key
+equal  b4d8e2244a9c  b4d8e2244a9c  core, dark, popover
+equal  60bd59cc2e73  60bd59cc2e73  core, dark, popover after an arrow key
+firefox: 28 pictures, 0 different
+
+## webkit
+equal  0d6f915b469d  0d6f915b469d  home, light, bar at 360px
+equal  05f61f65d46e  05f61f65d46e  home, light, bar at 700px
+equal  8ffd8b30c61f  8ffd8b30c61f  home, light, bar
+equal  17a43505f78f  17a43505f78f  home, light, bar after an arrow key
+equal  3ebb3fd3887d  3ebb3fd3887d  home, light, popover
+equal  4c510c9c6201  4c510c9c6201  home, light, popover after an arrow key
+equal  f7e0e70aadf1  f7e0e70aadf1  home, dark, bar at 360px
+equal  b53db4550ab8  b53db4550ab8  home, dark, bar at 700px
+equal  2332e863e89e  2332e863e89e  home, dark, bar
+equal  824e0a873f74  824e0a873f74  home, dark, bar after an arrow key
+equal  bbfcadad9b60  bbfcadad9b60  home, dark, popover
+equal  e11eb54d5383  e11eb54d5383  home, dark, popover after an arrow key
+equal  c2138b727b58  c2138b727b58  material-x, light, popover
+equal  4bd2090bcdd6  4bd2090bcdd6  material-x, light, popover after an arrow key
+equal  2246bfbef549  2246bfbef549  material-x, dark, popover
+equal  19bc50b4feb4  19bc50b4feb4  material-x, dark, popover after an arrow key
+equal  4a2c82d35569  4a2c82d35569  box-quad, light, popover
+equal  0de4b77221cb  0de4b77221cb  box-quad, light, popover after an arrow key
+equal  330ca2e623bf  330ca2e623bf  box-quad, dark, popover
+equal  6c932ea702b4  6c932ea702b4  box-quad, dark, popover after an arrow key
+equal  79e049b1cd89  79e049b1cd89  drag, light, popover
+equal  be2936c3bc4a  be2936c3bc4a  drag, light, popover after an arrow key
+equal  4e189de4f1ff  4e189de4f1ff  drag, dark, popover
+equal  dbf0868a9ff7  dbf0868a9ff7  drag, dark, popover after an arrow key
+equal  56d941f20b1a  56d941f20b1a  core, light, popover
+equal  11aa6f963431  11aa6f963431  core, light, popover after an arrow key
+equal  16444d7a0ca3  16444d7a0ca3  core, dark, popover
+equal  ec4ed801544b  ec4ed801544b  core, dark, popover after an arrow key
+webkit: 28 pictures, 0 different
+
+# 3. What a visitor meets: node .plan/reviews/site-own-elements-1/probes/parity.ts <engine> <before> <after>, the same builds
+chromium: 40 readings, 0 different
+firefox: 40 readings, 0 different
+webkit: 40 readings, 0 different
+
+The frames after a closing, in the build before:
+chromium: home: the frames after Escape: ["none,none,none,none","not drawn"]; home: the frames after the palette icon: ["none,none,none,none","not drawn"]; home: the frames after a press outside: ["none,none,none,none","not drawn"]; drag: the frames after Escape: ["none,none,none,none","not drawn"]; drag: the frames after the palette icon: ["none,none,none,none","not drawn"]; drag: the frames after a press outside: ["none,none,none,none","not drawn"]
+firefox: home: the frames after Escape: ["not drawn"]; home: the frames after the palette icon: ["not drawn"]; home: the frames after a press outside: ["not drawn"]; drag: the frames after Escape: ["not drawn"]; drag: the frames after the palette icon: ["not drawn"]; drag: the frames after a press outside: ["not drawn"]
+webkit: home: the frames after Escape: ["not drawn"]; home: the frames after the palette icon: ["not drawn"]; home: the frames after a press outside: ["not drawn"]; drag: the frames after Escape: ["not drawn"]; drag: the frames after the palette icon: ["not drawn"]; drag: the frames after a press outside: ["not drawn"]
+
+# 4. The HTML: node .plan/site-own-elements-1/probes/html.ts <before> <after>
+With the builds of 2, Home has two tags fewer after, a sheet of cookie-4-sided that the build of e12dc14bc puts there because its test page imports the shape. Apart from it, Home differs in the group's tag and in the hashes of file names alone.
+
+# 5. The formatting: aube exec oxfmt --check on the unit's files
+.plan/site-own-elements-1/probes/html.ts
+.plan/site-own-elements-1/probes/look.ts
+Format issues found in above 2 files.

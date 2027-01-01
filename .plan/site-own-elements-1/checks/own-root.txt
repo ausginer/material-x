@@ -1,0 +1,141 @@
+node .plan/site-own-elements-1/probes/own-root.ts <engine>, with the sources and builds at 0c07558e1, in Playwright's engines, 2027-01-01.
+
+"light" is the group without a root, "kept" keeps the root of the HTML, and "replaced" attaches another over it and carries the checked radio over. "sameRadio" says that the chosen radio is the node that was there before the upgrade.
+
+a root that the page itself declares, in the snapshot: Error: The snapshot failed:
+page.html: html > body > div.controls > x-kept#bar: children [template] became []
+chromium 158.0.8127.18
+light
+  a press before the upgrade: {"checked":"blue","focused":"blue","ring":false,"sameRadio":true}
+  an arrow key, before: {"checked":"blue","focused":"blue","ring":true,"sameRadio":true}
+  an arrow key, after: {"checked":"blue","focused":"blue","ring":true,"sameRadio":true}
+  a press held over the upgrade: {"checked":"blue","focused":"blue","ring":false,"sameRadio":true}
+  turning swatches before and after the upgrade: [2,2]
+  animations at the upgrade: 0
+  the picture before the upgrade is the one after: true
+  change at the host: ["change"]
+kept
+  a press before the upgrade: {"checked":"blue","focused":"blue","ring":false,"sameRadio":true}
+  an arrow key, before: {"checked":"blue","focused":"blue","ring":true,"sameRadio":true}
+  an arrow key, after: {"checked":"blue","focused":"blue","ring":true,"sameRadio":true}
+  a press held over the upgrade: {"checked":"blue","focused":"blue","ring":false,"sameRadio":true}
+  turning swatches before and after the upgrade: [2,2]
+  animations at the upgrade: 0
+  the picture before the upgrade is the one after: true
+  change at the host: ["coral"]
+  the group in the popover: chosen, focused, and the bar after a pick in it: ["green","green","violet","coral"]
+  a script marked Blue in the root before the upgrade: blue
+  without a root in the HTML, a script marked Blue in the template: blue
+replaced
+  a press before the upgrade: {"checked":"blue","focused":"blue","ring":false,"sameRadio":false}
+  an arrow key, before: {"checked":"blue","focused":"blue","ring":true,"sameRadio":true}
+  an arrow key, after: {"checked":"blue","focused":"blue","ring":true,"sameRadio":false}
+  a press held over the upgrade: {"checked":"green","focused":"blue","ring":false,"sameRadio":false}
+  turning swatches before and after the upgrade: [2,0]
+  animations at the upgrade: 0
+  the picture before the upgrade is the one after: true
+  change at the host: ["coral"]
+  the group in the popover: chosen, focused, and the bar after a pick in it: ["green","green","violet","coral"]
+  a script marked Blue in the root before the upgrade: blue
+  without a root in the HTML, a script marked Blue in the template: blue
+  a style that reads a color from data-color: rgb(99, 160, 2)
+  kept has the picture of light, before and after: [true,true]
+  kept has the names and roles of light: true
+- radiogroup "Seed color":
+  - 'radio "Green seed #63A002" [checked]'
+  - 'radio "Blue seed #2F6BFF"'
+  - 'radio "Coral seed #F0553C"'
+  - 'radio "Violet seed #8A4DFF"'
+characters, as written and as serialized: light.html 19655, 19701 (3251 in Brotli); kept.html 18247, 21495 (3230 in Brotli); replaced.html 18263, 21511 (3222 in Brotli)
+
+a root that the page itself declares, in the snapshot: Error: The snapshot failed:
+page.html: html > body > div.controls > x-kept#bar: children [template] became []
+firefox 159.0
+light
+  a press before the upgrade: {"checked":"blue","focused":"blue","ring":false,"sameRadio":true}
+  an arrow key, before: {"checked":"blue","focused":"blue","ring":true,"sameRadio":true}
+  an arrow key, after: {"checked":"blue","focused":"blue","ring":true,"sameRadio":true}
+  a press held over the upgrade: {"checked":"blue","focused":"blue","ring":false,"sameRadio":true}
+  turning swatches before and after the upgrade: [2,2]
+  animations at the upgrade: 0
+  the picture before the upgrade is the one after: true
+  change at the host: ["change"]
+kept
+  a press before the upgrade: {"checked":"blue","focused":"blue","ring":false,"sameRadio":true}
+  an arrow key, before: {"checked":"blue","focused":"blue","ring":true,"sameRadio":true}
+  an arrow key, after: {"checked":"blue","focused":"blue","ring":true,"sameRadio":true}
+  a press held over the upgrade: {"checked":"blue","focused":"blue","ring":false,"sameRadio":true}
+  turning swatches before and after the upgrade: [2,2]
+  animations at the upgrade: 0
+  the picture before the upgrade is the one after: true
+  change at the host: ["coral"]
+  the group in the popover: chosen, focused, and the bar after a pick in it: ["green","green","violet","coral"]
+  a script marked Blue in the root before the upgrade: blue
+  without a root in the HTML, a script marked Blue in the template: blue
+replaced
+  a press before the upgrade: {"checked":"blue","focused":"blue","ring":false,"sameRadio":false}
+  an arrow key, before: {"checked":"blue","focused":"blue","ring":true,"sameRadio":true}
+  an arrow key, after: {"checked":"blue","focused":"blue","ring":true,"sameRadio":false}
+  a press held over the upgrade: {"checked":"green","focused":"blue","ring":false,"sameRadio":false}
+  turning swatches before and after the upgrade: [2,0]
+  animations at the upgrade: 0
+  the picture before the upgrade is the one after: true
+  change at the host: ["coral"]
+  the group in the popover: chosen, focused, and the bar after a pick in it: ["green","green","violet","coral"]
+  a script marked Blue in the root before the upgrade: blue
+  without a root in the HTML, a script marked Blue in the template: blue
+  a style that reads a color from data-color: rgb(99, 160, 2)
+  kept has the picture of light, before and after: [true,true]
+  kept has the names and roles of light: true
+- radiogroup "Seed color":
+  - 'radio "Green seed #63A002" [checked]'
+  - 'radio "Blue seed #2F6BFF"'
+  - 'radio "Coral seed #F0553C"'
+  - 'radio "Violet seed #8A4DFF"'
+characters, as written and as serialized: light.html 19655, 19701 (3251 in Brotli); kept.html 18247, 21495 (3230 in Brotli); replaced.html 18263, 21511 (3222 in Brotli)
+
+a root that the page itself declares, in the snapshot: Error: The snapshot failed:
+page.html: html > body > div.controls > x-kept#bar: children [template] became []
+webkit 27.2
+light
+  a press before the upgrade: {"checked":"blue","focused":"blue","ring":false,"sameRadio":true}
+  an arrow key, before: {"checked":"blue","focused":"blue","ring":false,"sameRadio":true}
+  an arrow key, after: {"checked":"blue","focused":"blue","ring":false,"sameRadio":true}
+  a press held over the upgrade: {"checked":"blue","focused":"blue","ring":false,"sameRadio":true}
+  turning swatches before and after the upgrade: [2,2]
+  animations at the upgrade: 0
+  the picture before the upgrade is the one after: true
+  change at the host: ["change"]
+kept
+  a press before the upgrade: {"checked":"blue","focused":"blue","ring":false,"sameRadio":true}
+  an arrow key, before: {"checked":"blue","focused":"blue","ring":false,"sameRadio":true}
+  an arrow key, after: {"checked":"blue","focused":"blue","ring":false,"sameRadio":true}
+  a press held over the upgrade: {"checked":"blue","focused":"blue","ring":false,"sameRadio":true}
+  turning swatches before and after the upgrade: [2,2]
+  animations at the upgrade: 0
+  the picture before the upgrade is the one after: true
+  change at the host: ["coral"]
+  the group in the popover: chosen, focused, and the bar after a pick in it: ["green","green","violet","coral"]
+  a script marked Blue in the root before the upgrade: blue
+  without a root in the HTML, a script marked Blue in the template: blue
+replaced
+  a press before the upgrade: {"checked":"blue","focused":"blue","ring":false,"sameRadio":false}
+  an arrow key, before: {"checked":"blue","focused":"blue","ring":false,"sameRadio":true}
+  an arrow key, after: {"checked":"blue","focused":"blue","ring":true,"sameRadio":false}
+  a press held over the upgrade: {"checked":"green","focused":"blue","ring":false,"sameRadio":false}
+  turning swatches before and after the upgrade: [2,0]
+  animations at the upgrade: 0
+  the picture before the upgrade is the one after: true
+  change at the host: ["coral"]
+  the group in the popover: chosen, focused, and the bar after a pick in it: ["green","green","violet","coral"]
+  a script marked Blue in the root before the upgrade: blue
+  without a root in the HTML, a script marked Blue in the template: blue
+  a style that reads a color from data-color: rgb(99, 160, 2)
+  kept has the picture of light, before and after: [true,true]
+  kept has the names and roles of light: true
+- radiogroup "Seed color":
+  - 'radio "Green seed #63A002" [checked]'
+  - 'radio "Blue seed #2F6BFF"'
+  - 'radio "Coral seed #F0553C"'
+  - 'radio "Violet seed #8A4DFF"'
+characters, as written and as serialized: light.html 19655, 19701 (3251 in Brotli); kept.html 18247, 21495 (3230 in Brotli); replaced.html 18263, 21511 (3222 in Brotli)
