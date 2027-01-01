@@ -1,0 +1,148 @@
+Read 2027-01-01 by the architect at ec2a7c1d3, with ../probes/forced-adjust-declarations.ts.txt, in Playwright's engines with emulated forced colors
+and reduced motion. Each number is the count of pixels that differ between an element that becomes selected and one that is built selected. 0 is right.
+Each declaration was added to the slots of the selected or checked element, next to the sheet's own forced-color-adjust: none.
+Content: "icon" is an mx-icon with a color of the page, "box" a span with a background, "deep" a colored element inside an assigned one.
+
+##### 1. Eight declarations, in Chromium #####
+
+chromium 158.0.8127.18
+inert (nothing added) 0
+inert orphans: 1 0
+inert font-kerning: normal 0
+inert print-color-adjust: exact 0
+inert color-interpolation: auto 0
+inert paint-order: stroke 0
+inert caret-shape: bar 0
+inert text-underline-offset: 1px 0
+columns: (nothing added) | orphans: 1 | font-kerning: normal | print-color-adjust: exact | color-interpolation: auto | paint-order: stroke | caret-shape: bar | text-underline-offset: 1px
+  134     0     0     0     0     0     0     0  list-button-item lead, icon
+   97     0     0     0     0     0     0     0  list-button-item label, icon
+  136     0     0     0     0     0     0     0  list-link-item lead, icon
+   77     0     0     0     0     0     0     0  switch-button, icon
+  169     0     0     0     0     0     0     0  switch-icon-button, icon
+   78     0     0     0     0     0     0     0  option, icon
+    0     0     0     0     0     0     0     0  navigation-item icon, icon
+    0     0     0     0     0     0     0     0  filter-chip label, icon
+   78     0     0     0     0     0     0     0  filter-chip label beside an icon, icon
+   56     0     0     0     0     0     0     0  navigation-item label, horizontal, icon
+    0     0     0     0     0     0     0     0  list-button-item lead, box
+  661     0     0     0     0     0     0   661  list-button-item label, box
+    0     0     0     0     0     0     0     0  list-link-item lead, box
+  490     0     0     0     0     0     0   490  switch-button, box
+  767     0     0     0     0     0     0   767  switch-icon-button, box
+  490     0     0     0     0     0     0   490  option, box
+    0     0     0     0     0     0     0     0  navigation-item icon, box
+    0     0     0     0     0     0     0     0  filter-chip label, box
+  490     0     0     0     0     0     0   490  filter-chip label beside an icon, box
+    0     0     0     0     0     0     0     0  navigation-item label, horizontal, box
+  371     0     0     0     0     0     0   371  list-button-item lead, deep
+  462     0     0     0     0     0     0   462  list-button-item label, deep
+  459     0     0     0     0     0     0   371  list-link-item lead, deep
+  361     0     0     0     0     0     0   361  switch-button, deep
+ 1025     0     0     0     0     0     0  1025  switch-icon-button, deep
+  361     0     0     0     0     0     0   361  option, deep
+    0     0     0     0     0     0     0     0  navigation-item icon, deep
+    0     0     0     0     0     0     0     0  filter-chip label, deep
+  361     0     0     0     0     0     0   361  filter-chip label beside an icon, deep
+    0     0     0     0     0     0     0     0  navigation-item label, horizontal, deep
+  161     0     0     0     0     0     0     0  navigation-item icon, icon with its own FILL
+    0     0     0     0     0     0     0     0  navigation-item label, horizontal, box with its own weight
+  400   400     0     0     0     0     0   400  switch-icon-button, svg with its own fill
+  371     0     0   371     0     0     0   371  list-button-item lead, deep under print-color-adjust
+
+##### 2. The chosen declaration, with two more rows for an svg with a gradient and a mask, in Firefox and Chromium #####
+
+firefox 159.0
+inert (nothing added) 0
+inert color-interpolation: auto 0
+columns: (nothing added) | color-interpolation: auto
+    0     0  list-button-item lead, icon
+    0     0  list-button-item label, icon
+    0     0  list-link-item lead, icon
+    0     0  switch-button, icon
+    0     0  switch-icon-button, icon
+    0     0  option, icon
+    0     0  navigation-item icon, icon
+    0     0  filter-chip label, icon
+    0     0  filter-chip label beside an icon, icon
+    0     0  navigation-item label, horizontal, icon
+    0     0  list-button-item lead, box
+    0     0  list-button-item label, box
+    0     0  list-link-item lead, box
+    0     0  switch-button, box
+    0     0  switch-icon-button, box
+    0     0  option, box
+    0     0  navigation-item icon, box
+    0     0  filter-chip label, box
+    0     0  filter-chip label beside an icon, box
+    0     0  navigation-item label, horizontal, box
+    0     0  list-button-item lead, deep
+    0     0  list-button-item label, deep
+    0     0  list-link-item lead, deep
+    0     0  switch-button, deep
+    0     0  switch-icon-button, deep
+    0     0  option, deep
+    0     0  navigation-item icon, deep
+    0     0  filter-chip label, deep
+    0     0  filter-chip label beside an icon, deep
+    0     0  navigation-item label, horizontal, deep
+    0     0  navigation-item icon, icon with its own FILL
+    0     0  navigation-item label, horizontal, box with its own weight
+    0     0  switch-icon-button, svg with its own fill
+    0     0  list-button-item lead, deep under print-color-adjust
+    0     0  list-button-item lead, svg with a gradient and a mask
+    0     0  switch-button, svg with a gradient and a mask
+chromium 158.0.8127.18
+inert (nothing added) 0
+inert color-interpolation: auto 0
+columns: (nothing added) | color-interpolation: auto
+  134     0  list-button-item lead, icon
+   97     0  list-button-item label, icon
+  136     0  list-link-item lead, icon
+   77     0  switch-button, icon
+  169     0  switch-icon-button, icon
+   78     0  option, icon
+    0     0  navigation-item icon, icon
+    0     0  filter-chip label, icon
+   78     0  filter-chip label beside an icon, icon
+   56     0  navigation-item label, horizontal, icon
+    0     0  list-button-item lead, box
+  661     0  list-button-item label, box
+    0     0  list-link-item lead, box
+  490     0  switch-button, box
+  767     0  switch-icon-button, box
+  490     0  option, box
+    0     0  navigation-item icon, box
+    0     0  filter-chip label, box
+  490     0  filter-chip label beside an icon, box
+    0     0  navigation-item label, horizontal, box
+  371     0  list-button-item lead, deep
+  462     0  list-button-item label, deep
+  459     0  list-link-item lead, deep
+  361     0  switch-button, deep
+ 1025     0  switch-icon-button, deep
+  361     0  option, deep
+    0     0  navigation-item icon, deep
+    0     0  filter-chip label, deep
+  361     0  filter-chip label beside an icon, deep
+    0     0  navigation-item label, horizontal, deep
+  161     0  navigation-item icon, icon with its own FILL
+    0     0  navigation-item label, horizontal, box with its own weight
+  400     0  switch-icon-button, svg with its own fill
+  371     0  list-button-item lead, deep under print-color-adjust
+    0     0  list-button-item lead, svg with a gradient and a mask
+    0     0  switch-button, svg with a gradient and a mask
+
+##### 3. Chromium's own source, main at 2027-01-01 #####
+
+third_party/blink/renderer/core/css/css_properties.json5. A property's "invalidate" list names what a change of it makes the engine do again.
+
+forced-color-adjust       inherited, no "invalidate"
+-internal-forced-color    inherited, no "invalidate"
+color-interpolation       inherited, "paint"
+print-color-adjust        inherited, "paint"
+paint-order               inherited, "paint"
+caret-shape               inherited, "paint"
+orphans                   inherited, "layout"
+font-kerning              inherited, a font property, no "invalidate"
+text-underline-offset     inherited, "text-decoration"
