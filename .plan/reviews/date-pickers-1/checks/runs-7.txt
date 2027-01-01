@@ -1,0 +1,25 @@
+The runs of the second recheck, 2027-01-01, over f93b74e88, on 12 cores. "load" is the machine's load of one minute at the start and at the end.
+
+# 1. The snapshot traits-baseline.json
+The file was deleted and written again: MX_TEST_ENGINES=chromium just test tests/traits-baseline.browser.test.ts -u
+  1 snapshot written, 2 of 2 rows pass
+  sha256 of the written file and of the committed one: 5389b2e6ef0bcefa7d269aa41d27c9ddad83bde3cdb938522a021b4c9afe2bef
+  compared as data: 65 elements, main's 64 and mx-modal-date-picker
+  main's entries: the same as at 55b8f56d5, with DatePickerLike: false beside them
+  mx-modal-date-picker: outside instanceOf the same as at c21cdbf38, and DatePickerLike is its one true trait
+
+# 2. The unit's difference from main, file by file, outside .plan/
+  git diff 123f97c75 c21cdbf38 (before the merges) against git diff 55b8f56d5 f93b74e88 (after them), by their added and removed lines
+  83 files in both. One text file differs: traits-baseline.json. The binary icon font has other bytes too
+
+# 3. The picker's eight behavior and spec files and the five shared suites, unmutated, one engine after another
+For each file: its passed, failed and skipped rows. texts-7 is the probe of part 4.
+  firefox exit 0, load 8.61 -> 14.42, without the probe: passed 897 failed 0 skipped 213
+  {"axe.browser.test.ts":[0,0,183],"default-keywords.browser.test.ts":[35,0,0],"reduced-motion.browser.test.ts":[121,0,0],"traits-baseline.browser.test.ts":[2,0,0],"core/hidden.browser.test.ts":[403,0,0],"date-picker/modal-date-picker-calendar.browser.test.ts":[50,0,2],"date-picker/modal-date-picker-motion.browser.test.ts":[6,0,0],"date-picker/modal-date-picker-no-temporal.browser.test.ts":[1,0,0],"date-picker/modal-date-picker-rest.browser.test.ts":[54,0,2],"date-picker/modal-date-picker-ripple.browser.test.ts":[7,0,2],"date-picker/modal-date-picker-scroll.browser.test.ts":[75,0,24],"date-picker/modal-date-picker.browser.test.ts":[104,0,0],"date-picker/texts-7.browser.test.ts":[6,0,0],"date-picker/modal-date-picker.spec.browser.test.ts":[39,0,0]}
+  webkit exit 0, load 14.42 -> 12.93, without the probe: passed 893 failed 0 skipped 217
+  {"axe.browser.test.ts":[0,0,183],"default-keywords.browser.test.ts":[35,0,0],"reduced-motion.browser.test.ts":[121,0,0],"traits-baseline.browser.test.ts":[2,0,0],"core/hidden.browser.test.ts":[403,0,0],"date-picker/modal-date-picker-calendar.browser.test.ts":[50,0,2],"date-picker/modal-date-picker-motion.browser.test.ts":[6,0,0],"date-picker/modal-date-picker-no-temporal.browser.test.ts":[1,0,0],"date-picker/modal-date-picker-rest.browser.test.ts":[54,0,2],"date-picker/modal-date-picker-ripple.browser.test.ts":[7,0,2],"date-picker/modal-date-picker-scroll.browser.test.ts":[74,0,25],"date-picker/modal-date-picker.browser.test.ts":[103,0,1],"date-picker/texts-7.browser.test.ts":[6,0,0],"date-picker/modal-date-picker.spec.browser.test.ts":[37,0,2]}
+  chromium: read from verify's run 53095218670 on f93b74e88, which passes. Its job has the picker's eight files with 52, 6, 1, 56, 9, 99, 104 and 39 rows, and the visual file with 22
+
+# 4. The probe texts-7: a selected date that the page excludes, in the three views, at the opening and while the picker is open
+  6 of 6 tries in each engine: the action is disabled with the calendar and the years in view, and enabled with the text field.
+  A press keeps the picker open. After the page allows the date again, a press closes the picker and the value is the date.
