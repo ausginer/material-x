@@ -161,6 +161,19 @@ The probes read a form with these three. Every row of T4 and T6 in forced colors
 - **Nothing in the sources conflicts.** #1326 changes how a tab joins its bar, and this unit changes the styles. The new element goes into the templates, which #1326 doesn't change.
 - **The rows to run on the merge, in Chromium:** the behavior and spec files of the tabs and of the bottom sheet, the node project of `packages/material-x`, the file that runs axe, and the site's rows for the bottom sheet's height and for the code card, because `main` also changed `packages/site/tests/rows/components.node.test.ts`. Then the package's typecheck and lint.
 
+### Result of the repair after the second recheck
+
+**Implemented on this branch,** on the merge of `origin/main` at `1d0c92426`. The approach held. The [output](checks/after-recheck-2-repair.txt) has the rows, the witnesses and the images' hashes.
+
+- **The merge** had the one conflict that this section describes, although `main` had one commit more. Both blocks of the fixtures stay whole.
+- **The form.** The bar's template, in `mx-tabs` and `mx-link-tabs`, has an element for the line after the slot. It is `aria-hidden` and is displayed only in forced colors. Its box is as tall as the divider's thickness, with a border of that thickness inside it. The border image of the earlier form fills the box and its border, and reaches past both ends on a scrollable bar. `contain: layout` on the bar places it.
+- **T6** gains its three cases. A row of its own compares the bar beside the page's box with the bar without that box, and reports the rows of pixels that differ. The line on `::after` fails both.
+- **T7** reads the bar's right end for the line, and the indicator's center for the pixel above it. In Chromium, a fixed bar never lost its line, so the sheet of `c20e5577d` fails that layout's rows only in Firefox. The rows ran in both engines for that reason.
+- **One more witness for T7:** the box's size without the border fails the zooms below 1. A box that takes presses still fails T4.
+- **Images:** none changes. The 16 pictures at a zoom of 1 have the hashes of `after-recheck-2.txt` in both engines, and the two forced-colors images those of `after-recheck.txt`.
+- **Runs in Chromium:** the plan's list passes, and the site's rows too, after one of them ran again. It reads a frame of a page that loads in parts, and failed while another session loaded the machine.
+- **Not read:** WebKit, which skips the forced-colors rows, and the site's code card in forced colors with this sheet.
+
 ## Questions for the owner
 
 None.
