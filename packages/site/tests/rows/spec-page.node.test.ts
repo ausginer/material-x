@@ -2488,6 +2488,28 @@ describe('Navigation (repo:RD-288)', () => {
     [390, 844],
     [800, 900],
   ] as const) {
+    for (const press of PRESSES) {
+      // One press, because Chromium's Back is right after a second one.
+      it(`should return with Back to the place of a press by ${press}, for a reader who read on from a section's address, in a window of ${width}×${height}`, async () => {
+        const page = await open(`${BUTTONS}#specs`, width, height);
+
+        try {
+          const start = await page.evaluate(() => scrollY);
+          expect(start).toBeGreaterThan(height);
+
+          // Firefox keeps a fraction of a pixel less exactly than a whole one.
+          const place = Math.round(start) + 1500;
+          await scrollPage(page, place);
+          await pressButton(page, press);
+
+          await page.goBack();
+          await expect.poll(() => page.evaluate(() => scrollY)).toBe(place);
+        } finally {
+          await page.context().close();
+        }
+      });
+    }
+
     for (const fragment of ['', '#page-start']) {
       for (const press of PRESSES) {
         it(`should return with Back to the place of each of two presses by ${press}, on a page opened ${fragment ? "at the button's address" : 'with no fragment'}, in a window of ${width}×${height}`, async () => {

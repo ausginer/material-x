@@ -89,3 +89,13 @@ Built without the snapshot except 3a, 3b, 8 and 13. 14b and 10 are their second 
 #1325 | The link of the facts without its color | chromium | Tests  2 failed | 175 skipped (177)
     × should draw the link of the page's facts in the color of the article's links, in the light scheme (#1325)
     × should draw the link of the page's facts in the color of the article's links, in the dark scheme (#1325)
+
+The changes of 2027-01-01 (reviewer-6 and the quiet part's color), in chromium, firefox and webkit:
+11d | The link alone, run again, in the rows of two presses | the same 8 fail in each engine
+11f | The fragment taken from the address only when it is the button's own | chromium | 4 failed
+    × should return with Back to the place of a press (all 4: by mouse and by Enter, 390×844 and 800×900), for a reader who read on from a section's address
+    WebKit passes the 4. In Firefox they failed for a fraction of a pixel in the row itself, which the row now rounds, and it wasn't run again with the mutation.
+    A first form of the row pressed twice before Back, and passed with this mutation in Chromium, whose Back is right after a second press.
+16c | The color halfway between outline and on-surface-variant, as before | the 1 row of the color fails in each engine
+16d | on-surface-variant as the color | the 1 row of the color fails in each engine
+16a, outline as the color, is no mutation any more: it is the color.

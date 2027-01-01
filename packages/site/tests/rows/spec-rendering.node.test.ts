@@ -1631,7 +1631,7 @@ describe('Token names (repo:RD-289)', () => {
       });
     }
 
-    it("should draw the set's part at 4.5:1 or more, and less than the rest, in both schemes of each theme of the picker", async () => {
+    it("should draw the set's part in the outline color, at 4.2:1 or more and less than the rest, in both schemes of each theme of the picker", async () => {
       const { roles, schemes } = JSON.parse(
         await readBuiltFile('schemes.json'),
       ) as Pick<Schemes, 'roles' | 'schemes'>;
@@ -1663,6 +1663,7 @@ describe('Token names (repo:RD-289)', () => {
                 });
 
                 return parts.map((part) => ({
+                  outline: drawn(pairs[names.indexOf('outline')]![scheme]!),
                   surface: drawn(
                     getComputedStyle(document.body).backgroundColor,
                   ),
@@ -1678,10 +1679,14 @@ describe('Token names (repo:RD-289)', () => {
         // Two parts in two schemes of twelve themes of each project.
         expect(readings.flat()).toHaveLength(Object.keys(schemes).length * 4);
         expect(
-          readings.flat().filter(({ surface, quiet, rest }) => {
+          readings.flat().filter(({ outline, surface, quiet, rest }) => {
             const ratio = contrast(quiet, surface);
 
-            return ratio < 4.5 || ratio >= contrast(rest, surface);
+            return (
+              quiet !== outline ||
+              ratio < 4.2 ||
+              ratio >= contrast(rest, surface)
+            );
           }),
         ).toEqual([]);
       } finally {
