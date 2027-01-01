@@ -1,0 +1,298 @@
+cost-1: the least / the median, in ms. cost-2: the least / the lower tenth / the lower quartile / the median of 400 additions of a bar with 100 tabs, in ms.
+
+== chromium, tests/tabs/zz-cost2.browser.test.ts with the sources of origin/main
+Tests  1 passed (1) | 25s, load 14.21
+add a bar with 100 tabs: 3.80 / 9.30
+  one selection among 100: 0.80 / 1.80
+  1000 announcements of a held tab: 1.20 / 2.00; 1000 reads of the state: 0.00 / 0.20, of the property: 0.00 / 0.00
+  add a bar with 1000 tabs: 34.20 / 86.50
+  one selection among 1000: 1.50 / 2.70
+  1000 announcements of a held tab: 1.40 / 1.60; 1000 reads of the state: 0.20 / 0.40, of the property: 0.00 / 0.10
+
+== chromium, tests/tabs/zz-cost2.browser.test.ts at the head
+Tests  1 passed (1) | 23s, load 13.69
+add a bar with 100 tabs: 3.00 / 7.50
+  one selection among 100: 0.70 / 1.40
+  1000 announcements of a held tab: 0.80 / 1.10; 1000 reads of the state: 0.00 / 0.10, of the property: 0.00 / 0.00
+  add a bar with 1000 tabs: 39.30 / 81.20
+  one selection among 1000: 1.50 / 2.80
+  1000 announcements of a held tab: 2.10 / 3.60; 1000 reads of the state: 0.20 / 0.40, of the property: 0.00 / 0.10
+
+== chromium, tests/tabs/zz-cost2.browser.test.ts at the head
+Tests  1 passed (1) | 25s, load 15.64
+add a bar with 100 tabs: 7.10 / 12.10
+  one selection among 100: 1.30 / 2.10
+  1000 announcements of a held tab: 1.10 / 1.60; 1000 reads of the state: 0.00 / 0.20, of the property: 0.00 / 0.10
+  add a bar with 1000 tabs: 35.50 / 91.30
+  one selection among 1000: 1.20 / 1.90
+  1000 announcements of a held tab: 0.60 / 0.70; 1000 reads of the state: 0.00 / 0.10, of the property: 0.00 / 0.00
+
+== chromium, tests/tabs/zz-cost2.browser.test.ts with the sources of origin/main
+Tests  1 passed (1) | 18s, load 14.18
+add a bar with 100 tabs: 2.80 / 7.20
+  one selection among 100: 0.70 / 1.30
+  1000 announcements of a held tab: 0.90 / 1.60; 1000 reads of the state: 0.00 / 0.20, of the property: 0.00 / 0.10
+  add a bar with 1000 tabs: 22.50 / 60.60
+  one selection among 1000: 1.30 / 2.70
+  1000 announcements of a held tab: 0.80 / 1.00; 1000 reads of the state: 0.00 / 0.20, of the property: 0.00 / 0.00
+
+== chromium, tests/tabs/zz-cost2.browser.test.ts with the sources of origin/main
+Tests  1 passed (1) | 24s, load 14.61
+add a bar with 100 tabs: 2.90 / 7.60
+  one selection among 100: 0.70 / 1.70
+  1000 announcements of a held tab: 2.00 / 3.90; 1000 reads of the state: 0.10 / 0.20, of the property: 0.00 / 0.10
+  add a bar with 1000 tabs: 43.90 / 93.50
+  one selection among 1000: 2.40 / 4.70
+  1000 announcements of a held tab: 2.00 / 2.70; 1000 reads of the state: 0.30 / 0.60, of the property: 0.00 / 0.10
+
+== chromium, tests/tabs/zz-cost2.browser.test.ts at the head
+Tests  1 passed (1) | 27s, load 13.55
+add a bar with 100 tabs: 7.40 / 10.80
+  one selection among 100: 0.90 / 2.00
+  1000 announcements of a held tab: 1.10 / 1.90; 1000 reads of the state: 0.10 / 0.20, of the property: 0.00 / 0.10
+  add a bar with 1000 tabs: 48.50 / 93.60
+  one selection among 1000: 2.20 / 4.00
+  1000 announcements of a held tab: 1.60 / 2.80; 1000 reads of the state: 0.30 / 0.50, of the property: 0.00 / 0.10
+
+== chromium, tests/tabs/zz-cost2.browser.test.ts at the head
+Tests  1 passed (1) | 32s, load 21.76
+add a bar with 100 tabs: 5.80 / 17.40
+  one selection among 100: 1.40 / 2.50
+  1000 announcements of a held tab: 1.50 / 2.00; 1000 reads of the state: 0.20 / 0.20, of the property: 0.00 / 0.10
+  add a bar with 1000 tabs: 41.40 / 105.50
+  one selection among 1000: 1.90 / 4.40
+  1000 announcements of a held tab: 1.40 / 1.60; 1000 reads of the state: 0.10 / 0.30, of the property: 0.00 / 0.10
+
+== chromium, tests/tabs/zz-cost2.browser.test.ts with the sources of origin/main
+Tests  1 passed (1) | 24s, load 21.97
+add a bar with 100 tabs: 3.60 / 8.30
+  one selection among 100: 0.80 / 1.60
+  1000 announcements of a held tab: 0.80 / 2.60; 1000 reads of the state: 0.00 / 0.20, of the property: 0.00 / 0.10
+  add a bar with 1000 tabs: 28.90 / 82.50
+  one selection among 1000: 2.60 / 4.60
+  1000 announcements of a held tab: 1.40 / 2.30; 1000 reads of the state: 0.20 / 0.60, of the property: 0.00 / 0.10
+
+== chromium, tests/tabs/zz-cost2.browser.test.ts with the sources of origin/main
+Tests  1 passed (1) | 29s, load 22.74
+add a bar with 100 tabs: 4.90 / 10.70
+  one selection among 100: 1.10 / 1.60
+  1000 announcements of a held tab: 2.00 / 3.90; 1000 reads of the state: 0.10 / 0.20, of the property: 0.00 / 0.10
+  add a bar with 1000 tabs: 32.20 / 105.20
+  one selection among 1000: 2.10 / 3.50
+  1000 announcements of a held tab: 1.60 / 1.80; 1000 reads of the state: 0.10 / 0.30, of the property: 0.00 / 0.10
+
+== chromium, tests/tabs/zz-cost2.browser.test.ts at the head
+Tests  1 passed (1) | 33s, load 26.42
+add a bar with 100 tabs: 4.60 / 12.80
+  one selection among 100: 1.30 / 2.20
+  1000 announcements of a held tab: 1.60 / 2.10; 1000 reads of the state: 0.10 / 0.20, of the property: 0.00 / 0.10
+  add a bar with 1000 tabs: 43.20 / 91.80
+  one selection among 1000: 2.20 / 3.40
+  1000 announcements of a held tab: 1.40 / 1.90; 1000 reads of the state: 0.30 / 0.50, of the property: 0.00 / 0.10
+
+== chromium, tests/tabs/zz-cost2.browser.test.ts at the head
+Tests  1 passed (1) | 29s, load 28.45
+add a bar with 100 tabs: 6.50 / 14.20
+  one selection among 100: 1.40 / 2.80
+  1000 announcements of a held tab: 1.70 / 2.30; 1000 reads of the state: 0.10 / 0.20, of the property: 0.00 / 0.10
+  add a bar with 1000 tabs: 35.70 / 93.90
+  one selection among 1000: 1.50 / 3.40
+  1000 announcements of a held tab: 1.70 / 1.90; 1000 reads of the state: 0.10 / 0.30, of the property: 0.00 / 0.10
+
+== chromium, tests/tabs/zz-cost2.browser.test.ts with the sources of origin/main
+Tests  1 passed (1) | 31s, load 30.22
+add a bar with 100 tabs: 5.00 / 11.50
+  one selection among 100: 1.10 / 2.60
+  1000 announcements of a held tab: 1.50 / 2.20; 1000 reads of the state: 0.10 / 0.20, of the property: 0.00 / 0.10
+  add a bar with 1000 tabs: 69.10 / 102.50
+  one selection among 1000: 1.60 / 3.30
+  1000 announcements of a held tab: 1.60 / 1.80; 1000 reads of the state: 0.30 / 0.50, of the property: 0.00 / 0.10
+
+== chromium, tests/tabs/zz-cost2.browser.test.ts with the sources of origin/main
+Tests  1 passed (1) | 30s, load 24.91
+add a bar with 100 tabs: 7.90 / 15.70
+  one selection among 100: 1.10 / 1.90
+  1000 announcements of a held tab: 1.00 / 1.60; 1000 reads of the state: 0.10 / 0.20, of the property: 0.00 / 0.10
+  add a bar with 1000 tabs: 44.00 / 101.70
+  one selection among 1000: 1.60 / 3.60
+  1000 announcements of a held tab: 1.50 / 1.90; 1000 reads of the state: 0.30 / 0.40, of the property: 0.00 / 0.10
+
+== chromium, tests/tabs/zz-cost2.browser.test.ts at the head
+Tests  1 passed (1) | 23s, load 21.51
+add a bar with 100 tabs: 4.20 / 10.10
+  one selection among 100: 1.30 / 2.20
+  1000 announcements of a held tab: 1.40 / 3.70; 1000 reads of the state: 0.10 / 0.20, of the property: 0.00 / 0.10
+  add a bar with 1000 tabs: 29.80 / 82.20
+  one selection among 1000: 1.60 / 3.00
+  1000 announcements of a held tab: 1.40 / 1.60; 1000 reads of the state: 0.20 / 0.30, of the property: 0.00 / 0.10
+
+== chromium, tests/tabs/zz-cost2.browser.test.ts at the head
+Tests  1 passed (1) | 26s, load 22.75
+add a bar with 100 tabs: 4.60 / 11.80
+  one selection among 100: 0.90 / 1.80
+  1000 announcements of a held tab: 1.50 / 4.80; 1000 reads of the state: 0.10 / 0.20, of the property: 0.00 / 0.10
+  add a bar with 1000 tabs: 54.30 / 89.00
+  one selection among 1000: 1.60 / 3.20
+  1000 announcements of a held tab: 1.50 / 1.90; 1000 reads of the state: 0.20 / 0.40, of the property: 0.00 / 0.10
+
+== chromium, tests/tabs/zz-cost2.browser.test.ts with the sources of origin/main
+Tests  1 passed (1) | 34s, load 23.99
+add a bar with 100 tabs: 5.30 / 17.60
+  one selection among 100: 1.10 / 2.90
+  1000 announcements of a held tab: 1.70 / 2.20; 1000 reads of the state: 0.10 / 0.20, of the property: 0.00 / 0.10
+  add a bar with 1000 tabs: 53.10 / 110.40
+  one selection among 1000: 3.30 / 5.30
+  1000 announcements of a held tab: 1.00 / 2.00; 1000 reads of the state: 0.20 / 0.40, of the property: 0.00 / 0.10
+
+== firefox, tests/tabs/zz-cost2.browser.test.ts with the sources of origin/main
+Tests  1 passed (1) | 39s, load 22.07
+add a bar with 100 tabs: 8.00 / 21.00
+  one selection among 100: 2.00 / 4.00
+  1000 announcements of a held tab: 3.00 / 5.00; 1000 reads of the state: 0.00 / 0.00, of the property: 0.00 / 0.00
+  add a bar with 1000 tabs: 75.00 / 224.00
+  one selection among 1000: 4.00 / 5.00
+  1000 announcements of a held tab: 5.00 / 5.00; 1000 reads of the state: 0.00 / 0.00, of the property: 0.00 / 0.00
+
+== firefox, tests/tabs/zz-cost2.browser.test.ts at the head
+Tests  1 passed (1) | 37s, load 18.60
+add a bar with 100 tabs: 8.00 / 22.00
+  one selection among 100: 1.00 / 4.00
+  1000 announcements of a held tab: 1.00 / 2.00; 1000 reads of the state: 0.00 / 0.00, of the property: 0.00 / 0.00
+  add a bar with 1000 tabs: 62.00 / 209.00
+  one selection among 1000: 2.00 / 5.00
+  1000 announcements of a held tab: 1.00 / 3.00; 1000 reads of the state: 0.00 / 0.00, of the property: 0.00 / 0.00
+
+== firefox, tests/tabs/zz-cost2.browser.test.ts at the head
+Tests  1 passed (1) | 38s, load 19.39
+add a bar with 100 tabs: 8.00 / 22.00
+  one selection among 100: 1.00 / 3.00
+  1000 announcements of a held tab: 3.00 / 6.00; 1000 reads of the state: 0.00 / 0.00, of the property: 0.00 / 0.00
+  add a bar with 1000 tabs: 79.00 / 191.00
+  one selection among 1000: 2.00 / 5.00
+  1000 announcements of a held tab: 3.00 / 6.00; 1000 reads of the state: 0.00 / 0.00, of the property: 0.00 / 0.00
+
+== firefox, tests/tabs/zz-cost2.browser.test.ts with the sources of origin/main
+Tests  1 passed (1) | 35s, load 14.83
+add a bar with 100 tabs: 8.00 / 20.00
+  one selection among 100: 1.00 / 4.00
+  1000 announcements of a held tab: 1.00 / 6.00; 1000 reads of the state: 0.00 / 0.00, of the property: 0.00 / 0.00
+  add a bar with 1000 tabs: 72.00 / 196.00
+  one selection among 1000: 4.00 / 7.00
+  1000 announcements of a held tab: 2.00 / 3.00; 1000 reads of the state: 0.00 / 0.00, of the property: 0.00 / 0.00
+
+== webkit, tests/tabs/zz-cost2.browser.test.ts with the sources of origin/main
+Tests  1 passed (1) | 47s, load 16.48
+add a bar with 100 tabs: 6.00 / 14.00
+  one selection among 100: 5.00 / 10.00
+  1000 announcements of a held tab: 3.00 / 8.00; 1000 reads of the state: 0.00 / 0.00, of the property: 0.00 / 0.00
+  add a bar with 1000 tabs: 64.00 / 135.00
+  one selection among 1000: 24.00 / 50.00
+  1000 announcements of a held tab: 2.00 / 3.00; 1000 reads of the state: 0.00 / 1.00, of the property: 0.00 / 0.00
+
+== webkit, tests/tabs/zz-cost2.browser.test.ts at the head
+Tests  1 passed (1) | 40s, load 15.97
+add a bar with 100 tabs: 4.00 / 12.00
+  one selection among 100: 7.00 / 12.00
+  1000 announcements of a held tab: 2.00 / 3.00; 1000 reads of the state: 0.00 / 0.00, of the property: 0.00 / 0.00
+  add a bar with 1000 tabs: 47.00 / 116.00
+  one selection among 1000: 20.00 / 34.00
+  1000 announcements of a held tab: 2.00 / 3.00; 1000 reads of the state: 0.00 / 0.00, of the property: 0.00 / 0.00
+
+== webkit, tests/tabs/zz-cost2.browser.test.ts at the head
+Tests  1 passed (1) | 38s, load 15.28
+add a bar with 100 tabs: 4.00 / 11.00
+  one selection among 100: 6.00 / 10.00
+  1000 announcements of a held tab: 1.00 / 2.00; 1000 reads of the state: 0.00 / 0.00, of the property: 0.00 / 0.00
+  add a bar with 1000 tabs: 34.00 / 96.00
+  one selection among 1000: 33.00 / 50.00
+  1000 announcements of a held tab: 2.00 / 3.00; 1000 reads of the state: 0.00 / 0.00, of the property: 0.00 / 0.00
+
+== webkit, tests/tabs/zz-cost2.browser.test.ts with the sources of origin/main
+Tests  1 passed (1) | 42s, load 20.25
+add a bar with 100 tabs: 5.00 / 14.00
+  one selection among 100: 5.00 / 11.00
+  1000 announcements of a held tab: 2.00 / 4.00; 1000 reads of the state: 0.00 / 1.00, of the property: 0.00 / 0.00
+  add a bar with 1000 tabs: 32.00 / 102.00
+  one selection among 1000: 23.00 / 47.00
+  1000 announcements of a held tab: 3.00 / 5.00; 1000 reads of the state: 0.00 / 0.00, of the property: 0.00 / 0.00
+
+== chromium, tests/tabs/zz-cost3.browser.test.ts with the sources of origin/main
+Tests  1 passed (1) | 12s, load 20.14
+2.10 / 2.90 / 4.20 / 7.20
+
+== chromium, tests/tabs/zz-cost3.browser.test.ts at the head
+Tests  1 passed (1) | 12s, load 18.18
+2.10 / 2.60 / 3.40 / 6.40
+
+== chromium, tests/tabs/zz-cost3.browser.test.ts at the head
+Tests  1 passed (1) | 9s, load 18.06
+1.80 / 2.20 / 2.60 / 4.10
+
+== chromium, tests/tabs/zz-cost3.browser.test.ts with the sources of origin/main
+Tests  1 passed (1) | 11s, load 16.95
+2.10 / 3.00 / 4.60 / 7.00
+
+== chromium, tests/tabs/zz-cost3.browser.test.ts with the sources of origin/main
+Tests  1 passed (1) | 10s, load 15.48
+2.10 / 2.60 / 2.90 / 4.70
+
+== chromium, tests/tabs/zz-cost3.browser.test.ts at the head
+Tests  1 passed (1) | 13s, load 15.33
+2.40 / 5.20 / 8.10 / 9.60
+
+== chromium, tests/tabs/zz-cost3.browser.test.ts at the head
+Tests  1 passed (1) | 18s, load 18.85
+2.80 / 6.80 / 9.00 / 10.30
+
+== chromium, tests/tabs/zz-cost3.browser.test.ts with the sources of origin/main
+Tests  1 passed (1) | 18s, load 20.45
+2.80 / 6.40 / 8.60 / 10.50
+
+== chromium, tests/tabs/zz-cost3.browser.test.ts with the sources of origin/main
+Tests  1 passed (1) | 16s, load 23.40
+2.60 / 3.80 / 7.00 / 9.10
+
+== chromium, tests/tabs/zz-cost3.browser.test.ts at the head
+Tests  1 passed (1) | 12s, load 19.96
+2.00 / 3.10 / 4.30 / 6.60
+
+== chromium, tests/tabs/zz-cost3.browser.test.ts at the head
+Tests  1 passed (1) | 9s, load 17.78
+1.80 / 2.20 / 2.50 / 3.70
+
+== chromium, tests/tabs/zz-cost3.browser.test.ts with the sources of origin/main
+Tests  1 passed (1) | 8s, load 16.60
+1.60 / 1.80 / 1.90 / 2.20
+
+== chromium, tests/tabs/zz-cost3.browser.test.ts with the sources of origin/main
+Tests  1 passed (1) | 10s, load 15.61
+2.10 / 2.50 / 2.90 / 5.20
+
+== chromium, tests/tabs/zz-cost3.browser.test.ts at the head
+Tests  1 passed (1) | 19s, load 21.83
+3.60 / 8.20 / 10.60 / 13.10
+
+== chromium, tests/tabs/zz-cost3.browser.test.ts at the head
+Tests  1 passed (1) | 26s, load 30.56
+4.90 / 6.70 / 9.80 / 12.60
+
+== chromium, tests/tabs/zz-cost3.browser.test.ts with the sources of origin/main
+Tests  1 passed (1) | 26s, load 32.91
+5.20 / 7.90 / 10.70 / 14.40
+
+== chromium, tests/tabs/zz-cost3.browser.test.ts with the sources of origin/main
+Tests  1 passed (1) | 26s, load 37.82
+5.70 / 7.60 / 9.80 / 12.30
+
+== chromium, tests/tabs/zz-cost3.browser.test.ts at the head
+Tests  1 passed (1) | 23s, load 38.11
+4.20 / 7.50 / 9.50 / 12.10
+
+== chromium, tests/tabs/zz-cost3.browser.test.ts at the head
+Tests  1 passed (1) | 20s, load 34.41
+3.40 / 6.80 / 9.30 / 10.60
+
+== chromium, tests/tabs/zz-cost3.browser.test.ts with the sources of origin/main
+Tests  1 passed (1) | 16s, load 32.34
+2.80 / 3.70 / 7.10 / 8.80
+
