@@ -1162,7 +1162,7 @@ describe('HM12: the shape row fits', () => {
 /** The recolor bar's parts, in the page's order. */
 const BAR_PARTS = [
   ['label', '.recolor-label'],
-  ['seeds', '.recolor site-seeds'],
+  ['seeds', '.recolor .seeds'],
   ['variants', '.recolor mx-connected-button-group'],
   ['dark', '.recolor .dark'],
   ['text', '.recolor .selection'],

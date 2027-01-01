@@ -205,7 +205,7 @@ type Controls = Readonly<{
 /** The picker's controls in `selector`: the popover, or Home's bar. */
 function readControls(page: Page, selector: string): Promise<Controls> {
   return page.locator(selector).evaluate((controls) => ({
-    seed: controls.querySelector<HTMLInputElement>('site-seeds input:checked')
+    seed: controls.querySelector<HTMLInputElement>('.seeds input:checked')
       ?.value,
     variant: controls.querySelector('mx-connected-button-group')!.value,
     dark: controls.querySelector('mx-switch')!.checked,

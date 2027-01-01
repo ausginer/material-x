@@ -55,8 +55,8 @@ const variant = VARIANTS.find(({ id }) => id === STARTING_VARIANT)!;
   class="controls"
   style={`--swatch-shape: var(--md-shape-${shape}); --swatch-size: ${swatch.size}; --swatch-turn: ${swatch.turn}deg`}
 >
-  <site-seeds role="radiogroup" aria-label="Seed color">
-    {/* The element gives the chosen seed's `data-color` and `data-source`. */}
+  <div class="seeds" role="radiogroup" aria-label="Seed color">
+    {/* `controls.ts` shows the chosen seed's `data-color` and `data-source`. */}
     {swatches.map(({ id, hex, label, color, source }) => (
       <label class="swatch" style={`--seed: ${hex}`}>
         <input
@@ -73,7 +73,7 @@ const variant = VARIANTS.find(({ id }) => id === STARTING_VARIANT)!;
         <mx-icon aria-hidden="true">check</mx-icon>
       </label>
     ))}
-  </site-seeds>
+  </div>
   <mx-connected-button-group aria-label="Scheme" value={variant.id}>
     {VARIANTS.map(({ id, label }) => (
       <mx-switch-button value={id} checked={id === variant.id ? '' : undefined}>

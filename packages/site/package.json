@@ -16,7 +16,6 @@
   },
   "dependencies": {
     "@preact/signals-core": "1.14.5",
-    "@ydinjs/core": "0.1.0",
     "@ydinjs/material-x": "0.1.0"
   },
   "devDependencies": {

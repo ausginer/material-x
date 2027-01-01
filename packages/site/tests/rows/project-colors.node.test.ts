@@ -227,7 +227,7 @@ function readStored(page: Page): Promise<ReadonlyArray<[string, string]>> {
 
 function readSelection(page: Page) {
   return page.locator('#picker').evaluate((popover) => ({
-    seed: popover.querySelector<HTMLInputElement>('site-seeds input:checked')
+    seed: popover.querySelector<HTMLInputElement>('.seeds input:checked')
       ?.value,
     lines: Array.from(popover.querySelectorAll('.selection'), (line) =>
       line.textContent.trim(),
@@ -477,7 +477,7 @@ describe('B-6: the swatches', () => {
       await withPage(open(id), async (page) => {
         await openStillPicker(page);
 
-        const seeds = page.locator('#picker site-seeds');
+        const seeds = page.locator('#picker .seeds');
         const { x, y, width, height } = (await seeds.boundingBox())!;
         const clip = {
           x: Math.floor(x) - 8,
@@ -568,7 +568,7 @@ describe('B-6: the swatches', () => {
       await withPage(open(id), async (page) => {
         await openStillPicker(page);
 
-        const seeds = page.locator('#picker site-seeds');
+        const seeds = page.locator('#picker .seeds');
         const drawn = await seeds.screenshot();
 
         // The swatches already have the shape, so setting it changes no pixel.
@@ -718,7 +718,7 @@ describe('#1279: the shapes that the picker brings', () => {
 
         await openStillPicker(page);
 
-        const seeds = page.locator('#picker site-seeds');
+        const seeds = page.locator('#picker .seeds');
         const drawn = await seeds.screenshot();
 
         // The outline is the library's own and not the page's custom property,

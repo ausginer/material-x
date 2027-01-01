@@ -24,9 +24,8 @@ export const FIXTURE_BASE = '/fixture/';
 /**
  * A page's state:
  * - `off`, scripts disabled;
- * - `held`, scripts on and every `customElements.define` held back but those of
- *   the site's own elements, so the page's scripts have run and only the
- *   elements whose names begin with `site-` are defined;
+ * - `held`, scripts on and every `customElements.define` held back, so the
+ *   page's scripts have run and no element is defined;
  * - `on`, every element upgraded and the page settled.
  */
 export type LoadState = 'off' | 'held' | 'on';
@@ -45,11 +44,7 @@ declare global {
   }
 }
 
-/**
- * Holds every definition until `__release`, as an init script, but those of the
- * site's own elements. The site's scripts use such an element right after the
- * import that defines it, so none of them meets one that isn't upgraded.
- */
+/** Holds every definition until `__release`, as an init script. */
 function holdDefinitions(): void {
   const held: Array<
     [string, CustomElementConstructor, ElementDefinitionOptions | undefined]
@@ -57,11 +52,6 @@ function holdDefinitions(): void {
   const define = customElements.define.bind(customElements);
 
   customElements.define = (name, constructor, options) => {
-    if (name.startsWith('site-')) {
-      define(name, constructor, options);
-      return;
-    }
-
     held.push([name, constructor, options]);
   };
 

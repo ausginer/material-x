@@ -43,7 +43,7 @@ palette.addEventListener('click', () => {
   void loadPicker().then(() => {
     if (!isOpen()) {
       popover.showPopover();
-      popover.querySelector('site-seeds')!.focus();
+      popover.querySelector<HTMLInputElement>('input:checked')!.focus();
     }
   });
 });

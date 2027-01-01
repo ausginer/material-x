@@ -33,6 +33,7 @@ import {
   DIST,
   ENGINE,
   launchBrowser,
+  listPages,
   openPage,
   openPicker,
   pressSchemeButton,
@@ -327,7 +328,6 @@ const PICKER_ELEMENTS = [
   'mx-connected-button-group',
   'mx-switch',
   'mx-switch-button',
-  'site-seeds',
 ];
 
 describe('PK2: nothing before use', () => {
@@ -386,6 +386,31 @@ describe('PK2: nothing before use', () => {
         ),
       ).resolves.toEqual([]);
     });
+  });
+
+  // Every page has the popover's template, so a sheet that `Swatch.astro`
+  // imported would reach them all (`repo:RD-285` property 3).
+  it('should have no rule of the swatch in the HTML or the style sheets of a page but Home', async () => {
+    const paths = await listPages();
+    const pages = await Promise.all(
+      paths.map(async (path) => {
+        const html = await readBuiltFile(path);
+        const sheets = await Promise.all(
+          [...html.matchAll(/<link\b[^>]*\brel="stylesheet"[^>]*>/gu)].map(
+            ([link]) => readBuiltFile(/\bhref="\/([^"]+)"/u.exec(link)![1]!),
+          ),
+        );
+
+        return { path, text: [html, ...sheets].join('\n') };
+      }),
+    );
+
+    expect(pages.length).toBeGreaterThan(1);
+    expect(
+      pages
+        .filter(({ text }) => text.includes('.swatch'))
+        .map(({ path }) => path),
+    ).toEqual(['material-x/index.html']);
   });
 
   it("should load the picker's script and the schemes on the first press", async () => {
@@ -1164,7 +1189,7 @@ describe('PK10: swatches', () => {
   });
 
   // Chromium and Firefox match `:focus-visible` on the radio after the arrow
-  // key, and WebKit doesn't, so the group's `keyed` state draws the ring there:
+  // key, and WebKit doesn't, so the picker's `.keyed` draws the ring there:
   // without it the row fails in WebKit alone.
   it('should draw a focus ring on an element that is not clipped', async () => {
     await withPage(await open(), async (page) => {
@@ -1338,7 +1363,7 @@ describe('PK11: no shift', () => {
 /** The controls in `root`, which the popover or Home's bar is. */
 function readControlsOf(page: Page, root: string): Promise<Controls> {
   return page.locator(root).evaluate((controls) => ({
-    seed: controls.querySelector<HTMLInputElement>('site-seeds input:checked')
+    seed: controls.querySelector<HTMLInputElement>('.seeds input:checked')
       ?.value,
     variant: controls
       .querySelector('mx-connected-button-group')!
@@ -1499,7 +1524,7 @@ describe("PK12: Home's bar", () => {
             isDefined: !controls.querySelector(':not(:defined)'),
             seeds: [
               ...controls.querySelectorAll<HTMLInputElement>(
-                'site-seeds input:checked',
+                '.seeds input:checked',
               ),
             ].map(({ value }) => value),
             variants: [
@@ -1720,6 +1745,50 @@ describe("PK12: Home's bar", () => {
       await expect(readEntry(page)).resolves.toBe(entryOf('blue', 'vibrant'));
       await openPicker(page);
       await expect(readControlsOf(page, '#picker')).resolves.toEqual(expected);
+    } finally {
+      await page.context().close();
+    }
+  });
+
+  it('should pick a seed whose press begins before its elements upgrade and ends after it', async () => {
+    const page = await openStored(server.url, false, async (opened) => {
+      const press = async () => {
+        await opened.locator(`${BAR} input[value="blue"]`).hover();
+        await opened.mouse.down();
+      };
+      let pressed: Promise<void> | undefined;
+
+      // No module arrives until the press has begun.
+      await opened.route('**/*.js', async (route) => {
+        pressed ??= press();
+        await pressed;
+        await route.fallback();
+      });
+    });
+
+    try {
+      await waitForChrome(page);
+      await page.waitForFunction(
+        (bar) => !document.querySelector(`${bar} :not(:defined)`),
+        BAR,
+      );
+      await expect(readControlsOf(page, BAR)).resolves.toMatchObject({
+        seed: 'violet',
+      });
+
+      await page.mouse.up();
+
+      await expect
+        .poll(() => readControlsOf(page, BAR))
+        .toEqual({
+          seed: 'blue',
+          variant: 'vibrant',
+          dark: true,
+          text: '#2F6BFF · Vibrant',
+        });
+      await expect
+        .poll(() => readColors(page))
+        .toEqual(expectedColors(schemeOf('blue', 'vibrant'), 'dark'));
     } finally {
       await page.context().close();
     }

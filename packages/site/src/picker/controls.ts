@@ -14,7 +14,6 @@ import {
   STARTING_VARIANT,
   VARIANTS,
 } from '../theme/seeds.ts';
-import './site-seeds.ts';
 
 export type Selection = Readonly<{ seed: string; variant: string }>;
 
@@ -76,36 +75,62 @@ const variant = computed(() =>
  * a change of it.
  */
 export function bindControls(root: HTMLElement): void {
-  const seeds = root.querySelector('site-seeds')!;
+  const seeds = root.querySelector<HTMLElement>('.seeds')!;
+  const radios = seeds.querySelectorAll('input');
   const group = root.querySelector('mx-connected-button-group')!;
   const text = root.querySelector('.selection')!;
   // Only a package's page has this line.
   const source = root.querySelector('.seed-source');
 
+  // WebKit doesn't match `:focus-visible` on a radio that an arrow key focuses,
+  // so the group notes that an arrow key moved the focus, until the next press
+  // in the group or until the popover closes, and its focused swatch then draws
+  // the ring (`repo:RD-170` property 8). A press outside or of the palette icon
+  // closes the popover, so a swatch that the next opening focuses has a ring
+  // only where the engine matches `:focus-visible`.
+  const unkey = () => {
+    seeds.classList.remove('keyed');
+  };
+  seeds.addEventListener('keydown', ({ key }) => {
+    if (key.startsWith('Arrow')) {
+      seeds.classList.add('keyed');
+    }
+  });
+  seeds.addEventListener('pointerdown', unkey);
+  // `beforetoggle` runs inside the call that shows or hides the popover.
+  // `toggle` runs in a later task, which can come after the opening's first
+  // arrow key.
+  root.addEventListener('beforetoggle', unkey);
+
   effect(() => {
-    seeds.value = selection.value.seed;
+    for (const radio of radios) {
+      radio.checked = radio.value === selection.value.seed;
+    }
 
     if (group.value !== variant.value.id) {
       group.value = variant.value.id;
     }
 
-    const shown = `${seeds.color} · ${variant.value.label}`;
+    const { dataset } = seeds.querySelector<HTMLInputElement>('input:checked')!;
+    const shown = `${dataset['color']} · ${variant.value.label}`;
 
     if (text.textContent !== shown) {
       text.textContent = shown;
     }
 
     if (source) {
-      source.textContent = seeds.source!;
+      source.textContent = dataset['source']!;
     }
   });
 
-  seeds.addEventListener('change', () => {
-    selection.value = {
-      seed: seeds.value,
-      variant: selection.value.variant,
-    };
-  });
+  for (const radio of radios) {
+    radio.addEventListener('change', () => {
+      selection.value = {
+        seed: radio.value,
+        variant: selection.value.variant,
+      };
+    });
+  }
 
   // The group is controlled: a member's `change` asks for its value.
   group.addEventListener('change', (event) => {
