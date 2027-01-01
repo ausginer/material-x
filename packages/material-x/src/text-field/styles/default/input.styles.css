@@ -20,14 +20,13 @@ textarea.input {
 /*
  * The control can have several lines and the icons stay beside the first. So
  * this hidden line, half as high as the band and the first line together, ends
- * the row a in the middle of the two, and an icon has its middle there and the
- * half of the paddings below it. An icon higher than its size extends downward
- * and moves no other part.
+ * the row a at half of their height, and an icon has its middle there and the
+ * half of the paddings below it. Content that is higher than an icon extends
+ * downward. It can make the container higher, and moves neither the label nor
+ * the value.
  */
-:host::after {
+.lines::after {
   content: ' ';
-  white-space: pre;
-  visibility: hidden;
   grid-area: b / a / a;
   inline-size: 0;
   line-height: calc((var(--_band-line-height) + var(--_field-line-height)) / 2);

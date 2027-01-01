@@ -4,7 +4,7 @@
  * lines and keep their paddings, and no text covers another. The three share
  * the styles of their parts. Chromium alone enlarges the text here.
  */
-import { afterEach, describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, onTestFinished } from 'vitest';
 import { server } from 'vitest/browser';
 import '../../src/icon/icon.ts';
 import '../../src/select/select.ts';
@@ -42,10 +42,19 @@ const OVERLAPS = [
 /** What layout may round of an enlarged line. */
 const PIXEL = 0.5;
 
+/** The pseudo-elements that a page can draw on each field's element. */
+const PAGE_PSEUDO_ELEMENTS = FIELDS.flatMap((field) =>
+  // The `::after` of `mx-select` is its arrow.
+  (field.tag === 'mx-select' ? ['::before'] : ['::before', '::after']).map(
+    (pseudoElement) => ({ ...field, pseudoElement }),
+  ),
+);
+
 type FieldInit = Readonly<{
   tag: Tag;
   outlined: boolean;
   value?: string;
+  label?: string;
   style?: string;
   dir?: 'ltr' | 'rtl';
 }>;
@@ -54,6 +63,7 @@ async function renderField({
   tag,
   outlined,
   value,
+  label = 'Name',
   style = '',
   dir = 'ltr',
 }: FieldInit): Promise<Field> {
@@ -62,7 +72,7 @@ async function renderField({
   field.dir = dir;
   field.style.cssText = `inline-size: 300px; ${style}`;
   field.innerHTML = `
-    <span slot="label">Name</span>
+    <span slot="label">${label}</span>
     <mx-icon slot="lead">archive</mx-icon>
     ${tag === 'mx-select' ? '<mx-option>Ann</mx-option>' : ''}`;
   document.body.append(field);
@@ -191,6 +201,43 @@ describe.runIf(server.browser === 'chromium')(
         },
       );
 
+      it('should have its parts in their middles at 200% with an input line height of 30px', async () => {
+        const [populated, empty] = await Promise.all(
+          ['Ann', undefined].map(
+            async (value) =>
+              await renderField({
+                tag,
+                outlined,
+                value,
+                style: '--md-text-field-input-line-height: 30px',
+              }),
+          ),
+        );
+        await enlargeText(200);
+
+        // The band and the line of 30px leave 5px above and below them.
+        expectNear(
+          labelOf(populated!).middle,
+          outlined ? 0 : 5 + LABEL_LINE,
+          'the raised label',
+        );
+        expectNear(
+          labelOf(empty!).middle,
+          containerOf(empty!).middle,
+          'the label at rest',
+        );
+
+        for (const field of [populated!, empty!]) {
+          const { middle } = containerOf(field);
+
+          expectNear(iconOf(field).middle, middle, 'the icon');
+
+          if (tag === 'mx-select') {
+            expectNear(arrowOf(field).middle, middle, 'the arrow');
+          }
+        }
+      });
+
       it('should place its parts at 200% in right-to-left text as in left-to-right text', async () => {
         const [ltr, rtl] = await Promise.all(
           (['ltr', 'rtl'] as const).map(
@@ -244,6 +291,25 @@ describe.runIf(server.browser === 'chromium')(
       },
     );
 
+    it.each(TAGS)(
+      'should grow an outlined %s of 40px by its line alone at 200%',
+      async (tag) => {
+        const field = await renderField({
+          tag,
+          outlined: true,
+          value: 'Ann',
+          style: '--md-text-field-container-height: 40px',
+        });
+        await enlargeText(200);
+        const value = valueOf(field);
+
+        expectNear(value.top, 8, 'above the value');
+        expectNear(value.bottom, 56, 'below the value');
+        expectNear(containerOf(field).bottom, 64, 'the container');
+        expectNear(labelOf(field).middle, 0, 'the label');
+      },
+    );
+
     it.each([
       ['filled', false],
       ['outlined', true],
@@ -270,7 +336,8 @@ describe.runIf(server.browser === 'chromium')(
 
 /**
  * A page can put content of another size in the slot of an icon. At the text's
- * own size, it moves no other part. An `mx-select` has the leading slot alone.
+ * own size, it moves neither the label, the value nor another icon. An
+ * `mx-select` has the leading slot alone.
  */
 describe.each(FIELDS)(
   '$variant $tag with content that is no icon (#1347)',
@@ -316,5 +383,88 @@ describe.each(FIELDS)(
         expect(iconOf(await renderWithBox('trail', 40))).toEqual(iconOf(plain));
       },
     );
+  },
+);
+
+describe.each(PAGE_PSEUDO_ELEMENTS)(
+  "$variant $tag with a page's own $pseudoElement (#1347)",
+  ({ tag, outlined, pseudoElement }) => {
+    it("should show the page's box and keep every part in place", async () => {
+      const sheet = new CSSStyleSheet();
+      sheet.replaceSync(`
+        .marked${pseudoElement} {
+          content: '';
+          position: absolute;
+          inset: 4px 4px auto auto;
+          inline-size: 10px;
+          block-size: 10px;
+          background: red;
+        }`);
+      document.adoptedStyleSheets.push(sheet);
+      onTestFinished(() => {
+        document.adoptedStyleSheets.splice(
+          document.adoptedStyleSheets.indexOf(sheet),
+          1,
+        );
+      });
+      const plain = await renderField({ tag, outlined, value: 'Ann' });
+      const field = await renderField({ tag, outlined, value: 'Ann' });
+      field.classList.add('marked');
+      await nextPaint();
+
+      expect(getComputedStyle(field, pseudoElement).visibility).toBe('visible');
+
+      for (const read of [containerOf, labelOf, valueOf, iconOf]) {
+        expect(read(field)).toEqual(read(plain));
+      }
+    });
+  },
+);
+
+describe('mx-select in a row aligned to the baseline (#1347)', () => {
+  it.each([
+    ['filled', 'where', false, 0],
+    // The outlined container has no border at its bottom edge.
+    ['outlined', '1px above where', true, -1],
+  ])(
+    'should start a %s container %s the container of a filled mx-text-field starts',
+    async (_, __, outlined, distance) => {
+      const row = document.createElement('div');
+      row.style.cssText = 'display: flex; align-items: baseline;';
+      const textField = await renderField({
+        tag: 'mx-text-field',
+        outlined: false,
+        value: 'Ann',
+      });
+      const select = await renderField({
+        tag: 'mx-select',
+        outlined,
+        value: 'Ann',
+      });
+      row.append(textField, select);
+      document.body.append(row);
+      await nextPaint();
+
+      expect(spanOf(textField, select).top).toBeCloseTo(distance);
+    },
+  );
+});
+
+describe.each(FIELDS)(
+  '$variant $tag with a label higher than its line (#1347)',
+  ({ tag, outlined }) => {
+    it(`should have the middle of the raised label ${outlined ? 'on the top edge' : 'in the middle of its band'}`, async () => {
+      const field = await renderField({
+        tag,
+        outlined,
+        value: 'Ann',
+        label: 'Name<sup>*</sup>',
+      });
+
+      expectNear(
+        labelOf(field).middle,
+        outlined ? 0 : FILLED_PADDING + LABEL_LINE / 2,
+      );
+    });
   },
 );

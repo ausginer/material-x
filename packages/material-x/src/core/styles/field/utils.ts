@@ -46,7 +46,6 @@ export const textFieldAllowedTokensSelector: GroupSelector =
     'label-text.weight',
     'label-text.size',
     'label-text.tracking',
-    'label-text.line-height',
     'label-text.color',
     'caret.color',
     'trailing-icon.size',
@@ -260,10 +259,9 @@ export function renderRaisedLabel(populated: string): string {
    *
    * Where a phone's browser enlarges the text, the input's line grows, and the
    * distance grows by half of that. No length has that growth, but a percentage
-   * is of the label's enlarged height. So the formula subtracts 50% and adds
-   * half of the label's line height, which cancel each other at the text's own
-   * size. It is exact while the input's line height is the label's, as in the
-   * tokens.
+   * is of the label's enlarged height, and the label's line is as high as the
+   * input's. So the formula subtracts 50% and adds half of the line height,
+   * which cancel each other at the text's own size.
    *
    * TODO: restore after https://bugzilla.mozilla.org/show_bug.cgi?id=1827404
    * is closed.
@@ -282,7 +280,7 @@ ${selectParts(conditions, '.label :has-slotted')} {
       var(--_filled-padding-block-start) +
         (
           var(--_label-text-populated-line-height) +
-            var(--_label-text-line-height) - var(--_placement-height)
+            var(--_field-line-height) - var(--_placement-height)
         ) /
         2 - 50%
     );
@@ -343,6 +341,6 @@ ${selectParts([focused, populated], '.label :has-slotted')} {
             var(--_leading-icon-gap, 0px)
         )
     )
-    calc((var(--_label-text-line-height) - var(--_placement-height)) / 2 - 50%);
+    calc((var(--_field-line-height) - var(--_placement-height)) / 2 - 50%);
 }`;
 }

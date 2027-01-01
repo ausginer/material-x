@@ -18,7 +18,7 @@
   * - a = 56px (--_container-height)
   * - b1 = 16px (--_padding-inline-start / --_padding-inline-end)
   * - c = 16px (by formula `(a - d) / 2))
-  * - d = 24px (--_label-text-line-height)
+  * - d = 24px (--_field-line-height)
   * - e = 4px (--_supporting-text-row-gap)
   * - f = 16px (
   *
@@ -80,8 +80,9 @@
   * - b — the raised label's band in a filled field with a label. Otherwise it
   *   has no height
   * - a — the inline-start padding, and the row that places the icons. In a
-  *   select it is the value's line. In a text field it ends in the middle of
-  *   the band and the value's first line together
+  *   select it is the value's line with the paddings around the band and the
+  *   line. In a text field the rows b and a are together half as high as the
+  *   band and the value's first line, without the paddings
   * - r — the rest of the height
   * - I, P and S also span r. A select's I doesn't
   * - L — leading icon (optional)
@@ -100,8 +101,8 @@
   *
   * A phone's browser can enlarge every text, and enlarges a line's height after
   * the styles are computed, so no length in this sheet has the enlarged height.
-  * The rows and the label's place take it from lines of text: the band's, the
-  * value's and the hidden ones that these rules draw. The paddings are lengths.
+  * The rows and the label's place take it from lines of text: the value's, the
+  * label's and hidden ones. The paddings are lengths.
  */
 :host {
   --_field-height: var(
@@ -126,15 +127,6 @@
     (var(--_placement-height) - var(--_field-line-height)) / 2
   );
   --_line-margin-block-end: var(--_line-margin-block-start);
-  /* The height of the hidden line above the label at rest. */
-  --_label-room-line-height: max(
-    0px,
-    (
-        var(--_band-line-height) + var(--_field-line-height) -
-          var(--_label-text-line-height)
-      ) /
-      2
-  );
   /*
    * A filled field with a label has the populated label's band above the
    * input's line. The band starts below the top edge by the focus padding, or
@@ -202,13 +194,23 @@ slot:has-slotted {
 }
 
 /*
- * The band's line. The padding above the band is in the margin of the input's
- * line, where a page's reset of the host's pseudo-elements doesn't reach it.
+ * The hidden lines, which give rows of the grid the heights of enlarged lines.
+ * They are pseudo-elements of an element without a box, so they are items of
+ * the grid. The host's own pseudo-elements are the page's.
+ *
+ * The first item of the first row gives the field its baseline. That item is
+ * the container, so the lines come after it.
  */
-:host(:not(:state(outlined))):has(.label :has-slotted)::before {
-  content: ' ';
-  white-space: pre;
+.lines {
+  display: contents;
   visibility: hidden;
+  white-space: pre;
+}
+
+/* The band's line. The padding above the band is in the margin of the input's
+ * line. */
+.lines::before {
+  content: ' ';
   grid-area: b / a;
   inline-size: 0;
   font-size: var(--_label-text-populated-size);
@@ -256,9 +258,10 @@ slot:has-slotted {
 :host:has(.support :has-slotted),
 :host:has(.counter :has-slotted) {
   /*
-   * The second row spans every column. A grid gives the room of such an item to
-   * its flexible columns alone, so the row's texts size a field that takes its
-   * width from its content, and don't widen the column of an icon or an affix.
+   * The supporting text's row spans every column. A grid gives the room of such
+   * an item to its flexible columns alone, so the row's texts size a field that
+   * takes its width from its content, and don't widen the column of an icon or
+   * an affix.
    */
   --_input-column-size: 1fr;
 
@@ -356,11 +359,14 @@ slot:has-slotted {
   text-wrap: nowrap;
 }
 
+/* The label's line is as high as the input's, so that a percentage of the
+ * label's height grows as the input's line does. `renderRaisedLabel()` places
+ * the raised label by it. */
 .label {
   font-family: var(--_label-text-font);
   font-weight: var(--_label-text-weight);
   font-size: var(--_label-text-size);
-  line-height: var(--_label-text-line-height);
+  line-height: var(--_field-line-height);
   letter-spacing: var(--_label-text-tracking);
   color: var(--_label-text-color);
   text-wrap: nowrap;
@@ -393,9 +399,9 @@ slot:has-slotted {
  * out. So the label doesn't change the columns of a laid-out field, whatever
  * its length. Its zero block size keeps its line height out of the row's.
  *
- * The hidden line above the slot is half as high as the band and the input's
- * line together are higher than the label's, so it keeps the label at rest in
- * the middle of the two when they are enlarged. A hidden box takes no press.
+ * The hidden line above the slot is half as high as the band. So it keeps the
+ * label at rest in the middle of the band and the input's line together when
+ * they are enlarged. A hidden box takes no press.
  */
 .label {
   position: relative;
@@ -410,10 +416,13 @@ slot:has-slotted {
     visibility: hidden;
     display: block;
     inline-size: 0;
-    line-height: var(--_label-room-line-height);
+    line-height: calc(var(--_band-line-height) / 2);
     margin-block-start: calc(
-      (var(--_placement-height) - var(--_label-text-line-height)) / 2 -
-        var(--_label-room-line-height)
+      (
+          var(--_placement-height) - var(--_band-line-height) -
+            var(--_field-line-height)
+        ) /
+        2
     );
   }
 

@@ -1,71 +1,82 @@
 # Icons and fields with every text enlarged: the implementation
 
-Findings #1344 r0 and #1347 r1. Read on 2026-12-31 on `main` at `1d0c92426` merged into this branch.
+Findings #1344 r0 and #1347 r3. The base is `main` at `1d0c92426`. The first implementation is `8920584b1`, and the repair after the [feature proof](../reviews/enlarged-fields-1/feature-proof-claude.md) follows the [ruling](feature-proof-ruling.md) on it. This report describes the code with the repair.
 
 ## What changed
 
 - **`mx-icon`** has `text-size-adjust: none`, with the `-webkit-` form.
 - **The fields** take the enlarged heights from lines of text, because the browser enlarges a line after the styles are computed. The sheets are in `packages/material-x/src/core/styles/field/`, `text-field/styles/default/` and `select/styles/default/`.
-  - The band of a filled field's raised label is a row of its own, and a hidden line in the host's `::before` gives the row its height.
+  - The band of a filled field's raised label is a row of its own, and a hidden line gives the row its height.
   - The label scales around its middle, and its translation has a percentage of its own height.
-  - A text field's icons start from the middle of the band and the first line, which a hidden line in the host's `::after` marks. So they stay beside the first line of a multiline field. A select has one line, and its icon and arrow are centered in the band and that line.
-- The token `outline.width.max` of the two outlined packages had no reader left, and is removed.
+  - A text field's icons start from the middle of the band and the first line, which a second hidden line marks. So they stay beside the first line of a multiline field. A select has one line, and its icon and arrow are centered in the band and that line.
+- **The hidden lines** are the `::before` and the `::after` of `.lines`, a new element of the three shadow trees with `display: contents`. So the host's own `::before` and `::after` are the page's. The element comes after the container, which then gives the field its baseline.
+- **The label has the input's line height,** so the percentage in its translation grows as the input's line does, at each input line height.
+- The tokens `outline.width.max` and `label-text.line-height` of the fields' packages had no reader left, and are removed. Material's line height for the label equals the one for the input. A row in `text-field.spec.browser.test.ts` reads the label's against Material's token.
 
 The trial's sheet centers an icon in the whole container, which moves the icons of a multiline field with two lines at 100%. So the code doesn't follow it there.
 
+## The findings of the feature proof
+
+- **`proof-1`:** repaired by the order of the hidden lines. A filled select stands where a filled text field does, and an outlined one 1px higher, as at `1d0c92426`, in the three engines.
+- **`proof-2` and `proof-3`:** the code stays, as the ruling says. A raised label with a `<sup>` has its row.
+- **`proof-4`:** the four comments, and the one in `field-enlarged.browser.test.ts`, say what the code does.
+
 ## At the text's own size
 
-`probes/compare.mts.txt` drew 528 cases with the build before the repair and with the one after it: the three elements, filled and outlined, with 11 heights, line heights and icon sizes, with and without a label, a value, icons and affixes, and in right-to-left text.
+`probes/compare.mts.txt` drew 584 cases with a build of `1d0c92426` and with one of the repair ([differences](checks/compare.txt)). They are the three elements, filled and outlined, with 11 heights, line heights and icon sizes, with and without a label, a value, icons and affixes, in right-to-left text, with a page's own `::before` or `::after`, and in a row or a line of text aligned to the baseline.
 
-- **Images:** none differs in Firefox and WebKit. In Chromium one differed in one run and three in the next, by 6 to 21 faint pixels, and all three have an icon button. This is the drawing's own variation: the old build draws two of the three in both ways, and the new build drew the third as the old one does in the first run.
-- **Boxes:** none that is drawn differs. In a select whose height the page sets, the undrawn boxes of the value and of the leading slot end at their content and not at the container's bottom.
+- **Images:** none differs in Firefox and WebKit. In Chromium 6 differ, by 4 to 36 pixels, and each has an icon button. This is the drawing's own variation: two drawings of the old build differ in such a case too. Five further comparisons of the two builds on these cases gave from none to three of them, by at most 11 pixels.
+- **Boxes:** none that is drawn differs, and none at all with a page's `::before` or `::after` or beside a baseline.
+  - With an input line height that the page sets, the label's undrawn box is as high as that line, around the same middle.
+  - In a select whose height the page sets, the undrawn boxes of the value and of the leading slot end at their content and not at the container's bottom.
 
 The visual rows run in CI alone.
 
-## What #1347 lists as not read
+## Cases that #1347 names
 
+- **An input line height of 30px:** at 200%, the middles of properties 2 and 3 hold in the three elements, filled and outlined, with a value and without one.
+- **A low outlined field:** at 40px and 200%, the container is 64px high, the value's line is from 8 to 56px, and the label's middle is on the top edge.
 - **Right-to-left text:** as left-to-right text, and a row reads it.
 - **A height that the page sets,** by the custom property or on the element: properties 1 to 3 hold. A multiline field above 56px keeps its label and its icons at the top, as it does at 100%.
-- **A dense field:** a filled one holds the properties. An outlined one at 40px doesn't hold property 1 by the lines: at 200% they overlap by 10px, and by 3.7px at 130%. These are the label's scaled boxes, 18px high at 100%, where the overlap is 1px already. No letters touch in the one image that I looked at. See the question.
-- **The select's open menu** wasn't read.
-
-## Limits
-
-- **An input line height that isn't the label's.** With `--md-text-field-input-line-height: 30px`, the raised label stands 3px too low at 200% and 0.9px at 130%, filled and outlined. A filled one's lines then overlap by 5px. No length or percentage in the sheet has the growth of the input's line. With a height of 48px and a line of 20px, properties 2 and 3 hold at 200%, and the label at rest of an outlined field is 0.6px off the middle at 130%.
-- **A page's own `::before` on a labeled filled field, or `::after` on a text field,** now replaces a hidden line. A page's `row-gap` on a field also separates the new rows. The gap's custom property works as before.
-
-## Question for the architect
-
-Does an outlined field lower than 56px grow further, so that its lines overlap by no more than 2px at 200%? Its container then grows by more than the value's line, which no property states. At 40px it would be 72px high at 200% and not 64px.
+- **The architect's readings** of low outlined fields, input line heights and a page's own styles are [`checks/limits.txt`](checks/limits.txt), and those of the select's open menu [`checks/menu.txt`](checks/menu.txt), both at `8920584b1`. Their probes are [`probes/limits.mts.txt`](probes/limits.mts.txt) and [`probes/menu.mts.txt`](probes/menu.mts.txt).
 
 ## Rows and mutations
 
-- `tests/text-field/field-enlarged.browser.test.ts` and three rows in `tests/icon/icon.browser.test.ts`. The rows of enlarged text run in Chromium alone. The rows with content that is no icon are at the text's own size and run in the three engines.
-- **Without the repair,** 51 of these two files' rows fail, and 78 pass. The 78 include the older rows of the icon's file, the rows at 100% and the rows at the text's own size.
+- `tests/text-field/field-enlarged.browser.test.ts` and three rows in `tests/icon/icon.browser.test.ts`. The rows of enlarged text run in Chromium alone. The rows at the text's own size run in the three engines: content that is no icon, a page's own pseudo-elements, the baseline and a higher label.
+- **On the sheets and templates of `1d0c92426`,** 66 of these two files' rows fail in Chromium, and 90 pass. The ones that pass include the older rows of the icon's file, the rows at 100% and rows at the text's own size. The six of a higher label fail in each engine, and the two of the baseline pass.
+- **On those of `8920584b1`,** 14 rows of the fields' file fail: the six of an input line height of 30px, seven of a page's pseudo-elements, and the filled select in a row aligned to the baseline.
 
-The 24 test files of the fields, the select, the icon and the rules that every component follows pass in each engine:
+With the repair:
 
-| Engine   | Passed | Skipped |
-| -------- | -----: | ------: |
-| Chromium |   2464 |       7 |
-| Firefox  |   2136 |     335 |
-| WebKit   |   1899 |     572 |
+| Files | Engine | Passed | Skipped | Failed |
+| --- | --- | --: | --: | --: |
+| The fields, the select, the icon, and four files of the rules that every component follows | Chromium | 1857 | 7 | 0 |
+| `field-enlarged.browser.test.ts` | the three, together | 194 | 190 | 0 |
 
-Each mutation, in Chromium, failed at least one row:
+The other files at the root of `tests/`, `forced-colors/` and `support/` passed in Chromium too, where `package-entries.node.test.ts` first ran into its time limit on a loaded machine and then passed. The review runs the other engines on the rest.
+
+Each mutation, in Chromium, failed at least one row of the two files:
 
 | Mutation                                              | Rows that failed |
 | ----------------------------------------------------- | ---------------: |
 | The icon without `text-size-adjust`                   |                3 |
-| The same, with a box that grows with the glyph        |                3 |
-| No hidden line for the band                           |               33 |
-| No hidden line for the text field's icons             |               12 |
-| A fixed length above the label at rest                |               18 |
-| The filled label raised by a length                   |               21 |
-| The outlined label raised by a length                 |                9 |
-| The select's icon at the start of its rows            |                4 |
-| The select's arrow at the start of its rows           |                4 |
+| No hidden line for the band                           |               36 |
+| No hidden line for the text field's icons             |               16 |
+| The hidden lines on the host's own pseudo-elements    |               12 |
+| The select's hidden line before its container         |                2 |
+| A line height of its own, 24px, for the label         |                6 |
+| A fixed length above the label at rest                |               21 |
+| The filled label raised by a length                   |               27 |
+| The outlined label raised by a length                 |               18 |
+| The select's icon at the start of its rows            |                6 |
+| The select's arrow at the start of its rows           |                6 |
 | The band's row grows for a higher icon                |                2 |
 | The first line's row is `auto`                        |                2 |
-| The label scales from its bottom edge                 |               45 |
+| The label scales from its bottom edge                 |               54 |
 | The select's leading slot without its smallest height |                2 |
-| The rest's row is `auto`                              |               14 |
+| The rest's row is `auto`                              |               18 |
+
+## Limits
+
+- No real phone was read, and no enlarged text in Firefox and WebKit, whose desktop builds don't do it.
+- A single-line field that is higher than its container height draws its value lower than its prefix, as at `1d0c92426`. It is #1357, and this unit leaves it.
