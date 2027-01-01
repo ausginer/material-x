@@ -4,7 +4,7 @@
 
 **Commit read:** `7a023cb41` on `drag/jsdoc-1`, from `main` at `2ab179851`.
 
-**After the repair:** the unit is accepted at `14c5b5462`, as the [recheck](#recheck-at-14c5b5462) says. The verdict below is the one on `7a023cb41`.
+**After the repairs:** the unit is accepted at `4de63267b`, as the [second recheck](#second-recheck-at-4de63267b) says, once `verify` passes there. The verdict below is the one on `7a023cb41`.
 
 **Verdict:** no condition that a caller has to meet is lost, and the built code is the same. Two sentences or examples can mislead a reader, `reviewer-1` and `reviewer-2`, and the unit isn't accepted before they are answered. `reviewer-3` to `reviewer-5` are smaller.
 
@@ -180,4 +180,34 @@ packages/drag/src/kernel/drag.ts | Drag.requestStep | 197 -> 214 words (+17) | n
 packages/drag/src/free-drag.ts | FreeDragController.invalidate | 35 -> 45 words (+10) | no growth on main before it
 packages/drag/src/free-drag/drop-targets.ts | dropTargets | 116 -> 123 words (+7) | no growth on main before it
 packages/drag/src/shared/landing.ts | landing | 75 -> 48 words (-27) | no growth on main before it
+```
+
+## Second recheck, at `4de63267b`
+
+Requested by the coordinator on 2027-01-01, after the repair of `reviewer-6`. The repair is read against `c02defbf0`.
+
+**Verdict:** `reviewer-6` is closed, there is no new finding, and the unit is accepted at `4de63267b`. `verify` was still running there when this was written, and the unit isn't proposed for merging before it passes.
+
+**Scope:** the JSDoc of `FreeDragConfig.onDrop`, the README's paragraph on drop targets, and the record's answer. Nothing else was read again.
+
+- **Both texts are true.** The lift's release puts back every style that it wrote, and an accepted drop starts no landing, so without a commit the element is back at its old place. `onEnd` runs after the release, so a position written there stays.
+- **A reader knows what to do.** Each text says to commit in `onEnd`, and then what happens without it. They now agree with the JSDoc of `dropTargets`.
+- **No condition is lost.** The old JSDoc had two: commit in `onEnd`, after the release, and write no position in `onDrop`. Both are there. What went, _"accept to keep the visual where it was dropped"_, was the false sentence.
+- **Only comments changed in the code:** `free-drag/behavior.ts` is equal to the one of `c02defbf0` without comments, and a control differs.
+- **Engines:** nothing ran again. Rows of the [feature proof](probes/review.browser.test.ts.txt) and of the [first recheck](probes/recheck.browser.test.ts.txt) show an uncommitted drop without targets, with targets, and with a `landing`. They passed in Chromium, Firefox and WebKit, and the program is the same.
+- **Mutations and baselines:** none is owed.
+
+### The `comments` pass of the second recheck
+
+It read the diff from `c02defbf0` to `4de63267b` and has no findings.
+
+**Files that it read:**
+
+- **Whole:** `free-drag.ts`, `free-drag/behavior.ts`, `free-drag/operation.ts`, `lift/landing.ts` and `shared/landing.ts`.
+- **In part:** `lift.ts`, `free-drag/domain.ts` and `kernel/session.ts`.
+
+**Its growth report:**
+
+```text
+packages/drag/src/free-drag/behavior.ts | FreeDragConfig.onDrop | 41 -> 51 words (+10) | no growth on main before it
 ```
