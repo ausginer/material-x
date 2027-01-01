@@ -1,0 +1,508 @@
+Read 2026-12-31 in Chromium, a phone of 412px. GAP is the rows of pixels between the lowest of the label's letters and the highest of the value's; below 0 they share rows.
+"before" is the build before the repair, "after" is 8920584b1. The trial has the hidden lines as elements and the label with the input's line height.
+
+## before 100%
+mx-text-field outlined 56 box 0..56 label -9..9 value 16..40 lines overlap -7 | ink label -8..5 value 17..32 GAP 11
+mx-text-field outlined 52 box 0..52 label -9..9 value 14..38 lines overlap -5 | ink label -8..5 value 15..30 GAP 9
+mx-text-field outlined 48 box 0..48 label -9..9 value 12..36 lines overlap -3 | ink label -8..5 value 13..28 GAP 7
+mx-text-field outlined 44 box 0..44 label -9..9 value 10..34 lines overlap -1 | ink label -8..5 value 11..26 GAP 5
+mx-text-field outlined 40 box 0..40 label -9..9 value 8..32 lines overlap 1 | ink label -8..5 value 9..24 GAP 3
+mx-text-field outlined 36 box 0..36 label -9..9 value 6..30 lines overlap 3 | ink label -8..5 value 7..22 GAP 1
+mx-text-field outlined 32 box 0..32 label -9..9 value 4..28 lines overlap 5 | ink label -8..5 value 5..20 GAP -1
+mx-text-field filled lh20 box 0..56 label 7..25 value 24..44 lines overlap 1 | ink label 8..21 value 24..38 GAP 2
+mx-text-field filled lh20 rest box 0..56 label 16..40 value 24..44 lines overlap 16 | ink label 17..35 value .. GAP -36
+mx-text-field filled lh30 box 0..56 label 4..22 value 21..51 lines overlap 1 | ink label 5..18 value 25..40 GAP 6
+mx-text-field filled lh30 rest box 0..56 label 16..40 value 21..51 lines overlap 19 | ink label 17..35 value .. GAP -36
+mx-text-field filled lh36 box 0..56 label 1..19 value 18..54 lines overlap 1 | ink label 2..15 value 25..40 GAP 9
+mx-text-field filled lh36 rest box 0..56 label 16..40 value 18..54 lines overlap 22 | ink label 17..35 value .. GAP -36
+mx-text-field outlined lh20 box 0..56 label -9..9 value 18..38 lines overlap -9 | ink label -8..5 value 18..32 GAP 12
+mx-text-field outlined lh20 rest box 0..56 label 16..40 value 18..38 lines overlap 22 | ink label 17..35 value .. GAP -36
+mx-text-field outlined lh30 box 0..56 label -9..9 value 13..43 lines overlap -4 | ink label -8..5 value 17..32 GAP 11
+mx-text-field outlined lh30 rest box 0..56 label 16..40 value 13..43 lines overlap 27 | ink label 17..35 value .. GAP -36
+mx-text-field outlined lh36 box 0..56 label -9..9 value 10..46 lines overlap -1 | ink label -8..5 value 17..32 GAP 11
+mx-text-field outlined lh36 rest box 0..56 label 16..40 value 10..46 lines overlap 30 | ink label 17..35 value .. GAP -36
+mx-multiline-text-field outlined 56 box 0..56 label -9..9 value 16..40 lines overlap -7 | ink label -8..5 value 17..32 GAP 11
+mx-multiline-text-field outlined 52 box 0..52 label -9..9 value 14..38 lines overlap -5 | ink label -8..5 value 15..30 GAP 9
+mx-multiline-text-field outlined 48 box 0..48 label -9..9 value 12..36 lines overlap -3 | ink label -8..5 value 13..28 GAP 7
+mx-multiline-text-field outlined 44 box 0..44 label -9..9 value 10..34 lines overlap -1 | ink label -8..5 value 11..26 GAP 5
+mx-multiline-text-field outlined 40 box 0..40 label -9..9 value 8..32 lines overlap 1 | ink label -8..5 value 9..24 GAP 3
+mx-multiline-text-field outlined 36 box 0..36 label -9..9 value 6..30 lines overlap 3 | ink label -8..5 value 7..22 GAP 1
+mx-multiline-text-field outlined 32 box 0..32 label -9..9 value 4..28 lines overlap 5 | ink label -8..5 value 5..20 GAP -1
+mx-multiline-text-field filled lh20 box 0..56 label 7..25 value 24..44 lines overlap 1 | ink label 8..21 value 24..38 GAP 2
+mx-multiline-text-field filled lh20 rest box 0..56 label 16..40 value 24..44 lines overlap 16 | ink label 17..35 value .. GAP -36
+mx-multiline-text-field filled lh30 box 0..56 label 4..22 value 21..51 lines overlap 1 | ink label 5..18 value 25..40 GAP 6
+mx-multiline-text-field filled lh30 rest box 0..56 label 16..40 value 21..51 lines overlap 19 | ink label 17..35 value .. GAP -36
+mx-multiline-text-field filled lh36 box 0..56 label 1..19 value 18..54 lines overlap 1 | ink label 2..15 value 25..40 GAP 9
+mx-multiline-text-field filled lh36 rest box 0..56 label 16..40 value 18..54 lines overlap 22 | ink label 17..35 value .. GAP -36
+mx-multiline-text-field outlined lh20 box 0..56 label -9..9 value 18..38 lines overlap -9 | ink label -8..5 value 18..32 GAP 12
+mx-multiline-text-field outlined lh20 rest box 0..56 label 16..40 value 18..38 lines overlap 22 | ink label 17..35 value .. GAP -36
+mx-multiline-text-field outlined lh30 box 0..56 label -9..9 value 13..43 lines overlap -4 | ink label -8..5 value 17..32 GAP 11
+mx-multiline-text-field outlined lh30 rest box 0..56 label 16..40 value 13..43 lines overlap 27 | ink label 17..35 value .. GAP -36
+mx-multiline-text-field outlined lh36 box 0..56 label -9..9 value 10..46 lines overlap -1 | ink label -8..5 value 17..32 GAP 11
+mx-multiline-text-field outlined lh36 rest box 0..56 label 16..40 value 10..46 lines overlap 30 | ink label 17..35 value .. GAP -36
+mx-select outlined 56 box 0..56 label -9..9 value 16..40 lines overlap -7 | ink label -8..5 value 17..32 GAP 11
+mx-select outlined 52 box 0..52 label -9..9 value 14..38 lines overlap -5 | ink label -8..5 value 15..30 GAP 9
+mx-select outlined 48 box 0..48 label -9..9 value 12..36 lines overlap -3 | ink label -8..5 value 13..28 GAP 7
+mx-select outlined 44 box 0..44 label -9..9 value 10..34 lines overlap -1 | ink label -8..5 value 11..26 GAP 5
+mx-select outlined 40 box 0..40 label -9..9 value 8..32 lines overlap 1 | ink label -8..5 value 9..24 GAP 3
+mx-select outlined 36 box 0..36 label -9..9 value 6..30 lines overlap 3 | ink label -8..5 value 7..22 GAP 1
+mx-select outlined 32 box 0..32 label -9..9 value 4..28 lines overlap 5 | ink label -8..5 value 5..20 GAP -1
+mx-select filled lh20 box 0..56 label 7..25 value 24..44 lines overlap 1 | ink label 8..21 value 24..38 GAP 2
+mx-select filled lh20 rest box 0..56 label 16..40 value 24..44 lines overlap 16 | ink label 17..35 value .. GAP -36
+mx-select filled lh30 box 0..56 label 4..22 value 21..51 lines overlap 1 | ink label 5..18 value 25..40 GAP 6
+mx-select filled lh30 rest box 0..56 label 16..40 value 21..51 lines overlap 19 | ink label 17..35 value .. GAP -36
+mx-select filled lh36 box 0..56 label 1..19 value 18..54 lines overlap 1 | ink label 2..15 value 25..40 GAP 9
+mx-select filled lh36 rest box 0..56 label 16..40 value 18..54 lines overlap 22 | ink label 17..35 value .. GAP -36
+mx-select outlined lh20 box 0..56 label -9..9 value 18..38 lines overlap -9 | ink label -8..5 value 18..32 GAP 12
+mx-select outlined lh20 rest box 0..56 label 16..40 value 18..38 lines overlap 22 | ink label 17..35 value .. GAP -36
+mx-select outlined lh30 box 0..56 label -9..9 value 13..43 lines overlap -4 | ink label -8..5 value 17..32 GAP 11
+mx-select outlined lh30 rest box 0..56 label 16..40 value 13..43 lines overlap 27 | ink label 17..35 value .. GAP -36
+mx-select outlined lh36 box 0..56 label -9..9 value 10..46 lines overlap -1 | ink label -8..5 value 17..32 GAP 11
+mx-select outlined lh36 rest box 0..56 label 16..40 value 10..46 lines overlap 30 | ink label 17..35 value .. GAP -36
+PAGE mx-text-field filled none box 0..56 label 7..25 value 24..48 lines overlap 1 | ink label 8..21 value 25..40 GAP 3 icon 16,40 sup 61,75 host 76 own box px 0 vis visible/visible
+PAGE mx-text-field filled own before box 0..56 label 7..25 value 24..48 lines overlap 1 | ink label 8..21 value 25..40 GAP 3 icon 16,40 sup 61,75 host 76 own box px 10 vis visible/visible
+PAGE mx-text-field filled own after box 0..56 label 7..25 value 24..48 lines overlap 1 | ink label 8..21 value 25..40 GAP 3 icon 16,40 sup 61,75 host 76 own box px 10 vis visible/visible
+PAGE mx-text-field filled row-gap 8 box 0..56 label 7..25 value 24..48 lines overlap 1 | ink label 8..21 value 25..40 GAP 3 icon 16,40 sup 65,79 host 80 own box px 0 vis visible/visible
+PAGE mx-text-field outlined none box 0..56 label -9..9 value 16..40 lines overlap -7 | ink label -8..5 value 17..32 GAP 11 icon 16,40 sup 61,75 host 76 own box px 0 vis visible/visible
+PAGE mx-text-field outlined own before box 0..56 label -9..9 value 16..40 lines overlap -7 | ink label -8..5 value 17..32 GAP 11 icon 16,40 sup 61,75 host 76 own box px 10 vis visible/visible
+PAGE mx-text-field outlined own after box 0..56 label -9..9 value 16..40 lines overlap -7 | ink label -8..5 value 17..32 GAP 11 icon 16,40 sup 61,75 host 76 own box px 10 vis visible/visible
+PAGE mx-text-field outlined row-gap 8 box 0..56 label -9..9 value 16..40 lines overlap -7 | ink label -8..5 value 17..32 GAP 11 icon 16,40 sup 65,79 host 80 own box px 0 vis visible/visible
+PAGE mx-multiline-text-field filled none box 0..56 label 7..25 value 24..48 lines overlap 1 | ink label 8..21 value 25..40 GAP 3 icon 16,40 sup 61,75 host 76 own box px 0 vis visible/visible
+PAGE mx-multiline-text-field filled own before box 0..56 label 7..25 value 24..48 lines overlap 1 | ink label 8..21 value 25..40 GAP 3 icon 16,40 sup 61,75 host 76 own box px 10 vis visible/visible
+PAGE mx-multiline-text-field filled own after box 0..56 label 7..25 value 24..48 lines overlap 1 | ink label 8..21 value 25..40 GAP 3 icon 16,40 sup 61,75 host 76 own box px 10 vis visible/visible
+PAGE mx-multiline-text-field filled row-gap 8 box 0..56 label 7..25 value 24..48 lines overlap 1 | ink label 8..21 value 25..40 GAP 3 icon 16,40 sup 65,79 host 80 own box px 0 vis visible/visible
+PAGE mx-multiline-text-field outlined none box 0..56 label -9..9 value 16..40 lines overlap -7 | ink label -8..5 value 17..32 GAP 11 icon 16,40 sup 61,75 host 76 own box px 0 vis visible/visible
+PAGE mx-multiline-text-field outlined own before box 0..56 label -9..9 value 16..40 lines overlap -7 | ink label -8..5 value 17..32 GAP 11 icon 16,40 sup 61,75 host 76 own box px 10 vis visible/visible
+PAGE mx-multiline-text-field outlined own after box 0..56 label -9..9 value 16..40 lines overlap -7 | ink label -8..5 value 17..32 GAP 11 icon 16,40 sup 61,75 host 76 own box px 10 vis visible/visible
+PAGE mx-multiline-text-field outlined row-gap 8 box 0..56 label -9..9 value 16..40 lines overlap -7 | ink label -8..5 value 17..32 GAP 11 icon 16,40 sup 65,79 host 80 own box px 0 vis visible/visible
+PAGE mx-select filled none box 0..56 label 7..25 value 24..48 lines overlap 1 | ink label 8..21 value 25..40 GAP 3 icon 16,40 sup 61,75 host 76 own box px 0 vis visible/visible
+PAGE mx-select filled own before box 0..56 label 7..25 value 24..48 lines overlap 1 | ink label 8..21 value 25..40 GAP 3 icon 16,40 sup 61,75 host 76 own box px 10 vis visible/visible
+PAGE mx-select filled own after box 0..56 label 7..25 value 24..48 lines overlap 1 | ink label 8..21 value 25..40 GAP 3 icon 16,40 sup 61,75 host 76 own box px 0 vis visible/visible
+PAGE mx-select filled row-gap 8 box 0..56 label 7..25 value 24..48 lines overlap 1 | ink label 8..21 value 25..40 GAP 3 icon 16,40 sup 65,79 host 80 own box px 0 vis visible/visible
+PAGE mx-select outlined none box 0..56 label -9..9 value 16..40 lines overlap -7 | ink label -8..5 value 17..32 GAP 11 icon 16,40 sup 61,75 host 76 own box px 0 vis visible/visible
+PAGE mx-select outlined own before box 0..56 label -9..9 value 16..40 lines overlap -7 | ink label -8..5 value 17..32 GAP 11 icon 16,40 sup 61,75 host 76 own box px 10 vis visible/visible
+PAGE mx-select outlined own after box 0..56 label -9..9 value 16..40 lines overlap -7 | ink label -8..5 value 17..32 GAP 11 icon 16,40 sup 61,75 host 76 own box px 0 vis visible/visible
+PAGE mx-select outlined row-gap 8 box 0..56 label -9..9 value 16..40 lines overlap -7 | ink label -8..5 value 17..32 GAP 11 icon 16,40 sup 65,79 host 80 own box px 0 vis visible/visible
+
+## after 100%
+mx-text-field outlined 56 box 0..56 label -9..9 value 16..40 lines overlap -7 | ink label -8..5 value 17..32 GAP 11
+mx-text-field outlined 52 box 0..52 label -9..9 value 14..38 lines overlap -5 | ink label -8..5 value 15..30 GAP 9
+mx-text-field outlined 48 box 0..48 label -9..9 value 12..36 lines overlap -3 | ink label -8..5 value 13..28 GAP 7
+mx-text-field outlined 44 box 0..44 label -9..9 value 10..34 lines overlap -1 | ink label -8..5 value 11..26 GAP 5
+mx-text-field outlined 40 box 0..40 label -9..9 value 8..32 lines overlap 1 | ink label -8..5 value 9..24 GAP 3
+mx-text-field outlined 36 box 0..36 label -9..9 value 6..30 lines overlap 3 | ink label -8..5 value 7..22 GAP 1
+mx-text-field outlined 32 box 0..32 label -9..9 value 4..28 lines overlap 5 | ink label -8..5 value 5..20 GAP -1
+mx-text-field filled lh20 box 0..56 label 7..25 value 24..44 lines overlap 1 | ink label 8..21 value 24..38 GAP 2
+mx-text-field filled lh20 rest box 0..56 label 16..40 value 24..44 lines overlap 16 | ink label 17..35 value .. GAP -36
+mx-text-field filled lh30 box 0..56 label 4..22 value 21..51 lines overlap 1 | ink label 5..18 value 25..40 GAP 6
+mx-text-field filled lh30 rest box 0..56 label 16..40 value 21..51 lines overlap 19 | ink label 17..35 value .. GAP -36
+mx-text-field filled lh36 box 0..56 label 1..19 value 18..54 lines overlap 1 | ink label 2..15 value 25..40 GAP 9
+mx-text-field filled lh36 rest box 0..56 label 16..40 value 18..54 lines overlap 22 | ink label 17..35 value .. GAP -36
+mx-text-field outlined lh20 box 0..56 label -9..9 value 18..38 lines overlap -9 | ink label -8..5 value 18..32 GAP 12
+mx-text-field outlined lh20 rest box 0..56 label 16..40 value 18..38 lines overlap 22 | ink label 17..35 value .. GAP -36
+mx-text-field outlined lh30 box 0..56 label -9..9 value 13..43 lines overlap -4 | ink label -8..5 value 17..32 GAP 11
+mx-text-field outlined lh30 rest box 0..56 label 16..40 value 13..43 lines overlap 27 | ink label 17..35 value .. GAP -36
+mx-text-field outlined lh36 box 0..56 label -9..9 value 10..46 lines overlap -1 | ink label -8..5 value 17..32 GAP 11
+mx-text-field outlined lh36 rest box 0..56 label 16..40 value 10..46 lines overlap 30 | ink label 17..35 value .. GAP -36
+mx-multiline-text-field outlined 56 box 0..56 label -9..9 value 16..40 lines overlap -7 | ink label -8..5 value 17..32 GAP 11
+mx-multiline-text-field outlined 52 box 0..52 label -9..9 value 14..38 lines overlap -5 | ink label -8..5 value 15..30 GAP 9
+mx-multiline-text-field outlined 48 box 0..48 label -9..9 value 12..36 lines overlap -3 | ink label -8..5 value 13..28 GAP 7
+mx-multiline-text-field outlined 44 box 0..44 label -9..9 value 10..34 lines overlap -1 | ink label -8..5 value 11..26 GAP 5
+mx-multiline-text-field outlined 40 box 0..40 label -9..9 value 8..32 lines overlap 1 | ink label -8..5 value 9..24 GAP 3
+mx-multiline-text-field outlined 36 box 0..36 label -9..9 value 6..30 lines overlap 3 | ink label -8..5 value 7..22 GAP 1
+mx-multiline-text-field outlined 32 box 0..32 label -9..9 value 4..28 lines overlap 5 | ink label -8..5 value 5..20 GAP -1
+mx-multiline-text-field filled lh20 box 0..56 label 7..25 value 24..44 lines overlap 1 | ink label 8..21 value 24..38 GAP 2
+mx-multiline-text-field filled lh20 rest box 0..56 label 16..40 value 24..44 lines overlap 16 | ink label 17..35 value .. GAP -36
+mx-multiline-text-field filled lh30 box 0..56 label 4..22 value 21..51 lines overlap 1 | ink label 5..18 value 25..40 GAP 6
+mx-multiline-text-field filled lh30 rest box 0..56 label 16..40 value 21..51 lines overlap 19 | ink label 17..35 value .. GAP -36
+mx-multiline-text-field filled lh36 box 0..56 label 1..19 value 18..54 lines overlap 1 | ink label 2..15 value 25..40 GAP 9
+mx-multiline-text-field filled lh36 rest box 0..56 label 16..40 value 18..54 lines overlap 22 | ink label 17..35 value .. GAP -36
+mx-multiline-text-field outlined lh20 box 0..56 label -9..9 value 18..38 lines overlap -9 | ink label -8..5 value 18..32 GAP 12
+mx-multiline-text-field outlined lh20 rest box 0..56 label 16..40 value 18..38 lines overlap 22 | ink label 17..35 value .. GAP -36
+mx-multiline-text-field outlined lh30 box 0..56 label -9..9 value 13..43 lines overlap -4 | ink label -8..5 value 17..32 GAP 11
+mx-multiline-text-field outlined lh30 rest box 0..56 label 16..40 value 13..43 lines overlap 27 | ink label 17..35 value .. GAP -36
+mx-multiline-text-field outlined lh36 box 0..56 label -9..9 value 10..46 lines overlap -1 | ink label -8..5 value 17..32 GAP 11
+mx-multiline-text-field outlined lh36 rest box 0..56 label 16..40 value 10..46 lines overlap 30 | ink label 17..35 value .. GAP -36
+mx-select outlined 56 box 0..56 label -9..9 value 16..40 lines overlap -7 | ink label -8..5 value 17..32 GAP 11
+mx-select outlined 52 box 0..52 label -9..9 value 14..38 lines overlap -5 | ink label -8..5 value 15..30 GAP 9
+mx-select outlined 48 box 0..48 label -9..9 value 12..36 lines overlap -3 | ink label -8..5 value 13..28 GAP 7
+mx-select outlined 44 box 0..44 label -9..9 value 10..34 lines overlap -1 | ink label -8..5 value 11..26 GAP 5
+mx-select outlined 40 box 0..40 label -9..9 value 8..32 lines overlap 1 | ink label -8..5 value 9..24 GAP 3
+mx-select outlined 36 box 0..36 label -9..9 value 6..30 lines overlap 3 | ink label -8..5 value 7..22 GAP 1
+mx-select outlined 32 box 0..32 label -9..9 value 4..28 lines overlap 5 | ink label -8..5 value 5..20 GAP -1
+mx-select filled lh20 box 0..56 label 7..25 value 24..44 lines overlap 1 | ink label 8..21 value 24..38 GAP 2
+mx-select filled lh20 rest box 0..56 label 16..40 value 24..44 lines overlap 16 | ink label 17..35 value .. GAP -36
+mx-select filled lh30 box 0..56 label 4..22 value 21..51 lines overlap 1 | ink label 5..18 value 25..40 GAP 6
+mx-select filled lh30 rest box 0..56 label 16..40 value 21..51 lines overlap 19 | ink label 17..35 value .. GAP -36
+mx-select filled lh36 box 0..56 label 1..19 value 18..54 lines overlap 1 | ink label 2..15 value 25..40 GAP 9
+mx-select filled lh36 rest box 0..56 label 16..40 value 18..54 lines overlap 22 | ink label 17..35 value .. GAP -36
+mx-select outlined lh20 box 0..56 label -9..9 value 18..38 lines overlap -9 | ink label -8..5 value 18..32 GAP 12
+mx-select outlined lh20 rest box 0..56 label 16..40 value 18..38 lines overlap 22 | ink label 17..35 value .. GAP -36
+mx-select outlined lh30 box 0..56 label -9..9 value 13..43 lines overlap -4 | ink label -8..5 value 17..32 GAP 11
+mx-select outlined lh30 rest box 0..56 label 16..40 value 13..43 lines overlap 27 | ink label 17..35 value .. GAP -36
+mx-select outlined lh36 box 0..56 label -9..9 value 10..46 lines overlap -1 | ink label -8..5 value 17..32 GAP 11
+mx-select outlined lh36 rest box 0..56 label 16..40 value 10..46 lines overlap 30 | ink label 17..35 value .. GAP -36
+PAGE mx-text-field filled none box 0..56 label 7..25 value 24..48 lines overlap 1 | ink label 8..21 value 25..40 GAP 3 icon 16,40 sup 61,75 host 76 own box px 0 vis hidden/hidden
+PAGE mx-text-field filled own before box 0..56 label 7..25 value 8..48 lines overlap 17 | ink label 8..21 value 18..32 GAP -4 icon 16,40 sup 61,75 host 76 own box px 0 vis hidden/hidden
+PAGE mx-text-field filled own after box 0..56 label 7..25 value 24..48 lines overlap 1 | ink label 8..21 value 25..40 GAP 3 icon 12,36 sup 61,75 host 76 own box px 0 vis hidden/hidden
+PAGE mx-text-field filled row-gap 8 box 0..68 label 7..25 value 32..60 lines overlap -7 | ink label 8..21 value 35..50 GAP 13 icon 28,52 sup 81,95 host 96 own box px 0 vis hidden/hidden
+PAGE mx-text-field outlined none box 0..56 label -9..9 value 16..40 lines overlap -7 | ink label -8..5 value 17..32 GAP 11 icon 16,40 sup 61,75 host 76 own box px 0 vis visible/hidden
+PAGE mx-text-field outlined own before box 0..56 label -9..9 value 16..40 lines overlap -7 | ink label -8..5 value 17..32 GAP 11 icon 16,40 sup 61,75 host 76 own box px 10 vis visible/hidden
+PAGE mx-text-field outlined own after box 0..56 label -9..9 value 16..40 lines overlap -7 | ink label -8..5 value 17..32 GAP 11 icon 4,28 sup 61,75 host 76 own box px 0 vis visible/hidden
+PAGE mx-text-field outlined row-gap 8 box 0..64 label -9..9 value 24..48 lines overlap -15 | ink label -8..5 value 25..40 GAP 19 icon 24,48 sup 77,91 host 92 own box px 0 vis visible/hidden
+PAGE mx-multiline-text-field filled none box 0..56 label 7..25 value 24..48 lines overlap 1 | ink label 8..21 value 25..40 GAP 3 icon 16,40 sup 61,75 host 76 own box px 0 vis hidden/hidden
+PAGE mx-multiline-text-field filled own before box 0..56 label 7..25 value 8..48 lines overlap 17 | ink label 8..21 value 9..24 GAP -13 icon 16,40 sup 61,75 host 76 own box px 0 vis hidden/hidden
+PAGE mx-multiline-text-field filled own after box 0..56 label 7..25 value 24..48 lines overlap 1 | ink label 8..21 value 25..40 GAP 3 icon 12,36 sup 61,75 host 76 own box px 0 vis hidden/hidden
+PAGE mx-multiline-text-field filled row-gap 8 box 0..68 label 7..25 value 32..60 lines overlap -7 | ink label 8..21 value 33..48 GAP 11 icon 28,52 sup 81,95 host 96 own box px 0 vis hidden/hidden
+PAGE mx-multiline-text-field outlined none box 0..56 label -9..9 value 16..40 lines overlap -7 | ink label -8..5 value 17..32 GAP 11 icon 16,40 sup 61,75 host 76 own box px 0 vis visible/hidden
+PAGE mx-multiline-text-field outlined own before box 0..56 label -9..9 value 16..40 lines overlap -7 | ink label -8..5 value 17..32 GAP 11 icon 16,40 sup 61,75 host 76 own box px 10 vis visible/hidden
+PAGE mx-multiline-text-field outlined own after box 0..56 label -9..9 value 16..40 lines overlap -7 | ink label -8..5 value 17..32 GAP 11 icon 4,28 sup 61,75 host 76 own box px 0 vis visible/hidden
+PAGE mx-multiline-text-field outlined row-gap 8 box 0..64 label -9..9 value 24..48 lines overlap -15 | ink label -8..5 value 25..40 GAP 19 icon 24,48 sup 77,91 host 92 own box px 0 vis visible/hidden
+PAGE mx-select filled none box 0..56 label 7..25 value 24..48 lines overlap 1 | ink label 8..21 value 25..40 GAP 3 icon 16,40 sup 61,75 host 76 own box px 0 vis hidden/visible
+PAGE mx-select filled own before box 0..56 label 7..25 value 8..48 lines overlap 17 | ink label 8..21 value 9..24 GAP -13 icon 16,40 sup 61,75 host 76 own box px 0 vis hidden/visible
+PAGE mx-select filled own after box 0..56 label 7..25 value 24..48 lines overlap 1 | ink label 8..21 value 25..40 GAP 3 icon 16,40 sup 61,75 host 76 own box px 0 vis hidden/visible
+PAGE mx-select filled row-gap 8 box 0..72 label 7..25 value 32..56 lines overlap -7 | ink label 8..21 value 33..48 GAP 11 icon 20,44 sup 85,99 host 100 own box px 0 vis hidden/visible
+PAGE mx-select outlined none box 0..56 label -9..9 value 16..40 lines overlap -7 | ink label -8..5 value 17..32 GAP 11 icon 16,40 sup 61,75 host 76 own box px 0 vis visible/visible
+PAGE mx-select outlined own before box 0..56 label -9..9 value 16..40 lines overlap -7 | ink label -8..5 value 17..32 GAP 11 icon 16,40 sup 61,75 host 76 own box px 10 vis visible/visible
+PAGE mx-select outlined own after box 0..56 label -9..9 value 16..40 lines overlap -7 | ink label -8..5 value 17..32 GAP 11 icon 16,40 sup 61,75 host 76 own box px 0 vis visible/visible
+PAGE mx-select outlined row-gap 8 box 0..72 label -9..9 value 24..48 lines overlap -15 | ink label -8..5 value 25..40 GAP 19 icon 20,44 sup 85,99 host 100 own box px 0 vis visible/visible
+
+## after 130%
+mx-text-field outlined 56 box 0..63.2 label -11.7..11.7 value 16..47.2 lines overlap -4.3 | ink label -11..7 value 18..37 GAP 10
+mx-text-field outlined 52 box 0..59.2 label -11.7..11.7 value 14..45.2 lines overlap -2.3 | ink label -11..7 value 16..35 GAP 8
+mx-text-field outlined 48 box 0..55.2 label -11.7..11.7 value 12..43.2 lines overlap -0.3 | ink label -11..7 value 14..33 GAP 6
+mx-text-field outlined 44 box 0..51.2 label -11.7..11.7 value 10..41.2 lines overlap 1.7 | ink label -10..8 value 13..32 GAP 4
+mx-text-field outlined 40 box 0..47.2 label -11.7..11.7 value 8..39.2 lines overlap 3.7 | ink label -10..8 value 11..30 GAP 2
+mx-text-field outlined 36 box 0..43.2 label -11.7..11.7 value 6..37.2 lines overlap 5.7 | ink label -11..7 value 8..27 GAP 0
+mx-text-field outlined 32 box 0..39.2 label -11.7..11.7 value 4..35.2 lines overlap 7.7 | ink label -11..7 value 6..25 GAP -2
+mx-text-field filled lh20 box 0..66.8 label 6.1..29.5 value 28.8..54.8 lines overlap 0.7 | ink label 7..25 value 29..48 GAP 3
+mx-text-field filled lh20 rest box 0..66.8 label 17.8..49 value 28.8..54.8 lines overlap 20.2 | ink label 20..43 value .. GAP -44
+mx-text-field filled lh30 box 0..69.8 label 4.6..28 value 25.8..64.8 lines overlap 2.2 | ink label 5..23 value 32..51 GAP 8
+mx-text-field filled lh30 rest box 0..69.8 label 19.3..50.5 value 25.8..64.8 lines overlap 24.7 | ink label 22..45 value .. GAP -46
+mx-text-field filled lh36 box 0..71.6 label 2.5..25.9 value 22.8..69.6 lines overlap 3.1 | ink label 4..22 value 33..52 GAP 10
+mx-text-field filled lh36 rest box 0..71.6 label 20.2..51.4 value 22.8..69.6 lines overlap 28.6 | ink label 22..45 value .. GAP -46
+mx-text-field outlined lh20 box 0..62 label -11.7..11.7 value 18..44 lines overlap -6.3 | ink label -10..8 value 19..38 GAP 10
+mx-text-field outlined lh20 rest box 0..62 label 16..47.2 value 18..44 lines overlap 29.2 | ink label 19..42 value .. GAP -43
+mx-text-field outlined lh30 box 0..65 label -10.8..12.6 value 13..52 lines overlap -0.4 | ink label -9..9 value 20..39 GAP 10
+mx-text-field outlined lh30 rest box 0..65 label 16.9..48.1 value 13..52 lines overlap 35.1 | ink label 20..43 value .. GAP -44
+mx-text-field outlined lh36 box 0..66.8 label -9.9..13.5 value 10..56.8 lines overlap 3.5 | ink label -8..10 value 21..40 GAP 10
+mx-text-field outlined lh36 rest box 0..66.8 label 17.8..49 value 10..56.8 lines overlap 39 | ink label 20..43 value .. GAP -44
+mx-multiline-text-field outlined 56 box 0..63.2 label -11.7..11.7 value 16..47.2 lines overlap -4.3 | ink label -11..7 value 18..37 GAP 10
+mx-multiline-text-field outlined 52 box 0..59.2 label -11.7..11.7 value 14..45.2 lines overlap -2.3 | ink label -10..8 value 17..36 GAP 8
+mx-multiline-text-field outlined 48 box 0..55.2 label -11.7..11.7 value 12..43.2 lines overlap -0.3 | ink label -10..8 value 15..34 GAP 6
+mx-multiline-text-field outlined 44 box 0..51.2 label -11.7..11.7 value 10..41.2 lines overlap 1.7 | ink label -11..7 value 12..31 GAP 4
+mx-multiline-text-field outlined 40 box 0..47.2 label -11.7..11.7 value 8..39.2 lines overlap 3.7 | ink label -11..7 value 10..29 GAP 2
+mx-multiline-text-field outlined 36 box 0..43.2 label -11.7..11.7 value 6..37.2 lines overlap 5.7 | ink label -11..7 value 8..27 GAP 0
+mx-multiline-text-field outlined 32 box 0..39.2 label -11.7..11.7 value 4..35.2 lines overlap 7.7 | ink label -10..8 value 7..26 GAP -2
+mx-multiline-text-field filled lh20 box 0..66.8 label 6.1..29.5 value 28.8..54.8 lines overlap 0.7 | ink label 8..26 value 30..49 GAP 3
+mx-multiline-text-field filled lh20 rest box 0..66.8 label 17.8..49 value 28.8..54.8 lines overlap 20.2 | ink label 20..43 value .. GAP -44
+mx-multiline-text-field filled lh30 box 0..69.8 label 4.6..28 value 25.8..64.8 lines overlap 2.2 | ink label 6..24 value 32..51 GAP 7
+mx-multiline-text-field filled lh30 rest box 0..69.8 label 19.3..50.5 value 25.8..64.8 lines overlap 24.7 | ink label 22..45 value .. GAP -46
+mx-multiline-text-field filled lh36 box 0..71.6 label 2.5..25.9 value 22.8..69.6 lines overlap 3.1 | ink label 3..21 value 33..52 GAP 11
+mx-multiline-text-field filled lh36 rest box 0..71.6 label 20.2..51.4 value 22.8..69.6 lines overlap 28.6 | ink label 23..46 value .. GAP -47
+mx-multiline-text-field outlined lh20 box 0..62 label -11.7..11.7 value 18..44 lines overlap -6.3 | ink label -11..7 value 18..37 GAP 10
+mx-multiline-text-field outlined lh20 rest box 0..62 label 16..47.2 value 18..44 lines overlap 29.2 | ink label 18..41 value .. GAP -42
+mx-multiline-text-field outlined lh30 box 0..65 label -10.8..12.6 value 13..52 lines overlap -0.4 | ink label -10..8 value 19..38 GAP 10
+mx-multiline-text-field outlined lh30 rest box 0..65 label 16.9..48.1 value 13..52 lines overlap 35.1 | ink label 19..42 value .. GAP -43
+mx-multiline-text-field outlined lh36 box 0..66.8 label -9.9..13.5 value 10..56.8 lines overlap 3.5 | ink label -9..9 value 20..39 GAP 10
+mx-multiline-text-field outlined lh36 rest box 0..66.8 label 17.8..49 value 10..56.8 lines overlap 39 | ink label 21..44 value .. GAP -45
+mx-select outlined 56 box 0..63.2 label -11.7..11.7 value 16..47.2 lines overlap -4.3 | ink label -10..8 value 19..38 GAP 10
+mx-select outlined 52 box 0..59.2 label -11.7..11.7 value 14..45.2 lines overlap -2.3 | ink label -10..8 value 17..36 GAP 8
+mx-select outlined 48 box 0..55.2 label -11.7..11.7 value 12..43.2 lines overlap -0.3 | ink label -11..7 value 14..33 GAP 6
+mx-select outlined 44 box 0..51.2 label -11.7..11.7 value 10..41.2 lines overlap 1.7 | ink label -11..7 value 12..31 GAP 4
+mx-select outlined 40 box 0..47.2 label -11.7..11.7 value 8..39.2 lines overlap 3.7 | ink label -10..8 value 11..30 GAP 2
+mx-select outlined 36 box 0..43.2 label -11.7..11.7 value 6..37.2 lines overlap 5.7 | ink label -10..8 value 9..28 GAP 0
+mx-select outlined 32 box 0..39.2 label -11.7..11.7 value 4..35.2 lines overlap 7.7 | ink label -11..7 value 6..25 GAP -2
+mx-select filled lh20 box 0..66.8 label 6.1..29.5 value 28.8..54.8 lines overlap 0.7 | ink label 7..25 value 29..48 GAP 3
+mx-select filled lh20 rest box 0..66.8 label 17.8..49 value 28.8..54.8 lines overlap 20.2 | ink label 20..43 value .. GAP -44
+mx-select filled lh30 box 0..69.8 label 4.6..28 value 25.8..64.8 lines overlap 2.2 | ink label 6..24 value 33..52 GAP 8
+mx-select filled lh30 rest box 0..69.8 label 19.3..50.5 value 25.8..64.8 lines overlap 24.7 | ink label 22..45 value .. GAP -46
+mx-select filled lh36 box 0..71.6 label 2.5..25.9 value 22.8..69.6 lines overlap 3.1 | ink label 4..22 value 33..52 GAP 10
+mx-select filled lh36 rest box 0..71.6 label 20.2..51.4 value 22.8..69.6 lines overlap 28.6 | ink label 23..46 value .. GAP -47
+mx-select outlined lh20 box 0..62 label -11.7..11.7 value 18..44 lines overlap -6.3 | ink label -10..8 value 19..38 GAP 10
+mx-select outlined lh20 rest box 0..62 label 16..47.2 value 18..44 lines overlap 29.2 | ink label 19..42 value .. GAP -43
+mx-select outlined lh30 box 0..65 label -10.8..12.6 value 13..52 lines overlap -0.4 | ink label -10..8 value 20..39 GAP 11
+mx-select outlined lh30 rest box 0..65 label 16.9..48.1 value 13..52 lines overlap 35.1 | ink label 19..42 value .. GAP -43
+mx-select outlined lh36 box 0..66.8 label -9.9..13.5 value 10..56.8 lines overlap 3.5 | ink label -9..9 value 21..40 GAP 11
+mx-select outlined lh36 rest box 0..66.8 label 17.8..49 value 10..56.8 lines overlap 39 | ink label 20..43 value .. GAP -44
+
+## after 200%
+mx-text-field outlined 56 box 0..80 label -18..18 value 16..64 lines overlap 2 | ink label -15..12 value 21..50 GAP 8
+mx-text-field outlined 52 box 0..76 label -18..18 value 14..62 lines overlap 4 | ink label -15..12 value 19..48 GAP 6
+mx-text-field outlined 48 box 0..72 label -18..18 value 12..60 lines overlap 6 | ink label -15..12 value 17..46 GAP 4
+mx-text-field outlined 44 box 0..68 label -18..18 value 10..58 lines overlap 8 | ink label -15..12 value 15..44 GAP 2
+mx-text-field outlined 40 box 0..64 label -18..18 value 8..56 lines overlap 10 | ink label -15..12 value 13..42 GAP 0
+mx-text-field outlined 36 box 0..60 label -18..18 value 6..54 lines overlap 12 | ink label -15..12 value 11..40 GAP -2
+mx-text-field outlined 32 box 0..56 label -18..18 value 4..52 lines overlap 14 | ink label -15..12 value 9..38 GAP -4
+mx-text-field filled lh20 box 0..92 label 4..40 value 40..80 lines overlap 0 | ink label 7..34 value 41..70 GAP 6
+mx-text-field filled lh20 rest box 0..92 label 22..70 value 40..80 lines overlap 30 | ink label 27..63 value .. GAP -64
+mx-text-field filled lh30 box 0..102 label 6..42 value 37..97 lines overlap 5 | ink label 9..36 value 48..77 GAP 11
+mx-text-field filled lh30 rest box 0..102 label 27..75 value 37..97 lines overlap 38 | ink label 32..68 value .. GAP -69
+mx-text-field filled lh36 box 0..108 label 6..42 value 34..106 lines overlap 8 | ink label 9..36 value 51..80 GAP 14
+mx-text-field filled lh36 rest box 0..108 label 30..78 value 34..106 lines overlap 44 | ink label 35..71 value .. GAP -72
+mx-text-field outlined lh20 box 0..76 label -18..18 value 18..58 lines overlap 0 | ink label -15..12 value 19..48 GAP 6
+mx-text-field outlined lh20 rest box 0..76 label 16..64 value 18..58 lines overlap 46 | ink label 21..57 value .. GAP -58
+mx-text-field outlined lh30 box 0..86 label -15..21 value 13..73 lines overlap 8 | ink label -12..15 value 24..53 GAP 8
+mx-text-field outlined lh30 rest box 0..86 label 19..67 value 13..73 lines overlap 54 | ink label 24..60 value .. GAP -61
+mx-text-field outlined lh36 box 0..92 label -12..24 value 10..82 lines overlap 14 | ink label -9..18 value 27..56 GAP 8
+mx-text-field outlined lh36 rest box 0..92 label 22..70 value 10..82 lines overlap 60 | ink label 27..63 value .. GAP -64
+mx-multiline-text-field outlined 56 box 0..80 label -18..18 value 16..64 lines overlap 2 | ink label -15..12 value 21..50 GAP 8
+mx-multiline-text-field outlined 52 box 0..76 label -18..18 value 14..62 lines overlap 4 | ink label -15..12 value 19..48 GAP 6
+mx-multiline-text-field outlined 48 box 0..72 label -18..18 value 12..60 lines overlap 6 | ink label -15..12 value 17..46 GAP 4
+mx-multiline-text-field outlined 44 box 0..68 label -18..18 value 10..58 lines overlap 8 | ink label -15..12 value 15..44 GAP 2
+mx-multiline-text-field outlined 40 box 0..64 label -18..18 value 8..56 lines overlap 10 | ink label -15..12 value 13..42 GAP 0
+mx-multiline-text-field outlined 36 box 0..60 label -18..18 value 6..54 lines overlap 12 | ink label -15..12 value 11..40 GAP -2
+mx-multiline-text-field outlined 32 box 0..56 label -18..18 value 4..52 lines overlap 14 | ink label -15..12 value 9..38 GAP -4
+mx-multiline-text-field filled lh20 box 0..92 label 4..40 value 40..80 lines overlap 0 | ink label 7..34 value 41..70 GAP 6
+mx-multiline-text-field filled lh20 rest box 0..92 label 22..70 value 40..80 lines overlap 30 | ink label 27..63 value .. GAP -64
+mx-multiline-text-field filled lh30 box 0..102 label 6..42 value 37..97 lines overlap 5 | ink label 9..36 value 48..77 GAP 11
+mx-multiline-text-field filled lh30 rest box 0..102 label 27..75 value 37..97 lines overlap 38 | ink label 32..68 value .. GAP -69
+mx-multiline-text-field filled lh36 box 0..108 label 6..42 value 34..106 lines overlap 8 | ink label 9..36 value 51..80 GAP 14
+mx-multiline-text-field filled lh36 rest box 0..108 label 30..78 value 34..106 lines overlap 44 | ink label 35..71 value .. GAP -72
+mx-multiline-text-field outlined lh20 box 0..76 label -18..18 value 18..58 lines overlap 0 | ink label -15..12 value 19..48 GAP 6
+mx-multiline-text-field outlined lh20 rest box 0..76 label 16..64 value 18..58 lines overlap 46 | ink label 21..57 value .. GAP -58
+mx-multiline-text-field outlined lh30 box 0..86 label -15..21 value 13..73 lines overlap 8 | ink label -12..15 value 24..53 GAP 8
+mx-multiline-text-field outlined lh30 rest box 0..86 label 19..67 value 13..73 lines overlap 54 | ink label 24..60 value .. GAP -61
+mx-multiline-text-field outlined lh36 box 0..92 label -12..24 value 10..82 lines overlap 14 | ink label -9..18 value 27..56 GAP 8
+mx-multiline-text-field outlined lh36 rest box 0..92 label 22..70 value 10..82 lines overlap 60 | ink label 27..63 value .. GAP -64
+mx-select outlined 56 box 0..80 label -18..18 value 16..64 lines overlap 2 | ink label -15..12 value 21..50 GAP 8
+mx-select outlined 52 box 0..76 label -18..18 value 14..62 lines overlap 4 | ink label -15..12 value 19..48 GAP 6
+mx-select outlined 48 box 0..72 label -18..18 value 12..60 lines overlap 6 | ink label -15..12 value 17..46 GAP 4
+mx-select outlined 44 box 0..68 label -18..18 value 10..58 lines overlap 8 | ink label -15..12 value 15..44 GAP 2
+mx-select outlined 40 box 0..64 label -18..18 value 8..56 lines overlap 10 | ink label -15..12 value 13..42 GAP 0
+mx-select outlined 36 box 0..60 label -18..18 value 6..54 lines overlap 12 | ink label -15..12 value 11..40 GAP -2
+mx-select outlined 32 box 0..56 label -18..18 value 4..52 lines overlap 14 | ink label -15..12 value 9..38 GAP -4
+mx-select filled lh20 box 0..92 label 4..40 value 40..80 lines overlap 0 | ink label 7..34 value 41..70 GAP 6
+mx-select filled lh20 rest box 0..92 label 22..70 value 40..80 lines overlap 30 | ink label 27..63 value .. GAP -64
+mx-select filled lh30 box 0..102 label 6..42 value 37..97 lines overlap 5 | ink label 9..36 value 48..77 GAP 11
+mx-select filled lh30 rest box 0..102 label 27..75 value 37..97 lines overlap 38 | ink label 32..68 value .. GAP -69
+mx-select filled lh36 box 0..108 label 6..42 value 34..106 lines overlap 8 | ink label 9..36 value 51..80 GAP 14
+mx-select filled lh36 rest box 0..108 label 30..78 value 34..106 lines overlap 44 | ink label 35..71 value .. GAP -72
+mx-select outlined lh20 box 0..76 label -18..18 value 18..58 lines overlap 0 | ink label -15..12 value 19..48 GAP 6
+mx-select outlined lh20 rest box 0..76 label 16..64 value 18..58 lines overlap 46 | ink label 21..57 value .. GAP -58
+mx-select outlined lh30 box 0..86 label -15..21 value 13..73 lines overlap 8 | ink label -12..15 value 24..53 GAP 8
+mx-select outlined lh30 rest box 0..86 label 19..67 value 13..73 lines overlap 54 | ink label 24..60 value .. GAP -61
+mx-select outlined lh36 box 0..92 label -12..24 value 10..82 lines overlap 14 | ink label -9..18 value 27..56 GAP 8
+mx-select outlined lh36 rest box 0..92 label 22..70 value 10..82 lines overlap 60 | ink label 27..63 value .. GAP -64
+
+## after + the trial 100%
+mx-text-field filled lh20 box 0..56 label 8.5..23.5 value 24..44 lines overlap -0.5 | ink label 8..21 value 24..38 GAP 2
+mx-text-field filled lh20 rest box 0..56 label 18..38 value 24..44 lines overlap 14 | ink label 17..35 value .. GAP -36
+mx-text-field filled lh21 box 0..56 label 8.1..23.9 value 24..45 lines overlap -0.1 | ink label 9..22 value 24..39 GAP 1
+mx-text-field filled lh21 rest box 0..56 label 17.5..38.5 value 24..45 lines overlap 14.5 | ink label 18..36 value .. GAP -37
+mx-text-field filled lh30 box 0..56 label 1.8..24.3 value 21..51 lines overlap 3.3 | ink label 5..18 value 25..40 GAP 6
+mx-text-field filled lh30 rest box 0..56 label 13..43 value 21..51 lines overlap 22 | ink label 17..35 value .. GAP -36
+mx-text-field filled lh36 box 0..56 label -3.5..23.5 value 18..54 lines overlap 5.5 | ink label 2..15 value 25..40 GAP 9
+mx-text-field filled lh36 rest box 0..56 label 10..46 value 18..54 lines overlap 28 | ink label 17..35 value .. GAP -36
+mx-text-field outlined lh20 box 0..56 label -7.5..7.5 value 18..38 lines overlap -10.5 | ink label -8..5 value 18..32 GAP 12
+mx-text-field outlined lh20 rest box 0..56 label 18..38 value 18..38 lines overlap 20 | ink label 17..35 value .. GAP -36
+mx-text-field outlined lh21 box 0..56 label -7.9..7.9 value 17.5..38.5 lines overlap -9.6 | ink label -7..6 value 18..33 GAP 11
+mx-text-field outlined lh21 rest box 0..56 label 17.5..38.5 value 17.5..38.5 lines overlap 21 | ink label 18..36 value .. GAP -37
+mx-text-field outlined lh30 box 0..56 label -11.2..11.3 value 13..43 lines overlap -1.7 | ink label -8..5 value 17..32 GAP 11
+mx-text-field outlined lh30 rest box 0..56 label 13..43 value 13..43 lines overlap 30 | ink label 17..35 value .. GAP -36
+mx-text-field outlined lh36 box 0..56 label -13.5..13.5 value 10..46 lines overlap 3.5 | ink label -8..5 value 17..32 GAP 11
+mx-text-field outlined lh36 rest box 0..56 label 10..46 value 10..46 lines overlap 36 | ink label 17..35 value .. GAP -36
+mx-multiline-text-field filled lh20 box 0..56 label 8.5..23.5 value 24..44 lines overlap -0.5 | ink label 8..21 value 24..38 GAP 2
+mx-multiline-text-field filled lh20 rest box 0..56 label 18..38 value 24..44 lines overlap 14 | ink label 17..35 value .. GAP -36
+mx-multiline-text-field filled lh21 box 0..56 label 8.1..23.9 value 24..45 lines overlap -0.1 | ink label 9..22 value 24..39 GAP 1
+mx-multiline-text-field filled lh21 rest box 0..56 label 17.5..38.5 value 24..45 lines overlap 14.5 | ink label 18..36 value .. GAP -37
+mx-multiline-text-field filled lh30 box 0..56 label 1.8..24.3 value 21..51 lines overlap 3.3 | ink label 5..18 value 25..40 GAP 6
+mx-multiline-text-field filled lh30 rest box 0..56 label 13..43 value 21..51 lines overlap 22 | ink label 17..35 value .. GAP -36
+mx-multiline-text-field filled lh36 box 0..56 label -3.5..23.5 value 18..54 lines overlap 5.5 | ink label 2..15 value 25..40 GAP 9
+mx-multiline-text-field filled lh36 rest box 0..56 label 10..46 value 18..54 lines overlap 28 | ink label 17..35 value .. GAP -36
+mx-multiline-text-field outlined lh20 box 0..56 label -7.5..7.5 value 18..38 lines overlap -10.5 | ink label -8..5 value 18..32 GAP 12
+mx-multiline-text-field outlined lh20 rest box 0..56 label 18..38 value 18..38 lines overlap 20 | ink label 17..35 value .. GAP -36
+mx-multiline-text-field outlined lh21 box 0..56 label -7.9..7.9 value 17.5..38.5 lines overlap -9.6 | ink label -7..6 value 18..33 GAP 11
+mx-multiline-text-field outlined lh21 rest box 0..56 label 17.5..38.5 value 17.5..38.5 lines overlap 21 | ink label 18..36 value .. GAP -37
+mx-multiline-text-field outlined lh30 box 0..56 label -11.2..11.3 value 13..43 lines overlap -1.7 | ink label -8..5 value 17..32 GAP 11
+mx-multiline-text-field outlined lh30 rest box 0..56 label 13..43 value 13..43 lines overlap 30 | ink label 17..35 value .. GAP -36
+mx-multiline-text-field outlined lh36 box 0..56 label -13.5..13.5 value 10..46 lines overlap 3.5 | ink label -8..5 value 17..32 GAP 11
+mx-multiline-text-field outlined lh36 rest box 0..56 label 10..46 value 10..46 lines overlap 36 | ink label 17..35 value .. GAP -36
+mx-select filled lh20 box 0..56 label 8.5..23.5 value 24..44 lines overlap -0.5 | ink label 8..21 value 24..38 GAP 2
+mx-select filled lh20 rest box 0..56 label 18..38 value 24..44 lines overlap 14 | ink label 17..35 value .. GAP -36
+mx-select filled lh21 box 0..56 label 8.1..23.9 value 24..45 lines overlap -0.1 | ink label 9..22 value 24..39 GAP 1
+mx-select filled lh21 rest box 0..56 label 17.5..38.5 value 24..45 lines overlap 14.5 | ink label 18..36 value .. GAP -37
+mx-select filled lh30 box 0..56 label 1.8..24.3 value 21..51 lines overlap 3.3 | ink label 5..18 value 25..40 GAP 6
+mx-select filled lh30 rest box 0..56 label 13..43 value 21..51 lines overlap 22 | ink label 17..35 value .. GAP -36
+mx-select filled lh36 box 0..56 label -3.5..23.5 value 18..54 lines overlap 5.5 | ink label 2..15 value 25..40 GAP 9
+mx-select filled lh36 rest box 0..56 label 10..46 value 18..54 lines overlap 28 | ink label 17..35 value .. GAP -36
+mx-select outlined lh20 box 0..56 label -7.5..7.5 value 18..38 lines overlap -10.5 | ink label -8..5 value 18..32 GAP 12
+mx-select outlined lh20 rest box 0..56 label 18..38 value 18..38 lines overlap 20 | ink label 17..35 value .. GAP -36
+mx-select outlined lh21 box 0..56 label -7.9..7.9 value 17.5..38.5 lines overlap -9.6 | ink label -7..6 value 18..33 GAP 11
+mx-select outlined lh21 rest box 0..56 label 17.5..38.5 value 17.5..38.5 lines overlap 21 | ink label 18..36 value .. GAP -37
+mx-select outlined lh30 box 0..56 label -11.2..11.3 value 13..43 lines overlap -1.7 | ink label -8..5 value 17..32 GAP 11
+mx-select outlined lh30 rest box 0..56 label 13..43 value 13..43 lines overlap 30 | ink label 17..35 value .. GAP -36
+mx-select outlined lh36 box 0..56 label -13.5..13.5 value 10..46 lines overlap 3.5 | ink label -8..5 value 17..32 GAP 11
+mx-select outlined lh36 rest box 0..56 label 10..46 value 10..46 lines overlap 36 | ink label 17..35 value .. GAP -36
+PAGE mx-text-field filled none box 0..56 label 7..25 value 24..48 lines overlap 1 | ink label 8..21 value 25..40 GAP 3 icon 16,40 sup 61,75 host 76 own box px 0 vis hidden/hidden
+PAGE mx-text-field filled own before box 0..56 label 7..25 value 24..48 lines overlap 1 | ink label 8..21 value 25..40 GAP 3 icon 16,40 sup 61,75 host 76 own box px 10 vis visible/hidden
+PAGE mx-text-field filled own after box 0..56 label 7..25 value 24..48 lines overlap 1 | ink label 8..21 value 25..40 GAP 3 icon 16,40 sup 61,75 host 76 own box px 10 vis hidden/visible
+PAGE mx-text-field filled row-gap 8 box 0..68 label 7..25 value 32..60 lines overlap -7 | ink label 8..21 value 35..50 GAP 13 icon 28,52 sup 81,95 host 96 own box px 0 vis hidden/hidden
+PAGE mx-text-field outlined none box 0..56 label -9..9 value 16..40 lines overlap -7 | ink label -8..5 value 17..32 GAP 11 icon 16,40 sup 61,75 host 76 own box px 0 vis visible/hidden
+PAGE mx-text-field outlined own before box 0..56 label -9..9 value 16..40 lines overlap -7 | ink label -8..5 value 17..32 GAP 11 icon 16,40 sup 61,75 host 76 own box px 10 vis visible/hidden
+PAGE mx-text-field outlined own after box 0..56 label -9..9 value 16..40 lines overlap -7 | ink label -8..5 value 17..32 GAP 11 icon 16,40 sup 61,75 host 76 own box px 10 vis visible/visible
+PAGE mx-text-field outlined row-gap 8 box 0..64 label -9..9 value 24..48 lines overlap -15 | ink label -8..5 value 25..40 GAP 19 icon 24,48 sup 77,91 host 100 own box px 0 vis visible/hidden
+PAGE mx-multiline-text-field filled none box 0..56 label 7..25 value 24..48 lines overlap 1 | ink label 8..21 value 25..40 GAP 3 icon 16,40 sup 61,75 host 76 own box px 0 vis hidden/hidden
+PAGE mx-multiline-text-field filled own before box 0..56 label 7..25 value 24..48 lines overlap 1 | ink label 8..21 value 25..40 GAP 3 icon 16,40 sup 61,75 host 76 own box px 10 vis visible/hidden
+PAGE mx-multiline-text-field filled own after box 0..56 label 7..25 value 24..48 lines overlap 1 | ink label 8..21 value 25..40 GAP 3 icon 16,40 sup 61,75 host 76 own box px 10 vis hidden/visible
+PAGE mx-multiline-text-field filled row-gap 8 box 0..68 label 7..25 value 32..60 lines overlap -7 | ink label 8..21 value 33..48 GAP 11 icon 28,52 sup 81,95 host 96 own box px 0 vis hidden/hidden
+PAGE mx-multiline-text-field outlined none box 0..56 label -9..9 value 16..40 lines overlap -7 | ink label -8..5 value 17..32 GAP 11 icon 16,40 sup 61,75 host 76 own box px 0 vis visible/hidden
+PAGE mx-multiline-text-field outlined own before box 0..56 label -9..9 value 16..40 lines overlap -7 | ink label -8..5 value 17..32 GAP 11 icon 16,40 sup 61,75 host 76 own box px 10 vis visible/hidden
+PAGE mx-multiline-text-field outlined own after box 0..56 label -9..9 value 16..40 lines overlap -7 | ink label -8..5 value 17..32 GAP 11 icon 16,40 sup 61,75 host 76 own box px 10 vis visible/visible
+PAGE mx-multiline-text-field outlined row-gap 8 box 0..64 label -9..9 value 24..48 lines overlap -15 | ink label -8..5 value 25..40 GAP 19 icon 24,48 sup 77,91 host 100 own box px 0 vis visible/hidden
+PAGE mx-select filled none box 0..56 label 7..25 value 24..48 lines overlap 1 | ink label 8..21 value 25..40 GAP 3 icon 16,40 sup 61,75 host 76 own box px 0 vis hidden/visible
+PAGE mx-select filled own before box 0..56 label 7..25 value 24..48 lines overlap 1 | ink label 8..21 value 25..40 GAP 3 icon 16,40 sup 61,75 host 76 own box px 10 vis visible/visible
+PAGE mx-select filled own after box 0..56 label 7..25 value 24..48 lines overlap 1 | ink label 8..21 value 25..40 GAP 3 icon 16,40 sup 61,75 host 76 own box px 0 vis hidden/visible
+PAGE mx-select filled row-gap 8 box 0..72 label 7..25 value 32..56 lines overlap -7 | ink label 8..21 value 33..48 GAP 11 icon 20,44 sup 85,99 host 100 own box px 0 vis hidden/visible
+PAGE mx-select outlined none box 0..56 label -9..9 value 16..40 lines overlap -7 | ink label -8..5 value 17..32 GAP 11 icon 16,40 sup 61,75 host 76 own box px 0 vis visible/visible
+PAGE mx-select outlined own before box 0..56 label -9..9 value 16..40 lines overlap -7 | ink label -8..5 value 17..32 GAP 11 icon 16,40 sup 61,75 host 76 own box px 10 vis visible/visible
+PAGE mx-select outlined own after box 0..56 label -9..9 value 16..40 lines overlap -7 | ink label -8..5 value 17..32 GAP 11 icon 16,40 sup 61,75 host 76 own box px 0 vis visible/visible
+PAGE mx-select outlined row-gap 8 box 0..72 label -9..9 value 24..48 lines overlap -15 | ink label -8..5 value 25..40 GAP 19 icon 20,44 sup 85,99 host 108 own box px 0 vis visible/visible
+
+## after + the trial 130%
+mx-text-field filled lh20 box 0..66.8 label 8.7..28.2 value 28.8..54.8 lines overlap -0.6 | ink label 8..26 value 29..48 GAP 2
+mx-text-field filled lh20 rest box 0..66.8 label 20.4..46.4 value 28.8..54.8 lines overlap 17.6 | ink label 20..43 value .. GAP -44
+mx-text-field filled lh21 box 0..67.1 label 8.2..28.6 value 28.8..56.1 lines overlap -0.2 | ink label 8..26 value 30..49 GAP 3
+mx-text-field filled lh21 rest box 0..67.1 label 19.9..47.2 value 28.8..56.1 lines overlap 18.4 | ink label 21..44 value .. GAP -45
+mx-text-field filled lh30 box 0..69.8 label 0.8..30 value 25.8..64.8 lines overlap 4.2 | ink label 5..23 value 33..52 GAP 9
+mx-text-field filled lh30 rest box 0..69.8 label 15.4..54.4 value 25.8..64.8 lines overlap 28.6 | ink label 22..45 value .. GAP -46
+mx-text-field filled lh36 box 0..71.6 label -5.1..30 value 22.8..69.6 lines overlap 7.2 | ink label 2..20 value 33..52 GAP 12
+mx-text-field filled lh36 rest box 0..71.6 label 12.4..59.2 value 22.8..69.6 lines overlap 36.4 | ink label 23..46 value .. GAP -47
+mx-text-field outlined lh20 box 0..62 label -9.7..9.8 value 18..44 lines overlap -8.2 | ink label -10..8 value 19..38 GAP 10
+mx-text-field outlined lh20 rest box 0..62 label 18..44 value 18..44 lines overlap 26 | ink label 19..42 value .. GAP -43
+mx-text-field outlined lh21 box 0..62.3 label -10.2..10.2 value 17.5..44.8 lines overlap -7.3 | ink label -11..7 value 18..37 GAP 10
+mx-text-field outlined lh21 rest box 0..62.3 label 17.5..44.8 value 17.5..44.8 lines overlap 27.3 | ink label 18..41 value .. GAP -42
+mx-text-field outlined lh30 box 0..65 label -14.6..14.6 value 13..52 lines overlap 1.6 | ink label -11..7 value 19..38 GAP 11
+mx-text-field outlined lh30 rest box 0..65 label 13..52 value 13..52 lines overlap 39 | ink label 19..42 value .. GAP -43
+mx-text-field outlined lh36 box 0..66.8 label -17.5..17.5 value 10..56.8 lines overlap 7.5 | ink label -11..7 value 20..39 GAP 12
+mx-text-field outlined lh36 rest box 0..66.8 label 10..56.8 value 10..56.8 lines overlap 46.8 | ink label 20..43 value .. GAP -44
+mx-multiline-text-field filled lh20 box 0..66.8 label 8.7..28.2 value 28.8..54.8 lines overlap -0.6 | ink label 8..26 value 29..48 GAP 2
+mx-multiline-text-field filled lh20 rest box 0..66.8 label 20.4..46.4 value 28.8..54.8 lines overlap 17.6 | ink label 21..44 value .. GAP -45
+mx-multiline-text-field filled lh21 box 0..67.1 label 8.2..28.6 value 28.8..56.1 lines overlap -0.2 | ink label 8..26 value 30..49 GAP 3
+mx-multiline-text-field filled lh21 rest box 0..67.1 label 19.9..47.2 value 28.8..56.1 lines overlap 18.4 | ink label 21..44 value .. GAP -45
+mx-multiline-text-field filled lh30 box 0..69.8 label 0.8..30 value 25.8..64.8 lines overlap 4.2 | ink label 5..23 value 33..52 GAP 9
+mx-multiline-text-field filled lh30 rest box 0..69.8 label 15.4..54.4 value 25.8..64.8 lines overlap 28.6 | ink label 22..45 value .. GAP -46
+mx-multiline-text-field filled lh36 box 0..71.6 label -5.1..30 value 22.8..69.6 lines overlap 7.2 | ink label 2..20 value 33..52 GAP 12
+mx-multiline-text-field filled lh36 rest box 0..71.6 label 12.4..59.2 value 22.8..69.6 lines overlap 36.4 | ink label 23..46 value .. GAP -47
+mx-multiline-text-field outlined lh20 box 0..62 label -9.7..9.8 value 18..44 lines overlap -8.2 | ink label -10..8 value 19..38 GAP 10
+mx-multiline-text-field outlined lh20 rest box 0..62 label 18..44 value 18..44 lines overlap 26 | ink label 19..42 value .. GAP -43
+mx-multiline-text-field outlined lh21 box 0..62.3 label -10.2..10.2 value 17.5..44.8 lines overlap -7.3 | ink label -11..7 value 18..37 GAP 10
+mx-multiline-text-field outlined lh21 rest box 0..62.3 label 17.5..44.8 value 17.5..44.8 lines overlap 27.3 | ink label 18..41 value .. GAP -42
+mx-multiline-text-field outlined lh30 box 0..65 label -14.6..14.6 value 13..52 lines overlap 1.6 | ink label -11..7 value 19..38 GAP 11
+mx-multiline-text-field outlined lh30 rest box 0..65 label 13..52 value 13..52 lines overlap 39 | ink label 19..42 value .. GAP -43
+mx-multiline-text-field outlined lh36 box 0..66.8 label -17.5..17.5 value 10..56.8 lines overlap 7.5 | ink label -11..7 value 20..39 GAP 12
+mx-multiline-text-field outlined lh36 rest box 0..66.8 label 10..56.8 value 10..56.8 lines overlap 46.8 | ink label 20..43 value .. GAP -44
+mx-select filled lh20 box 0..66.8 label 8.7..28.2 value 28.8..54.8 lines overlap -0.6 | ink label 8..26 value 29..48 GAP 2
+mx-select filled lh20 rest box 0..66.8 label 20.4..46.4 value 28.8..54.8 lines overlap 17.6 | ink label 21..44 value .. GAP -45
+mx-select filled lh21 box 0..67.1 label 8.2..28.6 value 28.8..56.1 lines overlap -0.2 | ink label 8..26 value 30..49 GAP 3
+mx-select filled lh21 rest box 0..67.1 label 19.9..47.2 value 28.8..56.1 lines overlap 18.4 | ink label 21..44 value .. GAP -45
+mx-select filled lh30 box 0..69.8 label 0.8..30 value 25.8..64.8 lines overlap 4.2 | ink label 5..23 value 33..52 GAP 9
+mx-select filled lh30 rest box 0..69.8 label 15.4..54.4 value 25.8..64.8 lines overlap 28.6 | ink label 22..45 value .. GAP -46
+mx-select filled lh36 box 0..71.6 label -5.1..30 value 22.8..69.6 lines overlap 7.2 | ink label 2..20 value 33..52 GAP 12
+mx-select filled lh36 rest box 0..71.6 label 12.4..59.2 value 22.8..69.6 lines overlap 36.4 | ink label 22..45 value .. GAP -46
+mx-select outlined lh20 box 0..62 label -9.7..9.8 value 18..44 lines overlap -8.2 | ink label -10..8 value 19..38 GAP 10
+mx-select outlined lh20 rest box 0..62 label 18..44 value 18..44 lines overlap 26 | ink label 19..42 value .. GAP -43
+mx-select outlined lh21 box 0..62.3 label -10.2..10.2 value 17.5..44.8 lines overlap -7.3 | ink label -11..7 value 18..37 GAP 10
+mx-select outlined lh21 rest box 0..62.3 label 17.5..44.8 value 17.5..44.8 lines overlap 27.3 | ink label 18..41 value .. GAP -42
+mx-select outlined lh30 box 0..65 label -14.6..14.6 value 13..52 lines overlap 1.6 | ink label -11..7 value 19..38 GAP 11
+mx-select outlined lh30 rest box 0..65 label 13..52 value 13..52 lines overlap 39 | ink label 19..42 value .. GAP -43
+mx-select outlined lh36 box 0..66.8 label -17.5..17.5 value 10..56.8 lines overlap 7.5 | ink label -11..7 value 20..39 GAP 12
+mx-select outlined lh36 rest box 0..66.8 label 10..56.8 value 10..56.8 lines overlap 46.8 | ink label 20..43 value .. GAP -44
+PAGE mx-text-field filled none box 0..68 label 6.7..30.1 value 28.8..60 lines overlap 1.3 | ink label 8..26 value 32..51 GAP 5 icon 22,46 sup 73,91 host 92.8 own box px 0 vis hidden/hidden
+PAGE mx-text-field filled own before box 0..68 label 6.7..30.1 value 28.8..60 lines overlap 1.3 | ink label 8..26 value 31..50 GAP 4 icon 22,46 sup 73,91 host 92.8 own box px 10 vis visible/hidden
+PAGE mx-text-field filled own after box 0..68 label 6.7..30.1 value 28.8..60 lines overlap 1.3 | ink label 8..26 value 31..50 GAP 4 icon 22,46 sup 73,91 host 92.8 own box px 10 vis hidden/visible
+PAGE mx-text-field filled row-gap 8 box 0..76 label 6.7..30.1 value 36.8..68 lines overlap -6.7 | ink label 8..26 value 39..58 GAP 12 icon 32.8,56.8 sup 89,107 host 108.8 own box px 0 vis hidden/hidden
+PAGE mx-text-field outlined none box 0..63.2 label -11.7..11.7 value 16..47.2 lines overlap -4.3 | ink label -11..7 value 18..37 GAP 10 icon 19.6,43.6 sup 68.2,86.2 host 88 own box px 0 vis visible/hidden
+PAGE mx-text-field outlined own before box 0..63.2 label -11.7..11.7 value 16..47.2 lines overlap -4.3 | ink label -11..7 value 18..37 GAP 10 icon 19.6,43.6 sup 68.2,86.2 host 88 own box px 10 vis visible/hidden
+PAGE mx-text-field outlined own after box 0..63.2 label -11.7..11.7 value 16..47.2 lines overlap -4.3 | ink label -11..7 value 18..37 GAP 10 icon 19.6,43.6 sup 68.2,86.2 host 88 own box px 10 vis visible/visible
+PAGE mx-text-field outlined row-gap 8 box 0..71.2 label -11.7..11.7 value 24..55.2 lines overlap -12.3 | ink label -11..7 value 26..45 GAP 18 icon 27.6,51.6 sup 84.2,102.2 host 112 own box px 0 vis visible/hidden
+PAGE mx-multiline-text-field filled none box 0..68 label 6.7..30.1 value 28.8..60 lines overlap 1.3 | ink label 7..25 value 31..50 GAP 5 icon 22,46 sup 73,91 host 92.8 own box px 0 vis hidden/hidden
+PAGE mx-multiline-text-field filled own before box 0..68 label 6.7..30.1 value 28.8..60 lines overlap 1.3 | ink label 8..26 value 32..51 GAP 5 icon 22,46 sup 73,91 host 92.8 own box px 10 vis visible/hidden
+PAGE mx-multiline-text-field filled own after box 0..68 label 6.7..30.1 value 28.8..60 lines overlap 1.3 | ink label 8..26 value 31..50 GAP 4 icon 22,46 sup 73,91 host 92.8 own box px 10 vis hidden/visible
+PAGE mx-multiline-text-field filled row-gap 8 box 0..76 label 6.7..30.1 value 36.8..68 lines overlap -6.7 | ink label 8..26 value 39..58 GAP 12 icon 32.8,56.8 sup 89,107 host 108.8 own box px 0 vis hidden/hidden
+PAGE mx-multiline-text-field outlined none box 0..63.2 label -11.7..11.7 value 16..47.2 lines overlap -4.3 | ink label -11..7 value 18..37 GAP 10 icon 19.6,43.6 sup 68.2,86.2 host 88 own box px 0 vis visible/hidden
+PAGE mx-multiline-text-field outlined own before box 0..63.2 label -11.7..11.7 value 16..47.2 lines overlap -4.3 | ink label -11..7 value 18..37 GAP 10 icon 19.6,43.6 sup 68.2,86.2 host 88 own box px 10 vis visible/hidden
+PAGE mx-multiline-text-field outlined own after box 0..63.2 label -11.7..11.7 value 16..47.2 lines overlap -4.3 | ink label -11..7 value 18..37 GAP 10 icon 19.6,43.6 sup 68.2,86.2 host 88 own box px 10 vis visible/visible
+PAGE mx-multiline-text-field outlined row-gap 8 box 0..71.2 label -11.7..11.7 value 24..55.2 lines overlap -12.3 | ink label -11..7 value 26..45 GAP 18 icon 27.6,51.6 sup 84.2,102.2 host 112 own box px 0 vis visible/hidden
+PAGE mx-select filled none box 0..68 label 6.7..30.1 value 28.8..60 lines overlap 1.3 | ink label 8..26 value 31..50 GAP 4 icon 22,46 sup 73,91 host 92.8 own box px 0 vis hidden/visible
+PAGE mx-select filled own before box 0..68 label 6.7..30.1 value 28.8..60 lines overlap 1.3 | ink label 7..25 value 31..50 GAP 5 icon 22,46 sup 73,91 host 92.8 own box px 10 vis visible/visible
+PAGE mx-select filled own after box 0..68 label 6.7..30.1 value 28.8..60 lines overlap 1.3 | ink label 8..26 value 32..51 GAP 5 icon 22,46 sup 73,91 host 92.8 own box px 1 vis hidden/visible
+PAGE mx-select filled row-gap 8 box 0..84 label 6.7..30.1 value 36.8..68 lines overlap -6.7 | ink label 8..26 value 39..58 GAP 12 icon 26,50 sup 97,115 host 116.8 own box px 0 vis hidden/visible
+PAGE mx-select outlined none box 0..63.2 label -11.7..11.7 value 16..47.2 lines overlap -4.3 | ink label -11..7 value 18..37 GAP 10 icon 19.6,43.6 sup 68.2,86.2 host 88 own box px 0 vis visible/visible
+PAGE mx-select outlined own before box 0..63.2 label -11.7..11.7 value 16..47.2 lines overlap -4.3 | ink label -11..7 value 18..37 GAP 10 icon 19.6,43.6 sup 68.2,86.2 host 88 own box px 10 vis visible/visible
+PAGE mx-select outlined own after box 0..63.2 label -11.7..11.7 value 16..47.2 lines overlap -4.3 | ink label -11..7 value 18..37 GAP 10 icon 19.6,43.6 sup 68.2,86.2 host 88 own box px 1 vis visible/visible
+PAGE mx-select outlined row-gap 8 box 0..79.2 label -11.7..11.7 value 24..55.2 lines overlap -12.3 | ink label -11..7 value 26..45 GAP 18 icon 23.6,47.6 sup 92.2,110.2 host 120 own box px 0 vis visible/visible
+
+## after + the trial 200%
+mx-text-field filled lh20 box 0..92 label 9..39 value 40..80 lines overlap -1 | ink label 9..36 value 41..70 GAP 4
+mx-text-field filled lh20 rest box 0..92 label 26..66 value 40..80 lines overlap 26 | ink label 27..63 value .. GAP -64
+mx-text-field filled lh21 box 0..93 label 8.3..39.8 value 40..82 lines overlap -0.2 | ink label 10..37 value 42..71 GAP 4
+mx-text-field filled lh21 rest box 0..93 label 25.5..67.5 value 40..82 lines overlap 27.5 | ink label 28..64 value .. GAP -65
+mx-text-field filled lh30 box 0..102 label -1.5..43.5 value 37..97 lines overlap 6.5 | ink label 6..33 value 48..77 GAP 14
+mx-text-field filled lh30 rest box 0..102 label 21..81 value 37..97 lines overlap 44 | ink label 32..68 value .. GAP -69
+mx-text-field filled lh36 box 0..108 label -9..45 value 34..106 lines overlap 11 | ink label 3..30 value 51..80 GAP 20
+mx-text-field filled lh36 rest box 0..108 label 18..90 value 34..106 lines overlap 56 | ink label 35..71 value .. GAP -72
+mx-text-field outlined lh20 box 0..76 label -15..15 value 18..58 lines overlap -3 | ink label -15..12 value 19..48 GAP 6
+mx-text-field outlined lh20 rest box 0..76 label 18..58 value 18..58 lines overlap 40 | ink label 19..55 value .. GAP -56
+mx-text-field outlined lh21 box 0..77 label -15.7..15.8 value 17.5..59.5 lines overlap -1.7 | ink label -14..13 value 20..49 GAP 6
+mx-text-field outlined lh21 rest box 0..77 label 17.5..59.5 value 17.5..59.5 lines overlap 42 | ink label 20..56 value .. GAP -57
+mx-text-field outlined lh30 box 0..86 label -22.5..22.5 value 13..73 lines overlap 9.5 | ink label -15..12 value 24..53 GAP 11
+mx-text-field outlined lh30 rest box 0..86 label 13..73 value 13..73 lines overlap 60 | ink label 24..60 value .. GAP -61
+mx-text-field outlined lh36 box 0..92 label -27..27 value 10..82 lines overlap 17 | ink label -15..12 value 27..56 GAP 14
+mx-text-field outlined lh36 rest box 0..92 label 10..82 value 10..82 lines overlap 72 | ink label 27..63 value .. GAP -64
+mx-multiline-text-field filled lh20 box 0..92 label 9..39 value 40..80 lines overlap -1 | ink label 9..36 value 41..70 GAP 4
+mx-multiline-text-field filled lh20 rest box 0..92 label 26..66 value 40..80 lines overlap 26 | ink label 27..63 value .. GAP -64
+mx-multiline-text-field filled lh21 box 0..93 label 8.3..39.8 value 40..82 lines overlap -0.2 | ink label 10..37 value 42..71 GAP 4
+mx-multiline-text-field filled lh21 rest box 0..93 label 25.5..67.5 value 40..82 lines overlap 27.5 | ink label 28..64 value .. GAP -65
+mx-multiline-text-field filled lh30 box 0..102 label -1.5..43.5 value 37..97 lines overlap 6.5 | ink label 6..33 value 48..77 GAP 14
+mx-multiline-text-field filled lh30 rest box 0..102 label 21..81 value 37..97 lines overlap 44 | ink label 32..68 value .. GAP -69
+mx-multiline-text-field filled lh36 box 0..108 label -9..45 value 34..106 lines overlap 11 | ink label 3..30 value 51..80 GAP 20
+mx-multiline-text-field filled lh36 rest box 0..108 label 18..90 value 34..106 lines overlap 56 | ink label 35..71 value .. GAP -72
+mx-multiline-text-field outlined lh20 box 0..76 label -15..15 value 18..58 lines overlap -3 | ink label -15..12 value 19..48 GAP 6
+mx-multiline-text-field outlined lh20 rest box 0..76 label 18..58 value 18..58 lines overlap 40 | ink label 19..55 value .. GAP -56
+mx-multiline-text-field outlined lh21 box 0..77 label -15.7..15.8 value 17.5..59.5 lines overlap -1.7 | ink label -14..13 value 20..49 GAP 6
+mx-multiline-text-field outlined lh21 rest box 0..77 label 17.5..59.5 value 17.5..59.5 lines overlap 42 | ink label 20..56 value .. GAP -57
+mx-multiline-text-field outlined lh30 box 0..86 label -22.5..22.5 value 13..73 lines overlap 9.5 | ink label -15..12 value 24..53 GAP 11
+mx-multiline-text-field outlined lh30 rest box 0..86 label 13..73 value 13..73 lines overlap 60 | ink label 24..60 value .. GAP -61
+mx-multiline-text-field outlined lh36 box 0..92 label -27..27 value 10..82 lines overlap 17 | ink label -15..12 value 27..56 GAP 14
+mx-multiline-text-field outlined lh36 rest box 0..92 label 10..82 value 10..82 lines overlap 72 | ink label 27..63 value .. GAP -64
+mx-select filled lh20 box 0..92 label 9..39 value 40..80 lines overlap -1 | ink label 9..36 value 41..70 GAP 4
+mx-select filled lh20 rest box 0..92 label 26..66 value 40..80 lines overlap 26 | ink label 27..63 value .. GAP -64
+mx-select filled lh21 box 0..93 label 8.3..39.8 value 40..82 lines overlap -0.2 | ink label 10..37 value 42..71 GAP 4
+mx-select filled lh21 rest box 0..93 label 25.5..67.5 value 40..82 lines overlap 27.5 | ink label 28..64 value .. GAP -65
+mx-select filled lh30 box 0..102 label -1.5..43.5 value 37..97 lines overlap 6.5 | ink label 6..33 value 48..77 GAP 14
+mx-select filled lh30 rest box 0..102 label 21..81 value 37..97 lines overlap 44 | ink label 32..68 value .. GAP -69
+mx-select filled lh36 box 0..108 label -9..45 value 34..106 lines overlap 11 | ink label 3..30 value 51..80 GAP 20
+mx-select filled lh36 rest box 0..108 label 18..90 value 34..106 lines overlap 56 | ink label 35..71 value .. GAP -72
+mx-select outlined lh20 box 0..76 label -15..15 value 18..58 lines overlap -3 | ink label -15..12 value 19..48 GAP 6
+mx-select outlined lh20 rest box 0..76 label 18..58 value 18..58 lines overlap 40 | ink label 19..55 value .. GAP -56
+mx-select outlined lh21 box 0..77 label -15.7..15.8 value 17.5..59.5 lines overlap -1.7 | ink label -14..13 value 20..49 GAP 6
+mx-select outlined lh21 rest box 0..77 label 17.5..59.5 value 17.5..59.5 lines overlap 42 | ink label 20..56 value .. GAP -57
+mx-select outlined lh30 box 0..86 label -22.5..22.5 value 13..73 lines overlap 9.5 | ink label -15..12 value 24..53 GAP 11
+mx-select outlined lh30 rest box 0..86 label 13..73 value 13..73 lines overlap 60 | ink label 24..60 value .. GAP -61
+mx-select outlined lh36 box 0..92 label -27..27 value 10..82 lines overlap 17 | ink label -15..12 value 27..56 GAP 14
+mx-select outlined lh36 rest box 0..92 label 10..82 value 10..82 lines overlap 72 | ink label 27..63 value .. GAP -64
+PAGE mx-text-field filled none box 0..96 label 6..42 value 40..88 lines overlap 2 | ink label 9..36 value 45..74 GAP 8 icon 36,60 sup 102,130 host 132 own box px 0 vis hidden/hidden
+PAGE mx-text-field filled own before box 0..96 label 6..42 value 40..88 lines overlap 2 | ink label 9..36 value 45..74 GAP 8 icon 36,60 sup 102,130 host 132 own box px 10 vis visible/hidden
+PAGE mx-text-field filled own after box 0..96 label 6..42 value 40..88 lines overlap 2 | ink label 9..36 value 45..74 GAP 8 icon 36,60 sup 102,130 host 132 own box px 10 vis hidden/visible
+PAGE mx-text-field filled row-gap 8 box 0..104 label 6..42 value 48..96 lines overlap -6 | ink label 9..36 value 53..82 GAP 16 icon 44,68 sup 118,146 host 148 own box px 0 vis hidden/hidden
+PAGE mx-text-field outlined none box 0..80 label -18..18 value 16..64 lines overlap 2 | ink label -15..12 value 21..50 GAP 8 icon 28,52 sup 86,114 host 116 own box px 0 vis visible/hidden
+PAGE mx-text-field outlined own before box 0..80 label -18..18 value 16..64 lines overlap 2 | ink label -15..12 value 21..50 GAP 8 icon 28,52 sup 86,114 host 116 own box px 10 vis visible/hidden
+PAGE mx-text-field outlined own after box 0..80 label -18..18 value 16..64 lines overlap 2 | ink label -15..12 value 21..50 GAP 8 icon 28,52 sup 86,114 host 116 own box px 10 vis visible/visible
+PAGE mx-text-field outlined row-gap 8 box 0..88 label -18..18 value 24..72 lines overlap -6 | ink label -15..12 value 29..58 GAP 16 icon 36,60 sup 102,130 host 140 own box px 0 vis visible/hidden
+PAGE mx-multiline-text-field filled none box 0..96 label 6..42 value 40..88 lines overlap 2 | ink label 9..36 value 45..74 GAP 8 icon 36,60 sup 102,130 host 132 own box px 0 vis hidden/hidden
+PAGE mx-multiline-text-field filled own before box 0..96 label 6..42 value 40..88 lines overlap 2 | ink label 9..36 value 45..74 GAP 8 icon 36,60 sup 102,130 host 132 own box px 10 vis visible/hidden
+PAGE mx-multiline-text-field filled own after box 0..96 label 6..42 value 40..88 lines overlap 2 | ink label 9..36 value 45..74 GAP 8 icon 36,60 sup 102,130 host 132 own box px 10 vis hidden/visible
+PAGE mx-multiline-text-field filled row-gap 8 box 0..104 label 6..42 value 48..96 lines overlap -6 | ink label 9..36 value 53..82 GAP 16 icon 44,68 sup 118,146 host 148 own box px 0 vis hidden/hidden
+PAGE mx-multiline-text-field outlined none box 0..80 label -18..18 value 16..64 lines overlap 2 | ink label -15..12 value 21..50 GAP 8 icon 28,52 sup 86,114 host 116 own box px 0 vis visible/hidden
+PAGE mx-multiline-text-field outlined own before box 0..80 label -18..18 value 16..64 lines overlap 2 | ink label -15..12 value 21..50 GAP 8 icon 28,52 sup 86,114 host 116 own box px 10 vis visible/hidden
+PAGE mx-multiline-text-field outlined own after box 0..80 label -18..18 value 16..64 lines overlap 2 | ink label -15..12 value 21..50 GAP 8 icon 28,52 sup 86,114 host 116 own box px 10 vis visible/visible
+PAGE mx-multiline-text-field outlined row-gap 8 box 0..88 label -18..18 value 24..72 lines overlap -6 | ink label -15..12 value 29..58 GAP 16 icon 36,60 sup 102,130 host 140 own box px 0 vis visible/hidden
+PAGE mx-select filled none box 0..96 label 6..42 value 40..88 lines overlap 2 | ink label 9..36 value 45..74 GAP 8 icon 36,60 sup 102,130 host 132 own box px 0 vis hidden/visible
+PAGE mx-select filled own before box 0..96 label 6..42 value 40..88 lines overlap 2 | ink label 9..36 value 45..74 GAP 8 icon 36,60 sup 102,130 host 132 own box px 10 vis visible/visible
+PAGE mx-select filled own after box 0..96 label 6..42 value 40..88 lines overlap 2 | ink label 9..36 value 45..74 GAP 8 icon 36,60 sup 102,130 host 132 own box px 0 vis hidden/visible
+PAGE mx-select filled row-gap 8 box 0..112 label 6..42 value 48..96 lines overlap -6 | ink label 9..36 value 53..82 GAP 16 icon 40,64 sup 126,154 host 156 own box px 0 vis hidden/visible
+PAGE mx-select outlined none box 0..80 label -18..18 value 16..64 lines overlap 2 | ink label -15..12 value 21..50 GAP 8 icon 28,52 sup 86,114 host 116 own box px 0 vis visible/visible
+PAGE mx-select outlined own before box 0..80 label -18..18 value 16..64 lines overlap 2 | ink label -15..12 value 21..50 GAP 8 icon 28,52 sup 86,114 host 116 own box px 10 vis visible/visible
+PAGE mx-select outlined own after box 0..80 label -18..18 value 16..64 lines overlap 2 | ink label -15..12 value 21..50 GAP 8 icon 28,52 sup 86,114 host 116 own box px 0 vis visible/visible
+PAGE mx-select outlined row-gap 8 box 0..96 label -18..18 value 24..72 lines overlap -6 | ink label -15..12 value 29..58 GAP 16 icon 32,56 sup 110,138 host 148 own box px 0 vis visible/visible

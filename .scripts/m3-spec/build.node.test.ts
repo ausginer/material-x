@@ -2,6 +2,7 @@ import { mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
+import { markdownToHtml } from 'satteri';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 /* eslint-disable import-x/no-relative-packages */
 import { toCSSValue } from '../../packages/tproc/src/processToken.ts';
@@ -52,6 +53,11 @@ function buildStore(height = 32, oldDeprecated = true): BuildStore {
         'md.comp.fab',
         'FAB - Standard',
         token('md.comp.fab.container.height', 56),
+      ),
+      set(
+        'md.comp.chip',
+        ' Chip - Common ',
+        token('md.comp.chip.container.height', 32),
       ),
     ],
     tables: [
@@ -204,6 +210,20 @@ describe('buildPage token modules (P18)', () => {
       markdown.includes('`md.comp.fab`'),
       markdown.includes('`md.comp.switch`'),
     ]).toEqual([true, false]);
+  });
+
+  it('should write a table’s title in bold without the spaces around its set’s name (#1346)', () => {
+    const { markdown } = buildPage(
+      moduleOf({
+        type: 'TOKEN_TABLE',
+        componentId: 'chip-id',
+        sets: ['Chip - Common'],
+      }),
+      buildStore(),
+    );
+    expect(markdownToHtml(markdown).html).toContain(
+      '<p><strong>Chip - Common</strong> (<code>md.comp.chip</code>)</p>',
+    );
   });
 
   it('should mark a set name that matches no set of the store as a gap', () => {

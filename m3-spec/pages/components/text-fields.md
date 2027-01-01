@@ -7,7 +7,7 @@ This is a copy. The official page wins wherever this copy differs. Official page
 - Guidelines: <https://m3.material.io/components/text-fields/guidelines>
 - Accessibility: <https://m3.material.io/components/text-fields/accessibility>
 
-Material Design 3 content by Google LLC, from the official pages above, under CC BY 4.0 (<https://creativecommons.org/licenses/by/4.0/>). Modified: converted to Markdown, without the site's chrome, images and baseline content, and with token values from tproc's store at its release ⟨2026-12-01_23-50-07⟩. This project isn't affiliated with, sponsored by or endorsed by Google. Page release 2026-12-17_12-20-16, pulled on 2026-12-30.
+Material Design 3 content by Google LLC, from the official pages above, under CC BY 4.0 (<https://creativecommons.org/licenses/by/4.0/>). Modified: converted to Markdown, without the site's chrome, images and baseline content, and with token values from tproc's store at its release ⟨2026-12-17_12-20-16⟩. This project isn't affiliated with, sponsored by or endorsed by Google. Page release 2026-12-17_12-20-16, pulled on 2026-12-30.
 
 Left out of this copy:
 
@@ -76,9 +76,62 @@ Filled and outlined text fields have an expressive style with rounded corners, u
 Select a component variant below to see its elements, attributes, tokens, and their values. [Learn about design tokens](../foundations/design-tokens.md#overview)
 
 <!-- m3-spec:tokens {"type":"TOKEN_TABLE","componentId":"60990dd98dea0998","sets":["Text fields"]} -->
-Token values from tproc's store at release 2026-12-01_23-50-07, in the rendered context.
+Token values from tproc's store at release 2026-12-17_12-20-16, in the rendered context.
 
-Gap: "Text fields", which matches 0 sets of the store.
+**Text fields** (`md.comp.text-fields`)
+
+| Token | Value |
+| --- | --- |
+| `md.comp.text-fields.error.label-text.color` | md.sys.color.error |
+| `md.comp.text-fields.error.input-text.color` | md.sys.color.on-surface |
+| `md.comp.text-fields.error.leading-icon.color` | md.sys.color.on-surface-variant |
+| `md.comp.text-fields.error.supporting-text.color` | md.sys.color.error |
+| `md.comp.text-fields.error.trailing-icon.color` | md.sys.color.error |
+| `md.comp.text-fields.error.input-text.placeholder.color` | md.sys.color.on-surface-variant |
+| `md.comp.text-fields.error.caret.color` | md.sys.color.error |
+| `md.comp.text-fields.error.state-layer.color` | md.sys.color.on-error |
+| `md.comp.text-fields.error.container.color` | md.sys.color.error-container |
+| `md.comp.text-fields.error.container.outline` | md.sys.color.error |
+| `md.comp.text-fields.focused.indicator.color` | md.sys.color.primary |
+| `md.comp.text-fields.focused.indicator.thickness` | md.sys.state.focus-indicator.thickness |
+| `md.comp.text-fields.focused.indicator.outline.offset` | md.sys.state.focus-indicator.inner-offset |
+| `md.comp.text-fields.focused.state-layer.opacity` | md.sys.state.focus.state-layer-opacity |
+| `md.comp.text-fields.leading-icon.color` | md.sys.color.on-surface-variant |
+| `md.comp.text-fields.input-text.prefix.color` | md.sys.color.on-surface |
+| `md.comp.text-fields.container.shape` | md.sys.shape.corner.medium |
+| `md.comp.text-fields.label-text.color` | md.sys.color.on-surface-variant |
+| `md.comp.text-fields.caret.color` | md.sys.color.primary |
+| `md.comp.text-fields.supporting-text.color` | md.sys.color.on-surface-variant |
+| `md.comp.text-fields.input-text.placeholder.color` | md.sys.color.on-surface-variant |
+| `md.comp.text-fields.input-text.suffix.color` | md.sys.color.on-surface |
+| `md.comp.text-fields.input-text.color` | md.sys.color.on-surface |
+| `md.comp.text-fields.trailing-icon.color` | md.sys.color.on-surface-variant |
+| `md.comp.text-fields.state-layer.color` | md.sys.color.on-surface |
+| `md.comp.text-fields.outline.width` | 1px |
+| `md.comp.text-fields.filled.container.color` | md.sys.color.surface-container |
+| `md.comp.text-fields.outline.color` | md.sys.color.outline-variant |
+| `md.comp.text-fields.with-input-text.padding.vertical` | md.sys.measurement.space200 |
+| `md.comp.text-fields.supporting-text.padding.horizontal` | md.sys.measurement.space200 |
+| `md.comp.text-fields.gap.container-supporting-text` | md.sys.measurement.space25 |
+| `md.comp.text-fields.padding.horizontal` | md.sys.measurement.space200 |
+| `md.comp.text-fields.gap.horizontal` | md.sys.measurement.space200 |
+| `md.comp.text-fields.supporting-text.gap.horizontal` | md.sys.measurement.space200 |
+| `md.comp.text-fields.hovered.state-layer.opacity` | md.sys.state.hover.state-layer-opacity |
+| `md.comp.text-fields.disabled.container.opacity` | 0.1 |
+| `md.comp.text-fields.disabled.input-text.opacity` | md.sys.state.disabled.state-layer-opacity |
+| `md.comp.text-fields.disabled.active-indicator.opacity` | md.sys.state.disabled.state-layer-opacity |
+| `md.comp.text-fields.disabled.leading-icon.opacity` | md.sys.state.disabled.state-layer-opacity |
+| `md.comp.text-fields.disabled.supporting-text.opacity` | md.sys.state.disabled.state-layer-opacity |
+| `md.comp.text-fields.disabled.label-text.opacity` | md.sys.state.disabled.state-layer-opacity |
+| `md.comp.text-fields.disabled.trailing-icon.opacity` | md.sys.state.disabled.state-layer-opacity |
+| `md.comp.text-fields.trailing-icon.size` | 24px |
+| `md.comp.text-fields.container.min-height` | 56px |
+| `md.comp.text-fields.label-text.without-placeholder.type` | md.sys.typescale.body-large |
+| `md.comp.text-fields.label-text.type` | md.sys.typescale.label-small |
+| `md.comp.text-fields.supporting-text.type` | md.sys.typescale.label-small |
+| `md.comp.text-fields.input-text.type` | md.sys.typescale.body-large |
+| `md.comp.text-fields.leading-icon.size` | 24px |
+| `md.comp.text-fields.padding.vertical` | md.sys.measurement.space100 |
 <!-- /m3-spec:tokens -->
 
 ### Anatomy

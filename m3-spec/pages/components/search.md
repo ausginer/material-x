@@ -7,11 +7,12 @@ This is a copy. The official page wins wherever this copy differs. Official page
 - Guidelines: <https://m3.material.io/components/search/guidelines>
 - Accessibility: <https://m3.material.io/components/search/accessibility>
 
-Material Design 3 content by Google LLC, from the official pages above, under CC BY 4.0 (<https://creativecommons.org/licenses/by/4.0/>). Modified: converted to Markdown, without the site's chrome, images and baseline content, and with token values from tproc's store at its release ⟨2026-12-01_23-50-07⟩. This project isn't affiliated with, sponsored by or endorsed by Google. Page release 2026-12-17_12-20-16, pulled on 2026-12-30.
+Material Design 3 content by Google LLC, from the official pages above, under CC BY 4.0 (<https://creativecommons.org/licenses/by/4.0/>). Modified: converted to Markdown, without the site's chrome, images and baseline content, and with token values from tproc's store at its release ⟨2026-12-17_12-20-16⟩. This project isn't affiliated with, sponsored by or endorsed by Google. Page release 2026-12-17_12-20-16, pulled on 2027-01-01.
 
 Left out of this copy:
 
 - "Differences from M2 to M3 baseline" and its parts, Overview tab, a heading with the word baseline — <https://m3.material.io/components/search/overview#d5ad0d94-c918-4152-9e60-4937c5761dd7>
+- the M3 column of a variant table, Specs tab, an M3 and an M3 Expressive column — <https://m3.material.io/components/search/specs#7ccd1138-bfff-4316-a465-6700c7ad1bdf>
 - the M3 column of a variant table, and the 1 row marked Not recommended, Specs tab, an M3 and an M3 Expressive column — <https://m3.material.io/components/search/specs#da4ed6f2-4c21-4b71-88d5-1d432cde51dd>
 
 ## Overview
@@ -73,9 +74,9 @@ Video: Typing “Ping” into a search bar reveals a list of email results. — 
 
 When a person executes a **search**, results appear in a list below the search bar
 
-| **Variant** | **M3** | **M3 Expressive** |
-| --- | --- | --- |
-| Search | Available | Available |
+| **Variant** | **M3 Expressive** |
+| --- | --- |
+| Search | Available |
 
 ### Configurations
 
@@ -148,7 +149,7 @@ Docked layout in the divided style
 Use the table's menu to select a token set. The **search bar** set only contains tokens for the unfocused search bar. The **search view** set contains all other tokens when interacting with search, including all styles and layouts. [Learn more about design tokens](../foundations/design-tokens.md#overview)
 
 <!-- m3-spec:tokens {"type":"TOKEN_TABLE","componentId":"07341534518f78d0"} -->
-Token values from tproc's store at release 2026-12-01_23-50-07, in the rendered context.
+Token values from tproc's store at release 2026-12-17_12-20-16, in the rendered context.
 
 **Search - View** (`md.comp.search-view`)
 

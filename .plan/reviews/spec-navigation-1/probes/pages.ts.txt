@@ -1,0 +1,112 @@
+
+import { chromium, firefox, webkit } from 'playwright';
+import { serveSite } from './tests/support/serve.ts';
+import { png } from './tests/support/png.ts';
+import { readFileSync, readdirSync, writeFileSync } from 'node:fs';
+const engine = process.argv[2]!; const only = process.argv[3]?.split(',');
+const b = await ({ chromium: () => chromium.launch({ channel: 'chromium' }), firefox: () => firefox.launch(), webkit: () => webkit.launch() } as any)[engine]();
+const s = await serveSite(new URL('./dist', import.meta.url).pathname);
+const manifest = JSON.parse(readFileSync(new URL('./dist/material-x/spec/manifest.json', import.meta.url), 'utf8'));
+const pages = manifest.pages.map((p: any) => p.address ?? p.path ?? p.file);
+async function open(path: string, width: number, height: number, opt: any = {}) {
+  const c = await b.newContext({ viewport: { width, height }, deviceScaleFactor: 1, ...opt });
+  await c.route(({ hostname, protocol }: any) => protocol.startsWith('http') && hostname !== '127.0.0.1', async (r: any) => {
+    if (r.request().resourceType() !== 'image') return r.abort();
+    const src = r.request().url();
+    const size = await r.request().frame().evaluate((u: string) => { const i = [...document.images].find((x) => x.src === u); return i ? [Number(i.getAttribute('width')) || 600, Number(i.getAttribute('height')) || 600] : [10, 10]; }, src).catch(() => [600, 600]);
+    return r.fulfill({ contentType: 'image/png', body: png(size[0], size[1]) }).catch(() => {});
+  });
+  const p = await c.newPage(); await p.goto(s.url + path, { waitUntil: 'load' });
+  if (opt.javaScriptEnabled !== false) await p.waitForFunction(() => customElements.get('mx-link-card') && !document.documentElement.hasAttribute('data-fonts'));
+  return p;
+}
+const settle = (p: any) => p.evaluate(() => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(() => setTimeout(r, 30)))));
+const out = (k: string, v: any) => console.log(k, JSON.stringify(v));
+const probes: Record<string, () => Promise<void>> = {
+  async repeat() {
+    const p = await open('material-x/spec/components/buttons/', 390, 844);
+    const log: any[] = [];
+    for (const y of [3000, 5000]) { await p.evaluate((v: number) => scrollTo(0, v), y); await settle(p); await p.waitForTimeout(200); await p.locator('.to-top').click(); await p.waitForTimeout(300); log.push([y, await p.evaluate(() => [scrollY, history.length, location.hash])]); }
+    await p.goBack(); await p.waitForTimeout(400); log.push(['back', await p.evaluate(() => [scrollY, location.hash])]);
+    out('repeat', log);
+    // A section's link, then the button, then Back.
+    const q = await open('material-x/spec/components/buttons/', 390, 844);
+    await q.evaluate(() => { location.hash = '#guidelines'; }); await settle(q); await q.waitForTimeout(200);
+    const at = await q.evaluate(() => scrollY); await q.locator('.to-top').click(); await q.waitForTimeout(300); await q.goBack(); await q.waitForTimeout(400);
+    out('afterHash', [at, await q.evaluate(() => scrollY)]);
+    out('roleName', await q.getByRole('link', { name: 'Back to top', includeHidden: true }).count());
+    await p.context().close(); await q.context().close();
+  },
+  async heights() {
+    const p = await open('material-x/spec/components/buttons/', 1440, 900);
+    out('heights', await p.evaluate(() => ({ page: document.querySelector('.tree-list [aria-current=page]')!.getBoundingClientRect().height, section: document.querySelector('.tree-sections a')!.getBoundingClientRect().height, summary: document.querySelector('.tree-group > summary')!.getBoundingClientRect().height, file: document.querySelector('.tree-files a')!.getBoundingClientRect().height })));
+    await p.context().close();
+  },
+  async end() {
+    const res: any[] = [];
+    for (const path of ['spec/components/buttons', 'spec/components/tooltips', 'components/buttons']) for (const [w, h] of [[1440, 900], [1024, 600], [844, 390]]) {
+      const p = await open('material-x/' + path + '/', w!, h!);
+      const read = () => p.evaluate(() => { const t = document.querySelector('.spec-tree')!.getBoundingClientRect(); return [t.top, t.bottom, scrollY, innerHeight]; });
+      const top = await read(); await p.evaluate(() => scrollTo(0, 1e9)); await settle(p); const end = await read();
+      const footer = await p.evaluate(() => document.querySelector('footer')!.getBoundingClientRect().height);
+      res.push([path, w, h, 'top', top, 'end', end, 'shift', top[0] - end[0], 'limit', footer + 24]);
+      await p.context().close();
+    }
+    for (const r of res) out('end', r);
+  },
+  async quiet() {
+    for (const colorScheme of ['light', 'dark']) {
+      const p = await open('material-x/spec/components/dialogs/', 1280, 900, { colorScheme });
+      out('quiet ' + colorScheme, await p.evaluate(() => {
+        for (const d of document.querySelectorAll<HTMLDetailsElement>('.deprecated-tokens')) d.open = true;
+        return ['td', 'li'].map((c) => { const e = document.querySelector('.spec-article ' + c + ' .token-set-part')!; const chain: any[] = []; for (let x: Element | null = e; x; x = x.parentElement) { const g = getComputedStyle(x).backgroundColor; if (g !== 'rgba(0, 0, 0, 0)' && g !== 'transparent') chain.push([x.localName + '.' + x.className, g]); } return [getComputedStyle(e).color, getComputedStyle(e.parentElement!).color, chain]; });
+      }));
+      await p.context().close();
+    }
+  },
+  async markAll() {
+    const bad: any[] = []; let n = 0;
+    for (const [w, h] of [[390, 844], [1440, 900], [1920, 1080], [844, 390]]) for (const a of addresses) {
+      const p = await open('material-x/spec/' + a + '/', w!, h!);
+      const ids = await p.evaluate(() => Array.from(document.querySelectorAll('.tree-sections a'), (l) => l.getAttribute('href')!));
+      const marks = () => p.evaluate(() => Array.from(document.querySelectorAll('.tree-sections [aria-current]'), (l) => l.getAttribute('href')));
+      if (ids.length) {
+        if ((await marks()).length) bad.push([w, a, 'start', await marks()]);
+        for (const id of ids) { n++; await p.evaluate((i: string) => document.querySelector<HTMLElement>('.tree-sections a[href="' + i + '"]')!.click(), id); await settle(p); await settle(p); const m = await marks(); if (m.length !== 1 || m[0] !== id) bad.push([w, h, a, id, m]); }
+        await p.evaluate(() => scrollTo(0, 0)); await settle(p); await p.evaluate(() => scrollTo(0, 1e9)); await settle(p); await settle(p); const m = await marks(); if (m.length !== 1 || m[0] !== ids.at(-1)) bad.push([w, h, a, 'end', m]);
+      }
+      await p.context().close();
+    }
+    out('markAll presses', n); out('markAll bad', bad);
+  },
+  async cover() {
+    const bad: any[] = []; let shown = 0, total = 0;
+    for (const w of [320, 390, 600, 839]) for (const a of addresses) {
+      const p = await open('material-x/spec/' + a + '/', w, 844);
+      for (const view of ['rendered', 'markdown']) {
+        if (view === 'markdown') { await p.locator('.spec-view').getByText('Markdown').click(); await p.waitForTimeout(150); }
+        await p.evaluate(() => scrollTo(0, 1e9)); await settle(p); await settle(p); total++;
+        const r = await p.evaluate(() => { const l = document.querySelector('.to-top')!.shadowRoot!.querySelector('a')!; if (!l.checkVisibility()) return null; const t = l.getBoundingClientRect(); const hit: string[] = []; const read = (root: any) => { for (const e of root.querySelectorAll('*')) { if (e.matches('.to-top')) continue; if (e.matches('a,button,input,summary,video,[tabindex]') && e.checkVisibility()) { const q = e.getBoundingClientRect(); if (q.width && !(q.bottom <= t.top || t.bottom <= q.top || q.right <= t.left || t.right <= q.left)) hit.push(e.localName + ':' + e.className + ':' + e.textContent.trim().slice(0, 30)); } if (e.shadowRoot) read(e.shadowRoot); } }; read(document); return { hit, inWindow: t.bottom <= innerHeight && t.right <= innerWidth }; });
+        if (r) { shown++; if (r.hit.length || !r.inWindow) bad.push([w, a, view, r]); }
+      }
+      await p.context().close();
+    }
+    out('cover', { shown, total, bad: bad.slice(0, 20), badCount: bad.length });
+  },
+  async shots() {
+    for (const colorScheme of ['light', 'dark']) for (const [w, h] of [[360, 780], [700, 900], [1280, 800]]) {
+      const p = await open('material-x/spec/components/dialogs/', w!, h!, { colorScheme });
+      await p.evaluate(() => { const d = document.querySelector<HTMLDetailsElement>('.deprecated-tokens')!; d.open = true; d.scrollIntoView({ block: 'center' }); }); await settle(p); await p.waitForTimeout(400);
+      await p.screenshot({ path: process.env['OUT'] + '/' + engine + '-tokens-' + w + '-' + colorScheme + '.png' });
+      await p.evaluate(() => scrollTo(0, 1e9)); await settle(p); await p.waitForTimeout(400);
+      await p.screenshot({ path: process.env['OUT'] + '/' + engine + '-end-' + w + '-' + colorScheme + '.png' });
+      await p.context().close();
+    }
+  },
+};
+const addresses: string[] = [];
+const walk = (dir: string, pre: string) => { for (const d of readdirSync(dir, { withFileTypes: true })) if (d.isDirectory()) walk(dir + '/' + d.name, pre + d.name + '/'); else if (d.name === 'index.html' && pre) addresses.push(pre.slice(0, -1)); };
+walk(new URL('./dist/material-x/spec', import.meta.url).pathname, '');
+out('pages', addresses.length);
+for (const [k, f] of Object.entries(probes)) if (!only || only.includes(k)) { try { await f(); } catch (e) { out('ERR ' + k, String(e)); } }
+await b.close(); await s.close(); process.exit(0);

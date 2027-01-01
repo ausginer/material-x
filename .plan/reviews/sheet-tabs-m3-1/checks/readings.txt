@@ -1,0 +1,52 @@
+Readings of the feature proof of #1329, 2026-12-30, at 286d1dba0, in worktree j.
+Playwright's Chromium, Firefox and WebKit, one engine at a time. Other sessions
+ran their own tests on the machine meanwhile.
+
+## The affected files, unmutated
+chromium  9 files passed, 496 rows passed
+firefox   9 files passed, 484 rows passed, 12 skipped
+webkit    9 files passed, 472 rows passed, 24 skipped
+
+## A press at a tab's inline centre, on the bar's last pixel and on the one above
+(probes/tabs-badge-and-press; the same for mx-tabs and mx-link-tabs, and in each engine)
+base 530e24e10 styles  bar 48  tab 48  clicks on the last pixel 1  above it 1
+head                   bar 48  tab 47  clicks on the last pixel 0  above it 1
+
+## The digit "3" of a large badge in a tab, device scale 1
+(probes/tabs-badge-and-press; the same in each engine, for primary and secondary
+tabs, with an icon and with a label alone)
+base  badge's box at y 0 or 16       digit in rows 4 to 11 of 16: 4 above, 4 below
+head  badge's box at y -0.5 or 15.5  digit in rows 3 to 10 of 16: 3 above, 5 below
+The runner's images tabs-primary-icons and tabs-secondary-icons show it. In
+tabs-primary-icons, read pixel by pixel: rows 4 to 11 at 286d1dba0, and rows 3
+to 10 at 3b149066a.
+
+## The last device pixels of the bar, from above, at the indicator's centre
+(probes/columns-and-sheet, with contextOptions.deviceScaleFactor changed in the
+Vitest configuration for the run; I indicator, D divider, . container, x blended)
+              scale 1    1.25       1.5        2
+chromium   I I I D    I I x D    I I x D    I I D D
+firefox    I I I D    I I I D    I I I D    I I D D
+webkit     I I I D    I I I D    I I I D    I I D D
+Primary and secondary agree. With the bar 0.4px lower, no engine draws a gap
+between the two at any of the four scales, and the divider is below the indicator.
+
+## A button of 24px, position: sticky, top: 0, margin-top: 12px, first in the sheet's content
+(probes/columns-and-sheet; the same in each engine)
+scrollTop 0    the button starts 48px below the sheet's top edge
+scrollTop 100  the button starts 36px below it; the hit at 37, 47 and 47.9px is
+               the handle, and at 48.1px the button
+A press 6px below the button's top edge, at scrollTop 100: 0 clicks on the
+button, and the sheet expands.
+
+## verify on the head, run 52846818051: failure
+chromium       the 14 visual rows of the proposal's images fail, and no other row
+site-chromium  1275 passed, 3 failed, tests/rows/components.node.test.ts:3452:
+  CC13: should change the bottom sheet's height by its handle, and leave it open
+  as a modal sheet, by a mouse / by touch / by a keyboard
+  AssertionError: expected 498 to be 510
+firefox, webkit, site-firefox and site-webkit are skipped in a pull request's run.
+main's run on 530e24e10, the branch's base, passed (52844088369).
+
+One probe of columns-and-sheet, a wheel over the target, timed out in each
+engine by a fault of the probe, and gives no reading.

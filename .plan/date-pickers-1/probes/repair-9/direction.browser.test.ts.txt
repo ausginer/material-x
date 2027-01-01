@@ -1,0 +1,14 @@
+import { afterEach, describe, expect, it } from 'vitest';
+import { createPicker, monthName, offsetOfMonth, open, part, nativeButton, frames } from './modal-date-picker.fixtures.ts';
+const wait = async (ms: number) => { await new Promise((r) => { setTimeout(r, ms); }); };
+let main: HTMLElement;
+afterEach(() => { document.body.replaceChildren(); });
+const other = (d: string) => (d === 'rtl' ? 'ltr' : 'rtl');
+describe.each(['ltr', 'rtl'])('%s', (dir) => {
+  const mount = async (attributes = {}) => { main = document.createElement('main'); main.dir = dir; document.body.append(main); const p = await createPicker({ attributes: { value: '2025-08-17', ...attributes }, parent: main }); await open(p); await wait(500); return p; };
+  it.each([1, 2, 3])('flip and back in one task with a read, try %d', async () => { const p = await mount(); const s = part(p, '.months'); const a = s.scrollLeft; main.dir = other(dir); void s.scrollLeft; const mid = s.scrollLeft; main.dir = dir; const b = s.scrollLeft; await wait(800); expect([monthName(p), Math.abs(offsetOfMonth(p)) < 1], JSON.stringify([a, mid, b, s.scrollLeft])).toEqual(['August 2025', true]); });
+  it('flip and back, next frame', async () => { const p = await mount(); main.dir = other(dir); await frames(1); main.dir = dir; await wait(800); expect([monthName(p), Math.abs(offsetOfMonth(p)) < 1]).toEqual(['August 2025', true]); });
+  it('flip and back in one task, no read', async () => { const p = await mount(); main.dir = other(dir); main.dir = dir; await wait(800); expect([monthName(p), Math.abs(offsetOfMonth(p)) < 1]).toEqual(['August 2025', true]); });
+  it('flip and back with a read, during next', async () => { const p = await mount(); nativeButton(p, '.next').click(); await frames(4); main.dir = other(dir); void part(p, '.months').scrollLeft; main.dir = dir; await wait(1500); expect([monthName(p), Math.abs(offsetOfMonth(p)) < 1]).toEqual(['September 2025', true]); });
+  it('first month: flip then next', async () => { const p = await mount({ min: '2025-08-01' }); main.dir = other(dir); await wait(500); nativeButton(p, '.next').click(); await wait(1500); expect([monthName(p), Math.abs(offsetOfMonth(p)) < 1]).toEqual(['September 2025', true]); });
+});

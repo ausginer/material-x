@@ -1,0 +1,124 @@
+The repair after the second recheck of #1329, 2026-12-31, on the merge of origin/main
+at 1d0c92426 (4dca975ed) with the repair applied. Playwright's engines, one at a time.
+
+## In Chromium, unmutated
+the behavior and spec files of tests/tabs and tests/bottom-sheet, axe.browser.test.ts,
+and the shared files whose titles or fixtures name the tabs (default-keywords,
+roving-children, parent-child, parent-child-sequences, forwarded-children,
+traits-baseline, core/hidden, reduced-motion, reduced-motion-document)
+ Test Files  16 passed (16)
+      Tests  1447 passed (1447)
+the project node of packages/material-x
+ Test Files  16 passed (16)
+      Tests  644 passed (644)
+the site against a fresh build of it and of material-x: every row of
+code-card.node.test.ts, and the rows of components.node.test.ts whose titles hold
+"CC1" to "CC5" (CC10 and the later ones among them) or "bottom sheet's height"
+ Test Files  1 failed | 1 passed (2)
+      Tests  1 failed | 167 passed | 126 skipped (294)
+The failure is CC4, "a load of #tokens that arrives in parts, with the script served":
+no frame was drawn in the page's pause of 200ms. Another session loaded the machine's
+processors then, at a load average over 60. Run again at about 20, in a second fresh build, with the other
+rows "that arrives in parts": 12 passed.
+
+## The pictures at a zoom of 1, line-zoom.browser.test.ts.txt, row "hash"
+The same 16 hashes as in after-recheck-2.txt, in each engine:
+chromium  e5ac97ef ... dc4e3717, read before the repair and after it
+firefox   9defc191 ... 600cb850, read after it
+
+## The two forced-colors images, drawn on this machine, sha256
+The same as in after-recheck.txt:
+7ab762c74e36e5f88ff10af05ba8621e179d811f0b717c4347ad496a91d8c4c2  tabs-placement-forced-colors
+b70e441427bcc64b93924cf695f3a2734cc8149cddedf1f453fbe6203e372102  link-tabs-section-bar-forced-colors
+
+## line-zoom and line-page-styles, in Chromium
+The counts of "own element" in after-recheck-2.txt, for each of the nine zooms in
+forced colors, and for each style on a scrollable bar.
+
+# The witnesses, one mutation of the bar's sheet at a time, restored after its run,
+# on the 34 rows "forced colors" of tabs-reduced-motion.browser.test.ts, which hold
+# T4, T6 and T7 in forced colors. In Chromium, the five mutations other than the sheet
+# of c20e5577d and the line on ::after ran before the row beside the page's own box
+# printed rows of pixels in place of the pixels, which changes only its message.
+
+## chromium: unmutated
+      Tests  34 passed | 96 skipped (130)
+
+## chromium: the sheet of c20e5577d
+     × should keep the bar's background and draw the divider across the bar, with a static position on the part (repo:RD-291)
+     × should keep the bar's background and draw the divider across the bar, with a scrollable bar and the page's own box… (repo:RD-291)
+     × should draw a scrollable bar beside the page's own box on the part as without that box (repo:RD-291)
+     × should draw the divider right below the indicator at every position, zoom 0.5, layout scrollable (repo:RD-291)
+     × should draw the divider right below the indicator at every position, zoom 0.9, layout scrollable (repo:RD-291)
+      Tests  5 failed | 29 passed | 96 skipped (130)
+
+## chromium: the image past the right end only
+     × should keep the bar's background and draw the divider across the bar, with a scrollable bar right to left (repo:RD-291)
+      Tests  1 failed | 33 passed | 96 skipped (130)
+
+## chromium: the bar positioned with relative, without contain
+     × should keep the bar's background and draw the divider across the bar, with a static position on the part (repo:RD-291)
+      Tests  1 failed | 33 passed | 96 skipped (130)
+
+## chromium: the line on ::after
+     × should keep the bar's background and draw the divider across the bar, with a scrollable bar and the page's own box… (repo:RD-291)
+     × should draw a scrollable bar beside the page's own box on the part as without that box (repo:RD-291)
+      Tests  2 failed | 32 passed | 96 skipped (130)
+
+## chromium: the border without the divider's thickness as the box's size
+     × should draw the divider right below the indicator at every position, zoom 1.25, layout undefined (repo:RD-291)
+     × should draw the divider right below the indicator at every position, zoom 1.25, layout scrollable (repo:RD-291)
+      Tests  2 failed | 32 passed | 96 skipped (130)
+
+## chromium: the box's size without the border
+     × should draw the divider right below the indicator at every position, zoom 0.5, layout scrollable (repo:RD-291)
+     × should draw the divider right below the indicator at every position, zoom 0.9, layout scrollable (repo:RD-291)
+      Tests  2 failed | 32 passed | 96 skipped (130)
+
+## chromium: the box takes presses
+      Tests  8 failed | 26 passed | 96 skipped (130)
+
+## firefox: unmutated
+      Tests  34 passed | 96 skipped (130)
+
+## firefox: the sheet of c20e5577d
+     × should keep the bar's background and draw the divider across the bar, with a static position on the part (repo:RD-291)
+     × should keep the bar's background and draw the divider across the bar, with a scrollable bar and the page's own box… (repo:RD-291)
+     × should draw a scrollable bar beside the page's own box on the part as without that box (repo:RD-291)
+     × should draw the divider right below the indicator at every position, zoom 0.5, layout undefined (repo:RD-291)
+     × should draw the divider right below the indicator at every position, zoom 0.5, layout scrollable (repo:RD-291)
+     × should draw the divider right below the indicator at every position, zoom 0.9, layout undefined (repo:RD-291)
+     × should draw the divider right below the indicator at every position, zoom 0.9, layout scrollable (repo:RD-291)
+      Tests  7 failed | 27 passed | 96 skipped (130)
+
+## firefox: the image past the right end only
+     × should keep the bar's background and draw the divider across the bar, with a scrollable bar right to left (repo:RD-291)
+      Tests  1 failed | 33 passed | 96 skipped (130)
+
+## firefox: the bar positioned with relative, without contain
+     × should keep the bar's background and draw the divider across the bar, with a static position on the part (repo:RD-291)
+      Tests  1 failed | 33 passed | 96 skipped (130)
+
+## firefox: the line on ::after
+     × should keep the bar's background and draw the divider across the bar, with a scrollable bar and the page's own box… (repo:RD-291)
+     × should draw a scrollable bar beside the page's own box on the part as without that box (repo:RD-291)
+      Tests  2 failed | 32 passed | 96 skipped (130)
+
+## firefox: the border without the divider's thickness as the box's size
+     × should draw the divider right below the indicator at every position, zoom 1.25, layout undefined (repo:RD-291)
+     × should draw the divider right below the indicator at every position, zoom 1.25, layout scrollable (repo:RD-291)
+      Tests  2 failed | 32 passed | 96 skipped (130)
+
+## firefox: the box's size without the border
+     × should draw the divider right below the indicator at every position, zoom 0.5, layout undefined (repo:RD-291)
+     × should draw the divider right below the indicator at every position, zoom 0.5, layout scrollable (repo:RD-291)
+     × should draw the divider right below the indicator at every position, zoom 0.9, layout undefined (repo:RD-291)
+     × should draw the divider right below the indicator at every position, zoom 0.9, layout scrollable (repo:RD-291)
+      Tests  4 failed | 30 passed | 96 skipped (130)
+
+## firefox: the box takes presses
+       × should click the tab above the divider, and none below the bar, variant undefined, layout undefined (repo:RD-291)
+       × should click the tab above the divider, and none below the bar, variant undefined, layout scrollable (repo:RD-291)
+       × should click the tab above the divider, and none below the bar, variant secondary, layout undefined (repo:RD-291)
+       × should click the tab above the divider, and none below the bar, variant secondary, layout scrollable (repo:RD-291)
+      Tests  8 failed | 26 passed | 96 skipped (130)

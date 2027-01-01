@@ -30,6 +30,37 @@
     cursor: default;
   }
 
+  /*
+   * The deprecated tokens that a table leaves out, in as many columns as have
+   * room for most of the names, up to two. A name that is wider breaks, and its
+   * next lines are indented.
+   */
+  .deprecated-tokens {
+    margin-block: 8px 24px;
+    font-size: var(--md-sys-typescale-body-medium-size);
+    line-height: var(--md-sys-typescale-body-medium-line-height);
+
+    summary {
+      padding: 8px 12px;
+      cursor: default;
+    }
+
+    ul {
+      columns: 2 22rem;
+      column-gap: 32px;
+      margin: 0;
+      padding-inline: 28px 12px;
+      list-style: none;
+    }
+
+    li {
+      padding-block: 4px;
+      padding-inline-start: 16px;
+      text-indent: -16px;
+      break-inside: avoid;
+    }
+  }
+
   /* A tab's section heading, with the tab's official page beside it. */
   .tab-heading {
     display: flex;
@@ -201,6 +232,16 @@
   }
 }
 
+/*
+ * The part of a token's name that is the name of its table's set. Its contrast
+ * with the surface is about 4.25:1 in the light scheme, under the 4.5:1 of other
+ * text, because a darker color is hard to tell from the rest of the name
+ * (`repo:RD-289` property 2).
+ */
+.token-set-part {
+  color: var(--md-sys-color-outline);
+}
+
 /* A token's copy button, on a spec page and a component page, with the state layer and focus ring of the
  * design's States board (`repo:RD-110` property 5). */
 .copy-token {
@@ -284,7 +325,7 @@
   .spec-page {
     grid-template-columns: 240px minmax(0, 1fr);
     /* The tree spans the rows, and the last takes what it adds. */
-    grid-template-rows: repeat(5, auto) 1fr;
+    grid-template-rows: repeat(6, auto) 1fr;
   }
 
   .spec-page > * {
@@ -297,7 +338,46 @@
     align-self: start;
   }
 
-  /* The tree is a column of its own: its disclosure's content always shows. */
+  /*
+   * The tree is a column of its own: its disclosure's content always shows, and
+   * it stays where the page's content starts, under the top app bar and `main`'s
+   * padding. It ends inside the window, and its list scrolls under the field.
+   */
+  .spec-tree {
+    --tree-start: calc(var(--site-top-bar-height) + 24px);
+
+    position: sticky;
+    inset-block-start: var(--tree-start);
+
+    > nav {
+      display: flex;
+      flex-direction: column;
+      max-block-size: calc(100dvh - var(--tree-start));
+    }
+
+    .tree-filter {
+      flex: none;
+      margin-block-start: 0;
+    }
+
+    .tree-list {
+      min-block-size: 0;
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      /*
+       * The height of an item: Firefox doesn't scroll to a focused link that is
+       * partly in view.
+       */
+      scroll-padding-block: 40px;
+      scrollbar-width: thin;
+    }
+
+    /* The list clips what is outside it, so the indicator is inside the link. */
+    .tree-list :is(a, summary):focus-visible {
+      outline-offset: -3px;
+    }
+  }
+
   .spec-tree > summary {
     display: none;
   }
@@ -360,8 +440,6 @@
 /* The page tree */
 
 .spec-tree {
-  margin-block-end: 16px;
-
   > summary {
     padding: 12px 16px;
     border-radius: 28px;
@@ -399,6 +477,36 @@
     color: var(--md-sys-color-on-secondary-container);
     font-weight: var(--md-sys-typescale-title-small-weight);
   }
+
+  /*
+   * The current page's sections, on a line under its link. The section being
+   * read has a thicker part of the line and a heavier text, and not only a
+   * color.
+   */
+  .tree-sections {
+    margin-block: 4px 8px;
+    margin-inline-start: 40px;
+    border-inline-start: 1px solid var(--md-sys-color-outline-variant);
+
+    a {
+      margin-inline-start: -2px;
+      padding: 6px 16px;
+      border-inline-start: 3px solid transparent;
+      border-start-start-radius: 0;
+      border-end-start-radius: 0;
+    }
+
+    [aria-current='true'] {
+      border-inline-start-color: var(--md-sys-color-primary);
+      color: var(--md-sys-color-primary);
+      font-weight: var(--md-sys-typescale-title-small-weight);
+    }
+  }
+}
+
+/* The Markdown view has none of the headings that the sections lead to. */
+.spec-page:has(.spec-article[hidden]) .tree-sections {
+  display: none;
 }
 
 .tree-filter {
@@ -434,6 +542,67 @@
 
   li > a {
     padding-inline-start: 16px;
+  }
+}
+
+/* It takes no place in the page's columns, and has `main`'s padding above it. */
+.page-start {
+  position: absolute;
+  scroll-margin-block-start: 24px;
+}
+
+/*
+ * The button to the top, under 840px, where the tree is a closed disclosure
+ * above the article. The page's script shows it while the disclosure isn't in
+ * view, and without scripts it is always shown.
+ */
+.to-top {
+  display: none;
+}
+
+@media screen and (width < 840px) {
+  .to-top:not([hidden]) {
+    display: contents;
+  }
+}
+
+@media screen and (width < 840px) and (scripting: none) {
+  .to-top {
+    display: contents;
+  }
+}
+
+@media (width < 840px) {
+  .spec-page {
+    /* The button's end, above the navigation bar where there is one. */
+    --to-top-end: 16px;
+  }
+
+  .to-top::part(impl) {
+    position: fixed;
+    inset-block-end: var(--to-top-end);
+    inset-inline-end: 16px;
+    z-index: 1;
+  }
+
+  .spec-tree {
+    margin-block-end: 16px;
+  }
+
+  /* A message lies above the button's 40px, and 16px from it. */
+  .spec-page > .copy-status::part(impl) {
+    inset-block-end: calc(var(--to-top-end) + 56px);
+  }
+
+  /* At the page's end, the button lies in this room, and covers no link. */
+  .spec-page + footer {
+    margin-block-end: 72px;
+  }
+}
+
+@media (width < 600px) {
+  .spec-page {
+    --to-top-end: calc(var(--site-navigation-bar-height) + 16px);
   }
 }
 
@@ -556,6 +725,10 @@
     margin-block-end: 0;
     font-size: var(--md-sys-typescale-label-medium-size);
   }
+}
+
+.spec-facts a {
+  color: var(--md-sys-color-primary);
 }
 
 .spec-facts {

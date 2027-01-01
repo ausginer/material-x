@@ -1,0 +1,121 @@
+Back after presses on the button to the top, at ec4be609d, 2027-01-01. Buttons at 390x844 on the built site. Each position is
+scrollY and the address's fragment. Each image is answered with one of its size in the first two parts, and refused in the third.
+
+1. The address names a section (probes/recheck-section-press.ts.txt)
+
+chromium 158.0.8127.18 images answered
+  no fragment                    script  at 0 | read on to 3500 | press 0#page-start | Back 3500 | then at 4200 | press, Back 4200
+  no fragment                    wheel   at 0 | read on to 3500 | press 0#page-start | Back 3500 | then at 4200 | press, Back 4200
+  no fragment                    keys    at 0 | read on to 4046 | press 0#page-start | Back 4046 | then at 4746 | press, Back 4746
+  opened at #specs               script  at 3987#specs | read on to 5487#specs | press 0#page-start | Back 3987#specs | then at 4687#specs | press, Back 4687#specs
+  opened at #specs               wheel   at 3987#specs | read on to 5487#specs | press 0#page-start | Back 3987#specs | then at 4687#specs | press, Back 4687#specs
+  opened at #specs               keys    at 3987#specs | read on to 6033#specs | press 0#page-start | Back 3987#specs | then at 4687#specs | press, Back 4687#specs
+  a press on the section's link  script  at 5734#specs | read on to 7234#specs | press 0#page-start | Back 5734#specs | then at 6434#specs | press, Back 6434#specs
+  a press on the section's link  wheel   at 5734#specs | read on to 7234#specs | press 0#page-start | Back 5734#specs | then at 6434#specs | press, Back 6434#specs
+  a press on the section's link  keys    at 5734#specs | read on to 7780#specs | press 0#page-start | Back 5734#specs | then at 6434#specs | press, Back 6434#specs
+firefox 159.0 images answered
+  no fragment                    script  at 0 | read on to 3500 | press 0#page-start | Back 3500 | then at 4200 | press, Back 4200
+  no fragment                    wheel   at 0 | read on to 3500 | press 0#page-start | Back 3500 | then at 4200 | press, Back 4200
+  no fragment                    keys    at 0 | read on to 4214 | press 0#page-start | Back 4214 | then at 4914 | press, Back 4914
+  opened at #specs               script  at 3903#specs | read on to 5403#specs | press 0#page-start | Back 5403#specs | then at 6103#specs | press, Back 6103#specs
+  opened at #specs               wheel   at 3903#specs | read on to 5403#specs | press 0#page-start | Back 5403#specs | then at 6103#specs | press, Back 6103#specs
+  opened at #specs               keys    at 3903#specs | read on to 6117#specs | press 0#page-start | Back 6117#specs | then at 6817#specs | press, Back 6817#specs
+  a press on the section's link  script  at 5651#specs | read on to 7151#specs | press 0#page-start | Back 7151#specs | then at 7851#specs | press, Back 7851#specs
+  a press on the section's link  wheel   at 5651#specs | read on to 7151#specs | press 0#page-start | Back 7151#specs | then at 7851#specs | press, Back 7851#specs
+  a press on the section's link  keys    at 5651#specs | read on to 7865#specs | press 0#page-start | Back 7865#specs | then at 8565#specs | press, Back 8565#specs
+webkit 27.2 images answered
+  no fragment                    script  at 0 | read on to 3500 | press 0#page-start | Back 3500 | then at 4200 | press, Back 4200
+  no fragment                    wheel   at 0 | read on to 3500 | press 0#page-start | Back 3500 | then at 4200 | press, Back 4200
+  no fragment                    keys    at 0 | read on to 4025 | press 0#page-start | Back 4025 | then at 4725 | press, Back 4725
+  opened at #specs               script  at 3987#specs | read on to 5487#specs | press 0#page-start | Back 5487#specs | then at 6187#specs | press, Back 6187#specs
+  opened at #specs               wheel   at 3987#specs | read on to 5487#specs | press 0#page-start | Back 5487#specs | then at 6187#specs | press, Back 6187#specs
+  opened at #specs               keys    at 3987#specs | read on to 6012#specs | press 0#page-start | Back 6012#specs | then at 6712#specs | press, Back 6712#specs
+  a press on the section's link  script  at 5734#specs | read on to 7234#specs | press 0#page-start | Back 7234#specs | then at 7934#specs | press, Back 7934#specs
+  a press on the section's link  wheel   at 5734#specs | read on to 7234#specs | press 0#page-start | Back 7234#specs | then at 7934#specs | press, Back 7934#specs
+  a press on the section's link  keys    at 5734#specs | read on to 7759#specs | press 0#page-start | Back 7759#specs | then at 8459#specs | press, Back 8459#specs
+
+The same with the link alone, without the repair's listener (mutation 11d), in Chromium: each line is the same as above.
+In Firefox and WebKit, each Back with the link alone returns to the place of the press too.
+
+2. Other cases (probes/recheck-back-cases.ts.txt)
+
+chromium 158.0.8127.18
+  three presses, Back x3, Forward x3     Back 7000 | Back 5000 | Back 3000 | Forward 5000 | Forward 7000 | Forward 0#page-start
+  press, Back, press, Back               Back 5000 | Back 6000 | Back 3000
+  a query string is kept                 0?a=1#page-start | Back 3000?a=1
+  a section's link between two presses   at 3987#specs | moved 4487#specs | Back 3987#specs | Back 0#page-start | Back 3000
+  Markdown view                          Back 5000 | Back 3000
+  wheel, and a press at once             pressed at 3000 | pressed at 5000 | Back 5000 | Back 3000
+  touch                                  0#page-start | Back 5000 | Back 3000
+  leave to the next page and return      Back 4000#page-start | Back 5000 | Back 3000
+  reload after two presses               0#page-start | Back 5000 | Back 3000
+  Ctrl+click at the button address       tabs +1 | 5000 | Back 3000
+firefox 159.0
+  three presses, Back x3, Forward x3     Back 7000 | Back 5000 | Back 3000 | Forward 5000 | Forward 7000 | Forward 0#page-start
+  press, Back, press, Back               Back 5000 | Back 6000 | Back 3000
+  a query string is kept                 0?a=1#page-start | Back 3000?a=1
+  a section's link between two presses   at 3903#specs | moved 4403#specs | Back 4403#specs | Back 0#page-start | Back 3000
+  Markdown view                          Back 5000 | Back 3000
+  wheel, and a press at once             pressed at 3000 | pressed at 5000 | Back 5000 | Back 3000
+  touch                                  0#page-start | Back 5000 | Back 3000
+  leave to the next page and return      Back 4000#page-start | Back 5000 | Back 3000
+  reload after two presses               0#page-start | Back 5000 | Back 3000
+  Ctrl+click at the button address       tabs +1 | 5000 | Back 3000
+webkit 27.2
+  three presses, Back x3, Forward x3     Back 7000 | Back 5000 | Back 3000 | Forward 5000 | Forward 7000 | Forward 0#page-start
+  press, Back, press, Back               Back 5000 | Back 6000 | Back 3000
+  a query string is kept                 0?a=1#page-start | Back 3000?a=1
+  a section's link between two presses   at 3987#specs | moved 4487#specs | Back 4487#specs | Back 0#page-start | Back 3000
+  Markdown view                          Back 5000 | Back 3000
+  wheel, and a press at once             pressed at 3000 | pressed at 4998 | Back 4998 | Back 3000
+  touch                                  0#page-start | Back 5000 | Back 3000
+  leave to the next page and return      Back 4000#page-start | Back 5000 | Back 3000
+  reload after two presses               0#page-start | Back 5000 | Back 3000
+  Ctrl+click at the button address       tabs +1 | 5000 | Back 3000
+
+3. Two ways back, on the site and on a plain page with no script (probes/recheck-back-means.ts.txt). Back is read after 30, 230 and 1030 ms.
+
+chromium 158.0.8127.18 new headless
+  site   address without fragment   goBack          from 0, read on to 1500, Back 1500, 1500, 1500
+  site   address without fragment   history.back()  from 0, read on to 1500, Back 1500, 1500, 1500
+  site   address #overview          goBack          from 2859#overview, read on to 4359#overview, Back 2859#overview, 2859#overview, 2859#overview
+  site   address #overview          history.back()  from 2859#overview, read on to 4359#overview, Back 2859#overview, 2859#overview, 2859#overview
+  site   address #specs             goBack          from 5734#specs, read on to 7234#specs, Back 5734#specs, 5734#specs, 5734#specs
+  site   address #specs             history.back()  from 5734#specs, read on to 7234#specs, Back 5734#specs, 5734#specs, 5734#specs
+  plain  address without fragment   goBack          from 0, read on to 1500, Back 1500, 1500, 1500
+  plain  address without fragment   history.back()  from 0, read on to 1500, Back 1500, 1500, 1500
+  plain  address #specs             goBack          from 3062#specs, read on to 4562#specs, Back 3062#specs, 3062#specs, 3062#specs
+  plain  address #specs             history.back()  from 3062#specs, read on to 4562#specs, Back 3062#specs, 3062#specs, 3062#specs
+chromium 158.0.8127.18 
+  site   address without fragment   goBack          from 0, read on to 1500, Back 1500, 1500, 1500
+  site   address without fragment   history.back()  from 0, read on to 1500, Back 1500, 1500, 1500
+  site   address #overview          goBack          from 2859#overview, read on to 4359#overview, Back 2859#overview, 2859#overview, 2859#overview
+  site   address #overview          history.back()  from 2859#overview, read on to 4359#overview, Back 2859#overview, 2859#overview, 2859#overview
+  site   address #specs             goBack          from 5710#specs, read on to 7210#specs, Back 5710#specs, 5710#specs, 5710#specs
+  site   address #specs             history.back()  from 5710#specs, read on to 7210#specs, Back 5710#specs, 5710#specs, 5710#specs
+  plain  address without fragment   goBack          from 0, read on to 1500, Back 1500, 1500, 1500
+  plain  address without fragment   history.back()  from 0, read on to 1500, Back 1500, 1500, 1500
+  plain  address #specs             goBack          from 3062#specs, read on to 4562#specs, Back 3062#specs, 3062#specs, 3062#specs
+  plain  address #specs             history.back()  from 3062#specs, read on to 4562#specs, Back 3062#specs, 3062#specs, 3062#specs
+firefox 159.0 
+  site   address without fragment   goBack          from 0, read on to 1500, Back 1500, 1500, 1500
+  site   address without fragment   history.back()  from 0, read on to 1500, Back 1500, 1500, 1500
+  site   address #overview          goBack          from 2766#overview, read on to 4266#overview, Back 4266#overview, 4266#overview, 4266#overview
+  site   address #overview          history.back()  from 2766#overview, read on to 4266#overview, Back 4266#overview, 4266#overview, 4266#overview
+  site   address #specs             goBack          from 5651#specs, read on to 7151#specs, Back 7151#specs, 7151#specs, 7151#specs
+  site   address #specs             history.back()  from 5651#specs, read on to 7151#specs, Back 7151#specs, 7151#specs, 7151#specs
+  plain  address without fragment   goBack          from 0, read on to 1500, Back 1500, 1500, 1500
+  plain  address without fragment   history.back()  from 0, read on to 1500, Back 1500, 1500, 1500
+  plain  address #specs             goBack          from 3065#specs, read on to 4565#specs, Back 4565#specs, 4565#specs, 4565#specs
+  plain  address #specs             history.back()  from 3065#specs, read on to 4565#specs, Back 4565#specs, 4565#specs, 4565#specs
+webkit 27.2 
+  site   address without fragment   goBack          from 0, read on to 1500, Back 1500, 1500, 1500
+  site   address without fragment   history.back()  from 0, read on to 1500, Back 1500, 1500, 1500
+  site   address #overview          goBack          from 2860#overview, read on to 4360#overview, Back 4360#overview, 4360#overview, 4360#overview
+  site   address #overview          history.back()  from 2860#overview, read on to 4360#overview, Back 4360#overview, 4360#overview, 4360#overview
+  site   address #specs             goBack          from 4952#specs, read on to 6452#specs, Back 6452#specs, 6452#specs, 6452#specs
+  site   address #specs             history.back()  from 4952#specs, read on to 6452#specs, Back 6452#specs, 6452#specs, 6452#specs
+  plain  address without fragment   goBack          from 0, read on to 1500, Back 1500, 1500, 1500
+  plain  address without fragment   history.back()  from 0, read on to 1500, Back 1500, 1500, 1500
+  plain  address #specs             goBack          from 3065#specs, read on to 4565#specs, Back 4565#specs, 4565#specs, 4565#specs
+  plain  address #specs             history.back()  from 3065#specs, read on to 4565#specs, Back 4565#specs, 4565#specs, 4565#specs

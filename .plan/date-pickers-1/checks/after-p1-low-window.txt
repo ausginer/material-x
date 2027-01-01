@@ -1,0 +1,141 @@
+chromium 158.0.8127.18
+871x361 en-US, as P1: dialog 360x361, content 504, day 48.0x48.0, days in the window 15/31, cancel true, ok true, SCROLLS
+871x361 de, as P1: dialog 360x361, content 504, day 48.0x48.0, days in the window 16/31, cancel true, ok true, SCROLLS
+871x361 fa, as P1: dialog 360x361, content 504, day 48.0x48.0, days in the window 20/31, cancel true, ok true, SCROLLS
+865x303 en-US, as P1: dialog 360x303, content 504, day 48.0x48.0, days in the window 1/31, cancel true, ok true, SCROLLS
+865x303 de, as P1: dialog 360x303, content 504, day 48.0x48.0, days in the window 2/31, cancel true, ok true, SCROLLS
+865x303 fa, as P1: dialog 360x303, content 504, day 48.0x48.0, days in the window 6/31, cancel true, ok true, SCROLLS
+640x293 en-US, as P1: dialog 360x293, content 504, day 48.0x48.0, days in the window 1/31, cancel true, ok true, SCROLLS
+640x293 de, as P1: dialog 360x293, content 504, day 48.0x48.0, days in the window 2/31, cancel true, ok true, SCROLLS
+640x293 fa, as P1: dialog 360x293, content 504, day 48.0x48.0, days in the window 6/31, cancel true, ok true, SCROLLS
+568x320 en-US, as P1: dialog 360x320, content 504, day 48.0x48.0, days in the window 8/31, cancel true, ok true, SCROLLS
+568x320 de, as P1: dialog 360x320, content 504, day 48.0x48.0, days in the window 9/31, cancel true, ok true, SCROLLS
+568x320 fa, as P1: dialog 360x320, content 504, day 48.0x48.0, days in the window 13/31, cancel true, ok true, SCROLLS
+871x361 en-US, header beside, days of 48px: dialog 560x361, content 384, day 48.0x48.0, days in the window 29/31, cancel true, ok true, SCROLLS
+871x361 de, header beside, days of 48px: dialog 560x361, content 384, day 48.0x48.0, days in the window 30/31, cancel true, ok true, SCROLLS
+871x361 fa, header beside, days of 48px: dialog 560x361, content 384, day 48.0x48.0, days in the window 31/31, cancel true, ok true, SCROLLS
+865x303 en-US, header beside, days of 48px: dialog 560x303, content 384, day 48.0x48.0, days in the window 22/31, cancel true, ok true, SCROLLS
+865x303 de, header beside, days of 48px: dialog 560x303, content 384, day 48.0x48.0, days in the window 23/31, cancel true, ok true, SCROLLS
+865x303 fa, header beside, days of 48px: dialog 560x303, content 384, day 48.0x48.0, days in the window 27/31, cancel true, ok true, SCROLLS
+640x293 en-US, header beside, days of 48px: dialog 560x293, content 384, day 48.0x48.0, days in the window 22/31, cancel true, ok true, SCROLLS
+640x293 de, header beside, days of 48px: dialog 560x293, content 384, day 48.0x48.0, days in the window 23/31, cancel true, ok true, SCROLLS
+640x293 fa, header beside, days of 48px: dialog 560x293, content 384, day 48.0x48.0, days in the window 27/31, cancel true, ok true, SCROLLS
+568x320 en-US, header beside, days of 48px: dialog 560x320, content 384, day 48.0x48.0, days in the window 22/31, cancel true, ok true, SCROLLS
+568x320 de, header beside, days of 48px: dialog 560x320, content 384, day 48.0x48.0, days in the window 23/31, cancel true, ok true, SCROLLS
+568x320 fa, header beside, days of 48px: dialog 560x320, content 384, day 48.0x48.0, days in the window 27/31, cancel true, ok true, SCROLLS
+871x361 en-US, header beside, days of 32 to 48px: dialog 560x353, content 353, day 48.0x43.6, days in the window 31/31, cancel true, ok true, fits
+871x361 de, header beside, days of 32 to 48px: dialog 560x353, content 353, day 48.0x43.6, days in the window 31/31, cancel true, ok true, fits
+871x361 fa, header beside, days of 32 to 48px: dialog 560x353, content 353, day 48.0x43.6, days in the window 31/31, cancel true, ok true, fits
+865x303 en-US, header beside, days of 32 to 48px: dialog 560x295, content 295, day 48.0x35.3, days in the window 31/31, cancel true, ok true, fits
+865x303 de, header beside, days of 32 to 48px: dialog 560x295, content 295, day 48.0x35.3, days in the window 31/31, cancel true, ok true, fits
+865x303 fa, header beside, days of 32 to 48px: dialog 560x295, content 295, day 48.0x35.3, days in the window 31/31, cancel true, ok true, fits
+640x293 en-US, header beside, days of 32 to 48px: dialog 560x285, content 285, day 48.0x33.8, days in the window 31/31, cancel true, ok true, fits
+640x293 de, header beside, days of 32 to 48px: dialog 560x285, content 285, day 48.0x33.8, days in the window 31/31, cancel true, ok true, fits
+640x293 fa, header beside, days of 32 to 48px: dialog 560x285, content 285, day 48.0x33.8, days in the window 31/31, cancel true, ok true, fits
+568x320 en-US, header beside, days of 32 to 48px: dialog 560x312, content 312, day 48.0x37.7, days in the window 31/31, cancel true, ok true, fits
+568x320 de, header beside, days of 32 to 48px: dialog 560x312, content 312, day 48.0x37.7, days in the window 31/31, cancel true, ok true, fits
+568x320 fa, header beside, days of 32 to 48px: dialog 560x312, content 312, day 48.0x37.7, days in the window 31/31, cancel true, ok true, fits
+firefox 159.0
+871x361 en-US, as P1: dialog 360x361, content 504, day 48.0x48.0, days in the window 15/31, cancel true, ok true, SCROLLS
+871x361 de, as P1: dialog 360x361, content 504, day 48.0x48.0, days in the window 16/31, cancel true, ok true, SCROLLS
+871x361 fa, as P1: dialog 360x361, content 504, day 48.0x48.0, days in the window 20/31, cancel true, ok true, SCROLLS
+865x303 en-US, as P1: dialog 360x303, content 504, day 48.0x48.0, days in the window 1/31, cancel true, ok true, SCROLLS
+865x303 de, as P1: dialog 360x303, content 504, day 48.0x48.0, days in the window 2/31, cancel true, ok true, SCROLLS
+865x303 fa, as P1: dialog 360x303, content 504, day 48.0x48.0, days in the window 6/31, cancel true, ok true, SCROLLS
+640x293 en-US, as P1: dialog 360x293, content 504, day 48.0x48.0, days in the window 1/31, cancel true, ok true, SCROLLS
+640x293 de, as P1: dialog 360x293, content 504, day 48.0x48.0, days in the window 2/31, cancel true, ok true, SCROLLS
+640x293 fa, as P1: dialog 360x293, content 504, day 48.0x48.0, days in the window 6/31, cancel true, ok true, SCROLLS
+568x320 en-US, as P1: dialog 360x320, content 504, day 48.0x48.0, days in the window 8/31, cancel true, ok true, SCROLLS
+568x320 de, as P1: dialog 360x320, content 504, day 48.0x48.0, days in the window 9/31, cancel true, ok true, SCROLLS
+568x320 fa, as P1: dialog 360x320, content 504, day 48.0x48.0, days in the window 13/31, cancel true, ok true, SCROLLS
+871x361 en-US, header beside, days of 48px: dialog 560x361, content 384, day 48.0x48.0, days in the window 29/31, cancel true, ok true, SCROLLS
+871x361 de, header beside, days of 48px: dialog 560x361, content 384, day 48.0x48.0, days in the window 30/31, cancel true, ok true, SCROLLS
+871x361 fa, header beside, days of 48px: dialog 560x361, content 384, day 48.0x48.0, days in the window 31/31, cancel true, ok true, SCROLLS
+865x303 en-US, header beside, days of 48px: dialog 560x303, content 384, day 48.0x48.0, days in the window 22/31, cancel true, ok true, SCROLLS
+865x303 de, header beside, days of 48px: dialog 560x303, content 384, day 48.0x48.0, days in the window 23/31, cancel true, ok true, SCROLLS
+865x303 fa, header beside, days of 48px: dialog 560x303, content 384, day 48.0x48.0, days in the window 27/31, cancel true, ok true, SCROLLS
+640x293 en-US, header beside, days of 48px: dialog 560x293, content 384, day 48.0x48.0, days in the window 22/31, cancel true, ok true, SCROLLS
+640x293 de, header beside, days of 48px: dialog 560x293, content 384, day 48.0x48.0, days in the window 23/31, cancel true, ok true, SCROLLS
+640x293 fa, header beside, days of 48px: dialog 560x293, content 384, day 48.0x48.0, days in the window 27/31, cancel true, ok true, SCROLLS
+568x320 en-US, header beside, days of 48px: dialog 560x320, content 384, day 48.0x48.0, days in the window 22/31, cancel true, ok true, SCROLLS
+568x320 de, header beside, days of 48px: dialog 560x320, content 384, day 48.0x48.0, days in the window 23/31, cancel true, ok true, SCROLLS
+568x320 fa, header beside, days of 48px: dialog 560x320, content 384, day 48.0x48.0, days in the window 27/31, cancel true, ok true, SCROLLS
+871x361 en-US, header beside, days of 32 to 48px: dialog 560x353, content 353, day 48.0x43.6, days in the window 31/31, cancel true, ok true, fits
+871x361 de, header beside, days of 32 to 48px: dialog 560x353, content 353, day 48.0x43.6, days in the window 31/31, cancel true, ok true, fits
+871x361 fa, header beside, days of 32 to 48px: dialog 560x353, content 353, day 48.0x43.6, days in the window 31/31, cancel true, ok true, fits
+865x303 en-US, header beside, days of 32 to 48px: dialog 560x295, content 295, day 48.0x35.3, days in the window 31/31, cancel true, ok true, fits
+865x303 de, header beside, days of 32 to 48px: dialog 560x295, content 295, day 48.0x35.3, days in the window 31/31, cancel true, ok true, fits
+865x303 fa, header beside, days of 32 to 48px: dialog 560x295, content 295, day 48.0x35.3, days in the window 31/31, cancel true, ok true, fits
+640x293 en-US, header beside, days of 32 to 48px: dialog 560x285, content 285, day 48.0x33.8, days in the window 31/31, cancel true, ok true, fits
+640x293 de, header beside, days of 32 to 48px: dialog 560x285, content 285, day 48.0x33.8, days in the window 31/31, cancel true, ok true, fits
+640x293 fa, header beside, days of 32 to 48px: dialog 560x285, content 285, day 48.0x33.8, days in the window 31/31, cancel true, ok true, fits
+568x320 en-US, header beside, days of 32 to 48px: dialog 560x312, content 312, day 48.0x37.7, days in the window 31/31, cancel true, ok true, fits
+568x320 de, header beside, days of 32 to 48px: dialog 560x312, content 312, day 48.0x37.7, days in the window 31/31, cancel true, ok true, fits
+568x320 fa, header beside, days of 32 to 48px: dialog 560x312, content 312, day 48.0x37.7, days in the window 31/31, cancel true, ok true, fits
+webkit 27.2
+871x361 en-US, as P1: dialog 360x361, content 504, day 48.0x48.0, days in the window 15/31, cancel true, ok true, SCROLLS
+871x361 de, as P1: dialog 360x361, content 504, day 48.0x48.0, days in the window 16/31, cancel true, ok true, SCROLLS
+871x361 fa, as P1: dialog 360x361, content 504, day 48.0x48.0, days in the window 20/31, cancel true, ok true, SCROLLS
+865x303 en-US, as P1: dialog 360x303, content 504, day 48.0x48.0, days in the window 1/31, cancel true, ok true, SCROLLS
+865x303 de, as P1: dialog 360x303, content 504, day 48.0x48.0, days in the window 2/31, cancel true, ok true, SCROLLS
+865x303 fa, as P1: dialog 360x303, content 504, day 48.0x48.0, days in the window 6/31, cancel true, ok true, SCROLLS
+640x293 en-US, as P1: dialog 360x293, content 504, day 48.0x48.0, days in the window 1/31, cancel true, ok true, SCROLLS
+640x293 de, as P1: dialog 360x293, content 504, day 48.0x48.0, days in the window 2/31, cancel true, ok true, SCROLLS
+640x293 fa, as P1: dialog 360x293, content 504, day 48.0x48.0, days in the window 6/31, cancel true, ok true, SCROLLS
+568x320 en-US, as P1: dialog 360x320, content 504, day 48.0x48.0, days in the window 8/31, cancel true, ok true, SCROLLS
+568x320 de, as P1: dialog 360x320, content 504, day 48.0x48.0, days in the window 9/31, cancel true, ok true, SCROLLS
+568x320 fa, as P1: dialog 360x320, content 504, day 48.0x48.0, days in the window 13/31, cancel true, ok true, SCROLLS
+871x361 en-US, header beside, days of 48px: dialog 560x361, content 384, day 48.0x48.0, days in the window 29/31, cancel true, ok true, SCROLLS
+871x361 de, header beside, days of 48px: dialog 560x361, content 384, day 48.0x48.0, days in the window 30/31, cancel true, ok true, SCROLLS
+871x361 fa, header beside, days of 48px: dialog 560x361, content 384, day 48.0x48.0, days in the window 31/31, cancel true, ok true, SCROLLS
+865x303 en-US, header beside, days of 48px: dialog 560x303, content 384, day 48.0x48.0, days in the window 22/31, cancel true, ok true, SCROLLS
+865x303 de, header beside, days of 48px: dialog 560x303, content 384, day 48.0x48.0, days in the window 23/31, cancel true, ok true, SCROLLS
+865x303 fa, header beside, days of 48px: dialog 560x303, content 384, day 48.0x48.0, days in the window 27/31, cancel true, ok true, SCROLLS
+640x293 en-US, header beside, days of 48px: dialog 560x293, content 384, day 48.0x48.0, days in the window 22/31, cancel true, ok true, SCROLLS
+640x293 de, header beside, days of 48px: dialog 560x293, content 384, day 48.0x48.0, days in the window 23/31, cancel true, ok true, SCROLLS
+640x293 fa, header beside, days of 48px: dialog 560x293, content 384, day 48.0x48.0, days in the window 27/31, cancel true, ok true, SCROLLS
+568x320 en-US, header beside, days of 48px: dialog 560x320, content 384, day 48.0x48.0, days in the window 22/31, cancel true, ok true, SCROLLS
+568x320 de, header beside, days of 48px: dialog 560x320, content 384, day 48.0x48.0, days in the window 23/31, cancel true, ok true, SCROLLS
+568x320 fa, header beside, days of 48px: dialog 560x320, content 384, day 48.0x48.0, days in the window 27/31, cancel true, ok true, SCROLLS
+871x361 en-US, header beside, days of 32 to 48px: dialog 560x353, content 353, day 48.0x43.6, days in the window 31/31, cancel true, ok true, fits
+871x361 de, header beside, days of 32 to 48px: dialog 560x353, content 353, day 48.0x43.6, days in the window 31/31, cancel true, ok true, fits
+871x361 fa, header beside, days of 32 to 48px: dialog 560x353, content 353, day 48.0x43.6, days in the window 31/31, cancel true, ok true, fits
+865x303 en-US, header beside, days of 32 to 48px: dialog 560x295, content 295, day 48.0x35.3, days in the window 31/31, cancel true, ok true, fits
+865x303 de, header beside, days of 32 to 48px: dialog 560x295, content 295, day 48.0x35.3, days in the window 31/31, cancel true, ok true, fits
+865x303 fa, header beside, days of 32 to 48px: dialog 560x295, content 295, day 48.0x35.3, days in the window 31/31, cancel true, ok true, fits
+640x293 en-US, header beside, days of 32 to 48px: dialog 560x285, content 285, day 48.0x33.8, days in the window 31/31, cancel true, ok true, fits
+640x293 de, header beside, days of 32 to 48px: dialog 560x285, content 285, day 48.0x33.8, days in the window 31/31, cancel true, ok true, fits
+640x293 fa, header beside, days of 32 to 48px: dialog 560x285, content 285, day 48.0x33.8, days in the window 31/31, cancel true, ok true, fits
+568x320 en-US, header beside, days of 32 to 48px: dialog 560x312, content 312, day 48.0x37.7, days in the window 31/31, cancel true, ok true, fits
+568x320 de, header beside, days of 32 to 48px: dialog 560x312, content 312, day 48.0x37.7, days in the window 31/31, cancel true, ok true, fits
+568x320 fa, header beside, days of 32 to 48px: dialog 560x312, content 312, day 48.0x37.7, days in the window 31/31, cancel true, ok true, fits
+chromium 158.0.8127.18
+375x553 en-US, header above, days of 32 to 48px: dialog 360x553, content 553, day 48.0x46.4, days in the window 31/31, cancel true, ok true, fits
+375x553 de, header above, days of 32 to 48px: dialog 360x553, content 553, day 48.0x46.4, days in the window 31/31, cancel true, ok true, fits
+375x553 fa, header above, days of 32 to 48px: dialog 360x553, content 553, day 48.0x46.4, days in the window 31/31, cancel true, ok true, fits
+412x500 en-US, header above, days of 32 to 48px: dialog 360x500, content 500, day 48.0x38.8, days in the window 31/31, cancel true, ok true, fits
+412x500 de, header above, days of 32 to 48px: dialog 360x500, content 500, day 48.0x38.8, days in the window 31/31, cancel true, ok true, fits
+412x500 fa, header above, days of 32 to 48px: dialog 360x500, content 500, day 48.0x38.8, days in the window 31/31, cancel true, ok true, fits
+360x452 en-US, header above, days of 32 to 48px: dialog 360x452, content 452, day 48.0x32.0, days in the window 31/31, cancel true, ok true, fits
+360x452 de, header above, days of 32 to 48px: dialog 360x452, content 452, day 48.0x32.0, days in the window 31/31, cancel true, ok true, fits
+360x452 fa, header above, days of 32 to 48px: dialog 360x452, content 452, day 48.0x32.0, days in the window 31/31, cancel true, ok true, fits
+firefox 159.0
+375x553 en-US, header above, days of 32 to 48px: dialog 360x553, content 553, day 48.0x46.4, days in the window 31/31, cancel true, ok true, fits
+375x553 de, header above, days of 32 to 48px: dialog 360x553, content 553, day 48.0x46.4, days in the window 31/31, cancel true, ok true, fits
+375x553 fa, header above, days of 32 to 48px: dialog 360x553, content 553, day 48.0x46.4, days in the window 31/31, cancel true, ok true, fits
+412x500 en-US, header above, days of 32 to 48px: dialog 360x500, content 500, day 48.0x38.9, days in the window 31/31, cancel true, ok true, fits
+412x500 de, header above, days of 32 to 48px: dialog 360x500, content 500, day 48.0x38.9, days in the window 31/31, cancel true, ok true, fits
+412x500 fa, header above, days of 32 to 48px: dialog 360x500, content 500, day 48.0x38.9, days in the window 31/31, cancel true, ok true, fits
+360x452 en-US, header above, days of 32 to 48px: dialog 360x452, content 452, day 48.0x32.0, days in the window 31/31, cancel true, ok true, fits
+360x452 de, header above, days of 32 to 48px: dialog 360x452, content 452, day 48.0x32.0, days in the window 31/31, cancel true, ok true, fits
+360x452 fa, header above, days of 32 to 48px: dialog 360x452, content 452, day 48.0x32.0, days in the window 31/31, cancel true, ok true, fits
+webkit 27.2
+375x553 en-US, header above, days of 32 to 48px: dialog 360x553, content 553, day 48.0x46.4, days in the window 31/31, cancel true, ok true, fits
+375x553 de, header above, days of 32 to 48px: dialog 360x553, content 553, day 48.0x46.4, days in the window 31/31, cancel true, ok true, fits
+375x553 fa, header above, days of 32 to 48px: dialog 360x553, content 553, day 48.0x46.4, days in the window 31/31, cancel true, ok true, fits
+412x500 en-US, header above, days of 32 to 48px: dialog 360x500, content 500, day 48.0x38.8, days in the window 31/31, cancel true, ok true, fits
+412x500 de, header above, days of 32 to 48px: dialog 360x500, content 500, day 48.0x38.8, days in the window 31/31, cancel true, ok true, fits
+412x500 fa, header above, days of 32 to 48px: dialog 360x500, content 500, day 48.0x38.8, days in the window 31/31, cancel true, ok true, fits
+360x452 en-US, header above, days of 32 to 48px: dialog 360x452, content 452, day 48.0x32.0, days in the window 31/31, cancel true, ok true, fits
+360x452 de, header above, days of 32 to 48px: dialog 360x452, content 452, day 48.0x32.0, days in the window 31/31, cancel true, ok true, fits
+360x452 fa, header above, days of 32 to 48px: dialog 360x452, content 452, day 48.0x32.0, days in the window 31/31, cancel true, ok true, fits

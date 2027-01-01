@@ -2,22 +2,22 @@ import type { ContentEntry } from '../content.ts';
 
 const entry: ContentEntry = {
   summary:
-    'Chips help people enter information, make selections, filter content or start actions.',
+    'Chips help people enter information, make selections and filter content.',
   preview: `<mx-chip-set aria-label="Example">
   <mx-filter-chip selected>Images</mx-filter-chip>
   <mx-filter-chip>Videos</mx-filter-chip>
 </mx-chip-set>`,
   playground: {
-    subject: 'mx-assist-chip',
-    markup: `<mx-chip-set aria-label="Trip actions">
-  <mx-assist-chip>
+    subject: 'mx-filter-chip',
+    markup: `<mx-chip-set aria-label="Filter by type">
+  <mx-filter-chip>
     <mx-icon slot="icon" aria-hidden="true">event</mx-icon>
-    Add to calendar
-  </mx-assist-chip>
-  <mx-assist-chip>Get directions</mx-assist-chip>
+    Events
+  </mx-filter-chip>
+  <mx-filter-chip>Places</mx-filter-chip>
 </mx-chip-set>`,
   },
-  tokenSets: ['md.comp.assist-chip'],
+  tokenSets: ['md.comp.chips'],
   accessibility: [
     {
       icon: 'keyboard',

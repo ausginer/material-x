@@ -1,0 +1,22 @@
+The recheck of #1319 at 3b610c81f, 2026-12-30.
+
+The files, unmutated, one engine at a time, on a machine that other sessions used too. In packages/material-x:
+MX_TEST_ENGINES=<engine> aube exec just test tests/chip/chip-press.browser.test.ts tests/chip/chip-set.browser.test.ts
+  tests/chip/chip.browser.test.ts tests/chip/chip.spec.browser.test.ts tests/roving-children.browser.test.ts
+  tests/parent-child.browser.test.ts tests/parent-child-sequences.browser.test.ts tests/forwarded-children.browser.test.ts
+  tests/forwarded-slots.browser.test.ts tests/reduced-motion.browser.test.ts
+
+firefox   10 files passed, 894 rows passed, 16 skipped, 0 failed   521 s
+webkit    10 files passed, 884 rows passed, 26 skipped, 0 failed   212 s
+
+The same ten files at be13d813c (engines.txt) add up to 893 / 16 in Firefox and 883 / 26 in WebKit.
+
+Chromium is verify's, run 52848615552 on 3b610c81f, conclusion success:
+chromium        434 files passed, 18365 rows passed, 38 skipped, 0 failed
+site-chromium, static, docs, measurements, windows: pass. The Firefox and WebKit jobs are skipped in this run.
+
+The images: git diff c4a1b9a05 3b610c81f -- '*.png' lists three images under .plan/spec-rows-1/ and none of the chips'.
+
+The growth report, aube exec just jsdoc-growth 697e27ab6 3b610c81f, as the comments pass returned it:
+packages/material-x/src/chip/input-chip.ts | InputChip | 326 -> 327 words (+1) | growths in a row on main before it: 3, from 228 words
+packages/material-x/src/chip/styles/tokens.ts | filterElevatedTokens | 40 -> 65 words (+25) | no growth on main before it

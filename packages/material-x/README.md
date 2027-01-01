@@ -27,11 +27,10 @@ Project status: early-stage / pre-release.
 - `mx-carousel-button-item`
 - `mx-carousel-link-item`
 - `mx-checkbox`
-- `mx-assist-chip`
 - `mx-filter-chip`
 - `mx-input-chip`
-- `mx-suggestion-chip`
 - `mx-chip-set`
+- `mx-modal-date-picker`
 - `mx-dialog`
 - `mx-divider`
 - `mx-fab`

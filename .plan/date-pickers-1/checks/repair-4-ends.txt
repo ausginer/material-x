@@ -1,0 +1,272 @@
+One rule for the end of every scroll of the months, 2026-12-28, over 553153a41 of material-x/date-pickers-1.
+The final form is ../probes/repair-4/form.patch.txt. Earlier steps of it are named where a reading is theirs. The machine was busy with other sessions throughout.
+Each case opens a picker with 2025-08-17, acts, and reads each frame until the months have stood still. A try is bad when the calendar ends on another month than the act allows, 0.1px or more off its place, or with the class "free".
+A try reads: the day with the focus or the place of the years where the probe has it, then ok or BAD, the month that the header names, its distance from its place in pixels, the class, and the months in view one after another.
+
+## Step 1: every scroll is watched, with the tolerance of the present code, 0.01 of a month (3.6px). Chromium. Probes ../../reviews/date-pickers-1/probes/ends-3-stuck and ends-3-engines
+52 cases, 248 tries, 5 bad
+wheel 0.4, wheel down after 2 | ltr: 1/8 [["BAD","August 2025",1,"scrollends 3",[],"next: September 2025 0"]]
+wheel 0.4, wheel down after 2 | rtl: 1/8 [["BAD","August 2025",-1,"scrollends 3",[],"next: September 2025 0"]]
+wheel 0.4, wheel down after 5 | ltr: 1/8 [["BAD","August 2025",1,"scrollends 3",[],"next: September 2025 0"]]
+wheel 0.4, wheel down after 8 | ltr: 1/8 [["BAD","August 2025",1,"scrollends 3",[],"next: September 2025 0"]]
+wheel 0.4, wheel down after 8 | rtl: 1/8 [["BAD","August 2025",-1,"scrollends 3",[],"next: September 2025 0"]]
+
+## Step 2: the tolerance is 0.5px. Chromium. Probe ends-3-stuck
+10 cases, 80 tries, 0 bad
+
+## Step 2. Chromium. Probe ends-3-wide, with 2 tries for each case. The code of 553153a41 has a bad try in 79 of these 220 cases, of 4 tries each
+220 cases, 440 tries, 4 bad
+host not drawn for 300ms, after next | ltr: 2/2 [["BAD","September 2025",325,"",["August 2025+September 2025"]],["BAD","September 2025",325,"",["August 2025+September 2025"]]]
+host not drawn for 300ms, after next | rtl: 2/2 [["BAD","September 2025",-325,"",["August 2025+September 2025"]],["BAD","September 2025",-325,"",["August 2025+September 2025"]]]
+
+## Step 3: what a jump to a far month shows while the browser still ends a scroll. "none": the snapping stays on. "free": it is off until the jump has come to rest. "hidden": the container has overflow-x: hidden until then. Chromium. The browser ended its connection after 57 of 86 cases
+57 cases, 114 tries, 3 bad
+none wheel 0.4 value 1 | ltr: 0/2 [["Friday, March 5, 2027","ok","March 2027",0,"",["February 2027+March 2027","February 2027","February 2027+March 2027","March 2027"]],["Friday, March 5, 2027","ok","March 2027",0,"",["February 2027+March 2027","February 2027","February 2027+March 2027","March 2027"]]]
+none wheel 0.4 value 1 | rtl: 0/2 [["Friday, March 5, 2027","ok","March 2027",0,"",["February 2027+March 2027","February 2027","February 2027+March 2027","March 2027"]],["Friday, March 5, 2027","ok","March 2027",0,"",["February 2027+March 2027","February 2027","February 2027+March 2027","March 2027"]]]
+none wheel 0.4 key 1 | ltr: 0/2 [["Monday, August 17, 2026","ok","August 2026",0,"",["July 2026+August 2026","August 2026"]],["Monday, August 17, 2026","ok","August 2026",0,"",["July 2026+August 2026","August 2026"]]]
+none wheel 0.4 key 1 | rtl: 0/2 [["Monday, August 17, 2026","ok","August 2026",0,"",["July 2026+August 2026","August 2026"]],["Monday, August 17, 2026","ok","August 2026",0,"",["July 2026+August 2026","August 2026"]]]
+none wheel 0.4 value 5 | ltr: 0/2 [["Friday, March 5, 2027","ok","March 2027",0,"",["February 2027+March 2027","February 2027","February 2027+March 2027","March 2027"]],["Friday, March 5, 2027","ok","March 2027",0,"",["February 2027+March 2027","February 2027","February 2027+March 2027","March 2027"]]]
+none wheel 0.4 value 5 | rtl: 0/2 [["Friday, March 5, 2027","ok","March 2027",0,"",["February 2027+March 2027","February 2027","February 2027+March 2027","March 2027"]],["Friday, March 5, 2027","ok","March 2027",0,"",["February 2027+March 2027","February 2027","February 2027+March 2027","March 2027"]]]
+none wheel 0.4 key 5 | ltr: 0/2 [["Monday, August 17, 2026","ok","August 2026",0,"",["July 2026+August 2026","August 2026"]],["Monday, August 17, 2026","ok","August 2026",0,"",["July 2026+August 2026","August 2026"]]]
+none wheel 0.4 key 5 | rtl: 0/2 [["Monday, August 17, 2026","ok","August 2026",0,"",["July 2026+August 2026","August 2026"]],["Monday, August 17, 2026","ok","August 2026",0,"",["July 2026+August 2026","August 2026"]]]
+none finger 0.6 value 1 | ltr: 0/2 [["none","ok","March 2027",0,"",["April 2027+March 2027","August 2025+September 2025","September 2025","March 2027"]],["none","ok","March 2027",0,"",["April 2027+March 2027","August 2025+September 2025","September 2025","March 2027"]]]
+none finger 0.6 value 1 | rtl: 0/2 [["Friday, March 5, 2027","ok","March 2027",0,"",["April 2027+March 2027","March 2027"]],["Friday, March 5, 2027","ok","March 2027",0,"",["April 2027+March 2027","March 2027"]]]
+none finger 0.6 key 1 | ltr: 0/2 [["Thursday, September 17, 2026","ok","September 2026",0,"",["October 2026+September 2026","September 2026"]],["Thursday, September 17, 2026","ok","September 2026",0,"",["October 2026+September 2026","September 2026"]]]
+none finger 0.6 key 1 | rtl: 1/2 [["Thursday, September 17, 2026","ok","September 2026",0,"",["October 2026+September 2026","September 2026"]],["none","ok","September 2026",0,"",["August 2025+September 2025","September 2025","September 2026"]]]
+none finger 0.6 value 5 | ltr: 0/2 [["Friday, March 5, 2027","ok","March 2027",0,"",["April 2027+March 2027","March 2027"]],["none","ok","March 2027",0,"",["April 2027+March 2027","August 2025+September 2025","September 2025","March 2027"]]]
+none finger 0.6 value 5 | rtl: 0/2 [["Friday, March 5, 2027","ok","March 2027",0,"",["April 2027+March 2027","March 2027"]],["none","ok","March 2027",0,"",["April 2027+March 2027","August 2025+September 2025","September 2025","March 2027"]]]
+none finger 0.6 key 5 | ltr: 1/2 [["none","ok","September 2026",0,"",["August 2025+September 2025","September 2025","September 2026"]],["Thursday, September 17, 2026","ok","September 2026",0,"",["October 2026+September 2026","September 2026"]]]
+none finger 0.6 key 5 | rtl: 1/2 [["none","ok","September 2026",0,"",["August 2025+September 2025","September 2025","September 2026"]],["Thursday, September 17, 2026","ok","September 2026",0,"",["October 2026+September 2026","September 2026"]]]
+none fling 0.35 value 1 | ltr: 0/2 [["Friday, March 5, 2027","ok","March 2027",0,"",["February 2027+March 2027","February 2027","February 2027+March 2027","March 2027"]],["Friday, March 5, 2027","ok","March 2027",0,"",["February 2027+March 2027","February 2027","February 2027+March 2027","March 2027"]]]
+none fling 0.35 value 1 | rtl: 0/2 [["Friday, March 5, 2027","ok","March 2027",0,"",["February 2027+March 2027","February 2027","February 2027+March 2027","March 2027"]],["none","ok","March 2027",0,"",["April 2027+March 2027","August 2025+September 2025","September 2025","March 2027"]]]
+none fling 0.35 key 1 | ltr: 0/2 [["Monday, August 17, 2026","ok","August 2026",0,"",["August 2026"]],["Monday, August 17, 2026","ok","August 2026",0,"",["July 2026+August 2026","August 2026"]]]
+none fling 0.35 key 1 | rtl: 0/2 [["Monday, August 17, 2026","ok","August 2026",0,"",["July 2026+August 2026","August 2026"]],["Monday, August 17, 2026","ok","August 2026",0,"",["August 2026"]]]
+none fling 0.35 value 5 | ltr: 0/2 [["Friday, March 5, 2027","ok","March 2027",0,"",["February 2027+March 2027","February 2027","February 2027+March 2027","March 2027"]],["Friday, March 5, 2027","ok","March 2027",0,"",["February 2027+March 2027","February 2027","February 2027+March 2027","March 2027"]]]
+none fling 0.35 value 5 | rtl: 0/2 [["Friday, March 5, 2027","ok","March 2027",0,"",["February 2027+March 2027","February 2027","February 2027+March 2027","March 2027"]],["Friday, March 5, 2027","ok","March 2027",0,"",["February 2027+March 2027","February 2027","February 2027+March 2027","March 2027"]]]
+none fling 0.35 key 5 | ltr: 0/2 [["Monday, August 17, 2026","ok","August 2026",0,"",["July 2026+August 2026","August 2026"]],["Monday, August 17, 2026","ok","August 2026",0,"",["July 2026+August 2026","August 2026"]]]
+none fling 0.35 key 5 | rtl: 0/2 [["Monday, August 17, 2026","ok","August 2026",0,"",["July 2026+August 2026","August 2026"]],["Monday, August 17, 2026","ok","August 2026",0,"",["July 2026+August 2026","August 2026"]]]
+free wheel 0.4 value 1 | ltr: 0/2 [["Friday, March 5, 2027","ok","March 2027",0,"",["February 2027+March 2027","March 2027"]],["Friday, March 5, 2027","ok","March 2027",0,"",["March 2027"]]]
+free wheel 0.4 value 1 | rtl: 0/2 [["Friday, March 5, 2027","ok","March 2027",0,"",["March 2027"]],["Friday, March 5, 2027","ok","March 2027",0,"",["March 2027"]]]
+free wheel 0.4 key 1 | ltr: 0/2 [["Monday, August 17, 2026","ok","August 2026",0,"",["August 2026"]],["Monday, August 17, 2026","ok","August 2026",0,"",["August 2026"]]]
+free wheel 0.4 key 1 | rtl: 0/2 [["Monday, August 17, 2026","ok","August 2026",0,"",["August 2026"]],["Monday, August 17, 2026","ok","August 2026",0,"",["August 2026"]]]
+free wheel 0.4 value 5 | ltr: 0/2 [["Friday, March 5, 2027","ok","March 2027",0,"",["March 2027"]],["Friday, March 5, 2027","ok","March 2027",0,"",["March 2027"]]]
+free wheel 0.4 value 5 | rtl: 0/2 [["Friday, March 5, 2027","ok","March 2027",0,"",["March 2027"]],["Friday, March 5, 2027","ok","March 2027",0,"",["March 2027"]]]
+free wheel 0.4 key 5 | ltr: 0/2 [["Monday, August 17, 2026","ok","August 2026",0,"",["August 2026"]],["Monday, August 17, 2026","ok","August 2026",0,"",["August 2026"]]]
+free wheel 0.4 key 5 | rtl: 0/2 [["Monday, August 17, 2026","ok","August 2026",0,"",["August 2026"]],["Monday, August 17, 2026","ok","August 2026",0,"",["August 2026"]]]
+free finger 0.6 value 1 | ltr: 0/2 [["Friday, March 5, 2027","ok","March 2027",0,"",["April 2027+March 2027","March 2027"]],["Friday, March 5, 2027","ok","March 2027",0,"",["April 2027+March 2027","March 2027"]]]
+free finger 0.6 value 1 | rtl: 0/2 [["Friday, March 5, 2027","ok","March 2027",0,"",["March 2027"]],["Friday, March 5, 2027","ok","March 2027",0,"",["March 2027"]]]
+free finger 0.6 key 1 | ltr: 0/2 [["Thursday, September 17, 2026","ok","September 2026",0,"",["September 2026"]],["Thursday, September 17, 2026","ok","September 2026",0,"",["September 2026"]]]
+free finger 0.6 key 1 | rtl: 0/2 [["Thursday, September 17, 2026","ok","September 2026",0,"",["September 2026"]],["Thursday, September 17, 2026","ok","September 2026",0,"",["September 2026"]]]
+free finger 0.6 value 5 | ltr: 0/2 [["Friday, March 5, 2027","ok","March 2027",0,"",["April 2027+March 2027","March 2027"]],["Friday, March 5, 2027","ok","March 2027",0,"",["April 2027+March 2027","March 2027"]]]
+free finger 0.6 value 5 | rtl: 0/2 [["Friday, March 5, 2027","ok","March 2027",0,"",["April 2027+March 2027","March 2027"]],["Friday, March 5, 2027","ok","March 2027",0,"",["March 2027"]]]
+free finger 0.6 key 5 | ltr: 0/2 [["Thursday, September 17, 2026","ok","September 2026",0,"",["September 2026"]],["Thursday, September 17, 2026","ok","September 2026",0,"",["September 2026"]]]
+free finger 0.6 key 5 | rtl: 0/2 [["Thursday, September 17, 2026","ok","September 2026",0,"",["September 2026"]],["Thursday, September 17, 2026","ok","September 2026",0,"",["September 2026"]]]
+free fling 0.35 value 1 | ltr: 0/2 [["Friday, March 5, 2027","ok","March 2027",0,"",["March 2027"]],["Friday, March 5, 2027","ok","March 2027",0,"",["March 2027"]]]
+free fling 0.35 value 1 | rtl: 0/2 [["Friday, March 5, 2027","ok","March 2027",0,"",["March 2027"]],["Friday, March 5, 2027","ok","March 2027",0,"",["March 2027"]]]
+free fling 0.35 key 1 | ltr: 0/2 [["Monday, August 17, 2026","ok","August 2026",0,"",["August 2026"]],["Monday, August 17, 2026","ok","August 2026",0,"",["August 2026"]]]
+free fling 0.35 key 1 | rtl: 0/2 [["Monday, August 17, 2026","ok","August 2026",0,"",["August 2026"]],["Monday, August 17, 2026","ok","August 2026",0,"",["August 2026"]]]
+free fling 0.35 value 5 | ltr: 0/2 [["Friday, March 5, 2027","ok","March 2027",0,"",["March 2027"]],["none","ok","March 2027",0,"",["April 2027+March 2027","April 2027+May 2027","April 2027+March 2027","March 2027"]]]
+free fling 0.35 value 5 | rtl: 0/2 [["Friday, March 5, 2027","ok","March 2027",0,"",["March 2027"]],["Friday, March 5, 2027","ok","March 2027",0,"",["March 2027"]]]
+free fling 0.35 key 5 | ltr: 0/2 [["Monday, August 17, 2026","ok","August 2026",0,"",["August 2026"]],["Monday, August 17, 2026","ok","August 2026",0,"",["August 2026"]]]
+free fling 0.35 key 5 | rtl: 0/2 [["Monday, August 17, 2026","ok","August 2026",0,"",["August 2026"]],["Monday, August 17, 2026","ok","August 2026",0,"",["August 2026"]]]
+hidden wheel 0.4 value 1 | ltr: 0/2 [["Friday, March 5, 2027","ok","March 2027",0,"",["March 2027"]],["Friday, March 5, 2027","ok","March 2027",0,"",["March 2027"]]]
+hidden wheel 0.4 value 1 | rtl: 0/2 [["Friday, March 5, 2027","ok","March 2027",0,"",["March 2027"]],["Friday, March 5, 2027","ok","March 2027",0,"",["March 2027"]]]
+hidden wheel 0.4 key 1 | ltr: 0/2 [["Monday, August 17, 2026","ok","August 2026",0,"",["August 2026"]],["Monday, August 17, 2026","ok","August 2026",0,"",["August 2026"]]]
+hidden wheel 0.4 key 1 | rtl: 0/2 [["Monday, August 17, 2026","ok","August 2026",0,"",["August 2026"]],["Monday, August 17, 2026","ok","August 2026",0,"",["August 2026"]]]
+hidden wheel 0.4 value 5 | ltr: 0/2 [["Friday, March 5, 2027","ok","March 2027",0,"",["March 2027"]],["Friday, March 5, 2027","ok","March 2027",0,"",["March 2027"]]]
+hidden wheel 0.4 value 5 | rtl: 0/2 [["Friday, March 5, 2027","ok","March 2027",0,"",["March 2027"]],["Friday, March 5, 2027","ok","March 2027",0,"",["March 2027"]]]
+hidden wheel 0.4 key 5 | ltr: 0/2 [["Monday, August 17, 2026","ok","August 2026",0,"",["August 2026"]],["Monday, August 17, 2026","ok","August 2026",0,"",["August 2026"]]]
+hidden wheel 0.4 key 5 | rtl: 0/2 [["Monday, August 17, 2026","ok","August 2026",0,"",["August 2026"]],["Monday, August 17, 2026","ok","August 2026",0,"",["August 2026"]]]
+hidden finger 0.6 value 1 | ltr: 0/2 [["Friday, March 5, 2027","ok","March 2027",0,"",["March 2027"]],["Friday, March 5, 2027","ok","March 2027",0,"",["March 2027"]]]
+
+## Step 4: the snapping is off until a jump has come to rest. Chromium
+82 cases, 260 tries, 0 bad
+
+## Step 4. Firefox (0.1px is this engine's rounding)
+46 cases, 140 tries, 1 bad
+wheel 0.4 down 2 | rtl: 1/6 [["Sunday, August 17, 2025","BAD","August 2025",-0.1,"",["August 2025"]]]
+
+## Step 4. WebKit. It drops the scroll position of a container that isn't drawn
+46 cases, 140 tries, 4 bad
+hidden 300 after wheel 0.4 | ltr: 2/2 [["none","BAD","January 1900",0,"",["January 1900"]],["none","BAD","January 1900",0,"",["January 1900"]]]
+hidden 300 after wheel 0.4 | rtl: 2/2 [["none","BAD","January 1900",0,"",["January 1900"]],["none","BAD","January 1900",0,"",["January 1900"]]]
+
+## Step 4. Chromium. Probe ../probes/repair-3/form (1 try for each turn, 2 for the rest) and ends-3-stuck
+194 cases, none bad: true
+
+## The code of 553153a41, a picker that the page hides. chromium. The "years" cases count as bad only because the probe looks for a month there: the list keeps its place
+24 cases, 48 tries, 32 bad
+rest, hidden 50 | ltr: 0/2 [["","ok","August 2025",0,"",["August 2025"]],["","ok","August 2025",0,"",["August 2025"]]]
+rest, hidden 50 | rtl: 0/2 [["","ok","August 2025",0,"",["August 2025"]],["","ok","August 2025",0,"",["August 2025"]]]
+next 4, hidden 50 | ltr: 2/2 [["","BAD","September 2025",325,"free",["August 2025+September 2025"]],["","BAD","September 2025",325,"free",["August 2025+September 2025"]]]
+next 4, hidden 50 | rtl: 2/2 [["","BAD","September 2025",-325,"free",["August 2025+September 2025"]],["","BAD","September 2025",-325,"free",["August 2025+September 2025"]]]
+wheel 0.4, hidden 50 | ltr: 2/2 [["","BAD","August 2025",-108,"",["August 2025+September 2025"]],["","BAD","August 2025",-108,"",["August 2025+September 2025"]]]
+wheel 0.4, hidden 50 | rtl: 2/2 [["","BAD","August 2025",108,"",["August 2025+September 2025"]],["","BAD","August 2025",108,"",["August 2025+September 2025"]]]
+hidden 50, value written meanwhile | ltr: 2/2 [["","BAD","March 2027",6840,"",["none"]],["","BAD","March 2027",6840,"",["none"]]]
+hidden 50, value written meanwhile | rtl: 2/2 [["","BAD","March 2027",-6840,"",["none"]],["","BAD","March 2027",-6840,"",["none"]]]
+years, hidden 50 | ltr: 2/2 [["years at 1976","BAD","August 2025",0,"",["none"]],["years at 1976","BAD","August 2025",0,"",["none"]]]
+years, hidden 50 | rtl: 2/2 [["years at 1976","BAD","August 2025",0,"",["none"]],["years at 1976","BAD","August 2025",0,"",["none"]]]
+years and back, hidden 50 | ltr: 0/2 [["","ok","August 2025",0,"",["August 2025"]],["","ok","August 2025",0,"",["August 2025"]]]
+years and back, hidden 50 | rtl: 0/2 [["","ok","August 2025",0,"",["August 2025"]],["","ok","August 2025",0,"",["August 2025"]]]
+rest, hidden 300 | ltr: 0/2 [["","ok","August 2025",0,"",["August 2025"]],["","ok","August 2025",0,"",["August 2025"]]]
+rest, hidden 300 | rtl: 0/2 [["","ok","August 2025",0,"",["August 2025"]],["","ok","August 2025",0,"",["August 2025"]]]
+next 4, hidden 300 | ltr: 2/2 [["","BAD","September 2025",325,"free",["August 2025+September 2025"]],["","BAD","September 2025",325,"free",["August 2025+September 2025"]]]
+next 4, hidden 300 | rtl: 2/2 [["","BAD","September 2025",-325,"free",["August 2025+September 2025"]],["","BAD","September 2025",-325,"free",["August 2025+September 2025"]]]
+wheel 0.4, hidden 300 | ltr: 2/2 [["","BAD","August 2025",-108,"",["August 2025+September 2025"]],["","BAD","August 2025",-108,"",["August 2025+September 2025"]]]
+wheel 0.4, hidden 300 | rtl: 2/2 [["","BAD","August 2025",108,"",["August 2025+September 2025"]],["","BAD","August 2025",108,"",["August 2025+September 2025"]]]
+hidden 300, value written meanwhile | ltr: 2/2 [["","BAD","March 2027",6840,"",["none"]],["","BAD","March 2027",6840,"",["none"]]]
+hidden 300, value written meanwhile | rtl: 2/2 [["","BAD","March 2027",-6840,"",["none"]],["","BAD","March 2027",-6840,"",["none"]]]
+years, hidden 300 | ltr: 2/2 [["years at 1976","BAD","August 2025",0,"",["none"]],["years at 1976","BAD","August 2025",0,"",["none"]]]
+years, hidden 300 | rtl: 2/2 [["years at 1976","BAD","August 2025",0,"",["none"]],["years at 1976","BAD","August 2025",0,"",["none"]]]
+years and back, hidden 300 | ltr: 0/2 [["","ok","August 2025",0,"",["August 2025"]],["","ok","August 2025",0,"",["August 2025"]]]
+years and back, hidden 300 | rtl: 0/2 [["","ok","August 2025",0,"",["August 2025"]],["","ok","August 2025",0,"",["August 2025"]]]
+
+## The code of 553153a41, a picker that the page hides. firefox. The "years" cases count as bad only because the probe looks for a month there: the list keeps its place
+24 cases, 48 tries, 24 bad
+rest, hidden 50 | ltr: 0/2 [["","ok","August 2025",0,"",["August 2025"]],["","ok","August 2025",0,"",["August 2025"]]]
+rest, hidden 50 | rtl: 0/2 [["","ok","August 2025",0,"",["August 2025"]],["","ok","August 2025",0,"",["August 2025"]]]
+next 4, hidden 50 | ltr: 2/2 [["","BAD","September 2025",342.3,"free",["August 2025+September 2025"]],["","BAD","September 2025",343.6,"free",["August 2025+September 2025"]]]
+next 4, hidden 50 | rtl: 2/2 [["","BAD","September 2025",-329.8,"free",["August 2025+September 2025"]],["","BAD","September 2025",-335.4,"free",["August 2025+September 2025"]]]
+wheel 0.4, hidden 50 | ltr: 0/2 [["","ok","September 2025",0,"",["September 2025"]],["","ok","September 2025",0,"",["September 2025"]]]
+wheel 0.4, hidden 50 | rtl: 0/2 [["","ok","September 2025",0,"",["September 2025"]],["","ok","September 2025",0,"",["September 2025"]]]
+hidden 50, value written meanwhile | ltr: 2/2 [["","BAD","February 2027",0,"",["February 2027"]],["","BAD","February 2027",0,"",["February 2027"]]]
+hidden 50, value written meanwhile | rtl: 2/2 [["","BAD","February 2027",0,"",["February 2027"]],["","BAD","February 2027",0,"",["February 2027"]]]
+years, hidden 50 | ltr: 2/2 [["years at 1976","BAD","August 2025",0,"",["none"]],["years at 1976","BAD","August 2025",0,"",["none"]]]
+years, hidden 50 | rtl: 2/2 [["years at 1976","BAD","August 2025",0,"",["none"]],["years at 1976","BAD","August 2025",0,"",["none"]]]
+years and back, hidden 50 | ltr: 0/2 [["","ok","August 2025",0,"",["August 2025"]],["","ok","August 2025",0,"",["August 2025"]]]
+years and back, hidden 50 | rtl: 0/2 [["","ok","August 2025",0,"",["August 2025"]],["","ok","August 2025",0,"",["August 2025"]]]
+rest, hidden 300 | ltr: 0/2 [["","ok","August 2025",0,"",["August 2025"]],["","ok","August 2025",0,"",["August 2025"]]]
+rest, hidden 300 | rtl: 0/2 [["","ok","August 2025",0,"",["August 2025"]],["","ok","August 2025",0,"",["August 2025"]]]
+next 4, hidden 300 | ltr: 2/2 [["","BAD","September 2025",291.3,"free",["August 2025+September 2025"]],["","BAD","September 2025",293.8,"free",["August 2025+September 2025"]]]
+next 4, hidden 300 | rtl: 2/2 [["","BAD","September 2025",-340.1,"free",["August 2025+September 2025"]],["","BAD","September 2025",-338.9,"free",["August 2025+September 2025"]]]
+wheel 0.4, hidden 300 | ltr: 0/2 [["","ok","September 2025",0,"",["September 2025"]],["","ok","September 2025",0,"",["September 2025"]]]
+wheel 0.4, hidden 300 | rtl: 0/2 [["","ok","September 2025",0,"",["September 2025"]],["","ok","September 2025",0,"",["September 2025"]]]
+hidden 300, value written meanwhile | ltr: 2/2 [["","BAD","February 2027",0,"",["February 2027"]],["","BAD","February 2027",0,"",["February 2027"]]]
+hidden 300, value written meanwhile | rtl: 2/2 [["","BAD","February 2027",0,"",["February 2027"]],["","BAD","February 2027",0,"",["February 2027"]]]
+years, hidden 300 | ltr: 2/2 [["years at 1976","BAD","August 2025",0,"",["none"]],["years at 1976","BAD","August 2025",0,"",["none"]]]
+years, hidden 300 | rtl: 2/2 [["years at 1976","BAD","August 2025",0,"",["none"]],["years at 1976","BAD","August 2025",0,"",["none"]]]
+years and back, hidden 300 | ltr: 0/2 [["","ok","August 2025",0,"",["August 2025"]],["","ok","August 2025",0,"",["August 2025"]]]
+years and back, hidden 300 | rtl: 0/2 [["","ok","August 2025",0,"",["August 2025"]],["","ok","August 2025",0,"",["August 2025"]]]
+
+## The code of 553153a41, a picker that the page hides. webkit. The "years" cases count as bad only because the probe looks for a month there: the list keeps its place
+20 cases, 40 tries, 29 bad
+rest, hidden 50 | ltr: 2/2 [["","BAD","July 2025",0,"",["July 2025"]],["","BAD","July 2025",0,"",["July 2025"]]]
+rest, hidden 50 | rtl: 2/2 [["","BAD","July 2025",0,"",["July 2025"]],["","BAD","July 2025",0,"",["July 2025"]]]
+next 4, hidden 50 | ltr: no reading, null is not an object (evaluating 'shownMonth(p).getBoundingClientRect')
+next 4, hidden 50 | rtl: no reading, null is not an object (evaluating 'shownMonth(p).getBoundingClientRect')
+wheel 0.4, hidden 50 | ltr: 1/2 [["","ok","August 2025",0,"",["August 2025"]],["","BAD","July 2025",0,"",["July 2025"]]]
+wheel 0.4, hidden 50 | rtl: 2/2 [["","BAD","July 2025",0,"",["July 2025"]],["","BAD","July 2025",0,"",["July 2025"]]]
+hidden 50, value written meanwhile | ltr: 2/2 [["","BAD","February 2027",0,"",["February 2027"]],["","BAD","February 2027",0,"",["February 2027"]]]
+hidden 50, value written meanwhile | rtl: 2/2 [["","BAD","February 2027",0,"",["February 2027"]],["","BAD","February 2027",0,"",["February 2027"]]]
+years, hidden 50 | ltr: 2/2 [["years at 1976","BAD","August 2025",0,"",["none"]],["years at 1976","BAD","August 2025",0,"",["none"]]]
+years, hidden 50 | rtl: 2/2 [["years at 1976","BAD","August 2025",0,"",["none"]],["years at 1976","BAD","August 2025",0,"",["none"]]]
+years and back, hidden 50 | ltr: 0/2 [["","ok","August 2025",0,"",["August 2025"]],["","ok","August 2025",0,"",["August 2025"]]]
+years and back, hidden 50 | rtl: 0/2 [["","ok","August 2025",0,"",["August 2025"]],["","ok","August 2025",0,"",["August 2025"]]]
+rest, hidden 300 | ltr: 2/2 [["","BAD","July 2025",0,"",["July 2025"]],["","BAD","July 2025",0,"",["July 2025"]]]
+rest, hidden 300 | rtl: 2/2 [["","BAD","July 2025",0,"",["July 2025"]],["","BAD","July 2025",0,"",["July 2025"]]]
+next 4, hidden 300 | ltr: no reading, null is not an object (evaluating 'shownMonth(p).getBoundingClientRect')
+next 4, hidden 300 | rtl: no reading, null is not an object (evaluating 'shownMonth(p).getBoundingClientRect')
+wheel 0.4, hidden 300 | ltr: 1/2 [["","BAD","July 2025",0,"",["July 2025"]],["","ok","August 2025",0,"",["August 2025"]]]
+wheel 0.4, hidden 300 | rtl: 1/2 [["","ok","August 2025",0,"",["August 2025"]],["","BAD","July 2025",0,"",["July 2025"]]]
+hidden 300, value written meanwhile | ltr: 2/2 [["","BAD","February 2027",0,"",["February 2027"]],["","BAD","February 2027",0,"",["February 2027"]]]
+hidden 300, value written meanwhile | rtl: 2/2 [["","BAD","February 2027",0,"",["February 2027"]],["","BAD","February 2027",0,"",["February 2027"]]]
+years, hidden 300 | ltr: 2/2 [["years at 1976","BAD","August 2025",0,"",["none"]],["years at 1976","BAD","August 2025",0,"",["none"]]]
+years, hidden 300 | rtl: 2/2 [["years at 1976","BAD","August 2025",0,"",["none"]],["years at 1976","BAD","August 2025",0,"",["none"]]]
+years and back, hidden 300 | ltr: 0/2 [["","ok","August 2025",0,"",["August 2025"]],["","ok","August 2025",0,"",["August 2025"]]]
+years and back, hidden 300 | rtl: 0/2 [["","ok","August 2025",0,"",["August 2025"]],["","ok","August 2025",0,"",["August 2025"]]]
+
+## The final form. chromium. Probes ../probes/repair-4/ends and hidden. The two bad tries of "fling" end in their place, one month further than the probe allowed
+106 cases, 356 tries, 2 bad
+fling 0.35 down 5 | ltr: 1/6 [["Monday, November 17, 2025","BAD","November 2025",0,"",["October 2025+September 2025","October 2025+November 2025","November 2025"]]]
+fling 0.35 down 8 | ltr: 1/6 [["Monday, November 17, 2025","BAD","November 2025",0,"",["October 2025+November 2025","November 2025+December 2025","November 2025"]]]
+
+## The final form. firefox. Probes ../probes/repair-4/ends and hidden. The bad try is 0.1px, this engine's rounding
+70 cases, 236 tries, 1 bad
+wheel 0.8 down 2 | ltr: 1/6 [["Sunday, August 17, 2025","BAD","August 2025",0.1,"",["August 2025"]]]
+
+## The final form. webkit. Probes ../probes/repair-4/ends and hidden
+70 cases, 236 tries, 0 bad
+
+## Rows that need no moment of the browser's, the code of 553153a41. chromium. Probe ../probes/repair-4/rows
+10 cases, 20 tries, 20 bad
+no snapping, wheel 0.4 | ltr: 2/2 [["Sunday, August 17, 2025","BAD","August 2025",-144,"",["August 2025+September 2025"]],["Sunday, August 17, 2025","BAD","August 2025",-144,"",["August 2025+September 2025"]]]
+no snapping, wheel 0.4 | rtl: 2/2 [["Sunday, August 17, 2025","BAD","August 2025",144,"",["August 2025+September 2025"]],["Sunday, August 17, 2025","BAD","August 2025",144,"",["August 2025+September 2025"]]]
+no snapping, wheel 3px | ltr: 2/2 [["Sunday, August 17, 2025","BAD","August 2025",-3,"",["August 2025+September 2025"]],["Sunday, August 17, 2025","BAD","August 2025",-3,"",["August 2025+September 2025"]]]
+no snapping, wheel 3px | rtl: 2/2 [["Sunday, August 17, 2025","BAD","August 2025",3,"",["August 2025+September 2025"]],["Sunday, August 17, 2025","BAD","August 2025",3,"",["August 2025+September 2025"]]]
+no snapping, wheel 0.7 | ltr: 2/2 [["Wednesday, September 17, 2025","BAD","September 2025",108,"",["August 2025+September 2025"]],["Wednesday, September 17, 2025","BAD","September 2025",108,"",["August 2025+September 2025"]]]
+no snapping, wheel 0.7 | rtl: 2/2 [["Wednesday, September 17, 2025","BAD","September 2025",-108,"",["August 2025+September 2025"]],["Wednesday, September 17, 2025","BAD","September 2025",-108,"",["August 2025+September 2025"]]]
+value, then moved back by a month | ltr: 2/2 [["Friday, February 5, 2027","BAD","February 2027",0,"",["February 2027"]],["Friday, February 5, 2027","BAD","February 2027",0,"",["February 2027"]]]
+value, then moved back by a month | rtl: 2/2 [["Friday, February 5, 2027","BAD","February 2027",0,"",["February 2027"]],["Friday, February 5, 2027","BAD","February 2027",0,"",["February 2027"]]]
+Shift+PageDown, then moved to the old place | ltr: 2/2 [["Friday, July 17, 2026","BAD","July 2026",0,"",["July 2026"]],["Friday, July 17, 2026","BAD","July 2026",0,"",["July 2026"]]]
+Shift+PageDown, then moved to the old place | rtl: 2/2 [["Friday, July 17, 2026","BAD","July 2026",0,"",["July 2026"]],["Friday, July 17, 2026","BAD","July 2026",0,"",["July 2026"]]]
+
+## Rows that need no moment of the browser's, the code of 553153a41. firefox. Probe ../probes/repair-4/rows
+10 cases, 20 tries, 20 bad
+no snapping, wheel 0.4 | ltr: 2/2 [["Sunday, August 17, 2025","BAD","August 2025",-143.9,"",["August 2025","August 2025+September 2025"]],["Sunday, August 17, 2025","BAD","August 2025",-143.9,"",["August 2025","August 2025+September 2025"]]]
+no snapping, wheel 0.4 | rtl: 2/2 [["Sunday, August 17, 2025","BAD","August 2025",143.9,"",["August 2025","August 2025+September 2025"]],["Sunday, August 17, 2025","BAD","August 2025",143.9,"",["August 2025","August 2025+September 2025"]]]
+no snapping, wheel 3px | ltr: 2/2 [["Sunday, August 17, 2025","BAD","August 2025",-2.9,"",["August 2025","August 2025+September 2025"]],["Sunday, August 17, 2025","BAD","August 2025",-2.9,"",["August 2025","August 2025+September 2025"]]]
+no snapping, wheel 3px | rtl: 2/2 [["Sunday, August 17, 2025","BAD","August 2025",2.9,"",["August 2025","August 2025+September 2025"]],["Sunday, August 17, 2025","BAD","August 2025",2.9,"",["August 2025","August 2025+September 2025"]]]
+no snapping, wheel 0.7 | ltr: 2/2 [["Wednesday, September 17, 2025","BAD","September 2025",109.1,"",["August 2025","August 2025+September 2025"]],["Wednesday, September 17, 2025","BAD","September 2025",108.1,"",["August 2025","August 2025+September 2025"]]]
+no snapping, wheel 0.7 | rtl: 2/2 [["Wednesday, September 17, 2025","BAD","September 2025",-109.1,"",["August 2025","August 2025+September 2025"]],["Wednesday, September 17, 2025","BAD","September 2025",-108.1,"",["August 2025","August 2025+September 2025"]]]
+value, then moved back by a month | ltr: 2/2 [["Friday, February 5, 2027","BAD","February 2027",0,"",["February 2027"]],["Friday, February 5, 2027","BAD","February 2027",0,"",["February 2027"]]]
+value, then moved back by a month | rtl: 2/2 [["Friday, February 5, 2027","BAD","February 2027",0,"",["February 2027"]],["Friday, February 5, 2027","BAD","February 2027",0,"",["February 2027"]]]
+Shift+PageDown, then moved to the old place | ltr: 2/2 [["Friday, July 17, 2026","BAD","July 2026",0,"",["July 2026"]],["Friday, July 17, 2026","BAD","July 2026",0,"",["July 2026"]]]
+Shift+PageDown, then moved to the old place | rtl: 2/2 [["Friday, July 17, 2026","BAD","July 2026",0,"",["July 2026"]],["Friday, July 17, 2026","BAD","July 2026",0,"",["July 2026"]]]
+
+## Rows that need no moment of the browser's, the code of 553153a41. webkit. Probe ../probes/repair-4/rows
+10 cases, 20 tries, 20 bad
+no snapping, wheel 0.4 | ltr: 2/2 [["Sunday, August 17, 2025","BAD","August 2025",-144,"",["August 2025+September 2025"]],["Sunday, August 17, 2025","BAD","August 2025",-144,"",["August 2025+September 2025"]]]
+no snapping, wheel 0.4 | rtl: 2/2 [["Sunday, August 17, 2025","BAD","August 2025",144,"",["August 2025+September 2025"]],["Sunday, August 17, 2025","BAD","August 2025",144,"",["August 2025+September 2025"]]]
+no snapping, wheel 3px | ltr: 2/2 [["Sunday, August 17, 2025","BAD","August 2025",-3,"",["August 2025+September 2025"]],["Sunday, August 17, 2025","BAD","August 2025",-3,"",["August 2025+September 2025"]]]
+no snapping, wheel 3px | rtl: 2/2 [["Sunday, August 17, 2025","BAD","August 2025",3,"",["August 2025+September 2025"]],["Sunday, August 17, 2025","BAD","August 2025",3,"",["August 2025+September 2025"]]]
+no snapping, wheel 0.7 | ltr: 2/2 [["Wednesday, September 17, 2025","BAD","September 2025",109,"",["August 2025+September 2025"]],["Wednesday, September 17, 2025","BAD","September 2025",109,"",["August 2025+September 2025"]]]
+no snapping, wheel 0.7 | rtl: 2/2 [["Wednesday, September 17, 2025","BAD","September 2025",-109,"",["August 2025+September 2025"]],["Wednesday, September 17, 2025","BAD","September 2025",-109,"",["August 2025+September 2025"]]]
+value, then moved back by a month | ltr: 2/2 [["Friday, February 5, 2027","BAD","February 2027",0,"",["February 2027"]],["Friday, February 5, 2027","BAD","February 2027",0,"",["February 2027"]]]
+value, then moved back by a month | rtl: 2/2 [["Friday, February 5, 2027","BAD","February 2027",0,"",["February 2027"]],["Friday, February 5, 2027","BAD","February 2027",0,"",["February 2027"]]]
+Shift+PageDown, then moved to the old place | ltr: 2/2 [["Friday, July 17, 2026","BAD","July 2026",0,"",["July 2026"]],["Friday, July 17, 2026","BAD","July 2026",0,"",["July 2026"]]]
+Shift+PageDown, then moved to the old place | rtl: 2/2 [["Friday, July 17, 2026","BAD","July 2026",0,"",["July 2026"]],["Friday, July 17, 2026","BAD","July 2026",0,"",["July 2026"]]]
+
+## Rows that need no moment of the browser's, the final form. chromium. Probe ../probes/repair-4/rows
+10 cases, 20 tries, 0 bad
+no snapping, wheel 0.4 | ltr: 0/2 [["Sunday, August 17, 2025","ok","August 2025",0,"",["August 2025+September 2025","August 2025"]],["Sunday, August 17, 2025","ok","August 2025",0,"",["August 2025+September 2025","August 2025"]]]
+no snapping, wheel 0.4 | rtl: 0/2 [["Sunday, August 17, 2025","ok","August 2025",0,"",["August 2025+September 2025","August 2025"]],["Sunday, August 17, 2025","ok","August 2025",0,"",["August 2025+September 2025","August 2025"]]]
+no snapping, wheel 3px | ltr: 0/2 [["Sunday, August 17, 2025","ok","August 2025",0,"",["August 2025+September 2025","August 2025"]],["Sunday, August 17, 2025","ok","August 2025",0,"",["August 2025+September 2025","August 2025"]]]
+no snapping, wheel 3px | rtl: 0/2 [["Sunday, August 17, 2025","ok","August 2025",0,"",["August 2025+September 2025","August 2025"]],["Sunday, August 17, 2025","ok","August 2025",0,"",["August 2025+September 2025","August 2025"]]]
+no snapping, wheel 0.7 | ltr: 0/2 [["Wednesday, September 17, 2025","ok","September 2025",0,"",["August 2025+September 2025","September 2025"]],["Wednesday, September 17, 2025","ok","September 2025",0,"",["August 2025+September 2025","September 2025"]]]
+no snapping, wheel 0.7 | rtl: 0/2 [["Wednesday, September 17, 2025","ok","September 2025",0,"",["August 2025+September 2025","September 2025"]],["Wednesday, September 17, 2025","ok","September 2025",0,"",["August 2025+September 2025","September 2025"]]]
+value, then moved back by a month | ltr: 0/2 [["Friday, March 5, 2027","ok","March 2027",0,"",["February 2027","February 2027+March 2027","March 2027"]],["Friday, March 5, 2027","ok","March 2027",0,"",["February 2027","February 2027+March 2027","March 2027"]]]
+value, then moved back by a month | rtl: 0/2 [["Friday, March 5, 2027","ok","March 2027",0,"",["February 2027","February 2027+March 2027","March 2027"]],["Friday, March 5, 2027","ok","March 2027",0,"",["February 2027","February 2027+March 2027","March 2027"]]]
+Shift+PageDown, then moved to the old place | ltr: 0/2 [["none","ok","August 2026",0,"",["August 2025","August 2026"]],["none","ok","August 2026",0,"",["August 2025","August 2026"]]]
+Shift+PageDown, then moved to the old place | rtl: 0/2 [["none","ok","August 2026",0,"",["August 2025","August 2026"]],["none","ok","August 2026",0,"",["August 2025","August 2026"]]]
+
+## Rows that need no moment of the browser's, the final form. firefox. Probe ../probes/repair-4/rows
+10 cases, 20 tries, 0 bad
+no snapping, wheel 0.4 | ltr: 0/2 [["Sunday, August 17, 2025","ok","August 2025",0,"",["August 2025","August 2025+September 2025","August 2025"]],["Sunday, August 17, 2025","ok","August 2025",0,"",["August 2025","August 2025+September 2025","August 2025"]]]
+no snapping, wheel 0.4 | rtl: 0/2 [["Sunday, August 17, 2025","ok","August 2025",0,"",["August 2025","August 2025+September 2025","August 2025"]],["Sunday, August 17, 2025","ok","August 2025",0,"",["August 2025","August 2025+September 2025","August 2025"]]]
+no snapping, wheel 3px | ltr: 0/2 [["Sunday, August 17, 2025","ok","August 2025",0,"",["August 2025","August 2025+September 2025","August 2025"]],["Sunday, August 17, 2025","ok","August 2025",0,"",["August 2025","August 2025+September 2025","August 2025"]]]
+no snapping, wheel 3px | rtl: 0/2 [["Sunday, August 17, 2025","ok","August 2025",0,"",["August 2025+September 2025","August 2025"]],["Sunday, August 17, 2025","ok","August 2025",0,"",["August 2025","August 2025+September 2025","August 2025"]]]
+no snapping, wheel 0.7 | ltr: 0/2 [["Wednesday, September 17, 2025","ok","September 2025",0,"",["August 2025","August 2025+September 2025","September 2025"]],["Wednesday, September 17, 2025","ok","September 2025",0,"",["August 2025","August 2025+September 2025","September 2025"]]]
+no snapping, wheel 0.7 | rtl: 0/2 [["Wednesday, September 17, 2025","ok","September 2025",0,"",["August 2025","August 2025+September 2025","September 2025"]],["Wednesday, September 17, 2025","ok","September 2025",0,"",["August 2025","August 2025+September 2025","September 2025"]]]
+value, then moved back by a month | ltr: 0/2 [["Friday, March 5, 2027","ok","March 2027",0,"",["February 2027","February 2027+March 2027","March 2027"]],["Friday, March 5, 2027","ok","March 2027",0,"",["February 2027","February 2027+March 2027","March 2027"]]]
+value, then moved back by a month | rtl: 0/2 [["Friday, March 5, 2027","ok","March 2027",0,"",["February 2027","February 2027+March 2027","March 2027"]],["Friday, March 5, 2027","ok","March 2027",0,"",["February 2027","February 2027+March 2027","March 2027"]]]
+Shift+PageDown, then moved to the old place | ltr: 0/2 [["none","ok","August 2026",0,"",["August 2025","August 2026"]],["none","ok","August 2026",0,"",["August 2025","August 2026"]]]
+Shift+PageDown, then moved to the old place | rtl: 0/2 [["none","ok","August 2026",0,"",["August 2025","August 2026"]],["none","ok","August 2026",0,"",["August 2025","August 2026"]]]
+
+## Rows that need no moment of the browser's, the final form. webkit. Probe ../probes/repair-4/rows
+10 cases, 20 tries, 0 bad
+no snapping, wheel 0.4 | ltr: 0/2 [["Sunday, August 17, 2025","ok","August 2025",0,"",["August 2025+September 2025","August 2025"]],["Sunday, August 17, 2025","ok","August 2025",0,"",["August 2025+September 2025","August 2025"]]]
+no snapping, wheel 0.4 | rtl: 0/2 [["Sunday, August 17, 2025","ok","August 2025",0,"",["August 2025+September 2025","August 2025"]],["Sunday, August 17, 2025","ok","August 2025",0,"",["August 2025+September 2025","August 2025"]]]
+no snapping, wheel 3px | ltr: 0/2 [["Sunday, August 17, 2025","ok","August 2025",0,"",["August 2025+September 2025","August 2025"]],["Sunday, August 17, 2025","ok","August 2025",0,"",["August 2025+September 2025","August 2025"]]]
+no snapping, wheel 3px | rtl: 0/2 [["Sunday, August 17, 2025","ok","August 2025",0,"",["August 2025+September 2025","August 2025"]],["Sunday, August 17, 2025","ok","August 2025",0,"",["August 2025+September 2025","August 2025"]]]
+no snapping, wheel 0.7 | ltr: 0/2 [["Wednesday, September 17, 2025","ok","September 2025",0,"",["August 2025+September 2025","September 2025"]],["Wednesday, September 17, 2025","ok","September 2025",0,"",["August 2025+September 2025","September 2025"]]]
+no snapping, wheel 0.7 | rtl: 0/2 [["Wednesday, September 17, 2025","ok","September 2025",0,"",["August 2025+September 2025","September 2025"]],["Wednesday, September 17, 2025","ok","September 2025",0,"",["August 2025+September 2025","September 2025"]]]
+value, then moved back by a month | ltr: 0/2 [["Friday, March 5, 2027","ok","March 2027",0,"",["February 2027","February 2027+March 2027","March 2027"]],["Friday, March 5, 2027","ok","March 2027",0,"",["February 2027","February 2027+March 2027","March 2027"]]]
+value, then moved back by a month | rtl: 0/2 [["Friday, March 5, 2027","ok","March 2027",0,"",["February 2027","February 2027+March 2027","March 2027"]],["Friday, March 5, 2027","ok","March 2027",0,"",["February 2027","February 2027+March 2027","March 2027"]]]
+Shift+PageDown, then moved to the old place | ltr: 0/2 [["none","ok","August 2026",0,"",["August 2025","August 2026"]],["none","ok","August 2026",0,"",["August 2025","August 2026"]]]
+Shift+PageDown, then moved to the old place | rtl: 0/2 [["none","ok","August 2026",0,"",["August 2025","August 2026"]],["none","ok","August 2026",0,"",["August 2025","August 2026"]]]
+
+## The picker's own rows with the final form
+chromium: 242 pass, 0 fail, 0 skipped (four of the six files: scroll, picker, calendar and spec)
+firefox: 224 pass, 0 fail, 18 skipped (four of the six files: scroll, picker, calendar and spec)
+webkit: 220 pass, 0 fail, 22 skipped (four of the six files: scroll, picker, calendar and spec)
+Step 5, which differs from the final form in one condition of the scroll listener, also passed the motion file in Chromium.

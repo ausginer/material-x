@@ -1,0 +1,281 @@
+The mutations of the repair that keeps the swipe and of the month that jumps at rest, 2026-12-29, over ded2daaee, one try each.
+Each change was made alone and restored, unless its line names two. N1 to N9 are over the rows DP-70 to DP-76 in modal-date-picker-rest, and M1 to M22 over those of DP-37, DP-61 to DP-67 and DP-69 in modal-date-picker-scroll and modal-date-picker.browser. Each run had only the rows that the title names.
+N1 to N7 in chromium and N2 in webkit ran before DP-72's row of the next month read the scroll events. The other runs came after it, but for the two that say "first".
+The rows that fail:
+
+## N1 the month and the track in 100cqi (DP-70, DP-71), webkit: 4 failed, 10 passed 
+  calendar under a CSS zoom (DP-70) ltr should show one month as wide as itself with a zoom of 1.25
+  calendar under a CSS zoom (DP-70) ltr should show one month as wide as itself with a zoom of 0.8
+  calendar under a CSS zoom (DP-70) rtl should show one month as wide as itself with a zoom of 1.25
+  calendar under a CSS zoom (DP-70) rtl should show one month as wide as itself with a zoom of 0.8
+## N1 the month and the track in 100cqi (DP-70, DP-71), chromium: 0 failed, 14 passed 
+
+## N2 a jump at rest stays where it is (DP-72, DP-75), chromium: 22 failed, 6 passed 
+  whose direction changes (DP-72) from ltr to rtl on the host should keep its month at rest, and scroll to the next one
+  whose direction changes (DP-72) from ltr to rtl on the host should go to the next month by a wheel afterwards
+  whose direction changes (DP-72) from ltr to rtl on the host should keep its month when the direction changes back 300ms later
+  whose direction changes (DP-72) from ltr to rtl on an element around it should keep its month at rest, and scroll to the next one
+  whose direction changes (DP-72) from ltr to rtl on an element around it should go to the next month by a wheel afterwards
+  whose direction changes (DP-72) from ltr to rtl on an element around it should keep its month when the direction changes back 300ms later
+  whose direction changes (DP-72) from ltr to rtl on the root should keep its month at rest, and scroll to the next one
+  whose direction changes (DP-72) from ltr to rtl on the root should go to the next month by a wheel afterwards
+  whose direction changes (DP-72) from ltr to rtl on the root should keep its month when the direction changes back 300ms later
+  whose direction changes (DP-72) from rtl to ltr on the host should keep its month at rest, and scroll to the next one
+  whose direction changes (DP-72) from rtl to ltr on the host should go to the next month by a wheel afterwards
+  whose direction changes (DP-72) from rtl to ltr on the host should keep its month when the direction changes back 300ms later
+  whose direction changes (DP-72) from rtl to ltr on an element around it should keep its month at rest, and scroll to the next one
+  whose direction changes (DP-72) from rtl to ltr on an element around it should go to the next month by a wheel afterwards
+  whose direction changes (DP-72) from rtl to ltr on an element around it should keep its month when the direction changes back 300ms later
+  whose direction changes (DP-72) from rtl to ltr on the root should keep its month at rest, and scroll to the next one
+  whose direction changes (DP-72) from rtl to ltr on the root should go to the next month by a wheel afterwards
+  whose direction changes (DP-72) from rtl to ltr on the root should keep its month when the direction changes back 300ms later
+  whose direction changes and changes back in one task (DP-75) ltr should keep its month in each frame, twice, by the host
+  whose direction changes and changes back in one task (DP-75) ltr should keep its month in each frame, twice, by an element around it
+  whose direction changes and changes back in one task (DP-75) rtl should keep its month in each frame, twice, by the host
+  whose direction changes and changes back in one task (DP-75) rtl should keep its month in each frame, twice, by an element around it
+## N3 the directions are not compared during a scroll (DP-72), chromium: 2 failed, 20 passed 
+  whose direction changes (DP-72) from ltr to rtl should end a wheel’s scroll at a month beside it when the direction changes
+  whose direction changes (DP-72) from rtl to ltr should end a wheel’s scroll at a month beside it when the direction changes
+## N4 each finger on the screen counts (DP-73), chromium: 2 failed, 0 passed 
+  with a finger beside its months (DP-73) should end the scroll once the finger on the months has left, ltr
+  with a finger beside its months (DP-73) should end the scroll once the finger on the months has left, rtl
+## N5 the watch ends while the months have no size (DP-74), chromium: 8 failed, 0 passed 
+  under content-visibility: hidden (DP-74) ltr should end at the month that the button named after 300ms
+  under content-visibility: hidden (DP-74) ltr should end at the month that the button named after 1500ms
+  under content-visibility: hidden (DP-74) ltr should end at a month beside the scroll after a wheel
+  under content-visibility: hidden (DP-74) ltr should show the date that the page wrote meanwhile
+  under content-visibility: hidden (DP-74) rtl should end at the month that the button named after 300ms
+  under content-visibility: hidden (DP-74) rtl should end at the month that the button named after 1500ms
+  under content-visibility: hidden (DP-74) rtl should end at a month beside the scroll after a wheel
+  under content-visibility: hidden (DP-74) rtl should show the date that the page wrote meanwhile
+## N6 a jump is taken back also after a wheel (DP-76), chromium: 2 failed, 0 passed 
+  on a busy page (DP-76) should go to the next month by a wheel at rest, ltr
+  on a busy page (DP-76) should go to the next month by a wheel at rest, rtl
+## N7 a scroll from rest keeps the direction of the one before (DP-72, first month), chromium: 2 failed, 20 passed 
+  whose direction changes (DP-72) from ltr to rtl should go on by a wheel from the first month, which a new direction doesn’t move
+  whose direction changes (DP-72) from rtl to ltr should go on by a wheel from the first month, which a new direction doesn’t move
+## N2 a jump at rest stays where it is (DP-72, DP-75), webkit: 26 failed, 2 passed 
+  whose direction changes (DP-72) from ltr to rtl on the host should keep its month at rest, and scroll to the next one
+  whose direction changes (DP-72) from ltr to rtl on the host should go to the next month by a wheel afterwards
+  whose direction changes (DP-72) from ltr to rtl on the host should keep its month when the direction changes back 300ms later
+  whose direction changes (DP-72) from ltr to rtl on an element around it should keep its month at rest, and scroll to the next one
+  whose direction changes (DP-72) from ltr to rtl on an element around it should go to the next month by a wheel afterwards
+  whose direction changes (DP-72) from ltr to rtl on an element around it should keep its month when the direction changes back 300ms later
+  whose direction changes (DP-72) from ltr to rtl on the root should keep its month at rest, and scroll to the next one
+  whose direction changes (DP-72) from ltr to rtl on the root should go to the next month by a wheel afterwards
+  whose direction changes (DP-72) from ltr to rtl on the root should keep its month when the direction changes back 300ms later
+  whose direction changes (DP-72) from ltr to rtl should end a wheel’s scroll at a month beside it when the direction changes
+  whose direction changes (DP-72) from rtl to ltr on the host should keep its month at rest, and scroll to the next one
+  whose direction changes (DP-72) from rtl to ltr on the host should go to the next month by a wheel afterwards
+  whose direction changes (DP-72) from rtl to ltr on the host should keep its month when the direction changes back 300ms later
+  whose direction changes (DP-72) from rtl to ltr on an element around it should keep its month at rest, and scroll to the next one
+  whose direction changes (DP-72) from rtl to ltr on an element around it should go to the next month by a wheel afterwards
+  whose direction changes (DP-72) from rtl to ltr on an element around it should keep its month when the direction changes back 300ms later
+  whose direction changes (DP-72) from rtl to ltr on the root should keep its month at rest, and scroll to the next one
+  whose direction changes (DP-72) from rtl to ltr on the root should go to the next month by a wheel afterwards
+  whose direction changes (DP-72) from rtl to ltr on the root should keep its month when the direction changes back 300ms later
+  whose direction changes (DP-72) from rtl to ltr should end a wheel’s scroll at a month beside it when the direction changes
+  whose direction changes and changes back in one task (DP-75) ltr should keep its month in each frame, twice, by the host
+  whose direction changes and changes back in one task (DP-75) ltr should keep its month in each frame, twice, by an element around it
+  whose direction changes and changes back in one task (DP-75) ltr should keep the month that a wheel has come to rest at
+  whose direction changes and changes back in one task (DP-75) rtl should keep its month in each frame, twice, by the host
+  whose direction changes and changes back in one task (DP-75) rtl should keep its month in each frame, twice, by an element around it
+  whose direction changes and changes back in one task (DP-75) rtl should keep the month that a wheel has come to rest at
+## N3 the directions are not compared during a scroll (DP-72), webkit, first, where DP-72's row of the next month still asked for a drawn step: 2 failed, 20 passed 
+  whose direction changes (DP-72) from ltr to rtl on the host should keep its month at rest, and scroll to the next one
+  whose direction changes (DP-72) from ltr to rtl on an element around it should keep its month at rest, and scroll to the next one
+## N5 the watch ends while the months have no size (DP-74), webkit: 0 failed, 8 passed 
+
+## N7 a scroll from rest keeps the direction of the one before (DP-72, first month), webkit, first, where DP-72's row of the next month still asked for a drawn step: 3 failed, 19 passed 
+  whose direction changes (DP-72) from ltr to rtl on the host should keep its month at rest, and scroll to the next one
+  whose direction changes (DP-72) from ltr to rtl should go on by a wheel from the first month, which a new direction doesn’t move
+  whose direction changes (DP-72) from rtl to ltr should go on by a wheel from the first month, which a new direction doesn’t move
+## N9 a turn at rest leaves the direction of the scroll stale (DP-72), chromium: 6 failed, 16 passed
+  whose direction changes (DP-72) from ltr to rtl on the host should keep its month at rest, and scroll to the next one
+  whose direction changes (DP-72) from ltr to rtl on an element around it should keep its month at rest, and scroll to the next one
+  whose direction changes (DP-72) from ltr to rtl on the root should keep its month at rest, and scroll to the next one
+  whose direction changes (DP-72) from rtl to ltr on the host should keep its month at rest, and scroll to the next one
+  whose direction changes (DP-72) from rtl to ltr on an element around it should keep its month at rest, and scroll to the next one
+  whose direction changes (DP-72) from rtl to ltr on the root should keep its month at rest, and scroll to the next one
+## N2 a jump at rest stays where it is (DP-72, DP-75), firefox: 24 failed, 4 passed 
+  whose direction changes (DP-72) from ltr to rtl on the host should keep its month at rest, and scroll to the next one
+  whose direction changes (DP-72) from ltr to rtl on the host should go to the next month by a wheel afterwards
+  whose direction changes (DP-72) from ltr to rtl on the host should keep its month when the direction changes back 300ms later
+  whose direction changes (DP-72) from ltr to rtl on an element around it should keep its month at rest, and scroll to the next one
+  whose direction changes (DP-72) from ltr to rtl on an element around it should go to the next month by a wheel afterwards
+  whose direction changes (DP-72) from ltr to rtl on an element around it should keep its month when the direction changes back 300ms later
+  whose direction changes (DP-72) from ltr to rtl on the root should keep its month at rest, and scroll to the next one
+  whose direction changes (DP-72) from ltr to rtl on the root should go to the next month by a wheel afterwards
+  whose direction changes (DP-72) from ltr to rtl on the root should keep its month when the direction changes back 300ms later
+  whose direction changes (DP-72) from rtl to ltr on the host should keep its month at rest, and scroll to the next one
+  whose direction changes (DP-72) from rtl to ltr on the host should go to the next month by a wheel afterwards
+  whose direction changes (DP-72) from rtl to ltr on the host should keep its month when the direction changes back 300ms later
+  whose direction changes (DP-72) from rtl to ltr on an element around it should keep its month at rest, and scroll to the next one
+  whose direction changes (DP-72) from rtl to ltr on an element around it should go to the next month by a wheel afterwards
+  whose direction changes (DP-72) from rtl to ltr on an element around it should keep its month when the direction changes back 300ms later
+  whose direction changes (DP-72) from rtl to ltr on the root should keep its month at rest, and scroll to the next one
+  whose direction changes (DP-72) from rtl to ltr on the root should go to the next month by a wheel afterwards
+  whose direction changes (DP-72) from rtl to ltr on the root should keep its month when the direction changes back 300ms later
+  whose direction changes and changes back in one task (DP-75) ltr should keep its month in each frame, twice, by the host
+  whose direction changes and changes back in one task (DP-75) ltr should keep its month in each frame, twice, by an element around it
+  whose direction changes and changes back in one task (DP-75) ltr should keep the month that a wheel has come to rest at
+  whose direction changes and changes back in one task (DP-75) rtl should keep its month in each frame, twice, by the host
+  whose direction changes and changes back in one task (DP-75) rtl should keep its month in each frame, twice, by an element around it
+  whose direction changes and changes back in one task (DP-75) rtl should keep the month that a wheel has come to rest at
+## N6 a jump is taken back also after a wheel (DP-76), firefox: 2 failed, 0 passed 
+  on a busy page (DP-76) should go to the next month by a wheel at rest, ltr
+  on a busy page (DP-76) should go to the next month by a wheel at rest, rtl
+## M1 watch only a scroll that code started (DP-65), chromium: 18 failed, 10 passed 
+  scroll of the user’s own (DP-65) ltr should end at a month after a wheel of 0.008333333333333333 of a month without the browser’s snapping
+  scroll of the user’s own (DP-65) ltr should end at a month after a wheel of 0.4 of a month without the browser’s snapping
+  scroll of the user’s own (DP-65) ltr should end at a month after a wheel of 0.7 of a month without the browser’s snapping
+  scroll of the user’s own (DP-65) ltr should end at a month after a wheel of -0.008333333333333333 of a month without the browser’s snapping
+  scroll of the user’s own (DP-65) ltr should end at a month after a wheel of -0.4 of a month without the browser’s snapping
+  scroll of the user’s own (DP-65) ltr should end at a month after a wheel of -0.7 of a month without the browser’s snapping
+  scroll of the user’s own (DP-65) ltr should end at a month after a wheel across and one downward 2 frames later, try 2
+  scroll of the user’s own (DP-65) ltr should end at a month after a wheel across and one downward 2 frames later, try 3
+  scroll of the user’s own (DP-65) ltr should end at a month after a wheel across and one downward 2 frames later, try 4
+  scroll of the user’s own (DP-65) ltr should end at a month after a wheel across and one downward 5 frames later, try 4
+  scroll of the user’s own (DP-65) rtl should end at a month after a wheel of 0.008333333333333333 of a month without the browser’s snapping
+  scroll of the user’s own (DP-65) rtl should end at a month after a wheel of 0.4 of a month without the browser’s snapping
+  scroll of the user’s own (DP-65) rtl should end at a month after a wheel of 0.7 of a month without the browser’s snapping
+  scroll of the user’s own (DP-65) rtl should end at a month after a wheel of -0.008333333333333333 of a month without the browser’s snapping
+  scroll of the user’s own (DP-65) rtl should end at a month after a wheel of -0.4 of a month without the browser’s snapping
+  scroll of the user’s own (DP-65) rtl should end at a month after a wheel of -0.7 of a month without the browser’s snapping
+  scroll of the user’s own (DP-65) rtl should end at a month after a wheel across and one downward 5 frames later, try 3
+  scroll of the user’s own (DP-65) rtl should end at a month after a wheel across and one downward 5 frames later, try 4
+## M2 0.01 of a month counts as in place (DP-65), chromium: 4 failed, 24 passed 
+  scroll of the user’s own (DP-65) ltr should end at a month after a wheel of 0.008333333333333333 of a month without the browser’s snapping
+  scroll of the user’s own (DP-65) ltr should end at a month after a wheel of -0.008333333333333333 of a month without the browser’s snapping
+  scroll of the user’s own (DP-65) rtl should end at a month after a wheel of 0.008333333333333333 of a month without the browser’s snapping
+  scroll of the user’s own (DP-65) rtl should end at a month after a wheel of -0.008333333333333333 of a month without the browser’s snapping
+## M3 a jump forgets its month once placed (DP-66), chromium: 7 failed, 7 passed 
+  date that is shown while a scroll still ends (DP-66) ltr should stay at the date that the page wrote when the months are moved once more
+  date that is shown while a scroll still ends (DP-66) ltr should stay at the day of a key, with its focus, when the months are moved back
+  date that is shown while a scroll still ends (DP-66) ltr should leave the focus where the user moved it meanwhile
+  date that is shown while a scroll still ends (DP-66) rtl should stay at the date that the page wrote when the months are moved once more
+  date that is shown while a scroll still ends (DP-66) rtl should stay at the day of a key, with its focus, when the months are moved back
+  date that is shown while a scroll still ends (DP-66) rtl should leave the focus where the user moved it meanwhile
+  date that is shown while a scroll still ends (DP-66) rtl 1 frames after should show the date that the page wrote after a fast swipe
+## M4 the focus stays where the redrawn days put it (DP-66), chromium: 2 failed, 12 passed 
+  date that is shown while a scroll still ends (DP-66) ltr should stay at the day of a key, with its focus, when the months are moved back
+  date that is shown while a scroll still ends (DP-66) rtl should stay at the day of a key, with its focus, when the months are moved back
+## M5 the day takes the focus back from where the user moved it (DP-66), chromium: 2 failed, 12 passed 
+  date that is shown while a scroll still ends (DP-66) ltr should leave the focus where the user moved it meanwhile
+  date that is shown while a scroll still ends (DP-66) rtl should leave the focus where the user moved it meanwhile
+## M6 a return places no month (DP-67), chromium: 2 failed, 6 passed 
+  that the page hides (DP-67) ltr should show the month that the button named, with no rest of its scroll
+  that the page hides (DP-67) rtl should show the month that the button named, with no rest of its scroll
+## M7 the month at rest holds until a wheel or a finger (DP-69), chromium: 2 failed, 0 passed 
+  months that are scrolled at rest (DP-69) should stay at the month that a scroll without a wheel or a finger shows, ltr
+  months that are scrolled at rest (DP-69) should stay at the month that a scroll without a wheel or a finger shows, rtl
+## M8 a place by the calendar's width (DP-37, DP-62, DP-63), chromium: 23 failed, 18 passed 
+  window that changes during a scroll ltr on its side should end at the month that the button named after a turn in one step (DP-37)
+  window that changes during a scroll ltr on its side should end at the month that the button named after a turn in two steps (DP-37)
+  window that changes during a scroll ltr on its side should end at a month beside the scroll after a turn 1 frames after a wheel (DP-63)
+  window that changes during a scroll ltr on its side should end at a month beside the scroll after a turn 1 frames after a finger has left (DP-63)
+  window that changes during a scroll ltr on its side should end at a month beside the scroll after a turn 5 frames after a finger has left (DP-63)
+  window that changes during a scroll ltr upright should end at the month that the button named after a turn in one step (DP-37)
+  window that changes during a scroll ltr upright should end at the month that the button named after a turn in two steps (DP-37)
+  window that changes during a scroll ltr upright should end at a month beside the scroll after a turn 1 frames after a wheel (DP-63)
+  window that changes during a scroll ltr upright should end at a month beside the scroll after a turn 5 frames after a wheel (DP-63)
+  window that changes during a scroll ltr upright should end at a month beside the scroll after a turn 1 frames after a finger has left (DP-63)
+  window that changes during a scroll ltr upright should end at a month beside the scroll after a turn 5 frames after a finger has left (DP-63)
+  window that changes during a scroll ltr should go on with the swipe when the window turns upright (DP-37)
+  window that changes during a scroll rtl on its side should end at the month that the button named after a turn in one step (DP-37)
+  window that changes during a scroll rtl on its side should end at the month that the button named after a turn in two steps (DP-37)
+  window that changes during a scroll rtl on its side should end at a month beside the scroll after a turn 1 frames after a finger has left (DP-63)
+  window that changes during a scroll rtl on its side should end at a month beside the scroll after a turn 5 frames after a finger has left (DP-63)
+  window that changes during a scroll rtl upright should end at the month that the button named after a turn in one step (DP-37)
+  window that changes during a scroll rtl upright should end at the month that the button named after a turn in two steps (DP-37)
+  window that changes during a scroll rtl upright should end at a month beside the scroll after a turn 1 frames after a wheel (DP-63)
+  window that changes during a scroll rtl upright should end at a month beside the scroll after a turn 5 frames after a wheel (DP-63)
+  window that changes during a scroll rtl upright should end at a month beside the scroll after a turn 1 frames after a finger has left (DP-63)
+  window that changes during a scroll rtl upright should end at a month beside the scroll after a turn 5 frames after a finger has left (DP-63)
+  window that changes during a scroll rtl should go on with the swipe when the window turns upright (DP-37)
+## M9 the month placed at each new size (DP-37, DP-63), chromium: 9 failed, 19 passed 
+  window that changes during a scroll ltr on its side should end at a month beside the scroll after a turn 1 frames after a finger has left (DP-63)
+  window that changes during a scroll ltr on its side should end at a month beside the scroll after a turn 5 frames after a finger has left (DP-63)
+  window that changes during a scroll ltr upright should end at a month beside the scroll after a turn 1 frames after a wheel (DP-63)
+  window that changes during a scroll ltr upright should end at a month beside the scroll after a turn 5 frames after a wheel (DP-63)
+  window that changes during a scroll ltr should go on with the swipe when the window gets lower (DP-37)
+  window that changes during a scroll ltr should go on with the swipe when the window turns upright (DP-37)
+  window that changes during a scroll rtl upright should end at a month beside the scroll after a turn 5 frames after a wheel (DP-63)
+  window that changes during a scroll rtl should go on with the swipe when the window gets lower (DP-37)
+  window that changes during a scroll rtl should go on with the swipe when the window turns upright (DP-37)
+## M10 scrollend alone ends a scroll (DP-64), chromium: 3 failed, 50 passed 
+  scroll that something stops on its way (DP-64) ltr should end at the month that the button named with a wheel turned downward 0ms after the press
+  scroll that something stops on its way (DP-64) ltr should end at the month that the button named with a wheel turned downward 100ms after the press
+  scroll that something stops on its way (DP-64) rtl should end at the month that the button named with a wheel turned downward 0ms after the press
+## M11 every wheel takes the scroll over (DP-64), chromium: 2 failed, 9 passed 
+  scroll that something stops on its way (DP-64) rtl should leave the button’s scroll for a wheel that turns the months back
+  scroll that something stops on its way (DP-64) rtl should end at the month that the button named with a wheel turned downward 0ms after the press
+## M12 no wheel takes the scroll over (DP-64), chromium: 3 failed, 8 passed 
+  scroll that something stops on its way (DP-64) ltr should leave the button’s scroll for a wheel that turns the months back
+  scroll that something stops on its way (DP-64) rtl should leave the button’s scroll for a wheel that turns the months back
+  scroll that something stops on its way (DP-64) should leave the button’s scroll for a wheel with Shift that turns the months back
+## M13 a wheel with Shift takes nothing over (DP-64), chromium: 1 failed, 10 passed 
+  scroll that something stops on its way (DP-64) should leave the button’s scroll for a wheel with Shift that turns the months back
+## M14 a resting finger counts as standing still (DP-64), chromium: 3 failed, 20 passed 
+  window that changes during a scroll rtl should go on with the swipe when the window turns upright (DP-37)
+  scroll that something stops on its way (DP-64) ltr should leave the months where a finger holds them, until it leaves
+  scroll that something stops on its way (DP-64) rtl should leave the months where a finger holds them, until it leaves
+## M8b a place by the calendar's width, exact in the sheet and rounded in the script (DP-62), chromium: 8 failed, 0 passed 
+  calendar whose width has a fraction (DP-62) 341.5px ltr should stay at the month of 2025-08-17, and go to the next one
+  calendar whose width has a fraction (DP-62) 341.5px ltr should stay at the month of 2099-11-17, and go to the next one
+  calendar whose width has a fraction (DP-62) 341.5px rtl should stay at the month of 2025-08-17, and go to the next one
+  calendar whose width has a fraction (DP-62) 341.5px rtl should stay at the month of 2099-11-17, and go to the next one
+  calendar whose width has a fraction (DP-62) 319.9167px ltr should stay at the month of 2025-08-17, and go to the next one
+  calendar whose width has a fraction (DP-62) 319.9167px ltr should stay at the month of 2099-11-17, and go to the next one
+  calendar whose width has a fraction (DP-62) 319.9167px rtl should stay at the month of 2025-08-17, and go to the next one
+  calendar whose width has a fraction (DP-62) 319.9167px rtl should stay at the month of 2099-11-17, and go to the next one
+## M15 a calendar that is not drawn is placed (DP-61), chromium: 1 failed, 32 passed 
+  calendar that is not drawn (DP-61) should raise no error when a closed picker joins the page, and joins it again
+## M6 a return places no month (DP-67), webkit: 2 failed, 6 passed 
+  that the page hides (DP-67) ltr should show the month that the button named, with no rest of its scroll
+  that the page hides (DP-67) rtl should show the month that the button named, with no rest of its scroll
+## N8 100cqi, and a jump at rest stays where it is (DP-71), webkit: 10 failed, 0 passed 
+  whose boxes around it change at rest (DP-71) ltr should keep its month when an element around it becomes a grid
+  whose boxes around it change at rest (DP-71) ltr should keep its month when an element around it loses its box
+  whose boxes around it change at rest (DP-71) ltr should keep its month when an element around it is a flex container for two frames
+  whose boxes around it change at rest (DP-71) ltr should keep its month when the host gets a box
+  whose boxes around it change at rest (DP-71) ltr should keep its month when the page hides it and shows it in one task
+  whose boxes around it change at rest (DP-71) rtl should keep its month when an element around it becomes a grid
+  whose boxes around it change at rest (DP-71) rtl should keep its month when an element around it loses its box
+  whose boxes around it change at rest (DP-71) rtl should keep its month when an element around it is a flex container for two frames
+  whose boxes around it change at rest (DP-71) rtl should keep its month when the host gets a box
+  whose boxes around it change at rest (DP-71) rtl should keep its month when the page hides it and shows it in one task
+## N2 a jump at rest stays where it is (DP-71), webkit: 0 failed, 10 passed 
+
+## N3 the directions are not compared during a scroll (DP-72), webkit: 0 failed, 22 passed 
+
+## N7 a scroll from rest keeps the direction of the one before (DP-72, first month), webkit: 2 failed, 20 passed 
+  whose direction changes (DP-72) from ltr to rtl should go on by a wheel from the first month, which a new direction doesn’t move
+  whose direction changes (DP-72) from rtl to ltr should go on by a wheel from the first month, which a new direction doesn’t move
+## N3 the directions are not compared during a scroll (DP-72), firefox: 0 failed, 22 passed 
+
+## M16 361px in the sheet, chromium: 16 failed, 0 passed 
+  calendar whose width has a fraction (DP-62) 341.5px ltr should stay at the month of 2025-08-17, and go to the next one
+  calendar whose width has a fraction (DP-62) 341.5px ltr should stay at the month of 2099-11-17, and go to the next one
+  calendar whose width has a fraction (DP-62) 341.5px rtl should stay at the month of 2025-08-17, and go to the next one
+  calendar whose width has a fraction (DP-62) 341.5px rtl should stay at the month of 2099-11-17, and go to the next one
+  calendar whose width has a fraction (DP-62) 319.9167px ltr should stay at the month of 2025-08-17, and go to the next one
+  calendar whose width has a fraction (DP-62) 319.9167px ltr should stay at the month of 2099-11-17, and go to the next one
+  calendar whose width has a fraction (DP-62) 319.9167px rtl should stay at the month of 2025-08-17, and go to the next one
+  calendar whose width has a fraction (DP-62) 319.9167px rtl should stay at the month of 2099-11-17, and go to the next one
+  that the page hides (DP-67) ltr should show its month in its place again
+  that the page hides (DP-67) ltr should show the month that the button named, with no rest of its scroll
+  that the page hides (DP-67) ltr should show a month in its place after a wheel that the hiding stopped
+  that the page hides (DP-67) ltr should show the date that the page wrote meanwhile
+  that the page hides (DP-67) rtl should show its month in its place again
+  that the page hides (DP-67) rtl should show the month that the button named, with no rest of its scroll
+  that the page hides (DP-67) rtl should show a month in its place after a wheel that the hiding stopped
+  that the page hides (DP-67) rtl should show the date that the page wrote meanwhile
+## M21 a place by the width, and neither the return nor a later opening places the month (DP-61), chromium: 3 failed, 1 passed 
+  calendar that is not drawn (DP-61) should have the month in its place after a turn in the years
+  calendar that is not drawn (DP-61) should have the month in its place after a turn in the input view
+  calendar that is not drawn (DP-61) should have the month in its place at an opening after a turn
+## M22 M21, and a jump at rest stays where it is (DP-61), chromium: 3 failed, 1 passed 
+  calendar that is not drawn (DP-61) should have the month in its place after a turn in the years
+  calendar that is not drawn (DP-61) should have the month in its place after a turn in the input view
+  calendar that is not drawn (DP-61) should have the month in its place at an opening after a turn

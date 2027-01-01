@@ -99,7 +99,10 @@ export const secondaryTokens: ReadonlySignal<TokenPackage> = computed(() =>
     .build(),
 );
 
-/** The divider's colour and thickness, on the bar. */
+/**
+ * The divider's colour and thickness, on the bar, and on the tabs, whose height
+ * leaves the thickness to the divider.
+ */
 export const dividerTokens: ReadonlySignal<TokenPackage> = computed(() =>
   t
     .set('md.comp.divider')
@@ -107,7 +110,7 @@ export const dividerTokens: ReadonlySignal<TokenPackage> = computed(() =>
     .renderDeclarations((path, declarations) => ({
       path,
       declarations,
-      selectors: ['.bar'],
+      selectors: ['.bar', `::slotted(${TABS})`],
     }))
     .build(),
 );

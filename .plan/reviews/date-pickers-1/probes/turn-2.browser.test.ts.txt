@@ -1,0 +1,36 @@
+import { it } from 'vitest';
+import { commands, server, userEvent } from 'vitest/browser';
+import { nextFrame } from '../browser.ts';
+import { LOW, PHONE, monthName, nativeButton, openPicker, part, shownMonth } from './modal-date-picker.fixtures.ts';
+const frames = async (n: number) => { for (let i = 0; i < n; i += 1) await nextFrame(); };
+// After the frame's own observers have run, and so what it paints.
+const painted = async () => { await nextFrame(); await new Promise<void>((r) => { const c = new MessageChannel(); c.port1.onmessage = () => r(); c.port2.postMessage(0); }); };
+const V = { value: '2025-08-17' };
+const off = (p: any) => Math.round(shownMonth(p).getBoundingClientRect().left - part(p, '.months').getBoundingClientRect().left);
+const frame = () => window.frameElement as HTMLElement; const css0 = frame().style.cssText;
+const setSize = (w: number, h: number) => { frame().style.width = w + 'px'; frame().style.height = h + 'px'; };
+const inView = (p: any) => { const s = part(p, '.months').getBoundingClientRect(); return [...part(p, '.months').querySelectorAll('.month')].filter((m) => { const b = m.getBoundingClientRect(); return b.right > s.left + 1 && b.left < s.right - 1; }).map((m) => m.ariaLabel).join('+') || 'none'; };
+const watch = async (p: any, n: number) => { const seen: string[] = []; for (let i = 0; i < n; i += 1) { await painted(); const v = inView(p); if (seen.at(-1) !== v) seen.push(v); } return seen; };
+const lines: string[] = [];
+const TURNS = [['none', LOW, null], ['on its side', PHONE, LOW], ['upright', LOW, PHONE], ['lower', LOW, [871, 331]]] as const;
+const go = (name: string, dir: string, turn: (typeof TURNS)[number], act: (p: any, sg: number) => Promise<void>, reps = 4, n = 100) => {
+  it([dir, turn[0], name].join(' '), async ({ task }) => { lines.length = 0; const ends: unknown[] = [];
+    for (let r = 0; r < reps; r += 1) { const p = await openPicker({ attributes: { ...V, dir }, window: turn[1] }); await frames(4);
+      await act(p, dir === 'rtl' ? -1 : 1); const named = monthName(p); if (turn[2]) setSize(turn[2][0], turn[2][1]); const s = await watch(p, n);
+      ends.push([named, '->', monthName(p), off(p), part(p, '.months').classList.contains('free') ? 'free' : '', s.length > 6 ? [...s.slice(0, 3), '…', ...s.slice(-2)] : s]);
+      frame().style.cssText = css0; p.host.remove(); p.opener.remove(); }
+    (task.meta as any).probe = ends.map((l) => JSON.stringify(l)).join('\n'); }, 28000); };
+for (const dir of ['ltr', 'rtl']) for (const turn of TURNS) {
+  for (const w of [1, 5]) go('wheel 0.8, ' + w + ' frames', dir, turn, async (p, sg) => { const sc = part(p, '.months'); await userEvent.wheel(sc, { delta: { x: sg * sc.clientWidth * 0.8 } }); await frames(w); }, 3);
+  if (turn[0] === 'none' || turn[0] === 'lower') go('next, then wheel down', dir, turn, async (p) => { nativeButton(p, '.next').click(); await userEvent.wheel(part(p, '.months'), { delta: { y: 60 } }); }, 3, 200);
+  if (server.browser === 'chromium') {
+    const at = (p: any, sg: number, q: number) => { const x = part(p, '.months').getBoundingClientRect(); return [sg < 0 ? x.left + 15 + q * x.width : x.right - 15 - q * x.width, x.top + 150] as [number, number]; };
+    const drag = async (p: any, sg: number, b: number, k: number) => { await commands.touch('touchStart', [at(p, sg, 0)] as any); for (let i = 1; i <= k; i += 1) { await commands.touch('touchMove', at(p, sg, (b * i) / k)); await nextFrame(); } };
+    const start = async (p: any, sg: number, b: number, k: number) => { await commands.touch('touchStart', at(p, sg, 0)); for (let i = 1; i <= k; i += 1) { await commands.touch('touchMove', at(p, sg, (b * i) / k)); await nextFrame(); } }; void drag;
+    for (const w of [1, 5]) { go('finger off at 0.6, ' + w + ' frames', dir, turn, async (p, sg) => { await start(p, sg, 0.6, 8); await commands.touch('touchEnd'); await frames(w); });
+    go('fling at 0.35, ' + w + ' frames', dir, turn, async (p, sg) => { await start(p, sg, 0.35, 2); await commands.touch('touchEnd'); await frames(w); }); }
+  }
+}
+for (const w of ['320.4px', '341.5px', '300.75px', '320px']) it('width ' + w, async ({ task }) => { const st = document.createElement('style'); st.textContent = 'mx-modal-date-picker::part(impl){inline-size:' + w + '}'; document.head.append(st);
+  const p = await openPicker({ attributes: V, window: PHONE }); const s = await watch(p, 30); const a = [monthName(p), off(p), s]; nativeButton(p, '.next').click(); const t = await watch(p, 120); st.remove();
+  (task.meta as any).probe = JSON.stringify([part(p, '.months').clientWidth, 'opened', a, 'next', monthName(p), off(p), t]); }, 28000);

@@ -46,7 +46,7 @@ export const scrollSnippet = `mx-chip-set.scrolling {
 
 ## When not to use
 
-- A group of buttons. Use `mx-button-group` or `mx-connected-button-group`.
+- A group of buttons, such as actions or suggestions. Use `mx-button-group` or `mx-connected-button-group`.
 - Choosing one value for a form. Use radios or `mx-select`: the set has no `value`.
 
 ## Quick start
@@ -100,12 +100,12 @@ When the page removes an input chip that has focus, in its `remove` handler or l
 
 - **Role:** the host has the role `toolbar`, and the page names it.
 - **Name:** `aria-label` or `aria-labelledby` on the host.
-- **Children:** the chips are the set's children, and their buttons are below the toolbar in the accessibility tree. Another element in the set is slotted content, which the arrow keys don't reach.
+- **Children:** the chips are the set's children, and their buttons are below the toolbar in the accessibility tree. Another element in the set, such as an `mx-button`, is slotted content and no item of the set: a button is a tab stop of its own, which the arrow keys pass by.
 - **Press targets:** each chip takes presses in a target 48 px high, 8 px above and below it. The 16 px between rows keeps the targets of two rows apart. A container that clips its overflow cuts the targets, and an element painted over a target takes the presses there. A control nearer to another control than the target's reach gives up the band between them to the one painted later, even inside its own box. Where a target reaches past a scroll container's block-end or inline-end padding edge, it lengthens the scrollable area by as much as it reaches past the chip, up to 8 px at the block end, and 7 px at the inline end past an input chip's remove button. A container whose padding is at least that much doesn't scroll for it.
 
 ## Anatomy
 
-- `default` slot: the chips, `mx-assist-chip`, `mx-filter-chip`, `mx-input-chip` and `mx-suggestion-chip`.
+- `default` slot: the chips, `mx-filter-chip` and `mx-input-chip`.
 - The host is the set's box, a flex container that wraps.
 
 ## Theming

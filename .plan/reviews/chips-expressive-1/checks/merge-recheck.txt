@@ -1,0 +1,45 @@
+The recheck of #1319 at 54e1b643e, the merge of main, 2027-01-01. In slot h.
+
+## The tree
+$ git log -1 --format=%P 54e1b643e
+f4191de61fb1e1a2e2882b41fadfb77a8d600cf7 123f97c75b268d4a9ee04d4427793eed03e36160
+$ git merge-base --all f4191de61 origin/repo/spec-rows-1
+18f17c2d5a1abc4881d9b50146224047bb1d0f08
+$ git merge-tree --write-tree --merge-base=18f17c2d5 123f97c75 f4191de61
+dab38f398ce8b8ce6ef0e0db8fac69cff3ca6bea
+CONFLICT (content): Merge conflict in packages/material-x/tests/__snapshots__/traits-baseline.json   (the only one)
+$ git diff --stat dab38f398 54e1b643e
+ .../tests/__snapshots__/traits-baseline.json       | 320 +--------------------
+ 1 file changed, 1 insertion(+), 319 deletions(-)
+
+## traits-baseline.json against main's
+$ node traits-baseline-diff.mjs      (probes/traits-baseline-diff.mjs.txt, from the repository's root)
+main 66 head 64 pre-merge 63
+only in main [ 'mx-assist-chip', 'mx-suggestion-chip' ] only in head []
+main minus the two elements, with the rename == head: true
+names of the removed elements left in head: false  ChipLike left: false  KeepOpen entries: 64
+
+Lines that name "ChipLike" / "FilterChipLike", as a key or a symbol:
+18f17c2d5  68 / 0      repo/spec-rows-1, in the branch
+f9b4f8507  0 / 64      the unit's implementation, 2026-12-30 18:11 +0000
+3b610c81f  0 / 64      the accepted head
+f4191de61  0 / 64      the merge's first parent
+123f97c75  69 / 0      main, the merge's second parent
+54e1b643e  0 / 65      the merge
+$ git log -S FilterChipLike f4191de61 -- packages/material-x      f9b4f8507 alone
+
+## The names of the removed elements
+$ git grep -niE "(assist|suggestion)-?chip" 54e1b643e -- ':!.plan' ':!packages/*/.plan' ':!packages/tproc/tokens'
+.agents/docs/accessibility.md:142
+.agents/docs/architecture.md:101
+The same command at f4191de61 finds accessibility.md:122 and architecture.md:101.
+
+## The rows
+Five files, unmutated, one engine at a time, on a machine that other sessions used too. In packages/material-x:
+MX_TEST_ENGINES=<engine> aube exec just test tests/traits-baseline.browser.test.ts tests/chip/chip-press.browser.test.ts
+  tests/chip/chip-set.browser.test.ts tests/chip/chip.browser.test.ts tests/chip/chip.spec.browser.test.ts
+
+firefox   5 files passed, 421 rows passed, 10 skipped, 0 failed   210 s
+webkit    5 files passed, 411 rows passed, 20 skipped, 0 failed   139 s
+
+The same five files at be13d813c (engines.txt) add up to 421 / 10 in Firefox and 411 / 20 in WebKit.

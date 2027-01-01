@@ -1,0 +1,114 @@
+// With every text enlarged, do the parts of the fields overlap or get cut, and does a repair change a field at its own size?
+// Run in packages/site after a build of the site, from a copy of this file there: SHOTS=<directory> ADD=<file> node fields.ts
+// The site has no mx-multiline-text-field. ADD is a bundle of it, from material-x's build, made in packages/material-x with
+// aube exec rolldown text-field/multiline-text-field.js --format esm --file <file>. ONLY=<part of a name> reads some cases, PAGE=<path> another page.
+import { serveSite } from './tests/support/serve.ts';
+import { DIST, launchBrowser, openPage, waitForFonts } from './tests/support/site.ts';
+
+const I = (slot: string) => `<mx-icon slot="${slot}">favorite</mx-icon>`;
+const L = '<span slot="label">Name</span>';
+const S = '<span slot="support">Supporting text</span>', C = '<span slot="counter">4/20</span>';
+const LONG = '<span slot="support">A supporting text that takes more than one line in a phone</span>';
+const O = '<mx-option value="a">Apple</mx-option><mx-option value="b">Banana</mx-option>';
+const F: [string, string][] = [];
+for (const [kind, attr] of [['filled', ''], ['outlined', 'outlined']] as const) {
+  F.push(
+    [`text field, ${kind}, value`, `<mx-text-field ${attr} value="Text">${L}${S}${C}</mx-text-field>`],
+    [`text field, ${kind}, empty`, `<mx-text-field ${attr}>${L}</mx-text-field>`],
+    [`text field, ${kind}, empty, FOCUS`, `<mx-text-field ${attr}>${L}</mx-text-field>`],
+    [`text field, ${kind}, no label`, `<mx-text-field ${attr} value="Text"></mx-text-field>`],
+    [`text field, ${kind}, icons and affixes`, `<mx-text-field ${attr} value="Text">${L}${I('lead')}${I('trail')}<span slot="prefix">$</span><span slot="suffix">kg</span>${LONG}${C}</mx-text-field>`],
+    [`multiline, ${kind}`, `<mx-multiline-text-field ${attr} value="One&#10;Two">${L}${S}</mx-multiline-text-field>`],
+    [`select, ${kind}, value`, `<mx-select ${attr} value="b">${L}${S}${O}</mx-select>`],
+    [`select, ${kind}, empty`, `<mx-select ${attr}>${L}${O}</mx-select>`],
+  );
+}
+F.push(['scroll field', '<mx-scroll-field aria-label="Minutes" min="0" max="59" value="30"></mx-scroll-field>'], ['scroll field, typed', '<mx-scroll-field aria-label="Minutes" mode="input" min="0" max="59" value="30"></mx-scroll-field>'], ['scroll field, 4 digits', '<mx-scroll-field aria-label="Year" min="1990" max="2030" value="2026"></mx-scroll-field>']);
+
+/** A band above the input's line that is a line of text itself, and a raised label that scales from its top. */
+const TRIAL = `
+/* The default sizes: 8px above and below, the raised label's line 16px, the input's 24px. The built sheets rename their properties. */
+:host(:not([outlined])):has(.label .has-slotted) {
+  grid-template-areas: 'b b b b b b b b b' 'a L P I I I S T z' 's s s s s s s s s';
+  grid-template-rows: auto auto 0;
+}
+:host(:not([outlined])):has(.label .has-slotted):has(.support .has-slotted, .counter .has-slotted) { grid-template-rows: auto auto min-content; row-gap: 0; }
+:host(:not([outlined])):has(.label .has-slotted) .texts { grid-area: s; margin-block-start: 4px; }
+:host(:not([outlined])):has(.label .has-slotted)::before { content: '\\200b'; grid-area: b; visibility: hidden; font-size: 12px; line-height: 16px; margin-block-start: 8px; }
+:host(:not([outlined])):has(.label .has-slotted) :is(.input, .prefix, .suffix) { margin-block: 0 8px; }
+:host(:not([outlined])):has(.label .has-slotted) .notched-outline { grid-area: 1 / 1 / 3 / -1; }
+:host(:not([outlined])):has(.label .has-slotted) :is(.lead, .trail) { grid-row: 1 / 3; }
+:host(:not([outlined])):has(.label .has-slotted)::after { grid-row: 1 / 3; }
+:is(.lead, .trail) { margin-block: 0; align-self: center; }
+:host::after { margin-block: 0; align-self: center; }
+.label .has-slotted { transform-origin: top left; }
+:host(:not([outlined])) .label .has-slotted { translate: 0 calc(-8px + 33.3333%); }
+:host(:focus-within) .label .has-slotted, :host(:state(populated)) .label .has-slotted, .input:not(:placeholder-shown) ~ .label .has-slotted { translate: 0 calc(-8px - 4.1667%); }
+:host([outlined]:focus-within) .label .has-slotted, :host([outlined]:state(populated)) .label .has-slotted, :host([outlined]) .input:not(:placeholder-shown) ~ .label .has-slotted { translate: 4px calc(-16px - 37.5%); }
+:host([outlined]:focus-within):has(.lead.has-slotted) .label .has-slotted, :host([outlined]:state(populated)):has(.lead.has-slotted) .label .has-slotted, :host([outlined]):has(.lead.has-slotted) .input:not(:placeholder-shown) ~ .label .has-slotted { translate: -36px calc(-16px - 37.5%); }`;
+
+const server = await serveSite(DIST);
+const browser = await launchBrowser();
+const page = await openPage(browser, { viewport: { width: 412, height: 900 }, isMobile: true, hasTouch: true, reducedMotion: 'reduce' });
+await page.goto(server.url + (process.env['PAGE'] ?? 'material-x/components/'));
+await waitForFonts(page);
+if (process.env['ADD']) await page.addScriptTag({ type: 'module', content: await (await import('node:fs/promises')).readFile(process.env['ADD'], 'utf8') });
+await page.waitForTimeout(500);
+console.log('not defined:', await page.evaluate(() => ['mx-text-field', 'mx-multiline-text-field', 'mx-select', 'mx-option', 'mx-scroll-field', 'mx-icon'].filter((n) => !customElements.get(n)).join() || 'none'));
+const only = process.env['ONLY'];
+const defined = await page.evaluate((list) => list.filter(([, html]) => customElements.get(html.match(/<([\w-]+)/)![1]!)), F.filter(([name]) => !only || name.includes(only)));
+await page.evaluate((list) => {
+  const style = document.createElement('style'); style.id = 'probe'; document.head.append(style);
+  const root = document.createElement('div'); root.id = 'probe-root';
+  root.style.cssText = 'position:absolute;inset:0 0 auto 0;z-index:99999;background:#fff;color:#000;padding:16px';
+  for (const [name, html] of list) { const box = document.createElement('div'); box.dataset.name = name; box.style.marginBlockEnd = '20px'; box.innerHTML = html; const f = box.firstElementChild as HTMLElement; if (f.localName !== 'mx-scroll-field') f.style.cssText = 'display:grid;inline-size:100%'; root.append(box); }
+  document.body.append(root); scrollTo(0, 0);
+}, defined);
+await page.waitForTimeout(500);
+
+const read = () => [...document.querySelectorAll<HTMLElement>('#probe-root > div')].map((box) => {
+  const host = box.firstElementChild as HTMLElement; const sr = host.shadowRoot!;
+  if (host.dataset['skip']) return '';
+  if (box.dataset.name!.includes('FOCUS')) host.focus();
+  const n = (v: number) => +v.toFixed(1);
+  const at = host.getBoundingClientRect();
+  if (host.localName === 'mx-scroll-field') {
+    const typed = host.getAttribute('mode') === 'input'; const el = typed ? sr.querySelector('.text')! : sr.querySelector('.scroller div.chosen')!;
+    const cs = getComputedStyle(el); const c = document.createElement('canvas').getContext('2d')!; c.font = cs.font; const t = typed ? (el as HTMLInputElement).value : el.getAttribute('data-text')!; const m = c.measureText(t);
+    const cell = el.getBoundingClientRect();
+    return `${box.dataset.name}: field ${n(at.width)}x${n(at.height)}, cell ${n(cell.width)}x${n(cell.height)}, number ${t} at ${cs.fontSize}, ${n(m.width)} wide, digits ${n(m.actualBoundingBoxAscent + m.actualBoundingBoxDescent)} high`;
+  }
+  const field = sr.querySelector('.notched-outline')!.getBoundingClientRect();
+  const y = (r: DOMRect) => `${n(r.top - field.top)}..${n(r.bottom - field.top)}`;
+  const lab = host.querySelector('[slot=label]'); const input = sr.querySelector('.input')!; const i = input.getBoundingClientRect();
+  let out = `${box.dataset.name}: field ${n(field.height)} high, input ${y(i)}`;
+  if (lab) {
+    const slot = sr.querySelector('.label slot')!.getBoundingClientRect(); const raised = slot.height < parseFloat(getComputedStyle(sr.querySelector('.label')!).lineHeight) - 1;
+    out += `, label ${raised ? 'raised ' : 'at rest '}${y(slot)} from ${n(slot.left - field.left)}`;
+    const over = Math.min(slot.bottom, i.bottom) - Math.max(slot.top, i.top);
+    if (raised && over > 0.5) out += ` OVER THE INPUT'S LINE by ${n(over)}`;
+  }
+  for (const [name, sel] of [['icon', '[slot=lead]']] as const) { const e = host.querySelector(sel); if (e) out += `, ${name} ${y(e.getBoundingClientRect())}`; }
+  const sup = host.querySelector('[slot=support]'), cnt = host.querySelector('[slot=counter]');
+  if (sup) { const g = document.createRange(); g.selectNodeContents(sup); const s = g.getBoundingClientRect(); out += `, support ${y(s)}`; if (cnt) { g.selectNodeContents(cnt); const c = g.getBoundingClientRect(); out += `, counter ${y(c)}`; if (c.left < s.right - 0.5) out += ` OVER THE SUPPORT by ${n(s.right - c.left)}`; if (c.right > at.right + 0.5) out += ' PAST THE FIELD'; } if (s.bottom > at.bottom + 0.5) out += ' PAST THE HOST'; }
+  if (input.scrollWidth > input.clientWidth + 1) out += `, input cut ${input.scrollWidth}/${input.clientWidth}`;
+  if (box.dataset.name!.includes('FOCUS')) (document.activeElement as HTMLElement).blur();
+  return out;
+});
+const kept: Record<string, string[]> = {};
+for (const way of ['as built', 'the trial']) for (const size of [100, 130, 200]) {
+  await page.evaluate(([css, s]) => {
+    document.querySelector('#probe')!.textContent = `html{-webkit-text-size-adjust:${s}% !important;text-size-adjust:${s}% !important} mx-icon{text-size-adjust:none}`;
+    for (const f of document.querySelectorAll('#probe-root > div > :is(mx-text-field, mx-multiline-text-field, mx-select)')) { const r = f.shadowRoot!; const g = globalThis as any; g.trial ??= new CSSStyleSheet(); g.trial.replaceSync(css); if (!r.adoptedStyleSheets.includes(g.trial)) r.adoptedStyleSheets = [...r.adoptedStyleSheets, g.trial]; }
+  }, [way === 'as built' ? '' : TRIAL, size] as const);
+  await page.waitForTimeout(500);
+  const rows = await page.evaluate(read); kept[way + size] = rows;
+  console.log(`\n[${way}, text at ${size}%]\n  ` + rows.join('\n  '));
+  if (process.env['SHOTS']) await page.locator('#probe-root').screenshot({ path: `${process.env['SHOTS']}/${way.replaceAll(' ', '-')}-${size}.png` });
+}
+const moved = kept['as built100']!.filter((r, i) => r !== kept['the trial100']![i]);
+for (const [i, r] of kept['the trial100']!.entries()) if (r !== kept['as built100']![i]) console.log('  ' + kept['as built100']![i] + '\n  -> ' + r);
+const same200 = kept['as built200']!.join() === kept['the trial200']!.join();
+console.log(same200 ? 'THE TRIAL DID NOTHING' : 'the trial applies');
+console.log('\nThe trial at 100% against as built:', moved.length ? moved.length + ' differ' : 'the same boxes');
+await browser.close(); await server.close();

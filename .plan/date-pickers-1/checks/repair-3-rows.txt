@@ -1,0 +1,66 @@
+The picker's present rows with the form of ../probes/repair-3/form.patch.txt, 2026-12-28, over d667c5075. The rows that fail:
+
+## chromium, modal-date-picker-calendar: 52 rows
+  none
+## chromium, modal-date-picker: 110 rows
+  should show the month that the button named, and no other, when it turns on its side
+  should show the month that the button named, and no other, when it turns upright
+  should show that month alone when the window turns on its side in two steps
+  should show that month alone when the window turns upright in two steps
+  should place the month that the header names when the window turns upright
+## chromium, modal-date-picker.spec: 39 rows
+  none
+## firefox, modal-date-picker-calendar: 52 rows
+  none
+## firefox, modal-date-picker: 110 rows
+  should show the month that the button named, and no other, when it turns on its side
+  should show the month that the button named, and no other, when it turns upright
+  should show that month alone when the window turns on its side in two steps
+  should show that month alone when the window turns upright in two steps
+## firefox, modal-date-picker.spec: 39 rows
+  should fit a window of 560 by 280 in each view, with the header beside: true
+## webkit, modal-date-picker-calendar: 52 rows
+  none
+## webkit, modal-date-picker: 110 rows
+  should show the month that the button named, and no other, when it turns on its side
+  should show the month that the button named, and no other, when it turns upright
+  should show that month alone when the window turns on its side in two steps
+  should show that month alone when the window turns upright in two steps
+## webkit, modal-date-picker.spec: 39 rows
+  none
+
+The spec row that fails in Firefox failed again when repeated, and passes with the code of d667c5075.
+How far the shown month is from its place there, left and right, in px (value, window, direction):
+1900-03-10 560 ltr 0 0
+1900-03-10 560 rtl 0 0
+1900-03-10 360 ltr 0 0
+1900-03-10 360 rtl 0 0
+1900-03-10 320 ltr 0 0
+1900-03-10 320 rtl 0 0
+1950-03-10 560 ltr 0 0
+1950-03-10 560 rtl 0 0
+1950-03-10 360 ltr 0 0
+1950-03-10 360 rtl 0 0
+1950-03-10 320 ltr 0 0
+1950-03-10 320 rtl 0 0
+2026-08-10 560 ltr 0.0333404541015625 0.0333404541015625
+2026-08-10 560 rtl -0.0333404541015625 -0.0333404541015625
+2026-08-10 360 ltr 0.0333404541015625 0.0333404541015625
+2026-08-10 360 rtl -0.0333404541015625 -0.0333404541015625
+2026-08-10 320 ltr 0.0333404541015625 0.0333404541015625
+2026-08-10 320 rtl -0.0333404541015625 -0.0333404541015625
+2026-09-10 560 ltr 0.0333404541015625 0.0333404541015625
+2026-09-10 560 rtl -0.0333404541015625 -0.0333404541015625
+2026-09-10 360 ltr 0.0333404541015625 0.0333404541015625
+2026-09-10 360 rtl -0.0333404541015625 -0.0333404541015625
+2026-09-10 320 ltr 0.0333404541015625 0.0333404541015625
+2026-09-10 320 rtl -0.0333404541015625 -0.0333404541015625
+2099-12-10 560 ltr 0 0
+2099-12-10 560 rtl 0 0
+2099-12-10 360 ltr 0 0
+2099-12-10 360 rtl 0 0
+2099-12-10 320 ltr 0 0
+2099-12-10 320 rtl 0 0
+In Chromium and WebKit every one of these readings is 0 0.
+
+The sheet with 361 in place of 360, in Chromium: 47 of 52 rows of modal-date-picker-calendar fail.

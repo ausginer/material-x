@@ -1,0 +1,134 @@
+# The fields with every text enlarged, read 2026-12-31 in Chromium with the emulation of a phone, 412px wide, for #1347.
+# probes/fields.ts.txt, on the built Components page at 99a70c674. Each pair is a top and a bottom edge from the container's top edge.
+# mx-icon is held at its size, as #1344 asks. "the trial" is the sheet in the probe, with the default sizes as plain numbers.
+
+not defined: none
+
+[as built, text at 100%]
+  text field, filled, value: field 56 high, input 24..48, label raised 7..25 from 16 OVER THE INPUT'S LINE by 1, support 61..75, counter 61..75
+  text field, filled, empty: field 56 high, input 24..48, label at rest 16..40 from 16
+  text field, filled, empty, FOCUS: field 56 high, input 24..48, label raised 7..25 from 16 OVER THE INPUT'S LINE by 1
+  text field, filled, no label: field 56 high, input 16..40
+  text field, filled, icons and affixes: field 56 high, input 24..48, label raised 7..25 from 52 OVER THE INPUT'S LINE by 1, icon 16..40, support 61..91, counter 61..75
+  multiline, filled: field 80 high, input 24..72, label raised 7..25 from 16 OVER THE INPUT'S LINE by 1, support 85..99
+  select, filled, value: field 56 high, input 24..48, label raised 7..25 from 16 OVER THE INPUT'S LINE by 1, support 61..75
+  select, filled, empty: field 56 high, input 24..48, label at rest 16..40 from 16
+  text field, outlined, value: field 56 high, input 16..40, label raised -9..9 from 20, support 61..75, counter 61..75
+  text field, outlined, empty: field 56 high, input 16..40, label at rest 16..40 from 16
+  text field, outlined, empty, FOCUS: field 56 high, input 16..40, label raised -9..9 from 20
+  text field, outlined, no label: field 56 high, input 16..40
+  text field, outlined, icons and affixes: field 56 high, input 16..40, label raised -9..9 from 16, icon 16..40, support 61..91, counter 61..75
+  multiline, outlined: field 80 high, input 16..64, label raised -9..9 from 20, support 85..99
+  select, outlined, value: field 56 high, input 16..40, label raised -9..9 from 20, support 61..75
+  select, outlined, empty: field 56 high, input 16..40, label at rest 16..40 from 16
+  scroll field: field 100x120, cell 100x52, number 30 at 57px, 64.8 wide, digits 43 high
+  scroll field, typed: field 100x120, cell 100x120, number 30 at 57px, 64.8 wide, digits 43 high
+  scroll field, 4 digits: field 186x120, cell 186x52, number 2026 at 57px, 129.6 wide, digits 43 high
+
+[as built, text at 130%]
+  text field, filled, value: field 63.2 high, input 24..55.2, label raised 8.8..32.2 from 16 OVER THE INPUT'S LINE by 8.2, support 68.2..86.2, counter 68.2..86.2
+  text field, filled, empty: field 63.2 high, input 24..55.2, label at rest 16..47.2 from 16
+  text field, filled, empty, FOCUS: field 63.2 high, input 24..55.2, label raised 8.8..32.2 from 16 OVER THE INPUT'S LINE by 8.2
+  text field, filled, no label: field 63.2 high, input 16..47.2
+  text field, filled, icons and affixes: field 63.2 high, input 24..55.2, label raised 8.8..32.2 from 52 OVER THE INPUT'S LINE by 8.2, icon 16..40, support 68.2..107, counter 68.2..86.2
+  multiline, filled: field 94.4 high, input 24..86.4, label raised 8.8..32.2 from 16 OVER THE INPUT'S LINE by 8.2, support 99.4..117.4
+  select, filled, value: field 63.2 high, input 24..55.2, label raised 8.8..32.2 from 16 OVER THE INPUT'S LINE by 8.2, support 68.2..86.2
+  select, filled, empty: field 63.2 high, input 24..55.2, label at rest 16..47.2 from 16
+  text field, outlined, value: field 63.2 high, input 16..47.2, label raised -7.2..16.2 from 20, support 68.2..86.2, counter 68.2..86.2
+  text field, outlined, empty: field 63.2 high, input 16..47.2, label at rest 16..47.2 from 16
+  text field, outlined, empty, FOCUS: field 63.2 high, input 16..47.2, label raised -7.2..16.2 from 20
+  text field, outlined, no label: field 63.2 high, input 16..47.2
+  text field, outlined, icons and affixes: field 63.2 high, input 16..47.2, label raised -7.2..16.2 from 16, icon 16..40, support 68.2..107, counter 68.2..86.2
+  multiline, outlined: field 94.4 high, input 16..78.4, label raised -7.2..16.2 from 20, support 99.4..117.4
+  select, outlined, value: field 63.2 high, input 16..47.2, label raised -7.2..16.2 from 20, support 68.2..86.2
+  select, outlined, empty: field 63.2 high, input 16..47.2, label at rest 16..47.2 from 16
+  scroll field: field 115.7x120, cell 115.7x52, number 30 at 74.1px, 84.2 wide, digits 55 high
+  scroll field, typed: field 115.7x120, cell 115.7x120, number 30 at 74.1px, 84.2 wide, digits 55 high
+  scroll field, 4 digits: field 215.5x120, cell 215.5x52, number 2026 at 74.1px, 168.4 wide, digits 55 high
+
+[as built, text at 200%]
+  text field, filled, value: field 80 high, input 24..72, label raised 13..49 from 16 OVER THE INPUT'S LINE by 25, support 86..114, counter 86..114
+  text field, filled, empty: field 80 high, input 24..72, label at rest 16..64 from 16
+  text field, filled, empty, FOCUS: field 80 high, input 24..72, label raised 13..49 from 16 OVER THE INPUT'S LINE by 25
+  text field, filled, no label: field 80 high, input 16..64
+  text field, filled, icons and affixes: field 80 high, input 24..72, label raised 13..49 from 52 OVER THE INPUT'S LINE by 25, icon 16..40, support 86..178, counter 86..114
+  multiline, filled: field 128 high, input 24..120, label raised 13..49 from 16 OVER THE INPUT'S LINE by 25, support 134..162
+  select, filled, value: field 80 high, input 24..72, label raised 13..49 from 16 OVER THE INPUT'S LINE by 25, support 86..114
+  select, filled, empty: field 80 high, input 24..72, label at rest 16..64 from 16
+  text field, outlined, value: field 80 high, input 16..64, label raised -3..33 from 20 OVER THE INPUT'S LINE by 17, support 86..114, counter 86..114
+  text field, outlined, empty: field 80 high, input 16..64, label at rest 16..64 from 16
+  text field, outlined, empty, FOCUS: field 80 high, input 16..64, label raised -3..33 from 20 OVER THE INPUT'S LINE by 17
+  text field, outlined, no label: field 80 high, input 16..64
+  text field, outlined, icons and affixes: field 80 high, input 16..64, label raised -3..33 from 16 OVER THE INPUT'S LINE by 17, icon 16..40, support 86..178, counter 86..114
+  multiline, outlined: field 128 high, input 16..112, label raised -3..33 from 20 OVER THE INPUT'S LINE by 17, support 134..162
+  select, outlined, value: field 80 high, input 16..64, label raised -3..33 from 20 OVER THE INPUT'S LINE by 17, support 86..114
+  select, outlined, empty: field 80 high, input 16..64, label at rest 16..64 from 16
+  scroll field: field 161.1x120, cell 161.1x52, number 30 at 114px, 129.6 wide, digits 83 high
+  scroll field, typed: field 161.1x120, cell 161.1x120, number 30 at 114px, 129.6 wide, digits 83 high
+  scroll field, 4 digits: field 306.2x120, cell 306.2x52, number 2026 at 114px, 259.2 wide, digits 83 high
+
+[the trial, text at 100%]
+  text field, filled, value: field 56 high, input 24..48, label raised 7..25 from 16 OVER THE INPUT'S LINE by 1, support 61..75, counter 61..75
+  text field, filled, empty: field 56 high, input 24..48, label at rest 16..40 from 16
+  text field, filled, empty, FOCUS: field 56 high, input 24..48, label raised 7..25 from 16 OVER THE INPUT'S LINE by 1
+  text field, filled, no label: field 56 high, input 16..40
+  text field, filled, icons and affixes: field 56 high, input 24..48, label raised 7..25 from 52 OVER THE INPUT'S LINE by 1, icon 16..40, support 61..91, counter 61..75
+  multiline, filled: field 80 high, input 24..72, label raised 7..25 from 16 OVER THE INPUT'S LINE by 1, support 85..99
+  select, filled, value: field 56 high, input 24..48, label raised 7..25 from 16 OVER THE INPUT'S LINE by 1, support 61..75
+  select, filled, empty: field 56 high, input 24..48, label at rest 16..40 from 16
+  text field, outlined, value: field 56 high, input 16..40, label raised -9..9 from 20, support 61..75, counter 61..75
+  text field, outlined, empty: field 56 high, input 16..40, label at rest 16..40 from 16
+  text field, outlined, empty, FOCUS: field 56 high, input 16..40, label raised -9..9 from 20
+  text field, outlined, no label: field 56 high, input 16..40
+  text field, outlined, icons and affixes: field 56 high, input 16..40, label raised -9..9 from 16, icon 16..40, support 61..91, counter 61..75
+  multiline, outlined: field 80 high, input 16..64, label raised -9..9 from 20, support 85..99
+  select, outlined, value: field 56 high, input 16..40, label raised -9..9 from 20, support 61..75
+  select, outlined, empty: field 56 high, input 16..40, label at rest 16..40 from 16
+  scroll field: field 100x120, cell 100x52, number 30 at 57px, 64.8 wide, digits 43 high
+  scroll field, typed: field 100x120, cell 100x120, number 30 at 57px, 64.8 wide, digits 43 high
+  scroll field, 4 digits: field 186x120, cell 186x52, number 2026 at 57px, 129.6 wide, digits 43 high
+
+[the trial, text at 130%]
+  text field, filled, value: field 68 high, input 28.8..60, label raised 6.7..30.1 from 16 OVER THE INPUT'S LINE by 1.3, support 73..91, counter 73..91
+  text field, filled, empty: field 68 high, input 28.8..60, label at rest 18.4..49.6 from 16
+  text field, filled, empty, FOCUS: field 68 high, input 28.8..60, label raised 6.7..30.1 from 16 OVER THE INPUT'S LINE by 1.3
+  text field, filled, no label: field 63.2 high, input 16..47.2
+  text field, filled, icons and affixes: field 68 high, input 28.8..60, label raised 6.7..30.1 from 52 OVER THE INPUT'S LINE by 1.3, icon 22..46, support 73..111.8, counter 73..91
+  multiline, filled: field 99.2 high, input 28.8..91.2, label raised 6.7..30.1 from 16 OVER THE INPUT'S LINE by 1.3, support 104.2..122.2
+  select, filled, value: field 68 high, input 28.8..60, label raised 6.7..30.1 from 16 OVER THE INPUT'S LINE by 1.3, support 73..91
+  select, filled, empty: field 68 high, input 28.8..60, label at rest 18.4..49.6 from 16
+  text field, outlined, value: field 63.2 high, input 16..47.2, label raised -11.7..11.7 from 20, support 68.2..86.2, counter 68.2..86.2
+  text field, outlined, empty: field 63.2 high, input 16..47.2, label at rest 16..47.2 from 16
+  text field, outlined, empty, FOCUS: field 63.2 high, input 16..47.2, label raised -11.7..11.7 from 20
+  text field, outlined, no label: field 63.2 high, input 16..47.2
+  text field, outlined, icons and affixes: field 63.2 high, input 16..47.2, label raised -11.7..11.7 from 16, icon 19.6..43.6, support 68.2..107, counter 68.2..86.2
+  multiline, outlined: field 94.4 high, input 16..78.4, label raised -11.7..11.7 from 20, support 99.4..117.4
+  select, outlined, value: field 63.2 high, input 16..47.2, label raised -11.7..11.7 from 20, support 68.2..86.2
+  select, outlined, empty: field 63.2 high, input 16..47.2, label at rest 16..47.2 from 16
+  scroll field: field 115.7x120, cell 115.7x52, number 30 at 74.1px, 84.2 wide, digits 55 high
+  scroll field, typed: field 115.7x120, cell 115.7x120, number 30 at 74.1px, 84.2 wide, digits 55 high
+  scroll field, 4 digits: field 215.5x120, cell 215.5x52, number 2026 at 74.1px, 168.4 wide, digits 55 high
+
+[the trial, text at 200%]
+  text field, filled, value: field 96 high, input 40..88, label raised 6..42 from 16 OVER THE INPUT'S LINE by 2, support 102..130, counter 102..130
+  text field, filled, empty: field 96 high, input 40..88, label at rest 24..72 from 16
+  text field, filled, empty, FOCUS: field 96 high, input 40..88, label raised 6..42 from 16 OVER THE INPUT'S LINE by 2
+  text field, filled, no label: field 80 high, input 16..64
+  text field, filled, icons and affixes: field 96 high, input 40..88, label raised 6..42 from 52 OVER THE INPUT'S LINE by 2, icon 36..60, support 102..194, counter 102..130
+  multiline, filled: field 144 high, input 40..136, label raised 6..42 from 16 OVER THE INPUT'S LINE by 2, support 150..178
+  select, filled, value: field 96 high, input 40..88, label raised 6..42 from 16 OVER THE INPUT'S LINE by 2, support 102..130
+  select, filled, empty: field 96 high, input 40..88, label at rest 24..72 from 16
+  text field, outlined, value: field 80 high, input 16..64, label raised -18..18 from 20 OVER THE INPUT'S LINE by 2, support 86..114, counter 86..114
+  text field, outlined, empty: field 80 high, input 16..64, label at rest 16..64 from 16
+  text field, outlined, empty, FOCUS: field 80 high, input 16..64, label raised -18..18 from 20 OVER THE INPUT'S LINE by 2
+  text field, outlined, no label: field 80 high, input 16..64
+  text field, outlined, icons and affixes: field 80 high, input 16..64, label raised -18..18 from 16 OVER THE INPUT'S LINE by 2, icon 28..52, support 86..178, counter 86..114
+  multiline, outlined: field 128 high, input 16..112, label raised -18..18 from 20 OVER THE INPUT'S LINE by 2, support 134..162
+  select, outlined, value: field 80 high, input 16..64, label raised -18..18 from 20 OVER THE INPUT'S LINE by 2, support 86..114
+  select, outlined, empty: field 80 high, input 16..64, label at rest 16..64 from 16
+  scroll field: field 161.1x120, cell 161.1x52, number 30 at 114px, 129.6 wide, digits 83 high
+  scroll field, typed: field 161.1x120, cell 161.1x120, number 30 at 114px, 129.6 wide, digits 83 high
+  scroll field, 4 digits: field 306.2x120, cell 306.2x52, number 2026 at 114px, 259.2 wide, digits 83 high
+the trial applies
+
+The trial at 100% against as built: the same boxes

@@ -1,0 +1,29 @@
+import { it } from 'vitest';
+import { commands, server, userEvent } from 'vitest/browser';
+import { nextFrame } from '../browser.ts';
+import { LOW, PHONE, monthName, nativeButton, openPicker, part, shownMonth } from './modal-date-picker.fixtures.ts';
+const wait = async (ms: number) => { await new Promise((r) => setTimeout(r, ms)); };
+const frames = async (n: number) => { for (let i = 0; i < n; i += 1) await nextFrame(); };
+const off = (p: any) => Math.round((shownMonth(p).getBoundingClientRect().left - part(p, '.months').getBoundingClientRect().left) * 10) / 10;
+const frame = () => window.frameElement as HTMLElement; const css0 = frame().style.cssText;
+const setSize = ([w, h]: readonly [number, number]) => { frame().style.width = w + 'px'; frame().style.height = h + 'px'; };
+const inView = (p: any) => { const s = part(p, '.months').getBoundingClientRect(); return [...part(p, '.months').querySelectorAll('.month')].filter((m) => { const b = m.getBoundingClientRect(); return b.width && b.right > s.left + 1 && b.left < s.right - 1; }).map((m) => m.ariaLabel).join('+') || 'none'; };
+
+type Act = (p: any, sg: number) => Promise<void>;
+const next = (p: any) => nativeButton(p, '.next').click();
+const across = async (p: any, sg: number, q: number) => { await userEvent.wheel(part(p, '.months'), { delta: { x: sg * 360 * q } }); };
+const at = (p: any, sg: number, q: number) => { const x = part(p, '.months').getBoundingClientRect(); return [sg < 0 ? x.left + 15 + q * x.width : x.right - 15 - q * x.width, x.top + 150] as [number, number]; };
+const swipe = async (p: any, sg: number, b: number, k: number) => { await commands.touch('touchStart', at(p, sg, 0)); for (let i = 1; i <= k; i += 1) { await commands.touch('touchMove', at(p, sg, (b * i) / k)); await nextFrame(); } await commands.touch('touchEnd'); };
+const key = async (p: any) => { (shownMonth(p).querySelector('[tabindex="0"]') as HTMLElement).focus({ preventScroll: true }); await userEvent.keyboard('{Shift>}{PageDown}{/Shift}'); };
+const go = (name: string, act: Act, reps = 8) => { for (const dir of ['ltr', 'rtl']) it(name + ' | ' + dir, async ({ task }) => { const ends: unknown[] = []; let bad = 0;
+  for (let r = 0; r < reps; r += 1) { const p = await openPicker({ attributes: { value: '2025-08-17', dir }, window: PHONE }); await frames(4); let snaps = 0; part(p, '.months').addEventListener('scrollend', () => { snaps += 1; });
+    await act(p, dir === 'rtl' ? -1 : 1); const t0 = performance.now(); let last = part(p, '.months').scrollLeft; const stops: string[] = []; let since = t0;
+    while (performance.now() - t0 < 5000) { await nextFrame(); const s = part(p, '.months').scrollLeft; const n = performance.now(); if (s !== last) { if (n - since > 150) stops.push('stood ' + Math.round(n - since) + 'ms'); last = s; since = n; } }
+    const o = off(p); const isBad = Math.abs(o) >= 0.1; if (isBad) bad += 1; const rec: unknown[] = [isBad ? 'BAD' : 'ok', monthName(p), o, 'scrollends ' + snaps, stops];
+    if (isBad) { next(p); await wait(1500); rec.push('next: ' + monthName(p) + ' ' + off(p)); }
+    ends.push(rec); p.host.remove(); p.opener.remove(); }
+  (task.meta as any).probe = { bad, reps, ends }; }, 120000); };
+void LOW; void server; void inView; void setSize; void css0;
+for (const f of [2, 5, 8]) go('wheel 0.4, wheel down after ' + f, async (p, sg) => { await across(p, sg, 0.4); await frames(f); await userEvent.wheel(part(p, '.months'), { delta: { y: 60 } }); });
+go('wheel 0.8, wheel down after 5', async (p, sg) => { await across(p, sg, 0.8); await frames(5); await userEvent.wheel(part(p, '.months'), { delta: { y: 60 } }); });
+go('finger 0.6, Shift+PageDown after 3', async (p, sg) => { await swipe(p, sg, 0.6, 8); await frames(3); await key(p); });

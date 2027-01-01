@@ -1,0 +1,202 @@
+mx-modal-date-picker, built, opened at August 2025, 2026-12-28. Probe ../probes/repair-7/picker.mjs.txt.
+
+==== 1. d0b64e3ec, WebKit
+The picker of the built package at d0b64e3ec, opened at August 2025. At rest it should stay Aug, and during next it should end at Sep. Read 1.2s after the act, 2 tries for ltr and for rtl.
+## webkit 27.2
+# as it is
+ok  at rest | nothing: Aug, Aug, Aug, Aug
+BAD at rest | an ancestor from block to grid: Jul, Jul, Jul, Jul
+BAD at rest | an ancestor from block to contents: Jul, Jul, Jul, Jul
+BAD at rest | an ancestor to flex and back, two frames apart: Jun, Jun, Jun, Jun
+BAD at rest | the host from contents to block: Jul, Jul, Jul, Jul
+BAD at rest | hidden and shown in one task, with a read of the layout: Jul, Jul, Jul, Jul
+BAD at rest | the ancestor hidden and shown in one task, with a read of the layout: Jul, Jul, Jul, Jul
+ok  at rest | content-visibility: hidden for 300ms: Aug, Aug, Aug, Aug
+BAD at rest | dir turned on an ancestor: Sep, Sep, Sep, Sep
+BAD at rest | dir turned on the host: Sep, Sep, Sep, Sep
+BAD at rest | CSS zoom 1.25: Sep wider by 112.5, Sep wider by 112.5, Sep wider by 112.5, Sep wider by 112.5
+BAD at rest | page zoom 0.8: Jul, Jul, Jul, Jul
+BAD at rest | page zoom 1.1: Sep, Sep, Sep, Sep
+BAD at rest | page zoom 1.25: Sep, Sep, Sep, Sep
+BAD at rest | page zoom 1.5: Sep, Sep, Sep, Sep
+ok  during next | nothing: Sep, Sep, Sep, Sep
+ok  during next | an ancestor from block to grid: Sep, Sep, Sep, Sep
+ok  during next | an ancestor from block to contents: Sep, Sep, Sep, Sep
+ok  during next | an ancestor to flex and back, two frames apart: Sep, Sep, Sep, Sep
+ok  during next | the host from contents to block: Sep, Sep, Sep, Sep
+ok  during next | hidden and shown in one task, with a read of the layout: Sep, Sep, Sep, Sep
+ok  during next | the ancestor hidden and shown in one task, with a read of the layout: Sep, Sep, Sep, Sep
+ok  during next | content-visibility: hidden for 300ms: Sep, Sep, Sep, Sep
+ok  during next | dir turned on an ancestor: Sep, Sep, Sep, Sep
+ok  during next | dir turned on the host: Sep, Sep, Sep, Sep
+BAD during next | CSS zoom 1.25: Sep wider by 112.5, Sep wider by 112.5, Sep wider by 112.5, Sep wider by 112.5
+ok  during next | page zoom 0.8: Sep, Sep, Sep, Sep
+ok  during next | page zoom 1.1: Sep, Sep, Sep, Sep
+ok  during next | page zoom 1.25: Sep, Sep, Sep, Sep
+ok  during next | page zoom 1.5: Sep, Sep, Sep, Sep
+
+==== 2. The sheet alone without container units: the first file of ../probes/repair-7/form.patch.txt is not applied, the second is
+The picker of the built package at d0b64e3ec, opened at August 2025. At rest it should stay Aug, and during next it should end at Sep. Read 1.2s after the act, 1 tries for ltr and for rtl.
+## webkit 27.2
+# the sheet without container units, in the source
+ok  at rest | nothing: Aug, Aug
+ok  at rest | an ancestor from block to grid: Aug, Aug
+ok  at rest | an ancestor from block to contents: Aug, Aug
+ok  at rest | an ancestor to flex and back, two frames apart: Aug, Aug
+ok  at rest | the host from contents to block: Aug, Aug
+ok  at rest | hidden and shown in one task, with a read of the layout: Aug, Aug
+ok  at rest | the ancestor hidden and shown in one task, with a read of the layout: Aug, Aug
+ok  at rest | content-visibility: hidden for 300ms: Aug, Aug
+BAD at rest | dir turned on an ancestor: Jul, Jul
+BAD at rest | dir turned on the host: Jul, Jul
+ok  at rest | CSS zoom 1.25: Aug, Aug
+ok  at rest | page zoom 0.8: Aug, Aug
+ok  at rest | page zoom 1.1: Aug, Aug
+ok  at rest | page zoom 1.25: Aug, Aug
+ok  at rest | page zoom 1.5: Aug, Aug
+ok  during next | nothing: Sep, Sep
+ok  during next | an ancestor from block to grid: Sep, Sep
+ok  during next | an ancestor from block to contents: Sep, Sep
+ok  during next | an ancestor to flex and back, two frames apart: Sep, Sep
+ok  during next | the host from contents to block: Sep, Sep
+ok  during next | hidden and shown in one task, with a read of the layout: Sep, Sep
+ok  during next | the ancestor hidden and shown in one task, with a read of the layout: Sep, Sep
+ok  during next | content-visibility: hidden for 300ms: Sep, Sep
+ok  during next | dir turned on an ancestor: Sep, Sep
+ok  during next | dir turned on the host: Sep, Sep
+ok  during next | CSS zoom 1.25: Sep, Sep
+ok  during next | page zoom 0.8: Sep, Sep
+ok  during next | page zoom 1.1: Sep, Sep
+ok  during next | page zoom 1.25: Sep, Sep
+ok  during next | page zoom 1.5: Sep, Sep
+## firefox 159.0
+# the sheet without container units, in the source
+ok  at rest | nothing: Aug, Aug
+ok  at rest | an ancestor from block to grid: Aug, Aug
+ok  at rest | an ancestor from block to contents: Aug, Aug
+ok  at rest | an ancestor to flex and back, two frames apart: Aug, Aug
+ok  at rest | the host from contents to block: Aug, Aug
+ok  at rest | hidden and shown in one task, with a read of the layout: Aug, Aug
+ok  at rest | the ancestor hidden and shown in one task, with a read of the layout: Aug, Aug
+ok  at rest | content-visibility: hidden for 300ms: Aug, Aug
+BAD at rest | dir turned on an ancestor: Jul, Jul
+BAD at rest | dir turned on the host: Jul, Jul
+ok  at rest | CSS zoom 1.25: Aug, Aug
+ok  during next | nothing: Sep, Sep
+ok  during next | an ancestor from block to grid: Sep, Sep
+ok  during next | an ancestor from block to contents: Sep, Sep
+ok  during next | an ancestor to flex and back, two frames apart: Sep, Sep
+ok  during next | the host from contents to block: Sep, Sep
+ok  during next | hidden and shown in one task, with a read of the layout: Sep, Sep
+ok  during next | the ancestor hidden and shown in one task, with a read of the layout: Sep, Sep
+ok  during next | content-visibility: hidden for 300ms: Sep, Sep
+ok  during next | dir turned on an ancestor: Sep, Sep
+ok  during next | dir turned on the host: Sep, Sep
+ok  during next | CSS zoom 1.25: Sep, Sep
+## chromium 158.0.8127.18
+# the sheet without container units, in the source
+ok  at rest | nothing: Aug, Aug
+ok  at rest | an ancestor from block to grid: Aug, Aug
+ok  at rest | an ancestor from block to contents: Aug, Aug
+ok  at rest | an ancestor to flex and back, two frames apart: Aug, Aug
+ok  at rest | the host from contents to block: Aug, Aug
+ok  at rest | hidden and shown in one task, with a read of the layout: Aug, Aug
+ok  at rest | the ancestor hidden and shown in one task, with a read of the layout: Aug, Aug
+ok  at rest | content-visibility: hidden for 300ms: Aug, Aug
+ok  at rest | dir turned on an ancestor: Aug, Aug
+ok  at rest | dir turned on the host: Aug, Aug
+ok  at rest | CSS zoom 1.25: Aug, Aug
+ok  during next | nothing: Sep, Sep
+ok  during next | an ancestor from block to grid: Sep, Sep
+ok  during next | an ancestor from block to contents: Sep, Sep
+ok  during next | an ancestor to flex and back, two frames apart: Sep, Sep
+ok  during next | the host from contents to block: Sep, Sep
+ok  during next | hidden and shown in one task, with a read of the layout: Sep, Sep
+ok  during next | the ancestor hidden and shown in one task, with a read of the layout: Sep, Sep
+BAD during next | content-visibility: hidden for 300ms: Sep off 325, Sep off 325
+ok  during next | dir turned on an ancestor: Sep, Sep
+ok  during next | dir turned on the host: Sep, Sep
+ok  during next | CSS zoom 1.25: Sep, Sep
+
+==== 3. The whole form of ../probes/repair-7/form.patch.txt
+The picker of the built package at d0b64e3ec, opened at August 2025. At rest it should stay Aug, and during next it should end at Sep. Read 1.2s after the act, 2 tries for ltr and for rtl.
+## webkit 27.2
+# the whole provisional form
+ok  at rest | nothing: Aug, Aug, Aug, Aug
+ok  at rest | an ancestor from block to grid: Aug, Aug, Aug, Aug
+ok  at rest | an ancestor from block to contents: Aug, Aug, Aug, Aug
+ok  at rest | an ancestor to flex and back, two frames apart: Aug, Aug, Aug, Aug
+ok  at rest | the host from contents to block: Aug, Aug, Aug, Aug
+ok  at rest | hidden and shown in one task, with a read of the layout: Aug, Aug, Aug, Aug
+ok  at rest | the ancestor hidden and shown in one task, with a read of the layout: Aug, Aug, Aug, Aug
+ok  at rest | content-visibility: hidden for 300ms: Aug, Aug, Aug, Aug
+ok  at rest | dir turned on an ancestor: Aug, Aug, Aug, Aug
+ok  at rest | dir turned on the host: Aug, Aug, Aug, Aug
+ok  at rest | CSS zoom 1.25: Aug, Aug, Aug, Aug
+ok  at rest | page zoom 0.8: Aug, Aug, Aug, Aug
+ok  at rest | page zoom 1.1: Aug, Aug, Aug, Aug
+ok  at rest | page zoom 1.25: Aug, Aug, Aug, Aug
+ok  at rest | page zoom 1.5: Aug, Aug, Aug, Aug
+ok  during next | nothing: Sep, Sep, Sep, Sep
+ok  during next | an ancestor from block to grid: Sep, Sep, Sep, Sep
+ok  during next | an ancestor from block to contents: Sep, Sep, Sep, Sep
+ok  during next | an ancestor to flex and back, two frames apart: Sep, Sep, Sep, Sep
+ok  during next | the host from contents to block: Sep, Sep, Sep, Sep
+ok  during next | hidden and shown in one task, with a read of the layout: Sep, Sep, Sep, Sep
+ok  during next | the ancestor hidden and shown in one task, with a read of the layout: Sep, Sep, Sep, Sep
+ok  during next | content-visibility: hidden for 300ms: Sep, Sep, Sep, Sep
+ok  during next | dir turned on an ancestor: Sep, Sep, Sep, Sep
+ok  during next | dir turned on the host: Sep, Sep, Sep, Sep
+ok  during next | CSS zoom 1.25: Sep, Sep, Sep, Sep
+ok  during next | page zoom 0.8: Sep, Sep, Sep, Sep
+ok  during next | page zoom 1.1: Sep, Sep, Sep, Sep
+ok  during next | page zoom 1.25: Sep, Sep, Sep, Sep
+ok  during next | page zoom 1.5: Sep, Sep, Sep, Sep
+## firefox 159.0
+# the whole provisional form
+ok  at rest | nothing: Aug, Aug, Aug, Aug
+ok  at rest | an ancestor from block to grid: Aug, Aug, Aug, Aug
+ok  at rest | an ancestor from block to contents: Aug, Aug, Aug, Aug
+ok  at rest | an ancestor to flex and back, two frames apart: Aug, Aug, Aug, Aug
+ok  at rest | the host from contents to block: Aug, Aug, Aug, Aug
+ok  at rest | hidden and shown in one task, with a read of the layout: Aug, Aug, Aug, Aug
+ok  at rest | the ancestor hidden and shown in one task, with a read of the layout: Aug, Aug, Aug, Aug
+ok  at rest | content-visibility: hidden for 300ms: Aug, Aug, Aug, Aug
+ok  at rest | dir turned on an ancestor: Aug, Aug, Aug, Aug
+ok  at rest | dir turned on the host: Aug, Aug, Aug, Aug
+ok  at rest | CSS zoom 1.25: Aug, Aug, Aug, Aug
+ok  during next | nothing: Sep, Sep, Sep, Sep
+ok  during next | an ancestor from block to grid: Sep, Sep, Sep, Sep
+ok  during next | an ancestor from block to contents: Sep, Sep, Sep, Sep
+ok  during next | an ancestor to flex and back, two frames apart: Sep, Sep, Sep, Sep
+ok  during next | the host from contents to block: Sep, Sep, Sep, Sep
+ok  during next | hidden and shown in one task, with a read of the layout: Sep, Sep, Sep, Sep
+ok  during next | the ancestor hidden and shown in one task, with a read of the layout: Sep, Sep, Sep, Sep
+ok  during next | content-visibility: hidden for 300ms: Sep, Sep, Sep, Sep
+ok  during next | dir turned on an ancestor: Sep, Sep, Sep, Sep
+ok  during next | dir turned on the host: Sep, Sep, Sep, Sep
+ok  during next | CSS zoom 1.25: Sep, Sep, Sep, Sep
+## chromium 158.0.8127.18
+# the whole provisional form
+ok  at rest | nothing: Aug, Aug, Aug, Aug
+ok  at rest | an ancestor from block to grid: Aug, Aug, Aug, Aug
+ok  at rest | an ancestor from block to contents: Aug, Aug, Aug, Aug
+ok  at rest | an ancestor to flex and back, two frames apart: Aug, Aug, Aug, Aug
+ok  at rest | the host from contents to block: Aug, Aug, Aug, Aug
+ok  at rest | hidden and shown in one task, with a read of the layout: Aug, Aug, Aug, Aug
+ok  at rest | the ancestor hidden and shown in one task, with a read of the layout: Aug, Aug, Aug, Aug
+ok  at rest | content-visibility: hidden for 300ms: Aug, Aug, Aug, Aug
+ok  at rest | dir turned on an ancestor: Aug, Aug, Aug, Aug
+ok  at rest | dir turned on the host: Aug, Aug, Aug, Aug
+ok  at rest | CSS zoom 1.25: Aug, Aug, Aug, Aug
+ok  during next | nothing: Sep, Sep, Sep, Sep
+ok  during next | an ancestor from block to grid: Sep, Sep, Sep, Sep
+ok  during next | an ancestor from block to contents: Sep, Sep, Sep, Sep
+ok  during next | an ancestor to flex and back, two frames apart: Sep, Sep, Sep, Sep
+ok  during next | the host from contents to block: Sep, Sep, Sep, Sep
+ok  during next | hidden and shown in one task, with a read of the layout: Sep, Sep, Sep, Sep
+ok  during next | the ancestor hidden and shown in one task, with a read of the layout: Sep, Sep, Sep, Sep
+ok  during next | content-visibility: hidden for 300ms: Sep, Sep, Sep, Sep
+ok  during next | dir turned on an ancestor: Sep, Sep, Sep, Sep
+ok  during next | dir turned on the host: Sep, Sep, Sep, Sep
+ok  during next | CSS zoom 1.25: Sep, Sep, Sep, Sep
