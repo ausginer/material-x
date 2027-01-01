@@ -38,6 +38,7 @@ import notchedOutlineStyles from '../core/animations/notched-outline/notched-out
 import { useHasSlottedPolyfill } from '../core/polyfills/has-slotted.ts';
 import { readEdit } from '../core/utils/readEdit.ts';
 import { useCore } from '../core/utils/useCore.ts';
+import { usePressBesideText } from '../core/utils/usePressBesideText.ts';
 import { useValueRestore } from '../core/utils/useValueRestore.ts';
 import { useTextFieldARIA } from './hooks/useTextFieldARIA.ts';
 import defaultStyles from './styles/default/main.css.ts' with { type: 'css' };
@@ -243,6 +244,12 @@ export class TextFieldCore extends TextFieldCoreConstructor {
           root.querySelector<HTMLSlotElement>('#counter slot')!,
         ],
       ],
+    );
+
+    usePressBesideText(
+      this,
+      this.#input,
+      root.querySelectorAll('.lead, .prefix, .suffix, .trail'),
     );
 
     this.#input.addEventListener('input', () => {

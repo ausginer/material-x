@@ -1,0 +1,354 @@
+/**
+ * A press on a text field beside its value (#1370): it focuses the field,
+ * selects nothing, and puts the caret where a native control with a padding
+ * does. Each row presses for real, types a key and reads the value.
+ */
+import { afterEach, describe, expect, it } from 'vitest';
+import { commands, server, userEvent } from 'vitest/browser';
+import '../../src/button/icon-button.ts';
+import '../../src/icon/icon.ts';
+import '../../src/text-field/multiline-text-field.ts';
+import '../../src/text-field/text-field.ts';
+import {
+  centreOf,
+  clickCentre,
+  nextFrame,
+  nextPaint,
+  settleAnimations,
+} from '../browser.ts';
+import { TAB } from '../focus-indicator.ts';
+
+type Tag = 'mx-text-field' | 'mx-multiline-text-field';
+type Field = HTMLElementTagNameMap[Tag];
+type Point = readonly [x: number, y: number];
+type Caret = 'start' | 'end';
+
+const VALUE = '12345';
+/** `VALUE` after the key 9 with the caret at its start or at its end. */
+const TYPED: Readonly<Record<Caret, string>> = {
+  start: '912345',
+  end: '123459',
+};
+
+/** How far from the container's edge a press is, in px. */
+const EDGE = 3;
+
+const FIELDS = (['mx-text-field', 'mx-multiline-text-field'] as const).flatMap(
+  (tag) =>
+    [false, true].map((outlined) => ({
+      tag,
+      outlined,
+      variant: outlined ? 'outlined' : 'filled',
+    })),
+);
+
+type FieldInit = Readonly<{
+  tag?: Tag;
+  outlined?: boolean;
+  value?: string;
+  type?: 'text' | 'email' | 'number';
+  content?: string;
+  dir?: 'ltr' | 'rtl';
+  style?: string;
+  parent?: Node;
+}>;
+
+const PARTS = `
+  <mx-icon slot="lead">search</mx-icon>
+  <span slot="prefix">$</span>
+  <span slot="suffix">kg</span>
+  <mx-icon slot="trail">close</mx-icon>
+  <span slot="support">Support</span>
+  <span slot="counter">5/10</span>`;
+
+async function renderField({
+  tag = 'mx-text-field',
+  outlined = false,
+  value = VALUE,
+  type,
+  content = '',
+  dir = 'ltr',
+  style = '',
+  parent = document.body,
+}: FieldInit = {}): Promise<Field> {
+  const field = document.createElement(tag);
+  field.toggleAttribute('outlined', outlined);
+  field.dir = dir;
+  field.style.cssText = `inline-size: 300px; margin: 40px; ${style}`;
+  field.innerHTML = `<span slot="label">Name</span>${content}`;
+
+  if (type) {
+    field.setAttribute('type', type);
+  }
+
+  parent.appendChild(field);
+  field.value = value;
+  await nextPaint();
+  await settleAnimations(field);
+
+  return field;
+}
+
+function partOf(field: Field, selector: string): HTMLElement {
+  return field.shadowRoot!.querySelector<HTMLElement>(selector)!;
+}
+
+function controlOf(field: Field): HTMLInputElement | HTMLTextAreaElement {
+  return field.shadowRoot!.querySelector<
+    HTMLInputElement | HTMLTextAreaElement
+  >('.input')!;
+}
+
+const boxOf = (field: Field) =>
+  partOf(field, '.notched-outline').getBoundingClientRect();
+
+const slotted = (field: Field, slot: string) =>
+  field.querySelector(`[slot=${slot}]`)!;
+
+/** The middle of the first line of the value, from the window's top. */
+const firstLineOf = (field: Field) =>
+  controlOf(field).getBoundingClientRect().top + 12;
+
+/** Presses a place and releases it there. */
+async function press([x, y]: Point): Promise<void> {
+  await commands.pointerPress(x, y);
+  await commands.pointerRelease();
+  await nextFrame();
+}
+
+/** Gives the field the focus, with the caret after the second character. */
+function putCaretInMiddle(field: Field): void {
+  controlOf(field).focus();
+  controlOf(field).setSelectionRange(2, 2);
+}
+
+/** What the field holds after the key 9. */
+async function typeIn(field: Field): Promise<string | null> {
+  await userEvent.keyboard('9');
+
+  return field.value;
+}
+
+/** Each place beside the value, and where a press on it puts the caret. */
+const PLACES: ReadonlyArray<
+  readonly [place: string, caret: Caret, point: (field: Field) => Point]
+> = [
+  [
+    'above the value',
+    'start',
+    (field) => [centreOf(controlOf(field))[0], boxOf(field).top + EDGE],
+  ],
+  ['on the label', 'start', (field) => centreOf(slotted(field, 'label'))],
+  [
+    'below the value',
+    'end',
+    (field) => [centreOf(controlOf(field))[0], boxOf(field).bottom - EDGE],
+  ],
+  [
+    'before the value',
+    'start',
+    (field) => [boxOf(field).left + EDGE, firstLineOf(field)],
+  ],
+  [
+    'after the value',
+    'end',
+    (field) => [boxOf(field).right - EDGE, firstLineOf(field)],
+  ],
+  ['on the leading icon', 'start', (field) => centreOf(slotted(field, 'lead'))],
+  ['on the prefix', 'start', (field) => centreOf(slotted(field, 'prefix'))],
+  ['on the suffix', 'end', (field) => centreOf(slotted(field, 'suffix'))],
+  ['on the trailing icon', 'end', (field) => centreOf(slotted(field, 'trail'))],
+  [
+    "on the trailing icon's top",
+    'end',
+    (field) => [
+      centreOf(slotted(field, 'trail'))[0],
+      slotted(field, 'trail').getBoundingClientRect().top + 2,
+    ],
+  ],
+  [
+    'on the supporting text',
+    'end',
+    (field) => centreOf(slotted(field, 'support')),
+  ],
+  ['on the counter', 'end', (field) => centreOf(slotted(field, 'counter'))],
+];
+
+afterEach(async () => {
+  // A row that fails mid-press leaves the button down.
+  await commands.pointerRelease().catch(() => {});
+});
+
+describe.each(FIELDS)(
+  '$variant $tag pressed beside its value (#1370)',
+  (init) => {
+    it.each(PLACES)(
+      'should put the caret of a field without the focus by a press %s at the %s',
+      async (_, caret, point) => {
+        const field = await renderField({ ...init, content: PARTS });
+        await press(point(field));
+
+        expect(await typeIn(field)).toBe(TYPED[caret]);
+      },
+    );
+
+    it.each(PLACES)(
+      'should move the caret of a focused field by a press %s to the %s',
+      async (_, caret, point) => {
+        const field = await renderField({ ...init, content: PARTS });
+        putCaretInMiddle(field);
+        await press(point(field));
+
+        expect(await typeIn(field)).toBe(TYPED[caret]);
+      },
+    );
+
+    it.each([
+      ['before', 'start', 'right'],
+      ['after', 'end', 'left'],
+    ] as const)(
+      'should put the caret by a press %s a right-to-left value at its %s',
+      async (_, caret, side) => {
+        const value = 'אבגדה';
+        const field = await renderField({ ...init, value, dir: 'rtl' });
+        const edge = boxOf(field)[side] + (side === 'left' ? EDGE : -EDGE);
+        await press([edge, firstLineOf(field)]);
+
+        expect(await typeIn(field)).toBe(
+          caret === 'start' ? `9${value}` : `${value}9`,
+        );
+      },
+    );
+
+    // The one engine whose touch a command dispatches.
+    it
+      .runIf(server.browser === 'chromium')
+      .each(PLACES.filter(([place]) => place.endsWith(' the value')))(
+      'should put the caret by a tap %s at the %s',
+      async (_, caret, point) => {
+        const field = await renderField(init);
+        const tapped = new Promise((resolve) => {
+          field.addEventListener('click', resolve, { once: true });
+        });
+        await commands.touch('touchStart', point(field));
+        await commands.touch('touchEnd');
+        await tapped;
+
+        expect(await typeIn(field)).toBe(TYPED[caret]);
+      },
+    );
+
+    it('should put the caret at the end by a press on the free space of a field 100px high (#1357)', async () => {
+      const field = await renderField({ ...init, style: 'block-size: 100px' });
+      await press([centreOf(field)[0], boxOf(field).bottom - EDGE]);
+
+      expect(await typeIn(field)).toBe(TYPED.end);
+    });
+
+    it("should give an mx-icon-button in trail its press's focus and click", async () => {
+      const field = await renderField({
+        ...init,
+        content:
+          '<mx-icon-button slot="trail" aria-label="Clear"><mx-icon>close</mx-icon></mx-icon-button>',
+      });
+      const button = slotted(field, 'trail');
+      const clicks: Array<EventTarget | null> = [];
+      field.addEventListener('click', ({ target }) => {
+        clicks.push(target);
+      });
+      await press(centreOf(button.shadowRoot!.querySelector('.host')!));
+
+      expect([clicks, controlOf(field).matches(':focus')]).toEqual([
+        [button],
+        false,
+      ]);
+    });
+
+    it("should give a link in support its press's focus and click", async () => {
+      const field = await renderField({
+        ...init,
+        content:
+          '<span slot="support">See the <a href="#rules">rules</a></span>',
+      });
+      const link = field.querySelector('a')!;
+      // A press focuses a link in Safari only with a tabindex.
+      link.tabIndex = 0;
+      const clicks: Array<EventTarget | null> = [];
+      field.addEventListener('click', ({ target }) => {
+        clicks.push(target);
+      });
+      await clickCentre(link);
+
+      expect([clicks, document.activeElement]).toEqual([[link], link]);
+    });
+  },
+);
+
+describe('mx-multiline-text-field pressed beside its second line (#1370)', () => {
+  it.each([
+    ['before', 'start', 'left', 'aaaa\n9bbbb\ncccc'],
+    ['after', 'end', 'right', 'aaaa\nbbbb9\ncccc'],
+  ] as const)(
+    'should put the caret by a press %s it at its %s',
+    async (_, __, side, typed) => {
+      const field = await renderField({
+        tag: 'mx-multiline-text-field',
+        value: 'aaaa\nbbbb\ncccc',
+      });
+      const edge = boxOf(field)[side] + (side === 'left' ? EDGE : -EDGE);
+      await press([edge, centreOf(controlOf(field))[1]]);
+
+      expect(await typeIn(field)).toBe(typed);
+    },
+  );
+});
+
+describe('mx-text-field pressed beside its value (#1370)', () => {
+  it('should put the caret where the field cuts a longer value by a press after it', async () => {
+    const value = 'a'.repeat(200);
+    const field = await renderField({ value });
+    await press([boxOf(field).right - EDGE, firstLineOf(field)]);
+    const at = (await typeIn(field))!.indexOf('9');
+
+    expect([at > 0, at < value.length]).toEqual([true, true]);
+  });
+
+  it('should put the caret at the start by a press before it, in a shadow tree of the page', async () => {
+    const box = document.createElement('div');
+    document.body.append(box);
+    const field = await renderField({
+      parent: box.attachShadow({ mode: 'open' }),
+    });
+    await press([boxOf(field).left + EDGE, firstLineOf(field)]);
+
+    expect(await typeIn(field)).toBe(TYPED.start);
+  });
+
+  it.each(['email', 'number'] as const)(
+    'should put the caret at the end of a field of the type %s',
+    async (type) => {
+      const field = await renderField({ type });
+      await press([boxOf(field).left + EDGE, firstLineOf(field)]);
+
+      expect(await typeIn(field)).toBe(TYPED.end);
+    },
+  );
+
+  it.each(['text', 'email', 'number'] as const)(
+    'should select nothing in a field of the type %s whose value Tab selected',
+    async (type) => {
+      const field = await renderField({ type });
+      await userEvent.keyboard(TAB);
+      await press([boxOf(field).right - EDGE, firstLineOf(field)]);
+
+      expect(await typeIn(field)).toBe(TYPED.end);
+    },
+  );
+
+  it('should have its whole value selected by Tab', async () => {
+    const field = await renderField();
+    await userEvent.keyboard(TAB);
+
+    expect(await typeIn(field)).toBe('9');
+  });
+});

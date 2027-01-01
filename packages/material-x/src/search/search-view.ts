@@ -27,6 +27,7 @@ import {
 } from '../core/utils/useARIAReferences.ts';
 import { useCloseOnRemoval } from '../core/utils/useCloseOnRemoval.ts';
 import { useCore } from '../core/utils/useCore.ts';
+import { usePressBesideText } from '../core/utils/usePressBesideText.ts';
 import { useDockedPlace } from './hooks/useDockedPlace.ts';
 import { useResultsKeyboard } from './hooks/useResultsKeyboard.ts';
 import template from './search-view.tpl.html' with { type: 'html' };
@@ -146,6 +147,13 @@ export default class SearchView extends SearchViewConstructor {
     );
     useFocusForwarding(this, this.#field);
     useHasSlottedPolyfill(this, root.querySelectorAll('slot'));
+
+    usePressBesideText(
+      this,
+      this.#field,
+      root.querySelectorAll('.lead, .trail'),
+      root.querySelector<HTMLElement>('.header')!,
+    );
 
     this.#place = useDockedPlace(
       this,

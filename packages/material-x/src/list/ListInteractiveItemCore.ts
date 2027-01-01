@@ -16,6 +16,7 @@ import { toggleState } from '@ydinjs/core/utils/DOM.js';
 import { usePress } from '../core/animations/press/press.ts';
 import { useRipple } from '../core/animations/ripple/ripple.ts';
 import { hasSlottedContent } from '../core/utils/hasSlottedContent.ts';
+import { DISABLED, takesFocus } from '../core/utils/takesFocus.ts';
 import {
   useARIAReferences,
   withoutReferences,
@@ -47,31 +48,6 @@ export type ListInteractiveItemCoreTraits = readonly [
 export type ListInteractiveItemCore = InstanceType<
   Composed<typeof ControlledElement, ListInteractiveItemCoreTraits>
 >;
-
-// What the browser disables. A disabled `<fieldset>` isn't something disabled
-// here: a press on a text in it takes the focus from what had it, and one with a
-// `tabindex` can take the focus itself.
-const DISABLED = ':disabled:not(fieldset)';
-
-// The elements that take the focus of a press unless they are disabled.
-// `:read-write` finds an editable element.
-const FOCUSABLE =
-  'a[href],button,input,select,textarea,summary,[tabindex],:read-write';
-
-/**
- * Whether an element takes the focus of a press on it. One whose shadow root
- * delegates focus does when an element in that root does. So a component that
- * its group disables doesn't, because the native element in its root is
- * disabled. The component's own `disabled` attribute doesn't say that.
- */
-function takesFocus(element: Element): boolean {
-  return (
-    !element.matches(DISABLED) &&
-    (element.matches(FOCUSABLE) ||
-      (!!element.shadowRoot?.delegatesFocus &&
-        [...element.shadowRoot.querySelectorAll('*')].some(takesFocus)))
-  );
-}
 
 /**
  * Gives an interactive list item its shadow root, which delegates focus.
