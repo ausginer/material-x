@@ -1,4 +1,4 @@
-// Runs the rows of #1366 on the source as it is, on the base's source, and with
+// Runs the rows of #1366 and #1372 on the source as it is, on the base's source, and with
 // each mechanism of the repair taken out. It edits the source in place and
 // restores it. From the repository root, on a clean `packages/material-x/src`:
 // node .plan/held-item-tint-1/probes/mutations.mjs
@@ -7,6 +7,7 @@ import { readFile, writeFile } from 'node:fs/promises';
 import { stripVTControlCharacters } from 'node:util';
 
 const BASE = 'b45776b88';
+const BEFORE_1372 = '97b0c1266';
 const ROOT = 'packages/material-x';
 const SRC = `${ROOT}/src`;
 const SPEC = 'tests/list/sortable-list.spec.browser.test.ts';
@@ -15,11 +16,12 @@ const BEHAVIOR = 'tests/list/sortable-list.browser.test.ts';
 const LIST = `${SRC}/list/styles/sortable/tokens.ts`;
 const ITEM = `${SRC}/list/styles/item/interactive-box.styles.css`;
 const RIPPLE = `${SRC}/core/animations/ripple/styles/main.styles.css`;
-const CORE = `${SRC}/list/ListItemCore.ts`;
+const PRESS = `${SRC}/core/animations/ripple/ripple.ts`;
 
 const MUTATIONS = [
   ['the source as it is'],
-  ['the source of the base'],
+  ['the source of the base', BASE],
+  ['the source before the repair of #1372', BEFORE_1372],
   [
     'the lifted look in a key move too',
     LIST,
@@ -44,7 +46,24 @@ const MUTATIONS = [
     '@media (forced-colors: active)',
     '@media (width < 0px)',
   ],
-  ['the drag ends no wave', CORE, 'onDrag?.();', ''],
+  [
+    'the ripple ignores the lost capture',
+    PRESS,
+    "host.addEventListener('lostpointercapture',",
+    "host.addEventListener('unknown',",
+  ],
+  [
+    'the loss of the capture after a release ends the press too',
+    PRESS,
+    '(state === TOUCH_DELAY || state === HOLDING)',
+    'state !== INACTIVE',
+  ],
+  [
+    'the loss of the capture during the delay ends nothing',
+    PRESS,
+    '(state === TOUCH_DELAY || state === HOLDING)',
+    'state === HOLDING',
+  ],
 ];
 
 const git = (...args) => execFileSync('git', args, { encoding: 'utf8' });
@@ -86,7 +105,7 @@ for (const [name, path, from, to] of MUTATIONS) {
   console.log(`\n${name}`);
 
   try {
-    if (path) {
+    if (from) {
       const text = await readFile(path, 'utf8');
       if (!text.includes(from)) {
         throw new Error(`${path} doesn't have ${from}`);
@@ -95,8 +114,9 @@ for (const [name, path, from, to] of MUTATIONS) {
         path,
         text.replace(from, () => to),
       );
-    } else if (name.endsWith('base')) {
-      git('checkout', BASE, '--', SRC);
+    } else if (path) {
+      // A source of a commit has the commit in place of the path.
+      git('checkout', path, '--', SRC);
     }
 
     for (const engine of ['chromium', 'firefox', 'webkit']) {
