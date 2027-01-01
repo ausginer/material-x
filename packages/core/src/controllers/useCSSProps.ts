@@ -27,8 +27,8 @@ export type CSSPropParser<T> = (
 /**
  * Reads a CSS `<time>` in milliseconds, for a {@link CSSPropDescription}. A
  * value that ends in `ms`, in any case, is read in milliseconds, and any other
- * in seconds. A minifier such as lightningcss prints a time of 100 ms or more in
- * seconds and a shorter one in milliseconds, so a property can hold either.
+ * in seconds. A minifier such as lightningcss prints a time of 100 ms or more
+ * in seconds and a shorter one in milliseconds, so a property can hold either.
  *
  * @throws {@link CSSVariableError} when the value has no number.
  */
@@ -59,26 +59,43 @@ export type CSSPropsResult<
 }>;
 
 /**
- * Reads computed CSS variable values from a host element.
+ * Gives a component's script the values that its styles keep in CSS variables,
+ * such as the duration and the easing of an animation. They are read and parsed
+ * once in a connection, so the browser doesn't have to compute the style at
+ * each use.
  *
- * The requested CSS variables are resolved through `getComputedStyle(...)` and
- * parsed according to their per-property descriptions.
+ * In this example, a component fades in with the timing of its styles:
  *
- * @remarks The variables are read at the first call of the returned function in
- * a connection, and later calls return the same values until the host connects
- * again. An error that a parser throws is thrown by that call, and the next
- * call reads again. The hook is for a connected host: a call on a disconnected
- * host with no values kept reads an empty style, so a parser may throw, and the
- * caller ends its work when the host disconnects. It is for variables whose
- * value doesn't depend on the host's state, because a later change of state
- * doesn't reach the values.
+ * ```ts given host: import('../element.ts').ControlledElement
+ * const getMotion = useCSSProps(host, {
+ *   duration: ['--fade-duration', parseMs],
+ *   easing: ['--fade-easing', String],
+ * });
+ *
+ * function fadeIn() {
+ *   host.animate({ opacity: [0, 1] }, getMotion());
+ * }
+ * ```
+ *
+ * The component calls `useCSSProps` in its constructor, and `fadeIn` at each
+ * fade.
+ *
+ * The caller makes sure that:
+ *
+ * - The variables don't depend on the host's state. They are read at the first
+ *   call of the returned function in a connection, and a later change doesn't
+ *   reach the values until the host connects again.
+ * - The returned function is called while the host is connected, so the caller
+ *   ends its work when the host disconnects. On a disconnected host with no
+ *   values kept, the style is empty, and a parser may throw.
  *
  * @typeParam T - Mapping from consumer-facing keys to CSS prop descriptions.
  * @param host - Element whose computed CSS variables should be read.
  * @param props - Mapping from output keys to CSS prop descriptions.
  * @param target - Element passed to each parse callback.
  * @returns Function that returns a readonly object containing parsed values
- *   under the same keys.
+ *   under the same keys. An error that a parser throws is thrown by that call,
+ *   and the next call reads again.
  */
 export function useCSSProps<
   const T extends Readonly<Record<PropertyKey, CSSPropDescription<any>>>,

@@ -1,24 +1,38 @@
 /**
  * Writes attributes on an element that someone else owns, such as an element a
  * consumer passes to a component, only while that owner hasn't written them.
+ * Use it to give such an element defaults that the owner can replace at any
+ * time.
+ *
+ * In this example, a component makes the consumer's `handle` a button for as
+ * long as it uses it:
+ *
+ * ```ts given handle: HTMLElement
+ * const claims = new AttributeClaimer(handle);
+ *
+ * claims.set({ role: 'button', tabindex: '0', 'aria-label': 'Reorder' });
+ *
+ * // When the component no longer uses the handle:
+ * claims.release();
+ * ```
+ *
+ * When the consumer has given the handle an `aria-label`, that one stays, also
+ * after `release`.
  *
  * An attribute's _own value_ is the value this instance wrote and still holds.
  * It stays the instance's own until anyone else writes or removes that
  * attribute. After that, the instance leaves the attribute as it is: a value
- * someone else wrote is never written over or removed. After someone else
- * removes an attribute, the element doesn't have it, so a later {@link set}
- * writes it again.
+ * someone else wrote is never written over or removed. Someone else's write
+ * counts at once, also in the same task, and also when the element itself makes
+ * it in reaction to the instance's write, such as in its
+ * `attributeChangedCallback`.
  *
- * This is the reverse of `setOwnARIA` in `@ydinjs/core/controllers/useARIA.js`,
- * which keeps a component's own value under the value its host has. A claimer
- * writes on a consumer's element only while the consumer hasn't.
+ * The caller creates one instance per element, and calls {@link release} when
+ * the claims end.
  *
- * @remarks Create one instance per element, and call {@link release} when the
- * claims end. Another writer's change made earlier in the same task as a
- * {@link set} or {@link release} is seen before the instance writes. So is a
- * change that the element makes in reaction to one of the instance's writes,
- * such as a custom element's `attributeChangedCallback`, before the
- * instance's next write.
+ * For the attributes that a host mirrors to an element of its own shadow tree,
+ * use `setOwnARIA` in `@ydinjs/core/controllers/useARIA.js`. It keeps the
+ * component's own value under the value that the host has.
  */
 export class AttributeClaimer {
   readonly #element: Element;
@@ -45,7 +59,8 @@ export class AttributeClaimer {
    * Claims each attribute that `values` names.
    *
    * - A string is written when the element doesn't have the attribute, or has
-   *   this instance's own value. It is then the instance's own value.
+   *   this instance's own value. It is then the instance's own value. So an
+   *   attribute that someone else removed is written again.
    * - `null` removes the instance's own value, and leaves a value that someone
    *   else wrote.
    * - An attribute that `values` doesn't name is left as it is.

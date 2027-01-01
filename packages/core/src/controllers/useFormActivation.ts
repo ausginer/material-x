@@ -18,28 +18,36 @@ export function isSubmitButton(control: Element & Partial<Typeable>): boolean {
 }
 
 /**
- * Wires outer-form participation for a form-associated button host.
+ * Makes a form-associated button host submit or reset the form that it is in,
+ * by its `type`, as a native button does. The native `<button>` in the host's
+ * shadow tree can't do it, because it belongs to no form of the page.
  *
- * @remarks On activation the host acts like a native submit/reset button of the
- * ancestor form reached through its `ElementInternals`: `type="submit"` (the
- * default) requests submission and attributes it to the host as the submitter,
- * `type="reset"` resets the form, and `type="button"` does nothing. The
- * internal native control lives in the shadow tree and cannot reach the outer
- * form on its own, so the host drives the form explicitly.
+ * In this example, `button` is the native button in the shadow tree of `host`:
  *
- * The submission or the reset runs at `target`'s command, which the hook
- * gives `target` on itself. A command runs as the button's activation
- * behavior: after the `click` has finished dispatching, and only if no
- * listener canceled it, wherever that listener is. A `click` aimed at the
- * host reaches `target` through `useClickActivation`, which the component
- * calls. While the host is out of the document, an activation submits and
- * resets nothing. The form's listener that names the host as the submitter
- * lives only while the submission is requested.
+ * ```ts given host: Parameters<typeof useFormActivation>[0], button: HTMLButtonElement, useClickActivation: typeof import('./useClickActivation.ts').useClickActivation
+ * useClickActivation(host, button);
+ * useFormActivation(host, button);
+ * ```
  *
- * A host whose activation submits the form is also a submit button for
- * `useImplicitSubmission`, by which Enter in a text field of the form clicks
- * the first one. The browser's own implicit submission, from a native
- * `<input>`, looks for native buttons alone and doesn't find the host.
+ * - `type="submit"`, the default, requests the submission with the host as its
+ *   submitter, `type="reset"` resets the form, and `type="button"` does
+ *   nothing.
+ * - The submission or the reset runs after the `click` has finished
+ *   dispatching. To stop it, cancel the `click` in any listener.
+ * - While the host is out of the document, an activation submits and resets
+ *   nothing.
+ * - Enter in a host of `useImplicitSubmission` clicks the form's first submit
+ *   button, and a host that submits is one. Enter in a native `<input>` of the
+ *   page doesn't click it, because the browser looks for native buttons alone.
+ *
+ * The caller makes sure that:
+ *
+ * - It also calls `useClickActivation`, from
+ *   `@ydinjs/core/controllers/useClickActivation.js`. Without it, a `click`
+ *   aimed at the host, such as the page's `host.click()`, doesn't reach
+ *   `target`.
+ * - It leaves the `command` and `commandForElement` of `target` alone. The hook
+ *   sets both, and acts on that command.
  *
  * @param host - Form-associated custom-element host. Its optional `type` field
  *   selects the behavior and defaults to `"submit"`.
