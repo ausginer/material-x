@@ -7,7 +7,7 @@ This is a copy. The official page wins wherever this copy differs. Official page
 - Guidelines: <https://m3.material.io/components/checkbox/guidelines>
 - Accessibility: <https://m3.material.io/components/checkbox/accessibility>
 
-Material Design 3 content by Google LLC, from the official pages above, under CC BY 4.0 (<https://creativecommons.org/licenses/by/4.0/>). Modified: converted to Markdown, without the site's chrome, images and baseline content, and with token values from tproc's store at its release ⟨2026-12-01_23-50-07⟩. This project isn't affiliated with, sponsored by or endorsed by Google. Page release 2026-11-19_06-20-01, pulled on 2026-12-02.
+Material Design 3 content by Google LLC, from the official pages above, under CC BY 4.0 (<https://creativecommons.org/licenses/by/4.0/>). Modified: converted to Markdown, without the site's chrome, images and baseline content, and with token values from tproc's store at its release ⟨2026-12-01_23-50-07⟩. This project isn't affiliated with, sponsored by or endorsed by Google. Page release 2026-12-17_12-20-16, pulled on 2026-12-30.
 
 ## Overview
 
@@ -25,16 +25,26 @@ The status of this component on each platform is on the official page: <https://
 
 ### Differences from M2
 
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
+
 - Color: New color mappings and compatibility with [dynamic color](https://m3.material.io/m3/pages/dynamic-color/overview)
 - [States](../foundations/interaction/states.md#overview): New indeterminate states as well as error states for unselected, selected, and indeterminate
+
+<!-- m3-spec:cell {"share":1} -->
 
 ![Color mapping of a checkbox in M2.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmab66psf-2.png?alt=media>) — size not given, `just m3-spec-images components/checkbox` → `.m3-spec-cache/images/components/checkbox/overview-2.png`
 
 M2
 
+<!-- m3-spec:cell {"share":1} -->
+
 ![Color mapping of a checkbox in M3 with new color.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmab66tlq-3.png?alt=media>) — size not given, `just m3-spec-images components/checkbox` → `.m3-spec-cache/images/components/checkbox/overview-3.png`
 
 M3
+
+<!-- /m3-spec:row -->
 
 ## Specs
 
@@ -135,13 +145,21 @@ Color values are implemented through [design tokens](../foundations/design-token
 2. State-layer
 3. Icon
 
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
+
 #### Adjacent text label color
 
 Use the color role **on surface** for adjacent text labels. This remains the same even if interacting with the label or component.
 
+<!-- m3-spec:cell {"share":2} -->
+
 ![Checkboxes with text labels. The text color is the same for checked and unchecked checkboxes.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fm3%2Fimages%2Fmemmvnkr-3-3P.png?alt=media>) — 1352×632, `just m3-spec-images components/checkbox` → `.m3-spec-cache/images/components/checkbox/specs-3.png`
 
 The text color remains the same regardless if the checkbox is selected or not
+
+<!-- /m3-spec:row -->
 
 ### States
 
@@ -176,6 +194,10 @@ Checkboxes in a list of items
 
 ### Usage
 
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
+
 Use checkboxes to:
 
 - Select one or more options from a list
@@ -183,11 +205,21 @@ Use checkboxes to:
 - Turn an item on or off in a desktop environment
 - Visually group similar options together
 
+<!-- m3-spec:cell {"share":2} -->
+
 ![List of 80's songs indicating choice through checkbox selection.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmg0vnl39-2.png?alt=media>) — size not given, `just m3-spec-images components/checkbox` → `.m3-spec-cache/images/components/checkbox/guidelines-2.png`
 
 Checkboxes select multiple, related options
 
+<!-- /m3-spec:row -->
+
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
+
 Checkboxes should be used instead of [switches](switch.md#overview) if multiple, related options can be selected from a list. Checkboxes visually group similar items effectively and take up less space than switches.
+
+<!-- m3-spec:cell {"share":1} -->
 
 ![List indicating choice with checkbox selection.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmg0vok05-3_do.png?alt=media>) — size not given, `just m3-spec-images components/checkbox` → `.m3-spec-cache/images/components/checkbox/guidelines-3.png`
 
@@ -195,11 +227,19 @@ Checkboxes should be used instead of [switches](switch.md#overview) if multiple,
 
 Checkboxes let users select one or more options from a list. A parent checkbox allows for easy selection or deselection of all items.
 
+<!-- m3-spec:cell {"share":1} -->
+
 ![A list with multiple switches selected.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmg0vwf9n-4_dont.png?alt=media>) — size not given, `just m3-spec-images components/checkbox` → `.m3-spec-cache/images/components/checkbox/guidelines-4.png`
 
 **Don't**
 
 If a list consists of multiple options, don't use switches. Instead, use checkboxes. Checkboxes imply the items are related, and take up less visual space.
+
+<!-- /m3-spec:row -->
+
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
 
 #### Alternate selection controls
 
@@ -209,13 +249,19 @@ Checkboxes, [radio buttons](radio-button.md#overview), and [switches](switch.md#
 - Use radio buttons to select a single option in a list.
 - Use switches to select standalone or more verbose options in a list, like settings.
 
+<!-- m3-spec:cell {"share":1} -->
+
 ![Diagram of 2 radio buttons, one selected and one unselected.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmcypcjyf-5.png?alt=media>) — 656×578, `just m3-spec-images components/checkbox` → `.m3-spec-cache/images/components/checkbox/guidelines-5.png`
 
 Radio buttons
 
+<!-- m3-spec:cell {"share":1} -->
+
 ![Diagram of 2 switches, one selected and one unselected.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmg0vwj88-6.png?alt=media>) — size not given, `just m3-spec-images components/checkbox` → `.m3-spec-cache/images/components/checkbox/guidelines-6.png`
 
 Switches
+
+<!-- /m3-spec:row -->
 
 ### Anatomy
 
@@ -227,19 +273,39 @@ Switches
 
 ### Responsive layout
 
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
+
 In [expanded breakpoints](../foundations/layout/breakpoints.md#expanded), placing checkboxes within a contained region such as a [side sheet](side-sheets.md#overview) can help group related controls and available actions.
+
+<!-- m3-spec:cell {"share":2} -->
 
 ![Desktop screen showing music albums and a side sheet containing checkboxes for filtering music genres.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmg0vp83b-8.png?alt=media>) — 1352×826, `just m3-spec-images components/checkbox` → `.m3-spec-cache/images/components/checkbox/guidelines-8.png`
 
 A side sheet can group related controls on larger screens
 
+<!-- /m3-spec:row -->
+
 ### Behavior
 
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
+
 Multiple checkboxes in a list can be selected.
+
+<!-- m3-spec:cell {"share":2} -->
 
 Video: Using checkboxes to select a list of extra ingredients, like pickles and tomatoes, to add to a meal. — 1352×826, <https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Flwj3f7ot-GM3-Components-Checkbox-Guidelines-1-v01.mp4?alt=media>
 
 Selecting multiple items in a list using checkboxes
+
+<!-- /m3-spec:row -->
+
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
 
 Checkboxes can have a parent-child relationship with other checkboxes.
 
@@ -247,17 +313,29 @@ Checkboxes can have a parent-child relationship with other checkboxes.
 - If a parent checkbox is unchecked, all child checkboxes are unchecked
 - If some, but not all, child checkboxes are checked, the parent checkbox becomes an indeterminate checkbox. Checking an indeterminate checkbox checks all child items.
 
+<!-- m3-spec:cell {"share":2} -->
+
 Video: Checking parent checkbox also checks child items. Unchecking one child item makes parent indeterminate. — 1352×826, <https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Flwj3h4ri-GM3-Components-Checkbox-Guidelines-2-v01.mp4?alt=media>
 
 Use a parent checkbox to make it more efficient to select many items
+
+<!-- /m3-spec:row -->
+
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
 
 When selected, a checkbox clearly and instantly communicates its selected state.
 
 If used to turn something on or off, the action should be immediately executed.
 
+<!-- m3-spec:cell {"share":2} -->
+
 Video: Selecting a checkbox for turning on dark mode immediately changes the phone theme. — 1352×826, <https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Flwj3iba1-GM3-Components-Checkbox-Guidelines-3-v01.mp4?alt=media>
 
 Turning an item on or off using a checkbox
+
+<!-- /m3-spec:row -->
 
 ## Accessibility
 
@@ -271,11 +349,23 @@ People should be able to use assistive technology to:
 
 ### Interaction & style
 
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
+
 Users should be able to select either the text label or the checkbox to select an option.
+
+<!-- m3-spec:cell {"share":2} -->
 
 ![In a list, checkboxes for 2 items are selected via their text labels.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmg0vkh7s-1.png?alt=media>) — size not given, `just m3-spec-images components/checkbox` → `.m3-spec-cache/images/components/checkbox/accessibility-1.png`
 
 A checkbox selected via the text label
+
+<!-- /m3-spec:row -->
+
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
 
 The parent checkbox has three states: selected, unselected, and indeterminate.
 
@@ -283,9 +373,13 @@ Checkboxes can be selected or unselected regardless of the state of the other ch
 
 If some, but not all, child checkboxes are checked, the parent checkbox becomes indeterminate. Selecting an indeterminate parent checkbox will check all of its child checkboxes.
 
+<!-- m3-spec:cell {"share":2} -->
+
 ![In a list, a child checkbox for 1 item is selected and the parent checkbox is in indeterminate state.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmcyq4z51-2.png?alt=media>) — 1352×616, `just m3-spec-images components/checkbox` → `.m3-spec-cache/images/components/checkbox/accessibility-2.png`
 
 An indeterminate selection indicating that at least one checkbox is selected within a group
+
+<!-- /m3-spec:row -->
 
 ### Avoid applying density by default
 
@@ -304,10 +398,18 @@ To ensure that this density setting can be easily reverted when it's active, kee
 
 ### Labeling elements
 
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
+
 If the UI text is correctly linked to the checkbox, assistive tech (such as a screen reader) will read the UI text followed by the component’s role.
 
 The [accessibility](../foundations/overview.md#principles) label for an individual checkbox is typically the same as its adjacent text label.
 
+<!-- m3-spec:cell {"share":2} -->
+
 ![Accessibility labels of a checkbox.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmg0vlqi0-3.png?alt=media>) — size not given, `just m3-spec-images components/checkbox` → `.m3-spec-cache/images/components/checkbox/accessibility-3.png`
 
 The accessibility label clearly states the text label of the checkbox
+
+<!-- /m3-spec:row -->

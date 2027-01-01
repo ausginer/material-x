@@ -2,7 +2,7 @@
 
 This is a copy. The official page wins wherever this copy differs. Official page: <https://m3.material.io/components/all-buttons>
 
-Material Design 3 content by Google LLC, from the official pages above, under CC BY 4.0 (<https://creativecommons.org/licenses/by/4.0/>). Modified: converted to Markdown, without the site's chrome, images and baseline content, and with token values from tproc's store at its release ⟨2026-12-01_23-50-07⟩. This project isn't affiliated with, sponsored by or endorsed by Google. Page release 2026-11-19_06-20-01, pulled on 2026-12-02.
+Material Design 3 content by Google LLC, from the official pages above, under CC BY 4.0 (<https://creativecommons.org/licenses/by/4.0/>). Modified: converted to Markdown, without the site's chrome, images and baseline content, and with token values from tproc's store at its release ⟨2026-12-01_23-50-07⟩. This project isn't affiliated with, sponsored by or endorsed by Google. Page release 2026-12-17_12-20-16, pulled on 2026-12-30.
 
 When choosing the right button for an action, consider the level of emphasis each button type provides
 
@@ -38,6 +38,10 @@ When choosing the right button for an action, consider the level of emphasis eac
 
 ### Hierarchy
 
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
+
 **One high emphasis button**
 
 Each screen should contain a single prominent button for the primary action. This high-emphasis button commands the most attention. The arrangement of on-screen elements should clearly communicate that other buttons are less important.
@@ -46,13 +50,23 @@ Each screen should contain a single prominent button for the primary action. Thi
 
 A product can show more than one button at a time in a layout. Use different color styles to create visual hierarchy and indicate the importance of each button.
 
+<!-- m3-spec:cell {"share":2} -->
+
 ![3 types of hierarchy: high emphasis, medium emphasis, and low emphasis.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fm3%2Fimages%2Fmwl8437d-2.png?alt=media>) — 1352×600, `just m3-spec-images components/all-buttons` → `.m3-spec-cache/images/components/all-buttons/tab-1-2.png`
 
 A button’s level of emphasis helps determine its appearance, typography, and placement
 
+<!-- /m3-spec:row -->
+
 ### Placement
 
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
+
 Use a combination of button styles on the same screen to focus attention on a primary action, while offering alternatives.
+
+<!-- m3-spec:cell {"share":2} -->
 
 ![Newsfeed screen with 3 different types of buttons following the emphasis hierarchy.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fm4k8798m-3.png?alt=media>) — 1352×1112, `just m3-spec-images components/all-buttons` → `.m3-spec-cache/images/components/all-buttons/tab-1-3.png`
 
@@ -60,11 +74,19 @@ Use a combination of button styles on the same screen to focus attention on a pr
 2. A text button for a low-emphasis action
 3. An extended FAB for the highest emphasis action
 
+<!-- /m3-spec:row -->
+
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
+
 ![Text button to the left of a filled button.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fm4k87hb1-4.png?alt=media>) — 1004×600, `just m3-spec-images components/all-buttons` → `.m3-spec-cache/images/components/all-buttons/tab-1-4.png`
 
 **Do**
 
 For multiple actions, choose a higher-emphasis button for the more important action, such as a filled button next to a text button
+
+<!-- m3-spec:cell {"share":1} -->
 
 ![Outlined button to the left of a filled button.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fm4k87km1-5.png?alt=media>) — 1004×600, `just m3-spec-images components/all-buttons` → `.m3-spec-cache/images/components/all-buttons/tab-1-5.png`
 
@@ -72,17 +94,27 @@ For multiple actions, choose a higher-emphasis button for the more important act
 
 When using multiple buttons, you can place an outlined button (medium emphasis) next to a filled button (high emphasis)
 
+<!-- /m3-spec:row -->
+
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
+
 ![Text button to the left of an outlined button.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fm4k87oz2-6.png?alt=media>) — 1004×600, `just m3-spec-images components/all-buttons` → `.m3-spec-cache/images/components/all-buttons/tab-1-6.png`
 
 **Do**
 
 When using multiple buttons, you can place a text button (low emphasis) next to an outlined button (medium emphasis)
 
+<!-- m3-spec:cell {"share":1} -->
+
 ![Single filled button at the bottom of a mobile screen.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fm4k87stt-7.png?alt=media>) — 1004×600, `just m3-spec-images components/all-buttons` → `.m3-spec-cache/images/components/all-buttons/tab-1-7.png`
 
 **Do**
 
 Use a filled button on its own for a single important action
+
+<!-- /m3-spec:row -->
 
 ![Filled button stacked above a text button.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fm4k87x4t-8.png?alt=media>) — 2048×600, `just m3-spec-images components/all-buttons` → `.m3-spec-cache/images/components/all-buttons/tab-1-8.png`
 

@@ -273,7 +273,7 @@ export type ManifestTable = Readonly<{
   kind: string;
   componentId: string;
   componentName: string;
-  /** The sets that the table carries, in upstream's order (`RD-94` property 15). */
+  /** The sets that the table carries, in upstream's order. */
   tokenSetNames: readonly string[];
 }>;
 

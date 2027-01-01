@@ -1,0 +1,23 @@
+
+import { readFile, writeFile, cp, rm } from 'node:fs/promises';
+import { pathToFileURL } from 'node:url';
+const [root, refRoot, out, skip] = process.argv.slice(2);
+const at = (p) => pathToFileURL(root + '/.scripts/m3-spec/' + p).href;
+const { convertPage } = await import(at('convert.ts'));
+const { tabAnchors, pageFile } = await import(at('links.ts'));
+const { buildCopy, loadBuildStore } = await import(at('build.ts'));
+const man = JSON.parse(await readFile(refRoot + '/manifest.json', 'utf8'));
+await rm(out, { recursive: true, force: true });
+await cp(refRoot, out, { recursive: true });
+const map = new Map(man.pages.map((p) => [p.slug, { address: p.address, inCopy: !p.leftOut, anchors: tabAnchors(p.tabs.map((t) => t.name)) }]));
+let n = 0; const kinds = {};
+for (const p of man.pages) {
+  const content = JSON.parse(await readFile('/tmp/claude-1000/s/672259552836/scratchpad/content/new/' + p.address.replaceAll('/', '__') + '.json', 'utf8'));
+  let r;
+  try { r = convertPage({ address: p.address, content, release: p.release, pulled: p.pulled }, map); }
+  catch (e) { console.log('REFUSED', p.address, e.message); continue; }
+  kinds[r.kind] = (kinds[r.kind] ?? 0) + 1;
+  if (r.kind === 'page') { await writeFile(out + '/' + pageFile(p.address), r.markdown); n++; }
+}
+await buildCopy(await loadBuildStore(), { copy: pathToFileURL(out + '/') });
+console.log('written', n, JSON.stringify(kinds));

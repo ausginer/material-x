@@ -37,6 +37,8 @@ Project status: early-stage / pre-release.
 - `mx-divider`
 - `mx-fab`
 - `mx-link-fab`
+- `mx-fab-menu`
+- `mx-fab-menu-item`
 - `mx-icon`
 - `mx-circular-progress-indicator`
 - `mx-linear-progress-indicator`

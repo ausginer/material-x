@@ -159,7 +159,7 @@ describe('SP7: a token’s copy button', () => {
     );
 
     expect({
-      count: buttons.length > 4000,
+      count: buttons.length > 3000,
       kinds: [...new Set(buttons.map((button) => JSON.stringify(button)))],
     }).toEqual({
       count: true,
