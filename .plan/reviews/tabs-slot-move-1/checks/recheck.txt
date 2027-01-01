@@ -1,0 +1,585 @@
+== chromium, probe-6
+50 readings
+READ|link-tabs|90 one bar, two slots, none to other, its place kept, select then slot|["none","none"]
+READ|link-tabs|90 one bar, two slots, none to other, select then slot|["none","none"]
+READ|link-tabs|90 one bar, two slots, other to empty, select then slot|["none","none"]
+READ|link-tabs|90 one bar, two slots, other to none, select then slot|["none","none"]
+READ|link-tabs|91 one bar, two slots, none to other, its place kept, select, two frames, slot|{"before":1,"after":0,"transform":"none"}
+READ|link-tabs|91 one bar, two slots, none to other, select, two frames, slot|{"before":1,"after":0,"transform":"none"}
+READ|link-tabs|91 one bar, two slots, other to empty, select, two frames, slot|{"before":1,"after":0,"transform":"none"}
+READ|link-tabs|91 one bar, two slots, other to none, select, two frames, slot|{"before":1,"after":0,"transform":"none"}
+READ|link-tabs|92 one bar, two slots, none to other, its place kept, slot then select|"motion, start-rest=-598, start-former=0"
+READ|link-tabs|92 one bar, two slots, none to other, slot then select|"motion, start-rest=-592, start-former=0"
+READ|link-tabs|92 one bar, two slots, other to empty, slot then select|"motion, start-rest=-400, start-former=0"
+READ|link-tabs|92 one bar, two slots, other to none, slot then select|"motion, start-rest=-400, start-former=0"
+READ|link-tabs|93 one bar, two slots, none to other, its place kept, select then slot, then a later selection starts at the moved tab|"motion, start-rest=402, start-former=0"
+READ|link-tabs|93 one bar, two slots, none to other, select then slot, then a later selection starts at the moved tab|"motion, start-rest=396, start-former=0"
+READ|link-tabs|93 one bar, two slots, other to empty, select then slot, then a later selection starts at the moved tab|"motion, start-rest=204, start-former=0"
+READ|link-tabs|93 one bar, two slots, other to none, select then slot, then a later selection starts at the moved tab|"motion, start-rest=204, start-former=0"
+READ|link-tabs|94 two bars, other to "", slot then select|"motion, start-rest=-630, start-former=0"
+READ|link-tabs|94 two bars, other to null, slot then select|"motion, start-rest=-630, start-former=0"
+READ|link-tabs|95 two bars, other to "", select then slot|"none"
+READ|link-tabs|95 two bars, other to null, select then slot|"none"
+READ|link-tabs|96 the same name written again, select then slot|"motion, start-rest=-600, start-former=0"
+READ|link-tabs|97 none to empty and back in one task|"motion, start-rest=-392, start-former=0"
+READ|link-tabs|98 none to other and back in one task|"none"
+READ|link-tabs|99 scrollable, the last tab, select then nothing|{"left":270,"cut":[0,0],"motions":0}
+READ|link-tabs|99 scrollable, the last tab, select then slot = ""|{"left":270,"cut":[0,0],"motions":0}
+READ|tabs|90 one bar, two slots, none to other, its place kept, select then slot|["none","none"]
+READ|tabs|90 one bar, two slots, none to other, select then slot|["none","none"]
+READ|tabs|90 one bar, two slots, other to empty, select then slot|["none","none"]
+READ|tabs|90 one bar, two slots, other to none, select then slot|["none","none"]
+READ|tabs|91 one bar, two slots, none to other, its place kept, select, two frames, slot|{"before":1,"after":0,"transform":"none"}
+READ|tabs|91 one bar, two slots, none to other, select, two frames, slot|{"before":1,"after":0,"transform":"none"}
+READ|tabs|91 one bar, two slots, other to empty, select, two frames, slot|{"before":1,"after":0,"transform":"none"}
+READ|tabs|91 one bar, two slots, other to none, select, two frames, slot|{"before":1,"after":0,"transform":"none"}
+READ|tabs|92 one bar, two slots, none to other, its place kept, slot then select|"motion, start-rest=-598, start-former=0"
+READ|tabs|92 one bar, two slots, none to other, slot then select|"motion, start-rest=-592, start-former=0"
+READ|tabs|92 one bar, two slots, other to empty, slot then select|"motion, start-rest=-400, start-former=0"
+READ|tabs|92 one bar, two slots, other to none, slot then select|"motion, start-rest=-400, start-former=0"
+READ|tabs|93 one bar, two slots, none to other, its place kept, select then slot, then a later selection starts at the moved tab|"motion, start-rest=402, start-former=0"
+READ|tabs|93 one bar, two slots, none to other, select then slot, then a later selection starts at the moved tab|"motion, start-rest=396, start-former=0"
+READ|tabs|93 one bar, two slots, other to empty, select then slot, then a later selection starts at the moved tab|"motion, start-rest=204, start-former=0"
+READ|tabs|93 one bar, two slots, other to none, select then slot, then a later selection starts at the moved tab|"motion, start-rest=204, start-former=0"
+READ|tabs|94 two bars, other to "", slot then select|"motion, start-rest=-630, start-former=0"
+READ|tabs|94 two bars, other to null, slot then select|"motion, start-rest=-630, start-former=0"
+READ|tabs|95 two bars, other to "", select then slot|"none"
+READ|tabs|95 two bars, other to null, select then slot|"none"
+READ|tabs|96 the same name written again, select then slot|"motion, start-rest=-600, start-former=0"
+READ|tabs|97 none to empty and back in one task|"motion, start-rest=-392, start-former=0"
+READ|tabs|98 none to other and back in one task|"none"
+READ|tabs|99 scrollable, the last tab, select then nothing|{"left":270,"cut":[0,0],"motions":0}
+READ|tabs|99 scrollable, the last tab, select then slot = ""|{"left":270,"cut":[0,0],"motions":0}
+
+== firefox, probe-6
+50 readings
+READ|link-tabs|90 one bar, two slots, none to other, its place kept, select then slot|["none","none"]
+READ|link-tabs|90 one bar, two slots, none to other, select then slot|["none","none"]
+READ|link-tabs|90 one bar, two slots, other to empty, select then slot|["none","none"]
+READ|link-tabs|90 one bar, two slots, other to none, select then slot|["none","none"]
+READ|link-tabs|91 one bar, two slots, none to other, its place kept, select, two frames, slot|{"before":1,"after":0,"transform":"none"}
+READ|link-tabs|91 one bar, two slots, none to other, select, two frames, slot|{"before":1,"after":0,"transform":"none"}
+READ|link-tabs|91 one bar, two slots, other to empty, select, two frames, slot|{"before":1,"after":0,"transform":"none"}
+READ|link-tabs|91 one bar, two slots, other to none, select, two frames, slot|{"before":1,"after":0,"transform":"none"}
+READ|link-tabs|92 one bar, two slots, none to other, its place kept, slot then select|"motion, start-rest=-598, start-former=0"
+READ|link-tabs|92 one bar, two slots, none to other, slot then select|"motion, start-rest=-592, start-former=0"
+READ|link-tabs|92 one bar, two slots, other to empty, slot then select|"motion, start-rest=-400, start-former=0"
+READ|link-tabs|92 one bar, two slots, other to none, slot then select|"motion, start-rest=-400, start-former=0"
+READ|link-tabs|93 one bar, two slots, none to other, its place kept, select then slot, then a later selection starts at the moved tab|"motion, start-rest=402, start-former=0"
+READ|link-tabs|93 one bar, two slots, none to other, select then slot, then a later selection starts at the moved tab|"motion, start-rest=396, start-former=0"
+READ|link-tabs|93 one bar, two slots, other to empty, select then slot, then a later selection starts at the moved tab|"motion, start-rest=204, start-former=0"
+READ|link-tabs|93 one bar, two slots, other to none, select then slot, then a later selection starts at the moved tab|"motion, start-rest=204, start-former=0"
+READ|link-tabs|94 two bars, other to "", slot then select|"motion, start-rest=-630, start-former=0"
+READ|link-tabs|94 two bars, other to null, slot then select|"motion, start-rest=-630, start-former=0"
+READ|link-tabs|95 two bars, other to "", select then slot|"none"
+READ|link-tabs|95 two bars, other to null, select then slot|"none"
+READ|link-tabs|96 the same name written again, select then slot|"motion, start-rest=-600, start-former=0"
+READ|link-tabs|97 none to empty and back in one task|"motion, start-rest=-392, start-former=0"
+READ|link-tabs|98 none to other and back in one task|"none"
+READ|link-tabs|99 scrollable, the last tab, select then nothing|{"left":270,"cut":[0,0],"motions":0}
+READ|link-tabs|99 scrollable, the last tab, select then slot = ""|{"left":270,"cut":[0,0],"motions":0}
+READ|tabs|90 one bar, two slots, none to other, its place kept, select then slot|["none","none"]
+READ|tabs|90 one bar, two slots, none to other, select then slot|["none","none"]
+READ|tabs|90 one bar, two slots, other to empty, select then slot|["none","none"]
+READ|tabs|90 one bar, two slots, other to none, select then slot|["none","none"]
+READ|tabs|91 one bar, two slots, none to other, its place kept, select, two frames, slot|{"before":1,"after":0,"transform":"none"}
+READ|tabs|91 one bar, two slots, none to other, select, two frames, slot|{"before":1,"after":0,"transform":"none"}
+READ|tabs|91 one bar, two slots, other to empty, select, two frames, slot|{"before":1,"after":0,"transform":"none"}
+READ|tabs|91 one bar, two slots, other to none, select, two frames, slot|{"before":1,"after":0,"transform":"none"}
+READ|tabs|92 one bar, two slots, none to other, its place kept, slot then select|"motion, start-rest=-598, start-former=0"
+READ|tabs|92 one bar, two slots, none to other, slot then select|"motion, start-rest=-592, start-former=0"
+READ|tabs|92 one bar, two slots, other to empty, slot then select|"motion, start-rest=-400, start-former=0"
+READ|tabs|92 one bar, two slots, other to none, slot then select|"motion, start-rest=-400, start-former=0"
+READ|tabs|93 one bar, two slots, none to other, its place kept, select then slot, then a later selection starts at the moved tab|"motion, start-rest=402, start-former=0"
+READ|tabs|93 one bar, two slots, none to other, select then slot, then a later selection starts at the moved tab|"motion, start-rest=396, start-former=0"
+READ|tabs|93 one bar, two slots, other to empty, select then slot, then a later selection starts at the moved tab|"motion, start-rest=204, start-former=0"
+READ|tabs|93 one bar, two slots, other to none, select then slot, then a later selection starts at the moved tab|"motion, start-rest=204, start-former=0"
+READ|tabs|94 two bars, other to "", slot then select|"motion, start-rest=-630, start-former=0"
+READ|tabs|94 two bars, other to null, slot then select|"motion, start-rest=-630, start-former=0"
+READ|tabs|95 two bars, other to "", select then slot|"none"
+READ|tabs|95 two bars, other to null, select then slot|"none"
+READ|tabs|96 the same name written again, select then slot|"motion, start-rest=-600, start-former=0"
+READ|tabs|97 none to empty and back in one task|"motion, start-rest=-392, start-former=0"
+READ|tabs|98 none to other and back in one task|"none"
+READ|tabs|99 scrollable, the last tab, select then nothing|{"left":270,"cut":[0,0],"motions":0}
+READ|tabs|99 scrollable, the last tab, select then slot = ""|{"left":270,"cut":[0,0],"motions":0}
+
+== webkit, probe-6
+50 readings
+READ|link-tabs|90 one bar, two slots, none to other, its place kept, select then slot|["none","none"]
+READ|link-tabs|90 one bar, two slots, none to other, select then slot|["none","none"]
+READ|link-tabs|90 one bar, two slots, other to empty, select then slot|["none","none"]
+READ|link-tabs|90 one bar, two slots, other to none, select then slot|["none","none"]
+READ|link-tabs|91 one bar, two slots, none to other, its place kept, select, two frames, slot|{"before":1,"after":0,"transform":"none"}
+READ|link-tabs|91 one bar, two slots, none to other, select, two frames, slot|{"before":1,"after":0,"transform":"none"}
+READ|link-tabs|91 one bar, two slots, other to empty, select, two frames, slot|{"before":1,"after":0,"transform":"none"}
+READ|link-tabs|91 one bar, two slots, other to none, select, two frames, slot|{"before":1,"after":0,"transform":"none"}
+READ|link-tabs|92 one bar, two slots, none to other, its place kept, slot then select|"motion, start-rest=-598, start-former=0"
+READ|link-tabs|92 one bar, two slots, none to other, slot then select|"motion, start-rest=-592, start-former=0"
+READ|link-tabs|92 one bar, two slots, other to empty, slot then select|"motion, start-rest=-400, start-former=0"
+READ|link-tabs|92 one bar, two slots, other to none, slot then select|"motion, start-rest=-400, start-former=0"
+READ|link-tabs|93 one bar, two slots, none to other, its place kept, select then slot, then a later selection starts at the moved tab|"motion, start-rest=402, start-former=0"
+READ|link-tabs|93 one bar, two slots, none to other, select then slot, then a later selection starts at the moved tab|"motion, start-rest=396, start-former=0"
+READ|link-tabs|93 one bar, two slots, other to empty, select then slot, then a later selection starts at the moved tab|"motion, start-rest=204, start-former=0"
+READ|link-tabs|93 one bar, two slots, other to none, select then slot, then a later selection starts at the moved tab|"motion, start-rest=204, start-former=0"
+READ|link-tabs|94 two bars, other to "", slot then select|"motion, start-rest=-630, start-former=0"
+READ|link-tabs|94 two bars, other to null, slot then select|"motion, start-rest=-630, start-former=0"
+READ|link-tabs|95 two bars, other to "", select then slot|"none"
+READ|link-tabs|95 two bars, other to null, select then slot|"none"
+READ|link-tabs|96 the same name written again, select then slot|"motion, start-rest=-600, start-former=0"
+READ|link-tabs|97 none to empty and back in one task|"none"
+READ|link-tabs|98 none to other and back in one task|"none"
+READ|link-tabs|99 scrollable, the last tab, select then nothing|{"left":270,"cut":[0,0],"motions":0}
+READ|link-tabs|99 scrollable, the last tab, select then slot = ""|{"left":270,"cut":[0,0],"motions":0}
+READ|tabs|90 one bar, two slots, none to other, its place kept, select then slot|["none","none"]
+READ|tabs|90 one bar, two slots, none to other, select then slot|["none","none"]
+READ|tabs|90 one bar, two slots, other to empty, select then slot|["none","none"]
+READ|tabs|90 one bar, two slots, other to none, select then slot|["none","none"]
+READ|tabs|91 one bar, two slots, none to other, its place kept, select, two frames, slot|{"before":1,"after":0,"transform":"none"}
+READ|tabs|91 one bar, two slots, none to other, select, two frames, slot|{"before":1,"after":0,"transform":"none"}
+READ|tabs|91 one bar, two slots, other to empty, select, two frames, slot|{"before":1,"after":0,"transform":"none"}
+READ|tabs|91 one bar, two slots, other to none, select, two frames, slot|{"before":1,"after":0,"transform":"none"}
+READ|tabs|92 one bar, two slots, none to other, its place kept, slot then select|"motion, start-rest=-598, start-former=0"
+READ|tabs|92 one bar, two slots, none to other, slot then select|"motion, start-rest=-592, start-former=0"
+READ|tabs|92 one bar, two slots, other to empty, slot then select|"motion, start-rest=-400, start-former=0"
+READ|tabs|92 one bar, two slots, other to none, slot then select|"motion, start-rest=-400, start-former=0"
+READ|tabs|93 one bar, two slots, none to other, its place kept, select then slot, then a later selection starts at the moved tab|"motion, start-rest=402, start-former=0"
+READ|tabs|93 one bar, two slots, none to other, select then slot, then a later selection starts at the moved tab|"motion, start-rest=396, start-former=0"
+READ|tabs|93 one bar, two slots, other to empty, select then slot, then a later selection starts at the moved tab|"motion, start-rest=204, start-former=0"
+READ|tabs|93 one bar, two slots, other to none, select then slot, then a later selection starts at the moved tab|"motion, start-rest=204, start-former=0"
+READ|tabs|94 two bars, other to "", slot then select|"motion, start-rest=-630, start-former=0"
+READ|tabs|94 two bars, other to null, slot then select|"motion, start-rest=-630, start-former=0"
+READ|tabs|95 two bars, other to "", select then slot|"none"
+READ|tabs|95 two bars, other to null, select then slot|"none"
+READ|tabs|96 the same name written again, select then slot|"motion, start-rest=-600, start-former=0"
+READ|tabs|97 none to empty and back in one task|"none"
+READ|tabs|98 none to other and back in one task|"none"
+READ|tabs|99 scrollable, the last tab, select then nothing|{"left":270,"cut":[0,0],"motions":0}
+READ|tabs|99 scrollable, the last tab, select then slot = ""|{"left":270,"cut":[0,0],"motions":0}
+
+== chromium, probe-2
+24 readings
+READ|link-tabs|20 a wrapper, select alone (control)|"motion, start-rest=-392, start-former=0"
+READ|link-tabs|20 no wrapper, select alone (control)|"motion, start-rest=-392, start-former=0"
+READ|link-tabs|21 a wrapper, select, then slot = "" on a tab without the attribute|"motion, start-rest=-392, start-former=0"
+READ|link-tabs|21 no wrapper, select, then slot = "" on a tab without the attribute|"motion, start-rest=-392, start-former=0"
+READ|link-tabs|22 a wrapper, select, then the empty attribute is removed|"motion, start-rest=-392, start-former=0"
+READ|link-tabs|22 no wrapper, select, then the empty attribute is removed|"motion, start-rest=-392, start-former=0"
+READ|link-tabs|23 a wrapper, slot = "", then select|"motion, start-rest=-392, start-former=0"
+READ|link-tabs|23 no wrapper, slot = "", then select|"motion, start-rest=-392, start-former=0"
+READ|link-tabs|24 a wrapper, select, two frames, then slot = ""|{"before":1,"after":1}
+READ|link-tabs|24 no wrapper, select, two frames, then slot = ""|{"before":1,"after":1}
+READ|link-tabs|25 a wrapper, select, then slot = "" on a tab whose attribute is empty|"motion, start-rest=-392, start-former=0"
+READ|link-tabs|25 no wrapper, select, then slot = "" on a tab whose attribute is empty|"motion, start-rest=-392, start-former=0"
+READ|tabs|20 a wrapper, select alone (control)|"motion, start-rest=-392, start-former=0"
+READ|tabs|20 no wrapper, select alone (control)|"motion, start-rest=-392, start-former=0"
+READ|tabs|21 a wrapper, select, then slot = "" on a tab without the attribute|"motion, start-rest=-392, start-former=0"
+READ|tabs|21 no wrapper, select, then slot = "" on a tab without the attribute|"motion, start-rest=-392, start-former=0"
+READ|tabs|22 a wrapper, select, then the empty attribute is removed|"motion, start-rest=-392, start-former=0"
+READ|tabs|22 no wrapper, select, then the empty attribute is removed|"motion, start-rest=-392, start-former=0"
+READ|tabs|23 a wrapper, slot = "", then select|"motion, start-rest=-392, start-former=0"
+READ|tabs|23 no wrapper, slot = "", then select|"motion, start-rest=-392, start-former=0"
+READ|tabs|24 a wrapper, select, two frames, then slot = ""|{"before":1,"after":1}
+READ|tabs|24 no wrapper, select, two frames, then slot = ""|{"before":1,"after":1}
+READ|tabs|25 a wrapper, select, then slot = "" on a tab whose attribute is empty|"motion, start-rest=-392, start-former=0"
+READ|tabs|25 no wrapper, select, then slot = "" on a tab whose attribute is empty|"motion, start-rest=-392, start-former=0"
+
+== firefox, probe-2
+24 readings
+READ|link-tabs|20 a wrapper, select alone (control)|"motion, start-rest=-392, start-former=0"
+READ|link-tabs|20 no wrapper, select alone (control)|"motion, start-rest=-392, start-former=0"
+READ|link-tabs|21 a wrapper, select, then slot = "" on a tab without the attribute|"motion, start-rest=-392, start-former=0"
+READ|link-tabs|21 no wrapper, select, then slot = "" on a tab without the attribute|"motion, start-rest=-392, start-former=0"
+READ|link-tabs|22 a wrapper, select, then the empty attribute is removed|"motion, start-rest=-392, start-former=0"
+READ|link-tabs|22 no wrapper, select, then the empty attribute is removed|"motion, start-rest=-392, start-former=0"
+READ|link-tabs|23 a wrapper, slot = "", then select|"motion, start-rest=-392, start-former=0"
+READ|link-tabs|23 no wrapper, slot = "", then select|"motion, start-rest=-392, start-former=0"
+READ|link-tabs|24 a wrapper, select, two frames, then slot = ""|{"before":1,"after":1}
+READ|link-tabs|24 no wrapper, select, two frames, then slot = ""|{"before":1,"after":1}
+READ|link-tabs|25 a wrapper, select, then slot = "" on a tab whose attribute is empty|"motion, start-rest=-392, start-former=0"
+READ|link-tabs|25 no wrapper, select, then slot = "" on a tab whose attribute is empty|"motion, start-rest=-392, start-former=0"
+READ|tabs|20 a wrapper, select alone (control)|"motion, start-rest=-392, start-former=0"
+READ|tabs|20 no wrapper, select alone (control)|"motion, start-rest=-392, start-former=0"
+READ|tabs|21 a wrapper, select, then slot = "" on a tab without the attribute|"motion, start-rest=-392, start-former=0"
+READ|tabs|21 no wrapper, select, then slot = "" on a tab without the attribute|"motion, start-rest=-392, start-former=0"
+READ|tabs|22 a wrapper, select, then the empty attribute is removed|"motion, start-rest=-392, start-former=0"
+READ|tabs|22 no wrapper, select, then the empty attribute is removed|"motion, start-rest=-392, start-former=0"
+READ|tabs|23 a wrapper, slot = "", then select|"motion, start-rest=-392, start-former=0"
+READ|tabs|23 no wrapper, slot = "", then select|"motion, start-rest=-392, start-former=0"
+READ|tabs|24 a wrapper, select, two frames, then slot = ""|{"before":1,"after":1}
+READ|tabs|24 no wrapper, select, two frames, then slot = ""|{"before":1,"after":1}
+READ|tabs|25 a wrapper, select, then slot = "" on a tab whose attribute is empty|"motion, start-rest=-392, start-former=0"
+READ|tabs|25 no wrapper, select, then slot = "" on a tab whose attribute is empty|"motion, start-rest=-392, start-former=0"
+
+== webkit, probe-2
+24 readings
+READ|link-tabs|20 a wrapper, select alone (control)|"motion, start-rest=-392, start-former=0"
+READ|link-tabs|20 no wrapper, select alone (control)|"motion, start-rest=-392, start-former=0"
+READ|link-tabs|21 a wrapper, select, then slot = "" on a tab without the attribute|"none"
+READ|link-tabs|21 no wrapper, select, then slot = "" on a tab without the attribute|"none"
+READ|link-tabs|22 a wrapper, select, then the empty attribute is removed|"none"
+READ|link-tabs|22 no wrapper, select, then the empty attribute is removed|"none"
+READ|link-tabs|23 a wrapper, slot = "", then select|"motion, start-rest=-392, start-former=0"
+READ|link-tabs|23 no wrapper, slot = "", then select|"motion, start-rest=-392, start-former=0"
+READ|link-tabs|24 a wrapper, select, two frames, then slot = ""|{"before":1,"after":0}
+READ|link-tabs|24 no wrapper, select, two frames, then slot = ""|{"before":1,"after":0}
+READ|link-tabs|25 a wrapper, select, then slot = "" on a tab whose attribute is empty|"motion, start-rest=-392, start-former=0"
+READ|link-tabs|25 no wrapper, select, then slot = "" on a tab whose attribute is empty|"motion, start-rest=-392, start-former=0"
+READ|tabs|20 a wrapper, select alone (control)|"motion, start-rest=-392, start-former=0"
+READ|tabs|20 no wrapper, select alone (control)|"motion, start-rest=-392, start-former=0"
+READ|tabs|21 a wrapper, select, then slot = "" on a tab without the attribute|"none"
+READ|tabs|21 no wrapper, select, then slot = "" on a tab without the attribute|"none"
+READ|tabs|22 a wrapper, select, then the empty attribute is removed|"none"
+READ|tabs|22 no wrapper, select, then the empty attribute is removed|"none"
+READ|tabs|23 a wrapper, slot = "", then select|"motion, start-rest=-392, start-former=0"
+READ|tabs|23 no wrapper, slot = "", then select|"motion, start-rest=-392, start-former=0"
+READ|tabs|24 a wrapper, select, two frames, then slot = ""|{"before":1,"after":0}
+READ|tabs|24 no wrapper, select, two frames, then slot = ""|{"before":1,"after":0}
+READ|tabs|25 a wrapper, select, then slot = "" on a tab whose attribute is empty|"motion, start-rest=-392, start-former=0"
+READ|tabs|25 no wrapper, select, then slot = "" on a tab whose attribute is empty|"motion, start-rest=-392, start-former=0"
+
+== chromium, the tabs' three behavior files
+Test Files  3 passed (3)
+Tests  217 passed (217)
+
+== firefox, the tabs' three behavior files
+Test Files  3 passed (3)
+Tests  210 passed | 7 skipped (217)
+
+== webkit, the tabs' three behavior files
+Test Files  3 passed (3)
+Tests  201 passed | 16 skipped (217)
+
+== chromium, a slot attribute that leaves the tab in its slot ends the motion
+Test Files  1 failed | 2 passed (3)
+Tests  4 failed | 213 passed (217)
+FAIL  |browser (chromium)| tests/tabs/tabs-reduced-motion.browser.test.ts:686 > mx-tabs indicator motion > mx-tabs whose tab stays in its slot (#1281) > should move the indicator from the first tab when the page selects the third and changes its slot attribute from none to an empty one in one task
+FAIL  |browser (chromium)| tests/tabs/tabs-reduced-motion.browser.test.ts:686 > mx-tabs indicator motion > mx-tabs whose tab stays in its slot (#1281) > should move the indicator from the first tab when the page selects the third and changes its slot attribute from an empty one to none in one task
+FAIL  |browser (chromium)| tests/tabs/tabs-reduced-motion.browser.test.ts:686 > mx-tabs indicator motion > mx-link-tabs whose tab stays in its slot (#1281) > should move the indicator from the first tab when the page selects the third and changes its slot attribute from none to an empty one in one task
+FAIL  |browser (chromium)| tests/tabs/tabs-reduced-motion.browser.test.ts:686 > mx-tabs indicator motion > mx-link-tabs whose tab stays in its slot (#1281) > should move the indicator from the first tab when the page selects the third and changes its slot attribute from an empty one to none in one task
+TypeError: Cannot read properties of undefined (reading 'pause')
+
+== chromium, the tab does nothing when it goes to the slot without a name
+Test Files  3 passed (3)
+Tests  217 passed (217)
+
+== chromium, the tab does nothing when it leaves the slot without a name
+Test Files  2 failed | 1 passed (3)
+Tests  8 failed | 209 passed (217)
+FAIL  |browser (chromium)| tests/tabs/tabs-reduced-motion.browser.test.ts:607 > mx-tabs indicator motion > mx-tabs whose tabs a page’s own element passes on (#1281) > should move the indicator from the second container’s drawn tab when the slot attribute moves a tab there and the page selects it in one task
+FAIL  |browser (chromium)| tests/tabs/tabs-reduced-motion.browser.test.ts:607 > mx-tabs indicator motion > mx-link-tabs whose tabs a page’s own element passes on (#1281) > should move the indicator from the second container’s drawn tab when the slot attribute moves a tab there and the page selects it in one task
+TypeError: Cannot read properties of undefined (reading 'pause')
+FAIL  |browser (chromium)| tests/tabs/tabs-reduced-motion.browser.test.ts:627 > mx-tabs indicator motion > mx-tabs whose tabs a page’s own element passes on (#1281) > should draw the indicator in place when the page selects a tab and its slot attribute then moves it to another container in one task
+FAIL  |browser (chromium)| tests/tabs/tabs-reduced-motion.browser.test.ts:627 > mx-tabs indicator motion > mx-link-tabs whose tabs a page’s own element passes on (#1281) > should draw the indicator in place when the page selects a tab and its slot attribute then moves it to another container in one task
+AssertionError: expected [ [ CSSTransition{} ], …(1) ] to deeply equal [ [], 'none' ]
+FAIL  |browser (chromium)| tests/tabs/tabs-reduced-motion.browser.test.ts:640 > mx-tabs indicator motion > mx-tabs whose tabs a page’s own element passes on (#1281) > should draw the indicator in place when the page selects a tab and its slot attribute then moves it to another slot of the same container in one task
+FAIL  |browser (chromium)| tests/tabs/tabs-reduced-motion.browser.test.ts:640 > mx-tabs indicator motion > mx-link-tabs whose tabs a page’s own element passes on (#1281) > should draw the indicator in place when the page selects a tab and its slot attribute then moves it to another slot of the same container in one task
+FAIL  |browser (chromium)| tests/tabs/tabs.browser.test.ts:360 > the scroll position of a scrollable mx-tabs > should show the tab in the second bar, and leave the first where the user scrolled it, when the slot attribute moves the tab there and the page selects it in one task (#1281)
+FAIL  |browser (chromium)| tests/tabs/tabs.browser.test.ts:360 > the scroll position of a scrollable mx-link-tabs > should show the tab in the second bar, and leave the first where the user scrolled it, when the slot attribute moves the tab there and the page selects it in one task (#1281)
+AssertionError: expected { first: 60, hasScrolled: false, …(1) } to deeply equal { first: 60, hasScrolled: true, …(1) }
+
+== chromium, the tab doesn't announce that its slot moved it
+Test Files  2 failed | 1 passed (3)
+Tests  4 failed | 213 passed (217)
+FAIL  |browser (chromium)| tests/tabs/tabs-reduced-motion.browser.test.ts:607 > mx-tabs indicator motion > mx-tabs whose tabs a page’s own element passes on (#1281) > should move the indicator from the second container’s drawn tab when the slot attribute moves a tab there and the page selects it in one task
+FAIL  |browser (chromium)| tests/tabs/tabs-reduced-motion.browser.test.ts:607 > mx-tabs indicator motion > mx-link-tabs whose tabs a page’s own element passes on (#1281) > should move the indicator from the second container’s drawn tab when the slot attribute moves a tab there and the page selects it in one task
+TypeError: Cannot read properties of undefined (reading 'pause')
+FAIL  |browser (chromium)| tests/tabs/tabs.browser.test.ts:360 > the scroll position of a scrollable mx-tabs > should show the tab in the second bar, and leave the first where the user scrolled it, when the slot attribute moves the tab there and the page selects it in one task (#1281)
+FAIL  |browser (chromium)| tests/tabs/tabs.browser.test.ts:360 > the scroll position of a scrollable mx-link-tabs > should show the tab in the second bar, and leave the first where the user scrolled it, when the slot attribute moves the tab there and the page selects it in one task (#1281)
+AssertionError: expected { first: 60, hasScrolled: false, …(1) } to deeply equal { first: 60, hasScrolled: true, …(1) }
+
+== chromium, the tab's motion goes on when its slot moves it
+Test Files  1 failed | 2 passed (3)
+Tests  4 failed | 213 passed (217)
+FAIL  |browser (chromium)| tests/tabs/tabs-reduced-motion.browser.test.ts:627 > mx-tabs indicator motion > mx-tabs whose tabs a page’s own element passes on (#1281) > should draw the indicator in place when the page selects a tab and its slot attribute then moves it to another container in one task
+FAIL  |browser (chromium)| tests/tabs/tabs-reduced-motion.browser.test.ts:627 > mx-tabs indicator motion > mx-link-tabs whose tabs a page’s own element passes on (#1281) > should draw the indicator in place when the page selects a tab and its slot attribute then moves it to another container in one task
+AssertionError: expected [ [ CSSTransition{} ], …(1) ] to deeply equal [ [], 'none' ]
+FAIL  |browser (chromium)| tests/tabs/tabs-reduced-motion.browser.test.ts:640 > mx-tabs indicator motion > mx-tabs whose tabs a page’s own element passes on (#1281) > should draw the indicator in place when the page selects a tab and its slot attribute then moves it to another slot of the same container in one task
+FAIL  |browser (chromium)| tests/tabs/tabs-reduced-motion.browser.test.ts:640 > mx-tabs indicator motion > mx-link-tabs whose tabs a page’s own element passes on (#1281) > should draw the indicator in place when the page selects a tab and its slot attribute then moves it to another slot of the same container in one task
+
+== chromium, the bar reacts to a tab that its slot no longer has
+Test Files  1 failed | 2 passed (3)
+Tests  2 failed | 215 passed (217)
+FAIL  |browser (chromium)| tests/tabs/tabs.browser.test.ts:374 > the scroll position of a scrollable mx-tabs > should stay where the user scrolled it when the slot attribute moves a tab out of every bar and the page selects it in one task (#1281)
+AssertionError: expected 332 to be 60 // Object.is equality
+FAIL  |browser (chromium)| tests/tabs/tabs.browser.test.ts:374 > the scroll position of a scrollable mx-link-tabs > should stay where the user scrolled it when the slot attribute moves a tab out of every bar and the page selects it in one task (#1281)
+AssertionError: expected 660 to be 60 // Object.is equality
+
+== chromium, the bar doesn't find the tabs that a forwarded slot passes on
+Test Files  2 failed | 1 passed (3)
+Tests  6 failed | 211 passed (217)
+FAIL  |browser (chromium)| tests/tabs/tabs-reduced-motion.browser.test.ts:607 > mx-tabs indicator motion > mx-tabs whose tabs a page’s own element passes on (#1281) > should move the indicator from the second container’s drawn tab when the slot attribute moves a tab there and the page selects it in one task
+FAIL  |browser (chromium)| tests/tabs/tabs-reduced-motion.browser.test.ts:607 > mx-tabs indicator motion > mx-link-tabs whose tabs a page’s own element passes on (#1281) > should move the indicator from the second container’s drawn tab when the slot attribute moves a tab there and the page selects it in one task
+TypeError: Cannot read properties of undefined (reading 'pause')
+FAIL  |browser (chromium)| tests/tabs/tabs-reduced-motion.browser.test.ts:661 > mx-tabs indicator motion > mx-tabs whose tabs a page’s own element passes on (#1281) > should move the indicator from the first tab when the page selects the third
+FAIL  |browser (chromium)| tests/tabs/tabs-reduced-motion.browser.test.ts:661 > mx-tabs indicator motion > mx-link-tabs whose tabs a page’s own element passes on (#1281) > should move the indicator from the first tab when the page selects the third
+FAIL  |browser (chromium)| tests/tabs/tabs.browser.test.ts:360 > the scroll position of a scrollable mx-tabs > should show the tab in the second bar, and leave the first where the user scrolled it, when the slot attribute moves the tab there and the page selects it in one task (#1281)
+FAIL  |browser (chromium)| tests/tabs/tabs.browser.test.ts:360 > the scroll position of a scrollable mx-link-tabs > should show the tab in the second bar, and leave the first where the user scrolled it, when the slot attribute moves the tab there and the page selects it in one task (#1281)
+AssertionError: expected { first: 60, hasScrolled: false, …(1) } to deeply equal { first: 60, hasScrolled: true, …(1) }
+
+== chromium, the bar takes a drawn tab that its slot no longer has
+Test Files  1 failed | 2 passed (3)
+Tests  4 failed | 213 passed (217)
+FAIL  |browser (chromium)| tests/tabs/tabs-reduced-motion.browser.test.ts:544 > mx-tabs indicator motion > should start no motion when the page moves the selected tab to another mx-tabs and selects another tab in one task (#1218)
+FAIL  |browser (chromium)| tests/tabs/tabs-reduced-motion.browser.test.ts:544 > mx-tabs indicator motion > should start no motion when the page moves the selected tab to another mx-link-tabs and selects another tab in one task (#1218)
+AssertionError: expected [ Array(3) ] to deeply equal [ true, [], 43.359375 ]
+FAIL  |browser (chromium)| tests/tabs/tabs-reduced-motion.browser.test.ts:568 > mx-tabs indicator motion > should start no motion when the selected tab's slot attribute moves it to another mx-tabs and the page selects another tab in one task (#1218)
+FAIL  |browser (chromium)| tests/tabs/tabs-reduced-motion.browser.test.ts:568 > mx-tabs indicator motion > should start no motion when the selected tab's slot attribute moves it to another mx-link-tabs and the page selects another tab in one task (#1218)
+AssertionError: expected [ true, [ CSSTransition{} ], 24 ] to deeply equal [ true, [], 32.640625 ]
+
+== firefox, a slot attribute that leaves the tab in its slot ends the motion
+Test Files  1 failed | 2 passed (3)
+Tests  4 failed | 206 passed | 7 skipped (217)
+FAIL  |browser/firefox (firefox)| tests/tabs/tabs-reduced-motion.browser.test.ts:686 > mx-tabs indicator motion > mx-tabs whose tab stays in its slot (#1281) > should move the indicator from the first tab when the page selects the third and changes its slot attribute from none to an empty one in one task
+FAIL  |browser/firefox (firefox)| tests/tabs/tabs-reduced-motion.browser.test.ts:686 > mx-tabs indicator motion > mx-tabs whose tab stays in its slot (#1281) > should move the indicator from the first tab when the page selects the third and changes its slot attribute from an empty one to none in one task
+FAIL  |browser/firefox (firefox)| tests/tabs/tabs-reduced-motion.browser.test.ts:686 > mx-tabs indicator motion > mx-link-tabs whose tab stays in its slot (#1281) > should move the indicator from the first tab when the page selects the third and changes its slot attribute from none to an empty one in one task
+FAIL  |browser/firefox (firefox)| tests/tabs/tabs-reduced-motion.browser.test.ts:686 > mx-tabs indicator motion > mx-link-tabs whose tab stays in its slot (#1281) > should move the indicator from the first tab when the page selects the third and changes its slot attribute from an empty one to none in one task
+TypeError: can't access property "pause", animation is undefined
+
+== firefox, the tab does nothing when it goes to the slot without a name
+Test Files  3 passed (3)
+Tests  210 passed | 7 skipped (217)
+
+== firefox, the tab does nothing when it leaves the slot without a name
+Test Files  2 failed | 1 passed (3)
+Tests  8 failed | 202 passed | 7 skipped (217)
+FAIL  |browser/firefox (firefox)| tests/tabs/tabs-reduced-motion.browser.test.ts:607 > mx-tabs indicator motion > mx-tabs whose tabs a page’s own element passes on (#1281) > should move the indicator from the second container’s drawn tab when the slot attribute moves a tab there and the page selects it in one task
+FAIL  |browser/firefox (firefox)| tests/tabs/tabs-reduced-motion.browser.test.ts:607 > mx-tabs indicator motion > mx-link-tabs whose tabs a page’s own element passes on (#1281) > should move the indicator from the second container’s drawn tab when the slot attribute moves a tab there and the page selects it in one task
+TypeError: can't access property "pause", animation is undefined
+FAIL  |browser/firefox (firefox)| tests/tabs/tabs-reduced-motion.browser.test.ts:627 > mx-tabs indicator motion > mx-tabs whose tabs a page’s own element passes on (#1281) > should draw the indicator in place when the page selects a tab and its slot attribute then moves it to another container in one task
+FAIL  |browser/firefox (firefox)| tests/tabs/tabs-reduced-motion.browser.test.ts:627 > mx-tabs indicator motion > mx-link-tabs whose tabs a page’s own element passes on (#1281) > should draw the indicator in place when the page selects a tab and its slot attribute then moves it to another container in one task
+AssertionError: expected [ [ CSSTransition{} ], …(1) ] to deeply equal [ [], 'none' ]
+FAIL  |browser/firefox (firefox)| tests/tabs/tabs-reduced-motion.browser.test.ts:640 > mx-tabs indicator motion > mx-tabs whose tabs a page’s own element passes on (#1281) > should draw the indicator in place when the page selects a tab and its slot attribute then moves it to another slot of the same container in one task
+FAIL  |browser/firefox (firefox)| tests/tabs/tabs-reduced-motion.browser.test.ts:640 > mx-tabs indicator motion > mx-link-tabs whose tabs a page’s own element passes on (#1281) > should draw the indicator in place when the page selects a tab and its slot attribute then moves it to another slot of the same container in one task
+FAIL  |browser/firefox (firefox)| tests/tabs/tabs.browser.test.ts:360 > the scroll position of a scrollable mx-tabs > should show the tab in the second bar, and leave the first where the user scrolled it, when the slot attribute moves the tab there and the page selects it in one task (#1281)
+FAIL  |browser/firefox (firefox)| tests/tabs/tabs.browser.test.ts:360 > the scroll position of a scrollable mx-link-tabs > should show the tab in the second bar, and leave the first where the user scrolled it, when the slot attribute moves the tab there and the page selects it in one task (#1281)
+AssertionError: expected { first: 60, hasScrolled: false, …(1) } to deeply equal { first: 60, hasScrolled: true, …(1) }
+
+== firefox, the tab doesn't announce that its slot moved it
+Test Files  2 failed | 1 passed (3)
+Tests  4 failed | 206 passed | 7 skipped (217)
+FAIL  |browser/firefox (firefox)| tests/tabs/tabs-reduced-motion.browser.test.ts:607 > mx-tabs indicator motion > mx-tabs whose tabs a page’s own element passes on (#1281) > should move the indicator from the second container’s drawn tab when the slot attribute moves a tab there and the page selects it in one task
+FAIL  |browser/firefox (firefox)| tests/tabs/tabs-reduced-motion.browser.test.ts:607 > mx-tabs indicator motion > mx-link-tabs whose tabs a page’s own element passes on (#1281) > should move the indicator from the second container’s drawn tab when the slot attribute moves a tab there and the page selects it in one task
+TypeError: can't access property "pause", animation is undefined
+FAIL  |browser/firefox (firefox)| tests/tabs/tabs.browser.test.ts:360 > the scroll position of a scrollable mx-tabs > should show the tab in the second bar, and leave the first where the user scrolled it, when the slot attribute moves the tab there and the page selects it in one task (#1281)
+FAIL  |browser/firefox (firefox)| tests/tabs/tabs.browser.test.ts:360 > the scroll position of a scrollable mx-link-tabs > should show the tab in the second bar, and leave the first where the user scrolled it, when the slot attribute moves the tab there and the page selects it in one task (#1281)
+AssertionError: expected { first: 60, hasScrolled: false, …(1) } to deeply equal { first: 60, hasScrolled: true, …(1) }
+
+== firefox, the tab's motion goes on when its slot moves it
+Test Files  1 failed | 2 passed (3)
+Tests  4 failed | 206 passed | 7 skipped (217)
+FAIL  |browser/firefox (firefox)| tests/tabs/tabs-reduced-motion.browser.test.ts:627 > mx-tabs indicator motion > mx-tabs whose tabs a page’s own element passes on (#1281) > should draw the indicator in place when the page selects a tab and its slot attribute then moves it to another container in one task
+FAIL  |browser/firefox (firefox)| tests/tabs/tabs-reduced-motion.browser.test.ts:627 > mx-tabs indicator motion > mx-link-tabs whose tabs a page’s own element passes on (#1281) > should draw the indicator in place when the page selects a tab and its slot attribute then moves it to another container in one task
+AssertionError: expected [ [ CSSTransition{} ], …(1) ] to deeply equal [ [], 'none' ]
+FAIL  |browser/firefox (firefox)| tests/tabs/tabs-reduced-motion.browser.test.ts:640 > mx-tabs indicator motion > mx-tabs whose tabs a page’s own element passes on (#1281) > should draw the indicator in place when the page selects a tab and its slot attribute then moves it to another slot of the same container in one task
+FAIL  |browser/firefox (firefox)| tests/tabs/tabs-reduced-motion.browser.test.ts:640 > mx-tabs indicator motion > mx-link-tabs whose tabs a page’s own element passes on (#1281) > should draw the indicator in place when the page selects a tab and its slot attribute then moves it to another slot of the same container in one task
+
+== firefox, the bar reacts to a tab that its slot no longer has
+Test Files  1 failed | 2 passed (3)
+Tests  2 failed | 208 passed | 7 skipped (217)
+FAIL  |browser/firefox (firefox)| tests/tabs/tabs.browser.test.ts:374 > the scroll position of a scrollable mx-tabs > should stay where the user scrolled it when the slot attribute moves a tab out of every bar and the page selects it in one task (#1281)
+AssertionError: expected 332 to be 60 // Object.is equality
+FAIL  |browser/firefox (firefox)| tests/tabs/tabs.browser.test.ts:374 > the scroll position of a scrollable mx-link-tabs > should stay where the user scrolled it when the slot attribute moves a tab out of every bar and the page selects it in one task (#1281)
+AssertionError: expected 660 to be 60 // Object.is equality
+
+== firefox, the bar doesn't find the tabs that a forwarded slot passes on
+Test Files  2 failed | 1 passed (3)
+Tests  6 failed | 204 passed | 7 skipped (217)
+FAIL  |browser/firefox (firefox)| tests/tabs/tabs-reduced-motion.browser.test.ts:607 > mx-tabs indicator motion > mx-tabs whose tabs a page’s own element passes on (#1281) > should move the indicator from the second container’s drawn tab when the slot attribute moves a tab there and the page selects it in one task
+FAIL  |browser/firefox (firefox)| tests/tabs/tabs-reduced-motion.browser.test.ts:607 > mx-tabs indicator motion > mx-link-tabs whose tabs a page’s own element passes on (#1281) > should move the indicator from the second container’s drawn tab when the slot attribute moves a tab there and the page selects it in one task
+TypeError: can't access property "pause", animation is undefined
+FAIL  |browser/firefox (firefox)| tests/tabs/tabs-reduced-motion.browser.test.ts:661 > mx-tabs indicator motion > mx-tabs whose tabs a page’s own element passes on (#1281) > should move the indicator from the first tab when the page selects the third
+FAIL  |browser/firefox (firefox)| tests/tabs/tabs-reduced-motion.browser.test.ts:661 > mx-tabs indicator motion > mx-link-tabs whose tabs a page’s own element passes on (#1281) > should move the indicator from the first tab when the page selects the third
+FAIL  |browser/firefox (firefox)| tests/tabs/tabs.browser.test.ts:360 > the scroll position of a scrollable mx-tabs > should show the tab in the second bar, and leave the first where the user scrolled it, when the slot attribute moves the tab there and the page selects it in one task (#1281)
+FAIL  |browser/firefox (firefox)| tests/tabs/tabs.browser.test.ts:360 > the scroll position of a scrollable mx-link-tabs > should show the tab in the second bar, and leave the first where the user scrolled it, when the slot attribute moves the tab there and the page selects it in one task (#1281)
+AssertionError: expected { first: 60, hasScrolled: false, …(1) } to deeply equal { first: 60, hasScrolled: true, …(1) }
+
+== firefox, the bar takes a drawn tab that its slot no longer has
+Test Files  1 failed | 2 passed (3)
+Tests  4 failed | 206 passed | 7 skipped (217)
+FAIL  |browser/firefox (firefox)| tests/tabs/tabs-reduced-motion.browser.test.ts:544 > mx-tabs indicator motion > should start no motion when the page moves the selected tab to another mx-tabs and selects another tab in one task (#1218)
+FAIL  |browser/firefox (firefox)| tests/tabs/tabs-reduced-motion.browser.test.ts:544 > mx-tabs indicator motion > should start no motion when the page moves the selected tab to another mx-link-tabs and selects another tab in one task (#1218)
+AssertionError: expected [ true, [ CSSTransition{} ], …(1) ] to deeply equal [ true, [], 43.350006103515625 ]
+FAIL  |browser/firefox (firefox)| tests/tabs/tabs-reduced-motion.browser.test.ts:568 > mx-tabs indicator motion > should start no motion when the selected tab's slot attribute moves it to another mx-tabs and the page selects another tab in one task (#1218)
+FAIL  |browser/firefox (firefox)| tests/tabs/tabs-reduced-motion.browser.test.ts:568 > mx-tabs indicator motion > should start no motion when the selected tab's slot attribute moves it to another mx-link-tabs and the page selects another tab in one task (#1218)
+AssertionError: expected [ true, [ CSSTransition{} ], 24 ] to deeply equal [ true, [], 32.633331298828125 ]
+
+== webkit, a slot attribute that leaves the tab in its slot ends the motion
+Test Files  3 passed (3)
+Tests  201 passed | 16 skipped (217)
+
+== webkit, the tab does nothing when it goes to the slot without a name
+Test Files  3 passed (3)
+Tests  201 passed | 16 skipped (217)
+
+== webkit, the tab does nothing when it leaves the slot without a name
+Test Files  2 failed | 1 passed (3)
+Tests  4 failed | 197 passed | 16 skipped (217)
+FAIL  |browser/webkit (webkit)| tests/tabs/tabs-reduced-motion.browser.test.ts:607 > mx-tabs indicator motion > mx-tabs whose tabs a page’s own element passes on (#1281) > should move the indicator from the second container’s drawn tab when the slot attribute moves a tab there and the page selects it in one task
+FAIL  |browser/webkit (webkit)| tests/tabs/tabs-reduced-motion.browser.test.ts:607 > mx-tabs indicator motion > mx-link-tabs whose tabs a page’s own element passes on (#1281) > should move the indicator from the second container’s drawn tab when the slot attribute moves a tab there and the page selects it in one task
+TypeError: undefined is not an object (evaluating 'animation.pause')
+FAIL  |browser/webkit (webkit)| tests/tabs/tabs.browser.test.ts:360 > the scroll position of a scrollable mx-tabs > should show the tab in the second bar, and leave the first where the user scrolled it, when the slot attribute moves the tab there and the page selects it in one task (#1281)
+FAIL  |browser/webkit (webkit)| tests/tabs/tabs.browser.test.ts:360 > the scroll position of a scrollable mx-link-tabs > should show the tab in the second bar, and leave the first where the user scrolled it, when the slot attribute moves the tab there and the page selects it in one task (#1281)
+AssertionError: expected { first: 60, hasScrolled: false, …(1) } to deeply equal { first: 60, hasScrolled: true, …(1) }
+
+== webkit, the tab doesn't announce that its slot moved it
+Test Files  2 failed | 1 passed (3)
+Tests  4 failed | 197 passed | 16 skipped (217)
+FAIL  |browser/webkit (webkit)| tests/tabs/tabs-reduced-motion.browser.test.ts:607 > mx-tabs indicator motion > mx-tabs whose tabs a page’s own element passes on (#1281) > should move the indicator from the second container’s drawn tab when the slot attribute moves a tab there and the page selects it in one task
+FAIL  |browser/webkit (webkit)| tests/tabs/tabs-reduced-motion.browser.test.ts:607 > mx-tabs indicator motion > mx-link-tabs whose tabs a page’s own element passes on (#1281) > should move the indicator from the second container’s drawn tab when the slot attribute moves a tab there and the page selects it in one task
+TypeError: undefined is not an object (evaluating 'animation.pause')
+FAIL  |browser/webkit (webkit)| tests/tabs/tabs.browser.test.ts:360 > the scroll position of a scrollable mx-tabs > should show the tab in the second bar, and leave the first where the user scrolled it, when the slot attribute moves the tab there and the page selects it in one task (#1281)
+FAIL  |browser/webkit (webkit)| tests/tabs/tabs.browser.test.ts:360 > the scroll position of a scrollable mx-link-tabs > should show the tab in the second bar, and leave the first where the user scrolled it, when the slot attribute moves the tab there and the page selects it in one task (#1281)
+AssertionError: expected { first: 60, hasScrolled: false, …(1) } to deeply equal { first: 60, hasScrolled: true, …(1) }
+
+== webkit, the tab's motion goes on when its slot moves it
+Test Files  3 passed (3)
+Tests  201 passed | 16 skipped (217)
+
+== webkit, the bar reacts to a tab that its slot no longer has
+Test Files  1 failed | 2 passed (3)
+Tests  2 failed | 199 passed | 16 skipped (217)
+FAIL  |browser/webkit (webkit)| tests/tabs/tabs.browser.test.ts:374 > the scroll position of a scrollable mx-tabs > should stay where the user scrolled it when the slot attribute moves a tab out of every bar and the page selects it in one task (#1281)
+AssertionError: expected 332 to be 60 // Object.is equality
+FAIL  |browser/webkit (webkit)| tests/tabs/tabs.browser.test.ts:374 > the scroll position of a scrollable mx-link-tabs > should stay where the user scrolled it when the slot attribute moves a tab out of every bar and the page selects it in one task (#1281)
+AssertionError: expected 660 to be 60 // Object.is equality
+
+== webkit, the bar doesn't find the tabs that a forwarded slot passes on
+Test Files  2 failed | 1 passed (3)
+Tests  6 failed | 195 passed | 16 skipped (217)
+FAIL  |browser/webkit (webkit)| tests/tabs/tabs-reduced-motion.browser.test.ts:607 > mx-tabs indicator motion > mx-tabs whose tabs a page’s own element passes on (#1281) > should move the indicator from the second container’s drawn tab when the slot attribute moves a tab there and the page selects it in one task
+FAIL  |browser/webkit (webkit)| tests/tabs/tabs-reduced-motion.browser.test.ts:607 > mx-tabs indicator motion > mx-link-tabs whose tabs a page’s own element passes on (#1281) > should move the indicator from the second container’s drawn tab when the slot attribute moves a tab there and the page selects it in one task
+TypeError: undefined is not an object (evaluating 'animation.pause')
+FAIL  |browser/webkit (webkit)| tests/tabs/tabs-reduced-motion.browser.test.ts:661 > mx-tabs indicator motion > mx-tabs whose tabs a page’s own element passes on (#1281) > should move the indicator from the first tab when the page selects the third
+FAIL  |browser/webkit (webkit)| tests/tabs/tabs-reduced-motion.browser.test.ts:661 > mx-tabs indicator motion > mx-link-tabs whose tabs a page’s own element passes on (#1281) > should move the indicator from the first tab when the page selects the third
+FAIL  |browser/webkit (webkit)| tests/tabs/tabs.browser.test.ts:360 > the scroll position of a scrollable mx-tabs > should show the tab in the second bar, and leave the first where the user scrolled it, when the slot attribute moves the tab there and the page selects it in one task (#1281)
+FAIL  |browser/webkit (webkit)| tests/tabs/tabs.browser.test.ts:360 > the scroll position of a scrollable mx-link-tabs > should show the tab in the second bar, and leave the first where the user scrolled it, when the slot attribute moves the tab there and the page selects it in one task (#1281)
+AssertionError: expected { first: 60, hasScrolled: false, …(1) } to deeply equal { first: 60, hasScrolled: true, …(1) }
+
+== webkit, the bar takes a drawn tab that its slot no longer has
+Test Files  1 failed | 2 passed (3)
+Tests  4 failed | 197 passed | 16 skipped (217)
+FAIL  |browser/webkit (webkit)| tests/tabs/tabs-reduced-motion.browser.test.ts:544 > mx-tabs indicator motion > should start no motion when the page moves the selected tab to another mx-tabs and selects another tab in one task (#1218)
+FAIL  |browser/webkit (webkit)| tests/tabs/tabs-reduced-motion.browser.test.ts:544 > mx-tabs indicator motion > should start no motion when the page moves the selected tab to another mx-link-tabs and selects another tab in one task (#1218)
+AssertionError: expected [ Array(3) ] to deeply equal [ true, [], 43.359375 ]
+FAIL  |browser/webkit (webkit)| tests/tabs/tabs-reduced-motion.browser.test.ts:568 > mx-tabs indicator motion > should start no motion when the selected tab's slot attribute moves it to another mx-tabs and the page selects another tab in one task (#1218)
+FAIL  |browser/webkit (webkit)| tests/tabs/tabs-reduced-motion.browser.test.ts:568 > mx-tabs indicator motion > should start no motion when the selected tab's slot attribute moves it to another mx-link-tabs and the page selects another tab in one task (#1218)
+AssertionError: expected [ true, [ CSSTransition{} ], 24 ] to deeply equal [ true, [], 32.640625 ]
+
+== chromium, the related files
+Test Files  13 passed (13)
+Tests  952 passed (952)
+
+== firefox, the related files
+Test Files  13 passed (13)
+Tests  939 passed | 13 skipped (952)
+
+== webkit, the related files
+Test Files  13 passed (13)
+Tests  935 passed | 17 skipped (952)
+
+== chromium, probe-6-mutant
+50 readings
+READ|link-tabs|90 one bar, two slots, none to other, its place kept, select then slot|["none","none"]
+READ|link-tabs|90 one bar, two slots, none to other, select then slot|["none","none"]
+READ|link-tabs|90 one bar, two slots, other to empty, select then slot|["motion, start-rest=-600, start-former=-200","none"]
+READ|link-tabs|90 one bar, two slots, other to none, select then slot|["motion, start-rest=-600, start-former=-200","none"]
+READ|link-tabs|91 one bar, two slots, none to other, its place kept, select, two frames, slot|{"before":1,"after":0,"transform":"none"}
+READ|link-tabs|91 one bar, two slots, none to other, select, two frames, slot|{"before":1,"after":0,"transform":"none"}
+READ|link-tabs|91 one bar, two slots, other to empty, select, two frames, slot|{"before":1,"after":1,"transform":"matrix(1, 0, 0, 1, -423.241, 0)"}
+READ|link-tabs|91 one bar, two slots, other to none, select, two frames, slot|{"before":1,"after":1,"transform":"matrix(1, 0, 0, 1, -423.408, 0)"}
+READ|link-tabs|92 one bar, two slots, none to other, its place kept, slot then select|"motion, start-rest=-598, start-former=0"
+READ|link-tabs|92 one bar, two slots, none to other, slot then select|"motion, start-rest=-592, start-former=0"
+READ|link-tabs|92 one bar, two slots, other to empty, slot then select|"motion, start-rest=-400, start-former=0"
+READ|link-tabs|92 one bar, two slots, other to none, slot then select|"motion, start-rest=-400, start-former=0"
+READ|link-tabs|93 one bar, two slots, none to other, its place kept, select then slot, then a later selection starts at the moved tab|"motion, start-rest=402, start-former=0"
+READ|link-tabs|93 one bar, two slots, none to other, select then slot, then a later selection starts at the moved tab|"motion, start-rest=396, start-former=0"
+READ|link-tabs|93 one bar, two slots, other to empty, select then slot, then a later selection starts at the moved tab|"motion, start-rest=47, start-former=0"
+READ|link-tabs|93 one bar, two slots, other to none, select then slot, then a later selection starts at the moved tab|"motion, start-rest=47, start-former=0"
+READ|link-tabs|94 two bars, other to "", slot then select|"none"
+READ|link-tabs|94 two bars, other to null, slot then select|"none"
+READ|link-tabs|95 two bars, other to "", select then slot|"motion, start-rest=-259, start-former=371"
+READ|link-tabs|95 two bars, other to null, select then slot|"motion, start-rest=-259, start-former=371"
+READ|link-tabs|96 the same name written again, select then slot|"motion, start-rest=-600, start-former=0"
+READ|link-tabs|97 none to empty and back in one task|"motion, start-rest=-392, start-former=0"
+READ|link-tabs|98 none to other and back in one task|"none"
+READ|link-tabs|99 scrollable, the last tab, select then nothing|{"left":270,"cut":[0,0],"motions":0}
+READ|link-tabs|99 scrollable, the last tab, select then slot = ""|{"left":270,"cut":[0,0],"motions":0}
+READ|tabs|90 one bar, two slots, none to other, its place kept, select then slot|["none","none"]
+READ|tabs|90 one bar, two slots, none to other, select then slot|["none","none"]
+READ|tabs|90 one bar, two slots, other to empty, select then slot|["motion, start-rest=-600, start-former=-200","none"]
+READ|tabs|90 one bar, two slots, other to none, select then slot|["motion, start-rest=-600, start-former=-200","none"]
+READ|tabs|91 one bar, two slots, none to other, its place kept, select, two frames, slot|{"before":1,"after":0,"transform":"none"}
+READ|tabs|91 one bar, two slots, none to other, select, two frames, slot|{"before":1,"after":0,"transform":"none"}
+READ|tabs|91 one bar, two slots, other to empty, select, two frames, slot|{"before":1,"after":1,"transform":"matrix(1, 0, 0, 1, -423.56, 0)"}
+READ|tabs|91 one bar, two slots, other to none, select, two frames, slot|{"before":1,"after":1,"transform":"matrix(1, 0, 0, 1, -422.619, 0)"}
+READ|tabs|92 one bar, two slots, none to other, its place kept, slot then select|"motion, start-rest=-598, start-former=0"
+READ|tabs|92 one bar, two slots, none to other, slot then select|"motion, start-rest=-592, start-former=0"
+READ|tabs|92 one bar, two slots, other to empty, slot then select|"motion, start-rest=-400, start-former=0"
+READ|tabs|92 one bar, two slots, other to none, slot then select|"motion, start-rest=-400, start-former=0"
+READ|tabs|93 one bar, two slots, none to other, its place kept, select then slot, then a later selection starts at the moved tab|"motion, start-rest=402, start-former=0"
+READ|tabs|93 one bar, two slots, none to other, select then slot, then a later selection starts at the moved tab|"motion, start-rest=396, start-former=0"
+READ|tabs|93 one bar, two slots, other to empty, select then slot, then a later selection starts at the moved tab|"motion, start-rest=47, start-former=0"
+READ|tabs|93 one bar, two slots, other to none, select then slot, then a later selection starts at the moved tab|"motion, start-rest=47, start-former=0"
+READ|tabs|94 two bars, other to "", slot then select|"none"
+READ|tabs|94 two bars, other to null, slot then select|"none"
+READ|tabs|95 two bars, other to "", select then slot|"motion, start-rest=-259, start-former=371"
+READ|tabs|95 two bars, other to null, select then slot|"motion, start-rest=-259, start-former=371"
+READ|tabs|96 the same name written again, select then slot|"motion, start-rest=-600, start-former=0"
+READ|tabs|97 none to empty and back in one task|"motion, start-rest=-392, start-former=0"
+READ|tabs|98 none to other and back in one task|"none"
+READ|tabs|99 scrollable, the last tab, select then nothing|{"left":270,"cut":[0,0],"motions":0}
+READ|tabs|99 scrollable, the last tab, select then slot = ""|{"left":270,"cut":[0,0],"motions":0}
+
+== chromium, probe-6-proof
+50 readings
+READ|link-tabs|90 one bar, two slots, none to other, its place kept, select then slot|["none","none"]
+READ|link-tabs|90 one bar, two slots, none to other, select then slot|["none","none"]
+READ|link-tabs|90 one bar, two slots, other to empty, select then slot|["none","none"]
+READ|link-tabs|90 one bar, two slots, other to none, select then slot|["none","none"]
+READ|link-tabs|91 one bar, two slots, none to other, its place kept, select, two frames, slot|{"before":1,"after":0,"transform":"none"}
+READ|link-tabs|91 one bar, two slots, none to other, select, two frames, slot|{"before":1,"after":0,"transform":"none"}
+READ|link-tabs|91 one bar, two slots, other to empty, select, two frames, slot|{"before":1,"after":0,"transform":"none"}
+READ|link-tabs|91 one bar, two slots, other to none, select, two frames, slot|{"before":1,"after":0,"transform":"none"}
+READ|link-tabs|92 one bar, two slots, none to other, its place kept, slot then select|"motion, start-rest=-598, start-former=0"
+READ|link-tabs|92 one bar, two slots, none to other, slot then select|"motion, start-rest=-592, start-former=0"
+READ|link-tabs|92 one bar, two slots, other to empty, slot then select|"motion, start-rest=-400, start-former=0"
+READ|link-tabs|92 one bar, two slots, other to none, slot then select|"motion, start-rest=-400, start-former=0"
+READ|link-tabs|93 one bar, two slots, none to other, its place kept, select then slot, then a later selection starts at the moved tab|"motion, start-rest=402, start-former=0"
+READ|link-tabs|93 one bar, two slots, none to other, select then slot, then a later selection starts at the moved tab|"motion, start-rest=396, start-former=0"
+READ|link-tabs|93 one bar, two slots, other to empty, select then slot, then a later selection starts at the moved tab|"motion, start-rest=204, start-former=0"
+READ|link-tabs|93 one bar, two slots, other to none, select then slot, then a later selection starts at the moved tab|"motion, start-rest=204, start-former=0"
+READ|link-tabs|94 two bars, other to "", slot then select|"motion, start-rest=-630, start-former=0"
+READ|link-tabs|94 two bars, other to null, slot then select|"motion, start-rest=-630, start-former=0"
+READ|link-tabs|95 two bars, other to "", select then slot|"none"
+READ|link-tabs|95 two bars, other to null, select then slot|"none"
+READ|link-tabs|96 the same name written again, select then slot|"motion, start-rest=-600, start-former=0"
+READ|link-tabs|97 none to empty and back in one task|"none"
+READ|link-tabs|98 none to other and back in one task|"none"
+READ|link-tabs|99 scrollable, the last tab, select then nothing|{"left":270,"cut":[0,0],"motions":0}
+READ|link-tabs|99 scrollable, the last tab, select then slot = ""|{"left":270,"cut":[0,0],"motions":0}
+READ|tabs|90 one bar, two slots, none to other, its place kept, select then slot|["none","none"]
+READ|tabs|90 one bar, two slots, none to other, select then slot|["none","none"]
+READ|tabs|90 one bar, two slots, other to empty, select then slot|["none","none"]
+READ|tabs|90 one bar, two slots, other to none, select then slot|["none","none"]
+READ|tabs|91 one bar, two slots, none to other, its place kept, select, two frames, slot|{"before":1,"after":0,"transform":"none"}
+READ|tabs|91 one bar, two slots, none to other, select, two frames, slot|{"before":1,"after":0,"transform":"none"}
+READ|tabs|91 one bar, two slots, other to empty, select, two frames, slot|{"before":1,"after":0,"transform":"none"}
+READ|tabs|91 one bar, two slots, other to none, select, two frames, slot|{"before":1,"after":0,"transform":"none"}
+READ|tabs|92 one bar, two slots, none to other, its place kept, slot then select|"motion, start-rest=-598, start-former=0"
+READ|tabs|92 one bar, two slots, none to other, slot then select|"motion, start-rest=-592, start-former=0"
+READ|tabs|92 one bar, two slots, other to empty, slot then select|"motion, start-rest=-400, start-former=0"
+READ|tabs|92 one bar, two slots, other to none, slot then select|"motion, start-rest=-400, start-former=0"
+READ|tabs|93 one bar, two slots, none to other, its place kept, select then slot, then a later selection starts at the moved tab|"motion, start-rest=402, start-former=0"
+READ|tabs|93 one bar, two slots, none to other, select then slot, then a later selection starts at the moved tab|"motion, start-rest=396, start-former=0"
+READ|tabs|93 one bar, two slots, other to empty, select then slot, then a later selection starts at the moved tab|"motion, start-rest=204, start-former=0"
+READ|tabs|93 one bar, two slots, other to none, select then slot, then a later selection starts at the moved tab|"motion, start-rest=204, start-former=0"
+READ|tabs|94 two bars, other to "", slot then select|"motion, start-rest=-630, start-former=0"
+READ|tabs|94 two bars, other to null, slot then select|"motion, start-rest=-630, start-former=0"
+READ|tabs|95 two bars, other to "", select then slot|"none"
+READ|tabs|95 two bars, other to null, select then slot|"none"
+READ|tabs|96 the same name written again, select then slot|"motion, start-rest=-600, start-former=0"
+READ|tabs|97 none to empty and back in one task|"none"
+READ|tabs|98 none to other and back in one task|"none"
+READ|tabs|99 scrollable, the last tab, select then nothing|{"left":270,"cut":[0,0],"motions":0}
+READ|tabs|99 scrollable, the last tab, select then slot = ""|{"left":270,"cut":[0,0],"motions":0}

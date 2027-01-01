@@ -1,0 +1,74 @@
+Back after presses on the button to the top, on the site built with reviewer-6's repair (the commit that adds this file), 2027-01-01.
+The probes are the recheck's own, unchanged: .plan/reviews/spec-navigation-1/probes/recheck-section-press.ts.txt and
+recheck-back-cases.ts.txt. Buttons at 390x844. Each position is scrollY and the address after the path. Before the repair, Chromium's
+lines "opened at #specs", "a press on the section's link" and "a section's link between two presses" led back to the section's start
+(.plan/reviews/spec-navigation-1/checks/recheck-back.txt).
+
+1. The address names a section (recheck-section-press)
+
+chromium 158.0.8127.18 images answered
+  no fragment                    script  at 0 | read on to 3500 | press 0#page-start | Back 3500 | then at 4200 | press, Back 4200
+  no fragment                    wheel   at 0 | read on to 3500 | press 0#page-start | Back 3500 | then at 4200 | press, Back 4200
+  no fragment                    keys    at 0 | read on to 4046 | press 0#page-start | Back 4046 | then at 4746 | press, Back 4746
+  opened at #specs               script  at 3987#specs | read on to 5487#specs | press 0#page-start | Back 5487 | then at 6187 | press, Back 6187
+  opened at #specs               wheel   at 3987#specs | read on to 5487#specs | press 0#page-start | Back 5487 | then at 6187 | press, Back 6187
+  opened at #specs               keys    at 3987#specs | read on to 6033#specs | press 0#page-start | Back 6033 | then at 6733 | press, Back 6733
+  a press on the section's link  script  at 5734#specs | read on to 7234#specs | press 0#page-start | Back 7234 | then at 7934 | press, Back 7934
+  a press on the section's link  wheel   at 5734#specs | read on to 7234#specs | press 0#page-start | Back 7234 | then at 7934 | press, Back 7934
+  a press on the section's link  keys    at 5734#specs | read on to 7780#specs | press 0#page-start | Back 7780 | then at 8480 | press, Back 8480
+firefox 159.0 images answered
+  no fragment                    script  at 0 | read on to 3500 | press 0#page-start | Back 3500 | then at 4200 | press, Back 4200
+  no fragment                    wheel   at 0 | read on to 3500 | press 0#page-start | Back 3500 | then at 4200 | press, Back 4200
+  no fragment                    keys    at 0 | read on to 4214 | press 0#page-start | Back 4214 | then at 4914 | press, Back 4914
+  opened at #specs               script  at 3903#specs | read on to 5403#specs | press 0#page-start | Back 5403 | then at 6103 | press, Back 6103
+  opened at #specs               wheel   at 3903#specs | read on to 5403#specs | press 0#page-start | Back 5403 | then at 6103 | press, Back 6103
+  opened at #specs               keys    at 3903#specs | read on to 6117#specs | press 0#page-start | Back 6117 | then at 6817 | press, Back 6817
+  a press on the section's link  script  at 5623#specs | read on to 7123#specs | press 0#page-start | Back 7123 | then at 7823 | press, Back 7823
+  a press on the section's link  wheel   at 5651#specs | read on to 7151#specs | press 0#page-start | Back 7151 | then at 7851 | press, Back 7851
+  a press on the section's link  keys    at 5651#specs | read on to 7865#specs | press 0#page-start | Back 7865 | then at 8565 | press, Back 8565
+webkit 27.2 images answered
+  no fragment                    script  at 0 | read on to 3500 | press 0#page-start | Back 3500 | then at 4200 | press, Back 4200
+  no fragment                    wheel   at 0 | read on to 3500 | press 0#page-start | Back 3500 | then at 4200 | press, Back 4200
+  no fragment                    keys    at 0 | read on to 4025 | press 0#page-start | Back 4025 | then at 4725 | press, Back 4725
+  opened at #specs               script  at 3987#specs | read on to 5487#specs | press 0#page-start | Back 5487 | then at 6187 | press, Back 6187
+  opened at #specs               wheel   at 3987#specs | read on to 5487#specs | press 0#page-start | Back 5487 | then at 6187 | press, Back 6187
+  opened at #specs               keys    at 3987#specs | read on to 6012#specs | press 0#page-start | Back 6012 | then at 6712 | press, Back 6712
+  a press on the section's link  script  at 5734#specs | read on to 7234#specs | press 0#page-start | Back 7234 | then at 7934 | press, Back 7934
+  a press on the section's link  wheel   at 5734#specs | read on to 7234#specs | press 0#page-start | Back 7234 | then at 7934 | press, Back 7934
+  a press on the section's link  keys    at 5734#specs | read on to 7759#specs | press 0#page-start | Back 7759 | then at 8459 | press, Back 8459
+
+2. Other cases (recheck-back-cases)
+
+chromium 158.0.8127.18
+  three presses, Back x3, Forward x3     Back 7000 | Back 5000 | Back 3000 | Forward 5000 | Forward 7000 | Forward 0#page-start
+  press, Back, press, Back               Back 5000 | Back 6000 | Back 3000
+  a query string is kept                 0?a=1#page-start | Back 3000?a=1
+  a section's link between two presses   at 3987#specs | moved 4487#specs | Back 4487 | Back 0#page-start | Back 3000
+  Markdown view                          Back 5000 | Back 3000
+  wheel, and a press at once             pressed at 3000 | pressed at 5000 | Back 5000 | Back 3000
+  touch                                  0#page-start | Back 5000 | Back 3000
+  leave to the next page and return      Back 4000#page-start | Back 5000 | Back 3000
+  reload after two presses               0#page-start | Back 5000 | Back 3000
+  Ctrl+click at the button address       tabs +1 | 5000 | Back 3000
+firefox 159.0
+  three presses, Back x3, Forward x3     Back 7000 | Back 5000 | Back 3000 | Forward 5000 | Forward 7000 | Forward 0#page-start
+  press, Back, press, Back               Back 5000 | Back 6000 | Back 3000
+  a query string is kept                 0?a=1#page-start | Back 3000?a=1
+  a section's link between two presses   at 3903#specs | moved 4403#specs | Back 4403 | Back 0#page-start | Back 3000
+  Markdown view                          Back 5000 | Back 3000
+  wheel, and a press at once             pressed at 3000 | pressed at 5000 | Back 5000 | Back 3000
+  touch                                  0#page-start | Back 5000 | Back 3000
+  leave to the next page and return      Back 4000#page-start | Back 5000 | Back 3000
+  reload after two presses               0#page-start | Back 5000 | Back 3000
+  Ctrl+click at the button address       tabs +1 | 5000 | Back 3000
+webkit 27.2
+  three presses, Back x3, Forward x3     Back 7000 | Back 5000 | Back 3000 | Forward 5000 | Forward 7000 | Forward 0#page-start
+  press, Back, press, Back               Back 5000 | Back 6000 | Back 3000
+  a query string is kept                 0?a=1#page-start | Back 3000?a=1
+  a section's link between two presses   at 3987#specs | moved 4487#specs | Back 4487 | Back 0#page-start | Back 3000
+  Markdown view                          Back 5000 | Back 3000
+  wheel, and a press at once             pressed at 3000 | pressed at 5000 | Back 5000 | Back 3000
+  touch                                  0#page-start | Back 5000 | Back 3000
+  leave to the next page and return      Back 4000#page-start | Back 5000 | Back 3000
+  reload after two presses               0#page-start | Back 5000 | Back 3000
+  Ctrl+click at the button address       tabs +1 | 5000 | Back 3000

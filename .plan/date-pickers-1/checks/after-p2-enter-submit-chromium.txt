@@ -1,0 +1,3 @@
+# chromium 158.0.8127.18
+Enter in input, with a submit button: 1 submit
+Enter in mx-text-field, with a submit button: 0 submit

@@ -1,0 +1,32 @@
+
+import { createRequire } from 'node:module';
+import { writeFileSync } from 'node:fs';
+const require = createRequire('/workspaces/worktrees/c/packages/site/package.json');
+const { chromium } = require('playwright');
+const b = await chromium.launch();
+const res = {};
+for (const [name,u] of [['buttons','https://m3.material.io/components/buttons/guidelines'],['cards','https://m3.material.io/components/cards/guidelines']]) {
+  const c = await b.newContext({viewport:{width:1920,height:1000}}); const p = await c.newPage();
+  await p.goto(u,{waitUntil:'domcontentloaded',timeout:60000}); await p.waitForTimeout(5000);
+  let last=-1; for (let i=0;i<300;i++){ await p.mouse.move(900,500); await p.mouse.wheel(0,900); await p.waitForTimeout(200); const y=await p.evaluate(()=>scrollY); if(y===last&&i>5) break; last=y; }
+  await p.waitForTimeout(2500);
+  const measure = () => p.evaluate(() => {
+    const all=[]; const walk=n=>{for(const e of n.querySelectorAll('*')){all.push(e); if(e.shadowRoot) walk(e.shadowRoot);}}; walk(document);
+    const r=e=>{const b=e.getBoundingClientRect();return {w:Math.round(b.width),h:Math.round(b.height),x:Math.round(b.left),y:Math.round(b.top+scrollY)}};
+    const imgs=all.filter(e=>e.tagName==='IMG'&&e.naturalWidth>100).map(e=>({nat:e.naturalWidth,...r(e)}));
+    const vids=all.filter(e=>e.tagName==='VIDEO').map(e=>({attrs:[...e.attributes].map(a=>a.name+(a.value&&a.name!=='src'?'='+a.value.slice(0,40):'')).join(' '),paused:e.paused,muted:e.muted,loop:e.loop,controls:e.controls,preload:e.preload,ready:e.readyState,...r(e), parentTag:e.parentElement?.tagName, hasSiblingsButtons: !!e.parentElement?.querySelector('button')}));
+    const labels=all.filter(e=>e.children.length<=2&&/^(Do|Don.t|Caution)$/.test((e.textContent||'').trim())&&!e.querySelector('*:not(mat-icon):not(span):not(i)')).slice(0,40).map(e=>{const cs=getComputedStyle(e);let a=e,bt=null;for(let i=0;i<5&&a;i++){const s=getComputedStyle(a);if(parseFloat(s.borderTopWidth)>0){bt={tag:a.tagName,cls:a.className&&String(a.className).slice(0,60),w:s.borderTopWidth,c:s.borderTopColor};break;}a=a.parentElement;}return {tag:e.tagName,cls:String(e.className).slice(0,60),text:e.textContent.trim(),color:cs.color,weight:cs.fontWeight,size:cs.fontSize,html:e.outerHTML.slice(0,300),bt,...r(e)}});
+    return {imgs, vids, labels};
+  });
+  res[name]={};
+  for (const w of [1920,1440,1280,1024,960,900,840,800,768,700,600,412]) { await p.setViewportSize({width:w,height:1000}); await p.waitForTimeout(800); res[name][w]=await measure(); }
+  await p.setViewportSize({width:1440,height:1000}); await p.waitForTimeout(800);
+  // screenshot near first Don't label
+  const y = res[name][1440].labels.find(l=>/Don/.test(l.text))?.y;
+  if (y) { await p.evaluate(yy=>scrollTo(0,yy-600),y); await p.waitForTimeout(1500); await p.screenshot({path:'/tmp/claude-1000/s/491421640216/scratchpad/probe/m-'+name+'-label.png'}); }
+  const vy = res[name][1440].vids[0]?.y;
+  if (vy) { await p.evaluate(yy=>scrollTo(0,yy-200),vy); await p.waitForTimeout(1500); await p.screenshot({path:'/tmp/claude-1000/s/491421640216/scratchpad/probe/m-'+name+'-video.png'}); }
+  await c.close();
+}
+await b.close();
+writeFileSync('/tmp/claude-1000/s/491421640216/scratchpad/probe/material.json', JSON.stringify(res));

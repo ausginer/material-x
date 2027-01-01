@@ -1,0 +1,202 @@
+Read at 0cf16657c. One engine at a time.
+
+unmutated: the menu files without the visual one, axe, split-button and chip. select: three files of tests/select.
+
+## unmutated, chromium (exit 0)
+ Test Files  8 passed (8)
+      Tests  659 passed | 2 skipped (661)
+
+## unmutated, firefox (exit 0)
+ Test Files  7 passed | 1 skipped (8)
+      Tests  460 passed | 201 skipped (661)
+
+## unmutated, webkit (exit 0)
+ Test Files  7 passed | 1 skipped (8)
+      Tests  460 passed | 201 skipped (661)
+
+## select, chromium (exit 0)
+ Test Files  3 passed (3)
+      Tests  346 passed | 3 skipped (349)
+
+## select, firefox (exit 0)
+ Test Files  3 passed (3)
+      Tests  319 passed | 30 skipped (349)
+
+## select, webkit (exit 0)
+ Test Files  3 passed (3)
+      Tests  317 passed | 32 skipped (349)
+
+# The reviewer's cases, 6 keydown events in each hold (../probes/held-key-cases.browser.test.ts.txt)
+# "probe" has this unit's hook, and "probe main hook" the hook of 62552e821.
+# "v2" is the probe without the field "before", and "v3" with it: the scroll position before the key.
+
+## v2 probe, chromium (exit 0)
+PROBE chromium | Enter page keydown opens | {"clicks":[],"open":true,"focus":"a"}
+PROBE chromium | Enter two holds keepopen | {"first":1,"total":2,"open":true}
+PROBE chromium | Enter item removes itself | {"clicks":["a"],"open":true,"focus":"b"}
+PROBE chromium | Enter passed on keepopen | {"clicks":["a"],"open":true}
+PROBE chromium | Enter mx-button held on button | {"clicks":[],"open":true}
+PROBE chromium | Enter mx-button held on item | {"clicks":["b"],"open":true}
+PROBE chromium | Enter disabled item | {"clicks":[],"open":true,"y":0}
+PROBE chromium | Space page keydown opens | {"clicks":[],"open":true,"focus":"a"}
+PROBE chromium | Space two holds keepopen | {"first":1,"total":2,"open":true}
+PROBE chromium | Space item removes itself | {"clicks":["a"],"open":true,"focus":"b"}
+PROBE chromium | Space passed on keepopen | {"clicks":["a"],"open":true}
+PROBE chromium | Space mx-button held on button | {"clicks":[],"open":true}
+PROBE chromium | Space mx-button held on item | {"clicks":["b"],"open":true}
+PROBE chromium | Space disabled item | {"clicks":[],"open":true,"y":24}
+PROBE chromium | ArrowDown twice held | {"focus":"c"}
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+
+## v2 probe, firefox (exit 0)
+PROBE firefox | Enter page keydown opens | {"clicks":[],"open":true,"focus":"a"}
+PROBE firefox | Enter two holds keepopen | {"first":1,"total":2,"open":true}
+PROBE firefox | Enter item removes itself | {"clicks":["a"],"open":true,"focus":"b"}
+PROBE firefox | Enter passed on keepopen | {"clicks":["a"],"open":true}
+PROBE firefox | Enter mx-button held on button | {"clicks":[],"open":true}
+PROBE firefox | Enter mx-button held on item | {"clicks":["b"],"open":true}
+PROBE firefox | Enter disabled item | {"clicks":[],"open":true,"y":0}
+PROBE firefox | Space page keydown opens | {"clicks":[],"open":true,"focus":"a"}
+PROBE firefox | Space two holds keepopen | {"first":1,"total":2,"open":true}
+PROBE firefox | Space item removes itself | {"clicks":["a"],"open":true,"focus":"b"}
+PROBE firefox | Space passed on keepopen | {"clicks":["a"],"open":true}
+PROBE firefox | Space mx-button held on button | {"clicks":[],"open":true}
+PROBE firefox | Space mx-button held on item | {"clicks":["b"],"open":true}
+PROBE firefox | Space disabled item | {"clicks":[],"open":true,"y":0}
+PROBE firefox | ArrowDown twice held | {"focus":"c"}
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+
+## v2 probe, webkit (exit 0)
+PROBE webkit | Enter page keydown opens | {"clicks":[],"open":true,"focus":"a"}
+PROBE webkit | Enter two holds keepopen | {"first":1,"total":2,"open":true}
+PROBE webkit | Enter item removes itself | {"clicks":["a"],"open":true,"focus":"b"}
+PROBE webkit | Enter passed on keepopen | {"clicks":["a"],"open":true}
+PROBE webkit | Enter mx-button held on button | {"clicks":[],"open":true}
+PROBE webkit | Enter mx-button held on item | {"clicks":["b"],"open":true}
+PROBE webkit | Enter disabled item | {"clicks":[],"open":true,"y":0}
+PROBE webkit | Space page keydown opens | {"clicks":[],"open":true,"focus":"a"}
+PROBE webkit | Space two holds keepopen | {"first":1,"total":2,"open":true}
+PROBE webkit | Space item removes itself | {"clicks":["a"],"open":true,"focus":"b"}
+PROBE webkit | Space passed on keepopen | {"clicks":["a"],"open":true}
+PROBE webkit | Space mx-button held on button | {"clicks":[],"open":true}
+PROBE webkit | Space mx-button held on item | {"clicks":["b"],"open":true}
+PROBE webkit | Space disabled item | {"clicks":[],"open":true,"y":0}
+PROBE webkit | ArrowDown twice held | {"focus":"c"}
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+
+## v2 probe main hook, chromium (exit 0)
+PROBE chromium | Enter page keydown opens | {"clicks":["a","a","a"],"open":false,"focus":"t"}
+PROBE chromium | Enter two holds keepopen | {"first":6,"total":12,"open":true}
+PROBE chromium | Enter item removes itself | {"clicks":["a","b"],"open":false,"focus":""}
+PROBE chromium | Enter passed on keepopen | {"clicks":["a","a","a","a","a","a"],"open":true}
+PROBE chromium | Enter mx-button held on button | {"clicks":["a","a","a"],"open":false}
+PROBE chromium | Enter mx-button held on item | {"clicks":["a","a","a","b","a","a"],"open":true}
+PROBE chromium | Enter disabled item | {"clicks":[],"open":true,"y":0}
+PROBE chromium | Space page keydown opens | {"clicks":["a","a","a"],"open":false,"focus":"t"}
+PROBE chromium | Space two holds keepopen | {"first":6,"total":12,"open":true}
+PROBE chromium | Space item removes itself | {"clicks":["a","b"],"open":false,"focus":""}
+PROBE chromium | Space passed on keepopen | {"clicks":["a","a","a","a","a","a"],"open":true}
+PROBE chromium | Space mx-button held on button | {"clicks":[],"open":true}
+PROBE chromium | Space mx-button held on item | {"clicks":["b"],"open":true}
+PROBE chromium | Space disabled item | {"clicks":[],"open":true,"y":24}
+PROBE chromium | ArrowDown twice held | {"focus":"c"}
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+
+## v2 probe main hook, firefox (exit 0)
+PROBE firefox | Enter page keydown opens | {"clicks":["a","a","a"],"open":false,"focus":"t"}
+PROBE firefox | Enter two holds keepopen | {"first":6,"total":12,"open":true}
+PROBE firefox | Enter item removes itself | {"clicks":["a","b"],"open":false,"focus":""}
+PROBE firefox | Enter passed on keepopen | {"clicks":["a","a","a","a","a","a"],"open":true}
+PROBE firefox | Enter mx-button held on button | {"clicks":["a","a","a"],"open":false}
+PROBE firefox | Enter mx-button held on item | {"clicks":["a","a","a","b","a","a"],"open":true}
+PROBE firefox | Enter disabled item | {"clicks":[],"open":true,"y":0}
+PROBE firefox | Space page keydown opens | {"clicks":["a","a","a"],"open":false,"focus":"t"}
+PROBE firefox | Space two holds keepopen | {"first":6,"total":12,"open":true}
+PROBE firefox | Space item removes itself | {"clicks":["a","b"],"open":false,"focus":""}
+PROBE firefox | Space passed on keepopen | {"clicks":["a","a","a","a","a","a"],"open":true}
+PROBE firefox | Space mx-button held on button | {"clicks":[],"open":true}
+PROBE firefox | Space mx-button held on item | {"clicks":["b"],"open":true}
+PROBE firefox | Space disabled item | {"clicks":[],"open":true,"y":0}
+PROBE firefox | ArrowDown twice held | {"focus":"c"}
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+
+## v2 probe main hook, webkit (exit 0)
+PROBE webkit | Enter page keydown opens | {"clicks":["a","a","a"],"open":false,"focus":"t"}
+PROBE webkit | Enter two holds keepopen | {"first":6,"total":12,"open":true}
+PROBE webkit | Enter item removes itself | {"clicks":["a","b"],"open":false,"focus":""}
+PROBE webkit | Enter passed on keepopen | {"clicks":["a","a","a","a","a","a"],"open":true}
+PROBE webkit | Enter mx-button held on button | {"clicks":["a","a","a"],"open":false}
+PROBE webkit | Enter mx-button held on item | {"clicks":["a","a","a","b","a","a"],"open":true}
+PROBE webkit | Enter disabled item | {"clicks":[],"open":true,"y":0}
+PROBE webkit | Space page keydown opens | {"clicks":["a","a","a"],"open":false,"focus":"t"}
+PROBE webkit | Space two holds keepopen | {"first":6,"total":12,"open":true}
+PROBE webkit | Space item removes itself | {"clicks":["a","b"],"open":false,"focus":""}
+PROBE webkit | Space passed on keepopen | {"clicks":["a","a","a","a","a","a"],"open":true}
+PROBE webkit | Space mx-button held on button | {"clicks":[],"open":true}
+PROBE webkit | Space mx-button held on item | {"clicks":["b"],"open":true}
+PROBE webkit | Space disabled item | {"clicks":[],"open":true,"y":24}
+PROBE webkit | ArrowDown twice held | {"focus":"c"}
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+
+## v3 probe, chromium (exit 0)
+PROBE chromium | Enter page keydown opens | {"clicks":[],"open":true,"focus":"a"}
+PROBE chromium | Enter two holds keepopen | {"first":1,"total":2,"open":true}
+PROBE chromium | Enter item removes itself | {"clicks":["a"],"open":true,"focus":"b"}
+PROBE chromium | Enter passed on keepopen | {"clicks":["a"],"open":true}
+PROBE chromium | Enter mx-button held on button | {"clicks":[],"open":true}
+PROBE chromium | Enter mx-button held on item | {"clicks":["b"],"open":true}
+PROBE chromium | Enter disabled item | {"clicks":[],"open":true,"before":0,"y":0}
+PROBE chromium | Space page keydown opens | {"clicks":[],"open":true,"focus":"a"}
+PROBE chromium | Space two holds keepopen | {"first":1,"total":2,"open":true}
+PROBE chromium | Space item removes itself | {"clicks":["a"],"open":true,"focus":"b"}
+PROBE chromium | Space passed on keepopen | {"clicks":["a"],"open":true}
+PROBE chromium | Space mx-button held on button | {"clicks":[],"open":true}
+PROBE chromium | Space mx-button held on item | {"clicks":["b"],"open":true}
+PROBE chromium | Space disabled item | {"clicks":[],"open":true,"before":24,"y":24}
+PROBE chromium | ArrowDown twice held | {"focus":"c"}
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+
+## v3 probe, firefox (exit 0)
+PROBE firefox | Enter page keydown opens | {"clicks":[],"open":true,"focus":"a"}
+PROBE firefox | Enter two holds keepopen | {"first":1,"total":2,"open":true}
+PROBE firefox | Enter item removes itself | {"clicks":["a"],"open":true,"focus":"b"}
+PROBE firefox | Enter passed on keepopen | {"clicks":["a"],"open":true}
+PROBE firefox | Enter mx-button held on button | {"clicks":[],"open":true}
+PROBE firefox | Enter mx-button held on item | {"clicks":["b"],"open":true}
+PROBE firefox | Enter disabled item | {"clicks":[],"open":true,"before":0,"y":0}
+PROBE firefox | Space page keydown opens | {"clicks":[],"open":true,"focus":"a"}
+PROBE firefox | Space two holds keepopen | {"first":1,"total":2,"open":true}
+PROBE firefox | Space item removes itself | {"clicks":["a"],"open":true,"focus":"b"}
+PROBE firefox | Space passed on keepopen | {"clicks":["a"],"open":true}
+PROBE firefox | Space mx-button held on button | {"clicks":[],"open":true}
+PROBE firefox | Space mx-button held on item | {"clicks":["b"],"open":true}
+PROBE firefox | Space disabled item | {"clicks":[],"open":true,"before":0,"y":0}
+PROBE firefox | ArrowDown twice held | {"focus":"c"}
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+
+## v3 probe, webkit (exit 0)
+PROBE webkit | Enter page keydown opens | {"clicks":[],"open":true,"focus":"a"}
+PROBE webkit | Enter two holds keepopen | {"first":1,"total":2,"open":true}
+PROBE webkit | Enter item removes itself | {"clicks":["a"],"open":true,"focus":"b"}
+PROBE webkit | Enter passed on keepopen | {"clicks":["a"],"open":true}
+PROBE webkit | Enter mx-button held on button | {"clicks":[],"open":true}
+PROBE webkit | Enter mx-button held on item | {"clicks":["b"],"open":true}
+PROBE webkit | Enter disabled item | {"clicks":[],"open":true,"before":0,"y":0}
+PROBE webkit | Space page keydown opens | {"clicks":[],"open":true,"focus":"a"}
+PROBE webkit | Space two holds keepopen | {"first":1,"total":2,"open":true}
+PROBE webkit | Space item removes itself | {"clicks":["a"],"open":true,"focus":"b"}
+PROBE webkit | Space passed on keepopen | {"clicks":["a"],"open":true}
+PROBE webkit | Space mx-button held on button | {"clicks":[],"open":true}
+PROBE webkit | Space mx-button held on item | {"clicks":["b"],"open":true}
+PROBE webkit | Space disabled item | {"clicks":[],"open":true,"before":24,"y":24}
+PROBE webkit | ArrowDown twice held | {"focus":"c"}
+ Test Files  1 passed (1)
+      Tests  1 passed (1)

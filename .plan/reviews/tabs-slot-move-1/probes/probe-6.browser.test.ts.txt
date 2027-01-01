@@ -1,0 +1,129 @@
+/* Reads, and each test passes: each line READ|case|value is compared between commits and engines. */
+import { it } from 'vitest';
+import { nextFrame, nextPaint, slotChanged } from '../browser.ts';
+import { barOf, createTab, cutOf, indicatorDrawn, indicatorOf, implOf, type TabsKind } from './tabs.fixtures.ts';
+
+const animationsOf = (item: HTMLElement) =>
+  item.shadowRoot!.getAnimations().filter(({ effect }) => (effect as KeyframeEffect).target === indicatorOf(item));
+const on = (item: HTMLElement, value = true) => item.toggleAttribute('selected', value);
+
+/** none, or whether the motion starts at the drawn tab's indicator. */
+const motion = (item: HTMLElement, from?: HTMLElement) => {
+  const [animation] = animationsOf(item);
+  if (!animation) return 'none';
+  animation.pause();
+  animation.currentTime = 0;
+  const { left } = indicatorOf(item).getBoundingClientRect();
+  const place = from?.getBoundingClientRect().left;
+  animation.cancel();
+  const rest = indicatorOf(item).getBoundingClientRect().left;
+  return 'motion, start-rest=' + Math.round(left - rest) + (place === undefined ? '' : ', start-former=' + Math.round(left - place));
+};
+
+type Setup = Readonly<{ shadow: string; items: ReadonlyArray<readonly [string, string, boolean?]>; mode?: ShadowRootMode }>;
+const build = async (kind: TabsKind, { shadow, items, mode = 'open' }: Setup) => {
+  const wrapper = document.createElement('div');
+  const root = wrapper.attachShadow({ mode });
+  root.innerHTML = shadow.replaceAll('BAR', 'mx-' + kind);
+  document.body.append(wrapper);
+  const tabs = items.map(([label, slot, selected]) => {
+    const tab = createTab(kind, label);
+    if (slot) tab.slot = slot;
+    if (selected) on(tab);
+    return tab;
+  });
+  wrapper.append(...tabs);
+  await Promise.all(tabs.filter((tab) => tab.hasAttribute('selected')).map((tab) => indicatorDrawn(tab)));
+  await nextFrame();
+  return { wrapper, root, tabs, bars: [...root.querySelectorAll<HTMLElement>('mx-' + kind)] };
+};
+const W = 'style="inline-size: 800px"';
+const TWO = '<BAR ' + W + '><slot></slot></BAR><BAR ' + W + '><slot name="other"></slot></BAR>';
+const SC = 'layout="scrollable" style="inline-size: 400px"';
+const TWO_SC = '<BAR ' + SC + '><slot></slot></BAR><BAR ' + SC + '><slot name="other"></slot></BAR>';
+const A: Setup['items'] = [['Alfa', '', true], ['Bravo', ''], ['Charlie', ''], ['Delta', '']];
+const B: Setup['items'] = [['Papa', 'other', true], ['Quebec', 'other'], ['Romeo', 'other']];
+const many = (name: string, slot: string, count: number): Setup['items'] =>
+  Array.from({ length: count }, (_, index) => [name + ' ' + index, slot, index === 0] as const);
+
+for (const kind of ['tabs', 'link-tabs'] as const) {
+  const read = (name: string, run: () => Promise<unknown>) =>
+    it(kind + ' ' + name, async ({ task }) => {
+      let value: unknown;
+      try { value = await run(); } catch (error) { value = 'THROWS ' + String(error); }
+      document.body.replaceChildren();
+      (task.meta as { read?: string }).read = 'READ|' + kind + '|' + name + '|' + JSON.stringify(value);
+    });
+
+
+  const ONE = (attrs: string) => '<BAR ' + attrs + '><slot></slot><slot name="other"></slot></BAR>';
+  const one = (items: Setup['items'] = A, attrs = W) => build(kind, { shadow: ONE(attrs), items });
+  const late = async (tab: HTMLElement, run: () => void) => {
+    await nextFrame(); await nextFrame();
+    const before = animationsOf(tab).length; run(); await slotChanged();
+    return { before, after: animationsOf(tab).length, transform: getComputedStyle(indicatorOf(tab)).transform };
+  };
+  const NAMED: Setup['items'] = [['Alfa', '', true], ['Bravo', ''], ['Yankee', 'other'], ['Zulu', 'other']];
+
+  // One bar with two slots.
+  for (const [name, items, index, to] of [
+    ['none to other', A, 2, 'other'], ['none to other, its place kept', A, 3, 'other'],
+    ['other to none', NAMED, 3, null], ['other to empty', NAMED, 3, ''],
+  ] as const) {
+    const change = (tab: HTMLElement) => { if (to === null) tab.removeAttribute('slot'); else tab.slot = to; };
+    read('90 one bar, two slots, ' + name + ', select then slot', async () => {
+      const { tabs } = await one(items); const tab = tabs[index]!;
+      on(tabs[0]!, false); on(tab); change(tab); await slotChanged();
+      return [motion(tab, indicatorOf(tabs[0]!)), getComputedStyle(indicatorOf(tab)).transform];
+    });
+    read('91 one bar, two slots, ' + name + ', select, two frames, slot', async () => {
+      const { tabs } = await one(items); const tab = tabs[index]!;
+      on(tabs[0]!, false); on(tab); return late(tab, () => change(tab));
+    });
+    read('92 one bar, two slots, ' + name + ', slot then select', async () => {
+      const { tabs } = await one(items); const tab = tabs[index]!;
+      on(tabs[0]!, false); change(tab); on(tab);
+      return motion(tab, indicatorOf(tabs[0]!));
+    });
+    read('93 one bar, two slots, ' + name + ', select then slot, then a later selection starts at the moved tab', async () => {
+      const { tabs } = await one(items); const tab = tabs[index]!;
+      on(tabs[0]!, false); on(tab); change(tab); await slotChanged(); await nextPaint(); await nextPaint();
+      on(tab, false); on(tabs[1]!);
+      return motion(tabs[1]!, indicatorOf(tab));
+    });
+  }
+  // A move to another bar, out of a named slot.
+  for (const to of [null, ''] as const) {
+    const change = (tab: HTMLElement) => { if (to === null) tab.removeAttribute('slot'); else tab.slot = to; };
+    read('94 two bars, other to ' + JSON.stringify(to) + ', slot then select', async () => {
+      const { tabs } = await build(kind, { shadow: TWO, items: [...A, ...B] });
+      on(tabs[0]!, false); on(tabs[4]!, false); change(tabs[5]!); on(tabs[5]!);
+      return motion(tabs[5]!, indicatorOf(tabs[0]!));
+    });
+    read('95 two bars, other to ' + JSON.stringify(to) + ', select then slot', async () => {
+      const { tabs } = await build(kind, { shadow: TWO, items: [...A, ...B] });
+      on(tabs[0]!, false); on(tabs[4]!, false); on(tabs[5]!); change(tabs[5]!); await slotChanged();
+      return motion(tabs[5]!, indicatorOf(tabs[0]!));
+    });
+  }
+  // The tab stays in its slot.
+  read('96 the same name written again, select then slot', async () => {
+    const { tabs } = await one(NAMED); on(tabs[0]!, false); on(tabs[3]!); tabs[3]!.slot = 'other'; await slotChanged();
+    return motion(tabs[3]!, indicatorOf(tabs[0]!));
+  });
+  read('97 none to empty and back in one task', async () => {
+    const { tabs } = await one(); on(tabs[0]!, false); on(tabs[2]!); tabs[2]!.slot = ''; tabs[2]!.removeAttribute('slot'); await slotChanged();
+    return motion(tabs[2]!, indicatorOf(tabs[0]!));
+  });
+  read('98 none to other and back in one task', async () => {
+    const { tabs } = await one(); on(tabs[0]!, false); on(tabs[2]!); tabs[2]!.slot = 'other'; tabs[2]!.removeAttribute('slot'); await slotChanged();
+    return motion(tabs[2]!, indicatorOf(tabs[0]!));
+  });
+  for (const then of ['nothing', 'slot = ""'] as const)
+    read('99 scrollable, the last tab, select then ' + then, async () => {
+      const { tabs, bars } = await one(many('Tab', '', 10), SC);
+      on(tabs[0]!, false); on(tabs[9]!); if (then !== 'nothing') tabs[9]!.slot = '';
+      for (let i = 0; i < 90; i++) await nextFrame();
+      return { left: Math.round(barOf(bars[0]!).scrollLeft), cut: cutOf(bars[0]!, tabs[9]!), motions: animationsOf(tabs[9]!).length };
+    });
+}

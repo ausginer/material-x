@@ -189,7 +189,7 @@ Omit `color` for the standard style. `color="vibrant"` draws the vibrant one.
 - **Role:** The menu is a `menu` and each item a `menuitem`. A `role` that you write on the menu stands. A disabled item is announced as disabled.
 - **Name:** Name the menu with `aria-label` or `aria-labelledby`.
 - **Separator:** An `mx-divider` with `role="separator"` between items is announced as a separator.
-- **Keyboard:** Opening focuses the first item. `ArrowDown` and `ArrowUp` move to the next and the previous item, and wrap. `Home` and `End` move to the first and the last. A typed character moves to the next item whose label starts with the typed text. `Enter` and `Space` activate the focused item. `Escape` closes the menu. `Tab` closes it and moves focus on.
+- **Keyboard:** Opening focuses the first item. `ArrowDown` and `ArrowUp` move to the next and the previous item, and wrap. `Home` and `End` move to the first and the last. A typed character moves to the next item whose label starts with the typed text. `Enter` and `Space` activate the focused item, once for each press, however long the key is held. `Escape` closes the menu. `Tab` closes it and moves focus on.
 - **Focus:** When the menu closes with focus in it, by `Escape`, `hidePopover()` or an item's `click`, focus returns to the element that had it when the menu opened. A disabled item takes focus, so that a screen reader finds it. The menu itself and its items have no tab stop.
 
 ## Anatomy

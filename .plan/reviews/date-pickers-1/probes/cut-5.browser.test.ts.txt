@@ -1,0 +1,23 @@
+import { it } from 'vitest';
+import { userEvent } from 'vitest/browser';
+import { frames, monthName, monthsInView, nativeButton, offsetOfMonth, openPicker, part, turnAcross, valueOf, wait } from './modal-date-picker.fixtures.ts';
+// The months stand off a month's place and the picker sends them on by its smooth scroll. That scroll is stopped before the page hears of its first step: by the user's wheel downward, sent when the picker calls scrollTo(), with the page busy for some time; or by a script's instant scroll to the same place, which needs no moment.
+const block = (time: number) => { const start = performance.now(); while (performance.now() - start < time) { /* busy */ } };
+type Way = Readonly<{ name: string; busy?: number; script?: boolean; from: 'opening' | 'next' }>;
+const WAYS: Way[] = [...[0, 60].flatMap((busy) => (['opening', 'next'] as const).map((from) => ({ name: 'wheel, page busy ' + busy + 'ms, after ' + from, busy, from }))), { name: 'script, after opening', script: true, from: 'opening' }, { name: 'script, after next', script: true, from: 'next' }];
+for (const { name, busy = 0, script, from } of WAYS) for (const dir of ['ltr', 'rtl']) it(name + ' | ' + dir, async ({ task }) => {
+  const ends: unknown[] = []; let bad = 0;
+  for (let n = 0; n < 3; n += 1) {
+    const picker = await openPicker({ attributes: { value: '2025-08-17', dir } }); const scroller = part(picker, '.months'); await frames(4);
+    if (from === 'next') { await wait(600); nativeButton(picker, '.next').click(); await frames(4); }
+    const isFree = scroller.classList.contains('free'); const log: unknown[] = [['free before the wheel', isFree]]; const t0 = performance.now(); const at = () => Math.round(performance.now() - t0); const own = scroller.scrollTo.bind(scroller); let isArmed = true; let sent: Promise<void> | undefined;
+    (scroller as any).scrollTo = (o: any) => { const x = scroller.scrollLeft; log.push([at(), 'picker scrollTo ' + Math.round(o.left) + ' ' + o.behavior + ' from ' + Math.round(x)]); own(o); if (o.behavior === 'smooth' && isArmed) { isArmed = false; if (script) own({ left: x, behavior: 'instant' }); else { sent = userEvent.wheel(scroller, { delta: { y: 60 } }); block(busy); } } };
+    for (const type of ['scroll', 'scrollend']) scroller.addEventListener(type, () => { log.push([at(), type + ' ' + Math.round(scroller.scrollLeft)]); });
+    scroller.addEventListener('wheel', (e) => { log.push([at(), 'wheel ' + Math.round(e.deltaX) + '/' + Math.round(e.deltaY)]); }, { passive: true, capture: true });
+    await turnAcross(picker, dir, 0.4); await wait(1500); await sent;
+    const state = () => [monthName(picker), Math.round(offsetOfMonth(picker) * 10) / 10, scroller.classList.contains('free') ? 'free' : 'snaps', monthsInView(picker).join('+')];
+    if (Math.abs(offsetOfMonth(picker)) >= 1) { bad += 1; const early = state(); const trace = log.slice(0, 20); await wait(5000); const late = state(); nativeButton(picker, '.next').click(); await wait(1500); const next = state(); nativeButton(picker, '.confirm').click(); await frames(2); ends.push(['BAD', { after1500: early, after6500: late, thenNext: next, thenOK: valueOf(picker), trace }]); } else ends.push(['ok', monthName(picker), 'armed ' + isArmed, log.slice(0, 30)]);
+    picker.host.remove(); picker.opener.remove();
+  }
+  (task.meta as any).probe = { bad, ends };
+}, 120000);

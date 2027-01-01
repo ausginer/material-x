@@ -53,6 +53,9 @@ describe('G2: no client runtime', () => {
       // A component's page shows its sections with an inline script
       // (`repo:RD-190`).
       const isComponentPage = /^material-x\/components\/.+\//u.test(path);
+      // Each page with a page tree moves its list to the current page with an
+      // inline script (`repo:RD-288` property 2).
+      const hasTree = isComponentPage || /^material-x\/spec\/.+\//u.test(path);
       const hasEntry =
         isSpec || isComponents || isHome || isGetStarted || isAPI;
 
@@ -60,6 +63,7 @@ describe('G2: no client runtime', () => {
       expect(scripts.map(([, attributes]) => attributes)).toEqual([
         '',
         ...(isHome || isComponentPage ? [''] : []),
+        ...(hasTree ? [''] : []),
         expect.stringMatching(ENTRY),
         ...(hasEntry ? [expect.stringMatching(ENTRY)] : []),
       ]);

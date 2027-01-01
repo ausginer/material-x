@@ -1,0 +1,14 @@
+#!/usr/bin/env bash
+# The two rows that failed in Firefox, alternating the new store and copy with the old.
+# The packages' builds are the same at both states, so only the site is built again.
+# usage: two-rows.sh <clone> <output directory> <engine> <states...>
+set -uo pipefail
+clone="${1:?}"; out="${2:?}"; engine="${3:?}"; shift 3; cd "$clone" || exit 1
+n=0
+for state in "$@"; do
+  n=$((n+1)); git checkout -q --detach "$state"
+  (cd packages/site && MX_TEST_ENGINES=$engine aube exec -- vitest run -c vitest.config.ts tests/rows/spec-page.node.test.ts tests/rows/spec-rendering.node.test.ts -t "should find navigation-rail by a word|should draw each label.s line under its image or video and as wide as it") > "$out/two-$engine-$n.log" 2>&1; code=$?
+  echo "$n $engine $(git log -1 --format=%h) exit $code load $(cut -d' ' -f1 /proc/loadavg)"; grep -E '^ *(×|Tests|AssertionError|Error:)' "$out/two-$engine-$n.log" | sort -u
+done
+git checkout -q --detach head
+echo done

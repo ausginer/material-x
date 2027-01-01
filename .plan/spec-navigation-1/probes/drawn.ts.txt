@@ -1,0 +1,13 @@
+/** Pictures of the token table and list in two quiet colors, and the names as text and in the accessibility tree. */
+import { createRequire } from 'node:module'; import { serve } from './serve.ts';
+const [,, dir, root, out]=process.argv; const pw=createRequire(root+'/package.json')('playwright');const s=await serve(dir!);
+const b=await pw.chromium.launch();
+for(const [n,color] of [['variant','var(--md-sys-color-on-surface-variant)'],['mix','color-mix(in srgb, var(--md-sys-color-outline), var(--md-sys-color-on-surface-variant))']] as const)for(const scheme of ['light','dark'])for(const w of n==='mix'?[1440,390]:[1440]){
+ const p=await b.newPage({viewport:{width:w,height:620},colorScheme:scheme});await p.route((u:URL)=>u.origin!==s.origin,(r:any)=>r.abort());await p.goto(s.origin+'/material-x/spec/components/dialogs/');await p.waitForTimeout(800);
+ await p.evaluate((color:string)=>{const st=document.createElement('style');st.textContent='.q{color:'+color+'} .dep{margin-block:16px 24px} .dep ul{list-style:none;margin:4px 0 0;padding:0 12px 0 28px;columns:22rem;column-gap:32px} .dep li{break-inside:avoid;padding-block:4px;padding-inline-start:16px;text-indent:-16px} .dep summary{padding:8px 12px} .dep{font-size:14px;line-height:20px}';document.head.append(st);
+  let last:any;for(const x of document.querySelectorAll('.spec-article p')){const m=/^.* \((md\..*)\)$/.exec(x.textContent!);if(!m||x.children[0]?.tagName!=='STRONG')continue;const set=m[1]+'.';const box=x.nextElementSibling!;const mark=(c:Element)=>{const t=c.textContent!;if(t.startsWith(set))c.innerHTML='<span class=q>'+set+'</span>'+t.slice(set.length)};box.querySelectorAll('td:first-child>code').forEach(mark);const d=box.nextElementSibling!;if(d.textContent!.startsWith('Left out of this table')){const names=[...d.querySelectorAll('code')].map(c=>c.textContent!);const e=document.createElement('details');e.className='dep';e.open=true;e.innerHTML='<summary>'+names.length+' deprecated tokens left out of this table</summary><ul>'+names.map(n=>'<li><code>'+n+'</code></li>').join('')+'</ul>';e.querySelectorAll('code').forEach(mark);d.replaceWith(e);last=e}}
+  last.scrollIntoView({block:'center'});},color);
+ await p.waitForTimeout(500);await p.screenshot({path:out+'/'+n+'-'+scheme+'-'+w+'.png'});
+ if(n==='mix'&&scheme==='light'&&w===1440){console.log((await p.locator('.dep').last().ariaSnapshot()).split('\n').slice(0,6).join('\n'));console.log('find in page',await p.evaluate(()=>{getSelection()!.removeAllRanges();return (window as any).find('md.comp.full-screen-dialog.header.container.color')}));}
+ await p.close();}
+await b.close();s.close();

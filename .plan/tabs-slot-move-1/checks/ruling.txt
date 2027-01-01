@@ -1,0 +1,210 @@
+== webkit, head
+32 readings
+READ|link-tabs|60 one bar, select, then insertBefore to another place|"none"
+READ|link-tabs|61 one bar, select the last, then append it again, in its own place|"none"
+READ|link-tabs|62 one bar, select, two frames, then insertBefore to another place|{"before":1,"after":0}
+READ|link-tabs|70 fixed, the <slot> element moves, then select, a frame between|"motion, start-rest=-602, start-former=0"
+READ|link-tabs|70 fixed, the <slot> element moves, then select, same task|"none"
+READ|link-tabs|71 scrollable, the <slot> element moves, then select, a frame between|{"first":60,"cut":[0,0]}
+READ|link-tabs|71 scrollable, the <slot> element moves, then select, same task|{"first":60,"cut":[0,446]}
+READ|link-tabs|72 fixed, select, then the <slot> element moves|"none"
+READ|link-tabs|80 ltr, overflow-anchor auto, a new first tab, selected, a frame between|{"supported":true,"before":200,"now":200,"after":200,"cut":[200,0]}
+READ|link-tabs|80 ltr, overflow-anchor auto, a new first tab, selected, same task|{"supported":true,"before":200,"now":200,"after":200,"cut":[200,0]}
+READ|link-tabs|80 ltr, overflow-anchor none, a new first tab, selected, a frame between|{"supported":true,"before":200,"now":200,"after":200,"cut":[200,0]}
+READ|link-tabs|80 ltr, overflow-anchor none, a new first tab, selected, same task|{"supported":true,"before":200,"now":200,"after":200,"cut":[200,0]}
+READ|link-tabs|80 rtl, overflow-anchor auto, a new first tab, selected, a frame between|{"supported":true,"before":-200,"now":-200,"after":-200,"cut":[0,200]}
+READ|link-tabs|80 rtl, overflow-anchor auto, a new first tab, selected, same task|{"supported":true,"before":-200,"now":-200,"after":-200,"cut":[0,200]}
+READ|link-tabs|80 rtl, overflow-anchor none, a new first tab, selected, a frame between|{"supported":true,"before":-200,"now":-200,"after":-200,"cut":[0,200]}
+READ|link-tabs|80 rtl, overflow-anchor none, a new first tab, selected, same task|{"supported":true,"before":-200,"now":-200,"after":-200,"cut":[0,200]}
+READ|tabs|60 one bar, select, then insertBefore to another place|"none"
+READ|tabs|61 one bar, select the last, then append it again, in its own place|"none"
+READ|tabs|62 one bar, select, two frames, then insertBefore to another place|{"before":1,"after":0}
+READ|tabs|70 fixed, the <slot> element moves, then select, a frame between|"motion, start-rest=-602, start-former=0"
+READ|tabs|70 fixed, the <slot> element moves, then select, same task|"none"
+READ|tabs|71 scrollable, the <slot> element moves, then select, a frame between|{"first":60,"cut":[0,0]}
+READ|tabs|71 scrollable, the <slot> element moves, then select, same task|{"first":60,"cut":[0,446]}
+READ|tabs|72 fixed, select, then the <slot> element moves|"none"
+READ|tabs|80 ltr, overflow-anchor auto, a new first tab, selected, a frame between|{"supported":true,"before":200,"now":200,"after":200,"cut":[200,0]}
+READ|tabs|80 ltr, overflow-anchor auto, a new first tab, selected, same task|{"supported":true,"before":200,"now":200,"after":200,"cut":[200,0]}
+READ|tabs|80 ltr, overflow-anchor none, a new first tab, selected, a frame between|{"supported":true,"before":200,"now":200,"after":200,"cut":[200,0]}
+READ|tabs|80 ltr, overflow-anchor none, a new first tab, selected, same task|{"supported":true,"before":200,"now":200,"after":200,"cut":[200,0]}
+READ|tabs|80 rtl, overflow-anchor auto, a new first tab, selected, a frame between|{"supported":true,"before":-200,"now":-200,"after":-200,"cut":[0,200]}
+READ|tabs|80 rtl, overflow-anchor auto, a new first tab, selected, same task|{"supported":true,"before":-200,"now":-200,"after":-200,"cut":[0,200]}
+READ|tabs|80 rtl, overflow-anchor none, a new first tab, selected, a frame between|{"supported":true,"before":-200,"now":-200,"after":-200,"cut":[0,200]}
+READ|tabs|80 rtl, overflow-anchor none, a new first tab, selected, same task|{"supported":true,"before":-200,"now":-200,"after":-200,"cut":[0,200]}
+
+== chromium, head
+32 readings
+READ|link-tabs|60 one bar, select, then insertBefore to another place|"none"
+READ|link-tabs|61 one bar, select the last, then append it again, in its own place|"none"
+READ|link-tabs|62 one bar, select, two frames, then insertBefore to another place|{"before":1,"after":0}
+READ|link-tabs|70 fixed, the <slot> element moves, then select, a frame between|"motion, start-rest=-602, start-former=0"
+READ|link-tabs|70 fixed, the <slot> element moves, then select, same task|"none"
+READ|link-tabs|71 scrollable, the <slot> element moves, then select, a frame between|{"first":60,"cut":[0,0]}
+READ|link-tabs|71 scrollable, the <slot> element moves, then select, same task|{"first":60,"cut":[0,446]}
+READ|link-tabs|72 fixed, select, then the <slot> element moves|"none"
+READ|link-tabs|80 ltr, overflow-anchor auto, a new first tab, selected, a frame between|{"supported":true,"before":200,"now":0,"after":0,"cut":[0,0]}
+READ|link-tabs|80 ltr, overflow-anchor auto, a new first tab, selected, same task|{"supported":true,"before":200,"now":0,"after":0,"cut":[0,0]}
+READ|link-tabs|80 ltr, overflow-anchor none, a new first tab, selected, a frame between|{"supported":true,"before":200,"now":0,"after":0,"cut":[0,0]}
+READ|link-tabs|80 ltr, overflow-anchor none, a new first tab, selected, same task|{"supported":true,"before":200,"now":0,"after":0,"cut":[0,0]}
+READ|link-tabs|80 rtl, overflow-anchor auto, a new first tab, selected, a frame between|{"supported":true,"before":-200,"now":0,"after":0,"cut":[0,0]}
+READ|link-tabs|80 rtl, overflow-anchor auto, a new first tab, selected, same task|{"supported":true,"before":-200,"now":0,"after":0,"cut":[0,0]}
+READ|link-tabs|80 rtl, overflow-anchor none, a new first tab, selected, a frame between|{"supported":true,"before":-200,"now":0,"after":0,"cut":[0,0]}
+READ|link-tabs|80 rtl, overflow-anchor none, a new first tab, selected, same task|{"supported":true,"before":-200,"now":0,"after":0,"cut":[0,0]}
+READ|tabs|60 one bar, select, then insertBefore to another place|"none"
+READ|tabs|61 one bar, select the last, then append it again, in its own place|"none"
+READ|tabs|62 one bar, select, two frames, then insertBefore to another place|{"before":1,"after":0}
+READ|tabs|70 fixed, the <slot> element moves, then select, a frame between|"motion, start-rest=-602, start-former=0"
+READ|tabs|70 fixed, the <slot> element moves, then select, same task|"none"
+READ|tabs|71 scrollable, the <slot> element moves, then select, a frame between|{"first":60,"cut":[0,0]}
+READ|tabs|71 scrollable, the <slot> element moves, then select, same task|{"first":60,"cut":[0,446]}
+READ|tabs|72 fixed, select, then the <slot> element moves|"none"
+READ|tabs|80 ltr, overflow-anchor auto, a new first tab, selected, a frame between|{"supported":true,"before":200,"now":0,"after":0,"cut":[0,0]}
+READ|tabs|80 ltr, overflow-anchor auto, a new first tab, selected, same task|{"supported":true,"before":200,"now":0,"after":0,"cut":[0,0]}
+READ|tabs|80 ltr, overflow-anchor none, a new first tab, selected, a frame between|{"supported":true,"before":200,"now":0,"after":0,"cut":[0,0]}
+READ|tabs|80 ltr, overflow-anchor none, a new first tab, selected, same task|{"supported":true,"before":200,"now":0,"after":0,"cut":[0,0]}
+READ|tabs|80 rtl, overflow-anchor auto, a new first tab, selected, a frame between|{"supported":true,"before":-200,"now":0,"after":0,"cut":[0,0]}
+READ|tabs|80 rtl, overflow-anchor auto, a new first tab, selected, same task|{"supported":true,"before":-200,"now":0,"after":0,"cut":[0,0]}
+READ|tabs|80 rtl, overflow-anchor none, a new first tab, selected, a frame between|{"supported":true,"before":-200,"now":0,"after":0,"cut":[0,0]}
+READ|tabs|80 rtl, overflow-anchor none, a new first tab, selected, same task|{"supported":true,"before":-200,"now":0,"after":0,"cut":[0,0]}
+
+== firefox, head
+32 readings
+READ|link-tabs|60 one bar, select, then insertBefore to another place|"none"
+READ|link-tabs|61 one bar, select the last, then append it again, in its own place|"none"
+READ|link-tabs|62 one bar, select, two frames, then insertBefore to another place|{"before":1,"after":0}
+READ|link-tabs|70 fixed, the <slot> element moves, then select, a frame between|"motion, start-rest=-602, start-former=0"
+READ|link-tabs|70 fixed, the <slot> element moves, then select, same task|"none"
+READ|link-tabs|71 scrollable, the <slot> element moves, then select, a frame between|{"first":60,"cut":[0,0]}
+READ|link-tabs|71 scrollable, the <slot> element moves, then select, same task|{"first":60,"cut":[0,447]}
+READ|link-tabs|72 fixed, select, then the <slot> element moves|"motion, start-rest=-640, start-former=-38"
+READ|link-tabs|80 ltr, overflow-anchor auto, a new first tab, selected, a frame between|{"supported":true,"before":200,"now":0,"after":0,"cut":[0,0]}
+READ|link-tabs|80 ltr, overflow-anchor auto, a new first tab, selected, same task|{"supported":true,"before":200,"now":0,"after":0,"cut":[0,0]}
+READ|link-tabs|80 ltr, overflow-anchor none, a new first tab, selected, a frame between|{"supported":true,"before":200,"now":0,"after":0,"cut":[0,0]}
+READ|link-tabs|80 ltr, overflow-anchor none, a new first tab, selected, same task|{"supported":true,"before":200,"now":0,"after":0,"cut":[0,0]}
+READ|link-tabs|80 rtl, overflow-anchor auto, a new first tab, selected, a frame between|{"supported":true,"before":-200,"now":0,"after":0,"cut":[0,0]}
+READ|link-tabs|80 rtl, overflow-anchor auto, a new first tab, selected, same task|{"supported":true,"before":-200,"now":0,"after":0,"cut":[0,0]}
+READ|link-tabs|80 rtl, overflow-anchor none, a new first tab, selected, a frame between|{"supported":true,"before":-200,"now":0,"after":0,"cut":[0,0]}
+READ|link-tabs|80 rtl, overflow-anchor none, a new first tab, selected, same task|{"supported":true,"before":-200,"now":0,"after":0,"cut":[0,0]}
+READ|tabs|60 one bar, select, then insertBefore to another place|"none"
+READ|tabs|61 one bar, select the last, then append it again, in its own place|"none"
+READ|tabs|62 one bar, select, two frames, then insertBefore to another place|{"before":1,"after":0}
+READ|tabs|70 fixed, the <slot> element moves, then select, a frame between|"motion, start-rest=-602, start-former=0"
+READ|tabs|70 fixed, the <slot> element moves, then select, same task|"none"
+READ|tabs|71 scrollable, the <slot> element moves, then select, a frame between|{"first":60,"cut":[0,0]}
+READ|tabs|71 scrollable, the <slot> element moves, then select, same task|{"first":60,"cut":[0,447]}
+READ|tabs|72 fixed, select, then the <slot> element moves|"motion, start-rest=-640, start-former=-38"
+READ|tabs|80 ltr, overflow-anchor auto, a new first tab, selected, a frame between|{"supported":true,"before":200,"now":0,"after":0,"cut":[0,0]}
+READ|tabs|80 ltr, overflow-anchor auto, a new first tab, selected, same task|{"supported":true,"before":200,"now":0,"after":0,"cut":[0,0]}
+READ|tabs|80 ltr, overflow-anchor none, a new first tab, selected, a frame between|{"supported":true,"before":200,"now":0,"after":0,"cut":[0,0]}
+READ|tabs|80 ltr, overflow-anchor none, a new first tab, selected, same task|{"supported":true,"before":200,"now":0,"after":0,"cut":[0,0]}
+READ|tabs|80 rtl, overflow-anchor auto, a new first tab, selected, a frame between|{"supported":true,"before":-200,"now":0,"after":0,"cut":[0,0]}
+READ|tabs|80 rtl, overflow-anchor auto, a new first tab, selected, same task|{"supported":true,"before":-200,"now":0,"after":0,"cut":[0,0]}
+READ|tabs|80 rtl, overflow-anchor none, a new first tab, selected, a frame between|{"supported":true,"before":-200,"now":0,"after":0,"cut":[0,0]}
+READ|tabs|80 rtl, overflow-anchor none, a new first tab, selected, same task|{"supported":true,"before":-200,"now":0,"after":0,"cut":[0,0]}
+
+== webkit, scroll-to
+32 readings
+READ|link-tabs|60 one bar, select, then insertBefore to another place|"none"
+READ|link-tabs|61 one bar, select the last, then append it again, in its own place|"none"
+READ|link-tabs|62 one bar, select, two frames, then insertBefore to another place|{"before":1,"after":0}
+READ|link-tabs|70 fixed, the <slot> element moves, then select, a frame between|"motion, start-rest=-602, start-former=0"
+READ|link-tabs|70 fixed, the <slot> element moves, then select, same task|"none"
+READ|link-tabs|71 scrollable, the <slot> element moves, then select, a frame between|{"first":60,"cut":[0,0]}
+READ|link-tabs|71 scrollable, the <slot> element moves, then select, same task|{"first":60,"cut":[0,446]}
+READ|link-tabs|72 fixed, select, then the <slot> element moves|"none"
+READ|link-tabs|80 ltr, overflow-anchor auto, a new first tab, selected, a frame between|{"supported":true,"before":200,"now":0,"after":0,"cut":[0,0]}
+READ|link-tabs|80 ltr, overflow-anchor auto, a new first tab, selected, same task|{"supported":true,"before":200,"now":0,"after":0,"cut":[0,0]}
+READ|link-tabs|80 ltr, overflow-anchor none, a new first tab, selected, a frame between|{"supported":true,"before":200,"now":0,"after":0,"cut":[0,0]}
+READ|link-tabs|80 ltr, overflow-anchor none, a new first tab, selected, same task|{"supported":true,"before":200,"now":0,"after":0,"cut":[0,0]}
+READ|link-tabs|80 rtl, overflow-anchor auto, a new first tab, selected, a frame between|{"supported":true,"before":-200,"now":0,"after":0,"cut":[0,0]}
+READ|link-tabs|80 rtl, overflow-anchor auto, a new first tab, selected, same task|{"supported":true,"before":-200,"now":0,"after":0,"cut":[0,0]}
+READ|link-tabs|80 rtl, overflow-anchor none, a new first tab, selected, a frame between|{"supported":true,"before":-200,"now":0,"after":0,"cut":[0,0]}
+READ|link-tabs|80 rtl, overflow-anchor none, a new first tab, selected, same task|{"supported":true,"before":-200,"now":0,"after":0,"cut":[0,0]}
+READ|tabs|60 one bar, select, then insertBefore to another place|"none"
+READ|tabs|61 one bar, select the last, then append it again, in its own place|"none"
+READ|tabs|62 one bar, select, two frames, then insertBefore to another place|{"before":1,"after":0}
+READ|tabs|70 fixed, the <slot> element moves, then select, a frame between|"motion, start-rest=-602, start-former=0"
+READ|tabs|70 fixed, the <slot> element moves, then select, same task|"none"
+READ|tabs|71 scrollable, the <slot> element moves, then select, a frame between|{"first":60,"cut":[0,0]}
+READ|tabs|71 scrollable, the <slot> element moves, then select, same task|{"first":60,"cut":[0,446]}
+READ|tabs|72 fixed, select, then the <slot> element moves|"none"
+READ|tabs|80 ltr, overflow-anchor auto, a new first tab, selected, a frame between|{"supported":true,"before":200,"now":0,"after":0,"cut":[0,0]}
+READ|tabs|80 ltr, overflow-anchor auto, a new first tab, selected, same task|{"supported":true,"before":200,"now":0,"after":0,"cut":[0,0]}
+READ|tabs|80 ltr, overflow-anchor none, a new first tab, selected, a frame between|{"supported":true,"before":200,"now":0,"after":0,"cut":[0,0]}
+READ|tabs|80 ltr, overflow-anchor none, a new first tab, selected, same task|{"supported":true,"before":200,"now":0,"after":0,"cut":[0,0]}
+READ|tabs|80 rtl, overflow-anchor auto, a new first tab, selected, a frame between|{"supported":true,"before":-200,"now":0,"after":0,"cut":[0,0]}
+READ|tabs|80 rtl, overflow-anchor auto, a new first tab, selected, same task|{"supported":true,"before":-200,"now":0,"after":0,"cut":[0,0]}
+READ|tabs|80 rtl, overflow-anchor none, a new first tab, selected, a frame between|{"supported":true,"before":-200,"now":0,"after":0,"cut":[0,0]}
+READ|tabs|80 rtl, overflow-anchor none, a new first tab, selected, same task|{"supported":true,"before":-200,"now":0,"after":0,"cut":[0,0]}
+
+== chromium, scroll-to
+32 readings
+READ|link-tabs|60 one bar, select, then insertBefore to another place|"none"
+READ|link-tabs|61 one bar, select the last, then append it again, in its own place|"none"
+READ|link-tabs|62 one bar, select, two frames, then insertBefore to another place|{"before":1,"after":0}
+READ|link-tabs|70 fixed, the <slot> element moves, then select, a frame between|"motion, start-rest=-602, start-former=0"
+READ|link-tabs|70 fixed, the <slot> element moves, then select, same task|"none"
+READ|link-tabs|71 scrollable, the <slot> element moves, then select, a frame between|{"first":60,"cut":[0,0]}
+READ|link-tabs|71 scrollable, the <slot> element moves, then select, same task|{"first":60,"cut":[0,446]}
+READ|link-tabs|72 fixed, select, then the <slot> element moves|"none"
+READ|link-tabs|80 ltr, overflow-anchor auto, a new first tab, selected, a frame between|{"supported":true,"before":200,"now":0,"after":0,"cut":[0,0]}
+READ|link-tabs|80 ltr, overflow-anchor auto, a new first tab, selected, same task|{"supported":true,"before":200,"now":0,"after":0,"cut":[0,0]}
+READ|link-tabs|80 ltr, overflow-anchor none, a new first tab, selected, a frame between|{"supported":true,"before":200,"now":0,"after":0,"cut":[0,0]}
+READ|link-tabs|80 ltr, overflow-anchor none, a new first tab, selected, same task|{"supported":true,"before":200,"now":0,"after":0,"cut":[0,0]}
+READ|link-tabs|80 rtl, overflow-anchor auto, a new first tab, selected, a frame between|{"supported":true,"before":-200,"now":0,"after":0,"cut":[0,0]}
+READ|link-tabs|80 rtl, overflow-anchor auto, a new first tab, selected, same task|{"supported":true,"before":-200,"now":0,"after":0,"cut":[0,0]}
+READ|link-tabs|80 rtl, overflow-anchor none, a new first tab, selected, a frame between|{"supported":true,"before":-200,"now":0,"after":0,"cut":[0,0]}
+READ|link-tabs|80 rtl, overflow-anchor none, a new first tab, selected, same task|{"supported":true,"before":-200,"now":0,"after":0,"cut":[0,0]}
+READ|tabs|60 one bar, select, then insertBefore to another place|"none"
+READ|tabs|61 one bar, select the last, then append it again, in its own place|"none"
+READ|tabs|62 one bar, select, two frames, then insertBefore to another place|{"before":1,"after":0}
+READ|tabs|70 fixed, the <slot> element moves, then select, a frame between|"motion, start-rest=-602, start-former=0"
+READ|tabs|70 fixed, the <slot> element moves, then select, same task|"none"
+READ|tabs|71 scrollable, the <slot> element moves, then select, a frame between|{"first":60,"cut":[0,0]}
+READ|tabs|71 scrollable, the <slot> element moves, then select, same task|{"first":60,"cut":[0,446]}
+READ|tabs|72 fixed, select, then the <slot> element moves|"none"
+READ|tabs|80 ltr, overflow-anchor auto, a new first tab, selected, a frame between|{"supported":true,"before":200,"now":0,"after":0,"cut":[0,0]}
+READ|tabs|80 ltr, overflow-anchor auto, a new first tab, selected, same task|{"supported":true,"before":200,"now":0,"after":0,"cut":[0,0]}
+READ|tabs|80 ltr, overflow-anchor none, a new first tab, selected, a frame between|{"supported":true,"before":200,"now":0,"after":0,"cut":[0,0]}
+READ|tabs|80 ltr, overflow-anchor none, a new first tab, selected, same task|{"supported":true,"before":200,"now":0,"after":0,"cut":[0,0]}
+READ|tabs|80 rtl, overflow-anchor auto, a new first tab, selected, a frame between|{"supported":true,"before":-200,"now":0,"after":0,"cut":[0,0]}
+READ|tabs|80 rtl, overflow-anchor auto, a new first tab, selected, same task|{"supported":true,"before":-200,"now":0,"after":0,"cut":[0,0]}
+READ|tabs|80 rtl, overflow-anchor none, a new first tab, selected, a frame between|{"supported":true,"before":-200,"now":0,"after":0,"cut":[0,0]}
+READ|tabs|80 rtl, overflow-anchor none, a new first tab, selected, same task|{"supported":true,"before":-200,"now":0,"after":0,"cut":[0,0]}
+
+== firefox, scroll-to
+32 readings
+READ|link-tabs|60 one bar, select, then insertBefore to another place|"none"
+READ|link-tabs|61 one bar, select the last, then append it again, in its own place|"none"
+READ|link-tabs|62 one bar, select, two frames, then insertBefore to another place|{"before":1,"after":0}
+READ|link-tabs|70 fixed, the <slot> element moves, then select, a frame between|"motion, start-rest=-602, start-former=0"
+READ|link-tabs|70 fixed, the <slot> element moves, then select, same task|"none"
+READ|link-tabs|71 scrollable, the <slot> element moves, then select, a frame between|{"first":60,"cut":[0,0]}
+READ|link-tabs|71 scrollable, the <slot> element moves, then select, same task|{"first":60,"cut":[0,447]}
+READ|link-tabs|72 fixed, select, then the <slot> element moves|"motion, start-rest=-640, start-former=-38"
+READ|link-tabs|80 ltr, overflow-anchor auto, a new first tab, selected, a frame between|{"supported":true,"before":200,"now":0,"after":0,"cut":[0,0]}
+READ|link-tabs|80 ltr, overflow-anchor auto, a new first tab, selected, same task|{"supported":true,"before":200,"now":0,"after":0,"cut":[0,0]}
+READ|link-tabs|80 ltr, overflow-anchor none, a new first tab, selected, a frame between|{"supported":true,"before":200,"now":0,"after":0,"cut":[0,0]}
+READ|link-tabs|80 ltr, overflow-anchor none, a new first tab, selected, same task|{"supported":true,"before":200,"now":0,"after":0,"cut":[0,0]}
+READ|link-tabs|80 rtl, overflow-anchor auto, a new first tab, selected, a frame between|{"supported":true,"before":-200,"now":0,"after":0,"cut":[0,0]}
+READ|link-tabs|80 rtl, overflow-anchor auto, a new first tab, selected, same task|{"supported":true,"before":-200,"now":0,"after":0,"cut":[0,0]}
+READ|link-tabs|80 rtl, overflow-anchor none, a new first tab, selected, a frame between|{"supported":true,"before":-200,"now":0,"after":0,"cut":[0,0]}
+READ|link-tabs|80 rtl, overflow-anchor none, a new first tab, selected, same task|{"supported":true,"before":-200,"now":0,"after":0,"cut":[0,0]}
+READ|tabs|60 one bar, select, then insertBefore to another place|"none"
+READ|tabs|61 one bar, select the last, then append it again, in its own place|"none"
+READ|tabs|62 one bar, select, two frames, then insertBefore to another place|{"before":1,"after":0}
+READ|tabs|70 fixed, the <slot> element moves, then select, a frame between|"motion, start-rest=-602, start-former=0"
+READ|tabs|70 fixed, the <slot> element moves, then select, same task|"none"
+READ|tabs|71 scrollable, the <slot> element moves, then select, a frame between|{"first":60,"cut":[0,0]}
+READ|tabs|71 scrollable, the <slot> element moves, then select, same task|{"first":60,"cut":[0,447]}
+READ|tabs|72 fixed, select, then the <slot> element moves|"motion, start-rest=-640, start-former=-38"
+READ|tabs|80 ltr, overflow-anchor auto, a new first tab, selected, a frame between|{"supported":true,"before":200,"now":0,"after":0,"cut":[0,0]}
+READ|tabs|80 ltr, overflow-anchor auto, a new first tab, selected, same task|{"supported":true,"before":200,"now":0,"after":0,"cut":[0,0]}
+READ|tabs|80 ltr, overflow-anchor none, a new first tab, selected, a frame between|{"supported":true,"before":200,"now":0,"after":0,"cut":[0,0]}
+READ|tabs|80 ltr, overflow-anchor none, a new first tab, selected, same task|{"supported":true,"before":200,"now":0,"after":0,"cut":[0,0]}
+READ|tabs|80 rtl, overflow-anchor auto, a new first tab, selected, a frame between|{"supported":true,"before":-200,"now":0,"after":0,"cut":[0,0]}
+READ|tabs|80 rtl, overflow-anchor auto, a new first tab, selected, same task|{"supported":true,"before":-200,"now":0,"after":0,"cut":[0,0]}
+READ|tabs|80 rtl, overflow-anchor none, a new first tab, selected, a frame between|{"supported":true,"before":-200,"now":0,"after":0,"cut":[0,0]}
+READ|tabs|80 rtl, overflow-anchor none, a new first tab, selected, same task|{"supported":true,"before":-200,"now":0,"after":0,"cut":[0,0]}
+

@@ -1,0 +1,25 @@
+// By the architect of the closure, at 550c011a0. head.js is a bundle of the built entries of the fields, the select and the icon.
+// How many rows do the label's and the value's letters share, in a 40-56px outlined field whose page also sets an input line height?
+import { createRequire } from 'node:module';
+import { readFile } from 'node:fs/promises';
+const { chromium } = createRequire('<repository>/packages/material-x/package.json')('playwright');
+const font=(await readFile('<repository>/packages/material-x/tests/support/fonts/material-symbols-subset.ttf')).toString('base64');
+const rob=(await readFile('<repository>/node_modules/@fontsource/roboto/files/roboto-latin-400-normal.woff2')).toString('base64');
+const cases=[];
+for(const t of ['mx-text-field','mx-multiline-text-field','mx-select'])for(const [o,hs] of [['outlined',[40,44,48,56]],['',[40,56]]])for(const h of hs)for(const lh of [0,16,18,20,22,24,30]){
+ cases.push({n:t+' '+(o||'filled')+' h'+h+' lh'+(lh||'default'),h:'<'+t+' '+o+' value="ÅÉlh" style="inline-size:260px;--md-text-field-container-height:'+h+'px;'+(lh?'--md-text-field-input-line-height:'+lh+'px':'')+'"><span slot="label">Ågjpqy</span>'+(t==='mx-select'?'<mx-option value="ÅÉlh">ÅÉlh</mx-option>':'')+'</'+t+'>'});}
+const b=await chromium.launch();const ctx=await b.newContext({viewport:{width:412,height:900},isMobile:true,hasTouch:true,reducedMotion:'reduce'});const p=await ctx.newPage();p.on('pageerror',e=>console.log('ERR',e.message));
+await p.setContent('<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width"><style id=z></style><style>@font-face{font-family:"Material Symbols Outlined";src:url(data:font/ttf;base64,'+font+')}@font-face{font-family:Roboto;src:url(data:font/woff2;base64,'+rob+')}:root{--md-ref-typeface-plain:Roboto;--md-ref-typeface-brand:Roboto}body{font-family:Roboto;margin:16px;background:#fff}.c{padding-block-start:24px;margin-block-end:12px;display:flow-root}</style><body>'+cases.map(c=>'<div class=c>'+c.h+'</div>').join(''));
+await p.addScriptTag({type:'module',content:await readFile('<scratch>/head.js','utf8')});
+await p.evaluate(async()=>{await document.fonts.load('16px Roboto')});await p.waitForTimeout(800);
+await p.evaluate(()=>{for(const h of document.querySelectorAll('mx-text-field,mx-multiline-text-field,mx-select')){const s=new CSSStyleSheet();s.replaceSync('.input{color:#00f !important}.notched-outline,.notched-outline *{border-color:transparent !important;background:none !important}.label,.label slot{color:#f00!important}');h.shadowRoot.adoptedStyleSheets=[...h.shadowRoot.adoptedStyleSheets,s];h.querySelector('[slot=label]').style.color='#f00'}});
+for(const k of [100,130,200]){
+ await p.evaluate(k=>{document.querySelector('#z').textContent='html{-webkit-text-size-adjust:'+k+'%;text-size-adjust:'+k+'%}'},k);await p.waitForTimeout(1500);
+ for(let i=0;i<cases.length;i++){
+  const c=p.locator('.c').nth(i);
+  const x=await c.evaluate(c=>{const h=c.firstElementChild,r=h.shadowRoot,H=h.getBoundingClientRect().top;const y=s=>{const q=r.querySelector(s).getBoundingClientRect();return [q.top-H,q.bottom-H].map(v=>Math.round(v*10)/10).join('..')};return 'box '+y('.notched-outline')+' label '+y('.label slot')+' value '+y('.input')});
+  const png=(await c.screenshot({path:`<scratch>/shot-${k}-${i}.png`})).toString('base64');
+  const ink=await p.evaluate(async s=>{const im=new Image();im.src='data:image/png;base64,'+s;await im.decode();const c=document.createElement('canvas');c.width=im.width;c.height=im.height;const g=c.getContext('2d');g.drawImage(im,0,0);const d=g.getImageData(0,0,c.width,c.height).data;const R=[],B=[];let both=0;for(let y=0;y<c.height;y++){let r=0,b=0;for(let x=0;x<c.width;x++){const j=(y*c.width+x)*4,a=d[j],e=d[j+1],f=d[j+2];if(a>200&&e<140&&f<140)r++;if(f>200&&a<140&&e<140)b++;if(a<200&&f<200&&e<100)both++}if(r)R.push(y-24);if(b)B.push(y-24)}return {r:[R[0],R.at(-1)],b:[B[0],B.at(-1)],both}},png);
+  console.log(k,i,cases[i].n.padEnd(46),x,'| ink label',ink.r.join('..'),'value',ink.b.join('..'),'GAP',ink.b[0]-ink.r[1]-1,'mixed px',ink.both);
+ }}
+await b.close();

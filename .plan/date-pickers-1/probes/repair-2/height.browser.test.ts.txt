@@ -1,0 +1,58 @@
+import { it, expect } from 'vitest';
+import { cdp, server, userEvent } from 'vitest/browser';
+import { nextFrame } from '../browser.ts';
+import { LOW, PHONE, monthName, nativeButton, openPicker, part } from './modal-date-picker.fixtures.ts';
+
+type Size = readonly [number, number];
+const frame = () => window.frameElement as HTMLElement;
+const setSize = ([w, h]: Size) => { frame().style.width = w + 'px'; frame().style.height = h + 'px'; };
+const frames = async (n: number) => { for (let i = 0; i < n; i += 1) await nextFrame(); };
+const LOWER: Size = [871, 331];
+// The window's changes: the frames before each, and its size.
+const CHANGES: Record<string, ReadonlyArray<Size>> = {
+  none: [],
+  'height once': [LOWER],
+  'height in 6 steps': [1, 2, 3, 4, 5, 6].map((i) => [871, 361 - 5 * i] as const),
+  'turn upright': [PHONE],
+};
+
+it('reads', async () => {
+  const out: unknown[] = [];
+  const run = async (name: string, act: (s: HTMLElement, p: any, change: () => Promise<void>) => Promise<void>) => {
+    for (const [what, sizes] of Object.entries(CHANGES)) for (let r = 0; r < 2; r += 1) {
+      const p = await openPicker({ attributes: { value: '2025-08-17' }, window: LOW });
+      const s = part(p, '.months'); const old = frame().style.cssText;
+      await frames(3);
+      const at = () => Math.round((s.scrollLeft / s.clientWidth - 1507) * 100) / 100;
+      const trace: number[] = [];
+      let before = 0; let after = 0;
+      await act(s, p, async () => {
+        before = at();
+        for (const size of sizes) { setSize(size); await nextFrame(); trace.push(at()); }
+        await nextFrame(); after = at();
+      });
+      const run2: number[] = [];
+      for (let i = 0; i < 90; i += 1) { await nextFrame(); run2.push(at()); }
+      out.push([name, what, 'before', before, 'after', after, 'end', at(), 'lowest', Math.min(...run2), 'highest', Math.max(...run2), monthName(p), s.clientWidth + 'x' + s.clientHeight, s.className]);
+      frame().style.cssText = old; p.host.remove(); p.opener.remove();
+    }
+  };
+  await run('button', async (_s, p, change) => { nativeButton(p, '.next').click(); await frames(3); await change(); });
+  await run('wheel 0.4', async (s, _p, change) => { await userEvent.wheel(s, { delta: { x: s.clientWidth * 0.4 } }); await frames(1); await change(); });
+  await run('wheel 0.8', async (s, _p, change) => { await userEvent.wheel(s, { delta: { x: s.clientWidth * 0.8 } }); await frames(1); await change(); });
+  if (server.browser === 'chromium') {
+    const touch = async (type: string, x?: number, y = 0) => await (cdp() as any).send('Input.dispatchTouchEvent', { type, touchPoints: x === undefined ? [] : [{ x, y }] });
+    for (const [first, last] of [[0.4, 0.7], [0.6, 0.8]] as const)
+      await run('finger ' + first + ' then ' + last, async (s, _p, change) => {
+        const box = s.getBoundingClientRect(); const f = frame().getBoundingClientRect(); const scale = f.width / innerWidth;
+        const x = (part: number) => f.left + (box.right - 15 - part * box.width) * scale; const y = f.top + (box.top + 150) * scale;
+        await touch('touchStart', x(0), y);
+        for (let i = 1; i <= 8; i += 1) { await touch('touchMove', x(first * i / 8), y); await nextFrame(); }
+        await change();
+        for (let i = 1; i <= 8; i += 1) { await touch('touchMove', x(first + (last - first) * i / 8), y); await nextFrame(); }
+        await frames(6);
+        await touch('touchEnd');
+      });
+  }
+  expect(0, 'PROBE ' + out.map((l) => JSON.stringify(l)).join('\n')).toBe(1);
+}, 240000);

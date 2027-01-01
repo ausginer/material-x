@@ -9,7 +9,7 @@ This is a copy. The official page wins wherever this copy differs. Official page
 - Nav rail: <https://m3.material.io/foundations/xr/components/nav-rail>
 - Toolbars: <https://m3.material.io/foundations/xr/components/toolbars>
 
-Material Design 3 content by Google LLC, from the official pages above, under CC BY 4.0 (<https://creativecommons.org/licenses/by/4.0/>). Modified: converted to Markdown, without the site's chrome, images and baseline content, and with token values from tproc's store at its release ⟨2026-12-01_23-50-07⟩. This project isn't affiliated with, sponsored by or endorsed by Google. Page release 2026-11-19_06-20-01, pulled on 2026-12-02.
+Material Design 3 content by Google LLC, from the official pages above, under CC BY 4.0 (<https://creativecommons.org/licenses/by/4.0/>). Modified: converted to Markdown, without the site's chrome, images and baseline content, and with token values from tproc's store at its release ⟨2026-12-17_12-20-16⟩. This project isn't affiliated with, sponsored by or endorsed by Google. Page release 2026-12-17_12-20-16, pulled on 2026-12-30.
 
 Learn how Material 3 Expressive components adapt to extended reality devices 
 
@@ -27,6 +27,10 @@ A toolbar’s behavior and placement changes from a 2D to a 3D experience
 
 ### Material XR components
 
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
+
 The following Material components are adapted for XR:
 
 - [App bars](components.md#app-bars)
@@ -35,9 +39,13 @@ The following Material components are adapted for XR:
 - [Navigation rail](components.md#nav-rail)
 - [Toolbars](components.md#toolbars)
 
+<!-- m3-spec:cell {"share":2} -->
+
 ![Side view of an XR dialog showcasing spatial elevation.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmoxgb0ta-06.png?alt=media>) — 4096×2400, `just m3-spec-images foundations/xr/components` → `.m3-spec-cache/images/foundations/xr/components/overview-1.png`
 
 A dialog can be spatially elevated on the Z-axis above spatial panels
+
+<!-- /m3-spec:row -->
 
 ## App bars
 
@@ -89,6 +97,10 @@ An app bar’s behavior and placement changes from a 2D to a 3D experience
 
 ### Behavior
 
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
+
 #### Global context
 
 When placed in global context, the orbiter is centered at the top of the app it controls.
@@ -97,9 +109,17 @@ It stays anchored to the app during layout or content changes.
 
 This ensures navigation elements are always easy to find and use.
 
+<!-- m3-spec:cell {"share":2} -->
+
 Video: An app bar orbiter placed in global context. — 2704×2400, <https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmowvuyn4-XR_Top-App-Bar_Behavior_01_IA_v03%20(1).mp4?alt=media>
 
 Global app bar orbiters should be centered and anchored to the top of the app
+
+<!-- /m3-spec:row -->
+
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
 
 #### Local context
 
@@ -107,21 +127,33 @@ When placed in local context, the orbiter is centered at the top of the spatial 
 
 It repositions in response to layout or content changes.
 
+<!-- m3-spec:cell {"share":2} -->
+
 Video: An app bar orbiter placed in local context. — 2704×2400, <https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmowvzhjn-XR_Top-App-Bar_Behavior_02_IA_v03%20(1).mp4?alt=media>
 
 **Caution**
 
 Local app bar orbiters should be centered and anchored to the top of the panel. However, this is less common, so make sure that it contains actions that only affect its anchored panel.
 
+<!-- /m3-spec:row -->
+
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
+
 #### Additional app bars
 
 In most cases, apps should only have one app bar orbiter, placed in global context.
+
+<!-- m3-spec:cell {"share":2} -->
 
 Video: An app switches between 1 and 2 app bar orbiters. — 2704×2400, <https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmoww3e8a-XR_Top-App-Bar_Behavior_03_IA_v03%20(1).mp4?alt=media>
 
 **Caution**
 
 Limit the use of multiple app bars to rare cases when additional spatialization improves usability
+
+<!-- /m3-spec:row -->
 
 ### Placement
 
@@ -132,11 +164,17 @@ In full space, an app bar orbiter can be positioned:
 - Offset 20dp from the spatial panel
 - Inset 12dp, overlapping spatial panel without obstructing content
 
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
+
 ![App bar orbiter with offset positioning.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmowwbs16-09.png?alt=media>) — 1004×1200, `just m3-spec-images foundations/xr/components` → `.m3-spec-cache/images/foundations/xr/components/app-bars-5.png`
 
 **Do**
 
 An app bar orbiter with a 20dp offset creates visual separation from the spatial panel
+
+<!-- m3-spec:cell {"share":1} -->
 
 ![App bar orbiter with inset positioning that obstructs content..](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmowwe02f-10.png?alt=media>) — 1004×1200, `just m3-spec-images foundations/xr/components` → `.m3-spec-cache/images/foundations/xr/components/app-bars-6.png`
 
@@ -144,7 +182,13 @@ An app bar orbiter with a 20dp offset creates visual separation from the spatial
 
 Don’t overlap the app bar orbiter and spatial panel more than 12dp
 
+<!-- /m3-spec:row -->
+
 #### Horizontal alignment
+
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
 
 ![An app bar orbiter placed within the bounds of its spatial panel.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmowwevxe-11.png?alt=media>) — 1004×1200, `just m3-spec-images foundations/xr/components` → `.m3-spec-cache/images/foundations/xr/components/app-bars-7.png`
 
@@ -152,11 +196,15 @@ Don’t overlap the app bar orbiter and spatial panel more than 12dp
 
 Always align the app bar orbiter within the bounds of nearby spatial panels
 
+<!-- m3-spec:cell {"share":1} -->
+
 ![An app bar orbiter that extends beyond the width of its spatial panel.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmowwgpq6-12.png?alt=media>) — 1004×1200, `just m3-spec-images foundations/xr/components` → `.m3-spec-cache/images/foundations/xr/components/app-bars-8.png`
 
 **Don't**
 
 The app bar orbiter shouldn’t exceed the width of adjacent spatial panels
+
+<!-- /m3-spec:row -->
 
 #### Spatial panel alignment
 
@@ -166,11 +214,17 @@ Video: App bar orbiter alignment options in relation to spatial panels: left, ce
 
 App bar orbiters can align to the center, left, or right of the spatial panel
 
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
+
 #### Width boundaries
 
 An app bar orbiter’s width should adjust to stay in a person’s [field of view](https://developer.android.com/design/ui/xr/guides/spatial-ui#where-place).
 
 This makes crucial navigation elements easy to find.
+
+<!-- m3-spec:cell {"share":2} -->
 
 ![An app bar orbiter with a width that fits in a person’s field of view.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmowy6885-14.png?alt=media>) — 2712×2400, `just m3-spec-images foundations/xr/components` → `.m3-spec-cache/images/foundations/xr/components/app-bars-9.png`
 
@@ -178,9 +232,17 @@ This makes crucial navigation elements easy to find.
 
 Adjust the width of the app bar orbiter to fit in a person’s field of view
 
+<!-- /m3-spec:row -->
+
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
+
 It’s not recommended to increase the width of an app bar orbiter beyond a person’s natural [field of view](https://developer.android.com/design/ui/xr/guides/spatial-ui#where-place).
 
 This creates a visual imbalance and makes it difficult to find navigation elements.
+
+<!-- m3-spec:cell {"share":2} -->
 
 ![An app bar orbiter that exceeds the panel’s width and a person’s field of view.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmowy73ja-15.png?alt=media>) — 2704×2400, `just m3-spec-images foundations/xr/components` → `.m3-spec-cache/images/foundations/xr/components/app-bars-10.png`
 
@@ -188,17 +250,27 @@ This creates a visual imbalance and makes it difficult to find navigation elemen
 
 Avoid expanding the app bar orbiter beyond the adjacent panel’s width and a person’s field of view
 
+<!-- /m3-spec:row -->
+
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
+
 #### Adaptable width
 
 When placed in a local context, an app bar orbiter can expand to the width of its adjacent spatial panel.
 
 Be sure the orbiter stays in a person’s field of view, and test for usability.
 
+<!-- m3-spec:cell {"share":2} -->
+
 Video: 2 app bar orbiters with the same width as their adjacent spatial panels. — 2704×2400, <https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmp1yzz8i-XR_Top-App-Bar_Adaptable-width_01_IA_v03.mp4?alt=media>
 
 **Caution**
 
 Use caution before expanding the app bar’s width to match its spatial panel. The orbiter may not fit in a person’s primary field of view.
+
+<!-- /m3-spec:row -->
 
 ### Accessibility considerations
 
@@ -221,9 +293,15 @@ XR uses [color roles](../../styles/color/roles.md) to communicate the elevation 
 1. Surface container high
 2. Surface container highest
 
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
+
 For effective visual hierarchy, a dialog should be the most prominent element.
 
 Add a scrim behind a dialog to improve its visibility. Scrims prevent other content from being selected until the dialog action is complete.
+
+<!-- m3-spec:cell {"share":2} -->
 
 ![Dialog with surface-container-highest color and a scrim.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmox7g5yi-02.png?alt=media>) — 3012×2400, `just m3-spec-images foundations/xr/components` → `.m3-spec-cache/images/foundations/xr/components/dialogs-2.png`
 
@@ -231,15 +309,25 @@ Add a scrim behind a dialog to improve its visibility. Scrims prevent other cont
 
 Make sure a spatial dialog’s color is higher than all other UI elements, and use a scrim
 
+<!-- /m3-spec:row -->
+
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
+
 The dialog should have the highest elevation in the product.
 
 For example, if the dialog is **surface container high**, don’t use **surface container highest** for any other elements.
+
+<!-- m3-spec:cell {"share":2} -->
 
 ![Dialog with surface-container-high color and no scrim. An orbiter is at a higher elevation than the dialog.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmox7nrut-03.png?alt=media>) — 3012×2400, `just m3-spec-images foundations/xr/components` → `.m3-spec-cache/images/foundations/xr/components/dialogs-3.png`
 
 **Don't**
 
 If a dialog’s color is **surface container high**, don’t use **surface container highest** for any other element
+
+<!-- /m3-spec:row -->
 
 ### Usage
 
@@ -267,15 +355,27 @@ Side view of a basic dialog with spatial elevation in full space
 
 ### Behavior
 
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
+
 #### Effect
 
 The spatial dialog should scale uniformly. It also fades in when appearing, and fades out when disappearing.
 
 The dialog's scrim only fades in and out.
 
+<!-- m3-spec:cell {"share":2} -->
+
 Video: A direct view of a spatial dialog appearing and disappearing. — 3284×2400, <https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmox8cric-XR_Dialog_Behavior_01_IA_v02%20.mp4?alt=media>
 
 Front view of a spatial dialog in motion in full space
+
+<!-- /m3-spec:row -->
+
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
 
 #### Movement
 
@@ -287,9 +387,13 @@ The dialog's scrim stays at the app content level at all times.
 
 To prevent motion sickness, use [standard easing](https://m3.material.io/styles/motion/easing-and-duration/tokens-specs#601d5552-a6e6-4d74-9886-ff8f24b9ec35) and [long duration](https://m3.material.io/styles/motion/easing-and-duration/tokens-specs#48bf653e-46f9-48f5-87e0-eaf8ea3fe716) motion tokens.
 
+<!-- m3-spec:cell {"share":2} -->
+
 Video: A spatial dialog elevating on the Z-axis, as seen from a side angle. — 3284×2400, <https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmox8drwx-XR_Dialog_Behavior_02_IA_v02%20.mp4?alt=media>
 
 Side view of a spatial dialog in motion in full space
+
+<!-- /m3-spec:row -->
 
 ### Placement
 
@@ -383,6 +487,10 @@ Use caution before placing a navigation bar in local context. If it contains nav
 
 ### Placement
 
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
+
 #### Navigation context
 
 The position of the navigation bar orbiter should communicate its navigational context:
@@ -392,13 +500,23 @@ The position of the navigation bar orbiter should communicate its navigational c
 
 A navigation bar orbiter can either overlap or be positioned adjacent to spatial panels with a 20dp margin for visual separation.
 
+<!-- m3-spec:cell {"share":2} -->
+
 Video: Navigation bar orbiter offset and inset positioning. — 1352×1520, <https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmoxalxwd-navbar_02.mp4?alt=media>
 
 Position the navigation bar orbiter to reflect context: offset for global actions, inset for spatial panel-specific actions
 
+<!-- /m3-spec:row -->
+
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
+
 #### Inset positioning
 
 Don’t obstruct content. To ensure a balanced and uncluttered layout, a navigation bar orbiter should overlap spatial panels by 12dp and no more than half their height.
+
+<!-- m3-spec:cell {"share":2} -->
 
 Video: Navigation bar orbiter inset positioning beyond the 12dp recommendation. — 1352×1520, <https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmoxaokg7-navbar_04.mp4?alt=media>
 
@@ -406,15 +524,29 @@ Video: Navigation bar orbiter inset positioning beyond the 12dp recommendation. 
 
 Avoid overlapping an inset a navigation bar orbiter by more than half its height
 
+<!-- /m3-spec:row -->
+
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
+
 #### Horizontal alignment
 
 The navigation bar orbiter placement shouldn't exceed the width of adjacent spatial panels.
+
+<!-- m3-spec:cell {"share":2} -->
 
 Video: Nav bar orbiter placement that exceeds the width of its spatial panel. — 1352×1520, <https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmoxaqxbc-navbar_05.mp4?alt=media>
 
 **Don't**
 
 The navigation bar orbiter shouldn’t exceed the width of the spatial panel
+
+<!-- /m3-spec:row -->
+
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
 
 #### Spatial panel alignment
 
@@ -423,11 +555,15 @@ A navigation bar orbiter should always be placed at the bottom of a spatial pane
 Their placement can be adjusted to accommodate specific needs, such as improved ergonomics or [right-to-left (RTL) languages](../layout/bidirectionality-rtl.md).  
 Avoid placing the navigation bar orbiter at the top of a spatial panel, as this area is typically reserved for app bar orbiters or other critical UI elements.
 
+<!-- m3-spec:cell {"share":2} -->
+
 Video: Nav bar orbiter incorrectly placed above a spatial panel. — 2596×2304, <https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmoxaupni-navbar_06.mp4?alt=media>
 
 **Don't**
 
 Don't position a navigation bar orbiter at the top of a spatial panel. Position it at the bottom in the field of view to maintain usability and minimize interaction effort.
+
+<!-- /m3-spec:row -->
 
 ### Accessibility considerations
 
@@ -475,13 +611,21 @@ On XR, color is used to highlight elevated UI elements and orbiters. With [spati
 
 ### Measurements
 
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
+
 ![Measurements and padding for navigation rail orbiter with contained FAB.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fm3%2Fimages%2Fmp5sl333-04-3P.png?alt=media>) — 1004×1260, `just m3-spec-images foundations/xr/components` → `.m3-spec-cache/images/foundations/xr/components/nav-rail-4.png`
 
 Navigation rail orbiter padding and measurements with contained FAB
 
+<!-- m3-spec:cell {"share":1} -->
+
 ![Measurements and padding for navigation rail orbiter with spatialized FAB.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fm3%2Fimages%2Fmp5slo7l-05-3P.png?alt=media>) — 1004×1260, `just m3-spec-images foundations/xr/components` → `.m3-spec-cache/images/foundations/xr/components/nav-rail-5.png`
 
 Navigation rail orbiter padding and measurements with spatialized FAB
+
+<!-- /m3-spec:row -->
 
 ### Usage
 
@@ -515,6 +659,10 @@ Avoid placing a navigation rail orbiter in local context. It can be hard to find
 
 ### Placement
 
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
+
 #### Navigation context
 
 The position of the navigation rail orbiter should communicate its navigational context:
@@ -524,13 +672,23 @@ The position of the navigation rail orbiter should communicate its navigational 
 
 A navigation rail orbiter can either overlap or be positioned adjacent to spatial panels with a 20dp margin for visual separation.
 
+<!-- m3-spec:cell {"share":2} -->
+
 Video: Navigation rail orbiter offset and inset positioning. — 1352×1520, <https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmoxck8bj-navrail_02.mp4?alt=media>
 
 Position the navigation rail orbiter to reflect context: offset for global actions, inset for spatial panel-specific actions
 
+<!-- /m3-spec:row -->
+
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
+
 #### Inset positioning
 
 Don’t obstruct content. To ensure a balanced and uncluttered layout, a navigation rail orbiter should overlap spatial panels by 12dp and no more than half their width.
+
+<!-- m3-spec:cell {"share":2} -->
 
 Video: Nav rail orbiter overlapping content by more than half its width. — 1352×1520, <https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmoxcmy1y-navrail_03.mp4?alt=media>
 
@@ -538,22 +696,44 @@ Video: Nav rail orbiter overlapping content by more than half its width. — 135
 
 Avoid overlapping an inset navigation rail orbiter by more than half its width
 
+<!-- /m3-spec:row -->
+
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
+
 #### Vertical alignment
 
 A navigation rail orbiter can be aligned to the top, middle, or center of spatialized panels, providing different levels of visual prominence and accessibility.  
 Align the navigation rail orbiter based on the specific design and user experience goals for the application.
 
+<!-- m3-spec:cell {"share":2} -->
+
 Video: Nav rail orbiter positioning moving from the top, to middle, to center of spatialized panels. — 1352×1720, <https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmoxcqi3i-navrail_04.mp4?alt=media>
 
 Align the navigation rail orbiter at the top or center of spatialized panels
 
+<!-- /m3-spec:row -->
+
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
+
 The navigation rail orbiter placement shouldn't exceed the height of adjacent spatial panels.
+
+<!-- m3-spec:cell {"share":2} -->
 
 Video: A nav rail orbiter positioning above its spatial panel. — 1352×1520, <https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmoxd1s5j-navrail_05.mp4?alt=media>
 
 **Don't**
 
 The navigation rail orbiter shouldn’t exceed the height of the spatial panel
+
+<!-- /m3-spec:row -->
+
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
 
 #### Spatial panel alignment
 
@@ -562,13 +742,21 @@ Avoid placing a navigation rail orbiter between spatial panels. This negatively 
 Navigation rail placement can be adjusted to accommodate specific needs, such as improved ergonomics or [right-to-left (RTL) languages](../layout/bidirectionality-rtl.md).  
 For layouts that span more than two spatial panels, consider using a [navigation bar orbiter](components.md#nav-bar).
 
+<!-- m3-spec:cell {"share":2} -->
+
 Video: A nav rail orbiter incorrectly positioned between spatial panels. — 2596×2304, <https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmoxdaai7-navrail_06.mp4?alt=media>
 
 **Don't**
 
 Don't place a navigation rail orbiter between spatial panels
 
+<!-- /m3-spec:row -->
+
 ### Spatialized FAB
+
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
 
 There are two variants of navigation rail orbiters with different FAB treatments:
 
@@ -577,24 +765,44 @@ There are two variants of navigation rail orbiters with different FAB treatments
 
 Use the spatialized FAB rail to emphasize key actions and leverage XR hierarchy. Use the contained FAB rail to be more subtle, and align the experience with the baseline navigation bar.
 
+<!-- m3-spec:cell {"share":2} -->
+
 Video: Interface showing the difference between a navigation rail orbiter with a contained FAB and spatialized FAB. — 1352×1720, <https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmoxd8z8l-navrail_07.mp4?alt=media>
 
 Choose between a navigation rail orbiter with a contained FAB or a spatialized FAB
 
+<!-- /m3-spec:row -->
+
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
+
 To maintain visual association, place the spatialized FAB in close proximity to the navigation rail orbiter. Material recommends a 20dp margin.  
 The spatialized FAB can be placed above or below the navigation rail orbiter.
+
+<!-- m3-spec:cell {"share":2} -->
 
 Video: Spatialized FAB positioned close to the navigation rail orbiter. — 1352×1720, <https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmoxdgsuy-navrail_08.mp4?alt=media>
 
 Position the spatialized FAB close to the navigation rail orbiter
 
+<!-- /m3-spec:row -->
+
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
+
 While the spatialized FAB and navigation rail orbiter are typically positioned together, their placement is adaptable.
+
+<!-- m3-spec:cell {"share":2} -->
 
 Video: Spatialized FAB positioned with excessive spacing between itself and the navigation rail orbiter. — 1352×1720, <https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fm4cn0kcj-navrail_09.mp4?alt=media>
 
 **Caution**
 
 Use caution when positioning spatialized FABs. Keep them within the height of adjacent spatial panels
+
+<!-- /m3-spec:row -->
 
 ### Accessibility considerations
 
@@ -653,15 +861,27 @@ A toolbar’s behavior and placement changes from a 2D to a 3D experience
 
 ### Behavior
 
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
+
 #### Local context (recommended)
 
 When placed in local context, the toolbar orbiter is centered at the bottom of the spatial panel it controls.
 
 It repositions in response to layout or content changes.
 
+<!-- m3-spec:cell {"share":2} -->
+
 Video: A toolbar orbiter placed in local context. — 1352×1200, <https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmp0wl8ix-toolbars-xr-07.mp4?alt=media>
 
 In most cases, toolbars should be placed in local context. The orbiter is centered and anchored to the bottom of the panel it controls.
+
+<!-- /m3-spec:row -->
+
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
 
 #### Global context
 
@@ -669,11 +889,19 @@ When placed in global context, the toolbar orbiter is centered at the bottom of 
 
 It stays anchored to the app during layout or content changes.
 
+<!-- m3-spec:cell {"share":2} -->
+
 Video: A toolbar orbiter placed in global context. — 1352×1200, <https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmp0woole-toolbars-xr-08.mp4?alt=media>
 
 **Caution**
 
 In global context, toolbar orbiters are centered and anchored to the bottom of the app. This use case is less common, as toolbars usually contain actions that control a specific panel.
+
+<!-- /m3-spec:row -->
+
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
 
 #### Expand & collapse
 
@@ -683,9 +911,13 @@ When a toolbar orbiter expands, it stays within the bounds of the adjacent spati
 
 Alternatively, more complex toolbars can be split into multiple toolbars.
 
+<!-- m3-spec:cell {"share":2} -->
+
 Video: A spatial panel with a Google document has a toolbar orbiter that expands from 5 to 10 items. — 1352×1200, <https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmp0wrkvj-toolbars-xr-09.mp4?alt=media>
 
 Toolbar orbiters can expand to reveal additional content, but should stay within the bounds of the adjacent spatial panel
+
+<!-- /m3-spec:row -->
 
 #### Additional toolbars
 
@@ -703,6 +935,10 @@ Limit the use of multiple toolbars to rare cases when additional spatialization 
 
 In full space, a toolbar orbiter can be positioned adjacent to or overlap a spatial panel.
 
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
+
 ![Toolbar orbiter with offset positioning.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmoxer5rt-11-do.png?alt=media>) — 1004×1200, `just m3-spec-images foundations/xr/components` → `.m3-spec-cache/images/foundations/xr/components/toolbars-6.png`
 
 **Do**
@@ -712,13 +948,21 @@ The recommended toolbar orbiter position from the spatial panel is:
 - Offset by 20dp or
 - Inset by 12dp
 
+<!-- m3-spec:cell {"share":1} -->
+
 ![Toolbar orbiter with inset positioning above 12dp that obstructs content on the spatial panel.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmoxetpx5-12-don't.png?alt=media>) — 1004×1200, `just m3-spec-images foundations/xr/components` → `.m3-spec-cache/images/foundations/xr/components/toolbars-7.png`
 
 **Don't**
 
 To prevent content obstruction, don’t overlap the toolbar orbiter and spatial panel above 12dp
 
+<!-- /m3-spec:row -->
+
 #### Horizontal alignment
+
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
 
 ![A horizontal toolbar orbiter placed within the bounds of its spatial panel.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmoxewjln-13-do.png?alt=media>) — 1004×1200, `just m3-spec-images foundations/xr/components` → `.m3-spec-cache/images/foundations/xr/components/toolbars-8.png`
 
@@ -726,13 +970,21 @@ To prevent content obstruction, don’t overlap the toolbar orbiter and spatial 
 
 Always align the toolbar orbiter within the horizontal bounds of nearby spatial panels
 
+<!-- m3-spec:cell {"share":1} -->
+
 ![A horizontal toolbar orbiter that extends beyond the width of its spatial panel.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmoxeyben-14-don't.png?alt=media>) — 1004×1200, `just m3-spec-images foundations/xr/components` → `.m3-spec-cache/images/foundations/xr/components/toolbars-9.png`
 
 **Don't**
 
 The toolbar orbiter shouldn’t exceed the width of adjacent spatial panels
 
+<!-- /m3-spec:row -->
+
 #### Vertical alignment
+
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
 
 ![A vertical toolbar orbiter placed within the bounds of its spatial panel.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmoxf0mbw-15-do.png?alt=media>) — 1004×1200, `just m3-spec-images foundations/xr/components` → `.m3-spec-cache/images/foundations/xr/components/toolbars-10.png`
 
@@ -740,11 +992,15 @@ The toolbar orbiter shouldn’t exceed the width of adjacent spatial panels
 
 Always align the toolbar orbiter within the vertical bounds of nearby spatial panels
 
+<!-- m3-spec:cell {"share":1} -->
+
 ![A vertical toolbar orbiter that extends beyond the height of its spatial panel.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmemfyo8f-16-don't.png?alt=media>) — size not given, `just m3-spec-images foundations/xr/components` → `.m3-spec-cache/images/foundations/xr/components/toolbars-11.png`
 
 **Don't**
 
 The toolbar orbiter shouldn’t exceed the height of adjacent spatial panels
+
+<!-- /m3-spec:row -->
 
 #### Spatial panel alignment
 
@@ -754,14 +1010,22 @@ By default, toolbar orbiters are center-aligned to the spatial panel. Their plac
 
 Depending on the configuration (horizontal or vertical) of the toolbar orbiter, it can align to the center, left, right, top, or bottom of a spatial panel
 
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
+
 Avoid placing a vertical toolbar orbiter between spatial panels.  
 This negatively affects the interface structure and can make it difficult to find.
+
+<!-- m3-spec:cell {"share":2} -->
 
 ![A vertical toolbar orbiter is placed between 2 spatial panels.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmemfx943-18-don't.png?alt=media>) — size not given, `just m3-spec-images foundations/xr/components` → `.m3-spec-cache/images/foundations/xr/components/toolbars-13.png`
 
 **Don't**
 
 Don't place a vertical toolbar orbiter between spatial panels
+
+<!-- /m3-spec:row -->
 
 ### Accessibility considerations
 

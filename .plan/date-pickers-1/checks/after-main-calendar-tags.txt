@@ -1,0 +1,42 @@
+chromium 158.0.8127.18
+  ar-SA: gregory, 2025-08-17[u-ca=gregory]
+  ar-SA-u-ca-islamic: islamic, throws RangeError: Temporal error: Invalid calendar string
+  ar-SA-u-ca-islamic-umalqura: islamic-umalqura, 2025-08-17[u-ca=islamic-umalqura]
+  ar-SA-u-ca-islamic-rgsa: islamic-rgsa, throws RangeError: Temporal error: Invalid calendar string
+  ar-SA-u-ca-islamic-civil: islamic-civil, 2025-08-17[u-ca=islamic-civil]
+  fa: persian, 2025-08-17[u-ca=persian]
+  refused: islamic, islamic-rgsa
+  ar-SA-u-ca-islamic-nu-latn: Intl's own [day 24 month 2 year 1447 era هـ]; with islamic-tbla: islamic-tbla, latn, Intl [day 23 month 2 year 1447 era هـ], Temporal 1447-2-23
+  ar-SA-u-ca-islamic-rgsa-nu-latn: Intl's own [day 24 month 2 year 1447 era هـ]; with islamic-tbla: islamic-tbla, latn, Intl [day 23 month 2 year 1447 era هـ], Temporal 1447-2-23
+  fa-u-ca-islamic: Intl's own [year ۱۴۴۷ month ۲ day ۲۴ era ه‍.ق.]; with islamic-tbla: islamic-tbla, arabext, Intl [year ۱۴۴۷ month ۲ day ۲۳ era ه‍.ق.], Temporal 1447-2-23
+  ar-SA-u-ca-islamic-nu-latn: time picker الساعات, ص; scroll field 1.5
+  ar-SA-u-ca-islamic-rgsa-nu-latn: time picker الساعات, ص; scroll field 1.5
+  fa-u-ca-islamic: time picker ساعت, ق.ظ.; scroll field 1.5
+firefox 159.0
+  ar-SA: gregory, 2025-08-17[u-ca=gregory]
+  ar-SA-u-ca-islamic: islamic-tbla, 2025-08-17[u-ca=islamic-tbla]
+  ar-SA-u-ca-islamic-umalqura: islamic-umalqura, 2025-08-17[u-ca=islamic-umalqura]
+  ar-SA-u-ca-islamic-rgsa: gregory, 2025-08-17[u-ca=gregory]
+  ar-SA-u-ca-islamic-civil: islamic-civil, 2025-08-17[u-ca=islamic-civil]
+  fa: persian, 2025-08-17[u-ca=persian]
+  refused: none
+  ar-SA-u-ca-islamic-nu-latn: Intl's own [day 23 month 2 year 1447 era هـ]; with islamic-tbla: islamic-tbla, latn, Intl [day 23 month 2 year 1447 era هـ], Temporal 1447-2-23
+  ar-SA-u-ca-islamic-rgsa-nu-latn: Intl's own [day 17 month 8 year 2025]; with islamic-tbla: islamic-tbla, latn, Intl [day 23 month 2 year 1447 era هـ], Temporal 1447-2-23
+  fa-u-ca-islamic: Intl's own [year ۱۴۴۷ month ۲ day ۲۳ era ه‍.ق.]; with islamic-tbla: islamic-tbla, arabext, Intl [year ۱۴۴۷ month ۲ day ۲۳ era ه‍.ق.], Temporal 1447-2-23
+  ar-SA-u-ca-islamic-nu-latn: time picker الساعات, ص; scroll field 1.5
+  ar-SA-u-ca-islamic-rgsa-nu-latn: time picker الساعات, ص; scroll field 1.5
+  fa-u-ca-islamic: time picker ساعت, ق.ظ.; scroll field 1.5
+webkit 27.2
+  ar-SA: gregory, 2025-08-17[u-ca=gregory]
+  ar-SA-u-ca-islamic: islamic-tbla, 2025-08-17[u-ca=islamic-tbla]
+  ar-SA-u-ca-islamic-umalqura: islamic-umalqura, 2025-08-17[u-ca=islamic-umalqura]
+  ar-SA-u-ca-islamic-rgsa: gregory, 2025-08-17[u-ca=gregory]
+  ar-SA-u-ca-islamic-civil: islamic-civil, 2025-08-17[u-ca=islamic-civil]
+  fa: persian, 2025-08-17[u-ca=persian]
+  refused: none
+  ar-SA-u-ca-islamic-nu-latn: Intl's own [day 23 month 2 year 1447 era هـ]; with islamic-tbla: islamic-tbla, latn, Intl [day 23 month 2 year 1447 era هـ], Temporal 1447-2-23
+  ar-SA-u-ca-islamic-rgsa-nu-latn: Intl's own [day 17 month 8 year 2025]; with islamic-tbla: islamic-tbla, latn, Intl [day 23 month 2 year 1447 era هـ], Temporal 1447-2-23
+  fa-u-ca-islamic: Intl's own [year ۱۴۴۷ month ۲ day ۲۳ era ه‍.ق.]; with islamic-tbla: islamic-tbla, arabext, Intl [year ۱۴۴۷ month ۲ day ۲۳ era ه‍.ق.], Temporal 1447-2-23
+  ar-SA-u-ca-islamic-nu-latn: time picker الساعات, ص; scroll field 1.5
+  ar-SA-u-ca-islamic-rgsa-nu-latn: time picker الساعات, ص; scroll field 1.5
+  fa-u-ca-islamic: time picker ساعت, قبل‌ازظهر; scroll field 1.5

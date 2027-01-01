@@ -1,0 +1,46 @@
+import { afterEach, expect, it } from 'vitest';
+import { commands, server } from 'vitest/browser';
+import { capture, nextFrame, whenFontsReady } from './browser.ts';
+import { addBadge, barOf, createTabs, implOf } from './tabs/tabs.fixtures.ts';
+const LOG: string[] = [];
+const out = (k: string, v: unknown) => LOG.push('PROBE ' + server.browser + ' ' + k + ' ' + JSON.stringify(v));
+afterEach(() => { const m = LOG.splice(0).join('\n'); if (m) throw new Error('OUT\n' + m); });
+const LAB = ['First destination', 'Second destination', 'Third destination', 'Fourth destination'];
+const read = async (f: () => Promise<unknown>) => { const r: unknown[] = []; for (const forced of [false, true]) { await commands.emulateForcedColors(forced); await nextFrame(); r.push(await f()); } await commands.emulateForcedColors(false); return { plain: r[0], forced: r[1], same: JSON.stringify(r[0]) === JSON.stringify(r[1]) }; };
+const opt = { tags: ['playwright'], timeout: 90000 };
+it.skipIf(server.browser === 'webkit')('baseline', opt, async () => {
+  for (const kind of ['tabs', 'link-tabs'] as const) for (const layout of [undefined, 'scrollable'] as const) for (const align of ['baseline', 'last baseline', 'center']) out('baseline ' + [kind, layout ?? 'fixed', align].join(' '), await read(async () => {
+    const row = document.createElement('div'); row.style.cssText = 'display:flex; align-items:' + align + '; gap: 16px; inline-size: 700px; font: 16px/24px sans-serif'; const title = document.createElement('span'); title.textContent = 'Title'; row.append(title); document.body.append(row);
+    const { tabs } = await createTabs({ kind, layout, width: 400, parent: row, panels: 0 }); await whenFontsReady(); await nextFrame();
+    const r = row.getBoundingClientRect(); const v = { row: r.height, title: title.getBoundingClientRect().top - r.top, tabs: tabs.getBoundingClientRect().top - r.top }; row.remove(); return v; }));
+});
+it.skipIf(server.browser === 'webkit')('inline', opt, async () => {
+  for (const display of ['inline-block', 'inline-flex', 'inline-grid']) for (const layout of [undefined, 'scrollable'] as const) out('inline ' + display + ' ' + (layout ?? 'fixed'), await read(async () => {
+    const row = document.createElement('div'); row.style.cssText = 'font: 16px/24px sans-serif'; const title = document.createElement('span'); title.textContent = 'Title'; row.append(title); document.body.append(row);
+    const { tabs } = await createTabs({ kind: 'link-tabs', layout, width: 400, parent: row }); tabs.style.display = display; await whenFontsReady(); await nextFrame();
+    const r = row.getBoundingClientRect(); const v = { row: r.height, title: title.getBoundingClientRect().top - r.top, tabs: tabs.getBoundingClientRect().top - r.top }; row.remove(); return v; }));
+});
+it.skipIf(server.browser === 'webkit')('overflow', opt, async () => {
+  const PAGE: Record<string, string> = { none: '', 'visible wrap scrollable': 'mx-tabs::part(bar) { overflow: visible; flex-wrap: wrap }', 'tabs min 150px': 'mx-tabs::part(bar) { display: flex; } mx-tab::part(tab), mx-tab::part(impl), mx-tab::part(host) { min-inline-size: 150px }', 'visible scrollable': 'mx-tabs::part(bar) { overflow: visible }' };
+  for (const [name, css] of Object.entries(PAGE)) for (const width of [60, 120, 300]) for (const layout of name.startsWith('visible') ? ['scrollable' as const] : [undefined]) out('overflow ' + name + ' ' + width, await read(async () => {
+    const e = document.createElement('style'); e.textContent = css; document.head.append(e);
+    const row = document.createElement('div'); row.style.cssText = 'overflow: auto; inline-size: ' + width + 'px'; document.body.append(row);
+    const { tabs, items } = await createTabs({ layout, parent: row, labels: LAB, panels: 0 }); addBadge(items[3]!, '999+'); await whenFontsReady(); await nextFrame();
+    const v = { scroll: [row.scrollWidth - row.clientWidth, row.scrollHeight - row.clientHeight], bar: [barOf(tabs).scrollWidth, barOf(tabs).clientWidth], last: implOf(items[3]!).getBoundingClientRect().right - row.getBoundingClientRect().left }; row.remove(); e.remove(); return v; }));
+});
+it.skipIf(server.browser === 'webkit')('roles', opt, async () => {
+  await commands.emulateForcedColors(true);
+  const { tabs } = await createTabs({ selected: 1 }); const d = tabs.shadowRoot!.querySelector('.divider')!; const c = getComputedStyle(d);
+  out('divider', { hidden: d.getAttribute('aria-hidden'), display: c.display, part: d.getAttribute('part'), focus: (d as HTMLElement).tabIndex, text: d.textContent, bar: getComputedStyle(barOf(tabs)).contain });
+  await commands.emulateForcedColors(false); out('divider plain', getComputedStyle(d).display); expect(true).toBe(true);
+});
+const hash = (d: Uint8ClampedArray) => { let h = 5381; for (const v of d) h = ((h * 33) ^ v) >>> 0; return h.toString(16); };
+it.skipIf(server.browser === 'webkit').each([true, false])('states %s', opt, async (forced) => {
+  { await commands.emulateForcedColors(forced); const res: string[] = [];
+  for (const dir of ['ltr', 'rtl'] as const) for (const kind of ['tabs', 'link-tabs'] as const) for (const variant of [undefined, 'secondary'] as const) for (const icon of [undefined, 'flight']) for (const layout of [undefined, 'scrollable'] as const) {
+    const { tabs, items } = await createTabs({ dir, kind, variant, layout, icon, width: 400, selected: 1 }); addBadge(items[2]!, '3'); await whenFontsReady(); await nextFrame();
+    res.push(hash((await capture(tabs)).data)); implOf(items[1]!).focus({ focusVisible: true } as FocusOptions); await nextFrame(); res.push(hash((await capture(tabs)).data));
+    implOf(items[0]!).focus({ focusVisible: true } as FocusOptions); await nextFrame(); res.push(hash((await capture(tabs)).data)); tabs.remove(); }
+  out('states ' + (forced ? 'forced' : 'plain'), { n: res.length, all: res.join(' ') }); }
+  await commands.emulateForcedColors(false); expect(true).toBe(true);
+});

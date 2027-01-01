@@ -1,0 +1,30 @@
+probes/after-proof/far-years.ts, run at 0f270ce5e on 2026-12-28, one engine at a time.
+month: the shown month's name; off: its distance in pixels from the scroll container's start; scrollWidth: the container's.
+
+chromium 158.0.8127.18
+2025-08-17 {"month":"August 2025","off":0,"selectedInView":true,"scrollWidth":868320} after previous: {"month":"July 2025","off":0,"selectedInView":false,"scrollWidth":868320}
+1850-01-15 {"month":"January 1850","off":0,"selectedInView":true,"scrollWidth":1084320} after previous: {"month":"January 1850","off":0,"selectedInView":true,"scrollWidth":1084320}
+2150-06-20 {"month":"June 2150","off":0,"selectedInView":true,"scrollWidth":1082160} after previous: {"month":"May 2150","off":0,"selectedInView":false,"scrollWidth":1082160}
+3000-06-15 {"month":"June 3000","off":0,"selectedInView":true,"scrollWidth":4754160} after previous: {"month":"May 3000","off":0,"selectedInView":false,"scrollWidth":4754160}
+4500-06-15 {"month":"June 4500","off":0,"selectedInView":true,"scrollWidth":11234160} after previous: {"month":"May 4500","off":0,"selectedInView":false,"scrollWidth":11234160}
+7000-06-15 {"month":"June 7000","off":0,"selectedInView":true,"scrollWidth":22034160} after previous: {"month":"May 7000","off":0,"selectedInView":false,"scrollWidth":22034160}
+9999-12-31 {"month":"March 9667","off":88,"selectedInView":false,"scrollWidth":33554432} after previous: {"month":"February 9667","off":0,"selectedInView":false,"scrollWidth":33554432}
+0001-01-01 {"month":"January 1","off":0,"selectedInView":true,"scrollWidth":9072000} after previous: {"month":"January 1","off":0,"selectedInView":true,"scrollWidth":9072000}
+firefox 159.0
+2025-08-17 {"month":"August 2025","off":0,"selectedInView":true,"scrollWidth":868320} after previous: {"month":"July 2025","off":0,"selectedInView":false,"scrollWidth":868320}
+1850-01-15 {"month":"January 1850","off":0,"selectedInView":true,"scrollWidth":1084320} after previous: {"month":"January 1850","off":0,"selectedInView":true,"scrollWidth":1084320}
+2150-06-20 {"month":"June 2150","off":0,"selectedInView":true,"scrollWidth":1082160} after previous: {"month":"May 2150","off":0,"selectedInView":false,"scrollWidth":1082160}
+3000-06-15 {"month":"June 3000","off":0,"selectedInView":true,"scrollWidth":4754160} after previous: {"month":"May 3000","off":0,"selectedInView":false,"scrollWidth":4754160}
+4500-06-15 {"month":"June 4500","off":0,"selectedInView":true,"scrollWidth":11234162} after previous: {"month":"May 4500","off":0,"selectedInView":false,"scrollWidth":11234162}
+7000-06-15 {"month":"June 6042","off":-97,"selectedInView":false,"scrollWidth":17895698} after previous: {"month":"May 6042","off":1,"selectedInView":false,"scrollWidth":17895698}
+9999-12-31 {"month":"June 6042","off":-97,"selectedInView":false,"scrollWidth":17895698} after previous: {"month":"May 6042","off":1,"selectedInView":false,"scrollWidth":17895698}
+0001-01-01 {"month":"January 1","off":0,"selectedInView":true,"scrollWidth":9072000} after previous: {"month":"January 1","off":0,"selectedInView":true,"scrollWidth":9072000}
+webkit 27.2
+2025-08-17 {"month":"August 2025","off":0,"selectedInView":true,"scrollWidth":868320} after previous: {"month":"July 2025","off":0,"selectedInView":false,"scrollWidth":868320}
+1850-01-15 {"month":"January 1850","off":0,"selectedInView":true,"scrollWidth":1084320} after previous: {"month":"January 1850","off":0,"selectedInView":true,"scrollWidth":1084320}
+2150-06-20 {"month":"June 2150","off":0,"selectedInView":true,"scrollWidth":1082160} after previous: {"month":"May 2150","off":0,"selectedInView":false,"scrollWidth":1082160}
+3000-06-15 {"month":"June 3000","off":0,"selectedInView":true,"scrollWidth":4754160} after previous: {"month":"May 3000","off":0,"selectedInView":false,"scrollWidth":4754160}
+4500-06-15 {"month":"June 4500","off":0,"selectedInView":true,"scrollWidth":11234160} after previous: {"month":"May 4500","off":0,"selectedInView":false,"scrollWidth":11234160}
+7000-06-15 {"month":"June 7000","off":0,"selectedInView":true,"scrollWidth":22034160} after previous: {"month":"May 7000","off":0,"selectedInView":false,"scrollWidth":22034160}
+9999-12-31 {"month":"March 9667","off":88,"selectedInView":false,"scrollWidth":33554432} after previous: {"month":"February 9667","off":0,"selectedInView":false,"scrollWidth":33554432}
+0001-01-01 {"month":"January 1","off":0,"selectedInView":true,"scrollWidth":9072000} after previous: {"month":"January 1","off":0,"selectedInView":true,"scrollWidth":9072000}

@@ -161,6 +161,14 @@ export function useTabsBehavior(
 
   const change = (item: TabItem) => {
     if (item.selected && !selected.has(item)) {
+      const assigned = slot.assignedElements({ flatten: true });
+
+      // The page has put the item outside this bar, and the next read of the
+      // slot releases it.
+      if (!assigned.includes(item)) {
+        return;
+      }
+
       // The line is still at the drawn item when the page selects it again
       // before a frame.
       if (item !== drawn) {
@@ -169,7 +177,7 @@ export function useTabsBehavior(
         items
           .actionsOf(item)
           .moveIndicatorFrom(
-            drawn && slot.assignedElements({ flatten: true }).includes(drawn)
+            drawn && assigned.includes(drawn)
               ? items.actionsOf(drawn).getIndicatorBox()
               : undefined,
           );

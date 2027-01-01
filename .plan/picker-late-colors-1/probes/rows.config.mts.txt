@@ -1,0 +1,100 @@
+/*
+ * Runs rows of the site against the build that is in `packages/site/dist`,
+ * without the tests' own builds, and puts a delay or a mutation into the
+ * files as they are loaded. Copy it to a scratch directory as
+ * `rows.config.mts`, beside `no-build.ts` of
+ * `.plan/picker-held-page-1/probes/`, and run it in `packages/site`:
+ *
+ *   CASES=late,base aube exec vitest run -c <this file> tests/rows/picker.node.test.ts -t <name>
+ *
+ * - late: `schemes.json` LATE ms late, 1500 by default
+ * - all: with `late`, the picker's script is as late too
+ * - base: the rows as they are in the file that BASE names
+ * - nolimit: the file doesn't set the limit of its polls
+ * - nowait: the rows of #1261 don't wait for the seed's colors
+ * - blue: the rows with another tab expect Blue's colors after the press on
+ *   Coral
+ */
+import { readFileSync } from 'node:fs';
+import { fileURLToPath, pathToFileURL } from 'node:url';
+
+const root = pathToFileURL(`${process.cwd()}/`);
+const { createSiteTestConfig } = await import(
+  new URL('../../.scripts/vitest/vitest-config.ts', root).href
+);
+const cases = new Set((process.env['CASES'] ?? '').split(','));
+const late = Number(process.env['LATE'] ?? 1500);
+
+function replace(code: string, from: string | RegExp, to: string): string {
+  if (code.split(from).length !== 2) {
+    throw new Error(`not found once: ${from}`);
+  }
+
+  return code.replace(from, () => to);
+}
+
+const plugin = {
+  name: 'cases',
+  enforce: 'pre',
+  transform(source: string, idWithQuery: string) {
+    const id = idWithQuery.split('?')[0]!;
+
+    if (id.endsWith('support/serve.ts') && cases.has('late')) {
+      return replace(
+        source,
+        'await hold?.(path);',
+        `await hold?.(path);
+        if (${cases.has('all') ? String.raw`/^schemes\.json$|(?:^|\/)picker\.[^/]*\.js$/` : String.raw`/^schemes\.json$/`}.test(path)) {
+          console.log('case late: ${late} ms,', path);
+          await setTimeout(${late});
+        }`,
+      );
+    }
+
+    if (!id.endsWith('rows/picker.node.test.ts')) {
+      return undefined;
+    }
+
+    let code = cases.has('base')
+      ? readFileSync(process.env['BASE']!, 'utf8')
+      : source;
+
+    console.log('case', process.env['CASES'] || 'nothing', 'for the rows');
+
+    if (cases.has('nolimit')) {
+      code = replace(code, /vi\.setConfig\(.*\);/u, '');
+    }
+
+    if (cases.has('nowait')) {
+      code = replace(
+        code,
+        /await expect\s*\.poll\(\(\) => readColors\(page\)\)\s*\.toEqual\(\s*expectedColors\(schemeOf\(id, STARTING_VARIANT\), colorScheme\),\s*\);/u,
+        '',
+      );
+    }
+
+    if (cases.has('blue')) {
+      code = replace(
+        code,
+        ".toEqual(expectedColors(schemeOf('coral', variant), 'dark'));",
+        ".toEqual(expectedColors(schemeOf('blue', variant), 'dark'));",
+      );
+    }
+
+    return code;
+  },
+};
+
+const config = createSiteTestConfig(root);
+// The disk cache would give a run the files as an earlier run loaded them.
+config.test.fsModuleCache = false;
+
+for (const project of config.test.projects) {
+  project.test.globalSetup = [
+    fileURLToPath(new URL('./no-build.ts', import.meta.url)),
+  ];
+  project.test.fsModuleCache = false;
+  project.plugins = [...(project.plugins ?? []), plugin];
+}
+
+export default config;

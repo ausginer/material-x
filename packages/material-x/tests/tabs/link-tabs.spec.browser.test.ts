@@ -9,6 +9,7 @@ import { barOf, createTabs, implOf, indicatorOf } from './tabs.fixtures.ts';
 import {
   resolveBar,
   resolveTab,
+  resolveTabHeight,
   slotOf,
   type Variant,
   variantOption,
@@ -20,11 +21,11 @@ describe.each(['primary', 'secondary'] as const)(
     it("should draw the bar, the tab, the label and the indicator from its variant's set", async () => {
       const bar = await resolveBar(variant, ['container.color']);
       const tab = await resolveTab(variant, [
-        'container.height',
         'active.label-text.color',
         'active-indicator.height',
         'active-indicator.color',
       ]);
+      const tabHeight = await resolveTabHeight(variant, 'container.height');
       const { tabs, items } = await createTabs({
         kind: 'link-tabs',
         variant: variantOption(variant),
@@ -40,7 +41,7 @@ describe.each(['primary', 'secondary'] as const)(
         getComputedStyle(indicator).backgroundColor,
       ]).toEqual([
         resolveComputed('background-color', String(bar['container.color'])),
-        pixels(tab['container.height']!),
+        tabHeight,
         resolveComputed('color', String(tab['active.label-text.color'])),
         pixels(tab['active-indicator.height']!),
         resolveComputed(

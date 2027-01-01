@@ -1,0 +1,19 @@
+The images of mx-modal-date-picker, 2026-12-28, by .github/workflows/baselines.yml.
+
+recording | head | run | processor
+old | 841283e43 | 52289609251 | Intel(R) Xeon(R) 6973P-C
+r1 | 87db2e6f4 | 52338353705 | AMD EPYC 7763
+r2 | 87db2e6f4 | 52339110599 | Intel(R) Xeon(R) 6975P-C
+r3 | 21c8e353f | 52355237998 | INTEL(R) XEON(R) PLATINUM 8573C
+
+r1, r2 and r3 have the same 22 files, byte for byte.
+Against old, three differ:
+- day-pressed: 1309 pixels, all in the circle of the pressed day, by up to 13 levels.
+- calendar-forced-colors: 360 pixels. 227 at the dialog's edge by one level. 133 in the arrow of the years' button and in the two chevrons, by up to 87.
+- years-forced-colors: 346 pixels. 211 at the edge by one level. 135 in the switch's icon, by up to 89.
+The enlarged arrow of calendar-forced-colors is smoothed in gray in old and in color in the new one.
+
+The two rows in forced colors, drawn on this machine over 21c8e353f, two runs each time the same:
+- without "position: relative" on .year-button, both images change by one level in 470 and 383 channel values, and are then the images of the picker's source at 841283e43;
+- without "overflow: clip" on .track, neither changes.
+No icon changes between any of these on this machine, so the change of the icons isn't reproduced here.

@@ -1,0 +1,74 @@
+// #1318 r2, properties 3 and 4: the motions that the unit's probe doesn't read.
+// Run it as packages/material-x/tests/fab-menu/<name>.browser.test.ts.
+import { it } from 'vitest';
+import { nextFrame, setReducedMotion } from '../browser.ts';
+import { CORNER, SIX_LABELS, markup, open, render, setWindow, type FABMenuParts } from './fab-menu.fixtures.ts';
+
+const LARGE = markup('size="large" style="' + CORNER + '"', SIX_LABELS);
+const wait = async (ms: number, each: () => void = () => {}) => {
+  const end = performance.now() + ms;
+  while (performance.now() < end) { await nextFrame(); each(); }
+};
+const valueOf = (parts: FABMenuParts) => getComputedStyle(parts.list).overflowAnchor;
+const isDrawn = (parts: FABMenuParts) => parts.layer.matches(':popover-open') && getComputedStyle(parts.list).visibility === 'visible';
+
+it('a closing that starts during an opening', async () => {
+  await setWindow(400, 260);
+  for (const after of [0, 100, 300, 450]) {
+    const seen = new Set<string>();
+    const positions = new Set<number>();
+    for (let round = 0; round < 5; round++) {
+      const parts = await render(LARGE);
+      parts.fab.click();
+      await wait(after);
+      parts.fab.click();
+      await wait(600, () => { if (isDrawn(parts)) { seen.add(valueOf(parts)); positions.add(parts.list.scrollTop); } });
+    }
+    console.log('PROBE closing during an opening | after ' + after + ' ms | values ' + [...seen].join('/') + ' | positions ' + [...positions].join('/'));
+  }
+}, 100000);
+
+it('numbers of items', async () => {
+  await setWindow(400, 260);
+  for (const count of [1, 2, 6]) {
+    const parts = await render(markup('size="large" style="' + CORNER + '"', SIX_LABELS.slice(0, count)));
+    let last = 0; let on = 0; const start = performance.now();
+    parts.fab.click();
+    await wait(900, () => {
+      const at = performance.now() - start;
+      if (parts.buttons.some((b) => b.getAnimations().some((a) => /scale|translate/.test((a as CSSTransition).transitionProperty)))) { last = at; if (valueOf(parts) !== 'none') console.log('PROBE items | ' + count + ' | ON WHILE MOVING at ' + Math.round(at)); }
+      if (on === 0 && valueOf(parts) === 'auto') on = at;
+    });
+    console.log('PROBE items | ' + count + ' | an item last moved at ' + Math.round(last) + ' ms | auto from ' + Math.round(on) + ' ms');
+  }
+});
+
+it('reduced motion', { tags: ['playwright'], timeout: 200000 }, async () => {
+  await setReducedMotion(true);
+  try {
+    await setWindow(400, 260);
+    for (const from of ['closed', 'closing']) {
+      const ends: number[] = [];
+      for (let round = 0; round < 20; round++) {
+        const parts = await render(LARGE);
+        if (from === 'closing') { await open(parts); parts.list.scrollTop = round % 2 ? 116 : 232; await nextFrame(); parts.fab.click(); await nextFrame(); await wait(20 + (round % 5) * 25); }
+        parts.fab.click();
+        await wait(350, () => { parts.popover.getBoundingClientRect(); });
+        ends.push(Math.round(parts.list.scrollTop));
+      }
+      console.log('PROBE reduced openings | while ' + from + ' | not at 232: ' + ends.filter((end) => end !== 232).length + ' of 20 | ' + ends.filter((end) => end !== 232).join(' '));
+    }
+    for (const at of [232, 116]) {
+      let moved = 0; let frames = 0; const values = new Set<string>();
+      for (let round = 0; round < 10; round++) {
+        const parts = await render(LARGE);
+        await open(parts); parts.list.scrollTop = at; await wait(60);
+        parts.fab.click();
+        const seen = new Set<number>();
+        await wait(500, () => { if (isDrawn(parts)) { frames++; values.add(valueOf(parts)); seen.add(parts.list.scrollTop); } });
+        if ([...seen].some((p) => p !== at)) moved++;
+      }
+      console.log('PROBE reduced closings | from ' + at + ' | moved in ' + moved + ' of 10, ' + frames + ' frames | values ' + [...values].join('/'));
+    }
+  } finally { await setReducedMotion(false); }
+});

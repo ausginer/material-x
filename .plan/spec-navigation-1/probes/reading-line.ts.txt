@@ -1,0 +1,21 @@
+/**
+ * Where does each tab's heading land after a press on its link, and where is
+ * the next one then? A line of the window that is below the first and above
+ * the second marks the pressed section on every page.
+ */
+import { createRequire } from 'node:module'; import { serve } from './serve.ts'; import { readFileSync } from 'node:fs';
+const [,, dir, root]=process.argv; const pw=createRequire(root+'/package.json')('playwright');
+const m=JSON.parse(readFileSync(root+'/../../m3-spec/manifest.json','utf8'));const s=await serve(dir!);
+const pages=m.pages.filter((p:any)=>p.sha256&&p.tabs.length>1);
+const b=await pw.chromium.launch();
+for(const [w,h] of [[390,844],[800,900],[1024,768],[1440,900],[1920,1080],[2560,1440],[1440,2560]]){
+ const p=await b.newPage({viewport:{width:w,height:h}});await p.route((u:URL)=>u.origin!==s.origin,(r:any)=>r.abort());
+ const rows:any[]=[];
+ for(const q of pages){await p.goto(s.origin+'/material-x/spec/'+q.address+'/',{waitUntil:'load'});
+  const r=await p.evaluate(()=>{const hs=[...document.querySelectorAll('.tab-heading h2')];const first=hs[0]!.getBoundingClientRect().top+scrollY;const out=hs.map((x,i)=>{x.scrollIntoView();return{t:x.getBoundingClientRect().top,n:hs[i+1]?.getBoundingClientRect().top??1e9,name:x.textContent}});return{first,out,windows:document.documentElement.scrollHeight/innerHeight}});
+  for(const o of r.out)rows.push({a:q.address,first:r.first,windows:r.windows,...o});}
+ const late=rows.filter(o=>o.t>80).sort((a,b)=>b.t-a.t);const soon=[...rows].sort((a,b)=>a.n-b.n).slice(0,4);
+ const f=(x:number)=>Math.round(x)+'px '+(x/h).toFixed(2);
+ console.log(w+'x'+h,'headings',rows.length,'| land lower than the bar:',late.length,late.slice(0,5).map(o=>o.a+'#'+o.name+' '+f(o.t)).join('; '),'| nearest next:',soon.map(o=>o.a+'#'+o.name+' '+f(o.n)).join('; '),'| first heading at the page top, least:',f(Math.min(...rows.map(o=>o.first))));
+ await p.close();}
+await b.close();s.close();

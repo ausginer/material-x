@@ -1,0 +1,58 @@
+// #1318, property 1: the closings, sizes and page states that the unit's rows don't read. The motion runs in its own time.
+// Run it as packages/material-x/tests/fab-menu/<name>.browser.test.ts.
+import { it } from 'vitest';
+import { commands, userEvent } from 'vitest/browser';
+import { clickCentre, nextFrame, setReducedMotion } from '../browser.ts';
+import { CORNER, SIX_LABELS, markup, open, render, setWindow, type FABMenuParts } from './fab-menu.fixtures.ts';
+
+const add = (parts: FABMenuParts, css: string) => {
+  const root = parts.menu.shadowRoot!;
+  const sheet = new CSSStyleSheet();
+  sheet.replaceSync(css);
+  root.adoptedStyleSheets = [...root.adoptedStyleSheets, sheet];
+};
+const AUTO = '.items{overflow-anchor:auto !important}';
+const LARGE = markup('size="large" style="' + CORNER + '"', SIX_LABELS);
+
+type Close = (parts: FABMenuParts) => Promise<void> | void;
+const press: Close = async ({ fab }) => { await clickCentre(fab); };
+const CASES: Record<string, readonly [html: string, close: Close, prepare?: () => Promise<void>]> = {
+  'a press on the FAB': [LARGE, press],
+  'a press on an item': [LARGE, async ({ buttons }) => { await clickCentre(buttons.at(-1)!); }],
+  'a press outside': [LARGE, async () => { await commands.pointerPress(5, 5); await commands.pointerRelease(); }],
+  'Shift+Tab from the FAB': ['<button>Before</button>' + LARGE, async ({ fab }) => { fab.focus(); await userEvent.keyboard('{Shift>}{Tab}{/Shift}'); }],
+  'Escape with focus in an item': [LARGE, async ({ buttons }) => { buttons.at(-1)!.focus({ preventScroll: true }); await userEvent.keyboard('{Escape}'); }],
+  'a dialog that opens': ['<dialog>Dialog</dialog>' + LARGE, () => { document.querySelector('dialog')!.showModal(); }],
+  'the size medium': [LARGE.replace('large', 'medium'), press],
+  'a zoom of 1.5': ['<div style="zoom:1.5">' + LARGE + '</div>', press],
+  'reduced motion': [LARGE, press, async () => { await setReducedMotion(true); }],
+  'rtl, at the left': [LARGE.replace('right: 16px', 'left: 16px').replace('size', 'dir="rtl" size'), press],
+  'a FAB in the middle of the window': [LARGE.replace('right: 16px; bottom: 16px', 'right: 150px; bottom: 60px'), press],
+};
+for (const [name, [html, close, prepare]] of Object.entries(CASES)) for (const share of [1, 0.5]) {
+  it(name + share, { tags: ['playwright'] }, async () => {
+    await setReducedMotion(false);
+    await prepare?.();
+    await setWindow(400, 260);
+    const parts = await render(html);
+    await open(parts);
+    const { list } = parts;
+    list.scrollTop = Math.round((list.scrollHeight - list.clientHeight) * share);
+    await nextFrame(); await nextFrame();
+    const box = () => { const { top, bottom, left, right } = list.getBoundingClientRect(); return [top, bottom, left, right].map(Math.round).join(','); };
+    const start = list.scrollTop + ' in ' + box();
+    const seen: string[] = [];
+    let running = true;
+    const read = () => {
+      if (!running) return;
+      // Closing, and still drawn.
+      if (!parts.menu.matches(':state(open)') && getComputedStyle(list).visibility === 'visible' && getComputedStyle(list).display !== 'none') seen.push(list.scrollTop + ' in ' + box());
+      requestAnimationFrame(read);
+    };
+    requestAnimationFrame(read);
+    await close(parts);
+    await new Promise((r) => setTimeout(r, 900));
+    running = false;
+    console.log('PROBE ' + name + ' | from ' + start + ' | ' + seen.length + ' frames | ' + [...new Set(seen)].join(' ; ') + ' | closed ' + !parts.layer.matches(':popover-open'));
+  });
+}

@@ -11,7 +11,7 @@ import { readdir } from 'node:fs/promises';
 import motion from '@ydinjs/tproc/default/motion-effects.js';
 import type { Browser, BrowserContextOptions, Locator, Page } from 'playwright';
 import { PNG } from 'pngjs';
-import { afterAll, beforeAll, describe, expect, it } from 'vitest';
+import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
 import theme from '../../material-theme.json' with { type: 'json' };
 import { MATERIAL_X, PROJECTS } from '../../src/projects/projects.ts';
 import { SCHEME_KEY } from '../../src/theme/apply-stored-scheme.ts';
@@ -52,11 +52,20 @@ import {
 } from '../support/swatch.ts';
 import { stringifyEntry } from '../support/theme.ts';
 
+/**
+ * How long each `expect.poll` of this file waits, in ms. The first pick on a
+ * page loads the picker's script and `schemes.json`, and each row passes when
+ * they take up to 10 s. Each row that polls has a longer limit of its own, so a
+ * state that never comes fails with the difference that the poll read (#1345).
+ */
+const POLL_TIMEOUT = 15_000;
+
 let browser: Browser;
 let server: SiteServer;
 let data: Schemes;
 
 beforeAll(async () => {
+  vi.setConfig({ expect: { poll: { timeout: POLL_TIMEOUT } } });
   [browser, server, data] = await Promise.all([
     launchBrowser(),
     serveSite(DIST),
@@ -65,6 +74,7 @@ beforeAll(async () => {
 });
 
 afterAll(async () => {
+  vi.resetConfig();
   await Promise.all([browser.close(), server.close()]);
 });
 
@@ -1580,6 +1590,7 @@ describe("PK12: Home's bar", () => {
   });
 
   it('should show them in each frame that draws a control, with no transition, while the page arrives in parts', async () => {
+    const opened = Promise.withResolvers<Page>();
     // A part ends after each control and after the bar, so that the engine
     // draws between them. The page has no `<link rel="expect">`, with which an
     // engine that supports it draws none of those frames: the row reads the
@@ -1588,7 +1599,10 @@ describe("PK12: Home's bar", () => {
     const arriving = await serveSite(DIST, undefined, {
       isWithoutExpect: true,
       splitPage: (html) => {
-        const start = html.indexOf('<section class="recolor"');
+        const start = html.indexOf(
+          '<div class="controls"',
+          html.indexOf('<section class="recolor"'),
+        );
         const end = html.indexOf('</section>', start);
 
         return [
@@ -1601,22 +1615,42 @@ describe("PK12: Home's bar", () => {
           .map(({ 0: { length }, index }) => start + index + length)
           .concat(end + '</section>'.length);
       },
-      pause: 40,
+      // The first part ends inside the controls, and the next one waits for a
+      // frame of it, however late the engine parses it and has the fonts.
+      pause: async (part) => {
+        const page = await opened.promise;
+
+        await (part === 0
+          ? page.waitForFunction(
+              () =>
+                window.__frames &&
+                (window.__undisplayed! > 0 || window.__frames.length > 0),
+            )
+          : page.waitForTimeout(40));
+      },
     });
 
     try {
-      const page = await openStored(arriving.url, true, recordFrames);
+      // The page itself, because the server also splits the redirect at `/`.
+      const page = await openStored(
+        `${arriving.url}material-x/`,
+        true,
+        async (created) => {
+          await recordFrames(created);
+          opened.resolve(created);
+        },
+      );
 
       try {
         await page.waitForFunction(() => window.__frames!.length > 0);
-        // The engine drew frames while it had only a part of the controls.
-        await expect(
-          page.evaluate(() => window.__undisplayed),
-        ).resolves.toBeGreaterThan(0);
         // Each frame has the whole selection, so none has only a part of it.
         await expect(readFrames(page)).resolves.toEqual([
           { isDefined: false, ...STORED_FRAME },
         ]);
+        // The engine drew frames while it had only a part of the controls.
+        await expect(
+          page.evaluate(() => window.__undisplayed),
+        ).resolves.toBeGreaterThan(0);
       } finally {
         await page.context().close();
       }
@@ -1774,7 +1808,8 @@ describe("PK12: Home's bar", () => {
     ] as const) {
       it(`should mark the page's seed alone after ${way} when ${name} was picked elsewhere, and pick the earlier one with one press`, async () => {
         await expectPageSeed(way, seed);
-      });
+        // Three picks, each on a page that has to load the picker's files.
+      }, 90_000);
     }
   }
 
@@ -1823,7 +1858,13 @@ describe("PK12: Home's bar", () => {
           await route.fallback();
         });
         await page.goto(`${held.url}material-x/`, { waitUntil: 'commit' });
-        await page.waitForFunction(() => document.querySelector('main'));
+        // Not at each frame, the default: the page's `<link rel="expect">` keeps
+        // Chromium from running one until the footer has arrived.
+        await page.waitForFunction(
+          () => document.querySelector('main'),
+          undefined,
+          { polling: 100 },
+        );
         await expect(page.locator(BAR).count()).resolves.toBe(0);
 
         const other = await page.context().newPage();
@@ -1899,6 +1940,7 @@ describe("PK12: Home's bar", () => {
         ).resolves.toBe('dark');
         expect(held.requests.filter(isPickerFile)).toEqual([]);
 
+        // The first press that loads the picker's files.
         await page.locator(`${BAR} input[value="coral"]`).click();
         await expect
           .poll(() => readColors(page))
@@ -2368,6 +2410,15 @@ describe('#1261: the line and the gap of each swatch', () => {
               /* oxlint-disable no-await-in-loop -- one seed at a time */
               await radio.click();
               await radio.blur();
+              // The images show the picked theme's panel, which comes after the
+              // picker's files. Each turn has to wait for it: a wait in the
+              // first turn alone isn't enough, because that turn picks Green,
+              // and the page has Green's colors before the files load.
+              await expect
+                .poll(() => readColors(page))
+                .toEqual(
+                  expectedColors(schemeOf(id, STARTING_VARIANT), colorScheme),
+                );
               const pointerStates = await readPointerStates(
                 page,
                 root,

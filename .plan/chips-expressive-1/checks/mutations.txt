@@ -1,0 +1,120 @@
+Mutations of #1299, run 2026-12-30 in Chromium with the files named in brackets.
+Each one was applied alone and taken back after its run. A row is named by its
+file, its line at the run and its title.
+
+== no selected corner (E1) [tests/chip/chip.spec.browser.test.ts]: 10 rows fail
+  chip.spec.browser.test.ts:449 > mx-filter-chip flat selected corners (E1, E2, E7) > should draw the corners at rest when default
+  chip.spec.browser.test.ts:449 > mx-filter-chip elevated selected corners (E1, E2, E7) > should draw the corners at rest when default
+  chip.spec.browser.test.ts:449 > mx-filter-chip flat selected corners (E1, E2, E7) > should draw the corners at rest when hovered
+  chip.spec.browser.test.ts:449 > mx-filter-chip elevated selected corners (E1, E2, E7) > should draw the corners at rest when hovered
+  chip.spec.browser.test.ts:449 > mx-filter-chip flat selected corners (E1, E2, E7) > should draw the corners at rest when focused
+  chip.spec.browser.test.ts:449 > mx-filter-chip elevated selected corners (E1, E2, E7) > should draw the corners at rest when focused
+  chip.spec.browser.test.ts:462 > mx-filter-chip flat selected corners (E1, E2, E7) > should draw the corners at rest when disabled
+  chip.spec.browser.test.ts:462 > mx-filter-chip elevated selected corners (E1, E2, E7) > should draw the corners at rest when disabled
+  chip.spec.browser.test.ts:470 > mx-filter-chip flat selected corners (E1, E2, E7) > should settle at the pressed corners under a held pointer, and at rest after its release
+  chip.spec.browser.test.ts:470 > mx-filter-chip elevated selected corners (E1, E2, E7) > should settle at the pressed corners under a held pointer, and at rest after its release
+
+== no press (E2) [tests/chip/chip.spec.browser.test.ts, tests/chip/chip-press.browser.test.ts]: 30 rows fail
+  chip-press.browser.test.ts:115 > the press of a filter chip > should move the corners while Space is held, and back at its release
+  chip-press.browser.test.ts:115 > the press of a selected filter chip > should move the corners while Space is held, and back at its release
+  chip-press.browser.test.ts:115 > the press of an input chip > should move the corners while Space is held, and back at its release
+  chip-press.browser.test.ts:115 > the press of an input chip with an avatar > should move the corners while Space is held, and back at its release
+  chip-press.browser.test.ts:143 > the press of a filter chip > should hold the press while the pointer is held off the chip, until its release
+  chip-press.browser.test.ts:143 > the press of a selected filter chip > should hold the press while the pointer is held off the chip, until its release
+  chip-press.browser.test.ts:143 > the press of an input chip > should hold the press while the pointer is held off the chip, until its release
+  chip-press.browser.test.ts:143 > the press of an input chip with an avatar > should hold the press while the pointer is held off the chip, until its release
+  chip-press.browser.test.ts:166 > the press of a filter chip > should end the press when the chip becomes disabled
+  chip-press.browser.test.ts:166 > the press of a selected filter chip > should end the press when the chip becomes disabled
+  chip-press.browser.test.ts:166 > the press of an input chip > should end the press when the chip becomes disabled
+  chip-press.browser.test.ts:166 > the press of an input chip with an avatar > should end the press when the chip becomes disabled
+  chip-press.browser.test.ts:179 > the press of a filter chip > should draw corners between the two ends in successive frames
+  chip-press.browser.test.ts:179 > the press of a selected filter chip > should draw corners between the two ends in successive frames
+  chip-press.browser.test.ts:179 > the press of an input chip > should draw corners between the two ends in successive frames
+  chip-press.browser.test.ts:179 > the press of an input chip with an avatar > should draw corners between the two ends in successive frames
+  chip-press.browser.test.ts:261 > a press that selects a filter chip > should move the corners from where the press left them to the new ones at rest, from unselected
+  chip-press.browser.test.ts:261 > a press that selects a filter chip > should move the corners from where the press left them to the new ones at rest, from selected
+  chip.spec.browser.test.ts:470 > mx-filter-chip flat unselected corners (E1, E2, E7) > should settle at the pressed corners under a held pointer, and at rest after its release
+  chip.spec.browser.test.ts:470 > mx-filter-chip elevated unselected corners (E1, E2, E7) > should settle at the pressed corners under a held pointer, and at rest after its release
+  chip.spec.browser.test.ts:470 > mx-input-chip flat without an avatar corners (E1, E2, E7) > should settle at the pressed corners under a held pointer, and at rest after its release
+  chip.spec.browser.test.ts:490 > mx-filter-chip flat unselected corners (E1, E2, E7) > should draw the ripple's edge and the focus indicator along the moving corners
+  chip.spec.browser.test.ts:490 > mx-filter-chip flat selected corners (E1, E2, E7) > should draw the ripple's edge and the focus indicator along the moving corners
+  chip.spec.browser.test.ts:490 > mx-filter-chip elevated unselected corners (E1, E2, E7) > should draw the ripple's edge and the focus indicator along the moving corners
+  chip.spec.browser.test.ts:490 > mx-filter-chip elevated selected corners (E1, E2, E7) > should draw the ripple's edge and the focus indicator along the moving corners
+  chip.spec.browser.test.ts:470 > mx-filter-chip flat selected corners (E1, E2, E7) > should settle at the pressed corners under a held pointer, and at rest after its release
+  chip.spec.browser.test.ts:470 > mx-filter-chip elevated selected corners (E1, E2, E7) > should settle at the pressed corners under a held pointer, and at rest after its release
+  chip.spec.browser.test.ts:470 > mx-input-chip flat with an avatar corners (E1, E2, E7) > should settle at the pressed corners under a held pointer, and at rest after its release
+  chip.spec.browser.test.ts:490 > mx-input-chip flat without an avatar corners (E1, E2, E7) > should draw the ripple's edge and the focus indicator along the moving corners
+  chip.spec.browser.test.ts:490 > mx-input-chip flat with an avatar corners (E1, E2, E7) > should draw the ripple's edge and the focus indicator along the moving corners
+
+== input host as the press target (E3) [tests/chip/chip-press.browser.test.ts]: 4 rows fail
+  chip-press.browser.test.ts:115 > the press of an input chip > should move the corners while Space is held, and back at its release
+  chip-press.browser.test.ts:115 > the press of an input chip with an avatar > should move the corners while Space is held, and back at its release
+  chip-press.browser.test.ts:208 > the remove button of an input chip > should start no press of the chip while the pointer is held on it
+  chip-press.browser.test.ts:208 > the remove button of a remove-only input chip > should start no press of the chip while the pointer is held on it
+
+== press on the filter chip's host (E4) [tests/chip/chip-press.browser.test.ts]: 10 rows fail
+  chip-press.browser.test.ts:115 > the press of a filter chip > should move the corners while Space is held, and back at its release
+  chip-press.browser.test.ts:115 > the press of a selected filter chip > should move the corners while Space is held, and back at its release
+  chip-press.browser.test.ts:143 > the press of a filter chip > should hold the press while the pointer is held off the chip, until its release
+  chip-press.browser.test.ts:143 > the press of a selected filter chip > should hold the press while the pointer is held off the chip, until its release
+  chip-press.browser.test.ts:166 > the press of a filter chip > should end the press when the chip becomes disabled
+  chip-press.browser.test.ts:166 > the press of a selected filter chip > should end the press when the chip becomes disabled
+  chip-press.browser.test.ts:179 > the press of a filter chip > should draw corners between the two ends in successive frames
+  chip-press.browser.test.ts:179 > the press of a selected filter chip > should draw corners between the two ends in successive frames
+  chip-press.browser.test.ts:261 > a press that selects a filter chip > should move the corners from where the press left them to the new ones at rest, from unselected
+  chip-press.browser.test.ts:261 > a press that selects a filter chip > should move the corners from where the press left them to the new ones at rest, from selected
+
+== no transition of the rest corner (E5) [tests/chip/chip-press.browser.test.ts, tests/chip/chip.spec.browser.test.ts]: 5 rows fail
+  chip-press.browser.test.ts:261 > a press that selects a filter chip > should move the corners from where the press left them to the new ones at rest, from unselected
+  chip-press.browser.test.ts:261 > a press that selects a filter chip > should move the corners from where the press left them to the new ones at rest, from selected
+  chip.spec.browser.test.ts:542 > mx-filter-chip flat press spring (E4) > should change its corners at rest by the same spring, as a transition
+  chip.spec.browser.test.ts:542 > mx-filter-chip elevated press spring (E4) > should change its corners at rest by the same spring, as a transition
+  chip.spec.browser.test.ts:542 > mx-input-chip flat press spring (E4) > should change its corners at rest by the same spring, as a transition
+
+== ripple with a fixed corner (E7) [tests/chip/chip.spec.browser.test.ts]: 6 rows fail
+  chip.spec.browser.test.ts:490 > mx-filter-chip flat unselected corners (E1, E2, E7) > should draw the ripple's edge and the focus indicator along the moving corners
+  chip.spec.browser.test.ts:490 > mx-input-chip flat without an avatar corners (E1, E2, E7) > should draw the ripple's edge and the focus indicator along the moving corners
+  chip.spec.browser.test.ts:490 > mx-filter-chip flat selected corners (E1, E2, E7) > should draw the ripple's edge and the focus indicator along the moving corners
+  chip.spec.browser.test.ts:490 > mx-filter-chip elevated selected corners (E1, E2, E7) > should draw the ripple's edge and the focus indicator along the moving corners
+  chip.spec.browser.test.ts:490 > mx-filter-chip elevated unselected corners (E1, E2, E7) > should draw the ripple's edge and the focus indicator along the moving corners
+  chip.spec.browser.test.ts:490 > mx-input-chip flat with an avatar corners (E1, E2, E7) > should draw the ripple's edge and the focus indicator along the moving corners
+
+== primary icons (E9) [tests/chip/chip.spec.browser.test.ts]: 2 rows fail
+  chip.spec.browser.test.ts:658 > filter-chip values of the common table (E9, E10, E11) > should take each default value from md.comp.chips
+  chip.spec.browser.test.ts:658 > input-chip values of the common table (E9, E10, E11) > should take each default value from md.comp.chips
+
+== one shadow layer on a flat filter chip (E10) [tests/chip/chip.spec.browser.test.ts]: 9 rows fail
+  chip.spec.browser.test.ts:403 > mx-filter-chip elevated container (C1) > should draw the container elevation's shadow
+  chip.spec.browser.test.ts:853 > mx-filter-chip flat states (C4) > unselected > should draw the hovered state's elevation in all three layers, and no other shadow
+  chip.spec.browser.test.ts:853 > mx-filter-chip flat states (C4) > selected > should draw the hovered state's elevation in all three layers, and no other shadow
+  chip.spec.browser.test.ts:853 > mx-filter-chip elevated states (C4) > unselected > should draw the focused state's elevation in all three layers, and no other shadow
+  chip.spec.browser.test.ts:853 > mx-filter-chip elevated states (C4) > unselected > should draw the pressed state's elevation in all three layers, and no other shadow
+  chip.spec.browser.test.ts:853 > mx-filter-chip elevated states (C4) > selected > should draw the focused state's elevation in all three layers, and no other shadow
+  chip.spec.browser.test.ts:853 > mx-filter-chip elevated states (C4) > selected > should draw the pressed state's elevation in all three layers, and no other shadow
+  chip.spec.browser.test.ts:853 > mx-filter-chip elevated states (C4) > unselected > should draw the hovered state's elevation in all three layers, and no other shadow
+  chip.spec.browser.test.ts:853 > mx-filter-chip elevated states (C4) > selected > should draw the hovered state's elevation in all three layers, and no other shadow
+
+== enabled fill on a disabled elevated chip (E11) [tests/chip/chip.spec.browser.test.ts]: 2 rows fail
+  chip.spec.browser.test.ts:1216 > mx-filter-chip elevated unselected disabled container (C7, E11) > should draw the disabled selected container, with no outline and no shadow
+  chip.spec.browser.test.ts:1216 > mx-filter-chip elevated selected disabled container (C7, E11) > should draw the disabled selected container, with no outline and no shadow
+
+== 8px gap (E12) [tests/chip/chip.spec.browser.test.ts]: 16 rows fail
+  chip.spec.browser.test.ts:660 > chip paddings, ltr (C3) > mx-filter-chip flat > should draw the icon at the padding with an icon, and the label a gap after it
+  chip.spec.browser.test.ts:660 > chip paddings, ltr (C3) > mx-filter-chip elevated > should draw the icon at the padding with an icon, and the label a gap after it
+  chip.spec.browser.test.ts:660 > chip paddings, rtl (C3) > mx-filter-chip flat > should draw the icon at the padding with an icon, and the label a gap after it
+  chip.spec.browser.test.ts:660 > chip paddings, rtl (C3) > mx-filter-chip elevated > should draw the icon at the padding with an icon, and the label a gap after it
+  chip.spec.browser.test.ts:707 > chip paddings, ltr (C3) > mx-input-chip > should draw the icon at the padding with an icon, and the label a gap after it
+  chip.spec.browser.test.ts:707 > chip paddings, rtl (C3) > mx-input-chip > should draw the icon at the padding with an icon, and the label a gap after it
+  chip.spec.browser.test.ts:724 > chip paddings, ltr (C3) > mx-input-chip > should draw the avatar at the padding with an avatar, and the label a gap after it
+  chip.spec.browser.test.ts:724 > chip paddings, rtl (C3) > mx-input-chip > should draw the avatar at the padding with an avatar, and the label a gap after it
+  chip.spec.browser.test.ts:1046 > selected filter chip, ltr (C6) > mx-filter-chip flat > should draw the checkmark at the padding with an icon, and the label a gap after it, without an icon
+  chip.spec.browser.test.ts:1046 > selected filter chip, ltr (C6) > mx-filter-chip flat > should draw the checkmark at the padding with an icon, and the label a gap after it, with an icon
+  chip.spec.browser.test.ts:1046 > selected filter chip, ltr (C6) > mx-filter-chip elevated > should draw the checkmark at the padding with an icon, and the label a gap after it, without an icon
+  chip.spec.browser.test.ts:1046 > selected filter chip, ltr (C6) > mx-filter-chip elevated > should draw the checkmark at the padding with an icon, and the label a gap after it, with an icon
+  chip.spec.browser.test.ts:1046 > selected filter chip, rtl (C6) > mx-filter-chip flat > should draw the checkmark at the padding with an icon, and the label a gap after it, without an icon
+  chip.spec.browser.test.ts:1046 > selected filter chip, rtl (C6) > mx-filter-chip flat > should draw the checkmark at the padding with an icon, and the label a gap after it, with an icon
+  chip.spec.browser.test.ts:1046 > selected filter chip, rtl (C6) > mx-filter-chip elevated > should draw the checkmark at the padding with an icon, and the label a gap after it, without an icon
+  chip.spec.browser.test.ts:1046 > selected filter chip, rtl (C6) > mx-filter-chip elevated > should draw the checkmark at the padding with an icon, and the label a gap after it, with an icon
+
+== no case in keepState (E15) [packages/site/tests/rows/components.node.test.ts]: 1 row fails
+  tests/rows/components.node.test.ts:3564 > CC14: the instance's state > should keep the state of each press in /components/chips/'s playground, in its code and in its controls

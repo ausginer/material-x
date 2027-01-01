@@ -1,0 +1,102 @@
+The repair after the recheck of #1329, 2026-12-31, on 138890210 with the repair
+applied. Playwright's engines, one at a time.
+
+## The five behavior and spec files of tests/tabs, unmutated
+chromium  321 rows passed
+firefox   314 rows passed, 7 skipped
+webkit    290 rows passed, 31 skipped (the forced-colors rows skip it)
+
+## The two forced-colors images, drawn on this machine, sha256
+the sheet of 2ec18cd37 and the repaired one, the same for both:
+7ab762c74e36e5f88ff10af05ba8621e179d811f0b717c4347ad496a91d8c4c2  tabs-placement-forced-colors
+b70e441427bcc64b93924cf695f3a2734cc8149cddedf1f453fbe6203e372102  link-tabs-section-bar-forced-colors
+
+# The witnesses, one mutation of the bar's sheet at a time, restored after its
+# run, on the 24 rows "forced colors" of tabs-reduced-motion.browser.test.ts,
+# which hold T6 and T4 in forced colors.
+
+## firefox: the sheet of 2ec18cd37
+     × should keep the bar's background and draw the divider across the bar, with a background on the part (repo:RD-291)
+     × should keep the bar's background and draw the divider across the bar, with a transparent background on the part (repo:RD-291)
+     × should keep the bar's background and draw the divider across the bar, with a system color on the part (repo:RD-291)
+     × should keep the bar's background and draw the divider across the bar, with the part out of forced colors (repo:RD-291)
+     × should keep the bar's background and draw the divider across the bar, with a transparent container on a system col… (repo:RD-291)
+     × should keep the bar's background and draw the divider across the bar, with the host out of forced colors (repo:RD-291)
+      Tests  6 failed | 18 passed | 78 skipped (102)
+## chromium: the sheet of 2ec18cd37
+     × should keep the bar's background and draw the divider across the bar, with a background on the part (repo:RD-291)
+     × should keep the bar's background and draw the divider across the bar, with a transparent background on the part (repo:RD-291)
+     × should keep the bar's background and draw the divider across the bar, with a system color on the part (repo:RD-291)
+     × should keep the bar's background and draw the divider across the bar, with the part out of forced colors (repo:RD-291)
+     × should keep the bar's background and draw the divider across the bar, with a transparent container on a system col… (repo:RD-291)
+     × should keep the bar's background and draw the divider across the bar, with the host out of forced colors (repo:RD-291)
+      Tests  6 failed | 18 passed | 78 skipped (102)
+## firefox: one background shorthand with !important
+     × should keep the bar's background and draw the divider across the bar, with a system color on the part (repo:RD-291)
+     × should keep the bar's background and draw the divider across the bar, with the part out of forced colors (repo:RD-291)
+     × should keep the bar's background and draw the divider across the bar, with a transparent container on a system col… (repo:RD-291)
+     × should keep the bar's background and draw the divider across the bar, with the host out of forced colors (repo:RD-291)
+      Tests  4 failed | 20 passed | 78 skipped (102)
+## chromium: one background shorthand with !important
+     × should keep the bar's background and draw the divider across the bar, with a system color on the part (repo:RD-291)
+     × should keep the bar's background and draw the divider across the bar, with the part out of forced colors (repo:RD-291)
+     × should keep the bar's background and draw the divider across the bar, with a transparent container on a system col… (repo:RD-291)
+     × should keep the bar's background and draw the divider across the bar, with the host out of forced colors (repo:RD-291)
+      Tests  4 failed | 20 passed | 78 skipped (102)
+## firefox: the line's box without the bar's padding (sticky)
+     × should keep the bar's background and draw the divider across the bar, with a scrollable bar and its padding (repo:RD-291)
+      Tests  1 failed | 23 passed | 78 skipped (102)
+## chromium: the line's box without the bar's padding (sticky)
+     × should keep the bar's background and draw the divider across the bar, with a scrollable bar and its padding (repo:RD-291)
+      Tests  1 failed | 23 passed | 78 skipped (102)
+## firefox: the tabs in the bar not forced
+     × should keep the bar's background and draw the divider across the bar, with no style (repo:RD-291)
+     × should keep the bar's background and draw the divider across the bar, with a background on the part (repo:RD-291)
+     × should keep the bar's background and draw the divider across the bar, with a transparent background on the part (repo:RD-291)
+     × should keep the bar's background and draw the divider across the bar, with a system color on the part (repo:RD-291)
+     × should keep the bar's background and draw the divider across the bar, with no border on the part (repo:RD-291)
+     × should keep the bar's background and draw the divider across the bar, with a transparent container on a system col… (repo:RD-291)
+     × should keep the bar's background and draw the divider across the bar, with a scrollable bar and its padding (repo:RD-291)
+      Tests  7 failed | 17 passed | 78 skipped (102)
+## chromium: the tabs in the bar not forced
+     × should keep the bar's background and draw the divider across the bar, with no style (repo:RD-291)
+     × should keep the bar's background and draw the divider across the bar, with a background on the part (repo:RD-291)
+     × should keep the bar's background and draw the divider across the bar, with a transparent background on the part (repo:RD-291)
+     × should keep the bar's background and draw the divider across the bar, with a system color on the part (repo:RD-291)
+     × should keep the bar's background and draw the divider across the bar, with no border on the part (repo:RD-291)
+     × should keep the bar's background and draw the divider across the bar, with a transparent container on a system col… (repo:RD-291)
+     × should keep the bar's background and draw the divider across the bar, with a scrollable bar and its padding (repo:RD-291)
+      Tests  7 failed | 17 passed | 78 skipped (102)
+## firefox: the box forced
+     × should keep the bar's background and draw the divider across the bar, with no style (repo:RD-291)
+     × should keep the bar's background and draw the divider across the bar, with a background on the part (repo:RD-291)
+     × should keep the bar's background and draw the divider across the bar, with a transparent background on the part (repo:RD-291)
+     × should keep the bar's background and draw the divider across the bar, with a system color on the part (repo:RD-291)
+     × should keep the bar's background and draw the divider across the bar, with no border on the part (repo:RD-291)
+     × should keep the bar's background and draw the divider across the bar, with a transparent container on a system col… (repo:RD-291)
+     × should keep the bar's background and draw the divider across the bar, with a scrollable bar and its padding (repo:RD-291)
+      Tests  7 failed | 17 passed | 78 skipped (102)
+## chromium: the image doesn't reach past the box
+     × should keep the bar's background and draw the divider across the bar, with a scrollable bar and its padding (repo:RD-291)
+      Tests  1 failed | 23 passed | 78 skipped (102)
+## chromium: the bar not positioned
+     × should keep the bar's background and draw the divider across the bar, with no style (repo:RD-291)
+     × should keep the bar's background and draw the divider across the bar, with a background on the part (repo:RD-291)
+     × should keep the bar's background and draw the divider across the bar, with a transparent background on the part (repo:RD-291)
+     × should keep the bar's background and draw the divider across the bar, with a system color on the part (repo:RD-291)
+     × should keep the bar's background and draw the divider across the bar, with no border on the part (repo:RD-291)
+     × should keep the bar's background and draw the divider across the bar, with the part out of forced colors (repo:RD-291)
+     × should keep the bar's background and draw the divider across the bar, with a transparent container on a system col… (repo:RD-291)
+     × should keep the bar's background and draw the divider across the bar, with the host out of forced colors (repo:RD-291)
+     × should keep the bar's background and draw the divider across the bar, with a scrollable bar and its padding (repo:RD-291)
+      Tests  9 failed | 15 passed | 78 skipped (102)
+## chromium: the box takes presses
+       × should click the tab above the divider, and none below the bar, variant undefined, layout undefined (repo:RD-291)
+       × should click the tab above the divider, and none below the bar, variant undefined, layout scrollable (repo:RD-291)
+       × should click the tab above the divider, and none below the bar, variant secondary, layout undefined (repo:RD-291)
+       × should click the tab above the divider, and none below the bar, variant secondary, layout scrollable (repo:RD-291)
+       × should click the tab above the divider, and none below the bar, variant undefined, layout undefined (repo:RD-291)
+       × should click the tab above the divider, and none below the bar, variant undefined, layout scrollable (repo:RD-291)
+       × should click the tab above the divider, and none below the bar, variant secondary, layout undefined (repo:RD-291)
+       × should click the tab above the divider, and none below the bar, variant secondary, layout scrollable (repo:RD-291)
+      Tests  8 failed | 16 passed | 78 skipped (102)

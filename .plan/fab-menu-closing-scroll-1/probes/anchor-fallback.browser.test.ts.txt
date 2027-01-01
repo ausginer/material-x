@@ -1,0 +1,76 @@
+// #1318: why WebKit loses the items' scroll position, and which fallback of anchor() keeps it.
+// Run it as packages/material-x/tests/fab-menu/<name>.browser.test.ts. Each case adds its rules to the unit's sheet,
+// and the base of each is the sheet without the repair.
+import { it } from 'vitest';
+import { nextFrame } from '../browser.ts';
+import { SIX_LABELS, markup, open, render, settle, setWindow } from './fab-menu.fixtures.ts';
+
+const rule = (right: string, bottom: string) =>
+  '.layer:popover-open .popover{right:' + right + ';bottom:' + bottom + '} .layer:popover-open .popover:dir(rtl){right:16px;left:' + right.replace('right', 'left') + '}';
+const OLD = rule('anchor(right)', 'anchor(bottom)');
+const CASES: Record<string, string> = {
+  'without the repair': OLD,
+  'no anchor for bottom': OLD + '.layer:popover-open .popover{bottom:16px}',
+  'max-height 100%': OLD + '.layer:popover-open .popover{max-height:100%}',
+  'bottom 0px': rule('anchor(right)', 'anchor(bottom, 0px)'),
+  'bottom 100%': rule('anchor(right)', 'anchor(bottom, 100%)'),
+  'the unit': '',
+};
+const LONG = Array.from({ length: 6 }, (_, i) => 'A label of many words that goes on to more lines ' + i);
+const PLACES: Record<string, [string, string, number, number, readonly string[]]> = {
+  'corner, 400 by 260': ['size="large"', 'right:16px', 400, 260, SIX_LABELS],
+  'long labels, 200px from the right': ['', 'right:200px', 400, 400, LONG],
+  'long labels, 600px from the right': ['', 'right:600px', 800, 200, LONG],
+  'long labels, 600px from the left, rtl': ['dir="rtl"', 'left:600px', 800, 200, LONG],
+};
+const addSheet = (root: ShadowRoot, css: string) => {
+  const sheet = new CSSStyleSheet();
+  sheet.replaceSync(css);
+  root.adoptedStyleSheets = [...root.adoptedStyleSheets, sheet];
+};
+for (const [place, [attributes, side, width, height, labels]] of Object.entries(PLACES)) {
+  for (const [name, css] of Object.entries(CASES)) {
+    it(place + name, async () => {
+      await setWindow(width, height);
+      const parts = await render(markup(attributes + ' style="position:fixed;bottom:16px;' + side + '"', labels));
+      addSheet(parts.menu.shadowRoot!, css);
+      await open(parts);
+      const { list } = parts;
+      const out = ['open ' + list.scrollTop + ' (' + list.clientHeight + ' of ' + list.scrollHeight + ')'];
+      const read = async (what: string) => {
+        const seen: number[] = [];
+        for (let i = 0; i < 3; i++) { await nextFrame(); seen.push(list.scrollTop); }
+        out.push(what + ' ' + seen.join(' '));
+      };
+      parts.fab.click();
+      await read('close');
+      parts.fab.click();
+      out.push('click ' + list.scrollTop);
+      await read('reopen');
+      await settle(parts);
+      out.push('end ' + list.scrollTop);
+      console.log('PROBE ' + place + ' | ' + name + ' | ' + out.join(' | '));
+    });
+  }
+}
+it.each([OLD, ''])('a read of the box between the two popovers %#', async (css) => {
+  await setWindow(400, 260);
+  const parts = await render(markup('size="large" style="position:fixed;right:16px;bottom:16px"', SIX_LABELS));
+  addSheet(parts.menu.shadowRoot!, css);
+  const show = parts.popover.showPopover;
+  parts.popover.showPopover = function () { parts.list.getBoundingClientRect(); show.call(this); };
+  parts.fab.click();
+  const out = [parts.list.scrollTop];
+  for (let i = 0; i < 3; i++) { await nextFrame(); out.push(parts.list.scrollTop); }
+  console.log('PROBE an opening with a read of the box between the popovers | ' + (css ? 'without the repair' : 'the unit') + ' | ' + out.join(' '));
+});
+it.each(['anchor(bottom)', '16px'])('a plain page, bottom: %s', async (bottom) => {
+  await setWindow(400, 260);
+  document.body.innerHTML = '<style>#a{position:fixed;right:16px;bottom:16px;width:50px;height:50px;anchor-name:--a}#p{all:unset;display:flex;flex-direction:column;justify-content:flex-end;position:fixed;position-anchor:--a;top:0;left:16px;right:16px;bottom:' + bottom + '}#s{min-height:0;overflow-y:auto}#s div{height:600px}</style><div id="a"></div><div id="p" popover="auto"><div id="s"><div></div></div></div>';
+  const popover = document.querySelector<HTMLElement>('#p')!, list = document.querySelector<HTMLElement>('#s')!;
+  popover.showPopover(); await nextFrame(); await nextFrame(); list.scrollTop = 300; await nextFrame();
+  const out = [list.scrollTop];
+  popover.hidePopover();
+  for (let i = 0; i < 4; i++) { await nextFrame(); out.push(list.scrollTop); }
+  console.log('PROBE plain page, a close | bottom: ' + bottom + ' | ' + out.join(' '));
+});

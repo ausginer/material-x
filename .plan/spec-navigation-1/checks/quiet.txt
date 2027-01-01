@@ -1,0 +1,18 @@
+probes/quiet.ts.txt. Read 2026-12-30 in the build of `5d4b3e77d` (its last change of the site is `865257555`), served by probes/serve.ts.txt.
+
+The least and the greatest contrast with `surface`.
+
+light 12 schemes {
+ "on-surface": "16.23 to 16.39",
+ "on-surface-variant": "8.83 to 8.94",
+ "outline": "4.24 to 4.29",
+ "half outline, half on-surface-variant": "6.03 to 6.11",
+ "on-surface at 60%": "4.42 to 4.46"
+}
+dark 12 schemes {
+ "on-surface": "14.28 to 14.42",
+ "on-surface-variant": "10.84 to 10.94",
+ "outline": "5.82 to 5.89",
+ "half outline, half on-surface-variant": "8.08 to 8.19",
+ "on-surface at 60%": "5.72 to 5.81"
+}

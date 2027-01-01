@@ -1,0 +1,4 @@
+probes/component-tables.mjs.txt. Read 2026-12-30 on the live site, https://ydinjs.ausginer.com, in Chromium.
+
+32 pages, 38 tables, 1327 names; the first background under a table: {"body":38}
+names that do not begin with the set above the table and a dot: 0

@@ -51,7 +51,7 @@ export const singleSelectSnippet = `set.addEventListener('change', (event) => {
 
 ## When not to use
 
-- An action. Use `mx-assist-chip`, or `mx-button` for a final or main action: chips aren't buttons.
+- An action or a suggestion. Use a button, for example `<mx-button size="xsmall" shape="square" color="outlined">`, with `color="elevated"` on an image or a dynamic background. For a link, use `mx-link-button` with the same attributes. Material's advice is buttons for the primary choices of a page, and chips for secondary ones.
 - A choice that a form submits. Use `mx-checkbox` or `mx-radio`: the filter chip isn't form-associated.
 
 ## Quick start
@@ -138,11 +138,11 @@ Use the live example below to inspect interaction states:
 - The checkmark: drawn by the chip while it is selected, at the leading icon's size and color.
 - `impl` CSS part: the native toggle button, which is the chip's box and its focus target.
 
-A change of `selected` changes the chip's colors, its checkmark and its width at once, with no animation.
+A press moves the chip's corners to 8 px, and they move back when it ends. A press by `Space` moves them too, and one by `Enter` doesn't. An unselected chip's corners are 12 px, and a selected chip's are half of its height: a change of `selected` moves them, and changes the chip's colors, its checkmark and its width at once. With the reduced-motion setting, the corners change at once.
 
 ## Theming
 
-- The chip draws Material's filter chip tokens, flat or elevated, selected or not.
+- The chip draws Material's tokens for chips, `md.comp.chips`, flat or elevated, selected or not.
 - Works with the global Storybook light/dark theme toggle. <ThemeToggleLink>{THEME_TOGGLE_LABEL}</ThemeToggleLink>
 
 ## API reference
@@ -156,7 +156,7 @@ A change of `selected` changes the chip's colors, its checkmark and its width at
 - Deltas:
   - The chip is a toggle button, with `aria-pressed`. Material's web column names a `gridcell` in a grid, which a set that wraps by its width can't give.
   - This is a controlled component: the page manages `selected`.
-  - The chip's corners are 8 px in every state, as the page's figures draw them.
+  - Where Material's figures and tokens differ, the chip draws the tokens. The figures draw selected chips that aren't fully round, an elevated chip with an outline and no shadow, and a disabled flat chip with a fill, and none draws the shadow of a hovered chip.
   - No trailing icon, and no dragged state.
 
 ## Changelog / stability

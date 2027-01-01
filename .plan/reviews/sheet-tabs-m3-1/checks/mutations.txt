@@ -1,0 +1,41 @@
+The mutations of the feature proof of #1329, 2026-12-30, at 286d1dba0: one change
+of the source at a time, restored after its runs, on the rows that a title filter
+selects (9 of the sheet's, 12 of the tabs'; 10 of the tabs' in WebKit). Unmutated,
+the selected rows pass. Each mutation of the plan's table was repeated in the
+three engines, and none was read from the implementer's record alone.
+
+S1 padding 22px
+    chromium, firefox, webkit: 4 rows fail: as tall as short content (2), visible part centered (ltr, rtl)
+
+S2/S5 no target
+    chromium, firefox, webkit: 3 fail: the press over content, over positioned content, and the drag
+
+S2 the content is no stacking context
+    chromium, firefox, webkit: 1 fails: the press over positioned content with a z-index
+
+The reviewer's: no z-index on the handle
+    chromium, firefox, webkit: 3 fail: the two presses and the drag
+
+S3 target of 52px
+    chromium, firefox, webkit: 1 fails: a press below the top 48px
+
+S4 the handle drawn without the attribute
+    chromium, firefox, webkit: 1 fails: each press to the content without handle
+
+T1 the tab at the whole container height
+    chromium, firefox, webkit: 4 fail: container height (2), link tabs (2)
+
+T1 the icon-and-label tab at the whole height
+    chromium, firefox, webkit: 2 fail: icon-and-label height, secondary with an icon
+
+T2 no free pixel
+    chromium, firefox: 10 fail: heights, divider, indicator, forced colors
+    webkit: 8 fail: the same without the two rows of forced colors
+
+T3 the free pixel beside the border
+    chromium, firefox: 2 fail: forced colors, both variants
+    webkit: no row. The block "mx-tabs forced colors" skips WebKit.
+
+A first run of the four tabs mutations overlapped with another script of this
+review that changed the same files. Its results were discarded, and those above
+are from a run alone, with the tree clean before and after.

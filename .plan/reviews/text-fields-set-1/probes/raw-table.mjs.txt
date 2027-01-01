@@ -1,0 +1,39 @@
+// Material's own table of the text fields, read in memory and without tproc's converter.
+// Prints token names and values only: the table has personal data.
+// usage: node raw-table.mjs <head worktree>
+import { readFile } from 'node:fs/promises';
+const root = process.argv[2];
+const site = 'https://m3.material.io/';
+const html = await (await fetch(site)).text();
+const bundle = /static\/angular\/main\.[\da-f]+\.js/.exec(html)[0];
+const release = /carbonVersion:"([^"]+)"/.exec(await (await fetch(site + bundle)).text())[1];
+console.log('the site serves', release);
+const manifest = JSON.parse(await readFile(root + '/packages/tproc/tokens/manifest.json', 'utf8'));
+const copy = JSON.parse(await readFile(root + '/m3-spec/manifest.json', 'utf8'));
+console.log('store', manifest.source.release, JSON.stringify(manifest.source.databases), 'copy pages', [...new Set(copy.pages.map((p) => p.release))].join(), 'copy store', copy.store.release);
+const versions = new Set();
+for (const t of manifest.tables) {
+  const r = await fetch(site + '_dsm/data/dsdb-m3/' + release + '/' + t.kind + '.' + t.componentId + '.json');
+  const { system } = await r.json();
+  versions.add(system.version.versionName + ' ' + system.version.name.split('/').pop() + ' ' + system.version.createTime);
+  if (t.componentId !== '60990dd98dea0998') continue;
+  console.log('sets of the table', system.tokenSets.map((s) => s.tokenSetName + ' (' + s.displayName + ')').join(', '));
+  console.log('same sets and order as the manifest', JSON.stringify(system.tokenSets.map((s) => s.tokenSetName)) === JSON.stringify(t.tokenSetNames));
+  const set = system.tokenSets.find((s) => s.tokenSetName === 'md.comp.text-fields');
+  const tokens = system.tokens.filter((k) => k.name.startsWith(set.name + '/'));
+  const mine = JSON.parse(await readFile(root + '/packages/tproc/tokens/sets/md.comp.text-fields.json', 'utf8')).tokens;
+  console.log('tokens', tokens.length, 'keys', [...new Set(tokens.flatMap((k) => Object.keys(k)))].filter((k) => !/author|gaia/i.test(k)).join());
+  const names = (l) => l.map((k) => k.tokenName);
+  console.log('names equal', JSON.stringify(names(tokens).sort()) === JSON.stringify(names(mine).sort()), 'in the same order', JSON.stringify(names(tokens)) === JSON.stringify(names(mine)));
+  console.log('deprecated upstream', tokens.filter((k) => k.deprecationMessage).length);
+  const drop = new Set(['name', 'revisionId', 'revisionCreateTime', 'revisionAuthor', 'createTime', 'state', 'specificityScore', 'author']);
+  const clean = (v) => Object.fromEntries(Object.entries(v).filter(([k]) => !drop.has(k)));
+  let differ = 0;
+  for (const k of tokens) {
+    const up = system.values.filter((v) => v.name.startsWith(k.name + '/')).map(clean);
+    const own = mine.find((m) => m.tokenName === k.tokenName).values;
+    if (JSON.stringify(up) !== JSON.stringify(own)) { differ++; if (differ < 4) console.log('values differ', k.tokenName, JSON.stringify(up).slice(0, 300), '<>', JSON.stringify(own).slice(0, 300)); }
+  }
+  console.log('tokens whose upstream values differ from the store', differ);
+}
+console.log('tables', manifest.tables.length, 'database versions', [...versions].join(' | '));

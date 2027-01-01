@@ -1,0 +1,156 @@
+Read at bd1d15944, one engine at a time. Other sessions' test runs shared the machine. "anon" is the memory in use before the run, in MB.
+
+clean: tests/fab-menu/fab-menu.browser.test.ts, unmutated.
+rows: the rows of #1341 and #1224 in that file, unmutated.
+item-enter-only, item-space-only: the rule for this key alone, in fab-menu-item.ts. The FAB keeps the whole rule.
+item-no-keydown: the item's rule at keypress only. item-no-rule: the item without cancelKeyRepeats().
+probe: ../probes/recheck-fab.browser.test.ts.txt, copied to packages/material-x/tests/. The key is first pressed on a button of the page, and five more keydown events reach the closed FAB. The numbers are the FAB's clicks.
+probe-fab-no-rule: the same without cancelKeyRepeats(fab) in useOpenPart.ts.
+
+## clean-chromium (anon 5897) exit 0
+ Test Files  1 passed (1)
+      Tests  244 passed (244)
+
+## clean-firefox (anon 7486) exit 0
+ Test Files  1 passed (1)
+      Tests  244 passed (244)
+
+## clean-webkit (anon 4726) exit 0
+ Test Files  1 passed (1)
+      Tests  244 passed (244)
+
+## rows-chromium (anon 7601) exit 0
+ Test Files  1 passed (1)
+      Tests  14 passed | 230 skipped (244)
+
+## rows-firefox (anon 7937) exit 0
+ Test Files  1 passed (1)
+      Tests  14 passed | 230 skipped (244)
+
+## rows-webkit (anon 8887) exit 0
+ Test Files  1 passed (1)
+      Tests  14 passed | 230 skipped (244)
+
+## item-enter-only-chromium (anon 9139) exit 1
+       × should give the item no click by a held Space that was first pressed on another element 358ms
+AssertionError: expected [ 1, true ] to deeply equal [ +0, true ]
+ Test Files  1 failed (1)
+      Tests  1 failed | 13 passed | 230 skipped (244)
+
+## item-enter-only-firefox (anon 7929) exit 1
+       × should give the item no click by a held Space that was first pressed on another element 456ms
+AssertionError: expected [ 1, true ] to deeply equal [ +0, true ]
+ Test Files  1 failed (1)
+      Tests  1 failed | 13 passed | 230 skipped (244)
+
+## item-enter-only-webkit (anon 9169) exit 1
+       × should give the item no click by a held Space that was first pressed on another element 361ms
+AssertionError: expected [ 1, true ] to deeply equal [ +0, true ]
+ Test Files  1 failed (1)
+      Tests  1 failed | 13 passed | 230 skipped (244)
+
+## item-space-only-chromium (anon 9753) exit 1
+       × should give the item one click for each hold of Enter 430ms
+       × should give the item one click by a held Enter when the page stops each keydown 254ms
+       × should give the item no click by a held Enter that was first pressed on another element 255ms
+AssertionError: expected [ 4, 8, true ] to deeply equal [ 1, 2, true ]
+AssertionError: expected "vi.fn()" to be called once, but got 4 times
+AssertionError: expected [ 3, true ] to deeply equal [ +0, true ]
+ Test Files  1 failed (1)
+      Tests  3 failed | 11 passed | 230 skipped (244)
+
+## item-space-only-firefox (anon 9747) exit 1
+       × should give the item one click for each hold of Enter 256ms
+       × should give the item one click by a held Enter when the page stops each keydown 157ms
+       × should give the item no click by a held Enter that was first pressed on another element 340ms
+AssertionError: expected [ 4, 8, true ] to deeply equal [ 1, 2, true ]
+AssertionError: expected "vi.fn()" to be called once, but got 4 times
+AssertionError: expected [ 3, true ] to deeply equal [ +0, true ]
+ Test Files  1 failed (1)
+      Tests  3 failed | 11 passed | 230 skipped (244)
+
+## item-space-only-webkit (anon 9466) exit 1
+       × should give the item one click for each hold of Enter 290ms
+       × should give the item one click by a held Enter when the page stops each keydown 147ms
+       × should give the item no click by a held Enter that was first pressed on another element 176ms
+AssertionError: expected [ 4, 8, true ] to deeply equal [ 1, 2, true ]
+AssertionError: expected "vi.fn()" to be called once, but got 4 times
+AssertionError: expected [ 3, true ] to deeply equal [ +0, true ]
+ Test Files  1 failed (1)
+      Tests  3 failed | 11 passed | 230 skipped (244)
+
+## item-no-keydown-chromium (anon 9524) exit 1
+       × should give the item no click by a held Space that was first pressed on another element 365ms
+AssertionError: expected [ 1, true ] to deeply equal [ +0, true ]
+ Test Files  1 failed (1)
+      Tests  1 failed | 13 passed | 230 skipped (244)
+
+## item-no-keydown-firefox (anon 9046) exit 1
+       × should give the item no click by a held Space that was first pressed on another element 483ms
+AssertionError: expected [ 1, true ] to deeply equal [ +0, true ]
+ Test Files  1 failed (1)
+      Tests  1 failed | 13 passed | 230 skipped (244)
+
+## item-no-keydown-webkit (anon 8216) exit 1
+       × should give the item no click by a held Space that was first pressed on another element 257ms
+AssertionError: expected [ 1, true ] to deeply equal [ +0, true ]
+ Test Files  1 failed (1)
+      Tests  1 failed | 13 passed | 230 skipped (244)
+
+## item-no-rule-chromium (anon 9889) exit 1
+       × should give the item one click for each hold of Enter 537ms
+       × should give the item one click by a held Enter when the page stops each keydown 258ms
+       × should give the item no click by a held Enter that was first pressed on another element 264ms
+       × should give the item no click by a held Space that was first pressed on another element 251ms
+AssertionError: expected [ 4, 8, true ] to deeply equal [ 1, 2, true ]
+AssertionError: expected "vi.fn()" to be called once, but got 4 times
+AssertionError: expected [ 3, true ] to deeply equal [ +0, true ]
+AssertionError: expected [ 1, true ] to deeply equal [ +0, true ]
+ Test Files  1 failed (1)
+      Tests  4 failed | 10 passed | 230 skipped (244)
+
+## item-no-rule-firefox (anon 10131) exit 1
+       × should give the item one click for each hold of Enter 739ms
+       × should give the item one click by a held Enter when the page stops each keydown 374ms
+       × should give the item no click by a held Enter that was first pressed on another element 713ms
+       × should give the item no click by a held Space that was first pressed on another element 664ms
+AssertionError: expected [ 4, 8, true ] to deeply equal [ 1, 2, true ]
+AssertionError: expected "vi.fn()" to be called once, but got 4 times
+AssertionError: expected [ 3, true ] to deeply equal [ +0, true ]
+AssertionError: expected [ 1, true ] to deeply equal [ +0, true ]
+ Test Files  1 failed (1)
+      Tests  4 failed | 10 passed | 230 skipped (244)
+
+## item-no-rule-webkit (anon 9636) exit 1
+       × should give the item one click for each hold of Enter 405ms
+       × should give the item one click by a held Enter when the page stops each keydown 203ms
+       × should give the item no click by a held Enter that was first pressed on another element 190ms
+       × should give the item no click by a held Space that was first pressed on another element 200ms
+AssertionError: expected [ 4, 8, true ] to deeply equal [ 1, 2, true ]
+AssertionError: expected "vi.fn()" to be called once, but got 4 times
+AssertionError: expected [ 3, true ] to deeply equal [ +0, true ]
+AssertionError: expected [ 1, true ] to deeply equal [ +0, true ]
+ Test Files  1 failed (1)
+      Tests  4 failed | 10 passed | 230 skipped (244)
+
+## probe
+chromium anon 8180 exit 0
+PROBE chromium | Enter first pressed on a button of the page, then the closed FAB | {"during":0,"released":0,"afterNewPress":1}
+PROBE chromium | Space first pressed on a button of the page, then the closed FAB | {"during":0,"released":0,"afterNewPress":1}
+firefox anon 8165 exit 0
+PROBE firefox | Enter first pressed on a button of the page, then the closed FAB | {"during":0,"released":0,"afterNewPress":1}
+PROBE firefox | Space first pressed on a button of the page, then the closed FAB | {"during":0,"released":0,"afterNewPress":1}
+webkit anon 6783 exit 0
+PROBE webkit | Enter first pressed on a button of the page, then the closed FAB | {"during":0,"released":0,"afterNewPress":1}
+PROBE webkit | Space first pressed on a button of the page, then the closed FAB | {"during":0,"released":0,"afterNewPress":1}
+
+## probe-fab-no-rule
+chromium anon 7285 exit 0
+PROBE chromium | Enter first pressed on a button of the page, then the closed FAB | {"during":5,"released":5,"afterNewPress":6}
+PROBE chromium | Space first pressed on a button of the page, then the closed FAB | {"during":0,"released":1,"afterNewPress":2}
+firefox anon 7380 exit 0
+PROBE firefox | Enter first pressed on a button of the page, then the closed FAB | {"during":5,"released":5,"afterNewPress":6}
+PROBE firefox | Space first pressed on a button of the page, then the closed FAB | {"during":0,"released":1,"afterNewPress":2}
+webkit anon 8224 exit 0
+PROBE webkit | Enter first pressed on a button of the page, then the closed FAB | {"during":5,"released":5,"afterNewPress":6}
+PROBE webkit | Space first pressed on a button of the page, then the closed FAB | {"during":0,"released":1,"afterNewPress":2}

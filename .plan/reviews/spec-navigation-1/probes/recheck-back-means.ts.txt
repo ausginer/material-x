@@ -1,0 +1,38 @@
+/**
+ * Is Chromium's Back to a section's start the engine's, or Playwright's or the site's? Two ways back, the site and a plain page.
+ * Run: node back-means.ts <packages/site> <dist>
+ */
+import { createRequire } from 'node:module';
+import { createServer } from 'node:http';
+import { pathToFileURL } from 'node:url';
+const root = process.argv[2]!;
+const pw = createRequire(root + '/package.json')('playwright');
+const { serveSite } = await import(pathToFileURL(root + '/tests/support/serve.ts').href);
+const s = await serveSite(process.argv[3]!);
+const plain = createServer((_, r) => { r.writeHead(200, { 'content-type': 'text/html' }).end('<!doctype html><title>plain</title><span id="page-start"></span><a class="s" href="#specs">Specs</a><p style="height:3000px">a</p><h2 id="specs">Specs</h2><p style="height:9000px">b</p><a class="to-top" style="position:fixed;bottom:0;right:0" href="#page-start">top</a>'); });
+await new Promise<void>((r) => plain.listen(0, '127.0.0.1', () => r()));
+const plainUrl = 'http://127.0.0.1:' + (plain.address() as any).port + '/';
+const y = (p: any) => p.evaluate(() => Math.round(scrollY) + location.hash);
+for (const [name, options] of [['chromium', { channel: 'chromium' }], ['chromium', {}], ['firefox', {}], ['webkit', {}]] as const) {
+  const b = await pw[name].launch(options);
+  console.log(name, b.version(), (options as any).channel ? 'new headless' : '');
+  for (const page of ['site', 'plain']) for (const start of ['', '#overview', '#specs']) for (const means of ['goBack', 'history.back()']) {
+    if (page === 'plain' && start === '#overview') continue;
+    const c = await b.newContext({ viewport: { width: 390, height: 844 } });
+    await c.route((u: URL) => u.hostname !== '127.0.0.1', (r: any) => r.abort());
+    const p = await c.newPage();
+    const url = page === 'site' ? s.url + 'material-x/spec/components/buttons/' : plainUrl;
+    await p.goto(url); if (page === 'site') await p.waitForFunction(() => customElements.get('mx-link-card') && !document.documentElement.hasAttribute('data-fonts'));
+    if (start) { if (page === 'site') await p.locator('.spec-tree > summary').click(); await p.locator((page === 'site' ? '.tree-sections a[href="' + start + '"]' : '.s')).click(); await p.waitForTimeout(500); }
+    const from = await y(p);
+    await p.mouse.move(150, 400); for (let i = 0; i < 5; i++) { await p.mouse.wheel(0, 300); await p.waitForTimeout(120); } await p.waitForTimeout(500);
+    const read = await y(p);
+    await p.locator(page === 'site' ? '.to-top a' : '.to-top').click(); await p.waitForTimeout(500);
+    if (means === 'goBack') await p.goBack({ waitUntil: 'commit' }); else await p.evaluate(() => history.back());
+    const times = []; for (const ms of [30, 200, 800]) { await p.waitForTimeout(ms); times.push(await y(p)); }
+    console.log(' ', page.padEnd(6), ('address ' + (start || 'without fragment')).padEnd(26), means.padEnd(15), 'from ' + from + ', read on to ' + read + ', Back ' + times.join(', '));
+    await c.close();
+  }
+  await b.close();
+}
+plain.close(); await s.close(); process.exit(0);

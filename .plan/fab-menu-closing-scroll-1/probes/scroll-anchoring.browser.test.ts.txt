@@ -1,0 +1,39 @@
+// #1318: the scroll position after an opening whose motion runs in its own time, with and without scroll anchoring.
+// Run it as packages/material-x/tests/fab-menu/<name>.browser.test.ts. It takes about two minutes.
+import { it } from 'vitest';
+import { nextFrame } from '../browser.ts';
+import { CORNER, SIX_LABELS, markup, open, render, setWindow } from './fab-menu.fixtures.ts';
+
+const CASES: Record<string, string> = { 'overflow-anchor: auto': '.items{overflow-anchor:auto !important}', 'the unit': '' };
+
+it('openings', async () => {
+  await setWindow(400, 260);
+  const ends: Record<string, number[]> = {};
+  for (let round = 0; round < 40; round++) for (const [name, css] of Object.entries(CASES)) for (const from of ['closed', 'closing']) {
+    const parts = await render(markup('size="large" style="' + CORNER + '"', SIX_LABELS));
+    const sheet = new CSSStyleSheet();
+    sheet.replaceSync(css);
+    const root = parts.menu.shadowRoot!;
+    root.adoptedStyleSheets = [...root.adoptedStyleSheets, sheet];
+    if (from === 'closing') {
+      await open(parts);
+      parts.fab.click();
+      await nextFrame();
+      await new Promise((r) => setTimeout(r, 200 + (round % 6) * 15));
+    }
+    parts.fab.click();
+    const end = performance.now() + 550;
+    // The reads make the loss more frequent.
+    while (performance.now() < end) {
+      await nextFrame();
+      parts.popover.getBoundingClientRect();
+      void parts.list.scrollTop;
+      void getComputedStyle(parts.buttons.at(-1)!).opacity;
+    }
+    (ends[name + ' | opening while ' + from] ??= []).push(Math.round(parts.list.scrollTop));
+  }
+  for (const [name, all] of Object.entries(ends)) {
+    const lost = all.filter((end) => end !== 232);
+    console.log('PROBE ' + name + ' | not at 232: ' + lost.length + ' of ' + all.length + ' | ' + lost.join(' '));
+  }
+}, 500000);

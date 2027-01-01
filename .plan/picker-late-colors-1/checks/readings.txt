@@ -1,0 +1,172 @@
+# The readings of #1345, made on 2026-12-31 and 2027-01-01 in Chromium with probes/rows.config.mts.txt and one build of
+# the site at 3761ac9fd, whose sources the unit doesn't change. Each heading has the label, the cases, the
+# environment, the name filter, the machine's `anon` in MB and its load average at the start. "base" is
+# picker.node.test.ts at 3761ac9fd. The number before a line says how often it was printed. In the first three
+# runs the reporter printed the log of failed rows only, so they show no "case late" line for a row that passed;
+# new-1500 was then run again with the verbose reporter, and only that run shows that the delay took effect.
+# The four rows "alone after" had a limit of 60 s in each run but the last, which has the final 90 s.
+
+## new-plain [cases: none; {}] anon 6166 load 26.12
+exit 0
+      1       Tests  93 passed (93)
+      1 case nothing for the rows
+
+## new-1500 [cases: late; {}] anon 6765 load 97.90
+exit 0
+      1       Tests  93 passed (93)
+      1 case late for the rows
+
+## base-1500 [cases: late,base; {}] anon 6404 load 12.08
+exit 1
+      1       Tests  10 failed | 83 passed (93)
+      1      × should have the seed's darker or lighter color in the line and the panel's in the gap, all around, in each state in Home's bar in the dark scheme
+      1      × should have the seed's darker or lighter color in the line and the panel's in the gap, all around, in each state in Home's bar in the light scheme
+      1      × should mark the page's seed alone after a reload when another seed was picked elsewhere, and pick the earlier one with one press
+      1      × should mark the page's seed alone after a reload when the starting seed was picked elsewhere, and pick the earlier one with one press
+      1      × should mark the page's seed alone after a step back when another seed was picked elsewhere, and pick the earlier one with one press
+      1      × should mark the page's seed alone after a step back when the starting seed was picked elsewhere, and pick the earlier one with one press
+      1      × should request neither the picker's script nor the schemes on load and on a press on Dark, and then both on the first pick, of a seed
+      1      × should request neither the picker's script nor the schemes on load and on a press on Dark, and then both on the first pick, of a variant
+      1      × should show a change in the bar in the popover and in the page's colors
+      1      × should take a seed pressed before its elements upgrade as a pick, and mark no other from the press on
+      2 AssertionError: expected [ …(4) ] to deeply equal []
+      2 AssertionError: expected null to be '{"version":"2c2a76a6d0ae","seed":"blu…' // Object.is equality
+      3 AssertionError: expected { Object (primary, surface-tint, ...) } to deeply equal { Object (primary, surface-tint, ...) }
+      1 AssertionError: expected { Object (primary, surface-tint, ...) } to deeply equal { primary: 'rgb(138, 220, 0)', …(48) }
+      6 Caused by: Error: Matcher did not succeed in time.
+      1 case late,base for the rows
+     10 case late: 1500 ms, schemes.json
+
+## new-1500 [cases: late; {}] anon 4027 load 10.35
+exit 0
+      1       Tests  93 passed (93)
+      1 case late for the rows
+     72 case late: 1500 ms, schemes.json
+passed, with its time:
+should show a change in the bar in the popover and in the page's colors 2353ms
+should take a seed pressed before its elements upgrade as a pick, and mark no other from the press on 2664ms
+should mark the page's seed alone after a step back when another seed was picked elsewhere, and pick the earlier one with one press 7009ms
+should mark the page's seed alone after a step back when the starting seed was picked elsewhere, and pick the earlier one with one press 7305ms
+should mark the page's seed alone after a reload when another seed was picked elsewhere, and pick the earlier one with one press 7227ms
+should mark the page's seed alone after a reload when the starting seed was picked elsewhere, and pick the earlier one with one press 7246ms
+should show the page's selection and scheme when another tab stores its own while Home loads with a stored theme, keep the theme on a press on Dark, and pick that tab's seed with one press 3357ms
+should show the page's selection and scheme when another tab stores its own while Home loads with no stored theme, keep the theme on a press on Dark, and pick that tab's seed with one press 3369ms
+should request neither the picker's script nor the schemes on load and on a press on Dark, and then both on the first pick, of a seed 3266ms
+should request neither the picker's script nor the schemes on load and on a press on Dark, and then both on the first pick, of a variant 3447ms
+should have the seed's darker or lighter color in the line and the panel's in the gap, all around, in each state in Home's bar in the light scheme 9932ms
+should have the seed's darker or lighter color in the line and the panel's in the gap, all around, in each state in the popover in the light scheme 12299ms
+should have the seed's darker or lighter color in the line and the panel's in the gap, all around, in each state in Home's bar in the dark scheme 9313ms
+should have the seed's darker or lighter color in the line and the panel's in the gap, all around, in each state in the popover in the dark scheme 8889ms
+should keep the boxes of the swatches of Home's bar at 48px and 56px apart 463ms
+should keep the boxes of the swatches of the popover at 48px and 56px apart 2162ms
+
+## new-10000-ten [cases: late; {"LATE":"10000"}; -t #1261: the line and the gap|alone after|first pick, of a|another tab|change in the bar in the popover|seed pressed before its elements upgrade] anon 8565 load 14.69
+exit 0
+      1       Tests  16 passed | 77 skipped (93)
+      1 case late for the rows
+     23 case late: 10000 ms, schemes.json
+passed, with its time:
+should show a change in the bar in the popover and in the page's colors 10946ms
+should take a seed pressed before its elements upgrade as a pick, and mark no other from the press on 11339ms
+should mark the page's seed alone after a step back when another seed was picked elsewhere, and pick the earlier one with one press 33934ms
+should mark the page's seed alone after a step back when the starting seed was picked elsewhere, and pick the earlier one with one press 33396ms
+should mark the page's seed alone after a reload when another seed was picked elsewhere, and pick the earlier one with one press 33832ms
+should mark the page's seed alone after a reload when the starting seed was picked elsewhere, and pick the earlier one with one press 33337ms
+should show the page's selection and scheme when another tab stores its own while Home loads with a stored theme, keep the theme on a press on Dark, and pick that tab's seed with one press 12117ms
+should show the page's selection and scheme when another tab stores its own while Home loads with no stored theme, keep the theme on a press on Dark, and pick that tab's seed with one press 12852ms
+should request neither the picker's script nor the schemes on load and on a press on Dark, and then both on the first pick, of a seed 12197ms
+should request neither the picker's script nor the schemes on load and on a press on Dark, and then both on the first pick, of a variant 15557ms
+should have the seed's darker or lighter color in the line and the panel's in the gap, all around, in each state in Home's bar in the light scheme 31459ms
+should have the seed's darker or lighter color in the line and the panel's in the gap, all around, in each state in the popover in the light scheme 40384ms
+should have the seed's darker or lighter color in the line and the panel's in the gap, all around, in each state in Home's bar in the dark scheme 38591ms
+should have the seed's darker or lighter color in the line and the panel's in the gap, all around, in each state in the popover in the dark scheme 40835ms
+should keep the boxes of the swatches of Home's bar at 48px and 56px apart 2470ms
+should keep the boxes of the swatches of the popover at 48px and 56px apart 12226ms
+
+## blue [cases: blue; {}; -t another tab] anon 7072 load 51.52
+exit 1
+      1       Tests  2 failed | 91 skipped (93)
+      1  × |rows| tests/rows/picker.node.test.ts:1959 > PK12: Home's bar > should show the page's selection and scheme when another tab stores its own while Home loads with a stored theme, keep the theme on a press on Dark, and pick that tab's seed with one press
+      1  × |rows| tests/rows/picker.node.test.ts:1959 > PK12: Home's bar > should show the page's selection and scheme when another tab stores its own while Home loads with no stored theme, keep the theme on a press on Dark, and pick that tab's seed with one press
+      2 AssertionError: expected { Object (primary, surface-tint, ...) } to deeply equal { Object (primary, surface-tint, ...) }
+      2 Caused by: Error: Matcher did not succeed in time.
+      1 case blue for the rows
+passed, with its time:
+
+## nolimit-1500 [cases: late,nolimit; {}; -t #1261: the line and the gap|alone after|first pick, of a|another tab|change in the bar in the popover|seed pressed before its elements upgrade] anon 7836 load 56.38
+exit 1
+      1       Tests  10 failed | 6 passed | 77 skipped (93)
+      1  × |rows| tests/rows/picker.node.test.ts:1413 > PK12: Home's bar > should show a change in the bar in the popover and in the page's colors
+      1  × |rows| tests/rows/picker.node.test.ts:1688 > PK12: Home's bar > should take a seed pressed before its elements upgrade as a pick, and mark no other from the press on
+      1  × |rows| tests/rows/picker.node.test.ts:1809 > PK12: Home's bar > should mark the page's seed alone after a reload when another seed was picked elsewhere, and pick the earlier one with one press
+      1  × |rows| tests/rows/picker.node.test.ts:1809 > PK12: Home's bar > should mark the page's seed alone after a reload when the starting seed was picked elsewhere, and pick the earlier one with one press
+      1  × |rows| tests/rows/picker.node.test.ts:1809 > PK12: Home's bar > should mark the page's seed alone after a step back when another seed was picked elsewhere, and pick the earlier one with one press
+      1  × |rows| tests/rows/picker.node.test.ts:1809 > PK12: Home's bar > should mark the page's seed alone after a step back when the starting seed was picked elsewhere, and pick the earlier one with one press
+      1  × |rows| tests/rows/picker.node.test.ts:1959 > PK12: Home's bar > should show the page's selection and scheme when another tab stores its own while Home loads with a stored theme, keep the theme on a press on Dark, and pick that tab's seed with one press
+      1  × |rows| tests/rows/picker.node.test.ts:1959 > PK12: Home's bar > should show the page's selection and scheme when another tab stores its own while Home loads with no stored theme, keep the theme on a press on Dark, and pick that tab's seed with one press
+      1  × |rows| tests/rows/picker.node.test.ts:2025 > HM9: the recolor bar loads nothing before its first pick > should request neither the picker's script nor the schemes on load and on a press on Dark, and then both on the first pick, of a seed
+      1  × |rows| tests/rows/picker.node.test.ts:2025 > HM9: the recolor bar loads nothing before its first pick > should request neither the picker's script nor the schemes on load and on a press on Dark, and then both on the first pick, of a variant
+      1 AssertionError: expected null to be '{"version":"2c2a76a6d0ae","seed":"blu…' // Object.is equality
+      5 AssertionError: expected { Object (primary, surface-tint, ...) } to deeply equal { Object (primary, surface-tint, ...) }
+      1 AssertionError: expected { Object (primary, surface-tint, ...) } to deeply equal { primary: 'rgb(138, 220, 0)', …(48) }
+      7 Caused by: Error: Matcher did not succeed in time.
+      1 case late,nolimit for the rows
+     15 case late: 1500 ms, schemes.json
+passed, with its time:
+should have the seed's darker or lighter color in the line and the panel's in the gap, all around, in each state in Home's bar in the light scheme 43869ms
+should have the seed's darker or lighter color in the line and the panel's in the gap, all around, in each state in the popover in the light scheme 46263ms
+should have the seed's darker or lighter color in the line and the panel's in the gap, all around, in each state in Home's bar in the dark scheme 44875ms
+should have the seed's darker or lighter color in the line and the panel's in the gap, all around, in each state in the popover in the dark scheme 41112ms
+should keep the boxes of the swatches of Home's bar at 48px and 56px apart 2410ms
+should keep the boxes of the swatches of the popover at 48px and 56px apart 4343ms
+
+## nowait-10000 [cases: late,nowait; {"LATE":"10000"}; -t #1261: the line and the gap] anon 9137 load 69.59
+exit 1
+      1       Tests  2 failed | 4 passed | 87 skipped (93)
+      1  × |rows| tests/rows/picker.node.test.ts:2393 > #1261: the line and the gap of each swatch > should have the seed's darker or lighter color in the line and the panel's in the gap, all around, in each state in Home's bar in the dark scheme
+      1  × |rows| tests/rows/picker.node.test.ts:2393 > #1261: the line and the gap of each swatch > should have the seed's darker or lighter color in the line and the panel's in the gap, all around, in each state in Home's bar in the light scheme
+      1 AssertionError: expected [ …(2) ] to deeply equal []
+      1 AssertionError: expected [ …(4) ] to deeply equal []
+      1 case late,nowait for the rows
+      5 case late: 10000 ms, schemes.json
+passed, with its time:
+should have the seed's darker or lighter color in the line and the panel's in the gap, all around, in each state in the popover in the light scheme 47915ms
+should have the seed's darker or lighter color in the line and the panel's in the gap, all around, in each state in the popover in the dark scheme 52645ms
+should keep the boxes of the swatches of Home's bar at 48px and 56px apart 1953ms
+should keep the boxes of the swatches of the popover at 48px and 56px apart 13108ms
+
+## new-10000-all [cases: late,all; {"LATE":"10000"}] anon 10462 load 72.47
+exit 0
+      1       Tests  93 passed (93)
+      1 case late,all for the rows
+     72 case late: 10000 ms, _astro/picker.rV5ZpbsD.js
+     72 case late: 10000 ms, schemes.json
+passed, with its time:
+should show a change in the bar in the popover and in the page's colors 17355ms
+should take a seed pressed before its elements upgrade as a pick, and mark no other from the press on 14474ms
+should mark the page's seed alone after a step back when another seed was picked elsewhere, and pick the earlier one with one press 49758ms
+should mark the page's seed alone after a step back when the starting seed was picked elsewhere, and pick the earlier one with one press 46078ms
+should mark the page's seed alone after a reload when another seed was picked elsewhere, and pick the earlier one with one press 42255ms
+should mark the page's seed alone after a reload when the starting seed was picked elsewhere, and pick the earlier one with one press 41787ms
+should show the page's selection and scheme when another tab stores its own while Home loads with a stored theme, keep the theme on a press on Dark, and pick that tab's seed with one press 15545ms
+should show the page's selection and scheme when another tab stores its own while Home loads with no stored theme, keep the theme on a press on Dark, and pick that tab's seed with one press 17056ms
+should request neither the picker's script nor the schemes on load and on a press on Dark, and then both on the first pick, of a seed 13968ms
+should request neither the picker's script nor the schemes on load and on a press on Dark, and then both on the first pick, of a variant 14918ms
+should have the seed's darker or lighter color in the line and the panel's in the gap, all around, in each state in Home's bar in the light scheme 47421ms
+should have the seed's darker or lighter color in the line and the panel's in the gap, all around, in each state in the popover in the light scheme 38048ms
+should have the seed's darker or lighter color in the line and the panel's in the gap, all around, in each state in Home's bar in the dark scheme 40558ms
+should have the seed's darker or lighter color in the line and the panel's in the gap, all around, in each state in the popover in the dark scheme 34981ms
+should keep the boxes of the swatches of Home's bar at 48px and 56px apart 4699ms
+should keep the boxes of the swatches of the popover at 48px and 56px apart 14956ms
+
+## alone-10000-all [cases: late,all; {"LATE":"10000"}; -t alone after] anon 8334 load 67.80
+exit 0
+      1       Tests  4 passed | 89 skipped (93)
+      1 case late,all for the rows
+     12 case late: 10000 ms, _astro/picker.rV5ZpbsD.js
+     12 case late: 10000 ms, schemes.json
+passed, with its time:
+should mark the page's seed alone after a step back when another seed was picked elsewhere, and pick the earlier one with one press 51974ms
+should mark the page's seed alone after a step back when the starting seed was picked elsewhere, and pick the earlier one with one press 47167ms
+should mark the page's seed alone after a reload when another seed was picked elsewhere, and pick the earlier one with one press 56348ms
+should mark the page's seed alone after a reload when the starting seed was picked elsewhere, and pick the earlier one with one press 46680ms

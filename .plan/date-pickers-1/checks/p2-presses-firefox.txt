@@ -1,0 +1,55 @@
+# firefox 159.0
+412x780, mouse on .input: MODAL, December 2026, inputmode none, value null, text ""; focus mx-modal-date-picker.dialog > div.day[Friday, December 25, 2026]
+  Escape: closed, inputmode none, value null, text ""; focus mx-icon-button.toggle[Choose a date] > button.host[Choose a date]
+412x780, mouse on .label: MODAL, December 2026, inputmode none, value null, text ""; focus mx-modal-date-picker.dialog > div.day[Friday, December 25, 2026]
+  Escape: closed, inputmode none, value null, text ""; focus mx-icon-button.toggle[Choose a date] > button.host[Choose a date]
+412x780, mouse on .toggle: MODAL, December 2026, inputmode none, value null, text ""; focus mx-modal-date-picker.dialog > div.day[Friday, December 25, 2026]
+  Escape: closed, inputmode none, value null, text ""; focus mx-icon-button.toggle[Choose a date] > button.host[Choose a date]
+412x780, touch on .input: MODAL, December 2026, inputmode none, value null, text ""; focus mx-modal-date-picker.dialog > div.day[Friday, December 25, 2026]
+  Escape: closed, inputmode none, value null, text ""; focus mx-icon-button.toggle[Choose a date] > button.host[Choose a date]
+412x780, touch on .label: MODAL, December 2026, inputmode none, value null, text ""; focus mx-modal-date-picker.dialog > div.day[Friday, December 25, 2026]
+  Escape: closed, inputmode none, value null, text ""; focus mx-icon-button.toggle[Choose a date] > button.host[Choose a date]
+412x780, touch on .toggle: MODAL, December 2026, inputmode none, value null, text ""; focus mx-modal-date-picker.dialog > div.day[Friday, December 25, 2026]
+  Escape: closed, inputmode none, value null, text ""; focus mx-icon-button.toggle[Choose a date] > button.host[Choose a date]
+412x780, the cancel action: closed, inputmode none, value null, text ""; focus mx-icon-button.toggle[Choose a date] > button.host[Choose a date]
+  a day and OK: closed, inputmode none, value 2026-12-01, text "12/01/2026"; focus mx-icon-button.toggle[Choose a date] > button.host[Choose a date]; events change
+  a press outside: closed, inputmode none, value 2026-12-01, text "12/01/2026"; focus mx-icon-button.toggle[Choose a date] > button.host[Choose a date]
+  typed 12/3, opened and dismissed: closed, inputmode none, value null, text "12/3"; focus mx-icon-button.toggle[Choose a date] > button.host[Choose a date]; events change,input,input,input,input,change
+  focus by script: closed, inputmode none, value null, text "12/3"; focus input.input.txt
+900x700, mouse on .input: DOCKED, December 2026, inputmode null, value null, text ""; focus input.input.txt
+  Escape: closed, inputmode null, value null, text ""; focus input.input.txt
+900x700, mouse on .label: DOCKED, December 2026, inputmode null, value null, text ""; focus input.input.txt
+  Escape: closed, inputmode null, value null, text ""; focus input.input.txt
+900x700, mouse on .toggle: DOCKED, December 2026, inputmode null, value null, text ""; focus div.day[Friday, December 25, 2026]
+  Escape: closed, inputmode null, value null, text ""; focus mx-icon-button.toggle[Choose a date] > button.host[Choose a date]
+900x700, touch on .input: closed, inputmode null, value null, text ""; focus input.input.txt
+  Escape: closed, inputmode null, value null, text ""; focus input.input.txt
+900x700, touch on .label: closed, inputmode null, value null, text ""; focus input.input.txt
+  Escape: closed, inputmode null, value null, text ""; focus input.input.txt
+900x700, touch on .toggle: DOCKED, December 2026, inputmode null, value null, text ""; focus div.day[Friday, December 25, 2026]
+  Escape: closed, inputmode null, value null, text ""; focus mx-icon-button.toggle[Choose a date] > button.host[Choose a date]
+900x700, the cancel action: closed, inputmode null, value null, text ""; focus mx-icon-button.toggle[Choose a date] > button.host[Choose a date]
+  a day and OK: closed, inputmode null, value 2026-12-01, text "12/01/2026"; focus mx-icon-button.toggle[Choose a date] > button.host[Choose a date]; events change
+  a press outside: closed, inputmode null, value 2026-12-01, text "12/01/2026"; focus body.sb-main-padded.sb-show-main
+  typed 12/3, opened and dismissed: closed, inputmode null, value null, text "12/3"; focus mx-icon-button.toggle[Choose a date] > button.host[Choose a date]; events change,input,input,input,input,change
+  focus by script: closed, inputmode null, value null, text "12/3"; focus input.input.txt
+871x361, mouse on .input: MODAL, December 2026, inputmode none, value null, text ""; focus mx-modal-date-picker.dialog > div.day[Friday, December 25, 2026]
+  Escape: closed, inputmode none, value null, text ""; focus mx-icon-button.toggle[Choose a date] > button.host[Choose a date]
+871x361, mouse on .label: MODAL, December 2026, inputmode none, value null, text ""; focus mx-modal-date-picker.dialog > div.day[Friday, December 25, 2026]
+  Escape: closed, inputmode none, value null, text ""; focus mx-icon-button.toggle[Choose a date] > button.host[Choose a date]
+871x361, mouse on .toggle: MODAL, December 2026, inputmode none, value null, text ""; focus mx-modal-date-picker.dialog > div.day[Friday, December 25, 2026]
+  Escape: closed, inputmode none, value null, text ""; focus mx-icon-button.toggle[Choose a date] > button.host[Choose a date]
+871x361, touch on .input: MODAL, December 2026, inputmode none, value null, text ""; focus mx-modal-date-picker.dialog > div.day[Friday, December 25, 2026]
+  Escape: closed, inputmode none, value null, text ""; focus mx-icon-button.toggle[Choose a date] > button.host[Choose a date]
+871x361, touch on .label: MODAL, December 2026, inputmode none, value null, text ""; focus mx-modal-date-picker.dialog > div.day[Friday, December 25, 2026]
+  Escape: closed, inputmode none, value null, text ""; focus mx-icon-button.toggle[Choose a date] > button.host[Choose a date]
+871x361, touch on .toggle: MODAL, December 2026, inputmode none, value null, text ""; focus mx-modal-date-picker.dialog > div.day[Friday, December 25, 2026]
+  Escape: closed, inputmode none, value null, text ""; focus mx-icon-button.toggle[Choose a date] > button.host[Choose a date]
+871x361, the cancel action: closed, inputmode none, value null, text ""; focus mx-icon-button.toggle[Choose a date] > button.host[Choose a date]
+  a day and OK: closed, inputmode none, value 2026-12-01, text "12/01/2026"; focus mx-icon-button.toggle[Choose a date] > button.host[Choose a date]; events change
+  a press outside: closed, inputmode none, value 2026-12-01, text "12/01/2026"; focus mx-icon-button.toggle[Choose a date] > button.host[Choose a date]
+  typed 12/3, opened and dismissed: closed, inputmode none, value null, text "12/3"; focus mx-icon-button.toggle[Choose a date] > button.host[Choose a date]; events change,input,input,input,input,change
+  focus by script: closed, inputmode none, value null, text "12/3"; focus input.input.txt
+900x700, icon, then a touch on the field: closed, inputmode null, value null, text ""; focus input.input.txt
+  then a touch on the icon: DOCKED, December 2026, inputmode null, value null, text ""; focus div.day[Friday, December 25, 2026]
+  and a second one: closed, inputmode null, value null, text ""; focus mx-icon-button.toggle[Choose a date] > button.host[Choose a date]
