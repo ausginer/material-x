@@ -1,6 +1,8 @@
 # The group of seeds as the site's own element
 
-**Status: planned 2026-12-30 by the architect, on the coordinator's task for #1265, on `repo/site-own-elements-1` from `origin/main` at `cef71505a`.** The decision is [`repo:RD-285`](../decisions/RD-285.md). Nothing is implemented. No question is open for the owner.
+**Status: amended 2027-01-01 by the architect, on the owner's answer after his look at #1342. [_After the owner's look_](#after-the-owners-look-2027-01-01) is the plan in force, and says which parts above it still hold. The amendment isn't implemented.**
+
+**First planned 2026-12-30 by the architect, on the coordinator's task for #1265, on `repo/site-own-elements-1` from `origin/main` at `cef71505a`.** The decision is [`repo:RD-285`](../decisions/RD-285.md). Nothing was implemented then. No question is open for the owner.
 
 **The unit starts after #1261 merges,** because #1261 changes the same swatches and files. First merge `main` into this branch. The unit closes #1265 and #1279.
 
@@ -79,3 +81,74 @@ The rows run on the built site. Every row that reads the picker or the bar today
 - **Home's bar at each width** ([output](checks/bar-widths.txt), [probe](probes/bar-widths.ts)), for #1278, in the three engines.
 
 **Not read:** a build of the site with the element in it, a screen reader, Safari itself, and #1261's drawing, which isn't implemented yet.
+
+## After the owner's look (2027-01-01)
+
+The unit was built and proven as planned above, with the group's parts as its children. The owner doesn't accept that. `site-seeds` gets a shadow root of its own, with its styles in it. [`repo:RD-285`](../decisions/RD-285.md) properties 3 and 5 state it, and property 3 holds for every later element of the site.
+
+**What still holds from above:** what the unit delivers, that a visitor sees and hears no change, SE-1 and SE-2, the two issues, and that the element writes no attribute on itself or its children as it upgrades. _The approach_, its table of questions, the rows SE-3 to SE-5 and the two readings are replaced here.
+
+### The approach now
+
+**Astro writes the labels into a `<template>` in `site-seeds`,** with their radios, names and colors. The element makes its root from that template, and adopts its own style sheet. The snapshot then serializes the root into Home with no change to the snapshot.
+
+**On Home, the element keeps the root that the HTML gave it.** In the popover, whose content is a copy of an inert template, no root exists yet, and the element makes one with core's `useShadowDOM`.
+
+**Why this one:** each question that spoke against a root has an answer, read in Chromium, Firefox and WebKit ([output](checks/own-root.txt), [probe](probes/own-root.ts)).
+
+| Question | Answer |
+| --- | --- |
+| A pick before the upgrade (`RD-184`) | The radio is the same node after the upgrade. It stays chosen and keeps the focus. A press held over the upgrade picks its seed, and a swatch that turns goes on |
+| The first frame (`RD-182`) | Home's inline script finds the radio in the element's root before the upgrade. The bar's picture is the same before and after the upgrade |
+| The native `change` | It ends at the root. The element sends a `change` of its own, one for each pick |
+| Each project's colors and shape | The theme's colors, and the shape with its size and turn, inherit into the root. Each swatch's color is in the markup, as now |
+| The snapshot (`RD-143`) | It accepts the page. The `<template>` stays in the page's HTML, because the snapshot refuses a page whose script removes it |
+| The names and roles | They are the same as without a root |
+
+**The other way, a new root over the one from the HTML, changes what a visitor meets.** With the chosen radio carried over, a press held over the upgrade is still lost in the three engines. `RD-285` has the other rejected options.
+
+### What the implementer has to settle now
+
+- **The styles that the serialized root brings.** The snapshot writes the adopted sheet into the root as a `<style>`, in which the state `keyed` is the snapshot's marker. The upgraded element needs the sheet itself. No style may change in between, so that nothing moves at the upgrade.
+- **Home without a serialized root,** as on the development server and in a build with `MX_SNAPSHOT=off`. The inline script finds no root there. If it marks nothing, Home's entry takes Green for the visitor's pick and replaces the stored theme. In the probe, the script marked the radio in the `<template>`, and the element's copy had the mark.
+- **`controls.styles.css`** keeps the rules of the other controls, and loses the group's. The rule of `home.styles.css` that gives `site-seeds` a line of its own stays, because it places the element.
+- **The check of the icons** reads the icon `check` in the pages that Astro wrote. The icon is one template deeper now.
+- **The two names of the radios,** `seed` and `bar-seed`, aren't needed, because radios in two roots are two groups. One name is enough.
+- **The rows that look into the group from the page,** with `document.querySelector`, have to look into its root. Their expected values stay. Playwright's locators find the parts as before.
+- **`tests/support/snapshot.ts`** and its exception for the site's own elements stay, if PL-6 still needs it.
+
+### The rows now
+
+The rule from above holds: a selector may change, and an expected value may not. SE-1 and SE-2 are as above.
+
+| Row | Property | Witness: the row fails with |
+| --- | --- | --- |
+| SE-3, PK12's row on an early press | `RD-184` property 1 | an element that attaches a new root at the upgrade and carries nothing over |
+| SE-4, PK12's rows on the bar and the popover | each group on Home shows a choice that is made in the other | an element that sends no `change` |
+| SE-5, PK10's rows on the ring | the ring after an arrow key, and none after a press or a reopening. WebKit alone shows the first | the element without its note of an arrow key; the note kept at a reopening |
+| SE-6, new | `RD-285` property 3: a press on a swatch of the bar that begins before the upgrade and ends after it picks that seed | an element that attaches a new root at the upgrade and carries the chosen radio over |
+| SE-7, new | `RD-285` property 3: a rule of the page that names the group's labels, radios and shapes changes nothing in how the swatches are drawn, in the bar before and after the upgrade, and in the popover | the labels as the element's children |
+| SE-8, new | `RD-285` property 5: on Home as Astro wrote it, without the snapshot, a stored seed is shown in the bar and stays stored | an inline script that looks for the radio in the root alone |
+
+**Two readings that aren't rows,** in the unit's report:
+
+- **The look:** the pictures of [`probes/look.ts`](probes/look.ts), before the unit and after it. They are equal, byte for byte, in Chromium, and the feature proof repeats them in the three engines.
+- **The HTML:** outside the group, the built pages differ in the names of the script and style files alone. The report gives Home's size in Brotli before and after.
+
+### The order of work now
+
+1. Merge `main`, which has changed Home's rows on the bar (#1335).
+2. SE-6 and SE-8, on the code as it is. Both pass there.
+3. The root, its styles and Home's inline script, with the other rows.
+4. The two readings, the unit's report, `RD-285`'s status, and the title and the description of #1342, which still say that the element has no shadow root.
+
+**Size:** medium. A new feature proof follows, because the acceptance at `0c07558e1` was for the group without a root.
+
+### The issues
+
+- **#1279** doesn't change. Its property is about the shapes that the picker brings into the page, and they stay in the page.
+- **#1265** isn't a finding, and its description still holds.
+
+### Not read
+
+A build of the site with the root in it, the real icon element inside the root, a screen reader, and Safari itself.
