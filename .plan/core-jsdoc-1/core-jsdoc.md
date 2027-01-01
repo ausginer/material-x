@@ -321,6 +321,8 @@ The [feature proof](../reviews/core-jsdoc-1/feature-proof-claude.md) of `40d3427
 | `reviewer-6` | Both sentences say that the function tells the hook to choose the tab stop again |
 | `reviewer-7` | The pull request's description names the site's expression and its fixture |
 
+On the repaired text, core's build is equal to the one from `123f97c75` without comments, the examples type-check, and the [hover](checks/hover.txt) gives each text whole. The site builds from an empty content store. No example changed, so the probe didn't run again.
+
 ## An observation outside the unit
 
 `useCheckable` says that it wires the host's `checked` to the target. For a target that isn't an `<input>`, the code follows the host's `aria-checked` instead, and `checked` does nothing. No package calls the function. Its text and its code stay as they are here, because which of the two is wrong is a question of behavior.
