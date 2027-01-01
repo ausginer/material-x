@@ -20,8 +20,13 @@ export type ScrollingCallbacks = Readonly<{
 }>;
 
 export type Scrolling = Readonly<{
-  /** Draws a choice that isn't the user's scrolling. Reports nothing. */
-  show(rows: Rows, index: number): void;
+  /**
+   * Draws a choice that isn't the user's scrolling. Reports nothing.
+   *
+   * @param isKept - Whether the choice is the same one as before, in another
+   *   list. The user's movement then goes on, and otherwise it ends.
+   */
+  show(rows: Rows, index: number, isKept: boolean): void;
   /** Goes `delta` rows further for the user, up to the end of the list. */
   move(delta: number): void;
   /** Goes to the row at `index` for the user. */
@@ -129,8 +134,10 @@ export function useScrolling(
   // How many places there are, and the index that the first one has.
   let places = 1;
   let base = 0;
-  // The place in the middle, and the one where the last movement ended.
+  // The place in the middle, the one of the chosen row, which is ahead of it on
+  // the field's own way, and the one where the last movement ended.
   let middle = 0;
+  let chosen = 0;
   let rested = 0;
   // The place that the field scrolls to by itself, or null while a scroll is
   // the user's, and how near to it the scroll position has come.
@@ -167,10 +174,12 @@ export function useScrolling(
 
   const indexAt = (place: number) =>
     rows.isLooping ? modulo(base + place, rows.count) : base + place;
+  /** Whether the list has a row at a place, which the container can lack. */
+  const hasRow = (place: number) =>
+    rows.isLooping || (base + place >= 0 && base + place < rows.count);
   const { reach, rowHeight, placeOf, draw, redraw } = createCells(
     scroller,
-    (place) =>
-      place < 0 || place >= places ? null : rows.text(indexAt(place)),
+    (place) => (hasRow(place) ? rows.text(indexAt(place)) : null),
   );
   const hasPosition = () => isPlaced && scroller.clientHeight > 0;
   // `?? 1` may be removed once `currentCSSZoom` is widely available. WebKit
@@ -179,11 +188,16 @@ export function useScrolling(
     currentCSSZoom ?? 1;
   // The ratio alone tells of the page's own zoom.
   const readZoom = () => readCSSZoom() * devicePixelRatio;
-  /** The place at a distance from the middle of the scroll container. */
-  const placeAt = (distance: number) =>
+  /**
+   * The first place that has a row. It isn't the container's first one when the
+   * list lost rows at its start during a movement.
+   */
+  const firstPlace = () => (rows.isLooping ? 0 : Math.max(0, -base));
+  /** The place that is nearest to the middle of the scroll container. */
+  const reachedPlace = () =>
     clamp(
-      Math.round((scroller.scrollTop + distance) / rowHeight()),
-      0,
+      Math.round(scroller.scrollTop / rowHeight()),
+      firstPlace(),
       places - 1,
     );
   const distanceTo = (place: number) =>
@@ -192,7 +206,18 @@ export function useScrolling(
     scroller.scrollTo({ top: place * rowHeight(), behavior });
   };
 
-  const take = (next: number) => {
+  /**
+   * Whether the user's movement goes on: a finger is down, the field is on its
+   * own way, or it hasn't stood still for long enough.
+   */
+  const isMoving = () =>
+    isTouched || destination !== null || rest !== undefined;
+
+  /** Chooses the row at a place for the user. */
+  const take = (at: number) => {
+    const next = indexAt(at);
+    chosen = at;
+
     if (next !== index) {
       index = next;
       isMoved = true;
@@ -206,25 +231,38 @@ export function useScrolling(
     }
   };
 
+  /** How many places a field at rest has for its list. */
+  const countPlaces = () =>
+    rows.isLooping ? MAX_PLACES : Math.min(rows.count, MAX_PLACES);
+  /** Gives the row at the index `start` the first place. */
+  const setBase = (start: number) => {
+    base = start;
+    places = rows.isLooping
+      ? MAX_PLACES
+      : Math.min(rows.count - base, MAX_PLACES);
+    scroller.style.setProperty('--_places', String(places));
+  };
   /**
    * Draws the rows around the one at an index, whose place is as far from both
    * ends of the container as the list allows. It needs no box, so a field that
    * is prerendered in a hidden part of a page has its rows too.
    */
   const lay = (at: number) => {
-    const half = MAX_PLACES / 2;
-    places = rows.isLooping ? MAX_PLACES : Math.min(rows.count, MAX_PLACES);
-    base = rows.isLooping
-      ? at - half
-      : clamp(at - half, 0, rows.count - places);
+    const start = at - MAX_PLACES / 2;
+    setBase(
+      rows.isLooping ? start : clamp(start, 0, rows.count - countPlaces()),
+    );
     middle = at - base;
+    chosen = middle;
 
-    scroller.style.setProperty('--_places', String(places));
     scroller.style.setProperty('--_middle', String(middle));
     redraw(middle);
   };
-  /** Puts the row at an index in the middle at once. */
-  const place = (at: number) => {
+  /**
+   * Puts the row at an index in the middle at once, or `part` of a row before
+   * the middle.
+   */
+  const place = (at: number, part = 0) => {
     lay(at);
     rested = middle;
     destination = null;
@@ -233,7 +271,7 @@ export function useScrolling(
     zoom = readZoom();
     isPlaced = true;
     clearTimeout(rest);
-    scrollTo(middle, 'instant');
+    scrollTo(middle + part, 'instant');
     top = scroller.scrollTop;
   };
   /**
@@ -291,7 +329,7 @@ export function useScrolling(
   const travel = (next: number) => {
     if (hold === 'until-rest') {
       // The older scroll would take a smooth one along.
-      take(indexAt(next));
+      take(next);
       present();
       return;
     }
@@ -301,7 +339,7 @@ export function useScrolling(
     nearest = distanceTo(next);
     turn = undefined;
     step = undefined;
-    take(indexAt(next));
+    take(next);
 
     // A listener can write another choice, which the field then shows.
     if (destination === next) {
@@ -332,7 +370,7 @@ export function useScrolling(
    * can drop the glide of such a notch.
    */
   const aim = (isStill: boolean) => {
-    const closest = placeAt(0);
+    const closest = reachedPlace();
 
     if (!turn) {
       return closest;
@@ -350,21 +388,25 @@ export function useScrolling(
           ? Math.ceil((Math.max(asked, scroller.scrollTop) - 1) / rowHeight())
           : Math.floor((Math.min(asked, scroller.scrollTop) + 1) / rowHeight());
 
-      return clamp(next, 0, places - 1);
+      return clamp(next, firstPlace(), places - 1);
     }
 
     // No step that the browser scrolled by is without an effect.
     return closest === start && distanceTo(start) >= 1
-      ? clamp(start + Math.sign(delta), 0, places - 1)
+      ? clamp(start + Math.sign(delta), firstPlace(), places - 1)
       : closest;
   };
   /** Goes to a row, or ends the movement on the one in the middle. */
   const end = () => {
+    rest = undefined;
+
     if (!scroller.inert) {
       hold = null;
     }
 
-    if (!hasPosition() || isTouched || followZoom()) {
+    // A finger that stays down doesn't hold the `change` of a disabled field
+    // back.
+    if (!hasPosition() || (isTouched && !scroller.inert) || followZoom()) {
       return;
     }
 
@@ -379,10 +421,12 @@ export function useScrolling(
       }
     }
 
-    // The scroll to the destination was dropped, or the container's end is
-    // near and the list's may not be.
+    // The scroll to the destination was dropped, the list changed during the
+    // movement and its rows kept their places, or the container's end is near
+    // and the list's may not be.
     if (
       (destination !== null && distanceTo(destination) >= 1) ||
+      places !== countPlaces() ||
       (places === MAX_PLACES &&
         Math.abs(middle - MAX_PLACES / 2) > MAX_PLACES / 4)
     ) {
@@ -404,7 +448,7 @@ export function useScrolling(
     followZoom();
     dropPrevented();
 
-    return destination ?? placeAt(0);
+    return destination ?? reachedPlace();
   };
   /** Goes `delta` rows further for the user. */
   const go = (delta: number) => {
@@ -415,15 +459,22 @@ export function useScrolling(
     let next = current() + delta;
     const last = clamp(next - middle, -reach, reach);
 
-    if (last !== next - middle) {
-      // Farther than the cells reach: the field scrolls the last part of the
-      // way.
-      place(indexAt(next - last));
+    if (last !== next - middle || next < 0 || next >= places) {
+      // Farther than the cells reach, where the field scrolls the last part of
+      // the way, or a row that the list got during the movement and that has no
+      // place yet.
+      place(indexAt(next - last), scroller.scrollTop / rowHeight() - middle);
       next = middle + last;
     }
 
     travel(next);
     report();
+  };
+  /** Goes `delta` rows further for the user, up to the end of the list. */
+  const move = (delta: number) => {
+    const at = indexAt(current());
+
+    go(rows.isLooping ? delta : clamp(at + delta, 0, rows.count - 1) - at);
   };
 
   useConnected(host, () => {
@@ -468,6 +519,12 @@ export function useScrolling(
       return;
     }
 
+    // The event of the scroll by which the field gave its rows new places. A list
+    // that changes after it changes at rest.
+    if (!isMoving() && scroller.scrollTop === top) {
+      return;
+    }
+
     dropPrevented();
 
     const now = performance.now();
@@ -476,7 +533,7 @@ export function useScrolling(
     speed = way / clamp(now - time, 1, FRAME_MS);
     top = scroller.scrollTop;
     time = now;
-    middle = placeAt(0);
+    middle = reachedPlace();
     draw(middle);
     wait();
 
@@ -502,7 +559,13 @@ export function useScrolling(
       scroller.scrollTo({ top, behavior: 'instant' });
     }
 
-    take(indexAt(middle));
+    take(middle);
+
+    // The list begins here, and the container goes on.
+    if (scroller.scrollTop < firstPlace() * rowHeight() - 1) {
+      present();
+      return;
+    }
 
     // The glide slows down, or has reached its place, also with a large step
     // when the frames are late. The field goes on without a stop.
@@ -528,8 +591,8 @@ export function useScrolling(
       if (isGlideNearEnd(turn)) {
         travel(aim(false));
       }
-    } else if (speed <= RUN_OUT_SPEED && distanceTo(placeAt(0)) >= 1) {
-      travel(placeAt(0));
+    } else if (speed <= RUN_OUT_SPEED && distanceTo(reachedPlace()) >= 1) {
+      travel(reachedPlace());
     }
   });
 
@@ -569,7 +632,7 @@ export function useScrolling(
         destination === null &&
         distanceTo(start) > Math.abs(delta)
       ) {
-        start = placeAt(0);
+        start = reachedPlace();
         from = scroller.scrollTop;
       }
 
@@ -654,30 +717,34 @@ export function useScrolling(
     // The area begins at the middle of the field, and its pseudo-element reaches
     // the other way. A zoom scales `offsetY` and doesn't change its sign.
     const edge = Math.sign(offsetY || 1) * (scroller.clientHeight / 2 - 1);
-    go(placeAt(edge) - from);
+    move(Math.round((scroller.scrollTop + edge) / rowHeight()) - from);
   });
 
   return {
-    show(nextRows, nextIndex) {
+    show(nextRows, nextIndex, isKept) {
       // A page may write back the choice that it was just told, which must not
       // stop the scrolling.
-      if (nextIndex !== index || nextRows !== rows) {
-        rows = nextRows;
-        index = nextIndex;
-        isMoved = false;
+      if (nextIndex === index && nextRows === rows) {
+        return;
+      }
 
-        if (isPlaced) {
-          present();
-        } else {
-          lay(index);
-        }
+      rows = nextRows;
+      index = nextIndex;
+      isMoved &&= isKept;
+
+      if (isKept && isPlaced && !hold && isMoving()) {
+        // The chosen row keeps its place, so the scroll position stays. A scroll
+        // of the field's ends the browser's glide in WebKit, and in Chromium a
+        // notch right after one can go far away. `end` gives each row its place.
+        setBase(index - chosen);
+        redraw(middle);
+      } else if (isPlaced) {
+        present();
+      } else {
+        lay(index);
       }
     },
-    move(delta) {
-      const at = indexAt(current());
-
-      go(rows.isLooping ? delta : clamp(at + delta, 0, rows.count - 1) - at);
-    },
+    move,
     goTo(next) {
       go(next - indexAt(current()));
     },
@@ -686,8 +753,6 @@ export function useScrolling(
       scroller.inert = isDisabled;
 
       if (hasPosition()) {
-        // A finger that stays down doesn't hold the `change` back.
-        isTouched = false;
         hold = isDisabled ? 'until-rest' : 'until-act';
         present();
       }
