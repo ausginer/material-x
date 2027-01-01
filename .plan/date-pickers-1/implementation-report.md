@@ -450,7 +450,7 @@ By the implementer, 2027-01-01, by the plan's [list](date-pickers-plan.md#a-cale
 - **The site's rows** of the components, the roadmap, the fonts and the color picker: 454 of 458 passed. The four others were CC1 and CC13 of the table above, and pass now. In the run of those alone, CC13's row that closes the bottom sheet by touch failed once. It had passed in the run before and passed in the run after, and this unit doesn't change the sheet.
 - **The typecheck** of material-x and the site, their lint, the JSDoc examples and the check of the built declarations pass. The legacy scan has no finding.
 - **`docs-build`** passes, and `docs-smoke` passes all 469 pages.
-- **The visual rows didn't run here.** Whether the merge changes one of #1179's 22 images is read from `verify` on the pushed head.
+- **The picker's visual file** matches 20 of #1179's 22 images on this machine. `calendar-forced-colors` and `years-forced-colors` differ in the smoothing of the month button's text and of some icons, with the same shapes, places and colors. The same file wasn't run here before the merge, so this doesn't tell the merge from the machine, whose smoothing of these two has [differed from the runner's before](#a-picker-that-webkit-moves-at-rest). `verify` on the pushed head decides.
 
 ## Not checked
 
