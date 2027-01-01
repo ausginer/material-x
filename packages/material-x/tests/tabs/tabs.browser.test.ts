@@ -330,6 +330,48 @@ describe.each(['tabs', 'link-tabs'] as const)(
       expect(bar.scrollLeft).toBeGreaterThan(0);
     });
 
+    it.each([
+      ['in the same task', false],
+      ['a frame later', true],
+    ] as const)(
+      'should show a tab that the page adds before the first one after the user scrolled the bar, when the page selects it %s (#1328)',
+      async (_, isLater) => {
+        const { tabs, bar, items } = await createBar(0);
+        // Until a frame has drawn the bar, it still takes its first position.
+        await nextFrame();
+        bar.scrollLeft = 200;
+        await nextPaint();
+        const added = createTab(kind, 'Added');
+
+        items[0]!.before(added);
+
+        if (isLater) {
+          await nextFrame();
+        }
+
+        select([added, ...items], added);
+        await nextPaint();
+
+        expect(cutOf(tabs, added)).toEqual([0, 0]);
+      },
+    );
+
+    it("should show a tab that the page adds before the first one after the user scrolled the bar, where the page's part bar scrolls smoothly (#1328)", async () => {
+      const style = document.createElement('style');
+      style.textContent = '::part(bar) { scroll-behavior: smooth; }';
+      document.body.append(style);
+      const { tabs, bar, items } = await createBar(0);
+      await nextFrame();
+      bar.scrollTo({ left: 200, behavior: 'instant' });
+      await nextPaint();
+      const added = createTab(kind, 'Added');
+
+      items[0]!.before(added);
+      select([added, ...items], added);
+
+      await expect.poll(() => cutOf(tabs, added)).toEqual([0, 0]);
+    });
+
     /**
      * Two bars, or a bar and a plain element, that a page's own element gives
      * its tabs to by their `slot`. The user has scrolled the first bar to 60px.
