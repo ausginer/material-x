@@ -28,6 +28,10 @@
  * - The paragraph after an image or a video that is one bold _Do_, _Don't_ or
  *   _Caution_ is its label, with an icon beside the word.
  * - A table scrolls on its own, and each token row has a copy button.
+ * - In a token's name, the part that is the name of its table's set is apart, so
+ *   the styles can draw it in a quieter color, and the paragraph that names the
+ *   deprecated tokens that a table leaves out is a closed disclosure with a list
+ *   of them (`repo:RD-289`). The name's text stays whole.
  */
 import { resolve, sep } from 'node:path';
 import type { Element, ElementContent, RootContent } from 'hast';
@@ -158,6 +162,109 @@ function tokenOf(row: Element): string | null {
     : null;
 }
 
+/**
+ * The name of a table's token set, in the copy's paragraph above the table, such
+ * as **Dialog - Basic** (`md.comp.dialog`), or `null` for any other paragraph.
+ */
+function tokenSetOf(
+  { children }: Element,
+  textContent: (node: Element) => string,
+): string | null {
+  const [code, end] = children.slice(-2);
+
+  return isElement(code, 'code') &&
+    end?.type === 'text' &&
+    end.value === ')' &&
+    textContent(code).startsWith('md.')
+    ? textContent(code)
+    : null;
+}
+
+/**
+ * A token's name, with the part that is the name of its set, `set`, apart, and
+ * `draw` for the rest of it.
+ */
+function drawTokenName(
+  name: string,
+  set: string,
+  draw: (rest: string) => ElementContent[] = (rest) => [text(rest)],
+): Element {
+  const part = `${set}.`;
+
+  return element(
+    'code',
+    {},
+    name.startsWith(part)
+      ? [
+          element('span', { className: ['token-set-part'] }, [text(part)]),
+          ...draw(name.slice(part.length)),
+        ]
+      : draw(name),
+  );
+}
+
+/**
+ * The rest of a name in a list, which can go on in the next line after a dot, as
+ * the browser lets it after a hyphen. A `<wbr>` adds no character.
+ */
+function drawBreakable(rest: string): ElementContent[] {
+  return rest
+    .split(/(?<=\.)/u)
+    .flatMap((part) => [element('wbr', {}, []), text(part)]);
+}
+
+/** `node`, a part of a table, with each token's name in a first cell redrawn. */
+function drawTokenNames(node: Element, set: string): Element {
+  const token = node.tagName === 'tr' ? tokenOf(node) : null;
+  const cell = node.children.find((child) => isElement(child, 'td'));
+
+  return element(
+    node.tagName,
+    node.properties,
+    node.children.map((child) => {
+      if (token && child === cell) {
+        return element('td', cell.properties, [
+          drawTokenName(token, set),
+          ...cell.children.slice(1),
+        ]);
+      }
+
+      return !token && child.type === 'element'
+        ? drawTokenNames(child, set)
+        : child;
+    }),
+  );
+}
+
+/** What the copy writes before the deprecated tokens that a table leaves out. */
+const DEPRECATED = 'Left out of this table, deprecated: ';
+
+/** The closed list of the deprecated tokens that the copy's paragraph names. */
+function drawDeprecated(
+  { children }: Element,
+  set: string,
+  textContent: (node: Element) => string,
+): Element {
+  const names = children
+    .filter((child) => isElement(child, 'code'))
+    .map(textContent);
+
+  return element('details', { className: ['deprecated-tokens'] }, [
+    element('summary', {}, [
+      text(
+        `${names.length} deprecated ${names.length === 1 ? 'token' : 'tokens'} left out of this table`,
+      ),
+    ]),
+    element(
+      'ul',
+      {},
+      names.map((name) =>
+        element('li', {}, [drawTokenName(name, set, drawBreakable)]),
+      ),
+    ),
+  ]);
+}
+
 /** Whether `address`, resolved against `page`, is an `http:` or `https:` one. */
 function isWebAddress(address: unknown, page: URL): boolean {
   const { protocol } = URL.parse(String(address), page) ?? {};
@@ -257,7 +364,8 @@ function drawLabel(block: Element, content: string): Element | null {
 
 /**
  * The blocks of one cell, or those outside a row, as the site draws them, with
- * each image and video `width` wide.
+ * each image and video `width` wide. A paragraph that names a token set gives it
+ * to the table and the deprecated tokens after it.
  */
 function drawBlocks<T extends RootContent>(
   blocks: readonly T[],
@@ -265,6 +373,7 @@ function drawBlocks<T extends RootContent>(
   textContent: (node: Element) => string,
 ): Array<T | Element> {
   let isAfterMedia = false;
+  let set = '';
 
   return blocks.map((block) => {
     // The space between two blocks.
@@ -274,10 +383,19 @@ function drawBlocks<T extends RootContent>(
 
     if (block.tagName !== 'p') {
       isAfterMedia = false;
-      return block;
+      return set && isElement(block.children[0], 'table')
+        ? drawTokenNames(block, set)
+        : block;
     }
 
+    set = tokenSetOf(block, textContent) ?? set;
     const content = textContent(block);
+
+    if (content.startsWith(DEPRECATED)) {
+      isAfterMedia = false;
+      return drawDeprecated(block, set, textContent);
+    }
+
     const media = drawMedia(block, content, width);
     const label = isAfterMedia ? drawLabel(block, content) : null;
     isAfterMedia = media !== null;
