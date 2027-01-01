@@ -1,0 +1,12 @@
+# tests/axe.browser.test.ts, Chromium, axe-core 4.14.1, 2026-12-27, on aee73fc10 with the changes named. "mismatch" is label-content-name-mismatch.
+
+as at aee73fc10, whole file: 1 failed, 169 passed. mismatch at .switch > button "Show the calendar", in "open, with the text field"
+with the font, without the wait: 170 passed, and also with the icon calendar_today replaced in the template by the icon "schedule", or by <span class="today">Month view</span>. So the row could pass without reading the dialog
+axe's isVisibleOnScreen, one frame after showModal(): false for the switch button's icons, in each of 4 fixtures
+
+with the font and the wait, whole file: 170 passed. The picker's 4 rows, 4 more runs: 4 passed in each
+with the wait, without the font, the picker's rows: 4 failed
+  with a calendar, and with disabled days: mismatch at .next, .previous and .switch
+  with the years, and with the text field: mismatch at .switch
+with both, the icon calendar_today replaced by the icon "schedule", which the font doesn't have: "with the text field" fails, mismatch at .switch
+with both, the icon calendar_today replaced by <span class="today">Month view</span>: the same

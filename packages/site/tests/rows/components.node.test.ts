@@ -880,7 +880,7 @@ describe('CC1: routes', () => {
     expect(built).toEqual(
       ['components', ...withPage.map(({ address }) => address)].sort(),
     );
-    expect(withPage).toHaveLength(33);
+    expect(withPage).toHaveLength(34);
   });
 
   it('should give no page to a component that a fixture mapping gives no element, and lead its tile to its spec page', () => {
@@ -2420,6 +2420,7 @@ describe('CC7: variants', () => {
   it('should give no Variants to a subject that only a script opens, nor a tab for them', () => {
     for (const name of [
       'bottom-sheets',
+      'date-pickers',
       'dialogs',
       'side-sheets',
       'snackbar',
@@ -2647,11 +2648,15 @@ describe('CC8: tokens', () => {
 describe('CC9: previous and next', () => {
   it("should lead each page's previous and next to its neighbors through all the categories, and the ends to /material-x/components/", () => {
     const ordered = withPageByCategory.flatMap(([, members]) => members);
-    const read = ordered.map(({ address }) =>
-      ['previous', 'next'].map((name) =>
-        attribute(byClass(pages.get(address)!, name)[0]!, 'href'),
-      ),
-    );
+    // An element's root on the page can have the same classes, as the date
+    // picker's buttons do.
+    const read = ordered.map(({ address }) => {
+      const [neighbors] = byClass(pages.get(address)!, 'neighbors');
+
+      return ['previous', 'next'].map((name) =>
+        attribute(byClass(neighbors!, name)[0]!, 'href'),
+      );
+    });
     const path = (index: number) =>
       ordered[index]
         ? `${BASE}material-x/components/${nameOf(ordered[index].address)}/`
@@ -3537,7 +3542,46 @@ describe('CC13: opening and closing', () => {
     });
   }
 
-  it('should draw Show on those four pages alone', () => {
+  for (const [way, press] of Object.entries(ways)) {
+    it(`should open the date picker by Show, keep it open at a day, and close it by each of its actions, by ${way}`, async () => {
+      const page = await openComponents(1280, {
+        path: 'material-x/components/date-pickers/',
+        hasTouch: way === 'touch',
+      });
+
+      try {
+        const subject = page.locator(
+          '.playground-instance mx-modal-date-picker',
+        );
+        const show = page.locator('.playground-show button');
+        const read = () =>
+          subject.evaluate((element) => {
+            const { open, value } = element as HTMLElement & {
+              open: boolean;
+              value: unknown;
+            };
+
+            return [open, String(value)];
+          });
+
+        await press(page, show);
+        await expect.poll(read).toEqual([true, '2025-08-17']);
+        await press(page, subject.getByLabel('Tuesday, August 5, 2025'));
+        await expect(read()).resolves.toEqual([true, '2025-08-17']);
+        await press(page, subject.locator('.cancel button'));
+        await expect.poll(read).toEqual([false, '2025-08-17']);
+
+        await press(page, show);
+        await press(page, subject.getByLabel('Tuesday, August 5, 2025'));
+        await press(page, subject.locator('.confirm button'));
+        await expect.poll(read).toEqual([false, '2025-08-05']);
+      } finally {
+        await page.context().close();
+      }
+    });
+  }
+
+  it('should draw Show on those five pages alone', () => {
     expect(
       [...pages]
         .filter(
@@ -3547,6 +3591,7 @@ describe('CC13: opening and closing', () => {
         .sort(),
     ).toEqual([
       'components/bottom-sheets',
+      'components/date-pickers',
       'components/dialogs',
       'components/side-sheets',
       'components/snackbar',

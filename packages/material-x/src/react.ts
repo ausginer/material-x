@@ -124,6 +124,11 @@ import type {
   InputChipProperties,
 } from './chip/input-chip.ts';
 import type InputChip from './chip/input-chip.ts';
+import type ModalDatePicker from './date-picker/modal-date-picker.ts';
+import type {
+  ModalDatePickerEvents,
+  ModalDatePickerProperties,
+} from './date-picker/modal-date-picker.ts';
 import type Dialog from './dialog/dialog.ts';
 import type { DialogEvents, DialogProperties } from './dialog/dialog.ts';
 import type Divider from './divider/divider.ts';
@@ -486,6 +491,12 @@ type CarouselLinkItemJSX = JSXWrapper<
 
 type CheckboxJSX = JSXWrapper<Checkbox, CheckboxProperties, CheckboxEvents>;
 
+type ModalDatePickerJSX = JSXWrapper<
+  ModalDatePicker,
+  ModalDatePickerProperties,
+  ModalDatePickerEvents
+>;
+
 type DialogJSX = JSXWrapper<Dialog, DialogProperties, DialogEvents>;
 
 type DividerJSX = JSXWrapper<Divider, DividerProperties, DividerEvents>;
@@ -621,6 +632,7 @@ declare module 'react' {
       'mx-chip-set': ChipSetJSX;
       'mx-filter-chip': FilterChipJSX;
       'mx-input-chip': InputChipJSX;
+      'mx-modal-date-picker': ModalDatePickerJSX;
       'mx-dialog': DialogJSX;
       'mx-divider': DividerJSX;
       'mx-fab': FABJSX;

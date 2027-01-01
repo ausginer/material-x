@@ -1,0 +1,81 @@
+chromium 158.0.8127.18
+window 900x900, field at 100, as P1:  calendar 460 high at 156, 0px outside the window, covers 20 of the field's 76px, from 40 to 400 across
+window 900x900, field at 420, as P1:  calendar 460 high at 440, 0px outside the window, covers 56 of the field's 76px, from 40 to 400 across
+window 900x700, field at 320, as P1:  calendar 460 high at 240, 0px outside the window, covers 76 of the field's 76px, from 40 to 400 across
+window 900x476, field at 200, as P1:  calendar 460 high at 16, 0px outside the window, covers 76 of the field's 76px, from 40 to 400 across
+window 900x476, field at 20, as P1:  calendar 460 high at 16, 0px outside the window, covers 76 of the field's 76px, from 40 to 400 across
+window 620x560, field at 200, as P1:  calendar 460 high at 100, 0px outside the window, covers 76 of the field's 76px, from 40 to 400 across
+window 900x900, field at 100, beside the field before over it:  calendar 460 high at 156, 0px outside the window, covers 20 of the field's 76px, from 40 to 400 across
+window 900x900, field at 420, beside the field before over it:  calendar 460 high at 218, 0px outside the window, covers 0 of the field's 76px, from 360 to 720 across
+window 900x700, field at 320, beside the field before over it:  calendar 460 high at 118, 0px outside the window, covers 0 of the field's 76px, from 360 to 720 across
+window 900x476, field at 200, beside the field before over it:  calendar 460 high at 0, 0px outside the window, covers 0 of the field's 76px, from 360 to 720 across
+window 900x476, field at 20, beside the field before over it:  calendar 460 high at 0, 0px outside the window, covers 0 of the field's 76px, from 360 to 720 across
+window 620x560, field at 200, beside the field before over it:  calendar 460 high at 100, 0px outside the window, covers 76 of the field's 76px, from 40 to 400 across
+system light:  {
+  host: 'rgb(26, 28, 22)',
+  week: 'rgb(0, 0, 0)',
+  enabled: 'rgb(26, 28, 22)',
+  disabled: 'color(srgb 0 0 0 / 0.38)',
+  calendar: 'rgb(232, 233, 222)'
+}
+system dark:  {
+  host: 'rgb(26, 28, 22)',
+  week: 'rgb(255, 255, 255)',
+  enabled: 'rgb(26, 28, 22)',
+  disabled: 'color(srgb 1 1 1 / 0.38)',
+  calendar: 'rgb(232, 233, 222)'
+}
+firefox 159.0
+window 900x900, field at 100, as P1:  calendar 460 high at 156, 0px outside the window, covers 20 of the field's 76px, from 40 to 400 across
+window 900x900, field at 420, as P1:  calendar 460 high at 440, 0px outside the window, covers 56 of the field's 76px, from 40 to 400 across
+window 900x700, field at 320, as P1:  calendar 460 high at 240, 0px outside the window, covers 76 of the field's 76px, from 40 to 400 across
+window 900x476, field at 200, as P1:  calendar 460 high at 16, 0px outside the window, covers 76 of the field's 76px, from 40 to 400 across
+window 900x476, field at 20, as P1:  calendar 460 high at 16, 0px outside the window, covers 76 of the field's 76px, from 40 to 400 across
+window 620x560, field at 200, as P1:  calendar 460 high at 100, 0px outside the window, covers 76 of the field's 76px, from 40 to 400 across
+window 900x900, field at 100, beside the field before over it:  calendar 460 high at 156, 0px outside the window, covers 20 of the field's 76px, from 40 to 400 across
+window 900x900, field at 420, beside the field before over it:  calendar 460 high at 218, 0px outside the window, covers 0 of the field's 76px, from 360 to 720 across
+window 900x700, field at 320, beside the field before over it:  calendar 460 high at 118, 0px outside the window, covers 0 of the field's 76px, from 360 to 720 across
+window 900x476, field at 200, beside the field before over it:  calendar 460 high at 0, 0px outside the window, covers 0 of the field's 76px, from 360 to 720 across
+window 900x476, field at 20, beside the field before over it:  calendar 460 high at 0, 0px outside the window, covers 0 of the field's 76px, from 360 to 720 across
+window 620x560, field at 200, beside the field before over it:  calendar 460 high at 100, 0px outside the window, covers 76 of the field's 76px, from 40 to 400 across
+system light:  {
+  host: 'rgb(26, 28, 22)',
+  week: 'rgb(0, 0, 0)',
+  enabled: 'rgb(26, 28, 22)',
+  disabled: 'color(srgb 0 0 0 / 0.38)',
+  calendar: 'rgb(232, 233, 222)'
+}
+system dark:  {
+  host: 'rgb(26, 28, 22)',
+  week: 'rgb(251, 251, 254)',
+  enabled: 'rgb(26, 28, 22)',
+  disabled: 'color(srgb 0.984314 0.984314 0.996078 / 0.38)',
+  calendar: 'rgb(232, 233, 222)'
+}
+webkit 27.2
+window 900x900, field at 100, as P1:  calendar 460 high at 156, 0px outside the window, covers 20 of the field's 76px, from 40 to 400 across
+window 900x900, field at 420, as P1:  calendar 460 high at 440, 0px outside the window, covers 56 of the field's 76px, from 40 to 400 across
+window 900x700, field at 320, as P1:  calendar 460 high at 240, 0px outside the window, covers 76 of the field's 76px, from 40 to 400 across
+window 900x476, field at 200, as P1:  calendar 460 high at 16, 0px outside the window, covers 76 of the field's 76px, from 40 to 400 across
+window 900x476, field at 20, as P1:  calendar 460 high at 16, 0px outside the window, covers 76 of the field's 76px, from 40 to 400 across
+window 620x560, field at 200, as P1:  calendar 460 high at 100, 0px outside the window, covers 76 of the field's 76px, from 40 to 400 across
+window 900x900, field at 100, beside the field before over it:  calendar 460 high at 156, 0px outside the window, covers 20 of the field's 76px, from 40 to 400 across
+window 900x900, field at 420, beside the field before over it:  calendar 460 high at 218, 0px outside the window, covers 0 of the field's 76px, from 360 to 720 across
+window 900x700, field at 320, beside the field before over it:  calendar 460 high at 118, 0px outside the window, covers 0 of the field's 76px, from 360 to 720 across
+window 900x476, field at 200, beside the field before over it:  calendar 460 high at 0, 0px outside the window, covers 0 of the field's 76px, from 360 to 720 across
+window 900x476, field at 20, beside the field before over it:  calendar 460 high at 0, 0px outside the window, covers 0 of the field's 76px, from 360 to 720 across
+window 620x560, field at 200, beside the field before over it:  calendar 460 high at 100, 0px outside the window, covers 76 of the field's 76px, from 40 to 400 across
+system light:  {
+  host: 'rgb(26, 28, 22)',
+  week: 'rgb(0, 0, 0)',
+  enabled: 'rgb(26, 28, 22)',
+  disabled: 'color(srgb 0 0 0 / 0.38)',
+  calendar: 'rgb(232, 233, 222)'
+}
+system dark:  {
+  host: 'rgb(26, 28, 22)',
+  week: 'rgb(255, 255, 255)',
+  enabled: 'rgb(26, 28, 22)',
+  disabled: 'color(srgb 1 1 1 / 0.38)',
+  calendar: 'rgb(232, 233, 222)'
+}

@@ -1,0 +1,13 @@
+
+import {createRequire} from 'node:module';
+export const WT='<worktree>';
+const req=createRequire(WT+'/package.json');
+export const {webkit,chromium,firefox}=req('playwright');
+const {rolldown}=await import(req.resolve('rolldown').replace(/index\.cjs$/,'index.mjs')).catch(()=>req('rolldown'));
+export async function bundle(source){
+  const b=await rolldown({input:'entry',platform:'browser',plugins:[{name:'entry',resolveId:(i)=>i==='entry'?i:null,load:(i)=>i==='entry'?source:null}]});
+  const {output}=await b.generate({format:'iife'});
+  return output.map(c=>'code' in c?c.code:'').join('\n');
+}
+export async function setZoom(page,z){const {delegate}=page._connection.toImpl(page);await delegate._browserContext._browser._browserSession.send('Playwright.setPageZoomFactor',{pageProxyId:delegate._pageProxySession.sessionId,zoomFactor:z});}
+export const engines={chromium,firefox,webkit};

@@ -1,0 +1,317 @@
+The picker with three forms of its scroll, 2026-12-29, on f380c8f0c with ../probes/repair-9/form.patch.txt, in Playwright's three engines. The forms were then taken out again.
+three: three snap targets, as repair-9's form. one: only the shown month is a target at rest, and all three from the first wheel, finger or scroll. back: three targets, and a scroll event at rest, without a wheel or a finger, that finds the months more than half a month off places the shown one again.
+solo (part 2): as back, without the comparison of the direction. The forms are switched by ../probes/repair-10/form-three-ways.patch.txt.
+Each picker opens at August 2025 and acts 450ms later. A count is how many tries ended at that month, 1.3 or 1.4s after the act. "OFF" would name one off its place.
+
+# 1. ../probes/repair-10/forms.browser.test.ts.txt, 3 tries each
+REST: the page's acts. USER: the user's. SCRIPT: a scroll by code, which stands for an assistive technology.
+## chromium
+REST | block to grid | ltr | three: Aug 3 | one: Aug 3 | back: Aug 3
+REST | block to grid | rtl | three: Aug 3 | one: Aug 3 | back: Aug 3
+REST | dir once on the host | ltr | three: Aug 3 | one: Aug 3 | back: Aug 3
+REST | dir once on the host | rtl | three: Aug 3 | one: Aug 3 | back: Aug 3
+REST | dir once | ltr | three: Aug 3 | one: Aug 3 | back: Aug 3
+REST | dir once | rtl | three: Aug 3 | one: Aug 3 | back: Aug 3
+REST | dir there and back, 300ms | ltr | three: Aug 3 | one: Aug 3 | back: Aug 3
+REST | dir there and back, 300ms | rtl | three: Aug 3 | one: Aug 3 | back: Aug 3
+REST | dir there and back, next frame | ltr | three: Aug 3 | one: Aug 3 | back: Aug 3
+REST | dir there and back, next frame | rtl | three: Aug 3 | one: Aug 3 | back: Aug 3
+REST | dir there and back, one task, read | ltr | three: Jul 3 | one: Aug 3 | back: Aug 3
+REST | dir there and back, one task, read | rtl | three: Jul 3 | one: Aug 3 | back: Aug 3
+REST | hidden and shown, one task, read | ltr | three: Aug 3 | one: Aug 3 | back: Aug 3
+REST | hidden and shown, one task, read | rtl | three: Aug 3 | one: Aug 3 | back: Aug 3
+REST | hidden, dir changed, shown, one task | ltr | three: Jul 3 | one: Aug 3 | back: Aug 3
+REST | hidden, dir changed, shown, one task | rtl | three: Jul 3 | one: Aug 3 | back: Aug 3
+REST | the same on the host | ltr | three: Jul 3 | one: Aug 3 | back: Aug 3
+REST | the same on the host | rtl | three: Jul 3 | one: Aug 3 | back: Aug 3
+REST | the same, twice in one task | ltr | three: Jul 3 | one: Aug 3 | back: Aug 3
+REST | the same, twice in one task | rtl | three: Jul 3 | one: Aug 3 | back: Aug 3
+REST | the same, twice, 500ms apart | ltr | three: Jul 3 | one: Aug 3 | back: Aug 3
+REST | the same, twice, 500ms apart | rtl | three: Jul 3 | one: Aug 3 | back: Aug 3
+REST | to flex and back | ltr | three: Aug 3 | one: Aug 3 | back: Aug 3
+REST | to flex and back | rtl | three: Aug 3 | one: Aug 3 | back: Aug 3
+SCRIPT | scrollBy 320px, smooth | ltr | three: Sep 3 | one: Aug 3 | back: Sep 3
+SCRIPT | scrollBy 320px, smooth | rtl | three: Sep 3 | one: Aug 3 | back: Sep 3
+SCRIPT | scrollBy 360px, instant | ltr | three: Sep 3 | one: Aug 3 | back: Aug 3
+SCRIPT | scrollBy 360px, instant | rtl | three: Sep 3 | one: Aug 3 | back: Aug 3
+SCRIPT | scrollBy 360px, smooth | ltr | three: Sep 3 | one: Aug 3 | back: Sep 3
+SCRIPT | scrollBy 360px, smooth | rtl | three: Sep 3 | one: Aug 3 | back: Sep 3
+SCRIPT | scrollBy 40px, smooth, ten times | ltr | three: Oct 3 | one: Aug 3 | back: Oct 3
+SCRIPT | scrollBy 40px, smooth, ten times | rtl | three: Nov 1, Oct 2 | one: Aug 3 | back: Oct 3
+SCRIPT | scrollIntoView of the next month | ltr | three: Sep 3 | one: Aug 3 | back: Aug 3
+SCRIPT | scrollIntoView of the next month | rtl | three: Sep 3 | one: Aug 3 | back: Aug 3
+USER | a fast finger by 0.35, 2 moves | ltr | three: Sep 1, Aug 2 | one: Aug 3 | back: Aug 3
+USER | a fast finger by 0.35, 2 moves | rtl | three: Aug 3 | one: Sep 1, Aug 2 | back: Aug 3
+USER | a fast finger by 0.35, 4 moves | ltr | three: Aug 2, Sep 1 | one: Aug 3 | back: Aug 3
+USER | a fast finger by 0.35, 4 moves | rtl | three: Aug 2, Sep 1 | one: Aug 2, Sep 1 | back: Sep 1, Aug 2
+USER | a finger by 0.3, held | ltr | three: Aug 3 | one: Aug 3 | back: Aug 3
+USER | a finger by 0.3, held | rtl | three: Aug 3 | one: Aug 3 | back: Aug 3
+USER | a finger by 0.6, held | ltr | three: Sep 3 | one: Sep 3 | back: Sep 3
+USER | a finger by 0.6, held | rtl | three: Sep 3 | one: Sep 3 | back: Sep 3
+USER | dir once, 500ms, one wheel of 0.8 | ltr | three: Sep 3 | one: Aug 3 | back: Sep 3
+USER | dir once, 500ms, one wheel of 0.8 | rtl | three: Sep 3 | one: Aug 3 | back: Sep 3
+USER | dir there and back 100ms after a wheel downward | ltr | three: Aug 3 | one: Aug 3 | back: Aug 3
+USER | dir there and back 100ms after a wheel downward | rtl | three: Aug 3 | one: Aug 3 | back: Aug 3
+USER | dir there and back during next | ltr | three: Sep 3 | one: Sep 3 | back: Sep 3
+USER | dir there and back during next | rtl | three: Sep 3 | one: Sep 3 | back: Sep 3
+USER | fourteen wheels of 18px, one a frame | ltr | three: Aug 3 | one: Aug 3 | back: Aug 3
+USER | fourteen wheels of 18px, one a frame | rtl | three: Aug 3 | one: Aug 3 | back: Aug 3
+USER | next | ltr | three: Sep 3 | one: Sep 3 | back: Sep 3
+USER | next | rtl | three: Sep 3 | one: Sep 3 | back: Sep 3
+USER | one wheel of 0.8 back | ltr | three: Jul 3 | one: Aug 3 | back: Jul 3
+USER | one wheel of 0.8 back | rtl | three: Jul 3 | one: Aug 3 | back: Jul 3
+USER | one wheel of 0.8 | ltr | three: Sep 3 | one: Aug 2, Sep 1 | back: Sep 3
+USER | one wheel of 0.8 | rtl | three: Sep 3 | one: Aug 3 | back: Sep 3
+USER | one wheel of 120px | ltr | three: Aug 3 | one: Aug 3 | back: Aug 3
+USER | one wheel of 120px | rtl | three: Aug 3 | one: Aug 3 | back: Aug 3
+USER | one wheel of 240px | ltr | three: Sep 3 | one: Aug 3 | back: Sep 3
+USER | one wheel of 240px | rtl | three: Sep 3 | one: Aug 3 | back: Sep 3
+USER | three wheels of 120px, 60ms apart | ltr | three: Aug 3 | one: Aug 3 | back: Aug 3
+USER | three wheels of 120px, 60ms apart | rtl | three: Aug 3 | one: Aug 3 | back: Aug 3
+
+## firefox
+REST | block to grid | ltr | three: Aug 3 | one: Aug 3 | back: Aug 3
+REST | block to grid | rtl | three: Aug 3 | one: Aug 3 | back: Aug 3
+REST | dir once on the host | ltr | three: Aug 3 | one: Aug 3 | back: Aug 3
+REST | dir once on the host | rtl | three: Aug 3 | one: Aug 3 | back: Aug 3
+REST | dir once | ltr | three: Aug 3 | one: Aug 3 | back: Aug 3
+REST | dir once | rtl | three: Aug 3 | one: Aug 3 | back: Aug 3
+REST | dir there and back, 300ms | ltr | three: Aug 3 | one: Aug 3 | back: Aug 3
+REST | dir there and back, 300ms | rtl | three: Aug 3 | one: Aug 3 | back: Aug 3
+REST | dir there and back, next frame | ltr | three: Aug 3 | one: Aug 3 | back: Aug 3
+REST | dir there and back, next frame | rtl | three: Aug 3 | one: Aug 3 | back: Aug 3
+REST | dir there and back, one task, read | ltr | three: Jul 3 | one: Aug 3 | back: Aug 3
+REST | dir there and back, one task, read | rtl | three: Jul 3 | one: Aug 3 | back: Aug 3
+REST | hidden and shown, one task, read | ltr | three: Aug 3 | one: Aug 3 | back: Aug 3
+REST | hidden and shown, one task, read | rtl | three: Aug 3 | one: Aug 3 | back: Aug 3
+REST | hidden, dir changed, shown, one task | ltr | three: Jul 3 | one: Aug 3 | back: Aug 3
+REST | hidden, dir changed, shown, one task | rtl | three: Jul 3 | one: Aug 3 | back: Aug 3
+REST | the same on the host | ltr | three: Jul 3 | one: Aug 3 | back: Aug 3
+REST | the same on the host | rtl | three: Jul 3 | one: Aug 3 | back: Aug 3
+REST | the same, twice in one task | ltr | three: Jul 3 | one: Aug 3 | back: Aug 3
+REST | the same, twice in one task | rtl | three: Jul 3 | one: Aug 3 | back: Aug 3
+REST | the same, twice, 500ms apart | ltr | three: Jun 3 | one: Aug 3 | back: Aug 3
+REST | the same, twice, 500ms apart | rtl | three: Jun 3 | one: Aug 3 | back: Aug 3
+REST | to flex and back | ltr | three: Aug 3 | one: Aug 3 | back: Aug 3
+REST | to flex and back | rtl | three: Aug 3 | one: Aug 3 | back: Aug 3
+SCRIPT | scrollBy 320px, smooth | ltr | three: Sep 3 | one: Aug 3 | back: Sep 3
+SCRIPT | scrollBy 320px, smooth | rtl | three: Sep 3 | one: Aug 3 | back: Sep 3
+SCRIPT | scrollBy 360px, instant | ltr | three: Sep 3 | one: Aug 3 | back: Aug 3
+SCRIPT | scrollBy 360px, instant | rtl | three: Sep 3 | one: Aug 3 | back: Aug 3
+SCRIPT | scrollBy 360px, smooth | ltr | three: Sep 3 | one: Aug 3 | back: Sep 3
+SCRIPT | scrollBy 360px, smooth | rtl | three: Sep 3 | one: Aug 3 | back: Sep 3
+SCRIPT | scrollBy 40px, smooth, ten times | ltr | three: Sep 3 | one: Aug 3 | back: Sep 3
+SCRIPT | scrollBy 40px, smooth, ten times | rtl | three: Sep 3 | one: Aug 3 | back: Sep 3
+SCRIPT | scrollIntoView of the next month | ltr | three: Sep 3 | one: Aug 3 | back: Aug 3
+SCRIPT | scrollIntoView of the next month | rtl | three: Sep 3 | one: Aug 3 | back: Aug 3
+USER | dir once, 500ms, one wheel of 0.8 | ltr | three: Sep 3 | one: Aug 3 | back: Sep 3
+USER | dir once, 500ms, one wheel of 0.8 | rtl | three: Sep 3 | one: Aug 3 | back: Sep 3
+USER | dir there and back 100ms after a wheel downward | ltr | three: Jul 3 | one: Aug 3 | back: Aug 3
+USER | dir there and back 100ms after a wheel downward | rtl | three: Jul 3 | one: Aug 3 | back: Aug 3
+USER | dir there and back during next | ltr | three: Sep 3 | one: Sep 3 | back: Sep 3
+USER | dir there and back during next | rtl | three: Sep 3 | one: Sep 3 | back: Sep 3
+USER | fourteen wheels of 18px, one a frame | ltr | three: Oct 2026 3 | one: Aug 2026 1, Sep 2026 2 | back: Oct 2026 3
+USER | fourteen wheels of 18px, one a frame | rtl | three: Oct 2026 3 | one: Jul 2026 1, May 2026 1, Jun 2026 1 | back: Oct 2026 3
+USER | next | ltr | three: Sep 3 | one: Sep 3 | back: Sep 3
+USER | next | rtl | three: Sep 3 | one: Sep 3 | back: Sep 3
+USER | one wheel of 0.8 back | ltr | three: Jul 3 | one: Aug 3 | back: Jul 3
+USER | one wheel of 0.8 back | rtl | three: Jul 3 | one: Aug 3 | back: Jul 3
+USER | one wheel of 0.8 | ltr | three: Sep 3 | one: Aug 3 | back: Sep 3
+USER | one wheel of 0.8 | rtl | three: Sep 3 | one: Aug 3 | back: Sep 3
+USER | one wheel of 120px | ltr | three: Sep 3 | one: Aug 3 | back: Sep 3
+USER | one wheel of 120px | rtl | three: Sep 3 | one: Aug 3 | back: Sep 3
+USER | one wheel of 240px | ltr | three: Sep 3 | one: Aug 3 | back: Sep 3
+USER | one wheel of 240px | rtl | three: Sep 3 | one: Aug 3 | back: Sep 3
+USER | three wheels of 120px, 60ms apart | ltr | three: Nov 3 | one: Oct 2, Sep 1 | back: Nov 3
+USER | three wheels of 120px, 60ms apart | rtl | three: Nov 3 | one: Sep 1, Oct 1, Aug 1 | back: Nov 3
+
+## webkit
+REST | block to grid | ltr | three: Aug 3 | one: Aug 3 | back: Aug 3
+REST | block to grid | rtl | three: Aug 3 | one: Aug 3 | back: Aug 3
+REST | dir once on the host | ltr | three: Aug 3 | one: Aug 3 | back: Aug 3
+REST | dir once on the host | rtl | three: Aug 3 | one: Aug 3 | back: Aug 3
+REST | dir once | ltr | three: Aug 3 | one: Aug 3 | back: Aug 3
+REST | dir once | rtl | three: Aug 3 | one: Aug 3 | back: Aug 3
+REST | dir there and back, 300ms | ltr | three: Aug 3 | one: Aug 3 | back: Aug 3
+REST | dir there and back, 300ms | rtl | three: Aug 3 | one: Aug 3 | back: Aug 3
+REST | dir there and back, next frame | ltr | three: Aug 3 | one: Aug 3 | back: Aug 3
+REST | dir there and back, next frame | rtl | three: Aug 3 | one: Aug 3 | back: Aug 3
+REST | dir there and back, one task, read | ltr | three: Jul 3 | one: Aug 3 | back: Aug 3
+REST | dir there and back, one task, read | rtl | three: Jul 3 | one: Aug 3 | back: Aug 3
+REST | hidden and shown, one task, read | ltr | three: Aug 3 | one: Aug 3 | back: Aug 3
+REST | hidden and shown, one task, read | rtl | three: Aug 3 | one: Aug 3 | back: Aug 3
+REST | hidden, dir changed, shown, one task | ltr | three: Jul 3 | one: Aug 3 | back: Aug 3
+REST | hidden, dir changed, shown, one task | rtl | three: Jul 3 | one: Aug 3 | back: Aug 3
+REST | the same on the host | ltr | three: Jul 3 | one: Aug 3 | back: Aug 3
+REST | the same on the host | rtl | three: Jul 3 | one: Aug 3 | back: Aug 3
+REST | the same, twice in one task | ltr | three: Jul 3 | one: Aug 3 | back: Aug 3
+REST | the same, twice in one task | rtl | three: Jul 3 | one: Aug 3 | back: Aug 3
+REST | the same, twice, 500ms apart | ltr | three: Jun 3 | one: Aug 3 | back: Aug 3
+REST | the same, twice, 500ms apart | rtl | three: Jun 3 | one: Aug 3 | back: Aug 3
+REST | to flex and back | ltr | three: Aug 3 | one: Aug 3 | back: Aug 3
+REST | to flex and back | rtl | three: Aug 3 | one: Aug 3 | back: Aug 3
+SCRIPT | scrollBy 320px, smooth | ltr | three: Sep 3 | one: Aug 3 | back: Sep 3
+SCRIPT | scrollBy 320px, smooth | rtl | three: Sep 3 | one: Aug 3 | back: Sep 3
+SCRIPT | scrollBy 360px, instant | ltr | three: Sep 3 | one: Aug 3 | back: Aug 3
+SCRIPT | scrollBy 360px, instant | rtl | three: Sep 3 | one: Aug 3 | back: Aug 3
+SCRIPT | scrollBy 360px, smooth | ltr | three: Sep 3 | one: Aug 3 | back: Sep 3
+SCRIPT | scrollBy 360px, smooth | rtl | three: Sep 3 | one: Aug 3 | back: Sep 3
+SCRIPT | scrollBy 40px, smooth, ten times | ltr | three: Nov 3 | one: Aug 3 | back: Nov 3
+SCRIPT | scrollBy 40px, smooth, ten times | rtl | three: Nov 3 | one: Aug 3 | back: Nov 3
+SCRIPT | scrollIntoView of the next month | ltr | three: Sep 3 | one: Aug 3 | back: Aug 3
+SCRIPT | scrollIntoView of the next month | rtl | three: Sep 3 | one: Aug 3 | back: Aug 3
+USER | dir once, 500ms, one wheel of 0.8 | ltr | three: Sep 3 | one: Aug 3 | back: Sep 3
+USER | dir once, 500ms, one wheel of 0.8 | rtl | three: Sep 3 | one: Aug 3 | back: Sep 3
+USER | dir there and back 100ms after a wheel downward | ltr | three: Jul 3 | one: Aug 3 | back: Aug 3
+USER | dir there and back 100ms after a wheel downward | rtl | three: Jul 3 | one: Aug 3 | back: Aug 3
+USER | dir there and back during next | ltr | three: Sep 3 | one: Sep 3 | back: Sep 3
+USER | dir there and back during next | rtl | three: Sep 3 | one: Sep 3 | back: Sep 3
+USER | fourteen wheels of 18px, one a frame | ltr | three: Dec 2, Nov 1 | one: Nov 1, Jan 2026 2 | back: Dec 2, Nov 1
+USER | fourteen wheels of 18px, one a frame | rtl | three: Dec 2, Jan 2026 1 | one: Jan 2026 2, Dec 1 | back: Oct 1, Dec 1, Nov 1
+USER | next | ltr | three: Sep 3 | one: Sep 3 | back: Sep 3
+USER | next | rtl | three: Sep 3 | one: Sep 3 | back: Sep 3
+USER | one wheel of 0.8 back | ltr | three: Jul 3 | one: Aug 3 | back: Jul 3
+USER | one wheel of 0.8 back | rtl | three: Jul 3 | one: Aug 3 | back: Jul 3
+USER | one wheel of 0.8 | ltr | three: Sep 3 | one: Aug 3 | back: Sep 3
+USER | one wheel of 0.8 | rtl | three: Sep 3 | one: Aug 3 | back: Sep 3
+USER | one wheel of 120px | ltr | three: Sep 3 | one: Aug 3 | back: Sep 3
+USER | one wheel of 120px | rtl | three: Sep 3 | one: Aug 3 | back: Sep 3
+USER | one wheel of 240px | ltr | three: Sep 3 | one: Aug 3 | back: Sep 3
+USER | one wheel of 240px | rtl | three: Sep 3 | one: Aug 3 | back: Sep 3
+USER | three wheels of 120px, 60ms apart | ltr | three: Oct 3 | one: Sep 3 | back: Sep 1, Oct 2
+USER | three wheels of 120px, 60ms apart | rtl | three: Oct 3 | one: Sep 1, Aug 1, Oct 1 | back: Oct 3
+
+# 2. ../probes/repair-10/more.browser.test.ts.txt, 5 tries each
+"flip": dir there and back in one task, with a read of the layout. A frame with another month was looked for in "flip" alone.
+"flip, and next in the same task" failed in chromium by the probe's own mistake: it read while the months still scrolled. Part 3 has it.
+## chromium
+a finger by 0.6 not held, page busy for 400ms from its end | ltr | three: Sep 5 | back: Sep 5 | solo: Sep 5
+a finger by 0.6 not held, page busy for 400ms from its end | rtl | three: Sep 5 | back: Sep 5 | solo: Sep 5
+a finger by 0.6, held, page busy for 400ms from its start | ltr | three: Sep 5 | back: Sep 5 | solo: Sep 5
+a finger by 0.6, held, page busy for 400ms from its start | rtl | three: Sep 5 | back: Sep 5 | solo: Sep 5
+a pressed day by a finger, then flip | ltr | three: Aug 5 | back: Aug 5 | solo: Aug 5
+a pressed day by a finger, then flip | rtl | three: Aug 5 | back: Aug 5 | solo: Aug 5
+a wheel downward, then scrollBy 360px, smooth | ltr | three: Sep 5 | back: Sep 5 | solo: Sep 5
+a wheel downward, then scrollBy 360px, smooth | rtl | three: Sep 5 | back: Sep 5 | solo: Sep 5
+dir once 20ms after a wheel of 0.8 | ltr | three: Sep 5 | back: Sep 5 | solo: Mar 1975 5
+dir once 20ms after a wheel of 0.8 | rtl | three: Sep 5 | back: Sep 5 | solo: Mar 1975 5
+dir once during next | ltr | three: Sep 5 | back: Sep 5 | solo: Sep 5
+dir once during next | rtl | three: Sep 5 | back: Sep 5 | solo: Sep 5
+dir once with the first month at rest, then a wheel of 0.8 | ltr | three: Sep 5 | back: Sep 5 | solo: Sep 5
+dir once with the first month at rest, then a wheel of 0.8 | rtl | three: Sep 5 | back: Sep 5 | solo: Sep 5
+flip 40ms after a wheel of 0.8 | ltr | three: Sep 5 | back: Sep 5 | solo: Sep 5
+flip 40ms after a wheel of 0.8 | rtl | three: Sep 5 | back: Sep 5 | solo: Sep 5
+flip 700ms after a wheel of 0.8 | ltr | three: Sep 5 | back: Sep 5 | solo: Sep 5
+flip 700ms after a wheel of 0.8 | rtl | three: Sep 5 | back: Sep 5 | solo: Sep 5
+flip after a pressed day | ltr | three: Jul 5 | back: Aug 5 | solo: Aug 5
+flip after a pressed day | rtl | three: Jul 5 | back: Aug 5 | solo: Aug 5
+flip behind the years | ltr | three: Aug 5 | back: Aug 5 | solo: Aug 5
+flip behind the years | rtl | three: Aug 5 | back: Aug 5 | solo: Aug 5
+flip with the first month at rest, then next | ltr | three: Sep 5 | back: Sep 5 | solo: Sep 5
+flip with the first month at rest, then next | rtl | three: Sep 5 | back: Sep 5 | solo: Sep 5
+flip | ltr | three: Aug 5 (frames with another month in 0 tries) | back: Aug 5 (frames with another month in 0 tries) | solo: Aug 5 (frames with another month in 0 tries)
+flip | rtl | three: Aug 5 (frames with another month in 0 tries) | back: Aug 5 (frames with another month in 0 tries) | solo: Aug 5 (frames with another month in 0 tries)
+next, then flip after 1s, then a wheel of 0.8 | ltr | three: Sep 5 | back: Oct 5 | solo: Oct 5
+next, then flip after 1s, then a wheel of 0.8 | rtl | three: Sep 5 | back: Oct 5 | solo: Oct 5
+scrollBy 360px, smooth, page busy for 150ms | ltr | three: Sep 5 | back: Sep 5 | solo: Sep 5
+scrollBy 360px, smooth, page busy for 150ms | rtl | three: Sep 5 | back: Sep 5 | solo: Sep 5
+scrollBy 360px, smooth, page busy for 400ms | ltr | three: Sep 5 | back: Sep 5 | solo: Sep 5
+scrollBy 360px, smooth, page busy for 400ms | rtl | three: Sep 5 | back: Sep 5 | solo: Sep 5
+wheel of 0.8, page busy for 400ms at its event | ltr | three: Sep 5 | back: Sep 5 | solo: Sep 5
+wheel of 0.8, page busy for 400ms at its event | rtl | three: Sep 5 | back: Sep 5 | solo: Sep 5
+wheel of 0.8, page busy for 400ms from before it | ltr | three: Sep 5 | back: Sep 5 | solo: Sep 5
+wheel of 0.8, page busy for 400ms from before it | rtl | three: Sep 5 | back: Sep 5 | solo: Sep 5
+
+## firefox
+a wheel downward, then scrollBy 360px, smooth | ltr | three: Sep 5 | back: Sep 5 | solo: Sep 5
+a wheel downward, then scrollBy 360px, smooth | rtl | three: Sep 5 | back: Sep 5 | solo: Sep 5
+dir once 20ms after a wheel of 0.8 | ltr | three: Sep 5 | back: Sep 5 | solo: Aug 5
+dir once 20ms after a wheel of 0.8 | rtl | three: Sep 5 | back: Sep 5 | solo: Aug 5
+dir once during next | ltr | three: Sep 5 | back: Sep 5 | solo: Sep 5
+dir once during next | rtl | three: Sep 5 | back: Sep 5 | solo: Sep 5
+dir once with the first month at rest, then a wheel of 0.8 | ltr | three: Sep 5 | back: Sep 5 | solo: Sep 5
+dir once with the first month at rest, then a wheel of 0.8 | rtl | three: Sep 5 | back: Sep 5 | solo: Sep 5
+flip 40ms after a wheel of 0.8 | ltr | three: Aug 5 | back: Aug 5 | solo: Aug 5
+flip 40ms after a wheel of 0.8 | rtl | three: Aug 5 | back: Aug 5 | solo: Aug 5
+flip 700ms after a wheel of 0.8 | ltr | three: Aug 5 | back: Sep 5 | solo: Sep 5
+flip 700ms after a wheel of 0.8 | rtl | three: Aug 5 | back: Sep 5 | solo: Sep 5
+flip after a pressed day | ltr | three: Jul 5 | back: Aug 5 | solo: Aug 5
+flip after a pressed day | rtl | three: Jul 5 | back: Aug 5 | solo: Aug 5
+flip behind the years | ltr | three: Aug 5 | back: Aug 5 | solo: Aug 5
+flip behind the years | rtl | three: Aug 5 | back: Aug 5 | solo: Aug 5
+flip with the first month at rest, then next | ltr | three: Sep 5 | back: Sep 5 | solo: Sep 5
+flip with the first month at rest, then next | rtl | three: Sep 5 | back: Sep 5 | solo: Sep 5
+flip | ltr | three: Jul 5 (frames with another month in 5 tries) | back: Aug 5 (frames with another month in 0 tries) | solo: Aug 5 (frames with another month in 0 tries)
+flip | rtl | three: Jul 5 (frames with another month in 5 tries) | back: Aug 5 (frames with another month in 0 tries) | solo: Aug 5 (frames with another month in 0 tries)
+flip, and next in the same task | ltr | three: Sep 4, Sep free 1 | back: Sep free 3, Sep 2 | solo: Sep 3, Sep free 2
+flip, and next in the same task | rtl | three: Sep 5 | back: Sep 5 | solo: Sep 5
+next, then flip after 1s, then a wheel of 0.8 | ltr | three: Sep 5 | back: Oct 5 | solo: Oct 5
+next, then flip after 1s, then a wheel of 0.8 | rtl | three: Sep 5 | back: Oct 5 | solo: Oct 5
+scrollBy 360px, smooth, page busy for 150ms | ltr | three: Sep 5 | back: Aug 5 | solo: Aug 5
+scrollBy 360px, smooth, page busy for 150ms | rtl | three: Sep 5 | back: Aug 5 | solo: Aug 5
+scrollBy 360px, smooth, page busy for 400ms | ltr | three: Sep 5 | back: Aug 5 | solo: Aug 5
+scrollBy 360px, smooth, page busy for 400ms | rtl | three: Sep 5 | back: Aug 5 | solo: Aug 5
+wheel of 0.8, page busy for 400ms at its event | ltr | three: Sep 5 | back: Sep 5 | solo: Sep 5
+wheel of 0.8, page busy for 400ms at its event | rtl | three: Sep 5 | back: Sep 5 | solo: Sep 5
+wheel of 0.8, page busy for 400ms from before it | ltr | three: Sep 5 | back: Sep 5 | solo: Sep 5
+wheel of 0.8, page busy for 400ms from before it | rtl | three: Sep 5 | back: Sep 5 | solo: Sep 5
+
+## webkit
+a wheel downward, then scrollBy 360px, smooth | ltr | three: Sep 5 | back: Sep 5 | solo: Sep 5
+a wheel downward, then scrollBy 360px, smooth | rtl | three: Sep 5 | back: Sep 5 | solo: Sep 5
+dir once 20ms after a wheel of 0.8 | ltr | three: Aug 5 | back: Aug 5 | solo: Jul 5
+dir once 20ms after a wheel of 0.8 | rtl | three: Aug 5 | back: Aug 5 | solo: Jul 5
+dir once during next | ltr | three: Sep 5 | back: Sep 5 | solo: Sep 5
+dir once during next | rtl | three: Sep 5 | back: Sep 5 | solo: Sep 5
+dir once with the first month at rest, then a wheel of 0.8 | ltr | three: Sep 5 | back: Sep 5 | solo: Sep 5
+dir once with the first month at rest, then a wheel of 0.8 | rtl | three: Sep 5 | back: Sep 5 | solo: Sep 5
+flip 40ms after a wheel of 0.8 | ltr | three: Jul 4, Aug 1 | back: Jul 5 | solo: Jul 5
+flip 40ms after a wheel of 0.8 | rtl | three: Jul 5 | back: Jul 5 | solo: Jul 5
+flip 700ms after a wheel of 0.8 | ltr | three: Aug 5 | back: Sep 5 | solo: Sep 5
+flip 700ms after a wheel of 0.8 | rtl | three: Aug 5 | back: Sep 5 | solo: Sep 5
+flip after a pressed day | ltr | three: Jul 5 | back: Aug 5 | solo: Aug 5
+flip after a pressed day | rtl | three: Jul 5 | back: Aug 5 | solo: Aug 5
+flip behind the years | ltr | three: Aug 5 | back: Aug 5 | solo: Aug 5
+flip behind the years | rtl | three: Aug 5 | back: Aug 5 | solo: Aug 5
+flip with the first month at rest, then next | ltr | three: Sep 5 | back: Sep 5 | solo: Sep 5
+flip with the first month at rest, then next | rtl | three: Sep 5 | back: Sep 5 | solo: Sep 5
+flip | ltr | three: Jul 5 (frames with another month in 5 tries) | back: Aug 5 (frames with another month in 0 tries) | solo: Aug 5 (frames with another month in 0 tries)
+flip | rtl | three: Jul 5 (frames with another month in 5 tries) | back: Aug 5 (frames with another month in 0 tries) | solo: Aug 5 (frames with another month in 0 tries)
+flip, and next in the same task | ltr | three: Sep 5 | back: Sep 5 | solo: Sep 5
+flip, and next in the same task | rtl | three: Sep 5 | back: Sep 5 | solo: Sep 5
+next, then flip after 1s, then a wheel of 0.8 | ltr | three: Sep 5 | back: Oct 5 | solo: Oct 5
+next, then flip after 1s, then a wheel of 0.8 | rtl | three: Sep 5 | back: Oct 5 | solo: Oct 5
+scrollBy 360px, smooth, page busy for 150ms | ltr | three: Sep 5 | back: Aug 5 | solo: Aug 5
+scrollBy 360px, smooth, page busy for 150ms | rtl | three: Sep 5 | back: Aug 5 | solo: Aug 5
+scrollBy 360px, smooth, page busy for 400ms | ltr | three: Sep 5 | back: Aug 5 | solo: Aug 5
+scrollBy 360px, smooth, page busy for 400ms | rtl | three: Sep 5 | back: Aug 5 | solo: Aug 5
+wheel of 0.8, page busy for 400ms at its event | ltr | three: Sep 5 | back: Sep 5 | solo: Sep 5
+wheel of 0.8, page busy for 400ms at its event | rtl | three: Sep 5 | back: Sep 5 | solo: Sep 5
+wheel of 0.8, page busy for 400ms from before it | ltr | three: Sep 5 | back: Sep 5 | solo: Sep 5
+wheel of 0.8, page busy for 400ms from before it | rtl | three: Sep 5 | back: Sep 5 | solo: Sep 5
+
+# 3. ../probes/repair-10/same-task.browser.test.ts.txt: "flip, and next in the same task"
+Time: the header's month, the shown month's distance from its place in pixels, the position in months, "free".
+## chromium
+back 1: 47ms September 2025 542880 0.00 free | 143ms September 2025 no month 7.09 free | 273ms September 2025 no month 57.14 free | 369ms September 2025 no month 171.97 free | 456ms September 2025 no month 579.64 free | 572ms September 2025 no month 948.13 free | 686ms September 2025 no month 1147.52 free | 796ms September 2025 no month 1271.90 free | ...4 more | 1347ms September 2025 no month 1492.09 free | 1446ms September 2025 no month 1501.25 free | 1538ms September 2025 206 1507.43 free | 1619ms September 2025 0 1508.00 free | 1860ms September 2025 0 1508.00 
+back 2: 72ms September 2025 542880 0.00 free | 159ms September 2025 no month 1.65 free | 275ms September 2025 no month 24.43 free | 397ms September 2025 no month 171.97 free | 523ms September 2025 no month 368.93 free | 656ms September 2025 no month 983.74 free | 766ms September 2025 no month 1147.52 free | 861ms September 2025 no month 1271.90 free | ...4 more | 1385ms September 2025 no month 1489.72 free | 1473ms September 2025 no month 1501.25 free | 1558ms September 2025 no month 1506.38 free | 1638ms September 2025 0 1508.00 free | 1880ms September 2025 0 1508.00 
+back 3: 102ms September 2025 542880 0.00 free | 190ms September 2025 no month 3.85 free | 300ms September 2025 no month 57.14 free | 437ms September 2025 no month 209.80 free | 530ms September 2025 no month 647.62 free | 629ms September 2025 no month 948.13 free | 724ms September 2025 no month 1124.89 free | 828ms September 2025 no month 1241.45 free | ...5 more | 1448ms September 2025 no month 1499.76 free | 1531ms September 2025 no month 1505.65 free | 1611ms September 2025 23 1507.94 free | 1692ms September 2025 0 1508.00 free | 1855ms September 2025 0 1508.00 
+three 1: 61ms September 2025 542880 0.00 free | 180ms September 2025 no month 7.09 free | 280ms September 2025 no month 72.77 free | 373ms September 2025 no month 254.81 free | 458ms September 2025 no month 579.64 free | 566ms September 2025 no month 909.24 free | 670ms September 2025 no month 1100.67 free | 761ms September 2025 no month 1224.86 free | ...5 more | 1361ms September 2025 no month 1494.27 free | 1454ms September 2025 no month 1503.75 free | 1534ms September 2025 206 1507.43 free | 1614ms September 2025 0 1508.00 free | 1856ms September 2025 0 1508.00 
+three 2: 52ms September 2025 542880 0.00 free | 155ms September 2025 no month 7.09 free | 268ms September 2025 no month 72.77 free | 379ms September 2025 no month 307.82 free | 487ms September 2025 no month 710.48 free | 603ms September 2025 no month 1016.48 free | 694ms September 2025 no month 1168.71 free | 799ms September 2025 no month 1271.90 free | ...3 more | 1289ms September 2025 no month 1484.41 free | 1394ms September 2025 no month 1499.76 free | 1484ms September 2025 no month 1506.38 free | 1565ms September 2025 0 1508.00 free | 1807ms September 2025 0 1508.00 
+three 3: 70ms September 2025 542880 0.00 free | 155ms September 2025 no month 3.85 free | 241ms September 2025 no month 44.11 free | 343ms September 2025 no month 171.97 free | 457ms September 2025 no month 508.30 free | 566ms September 2025 no month 909.24 free | 646ms September 2025 no month 1046.69 free | 748ms September 2025 no month 1207.27 free | ...3 more | 1277ms September 2025 no month 1471.29 free | 1435ms September 2025 no month 1498.10 free | 1518ms September 2025 no month 1506.97 free | 1598ms September 2025 0 1508.00 free | 1841ms September 2025 0 1508.00 
+
+## firefox
+back 1: 46ms September 2025 542880 0.00 free | 132ms September 2025 no month 133.95 free | 212ms September 2025 no month 815.98 free | 305ms September 2025 no month 1284.53 free | 397ms September 2025 no month 1430.35 free | 478ms September 2025 no month 1482.29 free | 567ms September 2025 no month 1501.56 free | 647ms September 2025 no month 1505.99 free | ...3 more | 970ms September 2025 6 1507.98 free | 1051ms September 2025 2 1508.00 free | 1132ms September 2025 1 1508.00 free | 1212ms September 2025 0 1508.00 free | 1453ms September 2025 0 1508.00 
+back 2: 76ms September 2025 542880 0.00 free | 178ms September 2025 no month 78.34 free | 278ms September 2025 no month 736.52 free | 380ms September 2025 no month 1261.31 free | 477ms September 2025 no month 1450.17 free | 559ms September 2025 no month 1492.97 free | 650ms September 2025 no month 1504.28 free | 733ms September 2025 416 1506.85 free | ...2 more | 974ms September 2025 11 1507.97 free | 1055ms September 2025 3 1507.99 free | 1140ms September 2025 1 1508.00 free | 1224ms September 2025 0 1508.00 free | 1550ms September 2025 0 1508.00 
+back 3: 57ms September 2025 542880 0.00 free | 137ms September 2025 no month 13.33 free | 250ms September 2025 no month 877.98 free | 358ms September 2025 no month 1311.41 free | 452ms September 2025 no month 1453.18 free | 544ms September 2025 no month 1490.15 free | 648ms September 2025 no month 1503.71 free | 755ms September 2025 303 1507.16 free | 837ms September 2025 71 1507.80 free | 938ms September 2025 16 1507.95 free | 1034ms September 2025 5 1507.99 free | 1117ms September 2025 1 1508.00 free | 1199ms September 2025 0 1508.00 free | 1527ms September 2025 0 1508.00 
+three 1: 109ms September 2025 542880 0.00 free | 241ms September 2025 no month 298.08 free | 352ms September 2025 no month 1101.78 free | 450ms September 2025 no month 1395.21 free | 571ms September 2025 no month 1477.33 free | 729ms September 2025 no month 1505.52 free | 823ms September 2025 174 1507.52 free | 911ms September 2025 40 1507.89 free | 991ms September 2025 15 1507.96 free | 1072ms September 2025 4 1507.99 free | 1153ms September 2025 1 1508.00 free | 1235ms September 2025 0 1508.00 free | 1564ms September 2025 0 1508.00 
+three 2: 54ms September 2025 542880 0.00 free | 148ms September 2025 no month 53.47 free | 252ms September 2025 no month 944.68 free | 336ms September 2025 no month 1193.93 free | 443ms September 2025 no month 1447.85 free | 572ms September 2025 no month 1498.23 free | 662ms September 2025 no month 1504.96 free | 747ms September 2025 204 1507.43 free | 829ms September 2025 62 1507.83 free | 910ms September 2025 18 1507.95 free | 998ms September 2025 5 1507.99 free | 1080ms September 2025 1 1508.00 free | 1161ms September 2025 0 1508.00 free | 1486ms September 2025 0 1508.00 
+three 3: 48ms September 2025 542880 0.00 free | 136ms September 2025 no month 283.63 free | 236ms September 2025 no month 1035.38 free | 321ms September 2025 no month 1333.05 free | 411ms September 2025 no month 1447.41 free | 496ms September 2025 no month 1488.27 free | 587ms September 2025 no month 1503.08 free | 679ms September 2025 429 1506.81 free | ...2 more | 922ms September 2025 11 1507.97 free | 1006ms September 2025 3 1507.99 free | 1090ms September 2025 1 1508.00 free | 1171ms September 2025 0 1508.00 free | 1492ms September 2025 0 1508.00 
+
+## webkit
+back 1: 164ms September 2025 542880 0.00 free | 244ms September 2025 no month 127.38 free | 405ms September 2025 0 1508.00 free | 589ms September 2025 0 1508.00 
+back 2: 111ms September 2025 542880 0.00 free | 191ms September 2025 no month 181.26 free | 384ms September 2025 0 1508.00 free | 628ms September 2025 0 1508.00 
+back 3: 97ms September 2025 542880 0.00 free | 179ms September 2025 no month 227.85 free | 340ms September 2025 0 1508.00 free | 501ms September 2025 0 1508.00 
+three 1: 41ms September 2025 542880 0.00 free | 121ms September 2025 no month 45.39 free | 221ms September 2025 no month 1467.19 free | 302ms September 2025 0 1508.00 free | 467ms September 2025 0 1508.00 
+three 2: 70ms September 2025 542880 0.00 free | 160ms September 2025 no month 1155.11 free | 241ms September 2025 no month 1464.32 free | 321ms September 2025 0 1508.00 free | 488ms September 2025 0 1508.00 
+three 3: 97ms September 2025 542880 0.00 free | 177ms September 2025 no month 151.90 free | 337ms September 2025 no month 1503.59 free | 420ms September 2025 0 1508.00 free | 587ms September 2025 0 1508.00 

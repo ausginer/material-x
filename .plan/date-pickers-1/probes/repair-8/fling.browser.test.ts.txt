@@ -1,0 +1,13 @@
+import { it } from 'vitest';
+import { commands, userEvent } from 'vitest/browser';
+import { nextFrame } from '../browser.ts';
+import { PHONE, monthName, openPicker, part, offsetOfMonth, frames } from './modal-date-picker.fixtures.ts';
+const at = (p: any, sg: number, q: number) => { const x = part(p, '.months').getBoundingClientRect(); return [sg < 0 ? x.left + 15 + q * x.width : x.right - 15 - q * x.width, x.top + 150] as [number, number]; };
+for (const dir of ['ltr', 'rtl']) for (const kind of ['alone', 'wheel down after 1', 'wheel down after 5']) for (const steps of [2, 4]) it(kind + ', ' + steps + ' moves | ' + dir, async ({ task }) => {
+  const ends: Record<string, number> = {}; const sg = dir === 'rtl' ? -1 : 1;
+  for (let r = 0; r < 40; r += 1) { const p = await openPicker({ attributes: { value: '2025-08-17', dir }, window: PHONE }); await frames(4);
+    await commands.touch('touchStart', at(p, sg, 0)); for (let i = 1; i <= steps; i += 1) { await commands.touch('touchMove', at(p, sg, (0.35 * i) / steps)); await nextFrame(); } await commands.touch('touchEnd');
+    if (kind !== 'alone') { await frames(kind.endsWith('5') ? 5 : 1); await userEvent.wheel(part(p, '.months'), { delta: { y: 60 } }); }
+    let pos = NaN; let since = performance.now(); while (performance.now() - since < 700) { await nextFrame(); const s = part(p, '.months').scrollLeft; if (s !== pos) { pos = s; since = performance.now(); } }
+    const key = monthName(p) + (Math.abs(offsetOfMonth(p)) < 1 ? '' : ' OFF'); ends[key] = (ends[key] ?? 0) + 1; p.host.remove(); p.opener.remove(); }
+  (task.meta as any).probe = ends; }, 200000);

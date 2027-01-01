@@ -1,0 +1,181 @@
+The rows of DP-70 to DP-74 as a probe, over the form of ../probes/repair-7/form.patch.txt on d0b64e3ec's source, 2026-12-28. The form was then taken out again. Probe ../probes/repair-8/rows.browser.test.ts.txt, one try each.
+A: the boxes around the picker (DP-71). B: the direction of the text (DP-72). C: a second finger (DP-73). D: content-visibility (DP-74). E: a CSS zoom (DP-70).
+
+# 1. The whole form
+chromium: 68 rows, of which "C a second finger first on the header" failed twice by the probe's own mistake: it asked for a scroll that has ended while a finger still held the months. Read again: September, in its place, while the finger holds, and after it has left. With the probe repaired, both pass
+firefox: 62 pass, 0 fail
+webkit: 62 pass, 0 fail
+The rows, in webkit:
+ok   ltr A box at rest: block to grid
+ok   ltr A box at rest: block to contents
+ok   ltr A box at rest: to flex and back
+ok   ltr A box at rest: the host to block
+ok   ltr A box at rest: hidden and shown in one task
+ok   ltr A box, then next: block to grid
+ok   ltr A box, then next: block to contents
+ok   ltr A box, then next: to flex and back
+ok   ltr A box, then next: the host to block
+ok   ltr A box, then next: hidden and shown in one task
+ok   ltr B dir at rest: ancestor
+ok   ltr B dir at rest: host
+ok   ltr B dir at rest, then a wheel of 0.8: ancestor
+ok   ltr B dir at rest, then a wheel of 0.8: host
+ok   ltr B dir at rest, then next: ancestor
+ok   ltr B dir at rest, then next: host
+ok   ltr B dir during next: ancestor
+ok   ltr B dir during next: host
+ok   ltr B dir twice, 300ms apart: ancestor
+ok   ltr B dir twice, 300ms apart: host
+ok   ltr B dir during a wheel of 0.4: ancestor
+ok   ltr B dir during a wheel of 0.4: host
+ok   ltr B dir behind the years: ancestor
+ok   ltr B dir behind the years: host
+ok   ltr B dir of html
+ok   ltr D content-visibility during next, 300ms
+ok   ltr D content-visibility during next, 1500ms
+ok   ltr D content-visibility at rest, and a date written meanwhile
+ok   ltr D content-visibility during a wheel of 0.4
+ok   ltr E zoom 1.25
+ok   ltr E zoom 0.8
+ok   rtl A box at rest: block to grid
+ok   rtl A box at rest: block to contents
+ok   rtl A box at rest: to flex and back
+ok   rtl A box at rest: the host to block
+ok   rtl A box at rest: hidden and shown in one task
+ok   rtl A box, then next: block to grid
+ok   rtl A box, then next: block to contents
+ok   rtl A box, then next: to flex and back
+ok   rtl A box, then next: the host to block
+ok   rtl A box, then next: hidden and shown in one task
+ok   rtl B dir at rest: ancestor
+ok   rtl B dir at rest: host
+ok   rtl B dir at rest, then a wheel of 0.8: ancestor
+ok   rtl B dir at rest, then a wheel of 0.8: host
+ok   rtl B dir at rest, then next: ancestor
+ok   rtl B dir at rest, then next: host
+ok   rtl B dir during next: ancestor
+ok   rtl B dir during next: host
+ok   rtl B dir twice, 300ms apart: ancestor
+ok   rtl B dir twice, 300ms apart: host
+ok   rtl B dir during a wheel of 0.4: ancestor
+ok   rtl B dir during a wheel of 0.4: host
+ok   rtl B dir behind the years: ancestor
+ok   rtl B dir behind the years: host
+ok   rtl B dir of html
+ok   rtl D content-visibility during next, 300ms
+ok   rtl D content-visibility during next, 1500ms
+ok   rtl D content-visibility at rest, and a date written meanwhile
+ok   rtl D content-visibility during a wheel of 0.4
+ok   rtl E zoom 1.25
+ok   rtl E zoom 0.8
+
+# 2. The form with one part taken out again: what fails
+## the container units, chromium, A B E: 56 pass, 0 fail
+  none
+## the container units, webkit, A E: 0 pass, 24 fail
+  ltr A box at rest: block to grid
+  ltr A box at rest: block to contents
+  ltr A box at rest: to flex and back
+  ltr A box at rest: the host to block
+  ltr A box at rest: hidden and shown in one task
+  ltr A box, then next: block to grid
+  ltr A box, then next: block to contents
+  ltr A box, then next: to flex and back
+  ltr A box, then next: the host to block
+  ltr A box, then next: hidden and shown in one task
+  ltr E zoom 1.25
+  ltr E zoom 0.8
+  rtl A box at rest: block to grid
+  rtl A box at rest: block to contents
+  rtl A box at rest: to flex and back
+  rtl A box at rest: the host to block
+  rtl A box at rest: hidden and shown in one task
+  rtl A box, then next: block to grid
+  rtl A box, then next: block to contents
+  rtl A box, then next: to flex and back
+  rtl A box, then next: the host to block
+  rtl A box, then next: hidden and shown in one task
+  rtl E zoom 1.25
+  rtl E zoom 0.8
+## no comparison of the direction, chromium, B: 8 pass, 24 fail
+  ltr B dir at rest: ancestor
+  ltr B dir at rest: host
+  ltr B dir at rest, then a wheel of 0.8: ancestor
+  ltr B dir at rest, then a wheel of 0.8: host
+  ltr B dir at rest, then next: ancestor
+  ltr B dir at rest, then next: host
+  ltr B dir twice, 300ms apart: ancestor
+  ltr B dir twice, 300ms apart: host
+  ltr B dir during a wheel of 0.4: ancestor
+  ltr B dir during a wheel of 0.4: host
+  ltr B dir of html
+  ltr B dir at rest, then a finger of 0.6
+  rtl B dir at rest: ancestor
+  rtl B dir at rest: host
+  rtl B dir at rest, then a wheel of 0.8: ancestor
+  rtl B dir at rest, then a wheel of 0.8: host
+  rtl B dir at rest, then next: ancestor
+  rtl B dir at rest, then next: host
+  rtl B dir twice, 300ms apart: ancestor
+  rtl B dir twice, 300ms apart: host
+  rtl B dir during a wheel of 0.4: ancestor
+  rtl B dir during a wheel of 0.4: host
+  rtl B dir of html
+  rtl B dir at rest, then a finger of 0.6
+## no comparison of the direction, firefox, B: 12 pass, 18 fail
+  ltr B dir at rest: ancestor
+  ltr B dir at rest: host
+  ltr B dir at rest, then a wheel of 0.8: ancestor
+  ltr B dir at rest, then a wheel of 0.8: host
+  ltr B dir at rest, then next: ancestor
+  ltr B dir at rest, then next: host
+  ltr B dir twice, 300ms apart: ancestor
+  ltr B dir twice, 300ms apart: host
+  ltr B dir of html
+  rtl B dir at rest: ancestor
+  rtl B dir at rest: host
+  rtl B dir at rest, then a wheel of 0.8: ancestor
+  rtl B dir at rest, then a wheel of 0.8: host
+  rtl B dir at rest, then next: ancestor
+  rtl B dir at rest, then next: host
+  rtl B dir twice, 300ms apart: ancestor
+  rtl B dir twice, 300ms apart: host
+  rtl B dir of html
+## no comparison of the direction, webkit, B: 8 pass, 22 fail
+  ltr B dir at rest: ancestor
+  ltr B dir at rest: host
+  ltr B dir at rest, then a wheel of 0.8: ancestor
+  ltr B dir at rest, then a wheel of 0.8: host
+  ltr B dir at rest, then next: ancestor
+  ltr B dir at rest, then next: host
+  ltr B dir twice, 300ms apart: ancestor
+  ltr B dir twice, 300ms apart: host
+  ltr B dir during a wheel of 0.4: ancestor
+  ltr B dir during a wheel of 0.4: host
+  ltr B dir of html
+  rtl B dir at rest: ancestor
+  rtl B dir at rest: host
+  rtl B dir at rest, then a wheel of 0.8: ancestor
+  rtl B dir at rest, then a wheel of 0.8: host
+  rtl B dir at rest, then next: ancestor
+  rtl B dir at rest, then next: host
+  rtl B dir twice, 300ms apart: ancestor
+  rtl B dir twice, 300ms apart: host
+  rtl B dir during a wheel of 0.4: ancestor
+  rtl B dir during a wheel of 0.4: host
+  rtl B dir of html
+## every finger on the screen counts, chromium, C: 2 pass, 2 fail
+  ltr C a second finger elsewhere
+  rtl C a second finger elsewhere
+## the rule stops while the months have no size, chromium, D: 0 pass, 8 fail
+  ltr D content-visibility during next, 300ms
+  ltr D content-visibility during next, 1500ms
+  ltr D content-visibility at rest, and a date written meanwhile
+  ltr D content-visibility during a wheel of 0.4
+  rtl D content-visibility during next, 300ms
+  rtl D content-visibility during next, 1500ms
+  rtl D content-visibility at rest, and a date written meanwhile
+  rtl D content-visibility during a wheel of 0.4
+## the rule stops while the months have no size, webkit, D: 8 pass, 0 fail
+  none
+Not run: the last one in firefox.

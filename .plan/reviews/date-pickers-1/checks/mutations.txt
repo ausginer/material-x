@@ -1,0 +1,203 @@
+The failing rows of those that the filter ran, by engine: Chromium, Firefox, WebKit.
+
+DP-1   press gives the drawn calendar                            3 of 3      3 of 3      3 of 3
+DP-3   an invalid text throws                                    3 of 9      3 of 9      3 of 9
+DP-4   module body reads Temporal                                1 of 1      1 of 1      1 of 1
+DP-5   a press writes the value                                  3 of 7      3 of 7      3 of 7
+DP-7a  a press selects a disabled day                            2 of 5      2 of 5      2 of 5
+DP-7b  a key selects a disabled day                              1 of 5      1 of 5      1 of 5
+DP-9a  own lang alone                                            1 of 2      1 of 2      1 of 2
+DP-9b  no follow of own lang                                     2 of 2      2 of 2      2 of 2
+DP-10  ISO month in the grid                                     2 of 4      2 of 4      2 of 4
+DP-11  fixed first day                                           2 of 3      2 of 3      2 of 3
+DP-12a one order                                                 7 of 23     7 of 23     7 of 23
+DP-12b ASCII digits alone                                        3 of 23     3 of 23     3 of 23
+DP-14a target from the scroll position                           4 of 4      4 of 4      4 of 4
+DP-14b snapping stays on in a button scroll                      4 of 4      4 of 4      4 of 4
+DP-15a other months not inert                                    2 of 2      1 of 1      1 of 1
+DP-15b a scroll leaves the tab stop                              1 of 2      1 of 1      1 of 1
+DP-16a keys ignore the direction                                 2 of 25     2 of 25     2 of 25
+DP-16b PageDown is 30 days                                       5 of 25     5 of 25     5 of 25
+DP-17a no aria-current                                           1 of 3      1 of 2      1 of 2
+DP-17b no name of a day                                          1 of 3      1 of 2      1 of 2
+DP-20  cancel action closes without cancel                       2 of 12     2 of 12     2 of 12
+DP-21a a wrong date closes                                       1 of 1      1 of 1      1 of 1
+DP-21b no focus of the wrong field                               1 of 1      1 of 1      1 of 1
+DP-22a the switch clears the selection                           1 of 1      1 of 1      1 of 1
+DP-22b the opening keeps the last view                           1 of 1      1 of 1      1 of 1
+DP-25  today read once                                           1 of 1      1 of 1      1 of 1
+DP-31a one height of the days                                    5 of 8      5 of 8      5 of 8
+DP-31b the header always above                                   5 of 8      5 of 8      5 of 8
+DP-32  mixed from currentColor                                   2 of 2      2 of 2      2 of 2
+DP-35  the input view in the middle                              2 of 2      2 of 2      2 of 2
+DP-36a actions in one row                                        1 of 2      1 of 2      1 of 2
+DP-36b the cancel action above                                   1 of 2      1 of 2      1 of 2
+DP-37  a turn shows the selected month                           1 of 1      1 of 1      1 of 1
+DP-38  an equal write redraws                                    3 of 3      3 of 3      3 of 3
+DP-39  a write is compared with the last write                   1 of 2      1 of 2      1 of 2
+DP-40  a text is set as it is                                    3 of 4      3 of 4      3 of 4
+DP-41  keydown and key alone                                     1 of 1      1 of 1      1 of 1
+DP-46a Enter keeps its default in the text field                 0 of 4      0 of 4      2 of 4
+DP-46b Enter keeps its default on a day                          2 of 4      2 of 4      2 of 4
+DP-47  no hint for the Enter key                                 1 of 1      1 of 1      1 of 1
+DP-48a the closing ends at once                                  5 of 5      5 of 5      5 of 5
+DP-48b a transition of display and overlay alone                 5 of 5      5 of 5      5 of 5
+DP-49  no reaction to a disconnection                            2 of 3      3 of 3      2 of 2
+DP-50a state drawn before the layer shows                        1 of 2      1 of 2      1 of 2
+DP-50b another scrim color                                       1 of 1      1 of 1      1 of 1
+DP-51  an @media in the shadow tree                              0 of 2      2 of 2      2 of 2
+DP-56a no other calendar                                         2 of 2      0 of 2      0 of 2
+DP-56b the grid alone has the other calendar                     2 of 2      0 of 2      0 of 2
+RM     a smooth step under reduced motion                        1 of 1      1 of 1      1 of 1
+LIT    the redline literals of the header, the month button, the gaps and the input view0 of 165    not run     not run
+
+The rows that failed:
+
+DP-1 chromium: should give a pressed day in the ISO calendar, in en-US after 2025-08-17 (DP-1) | should give a pressed day in the ISO calendar, in fa after 2025-08-17 (DP-1) | should give a pressed day in the ISO calendar, in en-US after 2025-08-17[u-ca=hebrew] (DP-1)
+DP-3 chromium: should read value from ISO text, and a text that is no date as null (DP-3, DP-40) | should read min from ISO text, and a text that is no date as null (DP-3, DP-40) | should read max from ISO text, and a text that is no date as null (DP-3, DP-40)
+DP-4 chromium: should define the element in a browser without Temporal (DP-4)
+DP-5 chromium: should drop a pressed day on Escape, and fire no change (DP-5) | should drop a pressed day on the cancel action, and fire no change (DP-5) | should drop a pressed day on a press outside, and fire no change (DP-5)
+DP-7a chromium: should let a day before the selected one take a press, by min, and select nothing | should let a day before the selected one take a press, by isDateDisabled, and select nothing
+DP-7b chromium: should focus a disabled day by a key, and select nothing by Enter or Space
+DP-9a chromium: should take the language of an ancestor across a shadow root, and its own before it
+DP-9b chromium: should take the language of an ancestor across a shadow root, and its own before it | should give a typed date the format of the element’s new language
+DP-10 chromium: should draw the month of en-US-u-ca-hebrew (DP-10) | should draw the 13 months of a Hebrew leap year (DP-10)
+DP-11 chromium: should start the week of en-US on Sunday (DP-11) | should start the week of fa on شنبه (DP-11)
+DP-12a chromium: should read en-GB 17/08/2025 as 17 August 2025 | should read en-GB 17-8-2025 as 17 August 2025 | should read en-GB 17082025 as 17 August 2025 | should read fa ۱۴۰۴/۰۵/۲۶ as 17 August 2025 | should read fa ۱۴۰۴/۵/۲۶ as 17 August 2025 | should read fa 1404/05/26 as 17 August 2025 | should read fa ۱۴۰۴۰۵۲۶ as 17 August 2025
+DP-12b chromium: should read fa ۱۴۰۴/۰۵/۲۶ as 17 August 2025 | should read fa ۱۴۰۴/۵/۲۶ as 17 August 2025 | should read fa ۱۴۰۴۰۵۲۶ as 17 August 2025
+DP-14a chromium: should end five months on after five quick presses of .next (DP-14) | should end five months on after five quick presses of .previous (DP-14) | should end five months on after five quick presses of .next (DP-14) | should end five months on after five quick presses of .previous (DP-14)
+DP-14b chromium: should end five months on after five quick presses of .next (DP-14) | should end five months on after five quick presses of .previous (DP-14) | should end five months on after five quick presses of .next (DP-14) | should end five months on after five quick presses of .previous (DP-14)
+DP-15a chromium: should give the shown month its name and the tab stop after a scroll by the wheel (DP-15) | should expose the shown month alone (DP-15)
+DP-15b chromium: should give the shown month its name and the tab stop after a scroll by the wheel (DP-15)
+DP-16a chromium: should move the focus and the one tab stop by {ArrowRight} | should move the focus and the one tab stop by {ArrowLeft}
+DP-16b chromium: should move the focus and the one tab stop by {PageDown} | should move the focus and the one tab stop by {Shift>}{PageDown}{/Shift} | should move the focus and the one tab stop by {PageDown} | should move the focus and the one tab stop by {Shift>}{PageDown}{/Shift} | should keep up with quick keys across months
+DP-17a chromium: should mark the selected day and today
+DP-17b chromium: should name the grid, its weekdays and its days
+DP-20 chromium: should fire cancel, then close, on the cancel action, and return focus | should stay open with its selection on the cancel action when the page prevents cancel
+DP-21a chromium: should stay open with the error and focus on a wrong date, and close on a right one (DP-21)
+DP-21b chromium: should stay open with the error and focus on a wrong date, and close on a right one (DP-21)
+DP-22a chromium: should keep the selection at each switch, and open in the view of mode (DP-22)
+DP-22b chromium: should keep the selection at each switch, and open in the view of mode (DP-22)
+DP-25 chromium: should draw the day on which it opens as today (DP-25)
+DP-31a chromium: should fit a window of 871 by 361 in each view, with the header beside: true | should fit a window of 865 by 303 in each view, with the header beside: true | should fit a window of 640 by 293 in each view, with the header beside: true | should fit a window of 568 by 320 in each view, with the header beside: true | should fit a window of 560 by 280 in each view, with the header beside: true
+DP-31b chromium: should fit a window of 871 by 361 in each view, with the header beside: true | should fit a window of 865 by 303 in each view, with the header beside: true | should fit a window of 640 by 293 in each view, with the header beside: true | should fit a window of 568 by 320 in each view, with the header beside: true | should fit a window of 560 by 280 in each view, with the header beside: true
+DP-32 chromium: should draw an ordinary day at 38% of its enabled color when it is disabled (DP-32) | should draw today at 38% of its enabled color when it is disabled (DP-32)
+DP-35 chromium: should keep its top edge at the switch, in a window of 412 by 780 (DP-35) | should keep its top edge at the switch, in a window of 900 by 700 (DP-35)
+DP-36a chromium: should put its actions one above the other, the confirm action above, with Tab to the cancel action first (DP-36)
+DP-36b chromium: should put its actions one above the other, the confirm action above, with Tab to the cancel action first (DP-36)
+DP-37 chromium: should keep the view, the month and the selection of an open dialog as the window turns (DP-37)
+DP-38 chromium: should leave a selection in progress and the focus alone at the same date (DP-38) | should leave the text "08/1", its caret and the focus alone at the same date (DP-38) | should leave the text "soon", its caret and the focus alone at the same date (DP-38)
+DP-39 chromium: should replace the user’s date, also by one that the page wrote before (DP-39)
+DP-40 chromium: should read value from ISO text, and a text that is no date as null (DP-3, DP-40) | should read min from ISO text, and a text that is no date as null (DP-3, DP-40) | should read max from ISO text, and a text that is no date as null (DP-3, DP-40)
+DP-41 chromium: should confirm nothing on an Enter that ends a word of an input method (DP-41)
+DP-46a chromium: none
+DP-46b chromium: should confirm by Enter inside a form, and submit nothing (DP-46) | should confirm by Enter outside a form, and submit nothing (DP-46)
+DP-47 chromium: should name the Enter key of an on-screen keyboard done in its text field (DP-47)
+DP-48a chromium: should fade out on close(), over a page that takes presses, and then have no box | should fade out on Escape, over a page that takes presses, and then have no box | should fade out on the confirm action, over a page that takes presses, and then have no box | should fade out on a press on the scrim, over a page that takes presses, and then have no box | should close under an mx-snackbar that was opened over it
+DP-48b chromium: should fade out on close(), over a page that takes presses, and then have no box | should fade out on Escape, over a page that takes presses, and then have no box | should fade out on the confirm action, over a page that takes presses, and then have no box | should fade out on a press on the scrim, over a page that takes presses, and then have no box | should close under an mx-snackbar that was opened over it
+DP-49 chromium: should close and drop the selection when the page removes it, and open with the value | should close and drop the selection when the page removes an element around it, and open with the value
+DP-50a chromium: should keep drawing what it showed when an opening throws during its closing (DP-50)
+DP-50b chromium: should draw the scrim in the page’s --md-sys-color-scrim at its opacity (DP-50)
+DP-51 chromium: none
+DP-56a chromium: should count the days alike in each part with the calendar islamic (DP-56) | should count the days alike in each part with the calendar islamic-rgsa (DP-56)
+DP-56b chromium: should count the days alike in each part with the calendar islamic (DP-56) | should count the days alike in each part with the calendar islamic-rgsa (DP-56)
+RM chromium: should change the month at once under reduced motion
+DP-1 firefox: should give a pressed day in the ISO calendar, in en-US after 2025-08-17 (DP-1) | should give a pressed day in the ISO calendar, in fa after 2025-08-17 (DP-1) | should give a pressed day in the ISO calendar, in en-US after 2025-08-17[u-ca=hebrew] (DP-1)
+DP-3 firefox: should read value from ISO text, and a text that is no date as null (DP-3, DP-40) | should read min from ISO text, and a text that is no date as null (DP-3, DP-40) | should read max from ISO text, and a text that is no date as null (DP-3, DP-40)
+DP-4 firefox: should define the element in a browser without Temporal (DP-4)
+DP-5 firefox: should drop a pressed day on Escape, and fire no change (DP-5) | should drop a pressed day on the cancel action, and fire no change (DP-5) | should drop a pressed day on a press outside, and fire no change (DP-5)
+DP-7a firefox: should let a day before the selected one take a press, by min, and select nothing | should let a day before the selected one take a press, by isDateDisabled, and select nothing
+DP-7b firefox: should focus a disabled day by a key, and select nothing by Enter or Space
+DP-9a firefox: should take the language of an ancestor across a shadow root, and its own before it
+DP-9b firefox: should take the language of an ancestor across a shadow root, and its own before it | should give a typed date the format of the element’s new language
+DP-10 firefox: should draw the month of en-US-u-ca-hebrew (DP-10) | should draw the 13 months of a Hebrew leap year (DP-10)
+DP-11 firefox: should start the week of en-US on Sunday (DP-11) | should start the week of fa on شنبه (DP-11)
+DP-12a firefox: should read en-GB 17/08/2025 as 17 August 2025 | should read en-GB 17-8-2025 as 17 August 2025 | should read en-GB 17082025 as 17 August 2025 | should read fa ۱۴۰۴/۰۵/۲۶ as 17 August 2025 | should read fa ۱۴۰۴/۵/۲۶ as 17 August 2025 | should read fa 1404/05/26 as 17 August 2025 | should read fa ۱۴۰۴۰۵۲۶ as 17 August 2025
+DP-12b firefox: should read fa ۱۴۰۴/۰۵/۲۶ as 17 August 2025 | should read fa ۱۴۰۴/۵/۲۶ as 17 August 2025 | should read fa ۱۴۰۴۰۵۲۶ as 17 August 2025
+DP-14a firefox: should end five months on after five quick presses of .next (DP-14) | should end five months on after five quick presses of .previous (DP-14) | should end five months on after five quick presses of .next (DP-14) | should end five months on after five quick presses of .previous (DP-14)
+DP-14b firefox: should end five months on after five quick presses of .next (DP-14) | should end five months on after five quick presses of .previous (DP-14) | should end five months on after five quick presses of .next (DP-14) | should end five months on after five quick presses of .previous (DP-14)
+DP-15a firefox: should give the shown month its name and the tab stop after a scroll by the wheel (DP-15)
+DP-15b firefox: should give the shown month its name and the tab stop after a scroll by the wheel (DP-15)
+DP-16a firefox: should move the focus and the one tab stop by {ArrowRight} | should move the focus and the one tab stop by {ArrowLeft}
+DP-16b firefox: should move the focus and the one tab stop by {PageDown} | should move the focus and the one tab stop by {Shift>}{PageDown}{/Shift} | should move the focus and the one tab stop by {PageDown} | should move the focus and the one tab stop by {Shift>}{PageDown}{/Shift} | should keep up with quick keys across months
+DP-17a firefox: should mark the selected day and today
+DP-17b firefox: should name the grid, its weekdays and its days
+DP-20 firefox: should fire cancel, then close, on the cancel action, and return focus | should stay open with its selection on the cancel action when the page prevents cancel
+DP-21a firefox: should stay open with the error and focus on a wrong date, and close on a right one (DP-21)
+DP-21b firefox: should stay open with the error and focus on a wrong date, and close on a right one (DP-21)
+DP-22a firefox: should keep the selection at each switch, and open in the view of mode (DP-22)
+DP-22b firefox: should keep the selection at each switch, and open in the view of mode (DP-22)
+DP-25 firefox: should draw the day on which it opens as today (DP-25)
+DP-31a firefox: should fit a window of 871 by 361 in each view, with the header beside: true | should fit a window of 865 by 303 in each view, with the header beside: true | should fit a window of 640 by 293 in each view, with the header beside: true | should fit a window of 568 by 320 in each view, with the header beside: true | should fit a window of 560 by 280 in each view, with the header beside: true
+DP-31b firefox: should fit a window of 871 by 361 in each view, with the header beside: true | should fit a window of 865 by 303 in each view, with the header beside: true | should fit a window of 640 by 293 in each view, with the header beside: true | should fit a window of 568 by 320 in each view, with the header beside: true | should fit a window of 560 by 280 in each view, with the header beside: true
+DP-32 firefox: should draw an ordinary day at 38% of its enabled color when it is disabled (DP-32) | should draw today at 38% of its enabled color when it is disabled (DP-32)
+DP-35 firefox: should keep its top edge at the switch, in a window of 412 by 780 (DP-35) | should keep its top edge at the switch, in a window of 900 by 700 (DP-35)
+DP-36a firefox: should put its actions one above the other, the confirm action above, with Tab to the cancel action first (DP-36)
+DP-36b firefox: should put its actions one above the other, the confirm action above, with Tab to the cancel action first (DP-36)
+DP-37 firefox: should keep the view, the month and the selection of an open dialog as the window turns (DP-37)
+DP-38 firefox: should leave a selection in progress and the focus alone at the same date (DP-38) | should leave the text "08/1", its caret and the focus alone at the same date (DP-38) | should leave the text "soon", its caret and the focus alone at the same date (DP-38)
+DP-39 firefox: should replace the user’s date, also by one that the page wrote before (DP-39)
+DP-40 firefox: should read value from ISO text, and a text that is no date as null (DP-3, DP-40) | should read min from ISO text, and a text that is no date as null (DP-3, DP-40) | should read max from ISO text, and a text that is no date as null (DP-3, DP-40)
+DP-41 firefox: should confirm nothing on an Enter that ends a word of an input method (DP-41)
+DP-46a firefox: none
+DP-46b firefox: should confirm by Enter inside a form, and submit nothing (DP-46) | should confirm by Enter outside a form, and submit nothing (DP-46)
+DP-47 firefox: should name the Enter key of an on-screen keyboard done in its text field (DP-47)
+DP-48a firefox: should fade out on close(), over a page that takes presses, and then have no box | should fade out on Escape, over a page that takes presses, and then have no box | should fade out on the confirm action, over a page that takes presses, and then have no box | should fade out on a press on the scrim, over a page that takes presses, and then have no box | should close under an mx-snackbar that was opened over it
+DP-48b firefox: should fade out on close(), over a page that takes presses, and then have no box | should fade out on Escape, over a page that takes presses, and then have no box | should fade out on the confirm action, over a page that takes presses, and then have no box | should fade out on a press on the scrim, over a page that takes presses, and then have no box | should close under an mx-snackbar that was opened over it
+DP-49 firefox: should close and drop the selection when the page removes it, and open with the value | should close and drop the selection when the page removes an element around it, and open with the value | should stay as it is through a moveBefore() that keeps it shown, and close otherwise
+DP-50a firefox: should keep drawing what it showed when an opening throws during its closing (DP-50)
+DP-50b firefox: should draw the scrim in the page’s --md-sys-color-scrim at its opacity (DP-50)
+DP-51 firefox: should lay out a new dialog and one that joins again by a window that turns on its side before | should lay out a new dialog and one that joins again by a window that turns upright before
+DP-56a firefox: none
+DP-56b firefox: none
+RM firefox: should change the month at once under reduced motion
+DP-1 webkit: should give a pressed day in the ISO calendar, in en-US after 2025-08-17 (DP-1) | should give a pressed day in the ISO calendar, in fa after 2025-08-17 (DP-1) | should give a pressed day in the ISO calendar, in en-US after 2025-08-17[u-ca=hebrew] (DP-1)
+DP-3 webkit: should read value from ISO text, and a text that is no date as null (DP-3, DP-40) | should read min from ISO text, and a text that is no date as null (DP-3, DP-40) | should read max from ISO text, and a text that is no date as null (DP-3, DP-40)
+DP-4 webkit: should define the element in a browser without Temporal (DP-4)
+DP-5 webkit: should drop a pressed day on Escape, and fire no change (DP-5) | should drop a pressed day on the cancel action, and fire no change (DP-5) | should drop a pressed day on a press outside, and fire no change (DP-5)
+DP-7a webkit: should let a day before the selected one take a press, by min, and select nothing | should let a day before the selected one take a press, by isDateDisabled, and select nothing
+DP-7b webkit: should focus a disabled day by a key, and select nothing by Enter or Space
+DP-9a webkit: should take the language of an ancestor across a shadow root, and its own before it
+DP-9b webkit: should take the language of an ancestor across a shadow root, and its own before it | should give a typed date the format of the element’s new language
+DP-10 webkit: should draw the month of en-US-u-ca-hebrew (DP-10) | should draw the 13 months of a Hebrew leap year (DP-10)
+DP-11 webkit: should start the week of en-US on Sunday (DP-11) | should start the week of fa on شنبه (DP-11)
+DP-12a webkit: should read en-GB 17/08/2025 as 17 August 2025 | should read en-GB 17-8-2025 as 17 August 2025 | should read en-GB 17082025 as 17 August 2025 | should read fa ۱۴۰۴/۰۵/۲۶ as 17 August 2025 | should read fa ۱۴۰۴/۵/۲۶ as 17 August 2025 | should read fa 1404/05/26 as 17 August 2025 | should read fa ۱۴۰۴۰۵۲۶ as 17 August 2025
+DP-12b webkit: should read fa ۱۴۰۴/۰۵/۲۶ as 17 August 2025 | should read fa ۱۴۰۴/۵/۲۶ as 17 August 2025 | should read fa ۱۴۰۴۰۵۲۶ as 17 August 2025
+DP-14a webkit: should end five months on after five quick presses of .next (DP-14) | should end five months on after five quick presses of .previous (DP-14) | should end five months on after five quick presses of .next (DP-14) | should end five months on after five quick presses of .previous (DP-14)
+DP-14b webkit: should end five months on after five quick presses of .next (DP-14) | should end five months on after five quick presses of .previous (DP-14) | should end five months on after five quick presses of .next (DP-14) | should end five months on after five quick presses of .previous (DP-14)
+DP-15a webkit: should give the shown month its name and the tab stop after a scroll by the wheel (DP-15)
+DP-15b webkit: should give the shown month its name and the tab stop after a scroll by the wheel (DP-15)
+DP-16a webkit: should move the focus and the one tab stop by {ArrowRight} | should move the focus and the one tab stop by {ArrowLeft}
+DP-16b webkit: should move the focus and the one tab stop by {PageDown} | should move the focus and the one tab stop by {Shift>}{PageDown}{/Shift} | should move the focus and the one tab stop by {PageDown} | should move the focus and the one tab stop by {Shift>}{PageDown}{/Shift} | should keep up with quick keys across months
+DP-17a webkit: should mark the selected day and today
+DP-17b webkit: should name the grid, its weekdays and its days
+DP-20 webkit: should fire cancel, then close, on the cancel action, and return focus | should stay open with its selection on the cancel action when the page prevents cancel
+DP-21a webkit: should stay open with the error and focus on a wrong date, and close on a right one (DP-21)
+DP-21b webkit: should stay open with the error and focus on a wrong date, and close on a right one (DP-21)
+DP-22a webkit: should keep the selection at each switch, and open in the view of mode (DP-22)
+DP-22b webkit: should keep the selection at each switch, and open in the view of mode (DP-22)
+DP-25 webkit: should draw the day on which it opens as today (DP-25)
+DP-31a webkit: should fit a window of 871 by 361 in each view, with the header beside: true | should fit a window of 865 by 303 in each view, with the header beside: true | should fit a window of 640 by 293 in each view, with the header beside: true | should fit a window of 568 by 320 in each view, with the header beside: true | should fit a window of 560 by 280 in each view, with the header beside: true
+DP-31b webkit: should fit a window of 871 by 361 in each view, with the header beside: true | should fit a window of 865 by 303 in each view, with the header beside: true | should fit a window of 640 by 293 in each view, with the header beside: true | should fit a window of 568 by 320 in each view, with the header beside: true | should fit a window of 560 by 280 in each view, with the header beside: true
+DP-32 webkit: should draw an ordinary day at 38% of its enabled color when it is disabled (DP-32) | should draw today at 38% of its enabled color when it is disabled (DP-32)
+DP-35 webkit: should keep its top edge at the switch, in a window of 412 by 780 (DP-35) | should keep its top edge at the switch, in a window of 900 by 700 (DP-35)
+DP-36a webkit: should put its actions one above the other, the confirm action above, with Tab to the cancel action first (DP-36)
+DP-36b webkit: should put its actions one above the other, the confirm action above, with Tab to the cancel action first (DP-36)
+DP-37 webkit: should keep the view, the month and the selection of an open dialog as the window turns (DP-37)
+DP-38 webkit: should leave a selection in progress and the focus alone at the same date (DP-38) | should leave the text "08/1", its caret and the focus alone at the same date (DP-38) | should leave the text "soon", its caret and the focus alone at the same date (DP-38)
+DP-39 webkit: should replace the user’s date, also by one that the page wrote before (DP-39)
+DP-40 webkit: should read value from ISO text, and a text that is no date as null (DP-3, DP-40) | should read min from ISO text, and a text that is no date as null (DP-3, DP-40) | should read max from ISO text, and a text that is no date as null (DP-3, DP-40)
+DP-41 webkit: should confirm nothing on an Enter that ends a word of an input method (DP-41)
+DP-46a webkit: should confirm by Enter inside a form, and submit nothing (DP-46) | should confirm by Enter outside a form, and submit nothing (DP-46)
+DP-46b webkit: should confirm by Enter inside a form, and submit nothing (DP-46) | should confirm by Enter outside a form, and submit nothing (DP-46)
+DP-47 webkit: should name the Enter key of an on-screen keyboard done in its text field (DP-47)
+DP-48a webkit: should fade out on close(), over a page that takes presses, and then have no box | should fade out on Escape, over a page that takes presses, and then have no box | should fade out on the confirm action, over a page that takes presses, and then have no box | should fade out on a press on the scrim, over a page that takes presses, and then have no box | should close under an mx-snackbar that was opened over it
+DP-48b webkit: should fade out on close(), over a page that takes presses, and then have no box | should fade out on Escape, over a page that takes presses, and then have no box | should fade out on the confirm action, over a page that takes presses, and then have no box | should fade out on a press on the scrim, over a page that takes presses, and then have no box | should close under an mx-snackbar that was opened over it
+DP-49 webkit: should close and drop the selection when the page removes it, and open with the value | should close and drop the selection when the page removes an element around it, and open with the value
+DP-50a webkit: should keep drawing what it showed when an opening throws during its closing (DP-50)
+DP-50b webkit: should draw the scrim in the page’s --md-sys-color-scrim at its opacity (DP-50)
+DP-51 webkit: should lay out a new dialog and one that joins again by a window that turns on its side before | should lay out a new dialog and one that joins again by a window that turns upright before
+DP-56a webkit: none
+DP-56b webkit: none
+RM webkit: should change the month at once under reduced motion
+LIT chromium: none

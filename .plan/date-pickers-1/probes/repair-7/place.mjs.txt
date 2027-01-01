@@ -1,0 +1,28 @@
+
+import {engines,setZoom} from './lib.mjs';
+const html=(kind,dir)=>{
+  const row=1507, n=2412;
+  const h=kind!=='list', size=h?360:300, pool=h?3:6;
+  const items=Array.from({length:pool},(_,i)=>{const r=h?row-1+i:row-1+i;return '<div class="item" style="--r:'+r+'">'+r+'</div>'}).join('');
+  return '<!doctype html><html dir="'+dir+'"><style>body{margin:0}#s{position:relative;overflow:auto;'+(h?'width:360px;height:300px;'+(kind==='snap'?'scroll-snap-type:x mandatory;':''):'width:360px;height:600px;')+'}#t{position:relative;overflow:clip;'+(h?'height:100%;width:'+n*360+'px':'height:'+n*300+'px')+'}.item{position:absolute;'+(h?'inset-block:0;width:360px;inset-inline-start:calc(var(--r)*360px);scroll-snap-align:start':'inset-inline:0;height:300px;top:calc(var(--r)*300px)')+'}</style><main id=w><div id=s><div id=t>'+items+'</div></div></main>';
+};
+const read=(kind)=>{const s=document.querySelector('#s');return Math.round((kind==='list'?s.scrollTop/300:Math.abs(s.scrollLeft)/360)*100)/100;};
+const acts={
+  'nothing':()=>{},
+  'an ancestor from block to grid':()=>{w.style.display='grid';},
+  'hidden and shown in one task, with a read of the layout':()=>{w.style.display='none';void w.offsetHeight;w.style.display='';void w.offsetHeight;},
+  'hidden and shown 300ms apart':async()=>{w.style.display='none';await new Promise(r=>setTimeout(r,300));w.style.display='';},
+  'content-visibility: hidden for 300ms':async()=>{w.style.contentVisibility='hidden';await new Promise(r=>setTimeout(r,300));w.style.contentVisibility='';},
+  'dir turned on an ancestor':()=>{w.dir=getComputedStyle(w).direction==='rtl'?'ltr':'rtl';},
+  'page zoom 1.25':null,'page zoom 0.8':null,
+};
+console.log('The row at the start of a scroll container that stood at row 1507, 800ms after the act. Plain elements, no package, no script that places anything. 2 tries each, both directions.');
+for(const [name,type] of Object.entries(engines)){const b=await type.launch();console.log('## '+name+' '+b.version());
+ for(const kind of ['snap','free','list']) for(const [act,fn] of Object.entries(acts)){ if(!fn&&name!=='webkit')continue; const out=[];
+  for(const dir of ['ltr','rtl'])for(let i=0;i<2;i++){const c=await b.newContext({viewport:{width:1000,height:900}});const p=await c.newPage();await p.setContent(html(kind,dir));
+   await p.evaluate((kind)=>{const rtl=document.documentElement.dir==='rtl';if(kind==='list')s.scrollTop=1507*300;else s.scrollLeft=(rtl?-1:1)*1507*360;},kind);await p.waitForTimeout(300);
+   const before=await p.evaluate(read,kind);if(before!==1507)out.push('start '+before);
+   if(fn)await p.evaluate(fn);else await setZoom(p,+act.split(' ').at(-1));
+   await p.waitForTimeout(800);out.push(await p.evaluate(read,kind));await c.close();}
+  console.log({snap:'months across, snapping',free:'months across, no snapping',list:'a list of months down, no snapping'}[kind]+' | '+act+': '+out.join(' '));}
+ await b.close();}
