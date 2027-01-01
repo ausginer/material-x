@@ -275,7 +275,7 @@
       "slug": "chips",
       "title": "Chips",
       "release": "2026-12-17_12-20-16",
-      "pulled": "2026-12-30",
+      "pulled": "2027-01-01",
       "contentFile": "592d28d0-0c82-4642-a203-556b1e0581b0.json",
       "tabs": [
         {
@@ -297,7 +297,7 @@
       ],
       "updatedTimestamp": "2026-12-08T06:58:08.043Z",
       "latestChunkTimestamp": "2026-12-08T06:58:08.043Z",
-      "sha256": "02f9b3d889a94681e5a64627c944a984cbea4802d8d8fc94291281c8fae2ac8d"
+      "sha256": "316ec0a0215c3e66cdb58009d93fb961881a49cc39b244be4995f9bcd740e409"
     },
     {
       "address": "components/date-pickers",
@@ -507,7 +507,7 @@
       "slug": "lists",
       "title": "Lists",
       "release": "2026-12-17_12-20-16",
-      "pulled": "2026-12-30",
+      "pulled": "2027-01-01",
       "contentFile": "6d4033c2-f92c-4c43-b585-b3bce8468d48.json",
       "tabs": [
         {
@@ -529,7 +529,7 @@
       ],
       "updatedTimestamp": "2026-12-08T13:03:06.128Z",
       "latestChunkTimestamp": "2026-12-08T13:03:06.128Z",
-      "sha256": "c7a803b43ee1ffa938094e4ff74875fbef34d796654ec76761b8ea0e6f32c114"
+      "sha256": "f397ca800d7d206b3bb52382f36a1c652da80b170d0f5d6e5de24875e655ba42"
     },
     {
       "address": "components/loading-indicator",
@@ -565,7 +565,7 @@
       "slug": "menus",
       "title": "Menus",
       "release": "2026-12-17_12-20-16",
-      "pulled": "2026-12-30",
+      "pulled": "2027-01-01",
       "contentFile": "24b60c3f-1ec7-48df-b175-0d8e011a8106.json",
       "tabs": [
         {
@@ -587,7 +587,7 @@
       ],
       "updatedTimestamp": "2026-11-23T18:36:53.462Z",
       "latestChunkTimestamp": "2026-11-23T18:36:53.462Z",
-      "sha256": "4fd57bd271a8fd7d83a84f0c2c5802bc04437512ac765b631269aea9c46491f0"
+      "sha256": "6135d96c67a8a39154712671a8cf2f450b3960bb245024feb9f361c2e5d2a925"
     },
     {
       "address": "components/navigation-bar",
@@ -774,7 +774,7 @@
       "slug": "search",
       "title": "Search",
       "release": "2026-12-17_12-20-16",
-      "pulled": "2026-12-30",
+      "pulled": "2027-01-01",
       "contentFile": "22081e54-b56a-47b2-b137-9ba82953f05e.json",
       "tabs": [
         {
@@ -796,7 +796,7 @@
       ],
       "updatedTimestamp": "2026-12-14T10:24:23.906Z",
       "latestChunkTimestamp": "2026-12-14T10:24:23.906Z",
-      "sha256": "ad358c7a6d390e512cf6d722e6f167c8480b203ef184dcc9af74fe5b493e8147"
+      "sha256": "1670dc02242196f577816eea29584b7b64e0c99d45f15ed89efd297947c2ab82"
     },
     {
       "address": "components/segmented-buttons",
@@ -2145,7 +2145,7 @@
       ],
       "updatedTimestamp": "2026-11-23T18:36:53.462Z",
       "latestChunkTimestamp": "2026-11-23T18:36:53.462Z",
-      "sha256": "96da0da91c13a912741cf376b1c6b4b42c9fa1550f75d6bccc14428813beb20d"
+      "sha256": "0e93b7d0ca2a820d1e67dbc6e15c66321c1247e89148ce35acdb985a52abfc2d"
     }
   ]
 }

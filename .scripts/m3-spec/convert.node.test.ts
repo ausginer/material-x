@@ -449,6 +449,19 @@ describe('convertPage what the site shows and hides (P22)', () => {
     );
   });
 
+  it('should write a caption’s custom name in bold without the spaces around it (#1346)', () => {
+    const { markdown } = page(
+      'components',
+      content(
+        section('Tab 1', {
+          ...image('a', 1),
+          captionModifierCustomName: ' Button groups ',
+        }),
+      ),
+    );
+    expect(markdown).toContain('\n\n**Button groups**\n\nCaption of a');
+  });
+
   it('should refuse a caption modifier that has no label', () => {
     expect(() =>
       convert(
@@ -874,5 +887,32 @@ describe('convertPage variant table (P16)', () => {
         url: 'https://m3.material.io/components/fab#block-Overview',
       },
     ]);
+  });
+
+  describe('with a bold head (#1288)', () => {
+    const bold = content(
+      section(
+        'Overview',
+        text(
+          '<table><thead><tr><th><strong>Variant</strong></th><th><strong>M3</strong></th><th><strong>M3 Expressive</strong></th></tr></thead><tbody><tr><td>FAB</td><td>Available</td><td>Available</td></tr><tr><td>Small FAB</td><td>Available</td><td>Not recommended</td></tr></tbody></table>',
+        ),
+      ),
+    );
+
+    it('should drop the M3 column and the rows marked Not recommended', () => {
+      const { markdown } = page('components/fab', bold);
+      expect([
+        markdown.includes(
+          '| **Variant** | **M3 Expressive** |\n| --- | --- |\n| FAB | Available |\n',
+        ),
+        markdown.includes('Small FAB'),
+      ]).toEqual([true, false]);
+    });
+
+    it('should name the table in the page’s head', () => {
+      expect(page('components/fab', bold).leftOut).toEqual(
+        page('components/fab', file).leftOut,
+      );
+    });
   });
 });

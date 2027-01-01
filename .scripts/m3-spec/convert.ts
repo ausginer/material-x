@@ -347,7 +347,7 @@ function parseChunk(
       }
       const customName = string(raw, 'captionModifierCustomName');
       const label =
-        (customName && plainText(page, customName)) ??
+        (customName && plainText(page, customName).trim()) ??
         (modifier && CAPTION_LABELS[modifier]);
       const linkUrl = string(raw, 'linkUrl');
       items.push({
@@ -525,10 +525,10 @@ function leaveOutBaselineParts(
  * cell says _Not recommended_, or the table itself when it has no such columns.
  */
 function expressiveTable(table: Table): Table | undefined {
-  const m3 = table.head.findIndex((cell) => /^M3$/u.test(cell.trim()));
-  const expressive = table.head.findIndex((cell) =>
-    /^M3 Expressive$/iu.test(cell.trim()),
-  );
+  // The site writes some tables' heads in bold, and a cell holds its marks.
+  const names = table.head.map((cell) => cell.replaceAll('**', '').trim());
+  const m3 = names.indexOf('M3');
+  const expressive = names.findIndex((name) => /^M3 Expressive$/iu.test(name));
   if (m3 < 0 || expressive < 0) {
     return undefined;
   }
