@@ -31,6 +31,7 @@ import {
   openPrerenderedTabs,
   readFocusedIndicator,
   select,
+  SLOT_MOVES,
   type TabsFixture,
   type TabsKind,
   type TabsOptions,
@@ -703,6 +704,98 @@ describe('mx-tabs indicator motion', () => {
           0,
         );
       });
+    },
+  );
+
+  describe.each(['tabs', 'link-tabs'] as const)(
+    'mx-%s whose page’s own element moves a slot with a tab in it (#1327)',
+    (kind) => {
+      describe.each(SLOT_MOVES)('when %s', (_, move) => {
+        it('should move the indicator from the second container’s drawn tab when the page then selects the tab in one task', async () => {
+          const bars = await createSlottedBars({
+            kind,
+            others: ['Papa', 'Quebec', 'Romeo'],
+            isLastApart: true,
+          });
+          const { items, others } = bars;
+
+          items[0]!.toggleAttribute('selected', false);
+          others[0]!.toggleAttribute('selected', false);
+          move(bars);
+          items[3]!.toggleAttribute('selected', true);
+          // Also once each container has read its slot.
+          await slotChanged();
+          holdMotion(items[3]!, 0);
+
+          expect(
+            indicatorOf(items[3]!).getBoundingClientRect().left,
+          ).toBeCloseTo(
+            indicatorOf(others[0]!).getBoundingClientRect().left,
+            0,
+          );
+        });
+
+        it('should draw the indicator in place when the page selected the tab before it in one task', async () => {
+          const bars = await createSlottedBars({
+            kind,
+            others: ['Papa', 'Quebec', 'Romeo'],
+            isLastApart: true,
+          });
+          const { items } = bars;
+
+          select(items, items[3]!);
+          move(bars);
+          await slotChanged();
+
+          expect([
+            animationsOf(items[3]!),
+            getComputedStyle(indicatorOf(items[3]!)).transform,
+          ]).toEqual([[], 'none']);
+        });
+      });
+
+      it('should move the indicator from the container’s drawn tab when the slot comes from a plain element and the page then selects the tab in one task', async () => {
+        const { first, items, second, others } = await createSlottedBars({
+          kind,
+          others: ['Papa', 'Quebec'],
+          isSecondPlain: true,
+        });
+
+        items[0]!.toggleAttribute('selected', false);
+        others[0]!.toggleAttribute('selected', false);
+        first.append(second.querySelector('slot[name="other"]')!);
+        others[1]!.toggleAttribute('selected', true);
+        holdMotion(others[1]!, 0);
+
+        expect(
+          indicatorOf(others[1]!).getBoundingClientRect().left,
+        ).toBeCloseTo(indicatorOf(items[0]!).getBoundingClientRect().left, 0);
+      });
+
+      it.each([
+        ['before', 'slot="other" selected'],
+        ['after', 'selected slot="other"'],
+      ])(
+        'should draw the indicator in place when the page adds a selected tab as markup, with its slot %s its selected',
+        async (_, attributes) => {
+          const { items, others } = await createSlottedBars({
+            kind,
+            others: ['Papa', 'Quebec', 'Romeo'],
+          });
+          const tag = items[0]!.localName;
+
+          others[0]!.toggleAttribute('selected', false);
+          others[2]!.insertAdjacentHTML(
+            'afterend',
+            `<${tag} ${attributes}>Sierra</${tag}>`,
+          );
+          await slotChanged();
+
+          expect(
+            animationsOf(others[2]!.nextElementSibling as HTMLElement),
+          ).toEqual([]);
+        },
+      );
     },
   );
 

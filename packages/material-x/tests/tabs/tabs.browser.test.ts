@@ -25,6 +25,7 @@ import {
   nextTask,
   openPrerenderedTabs,
   select,
+  SLOT_MOVES,
   type SlottedBars,
   type TabsFixture,
   type TabsOptions,
@@ -376,7 +377,10 @@ describe.each(['tabs', 'link-tabs'] as const)(
      * Two bars, or a bar and a plain element, that a page's own element gives
      * its tabs to by their `slot`. The user has scrolled the first bar to 60px.
      */
-    const createScrolledBars = async (isSecondPlain = false) => {
+    const createScrolledBars = async ({
+      isSecondPlain = false,
+      isLastApart = false,
+    } = {}) => {
       const fixture = await createSlottedBars({
         kind,
         labels: Array.from({ length: 20 }, (_, index) => `Tab ${index}`),
@@ -384,6 +388,7 @@ describe.each(['tabs', 'link-tabs'] as const)(
         layout: 'scrollable',
         width: 400,
         isSecondPlain,
+        isLastApart,
       });
       barOf(fixture.first).scrollLeft = 60;
       await nextPaint();
@@ -414,7 +419,7 @@ describe.each(['tabs', 'link-tabs'] as const)(
     });
 
     it('should stay where the user scrolled it when the slot attribute moves a tab out of every bar and the page selects it in one task (#1281)', async () => {
-      const fixture = await createScrolledBars(true);
+      const fixture = await createScrolledBars({ isSecondPlain: true });
       // The tab's new place is out of the bar's view along the inline axis, and
       // the bar would scroll towards it.
       fixture.second.style.marginInlineStart = '600px';
@@ -423,6 +428,42 @@ describe.each(['tabs', 'link-tabs'] as const)(
       await nextPaint();
 
       expect(barOf(fixture.first).scrollLeft).toBe(60);
+    });
+
+    it.each(SLOT_MOVES)(
+      'should show the tab in the second bar, and leave the first where the user scrolled it, when %s and selects the tab in one task (#1327)',
+      async (_, move) => {
+        const bars = await createScrolledBars({ isLastApart: true });
+        const { first, items, second, others } = bars;
+        const moved = items.at(-1)!;
+
+        items[0]!.toggleAttribute('selected', false);
+        others[0]!.toggleAttribute('selected', false);
+        move(bars);
+        moved.toggleAttribute('selected', true);
+        await nextPaint();
+
+        expect({
+          first: barOf(first).scrollLeft,
+          hasScrolled: barOf(second).scrollLeft > 0,
+          cut: cutOf(second, moved),
+        }).toEqual({ first: 60, hasScrolled: true, cut: [0, 0] });
+      },
+    );
+
+    it('should stay where the user scrolled it when the page adds a selected tab as markup', async () => {
+      const { bar, items } = await createBar(0);
+      await nextFrame();
+      bar.scrollLeft = 60;
+      const tag = items[0]!.localName;
+
+      items[0]!.toggleAttribute('selected', false);
+      items
+        .at(-1)!
+        .insertAdjacentHTML('afterend', `<${tag} selected>Added</${tag}>`);
+      await nextPaint();
+
+      expect(bar.scrollLeft).toBe(60);
     });
   },
 );
