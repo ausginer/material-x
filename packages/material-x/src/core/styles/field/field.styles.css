@@ -196,7 +196,8 @@ slot:has-slotted {
 /*
  * The hidden lines, which give rows of the grid the heights of enlarged lines.
  * They are pseudo-elements of an element without a box, so they are items of
- * the grid. The host's own pseudo-elements are the page's.
+ * the grid. The host's own pseudo-elements are the page's, except the
+ * `::after` of the select, which is its arrow.
  *
  * The first item of the first row gives the field its baseline. That item is
  * the container, so the lines come after it.
