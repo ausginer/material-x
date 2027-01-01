@@ -2411,8 +2411,9 @@ describe('#1261: the line and the gap of each swatch', () => {
               await radio.click();
               await radio.blur();
               // The images show the picked theme's panel, which comes after the
-              // picker's files. An arrow key of an earlier seed's turn can have
-              // made the first pick.
+              // picker's files. Each turn has to wait for it: a wait in the
+              // first turn alone isn't enough, because that turn picks Green,
+              // and the page has Green's colors before the files load.
               await expect
                 .poll(() => readColors(page))
                 .toEqual(
