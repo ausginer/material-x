@@ -1,0 +1,711 @@
+probes/bar.browser.test.ts.txt, 2027-01-01, at ec2a7c1d3, with and without probes/instant-move.patch.txt.
+Each line is 8 bars at once. The first number of a bar is its place at the second selection, and "!" says
+that the second tab wasn't in view there. "cut" is how much of that tab is cut off once the bar rests.
+
+=== Firefox, the sources of ec2a7c1d3
+(the first and the last line are the machine's load, on 12 cores)
+37.55 42.76 47.86 31/5124 305984
+READ tabs ltr 
+  first tab, 20ms: at the call 0,0,0,0,0,0,38!,38! | cut 1,107,107,107,107,107,0,0
+  fifth tab, moved by 100px: at the call 195,195,195,195,195,195,195,195 | cut 234,234,234,234,234,234,234,235
+  first tab, 20ms: at the call 0,0,1!,1!,1!,107!,107!,110! | cut 44,44,0,0,0,0,0,0
+  fifth tab, moved by 100px: at the call 158,158,158,158,158,158,159,159 | cut 144,143,144,144,144,144,144,145
+  first tab, 20ms: at the call 0,0,0,0,0,22!,22!,23! | cut 21,21,91,91,91,0,0,0
+  fifth tab, moved by 100px: at the call 110,110,110,110,110,110,110,110 | cut 126,126,126,126,126,126,126,126
+  at rest, a tab in view: events [], at 0
+READ tabs ltr position: relative;
+  first tab, 20ms: at the call 0,0,0,0,28!,28!,234!,389! | cut 0,124,124,124,0,0,0,0
+  fifth tab, moved by 100px: at the call 134,134,134,134,134,134,134,134 | cut 161,162,162,162,162,162,162,162
+  first tab, 20ms: at the call 0,0,0,0,0,0,24!,24! | cut 63,62,63,63,63,63,0,0
+  fifth tab, moved by 100px: at the call 137,138,138,138,138,138,138,138 | cut 170,170,170,170,170,170,170,171
+  first tab, 20ms: at the call 0,0,4!,4!,49!,49!,141!,141! | cut 3,3,0,0,0,0,0,0
+  fifth tab, moved by 100px: at the call 139,139,139,139,139,139,139,140 | cut 322,322,322,323,323,323,323,324
+  at rest, a tab in view: events [], at 0
+READ tabs rtl 
+  first tab, 20ms: at the call 0,0,0,51!,51!,51!,51!,51! | cut 0,353,354,0,0,0,0,0
+  fifth tab, moved by 100px: at the call 124,124,124,124,124,124,124,124 | cut 307,306,307,307,307,307,307,307
+  first tab, 20ms: at the call 0,0,0,0,0,11!,11!,11! | cut 64,70,70,70,70,0,0,0
+  fifth tab, moved by 100px: at the call 143,143,143,143,143,143,143,144 | cut 326,326,326,326,326,326,326,326
+  first tab, 20ms: at the call 0,0,0,101!,101!,101!,101!,101! | cut 38,191,191,0,0,0,0,0
+  fifth tab, moved by 100px: at the call 125,125,125,125,125,126,126,126 | cut 155,155,154,155,155,156,155,156
+  at rest, a tab in view: events [], at 0
+READ tabs rtl position: relative;
+  first tab, 20ms: at the call 0,0,0,8!,8!,8!,8!,8! | cut 43,43,43,0,0,0,0,0
+  fifth tab, moved by 100px: at the call 192,196,196,196,196,196,196,196 | cut 363,363,363,363,363,363,363,363
+  first tab, 20ms: at the call 0,0,0,7!,7!,96!,96!,97! | cut 96,97,94,0,0,0,0,0
+  fifth tab, moved by 100px: at the call 116,206,116,116,116,116,116,117 | cut 316,315,316,316,316,316,316,317
+  first tab, 20ms: at the call 0,0,0,0,7!,7!,7!,7! | cut 51,51,51,51,0,0,0,0
+  fifth tab, moved by 100px: at the call 138,138,138,138,138,138,138,139 | cut 248,249,249,249,249,249,249,250
+  at rest, a tab in view: events [], at 0
+READ link-tabs ltr 
+  first tab, 20ms: at the call 0,0,0,0,0,0,7!,7! | cut 6,4,6,6,161,162,0,0
+  fifth tab, moved by 100px: at the call 102,102,102,102,102,102,102,103 | cut 367,367,367,367,367,367,367,367
+  first tab, 20ms: at the call 0,0,0,0,20!,20!,20!,20! | cut 19,19,19,19,0,0,0,0
+  fifth tab, moved by 100px: at the call 148,148,147,148,148,148,149,149 | cut 165,163,163,165,165,165,165,166
+  first tab, 20ms: at the call 0,0,188!,188!,188!,401!,400!,661! | cut 122,288,0,0,0,0,0,0
+  fifth tab, moved by 100px: at the call 129,129,129,129,129,129,130,131 | cut 0,0,0,0,0,0,0,0
+  at rest, a tab in view: events [], at 0
+READ link-tabs ltr position: relative;
+  first tab, 20ms: at the call 0,7!,7!,7!,7!,7!,7!,125! | cut 58,0,0,0,0,0,0,0
+  fifth tab, moved by 100px: at the call 292!,292!,292!,100,100,100,100,100 | cut 0,0,0,129,129,129,129,129
+  first tab, 20ms: at the call 0,0,0,0,0,49!,49!,49! | cut 4,4,4,49,49,0,0,0
+  fifth tab, moved by 100px: at the call 115,115,115,115,115,115,115,116 | cut 223,223,223,223,223,224,224,225
+  first tab, 20ms: at the call 0,0,0,12!,12!,12!,12!,12! | cut 152,152,152,0,0,0,0,0
+  fifth tab, moved by 100px: at the call 145,145,145,145,145,145,145,146 | cut 292,292,292,292,292,292,292,292
+  at rest, a tab in view: events [], at 0
+READ link-tabs rtl 
+  first tab, 20ms: at the call 0,0,0,0,0,0,0,104! | cut 0,0,191,189,189,188,190,0
+  fifth tab, moved by 100px: at the call 112,112,112,112,112,112,112,113 | cut 299,299,299,299,299,299,299,300
+  first tab, 20ms: at the call 0,0,5!,5!,5!,129!,129!,502! | cut 5,5,0,0,0,0,0,0
+  fifth tab, moved by 100px: at the call 198,198,198,198,198,198,198,199 | cut 453,453,453,453,453,453,453,454
+  first tab, 20ms: at the call 0,0,0,0,0,0,0,0 | cut 23,24,24,25,25,25,25,25
+  fifth tab, moved by 100px: at the call 249,249,249,249,249,249,249,251 | cut 454,454,454,454,454,454,454,455
+  at rest, a tab in view: events [], at 0
+READ link-tabs rtl position: relative;
+  first tab, 20ms: at the call 0,0,0,0,0,0,96!,96! | cut 38,38,192,192,192,192,0,0
+  fifth tab, moved by 100px: at the call 154,154,154,154,155,155,155,155 | cut 316,315,316,316,317,317,317,317
+  first tab, 20ms: at the call 0,0,4!,4!,4!,182!,182!,183! | cut 92,93,0,0,0,0,0,0
+  fifth tab, moved by 100px: at the call 281!,282!,282!,282!,282!,282!,282!,282! | cut 0,0,0,0,0,0,0,0
+  first tab, 20ms: at the call 0,0,0,0,7!,7!,7!,7! | cut 53,53,53,53,0,0,0,0
+  fifth tab, moved by 100px: at the call 177,177,177,177,178,178,100,100 | cut 197,197,197,197,197,197,0,0
+  at rest, a tab in view: events [], at 0
+exit 0
+48.11 44.89 48.05 32/4865 317870
+
+=== Firefox, with the patch
+(the first and the last line are the machine's load, on 12 cores)
+48.11 44.89 48.05 15/4865 317875
+READ tabs ltr 
+  first tab, 20ms: at the call 0,0,0,73!,73!,73!,73!,73! | cut 0,0,0,0,0,0,0,0
+  fifth tab, moved by 100px: at the call 123,123,123,123,124,124,124,124 | cut 0,0,0,0,0,0,0,0
+  first tab, 20ms: at the call 0,0,0,0,7!,7!,122!,127! | cut 0,0,0,0,0,0,0,0
+  fifth tab, moved by 100px: at the call 147,146,146,147,147,147,147,147 | cut 0,0,0,0,0,0,0,0
+  first tab, 20ms: at the call 0,0,0,0,29!,29!,124!,124! | cut 0,0,0,0,0,0,0,0
+  fifth tab, moved by 100px: at the call 152,152,152,152,152,152,152,153 | cut 0,0,0,0,0,0,0,0
+  at rest, a tab in view: events [scroll,scrollend], at 0
+READ tabs ltr position: relative;
+  first tab, 20ms: at the call 0,0,0,26!,26!,84!,84!,84! | cut 0,0,0,0,0,0,0,0
+  fifth tab, moved by 100px: at the call 104,109,109,109,109,109,109,111 | cut 0,0,0,0,0,0,0,0
+  first tab, 20ms: at the call 0,0,0,18!,18!,18!,18!,18! | cut 0,0,0,0,0,0,0,0
+  fifth tab, moved by 100px: at the call 125,125,125,125,125,125,125,125 | cut 0,0,0,0,0,0,0,0
+  first tab, 20ms: at the call 0,0,0,0,3!,3!,3!,3! | cut 0,0,0,0,0,0,0,0
+  fifth tab, moved by 100px: at the call 159,159,159,159,159,159,159,160 | cut 0,0,0,0,0,0,0,0
+  at rest, a tab in view: events [scroll,scrollend], at 0
+READ tabs rtl 
+  first tab, 20ms: at the call 0,0,0,0,36!,35!,36!,44! | cut 0,0,0,0,0,0,0,0
+  fifth tab, moved by 100px: at the call 127,124,126,127,127,127,127,127 | cut 0,0,0,0,0,0,0,0
+  first tab, 20ms: at the call 0,0,0,0,3!,3!,3!,3! | cut 0,0,0,0,0,0,0,0
+  fifth tab, moved by 100px: at the call 211,211,211,210,207,211,211,211 | cut 0,0,0,0,0,0,0,0
+  first tab, 20ms: at the call 0,0,2!,2!,2!,60!,60!,60! | cut 0,0,0,0,0,0,0,0
+  fifth tab, moved by 100px: at the call 200,200,200,200,200,200,200,200 | cut 0,0,0,0,0,0,0,0
+  at rest, a tab in view: events [scroll,scrollend], at 0
+READ tabs rtl position: relative;
+  first tab, 20ms: at the call 0,0,0,0,0,15!,15!,15! | cut 0,0,0,0,0,0,0,0
+  fifth tab, moved by 100px: at the call 172,172,172,172,172,172,172,172 | cut 0,0,0,0,0,0,0,0
+  first tab, 20ms: at the call 0,0,0,0,0,0,0,0 | cut 0,0,0,0,0,0,0,0
+  fifth tab, moved by 100px: at the call 210,209,211,210,209,210,210,211 | cut 0,0,0,0,0,0,0,0
+  first tab, 20ms: at the call 0,0,0,0,0,0,210!,210! | cut 0,0,0,0,0,0,0,0
+  fifth tab, moved by 100px: at the call 112,112,112,112,112,112,112,147 | cut 0,0,0,0,0,0,0,0
+  at rest, a tab in view: events [scroll,scrollend], at 0
+READ link-tabs ltr 
+  first tab, 20ms: at the call 0,0,0,0,0,0,74!,74! | cut 0,0,0,0,0,0,0,0
+  fifth tab, moved by 100px: at the call 147,148,148,148,148,148,149,149 | cut 0,0,0,0,0,0,0,0
+  first tab, 20ms: at the call 0,2!,2!,2!,2!,48!,48!,48! | cut 0,0,0,0,0,0,0,0
+  fifth tab, moved by 100px: at the call 271!,271!,271!,271!,271!,271!,271!,271! | cut 0,0,0,0,0,0,0,0
+  first tab, 20ms: at the call 0,0,0,0,0,0,0,0 | cut 0,0,0,0,0,0,0,0
+  fifth tab, moved by 100px: at the call 175,175,175,176,176,176,176,177 | cut 0,0,0,0,0,0,0,0
+  at rest, a tab in view: events [scroll,scrollend], at 0
+READ link-tabs ltr position: relative;
+  first tab, 20ms: at the call 0,0,0,0,0,0,0,0 | cut 0,0,0,0,0,0,0,0
+  fifth tab, moved by 100px: at the call 256,256,256,256,256,257,257,257 | cut 0,0,0,0,0,0,0,0
+  first tab, 20ms: at the call 0,0,0,0,0,0,0,4! | cut 0,0,0,0,0,0,0,0
+  fifth tab, moved by 100px: at the call 132,132,132,132,132,132,132,137 | cut 0,0,0,0,0,0,0,0
+  first tab, 20ms: at the call 0,0,0,0,0,0,0,0 | cut 0,0,0,0,0,0,0,0
+  fifth tab, moved by 100px: at the call 350!,350!,350!,350!,350!,350!,350!,350! | cut 0,0,0,0,0,0,0,0
+  at rest, a tab in view: events [scroll,scrollend], at 0
+READ link-tabs rtl 
+  first tab, 20ms: at the call 0,0,0,6!,6!,6!,6!,55! | cut 0,0,0,0,0,0,0,0
+  fifth tab, moved by 100px: at the call 160,160,160,160,160,160,160,160 | cut 0,0,0,0,0,0,0,0
+  first tab, 20ms: at the call 0,0,0,33!,33!,33!,215!,218! | cut 0,0,0,0,0,0,0,0
+  fifth tab, moved by 100px: at the call 107,107,107,107,107,107,107,108 | cut 0,0,0,0,0,0,0,0
+  first tab, 20ms: at the call 0,0,0,0,0,0,0,0 | cut 0,0,0,0,0,0,0,0
+  fifth tab, moved by 100px: at the call 182,182,182,182,182,182,182,183 | cut 0,0,0,0,0,0,0,0
+  at rest, a tab in view: events [scroll,scrollend], at 0
+READ link-tabs rtl position: relative;
+  first tab, 20ms: at the call 0,0,0,0,1!,1!,1!,1! | cut 0,0,0,0,0,0,0,0
+  fifth tab, moved by 100px: at the call 217,217,217,217,217,217,217,217 | cut 0,0,0,0,0,0,0,0
+  first tab, 20ms: at the call 0,0,0,0,5!,5!,5!,5! | cut 0,0,0,0,0,0,0,0
+  fifth tab, moved by 100px: at the call 160,160,160,160,160,160,160,161 | cut 0,0,0,0,0,0,0,0
+  first tab, 20ms: at the call 0,0,0,0,0,2!,2!,2! | cut 0,0,0,0,0,0,0,0
+  fifth tab, moved by 100px: at the call 122,122,122,122,122,122,123,123 | cut 0,0,0,0,0,0,0,0
+  at rest, a tab in view: events [scroll,scrollend], at 0
+exit 0
+40.62 43.28 47.16 30/4535 323798
+
+=== Chromium and then WebKit, with the patch
+(the first and the last line are the machine's load, on 12 cores)
+38.59 42.76 46.94 24/4444 324183
+READ tabs ltr 
+  first tab, 20ms: at the call 0,0,0,0,0,0,0,0 | cut 0,0,0,0,0,0,0,0
+  fifth tab, moved by 100px: at the call 169,169,169,169,169,169,169,169 | cut 0,0,0,0,0,0,0,0
+  first tab, 20ms: at the call 0,0,0,0,0,2!,2!,2! | cut 0,0,0,0,0,0,0,0
+  fifth tab, moved by 100px: at the call 169,169,169,169,169,169,169,169 | cut 0,0,0,0,0,0,0,0
+  first tab, 20ms: at the call 0,0,0,2!,2!,2!,2!,2! | cut 0,0,0,0,0,0,0,0
+  fifth tab, moved by 100px: at the call 169,169,169,169,169,169,169,169 | cut 0,0,0,0,0,0,0,0
+  at rest, a tab in view: events [scroll,scrollend], at 0
+READ tabs ltr position: relative;
+  first tab, 20ms: at the call 0,0,0,0,0,0,0,0 | cut 0,0,0,0,0,0,0,0
+  fifth tab, moved by 100px: at the call 169,169,169,169,169,169,169,169 | cut 0,0,0,0,0,0,0,0
+  first tab, 20ms: at the call 0,0,0,2!,2!,2!,2!,2! | cut 0,0,0,0,0,0,0,0
+  fifth tab, moved by 100px: at the call 169,169,169,169,169,169,169,169 | cut 0,0,0,0,0,0,0,0
+  first tab, 20ms: at the call 0,0,0,0,0,0,0,2! | cut 0,0,0,0,0,0,0,0
+  fifth tab, moved by 100px: at the call 169,169,169,169,169,169,169,169 | cut 0,0,0,0,0,0,0,0
+  at rest, a tab in view: events [scroll,scrollend], at 0
+READ tabs rtl 
+  first tab, 20ms: at the call 0,0,0,0,0,0,0,0 | cut 0,0,0,0,0,0,0,0
+  fifth tab, moved by 100px: at the call 169,169,169,169,169,169,169,169 | cut 0,0,0,0,0,0,0,0
+  first tab, 20ms: at the call 0,0,0,0,0,0,0,0 | cut 0,0,0,0,0,0,0,0
+  fifth tab, moved by 100px: at the call 169,169,169,169,169,169,169,169 | cut 0,0,0,0,0,0,0,0
+  first tab, 20ms: at the call 0,0,0,0,2!,2!,2!,2! | cut 0,0,0,0,77,77,77,77
+  fifth tab, moved by 100px: at the call 169,169,169,169,169,169,169,169 | cut 0,0,0,0,0,0,0,0
+  at rest, a tab in view: events [scroll,scrollend], at 0
+READ tabs rtl position: relative;
+  first tab, 20ms: at the call 0,0,0,0,2!,2!,2!,2! | cut 0,0,0,0,0,0,0,0
+  fifth tab, moved by 100px: at the call 169,169,169,169,169,169,169,169 | cut 0,0,0,0,0,0,0,0
+  first tab, 20ms: at the call 0,0,0,2!,2!,2!,2!,2! | cut 0,0,0,0,0,0,0,0
+  fifth tab, moved by 100px: at the call 169,169,169,169,169,169,169,169 | cut 0,0,0,0,0,0,0,0
+  first tab, 20ms: at the call 0,0,0,0,0,0,0,0 | cut 0,0,0,0,0,0,0,0
+  fifth tab, moved by 100px: at the call 169,169,169,169,169,169,169,169 | cut 0,0,0,0,0,0,0,0
+  at rest, a tab in view: events [scroll,scrollend], at 0
+READ link-tabs ltr 
+  first tab, 20ms: at the call 0,0,2!,2!,2!,2!,2!,2! | cut 0,0,0,0,0,0,0,0
+  fifth tab, moved by 100px: at the call 169,169,169,169,169,169,169,169 | cut 0,0,0,0,0,0,0,0
+  first tab, 20ms: at the call 0,0,0,0,0,0,0,2! | cut 0,0,0,0,0,0,0,0
+  fifth tab, moved by 100px: at the call 169,169,169,169,169,169,169,169 | cut 0,0,0,0,0,0,0,0
+  first tab, 20ms: at the call 0,0,0,2!,2!,2!,2!,2! | cut 0,0,0,0,0,0,0,0
+  fifth tab, moved by 100px: at the call 169,169,169,169,169,169,169,169 | cut 0,0,0,0,0,0,0,0
+  at rest, a tab in view: events [scroll,scrollend], at 0
+READ link-tabs ltr position: relative;
+  first tab, 20ms: at the call 0,0,0,0,0,0,2!,2! | cut 0,0,0,0,0,0,0,0
+  fifth tab, moved by 100px: at the call 169,169,169,169,169,169,169,169 | cut 0,0,0,0,0,0,0,0
+  first tab, 20ms: at the call 0,0,0,0,0,0,0,0 | cut 0,0,0,0,0,0,0,0
+  fifth tab, moved by 100px: at the call 169,169,169,169,169,169,169,169 | cut 0,0,0,0,0,0,0,0
+  first tab, 20ms: at the call 0,0,0,0,0,0,0,0 | cut 0,0,0,0,0,0,0,0
+  fifth tab, moved by 100px: at the call 169,169,169,169,169,169,169,169 | cut 0,0,0,0,0,0,0,0
+  at rest, a tab in view: events [scroll,scrollend], at 0
+READ link-tabs rtl 
+  first tab, 20ms: at the call 0,0,0,0,0,0,0,0 | cut 0,0,0,0,0,0,0,0
+  fifth tab, moved by 100px: at the call 169,169,169,169,169,169,169,169 | cut 0,0,0,0,0,0,0,0
+  first tab, 20ms: at the call 0,0,2!,2!,2!,2!,2!,2! | cut 0,0,0,0,0,0,0,0
+  fifth tab, moved by 100px: at the call 169,169,169,169,169,169,169,169 | cut 0,0,0,0,0,0,0,0
+  first tab, 20ms: at the call 0,0,0,0,2!,2!,2!,2! | cut 0,0,0,0,0,0,0,0
+  fifth tab, moved by 100px: at the call 169,169,169,169,169,169,169,169 | cut 0,0,0,0,0,0,0,0
+  at rest, a tab in view: events [scroll,scrollend], at 0
+READ link-tabs rtl position: relative;
+  first tab, 20ms: at the call 0,0,0,0,0,0,2!,2! | cut 0,0,0,0,0,0,0,0
+  fifth tab, moved by 100px: at the call 169,169,169,169,169,169,169,169 | cut 0,0,0,0,0,0,0,0
+  first tab, 20ms: at the call 0,0,0,0,0,0,0,0 | cut 0,0,0,0,0,0,0,0
+  fifth tab, moved by 100px: at the call 169,169,169,169,169,169,169,169 | cut 0,0,0,0,0,0,0,0
+  first tab, 20ms: at the call 0,0,0,0,0,2!,2!,2! | cut 0,0,0,0,0,0,0,0
+  fifth tab, moved by 100px: at the call 169,169,169,169,169,169,169,169 | cut 0,0,0,0,0,0,0,0
+  at rest, a tab in view: events [scroll,scrollend], at 0
+READ tabs ltr 
+  first tab, 20ms: at the call 0,0,0,835!,765!,709!,647!,945! | cut 0,0,0,0,0,0,0,0
+  fifth tab, moved by 100px: at the call 1007!,997!,985!,968!,949!,931!,908!,879! | cut 0,0,0,0,0,0,0,0
+  first tab, 20ms: at the call 0,0,0,0,975!,957!,932!,911! | cut 0,0,0,0,0,0,0,0
+  fifth tab, moved by 100px: at the call 932!,897!,839!,796!,746!,681!,614!,522! | cut 0,0,0,0,0,0,0,0
+  first tab, 20ms: at the call 0,0,0,0,791!,754!,711!,662! | cut 0,0,0,0,0,0,0,0
+  fifth tab, moved by 100px: at the call 1020!,1020!,1020!,1020!,1015!,989!,950!,906! | cut 0,0,0,0,0,0,0,0
+  at rest, a tab in view: events [scroll,scrollend], at 0
+READ tabs ltr position: relative;
+  first tab, 20ms: at the call 0,0,0,855!,798!,758!,699!,636! | cut 0,0,0,0,0,0,0,0
+  fifth tab, moved by 100px: at the call 995!,902!,850!,796!,720!,660!,571!,489! | cut 0,0,0,0,0,0,0,0
+  first tab, 20ms: at the call 0,0,0,1020!,1020!,1020!,1020!,1020! | cut 0,0,0,0,0,0,0,0
+  fifth tab, moved by 100px: at the call 996!,969!,900!,765!,676!,582!,476!,367! | cut 0,0,0,0,0,0,0,0
+  first tab, 20ms: at the call 0,0,0,0,0,838!,797!,760! | cut 0,0,0,0,0,0,0,0
+  fifth tab, moved by 100px: at the call 993!,981!,958!,904!,856!,808!,732!,629! | cut 0,0,0,0,0,0,0,0
+  at rest, a tab in view: events [scroll,scrollend], at 0
+READ tabs rtl 
+  first tab, 20ms: at the call 0,0,0,978!,947!,912!,1019!,1016! | cut 0,0,0,0,0,0,0,0
+  fifth tab, moved by 100px: at the call 977!,948!,916!,836!,788!,711!,643!,548! | cut 0,0,0,0,0,0,0,0
+  first tab, 20ms: at the call 0,0,0,756!,693!,859!,822!,933! | cut 0,0,0,0,0,0,0,0
+  fifth tab, moved by 100px: at the call 598!,517!,437!,373!,296!,236,185,113 | cut 0,0,0,0,0,0,0,0
+  first tab, 20ms: at the call 0,0,586!,515!,439!,366!,808!,769! | cut 0,0,0,0,0,0,0,0
+  fifth tab, moved by 100px: at the call 705!,634!,510!,419!,296!,214,136,1019! | cut 0,0,0,0,0,0,0,0
+  at rest, a tab in view: events [scroll,scrollend], at 0
+READ tabs rtl position: relative;
+  first tab, 20ms: at the call 0,0,0,0,0,878!,841!,804! | cut 0,0,0,0,0,0,0,0
+  fifth tab, moved by 100px: at the call 740!,635!,522!,413!,307!,209,137,927! | cut 0,0,0,0,0,0,0,0
+  first tab, 20ms: at the call 0,0,532!,469!,411!,724!,690!,646! | cut 0,0,0,0,0,0,0,0
+  fifth tab, moved by 100px: at the call 831!,772!,714!,649!,589!,503!,421!,319! | cut 0,0,0,0,0,0,0,0
+  first tab, 20ms: at the call 0,0,0,0,784!,735!,676!,610! | cut 0,0,0,0,0,0,0,0
+  fifth tab, moved by 100px: at the call 917!,869!,814!,719!,592!,505!,412!,304! | cut 0,0,0,0,0,0,0,0
+  at rest, a tab in view: events [scroll,scrollend], at 0
+READ link-tabs ltr 
+  first tab, 20ms: at the call 0,0,0,0,700!,641!,561!,483! | cut 0,0,0,0,0,0,0,0
+  fifth tab, moved by 100px: at the call 771!,724!,666!,625!,573!,504!,434!,357! | cut 0,0,0,0,0,0,0,0
+  first tab, 20ms: at the call 0,0,0,0,692!,641!,890!,863! | cut 0,0,0,0,0,0,0,0
+  fifth tab, moved by 100px: at the call 739!,686!,631!,565!,503!,433!,351!,269! | cut 0,0,0,0,0,0,0,0
+  first tab, 20ms: at the call 0,0,0,0,736!,696!,656!,600! | cut 0,0,0,0,0,0,0,0
+  fifth tab, moved by 100px: at the call 775!,727!,703!,665!,623!,577!,519!,432! | cut 0,0,0,0,0,0,0,0
+  at rest, a tab in view: events [scroll,scrollend], at 0
+READ link-tabs ltr position: relative;
+  first tab, 20ms: at the call 0,0,0,0,711!,669!,628!,579! | cut 0,0,0,0,0,0,0,0
+  fifth tab, moved by 100px: at the call 759!,704!,651!,575!,488!,411!,321!,244 | cut 0,0,0,0,0,0,0,0
+  first tab, 20ms: at the call 0,0,0,0,903!,872!,832!,773! | cut 0,0,0,0,0,0,0,0
+  fifth tab, moved by 100px: at the call 829!,787!,739!,667!,545!,457!,371!,274! | cut 0,0,0,0,0,0,0,0
+  first tab, 20ms: at the call 0,0,0,0,761!,713!,641!,565! | cut 0,0,0,0,0,0,0,0
+  fifth tab, moved by 100px: at the call 603!,539!,483!,416!,339!,255,168,103 | cut 0,0,0,0,0,0,0,0
+  at rest, a tab in view: events [scroll,scrollend], at 0
+READ link-tabs rtl 
+  first tab, 20ms: at the call 0,0,0,0,803!,749!,692!,621! | cut 0,0,0,0,0,0,0,0
+  fifth tab, moved by 100px: at the call 1017!,1005!,995!,983!,956!,930!,888!,805! | cut 0,0,0,0,0,0,0,0
+  first tab, 20ms: at the call 0,0,0,0,968!,906!,827!,770! | cut 0,0,0,0,0,0,0,0
+  fifth tab, moved by 100px: at the call 935!,907!,871!,825!,773!,707!,626!,523! | cut 0,0,0,0,0,0,0,0
+  first tab, 20ms: at the call 0,0,0,0,858!,813!,762!,699! | cut 0,0,0,0,0,0,0,0
+  fifth tab, moved by 100px: at the call 973!,954!,936!,903!,841!,741!,683!,466! | cut 0,0,0,0,0,0,0,0
+  at rest, a tab in view: events [scroll,scrollend], at 0
+READ link-tabs rtl position: relative;
+  first tab, 20ms: at the call 0,0,0,0,1004!,957!,890!,843! | cut 0,0,0,0,0,0,0,0
+  fifth tab, moved by 100px: at the call 971!,950!,920!,883!,831!,750!,655!,557! | cut 0,0,0,0,0,0,0,0
+  first tab, 20ms: at the call 0,0,0,0,937!,848!,778!,1013! | cut 0,0,0,0,0,0,0,0
+  fifth tab, moved by 100px: at the call 999!,949!,924!,894!,844!,737!,673!,578! | cut 0,0,0,0,0,0,0,0
+  first tab, 20ms: at the call 0,0,0,0,911!,864!,811!,721! | cut 0,0,0,0,0,0,0,0
+  fifth tab, moved by 100px: at the call 1020!,1020!,1020!,1019!,1008!,981!,935!,901! | cut 0,0,0,0,0,0,0,0
+  at rest, a tab in view: events [scroll,scrollend], at 0
+exit 0
+36.97 40.03 45.15 34/4973 342326
+
+=== Chromium and then WebKit, the sources of ec2a7c1d3, with the second look
+(the first and the last line are the machine's load, on 12 cores)
+56.87 45.36 46.27 25/5431 362315
+READ tabs ltr 
+  first tab, 20ms: at the call 0,0,0,0,0,0,0,0 | cut 0,0,0,0,0,0,0,0
+  fifth tab, moved by 100px: at the call 169,169,169,169,169,169,169,169 | cut 0,0,0,0,0,0,0,0
+  first tab, 20ms: at the call 0,0,0,0,0,0,0,0 | cut 0,0,0,0,0,0,0,0
+  fifth tab, moved by 100px: at the call 169,169,169,169,169,169,169,169 | cut 0,0,0,0,0,0,0,0
+  first tab, 20ms: at the call 0,0,0,0,0,0,0,0 | cut 0,0,0,0,0,0,0,0
+  fifth tab, moved by 100px: at the call 283!,283!,283!,283!,283!,283!,283!,283! | cut 0,0,0,0,0,0,0,0
+  at rest, a tab in view: events [], at 0
+READ tabs ltr position: relative;
+  first tab, 20ms: at the call 0,0,0,0,0,0,2!,2! | cut 0,0,0,0,0,0,0,0
+  fifth tab, moved by 100px: at the call 169,169,169,169,169,169,169,169 | cut 0,0,0,0,0,0,0,0
+  first tab, 20ms: at the call 0,0,0,0,0,0,2!,2! | cut 0,0,0,0,0,0,0,0
+  fifth tab, moved by 100px: at the call 169,169,169,169,169,169,169,169 | cut 0,0,0,0,0,0,0,0
+  first tab, 20ms: at the call 0,0,0,2!,2!,2!,2!,2! | cut 0,0,0,0,0,0,0,0
+  fifth tab, moved by 100px: at the call 169,169,169,169,169,169,169,169 | cut 0,0,0,0,0,0,0,0
+  at rest, a tab in view: events [], at 0
+READ tabs rtl 
+  first tab, 20ms: at the call 0,0,0,0,0,0,0,0 | cut 0,0,0,0,0,0,0,0
+  fifth tab, moved by 100px: at the call 169,169,169,169,169,169,169,169 | cut 0,0,0,0,0,0,0,0
+  first tab, 20ms: at the call 0,0,0,0,0,0,0,0 | cut 0,0,0,0,0,0,0,0
+  fifth tab, moved by 100px: at the call 169,169,169,169,169,169,169,169 | cut 0,0,0,0,0,0,0,0
+  first tab, 20ms: at the call 0,0,0,0,0,2!,2!,2! | cut 0,0,0,0,0,0,0,0
+  fifth tab, moved by 100px: at the call 169,169,169,169,169,169,169,169 | cut 0,0,0,0,0,0,0,0
+  at rest, a tab in view: events [], at 0
+READ tabs rtl position: relative;
+  first tab, 20ms: at the call 0,0,0,0,0,0,0,2! | cut 0,0,0,0,0,0,0,0
+  fifth tab, moved by 100px: at the call 169,169,169,169,169,169,169,169 | cut 0,0,0,0,0,0,0,0
+  first tab, 20ms: at the call 0,0,0,0,0,0,0,0 | cut 0,0,0,0,0,0,0,0
+  fifth tab, moved by 100px: at the call 169,169,169,169,169,169,169,169 | cut 0,0,0,0,0,0,0,0
+  first tab, 20ms: at the call 0,0,2!,2!,2!,2!,2!,2! | cut 0,0,0,0,0,0,0,0
+  fifth tab, moved by 100px: at the call 169,169,169,169,169,169,169,169 | cut 0,0,0,0,0,0,0,0
+  at rest, a tab in view: events [], at 0
+READ link-tabs ltr 
+  first tab, 20ms: at the call 0,0,0,0,0,0,0,0 | cut 0,0,0,0,0,0,0,0
+  fifth tab, moved by 100px: at the call 169,169,169,169,169,169,169,169 | cut 0,0,0,0,0,0,0,0
+  first tab, 20ms: at the call 0,0,0,2!,2!,2!,2!,10! | cut 0,0,0,0,0,0,0,0
+  fifth tab, moved by 100px: at the call 169,169,169,169,169,169,169,169 | cut 0,0,0,0,0,0,0,0
+  first tab, 20ms: at the call 0,0,0,2!,2!,2!,2!,2! | cut 0,0,0,0,0,0,0,0
+  fifth tab, moved by 100px: at the call 169,169,169,169,169,169,169,169 | cut 0,0,0,0,0,0,0,0
+  at rest, a tab in view: events [], at 0
+READ link-tabs ltr position: relative;
+  first tab, 20ms: at the call 0,0,0,0,0,0,0,0 | cut 0,0,0,0,0,0,0,0
+  fifth tab, moved by 100px: at the call 169,169,169,169,169,169,169,169 | cut 0,0,0,0,0,0,0,0
+  first tab, 20ms: at the call 0,0,0,2!,2!,2!,2!,2! | cut 0,0,0,0,0,0,0,0
+  fifth tab, moved by 100px: at the call 169,169,169,169,169,169,169,169 | cut 0,0,0,0,0,0,0,0
+  first tab, 20ms: at the call 0,0,0,0,0,0,0,0 | cut 0,0,0,0,0,0,0,0
+  fifth tab, moved by 100px: at the call 169,169,169,169,169,169,169,169 | cut 0,0,0,0,0,0,0,0
+  at rest, a tab in view: events [], at 0
+READ link-tabs rtl 
+  first tab, 20ms: at the call 0,0,0,2!,2!,2!,2!,2! | cut 0,0,0,0,0,0,0,0
+  fifth tab, moved by 100px: at the call 169,169,169,169,169,169,169,169 | cut 0,0,0,0,0,0,0,0
+  first tab, 20ms: at the call 0,0,0,0,0,0,0,0 | cut 0,0,0,0,0,0,0,0
+  fifth tab, moved by 100px: at the call 169,169,169,169,169,169,169,169 | cut 0,0,0,0,0,0,0,0
+  first tab, 20ms: at the call 0,0,0,0,0,0,0,0 | cut 0,0,0,0,0,0,0,0
+  fifth tab, moved by 100px: at the call 169,169,169,169,169,169,169,169 | cut 0,0,0,0,0,0,0,0
+  at rest, a tab in view: events [], at 0
+READ link-tabs rtl position: relative;
+  first tab, 20ms: at the call 0,0,0,0,0,0,0,0 | cut 0,0,0,0,0,0,0,0
+  fifth tab, moved by 100px: at the call 169,169,169,169,169,169,169,169 | cut 0,0,0,0,0,0,0,0
+  first tab, 20ms: at the call 0,0,0,0,0,0,0,0 | cut 0,0,0,0,0,0,0,0
+  fifth tab, moved by 100px: at the call 169,169,169,169,169,169,169,169 | cut 0,0,0,0,0,0,0,0
+  first tab, 20ms: at the call 0,0,0,0,0,0,0,0 | cut 0,0,0,0,0,0,0,0
+  fifth tab, moved by 100px: at the call 169,169,169,169,169,169,169,169 | cut 0,0,0,0,0,0,0,0
+  at rest, a tab in view: events [], at 0
+READ tabs ltr 
+  first tab, 20ms: at the call 0,0,0,0,0,0,880!,848! | cut 0,0,0,0,0,0,0,0
+  fifth tab, moved by 100px: at the call 1020!,1020!,1020!,1020!,1013!,988!,932!,828! | cut 0,0,0,0,0,0,0,0
+  first tab, 20ms: at the call 0,0,0,722!,678!,633!,534!,474! | cut 0,0,0,0,0,0,0,0
+  fifth tab, moved by 100px: at the call 1019!,1018!,1014!,1004!,987!,937!,882!,827! | cut 0,0,0,0,0,0,0,0
+  first tab, 20ms: at the call 0,0,0,0,0,0,0,0 | cut 0,0,0,0,0,0,0,0
+  fifth tab, moved by 100px: at the call 1013!,1001!,987!,960!,931!,877!,734!,570! | cut 0,0,0,0,0,0,0,0
+  at rest, a tab in view: events [], at 0
+READ tabs ltr position: relative;
+  first tab, 20ms: at the call 0,0,0,0,0,0,780!,746! | cut 0,0,0,0,0,0,0,0
+  fifth tab, moved by 100px: at the call 976!,912!,868!,832!,793!,748!,699!,646! | cut 0,0,0,0,0,0,0,0
+  first tab, 20ms: at the call 0,0,0,0,0,0,0,0 | cut 0,0,0,0,0,0,0,0
+  fifth tab, moved by 100px: at the call 1020!,1018!,1010!,984!,953!,908!,837!,727! | cut 0,0,0,0,0,0,0,0
+  first tab, 20ms: at the call 0,0,0,0,1011!,1005!,1020!,1020! | cut 0,0,0,0,0,0,0,0
+  fifth tab, moved by 100px: at the call 995!,972!,945!,904!,861!,809!,752!,680! | cut 0,0,0,0,0,0,0,0
+  at rest, a tab in view: events [], at 0
+READ tabs rtl 
+  first tab, 20ms: at the call 0,0,0,0,0,0,1019!,1006! | cut 0,0,0,0,0,0,0,0
+  fifth tab, moved by 100px: at the call 979!,925!,866!,776!,689!,586!,442!,338! | cut 0,0,0,0,0,0,0,0
+  first tab, 20ms: at the call 0,0,0,0,0,0,796!,737! | cut 0,0,0,0,0,0,0,0
+  fifth tab, moved by 100px: at the call 1020!,1020!,1019!,1007!,974!,907!,783!,525! | cut 0,0,0,0,0,0,0,0
+  first tab, 20ms: at the call 0,0,0,0,0,0,0,0 | cut 0,0,0,0,0,0,0,0
+  fifth tab, moved by 100px: at the call 1020!,1020!,1020!,1020!,1020!,1018!,982!,945! | cut 0,0,0,0,0,0,0,0
+  at rest, a tab in view: events [], at 0
+READ tabs rtl position: relative;
+  first tab, 20ms: at the call 0,0,0,0,0,0,845!,807! | cut 0,0,0,0,0,0,0,0
+  fifth tab, moved by 100px: at the call 856!,797!,721!,633!,522!,413!,317!,218 | cut 0,0,0,0,0,0,0,0
+  first tab, 20ms: at the call 0,0,872!,824!,765!,705!,987!,970! | cut 0,0,0,0,0,0,0,0
+  fifth tab, moved by 100px: at the call 949!,871!,784!,697!,623!,538!,442!,338! | cut 0,0,0,0,0,0,0,0
+  first tab, 20ms: at the call 0,0,721!,612!,529!,835!,792!,923! | cut 0,0,0,0,0,0,0,0
+  fifth tab, moved by 100px: at the call 1020!,1019!,1017!,1005!,984!,923!,874!,813! | cut 0,0,0,0,0,0,0,0
+  at rest, a tab in view: events [], at 0
+READ link-tabs ltr 
+  first tab, 20ms: at the call 0,0,0,0,853!,811!,766!,708! | cut 0,0,0,0,0,0,0,0
+  fifth tab, moved by 100px: at the call 862!,831!,758!,717!,644!,579!,480!,389! | cut 0,0,0,0,0,0,0,0
+  first tab, 20ms: at the call 0,0,0,0,0,0,0,886! | cut 0,0,0,0,0,0,0,0
+  fifth tab, moved by 100px: at the call 1020!,1020!,1011!,993!,975!,950!,924!,818! | cut 0,0,0,0,0,0,0,0
+  first tab, 20ms: at the call 0,0,0,0,0,0,0,0 | cut 0,0,0,0,0,0,0,0
+  fifth tab, moved by 100px: at the call 968!,942!,913!,885!,850!,788!,668!,576! | cut 0,0,0,0,0,0,0,0
+  at rest, a tab in view: events [], at 0
+READ link-tabs ltr position: relative;
+  first tab, 20ms: at the call 0,0,0,0,0,0,0,0 | cut 0,0,0,0,0,0,0,0
+  fifth tab, moved by 100px: at the call 1020!,1020!,1016!,1008!,998!,982!,949!,927! | cut 0,0,0,0,0,0,0,0
+  first tab, 20ms: at the call 0,0,0,0,912!,883!,824!,768! | cut 0,0,0,0,0,0,0,0
+  fifth tab, moved by 100px: at the call 980!,915!,885!,850!,817!,769!,720!,630! | cut 0,0,0,0,0,0,0,0
+  first tab, 20ms: at the call 0,0,0,971!,921!,858!,738!,643! | cut 0,0,0,0,0,0,0,0
+  fifth tab, moved by 100px: at the call 1020!,1020!,1019!,1014!,1004!,989!,968!,853! | cut 0,0,0,0,0,0,0,0
+  at rest, a tab in view: events [], at 0
+READ link-tabs rtl 
+  first tab, 20ms: at the call 0,0,0,0,678!,604!,852!,809! | cut 0,0,0,0,0,0,0,0
+  fifth tab, moved by 100px: at the call 922!,866!,814!,750!,696!,640!,577!,501! | cut 0,0,0,0,0,0,0,0
+  first tab, 20ms: at the call 0,0,0,886!,848!,1004!,993!,1020! | cut 0,0,0,0,0,0,0,0
+  fifth tab, moved by 100px: at the call 985!,964!,934!,908!,852!,800!,723!,648! | cut 0,0,0,0,0,0,0,0
+  first tab, 20ms: at the call 0,0,0,0,773!,725!,664!,581! | cut 0,0,0,0,0,0,0,0
+  fifth tab, moved by 100px: at the call 916!,885!,848!,811!,767!,724!,651!,571! | cut 0,0,0,0,0,0,0,0
+  at rest, a tab in view: events [], at 0
+READ link-tabs rtl position: relative;
+  first tab, 20ms: at the call 0,0,0,0,775!,709!,650!,569! | cut 0,0,0,0,0,0,0,0
+  fifth tab, moved by 100px: at the call 1008!,986!,955!,918!,872!,830!,774!,587! | cut 0,0,0,0,0,0,0,0
+  first tab, 20ms: at the call 0,0,0,0,0,0,730!,667! | cut 0,0,0,0,0,0,0,0
+  fifth tab, moved by 100px: at the call 1000!,971!,944!,919!,883!,841!,776!,630! | cut 0,0,0,0,0,0,0,0
+  first tab, 20ms: at the call 0,0,0,0,1020!,1020!,1020!,1017! | cut 0,0,0,0,0,0,0,0
+  fifth tab, moved by 100px: at the call 990!,975!,957!,932!,900!,863!,768!,714! | cut 0,0,0,0,0,0,0,0
+  at rest, a tab in view: events [], at 0
+exit 0
+33.81 40.44 44.13 25/4763 392216
+
+=== Chromium, with the patch, 8 rounds, with the second look
+(the first and the last line are the machine's load, on 12 cores)
+32.38 40.03 43.97 22/4831 392491
+READ tabs ltr 
+  first tab, 20ms: at the call 0,0,0,0,0,0,0,0 | cut 0,0,0,0,0,0,0,0
+  fifth tab, moved by 100px: at the call 169,169,169,169,169,169,169,169 | cut 0,0,0,0,0,0,0,0
+  first tab, 20ms: at the call 0,0,0,0,2!,2!,2!,2! | cut 0,0,0,0,0,0,0,0
+  fifth tab, moved by 100px: at the call 169,169,169,169,169,169,169,169 | cut 0,0,0,0,0,0,0,0
+  first tab, 20ms: at the call 2!,2!,2!,2!,2!,2!,2!,2! | cut 0,0,0,0,0,0,0,0
+  fifth tab, moved by 100px: at the call 169,169,169,169,169,169,169,169 | cut 0,0,0,0,0,0,0,0
+  first tab, 20ms: at the call 0,0,0,0,0,0,0,0 | cut 0,0,0,0,0,0,0,0
+  fifth tab, moved by 100px: at the call 169,169,169,169,169,169,169,169 | cut 0,0,0,0,0,0,0,0
+  first tab, 20ms: at the call 0,0,0,0,0,0,0,0 | cut 0,0,0,0,0,0,0,0
+  fifth tab, moved by 100px: at the call 169,169,169,169,169,169,169,169 | cut 0,0,0,0,0,0,0,0
+  first tab, 20ms: at the call 0,0,0,0,0,0,2!,2! | cut 0,0,0,0,0,0,0,0
+  fifth tab, moved by 100px: at the call 169,169,169,169,169,169,169,169 | cut 0,0,0,0,0,0,0,0
+  first tab, 20ms: at the call 0,0,0,0,0,0,10!,10! | cut 0,0,0,0,0,0,0,0
+  fifth tab, moved by 100px: at the call 169,169,169,169,169,169,169,169 | cut 0,0,0,0,0,0,0,0
+  first tab, 20ms: at the call 0,0,0,0,0,0,0,0 | cut 0,0,0,0,0,0,0,0
+  fifth tab, moved by 100px: at the call 169,169,169,169,169,169,169,169 | cut 0,0,0,0,0,0,0,0
+  at rest, a tab in view: events [scroll,scrollend], at 0
+READ tabs ltr position: relative;
+  first tab, 20ms: at the call 0,0,0,0,0,0,2!,2! | cut 0,0,0,0,0,0,0,0
+  fifth tab, moved by 100px: at the call 169,169,169,169,169,169,169,169 | cut 0,0,0,0,0,0,0,0
+  first tab, 20ms: at the call 0,0,2!,2!,2!,2!,2!,2! | cut 0,0,0,0,0,0,0,0
+  fifth tab, moved by 100px: at the call 169,169,169,169,169,169,169,169 | cut 0,0,0,0,0,0,0,0
+  first tab, 20ms: at the call 0,0,0,0,0,0,2!,2! | cut 0,0,0,0,0,0,0,0
+  fifth tab, moved by 100px: at the call 169,169,169,169,169,169,169,169 | cut 0,0,0,0,0,0,0,0
+  first tab, 20ms: at the call 0,0,0,0,0,0,0,2! | cut 0,0,0,0,0,0,0,0
+  fifth tab, moved by 100px: at the call 169,169,169,169,169,169,169,169 | cut 0,0,0,0,0,0,0,0
+  first tab, 20ms: at the call 0,0,0,0,0,0,0,0 | cut 0,0,0,0,0,0,0,0
+  fifth tab, moved by 100px: at the call 169,169,169,169,169,169,169,169 | cut 0,0,0,0,0,0,0,0
+  first tab, 20ms: at the call 0,0,0,0,0,0,0,2! | cut 0,0,0,0,0,0,0,0
+  fifth tab, moved by 100px: at the call 169,169,169,169,169,169,169,169 | cut 0,0,0,0,0,0,0,0
+  first tab, 20ms: at the call 0,0,0,0,0,0,0,10! | cut 0,0,0,0,0,0,0,0
+  fifth tab, moved by 100px: at the call 169,169,169,169,169,169,169,169 | cut 0,0,0,0,0,0,0,0
+  first tab, 20ms: at the call 0,0,0,0,0,0,0,0 | cut 0,0,0,0,0,0,0,0
+  fifth tab, moved by 100px: at the call 169,169,169,169,169,169,169,169 | cut 0,0,0,0,0,0,0,0
+  at rest, a tab in view: events [scroll,scrollend], at 0
+READ tabs rtl 
+  first tab, 20ms: at the call 0,0,0,0,0,0,0,0 | cut 0,0,0,0,0,0,0,0
+  fifth tab, moved by 100px: at the call 169,169,169,169,169,169,169,169 | cut 0,0,0,0,0,0,0,0
+  first tab, 20ms: at the call 0,0,0,0,2!,2!,2!,2! | cut 0,0,0,0,0,0,0,0
+  fifth tab, moved by 100px: at the call 169,169,169,169,169,169,169,169 | cut 0,0,0,0,0,0,0,0
+  first tab, 20ms: at the call 0,0,0,0,0,0,0,2! | cut 0,0,0,0,0,0,0,0
+  fifth tab, moved by 100px: at the call 169,169,169,169,169,169,169,169 | cut 0,0,0,0,0,0,0,0
+  first tab, 20ms: at the call 0,0,0,0,0,0,0,0 | cut 0,0,0,0,0,0,0,0
+  fifth tab, moved by 100px: at the call 169,169,169,169,169,169,169,169 | cut 0,0,0,0,0,0,0,0
+  first tab, 20ms: at the call 0,0,0,0,0,0,0,0 | cut 0,0,0,0,0,0,0,0
+  fifth tab, moved by 100px: at the call 169,169,169,169,169,169,169,169 | cut 0,0,0,0,0,0,0,0
+  first tab, 20ms: at the call 0,0,0,0,2!,2!,2!,2! | cut 0,0,0,0,0,0,0,0
+  fifth tab, moved by 100px: at the call 169,169,169,169,169,169,169,169 | cut 0,0,0,0,0,0,0,0
+  first tab, 20ms: at the call 0,0,0,0,2!,2!,2!,2! | cut 0,0,0,0,0,0,0,0
+  fifth tab, moved by 100px: at the call 169,169,169,169,169,169,169,169 | cut 0,0,0,0,0,0,0,0
+  first tab, 20ms: at the call 0,0,0,0,0,0,0,0 | cut 0,0,0,0,0,0,0,0
+  fifth tab, moved by 100px: at the call 169,169,169,169,169,169,169,169 | cut 0,0,0,0,0,0,0,0
+  at rest, a tab in view: events [scroll,scrollend], at 0
+READ tabs rtl position: relative;
+  first tab, 20ms: at the call 0,2!,2!,2!,2!,2!,2!,2! | cut 0,0,0,0,0,0,0,0
+  fifth tab, moved by 100px: at the call 169,169,169,169,169,169,169,169 | cut 0,0,0,0,0,0,0,0
+  first tab, 20ms: at the call 0,0,0,0,0,0,0,2! | cut 0,0,0,0,0,0,0,0
+  fifth tab, moved by 100px: at the call 169,169,169,169,169,169,169,169 | cut 0,0,0,0,0,0,0,0
+  first tab, 20ms: at the call 0,0,0,0,0,2!,2!,2! | cut 0,0,0,0,0,0,0,0
+  fifth tab, moved by 100px: at the call 169,169,169,169,169,169,169,169 | cut 0,0,0,0,0,0,0,0
+  first tab, 20ms: at the call 0,0,0,0,0,0,0,0 | cut 0,0,0,0,0,0,0,0
+  fifth tab, moved by 100px: at the call 169,169,169,169,169,169,169,169 | cut 0,0,0,0,0,0,0,0
+  first tab, 20ms: at the call 0,0,0,0,2!,2!,2!,2! | cut 0,0,0,0,0,0,0,0
+  fifth tab, moved by 100px: at the call 169,169,169,169,169,169,169,169 | cut 0,0,0,0,0,0,0,0
+  first tab, 20ms: at the call 0,0,0,0,2!,2!,2!,2! | cut 0,0,0,0,0,0,0,0
+  fifth tab, moved by 100px: at the call 169,169,169,169,169,169,169,169 | cut 0,0,0,0,0,0,0,0
+  first tab, 20ms: at the call 0,0,0,0,0,0,0,0 | cut 0,0,0,0,0,0,0,0
+  fifth tab, moved by 100px: at the call 169,169,169,169,169,169,169,169 | cut 0,0,0,0,0,0,0,0
+  first tab, 20ms: at the call 0,0,0,0,0,2!,2!,2! | cut 0,0,0,0,0,0,0,0
+  fifth tab, moved by 100px: at the call 169,169,169,169,169,169,169,169 | cut 0,0,0,0,0,0,0,0
+  at rest, a tab in view: events [scroll,scrollend], at 0
+READ link-tabs ltr 
+  first tab, 20ms: at the call 0,0,0,0,0,0,2!,2! | cut 0,0,0,0,0,0,0,0
+  fifth tab, moved by 100px: at the call 169,169,169,169,169,169,169,169 | cut 0,0,0,0,0,0,0,0
+  first tab, 20ms: at the call 0,0,0,0,0,0,2!,2! | cut 0,0,0,0,0,0,0,0
+  fifth tab, moved by 100px: at the call 169,169,169,169,169,169,169,169 | cut 0,0,0,0,0,0,0,0
+  first tab, 20ms: at the call 0,0,0,0,0,0,0,2! | cut 0,0,0,0,0,0,0,0
+  fifth tab, moved by 100px: at the call 169,169,169,169,169,169,169,169 | cut 0,0,0,0,0,0,0,0
+  first tab, 20ms: at the call 0,0,0,0,0,0,0,0 | cut 0,0,0,0,0,0,0,0
+  fifth tab, moved by 100px: at the call 169,169,169,169,169,169,169,169 | cut 0,0,0,0,0,0,0,0
+  first tab, 20ms: at the call 0,0,0,0,0,0,0,0 | cut 0,0,0,0,0,0,0,0
+  fifth tab, moved by 100px: at the call 169,169,169,169,169,169,169,169 | cut 0,0,0,0,0,0,0,0
+  first tab, 20ms: at the call 0,0,0,0,2!,2!,2!,2! | cut 0,0,0,0,0,0,0,0
+  fifth tab, moved by 100px: at the call 169,169,169,169,169,169,169,169 | cut 0,0,0,0,0,0,0,0
+  first tab, 20ms: at the call 0,0,0,0,0,0,0,0 | cut 0,0,0,0,0,0,0,0
+  fifth tab, moved by 100px: at the call 169,169,169,169,169,169,169,169 | cut 0,0,0,0,0,0,0,0
+  first tab, 20ms: at the call 0,0,0,0,2!,2!,2!,2! | cut 0,0,0,0,0,0,0,0
+  fifth tab, moved by 100px: at the call 169,169,169,169,169,169,169,169 | cut 0,0,0,0,0,0,0,0
+  at rest, a tab in view: events [scroll,scrollend], at 0
+READ link-tabs ltr position: relative;
+  first tab, 20ms: at the call 0,0,0,0,2!,2!,2!,2! | cut 0,0,0,0,0,0,0,0
+  fifth tab, moved by 100px: at the call 169,169,169,169,169,169,169,169 | cut 0,0,0,0,0,0,0,0
+  first tab, 20ms: at the call 0,0,0,0,0,0,0,0 | cut 0,0,0,0,0,0,0,0
+  fifth tab, moved by 100px: at the call 169,169,169,169,169,169,169,169 | cut 0,0,0,0,0,0,0,0
+  first tab, 20ms: at the call 0,0,0,2!,2!,2!,2!,2! | cut 0,0,0,0,0,0,0,0
+  fifth tab, moved by 100px: at the call 169,169,169,169,169,169,169,169 | cut 0,0,0,0,0,0,0,0
+  first tab, 20ms: at the call 0,0,2!,2!,2!,2!,2!,2! | cut 0,0,0,0,0,0,0,0
+  fifth tab, moved by 100px: at the call 169,169,169,169,169,169,169,169 | cut 0,0,0,0,0,0,0,0
+  first tab, 20ms: at the call 0,0,0,0,0,0,0,0 | cut 0,0,0,0,0,0,0,0
+  fifth tab, moved by 100px: at the call 169,169,169,169,169,169,169,169 | cut 0,0,0,0,0,0,0,0
+  first tab, 20ms: at the call 0,0,0,0,0,0,0,2! | cut 0,0,0,0,0,0,0,0
+  fifth tab, moved by 100px: at the call 169,169,169,169,169,169,169,169 | cut 0,0,0,0,0,0,0,0
+  first tab, 20ms: at the call 0,0,0,0,0,0,0,0 | cut 0,0,0,0,0,0,0,0
+  fifth tab, moved by 100px: at the call 169,169,169,169,169,169,169,169 | cut 0,0,0,0,0,0,0,0
+  first tab, 20ms: at the call 0,0,0,0,2!,2!,2!,2! | cut 0,0,0,0,0,0,0,0
+  fifth tab, moved by 100px: at the call 169,169,169,169,169,169,169,169 | cut 0,0,0,0,0,0,0,0
+  at rest, a tab in view: events [scroll,scrollend], at 0
+READ link-tabs rtl 
+  first tab, 20ms: at the call 0,0,0,0,0,0,0,0 | cut 0,0,0,0,0,0,0,0
+  fifth tab, moved by 100px: at the call 169,169,169,169,169,169,169,169 | cut 0,0,0,0,0,0,0,0
+  first tab, 20ms: at the call 0,0,0,0,0,0,0,0 | cut 0,0,0,0,0,0,0,0
+  fifth tab, moved by 100px: at the call 169,169,169,169,169,169,169,169 | cut 0,0,0,0,0,0,0,0
+  first tab, 20ms: at the call 0,0,0,0,2!,2!,2!,2! | cut 0,0,0,0,0,0,0,0
+  fifth tab, moved by 100px: at the call 169,169,169,169,169,169,169,169 | cut 0,0,0,0,0,0,0,0
+  first tab, 20ms: at the call 0,0,0,0,0,0,0,0 | cut 0,0,0,0,0,0,0,0
+  fifth tab, moved by 100px: at the call 169,169,169,169,169,169,169,169 | cut 0,0,0,0,0,0,0,0
+  first tab, 20ms: at the call 0,0,0,0,0,0,2!,2! | cut 0,0,0,0,0,0,0,0
+  fifth tab, moved by 100px: at the call 169,169,169,169,169,169,169,169 | cut 0,0,0,0,0,0,0,0
+  first tab, 20ms: at the call 0,0,0,0,0,0,0,0 | cut 0,0,0,0,0,0,0,0
+  fifth tab, moved by 100px: at the call 169,169,169,169,169,169,169,169 | cut 0,0,0,0,0,0,0,0
+  first tab, 20ms: at the call 0,0,0,0,0,0,0,0 | cut 0,0,0,0,0,0,0,0
+  fifth tab, moved by 100px: at the call 169,169,169,169,169,169,169,169 | cut 0,0,0,0,0,0,0,0
+  first tab, 20ms: at the call 0,0,0,2!,2!,2!,2!,2! | cut 0,0,0,0,0,0,0,0
+  fifth tab, moved by 100px: at the call 169,169,169,169,169,169,169,169 | cut 0,0,0,0,0,0,0,0
+  at rest, a tab in view: events [scroll,scrollend], at 0
+READ link-tabs rtl position: relative;
+  first tab, 20ms: at the call 0,0,2!,2!,2!,2!,2!,2! | cut 0,0,0,0,0,0,0,0
+  fifth tab, moved by 100px: at the call 169,169,169,169,169,169,169,169 | cut 0,0,0,0,0,0,0,0
+  first tab, 20ms: at the call 0,0,0,0,0,0,0,0 | cut 0,0,0,0,0,0,0,0
+  fifth tab, moved by 100px: at the call 169,169,169,169,169,169,169,169 | cut 0,0,0,0,0,0,0,0
+  first tab, 20ms: at the call 0,0,0,0,0,0,0,2! | cut 0,0,0,0,0,0,0,0
+  fifth tab, moved by 100px: at the call 169,169,169,169,169,169,169,169 | cut 0,0,0,0,0,0,0,0
+  first tab, 20ms: at the call 0,0,0,0,0,0,0,0 | cut 0,0,0,0,0,0,0,0
+  fifth tab, moved by 100px: at the call 169,169,169,169,169,169,169,169 | cut 0,0,0,0,0,0,0,0
+  first tab, 20ms: at the call 0,0,0,0,0,0,0,2! | cut 0,0,0,0,0,0,0,0
+  fifth tab, moved by 100px: at the call 169,169,169,169,169,169,169,169 | cut 0,0,0,0,0,0,0,0
+  first tab, 20ms: at the call 0,0,0,0,0,0,0,0 | cut 0,0,0,0,0,0,0,0
+  fifth tab, moved by 100px: at the call 169,169,169,169,169,169,169,169 | cut 0,0,0,0,0,0,0,0
+  first tab, 20ms: at the call 0,0,0,0,0,0,0,0 | cut 0,0,0,0,0,0,0,0
+  fifth tab, moved by 100px: at the call 169,169,169,169,169,169,169,169 | cut 0,0,0,0,0,0,0,0
+  first tab, 20ms: at the call 0,0,0,0,0,0,2!,2! | cut 0,0,0,0,0,0,0,0
+  fifth tab, moved by 100px: at the call 169,169,169,169,169,169,169,169 | cut 0,0,0,0,0,0,0,0
+  at rest, a tab in view: events [scroll,scrollend], at 0
+exit 0
+33.33 33.92 40.15 24/4905 422342
+
+=== Chromium, the sources of ec2a7c1d3, 8 rounds, with the second look
+(the first and the last line are the machine's load, on 12 cores)
+33.33 33.92 40.15 19/4929 422372
+READ tabs ltr 
+  first tab, 20ms: at the call 0,0,0,0,0,0,0,2! | cut 0,0,0,0,0,0,0,0
+  fifth tab, moved by 100px: at the call 169,169,169,169,169,169,169,169 | cut 0,0,0,0,0,0,0,0
+  first tab, 20ms: at the call 0,0,0,0,0,2!,2!,2! | cut 0,0,0,0,0,0,0,0
+  fifth tab, moved by 100px: at the call 169,169,169,169,169,169,169,169 | cut 0,0,0,0,0,0,0,0
+  first tab, 20ms: at the call 0,0,0,0,0,0,0,0 | cut 0,0,0,0,0,0,0,0
+  fifth tab, moved by 100px: at the call 169,169,169,169,169,169,169,169 | cut 0,0,0,0,0,0,0,0
+  first tab, 20ms: at the call 0,0,2!,2!,2!,2!,2!,2! | cut 0,0,0,0,0,0,0,0
+  fifth tab, moved by 100px: at the call 169,169,169,169,169,169,169,169 | cut 0,0,0,0,0,0,0,0
+  first tab, 20ms: at the call 0,2!,2!,2!,2!,2!,2!,2! | cut 0,0,0,0,0,0,0,0
+  fifth tab, moved by 100px: at the call 169,169,169,169,169,169,169,169 | cut 0,0,0,0,0,0,0,0
+  first tab, 20ms: at the call 0,0,0,0,0,0,0,2! | cut 0,0,0,0,0,0,0,0
+  fifth tab, moved by 100px: at the call 169,169,169,169,169,169,169,169 | cut 0,0,0,0,0,0,0,0
+  first tab, 20ms: at the call 0,0,0,0,0,0,0,0 | cut 0,0,0,0,0,0,0,0
+  fifth tab, moved by 100px: at the call 169,169,169,169,169,169,169,169 | cut 0,0,0,0,0,0,0,0
+  first tab, 20ms: at the call 0,0,0,0,0,0,2!,2! | cut 0,0,0,0,0,0,0,0
+  fifth tab, moved by 100px: at the call 169,169,169,169,169,169,169,169 | cut 0,0,0,0,0,0,0,0
+  at rest, a tab in view: events [], at 0
+READ tabs ltr position: relative;
+  first tab, 20ms: at the call 0,0,0,0,0,0,0,0 | cut 0,0,0,0,0,0,0,0
+  fifth tab, moved by 100px: at the call 169,169,169,169,169,169,169,169 | cut 0,0,0,0,0,0,0,0
+  first tab, 20ms: at the call 0,0,0,0,0,0,2!,2! | cut 0,0,0,0,0,0,0,0
+  fifth tab, moved by 100px: at the call 169,169,169,169,169,169,169,169 | cut 0,0,0,0,0,0,0,0
+  first tab, 20ms: at the call 0,0,0,0,0,0,2!,2! | cut 0,0,0,0,0,0,0,0
+  fifth tab, moved by 100px: at the call 169,169,169,169,169,169,169,169 | cut 0,0,0,0,0,0,0,0
+  first tab, 20ms: at the call 0,0,0,2!,2!,2!,2!,2! | cut 0,0,0,0,0,0,0,0
+  fifth tab, moved by 100px: at the call 169,169,169,169,169,169,169,169 | cut 0,0,0,0,0,0,0,0
+  first tab, 20ms: at the call 0,0,0,0,0,0,2!,2! | cut 0,0,0,0,0,0,0,0
+  fifth tab, moved by 100px: at the call 169,169,169,169,169,169,169,169 | cut 0,0,0,0,0,0,0,0
+  first tab, 20ms: at the call 0,0,0,2!,2!,2!,2!,2! | cut 0,0,0,0,0,0,0,0
+  fifth tab, moved by 100px: at the call 169,169,169,169,169,169,169,169 | cut 0,0,0,0,0,0,0,0
+  first tab, 20ms: at the call 0,0,0,0,0,0,0,0 | cut 0,0,0,0,0,0,0,0
+  fifth tab, moved by 100px: at the call 169,169,169,169,169,169,169,169 | cut 0,0,0,0,0,0,0,0
+  first tab, 20ms: at the call 0,0,0,0,0,0,0,0 | cut 0,0,0,0,0,0,0,0
+  fifth tab, moved by 100px: at the call 169,169,169,169,169,169,169,169 | cut 0,0,0,0,0,0,0,0
+  at rest, a tab in view: events [], at 0
+READ tabs rtl 
+  first tab, 20ms: at the call 0,0,0,0,0,0,0,2! | cut 0,0,0,0,0,0,0,0
+  fifth tab, moved by 100px: at the call 169,169,169,169,169,169,169,169 | cut 0,0,0,0,0,0,0,0
+  first tab, 20ms: at the call 0,0,0,0,2!,2!,2!,2! | cut 0,0,0,0,0,0,0,0
+  fifth tab, moved by 100px: at the call 169,169,169,169,169,169,169,169 | cut 0,0,0,0,0,0,0,0
+  first tab, 20ms: at the call 0,0,0,0,0,2!,2!,2! | cut 0,0,0,0,0,0,0,0
+  fifth tab, moved by 100px: at the call 169,169,169,169,169,169,169,169 | cut 0,0,0,0,0,0,0,0
+  first tab, 20ms: at the call 0,0,0,0,0,0,0,0 | cut 0,0,0,0,0,0,0,0
+  fifth tab, moved by 100px: at the call 169,169,169,169,169,169,169,169 | cut 0,0,0,0,0,0,0,0
+  first tab, 20ms: at the call 0,0,0,2!,2!,2!,2!,2! | cut 0,0,0,0,0,0,0,0
+  fifth tab, moved by 100px: at the call 169,169,169,169,169,169,169,169 | cut 0,0,0,0,0,0,0,0
+  first tab, 20ms: at the call 0,0,0,2!,2!,2!,2!,2! | cut 0,0,0,0,0,0,0,0
+  fifth tab, moved by 100px: at the call 169,169,169,169,169,169,169,169 | cut 0,0,0,0,0,0,0,0
+  first tab, 20ms: at the call 0,0,0,0,0,0,0,0 | cut 0,0,0,0,0,0,0,0
+  fifth tab, moved by 100px: at the call 169,169,169,169,169,169,169,169 | cut 0,0,0,0,0,0,0,0
+  first tab, 20ms: at the call 0,0,0,0,2!,2!,2!,2! | cut 0,0,0,0,0,0,0,0
+  fifth tab, moved by 100px: at the call 169,169,169,169,169,169,169,169 | cut 0,0,0,0,0,0,0,0
+  at rest, a tab in view: events [], at 0
+READ tabs rtl position: relative;
+  first tab, 20ms: at the call 0,0,0,0,0,0,0,0 | cut 0,0,0,0,0,0,0,0
+  fifth tab, moved by 100px: at the call 169,169,169,169,169,169,169,169 | cut 0,0,0,0,0,0,0,0
+  first tab, 20ms: at the call 0,0,0,0,0,0,0,2! | cut 0,0,0,0,0,0,0,0
+  fifth tab, moved by 100px: at the call 169,169,169,169,169,169,169,169 | cut 0,0,0,0,0,0,0,0
+  first tab, 20ms: at the call 0,0,0,0,0,0,0,0 | cut 0,0,0,0,0,0,0,0
+  fifth tab, moved by 100px: at the call 169,169,169,169,169,169,169,169 | cut 0,0,0,0,0,0,0,0
+  first tab, 20ms: at the call 0,0,0,0,0,0,2!,2! | cut 0,0,0,0,0,0,0,0
+  fifth tab, moved by 100px: at the call 169,169,169,169,169,169,169,169 | cut 0,0,0,0,0,0,0,0
+  first tab, 20ms: at the call 0,0,0,0,0,0,2!,2! | cut 0,0,0,0,0,0,0,0
+  fifth tab, moved by 100px: at the call 169,169,169,169,169,169,169,169 | cut 0,0,0,0,0,0,0,0
+  first tab, 20ms: at the call 0,0,0,0,0,0,0,0 | cut 0,0,0,0,0,0,0,0
+  fifth tab, moved by 100px: at the call 169,169,169,169,169,169,169,169 | cut 0,0,0,0,0,0,0,0
+  first tab, 20ms: at the call 0,0,0,0,0,2!,2!,2! | cut 0,0,0,0,0,0,0,0
+  fifth tab, moved by 100px: at the call 169,169,169,169,169,169,169,169 | cut 0,0,0,0,0,0,0,0
+  first tab, 20ms: at the call 0,0,0,2!,2!,2!,2!,2! | cut 0,0,0,0,0,0,0,0
+  fifth tab, moved by 100px: at the call 169,169,169,169,169,169,169,169 | cut 0,0,0,0,0,0,0,0
+  at rest, a tab in view: events [], at 0
+READ link-tabs ltr 
+  first tab, 20ms: at the call 0,0,0,0,0,0,0,0 | cut 0,0,0,0,0,0,0,0
+  fifth tab, moved by 100px: at the call 169,169,169,169,169,169,169,169 | cut 0,0,0,0,0,0,0,0
+  first tab, 20ms: at the call 0,0,0,0,0,0,0,0 | cut 0,0,0,0,0,0,0,0
+  fifth tab, moved by 100px: at the call 169,169,169,169,169,169,169,169 | cut 0,0,0,0,0,0,0,0
+  first tab, 20ms: at the call 0,0,0,0,0,0,0,0 | cut 0,0,0,0,0,0,0,0
+  fifth tab, moved by 100px: at the call 169,169,169,169,169,169,169,169 | cut 0,0,0,0,0,0,0,0
+  first tab, 20ms: at the call 0,0,2!,2!,2!,2!,2!,2! | cut 0,0,0,0,0,0,0,0
+  fifth tab, moved by 100px: at the call 169,169,169,169,169,169,169,169 | cut 0,0,0,0,0,0,0,0
+  first tab, 20ms: at the call 0,0,0,0,0,0,0,2! | cut 0,0,0,0,0,0,0,0
+  fifth tab, moved by 100px: at the call 169,169,169,169,169,169,169,169 | cut 0,0,0,0,0,0,0,0
+  first tab, 20ms: at the call 0,0,0,0,0,0,2!,2! | cut 0,0,0,0,0,0,0,0
+  fifth tab, moved by 100px: at the call 169,169,169,169,169,169,169,169 | cut 0,0,0,0,0,0,0,0
+  first tab, 20ms: at the call 0,0,0,0,0,0,0,0 | cut 0,0,0,0,0,0,0,0
+  fifth tab, moved by 100px: at the call 169,169,169,169,169,169,169,169 | cut 0,0,0,0,0,0,0,0
+  first tab, 20ms: at the call 0,0,0,0,0,0,0,0 | cut 0,0,0,0,0,0,0,0
+  fifth tab, moved by 100px: at the call 169,169,169,169,169,169,169,169 | cut 0,0,0,0,0,0,0,0
+  at rest, a tab in view: events [], at 0
+READ link-tabs ltr position: relative;
+  first tab, 20ms: at the call 0,0,0,0,2!,2!,2!,2! | cut 0,0,0,0,0,0,0,0
+  fifth tab, moved by 100px: at the call 169,169,169,169,169,169,169,169 | cut 0,0,0,0,0,0,0,0
+  first tab, 20ms: at the call 0,0,0,0,0,0,0,0 | cut 0,0,0,0,0,0,0,0
+  fifth tab, moved by 100px: at the call 169,169,169,169,169,169,169,169 | cut 0,0,0,0,0,0,0,0
+  first tab, 20ms: at the call 0,0,0,0,0,0,0,0 | cut 0,0,0,0,0,0,0,0
+  fifth tab, moved by 100px: at the call 169,169,169,169,169,169,169,169 | cut 0,0,0,0,0,0,0,0
+  first tab, 20ms: at the call 0,0,0,0,0,2!,2!,2! | cut 0,0,0,0,0,0,0,0
+  fifth tab, moved by 100px: at the call 169,169,169,169,169,169,169,169 | cut 0,0,0,0,0,0,0,0
+  first tab, 20ms: at the call 0,0,0,0,0,2!,2!,2! | cut 0,0,0,0,0,0,0,0
+  fifth tab, moved by 100px: at the call 169,169,169,169,169,169,169,169 | cut 0,0,0,0,0,0,0,0
+  first tab, 20ms: at the call 0,0,0,0,2!,2!,2!,2! | cut 0,0,0,0,0,0,0,0
+  fifth tab, moved by 100px: at the call 169,169,169,169,169,169,169,169 | cut 0,0,0,0,0,0,0,0
+  first tab, 20ms: at the call 0,2!,2!,2!,2!,2!,2!,2! | cut 0,0,0,0,0,0,0,0
+  fifth tab, moved by 100px: at the call 169,169,169,169,169,169,169,169 | cut 0,0,0,0,0,0,0,0
+  first tab, 20ms: at the call 0,0,0,0,0,0,0,0 | cut 0,0,0,0,0,0,0,0
+  fifth tab, moved by 100px: at the call 169,169,169,169,169,169,169,169 | cut 0,0,0,0,0,0,0,0
+  at rest, a tab in view: events [], at 0
+READ link-tabs rtl 
+  first tab, 20ms: at the call 0,0,0,0,0,0,0,0 | cut 0,0,0,0,0,0,0,0
+  fifth tab, moved by 100px: at the call 169,169,169,169,169,169,169,169 | cut 0,0,0,0,0,0,0,0
+  first tab, 20ms: at the call 0,0,0,0,2!,2!,2!,2! | cut 0,0,0,0,0,0,0,0
+  fifth tab, moved by 100px: at the call 169,169,169,169,169,169,169,169 | cut 0,0,0,0,0,0,0,0
+  first tab, 20ms: at the call 0,0,0,0,0,0,0,0 | cut 0,0,0,0,0,0,0,0
+  fifth tab, moved by 100px: at the call 169,169,169,169,169,169,169,169 | cut 0,0,0,0,0,0,0,0
+  first tab, 20ms: at the call 0,0,0,0,0,0,0,0 | cut 0,0,0,0,0,0,0,0
+  fifth tab, moved by 100px: at the call 169,169,169,169,169,169,169,169 | cut 0,0,0,0,0,0,0,0
+  first tab, 20ms: at the call 0,0,0,0,0,0,0,0 | cut 0,0,0,0,0,0,0,0
+  fifth tab, moved by 100px: at the call 169,169,169,169,169,169,169,169 | cut 0,0,0,0,0,0,0,0
+  first tab, 20ms: at the call 0,0,0,0,0,0,0,0 | cut 0,0,0,0,0,0,0,0
+  fifth tab, moved by 100px: at the call 169,169,169,169,169,169,169,169 | cut 0,0,0,0,0,0,0,0
+  first tab, 20ms: at the call 0,0,0,0,0,0,0,0 | cut 0,0,0,0,0,0,0,0
+  fifth tab, moved by 100px: at the call 169,169,169,169,169,169,169,169 | cut 0,0,0,0,0,0,0,0
+  first tab, 20ms: at the call 0,0,0,0,0,0,0,0 | cut 0,0,0,0,0,0,0,0
+  fifth tab, moved by 100px: at the call 169,169,169,169,169,169,169,169 | cut 0,0,0,0,0,0,0,0
+  at rest, a tab in view: events [], at 0
+READ link-tabs rtl position: relative;
+  first tab, 20ms: at the call 0,0,0,0,0,0,2!,2! | cut 0,0,0,0,0,0,0,0
+  fifth tab, moved by 100px: at the call 169,169,169,169,169,169,169,169 | cut 0,0,0,0,0,0,0,0
+  first tab, 20ms: at the call 0,0,0,0,0,0,0,0 | cut 0,0,0,0,0,0,0,0
+  fifth tab, moved by 100px: at the call 169,169,169,169,169,169,169,169 | cut 0,0,0,0,0,0,0,0
+  first tab, 20ms: at the call 0,0,0,0,0,0,0,0 | cut 0,0,0,0,0,0,0,0
+  fifth tab, moved by 100px: at the call 169,169,169,169,169,169,169,169 | cut 0,0,0,0,0,0,0,0
+  first tab, 20ms: at the call 0,0,0,0,0,0,0,2! | cut 0,0,0,0,0,0,0,0
+  fifth tab, moved by 100px: at the call 169,169,169,169,169,169,169,169 | cut 0,0,0,0,0,0,0,0
+  first tab, 20ms: at the call 0,0,0,0,0,0,0,0 | cut 0,0,0,0,0,0,0,0
+  fifth tab, moved by 100px: at the call 169,169,169,169,169,169,169,169 | cut 0,0,0,0,0,0,0,0
+  first tab, 20ms: at the call 0,2!,2!,2!,2!,2!,2!,2! | cut 0,0,0,0,0,0,0,0
+  fifth tab, moved by 100px: at the call 169,169,169,169,169,169,169,169 | cut 0,0,0,0,0,0,0,0
+  first tab, 20ms: at the call 0,0,0,0,2!,2!,2!,2! | cut 0,0,0,0,0,0,0,0
+  fifth tab, moved by 100px: at the call 169,169,169,169,169,169,169,169 | cut 0,0,0,0,0,0,0,0
+  first tab, 20ms: at the call 0,0,0,0,0,0,0,0 | cut 0,0,0,0,0,0,0,0
+  fifth tab, moved by 100px: at the call 169,169,169,169,169,169,169,169 | cut 0,0,0,0,0,0,0,0
+  at rest, a tab in view: events [], at 0
+exit 0
+22.96 28.96 36.42 12/4525 448127

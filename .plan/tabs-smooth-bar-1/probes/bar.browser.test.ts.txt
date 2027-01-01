@@ -1,0 +1,40 @@
+/* It ran as packages/material-x/tests/tabs/zz-bar.browser.test.ts. The first four runs of checks/bar.txt had 3 rounds,
+   and the first three had no second look one second later. */
+/* The two cases of #1378's witness on the tabs, with 8 bars at once, and the events of a bar at rest. */
+import { it } from 'vitest';
+import { nextFrame, nextPaint } from '../browser.ts';
+import { barOf, createTabs, cutOf, indicatorDrawn, select } from './tabs.fixtures.ts';
+
+const wait = async (ms: number) => { await new Promise((r) => { setTimeout(r, ms); }); };
+const settled = async (b: HTMLElement) => { let same = 0; for (let last = NaN, f = 0; same < 30 && f < 400; f++) { await nextFrame(); same = b.scrollLeft === last ? same + 1 : 0; last = b.scrollLeft; } };
+const labels = Array.from({ length: 20 }, (_, i) => 'Tab ' + i);
+
+for (const kind of ['tabs', 'link-tabs'] as const) for (const dir of ['ltr', 'rtl'] as const) for (const css of ['', 'position: relative;']) {
+  const create = async () => {
+    const r = await createTabs({ kind, labels, layout: 'scrollable', width: 400, selected: 0, dir } as never);
+    await indicatorDrawn(r.items[0]!); await nextPaint();
+    return { ...r, bar: barOf(r.tabs) };
+  };
+  it([kind, dir, css].join(' '), async ({ task }) => {
+    const style = document.createElement('style'); style.textContent = '::part(bar) { scroll-behavior: smooth; ' + css + ' }'; document.body.append(style);
+    const out: string[] = [];
+    for (let round = 0; round < 8; round++) for (const which of ['first tab, 20ms', 'fifth tab, moved by 100px'] as const) {
+      const bars = []; for (let i = 0; i < 8; i++) bars.push(await create());
+      const reads = await Promise.all(bars.map(async ({ tabs, bar, items }) => {
+        const next = items[which.startsWith('first') ? 0 : 4]!;
+        select(items, items[19]!);
+        if (next === items[0]) await wait(20); else while (Math.abs(bar.scrollLeft) < 100) await nextFrame();
+        const during = Math.round(Math.abs(bar.scrollLeft)); const at = cutOf(tabs, next); const inView = at[0] + at[1] === 0;
+        select(items, next); await settled(bar);
+        const cut = cutOf(tabs, next); await wait(1000); const late = cutOf(tabs, next); if (cut[0] + cut[1] !== late[0] + late[1]) out.push('  ** the probe read too early: ' + cut + ' then ' + late); return { during, inView, cut: late[0] + late[1] };
+      }));
+      for (const { tabs } of bars) tabs.remove();
+      out.push('  ' + which + ': at the call ' + reads.map((r) => r.during + (r.inView ? '' : '!')).join(',') + ' | cut ' + reads.map((r) => r.cut).join(','));
+    }
+    const { bar, items, tabs } = await create();
+    const events: string[] = []; for (const type of ['scroll', 'scrollend']) bar.addEventListener(type, () => { events.push(type); });
+    select(items, items[2]!); await settled(bar);
+    out.push('  at rest, a tab in view: events [' + events.join(',') + '], at ' + bar.scrollLeft); tabs.remove();
+    (task.meta as { read?: string }).read = [kind, dir, css].join(' ') + '\n' + out.join('\n');
+  }, 200_000);
+}
