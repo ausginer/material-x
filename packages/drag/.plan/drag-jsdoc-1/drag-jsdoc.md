@@ -87,24 +87,24 @@ Each quotation is from the new JSDoc. A script compared each one with the source
 | D39 | The rows' centers increase along y in the collection's order, with the three cases that break it | `y`, conditions | "A reversed column, a row that isn't rendered, or a transform that carries a row's center past a neighbor's is outside this rule." |
 | D40 | The placeholder moves only the rows that it crosses, all by one distance. A wrapping list is outside | `y`, conditions | "Moving the placeholder moves only the rows that it crosses, all by one distance. A wrapping list is outside this rule." |
 | D41 | A block column whose margins collapse on both sides of a row is outside, unless the placeholder has the rows' margins, which are the visual's | `y`, conditions | "So is a block column whose vertical margins collapse on both sides of a row, unless its rows have the margins of the lifted visual, which the library gives to the placeholder." |
-| D42 | A resolution measures only the rows not measured since the last scroll, resize or `invalidate()` | `y`, conditions | "To find the nearest row, the library measures only rows that it hasn't measured since the last of these: those between the placeholder and the pointer, and one beyond." |
+| D42 | A resolution measures only the rows not measured since the last scroll, resize or `invalidate()` | `y`, conditions | "Otherwise the placeholder can go to the wrong place." Which rows are measured went, because the caller does nothing differently for it. |
 | D43 | `layoutAnimation` is written `displacement: layoutAnimation()` | `layoutAnimation` | "Give it to `sortable` as its `displacement`: `displacement: layoutAnimation()`." |
 | D44 | Row animations outlive their operation, and destruction cancels them | `layoutAnimation` | "A slide can go on after the drag that started it. The controller cancels the running ones when it is destroyed." |
-| D45 | With `prefers-reduced-motion: reduce`, a row starts none and its running one ends | `layoutAnimation` | "With `prefers-reduced-motion: reduce`, a row that moves starts none, and its running one ends." |
+| D45 | With `prefers-reduced-motion: reduce`, a row starts none and its running one ends | `layoutAnimation` | "With `prefers-reduced-motion: reduce`, a row that moves starts none." That its running one ends went, for the same reason as in D42. |
 
 ### `freeDrag`, `dropTargets`, `landing` and the lift
 
 |  | The old fact | Now at | The text, or why it went |
 | --- | --- | --- | --- |
 | D46 | `freeDrag` makes `root` draggable anywhere | `freeDrag` | "Lets the user drag `root` anywhere on the page." |
-| D47 | `FreeDragController.invalidate` makes the bounds, and during a drag the targets, stale until their next read | `invalidate` | "Makes the library read the bounds again, and during a drag the drop targets, at their next use." |
+| D47 | `FreeDragController.invalidate` makes the bounds, and during a drag the targets, stale until their next read | `invalidate` | "Makes the library read the bounds and the drop targets again at their next use in a drag." |
 | D48 | The target under the pointer is tracked, at most once per frame | `dropTargets` | "the target under the pointer has the `data-drop-over` attribute during the drag" And: "The attribute follows the pointer at most once per frame" |
 | D49 | The targets are measured at the first resolution of each operation, after a scroll, a resize or `invalidate()`, and at the drop | `dropTargets` | "The targets are measured at the first use in each drag, after a scroll, a resize or the controller's `invalidate()`, and at the drop." |
 | D50 | The release removes the mark | `dropTargets` | "is removed however the drag ends." |
-| D51 | An accepted drop stays where it was dropped, and the page commits it in `onEnd` | `dropTargets` | "An accepted drop stays where it was dropped, so commit it in `onEnd`, as here." |
-| D52 | `landing` is an additive flight from where the visual was released, above its siblings | `landing` | "The flight is added to the other animations of the visual, which is above its siblings until the flight ends." |
+| D51 | An accepted drop stays where it was dropped, and the page commits it in `onEnd` | `dropTargets` | "Commit an accepted drop in `onEnd`, as here." The first half was false: an accepted drop that nothing commits is back at its old place. |
+| D52 | `landing` is an additive flight from where the visual was released, above its siblings | `landing` | "Makes a released visual fly to the place where it lands" The rest went, for the same reason as in D42. |
 | D53 | Without it, no landing target is measured and no animation starts | `landing` | "where it would otherwise jump." The measurement went, because the caller does nothing differently for it. |
-| D54 | With `prefers-reduced-motion: reduce`, the duration is zero and the `duration` function is still called | `landing` | "every landing has zero duration, and a `duration` function is still called." |
+| D54 | With `prefers-reduced-motion: reduce`, the duration is zero and the `duration` function is still called | `landing` | "every landing has zero duration." That the function is still called went, for the same reason as in D42. |
 | D55 | It returns a new value per call and holds no state | `landing` | "One value can serve several controllers." |
 | D56 | A `Lifter` is for one controller and is created with it | `Lifter`, conditions | "Each controller has one `Lifter` of its own, created with it." |
 | D57 | `() => lifter.cancelLanding()` goes to the controller's `use`, because a landing outlives its operation | `Lifter`, conditions | "A landing outlives its operation, and the `Lifter` keeps the running one." |
@@ -122,13 +122,26 @@ Each quotation is from the new JSDoc. A script compared each one with the source
 | `sortable`: the arrow keys need an item or a handle that can take focus, one controller serves a changing list, and a destruction gives no `onEnd` | The README, and `Session.terminate`, which runs no `end` |
 | `freeDrag`: a position written in `onDrop` is lost, and `home` is needed in a scrolling container | `FreeDragConfig.onDrop`, `ResolveHome` and the README |
 | `y` and the two `invalidate`: call it when rows, bounds or targets move for another reason than a scroll or a resize | The README for `sortable`. For `freeDrag`, `listenForInvalidation` listens to those two alone |
+| `dropTargets`: an accepted drop that nothing commits is back at its old place | A row of the probe |
+| `items` and `SortableController.invalidate`: which changes cancel a drag, and that `onEnd` is the place for them | The README, `SortableOperation.rebase`, `reconcileCollection` and rows of the probe |
+| `FreeDragController.invalidate`: nothing needs to be called between drags | `FreeDragBehavior.activate`, and a row of the probe |
 | `requestDestroy`: what it ends | `Gesture.#teardown` |
 | `Lifter`: the top layer, and that `sortable` and `freeDrag` lift by themselves | The comment at the top of `lift.ts`, and the two factories |
 
+## The answers to the feature proof
+
+Each finding of the [proof](../reviews/drag-jsdoc-1/feature-proof-claude.md) is accepted and repaired, in comments alone.
+
+- **`reviewer-1`:** `dropTargets` says to commit an accepted drop in `onEnd`, and that the element is otherwise back at its old place. A row drops without a commit.
+- **`reviewer-2`:** the rule is at `SortableController.invalidate`, where the cancel arises, with what to do: leave the change until `onEnd`. `items` names the case in its example and points there. The example's code stays, because a row that is added at any place can be next to the placeholder. Rows show the cancel for the example's own `prepend`, for a neighbor that is removed or moved and for a removed item, and that `prepend` in `onEnd` and a change far from the placeholder keep the drag.
+- **`reviewer-3`:** the four sentences are gone. `y` says instead what goes wrong without the call, and a row shows it with a row that grows.
+- **`reviewer-4`:** `FreeDragController.invalidate` asks for the call during a drag only, for the bounds and the targets. A row changes the bounds between two drags without a call, and during one with it.
+- **`reviewer-5`:** `Drag.requestStep` says that `drag` is the one that `activate` receives, and that the code is there. `items` had the same gap for `controller`, and says now what it is.
+
 ## The witnesses
 
-- **The examples:** `.scripts/checks/jsdoc-examples.ts` ends without an error. The [probe](probes/examples.browser.test.ts.txt) has the seven examples, copied by a script without their imports. Its 7 rows pass in Chromium against the sources and against the published build ([output](checks/examples.txt)). It ran as a file of `packages/drag/tests/` and isn't kept there.
-- **Comments alone:** the [comparison](probes/same-build.mjs.txt) of drag's build from `2ab179851` and from this branch finds the 61 JavaScript and declaration files equal without comments, and finds a difference when one number is changed ([output](checks/same-build.txt)).
+- **The examples:** `.scripts/checks/jsdoc-examples.ts` ends without an error. The [probe](probes/examples.browser.test.ts.txt) has the seven examples, copied by a script without their imports. Its 17 rows, 7 for the examples and 10 for the answers above, pass in Chromium against the sources and against the published build ([output](checks/examples.txt)). It ran as a file of `packages/drag/tests/` and isn't kept there.
+- **Comments alone:** the [comparison](probes/same-build.mjs.txt) of drag's build from `2ab179851` and from this branch finds the 61 JavaScript and declaration files equal without comments, and finds a difference when one number is changed ([output](checks/same-build.txt)). The build before the answers to the review and the one after them are equal in the same way ([output](checks/same-build-repairs.txt)).
 - **What an editor shows:** the [hover](checks/hover.txt) on the built declarations gives the whole text before the tags for each JSDoc that changed ([probe](probes/hover.mjs.txt)). TypeDoc ends with 0 errors and 2 warnings, both on types of `sortable/axis.ts` that no entry exports.
 - **The site:** its build passes, on a run without `data-store.json`. The full run of its rows had 1347 of 1359 pass, while the machine's load was about 80. The 12 others failed on a time limit or on the frames of a load. Run again alone, 7 of them passed at a lower load, and the other 5 in a third run at a load of about 16. No row failed in all three runs.
 - `fmt`, `lint` and `typecheck` of drag pass.

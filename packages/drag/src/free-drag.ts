@@ -43,9 +43,9 @@ export type {
 
 export interface FreeDragController {
   /**
-   * Makes the library read the bounds again, and during a drag the drop targets, at
-   * their next use. Call it when they move or change size for another reason than a
-   * scroll or a resize.
+   * Makes the library read the bounds and the drop targets again at their next use in
+   * a drag. Call it when they move or change size during the drag for another reason
+   * than a scroll or a resize. Between drags nothing needs to be called.
    */
   invalidate(): void;
   /** Places the visual at a viewport point and keeps following the pointer. */

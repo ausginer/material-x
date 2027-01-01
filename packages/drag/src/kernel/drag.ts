@@ -55,8 +55,9 @@ export type Drag<Operation = unknown> = Readonly<{
    * any DOM write that the library makes, and a direct write would then change the
    * running step.
    *
-   * In this example, the operation has a method that measures the page again after
-   * a scroll:
+   * In this example, `drag` is the one that `activate` receives, and the code is in
+   * `activate`. The operation that `activate` returns has a method `measure`, which
+   * measures the page again after a scroll:
    *
    * ```ts given drag: Drag<{ measure(): void }>
    * const measure = (operation: { measure(): void } | null) => {

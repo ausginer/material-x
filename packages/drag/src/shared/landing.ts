@@ -113,9 +113,7 @@ function startLandingAnimation(
  * jump. Give it to `sortable` or `freeDrag` as its `landing`, or to `Lift.land` in
  * a behavior of your own. One value can serve several controllers.
  *
- * The flight is added to the other animations of the visual, which is above its
- * siblings until the flight ends. With `prefers-reduced-motion: reduce`, every
- * landing has zero duration, and a `duration` function is still called.
+ * With `prefers-reduced-motion: reduce`, every landing has zero duration.
  */
 export function landing(options: LandingOptions = {}): Landing {
   const {

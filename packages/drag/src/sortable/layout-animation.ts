@@ -253,7 +253,7 @@ class LayoutAnimationSink implements DisplacementSink {
  *
  * A slide can go on after the drag that started it. The controller cancels the
  * running ones when it is destroyed. With `prefers-reduced-motion: reduce`, a row
- * that moves starts none, and its running one ends.
+ * that moves starts none.
  */
 export function layoutAnimation({
   timing = DEFAULT_TIMING,

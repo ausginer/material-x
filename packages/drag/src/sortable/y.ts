@@ -121,10 +121,8 @@ class YAxisGeometry implements InsertionGeometry {
  *   vertical margins collapse on both sides of a row, unless its rows have the
  *   margins of the lifted visual, which the library gives to the placeholder.
  * - The controller's `invalidate()` is called when rows change size or position
- *   during a drag for another reason than a scroll or a resize. To find the
- *   nearest row, the library measures only rows that it hasn't measured since
- *   the last of these: those between the placeholder and the pointer, and one
- *   beyond.
+ *   during a drag for another reason than a scroll or a resize. Otherwise the
+ *   placeholder can go to the wrong place.
  */
 export function y(): AxisInstaller {
   return () => new YAxisGeometry();

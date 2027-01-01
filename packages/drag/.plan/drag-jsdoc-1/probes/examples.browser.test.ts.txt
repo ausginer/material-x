@@ -1,12 +1,13 @@
 import { expect, it } from 'vitest';
 import { draggable, type BehaviorOperation } from '../src/draggable.ts';
+import { bounds } from '../src/free-drag/bounds.ts';
 import { dropTargets } from '../src/free-drag/drop-targets.ts';
 import { freeDrag, FreeDragResolution } from '../src/free-drag.ts';
 import { Lifter } from '../src/lift.ts';
 import { landing } from '../src/lift/landing.ts';
 import { y } from '../src/sortable/y.ts';
 import { ReorderResolution, sortable } from '../src/sortable.ts';
-import { centerOf, commands, faults, focusableList, frames, grab, log, makeBox, makeList, onCleanup, order, release, row } from './support/harness.ts';
+import { centerOf, commands, faults, focusableList, frames, grab, log, makeBox, makeList, onCleanup, order, release, row, takeMismatches } from './support/harness.ts';
 
 // Each block between two marks is the example of a JSDoc, copied by a script
 // without its imports.
@@ -236,4 +237,133 @@ controller.use(() => lifter.cancelLanding());
   await Promise.all(card.getAnimations().map(({ finished }) => finished));
   expect(centerOf(card).x).toBeCloseTo(home.x, 0);
   expect(faults).toEqual([]);
+});
+
+// The rows for the answers to the review.
+const prependable = (list: HTMLElement, onEnd: (type: string, prepend: (row: HTMLElement) => void) => void) => {
+  let rows = [...list.querySelectorAll<HTMLElement>('.row')];
+  const prepend = (added: HTMLElement): void => {
+    rows = [added, ...rows];
+    list.prepend(added);
+    controller.invalidate();
+  };
+  const controller = sortable(list, {
+    items: () => rows,
+    axis: y(),
+    onReorder({ item, next }) {
+      list.insertBefore(item, next);
+      return ReorderResolution.accept();
+    },
+    onEnd: ({ type }) => { onEnd(type, prepend); },
+  });
+  onCleanup(() => controller.requestDestroy());
+  return prepend;
+};
+const newRow = () => {
+  const added = document.createElement('div');
+  added.className = 'row';
+  added.id = 'new';
+  added.style.height = '40px';
+  return added;
+};
+
+it('items: a row prepended while the placeholder is first cancels the drag', async () => {
+  const list = makeList(3);
+  const prepend = prependable(list, (type) => { log.push(type); });
+  await grab(row('r0'), 0, 10);
+  prepend(newRow());
+  await frames();
+  await release();
+  expect(log).toEqual(['canceled']);
+  expect(faults).toEqual([]);
+});
+
+it('items: the same row prepended in onEnd keeps the drag', async () => {
+  const list = makeList(3);
+  prependable(list, (type, prepend) => { log.push(type); prepend(newRow()); });
+  await grab(row('r0'), 0, 45);
+  await release();
+  expect(log).toEqual(['accepted']);
+  expect(order(list)).toBe('new,r1,r0,r2');
+  expect(faults).toEqual([]);
+});
+
+it.each(['a neighbor removed', 'a neighbor moved', 'the item removed', 'a far row removed'])('invalidate: %s', async (change) => {
+  const list = makeList(5);
+  let rows = [...list.querySelectorAll<HTMLElement>('.row')];
+  const controller = sortable(list, { items: () => rows, axis: y(),
+    onReorder: () => ReorderResolution.reject(), onEnd: ({ type }) => { log.push(type); } });
+  onCleanup(() => controller.requestDestroy());
+  const [r0, r1, r2, r3, r4] = rows as [HTMLElement, HTMLElement, HTMLElement, HTMLElement, HTMLElement];
+  await grab(r1, 0, 10);
+  if (change === 'a neighbor removed') { rows = [r0, r1, r3, r4]; r2.remove(); }
+  if (change === 'a neighbor moved') { rows = [r0, r1, r3, r4, r2]; list.append(r2); }
+  if (change === 'the item removed') { rows = [r0, r2, r3, r4]; }
+  if (change === 'a far row removed') { rows = [r0, r1, r2, r3]; r4.remove(); }
+  controller.invalidate();
+  await frames();
+  expect(log).toEqual(change === 'a far row removed' ? [] : ['canceled']);
+  await release();
+});
+
+it('dropTargets: an accepted drop that nothing commits is back at its old place', async () => {
+  const card = makeBox();
+  const zone = document.createElement('div');
+  zone.style.cssText = 'position:absolute;left:200px;top:0;width:200px;height:200px';
+  document.body.append(zone);
+  const controller = freeDrag(card, { targets: dropTargets({ targets: () => [zone] }), onDrop: () => FreeDragResolution.accept(), onEnd: ({ type }) => { log.push(type); } });
+  onCleanup(() => controller.requestDestroy());
+  const from = centerOf(card);
+  await grab(card, 200, 0);
+  expect(centerOf(card).x).toBeCloseTo(from.x + 200, 0);
+  await release();
+  expect(log).toEqual(['accepted']);
+  expect(centerOf(card).x).toBeCloseTo(from.x, 0);
+});
+
+it('FreeDragController.invalidate: the bounds need it during a drag, and not between drags', async () => {
+  const box = makeBox();
+  const area = document.createElement('div');
+  area.style.cssText = 'position:absolute;left:0;top:0;width:200px;height:200px';
+  document.body.prepend(area);
+  const controller = freeDrag(box, { bounds: bounds(area), onDrop: () => FreeDragResolution.reject() });
+  onCleanup(() => controller.requestDestroy());
+  const right = () => box.getBoundingClientRect().right;
+  await grab(box, 300, 0);
+  expect(right()).toBeCloseTo(200, 0);
+  await release();
+  area.style.width = '250px';
+  const { x, y: top } = await grab(box, 300, 0);
+  expect(right()).toBeCloseTo(250, 0);
+  area.style.width = '300px';
+  await commands.pointerMove(x + 1, top);
+  await frames();
+  expect(right()).toBeCloseTo(250, 0);
+  controller.invalidate();
+  await commands.pointerMove(x + 2, top);
+  await frames();
+  expect(right()).toBeCloseTo(300, 0);
+  await release();
+});
+
+it.each([false, true])('y: a row that grows during a drag, with invalidate: %s', async (call) => {
+  const list = makeList(5);
+  const controller = sortable(list, { items: () => [...list.querySelectorAll<HTMLElement>('.row')], axis: y(),
+    onReorder({ item, next }) { list.insertBefore(item, next); return ReorderResolution.accept(); } });
+  onCleanup(() => controller.requestDestroy());
+  // The pointer goes over r1 and r2 and back, so both are measured.
+  const { x, y: top } = await grab(row('r0'), 0, 85);
+  await commands.pointerMove(x, top - 80, 3);
+  await frames();
+  row('r1').style.height = '200px';
+  if (call) { controller.invalidate(); }
+  // At 75, the old r1 (center 60) is nearer than the gap (20), and the grown one (140) isn't.
+  await commands.pointerMove(x, 75, 3);
+  await frames();
+  // The drop measures again, so the placeholder is read before it.
+  const shown = [...list.children].filter((e) => e !== row('r0')).map((e) => e.id || 'gap').join();
+  await release();
+  // The harness compares each measurement with a fresh one, and finds the old one.
+  expect(takeMismatches().length > 0).toBe(!call);
+  expect(shown).toBe(call ? 'gap,r1,r2,r3,r4' : 'r1,gap,r2,r3,r4');
 });

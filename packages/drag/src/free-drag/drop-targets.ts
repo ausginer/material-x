@@ -167,7 +167,8 @@ class ElementTargetTracker implements DropTargetTracker {
  * });
  * ```
  *
- * An accepted drop stays where it was dropped, so commit it in `onEnd`, as here.
+ * Commit an accepted drop in `onEnd`, as here. Without that, the dragged element is
+ * back at its old place after the drop.
  *
  * The attribute follows the pointer at most once per frame, and is removed however
  * the drag ends. The targets are measured at the first use in each drag, after a

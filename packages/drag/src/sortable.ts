@@ -42,6 +42,10 @@ export interface SortableController {
    * Reads the collection and measures it again during a drag. Call it when the
    * items change, or when they change size or position for another reason than a
    * scroll or a resize. Between drags and during a press nothing needs to be called.
+   *
+   * It cancels the drag when the dragged item is no longer in the collection, or when
+   * an item was added, removed or moved next to the placeholder. To keep the drag,
+   * leave such a change until `onEnd`.
    */
   invalidate(): void;
   requestCancel(reason?: unknown): void;

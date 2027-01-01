@@ -32,7 +32,8 @@ export type SortableConfig = Readonly<{
    * starts, and on the controller's `invalidate()` during a drag. So a list that
    * changes between drags or during a press needs no call.
    *
-   * In this example, `items` is `() => rows`, and a row is added during a drag:
+   * In this example, `controller` is the sortable of `list`, its `items` is
+   * `() => rows`, and a row is added during a drag:
    *
    * ```ts given list: HTMLElement, controller: { invalidate(): void }
    * let rows = [...list.querySelectorAll<HTMLElement>('.row')];
@@ -43,6 +44,9 @@ export type SortableConfig = Readonly<{
    *   controller.invalidate();
    * }
    * ```
+   *
+   * A row that is added next to the placeholder cancels the drag, as here while the
+   * placeholder is first. The controller's `invalidate()` says which changes do this.
    *
    * The library doesn't copy the array. It keeps the one returned when the drag
    * started, or at the last `invalidate()`, until the drop. Between drags, during a
