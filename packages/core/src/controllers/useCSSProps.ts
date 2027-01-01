@@ -80,18 +80,16 @@ export type CSSPropsResult<
  * The component calls `useCSSProps` in its constructor, and `fadeIn` at each
  * fade.
  *
- * The caller makes sure that:
- *
- * - The variables don't depend on the host's state. They are read at the first
- *   call of the returned function in a connection, and a later change doesn't
- *   reach the values until the host connects again.
- * - The returned function is called while the host is connected, so the caller
- *   ends its work when the host disconnects. On a disconnected host with no
- *   values kept, the style is empty, and a parser may throw.
+ * The caller calls the returned function only while the host is connected, so
+ * it ends its work when the host disconnects. On a disconnected host with no
+ * values kept, the style is empty, and a parser may throw.
  *
  * @typeParam T - Mapping from consumer-facing keys to CSS prop descriptions.
  * @param host - Element whose computed CSS variables should be read.
- * @param props - Mapping from output keys to CSS prop descriptions.
+ * @param props - Mapping from output keys to CSS prop descriptions. Name only
+ *   variables that don't depend on the host's state. They are read at the first
+ *   call of the returned function in a connection, and a later change doesn't
+ *   reach the values until the host connects again.
  * @param target - Element passed to each parse callback.
  * @returns Function that returns a readonly object containing parsed values
  *   under the same keys. An error that a parser throws is thrown by that call,

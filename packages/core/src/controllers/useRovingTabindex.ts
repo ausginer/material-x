@@ -69,16 +69,18 @@ export interface RovingTabindexOptions<T extends HTMLElement> {
 }
 
 /**
- * Has {@link useRovingTabindex} choose the tab stop again. Call it after each
- * change of the component's items, of its current item, of an item's `hidden`
- * or `disabled` attribute, and of the `hidden` attribute of a `<slot>` that
- * passes items on. Without the call, the tab stop can stay on an item that has
- * left or can't take focus.
+ * Tells {@link useRovingTabindex} to choose the tab stop again. Call it after
+ * each change of the component's items, of its current item, of an item's
+ * `hidden` or `disabled` attribute, and of the `hidden` attribute of a `<slot>`
+ * that passes items on. Without the call, the tab stop can stay on an item that
+ * has left or can't take focus.
  *
  * The tab stop is chosen in a microtask, once for all the calls of one task,
  * and a call reads no style. So call it at each change, without collecting
- * them. An element that is no longer an item then gets back the `tabindex`
- * attribute that it had before the hook first wrote on it, or none.
+ * them. Without {@link RovingTabindexOptions.applyTabStop}, an element that is
+ * no longer an item then gets back the `tabindex` attribute that it had before
+ * the hook first wrote on it, or none. With it, the component undoes what that
+ * function applied to the element.
  */
 export type RovingTabStopUpdate = () => void;
 
@@ -386,7 +388,7 @@ class RovingItems<T extends HTMLElement> {
  *   `@ydinjs/core/utils/slottedItems.js` gives this function.
  * @param options - The component's current item, axis, ends, selection and tab
  *   stop.
- * @returns The function that has the tab stop chosen again.
+ * @returns The function that tells the hook to choose the tab stop again.
  */
 export function useRovingTabindex<T extends HTMLElement = HTMLElement>(
   host: ControlledElement,

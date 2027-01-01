@@ -64,18 +64,19 @@ export function useLinkable(
  *
  * The caller makes sure that:
  *
- * - It calls {@link useLinkable} first.
+ * - It calls {@link useLinkable} first. In the other order, an `href` that the
+ *   host gets while the anchor is disabled reaches the anchor, which can then
+ *   take focus again.
  * - It calls the returned function with the host's disabled state from all of
  *   its sources, such as its own attribute and a group around it.
- * - It writes no `href`, `tabindex` or `role` on the anchor while it is
- *   disabled. The anchor has no `href` and no `tabindex` then, and its `role`
- *   is `link`. When it is enabled again, it gets the host's `href` and the
- *   `tabindex` that it had before, and loses the `role`.
- * - It leaves the anchor's own `aria-disabled` to the returned function. A
- *   host's `aria-disabled` reaches the anchor through `useARIA`.
  *
  * @param host - Host element that owns the navigation attributes.
- * @param target - Shadow-DOM anchor that performs native navigation.
+ * @param target - Shadow-DOM anchor that performs native navigation. Write no
+ *   `href`, `tabindex` or `role` on it while it is disabled: it has no `href`
+ *   and no `tabindex` then, and its `role` is `link`. When it is enabled again,
+ *   it gets the host's `href` and the `tabindex` that it had before, and loses
+ *   the `role`. Leave its own `aria-disabled` to the returned function. A
+ *   host's `aria-disabled` reaches it through `useARIA`.
  * @returns The function that disables or re-enables the anchor.
  */
 export function useDisableableLinkable(

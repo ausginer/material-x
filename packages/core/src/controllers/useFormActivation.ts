@@ -40,18 +40,15 @@ export function isSubmitButton(control: Element & Partial<Typeable>): boolean {
  *   button, and a host that submits is one. Enter in a native `<input>` of the
  *   page doesn't click it, because the browser looks for native buttons alone.
  *
- * The caller makes sure that:
- *
- * - It also calls `useClickActivation`, from
- *   `@ydinjs/core/controllers/useClickActivation.js`. Without it, a `click`
- *   aimed at the host, such as the page's `host.click()`, doesn't reach
- *   `target`.
- * - It leaves the `command` and `commandForElement` of `target` alone. The hook
- *   sets both, and acts on that command.
+ * The caller also calls `useClickActivation`, from
+ * `@ydinjs/core/controllers/useClickActivation.js`. Without it, a `click` aimed
+ * at the host, such as the page's `host.click()`, doesn't reach `target`.
  *
  * @param host - Form-associated custom-element host. Its optional `type` field
  *   selects the behavior and defaults to `"submit"`.
- * @param target - The host's native button, in its shadow tree.
+ * @param target - The host's native button, in its shadow tree. Leave its
+ *   `command` and `commandForElement` alone: the hook sets both, and acts on
+ *   that command.
  */
 export function useFormActivation(
   host: ControlledElement & Typeable,

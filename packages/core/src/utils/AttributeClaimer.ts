@@ -1,6 +1,6 @@
 /**
  * Writes attributes on an element that someone else owns, such as an element a
- * consumer passes to a component, only while that owner hasn't written them.
+ * consumer passes to a component, only while that owner gives them no value.
  * Use it to give such an element defaults that the owner can replace at any
  * time.
  *
@@ -21,11 +21,10 @@
  *
  * An attribute's _own value_ is the value this instance wrote and still holds.
  * It stays the instance's own until anyone else writes or removes that
- * attribute. After that, the instance leaves the attribute as it is: a value
- * someone else wrote is never written over or removed. Someone else's write
- * counts at once, also in the same task, and also when the element itself makes
- * it in reaction to the instance's write, such as in its
- * `attributeChangedCallback`.
+ * attribute. A value that someone else wrote is never written over or removed.
+ * An attribute that someone else removed is written again by the next
+ * {@link set} that gives it a string, so leave it out of that call to keep it
+ * removed.
  *
  * The caller creates one instance per element, and calls {@link release} when
  * the claims end.

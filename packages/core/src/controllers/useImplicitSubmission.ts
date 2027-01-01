@@ -29,8 +29,7 @@ const TEXT_TYPES = /^(?:text|search|tel|url|email|password|number)$/u;
  *
  * An Enter that the browser gives no `keypress`, such as one that confirms a
  * word of an input method, submits nothing, so the component doesn't have to
- * tell it apart. Enter with Shift submits, and Enter with Control submits in
- * Firefox alone, as in a native text field.
+ * tell it apart.
  *
  * @param host - Form-associated custom-element host.
  * @param target - The element of the host's shadow tree in which the user

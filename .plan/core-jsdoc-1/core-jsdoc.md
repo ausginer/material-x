@@ -63,7 +63,7 @@ In `packages/core/src/controllers/useRovingTabindex.ts`.
 | C7 | A `<slot>` of a page's own element around the host is such an element | `useRovingTabindex` | "the `<slot>` that does so is one of these elements." |
 | C8 | That holds with an open and with a closed shadow root | — | It went. The sentence on the `<slot>` is true of both, and the reader does the same in both. |
 | C9 | At most one item is the tab stop, with `tabIndex` 0, and every other item has -1 | `useRovingTabindex` | "The hook gives the tab stop `tabIndex` 0 and every other item -1, unless `options.applyTabStop` applies the tab stop." |
-| C10 | An element that stops being an item gets back the `tabindex` from before, or none, at the next choice that the component asks for | `RovingTabStopUpdate` | "An element that is no longer an item then gets back the `tabindex` attribute that it had before the hook first wrote on it, or none." |
+| C10 | An element that stops being an item gets back the `tabindex` from before, or none, at the next choice that the component asks for | `RovingTabStopUpdate` | "Without {@link RovingTabindexOptions.applyTabStop}, an element that is no longer an item then gets back the `tabindex` attribute that it had before the hook first wrote on it, or none." |
 | C11 | With `applyTabStop`, the component applies the tab stop and the hook writes no `tabindex` | `applyTabStop` | "The hook then writes no `tabindex` on any item and gives none back." |
 | C12 | While focus is in an item that can take focus, or in an element slotted into it, that item is the tab stop | `useRovingTabindex` | "is the item that focus is in." And: "An item that can't take focus is passed over" An element slotted into the item is a variant of focus that is in the item. |
 | C13 | Otherwise it is the current item, the item that focus was in last, while it is an item, or the first item | `useRovingTabindex` | "it is the current item that `options.getCurrent` returns, else the item that focus was in last, else the first item." |
@@ -111,7 +111,7 @@ In `packages/core/src/controllers/useARIA.ts`.
 | C41 | A call of `setOwnARIA` before the microtask writes the value at once, and the microtask writes it again | — | It went. The same value is written twice, so nobody does anything differently. |
 | C42 | It doesn't matter whether the host is connected | `useARIA` | "It doesn't matter whether the host is connected." |
 | C43 | An attribute that the host loses is transformed from `null` | `ARIATransformer`, unchanged | "or `null` if the host doesn't have the attribute." |
-| C44 | The host's current attributes are copied on each connect | `useARIA` | "Each connect also copies the host's `aria-*` attributes again." |
+| C44 | The host's current attributes are copied on each connect | — | It went. The caller does nothing differently for it: it is a case of "the last write stands", and the next item sends the caller to `setOwnARIA`. |
 | C45 | A transformed `null` gives the own value or no attribute. Any other value comes first, whatever the order of the changes | `useARIA`, `setOwnARIA`, `ARIATransformer` | "`target` has it while the mirrored value is `null`." And: "whatever the order in which the two change." And: "or no attribute if there is none." |
 | C46 | A value written in another way isn't kept, and the last write stands | `useARIA` | "A value that is written to `target` in another way isn't kept: the last write stands." |
 | C47 | A connect doesn't remove what was written to the target after the host's loss, nor an attribute that the host never had | — | It went. These are two cases of "the last write stands", and in both the caller uses `setOwnARIA`. |
@@ -149,9 +149,9 @@ In `packages/core/src/controllers/useFormActivation.ts`.
 | C65 | It acts as a native submit or reset button of the host's form | `useFormActivation` | "Makes a form-associated button host submit or reset the form that it is in, by its `type`, as a native button does." |
 | C66 | What each `type` does, with submit as the default and the host as the submitter | `useFormActivation` | "`type="submit"`, the default, requests the submission with the host as its submitter, `type="reset"` resets the form, and `type="button"` does nothing." |
 | C67 | The native control can't reach the outer form | `useFormActivation` | "can't do it, because it belongs to no form of the page." |
-| C68 | The hook gives `target` a command on itself and acts on it | `useFormActivation`, conditions | "It leaves the `command` and `commandForElement` of `target` alone. The hook sets both, and acts on that command." |
+| C68 | The hook gives `target` a command on itself and acts on it | `@param target` | "Leave its `command` and `commandForElement` alone: the hook sets both, and acts on that command." |
 | C69 | It runs after the `click` has finished dispatching, and only if no listener canceled it | `useFormActivation` | "The submission or the reset runs after the `click` has finished dispatching. To stop it, cancel the `click` in any listener." |
-| C70 | A `click` aimed at the host reaches `target` through `useClickActivation`, which the component calls | `useFormActivation`, conditions, the example | "It also calls `useClickActivation`, from `@ydinjs/core/controllers/useClickActivation.js`. Without it, a `click` aimed at the host, such as the page's `host.click()`, doesn't reach `target`." |
+| C70 | A `click` aimed at the host reaches `target` through `useClickActivation`, which the component calls | `useFormActivation`, the sentence after the list, the example | "The caller also calls `useClickActivation`, from `@ydinjs/core/controllers/useClickActivation.js`. Without it, a `click` aimed at the host, such as the page's `host.click()`, doesn't reach `target`." |
 | C71 | Out of the document, an activation does nothing | `useFormActivation` | "While the host is out of the document, an activation submits and resets nothing." |
 | C72 | The form's listener that names the submitter lives only while the submission is requested | — | It went. Nobody does anything differently for it, and the comment in the code has it. |
 | C73 | A host that submits is a submit button for `useImplicitSubmission` | `useFormActivation` | "Enter in a host of `useImplicitSubmission` clicks the form's first submit button, and a host that submits is one." |
@@ -172,7 +172,7 @@ In `packages/core/src/controllers/useImplicitSubmission.ts`.
 | C81 | It acts on `keypress`, in a task after it, so `change` comes first | `useImplicitSubmission` | "so the field's `change` comes first." |
 | C82 | `preventDefault()` on the `keydown` or the `keypress` stops it, from any listener | `useImplicitSubmission` | "call `preventDefault()` on the `keydown` or the `keypress`, from any listener." |
 | C83 | Only a `charCode` of 13 counts | — | It is how the hook tells the keys apart, and the comment in the code has it. Which keys submit is in the next row. |
-| C84 | Enter with Shift submits, and with Control in Firefox alone | `useImplicitSubmission` | "Enter with Shift submits, and Enter with Control submits in Firefox alone, as in a native text field." |
+| C84 | Enter with Shift submits, and with Control in Firefox alone | — | It went. The component does nothing for either key. The comment in the code has the case of Control, and this row keeps the fact. |
 | C85 | An Enter without a `keypress`, such as an input method's, submits nothing | `useImplicitSubmission` | "An Enter that the browser gives no `keypress`, such as one that confirms a word of an input method, submits nothing" |
 | C86 | When the host is out of the document by then, nothing is submitted | `useImplicitSubmission` | "When the host is out of the document by then, nothing is submitted." |
 
@@ -184,10 +184,10 @@ In `packages/core/src/controllers/useCSSProps.ts`.
 | --- | --- | --- | --- |
 | C87 | It reads computed CSS variables of the host and parses each | `useCSSProps` | "Gives a component's script the values that its styles keep in CSS variables" And: "They are read and parsed once in a connection" |
 | C88 | It uses `getComputedStyle()` | — | It is how the hook reads. What it costs is said: "so the browser doesn't have to compute the style at each use." |
-| C89 | They are read at the first call in a connection, and later calls return the same until the host connects again | `useCSSProps`, conditions | "They are read at the first call of the returned function in a connection, and a later change doesn't reach the values until the host connects again." |
+| C89 | They are read at the first call in a connection, and later calls return the same until the host connects again | `@param props` | "They are read at the first call of the returned function in a connection, and a later change doesn't reach the values until the host connects again." |
 | C90 | A parser's error is thrown by that call, and the next call reads again | `@returns` | "An error that a parser throws is thrown by that call, and the next call reads again." |
-| C91 | The host is connected at the call, and the caller ends its work at the disconnect. Otherwise the style is empty and a parser may throw | `useCSSProps`, conditions | "so the caller ends its work when the host disconnects. On a disconnected host with no values kept, the style is empty, and a parser may throw." |
-| C92 | The variables don't depend on the host's state | `useCSSProps`, conditions | "The variables don't depend on the host's state." |
+| C91 | The host is connected at the call, and the caller ends its work at the disconnect. Otherwise the style is empty and a parser may throw | `useCSSProps`, the last sentences | "so it ends its work when the host disconnects. On a disconnected host with no values kept, the style is empty, and a parser may throw." |
+| C92 | The variables don't depend on the host's state | `@param props` | "Name only variables that don't depend on the host's state." |
 
 ### `ControlledElement`
 
@@ -220,12 +220,12 @@ In `packages/core/src/traits/linkable.ts`.
 | C101 | It gives an anchor a disabled treatment and returns the function that turns it on and off | `useDisableableLinkable` | "Makes a shadow-DOM anchor behave as a disabled link, and returns the function that turns this on and off." |
 | C102 | The caller calls it with the host's disabled state, from each of its sources | `useDisableableLinkable`, conditions | "It calls the returned function with the host's disabled state from all of its sources" |
 | C103 | Call it after `useLinkable` | `useDisableableLinkable`, conditions | "It calls {@link useLinkable} first." |
-| C104 | While disabled, the anchor has no `href` and no `tabindex`, `role="link"` and the own `aria-disabled` | `useDisableableLinkable`, conditions | "The anchor has no `href` and no `tabindex` then, and its `role` is `link`." And: "It leaves the anchor's own `aria-disabled` to the returned function." |
+| C104 | While disabled, the anchor has no `href` and no `tabindex`, `role="link"` and the own `aria-disabled` | `@param target` | "it has no `href` and no `tabindex` then, and its `role` is `link`." And: "Leave its own `aria-disabled` to the returned function." |
 | C105 | Each `click` on the anchor is stopped and its default prevented | `useDisableableLinkable` | "each `click` on it is stopped and its default prevented." |
 | C106 | It can't take focus from a press, Tab or `focus()` | `useDisableableLinkable` | "the anchor can't take focus, from a press, <kbd>Tab</kbd> or `focus()`" |
 | C107 | The role keeps it a link, so a host's `aria-label` names it and `aria-disabled` applies | `useDisableableLinkable` | "It is still a link to assistive technology, so a host's `aria-label` names it, and it is announced as disabled." |
-| C108 | On re-enable, the anchor gets the host's `href` and its `tabindex` from before, and loses the role and the own `aria-disabled` | `useDisableableLinkable`, conditions | "When it is enabled again, it gets the host's `href` and the `tabindex` that it had before, and loses the `role`." |
-| C109 | A host's `aria-disabled` is `useARIA`'s | `useDisableableLinkable`, conditions | "A host's `aria-disabled` reaches the anchor through `useARIA`." |
+| C108 | On re-enable, the anchor gets the host's `href` and its `tabindex` from before, and loses the role and the own `aria-disabled` | `@param target` | "When it is enabled again, it gets the host's `href` and the `tabindex` that it had before, and loses the `role`." |
+| C109 | A host's `aria-disabled` is `useARIA`'s | `@param target` | "A host's `aria-disabled` reaches it through `useARIA`." |
 | C110 | An enabled anchor without `href` has no link role, as a plain `<a>` | — | It went. It is what a plain `<a>` does, and the hook changes nothing of it. |
 
 ### `useValidatable`, both signatures
@@ -270,12 +270,12 @@ In `packages/core/src/utils/AttributeClaimer.ts`.
 
 |  | The old fact | Now at | The text, or why it went |
 | --- | --- | --- | --- |
-| C126 | It writes only while the owner hasn't written | `AttributeClaimer` | "only while that owner hasn't written them." |
-| C127 | What an own value is, and that someone else's is never written over or removed | `AttributeClaimer`, unchanged | "a value someone else wrote is never written over or removed." |
-| C128 | After someone else removes an attribute, a later `set` writes it again | `set` | "So an attribute that someone else removed is written again." |
+| C126 | It writes only while the owner hasn't written | `AttributeClaimer` | "only while that owner gives them no value." |
+| C127 | What an own value is, and that someone else's is never written over or removed | `AttributeClaimer` | "A value that someone else wrote is never written over or removed." |
+| C128 | After someone else removes an attribute, a later `set` writes it again | `AttributeClaimer`, `set` | "An attribute that someone else removed is written again by the next {@link set} that gives it a string" And: "So an attribute that someone else removed is written again." |
 | C129 | How it differs from `setOwnARIA` | `AttributeClaimer` | "For the attributes that a host mirrors to an element of its own shadow tree, use `setOwnARIA`" |
 | C130 | One instance per element, and `release` at the end | `AttributeClaimer` | "The caller creates one instance per element, and calls {@link release} when the claims end." |
-| C131 | Another writer's change earlier in the same task is seen, and so is one that the element makes in reaction to a write | `AttributeClaimer` | "Someone else's write counts at once, also in the same task, and also when the element itself makes it in reaction to the instance's write" |
+| C131 | Another writer's change earlier in the same task is seen, and so is one that the element makes in reaction to a write | — | It went. These are two variants of "anyone else writes or removes that attribute", and the caller does the same in both. The comments on `#write` and `#disownReactions` have them. |
 
 ## What the old text didn't say
 
@@ -287,6 +287,7 @@ In `packages/core/src/utils/AttributeClaimer.ts`.
 | `ControlledElement`: an override calls `super`'s callback | The row of `ControlledElement`: without it, the controller doesn't run |
 | `compose`: the constant is at the top level, isn't exported and has no other use | [The plugin's document](../../.agents/docs/trait-flattener-plugin.md) |
 | `useDisableableLinkable`: write no `href`, `tabindex` or `role` while the anchor is disabled | The code gives back the values from before the disable, and removes the role |
+| `useDisableableLinkable`: what happens when `useLinkable` is called second | The [review's readings](../reviews/core-jsdoc-1/checks/readings.txt): the disabled anchor gets the `href` and takes focus |
 | `ActiveDescendant`: the caller shows which item is active | The class writes no class, state or style on an item |
 
 ## The witnesses
@@ -304,7 +305,21 @@ The JSDoc stays as it is, because the fence's type is the form that `documentati
 
 - **The row** is HM2's _"should count each package that a build imports, directly or through core, once"_. Its fixture, `packages/site/tests/fixture/packages/core/element.mjs`, now has such an example, which names `comment-party`. The old expression counts `comment-party` as a third package there and throws the `ENOENT` on the real builds. The new one finds the two packages of the fixture, and none in the real builds.
 - **The site's rows:** the four files that read Home, the components' pages, the descriptions and the output pass in Chromium, 412 rows, on a fresh build. A run of all rows was stopped before its end, because the machine was under a load of 30 to 50. Four rows had failed in it by then: two of FN3, which allow 1 s, one of RM11, after 4 s, and one of PL-7, at its limit of 240 s. They weren't run again alone, so `verify` decides them.
-- **The limit:** a comment that follows code on its line is still read.
+- **The limits:** a comment that follows code on its line is still read, so the count could be too high. An `import()` in code whose line starts with a comment or with `*`, as in `/* lazy */ const a = import('x')`, is left out, so the count could be too low. No built file has such a line, and HM2's row of the real builds reads the imports with a parser, so it would fail.
+
+## The answers to the feature proof
+
+The [feature proof](../reviews/core-jsdoc-1/feature-proof-claude.md) of `40d34272b` has seven findings. Each one is right and is repaired. The tables above have the repaired text.
+
+| Finding | The repair |
+| --- | --- |
+| `reviewer-1` | `RovingTabStopUpdate` limits the `tabindex` that an element gets back to a component without `applyTabStop`, and says that the component undoes what `applyTabStop` applied |
+| `reviewer-2` | The class `AttributeClaimer` says that the next `set` writes a removed attribute again, and how the caller keeps it removed. Its first sentence says "gives them no value", because "hasn't written them" was wrong after a removal too |
+| `reviewer-3` | The conditions on `target` in `useFormActivation` and `useDisableableLinkable`, and on `props` in `useCSSProps`, are in their `@param`. The lists of the other changed JSDoc have no condition on one parameter of a function. Those of the class `ActiveDescendant` stay there, because §5.4 has a constructor link to its class for the conditions |
+| `reviewer-4` | `useDisableableLinkable` says what the other order does |
+| `reviewer-5` | The three sentences went: C44, C84 and C131 |
+| `reviewer-6` | Both sentences say that the function tells the hook to choose the tab stop again |
+| `reviewer-7` | The pull request's description names the site's expression and its fixture |
 
 ## An observation outside the unit
 

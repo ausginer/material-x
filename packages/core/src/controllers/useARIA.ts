@@ -73,8 +73,7 @@ export function setOwnARIA(
  *
  * - A change of the host's attribute is written to `target` in a microtask, or
  *   when the host connects if that is first. So read `target` after that. It
- *   doesn't matter whether the host is connected. Each connect also copies the
- *   host's `aria-*` attributes again.
+ *   doesn't matter whether the host is connected.
  * - Set the component's own values with {@link setOwnARIA}. A value that is
  *   written to `target` in another way isn't kept: the last write stands.
  * - Attributes outside the `aria-*` namespace, such as `role`, aren't mirrored.
