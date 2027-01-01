@@ -1,0 +1,27 @@
+---
+/**
+ * One swatch of a color choice (`repo:RD-285` property 3): a native radio,
+ * drawn in `color`. `swatch.styles.css` has its styles and names the custom
+ * properties that it inherits.
+ *
+ * The component doesn't import that sheet. Every page has the popover's
+ * template, which has swatches, so Astro would put the sheet's rules into every
+ * page (`repo:RD-170` property 4). Whatever shows a swatch brings the sheet.
+ */
+import type { HTMLAttributes } from 'astro/types';
+/** The native attributes are the radio's. */
+type Props = Omit<HTMLAttributes<'input'>, 'type'> & {
+  /** The color, at least 3:1 with white, which the check has. */
+  color: string;
+  value: string;
+  'aria-label': string;
+};
+
+const { color, ...radio } = Astro.props;
+---
+
+<label class="swatch" style={`--swatch-color: ${color}`}>
+  <input type="radio" {...radio} />
+  <span class="shape" />
+  <mx-icon aria-hidden="true">check</mx-icon>
+</label>
