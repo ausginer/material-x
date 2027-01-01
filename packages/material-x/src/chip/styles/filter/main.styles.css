@@ -1,17 +1,108 @@
 /*
- * A selected filter chip draws the checkmark in the leading icon's place, at
- * its size and colour, and draws no `icon` slot (`RD-154` 6).
+ * The filter chip: a native `<button class="host">` that is the chip's box,
+ * under a `display: contents` host.
+ */
+:host {
+  /* A spring moves the press on `.host`, because the host has no box
+   * (`repo:RD-168`). This declaration keeps an ancestor's value out of the
+   * shadow tree (#217). */
+  --_press: 0;
+  display: contents;
+}
+
+.host {
+  all: unset;
+  display: inline-flex;
+  position: relative;
+  align-items: center;
+  gap: var(--_gap-horizontal);
+  box-sizing: border-box;
+  block-size: var(--_container-height);
+  max-inline-size: 100%;
+  /* The outline is the border, inside the padding that the tokens give. */
+  padding-inline: calc(var(--_padding-leading) - var(--_outline-width))
+    calc(var(--_padding-trailing) - var(--_outline-width));
+  border: var(--_outline-width) solid var(--_outline-color);
+  /*
+   * The corner at rest is a mix of the unselected corner and the full one, by
+   * `--_roundness`, and the press mixes it with the pressed corner. A
+   * selection is a transition of `--_roundness`. `border-radius` has none:
+   * one would smooth the press's spring (`repo:RD-156`).
+   */
+  --_roundness: 0;
+  --_rest-corner: calc(
+    var(--_container-shape) +
+      (var(--_container-shape-round) - var(--_container-shape)) *
+      var(--_roundness)
+  );
+  --_corner: calc(
+    var(--_rest-corner) +
+      (var(--_container-shape-pressed) - var(--_rest-corner)) * var(--_press)
+  );
+  border-radius: var(--_corner);
+  transition: --_roundness var(--_corner-duration) var(--_corner-easing);
+  background-color: var(--_container-color, transparent);
+  /*
+   * All three layers of the elevation, because the elevation stylesheet's
+   * `::before` and `::after` would draw two of them from inside the border.
+   */
+  box-shadow:
+    var(--_elevation-umbra), var(--_elevation-penumbra),
+    var(--_elevation-ambient);
+  color: var(--_label-text-color);
+  font-family: var(--_label-text-type-font-name);
+  font-size: var(--_label-text-type-font-size);
+  font-weight: var(--_label-text-type-font-weight);
+  letter-spacing: var(--_label-text-type-font-tracking);
+  line-height: var(--_label-text-type-line-height);
+  white-space: nowrap;
+  cursor: default;
+  user-select: none;
+}
+
+:host:has(.icon:has-slotted),
+:host(:state(selected)) {
+  --_padding-leading: var(--_with-leading-icon-padding-leading);
+}
+
+.label {
+  display: block;
+  min-inline-size: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.icon {
+  display: contents;
+}
+
+.icon::slotted(*) {
+  flex: none;
+  inline-size: var(--_leading-icon-size);
+  block-size: var(--_leading-icon-size);
+  font-size: var(--_leading-icon-size);
+  color: var(--_leading-icon-color);
+  pointer-events: none;
+}
+
+/*
+ * A selected chip draws the checkmark in the leading icon's place, at its size
+ * and color, and draws no `icon` slot (`RD-154` 6).
  */
 .check {
   display: none;
   flex: none;
-  inline-size: var(--_icon-size);
-  block-size: var(--_icon-size);
+  inline-size: var(--_leading-icon-size);
+  block-size: var(--_leading-icon-size);
   fill: currentColor;
-  color: var(--_icon-color);
+  color: var(--_leading-icon-color);
 }
 
 :host(:state(selected)) {
+  .host {
+    --_roundness: 1;
+  }
+
   .check {
     display: block;
   }
@@ -21,19 +112,90 @@
   }
 }
 
-:host(:state(selected):state(disabled)) .check {
-  color: color-mix(
-    in srgb,
-    var(--_icon-color),
-    transparent calc(100% - var(--_icon-opacity, 1) * 100%)
-  );
+/* More specific than the ripple's own rule. The ripple is inside the border. */
+:host .ripple {
+  border-radius: calc(var(--_corner) - var(--_outline-width));
 }
 
+.host:focus-visible {
+  outline: var(--_focused-indicator-thickness) solid
+    var(--_focused-indicator-color);
+  outline-offset: var(--_focused-indicator-offset);
+}
+
+.host:focus-visible > .ripple::before {
+  background-color: var(--_state-layer-color);
+  opacity: var(--_focused-state-layer-opacity);
+}
+
+:host(:state(disabled)) {
+  .host {
+    border-color: color-mix(
+      in srgb,
+      var(--_outline-color),
+      transparent calc(100% - var(--_outline-opacity, 1) * 100%)
+    );
+    background-color: color-mix(
+      in srgb,
+      var(--_container-color, transparent),
+      transparent calc(100% - var(--_container-opacity, 1) * 100%)
+    );
+    color: color-mix(
+      in srgb,
+      var(--_label-text-color),
+      transparent calc(100% - var(--_label-text-opacity, 1) * 100%)
+    );
+  }
+
+  .check,
+  .icon::slotted(*) {
+    color: color-mix(
+      in srgb,
+      var(--_leading-icon-color),
+      transparent calc(100% - var(--_leading-icon-opacity, 1) * 100%)
+    );
+  }
+}
+
+/*
+ * Forced colors replace the fill and the shadow, so an elevated chip draws a
+ * 1px edge along its shape, and a flat chip keeps its border (`RD-154` 12).
+ */
 @media (forced-colors: active) {
+  :host(:state(elevated)) .host:not(:focus-visible) {
+    outline: 1px solid CanvasText;
+    outline-offset: -1px;
+  }
+
+  /*
+   * Chromium's own sheet keeps an `<svg>` out of the forcing, and with it the
+   * color that this sheet sets on one in the icon slot.
+   */
+  .icon::slotted(svg) {
+    forced-color-adjust: auto;
+  }
+
+  :host(:state(disabled)) {
+    .host {
+      color: GrayText;
+      border-color: GrayText;
+    }
+
+    .icon::slotted(*) {
+      color: GrayText;
+    }
+  }
+
+  :host(:state(elevated):state(disabled)) .host:not(:focus-visible) {
+    outline-color: GrayText;
+  }
+
+  /* The selected container is out of the forcing, so its shadow is too. */
   :host(:state(selected)) .host {
     forced-color-adjust: none;
     background-color: Highlight;
     border-color: Highlight;
+    box-shadow: none;
     color: HighlightText;
 
     & .check {
@@ -53,5 +215,23 @@
     & .check {
       color: Canvas;
     }
+  }
+}
+
+/* The private properties that this sheet reads and that the host doesn't
+ * always declare, unset so that no ancestor's value reaches them. Every other
+ * declaration of the element stands above the layer (#217). The values that
+ * `.host` mixes are declared on `.host` and unset here too. */
+@layer {
+  :host {
+    --_container-color: initial;
+    --_container-opacity: initial;
+    --_corner: initial;
+    --_label-text-opacity: initial;
+    --_leading-icon-opacity: initial;
+    --_outline-opacity: initial;
+    --_rest-corner: initial;
+    --_roundness: initial;
+    --_shadow-color: initial;
   }
 }

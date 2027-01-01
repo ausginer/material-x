@@ -300,7 +300,7 @@ describe('mx-menu focus and keys', () => {
   });
 });
 
-/** Waits a task, for the menu's decision after a `click`'s dispatch. */
+/** Waits a task, in which the page's and the menu's own tasks run. */
 async function afterDispatch(): Promise<void> {
   await new Promise((resolve) => {
     setTimeout(resolve);
@@ -354,22 +354,18 @@ describe('mx-menu activation and closing', () => {
     expect(isOpen(menu)).toBe(false);
   });
 
-  it('should stay open when a listener cancels the click', async () => {
+  it('should close when a listener cancels the click', async () => {
     const { button, menu, items } = createMenu();
     await open(button, menu);
-    document.addEventListener('click', (event) => event.preventDefault(), {
-      once: true,
-    });
+    items[2]!.addEventListener('click', (event) => event.preventDefault());
 
     await userEvent.click(items[2]!);
     await afterDispatch();
 
-    expect(isOpen(menu)).toBe(true);
+    expect(isOpen(menu)).toBe(false);
   });
 
-  // A `click` stopped before it reaches the menu closes nothing (RD-147,
-  // which inverts #429 fp-2).
-  it('should stay open when a listener on the item stops the click', async () => {
+  it('should close when a listener on the item stops the click', async () => {
     const { button, menu, items } = createMenu();
     await open(button, menu);
     items[2]!.addEventListener('click', (event) => event.stopPropagation());
@@ -377,7 +373,7 @@ describe('mx-menu activation and closing', () => {
     await userEvent.click(items[2]!);
     await afterDispatch();
 
-    expect(isOpen(menu)).toBe(true);
+    expect(isOpen(menu)).toBe(false);
   });
 
   it('should stay open when a capturing listener on the document stops the click', async () => {

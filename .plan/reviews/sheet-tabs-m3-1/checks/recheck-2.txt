@@ -1,0 +1,354 @@
+The second recheck of #1329 at c20e5577d, 2026-12-31, in Playwright's engines, one
+at a time, in a separate worktree at that commit.
+
+## The five behavior and spec files of tests/tabs, unmutated
+chromium  321 passed
+firefox   314 passed, 7 skipped
+webkit    290 passed, 31 skipped
+
+## The mutations, on the 24 rows "forced colors" of tabs-reduced-motion.browser.test.ts
+(T4: a press on the divider's pixel. T6: a page's style. "(mine)": not in the implementer's record.)
+chromium | unmutated: 24 passed | 78 skipped (102) :: 
+chromium | the sheet of 2ec18cd37: 6 rows fail :: T6 with a background on the part / T6 with a transparent background on the part / T6 with a system color on the part / T6 with a transparent container on a system col… / T6 with the part out of forced colors / T6 with the host out of forced colors
+chromium | the sheet of ec126313b (the border): 11 rows fail :: T4 variant undefined, layout undefined / T4 variant secondary, layout undefined / T4 variant undefined, layout scrollable / T4 variant secondary, layout scrollable / T6 with no border on the part / T6 with the part out of forced colors / T6 with the host out of forced colors
+chromium | one shorthand with !important: 4 rows fail :: T6 with a system color on the part / T6 with a transparent container on a system col… / T6 with the part out of forced colors / T6 with the host out of forced colors
+chromium | a sticky box: 1 rows fail :: T6 with a scrollable bar and its padding
+chromium | the tabs not forced: 7 rows fail :: T6 with no style / T6 with a background on the part / T6 with a transparent background on the part / T6 with no border on the part / T6 with a scrollable bar and its padding / T6 with a system color on the part / T6 with a transparent container on a system col…
+chromium | the box takes presses: 8 rows fail :: T4 variant undefined, layout undefined / T4 variant undefined, layout scrollable / T4 variant secondary, layout undefined / T4 variant secondary, layout scrollable
+chromium | the image not past the box: 1 rows fail :: T6 with a scrollable bar and its padding
+chromium | the bar not positioned: 9 rows fail :: T6 with no style / T6 with a background on the part / T6 with a transparent background on the part / T6 with no border on the part / T6 with a scrollable bar and its padding / T6 with a system color on the part / T6 with a transparent container on a system col… / T6 with the part out of forced colors / T6 with the host out of forced colors
+chromium | the box forced: 24 passed | 78 skipped (102) :: 
+chromium | no fill: 9 rows fail :: T6 with no style / T6 with a background on the part / T6 with a transparent background on the part / T6 with no border on the part / T6 with a scrollable bar and its padding / T6 with a system color on the part / T6 with a transparent container on a system col… / T6 with the part out of forced colors / T6 with the host out of forced colors
+chromium | the line 2px (mine): 11 rows fail :: T6 with no style / T6 with a background on the part / T6 with a transparent background on the part / T6 with no border on the part / T6 with a scrollable bar and its padding / T6 with a system color on the part / T6 with a transparent container on a system col… / T6 with the part out of forced colors / T6 with the host out of forced colors / mx-tabs forced colors > should draw a primary tab’s active indicator over its focus indicator / mx-tabs forced colors > should draw a primary link tab’s active indicator over its focus indicator
+chromium | the image past the right end only (mine): 24 passed | 78 skipped (102) :: 
+firefox | unmutated: 24 passed | 78 skipped (102) :: 
+firefox | the sheet of 2ec18cd37: 6 rows fail :: T6 with a background on the part / T6 with a transparent background on the part / T6 with a system color on the part / T6 with a transparent container on a system col… / T6 with the part out of forced colors / T6 with the host out of forced colors
+firefox | the sheet of ec126313b (the border): 11 rows fail :: T4 variant undefined, layout undefined / T4 variant undefined, layout scrollable / T4 variant secondary, layout scrollable / T4 variant secondary, layout undefined / T6 with no border on the part / T6 with the part out of forced colors / T6 with the host out of forced colors
+firefox | one shorthand with !important: 4 rows fail :: T6 with a system color on the part / T6 with a transparent container on a system col… / T6 with the part out of forced colors / T6 with the host out of forced colors
+firefox | a sticky box: 1 rows fail :: T6 with a scrollable bar and its padding
+firefox | the tabs not forced: 7 rows fail :: T6 with no style / T6 with a background on the part / T6 with a transparent background on the part / T6 with no border on the part / T6 with a scrollable bar and its padding / T6 with a system color on the part / T6 with a transparent container on a system col…
+firefox | the box takes presses: 8 rows fail :: T4 variant undefined, layout undefined / T4 variant undefined, layout scrollable / T4 variant secondary, layout undefined / T4 variant secondary, layout scrollable
+firefox | the image not past the box: 1 rows fail :: T6 with a scrollable bar and its padding
+firefox | the bar not positioned: 9 rows fail :: T6 with no style / T6 with a background on the part / T6 with a transparent background on the part / T6 with no border on the part / T6 with a scrollable bar and its padding / T6 with a system color on the part / T6 with a transparent container on a system col… / T6 with the part out of forced colors / T6 with the host out of forced colors
+firefox | the box forced: 7 rows fail :: T6 with no style / T6 with a background on the part / T6 with a transparent background on the part / T6 with no border on the part / T6 with a scrollable bar and its padding / T6 with a system color on the part / T6 with a transparent container on a system col…
+firefox | no fill: 9 rows fail :: T6 with no style / T6 with a background on the part / T6 with a transparent background on the part / T6 with no border on the part / T6 with a scrollable bar and its padding / T6 with a system color on the part / T6 with a transparent container on a system col… / T6 with the part out of forced colors / T6 with the host out of forced colors
+firefox | the line 2px (mine): 9 rows fail :: T6 with no style / T6 with a background on the part / T6 with a transparent background on the part / T6 with no border on the part / T6 with a scrollable bar and its padding / T6 with a system color on the part / T6 with a transparent container on a system col… / T6 with the part out of forced colors / T6 with the host out of forced colors
+firefox | the image past the right end only (mine): 24 passed | 78 skipped (102) :: 
+
+## A page's style in forced colors, probes/recheck-2.browser.test.ts.txt
+(K: black, W: white. The bar is 300px wide, 20px from the left edge of a 380px picture.
+54 cases in Chromium and 54 in Firefox: mx-tabs fixed, mx-tabs scrollable, and mx-link-tabs
+scrollable right to left. The line is 20xW,300xK,60xW, the bar's whole width, in 44 and 44.)
+The others in Chromium:
+tabs fixed ltr | border-block-end: 4px solid Highlight h=52 same last: 20xW,300x55 51 109,60xW
+tabs fixed ltr | border: 3px solid h=54 same last: 20xW,300x55 51 109,60xW
+tabs scrollable ltr | border-block-end: 4px solid Highlight h=52 same last: 20xW,300x55 51 109,60xW ; 20xW,300x55 51 109,60xW ; 20xW,300x55 51 109,60xW
+tabs scrollable ltr | border: 3px solid h=54 same last: 20xW,300x55 51 109,60xW ; 20xW,300x55 51 109,60xW ; 20xW,300x55 51 109,60xW
+tabs scrollable ltr | border-radius: 12px h=48 same last: 27xW,1x192 192 192,1x127 127 127,..13,1x192 192 192,67xW ; 27xW,1x192 192 192,1x127 127 127,..13,1x192 192 192,67xW ; 27xW,1x192 192 192,1x127 127 127,..13,1x192 192 192,67xW
+tabs scrollable ltr | overflow: visible h=48 same last: 380xK ; 380xK ; 380xK
+link-tabs scrollable rtl | border-block-end: 4px solid Highlight h=52 same last: 20xW,300x55 51 109,60xW ; 20xW,300x55 51 109,60xW ; 20xW,300x55 51 109,60xW
+link-tabs scrollable rtl | border: 3px solid h=54 same last: 20xW,300x55 51 109,60xW ; 20xW,300x55 51 109,60xW ; 20xW,300x55 51 109,60xW
+link-tabs scrollable rtl | border-radius: 12px h=48 same last: 27xW,1x192 192 192,1x127 127 127,..13,1x192 192 192,67xW ; 27xW,1x192 192 192,1x127 127 127,..13,1x192 192 192,67xW ; 27xW,1x192 192 192,1x127 127 127,..13,1x192 192 192,67xW
+link-tabs scrollable rtl | overflow: visible h=48 same last: 380xK ; 380xK ; 380xK
+The others in Firefox:
+tabs fixed ltr | border-block-end: 4px solid Highlight h=52 same last: 20xW,300x51 153 255,60xW
+tabs fixed ltr | border: 3px solid h=54 same last: 20xW,300x51 153 255,60xW
+tabs scrollable ltr | border-block-end: 4px solid Highlight h=52 same last: 20xW,300x51 153 255,60xW ; 20xW,300x51 153 255,60xW ; 20xW,300x51 153 255,60xW
+tabs scrollable ltr | border: 3px solid h=54 same last: 20xW,300x51 153 255,60xW ; 20xW,300x51 153 255,60xW ; 20xW,300x51 153 255,60xW
+tabs scrollable ltr | border-radius: 12px h=48 same last: 27xW,1x237 237 237,1x154 154 154,..13,1x237 237 237,67xW ; 27xW,1x237 237 237,1x154 154 154,..13,1x237 237 237,67xW ; 27xW,1x237 237 237,1x154 154 154,..13,1x237 237 237,67xW
+tabs scrollable ltr | overflow: visible h=48 same last: 380xK ; 380xK ; 380xK
+link-tabs scrollable rtl | border-block-end: 4px solid Highlight h=52 same last: 20xW,300x51 153 255,60xW ; 20xW,300x51 153 255,60xW ; 20xW,300x51 153 255,60xW
+link-tabs scrollable rtl | border: 3px solid h=54 same last: 20xW,300x51 153 255,60xW ; 20xW,300x51 153 255,60xW ; 20xW,300x51 153 255,60xW
+link-tabs scrollable rtl | border-radius: 12px h=48 same last: 27xW,1x237 237 237,1x154 154 154,..13,1x237 237 237,67xW ; 27xW,1x237 237 237,1x154 154 154,..13,1x237 237 237,67xW ; 27xW,1x237 237 237,1x154 154 154,..13,1x237 237 237,67xW
+link-tabs scrollable rtl | overflow: visible h=48 same last: 380xK ; 380xK ; 380xK
+
+### mx-tabs scrollable, chromium
+none | bar 48px | above the line, unscrolled: 380xW | line at 3 scroll positions: 20xW,300xK,60xW ; 20xW,300xK,60xW ; 20xW,300xK,60xW | label rgb(0, 0, 0)
+background: red | bar 48px | above the line, unscrolled: 380xW | line at 3 scroll positions: 20xW,300xK,60xW ; 20xW,300xK,60xW ; 20xW,300xK,60xW | label rgb(0, 0, 0)
+background: transparent | bar 48px | above the line, unscrolled: 380xW | line at 3 scroll positions: 20xW,300xK,60xW ; 20xW,300xK,60xW ; 20xW,300xK,60xW | label rgb(0, 0, 0)
+background-size: auto | bar 48px | above the line, unscrolled: 380xW | line at 3 scroll positions: 20xW,300xK,60xW ; 20xW,300xK,60xW ; 20xW,300xK,60xW | label rgb(0, 0, 0)
+background-image: none | bar 48px | above the line, unscrolled: 380xW | line at 3 scroll positions: 20xW,300xK,60xW ; 20xW,300xK,60xW ; 20xW,300xK,60xW | label rgb(0, 0, 0)
+background-color: Highlight | bar 48px | above the line, unscrolled: 20xW,300x55 51 109,60xW | line at 3 scroll positions: 20xW,300xK,60xW ; 20xW,300xK,60xW ; 20xW,300xK,60xW | label rgb(0, 0, 0)
+background: Highlight !important | bar 48px | above the line, unscrolled: 20xW,300x55 51 109,60xW | line at 3 scroll positions: 20xW,300xK,60xW ; 20xW,300xK,60xW ; 20xW,300xK,60xW | label rgb(0, 0, 0)
+part unforced, red | bar 48px | above the line, unscrolled: 20xW,300x255 0 0,60xW | line at 3 scroll positions: 20xW,300xK,60xW ; 20xW,300xK,60xW ; 20xW,300xK,60xW | label rgb(68, 72, 61)
+container transparent on Highlight | bar 48px | above the line, unscrolled: 20xW,300x55 51 109,60xW | line at 3 scroll positions: 20xW,300xK,60xW ; 20xW,300xK,60xW ; 20xW,300xK,60xW | label rgb(0, 0, 0)
+host unforced | bar 48px | above the line, unscrolled: 20xW,300x249 250 239,60xW | line at 3 scroll positions: 20xW,300xK,60xW ; 20xW,300xK,60xW ; 20xW,300xK,60xW | label rgb(68, 72, 61)
+border-block-end: 0 | bar 48px | above the line, unscrolled: 380xW | line at 3 scroll positions: 20xW,300xK,60xW ; 20xW,300xK,60xW ; 20xW,300xK,60xW | label rgb(0, 0, 0)
+border-block-end: 4px solid Highlight | bar 52px | above the line, unscrolled: 20xW,300x55 51 109,60xW | line at 3 scroll positions: 20xW,300x55 51 109,60xW ; 20xW,300x55 51 109,60xW ; 20xW,300x55 51 109,60xW | label rgb(0, 0, 0)
+border: 3px solid | bar 54px | above the line, unscrolled: 20xW,300x55 51 109,60xW | line at 3 scroll positions: 20xW,300x55 51 109,60xW ; 20xW,300x55 51 109,60xW ; 20xW,300x55 51 109,60xW | label rgb(0, 0, 0)
+padding-inline: 52px 20px | bar 48px | above the line, unscrolled: 380xW | line at 3 scroll positions: 20xW,300xK,60xW ; 20xW,300xK,60xW ; 20xW,300xK,60xW | label rgb(0, 0, 0)
+overflow: visible | bar 48px | above the line, unscrolled: 328xW,1x15 15 15,51xK | line at 3 scroll positions: 380xK ; 380xK ; 380xK | label rgb(0, 0, 0)
+overflow: clip | bar 48px | above the line, unscrolled: 380xW | line at 3 scroll positions: 20xW,300xK,60xW ; 20xW,300xK,60xW ; 20xW,300xK,60xW | label rgb(0, 0, 0)
+
+### mx-tabs scrollable, firefox
+none | bar 48px | above the line, unscrolled: 380xW | line at 3 scroll positions: 20xW,300xK,60xW ; 20xW,300xK,60xW ; 20xW,300xK,60xW | label rgb(0, 0, 0)
+background: red | bar 48px | above the line, unscrolled: 380xW | line at 3 scroll positions: 20xW,300xK,60xW ; 20xW,300xK,60xW ; 20xW,300xK,60xW | label rgb(0, 0, 0)
+background: transparent | bar 48px | above the line, unscrolled: 380xW | line at 3 scroll positions: 20xW,300xK,60xW ; 20xW,300xK,60xW ; 20xW,300xK,60xW | label rgb(0, 0, 0)
+background-size: auto | bar 48px | above the line, unscrolled: 380xW | line at 3 scroll positions: 20xW,300xK,60xW ; 20xW,300xK,60xW ; 20xW,300xK,60xW | label rgb(0, 0, 0)
+background-image: none | bar 48px | above the line, unscrolled: 380xW | line at 3 scroll positions: 20xW,300xK,60xW ; 20xW,300xK,60xW ; 20xW,300xK,60xW | label rgb(0, 0, 0)
+background-color: Highlight | bar 48px | above the line, unscrolled: 20xW,300x51 153 255,60xW | line at 3 scroll positions: 20xW,300xK,60xW ; 20xW,300xK,60xW ; 20xW,300xK,60xW | label rgb(0, 0, 0)
+background: Highlight !important | bar 48px | above the line, unscrolled: 20xW,300x51 153 255,60xW | line at 3 scroll positions: 20xW,300xK,60xW ; 20xW,300xK,60xW ; 20xW,300xK,60xW | label rgb(0, 0, 0)
+part unforced, red | bar 48px | above the line, unscrolled: 20xW,300x255 0 0,60xW | line at 3 scroll positions: 20xW,300xK,60xW ; 20xW,300xK,60xW ; 20xW,300xK,60xW | label rgb(68, 72, 61)
+container transparent on Highlight | bar 48px | above the line, unscrolled: 20xW,300x51 153 255,60xW | line at 3 scroll positions: 20xW,300xK,60xW ; 20xW,300xK,60xW ; 20xW,300xK,60xW | label rgb(0, 0, 0)
+host unforced | bar 48px | above the line, unscrolled: 20xW,300x249 250 239,60xW | line at 3 scroll positions: 20xW,300xK,60xW ; 20xW,300xK,60xW ; 20xW,300xK,60xW | label rgb(68, 72, 61)
+border-block-end: 0 | bar 48px | above the line, unscrolled: 380xW | line at 3 scroll positions: 20xW,300xK,60xW ; 20xW,300xK,60xW ; 20xW,300xK,60xW | label rgb(0, 0, 0)
+border-block-end: 4px solid Highlight | bar 52px | above the line, unscrolled: 20xW,300x51 153 255,60xW | line at 3 scroll positions: 20xW,300x51 153 255,60xW ; 20xW,300x51 153 255,60xW ; 20xW,300x51 153 255,60xW | label rgb(0, 0, 0)
+border: 3px solid | bar 54px | above the line, unscrolled: 20xW,300x51 153 255,60xW | line at 3 scroll positions: 20xW,300x51 153 255,60xW ; 20xW,300x51 153 255,60xW ; 20xW,300x51 153 255,60xW | label rgb(0, 0, 0)
+padding-inline: 52px 20px | bar 48px | above the line, unscrolled: 380xW | line at 3 scroll positions: 20xW,300xK,60xW ; 20xW,300xK,60xW ; 20xW,300xK,60xW | label rgb(0, 0, 0)
+overflow: visible | bar 48px | above the line, unscrolled: 328xW,1x23 23 23,51xK | line at 3 scroll positions: 380xK ; 380xK ; 380xK | label rgb(0, 0, 0)
+overflow: clip | bar 48px | above the line, unscrolled: 380xW | line at 3 scroll positions: 20xW,300xK,60xW ; 20xW,300xK,60xW ; 20xW,300xK,60xW | label rgb(0, 0, 0)
+
+### 'overflow: visible' on the scrollable part with the sheet of 2ec18cd37
+PROBE chromium forced | tabs scrollable ltr | overflow: visible {"h":48,"scroll":"same","rows":[{"above":["328xW","1x15 15 15","51xK"],"last":["20xW","300xK","60xW"],"below":["380xW"]},{"above":["328xW","1x15 15 15","51xK"],"last":["20xW","300xK","60xW"],"below":["380xW"]},{"above":["328xW","1x15 15 15","51xK"],"last":["20xW","300xK","60xW"],"below":["380xW"]}],"label":"rgb(0, 0, 0)"}
+PROBE firefox forced | tabs scrollable ltr | overflow: visible {"h":48,"scroll":"same","rows":[{"above":["328xW","1x23 23 23","51xK"],"last":["20xW","300xK","60xW"],"below":["380xW"]},{"above":["328xW","1x23 23 23","51xK"],"last":["20xW","300xK","60xW"],"below":["380xW"]},{"above":["328xW","1x23 23 23","51xK"],"last":["20xW","300xK","60xW"],"below":["380xW"]}],"label":"rgb(0, 0, 0)"}
+
+### A 4px border on the part: the bar's pixels by row, at its start and at its end
+(the line is row 47, right above the border, as without forced colors)
+PROBE chromium border fixed forced [["44:255 255 255","45:255 255 255","46:255 255 255","47:0 0 0","48:55 51 109","49:55 51 109","51:55 51 109","52:255 255 255"],["44:255 255 255","45:255 255 255","46:255 255 255","47:0 0 0","48:55 51 109","49:55 51 109","51:55 51 109","52:255 255 255"]]
+PROBE chromium border fixed plain [["44:249 250 239","45:249 250 239","46:249 250 239","47:197 200 186","48:50 102 206","49:50 102 206","51:50 102 206","52:255 255 255"],["44:249 250 239","45:249 250 239","46:249 250 239","47:197 200 186","48:50 102 206","49:50 102 206","51:50 102 206","52:255 255 255"]]
+PROBE chromium border scrollable forced [["44:255 255 255","45:255 255 255","46:255 255 255","47:0 0 0","48:55 51 109","49:55 51 109","51:55 51 109","52:255 255 255"],["44:255 255 255","45:255 255 255","46:255 255 255","47:0 0 0","48:55 51 109","49:55 51 109","51:55 51 109","52:255 255 255"]]
+PROBE chromium border scrollable plain [["44:249 250 239","45:249 250 239","46:249 250 239","47:197 200 186","48:50 102 206","49:50 102 206","51:50 102 206","52:255 255 255"],["44:249 250 239","45:249 250 239","46:249 250 239","47:197 200 186","48:50 102 206","49:50 102 206","51:50 102 206","52:255 255 255"]]
+PROBE firefox border fixed forced [["44:255 255 255","45:255 255 255","46:255 255 255","47:0 0 0","48:51 153 255","49:51 153 255","51:51 153 255","52:255 255 255"],["44:255 255 255","45:255 255 255","46:255 255 255","47:0 0 0","48:51 153 255","49:51 153 255","51:51 153 255","52:255 255 255"]]
+PROBE firefox border fixed plain [["44:249 250 239","45:249 250 239","46:249 250 239","47:197 200 186","48:51 153 255","49:51 153 255","51:51 153 255","52:255 255 255"],["44:249 250 239","45:249 250 239","46:249 250 239","47:197 200 186","48:51 153 255","49:51 153 255","51:51 153 255","52:255 255 255"]]
+PROBE firefox border scrollable forced [["44:255 255 255","45:255 255 255","46:255 255 255","47:0 0 0","48:51 153 255","49:51 153 255","51:51 153 255","52:255 255 255"],["44:255 255 255","45:255 255 255","46:255 255 255","47:0 0 0","48:51 153 255","49:51 153 255","51:51 153 255","52:255 255 255"]]
+PROBE firefox border scrollable plain [["44:249 250 239","45:249 250 239","46:249 250 239","47:197 200 186","48:51 153 255","49:51 153 255","51:51 153 255","52:255 255 255"],["44:249 250 239","45:249 250 239","46:249 250 239","47:197 200 186","48:51 153 255","49:51 153 255","51:51 153 255","52:255 255 255"]]
+
+### Three more styles of the part
+PROBE chromium forced | tabs fixed ltr | position: static {"h":48,"scroll":"same","rows":[{"above":["188xW","1x15 15 15","37xK","1x15 15 15","153xW"],"last":["380xW"],"below":["380xW"]}],"label":"rgb(0, 0, 0)"}
+PROBE chromium forced | tabs fixed ltr | its own ::after {"h":48,"scroll":"same","rows":[{"above":["188xW","1x15 15 15","37xK","1x15 15 15","153xW"],"last":["380xW"],"below":["380xW"]}],"label":"rgb(0, 0, 0)"}
+PROBE chromium forced | tabs fixed ltr | flex-wrap and overflow: visible {"h":48,"scroll":"same","rows":[{"above":["188xW","1x15 15 15","37xK","1x15 15 15","153xW"],"last":["20xW","300xK","60xW"],"below":["380xW"]}],"label":"rgb(0, 0, 0)"}
+PROBE chromium forced | tabs scrollable ltr | position: static {"h":48,"scroll":"same","rows":[{"above":["380xW"],"last":["380xW"],"below":["380xW"]},{"above":["189xW","1x15 15 15","102xK","1x15 15 15","87xW"],"last":["380xW"],"below":["380xW"]},{"above":["50xW","1x15 15 15","102xK","1x15 15 15","226xW"],"last":["380xW"],"below":["380xW"]}],"label":"rgb(0, 0, 0)"}
+PROBE chromium forced | tabs scrollable ltr | its own ::after {"h":48,"scroll":"same","rows":[{"above":["380xW"],"last":["380xW"],"below":["380xW"]},{"above":["189xW","1x15 15 15","102xK","1x15 15 15","87xW"],"last":["380xW"],"below":["380xW"]},{"above":["50xW","1x15 15 15","102xK","1x15 15 15","226xW"],"last":["380xW"],"below":["380xW"]}],"label":"rgb(0, 0, 0)"}
+PROBE chromium forced | tabs scrollable ltr | flex-wrap and overflow: visible {"h":95,"scroll":"same","rows":[{"above":["38xW","1x15 15 15","102xK","1x15 15 15","238xW"],"last":["380xK"],"below":["380xW"]},{"above":["38xW","1x15 15 15","102xK","1x15 15 15","238xW"],"last":["380xK"],"below":["380xW"]},{"above":["38xW","1x15 15 15","102xK","1x15 15 15","238xW"],"last":["380xK"],"below":["380xW"]}],"label":"rgb(0, 0, 0)"}
+PROBE chromium forced | link-tabs scrollable rtl | position: static {"h":48,"scroll":"same","rows":[{"above":["380xW"],"last":["380xW"],"below":["380xW"]},{"above":["47xW","1x15 15 15","102xK","1x15 15 15","229xW"],"last":["380xW"],"below":["380xW"]},{"above":["186xW","1x15 15 15","102xK","1x15 15 15","90xW"],"last":["380xW"],"below":["380xW"]}],"label":"rgb(0, 0, 159)"}
+PROBE chromium forced | link-tabs scrollable rtl | its own ::after {"h":48,"scroll":"same","rows":[{"above":["380xW"],"last":["380xW"],"below":["380xW"]},{"above":["47xW","1x15 15 15","102xK","1x15 15 15","229xW"],"last":["380xW"],"below":["380xW"]},{"above":["186xW","1x15 15 15","102xK","1x15 15 15","90xW"],"last":["380xW"],"below":["380xW"]}],"label":"rgb(0, 0, 159)"}
+PROBE chromium forced | link-tabs scrollable rtl | flex-wrap and overflow: visible {"h":95,"scroll":"same","rows":[{"above":["198xW","1x15 15 15","102xK","1x15 15 15","78xW"],"last":["380xK"],"below":["380xW"]},{"above":["198xW","1x15 15 15","102xK","1x15 15 15","78xW"],"last":["380xK"],"below":["380xW"]},{"above":["198xW","1x15 15 15","102xK","1x15 15 15","78xW"],"last":["380xK"],"below":["380xW"]}],"label":"rgb(0, 0, 159)"}
+PROBE firefox forced | tabs fixed ltr | position: static {"h":48,"scroll":"same","rows":[{"above":["188xW","1x23 23 23","37xK","1x23 23 23","153xW"],"last":["380xW"],"below":["380xW"]}],"label":"rgb(0, 0, 0)"}
+PROBE firefox forced | tabs fixed ltr | its own ::after {"h":48,"scroll":"same","rows":[{"above":["188xW","1x23 23 23","37xK","1x23 23 23","153xW"],"last":["380xW"],"below":["380xW"]}],"label":"rgb(0, 0, 0)"}
+PROBE firefox forced | tabs fixed ltr | flex-wrap and overflow: visible {"h":48,"scroll":"same","rows":[{"above":["188xW","1x23 23 23","37xK","1x23 23 23","153xW"],"last":["20xW","300xK","60xW"],"below":["380xW"]}],"label":"rgb(0, 0, 0)"}
+PROBE firefox forced | tabs scrollable ltr | position: static {"h":48,"scroll":"same","rows":[{"above":["380xW"],"last":["380xW"],"below":["380xW"]},{"above":["189xW","1x23 23 23","102xK","1x23 23 23","87xW"],"last":["380xW"],"below":["380xW"]},{"above":["50xW","1x23 23 23","102xK","1x23 23 23","226xW"],"last":["380xW"],"below":["380xW"]}],"label":"rgb(0, 0, 0)"}
+PROBE firefox forced | tabs scrollable ltr | its own ::after {"h":48,"scroll":"same","rows":[{"above":["380xW"],"last":["380xW"],"below":["380xW"]},{"above":["189xW","1x23 23 23","102xK","1x23 23 23","87xW"],"last":["380xW"],"below":["380xW"]},{"above":["50xW","1x23 23 23","102xK","1x23 23 23","226xW"],"last":["380xW"],"below":["380xW"]}],"label":"rgb(0, 0, 0)"}
+PROBE firefox forced | tabs scrollable ltr | flex-wrap and overflow: visible {"h":95,"scroll":"same","rows":[{"above":["38xW","1x23 23 23","102xK","1x23 23 23","238xW"],"last":["380xK"],"below":["380xW"]},{"above":["38xW","1x23 23 23","102xK","1x23 23 23","238xW"],"last":["380xK"],"below":["380xW"]},{"above":["38xW","1x23 23 23","102xK","1x23 23 23","238xW"],"last":["380xK"],"below":["380xW"]}],"label":"rgb(0, 0, 0)"}
+PROBE firefox forced | link-tabs scrollable rtl | position: static {"h":48,"scroll":"same","rows":[{"above":["380xW"],"last":["380xW"],"below":["380xW"]},{"above":["47xW","1x23 23 23","102xK","1x23 23 23","229xW"],"last":["380xW"],"below":["380xW"]},{"above":["186xW","1x23 23 23","102xK","1x23 23 23","90xW"],"last":["380xW"],"below":["380xW"]}],"label":"rgb(0, 0, 0)"}
+PROBE firefox forced | link-tabs scrollable rtl | its own ::after {"h":48,"scroll":"same","rows":[{"above":["380xW"],"last":["380xW"],"below":["380xW"]},{"above":["47xW","1x23 23 23","102xK","1x23 23 23","229xW"],"last":["380xW"],"below":["380xW"]},{"above":["186xW","1x23 23 23","102xK","1x23 23 23","90xW"],"last":["380xW"],"below":["380xW"]}],"label":"rgb(0, 0, 0)"}
+PROBE firefox forced | link-tabs scrollable rtl | flex-wrap and overflow: visible {"h":95,"scroll":"same","rows":[{"above":["198xW","1x23 23 23","102xK","1x23 23 23","78xW"],"last":["380xK"],"below":["380xW"]},{"above":["198xW","1x23 23 23","102xK","1x23 23 23","78xW"],"last":["380xK"],"below":["380xW"]},{"above":["198xW","1x23 23 23","102xK","1x23 23 23","78xW"],"last":["380xK"],"below":["380xW"]}],"label":"rgb(0, 0, 0)"}
+
+## The drawn states in forced colors, the sheet of 2ec18cd37 against this one
+(rest, focus on the selected tab, focus on another tab; each kind, variant, icon and layout)
+chromium: 48 of 48 the same pixels. firefox: 48 of 48 the same pixels.
+
+## The line with the CSS property zoom, probes/recheck-2-zoom.browser.test.ts.txt
+(rows of the line that were found, "@" the darkest value, at ten positions 0.1px apart. "0@255": no line.
+forced: forced colors. plain: without them.)
+### c20e5577d, chromium
+0.67 forced fixed "1@0 1@0 1@0 1@0 1@0 1@0 1@0 1@0 1@0 1@0"
+0.67 forced scrollable "1@0 0@255 0@255 0@255 1@0 1@0 1@0 1@0 1@0 1@0"
+0.67 plain fixed "1@215 1@217 1@217 1@217 1@215 1@215 1@215 1@215 1@215 1@215"
+0.67 plain scrollable "1@215 1@217 1@217 1@217 1@215 1@215 1@215 1@215 1@215 1@215"
+0.75 forced fixed "1@0 1@0 1@0 1@0 1@0 1@0 1@0 1@0 1@0 1@0"
+0.75 forced scrollable "1@0 1@0 1@0 0@255 0@255 0@255 1@0 1@0 1@0 1@0"
+0.75 plain fixed "1@210 1@210 1@210 1@211 1@211 1@211 1@210 1@210 1@210 1@210"
+0.75 plain scrollable "1@210 1@210 1@210 1@211 1@211 1@211 1@210 1@210 1@210 1@210"
+0.8 forced fixed "1@0 1@0 1@0 1@0 1@0 1@0 1@0 1@0 1@0 1@0"
+0.8 forced scrollable "0@255 0@255 1@0 1@0 1@0 1@0 1@0 1@0 1@0 1@0"
+0.8 plain fixed "1@209 1@209 1@207 1@207 1@207 1@207 1@207 1@207 1@207 1@207"
+0.8 plain scrollable "1@209 1@209 1@207 1@207 1@207 1@207 1@207 1@207 1@207 1@207"
+0.9 forced fixed "1@0 1@0 1@0 1@0 1@0 1@0 1@0 1@0 1@0 1@0"
+0.9 forced scrollable "1@0 1@0 1@0 0@255 1@0 1@0 1@0 1@0 1@0 1@0"
+0.9 plain fixed "1@202 1@202 1@202 1@204 1@203 1@203 1@203 1@203 1@203 1@203"
+0.9 plain scrollable "1@202 1@202 1@202 1@204 1@203 1@203 1@203 1@203 1@203 1@203"
+1 forced fixed "1@0 1@0 1@0 1@0 1@0 1@0 1@0 1@0 1@0 1@0"
+1 forced scrollable "1@0 1@0 1@0 1@0 1@0 1@0 1@0 1@0 1@0 1@0"
+1 plain fixed "1@197 1@197 1@197 1@197 1@197 1@197 1@197 1@197 1@197 1@197"
+1 plain scrollable "1@197 1@197 1@197 1@197 1@197 1@197 1@197 1@197 1@197 1@197"
+1.1 forced fixed "1@0 1@0 1@0 1@0 1@0 1@0 1@0 1@0 2@0 1@0"
+1.1 forced scrollable "1@0 1@0 1@0 1@0 1@0 1@0 1@0 1@0 2@0 1@0"
+1.1 plain fixed "1@197 1@197 1@197 1@197 1@197 1@197 1@197 1@197 1@197 1@197"
+1.1 plain scrollable "1@197 1@197 1@197 1@197 1@197 1@197 1@197 1@197 1@197 1@197"
+1.25 forced fixed "1@0 1@0 1@0 1@0 1@0 2@0 2@0 2@0 1@0 1@0"
+1.25 forced scrollable "1@0 1@0 1@0 1@0 1@0 2@0 2@0 2@0 1@0 1@0"
+1.25 plain fixed "1@197 1@197 1@197 1@197 1@197 1@197 1@197 1@197 1@197 1@197"
+1.25 plain scrollable "1@197 1@197 1@197 1@197 1@197 1@197 1@197 1@197 1@197 1@197"
+1.5 forced fixed "1@0 1@0 1@0 1@0 1@0 1@0 2@0 2@0 2@0 2@0"
+1.5 forced scrollable "1@0 1@0 1@0 1@0 1@0 1@0 2@0 2@0 2@0 2@0"
+1.5 plain fixed "1@197 1@197 1@197 1@197 1@197 1@197 2@197 2@197 2@197 2@197"
+1.5 plain scrollable "1@197 1@197 1@197 1@197 1@197 1@197 2@197 2@197 2@197 2@197"
+### c20e5577d, firefox
+0.67 forced fixed "0@255 0@255 0@255 0@255 1@0 1@0 1@0 1@0 1@0 1@0"
+0.67 forced scrollable "0@255 0@255 0@255 0@255 1@0 1@0 1@0 1@0 1@0 1@0"
+0.67 plain fixed "0@249 0@249 0@249 0@249 1@197 1@197 1@197 1@197 1@197 1@197"
+0.67 plain scrollable "0@249 0@249 0@249 0@249 1@197 1@197 1@197 1@197 1@197 1@197"
+0.75 forced fixed "1@0 1@0 1@0 0@255 0@255 1@0 1@0 1@0 1@0 1@0"
+0.75 forced scrollable "1@0 1@0 1@0 0@255 0@255 1@0 1@0 1@0 1@0 1@0"
+0.75 plain fixed "1@197 1@197 1@197 0@249 0@249 1@197 1@197 1@197 1@197 1@197"
+0.75 plain scrollable "1@197 1@197 1@197 0@249 0@249 1@197 1@197 1@197 1@197 1@197"
+0.8 forced fixed "0@255 1@0 1@0 1@0 1@0 1@0 1@0 1@0 1@0 0@255"
+0.8 forced scrollable "0@255 1@0 1@0 1@0 1@0 1@0 1@0 1@0 1@0 0@255"
+0.8 plain fixed "0@249 1@197 1@197 1@197 1@197 1@197 1@197 1@197 1@197 0@249"
+0.8 plain scrollable "0@249 1@197 1@197 1@197 1@197 1@197 1@197 1@197 1@197 0@249"
+0.9 forced fixed "1@0 1@0 0@255 1@0 1@0 1@0 1@0 1@0 1@0 1@0"
+0.9 forced scrollable "1@0 1@0 0@255 1@0 1@0 1@0 1@0 1@0 1@0 1@0"
+0.9 plain fixed "1@197 1@197 0@249 1@197 1@197 1@197 1@197 1@197 1@197 1@197"
+0.9 plain scrollable "1@197 1@197 0@249 1@197 1@197 1@197 1@197 1@197 1@197 1@197"
+1 forced fixed "1@0 1@0 1@0 1@0 1@0 1@0 1@0 1@0 1@0 1@0"
+1 forced scrollable "1@0 1@0 1@0 1@0 1@0 1@0 1@0 1@0 1@0 1@0"
+1 plain fixed "1@197 1@197 1@197 1@197 1@197 1@197 1@197 1@197 1@197 1@197"
+1 plain scrollable "1@197 1@197 1@197 1@197 1@197 1@197 1@197 1@197 1@197 1@197"
+1.1 forced fixed "1@0 1@0 1@0 1@0 1@0 1@0 1@0 2@0 1@0 1@0"
+1.1 forced scrollable "1@0 1@0 1@0 1@0 1@0 1@0 1@0 2@0 1@0 1@0"
+1.1 plain fixed "1@197 1@197 1@197 1@197 1@197 1@197 1@197 2@197 1@197 1@197"
+1.1 plain scrollable "1@197 1@197 1@197 1@197 1@197 1@197 1@197 2@197 1@197 1@197"
+1.25 forced fixed "1@0 1@0 1@0 1@0 1@0 2@0 2@0 2@0 1@0 1@0"
+1.25 forced scrollable "1@0 1@0 1@0 1@0 1@0 2@0 2@0 2@0 1@0 1@0"
+1.25 plain fixed "1@197 1@197 1@197 1@197 1@197 2@197 2@197 2@197 1@197 1@197"
+1.25 plain scrollable "1@197 1@197 1@197 1@197 1@197 2@197 2@197 2@197 1@197 1@197"
+1.5 forced fixed "1@0 1@0 1@0 1@0 1@0 2@0 2@0 2@0 2@0 2@0"
+1.5 forced scrollable "1@0 1@0 1@0 1@0 1@0 2@0 2@0 2@0 2@0 2@0"
+1.5 plain fixed "1@197 1@197 1@197 1@197 1@197 2@197 2@197 2@197 2@197 2@197"
+1.5 plain scrollable "1@197 1@197 1@197 1@197 1@197 2@197 2@197 2@197 2@197 2@197"
+### the sheet of 2ec18cd37, chromium
+0.67 forced fixed "1@88 1@88 1@88 1@88 1@88 1@88 1@88 1@88 1@88 1@88"
+0.67 forced scrollable "1@88 1@88 1@88 1@88 1@88 1@88 1@88 1@88 1@88 1@88"
+0.75 forced fixed "1@64 1@64 1@64 1@64 1@64 1@64 1@64 1@64 1@64 1@64"
+0.75 forced scrollable "1@64 1@64 1@64 1@64 1@64 1@64 1@64 1@64 1@64 1@64"
+0.8 forced fixed "1@52 1@52 1@52 1@52 1@52 1@52 1@52 1@52 1@52 1@52"
+0.8 forced scrollable "1@52 1@52 1@52 1@52 1@52 1@52 1@52 1@52 1@52 1@52"
+0.9 forced fixed "1@28 1@28 1@28 1@28 1@28 1@28 1@28 1@28 1@28 1@28"
+0.9 forced scrollable "1@28 1@28 1@28 1@28 1@28 1@28 1@28 1@28 1@28 1@28"
+1 forced fixed "1@0 1@0 1@0 1@0 1@0 1@0 1@0 1@0 1@0 1@0"
+1 forced scrollable "1@0 1@0 1@0 1@0 1@0 1@0 1@0 1@0 1@0 1@0"
+1.1 forced fixed "1@0 1@0 1@0 1@0 1@0 1@0 1@0 1@0 1@0 1@0"
+1.1 forced scrollable "1@0 1@0 1@0 1@0 1@0 1@0 1@0 1@0 1@0 1@0"
+1.25 forced fixed "1@0 1@0 1@0 1@0 1@0 1@0 1@0 1@0 1@0 1@0"
+1.25 forced scrollable "1@0 1@0 1@0 1@0 1@0 1@0 1@0 1@0 1@0 1@0"
+1.5 forced fixed "1@0 1@0 1@0 1@0 1@0 1@0 2@0 2@0 2@0 2@0"
+1.5 forced scrollable "1@0 1@0 1@0 1@0 1@0 1@0 2@0 2@0 2@0 2@0"
+### the sheet of 2ec18cd37, firefox
+0.67 forced fixed "0@255 0@255 0@255 0@255 1@0 1@0 1@0 1@0 1@0 1@0"
+0.67 forced scrollable "0@255 0@255 0@255 0@255 1@0 1@0 1@0 1@0 1@0 1@0"
+0.75 forced fixed "1@0 1@0 1@0 0@255 0@255 1@0 1@0 1@0 1@0 1@0"
+0.75 forced scrollable "1@0 1@0 1@0 0@255 0@255 1@0 1@0 1@0 1@0 1@0"
+0.8 forced fixed "0@255 1@0 1@0 1@0 1@0 1@0 1@0 1@0 1@0 0@255"
+0.8 forced scrollable "0@255 1@0 1@0 1@0 1@0 1@0 1@0 1@0 1@0 0@255"
+0.9 forced fixed "1@0 1@0 0@255 1@0 1@0 1@0 1@0 1@0 1@0 1@0"
+0.9 forced scrollable "1@0 1@0 0@255 1@0 1@0 1@0 1@0 1@0 1@0 1@0"
+1 forced fixed "1@0 1@0 1@0 1@0 1@0 1@0 1@0 1@0 1@0 1@0"
+1 forced scrollable "1@0 1@0 1@0 1@0 1@0 1@0 1@0 1@0 1@0 1@0"
+1.1 forced fixed "1@0 1@0 1@0 1@0 1@0 1@0 1@0 2@0 1@0 1@0"
+1.1 forced scrollable "1@0 1@0 1@0 1@0 1@0 1@0 1@0 2@0 1@0 1@0"
+1.25 forced fixed "1@0 1@0 1@0 1@0 1@0 2@0 2@0 2@0 1@0 1@0"
+1.25 forced scrollable "1@0 1@0 1@0 1@0 1@0 2@0 2@0 2@0 1@0 1@0"
+1.5 forced fixed "1@0 1@0 1@0 1@0 1@0 2@0 2@0 2@0 2@0 2@0"
+1.5 forced scrollable "1@0 1@0 1@0 1@0 1@0 2@0 2@0 2@0 2@0 2@0"
+### the sheet of ec126313b (a border), chromium
+0.67 forced fixed "1@0 1@0 1@0 1@0 1@0 1@0 1@0 1@0 1@0 1@0"
+0.67 forced scrollable "1@0 1@0 1@0 1@0 1@0 1@0 1@0 1@0 1@0 1@0"
+0.75 forced fixed "1@0 1@0 1@0 1@0 1@0 1@0 1@0 1@0 1@0 1@0"
+0.75 forced scrollable "1@0 1@0 1@0 1@0 1@0 1@0 1@0 1@0 1@0 1@0"
+0.8 forced fixed "1@0 1@0 1@0 1@0 1@0 1@0 1@0 1@0 1@0 1@0"
+0.8 forced scrollable "1@0 1@0 1@0 1@0 1@0 1@0 1@0 1@0 1@0 1@0"
+0.9 forced fixed "1@0 1@0 1@0 1@0 1@0 1@0 1@0 1@0 1@0 1@0"
+0.9 forced scrollable "1@0 1@0 1@0 1@0 1@0 1@0 1@0 1@0 1@0 1@0"
+1 forced fixed "1@0 1@0 1@0 1@0 1@0 1@0 1@0 1@0 1@0 1@0"
+1 forced scrollable "1@0 1@0 1@0 1@0 1@0 1@0 1@0 1@0 1@0 1@0"
+1.1 forced fixed "1@0 1@0 1@0 1@0 1@0 1@0 1@0 1@0 1@0 1@0"
+1.1 forced scrollable "1@0 1@0 1@0 1@0 1@0 1@0 1@0 1@0 1@0 1@0"
+1.25 forced fixed "1@0 1@0 1@0 1@0 1@0 1@0 1@0 1@0 1@0 1@0"
+1.25 forced scrollable "1@0 1@0 1@0 1@0 1@0 1@0 1@0 1@0 1@0 1@0"
+1.5 forced fixed "1@0 1@0 1@0 1@0 1@0 1@0 1@0 1@0 1@0 1@0"
+1.5 forced scrollable "1@0 1@0 1@0 1@0 1@0 1@0 1@0 1@0 1@0 1@0"
+### the sheet of ec126313b (a border), firefox
+0.67 forced fixed "1@0 1@0 1@0 1@0 1@0 1@0 1@0 1@0 1@0 1@0"
+0.67 forced scrollable "1@0 1@0 1@0 1@0 1@0 1@0 1@0 1@0 1@0 1@0"
+0.75 forced fixed "1@0 1@0 1@0 1@0 1@0 1@0 1@0 1@0 1@0 1@0"
+0.75 forced scrollable "1@0 1@0 1@0 1@0 1@0 1@0 1@0 1@0 1@0 1@0"
+0.8 forced fixed "1@0 1@0 1@0 1@0 1@0 1@0 1@0 1@0 1@0 1@0"
+0.8 forced scrollable "1@0 1@0 1@0 1@0 1@0 1@0 1@0 1@0 1@0 1@0"
+0.9 forced fixed "1@0 1@0 1@0 1@0 1@0 1@0 1@0 1@0 1@0 1@0"
+0.9 forced scrollable "1@0 1@0 1@0 1@0 1@0 1@0 1@0 1@0 1@0 1@0"
+1 forced fixed "1@0 1@0 1@0 1@0 1@0 1@0 1@0 1@0 1@0 1@0"
+1 forced scrollable "1@0 1@0 1@0 1@0 1@0 1@0 1@0 1@0 1@0 1@0"
+1.1 forced fixed "1@0 1@0 1@0 1@0 1@0 1@0 1@0 1@0 1@0 1@0"
+1.1 forced scrollable "1@0 1@0 1@0 1@0 1@0 1@0 1@0 1@0 1@0 1@0"
+1.25 forced fixed "1@0 1@0 1@0 1@0 1@0 1@0 1@0 1@0 1@0 1@0"
+1.25 forced scrollable "1@0 1@0 1@0 1@0 1@0 1@0 1@0 1@0 1@0 1@0"
+1.5 forced fixed "1@0 1@0 1@0 1@0 1@0 1@0 1@0 1@0 1@0 1@0"
+1.5 forced scrollable "1@0 1@0 1@0 1@0 1@0 1@0 1@0 1@0 1@0 1@0"
+
+## The site's code card, a build with this sheet, probes/recheck-2-card.ts.txt
+chromium none light {"card":[216,597,660],"bar":[12,0,592,48],"tab":47,"preTop":48,"image":"none","color":"rgba(0, 0, 0, 0)","layout":"scrollable","after":"none auto","scroll":[0,0],"forced":false,"cardColor":"rgb(238, 239, 227)"}
+  pixels {"above":["0-29:238 239 227","30-30:85 110 54","31-149:76 102 43","150-150:85 110 54","151-659:238 239 227"],"line":["0-659:238 239 227"],"below":["0-659:255 255 255"]}
+  last pixel selects the last of 4 tabs: true
+chromium none dark {"card":[216,597,660],"bar":[12,0,592,48],"tab":47,"preTop":48,"image":"none","color":"rgba(0, 0, 0, 0)","layout":"scrollable","after":"none auto","scroll":[0,0],"forced":false,"cardColor":"rgb(30, 32, 26)"}
+  pixels {"above":["0-29:30 32 26","30-30:167 198 130","31-149:177 209 138","150-150:167 198 130","151-659:30 32 26"],"line":["0-659:30 32 26"],"below":["0-659:12 15 9"]}
+  last pixel selects the last of 4 tabs: true
+chromium active light {"card":[216,597,660],"bar":[12,0,592,48],"tab":47,"preTop":48,"image":"none","color":"rgba(255, 255, 255, 0)","layout":"scrollable","after":"\"\" 1px","scroll":[0,0],"forced":true,"cardColor":"rgb(255, 255, 255)"}
+  pixels {"above":["0-29:255 255 255","30-30:15 15 15","31-149:0 0 0","150-150:15 15 15","151-659:255 255 255"],"line":["0-11:255 255 255","12-603:0 0 0","604-659:255 255 255"],"below":["0-659:255 255 255"]}
+  last pixel selects the last of 4 tabs: true
+chromium active dark {"card":[216,597,660],"bar":[12,0,592,48],"tab":47,"preTop":48,"image":"none","color":"rgba(0, 0, 0, 0)","layout":"scrollable","after":"\"\" 1px","scroll":[0,0],"forced":true,"cardColor":"rgb(0, 0, 0)"}
+  pixels {"above":["0-29:0 0 0","30-30:240 240 240","31-149:255 255 255","150-150:240 240 240","151-659:0 0 0"],"line":["0-11:0 0 0","12-603:255 255 255","604-659:0 0 0"],"below":["0-659:0 0 0"]}
+  last pixel selects the last of 4 tabs: true
+firefox none light {"card":[216,597,660],"bar":[12,0,592,48],"tab":47,"preTop":48,"image":"none","color":"rgba(0, 0, 0, 0)","layout":"scrollable","after":"none auto","scroll":[0,0],"forced":false,"cardColor":"rgb(238, 239, 227)"}
+  pixels {"above":["0-29:238 239 227","30-30:91 114 60","31-149:76 102 43","150-150:91 114 60","151-659:238 239 227"],"line":["0-659:238 239 227"],"below":["0-659:255 255 255"]}
+  last pixel selects the last of 4 tabs: true
+firefox none dark {"card":[216,597,660],"bar":[12,0,592,48],"tab":47,"preTop":48,"image":"none","color":"rgba(0, 0, 0, 0)","layout":"scrollable","after":"none auto","scroll":[0,0],"forced":false,"cardColor":"rgb(30, 32, 26)"}
+  pixels {"above":["0-29:30 32 26","30-30:163 193 127","31-149:177 209 138","150-150:163 193 127","151-659:30 32 26"],"line":["0-659:30 32 26"],"below":["0-659:12 15 9"]}
+  last pixel selects the last of 4 tabs: true
+firefox active light {"card":[216,597,660],"bar":[12,0,592,48],"tab":47,"preTop":48,"image":"none","color":"rgba(0, 0, 0, 0)","layout":"scrollable","after":"\"\" 1px","scroll":[0,0],"forced":true,"cardColor":"rgb(255, 255, 255)"}
+  pixels {"above":["0-29:255 255 255","30-30:23 23 23","31-149:0 0 0","150-150:23 23 23","151-659:255 255 255"],"line":["0-11:255 255 255","12-603:0 0 0","604-659:255 255 255"],"below":["0-659:255 255 255"]}
+  last pixel selects the last of 4 tabs: true
+firefox active dark {"card":[216,597,660],"bar":[12,0,592,48],"tab":47,"preTop":48,"image":"none","color":"rgba(0, 0, 0, 0)","layout":"scrollable","after":"\"\" 1px","scroll":[0,0],"forced":true,"cardColor":"rgb(255, 255, 255)"}
+  pixels {"above":["0-29:255 255 255","30-30:23 23 23","31-149:0 0 0","150-150:23 23 23","151-659:255 255 255"],"line":["0-11:255 255 255","12-603:0 0 0","604-659:255 255 255"],"below":["0-659:255 255 255"]}
+  last pixel selects the last of 4 tabs: true
+webkit none light {"card":[216,597,660],"bar":[12,0,592,48],"tab":47,"preTop":48,"image":"none","color":"rgba(0, 0, 0, 0)","layout":"scrollable","after":"none auto","scroll":[0,0],"forced":false,"cardColor":"rgb(238, 239, 227)"}
+  pixels {"above":["0-29:238 239 227","30-30:85 110 54","31-149:76 102 43","150-150:85 110 54","151-659:238 239 227"],"line":["0-659:238 239 227"],"below":["0-659:255 255 255"]}
+  last pixel selects the last of 4 tabs: true
+webkit none dark {"card":[216,597,660],"bar":[12,0,592,48],"tab":47,"preTop":48,"image":"none","color":"rgba(0, 0, 0, 0)","layout":"scrollable","after":"none auto","scroll":[0,0],"forced":false,"cardColor":"rgb(30, 32, 26)"}
+  pixels {"above":["0-29:30 32 26","30-30:167 198 130","31-149:177 209 138","150-150:167 198 130","151-659:30 32 26"],"line":["0-659:30 32 26"],"below":["0-659:12 15 9"]}
+  last pixel selects the last of 4 tabs: true
+
+## The images: CI's own pictures of run 52875495044 at c20e5577d against #1331 at 3829e5319
+(sha256, the first 16 digits: the proposal's file, then the run's "actual")
+bottom-sheet-handle-focused-chromium-linux 3dda97168953e972
+    3dda97168953e972 bottom-sheet-handle-focused-actual-chromium-linux.png
+bottom-sheet-modal-chromium-linux dfab80a93550101b
+    dfab80a93550101b bottom-sheet-modal-actual-chromium-linux.png
+    26229c2cff72dbbd bottom-sheet-modal-expanded-actual-chromium-linux.png
+    4e94cd0064fb3d2b bottom-sheet-modal-forced-colors-actual-chromium-linux.png
+    deaafe20219fd5eb bottom-sheet-modal-wide-actual-chromium-linux.png
+bottom-sheet-modal-expanded-chromium-linux 26229c2cff72dbbd
+    26229c2cff72dbbd bottom-sheet-modal-expanded-actual-chromium-linux.png
+bottom-sheet-modal-forced-colors-chromium-linux 4e94cd0064fb3d2b
+    4e94cd0064fb3d2b bottom-sheet-modal-forced-colors-actual-chromium-linux.png
+bottom-sheet-modal-wide-chromium-linux deaafe20219fd5eb
+    deaafe20219fd5eb bottom-sheet-modal-wide-actual-chromium-linux.png
+link-tabs-section-bar-chromium-linux 576841b7c7a20676
+    576841b7c7a20676 link-tabs-section-bar-actual-chromium-linux.png
+    e2e90bbc1b99279f link-tabs-section-bar-forced-colors-actual-chromium-linux.png
+    c5a0698e76842901 link-tabs-section-bar-rtl-actual-chromium-linux.png
+link-tabs-section-bar-forced-colors-chromium-linux e2e90bbc1b99279f
+    e2e90bbc1b99279f link-tabs-section-bar-forced-colors-actual-chromium-linux.png
+link-tabs-section-bar-rtl-chromium-linux c5a0698e76842901
+    c5a0698e76842901 link-tabs-section-bar-rtl-actual-chromium-linux.png
+tabs-placement-chromium-linux 3d31a9f1d73580e3
+    3d31a9f1d73580e3 tabs-placement-actual-chromium-linux.png
+    54c126698e6535e4 tabs-placement-forced-colors-actual-chromium-linux.png
+tabs-placement-forced-colors-chromium-linux 54c126698e6535e4
+    54c126698e6535e4 tabs-placement-forced-colors-actual-chromium-linux.png
+tabs-primary-icons-chromium-linux 8b6d6aafb1f447a0
+    8b6d6aafb1f447a0 tabs-primary-icons-actual-chromium-linux.png
+    4446772447a4207a tabs-primary-icons-rtl-actual-chromium-linux.png
+tabs-primary-icons-rtl-chromium-linux 4446772447a4207a
+    4446772447a4207a tabs-primary-icons-rtl-actual-chromium-linux.png
+tabs-scrollable-panel-chromium-linux 809b43ab92ee328f
+    809b43ab92ee328f tabs-scrollable-panel-actual-chromium-linux.png
+tabs-secondary-icons-chromium-linux f7639723888dfa58
+    f7639723888dfa58 tabs-secondary-icons-actual-chromium-linux.png
+
+## A device scale below 1 in Firefox gives no reading
+Playwright's screenshot then drops rows of an ordinary 1px border too, so the line at a browser zoom
+below 100% wasn't read. The readings above are of the CSS property zoom.
+chromium 0.75 300x225 1px rows of a 1px/3px border: 1/3 1/3 1/3 1/3 1/3 2/3 2/3 2/3 2/3 2/3 2/3 2/3 2/3 2/3 2/3 2/3 2/3 2/3 2/3 2/3
+chromium 0.9 360x270 1px rows of a 1px/3px border: 1/3 1/3 1/3 1/3 1/3 2/4 2/4 2/4 2/4 2/4 2/4 2/4 2/4 2/4 2/4 2/4 2/4 2/4 2/4 2/4
+firefox 0.75 300x225 1px rows of a 1px/3px border: 1/2 1/2 1/2 1/2 1/3 1/3 1/3 0/2 0/2 0/2 1/2 1/2 1/2 1/2 1/2 1/2 1/2 1/3 1/3 1/3
+firefox 0.9 359x269 1px rows of a 1px/3px border: 1/3 1/3 1/3 1/3 1/3 1/3 0/2 1/2 1/2 1/3 1/3 1/3 1/3 1/3 1/3 1/3 1/3 0/2 1/2 1/2

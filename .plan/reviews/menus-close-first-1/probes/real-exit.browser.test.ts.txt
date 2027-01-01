@@ -1,0 +1,14 @@
+// Reviewer's second probe for #1268: keys that go on after the close. It asserts nothing.
+import { it } from 'vitest';
+import { commands, server, userEvent } from 'vitest/browser';
+import '../src/menu/menu.ts';
+import '../src/text-field/text-field.ts';
+import { nextFrame, settleAnimations } from './browser.ts';
+const out = (n: string, v: unknown) => console.log('PROBE|' + server.browser + '|' + n + '|' + JSON.stringify(v));
+const task = async (ms = 0) => { await new Promise((r) => { setTimeout(r, ms); }); };
+const deep = () => { let a: Element | null = document.activeElement; while (a?.shadowRoot?.activeElement) a = a.shadowRoot.activeElement; return a as HTMLElement | null; };
+const MENU = '<mx-menu id="list" aria-label="M"><mx-menu-item id="one">One</mx-menu-item><mx-menu-item id="two">Two</mx-menu-item></mx-menu>';
+async function build(before: string) { document.body.innerHTML = '<div style="position:absolute;top:100px;left:200px">' + before + MENU + '</div>'; await nextFrame(); await task(30); const list = document.querySelector<HTMLElement>('#list')!; return { list, two: document.querySelector<HTMLElement>('#two')! }; }
+async function show(list: HTMLElement) { list.showPopover(); await nextFrame(); await task(30); await settleAnimations(list); await nextFrame(); }
+
+it('T real exit', { tags: ['playwright'] }, async () => { const { list, two } = await build('<button id="opener">M</button>'); await show(list); two.focus(); const cs = getComputedStyle(list); const dur = cs.transitionDuration; const s = performance.now(); list.hidePopover(); const anims = list.getAnimations().map((a) => (a as CSSTransition).transitionProperty + ':' + String(a.effect?.getComputedTiming().endTime) + ':' + a.playbackRate); let focusLost = -1; let boxLost = -1; while (performance.now() - s < 700) { if (focusLost < 0 && deep() !== two) focusLost = Math.round(performance.now() - s); if (boxLost < 0 && !two.getClientRects().length) boxLost = Math.round(performance.now() - s); await nextFrame(); } out('T', { reduced: matchMedia('(prefers-reduced-motion: reduce)').matches, dur, anims, focusLost, boxLost }); });

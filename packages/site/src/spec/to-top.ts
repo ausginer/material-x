@@ -29,12 +29,12 @@ export function setUpToTop(document: Document): void {
   ).observe(document.querySelector('.spec-tree')!);
 
   button.addEventListener('click', () => {
-    // A link to the address that the page already has adds no step to the
-    // history. Taking the fragment from the address first lets the link add its
-    // step, and the step that the reader leaves keeps their place. A step with
-    // the same address added here isn't enough: Chromium's Back then stays at
-    // the top.
-    if (location.hash === button.getAttribute('href')) {
+    // The step that the reader leaves keeps their place in each browser only
+    // when its address has no fragment. With the button's own, the link adds no
+    // step at all. With a section's, Chromium's Back goes to the section's
+    // start. A step with the same address added here isn't enough: Chromium's
+    // Back then stays at the top.
+    if (location.hash) {
       history.replaceState(null, '', location.pathname + location.search);
     }
   });

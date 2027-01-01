@@ -1,4 +1,5 @@
 import { computed, type ReadonlySignal } from '@preact/signals-core';
+import motionEffects from '@ydinjs/tproc/default/motion-effects.js';
 import { t, type TokenPackage } from '@ydinjs/tproc/index.js';
 import * as CSSVariable from '@ydinjs/tproc/variable.js';
 import { createFullShapeFix } from '../../core/styles/utils.ts';
@@ -9,138 +10,124 @@ import {
   createChipTokenSelector,
 } from './utils.ts';
 
-/** The set that gives the paddings that the variant sets don't (`RD-154` 13). */
-const CHIPS_SET_NAME = 'md.comp.chips';
+const SET_NAME = 'md.comp.chips';
 
 const CHIP_TOKENS = [
   'container.height',
   'container.shape',
-  'container.color',
+  'container.shape.pressed',
+  'container.shape.round',
   'container.elevation',
-  'elevated.container.elevation',
-  'container.opacity',
   'outline.color',
   'outline.width',
   'outline.opacity',
   'label-text.type',
   'label-text.color',
   'label-text.opacity',
-  'icon.color',
-  'icon.size',
-  'icon.opacity',
+  'leading-icon.color',
+  'leading-icon.size',
+  'leading-icon.opacity',
   'state-layer.color',
   'state-layer.opacity',
-  'focus-layer.color',
-  'focus-layer.opacity',
-  'focus.indicator.color',
-  'focus.indicator.thickness',
-  'focus.indicator.outline.offset',
+  'focused.state-layer.opacity',
+  'focused.indicator.color',
+  'focused.indicator.thickness',
+  'focused.indicator.offset',
+  'gap.horizontal',
+  'padding.leading',
+  'with-leading-icon.padding.leading',
+];
+
+const FILTER_CHIP_TOKENS = [
+  ...CHIP_TOKENS,
+  'container.color',
+  'container.opacity',
+  'padding.trailing',
 ];
 
 const INPUT_CHIP_TOKENS = [
   ...CHIP_TOKENS,
-  'remove-icon.color',
-  'remove-icon.size',
-  'remove-icon.opacity',
+  'trailing-icon.color',
+  'trailing-icon.size',
+  'trailing-icon.opacity',
   'avatar.size',
   'avatar.shape',
   'avatar.opacity',
+  'with-avatar.padding.leading',
+  'with-trailing-icon.padding.trailing',
 ];
 
-/** A full corner, the avatar's, is half of the element's size. */
-const fixFullShape = createFullShapeFix('50%');
-
-/** The tokens that every chip derives from its set's. */
-const DERIVED_TOKENS = {
+/** What a chip's sheet reads beside the set's tokens. */
+const SPECIAL_TOKENS = {
   'ripple.color': CSSVariable.ref('state-layer.color'),
   'ripple.opacity': CSSVariable.ref('state-layer.opacity'),
   level: CSSVariable.ref('container-elevation'),
+  // The spring that `pressed.container.shape.motion` names. A composite
+  // token gives no stiffness and no damping, so they are named here.
+  'press.stiffness': 'md.sys.motion.spring.fast.spatial.stiffness',
+  'press.damping': 'md.sys.motion.spring.fast.spatial.damping',
+  'corner.duration': motionEffects['expressive.fast-spatial.duration'],
+  'corner.easing': motionEffects['expressive.fast-spatial'],
 };
 
-function createPackage(
-  setName: string,
-  elevated: boolean,
-  names: readonly string[],
-  selectable = true,
-): TokenPackage {
-  const processor = t
-    .set(setName)
-    .group(createChipGrouper(elevated))
-    .select(
-      createChipTokenSelector(names),
-      (path) => selectable || !path.startsWith('selected.'),
-    )
-    .adjustTokens(fixFullShape)
-    .renderDeclarations(createChipRenderer(elevated));
+/**
+ * A chip's full corner is half of its height, so that it mixes with the other
+ * corners in one unit. The avatar's is half of the avatar.
+ */
+const fullShapeFixes = [
+  createFullShapeFix(
+    `calc(${CSSVariable.ref('container.height')} / 2)`,
+    (entry) => entry === 'container.shape.round',
+  ),
+  createFullShapeFix('50%', (entry) => entry === 'avatar.shape'),
+];
 
-  return (elevated ? processor : processor.append('default', DERIVED_TOKENS))
+function createFlatPackage(
+  chip: 'filter' | 'input',
+  names: readonly string[],
+): TokenPackage {
+  return t
+    .set(SET_NAME)
+    .group(createChipGrouper(chip))
+    .select(createChipTokenSelector(names))
+    .adjustTokens(...fullShapeFixes)
+    .renderDeclarations(createChipRenderer())
+    .append('default', SPECIAL_TOKENS)
     .extend(createChipExtensions())
     .build();
 }
 
+/** Draws every filter chip. */
+export const filterTokens: ReadonlySignal<TokenPackage> = computed(() =>
+  createFlatPackage('filter', FILTER_CHIP_TOKENS),
+);
+
 /**
- * A variant set's flat chip and its elevated one. The flat package draws every
- * chip; the elevated one holds only the tokens that the set names for the
- * elevated chip, its container's colour, opacity, level and shadow colour,
- * and its rules draw them over the flat package's.
+ * What an elevated filter chip draws over the flat one's: its container's
+ * color, opacity and level, and no outline. The set gives it no selected color
+ * and nothing disabled. So a selected one takes a flat selected chip's color,
+ * and a disabled one, selected or not, takes a flat selected disabled chip's
+ * fill and a flat chip's level at rest (`repo:RD-287` properties 6 and 7).
  */
-function createVariantPackages(setName: string) {
-  const flat = computed(() => createPackage(setName, false, CHIP_TOKENS));
-  const elevated = computed(() => createPackage(setName, true, CHIP_TOKENS));
+export const filterElevatedTokens: ReadonlySignal<TokenPackage> = computed(() =>
+  t
+    .set(SET_NAME)
+    .group(createChipGrouper('filter', true))
+    .select(createChipTokenSelector(FILTER_CHIP_TOKENS))
+    .renderDeclarations(createChipRenderer(true))
+    .append('selected.default', {
+      'container.color': `${SET_NAME}.selected.container.color`,
+    })
+    .append('disabled', {
+      'container.color': `${SET_NAME}.selected.disabled.container.color`,
+      'container.opacity': `${SET_NAME}.selected.disabled.container.opacity`,
+      'container.elevation': `${SET_NAME}.container.elevation`,
+    })
+    .extend(createChipExtensions())
+    .build(),
+);
 
-  return [flat, elevated] as const;
-}
-
-export const [assistTokens, assistElevatedTokens]: readonly [
-  ReadonlySignal<TokenPackage>,
-  ReadonlySignal<TokenPackage>,
-] = createVariantPackages('md.comp.assist-chip');
-
-export const [suggestionTokens, suggestionElevatedTokens]: readonly [
-  ReadonlySignal<TokenPackage>,
-  ReadonlySignal<TokenPackage>,
-] = createVariantPackages('md.comp.suggestion-chip');
-
-export const [filterTokens, filterElevatedTokens]: readonly [
-  ReadonlySignal<TokenPackage>,
-  ReadonlySignal<TokenPackage>,
-] = createVariantPackages('md.comp.filter-chip');
-
-/** The input chip is flat only, and this unit draws no selected input chip. */
+/** The input chip is flat, and the package draws no selected one. */
 export const inputTokens: ReadonlySignal<TokenPackage> = computed(() =>
-  createPackage(
-    'md.comp.input-chip',
-    false,
-    INPUT_CHIP_TOKENS.filter((name) => name !== 'container.color'),
-    false,
-  ),
-);
-
-/**
- * The paddings of the assist, filter and suggestion chips: the space before
- * and after the label, and before a leading icon or the checkmark.
- */
-export const paddingTokens: ReadonlySignal<TokenPackage> = computed(() =>
-  t
-    .set({
-      'leading-space': `${CHIPS_SET_NAME}.filter.padding.leading`,
-      'trailing-space': `${CHIPS_SET_NAME}.filter.padding.trailing`,
-      'icon.leading-space': `${CHIPS_SET_NAME}.with-leading-icon.padding.leading`,
-    })
-    .build(),
-);
-
-/**
- * The input chip's paddings: before the label, a leading icon or the avatar,
- * and after the remove icon.
- */
-export const inputPaddingTokens: ReadonlySignal<TokenPackage> = computed(() =>
-  t
-    .set({
-      'leading-space': `${CHIPS_SET_NAME}.input.padding.leading`,
-      'icon.leading-space': `${CHIPS_SET_NAME}.with-leading-icon.padding.leading`,
-      'avatar.leading-space': `${CHIPS_SET_NAME}.input.with-avatar.padding.leading`,
-      'remove-icon.trailing-space': `${CHIPS_SET_NAME}.with-trailing-icon.padding.trailing`,
-    })
-    .build(),
+  createFlatPackage('input', INPUT_CHIP_TOKENS),
 );

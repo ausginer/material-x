@@ -60,6 +60,27 @@ describe('bind-overload', () => {
   });
 });
 
+describe('jsdoc-form', () => {
+  const TAG = `/** @example a */
+export declare const a: number;
+`;
+
+  it.each(['.', 'packages/core', 'packages/material-x', 'packages/tproc'])(
+    'should be on in %s, and off in a declaration file',
+    async (directory) => {
+      const configuration = configurationOf(directory);
+
+      await expect(
+        Promise.all([
+          lint(configuration, TAG, 'src/fixture.ts'),
+          lint(configuration, TAG, 'src/fixture.stories.tsx'),
+          lint(configuration, TAG, 'src/fixture.d.ts'),
+        ]),
+      ).resolves.toEqual([['jsdoc-form@1'], ['jsdoc-form@1'], []]);
+    },
+  );
+});
+
 describe('host-first', () => {
   const OTHER = `internals(option).states.add('active');
 `;

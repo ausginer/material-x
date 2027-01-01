@@ -1,0 +1,293 @@
+The recheck of #1329 at 90e1dc3ca, 2026-12-31, in Playwright's engines, one at a
+time, in a separate worktree at that commit.
+
+## The probe of the bar, probes/recheck.browser.test.ts.txt
+(forced: the bar's pixels at its start, 10px down, above the line, and on the
+line at both ends, and the first label's computed color. badge: the drawn badge,
+'#' outside it or in the digit. The Chromium press "above" the bar is half a pixel
+above it, and Chromium gives it to the tab at each commit, the base included.)
+
+### 90e1dc3ca, chromium
+PROBE chromium forced | none {"height":48,"middle":"255 255 255","aboveLine":"255 255 255","line":"0 0 0","lineEnd":"0 0 0","label":"rgb(0, 0, 0)"}
+PROBE chromium forced | background: red {"height":48,"middle":"0 0 0","aboveLine":"0 0 0","line":"0 0 0","lineEnd":"0 0 0","label":"rgb(0, 0, 0)"}
+PROBE chromium forced | background: transparent {"height":48,"middle":"0 0 0","aboveLine":"0 0 0","line":"0 0 0","lineEnd":"0 0 0","label":"rgb(0, 0, 0)"}
+PROBE chromium forced | background-size: auto {"height":48,"middle":"0 0 0","aboveLine":"0 0 0","line":"0 0 0","lineEnd":"0 0 0","label":"rgb(0, 0, 0)"}
+PROBE chromium forced | background-color: Highlight {"height":48,"middle":"255 255 255","aboveLine":"255 255 255","line":"0 0 0","lineEnd":"0 0 0","label":"rgb(0, 0, 0)"}
+PROBE chromium forced | background: Highlight !important {"height":48,"middle":"0 0 0","aboveLine":"0 0 0","line":"0 0 0","lineEnd":"0 0 0","label":"rgb(0, 0, 0)"}
+PROBE chromium forced | background-image: none {"height":48,"middle":"255 255 255","aboveLine":"255 255 255","line":"0 0 0","lineEnd":"0 0 0","label":"rgb(0, 0, 0)"}
+PROBE chromium forced | border-block-end: 0 {"height":48,"middle":"255 255 255","aboveLine":"255 255 255","line":"0 0 0","lineEnd":"0 0 0","label":"rgb(0, 0, 0)"}
+PROBE chromium forced | part unforced, red {"height":48,"middle":"255 255 255","aboveLine":"255 255 255","line":"0 0 0","lineEnd":"0 0 0","label":"rgb(0, 0, 0)"}
+PROBE chromium forced | container color transparent on Highlight {"height":48,"middle":"255 255 255","aboveLine":"255 255 255","line":"0 0 0","lineEnd":"0 0 0","label":"rgb(0, 0, 0)"}
+PROBE chromium forced | host unforced {"height":48,"middle":"255 255 255","aboveLine":"255 255 255","line":"0 0 0","lineEnd":"0 0 0","label":"rgb(0, 0, 0)"}
+PROBE chromium forced | padding-inline-start: 52px {"height":48,"middle":"255 255 255","aboveLine":"255 255 255","line":"0 0 0","lineEnd":"0 0 0","label":"rgb(0, 0, 0)"}
+PROBE chromium two lines primary {"bar":72,"tab":71,"label":40,"labelTop":28,"iconTop":4}
+PROBE chromium two lines secondary {"bar":48,"tab":47,"label":40,"labelTop":4,"iconTop":12}
+PROBE chromium last pixel {"down":{"hover":true,"active":true},"after":true,"below":{"hover":false,"active":false},"above":{"hover":true,"active":true}}
+PROBE chromium zoom 0.9 [overflow, scrollTop] [[0,0],[0,0],[0,0],[0,0]]
+PROBE chromium zoom 1.1 [overflow, scrollTop] [[0,0],[0,0],[0,0],[0,0]]
+PROBE chromium zoom 1.25 [overflow, scrollTop] [[0,0],[0,0],[0,0],[0,0]]
+PROBE chromium zoom 1.5 [overflow, scrollTop] [[0,0],[0,0],[0,0],[0,0]]
+PROBE chromium zoom 1.75 [overflow, scrollTop] [[0,0],[0,0],[0,0],[0,0]]
+PROBE chromium badge primary flight {"badgeTop":10,"dump":["9:###################","10:#######+....+######","11:#####+........+####","12:####............###","13:###+............+##","14:###.....###+.....##","15:##+....#+.+#.....+#","16:##........+#......#","17:##......+##+......#","18:##........+#......#","19:##.....+...#......#","20:##+....#+.+#.....+#","21:###....+###......##","22:###+............+##","23:####............###","24:#####+........+####","25:#######+....+######","26:###################","27:###################"]}
+PROBE chromium badge secondary flight {"badgeTop":16,"dump":["15:###################","16:######+....+#######","17:####+........+#####","18:###............####","19:##+............+###","20:##.....###+.....###","21:#+....#+.+#.....+##","22:#........+#......##","23:#......+##+......##","24:#........+#......##","25:#.....+...#......##","26:#+....#+.+#.....+##","27:##....+###......###","28:##+............+###","29:###............####","30:####+........+#####","31:######+....+#######","32:###################","33:###################"]}
+PROBE chromium badge primary label {"badgeTop":16,"dump":["15:###################","16:#######+....+######","17:#####+........+####","18:####............###","19:###+............+##","20:###....+###......##","21:##+....#+.##.....+#","22:##........#+......#","23:##......###.......#","24:##........#+......#","25:##.....+..+#......#","26:##+....#+.##.....+#","27:###....+##+......##","28:###+............+##","29:####............###","30:#####+........+####","31:#######+....+######","32:###################","33:###################"]}
+PROBE chromium badge secondary label {"badgeTop":16,"dump":["15:###################","16:#######+....+######","17:#####+........+####","18:####............###","19:###+............+##","20:###....+###......##","21:##+....#+.##.....+#","22:##........#+......#","23:##......###.......#","24:##........#+......#","25:##.....+..+#......#","26:##+....#+.##.....+#","27:###....+##+......##","28:###+............+##","29:####............###","30:#####+........+####","31:#######+....+######","32:###################","33:###################"]}
+      Tests  23 passed (23)
+
+### 90e1dc3ca, firefox
+PROBE firefox forced | none {"height":48,"middle":"255 255 255","aboveLine":"255 255 255","line":"0 0 0","lineEnd":"0 0 0","label":"rgb(0, 0, 0)"}
+PROBE firefox forced | background: red {"height":48,"middle":"0 0 0","aboveLine":"0 0 0","line":"0 0 0","lineEnd":"0 0 0","label":"rgb(0, 0, 0)"}
+PROBE firefox forced | background: transparent {"height":48,"middle":"0 0 0","aboveLine":"0 0 0","line":"0 0 0","lineEnd":"0 0 0","label":"rgb(0, 0, 0)"}
+PROBE firefox forced | background-size: auto {"height":48,"middle":"0 0 0","aboveLine":"0 0 0","line":"0 0 0","lineEnd":"0 0 0","label":"rgb(0, 0, 0)"}
+PROBE firefox forced | background-color: Highlight {"height":48,"middle":"255 255 255","aboveLine":"255 255 255","line":"0 0 0","lineEnd":"0 0 0","label":"rgb(0, 0, 0)"}
+PROBE firefox forced | background: Highlight !important {"height":48,"middle":"0 0 0","aboveLine":"0 0 0","line":"0 0 0","lineEnd":"0 0 0","label":"rgb(0, 0, 0)"}
+PROBE firefox forced | background-image: none {"height":48,"middle":"255 255 255","aboveLine":"255 255 255","line":"0 0 0","lineEnd":"0 0 0","label":"rgb(0, 0, 0)"}
+PROBE firefox forced | border-block-end: 0 {"height":48,"middle":"255 255 255","aboveLine":"255 255 255","line":"0 0 0","lineEnd":"0 0 0","label":"rgb(0, 0, 0)"}
+PROBE firefox forced | part unforced, red {"height":48,"middle":"255 255 255","aboveLine":"255 255 255","line":"0 0 0","lineEnd":"0 0 0","label":"rgb(0, 0, 0)"}
+PROBE firefox forced | container color transparent on Highlight {"height":48,"middle":"255 255 255","aboveLine":"255 255 255","line":"0 0 0","lineEnd":"0 0 0","label":"rgb(0, 0, 0)"}
+PROBE firefox forced | host unforced {"height":48,"middle":"255 255 255","aboveLine":"255 255 255","line":"0 0 0","lineEnd":"0 0 0","label":"rgb(0, 0, 0)"}
+PROBE firefox forced | padding-inline-start: 52px {"height":48,"middle":"255 255 255","aboveLine":"255 255 255","line":"0 0 0","lineEnd":"0 0 0","label":"rgb(0, 0, 0)"}
+PROBE firefox two lines primary {"bar":72,"tab":71,"label":40,"labelTop":28,"iconTop":4}
+PROBE firefox two lines secondary {"bar":48,"tab":47,"label":40,"labelTop":4,"iconTop":12}
+PROBE firefox last pixel {"down":{"hover":true,"active":true},"after":true,"below":{"hover":false,"active":false},"above":{"hover":false,"active":false}}
+PROBE firefox zoom 0.9 [overflow, scrollTop] [[0,0],[0,0],[0,0],[0,0]]
+PROBE firefox zoom 1.1 [overflow, scrollTop] [[0,0],[0,0],[0,0],[0,0]]
+PROBE firefox zoom 1.25 [overflow, scrollTop] [[0,0],[0,0],[0,0],[0,0]]
+PROBE firefox zoom 1.5 [overflow, scrollTop] [[0,0],[0,0],[0,0],[0,0]]
+PROBE firefox zoom 1.75 [overflow, scrollTop] [[0,0],[0,0],[0,0],[0,0]]
+PROBE firefox badge primary flight {"badgeTop":10,"dump":["9:###################","10:######+....+#######","11:####..........#####","12:###............####","13:##+............+###","14:##.....###......###","15:#+....#+.+#.....+##","16:#........+#......##","17:#......+##.......##","18:#........+#......##","19:#.....+...#......##","20:#+....#+.+#.....+##","21:##.....###......###","22:##+............+###","23:###............####","24:####..........#####","25:######+....+#######","26:###################","27:###################"]}
+PROBE firefox badge secondary flight {"badgeTop":16,"dump":["15:###################","16:######+....+#######","17:####..........#####","18:###............####","19:##+............+###","20:##.....###......###","21:#+....#+.+#.....+##","22:#........+#......##","23:#......+##.......##","24:#........+#......##","25:#.....+...#......##","26:#+....#+.+#.....+##","27:##.....###......###","28:##+............+###","29:###............####","30:####..........#####","31:######+....+#######","32:###################","33:###################"]}
+PROBE firefox badge primary label {"badgeTop":16,"dump":["15:###################","16:#######+....+######","17:#####..........####","18:####............###","19:###+............+##","20:###....+###......##","21:##+....#..##.....+#","22:##........#+......#","23:##......###.......#","24:##........#+......#","25:##.....+..+#......#","26:##+....#+.#+.....+#","27:###....+###......##","28:###+............+##","29:####............###","30:#####..........####","31:#######+....+######","32:###################","33:###################"]}
+PROBE firefox badge secondary label {"badgeTop":16,"dump":["15:###################","16:#######+....+######","17:#####..........####","18:####............###","19:###+............+##","20:###....+###......##","21:##+....#..##.....+#","22:##........#+......#","23:##......###.......#","24:##........#+......#","25:##.....+..+#......#","26:##+....#+.#+.....+#","27:###....+###......##","28:###+............+##","29:####............###","30:#####..........####","31:#######+....+######","32:###################","33:###################"]}
+      Tests  23 passed (23)
+
+### 90e1dc3ca, webkit
+PROBE webkit two lines primary {"bar":72,"tab":71,"label":40,"labelTop":28,"iconTop":4}
+PROBE webkit two lines secondary {"bar":48,"tab":47,"label":40,"labelTop":4,"iconTop":12}
+PROBE webkit last pixel {"down":{"hover":true,"active":true},"after":true,"below":{"hover":false,"active":false},"above":{"hover":false,"active":false}}
+PROBE webkit zoom 0.9 [overflow, scrollTop] [[0,0],[0,0],[0,0],[0,0]]
+PROBE webkit zoom 1.1 [overflow, scrollTop] [[0,0],[0,0],[0,0],[0,0]]
+PROBE webkit zoom 1.25 [overflow, scrollTop] [[0,0],[0,0],[0,0],[0,0]]
+PROBE webkit zoom 1.5 [overflow, scrollTop] [[0,0],[0,0],[0,0],[0,0]]
+PROBE webkit zoom 1.75 [overflow, scrollTop] [[0,0],[0,0],[0,0],[0,0]]
+PROBE webkit badge primary flight {"badgeTop":10,"dump":["9:###################","10:#######+....+######","11:#####+........+####","12:####............###","13:###+............+##","14:###.....###......##","15:##+....#+.+#.....+#","16:##........+#......#","17:##......+##.......#","18:##........+#......#","19:##.....+...#......#","20:##+....#+.+#.....+#","21:###.....###......##","22:###+............+##","23:####............###","24:#####+........+####","25:#######+....+######","26:###################","27:###################"]}
+PROBE webkit badge secondary flight {"badgeTop":16,"dump":["15:###################","16:######+....+#######","17:####+........+#####","18:###............####","19:##+............+###","20:##.....###......###","21:#+....#+.+#.....+##","22:#........+#......##","23:#......+##.......##","24:#........+#......##","25:#.....+...#......##","26:#+....#+.+#.....+##","27:##.....###......###","28:##+............+###","29:###............####","30:####+........+#####","31:######+....+#######","32:###################","33:###################"]}
+PROBE webkit badge primary label {"badgeTop":16,"dump":["15:###################","16:#######+....+######","17:#####+........+####","18:####............###","19:###+............+##","20:###....+###......##","21:##+....#..##.....+#","22:##........#+......#","23:##......###.......#","24:##........#+......#","25:##.....+..+#......#","26:##+....#+.#+.....+#","27:###....+###......##","28:###+............+##","29:####............###","30:#####+........+####","31:#######+....+######","32:###################","33:###################"]}
+PROBE webkit badge secondary label {"badgeTop":16,"dump":["15:###################","16:#######+....+######","17:#####+........+####","18:####............###","19:###+............+##","20:###....+###......##","21:##+....#..##.....+#","22:##........#+......#","23:##......###.......#","24:##........#+......#","25:##.....+..+#......#","26:##+....#+.#+.....+#","27:###....+###......##","28:###+............+##","29:####............###","30:#####+........+####","31:#######+....+######","32:###################","33:###################"]}
+      Tests  11 passed | 12 skipped (23)
+
+### the two tabs sheets of ec126313b, chromium
+PROBE chromium forced | none {"height":48,"middle":"255 255 255","aboveLine":"255 255 255","line":"0 0 0","lineEnd":"0 0 0","label":"rgb(0, 0, 0)"}
+PROBE chromium forced | background: red {"height":48,"middle":"255 255 255","aboveLine":"255 255 255","line":"0 0 0","lineEnd":"0 0 0","label":"rgb(0, 0, 0)"}
+PROBE chromium forced | background: transparent {"height":48,"middle":"255 255 255","aboveLine":"255 255 255","line":"0 0 0","lineEnd":"0 0 0","label":"rgb(0, 0, 0)"}
+PROBE chromium forced | background-size: auto {"height":48,"middle":"255 255 255","aboveLine":"255 255 255","line":"0 0 0","lineEnd":"0 0 0","label":"rgb(0, 0, 0)"}
+PROBE chromium forced | background-color: Highlight {"height":48,"middle":"55 51 109","aboveLine":"55 51 109","line":"0 0 0","lineEnd":"0 0 0","label":"rgb(0, 0, 0)"}
+PROBE chromium forced | background: Highlight !important {"height":48,"middle":"55 51 109","aboveLine":"55 51 109","line":"0 0 0","lineEnd":"0 0 0","label":"rgb(0, 0, 0)"}
+PROBE chromium forced | background-image: none {"height":48,"middle":"255 255 255","aboveLine":"255 255 255","line":"0 0 0","lineEnd":"0 0 0","label":"rgb(0, 0, 0)"}
+PROBE chromium forced | border-block-end: 0 {"height":47,"middle":"255 255 255","aboveLine":"255 255 255","line":"255 255 255","lineEnd":"255 255 255","label":"rgb(0, 0, 0)"}
+PROBE chromium forced | part unforced, red {"height":48,"middle":"255 0 0","aboveLine":"197 200 186","line":"0 0 0","lineEnd":"0 0 0","label":"rgb(68, 72, 61)"}
+PROBE chromium forced | container color transparent on Highlight {"height":48,"middle":"55 51 109","aboveLine":"55 51 109","line":"0 0 0","lineEnd":"0 0 0","label":"rgb(0, 0, 0)"}
+PROBE chromium forced | host unforced {"height":48,"middle":"249 250 239","aboveLine":"197 200 186","line":"0 0 0","lineEnd":"0 0 0","label":"rgb(68, 72, 61)"}
+PROBE chromium forced | padding-inline-start: 52px {"height":48,"middle":"255 255 255","aboveLine":"255 255 255","line":"0 0 0","lineEnd":"0 0 0","label":"rgb(0, 0, 0)"}
+PROBE chromium two lines primary {"bar":71,"tab":70,"label":40,"labelTop":27,"iconTop":3}
+PROBE chromium two lines secondary {"bar":48,"tab":47,"label":40,"labelTop":3.5,"iconTop":11.5}
+PROBE chromium last pixel {"down":{"hover":false,"active":false},"after":false,"below":{"hover":false,"active":false},"above":{"hover":true,"active":true}}
+      Tests  23 passed (23)
+
+### the two tabs sheets of ec126313b, firefox
+PROBE firefox forced | none {"height":48,"middle":"255 255 255","aboveLine":"255 255 255","line":"0 0 0","lineEnd":"0 0 0","label":"rgb(0, 0, 0)"}
+PROBE firefox forced | background: red {"height":48,"middle":"255 255 255","aboveLine":"255 255 255","line":"0 0 0","lineEnd":"0 0 0","label":"rgb(0, 0, 0)"}
+PROBE firefox forced | background: transparent {"height":48,"middle":"255 255 255","aboveLine":"255 255 255","line":"0 0 0","lineEnd":"0 0 0","label":"rgb(0, 0, 0)"}
+PROBE firefox forced | background-size: auto {"height":48,"middle":"255 255 255","aboveLine":"255 255 255","line":"0 0 0","lineEnd":"0 0 0","label":"rgb(0, 0, 0)"}
+PROBE firefox forced | background-color: Highlight {"height":48,"middle":"51 153 255","aboveLine":"51 153 255","line":"0 0 0","lineEnd":"0 0 0","label":"rgb(0, 0, 0)"}
+PROBE firefox forced | background: Highlight !important {"height":48,"middle":"51 153 255","aboveLine":"51 153 255","line":"0 0 0","lineEnd":"0 0 0","label":"rgb(0, 0, 0)"}
+PROBE firefox forced | background-image: none {"height":48,"middle":"255 255 255","aboveLine":"255 255 255","line":"0 0 0","lineEnd":"0 0 0","label":"rgb(0, 0, 0)"}
+PROBE firefox forced | border-block-end: 0 {"height":47,"middle":"255 255 255","aboveLine":"255 255 255","line":"255 255 255","lineEnd":"255 255 255","label":"rgb(0, 0, 0)"}
+PROBE firefox forced | part unforced, red {"height":48,"middle":"255 0 0","aboveLine":"197 200 186","line":"0 0 0","lineEnd":"0 0 0","label":"rgb(68, 72, 61)"}
+PROBE firefox forced | container color transparent on Highlight {"height":48,"middle":"51 153 255","aboveLine":"51 153 255","line":"0 0 0","lineEnd":"0 0 0","label":"rgb(0, 0, 0)"}
+PROBE firefox forced | host unforced {"height":48,"middle":"249 250 239","aboveLine":"197 200 186","line":"0 0 0","lineEnd":"0 0 0","label":"rgb(68, 72, 61)"}
+PROBE firefox forced | padding-inline-start: 52px {"height":48,"middle":"255 255 255","aboveLine":"255 255 255","line":"0 0 0","lineEnd":"0 0 0","label":"rgb(0, 0, 0)"}
+PROBE firefox two lines primary {"bar":71,"tab":70,"label":40,"labelTop":27,"iconTop":3}
+PROBE firefox two lines secondary {"bar":48,"tab":47,"label":40,"labelTop":3.5,"iconTop":11.5}
+PROBE firefox last pixel {"down":{"hover":false,"active":false},"after":false,"below":{"hover":false,"active":false},"above":{"hover":false,"active":false}}
+      Tests  23 passed (23)
+
+### the two tabs sheets of ec126313b, webkit
+PROBE webkit two lines primary {"bar":71,"tab":70,"label":40,"labelTop":27,"iconTop":3}
+PROBE webkit two lines secondary {"bar":48,"tab":47,"label":40,"labelTop":3.5,"iconTop":11.5}
+PROBE webkit last pixel {"down":{"hover":false,"active":false},"after":false,"below":{"hover":false,"active":false},"above":{"hover":false,"active":false}}
+      Tests  11 passed | 12 skipped (23)
+
+### the two tabs sheets of 530e24e10, chromium
+PROBE chromium forced | none {"height":49,"middle":"255 255 255","aboveLine":"255 255 255","line":"0 0 0","lineEnd":"0 0 0","label":"rgb(0, 0, 0)"}
+PROBE chromium forced | background: red {"height":49,"middle":"255 255 255","aboveLine":"255 255 255","line":"0 0 0","lineEnd":"0 0 0","label":"rgb(0, 0, 0)"}
+PROBE chromium forced | background: transparent {"height":49,"middle":"255 255 255","aboveLine":"255 255 255","line":"0 0 0","lineEnd":"0 0 0","label":"rgb(0, 0, 0)"}
+PROBE chromium forced | background-size: auto {"height":49,"middle":"255 255 255","aboveLine":"255 255 255","line":"0 0 0","lineEnd":"0 0 0","label":"rgb(0, 0, 0)"}
+PROBE chromium forced | background-color: Highlight {"height":49,"middle":"55 51 109","aboveLine":"55 51 109","line":"0 0 0","lineEnd":"0 0 0","label":"rgb(0, 0, 0)"}
+PROBE chromium forced | background: Highlight !important {"height":49,"middle":"55 51 109","aboveLine":"55 51 109","line":"0 0 0","lineEnd":"0 0 0","label":"rgb(0, 0, 0)"}
+PROBE chromium forced | background-image: none {"height":49,"middle":"255 255 255","aboveLine":"255 255 255","line":"0 0 0","lineEnd":"0 0 0","label":"rgb(0, 0, 0)"}
+PROBE chromium forced | border-block-end: 0 {"height":48,"middle":"255 255 255","aboveLine":"255 255 255","line":"255 255 255","lineEnd":"255 255 255","label":"rgb(0, 0, 0)"}
+PROBE chromium forced | part unforced, red {"height":49,"middle":"255 0 0","aboveLine":"197 200 186","line":"0 0 0","lineEnd":"0 0 0","label":"rgb(68, 72, 61)"}
+PROBE chromium forced | container color transparent on Highlight {"height":49,"middle":"55 51 109","aboveLine":"55 51 109","line":"0 0 0","lineEnd":"0 0 0","label":"rgb(0, 0, 0)"}
+PROBE chromium forced | host unforced {"height":49,"middle":"249 250 239","aboveLine":"197 200 186","line":"0 0 0","lineEnd":"0 0 0","label":"rgb(68, 72, 61)"}
+PROBE chromium forced | padding-inline-start: 52px {"height":49,"middle":"255 255 255","aboveLine":"255 255 255","line":"0 0 0","lineEnd":"0 0 0","label":"rgb(0, 0, 0)"}
+PROBE chromium two lines primary {"bar":70,"tab":70,"label":40,"labelTop":27,"iconTop":3}
+PROBE chromium two lines secondary {"bar":48,"tab":48,"label":40,"labelTop":4,"iconTop":12}
+PROBE chromium last pixel {"down":{"hover":true,"active":true},"after":true,"below":{"hover":false,"active":false},"above":{"hover":true,"active":true}}
+      Tests  23 passed (23)
+
+### the two tabs sheets of 530e24e10, firefox
+PROBE firefox forced | none {"height":49,"middle":"255 255 255","aboveLine":"255 255 255","line":"0 0 0","lineEnd":"0 0 0","label":"rgb(0, 0, 0)"}
+PROBE firefox forced | background: red {"height":49,"middle":"255 255 255","aboveLine":"255 255 255","line":"0 0 0","lineEnd":"0 0 0","label":"rgb(0, 0, 0)"}
+PROBE firefox forced | background: transparent {"height":49,"middle":"255 255 255","aboveLine":"255 255 255","line":"0 0 0","lineEnd":"0 0 0","label":"rgb(0, 0, 0)"}
+PROBE firefox forced | background-size: auto {"height":49,"middle":"255 255 255","aboveLine":"255 255 255","line":"0 0 0","lineEnd":"0 0 0","label":"rgb(0, 0, 0)"}
+PROBE firefox forced | background-color: Highlight {"height":49,"middle":"51 153 255","aboveLine":"51 153 255","line":"0 0 0","lineEnd":"0 0 0","label":"rgb(0, 0, 0)"}
+PROBE firefox forced | background: Highlight !important {"height":49,"middle":"51 153 255","aboveLine":"51 153 255","line":"0 0 0","lineEnd":"0 0 0","label":"rgb(0, 0, 0)"}
+PROBE firefox forced | background-image: none {"height":49,"middle":"255 255 255","aboveLine":"255 255 255","line":"0 0 0","lineEnd":"0 0 0","label":"rgb(0, 0, 0)"}
+PROBE firefox forced | border-block-end: 0 {"height":48,"middle":"255 255 255","aboveLine":"255 255 255","line":"255 255 255","lineEnd":"255 255 255","label":"rgb(0, 0, 0)"}
+PROBE firefox forced | part unforced, red {"height":49,"middle":"255 0 0","aboveLine":"197 200 186","line":"0 0 0","lineEnd":"0 0 0","label":"rgb(68, 72, 61)"}
+PROBE firefox forced | container color transparent on Highlight {"height":49,"middle":"51 153 255","aboveLine":"51 153 255","line":"0 0 0","lineEnd":"0 0 0","label":"rgb(0, 0, 0)"}
+PROBE firefox forced | host unforced {"height":49,"middle":"249 250 239","aboveLine":"197 200 186","line":"0 0 0","lineEnd":"0 0 0","label":"rgb(68, 72, 61)"}
+PROBE firefox forced | padding-inline-start: 52px {"height":49,"middle":"255 255 255","aboveLine":"255 255 255","line":"0 0 0","lineEnd":"0 0 0","label":"rgb(0, 0, 0)"}
+PROBE firefox two lines primary {"bar":70,"tab":70,"label":40,"labelTop":27,"iconTop":3}
+PROBE firefox two lines secondary {"bar":48,"tab":48,"label":40,"labelTop":4,"iconTop":12}
+PROBE firefox last pixel {"down":{"hover":true,"active":true},"after":true,"below":{"hover":false,"active":false},"above":{"hover":false,"active":false}}
+      Tests  23 passed (23)
+
+### the two tabs sheets of 530e24e10, webkit
+PROBE webkit two lines primary {"bar":70,"tab":70,"label":40,"labelTop":27,"iconTop":3}
+PROBE webkit two lines secondary {"bar":48,"tab":48,"label":40,"labelTop":4,"iconTop":12}
+PROBE webkit last pixel {"down":{"hover":true,"active":true},"after":true,"below":{"hover":false,"active":false},"above":{"hover":false,"active":false}}
+      Tests  11 passed | 12 skipped (23)
+
+## The advice of bottom-sheet.mdx, the plan's checks/advice.browser.test.ts.txt
+PROBE {"engine":"chromium","top":"12px","scrollTop":0,"buttonBelowSheetTop":48,"clicks":1,"expanded":false}
+PROBE {"engine":"chromium","top":"12px","scrollTop":100,"buttonBelowSheetTop":48,"clicks":1,"expanded":false}
+PROBE {"engine":"chromium","top":"0px","scrollTop":0,"buttonBelowSheetTop":48,"clicks":1,"expanded":false}
+PROBE {"engine":"chromium","top":"0px","scrollTop":100,"buttonBelowSheetTop":36,"clicks":0,"expanded":true}
+      Tests  4 passed (4)
+PROBE {"engine":"firefox","top":"12px","scrollTop":0,"buttonBelowSheetTop":48,"clicks":1,"expanded":false}
+PROBE {"engine":"firefox","top":"12px","scrollTop":100,"buttonBelowSheetTop":48,"clicks":1,"expanded":false}
+PROBE {"engine":"firefox","top":"0px","scrollTop":0,"buttonBelowSheetTop":48,"clicks":1,"expanded":false}
+PROBE {"engine":"firefox","top":"0px","scrollTop":100,"buttonBelowSheetTop":36,"clicks":0,"expanded":true}
+      Tests  4 passed (4)
+PROBE {"engine":"webkit","top":"12px","scrollTop":0,"buttonBelowSheetTop":48,"clicks":1,"expanded":false}
+PROBE {"engine":"webkit","top":"12px","scrollTop":100,"buttonBelowSheetTop":48,"clicks":1,"expanded":false}
+PROBE {"engine":"webkit","top":"0px","scrollTop":0,"buttonBelowSheetTop":48,"clicks":1,"expanded":false}
+PROBE {"engine":"webkit","top":"0px","scrollTop":100,"buttonBelowSheetTop":36,"clicks":0,"expanded":true}
+      Tests  4 passed (4)
+
+## The five behavior and spec files of tests/tabs, unmutated
+chromium      Tests  312 passed (312)
+firefox      Tests  305 passed | 7 skipped (312)
+webkit      Tests  290 passed | 22 skipped (312)
+
+## The mutations, on the rows that the filter 'divider|RD-291|#1337|forced colors' selects
+(FC: in forced colors.)
+chromium | unmutated: Tests  37 passed | 243 skipped (280) :: 
+chromium | no area over the divider: Tests  16 failed | 21 passed | 243 skipped (280) :: should click the tab above the divider, and none below the bar, variant undefined, layout undefined (repo:RD-2 / should click the tab above the divider, and none below the bar, variant undefined, layout scrollable (repo:RD- / should click the tab above the divider, and none below the bar, variant secondary, layout undefined (repo:RD-2 / should click the tab above the divider, and none below the bar, variant secondary, layout scrollable (repo:RD- / should click the tab above the divider, and none below the bar, variant undefined, layout undefined / should click the tab above the divider, and none below the bar, variant undefined, layout scrollable / should click the tab above the divider, and none below the bar, variant secondary, layout undefined / should click the tab above the divider, and none below the bar, variant secondary, layout scrollable
+chromium | area 1px taller: Tests  16 failed | 21 passed | 243 skipped (280) :: should click the tab above the divider, and none below the bar, variant undefined, layout undefined (repo:RD-2 / should click the tab above the divider, and none below the bar, variant secondary, layout undefined (repo:RD-2 / should click the tab above the divider, and none below the bar, variant undefined, layout scrollable (repo:RD- / mx-tabs forced colors > / should click the tab above the divider, and none below the bar, variant undefined, layout undefined / should click the tab above the divider, and none below the bar, variant secondary, layout undefined / should click the tab above the divider, and none below the bar, variant undefined, layout scrollable / should click the tab above the divider, and none below the bar, variant secondary, layout scrollable
+chromium | no room above the content: Tests  4 failed | 33 passed | 243 skipped (280) :: should center each part of a primary tab in the bar's whole height, icon undefined / should center each part of a secondary tab in the bar's whole height, icon undefined / should center each part of a secondary tab in the bar's whole height, icon flight / should center a primary tab's stacked icon and label in the bar's whole height
+chromium | the badge's old place: Tests  2 failed | 35 passed | 243 skipped (280) :: should place a large badge level with the icon's top, over its trailing edge by the overlap (#1337)
+chromium | the badge 2px higher (mine): Tests  4 failed | 33 passed | 243 skipped (280) :: should place a small badge level with the icon's top, over its trailing edge by the overlap (#1337) / should place a large badge level with the icon's top, over its trailing edge by the overlap (#1337)
+chromium | FC the border: Tests  8 failed | 29 passed | 243 skipped (280) :: should click the tab above the divider, and none below the bar, variant undefined, layout undefined (repo:RD-2 / should click the tab above the divider, and none below the bar, variant secondary, layout undefined (repo:RD-2 / should click the tab above the divider, and none below the bar, variant undefined, layout scrollable (repo:RD- / should click the tab above the divider, and none below the bar, variant secondary, layout scrollable (repo:RD-
+chromium | FC no !important: Tests  1 failed | 36 passed | 243 skipped (280) :: should draw the selected indicator and the divider in CanvasText, whatever the page sets on the bar
+chromium | FC the bar is forced: Tests  1 failed | 36 passed | 243 skipped (280) :: should draw the selected indicator and the divider in CanvasText, whatever the page sets on the bar
+chromium | FC the slot is not forced (mine): Tests  37 passed | 243 skipped (280) :: 
+firefox | unmutated: Tests  37 passed | 243 skipped (280) :: 
+firefox | no area over the divider: Tests  16 failed | 21 passed | 243 skipped (280) :: should click the tab above the divider, and none below the bar, variant undefined, layout undefined (repo:RD-2 / should click the tab above the divider, and none below the bar, variant undefined, layout scrollable (repo:RD- / should click the tab above the divider, and none below the bar, variant secondary, layout undefined (repo:RD-2 / should click the tab above the divider, and none below the bar, variant secondary, layout scrollable (repo:RD- / should click the tab above the divider, and none below the bar, variant undefined, layout undefined / should click the tab above the divider, and none below the bar, variant undefined, layout scrollable / should click the tab above the divider, and none below the bar, variant secondary, layout undefined / should click the tab above the divider, and none below the bar, variant secondary, layout scrollable
+firefox | area 1px taller: Tests  16 failed | 21 passed | 243 skipped (280) :: should click the tab above the divider, and none below the bar, variant undefined, layout undefined (repo:RD-2 / should click the tab above the divider, and none below the bar, variant undefined, layout scrollable (repo:RD- / should click the tab above the divider, and none below the bar, variant secondary, layout scrollable (repo:RD- / should click the tab above the divider, and none below the bar, variant undefined, layout undefined / should click the tab above the divider, and none below the bar, variant secondary, layout undefined / should click the tab above the divider, and none below the bar, variant undefined, layout scrollable / should click the tab above the divider, and none below the bar, variant secondary, layout scrollable
+firefox | no room above the content: Tests  4 failed | 33 passed | 243 skipped (280) :: should center each part of a primary tab in the bar's whole height, icon undefined / should center each part of a secondary tab in the bar's whole height, icon undefined / should center each part of a secondary tab in the bar's whole height, icon flight / should center a primary tab's stacked icon and label in the bar's whole height
+firefox | the badge's old place: Tests  2 failed | 35 passed | 243 skipped (280) :: should place a large badge level with the icon's top, over its trailing edge by the overlap (#1337)
+firefox | the badge 2px higher (mine): Tests  4 failed | 33 passed | 243 skipped (280) :: should place a small badge level with the icon's top, over its trailing edge by the overlap (#1337) / should place a large badge level with the icon's top, over its trailing edge by the overlap (#1337)
+firefox | FC the border: Tests  8 failed | 29 passed | 243 skipped (280) :: should click the tab above the divider, and none below the bar, variant undefined, layout undefined (repo:RD-2 / should click the tab above the divider, and none below the bar, variant undefined, layout scrollable (repo:RD- / should click the tab above the divider, and none below the bar, variant secondary, layout scrollable (repo:RD- / should click the tab above the divider, and none below the bar, variant secondary, layout undefined (repo:RD-2
+firefox | FC no !important: Tests  1 failed | 36 passed | 243 skipped (280) :: should draw the selected indicator and the divider in CanvasText, whatever the page sets on the bar
+firefox | FC the bar is forced: Tests  1 failed | 36 passed | 243 skipped (280) :: should draw the selected indicator and the divider in CanvasText, whatever the page sets on the bar
+firefox | FC the slot is not forced (mine): Tests  37 passed | 243 skipped (280) :: 
+webkit | unmutated: Tests  22 passed | 258 skipped (280) :: 
+webkit | no area over the divider: Tests  8 failed | 14 passed | 258 skipped (280) :: should click the tab above the divider, and none below the bar, variant undefined, layout undefined / should click the tab above the divider, and none below the bar, variant undefined, layout scrollable / should click the tab above the divider, and none below the bar, variant secondary, layout undefined / should click the tab above the divider, and none below the bar, variant secondary, layout scrollable
+webkit | area 1px taller: Tests  8 failed | 14 passed | 258 skipped (280) :: should click the tab above the divider, and none below the bar, variant undefined, layout undefined / should click the tab above the divider, and none below the bar, variant undefined, layout scrollable / should click the tab above the divider, and none below the bar, variant secondary, layout scrollable / should click the tab above the divider, and none below the bar, variant secondary, layout undefined
+webkit | no room above the content: Tests  4 failed | 18 passed | 258 skipped (280) :: should center each part of a primary tab in the bar's whole height, icon undefined / should center each part of a secondary tab in the bar's whole height, icon undefined / should center each part of a secondary tab in the bar's whole height, icon flight / should center a primary tab's stacked icon and label in the bar's whole height
+webkit | the badge's old place: Tests  2 failed | 20 passed | 258 skipped (280) :: should place a large badge level with the icon's top, over its trailing edge by the overlap (#1337)
+webkit | the badge 2px higher (mine): Tests  4 failed | 18 passed | 258 skipped (280) :: should place a small badge level with the icon's top, over its trailing edge by the overlap (#1337) / should place a large badge level with the icon's top, over its trailing edge by the overlap (#1337)
+
+## The first label with the slot not forced, chromium
+PROBE chromium forced | none {"height":48,"middle":"255 255 255","aboveLine":"255 255 255","line":"0 0 0","lineEnd":"0 0 0","label":"rgb(68, 72, 61)"}
+
+## Two other forms of the line in forced colors, on the same rows and the probe (W: white)
+(A: one 'background' shorthand with !important. B: a sticky ::after of the bar in
+CanvasText, with no !important and no forced-color-adjust.)
+### A chromium: Tests  37 passed | 243 skipped (280)
+none {"middle":"W","aboveLine":"W","line":"0 0 0","lineEnd":"0 0 0","label":"rgb(0, 0, 0)"}
+background: red {"middle":"W","aboveLine":"W","line":"0 0 0","lineEnd":"0 0 0","label":"rgb(0, 0, 0)"}
+background: transparent {"middle":"W","aboveLine":"W","line":"0 0 0","lineEnd":"0 0 0","label":"rgb(0, 0, 0)"}
+background-size: auto {"middle":"W","aboveLine":"W","line":"0 0 0","lineEnd":"0 0 0","label":"rgb(0, 0, 0)"}
+background-color: Highlight {"middle":"W","aboveLine":"W","line":"0 0 0","lineEnd":"0 0 0","label":"rgb(0, 0, 0)"}
+background: Highlight !important {"middle":"W","aboveLine":"W","line":"0 0 0","lineEnd":"0 0 0","label":"rgb(0, 0, 0)"}
+background-image: none {"middle":"W","aboveLine":"W","line":"0 0 0","lineEnd":"0 0 0","label":"rgb(0, 0, 0)"}
+border-block-end: 0 {"middle":"W","aboveLine":"W","line":"0 0 0","lineEnd":"0 0 0","label":"rgb(0, 0, 0)"}
+part unforced, red {"middle":"W","aboveLine":"W","line":"0 0 0","lineEnd":"0 0 0","label":"rgb(0, 0, 0)"}
+container color transparent on Highlight {"middle":"W","aboveLine":"W","line":"0 0 0","lineEnd":"0 0 0","label":"rgb(0, 0, 0)"}
+host unforced {"middle":"W","aboveLine":"W","line":"0 0 0","lineEnd":"0 0 0","label":"rgb(0, 0, 0)"}
+padding-inline-start: 52px {"middle":"W","aboveLine":"W","line":"0 0 0","lineEnd":"0 0 0","label":"rgb(0, 0, 0)"}
+### A firefox: Tests  37 passed | 243 skipped (280)
+none {"middle":"W","aboveLine":"W","line":"0 0 0","lineEnd":"0 0 0","label":"rgb(0, 0, 0)"}
+background: red {"middle":"W","aboveLine":"W","line":"0 0 0","lineEnd":"0 0 0","label":"rgb(0, 0, 0)"}
+background: transparent {"middle":"W","aboveLine":"W","line":"0 0 0","lineEnd":"0 0 0","label":"rgb(0, 0, 0)"}
+background-size: auto {"middle":"W","aboveLine":"W","line":"0 0 0","lineEnd":"0 0 0","label":"rgb(0, 0, 0)"}
+background-color: Highlight {"middle":"W","aboveLine":"W","line":"0 0 0","lineEnd":"0 0 0","label":"rgb(0, 0, 0)"}
+background: Highlight !important {"middle":"W","aboveLine":"W","line":"0 0 0","lineEnd":"0 0 0","label":"rgb(0, 0, 0)"}
+background-image: none {"middle":"W","aboveLine":"W","line":"0 0 0","lineEnd":"0 0 0","label":"rgb(0, 0, 0)"}
+border-block-end: 0 {"middle":"W","aboveLine":"W","line":"0 0 0","lineEnd":"0 0 0","label":"rgb(0, 0, 0)"}
+part unforced, red {"middle":"W","aboveLine":"W","line":"0 0 0","lineEnd":"0 0 0","label":"rgb(0, 0, 0)"}
+container color transparent on Highlight {"middle":"W","aboveLine":"W","line":"0 0 0","lineEnd":"0 0 0","label":"rgb(0, 0, 0)"}
+host unforced {"middle":"W","aboveLine":"W","line":"0 0 0","lineEnd":"0 0 0","label":"rgb(0, 0, 0)"}
+padding-inline-start: 52px {"middle":"W","aboveLine":"W","line":"0 0 0","lineEnd":"0 0 0","label":"rgb(0, 0, 0)"}
+### B chromium: Tests  37 passed | 243 skipped (280)
+none {"middle":"W","aboveLine":"W","line":"0 0 0","lineEnd":"0 0 0","label":"rgb(0, 0, 0)"}
+background: red {"middle":"W","aboveLine":"W","line":"0 0 0","lineEnd":"0 0 0","label":"rgb(0, 0, 0)"}
+background: transparent {"middle":"W","aboveLine":"W","line":"0 0 0","lineEnd":"0 0 0","label":"rgb(0, 0, 0)"}
+background-size: auto {"middle":"W","aboveLine":"W","line":"0 0 0","lineEnd":"0 0 0","label":"rgb(0, 0, 0)"}
+background-color: Highlight {"middle":"55 51 109","aboveLine":"55 51 109","line":"0 0 0","lineEnd":"0 0 0","label":"rgb(0, 0, 0)"}
+background: Highlight !important {"middle":"55 51 109","aboveLine":"55 51 109","line":"0 0 0","lineEnd":"0 0 0","label":"rgb(0, 0, 0)"}
+background-image: none {"middle":"W","aboveLine":"W","line":"0 0 0","lineEnd":"0 0 0","label":"rgb(0, 0, 0)"}
+border-block-end: 0 {"middle":"W","aboveLine":"W","line":"0 0 0","lineEnd":"0 0 0","label":"rgb(0, 0, 0)"}
+part unforced, red {"middle":"255 0 0","aboveLine":"255 0 0","line":"0 0 0","lineEnd":"0 0 0","label":"rgb(68, 72, 61)"}
+container color transparent on Highlight {"middle":"55 51 109","aboveLine":"55 51 109","line":"0 0 0","lineEnd":"0 0 0","label":"rgb(0, 0, 0)"}
+host unforced {"middle":"249 250 239","aboveLine":"249 250 239","line":"0 0 0","lineEnd":"0 0 0","label":"rgb(68, 72, 61)"}
+padding-inline-start: 52px {"middle":"W","aboveLine":"W","line":"W","lineEnd":"0 0 0","label":"rgb(0, 0, 0)"}
+### B firefox: Tests  37 passed | 243 skipped (280)
+none {"middle":"W","aboveLine":"W","line":"0 0 0","lineEnd":"0 0 0","label":"rgb(0, 0, 0)"}
+background: red {"middle":"W","aboveLine":"W","line":"0 0 0","lineEnd":"0 0 0","label":"rgb(0, 0, 0)"}
+background: transparent {"middle":"W","aboveLine":"W","line":"0 0 0","lineEnd":"0 0 0","label":"rgb(0, 0, 0)"}
+background-size: auto {"middle":"W","aboveLine":"W","line":"0 0 0","lineEnd":"0 0 0","label":"rgb(0, 0, 0)"}
+background-color: Highlight {"middle":"51 153 255","aboveLine":"51 153 255","line":"0 0 0","lineEnd":"0 0 0","label":"rgb(0, 0, 0)"}
+background: Highlight !important {"middle":"51 153 255","aboveLine":"51 153 255","line":"0 0 0","lineEnd":"0 0 0","label":"rgb(0, 0, 0)"}
+background-image: none {"middle":"W","aboveLine":"W","line":"0 0 0","lineEnd":"0 0 0","label":"rgb(0, 0, 0)"}
+border-block-end: 0 {"middle":"W","aboveLine":"W","line":"0 0 0","lineEnd":"0 0 0","label":"rgb(0, 0, 0)"}
+part unforced, red {"middle":"255 0 0","aboveLine":"255 0 0","line":"0 0 0","lineEnd":"0 0 0","label":"rgb(68, 72, 61)"}
+container color transparent on Highlight {"middle":"51 153 255","aboveLine":"51 153 255","line":"0 0 0","lineEnd":"0 0 0","label":"rgb(0, 0, 0)"}
+host unforced {"middle":"249 250 239","aboveLine":"249 250 239","line":"0 0 0","lineEnd":"0 0 0","label":"rgb(68, 72, 61)"}
+padding-inline-start: 52px {"middle":"W","aboveLine":"W","line":"W","lineEnd":"0 0 0","label":"rgb(0, 0, 0)"}
+
+## The site's code card on Get started, probes/recheck-card.ts.txt
+chromium none light {"card":[216,597,660],"bar":[12,0,592,48],"tab":47,"preTop":48,"image":"none","color":"rgba(0, 0, 0, 0)","size":"100% 1px","forced":false,"cardColor":"rgb(238, 239, 227)"}
+  last pixel selects the last of 4 tabs: true
+chromium none dark {"card":[216,597,660],"bar":[12,0,592,48],"tab":47,"preTop":48,"image":"none","color":"rgba(0, 0, 0, 0)","size":"100% 1px","forced":false,"cardColor":"rgb(30, 32, 26)"}
+  last pixel selects the last of 4 tabs: true
+chromium active light {"card":[216,597,660],"bar":[12,0,592,48],"tab":47,"preTop":48,"image":"linear-gradient(rgb(0, 0, 0) 0px, rgb(0, 0, 0) 0px)","color":"rgb(255, 255, 255)","size":"100% 1px","forced":true,"cardColor":"rgb(255, 255, 255)"}
+  last pixel selects the last of 4 tabs: true
+chromium active dark {"card":[216,597,660],"bar":[12,0,592,48],"tab":47,"preTop":48,"image":"linear-gradient(rgb(255, 255, 255) 0px, rgb(255, 255, 255) 0px)","color":"rgb(0, 0, 0)","size":"100% 1px","forced":true,"cardColor":"rgb(0, 0, 0)"}
+  last pixel selects the last of 4 tabs: true
+firefox none light {"card":[216,597,660],"bar":[12,0,592,48],"tab":47,"preTop":48,"image":"none","color":"rgba(0, 0, 0, 0)","size":"100% 1px","forced":false,"cardColor":"rgb(238, 239, 227)"}
+  last pixel selects the last of 4 tabs: true
+firefox none dark {"card":[216,597,660],"bar":[12,0,592,48],"tab":47,"preTop":48,"image":"none","color":"rgba(0, 0, 0, 0)","size":"100% 1px","forced":false,"cardColor":"rgb(30, 32, 26)"}
+  last pixel selects the last of 4 tabs: true
+firefox active light {"card":[216,597,660],"bar":[12,0,592,48],"tab":47,"preTop":48,"image":"linear-gradient(rgb(0, 0, 0) 0px, rgb(0, 0, 0) 0px)","color":"rgb(255, 255, 255)","size":"100% 1px","forced":true,"cardColor":"rgb(255, 255, 255)"}
+  last pixel selects the last of 4 tabs: true
+firefox active dark {"card":[216,597,660],"bar":[12,0,592,48],"tab":47,"preTop":48,"image":"linear-gradient(rgb(0, 0, 0) 0px, rgb(0, 0, 0) 0px)","color":"rgb(255, 255, 255)","size":"100% 1px","forced":true,"cardColor":"rgb(255, 255, 255)"}
+  last pixel selects the last of 4 tabs: true
+webkit none light {"card":[216,597,660],"bar":[12,0,592,48],"tab":47,"preTop":48,"image":"none","color":"rgba(0, 0, 0, 0)","size":"100% 1px","forced":false,"cardColor":"rgb(238, 239, 227)"}
+  last pixel selects the last of 4 tabs: true
+webkit none dark {"card":[216,597,660],"bar":[12,0,592,48],"tab":47,"preTop":48,"image":"none","color":"rgba(0, 0, 0, 0)","size":"100% 1px","forced":false,"cardColor":"rgb(30, 32, 26)"}
+  last pixel selects the last of 4 tabs: true

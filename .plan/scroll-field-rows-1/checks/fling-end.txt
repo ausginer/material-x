@@ -1,0 +1,42 @@
+# The fling's row of #1277 r3, 2026-12-31, in Playwright's headless Chromium, on 12 cores that other sessions share.
+# NEW is the row of aaeed2798, read before a comment was added to it, and OLD the row of 99a70c674.
+# "load" is the 1-minute average after the run.
+# The changes are those of .plan/reviews/scroll-field-rows-1/checks/changes.txt. Each was made alone and undone after its run.
+# FLING, NEW: where the first `scrollend` found the field, the field's number at rest, and whether the field had called `scrollTo` before.
+# FLING, OLD: where the plain container's fling ended, and the field's number at rest.
+
+## Each change, one run
+unmutated | NEW | load 5.59 | Tests  1 passed | 86 skipped (87)
+property 2, the browser snaps | NEW | load 5.55 | Tests  1 failed | 86 skipped (87)
+   FLING 1008.00 1008 false
+   AssertionError: expected 1008 to be greater than 1030
+property 3, one number farther | NEW | load 5.50 | Tests  1 failed | 86 skipped (87)
+   FLING 1045.58 1047 false
+   AssertionError: expected 1047 to be 1046 // Object.is equality
+property 4, CUT<2 | NEW | load 5.46 | Tests  1 failed | 86 skipped (87)
+   FLING 1031.48 1043 true
+   AssertionError: expected true to be false // Object.is equality
+property 4, CUT<1 | NEW | load 4.85 | Tests  1 failed | 86 skipped (87)
+   FLING 1039.27 1045 true
+   AssertionError: expected true to be false // Object.is equality
+
+## 20 flings in one run, "rate" by Emulation.setCPUThrottlingRate, in the order of the runs
+OLD x20 rate 6 | load 6.52 | Tests 20 passed | 86 skipped (106)
+   1045.58 1046, 1045.58 1046, 1045.58 1046, 1045.58 1046, 1045.58 1046, 1045.58 1046, 1045.58 1046, 1045.58 1046, 1045.58 1046, 1045.58 1046, 1045.58 1046, 1045.58 1046, 1045.58 1046, 1045.58 1046, 1045.58 1046, 1045.58 1046, 1045.58 1046, 1045.58 1046, 1045.58 1046, 1045.58 1046
+OLD x20 rate 12 | load 12.33 | Tests 20 passed | 86 skipped (106)
+   1045.58 1046, 1045.58 1046, 1045.58 1046, 1045.58 1046, 1045.58 1046, 1045.58 1046, 1045.58 1046, 1045.58 1046, 1045.58 1046, 1045.58 1046, 1045.58 1046, 1045.58 1046, 1045.58 1046, 1045.58 1046, 1045.58 1046, 1045.58 1046, 1045.58 1046, 1045.58 1046, 1045.58 1046, 1045.58 1046
+OLD x20 rate 20 | load 6.52 | Tests 2 failed | 18 passed | 86 skipped (106)
+   1045.58 1046, 1045.58 1046, 1044.62 1046, 1045.58 1046, 1045.58 1046, 1045.58 1046, 1045.58 1046, 1045.58 1046, 1045.58 1046, 1045.58 1046, 1045.58 1046, 1045.58 1046, 1045.58 1046, 1045.58 1046, 1043.65 1046, 1045.58 1046, 1045.58 1046, 1045.58 1046, 1045.58 1046, 1045.58 1046
+   AssertionError: expected 1046 to be 1045 // Object.is equality
+   AssertionError: expected 1046 to be 1044 // Object.is equality
+NEW x20 rate 20 | load 6.01 | Tests 20 passed | 86 skipped (106)
+   1045.58 1046 false, 1045.58 1046 false, 1045.58 1046 false, 1045.58 1046 false, 1045.58 1046 false, 1045.58 1046 false, 1045.58 1046 false, 1045.58 1046 false, 1045.58 1046 false, 1045.58 1046 false, 1045.58 1046 false, 1045.58 1046 false, 1045.58 1046 false, 1045.58 1046 false, 1045.58 1046 false, 1045.58 1046 false, 1045.58 1046 false, 1045.58 1046 false, 1045.58 1046 false, 1045.58 1046 false
+NEW x20 rate 20 | load 4.99 | Tests 20 passed | 86 skipped (106)
+   1045.58 1046 false, 1045.58 1046 false, 1045.58 1046 false, 1045.58 1046 false, 1045.58 1046 false, 1045.58 1046 false, 1045.58 1046 false, 1045.58 1046 false, 1045.58 1046 false, 1045.58 1046 false, 1045.58 1046 false, 1045.58 1046 false, 1045.58 1046 false, 1045.58 1046 false, 1045.58 1046 false, 1045.58 1046 false, 1045.58 1046 false, 1045.58 1046 false, 1045.58 1046 false, 1045.58 1046 false
+OLD x20 rate 20 | load 7.72 | Tests 20 passed | 86 skipped (106)
+   1045.58 1046, 1045.58 1046, 1045.58 1046, 1045.58 1046, 1045.58 1046, 1045.58 1046, 1045.58 1046, 1045.58 1046, 1045.58 1046, 1045.58 1046, 1045.58 1046, 1045.58 1046, 1045.58 1046, 1045.58 1046, 1045.58 1046, 1045.58 1046, 1045.58 1046, 1045.58 1046, 1045.58 1046, 1045.58 1046
+NEW x20 rate 20 | load 5.25 | Tests 20 passed | 86 skipped (106)
+   1045.58 1046 false, 1045.58 1046 false, 1045.58 1046 false, 1045.58 1046 false, 1045.58 1046 false, 1045.58 1046 false, 1045.58 1046 false, 1045.58 1046 false, 1045.58 1046 false, 1045.58 1046 false, 1045.58 1046 false, 1045.58 1046 false, 1045.58 1046 false, 1045.58 1046 false, 1045.58 1046 false, 1045.58 1046 false, 1045.58 1046 false, 1045.58 1046 false, 1045.58 1046 false, 1045.58 1046 false
+
+## The file whole, unmutated, at aaeed2798
+load 4.31 | Tests 87 passed (87)

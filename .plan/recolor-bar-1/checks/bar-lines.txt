@@ -1,0 +1,93 @@
+SITE_ENGINE=<engine> node .plan/recolor-bar-1/probes/bar-lines.ts <before> <after>, 2026-12-30.
+Before: the site built at cef71505a. After: the same with this unit's home.styles.css.
+The widths of the lines are read at each 1px from 320 to 1440px. A slash ends a line of the bar.
+
+chromium light 320px: the same pixels
+chromium light 360px: the same pixels
+chromium light 370px: the same pixels
+chromium light 440px: the same pixels
+chromium light 490px: the same pixels
+chromium light 494px: the same pixels
+chromium light 495px: other pixels
+chromium light 499px: other pixels
+chromium light 1200px: the same pixels
+chromium light 1280px: the same pixels
+chromium light 1440px: the same pixels
+chromium dark 320px: the same pixels
+chromium dark 360px: the same pixels
+chromium dark 370px: the same pixels
+chromium dark 440px: the same pixels
+chromium dark 490px: the same pixels
+chromium dark 494px: the same pixels
+chromium dark 495px: other pixels
+chromium dark 499px: other pixels
+chromium dark 1200px: the same pixels
+chromium dark 1280px: the same pixels
+chromium dark 1440px: the same pixels
+chromium 320px: label / seeds / variants / dark / text | overflow false
+chromium 369px: label / seeds / variants / dark text | overflow false
+chromium 472px: label / seeds / variants dark / text | overflow false
+chromium 705px: label / seeds variants / dark text | overflow false
+chromium 824px: label / seeds variants dark / text | overflow false
+chromium 1026px: label / seeds variants dark text | overflow false
+chromium 1200px: label seeds variants dark text | overflow false
+
+firefox light 320px: the same pixels
+firefox light 360px: the same pixels
+firefox light 370px: the same pixels
+firefox light 440px: the same pixels
+firefox light 490px: the same pixels
+firefox light 494px: the same pixels
+firefox light 495px: other pixels
+firefox light 499px: other pixels
+firefox light 1200px: the same pixels
+firefox light 1280px: the same pixels
+firefox light 1440px: the same pixels
+firefox dark 320px: the same pixels
+firefox dark 360px: the same pixels
+firefox dark 370px: the same pixels
+firefox dark 440px: the same pixels
+firefox dark 490px: the same pixels
+firefox dark 494px: the same pixels
+firefox dark 495px: other pixels
+firefox dark 499px: other pixels
+firefox dark 1200px: the same pixels
+firefox dark 1280px: the same pixels
+firefox dark 1440px: the same pixels
+firefox 320px: label / seeds / variants / dark / text | overflow false
+firefox 369px: label / seeds / variants / dark text | overflow false
+firefox 472px: label / seeds / variants dark / text | overflow false
+firefox 705px: label / seeds variants / dark text | overflow false
+firefox 824px: label / seeds variants dark / text | overflow false
+firefox 1026px: label / seeds variants dark text | overflow false
+firefox 1200px: label seeds variants dark text | overflow false
+
+webkit light 320px: the same pixels
+webkit light 360px: the same pixels
+webkit light 370px: the same pixels
+webkit light 440px: the same pixels
+webkit light 490px: the same pixels
+webkit light 494px: the same pixels
+webkit light 495px: other pixels
+webkit light 499px: other pixels
+webkit light 1200px: the same pixels
+webkit light 1280px: the same pixels
+webkit light 1440px: the same pixels
+webkit dark 320px: the same pixels
+webkit dark 360px: the same pixels
+webkit dark 370px: the same pixels
+webkit dark 440px: the same pixels
+webkit dark 490px: the same pixels
+webkit dark 494px: the same pixels
+webkit dark 495px: other pixels
+webkit dark 499px: other pixels
+webkit dark 1200px: the same pixels
+webkit dark 1280px: the same pixels
+webkit dark 1440px: the same pixels
+webkit 320px: label / seeds / variants / dark / text | overflow false
+webkit 369px: label / seeds / variants / dark text | overflow false
+webkit 472px: label / seeds / variants dark / text | overflow false
+webkit 705px: label / seeds variants / dark text | overflow false
+webkit 824px: label / seeds variants dark / text | overflow false
+webkit 1026px: label / seeds variants dark text | overflow false
+webkit 1200px: label seeds variants dark text | overflow false

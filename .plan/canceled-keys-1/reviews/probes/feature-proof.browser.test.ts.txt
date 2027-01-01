@@ -1,0 +1,89 @@
+// Feature-proof probe of #1310 to #1313 at d6d3c7089. It asserts nothing.
+import { it } from 'vitest';
+import { cdp, commands, server, userEvent } from 'vitest/browser';
+import '../src/button-group/button-group.ts';
+import '../src/button/button.ts';
+import '../src/button/icon-button.ts';
+import '../src/button/switch-button.ts';
+import '../src/button/split-button.ts';
+import '../src/carousel/carousel.ts';
+import '../src/carousel/carousel-button-item.ts';
+import '../src/list/list.ts';
+import '../src/list/list-button-item.ts';
+import '../src/dialog/dialog.ts';
+import '../src/select/select.ts';
+import '../src/snackbar/snackbar.ts';
+import '../src/switch/switch.ts';
+import { nextFrame, settleAnimations } from './browser.ts';
+
+const out = (n: string, v: unknown) => console.log('PROBE|' + server.browser + '|' + n + '|' + JSON.stringify(v));
+const task = async (ms = 0) => { await new Promise((r) => { setTimeout(r, ms); }); };
+const $ = (s: string): any => document.querySelector(s);
+const put = async (html: string) => { document.body.innerHTML = html; await nextFrame(); await task(40); };
+const cancel = (el: EventTarget, capture: boolean, type = 'keydown') => { el.addEventListener(type, (e) => e.preventDefault(), { capture }); };
+const deep = (r: any): any[] => [r, ...[...(r.shadowRoot?.querySelectorAll('*') ?? [])].flatMap(deep)];
+const press = (el: Element) => Math.max(...deep(el).map((e) => Number(getComputedStyle(e).getPropertyValue('--_press')) || 0));
+
+// 1: a snackbar in a modal dialog.
+for (const box of ['dialog', 'mx-dialog']) for (const place of ['none', 'action', 'snackbar capture', 'document capture']) it('1 ' + box + place, async () => {
+  await put('<' + box + ' id="d"><p>text</p><button id="other">x</button><mx-snackbar id="n">Saved<mx-button id="act" slot="action" color="text">Undo</mx-button></mx-snackbar></' + box + '>');
+  const d = $('#d'); d.showModal(); await task(400); const n = $('#n'); n.show(); await task(60); $('#act').focus();
+  const stop = new AbortController();
+  if (place !== 'none') (place === 'action' ? $('#act') : place.startsWith('snack') ? n : document).addEventListener('keydown', (e: Event) => e.preventDefault(), { capture: place !== 'action', signal: stop.signal });
+  await userEvent.keyboard('{Escape}'); await task(500); stop.abort();
+  const inner = box === 'dialog' ? d : d.shadowRoot.querySelector('dialog');
+  out('1 snackbar in ' + box + ', Escape canceled: ' + place, { snackbar: n.open, dialog: inner.open, focus: document.activeElement!.id });
+  if (inner.open) d.close();
+});
+
+// 2: the controls of usePress without a row.
+const CONTROLS: Record<string, string> = {
+  'mx-icon-button': '<mx-icon-button id="c" aria-label="a">+</mx-icon-button>',
+  'mx-switch-button': '<mx-switch-button id="c">b</mx-switch-button>',
+  'mx-split-button': '<mx-split-button id="c">b</mx-split-button>',
+  'mx-carousel-button-item': '<mx-carousel style="height:200px"><mx-carousel-button-item id="c" aria-label="b"><div style="width:100px;height:100px"></div></mx-carousel-button-item><mx-carousel-button-item aria-label="d"></mx-carousel-button-item></mx-carousel>',
+  'mx-button in a group': '<mx-button-group id="g"><mx-button>One</mx-button><mx-button id="c">Two</mx-button><mx-button>Three</mx-button></mx-button-group>',
+};
+for (const [name, html] of Object.entries(CONTROLS)) for (const mode of ['none', 'bubbling', 'capture']) it('2 ' + name + mode, async () => {
+  await put(html); const c = $('#c'); let clicks = 0; c.addEventListener('click', () => { clicks += 1; }); c.focus(); await settleAnimations(document.body);
+  const widths = () => [...document.querySelectorAll('mx-button')].map((b) => Math.round(b.shadowRoot!.querySelector('.host')!.getBoundingClientRect().width * 10) / 10);
+  const before = widths(); if (mode !== 'none') cancel(c, mode === 'capture');
+  let peak = 0; let on = true; const sample = () => { peak = Math.max(peak, press(c)); if (on) requestAnimationFrame(sample); }; requestAnimationFrame(sample);
+  await userEvent.keyboard('{Space>}'); await task(900); on = false; const held = press(c); const during = widths(); await userEvent.keyboard('{/Space}'); await task(60);
+  out('2 ' + name + ', Space held, canceled: ' + mode, { held, peak: Math.round(peak * 1000) / 1000, clicks, before, during });
+});
+
+// 3: a canceled Space while the pointer holds the button.
+it('3', async () => {
+  await put('<mx-button id="c">Label</mx-button>'); const c = $('#c'); cancel(c, false); c.focus(); const b = c.shadowRoot.querySelector('.host').getBoundingClientRect();
+  await commands.pointerPress(b.left + b.width / 2, b.top + b.height / 2); await userEvent.keyboard('{Space>}'); await task(900); const held = press(c);
+  await userEvent.keyboard('{/Space}'); await task(50); const after = press(c); await commands.pointerRelease(); await task(900);
+  out('3 pointer holds, canceled Space', { held, afterKeyup: after, afterRelease: press(c) });
+});
+
+// 4: the select's keys that the contract didn't read.
+for (const key of ['{PageDown}', '{PageUp}', '{Alt>}{ArrowDown}{/Alt}', '{Alt>}{ArrowUp}{/Alt}', '{Home}', '{Shift>}{Tab}{/Shift}', '{Escape}']) for (const open of [false, true]) for (const canceled of [false, true]) it('4 ' + key + open + canceled, async () => {
+  await put('<button>a</button><mx-select id="s" style="width:200px" value="Banana">' + ['Apple', 'Banana', 'Cherry', 'Date'].map((l) => '<mx-option value="' + l + '">' + l + '</mx-option>').join('') + '</mx-select><button>z</button>');
+  const s = $('#s'); let changes = 0; s.addEventListener('change', () => { changes += 1; }); s.focus(); if (open) { await userEvent.keyboard('{Enter}'); await task(60); }
+  if (canceled) cancel(s, true); await userEvent.keyboard(key); await task(80);
+  out('4 select ' + (open ? 'open' : 'closed') + ', ' + key + ', canceled: ' + canceled, { open: s.shadowRoot.querySelector('[part=menu]').matches(':popover-open'), active: [...s.querySelectorAll('mx-option')].find((o: any) => o.matches(':state(active)'))?.textContent ?? null, changes, focus: document.activeElement!.id });
+});
+
+// 5: real keys behind a busy main thread, on mx-button itself. The page cancels the first Space alone.
+if (server.browser === 'chromium') for (let run = 1; run < 4; run++) it('5 ' + run, async () => {
+  await put('<mx-button id="c">Label</mx-button>'); const c = $('#c'); c.focus(); const log: string[] = []; const t0 = performance.now();
+  c.addEventListener('keydown', (e: KeyboardEvent) => { log.push('down@' + Math.round(performance.now() - t0)); e.preventDefault(); setTimeout(() => log.push('task')); }, { once: true });
+  c.addEventListener('keydown', () => { log.push('d'); }); c.addEventListener('keyup', () => { log.push('up'); });
+  const key = (type: string) => (cdp() as any).send('Input.dispatchKeyEvent', { type, key: ' ', code: 'Space', windowsVirtualKeyCode: 32, text: type === 'keyDown' ? ' ' : undefined });
+  const all = Promise.all([key('keyDown'), key('keyUp'), key('keyDown')]);
+  await task(5); const end = performance.now() + 500; while (performance.now() < end);
+  await all; await task(900); out('5 busy, run ' + run, { log: log.join(' '), held: press(c) }); await key('keyUp');
+});
+
+// 6: a switch, its handle and a canceled keyup.
+for (const type of ['none', 'keydown', 'keyup']) it('6 ' + type, async () => {
+  await put('<mx-switch id="c" aria-label="c"></mx-switch>'); const c = $('#c'); const seen: string[] = []; for (const t of ['click', 'input', 'change']) c.addEventListener(t, () => { seen.push(t); }); if (type !== 'none') cancel(c, true, type);
+  const w = () => press(c); c.focus(); const rest = w();
+  await userEvent.keyboard('{Space>}'); await task(900); const held = w(); const state = c.matches(':state(pressed)'); await userEvent.keyboard('{/Space}'); await task(900);
+  out('6 switch, Space canceled: ' + type, { rest, held, state, after: w(), stateAfter: c.matches(':state(pressed)'), seen: seen.join() });
+});

@@ -2,7 +2,8 @@
  * Each component's one status (`repo:RD-169` property 5), which the Roadmap
  * page draws and the Components page and Home read, with its category
  * (`repo:RD-258`). The components are those of the spec copy's _Components_
- * page whose page the copy holds (`repo:RD-272`), and an element is declared
+ * page whose page the copy holds (`repo:RD-272`), and the copy's other
+ * component pages that have a category (`repo:RD-262`). An element is declared
  * when material-x's build declares it in its custom elements manifest.
  *
  * `SITE_COMPONENT_CATEGORIES` names the module that exports the categories as
@@ -16,7 +17,11 @@ import { readFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { readRoadmap, type Roadmap } from '../roadmap/roadmap.ts';
-import { readSpecCopy, type CopyComponent } from '../spec/copy.ts';
+import {
+  readSpecCopy,
+  type CopyComponent,
+  type SpecCopy,
+} from '../spec/copy.ts';
 import { checkAddresses } from './addresses.ts';
 import {
   CATEGORIES,
@@ -38,7 +43,9 @@ export const STATUS_LABELS: Readonly<Record<ComponentStatus, string>> = {
   'not-started': 'not started',
 };
 
-export type ComponentState = CopyComponent &
+type SiteComponent = Omit<CopyComponent, 'sentence'>;
+
+export type ComponentState = SiteComponent &
   Readonly<{
     category: Category;
     status: ComponentStatus;
@@ -103,6 +110,29 @@ export function checkMapping(
 }
 
 /**
+ * The components of the site: those of the copy's _Components_ page whose page
+ * the copy holds, and each other page that the copy holds under `components/`
+ * and that `categories` names.
+ */
+function readSiteComponents(
+  { components, pages }: Pick<SpecCopy, 'components' | 'pages'>,
+  categories: Readonly<Record<string, Category>>,
+): SiteComponent[] {
+  const listed = new Set(components.map(({ address }) => address));
+  const others = pages.filter(
+    ({ address }) =>
+      address.startsWith('components/') &&
+      address in categories &&
+      !listed.has(address),
+  );
+
+  return [
+    ...components,
+    ...others.map(({ title, address }) => ({ title, address })),
+  ];
+}
+
+/**
  * Gives each component its status: available when the manifest declares one
  * of its elements, otherwise in progress or planned when an entry in _Now_
  * or _Next_ names its page, otherwise not started. The components are in the
@@ -112,12 +142,13 @@ export function checkMapping(
  * an entry for an address that is no component.
  */
 export function readStatuses(
-  components: readonly CopyComponent[],
+  copy: Pick<SpecCopy, 'components' | 'pages'>,
   { columns }: Roadmap,
   declared: ReadonlySet<string>,
   mapping: Readonly<Record<string, readonly string[]>> = COMPONENT_ELEMENTS,
   categories: Readonly<Record<string, Category>> = COMPONENT_CATEGORIES,
 ): ComponentState[] {
+  const components = readSiteComponents(copy, categories);
   const addresses = components.map(({ address }) => address);
 
   checkMapping(mapping, declared, addresses);
@@ -183,9 +214,9 @@ export function readComponentStates(): Promise<readonly ComponentState[]> {
     ) as Promise<{
       COMPONENT_ELEMENTS: Readonly<Record<string, readonly string[]>>;
     }>,
-  ]).then(([{ components }, roadmap, declared, categories, mapping]) =>
+  ]).then(([copy, roadmap, declared, categories, mapping]) =>
     readStatuses(
-      components,
+      copy,
       roadmap,
       declared,
       mapping.COMPONENT_ELEMENTS,

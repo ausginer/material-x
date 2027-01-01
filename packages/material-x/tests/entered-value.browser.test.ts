@@ -1,5 +1,5 @@
 /**
- * A prerendered text field or slider keeps the value that the user entered in
+ * A prerendered text field, slider or scroll field keeps the value that the user entered in
  * it before its definition ran, as if the user had entered it after the
  * upgrade, with no event, and an unedited one upgrades from its `value`
  * attribute (#778). Each element is prerendered in a frame of the row's own,
@@ -7,6 +7,7 @@
  */
 import { describe, expect, it } from 'vitest';
 import { userEvent } from 'vitest/browser';
+import '../src/scroll-field/scroll-field.ts';
 import '../src/slider/slider.ts';
 import '../src/text-field/multiline-text-field.ts';
 import '../src/text-field/text-field.ts';
@@ -24,6 +25,10 @@ const MODULES = {
     .href,
   'mx-multiline-text-field': new URL(
     '../src/text-field/multiline-text-field.ts',
+    import.meta.url,
+  ).href,
+  'mx-scroll-field': new URL(
+    '../src/scroll-field/scroll-field.ts',
     import.meta.url,
   ).href,
   'mx-slider': new URL('../src/slider/slider.ts', import.meta.url).href,
@@ -118,15 +123,42 @@ const ENTERED_CASES: readonly EnteredCase[] = [
     initial: 30,
     later: '70',
   },
+  {
+    tag: 'mx-scroll-field',
+    attributes: '',
+    keys: '{ArrowRight}{ArrowRight}',
+    entered: 2,
+    initial: 0,
+    later: '70',
+  },
+  {
+    tag: 'mx-scroll-field',
+    attributes: 'value="30"',
+    keys: '{ArrowRight}{ArrowRight}',
+    entered: 32,
+    initial: 30,
+    later: '70',
+  },
 ];
 
-/** Whether the element draws `value`: a field's populated state, a handle. */
+/**
+ * Whether the element draws `value`: a field's populated state, a handle, the
+ * chosen number.
+ */
 function draws(element: Element, value: unknown): boolean {
   if (element.localName === 'mx-slider') {
     return (
       element
         .shadowRoot!.querySelector<HTMLElement>('.track')!
         .style.getPropertyValue('--_fraction') === String(Number(value) / 100)
+    );
+  }
+
+  if (element.localName === 'mx-scroll-field') {
+    return (
+      element.shadowRoot!.querySelector<HTMLElement>('.chosen')!.dataset[
+        'text'
+      ] === String(value)
     );
   }
 
@@ -146,6 +178,8 @@ describe.each(ENTERED_CASES)(
 
     it('should be its value, its form value and what it draws after the upgrade, with no event', async () => {
       const { element, form, window } = await enterAndUpgrade();
+      // A scroll field draws once the frame has given it its size.
+      await nextFrame();
       await nextFrame();
 
       expect({
@@ -189,6 +223,25 @@ describe.each(ENTERED_CASES)(
     });
   },
 );
+
+describe('a prerendered typed scroll field', () => {
+  it.each([
+    ['a number', '45', 45],
+    ['the start of no number', '451', 72],
+  ])('should keep %s that was typed', async (_, keys, expected) => {
+    const prerendered = await prerender(
+      'mx-scroll-field',
+      'mode=input value=72',
+    );
+    const text =
+      prerendered.element.shadowRoot!.querySelector<HTMLInputElement>('.text')!;
+    text.select();
+    await userEvent.keyboard(keys);
+    upgrade(prerendered);
+
+    expect(prerendered.element.value).toBe(expected);
+  });
+});
 
 describe('a prerendered text field emptied before its upgrade (#778)', () => {
   it('should stay empty after the upgrade', async () => {
@@ -269,7 +322,9 @@ describe.each(Object.keys(MODULES) as Tag[])(
       element.setAttribute('value', '60');
 
       expect([atUpgrade, element.value]).toEqual(
-        tag === 'mx-slider' ? [40, 60] : ['40', '60'],
+        tag === 'mx-slider' || tag === 'mx-scroll-field'
+          ? [40, 60]
+          : ['40', '60'],
       );
     });
   },

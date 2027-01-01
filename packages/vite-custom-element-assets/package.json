@@ -4,9 +4,9 @@
   "private": true,
   "description": "Private Vite plugins for custom-element CSS and HTML assets",
   "files": [
-    "index.js",
-    "index.js.map",
-    "index.d.ts",
+    "*.js",
+    "*.js.map",
+    "*.d.ts",
     "css"
   ],
   "type": "module",

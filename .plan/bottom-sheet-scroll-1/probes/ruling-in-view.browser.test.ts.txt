@@ -1,0 +1,89 @@
+/**
+ * Probe of the architect's ruling on #1244's feature proof: which boxes a sheet scrolls into view.
+ *
+ * Copy it to packages/material-x/tests/bottom-sheet/zz-ruling.browser.test.ts, at 31c3ea436. Every case "fails"
+ * with its reading. Run it in packages/material-x, once for each engine:
+ *
+ * MX_TEST_ENGINES=webkit aube exec vitest run -c vitest.config.ts --reporter=json tests/bottom-sheet/zz-ruling.browser.test.ts
+ *
+ * "head" is the source as it is, which scrolls the slotted element. "inner" also scrolls the innermost focused
+ * element alone, and "path" each element from the slotted one to the innermost focused one, both in the task of
+ * the opening. "inner" starts from the content's start, as if the slotted element hadn't been scrolled.
+ */
+import { afterEach, it } from 'vitest';
+import { page } from 'vitest/browser';
+import '../../src/bottom-sheet/bottom-sheet.ts';
+import '../../src/side-sheet/side-sheet.ts';
+import '../../src/text-field/text-field.ts';
+import '../../src/search/search-bar.ts';
+import '../../src/button/button.ts';
+import '../../src/button/split-button.ts';
+import '../../src/chip/filter-chip.ts';
+import '../../src/fab/fab.ts';
+const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
+afterEach(() => { document.body.replaceChildren(); window.scrollTo(0, 0); });
+const say = (s: string) => { const e = new Error(s); e.stack = s; throw e; };
+const near = { block: 'nearest', inline: 'nearest' } as const;
+const spy = new WeakMap<Element, ShadowRoot>();
+function define(name: string, mode: 'open' | 'closed', display: string, html: string) {
+  customElements.define(name, class extends HTMLElement { constructor() { super(); const r = this.attachShadow({ mode, delegatesFocus: true }); r.innerHTML = '<style>:host{display:' + display + '}</style>' + html; spy.set(this, r); } });
+}
+const TALL = '<div style="height:900px">Terms</div>%<div style="height:300px"></div>';
+define('zz-open', 'open', 'block', TALL.replace('%', '<button>Accept</button>'));
+define('zz-nested', 'open', 'block', TALL.replace('%', '<mx-button>Accept</mx-button>'));
+define('zz-closed', 'closed', 'block', TALL.replace('%', '<button>Accept</button>'));
+define('zz-closed-nobox', 'closed', 'contents', '<button>Accept</button>');
+// The page's own repair for a closed tree: the element scrolls to its control when it gets the focus.
+for (const [name, base] of [['zz-closed-own', 'zz-closed'], ['zz-closed-nobox-own', 'zz-closed-nobox']] as const) customElements.define(name, class extends (customElements.get(base) as any) { constructor() { super(); const r = spy.get(this as any)!; r.addEventListener('focusin', (e) => (e.target as Element).scrollIntoView(near)); } } as any);
+define('zz-field', 'open', 'block', TALL.replace('%', '<input value="abcdef">'));
+const GAP = '<div style="height:1200px">text</div>';
+const deep = (html: string) => GAP + html + GAP;
+const C: Record<string, string> = {
+  'deep <button>': deep('<button id="x">Accept</button>'),
+  'deep mx-button': deep('<mx-button id="x">Accept</mx-button>'),
+  'deep mx-split-button': deep('<mx-split-button id="x">Accept</mx-split-button>'),
+  'deep mx-filter-chip': deep('<mx-filter-chip id="x">Accept</mx-filter-chip>'),
+  'deep mx-fab': deep('<mx-fab id="x" aria-label="A">A</mx-fab>'),
+  'deep mx-text-field, selected': deep('<mx-text-field id="x" value="abcdef"></mx-text-field>'),
+  'top mx-text-field, selected': '<mx-text-field id="x" value="abcdef"></mx-text-field>',
+  'deep mx-search-bar': deep('<mx-search-bar id="x">Search</mx-search-bar>'),
+  'mx-button in view, 150px down': '<div style="height:150px">text</div><mx-button id="x">Accept</mx-button>' + GAP,
+  'page element, tall': '<zz-open id="x"></zz-open>',
+  'page element, tall, with an mx-button': '<zz-nested id="x"></zz-nested>',
+  'page element, tall, with an <input value>': '<zz-field id="x"></zz-field>',
+  'page element, tall, closed tree': '<zz-closed id="x"></zz-closed>',
+  'page element, tall, closed tree, scrolls itself': '<zz-closed-own id="x"></zz-closed-own>',
+  'deep page element, closed tree, no box, scrolls itself': deep('<zz-closed-nobox-own id="x"></zz-closed-nobox-own>'),
+  'deep page element, closed tree, no box': deep('<zz-closed-nobox id="x"></zz-closed-nobox>'),
+};
+const root = (e: Element) => e.shadowRoot ?? spy.get(e);
+const innermost = () => { let a = document.activeElement!; while (root(a)?.activeElement) a = root(a)!.activeElement!; return a; };
+async function read(way: string, tag: string, m: string, html: string) {
+  await page.viewport(1000, 600);
+  document.body.style.margin = '0';
+  document.body.innerHTML = '<div style="inline-size:3000px;block-size:3000px"></div><' + tag + '>' + html + '</' + tag + '>';
+  await wait(60);
+  const h = document.querySelector(tag) as any; const x = h.querySelector('#x') as any;
+  const field = x.shadowRoot?.querySelector('input'); field?.setSelectionRange(1, 3);
+  window.scrollTo(0, 0); await wait(60);
+  const c = h.shadowRoot.querySelector('.content') as HTMLElement;
+  h[m]();
+  if (way === 'inner') { c.scrollTop = 0; let e = document.activeElement!; while (e.shadowRoot?.activeElement) e = e.shadowRoot.activeElement; e.scrollIntoView(near); }
+  if (way === 'path') { for (let e: Element | null | undefined = document.activeElement; e; e = e.shadowRoot?.activeElement) e.scrollIntoView(near); }
+  await wait(1300);
+  const v = c.getBoundingClientRect(); const f = innermost(); const b = f.getBoundingClientRect(); const s = x.getBoundingClientRect();
+  const seen = b.top >= v.top - 1 && b.bottom <= v.bottom + 1 ? 'IN VIEW' : 'OUT OF VIEW';
+  const moved = [...h.shadowRoot.querySelectorAll('.layer, .host')].map((e: any) => e.scrollLeft + ',' + e.scrollTop).join('/');
+  return way + ' ' + m + ': page ' + Math.round(scrollX) + ',' + Math.round(scrollY) + ', focus ' + (document.activeElement === x) + ' on ' + f.localName + ' ' + seen + ' (' + Math.round(b.top) + '..' + Math.round(b.bottom) + ' in ' + Math.round(v.top) + '..' + Math.round(v.bottom) + '), slotted ' + Math.round(s.top) + '..' + Math.round(s.bottom) + ', content ' + Math.round(c.scrollTop) + ', layer/host ' + moved;
+}
+for (const [k, html] of Object.entries(C)) for (const [tag, ms] of [['mx-bottom-sheet', ['show', 'showModal']], ['mx-side-sheet', ['showModal']]] as const) it(tag + ' | ' + k, async () => { const out: string[] = []; for (const w of ['head', 'inner', 'path']) for (const m of ms) out.push(await read(w, tag, m, html)); say(out.join('\n    ')); }, 60000);
+// Property 4: the page's own two calls on a field in a slotted form.
+for (const f of ['<input id="x" value="abcdef">', '<mx-text-field id="x" value="abcdef"></mx-text-field>']) for (const plain of [true, false]) it('page focuses ' + f.split(' ')[0] + '> in a form | ' + (plain ? 'focus()' : 'the snippet'), async () => {
+  await page.viewport(1000, 600);
+  document.body.innerHTML = '<div style="block-size:3000px"></div><mx-bottom-sheet><form>' + deep(f) + '</form></mx-bottom-sheet>';
+  await wait(60); const h = document.querySelector('mx-bottom-sheet') as any; const x = h.querySelector('#x') as any;
+  (x.shadowRoot?.querySelector('input') ?? x).setSelectionRange(1, 3); h.showModal();
+  if (plain) x.focus(); else { x.focus({ preventScroll: true }); x.scrollIntoView({ block: 'nearest' }); }
+  await wait(1300); const v = h.shadowRoot.querySelector('.content').getBoundingClientRect(); const i = innermost(); const b = i.getBoundingClientRect();
+  say('page ' + Math.round(scrollY) + ', focus on ' + i.localName + ' ' + Math.round(b.top) + '..' + Math.round(b.bottom) + ' in ' + Math.round(v.top) + '..' + Math.round(v.bottom));
+}, 60000);

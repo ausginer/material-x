@@ -17,11 +17,9 @@ import '../src/card/button-card.ts';
 import '../src/card/card.ts';
 import '../src/card/link-card.ts';
 import '../src/checkbox/checkbox.ts';
-import '../src/chip/assist-chip.ts';
 import '../src/chip/chip-set.ts';
 import '../src/chip/filter-chip.ts';
 import '../src/chip/input-chip.ts';
-import '../src/chip/suggestion-chip.ts';
 import '../src/dialog/dialog.ts';
 import '../src/side-sheet/side-sheet.ts';
 import '../src/snackbar/snackbar.ts';
@@ -53,7 +51,13 @@ import '../src/top-app-bar/top-app-bar.ts';
 import { afterEach, describe, expect, it, onTestFinished } from 'vitest';
 import { commands, userEvent } from 'vitest/browser';
 import type Checkbox from '../src/checkbox/checkbox.ts';
-import { nextFrame, setReducedMotion, settleAnimations } from './browser.ts';
+import {
+  nextFrame,
+  nextPaint,
+  setReducedMotion,
+  settleAnimations,
+  slotChanged,
+} from './browser.ts';
 import { partsOf, readFrames } from './fab-menu/fab-menu.fixtures.ts';
 
 /** The properties whose time is kept, by `repo:RD-148` property 3. */
@@ -543,17 +547,16 @@ const CASES: readonly Case[] = [
 ];
 
 /**
- * The chips, each hovered (`repo:RD-154` property 16): an elevated chip changes
- * its level, and an input chip, which is flat, its state layer.
+ * The chips, each hovered (`repo:RD-154` property 16): each changes its level
+ * and its state layer.
  */
 const CHIPS: readonly Case[] = [
-  ...['assist', 'filter', 'suggestion'].map((variant): Case => ({
-    name: `mx-${variant}-chip elevated, hovered`,
-    mount: () =>
-      mount(`<mx-${variant}-chip elevated>Label</mx-${variant}-chip>`),
+  {
+    name: 'mx-filter-chip elevated, hovered',
+    mount: () => mount('<mx-filter-chip elevated>Label</mx-filter-chip>'),
     act: hover,
     expects: '',
-  })),
+  },
   {
     name: 'mx-input-chip, hovered',
     mount: () =>
@@ -567,7 +570,7 @@ const CHIPS: readonly Case[] = [
     name: 'mx-chip-set, with an elevated chip hovered',
     mount: () =>
       mount(
-        '<mx-chip-set aria-label="Chips"><mx-assist-chip elevated>Label</mx-assist-chip></mx-chip-set>',
+        '<mx-chip-set aria-label="Chips"><mx-filter-chip elevated>Label</mx-filter-chip></mx-chip-set>',
       ),
     act: async (set) => {
       await hover(set.firstElementChild as HTMLElement);
@@ -786,6 +789,48 @@ const INTERACTIONS: readonly Interaction[] = [
     },
     target: firstItem,
     properties: ['--_level'],
+  },
+  // The chips' corners (`repo:RD-287` property 5).
+  {
+    name: 'presses a filter chip',
+    mount: () => mount('<mx-filter-chip>Label</mx-filter-chip>'),
+    act: press,
+    properties: ['--_press', 'border-top-left-radius'],
+  },
+  {
+    name: 'presses an input chip',
+    mount: () =>
+      mount(
+        '<mx-input-chip removelabel="Remove label">A longer label</mx-input-chip>',
+      ),
+    act: press,
+    properties: ['--_press', 'border-top-left-radius'],
+  },
+  {
+    name: 'selects a filter chip',
+    mount: () => mount('<mx-filter-chip>Label</mx-filter-chip>'),
+    act: async (chip) => {
+      // A transition starts from a style that the chip has drawn.
+      await nextPaint();
+      chip.toggleAttribute('selected', true);
+    },
+    properties: ['--_roundness', 'border-top-left-radius'],
+  },
+  {
+    name: 'gives an input chip an avatar',
+    mount: () =>
+      mount(
+        '<mx-input-chip removelabel="Remove label">A longer label</mx-input-chip>',
+      ),
+    act: async (chip) => {
+      await nextPaint();
+      const avatar = document.createElement('span');
+      avatar.slot = 'avatar';
+      chip.append(avatar);
+      // The chip marks its slot in the slot's `slotchange`.
+      await slotChanged();
+    },
+    properties: ['--_roundness', 'border-top-left-radius'],
   },
 ];
 
@@ -1239,9 +1284,7 @@ describe('#183 reduced motion', { tags: ['playwright'] }, () => {
     });
 
     it.for([
-      '<mx-assist-chip>Label</mx-assist-chip>',
       '<mx-filter-chip>Label</mx-filter-chip>',
-      '<mx-suggestion-chip>Label</mx-suggestion-chip>',
       '<mx-input-chip removelabel="Remove label">A longer label</mx-input-chip>',
     ])(
       'should scale and drift the ripple in no time under reduced motion: %s',

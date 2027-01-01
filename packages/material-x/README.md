@@ -27,15 +27,15 @@ Project status: early-stage / pre-release.
 - `mx-carousel-button-item`
 - `mx-carousel-link-item`
 - `mx-checkbox`
-- `mx-assist-chip`
 - `mx-filter-chip`
 - `mx-input-chip`
-- `mx-suggestion-chip`
 - `mx-chip-set`
 - `mx-dialog`
 - `mx-divider`
 - `mx-fab`
 - `mx-link-fab`
+- `mx-fab-menu`
+- `mx-fab-menu-item`
 - `mx-icon`
 - `mx-circular-progress-indicator`
 - `mx-linear-progress-indicator`
@@ -51,6 +51,7 @@ Project status: early-stage / pre-release.
 - `mx-navigation-rail`
 - `mx-navigation-item`
 - `mx-radio`
+- `mx-scroll-field`
 - `mx-search-bar`
 - `mx-search-view`
 - `mx-select`
@@ -124,7 +125,7 @@ aube run docs:build # build the demo
 
 ## Usage Notes
 
-A choice, and each other state that an attribute sets, is your app's: the component fires an event, and your app sets the state. The text of a field and the number of a slider are the user's, and the component changes them. A component that opens a surface, such as a dialog, a menu or a bottom sheet, owns whether it is open.
+A choice, and each other state that an attribute sets, is your app's: the component fires an event, and your app sets the state. The text of a field and the number of a slider or a scroll field are the user's, and the component changes them. A component that opens a surface, such as a dialog, a menu or a bottom sheet, owns whether it is open.
 
 - For switch variants, update `checked` in response to `change`.
 - For `mx-button-group` / `mx-connected-button-group`, provide an accessible group label (`aria-label` or `aria-labelledby`) in your app.
@@ -132,7 +133,7 @@ A choice, and each other state that an attribute sets, is your app's: the compon
 
 Form-associated components take part in their `<form>` as native controls do, with no wrappers:
 
-- `mx-checkbox`, `mx-radio`, `mx-switch`, `mx-switch-button`, `mx-switch-icon-button`, `mx-select`, `mx-slider`, `mx-text-field` and `mx-multiline-text-field` submit a value under their `name`.
+- `mx-checkbox`, `mx-radio`, `mx-switch`, `mx-switch-button`, `mx-switch-icon-button`, `mx-select`, `mx-slider`, `mx-scroll-field`, `mx-text-field` and `mx-multiline-text-field` submit a value under their `name`.
 - `mx-button` and `mx-icon-button` submit or reset the form, by their `type`.
 - `mx-fab` and `mx-split-button` submit nothing: they only follow a disabled `<fieldset>` around them, as every form-associated component does.
 

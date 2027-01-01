@@ -4,6 +4,8 @@
 
 **Amended 2026-12-31 by the architect, before merge,** on reviewer-1 to reviewer-3 of the [feature proof](../reviews/spec-navigation-1/feature-proof-claude.md), with `RD-288`'s amendment of that day. The [rulings](#rulings-on-the-feature-proof) give the reasons, what the changed text said, and the work that is left.
 
+**Amended 2027-01-01 by the architect, before merge,** on reviewer-6 of the same review and on the owner's answer about the color, with the amendments of both decisions of that day. Witnesses 11 and 16 and one line below change, and [the last section](#rulings-of-2027-01-01) has the ruling and what the changed text said.
+
 ## What a reader sees
 
 - **From 840px, the list of pages stays beside the article,** on the spec pages and the component pages. It scrolls on its own under the filter field, and opens at the current page.
@@ -17,7 +19,7 @@
 
 - The button to the top is a round, light icon button with a shadow, and not a square one in the accent color. Material keeps that look for a screen's main action (`RD-288`).
 - While the footer is in view, the list moves up by about its height, up to 121px, and the filter field is hidden whole under the top bar, with the top of the list.
-- The quiet part of a name is a little darker than in the trial, which was under 4.5:1 in the light theme.
+- The quiet part of a name is a little lighter than in the trial in the light theme, by the owner's choice of 2027-01-01. Both are under 4.5:1 there.
 
 ## One unit
 
@@ -39,12 +41,12 @@ The rows are in `packages/site/tests/rows/`: `spec-page.node.test.ts` for the na
 | 8 | `RD-288` properties 4 and 7 | No built page has a marked section, and the check that no script changes a page at rest passes on each | The first section marked when the page loads |
 | 9 | `RD-288` property 5, node | For each built page: the two cards are the tree's neighbors of the page, across groups, with _All pages_ at each end, in a landmark whose name isn't the tree's; they stand between the article and the side column, outside what the search indexes | The order kept inside one group: the last page of _Components_ fails |
 | 10 | `RD-288` property 5, browser | At 599, 1024, 1440 and 1920px, on a long page and on one whose article is cut to its first block, which then ends above the side column's end at 1920px: the cards start one fixed distance under the article, and at 1920px the side column doesn't move them | The grid's last flexible row left on the article: on the cut page, the cards move down |
-| 11 | `RD-288` property 6 | At 390×844 and at 800×900, on a spec page: no button at the top; after a scroll past the _Pages_ disclosure, the button is shown inside the window, above the navigation bar. A press by mouse and by Enter puts the page at its top, the next Tab reaches _Pages_, and Back returns to the place before. Two presses in a row from two places, by mouse and by Enter, on a page opened with no fragment and on one opened at the button's own address: the first Back returns to the second place, and the next Back to the first. At 840px and wider, and on a component page, there is none | The button always shown. A script's scroll in place of the link: Back leaves the page. The link alone: after the second press, Back leads to the first place, or leaves the page. A step with the same address added before the link's own: Back stays at the top in Chromium |
+| 11 | `RD-288` property 6 | At 390×844 and at 800×900, on a spec page: no button at the top; after a scroll past the _Pages_ disclosure, the button is shown inside the window, above the navigation bar. A press by mouse and by Enter puts the page at its top, the next Tab reaches _Pages_, and Back returns to the place before. Two presses in a row from two places, by mouse and by Enter, on a page opened with no fragment and on one opened at the button's own address: the first Back returns to the second place, and the next Back to the first. One press after reading on from a section's address, by mouse and by Enter: Back returns to the place of the press. Two presses don't show that case, because Chromium's Back is right after a second one. At 840px and wider, and on a component page, there is none | The button always shown. A script's scroll in place of the link: Back leaves the page. The link alone: after the second press, Back leads to the first place, or leaves the page. A step with the same address added before the link's own: Back stays at the top in Chromium. The fragment taken from the address only when it is the button's own: after the press from a section's address, Back leads to the section's start in Chromium |
 | 12 | `RD-288` property 6, what it covers | At 320, 390 and 800px, scrolled to the page's end: the button's box meets no link or control. With a message of a copied token open, the two boxes don't meet | The page's end without its room. The snackbar's place as it is now |
 | 13 | `RD-288` property 6, no scripts | With scripts disabled, the button is shown and its link leads to the top; the sections and the cards are links | The button hidden by the HTML alone |
 | 14 | `RD-289` property 1, node | For each built page: each paragraph of the Markdown that names left-out tokens is one closed disclosure, whose summary has their count, in the singular for one, and whose list has the same names in the same order; no such paragraph is left in the article | The plural for one token. The paragraphs with one token left out |
 | 15 | `RD-289` property 1, browser | On _Sliders_, with the list open: two columns at 1440px and one at 390px, no item divided between two columns, and no item wider than the article | One column at each width |
-| 16 | `RD-289` property 2 | For each built page: in each token table's first column and each list, the quiet part is the name of the set that the Markdown writes above the table, and a dot, and it is nowhere else. In both schemes of each theme that the picker offers, its contrast with the surface is 4.5:1 or more and less than the rest of the name's | `outline` as the color. The longest shared part in place of the set: _FAB menu_ fails |
+| 16 | `RD-289` property 2 | For each built page: in each token table's first column and each list, the quiet part is the name of the set that the Markdown writes above the table, and a dot, and it is nowhere else. In both schemes of each theme that the picker offers, its color is the scheme's `outline`, and its contrast with the surface is 4.2:1 or more and less than the rest of the name's | The color halfway to `on-surface-variant`. The longest shared part in place of the set: _FAB menu_ fails |
 | 17 | `RD-289` property 3 | Each name's text in the page is the Markdown's; a selection of a cell copies it whole; the site's search finds a page by the full name of a token in a table and of one in a list | A space or a `<wbr>` written as text between the two parts: the text and the copied cell fail. The search doesn't, because Pagefind divides a name into its words, so the search has no mutation here |
 | 18 | `RD-289` property 4 | The rows that compare each `.md` file with the copy and the manifest's checksums stand as they are | — |
 
@@ -135,3 +137,27 @@ For the implementer, on this branch, before the merge:
 5. **The status sentence** of `RD-288`'s amendment, and the implementation report.
 
 A recheck then reads the change. Nothing that the owner sees on the pages changes.
+
+## Rulings of 2027-01-01
+
+The recheck of the [feature proof](../reviews/spec-navigation-1/feature-proof-claude.md#after-a-sections-link-back-from-the-button-leads-to-the-sections-start-in-chromium-reviewer-6) read `ec4be609d`. The architect answers at `16589d141`, and makes the two changes too, on the coordinator's task.
+
+### reviewer-6: Back from the button when the address names a section
+
+**Accepted, tier A: the property stands, and the code changes.** The listener takes any fragment from the address of the step that the reader leaves, and not the button's own alone.
+
+- **Why the property isn't narrowed:** the repair is the mechanism that is there, with a simpler condition. A section's link and then the button is ordinary use under 840px, and the reader lost their place by as much as they had read.
+- **That the browser does the same on a plain page** explains the cause, and is no reason to leave it: the same is true of a second press, which reviewer-1's repair answered.
+- **That `repo:RD-294` (#1358, on `repo/spec-drawer-1`) replaces this button** is no reason either. Its property 4 asks the same of Back for the links in its sheet, and its plan takes this listener over.
+- **What is given up:** after Back, the address no longer names the section. With scripts disabled, Chromium's Back leads to the section's start.
+- **The links of the sections stay as they are,** as in reviewer-1's ruling.
+
+### The owner's answer on the quiet part's color
+
+It is `outline`, with nothing mixed in (`RD-289` property 2). The coordinator had told him its contrast in the light scheme, about 4.25:1. Witness 16 reads the role itself, so that the earlier color fails it. The limit of 4.2:1 is the contrast that he accepted, and a later theme of the picker can't go under it unseen. #1324 takes the color with the one definition that both kinds of page use.
+
+### What the changed text said
+
+- Witness 11's sentences on one press after a section's address, and its last mutation, are new.
+- Witness 16: _"its contrast with the surface is 4.5:1 or more and less than the rest of the name's"_, with the mutation _"`outline` as the color"_.
+- [_What a reader sees_](#what-a-reader-sees): _"The quiet part of a name is a little darker than in the trial, which was under 4.5:1 in the light theme."_

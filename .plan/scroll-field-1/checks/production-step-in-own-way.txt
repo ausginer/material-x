@@ -1,0 +1,134 @@
+# A wheel's step that the browser doesn't glide, on production at 858ed3117, 2026-12-28, in Chromium 158 and Firefox 159
+# Up to four browsers at the same time, beside other sessions' work. Each result is shortened to its counts.
+
+# 1. step-in-own-way.ts, the first run: the series alone
+
+chromium | field | 20 x 120px, 165ms apart | went back in 7 of 14, at once by at most 3px | rows, and series: 47.0: 7, 48.0: 5, 49.0: 2
+chromium | field | 20 x 120px, 180ms apart | went back in 12 of 14, at once by at most 100px | rows, and series: 49.0: 1, 50.0: 9, 48.0: 1, 47.0: 1, 52.0: 1, 51.0: 1
+chromium | field | 20 x 120px, 190ms apart | went back in 4 of 14, at once by at most 3px | rows, and series: 51.0: 5, 50.0: 7, 52.0: 1, 48.0: 1
+chromium | field | 20 x 120px, 200ms apart | went back in 1 of 14, at once by at most 3px | rows, and series: 51.0: 9, 52.0: 1, 50.0: 4
+
+chromium | stop | 20 x 120px, 165ms apart | went back in 0 of 14, at once by at most 0px | rows, and series: 47.0: 9, 54.0: 1, 48.0: 4
+chromium | stop | 20 x 120px, 180ms apart | went back in 0 of 14, at once by at most 0px | rows, and series: 57.0: 2, 53.0: 1, 47.0: 1, 52.0: 3, 49.0: 1, 56.0: 3, 55.0: 2, 58.0: 1
+chromium | stop | 20 x 120px, 190ms apart | went back in 0 of 14, at once by at most 0px | rows, and series: 55.0: 2, 58.0: 8, 57.0: 3, 54.0: 1
+chromium | stop | 20 x 120px, 200ms apart | went back in 0 of 14, at once by at most 0px | rows, and series: 60.0: 8, 59.0: 4, 58.0: 2
+
+chromium headed | field | 20 x 120px, 165ms apart | went back in 6 of 10, at once by at most 3px | rows, and series: 47.0: 4, 48.0: 5, 49.0: 1
+chromium headed | field | 20 x 120px, 180ms apart | went back in 7 of 10, at once by at most 3px | rows, and series: 50.0: 5, 49.0: 3, 51.0: 2
+chromium headed | field | 20 x 120px, 190ms apart | went back in 8 of 10, at once by at most 3px | rows, and series: 51.0: 2, 52.0: 4, 50.0: 3, 49.0: 1
+chromium headed | field | 20 x 120px, 200ms apart | went back in 3 of 10, at once by at most 3px | rows, and series: 52.0: 3, 51.0: 7
+
+firefox | field | 20 x 120px, 165ms apart | went back in 0 of 10, at once by at most 0px | rows, and series: 47.0: 9, 54.0: 1
+firefox | field | 20 x 120px, 180ms apart | went back in 0 of 10, at once by at most 0px | rows, and series: 59.0: 1, 47.0: 7, 54.0: 1, 56.0: 1
+firefox | field | 20 x 120px, 190ms apart | went back in 0 of 10, at once by at most 0px | rows, and series: 47.0: 5, 58.0: 1, 56.0: 2, 54.0: 1, 48.0: 1
+firefox | field | 20 x 120px, 200ms apart | went back in 0 of 10, at once by at most 0px | rows, and series: 47.0: 1, 57.0: 1, 58.0: 4, 54.0: 2, 60.0: 2
+
+# 2. step-in-own-way.ts, the second run: the series and the pairs
+
+chromium | field | 20 x 120px, 165ms apart | went back in 6 of 8, at once by at most 3px | rows, and series: 48.0: 4, 49.0: 4
+chromium | field | 20 x 120px, 180ms apart | went back in 6 of 8, at once by at most 3px | rows, and series: 50.0: 5, 49.0: 2, 51.0: 1
+chromium | field | 20 x 120px, 190ms apart | went back in 2 of 8, at once by at most 3px | rows, and series: 51.0: 3, 50.0: 4, 49.0: 1
+chromium | field | 20 x 120px, 200ms apart | went back in 0 of 8, at once by at most 0px | rows, and series: 51.0: 6, 50.0: 2
+chromium | field | 1 x 120px, 0ms after | against the wheel in 0 of 8 | from and end, and runs: 63.0 to 66.0: 8
+chromium | field | 1 x 120px, 40ms after | against the wheel in 0 of 8 | from and end, and runs: 63.0 to 66.0: 8
+chromium | field | 1 x 120px, 80ms after | against the wheel in 0 of 8 | from and end, and runs: 63.0 to 66.0: 8
+TRACE 12x10 after 0 | -248 3386; -234 3386; -218 3386; -198 3386; -185 3386; -168 3386; -152 3386; -135 3386; -118 3386; -100 3386; -82 3386; -66 3386; -47 3386; -45 OWN from 3386 to 3380 smooth; -35 3386; -19 3386; 0 3381; 15 3380; 33 3380; 48 3380; 65 3380; 81 3380; 97 3380; 115 3380; 131 3380; 147 3380; 167 3380; 182 3380; 200 3380; 215 3380; 238 3380; 248 3380
+chromium | field | 12 x 10px, 0ms after | against the wheel in 1 of 8, by 5px | from and end, and runs: 63.0 to 65.0: 8
+TRACE 12x10 after 40 | -257 WHEEL 10; -256 3376; -243 3386; -235 3386; -216 3386; -200 3386; -183 3386; -169 3386; -152 3386; -126 3386; -119 3386; -91 3386; -78 3386; -65 3386; -51 3386; -41 OWN from 3386 to 3380 smooth; -36 3386; -11 3386; 0 3381; 19 3380; 37 3380; 48 3380; 69 3380; 81 3380; 97 3380; 116 3380; 131 3380; 147 3380; 164 3380; 180 3380; 197 3380; 214 3380; 233 3380; 247 3380
+TRACE 12x10 after 40 | -246 3386; -233 3386; -219 3386; -200 3386; -179 3386; -168 3386; -151 3386; -137 3386; -116 3386; -104 3386; -87 3386; -67 3386; -53 3386; -43 OWN from 3386 to 3380 smooth; -37 3386; -18 3386; 0 3381; 17 3380; 30 3380; 47 3380; 65 3380; 81 3380; 100 3380; 113 3380; 129 3380; 147 3380; 163 3380; 179 3380; 196 3380; 214 3380; 229 3380; 246 3380
+chromium | field | 12 x 10px, 40ms after | against the wheel in 2 of 8, by 5 5px | from and end, and runs: 63.0 to 65.0: 8
+TRACE 12x10 after 80 | -248 WHEEL 10; -245 3386; -233 3386; -213 3386; -200 3386; -182 3386; -157 3386; -146 3386; -125 3386; -111 3386; -95 3386; -76 3386; -56 3386; -33 3386; -24 OWN from 3386 to 3380 smooth; -19 3386; -8 3386; 0 3381; 17 3380; 38 3380; 51 3380; 68 3380; 84 3380; 100 3380; 116 3380; 134 3380; 151 3380; 167 3380; 186 3380; 203 3380; 219 3380; 239 3380; 251 3380
+TRACE 12x10 after 80 | -248 WHEEL 10; -246 3386; -234 3386; -212 3386; -201 3386; -182 3386; -160 3386; -151 3386; -132 3386; -114 3386; -101 3386; -82 3386; -60 3386; -49 3386; -45 OWN from 3386 to 3380 smooth; -29 3386; -15 3386; 0 3381; 16 3380; 34 3380; 50 3380; 68 3380; 82 3380; 100 3380; 116 3380; 133 3380; 152 3380; 166 3380; 184 3380; 203 3380; 215 3380; 234 3380; 255 3380
+TRACE 12x10 after 80 | -248 WHEEL 10; -245 3386; -232 3386; -217 3386; -199 3386; -173 3386; -161 3386; -145 3386; -132 3386; -117 3386; -101 3386; -83 3386; -64 3386; -44 3386; -39 OWN from 3386 to 3380 smooth; -31 3386; -17 3386; 0 3381; 16 3380; 37 3380; 50 3380; 66 3380; 83 3380; 99 3380; 116 3380; 135 3380; 149 3380; 166 3380; 182 3380; 199 3380; 216 3380; 235 3380; 255 3380
+chromium | field | 12 x 10px, 80ms after | against the wheel in 8 of 8, by 5 5 5 5 5 16 5 5px | from and end, and runs: 63.0 to 65.0: 8
+chromium | field | 1 x -120px, 0ms after | against the wheel in 4 of 8, by 4 36 36 36px | from and end, and runs: 63.0 to 60.0: 8
+chromium | field | 1 x -120px, 40ms after | against the wheel in 5 of 8, by 8 11 8 8 8px | from and end, and runs: 63.0 to 60.0: 8
+chromium | field | 1 x -120px, 80ms after | against the wheel in 2 of 8, by 2 2px | from and end, and runs: 63.0 to 60.0: 8
+chromium | field | 12 x -10px, 0ms after | against the wheel in 8 of 8, by 32 32 37 32 36 36 36 32px | from and end, and runs: 63.0 to 61.0: 8
+chromium | field | 12 x -10px, 40ms after | against the wheel in 8 of 8, by 5 2 5 7 13 13 13 13px | from and end, and runs: 63.0 to 61.0: 8
+chromium | field | 12 x -10px, 80ms after | against the wheel in 8 of 8, by 7 5 7 7 2 7 5 5px | from and end, and runs: 63.0 to 61.0: 8
+
+chromium | plain | 1 x 120px, 0ms after | against the wheel in 0 of 8 | from and end, and runs: 63.0 to 63.0: 8
+chromium | plain | 1 x 120px, 40ms after | against the wheel in 0 of 8 | from and end, and runs: 63.0 to 63.0: 8
+chromium | plain | 1 x 120px, 80ms after | against the wheel in 0 of 8 | from and end, and runs: 63.0 to 63.0: 8
+chromium | plain | 12 x 10px, 0ms after | against the wheel in 0 of 8 | from and end, and runs: 63.0 to 64.5: 7, 63.0 to 64.7: 1
+chromium | plain | 12 x 10px, 40ms after | against the wheel in 0 of 8 | from and end, and runs: 63.0 to 64.7: 6, 63.0 to 64.9: 2
+chromium | plain | 12 x 10px, 80ms after | against the wheel in 0 of 8 | from and end, and runs: 63.0 to 64.9: 5, 63.0 to 65.1: 3
+TRACE 1x-120 after 0 | -250 3240; -234 3240; -214 3240; -196 3240; -172 3240; -167 3240; -147 3240; -134 3240; -117 3240; -84 3240; -78 3240; -67 3240; -51 3240; -47 OWN from 3240 to 3276 smooth; -33 3240; -17 WHEEL -120; -17 3240; 0 3244; 17 3263; 34 3271; 49 3274; 70 3276; 86 3276; 99 3276; 123 3276; 135 3276; 149 3276; 168 3276; 183 3276; 201 3276; 216 3276; 234 3276; 254 3276
+TRACE 1x-120 after 0 | -249 3240; -235 3240; -221 3240; -202 3240; -187 3240; -164 3240; -154 3240; -131 3240; -120 3240; -104 3240; -87 3240; -68 3240; -51 3240; -51 OWN from 3240 to 3276 smooth; -34 3240; -11 WHEEL -120; -10 3240; 0 3244; 12 3263; 33 3271; 47 3274; 64 3276; 79 3276; 100 3276; 116 3276; 130 3276; 146 3276; 162 3276; 179 3276; 196 3276; 213 3276; 229 3276; 247 3276
+TRACE 1x-120 after 0 | -251 3240; -234 3240; -218 3240; -198 3240; -184 3240; -168 3240; -151 3240; -135 3240; -118 3240; -101 3240; -80 3240; -64 3240; -51 3240; -50 OWN from 3240 to 3276 smooth; -35 3240; -15 WHEEL -120; -15 3240; 0 3244; 22 3263; 33 3271; 50 3274; 75 3276; 84 3276; 101 3276; 116 3276; 134 3276; 150 3276; 166 3276; 187 3276; 200 3276; 220 3276; 238 3276; 249 3276
+TRACE 1x-120 after 0 | -251 3240; -239 3240; -223 3240; -206 3240; -190 3240; -173 3240; -156 3240; -134 3240; -116 3240; -92 3240; -88 3240; -67 3240; -57 3240; -45 OWN from 3240 to 3276 smooth; -31 3240; -20 WHEEL -120; -20 3240; 0 3244; 11 3263; 30 3271; 44 3274; 65 3276; 78 3276; 97 3276; 114 3276; 131 3276; 144 3276; 161 3276; 178 3276; 196 3276; 213 3276; 228 3276; 243 3276
+TRACE 1x-120 after 0 | -259 3240; -250 3240; -229 3240; -212 3240; -195 3240; -181 3240; -166 3240; -150 3240; -119 3240; -117 3240; -97 3240; -82 3240; -67 3240; -50 3240; -47 OWN from 3240 to 3276 smooth; -33 3240; -16 WHEEL -120; -16 3240; 0 3244; 17 3263; 35 3271; 54 3274; 73 3276; 84 3276; 102 3276; 125 3276; 140 3276; 151 3276; 167 3276; 183 3276; 200 3276; 217 3276; 235 3276; 250 3276
+TRACE 1x-120 after 0 | -249 3240; -236 3240; -221 3240; -204 3240; -187 3240; -168 3240; -154 3240; -136 3240; -117 3240; -102 3240; -87 3240; -69 3240; -54 3240; -51 OWN from 3240 to 3276 smooth; -33 3240; -20 WHEEL -120; -20 3240; 0 3244; 15 3263; 31 3271; 49 3274; 63 3276; 85 3276; 100 3276; 114 3276; 130 3276; 164 3276; 166 3276; 185 3276; 197 3276; 220 3276; 230 3276; 246 3276
+chromium | plain | 1 x -120px, 0ms after | against the wheel in 8 of 8, by 36 36 36 36 36 36 36 36px | from and end, and runs: 63.0 to 63.0: 8
+chromium | plain | 1 x -120px, 40ms after | against the wheel in 8 of 8, by 13 13 32 13 13 13 13 13px | from and end, and runs: 63.0 to 63.0: 8
+chromium | plain | 1 x -120px, 80ms after | against the wheel in 6 of 8, by 2 2 2 2 2 2px | from and end, and runs: 63.0 to 63.0: 8
+chromium | plain | 12 x -10px, 0ms after | against the wheel in 8 of 8, by 36 36 36 36 36 36 36 36px | from and end, and runs: 63.0 to 61.5: 6, 63.0 to 61.3: 2
+chromium | plain | 12 x -10px, 40ms after | against the wheel in 8 of 8, by 13 13 13 13 13 13 13 13px | from and end, and runs: 63.0 to 61.1: 5, 63.0 to 61.3: 3
+chromium | plain | 12 x -10px, 80ms after | against the wheel in 3 of 8, by 2 2 2px | from and end, and runs: 63.0 to 61.1: 3, 63.0 to 60.9: 5
+
+chromium | stop | 20 x 120px, 165ms apart | went back in 0 of 8, at once by at most 0px | rows, and series: 48.0: 4, 50.0: 1, 47.0: 1, 49.0: 2
+chromium | stop | 20 x 120px, 180ms apart | went back in 0 of 8, at once by at most 0px | rows, and series: 55.0: 3, 53.0: 3, 56.0: 1, 57.0: 1
+chromium | stop | 20 x 120px, 190ms apart | went back in 0 of 8, at once by at most 0px | rows, and series: 59.0: 4, 58.0: 2, 57.0: 1, 56.0: 1
+chromium | stop | 20 x 120px, 200ms apart | went back in 0 of 8, at once by at most 0px | rows, and series: 60.0: 3, 59.0: 4, 56.0: 1
+chromium | stop | 1 x 120px, 0ms after | against the wheel in 0 of 8 | from and end, and runs: 63.0 to 66.0: 8
+chromium | stop | 1 x 120px, 40ms after | against the wheel in 0 of 8 | from and end, and runs: 63.0 to 66.0: 8
+chromium | stop | 1 x 120px, 80ms after | against the wheel in 0 of 8 | from and end, and runs: 63.0 to 66.0: 8
+TRACE 12x10 after 0 | -245 WHEEL 10; -243 3386; -232 3386; -216 3386; -200 3386; -180 3386; -166 3386; -145 3386; -133 3386; -105 3386; -99 3386; -79 3386; -53 3386; -50 3386; -43 OWN from 3386 to 3380 smooth; -33 3386; -14 3386; 0 3381; 21 3380; 50 3380; 60 3380; 67 3380; 83 3380; 102 3380; 117 3380; 136 3380; 150 3380; 167 3380; 183 3380; 200 3380; 217 3380; 235 3380; 250 3380
+chromium | stop | 12 x 10px, 0ms after | against the wheel in 1 of 8, by 5px | from and end, and runs: 63.0 to 65.0: 8
+TRACE 12x10 after 40 | -259 WHEEL 10; -258 3376; -247 3386; -235 3386; -213 3386; -195 3386; -184 3386; -168 3386; -149 3386; -134 3386; -118 3386; -98 3386; -83 3386; -66 3386; -51 3386; -45 OWN from 3386 to 3380 smooth; -33 3386; -17 3386; 0 3381; 17 3380; 38 3380; 50 3380; 65 3380; 81 3380; 99 3380; 115 3380; 132 3380; 148 3380; 164 3380; 181 3380; 198 3380; 214 3380; 231 3380; 248 3380
+TRACE 12x10 after 40 | -247 WHEEL 10; -244 3386; -232 3386; -213 3386; -196 3386; -178 3386; -166 3386; -150 3386; -132 3386; -110 3386; -98 3386; -80 3386; -61 3386; -46 3386; -43 OWN from 3386 to 3380 smooth; -34 3386; -12 3386; 0 3381; 17 3380; 36 3380; 52 3380; 69 3380; 83 3380; 100 3380; 119 3380; 133 3380; 154 3380; 168 3380; 183 3380; 200 3380; 218 3380; 234 3380; 250 3380
+chromium | stop | 12 x 10px, 40ms after | against the wheel in 2 of 8, by 5 5px | from and end, and runs: 63.0 to 65.0: 8
+TRACE 12x10 after 80 | -240 WHEEL 10; -238 3386; -228 3386; -215 3386; -202 3386; -186 3386; -156 3386; -130 3386; -94 3386; -52 3386; -40 3386; -35 OWN from 3386 to 3380 smooth; -32 3386; -19 3386; 0 3381; 16 3380; 36 3380; 48 3380; 65 3380; 81 3380; 99 3380; 117 3380; 132 3380; 147 3380; 168 3380; 181 3380; 197 3380; 214 3380; 237 3380; 248 3380
+TRACE 12x10 after 80 | -248 WHEEL 10; -246 3386; -233 3386; -212 3386; -193 3386; -182 3386; -166 3386; -150 3386; -132 3386; -115 3386; -96 3386; -76 3386; -57 3386; -46 3386; -44 OWN from 3386 to 3380 smooth; -30 3386; -12 3386; 0 3381; 18 3380; 34 3380; 53 3380; 67 3380; 87 3380; 100 3380; 117 3380; 135 3380; 150 3380; 172 3380; 183 3380; 203 3380; 217 3380; 237 3380; 251 3380
+TRACE 12x10 after 80 | -249 WHEEL 10; -248 3386; -235 3386; -218 3386; -199 3386; -183 3386; -166 3386; -148 3386; -132 3386; -118 3386; -100 3386; -82 3386; -59 3386; -40 3386; -38 OWN from 3386 to 3380 smooth; -24 3386; -11 3386; 0 3381; 25 3380; 37 3380; 48 3380; 65 3380; 83 3380; 98 3380; 115 3380; 133 3380; 148 3380; 165 3380; 182 3380; 199 3380; 215 3380; 233 3380; 249 3380
+chromium | stop | 12 x 10px, 80ms after | against the wheel in 8 of 8, by 5 5 5 5 5 16 5 5px | from and end, and runs: 63.0 to 65.0: 8
+chromium | stop | 1 x -120px, 0ms after | against the wheel in 2 of 8, by 19 4px | from and end, and runs: 63.0 to 60.0: 8
+chromium | stop | 1 x -120px, 40ms after | against the wheel in 4 of 8, by 8 19 3 8px | from and end, and runs: 63.0 to 60.0: 8
+chromium | stop | 1 x -120px, 80ms after | against the wheel in 1 of 8, by 2px | from and end, and runs: 63.0 to 60.0: 8
+chromium | stop | 12 x -10px, 0ms after | against the wheel in 8 of 8, by 36 36 32 32 32 32 32 36px | from and end, and runs: 63.0 to 61.0: 8
+chromium | stop | 12 x -10px, 40ms after | against the wheel in 8 of 8, by 7 13 5 7 10 5 10 5px | from and end, and runs: 63.0 to 61.0: 8
+chromium | stop | 12 x -10px, 80ms after | against the wheel in 8 of 8, by 5 5 2 2 2 5 7 5px | from and end, and runs: 63.0 to 61.0: 8
+
+firefox | stop | 20 x 120px, 165ms apart | went back in 0 of 8, at once by at most 0px | rows, and series: 58.0: 1, 47.0: 5, 59.0: 1, 56.0: 1
+firefox | stop | 20 x 120px, 180ms apart | went back in 0 of 8, at once by at most 0px | rows, and series: 56.0: 1, 55.0: 2, 50.0: 1, 60.0: 1, 58.0: 2, 59.0: 1
+firefox | stop | 20 x 120px, 190ms apart | went back in 0 of 8, at once by at most 0px | rows, and series: 60.0: 3, 54.0: 2, 58.0: 2, 56.0: 1
+firefox | stop | 20 x 120px, 200ms apart | went back in 0 of 8, at once by at most 0px | rows, and series: 60.0: 5, 58.0: 1, 57.0: 1, 59.0: 1
+firefox | stop | 1 x 120px, 0ms after | against the wheel in 0 of 8 | from and end, and runs: 63.0 to 66.0: 8
+firefox | stop | 1 x 120px, 40ms after | against the wheel in 0 of 8 | from and end, and runs: 63.0 to 66.0: 8
+firefox | stop | 1 x 120px, 80ms after | against the wheel in 0 of 8 | from and end, and runs: 63.0 to 66.0: 8
+TRACE 12x10 after 0 | -257 3396; -244 3396; -227 3396; -212 3396; -192 3396; -172 3396; -170 3396; -153 3396; -137 3396; -113 3396; -104 3396; -97 OWN from 3396 to 3380 smooth; -86 3396; -71 3396; -50 3396; -38 3395; -14 3395; 0 3392; 14 3391; 35 3390; 52 3388; 63 3387; 82 3386; 97 3385; 114 3384; 130 3384; 146 3383; 163 3382; 179 3382; 200 3381; 217 3381; 230 3381; 247 3381
+TRACE 12x10 after 0 | -235 3396; -214 3396; -179 3396; -166 3396; -151 3396; -113 3396; -101 3396; -83 3396; -81 OWN from 3396 to 3380 smooth; -68 3396; -50 3396; -31 3395; -16 3395; 0 3394; 15 3392; 36 3390; 50 3388; 65 3388; 82 3387; 99 3386; 124 3384; 132 3384; 153 3383; 167 3383; 183 3382; 199 3382; 217 3381; 232 3381; 257 3381
+TRACE 12x10 after 0 | -259 3396; -218 3396; -214 3396; -189 3396; -165 3396; -149 3396; -132 3396; -116 3396; -98 3396; -84 3396; -69 OWN from 3396 to 3380 smooth; -68 3396; -49 3396; -31 3396; -16 3395; 0 3393; 18 3392; 34 3389; 54 3388; 70 3387; 84 3385; 103 3385; 123 3383; 132 3383; 151 3383; 167 3382; 183 3382; 199 3382; 217 3381; 237 3381; 252 3381
+TRACE 12x10 after 0 | -230 3396; -213 3396; -196 3396; -178 3396; -151 3396; -141 3396; -108 3396; -99 3396; -83 3396; -75 OWN from 3396 to 3380 smooth; -64 3396; -47 3396; -27 3395; -13 3395; 0 3394; 23 3391; 33 3391; 52 3388; 69 3388; 89 3387; 100 3386; 117 3385; 136 3384; 153 3383; 173 3383; 184 3382; 200 3382; 223 3381; 233 3381; 252 3381
+TRACE 12x10 after 0 | -257 3396; -236 3396; -223 3396; -195 3396; -184 3396; -155 3396; -149 3396; -117 3396; -111 3396; -94 3396; -85 3396; -85 OWN from 3396 to 3380 smooth; -68 3396; -49 3396; -33 3395; -17 3395; 0 3393; 22 3391; 35 3390; 50 3389; 72 3388; 85 3386; 100 3385; 119 3384; 135 3384; 149 3383; 167 3382; 184 3382; 200 3382; 219 3381; 233 3381; 249 3381
+TRACE 12x10 after 0 | -252 3396; -245 3396; -227 3396; -217 3396; -196 3396; -181 3396; -165 3396; -143 3396; -134 3396; -116 3396; -97 3396; -82 3396; -74 OWN from 3396 to 3380 smooth; -65 3396; -51 3396; -31 3395; -16 3395; 0 3394; 18 3392; 38 3390; 52 3389; 69 3388; 83 3386; 100 3385; 116 3385; 140 3383; 150 3383; 168 3383; 182 3382; 205 3381; 217 3381; 235 3381; 250 3381
+firefox | stop | 12 x 10px, 0ms after | against the wheel in 8 of 8, by 7 13 11 10 9 10 13 11px | from and end, and runs: 63.0 to 65.0: 8
+firefox | stop | 12 x 10px, 40ms after | against the wheel in 8 of 8, by 12 11 12 12 8 11 11 11px | from and end, and runs: 63.0 to 65.0: 8
+firefox | stop | 12 x 10px, 80ms after | against the wheel in 8 of 8, by 13 8 9 11 12 10 11 11px | from and end, and runs: 63.0 to 65.0: 8
+firefox | stop | 1 x -120px, 0ms after | against the wheel in 8 of 8, by 21 12 8 24 15 12 13 12px | from and end, and runs: 63.0 to 60.0: 8
+firefox | stop | 1 x -120px, 40ms after | against the wheel in 8 of 8, by 14 8 16 11 13 14 20 12px | from and end, and runs: 63.0 to 60.0: 8
+firefox | stop | 1 x -120px, 80ms after | against the wheel in 8 of 8, by 8 13 11 16 25 7 16 14px | from and end, and runs: 63.0 to 60.0: 8
+firefox | stop | 12 x -10px, 0ms after | against the wheel in 8 of 8, by 25 33 31 33 29 28 24 27px | from and end, and runs: 63.0 to 61.0: 8
+firefox | stop | 12 x -10px, 40ms after | against the wheel in 8 of 8, by 29 23 21 32 30 34 25 24px | from and end, and runs: 63.0 to 61.0: 8
+firefox | stop | 12 x -10px, 80ms after | against the wheel in 8 of 8, by 23 25 26 25 26 17 18 19px | from and end, and runs: 63.0 to 61.0: 8
+
+# 3. Smooth scrolling turned off: way-back-control.ts with Chromium's argument --disable-smooth-scrolling and a real wheel.
+#    The field's own way is then one leap, such as from 5520 to 5564
+
+chromium | field | 20 notches 165ms apart | 25 series | back in 0 | paused above 100ms in 25 | scrollend after the last move, ms: 290 292 291 0 273 264 276 287 295 293 288 283 296 277
+chromium | field | 20 notches 200ms apart | 12 series | back in 0 | paused above 100ms in 12 | scrollend after the last move, ms: 0 294 292 291 289 286
+chromium | field | 20 notches 240ms apart | 12 series | back in 0 | paused above 100ms in 12 | scrollend after the last move, ms: 0 289 292 290 293 286 273
+
+chromium | plain | 20 notches 165ms apart | 25 series | back in 0 | paused above 100ms in 0 | scrollend after the last move, ms: 500 501 515 498 497 499 505 502 512
+chromium | plain | 20 notches 200ms apart | 12 series | back in 0 | paused above 100ms in 0 | scrollend after the last move, ms: 501 500 512 513 503 502
+chromium | plain | 20 notches 240ms apart | 12 series | back in 0 | paused above 100ms in 0 | scrollend after the last move, ms: 502 500 503 501 515 499 517 496
+
+chromium | script | 20 notches 165ms apart | 25 series | back in 0 | paused above 100ms in 0 | scrollend after the last move, ms: 501 515 500 502 513 499 503 514 496 495 498
+chromium | script | 20 notches 200ms apart | 12 series | back in 0 | paused above 100ms in 0 | scrollend after the last move, ms: 501 500 499 502
+chromium | script | 20 notches 240ms apart | 12 series | back in 0 | paused above 100ms in 0 | scrollend after the last move, ms: 500 502 498 501 513 499 508
+
+# 4. way-back-control.ts, headless, with Playwright's wheel in place of the real one: two traces of the field
+
+TRACE 0 PAUSE 247ms | -500 5196; -484 5196; -466 5196; -447 WHEEL 120; -443 scrollend at 5316; -443 5316; -433 5316; -417 5316; -399 5316; -383 5316; -366 5316; -349 5316; -332 5316; -313 5316; -299 5316; -282 5316; -266 5316; -250 WHEEL 120; -247 scrollend at 5436; -247 5436; -231 5436; -217 5436; -199 5436; -184 5436; -166 5436; -150 5436; -133 5436; -116 5436; -100 5436; -83 5436; -67 5436; -50 5436; -47 OWN scrollTo from 5436 to {"top":5564,"behavior":"smooth"}; -33 5436; -16 5436; 0 5439; 19 5453; 37 5496; 59 5524 || last OWN -46ms OWN scrollTo from 3240 to {"top":3276,"behavior":"smooth"} | -295 3120; -281 3120; -268 WHEEL 120; -263 scrollend at 3240; -263 3240; -252 3240; -233 3240; -219 3240; -202 3240; -185 3240; -168 3240; -152 3240; -136 3240; -117 3240; -97 3240; -81 3240; -64 3240; -46 OWN scrollTo from 3240 to {"top":3276,"behavior":"smooth"}; -45 WHEEL 120; -21 scrollend at 3360; -21 3360; -12 3360; 0 3337; 37 3306; 54 3292; 80 3285; 100 3278; 109 3276; 119 3276; 131 3276; 148 WHEEL 120; 148 scrollend at 3396
+TRACE 7 PAUSE 251ms | -492 5248; -476 5248; -459 WHEEL 120; -455 5368; -455 scrollend at 5368; -442 5368; -425 5368; -406 5368; -392 5368; -376 5368; -359 5368; -341 5368; -326 5368; -310 5368; -293 5368; -276 5368; -259 WHEEL 120; -251 scrollend at 5488; -251 5488; -239 5488; -225 5488; -209 5488; -193 5488; -174 5488; -160 5488; -143 5488; -126 5488; -110 5488; -92 5488; -76 5488; -60 5488; -56 OWN scrollTo from 5488 to {"top":5616,"behavior":"smooth"}; -41 5488; -26 5488; 0 5491; 11 5505; 28 5548; 45 5576 || last OWN -50ms OWN scrollTo from 4080 to {"top":4108,"behavior":"smooth"} | -436 WHEEL 120; -428 scrollend at 3960; -428 3960; -422 3960; -402 3960; -385 3960; -369 3960; -350 3960; -336 3960; -315 3960; -303 3960; -288 3960; -271 3960; -253 WHEEL 120; -246 scrollend at 4080; -246 4080; -237 4080; -219 4080; -203 4080; -186 4080; -170 4080; -152 4080; -130 4080; -118 4080; -104 4080; -88 4080; -64 4080; -50 OWN scrollTo from 4080 to {"top":4108,"behavior":"smooth"}; -37 WHEEL 120; -17 scrollend at 4200; -17 4200; -15 4200; 0 4197; 19 OWN scrollTo from 4197 to {"top":4264,"behavior":"smooth"}; 19 4197; 29 4197; 46 4200; 70 4223; 84 4245; 108 4254; 120 4259; 132 4262; 147 WHEEL 120

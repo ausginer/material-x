@@ -1,0 +1,15 @@
+The repair's affected files and mutations, at ec4be609d, in slot p, one engine at a time.
+
+Files: tests/rows/spec-page.node.test.ts, snapshot.node.test.ts, snapshot-rest.node.test.ts
+chromium  221 passed, with the rows' own builds
+firefox   220 passed, 1 skipped
+webkit    220 passed, 1 skipped
+Firefox and WebKit read Chromium's builds through a config without the global setup.
+
+Mutations, as a change of the listener in a copy of the built spec-entry script. Rows: spec-page, -t 'to the top|each of two presses|without scripts',
+14 rows, of which the eight new ones are "should return with Back to the place of each of two presses".
+                                                                chromium       firefox        webkit
+none                                                            14 passed      14 passed      14 passed
+11d  the link alone                                             the 8 fail     the 8 fail     the 8 fail
+11e  a step with the same address added before the link's own   the 8 fail     14 passed      14 passed
+In each run, the other six rows pass.

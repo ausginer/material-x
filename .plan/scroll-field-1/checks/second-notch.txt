@@ -1,0 +1,75 @@
+firefox 159.0
+firefox | P1 | 350ms apart | rests at 5 5 5 5 5 5 5 5 rows
+  own scrolls: 410 smooth / 426 smooth / 411 smooth / 410 smooth / 426 smooth / 410 smooth / 426 smooth / 409 smooth
+firefox | P1 | 440ms apart | rests at 5 5 5 5 3 5 3 5 rows
+  own scrolls: -22 smooth, 0 instant, 402 smooth / -39 smooth, 0 instant, 418 smooth / -36 smooth, 0 instant, 403 smooth / -36 smooth, 0 instant, 404 smooth / -19 smooth, 0 instant, 201 smooth / -36 smooth, 0 instant, 404 smooth / -20 smooth, 0 instant, 200 smooth / -37 smooth, 0 instant, 404 smooth
+firefox | P1 | 450ms apart | rests at 5 5 5 3 5 5 5 5 rows
+  own scrolls: -47 smooth, 0 instant, 411 smooth / -46 smooth, 0 instant, 412 smooth / -47 smooth, 0 instant, 426 smooth / -31 smooth, 0 instant, 224 smooth / -48 smooth, 0 instant, 411 smooth / -29 smooth, 0 instant, 410 smooth / -46 smooth, 0 instant, 427 smooth / -28 smooth, 0 instant, 429 smooth
+firefox | P1 | 460ms apart | rests at 5 5 5 5 5 5 5 5 rows
+  own scrolls: -56 smooth, 0 instant, 402 smooth / -57 smooth, 0 instant, 401 smooth / -57 smooth, 0 instant, 400 smooth / -40 smooth, 0 instant, 401 smooth / -57 smooth, 0 instant, 400 smooth / -57 smooth, 0 instant, 417 smooth / -56 smooth, 0 instant, 418 smooth / -61 smooth, 0 instant, 415 smooth
+firefox | the two rules | 350ms apart | rests at 5 5 5 5 5 5 5 5 rows
+  own scrolls: 427 smooth / 410 smooth / 411 smooth / 425 smooth / 407 smooth / 410 smooth / 429 smooth / 407 smooth
+firefox | the two rules | 440ms apart | rests at 3 5 3 3 5 5 5 5 rows
+  own scrolls: -32 smooth, 0 instant, 217 smooth / -37 smooth, 0 instant, 404 smooth / -21 smooth, 0 instant, 200 smooth / -19 smooth, 0 instant, 220 smooth / -34 smooth, 0 instant, 402 smooth / -36 smooth, 0 instant, 404 smooth / -35 smooth, 0 instant, 422 smooth / -41 smooth, 0 instant, 400 smooth
+firefox | the two rules | 450ms apart | rests at 5 5 5 5 5 5 5 5 rows
+  own scrolls: -47 smooth, 0 instant, 428 smooth / -47 smooth, 0 instant, 429 smooth / -31 smooth, 0 instant, 409 smooth / -29 smooth, 0 instant, 416 smooth / -47 smooth, 0 instant, 427 smooth / -29 smooth, 0 instant, 428 smooth / -45 smooth, 0 instant, 412 smooth / -47 smooth, 0 instant, 427 smooth
+firefox | the two rules | 460ms apart | rests at 5 5 5 5 5 5 5 5 rows
+  own scrolls: -39 smooth, 1 instant, 403 smooth / -57 smooth, 0 instant, 418 smooth / -58 smooth, 0 instant, 398 smooth / -56 smooth, 0 instant, 400 smooth / -58 smooth, 0 instant, 400 smooth / -56 smooth, 0 instant, 402 smooth / -39 smooth, 0 instant, 401 smooth / -56 smooth, 0 instant, 419 smooth
+firefox | the two rules, and no stop at a wheel | 350ms apart | rests at 5 5 5 5 5 5 5 5 rows
+  own scrolls: 425 smooth / 409 smooth / 428 smooth / 409 smooth / 427 smooth / 409 smooth / 410 smooth / 410 smooth
+firefox | the two rules, and no stop at a wheel | 440ms apart | rests at 5 5 5 5 5 5 5 5 rows
+  own scrolls: -19 smooth, 404 smooth / -26 smooth, 431 smooth / -22 smooth, 401 smooth / -20 smooth, 421 smooth / -38 smooth, 404 smooth / -36 smooth, 421 smooth / -36 smooth, 421 smooth / -19 smooth, 422 smooth
+firefox | the two rules, and no stop at a wheel | 450ms apart | rests at 5 5 5 5 5 5 5 5 rows
+  own scrolls: -29 smooth, 411 smooth / -47 smooth, 411 smooth / -46 smooth, 429 smooth / -31 smooth, 410 smooth / -46 smooth, 411 smooth / -26 smooth, 414 smooth / -46 smooth, 429 smooth / -47 smooth, 411 smooth
+firefox | the two rules, and no stop at a wheel | 460ms apart | rests at 5 5 5 5 5 5 5 5 rows
+  own scrolls: -57 smooth, 402 smooth / -56 smooth, 402 smooth / -40 smooth, 403 smooth / -39 smooth, 401 smooth / -56 smooth, 401 smooth / -56 smooth, 418 smooth / -55 smooth, 419 smooth / -56 smooth, 401 smooth
+chromium 158.0.8127.18
+chromium | P1 | 350ms apart | rests at 5 5 5 5 5 rows
+  own scrolls: 391 smooth / 406 smooth / 405 smooth / 392 smooth / 373 smooth
+chromium | P1 | 440ms apart | rests at 4 5 5 4 5 rows
+  own scrolls: -60 smooth, 1 instant, 390 smooth / -44 smooth, 1 instant, 405 smooth / -44 smooth, 0 instant, 407 smooth / -59 smooth, 0 instant, 399 smooth / -41 smooth, 1 instant, 373 smooth
+chromium | P1 | 450ms apart | rests at 5 4 4 4 4 rows
+  own scrolls: -45 smooth, 1 instant, 406 smooth / -63 smooth, 1 instant, 370 smooth / -75 smooth, 0 instant, 374 smooth / -59 smooth, 0 instant, 390 smooth / -59 smooth, 0 instant, 390 smooth
+chromium | P1 | 460ms apart | rests at 4 4 4 4 4 rows
+  own scrolls: -80 smooth, 0 instant, 403 smooth / -65 smooth, 1 instant, 386 smooth / -78 smooth, 0 instant, 406 smooth / -77 smooth, 0 instant, 390 smooth / -76 smooth, 0 instant, 392 smooth
+chromium | the two rules | 350ms apart | rests at 5 5 5 5 5 rows
+  own scrolls: 405 smooth / 389 smooth / 390 smooth / 374 smooth / 402 smooth
+chromium | the two rules | 440ms apart | rests at 5 5 4 5 5 rows
+  own scrolls: -43 smooth, 1 instant, 373 smooth / -43 smooth, 1 instant, 373 smooth / -60 smooth, 0 instant, 390 smooth / -44 smooth, 0 instant, 372 smooth / -42 smooth, 1 instant, 373 smooth
+chromium | the two rules | 450ms apart | rests at 4 4 5 4 4 rows
+  own scrolls: -76 smooth, 1 instant, 374 smooth / -77 smooth, 1 instant, 373 smooth / -44 smooth, 1 instant, 392 smooth / -60 smooth, 0 instant, 391 smooth / -58 smooth, 1 instant, 390 smooth
+chromium | the two rules | 460ms apart | rests at 4 4 4 4 4 rows
+  own scrolls: -79 smooth, 1 instant, 404 smooth / -59 smooth, 1 instant, 390 smooth / -77 smooth, 0 instant, 374 smooth / -59 smooth, 1 instant, 390 smooth / -60 smooth, 0 instant, 389 smooth
+chromium | the two rules, and no stop at a wheel | 350ms apart | rests at 5 5 5 5 5 rows
+  own scrolls: 405 smooth / 392 smooth / 403 smooth / 393 smooth / 390 smooth
+chromium | the two rules, and no stop at a wheel | 440ms apart | rests at 5 5 5 5 4 rows
+  own scrolls: -45 smooth, 404 smooth / -43 smooth, 373 smooth / -44 smooth, 406 smooth / -43 smooth, 375 smooth / -60 smooth, 391 smooth
+chromium | the two rules, and no stop at a wheel | 450ms apart | rests at 4 4 4 4 4 rows
+  own scrolls: -58 smooth, 390 smooth / -77 smooth, 374 smooth / -59 smooth, 390 smooth / -76 smooth, 374 smooth / -77 smooth, 390 smooth
+chromium | the two rules, and no stop at a wheel | 460ms apart | rests at 4 4 4 4 4 rows
+  own scrolls: -59 smooth, 395 smooth / -65 smooth, 386 smooth / -78 smooth, 373 smooth / -78 smooth, 373 smooth / -60 smooth, 373 smooth
+webkit 27.2
+webkit | P1 | 350ms apart | rests at 2 2 2 2 2 rows
+  own scrolls: -78 smooth, 0 instant, 275 smooth / -80 smooth, 0 instant, 274 smooth / -80 smooth, 0 instant, 274 smooth / -79 smooth, 0 instant, 275 smooth / -94 smooth, 0 instant, 280 smooth
+webkit | P1 | 440ms apart | rests at 2 2 2 2 2 rows
+  own scrolls: -171 smooth, 0 instant, 266 smooth / -170 smooth, 0 instant, 264 smooth / -170 smooth, 0 instant, 265 smooth / -159 smooth, 0 instant, 275 smooth / -175 smooth, 0 instant, 281 smooth
+webkit | P1 | 450ms apart | rests at 2 2 2 2 2 rows
+  own scrolls: -181 smooth, 0 instant, 295 smooth / -171 smooth, 0 instant, 282 smooth / -179 smooth, 0 instant, 273 smooth / -174 smooth, 0 instant, 278 smooth / -179 smooth, 0 instant, 276 smooth
+webkit | P1 | 460ms apart | rests at 2 2 2 2 2 rows
+  own scrolls: -189 smooth, 0 instant, 278 smooth / -190 smooth, 0 instant, 278 smooth / -189 smooth, 1 instant, 277 smooth / -182 smooth, 1 instant, 271 smooth / -181 smooth, 1 instant, 270 smooth
+webkit | the two rules | 350ms apart | rests at 2 2 2 2 2 rows
+  own scrolls: -78 smooth, 0 instant, 276 smooth / -80 smooth, 0 instant, 274 smooth / -79 smooth, 0 instant, 276 smooth / -77 smooth, 0 instant, 280 smooth / -79 smooth, 0 instant, 274 smooth
+webkit | the two rules | 440ms apart | rests at 2 2 2 2 2 rows
+  own scrolls: -170 smooth, 0 instant, 264 smooth / -170 smooth, 1 instant, 265 smooth / -169 smooth, 1 instant, 266 smooth / -171 smooth, 1 instant, 263 smooth / -167 smooth, 0 instant, 279 smooth
+webkit | the two rules | 450ms apart | rests at 2 2 2 2 2 rows
+  own scrolls: -179 smooth, 0 instant, 272 smooth / -178 smooth, 1 instant, 274 smooth / -180 smooth, 0 instant, 271 smooth / -179 smooth, 0 instant, 273 smooth / -180 smooth, 0 instant, 272 smooth
+webkit | the two rules | 460ms apart | rests at 2 2 2 2 2 rows
+  own scrolls: -182 smooth, 0 instant, 263 smooth / -190 smooth, 0 instant, 277 smooth / -189 smooth, 1 instant, 279 smooth / -190 smooth, 0 instant, 278 smooth / -190 smooth, 0 instant, 277 smooth
+webkit | the two rules, and no stop at a wheel | 350ms apart | rests at 2 2 2 2 2 rows
+  own scrolls: -78 smooth, 279 smooth / -79 smooth, 276 smooth / -89 smooth, 267 smooth / -78 smooth, 280 smooth / -82 smooth, 272 smooth
+webkit | the two rules, and no stop at a wheel | 440ms apart | rests at 2 2 2 2 2 rows
+  own scrolls: -170 smooth, 264 smooth / -170 smooth, 266 smooth / -169 smooth, 265 smooth / -170 smooth, 264 smooth / -169 smooth, 265 smooth
+webkit | the two rules, and no stop at a wheel | 450ms apart | rests at 2 2 2 2 2 rows
+  own scrolls: -180 smooth, 270 smooth / -181 smooth, 271 smooth / -180 smooth, 271 smooth / -179 smooth, 271 smooth / -180 smooth, 274 smooth
+webkit | the two rules, and no stop at a wheel | 460ms apart | rests at 2 2 2 2 2 rows
+  own scrolls: -189 smooth, 277 smooth / -191 smooth, 277 smooth / -191 smooth, 278 smooth / -190 smooth, 278 smooth / -189 smooth, 277 smooth

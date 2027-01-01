@@ -1,0 +1,119 @@
+// #1318: the items' scroll position while a FAB menu closes, and after an opening during closing.
+// Run it as packages/material-x/tests/fab-menu/<name>.browser.test.ts.
+import { it } from 'vitest';
+import { userEvent } from 'vitest/browser';
+import { nextFrame } from '../browser.ts';
+import { CORNER, SIX_LABELS, markup, open, render, settle, setWindow } from './fab-menu.fixtures.ts';
+
+const start = async () => {
+  await setWindow(400, 260);
+  const parts = await render(markup(`size="large" style="${CORNER}"`, SIX_LABELS));
+  await open(parts);
+  return parts;
+};
+
+const look = (parts: any, t0: number) => {
+  const b = parts.buttons.at(-1).getBoundingClientRect();
+  const a = parts.buttons[0].getBoundingClientRect();
+  return `${Math.round(performance.now() - t0)}ms s=${parts.list.scrollTop} first=${Math.round(a.top)} last=${Math.round(b.top)} op=${Number(getComputedStyle(parts.buttons.at(-1)).opacity).toFixed(2)}`;
+};
+it.each(['end', 'middle', 'top'])('close from %s', async (from) => {
+  const parts = await start();
+  if (from !== 'end') parts.list.scrollTop = from === 'middle' ? 100 : 0;
+  await nextFrame();
+  const t0 = performance.now();
+  const out = [look(parts, t0)];
+  parts.fab.click();
+  for (let i = 0; i < 6; i++) { await nextFrame(); out.push(look(parts, t0)); }
+  console.log(`PROBE close ${from} | ` + out.join(' | '));
+});
+it.each(['Escape'])('close by %s', async () => {
+  const parts = await start();
+  const t0 = performance.now();
+  const out = [look(parts, t0)];
+  await userEvent.keyboard('{Escape}');
+  for (let i = 0; i < 4; i++) { out.push(look(parts, t0)); await nextFrame(); }
+  console.log('PROBE close Escape | ' + out.join(' | '));
+});
+it('close, position given back in the next frame', async () => {
+  const parts = await start();
+  const t0 = performance.now();
+  const before = parts.list.scrollTop;
+  parts.fab.click();
+  const out = [look(parts, t0)];
+  await new Promise<void>((r) => requestAnimationFrame(() => { out.push(look(parts, t0)); parts.list.scrollTop = before; r(); }));
+  for (let i = 0; i < 4; i++) { await nextFrame(); out.push(look(parts, t0)); }
+  console.log('PROBE close given back | ' + out.join(' | '));
+});
+it.each([0, 60, 200, 450])('reopen after %s ms', async (ms) => {
+  const parts = await start();
+  parts.fab.click();
+  await nextFrame();
+  await new Promise((r) => setTimeout(r, ms));
+  const shown = parts.layer.matches(':popover-open');
+  const t0 = performance.now();
+  parts.fab.click();
+  const out = [look(parts, t0)];
+  for (let i = 0; i < 4; i++) { await nextFrame(); out.push(look(parts, t0)); }
+  await settle(parts);
+  out.push('end ' + look(parts, t0));
+  console.log(`PROBE reopen after ${ms} ms, layer shown ${shown} | ` + out.join(' | '));
+});
+it('reopen, given again in the next frame', async () => {
+  const parts = await start();
+  parts.fab.click();
+  await nextFrame();
+  const t0 = performance.now();
+  parts.fab.click();
+  const out = [look(parts, t0)];
+  await new Promise<void>((r) => requestAnimationFrame(() => { out.push(look(parts, t0)); parts.list.scrollTop = parts.list.scrollHeight; r(); }));
+  for (let i = 0; i < 4; i++) { await nextFrame(); out.push(look(parts, t0)); }
+  await settle(parts);
+  out.push('end ' + look(parts, t0));
+  console.log('PROBE reopen given again | ' + out.join(' | '));
+});
+
+const frames = async (parts: any, name: string, act: (before: number) => void) => {
+  const before = parts.list.scrollTop;
+  const t0 = performance.now();
+  act(before);
+  const out: string[] = [];
+  for (let i = 0; i < 6; i++) { await new Promise((r) => requestAnimationFrame(r)); out.push(look(parts, t0)); }
+  console.log(`PROBE ${name} | ` + out.join(' | '));
+};
+it('A close, set in the click', async () => {
+  const parts = await start();
+  await frames(parts, 'A close, set in the click', (b) => { parts.fab.click(); parts.list.scrollTop = b; });
+});
+it('B close, set in the 1st and 2nd frame', async () => {
+  const parts = await start();
+  await frames(parts, 'B close, 1st and 2nd frame', (b) => { parts.fab.click(); requestAnimationFrame(() => { parts.list.scrollTop = b; requestAnimationFrame(() => { parts.list.scrollTop = b; }); }); });
+});
+it('C close, set in a scroll listener', async () => {
+  const parts = await start();
+  await frames(parts, 'C close, scroll listener', (b) => { parts.list.addEventListener('scroll', () => { if (parts.list.scrollTop !== b) parts.list.scrollTop = b; }); parts.fab.click(); });
+});
+it('D close, set in the 1st frame after a layout', async () => {
+  const parts = await start();
+  await frames(parts, 'D close, frame after a layout', (b) => { parts.fab.click(); requestAnimationFrame(() => { parts.list.getBoundingClientRect(); parts.list.scrollTop = b; parts.list.getBoundingClientRect(); }); });
+});
+it('E close, without inert', async () => {
+  const parts = await start();
+  await frames(parts, 'E close, without inert', () => { parts.fab.click(); parts.list.inert = false; });
+});
+it.each(['click', 'timer'])('F plain page, %s', async (when) => {
+  await setWindow(400, 260);
+  document.body.innerHTML = '<style>#p{all:unset;display:block;position:fixed;inset:0 0 60px 0}#s{height:200px;overflow-y:auto}#s div{height:600px;background:linear-gradient(red,blue)}</style><div id="p" popover="auto"><div id="s"><div></div></div></div>';
+  const p = document.querySelector<HTMLElement>('#p')!, s = document.querySelector<HTMLElement>('#s')!;
+  p.showPopover(); s.scrollTop = 300;
+  await nextFrame(); await nextFrame();
+  const out = [s.scrollTop];
+  if (when === 'timer') await new Promise((r) => setTimeout(r, 200));
+  p.hidePopover(); out.push(s.scrollTop);
+  for (let i = 0; i < 3; i++) { await nextFrame(); out.push(s.scrollTop); }
+  s.scrollTop = 300; out.push(-1);
+  for (let i = 0; i < 3; i++) { await nextFrame(); out.push(s.scrollTop); }
+  p.showPopover(); s.scrollTop = 300; out.push(-2, s.scrollTop);
+  for (let i = 0; i < 3; i++) { await nextFrame(); out.push(s.scrollTop); }
+  console.log('PROBE F plain ' + when + ' | open, hidden, frames, set again (-1), frames, shown and set (-2), frames: ' + out.join(' '));
+});

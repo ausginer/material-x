@@ -233,17 +233,13 @@
 }
 
 /*
- * The part of a token's name that is the name of its table's set. Halfway
- * between the two roles, its contrast with the surface is 4.5:1 or more in each
- * scheme that the picker offers, which `outline` alone doesn't have in a light
- * one, and it differs from the rest of the name more than `on-surface-variant`.
+ * The part of a token's name that is the name of its table's set. Its contrast
+ * with the surface is about 4.25:1 in the light scheme, under the 4.5:1 of other
+ * text, because a darker color is hard to tell from the rest of the name
+ * (`repo:RD-289` property 2).
  */
 .token-set-part {
-  color: color-mix(
-    in srgb,
-    var(--md-sys-color-outline),
-    var(--md-sys-color-on-surface-variant)
-  );
+  color: var(--md-sys-color-outline);
 }
 
 /* A token's copy button, on a spec page and a component page, with the state layer and focus ring of the

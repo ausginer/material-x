@@ -1,0 +1,18 @@
+firefox 159.0 contain, without snapping, a wheel past the first: page from 100 to 0
+firefox 159.0 contain, without snapping, a wheel past the last: page from 100 to 600
+firefox 159.0 contain, with mandatory snapping, a wheel past the first: page from 100 to 0
+firefox 159.0 contain, with mandatory snapping, a wheel past the last: page from 100 to 600
+firefox 159.0 selection after showModal(), select() in the listener: 0 to 2 of 2, focused true
+firefox 159.0 selection after showModal(), and again in a microtask: 0 to 2 of 2, focused true
+webkit 27.2 contain, without snapping, a wheel past the first: page from 100 to 100
+webkit 27.2 contain, without snapping, a wheel past the last: page from 100 to 100
+webkit 27.2 contain, with mandatory snapping, a wheel past the first: page from 100 to 100
+webkit 27.2 contain, with mandatory snapping, a wheel past the last: page from 100 to 100
+webkit 27.2 selection after showModal(), select() in the listener: 0 to 0 of 2, focused true
+webkit 27.2 selection after showModal(), and again in a microtask: 0 to 2 of 2, focused true
+chromium 158.0.8127.18 contain, without snapping, a wheel past the first: page from 100 to 100
+chromium 158.0.8127.18 contain, without snapping, a wheel past the last: page from 100 to 100
+chromium 158.0.8127.18 contain, with mandatory snapping, a wheel past the first: page from 100 to 100
+chromium 158.0.8127.18 contain, with mandatory snapping, a wheel past the last: page from 100 to 100
+chromium 158.0.8127.18 selection after showModal(), select() in the listener: 0 to 2 of 2, focused true
+chromium 158.0.8127.18 selection after showModal(), and again in a microtask: 0 to 2 of 2, focused true

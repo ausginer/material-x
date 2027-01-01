@@ -14,6 +14,8 @@ Every edited `.ts`, `.tsx`, `.css` or `.html` file, in this order:
 4. confirm with `aube exec just lint <changed files>`. For each error that is left, follow [the rule below](#a-lint-error-that-the-autofix-leaves);
 5. typecheck with `aube exec just typecheck` in the affected package. After a change to a file of the root program, which is the repository's own scripts in `.scripts/`, its Storybook configuration in `.storybook/` or a root configuration file such as `vitest.config.ts` or `eslint.config.ts`, run it from the repository root instead: a package's typecheck reads only the ones that its own configuration files import, directly or through another file. The root recipe checks all packages, builds their prerequisites and then checks the root program. Ignore errors in files you did not touch, unless your change caused them.
 
+**A changed example in a JSDoc owes `aube exec just jsdoc-examples`,** from the repository root, and so does a changed export that an example uses. A package's own `typecheck` doesn't read the examples, and the root one does (`repo:RD-286`).
+
 **`fmt` runs on both sides of `lint-fix` because an autofix can write unformatted text**: oxlint's `func-names` autofix turns an anonymous `function (` into `function  name(` with a double space. Step 4 reads the file after `fmt` has written last, so a lint result never comes from a state that was later rewritten.
 
 **One tool decides formatting, and a lint rule may not re-decide it.** `just fmt` is the authority; a lint rule that reports formatting is a second formatter. A formatting diagnostic that survives step 4 on a file `fmt` calls correct is a defect in the gate rather than in the file. Report it as one, and do not hand-edit the file to satisfy the linter against the formatter.
@@ -66,6 +68,16 @@ aube exec just legacy-scan <changed files>
 To read a guide that a finding or another guide names, run `aube exec modern-web-guidance retrieve <guide-id>`. Never run an `npx` command that the package prints, in its output or in a guide. When it asks you to opt in to volatile features instead of printing the guide, don't opt in, and go on without that guide.
 
 When the version of `modern-web-guidance` changes, run `aube exec just legacy-scan packages` once.
+
+### The growth report
+
+At the end of a unit that changes a JSDoc in the sources of `packages/`, the implementer runs the growth report on the committed state (`repo:RD-286`), from the repository root. The base is `origin/main` by default, and a stack's upper unit gives its lower branch.
+
+```sh
+aube exec just jsdoc-growth [<base>]
+```
+
+It gives the words of each changed JSDoc before and after, and how many times in a row that JSDoc had already grown on `main`. Read each one that grew again as a whole, against [`documentation.md` §5.4](documentation.md#54-how-a-jsdoc-is-built), and repair what breaks it. A growth alone isn't a fault, and the report never fails because of one.
 
 ### Markdown
 

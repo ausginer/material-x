@@ -1,0 +1,30 @@
+The 16 rows of #1278 in home.node.test.ts, on the site built from each home.styles.css, 2026-12-30.
+LABEL: the label alone on the first line, and the controls in order from the start edge.
+TEXT: the color's text at the start of a line or directly after the switch.
+ONE: one line, with the text at the end edge.
+
+old: the sheet at cef71505a.
+label-always-alone: without `flex-basis: auto` from 1200px.
+no-end-margin: without the text's automatic margin from 1200px.
+end-margin-always: with that margin at each width.
+no-swatch-line: without the swatches' own line under 600px.
+good: the repair.
+
+old chromium: 4/16 pass; failed: LABEL 500px; LABEL 599px; LABEL 610px; LABEL 730px; LABEL 850px; LABEL 970px; LABEL 1160px; TEXT 600px; TEXT 730px; TEXT 970px; TEXT 1160px; should never have more lines in a wider window
+old firefox: 4/16 pass; failed: LABEL 500px; LABEL 599px; LABEL 610px; LABEL 730px; LABEL 850px; LABEL 970px; LABEL 1160px; TEXT 600px; TEXT 730px; TEXT 970px; TEXT 1160px; should never have more lines in a wider window
+old webkit: 4/16 pass; failed: LABEL 500px; LABEL 599px; LABEL 610px; LABEL 730px; LABEL 850px; LABEL 970px; LABEL 1160px; TEXT 600px; TEXT 730px; TEXT 970px; TEXT 1160px; should never have more lines in a wider window
+label-always-alone chromium: 14/16 pass; failed: ONE 1200px; ONE 1280px
+label-always-alone firefox: 14/16 pass; failed: ONE 1200px; ONE 1280px
+label-always-alone webkit: 14/16 pass; failed: ONE 1200px; ONE 1280px
+no-end-margin chromium: 14/16 pass; failed: ONE 1200px; ONE 1280px
+no-end-margin firefox: 14/16 pass; failed: ONE 1200px; ONE 1280px
+no-end-margin webkit: 14/16 pass; failed: ONE 1200px; ONE 1280px
+end-margin-always chromium: 5/16 pass; failed: LABEL 320px; LABEL 480px; LABEL 500px; LABEL 599px; LABEL 610px; LABEL 850px; LABEL 970px; TEXT 600px; TEXT 730px; TEXT 970px; TEXT 1160px
+end-margin-always firefox: 5/16 pass; failed: LABEL 320px; LABEL 480px; LABEL 500px; LABEL 599px; LABEL 610px; LABEL 850px; LABEL 970px; TEXT 600px; TEXT 730px; TEXT 970px; TEXT 1160px
+end-margin-always webkit: 5/16 pass; failed: LABEL 320px; LABEL 480px; LABEL 500px; LABEL 599px; LABEL 610px; LABEL 850px; LABEL 970px; TEXT 600px; TEXT 730px; TEXT 970px; TEXT 1160px
+no-swatch-line chromium: 15/16 pass; failed: should never have more lines in a wider window
+no-swatch-line firefox: 15/16 pass; failed: should never have more lines in a wider window
+no-swatch-line webkit: 15/16 pass; failed: should never have more lines in a wider window
+good chromium: 16/16 pass; failed: none
+good firefox: 16/16 pass; failed: none
+good webkit: 16/16 pass; failed: none

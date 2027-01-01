@@ -1,0 +1,86 @@
+import { expect, it } from 'vitest';
+import { commands, server } from 'vitest/browser';
+import { capture, nextFrame, whenFontsReady } from './browser.ts';
+import { barOf, createTabs } from './tabs/tabs.fixtures.ts';
+const out = (k: string, v: unknown) => console.log('PROBE ' + server.browser + ' ' + k + ' ' + JSON.stringify(v));
+const LAB = ['First destination', 'Second destination', 'Third destination', 'Fourth destination'];
+// Each form replaces the bar's own containment, in its shadow tree, so that a page's ::part still wins over it.
+const FORMS: Record<string, string> = {
+  plain: '',
+  contain: '',
+  relative: 'contain: none; position: relative',
+  'will-change transform': 'contain: none; will-change: transform',
+  'will-change position': 'contain: none; will-change: position',
+  'relative + will-change position': 'contain: none; position: relative; will-change: position',
+};
+const PAGES: Record<string, string> = {
+  none: '',
+  static: 'position: static',
+  sticky: 'position: sticky; top: 0',
+  'will-change scroll-position': 'will-change: scroll-position',
+  margin: 'margin-inline: 12px 24px',
+  border: 'border-block-end: 3px solid Highlight',
+  'static + will-change scroll-position': 'position: static; will-change: scroll-position',
+};
+const put = async (form: string, layout: string | undefined, parent: HTMLElement, width?: number) => {
+  const r = await createTabs({ layout: layout as 'scrollable' | undefined, labels: LAB, panels: 0, selected: 0, parent, ...(width ? { width } : {}) });
+  const st = document.createElement('style');
+  st.textContent = '@media (forced-colors: active) { div.bar { ' + FORMS[form] + ' }  }';
+  r.tabs.shadowRoot!.append(st);
+  return r;
+};
+const sheet = (css: string) => { const e = document.createElement('style'); e.textContent = css; document.head.append(e); return e; };
+const round = (n: number) => Math.round(n * 10) / 10;
+it.skipIf(server.browser === 'webkit')('forms', { tags: ['playwright'], timeout: 300000 }, async () => {
+  for (const form of Object.keys(FORMS)) for (const layout of [undefined, 'scrollable']) {
+    await commands.emulateForcedColors(form !== 'plain');
+    const key = form + ' | ' + (layout ?? 'fixed');
+    const wrap = document.createElement('div'); document.body.append(wrap);
+    // 1. the baseline
+    wrap.style.cssText = 'display: flex; align-items: baseline; gap: 16px; inline-size: 700px; font: 16px/24px sans-serif';
+    const h = document.createElement('h2'); h.style.cssText = 'margin: 0; font: inherit'; h.textContent = 'Orders'; wrap.append(h);
+    let { tabs } = await put(form, layout, wrap, 600); await whenFontsReady(); await nextFrame();
+    const base = round(h.getBoundingClientRect().top - tabs.getBoundingClientRect().top);
+    wrap.replaceChildren();
+    // 2. what the page's own box scrolls to, with tabs wider than it
+    wrap.style.cssText = 'overflow: auto; inline-size: 300px';
+    const s = sheet('mx-tab::part(impl) { min-inline-size: 150px } mx-tabs[layout=scrollable]::part(bar) { overflow: visible }');
+    ({ tabs } = await put(form, layout, wrap)); await nextFrame();
+    const max = wrap.scrollWidth - wrap.clientWidth, maxY = wrap.scrollHeight - wrap.clientHeight; s.remove(); wrap.replaceChildren();
+    // 3. a fixed and an absolute box of the page's inside a tab
+    wrap.style.cssText = 'position: relative; margin: 60px 0 0 40px; inline-size: 300px; block-size: 120px';
+    let r = await put(form, layout, wrap, 300); await nextFrame();
+    const f = document.createElement('span'); f.style.cssText = 'position: fixed; inset: 0 auto auto 0; inline-size: 30px; block-size: 20px; background: red'; r.items[1]!.append(f); await nextFrame();
+    const fr = f.getBoundingClientRect(); const fixed = [round(fr.left), round(fr.top)], hit = document.elementFromPoint(10, 10) === f; f.remove();
+    // 4. a negative z-index in a tab, under the bar's background or not
+    const z = document.createElement('span'); z.style.cssText = 'position: absolute; z-index: -1; inset: 0 auto auto 0; inline-size: 30px; block-size: 20px; background: red'; r.items[1]!.append(z); await nextFrame();
+    const zr = z.getBoundingClientRect(); z.remove(); wrap.replaceChildren();
+    out('page ' + key, { base, max, maxY, fixed, hit, abs: [round(zr.left), round(zr.top)] });
+    wrap.remove();
+  }
+  await commands.emulateForcedColors(true);
+  for (const form of Object.keys(FORMS).slice(1)) for (const layout of [undefined, 'scrollable']) for (const page of Object.keys(PAGES)) {
+    const s = sheet('mx-tabs::part(bar) { ' + PAGES[page] + ' }');
+    const wrap = document.createElement('div'); wrap.style.cssText = 'position: relative; padding: 20px 20px 60px; inline-size: 340px; background: Canvas; color: CanvasText'; document.body.append(wrap);
+    const { tabs } = await put(form, layout, wrap, 300); await nextFrame();
+    const cs = getComputedStyle(barOf(tabs)); const im = await capture(wrap); const h = Math.round(barOf(tabs).getBoundingClientRect().height);
+    const dark = (y: number) => { let n = 0, a = -1, b = -1; for (let x = 0; x < im.width; x++) if (im.data[(y * im.width + x) * 4]! < 128) { n++; if (a < 0) a = x; b = x; } return n ? a + '-' + b + '/' + n : '0'; };
+    const full: string[] = []; for (let y = 0; y < im.height; y++) { const d = dark(y); if (Number(d.split('/')[1] ?? 0) > 200) full.push(y + ': ' + d); }
+    const d = tabs.shadowRoot!.querySelector('.divider')!.getBoundingClientRect(), w = wrap.getBoundingClientRect();
+    out('line ' + form + ' | ' + (layout ?? 'fixed') + ' | ' + page, { bar: cs.contain + ' ' + cs.position + ' ' + cs.willChange, lastRowOfBar: 20 + h - 1, rowsOver200px: full, divider: [round(d.left - w.left), round(d.top - w.top), round(d.width)] });
+    wrap.remove(); s.remove();
+  }
+  await commands.emulateForcedColors(false); expect(true).toBe(true);
+});
+// A page's sticky on the part, and on the host: does the bar stay in view
+it('sticky', { timeout: 60000 }, async () => {
+  for (const where of ['part', 'host']) {
+    const s = sheet(where === 'part' ? 'mx-tabs::part(bar) { position: sticky; top: 0 }' : 'mx-tabs { position: sticky; top: 0 }');
+    const box = document.createElement('div'); box.style.cssText = 'overflow: auto; block-size: 200px; inline-size: 400px'; document.body.append(box);
+    const { tabs } = await createTabs({ labels: LAB, panels: 0, selected: 0, parent: box }); const long = document.createElement('div'); long.style.blockSize = '900px'; box.append(long);
+    box.scrollTop = 300; await nextFrame();
+    out('sticky on the ' + where, { barTopInBox: round(barOf(tabs).getBoundingClientRect().top - box.getBoundingClientRect().top) });
+    box.remove(); s.remove();
+  }
+  expect(true).toBe(true);
+});

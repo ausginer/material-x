@@ -1,0 +1,48 @@
+# Mutations: .plan/comment-checks-1/unit-2.mutations.ts
+
+The code at 9723f53a559c23c406c1061066066b3d55dc5278, the file and the runner at 9723f53a559c23c406c1061066066b3d55dc5278, in chromium.
+
+- chromium, unmutated: 91 rows ran, 0 failed, 0 skipped
+
+| Mutation | Group | chromium | Engines |
+| --- | --- | --- | --- |
+| typed loose: ts blocks are checked without the strict settings | mechanism | as expected (1) |  |
+| scripts strict: js blocks are checked with the strict settings | mechanism | as expected (3) |  |
+| syntax only: only the syntax of a block is checked | mechanism | as expected (18) |  |
+| no given: a ts block doesn't get the names of the fence's line | mechanism | as expected (2) |  |
+| own names: a block gets a name that it already has | mechanism | as expected (1) |  |
+| script values: a js block gets the exports as values | mechanism | as expected (1) |  |
+| no default: the default export is left out | mechanism | as expected (3) |  |
+| untyped given: a js block's name without a type is any | mechanism | as expected (3) |  |
+| line: an error is reported one line later | mechanism | as expected (19) |  |
+| unclosed: a block with no closing fence is left out | mechanism | as expected (2) |  |
+| no tsx: a tsx block isn't read | mechanism | as expected (1) |  |
+| every language: a block of any language is read as ts | mechanism | as expected (5) |  |
+| top level only: the JSDoc of a member isn't read | mechanism | as expected (1) |  |
+| examples exit code: the examples check exits with 0 | mechanism | as expected (1) |  |
+| no address: an address of a scope is no pointer | mechanism | as expected (2) |  |
+| no family: a bare identifier is no pointer | mechanism | as expected (4) |  |
+| no issue: an issue is no pointer | mechanism | as expected (1) |  |
+| reads code: the code is read too | mechanism | as expected (4) |  |
+| strings: a string is read as code | mechanism | as expected (1) |  |
+| other issues: another repository's issue is a pointer | mechanism | as expected (3) |  |
+| reads sources: a source is read | mechanism | as expected (1) |  |
+| declarations exit code: the declarations check exits with 0 | mechanism | as expected (1) |  |
+| no example tag: an `@example` tag passes | mechanism | as expected (5) |  |
+| tag at the start only: an `@example` in the middle of a line passes | mechanism | as expected (1) |  |
+| at at the start only: an `@` after a space passes | mechanism | as expected (1) |  |
+| every at: an `@` anywhere in the code is reported | mechanism | as expected (1) |  |
+| outside the code: an `@` outside an example is reported | mechanism | as expected (3) |  |
+| constructor passes: a constructor's JSDoc with tags alone passes | mechanism | as expected (1) |  |
+| any constructor: every constructor's JSDoc is reported | mechanism | as expected (1) |  |
+| every comment: a comment that isn't a JSDoc is read | mechanism | as expected (1) |  |
+| separate statements: each name of a js block is a statement of its own | mechanism | as expected (3) |  |
+| specifier: a default export has the name of its specifier | mechanism | as expected (2) |  |
+| both names: a default export that has a name of its own is given twice | mechanism | as expected (1) |  |
+| every digit: a color of six digits is an issue | mechanism | as expected (1) |  |
+| rule off: the configuration turns the rule on the JSDoc form off | mechanism | as expected (4) |  |
+| declarations read: the configuration has the two rules on in a declaration file | mechanism | as expected (5) |  |
+
+Groups: mechanism 36, engine 0, doubted 0, other 0.
+
+Every outcome is as expected, and no mutation differs between engines.

@@ -1,0 +1,25 @@
+The affected files, unmutated, at be13d813c, 2026-12-30, one engine at a time, on a machine that other sessions used too.
+passed / skipped. A skipped row has an engine condition of its own, which the unit does not add. No row failed.
+During the Chromium run, a dry run of the mutation script changed the sources for a moment and restored them. The
+chromium job of verify on this head (run 52824438096) passes the same files, so it stands beside that column.
+
+file                                                  chromium      firefox       webkit
+axe.browser.test.ts                                   174 / 0       0 / 174       0 / 174
+chip/chip-press.browser.test.ts                       34 / 0        34 / 0        34 / 0
+chip/chip-set.browser.test.ts                         89 / 0        88 / 1        88 / 1
+chip/chip.browser.test.ts                             126 / 0       117 / 9       117 / 9
+chip/chip.spec.browser.test.ts                        180 / 0       180 / 0       170 / 10
+core/utils/useARIAReferences.browser.test.ts          197 / 0       190 / 7       190 / 7
+core/utils/useFocusVisible.browser.test.ts            156 / 0       156 / 0       156 / 0
+forced-colors/forced-colors.spec.browser.test.ts      230 / 0       230 / 0       0 / 230
+forwarded-children.browser.test.ts                    120 / 0       120 / 0       120 / 0
+forwarded-slots.browser.test.ts                       140 / 0       134 / 6       134 / 6
+parent-child-sequences.browser.test.ts                11 / 0        11 / 0        11 / 0
+parent-child.browser.test.ts                          45 / 0        45 / 0        45 / 0
+preflight-restore.browser.test.ts                     4 / 0         4 / 0         4 / 0
+reduced-motion.browser.test.ts                        120 / 0       120 / 0       120 / 0
+roving-children.browser.test.ts                       44 / 0        44 / 0        44 / 0
+tooltip/rich-tooltip.browser.test.ts                  98 / 0        90 / 8        90 / 8
+tooltip/tooltip.browser.test.ts                       103 / 0       103 / 0       103 / 0
+traits-baseline.browser.test.ts                       2 / 0         2 / 0         2 / 0
+total                                                 1873 / 0      1668 / 205    1428 / 445

@@ -15,10 +15,8 @@ import '../src/card/link-card.ts';
 import '../src/carousel/carousel-button-item.ts';
 import '../src/carousel/carousel-link-item.ts';
 import '../src/checkbox/checkbox.ts';
-import '../src/chip/assist-chip.ts';
 import '../src/chip/filter-chip.ts';
 import '../src/chip/input-chip.ts';
-import '../src/chip/suggestion-chip.ts';
 import '../src/fab/fab.ts';
 import '../src/fab/link-fab.ts';
 import '../src/fab-menu/fab-menu.ts';
@@ -27,6 +25,7 @@ import '../src/list/list-button-item.ts';
 import '../src/list/list-link-item.ts';
 import '../src/navigation/navigation-item.ts';
 import '../src/radio/radio.ts';
+import '../src/scroll-field/scroll-field.ts';
 import '../src/search/search-bar.ts';
 import '../src/select/option.ts';
 import '../src/select/select.ts';
@@ -125,9 +124,7 @@ export const PRESSABLE: readonly Focusable[] = [
     'mx-carousel-link-item',
     '<mx-carousel-link-item href="#" style="block-size: 80px">Label</mx-carousel-link-item>',
   ],
-  ['mx-assist-chip', '<mx-assist-chip>Label</mx-assist-chip>'],
   ['mx-filter-chip', '<mx-filter-chip>Label</mx-filter-chip>'],
-  ['mx-suggestion-chip', '<mx-suggestion-chip>Label</mx-suggestion-chip>'],
   [
     'mx-input-chip',
     '<mx-input-chip removelabel="Remove">Label</mx-input-chip>',
@@ -136,6 +133,10 @@ export const PRESSABLE: readonly Focusable[] = [
   [
     'mx-list-link-item',
     '<mx-list-link-item href="#">Label</mx-list-link-item>',
+  ],
+  [
+    'mx-scroll-field',
+    '<mx-scroll-field aria-label="Weight"></mx-scroll-field>',
   ],
   ['mx-slider', '<mx-slider aria-label="Volume"></mx-slider>'],
   ['mx-tab', '<mx-tab>Label</mx-tab>'],

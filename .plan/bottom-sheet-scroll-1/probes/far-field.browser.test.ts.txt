@@ -1,0 +1,70 @@
+/**
+ * Probe of the closure of #1230: whether mx-dialog's opening leaves a focused field far below out of view in WebKit.
+ *
+ * Copy it to packages/material-x/tests/dialog/zz-far-field.browser.test.ts. Every case "fails" with its reading. Run it in
+ * packages/material-x, with the engine of the question:
+ *
+ * MX_TEST_ENGINES=webkit aube exec vitest run -c vitest.config.ts --reporter=json tests/dialog/zz-far-field.browser.test.ts
+ */
+import { afterEach, it } from 'vitest';
+import { page } from 'vitest/browser';
+import '../../src/bottom-sheet/bottom-sheet.ts';
+import '../../src/side-sheet/side-sheet.ts';
+import '../../src/dialog/dialog.ts';
+import '../../src/button/button.ts';
+import '../../src/text-field/text-field.ts';
+const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
+const frame = () => new Promise((r) => requestAnimationFrame(r));
+afterEach(() => { document.body.replaceChildren(); window.scrollTo(0, 0); });
+const say = (s: string) => { const e = new Error(s); e.stack = s; throw e; };
+const gap = (px: number) => '<div style="height:' + px + 'px">text</div>';
+const N = 20;
+// content, and how the field is prepared: 'part' selects a part, 'caret' puts a caret at the end, '' leaves it untouched
+const E: Record<string, [string, string]> = {
+  '<input value autofocus>, a part selected': ['<button>A</button>' + gap(1500) + '<input id="x" value="abcdef" autofocus>' + gap(1500), 'part'],
+  '<input value autofocus>, untouched': ['<button>A</button>' + gap(1500) + '<input id="x" value="abcdef" autofocus>' + gap(1500), ''],
+  '<input value autofocus>, a caret': ['<button>A</button>' + gap(1500) + '<input id="x" value="abcdef" autofocus>' + gap(1500), 'caret'],
+  '<input> without a value, the first that takes focus': [gap(1500) + '<input id="x">' + gap(1500), ''],
+  '<input value>, untouched, the first that takes focus': [gap(1500) + '<input id="x" value="abcdef">' + gap(1500), ''],
+  'mx-text-field autofocus, a part selected': ['<button>A</button>' + gap(1500) + '<mx-text-field id="x" value="abcdef" autofocus></mx-text-field>' + gap(1500), 'part'],
+  '<button autofocus>': ['<button>A</button>' + gap(1500) + '<button id="x" autofocus>B</button>' + gap(1500), ''],
+};
+const T: Record<string, string> = {
+  'mx-dialog': 'mx-dialog',
+  'mx-bottom-sheet': 'mx-bottom-sheet',
+  'mx-side-sheet': 'mx-side-sheet',
+  'a native <dialog>': 'dialog',
+  'a native <dialog>, preventScroll': 'dialog',
+};
+for (const [t, tag] of Object.entries(T)) for (const [e, [html, how]] of Object.entries(E)) {
+  if (tag !== 'mx-dialog' && !e.includes('part selected') && !e.includes('caret')) continue;
+  it(t + ' | ' + e, async () => {
+    await page.viewport(1000, 600);
+    const seen: string[] = []; let missed = 0; let moved = 0;
+    for (let k = 0; k < N; k++) {
+      const native = tag === 'dialog';
+      document.body.innerHTML = '<div style="inline-size:3000px;block-size:3000px"></div><' + tag + ' id="h"' + (native ? ' style="padding:0"' : '') + '>'
+        + (native ? '<div class="content" style="max-block-size:400px;overflow-y:auto">' + html + '</div>' : html) + '</' + tag + '>';
+      await wait(60);
+      const h = document.querySelector('#h') as any; const x = h.querySelector('#x') as any;
+      const field = x.shadowRoot?.querySelector('input') ?? x;
+      if (how === 'part') field.setSelectionRange(2, 5);
+      if (how === 'caret') field.setSelectionRange(6, 6);
+      window.scrollTo(500, 500); await wait(60);
+      const view = (h.shadowRoot?.querySelector('.content') ?? h.querySelector('.content')) as HTMLElement;
+      h.showModal();
+      if (native) x.focus(t.endsWith('preventScroll') ? { preventScroll: true } : undefined);
+      const trace: number[] = [view.scrollTop];
+      const start = performance.now();
+      while (performance.now() - start < 1000) { await frame(); const s = Math.round(view.scrollTop); if (s !== trace.at(-1)) trace.push(s); }
+      const v = view.getBoundingClientRect(); const b = field.getBoundingClientRect();
+      const inView = b.top >= v.top - 1 && b.bottom <= v.bottom + 1;
+      if (!inView) missed++;
+      if (scrollX !== 500 || scrollY !== 500) moved++;
+      if (document.activeElement !== x) seen.push('NOT FOCUSED');
+      seen.push((inView ? 'in' : 'OUT') + ' at ' + Math.round(b.top - v.top) + '..' + Math.round(b.bottom - v.top) + ' of ' + Math.round(v.height) + ' [' + trace.join('>') + ']');
+    }
+    const tally: Record<string, number> = {}; for (const s of seen) tally[s] = (tally[s] ?? 0) + 1;
+    say('out of view ' + missed + ' of ' + N + ' | page moved ' + moved + ' | scrollTop: ' + Object.entries(tally).map(([s, n]) => n + 'x ' + s).join(', '));
+  }, 90000);
+}

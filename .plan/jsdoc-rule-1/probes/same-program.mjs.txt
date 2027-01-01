@@ -1,0 +1,17 @@
+// Prints whether two versions of a file are one program: each is printed from its
+// syntax tree without comments, types included.
+// node same-program.mjs <repository> <base revision> <file>
+import { createRequire } from 'node:module';
+import { execFile } from 'node:child_process';
+import { readFile } from 'node:fs/promises';
+import { promisify } from 'node:util';
+const [root, base, path] = process.argv.slice(2);
+const ts = createRequire(root + '/package.json')('typescript');
+const strip = (text) => ts.createPrinter({ removeComments: true }).printFile(ts.createSourceFile('a.ts', text, ts.ScriptTarget.ESNext, true));
+const { stdout: before } = await promisify(execFile)('git', ['-C', root, 'show', base + ':' + path]);
+const after = await readFile(root + '/' + path, 'utf8');
+const mutated = after.replace('DEFAULT_THRESHOLD = 0.002', 'DEFAULT_THRESHOLD = 0.003');
+console.log('the sources are equal:', before === after);
+console.log('a comment is left:', /\/\*|\/\//u.test(strip(after)));
+console.log('without comments, base and head are equal:', strip(before) === strip(after));
+console.log('without comments, base and the head with 0.002 changed to 0.003 are equal:', strip(before) === strip(mutated));

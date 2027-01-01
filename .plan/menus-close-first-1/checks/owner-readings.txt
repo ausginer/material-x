@@ -1,0 +1,517 @@
+At 2b1ffdacf (origin/main), Playwright, 2026-12-29. F0 = main; F1 = the menu closes before the listeners of the click; F2 = F1, and the menu focuses the element that opened it when the platform returned no focus.
+
+chromium F0 M plain, showModal, Enter, on item | {"ok":false,"at":"body.mx-test-body","from":"button#b","under":"button#in","seen":["at mx-menu-item#a open true"]}
+chromium F1 M plain, showModal, Enter, on item | {"ok":true,"at":"button#b","from":"button#b","under":"button#in","seen":["at button#b open false"]}
+chromium F2 M plain, showModal, Enter, on item | {"ok":true,"at":"button#b","from":"button#b","under":"button#in","seen":["at button#b open false"]}
+chromium F0 M plain, showModal, Enter, on menu | {"ok":false,"at":"body.mx-test-body","from":"button#b","under":"button#in","seen":["at mx-menu-item#a open true"]}
+chromium F1 M plain, showModal, Enter, on menu | {"ok":true,"at":"button#b","from":"button#b","under":"button#in","seen":["at button#b open false"]}
+chromium F2 M plain, showModal, Enter, on menu | {"ok":true,"at":"button#b","from":"button#b","under":"button#in","seen":["at button#b open false"]}
+chromium F0 M plain, showModal, press, on item | {"ok":false,"at":"body.mx-test-body","from":"button#b","under":"button#in","seen":["at mx-menu-item#a open true"]}
+chromium F1 M plain, showModal, press, on item | {"ok":true,"at":"button#b","from":"button#b","under":"button#in","seen":["at button#b open false"]}
+chromium F2 M plain, showModal, press, on item | {"ok":true,"at":"button#b","from":"button#b","under":"button#in","seen":["at button#b open false"]}
+chromium F0 M plain, showModal, press, on menu | {"ok":false,"at":"body.mx-test-body","from":"button#b","under":"button#in","seen":["at mx-menu-item#a open true"]}
+chromium F1 M plain, showModal, press, on menu | {"ok":true,"at":"button#b","from":"button#b","under":"button#in","seen":["at button#b open false"]}
+chromium F2 M plain, showModal, press, on menu | {"ok":true,"at":"button#b","from":"button#b","under":"button#in","seen":["at button#b open false"]}
+chromium F0 M plain, showModal in timeout 0, Enter, on item | {"ok":false,"at":"body.mx-test-body","from":"button#b","under":"button#in","seen":["at mx-menu-item#a open true"]}
+chromium F1 M plain, showModal in timeout 0, Enter, on item | {"ok":true,"at":"button#b","from":"button#b","under":"button#in","seen":["at button#b open false"]}
+chromium F2 M plain, showModal in timeout 0, Enter, on item | {"ok":true,"at":"button#b","from":"button#b","under":"button#in","seen":["at button#b open false"]}
+chromium F0 M plain, showModal in timeout 0, press, on item | {"ok":false,"at":"body.mx-test-body","from":"button#b","under":"button#in","seen":["at mx-menu-item#a open true"]}
+chromium F1 M plain, showModal in timeout 0, press, on item | {"ok":true,"at":"button#b","from":"button#b","under":"button#in","seen":["at button#b open false"]}
+chromium F2 M plain, showModal in timeout 0, press, on item | {"ok":true,"at":"button#b","from":"button#b","under":"button#in","seen":["at button#b open false"]}
+chromium F0 M plain, showModal after 50 ms, Enter, on item | {"ok":true,"at":"button#b","from":"button#b","under":"button#in","seen":["at mx-menu-item#a open true"]}
+chromium F1 M plain, showModal after 50 ms, Enter, on item | {"ok":true,"at":"button#b","from":"button#b","under":"button#in","seen":["at button#b open false"]}
+chromium F2 M plain, showModal after 50 ms, Enter, on item | {"ok":true,"at":"button#b","from":"button#b","under":"button#in","seen":["at button#b open false"]}
+chromium F0 M plain, showModal after 50 ms, press, on item | {"ok":true,"at":"button#b","from":"button#b","under":"button#in","seen":["at mx-menu-item#a open true"]}
+chromium F1 M plain, showModal after 50 ms, press, on item | {"ok":true,"at":"button#b","from":"button#b","under":"button#in","seen":["at button#b open false"]}
+chromium F2 M plain, showModal after 50 ms, press, on item | {"ok":true,"at":"button#b","from":"button#b","under":"button#in","seen":["at button#b open false"]}
+chromium F0 M plain, mx-dialog, Enter, on item | {"ok":false,"at":"body.mx-test-body","from":"button#b","under":"mx-dialog#md>dialog.host","seen":["at mx-menu-item#a open true"]}
+chromium F1 M plain, mx-dialog, Enter, on item | {"ok":true,"at":"button#b","from":"button#b","under":"mx-dialog#md>dialog.host","seen":["at button#b open false"]}
+chromium F2 M plain, mx-dialog, Enter, on item | {"ok":true,"at":"button#b","from":"button#b","under":"mx-dialog#md>dialog.host","seen":["at button#b open false"]}
+chromium F0 M plain, mx-dialog, press, on item | {"ok":false,"at":"body.mx-test-body","from":"button#b","under":"mx-dialog#md>dialog.host","seen":["at mx-menu-item#a open true"]}
+chromium F1 M plain, mx-dialog, press, on item | {"ok":true,"at":"button#b","from":"button#b","under":"mx-dialog#md>dialog.host","seen":["at button#b open false"]}
+chromium F2 M plain, mx-dialog, press, on item | {"ok":true,"at":"button#b","from":"button#b","under":"mx-dialog#md>dialog.host","seen":["at button#b open false"]}
+chromium F0 M plain, popover, focus after 50 ms, Enter, on item | {"ok":false,"at":"body.mx-test-body","from":"button#b","under":"button#pb","seen":["at mx-menu-item#a open true"]}
+chromium F1 M plain, popover, focus after 50 ms, Enter, on item | {"ok":true,"at":"button#b","from":"button#b","under":"button#pb","seen":["at button#b open false"]}
+chromium F2 M plain, popover, focus after 50 ms, Enter, on item | {"ok":true,"at":"button#b","from":"button#b","under":"button#pb","seen":["at button#b open false"]}
+chromium F0 M plain, popover, focus after 50 ms, press, on item | {"ok":false,"at":"body.mx-test-body","from":"button#b","under":"button#pb","seen":["at mx-menu-item#a open true"]}
+chromium F1 M plain, popover, focus after 50 ms, press, on item | {"ok":true,"at":"button#b","from":"button#b","under":"button#pb","seen":["at button#b open false"]}
+chromium F2 M plain, popover, focus after 50 ms, press, on item | {"ok":true,"at":"button#b","from":"button#b","under":"button#pb","seen":["at button#b open false"]}
+chromium F0 M plain, second mx-menu, Enter, on item | {"ok":false,"at":"body.mx-test-body","from":"button#b","under":"mx-menu-item#n1","seen":["at mx-menu-item#a open true"]}
+chromium F1 M plain, second mx-menu, Enter, on item | {"ok":true,"at":"button#b","from":"button#b","under":"mx-menu-item#n1","seen":["at button#b open false"]}
+chromium F2 M plain, second mx-menu, Enter, on item | {"ok":true,"at":"button#b","from":"button#b","under":"mx-menu-item#n1","seen":["at button#b open false"]}
+chromium F0 M plain, second mx-menu, press, on item | {"ok":false,"at":"body.mx-test-body","from":"button#b","under":"mx-menu-item#n1","seen":["at mx-menu-item#a open true"]}
+chromium F1 M plain, second mx-menu, press, on item | {"ok":true,"at":"button#b","from":"button#b","under":"mx-menu-item#n1","seen":["at button#b open false"]}
+chromium F2 M plain, second mx-menu, press, on item | {"ok":true,"at":"button#b","from":"button#b","under":"mx-menu-item#n1","seen":["at button#b open false"]}
+chromium F0 M plain, item disables itself, Enter, on item | {"ok":false,"at":"body.mx-test-body","from":"button#b","under":"button#in","seen":["at mx-menu-item#a open true"]}
+chromium F1 M plain, item disables itself, Enter, on item | {"ok":true,"at":"button#b","from":"button#b","under":"button#in","seen":["at button#b open false"]}
+chromium F2 M plain, item disables itself, Enter, on item | {"ok":true,"at":"button#b","from":"button#b","under":"button#in","seen":["at button#b open false"]}
+chromium F0 M plain, item disables itself, press, on item | {"ok":false,"at":"body.mx-test-body","from":"button#b","under":"button#in","seen":["at mx-menu-item#a open true"]}
+chromium F1 M plain, item disables itself, press, on item | {"ok":true,"at":"button#b","from":"button#b","under":"button#in","seen":["at button#b open false"]}
+chromium F2 M plain, item disables itself, press, on item | {"ok":true,"at":"button#b","from":"button#b","under":"button#in","seen":["at button#b open false"]}
+chromium F0 M plain, item removed, Enter, on item | {"ok":false,"at":"body.mx-test-body","from":"button#b","under":"button#in","seen":["at mx-menu-item#a open true"]}
+chromium F1 M plain, item removed, Enter, on item | {"ok":true,"at":"button#b","from":"button#b","under":"button#in","seen":["at button#b open false"]}
+chromium F2 M plain, item removed, Enter, on item | {"ok":true,"at":"button#b","from":"button#b","under":"button#in","seen":["at button#b open false"]}
+chromium F0 M plain, item removed, press, on item | {"ok":false,"at":"body.mx-test-body","from":"button#b","under":"button#in","seen":["at mx-menu-item#a open true"]}
+chromium F1 M plain, item removed, press, on item | {"ok":true,"at":"button#b","from":"button#b","under":"button#in","seen":["at button#b open false"]}
+chromium F2 M plain, item removed, press, on item | {"ok":true,"at":"button#b","from":"button#b","under":"button#in","seen":["at button#b open false"]}
+chromium F0 M plain, item hidden, Enter, on item | {"ok":false,"at":"body.mx-test-body","from":"button#b","under":"button#in","seen":["at mx-menu-item#a open true"]}
+chromium F1 M plain, item hidden, Enter, on item | {"ok":true,"at":"button#b","from":"button#b","under":"button#in","seen":["at button#b open false"]}
+chromium F2 M plain, item hidden, Enter, on item | {"ok":true,"at":"button#b","from":"button#b","under":"button#in","seen":["at button#b open false"]}
+chromium F0 M plain, item hidden, press, on item | {"ok":false,"at":"body.mx-test-body","from":"button#b","under":"button#in","seen":["at mx-menu-item#a open true"]}
+chromium F1 M plain, item hidden, press, on item | {"ok":true,"at":"button#b","from":"button#b","under":"button#in","seen":["at button#b open false"]}
+chromium F2 M plain, item hidden, press, on item | {"ok":true,"at":"button#b","from":"button#b","under":"button#in","seen":["at button#b open false"]}
+chromium F0 M plain, menu removed under the dialog, Enter, on item | {"ok":false,"at":"body.mx-test-body","from":"button#b","under":"button#in","seen":["at mx-menu-item#a open true"]}
+chromium F1 M plain, menu removed under the dialog, Enter, on item | {"ok":true,"at":"button#b","from":"button#b","under":"button#in","seen":["at button#b open false"]}
+chromium F2 M plain, menu removed under the dialog, Enter, on item | {"ok":true,"at":"button#b","from":"button#b","under":"button#in","seen":["at button#b open false"]}
+chromium F0 M plain, menu removed under the dialog, press, on item | {"ok":false,"at":"body.mx-test-body","from":"button#b","under":"button#in","seen":["at mx-menu-item#a open true"]}
+chromium F1 M plain, menu removed under the dialog, press, on item | {"ok":true,"at":"button#b","from":"button#b","under":"button#in","seen":["at button#b open false"]}
+chromium F2 M plain, menu removed under the dialog, press, on item | {"ok":true,"at":"button#b","from":"button#b","under":"button#in","seen":["at button#b open false"]}
+chromium F0 M mx-button, showModal, Enter, on item | {"ok":false,"at":"body.mx-test-body","from":"mx-button#b>button.host","under":"button#in","seen":["at mx-menu-item#a open true"]}
+chromium F1 M mx-button, showModal, Enter, on item | {"ok":true,"at":"mx-button#b>button.host","from":"mx-button#b>button.host","under":"button#in","seen":["at mx-button#b>button.host open false"]}
+chromium F0 M mx-button, showModal, press, on item | {"ok":false,"at":"body.mx-test-body","from":"mx-button#b>button.host","under":"button#in","seen":["at mx-menu-item#a open true"]}
+chromium F1 M mx-button, showModal, press, on item | {"ok":true,"at":"mx-button#b>button.host","from":"mx-button#b>button.host","under":"button#in","seen":["at mx-button#b>button.host open false"]}
+chromium F0 M split, showModal, Enter, on item | {"ok":false,"at":"body.mx-test-body","from":"mx-split-button#s>mx-icon-button.tail>button.host","under":"button#in","seen":["at mx-menu-item#a open true"]}
+chromium F1 M split, showModal, Enter, on item | {"ok":true,"at":"mx-split-button#s>mx-icon-button.tail>button.host","from":"mx-split-button#s>mx-icon-button.tail>button.host","under":"button#in","seen":["at mx-split-button#s>mx-icon-button.tail>button.host open false"]}
+chromium F0 M split, showModal, press, on item | {"ok":false,"at":"body.mx-test-body","from":"mx-split-button#s>mx-icon-button.tail>button.host","under":"button#in","seen":["at mx-menu-item#a open true"]}
+chromium F1 M split, showModal, press, on item | {"ok":true,"at":"mx-split-button#s>mx-icon-button.tail>button.host","from":"mx-split-button#s>mx-icon-button.tail>button.host","under":"button#in","seen":["at mx-split-button#s>mx-icon-button.tail>button.host open false"]}
+chromium F0 M passed on, showModal, Enter, on item | {"ok":false,"at":"body.mx-test-body","from":"button#b","under":"button#in","seen":["at mx-menu-item#a open true"]}
+chromium F1 M passed on, showModal, Enter, on item | {"ok":false,"at":"body.mx-test-body","from":"button#b","under":"button#in","seen":["at mx-menu-item#a open false"]}
+chromium F2 M passed on, showModal, Enter, on item | {"ok":true,"at":"button#b","from":"button#b","under":"button#in","seen":["at button#b open false"]}
+chromium F0 M passed on, showModal, press, on item | {"ok":false,"at":"body.mx-test-body","from":"button#b","under":"button#in","seen":["at mx-menu-item#a open true"]}
+chromium F1 M passed on, showModal, press, on item | {"ok":false,"at":"body.mx-test-body","from":"button#b","under":"button#in","seen":["at mx-menu-item#a open false"]}
+chromium F2 M passed on, showModal, press, on item | {"ok":true,"at":"button#b","from":"button#b","under":"button#in","seen":["at button#b open false"]}
+chromium F0 M all in a shadow tree, showModal, Enter, on item | {"ok":false,"at":"body.mx-test-body","from":"p-all#f>button#b","under":"button#in","seen":["at p-all#f>mx-menu-item#a open true"]}
+chromium F1 M all in a shadow tree, showModal, Enter, on item | {"ok":false,"at":"body.mx-test-body","from":"p-all#f>button#b","under":"button#in","seen":["at p-all#f>mx-menu-item#a open false"]}
+chromium F2 M all in a shadow tree, showModal, Enter, on item | {"ok":true,"at":"p-all#f>button#b","from":"p-all#f>button#b","under":"button#in","seen":["at p-all#f>button#b open false"]}
+chromium F0 M all in a shadow tree, showModal, press, on item | {"ok":false,"at":"body.mx-test-body","from":"p-all#f>button#b","under":"button#in","seen":["at p-all#f>mx-menu-item#a open true"]}
+chromium F1 M all in a shadow tree, showModal, press, on item | {"ok":false,"at":"body.mx-test-body","from":"p-all#f>button#b","under":"button#in","seen":["at p-all#f>mx-menu-item#a open false"]}
+chromium F2 M all in a shadow tree, showModal, press, on item | {"ok":true,"at":"p-all#f>button#b","from":"p-all#f>button#b","under":"button#in","seen":["at p-all#f>button#b open false"]}
+chromium F0 fullscreen Enter | {"ok":false,"at":"body.mx-test-body","fs":true,"later":"body.mx-test-body","n":1}
+chromium F0 fullscreen press | {"ok":false,"at":"body.mx-test-body","fs":true,"later":"body.mx-test-body","n":1}
+chromium F1 fullscreen Enter | {"ok":true,"at":"button#b","fs":true,"later":"button#b","n":1}
+chromium F1 fullscreen press | {"ok":true,"at":"button#b","fs":true,"later":"button#b","n":1}
+chromium F0 held "Enter" button | {"once":0,"heldOpenerClicks":0,"itemClicks":7,"at":"button#b"}
+chromium F1 held "Enter" button | {"once":0,"heldOpenerClicks":5,"itemClicks":2,"at":"button#b"}
+chromium F0 held "Enter" mx-button | {"once":0,"heldOpenerClicks":0,"itemClicks":7,"at":"mx-button#b>button.host"}
+chromium F1 held "Enter" mx-button | {"once":0,"heldOpenerClicks":5,"itemClicks":2,"at":"mx-button#b>button.host"}
+chromium F0 held " " button | {"once":0,"heldOpenerClicks":0,"itemClicks":7,"at":"button#b"}
+chromium F1 held " " button | {"once":0,"heldOpenerClicks":1,"itemClicks":2,"at":"button#b"}
+chromium F0 held " " mx-button | {"once":0,"heldOpenerClicks":0,"itemClicks":7,"at":"mx-button#b>button.host"}
+chromium F1 held " " mx-button | {"once":0,"heldOpenerClicks":1,"itemClicks":2,"at":"mx-button#b>button.host"}
+chromium F0 FAB showModal, Enter | {"ok":true,"at":"mx-fab-menu#m>mx-fab.fab>button.host","seen":["at mx-fab-menu#m>mx-fab.fab>button.host"],"open":false,"fabClicks":0}
+chromium F1 FAB showModal, Enter | {"ok":true,"at":"mx-fab-menu#m>mx-fab.fab>button.host","seen":["at mx-fab-menu#m>mx-fab.fab>button.host"],"open":false,"fabClicks":0}
+chromium F0 FAB showModal, press | {"ok":true,"at":"mx-fab-menu#m>mx-fab.fab>button.host","seen":["at mx-fab-menu#m>mx-fab.fab>button.host"],"open":false,"fabClicks":0}
+chromium F1 FAB showModal, press | {"ok":true,"at":"mx-fab-menu#m>mx-fab.fab>button.host","seen":["at mx-fab-menu#m>mx-fab.fab>button.host"],"open":false,"fabClicks":0}
+chromium F0 FAB showModal in timeout 0, Enter | {"ok":true,"at":"mx-fab-menu#m>mx-fab.fab>button.host","seen":["at mx-fab-menu#m>mx-fab.fab>button.host"],"open":false,"fabClicks":0}
+chromium F1 FAB showModal in timeout 0, Enter | {"ok":true,"at":"mx-fab-menu#m>mx-fab.fab>button.host","seen":["at mx-fab-menu#m>mx-fab.fab>button.host"],"open":false,"fabClicks":0}
+chromium F0 FAB showModal in timeout 0, press | {"ok":true,"at":"mx-fab-menu#m>mx-fab.fab>button.host","seen":["at mx-fab-menu#m>mx-fab.fab>button.host"],"open":false,"fabClicks":0}
+chromium F1 FAB showModal in timeout 0, press | {"ok":true,"at":"mx-fab-menu#m>mx-fab.fab>button.host","seen":["at mx-fab-menu#m>mx-fab.fab>button.host"],"open":false,"fabClicks":0}
+chromium F0 FAB item disables itself, Enter | {"ok":true,"at":"mx-fab-menu#m>mx-fab.fab>button.host","seen":["at mx-fab-menu#m>mx-fab.fab>button.host"],"open":false,"fabClicks":0}
+chromium F1 FAB item disables itself, Enter | {"ok":true,"at":"mx-fab-menu#m>mx-fab.fab>button.host","seen":["at mx-fab-menu#m>mx-fab.fab>button.host"],"open":false,"fabClicks":0}
+chromium F0 FAB item disables itself, press | {"ok":true,"at":"mx-fab-menu#m>mx-fab.fab>button.host","seen":["at mx-fab-menu#m>mx-fab.fab>button.host"],"open":false,"fabClicks":0}
+chromium F1 FAB item disables itself, press | {"ok":true,"at":"mx-fab-menu#m>mx-fab.fab>button.host","seen":["at mx-fab-menu#m>mx-fab.fab>button.host"],"open":false,"fabClicks":0}
+chromium F0 FAB item removed, Enter | {"ok":true,"at":"mx-fab-menu#m>mx-fab.fab>button.host","seen":["at mx-fab-menu#m>mx-fab.fab>button.host"],"open":false,"fabClicks":0}
+chromium F1 FAB item removed, Enter | {"ok":true,"at":"mx-fab-menu#m>mx-fab.fab>button.host","seen":["at mx-fab-menu#m>mx-fab.fab>button.host"],"open":false,"fabClicks":0}
+chromium F0 FAB item removed, press | {"ok":true,"at":"mx-fab-menu#m>mx-fab.fab>button.host","seen":["at mx-fab-menu#m>mx-fab.fab>button.host"],"open":false,"fabClicks":0}
+chromium F1 FAB item removed, press | {"ok":true,"at":"mx-fab-menu#m>mx-fab.fab>button.host","seen":["at mx-fab-menu#m>mx-fab.fab>button.host"],"open":false,"fabClicks":0}
+chromium F0 FAB none, Enter | {"ok":true,"at":"mx-fab-menu#m>mx-fab.fab>button.host","seen":["at mx-fab-menu#m>mx-fab.fab>button.host"],"open":false,"fabClicks":0}
+chromium F1 FAB none, Enter | {"ok":true,"at":"mx-fab-menu#m>mx-fab.fab>button.host","seen":["at mx-fab-menu#m>mx-fab.fab>button.host"],"open":false,"fabClicks":0}
+chromium F0 FAB none, press | {"ok":true,"at":"mx-fab-menu#m>mx-fab.fab>button.host","seen":["at mx-fab-menu#m>mx-fab.fab>button.host"],"open":false,"fabClicks":0}
+chromium F1 FAB none, press | {"ok":true,"at":"mx-fab-menu#m>mx-fab.fab>button.host","seen":["at mx-fab-menu#m>mx-fab.fab>button.host"],"open":false,"fabClicks":0}
+chromium F0 FAB held, Enter | {"ok":true,"at":"mx-fab-menu#m>mx-fab.fab>button.host","seen":["at mx-fab-menu#m>mx-fab.fab>button.host"],"open":false,"fabClicks":0}
+chromium F1 FAB held, Enter | {"ok":true,"at":"mx-fab-menu#m>mx-fab.fab>button.host","seen":["at mx-fab-menu#m>mx-fab.fab>button.host"],"open":true,"fabClicks":5}
+chromium F0 T close() first , showModal, Enter, button | {"ok":true,"at":"button#b","tip":true}
+chromium F0 T close() first , showModal, Enter, mx-button | {"ok":true,"at":"button#b","tip":true}
+chromium F0 T close() first , showModal, press, button | {"ok":true,"at":"button#b","tip":false}
+chromium F0 T close() first , showModal, press, mx-button | {"ok":true,"at":"button#b","tip":false}
+chromium F0 T close() first , mx-dialog, Enter, button | {"ok":true,"at":"button#b","tip":true}
+chromium F0 T close() first , mx-dialog, Enter, mx-button | {"ok":true,"at":"button#b","tip":true}
+chromium F0 T close() first , mx-dialog, press, button | {"ok":true,"at":"button#b","tip":false}
+chromium F0 T close() first , mx-dialog, press, mx-button | {"ok":true,"at":"button#b","tip":false}
+chromium F0 T close() first , item removed, Enter, button | {"ok":true,"at":"button#b","tip":true}
+chromium F0 T close() first , item removed, Enter, mx-button | {"ok":true,"at":"button#b","tip":true}
+chromium F0 T close() first , item removed, press, button | {"ok":true,"at":"button#b","tip":false}
+chromium F0 T close() first , item removed, press, mx-button | {"ok":true,"at":"button#b","tip":false}
+chromium F0 T close() first persistent, showModal, Enter, button | {"ok":true,"at":"button#b","tip":false}
+chromium F0 T close() first persistent, showModal, Enter, mx-button | {"ok":true,"at":"button#b","tip":false}
+chromium F0 T close() first persistent, showModal, press, button | {"ok":true,"at":"button#b","tip":false}
+chromium F0 T close() first persistent, showModal, press, mx-button | {"ok":true,"at":"button#b","tip":false}
+chromium F0 T close() first persistent, mx-dialog, Enter, button | {"ok":true,"at":"button#b","tip":false}
+chromium F0 T close() first persistent, mx-dialog, Enter, mx-button | {"ok":true,"at":"button#b","tip":false}
+chromium F0 T close() first persistent, mx-dialog, press, button | {"ok":true,"at":"button#b","tip":false}
+chromium F0 T close() first persistent, mx-dialog, press, mx-button | {"ok":true,"at":"button#b","tip":false}
+chromium F0 T close() first persistent, item removed, Enter, button | {"ok":true,"at":"button#b","tip":false}
+chromium F0 T close() first persistent, item removed, Enter, mx-button | {"ok":true,"at":"button#b","tip":false}
+chromium F0 T close() first persistent, item removed, press, button | {"ok":true,"at":"button#b","tip":false}
+chromium F0 T close() first persistent, item removed, press, mx-button | {"ok":true,"at":"button#b","tip":false}
+chromium F0 T as today , showModal, Enter, button | {"ok":false,"at":"body.mx-test-body","tip":false}
+chromium F0 T as today , showModal, Enter, mx-button | {"ok":false,"at":"body.mx-test-body","tip":false}
+chromium F0 T as today , showModal, press, button | {"ok":false,"at":"body.mx-test-body","tip":false}
+chromium F0 T as today , showModal, press, mx-button | {"ok":false,"at":"body.mx-test-body","tip":false}
+chromium F0 T as today , mx-dialog, Enter, button | {"ok":false,"at":"body.mx-test-body","tip":false}
+chromium F0 T as today , mx-dialog, Enter, mx-button | {"ok":false,"at":"body.mx-test-body","tip":false}
+chromium F0 T as today , mx-dialog, press, button | {"ok":false,"at":"body.mx-test-body","tip":false}
+chromium F0 T as today , mx-dialog, press, mx-button | {"ok":false,"at":"body.mx-test-body","tip":false}
+chromium F0 T as today , item removed, Enter, button | {"ok":false,"at":"body.mx-test-body","tip":false}
+chromium F0 T as today , item removed, Enter, mx-button | {"ok":false,"at":"body.mx-test-body","tip":false}
+chromium F0 T as today , item removed, press, button | {"ok":false,"at":"body.mx-test-body","tip":false}
+chromium F0 T as today , item removed, press, mx-button | {"ok":false,"at":"body.mx-test-body","tip":false}
+chromium F0 T as today persistent, showModal, Enter, button | {"ok":false,"at":"body.mx-test-body","tip":false}
+chromium F0 T as today persistent, showModal, Enter, mx-button | {"ok":false,"at":"body.mx-test-body","tip":false}
+chromium F0 T as today persistent, showModal, press, button | {"ok":false,"at":"body.mx-test-body","tip":false}
+chromium F0 T as today persistent, showModal, press, mx-button | {"ok":false,"at":"body.mx-test-body","tip":false}
+chromium F0 T as today persistent, mx-dialog, Enter, button | {"ok":false,"at":"body.mx-test-body","tip":false}
+chromium F0 T as today persistent, mx-dialog, Enter, mx-button | {"ok":false,"at":"body.mx-test-body","tip":false}
+chromium F0 T as today persistent, mx-dialog, press, button | {"ok":false,"at":"body.mx-test-body","tip":false}
+chromium F0 T as today persistent, mx-dialog, press, mx-button | {"ok":false,"at":"body.mx-test-body","tip":false}
+chromium F0 T as today persistent, item removed, Enter, button | {"ok":false,"at":"body.mx-test-body","tip":false}
+chromium F0 T as today persistent, item removed, Enter, mx-button | {"ok":false,"at":"body.mx-test-body","tip":false}
+chromium F0 T as today persistent, item removed, press, button | {"ok":false,"at":"body.mx-test-body","tip":false}
+chromium F0 T as today persistent, item removed, press, mx-button | {"ok":false,"at":"body.mx-test-body","tip":false}
+firefox F0 M plain, showModal, Enter, on item | {"ok":false,"at":"body.mx-test-body","from":"button#b","under":"button#in","seen":["at mx-menu-item#a open true"]}
+firefox F1 M plain, showModal, Enter, on item | {"ok":true,"at":"button#b","from":"button#b","under":"button#in","seen":["at button#b open false"]}
+firefox F2 M plain, showModal, Enter, on item | {"ok":true,"at":"button#b","from":"button#b","under":"button#in","seen":["at button#b open false"]}
+firefox F0 M plain, showModal, Enter, on menu | {"ok":false,"at":"body.mx-test-body","from":"button#b","under":"button#in","seen":["at mx-menu-item#a open true"]}
+firefox F1 M plain, showModal, Enter, on menu | {"ok":true,"at":"button#b","from":"button#b","under":"button#in","seen":["at button#b open false"]}
+firefox F2 M plain, showModal, Enter, on menu | {"ok":true,"at":"button#b","from":"button#b","under":"button#in","seen":["at button#b open false"]}
+firefox F0 M plain, showModal, press, on item | {"ok":false,"at":"body.mx-test-body","from":"button#b","under":"button#in","seen":["at mx-menu-item#a open true"]}
+firefox F1 M plain, showModal, press, on item | {"ok":true,"at":"button#b","from":"button#b","under":"button#in","seen":["at button#b open false"]}
+firefox F2 M plain, showModal, press, on item | {"ok":true,"at":"button#b","from":"button#b","under":"button#in","seen":["at button#b open false"]}
+firefox F0 M plain, showModal, press, on menu | {"ok":false,"at":"body.mx-test-body","from":"button#b","under":"button#in","seen":["at mx-menu-item#a open true"]}
+firefox F1 M plain, showModal, press, on menu | {"ok":true,"at":"button#b","from":"button#b","under":"button#in","seen":["at button#b open false"]}
+firefox F2 M plain, showModal, press, on menu | {"ok":true,"at":"button#b","from":"button#b","under":"button#in","seen":["at button#b open false"]}
+firefox F0 M plain, showModal in timeout 0, Enter, on item | {"ok":false,"at":"body.mx-test-body","from":"button#b","under":"button#in","seen":["at mx-menu-item#a open true"]}
+firefox F1 M plain, showModal in timeout 0, Enter, on item | {"ok":true,"at":"button#b","from":"button#b","under":"button#in","seen":["at button#b open false"]}
+firefox F2 M plain, showModal in timeout 0, Enter, on item | {"ok":true,"at":"button#b","from":"button#b","under":"button#in","seen":["at button#b open false"]}
+firefox F0 M plain, showModal in timeout 0, press, on item | {"ok":false,"at":"body.mx-test-body","from":"button#b","under":"button#in","seen":["at mx-menu-item#a open true"]}
+firefox F1 M plain, showModal in timeout 0, press, on item | {"ok":true,"at":"button#b","from":"button#b","under":"button#in","seen":["at button#b open false"]}
+firefox F2 M plain, showModal in timeout 0, press, on item | {"ok":true,"at":"button#b","from":"button#b","under":"button#in","seen":["at button#b open false"]}
+firefox F0 M plain, showModal after 50 ms, Enter, on item | {"ok":true,"at":"button#b","from":"button#b","under":"button#in","seen":["at mx-menu-item#a open true"]}
+firefox F1 M plain, showModal after 50 ms, Enter, on item | {"ok":true,"at":"button#b","from":"button#b","under":"button#in","seen":["at button#b open false"]}
+firefox F2 M plain, showModal after 50 ms, Enter, on item | {"ok":true,"at":"button#b","from":"button#b","under":"button#in","seen":["at button#b open false"]}
+firefox F0 M plain, showModal after 50 ms, press, on item | {"ok":true,"at":"button#b","from":"button#b","under":"button#in","seen":["at mx-menu-item#a open true"]}
+firefox F1 M plain, showModal after 50 ms, press, on item | {"ok":true,"at":"button#b","from":"button#b","under":"button#in","seen":["at button#b open false"]}
+firefox F2 M plain, showModal after 50 ms, press, on item | {"ok":true,"at":"button#b","from":"button#b","under":"button#in","seen":["at button#b open false"]}
+firefox F0 M plain, mx-dialog, Enter, on item | {"ok":false,"at":"body.mx-test-body","from":"button#b","under":"mx-dialog#md>dialog.host","seen":["at mx-menu-item#a open true"]}
+firefox F1 M plain, mx-dialog, Enter, on item | {"ok":true,"at":"button#b","from":"button#b","under":"mx-dialog#md>dialog.host","seen":["at button#b open false"]}
+firefox F2 M plain, mx-dialog, Enter, on item | {"ok":true,"at":"button#b","from":"button#b","under":"mx-dialog#md>dialog.host","seen":["at button#b open false"]}
+firefox F0 M plain, mx-dialog, press, on item | {"ok":false,"at":"body.mx-test-body","from":"button#b","under":"mx-dialog#md>dialog.host","seen":["at mx-menu-item#a open true"]}
+firefox F1 M plain, mx-dialog, press, on item | {"ok":true,"at":"button#b","from":"button#b","under":"mx-dialog#md>dialog.host","seen":["at button#b open false"]}
+firefox F2 M plain, mx-dialog, press, on item | {"ok":true,"at":"button#b","from":"button#b","under":"mx-dialog#md>dialog.host","seen":["at button#b open false"]}
+firefox F0 M plain, popover, focus after 50 ms, Enter, on item | {"ok":false,"at":"body.mx-test-body","from":"button#b","under":"button#pb","seen":["at mx-menu-item#a open true"]}
+firefox F1 M plain, popover, focus after 50 ms, Enter, on item | {"ok":true,"at":"button#b","from":"button#b","under":"button#pb","seen":["at button#b open false"]}
+firefox F2 M plain, popover, focus after 50 ms, Enter, on item | {"ok":true,"at":"button#b","from":"button#b","under":"button#pb","seen":["at button#b open false"]}
+firefox F0 M plain, popover, focus after 50 ms, press, on item | {"ok":false,"at":"body.mx-test-body","from":"button#b","under":"button#pb","seen":["at mx-menu-item#a open true"]}
+firefox F1 M plain, popover, focus after 50 ms, press, on item | {"ok":true,"at":"button#b","from":"button#b","under":"button#pb","seen":["at button#b open false"]}
+firefox F2 M plain, popover, focus after 50 ms, press, on item | {"ok":true,"at":"button#b","from":"button#b","under":"button#pb","seen":["at button#b open false"]}
+firefox F0 M plain, second mx-menu, Enter, on item | {"ok":false,"at":"body.mx-test-body","from":"button#b","under":"mx-menu-item#n1","seen":["at mx-menu-item#a open true"]}
+firefox F1 M plain, second mx-menu, Enter, on item | {"ok":true,"at":"button#b","from":"button#b","under":"mx-menu-item#n1","seen":["at button#b open false"]}
+firefox F2 M plain, second mx-menu, Enter, on item | {"ok":true,"at":"button#b","from":"button#b","under":"mx-menu-item#n1","seen":["at button#b open false"]}
+firefox F0 M plain, second mx-menu, press, on item | {"ok":false,"at":"body.mx-test-body","from":"button#b","under":"mx-menu-item#n1","seen":["at mx-menu-item#a open true"]}
+firefox F1 M plain, second mx-menu, press, on item | {"ok":true,"at":"button#b","from":"button#b","under":"mx-menu-item#n1","seen":["at button#b open false"]}
+firefox F2 M plain, second mx-menu, press, on item | {"ok":true,"at":"button#b","from":"button#b","under":"mx-menu-item#n1","seen":["at button#b open false"]}
+firefox F0 M plain, item disables itself, Enter, on item | {"ok":false,"at":"body.mx-test-body","from":"button#b","under":"button#in","seen":["at mx-menu-item#a open true"]}
+firefox F1 M plain, item disables itself, Enter, on item | {"ok":true,"at":"button#b","from":"button#b","under":"button#in","seen":["at button#b open false"]}
+firefox F2 M plain, item disables itself, Enter, on item | {"ok":true,"at":"button#b","from":"button#b","under":"button#in","seen":["at button#b open false"]}
+firefox F0 M plain, item disables itself, press, on item | {"ok":false,"at":"body.mx-test-body","from":"button#b","under":"button#in","seen":["at mx-menu-item#a open true"]}
+firefox F1 M plain, item disables itself, press, on item | {"ok":true,"at":"button#b","from":"button#b","under":"button#in","seen":["at button#b open false"]}
+firefox F2 M plain, item disables itself, press, on item | {"ok":true,"at":"button#b","from":"button#b","under":"button#in","seen":["at button#b open false"]}
+firefox F0 M plain, item removed, Enter, on item | {"ok":false,"at":"body.mx-test-body","from":"button#b","under":"button#in","seen":["at mx-menu-item#a open true"]}
+firefox F1 M plain, item removed, Enter, on item | {"ok":true,"at":"button#b","from":"button#b","under":"button#in","seen":["at button#b open false"]}
+firefox F2 M plain, item removed, Enter, on item | {"ok":true,"at":"button#b","from":"button#b","under":"button#in","seen":["at button#b open false"]}
+firefox F0 M plain, item removed, press, on item | {"ok":false,"at":"body.mx-test-body","from":"button#b","under":"button#in","seen":["at mx-menu-item#a open true"]}
+firefox F1 M plain, item removed, press, on item | {"ok":true,"at":"button#b","from":"button#b","under":"button#in","seen":["at button#b open false"]}
+firefox F2 M plain, item removed, press, on item | {"ok":true,"at":"button#b","from":"button#b","under":"button#in","seen":["at button#b open false"]}
+firefox F0 M plain, item hidden, Enter, on item | {"ok":false,"at":"body.mx-test-body","from":"button#b","under":"button#in","seen":["at mx-menu-item#a open true"]}
+firefox F1 M plain, item hidden, Enter, on item | {"ok":true,"at":"button#b","from":"button#b","under":"button#in","seen":["at button#b open false"]}
+firefox F2 M plain, item hidden, Enter, on item | {"ok":true,"at":"button#b","from":"button#b","under":"button#in","seen":["at button#b open false"]}
+firefox F0 M plain, item hidden, press, on item | {"ok":false,"at":"body.mx-test-body","from":"button#b","under":"button#in","seen":["at mx-menu-item#a open true"]}
+firefox F1 M plain, item hidden, press, on item | {"ok":true,"at":"button#b","from":"button#b","under":"button#in","seen":["at button#b open false"]}
+firefox F2 M plain, item hidden, press, on item | {"ok":true,"at":"button#b","from":"button#b","under":"button#in","seen":["at button#b open false"]}
+firefox F0 M plain, menu removed under the dialog, Enter, on item | {"ok":false,"at":"body.mx-test-body","from":"button#b","under":"button#in","seen":["at mx-menu-item#a open true"]}
+firefox F1 M plain, menu removed under the dialog, Enter, on item | {"ok":true,"at":"button#b","from":"button#b","under":"button#in","seen":["at button#b open false"]}
+firefox F2 M plain, menu removed under the dialog, Enter, on item | {"ok":true,"at":"button#b","from":"button#b","under":"button#in","seen":["at button#b open false"]}
+firefox F0 M plain, menu removed under the dialog, press, on item | {"ok":false,"at":"body.mx-test-body","from":"button#b","under":"button#in","seen":["at mx-menu-item#a open true"]}
+firefox F1 M plain, menu removed under the dialog, press, on item | {"ok":true,"at":"button#b","from":"button#b","under":"button#in","seen":["at button#b open false"]}
+firefox F2 M plain, menu removed under the dialog, press, on item | {"ok":true,"at":"button#b","from":"button#b","under":"button#in","seen":["at button#b open false"]}
+firefox F0 M mx-button, showModal, Enter, on item | {"ok":false,"at":"body.mx-test-body","from":"mx-button#b>button.host","under":"button#in","seen":["at mx-menu-item#a open true"]}
+firefox F1 M mx-button, showModal, Enter, on item | {"ok":true,"at":"mx-button#b>button.host","from":"mx-button#b>button.host","under":"button#in","seen":["at mx-button#b>button.host open false"]}
+firefox F0 M mx-button, showModal, press, on item | {"ok":false,"at":"body.mx-test-body","from":"mx-button#b>button.host","under":"button#in","seen":["at mx-menu-item#a open true"]}
+firefox F1 M mx-button, showModal, press, on item | {"ok":true,"at":"mx-button#b>button.host","from":"mx-button#b>button.host","under":"button#in","seen":["at mx-button#b>button.host open false"]}
+firefox F0 M split, showModal, Enter, on item | {"ok":false,"at":"body.mx-test-body","from":"mx-split-button#s>mx-icon-button.tail>button.host","under":"button#in","seen":["at mx-menu-item#a open true"]}
+firefox F1 M split, showModal, Enter, on item | {"ok":true,"at":"mx-split-button#s>mx-icon-button.tail>button.host","from":"mx-split-button#s>mx-icon-button.tail>button.host","under":"button#in","seen":["at mx-split-button#s>mx-icon-button.tail>button.host open false"]}
+firefox F0 M split, showModal, press, on item | {"ok":false,"at":"body.mx-test-body","from":"mx-split-button#s>mx-icon-button.tail>button.host","under":"button#in","seen":["at mx-menu-item#a open true"]}
+firefox F1 M split, showModal, press, on item | {"ok":true,"at":"mx-split-button#s>mx-icon-button.tail>button.host","from":"mx-split-button#s>mx-icon-button.tail>button.host","under":"button#in","seen":["at mx-split-button#s>mx-icon-button.tail>button.host open false"]}
+firefox F0 M passed on, showModal, Enter, on item | {"ok":false,"at":"body.mx-test-body","from":"button#b","under":"button#in","seen":["at mx-menu-item#a open true"]}
+firefox F1 M passed on, showModal, Enter, on item | {"ok":false,"at":"body.mx-test-body","from":"button#b","under":"button#in","seen":["at mx-menu-item#a open false"]}
+firefox F2 M passed on, showModal, Enter, on item | {"ok":true,"at":"button#b","from":"button#b","under":"button#in","seen":["at button#b open false"]}
+firefox F0 M passed on, showModal, press, on item | {"ok":false,"at":"body.mx-test-body","from":"button#b","under":"button#in","seen":["at mx-menu-item#a open true"]}
+firefox F1 M passed on, showModal, press, on item | {"ok":false,"at":"body.mx-test-body","from":"button#b","under":"button#in","seen":["at mx-menu-item#a open false"]}
+firefox F2 M passed on, showModal, press, on item | {"ok":true,"at":"button#b","from":"button#b","under":"button#in","seen":["at button#b open false"]}
+firefox F0 M all in a shadow tree, showModal, Enter, on item | {"ok":false,"at":"body.mx-test-body","from":"p-all#f>button#b","under":"button#in","seen":["at p-all#f>mx-menu-item#a open true"]}
+firefox F1 M all in a shadow tree, showModal, Enter, on item | {"ok":true,"at":"p-all#f>button#b","from":"p-all#f>button#b","under":"button#in","seen":["at p-all#f>button#b open false"]}
+firefox F2 M all in a shadow tree, showModal, Enter, on item | {"ok":true,"at":"p-all#f>button#b","from":"p-all#f>button#b","under":"button#in","seen":["at p-all#f>button#b open false"]}
+firefox F0 M all in a shadow tree, showModal, press, on item | {"ok":false,"at":"body.mx-test-body","from":"p-all#f>button#b","under":"button#in","seen":["at p-all#f>mx-menu-item#a open true"]}
+firefox F1 M all in a shadow tree, showModal, press, on item | {"ok":true,"at":"p-all#f>button#b","from":"p-all#f>button#b","under":"button#in","seen":["at p-all#f>button#b open false"]}
+firefox F2 M all in a shadow tree, showModal, press, on item | {"ok":true,"at":"p-all#f>button#b","from":"p-all#f>button#b","under":"button#in","seen":["at p-all#f>button#b open false"]}
+firefox F0 fullscreen Enter | {"ok":true,"at":"button#b","fs":true,"later":"button#b","n":1}
+firefox F0 fullscreen press | {"ok":true,"at":"button#b","fs":true,"later":"button#b","n":1}
+firefox F1 fullscreen Enter | {"ok":true,"at":"button#b","fs":true,"later":"button#b","n":1}
+firefox F1 fullscreen press | {"ok":true,"at":"button#b","fs":true,"later":"button#b","n":1}
+firefox F0 held "Enter" button | {"once":0,"heldOpenerClicks":5,"itemClicks":2,"at":"button#b"}
+firefox F1 held "Enter" button | {"once":0,"heldOpenerClicks":5,"itemClicks":2,"at":"button#b"}
+firefox F0 held "Enter" mx-button | {"once":0,"heldOpenerClicks":5,"itemClicks":2,"at":"mx-button#b>button.host"}
+firefox F1 held "Enter" mx-button | {"once":0,"heldOpenerClicks":5,"itemClicks":2,"at":"mx-button#b>button.host"}
+firefox F0 held " " button | {"once":0,"heldOpenerClicks":1,"itemClicks":2,"at":"button#b"}
+firefox F1 held " " button | {"once":0,"heldOpenerClicks":1,"itemClicks":2,"at":"button#b"}
+firefox F0 held " " mx-button | {"once":0,"heldOpenerClicks":1,"itemClicks":2,"at":"mx-button#b>button.host"}
+firefox F1 held " " mx-button | {"once":0,"heldOpenerClicks":1,"itemClicks":2,"at":"mx-button#b>button.host"}
+firefox F0 FAB showModal, Enter | {"ok":true,"at":"mx-fab-menu#m>mx-fab.fab>button.host","seen":["at mx-fab-menu#m>mx-fab.fab>button.host"],"open":false,"fabClicks":0}
+firefox F1 FAB showModal, Enter | {"ok":true,"at":"mx-fab-menu#m>mx-fab.fab>button.host","seen":["at mx-fab-menu#m>mx-fab.fab>button.host"],"open":false,"fabClicks":0}
+firefox F0 FAB showModal, press | {"ok":true,"at":"mx-fab-menu#m>mx-fab.fab>button.host","seen":["at mx-fab-menu#m>mx-fab.fab>button.host"],"open":false,"fabClicks":0}
+firefox F1 FAB showModal, press | {"ok":true,"at":"mx-fab-menu#m>mx-fab.fab>button.host","seen":["at mx-fab-menu#m>mx-fab.fab>button.host"],"open":false,"fabClicks":0}
+firefox F0 FAB showModal in timeout 0, Enter | {"ok":true,"at":"mx-fab-menu#m>mx-fab.fab>button.host","seen":["at mx-fab-menu#m>mx-fab.fab>button.host"],"open":false,"fabClicks":0}
+firefox F1 FAB showModal in timeout 0, Enter | {"ok":true,"at":"mx-fab-menu#m>mx-fab.fab>button.host","seen":["at mx-fab-menu#m>mx-fab.fab>button.host"],"open":false,"fabClicks":0}
+firefox F0 FAB showModal in timeout 0, press | {"ok":true,"at":"mx-fab-menu#m>mx-fab.fab>button.host","seen":["at mx-fab-menu#m>mx-fab.fab>button.host"],"open":false,"fabClicks":0}
+firefox F1 FAB showModal in timeout 0, press | {"ok":true,"at":"mx-fab-menu#m>mx-fab.fab>button.host","seen":["at mx-fab-menu#m>mx-fab.fab>button.host"],"open":false,"fabClicks":0}
+firefox F0 FAB item disables itself, Enter | {"ok":true,"at":"mx-fab-menu#m>mx-fab.fab>button.host","seen":["at mx-fab-menu#m>mx-fab.fab>button.host"],"open":false,"fabClicks":0}
+firefox F1 FAB item disables itself, Enter | {"ok":true,"at":"mx-fab-menu#m>mx-fab.fab>button.host","seen":["at mx-fab-menu#m>mx-fab.fab>button.host"],"open":false,"fabClicks":0}
+firefox F0 FAB item disables itself, press | {"ok":true,"at":"mx-fab-menu#m>mx-fab.fab>button.host","seen":["at mx-fab-menu#m>mx-fab.fab>button.host"],"open":false,"fabClicks":0}
+firefox F1 FAB item disables itself, press | {"ok":true,"at":"mx-fab-menu#m>mx-fab.fab>button.host","seen":["at mx-fab-menu#m>mx-fab.fab>button.host"],"open":false,"fabClicks":0}
+firefox F0 FAB item removed, Enter | {"ok":true,"at":"mx-fab-menu#m>mx-fab.fab>button.host","seen":["at mx-fab-menu#m>mx-fab.fab>button.host"],"open":false,"fabClicks":0}
+firefox F1 FAB item removed, Enter | {"ok":true,"at":"mx-fab-menu#m>mx-fab.fab>button.host","seen":["at mx-fab-menu#m>mx-fab.fab>button.host"],"open":false,"fabClicks":0}
+firefox F0 FAB item removed, press | {"ok":true,"at":"mx-fab-menu#m>mx-fab.fab>button.host","seen":["at mx-fab-menu#m>mx-fab.fab>button.host"],"open":false,"fabClicks":0}
+firefox F1 FAB item removed, press | {"ok":true,"at":"mx-fab-menu#m>mx-fab.fab>button.host","seen":["at mx-fab-menu#m>mx-fab.fab>button.host"],"open":false,"fabClicks":0}
+firefox F0 FAB none, Enter | {"ok":true,"at":"mx-fab-menu#m>mx-fab.fab>button.host","seen":["at mx-fab-menu#m>mx-fab.fab>button.host"],"open":false,"fabClicks":0}
+firefox F1 FAB none, Enter | {"ok":true,"at":"mx-fab-menu#m>mx-fab.fab>button.host","seen":["at mx-fab-menu#m>mx-fab.fab>button.host"],"open":false,"fabClicks":0}
+firefox F0 FAB none, press | {"ok":true,"at":"mx-fab-menu#m>mx-fab.fab>button.host","seen":["at mx-fab-menu#m>mx-fab.fab>button.host"],"open":false,"fabClicks":0}
+firefox F1 FAB none, press | {"ok":true,"at":"mx-fab-menu#m>mx-fab.fab>button.host","seen":["at mx-fab-menu#m>mx-fab.fab>button.host"],"open":false,"fabClicks":0}
+firefox F0 FAB held, Enter | {"ok":true,"at":"mx-fab-menu#m>mx-fab.fab>button.host","seen":["at mx-fab-menu#m>mx-fab.fab>button.host"],"open":false,"fabClicks":4}
+firefox F1 FAB held, Enter | {"ok":true,"at":"mx-fab-menu#m>mx-fab.fab>button.host","seen":["at mx-fab-menu#m>mx-fab.fab>button.host"],"open":true,"fabClicks":5}
+firefox F0 T close() first , showModal, Enter, button | {"ok":true,"at":"button#b","tip":true}
+firefox F0 T close() first , showModal, Enter, mx-button | {"ok":true,"at":"button#b","tip":true}
+firefox F0 T close() first , showModal, press, button | {"ok":true,"at":"button#b","tip":false}
+firefox F0 T close() first , showModal, press, mx-button | {"ok":true,"at":"button#b","tip":false}
+firefox F0 T close() first , mx-dialog, Enter, button | {"ok":true,"at":"button#b","tip":true}
+firefox F0 T close() first , mx-dialog, Enter, mx-button | {"ok":true,"at":"button#b","tip":true}
+firefox F0 T close() first , mx-dialog, press, button | {"ok":true,"at":"button#b","tip":false}
+firefox F0 T close() first , mx-dialog, press, mx-button | {"ok":true,"at":"button#b","tip":false}
+firefox F0 T close() first , item removed, Enter, button | {"ok":true,"at":"button#b","tip":true}
+firefox F0 T close() first , item removed, Enter, mx-button | {"ok":true,"at":"button#b","tip":true}
+firefox F0 T close() first , item removed, press, button | {"ok":true,"at":"button#b","tip":false}
+firefox F0 T close() first , item removed, press, mx-button | {"ok":true,"at":"button#b","tip":false}
+firefox F0 T close() first persistent, showModal, Enter, button | {"ok":true,"at":"button#b","tip":false}
+firefox F0 T close() first persistent, showModal, Enter, mx-button | {"ok":true,"at":"button#b","tip":false}
+firefox F0 T close() first persistent, showModal, press, button | {"ok":true,"at":"button#b","tip":false}
+firefox F0 T close() first persistent, showModal, press, mx-button | {"ok":true,"at":"button#b","tip":false}
+firefox F0 T close() first persistent, mx-dialog, Enter, button | {"ok":true,"at":"button#b","tip":false}
+firefox F0 T close() first persistent, mx-dialog, Enter, mx-button | {"ok":true,"at":"button#b","tip":false}
+firefox F0 T close() first persistent, mx-dialog, press, button | {"ok":true,"at":"button#b","tip":false}
+firefox F0 T close() first persistent, mx-dialog, press, mx-button | {"ok":true,"at":"button#b","tip":false}
+firefox F0 T close() first persistent, item removed, Enter, button | {"ok":true,"at":"button#b","tip":false}
+firefox F0 T close() first persistent, item removed, Enter, mx-button | {"ok":true,"at":"button#b","tip":false}
+firefox F0 T close() first persistent, item removed, press, button | {"ok":true,"at":"button#b","tip":false}
+firefox F0 T close() first persistent, item removed, press, mx-button | {"ok":true,"at":"button#b","tip":false}
+firefox F0 T as today , showModal, Enter, button | {"ok":false,"at":"body.mx-test-body","tip":false}
+firefox F0 T as today , showModal, Enter, mx-button | {"ok":false,"at":"body.mx-test-body","tip":false}
+firefox F0 T as today , showModal, press, button | {"ok":false,"at":"body.mx-test-body","tip":false}
+firefox F0 T as today , showModal, press, mx-button | {"ok":false,"at":"body.mx-test-body","tip":false}
+firefox F0 T as today , mx-dialog, Enter, button | {"ok":false,"at":"body.mx-test-body","tip":false}
+firefox F0 T as today , mx-dialog, Enter, mx-button | {"ok":false,"at":"body.mx-test-body","tip":false}
+firefox F0 T as today , mx-dialog, press, button | {"ok":false,"at":"body.mx-test-body","tip":false}
+firefox F0 T as today , mx-dialog, press, mx-button | {"ok":false,"at":"body.mx-test-body","tip":false}
+firefox F0 T as today , item removed, Enter, button | {"ok":false,"at":"body.mx-test-body","tip":false}
+firefox F0 T as today , item removed, Enter, mx-button | {"ok":false,"at":"body.mx-test-body","tip":false}
+firefox F0 T as today , item removed, press, button | {"ok":false,"at":"body.mx-test-body","tip":false}
+firefox F0 T as today , item removed, press, mx-button | {"ok":false,"at":"body.mx-test-body","tip":false}
+firefox F0 T as today persistent, showModal, Enter, button | {"ok":false,"at":"body.mx-test-body","tip":false}
+firefox F0 T as today persistent, showModal, Enter, mx-button | {"ok":false,"at":"body.mx-test-body","tip":false}
+firefox F0 T as today persistent, showModal, press, button | {"ok":false,"at":"body.mx-test-body","tip":false}
+firefox F0 T as today persistent, showModal, press, mx-button | {"ok":false,"at":"body.mx-test-body","tip":false}
+firefox F0 T as today persistent, mx-dialog, Enter, button | {"ok":false,"at":"body.mx-test-body","tip":false}
+firefox F0 T as today persistent, mx-dialog, Enter, mx-button | {"ok":false,"at":"body.mx-test-body","tip":false}
+firefox F0 T as today persistent, mx-dialog, press, button | {"ok":false,"at":"body.mx-test-body","tip":false}
+firefox F0 T as today persistent, mx-dialog, press, mx-button | {"ok":false,"at":"body.mx-test-body","tip":false}
+firefox F0 T as today persistent, item removed, Enter, button | {"ok":false,"at":"body.mx-test-body","tip":false}
+firefox F0 T as today persistent, item removed, Enter, mx-button | {"ok":false,"at":"body.mx-test-body","tip":false}
+firefox F0 T as today persistent, item removed, press, button | {"ok":false,"at":"body.mx-test-body","tip":false}
+firefox F0 T as today persistent, item removed, press, mx-button | {"ok":false,"at":"body.mx-test-body","tip":false}
+webkit F0 M plain, showModal, Enter, on item | {"ok":false,"at":"body.mx-test-body","from":"button#b","under":"button#in","seen":["at mx-menu-item#a open true"]}
+webkit F1 M plain, showModal, Enter, on item | {"ok":true,"at":"button#b","from":"button#b","under":"button#in","seen":["at button#b open false"]}
+webkit F2 M plain, showModal, Enter, on item | {"ok":true,"at":"button#b","from":"button#b","under":"button#in","seen":["at button#b open false"]}
+webkit F0 M plain, showModal, Enter, on menu | {"ok":false,"at":"body.mx-test-body","from":"button#b","under":"button#in","seen":["at mx-menu-item#a open true"]}
+webkit F1 M plain, showModal, Enter, on menu | {"ok":true,"at":"button#b","from":"button#b","under":"button#in","seen":["at button#b open false"]}
+webkit F2 M plain, showModal, Enter, on menu | {"ok":true,"at":"button#b","from":"button#b","under":"button#in","seen":["at button#b open false"]}
+webkit F0 M plain, showModal, press, on item | {"ok":false,"at":"body.mx-test-body","from":"button#b","under":"button#in","seen":["at mx-menu-item#a open true"]}
+webkit F1 M plain, showModal, press, on item | {"ok":true,"at":"button#b","from":"button#b","under":"button#in","seen":["at button#b open false"]}
+webkit F2 M plain, showModal, press, on item | {"ok":true,"at":"button#b","from":"button#b","under":"button#in","seen":["at button#b open false"]}
+webkit F0 M plain, showModal, press, on menu | {"ok":false,"at":"body.mx-test-body","from":"button#b","under":"button#in","seen":["at mx-menu-item#a open true"]}
+webkit F1 M plain, showModal, press, on menu | {"ok":true,"at":"button#b","from":"button#b","under":"button#in","seen":["at button#b open false"]}
+webkit F2 M plain, showModal, press, on menu | {"ok":true,"at":"button#b","from":"button#b","under":"button#in","seen":["at button#b open false"]}
+webkit F0 M plain, showModal in timeout 0, Enter, on item | {"ok":false,"at":"body.mx-test-body","from":"button#b","under":"button#in","seen":["at mx-menu-item#a open true"]}
+webkit F1 M plain, showModal in timeout 0, Enter, on item | {"ok":true,"at":"button#b","from":"button#b","under":"button#in","seen":["at button#b open false"]}
+webkit F2 M plain, showModal in timeout 0, Enter, on item | {"ok":true,"at":"button#b","from":"button#b","under":"button#in","seen":["at button#b open false"]}
+webkit F0 M plain, showModal in timeout 0, press, on item | {"ok":false,"at":"body.mx-test-body","from":"button#b","under":"button#in","seen":["at mx-menu-item#a open true"]}
+webkit F1 M plain, showModal in timeout 0, press, on item | {"ok":true,"at":"button#b","from":"button#b","under":"button#in","seen":["at button#b open false"]}
+webkit F2 M plain, showModal in timeout 0, press, on item | {"ok":true,"at":"button#b","from":"button#b","under":"button#in","seen":["at button#b open false"]}
+webkit F0 M plain, showModal after 50 ms, Enter, on item | {"ok":true,"at":"button#b","from":"button#b","under":"button#in","seen":["at mx-menu-item#a open true"]}
+webkit F1 M plain, showModal after 50 ms, Enter, on item | {"ok":true,"at":"button#b","from":"button#b","under":"button#in","seen":["at button#b open false"]}
+webkit F2 M plain, showModal after 50 ms, Enter, on item | {"ok":true,"at":"button#b","from":"button#b","under":"button#in","seen":["at button#b open false"]}
+webkit F0 M plain, showModal after 50 ms, press, on item | {"ok":true,"at":"button#b","from":"button#b","under":"button#in","seen":["at mx-menu-item#a open true"]}
+webkit F1 M plain, showModal after 50 ms, press, on item | {"ok":true,"at":"button#b","from":"button#b","under":"button#in","seen":["at button#b open false"]}
+webkit F2 M plain, showModal after 50 ms, press, on item | {"ok":true,"at":"button#b","from":"button#b","under":"button#in","seen":["at button#b open false"]}
+webkit F0 M plain, mx-dialog, Enter, on item | {"ok":false,"at":"body.mx-test-body","from":"button#b","under":"mx-dialog#md>dialog.host","seen":["at mx-menu-item#a open true"]}
+webkit F1 M plain, mx-dialog, Enter, on item | {"ok":true,"at":"button#b","from":"button#b","under":"mx-dialog#md>dialog.host","seen":["at button#b open false"]}
+webkit F2 M plain, mx-dialog, Enter, on item | {"ok":true,"at":"button#b","from":"button#b","under":"mx-dialog#md>dialog.host","seen":["at button#b open false"]}
+webkit F0 M plain, mx-dialog, press, on item | {"ok":false,"at":"body.mx-test-body","from":"button#b","under":"mx-dialog#md>dialog.host","seen":["at mx-menu-item#a open true"]}
+webkit F1 M plain, mx-dialog, press, on item | {"ok":true,"at":"button#b","from":"button#b","under":"mx-dialog#md>dialog.host","seen":["at button#b open false"]}
+webkit F2 M plain, mx-dialog, press, on item | {"ok":true,"at":"button#b","from":"button#b","under":"mx-dialog#md>dialog.host","seen":["at button#b open false"]}
+webkit F0 M plain, popover, focus after 50 ms, Enter, on item | {"ok":false,"at":"body.mx-test-body","from":"button#b","under":"button#pb","seen":["at mx-menu-item#a open true"]}
+webkit F1 M plain, popover, focus after 50 ms, Enter, on item | {"ok":true,"at":"button#b","from":"button#b","under":"button#pb","seen":["at button#b open false"]}
+webkit F2 M plain, popover, focus after 50 ms, Enter, on item | {"ok":true,"at":"button#b","from":"button#b","under":"button#pb","seen":["at button#b open false"]}
+webkit F0 M plain, popover, focus after 50 ms, press, on item | {"ok":false,"at":"body.mx-test-body","from":"button#b","under":"button#pb","seen":["at mx-menu-item#a open true"]}
+webkit F1 M plain, popover, focus after 50 ms, press, on item | {"ok":true,"at":"button#b","from":"button#b","under":"button#pb","seen":["at button#b open false"]}
+webkit F2 M plain, popover, focus after 50 ms, press, on item | {"ok":true,"at":"button#b","from":"button#b","under":"button#pb","seen":["at button#b open false"]}
+webkit F0 M plain, second mx-menu, Enter, on item | {"ok":false,"at":"body.mx-test-body","from":"button#b","under":"mx-menu-item#n1","seen":["at mx-menu-item#a open true"]}
+webkit F1 M plain, second mx-menu, Enter, on item | {"ok":true,"at":"button#b","from":"button#b","under":"mx-menu-item#n1","seen":["at button#b open false"]}
+webkit F2 M plain, second mx-menu, Enter, on item | {"ok":true,"at":"button#b","from":"button#b","under":"mx-menu-item#n1","seen":["at button#b open false"]}
+webkit F0 M plain, second mx-menu, press, on item | {"ok":false,"at":"body.mx-test-body","from":"button#b","under":"mx-menu-item#n1","seen":["at mx-menu-item#a open true"]}
+webkit F1 M plain, second mx-menu, press, on item | {"ok":true,"at":"button#b","from":"button#b","under":"mx-menu-item#n1","seen":["at button#b open false"]}
+webkit F2 M plain, second mx-menu, press, on item | {"ok":true,"at":"button#b","from":"button#b","under":"mx-menu-item#n1","seen":["at button#b open false"]}
+webkit F0 M plain, item disables itself, Enter, on item | {"ok":false,"at":"body.mx-test-body","from":"button#b","under":"button#in","seen":["at mx-menu-item#a open true"]}
+webkit F1 M plain, item disables itself, Enter, on item | {"ok":true,"at":"button#b","from":"button#b","under":"button#in","seen":["at button#b open false"]}
+webkit F2 M plain, item disables itself, Enter, on item | {"ok":true,"at":"button#b","from":"button#b","under":"button#in","seen":["at button#b open false"]}
+webkit F0 M plain, item disables itself, press, on item | {"ok":false,"at":"body.mx-test-body","from":"button#b","under":"button#in","seen":["at mx-menu-item#a open true"]}
+webkit F1 M plain, item disables itself, press, on item | {"ok":true,"at":"button#b","from":"button#b","under":"button#in","seen":["at button#b open false"]}
+webkit F2 M plain, item disables itself, press, on item | {"ok":true,"at":"button#b","from":"button#b","under":"button#in","seen":["at button#b open false"]}
+webkit F0 M plain, item removed, Enter, on item | {"ok":false,"at":"body.mx-test-body","from":"button#b","under":"button#in","seen":["at mx-menu-item#a open true"]}
+webkit F1 M plain, item removed, Enter, on item | {"ok":true,"at":"button#b","from":"button#b","under":"button#in","seen":["at button#b open false"]}
+webkit F2 M plain, item removed, Enter, on item | {"ok":true,"at":"button#b","from":"button#b","under":"button#in","seen":["at button#b open false"]}
+webkit F0 M plain, item removed, press, on item | {"ok":false,"at":"body.mx-test-body","from":"button#b","under":"button#in","seen":["at mx-menu-item#a open true"]}
+webkit F1 M plain, item removed, press, on item | {"ok":true,"at":"button#b","from":"button#b","under":"button#in","seen":["at button#b open false"]}
+webkit F2 M plain, item removed, press, on item | {"ok":true,"at":"button#b","from":"button#b","under":"button#in","seen":["at button#b open false"]}
+webkit F0 M plain, item hidden, Enter, on item | {"ok":false,"at":"body.mx-test-body","from":"button#b","under":"button#in","seen":["at mx-menu-item#a open true"]}
+webkit F1 M plain, item hidden, Enter, on item | {"ok":true,"at":"button#b","from":"button#b","under":"button#in","seen":["at button#b open false"]}
+webkit F2 M plain, item hidden, Enter, on item | {"ok":true,"at":"button#b","from":"button#b","under":"button#in","seen":["at button#b open false"]}
+webkit F0 M plain, item hidden, press, on item | {"ok":false,"at":"body.mx-test-body","from":"button#b","under":"button#in","seen":["at mx-menu-item#a open true"]}
+webkit F1 M plain, item hidden, press, on item | {"ok":true,"at":"button#b","from":"button#b","under":"button#in","seen":["at button#b open false"]}
+webkit F2 M plain, item hidden, press, on item | {"ok":true,"at":"button#b","from":"button#b","under":"button#in","seen":["at button#b open false"]}
+webkit F0 M plain, menu removed under the dialog, Enter, on item | {"ok":false,"at":"body.mx-test-body","from":"button#b","under":"button#in","seen":["at mx-menu-item#a open true"]}
+webkit F1 M plain, menu removed under the dialog, Enter, on item | {"ok":true,"at":"button#b","from":"button#b","under":"button#in","seen":["at button#b open false"]}
+webkit F2 M plain, menu removed under the dialog, Enter, on item | {"ok":true,"at":"button#b","from":"button#b","under":"button#in","seen":["at button#b open false"]}
+webkit F0 M plain, menu removed under the dialog, press, on item | {"ok":false,"at":"body.mx-test-body","from":"button#b","under":"button#in","seen":["at mx-menu-item#a open true"]}
+webkit F1 M plain, menu removed under the dialog, press, on item | {"ok":true,"at":"button#b","from":"button#b","under":"button#in","seen":["at button#b open false"]}
+webkit F2 M plain, menu removed under the dialog, press, on item | {"ok":true,"at":"button#b","from":"button#b","under":"button#in","seen":["at button#b open false"]}
+webkit F0 M mx-button, showModal, Enter, on item | {"ok":false,"at":"body.mx-test-body","from":"mx-button#b>button.host","under":"button#in","seen":["at mx-menu-item#a open true"]}
+webkit F1 M mx-button, showModal, Enter, on item | {"ok":true,"at":"mx-button#b>button.host","from":"mx-button#b>button.host","under":"button#in","seen":["at mx-button#b>button.host open false"]}
+webkit F0 M mx-button, showModal, press, on item | {"ok":false,"at":"body.mx-test-body","from":"mx-button#b>button.host","under":"button#in","seen":["at mx-menu-item#a open true"]}
+webkit F1 M mx-button, showModal, press, on item | {"ok":true,"at":"mx-button#b>button.host","from":"mx-button#b>button.host","under":"button#in","seen":["at mx-button#b>button.host open false"]}
+webkit F0 M split, showModal, Enter, on item | {"ok":false,"at":"body.mx-test-body","from":"mx-split-button#s>mx-icon-button.tail>button.host","under":"button#in","seen":["at mx-menu-item#a open true"]}
+webkit F1 M split, showModal, Enter, on item | {"ok":true,"at":"mx-split-button#s>mx-icon-button.tail>button.host","from":"mx-split-button#s>mx-icon-button.tail>button.host","under":"button#in","seen":["at mx-split-button#s>mx-icon-button.tail>button.host open false"]}
+webkit F0 M split, showModal, press, on item | {"ok":false,"at":"body.mx-test-body","from":"mx-split-button#s>mx-icon-button.tail>button.host","under":"button#in","seen":["at mx-menu-item#a open true"]}
+webkit F1 M split, showModal, press, on item | {"ok":true,"at":"mx-split-button#s>mx-icon-button.tail>button.host","from":"mx-split-button#s>mx-icon-button.tail>button.host","under":"button#in","seen":["at mx-split-button#s>mx-icon-button.tail>button.host open false"]}
+webkit F0 M passed on, showModal, Enter, on item | {"ok":false,"at":"body.mx-test-body","from":"button#b","under":"button#in","seen":["at mx-menu-item#a open true"]}
+webkit F1 M passed on, showModal, Enter, on item | {"ok":false,"at":"body.mx-test-body","from":"button#b","under":"button#in","seen":["at mx-menu-item#a open false"]}
+webkit F2 M passed on, showModal, Enter, on item | {"ok":true,"at":"button#b","from":"button#b","under":"button#in","seen":["at button#b open false"]}
+webkit F0 M passed on, showModal, press, on item | {"ok":false,"at":"body.mx-test-body","from":"button#b","under":"button#in","seen":["at mx-menu-item#a open true"]}
+webkit F1 M passed on, showModal, press, on item | {"ok":false,"at":"body.mx-test-body","from":"button#b","under":"button#in","seen":["at mx-menu-item#a open false"]}
+webkit F2 M passed on, showModal, press, on item | {"ok":true,"at":"button#b","from":"button#b","under":"button#in","seen":["at button#b open false"]}
+webkit F0 M all in a shadow tree, showModal, Enter, on item | {"ok":false,"at":"body.mx-test-body","from":"p-all#f>button#b","under":"button#in","seen":["at p-all#f>mx-menu-item#a open true"]}
+webkit F1 M all in a shadow tree, showModal, Enter, on item | {"ok":true,"at":"p-all#f>button#b","from":"p-all#f>button#b","under":"button#in","seen":["at p-all#f>button#b open false"]}
+webkit F2 M all in a shadow tree, showModal, Enter, on item | {"ok":true,"at":"p-all#f>button#b","from":"p-all#f>button#b","under":"button#in","seen":["at p-all#f>button#b open false"]}
+webkit F0 M all in a shadow tree, showModal, press, on item | {"ok":false,"at":"body.mx-test-body","from":"p-all#f>button#b","under":"button#in","seen":["at p-all#f>mx-menu-item#a open true"]}
+webkit F1 M all in a shadow tree, showModal, press, on item | {"ok":true,"at":"p-all#f>button#b","from":"p-all#f>button#b","under":"button#in","seen":["at p-all#f>button#b open false"]}
+webkit F2 M all in a shadow tree, showModal, press, on item | {"ok":true,"at":"p-all#f>button#b","from":"p-all#f>button#b","under":"button#in","seen":["at p-all#f>button#b open false"]}
+webkit F0 fullscreen Enter | {"ok":true,"at":"button#b","fs":true,"later":"button#b","n":1}
+webkit F0 fullscreen press | {"ok":false,"at":"body.mx-test-body","fs":true,"later":"body.mx-test-body","n":1}
+webkit F1 fullscreen Enter | {"ok":true,"at":"button#b","fs":true,"later":"button#b","n":1}
+webkit F1 fullscreen press | {"ok":true,"at":"button#b","fs":true,"later":"button#b","n":1}
+webkit F0 held "Enter" button | {"once":0,"heldOpenerClicks":5,"itemClicks":2,"at":"button#b"}
+webkit F1 held "Enter" button | {"once":0,"heldOpenerClicks":5,"itemClicks":2,"at":"button#b"}
+webkit F0 held "Enter" mx-button | {"once":0,"heldOpenerClicks":5,"itemClicks":2,"at":"mx-button#b>button.host"}
+webkit F1 held "Enter" mx-button | {"once":0,"heldOpenerClicks":5,"itemClicks":2,"at":"mx-button#b>button.host"}
+webkit F0 held " " button | {"once":0,"heldOpenerClicks":1,"itemClicks":2,"at":"button#b"}
+webkit F1 held " " button | {"once":0,"heldOpenerClicks":1,"itemClicks":2,"at":"button#b"}
+webkit F0 held " " mx-button | {"once":0,"heldOpenerClicks":1,"itemClicks":2,"at":"mx-button#b>button.host"}
+webkit F1 held " " mx-button | {"once":0,"heldOpenerClicks":1,"itemClicks":2,"at":"mx-button#b>button.host"}
+webkit F0 FAB showModal, Enter | {"ok":true,"at":"mx-fab-menu#m>mx-fab.fab>button.host","seen":["at mx-fab-menu#m>mx-fab.fab>button.host"],"open":false,"fabClicks":0}
+webkit F1 FAB showModal, Enter | {"ok":true,"at":"mx-fab-menu#m>mx-fab.fab>button.host","seen":["at mx-fab-menu#m>mx-fab.fab>button.host"],"open":false,"fabClicks":0}
+webkit F0 FAB showModal, press | {"ok":true,"at":"mx-fab-menu#m>mx-fab.fab>button.host","seen":["at mx-fab-menu#m>mx-fab.fab>button.host"],"open":false,"fabClicks":0}
+webkit F1 FAB showModal, press | {"ok":true,"at":"mx-fab-menu#m>mx-fab.fab>button.host","seen":["at mx-fab-menu#m>mx-fab.fab>button.host"],"open":false,"fabClicks":0}
+webkit F0 FAB showModal in timeout 0, Enter | {"ok":true,"at":"mx-fab-menu#m>mx-fab.fab>button.host","seen":["at mx-fab-menu#m>mx-fab.fab>button.host"],"open":false,"fabClicks":0}
+webkit F1 FAB showModal in timeout 0, Enter | {"ok":true,"at":"mx-fab-menu#m>mx-fab.fab>button.host","seen":["at mx-fab-menu#m>mx-fab.fab>button.host"],"open":false,"fabClicks":0}
+webkit F0 FAB showModal in timeout 0, press | {"ok":true,"at":"mx-fab-menu#m>mx-fab.fab>button.host","seen":["at mx-fab-menu#m>mx-fab.fab>button.host"],"open":false,"fabClicks":0}
+webkit F1 FAB showModal in timeout 0, press | {"ok":true,"at":"mx-fab-menu#m>mx-fab.fab>button.host","seen":["at mx-fab-menu#m>mx-fab.fab>button.host"],"open":false,"fabClicks":0}
+webkit F0 FAB item disables itself, Enter | {"ok":true,"at":"mx-fab-menu#m>mx-fab.fab>button.host","seen":["at mx-fab-menu#m>mx-fab.fab>button.host"],"open":false,"fabClicks":0}
+webkit F1 FAB item disables itself, Enter | {"ok":true,"at":"mx-fab-menu#m>mx-fab.fab>button.host","seen":["at mx-fab-menu#m>mx-fab.fab>button.host"],"open":false,"fabClicks":0}
+webkit F0 FAB item disables itself, press | {"ok":true,"at":"mx-fab-menu#m>mx-fab.fab>button.host","seen":["at mx-fab-menu#m>mx-fab.fab>button.host"],"open":false,"fabClicks":0}
+webkit F1 FAB item disables itself, press | {"ok":true,"at":"mx-fab-menu#m>mx-fab.fab>button.host","seen":["at mx-fab-menu#m>mx-fab.fab>button.host"],"open":false,"fabClicks":0}
+webkit F0 FAB item removed, Enter | {"ok":true,"at":"mx-fab-menu#m>mx-fab.fab>button.host","seen":["at mx-fab-menu#m>mx-fab.fab>button.host"],"open":false,"fabClicks":0}
+webkit F1 FAB item removed, Enter | {"ok":true,"at":"mx-fab-menu#m>mx-fab.fab>button.host","seen":["at mx-fab-menu#m>mx-fab.fab>button.host"],"open":false,"fabClicks":0}
+webkit F0 FAB item removed, press | {"ok":true,"at":"mx-fab-menu#m>mx-fab.fab>button.host","seen":["at mx-fab-menu#m>mx-fab.fab>button.host"],"open":false,"fabClicks":0}
+webkit F1 FAB item removed, press | {"ok":true,"at":"mx-fab-menu#m>mx-fab.fab>button.host","seen":["at mx-fab-menu#m>mx-fab.fab>button.host"],"open":false,"fabClicks":0}
+webkit F0 FAB none, Enter | {"ok":true,"at":"mx-fab-menu#m>mx-fab.fab>button.host","seen":["at mx-fab-menu#m>mx-fab.fab>button.host"],"open":false,"fabClicks":0}
+webkit F1 FAB none, Enter | {"ok":true,"at":"mx-fab-menu#m>mx-fab.fab>button.host","seen":["at mx-fab-menu#m>mx-fab.fab>button.host"],"open":false,"fabClicks":0}
+webkit F0 FAB none, press | {"ok":true,"at":"mx-fab-menu#m>mx-fab.fab>button.host","seen":["at mx-fab-menu#m>mx-fab.fab>button.host"],"open":false,"fabClicks":0}
+webkit F1 FAB none, press | {"ok":true,"at":"mx-fab-menu#m>mx-fab.fab>button.host","seen":["at mx-fab-menu#m>mx-fab.fab>button.host"],"open":false,"fabClicks":0}
+webkit F0 FAB held, Enter | {"ok":true,"at":"mx-fab-menu#m>mx-fab.fab>button.host","seen":["at mx-fab-menu#m>mx-fab.fab>button.host"],"open":true,"fabClicks":3}
+webkit F1 FAB held, Enter | {"ok":true,"at":"mx-fab-menu#m>mx-fab.fab>button.host","seen":["at mx-fab-menu#m>mx-fab.fab>button.host"],"open":true,"fabClicks":5}
+webkit F0 T close() first , showModal, Enter, button | {"ok":true,"at":"button#b","tip":true}
+webkit F0 T close() first , showModal, Enter, mx-button | {"ok":true,"at":"button#b","tip":true}
+webkit F0 T close() first , showModal, press, button | {"ok":true,"at":"button#b","tip":true}
+webkit F0 T close() first , showModal, press, mx-button | {"ok":true,"at":"button#b","tip":true}
+webkit F0 T close() first , mx-dialog, Enter, button | {"ok":true,"at":"button#b","tip":true}
+webkit F0 T close() first , mx-dialog, Enter, mx-button | {"ok":true,"at":"button#b","tip":true}
+webkit F0 T close() first , mx-dialog, press, button | {"ok":true,"at":"button#b","tip":true}
+webkit F0 T close() first , mx-dialog, press, mx-button | {"ok":true,"at":"button#b","tip":true}
+webkit F0 T close() first , item removed, Enter, button | {"ok":true,"at":"button#b","tip":true}
+webkit F0 T close() first , item removed, Enter, mx-button | {"ok":true,"at":"button#b","tip":true}
+webkit F0 T close() first , item removed, press, button | {"ok":true,"at":"button#b","tip":true}
+webkit F0 T close() first , item removed, press, mx-button | {"ok":true,"at":"button#b","tip":true}
+webkit F0 T close() first persistent, showModal, Enter, button | {"ok":true,"at":"button#b","tip":false}
+webkit F0 T close() first persistent, showModal, Enter, mx-button | {"ok":true,"at":"button#b","tip":false}
+webkit F0 T close() first persistent, showModal, press, button | {"ok":true,"at":"button#b","tip":false}
+webkit F0 T close() first persistent, showModal, press, mx-button | {"ok":true,"at":"button#b","tip":false}
+webkit F0 T close() first persistent, mx-dialog, Enter, button | {"ok":true,"at":"button#b","tip":false}
+webkit F0 T close() first persistent, mx-dialog, Enter, mx-button | {"ok":true,"at":"button#b","tip":false}
+webkit F0 T close() first persistent, mx-dialog, press, button | {"ok":true,"at":"button#b","tip":false}
+webkit F0 T close() first persistent, mx-dialog, press, mx-button | {"ok":true,"at":"button#b","tip":false}
+webkit F0 T close() first persistent, item removed, Enter, button | {"ok":true,"at":"button#b","tip":false}
+webkit F0 T close() first persistent, item removed, Enter, mx-button | {"ok":true,"at":"button#b","tip":false}
+webkit F0 T close() first persistent, item removed, press, button | {"ok":true,"at":"button#b","tip":false}
+webkit F0 T close() first persistent, item removed, press, mx-button | {"ok":true,"at":"button#b","tip":false}
+webkit F0 T as today , showModal, Enter, button | {"ok":false,"at":"body.mx-test-body","tip":false}
+webkit F0 T as today , showModal, Enter, mx-button | {"ok":false,"at":"body.mx-test-body","tip":false}
+webkit F0 T as today , showModal, press, button | {"ok":false,"at":"body.mx-test-body","tip":false}
+webkit F0 T as today , showModal, press, mx-button | {"ok":false,"at":"body.mx-test-body","tip":false}
+webkit F0 T as today , mx-dialog, Enter, button | {"ok":false,"at":"body.mx-test-body","tip":false}
+webkit F0 T as today , mx-dialog, Enter, mx-button | {"ok":false,"at":"body.mx-test-body","tip":false}
+webkit F0 T as today , mx-dialog, press, button | {"ok":false,"at":"body.mx-test-body","tip":false}
+webkit F0 T as today , mx-dialog, press, mx-button | {"ok":false,"at":"body.mx-test-body","tip":false}
+webkit F0 T as today , item removed, Enter, button | {"ok":false,"at":"body.mx-test-body","tip":false}
+webkit F0 T as today , item removed, Enter, mx-button | {"ok":false,"at":"body.mx-test-body","tip":false}
+webkit F0 T as today , item removed, press, button | {"ok":false,"at":"body.mx-test-body","tip":false}
+webkit F0 T as today , item removed, press, mx-button | {"ok":false,"at":"body.mx-test-body","tip":false}
+webkit F0 T as today persistent, showModal, Enter, button | {"ok":false,"at":"body.mx-test-body","tip":false}
+webkit F0 T as today persistent, showModal, Enter, mx-button | {"ok":false,"at":"body.mx-test-body","tip":false}
+webkit F0 T as today persistent, showModal, press, button | {"ok":false,"at":"body.mx-test-body","tip":false}
+webkit F0 T as today persistent, showModal, press, mx-button | {"ok":false,"at":"body.mx-test-body","tip":false}
+webkit F0 T as today persistent, mx-dialog, Enter, button | {"ok":false,"at":"body.mx-test-body","tip":false}
+webkit F0 T as today persistent, mx-dialog, Enter, mx-button | {"ok":false,"at":"body.mx-test-body","tip":false}
+webkit F0 T as today persistent, mx-dialog, press, button | {"ok":false,"at":"body.mx-test-body","tip":false}
+webkit F0 T as today persistent, mx-dialog, press, mx-button | {"ok":false,"at":"body.mx-test-body","tip":false}
+webkit F0 T as today persistent, item removed, Enter, button | {"ok":false,"at":"body.mx-test-body","tip":false}
+webkit F0 T as today persistent, item removed, Enter, mx-button | {"ok":false,"at":"body.mx-test-body","tip":false}
+webkit F0 T as today persistent, item removed, press, button | {"ok":false,"at":"body.mx-test-body","tip":false}
+webkit F0 T as today persistent, item removed, press, mx-button | {"ok":false,"at":"body.mx-test-body","tip":false}
+
+Suites with F2, Chromium: 1366 rows, failing:
+fab-menu.browser.test.ts :: mx-fab-menu closing should stay open with focus on the item when the item's click is canceled by a listener on the document
+fab-menu.browser.test.ts :: mx-fab-menu closing should stay open with focus on the item when the item's click is stopped at the item
+fab-menu.browser.test.ts :: mx-fab-menu closing should stay open with focus on the item when a keydown listener of the page clicks it at Enter and its click is canceled
+fab-menu.browser.test.ts :: mx-fab-menu closing should close by Enter at the FAB after the tasks of an item's canceled click
+fab-menu.browser.test.ts :: mx-fab-menu closing should close by Space at the FAB after the tasks of an item's canceled click
+fab-menu.browser.test.ts :: mx-fab-menu closing should keep focus on the FAB by Tab before the tasks of an item's canceled click
+fab-menu.browser.test.ts :: mx-fab-menu closing should leave focus where a listener on the item puts it, while it stays open
+menu.browser.test.ts :: mx-menu activation and closing should stay open when a listener cancels the click
+menu.browser.test.ts :: mx-menu activation and closing should stay open when a listener on the item stops the click

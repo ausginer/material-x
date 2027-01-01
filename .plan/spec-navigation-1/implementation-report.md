@@ -2,7 +2,7 @@
 
 By the implementer on 2026-12-30, on the coordinator's task for #1322 and #1325 r1, by the [plan](spec-navigation-plan.md), under [`repo:RD-288`](../decisions/RD-288.md) and [`repo:RD-289`](../decisions/RD-289.md) properties 1 to 4. The pull request is #1343. The input is `2300d004c` with `repo/spec-rows-1` at `67e7f983c` merged.
 
-**Status: implemented.** `RD-289` property 5 is #1324's and isn't here. The [rulings on the feature proof](spec-navigation-plan.md#rulings-on-the-feature-proof) are answered in [the last section](#the-repair-after-the-feature-proof). A recheck and the owner's look at the pages follow.
+**Status: implemented.** `RD-289` property 5 is #1324's and isn't here. The [rulings on the feature proof](spec-navigation-plan.md#rulings-on-the-feature-proof) are answered in [the last section](#the-repair-after-the-feature-proof). The owner has looked at the pages, and his answer on the color is in [the changes of 2027-01-01](#the-changes-of-2027-01-01), with reviewer-6's repair. A recheck of those follows.
 
 ## What there is
 
@@ -68,3 +68,25 @@ By an implementer on 2026-12-31, on the coordinator's task, from `f533cf7d1`. It
 - **The mutations** ([checks/mutations.txt](checks/mutations.txt), 11d and 11e): the link alone fails the eight cases in the three engines. A step with the same address added first fails them in Chromium.
 - **In WebKit, the second mutation passes,** although the architect's probe found its second Back at the top on a page opened at the button's address. A likely cause, which wasn't checked, is that the row stops at the first right position while the probe waits 700 ms. So the probe was run on the repaired site too, and each Back is right in the three engines ([checks/back-after-each-press.txt](checks/back-after-each-press.txt)).
 - Format, lint and typecheck pass on the changed files. The scan for legacy patterns has nothing from this change. The site's other row files weren't run.
+
+## The changes of 2027-01-01
+
+By the plan's architect, on the coordinator's task, from `16589d141`. The [rulings](spec-navigation-plan.md#rulings-of-2027-01-01) have the reasons.
+
+- **The merge of `main`** at `80de3c542`, after #1286 came in as one squash commit. Its tree is the one that `git merge-tree --write-tree --merge-base=67e7f983c 16589d141 80de3c542` computes, with no conflict: `67e7f983c` is #1286's state that this branch had. Git's own merge has seven conflicts, and brings the function `png` back into `spec-rendering.node.test.ts`, which this unit had moved to `tests/support/png.ts`. The unit's diff against its base is the same before and after, but for line numbers, context and blob ids.
+- **The icon font** is this branch's. `main`'s is byte for byte the one of `67e7f983c`, and this branch's has the same icons and `arrow_upward`.
+- **Back from a section** (reviewer-6). The listener of `to-top.ts` takes any fragment from the address of the step that the reader leaves. The recheck's two probes, run again on the repaired site, show each Back at the place of its press in the three engines ([checks/back-from-a-section.txt](checks/back-from-a-section.txt)).
+- **Witness 11's new row** is four cases: two windows, by mouse and by Enter.
+- **The quiet part's color** is `outline`. Witness 16's row compares it with the role's value in each scheme, and its limit is 4.2:1.
+
+| Rows | Engine | Result |
+| --- | --- | --- |
+| The group _Navigation (repo:RD-288)_ of `spec-page.node.test.ts`, as committed | Chromium, Firefox, WebKit | 171 pass |
+| `spec-page.node.test.ts` and `spec-rendering.node.test.ts`, before witness 11's row had its last form | Chromium, Firefox, WebKit | 567 pass, 2 skipped, 1 failed: SP13's first search in Chromium |
+| The site's whole suite, at the same state | Chromium | 1,400 of 1,421 pass |
+| The 8 files with the other 21, again | Chromium | 616 of 617 pass. FN3 on _Navigation rail_ drew its text in 1.7 s, and its limit is 1 s |
+
+- **The machine was busy,** with a load of 30 to 74 on 12 cores, and the failed rows but one have a time limit. SP13's search is the one that [_To know_](#to-know) names. SP13 passed in the second run, and FN3's page failed in both. `verify` runs them on the pushed head.
+- **The one without a time limit** is PL-7's comparison of two builds: in one of them, a line of the _Button groups_ playground had no syntax colors. It passed in the second run. A likely cause, which wasn't tested, is Shiki's own limit: it stops reading a line after 500 ms (`tokenizeTimeLimit`). The unit doesn't change that code, and a finding is proposed in the closing message.
+- **The mutations** ([checks/mutations.txt](checks/mutations.txt)): 11d, 11f, 16c and 16d each fail as they should.
+- Format, lint and typecheck pass on the changed files.

@@ -1,0 +1,144 @@
+# The runs of the feature proof at 48f6f384d, 2026-12-31, on 12 cores. "load" is the 1-minute average after the run.
+# NEW is the row of this unit, OLD the row of 99a70c674. changes.txt has each change.
+# "-t" took a part of the title, so other rows of the file passed beside the row in some lines.
+# A line under a run has, for each fling: where it ended (OLD: where the plain container's did), the field's number, its change events.
+# "RESTS": the change events and the shortest rest before one, in ms. Vitest prints it for a failed row alone.
+
+whole scroll-field-scrolling | chromium | load 7.65 | Tests  87 passed (87) |
+whole scroll-field.browser | chromium | load 11.52 | Tests  92 passed (92) |
+whole scroll-field-scrolling | firefox | load 12.88 | Tests  72 passed | 13 skipped (85) |
+whole scroll-field.browser | firefox | load 9.23 | Tests  91 passed | 1 skipped (92) |
+whole scroll-field-scrolling | webkit | load 7.85 | Tests  69 passed | 14 skipped (83) |
+whole scroll-field.browser | webkit | load 6.63 | Tests  90 passed | 2 skipped (92) |
+#1292 NEW unmutated | chromium | load 4.86 | Tests  11 passed | 81 skipped (92) |
+#1292.3 NEW REST_MS 150 | chromium | load 4.49 | Tests  1 failed | 10 passed | 81 skipped (92) | FAIL  |browser (chromium)| tests/scroll-field/scroll-field.browser.test.ts:531 > The events > should have a change only after the field has stood still, for 40 notches 100ms apart // AssertionError: expected [ 151.09999999403954 ] to strictly equal []
+   RESTS 1 151.1
+#1292.3 NEW change at each scrollend | chromium | load 4.32 | Tests  1 failed | 10 passed | 81 skipped (92) | FAIL  |browser (chromium)| tests/scroll-field/scroll-field.browser.test.ts:531 > The events > should have a change only after the field has stood still, for 40 notches 100ms apart // AssertionError: expected [ 1.899999976158142, …(40) ] to strictly equal []
+   RESTS 41 0.6
+NEW change fired twice (reviewer) | chromium | load 3.88 | Tests  1 failed | 10 passed | 81 skipped (92) | FAIL  |browser (chromium)| tests/scroll-field/scroll-field.browser.test.ts:531 > The events > should have a change only after the field has stood still, for 40 notches 100ms apart // AssertionError: expected [ -Infinity ] to strictly equal []
+   RESTS 2 -Infinity
+#1292.1 NEW 30ms listener | chromium | load 4.37 | Tests  11 passed | 81 skipped (92) |
+#1292.1 OLD 30ms listener | chromium | load 4.86 | Tests  1 failed | 10 passed | 81 skipped (92) | FAIL  |browser (chromium)| tests/scroll-field/scroll-field.browser.test.ts:532 > The events > should be one change for 40 notches 100ms apart, after the field has stood still // AssertionError: expected 170.5 to be greater than or equal to 195
+   OLDREST 1 170.5
+#1292.2 NEW pause 400 | chromium | load 4.49 | Tests  11 passed | 81 skipped (92) |
+#1292.2 OLD pause 400 | chromium | load 4.15 | Tests  11 passed | 81 skipped (92) |
+#1292.2 NEW pause 1000 | chromium | load 4.41 | Tests  11 passed | 81 skipped (92) |
+#1292.2 OLD pause 1000 | chromium | load 4.70 | Tests  1 failed | 10 passed | 81 skipped (92) | FAIL  |browser (chromium)| tests/scroll-field/scroll-field.browser.test.ts:532 > The events > should be one change for 40 notches 100ms apart, after the field has stood still // AssertionError: expected 2 to be 1 // Object.is equality
+   OLDREST 2 200.8
+#1292 NEW unmutated | firefox | load 4.98 | Tests  11 passed | 81 skipped (92) |
+#1292.3 NEW REST_MS 150 | firefox | load 5.54 | Tests  1 failed | 10 passed | 81 skipped (92) | FAIL  |browser/firefox (firefox)| tests/scroll-field/scroll-field.browser.test.ts:532 > The events > should have a change only after the field has stood still, for 40 notches 100ms apart // AssertionError: expected [ 151 ] to strictly equal []
+   RESTS 1 151.0
+#1292.3 NEW change at each scrollend | firefox | load 7.39 | Tests  1 failed | 10 passed | 81 skipped (92) | FAIL  |browser/firefox (firefox)| tests/scroll-field/scroll-field.browser.test.ts:532 > The events > should have a change only after the field has stood still, for 40 notches 100ms apart // AssertionError: expected [ 15 ] to strictly equal []
+   RESTS 1 15.0
+NEW change fired twice (reviewer) | firefox | load 6.05 | Tests  1 failed | 10 passed | 81 skipped (92) | FAIL  |browser/firefox (firefox)| tests/scroll-field/scroll-field.browser.test.ts:532 > The events > should have a change only after the field has stood still, for 40 notches 100ms apart // AssertionError: expected [ -Infinity ] to strictly equal []
+   RESTS 2 -Infinity
+#1292.1 NEW 30ms listener | firefox | load 5.82 | Tests  11 passed | 81 skipped (92) |
+#1292.1 OLD 30ms listener | firefox | load 6.26 | Tests  1 failed | 10 passed | 81 skipped (92) | FAIL  |browser/firefox (firefox)| tests/scroll-field/scroll-field.browser.test.ts:533 > The events > should be one change for 40 notches 100ms apart, after the field has stood still // AssertionError: expected 170 to be greater than or equal to 195
+   OLDREST 1 170.0
+#1292.2 NEW pause 400 | firefox | load 6.03 | Tests  11 passed | 81 skipped (92) |
+#1292.2 OLD pause 400 | firefox | load 5.92 | Tests  11 passed | 81 skipped (92) |
+#1292.2 NEW pause 1000 | firefox | load 5.21 | Tests  11 passed | 81 skipped (92) |
+#1292.2 OLD pause 1000 | firefox | load 4.64 | Tests  1 failed | 10 passed | 81 skipped (92) | FAIL  |browser/firefox (firefox)| tests/scroll-field/scroll-field.browser.test.ts:533 > The events > should be one change for 40 notches 100ms apart, after the field has stood still // AssertionError: expected 2 to be 1 // Object.is equality
+   OLDREST 2 200.0
+#1292 NEW unmutated | webkit | load 4.56 | Tests  11 passed | 81 skipped (92) |
+#1292.3 NEW REST_MS 150 | webkit | load 4.24 | Tests  1 failed | 10 passed | 81 skipped (92) | FAIL  |browser/webkit (webkit)| tests/scroll-field/scroll-field.browser.test.ts:532 > The events > should have a change only after the field has stood still, for 40 notches 100ms apart // AssertionError: expected [ 150 ] to strictly equal []
+   RESTS 1 150.0
+#1292.3 NEW change at each scrollend | webkit | load 4.60 | Tests  1 failed | 10 passed | 81 skipped (92) | FAIL  |browser/webkit (webkit)| tests/scroll-field/scroll-field.browser.test.ts:532 > The events > should have a change only after the field has stood still, for 40 notches 100ms apart // AssertionError: expected [ +0 ] to strictly equal []
+   RESTS 1 0.0
+NEW change fired twice (reviewer) | webkit | load 4.90 | Tests  1 failed | 10 passed | 81 skipped (92) | FAIL  |browser/webkit (webkit)| tests/scroll-field/scroll-field.browser.test.ts:532 > The events > should have a change only after the field has stood still, for 40 notches 100ms apart // AssertionError: expected [ -Infinity ] to strictly equal []
+   RESTS 2 -Infinity
+#1292.1 NEW 30ms listener | webkit | load 5.07 | Tests  11 passed | 81 skipped (92) |
+#1292.1 OLD 30ms listener | webkit | load 4.46 | Tests  1 failed | 10 passed | 81 skipped (92) | FAIL  |browser/webkit (webkit)| tests/scroll-field/scroll-field.browser.test.ts:533 > The events > should be one change for 40 notches 100ms apart, after the field has stood still // AssertionError: expected 170 to be greater than or equal to 195
+   OLDREST 1 170.0
+#1292.2 NEW pause 400 | webkit | load 3.85 | Tests  11 passed | 81 skipped (92) |
+#1292.2 OLD pause 400 | webkit | load 3.33 | Tests  1 failed | 10 passed | 81 skipped (92) | FAIL  |browser/webkit (webkit)| tests/scroll-field/scroll-field.browser.test.ts:533 > The events > should be one change for 40 notches 100ms apart, after the field has stood still // AssertionError: expected 2 to be 1 // Object.is equality
+   OLDREST 2 201.0
+#1292.2 NEW pause 1000 | webkit | load 3.76 | Tests  11 passed | 81 skipped (92) |
+#1292.2 OLD pause 1000 | webkit | load 4.60 | Tests  1 failed | 10 passed | 81 skipped (92) | FAIL  |browser/webkit (webkit)| tests/scroll-field/scroll-field.browser.test.ts:533 > The events > should be one change for 40 notches 100ms apart, after the field has stood still // AssertionError: expected 2 to be 1 // Object.is equality
+   OLDREST 2 201.0
+#1277 NEW unmutated | chromium | load 8.28 | Tests  1 passed | 86 skipped (87) |
+   1045.58 1046 1
+#1277.2 NEW snapped | chromium | load 9.12 | Tests  1 failed | 86 skipped (87) | FAIL  |browser (chromium)| tests/scroll-field/scroll-field-scrolling.browser.test.ts:434 > The way of a scroll > should go on to the nearest number from where a long fling ends // AssertionError: expected 1008 to be greater than 1030
+   1008.00 1008 1 no smooth
+#1277.3 NEW one farther | chromium | load 8.54 | Tests  1 failed | 86 skipped (87) | FAIL  |browser (chromium)| tests/scroll-field/scroll-field-scrolling.browser.test.ts:434 > The way of a scroll > should go on to the nearest number from where a long fling ends // AssertionError: expected 1047 to be 1046 // Object.is equality
+   1045.58 1047 1
+EARLY<1 NEW (reviewer) | chromium | load 8.26 | Tests  1 passed | 86 skipped (87) |
+   1044.00 1044 1
+EARLY<1 OLD (reviewer) | chromium | load 7.60 | Tests  1 failed | 3 passed | 83 skipped (87) | FAIL  |browser (chromium)| tests/scroll-field/scroll-field-scrolling.browser.test.ts:434 > The way of a scroll > should go as far with a fling as a scroll container without snapping // AssertionError: expected 1044 to be 1046 // Object.is equality
+   1045.58 1044 1
+EARLY<2 NEW (reviewer) | chromium | load 8.13 | Tests  1 passed | 86 skipped (87) |
+   1036.00 1036 1
+EARLY<2 OLD (reviewer) | chromium | load 8.22 | Tests  1 failed | 3 passed | 83 skipped (87) | FAIL  |browser (chromium)| tests/scroll-field/scroll-field-scrolling.browser.test.ts:434 > The way of a scroll > should go as far with a fling as a scroll container without snapping // AssertionError: expected 1039 to be 1046 // Object.is equality
+   1045.58 1039 1
+#1277.1 OLD x20 rate 6 | chromium | load 5.01 | Tests  23 passed | 83 skipped (106) |
+   1045.58 1046 1 ; 1045.58 1046 1 ; 1045.58 1046 1 ; 1045.58 1046 1 ; 1045.58 1046 1 ; 1045.58 1046 1 ; 1045.58 1046 1 ; 1045.58 1046 1 ; 1045.58 1046 1 ; 1045.58 1046 1 ; 1045.58 1046 1 ; 1045.58 1046 1 ; 1045.58 1046 1 ; 1045.58 1046 1 ; 1045.58 1046 1 ; 1045.58 1046 1 ; 1045.58 1046 1 ; 1045.58 1046 1 ; 1045.58 1046 1 ; 1045.58 1046 1
+#1277.1 NEW x20 rate 6 | chromium | load 4.17 | Tests  20 passed | 86 skipped (106) |
+   1045.58 1046 1 ; 1045.58 1046 1 ; 1045.58 1046 1 ; 1045.58 1046 1 ; 1045.58 1046 1 ; 1045.58 1046 1 ; 1045.58 1046 1 ; 1045.58 1046 1 ; 1045.58 1046 1 ; 1045.58 1046 1 ; 1045.58 1046 1 ; 1045.58 1046 1 ; 1045.58 1046 1 ; 1045.58 1046 1 ; 1045.58 1046 1 ; 1045.58 1046 1 ; 1045.58 1046 1 ; 1045.58 1046 1 ; 1045.58 1046 1 ; 1045.58 1046 1
+#1277.1 NEW x20 rate 20 (reviewer) | chromium | load 4.73 | Tests  20 passed | 86 skipped (106) |
+   1045.58 1046 1 ; 1045.58 1046 1 ; 1045.58 1046 1 ; 1045.58 1046 1 ; 1045.58 1046 1 ; 1045.58 1046 1 ; 1045.58 1046 1 ; 1045.58 1046 1 ; 1045.58 1046 1 ; 1045.58 1046 1 ; 1045.58 1046 1 ; 1045.58 1046 1 ; 1045.58 1046 1 ; 1045.58 1046 1 ; 1045.58 1046 1 ; 1045.58 1046 1 ; 1045.58 1046 1 ; 1045.58 1046 1 ; 1045.58 1046 1 ; 1045.58 1046 1
+throttle check OLD x3 rate 6 | chromium | load 5.23 | Tests  6 passed | 83 skipped (89) |
+   loop 52 295 ; 1045.58 1046 1 ; loop 71 235 ; 1045.58 1046 1 ; loop 34 496 ; 1045.58 1046 1
+EARLY<1 whole file scroll-field-scrolling.browser.test.ts | chromium | load 4.54 | Tests  1 failed | 86 passed (87) | FAIL  |browser (chromium)| tests/scroll-field/scroll-field-scrolling.browser.test.ts:539 > The user's scrolling and the field's own way > should follow a smooth scroll that comes during the field's own way // AssertionError: expected { value: 1, top: 52, changes: 1 } to strictly equal { value: +0, top: +0, changes: 1 }
+EARLY<1 whole file scroll-field.browser.test.ts | chromium | load 3.95 | Tests  92 passed (92) |
+EARLY<1 whole file scroll-field-zoom.browser.test.ts | chromium | load 6.35 | Tests  79 passed (79) |
+EARLY<1 whole file scroll-field-typing.browser.test.ts | chromium | load 6.00 | Tests  41 passed (41) |
+EARLY<2 whole file scroll-field-scrolling.browser.test.ts | chromium | load 2.67 | Tests  1 failed | 86 passed (87) | FAIL  |browser (chromium)| tests/scroll-field/scroll-field-scrolling.browser.test.ts:539 > The user's scrolling and the field's own way > should follow a smooth scroll that comes during the field's own way // AssertionError: expected { value: 3, top: 156, changes: 1 } to strictly equal { value: +0, top: +0, changes: 1 }
+EARLY<2 whole file scroll-field.browser.test.ts | chromium | load 2.12 | Tests  92 passed (92) |
+EARLY<2 whole file scroll-field-zoom.browser.test.ts | chromium | load 1.34 | Tests  79 passed (79) |
+EARLY<2 whole file scroll-field-typing.browser.test.ts | chromium | load 1.51 | Tests  41 passed (41) |
+#1277.1 OLD x20 rate 6, again | chromium | load 2.39 | Tests  23 passed | 83 skipped (106) |
+   1045.58 1046 1 ; 1045.58 1046 1 ; 1045.58 1046 1 ; 1045.58 1046 1 ; 1045.58 1046 1 ; 1045.58 1046 1 ; 1045.58 1046 1 ; 1045.58 1046 1 ; 1045.58 1046 1 ; 1045.58 1046 1 ; 1045.58 1046 1 ; 1045.58 1046 1 ; 1045.58 1046 1 ; 1045.58 1046 1 ; 1045.58 1046 1 ; 1045.58 1046 1 ; 1045.58 1046 1 ; 1045.58 1046 1 ; 1045.58 1046 1 ; 1045.58 1046 1
+#1277.1 OLD x20 rate 6, again | chromium | load 2.41 | Tests  23 passed | 83 skipped (106) |
+   1045.58 1046 1 ; 1045.58 1046 1 ; 1045.58 1046 1 ; 1045.58 1046 1 ; 1045.58 1046 1 ; 1045.58 1046 1 ; 1045.58 1046 1 ; 1045.58 1046 1 ; 1045.58 1046 1 ; 1045.58 1046 1 ; 1045.58 1046 1 ; 1045.58 1046 1 ; 1045.58 1046 1 ; 1045.58 1046 1 ; 1045.58 1046 1 ; 1045.58 1046 1 ; 1045.58 1046 1 ; 1045.58 1046 1 ; 1045.58 1046 1 ; 1045.58 1046 1
+#1277.1 OLD x20 rate 6, again | chromium | load 3.65 | Tests  23 passed | 83 skipped (106) |
+   1045.58 1046 1 ; 1045.58 1046 1 ; 1045.58 1046 1 ; 1045.58 1046 1 ; 1045.58 1046 1 ; 1045.58 1046 1 ; 1045.58 1046 1 ; 1045.58 1046 1 ; 1045.58 1046 1 ; 1045.58 1046 1 ; 1045.58 1046 1 ; 1045.58 1046 1 ; 1045.58 1046 1 ; 1045.58 1046 1 ; 1045.58 1046 1 ; 1045.58 1046 1 ; 1045.58 1046 1 ; 1045.58 1046 1 ; 1045.58 1046 1 ; 1045.58 1046 1
+CUT<2 NEW | chromium | load 3.08 | Tests  1 passed | 86 skipped (87) |
+   1042.65 1043 1
+CUT<2 OLD | chromium | load 2.76 | Tests  1 failed | 3 passed | 83 skipped (87) | FAIL  |browser (chromium)| tests/scroll-field/scroll-field-scrolling.browser.test.ts:434 > The way of a scroll > should go as far with a fling as a scroll container without snapping // AssertionError: expected 1043 to be 1046 // Object.is equality
+   1045.58 1043 1
+CUT<1 NEW | chromium | load 2.78 | Tests  1 passed | 86 skipped (87) |
+   1044.69 1045 1
+CUT<1 OLD | chromium | load 2.90 | Tests  1 failed | 3 passed | 83 skipped (87) | FAIL  |browser (chromium)| tests/scroll-field/scroll-field-scrolling.browser.test.ts:434 > The way of a scroll > should go as far with a fling as a scroll container without snapping // AssertionError: expected 1045 to be 1046 // Object.is equality
+   1045.58 1045 1
+CUT<2 whole scroll-field-scrolling.browser.test.ts | chromium | load 3.40 | Tests  87 passed (87) |
+CUT<2 whole scroll-field.browser.test.ts | chromium | load 3.23 | Tests  92 passed (92) |
+CUT<2 whole scroll-field-zoom.browser.test.ts | chromium | load 6.27 | Tests  79 passed (79) |
+OLD x20 rate 6, set and not reset | chromium | load 4.28 | Tests  23 passed | 83 skipped (106) |
+   1045.58 1046 1 ; 1045.58 1046 1 ; 1045.58 1046 1 ; 1045.58 1046 1 ; 1045.58 1046 1 ; 1045.58 1046 1 ; 1045.58 1046 1 ; 1045.58 1046 1 ; 1045.58 1046 1 ; 1045.58 1046 1 ; 1045.58 1046 1 ; 1045.58 1046 1 ; 1045.58 1046 1 ; 1045.58 1046 1 ; 1045.58 1046 1 ; 1045.58 1046 1 ; 1045.58 1046 1 ; 1045.58 1046 1 ; 1045.58 1046 1 ; 1045.58 1046 1
+OLD x20 rate 12, set and not reset | chromium | load 3.88 | Tests  23 passed | 83 skipped (106) |
+   1045.58 1046 1 ; 1045.58 1046 1 ; 1045.58 1046 1 ; 1045.58 1046 1 ; 1045.58 1046 1 ; 1045.58 1046 1 ; 1045.58 1046 1 ; 1045.58 1046 1 ; 1045.58 1046 1 ; 1045.58 1046 1 ; 1045.58 1046 1 ; 1045.58 1046 1 ; 1045.58 1046 1 ; 1045.58 1046 1 ; 1045.58 1046 1 ; 1045.58 1046 1 ; 1045.58 1046 1 ; 1045.58 1046 1 ; 1045.58 1046 1 ; 1045.58 1046 1
+OLD x20 rate 20, set and not reset | chromium | load 4.76 | Tests  2 failed | 21 passed | 83 skipped (106) | FAIL  |browser (chromium)| tests/scroll-field/scroll-field-scrolling.browser.test.ts:434 > The way of a scroll > should go as far with a fling as a scroll container without snapping 3 // AssertionError: expected 1046 to be 1044 // Object.is equality // FAIL  |browser (chromium)| tests/scroll-field/scroll-field-scrolling.browser.test.ts:434 > The way of a scroll > should go as far with a fling as a scroll container without snapping 10 // AssertionError: expected 1046 to be 1045 // Object.is equality
+   1045.58 1046 1 ; 1045.58 1046 1 ; 1045.58 1046 1 ; 1043.65 1046 1 ; 1045.58 1046 1 ; 1045.58 1046 1 ; 1045.58 1046 1 ; 1045.58 1046 1 ; 1045.58 1046 1 ; 1045.58 1046 1 ; 1044.62 1046 1 ; 1045.58 1046 1 ; 1045.58 1046 1 ; 1045.58 1046 1 ; 1045.58 1046 1 ; 1045.58 1046 1 ; 1045.58 1046 1 ; 1045.58 1046 1 ; 1045.58 1046 1 ; 1045.58 1046 1
+OLD x20 rate 40, set and not reset | chromium | load 7.45 | Tests  2 failed | 21 passed | 83 skipped (106) | FAIL  |browser (chromium)| tests/scroll-field/scroll-field-scrolling.browser.test.ts:434 > The way of a scroll > should go as far with a fling as a scroll container without snapping 15 // FAIL  |browser (chromium)| tests/scroll-field/scroll-field-scrolling.browser.test.ts:434 > The way of a scroll > should go as far with a fling as a scroll container without snapping 17 // AssertionError: expected 1046 to be 1045 // Object.is equality
+   1045.58 1046 1 ; 1045.58 1046 1 ; 1045.58 1046 1 ; 1045.58 1046 1 ; 1045.58 1046 1 ; 1045.58 1046 1 ; 1045.58 1046 1 ; 1045.58 1046 1 ; 1045.58 1046 1 ; 1045.58 1046 1 ; 1045.58 1046 1 ; 1045.58 1046 1 ; 1045.58 1046 1 ; 1045.58 1046 1 ; 1045.58 1046 1 ; 1045.10 1046 1 ; 1045.58 1046 1 ; 1045.10 1046 1 ; 1045.58 1046 1 ; 1045.58 1046 1
+#1277.1 NEW x20 rate 20, set and not reset | chromium | load 7.00 | Tests  20 passed | 86 skipped (106) |
+   1045.58 1046 1 ; 1045.58 1046 1 ; 1045.58 1046 1 ; 1045.58 1046 1 ; 1045.58 1046 1 ; 1045.58 1046 1 ; 1045.58 1046 1 ; 1045.58 1046 1 ; 1045.58 1046 1 ; 1045.58 1046 1 ; 1045.58 1046 1 ; 1045.58 1046 1 ; 1045.58 1046 1 ; 1045.58 1046 1 ; 1045.58 1046 1 ; 1045.58 1046 1 ; 1045.58 1046 1 ; 1045.58 1046 1 ; 1045.58 1046 1 ; 1045.58 1046 1
+#1277.1 NEW x20 rate 40, set and not reset | chromium | load 5.09 | Tests  1 failed | 19 passed | 86 skipped (106) | FAIL  |browser (chromium)| tests/scroll-field/scroll-field-scrolling.browser.test.ts:434 > The way of a scroll > should go on to the nearest number from where a long fling ends 13 // AssertionError: expected 1020.3461538461538 to be greater than 1030
+   1045.58 1046 1 ; 1045.58 1046 1 ; 1045.58 1046 1 ; 1045.58 1046 1 ; 1045.58 1046 1 ; 1045.58 1046 1 ; 1045.58 1046 1 ; 1045.58 1046 1 ; 1045.58 1046 1 ; 1032.60 1033 1 ; 1045.58 1046 1 ; 1045.58 1046 1 ; 1045.58 1046 1 ; 1020.35 1020 1 ; 1045.58 1046 1 ; 1045.58 1046 1 ; 1045.58 1046 1 ; 1045.58 1046 1 ; 1045.58 1046 1 ; 1045.58 1046 1
+#1277.1 NEW x20 rate 20, set and not reset | chromium | load 7.41 | Tests  20 passed | 86 skipped (106) |
+   1045.58 1046 1 ; 1045.58 1046 1 ; 1045.58 1046 1 ; 1045.58 1046 1 ; 1045.58 1046 1 ; 1045.58 1046 1 ; 1045.58 1046 1 ; 1045.58 1046 1 ; 1045.58 1046 1 ; 1045.58 1046 1 ; 1045.58 1046 1 ; 1045.58 1046 1 ; 1045.58 1046 1 ; 1045.58 1046 1 ; 1045.58 1046 1 ; 1045.58 1046 1 ; 1045.58 1046 1 ; 1045.58 1046 1 ; 1045.58 1046 1 ; 1045.58 1046 1
+#1277.1 NEW x20 rate 40, set and not reset | chromium | load 4.35 | Tests  20 passed | 86 skipped (106) |
+   1045.58 1046 1 ; 1045.58 1046 1 ; 1045.58 1046 1 ; 1045.58 1046 1 ; 1045.58 1046 1 ; 1045.58 1046 1 ; 1045.58 1046 1 ; 1045.58 1046 1 ; 1045.58 1046 1 ; 1045.58 1046 1 ; 1045.58 1046 1 ; 1045.58 1046 1 ; 1045.58 1046 1 ; 1045.58 1046 1 ; 1045.58 1046 1 ; 1045.58 1046 1 ; 1045.58 1046 1 ; 1045.58 1046 1 ; 1045.58 1046 1 ; 1045.58 1046 1
+trace NEW x20 rate 40 | chromium | load 6.99 | Tests  1 failed | 19 passed | 86 skipped (106) | FAIL  |browser (chromium)| tests/scroll-field/scroll-field-scrolling.browser.test.ts:434 > The way of a scroll > should go on to the nearest number from where a long fling ends 17 // AssertionError: expected 1015.4230769230769 to be greater than 1030
+trace NEW x20 rate 40 | chromium | load 4.69 | Tests  20 passed | 86 skipped (106) |
+trace NEW x20 rate 40 | chromium | load 4.32 | Tests  20 passed | 86 skipped (106) |
+trace NEW x20 rate 40 | chromium | load 4.88 | Tests  20 passed | 86 skipped (106) |
+one task of 100ms in a fling, NEW x5 | chromium | load 3.42 | Tests  5 passed | 86 skipped (91) |
+   T scrollend/other at 1045.58 gap 151 maxgap 101, scrollend 1045.58 way 1, scrollend 1046.00 way 1 ; 1045.58 1046 1 ; T scrollend/other at 1045.58 gap 152 maxgap 101, scrollend 1045.58 way 1, scrollend 1046.00 way 1 ; 1045.58 1046 1 ; T scrollend/other at 1045.58 gap 152 maxgap 101, scrollend 1045.58 way 1, scrollend 1046.00 way 1 ; 1045.58 1046 1 ; T scrollend/other at 1045.58 gap 151 maxgap 101, scrollend 1045.58 way 1, scrollend 1046.00 way 1 ; 1045.58 1046 1 ; T scrollend/other at 1045.58 gap 150 maxgap 101, scrollend 1045.58 way 1, scrollend 1046.00 way 1 ; 1045.58 1046 1
+one task of 100ms in each fling, OLD x5 | chromium | load 2.93 | Tests  8 passed | 83 skipped (91) |
+   1045.58 1046 1 ; 1045.58 1046 1 ; 1045.58 1046 1 ; 1045.58 1046 1 ; 1045.58 1046 1
+one task of 300ms in a fling, NEW x5 | chromium | load 2.73 | Tests  5 passed | 86 skipped (91) |
+   T scrollend/other at 1045.58 gap 151 maxgap 301, scrollend 1045.58 way 1, scrollend 1046.00 way 1 ; 1045.58 1046 1 ; T scrollend/other at 1045.58 gap 151 maxgap 301, scrollend 1045.58 way 1, scrollend 1046.00 way 1 ; 1045.58 1046 1 ; T scrollend/other at 1045.58 gap 151 maxgap 301, scrollend 1045.58 way 1, scrollend 1046.00 way 1 ; 1045.58 1046 1 ; T scrollend/other at 1045.58 gap 150 maxgap 301, scrollend 1045.58 way 1, scrollend 1046.00 way 1 ; 1045.58 1046 1 ; T scrollend/other at 1045.58 gap 150 maxgap 302, scrollend 1045.58 way 1, scrollend 1046.00 way 1 ; 1045.58 1046 1
+one task of 300ms in each fling, OLD x5 | chromium | load 3.67 | Tests  8 passed | 83 skipped (91) |
+   1045.58 1046 1 ; 1045.58 1046 1 ; 1045.58 1046 1 ; 1045.58 1046 1 ; 1045.58 1046 1
+one task of 500ms in a fling, NEW x5 | chromium | load 3.66 | Tests  5 passed | 86 skipped (91) |
+   T scrollend/other at 1045.58 gap 151 maxgap 502, scrollend 1045.58 way 1, scrollend 1046.00 way 1 ; 1045.58 1046 1 ; T scrollend/other at 1045.58 gap 150 maxgap 501, scrollend 1045.58 way 1, scrollend 1046.00 way 1 ; 1045.58 1046 1 ; T scrollend/other at 1045.58 gap 150 maxgap 502, scrollend 1045.58 way 1, scrollend 1046.00 way 1 ; 1045.58 1046 1 ; T scrollend/other at 1045.58 gap 150 maxgap 501, scrollend 1045.58 way 1, scrollend 1046.00 way 1 ; 1045.58 1046 1 ; T scrollend/other at 1045.58 gap 150 maxgap 502, scrollend 1045.58 way 1, scrollend 1046.00 way 1 ; 1045.58 1046 1
+one task of 500ms in each fling, OLD x5 | chromium | load 3.22 | Tests  8 passed | 83 skipped (91) |
+   1045.58 1046 1 ; 1045.58 1046 1 ; 1045.58 1046 1 ; 1045.58 1046 1 ; 1045.58 1046 1
+
+## The flings of the four "trace" runs that didn't end at 1045.58
+# "timer" is the field's own 200ms, "gap" the time since the last scroll event and "maxgap" the longest time between two, in ms.
+1015.42 1015 1  <-  T timer at 1013.50 gap 164 maxgap 333, scrollend 1014.92 way 53, scrollend/other at 1015.42 gap 109 maxgap 381, scrollend 1015.42 way 1, scrollend 1015.00 way 1
+1036.19 1036 1  <-  T timer at 1035.94 gap 324 maxgap 384, scrollend 1036.17 way 205, scrollend/other at 1036.19 gap 5 maxgap 502, scrollend 1036.19 way 1, scrollend 1036.00 way 10
+1035.19 1035 1  <-  T timer at 1034.79 gap 323 maxgap 363, scrollend 1035.13 way 31, scrollend/other at 1035.19 gap 108 maxgap 515, scrollend 1035.19 way 3, scrollend 1035.00 way 10
+1044.62 1045 1  <-  T scrollend/other at 1044.62 gap 129 maxgap 261, scrollend 1044.62 way 1, scrollend 1045.00 way 1

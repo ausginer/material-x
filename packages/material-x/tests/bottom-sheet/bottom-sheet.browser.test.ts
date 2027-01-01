@@ -1,6 +1,7 @@
 /**
  * `repo:RD-197`: `mx-bottom-sheet`'s behavior, B2's wheel, B3, B5 to B11,
- * B13 and B19 of `.plan/bottom-sheets-1/bottom-sheets-plan.md`.
+ * B13 and B19 of `.plan/bottom-sheets-1/bottom-sheets-plan.md`, and the
+ * handle's target (`repo:RD-290`).
  */
 import { afterEach, describe, expect, it, onTestFinished } from 'vitest';
 import { commands, server, userEvent } from 'vitest/browser';
@@ -12,9 +13,16 @@ import {
 import { FRAME_CASES } from '../dialog-frame.fixtures.ts';
 import { SHIFT_TAB, TAB } from '../focus-indicator.ts';
 import {
+  createHostWithoutBox,
+  createLongField,
   createLongText,
+  createSelectedInput,
+  enlargePage,
   isAtEnd,
+  isInView,
+  scrollSettled,
   stopsAtScroller,
+  surroundWithText,
 } from '../scroller.fixtures.ts';
 import { findRole } from '../search/search.a11y.ts';
 import {
@@ -217,6 +225,58 @@ describe('mx-bottom-sheet handle (B5)', () => {
     // Firefox and WebKit make an open dialog a stop.
     expect(before.filter((stop) => stop !== sheet.dialog)).toEqual([]);
     expect([next, deepActiveElement()]).toEqual([sheet.first, sheet.handle]);
+  });
+});
+
+describe('mx-bottom-sheet handle’s target (repo:RD-290)', () => {
+  /**
+   * What a press `y` px below the top edge of an open sheet does. The slotted
+   * button is as wide as the sheet and reaches from the handle's box to below
+   * the target. `style` places it in the content.
+   */
+  async function pressAt(
+    y: number,
+    {
+      handle = true,
+      style = '',
+    }: Readonly<{ handle?: boolean; style?: string }>,
+  ): Promise<Readonly<{ expanded: boolean; clicks: number }>> {
+    const sheet = await createSheet({ handle });
+    sheet.first.style.cssText = `display: block; inline-size: 100%; block-size: 100px; ${style}`;
+    let clicks = 0;
+    sheet.first.addEventListener('click', () => {
+      clicks += 1;
+    });
+    await open(sheet, true);
+    await commands.pointerPress(WINDOW.width / 2, boxOf(sheet).top + y);
+    await commands.pointerRelease();
+    await finish(sheet);
+
+    return { expanded: sheet.host.expanded, clicks };
+  }
+
+  it.each([
+    ['content', ''],
+    ['positioned content with a z-index', 'position: relative; z-index: 10;'],
+  ])(
+    'should take a press in the sheet’s top 48px, over %s',
+    async (_name, style) => {
+      expect(await pressAt(47, { style })).toEqual({
+        expanded: true,
+        clicks: 0,
+      });
+    },
+  );
+
+  it('should leave a press below the top 48px to the content', async () => {
+    expect(await pressAt(49, {})).toEqual({ expanded: false, clicks: 1 });
+  });
+
+  it('should leave each press to the content without handle', async () => {
+    expect(await pressAt(1, { handle: false })).toEqual({
+      expanded: false,
+      clicks: 1,
+    });
   });
 });
 
@@ -738,6 +798,62 @@ describe('mx-bottom-sheet initial focus (B11)', () => {
       ),
     ).toBe(true);
   });
+});
+
+// The opening's motion runs meanwhile, because WebKit scrolls during it.
+describe('mx-bottom-sheet opening on a page that scrolls (repo:RD-273)', () => {
+  it.each(VARIANTS)(
+    'should keep the page where it is when a field with a selection gets the focus in a %s sheet (#1230)',
+    async (_variant, modal) => {
+      const input = createSelectedInput();
+      const sheet = await createSheet({ content: [input] });
+      enlargePage();
+
+      if (modal) {
+        sheet.host.showModal();
+      } else {
+        sheet.host.show();
+      }
+
+      await scrollSettled();
+
+      expect([window.scrollX, window.scrollY, document.activeElement]).toEqual([
+        0,
+        0,
+        input,
+      ]);
+    },
+  );
+
+  it('should bring the control of an element without a box into the content’s view, and keep the page where it is (#1230)', async () => {
+    const button = createHostWithoutBox();
+    const sheet = await createSheet({ content: surroundWithText(button) });
+    enlargePage();
+    sheet.host.showModal();
+    await scrollSettled();
+    await finish(sheet);
+
+    expect([
+      window.scrollX,
+      window.scrollY,
+      document.activeElement,
+      isInView(deepActiveElement()!, sheet.content),
+    ]).toEqual([0, 0, button, true]);
+  });
+
+  // In WebKit, the scroll position inside a field isn't promised.
+  it.skipIf(server.browser === 'webkit')(
+    'should scroll a long text to its caret, as the browser does (#1230)',
+    async () => {
+      const field = createLongField();
+      const sheet = await createSheet({ content: [field] });
+      sheet.host.showModal();
+      await scrollSettled();
+
+      expect(document.activeElement).toBe(field);
+      expect(field.scrollTop).toBeGreaterThan(0);
+    },
+  );
 });
 
 describe('mx-bottom-sheet hidden (B13)', () => {

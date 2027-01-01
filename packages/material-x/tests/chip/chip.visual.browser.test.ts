@@ -1,14 +1,12 @@
 /**
- * `repo:RD-154`: the chips' visual rows, V1 to V11 of
+ * `repo:RD-154` and `repo:RD-287`: the chips' visual rows, V4 to V11 of
  * `.plan/chip-1/chip-plan.md`.
  */
 import { afterEach, beforeAll, describe, expect, it } from 'vitest';
 import { commands, page, userEvent } from 'vitest/browser';
-import '../../src/chip/assist-chip.ts';
 import '../../src/chip/chip-set.ts';
 import '../../src/chip/filter-chip.ts';
 import '../../src/chip/input-chip.ts';
-import '../../src/chip/suggestion-chip.ts';
 import '../../src/icon/icon.ts';
 import {
   nextFrame,
@@ -104,33 +102,6 @@ afterEach(async () => {
 });
 
 describe('chips visual regression', () => {
-  it('should match a flat assist chip with an icon (V1)', async () => {
-    await capture(
-      createFixture(
-        'chip-assist-flat',
-        `<mx-assist-chip>${ICON}Copy link</mx-assist-chip>`,
-      ),
-    );
-  });
-
-  it('should match an elevated assist chip with an icon (V2)', async () => {
-    await capture(
-      createFixture(
-        'chip-assist-elevated',
-        `<mx-assist-chip elevated>${ICON}Copy link</mx-assist-chip>`,
-      ),
-    );
-  });
-
-  it('should match a flat suggestion chip without an icon (V3)', async () => {
-    await capture(
-      createFixture(
-        'chip-suggestion-flat',
-        '<mx-suggestion-chip>Sounds good</mx-suggestion-chip>',
-      ),
-    );
-  });
-
   it('should match a set of flat filter chips, selected and unselected (V4)', async () => {
     await capture(createFixture('chip-filter-set', filterSet()));
   });
@@ -154,7 +125,7 @@ describe('chips visual regression', () => {
   it('should match a wrapped set with an input chip remove button focused by the arrows (V8)', async () => {
     const fixture = createFixture(
       'chip-set-wrapped-focused',
-      `<mx-chip-set aria-label="Trip"><mx-assist-chip>${ICON}Copy link</mx-assist-chip><mx-filter-chip selected>Flights</mx-filter-chip><mx-input-chip removelabel="Remove Ping Qiang">${AVATAR}Ping Qiang</mx-input-chip><mx-suggestion-chip>Hotels nearby</mx-suggestion-chip></mx-chip-set>`,
+      `<mx-chip-set aria-label="Trip"><mx-filter-chip>${ICON}Copy link</mx-filter-chip><mx-filter-chip selected>Flights</mx-filter-chip><mx-input-chip removelabel="Remove Ping Qiang">${AVATAR}Ping Qiang</mx-input-chip><mx-filter-chip>Hotels nearby</mx-filter-chip></mx-chip-set>`,
       'inline-size: 300px;',
     );
     const input = fixture.querySelector('mx-input-chip')!;
@@ -170,27 +141,27 @@ describe('chips visual regression', () => {
 
     expect(
       deepActiveElement(),
-      'the arrows from the assist chip should land on the input chip remove button',
+      'the arrows from the first chip should land on the input chip remove button',
     ).toBe(removeButtonOf(input));
 
     await capture(fixture);
   });
 
-  it('should match disabled assist, selected filter and input chips (V9)', async () => {
+  it('should match disabled filter, selected filter and input chips (V9)', async () => {
     await capture(
       createFixture(
         'chip-disabled',
-        `<mx-assist-chip disabled>${ICON}Copy link</mx-assist-chip><mx-filter-chip disabled selected>Images</mx-filter-chip><mx-input-chip disabled removelabel="Remove Ping Qiang">${AVATAR}Ping Qiang</mx-input-chip>`,
+        `<mx-filter-chip disabled>${ICON}Copy link</mx-filter-chip><mx-filter-chip disabled selected>Images</mx-filter-chip><mx-input-chip disabled removelabel="Remove Ping Qiang">${AVATAR}Ping Qiang</mx-input-chip>`,
       ),
     );
   });
 
-  it('should match filter chips and an elevated assist chip in forced colors (V10)', async () => {
+  it('should match flat filter chips and an elevated one in forced colors (V10)', async () => {
     await commands.emulateForcedColors(true);
     await capture(
       createFixture(
         'chip-forced-colors',
-        `${filterSet()}<mx-assist-chip elevated>${ICON}Copy link</mx-assist-chip>`,
+        `${filterSet()}<mx-filter-chip elevated>${ICON}Copy link</mx-filter-chip>`,
       ),
     );
   });

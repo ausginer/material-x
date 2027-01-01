@@ -1,0 +1,20 @@
+# The reviewer's recheck-2-firefox-finger.ts, a native finger in Firefox, on the final build with the repair of recheck-2-1,
+# without a trial, 3 runs a case, 2026-12-29.
+
+# firefox, a native finger, head
+corrected: a finger drags by 5 rows x a page that does nothing | 45 [FINGER, input 41, input 42, input 43, input 44, input 45, change 45] x3
+corrected: a finger drags by 5 rows and back by 8 x a page that does nothing | 37 [FINGER, input 41, input 42, input 43, input 44, input 45, input 44, input 43, input 42, input 41, input 40, input 39, input 38, input 37, change 37] x3
+corrected: a finger drags by 5 rows x a page that writes the next even number in each input | 54 [FINGER, input 41, input 43, input 45, input 47, input 49, input 51, input 53] x3
+corrected: a finger drags by 5 rows and back by 8 x a page that writes the next even number in each input | 54 [FINGER, input 41, input 43, input 45, input 47, input 49, input 51, input 53, input 53, input 53, input 53, input 53, input 53, input 53, input 53, input 53, input 53, input 53] x1; 54 [FINGER, input 41, input 43, input 45, input 47, input 49, input 51, input 53, input 53, input 53, input 53, input 53, input 53, input 53, input 53, input 53, input 53, input 53, input 53] x2
+corrected: a finger drags by 5 rows x a page that keeps the value at 42 or below | 42 [FINGER, input 41, input 42, input 43, input 43, input 43, input 43] x3
+corrected: a finger drags by 5 rows and back by 8 x a page that keeps the value at 42 or below | 34 [FINGER, input 41, input 42, input 43, input 43, input 43, input 43, input 41, input 40, input 39, input 38, input 37, input 36, input 35, input 34, change 34] x3
+corrected: a finger drags by 5 rows x a page that skips 43 | 46 [FINGER, input 41, input 42, input 43, input 45, input 46, change 46] x3
+corrected: a finger drags by 5 rows and back by 8 x a page that skips 43 | 44 [FINGER, input 41, input 42, input 43, input 45, input 46, input 45, input 44, input 43, input 43, input 43, input 43, input 43, input 43, input 43, input 43] x3
+corrected: a finger drags by 5 rows x a page that sets the max to 45 at 42 | 45 [FINGER, input 41, input 42, input 43, input 44, input 45, change 45] x3
+corrected: a finger drags by 5 rows and back by 8 x a page that sets the max to 45 at 42 | 37 [FINGER, input 41, input 42, input 43, input 44, input 45, input 44, input 43, input 42, input 41, input 40, input 39, input 38, input 37, change 37] x3
+corrected: a finger drags by 5 rows x a page that sets the same max again in each input | 45 [FINGER, input 41, input 42, input 43, input 44, input 45, change 45] x3
+corrected: a finger drags by 5 rows and back by 8 x a page that sets the same max again in each input | 37 [FINGER, input 41, input 42, input 43, input 44, input 45, input 44, input 43, input 42, input 41, input 40, input 39, input 38, input 37, change 37] x3
+corrected: a finger drags by 5 rows x a page that sets another max in each input | 47 [FINGER, input 41, input 42, input 43, input 44, input 45, input 46, input 47] x2; 46 [FINGER, input 41, input 42, input 43, input 44, input 45, input 46] x1
+corrected: a finger drags by 5 rows and back by 8 x a page that sets another max in each input | 36 [FINGER, input 41, input 42, input 43, input 44, input 45, input 46, input 47, input 46, input 45, input 44, input 43, input 42, input 41, input 40, input 39, input 38, input 37, input 36] x2; 35 [FINGER, input 41, input 42, input 43, input 44, input 45, input 46, input 47, input 46, input 45, input 44, input 43, input 42, input 41, input 40, input 39, input 38, input 37, input 36, input 35] x1
+corrected: a finger drags by 5 rows x a page that writes the value back 60ms later | 45 [FINGER, input 41, input 42, input 43, input 44, input 45, change 45] x3
+corrected: a finger drags by 5 rows and back by 8 x a page that writes the value back 60ms later | 37 [FINGER, input 41, input 42, input 43, input 44, input 45, input 44, input 43, input 42, input 41, input 40, input 39, input 38, input 37, change 37] x3

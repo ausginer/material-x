@@ -1,0 +1,29 @@
+The repair after the third recheck of #1329, 2027-01-01, on the merge of origin/main
+at 123f97c75 (ccc84b0b6) with the repair applied. Playwright's engines, one at a time.
+
+## The repair, unmutated
+chromium  the five behavior and spec files of tests/tabs: 354 rows passed
+firefox   the rows "forced colors" of tabs-reduced-motion.browser.test.ts, which hold T4,
+          T6, T7 and T8 in forced colors: 35 passed, 96 skipped
+
+## The two forced-colors images, drawn on this machine in Chromium, sha256
+The same as in after-recheck.txt and after-recheck-2-repair.txt:
+7ab762c74e36e5f88ff10af05ba8621e179d811f0b717c4347ad496a91d8c4c2  tabs-placement-forced-colors
+b70e441427bcc64b93924cf695f3a2734cc8149cddedf1f453fbe6203e372102  link-tabs-section-bar-forced-colors
+
+# T8's witness, contain: layout on the bar in place of position: relative, restored after
+# its run, on the same 35 rows
+
+## chromium
+     × should keep the place of a page's title on the tabs' baseline (repo:RD-291)
+       expected 33 to be -1
+     × should keep how far a page's own box scrolls to tabs wider than the bar (repo:RD-291)
+       expected a distance of 0 to be 300
+      Tests  2 failed | 33 passed | 96 skipped (131)
+
+## firefox
+     × should keep the place of a page's title on the tabs' baseline (repo:RD-291)
+       expected 33 to be -1
+     × should keep how far a page's own box scrolls to tabs wider than the bar (repo:RD-291)
+       expected a distance of 0 to be 300
+      Tests  2 failed | 33 passed | 96 skipped (131)

@@ -1,0 +1,41 @@
+**Base** `2fff6f9a60a8eb19ce1a5d68bd5f1d19092f4186`, **head** `57a768c18211ab4e4261cec453a3f96fa952e9e6`. The merge base is the base itself.
+
+**Growth report, as printed**
+```
+node .scripts/checks/jsdoc-growth.ts 2fff6f9a60a8eb19ce1a5d68bd5f1d19092f4186 57a768c18211ab4e4261cec453a3f96fa952e9e6
+packages/material-x/src/menu/menu.ts | Menu | 587 -> 622 words (+35) | growths in a row on main before it: 5, from 334 words
+packages/material-x/src/tooltip/rich-tooltip.ts | RichTooltip | 569 -> 587 words (+18) | growths in a row on main before it: 2, from 445 words
+packages/material-x/src/tooltip/tooltip.ts | Tooltip | 471 -> 489 words (+18) | growths in a row on main before it: 2, from 365 words
+```
+
+**Files read at the head** (under `/workspaces/worktrees/l/packages/material-x/`). Some were read only around the changed comments, not whole as you asked.
+- **Whole:** `src/core/utils/useUnreportedClose.ts` (as the added file in the diff) and `src/select/hooks/useListbox.ts`.
+- **In part:**
+  - `src/tooltip/hooks/useTooltipBehavior.ts`: lines 308–414 were cut from the output.
+  - `src/menu/menu.ts`, lines 30–175; `src/tooltip/tooltip.ts`, lines 30–82; `src/tooltip/rich-tooltip.ts`, lines 60–140.
+  - The five changed CSS files, around the forced-colors blocks and the icon rules.
+  - The four changed tests, mostly through the diff, plus `tests/browser.ts` for the helpers.
+
+## Findings
+
+**1. `src/core/utils/useUnreportedClose.ts`, lines 4–6: question 1**
+> "Runs `onClose` when the browser has closed `popover` without a `beforetoggle` or a `toggle`, as WebKit does for a dialog that opens. It doesn't run it for a popover that leaves the document while it is open."
+
+There is a second case where `onClose` doesn't run. A popover that a dialog has already closed, and that leaves the document before the observer reports, hits `if (!isOpen()) observer.disconnect();` (lines 39–41). The tooltip's `@event close` states this case as its third exception. The helper's caller reads only "while it is open", so would expect `onClose` here.
+
+**2. `src/core/utils/useUnreportedClose.ts`, lines 8–10: question 3 (place)**
+> "A closed popover has no box, which a `ResizeObserver` reports. Each opening starts a new observation, because the first report of one comes in any case, and so also for a popover that has closed before a frame showed it open."
+
+The caller can do nothing differently because of this. It explains the `observe`/`disconnect` pair in the `beforetoggle` listener (lines 28–34), which is where someone changing that code needs it. `documentation.md` §5.4 allows "how it works" in a JSDoc only as far as it explains when the thing is needed.
+
+**3. `tests/search/search-view.browser.test.ts`, line 175: question 1**
+> "A second `close` would come in these."
+
+"These" has no clear referent here; presumably it means the two frames of `nextPaint()` on line 176. Lines 163–164 also say the dialog's `close` "can come after any number of frames", so nothing in the test shows that a second one would arrive within those two.
+
+## Considered and not reported
+- **Menu's new WebKit sentence (`menu.ts`, lines 52–53, and the two `@event` tags):** it states no action. I judged the action plain enough (don't rely on the events for the open state), in the same form as the removal sentences before it. This is the closest call, since this JSDoc had already grown five times in a row.
+- **The tooltips' third `close` exception:** it is true of lines 39–41, and a page can act on it by not removing or moving the tooltip before the next frame.
+- **Lost conditions (question 2):** none. The unit removes no comment condition, and both earlier tooltip exceptions are still there.
+
+I changed nothing in the tree. Browser behavior claims that no line of code can show were not checked.

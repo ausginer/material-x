@@ -1,0 +1,104 @@
+import { expect, it } from 'vitest';
+import { nextFrame, nextPaint, resizeObserved, slotChanged } from '../browser.ts';
+import { barOf, createTab, createTabs, cutOf, indicatorOf, select } from './tabs.fixtures.ts';
+
+// The review's probe of the first position and of the drawn tab. Each file runs
+// one case once, in a page of its own. It fails on purpose: the message has the
+// reading.
+const KIND = '%KIND%' as 'tabs' | 'link-tabs';
+const CASE = '%CASE%' as string;
+const task = async () => { await new Promise((resolve) => { setTimeout(resolve); }); };
+const twenty = Array.from({ length: 20 }, (_, i) => 'Tab ' + i);
+const cut = (tabs: HTMLElement, item: HTMLElement) => { const [l, r] = cutOf(tabs, item); return l + r > 0 ? 'cut off by ' + l + '/' + r + 'px' : 'shown'; };
+const made = (label: string, isSelected = false) => { const item = createTab(KIND, label); item.toggleAttribute('selected', isSelected); return item; };
+const startOf = (target: HTMLElement, places: Record<string, DOMRect>) => {
+  const motion = target.shadowRoot!.getAnimations().find(({ effect }) => (effect as KeyframeEffect).target === indicatorOf(target));
+  if (!motion) return 'no motion';
+  motion.pause(); motion.currentTime = 0;
+  const from = indicatorOf(target).getBoundingClientRect();
+  return 'starts at ' + (Object.entries(places).find(([, box]) => Math.abs(box.left - from.left) < 0.5)?.[0] ?? Math.round(from.left) + 'px');
+};
+const box = (item: HTMLElement) => indicatorOf(item).getBoundingClientRect();
+
+it('reads', async () => {
+  let reading = '';
+  const early = [made('Early A'), made('Early B'), made('Early C', true)];
+  if (CASE.startsWith('visitor')) {
+    const { tabs, items } = await createTabs({ kind: KIND, labels: twenty, width: 400, layout: 'scrollable' });
+    await nextPaint();
+    barOf(tabs).scrollLeft = 300;
+    await nextPaint();
+    await task();
+    const added = made('Added', true);
+    const near = items.find((item) => cutOf(tabs, item).every((n) => n === 0))!;
+    if (CASE.includes('selects and leaves a tab in view')) { near.toggleAttribute('selected', true); near.toggleAttribute('selected', false); }
+    if (CASE.includes('selects a tab in view and replaces it')) { near.toggleAttribute('selected', true); near.remove(); }
+    tabs.append(added);
+    await nextFrame(); await resizeObserved();
+    const first = barOf(tabs).scrollLeft;
+    await nextPaint();
+    reading = 'scrollLeft 300, then ' + Math.round(first) + ', later ' + Math.round(barOf(tabs).scrollLeft);
+  } else if (CASE.startsWith('shorter')) {
+    const { tabs, items } = await createTabs({ kind: KIND, labels: twenty, width: 400, layout: 'scrollable' });
+    await nextPaint(); await task();
+    const next = Array.from({ length: 8 }, (_, i) => made('New ' + i, i === 0));
+    if (!CASE.includes('no selection before')) items[19]!.toggleAttribute('selected', true);
+    if (CASE.includes('in a microtask each')) await slotChanged();
+    for (const item of items) item.remove();
+    tabs.append(...next);
+    await nextFrame(); await resizeObserved();
+    const first = cut(tabs, next[0]!);
+    await nextPaint();
+    reading = 'first frame: ' + first + ' | later: ' + cut(tabs, next[0]!) + ', scrollLeft ' + Math.round(barOf(tabs).scrollLeft);
+  } else if (CASE.startsWith('siblings')) {
+    const { tabs } = await createTabs({ kind: KIND, labels: twenty, width: 400, layout: 'scrollable' });
+    await nextPaint();
+    const late = [made('Late A'), made('Late B'), made('Late C', true)];
+    const added = CASE.includes('created before') ? early : late;
+    const root = added[0]!.shadowRoot!;
+    const sheets = [...root.adoptedStyleSheets];
+    if (CASE.includes('sheet taken')) root.adoptedStyleSheets = [];
+    if (CASE.includes('in a task')) await task(); else await nextFrame();
+    tabs.append(...added);
+    if (CASE.includes('in a task')) await nextFrame();
+    await resizeObserved();
+    const bare = added.map((item) => (box(item).width > 0 ? 'sheet' : 'NO sheet')).join(', ');
+    const first = cut(tabs, added[2]!);
+    if (CASE.includes('sheet taken')) { await nextFrame(); root.adoptedStyleSheets = sheets; }
+    await nextPaint(); await nextPaint();
+    reading = bare + ' | first frame: ' + first + ' | later: ' + cut(tabs, added[2]!);
+  } else if (CASE.startsWith('new bar')) {
+    const tabs = document.createElement('mx-' + KIND);
+    tabs.setAttribute('layout', 'scrollable'); tabs.style.inlineSize = '400px';
+    const items = twenty.map((label, i) => made(label, i === 12));
+    await nextFrame();
+    if (CASE.includes('in a task')) await task();
+    tabs.append(...items); document.body.append(tabs);
+    if (CASE.includes('in a task')) await nextFrame();
+    await resizeObserved();
+    const bare = items.filter((item) => implBare(item)).length;
+    const first = cut(tabs, items[12]!);
+    await nextPaint(); await nextPaint();
+    reading = bare + ' without a sheet | first frame: ' + first + ' | later: ' + cut(tabs, items[12]!);
+  } else if (CASE.startsWith('observer')) {
+    const tabs = document.createElement('mx-' + KIND);
+    tabs.style.inlineSize = '800px';
+    const items = ['Fl', 'Trips and more', 'Explore', 'M'].map((label, i) => made(label, i === 0));
+    tabs.append(...items);
+    let result = 'not read';
+    const observer = new ResizeObserver(() => {
+      observer.disconnect();
+      const places = { first: box(items[0]!) };
+      select(items, items[2]!);
+      result = startOf(items[2]!, places);
+    });
+    await task();
+    document.body.append(tabs);
+    observer.observe(tabs);
+    await nextPaint();
+    reading = result;
+  }
+  expect.fail('READING ' + KIND + ' | ' + CASE + ' | ' + reading + ' ENDR');
+});
+
+function implBare(item: HTMLElement) { return getComputedStyle(item.shadowRoot!.querySelector('.host')!).position !== '' && box(item).width === 0; }

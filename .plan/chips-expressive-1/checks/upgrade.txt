@@ -1,0 +1,38 @@
+The corner of an input chip with an avatar that is in the page before its element
+is defined. 2026-12-30, at a616cefc0, with probes/upgrade.ts.txt.
+
+bare        no shadow tree before the definition
+hidden      the same, under the page's rule :not(:defined) { display: none }
+serialized  a declarative shadow root with the chip's sheets, and its states as an
+            attribute, as the site's build writes them
+
+The document has the rule :not(:defined) { transition: none } in each case.
+"before" is read before the definition, "defined" right after it, and each "frame"
+in the callback of a frame after that.
+
+chromium
+  before   bare 0px                                  hidden 0px                                serialized 16px
+  defined  bare 13.1784px (--_roundness runs)        hidden 16px                               serialized 16px
+  frame0   bare 14.9514px (--_roundness runs)        hidden 16px                               serialized 16px
+  frame1   bare 14.953px (--_roundness runs)         hidden 16px                               serialized 16px
+  frame2   bare 15.607px (--_roundness runs)         hidden 16px                               serialized 16px
+  frame3   bare 16.2833px (--_roundness runs)        hidden 16px                               serialized 16px
+  end      bare 16px                                 hidden 16px                               serialized 16px
+
+firefox
+  before   bare 0px                                  hidden 0px                                serialized 16px
+  defined  bare 12px (--_roundness runs)             hidden 16px                               serialized 16px
+  frame0   bare 12px (--_roundness runs)             hidden 16px                               serialized 16px
+  frame1   bare 12.0898px (--_roundness runs)        hidden 16px                               serialized 16px
+  frame2   bare 14.5216px (--_roundness runs)        hidden 16px                               serialized 16px
+  frame3   bare 16.378px (--_roundness runs)         hidden 16px                               serialized 16px
+  end      bare 16px                                 hidden 16px                               serialized 16px
+
+webkit
+  before   bare 0px                                  hidden 0px                                serialized 16px
+  defined  bare 16px                                 hidden 16px                               serialized 16px
+  frame0   bare 16px                                 hidden 16px                               serialized 16px
+  frame1   bare 16px                                 hidden 16px                               serialized 16px
+  frame2   bare 16px                                 hidden 16px                               serialized 16px
+  frame3   bare 16px                                 hidden 16px                               serialized 16px
+  end      bare 16px                                 hidden 16px                               serialized 16px

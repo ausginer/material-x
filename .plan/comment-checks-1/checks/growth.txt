@@ -1,0 +1,56 @@
+The growth probe (probes/growth.mjs.txt) on the last 14 commits of main's first-parent history that
+changed the sources of core, material-x or drag. Read 2026-12-30 by the architect at 70ac34279.
+Columns: declaration, words at the base -> after, change, how many times in a row it had grown on main
+and from how many words, commits read. The code of a fenced block isn't counted.
+The runs ran at the same time, so the times are an upper bound.
+
+=== 8b448bba1
+material-x/src/core/utils/useChildren.ts | useChildren | 338 -> 389 | +51 | streak 4 from 173 | versions 7
+ms 2364 files 6
+=== 6ad63c9ee
+material-x/src/dialog/dialog.ts | Dialog | 553 -> 616 | +63 | streak 5 from 355 | versions 12
+material-x/src/dialog/dialog.ts | Dialog.showModal | 18 -> 28 | +10 | streak 0 | versions 12
+ms 3123 files 3
+=== c55101975
+ms 223 files 2
+=== 0788e76a6
+material-x/src/menu/menu.ts | Menu | 622 -> 649 | +27 | streak 6 from 334 | versions 17
+material-x/src/tooltip/hooks/useTooltipBehavior.ts | useTooltipBehavior | 567 -> 586 | +19 | streak 6 from 288 | versions 14
+material-x/src/tooltip/rich-tooltip.ts | RichTooltip | 587 -> 614 | +27 | streak 3 from 445 | versions 9
+ms 8160 files 3
+=== 21b34c421
+material-x/src/fab-menu/hooks/useItemClickFocus.ts | useItemClickFocus | 109 -> 126 | +17 | streak 0 | versions 1
+material-x/src/fab-menu/hooks/useOpenPart.ts | useOpenPart | 102 -> 151 | +49 | streak 0 | versions 1
+ms 4164 files 2
+=== 57a768c18
+material-x/src/menu/menu.ts | Menu | 587 -> 622 | +35 | streak 5 from 334 | versions 16
+material-x/src/tooltip/rich-tooltip.ts | RichTooltip | 569 -> 587 | +18 | streak 2 from 445 | versions 8
+material-x/src/tooltip/tooltip.ts | Tooltip | 471 -> 489 | +18 | streak 2 from 365 | versions 8
+ms 6062 files 6
+=== f22b69630
+ms 698 files 3
+=== 2f1dc80bd
+material-x/src/core/utils/revealItem.ts | revealItem | 124 -> 128 | +4 | streak 0 | versions 1
+material-x/src/menu/hooks/useMenuKeyboard.ts | useMenuKeyboard | 33 -> 28 | -5 | streak 0 | versions 1
+ms 3998 files 20
+=== 8325b2dff
+material-x/src/core/utils/focusDialog.ts | focusDialog | 66 -> 54 | -12 | streak 0 | versions 2
+material-x/src/core/utils/useDialogLayer.ts | OpenDialogLayer | 186 -> 214 | +28 | streak 1 from 77 | versions 2
+ms 3090 files 3
+=== 6e7add69e
+site/src/snapshot/page.ts | checkRest | 48 -> 54 | +6 | streak 1 from 35 | versions 6
+ms 3492 files 26
+=== 77a57a6f9
+material-x/src/tabs/TabsCore.ts | useTabsBehavior | 82 -> 107 | +25 | streak 0 | versions 4
+ms 2402 files 5
+=== ab1f48741
+material-x/src/chip/ChipCore.ts | useChipBehavior | 48 -> 51 | +3 | streak 0 | versions 6
+material-x/src/chip/hooks/useRemovedFocus.ts | useRemovedFocus | 84 -> 132 | +48 | streak 1 from 65 | versions 2
+material-x/src/snackbar/hooks/useFocusReturn.ts | useFocusReturn | 70 -> 87 | +17 | streak 0 | versions 1
+ms 4085 files 9
+=== 1e7e0e20a
+ms 341 files 1
+=== 169812a68
+material-x/src/list/list-button-item.ts | ListButtonItem | 364 -> 379 | +15 | streak 7 from 67 | versions 24
+material-x/src/list/list-link-item.ts | ListLinkItem | 379 -> 394 | +15 | streak 7 from 82 | versions 27
+ms 2903 files 5

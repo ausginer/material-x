@@ -1,0 +1,1278 @@
+Readings of 2026-12-30 at 13a8b6306, whose source is that of f113d3580, in Playwright's WebKit, in a window of 1000px by 600px.
+Other sessions ran on the same machine. "base" is the browser's own focus(), "head" the source as it is, and "alone" the
+head's focus({ preventScroll: true }) with no scroll of the sheet's own. "alone: LESS" says that "alone" shows less of the
+title, or of the heading right above the control, than "base" does.
+
+The first probe is probes/webkit-alone. The others are the review's, in .plan/reviews/bottom-sheet-scroll-1/probes/, with
+'alone' added to the list of ways of each case, and with the comparison that the first line of a case prints.
+
+navigator.vendor, read in each engine: Chromium "Google Inc.", Firefox "", WebKit "Apple Computer, Inc."
+
+The last part is probes/webkit-alone-busy, with a main thread that is busy for 80ms, five openings for each way.
+
+# Counts
+183 cases, 251 openings with "alone". The page moved in none of them.
+"alone" shows less than "base" in 18 cases, and "head" in 20. In each of the 18, the control takes text and isn't wholly in view at the start:
+  mx-side-sheet | a <textarea> of 700px far below
+  mx-bottom-sheet | a contenteditable of 700px far below
+  mx-side-sheet | a contenteditable of 700px far below
+  mx-bottom-sheet | a real <h2>, a <textarea> of 290px
+  mx-side-sheet | a real <h2>, a <textarea> of 290px
+  mx-bottom-sheet | a real <h2>, a contenteditable of 290px
+  mx-side-sheet | a real <h2>, a contenteditable of 290px
+  mx-bottom-sheet | a real <h2>, a mx-multiline-text-field with 10 lines
+  mx-side-sheet | a real <h2>, a mx-multiline-text-field with 10 lines
+  mx-bottom-sheet | again, a real <h2>, a contenteditable of 700px above the view
+  mx-side-sheet | again, a real <h2>, a contenteditable of 700px above the view
+  mx-bottom-sheet | a <textarea> of 700px right below the view
+  mx-side-sheet | a <textarea> of 700px right below the view
+  mx-bottom-sheet | an mx-text-field whose input is cut off by 4px
+  mx-bottom-sheet | a real <h2>, then textarea of 700px
+  mx-side-sheet | a real <h2>, then textarea of 700px
+  mx-bottom-sheet | a real <h2>, then contenteditable of 700px
+  mx-side-sheet | a real <h2>, then contenteditable of 700px
+
+# webkit-alone, 81 cases, one opening for each way
+mx-bottom-sheet | again, a <button> whose upper half is above the view
+  alone: same or more, head: as much as the base, or more
+    base: page moved 0,0, focus true on button at 0..30 of 300 in view, content 100, title 0, part 0
+    head: page moved 0,0, focus true on button at 0..30 of 300 in view, content 100, title 0, part 0
+    alone: page moved 0,0, focus true on button at 0..30 of 300 in view, content 100, title 0, part 0
+mx-side-sheet | again, a <button> whose upper half is above the view
+  alone: same or more, head: as much as the base, or more
+    base: page moved 0,0, focus true on button at 9..39 of 600 in view, content 115, title 9, part 0
+    head: page moved 0,0, focus true on button at 9..39 of 600 in view, content 115, title 9, part 0
+    alone: page moved 0,0, focus true on button at 9..39 of 600 in view, content 115, title 9, part 0
+mx-bottom-sheet | again, an mx-text-field whose input is cut off at the upper edge
+  alone: same or more, head: as much as the base, or more
+    base: page moved 0,17, focus true on input at 0..24 of 300 in view, content 116, title 0, part 0
+    head: page moved 0,0, focus true on input at 0..24 of 300 in view, content 116, title 0, part 0
+    alone: page moved 0,0, focus true on input at 0..24 of 300 in view, content 116, title 0, part 0
+mx-side-sheet | again, an mx-text-field whose input is cut off at the upper edge
+  alone: same or more, head: as much as the base, or more
+    base: page moved 56,0, focus true on input at 14..38 of 600 in view, content 126, title 0, part 0
+    head: page moved 0,0, focus true on input at 14..38 of 600 in view, content 126, title 0, part 0
+    alone: page moved 0,0, focus true on input at 14..38 of 600 in view, content 126, title 0, part 0
+mx-bottom-sheet | again, a part heading and a <button> just above the view
+  alone: same or more, head: as much as the base, or more
+    base: page moved 0,0, focus true on button at 135..165 of 300 in view, content 587, title 0, part 22
+    head: page moved 0,0, focus true on button at 135..165 of 300 in view, content 587, title 0, part 22
+    alone: page moved 0,0, focus true on button at 135..165 of 300 in view, content 587, title 0, part 22
+mx-side-sheet | again, a part heading and a <button> just above the view
+  alone: same or more, head: as much as the base, or more
+    base: page moved 0,0, focus true on button at 285..315 of 600 in view, content 461, title 0, part 22
+    head: page moved 0,0, focus true on button at 285..315 of 600 in view, content 461, title 0, part 22
+    alone: page moved 0,0, focus true on button at 285..315 of 600 in view, content 461, title 0, part 22
+mx-bottom-sheet | again, the control far down in a scroller above the view
+  alone: same or more, head: as much as the base, or more
+    base: page moved 0,0, focus true on button at 135..165 of 300 in view, content 85, its own 780, title 15, part 0
+    head: page moved 0,0, focus true on button at 135..165 of 300 in view, content 85, its own 780, title 15, part 0
+    alone: page moved 0,0, focus true on button at 135..165 of 300 in view, content 85, its own 780, title 15, part 0
+mx-side-sheet | again, the control far down in a scroller above the view
+  alone: same or more, head: as much as the base, or more
+    base: page moved 0,0, focus true on button at 244..274 of 600 in view, content 0, its own 780, title 100, part 0
+    head: page moved 0,0, focus true on button at 244..274 of 600 in view, content 0, its own 780, title 100, part 0
+    alone: page moved 0,0, focus true on button at 244..274 of 600 in view, content 0, its own 780, title 100, part 0
+mx-bottom-sheet | a scroller far below, the control far down in it
+  alone: same or more, head: as much as the base, or more
+    base: page moved 0,0, focus true on button at 135..165 of 300 in view, content 1307, its own 780, title 0, part 15
+    head: page moved 0,0, focus true on button at 135..165 of 300 in view, content 1307, its own 780, title 0, part 15
+    alone: page moved 0,0, focus true on button at 135..165 of 300 in view, content 1307, its own 780, title 0, part 15
+mx-side-sheet | a scroller far below, the control far down in it
+  alone: same or more, head: as much as the base, or more
+    base: page moved 0,0, focus true on button at 285..315 of 600 in view, content 1181, its own 780, title 0, part 22
+    head: page moved 0,0, focus true on button at 285..315 of 600 in view, content 1181, its own 780, title 0, part 22
+    alone: page moved 0,0, focus true on button at 285..315 of 600 in view, content 1181, its own 780, title 0, part 22
+mx-bottom-sheet | a scroller half below the view, the control far down in it
+  alone: same or more, head: as much as the base, or more
+    base: page moved 0,0, focus true on button at 135..165 of 300 in view, content 207, its own 780, title 0, part 15
+    head: page moved 0,0, focus true on button at 135..165 of 300 in view, content 207, its own 780, title 0, part 15
+    alone: page moved 0,0, focus true on button at 135..165 of 300 in view, content 207, its own 780, title 0, part 15
+mx-side-sheet | a scroller half below the view, the control far down in it
+  alone: same or more, head: as much as the base, or more
+    base: page moved 0,0, focus true on button at 285..315 of 600 in view, content 381, its own 780, title 0, part 22
+    head: page moved 0,0, focus true on button at 285..315 of 600 in view, content 381, its own 780, title 0, part 22
+    alone: page moved 0,0, focus true on button at 285..315 of 600 in view, content 381, its own 780, title 0, part 22
+mx-bottom-sheet | a smooth scroller in view, the control far down in it
+  alone: same or more, head: as much as the base, or more
+    base: page moved 0,0, focus true on button at 220..250 of 300 in view, content 0, its own 780, title 100, part 0
+    head: page moved 0,0, focus true on button at 220..250 of 300 in view, content 0, its own 780, title 100, part 0
+    alone: page moved 0,0, focus true on button at 220..250 of 300 in view, content 0, its own 780, title 100, part 0
+mx-side-sheet | a smooth scroller in view, the control far down in it
+  alone: same or more, head: as much as the base, or more
+    base: page moved 0,0, focus true on button at 244..274 of 600 in view, content 0, its own 780, title 100, part 0
+    head: page moved 0,0, focus true on button at 244..274 of 600 in view, content 0, its own 780, title 100, part 0
+    alone: page moved 0,0, focus true on button at 244..274 of 600 in view, content 0, its own 780, title 100, part 0
+mx-bottom-sheet | a smooth scroller half below the view, the control far down in it
+  alone: same or more, head: as much as the base, or more
+    base: page moved 0,0, focus true on button at 135..165 of 300 in view, content 207, its own 780, title 0, part 15
+    head: page moved 0,0, focus true on button at 135..165 of 300 in view, content 207, its own 780, title 0, part 15
+    alone: page moved 0,0, focus true on button at 135..165 of 300 in view, content 207, its own 780, title 0, part 15
+mx-side-sheet | a smooth scroller half below the view, the control far down in it
+  alone: same or more, head: as much as the base, or more
+    base: page moved 0,0, focus true on button at 285..315 of 600 in view, content 381, its own 780, title 0, part 22
+    head: page moved 0,0, focus true on button at 285..315 of 600 in view, content 381, its own 780, title 0, part 22
+    alone: page moved 0,0, focus true on button at 285..315 of 600 in view, content 381, its own 780, title 0, part 22
+mx-bottom-sheet | a far <button autofocus> after a <button> in view
+  alone: same or more, head: as much as the base, or more
+    base: page moved 0,0, focus true on button at 135..165 of 300 in view, content 1217, title 0, part 22
+    head: page moved 0,0, focus true on button at 135..165 of 300 in view, content 1217, title 0, part 22
+    alone: page moved 0,0, focus true on button at 134..164 of 300 in view, content 1218, title 0, part 22
+mx-side-sheet | a far <button autofocus> after a <button> in view
+  alone: same or more, head: as much as the base, or more
+    base: page moved 0,0, focus true on button at 285..315 of 600 in view, content 1091, title 0, part 22
+    head: page moved 0,0, focus true on button at 285..315 of 600 in view, content 1091, title 0, part 22
+    alone: page moved 0,0, focus true on button at 285..315 of 600 in view, content 1091, title 0, part 22
+mx-bottom-sheet | a control 1px lower than the view, far below
+  alone: same or more, head: as much as the base, or more
+    base: page moved 0,0, focus true on button at 0..299 of 300 in view, content 1322, title 0, part 0
+    head: page moved 0,0, focus true on button at 0..299 of 300 in view, content 1322, title 0, part 0
+    alone: page moved 0,0, focus true on button at 0..299 of 300 in view, content 1322, title 0, part 0
+mx-side-sheet | a control 1px lower than the view, far below
+  alone: same or more, head: as much as the base, or more
+    base: page moved 0,0, focus true on button at 0..599 of 600 in view, content 1346, title 0, part 0
+    head: page moved 0,0, focus true on button at 0..599 of 600 in view, content 1346, title 0, part 0
+    alone: page moved 0,0, focus true on button at 0..599 of 600 in view, content 1346, title 0, part 0
+mx-bottom-sheet | a control as high as the view, far below
+  alone: same or more, head: as much as the base, or more
+    base: page moved 0,0, focus true on button at 0..300 of 300 in view, content 1322, title 0, part 0
+    head: page moved 0,0, focus true on button at 0..300 of 300 in view, content 1322, title 0, part 0
+    alone: page moved 0,0, focus true on button at 0..300 of 300 in view, content 1322, title 0, part 0
+mx-side-sheet | a control as high as the view, far below
+  alone: same or more, head: as much as the base, or more
+    base: page moved 0,0, focus true on button at 0..600 of 600 in view, content 1346, title 0, part 0
+    head: page moved 0,0, focus true on button at 0..600 of 600 in view, content 1346, title 0, part 0
+    alone: page moved 0,0, focus true on button at 0..600 of 600 in view, content 1346, title 0, part 0
+mx-bottom-sheet | a control 1px higher than the view, far below
+  alone: same or more, head: as much as the base, or more
+    base: page moved 0,0, focus true on button at -1..300 of 300 in view, content 1323, title 0, part 0
+    head: page moved 0,0, focus true on button at 0..301 of 300 in view, content 1322, title 0, part 0
+    alone: page moved 0,0, focus true on button at -1..300 of 300 in view, content 1323, title 0, part 0
+mx-side-sheet | a control 1px higher than the view, far below
+  alone: same or more, head: as much as the base, or more
+    base: page moved 0,0, focus true on button at -1..600 of 600 in view, content 1347, title 0, part 0
+    head: page moved 0,0, focus true on button at 0..601 of 600 in view, content 1346, title 0, part 0
+    alone: page moved 0,0, focus true on button at -1..600 of 600 in view, content 1347, title 0, part 0
+mx-bottom-sheet | a <textarea> of 700px far below
+  alone: same or more, head: as much as the base, or more
+    base: page moved 0,0, focus true on textarea at -3..703 of 300 NOT WHOLLY IN VIEW, content 1325, title 0, part 0
+    head: page moved 0,0, focus true on textarea at 0..706 of 300 NOT WHOLLY IN VIEW, content 1322, title 0, part 0
+    alone: page moved 0,0, focus true on textarea at -203..503 of 300 NOT WHOLLY IN VIEW, content 1525, title 0, part 0
+mx-side-sheet | a <textarea> of 700px far below
+  alone: LESS, head: LESS THAN THE BASE
+    base: page moved 0,0, focus true on textarea at 577..1283 of 600 NOT WHOLLY IN VIEW, content 769, title 0, part 22
+    head: page moved 0,0, focus true on textarea at 0..706 of 600 NOT WHOLLY IN VIEW, content 1346, title 0, part 0
+    alone: page moved 0,0, focus true on textarea at -53..653 of 600 NOT WHOLLY IN VIEW, content 1399, title 0, part 0
+mx-bottom-sheet | a contenteditable of 700px far below
+  alone: LESS, head: LESS THAN THE BASE
+    base: page moved 0,0, focus true on div at 140..840 of 300 NOT WHOLLY IN VIEW, content 1182, title 0, part 22
+    head: page moved 0,0, focus true on div at 0..700 of 300 NOT WHOLLY IN VIEW, content 1322, title 0, part 0
+    alone: page moved 0,0, focus true on div at -200..500 of 300 NOT WHOLLY IN VIEW, content 1522, title 0, part 0
+mx-side-sheet | a contenteditable of 700px far below
+  alone: LESS, head: LESS THAN THE BASE
+    base: page moved 0,0, focus true on div at 290..990 of 600 NOT WHOLLY IN VIEW, content 1056, title 0, part 22
+    head: page moved 0,0, focus true on div at 0..700 of 600 NOT WHOLLY IN VIEW, content 1346, title 0, part 0
+    alone: page moved 0,0, focus true on div at -50..650 of 600 NOT WHOLLY IN VIEW, content 1396, title 0, part 0
+mx-bottom-sheet | again, a <textarea> of 700px above the view
+  alone: same or more, head: as much as the base, or more
+    base: page moved 0,0, focus true on textarea at -3..703 of 300 NOT WHOLLY IN VIEW, content 103, title 0, part 0
+    head: page moved 0,0, focus true on textarea at -406..300 of 300 NOT WHOLLY IN VIEW, content 506, title 0, part 0
+    alone: page moved 0,0, focus true on textarea at -203..503 of 300 NOT WHOLLY IN VIEW, content 303, title 0, part 0
+mx-side-sheet | again, a <textarea> of 700px above the view
+  alone: same or more, head: as much as the base, or more
+    base: page moved 0,0, focus true on textarea at -3..703 of 600 NOT WHOLLY IN VIEW, content 127, title 0, part 0
+    head: page moved 0,0, focus true on textarea at -106..600 of 600 NOT WHOLLY IN VIEW, content 230, title 0, part 0
+    alone: page moved 0,0, focus true on textarea at -53..653 of 600 NOT WHOLLY IN VIEW, content 177, title 0, part 0
+mx-bottom-sheet | an <iframe> far below
+  alone: same or more, head: LESS THAN THE BASE
+    base: page moved 0,0, focus true on iframe at 1322..1426 of 300 NOT WHOLLY IN VIEW, content 0, title 100, part 0
+    head: page moved 0,0, focus true on iframe at 98..202 of 300 in view, content 1224, title 0, part 22
+    alone: page moved 0,0, focus true on iframe at 1322..1426 of 300 NOT WHOLLY IN VIEW, content 0, title 100, part 0
+mx-side-sheet | an <iframe> far below
+  alone: same or more, head: LESS THAN THE BASE
+    base: page moved 0,0, focus true on iframe at 1346..1450 of 600 NOT WHOLLY IN VIEW, content 0, title 100, part 0
+    head: page moved 0,0, focus true on iframe at 248..352 of 600 in view, content 1098, title 0, part 22
+    alone: page moved 0,0, focus true on iframe at 1346..1450 of 600 NOT WHOLLY IN VIEW, content 0, title 100, part 0
+mx-bottom-sheet | again, a sticky title and a <button> above the view
+  alone: same or more, head: as much as the base, or more
+    base: page moved 0,0, focus true on button at 100..130 of 300 in view, content 0, title 100, part 0
+    head: page moved 0,0, focus true on button at 100..130 of 300 in view, content 0, title 100, part 0
+    alone: page moved 0,0, focus true on button at 100..130 of 300 in view, content 0, title 100, part 0
+mx-side-sheet | again, a sticky title and a <button> above the view
+  alone: same or more, head: as much as the base, or more
+    base: page moved 0,0, focus true on button at 124..154 of 600 in view, content 0, title 100, part 0
+    head: page moved 0,0, focus true on button at 124..154 of 600 in view, content 0, title 100, part 0
+    alone: page moved 0,0, focus true on button at 124..154 of 600 in view, content 0, title 100, part 0
+mx-bottom-sheet | closed tree, no listener, fits, far below
+  alone: same or more, head: as much as the base, or more
+    base: page moved 0,0, focus true on button at 135..165 of 300 in view, content 1187, title 0, part 22
+    head: page moved 0,0, focus true on button at 135..165 of 300 in view, content 1187, title 0, part 22
+    alone: page moved 0,0, focus true on button at 135..165 of 300 in view, content 1187, title 0, part 22
+mx-side-sheet | closed tree, no listener, fits, far below
+  alone: same or more, head: as much as the base, or more
+    base: page moved 0,0, focus true on button at 285..315 of 600 in view, content 1061, title 0, part 22
+    head: page moved 0,0, focus true on button at 285..315 of 600 in view, content 1061, title 0, part 22
+    alone: page moved 0,0, focus true on button at 285..315 of 600 in view, content 1061, title 0, part 22
+mx-bottom-sheet | again, closed tree, no listener, fits, above the view
+  alone: same or more, head: as much as the base, or more
+    base: page moved 0,0, focus true on button at 100..130 of 300 in view, content 0, title 100, part 0
+    head: page moved 0,0, focus true on button at 100..130 of 300 in view, content 0, title 100, part 0
+    alone: page moved 0,0, focus true on button at 100..130 of 300 in view, content 0, title 100, part 0
+mx-side-sheet | again, closed tree, no listener, fits, above the view
+  alone: same or more, head: as much as the base, or more
+    base: page moved 0,0, focus true on button at 124..154 of 600 in view, content 0, title 100, part 0
+    head: page moved 0,0, focus true on button at 124..154 of 600 in view, content 0, title 100, part 0
+    alone: page moved 0,0, focus true on button at 124..154 of 600 in view, content 0, title 100, part 0
+mx-bottom-sheet | closed tree, listener, fits, <button> far below
+  alone: same or more, head: as much as the base, or more
+    base: page moved 0,0, focus true on button at 270..300 of 300 in view, content 1112, title 0, part 22
+    head: page moved 0,0, focus true on button at 210..240 of 300 in view, content 1172, title 0, part 22
+    alone: page moved 0,0, focus true on button at 270..300 of 300 in view, content 1112, title 0, part 22
+mx-side-sheet | closed tree, listener, fits, <button> far below
+  alone: same or more, head: as much as the base, or more
+    base: page moved 0,0, focus true on button at 570..600 of 600 in view, content 836, title 0, part 22
+    head: page moved 0,0, focus true on button at 510..540 of 600 in view, content 896, title 0, part 22
+    alone: page moved 0,0, focus true on button at 570..600 of 600 in view, content 836, title 0, part 22
+mx-bottom-sheet | closed tree, listener, an mx-text-field far below
+  alone: same or more, head: as much as the base, or more
+    base: page moved 0,270, focus true on input at 276..300 of 300 in view, content 1062, title 0, part 22
+    head: page moved 0,0, focus true on input at 260..284 of 300 in view, content 1078, title 0, part 22
+    alone: page moved 0,0, focus true on input at 276..300 of 300 in view, content 1062, title 0, part 22
+mx-side-sheet | closed tree, listener, an mx-text-field far below
+  alone: same or more, head: as much as the base, or more
+    base: page moved 58,0, focus true on input at 576..600 of 600 in view, content 786, title 0, part 22
+    head: page moved 0,0, focus true on input at 560..584 of 600 in view, content 802, title 0, part 22
+    alone: page moved 0,0, focus true on input at 576..600 of 600 in view, content 786, title 0, part 22
+mx-bottom-sheet | closed tree, listener, tall, <button> below the view
+  alone: same or more, head: as much as the base, or more
+    base: page moved 0,0, focus true on button at 270..300 of 300 in view, content 730, title 0, part 0
+    head: page moved 0,0, focus true on button at 270..300 of 300 in view, content 730, title 0, part 0
+    alone: page moved 0,0, focus true on button at 270..300 of 300 in view, content 730, title 0, part 0
+mx-side-sheet | closed tree, listener, tall, <button> below the view
+  alone: same or more, head: as much as the base, or more
+    base: page moved 0,0, focus true on button at 570..600 of 600 in view, content 454, title 0, part 0
+    head: page moved 0,0, focus true on button at 570..600 of 600 in view, content 454, title 0, part 0
+    alone: page moved 0,0, focus true on button at 570..600 of 600 in view, content 454, title 0, part 0
+mx-bottom-sheet | closed tree, listener, tall, <button> in view
+  alone: same or more, head: as much as the base, or more
+    base: page moved 0,0, focus true on button at 100..130 of 300 in view, content 0, title 100, part 0
+    head: page moved 0,0, focus true on button at 100..130 of 300 in view, content 0, title 100, part 0
+    alone: page moved 0,0, focus true on button at 100..130 of 300 in view, content 0, title 100, part 0
+mx-side-sheet | closed tree, listener, tall, <button> in view
+  alone: same or more, head: as much as the base, or more
+    base: page moved 0,0, focus true on button at 124..154 of 600 in view, content 0, title 100, part 0
+    head: page moved 0,0, focus true on button at 124..154 of 600 in view, content 0, title 100, part 0
+    alone: page moved 0,0, focus true on button at 124..154 of 600 in view, content 0, title 100, part 0
+mx-bottom-sheet | again, closed tree, listener, tall, <button> at its top, above the view
+  alone: same or more, head: as much as the base, or more
+    base: page moved 0,0, focus true on button at 0..30 of 300 in view, content 100, title 0, part 0
+    head: page moved 0,0, focus true on button at 0..30 of 300 in view, content 100, title 0, part 0
+    alone: page moved 0,0, focus true on button at 0..30 of 300 in view, content 100, title 0, part 0
+mx-side-sheet | again, closed tree, listener, tall, <button> at its top, above the view
+  alone: same or more, head: as much as the base, or more
+    base: page moved 0,0, focus true on button at 0..30 of 600 in view, content 124, title 0, part 0
+    head: page moved 0,0, focus true on button at 0..30 of 600 in view, content 124, title 0, part 0
+    alone: page moved 0,0, focus true on button at 0..30 of 600 in view, content 124, title 0, part 0
+mx-bottom-sheet | again, closed tree, listener, fits, <button> above the view
+  alone: same or more, head: as much as the base, or more
+    base: page moved 0,0, focus true on button at 0..30 of 300 in view, content 100, title 0, part 0
+    head: page moved 0,0, focus true on button at 0..30 of 300 in view, content 100, title 0, part 0
+    alone: page moved 0,0, focus true on button at 0..30 of 300 in view, content 100, title 0, part 0
+mx-side-sheet | again, closed tree, listener, fits, <button> above the view
+  alone: same or more, head: as much as the base, or more
+    base: page moved 0,0, focus true on button at 0..30 of 600 in view, content 124, title 0, part 0
+    head: page moved 0,0, focus true on button at 0..30 of 600 in view, content 124, title 0, part 0
+    alone: page moved 0,0, focus true on button at 0..30 of 600 in view, content 124, title 0, part 0
+mx-bottom-sheet | the page scrolled, a far mx-button
+  alone: same or more, head: as much as the base, or more
+    base: page moved 0,0, focus true on button at 130..170 of 300 in view, content 1192, title 0, part 22
+    head: page moved 0,0, focus true on button at 130..170 of 300 in view, content 1192, title 0, part 22
+    alone: page moved 0,0, focus true on button at 129..169 of 300 in view, content 1193, title 0, part 22
+mx-side-sheet | the page scrolled, a far mx-button
+  alone: same or more, head: as much as the base, or more
+    base: page moved 0,0, focus true on button at 280..320 of 600 in view, content 1066, title 0, part 22
+    head: page moved 0,0, focus true on button at 280..320 of 600 in view, content 1066, title 0, part 22
+    alone: page moved 0,0, focus true on button at 280..320 of 600 in view, content 1066, title 0, part 22
+mx-bottom-sheet | the page scrolled, a far <input value> with a selection
+  alone: same or more, head: as much as the base, or more
+    base: page moved 0,113, focus true on input at 136..163 of 300 in view, content 1186, title 0, part 22
+    head: page moved 0,0, focus true on input at 136..163 of 300 in view, content 1186, title 0, part 22
+    alone: page moved 0,0, focus true on input at 136..163 of 300 in view, content 1186, title 0, part 22
+mx-side-sheet | the page scrolled, a far <input value> with a selection
+  alone: same or more, head: as much as the base, or more
+    base: page moved 47,0, focus true on input at 577..604 of 600 NOT WHOLLY IN VIEW, content 769, title 0, part 22
+    head: page moved 0,0, focus true on input at 286..313 of 600 in view, content 1060, title 0, part 22
+    alone: page moved 0,0, focus true on input at 286..313 of 600 in view, content 1060, title 0, part 22
+mx-bottom-sheet | show(), a far mx-button
+  alone: same or more, head: as much as the base, or more
+    base: page moved 0,0, focus true on button at 129..169 of 300 in view, content 1193, title 0, part 22
+    head: page moved 0,0, focus true on button at 130..170 of 300 in view, content 1192, title 0, part 22
+    alone: page moved 0,0, focus true on button at 129..169 of 300 in view, content 1193, title 0, part 22
+mx-bottom-sheet | show(), a far <input value> with a selection
+  alone: same or more, head: as much as the base, or more
+    base: page moved 0,146, focus true on input at 136..163 of 300 in view, content 1186, title 0, part 22
+    head: page moved 0,0, focus true on input at 136..163 of 300 in view, content 1186, title 0, part 22
+    alone: page moved 0,0, focus true on input at 136..163 of 300 in view, content 1186, title 0, part 22
+mx-bottom-sheet | show(), again, a <button> above the view
+  alone: same or more, head: as much as the base, or more
+    base: page moved 0,0, focus true on button at 100..130 of 300 in view, content 0, title 100, part 0
+    head: page moved 0,0, focus true on button at 100..130 of 300 in view, content 0, title 100, part 0
+    alone: page moved 0,0, focus true on button at 100..130 of 300 in view, content 0, title 100, part 0
+mx-bottom-sheet | a <textarea> with a selection, below a title
+  alone: same or more, head: as much as the base, or more
+    base: page moved 0,116, focus true on textarea at 100..206 of 300 in view, content 0, title 100, part 0
+    head: page moved 0,0, focus true on textarea at 100..206 of 300 in view, content 0, title 100, part 0
+    alone: page moved 0,0, focus true on textarea at 100..206 of 300 in view, content 0, title 100, part 0
+mx-side-sheet | a <textarea> with a selection, below a title
+  alone: same or more, head: as much as the base, or more
+    base: page moved 39,0, focus true on textarea at 124..230 of 600 in view, content 0, title 100, part 0
+    head: page moved 0,0, focus true on textarea at 124..230 of 600 in view, content 0, title 100, part 0
+    alone: page moved 0,0, focus true on textarea at 124..230 of 600 in view, content 0, title 100, part 0
+mx-bottom-sheet | a <textarea> with a selection, far below
+  alone: same or more, head: as much as the base, or more
+    base: page moved 0,119, focus true on textarea at 97..203 of 300 in view, content 1225, title 0, part 22
+    head: page moved 0,0, focus true on textarea at 97..203 of 300 in view, content 1225, title 0, part 22
+    alone: page moved 0,0, focus true on textarea at 97..203 of 300 in view, content 1225, title 0, part 22
+mx-side-sheet | a <textarea> with a selection, far below
+  alone: same or more, head: as much as the base, or more
+    base: page moved 49,0, focus true on textarea at 247..353 of 600 in view, content 1099, title 0, part 22
+    head: page moved 0,0, focus true on textarea at 247..353 of 600 in view, content 1099, title 0, part 22
+    alone: page moved 0,0, focus true on textarea at 247..353 of 600 in view, content 1099, title 0, part 22
+mx-bottom-sheet | a long <textarea> with the caret at its end
+  alone: same or more, head: as much as the base, or more
+    base: page moved 0,0, focus true on textarea at 100..206 of 300 in view, content 0, its own 1157, title 100, part 0
+    head: page moved 0,0, focus true on textarea at 100..206 of 300 in view, content 0, title 100, part 0
+    alone: page moved 0,0, focus true on textarea at 100..206 of 300 in view, content 0, title 100, part 0
+mx-side-sheet | a long <textarea> with the caret at its end
+  alone: same or more, head: as much as the base, or more
+    base: page moved 0,0, focus true on textarea at 124..230 of 600 in view, content 0, its own 1157, title 100, part 0
+    head: page moved 0,0, focus true on textarea at 124..230 of 600 in view, content 0, title 100, part 0
+    alone: page moved 0,0, focus true on textarea at 124..230 of 600 in view, content 0, title 100, part 0
+mx-bottom-sheet | a long <textarea> with a selection at its end
+  alone: same or more, head: as much as the base, or more
+    base: page moved 0,198, focus true on textarea at 100..206 of 300 in view, content 0, its own 1157, title 100, part 0
+    head: page moved 0,0, focus true on textarea at 100..206 of 300 in view, content 0, title 100, part 0
+    alone: page moved 0,0, focus true on textarea at 100..206 of 300 in view, content 0, title 100, part 0
+mx-side-sheet | a long <textarea> with a selection at its end
+  alone: same or more, head: as much as the base, or more
+    base: page moved 72,0, focus true on textarea at 124..230 of 600 in view, content 0, its own 1157, title 100, part 0
+    head: page moved 0,0, focus true on textarea at 124..230 of 600 in view, content 0, title 100, part 0
+    alone: page moved 0,0, focus true on textarea at 124..230 of 600 in view, content 0, title 100, part 0
+mx-bottom-sheet | an mx-text-field with a selection, below a title
+  alone: same or more, head: as much as the base, or more
+    base: page moved 0,131, focus true on input at 116..140 of 300 in view, content 0, title 100, part 0
+    head: page moved 0,0, focus true on input at 116..140 of 300 in view, content 0, title 100, part 0
+    alone: page moved 0,0, focus true on input at 116..140 of 300 in view, content 0, title 100, part 0
+mx-side-sheet | an mx-text-field with a selection, below a title
+  alone: same or more, head: as much as the base, or more
+    base: page moved 67,0, focus true on input at 140..164 of 600 in view, content 0, title 100, part 0
+    head: page moved 0,0, focus true on input at 140..164 of 600 in view, content 0, title 100, part 0
+    alone: page moved 0,0, focus true on input at 140..164 of 600 in view, content 0, title 100, part 0
+mx-bottom-sheet | an mx-text-field with a selection, far below
+  alone: same or more, head: as much as the base, or more
+    base: page moved 0,286, focus true on input at 279..303 of 300 NOT WHOLLY IN VIEW, content 1059, title 0, part 22
+    head: page moved 0,0, focus true on input at 138..162 of 300 in view, content 1200, title 0, part 22
+    alone: page moved 0,0, focus true on input at 135..159 of 300 in view, content 1203, title 0, part 22
+mx-side-sheet | an mx-text-field with a selection, far below
+  alone: same or more, head: as much as the base, or more
+    base: page moved 0,0, focus true on input at 579..603 of 600 NOT WHOLLY IN VIEW, content 783, title 0, part 22
+    head: page moved 0,0, focus true on input at 288..312 of 600 in view, content 1074, title 0, part 22
+    alone: page moved 0,0, focus true on input at 288..312 of 600 in view, content 1074, title 0, part 22
+mx-bottom-sheet | busy, an <input value> with a selection
+  alone: same or more, head: as much as the base, or more
+    base: page moved 0,0, focus true on input at 100..127 of 300 in view, content 0, title 100, part 0
+    head: page moved 0,0, focus true on input at 100..127 of 300 in view, content 0, title 100, part 0
+    alone: page moved 0,0, focus true on input at 100..127 of 300 in view, content 0, title 100, part 0
+mx-side-sheet | busy, an <input value> with a selection
+  alone: same or more, head: as much as the base, or more
+    base: page moved 0,0, focus true on input at 124..151 of 600 in view, content 0, title 100, part 0
+    head: page moved 0,0, focus true on input at 124..151 of 600 in view, content 0, title 100, part 0
+    alone: page moved 0,0, focus true on input at 124..151 of 600 in view, content 0, title 100, part 0
+mx-bottom-sheet | busy, a far <input value> with a selection
+  alone: same or more, head: as much as the base, or more
+    base: page moved 0,0, focus true on input at 136..163 of 300 in view, content 1186, title 0, part 22
+    head: page moved 0,0, focus true on input at 136..163 of 300 in view, content 1186, title 0, part 22
+    alone: page moved 0,0, focus true on input at 136..163 of 300 in view, content 1186, title 0, part 22
+mx-side-sheet | busy, a far <input value> with a selection
+  alone: same or more, head: as much as the base, or more
+    base: page moved 0,0, focus true on input at 577..604 of 600 NOT WHOLLY IN VIEW, content 769, title 0, part 22
+    head: page moved 0,0, focus true on input at 286..313 of 600 in view, content 1060, title 0, part 22
+    alone: page moved 0,0, focus true on input at 286..313 of 600 in view, content 1060, title 0, part 22
+mx-bottom-sheet | busy, a far mx-button
+  alone: same or more, head: as much as the base, or more
+    base: page moved 0,0, focus true on button at 130..170 of 300 in view, content 1192, title 0, part 22
+    head: page moved 0,0, focus true on button at 130..170 of 300 in view, content 1192, title 0, part 22
+    alone: page moved 0,0, focus true on button at 130..170 of 300 in view, content 1192, title 0, part 22
+mx-side-sheet | busy, a far mx-button
+  alone: same or more, head: as much as the base, or more
+    base: page moved 0,0, focus true on button at 280..320 of 600 in view, content 1066, title 0, part 22
+    head: page moved 0,0, focus true on button at 280..320 of 600 in view, content 1066, title 0, part 22
+    alone: page moved 0,0, focus true on button at 280..320 of 600 in view, content 1066, title 0, part 22
+mx-bottom-sheet | closed tree, no listener, tall, <button> below the view
+  alone: same or more, head: as much as the base, or more
+    base: page moved 0,0, focus true on button at 135..165 of 300 in view, content 865, title 0, part 0
+    head: page moved 0,0, focus true on button at 134..164 of 300 in view, content 866, title 0, part 0
+    alone: page moved 0,0, focus true on button at 134..164 of 300 in view, content 866, title 0, part 0
+mx-side-sheet | closed tree, no listener, tall, <button> below the view
+  alone: same or more, head: as much as the base, or more
+    base: page moved 0,0, focus true on button at 285..315 of 600 in view, content 739, title 0, part 0
+    head: page moved 0,0, focus true on button at 285..315 of 600 in view, content 739, title 0, part 0
+    alone: page moved 0,0, focus true on button at 285..315 of 600 in view, content 739, title 0, part 0
+mx-bottom-sheet | closed tree, no listener, tall, an mx-button below the view
+  alone: same or more, head: as much as the base, or more
+    base: page moved 0,0, focus true on button at 130..170 of 300 in view, content 870, title 0, part 0
+    head: page moved 0,0, focus true on button at 130..170 of 300 in view, content 870, title 0, part 0
+    alone: page moved 0,0, focus true on button at 130..170 of 300 in view, content 870, title 0, part 0
+mx-side-sheet | closed tree, no listener, tall, an mx-button below the view
+  alone: same or more, head: as much as the base, or more
+    base: page moved 0,0, focus true on button at 280..320 of 600 in view, content 744, title 0, part 0
+    head: page moved 0,0, focus true on button at 280..320 of 600 in view, content 744, title 0, part 0
+    alone: page moved 0,0, focus true on button at 280..320 of 600 in view, content 744, title 0, part 0
+mx-bottom-sheet | closed tree, no listener, tall, an <input value> below the view
+  alone: same or more, head: as much as the base, or more
+    base: page moved 0,294, focus true on input at 277..304 of 300 NOT WHOLLY IN VIEW, content 723, title 0, part 0
+    head: page moved 0,0, focus true on input at 136..163 of 300 in view, content 864, title 0, part 0
+    alone: page moved 0,0, focus true on input at 135..162 of 300 in view, content 865, title 0, part 0
+mx-side-sheet | closed tree, no listener, tall, an <input value> below the view
+  alone: same or more, head: as much as the base, or more
+    base: page moved 69,0, focus true on input at 577..604 of 600 NOT WHOLLY IN VIEW, content 447, title 0, part 0
+    head: page moved 0,0, focus true on input at 286..313 of 600 in view, content 738, title 0, part 0
+    alone: page moved 0,0, focus true on input at 286..313 of 600 in view, content 738, title 0, part 0
+
+# recheck-3-cut-off, 10 cases, three openings for each way
+mx-bottom-sheet | a real <h2>, a <textarea> of 220px
+  alone: same or more, head: as much as the base, or more
+    base 1: kept 0, page moved 0,0, focus true on textarea at 67.8..293.8 of 300 in view, content 0, title 28, part 0
+    head 1: kept 0, page moved 0,0, focus true on textarea at 67.8..293.8 of 300 in view, content 0, title 28, part 0
+    alone 1: kept 0, page moved 0,0, focus true on textarea at 67.8..293.8 of 300 in view, content 0, title 28, part 0
+    base 2: kept 0, page moved 0,0, focus true on textarea at 67.8..293.8 of 300 in view, content 0, title 28, part 0
+    head 2: kept 0, page moved 0,0, focus true on textarea at 67.8..293.8 of 300 in view, content 0, title 28, part 0
+    alone 2: kept 0, page moved 0,0, focus true on textarea at 67.8..293.8 of 300 in view, content 0, title 28, part 0
+    base 3: kept 0, page moved 0,0, focus true on textarea at 67.8..293.8 of 300 in view, content 0, title 28, part 0
+    head 3: kept 0, page moved 0,0, focus true on textarea at 67.8..293.8 of 300 in view, content 0, title 28, part 0
+    alone 3: kept 0, page moved 0,0, focus true on textarea at 67.8..293.8 of 300 in view, content 0, title 28, part 0
+mx-side-sheet | a real <h2>, a <textarea> of 220px
+  alone: same or more, head: as much as the base, or more
+    base 1: kept 0, page moved 0,0, focus true on textarea at 91.8..317.8 of 600 in view, content 0, title 28, part 0
+    head 1: kept 0, page moved 0,0, focus true on textarea at 91.8..317.8 of 600 in view, content 0, title 28, part 0
+    alone 1: kept 0, page moved 0,0, focus true on textarea at 91.8..317.8 of 600 in view, content 0, title 28, part 0
+    base 2: kept 0, page moved 0,0, focus true on textarea at 91.8..317.8 of 600 in view, content 0, title 28, part 0
+    head 2: kept 0, page moved 0,0, focus true on textarea at 91.8..317.8 of 600 in view, content 0, title 28, part 0
+    alone 2: kept 0, page moved 0,0, focus true on textarea at 91.8..317.8 of 600 in view, content 0, title 28, part 0
+    base 3: kept 0, page moved 0,0, focus true on textarea at 91.8..317.8 of 600 in view, content 0, title 28, part 0
+    head 3: kept 0, page moved 0,0, focus true on textarea at 91.8..317.8 of 600 in view, content 0, title 28, part 0
+    alone 3: kept 0, page moved 0,0, focus true on textarea at 91.8..317.8 of 600 in view, content 0, title 28, part 0
+mx-bottom-sheet | a real <h2>, a <textarea> of 290px
+  alone: LESS in 2 of 3, head: LESS THAN THE BASE in 2 of 3
+    base 1: kept 0, page moved 0,0, focus true on textarea at 67.8..363.8 of 300 NOT WHOLLY IN VIEW, content 0, title 28, part 0
+    head 1: kept 0, page moved 0,0, focus true on textarea at 3.8..299.8 of 300 in view, content 64, title 0, part 0
+    alone 1: kept 0, page moved 0,0, focus true on textarea at 3.8..299.8 of 300 in view, content 64, title 0, part 0
+    base 2: kept 0, page moved 0,0, focus true on textarea at 3.8..299.8 of 300 in view, content 64, title 0, part 0
+    head 2: kept 0, page moved 0,0, focus true on textarea at 3.8..299.8 of 300 in view, content 64, title 0, part 0
+    alone 2: kept 0, page moved 0,0, focus true on textarea at 3.8..299.8 of 300 in view, content 64, title 0, part 0
+    base 3: kept 0, page moved 0,0, focus true on textarea at 67.8..363.8 of 300 NOT WHOLLY IN VIEW, content 0, title 28, part 0
+    head 3: kept 0, page moved 0,0, focus true on textarea at 3.8..299.8 of 300 in view, content 64, title 0, part 0
+    alone 3: kept 0, page moved 0,0, focus true on textarea at 3.8..299.8 of 300 in view, content 64, title 0, part 0
+mx-side-sheet | a real <h2>, a <textarea> of 290px
+  alone: LESS in 2 of 3, head: LESS THAN THE BASE in 2 of 3
+    base 1: kept 0, page moved 0,0, focus true on textarea at 3.8..599.8 of 600 in view, content 88, title 0, part 0
+    head 1: kept 0, page moved 0,0, focus true on textarea at 3.8..599.8 of 600 in view, content 88, title 0, part 0
+    alone 1: kept 0, page moved 0,0, focus true on textarea at 3.8..599.8 of 600 in view, content 88, title 0, part 0
+    base 2: kept 0, page moved 0,0, focus true on textarea at 91.8..687.8 of 600 NOT WHOLLY IN VIEW, content 0, title 28, part 0
+    head 2: kept 0, page moved 0,0, focus true on textarea at 3.8..599.8 of 600 in view, content 88, title 0, part 0
+    alone 2: kept 0, page moved 0,0, focus true on textarea at 3.8..599.8 of 600 in view, content 88, title 0, part 0
+    base 3: kept 0, page moved 0,0, focus true on textarea at 91.8..687.8 of 600 NOT WHOLLY IN VIEW, content 0, title 28, part 0
+    head 3: kept 0, page moved 0,0, focus true on textarea at 3.8..599.8 of 600 in view, content 88, title 0, part 0
+    alone 3: kept 0, page moved 0,0, focus true on textarea at 3.8..599.8 of 600 in view, content 88, title 0, part 0
+mx-bottom-sheet | a real <h2>, a contenteditable of 290px
+  alone: LESS in 3 of 3, head: LESS THAN THE BASE in 3 of 3
+    base 1: kept 0, page moved 0,0, focus true on div at 67.8..357.8 of 300 NOT WHOLLY IN VIEW, content 0, title 28, part 0
+    head 1: kept 0, page moved 0,0, focus true on div at 9.8..299.8 of 300 in view, content 58, title 0, part 0
+    alone 1: kept 0, page moved 0,0, focus true on div at 9.8..299.8 of 300 in view, content 58, title 0, part 0
+    base 2: kept 0, page moved 0,0, focus true on div at 67.8..357.8 of 300 NOT WHOLLY IN VIEW, content 0, title 28, part 0
+    head 2: kept 0, page moved 0,0, focus true on div at 9.8..299.8 of 300 in view, content 58, title 0, part 0
+    alone 2: kept 0, page moved 0,0, focus true on div at 9.8..299.8 of 300 in view, content 58, title 0, part 0
+    base 3: kept 0, page moved 0,0, focus true on div at 67.8..357.8 of 300 NOT WHOLLY IN VIEW, content 0, title 28, part 0
+    head 3: kept 0, page moved 0,0, focus true on div at 9.8..299.8 of 300 in view, content 58, title 0, part 0
+    alone 3: kept 0, page moved 0,0, focus true on div at 9.8..299.8 of 300 in view, content 58, title 0, part 0
+mx-side-sheet | a real <h2>, a contenteditable of 290px
+  alone: LESS in 3 of 3, head: LESS THAN THE BASE in 3 of 3
+    base 1: kept 0, page moved 0,0, focus true on div at 91.8..681.8 of 600 NOT WHOLLY IN VIEW, content 0, title 28, part 0
+    head 1: kept 0, page moved 0,0, focus true on div at 9.8..599.8 of 600 in view, content 82, title 0, part 0
+    alone 1: kept 0, page moved 0,0, focus true on div at 9.8..599.8 of 600 in view, content 82, title 0, part 0
+    base 2: kept 0, page moved 0,0, focus true on div at 91.8..681.8 of 600 NOT WHOLLY IN VIEW, content 0, title 28, part 0
+    head 2: kept 0, page moved 0,0, focus true on div at 9.8..599.8 of 600 in view, content 82, title 0, part 0
+    alone 2: kept 0, page moved 0,0, focus true on div at 9.8..599.8 of 600 in view, content 82, title 0, part 0
+    base 3: kept 0, page moved 0,0, focus true on div at 91.8..681.8 of 600 NOT WHOLLY IN VIEW, content 0, title 28, part 0
+    head 3: kept 0, page moved 0,0, focus true on div at 9.8..599.8 of 600 in view, content 82, title 0, part 0
+    alone 3: kept 0, page moved 0,0, focus true on div at 9.8..599.8 of 600 in view, content 82, title 0, part 0
+mx-bottom-sheet | a real <h2>, a mx-multiline-text-field with 10 lines
+  alone: LESS in 3 of 3, head: LESS THAN THE BASE in 3 of 3
+    base 1: kept 0, page moved 0,0, focus true on textarea at 62.8..302.8 of 300 NOT WHOLLY IN VIEW, content 21, title 26.9, part 0
+    head 1: kept 0, page moved 0,0, focus true on textarea at 59.8..299.8 of 300 in view, content 24, title 23.9, part 0
+    alone 1: kept 0, page moved 0,0, focus true on textarea at 59.8..299.8 of 300 in view, content 24, title 23.9, part 0
+    base 2: kept 0, page moved 0,0, focus true on textarea at 61.8..301.8 of 300 NOT WHOLLY IN VIEW, content 22, title 25.9, part 0
+    head 2: kept 0, page moved 0,0, focus true on textarea at 59.8..299.8 of 300 in view, content 24, title 23.9, part 0
+    alone 2: kept 0, page moved 0,0, focus true on textarea at 59.8..299.8 of 300 in view, content 24, title 23.9, part 0
+    base 3: kept 0, page moved 0,0, focus true on textarea at 62.8..302.8 of 300 NOT WHOLLY IN VIEW, content 21, title 26.9, part 0
+    head 3: kept 0, page moved 0,0, focus true on textarea at 59.8..299.8 of 300 in view, content 24, title 23.9, part 0
+    alone 3: kept 0, page moved 0,0, focus true on textarea at 59.8..299.8 of 300 in view, content 24, title 23.9, part 0
+mx-side-sheet | a real <h2>, a mx-multiline-text-field with 10 lines
+  alone: LESS in 3 of 3, head: LESS THAN THE BASE in 3 of 3
+    base 1: kept 0, page moved 0,0, focus true on textarea at 50.8..602.8 of 600 NOT WHOLLY IN VIEW, content 57, title 14.9, part 0
+    head 1: kept 0, page moved 0,0, focus true on textarea at 47.8..599.8 of 600 in view, content 60, title 11.9, part 0
+    alone 1: kept 0, page moved 0,0, focus true on textarea at 47.8..599.8 of 600 in view, content 60, title 11.9, part 0
+    base 2: kept 0, page moved 0,0, focus true on textarea at 50.8..602.8 of 600 NOT WHOLLY IN VIEW, content 57, title 14.9, part 0
+    head 2: kept 0, page moved 0,0, focus true on textarea at 47.8..599.8 of 600 in view, content 60, title 11.9, part 0
+    alone 2: kept 0, page moved 0,0, focus true on textarea at 47.8..599.8 of 600 in view, content 60, title 11.9, part 0
+    base 3: kept 0, page moved 0,0, focus true on textarea at 50.8..602.8 of 600 NOT WHOLLY IN VIEW, content 57, title 14.9, part 0
+    head 3: kept 0, page moved 0,0, focus true on textarea at 47.8..599.8 of 600 in view, content 60, title 11.9, part 0
+    alone 3: kept 0, page moved 0,0, focus true on textarea at 47.8..599.8 of 600 in view, content 60, title 11.9, part 0
+mx-bottom-sheet | a real <h2>, a <button> of 290px
+  alone: same or more, head: as much as the base, or more
+    base 1: kept 0, page moved 0,0, focus true on button at 9.8..299.8 of 300 in view, content 58, title 0, part 0
+    head 1: kept 0, page moved 0,0, focus true on button at 9.8..299.8 of 300 in view, content 58, title 0, part 0
+    alone 1: kept 0, page moved 0,0, focus true on button at 9.8..299.8 of 300 in view, content 58, title 0, part 0
+    base 2: kept 0, page moved 0,0, focus true on button at 9.8..299.8 of 300 in view, content 58, title 0, part 0
+    head 2: kept 0, page moved 0,0, focus true on button at 9.8..299.8 of 300 in view, content 58, title 0, part 0
+    alone 2: kept 0, page moved 0,0, focus true on button at 9.8..299.8 of 300 in view, content 58, title 0, part 0
+    base 3: kept 0, page moved 0,0, focus true on button at 9.8..299.8 of 300 in view, content 58, title 0, part 0
+    head 3: kept 0, page moved 0,0, focus true on button at 9.8..299.8 of 300 in view, content 58, title 0, part 0
+    alone 3: kept 0, page moved 0,0, focus true on button at 9.8..299.8 of 300 in view, content 58, title 0, part 0
+mx-side-sheet | a real <h2>, a <button> of 290px
+  alone: same or more, head: as much as the base, or more
+    base 1: kept 0, page moved 0,0, focus true on button at 9.8..599.8 of 600 in view, content 82, title 0, part 0
+    head 1: kept 0, page moved 0,0, focus true on button at 9.8..599.8 of 600 in view, content 82, title 0, part 0
+    alone 1: kept 0, page moved 0,0, focus true on button at 9.8..599.8 of 600 in view, content 82, title 0, part 0
+    base 2: kept 0, page moved 0,0, focus true on button at 9.8..599.8 of 600 in view, content 82, title 0, part 0
+    head 2: kept 0, page moved 0,0, focus true on button at 9.8..599.8 of 600 in view, content 82, title 0, part 0
+    alone 2: kept 0, page moved 0,0, focus true on button at 9.8..599.8 of 600 in view, content 82, title 0, part 0
+    base 3: kept 0, page moved 0,0, focus true on button at 9.8..599.8 of 600 in view, content 82, title 0, part 0
+    head 3: kept 0, page moved 0,0, focus true on button at 9.8..599.8 of 600 in view, content 82, title 0, part 0
+    alone 3: kept 0, page moved 0,0, focus true on button at 9.8..599.8 of 600 in view, content 82, title 0, part 0
+
+# recheck-3-second-opening, 24 cases, three openings for each way
+mx-bottom-sheet | again, a real <h2>, a <textarea> of 700px above the view
+  alone: same or more, head: as much as the base, or more
+    base 1: kept 1000, page moved 0,0, focus true on textarea at -2.2..703.8 of 300 NOT WHOLLY IN VIEW, content 70, title 0, part 0
+    head 1: kept 1000, page moved 0,0, focus true on textarea at -406.2..299.8 of 300 NOT WHOLLY IN VIEW, content 474, title 0, part 0
+    alone 1: kept 1000, page moved 0,0, focus true on textarea at -203.2..502.8 of 300 NOT WHOLLY IN VIEW, content 271, title 0, part 0
+    base 2: kept 1000, page moved 0,0, focus true on textarea at -3.2..702.8 of 300 NOT WHOLLY IN VIEW, content 71, title 0, part 0
+    head 2: kept 1000, page moved 0,0, focus true on textarea at -406.2..299.8 of 300 NOT WHOLLY IN VIEW, content 474, title 0, part 0
+    alone 2: kept 1000, page moved 0,0, focus true on textarea at -203.2..502.8 of 300 NOT WHOLLY IN VIEW, content 271, title 0, part 0
+    base 3: kept 1000, page moved 0,0, focus true on textarea at -2.2..703.8 of 300 NOT WHOLLY IN VIEW, content 70, title 0, part 0
+    head 3: kept 1000, page moved 0,0, focus true on textarea at -406.2..299.8 of 300 NOT WHOLLY IN VIEW, content 474, title 0, part 0
+    alone 3: kept 1000, page moved 0,0, focus true on textarea at -203.2..502.8 of 300 NOT WHOLLY IN VIEW, content 271, title 0, part 0
+mx-side-sheet | again, a real <h2>, a <textarea> of 700px above the view
+  alone: same or more, head: as much as the base, or more
+    base 1: kept 1000, page moved 0,0, focus true on textarea at -2.2..703.8 of 600 NOT WHOLLY IN VIEW, content 94, title 0, part 0
+    head 1: kept 1000, page moved 0,0, focus true on textarea at -106.2..599.8 of 600 NOT WHOLLY IN VIEW, content 198, title 0, part 0
+    alone 1: kept 1000, page moved 0,0, focus true on textarea at -53.2..652.8 of 600 NOT WHOLLY IN VIEW, content 145, title 0, part 0
+    base 2: kept 1000, page moved 0,0, focus true on textarea at -2.2..703.8 of 600 NOT WHOLLY IN VIEW, content 94, title 0, part 0
+    head 2: kept 1000, page moved 0,0, focus true on textarea at -106.2..599.8 of 600 NOT WHOLLY IN VIEW, content 198, title 0, part 0
+    alone 2: kept 1000, page moved 0,0, focus true on textarea at -53.2..652.8 of 600 NOT WHOLLY IN VIEW, content 145, title 0, part 0
+    base 3: kept 1000, page moved 0,0, focus true on textarea at -2.2..703.8 of 600 NOT WHOLLY IN VIEW, content 94, title 0, part 0
+    head 3: kept 1000, page moved 0,0, focus true on textarea at -106.2..599.8 of 600 NOT WHOLLY IN VIEW, content 198, title 0, part 0
+    alone 3: kept 1000, page moved 0,0, focus true on textarea at -53.2..652.8 of 600 NOT WHOLLY IN VIEW, content 145, title 0, part 0
+mx-bottom-sheet | again, a real <h2>, a contenteditable of 700px above the view
+  alone: LESS in 3 of 3, head: LESS THAN THE BASE in 3 of 3
+    base 1: kept 1000, page moved 0,0, focus true on div at 67.8..767.8 of 300 NOT WHOLLY IN VIEW, content 0, title 28, part 0
+    head 1: kept 1000, page moved 0,0, focus true on div at -400.2..299.8 of 300 NOT WHOLLY IN VIEW, content 468, title 0, part 0
+    alone 1: kept 1000, page moved 0,0, focus true on div at -200.2..499.8 of 300 NOT WHOLLY IN VIEW, content 268, title 0, part 0
+    base 2: kept 1000, page moved 0,0, focus true on div at 67.8..767.8 of 300 NOT WHOLLY IN VIEW, content 0, title 28, part 0
+    head 2: kept 1000, page moved 0,0, focus true on div at -400.2..299.8 of 300 NOT WHOLLY IN VIEW, content 468, title 0, part 0
+    alone 2: kept 1000, page moved 0,0, focus true on div at -200.2..499.8 of 300 NOT WHOLLY IN VIEW, content 268, title 0, part 0
+    base 3: kept 1000, page moved 0,0, focus true on div at 67.8..767.8 of 300 NOT WHOLLY IN VIEW, content 0, title 28, part 0
+    head 3: kept 1000, page moved 0,0, focus true on div at -400.2..299.8 of 300 NOT WHOLLY IN VIEW, content 468, title 0, part 0
+    alone 3: kept 1000, page moved 0,0, focus true on div at -200.2..499.8 of 300 NOT WHOLLY IN VIEW, content 268, title 0, part 0
+mx-side-sheet | again, a real <h2>, a contenteditable of 700px above the view
+  alone: LESS in 3 of 3, head: LESS THAN THE BASE in 3 of 3
+    base 1: kept 1000, page moved 0,0, focus true on div at 91.8..791.8 of 600 NOT WHOLLY IN VIEW, content 0, title 28, part 0
+    head 1: kept 1000, page moved 0,0, focus true on div at -100.2..599.8 of 600 NOT WHOLLY IN VIEW, content 192, title 0, part 0
+    alone 1: kept 1000, page moved 0,0, focus true on div at -50.2..649.8 of 600 NOT WHOLLY IN VIEW, content 142, title 0, part 0
+    base 2: kept 1000, page moved 0,0, focus true on div at 91.8..791.8 of 600 NOT WHOLLY IN VIEW, content 0, title 28, part 0
+    head 2: kept 1000, page moved 0,0, focus true on div at -100.2..599.8 of 600 NOT WHOLLY IN VIEW, content 192, title 0, part 0
+    alone 2: kept 1000, page moved 0,0, focus true on div at -50.2..649.8 of 600 NOT WHOLLY IN VIEW, content 142, title 0, part 0
+    base 3: kept 1000, page moved 0,0, focus true on div at 91.8..791.8 of 600 NOT WHOLLY IN VIEW, content 0, title 28, part 0
+    head 3: kept 1000, page moved 0,0, focus true on div at -100.2..599.8 of 600 NOT WHOLLY IN VIEW, content 192, title 0, part 0
+    alone 3: kept 1000, page moved 0,0, focus true on div at -50.2..649.8 of 600 NOT WHOLLY IN VIEW, content 142, title 0, part 0
+mx-bottom-sheet | again, a real <h2>, an mx-multiline-text-field with 40 lines above the view
+  alone: same or more, head: as much as the base, or more
+    base 1: kept 1300, page moved 0,0, focus true on textarea at -932.2..27.8 of 300 NOT WHOLLY IN VIEW, content 1016, title 0, part 0
+    head 1: kept 1300, page moved 0,0, focus true on textarea at -660.2..299.8 of 300 NOT WHOLLY IN VIEW, content 744, title 0, part 0
+    alone 1: kept 1300, page moved 0,0, focus true on textarea at -330.2..629.8 of 300 NOT WHOLLY IN VIEW, content 414, title 0, part 0
+    base 2: kept 1300, page moved 0,0, focus true on textarea at -932.2..27.8 of 300 NOT WHOLLY IN VIEW, content 1016, title 0, part 0
+    head 2: kept 1300, page moved 0,0, focus true on textarea at -660.2..299.8 of 300 NOT WHOLLY IN VIEW, content 744, title 0, part 0
+    alone 2: kept 1300, page moved 0,0, focus true on textarea at -330.2..629.8 of 300 NOT WHOLLY IN VIEW, content 414, title 0, part 0
+    base 3: kept 1300, page moved 0,0, focus true on textarea at -932.2..27.8 of 300 NOT WHOLLY IN VIEW, content 1016, title 0, part 0
+    head 3: kept 1300, page moved 0,0, focus true on textarea at -660.2..299.8 of 300 NOT WHOLLY IN VIEW, content 744, title 0, part 0
+    alone 3: kept 1300, page moved 0,0, focus true on textarea at -330.2..629.8 of 300 NOT WHOLLY IN VIEW, content 414, title 0, part 0
+mx-side-sheet | again, a real <h2>, an mx-multiline-text-field with 40 lines above the view
+  alone: same or more, head: as much as the base, or more
+    base 1: kept 1300, page moved 0,0, focus true on textarea at -357.2..602.8 of 600 NOT WHOLLY IN VIEW, content 465, title 0, part 0
+    head 1: kept 1300, page moved 0,0, focus true on textarea at -360.2..599.8 of 600 NOT WHOLLY IN VIEW, content 468, title 0, part 0
+    alone 1: kept 1300, page moved 0,0, focus true on textarea at -180.2..779.8 of 600 NOT WHOLLY IN VIEW, content 288, title 0, part 0
+    base 2: kept 1300, page moved 0,0, focus true on textarea at -357.2..602.8 of 600 NOT WHOLLY IN VIEW, content 465, title 0, part 0
+    head 2: kept 1300, page moved 0,0, focus true on textarea at -360.2..599.8 of 600 NOT WHOLLY IN VIEW, content 468, title 0, part 0
+    alone 2: kept 1300, page moved 0,0, focus true on textarea at -180.2..779.8 of 600 NOT WHOLLY IN VIEW, content 288, title 0, part 0
+    base 3: kept 1300, page moved 0,0, focus true on textarea at -932.2..27.8 of 600 NOT WHOLLY IN VIEW, content 1040, title 0, part 0
+    head 3: kept 1300, page moved 0,0, focus true on textarea at -360.2..599.8 of 600 NOT WHOLLY IN VIEW, content 468, title 0, part 0
+    alone 3: kept 1300, page moved 0,0, focus true on textarea at -180.2..779.8 of 600 NOT WHOLLY IN VIEW, content 288, title 0, part 0
+mx-bottom-sheet | again, a real <h2>, text of 700px that takes focus above the view
+  alone: same or more, head: as much as the base, or more
+    base 1: kept 1000, page moved 0,0, focus true on div at -200.2..499.8 of 300 NOT WHOLLY IN VIEW, content 268, title 0, part 0
+    head 1: kept 1000, page moved 0,0, focus true on div at -400.2..299.8 of 300 NOT WHOLLY IN VIEW, content 468, title 0, part 0
+    alone 1: kept 1000, page moved 0,0, focus true on div at -200.2..499.8 of 300 NOT WHOLLY IN VIEW, content 268, title 0, part 0
+    base 2: kept 1000, page moved 0,0, focus true on div at -200.2..499.8 of 300 NOT WHOLLY IN VIEW, content 268, title 0, part 0
+    head 2: kept 1000, page moved 0,0, focus true on div at -400.2..299.8 of 300 NOT WHOLLY IN VIEW, content 468, title 0, part 0
+    alone 2: kept 1000, page moved 0,0, focus true on div at -200.2..499.8 of 300 NOT WHOLLY IN VIEW, content 268, title 0, part 0
+    base 3: kept 1000, page moved 0,0, focus true on div at -200.2..499.8 of 300 NOT WHOLLY IN VIEW, content 268, title 0, part 0
+    head 3: kept 1000, page moved 0,0, focus true on div at -400.2..299.8 of 300 NOT WHOLLY IN VIEW, content 468, title 0, part 0
+    alone 3: kept 1000, page moved 0,0, focus true on div at -200.2..499.8 of 300 NOT WHOLLY IN VIEW, content 268, title 0, part 0
+mx-side-sheet | again, a real <h2>, text of 700px that takes focus above the view
+  alone: same or more, head: as much as the base, or more
+    base 1: kept 1000, page moved 0,0, focus true on div at -50.2..649.8 of 600 NOT WHOLLY IN VIEW, content 142, title 0, part 0
+    head 1: kept 1000, page moved 0,0, focus true on div at -100.2..599.8 of 600 NOT WHOLLY IN VIEW, content 192, title 0, part 0
+    alone 1: kept 1000, page moved 0,0, focus true on div at -50.2..649.8 of 600 NOT WHOLLY IN VIEW, content 142, title 0, part 0
+    base 2: kept 1000, page moved 0,0, focus true on div at -50.2..649.8 of 600 NOT WHOLLY IN VIEW, content 142, title 0, part 0
+    head 2: kept 1000, page moved 0,0, focus true on div at -100.2..599.8 of 600 NOT WHOLLY IN VIEW, content 192, title 0, part 0
+    alone 2: kept 1000, page moved 0,0, focus true on div at -50.2..649.8 of 600 NOT WHOLLY IN VIEW, content 142, title 0, part 0
+    base 3: kept 1000, page moved 0,0, focus true on div at -50.2..649.8 of 600 NOT WHOLLY IN VIEW, content 142, title 0, part 0
+    head 3: kept 1000, page moved 0,0, focus true on div at -100.2..599.8 of 600 NOT WHOLLY IN VIEW, content 192, title 0, part 0
+    alone 3: kept 1000, page moved 0,0, focus true on div at -50.2..649.8 of 600 NOT WHOLLY IN VIEW, content 142, title 0, part 0
+mx-bottom-sheet | a <textarea> of 700px right below the view
+  alone: LESS in 1 of 3, head: LESS THAN THE BASE in 1 of 3
+    base 1: kept 0, page moved 0,0, focus true on textarea at 276..982 of 300 NOT WHOLLY IN VIEW, content 26, title 74, part 22
+    head 1: kept 0, page moved 0,0, focus true on textarea at 0..706 of 300 NOT WHOLLY IN VIEW, content 302, title 0, part 0
+    alone 1: kept 0, page moved 0,0, focus true on textarea at -203..503 of 300 NOT WHOLLY IN VIEW, content 505, title 0, part 0
+    base 2: kept 0, page moved 0,0, focus true on textarea at -2..704 of 300 NOT WHOLLY IN VIEW, content 304, title 0, part 0
+    head 2: kept 0, page moved 0,0, focus true on textarea at 0..706 of 300 NOT WHOLLY IN VIEW, content 302, title 0, part 0
+    alone 2: kept 0, page moved 0,0, focus true on textarea at -203..503 of 300 NOT WHOLLY IN VIEW, content 505, title 0, part 0
+    base 3: kept 0, page moved 0,0, focus true on textarea at -2..704 of 300 NOT WHOLLY IN VIEW, content 304, title 0, part 0
+    head 3: kept 0, page moved 0,0, focus true on textarea at 0..706 of 300 NOT WHOLLY IN VIEW, content 302, title 0, part 0
+    alone 3: kept 0, page moved 0,0, focus true on textarea at -203..503 of 300 NOT WHOLLY IN VIEW, content 505, title 0, part 0
+mx-side-sheet | a <textarea> of 700px right below the view
+  alone: LESS in 3 of 3, head: LESS THAN THE BASE in 3 of 3
+    base 1: kept 0, page moved 0,0, focus true on textarea at 577..1283 of 600 NOT WHOLLY IN VIEW, content 49, title 75, part 22
+    head 1: kept 0, page moved 0,0, focus true on textarea at 0..706 of 600 NOT WHOLLY IN VIEW, content 626, title 0, part 0
+    alone 1: kept 0, page moved 0,0, focus true on textarea at -53..653 of 600 NOT WHOLLY IN VIEW, content 679, title 0, part 0
+    base 2: kept 0, page moved 0,0, focus true on textarea at 577..1283 of 600 NOT WHOLLY IN VIEW, content 49, title 75, part 22
+    head 2: kept 0, page moved 0,0, focus true on textarea at 0..706 of 600 NOT WHOLLY IN VIEW, content 626, title 0, part 0
+    alone 2: kept 0, page moved 0,0, focus true on textarea at -53..653 of 600 NOT WHOLLY IN VIEW, content 679, title 0, part 0
+    base 3: kept 0, page moved 0,0, focus true on textarea at 577..1283 of 600 NOT WHOLLY IN VIEW, content 49, title 75, part 22
+    head 3: kept 0, page moved 0,0, focus true on textarea at 0..706 of 600 NOT WHOLLY IN VIEW, content 626, title 0, part 0
+    alone 3: kept 0, page moved 0,0, focus true on textarea at -53..653 of 600 NOT WHOLLY IN VIEW, content 679, title 0, part 0
+mx-bottom-sheet | an mx-multiline-text-field with 40 lines far below
+  alone: same or more, head: as much as the base, or more
+    base 1: kept 0, page moved 0,0, focus true on textarea at -657..303 of 300 NOT WHOLLY IN VIEW, content 1995, title 0, part 0
+    head 1: kept 0, page moved 0,0, focus true on textarea at 0..960 of 300 NOT WHOLLY IN VIEW, content 1338, title 0, part 0
+    alone 1: kept 0, page moved 0,0, focus true on textarea at -330..630 of 300 NOT WHOLLY IN VIEW, content 1668, title 0, part 0
+    base 2: kept 0, page moved 0,0, focus true on textarea at -657..303 of 300 NOT WHOLLY IN VIEW, content 1995, title 0, part 0
+    head 2: kept 0, page moved 0,0, focus true on textarea at 0..960 of 300 NOT WHOLLY IN VIEW, content 1338, title 0, part 0
+    alone 2: kept 0, page moved 0,0, focus true on textarea at -330..630 of 300 NOT WHOLLY IN VIEW, content 1668, title 0, part 0
+    base 3: kept 0, page moved 0,0, focus true on textarea at -658..302 of 300 NOT WHOLLY IN VIEW, content 1996, title 0, part 0
+    head 3: kept 0, page moved 0,0, focus true on textarea at 0..960 of 300 NOT WHOLLY IN VIEW, content 1338, title 0, part 0
+    alone 3: kept 0, page moved 0,0, focus true on textarea at -330..630 of 300 NOT WHOLLY IN VIEW, content 1668, title 0, part 0
+mx-side-sheet | an mx-multiline-text-field with 40 lines far below
+  alone: same or more, head: as much as the base, or more
+    base 1: kept 0, page moved 0,0, focus true on textarea at -357..603 of 600 NOT WHOLLY IN VIEW, content 1719, title 0, part 0
+    head 1: kept 0, page moved 0,0, focus true on textarea at 0..960 of 600 NOT WHOLLY IN VIEW, content 1362, title 0, part 0
+    alone 1: kept 0, page moved 0,0, focus true on textarea at -180..780 of 600 NOT WHOLLY IN VIEW, content 1542, title 0, part 0
+    base 2: kept 0, page moved 0,0, focus true on textarea at -357..603 of 600 NOT WHOLLY IN VIEW, content 1719, title 0, part 0
+    head 2: kept 0, page moved 0,0, focus true on textarea at 0..960 of 600 NOT WHOLLY IN VIEW, content 1362, title 0, part 0
+    alone 2: kept 0, page moved 0,0, focus true on textarea at -180..780 of 600 NOT WHOLLY IN VIEW, content 1542, title 0, part 0
+    base 3: kept 0, page moved 0,0, focus true on textarea at -357..603 of 600 NOT WHOLLY IN VIEW, content 1719, title 0, part 0
+    head 3: kept 0, page moved 0,0, focus true on textarea at 0..960 of 600 NOT WHOLLY IN VIEW, content 1362, title 0, part 0
+    alone 3: kept 0, page moved 0,0, focus true on textarea at -180..780 of 600 NOT WHOLLY IN VIEW, content 1542, title 0, part 0
+mx-bottom-sheet | again, a <button> cut off by 1px at the upper edge
+  alone: same or more, head: as much as the base, or more
+    base 1: kept 101, page moved 0,0, focus true on button at 0..30 of 300 in view, content 100, title 0, part 0
+    head 1: kept 101, page moved 0,0, focus true on button at 0..30 of 300 in view, content 100, title 0, part 0
+    alone 1: kept 101, page moved 0,0, focus true on button at 0..30 of 300 in view, content 100, title 0, part 0
+    base 2: kept 101, page moved 0,0, focus true on button at 0..30 of 300 in view, content 100, title 0, part 0
+    head 2: kept 101, page moved 0,0, focus true on button at 0..30 of 300 in view, content 100, title 0, part 0
+    alone 2: kept 101, page moved 0,0, focus true on button at 0..30 of 300 in view, content 100, title 0, part 0
+    base 3: kept 101, page moved 0,0, focus true on button at 0..30 of 300 in view, content 100, title 0, part 0
+    head 3: kept 101, page moved 0,0, focus true on button at 0..30 of 300 in view, content 100, title 0, part 0
+    alone 3: kept 101, page moved 0,0, focus true on button at 0..30 of 300 in view, content 100, title 0, part 0
+mx-side-sheet | again, a <button> cut off by 1px at the upper edge
+  alone: same or more, head: as much as the base, or more
+    base 1: kept 125, page moved 0,0, focus true on button at 0..30 of 600 in view, content 124, title 0, part 0
+    head 1: kept 125, page moved 0,0, focus true on button at 0..30 of 600 in view, content 124, title 0, part 0
+    alone 1: kept 125, page moved 0,0, focus true on button at 0..30 of 600 in view, content 124, title 0, part 0
+    base 2: kept 125, page moved 0,0, focus true on button at 0..30 of 600 in view, content 124, title 0, part 0
+    head 2: kept 125, page moved 0,0, focus true on button at 0..30 of 600 in view, content 124, title 0, part 0
+    alone 2: kept 125, page moved 0,0, focus true on button at 0..30 of 600 in view, content 124, title 0, part 0
+    base 3: kept 125, page moved 0,0, focus true on button at 0..30 of 600 in view, content 124, title 0, part 0
+    head 3: kept 125, page moved 0,0, focus true on button at 0..30 of 600 in view, content 124, title 0, part 0
+    alone 3: kept 125, page moved 0,0, focus true on button at 0..30 of 600 in view, content 124, title 0, part 0
+mx-bottom-sheet | again, a <button> cut off by 15px at the upper edge
+  alone: same or more, head: as much as the base, or more
+    base 1: kept 115, page moved 0,0, focus true on button at 0..30 of 300 in view, content 100, title 0, part 0
+    head 1: kept 115, page moved 0,0, focus true on button at 0..30 of 300 in view, content 100, title 0, part 0
+    alone 1: kept 115, page moved 0,0, focus true on button at 0..30 of 300 in view, content 100, title 0, part 0
+    base 2: kept 115, page moved 0,0, focus true on button at 0..30 of 300 in view, content 100, title 0, part 0
+    head 2: kept 115, page moved 0,0, focus true on button at 0..30 of 300 in view, content 100, title 0, part 0
+    alone 2: kept 115, page moved 0,0, focus true on button at 0..30 of 300 in view, content 100, title 0, part 0
+    base 3: kept 115, page moved 0,0, focus true on button at 0..30 of 300 in view, content 100, title 0, part 0
+    head 3: kept 115, page moved 0,0, focus true on button at 0..30 of 300 in view, content 100, title 0, part 0
+    alone 3: kept 115, page moved 0,0, focus true on button at 0..30 of 300 in view, content 100, title 0, part 0
+mx-side-sheet | again, a <button> cut off by 15px at the upper edge
+  alone: same or more, head: as much as the base, or more
+    base 1: kept 139, page moved 0,0, focus true on button at 0..30 of 600 in view, content 124, title 0, part 0
+    head 1: kept 139, page moved 0,0, focus true on button at 0..30 of 600 in view, content 124, title 0, part 0
+    alone 1: kept 139, page moved 0,0, focus true on button at 0..30 of 600 in view, content 124, title 0, part 0
+    base 2: kept 139, page moved 0,0, focus true on button at 0..30 of 600 in view, content 124, title 0, part 0
+    head 2: kept 139, page moved 0,0, focus true on button at 0..30 of 600 in view, content 124, title 0, part 0
+    alone 2: kept 139, page moved 0,0, focus true on button at 0..30 of 600 in view, content 124, title 0, part 0
+    base 3: kept 139, page moved 0,0, focus true on button at 0..30 of 600 in view, content 124, title 0, part 0
+    head 3: kept 139, page moved 0,0, focus true on button at 0..30 of 600 in view, content 124, title 0, part 0
+    alone 3: kept 139, page moved 0,0, focus true on button at 0..30 of 600 in view, content 124, title 0, part 0
+mx-bottom-sheet | again, a <button> cut off by 29px at the upper edge
+  alone: same or more, head: as much as the base, or more
+    base 1: kept 129, page moved 0,0, focus true on button at 0..30 of 300 in view, content 100, title 0, part 0
+    head 1: kept 129, page moved 0,0, focus true on button at 0..30 of 300 in view, content 100, title 0, part 0
+    alone 1: kept 129, page moved 0,0, focus true on button at 0..30 of 300 in view, content 100, title 0, part 0
+    base 2: kept 129, page moved 0,0, focus true on button at 0..30 of 300 in view, content 100, title 0, part 0
+    head 2: kept 129, page moved 0,0, focus true on button at 0..30 of 300 in view, content 100, title 0, part 0
+    alone 2: kept 129, page moved 0,0, focus true on button at 0..30 of 300 in view, content 100, title 0, part 0
+    base 3: kept 129, page moved 0,0, focus true on button at 0..30 of 300 in view, content 100, title 0, part 0
+    head 3: kept 129, page moved 0,0, focus true on button at 0..30 of 300 in view, content 100, title 0, part 0
+    alone 3: kept 129, page moved 0,0, focus true on button at 0..30 of 300 in view, content 100, title 0, part 0
+mx-side-sheet | again, a <button> cut off by 29px at the upper edge
+  alone: same or more, head: as much as the base, or more
+    base 1: kept 153, page moved 0,0, focus true on button at 0..30 of 600 in view, content 124, title 0, part 0
+    head 1: kept 153, page moved 0,0, focus true on button at 0..30 of 600 in view, content 124, title 0, part 0
+    alone 1: kept 153, page moved 0,0, focus true on button at 0..30 of 600 in view, content 124, title 0, part 0
+    base 2: kept 153, page moved 0,0, focus true on button at 0..30 of 600 in view, content 124, title 0, part 0
+    head 2: kept 153, page moved 0,0, focus true on button at 0..30 of 600 in view, content 124, title 0, part 0
+    alone 2: kept 153, page moved 0,0, focus true on button at 0..30 of 600 in view, content 124, title 0, part 0
+    base 3: kept 153, page moved 0,0, focus true on button at 0..30 of 600 in view, content 124, title 0, part 0
+    head 3: kept 153, page moved 0,0, focus true on button at 0..30 of 600 in view, content 124, title 0, part 0
+    alone 3: kept 153, page moved 0,0, focus true on button at 0..30 of 600 in view, content 124, title 0, part 0
+mx-bottom-sheet | again, an mx-button cut off by 10px at the upper edge
+  alone: same or more, head: as much as the base, or more
+    base 1: kept 110, page moved 0,0, focus false on dialog at 0..300 of 300 in view, content 110, title 0, part 0
+    head 1: kept 110, page moved 0,0, focus false on dialog at 0..300 of 300 in view, content 110, title 0, part 0
+    alone 1: kept 110, page moved 0,0, focus false on dialog at 0..300 of 300 in view, content 110, title 0, part 0
+    base 2: kept 110, page moved 0,0, focus false on dialog at 0..300 of 300 in view, content 110, title 0, part 0
+    head 2: kept 110, page moved 0,0, focus false on dialog at 0..300 of 300 in view, content 110, title 0, part 0
+    alone 2: kept 110, page moved 0,0, focus false on dialog at 0..300 of 300 in view, content 110, title 0, part 0
+    base 3: kept 110, page moved 0,0, focus false on dialog at 0..300 of 300 in view, content 110, title 0, part 0
+    head 3: kept 110, page moved 0,0, focus false on dialog at 0..300 of 300 in view, content 110, title 0, part 0
+    alone 3: kept 110, page moved 0,0, focus false on dialog at 0..300 of 300 in view, content 110, title 0, part 0
+mx-side-sheet | again, an mx-button cut off by 10px at the upper edge
+  alone: same or more, head: as much as the base, or more
+    base 1: kept 134, page moved 0,0, focus false on dialog at 0..600 of 600 in view, content 134, title 0, part 0
+    head 1: kept 134, page moved 0,0, focus false on dialog at 0..600 of 600 in view, content 134, title 0, part 0
+    alone 1: kept 134, page moved 0,0, focus false on dialog at 0..600 of 600 in view, content 134, title 0, part 0
+    base 2: kept 134, page moved 0,0, focus false on dialog at 0..600 of 600 in view, content 134, title 0, part 0
+    head 2: kept 134, page moved 0,0, focus false on dialog at 0..600 of 600 in view, content 134, title 0, part 0
+    alone 2: kept 134, page moved 0,0, focus false on dialog at 0..600 of 600 in view, content 134, title 0, part 0
+    base 3: kept 134, page moved 0,0, focus false on dialog at 0..600 of 600 in view, content 134, title 0, part 0
+    head 3: kept 134, page moved 0,0, focus false on dialog at 0..600 of 600 in view, content 134, title 0, part 0
+    alone 3: kept 134, page moved 0,0, focus false on dialog at 0..600 of 600 in view, content 134, title 0, part 0
+mx-bottom-sheet | again, an mx-text-field whose <input> is cut off by 10px at the upper edge
+  alone: same or more, head: as much as the base, or more
+    base 1: kept 93, page moved 0,0, focus true on input at -1.2..22.8 of 300 NOT WHOLLY IN VIEW, content 85, title 0, part 0
+    head 1: kept 93, page moved 0,0, focus true on input at -0.2..23.8 of 300 in view, content 84, title 0, part 0
+    alone 1: kept 93, page moved 0,0, focus true on input at -2.2..21.8 of 300 NOT WHOLLY IN VIEW, content 86, title 0, part 0
+    base 2: kept 93, page moved 0,0, focus true on input at -2.2..21.8 of 300 NOT WHOLLY IN VIEW, content 86, title 0, part 0
+    head 2: kept 93, page moved 0,0, focus true on input at -0.2..23.8 of 300 in view, content 84, title 0, part 0
+    alone 2: kept 93, page moved 0,0, focus true on input at -2.2..21.8 of 300 NOT WHOLLY IN VIEW, content 86, title 0, part 0
+    base 3: kept 93, page moved 0,0, focus true on input at -2.2..21.8 of 300 NOT WHOLLY IN VIEW, content 86, title 0, part 0
+    head 3: kept 93, page moved 0,0, focus true on input at -0.2..23.8 of 300 in view, content 84, title 0, part 0
+    alone 3: kept 93, page moved 0,0, focus true on input at -2.2..21.8 of 300 NOT WHOLLY IN VIEW, content 86, title 0, part 0
+mx-side-sheet | again, an mx-text-field whose <input> is cut off by 10px at the upper edge
+  alone: same or more, head: as much as the base, or more
+    base 1: kept 117, page moved 0,0, focus true on input at -2.2..21.8 of 600 NOT WHOLLY IN VIEW, content 110, title 0, part 0
+    head 1: kept 117, page moved 0,0, focus true on input at -0.2..23.8 of 600 in view, content 108, title 0, part 0
+    alone 1: kept 117, page moved 0,0, focus true on input at -9.2..14.8 of 600 NOT WHOLLY IN VIEW, content 117, title 0, part 0
+    base 2: kept 117, page moved 0,0, focus true on input at -2.2..21.8 of 600 NOT WHOLLY IN VIEW, content 110, title 0, part 0
+    head 2: kept 117, page moved 0,0, focus true on input at -0.2..23.8 of 600 in view, content 108, title 0, part 0
+    alone 2: kept 117, page moved 0,0, focus true on input at -2.2..21.8 of 600 NOT WHOLLY IN VIEW, content 110, title 0, part 0
+    base 3: kept 117, page moved 0,0, focus true on input at -2.2..21.8 of 600 NOT WHOLLY IN VIEW, content 110, title 0, part 0
+    head 3: kept 117, page moved 0,0, focus true on input at -0.2..23.8 of 600 in view, content 108, title 0, part 0
+    alone 3: kept 117, page moved 0,0, focus true on input at -2.2..21.8 of 600 NOT WHOLLY IN VIEW, content 110, title 0, part 0
+mx-bottom-sheet | again, a part heading and a <button> cut off by 15px at the upper edge
+  alone: same or more, head: as much as the base, or more
+    base 1: kept 737, page moved 0,0, focus true on button at 0..30 of 300 in view, content 722, title 0, part 0
+    head 1: kept 737, page moved 0,0, focus true on button at 0..30 of 300 in view, content 722, title 0, part 0
+    alone 1: kept 737, page moved 0,0, focus true on button at 0..30 of 300 in view, content 722, title 0, part 0
+    base 2: kept 737, page moved 0,0, focus true on button at 0..30 of 300 in view, content 722, title 0, part 0
+    head 2: kept 737, page moved 0,0, focus true on button at 0..30 of 300 in view, content 722, title 0, part 0
+    alone 2: kept 737, page moved 0,0, focus true on button at 0..30 of 300 in view, content 722, title 0, part 0
+    base 3: kept 737, page moved 0,0, focus true on button at -2..28 of 300 NOT WHOLLY IN VIEW, content 724, title 0, part 0
+    head 3: kept 737, page moved 0,0, focus true on button at 0..30 of 300 in view, content 722, title 0, part 0
+    alone 3: kept 737, page moved 0,0, focus true on button at 0..30 of 300 in view, content 722, title 0, part 0
+mx-side-sheet | again, a part heading and a <button> cut off by 15px at the upper edge
+  alone: same or more, head: as much as the base, or more
+    base 1: kept 761, page moved 0,0, focus true on button at 0..30 of 600 in view, content 746, title 0, part 0
+    head 1: kept 761, page moved 0,0, focus true on button at 0..30 of 600 in view, content 746, title 0, part 0
+    alone 1: kept 761, page moved 0,0, focus true on button at 0..30 of 600 in view, content 746, title 0, part 0
+    base 2: kept 761, page moved 0,0, focus true on button at 0..30 of 600 in view, content 746, title 0, part 0
+    head 2: kept 761, page moved 0,0, focus true on button at 0..30 of 600 in view, content 746, title 0, part 0
+    alone 2: kept 761, page moved 0,0, focus true on button at 0..30 of 600 in view, content 746, title 0, part 0
+    base 3: kept 761, page moved 0,0, focus true on button at 0..30 of 600 in view, content 746, title 0, part 0
+    head 3: kept 761, page moved 0,0, focus true on button at 0..30 of 600 in view, content 746, title 0, part 0
+    alone 3: kept 761, page moved 0,0, focus true on button at 0..30 of 600 in view, content 746, title 0, part 0
+
+# recheck-2-title, 68 cases, one opening for each way
+mx-bottom-sheet | again, scrolled by 60px, a title of 100px and the control below it, in view
+  alone: same or more, head: same or more title
+    start: page 0,0, focus true on button at 40..70 of 300 in view, content 0,60, title 40 of 100
+    base: page 0,0, focus true on button at 40..70 of 300 in view, content 0,60, title 40 of 100
+    head: page 0,0, focus true on button at 40..70 of 300 in view, content 0,60, title 40 of 100
+    alone: page 0,0, focus true on button at 40..70 of 300 in view, content 0,60, title 40 of 100
+mx-side-sheet | again, scrolled by 60px, a title of 100px and the control below it, in view
+  alone: same or more, head: same or more title
+    start: page 0,0, focus true on button at 64..94 of 600 in view, content 0,60, title 64 of 100
+    base: page 0,0, focus true on button at 64..94 of 600 in view, content 0,60, title 64 of 100
+    head: page 0,0, focus true on button at 64..94 of 600 in view, content 0,60, title 64 of 100
+    alone: page 0,0, focus true on button at 64..94 of 600 in view, content 0,60, title 64 of 100
+mx-bottom-sheet | again, scrolled by 60px, a tall element with the control at its top, in view
+  alone: same or more, head: same or more title
+    start: page 0,0, focus true on button at 40..70 of 300 in view, content 0,60, title 40 of 100
+    base: page 0,0, focus true on button at 40..70 of 300 in view, content 0,60, title 40 of 100
+    head: page 0,0, focus true on button at 40..70 of 300 in view, content 0,60, title 40 of 100
+    alone: page 0,0, focus true on button at 40..70 of 300 in view, content 0,60, title 40 of 100
+mx-side-sheet | again, scrolled by 60px, a tall element with the control at its top, in view
+  alone: same or more, head: same or more title
+    start: page 0,0, focus true on button at 64..94 of 600 in view, content 0,60, title 64 of 100
+    base: page 0,0, focus true on button at 64..94 of 600 in view, content 0,60, title 64 of 100
+    head: page 0,0, focus true on button at 64..94 of 600 in view, content 0,60, title 64 of 100
+    alone: page 0,0, focus true on button at 64..94 of 600 in view, content 0,60, title 64 of 100
+mx-bottom-sheet | again, scrolled by 700px, a title of 100px and a <button> below it, out of view
+  alone: same or more, head: same or more title
+    start: page 0,0, focus true on button at 100..130 of 300 in view, content 0,0, title 100 of 100
+    base: page 0,0, focus true on button at 100..130 of 300 in view, content 0,0, title 100 of 100
+    head: page 0,0, focus true on button at 100..130 of 300 in view, content 0,0, title 100 of 100
+    alone: page 0,0, focus true on button at 100..130 of 300 in view, content 0,0, title 100 of 100
+mx-side-sheet | again, scrolled by 700px, a title of 100px and a <button> below it, out of view
+  alone: same or more, head: same or more title
+    start: page 0,0, focus true on button at 124..154 of 600 in view, content 0,0, title 100 of 100
+    base: page 0,0, focus true on button at 124..154 of 600 in view, content 0,0, title 100 of 100
+    head: page 0,0, focus true on button at 124..154 of 600 in view, content 0,0, title 100 of 100
+    alone: page 0,0, focus true on button at 124..154 of 600 in view, content 0,0, title 100 of 100
+mx-bottom-sheet | again, scrolled by 700px, a title of 100px and an mx-button below it, out of view
+  alone: same or more, head: same or more title
+    start: page 0,0, focus false on dialog at 0..300 of 300 in view, content 0,700, title 0 of 100
+    base: page 0,0, focus false on dialog at 0..300 of 300 in view, content 0,700, title 0 of 100
+    head: page 0,0, focus false on dialog at 0..300 of 300 in view, content 0,700, title 0 of 100
+    alone: page 0,0, focus false on dialog at 0..300 of 300 in view, content 0,700, title 0 of 100
+mx-side-sheet | again, scrolled by 700px, a title of 100px and an mx-button below it, out of view
+  alone: same or more, head: same or more title
+    start: page 0,0, focus false on dialog at 0..600 of 600 in view, content 0,700, title 0 of 100
+    base: page 0,0, focus false on dialog at 0..600 of 600 in view, content 0,700, title 0 of 100
+    head: page 0,0, focus false on dialog at 0..600 of 600 in view, content 0,700, title 0 of 100
+    alone: page 0,0, focus false on dialog at 0..600 of 600 in view, content 0,700, title 0 of 100
+mx-bottom-sheet | again, scrolled by 700px, a real <h2> and an mx-text-field below it, out of view
+  alone: same or more, head: same or more title
+    start: page 0,0, focus true on input at -2.2..21.8 of 300 NOT WHOLLY IN VIEW, content 0,86, title 0 of 28
+    base: page 0,0, focus true on input at -2.2..21.8 of 300 NOT WHOLLY IN VIEW, content 0,86, title 0 of 28
+    head: page 0,0, focus true on input at 83.8..107.8 of 300 in view, content 0,0, title 28 of 28
+    alone: page 0,0, focus true on input at -1.2..22.8 of 300 NOT WHOLLY IN VIEW, content 0,85, title 0 of 28
+mx-side-sheet | again, scrolled by 700px, a real <h2> and an mx-text-field below it, out of view
+  alone: same or more, head: same or more title
+    start: page 0,0, focus true on input at -2.2..21.8 of 600 NOT WHOLLY IN VIEW, content 0,110, title 0 of 28
+    base: page 0,0, focus true on input at -2.2..21.8 of 600 NOT WHOLLY IN VIEW, content 0,110, title 0 of 28
+    head: page 0,0, focus true on input at 107.8..131.8 of 600 in view, content 0,0, title 28 of 28
+    alone: page 0,0, focus true on input at -2.2..21.8 of 600 NOT WHOLLY IN VIEW, content 0,110, title 0 of 28
+mx-bottom-sheet | again, scrolled by 700px, a tall element with the control at its top, out of view
+  alone: same or more, head: same or more title
+    start: page 0,0, focus true on button at 100..130 of 300 in view, content 0,0, title 100 of 100
+    base: page 0,0, focus true on button at 100..130 of 300 in view, content 0,0, title 100 of 100
+    head: page 0,0, focus true on button at 100..130 of 300 in view, content 0,0, title 100 of 100
+    alone: page 0,0, focus true on button at 100..130 of 300 in view, content 0,0, title 100 of 100
+mx-side-sheet | again, scrolled by 700px, a tall element with the control at its top, out of view
+  alone: same or more, head: same or more title
+    start: page 0,0, focus true on button at 124..154 of 600 in view, content 0,0, title 100 of 100
+    base: page 0,0, focus true on button at 124..154 of 600 in view, content 0,0, title 100 of 100
+    head: page 0,0, focus true on button at 124..154 of 600 in view, content 0,0, title 100 of 100
+    alone: page 0,0, focus true on button at 124..154 of 600 in view, content 0,0, title 100 of 100
+mx-bottom-sheet | again, scrolled by 700px, the control at 750px, in view
+  alone: same or more, head: same or more title
+    start: page 0,0, focus true on button at 72..102 of 300 in view, content 0,700, title 0 of 100, part 22
+    base: page 0,0, focus true on button at 72..102 of 300 in view, content 0,700, title 0 of 100, part 22
+    head: page 0,0, focus true on button at 72..102 of 300 in view, content 0,700, title 0 of 100, part 22
+    alone: page 0,0, focus true on button at 72..102 of 300 in view, content 0,700, title 0 of 100, part 22
+mx-side-sheet | again, scrolled by 700px, the control at 750px, in view
+  alone: same or more, head: same or more title
+    start: page 0,0, focus true on button at 96..126 of 600 in view, content 0,700, title 0 of 100, part 22
+    base: page 0,0, focus true on button at 96..126 of 600 in view, content 0,700, title 0 of 100, part 22
+    head: page 0,0, focus true on button at 96..126 of 600 in view, content 0,700, title 0 of 100, part 22
+    alone: page 0,0, focus true on button at 96..126 of 600 in view, content 0,700, title 0 of 100, part 22
+mx-bottom-sheet | the control in view by 0px, in an element that fits
+  alone: same or more, head: same or more title
+    start: page 0,0, focus true on button at 270..300 of 300 in view, content 0,0, title 100 of 100
+    base: page 0,0, focus true on button at 270..300 of 300 in view, content 0,0, title 100 of 100
+    head: page 0,0, focus true on button at 270..300 of 300 in view, content 0,0, title 100 of 100
+    alone: page 0,0, focus true on button at 270..300 of 300 in view, content 0,0, title 100 of 100
+mx-side-sheet | the control in view by 0px, in an element that fits
+  alone: same or more, head: same or more title
+    start: page 0,0, focus true on button at 570..600 of 600 in view, content 0,0, title 100 of 100
+    base: page 0,0, focus true on button at 570..600 of 600 in view, content 0,0, title 100 of 100
+    head: page 0,0, focus true on button at 570..600 of 600 in view, content 0,0, title 100 of 100
+    alone: page 0,0, focus true on button at 570..600 of 600 in view, content 0,0, title 100 of 100
+mx-bottom-sheet | the control cut off by 0.4px, in an element that fits
+  alone: same or more, head: same or more title
+    start: page 0,0, focus true on button at 270.4..300.4 of 300 NOT WHOLLY IN VIEW, content 0,0, title 100 of 100
+    base: page 0,0, focus true on button at 270.4..300.4 of 300 NOT WHOLLY IN VIEW, content 0,0, title 100 of 100
+    head: page 0,0, focus true on button at 270.4..300.4 of 300 NOT WHOLLY IN VIEW, content 0,0, title 100 of 100
+    alone: page 0,0, focus true on button at 270.4..300.4 of 300 NOT WHOLLY IN VIEW, content 0,0, title 100 of 100
+mx-side-sheet | the control cut off by 0.4px, in an element that fits
+  alone: same or more, head: same or more title
+    start: page 0,0, focus true on button at 570.4..600.4 of 600 NOT WHOLLY IN VIEW, content 0,0, title 100 of 100
+    base: page 0,0, focus true on button at 570.4..600.4 of 600 NOT WHOLLY IN VIEW, content 0,0, title 100 of 100
+    head: page 0,0, focus true on button at 570.4..600.4 of 600 NOT WHOLLY IN VIEW, content 0,0, title 100 of 100
+    alone: page 0,0, focus true on button at 570.4..600.4 of 600 NOT WHOLLY IN VIEW, content 0,0, title 100 of 100
+mx-bottom-sheet | the control cut off by 1px, in an element that fits
+  alone: same or more, head: same or more title
+    start: page 0,0, focus true on button at 270..300 of 300 in view, content 0,1, title 99 of 100
+    base: page 0,0, focus true on button at 270..300 of 300 in view, content 0,1, title 99 of 100
+    head: page 0,0, focus true on button at 270..300 of 300 in view, content 0,1, title 99 of 100
+    alone: page 0,0, focus true on button at 270..300 of 300 in view, content 0,1, title 99 of 100
+mx-side-sheet | the control cut off by 1px, in an element that fits
+  alone: same or more, head: same or more title
+    start: page 0,0, focus true on button at 570..600 of 600 in view, content 0,1, title 100 of 100
+    base: page 0,0, focus true on button at 570..600 of 600 in view, content 0,1, title 100 of 100
+    head: page 0,0, focus true on button at 570..600 of 600 in view, content 0,1, title 100 of 100
+    alone: page 0,0, focus true on button at 570..600 of 600 in view, content 0,1, title 100 of 100
+mx-bottom-sheet | the control cut off by 15px, in an element that fits
+  alone: same or more, head: same or more title
+    start: page 0,0, focus true on button at 270..300 of 300 in view, content 0,15, title 85 of 100
+    base: page 0,0, focus true on button at 270..300 of 300 in view, content 0,15, title 85 of 100
+    head: page 0,0, focus true on button at 270..300 of 300 in view, content 0,15, title 85 of 100
+    alone: page 0,0, focus true on button at 270..300 of 300 in view, content 0,15, title 85 of 100
+mx-side-sheet | the control cut off by 15px, in an element that fits
+  alone: same or more, head: same or more title
+    start: page 0,0, focus true on button at 570..600 of 600 in view, content 0,15, title 100 of 100
+    base: page 0,0, focus true on button at 570..600 of 600 in view, content 0,15, title 100 of 100
+    head: page 0,0, focus true on button at 570..600 of 600 in view, content 0,15, title 100 of 100
+    alone: page 0,0, focus true on button at 570..600 of 600 in view, content 0,15, title 100 of 100
+mx-bottom-sheet | an mx-text-field whose input is cut off by 4px
+  alone: LESS, head: less title, the control not wholly in view at the start
+    start: page 0,0, focus true on input at 278..302 of 300 NOT WHOLLY IN VIEW, content 0,2, title 262 of 264
+    base: page 0,0, focus true on input at 278..302 of 300 NOT WHOLLY IN VIEW, content 0,2, title 262 of 264
+    head: page 0,0, focus true on input at 274..298 of 300 in view, content 0,6, title 258 of 264
+    alone: page 0,0, focus true on input at 276..300 of 300 in view, content 0,4, title 260 of 264
+mx-side-sheet | an mx-text-field whose input is cut off by 4px
+  alone: same or more, head: same or more title
+    start: page 0,0, focus true on input at 578..602 of 600 NOT WHOLLY IN VIEW, content 0,2, title 540 of 540
+    base: page 0,0, focus true on input at 576..600 of 600 in view, content 0,4, title 540 of 540
+    head: page 0,0, focus true on input at 576..600 of 600 in view, content 0,4, title 540 of 540
+    alone: page 0,0, focus true on input at 578..602 of 600 NOT WHOLLY IN VIEW, content 0,2, title 540 of 540
+mx-bottom-sheet | the control in view, with a scroll-margin of 80px below it
+  alone: same or more, head: same or more title
+    start: page 0,0, focus true on button at 190..220 of 300 in view, content 0,20, title 80 of 100
+    base: page 0,0, focus true on button at 190..220 of 300 in view, content 0,20, title 80 of 100
+    head: page 0,0, focus true on button at 190..220 of 300 in view, content 0,20, title 80 of 100
+    alone: page 0,0, focus true on button at 190..220 of 300 in view, content 0,20, title 80 of 100
+mx-side-sheet | the control in view, with a scroll-margin of 80px below it
+  alone: same or more, head: same or more title
+    start: page 0,0, focus true on button at 490..520 of 600 in view, content 0,20, title 100 of 100
+    base: page 0,0, focus true on button at 490..520 of 600 in view, content 0,20, title 100 of 100
+    head: page 0,0, focus true on button at 490..520 of 600 in view, content 0,20, title 100 of 100
+    alone: page 0,0, focus true on button at 490..520 of 600 in view, content 0,20, title 100 of 100
+mx-bottom-sheet | right to left, a tall element with the control at its top
+  alone: same or more, head: same or more title
+    start: page 0,0, focus true on button at 100..130 of 300 in view, content 0,0, title 100 of 100
+    base: page 0,0, focus true on button at 100..130 of 300 in view, content 0,0, title 100 of 100
+    head: page 0,0, focus true on button at 100..130 of 300 in view, content 0,0, title 100 of 100
+    alone: page 0,0, focus true on button at 100..130 of 300 in view, content 0,0, title 100 of 100
+mx-side-sheet | right to left, a tall element with the control at its top
+  alone: same or more, head: same or more title
+    start: page 0,0, focus true on button at 124..154 of 600 in view, content 0,0, title 100 of 100
+    base: page 0,0, focus true on button at 124..154 of 600 in view, content 0,0, title 100 of 100
+    head: page 0,0, focus true on button at 124..154 of 600 in view, content 0,0, title 100 of 100
+    alone: page 0,0, focus true on button at 124..154 of 600 in view, content 0,0, title 100 of 100
+mx-bottom-sheet | right to left, an element wider than the view, the control at its start
+  alone: same or more, head: same or more title
+    start: page 0,0, focus true on button at 100..130 of 180 in view, content 0,0, title 100 of 100
+    base: page 0,0, focus true on button at 100..130 of 180 in view, content 0,0, title 100 of 100
+    head: page 0,0, focus true on button at 100..130 of 180 in view, content 0,0, title 100 of 100
+    alone: page 0,0, focus true on button at 100..130 of 180 in view, content 0,0, title 100 of 100
+mx-side-sheet | right to left, an element wider than the view, the control at its start
+  alone: same or more, head: same or more title
+    start: page 0,0, focus true on button at 124..154 of 600 in view, content 0,0, title 100 of 100
+    base: page 0,0, focus true on button at 124..154 of 600 in view, content 0,0, title 100 of 100
+    head: page 0,0, focus true on button at 124..154 of 600 in view, content 0,0, title 100 of 100
+    alone: page 0,0, focus true on button at 124..154 of 600 in view, content 0,0, title 100 of 100
+mx-bottom-sheet | right to left, a far mx-text-field
+  alone: same or more, head: same or more title
+    start: page 0,0, focus true on input at 278..302 of 300 NOT WHOLLY IN VIEW, content 0,1038, title 0 of 100
+    base: page 0,0, focus true on input at 278..302 of 300 NOT WHOLLY IN VIEW, content 0,1038, title 0 of 100
+    head: page 0,0, focus true on input at 138..162 of 300 in view, content 0,1178, title 0 of 100
+    alone: page 0,0, focus true on input at 278..302 of 300 NOT WHOLLY IN VIEW, content 0,1038, title 0 of 100
+mx-side-sheet | right to left, a far mx-text-field
+  alone: same or more, head: same or more title
+    start: page 0,0, focus true on input at 578..602 of 600 NOT WHOLLY IN VIEW, content 0,762, title 0 of 100
+    base: page 0,0, focus true on input at 578..602 of 600 NOT WHOLLY IN VIEW, content 0,762, title 0 of 100
+    head: page 0,0, focus true on input at 288..312 of 600 in view, content 0,1052, title 0 of 100
+    alone: page 0,0, focus true on input at 578..602 of 600 NOT WHOLLY IN VIEW, content 0,762, title 0 of 100
+mx-bottom-sheet | an element that fits and is in view, the control far down in its scroller
+  alone: same or more, head: same or more title
+    start: page 0,0, focus true on button at 220..250 of 300 in view, content 0,0, title 100 of 100
+    base: page 0,0, focus true on button at 220..250 of 300 in view, content 0,0, title 100 of 100
+    head: page 0,0, focus true on button at 220..250 of 300 in view, content 0,0, title 100 of 100
+    alone: page 0,0, focus true on button at 220..250 of 300 in view, content 0,0, title 100 of 100
+mx-side-sheet | an element that fits and is in view, the control far down in its scroller
+  alone: same or more, head: same or more title
+    start: page 0,0, focus true on button at 244..274 of 600 in view, content 0,0, title 100 of 100
+    base: page 0,0, focus true on button at 244..274 of 600 in view, content 0,0, title 100 of 100
+    head: page 0,0, focus true on button at 244..274 of 600 in view, content 0,0, title 100 of 100
+    alone: page 0,0, focus true on button at 244..274 of 600 in view, content 0,0, title 100 of 100
+mx-bottom-sheet | an element that reaches below the view, the control far down in its scroller, still in view
+  alone: same or more, head: same or more title
+    start: page 0,0, focus true on button at 190..220 of 300 in view, content 0,0, title 100 of 100
+    base: page 0,0, focus true on button at 190..220 of 300 in view, content 0,0, title 100 of 100
+    head: page 0,0, focus true on button at 190..220 of 300 in view, content 0,0, title 100 of 100
+    alone: page 0,0, focus true on button at 190..220 of 300 in view, content 0,0, title 100 of 100
+mx-side-sheet | an element that reaches below the view, the control far down in its scroller, still in view
+  alone: same or more, head: same or more title
+    start: page 0,0, focus true on button at 214..244 of 600 in view, content 0,0, title 100 of 100
+    base: page 0,0, focus true on button at 214..244 of 600 in view, content 0,0, title 100 of 100
+    head: page 0,0, focus true on button at 214..244 of 600 in view, content 0,0, title 100 of 100
+    alone: page 0,0, focus true on button at 214..244 of 600 in view, content 0,0, title 100 of 100
+mx-bottom-sheet | a window of 400px, a real <h2>, a tall element with an mx-button at its top
+  alone: same or more, head: same or more title
+    start: page 0,0, focus true on button at 67.8..107.8 of 300 in view, content 0,0, title 28 of 28
+    base: page 0,0, focus true on button at 67.8..107.8 of 300 in view, content 0,0, title 28 of 28
+    head: page 0,0, focus true on button at 67.8..107.8 of 300 in view, content 0,0, title 28 of 28
+    alone: page 0,0, focus true on button at 67.8..107.8 of 300 in view, content 0,0, title 28 of 28
+mx-side-sheet | a window of 400px, a real <h2>, a tall element with an mx-button at its top
+  alone: same or more, head: same or more title
+    start: page 0,0, focus true on button at 91.8..131.8 of 600 in view, content 0,0, title 28 of 28
+    base: page 0,0, focus true on button at 91.8..131.8 of 600 in view, content 0,0, title 28 of 28
+    head: page 0,0, focus true on button at 91.8..131.8 of 600 in view, content 0,0, title 28 of 28
+    alone: page 0,0, focus true on button at 91.8..131.8 of 600 in view, content 0,0, title 28 of 28
+mx-side-sheet | an action, with a long text
+  alone: same or more, head: same or more title
+    start: page 0,0, focus true on button at 545..575 of 528 NOT WHOLLY IN VIEW, content 0,0, title 100 of 100
+    base: page 0,0, focus true on button at 545..575 of 528 NOT WHOLLY IN VIEW, content 0,0, title 100 of 100
+    head: page 0,0, focus true on button at 545..575 of 528 NOT WHOLLY IN VIEW, content 0,0, title 100 of 100
+    alone: page 0,0, focus true on button at 545..575 of 528 NOT WHOLLY IN VIEW, content 0,0, title 100 of 100
+mx-side-sheet | a close button, with a long text
+  alone: same or more, head: same or more title
+    start: page 0,0, focus true on button at -51..-21 of 528 NOT WHOLLY IN VIEW, content 0,0, title 100 of 100
+    base: page 0,0, focus true on button at -51..-21 of 528 NOT WHOLLY IN VIEW, content 0,0, title 100 of 100
+    head: page 0,0, focus true on button at -51..-21 of 528 NOT WHOLLY IN VIEW, content 0,0, title 100 of 100
+    alone: page 0,0, focus true on button at -51..-21 of 528 NOT WHOLLY IN VIEW, content 0,0, title 100 of 100
+mx-bottom-sheet | a real <h2>, then mx-text-field
+  alone: same or more, head: same or more title
+    start: page 0,0, focus true on input at 83.8..107.8 of 300 in view, content 0,0, title 28 of 28
+    base: page 0,0, focus true on input at 83.8..107.8 of 300 in view, content 0,0, title 28 of 28
+    head: page 0,0, focus true on input at 83.8..107.8 of 300 in view, content 0,0, title 28 of 28
+    alone: page 0,0, focus true on input at 83.8..107.8 of 300 in view, content 0,0, title 28 of 28
+mx-side-sheet | a real <h2>, then mx-text-field
+  alone: same or more, head: same or more title
+    start: page 0,0, focus true on input at 107.8..131.8 of 600 in view, content 0,0, title 28 of 28
+    base: page 0,0, focus true on input at 107.8..131.8 of 600 in view, content 0,0, title 28 of 28
+    head: page 0,0, focus true on input at 107.8..131.8 of 600 in view, content 0,0, title 28 of 28
+    alone: page 0,0, focus true on input at 107.8..131.8 of 600 in view, content 0,0, title 28 of 28
+mx-bottom-sheet | a real <h2>, then mx-multiline-text-field
+  alone: same or more, head: same or more title
+    start: page 0,0, focus true on textarea at 83.8..107.8 of 300 in view, content 0,0, title 28 of 28
+    base: page 0,0, focus true on textarea at 83.8..107.8 of 300 in view, content 0,0, title 28 of 28
+    head: page 0,0, focus true on textarea at 83.8..107.8 of 300 in view, content 0,0, title 28 of 28
+    alone: page 0,0, focus true on textarea at 83.8..107.8 of 300 in view, content 0,0, title 28 of 28
+mx-side-sheet | a real <h2>, then mx-multiline-text-field
+  alone: same or more, head: same or more title
+    start: page 0,0, focus true on textarea at 107.8..131.8 of 600 in view, content 0,0, title 28 of 28
+    base: page 0,0, focus true on textarea at 107.8..131.8 of 600 in view, content 0,0, title 28 of 28
+    head: page 0,0, focus true on textarea at 107.8..131.8 of 600 in view, content 0,0, title 28 of 28
+    alone: page 0,0, focus true on textarea at 107.8..131.8 of 600 in view, content 0,0, title 28 of 28
+mx-bottom-sheet | a real <h2>, then mx-search-bar
+  alone: same or more, head: same or more title
+    start: page 0,0, focus true on button at 67.8..123.8 of 300 in view, content 0,0, title 28 of 28
+    base: page 0,0, focus true on button at 67.8..123.8 of 300 in view, content 0,0, title 28 of 28
+    head: page 0,0, focus true on button at 67.8..123.8 of 300 in view, content 0,0, title 28 of 28
+    alone: page 0,0, focus true on button at 67.8..123.8 of 300 in view, content 0,0, title 28 of 28
+mx-side-sheet | a real <h2>, then mx-search-bar
+  alone: same or more, head: same or more title
+    start: page 0,0, focus true on button at 91.8..147.8 of 600 in view, content 0,0, title 28 of 28
+    base: page 0,0, focus true on button at 91.8..147.8 of 600 in view, content 0,0, title 28 of 28
+    head: page 0,0, focus true on button at 91.8..147.8 of 600 in view, content 0,0, title 28 of 28
+    alone: page 0,0, focus true on button at 91.8..147.8 of 600 in view, content 0,0, title 28 of 28
+mx-bottom-sheet | a real <h2>, then mx-button
+  alone: same or more, head: same or more title
+    start: page 0,0, focus true on button at 67.8..107.8 of 300 in view, content 0,0, title 28 of 28
+    base: page 0,0, focus true on button at 67.8..107.8 of 300 in view, content 0,0, title 28 of 28
+    head: page 0,0, focus true on button at 67.8..107.8 of 300 in view, content 0,0, title 28 of 28
+    alone: page 0,0, focus true on button at 67.8..107.8 of 300 in view, content 0,0, title 28 of 28
+mx-side-sheet | a real <h2>, then mx-button
+  alone: same or more, head: same or more title
+    start: page 0,0, focus true on button at 91.8..131.8 of 600 in view, content 0,0, title 28 of 28
+    base: page 0,0, focus true on button at 91.8..131.8 of 600 in view, content 0,0, title 28 of 28
+    head: page 0,0, focus true on button at 91.8..131.8 of 600 in view, content 0,0, title 28 of 28
+    alone: page 0,0, focus true on button at 91.8..131.8 of 600 in view, content 0,0, title 28 of 28
+mx-bottom-sheet | a real <h2>, then mx-checkbox
+  alone: same or more, head: same or more title
+    start: page 0,0, focus true on mx-checkbox at 67.8..107.8 of 300 in view, content 0,0, title 28 of 28
+    base: page 0,0, focus true on mx-checkbox at 67.8..107.8 of 300 in view, content 0,0, title 28 of 28
+    head: page 0,0, focus true on mx-checkbox at 67.8..107.8 of 300 in view, content 0,0, title 28 of 28
+    alone: page 0,0, focus true on mx-checkbox at 67.8..107.8 of 300 in view, content 0,0, title 28 of 28
+mx-side-sheet | a real <h2>, then mx-checkbox
+  alone: same or more, head: same or more title
+    start: page 0,0, focus true on mx-checkbox at 91.8..131.8 of 600 in view, content 0,0, title 28 of 28
+    base: page 0,0, focus true on mx-checkbox at 91.8..131.8 of 600 in view, content 0,0, title 28 of 28
+    head: page 0,0, focus true on mx-checkbox at 91.8..131.8 of 600 in view, content 0,0, title 28 of 28
+    alone: page 0,0, focus true on mx-checkbox at 91.8..131.8 of 600 in view, content 0,0, title 28 of 28
+mx-bottom-sheet | a real <h2>, then mx-switch
+  alone: same or more, head: same or more title
+    start: page 0,0, focus true on mx-switch at 67.8..99.8 of 300 in view, content 0,0, title 28 of 28
+    base: page 0,0, focus true on mx-switch at 67.8..99.8 of 300 in view, content 0,0, title 28 of 28
+    head: page 0,0, focus true on mx-switch at 67.8..99.8 of 300 in view, content 0,0, title 28 of 28
+    alone: page 0,0, focus true on mx-switch at 67.8..99.8 of 300 in view, content 0,0, title 28 of 28
+mx-side-sheet | a real <h2>, then mx-switch
+  alone: same or more, head: same or more title
+    start: page 0,0, focus true on mx-switch at 91.8..123.8 of 600 in view, content 0,0, title 28 of 28
+    base: page 0,0, focus true on mx-switch at 91.8..123.8 of 600 in view, content 0,0, title 28 of 28
+    head: page 0,0, focus true on mx-switch at 91.8..123.8 of 600 in view, content 0,0, title 28 of 28
+    alone: page 0,0, focus true on mx-switch at 91.8..123.8 of 600 in view, content 0,0, title 28 of 28
+mx-bottom-sheet | a real <h2>, then mx-slider
+  alone: same or more, head: same or more title
+    start: page 0,0, focus true on input at 65.8..113.8 of 300 in view, content 0,0, title 28 of 28
+    base: page 0,0, focus true on input at 65.8..113.8 of 300 in view, content 0,0, title 28 of 28
+    head: page 0,0, focus true on input at 65.8..113.8 of 300 in view, content 0,0, title 28 of 28
+    alone: page 0,0, focus true on input at 65.8..113.8 of 300 in view, content 0,0, title 28 of 28
+mx-side-sheet | a real <h2>, then mx-slider
+  alone: same or more, head: same or more title
+    start: page 0,0, focus true on input at 89.8..137.8 of 600 in view, content 0,0, title 28 of 28
+    base: page 0,0, focus true on input at 89.8..137.8 of 600 in view, content 0,0, title 28 of 28
+    head: page 0,0, focus true on input at 89.8..137.8 of 600 in view, content 0,0, title 28 of 28
+    alone: page 0,0, focus true on input at 89.8..137.8 of 600 in view, content 0,0, title 28 of 28
+mx-bottom-sheet | a real <h2>, then mx-radio
+  alone: same or more, head: same or more title
+    start: page 0,0, focus true on mx-radio at 67.8..107.8 of 300 in view, content 0,0, title 28 of 28
+    base: page 0,0, focus true on mx-radio at 67.8..107.8 of 300 in view, content 0,0, title 28 of 28
+    head: page 0,0, focus true on mx-radio at 67.8..107.8 of 300 in view, content 0,0, title 28 of 28
+    alone: page 0,0, focus true on mx-radio at 67.8..107.8 of 300 in view, content 0,0, title 28 of 28
+mx-side-sheet | a real <h2>, then mx-radio
+  alone: same or more, head: same or more title
+    start: page 0,0, focus true on mx-radio at 91.8..131.8 of 600 in view, content 0,0, title 28 of 28
+    base: page 0,0, focus true on mx-radio at 91.8..131.8 of 600 in view, content 0,0, title 28 of 28
+    head: page 0,0, focus true on mx-radio at 91.8..131.8 of 600 in view, content 0,0, title 28 of 28
+    alone: page 0,0, focus true on mx-radio at 91.8..131.8 of 600 in view, content 0,0, title 28 of 28
+mx-bottom-sheet | a real <h2>, then mx-filter-chip
+  alone: same or more, head: same or more title
+    start: page 0,0, focus true on button at 67.8..99.8 of 300 in view, content 0,0, title 28 of 28
+    base: page 0,0, focus true on button at 67.8..99.8 of 300 in view, content 0,0, title 28 of 28
+    head: page 0,0, focus true on button at 67.8..99.8 of 300 in view, content 0,0, title 28 of 28
+    alone: page 0,0, focus true on button at 67.8..99.8 of 300 in view, content 0,0, title 28 of 28
+mx-side-sheet | a real <h2>, then mx-filter-chip
+  alone: same or more, head: same or more title
+    start: page 0,0, focus true on button at 91.8..123.8 of 600 in view, content 0,0, title 28 of 28
+    base: page 0,0, focus true on button at 91.8..123.8 of 600 in view, content 0,0, title 28 of 28
+    head: page 0,0, focus true on button at 91.8..123.8 of 600 in view, content 0,0, title 28 of 28
+    alone: page 0,0, focus true on button at 91.8..123.8 of 600 in view, content 0,0, title 28 of 28
+mx-bottom-sheet | a real <h2>, then mx-list
+  alone: same or more, head: same or more title
+    start: page 0,0, focus false on dialog at 0..300 of 300 in view, content 0,0, title 28 of 28
+    base: page 0,0, focus false on dialog at 0..300 of 300 in view, content 0,0, title 28 of 28
+    head: page 0,0, focus false on dialog at 0..300 of 300 in view, content 0,0, title 28 of 28
+    alone: page 0,0, focus false on dialog at 0..300 of 300 in view, content 0,0, title 28 of 28
+mx-side-sheet | a real <h2>, then mx-list
+  alone: same or more, head: same or more title
+    start: page 0,0, focus false on dialog at 0..600 of 600 in view, content 0,0, title 28 of 28
+    base: page 0,0, focus false on dialog at 0..600 of 600 in view, content 0,0, title 28 of 28
+    head: page 0,0, focus false on dialog at 0..600 of 600 in view, content 0,0, title 28 of 28
+    alone: page 0,0, focus false on dialog at 0..600 of 600 in view, content 0,0, title 28 of 28
+mx-bottom-sheet | a real <h2>, then mx-list-button-item
+  alone: same or more, head: same or more title
+    start: page 0,0, focus true on button at 67.8..123.8 of 300 in view, content 0,0, title 28 of 28
+    base: page 0,0, focus true on button at 67.8..123.8 of 300 in view, content 0,0, title 28 of 28
+    head: page 0,0, focus true on button at 67.8..123.8 of 300 in view, content 0,0, title 28 of 28
+    alone: page 0,0, focus true on button at 67.8..123.8 of 300 in view, content 0,0, title 28 of 28
+mx-side-sheet | a real <h2>, then mx-list-button-item
+  alone: same or more, head: same or more title
+    start: page 0,0, focus true on button at 91.8..147.8 of 600 in view, content 0,0, title 28 of 28
+    base: page 0,0, focus true on button at 91.8..147.8 of 600 in view, content 0,0, title 28 of 28
+    head: page 0,0, focus true on button at 91.8..147.8 of 600 in view, content 0,0, title 28 of 28
+    alone: page 0,0, focus true on button at 91.8..147.8 of 600 in view, content 0,0, title 28 of 28
+mx-bottom-sheet | a real <h2>, then mx-select
+  alone: same or more, head: same or more title
+    start: page 0,0, focus true on mx-select at 67.8..123.8 of 300 in view, content 0,0, title 28 of 28
+    base: page 0,0, focus true on mx-select at 67.8..123.8 of 300 in view, content 0,0, title 28 of 28
+    head: page 0,0, focus true on mx-select at 67.8..123.8 of 300 in view, content 0,0, title 28 of 28
+    alone: page 0,0, focus true on mx-select at 67.8..123.8 of 300 in view, content 0,0, title 28 of 28
+mx-side-sheet | a real <h2>, then mx-select
+  alone: same or more, head: same or more title
+    start: page 0,0, focus true on mx-select at 91.8..147.8 of 600 in view, content 0,0, title 28 of 28
+    base: page 0,0, focus true on mx-select at 91.8..147.8 of 600 in view, content 0,0, title 28 of 28
+    head: page 0,0, focus true on mx-select at 91.8..147.8 of 600 in view, content 0,0, title 28 of 28
+    alone: page 0,0, focus true on mx-select at 91.8..147.8 of 600 in view, content 0,0, title 28 of 28
+mx-bottom-sheet | a real <h2>, then textarea of 700px
+  alone: LESS, head: less title, the control not wholly in view at the start
+    start: page 0,0, focus true on textarea at -0.2..705.8 of 300 NOT WHOLLY IN VIEW, content 0,68, title 0 of 28
+    base: page 0,0, focus true on textarea at 67.8..773.8 of 300 NOT WHOLLY IN VIEW, content 0,0, title 28 of 28
+    head: page 0,0, focus true on textarea at -0.2..705.8 of 300 NOT WHOLLY IN VIEW, content 0,68, title 0 of 28
+    alone: page 0,0, focus true on textarea at -0.2..705.8 of 300 NOT WHOLLY IN VIEW, content 0,68, title 0 of 28
+mx-side-sheet | a real <h2>, then textarea of 700px
+  alone: LESS, head: less title, the control not wholly in view at the start
+    start: page 0,0, focus true on textarea at -0.2..705.8 of 600 NOT WHOLLY IN VIEW, content 0,92, title 0 of 28
+    base: page 0,0, focus true on textarea at 91.8..797.8 of 600 NOT WHOLLY IN VIEW, content 0,0, title 28 of 28
+    head: page 0,0, focus true on textarea at -0.2..705.8 of 600 NOT WHOLLY IN VIEW, content 0,92, title 0 of 28
+    alone: page 0,0, focus true on textarea at -0.2..705.8 of 600 NOT WHOLLY IN VIEW, content 0,92, title 0 of 28
+mx-bottom-sheet | a real <h2>, then contenteditable of 700px
+  alone: LESS, head: less title, the control not wholly in view at the start
+    start: page 0,0, focus true on div at -0.2..699.8 of 300 NOT WHOLLY IN VIEW, content 0,68, title 0 of 28
+    base: page 0,0, focus true on div at 67.8..767.8 of 300 NOT WHOLLY IN VIEW, content 0,0, title 28 of 28
+    head: page 0,0, focus true on div at -0.2..699.8 of 300 NOT WHOLLY IN VIEW, content 0,68, title 0 of 28
+    alone: page 0,0, focus true on div at -0.2..699.8 of 300 NOT WHOLLY IN VIEW, content 0,68, title 0 of 28
+mx-side-sheet | a real <h2>, then contenteditable of 700px
+  alone: LESS, head: less title, the control not wholly in view at the start
+    start: page 0,0, focus true on div at -0.2..699.8 of 600 NOT WHOLLY IN VIEW, content 0,92, title 0 of 28
+    base: page 0,0, focus true on div at 91.8..791.8 of 600 NOT WHOLLY IN VIEW, content 0,0, title 28 of 28
+    head: page 0,0, focus true on div at -0.2..699.8 of 600 NOT WHOLLY IN VIEW, content 0,92, title 0 of 28
+    alone: page 0,0, focus true on div at -0.2..699.8 of 600 NOT WHOLLY IN VIEW, content 0,92, title 0 of 28
+
+# webkit-alone-busy, the page after each opening
+mx-bottom-sheet | <input> with a selection at the top | busy in frame 0
+  base: 0,0 | 0,0 | 0,0 | 0,0 | 0,0
+  alone: 0,0 | 0,0 | 0,0 | 0,0 | 0,0
+mx-bottom-sheet | <input> with a selection at the top | busy in frame 1
+  base: 0,0 | 0,0 | 0,0 | 0,0 | 0,0
+  alone: 0,0 | 0,0 | 0,0 | 0,0 | 0,0
+mx-bottom-sheet | <input> with a selection at the top | busy in frame 2
+  base: 0,18 | 0,12 | 0,15 | 0,7 | 0,3
+  alone: 0,0 | 0,0 | 0,0 | 0,0 | 0,0
+mx-bottom-sheet | <input> with a selection at the top | busy in frame 3
+  base: 0,17 | 0,3 | 0,17 | 0,5 | 0,7
+  alone: 0,0 | 0,0 | 0,0 | 0,0 | 0,0
+mx-bottom-sheet | <input> with a selection far below | busy in frame 0
+  base: 0,114 out of view | 0,84 out of view | 0,108 out of view | 0,80 out of view | 0,120 out of view
+  alone: 0,0 | 0,0 | 0,0 | 0,0 | 0,0
+mx-bottom-sheet | <input> with a selection far below | busy in frame 1
+  base: 0,130 out of view | 0,93 out of view | 0,110 out of view | 0,73 out of view | 0,0
+  alone: 0,0 | 0,0 | 0,0 | 0,0 | 0,0
+mx-bottom-sheet | <input> with a selection far below | busy in frame 2
+  base: 0,300 out of view | 0,128 | 0,147 | 0,285 out of view | 0,144
+  alone: 0,0 | 0,0 | 0,0 | 0,0 | 0,0
+mx-bottom-sheet | <input> with a selection far below | busy in frame 3
+  base: 0,272 out of view | 0,278 out of view | 0,292 out of view | 0,144 | 0,276 out of view
+  alone: 0,0 | 0,0 | 0,0 | 0,0 | 0,0
+mx-side-sheet | <input> with a selection at the top | busy in frame 0
+  base: 0,0 | 0,0 | 0,0 | 0,0 | 0,0
+  alone: 0,0 | 0,0 | 0,0 | 0,0 | 0,0
+mx-side-sheet | <input> with a selection at the top | busy in frame 1
+  base: 0,0 | 0,0 | 0,0 | 0,0 | 0,0
+  alone: 0,0 | 0,0 | 0,0 | 0,0 | 0,0
+mx-side-sheet | <input> with a selection at the top | busy in frame 2
+  base: 49,0 | 46,0 | 25,0 | 46,0 | 25,0
+  alone: 0,0 | 0,0 | 0,0 | 0,0 | 0,0
+mx-side-sheet | <input> with a selection at the top | busy in frame 3
+  base: 51,0 | 14,0 | 39,0 | 28,0 | 39,0
+  alone: 0,0 | 0,0 | 0,0 | 0,0 | 0,0
+mx-side-sheet | <input> with a selection far below | busy in frame 0
+  base: 0,0 out of view | 0,0 out of view | 0,0 out of view | 0,0 out of view | 0,0 out of view
+  alone: 0,0 | 0,0 | 0,0 | 0,0 | 0,0
+mx-side-sheet | <input> with a selection far below | busy in frame 1
+  base: 0,0 | 0,0 out of view | 0,0 out of view | 0,0 out of view | 0,0
+  alone: 0,0 | 0,0 | 0,0 | 0,0 | 0,0
+mx-side-sheet | <input> with a selection far below | busy in frame 2
+  base: 46,0 out of view | 36,0 | 19,0 out of view | 35,0 out of view | 42,0
+  alone: 0,0 | 0,0 | 0,0 | 0,0 | 0,0
+mx-side-sheet | <input> with a selection far below | busy in frame 3
+  base: 44,0 out of view | 50,0 | 39,0 | 38,0 | 47,0 out of view
+  alone: 0,0 | 0,0 | 0,0 | 0,0 | 0,0

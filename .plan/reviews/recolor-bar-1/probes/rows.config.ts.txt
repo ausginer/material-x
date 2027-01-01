@@ -1,0 +1,6 @@
+import { createSiteTestConfig } from '<worktree>/.scripts/vitest/vitest-config.ts';
+const c = createSiteTestConfig(new URL('file://<worktree>/packages/site/'));
+for (const p of c.test.projects) p.test.globalSetup = ['<scratch>/setup.ts'];
+export default c;
+
+// setup.ts, which it names, provides null for each value of build-site.node.ts, so the rows read the build that is there.

@@ -1,0 +1,5 @@
+# The row "should go as far with a fling as a scroll container without snapping" in Chromium, alone, with useScrolling.ts in turn
+# without the repair (90b7d6e71) and with it, 2026-12-29. "a/b": the field ended on a and b was due. Load 57 to 97 on 12 cores.
+
+without: ok, ok, ok, 1046/1045, ok, 1046/1045, ok, 1046/1045
+with:    1046/1044, ok, ok, ok, ok, ok, ok, ok

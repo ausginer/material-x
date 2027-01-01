@@ -1,0 +1,13 @@
+import store from '../../../packages/tproc/src/store/index.ts';
+import { toCSSValue } from '../../../packages/tproc/src/processToken.ts';
+for (const n of ['md.comp.chips','md.comp.filter-chip','md.comp.input-chip']) {
+  const set = store.getSet(n)!;
+  console.log('== '+n+' '+set.displayName);
+  for (const t of [...set.tokens].sort((a,b)=>a.tokenName<b.tokenName?-1:1)) {
+    if (store.isTokenDeprecated(t)) continue;
+    if (/dragged/.test(t.tokenName)) continue;
+    const s = store.select(t); const v:any = s?.value;
+    const r:any = s?.entry?.resolvedValue ?? {};
+    console.log(t.tokenName.slice(n.length+1).padEnd(62), (v?.tokenName ?? JSON.stringify(Object.fromEntries(Object.entries(v??{}).filter(([k])=>!/context|spec/.test(k))))), /color/.test(t.tokenName)?'':JSON.stringify(r).slice(0,90));
+  }
+}

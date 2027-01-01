@@ -21,6 +21,7 @@
     "carousel",
     "checkbox",
     "chip",
+    "core",
     "dialog",
     "custom-elements.json",
     "divider",
@@ -35,6 +36,7 @@
     "progress-indicator",
     "radio",
     "react.d.ts",
+    "scroll-field",
     "search",
     "select",
     "shape",
@@ -126,10 +128,6 @@
       "types": "./checkbox/checkbox.d.ts",
       "default": "./checkbox/checkbox.js"
     },
-    "./chip/assist-chip.js": {
-      "types": "./chip/assist-chip.d.ts",
-      "default": "./chip/assist-chip.js"
-    },
     "./chip/chip-set.js": {
       "types": "./chip/chip-set.d.ts",
       "default": "./chip/chip-set.js"
@@ -141,10 +139,6 @@
     "./chip/input-chip.js": {
       "types": "./chip/input-chip.d.ts",
       "default": "./chip/input-chip.js"
-    },
-    "./chip/suggestion-chip.js": {
-      "types": "./chip/suggestion-chip.d.ts",
-      "default": "./chip/suggestion-chip.js"
     },
     "./dialog/dialog.js": {
       "types": "./dialog/dialog.d.ts",
@@ -229,6 +223,10 @@
     "./radio/radio.js": {
       "types": "./radio/radio.d.ts",
       "default": "./radio/radio.js"
+    },
+    "./scroll-field/scroll-field.js": {
+      "types": "./scroll-field/scroll-field.d.ts",
+      "default": "./scroll-field/scroll-field.js"
     },
     "./search/search-bar.js": {
       "types": "./search/search-bar.d.ts",

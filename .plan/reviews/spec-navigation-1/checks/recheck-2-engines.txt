@@ -1,0 +1,37 @@
+The second recheck's rows and mutations, at 67ff80583, 2027-01-01. One engine at a time, on a machine with a load of 50 to 75 on 12 cores.
+Chromium 158.0.8127.18, Firefox 159.0, WebKit 27.2.
+
+Each run reads a copy of a clean build of 67ff80583 through a config without the global setup. A setup file stops a run that reads another
+build. Each mutation is a change in the copy's built spec-entry script or spec style.
+Rows: spec-page, -t 'return with Back to the place|should lead to the top with a button' (14), and spec-rendering,
+-t "should draw the set's part in the outline color" (1).
+
+                                                                    chromium         firefox          webkit
+spec-page (14)
+  none                                                              14 passed        14 passed        14 passed
+  11d  the link alone, without the listener                         12 fail          8 fail           8 fail
+  11f  the fragment taken only when it is the button's own          4 fail           14 passed        14 passed
+spec-rendering (1)
+  none                                                              1 passed         1 passed         1 passed
+  16c  halfway between outline and on-surface-variant               1 fails          1 fails          1 fails
+  16d  on-surface-variant                                           1 fails          1 fails          1 fails
+
+11d: the 8 are the rows of two presses. Chromium's other 4 are the rows of one press from a section's address.
+11f: the 4 are the rows of one press from a section's address. Chromium's Back is at 3987 in place of 5487 at 390x844, and at 3943 in
+place of 5443 at 800x900.
+16c and 16d: all 192 readings of the row are wrong in each engine.
+
+Back with scripts disabled (../probes/recheck-2-no-script.ts.txt), Buttons at 390x844, one press by mouse, images refused:
+
+chromium
+  no fragment  at 0 | read on to 1500 | press 0#page-start | Back 1500
+  #specs       at 3987#specs | read on to 5487#specs | press 0#page-start | Back 3987#specs
+  #page-start  at 0#page-start | read on to 1500#page-start | press 0#page-start | Back leaves the page
+firefox
+  no fragment  at 0 | read on to 1500 | press 0#page-start | Back 1500
+  #specs       at 3903#specs | read on to 5403#specs | press 0#page-start | Back 5403#specs
+  #page-start  at 0#page-start | read on to 1500#page-start | press 0#page-start | Back leaves the page
+webkit
+  no fragment  at 0 | read on to 1500 | press 0#page-start | Back 1500
+  #specs       at 3205#specs | read on to 4705#specs | press 0#page-start | Back 4705#specs
+  #page-start  at 0#page-start | read on to 1500#page-start | press 0#page-start | Back leaves the page

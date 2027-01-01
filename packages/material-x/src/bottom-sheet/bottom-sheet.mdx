@@ -85,6 +85,9 @@ export const scrimSnippet = `#places {
 }`;
 export const focusSnippet = `sheet.showModal();
 sheet.querySelector('mx-list-button-item').focus();`;
+export const fieldSnippet = `sheet.showModal();
+field.focus({ preventScroll: true });
+field.scrollIntoView({ block: 'nearest' });`;
 export const longTextSnippet = `<mx-bottom-sheet aria-label="Terms of use">
   <div tabindex="0"><!-- a long text --></div>
 </mx-bottom-sheet>`;
@@ -201,7 +204,9 @@ With `handle`, the sheet draws a handle above its content. Give it a name in `ha
 - A press on the handle, Enter or Space expands the sheet or collapses it.
 - A drag of the handle changes the height. On release, the sheet settles at the nearer height, or at the one that a fast release points to. Escape during the drag returns it to the height that it had.
 - On a modal sheet, a release far below the collapsed height, or a fast one downward from below it, requests the close. If the page prevents `cancel`, the sheet settles collapsed. A fast release upward doesn't request it: it expands the sheet from any height.
-- A drag of the content scrolls the content and doesn't move the sheet.
+- The handle takes presses and drags in the sheet's top 48px, across its whole width. That area covers the top 12px of the content as the sheet shows it, wherever the content is scrolled. A control takes no press in the part of it that is drawn there: at the content's start, scrolled under the area, or kept at the content's top, as a sticky header is.
+- A control that needs its whole height keeps 12px clear above it: give it a margin of 12px above it, and `top: 12px` too when it is sticky.
+- A drag of the content below that area scrolls the content and doesn't move the sheet.
 
 ### `expanded`
 
@@ -231,6 +236,10 @@ The sheet is as wide as the window, up to 640px, and centered. In a wider window
 - An element inside a slotted one, such as an item of a list, isn't found. The page focuses it after it opens the sheet:
 
 <Source code={focusSnippet} language="js" />
+
+- Safari scrolls the page to the text that is selected in a field that the page focuses this way, and it selects the whole of an untouched `<input>` with a `value`. Focus such a field without the browser's scroll, and then bring it into view:
+
+<Source code={fieldSnippet} language="js" />
 
 - A close request fires `cancel`, which the page may prevent to keep the sheet open, and then closes the sheet. `requestClose(value)` is one, on either variant. `close(value)` closes the sheet at once, without `cancel`.
 - A file input in the sheet fires a `cancel` of its own when the user dismisses its picker. It bubbles to the sheet and closes nothing, so check that the event's `target` is the sheet.
@@ -267,7 +276,7 @@ Material uses bottom sheets in compact and medium windows, and suggests a <LinkT
 
 <Source code={headingSnippet} language="html" />
 
-- **Handle:** it is a button, 48px tall and as wide as the sheet. A press or a key does what a drag does, so no height needs a drag. Assistive technology isn't told which height the sheet has.
+- **Handle:** it is a button as wide as the sheet, and takes presses in the sheet's top 48px. A press or a key does what a drag does, so no height needs a drag. Assistive technology isn't told which height the sheet has.
 - **Keyboard:** Tab and Shift+Tab move through the handle and then the slotted elements. In Firefox and Safari, Tab also stops at the sheet itself, before the handle, and in Firefox at a content that scrolls.
 - **A long text in which nothing takes focus,** such as terms: give it `tabindex="0"`. The opening then focuses it, and the keyboard scrolls it in every browser. Without it, the keyboard doesn't reach the text in Safari.
 

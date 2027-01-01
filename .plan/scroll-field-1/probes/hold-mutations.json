@@ -1,0 +1,192 @@
+[
+  [
+    "S23 no comparison of the zoom at a scroll event",
+    "firefox",
+    "zoom scrolling",
+    "if (!hasPosition() || followZoom()) {\n      return;\n    }\n\n    if (hold)",
+    "if (!hasPosition()) {\n      return;\n    }\n\n    if (hold)"
+  ],
+  [
+    "S23 no comparison at a scrollend",
+    "firefox",
+    "scrolling",
+    "followZoom() || isTouched || destination !== null",
+    "isTouched || destination !== null"
+  ],
+  [
+    "S23 no comparison at a key and a press",
+    "firefox",
+    "zoom",
+    "const current = () => {\n    followZoom();",
+    "const current = () => {"
+  ],
+  [
+    "S23 no comparison at the end of the 200ms",
+    "firefox",
+    "zoom",
+    "isTouched || followZoom()) {",
+    "isTouched) {"
+  ],
+  [
+    "S23 the observer of the content box alone",
+    "firefox",
+    "zoom",
+    "'device-pixel-content-box'\n",
+    "'content-box'\n"
+  ],
+  [
+    "S23 no placing after a change of the zoom",
+    "firefox",
+    "zoom",
+    "readZoom() === zoom) {",
+    "readZoom() !== -1) {"
+  ],
+  [
+    "S28 no hold at a scroll event",
+    "chromium",
+    "scrolling zoom",
+    "    if (hold) {\n      if",
+    "    if (false as boolean) {\n      if"
+  ],
+  [
+    "S28 a notch does not end the hold after a write",
+    "chromium",
+    "scrolling",
+    "      hold = null;\n      dropPrevented();\n      step =",
+    "      dropPrevented();\n      step ="
+  ],
+  [
+    "S28 a finger does not end the hold",
+    "chromium",
+    "scrolling",
+    "      dropPrevented();\n      hold = null;\n      isTouched",
+    "      dropPrevented();\n      isTouched"
+  ],
+  [
+    "S28 the hold has no end when the field stands still",
+    "chromium",
+    "scrolling",
+    "    if (!scroller.inert) {\n      hold = null;\n    }\n",
+    ""
+  ],
+  [
+    "S28 a field that is enabled again keeps the hold of its disabling",
+    "chromium",
+    "scrolling",
+    "isDisabled ? 'until-rest' : 'until-act'",
+    "'until-rest'"
+  ],
+  [
+    "S27 no placing when the field is disabled",
+    "chromium",
+    "scrolling",
+    "        hold = isDisabled ? 'until-rest' : 'until-act';\n        present();",
+    ""
+  ],
+  [
+    "S27 the hold of a disabled field ends",
+    "chromium",
+    "scrolling",
+    "    if (!scroller.inert) {\n      hold = null;\n    }\n",
+    "    hold = null;\n"
+  ],
+  [
+    "S27 the change waits for a scroll that goes on",
+    "chromium",
+    "scrolling",
+    "      if (!scroller.inert) {\n        wait();\n      }",
+    "      wait();"
+  ],
+  [
+    "S27 the finger is not released",
+    "chromium",
+    "scrolling",
+    "        isTouched = false;\n        hold",
+    "        hold"
+  ],
+  [
+    "S29 a smooth scroll in place of the placing",
+    "chromium",
+    "zoom",
+    "    if (hold === 'until-rest') {\n      // The",
+    "    if (false as boolean) {\n      // The"
+  ],
+  [
+    "S29 a notch ends the hold after a zoom",
+    "chromium",
+    "zoom",
+    "        !event.deltaY ||\n        hold === 'until-rest'",
+    "        !event.deltaY"
+  ],
+  [
+    "S25 the least ends the glide",
+    "chromium",
+    "scrolling",
+    "    !current.isLeast &&\n",
+    ""
+  ],
+  [
+    "S25 the least is forgotten at the next notch",
+    "chromium",
+    "scrolling",
+    " || turn?.isLeast === true",
+    ""
+  ],
+  [
+    "S25 the least is not divided by a zoom above 1",
+    "chromium",
+    "scrolling zoom",
+    "event.deltaY / Math.max(1, cssZoom)",
+    "event.deltaY"
+  ],
+  [
+    "S25 the division by each zoom",
+    "chromium",
+    "scrolling zoom",
+    "event.deltaY / Math.max(1, cssZoom)",
+    "event.deltaY / cssZoom"
+  ],
+  [
+    "S25 lines taken for pixels",
+    "chromium",
+    "scrolling",
+    "const delta = event.deltaMode\n        ? Math.sign(event.deltaY) * height\n        : ",
+    "const delta = "
+  ],
+  [
+    "S25 lines not taken as the least",
+    "chromium",
+    "scrolling",
+    " || event.deltaMode !== 0",
+    ""
+  ],
+  [
+    "S23 the row's height by offsetHeight",
+    "webkit",
+    "zoom",
+    "      Math.round(Number.parseFloat(getComputedStyle(chosen!).height)),",
+    "      chosen!.offsetHeight,",
+    "rows.ts"
+  ],
+  [
+    "S30 a finger's move does not end the hold",
+    "chromium",
+    "scrolling",
+    "      if (hold === 'until-act') {\n        hold = null;\n      }",
+    "      // Nothing."
+  ],
+  [
+    "S30 a write does not hold the field under a finger",
+    "chromium",
+    "scrolling",
+    "    hold ??= 'until-act';",
+    "    if (!isTouched) {\n      hold ??= 'until-act';\n    }"
+  ],
+  [
+    "S30 a finger's move ends the hold after a zoom too",
+    "chromium",
+    "scrolling",
+    "      if (hold === 'until-act') {\n        hold = null;\n      }",
+    "      hold = null;"
+  ]
+]
