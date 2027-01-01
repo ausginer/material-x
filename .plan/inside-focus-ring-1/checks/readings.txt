@@ -845,3 +845,40 @@ at once plainHasNamed "" 250px 0px true
 at once hostHasOnly "" auto 0px true
 at once always "" 300px 0px true
 at once within "" auto 0px true
+
+
+##### 7. The date picker's images with each place of its layers, with ../probes/date-picker-images.ts.txt #####
+   Chromium, this machine, probes/date-picker-images.ts.txt, 4 rounds of the 22
+   rows. The same letter in a row means the same picture, byte for byte.
+
+   main    the style sheet of 6f0d77d17
+   always  z-index: -1 on the view and the track at all times (64c55e121)
+   view    the same without the track's
+   ring    the layers only while a ring shows
+
+   calendar  main:AAAA  always:AAAA  view:AAAA  ring:AAAA
+   calendar-dark  main:AAAA  always:AAAA  view:AAAA  ring:AAAA
+   empty  main:AAAA  always:BBBB  view:BBBB  ring:AAAA
+   four-weeks  main:AAAA  always:BBBB  view:BBBB  ring:AAAA
+   six-weeks  main:AAAA  always:BBBB  view:BBBB  ring:AAAA
+   calendar-rtl  main:AAAA  always:AAAA  view:AAAA  ring:AAAA
+   day-ordinary-hovered  main:AAAA  always:AAAA  view:AAAA  ring:AAAA
+   day-today-hovered  main:AAAA  always:AAAA  view:AAAA  ring:AAAA
+   day-selected-hovered  main:AAAA  always:AAAA  view:AAAA  ring:AAAA
+   day-ordinary-focused  main:AAAA  always:AAAA  view:AAAA  ring:AAAA
+   day-today-focused  main:AAAA  always:AAAA  view:AAAA  ring:AAAA
+   day-selected-focused  main:AAAA  always:AAAA  view:AAAA  ring:AAAA
+   day-disabled-focused  main:AAAA  always:AAAA  view:AAAA  ring:AAAA
+   day-pressed  main:AAAA  always:BBBB  view:BBBB  ring:AAAA
+   years  main:AAAB  always:AAAA  view:AAAA  ring:AAAA
+   input  main:AAAA  always:AAAA  view:AAAA  ring:AAAA
+   input-error  main:AAAA  always:BCBB  view:BBBB  ring:AAAA
+   low-ltr  main:AAAA  always:BBBB  view:BBBB  ring:AAAA
+   low-rtl  main:AAAA  always:BBBB  view:BBBB  ring:AAAA
+   low-input-stacked  main:AAAA  always:AAAA  view:AAAA  ring:AAAA
+   calendar-forced-colors  main:AAAA  always:AAAA  view:AAAA  ring:AAAA
+   years-forced-colors  main:AAAA  always:BBBB  view:BBBB  ring:AAAA
+
+   The gate's run 53197407031 on a58f56b1e, with the layers at all times, failed
+   input-error (9 pixels), low-rtl (2) and years-forced-colors (4334). In the
+   last, the text of the years had subpixel antialiasing in place of greyscale.
