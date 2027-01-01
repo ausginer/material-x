@@ -1,0 +1,17 @@
+// Where are the previous and next cards side by side, equally wide and in their place, with the text at its own size, and do they fit at 200%?
+// Run in packages/site, from a copy of this file there: BASE=<dist of the base> node neighbor-cards.ts. SITE_ENGINE chooses the engine. 12 and 7 are how many px under half of the row a card's basis is.
+import { serveSite } from './tests/support/serve.ts';
+import { ENGINE, launchBrowser, openPage, waitForFonts } from './tests/support/site.ts';
+const b=await launchBrowser(); const s=await serveSite(process.env.BASE!);
+const paths=['spec/foundations/interaction/states/','spec/foundations/layout/breakpoints/','spec/styles/','spec/styles/color/choosing-a-scheme/','spec/foundations/content-design/overview/','components/navigation-bar/','components/buttons/'];
+const rule=(n:number)=>'.neighbors{display:flex!important;flex-wrap:wrap}.neighbors mx-link-card{flex:1 1 calc(50% - '+n+'px)}';
+const read=()=>{const c=[...document.querySelectorAll('.neighbors mx-link-card')].map(e=>{const r=e.getBoundingClientRect(),q=e.shadowRoot!.querySelector('a')!.getBoundingClientRect();return {t:r.top,w:r.width,over:q.right-r.right}});return {row:c[0]!.t===c[1]!.t,d:Math.abs(c[0]!.w-c[1]!.w),over:Math.max(c[0]!.over,c[1]!.over),doc:document.documentElement.scrollWidth-innerWidth}};
+for(const path of paths){const p=await openPage(b,{viewport:{width:320,height:800},reducedMotion:'reduce'});await p.goto(s.url+'material-x/'+path);await waitForFonts(p);
+ for(const [k,css] of [['base',''],['12',rule(12)],['7',rule(7)]] as const){const h=css?await p.addStyleTag({content:css}):null;let stackedTo=0,uneq:number[]=[],maxd=0,overTo=0,maxo=0;
+  for(let w=320;w<=364;w++){await p.setViewportSize({width:w,height:800});const r=await p.evaluate(read);if(!r.row)stackedTo=w;if(r.row&&r.d>0.5){uneq.push(w);maxd=Math.max(maxd,r.d)}if(r.over>0.5){overTo=w;maxo=Math.max(maxo,r.over)}}
+  for(const w of [840,1200,1440]){await p.setViewportSize({width:w,height:800});const r=await p.evaluate(read);if(!r.row||r.d>0.5)console.log('WIDE',path,k,w,JSON.stringify(r));}
+  console.log(ENGINE,path,k,'stacked to',stackedTo,'| unequal',uneq.length?uneq[0]+'-'+uneq.at(-1)+' by up to '+maxd.toFixed(1):'none','| drawn past its column to',overTo,'by up to',maxo.toFixed(1)); if(h)await h.evaluate((e:any)=>e.remove());}
+ await p.context().close();
+ if(ENGINE==='chromium')for(const n of [7]){const m=await openPage(b,{viewport:{width:320,height:800},isMobile:true,hasTouch:true});await m.goto(s.url+'material-x/'+path);await waitForFonts(m);await m.addStyleTag({content:'html{text-size-adjust:200%!important}'+rule(n)});await m.waitForTimeout(300);console.log('  200%',n,JSON.stringify(await m.evaluate(()=>{const nv=document.querySelector('.neighbors')!.getBoundingClientRect();return [...document.querySelectorAll('.neighbors mx-link-card')].map(e=>{const q=e.shadowRoot!.querySelector('a')!.getBoundingClientRect();return [(q.right-nv.right).toFixed(1),q.top.toFixed(0),getComputedStyle(e.querySelector('.neighbor-title')!).fontSize]})})));await m.context().close();}
+}
+await b.close();await s.close();

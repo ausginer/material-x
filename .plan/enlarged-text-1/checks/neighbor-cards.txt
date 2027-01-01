@@ -1,0 +1,95 @@
+The previous and next cards with the text at its own size, read on 2027-01-01 of a build of this branch's base at d9f8c795e, whose titles have the size of property 5 and whose cards are as on main.
+
+1. The 113 pages with the cards, in Chromium (probes/neighbor-cards-pages.ts.txt), at 320, 330, 340, 344, 345, 350, 355, 360, 375, 390, 412, 599, 600, 700, 840 and 1200px.
+"a": the cards wrap, with a basis of 12px under half of the row. "b": they stay side by side, and a long word is divided. The number is of pages whose cards differ from the base.
+
+115 paths
+113 pages with cards; differing: {"b320":6,"a320":4,"a330":4,"b330":4,"a340":4,"b340":4,"a344":4,"b344":4,"a345":4,"b345":4,"a350":4,"b350":4,"a355":2,"b355":2}
+
+The four pages of "a" at 320px: spec/foundations/interaction/states/, spec/foundations/layout/breakpoints/, spec/styles/, spec/styles/color/choosing-a-scheme/. "b" also divides _Notifications_ on spec/foundations/content-design/global-writing/ and overview/.
+On choosing-a-scheme at 320px, the base draws the previous card from 24 to 172.6px, and the next one begins at 166px.
+"a" makes the four pages 44px higher (states: 68px) in the cards' own box at 320px.
+
+2. Seven pages at each 1px from 320 to 364px, and at 840, 1200 and 1440px (probes/neighbor-cards.ts.txt). "12" and "7" are how many px under half of the row the basis is. "WIDE" would name a page whose cards aren't side by side and equally wide at the three wide windows, and none is named.
+"200%" is the emulation of a phone at 320px: how far each card ends past the row, its top, and its title's size.
+
+chromium spec/foundations/interaction/states/ base stacked to 0 | unequal none | drawn past its column to 349 by up to 15.3
+chromium spec/foundations/interaction/states/ 12 stacked to 338 | unequal 339-350 by up to 11.6 | drawn past its column to 0 by up to 0.0
+chromium spec/foundations/interaction/states/ 7 stacked to 348 | unequal 349-350 by up to 1.6 | drawn past its column to 0 by up to 0.0
+  200% 7 [["0.0","48090","32px"],["0.0","48230","32px"]]
+chromium spec/foundations/layout/breakpoints/ base stacked to 0 | unequal none | drawn past its column to 349 by up to 15.3
+chromium spec/foundations/layout/breakpoints/ 12 stacked to 338 | unequal 339-350 by up to 11.6 | drawn past its column to 0 by up to 0.0
+chromium spec/foundations/layout/breakpoints/ 7 stacked to 348 | unequal 349-350 by up to 1.6 | drawn past its column to 0 by up to 0.0
+  200% 7 [["0.0","69930","32px"],["0.0","70118","32px"]]
+chromium spec/styles/ base stacked to 0 | unequal none | drawn past its column to 356 by up to 18.6
+chromium spec/styles/ 12 stacked to 345 | unequal 346-356 by up to 11.1 | drawn past its column to 0 by up to 0.0
+chromium spec/styles/ 7 stacked to 355 | unequal 356-356 by up to 1.1 | drawn past its column to 0 by up to 0.0
+  200% 7 [["0.0","6958","32px"],["0.0","7146","32px"]]
+chromium spec/styles/color/choosing-a-scheme/ base stacked to 0 | unequal none | drawn past its column to 356 by up to 18.6
+chromium spec/styles/color/choosing-a-scheme/ 12 stacked to 345 | unequal 346-356 by up to 11.1 | drawn past its column to 0 by up to 0.0
+chromium spec/styles/color/choosing-a-scheme/ 7 stacked to 355 | unequal 356-356 by up to 1.1 | drawn past its column to 0 by up to 0.0
+  200% 7 [["0.0","13321","32px"],["0.0","13509","32px"]]
+chromium spec/foundations/content-design/overview/ base stacked to 0 | unequal none | drawn past its column to 0 by up to 0.0
+chromium spec/foundations/content-design/overview/ 12 stacked to 0 | unequal none | drawn past its column to 0 by up to 0.0
+chromium spec/foundations/content-design/overview/ 7 stacked to 0 | unequal none | drawn past its column to 0 by up to 0.0
+  200% 7 [["0.0","4279","32px"],["0.0","4419","32px"]]
+chromium components/navigation-bar/ base stacked to 0 | unequal none | drawn past its column to 0 by up to 0.0
+chromium components/navigation-bar/ 12 stacked to 0 | unequal none | drawn past its column to 0 by up to 0.0
+chromium components/navigation-bar/ 7 stacked to 0 | unequal none | drawn past its column to 0 by up to 0.0
+  200% 7 [["0.0","4776","32px"],["0.0","4916","32px"]]
+chromium components/buttons/ base stacked to 0 | unequal none | drawn past its column to 0 by up to 0.0
+chromium components/buttons/ 12 stacked to 0 | unequal none | drawn past its column to 0 by up to 0.0
+chromium components/buttons/ 7 stacked to 0 | unequal none | drawn past its column to 0 by up to 0.0
+  200% 7 [["0.0","3612","32px"],["0.0","3752","32px"]]
+firefox spec/foundations/interaction/states/ base stacked to 0 | unequal none | drawn past its column to 349 by up to 15.2
+firefox spec/foundations/interaction/states/ 12 stacked to 338 | unequal 339-349 by up to 11.5 | drawn past its column to 0 by up to 0.0
+firefox spec/foundations/interaction/states/ 7 stacked to 348 | unequal 349-349 by up to 1.5 | drawn past its column to 0 by up to 0.0
+firefox spec/foundations/layout/breakpoints/ base stacked to 0 | unequal none | drawn past its column to 349 by up to 15.2
+firefox spec/foundations/layout/breakpoints/ 12 stacked to 338 | unequal 339-349 by up to 11.5 | drawn past its column to 0 by up to 0.0
+firefox spec/foundations/layout/breakpoints/ 7 stacked to 348 | unequal 349-349 by up to 1.5 | drawn past its column to 0 by up to 0.0
+firefox spec/styles/ base stacked to 0 | unequal none | drawn past its column to 356 by up to 18.6
+firefox spec/styles/ 12 stacked to 345 | unequal 346-356 by up to 11.1 | drawn past its column to 0 by up to 0.0
+firefox spec/styles/ 7 stacked to 355 | unequal 356-356 by up to 1.1 | drawn past its column to 0 by up to 0.0
+firefox spec/styles/color/choosing-a-scheme/ base stacked to 0 | unequal none | drawn past its column to 356 by up to 18.6
+firefox spec/styles/color/choosing-a-scheme/ 12 stacked to 345 | unequal 346-356 by up to 11.1 | drawn past its column to 0 by up to 0.0
+firefox spec/styles/color/choosing-a-scheme/ 7 stacked to 355 | unequal 356-356 by up to 1.1 | drawn past its column to 0 by up to 0.0
+firefox spec/foundations/content-design/overview/ base stacked to 0 | unequal none | drawn past its column to 0 by up to 0.0
+firefox spec/foundations/content-design/overview/ 12 stacked to 0 | unequal none | drawn past its column to 0 by up to 0.0
+firefox spec/foundations/content-design/overview/ 7 stacked to 0 | unequal none | drawn past its column to 0 by up to 0.0
+firefox components/navigation-bar/ base stacked to 0 | unequal none | drawn past its column to 0 by up to 0.0
+firefox components/navigation-bar/ 12 stacked to 0 | unequal none | drawn past its column to 0 by up to 0.0
+firefox components/navigation-bar/ 7 stacked to 0 | unequal none | drawn past its column to 0 by up to 0.0
+firefox components/buttons/ base stacked to 0 | unequal none | drawn past its column to 0 by up to 0.0
+firefox components/buttons/ 12 stacked to 0 | unequal none | drawn past its column to 0 by up to 0.0
+firefox components/buttons/ 7 stacked to 0 | unequal none | drawn past its column to 0 by up to 0.0
+webkit spec/foundations/interaction/states/ base stacked to 0 | unequal none | drawn past its column to 349 by up to 15.3
+webkit spec/foundations/interaction/states/ 12 stacked to 338 | unequal 339-350 by up to 11.6 | drawn past its column to 0 by up to 0.0
+webkit spec/foundations/interaction/states/ 7 stacked to 348 | unequal 349-350 by up to 1.6 | drawn past its column to 0 by up to 0.0
+webkit spec/foundations/layout/breakpoints/ base stacked to 0 | unequal none | drawn past its column to 349 by up to 15.3
+webkit spec/foundations/layout/breakpoints/ 12 stacked to 338 | unequal 339-350 by up to 11.6 | drawn past its column to 0 by up to 0.0
+webkit spec/foundations/layout/breakpoints/ 7 stacked to 348 | unequal 349-350 by up to 1.6 | drawn past its column to 0 by up to 0.0
+webkit spec/styles/ base stacked to 0 | unequal none | drawn past its column to 356 by up to 18.6
+webkit spec/styles/ 12 stacked to 345 | unequal 346-356 by up to 11.1 | drawn past its column to 0 by up to 0.0
+webkit spec/styles/ 7 stacked to 355 | unequal 356-356 by up to 1.1 | drawn past its column to 0 by up to 0.0
+webkit spec/styles/color/choosing-a-scheme/ base stacked to 0 | unequal none | drawn past its column to 356 by up to 18.6
+webkit spec/styles/color/choosing-a-scheme/ 12 stacked to 345 | unequal 346-356 by up to 11.1 | drawn past its column to 0 by up to 0.0
+webkit spec/styles/color/choosing-a-scheme/ 7 stacked to 355 | unequal 356-356 by up to 1.1 | drawn past its column to 0 by up to 0.0
+webkit spec/foundations/content-design/overview/ base stacked to 0 | unequal none | drawn past its column to 0 by up to 0.0
+webkit spec/foundations/content-design/overview/ 12 stacked to 0 | unequal none | drawn past its column to 0 by up to 0.0
+webkit spec/foundations/content-design/overview/ 7 stacked to 0 | unequal none | drawn past its column to 0 by up to 0.0
+webkit components/navigation-bar/ base stacked to 0 | unequal none | drawn past its column to 0 by up to 0.0
+webkit components/navigation-bar/ 12 stacked to 0 | unequal none | drawn past its column to 0 by up to 0.0
+webkit components/navigation-bar/ 7 stacked to 0 | unequal none | drawn past its column to 0 by up to 0.0
+webkit components/buttons/ base stacked to 0 | unequal none | drawn past its column to 0 by up to 0.0
+webkit components/buttons/ 12 stacked to 0 | unequal none | drawn past its column to 0 by up to 0.0
+webkit components/buttons/ 7 stacked to 0 | unequal none | drawn past its column to 0 by up to 0.0
+
+3. The same in Chromium from 320 to 700px with a basis of 6px under half, which is the exact share of a card. At 320px it puts the cards of content-design/overview/ one under the other, which the base has side by side and whole.
+
+chromium spec/foundations/interaction/states/ 6 stacked to 350 | unequal none | drawn past its column to 0 by up to 0.0
+chromium spec/foundations/layout/breakpoints/ 6 stacked to 350 | unequal none | drawn past its column to 0 by up to 0.0
+chromium spec/styles/ 6 stacked to 357 | unequal none | drawn past its column to 0 by up to 0.0
+chromium spec/styles/color/choosing-a-scheme/ 6 stacked to 357 | unequal none | drawn past its column to 0 by up to 0.0
+chromium spec/foundations/content-design/overview/ 6 stacked to 320 | unequal none | drawn past its column to 0 by up to 0.0
+chromium components/navigation-bar/ 6 stacked to 0 | unequal none | drawn past its column to 0 by up to 0.0
+chromium components/buttons/ 6 stacked to 0 | unequal none | drawn past its column to 0 by up to 0.0

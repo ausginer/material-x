@@ -11,7 +11,8 @@
 - **A long word of a title goes on in the next line** where the enlarged title is wider than the window, such as _Naviga/tion_ at 200%. It has no hyphen.
 - **A button's label takes two lines** where one doesn't fit, and the button is then higher.
 - **_Rendered_ and _Markdown_, and the color variants,** stay one row and scroll sideways on their own.
-- **Without enlarged text, nothing else changes** from 320px.
+- **The previous and next cards are one under the other** where a word of a title doesn't fit beside the other card.
+- **Without enlarged text, nothing else changes** from 320px, but for those cards on four spec pages under 360px, which `main` draws wrong.
 
 ## How a phone enlarges a page
 
@@ -113,15 +114,15 @@ The [report](enlarged-text-report.md) departs from #1339 r1 in three places. All
 
 1. The titles' size, with the three rules that it replaces taken out. ET8 becomes witness 8 of #1339 r2.
 2. `main` with #1286 and #1343, then the spec pages: the switch _Rendered_ and _Markdown_, the facts, the toolbar's buttons, and the parts that #1343 adds.
-3. The previous and next cards. Then the rule that hides them goes out of the rows.
+3. The previous and next cards, by property 6 of `RD-292`, with the row of witness 10. Then the rule that hides them goes out of the rows. A wrapping row does it. The least width at which a card stays beside the other decides two things ([readings](checks/neighbor-cards.txt)): 12px under half of the row, the cards are up to 11.6px unequal in some windows, and 6px under half, which is the exact share, a page that is right today changes at 320px. 7px under half did neither on the seven pages read, and the reading of witness 9 covers the rest.
 4. The spec page in the rows' `PAGES`, the _Markdown_ view and the list of pages in ET3, and the switch in ET6.
 5. When #1344's repair is on `main`: ET4 reads the icons at 200% too.
 6. When #1342 is on `main`: the rule that wraps the swatches names `site-seeds` in place of `.seeds`. If this unit merges first, #1342 takes the change.
-7. The mutations of witnesses 1 to 8 for what the second part adds or changes, and the reading of witness 9 against a build of `main` with #1286 and #1343.
-8. The pull request's description, which says that nothing changes without enlarged text, and `Closes #1339` in place of `Refs`.
+7. The mutations of witnesses 1 to 8 and 10 for what the second part adds or changes, and the reading of witness 9 against a build of `main` with #1286 and #1343.
+8. The pull request's description, which says that without enlarged text only the titles on phones and the cards of four spec pages change, and names the four, and `Closes #1339` in place of `Refs`.
 9. The status sentences of `RD-292`, of the decision and of its amendment.
 
-The unit has a feature proof, because scrolling and line breaking are the engines' own. **The owner looks at the built pages before the merge,** the smaller titles and the 404 page among them.
+The unit has a feature proof, because scrolling and line breaking are the engines' own. **The owner looks at the built pages before the merge,** the smaller titles, the 404 page and the cards of the four spec pages among them.
 
 ## Not read
 
