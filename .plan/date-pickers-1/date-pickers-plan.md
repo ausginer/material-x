@@ -38,6 +38,8 @@
 
 **Amended an eighteenth time 2026-12-30 by the architect,** on the coordinator's task, on the owner's answer to Q7: (b), a known limit, with `RD-218`'s eighteenth amendment. [_A wheel that the browser undoes_](#a-wheel-that-the-browser-undoes) says what holds in place of the stopping rule, and has the implementer's final list, which begins with a merge of `main`. #1293 registers what is looked at later. The header had no line for the sixteenth and seventeenth amendments, and has them now. No row is new and no question is open.
 
+**Amended a nineteenth time 2027-01-01 by the architect,** on the coordinator's task, on the owner's answer to proof-26 of the [fifth feature proof](../reviews/date-pickers-1/feature-proof-5-claude.md) and on the implementer's repair of proof-27 at `1a3b07136`, with `RD-218`'s nineteenth amendment. [_A calendar that stays between two months_](#a-calendar-that-stays-between-two-months) has the rulings, what the implementer owes with the merge of `main`, and what the recheck reads. DP-64 and DP-65 change. No question is open.
+
 ## What a page and its users see
 
 - **A date field,** `mx-date-picker`. It works in a form as a text field does.
@@ -297,8 +299,8 @@ Behaviour rows, unless the last column names another layer. Each row fails under
 | DP-61 | `RD-218` 17 | A picker that joins the page and stays closed for some frames, and then joins it a second time, raises no uncaught error: the row listens to the window's `error` itself. A window that turns while the years or the input view is shown, and while the dialog is closed, has the right month in its place at the return to the calendar and at the next opening | Place the month in a calendar that isn't drawn |
 | DP-62 | `RD-218` 10, 17 | With a dialog 341.5px and 319.9167px wide, by `::part(impl)`, in both directions: the calendar opens on the selected month, in August 2025 and in November 2099. It is still there after half a second with no input, in its place and named by the header, and a press on _next_ shows the next month | Make a month's place depend on the calendar's width: by `clientWidth`, 341.5px fails for both dates, and 319.9167px for 2099 |
 | DP-63 | `RD-218` 17 | A window that turns one frame and five frames after a finger has left the months at 0.6 of a month, and after a wheel of 0.8 of a month, in both directions of the text and of the turn: the calendar ends in its place at the month before the scroll or the one after it, and no other month passes. The finger stands still for at least 100ms before it leaves, so that the browser goes on without a fling: a fling is a fast swipe, which a known limit of `RD-218` lets go on over more than one month. The finger needs Chromium's protocol | Make a month's place depend on the calendar's width, and place the month at each new width |
-| DP-64 | `RD-218` 10 | A wheel that turns downward over the days right after a press on _next_, and 100ms after it: the calendar ends in its place at the month that the button named. A finger that rests on the months for 300ms during that scroll and leaves: it ends in its place at one of the two months | Wait for `scrollend` alone; let every wheel take the scroll over, which fails for the wheel right after the press: left to right in 4 of 4 tries, right to left in 1 of 4 |
-| DP-65 | `RD-218` 10 | The row turns the container's snapping off itself, so it needs no moment of a browser's. A wheel across by 3px, by 0.4 and by 0.7 of a month, in both directions of the text: the calendar ends less than 1px from its place, at the month before the scroll or the one after it, which the header names. With the snapping on, a wheel of 0.4 and a wheel downward 2 and 5 frames later end so too, in several tries | Watch only a scroll that a button or a key started, which fails in every engine; count 0.01 of a month as being in place, which fails the 3px |
+| DP-64 | `RD-218` 10 | A wheel that turns downward over the days right after a press on _next_, and 100ms after it: the calendar ends in its place at the month that the button named. A finger that rests on the months for 300ms during that scroll and leaves: it ends in its place at one of the two months. A wheel that turns the months back during that scroll, and the same turn with Shift: the calendar ends in its place at a month that the wheel turned back to. In these turns, the picker's time of standing still doesn't run until the header names such a month, because a busy machine can undo the turn by then, as `RD-218`'s known limits say | Wait for `scrollend` alone; let every wheel take the scroll over, which fails for the wheel right after the press: left to right in 4 of 4 tries, right to left in 1 of 4. For the wheel that turns back: let it keep the button's month, or let no wheel take the scroll over, and for Shift let no wheel with Shift do so |
+| DP-65 | `RD-218` 10 | The row turns the container's snapping off itself, so it needs no moment of a browser's. A wheel across by 3px, by 0.4 and by 0.7 of a month, in both directions of the text: the calendar ends less than 1px from its place, at the month before the scroll or the one after it, which the header names. With the snapping on, a wheel of 0.4 and a wheel downward 2 and 5 frames later end so too, in several tries. A try in which the wheel downward stops the picker's own scroll before its first step is `RD-218`'s known limit, and the row doesn't count it | Watch only a scroll that a button or a key started, which fails in every engine; count 0.01 of a month as being in place, which fails the 3px |
 | DP-66 | `RD-218` 10, 11 | The page writes a date in March 2027, and one frame later the row moves the container back by a month. Shift+PageDown from 17 August 2025, and the row then moves the container back to the old place. Each time the calendar ends at the new date's month, in its place and named by the header, in both directions of the text, and after the key 17 August 2026 has the focus. In Chromium, the same date written 1 and 5 frames after a wheel of 0.4 and after a fast swipe stays shown too | Forget the month once it is placed, which fails in every engine; leave the focus where the redrawn days put it |
 | DP-67 | `RD-218` 17 | The page gives the host of an open picker `display: none` and takes it away 300ms later: at rest, during the scroll of _next_, and right after a wheel of 0.4 of a month. The month is in its place and the header names it: August, September, and one of the two. A date that the page writes while the picker is hidden is shown in its place too | Place no month at the return: with _next_ it fails in every engine. At rest the percentages keep the month, so that case no longer fails in WebKit. The date fails under another change: a jump forgets its month once it is placed |
 | DP-68 | `RD-218` 19 | A mouse press on a day draws a wave inside its circle that starts at the press, and it fades after the release, also when the press selected the day. The same on a year and on the button for the years, in their shapes. A press on a disabled day draws none, and neither does a swipe that starts on a day, in a try where the browser takes it for a scroll less than 150ms after the touch's `pointerdown`, by the page's own times. The row repeats a try in which the browser took longer, as DP-37 repeats a scroll that ended at its first frame. The finger needs Chromium's protocol | Draw the wave on a disabled day; let the selection's redraw remove it; start it at the `pointerdown` of a touch |
@@ -682,7 +684,7 @@ The answer to the implementer's [readings](implementation-report.md#the-rows-on-
 
   Each is one more rule on the browser's scroll, which the [repair's list](#the-repair-that-keeps-the-swipe) excludes. Neither was tried. The end is a right state, so the property is narrower: `RD-218`'s seventeenth amendment makes it a known limit.
 
-- **The row** repeats a try in which the page heard of the wheel 200ms or more after the last scroll event before it, up to nine times, and the report says how many tries were repeated. Its witness doesn't change.
+- **The row** repeats a try in which the page heard of the wheel 200ms or more after the last scroll event before it, up to nine times, and the report says how many tries were repeated. Its witness doesn't change. _(Dated 2027-01-01: the row repeats no try any more, by [a later ruling](#a-calendar-that-stays-between-two-months).)_
 
 **2. DP-15: I can't tell without its cause, so it goes to the owner as [Q7](#q7--does-a-turn-of-the-wheel-that-the-browser-undoes-stop-the-unit).** Nothing is written for it before his answer.
 
@@ -715,7 +717,7 @@ The rule of [_The repair that keeps the swipe_](#the-repair-that-keeps-the-swipe
 
 - **No code of the picker changes for a way in which the calendar loses its month or a scroll of the user's,** whatever its cause and however small its repair. Nothing is added to the months' scroll, neither a rule, a condition, a time nor a listener, and nothing of the virtualizer starts.
 - **Such a case doesn't stop the unit.** The implementer or the feature proof that finds it reports it with its reading. The architect adds it to `RD-218`'s known limits and amends #1293, and the unit goes on.
-- **A case whose end is wrong goes to the owner as a question,** and the rest of the unit goes on meanwhile. Its end is wrong if the selected date or what _OK_ gives changes, or if the months stand still off a month's place for more than a second. Each limit that he accepted ends at a month, in its place, with its name, and this is my reading of an answer that spoke of such a case.
+- **A case whose end is wrong goes to the owner as a question,** and the rest of the unit goes on meanwhile. Its end is wrong if the selected date or what _OK_ gives changes, or if the months stand still off a month's place for more than a second. Each limit that he accepted ends at a month, in its place, with its name, and this is my reading of an answer that spoke of such a case. _(Dated 2027-01-01: proof-26 was such a case, and the owner accepted it. It is the one limit that doesn't end at a month. Another way to such an end still goes to him.)_
 - **A row of this plan that fails in the case that it names is answered as before.** The code is repaired when a change of the unit broke what the row asks, and the row when its own expectation is what failed. A failure that comes only on a busy machine, with the code as it is, is a case of the first point. A finding on another part of the picker is answered as before.
 
 #### What the implementer owes
@@ -725,12 +727,59 @@ On `material-x/date-pickers-1`, from `426e495f4`. **The list is final,** and rep
 1. **Merge `main` first.** At `cef71505a` it has five commits that the branch hasn't, and `git merge-tree` finds no conflict with `426e495f4`. What they bring to the picker:
    - **#1259 changes the shared `useDialogLayer`,** which `mx-modal-date-picker` uses. The layer now waits for the CSS transitions of the component's closing alone, and neither waits for another animation in it nor finishes one (`repo:RD-159` property 6, its bullet of 2026-12-29). The picker's ripples are animations of the Web Animations API, so a closing no longer waits for a ripple, as for the one of _OK_. **The dialog's rows of its closing and its layer run again in Chromium:** DP-20 and DP-48 to DP-50. `RD-159` names #944's rows on the hook as the bullet's witnesses for each component that uses it, so the picker owes no row for it.
    - **#1218 changes `useChildren`,** which no source of the picker and none of the elements that it imports uses. #1236, #1263 and #1248 change no file that the picker's sources import. The site's rows run again after the merge, in point 4.
-2. **DP-64 as amended** in point 1 of [_The rows on a busy machine_](#the-rows-on-a-busy-machine): the row repeats a try in which the page heard of the wheel 200ms or more after the last scroll event before it, up to nine times.
+2. **DP-64 as amended** in point 1 of [_The rows on a busy machine_](#the-rows-on-a-busy-machine): the row repeats a try in which the page heard of the wheel 200ms or more after the last scroll event before it, up to nine times. _(Dated 2027-01-01: the row repeats no try any more, by [a later ruling](#a-calendar-that-stays-between-two-months).)_
 3. **DP-15 repeats a try** in which the months went back by one month with no call of the picker's own `scrollTo()`, up to nine times. Its witness doesn't change.
 4. **The runs, after the merge.** Each amended row passes 20 of 20 runs alone in Chromium on a machine whose load is at least three times its number of cores. Then, once in Chromium: the picker's eight behavior and spec files, and the shared suites that list it. Then the typecheck of material-x and the site, the site's rows of the components and the roadmap, `docs-build` with `docs-smoke`, and the legacy scan. Start a browser run only while `.scripts/coordinator.sh status memory` shows `anon` under about 11 GB.
 5. **The report, and the push.** The report names the merge, the readings of points 2 and 3 with how many tries each row repeated, and the runs. `RD-218`'s eighteenth amendment implements nothing, so it gets no status sentence. #1178's description says `Refs #1293` beside what it says of #936, because the readings of #1293 merge with this unit and its repair doesn't.
 
 **Then the visual baselines and the new feature proof follow,** as [the list of the implementer's notes](#the-implementers-notes-on-the-repair) says. The proof reads `RD-218`'s known limits as limits, and treats a new way of losing the month as [what holds now](#what-holds-in-place-of-the-stopping-rule) says.
+
+### A calendar that stays between two months
+
+The answer to proof-26 to proof-28 of the [fifth feature proof](../reviews/date-pickers-1/feature-proof-5-claude.md), at `1a3b07136`. I read the proof's [readings](../reviews/date-pickers-1/checks/runs-5.txt), the implementer's [readings](checks/repair-16-wheel-back.txt) and his rows, and `useScrollPool.ts`. I ran nothing.
+
+| Finding | Ruling |
+| --- | --- |
+| proof-26, a wheel downward leaves the calendar between two months | **A known limit,** by the owner's answer (a) of 2026-12-31. No repair now |
+| proof-27, a row of DP-64 that fails in WebKit | **Repaired in the row.** The picker's own part of it is a second known limit |
+| proof-28, #1178's description | **Accepted.** The implementer corrects it with the merge of `main` |
+
+**1. The second known limit is one of its own.** The seventeenth amendment's limit is a wheel that the page hears of only after the picker has sent the months on. In the implementer's five tries, the picker had sent nothing on before the page heard of the wheel, and it took the wheel back afterwards. So the older limit doesn't cover them. They end at a month, in its place and with its name, so no question goes to the owner ([the rule](#what-holds-in-place-of-the-stopping-rule)).
+
+**2. DP-64's rows hold the picker's time of standing still. Accepted,** in place of the repeated try.
+
+- **What the rows are for** is that a wheel takes over the scroll of the button. That doesn't depend on the 200ms, and the three witnesses still fail the rows.
+- **A repeated try can't do it.** At a load of 56 to 91, 3 of 10 rows in WebKit had ten late tries in a row.
+- **What no row shows now** is what the picker does with a wheel that comes late. That is #1293, whose witnesses let the picker's time run.
+
+**3. DP-65 owes the same care.** Two of its tries failed in Chromium in one of the proof's two whole runs, at a load of 74. They are the act of proof-26. The proof didn't trace them, so the cause is probable and not shown. In the merge queue, such a failure would stop pull requests that have nothing to do with the picker.
+
+- **Required:** in the tries of a wheel across and one downward, the known limit doesn't fail the row, and every other end off a month still does.
+- **The way that I recommend** is DP-64's: the picker's time of standing still doesn't run until the page has heard of the wheel downward. Chromium stops a scroll before it tells the page of the wheel, so the picker's own scroll then always starts after the stop. A repeated try could run out, as DP-64's did. The implementer may choose another way that meets the property.
+
+**4. DP-15 keeps its repeated try.** In its limit the browser moves the months back, and no time of the picker's is in it. **One thing isn't read:** the picker can also take back a wheel that turns at rest, as WebKit's traces show. That try has a `scrollTo()` of the picker's own, so the row doesn't repeat it, and it would fail.
+
+**Where a repair of proof-26 could start, for #1293:** the picker takes months that didn't move since it sent them on for months at the nearest place that the browser can reach. A scroll that was stopped before its first step looks the same. Nobody has looked for a sign that tells the two apart.
+
+**What the implementer owes,** on `material-x/date-pickers-1`. No code of the picker changes, but for what the merge needs:
+
+1. **Merge `main`.** At `3761ac9fd`, `git merge-tree` finds conflicts in two files, `packages/material-x/package.json` and `tests/traits-baseline.browser.test.ts`. Of what `main` changes, the picker uses the text field (its `type`, and `sync` in `TextFieldCore.ts`), the press of a button by Space (`press.ts`) and the ripple.
+2. **DP-65** as point 3 says. Its witness, a watch over the scrolls that code started alone, still fails it.
+3. **A reading of DP-15 in WebKit,** in 20 runs alone. If the picker takes a wheel back there, the row gets DP-64's way beside its repeated try. Otherwise it stays.
+4. **The runs.** DP-65 passes 20 of 20 runs in Chromium, in two files side by side as the proof ran its probe. The load for this point and for point 3 is at least three times the number of cores. Then, once in Chromium after the merge: the picker's eight behavior and spec files and the shared suites that list it. Then the typecheck of material-x and of the site, the site's rows of the components and the roadmap, `docs-build` with `docs-smoke`, and the legacy scan.
+5. **#1178's description:** the `main` that is merged, the state of the images, and #1293's four known limits in place of two. The sentence that each scroll ends at a month names the exception.
+6. **The report,** with its status line, and the push.
+
+**What the recheck reads before the closure.** It reads the head that has all of this, and not `1a3b07136`, because the merge changes what the picker runs on:
+
+1. **The rows that changed since `86def4f64`:** DP-64's three, DP-65's and, if it changed, DP-15's, each with its witnesses, in the three engines. DP-64's were never run in Firefox as they are now. Each runs in ten runs more on a busy machine, in the three engines.
+2. **That the picker's own code is the one of `86def4f64`,** but for what the merge needed. The fifth proof's readings of the scroll then stand, and none of its probes and no other mutation runs again.
+3. **The merge:** how the two conflicts were resolved, and the picker's eight files with the shared suites once in the three engines. The fifth proof ran them before `main` changed the text field and the button.
+4. **The images:** #1179 is recorded from `86def4f64`. If the recording of the new head changes an image, the inspection covers that image.
+5. **The records:** `RD-218`'s nineteenth amendment, `RD-125` property 2, #1293, and #1178's description against proof-28.
+6. **`verify` on that head,** with its jobs `firefox` and `webkit`, which didn't run for the fifth proof.
+
+**The four limits of #1293 aren't findings of the recheck.** A new way in which a scroll ends off a month still goes to the owner.
 
 ### The virtualizer, if the scroll fails again
 
@@ -983,6 +1032,10 @@ On 2026-12-22, given with Mx Architect Explainer and relayed by the coordinator.
 **On 2026-12-30,** relayed by the coordinator:
 
 - **Q7 (b):** a known limit. In his words, what stops is only the attempts to repair the scroll. The component goes on with the limit for now, and what can be done about it is looked at later.
+
+**On 2026-12-31,** relayed by the coordinator:
+
+- **proof-26 of the fifth feature proof, (a):** the calendar that stays between two months is a known limit, and isn't repaired now. #1293 has it, with the other ways in which a busy machine spoils a turn of the wheel.
 
 He accepted P2 on 2026-12-25, with no change. Since 2026-12-25 the docked field of Q1 is `mx-date-picker`, and its calendar can open in the one-date dialog. There are still three elements.
 
