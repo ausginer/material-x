@@ -70,6 +70,37 @@ async function swipe(
   await commands.swipe([x, y], [x, y + way], duration);
 }
 
+type Finger = Readonly<{
+  /** Drags by `way` pixels, up when it is negative. */
+  go(way: number): Promise<void>;
+  lift(): Promise<void>;
+}>;
+
+/** Puts a finger on the field's middle. */
+async function touchDown(field: ScrollField): Promise<Finger> {
+  const [x, y] = centreOf(field);
+  let at = y;
+  await commands.touch('touchStart', [x, at]);
+
+  return {
+    async go(way) {
+      const end = at + way;
+
+      while (at !== end) {
+        at += Math.sign(way) * Math.min(5, Math.abs(end - at));
+        // oxlint-disable-next-line no-await-in-loop -- each point follows the last
+        await commands.touch('touchMove', [x, at]);
+        // oxlint-disable-next-line no-await-in-loop -- each frame follows the last
+        await nextFrame();
+      }
+    },
+    async lift() {
+      await commands.touch('touchEnd');
+      await whenRested(field);
+    },
+  };
+}
+
 /** The scroll position on each frame until the field rests. */
 async function recordTops(
   field: ScrollField,
@@ -988,37 +1019,6 @@ describe.runIf(hasTouch)('A finger on a field that gets disabled', () => {
 });
 
 describe.runIf(hasTouch)('A finger and a number that the field holds', () => {
-  type Finger = Readonly<{
-    /** Drags by `way` pixels, up when it is negative. */
-    go(way: number): Promise<void>;
-    lift(): Promise<void>;
-  }>;
-
-  /** Puts a finger on the field's middle. */
-  async function touchDown(field: ScrollField): Promise<Finger> {
-    const [x, y] = centreOf(field);
-    let at = y;
-    await commands.touch('touchStart', [x, at]);
-
-    return {
-      async go(way) {
-        const end = at + way;
-
-        while (at !== end) {
-          at += Math.sign(way) * Math.min(5, Math.abs(end - at));
-          // oxlint-disable-next-line no-await-in-loop -- each point follows the last
-          await commands.touch('touchMove', [x, at]);
-          // oxlint-disable-next-line no-await-in-loop -- each frame follows the last
-          await nextFrame();
-        }
-      },
-      async lift() {
-        await commands.touch('touchEnd');
-        await whenRested(field);
-      },
-    };
-  }
-
   it('should follow it back from a number that the page keeps', async () => {
     const field = await createField({ value: '40' });
     const log = recordEvents(field);
@@ -1470,30 +1470,18 @@ describe('A list that the page changes during a movement', () => {
     });
   });
 
-  it.each(
-    [
-      { name: 'highest number', change: toLonger, count: 3, isRead: true },
-      // The scroll position moves with the first number. WebKit then ends its
-      // glide, and in Chromium a notch that comes right after it can go farther.
-      {
-        name: 'lowest number',
-        change: toOtherStart,
-        count: 1,
-        isRead: server.browser !== 'webkit',
-      },
-    ].filter(({ isRead }) => isRead),
-  )(
+  it.each(CHANGES)(
     'should go as far with a wheel as without the page when it changes the $name',
     { tags: ['playwright'] },
-    async ({ change, count }) => {
+    async ({ change }) => {
       const plain = await createChanging();
-      await turnWheel(plain, NOTCH, count, 20);
+      await turnWheel(plain, NOTCH, 3, 20);
       const { value } = plain;
       plain.remove();
       const field = await createChanging(change);
       const log = recordEvents(field);
 
-      await turnWheel(field, NOTCH, count, 20);
+      await turnWheel(field, NOTCH, 3, 20);
 
       // More than the first change of the list.
       expect(value).toBeGreaterThan(41);
@@ -1509,33 +1497,88 @@ describe('A list that the page changes during a movement', () => {
     },
   );
 
-  it.runIf(hasTouch)(
-    'should not end a fling when the page changes the highest number',
-    async () => {
+  it.runIf(hasTouch).each(CHANGES)(
+    'should go as far with a fling as the browser when the page changes the $name',
+    async ({ change }) => {
       document.body.style.paddingBlockStart = '300px';
       onTestFinished(() => {
         document.body.style.paddingBlockStart = '';
       });
-      const field = await createChanging(toLonger, {
+      const field = await createChanging(change, {
         value: '1000',
         max: '2000',
       });
       const log = recordEvents(field);
+      const scroller = getScroller(field);
+      const start = scroller.scrollTop;
+      // How far the browser's scrolling went. Two flings are never the same, so
+      // another one can't tell it.
+      let way = 0;
+      // Runs before the field's own listener, which starts the field's way.
+      field.shadowRoot!.addEventListener(
+        'scrollend',
+        () => {
+          way = scroller.scrollTop - start;
+        },
+        { capture: true, once: true },
+      );
 
       await swipe(field, -200, 30);
       await whenRested(field);
 
-      // The finger alone goes 4 numbers.
-      expect(field.value).toBeGreaterThan(1030);
+      // The finger alone goes 4 numbers, and the first change is at the first one.
+      expect(way / ROW).toBeGreaterThan(30);
       expect({
         middle: readMiddle(field).text,
         changes: countChanges(log),
         last: log.at(-1),
       }).toStrictEqual({
-        middle: String(field.value),
+        middle: String(1000 + Math.round(way / ROW)),
         changes: 1,
-        last: `change ${field.value}`,
+        last: `change ${1000 + Math.round(way / ROW)}`,
       });
+    },
+  );
+
+  it.runIf(hasTouch).each(CHANGES)(
+    'should stay under a finger when the page changes the $name',
+    async ({ change }) => {
+      const field = await createChanging(change);
+      const log = recordEvents(field);
+
+      const finger = await touchDown(field);
+      await finger.go(-5 * ROW);
+      await finger.lift();
+
+      expect({
+        middle: readMiddle(field),
+        changes: countChanges(log),
+        last: log.at(-1),
+      }).toStrictEqual({
+        middle: { text: '45', offset: 0, fontSize: 57 },
+        changes: 1,
+        last: 'change 45',
+      });
+    },
+  );
+
+  it.runIf(hasTouch)(
+    'should not move under a finger that rests when the page changes the lowest number',
+    async () => {
+      const field = await createField({ value: '40', max: '1000' });
+      const scroller = getScroller(field);
+      const finger = await touchDown(field);
+      await finger.go(-1.4 * ROW);
+      await whenFree();
+      const top = scroller.scrollTop;
+
+      field.min = 7;
+      await nextFrame();
+      await nextFrame();
+      const resting = scroller.scrollTop;
+      await finger.lift();
+
+      expect(resting).toBe(top);
     },
   );
 
@@ -1583,31 +1626,261 @@ describe('A list that the page changes during a movement', () => {
     },
   );
 
-  it('should go on with its own way when the page changes the lowest number during it', async () => {
-    const field = await createField({ value: '40' });
+  describe.each([
+    {
+      stage: 'a scroll',
+      act: async (field: ScrollField) => {
+        await glide(getScroller(field), 13, 6);
+      },
+    },
+    {
+      stage: 'the glide of a notch',
+      act: async (field: ScrollField) => {
+        getScroller(field).dispatchEvent(
+          new WheelEvent('wheel', { deltaY: NOTCH }),
+        );
+        await glide(getScroller(field), 20, 2);
+      },
+    },
+    {
+      stage: 'its own way',
+      act: async (field: ScrollField) => {
+        field.focus();
+        await userEvent.keyboard('{ArrowDown}');
+      },
+    },
+  ])('during $stage', ({ act }) => {
+    it.each([
+      ...CHANGES,
+      {
+        name: 'step',
+        change: (field: ScrollField) => {
+          field.step = 0.5;
+        },
+      },
+    ])(
+      'should not move the scroll position when the page changes the $name',
+      async ({ change }) => {
+        const field = await createField({ value: '40', max: '1000' });
+        const scroller = getScroller(field);
+        await whenFree();
+        await act(field);
+        const { value } = field;
+        const top = scroller.scrollTop;
+        const scrollTo = vi.spyOn(scroller, 'scrollTo');
+
+        change(field, 1);
+        const changed = scroller.scrollTop;
+        await nextFrame();
+        await nextFrame();
+
+        expect({ value: field.value, top: changed }).toStrictEqual({
+          value,
+          top,
+        });
+        expect(scrollTo).not.toHaveBeenCalled();
+      },
+    );
+  });
+
+  it.each([
+    { from: '0', to: 38, end: '38' },
+    { from: '37', to: 0, end: '37' },
+  ])(
+    'should end a wheel towards the start on $end when the lowest number becomes $to for $from during it',
+    { tags: ['playwright'] },
+    async ({ from, to, end }) => {
+      const field = await createChanging(
+        (changing) => {
+          changing.min = to;
+        },
+        { min: from },
+      );
+      const log = recordEvents(field);
+
+      await turnWheel(field, -NOTCH, 5, 20);
+
+      expect({
+        middle: readMiddle(field),
+        changes: countChanges(log),
+        last: log.at(-1),
+      }).toStrictEqual({
+        middle: { text: end, offset: 0, fontSize: 57 },
+        changes: 1,
+        last: `change ${end}`,
+      });
+    },
+  );
+
+  it('should stop a scroll at the number that the list now begins at', async () => {
+    const field = await createChanging((changing) => {
+      changing.min = 38;
+    });
+    const log = recordEvents(field);
     await whenFree();
-    field.focus();
-    await userEvent.keyboard('{ArrowDown}');
-    const spy = vi.spyOn(getScroller(field), 'scrollTo');
 
-    field.min = 7;
+    await glide(getScroller(field), -13, 20);
 
-    expect(spy).toHaveBeenLastCalledWith({
-      top: 34 * ROW,
-      behavior: 'smooth',
+    expect({ middle: readMiddle(field), log }).toStrictEqual({
+      middle: { text: '38', offset: 0, fontSize: 57 },
+      log: ['input 39', 'input 38'],
     });
   });
 
-  it('should not move on its own way when the page changes the highest number during it', async () => {
-    const field = await createField({ value: '40' });
+  it.each([
+    {
+      name: 'a notch during its own way',
+      value: '41',
+      act: async (field: ScrollField) => {
+        const scroller = getScroller(field);
+        field.focus();
+        await userEvent.keyboard('{ArrowDown}');
+        await vi.waitFor(() => expect(scroller.scrollTop).toBe(41 * ROW));
+        // The browser drops its glide, as Firefox can.
+        scroller.dispatchEvent(new WheelEvent('wheel', { deltaY: -NOTCH }));
+      },
+    },
+    {
+      name: 'a small step',
+      value: '40',
+      act: async (field: ScrollField) => {
+        const scroller = getScroller(field);
+        scroller.dispatchEvent(new WheelEvent('wheel', { deltaY: -3 }));
+        await glide(scroller, -3, 1);
+        await nextFrame();
+      },
+    },
+  ])(
+    'should stay on the number that the list now begins at after $name towards the start',
+    async ({ value, act }) => {
+      const field = await createField({ value: '40', max: '1000' });
+      await whenFree();
+      await act(field);
+      const log = recordEvents(field);
+
+      field.min = Number(value);
+      await whenRested(field);
+
+      expect({ middle: readMiddle(field), log }).toStrictEqual({
+        middle: { text: value, offset: 0, fontSize: 57 },
+        log: [],
+      });
+    },
+  );
+
+  it(
+    'should reach the numbers that the page added before the first one with the next notch',
+    { tags: ['playwright'] },
+    async () => {
+      const field = await createChanging(
+        (changing) => {
+          changing.min = 0;
+        },
+        { min: '37' },
+      );
+      await turnWheel(field, -NOTCH, 5, 20);
+      const log = recordEvents(field);
+
+      await turnWheel(field, -NOTCH);
+
+      expect(field.value).toBeLessThan(37);
+      expect({
+        middle: readMiddle(field),
+        last: log.at(-1),
+      }).toStrictEqual({
+        middle: { text: String(field.value), offset: 0, fontSize: 57 },
+        last: `change ${field.value}`,
+      });
+    },
+  );
+
+  it('should reach the numbers that the page added before the first one with a key', async () => {
+    const field = await createChanging(
+      (changing) => {
+        changing.min = 0;
+      },
+      { min: '37' },
+    );
+    const log = recordEvents(field);
+    field.focus();
+
+    await userEvent.keyboard('{ArrowUp}'.repeat(5));
+    await whenRested(field);
+
+    expect({ middle: readMiddle(field), last: log.at(-1) }).toStrictEqual({
+      middle: { text: '35', offset: 0, fontSize: 57 },
+      last: 'change 35',
+    });
+  });
+
+  it.each([
+    { name: 'in the field', way: -ROW },
+    { name: 'above it', way: -68 },
+  ])(
+    'should reach a number that the page added before the first one with a press $name',
+    async ({ way }) => {
+      const field = await createField(
+        { value: '37', min: '37', max: '1000' },
+        createBox('padding-block-start: 100px;'),
+      );
+      const log = recordEvents(field);
+      await whenFree();
+      const scroller = getScroller(field);
+      // A small movement, during which the list gets more numbers.
+      await glide(scroller, 3, 1);
+      field.min = 0;
+
+      const [x, y] = centreOf(field);
+      await commands.pointerPress(x, y + way);
+      await commands.pointerRelease();
+      await whenRested(field);
+
+      expect({ middle: readMiddle(field), log }).toStrictEqual({
+        middle: { text: '36', offset: 0, fontSize: 57 },
+        log: ['input 36', 'change 36'],
+      });
+    },
+  );
+
+  it('should not jump at a key that goes to a number added before the first one', async () => {
+    const field = await createField({ value: '37', min: '37', max: '1000' });
     await whenFree();
     field.focus();
-    await userEvent.keyboard('{ArrowDown}');
+    await glide(getScroller(field), 20, 1);
+    field.min = 0;
     const spy = vi.spyOn(getScroller(field), 'scrollTo');
 
-    field.max = 90;
+    await userEvent.keyboard('{ArrowUp}');
 
-    expect(spy).not.toHaveBeenCalled();
+    expect(spy.mock.calls).toStrictEqual([
+      [{ top: 37 * ROW + 20, behavior: 'instant' }],
+      [{ top: 36 * ROW, behavior: 'smooth' }],
+    ]);
+  });
+
+  it('should go on with its own way from before the number that the list now begins at', async () => {
+    const field = await createChanging(
+      (changing) => {
+        changing.min = 40;
+      },
+      { value: '30', max: '100' },
+    );
+    const log = recordEvents(field);
+    await whenFree();
+    const spy = vi.spyOn(getScroller(field), 'scrollTo');
+    field.focus();
+
+    await userEvent.keyboard('{PageDown}');
+    await nextFrame();
+    await nextFrame();
+    const calls = [...spy.mock.calls];
+    await whenRested(field);
+
+    expect(calls).toStrictEqual([[{ top: 40 * ROW, behavior: 'smooth' }]]);
+    expect({ middle: readMiddle(field), log }).toStrictEqual({
+      middle: { text: '40', offset: 0, fontSize: 57 },
+      log: ['input 40', 'change 40'],
+    });
   });
 
   it('should go one number after a small step when the page changes the lowest number after it', async () => {
@@ -1625,23 +1898,6 @@ describe('A list that the page changes during a movement', () => {
       middle: { text: '41', offset: 0, fontSize: 57 },
       log: ['input 41', 'change 41'],
     });
-  });
-
-  it('should not take its own move to the new places for a step of the wheel', async () => {
-    const field = await createField({ value: '40' });
-    const scroller = getScroller(field);
-    await whenFree();
-    field.focus();
-    await userEvent.keyboard('{ArrowDown}');
-    // A notch during the field's own way, which ends that way when it leaps.
-    scroller.dispatchEvent(new WheelEvent('wheel', { deltaY: NOTCH }));
-    const spy = vi.spyOn(scroller, 'scrollTo');
-
-    field.min = 7;
-    await nextFrame();
-    await nextFrame();
-
-    expect(spy).toHaveBeenCalledOnce();
   });
 
   it('should stay on its number near the end when the page takes the first ones away', async () => {
@@ -1663,24 +1919,79 @@ describe('A list that the page changes during a movement', () => {
     });
   });
 
-  it('should go as far with a notch right after the page changed the lowest number at rest', async () => {
-    const field = await createField({ value: '40' });
+  it.each([
+    { from: '5', to: 3, sign: 1, end: '43' },
+    { from: '7', to: 5, sign: 1, end: '43' },
+    { from: '5', to: 7, sign: -1, end: '37' },
+    { from: '3', to: 5, sign: -1, end: '37' },
+  ])(
+    'should end a notch on $end right after the lowest number became $to for $from at rest',
+    async ({ from, to, sign, end }) => {
+      const field = await createField({ value: '40', min: from });
+      const scroller = getScroller(field);
+      await whenFree();
+
+      field.min = to;
+      await nextFrame();
+      scroller.dispatchEvent(new WheelEvent('wheel', { deltaY: sign * NOTCH }));
+
+      // A glide with an uneven start, which ends at the place that the notch
+      // asks for.
+      for (const way of [4, 3, 63, 46, 4]) {
+        // oxlint-disable-next-line no-await-in-loop -- each step follows the last
+        await glide(scroller, sign * way, 1);
+      }
+
+      await whenRested(field);
+
+      expect(readMiddle(field).text).toBe(end);
+    },
+  );
+
+  /** Scrolls by 25 numbers towards the start, as a fast wheel does. */
+  async function scrollFarUp(field: ScrollField): Promise<void> {
     const scroller = getScroller(field);
+    scroller.dispatchEvent(new WheelEvent('wheel', { deltaY: -25 * ROW }));
+    await glide(scroller, -5 * ROW, 5);
+    await whenRested(field);
+  }
+
+  it('should reach the first number at once after the page changed it twice at rest', async () => {
+    const field = await createField({ value: '37', min: '37' });
     await whenFree();
 
-    field.min = 1;
+    field.min = 20;
     await nextFrame();
-    scroller.dispatchEvent(new WheelEvent('wheel', { deltaY: NOTCH }));
+    field.min = 0;
+    await nextFrame();
+    await scrollFarUp(field);
 
-    // A glide that slows down at the place that the notch asks for.
-    for (const way of [70, 46, 4]) {
-      // oxlint-disable-next-line no-await-in-loop -- each step follows the last
-      await glide(scroller, way, 1);
-    }
+    expect(readMiddle(field).text).toBe('12');
+  });
 
-    await whenRested(field);
+  it('should reach the first number at once when the page changes it during a movement and right after it', async () => {
+    const field = await createField({ value: '38', min: '37' });
+    await whenFree();
+    field.addEventListener(
+      'input',
+      () => {
+        field.min = 20;
+      },
+      { once: true },
+    );
+    const changed = new Promise((resolve) => {
+      field.addEventListener('change', resolve, { once: true });
+    });
+    await glide(getScroller(field), -13, 4);
+    await changed;
+    await nextFrame();
+    await nextFrame();
 
-    expect(readMiddle(field).text).toBe('43');
+    field.min = 0;
+    await nextFrame();
+    await scrollFarUp(field);
+
+    expect(readMiddle(field).text).toBe('12');
   });
 
   it('should still give the change of a field that the page disables too', async () => {
