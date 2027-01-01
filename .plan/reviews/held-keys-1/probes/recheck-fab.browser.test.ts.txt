@@ -1,0 +1,24 @@
+import { it } from 'vitest';
+import { commands, server } from 'vitest/browser';
+import '../src/fab-menu/fab-menu.ts';
+import '../src/icon/icon.ts';
+import { nextFrame } from './browser.ts';
+import { frameAndTask } from './menu/menu-opener.ts';
+
+const wait = async (ms: number) => await new Promise((r) => { setTimeout(r, ms); });
+const downs = async (key: string, count: number) => { for (let i = 0; i < count; i++) { await commands.keyPress(key as any); await frameAndTask(); } };
+
+// A key that is first pressed on a button of the page, and held while focus moves to the closed FAB.
+it('fab', { tags: ['playwright'], timeout: 60_000 }, async () => {
+  for (const key of ['Enter', 'Space']) {
+    document.body.innerHTML = '<button id="before">Before</button><mx-fab-menu id="m" aria-label="A" style="position: fixed; bottom: 16px; right: 16px"><mx-icon slot="icon">add</mx-icon><mx-fab-menu-item>One</mx-fab-menu-item></mx-fab-menu>';
+    await nextFrame(); await nextFrame();
+    const m: any = document.querySelector('#m'), fab = m.shadowRoot.querySelector('.fab'); let presses = 0;
+    fab.addEventListener('click', () => { presses++; });
+    document.querySelector<HTMLElement>('#before')!.focus(); await downs(key, 1);
+    fab.focus(); await downs(key, 5); const during = presses;
+    await commands.keyRelease(key as any); await wait(100); const released = presses;
+    await downs(key, 1); await commands.keyRelease(key as any); await wait(100);
+    console.log('PROBE ' + server.browser + ' | ' + key + ' first pressed on a button of the page, then the closed FAB | ' + JSON.stringify({ during, released, afterNewPress: presses }));
+  }
+});

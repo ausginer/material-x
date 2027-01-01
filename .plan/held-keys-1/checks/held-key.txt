@@ -1,0 +1,86 @@
+probes/held-key.browser.test.ts.txt, copied to packages/material-x/tests/. 16 keydown events in each case.
+"main" is the source of 1d0c92426, and "repaired" is this unit's.
+
+## main, chromium
+PROBE chromium | mx-select in a form, closed, Enter held | {"changes":["1","1","1","1","1","1","1","1"],"opens":8,"open":false,"submits":0,"formValue":null,"downs":16,"repeats":15}
+PROBE chromium | mx-select in a form, closed, the page writes the value, Enter held | {"changes":["1"],"opens":8,"open":false,"submits":0,"formValue":"1","downs":16,"repeats":15}
+PROBE chromium | mx-select in a form, open, second option active, Enter held | {"changes":["2","1","1","1","1","1","1","1"],"opens":8,"open":true,"submits":0,"formValue":null,"downs":16,"repeats":15}
+PROBE chromium | mx-select in a form, open, second option active, the page writes the value, Enter held | {"changes":["2"],"opens":8,"open":true,"submits":0,"formValue":"2","downs":16,"repeats":15}
+PROBE chromium | mx-select in a form, closed, Space held | {"changes":["1","1","1","1","1","1","1","1"],"opens":8,"open":false,"submits":0,"formValue":null,"downs":16,"repeats":15}
+PROBE chromium | mx-select in a form, closed, the page writes the value, Space held | {"changes":["1"],"opens":8,"open":false,"submits":0,"formValue":"1","downs":16,"repeats":15}
+PROBE chromium | mx-select in a form, open, second option active, Space held | {"changes":["2","1","1","1","1","1","1","1"],"opens":8,"open":true,"submits":0,"formValue":null,"downs":16,"repeats":15}
+PROBE chromium | mx-select in a form, open, second option active, the page writes the value, Space held | {"changes":["2"],"opens":8,"open":true,"submits":0,"formValue":"2","downs":16,"repeats":15}
+PROBE chromium | mx-fab-menu item keepopen, Enter held | {"itemClicks":16,"fabClicks":0,"open":true,"focusOnFab":false,"downs":16,"repeats":15}
+PROBE chromium | mx-fab-menu item keepopen, Space held | {"itemClicks":1,"fabClicks":0,"open":true,"focusOnFab":false,"downs":16,"repeats":15}
+PROBE chromium | mx-fab-menu item without keepopen, Enter held | {"itemClicks":1,"fabClicks":0,"open":false,"focusOnFab":true,"downs":16,"repeats":15}
+PROBE chromium | mx-fab-menu item without keepopen, Space held | {"itemClicks":1,"fabClicks":0,"open":false,"focusOnFab":true,"downs":16,"repeats":15}
+
+## main, firefox
+PROBE firefox | mx-select in a form, closed, Enter held | {"changes":["1","1","1","1","1","1","1","1"],"opens":8,"open":false,"submits":0,"formValue":null,"downs":16,"repeats":15}
+PROBE firefox | mx-select in a form, closed, the page writes the value, Enter held | {"changes":["1"],"opens":8,"open":false,"submits":0,"formValue":"1","downs":16,"repeats":15}
+PROBE firefox | mx-select in a form, open, second option active, Enter held | {"changes":["2","1","1","1","1","1","1","1"],"opens":8,"open":true,"submits":0,"formValue":null,"downs":16,"repeats":15}
+PROBE firefox | mx-select in a form, open, second option active, the page writes the value, Enter held | {"changes":["2"],"opens":8,"open":true,"submits":0,"formValue":"2","downs":16,"repeats":15}
+PROBE firefox | mx-select in a form, closed, Space held | {"changes":["1","1","1","1","1","1","1","1"],"opens":8,"open":false,"submits":0,"formValue":null,"downs":16,"repeats":15}
+PROBE firefox | mx-select in a form, closed, the page writes the value, Space held | {"changes":["1"],"opens":8,"open":false,"submits":0,"formValue":"1","downs":16,"repeats":15}
+PROBE firefox | mx-select in a form, open, second option active, Space held | {"changes":["2","1","1","1","1","1","1","1"],"opens":8,"open":true,"submits":0,"formValue":null,"downs":16,"repeats":15}
+PROBE firefox | mx-select in a form, open, second option active, the page writes the value, Space held | {"changes":["2"],"opens":8,"open":true,"submits":0,"formValue":"2","downs":16,"repeats":15}
+PROBE firefox | mx-fab-menu item keepopen, Enter held | {"itemClicks":16,"fabClicks":0,"open":true,"focusOnFab":false,"downs":16,"repeats":15}
+PROBE firefox | mx-fab-menu item keepopen, Space held | {"itemClicks":1,"fabClicks":0,"open":true,"focusOnFab":false,"downs":16,"repeats":15}
+PROBE firefox | mx-fab-menu item without keepopen, Enter held | {"itemClicks":1,"fabClicks":0,"open":false,"focusOnFab":true,"downs":16,"repeats":15}
+PROBE firefox | mx-fab-menu item without keepopen, Space held | {"itemClicks":1,"fabClicks":0,"open":false,"focusOnFab":true,"downs":16,"repeats":15}
+
+## main, webkit
+PROBE webkit | mx-select in a form, closed, Enter held | {"changes":["1","1","1","1","1","1","1","1"],"opens":8,"open":false,"submits":0,"formValue":null,"downs":16,"repeats":15}
+PROBE webkit | mx-select in a form, closed, the page writes the value, Enter held | {"changes":["1"],"opens":8,"open":false,"submits":0,"formValue":"1","downs":16,"repeats":15}
+PROBE webkit | mx-select in a form, open, second option active, Enter held | {"changes":["2","1","1","1","1","1","1","1"],"opens":8,"open":true,"submits":0,"formValue":null,"downs":16,"repeats":15}
+PROBE webkit | mx-select in a form, open, second option active, the page writes the value, Enter held | {"changes":["2"],"opens":8,"open":true,"submits":0,"formValue":"2","downs":16,"repeats":15}
+PROBE webkit | mx-select in a form, closed, Space held | {"changes":["1","1","1","1","1","1","1","1"],"opens":8,"open":false,"submits":0,"formValue":null,"downs":16,"repeats":15}
+PROBE webkit | mx-select in a form, closed, the page writes the value, Space held | {"changes":["1"],"opens":8,"open":false,"submits":0,"formValue":"1","downs":16,"repeats":15}
+PROBE webkit | mx-select in a form, open, second option active, Space held | {"changes":["2","1","1","1","1","1","1","1"],"opens":8,"open":true,"submits":0,"formValue":null,"downs":16,"repeats":15}
+PROBE webkit | mx-select in a form, open, second option active, the page writes the value, Space held | {"changes":["2"],"opens":8,"open":true,"submits":0,"formValue":"2","downs":16,"repeats":15}
+PROBE webkit | mx-fab-menu item keepopen, Enter held | {"itemClicks":16,"fabClicks":0,"open":true,"focusOnFab":false,"downs":16,"repeats":15}
+PROBE webkit | mx-fab-menu item keepopen, Space held | {"itemClicks":1,"fabClicks":0,"open":true,"focusOnFab":false,"downs":16,"repeats":15}
+PROBE webkit | mx-fab-menu item without keepopen, Enter held | {"itemClicks":1,"fabClicks":0,"open":false,"focusOnFab":true,"downs":16,"repeats":15}
+PROBE webkit | mx-fab-menu item without keepopen, Space held | {"itemClicks":1,"fabClicks":0,"open":false,"focusOnFab":true,"downs":16,"repeats":15}
+
+## repaired, chromium
+PROBE chromium | mx-select in a form, closed, Enter held | {"changes":[],"opens":1,"open":true,"submits":0,"formValue":null,"downs":16,"repeats":15}
+PROBE chromium | mx-select in a form, closed, the page writes the value, Enter held | {"changes":[],"opens":1,"open":true,"submits":0,"formValue":null,"downs":16,"repeats":15}
+PROBE chromium | mx-select in a form, open, second option active, Enter held | {"changes":["2"],"opens":0,"open":false,"submits":0,"formValue":null,"downs":16,"repeats":15}
+PROBE chromium | mx-select in a form, open, second option active, the page writes the value, Enter held | {"changes":["2"],"opens":0,"open":false,"submits":0,"formValue":"2","downs":16,"repeats":15}
+PROBE chromium | mx-select in a form, closed, Space held | {"changes":[],"opens":1,"open":true,"submits":0,"formValue":null,"downs":16,"repeats":15}
+PROBE chromium | mx-select in a form, closed, the page writes the value, Space held | {"changes":[],"opens":1,"open":true,"submits":0,"formValue":null,"downs":16,"repeats":15}
+PROBE chromium | mx-select in a form, open, second option active, Space held | {"changes":["2"],"opens":0,"open":false,"submits":0,"formValue":null,"downs":16,"repeats":15}
+PROBE chromium | mx-select in a form, open, second option active, the page writes the value, Space held | {"changes":["2"],"opens":0,"open":false,"submits":0,"formValue":"2","downs":16,"repeats":15}
+PROBE chromium | mx-fab-menu item keepopen, Enter held | {"itemClicks":1,"fabClicks":0,"open":true,"focusOnFab":false,"downs":16,"repeats":15}
+PROBE chromium | mx-fab-menu item keepopen, Space held | {"itemClicks":1,"fabClicks":0,"open":true,"focusOnFab":false,"downs":16,"repeats":15}
+PROBE chromium | mx-fab-menu item without keepopen, Enter held | {"itemClicks":1,"fabClicks":0,"open":false,"focusOnFab":true,"downs":16,"repeats":15}
+PROBE chromium | mx-fab-menu item without keepopen, Space held | {"itemClicks":1,"fabClicks":0,"open":false,"focusOnFab":true,"downs":16,"repeats":15}
+
+## repaired, firefox
+PROBE firefox | mx-select in a form, closed, Enter held | {"changes":[],"opens":1,"open":true,"submits":0,"formValue":null,"downs":16,"repeats":15}
+PROBE firefox | mx-select in a form, closed, the page writes the value, Enter held | {"changes":[],"opens":1,"open":true,"submits":0,"formValue":null,"downs":16,"repeats":15}
+PROBE firefox | mx-select in a form, open, second option active, Enter held | {"changes":["2"],"opens":0,"open":false,"submits":0,"formValue":null,"downs":16,"repeats":15}
+PROBE firefox | mx-select in a form, open, second option active, the page writes the value, Enter held | {"changes":["2"],"opens":0,"open":false,"submits":0,"formValue":"2","downs":16,"repeats":15}
+PROBE firefox | mx-select in a form, closed, Space held | {"changes":[],"opens":1,"open":true,"submits":0,"formValue":null,"downs":16,"repeats":15}
+PROBE firefox | mx-select in a form, closed, the page writes the value, Space held | {"changes":[],"opens":1,"open":true,"submits":0,"formValue":null,"downs":16,"repeats":15}
+PROBE firefox | mx-select in a form, open, second option active, Space held | {"changes":["2"],"opens":0,"open":false,"submits":0,"formValue":null,"downs":16,"repeats":15}
+PROBE firefox | mx-select in a form, open, second option active, the page writes the value, Space held | {"changes":["2"],"opens":0,"open":false,"submits":0,"formValue":"2","downs":16,"repeats":15}
+PROBE firefox | mx-fab-menu item keepopen, Enter held | {"itemClicks":1,"fabClicks":0,"open":true,"focusOnFab":false,"downs":16,"repeats":15}
+PROBE firefox | mx-fab-menu item keepopen, Space held | {"itemClicks":1,"fabClicks":0,"open":true,"focusOnFab":false,"downs":16,"repeats":15}
+PROBE firefox | mx-fab-menu item without keepopen, Enter held | {"itemClicks":1,"fabClicks":0,"open":false,"focusOnFab":true,"downs":16,"repeats":15}
+PROBE firefox | mx-fab-menu item without keepopen, Space held | {"itemClicks":1,"fabClicks":0,"open":false,"focusOnFab":true,"downs":16,"repeats":15}
+
+## repaired, webkit
+PROBE webkit | mx-select in a form, closed, Enter held | {"changes":[],"opens":1,"open":true,"submits":0,"formValue":null,"downs":16,"repeats":15}
+PROBE webkit | mx-select in a form, closed, the page writes the value, Enter held | {"changes":[],"opens":1,"open":true,"submits":0,"formValue":null,"downs":16,"repeats":15}
+PROBE webkit | mx-select in a form, open, second option active, Enter held | {"changes":["2"],"opens":0,"open":false,"submits":0,"formValue":null,"downs":16,"repeats":15}
+PROBE webkit | mx-select in a form, open, second option active, the page writes the value, Enter held | {"changes":["2"],"opens":0,"open":false,"submits":0,"formValue":"2","downs":16,"repeats":15}
+PROBE webkit | mx-select in a form, closed, Space held | {"changes":[],"opens":1,"open":true,"submits":0,"formValue":null,"downs":16,"repeats":15}
+PROBE webkit | mx-select in a form, closed, the page writes the value, Space held | {"changes":[],"opens":1,"open":true,"submits":0,"formValue":null,"downs":16,"repeats":15}
+PROBE webkit | mx-select in a form, open, second option active, Space held | {"changes":["2"],"opens":0,"open":false,"submits":0,"formValue":null,"downs":16,"repeats":15}
+PROBE webkit | mx-select in a form, open, second option active, the page writes the value, Space held | {"changes":["2"],"opens":0,"open":false,"submits":0,"formValue":"2","downs":16,"repeats":15}
+PROBE webkit | mx-fab-menu item keepopen, Enter held | {"itemClicks":1,"fabClicks":0,"open":true,"focusOnFab":false,"downs":16,"repeats":15}
+PROBE webkit | mx-fab-menu item keepopen, Space held | {"itemClicks":1,"fabClicks":0,"open":true,"focusOnFab":false,"downs":16,"repeats":15}
+PROBE webkit | mx-fab-menu item without keepopen, Enter held | {"itemClicks":1,"fabClicks":0,"open":false,"focusOnFab":true,"downs":16,"repeats":15}
+PROBE webkit | mx-fab-menu item without keepopen, Space held | {"itemClicks":1,"fabClicks":0,"open":false,"focusOnFab":true,"downs":16,"repeats":15}

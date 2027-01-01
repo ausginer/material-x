@@ -1,6 +1,7 @@
 import type { Rule } from './rule.ts';
 import bindOverload from './rules/bind-overload.ts';
 import hostFirst from './rules/host-first.ts';
+import jsdocForm from './rules/jsdoc-form.ts';
 import noAddedNodes from './rules/no-added-nodes.ts';
 import noAlias from './rules/no-alias.ts';
 import noMutationObserver from './rules/no-mutation-observer.ts';
@@ -20,6 +21,7 @@ const plugin: Readonly<{
   rules: {
     'bind-overload': bindOverload,
     'host-first': hostFirst,
+    'jsdoc-form': jsdocForm,
     'no-added-nodes': noAddedNodes,
     'no-alias': noAlias,
     'no-mutation-observer': noMutationObserver,

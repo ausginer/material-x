@@ -3,6 +3,7 @@
  * read from the copy's Markdown as plain text.
  */
 import { markdownToMdast, type MdastNode } from 'satteri';
+import { readMark } from './marks.ts';
 
 /** The start of the paragraph that names Google and the license. */
 const NOTICE = 'Material Design 3 content by Google';
@@ -40,7 +41,10 @@ export function readParagraph(markdown: string): string | null {
  * copy's notice and before the page's first section, or `null`.
  */
 export function readOpening(page: string): string | null {
-  const blocks = parse(page.split(/^##/mu, 1)[0]!);
+  // The opening paragraph can be in a cell of a row.
+  const blocks = parse(page.split(/^##/mu, 1)[0]!).filter(
+    (block) => block.type !== 'html' || readMark(block.value) === null,
+  );
   const notice = blocks.findIndex((block) =>
     paragraphText(block)?.startsWith(NOTICE),
   );

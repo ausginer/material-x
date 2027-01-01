@@ -65,6 +65,9 @@ const component = (await readComponentStates()).find(
   mainClass="spec-page"
 >
   <link slot="head" rel="alternate" type="text/markdown" href={markdown} />
+  {/* A `<video>` has no referrer policy of its own, so the page gives one to
+  the requests for its videos (`repo:RD-283` property 6). */}
+  <meta slot="head" name="referrer" content="no-referrer" />
   <SpecTree slot="lead" current={page.address} />
   <nav slot="lead" class="breadcrumbs" aria-label="Breadcrumbs">
     <ol>

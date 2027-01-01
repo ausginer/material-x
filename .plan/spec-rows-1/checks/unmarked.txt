@@ -1,0 +1,11 @@
+Run 2026-12-30 by the implementer, from the root of repo/spec-rows-1, with probes/unmarked.mjs.txt. 9ea1ff4ea is the pull
+without marks and 19c71612f the pull with them, on one day and at one release, 2026-12-17_12-20-16.
+
+$ cp .plan/spec-rows-1/probes/unmarked.mjs.txt /tmp/unmarked.mjs && node /tmp/unmarked.mjs 9ea1ff4ea 19c71612f
+files: 82 the same names: true
+the manifest, but for each page's SHA-256, is the same: true
+pages: 79 rows by their shares: {"1+1+1":281,"1+2":1099,"1+1":278,"2+1":2}
+files that differ without their marks: 0
+
+- Each mark's line goes with the blank line after it, and the last mark of a file with the blank line before it.
+- The probe also refuses a mark out of its order, a row without its end, and a row of fewer than two cells.

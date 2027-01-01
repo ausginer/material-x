@@ -19,6 +19,26 @@ description: Read Material Design 3's guidance pages (components, styles, founda
 
 What the site hides, a section without a tab and a hidden block, isn't in the copy either.
 
+## Material's rows
+
+Where the site draws a text beside its image, or two or three images or videos side by side, the copy marks the row:
+
+```
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
+
+What the first cell holds
+
+<!-- m3-spec:cell {"share":2} -->
+
+What the second cell holds
+
+<!-- /m3-spec:row -->
+```
+
+Each cell goes on until the next mark, and its `share` is its part of the row's width: here a third and two thirds. A cell with nothing after its mark is empty on the site, or held only what the copy leaves out. The marks only say what stands beside what, and the text reads in order without them. So a caption, or its _Do_ or _Don't_, belongs to the image or video above it in its own cell.
+
 ## Reading a redline
 
 The copy states an image as its alt text, its size and its address, with the command that downloads it and its name in the cache:

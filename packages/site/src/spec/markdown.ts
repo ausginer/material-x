@@ -1,32 +1,36 @@
 /**
- * The site's transforms of a spec copy page (`repo:RD-162` properties 3 and
- * 6), as Sätteri plugins that Astro's Markdown processor runs. Each acts only
- * on a page of the copy, and leaves any other Markdown file as Astro renders
- * it.
+ * The site's transforms of a spec copy page (`repo:RD-162` properties 3 and 6
+ * and `repo:RD-283`), as Sätteri plugins that Astro's Markdown processor runs.
+ * Each acts only on a page of the copy, and leaves any other Markdown file as
+ * Astro renders it.
  *
  * - The copy's text is data (`repo:RD-94` property 9): raw HTML other than
- *   `<br>` is shown as text, and comments are dropped. A link or an image is
- *   drawn only at an `http:` or `https:` address, resolved as the browser
- *   resolves it against the page's own address, so a scheme in any letter case
- *   or split by a tab is caught. Any other link is its text, and any other
- *   image its alt text.
+ *   `<br>` is shown as text, and comments are dropped, after the marks of
+ *   Material's rows are read. A link, an image or a video is drawn only at an
+ *   `http:` or `https:` address, resolved as the browser resolves it against
+ *   the page's own address, so a scheme in any letter case or split by a tab is
+ *   caught. Any other link is its text, any other image its alt text, and any
+ *   other video the copy's line.
  * - `X.md#fragment` leads to X's rendered page at the same fragment. Astro
  *   gives the headings GitHub's slugs, which the copy's links use.
  * - The copy's title isn't drawn: the page draws it as its `<h1>`.
  * - The copy's head opens the article, with its left-out parts in a closed
  *   disclosure, and each tab's section links the tab's official page beside
  *   its heading, not inside it, so that the heading keeps its slug.
+ * - What stands between a row's marks is a row of cells, which the styles draw
+ *   side by side where the article has room for them.
  * - An image is an `<img>` at the copy's address, with its alt text, lazy
- *   loading and no referrer, at the size that Material draws it at its widest
- *   (`repo:RD-282`). Where the copy gives the file's size, that size divided
- *   by the file's density is the image's `width` and `height`. Where it
- *   doesn't, a `<picture>` gives the browser the density 2, so the image is
- *   drawn at half its file's size once it loads. The copy's note after it, its
- *   size and the repository's image tool, isn't drawn.
+ *   loading and no referrer. A video is a `<video>` with the browser's
+ *   controls, which loads nothing before the reader plays it. The `width` of
+ *   each is its cell's in a row of Material's widest, and its `height` keeps the
+ *   file's ratio where the copy gives the file's size. What the copy writes
+ *   after its alt text, the size and the repository's image tool, isn't drawn.
+ * - The paragraph after an image or a video that is one bold _Do_, _Don't_ or
+ *   _Caution_ is its label, with an icon beside the word.
  * - A table scrolls on its own, and each token row has a copy button.
  */
 import { resolve, sep } from 'node:path';
-import type { Element, ElementContent } from 'hast';
+import type { Element, ElementContent, RootContent } from 'hast';
 import {
   defineHastPlugin,
   defineMdastPlugin,
@@ -35,6 +39,7 @@ import {
   type PluginFactoryContext,
 } from 'satteri';
 import { COPY_DIR, pagePath, readSpecCopy, type Tab } from './copy.ts';
+import { readMark } from './marks.ts';
 
 /** The copy's address of the page at `fileURL`, or `null` for any other file. */
 export function addressOf(fileURL: URL | undefined): string | null {
@@ -58,7 +63,8 @@ const PAGE_LINK = /^(?<path>[^:#?]+)\.md(?<fragment>#.*)?$/u;
 const rewriteCopy = defineMdastPlugin({
   name: 'spec-copy',
   html(node, ctx) {
-    if (BREAK.test(node.value)) {
+    // The hast plugin draws the rows from their marks.
+    if (BREAK.test(node.value) || readMark(node.value)) {
       return;
     }
 
@@ -99,35 +105,26 @@ const rewriteCopy = defineMdastPlugin({
 /** The copy's note after an image: its size, or that the copy gives none. */
 const IMAGE_NOTE = /^\s*—\s*(?:(?<width>\d+)×(?<height>\d+)|size not given),/u;
 
-/** Material's content at its widest, and the widest that an image is drawn. */
+/** The copy's line for a video, whose last part is the link to its file. */
+const VIDEO_LINE =
+  /^Video: (?<alt>.*) — (?:(?<width>\d+)×(?<height>\d+)|size not given), \S+$/su;
+
+/** What the copy writes in place of a video's alt text that Material lacks. */
+const NO_ALT = 'no alt text';
+
+/** Material's content at its widest, and the gap between a row's cells. */
 const CONTENT_WIDTH = 1024;
+const CELL_GAP = 20;
 
-/** Material's cells there: a third, a half, two thirds and the whole of it. */
-const CELL_WIDTHS: readonly number[] = [328, 502, 676, CONTENT_WIDTH];
-
-/**
- * The widest that a file is drawn at a density of 2 or more. Most of
- * Material's files are twice their cell, and a few four or eight times: the
- * copy's files at twice are up to 2,106px wide, and those at four times from
- * 2,624px.
- */
-const DENSITY_LIMIT = 1280;
-
-/** The size that Material draws a file of `width` by `height` at its widest. */
-function drawnSize(width: number, height: number): [number, number] {
-  // A file exactly as wide as a cell is at density 1. Material draws one that
-  // is a few pixels off at half, so there is no tolerance.
-  const density = CELL_WIDTHS.includes(width)
-    ? 1
-    : width > DENSITY_LIMIT * 4
-      ? 8
-      : width > DENSITY_LIMIT * 2
-        ? 4
-        : 2;
-  const drawn = Math.min(width / density, CONTENT_WIDTH);
-
-  return [Math.round(drawn), Math.round((drawn * height) / width)];
-}
+/** Each label's icon, by the text that the copy writes for it. */
+const LABELS: ReadonlyMap<
+  string,
+  Readonly<{ name: string; icon: string }>
+> = new Map([
+  ['Do', { name: 'do', icon: 'check' }],
+  ["Don't", { name: 'dont', icon: 'close' }],
+  ['Caution', { name: 'caution', icon: 'priority_high' }],
+]);
 
 const LEFT_OUT = 'Left out of this copy:';
 
@@ -144,7 +141,7 @@ function text(value: string): ElementContent {
 }
 
 function isElement(
-  node: ElementContent | undefined,
+  node: RootContent | undefined,
   tagName: string,
 ): node is Element {
   return node?.type === 'element' && node.tagName === tagName;
@@ -166,6 +163,203 @@ function isWebAddress(address: unknown, page: URL): boolean {
   const { protocol } = URL.parse(String(address), page) ?? {};
 
   return protocol === 'http:' || protocol === 'https:';
+}
+
+/** The size of an image or a video in a cell of `width`. */
+function sizeIn(
+  width: number,
+  file: Readonly<Record<string, string | undefined>>,
+): Element['properties'] {
+  return {
+    width,
+    height: file['width']
+      ? Math.round((width * Number(file['height'])) / Number(file['width']))
+      : undefined,
+  };
+}
+
+/** The file's size in the copy's note after an image, if `block` is both. */
+function imageFileOf({
+  children: [image, note],
+}: Element): RegExpExecArray['groups'] {
+  return isElement(image, 'img') && note?.type === 'text'
+    ? IMAGE_NOTE.exec(note.value)?.groups
+    : undefined;
+}
+
+/** The image or the video of the copy's paragraph for one, or `null`. */
+function drawMedia(
+  block: Element,
+  content: string,
+  width: number,
+): Element | null {
+  const [image] = block.children;
+  const imageFile = imageFileOf(block);
+
+  if (isElement(image, 'img') && imageFile) {
+    return element('p', { className: ['spec-media'] }, [
+      element(
+        'img',
+        {
+          ...image.properties,
+          loading: 'lazy',
+          referrerPolicy: 'no-referrer',
+          ...sizeIn(width, imageFile),
+        },
+        [],
+      ),
+    ]);
+  }
+
+  // A link at an address that the site doesn't draw is its text by now.
+  const link = block.children.at(-1);
+  const videoFile = isElement(link, 'a')
+    ? VIDEO_LINE.exec(content)?.groups
+    : undefined;
+
+  if (!isElement(link, 'a') || !videoFile) {
+    return null;
+  }
+
+  const alt = videoFile['alt'] === NO_ALT ? undefined : videoFile['alt'];
+
+  return element('p', { className: ['spec-media'] }, [
+    element(
+      'video',
+      {
+        src: link.properties.href,
+        ariaLabel: alt,
+        controls: true,
+        muted: true,
+        loop: true,
+        playsInline: true,
+        preload: 'none',
+        ...sizeIn(width, videoFile),
+      },
+      [element('a', { href: link.properties.href }, [text(alt ?? 'Video')])],
+    ),
+  ]);
+}
+
+/** The label of an image or a video that the copy's paragraph is, or `null`. */
+function drawLabel(block: Element, content: string): Element | null {
+  const label = LABELS.get(content);
+
+  return label &&
+    block.children.length === 1 &&
+    isElement(block.children[0], 'strong')
+    ? element('p', { className: ['spec-label'], dataLabel: label.name }, [
+        element('span', { dataIcon: label.icon, ariaHidden: 'true' }, []),
+        ...block.children,
+      ])
+    : null;
+}
+
+/**
+ * The blocks of one cell, or those outside a row, as the site draws them, with
+ * each image and video `width` wide.
+ */
+function drawBlocks<T extends RootContent>(
+  blocks: readonly T[],
+  width: number,
+  textContent: (node: Element) => string,
+): Array<T | Element> {
+  let isAfterMedia = false;
+
+  return blocks.map((block) => {
+    // The space between two blocks.
+    if (block.type !== 'element') {
+      return block;
+    }
+
+    if (block.tagName !== 'p') {
+      isAfterMedia = false;
+      return block;
+    }
+
+    const content = textContent(block);
+    const media = drawMedia(block, content, width);
+    const label = isAfterMedia ? drawLabel(block, content) : null;
+    isAfterMedia = media !== null;
+
+    return media ?? label ?? block;
+  });
+}
+
+/** What stands between a row's marks, by its cells. */
+type Row = Readonly<{
+  /** The row's nodes, from its opening mark to its closing one. */
+  nodes: readonly RootContent[];
+  cells: ReadonlyArray<
+    Readonly<{ share: number; blocks: readonly ElementContent[] }>
+  >;
+}>;
+
+/** The mark that `node` is, or `null`. */
+function markOf(node: RootContent): ReturnType<typeof readMark> {
+  return node.type === 'raw' ? readMark(node.value) : null;
+}
+
+/** The rows among an article's `nodes`. Marks out of their order fail the build. */
+function findRows(nodes: readonly RootContent[], address: string): Row[] {
+  const rows: Row[] = [];
+  let start = -1;
+  let cells: Array<{ share: number; blocks: ElementContent[] }> = [];
+
+  for (const [index, node] of nodes.entries()) {
+    const mark = markOf(node);
+
+    if (
+      mark
+        ? (mark.kind === 'row') !== (start === -1)
+        : start !== -1 && cells.length === 0 && node.type === 'element'
+    ) {
+      throw new Error(
+        `The rows' marks of the spec copy's page ${address} are out of order`,
+      );
+    }
+
+    if (mark?.kind === 'row') {
+      start = index;
+      cells = [];
+    } else if (mark?.kind === 'cell') {
+      cells.push({ share: mark.share, blocks: [] });
+    } else if (mark) {
+      rows.push({ nodes: nodes.slice(start, index + 1), cells });
+      start = -1;
+    } else if (start !== -1 && node.type === 'element') {
+      cells.at(-1)!.blocks.push(node);
+    }
+  }
+
+  if (start !== -1) {
+    throw new Error(`A row of the spec copy's page ${address} has no end`);
+  }
+
+  return rows;
+}
+
+function drawRow(
+  { cells }: Row,
+  textContent: (node: Element) => string,
+): Element {
+  const sum = cells.reduce((total, { share }) => total + share, 0);
+
+  return element(
+    'div',
+    { className: ['spec-row'] },
+    cells.map(({ share, blocks }) =>
+      element(
+        'div',
+        { className: ['spec-cell'], dataShare: share },
+        drawBlocks(
+          blocks,
+          Math.round((share / sum) * (CONTENT_WIDTH + CELL_GAP) - CELL_GAP),
+          textContent,
+        ),
+      ),
+    ),
+  );
 }
 
 function drawCopy(address: string, page: URL): HastPluginDefinition {
@@ -197,50 +391,20 @@ function drawCopy(address: string, page: URL): HastPluginDefinition {
         },
       },
       {
+        // An image at another address is its alt text alone, so the copy's note
+        // after it goes. This visitor runs before the image's.
         filter: ['p'],
         visit(node, ctx) {
-          const [image, note] = node.children;
-          const size =
-            isElement(image, 'img') && note?.type === 'text'
-              ? IMAGE_NOTE.exec(note.value)
-              : null;
+          const [image, ...note] = node.children;
 
-          if (!isElement(image, 'img') || !size) {
-            return;
-          }
-
-          ctx.setProperty(image, 'loading', 'lazy');
-          ctx.setProperty(image, 'referrerPolicy', 'no-referrer');
-
-          if (size.groups?.['width']) {
-            const [width, height] = drawnSize(
-              Number(size.groups['width']),
-              Number(size.groups['height']),
-            );
-            ctx.setProperty(image, 'width', width);
-            ctx.setProperty(image, 'height', height);
-          } else {
-            // `srcset` on the image itself would lose its density to `src`,
-            // which the browser takes as the file at 1x on a screen of ratio 1.
-            // An image at another address gets no `<picture>`: the image's
-            // visitor runs after this one, and its alt text replaces both.
-            ctx.replaceNode(
-              image,
-              element('picture', {}, [
-                element(
-                  'source',
-                  { srcSet: `${String(image.properties.src)} 2x` },
-                  [],
-                ),
-                image,
-              ]),
-            );
-          }
-
-          ctx.setProperty(node, 'className', ['spec-image']);
-
-          for (const rest of node.children.slice(1)) {
-            ctx.removeNode(rest);
+          if (
+            isElement(image, 'img') &&
+            imageFileOf(node) &&
+            !isWebAddress(image.properties.src, page)
+          ) {
+            for (const part of note) {
+              ctx.removeNode(part);
+            }
           }
         },
       },
@@ -297,27 +461,57 @@ function drawCopy(address: string, page: URL): HastPluginDefinition {
       },
     ],
     // The hook reads the tree with the visitors' changes, so a tab's
-    // section starts at its heading's wrapper.
+    // section starts at its heading's wrapper. The article's head ends at its
+    // first section or row.
     after(root, ctx) {
-      const end = root.children.findIndex(
-        (child) =>
-          child.type === 'element' &&
-          (/^h[2-6]$/u.test(child.tagName) ||
-            String(child.properties.className).includes('tab-heading')),
+      const textContent = (node: Element) => ctx.textContent(node);
+      // Each row, by its opening mark, whose place it takes.
+      const rows = new Map(
+        findRows(root.children, address).map((row) => [row.nodes[0]!, row]),
       );
-      const head = root.children.slice(
-        0,
-        end === -1 ? root.children.length : end,
-      ) as ElementContent[];
-      const [first] = head;
+      const inRows = new Set(
+        [...rows.values()].flatMap(({ nodes }) => nodes.slice(1)),
+      );
+      const nodes = root.children.filter((node) => !inRows.has(node));
+      const drawn = drawBlocks(
+        nodes.map((node) => {
+          const row = rows.get(node);
 
-      if (!first) {
+          return row ? drawRow(row, textContent) : node;
+        }),
+        CONTENT_WIDTH,
+        textContent,
+      );
+      const end = nodes.findIndex(
+        (node) =>
+          rows.has(node) ||
+          (node.type === 'element' &&
+            (/^h[2-6]$/u.test(node.tagName) ||
+              String(node.properties.className).includes('tab-heading'))),
+      );
+      const headLength = end === -1 ? nodes.length : end;
+
+      for (const node of inRows) {
+        ctx.removeNode(node);
+      }
+
+      for (const [index, node] of nodes.entries()) {
+        if (index >= headLength && drawn[index] !== node) {
+          ctx.replaceNode(node, drawn[index]!);
+        }
+      }
+
+      const head = drawn.slice(0, headLength) as ElementContent[];
+
+      if (head.length === 0) {
         return;
       }
 
-      const leftOut = head.findIndex(
-        (child) => isElement(child, 'p') && ctx.textContent(child) === LEFT_OUT,
-      );
+      const leftOut = nodes
+        .slice(0, headLength)
+        .findIndex(
+          (node) => isElement(node, 'p') && textContent(node) === LEFT_OUT,
+        );
       const list = head
         .slice(leftOut + 1)
         .find((child) => child.type === 'element');
@@ -338,11 +532,11 @@ function drawCopy(address: string, page: URL): HastPluginDefinition {
           : head;
 
       ctx.replaceNode(
-        first,
+        nodes[0]!,
         element('header', { className: ['copy-head'] }, children),
       );
 
-      for (const rest of head.slice(1)) {
+      for (const rest of nodes.slice(1, headLength)) {
         ctx.removeNode(rest);
       }
     },

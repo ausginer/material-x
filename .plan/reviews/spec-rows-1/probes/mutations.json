@@ -1,0 +1,59 @@
+{
+  "marksDropped": [
+    "src/spec/markdown.ts",
+    "if (BREAK.test(node.value) || readMark(node.value)) {",
+    "if (BREAK.test(node.value)) {"
+  ],
+  "cellWidthIgnored": [
+    "src/spec/markdown.ts",
+    "Math.round((share / sum) * (CONTENT_WIDTH + CELL_GAP) - CELL_GAP)",
+    "CONTENT_WIDTH"
+  ],
+  "noLabel": [
+    "src/spec/markdown.ts",
+    "const label = isAfterMedia ? drawLabel(block, content) : null;",
+    "const label = null as Element | null;"
+  ],
+  "noPlayer": [
+    "src/spec/markdown.ts",
+    "if (!isElement(link, 'a') || !videoFile) {",
+    "if (block) {"
+  ],
+  "noPreload": ["src/spec/markdown.ts", "        preload: 'none',\n", ""],
+  "noReferrer": [
+    "src/pages/spec/[...address].astro",
+    "  <meta slot=\"head\" name=\"referrer\" content=\"no-referrer\" />\n",
+    ""
+  ],
+  "flexShares": [
+    "src/styles/spec.styles.css",
+    "      display: grid;\n      grid-auto-columns: minmax(0, 1fr);\n      grid-auto-flow: column;",
+    "      display: flex;\n      & > * { flex: 1 1 0; min-inline-size: 0; }\n      & > [data-share='2'] { flex-grow: 2; }"
+  ],
+  "windowWidth": [
+    "src/styles/spec.styles.css",
+    "@container spec-article (width >= 760px)",
+    "@media (width >= 1000px)"
+  ],
+  "lineAsArticle": [
+    "src/styles/spec.styles.css",
+    "  .spec-label {\n    max-inline-size: 1024px;",
+    "  .spec-label {"
+  ],
+  "mediaNoMax": [
+    "src/styles/spec.styles.css",
+    "    inline-size: 100%;\n    max-inline-size: 1024px;",
+    "    inline-size: 100%;"
+  ],
+  "mediaNoFill": [
+    "src/styles/spec.styles.css",
+    "    inline-size: 100%;\n    max-inline-size: 1024px;",
+    "    max-inline-size: 1024px;"
+  ],
+  "heightKept": ["src/styles/spec.styles.css", "    block-size: auto;\n", ""],
+  "darkBox": [
+    "src/styles/spec.styles.css",
+    "  .spec-media video::-webkit-media-controls {\n    background-color: transparent;\n  }\n",
+    ""
+  ]
+}

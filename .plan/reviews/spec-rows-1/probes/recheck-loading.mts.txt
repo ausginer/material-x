@@ -1,0 +1,29 @@
+import { chromium } from '/workspaces/worktrees/c/node_modules/playwright/index.mjs';
+import { createRequire } from 'node:module';
+import { serveSite } from '/workspaces/worktrees/c/packages/site/tests/support/serve.ts';
+const require = createRequire('/workspaces/worktrees/c/packages/site/tests/rows/x.js');
+const { PNG } = require('pngjs');
+const server = await serveSite('/tmp/claude-1000/s/535209563755/scratchpad/recheck/dist-head');
+const browser = await chromium.launch({ channel: 'chromium' });
+for (const colorScheme of ['light', 'dark', 'light', 'dark'] as const) {
+  const context = await browser.newContext({ colorScheme, viewport: { width: 1440, height: 1000 } });
+  let requests = 0;
+  await context.route(({ hostname, protocol }) => protocol.startsWith('http') && hostname !== '127.0.0.1', (r) => { if (r.request().resourceType() === 'media') requests++; return r.abort(); });
+  const page = await context.newPage();
+  const t0 = Date.now();
+  await page.goto(server.url + 'material-x/spec/components/cards/');
+  const v = page.locator('.spec-article video').first();
+  await v.scrollIntoViewIfNeeded();
+  const out: string[] = [];
+  for (let i = 0; i < 14; i++) {
+    const { data, width, height } = PNG.sync.read(await v.screenshot());
+    let mid = 0;
+    for (let y = 120; y < height - 120; y++) for (let x = 200; x < width - 200; x++) if (data[(y * width + x) * 4] > 100) mid++;
+    out.push((Date.now() - t0) + 'ms:' + mid);
+    await page.waitForTimeout(i < 8 ? 250 : 1500);
+  }
+  const state = await v.evaluate((e: HTMLVideoElement) => [e.networkState, e.readyState, e.preload]);
+  console.log(colorScheme, 'light pixels in the middle', out.join(' '), 'state', state, 'media requests', requests);
+  await context.close();
+}
+await browser.close(); await server.close();

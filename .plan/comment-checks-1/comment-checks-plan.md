@@ -1,6 +1,6 @@
 # Checks for comments and JSDoc
 
-**Status: decided, with no question open. #1308 implements unit 1.** `RD-286` has the status of each part. Written by the architect on 2026-12-30 for [#1298](https://github.com/ausginer/material-x/issues/1298), on `repo/comment-checks-1`, from `repo/jsdoc-rule-1` at `70ac34279`. [`repo:RD-286`](../decisions/RD-286.md) has the decision and its reasons, and this plan has the work and the witnesses.
+**Status: decided, with no question open. #1308 implements unit 1, and #1333 unit 2.** `RD-286` has the status of each part. Written by the architect on 2026-12-30 for [#1298](https://github.com/ausginer/material-x/issues/1298), on `repo/comment-checks-1`, from `repo/jsdoc-rule-1` at `70ac34279`. [`repo:RD-286`](../decisions/RD-286.md) has the decision and its reasons, and this plan has the work and the witnesses.
 
 ## The units and their order
 
@@ -75,6 +75,8 @@ Each reply is saved beside this plan. If the first or the second fails, the word
 4. **Claude Code loads the definition, and the reviewer launches it.** The reviewer launches `subagent_type: "comments"` with only the base and the head. His report says whether the launch worked, which model it named, and that the reply has the growth report's lines. A launch that fails, or one that names another model than the definition does, is a finding on the unit. The effort isn't shown by a launch, so it stays unread.
 
 ## Unit 2
+
+The [readings](checks/unit-2.md) have its witnesses, its mutations and the time that the checks take.
 
 ### The examples
 

@@ -1,0 +1,18 @@
+Read 2026-12-30 by the architect, with probes/vlazy.mjs.txt and probes/vmeta.mjs.txt, in Playwright's engines:
+Chromium 158, Firefox 159 and WebKit 27.2.
+
+'loading' in HTMLVideoElement.prototype:
+  chromium 158.0.8127.18 {"video":true,"ua":"Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.8127.18 Safari/537.36"}
+  firefox 159.0 {"video":false,"ua":"Mozilla/5.0 (X11; Linux x86_64; rv:159.0) Gecko/20100101 Firefox/159.0"}
+  webkit 27.2 {"video":false,"ua":"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Safari/605.1.15"}
+
+Three of the copy's videos of components/cards, each in a <video preload="metadata"> of a page with no referrer,
+after 6 seconds (requests to Google's storage, response bodies in bytes, readyState, videoWidth, duration in s):
+  chromium requests 3 bodies [] cdp bytes 0 state [[4,1352,4],[4,1352,4],[4,1352,4]]
+  firefox requests 3 bodies [1316953,2311996,3204328] cdp bytes 0 state [[4,1352,4],[4,1352,4],[4,1352,4]]
+  webkit requests 9 bodies [17,17,17,3185365,1297534,2266269] cdp bytes 0 state [[4,1352,4],[4,1352,4],[4,1352,4]]
+
+- preload="metadata" loads each whole file in Firefox and WebKit: 1.3 to 3.2 MB for a video of 4 seconds, and each
+  reaches readyState 4. Chromium's byte count wasn't read; its readyState is 4 too.
+- Lazy loading of a video is Chromium's alone, so a page that loads nothing for a video before it's near the reader
+  needs a script in Firefox and WebKit.

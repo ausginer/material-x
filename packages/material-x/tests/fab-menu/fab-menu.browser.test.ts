@@ -844,6 +844,96 @@ describe('mx-fab-menu closing', () => {
     },
   );
 
+  describe(
+    'at a key held on an item with keepopen (#1341)',
+    { tags: ['playwright'] },
+    () => {
+      /** Opens a FAB menu, focuses its item with `keepopen` and counts its clicks. */
+      const openAtKeepOpen = async (html?: string) => {
+        const parts = await renderKeepOpen(html);
+        const onClick = vi.fn<() => void>();
+        parts.items[1]!.addEventListener('click', onClick);
+        await open(parts);
+        parts.items[1]!.focus();
+
+        return { parts, onClick };
+      };
+
+      /** Holds `key` for four `keydown` events and releases it. */
+      const holdAndRelease = async (key: string) => {
+        await commands.keyPress(key);
+        await repeatKey(key);
+        await commands.keyRelease(key);
+        await frameAndTask();
+      };
+
+      it.each(['Enter', 'Space'])(
+        'should give the item one click for each hold of %s',
+        async (key) => {
+          const { parts, onClick } = await openAtKeepOpen();
+          await holdAndRelease(key);
+          const first = onClick.mock.calls.length;
+          await holdAndRelease(key);
+
+          expect([first, onClick.mock.calls.length, isOpen(parts)]).toEqual([
+            1,
+            2,
+            true,
+          ]);
+        },
+      );
+
+      it('should give the item one click by a held Enter when the page stops each keydown', async () => {
+        const { onClick } = await openAtKeepOpen();
+        const controller = new AbortController();
+        onTestFinished(() => controller.abort());
+        window.addEventListener('keydown', (event) => event.stopPropagation(), {
+          capture: true,
+          signal: controller.signal,
+        });
+        await holdAndRelease('Enter');
+
+        expect(onClick).toHaveBeenCalledOnce();
+      });
+
+      it.each(['Enter', 'Space'])(
+        'should give the item no click by a held %s that was first pressed on another element',
+        async (key) => {
+          const { parts, onClick } = await openAtKeepOpen(
+            `${PAGE_BUTTONS}${markup()}`,
+          );
+          document.querySelector<HTMLElement>('#before')!.focus();
+          await commands.keyPress(key);
+          parts.items[1]!.focus();
+          await repeatKey(key);
+          await commands.keyRelease(key);
+          await frameAndTask();
+
+          expect([
+            onClick.mock.calls.length,
+            hasFocus(parts.buttons[1]!),
+          ]).toEqual([0, true]);
+        },
+      );
+
+      it('should move focus on from the item at each repeat of Tab', async () => {
+        const { parts } = await openAtKeepOpen();
+        parts.fab.focus();
+        const focused: boolean[] = [];
+
+        for (const button of parts.buttons) {
+          // oxlint-disable-next-line no-await-in-loop -- each event follows the last
+          await commands.keyPress('Tab');
+          focused.push(hasFocus(button));
+        }
+
+        await commands.keyRelease('Tab');
+
+        expect(focused).toEqual([true, true, true]);
+      });
+    },
+  );
+
   it('should leave focus where the listener of an item with keepopen puts it', async () => {
     const parts = await renderKeepOpen(`${PAGE_BUTTONS}${markup()}`);
     const button = document.querySelector<HTMLElement>('#before')!;

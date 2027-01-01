@@ -1,0 +1,46 @@
+import { it } from 'vitest';
+import { commands, server, userEvent } from 'vitest/browser';
+import '../src/button/button.ts';
+import '../src/fab-menu/fab-menu.ts';
+import '../src/icon/icon.ts';
+import '../src/select/select.ts';
+import { nextFrame } from './browser.ts';
+import { frameAndTask } from './menu/menu-opener.ts';
+
+const wait = async (ms: number) => await new Promise((r) => { setTimeout(r, ms); });
+// 16 keydown events, a frame and a task apart.
+const hold = async (key: string) => {
+  let downs = 0, repeats = 0; const c = new AbortController();
+  addEventListener('keydown', (e) => { downs++; if (e.repeat) repeats++; }, { capture: true, signal: c.signal });
+  for (let i = 0; i < 16; i++) { await commands.keyPress(key as any); await frameAndTask(); }
+  await commands.keyRelease(key as any); await wait(200); c.abort();
+  return { downs, repeats };
+};
+const out = (n: string, v: object) => { console.log('PROBE ' + server.browser + ' | ' + n + ' | ' + JSON.stringify(v)); };
+const mount = async (html: string) => { document.body.innerHTML = html; await nextFrame(); await nextFrame(); };
+const $ = (s: string): any => document.querySelector(s);
+
+it('select in a form', { tags: ['playwright'], timeout: 300_000 }, async () => {
+  for (const key of ['Enter', 'Space']) for (const start of ['closed', 'open, second option active']) for (const written of [false, true]) {
+    await mount('<form id="f"><input name="t"><mx-select id="s" name="s" aria-label="S"><mx-option value="1">One</mx-option><mx-option value="2">Two</mx-option></mx-select><button>Send</button></form>');
+    const s = $('#s'), f = $('#f'); s.focus();
+    if (start !== 'closed') { await userEvent.keyboard('{Enter}'); await wait(100); await userEvent.keyboard('{ArrowDown}'); }
+    const values: string[] = []; let opens = 0, submits = 0;
+    f.addEventListener('submit', (e: Event) => { e.preventDefault(); submits++; });
+    f.addEventListener('change', (e: any) => { values.push(e.target.value); if (written) s.value = e.target.value; });
+    s.shadowRoot.querySelector('mx-menu').addEventListener('beforetoggle', (e: ToggleEvent) => { if (e.newState === 'open') opens++; });
+    const h = await hold(key);
+    out('mx-select in a form, ' + start + (written ? ', the page writes the value' : '') + ', ' + key + ' held', { changes: values, opens, open: s.matches(':state(open)'), submits, formValue: new FormData(f).get('s'), ...h });
+  }
+});
+
+it('fab menu', { tags: ['playwright'], timeout: 300_000 }, async () => {
+  for (const keep of ['keepopen', '']) for (const key of ['Enter', 'Space']) {
+    await mount('<mx-fab-menu id="m" aria-label="A"><mx-icon slot="icon">add</mx-icon><mx-fab-menu-item id="a" ' + keep + '>One</mx-fab-menu-item><mx-fab-menu-item>Two</mx-fab-menu-item></mx-fab-menu>');
+    const m = $('#m'), a = $('#a'), fab = m.shadowRoot.querySelector('.fab'); await userEvent.click(fab); await wait(700); a.focus();
+    let item = 0, presses = 0;
+    a.addEventListener('click', () => { item++; }); fab.addEventListener('click', () => { presses++; });
+    const h = await hold(key);
+    out('mx-fab-menu item ' + (keep || 'without keepopen') + ', ' + key + ' held', { itemClicks: item, fabClicks: presses, open: m.matches(':state(open)'), focusOnFab: m.shadowRoot.activeElement === fab, ...h });
+  }
+});

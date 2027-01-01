@@ -1580,6 +1580,7 @@ describe("PK12: Home's bar", () => {
   });
 
   it('should show them in each frame that draws a control, with no transition, while the page arrives in parts', async () => {
+    const opened = Promise.withResolvers<Page>();
     // A part ends after each control and after the bar, so that the engine
     // draws between them. The page has no `<link rel="expect">`, with which an
     // engine that supports it draws none of those frames: the row reads the
@@ -1588,7 +1589,10 @@ describe("PK12: Home's bar", () => {
     const arriving = await serveSite(DIST, undefined, {
       isWithoutExpect: true,
       splitPage: (html) => {
-        const start = html.indexOf('<section class="recolor"');
+        const start = html.indexOf(
+          '<div class="controls"',
+          html.indexOf('<section class="recolor"'),
+        );
         const end = html.indexOf('</section>', start);
 
         return [
@@ -1601,22 +1605,42 @@ describe("PK12: Home's bar", () => {
           .map(({ 0: { length }, index }) => start + index + length)
           .concat(end + '</section>'.length);
       },
-      pause: 40,
+      // The first part ends inside the controls, and the next one waits for a
+      // frame of it, however late the engine parses it and has the fonts.
+      pause: async (part) => {
+        const page = await opened.promise;
+
+        await (part === 0
+          ? page.waitForFunction(
+              () =>
+                window.__frames &&
+                (window.__undisplayed! > 0 || window.__frames.length > 0),
+            )
+          : page.waitForTimeout(40));
+      },
     });
 
     try {
-      const page = await openStored(arriving.url, true, recordFrames);
+      // The page itself, because the server also splits the redirect at `/`.
+      const page = await openStored(
+        `${arriving.url}material-x/`,
+        true,
+        async (created) => {
+          await recordFrames(created);
+          opened.resolve(created);
+        },
+      );
 
       try {
         await page.waitForFunction(() => window.__frames!.length > 0);
-        // The engine drew frames while it had only a part of the controls.
-        await expect(
-          page.evaluate(() => window.__undisplayed),
-        ).resolves.toBeGreaterThan(0);
         // Each frame has the whole selection, so none has only a part of it.
         await expect(readFrames(page)).resolves.toEqual([
           { isDefined: false, ...STORED_FRAME },
         ]);
+        // The engine drew frames while it had only a part of the controls.
+        await expect(
+          page.evaluate(() => window.__undisplayed),
+        ).resolves.toBeGreaterThan(0);
       } finally {
         await page.context().close();
       }
@@ -1782,10 +1806,12 @@ describe("PK12: Home's bar", () => {
    * Loads Home with `stored`, or with no theme, while another tab stores
    * Coral with `otherVariant` and the dark choice. The other tab stores them
    * between the head's script and the bar's, so the modules run later too.
+   * `limit` is the row's time limit.
    */
   const expectPageSelection = async (
     stored: readonly [seed: string, variant: string] | null,
     otherVariant: string,
+    limit: number,
   ): Promise<void> => {
     const [seed, variant] = stored ?? [STARTING_SEED, STARTING_VARIANT];
     const otherEntry = entryOf('coral', otherVariant);
@@ -1823,7 +1849,13 @@ describe("PK12: Home's bar", () => {
           await route.fallback();
         });
         await page.goto(`${held.url}material-x/`, { waitUntil: 'commit' });
-        await page.waitForFunction(() => document.querySelector('main'));
+        // Not at each frame, the default: the page's `<link rel="expect">` keeps
+        // Chromium from running one until the footer has arrived.
+        await page.waitForFunction(
+          () => document.querySelector('main'),
+          undefined,
+          { polling: 100 },
+        );
         await expect(page.locator(BAR).count()).resolves.toBe(0);
 
         const other = await page.context().newPage();
@@ -1899,9 +1931,11 @@ describe("PK12: Home's bar", () => {
         ).resolves.toBe('dark');
         expect(held.requests.filter(isPickerFile)).toEqual([]);
 
+        // The first press that loads the picker's files, so its colors may take
+        // as long as the row has.
         await page.locator(`${BAR} input[value="coral"]`).click();
         await expect
-          .poll(() => readColors(page))
+          .poll(() => readColors(page), { timeout: limit })
           .toEqual(expectedColors(schemeOf('coral', variant), 'dark'));
         await expect(readEntry(page)).resolves.toBe(entryOf('coral', variant));
       });
@@ -1914,8 +1948,10 @@ describe("PK12: Home's bar", () => {
     ['a stored theme', ['violet', 'vibrant'], 'expressive'],
     ['no stored theme', null, STARTING_VARIANT],
   ] as const) {
-    it(`should show the page's selection and scheme when another tab stores its own while Home loads with ${name}, keep the theme on a press on Dark, and pick that tab's seed with one press`, async () => {
-      await expectPageSelection(stored, otherVariant);
+    it(`should show the page's selection and scheme when another tab stores its own while Home loads with ${name}, keep the theme on a press on Dark, and pick that tab's seed with one press`, async ({
+      task,
+    }) => {
+      await expectPageSelection(stored, otherVariant, task.timeout);
     });
   }
 

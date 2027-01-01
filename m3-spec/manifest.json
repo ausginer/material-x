@@ -8,8 +8,8 @@
       "address": "components",
       "slug": "components",
       "title": "Components",
-      "release": "2026-11-19_06-20-01",
-      "pulled": "2026-12-02",
+      "release": "2026-12-17_12-20-16",
+      "pulled": "2026-12-30",
       "contentFile": "763ccaaf-ec58-403b-b025-a10cd080fd97.json",
       "tabs": [
         {
@@ -17,16 +17,16 @@
           "url": "https://m3.material.io/components"
         }
       ],
-      "updatedTimestamp": "2026-11-17T00:48:39.995Z",
-      "latestChunkTimestamp": "2026-11-17T00:38:36.607Z",
-      "sha256": "502d09695bc16d624182ffcd34af80a394fc96369062eca085e042509a997973"
+      "updatedTimestamp": "2026-11-17T00:43:22.935Z",
+      "latestChunkTimestamp": "2026-11-17T00:43:22.935Z",
+      "sha256": "a6bdeeccae93a3cddcfa49a8575a628d0817bdb0355099a4f8a9af7260c29459"
     },
     {
       "address": "components/all-buttons",
       "slug": "all-buttons",
       "title": "All buttons",
-      "release": "2026-11-19_06-20-01",
-      "pulled": "2026-12-02",
+      "release": "2026-12-17_12-20-16",
+      "pulled": "2026-12-30",
       "contentFile": "276f1bd7-d048-49fd-8483-f267f2ece13d.json",
       "tabs": [
         {
@@ -34,16 +34,16 @@
           "url": "https://m3.material.io/components/all-buttons"
         }
       ],
-      "updatedTimestamp": "2026-11-17T21:54:51.375Z",
-      "latestChunkTimestamp": "2026-11-17T21:47:48.302Z",
-      "sha256": "35e64486e33b759120a612ba7cdc8a546bd2de69d4b27f57c00c7480422aba45"
+      "updatedTimestamp": "2026-11-17T21:47:49.162Z",
+      "latestChunkTimestamp": "2026-11-17T21:47:49.162Z",
+      "sha256": "c0676916eb16dbf0387fcec54ebeeec203fc1c70ab82f669271c316033615837"
     },
     {
       "address": "components/app-bars",
       "slug": "app-bars",
       "title": "App bars",
-      "release": "2026-11-19_06-20-01",
-      "pulled": "2026-12-02",
+      "release": "2026-12-17_12-20-16",
+      "pulled": "2026-12-30",
       "contentFile": "4135ef28-314c-44dc-b829-6e94a36b69f2.json",
       "tabs": [
         {
@@ -63,16 +63,16 @@
           "url": "https://m3.material.io/components/app-bars/accessibility"
         }
       ],
-      "updatedTimestamp": "2026-07-24T06:22:06.561Z",
-      "latestChunkTimestamp": "2026-07-22T10:06:05.841Z",
-      "sha256": "d9fc05a3d9f73d7d512e52571e9763d4fddf6bd68806ff4bc4758e605635e314"
+      "updatedTimestamp": "2026-07-24T06:22:00.032Z",
+      "latestChunkTimestamp": "2026-07-24T06:22:00.032Z",
+      "sha256": "35af461eb4698cdc633c3969d5ab62ccec36186772240d740d2635afc491599e"
     },
     {
       "address": "components/badges",
       "slug": "badges",
       "title": "Badges",
-      "release": "2026-11-19_06-20-01",
-      "pulled": "2026-12-02",
+      "release": "2026-12-17_12-20-16",
+      "pulled": "2026-12-30",
       "contentFile": "e18a73ff-b00d-46e7-af20-ab9dd24bf579.json",
       "tabs": [
         {
@@ -92,16 +92,16 @@
           "url": "https://m3.material.io/components/badges/accessibility"
         }
       ],
-      "updatedTimestamp": "2026-07-17T06:58:42.753Z",
-      "latestChunkTimestamp": "2026-06-24T07:39:20.370Z",
-      "sha256": "8a8a484aed1b5668e1e4ef1f72c31491a572087107c8f404730dbd51472d2f91"
+      "updatedTimestamp": "2026-07-17T06:58:33.953Z",
+      "latestChunkTimestamp": "2026-07-17T06:58:33.953Z",
+      "sha256": "d5c2c411a67813dc262a6aaddd12e2232365b9b7af333a4f70ceb7dfd0bd6a6d"
     },
     {
       "address": "components/bottom-sheets",
       "slug": "bottom-sheets",
       "title": "Bottom sheets",
-      "release": "2026-11-19_06-20-01",
-      "pulled": "2026-12-02",
+      "release": "2026-12-17_12-20-16",
+      "pulled": "2026-12-30",
       "contentFile": "aa6f9af2-d539-4b22-9af5-838e7cfc4a85.json",
       "tabs": [
         {
@@ -121,16 +121,16 @@
           "url": "https://m3.material.io/components/bottom-sheets/accessibility"
         }
       ],
-      "updatedTimestamp": "2026-07-28T07:45:12.661Z",
-      "latestChunkTimestamp": "2026-07-28T07:42:40.804Z",
-      "sha256": "0cae1bf14f7c5b7b4b913ddab5d3cb98ca3bbf31dcb7ad8c7d7d8bce8a8a7a48"
+      "updatedTimestamp": "2026-12-03T19:30:55.621Z",
+      "latestChunkTimestamp": "2026-12-03T19:30:55.621Z",
+      "sha256": "bbd0f9c03574223368dfaecf8b6dbc144af01d5b144e7a53b84d24f8751ebddf"
     },
     {
       "address": "components/button-groups",
       "slug": "button-groups",
       "title": "Button groups",
-      "release": "2026-11-19_06-20-01",
-      "pulled": "2026-12-02",
+      "release": "2026-12-17_12-20-16",
+      "pulled": "2026-12-30",
       "contentFile": "93a2bf4e-18ac-49a4-8560-8d2a7dffc678.json",
       "tabs": [
         {
@@ -150,16 +150,16 @@
           "url": "https://m3.material.io/components/button-groups/accessibility"
         }
       ],
-      "updatedTimestamp": "2026-09-16T18:25:16.117Z",
-      "latestChunkTimestamp": "2026-09-16T18:22:43.315Z",
-      "sha256": "f6819f57579cbcf9bf9c17bf13d3d01f5d40a5926ef33b14a6eaf0b6de8b8fa6"
+      "updatedTimestamp": "2026-09-16T18:22:44.866Z",
+      "latestChunkTimestamp": "2026-09-16T18:22:44.866Z",
+      "sha256": "6a3ea9284e3060a3f01d3da006e967a5a17a3331979dccf2f8a9ef820e26bbd9"
     },
     {
       "address": "components/buttons",
       "slug": "common-buttons",
       "title": "Buttons",
-      "release": "2026-12-01_23-50-07",
-      "pulled": "2026-12-03",
+      "release": "2026-12-17_12-20-16",
+      "pulled": "2026-12-30",
       "contentFile": "e31df68a-59d4-41dc-8743-8c48b476d4f8.json",
       "tabs": [
         {
@@ -179,16 +179,16 @@
           "url": "https://m3.material.io/components/buttons/accessibility"
         }
       ],
-      "updatedTimestamp": "2026-11-23T18:47:45.850Z",
-      "latestChunkTimestamp": "2026-11-23T18:36:56.644Z",
-      "sha256": "1109ec1e82864a24b26af73424c7d5131c004b08fbdc9247ab4fbeb64d41b527"
+      "updatedTimestamp": "2026-12-08T15:10:05.334Z",
+      "latestChunkTimestamp": "2026-12-08T15:10:05.334Z",
+      "sha256": "cf0e1c810a28e51b4c754595516196dc5ccd7e70f6bc470cae902b08ccf088ff"
     },
     {
       "address": "components/cards",
       "slug": "cards",
       "title": "Cards",
-      "release": "2026-11-19_06-20-01",
-      "pulled": "2026-12-02",
+      "release": "2026-12-17_12-20-16",
+      "pulled": "2026-12-30",
       "contentFile": "1a23fbe7-0474-444c-abfb-717bb148d3a8.json",
       "tabs": [
         {
@@ -208,16 +208,16 @@
           "url": "https://m3.material.io/components/cards/accessibility"
         }
       ],
-      "updatedTimestamp": "2026-07-24T06:14:10.548Z",
-      "latestChunkTimestamp": "2026-07-22T12:09:31.159Z",
-      "sha256": "1976fdc82e4e42aba86fe211873157013f89760963490037acf5797c3bc8eaa0"
+      "updatedTimestamp": "2026-07-24T06:14:05.288Z",
+      "latestChunkTimestamp": "2026-07-24T06:14:05.288Z",
+      "sha256": "3d7def5f307b2d3771cfc7d8f07450952873328792022af7d67b6b11fa5c38b4"
     },
     {
       "address": "components/carousel",
       "slug": "carousel",
       "title": "Carousel",
-      "release": "2026-12-01_23-50-07",
-      "pulled": "2026-12-03",
+      "release": "2026-12-17_12-20-16",
+      "pulled": "2026-12-30",
       "contentFile": "b0726223-2639-4157-84ae-cb84c07ee2e5.json",
       "tabs": [
         {
@@ -237,16 +237,16 @@
           "url": "https://m3.material.io/components/carousel/accessibility"
         }
       ],
-      "updatedTimestamp": "2026-11-23T18:47:55.647Z",
-      "latestChunkTimestamp": "2026-11-23T18:36:57.475Z",
-      "sha256": "854cd61f010ffe150d8c82086ef364bf807761b3a686a9d202e8f5b04389941d"
+      "updatedTimestamp": "2026-11-23T18:36:53.462Z",
+      "latestChunkTimestamp": "2026-11-23T18:36:53.462Z",
+      "sha256": "45745eada6aed9bc9d5cab7c738c82cb30e639e30e6bbd3a088e3b64838b103c"
     },
     {
       "address": "components/checkbox",
       "slug": "checkbox",
       "title": "Checkbox",
-      "release": "2026-11-19_06-20-01",
-      "pulled": "2026-12-02",
+      "release": "2026-12-17_12-20-16",
+      "pulled": "2026-12-30",
       "contentFile": "c0332583-8417-4b80-a0a1-e283781d31c6.json",
       "tabs": [
         {
@@ -266,16 +266,16 @@
           "url": "https://m3.material.io/components/checkbox/accessibility"
         }
       ],
-      "updatedTimestamp": "2026-08-12T09:53:04.800Z",
-      "latestChunkTimestamp": "2026-08-03T06:04:49.202Z",
-      "sha256": "3295ec9d0eec17c0f3f3b35be1fe8b6d64d2be098d0c73a5726cf9c8bed27043"
+      "updatedTimestamp": "2026-08-12T09:52:55.631Z",
+      "latestChunkTimestamp": "2026-08-12T09:52:55.631Z",
+      "sha256": "4c38221fd72e14154d90454b4f61537e44782faf3ac3cfaace25272324fef5ab"
     },
     {
       "address": "components/chips",
       "slug": "chips",
       "title": "Chips",
-      "release": "2026-11-19_06-20-01",
-      "pulled": "2026-12-02",
+      "release": "2026-12-17_12-20-16",
+      "pulled": "2026-12-30",
       "contentFile": "592d28d0-0c82-4642-a203-556b1e0581b0.json",
       "tabs": [
         {
@@ -295,16 +295,16 @@
           "url": "https://m3.material.io/components/chips/accessibility"
         }
       ],
-      "updatedTimestamp": "2026-07-17T07:05:14.328Z",
-      "latestChunkTimestamp": "2026-07-15T13:36:28.883Z",
-      "sha256": "b0fd3b64e70e63afcad26e5895ba2a85ac8713cc8c82fd3865dec1d625432e94"
+      "updatedTimestamp": "2026-12-08T06:58:08.043Z",
+      "latestChunkTimestamp": "2026-12-08T06:58:08.043Z",
+      "sha256": "11d7b9911ba516177f228acf79a1f5ce7fe7e2739c8f7a7e829d0db908bb3105"
     },
     {
       "address": "components/date-pickers",
       "slug": "date-pickers",
       "title": "Date pickers",
-      "release": "2026-11-19_06-20-01",
-      "pulled": "2026-12-02",
+      "release": "2026-12-17_12-20-16",
+      "pulled": "2026-12-30",
       "contentFile": "523144a0-9184-44bd-93f0-5b4c7355f421.json",
       "tabs": [
         {
@@ -324,16 +324,16 @@
           "url": "https://m3.material.io/components/date-pickers/accessibility"
         }
       ],
-      "updatedTimestamp": "2026-10-22T09:43:17.605Z",
-      "latestChunkTimestamp": "2026-10-22T09:39:04.117Z",
-      "sha256": "a25a8182df4975d3907b34429ea61a3eed61c244e0b69312053501de186ba65a"
+      "updatedTimestamp": "2026-10-22T09:39:07.139Z",
+      "latestChunkTimestamp": "2026-10-22T09:39:07.139Z",
+      "sha256": "595cff8f2e0d4c11bad531a7da5982367af91e82a60292ee415cd71d1f2ce7da"
     },
     {
       "address": "components/dialogs",
       "slug": "dialogs",
       "title": "Dialogs",
-      "release": "2026-11-19_06-20-01",
-      "pulled": "2026-12-02",
+      "release": "2026-12-17_12-20-16",
+      "pulled": "2026-12-30",
       "contentFile": "79c01ab5-d09a-4f6c-9aca-f76d310583bc.json",
       "tabs": [
         {
@@ -353,16 +353,16 @@
           "url": "https://m3.material.io/components/dialogs/accessibility"
         }
       ],
-      "updatedTimestamp": "2026-07-28T07:11:33.307Z",
-      "latestChunkTimestamp": "2026-07-27T14:13:53.491Z",
-      "sha256": "c3f729b6e8c127fbc3724f340030d2a545a6e6d7cad48b9dffa32dc4a6cb221f"
+      "updatedTimestamp": "2026-07-28T07:11:26.061Z",
+      "latestChunkTimestamp": "2026-07-28T07:11:26.061Z",
+      "sha256": "05b4b92f5d8da4d9edeed34af383c540f38df1ceef79c2c813179dc346429b4e"
     },
     {
       "address": "components/divider",
       "slug": "divider",
       "title": "Divider",
-      "release": "2026-11-19_06-20-01",
-      "pulled": "2026-12-02",
+      "release": "2026-12-17_12-20-16",
+      "pulled": "2026-12-30",
       "contentFile": "843ffaa9-e73e-45a7-bff7-f198cac0a7c8.json",
       "tabs": [
         {
@@ -382,16 +382,16 @@
           "url": "https://m3.material.io/components/divider/accessibility"
         }
       ],
-      "updatedTimestamp": "2026-07-17T07:13:07.955Z",
-      "latestChunkTimestamp": "2026-06-24T07:43:01.295Z",
-      "sha256": "16be3ffb71e499f4aaa234acdb1401c411981cb14666c9ad989c9338d1cbcf52"
+      "updatedTimestamp": "2026-12-03T16:23:15.925Z",
+      "latestChunkTimestamp": "2026-12-03T16:23:15.925Z",
+      "sha256": "0ad070dbefac355fbcbadd241b7e617fca05ba50bc86469b99aa50cca8c94864"
     },
     {
       "address": "components/extended-fab",
       "slug": "extended-fab",
       "title": "Extended FABs",
-      "release": "2026-11-19_06-20-01",
-      "pulled": "2026-12-02",
+      "release": "2026-12-17_12-20-16",
+      "pulled": "2026-12-30",
       "contentFile": "94487cf5-eb79-43b1-b6b1-470512cfcc88.json",
       "tabs": [
         {
@@ -411,16 +411,16 @@
           "url": "https://m3.material.io/components/extended-fab/accessibility"
         }
       ],
-      "updatedTimestamp": "2026-07-27T13:55:35.429Z",
-      "latestChunkTimestamp": "2026-07-27T13:53:42.550Z",
-      "sha256": "a5cd4d6a4811d3d1f190cb03962978db421cac2f1a4aa5470974c76b931cf86c"
+      "updatedTimestamp": "2026-07-27T13:55:30.401Z",
+      "latestChunkTimestamp": "2026-07-27T13:55:30.401Z",
+      "sha256": "68fa2b59163508092b7f2e225924bdd34aa2bd0e2fc16a36030048ceb1c63eeb"
     },
     {
       "address": "components/fab-menu",
       "slug": "fab-menu",
       "title": "FAB menu",
-      "release": "2026-11-19_06-20-01",
-      "pulled": "2026-12-02",
+      "release": "2026-12-17_12-20-16",
+      "pulled": "2026-12-30",
       "contentFile": "f00af5db-3477-49da-bae5-44b90b3dd7ba.json",
       "tabs": [
         {
@@ -440,16 +440,16 @@
           "url": "https://m3.material.io/components/fab-menu/accessibility"
         }
       ],
-      "updatedTimestamp": "2026-07-17T06:58:41.835Z",
-      "latestChunkTimestamp": "2026-06-24T07:40:47.064Z",
-      "sha256": "d2c4a8afa7e4ee8d05b24866e934276829ec59322cf928de51f8ccd4baed163f"
+      "updatedTimestamp": "2026-07-17T06:58:33.953Z",
+      "latestChunkTimestamp": "2026-07-17T06:58:33.953Z",
+      "sha256": "4aa2a477afba77e12bd0455701e58f164e4330a80877251f029f4c79e54c8589"
     },
     {
       "address": "components/floating-action-button",
       "slug": "fab",
       "title": "FABs",
-      "release": "2026-12-01_23-50-07",
-      "pulled": "2026-12-03",
+      "release": "2026-12-17_12-20-16",
+      "pulled": "2026-12-30",
       "contentFile": "1e52f150-575c-45fa-8f5f-75868c5ab068.json",
       "tabs": [
         {
@@ -469,16 +469,16 @@
           "url": "https://m3.material.io/components/floating-action-button/accessibility"
         }
       ],
-      "updatedTimestamp": "2026-11-23T18:47:52.645Z",
-      "latestChunkTimestamp": "2026-09-29T11:22:56.226Z",
-      "sha256": "770e6cd3974a18674f083ab79a4d1386cfebb2790183dbe7cbe6f383662b0480"
+      "updatedTimestamp": "2026-12-02T22:38:27.797Z",
+      "latestChunkTimestamp": "2026-12-02T22:38:27.797Z",
+      "sha256": "fce22df07e44b626c70b0ee81eaaff1f8672386558f7dde5f8d9de6bc4d174e6"
     },
     {
       "address": "components/icon-buttons",
       "slug": "icon-buttons",
       "title": "Icon buttons",
-      "release": "2026-11-19_06-20-01",
-      "pulled": "2026-12-02",
+      "release": "2026-12-17_12-20-16",
+      "pulled": "2026-12-30",
       "contentFile": "71391cd0-92f8-4a8e-a625-828f5413a221.json",
       "tabs": [
         {
@@ -498,16 +498,16 @@
           "url": "https://m3.material.io/components/icon-buttons/accessibility"
         }
       ],
-      "updatedTimestamp": "2026-07-17T07:05:22.141Z",
-      "latestChunkTimestamp": "2026-06-24T07:41:08.745Z",
-      "sha256": "7bc30c51b5108c9c2af499f469632f0a2bb363e944d8f36952d6068ecc44a147"
+      "updatedTimestamp": "2026-07-17T07:05:03.790Z",
+      "latestChunkTimestamp": "2026-07-17T07:05:03.790Z",
+      "sha256": "5a338e50aab6246b3de8860b4fa1c8c0800c2fc84d8b35a907f4c49cff2dbd05"
     },
     {
       "address": "components/lists",
       "slug": "lists",
       "title": "Lists",
-      "release": "2026-12-01_23-50-07",
-      "pulled": "2026-12-03",
+      "release": "2026-12-17_12-20-16",
+      "pulled": "2026-12-30",
       "contentFile": "6d4033c2-f92c-4c43-b585-b3bce8468d48.json",
       "tabs": [
         {
@@ -527,16 +527,16 @@
           "url": "https://m3.material.io/components/lists/accessibility"
         }
       ],
-      "updatedTimestamp": "2026-11-30T21:32:35.039Z",
-      "latestChunkTimestamp": "2026-11-30T21:27:48.354Z",
-      "sha256": "0f0c053027950e5897de5a5c9c9e51a72f7621a4dee85c13c082095fbe4d4612"
+      "updatedTimestamp": "2026-12-08T13:03:06.128Z",
+      "latestChunkTimestamp": "2026-12-08T13:03:06.128Z",
+      "sha256": "5dd7df2456ce3777d0b802935a42e49cde14346dcdfae62f96fc1392d4158f15"
     },
     {
       "address": "components/loading-indicator",
       "slug": "loading-indicator",
       "title": "Loading indicator",
-      "release": "2026-11-19_06-20-01",
-      "pulled": "2026-12-02",
+      "release": "2026-12-17_12-20-16",
+      "pulled": "2026-12-30",
       "contentFile": "eb6cf431-55ab-4d41-b3c5-cf4da1bae66f.json",
       "tabs": [
         {
@@ -556,16 +556,16 @@
           "url": "https://m3.material.io/components/loading-indicator/accessibility"
         }
       ],
-      "updatedTimestamp": "2026-07-29T13:35:08.589Z",
-      "latestChunkTimestamp": "2026-07-22T14:41:50.041Z",
-      "sha256": "2313277ccd872e6d86590db968b337d5accd92f325485e108032cf1061f5d01b"
+      "updatedTimestamp": "2026-07-29T13:35:03.854Z",
+      "latestChunkTimestamp": "2026-07-29T13:35:03.854Z",
+      "sha256": "21b7c4bd6697e836fd233192a4ae1b210ecd7614c305adce245ebea480134484"
     },
     {
       "address": "components/menus",
       "slug": "menus",
       "title": "Menus",
-      "release": "2026-12-01_23-50-07",
-      "pulled": "2026-12-03",
+      "release": "2026-12-17_12-20-16",
+      "pulled": "2026-12-30",
       "contentFile": "24b60c3f-1ec7-48df-b175-0d8e011a8106.json",
       "tabs": [
         {
@@ -585,16 +585,16 @@
           "url": "https://m3.material.io/components/menus/accessibility"
         }
       ],
-      "updatedTimestamp": "2026-11-23T18:47:44.545Z",
-      "latestChunkTimestamp": "2026-11-23T18:36:59.485Z",
-      "sha256": "acbf9bf1f50f191ca42b132a43f8014c0c5e2f0a8f992b11e9bd84bb88efcb78"
+      "updatedTimestamp": "2026-11-23T18:36:53.462Z",
+      "latestChunkTimestamp": "2026-11-23T18:36:53.462Z",
+      "sha256": "3914a078b1cd8d9ae439ed8c5255da9cc2fe870aa100a76865a60ec5c4b8a864"
     },
     {
       "address": "components/navigation-bar",
       "slug": "navigation-bar",
       "title": "Navigation bar",
-      "release": "2026-12-01_23-50-07",
-      "pulled": "2026-12-03",
+      "release": "2026-12-17_12-20-16",
+      "pulled": "2026-12-30",
       "contentFile": "9e4cdffa-f7fd-425f-9915-867aafbcc7d6.json",
       "tabs": [
         {
@@ -614,16 +614,16 @@
           "url": "https://m3.material.io/components/navigation-bar/accessibility"
         }
       ],
-      "updatedTimestamp": "2026-11-23T18:48:00.765Z",
-      "latestChunkTimestamp": "2026-08-18T05:24:49.662Z",
-      "sha256": "9a2e011b7c505780a7ec262cbeef5ae4b5e3a269a92926bd489d3413d0efcf25"
+      "updatedTimestamp": "2026-08-18T05:24:51.350Z",
+      "latestChunkTimestamp": "2026-08-18T05:24:51.350Z",
+      "sha256": "e113fffffb25c9e4bd3821617b722472dca5fea404bc03981d979be0816d31ff"
     },
     {
       "address": "components/navigation-drawer",
       "slug": "navigation-drawer",
       "title": "Navigation drawer",
-      "release": "2026-12-01_23-50-07",
-      "pulled": "2026-12-03",
+      "release": "2026-12-17_12-20-16",
+      "pulled": "2026-12-30",
       "contentFile": "d2a1a290-0db4-4622-8a4b-bd11b6a4ec8d.json",
       "tabs": [
         {
@@ -643,8 +643,8 @@
           "url": "https://m3.material.io/components/navigation-drawer/accessibility"
         }
       ],
-      "updatedTimestamp": "2026-11-23T18:47:51.239Z",
-      "latestChunkTimestamp": "2026-07-30T07:35:19.103Z",
+      "updatedTimestamp": "2026-07-30T07:35:20.442Z",
+      "latestChunkTimestamp": "2026-07-30T07:35:20.442Z",
       "leftOut": {
         "reason": "The navigation drawer is no longer recommended in the Material 3 Expressive update. For those who have updated, use an [expanded navigation rail](navigation-rail.md#overview), which has mostly the same functionality of the navigation drawer and adapts better across breakpoints.",
         "replacement": {
@@ -657,8 +657,8 @@
       "address": "components/navigation-rail",
       "slug": "navigation-rail",
       "title": "Navigation rail",
-      "release": "2026-11-19_06-20-01",
-      "pulled": "2026-12-02",
+      "release": "2026-12-17_12-20-16",
+      "pulled": "2026-12-30",
       "contentFile": "98fe42bd-9bb1-4307-9e92-e61e57c3e9da.json",
       "tabs": [
         {
@@ -678,16 +678,16 @@
           "url": "https://m3.material.io/components/navigation-rail/accessibility"
         }
       ],
-      "updatedTimestamp": "2026-07-24T07:30:37.949Z",
-      "latestChunkTimestamp": "2026-07-24T07:26:06.096Z",
-      "sha256": "e7428a0830057bfbb6551619af0b8316749ce0a18f55e3b6428ebaae297a5940"
+      "updatedTimestamp": "2026-07-24T07:30:32.348Z",
+      "latestChunkTimestamp": "2026-07-24T07:30:32.348Z",
+      "sha256": "4e2049cb4d3eb52d5786b8b6e068b7b83637c2c826224dc57462a2779aab47db"
     },
     {
       "address": "components/progress-indicators",
       "slug": "progress-indicators",
       "title": "Progress indicators",
-      "release": "2026-11-19_06-20-01",
-      "pulled": "2026-12-02",
+      "release": "2026-12-17_12-20-16",
+      "pulled": "2026-12-30",
       "contentFile": "9a92bb46-ccc8-4752-a144-b770d47fe1dd.json",
       "tabs": [
         {
@@ -707,16 +707,16 @@
           "url": "https://m3.material.io/components/progress-indicators/accessibility"
         }
       ],
-      "updatedTimestamp": "2026-07-29T13:37:52.778Z",
-      "latestChunkTimestamp": "2026-07-29T13:36:32.490Z",
-      "sha256": "444737b2aaf027b60ffcc9e8c9dfedcdf7492b2eebee026a2b1358a8df5468ec"
+      "updatedTimestamp": "2026-07-29T13:37:47.883Z",
+      "latestChunkTimestamp": "2026-07-29T13:37:47.883Z",
+      "sha256": "e68c7bb83e89a6fc67cb3fcbe1d48593a3291d85d503e6a087089819898c4471"
     },
     {
       "address": "components/radio-button",
       "slug": "radio-button",
       "title": "Radio button",
-      "release": "2026-12-01_23-50-07",
-      "pulled": "2026-12-03",
+      "release": "2026-12-17_12-20-16",
+      "pulled": "2026-12-30",
       "contentFile": "091d4b7c-1ab2-4050-963a-4e2558ee5d08.json",
       "tabs": [
         {
@@ -736,16 +736,16 @@
           "url": "https://m3.material.io/components/radio-button/accessibility"
         }
       ],
-      "updatedTimestamp": "2026-11-23T18:47:48.630Z",
-      "latestChunkTimestamp": "2026-08-04T10:48:44.705Z",
-      "sha256": "fe4de755d9665c35c2865cf3c66a6450fa5109dcea20d6ee4b90f8377e981d4d"
+      "updatedTimestamp": "2026-08-04T10:48:45.543Z",
+      "latestChunkTimestamp": "2026-08-04T10:48:45.543Z",
+      "sha256": "7a0e749a8e02bffbdeaddc09f7378f8c4181acb155d4257affd225505e7dba83"
     },
     {
       "address": "components/scroll-fields",
       "slug": "scroll-fields",
       "title": "Scroll fields",
-      "release": "2026-11-19_06-20-01",
-      "pulled": "2026-12-02",
+      "release": "2026-12-17_12-20-16",
+      "pulled": "2026-12-30",
       "contentFile": "1624d6a1-96ea-437d-b846-dc6f00ebb49c.json",
       "tabs": [
         {
@@ -765,16 +765,16 @@
           "url": "https://m3.material.io/components/scroll-fields/accessibility"
         }
       ],
-      "updatedTimestamp": "2026-11-17T22:33:51.821Z",
-      "latestChunkTimestamp": "2026-11-12T17:17:28.709Z",
-      "sha256": "687b9bc69a310ca7fbba80b5293338028620aaa306cca34c1fd1c134241644ec"
+      "updatedTimestamp": "2026-11-17T22:18:50.735Z",
+      "latestChunkTimestamp": "2026-11-17T22:18:50.735Z",
+      "sha256": "85abdb2d73dc66959d10a193bedb1a95b766832e7544de16555633c9321077e9"
     },
     {
       "address": "components/search",
       "slug": "search",
       "title": "Search",
-      "release": "2026-12-01_23-50-07",
-      "pulled": "2026-12-03",
+      "release": "2026-12-17_12-20-16",
+      "pulled": "2026-12-30",
       "contentFile": "22081e54-b56a-47b2-b137-9ba82953f05e.json",
       "tabs": [
         {
@@ -794,16 +794,16 @@
           "url": "https://m3.material.io/components/search/accessibility"
         }
       ],
-      "updatedTimestamp": "2026-11-23T18:47:38.443Z",
-      "latestChunkTimestamp": "2026-07-29T09:34:19.615Z",
-      "sha256": "e4989c16044a565313e5f6255956f4a15d6f0a1458c05a26a3fa3decffa61805"
+      "updatedTimestamp": "2026-12-14T10:24:23.906Z",
+      "latestChunkTimestamp": "2026-12-14T10:24:23.906Z",
+      "sha256": "c7d41071e909c2e0ce72900bc8770bd6d85576113c517e7933f39a7d54c0c7da"
     },
     {
       "address": "components/segmented-buttons",
       "slug": "segmented-buttons",
       "title": "Segmented buttons",
-      "release": "2026-11-19_06-20-01",
-      "pulled": "2026-12-02",
+      "release": "2026-12-17_12-20-16",
+      "pulled": "2026-12-30",
       "contentFile": "409b50be-403a-4846-932c-706a9b2137dd.json",
       "tabs": [
         {
@@ -823,8 +823,8 @@
           "url": "https://m3.material.io/components/segmented-buttons/accessibility"
         }
       ],
-      "updatedTimestamp": "2026-09-16T18:18:17.328Z",
-      "latestChunkTimestamp": "2026-09-16T18:16:24.789Z",
+      "updatedTimestamp": "2026-09-16T18:16:25.985Z",
+      "latestChunkTimestamp": "2026-09-16T18:16:25.985Z",
       "leftOut": {
         "reason": "Segmented buttons are no longer recommended in the Material 3 expressive update. For those who have updated, use the [connected button group](button-groups.md#overview) instead, which has mostly the same functionality but with an updated visual design.",
         "replacement": {
@@ -837,8 +837,8 @@
       "address": "components/side-sheets",
       "slug": "side-sheets",
       "title": "Side sheets",
-      "release": "2026-11-19_06-20-01",
-      "pulled": "2026-12-02",
+      "release": "2026-12-17_12-20-16",
+      "pulled": "2026-12-30",
       "contentFile": "040dabe3-ed0f-4759-824d-812224e78af3.json",
       "tabs": [
         {
@@ -858,16 +858,16 @@
           "url": "https://m3.material.io/components/side-sheets/accessibility"
         }
       ],
-      "updatedTimestamp": "2026-07-28T07:57:48.089Z",
-      "latestChunkTimestamp": "2026-07-28T07:55:05.390Z",
-      "sha256": "7a2a6a4a378c7a1610aab6493fa70ab64cae0b16b994256b33777ea00ce20cad"
+      "updatedTimestamp": "2026-07-28T07:57:43.329Z",
+      "latestChunkTimestamp": "2026-07-28T07:57:43.329Z",
+      "sha256": "c90bf3eafc71264091ec1dc0e937e78aab562be39d960ee04a0649c933c220d1"
     },
     {
       "address": "components/sliders",
       "slug": "sliders",
       "title": "Sliders",
-      "release": "2026-11-19_06-20-01",
-      "pulled": "2026-12-02",
+      "release": "2026-12-17_12-20-16",
+      "pulled": "2026-12-30",
       "contentFile": "4d160e88-c954-4614-8d11-4ec3ed399c92.json",
       "tabs": [
         {
@@ -887,16 +887,16 @@
           "url": "https://m3.material.io/components/sliders/accessibility"
         }
       ],
-      "updatedTimestamp": "2026-07-17T07:13:18.037Z",
-      "latestChunkTimestamp": "2026-06-24T07:45:25.905Z",
-      "sha256": "2beee0adefde1749f962d2476dde6c97ea38a80c8683e51e715f79fc39644c8b"
+      "updatedTimestamp": "2026-07-17T07:12:59.594Z",
+      "latestChunkTimestamp": "2026-07-17T07:12:59.594Z",
+      "sha256": "8f2caaf46fa1fb553f7bcda9a6f08c67dceef98ad1bca08d0940d41267dcfc3d"
     },
     {
       "address": "components/snackbar",
       "slug": "snackbar",
       "title": "Snackbar",
-      "release": "2026-12-01_23-50-07",
-      "pulled": "2026-12-03",
+      "release": "2026-12-17_12-20-16",
+      "pulled": "2026-12-30",
       "contentFile": "26cf2750-80f7-43f8-a155-834aa01276df.json",
       "tabs": [
         {
@@ -916,16 +916,16 @@
           "url": "https://m3.material.io/components/snackbar/accessibility"
         }
       ],
-      "updatedTimestamp": "2026-11-23T18:47:54.435Z",
-      "latestChunkTimestamp": "2026-11-23T18:36:56.797Z",
-      "sha256": "83e8975e37fcef6b9d6ced928ec6ecb35c4eaf43ffeb3ba7bf7e2fe6f740a918"
+      "updatedTimestamp": "2026-11-23T18:36:53.462Z",
+      "latestChunkTimestamp": "2026-11-23T18:36:53.462Z",
+      "sha256": "cacce3faf79c351e4514226c29b3a88b3434e00e44825e6d420e22c34899d998"
     },
     {
       "address": "components/split-button",
       "slug": "split-buttons",
       "title": "Split buttons",
-      "release": "2026-11-19_06-20-01",
-      "pulled": "2026-12-02",
+      "release": "2026-12-17_12-20-16",
+      "pulled": "2026-12-30",
       "contentFile": "1341051a-3131-40d4-abbf-69e37b307651.json",
       "tabs": [
         {
@@ -945,16 +945,16 @@
           "url": "https://m3.material.io/components/split-button/accessibility"
         }
       ],
-      "updatedTimestamp": "2026-09-08T09:29:46.314Z",
-      "latestChunkTimestamp": "2026-09-08T09:05:28.313Z",
-      "sha256": "74bf7ff6fa0cf2fbda118126121cb3450751bd2c4b0724d35cc97fb7a7a8af1c"
+      "updatedTimestamp": "2026-09-08T09:29:35.572Z",
+      "latestChunkTimestamp": "2026-09-08T09:29:35.572Z",
+      "sha256": "acdc61201c8074918e2469cbb1f0f87666d07419fe9cc863991bb2153e6ab4e6"
     },
     {
       "address": "components/switch",
       "slug": "switch",
       "title": "Switch",
-      "release": "2026-11-19_06-20-01",
-      "pulled": "2026-12-02",
+      "release": "2026-12-17_12-20-16",
+      "pulled": "2026-12-30",
       "contentFile": "a4ad43f1-5c39-44b2-ae15-a7110bdf4fa6.json",
       "tabs": [
         {
@@ -974,16 +974,16 @@
           "url": "https://m3.material.io/components/switch/accessibility"
         }
       ],
-      "updatedTimestamp": "2026-07-17T07:03:01.922Z",
-      "latestChunkTimestamp": "2026-06-24T07:45:43.533Z",
-      "sha256": "0d180cd77655e499b7407f98fbe92fac01075c24882e94ac1516679fe92a18e6"
+      "updatedTimestamp": "2026-07-17T07:02:52.596Z",
+      "latestChunkTimestamp": "2026-07-17T07:02:52.596Z",
+      "sha256": "40ba3c1cd14fdf5f94b1453a26bddeddd6c2838291feaf341df0c5af0a87fe6a"
     },
     {
       "address": "components/tabs",
       "slug": "tabs",
       "title": "Tabs",
-      "release": "2026-12-01_23-50-07",
-      "pulled": "2026-12-03",
+      "release": "2026-12-17_12-20-16",
+      "pulled": "2026-12-30",
       "contentFile": "f37f47ba-8e67-4f1e-98a3-3bea94879e52.json",
       "tabs": [
         {
@@ -1003,16 +1003,16 @@
           "url": "https://m3.material.io/components/tabs/accessibility"
         }
       ],
-      "updatedTimestamp": "2026-11-23T18:47:39.846Z",
-      "latestChunkTimestamp": "2026-07-20T07:32:11.230Z",
-      "sha256": "42e8ea1549bef36af0c90699acaad6529ad44c33b3e67a4bc6ffc4a7993e9a3c"
+      "updatedTimestamp": "2026-12-02T21:09:34.091Z",
+      "latestChunkTimestamp": "2026-12-02T21:09:34.091Z",
+      "sha256": "ce775dbfa66c53199403418966dad0101b122abd906eed79ec382648e9183c48"
     },
     {
       "address": "components/text-fields",
       "slug": "text-fields",
       "title": "Text fields",
-      "release": "2026-11-19_06-20-01",
-      "pulled": "2026-12-02",
+      "release": "2026-12-17_12-20-16",
+      "pulled": "2026-12-30",
       "contentFile": "8741ef66-1a80-4b39-adb1-66bea5e6992f.json",
       "tabs": [
         {
@@ -1032,16 +1032,16 @@
           "url": "https://m3.material.io/components/text-fields/accessibility"
         }
       ],
-      "updatedTimestamp": "2026-09-08T08:21:17.878Z",
-      "latestChunkTimestamp": "2026-09-08T08:02:35.522Z",
-      "sha256": "54c4ce9a5d89167b775759add73114ba4aad7093dd32ade06211b8d1360398d0"
+      "updatedTimestamp": "2026-12-09T22:00:41.776Z",
+      "latestChunkTimestamp": "2026-12-09T22:00:41.776Z",
+      "sha256": "7fb7295cad59fbc9b1d5815ce9136c49fe7ea4d72a94c0914b7738d054baa47e"
     },
     {
       "address": "components/time-pickers",
       "slug": "time-pickers",
       "title": "Time pickers",
-      "release": "2026-12-01_23-50-07",
-      "pulled": "2026-12-03",
+      "release": "2026-12-17_12-20-16",
+      "pulled": "2026-12-30",
       "contentFile": "ec8e6da4-b726-403d-bab7-3fb660b6ef86.json",
       "tabs": [
         {
@@ -1061,16 +1061,16 @@
           "url": "https://m3.material.io/components/time-pickers/accessibility"
         }
       ],
-      "updatedTimestamp": "2026-11-23T18:47:41.448Z",
-      "latestChunkTimestamp": "2026-11-23T18:36:59.524Z",
-      "sha256": "3ba3b7ce7b453b8cfd4872a9a12c3f30a8a3cd91ea3f5d2153c8e6a05795c9b7"
+      "updatedTimestamp": "2026-11-23T18:36:53.462Z",
+      "latestChunkTimestamp": "2026-11-23T18:36:53.462Z",
+      "sha256": "3a35948deae5ca9467c8c89bafa712291f89cc47b49c67bb828ae34e9b55532c"
     },
     {
       "address": "components/toolbars",
       "slug": "toolbars",
       "title": "Toolbars",
-      "release": "2026-11-19_06-20-01",
-      "pulled": "2026-12-02",
+      "release": "2026-12-17_12-20-16",
+      "pulled": "2026-12-30",
       "contentFile": "4dc1681d-978a-4927-9ffa-8e2bd3796f64.json",
       "tabs": [
         {
@@ -1090,16 +1090,16 @@
           "url": "https://m3.material.io/components/toolbars/accessibility"
         }
       ],
-      "updatedTimestamp": "2026-07-28T08:14:45.120Z",
-      "latestChunkTimestamp": "2026-07-28T08:11:04.260Z",
-      "sha256": "be9c0d505f23e20d6aa25f7a3b50d2d837ddd41b7aaf5116415be06a1cdea51d"
+      "updatedTimestamp": "2026-07-28T08:14:38.340Z",
+      "latestChunkTimestamp": "2026-07-28T08:14:38.340Z",
+      "sha256": "9c97fbfabe204290a0b2ce7abf250089610c8ea7cd31ca4ef605f02ee89fc614"
     },
     {
       "address": "components/tooltips",
       "slug": "tooltips",
       "title": "Tooltips",
-      "release": "2026-11-19_06-20-01",
-      "pulled": "2026-12-02",
+      "release": "2026-12-17_12-20-16",
+      "pulled": "2026-12-30",
       "contentFile": "cb07b841-eae0-4959-bbab-25b1971714ca.json",
       "tabs": [
         {
@@ -1119,16 +1119,16 @@
           "url": "https://m3.material.io/components/tooltips/accessibility"
         }
       ],
-      "updatedTimestamp": "2026-07-17T07:03:02.412Z",
-      "latestChunkTimestamp": "2026-06-24T07:46:27.332Z",
-      "sha256": "9f4ee0e6cfc16b9763e183bd0280f0c634599d87bbfe06476b86b291cfa4b383"
+      "updatedTimestamp": "2026-12-03T22:59:37.700Z",
+      "latestChunkTimestamp": "2026-12-03T22:59:37.700Z",
+      "sha256": "9c21079b1151b1ead11a065c0dc691c0a25f3f70f12e8ff094e7a5f63812220a"
     },
     {
       "address": "foundations",
       "slug": "foundations",
       "title": "Foundations",
-      "release": "2026-11-19_06-20-01",
-      "pulled": "2026-12-02",
+      "release": "2026-12-17_12-20-16",
+      "pulled": "2026-12-30",
       "contentFile": "4b25a580-a734-4c2c-9f51-90c7431d2a66.json",
       "tabs": [
         {
@@ -1136,16 +1136,16 @@
           "url": "https://m3.material.io/foundations"
         }
       ],
-      "updatedTimestamp": "2026-07-17T05:06:20.337Z",
-      "latestChunkTimestamp": "2026-06-18T11:35:56.156Z",
-      "sha256": "bdd8ca0f42d3ab0808b5c2af58b3c4265d6f5e1b88a4e190fb58603093b28de9"
+      "updatedTimestamp": "2026-07-17T05:05:15.470Z",
+      "latestChunkTimestamp": "2026-07-17T05:05:15.470Z",
+      "sha256": "608649348c60c7dc419e9f3871364e42d1214ff6509939142cb0bbb3717fabcd"
     },
     {
       "address": "foundations/building-for-all",
       "slug": "building-for-all",
       "title": "Building for all",
-      "release": "2026-11-19_06-20-01",
-      "pulled": "2026-12-02",
+      "release": "2026-12-17_12-20-16",
+      "pulled": "2026-12-30",
       "contentFile": "3b4b956e-da36-419d-bf59-c1c0455601af.json",
       "tabs": [
         {
@@ -1157,16 +1157,16 @@
           "url": "https://m3.material.io/foundations/building-for-all/co-design"
         }
       ],
-      "updatedTimestamp": "2026-07-17T04:57:38.755Z",
-      "latestChunkTimestamp": "2026-02-16T09:45:31.358Z",
-      "sha256": "5e53d447175918641a9c6f5ae495f4fca737d44fddb2dcc065ad792551548dd3"
+      "updatedTimestamp": "2026-07-17T04:57:22.302Z",
+      "latestChunkTimestamp": "2026-07-17T04:57:22.302Z",
+      "sha256": "c3fdab66bced0530a2d60396a0c05d643ede57bdee878e63cec2f9246cd5e5db"
     },
     {
       "address": "foundations/content-design/alt-text",
       "slug": "alt-text",
       "title": "Alt text",
-      "release": "2026-11-19_06-20-01",
-      "pulled": "2026-12-02",
+      "release": "2026-12-17_12-20-16",
+      "pulled": "2026-12-30",
       "contentFile": "5a576ba1-d2c8-4708-a167-2a10d0260f72.json",
       "tabs": [
         {
@@ -1174,16 +1174,16 @@
           "url": "https://m3.material.io/foundations/content-design/alt-text"
         }
       ],
-      "updatedTimestamp": "2026-07-17T04:53:47.324Z",
-      "latestChunkTimestamp": "2025-06-17T17:51:57.094Z",
-      "sha256": "cfd579265a61f56d749a321d799e65ff584a7dd817f4d25aac85b3a8127d73fc"
+      "updatedTimestamp": "2026-07-17T04:53:39.998Z",
+      "latestChunkTimestamp": "2026-07-17T04:53:39.998Z",
+      "sha256": "f79aa6faaa5e9a03404f174158911c862ab80444c67741959c2efc897f6435c2"
     },
     {
       "address": "foundations/content-design/global-writing",
       "slug": "global-writing",
       "title": "Global writing",
-      "release": "2026-11-19_06-20-01",
-      "pulled": "2026-12-02",
+      "release": "2026-12-17_12-20-16",
+      "pulled": "2026-12-30",
       "contentFile": "33c706d8-c9b9-4190-a403-d028a56da5cb.json",
       "tabs": [
         {
@@ -1195,16 +1195,16 @@
           "url": "https://m3.material.io/foundations/content-design/global-writing/word-choice"
         }
       ],
-      "updatedTimestamp": "2026-07-17T05:07:22.750Z",
-      "latestChunkTimestamp": "2024-12-11T06:08:28.003Z",
-      "sha256": "ed6c0418e947cb8e6794f51b4f9aac08efb4ed8c04078ed34e03528181756545"
+      "updatedTimestamp": "2026-07-17T05:07:13.788Z",
+      "latestChunkTimestamp": "2026-07-17T05:07:13.788Z",
+      "sha256": "a1bdc150a13c6afd46be3be04a16d487566f6583027fa97f5617ef84c848f281"
     },
     {
       "address": "foundations/content-design/notifications",
       "slug": "notifications",
       "title": "Notifications",
-      "release": "2026-11-19_06-20-01",
-      "pulled": "2026-12-02",
+      "release": "2026-12-17_12-20-16",
+      "pulled": "2026-12-30",
       "contentFile": "844999f2-e85f-4f25-bca4-6fb422a3853d.json",
       "tabs": [
         {
@@ -1212,16 +1212,16 @@
           "url": "https://m3.material.io/foundations/content-design/notifications"
         }
       ],
-      "updatedTimestamp": "2026-07-17T05:27:27.225Z",
-      "latestChunkTimestamp": "2025-03-26T17:24:45.703Z",
-      "sha256": "6f3e38f78d60c83040f2f83fe476da76df0b238981bff5b60bda017e44c7c37d"
+      "updatedTimestamp": "2026-07-17T05:27:18.520Z",
+      "latestChunkTimestamp": "2026-07-17T05:27:18.520Z",
+      "sha256": "0d3d66136e1bde8a2c50a0cfbdcf9b19be353084418d7798a2285f900c2bbce8"
     },
     {
       "address": "foundations/content-design/overview",
       "slug": "content-overview",
       "title": "Content design",
-      "release": "2026-11-19_06-20-01",
-      "pulled": "2026-12-02",
+      "release": "2026-12-17_12-20-16",
+      "pulled": "2026-12-30",
       "contentFile": "e34bf326-f486-4b48-8b76-db3b0ce8a7a7.json",
       "tabs": [
         {
@@ -1229,16 +1229,16 @@
           "url": "https://m3.material.io/foundations/content-design/overview"
         }
       ],
-      "updatedTimestamp": "2026-07-17T05:27:26.453Z",
-      "latestChunkTimestamp": "2024-12-11T07:40:46.076Z",
-      "sha256": "03f9de784c88035a891b50f135e4bdd5c2d96d37149e87c4f4d1c12dc5c8f98d"
+      "updatedTimestamp": "2026-07-17T05:27:18.520Z",
+      "latestChunkTimestamp": "2026-07-17T05:27:18.520Z",
+      "sha256": "7226352aa5af241dbf2868c3aba25dffde480363c40f89e9efcece18ae6173e8"
     },
     {
       "address": "foundations/content-design/style-guide",
       "slug": "style-guide",
       "title": "Style guide",
-      "release": "2026-11-19_06-20-01",
-      "pulled": "2026-12-02",
+      "release": "2026-12-17_12-20-16",
+      "pulled": "2026-12-30",
       "contentFile": "09101f02-d770-422e-ad62-1031f867c1aa.json",
       "tabs": [
         {
@@ -1254,16 +1254,16 @@
           "url": "https://m3.material.io/foundations/content-design/style-guide/grammar-and-punctuation"
         }
       ],
-      "updatedTimestamp": "2026-08-04T07:53:19.197Z",
-      "latestChunkTimestamp": "2026-08-04T07:51:21.682Z",
-      "sha256": "aa201e13c8944330733f75ca45156e05658c3fc2f7ddf8be8ba762ffa80a1892"
+      "updatedTimestamp": "2026-08-04T07:53:14.777Z",
+      "latestChunkTimestamp": "2026-08-04T07:53:14.777Z",
+      "sha256": "0a74456c7827fdeae4571b43f2c485c38926df0c1a2971ac92621114ffcf9e3b"
     },
     {
       "address": "foundations/customization",
       "slug": "customizing-material",
       "title": "Customizing Material",
-      "release": "2026-11-19_06-20-01",
-      "pulled": "2026-12-02",
+      "release": "2026-12-17_12-20-16",
+      "pulled": "2026-12-30",
       "contentFile": "d82ab2cd-75e3-4cd0-8117-ff5ccbc8de85.json",
       "tabs": [
         {
@@ -1271,16 +1271,16 @@
           "url": "https://m3.material.io/foundations/customization"
         }
       ],
-      "updatedTimestamp": "2026-07-17T04:59:31.042Z",
-      "latestChunkTimestamp": "2024-12-18T06:42:37.373Z",
-      "sha256": "515c8593f97f84db0eb8389286fadd0749d4a6fb6487f1f258e9f9e3da6a6310"
+      "updatedTimestamp": "2026-07-17T04:59:25.540Z",
+      "latestChunkTimestamp": "2026-07-17T04:59:25.540Z",
+      "sha256": "ced1bd3fc87b2a9fe6b524907886982271e184f7c36bec9ef0e1d57b83b15f0b"
     },
     {
       "address": "foundations/design-tokens",
       "slug": "design-tokens",
       "title": "Design tokens",
-      "release": "2026-11-19_06-20-01",
-      "pulled": "2026-12-02",
+      "release": "2026-12-17_12-20-16",
+      "pulled": "2026-12-30",
       "contentFile": "abae98fd-d828-44f8-bb66-9ee8746f6073.json",
       "tabs": [
         {
@@ -1292,16 +1292,16 @@
           "url": "https://m3.material.io/foundations/design-tokens/how-to-use-tokens"
         }
       ],
-      "updatedTimestamp": "2026-07-17T05:01:46.434Z",
-      "latestChunkTimestamp": "2025-11-27T14:38:56.217Z",
-      "sha256": "45f93eb24ab5597e9c35118ab7f6c35b0e7a819850ca2ba156b1bcc94a135fb9"
+      "updatedTimestamp": "2026-07-17T05:00:37.465Z",
+      "latestChunkTimestamp": "2026-07-17T05:00:37.465Z",
+      "sha256": "51305761ed9f17b24d1107c1691e2be69cf6c7f77a79ae4ef2d7743b5044d03d"
     },
     {
       "address": "foundations/designing",
       "slug": "designing",
       "title": "Designing",
-      "release": "2026-11-19_06-20-01",
-      "pulled": "2026-12-02",
+      "release": "2026-12-17_12-20-16",
+      "pulled": "2026-12-30",
       "contentFile": "d352451b-8348-4816-abac-4d7983f72f88.json",
       "tabs": [
         {
@@ -1325,16 +1325,16 @@
           "url": "https://m3.material.io/foundations/designing/elements"
         }
       ],
-      "updatedTimestamp": "2026-07-17T05:01:47.617Z",
-      "latestChunkTimestamp": "2025-10-08T16:29:14.910Z",
-      "sha256": "2ab77f43ac6668b27200e9137944d227d103059e02928230042a16e1c79460b3"
+      "updatedTimestamp": "2026-07-17T05:00:37.465Z",
+      "latestChunkTimestamp": "2026-07-17T05:00:37.465Z",
+      "sha256": "84e29af0c179f58c099e7be92386af9a64b7fda62d86310caf84d57745e839e3"
     },
     {
       "address": "foundations/desktop",
       "slug": "desktop",
       "title": "Design for desktop",
-      "release": "2026-11-19_06-20-01",
-      "pulled": "2026-12-02",
+      "release": "2026-12-17_12-20-16",
+      "pulled": "2026-12-30",
       "contentFile": "26e4a646-c6c2-4d82-9be7-6bff035b0006.json",
       "tabs": [
         {
@@ -1354,16 +1354,16 @@
           "url": "https://m3.material.io/foundations/desktop/interaction"
         }
       ],
-      "updatedTimestamp": "2026-11-16T07:30:09.666Z",
-      "latestChunkTimestamp": "2026-10-27T21:38:33.241Z",
-      "sha256": "ce5846a8896e183adbbbfe905ec87ccda3a2c7bb181b1fac68b19264464a6fd3"
+      "updatedTimestamp": "2026-11-16T07:26:16.407Z",
+      "latestChunkTimestamp": "2026-11-16T07:26:16.407Z",
+      "sha256": "6e40ef30e730738d0971d62da73478b8599e6a93eed20c3deed0523b00ff63d0"
     },
     {
       "address": "foundations/glossary",
       "slug": "material-a-z",
       "title": "Material A-Z",
-      "release": "2026-11-19_06-20-01",
-      "pulled": "2026-12-02",
+      "release": "2026-12-17_12-20-16",
+      "pulled": "2026-12-30",
       "contentFile": "e168c820-1e32-47af-8b0f-8960299aff3c.json",
       "tabs": [
         {
@@ -1371,16 +1371,16 @@
           "url": "https://m3.material.io/foundations/glossary"
         }
       ],
-      "updatedTimestamp": "2026-09-28T10:25:36.597Z",
-      "latestChunkTimestamp": "2026-09-28T10:00:19.929Z",
-      "sha256": "315a08c0d967302728486a2764aeb8604643c8e3819d137550579818bf1acc6b"
+      "updatedTimestamp": "2026-09-28T10:00:22.719Z",
+      "latestChunkTimestamp": "2026-09-28T10:00:22.719Z",
+      "sha256": "1915e96e01d67ef11a2e636b8af50889b6a453ac1e9e8792032179204e364df4"
     },
     {
       "address": "foundations/interaction/gestures",
       "slug": "gestures",
       "title": "Gestures",
-      "release": "2026-11-19_06-20-01",
-      "pulled": "2026-12-02",
+      "release": "2026-12-17_12-20-16",
+      "pulled": "2026-12-30",
       "contentFile": "0f6a68e6-a217-4f0e-8a7e-3f292c84a230.json",
       "tabs": [
         {
@@ -1388,16 +1388,16 @@
           "url": "https://m3.material.io/foundations/interaction/gestures"
         }
       ],
-      "updatedTimestamp": "2026-07-17T05:06:24.826Z",
-      "latestChunkTimestamp": "2026-01-07T19:04:12.097Z",
-      "sha256": "30b90051f5b2a393b6c0312f571d3fde96cb2ea6427e4198a375cc7b3ba599fa"
+      "updatedTimestamp": "2026-07-17T05:05:15.470Z",
+      "latestChunkTimestamp": "2026-07-17T05:05:15.470Z",
+      "sha256": "8b9ec5f3c0a6723dac928328ecfc9b1fc44c84c459eb96a7b3c2b0301247efa0"
     },
     {
       "address": "foundations/interaction/inputs",
       "slug": "inputs",
       "title": "Inputs",
-      "release": "2026-12-01_23-50-07",
-      "pulled": "2026-12-03",
+      "release": "2026-12-17_12-20-16",
+      "pulled": "2026-12-30",
       "contentFile": "e82cd926-292d-409b-892a-1553f01be9a8.json",
       "tabs": [
         {
@@ -1405,16 +1405,16 @@
           "url": "https://m3.material.io/foundations/interaction/inputs"
         }
       ],
-      "updatedTimestamp": "2026-12-01T23:44:55.577Z",
-      "latestChunkTimestamp": "2026-12-01T23:43:03.589Z",
-      "sha256": "d5b48422223e808a46c0497011be36e058bec815340a7ffea129386d74a732f3"
+      "updatedTimestamp": "2026-12-01T23:43:01.155Z",
+      "latestChunkTimestamp": "2026-12-01T23:43:01.155Z",
+      "sha256": "f7d9abcccfbff4e81c4edafd7e16953b099b4d1de1eb374f5fdbdef6100420a8"
     },
     {
       "address": "foundations/interaction/selection",
       "slug": "selection",
       "title": "Selection",
-      "release": "2026-12-01_23-50-07",
-      "pulled": "2026-12-03",
+      "release": "2026-12-17_12-20-16",
+      "pulled": "2026-12-30",
       "contentFile": "0dfa5930-0695-4d99-a58a-2a7705c79d66.json",
       "tabs": [
         {
@@ -1422,16 +1422,16 @@
           "url": "https://m3.material.io/foundations/interaction/selection"
         }
       ],
-      "updatedTimestamp": "2026-11-30T22:16:55.879Z",
-      "latestChunkTimestamp": "2026-11-30T22:14:36.379Z",
-      "sha256": "dd96261601880e610168dd040120423ccaeb27747643a1e0d58fb6596d81fbda"
+      "updatedTimestamp": "2026-11-30T22:14:35.585Z",
+      "latestChunkTimestamp": "2026-11-30T22:14:35.585Z",
+      "sha256": "2a21dbbd15bdbbd1c8f9a088b8b64d186f22a030f23bab3d9d195129caf1c494"
     },
     {
       "address": "foundations/interaction/states",
       "slug": "interaction-states",
       "title": "States",
-      "release": "2026-11-19_06-20-01",
-      "pulled": "2026-12-02",
+      "release": "2026-12-17_12-20-16",
+      "pulled": "2026-12-30",
       "contentFile": "b3339b30-4a6d-49b6-9a8b-8e581b2b1204.json",
       "tabs": [
         {
@@ -1447,16 +1447,16 @@
           "url": "https://m3.material.io/foundations/interaction/states/applying-states"
         }
       ],
-      "updatedTimestamp": "2026-07-17T05:30:22.307Z",
-      "latestChunkTimestamp": "2026-06-10T08:01:52.186Z",
-      "sha256": "a29913092c4c1516680e49a6eaaa4198fa3cbcdb1b1517d362675c9855d36837"
+      "updatedTimestamp": "2026-07-17T05:30:14.238Z",
+      "latestChunkTimestamp": "2026-07-17T05:30:14.238Z",
+      "sha256": "9955095e0ac302354b4dd57a07050466e9c03e9b805554715a796deddf6ee563"
     },
     {
       "address": "foundations/layout/bidirectionality-rtl",
       "slug": "bidirectionality-rtl",
       "title": "Bidirectionality & RTL",
-      "release": "2026-11-19_06-20-01",
-      "pulled": "2026-12-02",
+      "release": "2026-12-17_12-20-16",
+      "pulled": "2026-12-30",
       "contentFile": "35f8449d-9b29-4224-95ac-65a0708c8722.json",
       "tabs": [
         {
@@ -1464,16 +1464,16 @@
           "url": "https://m3.material.io/foundations/layout/bidirectionality-rtl"
         }
       ],
-      "updatedTimestamp": "2026-08-05T08:56:11.377Z",
-      "latestChunkTimestamp": "2026-08-05T08:52:35.045Z",
-      "sha256": "fa325d7c3530d6ce43d74cd4c26d5a779ef236d894fd9e4bda21380ee23b33bf"
+      "updatedTimestamp": "2026-08-05T08:56:06.988Z",
+      "latestChunkTimestamp": "2026-08-05T08:56:06.988Z",
+      "sha256": "8c39383cd7e4fe4e2f451168c37259f0c4c76c493f6ded49f444e64c629f92dc"
     },
     {
       "address": "foundations/layout/breakpoints",
       "slug": "breakpoints",
       "title": "Breakpoints",
-      "release": "2026-12-01_23-50-07",
-      "pulled": "2026-12-03",
+      "release": "2026-12-17_12-20-16",
+      "pulled": "2026-12-30",
       "contentFile": "16281dc1-7630-4e78-abaf-c9bc8be69663.json",
       "tabs": [
         {
@@ -1497,16 +1497,16 @@
           "url": "https://m3.material.io/foundations/layout/breakpoints/large-extra-large"
         }
       ],
-      "updatedTimestamp": "2026-11-23T18:47:59.436Z",
-      "latestChunkTimestamp": "2026-11-23T18:36:56.340Z",
-      "sha256": "896bfd1866a69fa0fc35ce27db9d5a4595f2c87f02e1a6de8b809941c6ef54c6"
+      "updatedTimestamp": "2026-12-15T19:11:27.711Z",
+      "latestChunkTimestamp": "2026-12-15T19:11:27.711Z",
+      "sha256": "c0c380e82751636d590deb60388c698b27babcbe8d7f463b6abd0f919aea2233"
     },
     {
       "address": "foundations/layout/canonical-examples",
       "slug": "canonical-examples",
       "title": "Canonical layout examples",
-      "release": "2026-11-19_06-20-01",
-      "pulled": "2026-12-02",
+      "release": "2026-12-17_12-20-16",
+      "pulled": "2026-12-30",
       "contentFile": "23b84814-755b-469b-83a9-771fe027b0c0.json",
       "tabs": [
         {
@@ -1526,16 +1526,16 @@
           "url": "https://m3.material.io/foundations/layout/canonical-examples/supporting-pane"
         }
       ],
-      "updatedTimestamp": "2026-07-17T04:57:39.159Z",
-      "latestChunkTimestamp": "2026-05-19T05:05:38.462Z",
-      "sha256": "039ad4c759766e75227362af19ab4ea0b4e580f319908542b511e28a6961117c"
+      "updatedTimestamp": "2026-07-17T04:57:22.302Z",
+      "latestChunkTimestamp": "2026-07-17T04:57:22.302Z",
+      "sha256": "8fabba95d4c9a1ced26eb676aece0728cad644076e525d19495fd2d1497ba9ef"
     },
     {
       "address": "foundations/layout/grids-spacing",
       "slug": "grids-spacing",
       "title": "Grids & spacing",
-      "release": "2026-11-19_06-20-01",
-      "pulled": "2026-12-02",
+      "release": "2026-12-17_12-20-16",
+      "pulled": "2026-12-30",
       "contentFile": "b375cd8c-5506-4ce1-8caa-9cc23eb2d996.json",
       "tabs": [
         {
@@ -1555,16 +1555,16 @@
           "url": "https://m3.material.io/foundations/layout/grids-spacing/density"
         }
       ],
-      "updatedTimestamp": "2026-07-17T05:07:21.447Z",
-      "latestChunkTimestamp": "2026-05-15T15:09:23.265Z",
-      "sha256": "b40975bf148ecdb035e57b3fa4bc55e0b4add8a432472402490f5238acd356d2"
+      "updatedTimestamp": "2026-12-14T16:57:21.448Z",
+      "latestChunkTimestamp": "2026-12-14T16:57:21.448Z",
+      "sha256": "73e15588896367b6903176c7b72e7683e4c43d61be4c51ac6f4e4da6582934f0"
     },
     {
       "address": "foundations/layout/layout-overview",
       "slug": "layout-overview",
       "title": "Layout overview",
-      "release": "2026-11-19_06-20-01",
-      "pulled": "2026-12-02",
+      "release": "2026-12-17_12-20-16",
+      "pulled": "2026-12-30",
       "contentFile": "a12b2de7-b2c4-4a79-8503-d3b1e8d4d601.json",
       "tabs": [
         {
@@ -1580,16 +1580,16 @@
           "url": "https://m3.material.io/foundations/layout/layout-overview/adaptive-design"
         }
       ],
-      "updatedTimestamp": "2026-08-18T21:59:38.343Z",
-      "latestChunkTimestamp": "2026-08-18T21:41:20.769Z",
-      "sha256": "0bd02e9e9856cddb6d5b4a892e28e3eebe90e84b14ecb1b86ed70bac0bb1015d"
+      "updatedTimestamp": "2026-08-18T21:59:31.203Z",
+      "latestChunkTimestamp": "2026-08-18T21:59:31.203Z",
+      "sha256": "513a978946cfc66697842e01ab836e2ae3b647e916cfa6f569e9acbbc8ed3d07"
     },
     {
       "address": "foundations/layout/scaffold",
       "slug": "scaffold",
       "title": "Scaffold",
-      "release": "2026-11-19_06-20-01",
-      "pulled": "2026-12-02",
+      "release": "2026-12-17_12-20-16",
+      "pulled": "2026-12-30",
       "contentFile": "7490d3ef-a222-47be-870a-3050bfcc5c59.json",
       "tabs": [
         {
@@ -1609,16 +1609,16 @@
           "url": "https://m3.material.io/foundations/layout/scaffold/panes"
         }
       ],
-      "updatedTimestamp": "2026-07-17T05:27:27.930Z",
-      "latestChunkTimestamp": "2026-05-19T05:01:43.964Z",
-      "sha256": "4aaf93a5629c79a45b49601bcce5642a0fb083db63663db5cccb54f921753e0e"
+      "updatedTimestamp": "2026-07-17T05:27:18.520Z",
+      "latestChunkTimestamp": "2026-07-17T05:27:18.520Z",
+      "sha256": "dd65591577869a75300444a97299082954d4092a487850d1f1dceeb1b3c8cbdb"
     },
     {
       "address": "foundations/overview",
       "slug": "overview",
       "title": "Overview",
-      "release": "2026-11-19_06-20-01",
-      "pulled": "2026-12-02",
+      "release": "2026-12-17_12-20-16",
+      "pulled": "2026-12-30",
       "contentFile": "4101047f-0a57-42f9-b537-2f1dcd7d1fa7.json",
       "tabs": [
         {
@@ -1630,16 +1630,16 @@
           "url": "https://m3.material.io/foundations/overview/assistive-technology"
         }
       ],
-      "updatedTimestamp": "2026-07-17T05:27:26.725Z",
-      "latestChunkTimestamp": "2026-07-17T03:18:49.888Z",
-      "sha256": "537cbe1f59d5cb71cba1f6cf4140f01e11fe3617a08ce498a1914f074758d904"
+      "updatedTimestamp": "2026-07-17T05:27:18.520Z",
+      "latestChunkTimestamp": "2026-07-17T05:27:18.520Z",
+      "sha256": "1112854014e71a36f9bab4ae90bdbb24163e9d151c0d74858d8a93973f5e06f3"
     },
     {
       "address": "foundations/usability",
       "slug": "usability",
       "title": "Usability",
-      "release": "2026-11-19_06-20-01",
-      "pulled": "2026-12-02",
+      "release": "2026-12-17_12-20-16",
+      "pulled": "2026-12-30",
       "contentFile": "a6c4f773-9a84-4c74-aeed-7c915916827d.json",
       "tabs": [
         {
@@ -1651,16 +1651,16 @@
           "url": "https://m3.material.io/foundations/usability/applying-m3-expressive"
         }
       ],
-      "updatedTimestamp": "2026-07-17T05:36:34.121Z",
-      "latestChunkTimestamp": "2026-06-29T09:37:01.352Z",
-      "sha256": "9cceef698ee2846a700d742621a3917752f2b2e543c48ecef0b42a9ecf7a52fa"
+      "updatedTimestamp": "2026-07-17T05:36:26.485Z",
+      "latestChunkTimestamp": "2026-07-17T05:36:26.485Z",
+      "sha256": "a0e7ceed243ae6586109d411c177d7fc4b8d5eb7c9236ad3e106a3081c85d9c5"
     },
     {
       "address": "foundations/watches",
       "slug": "watches",
       "title": "Design for watches",
-      "release": "2026-11-19_06-20-01",
-      "pulled": "2026-12-02",
+      "release": "2026-12-17_12-20-16",
+      "pulled": "2026-12-30",
       "contentFile": "ece8884d-3ef7-4f41-af54-9a402b3bd527.json",
       "tabs": [
         {
@@ -1680,16 +1680,16 @@
           "url": "https://m3.material.io/foundations/watches/layout"
         }
       ],
-      "updatedTimestamp": "2026-07-17T05:36:36.316Z",
-      "latestChunkTimestamp": "2026-06-16T12:24:25.423Z",
-      "sha256": "7fd3086fbc44b834f6e28ca61973539d9b0ec478170691a912e6f785fd428734"
+      "updatedTimestamp": "2026-07-17T05:36:26.485Z",
+      "latestChunkTimestamp": "2026-07-17T05:36:26.485Z",
+      "sha256": "9b903beaf8129a2f4aa0def3324501fa8cacd909941c36219fb7c8cc5f0bac4f"
     },
     {
       "address": "foundations/writing",
       "slug": "writing-and-text",
       "title": "Writing and text",
-      "release": "2026-11-19_06-20-01",
-      "pulled": "2026-12-02",
+      "release": "2026-12-17_12-20-16",
+      "pulled": "2026-12-30",
       "contentFile": "672aa1bf-2faf-4bf9-b0b5-7a9d782da071.json",
       "tabs": [
         {
@@ -1705,16 +1705,16 @@
           "url": "https://m3.material.io/foundations/writing/text-resizing"
         }
       ],
-      "updatedTimestamp": "2026-07-17T05:36:35.129Z",
-      "latestChunkTimestamp": "2025-07-21T07:10:55.853Z",
-      "sha256": "b616154e95bafb38110c0cd5b2831c2cdba8386c70ff741a0631e3f882a8280b"
+      "updatedTimestamp": "2026-07-17T05:36:26.485Z",
+      "latestChunkTimestamp": "2026-07-17T05:36:26.485Z",
+      "sha256": "07b7ec964d17958077e1d16eda6b69a197f95f7b8aead0052b98bc127da5b727"
     },
     {
       "address": "foundations/xr/components",
       "slug": "xr-components",
       "title": "XR components",
-      "release": "2026-11-19_06-20-01",
-      "pulled": "2026-12-02",
+      "release": "2026-12-17_12-20-16",
+      "pulled": "2026-12-30",
       "contentFile": "eef0dedf-83d1-41d0-a4b0-7072b620e5ac.json",
       "tabs": [
         {
@@ -1742,16 +1742,16 @@
           "url": "https://m3.material.io/foundations/xr/components/toolbars"
         }
       ],
-      "updatedTimestamp": "2026-07-17T07:32:25.430Z",
-      "latestChunkTimestamp": "2026-06-10T09:52:02.517Z",
-      "sha256": "5927c35aca8dd7432ba20088c170625c68933ff610db6b510d50e4105c835f1b"
+      "updatedTimestamp": "2026-07-17T07:32:19.166Z",
+      "latestChunkTimestamp": "2026-07-17T07:32:19.166Z",
+      "sha256": "d20e58c98c0f14510e0e2afbac2495c3f92d5d645dafc4cd8b7c5385cb794903"
     },
     {
       "address": "foundations/xr/design",
       "slug": "xr-design",
       "title": "Design for immersive XR",
-      "release": "2026-11-19_06-20-01",
-      "pulled": "2026-12-02",
+      "release": "2026-12-17_12-20-16",
+      "pulled": "2026-12-30",
       "contentFile": "95a7d4f6-3a81-47b3-9e99-083b5daf66be.json",
       "tabs": [
         {
@@ -1771,16 +1771,16 @@
           "url": "https://m3.material.io/foundations/xr/design/accessibility"
         }
       ],
-      "updatedTimestamp": "2026-07-17T07:32:25.090Z",
-      "latestChunkTimestamp": "2026-06-16T12:29:53.383Z",
-      "sha256": "04155fee5578fff931fbb221e7093dd968e16ecd752a7dd79b0015f76ae65d31"
+      "updatedTimestamp": "2026-07-17T07:32:19.166Z",
+      "latestChunkTimestamp": "2026-07-17T07:32:19.166Z",
+      "sha256": "f3ac409b5fa42bb39b70e73d11d9835023f09e54660a8c14880bb99bea378d49"
     },
     {
       "address": "styles",
       "slug": "styles",
       "title": "Styles",
-      "release": "2026-11-19_06-20-01",
-      "pulled": "2026-12-02",
+      "release": "2026-12-17_12-20-16",
+      "pulled": "2026-12-30",
       "contentFile": "fb17261d-e51b-4919-951b-1ac53484b19e.json",
       "tabs": [
         {
@@ -1788,16 +1788,16 @@
           "url": "https://m3.material.io/styles"
         }
       ],
-      "updatedTimestamp": "2026-07-17T05:32:35.561Z",
-      "latestChunkTimestamp": "2026-06-18T11:36:51.619Z",
-      "sha256": "6261bfc0e038fd708979f57cafb0735ebb9d394c355aaf60b3dae943c026d003"
+      "updatedTimestamp": "2026-07-17T05:32:30.021Z",
+      "latestChunkTimestamp": "2026-07-17T05:32:30.021Z",
+      "sha256": "b1ba7936d8309bceaea7b5b32694d9c514f0f7ae8a4181a807d32a051bae3795"
     },
     {
       "address": "styles/color/advanced",
       "slug": "advanced",
       "title": "Advanced customizations",
-      "release": "2026-11-19_06-20-01",
-      "pulled": "2026-12-02",
+      "release": "2026-12-17_12-20-16",
+      "pulled": "2026-12-30",
       "contentFile": "eee5a035-c309-4c67-afb5-6b4c6dd8ec4e.json",
       "tabs": [
         {
@@ -1817,16 +1817,16 @@
           "url": "https://m3.material.io/styles/color/advanced/adjust-existing-colors"
         }
       ],
-      "updatedTimestamp": "2026-07-17T04:53:46.229Z",
-      "latestChunkTimestamp": "2025-07-01T13:06:35.309Z",
-      "sha256": "ef533866035f02b1fcc29b399bb529a43a611f27e55b0b8a23d71b85fa502a76"
+      "updatedTimestamp": "2026-12-02T18:21:46.882Z",
+      "latestChunkTimestamp": "2026-12-02T18:21:46.882Z",
+      "sha256": "04202791412b6441c735fdd8b1d8ed7cbecdd8200d1aef2c63f885c190df74dd"
     },
     {
       "address": "styles/color/choosing-a-scheme",
       "slug": "choosing-a-scheme",
       "title": "Choosing a scheme",
-      "release": "2026-11-19_06-20-01",
-      "pulled": "2026-12-02",
+      "release": "2026-12-17_12-20-16",
+      "pulled": "2026-12-30",
       "contentFile": "a4aa0cf5-4017-4dea-ae51-edb8e950bd2c.json",
       "tabs": [
         {
@@ -1834,16 +1834,16 @@
           "url": "https://m3.material.io/styles/color/choosing-a-scheme"
         }
       ],
-      "updatedTimestamp": "2026-07-17T04:58:33.154Z",
-      "latestChunkTimestamp": "2025-01-22T03:02:17.342Z",
-      "sha256": "1036a2f88df6e5995b3b4fac0ba14e6f5fd611c5c9f1a8f1df8c3e8f79a13a3c"
+      "updatedTimestamp": "2026-07-17T04:58:21.083Z",
+      "latestChunkTimestamp": "2026-07-17T04:58:21.083Z",
+      "sha256": "ac101467b5a6c9cca880b8b87aa2b2d35ec8c59d32d7c6bdd3121a23b25d1416"
     },
     {
       "address": "styles/color/dynamic",
       "slug": "dynamic",
       "title": "Dynamic color schemes",
-      "release": "2026-11-19_06-20-01",
-      "pulled": "2026-12-02",
+      "release": "2026-12-17_12-20-16",
+      "pulled": "2026-12-30",
       "contentFile": "03571013-d450-49cc-8300-4c7ee70bb4ca.json",
       "tabs": [
         {
@@ -1859,16 +1859,16 @@
           "url": "https://m3.material.io/styles/color/dynamic/content-based-source"
         }
       ],
-      "updatedTimestamp": "2026-07-17T05:04:01.999Z",
-      "latestChunkTimestamp": "2026-05-08T13:30:10.337Z",
-      "sha256": "b59e27ec19452df6e95e48386b7d0a802105bacad5aef335a04b910861c9681f"
+      "updatedTimestamp": "2026-12-08T13:01:13.599Z",
+      "latestChunkTimestamp": "2026-12-08T13:01:13.599Z",
+      "sha256": "6f55c29cd157c523c91379b54876332017ac853523b259e854d12e5dc2a7769b"
     },
     {
       "address": "styles/color/resources",
       "slug": "color-resources",
       "title": "Color resources",
-      "release": "2026-11-19_06-20-01",
-      "pulled": "2026-12-02",
+      "release": "2026-12-17_12-20-16",
+      "pulled": "2026-12-30",
       "contentFile": "e5cd1701-c004-498e-a4ec-620446227c51.json",
       "tabs": [
         {
@@ -1876,16 +1876,16 @@
           "url": "https://m3.material.io/styles/color/resources"
         }
       ],
-      "updatedTimestamp": "2026-07-17T04:58:29.062Z",
-      "latestChunkTimestamp": "2024-12-11T16:01:24.780Z",
-      "sha256": "97473e625aa77cfcbf7527d2321c36ebff2389fa1fe81c75682a38cb0c5b0b40"
+      "updatedTimestamp": "2026-07-17T04:58:21.083Z",
+      "latestChunkTimestamp": "2026-07-17T04:58:21.083Z",
+      "sha256": "b4a508a1f9fe294c2930523d15741ff432168bd3987c95547a4b87dfddac8498"
     },
     {
       "address": "styles/color/roles",
       "slug": "color-roles",
       "title": "Color roles",
-      "release": "2026-11-19_06-20-01",
-      "pulled": "2026-12-02",
+      "release": "2026-12-17_12-20-16",
+      "pulled": "2026-12-30",
       "contentFile": "ced25aa3-a367-44c6-a47e-439bc9e59d68.json",
       "tabs": [
         {
@@ -1893,16 +1893,16 @@
           "url": "https://m3.material.io/styles/color/roles"
         }
       ],
-      "updatedTimestamp": "2026-07-27T13:48:22.900Z",
-      "latestChunkTimestamp": "2026-07-27T12:40:44.170Z",
-      "sha256": "3ca4ab13531bf1d76575cd5f7f3a4048d6fb1c5087829ca91533f34ffdc035a9"
+      "updatedTimestamp": "2026-07-27T13:48:17.896Z",
+      "latestChunkTimestamp": "2026-07-27T13:48:17.896Z",
+      "sha256": "4c2a9a2e2b70bbacb7fa0213ecd4c07fe1f6d5490136fee46d8c8cb5455c2c3f"
     },
     {
       "address": "styles/color/static",
       "slug": "static",
       "title": "Static color schemes",
-      "release": "2026-11-19_06-20-01",
-      "pulled": "2026-12-02",
+      "release": "2026-12-17_12-20-16",
+      "pulled": "2026-12-30",
       "contentFile": "247d635f-924c-4e83-8383-94965fe769e2.json",
       "tabs": [
         {
@@ -1914,16 +1914,16 @@
           "url": "https://m3.material.io/styles/color/static/custom-brand"
         }
       ],
-      "updatedTimestamp": "2026-07-17T05:32:35.739Z",
-      "latestChunkTimestamp": "2026-02-11T21:53:46.618Z",
-      "sha256": "a15bfcffd43a9a2de05990b7a3fa28dd51afe49da6aa624146ef6baae566c6bc"
+      "updatedTimestamp": "2026-12-03T21:57:00.602Z",
+      "latestChunkTimestamp": "2026-12-03T21:57:00.602Z",
+      "sha256": "a7276d47f0149b612a8ffc0d1b79ffb26175dac6ca1763b4bb4d5edd9738b376"
     },
     {
       "address": "styles/color/system",
       "slug": "color",
       "title": "Color system",
-      "release": "2026-12-01_23-50-07",
-      "pulled": "2026-12-03",
+      "release": "2026-12-17_12-20-16",
+      "pulled": "2026-12-30",
       "contentFile": "89e1e9ce-0d9c-4391-9182-818434527cda.json",
       "tabs": [
         {
@@ -1935,16 +1935,16 @@
           "url": "https://m3.material.io/styles/color/system/how-the-system-works"
         }
       ],
-      "updatedTimestamp": "2026-11-23T18:47:49.730Z",
-      "latestChunkTimestamp": "2026-09-25T15:27:41.752Z",
-      "sha256": "b9fd2304ff33bec333f77ba251c5f796186eef8f266d485dc3b124f3554e24b3"
+      "updatedTimestamp": "2026-09-25T15:27:44.928Z",
+      "latestChunkTimestamp": "2026-09-25T15:27:44.928Z",
+      "sha256": "e2abe8b01debe331aebc003d184416f57c9b392bad90748722940cecb5632690"
     },
     {
       "address": "styles/elevation",
       "slug": "elevation",
       "title": "Elevation",
-      "release": "2026-12-01_23-50-07",
-      "pulled": "2026-12-03",
+      "release": "2026-12-17_12-20-16",
+      "pulled": "2026-12-30",
       "contentFile": "38354be9-206b-4988-96a8-0f2a88074511.json",
       "tabs": [
         {
@@ -1960,16 +1960,16 @@
           "url": "https://m3.material.io/styles/elevation/tokens"
         }
       ],
-      "updatedTimestamp": "2026-12-01T21:08:10.231Z",
-      "latestChunkTimestamp": "2026-12-01T21:06:03.311Z",
-      "sha256": "219149061e851b4a76f2d870b39de2c4b2f474658b0cd4c52932935d90ee2660"
+      "updatedTimestamp": "2026-12-01T21:06:02.547Z",
+      "latestChunkTimestamp": "2026-12-01T21:06:02.547Z",
+      "sha256": "c4f50a54a0f8f98e0e8e96ff741a4627d6660d9b9c8275fa3547d78a461666f4"
     },
     {
       "address": "styles/icons",
       "slug": "icons",
       "title": "Icons",
-      "release": "2026-11-19_06-20-01",
-      "pulled": "2026-12-02",
+      "release": "2026-12-17_12-20-16",
+      "pulled": "2026-12-30",
       "contentFile": "17aed561-a58a-44d4-852e-1e5be253a641.json",
       "tabs": [
         {
@@ -1985,16 +1985,16 @@
           "url": "https://m3.material.io/styles/icons/applying-icons"
         }
       ],
-      "updatedTimestamp": "2026-07-17T05:07:23.551Z",
-      "latestChunkTimestamp": "2026-07-09T07:51:02.099Z",
-      "sha256": "c27626c2f33d86082e076a281cd3edd0876d52c03fc861285bb122d3636a851a"
+      "updatedTimestamp": "2026-07-17T05:07:13.788Z",
+      "latestChunkTimestamp": "2026-07-17T05:07:13.788Z",
+      "sha256": "a5d26405436dd31ac2482b684bc223801f7e9ee8bb851872ed33818916ec2880"
     },
     {
       "address": "styles/motion/easing-and-duration",
       "slug": "motion-easing-and-duration",
       "title": "Easing and duration",
-      "release": "2026-12-01_23-50-07",
-      "pulled": "2026-12-03",
+      "release": "2026-12-17_12-20-16",
+      "pulled": "2026-12-30",
       "contentFile": "1d658c3f-ba19-48be-9b71-872c72c7166e.json",
       "tabs": [
         {
@@ -2006,8 +2006,8 @@
           "url": "https://m3.material.io/styles/motion/easing-and-duration/tokens-specs"
         }
       ],
-      "updatedTimestamp": "2026-11-30T20:34:56.124Z",
-      "latestChunkTimestamp": "2026-11-30T20:32:34.417Z",
+      "updatedTimestamp": "2026-12-09T15:45:45.506Z",
+      "latestChunkTimestamp": "2026-12-09T15:45:45.506Z",
       "leftOut": {
         "reason": "left out by the owner's ruling (450-Q4): material-x's motion comes from the springs-to-curves table of the motion overview",
         "replacement": {
@@ -2020,8 +2020,8 @@
       "address": "styles/motion/overview",
       "slug": "motion-overview",
       "title": "Motion physics system",
-      "release": "2026-11-19_06-20-01",
-      "pulled": "2026-12-02",
+      "release": "2026-12-17_12-20-16",
+      "pulled": "2026-12-30",
       "contentFile": "ccf2c3e9-82b5-4c4a-9570-b0d08d95c0c1.json",
       "tabs": [
         {
@@ -2033,16 +2033,16 @@
           "url": "https://m3.material.io/styles/motion/overview/specs"
         }
       ],
-      "updatedTimestamp": "2026-07-17T05:25:55.367Z",
-      "latestChunkTimestamp": "2026-06-23T08:40:51.683Z",
-      "sha256": "1b9d2ddacea2075771bc640c7dcea08fb3a8625a29011eebc51799442fddd18a"
+      "updatedTimestamp": "2026-07-17T05:24:35.674Z",
+      "latestChunkTimestamp": "2026-07-17T05:24:35.674Z",
+      "sha256": "934c43b717ec6bebbb7a14450eb77d2be8745b255f2d9b77b726486d2b22d51f"
     },
     {
       "address": "styles/motion/transitions",
       "slug": "motion-transitions",
       "title": "Transitions",
-      "release": "2026-11-19_06-20-01",
-      "pulled": "2026-12-02",
+      "release": "2026-12-17_12-20-16",
+      "pulled": "2026-12-30",
       "contentFile": "2b9bdc79-df8e-4ad2-bdca-e0a3f083cd33.json",
       "tabs": [
         {
@@ -2054,8 +2054,8 @@
           "url": "https://m3.material.io/styles/motion/transitions/applying-transitions"
         }
       ],
-      "updatedTimestamp": "2026-07-17T05:34:42.925Z",
-      "latestChunkTimestamp": "2026-06-08T09:10:22.675Z",
+      "updatedTimestamp": "2026-07-17T05:33:47.203Z",
+      "latestChunkTimestamp": "2026-07-17T05:33:47.203Z",
       "leftOut": {
         "reason": "left out by the owner's ruling (450-Q4): material-x's motion comes from the springs-to-curves table of the motion overview",
         "replacement": {
@@ -2068,8 +2068,8 @@
       "address": "styles/shape",
       "slug": "shape",
       "title": "Shape",
-      "release": "2026-11-19_06-20-01",
-      "pulled": "2026-12-02",
+      "release": "2026-12-17_12-20-16",
+      "pulled": "2026-12-30",
       "contentFile": "5e04e8f6-7da6-475e-a1b0-3818021c0cea.json",
       "tabs": [
         {
@@ -2085,16 +2085,16 @@
           "url": "https://m3.material.io/styles/shape/shape-morph"
         }
       ],
-      "updatedTimestamp": "2026-07-17T05:28:54.725Z",
-      "latestChunkTimestamp": "2026-05-06T09:07:22.488Z",
-      "sha256": "34aad077f18ffb23bd8129b8f323497ca67056e735208a06c89701986d3292fe"
+      "updatedTimestamp": "2026-07-17T05:28:47.757Z",
+      "latestChunkTimestamp": "2026-07-17T05:28:47.757Z",
+      "sha256": "938fd2d7e781930d7ff17d09a55d7030828abb6b09c207329e5ee2138f62b433"
     },
     {
       "address": "styles/spacing",
       "slug": "spacing",
       "title": "Spacing",
-      "release": "2026-11-19_06-20-01",
-      "pulled": "2026-12-02",
+      "release": "2026-12-17_12-20-16",
+      "pulled": "2026-12-30",
       "contentFile": "36e81931-9b87-406f-9ec5-c0cc049564d8.json",
       "tabs": [
         {
@@ -2110,16 +2110,16 @@
           "url": "https://m3.material.io/styles/spacing/tokens"
         }
       ],
-      "updatedTimestamp": "2026-07-17T05:30:24.800Z",
-      "latestChunkTimestamp": "2026-05-19T17:50:12.444Z",
-      "sha256": "2185bdc8f6b4c01dea431e9218a34483421c3bf20fac1ffb56a877f4e75ca14c"
+      "updatedTimestamp": "2026-07-17T05:30:14.238Z",
+      "latestChunkTimestamp": "2026-07-17T05:30:14.238Z",
+      "sha256": "47037b599b1c92ebc4574ee2b642acea9be2902dfc972307249c4d4549fa0dbc"
     },
     {
       "address": "styles/typography",
       "slug": "typography",
       "title": "Typography",
-      "release": "2026-12-01_23-50-07",
-      "pulled": "2026-12-03",
+      "release": "2026-12-17_12-20-16",
+      "pulled": "2026-12-30",
       "contentFile": "f6a1d89a-1bbf-46d1-a177-f13b074897a5.json",
       "tabs": [
         {
@@ -2143,9 +2143,9 @@
           "url": "https://m3.material.io/styles/typography/editorial-treatments"
         }
       ],
-      "updatedTimestamp": "2026-11-23T18:47:37.354Z",
-      "latestChunkTimestamp": "2026-11-23T18:36:58.400Z",
-      "sha256": "ff2378ca437e923dae7bb3a362bf9454ea65ddd5c9c0376cf06428cc7e5a5f8a"
+      "updatedTimestamp": "2026-11-23T18:36:53.462Z",
+      "latestChunkTimestamp": "2026-11-23T18:36:53.462Z",
+      "sha256": "af9893eabda3ad32f86692910a32c37c026ae4f383680985f831a691e12e42e4"
     }
   ]
 }

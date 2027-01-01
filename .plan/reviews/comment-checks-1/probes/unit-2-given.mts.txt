@@ -1,0 +1,22 @@
+
+import { mkdir, mkdtemp, writeFile, rm } from 'node:fs/promises';
+import { dirname, join } from 'node:path';
+import { checkJSDocExamples } from '<repository>/.scripts/checks/jsdoc-examples.ts';
+const S = 'export class Spring {\n  to(target: number): void {}\n}\n';
+const doc=(b,d=S)=>'/**\n * T.\n'+b.split('\n').map(l=>' * '+l).join('\n')+'\n */\n'+d;
+const f=(l,c)=>'```'+l+'\n'+c+'\n```';
+const cases={
+ js1: {'packages/a/src/a.ts': doc(f('js given a: Spring','a.too(1);'))},
+ js2: {'packages/a/src/a.ts': doc(f('js given a: Spring, b: Spring, c: HTMLDialogElement','a.too(1);\nb.too(1);\nc.showModl();'))},
+ ts2: {'packages/a/src/a.ts': doc(f('ts given a: Spring, b: Spring, c: HTMLDialogElement','a.too(1);\nb.too(1);\nc.showModl();'))},
+ js2badType: {'packages/a/src/a.ts': doc(f('js given a: Spring, b: Sprng','b.to(1);'))},
+ js1badType: {'packages/a/src/a.ts': doc(f('js given b: Sprng','b.to(1);'))},
+ js2noType: {'packages/a/src/a.ts': doc(f('js given a: Spring, b','b.to(1);'))},
+};
+const only=process.argv[2];
+for (const [n,files] of Object.entries(cases)) { if(only&&n!==only) continue;
+ const root=await mkdtemp('<scratch>/fx/r-');
+ for (const [p,t] of Object.entries(files)) { await mkdir(dirname(join(root,p)),{recursive:true}); await writeFile(join(root,p),t); }
+ let r; try { r=(await checkJSDocExamples(root)).map(e=>e.path.split('/').pop()+':'+e.line+' '+e.message.slice(0,140)); } catch(e){ r='THROWS '+e; }
+ console.log(n, JSON.stringify(r)); await rm(root,{recursive:true});
+}

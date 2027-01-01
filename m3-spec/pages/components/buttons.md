@@ -7,7 +7,7 @@ This is a copy. The official page wins wherever this copy differs. Official page
 - Guidelines: <https://m3.material.io/components/buttons/guidelines>
 - Accessibility: <https://m3.material.io/components/buttons/accessibility>
 
-Material Design 3 content by Google LLC, from the official pages above, under CC BY 4.0 (<https://creativecommons.org/licenses/by/4.0/>). Modified: converted to Markdown, without the site's chrome, images and baseline content, and with token values from tproc's store at its release ⟨2026-12-01_23-50-07⟩. This project isn't affiliated with, sponsored by or endorsed by Google. Page release 2026-12-01_23-50-07, pulled on 2026-12-03.
+Material Design 3 content by Google LLC, from the official pages above, under CC BY 4.0 (<https://creativecommons.org/licenses/by/4.0/>). Modified: converted to Markdown, without the site's chrome, images and baseline content, and with token values from tproc's store at its release ⟨2026-12-01_23-50-07⟩. This project isn't affiliated with, sponsored by or endorsed by Google. Page release 2026-12-17_12-20-16, pulled on 2026-12-30.
 
 Left out of this copy:
 
@@ -28,7 +28,7 @@ Left out of this copy:
 
 1. Elevated button
 2. Filled button
-3. Filled tonal button
+3. Tonal button
 4. Outlined button
 5. Text button
 
@@ -41,6 +41,10 @@ The status of this component on each platform is on the official page: <https://
 **May 2025**
 
 Buttons now have a wider variety of shapes and sizes, toggle functionality, and can change shape when selected. [More on M3 Expressive](https://m3.material.io/blog/building-with-m3-expressive)
+
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
 
 Variants and naming:
 
@@ -66,6 +70,8 @@ New padding for **small** buttons:
 - 16dp (recommended to match padding of new sizes)
 - 24dp (no longer recommended)
 
+<!-- m3-spec:cell {"share":2} -->
+
 ![4 button changes in the expressive update.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmmm1tos0-03.png?alt=media>) — 1352×1444, `just m3-spec-images components/buttons` → `.m3-spec-cache/images/components/buttons/overview-2.png`
 
 1. Five sizes
@@ -73,19 +79,29 @@ New padding for **small** buttons:
 3. Two shapes
 4. Two small padding widths
 
+<!-- /m3-spec:row -->
+
 ### Differences from M2
 
 - Color: New color mappings and compatibility with dynamic color. Icons and labels now share the same color. Neutral text button is no longer recommended.
 - Icons: Standard size for leading and trailing icons is now 20dp
 - Shape: Fully-rounded corner radius and additional height options
 
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
+
 ![Rectangular M2 buttons.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmmm1vatd-04.png?alt=media>) — 1004×600, `just m3-spec-images components/buttons` → `.m3-spec-cache/images/components/buttons/overview-3.png`
 
 M2: Buttons have a height of 36dp and slightly rounded corner radius
 
+<!-- m3-spec:cell {"share":1} -->
+
 ![Round-cornered M3 buttons.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmmm1vtk3-05.png?alt=media>) — 1004×600, `just m3-spec-images components/buttons` → `.m3-spec-cache/images/components/buttons/overview-4.png`
 
 M3: Default buttons are taller at 40dp and have fully rounded corners
+
+<!-- /m3-spec:row -->
 
 ## Specs
 
@@ -625,11 +641,17 @@ The text button’s container is invisible at rest, but the opacity and state la
 
 ### Shape morph
 
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
+
 #### Pressed state
 
 When pressed, buttons can morph to become more square. Both round and square buttons should have the same pressed shape.
 
 The corner radius value differs for each button size. [See full button corner measurements](buttons.md#specs)
+
+<!-- m3-spec:cell {"share":2} -->
 
 ![Shape changes of a button.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fm3%2Fimages%2Fmmneyrwe-15-3P.png?alt=media>) — 1352×600, `just m3-spec-images components/buttons` → `.m3-spec-cache/images/components/buttons/specs-14.png`
 
@@ -639,11 +661,19 @@ A. Round button, B. Square button
 2. Hovered
 3. Pressed
 
+<!-- /m3-spec:row -->
+
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
+
 #### When selected
 
 In addition to changing shape when pressed, toggle buttons also change the resting shape from round (unselected) to square (selected).
 
 If the resting unselected shape is square, the selected shape should be round.
+
+<!-- m3-spec:cell {"share":2} -->
 
 ![Shape changes of a toggle button.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fm3%2Fimages%2Fmmnezbyl-16-3P.png?alt=media>) — 1352×600, `just m3-spec-images components/buttons` → `.m3-spec-cache/images/components/buttons/specs-15.png`
 
@@ -653,6 +683,8 @@ A. Round button, B. Square button
 2. Hovered
 3. Pressed
 4. Selected
+
+<!-- /m3-spec:row -->
 
 ### Measurements
 
@@ -668,7 +700,13 @@ Padding and size measurements of each button size
 
 #### Target areas
 
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
+
 Extra small and small icon buttons must have a target size of 48x48dp or larger to be accessible.
+
+<!-- m3-spec:cell {"share":2} -->
 
 ![Diagram of small button target areas.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fm3%2Fimages%2Fmmnf0o8e-18-3P.png?alt=media>) — 1352×600, `just m3-spec-images components/buttons` → `.m3-spec-cache/images/components/buttons/specs-17.png`
 
@@ -677,6 +715,8 @@ A. Extra small B. Small
 1. Round button
 2. Button with icon
 3. Square button
+
+<!-- /m3-spec:row -->
 
 #### Corner sizes
 
@@ -698,6 +738,10 @@ Buttons and icon buttons come in many shapes, styles, and sizes
 
 ### Usage
 
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
+
 Buttons communicate actions that people can take. They are typically placed throughout the UI, in places like:
 
 - [Dialogs](dialogs.md#overview)
@@ -708,12 +752,22 @@ Buttons communicate actions that people can take. They are typically placed thro
 
 They can also be placed within [standard button groups](button-groups.md#overview).
 
+<!-- m3-spec:cell {"share":2} -->
+
 Video: Video call app with prominent filled button to join and end a call. — 1352×600, <https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmmlqnl0b-GM3%20-%20Commom%20Buttons%20-%20Guidelines%2002%20-%20v01.mp4?alt=media>
 
 Use visually-prominent filled buttons for the most important actions
 
+<!-- /m3-spec:row -->
+
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
+
 Buttons are just one option for representing actions in a product and shouldn’t be overused. Too many buttons on a screen can disrupt the visual hierarchy.  
 Consider placing additional actions in a [navigation rail](navigation-rail.md#overview), set of [chips](chips.md#overview), text links, or [icon buttons](icon-buttons.md#overview).
+
+<!-- m3-spec:cell {"share":1} -->
 
 ![1 button placed on bottom right of screen.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmmlqpj6e-03-do.png?alt=media>) — 1352×840, `just m3-spec-images components/buttons` → `.m3-spec-cache/images/components/buttons/guidelines-2.png`
 
@@ -721,11 +775,19 @@ Consider placing additional actions in a [navigation rail](navigation-rail.md#ov
 
 Use buttons for discrete actions
 
+<!-- m3-spec:cell {"share":1} -->
+
 ![3 buttons side by side on bottom of screen.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmmlqpykn-04-don't.png?alt=media>) — 1352×840, `just m3-spec-images components/buttons` → `.m3-spec-cache/images/components/buttons/guidelines-3.png`
 
 **Don't**
 
 Don’t clutter your UI with too many buttons. Consider presenting low-priority actions in overflow menus or as icon buttons.
+
+<!-- /m3-spec:row -->
+
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
 
 ![Filled button on menu screen.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmmlqs2ix-05-do.png?alt=media>) — 656×600, `just m3-spec-images components/buttons` → `.m3-spec-cache/images/components/buttons/guidelines-4.png`
 
@@ -733,11 +795,15 @@ Don’t clutter your UI with too many buttons. Consider presenting low-priority 
 
 A button container’s width is dynamically set to fit its label text
 
+<!-- m3-spec:cell {"share":1} -->
+
 ![Filled button as wide as layout grid.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmmlqslcx-06-do.png?alt=media>) — 656×600, `just m3-spec-images components/buttons` → `.m3-spec-cache/images/components/buttons/guidelines-5.png`
 
 **Do**
 
 Button container width can be responsive, which allows it to stretch horizontally
+
+<!-- m3-spec:cell {"share":1} -->
 
 ![Filled button with label text overflowing the container.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmmlqt8jf-07-don't.png?alt=media>) — 656×600, `just m3-spec-images components/buttons` → `.m3-spec-cache/images/components/buttons/guidelines-6.png`
 
@@ -745,26 +811,40 @@ Button container width can be responsive, which allows it to stretch horizontall
 
 A button container’s width shouldn’t be narrower than its label text
 
+<!-- /m3-spec:row -->
+
 ![Diagram of button styles and toggle behaviors.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmmlquaj1-08.png?alt=media>) — 2048×800, `just m3-spec-images components/buttons` → `.m3-spec-cache/images/components/buttons/guidelines-7.png`
 
 A: Default button; B: Toggle (unselected); C: Toggle (selected) for five button styles, in order of emphasis:
 
 1. Elevated button
 2. Filled button
-3. Filled tonal button
+3. Tonal button
 4. Outlined button
 5. Text button
+
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
 
 A [button group](button-groups.md#overview) is a collection of buttons that relate to each other and can respond to one another. Both buttons and icon buttons can be used inside a button group.  
 In some cases, there are primary and secondary actions within a button group. Buttons with primary actions should have a higher visual emphasis through size, color, or shape.
 
 [More on button groups](button-groups.md#overview)
 
+<!-- m3-spec:cell {"share":2} -->
+
 ![Audio app with play, next, and back buttons.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fm3t81e1q-9.png?alt=media>) — 1352×600, `just m3-spec-images components/buttons` → `.m3-spec-cache/images/components/buttons/guidelines-8.png`
 
 Different sized buttons in a button group help emphasize the main action from secondary actions
 
+<!-- /m3-spec:row -->
+
 ### Toggle buttons
+
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
 
 Toggle buttons should be used for binary selections, such as **Save** or **Favorite**. When toggle buttons are pressed, they can change color, shape, and labels.
 
@@ -772,11 +852,21 @@ Toggle buttons should use an outlined icon when unselected, and a filled version
 
 By default, toggle buttons change from round to square when selected.
 
+<!-- m3-spec:cell {"share":2} -->
+
 Video: Toggle “stop” button in timer app. — 1352×840, <https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmmlt2zdp-GM3%20-%20Commom%20Buttons%20-%20Guidelines%2010%20-%20v01.mp4?alt=media>
 
 Use toggle buttons for binary actions
 
+<!-- /m3-spec:row -->
+
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
+
 If the label changes on selected or unselected states, be mindful of the character count. Changing the label significantly is disruptive to the user and the page layout.
+
+<!-- m3-spec:cell {"share":1} -->
 
 ![Toggleable “start” and “reset” buttons.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmmlt4ivd-11-do.png?alt=media>) — 656×600, `just m3-spec-images components/buttons` → `.m3-spec-cache/images/components/buttons/guidelines-9.png`
 
@@ -784,11 +874,15 @@ If the label changes on selected or unselected states, be mindful of the charact
 
 When using toggleable buttons, keep the label character count a similar length for both states
 
+<!-- m3-spec:cell {"share":1} -->
+
 ![Toggleable “start” and “reset back to beginning” buttons.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmmlt52gk-12-dont.png?alt=media>) — 656×600, `just m3-spec-images components/buttons` → `.m3-spec-cache/images/components/buttons/guidelines-10.png`
 
 **Don't**
 
 The label length shouldn’t change dramatically to be longer or shorter
+
+<!-- /m3-spec:row -->
 
 ### Anatomy
 
@@ -798,6 +892,10 @@ The label length shouldn’t change dramatically to be longer or shorter
 2. Container
 3. Icon (optional)
 
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
+
 #### Label text
 
 Label text is the most important element of a button. It describes the action that will occur if someone taps a button. It should be very brief, ideally 1–3 words.
@@ -806,11 +904,15 @@ Use sentence case, which only capitalizes the first word and proper nouns. This 
 
 Don’t truncate or wrap label text. It should always be fully visible on a single line.
 
+<!-- m3-spec:cell {"share":1} -->
+
 ![Button with label text “See all recipes.”](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmmlt7k3u-14-do.png?alt=media>) — 656×600, `just m3-spec-images components/buttons` → `.m3-spec-cache/images/components/buttons/guidelines-12.png`
 
 **Do**
 
 Use sentence case for button label text, capitalizing the first word and proper nouns
+
+<!-- m3-spec:cell {"share":1} -->
 
 ![Button with wrapped label.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmmlt7yj0-15-dont.png?alt=media>) — 656×600, `just m3-spec-images components/buttons` → `.m3-spec-cache/images/components/buttons/guidelines-13.png`
 
@@ -818,7 +920,15 @@ Use sentence case for button label text, capitalizing the first word and proper 
 
 Don’t wrap text. For maximum legibility, label text should remain on a single line.
 
+<!-- /m3-spec:row -->
+
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
+
 Buttons with the **outlined** and **text** color style depend on the colors to be recognizable from other text and elements. Use caution when putting these buttons next to visually similar elements, such as chips or large text.
+
+<!-- m3-spec:cell {"share":2} -->
 
 ![Chips next to an outlined button, highlighting their similarities.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmmlt97u1-16-%20caution.png?alt=media>) — 1352×600, `just m3-spec-images components/buttons` → `.m3-spec-cache/images/components/buttons/guidelines-14.png`
 
@@ -826,21 +936,43 @@ Buttons with the **outlined** and **text** color style depend on the colors to b
 
 The outlined button style is very similar to chips. Consider using a filled or tonal button instead.
 
+<!-- /m3-spec:row -->
+
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
+
 #### Container
 
 Button containers hold the label text and optional icon. Buttons with the **text** color style have a visible container only when hovered, focused, or pressed.
 
 Buttons with a round shape have containers with fully rounded corners.
 
+<!-- m3-spec:cell {"share":2} -->
+
 ![Round button.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmmltabq2-17.png?alt=media>) — 1352×600, `just m3-spec-images components/buttons` → `.m3-spec-cache/images/components/buttons/guidelines-15.png`
 
 Round buttons have containers with fully rounded corners
 
+<!-- /m3-spec:row -->
+
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
+
 Buttons with a square shape have containers with more subtle rounding that changes based on button size.
+
+<!-- m3-spec:cell {"share":2} -->
 
 ![Square buttons with different radii.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmmltba1r-18.png?alt=media>) — 1352×600, `just m3-spec-images components/buttons` → `.m3-spec-cache/images/components/buttons/guidelines-16.png`
 
 Square buttons have square containers and change radius as the button size changes
+
+<!-- /m3-spec:row -->
+
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
 
 ![Button with the label text “Edit playlist” within the container.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmmltc6hg-19-do.png?alt=media>) — 1004×600, `just m3-spec-images components/buttons` → `.m3-spec-cache/images/components/buttons/guidelines-17.png`
 
@@ -848,15 +980,25 @@ Square buttons have square containers and change radius as the button size chang
 
 A button’s width dynamically adjusts to the label text
 
+<!-- m3-spec:cell {"share":1} -->
+
 ![Button with text larger than its container.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmmltdu8d-20-dont.png?alt=media>) — 1004×600, `just m3-spec-images components/buttons` → `.m3-spec-cache/images/components/buttons/guidelines-18.png`
 
 **Don't**
 
 Avoid setting a fixed width smaller than the label text
 
+<!-- /m3-spec:row -->
+
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
+
 #### Icon (optional)
 
 Icons visually communicate the button’s action and help draw attention. They should be placed on the leading side of the button, before the label text.
+
+<!-- m3-spec:cell {"share":1} -->
 
 ![Filled button with the icon to the left of the label in a left-to-right language.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmmltfge9-21-do.png?alt=media>) — 656×600, `just m3-spec-images components/buttons` → `.m3-spec-cache/images/components/buttons/guidelines-19.png`
 
@@ -864,11 +1006,19 @@ Icons visually communicate the button’s action and help draw attention. They s
 
 Place the icon to the left of the label in buttons with text in left-to-right languages
 
+<!-- m3-spec:cell {"share":1} -->
+
 ![Filled button with the icon to the right of the label in a right-to-left language.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmmltfyz4-22-do.png?alt=media>) — 656×600, `just m3-spec-images components/buttons` → `.m3-spec-cache/images/components/buttons/guidelines-20.png`
 
 **Do**
 
 Place the icon to the right of the label in buttons with text in right-to-left languages
+
+<!-- /m3-spec:row -->
+
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
 
 ![Button with shopping cart icon and text label “Add to cart”.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmmlthjj7-23-do.png?alt=media>) — 656×656, `just m3-spec-images components/buttons` → `.m3-spec-cache/images/components/buttons/guidelines-21.png`
 
@@ -876,11 +1026,15 @@ Place the icon to the right of the label in buttons with text in right-to-left l
 
 Use icons that clearly communicate their meaning
 
+<!-- m3-spec:cell {"share":1} -->
+
 ![Button with Plus icon vertically above the text label “Add to watch list”.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmmltnhb2-24-dont.png?alt=media>) — 656×656, `just m3-spec-images components/buttons` → `.m3-spec-cache/images/components/buttons/guidelines-22.png`
 
 **Don't**
 
 Don’t vertically align an icon and text in the center of a button
+
+<!-- m3-spec:cell {"share":1} -->
 
 ![Button with two icons.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmmltof7i-25-dont.png?alt=media>) — 656×656, `just m3-spec-images components/buttons` → `.m3-spec-cache/images/components/buttons/guidelines-23.png`
 
@@ -888,19 +1042,35 @@ Don’t vertically align an icon and text in the center of a button
 
 Don’t use two icons in the same button
 
+<!-- /m3-spec:row -->
+
 ### Color styles
 
 #### Elevated style
+
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
 
 The **elevated** button style is the same as the tonal button, but with a shadow.
 
 To avoid overusing shadows, use the elevated style only when absolutely necessary, such as when the button requires visual separation from a visually prominent background.
 
+<!-- m3-spec:cell {"share":2} -->
+
 ![Elevated button on a scrim background.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmmltpyn5-26.png?alt=media>) — 1352×600, `just m3-spec-images components/buttons` → `.m3-spec-cache/images/components/buttons/guidelines-24.png`
 
 Elevated buttons provide separation from a visually prominent background
 
+<!-- /m3-spec:row -->
+
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
+
 Buttons at higher elevations typically have more emphasis in a design, and should be used sparingly. For high emphasis, consider the filled style instead.
+
+<!-- m3-spec:cell {"share":2} -->
 
 ![Elevated button in a shopping experience.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmmltrnw9-27-caution.png?alt=media>) — 1352×800, `just m3-spec-images components/buttons` → `.m3-spec-cache/images/components/buttons/guidelines-25.png`
 
@@ -908,46 +1078,92 @@ Buttons at higher elevations typically have more emphasis in a design, and shoul
 
 Higher elevation increases the emphasis of a button
 
+<!-- /m3-spec:row -->
+
 #### Filled style
 
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
+
 The **filled** button style has the most visual impact after the [FAB](floating-action-button.md#overview), and should be used for important, final actions that complete a flow, like **Save**, **Join now**, or **Confirm**.
+
+<!-- m3-spec:cell {"share":2} -->
 
 ![Filled button reading “Make payment.”](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmmlz52ml-28.png?alt=media>) — 1352×600, `just m3-spec-images components/buttons` → `.m3-spec-cache/images/components/buttons/guidelines-26.png`
 
 Filled buttons have high visual impact when used for important actions
 
+<!-- /m3-spec:row -->
+
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
+
 Since they have such strong emphasis, the filled style should be used sparingly, ideally for only one action on a page.
 
 In some cases, filled buttons can use tertiary colors.
+
+<!-- m3-spec:cell {"share":2} -->
 
 ![Filled “pause” button in a music app.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmmlz6rew-29.png?alt=media>) — 1352×840, `just m3-spec-images components/buttons` → `.m3-spec-cache/images/components/buttons/guidelines-27.png`
 
 Filled buttons can be responsive to the layout grid and help emphasize main actions
 
+<!-- /m3-spec:row -->
+
 #### Tonal style
+
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
 
 The **tonal** button style is useful in contexts where a lower-priority button requires slightly more emphasis than an outline would give, such as **Next** in an onboarding flow. Tonal buttons use the secondary color mapping.
 
-![Shopping app with 2 tonal-style filled buttons.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmmm0gmxc-30.png?alt=media>) — 1352×600, `just m3-spec-images components/buttons` → `.m3-spec-cache/images/components/buttons/guidelines-28.png`
+<!-- m3-spec:cell {"share":2} -->
+
+![Shopping app with 2 tonal buttons.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmmm0gmxc-30.png?alt=media>) — 1352×600, `just m3-spec-images components/buttons` → `.m3-spec-cache/images/components/buttons/guidelines-28.png`
 
 The tonal style has less emphasis than filled or emphasis
 
+<!-- /m3-spec:row -->
+
 #### Outlined style
+
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
 
 The **outlined** style is ideal for medium-emphasis buttons which contain actions that are important, but aren’t the primary action in a product.
 
 Outlined buttons pair well with filled buttons to indicate alternative, secondary actions.
 
+<!-- m3-spec:cell {"share":2} -->
+
 ![Outlined buttons for less important actions, including a back button and a button that reads “Next movie.”](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmmm0loal-31.png?alt=media>) — 1352×800, `just m3-spec-images components/buttons` → `.m3-spec-cache/images/components/buttons/guidelines-29.png`
 
 Outlined buttons contain less important supporting actions
 
+<!-- /m3-spec:row -->
+
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
+
 Outlined buttons display a stroke around the button container, and have no fill by default.  
 They should be placed on simple backgrounds, not visually prominent backgrounds such as images or videos.
+
+<!-- m3-spec:cell {"share":2} -->
 
 ![Outlined button for “add to cart” in shopping app.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmmm0mtua-32.png?alt=media>) — 1352×600, `just m3-spec-images components/buttons` → `.m3-spec-cache/images/components/buttons/guidelines-30.png`
 
 Outlined buttons display a stroke around the button container
+
+<!-- /m3-spec:row -->
+
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
 
 ![Outlined button labeled Add to calendar on a pink/purple background.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmmm0nymp-33-do.png?alt=media>) — 1004×720, `just m3-spec-images components/buttons` → `.m3-spec-cache/images/components/buttons/guidelines-31.png`
 
@@ -955,13 +1171,21 @@ Outlined buttons display a stroke around the button container
 
 Outlined buttons can be used on backgrounds with a color gradient
 
+<!-- m3-spec:cell {"share":1} -->
+
 ![2 photos, each with an outlined button with a custom fill.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmmm0oqjx-34-caution.png?alt=media>) — 1004×720, `just m3-spec-images components/buttons` → `.m3-spec-cache/images/components/buttons/guidelines-32.png`
 
 **Caution**
 
 Use caution when placing outlined buttons on top of images. Customizing the button to have a contrasting container fill can help ensure legibility of label text. Or, use a filled button instead.
 
+<!-- /m3-spec:row -->
+
 #### Text style
+
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
 
 The text button style should be used for the lowest priority actions, especially when presenting multiple options.
 
@@ -969,35 +1193,65 @@ They should be placed on simple backgrounds, not visually prominent backgrounds 
 
 Don’t underline the text button. Use hyperlinked body text instead to emphasize links. [More on hyperlinks](../styles/typography.md#applying-type)
 
+<!-- m3-spec:cell {"share":2} -->
+
 ![Example calendar screen with 2 text buttons and 1 split button.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmmm0q822-35.png?alt=media>) — 1352×600, `just m3-spec-images components/buttons` → `.m3-spec-cache/images/components/buttons/guidelines-33.png`
 
 Use text buttons for the lowest priority actions
+
+<!-- /m3-spec:row -->
+
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
 
 Text buttons are often placed within components such as [cards](cards.md#overview), [dialogs](dialogs.md#overview), and [snackbars](snackbar.md#overview). Since text buttons don’t have a visible container in their default [state](../foundations/interaction/states.md#overview), they don’t distract from nearby content.
 
 However, since there’s no container, the label text color must always be recognizable from non-button text and elements.
 
+<!-- m3-spec:cell {"share":1} -->
+
 ![Text button labeled “Retry” in a snackbar.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmmm0rpw4-36.png?alt=media>) — 656×656, `just m3-spec-images components/buttons` → `.m3-spec-cache/images/components/buttons/guidelines-34.png`
 
 Text button in a snackbar
+
+<!-- m3-spec:cell {"share":1} -->
 
 ![Text button labeled “View album” on an album cover background.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmmm0s6c1-37.png?alt=media>) — 656×656, `just m3-spec-images components/buttons` → `.m3-spec-cache/images/components/buttons/guidelines-35.png`
 
 Text button against an image background
 
+<!-- /m3-spec:row -->
+
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
+
 In cards, text buttons help maintain an emphasis on card content.
+
+<!-- m3-spec:cell {"share":2} -->
 
 ![Text button labeled “Learn more” in an information card about sourdough bread.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmmm0tlmd-38.png?alt=media>) — 1352×600, `just m3-spec-images components/buttons` → `.m3-spec-cache/images/components/buttons/guidelines-36.png`
 
 Text button in a card
 
+<!-- /m3-spec:row -->
+
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
+
 Dialogs use text buttons because the absence of a container helps unify the action with the dialog text.
 
 Align text buttons to the trailing edge of dialogs, on the right for left-to-right languages and on the left for right-to-left languages.
 
+<!-- m3-spec:cell {"share":2} -->
+
 ![Modal dialog with the title “Subscribe to our newsletter?” and trailing buttons “Cancel” and “Subscribe”.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmmm0v0go-39.png?alt=media>) — 1352×600, `just m3-spec-images components/buttons` → `.m3-spec-cache/images/components/buttons/guidelines-37.png`
 
 Text buttons in a dialog
+
+<!-- /m3-spec:row -->
 
 ### Adaptive design
 
@@ -1005,17 +1259,31 @@ Text buttons in a dialog
 
 When scaling layouts for large screen devices, buttons can adapt their visual presentation, size, alignment, and arrangement to fit different contexts and user needs.
 
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
+
 Choose the best button position based on screen size.
+
+<!-- m3-spec:cell {"share":2} -->
 
 ![Flights app in compact screen with buttons below flight information.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmmm0vwgx-41.png?alt=media>) — 1352×600, `just m3-spec-images components/buttons` → `.m3-spec-cache/images/components/buttons/guidelines-38.png`
 
 Filled buttons are end-aligned below flight information in a compact window
 
+<!-- /m3-spec:row -->
+
 ![Flights app in large screen with buttons to the left of flight information.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmmm0wuqe-40.png?alt=media>) — 2048×1200, `just m3-spec-images components/buttons` → `.m3-spec-cache/images/components/buttons/guidelines-39.png`
 
 Filled buttons are start-aligned beside flight information in a large window
 
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
+
 The icon and label text in a button stay centered and grouped as the button's width changes.
+
+<!-- m3-spec:cell {"share":1} -->
 
 ![2 buttons with horizontally centered text labels.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmmm0y1g6-42-do.png?alt=media>) — 656×600, `just m3-spec-images components/buttons` → `.m3-spec-cache/images/components/buttons/guidelines-40.png`
 
@@ -1023,15 +1291,25 @@ The icon and label text in a button stay centered and grouped as the button's wi
 
 Keep the icon and label text grouped and centered
 
+<!-- m3-spec:cell {"share":1} -->
+
 ![1 button with centered text label, 1 button with icon and label aligned to opposite edges.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmmm0yith-43-dont.png?alt=media>) — 656×600, `just m3-spec-images components/buttons` → `.m3-spec-cache/images/components/buttons/guidelines-41.png`
 
 **Don't**
 
 Don't ungroup the icon and label text or let them anchor to opposite sides of the button
 
+<!-- /m3-spec:row -->
+
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
+
 Buttons can be customized to change size and scaling behavior across different [breakpoints](../foundations/layout/breakpoints.md).
 
 To avoid creating very long buttons in large windows, constrain button width or place buttons beside other elements.
+
+<!-- m3-spec:cell {"share":2} -->
 
 ![Button width is over-stretched with screen width.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmmm0zsof-44-dont.png?alt=media>) — 2704×1600, `just m3-spec-images components/buttons` → `.m3-spec-cache/images/components/buttons/guidelines-42.png`
 
@@ -1039,15 +1317,25 @@ To avoid creating very long buttons in large windows, constrain button width or 
 
 Don’t allow the button to stretch in a way that creates long, flat buttons with very little content inside
 
+<!-- /m3-spec:row -->
+
 #### Presentation
+
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
 
 The size and placement of buttons can change as parent containers, such as cards, adapt for larger screens.
 
 Keep items, including buttons, in the same order between large and small screens to provide a consistent experience for screen readers and keyboard navigation.
 
+<!-- m3-spec:cell {"share":2} -->
+
 ![2 buttons scaling to accommodate different device sizes.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmmm11hfb-45.png?alt=media>) — 1352×1572, `just m3-spec-images components/buttons` → `.m3-spec-cache/images/components/buttons/guidelines-43.png`
 
 Buttons can move in the layout, but elements should remain in the same order
+
+<!-- /m3-spec:row -->
 
 ## Accessibility
 
@@ -1060,15 +1348,27 @@ People should be able to do the following with assistive technology:
 
 ### Interaction & style
 
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
+
 #### Color contrast
 
 Enabled buttons need a 3:1 contrast ratio with the background to meet accessibility best practices.
 
 This is measured from the container for elevated, filled, and tonal button styles, and the label text for outlined and text button styles.
 
+<!-- m3-spec:cell {"share":2} -->
+
 ![Diagram of color contrast ratios for buttons.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmmm13hkn-01.png?alt=media>) — 1352×600, `just m3-spec-images components/buttons` → `.m3-spec-cache/images/components/buttons/accessibility-1.png`
 
 Higher contrast helps differentiate elements
+
+<!-- /m3-spec:row -->
+
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
 
 #### 200% text size
 
@@ -1076,19 +1376,31 @@ Avoid excessive text wrapping or truncation by choosing concise strings.
 
 On Android, button labels should be kept concise enough to fit within two lines after the text size is increased to 200%. If a button label exceeds this limit and gets truncated, provide an alternative way to access the full content in a single tap.
 
+<!-- m3-spec:cell {"share":2} -->
+
 ![200% text size on a mobile screen. The overly long button text wraps to a second line: “Download playlist for offline access”.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmmm14hok-02-caution.png?alt=media>) — 1352×600, `just m3-spec-images components/buttons` → `.m3-spec-cache/images/components/buttons/accessibility-2.png`
 
 **Caution**
 
 Avoid excessive text wrapping or truncation by choosing concise strings
 
+<!-- /m3-spec:row -->
+
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
+
 #### Rapid clicks
 
 On the web, you can use a modified motion curve to avoid resonant effects from overlapping animations. This provides a smoother experience for interactions where you anticipate multiple clicks or taps in succession.
 
+<!-- m3-spec:cell {"share":2} -->
+
 Video: A media player where the “next track” button is clicked rapidly, and is transformed with a smooth motion effect. — 1352×600, <https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmmm15x7t-GM3_Buttons_Accesibility%2004%20-%20v02.mp4?alt=media>
 
 Use the modified motion curve if rapid click or pointer interactions are expected
+
+<!-- /m3-spec:row -->
 
 ### Keyboard navigation
 
@@ -1099,8 +1411,16 @@ Use the modified motion curve if rapid click or pointer interactions are expecte
 
 ### Labeling elements
 
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
+
 The accessibility label for a button should match the visible label text on the button such as **Done**, **Send**, or **Reply**.
 
 It can contain extra contextual information if necessary.
 
+<!-- m3-spec:cell {"share":2} -->
+
 ![Accessibility tags for a text-only button.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmmm17kt7-03.png?alt=media>) — 1352×600, `just m3-spec-images components/buttons` → `.m3-spec-cache/images/components/buttons/accessibility-3.png`
+
+<!-- /m3-spec:row -->
