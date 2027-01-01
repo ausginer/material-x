@@ -101,33 +101,43 @@ async function hide(
 }
 
 /**
+ * Stops the picker's time of standing still, after which it sends the months on
+ * to a month, until the returned function starts it.
+ *
+ * On a busy machine, the 200ms can pass before the page hears of a wheel that
+ * the test sends, or before the wheel has moved the months. Where the calendar
+ * ends then is a known limit (#1293), so a test of such a wheel holds the time.
+ */
+function holdStillTime(picker: Picker): () => void {
+  // Not Vitest's fake timers, which go on while it sends the wheel.
+  const timers = vi.spyOn(window, 'setTimeout').mockImplementation(vi.fn());
+  onTestFinished(() => {
+    timers.mockRestore();
+  });
+
+  return () => {
+    timers.mockRestore();
+    // It starts the time, also when the months have already come to a stop.
+    part(picker, '.months').dispatchEvent(new Event('scroll'));
+  };
+}
+
+/**
  * Expects the months to stay with a `turn` of the wheel that turns them back
  * during the scroll of _next_.
- *
- * The picker sends months that have stood still for 200ms on to a month. On a
- * busy machine, 200ms can pass without a scroll event before the page hears of
- * the wheel, or before the wheel has moved the months. The picker then takes
- * the wheel back (#1293). So its time of standing still doesn't run until the
- * header names a month that the wheel turned back to.
  */
 async function expectTurnedBack(
   dir: string,
   turn: (picker: Picker) => Promise<void>,
 ): Promise<void> {
   const picker = await openPicker({ attributes: { ...VALUE, dir } });
-  // Not Vitest's fake timers, which go on while it sends the wheel.
-  const timers = vi.spyOn(window, 'setTimeout').mockImplementation(vi.fn());
-  onTestFinished(() => {
-    timers.mockRestore();
-  });
+  const startStillTime = holdStillTime(picker);
   await startNext(picker);
   await turn(picker);
   await expect
     .poll(() => monthName(picker), { timeout: 5000 })
     .not.toBe(SEPTEMBER);
-  timers.mockRestore();
-  // It starts the time, also when the months have already come to a stop.
-  part(picker, '.months').dispatchEvent(new Event('scroll'));
+  startStillTime();
   await expectEnd(
     picker,
     ['July 2025', AUGUST],
@@ -405,9 +415,19 @@ describe('mx-modal-date-picker scroll of the user’s own (DP-65)', () => {
       'should end at a month after a wheel across and one downward %d frames later, try %d',
       async (count) => {
         const picker = await openPicker({ attributes: { ...VALUE, dir } });
+        const scroller = part(picker, '.months');
+        const onWheel = vi.fn<(event: WheelEvent) => void>();
+        scroller.addEventListener('wheel', onWheel, { passive: true });
+        const startStillTime = holdStillTime(picker);
         await turnAcross(picker, dir, 0.4);
         await frames(count);
-        await userEvent.wheel(part(picker, '.months'), { delta: { y: 60 } });
+        await userEvent.wheel(scroller, { delta: { y: 60 } });
+        // Chromium stops a scroll before it tells the page of the wheel, so the
+        // wheel stops no scroll that the picker starts after this.
+        await expect
+          .poll(() => onWheel.mock.lastCall?.[0].deltaY, { timeout: 5000 })
+          .toBeGreaterThan(0);
+        startStillTime();
         await expectRest(picker, [AUGUST, SEPTEMBER]);
       },
     );
