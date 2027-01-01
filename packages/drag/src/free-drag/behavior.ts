@@ -16,10 +16,10 @@ import { FreeDragOperation } from './operation.ts';
 
 export type FreeDragConfig = Readonly<{
   /**
-   * Decides the drop: accept to keep the visual where it was dropped, reject to
-   * send it home. Commit an accepted position in `onEnd`, after the lift has
-   * released the visual's inline styles. A position written here is restored
-   * away at release.
+   * Decides the drop: accept it, or reject it to send the visual home. Commit an
+   * accepted position in `onEnd`, after the lift has released the visual's inline
+   * styles. Without a commit, the visual is back at its old place after the drop. A
+   * position written here is restored away at release.
    */
   onDrop: OnDrop;
   onStart?(geometry: DragGeometry): void;
