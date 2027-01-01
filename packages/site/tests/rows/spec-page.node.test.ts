@@ -469,12 +469,16 @@ describe('TB2: the toolbar’s layout', () => {
               ? control.shadowRoot!.querySelector('.host')!
               : control;
           const box = drawn.getBoundingClientRect();
+          // The choice's scroll area has a padding, which isn't drawn.
+          const padding = control.matches('.spec-view')
+            ? Number.parseFloat(getComputedStyle(control).paddingInlineEnd)
+            : 0;
 
           return {
-            top: box.top,
-            bottom: box.bottom,
-            left: box.left,
-            right: box.right,
+            top: box.top + padding,
+            bottom: box.bottom - padding,
+            left: box.left + padding,
+            right: box.right - padding,
             target: Number.parseFloat(getComputedStyle(drawn).marginInlineEnd),
           };
         }),

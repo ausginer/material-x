@@ -1,6 +1,6 @@
 /**
- * The rows of the pages on a small phone that enlarges them, ET1 to ET8
- * (`repo:RD-292`, #1339), read from the built pages in the engine of the
+ * The rows of the pages on a small phone that enlarges them, ET1 to ET8 and
+ * ET10 (`repo:RD-292`, #1339), read from the built pages in the engine of the
  * project. Every text is enlarged with `text-size-adjust`, which acts only in
  * Chromium's emulation of a phone, so those rows run in Chromium alone.
  */
@@ -574,4 +574,74 @@ describe('ET8: a title at its own size', () => {
       await page.context().close();
     }
   });
+});
+
+describe('ET10: the previous and next cards at their own size', () => {
+  for (const [width, place] of [
+    [320, 'one under the other'],
+    [350, 'whole'],
+    [360, 'side by side'],
+  ] as const) {
+    it(`should be ${place} and hold each word of their titles at ${width}px`, async () => {
+      const page = await open('material-x/spec/styles/', { ...NARROW, width });
+
+      try {
+        const { tops, widths, faults } = await page
+          .locator('.neighbors')
+          .evaluate((row) => {
+            const column = row.getBoundingClientRect();
+            const range = document.createRange();
+            const cards = [...row.querySelectorAll('mx-link-card')].map(
+              (card) => {
+                const host = card.shadowRoot!.querySelector('.host')!;
+                const { paddingLeft, paddingRight } = getComputedStyle(host);
+                const box = host.getBoundingClientRect();
+                const title = card.querySelector('.neighbor-title')!;
+                range.selectNodeContents(title);
+                const text = range.getBoundingClientRect();
+
+                return {
+                  name: title.textContent,
+                  box,
+                  isInColumn:
+                    box.left >= column.left - 0.5 &&
+                    box.right <= column.right + 0.5,
+                  isTitleInside:
+                    text.left >=
+                      box.left + Number.parseFloat(paddingLeft) - 0.5 &&
+                    text.right <=
+                      box.right - Number.parseFloat(paddingRight) + 0.5,
+                };
+              },
+            );
+
+            return {
+              tops: new Set(cards.map(({ box }) => box.top)).size,
+              widths: cards.map(({ box }) => box.width),
+              faults: cards
+                .filter(
+                  ({ isInColumn, isTitleInside }) =>
+                    !isInColumn || !isTitleInside,
+                )
+                .map(({ name }) => name),
+            };
+          });
+
+        expect(faults).toEqual([]);
+        await expect(
+          readDividedWords(page.locator('.neighbors')),
+        ).resolves.toEqual([]);
+
+        if (width !== 350) {
+          expect(tops).toBe(width === 320 ? 2 : 1);
+        }
+
+        if (tops === 1) {
+          expect(Math.abs(widths[0]! - widths[1]!)).toBeLessThanOrEqual(2);
+        }
+      } finally {
+        await page.context().close();
+      }
+    });
+  }
 });

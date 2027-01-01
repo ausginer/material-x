@@ -12,7 +12,11 @@
 
   mx-link-card {
     display: grid;
-    flex: 1 1 calc(50% - 12px);
+    /*
+     * 1px less than half of the row without the gap, so a word that is up to 1px
+     * wider than that half's content leaves the cards side by side.
+     */
+    flex: 1 1 calc(50% - 7px);
     gap: 4px;
     --md-card-container-color: var(--md-sys-color-surface-container);
   }
