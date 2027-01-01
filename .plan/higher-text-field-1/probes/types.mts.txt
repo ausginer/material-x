@@ -1,0 +1,61 @@
+// What does a press beside the value do to the text and the caret of an email or a number, with the hook of 8bb7cec2c, and can Firefox put the caret at the end without a loss?
+// The hook is in a plain element that delegates its focus to an input, not in mx-text-field.
+// <scratch>/hook.js: a file that sets globalThis.hook to usePressBesideText, bundled with "esbuild --bundle --format=iife". Run: ENG=<engine> node <this file>.
+import { createRequire } from 'node:module';
+import { readFile } from 'node:fs/promises';
+const ROOT='<repository>',S='<scratch>';
+const pw=createRequire(ROOT+'/packages/material-x/package.json')('playwright');
+const engine=process.env.ENG!;
+const b=await pw[engine].launch();
+const built=await readFile(S+'/hook.js','utf8');
+// The trial: the hook doesn't write an empty value.
+const fixed=built.replace('if (selected === control.value)','if (selected && selected === control.value)');
+const sel=engine==='webkit'?'Meta+A':'Control+A';
+const undo=engine==='webkit'?'Meta+Z':'Control+Z';
+const many=(k:string,n:number)=>Array(n).fill(k);
+// name, types, initial value, keys before the press, the key after it
+const cases:[string,string[],string,string[],string][]=[
+ ['never focused',['number','email'],'12345',['BLUR'],'9'],
+ ['caret at 2',['number','email'],'12345',['End',...many('ArrowLeft',3)],'9'],
+ ['last 2 selected',['number','email'],'12345',['End',...many('Shift+ArrowLeft',2)],'9'],
+ ['whole selected by keys',['number','email'],'12345',[sel],'9'],
+ ['typed 12., caret at its end',['number'],'',['1','2','.'],'5'],
+ ['typed 12., caret at 2',['number'],'',['1','2','.','ArrowLeft'],'5'],
+ ['typed 12., whole selected',['number'],'',['1','2','.',sel],'5'],
+ ['typed 1e, caret at its end',['number'],'',['1','e'],'5'],
+ ['typed 1e, whole selected',['number'],'',['1','e',sel],'5'],
+ ['typed -, caret at its end',['number'],'',['-'],'5'],
+ ['typed "ab ", caret at its end',['email'],'',['a','b','Space'],'c'],
+ ['typed 12345, whole selected',['number','email','text'],'',['1','2','3','4','5',sel],''],
+ ['typed 12345',['number','email','text'],'',['1','2','3','4','5'],''],
+ ['12345 and 6 typed, whole selected',['number','email'],'12345',['End','6',sel],''],
+ ['12345, whole selected, nothing typed',['number','email'],'12345',[sel],''],
+];
+for(const mode of ['as built','the hook','the hook, writing no empty value',...(engine==='firefox'?['switch the type','select and insert the text']:[])]){
+ console.log('\n## '+engine+', '+mode);
+ for(const [name,types,value,keys,after] of cases)for(const type of types){
+  const p=await b.newPage();p.on('pageerror',(e:any)=>console.log('ERR',e.message));
+  await p.setContent('<!doctype html><body style="margin:40px 16px"><x-f></x-f><button>b</button>');
+  await p.addScriptTag({content:mode==='the hook, writing no empty value'?fixed:built});
+  await p.evaluate(({type,value,mode}:any)=>{customElements.define('x-f',class extends HTMLElement{constructor(){super();const r=this.attachShadow({mode:'open',delegatesFocus:true});r.innerHTML='<style>:host{display:block;box-sizing:border-box;inline-size:260px;block-size:56px;padding:24px 16px 8px;background:#eee}input{all:unset;display:block;inline-size:100%;block-size:24px}</style><input>';const i=r.querySelector('input')!;i.type=type;i.value=value;(window as any).log=[];i.addEventListener('input',()=>(window as any).log.push('input'));i.addEventListener('change',()=>(window as any).log.push('change'));const TR:any={
+ 'switch the type':()=>{const t=i.type;i.type='text';i.setSelectionRange(1e6,1e6);i.type=t},
+ 'select and insert the text':()=>{i.select();const s=getSelection()!.toString();if(s)document.execCommand('insertText',false,s)},
+ 'modify':()=>{const s=getSelection()!;s.modify('move','forward','lineboundary')},
+ };if(mode==='as built')return;if(mode.startsWith('the hook')){(globalThis as any).hook(this,i,[]);return}this.addEventListener('mousedown',e=>{if(e.composedPath()[0]===i)return;e.preventDefault();i.focus();TR[mode]()})}})},{type,value,mode});
+  const B=(await p.locator('x-f').boundingBox())!;
+  const read=()=>p.evaluate(()=>{const h=document.querySelector('x-f') as any,i=h.shadowRoot.querySelector('input');return JSON.stringify(i.value)+(i.validity.badInput?' badInput':'')});
+  if(keys[0]!=='BLUR'){await p.locator('x-f').evaluate((e:any)=>e.shadowRoot.querySelector('input').focus());for(const k of keys)await p.keyboard.press(k)}
+  const v0=await read();await p.evaluate(()=>{(window as any).log=[]});
+  await p.mouse.click(B.x+5,B.y+36);await p.waitForTimeout(40);
+  const v1=await read(),s=await p.evaluate(()=>getSelection()!.toString());
+  let v2='';
+  if(after){await p.keyboard.press(after);v2=await read()}
+  let u='';
+  if(!after&&name.startsWith('typed')){await p.keyboard.press(undo);u=' | after undo '+await read();await p.keyboard.press(engine==='webkit'?'Meta+Shift+Z':'Control+Shift+Z')}
+  const ev=await p.evaluate(()=>(window as any).log.join());
+  await p.locator('button').focus();await p.waitForTimeout(20);
+  const ch=await p.evaluate(()=>(window as any).log.join());
+  console.log(type+' | '+name+' | before '+v0+' | after the press '+v1+' selected '+JSON.stringify(s)+(after?' | after the key '+after+' '+v2:'')+u+' | events '+ev+' | then blur '+ch);
+  await p.close();
+ }}
+await b.close();

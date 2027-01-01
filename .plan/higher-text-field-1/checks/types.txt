@@ -1,0 +1,298 @@
+The readings of probes/types.mts.txt on the hook at 8bb7cec2c. A selection is what getSelection() gives after the press; as built, Firefox gives none for a control that the press focused.
+
+## chromium, as built
+number | never focused | before "12345" | after the press "12345" selected "12345" | after the key 9 "9" | events input | then blur input,change
+email | never focused | before "12345" | after the press "12345" selected "12345" | after the key 9 "9" | events input | then blur input,change
+number | caret at 2 | before "12345" | after the press "12345" selected "" | after the key 9 "129345" | events input | then blur input,change
+email | caret at 2 | before "12345" | after the press "12345" selected "" | after the key 9 "129345" | events input | then blur input,change
+number | last 2 selected | before "12345" | after the press "12345" selected "45" | after the key 9 "1239" | events input | then blur input,change
+email | last 2 selected | before "12345" | after the press "12345" selected "45" | after the key 9 "1239" | events input | then blur input,change
+number | whole selected by keys | before "12345" | after the press "12345" selected "12345" | after the key 9 "9" | events input | then blur input,change
+email | whole selected by keys | before "12345" | after the press "12345" selected "12345" | after the key 9 "9" | events input | then blur input,change
+number | typed 12., caret at its end | before "12" | after the press "12" selected "" | after the key 5 "12.5" | events input | then blur input,change
+number | typed 12., caret at 2 | before "12" | after the press "12" selected "" | after the key 5 "125" | events input | then blur input,change
+number | typed 12., whole selected | before "12" | after the press "12" selected "12." | after the key 5 "5" | events input | then blur input,change
+number | typed 1e, caret at its end | before "" badInput | after the press "" badInput selected "" | after the key 5 "1e5" | events input | then blur input,change
+number | typed 1e, whole selected | before "" badInput | after the press "" badInput selected "1e" | after the key 5 "5" | events input | then blur input,change
+number | typed -, caret at its end | before "" badInput | after the press "" badInput selected "" | after the key 5 "-5" | events input | then blur input,change
+email | typed "ab ", caret at its end | before "ab" | after the press "ab" selected "" | after the key c "ab c" | events input | then blur input,change
+number | typed 12345, whole selected | before "12345" | after the press "12345" selected "12345" | after undo "" | events input,input | then blur input,input,change
+email | typed 12345, whole selected | before "12345" | after the press "12345" selected "12345" | after undo "" | events input,input | then blur input,input,change
+text | typed 12345, whole selected | before "12345" | after the press "12345" selected "12345" | after undo "" | events input,input | then blur input,input,change
+number | typed 12345 | before "12345" | after the press "12345" selected "" | after undo "" | events input,input | then blur input,input,change
+email | typed 12345 | before "12345" | after the press "12345" selected "" | after undo "" | events input,input | then blur input,input,change
+text | typed 12345 | before "12345" | after the press "12345" selected "" | after undo "" | events input,input | then blur input,input,change
+number | 12345 and 6 typed, whole selected | before "123456" | after the press "123456" selected "123456" | events  | then blur change
+email | 12345 and 6 typed, whole selected | before "123456" | after the press "123456" selected "123456" | events  | then blur change
+number | 12345, whole selected, nothing typed | before "12345" | after the press "12345" selected "12345" | events  | then blur 
+email | 12345, whole selected, nothing typed | before "12345" | after the press "12345" selected "12345" | events  | then blur 
+
+## chromium, the hook
+number | never focused | before "12345" | after the press "12345" selected "" | after the key 9 "123459" | events input | then blur input,change
+email | never focused | before "12345" | after the press "12345" selected "" | after the key 9 "123459" | events input | then blur input,change
+number | caret at 2 | before "12345" | after the press "12345" selected "" | after the key 9 "123459" | events input | then blur input,change
+email | caret at 2 | before "12345" | after the press "12345" selected "" | after the key 9 "123459" | events input | then blur input,change
+number | last 2 selected | before "12345" | after the press "12345" selected "" | after the key 9 "123459" | events input | then blur input,change
+email | last 2 selected | before "12345" | after the press "12345" selected "" | after the key 9 "123459" | events input | then blur input,change
+number | whole selected by keys | before "12345" | after the press "12345" selected "" | after the key 9 "123459" | events input | then blur input,change
+email | whole selected by keys | before "12345" | after the press "12345" selected "" | after the key 9 "123459" | events input | then blur input,change
+number | typed 12., caret at its end | before "12" | after the press "12" selected "" | after the key 5 "12.5" | events input | then blur input,change
+number | typed 12., caret at 2 | before "12" | after the press "12" selected "" | after the key 5 "12.5" | events input | then blur input,change
+number | typed 12., whole selected | before "12" | after the press "12" selected "" | after the key 5 "12.5" | events input | then blur input,change
+number | typed 1e, caret at its end | before "" badInput | after the press "" selected "" | after the key 5 "5" | events input | then blur input,change
+number | typed 1e, whole selected | before "" badInput | after the press "" selected "" | after the key 5 "5" | events input | then blur input,change
+number | typed -, caret at its end | before "" badInput | after the press "" selected "" | after the key 5 "5" | events input | then blur input,change
+email | typed "ab ", caret at its end | before "ab" | after the press "ab" selected "" | after the key c "ab c" | events input | then blur input,change
+number | typed 12345, whole selected | before "12345" | after the press "12345" selected "" | after undo "" | events input,input | then blur input,input,change
+email | typed 12345, whole selected | before "12345" | after the press "12345" selected "" | after undo "" | events input,input | then blur input,input,change
+text | typed 12345, whole selected | before "12345" | after the press "12345" selected "" | after undo "" | events input,input | then blur input,input,change
+number | typed 12345 | before "12345" | after the press "12345" selected "" | after undo "" | events input,input | then blur input,input,change
+email | typed 12345 | before "12345" | after the press "12345" selected "" | after undo "" | events input,input | then blur input,input,change
+text | typed 12345 | before "12345" | after the press "12345" selected "" | after undo "" | events input,input | then blur input,input,change
+number | 12345 and 6 typed, whole selected | before "123456" | after the press "123456" selected "" | events  | then blur change
+email | 12345 and 6 typed, whole selected | before "123456" | after the press "123456" selected "" | events  | then blur change
+number | 12345, whole selected, nothing typed | before "12345" | after the press "12345" selected "" | events  | then blur 
+email | 12345, whole selected, nothing typed | before "12345" | after the press "12345" selected "" | events  | then blur 
+
+## chromium, the hook, writing no empty value
+number | never focused | before "12345" | after the press "12345" selected "" | after the key 9 "123459" | events input | then blur input,change
+email | never focused | before "12345" | after the press "12345" selected "" | after the key 9 "123459" | events input | then blur input,change
+number | caret at 2 | before "12345" | after the press "12345" selected "" | after the key 9 "123459" | events input | then blur input,change
+email | caret at 2 | before "12345" | after the press "12345" selected "" | after the key 9 "123459" | events input | then blur input,change
+number | last 2 selected | before "12345" | after the press "12345" selected "" | after the key 9 "123459" | events input | then blur input,change
+email | last 2 selected | before "12345" | after the press "12345" selected "" | after the key 9 "123459" | events input | then blur input,change
+number | whole selected by keys | before "12345" | after the press "12345" selected "" | after the key 9 "123459" | events input | then blur input,change
+email | whole selected by keys | before "12345" | after the press "12345" selected "" | after the key 9 "123459" | events input | then blur input,change
+number | typed 12., caret at its end | before "12" | after the press "12" selected "" | after the key 5 "12.5" | events input | then blur input,change
+number | typed 12., caret at 2 | before "12" | after the press "12" selected "" | after the key 5 "12.5" | events input | then blur input,change
+number | typed 12., whole selected | before "12" | after the press "12" selected "" | after the key 5 "12.5" | events input | then blur input,change
+number | typed 1e, caret at its end | before "" badInput | after the press "" badInput selected "" | after the key 5 "1e5" | events input | then blur input,change
+number | typed 1e, whole selected | before "" badInput | after the press "" badInput selected "" | after the key 5 "1e5" | events input | then blur input,change
+number | typed -, caret at its end | before "" badInput | after the press "" badInput selected "" | after the key 5 "-5" | events input | then blur input,change
+email | typed "ab ", caret at its end | before "ab" | after the press "ab" selected "" | after the key c "ab c" | events input | then blur input,change
+number | typed 12345, whole selected | before "12345" | after the press "12345" selected "" | after undo "" | events input,input | then blur input,input,change
+email | typed 12345, whole selected | before "12345" | after the press "12345" selected "" | after undo "" | events input,input | then blur input,input,change
+text | typed 12345, whole selected | before "12345" | after the press "12345" selected "" | after undo "" | events input,input | then blur input,input,change
+number | typed 12345 | before "12345" | after the press "12345" selected "" | after undo "" | events input,input | then blur input,input,change
+email | typed 12345 | before "12345" | after the press "12345" selected "" | after undo "" | events input,input | then blur input,input,change
+text | typed 12345 | before "12345" | after the press "12345" selected "" | after undo "" | events input,input | then blur input,input,change
+number | 12345 and 6 typed, whole selected | before "123456" | after the press "123456" selected "" | events  | then blur change
+email | 12345 and 6 typed, whole selected | before "123456" | after the press "123456" selected "" | events  | then blur change
+number | 12345, whole selected, nothing typed | before "12345" | after the press "12345" selected "" | events  | then blur 
+email | 12345, whole selected, nothing typed | before "12345" | after the press "12345" selected "" | events  | then blur
+
+## firefox, as built
+number | never focused | before "12345" | after the press "12345" selected "" | after the key 9 "123459" | events input | then blur input,change
+email | never focused | before "12345" | after the press "12345" selected "" | after the key 9 "123459" | events input | then blur input,change
+number | caret at 2 | before "12345" | after the press "12345" selected "" | after the key 9 "129345" | events input | then blur input,change
+email | caret at 2 | before "12345" | after the press "12345" selected "" | after the key 9 "129345" | events input | then blur input,change
+number | last 2 selected | before "12345" | after the press "12345" selected "" | after the key 9 "1239" | events input | then blur input,change
+email | last 2 selected | before "12345" | after the press "12345" selected "" | after the key 9 "1239" | events input | then blur input,change
+number | whole selected by keys | before "12345" | after the press "12345" selected "" | after the key 9 "9" | events input | then blur input,change
+email | whole selected by keys | before "12345" | after the press "12345" selected "" | after the key 9 "9" | events input | then blur input,change
+number | typed 12., caret at its end | before "12" | after the press "12" selected "" | after the key 5 "12.5" | events input | then blur input,change
+number | typed 12., caret at 2 | before "12" | after the press "12" selected "" | after the key 5 "125" | events input | then blur input,change
+number | typed 12., whole selected | before "12" | after the press "12" selected "" | after the key 5 "5" | events input | then blur input,change
+number | typed 1e, caret at its end | before "" badInput | after the press "" badInput selected "" | after the key 5 "1e5" | events input | then blur input,change
+number | typed 1e, whole selected | before "" badInput | after the press "" badInput selected "" | after the key 5 "5" | events input | then blur input,change
+number | typed -, caret at its end | before "" badInput | after the press "" badInput selected "" | after the key 5 "-5" | events input | then blur input,change
+email | typed "ab ", caret at its end | before "ab" | after the press "ab" selected "" | after the key c "ab c" | events input | then blur input,change
+number | typed 12345, whole selected | before "12345" | after the press "12345" selected "" | after undo "" | events input,input | then blur input,input,change
+email | typed 12345, whole selected | before "12345" | after the press "12345" selected "" | after undo "" | events input,input | then blur input,input,change
+text | typed 12345, whole selected | before "12345" | after the press "12345" selected "" | after undo "" | events input,input | then blur input,input,change
+number | typed 12345 | before "12345" | after the press "12345" selected "" | after undo "" | events input,input | then blur input,input,change
+email | typed 12345 | before "12345" | after the press "12345" selected "" | after undo "" | events input,input | then blur input,input,change
+text | typed 12345 | before "12345" | after the press "12345" selected "" | after undo "" | events input,input | then blur input,input,change
+number | 12345 and 6 typed, whole selected | before "123456" | after the press "123456" selected "" | events  | then blur change
+email | 12345 and 6 typed, whole selected | before "123456" | after the press "123456" selected "" | events  | then blur change
+number | 12345, whole selected, nothing typed | before "12345" | after the press "12345" selected "" | events  | then blur 
+email | 12345, whole selected, nothing typed | before "12345" | after the press "12345" selected "" | events  | then blur 
+
+## firefox, the hook
+number | never focused | before "12345" | after the press "12345" selected "" | after the key 9 "123459" | events input | then blur input,change
+email | never focused | before "12345" | after the press "12345" selected "" | after the key 9 "123459" | events input | then blur input,change
+number | caret at 2 | before "12345" | after the press "12345" selected "" | after the key 9 "129345" | events input | then blur input,change
+email | caret at 2 | before "12345" | after the press "12345" selected "" | after the key 9 "129345" | events input | then blur input,change
+number | last 2 selected | before "12345" | after the press "12345" selected "45" | after the key 9 "1239" | events input | then blur input,change
+email | last 2 selected | before "12345" | after the press "12345" selected "45" | after the key 9 "1239" | events input | then blur input,change
+number | whole selected by keys | before "12345" | after the press "12345" selected "" | after the key 9 "123459" | events input | then blur input,change
+email | whole selected by keys | before "12345" | after the press "12345" selected "" | after the key 9 "123459" | events input | then blur input,change
+number | typed 12., caret at its end | before "12" | after the press "12" selected "" | after the key 5 "12.5" | events input | then blur input,change
+number | typed 12., caret at 2 | before "12" | after the press "12" selected "" | after the key 5 "125" | events input | then blur input,change
+number | typed 12., whole selected | before "12" | after the press "12" selected "12." | after the key 5 "5" | events input | then blur input,change
+number | typed 1e, caret at its end | before "" badInput | after the press "" selected "" | after the key 5 "5" | events input | then blur input,change
+number | typed 1e, whole selected | before "" badInput | after the press "" badInput selected "1e" | after the key 5 "5" | events input | then blur input,change
+number | typed -, caret at its end | before "" badInput | after the press "" selected "" | after the key 5 "5" | events input | then blur input,change
+email | typed "ab ", caret at its end | before "ab" | after the press "ab" selected "" | after the key c "ab c" | events input | then blur input,change
+number | typed 12345, whole selected | before "12345" | after the press "12345" selected "" | after undo "12345" | events  | then blur change
+email | typed 12345, whole selected | before "12345" | after the press "12345" selected "" | after undo "12345" | events  | then blur change
+text | typed 12345, whole selected | before "12345" | after the press "12345" selected "" | after undo "" | events input,input | then blur input,input,change
+number | typed 12345 | before "12345" | after the press "12345" selected "" | after undo "" | events input,input | then blur input,input,change
+email | typed 12345 | before "12345" | after the press "12345" selected "" | after undo "" | events input,input | then blur input,input,change
+text | typed 12345 | before "12345" | after the press "12345" selected "" | after undo "" | events input,input | then blur input,input,change
+number | 12345 and 6 typed, whole selected | before "123456" | after the press "123456" selected "" | events  | then blur change
+email | 12345 and 6 typed, whole selected | before "123456" | after the press "123456" selected "" | events  | then blur change
+number | 12345, whole selected, nothing typed | before "12345" | after the press "12345" selected "" | events  | then blur 
+email | 12345, whole selected, nothing typed | before "12345" | after the press "12345" selected "" | events  | then blur 
+
+## firefox, the hook, writing no empty value
+number | never focused | before "12345" | after the press "12345" selected "" | after the key 9 "123459" | events input | then blur input,change
+email | never focused | before "12345" | after the press "12345" selected "" | after the key 9 "123459" | events input | then blur input,change
+number | caret at 2 | before "12345" | after the press "12345" selected "" | after the key 9 "129345" | events input | then blur input,change
+email | caret at 2 | before "12345" | after the press "12345" selected "" | after the key 9 "129345" | events input | then blur input,change
+number | last 2 selected | before "12345" | after the press "12345" selected "45" | after the key 9 "1239" | events input | then blur input,change
+email | last 2 selected | before "12345" | after the press "12345" selected "45" | after the key 9 "1239" | events input | then blur input,change
+number | whole selected by keys | before "12345" | after the press "12345" selected "" | after the key 9 "123459" | events input | then blur input,change
+email | whole selected by keys | before "12345" | after the press "12345" selected "" | after the key 9 "123459" | events input | then blur input,change
+number | typed 12., caret at its end | before "12" | after the press "12" selected "" | after the key 5 "12.5" | events input | then blur input,change
+number | typed 12., caret at 2 | before "12" | after the press "12" selected "" | after the key 5 "125" | events input | then blur input,change
+number | typed 12., whole selected | before "12" | after the press "12" selected "12." | after the key 5 "5" | events input | then blur input,change
+number | typed 1e, caret at its end | before "" badInput | after the press "" badInput selected "" | after the key 5 "1e5" | events input | then blur input,change
+number | typed 1e, whole selected | before "" badInput | after the press "" badInput selected "1e" | after the key 5 "5" | events input | then blur input,change
+number | typed -, caret at its end | before "" badInput | after the press "" badInput selected "" | after the key 5 "-5" | events input | then blur input,change
+email | typed "ab ", caret at its end | before "ab" | after the press "ab" selected "" | after the key c "ab c" | events input | then blur input,change
+number | typed 12345, whole selected | before "12345" | after the press "12345" selected "" | after undo "12345" | events  | then blur change
+email | typed 12345, whole selected | before "12345" | after the press "12345" selected "" | after undo "12345" | events  | then blur change
+text | typed 12345, whole selected | before "12345" | after the press "12345" selected "" | after undo "" | events input,input | then blur input,input,change
+number | typed 12345 | before "12345" | after the press "12345" selected "" | after undo "" | events input,input | then blur input,input,change
+email | typed 12345 | before "12345" | after the press "12345" selected "" | after undo "" | events input,input | then blur input,input,change
+text | typed 12345 | before "12345" | after the press "12345" selected "" | after undo "" | events input,input | then blur input,input,change
+number | 12345 and 6 typed, whole selected | before "123456" | after the press "123456" selected "" | events  | then blur change
+email | 12345 and 6 typed, whole selected | before "123456" | after the press "123456" selected "" | events  | then blur change
+number | 12345, whole selected, nothing typed | before "12345" | after the press "12345" selected "" | events  | then blur 
+email | 12345, whole selected, nothing typed | before "12345" | after the press "12345" selected "" | events  | then blur 
+
+## firefox, switch the type
+number | never focused | before "12345" | after the press "12345" selected "" | after the key 9 "123459" | events input | then blur input,change
+email | never focused | before "12345" | after the press "12345" selected "" | after the key 9 "123459" | events input | then blur input,change
+number | caret at 2 | before "12345" | after the press "12345" selected "" | after the key 9 "123459" | events input | then blur input,change
+email | caret at 2 | before "12345" | after the press "12345" selected "" | after the key 9 "123459" | events input | then blur input,change
+number | last 2 selected | before "12345" | after the press "12345" selected "" | after the key 9 "123459" | events input | then blur input,change
+email | last 2 selected | before "12345" | after the press "12345" selected "" | after the key 9 "123459" | events input | then blur input,change
+number | whole selected by keys | before "12345" | after the press "12345" selected "" | after the key 9 "123459" | events input | then blur input,change
+email | whole selected by keys | before "12345" | after the press "12345" selected "" | after the key 9 "123459" | events input | then blur input,change
+number | typed 12., caret at its end | before "12" | after the press "12" selected "" | after the key 5 "125" | events input | then blur input,change
+number | typed 12., caret at 2 | before "12" | after the press "12" selected "" | after the key 5 "125" | events input | then blur input,change
+number | typed 12., whole selected | before "12" | after the press "12" selected "" | after the key 5 "125" | events input | then blur input,change
+number | typed 1e, caret at its end | before "" badInput | after the press "" selected "" | after the key 5 "5" | events input | then blur input,change
+number | typed 1e, whole selected | before "" badInput | after the press "" selected "" | after the key 5 "5" | events input | then blur input,change
+number | typed -, caret at its end | before "" badInput | after the press "" selected "" | after the key 5 "5" | events input | then blur input,change
+email | typed "ab ", caret at its end | before "ab" | after the press "ab" selected "" | after the key c "abc" | events input | then blur input,change
+number | typed 12345, whole selected | before "12345" | after the press "12345" selected "" | after undo "12345" | events  | then blur change
+email | typed 12345, whole selected | before "12345" | after the press "12345" selected "" | after undo "12345" | events  | then blur change
+text | typed 12345, whole selected | before "12345" | after the press "12345" selected "" | after undo "" | events input,input | then blur input,input,change
+number | typed 12345 | before "12345" | after the press "12345" selected "" | after undo "12345" | events  | then blur change
+email | typed 12345 | before "12345" | after the press "12345" selected "" | after undo "12345" | events  | then blur change
+text | typed 12345 | before "12345" | after the press "12345" selected "" | after undo "" | events input,input | then blur input,input,change
+number | 12345 and 6 typed, whole selected | before "123456" | after the press "123456" selected "" | events  | then blur change
+email | 12345 and 6 typed, whole selected | before "123456" | after the press "123456" selected "" | events  | then blur change
+number | 12345, whole selected, nothing typed | before "12345" | after the press "12345" selected "" | events  | then blur 
+email | 12345, whole selected, nothing typed | before "12345" | after the press "12345" selected "" | events  | then blur 
+
+## firefox, select and insert the text
+number | never focused | before "12345" | after the press "12345" selected "" | after the key 9 "123459" | events input,input | then blur input,input,change
+email | never focused | before "12345" | after the press "12345" selected "" | after the key 9 "123459" | events input,input | then blur input,input,change
+number | caret at 2 | before "12345" | after the press "12345" selected "" | after the key 9 "123459" | events input,input | then blur input,input,change
+email | caret at 2 | before "12345" | after the press "12345" selected "" | after the key 9 "123459" | events input,input | then blur input,input,change
+number | last 2 selected | before "12345" | after the press "12345" selected "" | after the key 9 "123459" | events input,input | then blur input,input,change
+email | last 2 selected | before "12345" | after the press "12345" selected "" | after the key 9 "123459" | events input,input | then blur input,input,change
+number | whole selected by keys | before "12345" | after the press "12345" selected "" | after the key 9 "123459" | events input,input | then blur input,input,change
+email | whole selected by keys | before "12345" | after the press "12345" selected "" | after the key 9 "123459" | events input,input | then blur input,input,change
+number | typed 12., caret at its end | before "12" | after the press "12" selected "" | after the key 5 "12.5" | events input,input | then blur input,input,change
+number | typed 12., caret at 2 | before "12" | after the press "12" selected "" | after the key 5 "12.5" | events input,input | then blur input,input,change
+number | typed 12., whole selected | before "12" | after the press "12" selected "" | after the key 5 "12.5" | events input,input | then blur input,input,change
+number | typed 1e, caret at its end | before "" badInput | after the press "" badInput selected "" | after the key 5 "1e5" | events input,input | then blur input,input,change
+number | typed 1e, whole selected | before "" badInput | after the press "" badInput selected "" | after the key 5 "1e5" | events input,input | then blur input,input,change
+number | typed -, caret at its end | before "" badInput | after the press "" badInput selected "" | after the key 5 "-5" | events input,input | then blur input,input,change
+email | typed "ab ", caret at its end | before "ab" | after the press "ab" selected "" | after the key c "ab c" | events input,input | then blur input,input,change
+number | typed 12345, whole selected | before "12345" | after the press "12345" selected "" | after undo "12345" | events input,input,input | then blur input,input,input,change
+email | typed 12345, whole selected | before "12345" | after the press "12345" selected "" | after undo "12345" | events input,input,input | then blur input,input,input,change
+text | typed 12345, whole selected | before "12345" | after the press "12345" selected "" | after undo "12345" | events input,input,input | then blur input,input,input,change
+number | typed 12345 | before "12345" | after the press "12345" selected "" | after undo "12345" | events input,input,input | then blur input,input,input,change
+email | typed 12345 | before "12345" | after the press "12345" selected "" | after undo "12345" | events input,input,input | then blur input,input,input,change
+text | typed 12345 | before "12345" | after the press "12345" selected "" | after undo "12345" | events input,input,input | then blur input,input,input,change
+number | 12345 and 6 typed, whole selected | before "123456" | after the press "123456" selected "" | events input | then blur input,change
+email | 12345 and 6 typed, whole selected | before "123456" | after the press "123456" selected "" | events input | then blur input,change
+number | 12345, whole selected, nothing typed | before "12345" | after the press "12345" selected "" | events input | then blur input
+email | 12345, whole selected, nothing typed | before "12345" | after the press "12345" selected "" | events input | then blur input
+
+## webkit, as built
+number | never focused | before "12345" | after the press "12345" selected "12345" | after the key 9 "9" | events input | then blur input,change
+email | never focused | before "12345" | after the press "12345" selected "12345" | after the key 9 "9" | events input | then blur input,change
+number | caret at 2 | before "12345" | after the press "12345" selected "12345" | after the key 9 "9" | events input | then blur input,change
+email | caret at 2 | before "12345" | after the press "12345" selected "12345" | after the key 9 "9" | events input | then blur input,change
+number | last 2 selected | before "12345" | after the press "12345" selected "12345" | after the key 9 "9" | events input | then blur input,change
+email | last 2 selected | before "12345" | after the press "12345" selected "12345" | after the key 9 "9" | events input | then blur input,change
+number | whole selected by keys | before "12345" | after the press "12345" selected "12345" | after the key 9 "9" | events input | then blur input,change
+email | whole selected by keys | before "12345" | after the press "12345" selected "12345" | after the key 9 "9" | events input | then blur input,change
+number | typed 12., caret at its end | before "12" | after the press "12" selected "12." | after the key 5 "5" | events input | then blur input,change
+number | typed 12., caret at 2 | before "12" | after the press "12" selected "12." | after the key 5 "5" | events input | then blur input,change
+number | typed 12., whole selected | before "12" | after the press "12" selected "12." | after the key 5 "5" | events input | then blur input,change
+number | typed 1e, caret at its end | before "" badInput | after the press "" badInput selected "1e" | after the key 5 "5" | events input | then blur input,change
+number | typed 1e, whole selected | before "" badInput | after the press "" badInput selected "1e" | after the key 5 "5" | events input | then blur input,change
+number | typed -, caret at its end | before "" badInput | after the press "" badInput selected "-" | after the key 5 "5" | events input | then blur input,change
+email | typed "ab ", caret at its end | before "ab" | after the press "ab" selected "ab " | after the key c "c" | events input | then blur input,change
+number | typed 12345, whole selected | before "12345" | after the press "12345" selected "12345" | after undo "12345" | events  | then blur change
+email | typed 12345, whole selected | before "12345" | after the press "12345" selected "12345" | after undo "12345" | events  | then blur change
+text | typed 12345, whole selected | before "12345" | after the press "12345" selected "12345" | after undo "12345" | events  | then blur change
+number | typed 12345 | before "12345" | after the press "12345" selected "12345" | after undo "12345" | events  | then blur change
+email | typed 12345 | before "12345" | after the press "12345" selected "12345" | after undo "12345" | events  | then blur change
+text | typed 12345 | before "12345" | after the press "12345" selected "12345" | after undo "12345" | events  | then blur change
+number | 12345 and 6 typed, whole selected | before "123456" | after the press "123456" selected "123456" | events  | then blur change
+email | 12345 and 6 typed, whole selected | before "123456" | after the press "123456" selected "123456" | events  | then blur change
+number | 12345, whole selected, nothing typed | before "12345" | after the press "12345" selected "12345" | events  | then blur 
+email | 12345, whole selected, nothing typed | before "12345" | after the press "12345" selected "12345" | events  | then blur 
+
+## webkit, the hook
+number | never focused | before "12345" | after the press "12345" selected "" | after the key 9 "123459" | events input | then blur input,change
+email | never focused | before "12345" | after the press "12345" selected "" | after the key 9 "123459" | events input | then blur input,change
+number | caret at 2 | before "12345" | after the press "12345" selected "" | after the key 9 "123459" | events input | then blur input,change
+email | caret at 2 | before "12345" | after the press "12345" selected "" | after the key 9 "123459" | events input | then blur input,change
+number | last 2 selected | before "12345" | after the press "12345" selected "" | after the key 9 "123459" | events input | then blur input,change
+email | last 2 selected | before "12345" | after the press "12345" selected "" | after the key 9 "123459" | events input | then blur input,change
+number | whole selected by keys | before "12345" | after the press "12345" selected "" | after the key 9 "123459" | events input | then blur input,change
+email | whole selected by keys | before "12345" | after the press "12345" selected "" | after the key 9 "123459" | events input | then blur input,change
+number | typed 12., caret at its end | before "12" | after the press "12" selected "" | after the key 5 "12.5" | events input | then blur input,change
+number | typed 12., caret at 2 | before "12" | after the press "12" selected "" | after the key 5 "12.5" | events input | then blur input,change
+number | typed 12., whole selected | before "12" | after the press "12" selected "" | after the key 5 "12.5" | events input | then blur input,change
+number | typed 1e, caret at its end | before "" badInput | after the press "" selected "" | after the key 5 "5" | events input | then blur input,change
+number | typed 1e, whole selected | before "" badInput | after the press "" selected "" | after the key 5 "5" | events input | then blur input,change
+number | typed -, caret at its end | before "" badInput | after the press "" selected "" | after the key 5 "5" | events input | then blur input,change
+email | typed "ab ", caret at its end | before "ab" | after the press "ab" selected "" | after the key c "ab c" | events input | then blur input,change
+number | typed 12345, whole selected | before "12345" | after the press "12345" selected "" | after undo "12345" | events  | then blur change
+email | typed 12345, whole selected | before "12345" | after the press "12345" selected "" | after undo "12345" | events  | then blur change
+text | typed 12345, whole selected | before "12345" | after the press "12345" selected "" | after undo "12345" | events  | then blur change
+number | typed 12345 | before "12345" | after the press "12345" selected "" | after undo "12345" | events  | then blur change
+email | typed 12345 | before "12345" | after the press "12345" selected "" | after undo "12345" | events  | then blur change
+text | typed 12345 | before "12345" | after the press "12345" selected "" | after undo "12345" | events  | then blur change
+number | 12345 and 6 typed, whole selected | before "123456" | after the press "123456" selected "" | events  | then blur change
+email | 12345 and 6 typed, whole selected | before "123456" | after the press "123456" selected "" | events  | then blur change
+number | 12345, whole selected, nothing typed | before "12345" | after the press "12345" selected "" | events  | then blur 
+email | 12345, whole selected, nothing typed | before "12345" | after the press "12345" selected "" | events  | then blur 
+
+## webkit, the hook, writing no empty value
+number | never focused | before "12345" | after the press "12345" selected "" | after the key 9 "123459" | events input | then blur input,change
+email | never focused | before "12345" | after the press "12345" selected "" | after the key 9 "123459" | events input | then blur input,change
+number | caret at 2 | before "12345" | after the press "12345" selected "" | after the key 9 "123459" | events input | then blur input,change
+email | caret at 2 | before "12345" | after the press "12345" selected "" | after the key 9 "123459" | events input | then blur input,change
+number | last 2 selected | before "12345" | after the press "12345" selected "" | after the key 9 "123459" | events input | then blur input,change
+email | last 2 selected | before "12345" | after the press "12345" selected "" | after the key 9 "123459" | events input | then blur input,change
+number | whole selected by keys | before "12345" | after the press "12345" selected "" | after the key 9 "123459" | events input | then blur input,change
+email | whole selected by keys | before "12345" | after the press "12345" selected "" | after the key 9 "123459" | events input | then blur input,change
+number | typed 12., caret at its end | before "12" | after the press "12" selected "" | after the key 5 "12.5" | events input | then blur input,change
+number | typed 12., caret at 2 | before "12" | after the press "12" selected "" | after the key 5 "12.5" | events input | then blur input,change
+number | typed 12., whole selected | before "12" | after the press "12" selected "" | after the key 5 "12.5" | events input | then blur input,change
+number | typed 1e, caret at its end | before "" badInput | after the press "" badInput selected "" | after the key 5 "1e5" | events input | then blur input,change
+number | typed 1e, whole selected | before "" badInput | after the press "" badInput selected "" | after the key 5 "1e5" | events input | then blur input,change
+number | typed -, caret at its end | before "" badInput | after the press "" badInput selected "" | after the key 5 "-5" | events input | then blur input,change
+email | typed "ab ", caret at its end | before "ab" | after the press "ab" selected "" | after the key c "ab c" | events input | then blur input,change
+number | typed 12345, whole selected | before "12345" | after the press "12345" selected "" | after undo "12345" | events  | then blur change
+email | typed 12345, whole selected | before "12345" | after the press "12345" selected "" | after undo "12345" | events  | then blur change
+text | typed 12345, whole selected | before "12345" | after the press "12345" selected "" | after undo "12345" | events  | then blur change
+number | typed 12345 | before "12345" | after the press "12345" selected "" | after undo "12345" | events  | then blur change
+email | typed 12345 | before "12345" | after the press "12345" selected "" | after undo "12345" | events  | then blur change
+text | typed 12345 | before "12345" | after the press "12345" selected "" | after undo "12345" | events  | then blur change
+number | 12345 and 6 typed, whole selected | before "123456" | after the press "123456" selected "" | events  | then blur change
+email | 12345 and 6 typed, whole selected | before "123456" | after the press "123456" selected "" | events  | then blur change
+number | 12345, whole selected, nothing typed | before "12345" | after the press "12345" selected "" | events  | then blur 
+email | 12345, whole selected, nothing typed | before "12345" | after the press "12345" selected "" | events  | then blur
