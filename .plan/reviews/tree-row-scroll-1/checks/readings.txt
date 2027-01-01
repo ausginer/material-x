@@ -1,0 +1,212 @@
+# The readings of the feature proof of #1384 at 4450705ca, made on 2027-01-01. The whole file ran first, in WebKit
+# with the tests' own builds (`just test`), then in Firefox and Chromium on those builds. Every other case is
+# probes/rows.config.mts.txt on the same build. Other sessions used the machine: each start has the load average.
+# For "padding", `scroll-padding-block:40px` was removed from the built _astro/spec.*.css, and put back after it.
+# "latelog-chromium" ran last, on the restored sheet.
+
+## The whole file
+
+webkit:   132 passed | 1 skipped (133)
+firefox:  132 passed | 1 skipped (133)
+chromium: 133 passed (133)
+
+## The time of the row's runs
+
+old-webkit: 50 runs, 4002 to 9109 ms
+runs-webkit: 50 runs, 7011 to 14481 ms
+runs-firefox: 20 runs, 6908 to 18890 ms
+runs-chromium: 20 runs, 3555 to 5515 ms
+
+## Starts and exits
+
+full-webkit anon 9152 load 21.06 21:13:43
+full-webkit exit 0 21:33:57
+full-firefox anon 11544 load 32.36 21:33:57
+full-firefox exit 0 21:43:18
+full-chromium anon 12100 load 40.96 21:43:18
+full-chromium exit 0 21:47:08
+DONE1
+old-webkit anon 11602 load 37.13 21:47:11
+old-webkit exit 1 21:52:52
+runs-webkit anon 13455 load 63.18 21:52:53
+runs-webkit exit 0 22:02:34
+runs-firefox anon 13605 load 82.68 22:04:04
+runs-firefox exit 0 22:07:55
+runs-chromium anon 12188 load 71.20 22:07:56
+runs-chromium exit 0 22:09:36
+stay-webkit anon 12027 load 54.37 22:09:36
+stay-webkit exit 1 22:09:55
+late-webkit anon 12394 load 55.43 22:09:56
+late-webkit exit 0 22:10:20
+lateonce-webkit anon 11361 load 52.64 22:10:21
+lateonce-webkit exit 1 22:10:37
+cut-webkit anon 10990 load 54.26 22:10:37
+cut-webkit exit 1 22:10:56
+once-webkit anon 10258 load 55.31 22:10:57
+once-webkit exit 0 22:11:13
+stay-firefox anon 9089 load 49.66 22:11:13
+stay-firefox exit 1 22:11:33
+late-firefox anon 9061 load 46.28 22:11:33
+late-firefox exit 0 22:11:59
+lateonce-firefox anon 10782 load 42.96 22:12:00
+lateonce-firefox exit 1 22:12:35
+cut-firefox anon 13915 load 54.74 22:12:36
+cut-firefox exit 1 22:13:09
+once-firefox anon 11461 load 56.96 22:13:09
+once-firefox exit 0 22:13:48
+stay-chromium anon 10965 load 59.30 22:13:49
+stay-chromium exit 1 22:14:11
+late-chromium anon 12407 load 60.05 22:14:12
+late-chromium exit 0 22:14:35
+lateonce-chromium anon 12562 load 60.37 22:14:36
+lateonce-chromium exit 1 22:14:55
+cut-chromium anon 13272 load 60.23 22:14:56
+cut-chromium exit 1 22:15:17
+once-chromium anon 11482 load 58.01 22:15:18
+once-chromium exit 0 22:15:40
+0
+padding-firefox anon 12335 load 59.57 22:15:41
+padding-firefox exit 1 22:16:13
+padding-webkit anon 12005 load 61.23 22:16:14
+padding-webkit exit 0 22:16:36
+padding-chromium anon 11960 load 57.99 22:16:37
+padding-chromium exit 0 22:16:59
+restored
+DONE2
+
+# Each case: its failed runs and its first run, the polls that read more than once (SLOW), and the message
+
+## cut-webkit
+CUT Sliders -10
+ × |rows/webkit| run 1 6342ms
+AssertionError: expected 'Sliders' to be null
+"Sliders"
+Caused by: Error: Matcher did not succeed in time.
+      Tests  1 failed | 132 skipped (133)
+
+## late-webkit
+ ✓ |rows/webkit| run 1 7200ms
+      Tests  1 passed | 132 skipped (133)
+
+## lateonce-webkit
+ × |rows/webkit| run 1 4237ms
+AssertionError: expected 'manifest.json' to be null
+"manifest.json"
+      Tests  1 failed | 132 skipped (133)
+
+## old-webkit
+ ✓ |rows/webkit| run 1 6514ms
+ × |rows/webkit| run 5 5970ms
+ × |rows/webkit| run 10 4096ms
+ × |rows/webkit| run 29 6304ms
+ × |rows/webkit| run 37 6438ms
+AssertionError: expected [ { name: 'a', isInside: false } ] to deeply equal []
++     "isInside": false,
++     "name": "a",
+      Tests  4 failed | 46 passed | 132 skipped (182)
+
+## once-webkit
+ ✓ |rows/webkit| run 1 5506ms
+      Tests  1 passed | 132 skipped (133)
+
+## padding-webkit
+ ✓ |rows/webkit| run 1 8413ms
+      Tests  1 passed | 132 skipped (133)
+
+## runs-webkit
+ ✓ |rows/webkit| run 1 10992ms
+SLOW stop 0 reads 2 ms 113
+SLOW stop 0 reads 2 ms 87
+SLOW stop 0 reads 2 ms 108
+      Tests  50 passed | 132 skipped (182)
+
+## stay-webkit
+ × |rows/webkit| run 1 5206ms
+AssertionError: expected 'manifest.json' to be null
+"manifest.json"
+Caused by: Error: Matcher did not succeed in time.
+      Tests  1 failed | 132 skipped (133)
+
+## cut-firefox
+CUT Sliders -10
+ × |rows/firefox| run 1 11648ms
+AssertionError: expected 'Sliders' to be null
+"Sliders"
+Caused by: Error: Matcher did not succeed in time.
+      Tests  1 failed | 132 skipped (133)
+
+## late-firefox
+ ✓ |rows/firefox| run 1 11266ms
+      Tests  1 passed | 132 skipped (133)
+
+## lateonce-firefox
+ × |rows/firefox| run 1 12055ms
+AssertionError: expected 'manifest.json' to be null
+"manifest.json"
+      Tests  1 failed | 132 skipped (133)
+
+## once-firefox
+ ✓ |rows/firefox| run 1 20918ms
+      Tests  1 passed | 132 skipped (133)
+
+## padding-firefox
+ × |rows/firefox| run 1 13669ms
+AssertionError: expected 'Navigation rail' to be null
+"Navigation rail"
+Caused by: Error: Matcher did not succeed in time.
+      Tests  1 failed | 132 skipped (133)
+
+## runs-firefox
+ ✓ |rows/firefox| run 1 18890ms
+      Tests  20 passed | 132 skipped (152)
+
+## stay-firefox
+ × |rows/firefox| run 1 6960ms
+AssertionError: expected 'manifest.json' to be null
+"manifest.json"
+Caused by: Error: Matcher did not succeed in time.
+      Tests  1 failed | 132 skipped (133)
+
+## cut-chromium
+CUT Sliders -10
+ × |rows| run 1 5426ms
+AssertionError: expected 'Sliders' to be null
+"Sliders"
+Caused by: Error: Matcher did not succeed in time.
+      Tests  1 failed | 132 skipped (133)
+
+## late-chromium
+ ✓ |rows| run 1 7813ms
+      Tests  1 passed | 132 skipped (133)
+
+## latelog-chromium
+SLOW stop 0 reads 3
+SLOW stop 42 reads 2
+SLOW stop 45 reads 2
+ ✓ |rows| run 1 6316ms
+      Tests  1 passed | 132 skipped (133)
+
+## lateonce-chromium
+ × |rows| run 1 2633ms
+AssertionError: expected 'manifest.json' to be null
+"manifest.json"
+      Tests  1 failed | 132 skipped (133)
+
+## once-chromium
+ ✓ |rows| run 1 5576ms
+      Tests  1 passed | 132 skipped (133)
+
+## padding-chromium
+ ✓ |rows| run 1 6703ms
+      Tests  1 passed | 132 skipped (133)
+
+## runs-chromium
+ ✓ |rows| run 1 4202ms
+      Tests  20 passed | 132 skipped (152)
+
+## stay-chromium
+ × |rows| run 1 5022ms
+AssertionError: expected 'manifest.json' to be null
+"manifest.json"
+Caused by: Error: Matcher did not succeed in time.
+      Tests  1 failed | 132 skipped (133)

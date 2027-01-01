@@ -230,9 +230,45 @@ function captureTopLayer(visual: HTMLElement): () => void {
 type Displacement = { x: number; y: number };
 
 /**
- * The lift for one controller. Create it with the controller, and pass
- * `() => lifter.cancelLanding()` to the controller's `use`. It keeps the running
- * landing, which outlives its operation.
+ * Lifts a dragged element into the top layer, so that no ancestor clips it or
+ * covers it, and lets it land after the drag. Use it in a behavior of your own.
+ * `sortable` and `freeDrag` lift by themselves.
+ *
+ * In this example, a card follows the pointer, and flies home when it is released:
+ *
+ * ```ts given root: HTMLElement, card: HTMLElement
+ * import { draggable } from '@ydinjs/drag/draggable.js';
+ * import { landing } from '@ydinjs/drag/lift/landing.js';
+ *
+ * const lifter = new Lifter(window);
+ * const cardLanding = landing();
+ * const controller = draggable(root, {
+ *   admit: () => ({ item: card }),
+ *   activate(drag) {
+ *     const lift = lifter.acquire(drag);
+ *     const draw = () => {
+ *       lift.translate(drag.x - drag.originX, drag.y - drag.originY);
+ *     };
+ *
+ *     return {
+ *       start: draw,
+ *       move: draw,
+ *       settle() {
+ *         lift.land(lift.rect.left, lift.rect.top, cardLanding);
+ *       },
+ *     };
+ *   },
+ * });
+ *
+ * controller.use(() => lifter.cancelLanding());
+ * ```
+ *
+ * The caller makes sure that:
+ *
+ * - Each controller has one `Lifter` of its own, created with it.
+ * - The controller's `use` gets `() => lifter.cancelLanding()`, as here. A landing
+ *   outlives its operation, and the `Lifter` keeps the running one.
+ * - {@link Lifter.acquire} is the first statement of `activate`.
  */
 export class Lifter {
   readonly #window: Window;
@@ -243,15 +279,18 @@ export class Lifter {
   }
 
   /**
-   * Lifts the visual of `drag`: call it as the first statement of `activate`,
-   * before any other `drag.use`. It registers the release with `drag.use` before
-   * it writes anything, so the release runs after every disposer added later and
-   * also restores a failed acquisition. It cancels this lifter's running landing
-   * after it measures.
+   * Measures the visual of `drag` and lifts it. Call it as the first statement of
+   * `activate`, before any other `drag.use`, and keep the returned lift in the
+   * operation. The lift is released with the operation, after every disposer that
+   * you add later. A failed call is restored then too.
    *
-   * `visual` defaults to `drag.item`, and `box` to `visual`. It throws when the
-   * visual has no single 2D box (fragmented, `display: none` or 3D), which is a
-   * fault.
+   * A visual can be lifted again during its landing. This call cancels the running
+   * landing of this `Lifter` after it has measured.
+   *
+   * @param visual - The element to lift. By default, `drag.item`.
+   * @param box - The element whose size the lift reports. By default, `visual`.
+   * @throws When the visual has no single 2D box: it is fragmented, `display: none`
+   *   or in 3D. In `activate`, the throw is a fault.
    */
   acquire(
     drag: Drag,

@@ -15,10 +15,13 @@ export type PlaceholderContext = Readonly<{
 }>;
 
 /**
- * Must return a detached element, which the library then owns. The library
- * writes the visual's size and its four computed margins inline on it,
- * replacing a size or a margin that the element has inline. A
- * `[data-drag-placeholder]` rule changes them only with `!important`.
+ * Creates the element that keeps the lifted visual's place in the list, such as
+ * one with content of its own. By default, it is an empty `<div>`.
+ *
+ * It must return a detached element, which the library then owns. The library
+ * writes the visual's size and its four computed margins inline on it, replacing a
+ * size or a margin that the element has inline. A `[data-drag-placeholder]` rule
+ * changes them only with `!important`.
  */
 export type PlaceholderFactory = (context: PlaceholderContext) => HTMLElement;
 
