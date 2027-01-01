@@ -2,6 +2,8 @@
 
 By the implementer, on the coordinator's task for #936, by unit 3 of the [plan](date-pickers-2-plan.md), against [`repo:RD-217`](../decisions/RD-217.md) and [`repo:RD-218`](../decisions/RD-218.md) with its twentieth amendment. The unit also repairs two faults of `mx-modal-date-picker`, #1382 and #1383. The field is unit 2 and isn't here.
 
+**Status: implemented** by #1393. Its images wait for the owner.
+
 ## What there is
 
 - **The two repairs,** in commits of their own: `4020e4226` (a held Enter) and `aeeb45f42` (enlarged text). Each has a file of rows, DP-77 and DP-78, which now runs on both dialogs.
