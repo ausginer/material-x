@@ -1,21 +1,28 @@
 # The Expressive look of the text fields and the select — plan
 
-**Status: decided as [`repo:RD-295`](../decisions/RD-295.md), with two questions to the owner open.** Written 2027-01-01 by the architect, on the coordinator's task for [#1300](https://github.com/ausginer/material-x/issues/1300), on `material-x/fields-expressive-1` from `origin/main` at `b45776b88`. Where the decision and this plan differ, the decision governs. **Size: large, in one pull request.**
+**Status: decided as [`repo:RD-295`](../decisions/RD-295.md), and ready for the implementer once [what comes before it](#what-comes-before-the-code) is on `main`.** The owner answered both questions on 2027-01-01. Written 2027-01-01 by the architect, on the coordinator's task for [#1300](https://github.com/ausginer/material-x/issues/1300), on `material-x/fields-expressive-1` from `origin/main` at `b45776b88`. Where the decision and this plan differ, the decision governs. **Size: large, in one pull request.**
 
-**It stands on two pull requests that are still open:** #1355, whose layout of the shared field it changes, read at `550c011a0` (the later `9b2adefc9` changes records only), and #1365, which brings the token set, read at `d54b1b25d`. The implementation starts after both are on `main` and `main` is merged into this branch.
+## What comes before the code
 
-## The two questions
+Read against `origin/main` at `55b8f56d5`, on 2027-01-01:
 
-[The page](probes/look.html) draws today's look beside the new one in each state. It has a switch for each question, for what is under the fields and for the dark theme. It is a drawing by hand from the values, and not the component.
+| What | State | What it means here |
+| --- | --- | --- |
+| #1355, enlarged text | On `main`, as `f2890e072` | The plan read its sheets at `550c011a0`. The sheets of the fields, the text fields' sources and tests and the notched outline are the same on `main`. In the select, only its keys and texts changed |
+| #1365, the token set | In the merge queue | The plan read it at `d54b1b25d`. Only its feature proof came after. Without it there is no `md.comp.text-fields` to read |
+| [#1357](https://github.com/ausginer/material-x/issues/1357), [#1370](https://github.com/ausginer/material-x/issues/1370) and [#1374](https://github.com/ausginer/material-x/issues/1374) | Before this unit's code. Their readings are on `material-x/higher-text-field-1`, and no code yet. #1357 and #1370 are repaired together | They change the value's line and the press beside the value, in the same sheets and elements. #1374 is the search view's. [Below](#what-the-other-units-have-to-know) |
+| #1178, the date dialog | In the merge queue | This unit records its three images with the field again |
 
-1. **Q1: does a field also get darker while it has the focus?**
-   - **(a) Yes: the ring, and a layer of 10% over the field. Recommended.** Material's tokens have both. Its figures draw neither, and you have already accepted the ring.
-   - (b) The ring alone. The field is lighter while someone types. It departs from a token.
-2. **Q2: what color has the ring of a focused field with an error?**
-   - **(a) The same as in every other field, the primary color. Recommended.** The ring says only where the focus is. The label, the message, the icon and the caret stay red. In an outlined field the ring covers the red outline.
-   - (b) Red, as the thicker line is today. Material's tokens have no red ring.
+**The implementer starts** when #1365 and the repairs of these three findings are on `main`: merge `main` into this branch, and then begin with [the work](#work). The branch holds records only, so it isn't merged with `main` before that.
 
-Each answer changes one value, its row and some images. The rest of the work doesn't wait.
+## The owner's answers
+
+[The page](probes/look.html) draws today's look beside the new one in each state, and opens with his two answers. It has a switch for each question, for what is under the fields and for the dark theme. It is a drawing by hand from the values, and not the component.
+
+1. **Q1: does a field also get darker while it has the focus? Yes:** the ring, and a layer of 10% over the field. It was the recommended option.
+2. **Q2: what color has the ring of a focused field with an error? Red,** as the thicker line is today. His reason is that the spec doesn't seem to say anything about it. The recommended option was the primary color, as in every other field.
+
+**What the second answer changes:** the color of that ring, which is the set's `error.container.outline`, a part of T8 and one mutation. Forced colors and the disabled field stay as they were: the first tell an error by a dashed edge, and the second has no ring.
 
 ## What a user sees change
 
@@ -26,8 +33,8 @@ Each answer changes one value, its row and some images. The rest of the work doe
 | Outlined field's label | Moves up onto the outline, which opens a gap | Stays inside, above the value. The outline is always closed |
 | Outlined field's edge | `outline` | `outline-variant`, lighter |
 | Hover | Filled: a layer. Outlined: a darker outline and label | A layer of 8% in both, and nothing else |
-| Focus | A 3px line or outline, and the label in the primary color | A 3px ring inside the edge, a layer of 10% (Q1), and the label stays gray |
-| Error | A red line or outline, darker on hover | Filled: a light red fill. Outlined: a red outline. Hover adds only its layer |
+| Focus | A 3px line or outline, and the label in the primary color | A 3px ring inside the edge, a layer of 10%, and the label stays gray |
+| Error | A red line or outline, darker on hover | Filled: a light red fill. Outlined: a red outline. Hover adds only its layer. Focus draws the ring in red |
 | Disabled | The fill at 4%, the outline at 12% | Both at 10%, and no line |
 | Raised label, supporting text, counter | 12px | 11px, a little bolder |
 | Space beside an icon | 12px to the edge | 16px, so the text starts 4px further in |
@@ -65,14 +72,14 @@ Each answer changes one value, its row and some images. The rest of the work doe
 
 - **On `surface-container`, a filled field at rest can't be seen at all,** only its label and icons. The list for the owner named 1.1:1 on a page and not this. Material says _"Don't use a filled text field when the background surface is too similar to the container"_, and to use an outlined one there.
 - **The outlined field's edge falls under 3:1 everywhere.** A page whose readers need 3:1 for the edge gives the field another color: `--md-sys-color-outline-variant: var(--md-sys-color-outline)` on the element brings back today's 4.24:1 on a page.
-- **What Material asks for holds.** On a page, the label has at least 5.0:1 in every state but disabled, where 4.5:1 is asked, and the icons the same, where 3:1 is asked. The ring has at least 4.5:1 against the field.
+- **What Material asks for holds.** On a page, the label has at least 5.0:1 in every state but disabled, where 4.5:1 is asked, and the icons the same, where 3:1 is asked. The ring has at least 4.5:1 against the field, and the red ring 5.1:1, both on a page. The reading's column _ring (primary)_ in an error is of the option that the owner didn't choose. The red ring's numbers are in the column of the error's color.
 
 ## Readings
 
 - **The set against the four older ones:** [tokens](checks/tokens.txt). It gives each typeface as one `type` token, without the parts `font`, `size` and the rest that the field's sheets read today. `tproc` expands a `type` into names such as `label-text.type.font-size`, which the chips and the lists already use.
 - **Material's figures:** [pixels](checks/figures.txt). Corners of 12dp, a hover layer of 8%, a disabled fill of `on-surface` at 10% and a disabled outline of 12%, disabled texts of `on-surface` at 38%. `specs-8` gives each measurement of `RD-295` property 4, and 56dp for the height.
 - **The raised label's width:** [label-width](checks/label-width.txt). With the raised weight and spacing, the label's box at 16px is 1 to 10px wider in Chromium, and 1 to 8px in Firefox and WebKit, for labels of 4 to 30 letters. The box gives a content-sized field its width ([#828](https://github.com/ausginer/material-x/issues/828)).
-- **The code,** at `550c011a0`:
+- **The code,** at `550c011a0`, and the same on `main`:
   - `src/core/styles/field/` has the layout for the three elements. The outlined sheet, `renderRaisedOutlinedLabel()` and `core/animations/notched-outline/` exist for the gap alone. No other component uses the notched outline.
   - The box `.notched-outline` is also what the select's menu is anchored to, `--field`, and what the select reads a press on.
   - The text fields and the select each have a tokens module for each style, over four sets.
@@ -100,16 +107,16 @@ The existing rows of the text fields, the select and forced colors stay unless a
 | T5 | **Measurements** (4). Each of them from the token, with and without icons, in both directions of text. | Spec rows. They fail with 12px beside an icon and with 4px above the supporting text. |
 | T6 | **Colors in each state** (3 to 8): label, value, prefix, suffix, icons, supporting text, counter, caret, fill, outline. | Spec rows by state, with real pointer and key input. They fail with the primary color on a focused label. |
 | T7 | **The state layer** (5 to 8): hovered, focused, both, in error, and none when disabled, in both styles. | Spec rows. They fail without the layer on an outlined field. |
-| T8 | **The ring** (6): its width, its color, its corners and its place inside the edge, after Tab and after a press, and with the select's list open. No part and no box moves at focus, in a field with a width of its own. | Spec rows, and a browser row for the boxes. They fail with a border that grows. |
+| T8 | **The ring** (6, 7): its width, its color, its corners and its place inside the edge, after Tab and after a press, and with the select's list open. No part and no box moves at focus, in a field with a width of its own. **In an error its color is `error.container.outline`'s,** hovered or not, and it is the focus's again when the error goes while the field has the focus. | Spec rows, and a browser row for the boxes. They fail with a border that grows, and with the focus's color on a field in error. |
 | T9 | **The ring is the field's own** (6). While an `mx-icon-button` in `trail` has the focus, the field has no ring and no focus layer, and its label is raised. | A browser row with real keys. It fails with `:focus-within` as the ring's condition. |
 | T10 | **Forced colors** (10). Each style has its closed edge at rest and disabled. The rest, focused, error, focused error and disabled states all differ, and no box moves. | The existing rows of `RD-123` property 6, for a closed edge, and new container rows for its property 3. They fail with a filled field without an edge. |
 | T11 | **Motion** (11). The label's move is the only transition that focus starts, with those of the prefix and the suffix, and under reduced motion they take no time. The label's color has no transition. | The existing rows of reduced motion, without the outline's. |
-| T12 | **Enlarged text.** An outlined field at 130% and 200% meets what #1347 asks of a filled one. | #1355's rows with the outlined cases' expectations changed to the filled ones. They fail with the outlined placement. #1347's exception for a low outlined field, whose letters share rows at 200%, isn't needed any more. |
+| T12 | **Enlarged text.** An outlined field at 130% and 200% meets what #1347 asks of a filled one. | #1355's rows, in `field-enlarged.browser.test.ts`, with the outlined cases' expectations changed to the filled ones. They fail with the outlined placement. #1347's exception for a low outlined field, whose letters share rows at 200%, isn't needed any more. |
 | T13 | **The select's menu** opens at the field's box and as wide as it, and a press at each point of the container opens it. | The existing rows of `closing-place` and of the select's presses. |
 | T14 | **A page's stronger edge** (13). `--md-sys-color-outline-variant` on the element changes the outline. | A browser row. |
 | T15 | **The site.** The text fields' page shows `md.comp.text-fields`. Prerendered fields have the same boxes before and after the upgrade. | The existing rows, and the fixture rows without the notch. |
 
-**Mutations for the report,** each with the row that fails: a gap in the outline (T2); the label's old outlined place (T3); the scale at 0.75 (T4); 12px beside an icon (T5); the primary label (T6); no layer on an outlined field (T7); the ring as a growing border (T8); `:focus-within` for the ring (T9); no forced edge on a filled field (T10).
+**Mutations for the report,** each with the row that fails: a gap in the outline (T2); the label's old outlined place (T3); the scale at 0.75 (T4); 12px beside an icon (T5); the primary label (T6); no layer on an outlined field (T7); the ring as a growing border, and the focus's color on the ring of a field in error (T8); `:focus-within` for the ring (T9); no forced edge on a filled field (T10).
 
 **Engines.** The rows name none, but for #1355's, whose emulation one engine has. The feature proof runs the three.
 
@@ -120,6 +127,8 @@ The existing rows of the text fields, the select and forced colors stay unless a
 - `select.visual`: all four.
 - `forced-colors.visual`: 11, which are the two of the fields, the eight of a focused text field and select, and the open select.
 - `dialog.visual`: the four that draw a full-screen dialog with its form, `dialog-basic-over-full-screen` among them.
+
+**Three more change once #1178 is on `main`:** `input`, `input-error` and `low-input-stacked` of `modal-date-picker.visual`. In `input-error` the field is outlined, in an error and focused, so it is the one image in color of the red ring. T8's spec rows prove the color for the filled field too.
 
 **Two are new,** because no image draws a text field in color by itself: `text-field-filled` and `text-field-outlined`. Each has a field at rest, one with a value and both icons, a focused one, one in error with its message, a disabled one and a multiline one with two lines.
 
@@ -133,7 +142,7 @@ The pull request opens with `record-baselines`.
    - where a filled field is hard to see, and `outlined` for it: on `surface-container`, and in a dialog, a sheet or a card;
    - a stronger edge by `--md-sys-color-outline-variant`;
    - one style for each form, as Material asks;
-   - _Anatomy_ loses the gap of the outline, and the deltas name what `RD-295` property 14 names;
+   - _Anatomy_ loses the gap of the outline, and the deltas name what `RD-295` property 14 names, and the red ring, for which Material has no token;
    - the defaults of the two CSS properties, where a text gives them;
    - the JSDoc of `--md-text-field-focus-duration`, which says that the label's color keeps the duration under reduced motion.
 4. **The stories** of the bottom sheet and the modal side sheet use `outlined` fields, which stand on `surface-container-low`.
@@ -148,9 +157,12 @@ The pull request opens with `record-baselines`.
 
 ## What the other units have to know
 
-- **#1355, enlarged text:** it merges as it is. This unit changes its outlined rows to the filled field's expectations (T12), and takes away its sheet's outlined half.
-- **#1357, the value's line in a higher field:** best before this unit, because it is small and changes one rule of the same sheet. Its rows for an outlined field then hold unchanged here if they compare the value with its prefix, its icon and a field of the usual height, and not with a fixed number. If it hasn't started when this unit does, it comes after.
-- **#1178, the date dialog:** its field is an outlined `mx-text-field`, so it changes with no code of its own. The label is inside the field, and the three images with the field change: `input`, `input-error` and `low-input-stacked`. Whichever of the two pull requests merges second records them again.
+- **#1355, enlarged text:** it has merged. This unit changes its outlined rows to the filled field's expectations (T12), and takes away its sheet's outlined half.
+- **#1357, #1370 and #1374, the value's line in a higher field and the press beside the value:** they come before this unit's code.
+  - **Their properties hold here unchanged,** in an outlined field too. Its label is then inside the field and still above the first line, so a press on it puts the caret at the start of the value.
+  - **Their rows hold unchanged** if they compare the value with its prefix, its icon and the same field at its own height, and take each point of a press from the parts' boxes. A row with a fixed number for an outlined field gets the filled field's.
+  - **#1374 is the search view's,** which this unit doesn't change. If it shares the code of #1370's press, that code stays as it is.
+- **#1178, the date dialog:** its field is an outlined `mx-text-field`, so it changes with no code of its own. The label is inside the field, and the three images with the field change: `input`, `input-error` and `low-input-stacked`. #1178 is in the merge queue, so this unit records them again. Its rows read the field's `error` attribute and the native `input` in its shadow root, and nothing of the outline, so they hold.
 - **The docked date picker, the unit after #1178:** its plan draws its field with the text field's sheets and the notched outline, which is gone after this unit. Its architect amends that plan. Its field takes the same look.
 
 ## Stopping boundary
@@ -168,5 +180,5 @@ If the implementer finds a way to keep a content-sized field's width while its l
 
 - No component was drawn with the new values. The page of the questions is a drawing, and the readings of the contrast are computed and not read from pixels.
 - Material's videos of the label's motion, and its own implementations.
-- How the rows of #1178 read its field. Its sheet only places the field in the dialog.
+- The code of the repairs of #1357, #1370 and #1374, which isn't written yet. The findings were read, at revisions 2, 1 and 0.
 - The size of the entries.
