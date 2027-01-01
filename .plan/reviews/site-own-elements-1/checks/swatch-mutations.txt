@@ -1,0 +1,174 @@
+The mutations of the swatch's feature proof, at 8cd380dc3. swatch-mutate.ts writes each into copies of the built site, apart from the sheet's import, which is a build of the changed source.
+Rows: #1279 for the shapes, PK2 and PK12 for radios-replaced, PK2 for the import, PK12 for no-autocomplete, and both whole files for the others.
+The list of picker-without-sheet is cut: only the start of that run's output was kept, and its totals are missing.
+Some of these runs overlapped with other runs of the review, on a machine with a load of 45 to 80.
+
+shape-cookie-9-sided: 1 places in 1 files of proof-mut-dist
+shape-cookie-9-sided: 1 places in 1 files of proof-mut-projects
+shape-cookie-9-sided, chromium:
+× should draw the swatches of material-x in the project's shape on a page that has none of the shapes itself 1372ms
+Tests  1 failed | 3 passed | 59 skipped (63)
+shape-cookie-9-sided, firefox:
+× should draw the swatches of material-x in the project's shape on a page that has none of the shapes itself 4742ms
+Tests  1 failed | 3 passed | 59 skipped (63)
+shape-cookie-9-sided, webkit:
+× should draw the swatches of material-x in the project's shape on a page that has none of the shapes itself 2208ms
+Tests  1 failed | 3 passed | 59 skipped (63)
+shape-square: 1 places in 1 files of proof-mut-dist
+shape-square: 1 places in 1 files of proof-mut-projects
+shape-square, chromium:
+× should draw the swatches of box-quad in the project's shape on a page that has none of the shapes itself 1794ms
+Tests  1 failed | 3 passed | 59 skipped (63)
+shape-square, firefox:
+× should draw the swatches of box-quad in the project's shape on a page that has none of the shapes itself 2088ms
+Tests  1 failed | 3 passed | 59 skipped (63)
+shape-square, webkit:
+× should draw the swatches of box-quad in the project's shape on a page that has none of the shapes itself 1512ms
+Tests  1 failed | 3 passed | 59 skipped (63)
+shape-cookie-4-sided: 1 places in 1 files of proof-mut-dist
+shape-cookie-4-sided: 1 places in 1 files of proof-mut-projects
+shape-cookie-4-sided, chromium:
+× should draw the swatches of drag in the project's shape on a page that has none of the shapes itself 1592ms
+Tests  1 failed | 3 passed | 59 skipped (63)
+shape-cookie-4-sided, firefox:
+× should draw the swatches of drag in the project's shape on a page that has none of the shapes itself 2052ms
+Tests  1 failed | 3 passed | 59 skipped (63)
+shape-cookie-4-sided, webkit:
+× should draw the swatches of drag in the project's shape on a page that has none of the shapes itself 1451ms
+Tests  1 failed | 3 passed | 59 skipped (63)
+shape-circle: 1 places in 1 files of proof-mut-dist
+shape-circle: 1 places in 1 files of proof-mut-projects
+shape-circle, chromium:
+× should draw the swatches of core in the project's shape on a page that has none of the shapes itself 1579ms
+Tests  1 failed | 3 passed | 59 skipped (63)
+shape-circle, firefox:
+× should draw the swatches of core in the project's shape on a page that has none of the shapes itself 1855ms
+Tests  1 failed | 3 passed | 59 skipped (63)
+shape-circle, webkit:
+× should draw the swatches of core in the project's shape on a page that has none of the shapes itself 1936ms
+Tests  1 failed | 3 passed | 59 skipped (63)
+radios-replaced: 1 places in 1 files of proof-mut-dist
+radios-replaced, chromium:
+× should pick a seed whose press begins before its elements upgrade and ends after it 2473ms
+Tests  1 failed | 20 passed | 74 skipped (95)
+radios-replaced, firefox:
+× should pick a seed whose press begins before its elements upgrade and ends after it 3528ms
+Tests  1 failed | 20 passed | 74 skipped (95)
+radios-replaced, webkit:
+× should pick a seed whose press begins before its elements upgrade and ends after it 3287ms
+Tests  1 failed | 20 passed | 70 skipped (91)
+sheet imported by Swatch.astro (no snapshot), chromium:
+× should have no rule of the swatch in the HTML or the style sheets of a page but Home 163ms
+Tests  1 failed | 5 passed | 89 skipped (95)
+sheet imported by Swatch.astro (no snapshot), firefox:
+× should have no rule of the swatch in the HTML or the style sheets of a page but Home 219ms
+Tests  1 failed | 5 passed | 89 skipped (95)
+sheet imported by Swatch.astro (no snapshot), webkit:
+× should have no rule of the swatch in the HTML or the style sheets of a page but Home 209ms
+Tests  1 failed | 5 passed | 85 skipped (91)
+PK2 on site-astro, unmutated, chromium: Tests  6 passed | 89 skipped (95)
+picker-without-sheet: 27 places in 1 files of proof-mut-dist
+picker-without-sheet: 27 places in 1 files of proof-mut-projects
+picker-without-sheet, chromium:
+× should not draw the swatches of material-x over one another at any turn 8851ms
+× should not draw the swatches of box-quad over one another at any turn 9474ms
+× should not draw the swatches of drag over one another at any turn 8849ms
+× should not draw the swatches of core over one another at any turn 9040ms
+× should paint each swatch of material-x in the project's color 2620ms
+× should paint each swatch of box-quad in the project's color 3016ms
+× should paint each swatch of drag in the project's color 2769ms
+× should paint each swatch of core in the project's color 2951ms
+× should draw the line and the gap of each swatch of material-x inside the shape in the light scheme 5168ms
+× should draw the line and the gap of each swatch of material-x inside the shape in the dark scheme 4170ms
+× should draw the line and the gap of each swatch of box-quad inside the shape in the light scheme 4642ms
+× should draw the line and the gap of each swatch of box-quad inside the shape in the dark scheme 4578ms
+× should draw the line and the gap of each swatch of drag inside the shape in the light scheme 4092ms
+× should draw the line and the gap of each swatch of drag inside the shape in the dark scheme 3657ms
+× should draw the line and the gap of each swatch of core inside the shape in the light scheme 3586ms
+× should draw the line and the gap of each swatch of core inside the shape in the dark scheme 3208ms
+× should draw a focus ring on an element that is not clipped 3214ms
+× should keep the ring of an arrow key that comes before the opening's toggle 3474ms
+home-without-sheet: 27 places in 1 files of proof-mut-dist
+home-without-sheet: 27 places in 1 files of proof-mut-projects
+home-without-sheet, chromium:
+× should have no rule of the swatch in the HTML or the style sheets of a page but Home 910ms
+× should draw the check on the selected swatch alone 3660ms
+× should draw each seed's color around its check in the light scheme 2591ms
+× should draw only the visitor's background around the seed's color on each swatch of Home's bar in the light scheme 5760ms
+× should draw each seed's color around its check in the dark scheme 4224ms
+× should draw only the visitor's background around the seed's color on each swatch of Home's bar in the dark scheme 4290ms
+× should be at 3:1 or more with what is drawn under it, and each state should draw its layer, in Home's bar in the light scheme with forced colors none 13651ms
+× should be at 3:1 or more with what is drawn under it, and each state should draw its layer, in Home's bar in the dark scheme with forced colors none 16544ms
+× should be at 3:1 or more with what is drawn under it, and each state should draw its layer, in Home's bar in the light scheme with forced colors active 19914ms
+× should be at 3:1 or more with what is drawn under it, and each state should draw its layer, in Home's bar in the dark scheme with forced colors active 14831ms
+× should have the seed's darker or lighter color in the line and the panel's in the gap, all around, in each state in Home's bar in the light scheme 34244ms
+× should have the seed's darker or lighter color in the line and the panel's in the gap, all around, in each state in Home's bar in the dark scheme 35343ms
+× should keep the boxes of the swatches of Home's bar at 48px and 56px apart 3544ms
+Tests  13 failed | 145 passed (158)
+no-color: 480 places in 119 files of proof-mut-dist
+no-color: 496 places in 123 files of proof-mut-projects
+no-color, chromium:
+× should paint each swatch of material-x in the project's color 5352ms
+× should paint each swatch of box-quad in the project's color 4634ms
+× should paint each swatch of drag in the project's color 4356ms
+× should paint each swatch of core in the project's color 4684ms
+× should draw the line and the gap of each swatch of material-x inside the shape in the light scheme 6652ms
+× should draw the line and the gap of each swatch of material-x inside the shape in the dark scheme 7156ms
+× should draw the line and the gap of each swatch of box-quad inside the shape in the light scheme 7532ms
+× should draw the line and the gap of each swatch of box-quad inside the shape in the dark scheme 6602ms
+× should draw the line and the gap of each swatch of drag inside the shape in the light scheme 7828ms
+× should draw the line and the gap of each swatch of drag inside the shape in the dark scheme 6371ms
+× should draw the line and the gap of each swatch of core inside the shape in the light scheme 8671ms
+× should draw the line and the gap of each swatch of core inside the shape in the dark scheme 5776ms
+× should draw each seed's color around its check in the light scheme 2729ms
+× should draw only the visitor's background around the seed's color on each swatch of Home's bar in the light scheme 4990ms
+× should show each swatch of Home's bar in its seed's color in the light scheme 2839ms
+× should draw only the visitor's background around the seed's color on each swatch of the popover in the light scheme 6766ms
+× should show each swatch of the popover in its seed's color in the light scheme 2487ms
+× should draw each seed's color around its check in the dark scheme 2717ms
+× should draw only the visitor's background around the seed's color on each swatch of Home's bar in the dark scheme 4508ms
+× should show each swatch of Home's bar in its seed's color in the dark scheme 3263ms
+× should draw only the visitor's background around the seed's color on each swatch of the popover in the dark scheme 7476ms
+× should show each swatch of the popover in its seed's color in the dark scheme 3184ms
+× should be at 3:1 or more with what is drawn under it, and each state should draw its layer, in Home's bar in the light scheme with forced colors none 11249ms
+× should be at 3:1 or more with what is drawn under it, and each state should draw its layer, in the popover in the light scheme with forced colors none 11684ms
+× should be at 3:1 or more with what is drawn under it, and each state should draw its layer, in Home's bar in the light scheme with forced colors active 11620ms
+× should be at 3:1 or more with what is drawn under it, and each state should draw its layer, in the popover in the light scheme with forced colors active 12348ms
+× should be at 3:1 or more with what is drawn under it, and each state should draw its layer, in Home's bar in the dark scheme with forced colors active 15367ms
+× should be at 3:1 or more with what is drawn under it, and each state should draw its layer, in the popover in the dark scheme with forced colors active 16546ms
+× should have the seed's darker or lighter color in the line and the panel's in the gap, all around, in each state in Home's bar in the light scheme 26735ms
+× should have the seed's darker or lighter color in the line and the panel's in the gap, all around, in each state in the popover in the light scheme 26975ms
+× should have the seed's darker or lighter color in the line and the panel's in the gap, all around, in each state in Home's bar in the dark scheme 22245ms
+× should have the seed's darker or lighter color in the line and the panel's in the gap, all around, in each state in the popover in the dark scheme 19712ms
+no-data-color: 480 places in 119 files of proof-mut-dist
+no-data-color: 496 places in 123 files of proof-mut-projects
+no-data-color, chromium:
+× should give each project the decision's color from each seed 14ms
+× should recolor drag's page, store the pick once and be chosen on box-quad's page 2146ms
+× should show one line on Material X's page 3377ms
+× should show the starting selection with the system light 4296ms
+× should show the starting selection with the system dark 4023ms
+× should show a stored theme's seed and variant 3943ms
+× should recolor the page, store the entry and show the selection 6712ms
+× should show a change in the bar in the popover and in the page's colors 11914ms
+× should show a change in the popover in the bar 14387ms
+× should show a stored theme's selection and the dark scheme before its elements are defined, as it draws them once defined 9978ms
+× should show them in each frame that draws a control, with no transition, while its elements upgrade 4684ms
+× should take a seed pressed before its elements upgrade as a pick, and mark no other from the press on 5200ms
+× should pick a seed whose press begins before its elements upgrade and ends after it 9254ms
+× should show the page's selection and scheme when another tab stores its own while Home loads with a stored theme, keep the theme on a press on Dark, and pick that tab's seed with one press 8678ms
+× should show the page's selection and scheme when another tab stores its own while Home loads with no stored theme, keep the theme on a press on Dark, and pick that tab's seed with one press 6898ms
+Tests  15 failed | 143 passed (158)
+no-autocomplete: 9 places in 1 files of proof-mut-dist
+no-autocomplete, chromium:
+× should mark the page's seed alone after a step back when another seed was picked elsewhere, and pick the earlier one with one press 11493ms
+× should mark the page's seed alone after a step back when the starting seed was picked elsewhere, and pick the earlier one with one press 10611ms
+Tests  2 failed | 13 passed | 80 skipped (95)
+no-autocomplete, firefox:
+× should mark the page's seed alone after a step back when the starting seed was picked elsewhere, and pick the earlier one with one press 12846ms
+× should mark the page's seed alone after a reload when the starting seed was picked elsewhere, and pick the earlier one with one press 14389ms
+Tests  2 failed | 13 passed | 80 skipped (95)
+no-autocomplete, webkit:
+× should pick a seed whose press begins before its elements upgrade and ends after it 8511ms
+× should mark the page's seed alone after a step back when the starting seed was picked elsewhere, and pick the earlier one with one press 9056ms
+Tests  2 failed | 13 passed | 76 skipped (91)

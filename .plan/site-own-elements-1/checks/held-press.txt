@@ -1,0 +1,20 @@
+node .plan/site-own-elements-1/probes/held-press.ts <dist>
+The build: this branch at 0e60859e5 with packages/site/src of origin/main at 123f97c75, so without site-seeds.
+
+chromium
+  held, before the scripts: {"defined":false,"seed":"green","same":true,"text":"#63A002 · Tonal spot"}
+  held, after the upgrade:  {"defined":true,"seed":"green","same":true,"text":"#63A002 · Tonal spot"}
+  let go:                   {"defined":true,"seed":"blue","same":true,"text":"#2F6BFF · Tonal spot"}
+firefox
+  held, before the scripts: {"defined":false,"seed":"green","same":true,"text":"#63A002 · Tonal spot"}
+  held, after the upgrade:  {"defined":true,"seed":"green","same":true,"text":"#63A002 · Tonal spot"}
+  let go:                   {"defined":true,"seed":"blue","same":true,"text":"#2F6BFF · Tonal spot"}
+webkit
+  held, before the scripts: {"defined":false,"seed":"green","same":true,"text":"#63A002 · Tonal spot"}
+  held, after the upgrade:  {"defined":true,"seed":"green","same":true,"text":"#63A002 · Tonal spot"}
+  let go:                   {"defined":true,"seed":"blue","same":true,"text":"#2F6BFF · Tonal spot"}
+
+A sheet that a component of the picker imports, in the same build. ThemeControls.astro imported a file with one rule, .probe-swatch.
+  pages of the build:          123, the four project pages among them
+  files that have the rule:    123, such as api/index.html, 404.html and material-x/components/buttons/index.html
+  files that have the swatch's own rules, by the scale of its gap:  Home's style sheet and the picker's module
