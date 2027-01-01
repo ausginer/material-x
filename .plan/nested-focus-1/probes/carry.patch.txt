@@ -1,0 +1,68 @@
+diff --git a/packages/core/src/controllers/useShadowDOM.ts b/packages/core/src/controllers/useShadowDOM.ts
+index ff6131fdc..5a7e03a48 100644
+--- a/packages/core/src/controllers/useShadowDOM.ts
++++ b/packages/core/src/controllers/useShadowDOM.ts
+@@ -32,34 +32,33 @@ export function useShadowDOM(
+   }
+ 
+   if (focused) {
+-    // Goes down from the root, by the indices.
+-    let target: Element | ShadowRoot | undefined = root;
+-
+-    for (const index of focused) {
+-      target = target?.children[index];
+-    }
+-
+-    // After the constructor, whose hooks make the element focusable: an
+-    // anchor takes the focus only once it has its `href`.
+-    queueMicrotask(() =>
+-      (target as HTMLElement | undefined)?.focus({ preventScroll: true }),
+-    );
++    const carried = { host, place: focused };
++    lost = carried;
++    queueMicrotask(() => {
++      if (lost === carried) lost = undefined;
++      let target: Element | undefined;
++      let scope: ShadowRoot | null | undefined = root;
++      for (const level of focused) {
++        if (!scope) break;
++        let at: Element | ShadowRoot | undefined = scope;
++        for (const index of level) at = at?.children[index];
++        target = at as Element | undefined;
++        scope = target?.shadowRoot;
++      }
++      (target as HTMLElement | undefined)?.focus({ preventScroll: true });
++    });
+   }
+ 
+   return root;
+ }
+ 
+-/** The focused element's indices, from the root down, or `undefined`. */
+-function placeOf(root: ShadowRoot): number[] | undefined {
+-  const place: number[] = [];
++let lost: { host: Element; place: number[][] } | undefined;
+ 
+-  // Goes up from the focused element. A child of the root has no parent
+-  // element. The root's style elements aren't in the template's tree.
+-  for (
+-    let element = root.activeElement;
+-    element;
+-    element = element.parentElement
+-  ) {
++function placeOf(root: ShadowRoot): number[][] | undefined {
++  const start = root.activeElement ?? (lost?.host.getRootNode() === root ? lost.host : undefined);
++  if (!start) return undefined;
++  const place: number[] = [];
++  for (let element: Element | null = start; element; element = element.parentElement) {
+     place.unshift(
+       (element.parentElement
+         ? [...element.parentElement.children]
+@@ -67,6 +66,5 @@ function placeOf(root: ShadowRoot): number[] | undefined {
+       ).indexOf(element),
+     );
+   }
+-
+-  return place.length > 0 ? place : undefined;
++  return [place, ...((lost?.host === start ? lost.place : start.shadowRoot && placeOf(start.shadowRoot)) || [])];
+ }

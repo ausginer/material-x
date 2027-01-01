@@ -1,0 +1,64 @@
+/* Where the focus is after the upgrade of a prerendered element that has components in its tree.
+   It ran on 494bd7b08, as packages/material-x/tests/focus-probe.browser.test.ts, and writes its
+   readings to packages/material-x/focus-out/. It needs one more line after "const held = [];" in
+   the page of tests/support/frame-page.ts:
+     window.held = held; window.reallyDefine = define;
+   Without mx-time-picker, which isn't on main, its two cases and its import go.
+   The run with carry.patch.txt left out mx-fab-menu and the order outer-first-tasks. */
+import { describe, expect, it } from 'vitest';
+import { userEvent, server } from 'vitest/browser';
+import '../src/button/split-button.ts';
+import '../src/fab-menu/fab-menu.ts';
+import '../src/time-picker/time-picker.ts';
+import '../src/scroll-field/scroll-field.ts';
+import { openFrame, serializePrerendered } from './support/frame-page.ts';
+
+function path(doc: Document): string {
+  const out: string[] = [];
+  let root: Document | ShadowRoot | null = doc;
+  while (root?.activeElement) {
+    const el: Element = root.activeElement;
+    const all = [...root.querySelectorAll(el.localName)];
+    out.push(el.localName + '#' + all.indexOf(el));
+    root = el.shadowRoot;
+  }
+  return out.join(' > ');
+}
+const mod = (p: string) => new URL('../src/' + p, import.meta.url).href;
+const CASES = [
+  ['mx-split-button', 'button/split-button.ts', ''],
+  ['mx-fab-menu', 'fab-menu/fab-menu.ts', ''],
+  ['mx-time-picker', 'time-picker/time-picker.ts', 'lang=en-US value=07:30'],
+  ['mx-time-picker', 'time-picker/time-picker.ts', 'lang=en-US value=07:30 mode=input'],
+  ['mx-scroll-field', 'scroll-field/scroll-field.ts', 'value=3 min=0 max=9'],
+] as const;
+const tick = (ms = 50) => new Promise((r) => setTimeout(r, ms));
+
+describe('probe', () => {
+  for (const [tag, file, attributes] of CASES)
+    for (const order of ['script', 'inner-first-tasks', 'outer-first-script', 'outer-first-tasks'])
+      it(tag + ' ' + attributes + ' ' + order, async () => {
+        const lines: string[] = [];
+        for (let stop = 0; stop < 6; stop++) {
+          const { frame } = await openFrame({ markup: serializePrerendered(tag, attributes), modules: [mod(file)], isHeld: true });
+          const doc = frame.contentDocument!;
+          const win = frame.contentWindow as any;
+          doc.querySelector<HTMLInputElement>('[name=native]')!.focus();
+          for (let i = 0; i <= stop; i++) await userEvent.keyboard('{Tab}');
+          const before = path(doc);
+          if (!before.startsWith(tag)) { frame.remove(); break; }
+          const held: any[] = [...win.held];
+          win.customElements.define = win.reallyDefine;
+          const outer = held.filter(([n]) => n === tag);
+          const rest = held.filter(([n]) => n !== tag);
+          const list = order.startsWith('outer') ? [...outer, ...rest] : held;
+          for (const d of list) { win.reallyDefine(...d); if (order.endsWith('tasks')) await tick(0); }
+          await tick();
+          const after = path(doc);
+          lines.push((after === before ? 'kept ' : 'LOST ') + before + (after === before ? '' : '  ->  ' + (after || 'nothing')));
+          frame.remove();
+        }
+        await server.commands.writeFile('./focus-out/' + [server.browser, tag, attributes.includes('input') ? 'input' : '', order].join('_') + '.txt', 'PROBE ' + server.browser + ' | ' + tag + ' ' + attributes + ' | ' + order + '\n  ' + lines.join('\n  '));
+        expect(true).toBe(true);
+      }, 60000);
+});
