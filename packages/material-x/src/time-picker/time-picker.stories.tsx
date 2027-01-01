@@ -1,10 +1,9 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import {
-  useEffect,
-  useRef,
   useState,
   type CSSProperties,
   type JSX,
+  type SyntheticEvent,
 } from 'react';
 // oxlint-disable-next-line import/no-duplicates
 import type TimePicker from './time-picker.ts';
@@ -70,29 +69,14 @@ export const Playground: StoryObj<PlaygroundArgs> = {
 
 /** The page reads the time at each event. */
 export const Events = (): JSX.Element => {
-  const ref = useRef<TimePicker>(null);
   const [log, setLog] = useState('');
-
-  useEffect(() => {
-    const picker = ref.current!;
-    const controller = new AbortController();
-
-    for (const name of ['input', 'change']) {
-      picker.addEventListener(
-        name,
-        ({ type }) => {
-          setLog(`${type}: ${picker.value.toString()}`);
-        },
-        { signal: controller.signal },
-      );
-    }
-
-    return () => controller.abort();
-  }, []);
+  const show = ({ type, currentTarget }: SyntheticEvent<TimePicker>) => {
+    setLog(`${type}: ${currentTarget.value.toString()}`);
+  };
 
   return (
     <>
-      <mx-time-picker ref={ref} {...NAMES} value="07:30" />
+      <mx-time-picker {...NAMES} value="07:30" onInput={show} onChange={show} />
       <output>{log}</output>
     </>
   );

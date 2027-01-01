@@ -532,6 +532,8 @@ describe('The keyboard (T8)', () => {
     'should go through the hour, the minute, the period and the switch with Tab in %s',
     async (mode) => {
       const picker = await createPicker({ ...ENGLISH, value: '19:30', mode });
+      const next = document.createElement('button');
+      picker.after(next);
       picker.focus();
       const stops = [readFocus(picker)];
 
@@ -543,7 +545,8 @@ describe('The keyboard (T8)', () => {
 
       expect(stops).toEqual(['hour', 'minute', 'radio', 'switch']);
       await userEvent.keyboard(TAB);
-      expect(readFocus(picker)).toBeUndefined();
+      expect(document.activeElement).toBe(next);
+      next.remove();
     },
   );
 

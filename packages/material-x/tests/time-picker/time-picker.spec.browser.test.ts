@@ -17,6 +17,7 @@ import {
   settleAnimations,
   srgb,
 } from '../browser.ts';
+import { TAB } from '../focus-indicator.ts';
 import {
   createPicker,
   getHour,
@@ -422,9 +423,8 @@ describe('mx-time-picker periods (T13)', () => {
       'period-selector.selected.label-text.color',
     ]);
     const picker = await createPicker(H12);
-    getRadios(picker)[0]!.focus();
-    // A key makes the focus visible, and leaves it where it is.
-    await userEvent.keyboard('{Shift}');
+    getMinute(picker).focus();
+    await userEvent.keyboard(TAB);
     await nextFrame();
     const style = getComputedStyle(getChoices(picker)[0]);
 
