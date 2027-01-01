@@ -1,0 +1,34 @@
+
+import {bundle,engines,setZoom,WT} from './lib.mjs';
+const code=await bundle("import '"+WT+"/packages/material-x/date-picker/modal-date-picker.js';");
+const TRACK='.months{container-type:normal!important}.months .track{inline-size:calc((var(--_rows) - 1) * var(--_month-distance) + 100%)!important}.month{inline-size:calc(100% - (var(--_rows) - 1) * var(--_month-distance))!important}';
+const names=(css)=>css.replaceAll('--_rows','--mx-agj').replaceAll('--_month-distance','--mx-agi');
+const all={'as it is':'','no container units':names(TRACK)};const forms0=Object.fromEntries(Object.entries(all).filter(([k])=>!process.argv[4]||k===process.argv[4]));
+const wait=(t)=>new Promise(r=>setTimeout(r,t));
+const read=()=>{const s=document.querySelector('mx-modal-date-picker').shadowRoot,sc=s.querySelector('.months'),b=sc.getBoundingClientRect(),m=s.querySelector('.month:not([inert])'),c=m.getBoundingClientRect();
+ const rtl=getComputedStyle(sc).direction==='rtl';const off=Math.round((rtl?b.right-c.right:c.left-b.left)*10)/10,wide=Math.round((c.width-b.width)*10)/10;
+ return s.querySelector('.month-label').textContent.slice(0,3)+(Math.abs(off)>=1?' off '+off:'')+(Math.abs(wide)>=1?' wider by '+wide:'');};
+const acts={
+ 'nothing':()=>{},
+ 'an ancestor from block to grid':()=>{w.style.display='grid';},
+ 'an ancestor from block to contents':()=>{w.style.display='contents';},
+ 'an ancestor to flex and back, two frames apart':async()=>{w.style.display='flex';await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));w.style.display='';},
+ 'the host from contents to block':()=>{w.firstElementChild.style.display='block';},
+ 'hidden and shown in one task, with a read of the layout':()=>{const h=w.firstElementChild;h.style.display='none';void h.offsetHeight;void document.body.offsetHeight;h.style.display='';void document.body.offsetHeight;},
+ 'the ancestor hidden and shown in one task, with a read of the layout':()=>{w.style.display='none';void document.body.offsetHeight;w.style.display='';void document.body.offsetHeight;},
+ 'content-visibility: hidden for 300ms':async()=>{w.style.contentVisibility='hidden';await new Promise(r=>setTimeout(r,300));w.style.contentVisibility='';},
+ 'dir turned on an ancestor':()=>{w.dir=getComputedStyle(w).direction==='rtl'?'ltr':'rtl';},
+ 'dir turned on the host':()=>{const h=w.firstElementChild;h.dir=getComputedStyle(w).direction==='rtl'?'ltr':'rtl';},
+ 'CSS zoom 1.25':()=>{w.style.zoom=1.25;},
+ 'page zoom 0.8':0.8,'page zoom 1.1':1.1,'page zoom 1.25':1.25,'page zoom 1.5':1.5};
+const only=process.argv[2]?.split(',')??Object.keys(engines);const tries=+(process.argv[3]??2);
+console.log('The picker of the built package at d0b64e3ec, opened at August 2025. At rest it should stay Aug, and during next it should end at Sep. Read 1.2s after the act, '+tries+' tries for ltr and for rtl.');
+for(const name of only){const b=await engines[name].launch();console.log('## '+name+' '+b.version());
+ const cx=await b.newContext({viewport:{width:1000,height:1300}});
+ for(const [form,css] of [[process.argv[4]??'as it is','']]){console.log('# '+form);for(const start of ['at rest','during next'])for(const [act,fn] of Object.entries(acts)){if(typeof fn==='number'&&name!=='webkit')continue;const out=await Promise.all(['ltr','rtl'].flatMap(dir=>Array.from({length:tries},async()=>{
+  const p=await cx.newPage();await p.setContent('<!doctype html><html dir='+dir+'><main id=w><mx-modal-date-picker lang="en-US" value="2025-08-17"></mx-modal-date-picker></main>');await p.addScriptTag({content:code});
+  await p.evaluate((css)=>{const h=document.querySelector('mx-modal-date-picker');if(css){const s=new CSSStyleSheet();s.replaceSync(css);h.shadowRoot.adoptedStyleSheets.push(s);}h.showModal();},css);await wait(700);
+  if(start==='during next')await p.evaluate(()=>{document.querySelector('mx-modal-date-picker').shadowRoot.querySelector('.next').click();return new Promise(r=>setTimeout(r,60));});
+  if(typeof fn==='number')await setZoom(p,fn);else await p.evaluate(fn);await wait(1200);const r=await p.evaluate(read);await p.close();return r;})));
+  const want=start==='at rest'?'Aug':'Sep';console.log((out.every(o=>o===want)?'ok  ':'BAD ')+start+' | '+act+': '+out.join(', '));}}
+ await b.close();}

@@ -1,0 +1,18 @@
+import { it, expect } from 'vitest';
+import { nextFrame } from '../browser.ts';
+import { createPicker, part, open, finish, nativeButton } from './modal-date-picker.fixtures.ts';
+it('closed', async () => {
+  const out: string[] = [];
+  addEventListener('error', (e) => { out.push('error ' + e.message); e.preventDefault(); });
+  const p = await createPicker(); const s = part(p, '.months');
+  const ro = new ResizeObserver(() => out.push('ro ' + s.clientWidth + 'x' + s.clientHeight + ' open ' + p.dialog.open)); ro.observe(s);
+  const f = async (n = 4) => { for (let i = 0; i < n; i += 1) await nextFrame(); };
+  await f(); out.push('-- closed done; layer ' + getComputedStyle(p.layer).display + ' dialog ' + getComputedStyle(p.dialog).display);
+  const parent = p.host.parentNode!; p.host.remove(); await f(1); parent.append(p.host); await f(); out.push('-- moved closed');
+  await open(p); await f(); out.push('-- opened');
+  part(p, '.year-button').click(); await f(); out.push('-- years');
+  part(p, '.year-button').click(); await f(); out.push('-- calendar');
+  nativeButton(p, '.switch').click(); await f(); out.push('-- input');
+  p.host.close(); await f(40); out.push('-- closed');
+  expect(0, 'PROBE ' + out.join('\n')).toBe(1);
+});

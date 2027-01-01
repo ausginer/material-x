@@ -1,0 +1,548 @@
+Months a fixed 360px apart, and a scroll that has stood still for 100ms and goes on to its month. 2026-12-28, over d667c5075.
+The form is ../probes/repair-3/form.patch.txt. Each case opens a picker with 2025-08-17, acts, and reads each frame for 1.8 to 3s.
+A case is bad when the calendar ends on another month than the act allows, off its place or with the class "free", or when a frame shows no month or one outside July to December 2025.
+"n/m" is the bad tries of all tries. A case in 'turn' changes the window right after the act, and the number is the frames in between.
+
+# The form, by ../probes/repair-3/form.browser.test.ts.txt
+chromium 184 cases, 0 bad. firefox 124 cases, 0 bad. webkit 124 cases, 0 bad. A finger is sent in Chromium alone.
+## chromium
+width 320px ltr open :: 0/1
+width 320px ltr next :: 0/1
+width 320px ltr next x3 :: 0/1
+width 320px ltr wheel 0.8 :: 0/1
+width 320px rtl open :: 0/1
+width 320px rtl next :: 0/1
+width 320px rtl next x3 :: 0/1
+width 320px rtl wheel 0.8 :: 0/1
+width 320.4px ltr open :: 0/1
+width 320.4px ltr next :: 0/1
+width 320.4px ltr next x3 :: 0/1
+width 320.4px ltr wheel 0.8 :: 0/1
+width 320.4px rtl open :: 0/1
+width 320.4px rtl next :: 0/1
+width 320.4px rtl next x3 :: 0/1
+width 320.4px rtl wheel 0.8 :: 0/1
+width 341.5px ltr open :: 0/1
+width 341.5px ltr next :: 0/1
+width 341.5px ltr next x3 :: 0/1
+width 341.5px ltr wheel 0.8 :: 0/1
+width 341.5px rtl open :: 0/1
+width 341.5px rtl next :: 0/1
+width 341.5px rtl next x3 :: 0/1
+width 341.5px rtl wheel 0.8 :: 0/1
+width 300.75px ltr open :: 0/1
+width 300.75px ltr next :: 0/1
+width 300.75px ltr next x3 :: 0/1
+width 300.75px ltr wheel 0.8 :: 0/1
+width 300.75px rtl open :: 0/1
+width 300.75px rtl next :: 0/1
+width 300.75px rtl next x3 :: 0/1
+width 300.75px rtl wheel 0.8 :: 0/1
+width 307.2px ltr open :: 0/1
+width 307.2px ltr next :: 0/1
+width 307.2px ltr next x3 :: 0/1
+width 307.2px ltr wheel 0.8 :: 0/1
+width 307.2px rtl open :: 0/1
+width 307.2px rtl next :: 0/1
+width 307.2px rtl next x3 :: 0/1
+width 307.2px rtl wheel 0.8 :: 0/1
+turn on its side ltr at rest :: 0/3
+turn on its side ltr next :: 0/3
+turn on its side ltr next x3 :: 0/3
+turn on its side ltr wheel 0.8, 1 :: 0/3
+turn on its side ltr wheel 0.8, 5 :: 0/3
+turn on its side ltr wheel 0.8, 12 :: 0/3
+turn on its side ltr finger off at 0.6, 1 :: 0/3
+turn on its side ltr fling at 0.35, 1 :: 0/3
+turn on its side ltr finger off at 0.6, 5 :: 0/3
+turn on its side ltr fling at 0.35, 5 :: 0/3
+turn on its side ltr finger stays at 0.6 :: 0/3
+turn on its side ltr next, then a finger that rests :: 0/3
+turn upright ltr at rest :: 0/3
+turn upright ltr next :: 0/3
+turn upright ltr next x3 :: 0/3
+turn upright ltr wheel 0.8, 1 :: 0/3
+turn upright ltr wheel 0.8, 5 :: 0/3
+turn upright ltr wheel 0.8, 12 :: 0/3
+turn upright ltr finger off at 0.6, 1 :: 0/3
+turn upright ltr fling at 0.35, 1 :: 0/3
+turn upright ltr finger off at 0.6, 5 :: 0/3
+turn upright ltr fling at 0.35, 5 :: 0/3
+turn upright ltr finger stays at 0.6 :: 0/3
+turn upright ltr next, then a finger that rests :: 0/3
+turn lower ltr at rest :: 0/3
+turn lower ltr next :: 0/3
+turn lower ltr next x3 :: 0/3
+turn lower ltr wheel 0.8, 1 :: 0/3
+turn lower ltr wheel 0.8, 5 :: 0/3
+turn lower ltr wheel 0.8, 12 :: 0/3
+turn lower ltr finger off at 0.6, 1 :: 0/3
+turn lower ltr fling at 0.35, 1 :: 0/3
+turn lower ltr finger off at 0.6, 5 :: 0/3
+turn lower ltr fling at 0.35, 5 :: 0/3
+turn lower ltr finger stays at 0.6 :: 0/3
+turn lower ltr next, then a finger that rests :: 0/3
+turn narrower ltr at rest :: 0/3
+turn narrower ltr next :: 0/3
+turn narrower ltr next x3 :: 0/3
+turn narrower ltr wheel 0.8, 1 :: 0/3
+turn narrower ltr wheel 0.8, 5 :: 0/3
+turn narrower ltr wheel 0.8, 12 :: 0/3
+turn narrower ltr finger off at 0.6, 1 :: 0/3
+turn narrower ltr fling at 0.35, 1 :: 0/3
+turn narrower ltr finger off at 0.6, 5 :: 0/3
+turn narrower ltr fling at 0.35, 5 :: 0/3
+turn narrower ltr finger stays at 0.6 :: 0/3
+turn narrower ltr next, then a finger that rests :: 0/3
+turn wider ltr at rest :: 0/3
+turn wider ltr next :: 0/3
+turn wider ltr next x3 :: 0/3
+turn wider ltr wheel 0.8, 1 :: 0/3
+turn wider ltr wheel 0.8, 5 :: 0/3
+turn wider ltr wheel 0.8, 12 :: 0/3
+turn wider ltr finger off at 0.6, 1 :: 0/3
+turn wider ltr fling at 0.35, 1 :: 0/3
+turn wider ltr finger off at 0.6, 5 :: 0/3
+turn wider ltr fling at 0.35, 5 :: 0/3
+turn wider ltr finger stays at 0.6 :: 0/3
+turn wider ltr next, then a finger that rests :: 0/3
+turn on its side rtl at rest :: 0/3
+turn on its side rtl next :: 0/3
+turn on its side rtl next x3 :: 0/3
+turn on its side rtl wheel 0.8, 1 :: 0/3
+turn on its side rtl wheel 0.8, 5 :: 0/3
+turn on its side rtl wheel 0.8, 12 :: 0/3
+turn on its side rtl finger off at 0.6, 1 :: 0/3
+turn on its side rtl fling at 0.35, 1 :: 0/3
+turn on its side rtl finger off at 0.6, 5 :: 0/3
+turn on its side rtl fling at 0.35, 5 :: 0/3
+turn on its side rtl finger stays at 0.6 :: 0/3
+turn on its side rtl next, then a finger that rests :: 0/3
+turn upright rtl at rest :: 0/3
+turn upright rtl next :: 0/3
+turn upright rtl next x3 :: 0/3
+turn upright rtl wheel 0.8, 1 :: 0/3
+turn upright rtl wheel 0.8, 5 :: 0/3
+turn upright rtl wheel 0.8, 12 :: 0/3
+turn upright rtl finger off at 0.6, 1 :: 0/3
+turn upright rtl fling at 0.35, 1 :: 0/3
+turn upright rtl finger off at 0.6, 5 :: 0/3
+turn upright rtl fling at 0.35, 5 :: 0/3
+turn upright rtl finger stays at 0.6 :: 0/3
+turn upright rtl next, then a finger that rests :: 0/3
+turn lower rtl at rest :: 0/3
+turn lower rtl next :: 0/3
+turn lower rtl next x3 :: 0/3
+turn lower rtl wheel 0.8, 1 :: 0/3
+turn lower rtl wheel 0.8, 5 :: 0/3
+turn lower rtl wheel 0.8, 12 :: 0/3
+turn lower rtl finger off at 0.6, 1 :: 0/3
+turn lower rtl fling at 0.35, 1 :: 0/3
+turn lower rtl finger off at 0.6, 5 :: 0/3
+turn lower rtl fling at 0.35, 5 :: 0/3
+turn lower rtl finger stays at 0.6 :: 0/3
+turn lower rtl next, then a finger that rests :: 0/3
+turn narrower rtl at rest :: 0/3
+turn narrower rtl next :: 0/3
+turn narrower rtl next x3 :: 0/3
+turn narrower rtl wheel 0.8, 1 :: 0/3
+turn narrower rtl wheel 0.8, 5 :: 0/3
+turn narrower rtl wheel 0.8, 12 :: 0/3
+turn narrower rtl finger off at 0.6, 1 :: 0/3
+turn narrower rtl fling at 0.35, 1 :: 0/3
+turn narrower rtl finger off at 0.6, 5 :: 0/3
+turn narrower rtl fling at 0.35, 5 :: 0/3
+turn narrower rtl finger stays at 0.6 :: 0/3
+turn narrower rtl next, then a finger that rests :: 0/3
+turn wider rtl at rest :: 0/3
+turn wider rtl next :: 0/3
+turn wider rtl next x3 :: 0/3
+turn wider rtl wheel 0.8, 1 :: 0/3
+turn wider rtl wheel 0.8, 5 :: 0/3
+turn wider rtl wheel 0.8, 12 :: 0/3
+turn wider rtl finger off at 0.6, 1 :: 0/3
+turn wider rtl fling at 0.35, 1 :: 0/3
+turn wider rtl finger off at 0.6, 5 :: 0/3
+turn wider rtl fling at 0.35, 5 :: 0/3
+turn wider rtl finger stays at 0.6 :: 0/3
+turn wider rtl next, then a finger that rests :: 0/3
+wheel down PHONE ltr 0ms after next :: 0/4
+wheel down PHONE ltr 50ms after next :: 0/4
+wheel down PHONE ltr 100ms after next :: 0/4
+wheel down PHONE ltr 200ms after next :: 0/4
+wheel across PHONE ltr 0ms after next :: 0/4
+wheel across PHONE ltr 100ms after next :: 0/4
+wheel down LOW ltr 0ms after next :: 0/4
+wheel down LOW ltr 50ms after next :: 0/4
+wheel down LOW ltr 100ms after next :: 0/4
+wheel down LOW ltr 200ms after next :: 0/4
+wheel across LOW ltr 0ms after next :: 0/4
+wheel across LOW ltr 100ms after next :: 0/4
+wheel down PHONE rtl 0ms after next :: 0/4
+wheel down PHONE rtl 50ms after next :: 0/4
+wheel down PHONE rtl 100ms after next :: 0/4
+wheel down PHONE rtl 200ms after next :: 0/4
+wheel across PHONE rtl 0ms after next :: 0/4
+wheel across PHONE rtl 100ms after next :: 0/4
+wheel down LOW rtl 0ms after next :: 0/4
+wheel down LOW rtl 50ms after next :: 0/4
+wheel down LOW rtl 100ms after next :: 0/4
+wheel down LOW rtl 200ms after next :: 0/4
+wheel across LOW rtl 0ms after next :: 0/4
+wheel across LOW rtl 100ms after next :: 0/4
+## firefox
+width 320px ltr open :: 0/1
+width 320px ltr next :: 0/1
+width 320px ltr next x3 :: 0/1
+width 320px ltr wheel 0.8 :: 0/1
+width 320px rtl open :: 0/1
+width 320px rtl next :: 0/1
+width 320px rtl next x3 :: 0/1
+width 320px rtl wheel 0.8 :: 0/1
+width 320.4px ltr open :: 0/1
+width 320.4px ltr next :: 0/1
+width 320.4px ltr next x3 :: 0/1
+width 320.4px ltr wheel 0.8 :: 0/1
+width 320.4px rtl open :: 0/1
+width 320.4px rtl next :: 0/1
+width 320.4px rtl next x3 :: 0/1
+width 320.4px rtl wheel 0.8 :: 0/1
+width 341.5px ltr open :: 0/1
+width 341.5px ltr next :: 0/1
+width 341.5px ltr next x3 :: 0/1
+width 341.5px ltr wheel 0.8 :: 0/1
+width 341.5px rtl open :: 0/1
+width 341.5px rtl next :: 0/1
+width 341.5px rtl next x3 :: 0/1
+width 341.5px rtl wheel 0.8 :: 0/1
+width 300.75px ltr open :: 0/1
+width 300.75px ltr next :: 0/1
+width 300.75px ltr next x3 :: 0/1
+width 300.75px ltr wheel 0.8 :: 0/1
+width 300.75px rtl open :: 0/1
+width 300.75px rtl next :: 0/1
+width 300.75px rtl next x3 :: 0/1
+width 300.75px rtl wheel 0.8 :: 0/1
+width 307.2px ltr open :: 0/1
+width 307.2px ltr next :: 0/1
+width 307.2px ltr next x3 :: 0/1
+width 307.2px ltr wheel 0.8 :: 0/1
+width 307.2px rtl open :: 0/1
+width 307.2px rtl next :: 0/1
+width 307.2px rtl next x3 :: 0/1
+width 307.2px rtl wheel 0.8 :: 0/1
+turn on its side ltr at rest :: 0/3
+turn on its side ltr next :: 0/3
+turn on its side ltr next x3 :: 0/3
+turn on its side ltr wheel 0.8, 1 :: 0/3
+turn on its side ltr wheel 0.8, 5 :: 0/3
+turn on its side ltr wheel 0.8, 12 :: 0/3
+turn upright ltr at rest :: 0/3
+turn upright ltr next :: 0/3
+turn upright ltr next x3 :: 0/3
+turn upright ltr wheel 0.8, 1 :: 0/3
+turn upright ltr wheel 0.8, 5 :: 0/3
+turn upright ltr wheel 0.8, 12 :: 0/3
+turn lower ltr at rest :: 0/3
+turn lower ltr next :: 0/3
+turn lower ltr next x3 :: 0/3
+turn lower ltr wheel 0.8, 1 :: 0/3
+turn lower ltr wheel 0.8, 5 :: 0/3
+turn lower ltr wheel 0.8, 12 :: 0/3
+turn narrower ltr at rest :: 0/3
+turn narrower ltr next :: 0/3
+turn narrower ltr next x3 :: 0/3
+turn narrower ltr wheel 0.8, 1 :: 0/3
+turn narrower ltr wheel 0.8, 5 :: 0/3
+turn narrower ltr wheel 0.8, 12 :: 0/3
+turn wider ltr at rest :: 0/3
+turn wider ltr next :: 0/3
+turn wider ltr next x3 :: 0/3
+turn wider ltr wheel 0.8, 1 :: 0/3
+turn wider ltr wheel 0.8, 5 :: 0/3
+turn wider ltr wheel 0.8, 12 :: 0/3
+turn on its side rtl at rest :: 0/3
+turn on its side rtl next :: 0/3
+turn on its side rtl next x3 :: 0/3
+turn on its side rtl wheel 0.8, 1 :: 0/3
+turn on its side rtl wheel 0.8, 5 :: 0/3
+turn on its side rtl wheel 0.8, 12 :: 0/3
+turn upright rtl at rest :: 0/3
+turn upright rtl next :: 0/3
+turn upright rtl next x3 :: 0/3
+turn upright rtl wheel 0.8, 1 :: 0/3
+turn upright rtl wheel 0.8, 5 :: 0/3
+turn upright rtl wheel 0.8, 12 :: 0/3
+turn lower rtl at rest :: 0/3
+turn lower rtl next :: 0/3
+turn lower rtl next x3 :: 0/3
+turn lower rtl wheel 0.8, 1 :: 0/3
+turn lower rtl wheel 0.8, 5 :: 0/3
+turn lower rtl wheel 0.8, 12 :: 0/3
+turn narrower rtl at rest :: 0/3
+turn narrower rtl next :: 0/3
+turn narrower rtl next x3 :: 0/3
+turn narrower rtl wheel 0.8, 1 :: 0/3
+turn narrower rtl wheel 0.8, 5 :: 0/3
+turn narrower rtl wheel 0.8, 12 :: 0/3
+turn wider rtl at rest :: 0/3
+turn wider rtl next :: 0/3
+turn wider rtl next x3 :: 0/3
+turn wider rtl wheel 0.8, 1 :: 0/3
+turn wider rtl wheel 0.8, 5 :: 0/3
+turn wider rtl wheel 0.8, 12 :: 0/3
+wheel down PHONE ltr 0ms after next :: 0/4
+wheel down PHONE ltr 50ms after next :: 0/4
+wheel down PHONE ltr 100ms after next :: 0/4
+wheel down PHONE ltr 200ms after next :: 0/4
+wheel across PHONE ltr 0ms after next :: 0/4
+wheel across PHONE ltr 100ms after next :: 0/4
+wheel down LOW ltr 0ms after next :: 0/4
+wheel down LOW ltr 50ms after next :: 0/4
+wheel down LOW ltr 100ms after next :: 0/4
+wheel down LOW ltr 200ms after next :: 0/4
+wheel across LOW ltr 0ms after next :: 0/4
+wheel across LOW ltr 100ms after next :: 0/4
+wheel down PHONE rtl 0ms after next :: 0/4
+wheel down PHONE rtl 50ms after next :: 0/4
+wheel down PHONE rtl 100ms after next :: 0/4
+wheel down PHONE rtl 200ms after next :: 0/4
+wheel across PHONE rtl 0ms after next :: 0/4
+wheel across PHONE rtl 100ms after next :: 0/4
+wheel down LOW rtl 0ms after next :: 0/4
+wheel down LOW rtl 50ms after next :: 0/4
+wheel down LOW rtl 100ms after next :: 0/4
+wheel down LOW rtl 200ms after next :: 0/4
+wheel across LOW rtl 0ms after next :: 0/4
+wheel across LOW rtl 100ms after next :: 0/4
+## webkit
+width 320px ltr open :: 0/1
+width 320px ltr next :: 0/1
+width 320px ltr next x3 :: 0/1
+width 320px ltr wheel 0.8 :: 0/1
+width 320px rtl open :: 0/1
+width 320px rtl next :: 0/1
+width 320px rtl next x3 :: 0/1
+width 320px rtl wheel 0.8 :: 0/1
+width 320.4px ltr open :: 0/1
+width 320.4px ltr next :: 0/1
+width 320.4px ltr next x3 :: 0/1
+width 320.4px ltr wheel 0.8 :: 0/1
+width 320.4px rtl open :: 0/1
+width 320.4px rtl next :: 0/1
+width 320.4px rtl next x3 :: 0/1
+width 320.4px rtl wheel 0.8 :: 0/1
+width 341.5px ltr open :: 0/1
+width 341.5px ltr next :: 0/1
+width 341.5px ltr next x3 :: 0/1
+width 341.5px ltr wheel 0.8 :: 0/1
+width 341.5px rtl open :: 0/1
+width 341.5px rtl next :: 0/1
+width 341.5px rtl next x3 :: 0/1
+width 341.5px rtl wheel 0.8 :: 0/1
+width 300.75px ltr open :: 0/1
+width 300.75px ltr next :: 0/1
+width 300.75px ltr next x3 :: 0/1
+width 300.75px ltr wheel 0.8 :: 0/1
+width 300.75px rtl open :: 0/1
+width 300.75px rtl next :: 0/1
+width 300.75px rtl next x3 :: 0/1
+width 300.75px rtl wheel 0.8 :: 0/1
+width 307.2px ltr open :: 0/1
+width 307.2px ltr next :: 0/1
+width 307.2px ltr next x3 :: 0/1
+width 307.2px ltr wheel 0.8 :: 0/1
+width 307.2px rtl open :: 0/1
+width 307.2px rtl next :: 0/1
+width 307.2px rtl next x3 :: 0/1
+width 307.2px rtl wheel 0.8 :: 0/1
+turn on its side ltr at rest :: 0/3
+turn on its side ltr next :: 0/3
+turn on its side ltr next x3 :: 0/3
+turn on its side ltr wheel 0.8, 1 :: 0/3
+turn on its side ltr wheel 0.8, 5 :: 0/3
+turn on its side ltr wheel 0.8, 12 :: 0/3
+turn upright ltr at rest :: 0/3
+turn upright ltr next :: 0/3
+turn upright ltr next x3 :: 0/3
+turn upright ltr wheel 0.8, 1 :: 0/3
+turn upright ltr wheel 0.8, 5 :: 0/3
+turn upright ltr wheel 0.8, 12 :: 0/3
+turn lower ltr at rest :: 0/3
+turn lower ltr next :: 0/3
+turn lower ltr next x3 :: 0/3
+turn lower ltr wheel 0.8, 1 :: 0/3
+turn lower ltr wheel 0.8, 5 :: 0/3
+turn lower ltr wheel 0.8, 12 :: 0/3
+turn narrower ltr at rest :: 0/3
+turn narrower ltr next :: 0/3
+turn narrower ltr next x3 :: 0/3
+turn narrower ltr wheel 0.8, 1 :: 0/3
+turn narrower ltr wheel 0.8, 5 :: 0/3
+turn narrower ltr wheel 0.8, 12 :: 0/3
+turn wider ltr at rest :: 0/3
+turn wider ltr next :: 0/3
+turn wider ltr next x3 :: 0/3
+turn wider ltr wheel 0.8, 1 :: 0/3
+turn wider ltr wheel 0.8, 5 :: 0/3
+turn wider ltr wheel 0.8, 12 :: 0/3
+turn on its side rtl at rest :: 0/3
+turn on its side rtl next :: 0/3
+turn on its side rtl next x3 :: 0/3
+turn on its side rtl wheel 0.8, 1 :: 0/3
+turn on its side rtl wheel 0.8, 5 :: 0/3
+turn on its side rtl wheel 0.8, 12 :: 0/3
+turn upright rtl at rest :: 0/3
+turn upright rtl next :: 0/3
+turn upright rtl next x3 :: 0/3
+turn upright rtl wheel 0.8, 1 :: 0/3
+turn upright rtl wheel 0.8, 5 :: 0/3
+turn upright rtl wheel 0.8, 12 :: 0/3
+turn lower rtl at rest :: 0/3
+turn lower rtl next :: 0/3
+turn lower rtl next x3 :: 0/3
+turn lower rtl wheel 0.8, 1 :: 0/3
+turn lower rtl wheel 0.8, 5 :: 0/3
+turn lower rtl wheel 0.8, 12 :: 0/3
+turn narrower rtl at rest :: 0/3
+turn narrower rtl next :: 0/3
+turn narrower rtl next x3 :: 0/3
+turn narrower rtl wheel 0.8, 1 :: 0/3
+turn narrower rtl wheel 0.8, 5 :: 0/3
+turn narrower rtl wheel 0.8, 12 :: 0/3
+turn wider rtl at rest :: 0/3
+turn wider rtl next :: 0/3
+turn wider rtl next x3 :: 0/3
+turn wider rtl wheel 0.8, 1 :: 0/3
+turn wider rtl wheel 0.8, 5 :: 0/3
+turn wider rtl wheel 0.8, 12 :: 0/3
+wheel down PHONE ltr 0ms after next :: 0/4
+wheel down PHONE ltr 50ms after next :: 0/4
+wheel down PHONE ltr 100ms after next :: 0/4
+wheel down PHONE ltr 200ms after next :: 0/4
+wheel across PHONE ltr 0ms after next :: 0/4
+wheel across PHONE ltr 100ms after next :: 0/4
+wheel down LOW ltr 0ms after next :: 0/4
+wheel down LOW ltr 50ms after next :: 0/4
+wheel down LOW ltr 100ms after next :: 0/4
+wheel down LOW ltr 200ms after next :: 0/4
+wheel across LOW ltr 0ms after next :: 0/4
+wheel across LOW ltr 100ms after next :: 0/4
+wheel down PHONE rtl 0ms after next :: 0/4
+wheel down PHONE rtl 50ms after next :: 0/4
+wheel down PHONE rtl 100ms after next :: 0/4
+wheel down PHONE rtl 200ms after next :: 0/4
+wheel across PHONE rtl 0ms after next :: 0/4
+wheel across PHONE rtl 100ms after next :: 0/4
+wheel down LOW rtl 0ms after next :: 0/4
+wheel down LOW rtl 50ms after next :: 0/4
+wheel down LOW rtl 100ms after next :: 0/4
+wheel down LOW rtl 200ms after next :: 0/4
+wheel across LOW rtl 0ms after next :: 0/4
+wheel across LOW rtl 100ms after next :: 0/4
+
+# The code of d667c5075, the same probe in Chromium, without the cases that only open, press next or hold the finger still at rest (the filter was "wheel|narrower|finger|fling")
+width 320.4px ltr wheel 0.8 :: 1/1 bad [["March 2052",-321,"view months","ends 104",["none","May 2033","none","…","January 2052","April 2052"]]]
+width 320.4px rtl wheel 0.8 :: 1/1 bad [["June 2054",320,"view months","ends 123",["none","April 2034","July 2034","…","April 2054","July 2054"]]]
+width 341.5px ltr wheel 0.8 :: 1/1 bad [["January 2002",341,"view months","ends 94",["March 2022","December 2021","September 2021","…","March 2002","December 2001"]]]
+width 341.5px rtl wheel 0.8 :: 1/1 bad [["January 2002",-342,"view months","ends 92",["March 2022","none","December 2021","…","March 2002","December 2001"]]]
+width 300.75px ltr wheel 0.8 :: 1/1 bad [["August 2025",-301,"view months","ends 1",["September 2025"]]]
+width 300.75px rtl wheel 0.8 :: 1/1 bad [["August 2025",301,"view months","ends 1",["September 2025"]]]
+width 307.2px ltr wheel 0.8 :: 1/1 bad [["September 2025",307,"view months","ends 1",["August 2025"]]]
+width 307.2px rtl wheel 0.8 :: 1/1 bad [["September 2025",-307,"view months","ends 1",["August 2025"]]]
+turn on its side ltr wheel 0.8, 1 :: 3/3 bad [["September 2025",0,"view months","ends 3",["none","October 2025+September 2025","September 2025"]],["September 2025",0,"view months","ends 3",["none","October 2025+September 2025","September 2025"]]]
+turn on its side ltr wheel 0.8, 5 :: 3/3 bad [["September 2025",0,"view months","ends 3",["none","October 2025+September 2025","September 2025"]],["September 2025",0,"view months","ends 3",["none","October 2025+September 2025","September 2025"]]]
+turn on its side ltr finger off at 0.6, 1 :: 3/3 bad [["September 2025",0,"view months","ends 3",["none","October 2025+September 2025","September 2025"]],["September 2025",0,"view months","ends 3",["none","October 2025+September 2025","September 2025"]]]
+turn on its side ltr fling at 0.35, 1 :: 3/3 bad [["August 2025",0,"view months","ends 3",["none","July 2025+August 2025","August 2025"]],["September 2034",0,"view months","ends 2",["none","August 2025+September 2025","August 2034+September 2034","September 2034"]]]
+turn on its side ltr finger off at 0.6, 5 :: 3/3 bad [["September 2034",0,"view months","ends 2",["none","October 2025+September 2025","August 2034+September 2034","September 2034"]],["September 2034",0,"view months","ends 2",["none","October 2025+September 2025","August 2034+September 2034","September 2034"]]]
+turn on its side ltr fling at 0.35, 5 :: 3/3 bad [["August 2025",0,"view months","ends 3",["none","July 2025+August 2025","August 2025"]],["August 2025",0,"view months","ends 3",["none","July 2025+August 2025","August 2025"]]]
+turn on its side ltr finger stays at 0.6 :: 3/3 bad [["October 2025",0,"view months","ends 2",["September 2025","October 2025+September 2025","October 2025"]],["October 2025",0,"view months","ends 2",["September 2025","October 2025+September 2025","October 2025"]]]
+turn upright ltr wheel 0.8, 1 :: 3/3 bad [["September 2025",0,"view months","ends 3",["none","September 2025","October 2025+September 2025","September 2025"]],["September 2025",0,"view months","ends 3",["none","October 2025+September 2025","September 2025"]]]
+turn upright ltr wheel 0.8, 5 :: 3/3 bad [["September 2025",0,"view months","ends 3",["none","October 2025+September 2025","September 2025"]],["September 2025",0,"view months","ends 3",["none","October 2025+September 2025","September 2025"]]]
+turn upright ltr finger off at 0.6, 1 :: 3/3 bad [["April 2017",0,"view months","ends 2",["none","October 2025+September 2025","April 2017+May 2017","April 2017"]],["September 2025",0,"view months","ends 3",["none","October 2025+September 2025","September 2025"]]]
+turn upright ltr fling at 0.35, 1 :: 3/3 bad [["August 2025",0,"view months","ends 3",["none","July 2025+August 2025","August 2025"]],["August 2025",0,"view months","ends 3",["none","July 2025+August 2025","August 2025"]]]
+turn upright ltr finger off at 0.6, 5 :: 3/3 bad [["September 2025",0,"view months","ends 3",["none","October 2025+September 2025","September 2025"]],["April 2017",0,"view months","ends 2",["none","October 2025+September 2025","April 2017+May 2017","April 2017"]]]
+turn upright ltr fling at 0.35, 5 :: 3/3 bad [["August 2025",0,"view months","ends 3",["none","July 2025+August 2025","August 2025"]],["August 2025",0,"view months","ends 3",["none","July 2025+August 2025","August 2025"]]]
+turn narrower ltr finger stays at 0.6 :: 3/3 bad [["October 2025",0,"view months","ends 2",["October 2025+September 2025","October 2025"]],["October 2025",0,"view months","ends 2",["October 2025+September 2025","October 2025"]]]
+turn wider ltr finger off at 0.6, 5 :: 1/3 bad [["September 2011",0,"view months","ends 2",["October 2025+September 2025","October 2011+September 2011","September 2011"]]]
+turn on its side rtl wheel 0.8, 1 :: 3/3 bad [["June 2011",0,"view months","ends 3",["none","October 2025+September 2025","April 2011+May 2011","June 2011"]],["June 2011",0,"view months","ends 3",["none","April 2011+May 2011","June 2011"]]]
+turn on its side rtl wheel 0.8, 5 :: 3/3 bad [["June 2011",0,"view months","ends 3",["none","October 2025+September 2025","April 2011+May 2011","June 2011"]],["June 2011",0,"view months","ends 3",["none","April 2011+May 2011","June 2011"]]]
+turn on its side rtl finger off at 0.6, 1 :: 3/3 bad [["June 2011",0,"view months","ends 3",["none","October 2025+September 2025","April 2011+May 2011","May 2011+June 2011","June 2011"]],["June 2011",0,"view months","ends 3",["none","April 2011+May 2011","May 2011+June 2011","June 2011"]]]
+turn on its side rtl fling at 0.35, 1 :: 3/3 bad [["February 2011",0,"view months","ends 3",["none","April 2011+March 2011","February 2011"]],["February 2011",0,"view months","ends 3",["none","August 2025","April 2011+March 2011","February 2011"]]]
+turn on its side rtl finger off at 0.6, 5 :: 3/3 bad [["June 2011",0,"view months","ends 3",["none","October 2025+September 2025","April 2011+May 2011","June 2011"]],["June 2011",0,"view months","ends 3",["none","April 2011+May 2011","June 2011"]]]
+turn on its side rtl fling at 0.35, 5 :: 3/3 bad [["May 2011",0,"view months","ends 3",["none","July 2025+August 2025","April 2011+March 2011","May 2011"]],["May 2011",0,"view months","ends 3",["none","April 2011+March 2011","May 2011"]]]
+turn upright rtl wheel 0.8, 1 :: 3/3 bad [["March 2039",0,"view months","ends 3",["none","September 2025","January 2039+February 2039","March 2039"]],["March 2039",0,"view months","ends 3",["none","January 2039+February 2039","March 2039"]]]
+turn upright rtl wheel 0.8, 5 :: 3/3 bad [["March 2039",0,"view months","ends 3",["none","January 2039+February 2039","March 2039"]],["March 2039",0,"view months","ends 3",["none","January 2039+February 2039","March 2039"]]]
+turn upright rtl finger off at 0.6, 1 :: 3/3 bad [["March 2039",0,"view months","ends 3",["none","January 2039+February 2039","February 2039+March 2039","March 2039"]],["September 2030",0,"view months","ends 2",["none","October 2025+September 2025","August 2030+September 2030","September 2030","October 2030+September 2030","September 2030"]]]
+turn upright rtl fling at 0.35, 1 :: 3/3 bad [["November 2038",0,"view months","ends 3",["none","January 2039+December 2038","November 2038"]],["November 2038",0,"view months","ends 3",["none","January 2039+December 2038","November 2038"]]]
+turn upright rtl finger off at 0.6, 5 :: 3/3 bad [["March 2039",0,"view months","ends 3",["none","January 2039+February 2039","March 2039"]],["September 2030",0,"view months","ends 2",["none","October 2025+September 2025","October 2030+September 2030","September 2030"]]]
+turn upright rtl fling at 0.35, 5 :: 3/3 bad [["February 2039",0,"view months","ends 3",["none","January 2039+December 2038","February 2039"]],["February 2039",0,"view months","ends 3",["none","January 2039+December 2038","February 2039"]]]
+turn upright rtl finger stays at 0.6 :: 3/3 bad [["October 2025",0,"view months","ends 2",["October 2025+September 2025","October 2025"]],["October 2025",0,"view months","ends 2",["October 2025+September 2025","October 2025"]]]
+turn narrower rtl wheel 0.8, 1 :: 3/3 bad [["September 2000",0,"view months","ends 2",["July 2000+August 2000","September 2000"]],["September 2000",0,"view months","ends 2",["July 2000+August 2000","September 2000"]]]
+turn narrower rtl wheel 0.8, 5 :: 3/3 bad [["September 2000",0,"view months","ends 2",["July 2000+August 2000","September 2000"]],["September 2000",0,"view months","ends 2",["July 2000+August 2000","September 2000"]]]
+turn narrower rtl wheel 0.8, 12 :: 1/3 bad [["ok","September 2025",["September 2025"]],["September 2000",0,"view months","ends 3",["July 2000+August 2000","September 2000"]]]
+turn narrower rtl finger off at 0.6, 1 :: 2/3 bad [["September 2000",0,"view months","ends 3",["July 2000+August 2000","August 2000+September 2000","September 2000"]],["April 2016",0,"view months","ends 2",["October 2025+September 2025","April 2016+March 2016","April 2016","April 2016+May 2016","April 2016"]]]
+turn narrower rtl finger off at 0.6, 5 :: 3/3 bad [["September 2000",0,"view months","ends 3",["July 2000+August 2000","September 2000"]],["April 2016",0,"view months","ends 2",["October 2025+September 2025","April 2016+March 2016","April 2016","April 2016+May 2016","April 2016"]]]
+turn narrower rtl fling at 0.35, 5 :: 3/3 bad [["May 2000",0,"view months","ends 3",["July 2000+June 2000","May 2000"]],["May 2000",0,"view months","ends 3",["July 2000+June 2000","May 2000"]]]
+turn wider rtl wheel 0.8, 1 :: 3/3 bad [["December 2047",0,"view months","ends 2",["January 2048+December 2047","January 2048+February 2048","December 2047"]],["December 2047",0,"view months","ends 2",["September 2025","January 2048+December 2047","January 2048+February 2048","December 2047"]]]
+turn wider rtl wheel 0.8, 5 :: 3/3 bad [["December 2047",0,"view months","ends 2",["January 2048+December 2047","December 2047"]],["December 2047",0,"view months","ends 2",["January 2048+December 2047","December 2047"]]]
+turn wider rtl finger off at 0.6, 1 :: 2/3 bad [["December 2047",0,"view months","ends 3",["January 2048+December 2047","January 2048","January 2048+February 2048","December 2047"]],["January 2034",0,"view months","ends 2",["October 2025+September 2025","January 2034+February 2034","January 2034"]]]
+turn wider rtl finger off at 0.6, 5 :: 3/3 bad [["December 2047",0,"view months","ends 3",["January 2048+December 2047","January 2048+February 2048","December 2047"]],["December 2047",0,"view months","ends 3",["January 2048+December 2047","January 2048+February 2048","December 2047"]]]
+turn wider rtl fling at 0.35, 5 :: 3/3 bad [["November 2047",0,"view months","ends 3",["November 2047+December 2047","November 2047"]],["November 2047",0,"view months","ends 3",["November 2047+December 2047","November 2047"]]]
+turn wider rtl finger stays at 0.6 :: 3/3 bad [["October 2025",0,"view months","ends 2",["October 2025+September 2025","October 2025"]],["October 2025",0,"view months","ends 2",["October 2025+September 2025","October 2025"]]]
+wheel down PHONE ltr 0ms after next :: 4/4 bad [["September 2025",358,"view months free","ends 0",["August 2025+September 2025"]],["September 2025",348,"view months free","ends 0",["August 2025+September 2025"]]]
+wheel down PHONE ltr 50ms after next :: 4/4 bad [["September 2025",325,"view months free","ends 0",["August 2025+September 2025"]],["September 2025",272,"view months free","ends 0",["August 2025+September 2025"]]]
+wheel down PHONE ltr 100ms after next :: 4/4 bad [["September 2025",139,"view months free","ends 0",["August 2025+September 2025"]],["September 2025",139,"view months free","ends 0",["August 2025+September 2025"]]]
+wheel down PHONE ltr 200ms after next :: 4/4 bad [["September 2025",16,"view months free","ends 0",["August 2025+September 2025"]],["September 2025",23,"view months free","ends 0",["August 2025+September 2025"]]]
+wheel down LOW ltr 0ms after next :: 4/4 bad [["September 2025",336,"view months free","ends 0",["August 2025"]],["September 2025",334,"view months free","ends 0",["August 2025+September 2025"]]]
+wheel down LOW ltr 50ms after next :: 4/4 bad [["September 2025",300,"view months free","ends 0",["August 2025+September 2025"]],["September 2025",300,"view months free","ends 0",["August 2025+September 2025"]]]
+wheel down LOW ltr 100ms after next :: 4/4 bad [["September 2025",121,"view months free","ends 0",["August 2025+September 2025"]],["September 2025",121,"view months free","ends 0",["August 2025+September 2025"]]]
+wheel down LOW ltr 200ms after next :: 4/4 bad [["September 2025",18,"view months free","ends 0",["August 2025+September 2025"]],["September 2025",18,"view months free","ends 0",["August 2025+September 2025"]]]
+wheel down PHONE rtl 0ms after next :: 4/4 bad [["September 2025",-358,"view months free","ends 0",["August 2025+September 2025"]],["September 2025",-348,"view months free","ends 0",["August 2025+September 2025"]]]
+wheel down PHONE rtl 50ms after next :: 4/4 bad [["September 2025",-57,"view months free","ends 0",["August 2025+September 2025"]],["September 2025",-325,"view months free","ends 0",["August 2025+September 2025"]]]
+wheel down PHONE rtl 100ms after next :: 4/4 bad [["September 2025",-43,"view months free","ends 0",["August 2025+September 2025"]],["September 2025",-77,"view months free","ends 0",["August 2025+September 2025"]]]
+wheel down PHONE rtl 200ms after next :: 4/4 bad [["September 2025",-16,"view months free","ends 0",["August 2025+September 2025"]],["September 2025",-10,"view months free","ends 0",["August 2025+September 2025"]]]
+wheel down LOW rtl 0ms after next :: 4/4 bad [["September 2025",-334,"view months free","ends 0",["August 2025+September 2025"]],["September 2025",-334,"view months free","ends 0",["August 2025+September 2025"]]]
+wheel down LOW rtl 50ms after next :: 4/4 bad [["September 2025",-49,"view months free","ends 0",["August 2025+September 2025"]],["September 2025",-121,"view months free","ends 0",["August 2025+September 2025"]]]
+wheel down LOW rtl 100ms after next :: 4/4 bad [["September 2025",-49,"view months free","ends 0",["August 2025+September 2025"]],["September 2025",-49,"view months free","ends 0",["August 2025+September 2025"]]]
+wheel down LOW rtl 200ms after next :: 4/4 bad [["September 2025",-2,"view months free","ends 0",["August 2025+September 2025"]],["September 2025",-4,"view months free","ends 0",["August 2025+September 2025"]]]
+
+# Dates far from the start of 1900, by ../probes/repair-3/far-dates.browser.test.ts.txt: opened, then next
+The form: chromium 18 cases, 0 bad, firefox 18 cases, 0 bad, webkit 18 cases, 0 bad.
+d667c5075 in chromium: 18 cases, 8 bad
+far 2060-06-15 319.9167px ltr :: 1/1 bad [["June 2060",-319,"July 2060"],["July 2060"],["July 2060",-320,"August 2060"],["July 2060","July 2060+August 2060","August 2060"]]
+far 2060-06-15 319.9167px rtl :: 1/1 bad [["June 2060",320,"July 2060"],["July 2060"],["July 2060",320,"August 2060"],["July 2060","July 2060+August 2060","August 2060"]]
+far 2060-06-15 341.5px ltr :: 1/1 bad [["July 2056",0,"July 2056"],["January 2060","October 2059","July 2059","…","October 2056","July 2056"],["March 2050",0,"March 2050"],["none","September 2056","June 2056","…","June 2050","March 2050"]]
+far 2060-06-15 341.5px rtl :: 1/1 bad [["July 2054",0,"July 2054"],["January 2060","October 2059","July 2059","…","October 2054","July 2054"],["June 2050",0,"June 2050"],["none","September 2054","June 2054","…","September 2050","June 2050"]]
+far 2099-11-15 319.9167px ltr :: 1/1 bad [["November 2099",-320,"December 2099"],["December 2099"],["December 2099",-320,"January 2100"],["December 2099","January 2100+December 2099","January 2100"]]
+far 2099-11-15 319.9167px rtl :: 1/1 bad [["November 2099",320,"December 2099"],["December 2099"],["December 2099",320,"January 2100"],["December 2099","January 2100+December 2099","January 2100"]]
+far 2099-11-15 341.5px ltr :: 1/1 bad [["March 2095",0,"March 2095"],["June 2099","March 2099","December 2098","…","June 2095","March 2095"],["May 2092",0,"May 2092"],["none","May 2095","February 2095","…","August 2092","May 2092"]]
+far 2099-11-15 341.5px rtl :: 1/1 bad [["September 2096",0,"September 2096"],["June 2099","March 2099","December 2098","…","December 2096","September 2096"],["August 2094",0,"August 2094"],["none","November 2096","August 2096","…","November 2094","August 2094"]]
+
+# A dialog of 500 and of 256px, opened, then next, in both directions
+chromium 4 cases, 0 bad, firefox 4 cases, 0 bad, webkit 4 cases, 0 bad.
+
+# Parts of the form taken out, in Chromium, the cases "wheel down PHONE"
+## The fixed distance alone, with scrollend and with every wheel as the user's
+wheel down PHONE ltr 0ms after next :: 4/4 bad [["September 2025",348,"view months free","ends 0",["August 2025+September 2025"]],["September 2025",272,"view months free","ends 0",["August 2025+September 2025"]]]
+wheel down PHONE ltr 50ms after next :: 4/4 bad [["September 2025",272,"view months free","ends 0",["August 2025+September 2025"]],["September 2025",272,"view months free","ends 0",["August 2025+September 2025"]]]
+wheel down PHONE ltr 100ms after next :: 4/4 bad [["September 2025",102,"view months free","ends 0",["August 2025+September 2025"]],["September 2025",139,"view months free","ends 0",["August 2025+September 2025"]]]
+wheel down PHONE ltr 200ms after next :: 4/4 bad [["September 2025",10,"view months free","ends 0",["August 2025+September 2025"]],["September 2025",23,"view months free","ends 0",["August 2025+September 2025"]]]
+wheel down PHONE rtl 0ms after next :: 4/4 bad [["September 2025",-360,"view months free","ends 0",["August 2025"]],["September 2025",-360,"view months free","ends 0",["August 2025"]]]
+wheel down PHONE rtl 50ms after next :: 4/4 bad [["September 2025",-272,"view months free","ends 0",["August 2025+September 2025"]],["September 2025",-325,"view months free","ends 0",["August 2025+September 2025"]]]
+wheel down PHONE rtl 100ms after next :: 4/4 bad [["September 2025",-77,"view months free","ends 0",["August 2025+September 2025"]],["September 2025",-139,"view months free","ends 0",["August 2025+September 2025"]]]
+wheel down PHONE rtl 200ms after next :: 4/4 bad [["September 2025",-6,"view months free","ends 0",["August 2025+September 2025"]],["September 2025",-6,"view months free","ends 0",["August 2025+September 2025"]]]
+## With scrollend in place of the time of standing still, and a wheel as the user's only with a deltaX
+wheel down PHONE ltr 0ms after next :: 4/4 bad [["September 2025",358,"view months free","ends 0",["August 2025+September 2025"]],["September 2025",272,"view months free","ends 0",["August 2025+September 2025"]]]
+wheel down PHONE ltr 50ms after next :: 4/4 bad [["September 2025",139,"view months free","ends 0",["August 2025+September 2025"]],["September 2025",325,"view months free","ends 0",["August 2025+September 2025"]]]
+wheel down PHONE ltr 100ms after next :: 4/4 bad [["September 2025",102,"view months free","ends 0",["August 2025+September 2025"]],["September 2025",139,"view months free","ends 0",["August 2025+September 2025"]]]
+wheel down PHONE ltr 200ms after next :: 4/4 bad [["September 2025",23,"view months free","ends 0",["August 2025+September 2025"]],["September 2025",10,"view months free","ends 0",["August 2025+September 2025"]]]
+wheel down PHONE rtl 0ms after next :: 4/4 bad [["September 2025",-358,"view months free","ends 0",["August 2025+September 2025"]],["September 2025",-358,"view months free","ends 0",["August 2025+September 2025"]]]
+wheel down PHONE rtl 50ms after next :: 4/4 bad [["September 2025",-325,"view months free","ends 0",["August 2025+September 2025"]],["September 2025",-272,"view months free","ends 0",["August 2025+September 2025"]]]
+wheel down PHONE rtl 100ms after next :: 4/4 bad [["September 2025",-102,"view months free","ends 0",["August 2025+September 2025"]],["September 2025",-139,"view months free","ends 0",["August 2025+September 2025"]]]
+wheel down PHONE rtl 200ms after next :: 4/4 bad [["September 2025",-3,"view months free","ends 0",["August 2025+September 2025"]],["September 2025",0,"view months free","ends 0",["September 2025"]]]
+## With the time of standing still, and every wheel as the user's
+wheel down PHONE ltr 0ms after next :: 4/4 bad [["August 2025",0,"view months","ends 1",["August 2025"]],["August 2025",0,"view months","ends 1",["August 2025+September 2025","August 2025"]]]
+wheel down PHONE ltr 50ms after next :: 1/4 bad [["ok","September 2025",["August 2025+September 2025","September 2025"]],["August 2025",0,"view months","ends 1",["August 2025+September 2025","August 2025"]]]
+wheel down PHONE rtl 0ms after next :: 1/4 bad [["ok","September 2025",["August 2025+September 2025","September 2025"]],["August 2025",0,"view months","ends 1",["August 2025+September 2025","August 2025"]]]
+wheel down PHONE rtl 50ms after next :: 1/4 bad [["ok","September 2025",["August 2025+September 2025","September 2025"]],["August 2025",0,"view months","ends 1",["August 2025+September 2025","August 2025"]]]

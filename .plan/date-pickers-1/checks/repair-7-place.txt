@@ -1,0 +1,64 @@
+The row at the start of a scroll container that stood at row 1507, 800ms after the act. Plain elements, no package, no script that places anything. 2 tries each, both directions.
+## chromium 158.0.8127.18
+months across, snapping | nothing: 1507 1507 1507 1507
+months across, snapping | an ancestor from block to grid: 1507 1507 1507 1507
+months across, snapping | hidden and shown in one task, with a read of the layout: 1507 1507 1507 1507
+months across, snapping | hidden and shown 300ms apart: 1507 1507 1507 1507
+months across, snapping | content-visibility: hidden for 300ms: 1507 1507 1507 1507
+months across, snapping | dir turned on an ancestor: 1507 1507 1507 1507
+months across, no snapping | nothing: 1507 1507 1507 1507
+months across, no snapping | an ancestor from block to grid: 1507 1507 1507 1507
+months across, no snapping | hidden and shown in one task, with a read of the layout: 1507 1507 1507 1507
+months across, no snapping | hidden and shown 300ms apart: 1507 1507 1507 1507
+months across, no snapping | content-visibility: hidden for 300ms: 1507 1507 1507 1507
+months across, no snapping | dir turned on an ancestor: 0 0 0 0
+a list of months down, no snapping | nothing: 1507 1507 1507 1507
+a list of months down, no snapping | an ancestor from block to grid: 1507 1507 1507 1507
+a list of months down, no snapping | hidden and shown in one task, with a read of the layout: 1507 1507 1507 1507
+a list of months down, no snapping | hidden and shown 300ms apart: 1507 1507 1507 1507
+a list of months down, no snapping | content-visibility: hidden for 300ms: 1507 1507 1507 1507
+a list of months down, no snapping | dir turned on an ancestor: 1507 1507 1507 1507
+## firefox 159.0
+months across, snapping | nothing: 1507 1507 1507 1507
+months across, snapping | an ancestor from block to grid: 1507 1507 1507 1507
+months across, snapping | hidden and shown in one task, with a read of the layout: 1507 1507 1507 1507
+months across, snapping | hidden and shown 300ms apart: 1507 1507 1507 1507
+months across, snapping | content-visibility: hidden for 300ms: 1507 1507 1507 1507
+months across, snapping | dir turned on an ancestor: 1506 1506 1506 1506
+months across, no snapping | nothing: 1507 1507 1507 1507
+months across, no snapping | an ancestor from block to grid: 1507 1507 1507 1507
+months across, no snapping | hidden and shown in one task, with a read of the layout: 1507 1507 1507 1507
+months across, no snapping | hidden and shown 300ms apart: 1507 1507 1507 1507
+months across, no snapping | content-visibility: hidden for 300ms: 1507 1507 1507 1507
+months across, no snapping | dir turned on an ancestor: 0 0 0 0
+a list of months down, no snapping | nothing: 1507 1507 1507 1507
+a list of months down, no snapping | an ancestor from block to grid: 1507 1507 1507 1507
+a list of months down, no snapping | hidden and shown in one task, with a read of the layout: 1507 1507 1507 1507
+a list of months down, no snapping | hidden and shown 300ms apart: 1507 1507 1507 1507
+a list of months down, no snapping | content-visibility: hidden for 300ms: 1507 1507 1507 1507
+a list of months down, no snapping | dir turned on an ancestor: 1507 1507 1507 1507
+## webkit 27.2
+months across, snapping | nothing: 1507 1507 1507 1507
+months across, snapping | an ancestor from block to grid: 1507 1507 1507 1507
+months across, snapping | hidden and shown in one task, with a read of the layout: 1507 1507 1507 1507
+months across, snapping | hidden and shown 300ms apart: 1507 1507 1507 1507
+months across, snapping | content-visibility: hidden for 300ms: 1507 1507 1507 1507
+months across, snapping | dir turned on an ancestor: 1506 1506 1506 1506
+months across, snapping | page zoom 1.25: 1507 1507 1507 1507
+months across, snapping | page zoom 0.8: 1507 1507 1507 1507
+months across, no snapping | nothing: 1507 1507 1507 1507
+months across, no snapping | an ancestor from block to grid: 1507 1507 1507 1507
+months across, no snapping | hidden and shown in one task, with a read of the layout: 1507 1507 1507 1507
+months across, no snapping | hidden and shown 300ms apart: 1507 1507 1507 1507
+months across, no snapping | content-visibility: hidden for 300ms: 1507 1507 1507 1507
+months across, no snapping | dir turned on an ancestor: 0 0 0 0
+months across, no snapping | page zoom 1.25: 1507 1507 1507 1507
+months across, no snapping | page zoom 0.8: 1507 1507 1507 1507
+a list of months down, no snapping | nothing: 1507 1507 1507 1507
+a list of months down, no snapping | an ancestor from block to grid: 1507 1507 1507 1507
+a list of months down, no snapping | hidden and shown in one task, with a read of the layout: 1507 1507 1507 1507
+a list of months down, no snapping | hidden and shown 300ms apart: 1507 1507 1507 1507
+a list of months down, no snapping | content-visibility: hidden for 300ms: 1507 1507 1507 1507
+a list of months down, no snapping | dir turned on an ancestor: 1507 1507 1507 1507
+a list of months down, no snapping | page zoom 1.25: 1507 1507 1507 1507
+a list of months down, no snapping | page zoom 0.8: 1507 1507 1507 1507

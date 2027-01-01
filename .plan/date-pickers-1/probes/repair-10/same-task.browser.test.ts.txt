@@ -1,0 +1,28 @@
+
+import { afterEach, it } from 'vitest';
+import { commands, server, userEvent } from 'vitest/browser';
+import { nextFrame } from '../browser.ts';
+import { createPicker, frames, monthName, nativeButton, offsetOfMonth, open, part, type Picker } from './modal-date-picker.fixtures.ts';
+const TRIES = 5;
+const SHARD = 0;
+let count = 0;
+const wait = async (ms: number) => { await new Promise((r) => { setTimeout(r, ms); }); };
+let main: HTMLElement;
+afterEach(async () => { await commands.touch('touchCancel').catch(() => {}); document.documentElement.removeAttribute('dir'); document.body.replaceChildren(); });
+const other = (d: string) => (d === 'rtl' ? 'ltr' : 'rtl');
+const sign = (d: string) => (d === 'rtl' ? -1 : 1);
+const s = (p: Picker) => part(p, '.months');
+const read = (p: Picker) => { void s(p).scrollLeft; };
+const wheel = async (p: Picker, dir: string, x: number) => { await userEvent.wheel(s(p), { delta: { x: sign(dir) * x } }); };
+type Act = (p: Picker, dir: string) => Promise<void> | void;
+const swipe = async (p: Picker, dir: string, total: number, steps: number, hold: number) => { const b = s(p).getBoundingClientRect(); const x = dir === 'rtl' ? b.left + 15 : b.right - 15; const y = b.top + 150; await commands.touch('touchStart', [x, y]); for (let k = 1; k <= steps; k += 1) { await commands.touch('touchMove', [x - sign(dir) * total * k / steps, y]); await nextFrame(); } if (hold) await wait(hold); await commands.touch('touchEnd'); };
+
+const block = (ms: number) => { const t = performance.now(); while (performance.now() - t < ms); };
+
+void userEvent; void frames; void swipe; void wheel; void TRIES; void SHARD; void count; void block;
+const sample = async (p: Picker, act: () => void) => { const t = performance.now(); const out: string[] = []; act(); let last = '';
+  for (let k = 0; k < 60; k += 1) { const m = p.host.shadowRoot!.querySelector('.month:not([inert])'); const now = [monthName(p), m ? Math.round(offsetOfMonth(p)) : 'no month', (Math.abs(s(p).scrollLeft) / 360).toFixed(2), s(p).classList.contains('free') ? 'free' : ''].join(' '); if (now !== last) out.push(Math.round(performance.now() - t) + 'ms ' + now); last = now; await wait(80); } return out.length > 14 ? [...out.slice(0, 8), '...' + (out.length - 13) + ' more', ...out.slice(-5)] : out; };
+const flip = (p: Picker, d: string) => { main.dir = other(d); read(p); main.dir = d; };
+for (const form of ['three', 'back']) for (const k of [1, 2, 3]) it(form + ' ' + k, async ({ task }) => { document.documentElement.dataset['form'] = form; main = document.createElement('main'); main.dir = 'ltr'; document.body.append(main);
+  const p = await createPicker({ attributes: { value: '2025-08-17' }, parent: main }); await open(p); await wait(450);
+  (task.meta as any).probe = form + ' ' + k + ': ' + (await sample(p, () => { flip(p, 'ltr'); nativeButton(p, '.next').click(); })).join(' | '); }, 60000);

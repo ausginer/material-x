@@ -1,0 +1,32 @@
+import { afterEach, it } from 'vitest';
+import { commands, server, userEvent } from 'vitest/browser';
+import { createPicker, frames, monthName, offsetOfMonth, open, part, type Picker } from './modal-date-picker.fixtures.ts';
+const wait = async (ms: number) => { await new Promise((r) => { setTimeout(r, ms); }); };
+let main: HTMLElement;
+afterEach(() => { document.body.replaceChildren(); });
+const other = (d: string) => (d === 'rtl' ? 'ltr' : 'rtl');
+const sign = (d: string) => (d === 'rtl' ? -1 : 1);
+const s = (p: Picker) => part(p, '.months');
+type Act = (p: Picker, dir: string, log: number[]) => Promise<void> | void;
+// The page changes the direction 40ms after a wheel across by 0.8 of a month.
+const ACTS: Record<string, readonly [number, Act]> = {
+  'there and back, one task, read': [16, (p, d, log) => { log.push(s(p).scrollLeft); main.dir = other(d); log.push(s(p).scrollLeft); main.dir = d; log.push(s(p).scrollLeft); }],
+  'there and back, one task, no read': [8, (_, d) => { main.dir = other(d); main.dir = d; }],
+  'back in the next task': [8, async (p, d) => { main.dir = other(d); void s(p).scrollLeft; await wait(0); main.dir = d; }],
+  'back one frame later': [8, async (_, d) => { main.dir = other(d); await frames(1); main.dir = d; }],
+  'back 100ms later': [8, async (_, d) => { main.dir = other(d); await wait(100); main.dir = d; }],
+  'once': [8, (_, d) => { main.dir = other(d); }],
+};
+for (const [name, [tries, act]] of Object.entries(ACTS)) for (const dir of ['ltr', 'rtl']) it(name + ' ' + dir, async () => {
+  const ends: Record<string, number> = {}; const traces: string[] = [];
+  for (let k = 0; k < tries; k += 1) { main = document.createElement('main'); main.dir = dir; document.body.append(main);
+    const p = await createPicker({ attributes: { value: '2025-08-17' }, parent: main }); await open(p); await wait(450);
+    const events: string[] = []; const t0 = performance.now(); const reads: number[] = [];
+    s(p).addEventListener('scroll', () => { events.push(Math.round(performance.now() - t0) + ':' + (s(p).scrollLeft / 360).toFixed(2)); });
+    await userEvent.wheel(s(p), { delta: { x: sign(dir) * 288 } }); await wait(40); events.push('act@' + Math.round(performance.now() - t0));
+    await act(p, dir, reads); await wait(1300);
+    const key = monthName(p) + (Math.abs(offsetOfMonth(p)) < 1 ? '' : ' OFF'); ends[key] = (ends[key] ?? 0) + 1;
+    if (!/^(August|September) 2025$/.test(key) || k < 1) traces.push('   ' + key + ' reads ' + reads.map((r) => (r / 360).toFixed(2)).join(',') + ' | ' + events.slice(0, 30).join(' '));
+    document.body.replaceChildren(); }
+  await commands.writeFile('./march-out-' + name.replaceAll(/[ ,]+/g, '-') + '-' + dir + '.txt', ['PROBE ' + server.browser + ' | ' + name + ' | ' + dir + ' | ' + Object.entries(ends).map(([m, n]) => m + ' ' + n).join(', '), ...traces.slice(0, 5)].join('\n'));
+}, 180000);

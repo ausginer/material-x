@@ -1,0 +1,11 @@
+
+import { expect, it } from 'vitest';
+import { page } from 'vitest/browser';
+import { clickCentre, nextFrame } from '../browser.ts';
+import { LOW, monthName, nativeButton, openPicker, part } from './modal-date-picker.fixtures.ts';
+it.each([1,2,3])('reads how long no month is in view after a turn during a scroll by the button, run %s',async()=>{
+ const p=await openPicker({attributes:{value:'2025-08-17'}}); await clickCentre(nativeButton(p,'.next')); await nextFrame();
+ const s=part(p,'.months'); const wasMoving=s.classList.contains('free'); await page.viewport(...LOW); const t0=performance.now(); let last=0; const seen=new Set<string>(); let frames=0;
+ while(performance.now()-t0<3000){ await nextFrame(); const m=p.host.shadowRoot!.querySelector<HTMLElement>('.month:not([inert])'); const off=m?Math.abs(m.getBoundingClientRect().left-s.getBoundingClientRect().left):Infinity; if(off>s.clientWidth){ last=performance.now()-t0; frames+=1; for(const x of p.host.shadowRoot!.querySelectorAll<HTMLElement>('.month')){const l=x.getBoundingClientRect().left-s.getBoundingClientRect().left; if(Math.abs(l)<s.clientWidth/2) seen.add(x.ariaLabel!);} } }
+ expect.soft(0,'PROBE turn '+JSON.stringify({wasMoving,msWithoutTheMonth:Math.round(last),frames,otherMonths:seen.size,first:[...seen][0],end:monthName(p)})).toBe(1);
+});

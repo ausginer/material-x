@@ -1,0 +1,18 @@
+
+import { execFileSync, spawnSync } from 'node:child_process';
+import { readFileSync, writeFileSync, appendFileSync, existsSync, rmSync } from 'node:fs';
+const pkg='/workspaces/worktrees/g/packages/material-x', src=pkg+'/src/date-picker/', out='/tmp/claude-1000/s/990035453589/scratchpad/runs/mut.jsonl';
+const all=JSON.parse(readFileSync('/tmp/claude-1000/s/990035453589/scratchpad/mutations.json','utf8'));
+const engines=(process.argv[2]??'chromium,firefox,webkit').split(','); const only=process.argv[3]?new RegExp(process.argv[3]):null;
+const done=new Set(existsSync(out)?readFileSync(out,'utf8').trim().split('\n').filter(Boolean).map((l)=>{const j=JSON.parse(l);return j.id+'|'+j.engine;}):[]);
+for(const engine of engines) for(const [id,what,test,filter,edits] of all){
+  if(only&&!only.test(id)) continue; if(done.has(id+'|'+engine)) continue;
+  const saved=new Map<string,string>(); const report='/tmp/claude-1000/s/990035453589/scratchpad/runs/mut.json'; rmSync(report,{force:true});
+  try{ for(const [f,a,b] of edits){ const p=src+f; const t=readFileSync(p,'utf8'); if(!saved.has(p)) saved.set(p,t); if(t.split(a).length!==2) throw new Error('anchor '+f); writeFileSync(p,t.replace(a,()=>b)); }
+    const r=spawnSync('aube',['exec','just','test',test,'-t',"'"+filter+"'",'--reporter=json','--outputFile='+report],{cwd:pkg,env:{...process.env,MX_TEST_ENGINES:engine},encoding:'utf8',timeout:240000});
+    let j:any=null; try{ j=JSON.parse(readFileSync(report,'utf8')); }catch{}
+    const res=(j?.testResults??[]).flatMap((x:any)=>x.assertionResults); const failed=res.filter((x:any)=>x.status==='failed');
+    appendFileSync(out,JSON.stringify({id,what,engine,exit:r.status,passed:res.filter((x:any)=>x.status==='passed').length,failed:failed.map((x:any)=>x.title),msg:failed[0]?.failureMessages?.[0]?.slice(0,200)??(res.length?'':(j?.testResults?.[0]?.message??r.stdout.slice(-400)+r.stderr.slice(-300)))})+'\n');
+  } finally { for(const [p,t] of saved) writeFileSync(p,t); }
+}
+appendFileSync('/tmp/claude-1000/s/990035453589/scratchpad/runs/mut.done',engines.join()+' '+(process.argv[3]??'')+'\n');

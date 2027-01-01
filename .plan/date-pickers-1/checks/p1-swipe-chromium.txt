@@ -1,0 +1,6 @@
+A1 start: December 2026 | 
+A1 swipe to the next month: January 2027 | touchstart@548280 touchend@548505 scrollend@548640
+A1 swipe back: December 2026 | touchstart@548640 touchend@548415 scrollend@548280
+A1 swipe, and a press 60ms after the finger left (two months on): February 2027 | touchstart@548280 touchend@548505 scrollend@548639 scrollend@548639 scrollend@549000
+A1 press, and a swipe 80ms on (two months on): April 2027 | touchstart@549221 scrollend@549360 touchend@549480 scrollend@549720
+A1 three swipes with no pause (three months on): July 2027 | touchstart@549720 touchend@549945 touchstart@549967 touchend@550211 touchstart@550211 touchend@550429 scrollend@550800

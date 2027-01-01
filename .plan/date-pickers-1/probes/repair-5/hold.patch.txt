@@ -1,0 +1,3 @@
+In useScrollPool.ts at 5b105b163, in `settle`, where the months have come to rest:
+-    target = null;
++    target = row;

@@ -1,0 +1,506 @@
+The failing rows of those that the filter ran, by engine: Chromium, Firefox, WebKit. 2026-12-28, at 7c7e30f5a, each change alone, made by ../probes/mutations-2.json and reverted.
+
+DP-57a: the boxes of 40 side by side  9 of 11  9 of 11  9 of 11
+DP-57b: the switch 12px from the end  3 of 7  3 of 7  3 of 7
+DP-58a: confirm disabled only without a selection  7 of 7  7 of 7  7 of 7
+DP-58b: Enter confirms without a look at the bounds  3 of 7  3 of 7  3 of 7
+DP-58c: the selection dropped  3 of 7  3 of 7  3 of 7
+DP-58d: the focus stays on the disabled action  3 of 7  3 of 7  3 of 7
+DP-59: the calendar widened by the value alone  2 of 2  2 of 2  2 of 2
+DP-11: the first day from the resolved locale  2 of 5  2 of 5  2 of 5
+DP-37a: no month placed at a new size  5 of 11  4 of 9  4 of 9
+DP-37b: placed at every new size  1 of 11  0 of 9  0 of 9
+DP-37c: a new width only during a button scroll  1 of 11  0 of 9  0 of 9
+DP-37d: a new height never  0 of 11  0 of 9  0 of 9
+DP-37e: places the shown date’s month and not the target of the scroll  5 of 11  4 of 9  4 of 9
+DP-61a: places also where the calendar is not drawn  1 of 11  1 of 9  1 of 9
+DP-61b: a return to the calendar and an opening place nothing  0 of 11  0 of 9  0 of 9
+DP-61c: neither they nor a new width place it  8 of 11  7 of 9  6 of 9
+DP-61d: as c, and at a return the scroll keeps its pixels  3 of 4  3 of 4  3 of 4
+RM: a smooth step under reduced motion  1 of 1  1 of 1  1 of 1
+DP-49: no reaction to a disconnection  2 of 3  3 of 3  2 of 2
+DP-60: the edge whatever has the focus  1 of 1  1 of 1  no row
+H-a: the label 20px from the start  1 of 10  1 of 10  1 of 10
+H-c: 8px below the headline  1 of 10  1 of 10  1 of 10
+C-a: the month button 36px high  1 of 10  1 of 10  1 of 10
+C-c: the actions 4px apart  1 of 10  1 of 10  1 of 10
+Y-a: the years 288px high  1 of 10  1 of 10  1 of 10
+I: 20px beside the text field  1 of 10  1 of 10  1 of 10
+DP-5 (first proof): a press writes the value  6 of 16  6 of 16  6 of 16
+DP-7a (first proof): a press selects a disabled day  2 of 5  2 of 5  2 of 5
+DP-14a (first proof): target from the scroll position  4 of 4  4 of 4  4 of 4
+DP-14b (first proof): snapping stays on in a button scroll  4 of 4  4 of 4  4 of 4
+DP-15a (first proof): other months not inert  2 of 2  1 of 1  1 of 1
+DP-15b (first proof): a scroll leaves the tab stop  1 of 2  1 of 1  1 of 1
+DP-22a: the switch clears the selection  1 of 1  1 of 1  1 of 1
+DP-37 (first proof): a turn shows the selected month  5 of 7  5 of 5  5 of 5
+
+The rows that failed:
+
+DP-57a, chromium
+  - mx-modal-date-picker months ltr should take the presses of the previous and the next button in the 48px of each, with the header above (DP-57)
+  - mx-modal-date-picker months ltr should take the presses of the previous and the next button in the 48px of each, with the header beside (DP-57)
+  - mx-modal-date-picker months rtl should take the presses of the previous and the next button in the 48px of each, with the header above (DP-57)
+  - mx-modal-date-picker months rtl should take the presses of the previous and the next button in the 48px of each, with the header beside (DP-57)
+  - mx-modal-date-picker measurements should place the month’s buttons and the actions (Modal calendar)
+  - mx-modal-date-picker measurements ltr should center the previous and the next button over the last two columns, with the header above (DP-57)
+  - mx-modal-date-picker measurements ltr should center the previous and the next button over the last two columns, with the header beside (DP-57)
+  - mx-modal-date-picker measurements rtl should center the previous and the next button over the last two columns, with the header above (DP-57)
+  - mx-modal-date-picker measurements rtl should center the previous and the next button over the last two columns, with the header beside (DP-57)
+
+DP-57b, chromium
+  - mx-modal-date-picker measurements should place the header’s texts and the switch (Modal header)
+  - mx-modal-date-picker measurements ltr should center the switch over the last column in both views (DP-57)
+  - mx-modal-date-picker measurements rtl should center the switch over the last column in both views (DP-57)
+
+DP-58a, chromium
+  - mx-modal-date-picker selected day that the page disables (DP-58) should stay selected and not be confirmed after a write of min, until the page enables it
+  - mx-modal-date-picker selected day that the page disables (DP-58) should stay selected and not be confirmed after a write of max, until the page enables it
+  - mx-modal-date-picker selected day that the page disables (DP-58) should stay selected and not be confirmed after a write of isDateDisabled, until the page enables it
+  - mx-modal-date-picker selected day that the page disables (DP-58) should give the focus of the confirm action to the month’s button at a write of min
+  - mx-modal-date-picker selected day that the page disables (DP-58) should give the focus of the confirm action to the month’s button at a write of max
+  - mx-modal-date-picker selected day that the page disables (DP-58) should give the focus of the confirm action to the month’s button at a write of isDateDisabled
+  - mx-modal-date-picker selected day that the page disables (DP-58) should not confirm a value outside the bounds, until another day is selected
+
+DP-58b, chromium
+  - mx-modal-date-picker selected day that the page disables (DP-58) should stay selected and not be confirmed after a write of min, until the page enables it
+  - mx-modal-date-picker selected day that the page disables (DP-58) should stay selected and not be confirmed after a write of max, until the page enables it
+  - mx-modal-date-picker selected day that the page disables (DP-58) should stay selected and not be confirmed after a write of isDateDisabled, until the page enables it
+
+DP-58c, chromium
+  - mx-modal-date-picker selected day that the page disables (DP-58) should stay selected and not be confirmed after a write of min, until the page enables it
+  - mx-modal-date-picker selected day that the page disables (DP-58) should stay selected and not be confirmed after a write of max, until the page enables it
+  - mx-modal-date-picker selected day that the page disables (DP-58) should stay selected and not be confirmed after a write of isDateDisabled, until the page enables it
+
+DP-58d, chromium
+  - mx-modal-date-picker selected day that the page disables (DP-58) should give the focus of the confirm action to the month’s button at a write of min
+  - mx-modal-date-picker selected day that the page disables (DP-58) should give the focus of the confirm action to the month’s button at a write of max
+  - mx-modal-date-picker selected day that the page disables (DP-58) should give the focus of the confirm action to the month’s button at a write of isDateDisabled
+
+DP-59, chromium
+  - mx-modal-date-picker typed dates outside 1900 to 2100 (DP-59) should show 01/15/1850 in the calendar and in the years after the switch, and confirm it
+  - mx-modal-date-picker typed dates outside 1900 to 2100 (DP-59) should show 06/20/2150 in the calendar and in the years after the switch, and confirm it
+
+DP-11, chromium
+  - mx-modal-date-picker calendars should start the week of en-US-u-fw-mon on Monday (DP-11)
+  - mx-modal-date-picker calendars should start the week of de-u-fw-sun on Sonntag (DP-11)
+
+DP-37a, chromium
+  - mx-modal-date-picker window that turns during a scroll (DP-37) should show the month that the button named, and no other, when it turns on its side
+  - mx-modal-date-picker window that turns during a scroll (DP-37) should show the month that the button named, and no other, when it turns upright
+  - mx-modal-date-picker window that turns during a scroll (DP-37) should show that month alone when the window turns on its side in two steps
+  - mx-modal-date-picker window that turns during a scroll (DP-37) should show that month alone when the window turns upright in two steps
+  - mx-modal-date-picker window that changes during a swipe (DP-37) should place the month that the header names when the window turns upright
+
+DP-37b, chromium
+  - mx-modal-date-picker window that changes during a swipe (DP-37) should go on with the swipe when the window gets lower
+
+DP-37c, chromium
+  - mx-modal-date-picker window that changes during a swipe (DP-37) should place the month that the header names when the window turns upright
+
+DP-37e, chromium
+  - mx-modal-date-picker window that turns during a scroll (DP-37) should show the month that the button named, and no other, when it turns on its side
+  - mx-modal-date-picker window that turns during a scroll (DP-37) should show the month that the button named, and no other, when it turns upright
+  - mx-modal-date-picker window that turns during a scroll (DP-37) should show that month alone when the window turns on its side in two steps
+  - mx-modal-date-picker window that turns during a scroll (DP-37) should show that month alone when the window turns upright in two steps
+  - mx-modal-date-picker window that changes during a swipe (DP-37) should place the month that the header names when the window turns upright
+
+DP-61a, chromium
+  - mx-modal-date-picker calendar that is not drawn (DP-61) should raise no error when a closed picker joins the page, and joins it again
+
+DP-61c, chromium
+  - mx-modal-date-picker window that turns during a scroll (DP-37) should show the month that the button named, and no other, when it turns on its side
+  - mx-modal-date-picker window that turns during a scroll (DP-37) should show the month that the button named, and no other, when it turns upright
+  - mx-modal-date-picker window that turns during a scroll (DP-37) should show that month alone when the window turns on its side in two steps
+  - mx-modal-date-picker window that turns during a scroll (DP-37) should show that month alone when the window turns upright in two steps
+  - mx-modal-date-picker window that changes during a swipe (DP-37) should place the month that the header names when the window turns upright
+  - mx-modal-date-picker calendar that is not drawn (DP-61) should have the month in its place after a turn in the years
+  - mx-modal-date-picker calendar that is not drawn (DP-61) should have the month in its place after a turn in the input view
+  - mx-modal-date-picker calendar that is not drawn (DP-61) should have the month in its place at an opening after a turn
+
+DP-61d, chromium
+  - mx-modal-date-picker calendar that is not drawn (DP-61) should have the month in its place after a turn in the years
+  - mx-modal-date-picker calendar that is not drawn (DP-61) should have the month in its place after a turn in the input view
+  - mx-modal-date-picker calendar that is not drawn (DP-61) should have the month in its place at an opening after a turn
+
+RM, chromium
+  - mx-modal-date-picker months should change the month at once under reduced motion
+
+DP-49, chromium
+  - mx-modal-date-picker outside the page (DP-49) should close and drop the selection when the page removes it, and open with the value
+  - mx-modal-date-picker outside the page (DP-49) should close and drop the selection when the page removes an element around it, and open with the value
+
+DP-60, chromium
+  - mx-modal-date-picker forced colors should draw the browser’s focus ring in place of its edge while it has the focus (DP-60)
+
+H-a, chromium
+  - mx-modal-date-picker measurements should place the header’s texts and the switch (Modal header)
+
+H-c, chromium
+  - mx-modal-date-picker measurements should place the header’s texts and the switch (Modal header)
+
+C-a, chromium
+  - mx-modal-date-picker measurements should place the month’s buttons and the actions (Modal calendar)
+
+C-c, chromium
+  - mx-modal-date-picker measurements should place the month’s buttons and the actions (Modal calendar)
+
+Y-a, chromium
+  - mx-modal-date-picker measurements should draw the years in three columns, as high as the calendar, over a divider (Years)
+
+I, chromium
+  - mx-modal-date-picker measurements should place its one text field between the sides (Input view)
+
+DP-5 (first proof), chromium
+  - mx-modal-date-picker selected day that the page disables (DP-58) should stay selected and not be confirmed after a write of min, until the page enables it
+  - mx-modal-date-picker selected day that the page disables (DP-58) should stay selected and not be confirmed after a write of max, until the page enables it
+  - mx-modal-date-picker selected day that the page disables (DP-58) should stay selected and not be confirmed after a write of isDateDisabled, until the page enables it
+  - mx-modal-date-picker selection should drop a pressed day on Escape, and fire no change (DP-5)
+  - mx-modal-date-picker selection should drop a pressed day on the cancel action, and fire no change (DP-5)
+  - mx-modal-date-picker selection should drop a pressed day on a press outside, and fire no change (DP-5)
+
+DP-7a (first proof), chromium
+  - mx-modal-date-picker days that can’t be chosen (DP-7) should let a day before the selected one take a press, by min, and select nothing
+  - mx-modal-date-picker days that can’t be chosen (DP-7) should let a day before the selected one take a press, by isDateDisabled, and select nothing
+
+DP-14a (first proof), chromium
+  - mx-modal-date-picker months ltr should end five months on after five quick presses of .next (DP-14)
+  - mx-modal-date-picker months ltr should end five months on after five quick presses of .previous (DP-14)
+  - mx-modal-date-picker months rtl should end five months on after five quick presses of .next (DP-14)
+  - mx-modal-date-picker months rtl should end five months on after five quick presses of .previous (DP-14)
+
+DP-14b (first proof), chromium
+  - mx-modal-date-picker months ltr should end five months on after five quick presses of .next (DP-14)
+  - mx-modal-date-picker months ltr should end five months on after five quick presses of .previous (DP-14)
+  - mx-modal-date-picker months rtl should end five months on after five quick presses of .next (DP-14)
+  - mx-modal-date-picker months rtl should end five months on after five quick presses of .previous (DP-14)
+
+DP-15a (first proof), chromium
+  - mx-modal-date-picker months should give the shown month its name and the tab stop after a scroll by the wheel (DP-15)
+  - mx-modal-date-picker months should expose the shown month alone (DP-15)
+
+DP-15b (first proof), chromium
+  - mx-modal-date-picker months should give the shown month its name and the tab stop after a scroll by the wheel (DP-15)
+
+DP-22a, chromium
+  - mx-modal-date-picker selection should keep the selection at each switch, and open in the view of mode (DP-22)
+
+DP-37 (first proof), chromium
+  - mx-modal-date-picker selection should keep the view, the month and the selection of an open dialog as the window turns (DP-37)
+  - mx-modal-date-picker window that turns during a scroll (DP-37) should show the month that the button named, and no other, when it turns on its side
+  - mx-modal-date-picker window that turns during a scroll (DP-37) should show the month that the button named, and no other, when it turns upright
+  - mx-modal-date-picker window that turns during a scroll (DP-37) should show that month alone when the window turns on its side in two steps
+  - mx-modal-date-picker window that turns during a scroll (DP-37) should show that month alone when the window turns upright in two steps
+
+DP-57a, firefox
+  - mx-modal-date-picker months ltr should take the presses of the previous and the next button in the 48px of each, with the header above (DP-57)
+  - mx-modal-date-picker months ltr should take the presses of the previous and the next button in the 48px of each, with the header beside (DP-57)
+  - mx-modal-date-picker months rtl should take the presses of the previous and the next button in the 48px of each, with the header above (DP-57)
+  - mx-modal-date-picker months rtl should take the presses of the previous and the next button in the 48px of each, with the header beside (DP-57)
+  - mx-modal-date-picker measurements should place the month’s buttons and the actions (Modal calendar)
+  - mx-modal-date-picker measurements ltr should center the previous and the next button over the last two columns, with the header above (DP-57)
+  - mx-modal-date-picker measurements ltr should center the previous and the next button over the last two columns, with the header beside (DP-57)
+  - mx-modal-date-picker measurements rtl should center the previous and the next button over the last two columns, with the header above (DP-57)
+  - mx-modal-date-picker measurements rtl should center the previous and the next button over the last two columns, with the header beside (DP-57)
+
+DP-57b, firefox
+  - mx-modal-date-picker measurements should place the header’s texts and the switch (Modal header)
+  - mx-modal-date-picker measurements ltr should center the switch over the last column in both views (DP-57)
+  - mx-modal-date-picker measurements rtl should center the switch over the last column in both views (DP-57)
+
+DP-58a, firefox
+  - mx-modal-date-picker selected day that the page disables (DP-58) should stay selected and not be confirmed after a write of min, until the page enables it
+  - mx-modal-date-picker selected day that the page disables (DP-58) should stay selected and not be confirmed after a write of max, until the page enables it
+  - mx-modal-date-picker selected day that the page disables (DP-58) should stay selected and not be confirmed after a write of isDateDisabled, until the page enables it
+  - mx-modal-date-picker selected day that the page disables (DP-58) should give the focus of the confirm action to the month’s button at a write of min
+  - mx-modal-date-picker selected day that the page disables (DP-58) should give the focus of the confirm action to the month’s button at a write of max
+  - mx-modal-date-picker selected day that the page disables (DP-58) should give the focus of the confirm action to the month’s button at a write of isDateDisabled
+  - mx-modal-date-picker selected day that the page disables (DP-58) should not confirm a value outside the bounds, until another day is selected
+
+DP-58b, firefox
+  - mx-modal-date-picker selected day that the page disables (DP-58) should stay selected and not be confirmed after a write of min, until the page enables it
+  - mx-modal-date-picker selected day that the page disables (DP-58) should stay selected and not be confirmed after a write of max, until the page enables it
+  - mx-modal-date-picker selected day that the page disables (DP-58) should stay selected and not be confirmed after a write of isDateDisabled, until the page enables it
+
+DP-58c, firefox
+  - mx-modal-date-picker selected day that the page disables (DP-58) should stay selected and not be confirmed after a write of min, until the page enables it
+  - mx-modal-date-picker selected day that the page disables (DP-58) should stay selected and not be confirmed after a write of max, until the page enables it
+  - mx-modal-date-picker selected day that the page disables (DP-58) should stay selected and not be confirmed after a write of isDateDisabled, until the page enables it
+
+DP-58d, firefox
+  - mx-modal-date-picker selected day that the page disables (DP-58) should give the focus of the confirm action to the month’s button at a write of min
+  - mx-modal-date-picker selected day that the page disables (DP-58) should give the focus of the confirm action to the month’s button at a write of max
+  - mx-modal-date-picker selected day that the page disables (DP-58) should give the focus of the confirm action to the month’s button at a write of isDateDisabled
+
+DP-59, firefox
+  - mx-modal-date-picker typed dates outside 1900 to 2100 (DP-59) should show 01/15/1850 in the calendar and in the years after the switch, and confirm it
+  - mx-modal-date-picker typed dates outside 1900 to 2100 (DP-59) should show 06/20/2150 in the calendar and in the years after the switch, and confirm it
+
+DP-11, firefox
+  - mx-modal-date-picker calendars should start the week of en-US-u-fw-mon on Monday (DP-11)
+  - mx-modal-date-picker calendars should start the week of de-u-fw-sun on Sonntag (DP-11)
+
+DP-37a, firefox
+  - mx-modal-date-picker window that turns during a scroll (DP-37) should show the month that the button named, and no other, when it turns on its side
+  - mx-modal-date-picker window that turns during a scroll (DP-37) should show the month that the button named, and no other, when it turns upright
+  - mx-modal-date-picker window that turns during a scroll (DP-37) should show that month alone when the window turns on its side in two steps
+  - mx-modal-date-picker window that turns during a scroll (DP-37) should show that month alone when the window turns upright in two steps
+
+DP-37e, firefox
+  - mx-modal-date-picker window that turns during a scroll (DP-37) should show the month that the button named, and no other, when it turns on its side
+  - mx-modal-date-picker window that turns during a scroll (DP-37) should show the month that the button named, and no other, when it turns upright
+  - mx-modal-date-picker window that turns during a scroll (DP-37) should show that month alone when the window turns on its side in two steps
+  - mx-modal-date-picker window that turns during a scroll (DP-37) should show that month alone when the window turns upright in two steps
+
+DP-61a, firefox
+  - mx-modal-date-picker calendar that is not drawn (DP-61) should raise no error when a closed picker joins the page, and joins it again
+
+DP-61c, firefox
+  - mx-modal-date-picker window that turns during a scroll (DP-37) should show the month that the button named, and no other, when it turns on its side
+  - mx-modal-date-picker window that turns during a scroll (DP-37) should show the month that the button named, and no other, when it turns upright
+  - mx-modal-date-picker window that turns during a scroll (DP-37) should show that month alone when the window turns on its side in two steps
+  - mx-modal-date-picker window that turns during a scroll (DP-37) should show that month alone when the window turns upright in two steps
+  - mx-modal-date-picker calendar that is not drawn (DP-61) should have the month in its place after a turn in the years
+  - mx-modal-date-picker calendar that is not drawn (DP-61) should have the month in its place after a turn in the input view
+  - mx-modal-date-picker calendar that is not drawn (DP-61) should have the month in its place at an opening after a turn
+
+DP-61d, firefox
+  - mx-modal-date-picker calendar that is not drawn (DP-61) should have the month in its place after a turn in the years
+  - mx-modal-date-picker calendar that is not drawn (DP-61) should have the month in its place after a turn in the input view
+  - mx-modal-date-picker calendar that is not drawn (DP-61) should have the month in its place at an opening after a turn
+
+RM, firefox
+  - mx-modal-date-picker months should change the month at once under reduced motion
+
+DP-49, firefox
+  - mx-modal-date-picker outside the page (DP-49) should close and drop the selection when the page removes it, and open with the value
+  - mx-modal-date-picker outside the page (DP-49) should close and drop the selection when the page removes an element around it, and open with the value
+  - mx-modal-date-picker outside the page (DP-49) should stay as it is through a moveBefore() that keeps it shown, and close otherwise
+
+DP-60, firefox
+  - mx-modal-date-picker forced colors should draw the browser’s focus ring in place of its edge while it has the focus (DP-60)
+
+H-a, firefox
+  - mx-modal-date-picker measurements should place the header’s texts and the switch (Modal header)
+
+H-c, firefox
+  - mx-modal-date-picker measurements should place the header’s texts and the switch (Modal header)
+
+C-a, firefox
+  - mx-modal-date-picker measurements should place the month’s buttons and the actions (Modal calendar)
+
+C-c, firefox
+  - mx-modal-date-picker measurements should place the month’s buttons and the actions (Modal calendar)
+
+Y-a, firefox
+  - mx-modal-date-picker measurements should draw the years in three columns, as high as the calendar, over a divider (Years)
+
+I, firefox
+  - mx-modal-date-picker measurements should place its one text field between the sides (Input view)
+
+DP-5 (first proof), firefox
+  - mx-modal-date-picker selected day that the page disables (DP-58) should stay selected and not be confirmed after a write of min, until the page enables it
+  - mx-modal-date-picker selected day that the page disables (DP-58) should stay selected and not be confirmed after a write of max, until the page enables it
+  - mx-modal-date-picker selected day that the page disables (DP-58) should stay selected and not be confirmed after a write of isDateDisabled, until the page enables it
+  - mx-modal-date-picker selection should drop a pressed day on Escape, and fire no change (DP-5)
+  - mx-modal-date-picker selection should drop a pressed day on the cancel action, and fire no change (DP-5)
+  - mx-modal-date-picker selection should drop a pressed day on a press outside, and fire no change (DP-5)
+
+DP-7a (first proof), firefox
+  - mx-modal-date-picker days that can’t be chosen (DP-7) should let a day before the selected one take a press, by min, and select nothing
+  - mx-modal-date-picker days that can’t be chosen (DP-7) should let a day before the selected one take a press, by isDateDisabled, and select nothing
+
+DP-14a (first proof), firefox
+  - mx-modal-date-picker months ltr should end five months on after five quick presses of .next (DP-14)
+  - mx-modal-date-picker months ltr should end five months on after five quick presses of .previous (DP-14)
+  - mx-modal-date-picker months rtl should end five months on after five quick presses of .next (DP-14)
+  - mx-modal-date-picker months rtl should end five months on after five quick presses of .previous (DP-14)
+
+DP-14b (first proof), firefox
+  - mx-modal-date-picker months ltr should end five months on after five quick presses of .next (DP-14)
+  - mx-modal-date-picker months ltr should end five months on after five quick presses of .previous (DP-14)
+  - mx-modal-date-picker months rtl should end five months on after five quick presses of .next (DP-14)
+  - mx-modal-date-picker months rtl should end five months on after five quick presses of .previous (DP-14)
+
+DP-15a (first proof), firefox
+  - mx-modal-date-picker months should give the shown month its name and the tab stop after a scroll by the wheel (DP-15)
+
+DP-15b (first proof), firefox
+  - mx-modal-date-picker months should give the shown month its name and the tab stop after a scroll by the wheel (DP-15)
+
+DP-22a, firefox
+  - mx-modal-date-picker selection should keep the selection at each switch, and open in the view of mode (DP-22)
+
+DP-37 (first proof), firefox
+  - mx-modal-date-picker selection should keep the view, the month and the selection of an open dialog as the window turns (DP-37)
+  - mx-modal-date-picker window that turns during a scroll (DP-37) should show the month that the button named, and no other, when it turns on its side
+  - mx-modal-date-picker window that turns during a scroll (DP-37) should show the month that the button named, and no other, when it turns upright
+  - mx-modal-date-picker window that turns during a scroll (DP-37) should show that month alone when the window turns on its side in two steps
+  - mx-modal-date-picker window that turns during a scroll (DP-37) should show that month alone when the window turns upright in two steps
+
+DP-57a, webkit
+  - mx-modal-date-picker months ltr should take the presses of the previous and the next button in the 48px of each, with the header above (DP-57)
+  - mx-modal-date-picker months ltr should take the presses of the previous and the next button in the 48px of each, with the header beside (DP-57)
+  - mx-modal-date-picker months rtl should take the presses of the previous and the next button in the 48px of each, with the header above (DP-57)
+  - mx-modal-date-picker months rtl should take the presses of the previous and the next button in the 48px of each, with the header beside (DP-57)
+  - mx-modal-date-picker measurements should place the month’s buttons and the actions (Modal calendar)
+  - mx-modal-date-picker measurements ltr should center the previous and the next button over the last two columns, with the header above (DP-57)
+  - mx-modal-date-picker measurements ltr should center the previous and the next button over the last two columns, with the header beside (DP-57)
+  - mx-modal-date-picker measurements rtl should center the previous and the next button over the last two columns, with the header above (DP-57)
+  - mx-modal-date-picker measurements rtl should center the previous and the next button over the last two columns, with the header beside (DP-57)
+
+DP-57b, webkit
+  - mx-modal-date-picker measurements should place the header’s texts and the switch (Modal header)
+  - mx-modal-date-picker measurements ltr should center the switch over the last column in both views (DP-57)
+  - mx-modal-date-picker measurements rtl should center the switch over the last column in both views (DP-57)
+
+DP-58a, webkit
+  - mx-modal-date-picker selected day that the page disables (DP-58) should stay selected and not be confirmed after a write of min, until the page enables it
+  - mx-modal-date-picker selected day that the page disables (DP-58) should stay selected and not be confirmed after a write of max, until the page enables it
+  - mx-modal-date-picker selected day that the page disables (DP-58) should stay selected and not be confirmed after a write of isDateDisabled, until the page enables it
+  - mx-modal-date-picker selected day that the page disables (DP-58) should give the focus of the confirm action to the month’s button at a write of min
+  - mx-modal-date-picker selected day that the page disables (DP-58) should give the focus of the confirm action to the month’s button at a write of max
+  - mx-modal-date-picker selected day that the page disables (DP-58) should give the focus of the confirm action to the month’s button at a write of isDateDisabled
+  - mx-modal-date-picker selected day that the page disables (DP-58) should not confirm a value outside the bounds, until another day is selected
+
+DP-58b, webkit
+  - mx-modal-date-picker selected day that the page disables (DP-58) should stay selected and not be confirmed after a write of min, until the page enables it
+  - mx-modal-date-picker selected day that the page disables (DP-58) should stay selected and not be confirmed after a write of max, until the page enables it
+  - mx-modal-date-picker selected day that the page disables (DP-58) should stay selected and not be confirmed after a write of isDateDisabled, until the page enables it
+
+DP-58c, webkit
+  - mx-modal-date-picker selected day that the page disables (DP-58) should stay selected and not be confirmed after a write of min, until the page enables it
+  - mx-modal-date-picker selected day that the page disables (DP-58) should stay selected and not be confirmed after a write of max, until the page enables it
+  - mx-modal-date-picker selected day that the page disables (DP-58) should stay selected and not be confirmed after a write of isDateDisabled, until the page enables it
+
+DP-58d, webkit
+  - mx-modal-date-picker selected day that the page disables (DP-58) should give the focus of the confirm action to the month’s button at a write of min
+  - mx-modal-date-picker selected day that the page disables (DP-58) should give the focus of the confirm action to the month’s button at a write of max
+  - mx-modal-date-picker selected day that the page disables (DP-58) should give the focus of the confirm action to the month’s button at a write of isDateDisabled
+
+DP-59, webkit
+  - mx-modal-date-picker typed dates outside 1900 to 2100 (DP-59) should show 01/15/1850 in the calendar and in the years after the switch, and confirm it
+  - mx-modal-date-picker typed dates outside 1900 to 2100 (DP-59) should show 06/20/2150 in the calendar and in the years after the switch, and confirm it
+
+DP-11, webkit
+  - mx-modal-date-picker calendars should start the week of en-US-u-fw-mon on Monday (DP-11)
+  - mx-modal-date-picker calendars should start the week of de-u-fw-sun on Sonntag (DP-11)
+
+DP-37a, webkit
+  - mx-modal-date-picker window that turns during a scroll (DP-37) should show the month that the button named, and no other, when it turns on its side
+  - mx-modal-date-picker window that turns during a scroll (DP-37) should show the month that the button named, and no other, when it turns upright
+  - mx-modal-date-picker window that turns during a scroll (DP-37) should show that month alone when the window turns on its side in two steps
+  - mx-modal-date-picker window that turns during a scroll (DP-37) should show that month alone when the window turns upright in two steps
+
+DP-37e, webkit
+  - mx-modal-date-picker window that turns during a scroll (DP-37) should show the month that the button named, and no other, when it turns on its side
+  - mx-modal-date-picker window that turns during a scroll (DP-37) should show the month that the button named, and no other, when it turns upright
+  - mx-modal-date-picker window that turns during a scroll (DP-37) should show that month alone when the window turns on its side in two steps
+  - mx-modal-date-picker window that turns during a scroll (DP-37) should show that month alone when the window turns upright in two steps
+
+DP-61a, webkit
+  - mx-modal-date-picker calendar that is not drawn (DP-61) should raise no error when a closed picker joins the page, and joins it again
+
+DP-61c, webkit
+  - mx-modal-date-picker window that turns during a scroll (DP-37) should show the month that the button named, and no other, when it turns on its side
+  - mx-modal-date-picker window that turns during a scroll (DP-37) should show the month that the button named, and no other, when it turns upright
+  - mx-modal-date-picker window that turns during a scroll (DP-37) should show that month alone when the window turns on its side in two steps
+  - mx-modal-date-picker window that turns during a scroll (DP-37) should show that month alone when the window turns upright in two steps
+  - mx-modal-date-picker calendar that is not drawn (DP-61) should have the month in its place after a turn in the years
+  - mx-modal-date-picker calendar that is not drawn (DP-61) should have the month in its place after a turn in the input view
+
+DP-61d, webkit
+  - mx-modal-date-picker calendar that is not drawn (DP-61) should have the month in its place after a turn in the years
+  - mx-modal-date-picker calendar that is not drawn (DP-61) should have the month in its place after a turn in the input view
+  - mx-modal-date-picker calendar that is not drawn (DP-61) should have the month in its place at an opening after a turn
+
+RM, webkit
+  - mx-modal-date-picker months should change the month at once under reduced motion
+
+DP-49, webkit
+  - mx-modal-date-picker outside the page (DP-49) should close and drop the selection when the page removes it, and open with the value
+  - mx-modal-date-picker outside the page (DP-49) should close and drop the selection when the page removes an element around it, and open with the value
+
+H-a, webkit
+  - mx-modal-date-picker measurements should place the header’s texts and the switch (Modal header)
+
+H-c, webkit
+  - mx-modal-date-picker measurements should place the header’s texts and the switch (Modal header)
+
+C-a, webkit
+  - mx-modal-date-picker measurements should place the month’s buttons and the actions (Modal calendar)
+
+C-c, webkit
+  - mx-modal-date-picker measurements should place the month’s buttons and the actions (Modal calendar)
+
+Y-a, webkit
+  - mx-modal-date-picker measurements should draw the years in three columns, as high as the calendar, over a divider (Years)
+
+I, webkit
+  - mx-modal-date-picker measurements should place its one text field between the sides (Input view)
+
+DP-5 (first proof), webkit
+  - mx-modal-date-picker selected day that the page disables (DP-58) should stay selected and not be confirmed after a write of min, until the page enables it
+  - mx-modal-date-picker selected day that the page disables (DP-58) should stay selected and not be confirmed after a write of max, until the page enables it
+  - mx-modal-date-picker selected day that the page disables (DP-58) should stay selected and not be confirmed after a write of isDateDisabled, until the page enables it
+  - mx-modal-date-picker selection should drop a pressed day on Escape, and fire no change (DP-5)
+  - mx-modal-date-picker selection should drop a pressed day on the cancel action, and fire no change (DP-5)
+  - mx-modal-date-picker selection should drop a pressed day on a press outside, and fire no change (DP-5)
+
+DP-7a (first proof), webkit
+  - mx-modal-date-picker days that can’t be chosen (DP-7) should let a day before the selected one take a press, by min, and select nothing
+  - mx-modal-date-picker days that can’t be chosen (DP-7) should let a day before the selected one take a press, by isDateDisabled, and select nothing
+
+DP-14a (first proof), webkit
+  - mx-modal-date-picker months ltr should end five months on after five quick presses of .next (DP-14)
+  - mx-modal-date-picker months ltr should end five months on after five quick presses of .previous (DP-14)
+  - mx-modal-date-picker months rtl should end five months on after five quick presses of .next (DP-14)
+  - mx-modal-date-picker months rtl should end five months on after five quick presses of .previous (DP-14)
+
+DP-14b (first proof), webkit
+  - mx-modal-date-picker months ltr should end five months on after five quick presses of .next (DP-14)
+  - mx-modal-date-picker months ltr should end five months on after five quick presses of .previous (DP-14)
+  - mx-modal-date-picker months rtl should end five months on after five quick presses of .next (DP-14)
+  - mx-modal-date-picker months rtl should end five months on after five quick presses of .previous (DP-14)
+
+DP-15a (first proof), webkit
+  - mx-modal-date-picker months should give the shown month its name and the tab stop after a scroll by the wheel (DP-15)
+
+DP-15b (first proof), webkit
+  - mx-modal-date-picker months should give the shown month its name and the tab stop after a scroll by the wheel (DP-15)
+
+DP-22a, webkit
+  - mx-modal-date-picker selection should keep the selection at each switch, and open in the view of mode (DP-22)
+
+DP-37 (first proof), webkit
+  - mx-modal-date-picker selection should keep the view, the month and the selection of an open dialog as the window turns (DP-37)
+  - mx-modal-date-picker window that turns during a scroll (DP-37) should show the month that the button named, and no other, when it turns on its side
+  - mx-modal-date-picker window that turns during a scroll (DP-37) should show the month that the button named, and no other, when it turns upright
+  - mx-modal-date-picker window that turns during a scroll (DP-37) should show that month alone when the window turns on its side in two steps
+  - mx-modal-date-picker window that turns during a scroll (DP-37) should show that month alone when the window turns upright in two steps
+
+DP-37c and DP-37d six more times in Firefox:
+DP-37c r1: 0 of 9
+DP-37d r1: 1 of 9
+  - mx-modal-date-picker window that turns during a scroll (DP-37) should show the month that the button named, and no other, when it turns on its side
+DP-37c r2: 2 of 9
+  - mx-modal-date-picker window that turns during a scroll (DP-37) should show the month that the button named, and no other, when it turns upright
+  - mx-modal-date-picker window that turns during a scroll (DP-37) should show that month alone when the window turns upright in two steps
+DP-37d r2: 1 of 9
+  - mx-modal-date-picker window that turns during a scroll (DP-37) should show the month that the button named, and no other, when it turns upright
+DP-37c r3: 1 of 9
+  - mx-modal-date-picker window that turns during a scroll (DP-37) should show that month alone when the window turns upright in two steps
+DP-37d r3: 0 of 9
+DP-37c r4: 1 of 9
+  - mx-modal-date-picker window that turns during a scroll (DP-37) should show the month that the button named, and no other, when it turns on its side
+DP-37d r4: 1 of 9
+  - mx-modal-date-picker window that turns during a scroll (DP-37) should show that month alone when the window turns on its side in two steps
+DP-37c r5: 0 of 9
+DP-37d r5: 1 of 9
+  - mx-modal-date-picker window that turns during a scroll (DP-37) should show the month that the button named, and no other, when it turns on its side
+DP-37c r6: 0 of 9
+DP-37d r6: 2 of 9
+  - mx-modal-date-picker window that turns during a scroll (DP-37) should show that month alone when the window turns on its side in two steps
+  - mx-modal-date-picker window that turns during a scroll (DP-37) should show that month alone when the window turns upright in two steps
+
+The rows DP-37 and DP-61 without a change, 14 runs in Firefox and 14 in WebKit: 0 of 9 fail in each.
