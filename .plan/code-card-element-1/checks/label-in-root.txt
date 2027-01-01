@@ -1,0 +1,16 @@
+read-card.ts and build-card.ts with an earlier form of the probe's card, whose template had the text "Preview" itself, in place of a slot for the page's label. 2027-01-01.
+
+build-card.ts, the words of Pagefind's index:
+light Indexed 143 words
+after Indexed 142 words
+The index of "light" has "Preview Save." for the first card, and that of the others "Save.".
+
+read-card.ts webkit, WebKit 27.2:
+light
+  window.find, before the upgrade: a label true, the shown snippet true, a hidden snippet false, the label Preview true
+  window.find, after:              a label true, the shown snippet true, a hidden snippet false, the label Preview true
+after, and the same for before, together and first
+  window.find, before the upgrade: a label true, the shown snippet true, a hidden snippet false, the label Preview false
+  window.find, after:              a label true, the shown snippet true, a hidden snippet false, the label Preview false
+
+Chromium 158 and Firefox 159 found the label in both forms.

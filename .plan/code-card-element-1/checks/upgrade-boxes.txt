@@ -1,0 +1,12 @@
+node .plan/code-card-element-1/probes/upgrade-boxes.ts <the pages of build-card.ts>, at 6144ffed1, in Chromium, 2027-01-01.
+
+light containers 360px defined: mx-tabs mx-icon-button mx-tab-panel mx-tab mx-icon mx-button mx-switch-button | animations 0 | moved after the microtasks [] and in the first frame []
+  hosts read: mx-tabs mx-tab-panel mx-icon
+light containers 1280px defined: mx-tabs mx-icon-button mx-tab-panel mx-tab mx-icon mx-button mx-switch-button | animations 0 | moved after the microtasks [] and in the first frame []
+light items 360px defined: mx-icon mx-button mx-switch-button mx-icon-button mx-tab-panel mx-tab mx-tabs | animations 0 | moved after the microtasks [] and in the first frame []
+light items 1280px defined: mx-icon mx-button mx-switch-button mx-icon-button mx-tab-panel mx-tab mx-tabs | animations 0 | moved after the microtasks [] and in the first frame []
+first containers 360px defined: mx-tabs mx-icon-button mx-icon probe-card mx-tab-panel mx-tab mx-button mx-switch-button | animations 0 | moved after the microtasks [] and in the first frame []
+  hosts read: probe-card mx-tab-panel
+first containers 1280px defined: mx-tabs mx-icon-button mx-icon probe-card mx-tab-panel mx-tab mx-button mx-switch-button | animations 0 | moved after the microtasks [] and in the first frame []
+first items 360px defined: mx-button mx-switch-button mx-tab-panel mx-tab probe-card mx-tabs mx-icon-button mx-icon | animations 0 | moved after the microtasks [] and in the first frame []
+first items 1280px defined: mx-button mx-switch-button mx-tab-panel mx-tab probe-card mx-tabs mx-icon-button mx-icon | animations 0 | moved after the microtasks [] and in the first frame []

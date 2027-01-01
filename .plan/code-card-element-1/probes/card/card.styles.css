@@ -1,0 +1,100 @@
+@import '../../../../packages/site/src/styles/dot-grid.styles.css';
+
+/* The probe's copy of the card's sheet, with the host in place of the class. */
+:host {
+  display: block;
+  container-type: inline-size;
+  position: relative;
+  border-radius: 28px;
+  background-color: var(--md-sys-color-surface-container);
+  color: var(--md-sys-color-on-surface);
+}
+
+mx-tabs {
+  --md-tabs-container-color: transparent;
+
+  margin-inline: 28px;
+
+  &::part(bar) {
+    margin-inline: -16px 28px;
+    background-image: none;
+  }
+}
+
+/* Which parts the card has, by the children that the page gives it. */
+:host(:not(:state(tabs))) mx-tabs,
+:host(:not(:state(preview))) .code-preview {
+  display: none;
+}
+
+::slotted(mx-tab-panel) {
+  margin-inline: -28px;
+}
+
+/* The corners of the card's last part, which the page's block inherits. */
+:host(:not(:state(preview))) {
+  --probe-card-corner: 28px;
+}
+
+::slotted([slot='label']) {
+  margin: 0;
+  padding-inline: 24px 56px;
+  color: var(--md-sys-color-on-surface-variant);
+  font-size: var(--md-sys-typescale-label-large-size);
+  font-weight: var(--md-sys-typescale-label-large-weight);
+  line-height: 48px;
+}
+
+.code-actions {
+  position: absolute;
+  inset-block-start: 4px;
+  inset-inline-end: 8px;
+}
+
+.code-status {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-end: 56px;
+  margin: 0;
+  background-color: var(--md-sys-color-surface-container);
+  color: var(--md-sys-color-on-surface-variant);
+  font-size: var(--md-sys-typescale-body-small-size);
+  line-height: 48px;
+}
+
+@container (inline-size < 480px) {
+  .code-status {
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}
+
+.code-preview {
+  display: grid;
+  gap: 16px;
+  padding: 12px 24px 36px;
+  border-end-start-radius: 28px;
+  border-end-end-radius: 28px;
+}
+
+::slotted([slot='preview-label']) {
+  justify-self: start;
+  margin-inline-start: -6px;
+  padding-inline: 6px;
+  background-color: var(--md-sys-color-surface-container);
+  color: var(--md-sys-color-on-surface-variant);
+  font-size: var(--md-sys-typescale-label-medium-size);
+  font-weight: var(--md-sys-typescale-label-medium-weight);
+  line-height: var(--md-sys-typescale-label-medium-line-height);
+}
+
+::slotted([slot='preview']) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+}

@@ -1,0 +1,23 @@
+node .plan/code-card-element-1/probes/scrolled-bar.ts packages/site/dist 3, on a build of 6144ffed1 with the card as it is, 2027-01-01.
+
+chromium 158.0.8127.18
+  320px: [position, room] before [40,124], after [40,124]
+  320px: [position, room] before [40,124], after [40,124]
+  320px: [position, room] before [40,124], after [40,124]
+  360px: [position, room] before [40,84], after [40,84]
+  360px: [position, room] before [40,84], after [40,84]
+  360px: [position, room] before [40,84], after [40,84]
+firefox 159.0
+  320px: [position, room] before [40,124], after [40,124]
+  320px: [position, room] before [40,124], after [40,124]
+  320px: [position, room] before [40,124], after [40,124]
+  360px: [position, room] before [40,84], after [40,84]
+  360px: [position, room] before [40,84], after [40,84]
+  360px: [position, room] before [40,84], after [40,84]
+webkit 27.2
+  320px: [position, room] before [40,124], after [0,124]
+  320px: [position, room] before [40,124], after [0,124]
+  320px: [position, room] before [40,124], after [0,124]
+  360px: [position, room] before [40,84], after [0,84]
+  360px: [position, room] before [40,84], after [0,84]
+  360px: [position, room] before [40,84], after [0,84]

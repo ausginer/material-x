@@ -1,0 +1,14 @@
+<mx-tabs layout="scrollable"
+  ><slot name="tab"></slot><slot name="panel" slot="panel"></slot
+></mx-tabs>
+<slot name="label"></slot>
+<slot></slot>
+<p class="code-status" role="status"></p>
+<div class="code-actions">
+  <mx-icon-button class="code-copy" color="standard" aria-label="Copy code"
+    ><mx-icon>content_copy</mx-icon></mx-icon-button
+  >
+</div>
+<div class="code-preview dot-grid">
+  <slot name="preview-label"></slot><slot name="preview"></slot>
+</div>

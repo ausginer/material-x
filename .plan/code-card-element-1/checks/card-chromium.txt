@@ -1,0 +1,69 @@
+node .plan/code-card-element-1/probes/read-card.ts chromium <the pages of build-card.ts>, on the builds of core and material-x at 6144ffed1, 2027-01-01.
+
+chromium 158.0.8127.18
+  :host(:has(> child)), ::slotted(child)::part(bar) match: [ false, false ]
+
+light
+  360px: the picture before the upgrade is the one after: true; is light's, before and after: true, true; names and roles are light's, before and after: true, true
+  1280px: the picture before the upgrade is the one after: true; is light's, before and after: true, true; names and roles are light's, before and after: true, true
+  focus on the selected tab: mx-tab > button! | after the upgrade: mx-tab > button!
+  focus on the snippet: pre! | after the upgrade: pre!
+  focus on the copy button: mx-icon-button > button! | after the upgrade: mx-icon-button > button!
+  the tab bar at 320px, scrolled to 60 of 170: after the upgrade at 60
+  window.find, before the upgrade: a label true, the shown snippet true, a hidden snippet false, the label Preview true
+  window.find, after:              a label true, the shown snippet true, a hidden snippet false, the label Preview true
+  copied are light's: true; "<script setup>\nimport '@ydinjs"; statuses: Copied Vue, Copied the code; the shown panels: none,none,block
+  animations while the page arrives in parts: []
+  the index has, of the first two cards: Card 0. HTML React Vue <script type="module"> import '@ydinjs/material-x/button/button.js'; </script> <mx-button>Save</mx-button> import '@ydinjs/material-x/button/button.js'; export const Save = () => <mx-button>Save</mx-button>; <script setup> import '@ydinjs/material-x/button/button.js'; </script> <template> <mx-button>Save</mx-button> </template> Preview Save. Card 1. From the repository npm pnpm yarn git clone https://github.com/ausginer/material-x.git cd material-x aube install aube exec nx build @ydinjs/material-x cd .. mkdir my-app cd my-app aube add ../material-x/packages/core ../material-x/packages/material-x npm install @ydinjs/material-x pnpm add @ydinjs/material-x yarn add @ydinjs/material-x 
+
+after
+  360px: the picture before the upgrade is the one after: true; is light's, before and after: true, true; names and roles are light's, before and after: true, true
+  1280px: the picture before the upgrade is the one after: true; is light's, before and after: true, true; names and roles are light's, before and after: true, true
+  focus on the selected tab: mx-tab > button! | after the upgrade: mx-tab > button!
+  focus on the snippet: pre! | after the upgrade: pre!
+  focus on the copy button: probe-card > mx-icon-button > button! | after the upgrade: probe-card > mx-icon-button > button!
+  the tab bar at 320px, scrolled to 60 of 170: after the upgrade at 0
+  window.find, before the upgrade: a label true, the shown snippet true, a hidden snippet false, the label Preview true
+  window.find, after:              a label true, the shown snippet true, a hidden snippet false, the label Preview true
+  copied are light's: true; "<script setup>\nimport '@ydinjs"; statuses: Copied Vue, Copied the code; the shown panels: none,none,block
+  animations while the page arrives in parts: []
+  the index has, of the first two cards: Card 0. HTML React Vue <script type="module"> import '@ydinjs/material-x/button/button.js'; </script> <mx-button>Save</mx-button> import '@ydinjs/material-x/button/button.js'; export const Save = () => <mx-button>Save</mx-button>; <script setup> import '@ydinjs/material-x/button/button.js'; </script> <template> <mx-button>Save</mx-button> </template> Preview Save. Card 1. From the repository npm pnpm yarn git clone https://github.com/ausginer/material-x.git cd material-x aube install aube exec nx build @ydinjs/material-x cd .. mkdir my-app cd my-app aube add ../material-x/packages/core ../material-x/packages/material-x npm install @ydinjs/material-x pnpm add @ydinjs/material-x yarn add @ydinjs/material-x. 
+
+before
+  360px: the picture before the upgrade is the one after: true; is light's, before and after: true, true; names and roles are light's, before and after: true, true
+  1280px: the picture before the upgrade is the one after: true; is light's, before and after: true, true; names and roles are light's, before and after: true, true
+  focus on the selected tab: mx-tab > button! | after the upgrade: mx-tab > button!
+  focus on the snippet: pre! | after the upgrade: pre!
+  focus on the copy button: probe-card > mx-icon-button > button! | after the upgrade: probe-card > mx-icon-button > button!
+  the tab bar at 320px, scrolled to 60 of 170: after the upgrade at 60
+  window.find, before the upgrade: a label true, the shown snippet true, a hidden snippet false, the label Preview true
+  window.find, after:              a label true, the shown snippet true, a hidden snippet false, the label Preview true
+  copied are light's: true; "<script setup>\nimport '@ydinjs"; statuses: Copied Vue, Copied the code; the shown panels: none,none,block
+  animations while the page arrives in parts: []
+  the index has, of the first two cards: Card 0. HTML React Vue <script type="module"> import '@ydinjs/material-x/button/button.js'; </script> <mx-button>Save</mx-button> import '@ydinjs/material-x/button/button.js'; export const Save = () => <mx-button>Save</mx-button>; <script setup> import '@ydinjs/material-x/button/button.js'; </script> <template> <mx-button>Save</mx-button> </template> Preview Save. Card 1. From the repository npm pnpm yarn git clone https://github.com/ausginer/material-x.git cd material-x aube install aube exec nx build @ydinjs/material-x cd .. mkdir my-app cd my-app aube add ../material-x/packages/core ../material-x/packages/material-x npm install @ydinjs/material-x pnpm add @ydinjs/material-x yarn add @ydinjs/material-x. 
+
+together
+  360px: the picture before the upgrade is the one after: true; is light's, before and after: true, true; names and roles are light's, before and after: true, true
+  1280px: the picture before the upgrade is the one after: true; is light's, before and after: true, true; names and roles are light's, before and after: true, true
+  focus on the selected tab: mx-tab > button! | after the upgrade: mx-tab > button!
+  focus on the snippet: pre! | after the upgrade: pre!
+  focus on the copy button: probe-card > mx-icon-button > button! | after the upgrade: body
+  the tab bar at 320px, scrolled to 60 of 170: after the upgrade at 0
+  window.find, before the upgrade: a label true, the shown snippet true, a hidden snippet false, the label Preview true
+  window.find, after:              a label true, the shown snippet true, a hidden snippet false, the label Preview true
+  copied are light's: true; "<script setup>\nimport '@ydinjs"; statuses: Copied Vue, Copied the code; the shown panels: none,none,block
+  animations while the page arrives in parts: []
+  the index has, of the first two cards: Card 0. HTML React Vue <script type="module"> import '@ydinjs/material-x/button/button.js'; </script> <mx-button>Save</mx-button> import '@ydinjs/material-x/button/button.js'; export const Save = () => <mx-button>Save</mx-button>; <script setup> import '@ydinjs/material-x/button/button.js'; </script> <template> <mx-button>Save</mx-button> </template> Preview Save. Card 1. From the repository npm pnpm yarn git clone https://github.com/ausginer/material-x.git cd material-x aube install aube exec nx build @ydinjs/material-x cd .. mkdir my-app cd my-app aube add ../material-x/packages/core ../material-x/packages/material-x npm install @ydinjs/material-x pnpm add @ydinjs/material-x yarn add @ydinjs/material-x. 
+
+first
+  360px: the picture before the upgrade is the one after: true; is light's, before and after: true, true; names and roles are light's, before and after: true, true
+  1280px: the picture before the upgrade is the one after: true; is light's, before and after: true, true; names and roles are light's, before and after: true, true
+  focus on the selected tab: mx-tab > button! | after the upgrade: mx-tab > button!
+  focus on the snippet: pre! | after the upgrade: pre!
+  focus on the copy button: probe-card > mx-icon-button > button! | after the upgrade: probe-card > mx-icon-button > button!
+  the tab bar at 320px, scrolled to 60 of 170: after the upgrade at 60
+  window.find, before the upgrade: a label true, the shown snippet true, a hidden snippet false, the label Preview true
+  window.find, after:              a label true, the shown snippet true, a hidden snippet false, the label Preview true
+  copied are light's: true; "<script setup>\nimport '@ydinjs"; statuses: Copied Vue, Copied the code; the shown panels: none,none,block
+  animations while the page arrives in parts: []
+  the index has, of the first two cards: Card 0. HTML React Vue <script type="module"> import '@ydinjs/material-x/button/button.js'; </script> <mx-button>Save</mx-button> import '@ydinjs/material-x/button/button.js'; export const Save = () => <mx-button>Save</mx-button>; <script setup> import '@ydinjs/material-x/button/button.js'; </script> <template> <mx-button>Save</mx-button> </template> Preview Save. Card 1. From the repository npm pnpm yarn git clone https://github.com/ausginer/material-x.git cd material-x aube install aube exec nx build @ydinjs/material-x cd .. mkdir my-app cd my-app aube add ../material-x/packages/core ../material-x/packages/material-x npm install @ydinjs/material-x pnpm add @ydinjs/material-x yarn add @ydinjs/material-x.

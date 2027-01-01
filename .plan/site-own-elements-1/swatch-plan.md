@@ -69,6 +69,8 @@ They run on the built site. **Each row of `main` stays as it is, its selectors t
 
 ## What the code card's plan waits for
 
+**Dated 2027-01-01:** the [plan of the code card](../code-card-element-1/code-card-element-plan.md) answers these questions.
+
 **The merge of #1342,** which brings `RD-285` to `main`. The plan needs no answer of the owner. It has its own branch, its own issue and its own pull request.
 
 `RD-285` properties 4 to 6 settle what the card is, that the code is its children, and that the preview's controls are the page's. These questions need a probe, and the plan answers them:
