@@ -59,12 +59,11 @@ On 2027-01-01, for #1339 r2 and then the draft of r3, which adds property 6 of `
 
 All in Chromium.
 
-- **The width of the 119 pages and of the 404 page:** none is wider than its window, at 240px and at 320px with the text at 200%.
+- **The width of all 120 built pages,** the 404 page among them: none is wider than its window, at 240px and at 320px with the text at 200%.
 - **[The mutations](checks/part-2-mutations.txt):** each fails a row.
-- **[The text at its own size](checks/part-2-own-size.txt), witness 9,** against a build of `main` at `5c538454f` with the titles' new size: ten pages at the eight widths, and every page at 320px. Lines of text and drawn boxes differ on the four pages of property 6 alone. In addition, the names in the spec page's facts have wider boxes, which paint nothing.
+- **[The text at its own size](checks/part-2-own-size.txt), witness 9,** against a build of `main` at `5c538454f` with the titles' new size: ten pages at the eight widths, and every page at 320px. A line of text, or a drawn box by more than 0.2px, differs on the four pages of property 6 alone. In addition, the names in the spec page's facts have wider boxes, which paint nothing.
 - **[The cards](checks/part-2-cards.txt)** of all 113 pages that have them, at each 1px from 320 to 364px and at eight wider windows: only the four pages differ, up to 350px and 356px. Side by side, two cards are at most 1.6px unequal.
 - **The toolbar** of the Buttons spec page at each 1px from 320 to 1700px: each control is where it is on `main`.
-
 - **The site's rows:** the whole suite ran before the cards' basis was 7px, and eight files of it again after the merge of #1342: 660 of 662 rows pass. Every row that failed in either run passes now, but for one that timed out. Most of them failed on a machine with a load of about 50, where a limit of time was too short. The toolbar's rows TB2 are the exception, and they are [changed](#the-rows). The one left is the snapshot's _should serialize the site to the same bytes a second time_, which reached its limit of 240 seconds in both runs. `verify` runs it.
 
 ### Files shared with other open units
