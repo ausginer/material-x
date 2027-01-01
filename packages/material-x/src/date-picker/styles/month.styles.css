@@ -14,10 +14,15 @@
   display: none;
 }
 
+/* A phone's browser can enlarge every text, and a line's height with it. So the
+ * cell has its height from a length, and its line is centered over it and no
+ * higher than the text. */
 .weekday,
 .day {
-  line-height: var(--_day-size);
-  text-align: center;
+  display: grid;
+  place-content: center;
+  block-size: var(--_day-size);
+  line-height: 1;
 }
 
 .weekday {
@@ -35,7 +40,6 @@
 
   position: relative;
   isolation: isolate;
-  block-size: var(--_day-size);
   outline: none;
   color: var(--_day-color);
   font-family: var(--_date-label-text-font);

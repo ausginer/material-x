@@ -49,8 +49,8 @@
   transition: opacity var(--_exit-duration) var(--_exit-easing);
   display: grid;
   grid-template:
-    'label label' 36px
-    'headline switch' calc(var(--_header-container-height) - 36px)
+    'label label' minmax(36px, auto)
+    'headline switch' minmax(calc(var(--_header-container-height) - 36px), auto)
     'toolbar toolbar' auto
     'view view' minmax(0, 1fr)
     'actions actions' auto / minmax(0, 1fr) auto;
@@ -269,6 +269,8 @@
   );
 
   position: absolute;
+  display: grid;
+  place-content: center;
   inset-block-start: calc(var(--_row) * var(--_row-size) + 8px);
   inset-inline-start: calc(
     (var(--_column) + 0.5) * 100% / 3 -
@@ -282,9 +284,8 @@
   font-family: var(--_year-selection-year-label-text-font);
   font-size: var(--_year-selection-year-label-text-size);
   font-weight: var(--_year-selection-year-label-text-weight);
-  line-height: var(--_year-selection-year-container-height);
+  line-height: 1;
   letter-spacing: var(--_year-selection-year-label-text-tracking);
-  text-align: center;
   background-image: linear-gradient(
     var(--_year-state-layer),
     var(--_year-state-layer)
