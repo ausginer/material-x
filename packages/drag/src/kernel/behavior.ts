@@ -49,9 +49,12 @@ export interface Behavior<
    */
   command?(event: KeyboardEvent): Admission<State> | null;
   /**
-   * Everything that can fail. `state` is the admission's. Returns the operation,
-   * whose hooks run until `end`. `null` declines quietly and a throw is a fault.
-   * Neither gets `start` or `end`.
+   * Sets up the operation, once the pointer has crossed the threshold or `command`
+   * has admitted a key. Do everything that can fail here. Return the operation,
+   * whose hooks run until `end`, or `null` to decline quietly. A throw is a fault.
+   * After `null` or a throw, neither `start` nor `end` runs.
+   *
+   * @param state - The `state` of the admission.
    */
   activate(drag: Drag<Operation>, state: State): Operation | null;
 }
