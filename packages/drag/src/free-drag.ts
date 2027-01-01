@@ -43,8 +43,9 @@ export type {
 
 export interface FreeDragController {
   /**
-   * The bounds, and during a drag the drop targets, are stale: re-read them at
-   * their next read.
+   * Makes the library read the bounds and the drop targets again at their next use in
+   * a drag. Call it when they move or change size during the drag for another reason
+   * than a scroll or a resize. Between drags nothing needs to be called.
    */
   invalidate(): void;
   /** Places the visual at a viewport point and keeps following the pointer. */
@@ -53,7 +54,36 @@ export interface FreeDragController {
   requestDestroy(): Promise<void>;
 }
 
-/** Makes `root` draggable anywhere. */
+/**
+ * Lets the user drag `root` anywhere on the page. `onDrop` decides whether a drop
+ * is accepted, and `onEnd` commits the new position. Between the two, the library
+ * restores the styles that it wrote, so a position written in `onDrop` is lost.
+ *
+ * ```ts given box: HTMLElement
+ * let x = 0;
+ * let y = 0;
+ *
+ * const controller = freeDrag(box, {
+ *   onDrop: () => FreeDragResolution.accept(),
+ *   onEnd(result) {
+ *     if (result.type === 'accepted') {
+ *       x += result.request.localDeltaX;
+ *       y += result.request.localDeltaY;
+ *       box.style.translate = `${x}px ${y}px`;
+ *     }
+ *   },
+ * });
+ * ```
+ *
+ * The caller makes sure that:
+ *
+ * - `root` is connected, and stays in its document during a drag.
+ * - `root`, or its handle, has `touch-action: none` for touch input and
+ *   `user-select: none` for text. A natively draggable one, such as a link or an
+ *   image, has `draggable="false"`.
+ * - `config` has a `home` when a scrolling container can move `root` during a
+ *   drag. Without it, the offset of the drop is then wrong.
+ */
 export function freeDrag(
   root: HTMLElement,
   config: FreeDragConfig,

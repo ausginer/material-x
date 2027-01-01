@@ -1,0 +1,10 @@
+import {createRequire} from 'node:module';import {readFileSync,writeFileSync} from 'node:fs';
+const [root]=process.argv.slice(2);const ts=createRequire(root+'/package.json')('typescript');
+const L=[["draggable","draggable"],["requestStep","kernel/drag"],["requestCancel","kernel/drag"],["activate","kernel/behavior"],["DraggableController","kernel/gesture"],["requestStep","kernel/gesture"],["requestCancel","kernel/gesture"],["requestDestroy","kernel/gesture"],["items","sortable/behavior"],["sortable","sortable"],["invalidate","sortable"],["PlaceholderFactory","sortable/placement"],["y","sortable/y"],["layoutAnimation","sortable/layout-animation"],["freeDrag","free-drag"],["invalidate","free-drag"],["onDrop","free-drag/behavior"],["dropTargets","free-drag/drop-targets"],["landing","shared/landing"],["Lifter","lift"],["acquire","lift"]];
+for(const [name,path] of L){const p=root+'/packages/drag/'+path+'.d.ts';const text=readFileSync(p,'utf8');
+const host={getScriptFileNames:()=>[p],getScriptVersion:()=>'1',getScriptSnapshot:f=>{try{return ts.ScriptSnapshot.fromString(readFileSync(f,'utf8'))}catch{}},getCurrentDirectory:()=>root,getCompilationSettings:()=>({target:99,module:99,moduleResolution:100,noEmit:true}),getDefaultLibFileName:o=>ts.getDefaultLibFilePath(o),fileExists:ts.sys.fileExists,readFile:ts.sys.readFile};
+const ls=ts.createLanguageService(host);
+const re=new RegExp('(?:function|class|type|readonly|^ {2}) ?('+name+')\\b','gm');
+for(const m of text.matchAll(re)){const at=m.index+m[0].length-name.length;const q=ls.getQuickInfoAtPosition(p,at+1);const doc=ts.displayPartsToString(q?.documentation);if(!doc)continue;
+const s=text.lastIndexOf('/**',at),e=text.indexOf('*/',s);const body=text.slice(s+3,e).split('\n').map(l=>l.replace(/^\s*\* ?/,'')).join('\n');const before=body.split(/^@/m)[0];
+const n=x=>x.replace(/\s+/g,' ').trim();console.log(name,'| words',n(doc).split(' ').length,'| the whole text before the tags:',n(doc)===n(before),'| tags:',(q.tags??[]).map(t=>t.name).join(' '));}}
