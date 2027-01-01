@@ -1,0 +1,81 @@
+The runs of the recheck, 2027-01-01, over c5ac874fb, on 12 cores. "load" is the machine's load of one minute at the start and at the end. Other sessions used the machine during all of them. Parts 1 to 3 had 6 of the 12 cores.
+
+# 1. The picker's eight behavior and spec files and the five shared suites, unmutated, one engine after another
+The second line of an engine has for each file: its result, and its passed, failed and skipped rows.
+  chromium exit 0 load 41.11 -> 57.30 387s passed 1121 failed 0 skipped 0
+  {"axe.browser.test.ts":["passed",187,0,0],"default-keywords.browser.test.ts":["passed",35,0,0],"reduced-motion.browser.test.ts":["passed",117,0,0],"traits-baseline.browser.test.ts":["passed",1,0,0],"core/hidden.browser.test.ts":["passed",415,0,0],"date-picker/modal-date-picker-calendar.browser.test.ts":["passed",52,0,0],"date-picker/modal-date-picker-motion.browser.test.ts":["passed",6,0,0],"date-picker/modal-date-picker-no-temporal.browser.test.ts":["passed",1,0,0],"date-picker/modal-date-picker-rest.browser.test.ts":["passed",56,0,0],"date-picker/modal-date-picker-ripple.browser.test.ts":["passed",9,0,0],"date-picker/modal-date-picker-scroll.browser.test.ts":["passed",99,0,0],"date-picker/modal-date-picker.browser.test.ts":["passed",104,0,0],"date-picker/modal-date-picker.spec.browser.test.ts":["passed",39,0,0]}
+  firefox exit 0 load 57.30 -> 15.70 457s passed 904 failed 0 skipped 217
+  {"axe.browser.test.ts":["passed",0,0,187],"default-keywords.browser.test.ts":["passed",35,0,0],"reduced-motion.browser.test.ts":["passed",117,0,0],"traits-baseline.browser.test.ts":["passed",1,0,0],"core/hidden.browser.test.ts":["passed",415,0,0],"date-picker/modal-date-picker-calendar.browser.test.ts":["passed",50,0,2],"date-picker/modal-date-picker-motion.browser.test.ts":["passed",6,0,0],"date-picker/modal-date-picker-no-temporal.browser.test.ts":["passed",1,0,0],"date-picker/modal-date-picker-rest.browser.test.ts":["passed",54,0,2],"date-picker/modal-date-picker-ripple.browser.test.ts":["passed",7,0,2],"date-picker/modal-date-picker-scroll.browser.test.ts":["passed",75,0,24],"date-picker/modal-date-picker.browser.test.ts":["passed",104,0,0],"date-picker/modal-date-picker.spec.browser.test.ts":["passed",39,0,0]}
+  webkit exit 0 load 15.70 -> 24.12 238s passed 900 failed 0 skipped 221
+  {"axe.browser.test.ts":["passed",0,0,187],"default-keywords.browser.test.ts":["passed",35,0,0],"reduced-motion.browser.test.ts":["passed",117,0,0],"traits-baseline.browser.test.ts":["passed",1,0,0],"core/hidden.browser.test.ts":["passed",415,0,0],"date-picker/modal-date-picker-calendar.browser.test.ts":["passed",50,0,2],"date-picker/modal-date-picker-motion.browser.test.ts":["passed",6,0,0],"date-picker/modal-date-picker-no-temporal.browser.test.ts":["passed",1,0,0],"date-picker/modal-date-picker-rest.browser.test.ts":["passed",54,0,2],"date-picker/modal-date-picker-ripple.browser.test.ts":["passed",7,0,2],"date-picker/modal-date-picker-scroll.browser.test.ts":["passed",74,0,25],"date-picker/modal-date-picker.browser.test.ts":["passed",103,0,1],"date-picker/modal-date-picker.spec.browser.test.ts":["passed",37,0,2]}
+
+# 2. DP-64's three rows and DP-65's 16 rows of a wheel across and one downward, ten runs in each engine, with 18 busy loops on the same 6 cores
+WebKit skips the row with Shift.
+  chromium run 1 exit 0 loops 18 on 6 cores, load 23.82 -> 35.75, 56s | passed 19 failed 0
+  chromium run 2 exit 0 loops 18 on 6 cores, load 35.75 -> 40.51, 52s | passed 19 failed 0
+  chromium run 3 exit 0 loops 18 on 6 cores, load 40.51 -> 39.93, 53s | passed 19 failed 0
+  chromium run 4 exit 0 loops 18 on 6 cores, load 39.93 -> 41.75, 44s | passed 19 failed 0
+  chromium run 5 exit 0 loops 18 on 6 cores, load 41.75 -> 44.13, 57s | passed 19 failed 0
+  chromium run 6 exit 0 loops 18 on 6 cores, load 44.13 -> 45.08, 49s | passed 19 failed 0
+  chromium run 7 exit 0 loops 18 on 6 cores, load 45.08 -> 50.71, 65s | passed 19 failed 0
+  chromium run 8 exit 0 loops 18 on 6 cores, load 50.71 -> 48.96, 72s | passed 19 failed 0
+  chromium run 9 exit 0 loops 18 on 6 cores, load 48.96 -> 44.78, 55s | passed 19 failed 0
+  chromium run 10 exit 0 loops 18 on 6 cores, load 44.78 -> 44.28, 50s | passed 19 failed 0
+  firefox run 1 exit 0 loops 18 on 6 cores, load 43.03 -> 35.89, 76s | passed 19 failed 0
+  firefox run 2 exit 0 loops 18 on 6 cores, load 35.89 -> 39.35, 70s | passed 19 failed 0
+  firefox run 3 exit 0 loops 18 on 6 cores, load 39.35 -> 38.22, 77s | passed 19 failed 0
+  firefox run 4 exit 0 loops 18 on 6 cores, load 38.22 -> 39.51, 70s | passed 19 failed 0
+  firefox run 5 exit 0 loops 18 on 6 cores, load 39.51 -> 38.33, 70s | passed 19 failed 0
+  firefox run 6 exit 0 loops 18 on 6 cores, load 38.33 -> 39.25, 75s | passed 19 failed 0
+  firefox run 7 exit 0 loops 18 on 6 cores, load 39.25 -> 59.83, 81s | passed 19 failed 0
+  firefox run 8 exit 0 loops 18 on 6 cores, load 59.83 -> 63.82, 108s | passed 19 failed 0
+  firefox run 9 exit 0 loops 18 on 6 cores, load 63.82 -> 65.77, 98s | passed 19 failed 0
+  firefox run 10 exit 0 loops 18 on 6 cores, load 65.77 -> 51.66, 87s | passed 19 failed 0
+  webkit run 1 exit 0 loops 18 on 6 cores, load 50.89 -> 47.50, 70s | passed 18 failed 0
+  webkit run 2 exit 0 loops 18 on 6 cores, load 47.50 -> 42.81, 60s | passed 18 failed 0
+  webkit run 3 exit 0 loops 18 on 6 cores, load 42.81 -> 76.67, 94s | passed 18 failed 0
+  webkit run 4 exit 0 loops 18 on 6 cores, load 76.67 -> 76.73, 95s | passed 18 failed 0
+  webkit run 5 exit 0 loops 18 on 6 cores, load 76.73 -> 77.76, 98s | passed 18 failed 0
+  webkit run 6 exit 0 loops 18 on 6 cores, load 77.76 -> 68.48, 103s | passed 18 failed 0
+  webkit run 7 exit 0 loops 18 on 6 cores, load 68.48 -> 58.02, 97s | passed 18 failed 0
+  webkit run 8 exit 0 loops 18 on 6 cores, load 58.02 -> 49.01, 56s | passed 18 failed 0
+  webkit run 9 exit 0 loops 18 on 6 cores, load 49.01 -> 51.89, 87s | passed 18 failed 0
+  webkit run 10 exit 0 loops 18 on 6 cores, load 51.89 -> 60.64, 83s | passed 18 failed 0
+
+# 3. Mutations of mutations-5.json, each alone and restored after, with the rows of DP-64 and DP-65
+The list has the failed rows by their title.
+  M1b | only a scroll that code started is watched, and the wheel ends its time | chromium | load | 57.30 | passed | 9 | failed | 30 | {"DP-64 should leave the button’s scroll for a wheel that turns the months back":2,"DP-64 should leave the months where a finger holds them, until it leaves":2,"DP-64 should leave the button’s scroll for a wheel with Shift that turns the months back":1,"DP-65 should end at a month after a wheel of N of a month without the browser’s snapping":12,"DP-65 should end at a month after a wheel across and one downward N":13}
+  M2 | 3.6px counts as in place | chromium | load | 47.88 | passed | 35 | failed | 4 | {"DP-65 should end at a month after a wheel of N of a month without the browser’s snapping":4}
+  M10 | scrollend alone ends a scroll | chromium | load | 46.66 | passed | 36 | failed | 3 | {"DP-64 should end at the month that the button named with a wheel turned downward Nms after the press":3}
+  M11 | every wheel takes the scroll over | chromium | load | 49.75 | passed | 38 | failed | 1 | {"DP-64 should end at the month that the button named with a wheel turned downward Nms after the press":1}
+  M12 | no wheel takes the scroll over | chromium | load | 49.28 | passed | 36 | failed | 3 | {"DP-64 should leave the button’s scroll for a wheel that turns the months back":2,"DP-64 should leave the button’s scroll for a wheel with Shift that turns the months back":1}
+  M13 | no wheel with Shift takes the scroll over | chromium | load | 48.09 | passed | 38 | failed | 1 | {"DP-64 should leave the button’s scroll for a wheel with Shift that turns the months back":1}
+  M1b | only a scroll that code started is watched, and the wheel ends its time | firefox | load | 64.00 | passed | 19 | failed | 16 | {"DP-64 should leave the button’s scroll for a wheel that turns the months back":2,"DP-64 should leave the button’s scroll for a wheel with Shift that turns the months back":1,"DP-65 should end at a month after a wheel of N of a month without the browser’s snapping":12,"DP-65 should end at a month after a wheel across and one downward N":1}
+  M2 | 3.6px counts as in place | firefox | load | 62.90 | passed | 31 | failed | 4 | {"DP-65 should end at a month after a wheel of N of a month without the browser’s snapping":4}
+  M10 | scrollend alone ends a scroll | firefox | load | 54.95 | passed | 23 | failed | 12 | {"DP-65 should end at a month after a wheel of N of a month without the browser’s snapping":12}
+  M11 | every wheel takes the scroll over | firefox | load | 52.87 | passed | 35 | failed | 0 | {}
+  M12 | no wheel takes the scroll over | firefox | load | 43.66 | passed | 32 | failed | 3 | {"DP-64 should leave the button’s scroll for a wheel that turns the months back":2,"DP-64 should leave the button’s scroll for a wheel with Shift that turns the months back":1}
+  M13 | no wheel with Shift takes the scroll over | firefox | load | 33.93 | passed | 34 | failed | 1 | {"DP-64 should leave the button’s scroll for a wheel with Shift that turns the months back":1}
+  M1b | only a scroll that code started is watched, and the wheel ends its time | webkit | load | 31.95 | passed | 7 | failed | 27 | {"DP-64 should leave the button’s scroll for a wheel that turns the months back":2,"DP-65 should end at a month after a wheel of N of a month without the browser’s snapping":12,"DP-65 should end at a month after a wheel across and one downward N":13}
+  M2 | 3.6px counts as in place | webkit | load | 31.39 | passed | 30 | failed | 4 | {"DP-65 should end at a month after a wheel of N of a month without the browser’s snapping":4}
+  M10 | scrollend alone ends a scroll | webkit | load | 31.73 | passed | 34 | failed | 0 | {}
+  M11 | every wheel takes the scroll over | webkit | load | 39.69 | passed | 34 | failed | 0 | {}
+  M12 | no wheel takes the scroll over | webkit | load | 30.72 | passed | 32 | failed | 2 | {"DP-64 should leave the button’s scroll for a wheel that turns the months back":2}
+  M13 | no wheel with Shift takes the scroll over | webkit | load | 25.78 | passed | 34 | failed | 0 | {} |
+
+# 4. DP-65's 16 rows of a wheel across and one downward, as they are now and as they were at 8ba2ce593, under two of the same mutations, with all cores and no busy loops
+  row now | M1b | firefox | load 22.36 | passed 2 | failed 14
+  row before | M1b | firefox | load 20.35 | passed 0 | failed 16
+  row now | M1b | firefox | load 20.67 | passed 4 | failed 12
+  row before | M1b | firefox | load 19.43 | passed 5 | failed 11
+  row now | M1b | firefox | load 23.75 | passed 6 | failed 10
+  row before | M1b | firefox | load 25.66 | passed 12 | failed 4
+  row now | M10 | chromium | load 29.05 | passed 16 | failed 0
+  row before | M10 | chromium | load 32.29 | passed 12 | failed 4
+  row now | M10 | chromium | load 33.74 | passed 12 | failed 4
+  row before | M10 | chromium | load 33.17 | passed 15 | failed 1 |
+
+# 5. The confirm action while the page excludes the selected date, Chromium (../probes/confirm-6.browser.test.ts.txt)
+value 2025-08-17, max 2025-08-10
+  mode calendar: the confirm button is disabled
+  mode input: the confirm button isn't disabled, and a click on it leaves the dialog open
