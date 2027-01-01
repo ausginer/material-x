@@ -345,6 +345,53 @@ describe('mx-text-field pressed beside its value (#1370)', () => {
     },
   );
 
+  // Firefox leaves such a caret where it is, because nothing there moves it
+  // without a risk to the typed text.
+  it.skipIf(server.browser === 'firefox').each(['email', 'number'] as const)(
+    'should move the caret from the middle of a field of the type %s to the end',
+    async (type) => {
+      const field = await renderField({ type });
+      controlOf(field).focus();
+      await userEvent.keyboard('{End}{ArrowLeft}{ArrowLeft}{ArrowLeft}');
+      await press([boxOf(field).left + EDGE, firstLineOf(field)]);
+
+      expect(await typeIn(field)).toBe(TYPED.end);
+    },
+  );
+
+  it.each([
+    ['1e', '1e5'],
+    ['-', '-5'],
+  ])(
+    'should keep the text "%s", which a number shows and which is no value',
+    async (text, typed) => {
+      const field = await renderField({ type: 'number', value: '' });
+      controlOf(field).focus();
+      await userEvent.keyboard(text);
+      await press([boxOf(field).right - EDGE, firstLineOf(field)]);
+      await userEvent.keyboard('5');
+
+      expect(field.value).toBe(typed);
+    },
+  );
+
+  it('should fire no input and no change by a press beside a text that is no value', async () => {
+    const field = await renderField({ type: 'number', value: '' });
+    controlOf(field).focus();
+    await userEvent.keyboard('1e');
+    const fired: string[] = [];
+
+    for (const name of ['input', 'change']) {
+      controlOf(field).addEventListener(name, ({ type }) => {
+        fired.push(type);
+      });
+    }
+
+    await press([boxOf(field).right - EDGE, firstLineOf(field)]);
+
+    expect(fired).toEqual([]);
+  });
+
   it('should have its whole value selected by Tab', async () => {
     const field = await renderField();
     await userEvent.keyboard(TAB);

@@ -13,11 +13,12 @@ function moveCaretToEnd(control: Control): void {
   // Firefox doesn't move the caret of a control in this way, and selects the
   // whole value when Tab focuses it. A new value puts the caret at its end. The
   // value is written only when it is the text that the control shows, because a
-  // `number` that shows "12." has the value "12". In the other browsers nothing
+  // `number` that shows "12." has the value "12". One that shows "1e" has an
+  // empty value, so an empty one is never written. In the other browsers nothing
   // is selected any more.
   const selected = selection.toString();
 
-  if (selected === control.value) {
+  if (selected && selected === control.value) {
     control.value = '';
     control.value = selected;
   }
