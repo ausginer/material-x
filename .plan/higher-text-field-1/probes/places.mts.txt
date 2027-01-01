@@ -1,0 +1,48 @@
+// Where does a press put the caret on the label, beside the lines of a multiline value, and beside a value longer than its field, next to a native control with a padding? What do Tab and focus() select, what does a press on a link or a button in a slot do, and can the supporting text be selected by a drag? As built and with the press handler of probes/keys.mts.txt.
+// <scratch>/head.js is the bundle of probes/bar.mts.txt. Run: ENG=<engine> node <this file>.
+import { createRequire } from 'node:module';
+import { readFile } from 'node:fs/promises';
+const ROOT='<repository>',S='<scratch>';
+const pw=createRequire(ROOT+'/packages/material-x/package.json')('playwright');
+const engine=process.env.ENG??'chromium';
+const LB='<span slot="label">Name of it</span>',SU='<span slot="support">Support <a href="#x">link</a></span>',TR='<button slot="trail">b</button>';
+const L3='aaaa\nbbbb\ncccc',LONG='0123456789'.repeat(8);
+const N='box-sizing:border-box;inline-size:260px;border:0;font:16px/24px sans-serif;background:#eee;resize:none;padding:24px 16px 8px;';
+const cases={
+ 'native textarea, 3 lines':['<textarea style="'+N+'block-size:104px"></textarea>',L3],
+ 'native input, a long value':['<input style="'+N+'block-size:56px">',LONG],
+ 'text-field filled':['<mx-text-field style="inline-size:260px">'+LB+SU+TR+'</mx-text-field>','12345'],
+ 'text-field outlined':['<mx-text-field outlined style="inline-size:260px">'+LB+SU+TR+'</mx-text-field>','12345'],
+ 'text-field filled, empty':['<mx-text-field style="inline-size:260px">'+LB+SU+TR+'</mx-text-field>',''],
+ 'text-field filled, a long value':['<mx-text-field style="inline-size:260px">'+LB+SU+'</mx-text-field>',LONG],
+ 'multiline-text-field filled, 3 lines':['<mx-multiline-text-field style="inline-size:260px">'+LB+SU+'</mx-multiline-text-field>',L3],
+ 'multiline-text-field outlined, 3 lines':['<mx-multiline-text-field outlined style="inline-size:260px">'+LB+SU+'</mx-multiline-text-field>',L3],
+};
+const HANDLER=()=>{for(const h of document.querySelectorAll('mx-text-field,mx-multiline-text-field')){const i=h.shadowRoot.querySelector('.input');h.addEventListener('mousedown',e=>{if(e.composedPath()[0]===i||i.disabled||e.composedPath().some(n=>n.matches?.('a,button')))return;e.preventDefault();const r=i.getBoundingClientRect();const end=e.clientY>r.bottom||(e.clientY>=r.top&&e.clientX>r.right);i.focus();try{const n=end?i.value.length:0;i.setSelectionRange(n,n)}catch{}})}};
+const b=await pw[engine].launch();
+for(const trial of ['as built','a press handler'])for(const touch of [false,true]){
+ console.log('\n## '+engine+', '+(touch?'a tap':'a mouse')+', '+trial+': the caret or the selection, without the focus / with the focus and the caret at 2, and the scroll of the control in brackets');
+ for(const [name,[html,V]] of Object.entries(cases)){const host=name.includes('text-field');if(trial!=='as built'&&!host)continue;
+  const ctx=await b.newContext({viewport:{width:400,height:300},reducedMotion:'reduce',hasTouch:touch});const p=await ctx.newPage();p.on('pageerror',e=>console.log('ERR',e.message));
+  await p.setContent('<!doctype html><body style="margin:40px 16px"><a id="before" href="#b">before</a><div id="c">'+html+'</div>');await p.addScriptTag({type:'module',content:await readFile(S+'/head.js','utf8')});await p.waitForTimeout(100);
+  if(trial!=='as built')await p.evaluate(HANDLER);
+  const g=await p.evaluate(V=>{const h=document.querySelector('#c > *');globalThis.H=h;globalThis.I=h.shadowRoot?.querySelector('.input')??h;I.value=V;if(h!==I)h.value=V;const q=I.getBoundingClientRect(),B=h.getBoundingClientRect(),n=h===I,l=h.querySelector('[slot=label]')?.getBoundingClientRect();return {x:q.left+(n?16:0),r:q.right-(n?16:0),t:q.top+(n?24:0),b:q.bottom-(n?8:0),L:B.left,R:B.right,lx:l?(l.left+l.right)/2:0,ly:l?(l.top+l.bottom)/2:0}},V);
+  await p.waitForTimeout(300);
+  const l=await p.evaluate(()=>{const l=H.querySelector('[slot=label]')?.getBoundingClientRect();return l?[(l.left+l.right)/2,(l.top+l.bottom)/2]:null});
+  const pts={};if(l)pts['on the label']=l;
+  if(name.includes('3 lines'))Object.assign(pts,{'before line 2':[g.L+5,g.t+36],'after line 2, in the padding':[g.R-5,g.t+36],'after line 3, in the padding':[g.R-5,g.t+60]});
+  else Object.assign(pts,{'before the value':[g.L+5,(g.t+g.b)/2],'after the value, in the padding':[g.R-5,(g.t+g.b)/2]});
+  const out=[];
+  const st=()=>p.evaluate(()=>{const a=document.activeElement;return (a===H?'':'NO FOCUS ')+(I.selectionStart===I.selectionEnd?I.selectionStart:I.selectionStart+'-'+I.selectionEnd)+' ['+Math.round(I.scrollLeft)+']'});
+  for(const [k,[x,y]] of Object.entries(pts)){const r=[];for(const had of [false,true]){await p.evaluate(had=>{document.activeElement?.blur?.();I.setSelectionRange(0,0);I.scrollLeft=0;if(had){I.focus();const n=Math.min(2,I.value.length);I.setSelectionRange(n,n)}},had);await p.waitForTimeout(touch?400:550);if(touch)await p.touchscreen.tap(x,y);else await p.mouse.click(x,y);await p.waitForTimeout(touch?150:40);r.push(await st())}out.push(k+': '+r.join(' / '))}
+  if(host&&!touch){
+   if(trial==='as built'){await p.evaluate(()=>{document.activeElement?.blur?.();I.setSelectionRange(Math.min(2,I.value.length),Math.min(2,I.value.length));I.blur();H.focus()});out.push('focus(): '+await st());
+    await p.evaluate(()=>{document.activeElement?.blur?.();I.setSelectionRange(Math.min(2,I.value.length),Math.min(2,I.value.length));I.blur();document.querySelector('#before').focus()});await p.keyboard.press(engine==='webkit'?'Alt+Tab':'Tab');out.push('Tab: '+await st());}
+   const s=await p.evaluate(()=>{const e=H.querySelector('[slot=support]'),q=e.getBoundingClientRect(),a=e.querySelector('a').getBoundingClientRect(),b=H.querySelector('button')?.getBoundingClientRect();globalThis.C=[];H.addEventListener('click',e=>C.push(e.target.localName));return {x:q.left,y:(q.top+q.bottom)/2,ax:(a.left+a.right)/2,b:b?[(b.left+b.right)/2,(b.top+b.bottom)/2]:null}});
+   await p.evaluate(()=>{document.activeElement?.blur?.();getSelection().removeAllRanges()});await p.waitForTimeout(550);
+   await p.mouse.move(s.x+1,s.y);await p.mouse.down();await p.mouse.move(s.x+20,s.y,{steps:4});await p.mouse.move(s.x+45,s.y,{steps:4});await p.mouse.up();out.push('a drag over the supporting text selects "'+await p.evaluate(()=>getSelection().toString())+'", the field '+await st());
+   for(const [k,q] of [['a press on the link in support',[s.ax,s.y]],['a press on the button in trail',s.b]]){if(!q)continue;await p.evaluate(()=>{document.activeElement?.blur?.();C.length=0});await p.waitForTimeout(550);await p.mouse.click(q[0],q[1]);out.push(k+': the focus on '+await p.evaluate(()=>document.activeElement.localName+', click at '+C.join()))}
+  }
+  console.log(name+(host?' | control '+(g.t-40)+' to '+(g.b-40):'')+'\n    '+out.join('\n    '));await ctx.close();
+ }}
+await b.close();

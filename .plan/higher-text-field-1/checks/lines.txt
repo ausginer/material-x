@@ -1,0 +1,216 @@
+The readings of probes/lines.mts.txt at 4e7a991a6, whose package sources are those of main at 55b8f56d5.
+The handler asks caretPositionFromPoint for the place at the point of the control nearest to the press. The native controls and the fields have different fonts, so a text that wraps breaks at other places.
+
+## chromium 158.0.8127.18, a mouse: the caret after a press, without the focus / with the focus and the caret at 2, and the scroll of the control in brackets
+5 digits, native
+    above 0 [0] / 0 [0]
+    below 5 [0] / 5 [0]
+    before 0 [0] / 0 [0]
+    after 5 [0] / 5 [0]
+5 digits, with the handler
+    above 0 [0] / 0 [0]
+    below 5 [0] / 5 [0]
+    before 0 [0] / 0 [0]
+    after 5 [0] / 5 [0]
+a long value, native
+    above 0 [0] / 0 [0]
+    below 80 [0] / 80 [0]
+    before 0 [0] / 0 [0]
+    after 27 [0] / 27 [0]
+a long value, with the handler
+    above 0 [0] / 0 [0]
+    below 80 [452] / 80 [0]
+    before 0 [0] / 0 [0]
+    after 27 [116] / 27 [0]
+3 lines, native
+    above 0 [0] / 0 [0]
+    below 14 [0] / 14 [0]
+    before line 2 5 [0] / 5 [0]
+    after line 2 9 [0] / 9 [0]
+3 lines, with the handler
+    above 0 [0] / 0 [0]
+    below 14 [0] / 14 [0]
+    before line 2 5 [0] / 5 [0]
+    after line 2 9 [0] / 9 [0]
+a text that wraps, native
+    above 0 [0] / 0 [0]
+    below 89 [0] / 89 [0]
+    before line 2 25 [0] / 25 [0]
+    after line 2 50 [0] / 50 [0]
+a text that wraps, with the handler
+    above 0 [0] / 0 [0]
+    below 99 [0] / 99 [0]
+    before line 2 30 [0] / 30 [0]
+    after line 2 60 [0] / 60 [0]
+Hebrew, right to left, native
+    above 0 [0] / 0 [0]
+    below 5 [0] / 5 [0]
+    before 0 [0] / 0 [0]
+    after 5 [0] / 5 [0]
+Hebrew, right to left, with the handler
+    above 0 [0] / 0 [0]
+    below 5 [0] / 5 [0]
+    before 0 [0] / 0 [0]
+    after 5 [0] / 5 [0]
+5 digits, right to left, native
+    above 0 [0] / 0 [0]
+    below 5 [0] / 5 [0]
+    before 0 [0] / 0 [0]
+    after 5 [0] / 5 [0]
+5 digits, right to left, with the handler
+    above 0 [0] / 0 [0]
+    below 5 [0] / 5 [0]
+    before 0 [0] / 0 [0]
+    after 5 [0] / 5 [0]
+3 lines, right to left, native
+    above 0 [0] / 0 [0]
+    below 17 [0] / 17 [0]
+    before line 2 6 [0] / 6 [0]
+    after line 2 11 [0] / 11 [0]
+3 lines, right to left, with the handler
+    above 0 [0] / 0 [0]
+    below 17 [0] / 17 [0]
+    before line 2 6 [0] / 6 [0]
+    after line 2 11 [0] / 11 [0]
+## firefox 159.0, a mouse: the caret after a press, without the focus / with the focus and the caret at 2, and the scroll of the control in brackets
+5 digits, native
+    above 0 [0] / 0 [0]
+    below 5 [0] / 5 [0]
+    before 0 [0] / 0 [0]
+    after 5 [0] / 5 [0]
+5 digits, with the handler
+    above 0 [0] / 0 [0]
+    below 5 [0] / 5 [0]
+    before 0 [0] / 0 [0]
+    after 5 [0] / 5 [0]
+a long value, native
+    above 0 [0] / 0 [0]
+    below 80 [0] / 80 [0]
+    before 0 [0] / 0 [0]
+    after 25 [0] / 25 [0]
+a long value, with the handler
+    above 0 [0] / 0 [0]
+    below 80 [580] / 80 [580]
+    before 0 [0] / 0 [0]
+    after 22 [0] / 22 [0]
+3 lines, native
+    above 0 [0] / 0 [0]
+    below 14 [0] / 14 [0]
+    before line 2 5 [0] / 5 [0]
+    after line 2 9 [0] / 9 [0]
+3 lines, with the handler
+    above 0 [0] / 0 [0]
+    below 14 [0] / 14 [0]
+    before line 2 5 [0] / 5 [0]
+    after line 2 9 [0] / 9 [0]
+a text that wraps, native
+    above 0 [0] / 0 [0]
+    below 89 [0] / 89 [0]
+    before line 2 25 [0] / 25 [0]
+    after line 2 50 [0] / 50 [0]
+a text that wraps, with the handler
+    above 0 [0] / 0 [0]
+    below 99 [0] / 99 [0]
+    before line 2 25 [0] / 25 [0]
+    after line 2 50 [0] / 50 [0]
+Hebrew, right to left, native
+    above 0 [0] / 0 [0]
+    below 5 [0] / 5 [0]
+    before 0 [0] / 0 [0]
+    after 5 [0] / 5 [0]
+Hebrew, right to left, with the handler
+    above 0 [0] / 0 [0]
+    below 5 [0] / 5 [0]
+    before 0 [0] / 0 [0]
+    after 5 [0] / 5 [0]
+5 digits, right to left, native
+    above 0 [0] / 0 [0]
+    below 5 [0] / 5 [0]
+    before 5 [0] / 5 [0]
+    after 0 [0] / 0 [0]
+5 digits, right to left, with the handler
+    above 0 [0] / 0 [0]
+    below 5 [0] / 5 [0]
+    before 5 [0] / 5 [0]
+    after 0 [0] / 0 [0]
+3 lines, right to left, native
+    above 0 [0] / 0 [0]
+    below 17 [0] / 17 [0]
+    before line 2 6 [0] / 6 [0]
+    after line 2 11 [0] / 11 [0]
+3 lines, right to left, with the handler
+    above 0 [0] / 0 [0]
+    below 17 [0] / 17 [0]
+    before line 2 6 [0] / 6 [0]
+    after line 2 11 [0] / 11 [0]
+## webkit 27.2, a mouse: the caret after a press, without the focus / with the focus and the caret at 2, and the scroll of the control in brackets
+5 digits, native
+    above 0 [0] / 0 [0]
+    below 5 [0] / 5 [0]
+    before 0 [0] / 0 [0]
+    after 5 [0] / 5 [0]
+5 digits, with the handler
+    above 0 [0] / 0 [0]
+    below 5 [0] / 5 [0]
+    before 0 [0] / 0 [0]
+    after 5 [0] / 5 [0]
+a long value, native
+    above 0 [0] / 0 [0]
+    below 80 [0] / 80 [0]
+    before 0 [0] / 0 [0]
+    after 25 [0] / 25 [0]
+a long value, with the handler
+    above 0 [0] / 0 [0]
+    below 80 [579] / 80 [0]
+    before 0 [0] / 0 [0]
+    after 22 [0] / 22 [0]
+3 lines, native
+    above 0 [0] / 0 [0]
+    below 14 [0] / 14 [0]
+    before line 2 5 [0] / 5 [0]
+    after line 2 9 [0] / 9 [0]
+3 lines, with the handler
+    above 0 [0] / 0 [0]
+    below 14 [0] / 14 [0]
+    before line 2 5 [0] / 5 [0]
+    after line 2 9 [0] / 9 [0]
+a text that wraps, native
+    above 0 [0] / 0 [0]
+    below 89 [0] / 89 [0]
+    before line 2 25 [0] / 25 [0]
+    after line 2 50 [0] / 50 [0]
+a text that wraps, with the handler
+    above 0 [0] / 0 [0]
+    below 99 [0] / 99 [0]
+    before line 2 25 [0] / 25 [0]
+    after line 2 50 [0] / 50 [0]
+Hebrew, right to left, native
+    above 0 [0] / 0 [0]
+    below 5 [0] / 5 [0]
+    before 0 [0] / 0 [0]
+    after 5 [0] / 5 [0]
+Hebrew, right to left, with the handler
+    above 0 [0] / 0 [0]
+    below 5 [0] / 5 [0]
+    before 0 [0] / 0 [0]
+    after 5 [0] / 5 [0]
+5 digits, right to left, native
+    above 0 [0] / 0 [0]
+    below 5 [0] / 5 [0]
+    before 0 [0] / 0 [0]
+    after 5 [0] / 5 [0]
+5 digits, right to left, with the handler
+    above 0 [0] / 0 [0]
+    below 5 [0] / 5 [0]
+    before 0 [0] / 0 [0]
+    after 5 [0] / 5 [0]
+3 lines, right to left, native
+    above 0 [0] / 0 [0]
+    below 17 [0] / 17 [0]
+    before line 2 6 [0] / 6 [0]
+    after line 2 11 [0] / 11 [0]
+3 lines, right to left, with the handler
+    above 0 [0] / 0 [0]
+    below 17 [0] / 17 [0]
+    before line 2 6 [0] / 6 [0]
+    after line 2 11 [0] / 11 [0]

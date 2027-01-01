@@ -1,0 +1,29 @@
+// Does a press handler that asks the browser for the caret's place, at the point of the control nearest to the press, put it where a native control with a padding does: beside the lines of a multiline value, beside a value longer than its field, and in a right-to-left field? Is the caret then in sight?
+// <scratch>/head.js is the bundle of probes/bar.mts.txt. Run: ENG=<engine> node <this file>.
+import { createRequire } from 'node:module';
+import { readFile } from 'node:fs/promises';
+const ROOT='<repository>',S='<scratch>';
+const pw=createRequire(ROOT+'/packages/material-x/package.json')('playwright');
+const engine=process.env.ENG??'chromium';
+const L3='aaaa\nbbbb\ncccc',LONG='0123456789'.repeat(8),WRAP='aaaa '.repeat(20).trim(),HE='אבגדה';
+const values={'5 digits':['12345','ltr',false],'a long value':[LONG,'ltr',false],'3 lines':[L3,'ltr',true],'a text that wraps':[WRAP,'ltr',true],'Hebrew, right to left':[HE,'rtl',false],'5 digits, right to left':['12345','rtl',false],'3 lines, right to left':[HE+'\n'+HE+'\n'+HE,'rtl',true]};
+const N='box-sizing:border-box;inline-size:260px;border:0;font:16px/24px sans-serif;background:#eee;resize:none;padding:24px 16px 8px;';
+const HANDLER=()=>{for(const h of document.querySelectorAll('mx-text-field,mx-multiline-text-field')){const i=h.shadowRoot.querySelector('.input');h.addEventListener('mousedown',e=>{if(e.composedPath()[0]===i||i.disabled)return;e.preventDefault();const r=i.getBoundingClientRect();
+ const n=e.clientY<r.top?0:e.clientY>=r.bottom?i.value.length:document.caretPositionFromPoint(Math.min(Math.max(e.clientX,r.left+1),r.right-1),e.clientY,{shadowRoots:[h.shadowRoot]}).offset;
+ i.setSelectionRange(n,n);i.focus()})}};
+const b=await pw[engine].launch();
+console.log('\n## '+engine+' '+b.version()+', a mouse: the caret after a press, without the focus / with the focus and the caret at 2, and the scroll of the control in brackets');
+for(const [name,[V,dir,multi]] of Object.entries(values))for(const kind of ['native','with the handler']){
+ const p=await b.newPage({viewport:{width:400,height:400}});p.on('pageerror',e=>console.log('ERR',e.message));
+ const t=multi?'mx-multiline-text-field':'mx-text-field';
+ await p.setContent('<!doctype html><html dir='+dir+'><body style="margin:40px 16px">'+(kind==='native'?(multi?'<textarea id=h style="'+N+'block-size:104px"></textarea>':'<input id=h style="'+N+'block-size:56px">'):'<'+t+' id=h style="inline-size:260px"><span slot="label">Name</span></'+t+'>'));
+ await p.addScriptTag({type:'module',content:await readFile(S+'/head.js','utf8')});await p.waitForTimeout(100);if(kind!=='native')await p.evaluate(HANDLER);
+ const g=await p.evaluate(V=>{const h=document.querySelector('#h');globalThis.H=h;globalThis.I=h.shadowRoot?.querySelector('.input')??h;h.value=V;const n=h===I;return new Promise(r=>setTimeout(()=>{const q=I.getBoundingClientRect(),B=h.getBoundingClientRect();r({t:q.top+(n?24:0),L:B.left,R:B.right,T:B.top,B:B.bottom})},300))},V);
+ const start=dir==='rtl'?g.R-5:g.L+5,end=dir==='rtl'?g.L+5:g.R-5,mid=(g.L+g.R)/2;
+ const pts={above:[mid,g.T+3],below:[mid,g.B-3]};const line=multi?36:12;pts[multi?'before line 2':'before']=[start,g.t+line];pts[multi?'after line 2':'after']=[end,g.t+line];
+ const out=[];
+ for(const [k,[x,y]] of Object.entries(pts)){const r=[];for(const had of [false,true]){await p.evaluate(had=>{I.blur();I.setSelectionRange(0,0);I.scrollLeft=0;I.scrollTop=0;if(had){I.focus();I.setSelectionRange(2,2)}},had);await p.waitForTimeout(600);await p.mouse.click(x,y);await p.waitForTimeout(300);
+  r.push(await p.evaluate(()=>(document.activeElement===H?'':'NO FOCUS ')+(I.selectionStart===I.selectionEnd?I.selectionStart:I.selectionStart+'-'+I.selectionEnd)+' ['+Math.round(I.scrollLeft)+']'))}out.push(k+' '+r.join(' / '))}
+ console.log(name+', '+kind+'\n    '+out.join('\n    '));await p.close();
+}
+await b.close();
