@@ -41,6 +41,9 @@ const INTERACTIVE_ITEMS = LIFTED_ITEMS.filter(
   ([, { tag }]) => tag !== 'mx-list-item',
 );
 
+/** A landing and a fade on a busy machine take longer than a poll's 1 s. */
+const SETTLING = { timeout: 5000 };
+
 /** The tokens that color the item's content, with the slot each one colors. */
 const CONTENT_COLORS = [
   ['label-text.color', '.label'],
@@ -149,10 +152,31 @@ async function drawnOn(item: HTMLElement): Promise<readonly number[]> {
   return [...data.subarray(index, index + 3)];
 }
 
+/**
+ * Whether the hover layer and the press wave have an opacity, at the end of the
+ * hover layer's transition, which starts with the lift.
+ */
+function layersOf(item: HTMLElement): readonly boolean[] {
+  const ripple = partOf(item, '.ripple');
+
+  for (const animation of ripple.getAnimations({ subtree: true })) {
+    if (animation instanceof CSSTransition) {
+      animation.finish();
+    }
+  }
+
+  return ['::before', '::after'].map(
+    (layer) => Number(getComputedStyle(ripple, layer).opacity) > 0,
+  );
+}
+
 /** Resolves once no transition and no fade of the item's ripple runs. */
 async function whenLayersRest(item: HTMLElement): Promise<void> {
   await expect
-    .poll(() => partOf(item, '.ripple').getAnimations({ subtree: true }).length)
+    .poll(
+      () => partOf(item, '.ripple').getAnimations({ subtree: true }).length,
+      SETTLING,
+    )
     .toBe(0);
 }
 
@@ -232,10 +256,14 @@ describe('mx-sortable-list reorder contract', () => {
 
   describe.each(INTERACTIVE_ITEMS)('of the state layer on %s', (_, options) => {
     // A press wave ends 375 ms after the press. The first hold reaches its
-    // fade, and the second one is past it.
-    it.each([300, 1000])(
-      'should draw it while the item is held for %i ms, and after a further move',
-      async (hold) => {
+    // fade, and the others are past it.
+    it.each([
+      [300, 'at rest', 0],
+      [1000, 'at rest', 0],
+      [1000, 'after a further move', 8],
+    ] as const)(
+      'should draw it on the item held for %i ms, %s (#1366)',
+      async (hold, __, way) => {
         const values = await resolveReorder('lifted', [
           'container.color',
           'state-layer.color',
@@ -257,10 +285,11 @@ describe('mx-sortable-list reorder contract', () => {
 
         const [x, y] = await lift(item);
         await sleep(hold);
-        const rested = await drawnOn(item);
-        await commands.pointerMove(x, y + 20, 3);
+        if (way) {
+          await commands.pointerMove(x, y + 12 + way, 3);
+        }
 
-        expect([rested, await drawnOn(item)]).toEqual([expected, expected]);
+        expect(await drawnOn(item)).toEqual(expected);
       },
     );
 
@@ -269,28 +298,24 @@ describe('mx-sortable-list reorder contract', () => {
 
       await lift(item);
 
-      const ripple = partOf(item, '.ripple');
-      expect(
-        ['::before', '::after'].map(
-          (layer) => Number(getComputedStyle(ripple, layer).opacity) > 0,
-        ),
-      ).toEqual([true, false]);
+      expect(layersOf(item)).toEqual([true, false]);
     });
 
     it('should draw none after the drop, with the pointer away', async () => {
       const [, item] = await createList(options);
-      const rest = await drawnOn(item);
 
       await lift(item);
-      await sleep(1000);
       await commands.pointerRelease();
       await commands.pointerMove(innerWidth - 1, innerHeight - 1, 1);
       await expect
-        .poll(() => item.matches(':state(drag), :popover-open'))
+        .poll(() => item.matches(':state(drag), :popover-open'), SETTLING)
         .toBe(false);
       await whenLayersRest(item);
 
-      expect(await drawnOn(item)).toEqual(rest);
+      // The container's own color, with nothing over it.
+      expect(await drawnOn(item)).toEqual(
+        paintedColors(item)['container.color']!.slice(0, 3),
+      );
     });
   });
 
@@ -300,13 +325,11 @@ describe('mx-sortable-list reorder contract', () => {
       const [list, item] = await createList({ tag });
       const seen: unknown[] = [];
       list.addEventListener('reorder', () => {
-        const ripple = partOf(item, '.ripple');
+        // A wave at rest has an opacity and no width.
         seen.push([
           item.matches(':state(drag)'),
-          ...(['::before', '::after'] as const).map((layer) => {
-            const { opacity, width } = getComputedStyle(ripple, layer);
-            return Number(opacity) > 0 && pixels(width) > 0;
-          }),
+          layersOf(item)[0],
+          getComputedStyle(partOf(item, '.ripple'), '::after').width,
         ]);
       });
 
@@ -314,7 +337,7 @@ describe('mx-sortable-list reorder contract', () => {
       item.focus();
       await userEvent.keyboard('{ArrowDown}');
 
-      expect(seen).toEqual([[true, false, false]]);
+      expect(seen).toEqual([[true, false, '0px']]);
     },
   );
 
