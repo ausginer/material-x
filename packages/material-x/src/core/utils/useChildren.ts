@@ -15,9 +15,9 @@ export type ChildrenCallbacks<C extends ControlledElement = ControlledElement> =
      */
     update?: (children: readonly C[]) => void;
     /**
-     * Runs after a child that announced its connection or its new slot joins
-     * after the last child, with that child. The child can have been connected
-     * before. `update` runs at the read that the join queues.
+     * Runs after a child that announced itself joins after the last child, with
+     * that child. The child can have been connected before. `update` runs at the
+     * read that the join queues.
      */
     append?: (child: C) => void;
     /** Runs when a child reports a change. */
@@ -61,8 +61,8 @@ export type Children<
  *
  * A child that upgrades or connects after the read fires no `slotchange`, so
  * every child announces its connections with `useConnectionAnnouncement`. The
- * JSDoc of {@link CHILD_CONNECTED} says which child also announces a change of
- * its `slot` attribute. The parent reads only the announcing element and its
+ * JSDoc of {@link CHILD_CONNECTED} says which child announces itself at other
+ * times too. The parent reads only the announcing element and its
  * position after the last child. When it isn't a child yet and follows the last
  * child, with the same parent and the same `slot` attribute, as each child of an
  * insertion in order does, it joins alone, without `update`, and the join queues
@@ -145,8 +145,8 @@ export function useChildren<
     update?.(children);
   };
 
-  // Joins the element that announced its connection or its new slot, which an
-  // element nested in a slotted one can also be.
+  // Joins the element that announced itself, which an element nested in a slotted
+  // one can also be.
   const join = (event: Event): void => {
     // oxlint-disable-next-line typescript/no-unsafe-type-assertion
     const child = event.target as C;

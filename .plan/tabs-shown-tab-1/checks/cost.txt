@@ -1,0 +1,12 @@
+The readings of probes/cost.browser.test.ts.txt in Chromium, in the order in which they ran, in ms. "base" has the sources of f0e0dfb82, without the repair of #1327. Other sessions used the machine, and the load average is at the end of each line.
+
+base     | a bar with 1000 tabs: 114.5 (least 62.4); 200 selections: 962.1 (least 221.0) | load 39.69
+repaired | a bar with 1000 tabs: 102.4 (least 36.1); 200 selections: 885.1 (least 135.4) | load 31.25
+repaired | a bar with 1000 tabs: 95.8 (least 37.8); 200 selections: 630.8 (least 143.2) | load 23.89
+base     | a bar with 1000 tabs: 96.9 (least 33.7); 200 selections: 606.2 (least 142.7) | load 22.36
+base     | a bar with 1000 tabs: 94.5 (least 31.4); 200 selections: 760.4 (least 83.8) | load 20.29
+repaired | a bar with 1000 tabs: 103.1 (least 52.1); 200 selections: 867.8 (least 142.4) | load 22.99
+repaired | a bar with 1000 tabs: 111.8 (least 42.2); 200 selections: 860.9 (least 237.9) | load 27.59
+base     | a bar with 1000 tabs: 122.2 (least 53.6); 200 selections: 490.7 (least 136.4) | load 33.76
+base     | a bar with 1000 tabs: 120.2 (least 62.2); 200 selections: 684.3 (least 155.2) | load 35.05
+repaired | a bar with 1000 tabs: 115.9 (least 45.7); 200 selections: 429.4 (least 139.8) | load 33.58
