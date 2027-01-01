@@ -1,0 +1,205 @@
+# The readings of the architect for Amendment 2 of #1345, made on 2027-01-01 at 1e194eb7b with the probe
+# .plan/reviews/picker-late-colors-1/probes/rows.config.mts.txt and the build of the site that the review made.
+# The comment of late-3 was being edited in the slot, and no other line of the rows differs from that commit.
+# Each run has the eight polling rows and schemes.json 10000 ms late. "nolimit" is the file without the limit of its
+# polls, and "base" is picker.node.test.ts at 3761ac9fd. Each heading has the engine, the case, the run, the
+# machine's `anon` in MB, its load average and the time at the start. The rows have the short names of the review's
+# readings.txt. Each row failed in each run, at its poll and not at its own limit.
+
+## chromium nolimit 1, anon 8456, load 60.47, at 03:09:44
+Tests  8 failed | 85 skipped (93), exit 1, 8 times "case late: 10000 ms, schemes.json"
+  × POPOVER AND COLORS 4677ms
+  × BEFORE THE UPGRADE 2841ms
+  × ALONE, step back, another seed 3966ms
+  × ALONE, step back, starting seed 3894ms
+  × ALONE, reload, another seed 4090ms
+  × ALONE, reload, starting seed 4330ms
+  × HM9, seed 5355ms
+  × HM9, variant 5508ms
+
+## firefox nolimit 1, anon 8140, load 63.82, at 03:10:28
+Tests  8 failed | 85 skipped (93), exit 1, 8 times "case late: 10000 ms, schemes.json"
+  × POPOVER AND COLORS 5475ms
+  × BEFORE THE UPGRADE 5308ms
+  × ALONE, step back, another seed 5552ms
+  × ALONE, step back, starting seed 3259ms
+  × ALONE, reload, another seed 3322ms
+  × ALONE, reload, starting seed 4154ms
+  × HM9, seed 4671ms
+  × HM9, variant 4198ms
+
+## webkit nolimit 1, anon 8775, load 64.67, at 03:11:15
+Tests  8 failed | 85 skipped (93), exit 1, 8 times "case late: 10000 ms, schemes.json"
+  × POPOVER AND COLORS 4154ms
+  × BEFORE THE UPGRADE 3565ms
+  × ALONE, step back, another seed 2699ms
+  × ALONE, step back, starting seed 3601ms
+  × ALONE, reload, another seed 2846ms
+  × ALONE, reload, starting seed 3565ms
+  × HM9, seed 4421ms
+  × HM9, variant 4958ms
+
+## chromium nolimit 2, anon 10608, load 65.08, at 03:11:52
+Tests  8 failed | 85 skipped (93), exit 1, 8 times "case late: 10000 ms, schemes.json"
+  × POPOVER AND COLORS 6050ms
+  × BEFORE THE UPGRADE 3055ms
+  × ALONE, step back, another seed 3675ms
+  × ALONE, step back, starting seed 3118ms
+  × ALONE, reload, another seed 3285ms
+  × ALONE, reload, starting seed 3095ms
+  × HM9, seed 5107ms
+  × HM9, variant 4765ms
+
+## firefox nolimit 2, anon 9690, load 61.61, at 03:12:33
+Tests  8 failed | 85 skipped (93), exit 1, 8 times "case late: 10000 ms, schemes.json"
+  × POPOVER AND COLORS 3794ms
+  × BEFORE THE UPGRADE 2944ms
+  × ALONE, step back, another seed 2492ms
+  × ALONE, step back, starting seed 2851ms
+  × ALONE, reload, another seed 2327ms
+  × ALONE, reload, starting seed 2587ms
+  × HM9, seed 4167ms
+  × HM9, variant 4999ms
+
+## webkit nolimit 2, anon 7972, load 54.93, at 03:13:09
+Tests  8 failed | 85 skipped (93), exit 1, 8 times "case late: 10000 ms, schemes.json"
+  × POPOVER AND COLORS 3413ms
+  × BEFORE THE UPGRADE 3188ms
+  × ALONE, step back, another seed 2987ms
+  × ALONE, step back, starting seed 3381ms
+  × ALONE, reload, another seed 2596ms
+  × ALONE, reload, starting seed 3001ms
+  × HM9, seed 4129ms
+  × HM9, variant 4294ms
+
+## chromium nolimit 3, anon 9065, load 52.77, at 03:13:44
+Tests  8 failed | 85 skipped (93), exit 1, 8 times "case late: 10000 ms, schemes.json"
+  × POPOVER AND COLORS 4191ms
+  × BEFORE THE UPGRADE 3474ms
+  × ALONE, step back, another seed 3048ms
+  × ALONE, step back, starting seed 2721ms
+  × ALONE, reload, another seed 2690ms
+  × ALONE, reload, starting seed 2695ms
+  × HM9, seed 4523ms
+  × HM9, variant 4182ms
+
+## firefox nolimit 3, anon 7809, load 50.21, at 03:14:17
+Tests  8 failed | 85 skipped (93), exit 1, 8 times "case late: 10000 ms, schemes.json"
+  × POPOVER AND COLORS 3940ms
+  × BEFORE THE UPGRADE 3065ms
+  × ALONE, step back, another seed 2597ms
+  × ALONE, step back, starting seed 2803ms
+  × ALONE, reload, another seed 2374ms
+  × ALONE, reload, starting seed 2598ms
+  × HM9, seed 4322ms
+  × HM9, variant 4178ms
+
+## webkit nolimit 3, anon 8155, load 47.50, at 03:14:49
+Tests  8 failed | 85 skipped (93), exit 1, 8 times "case late: 10000 ms, schemes.json"
+  × POPOVER AND COLORS 4098ms
+  × BEFORE THE UPGRADE 2586ms
+  × ALONE, step back, another seed 2922ms
+  × ALONE, step back, starting seed 2761ms
+  × ALONE, reload, another seed 2871ms
+  × ALONE, reload, starting seed 2388ms
+  × HM9, seed 3249ms
+  × HM9, variant 3615ms
+
+## chromium nolimit 4, anon 7392, load 44.26, at 03:15:19
+Tests  8 failed | 85 skipped (93), exit 1, 8 times "case late: 10000 ms, schemes.json"
+  × POPOVER AND COLORS 2641ms
+  × BEFORE THE UPGRADE 2188ms
+  × ALONE, step back, another seed 2481ms
+  × ALONE, step back, starting seed 2694ms
+  × ALONE, reload, another seed 2135ms
+  × ALONE, reload, starting seed 2768ms
+  × HM9, seed 3817ms
+  × HM9, variant 3472ms
+
+## firefox nolimit 4, anon 6640, load 42.45, at 03:15:45
+Tests  8 failed | 85 skipped (93), exit 1, 8 times "case late: 10000 ms, schemes.json"
+  × POPOVER AND COLORS 4890ms
+  × BEFORE THE UPGRADE 3405ms
+  × ALONE, step back, another seed 2841ms
+  × ALONE, step back, starting seed 2787ms
+  × ALONE, reload, another seed 2864ms
+  × ALONE, reload, starting seed 3201ms
+  × HM9, seed 4216ms
+  × HM9, variant 4414ms
+
+## webkit nolimit 4, anon 9548, load 51.72, at 03:16:20
+Tests  8 failed | 85 skipped (93), exit 1, 8 times "case late: 10000 ms, schemes.json"
+  × POPOVER AND COLORS 3625ms
+  × BEFORE THE UPGRADE 2759ms
+  × ALONE, step back, another seed 2943ms
+  × ALONE, step back, starting seed 3437ms
+  × ALONE, reload, another seed 3036ms
+  × ALONE, reload, starting seed 2929ms
+  × HM9, seed 6209ms
+  × HM9, variant 5764ms
+
+## chromium nolimit 5, anon 11255, load 63.60, at 03:16:59
+Tests  8 failed | 85 skipped (93), exit 1, 8 times "case late: 10000 ms, schemes.json"
+  × POPOVER AND COLORS 5730ms
+  × BEFORE THE UPGRADE 4511ms
+  × ALONE, step back, another seed 4301ms
+  × ALONE, step back, starting seed 4850ms
+  × ALONE, reload, another seed 4107ms
+  × ALONE, reload, starting seed 4100ms
+  × HM9, seed 5089ms
+  × HM9, variant 5226ms
+
+## firefox nolimit 5, anon 9090, load 82.12, at 03:17:48
+Tests  8 failed | 85 skipped (93), exit 1, 8 times "case late: 10000 ms, schemes.json"
+  × POPOVER AND COLORS 5727ms
+  × BEFORE THE UPGRADE 4954ms
+  × ALONE, step back, another seed 3933ms
+  × ALONE, step back, starting seed 3945ms
+  × ALONE, reload, another seed 3273ms
+  × ALONE, reload, starting seed 3329ms
+  × HM9, seed 5017ms
+  × HM9, variant 5323ms
+
+## webkit nolimit 5, anon 9561, load 78.93, at 03:18:34
+Tests  8 failed | 85 skipped (93), exit 1, 8 times "case late: 10000 ms, schemes.json"
+  × POPOVER AND COLORS 4366ms
+  × BEFORE THE UPGRADE 3696ms
+  × ALONE, step back, another seed 2920ms
+  × ALONE, step back, starting seed 3776ms
+  × ALONE, reload, another seed 3388ms
+  × ALONE, reload, starting seed 3726ms
+  × HM9, seed 5294ms
+  × HM9, variant 4776ms
+
+## chromium base, anon 8467, load 73.53, at 03:19:13
+Tests  8 failed | 85 skipped (93), exit 1, 8 times "case late: 10000 ms, schemes.json"
+  × POPOVER AND COLORS 4466ms
+  × BEFORE THE UPGRADE 3309ms
+  × ALONE, step back, another seed 3594ms
+  × ALONE, step back, starting seed 2991ms
+  × ALONE, reload, another seed 3264ms
+  × ALONE, reload, starting seed 2988ms
+  × HM9, seed 5802ms
+  × HM9, variant 5016ms
+
+## firefox base, anon 10467, load 72.20, at 03:19:54
+Tests  8 failed | 85 skipped (93), exit 1, 8 times "case late: 10000 ms, schemes.json"
+  × POPOVER AND COLORS 6781ms
+  × BEFORE THE UPGRADE 4121ms
+  × ALONE, step back, another seed 3845ms
+  × ALONE, step back, starting seed 4318ms
+  × ALONE, reload, another seed 3971ms
+  × ALONE, reload, starting seed 3466ms
+  × HM9, seed 4996ms
+  × HM9, variant 5068ms
+
+## webkit base, anon 8816, load 76.58, at 03:20:41
+Tests  8 failed | 85 skipped (93), exit 1, 8 times "case late: 10000 ms, schemes.json"
+  × POPOVER AND COLORS 6228ms
+  × BEFORE THE UPGRADE 4619ms
+  × ALONE, step back, another seed 3934ms
+  × ALONE, step back, starting seed 3016ms
+  × ALONE, reload, another seed 3260ms
+  × ALONE, reload, starting seed 3798ms
+  × HM9, seed 5754ms
+  × HM9, variant 5743ms
