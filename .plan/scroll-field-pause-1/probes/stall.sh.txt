@@ -1,0 +1,26 @@
+#!/usr/bin/env bash
+# Runs a command and, within its own process tree only, stops the browser processes that $1 picks for $2 s in every $3 s.
+# usage: stall.sh <firefox-parent|chromium-gpu|chromium-browser> <stop s> <go s> <command...>
+set -u
+which="$1"; stop="$2"; go="$3"; shift 3
+"$@" & root=$!
+tree() { local p; for p in $(pgrep -P "$1"); do echo "$p"; tree "$p"; done; }
+pick() {
+  local p cmd
+  for p in $(tree "$root"); do
+    cmd="$(tr '\0' ' ' < "/proc/$p/cmdline" 2>/dev/null)" || continue
+    case "$which" in
+      firefox-parent) [[ "$cmd" == *firefox* && "$cmd" == *-juggler* && "$cmd" != *contentproc* ]] && echo "$p" ;;
+      chromium-gpu) [[ "$cmd" == *--type=gpu-process* ]] && echo "$p" ;;
+      chromium-browser) [[ "$cmd" == *chrom*--remote-debugging* && "$cmd" != *--type=* ]] && echo "$p" ;;
+    esac
+  done
+}
+n=0; pids=""
+while kill -0 "$root" 2>/dev/null; do
+  if (( n % 20 == 0 )); then pids="$(pick)"; fi
+  n=$((n + 1))
+  if [[ -n "$pids" ]]; then kill -STOP $pids 2>/dev/null; sleep "$stop"; kill -CONT $pids 2>/dev/null; echo "STALLED $pids" >> "${STALL_LOG:-/dev/null}"; fi
+  sleep "$go"
+done
+wait "$root"
