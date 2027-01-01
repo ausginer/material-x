@@ -1,0 +1,102 @@
+Contrast ratios by WCAG's formula, computed from the color roles and not read from pixels.
+"package" is the package's own default theme, "material" is the scheme in Material's store.
+Probe: probes/contrast.ts.txt, at d54b1b25d (#1365).
+=== package light
+The field against what is under it: the new outline | the old outline | the new fill | the old fill | the old bottom line
+surface                      #f9faef 1.62 | 4.24 | 1.10 | 1.23 | 8.91
+surface-container-lowest     #ffffff 1.70 | 4.46 | 1.16 | 1.30 | 9.37
+surface-container-low        #f3f4e9 1.53 | 4.02 | 1.05 | 1.17 | 8.45
+surface-container            #eeefe3 1.47 | 3.84 | 1.00 | 1.12 | 8.08
+surface-container-high       #e8e9de 1.39 | 3.64 | 1.06 | 1.06 | 7.65
+surface-container-highest    #e2e3d8 1.31 | 3.44 | 1.12 | 1.00 | 7.24
+label and icons (on-surface-variant) | value (on-surface) | ring and caret (primary)
+filled, rest                 #eeefe3 8.08 | 14.81 | 5.58
+filled, hovered              #ddded3 6.90 | 12.66 | 4.77
+filled, focused              #d9dacf 6.64 | 12.18 | 4.59
+outlined on surface, rest    #f9faef 8.91 | 16.33 | 6.15
+outlined, hovered            #e7e8de 7.59 | 13.91 | 5.24
+outlined, focused            #e3e4d9 7.31 | 13.40 | 5.05
+in error: label and trailing icon (error) | leading icon | ring (primary) | caret (error)
+filled, rest                 #ffdad6 5.00 | 7.25 | 5.01 | 5.00
+filled, hovered              #ffddd9 5.11 | 7.41 | 5.12 | 5.11
+filled, focused              #ffdeda 5.14 | 7.46 | 5.15 | 5.14
+outlined, rest               #f9faef 6.14 | 8.91 | 6.15 | 6.14
+outlined, hovered            #f9faf0 6.14 | 8.91 | 6.16 | 6.14
+outlined, focused            #fafbf1 6.19 | 8.99 | 6.21 | 6.19
+error outline on surface 6.14 error fill on surface 1.23 ring against the surface outside 6.15 ring against the error color 1.00
+disabled: fill on-surface 10% #e3e4d9 1.22
+
+=== package dark
+The field against what is under it: the new outline | the old outline | the new fill | the old fill | the old bottom line
+surface                      #12140e 1.98 | 5.85 | 1.13 | 1.51 | 10.90
+surface-container-lowest     #0c0f09 2.06 | 6.08 | 1.17 | 1.57 | 11.35
+surface-container-low        #1a1c16 1.83 | 5.42 | 1.05 | 1.40 | 10.11
+surface-container            #1e201a 1.75 | 5.18 | 1.00 | 1.34 | 9.67
+surface-container-high       #282b24 1.53 | 4.53 | 1.14 | 1.17 | 8.45
+surface-container-highest    #33362e 1.31 | 3.88 | 1.34 | 1.00 | 7.23
+label and icons (on-surface-variant) | value (on-surface) | ring and caret (primary)
+filled, rest                 #1e201a 9.67 | 12.70 | 9.68
+filled, hovered              #2e3029 7.86 | 10.32 | 7.87
+filled, focused              #32342d 7.42 | 9.74 | 7.42
+outlined on surface, rest    #12140e 10.90 | 14.32 | 10.91
+outlined, hovered            #23251e 9.11 | 11.97 | 9.12
+outlined, focused            #272922 8.65 | 11.37 | 8.66
+in error: label and trailing icon (error) | leading icon | ring (primary) | caret (error)
+filled, rest                 #93000a 5.51 | 5.50 | 5.50 | 5.51
+filled, hovered              #90000a 5.65 | 5.64 | 5.64 | 5.65
+filled, focused              #8f000a 5.69 | 5.68 | 5.69 | 5.69
+outlined, rest               #12140e 10.93 | 10.90 | 10.91 | 10.93
+outlined, hovered            #19120d 10.91 | 10.89 | 10.90 | 10.91
+outlined, focused            #1b120d 10.86 | 10.84 | 10.85 | 10.86
+error outline on surface 10.93 error fill on surface 1.98 ring against the surface outside 10.91 ring against the error color 1.00
+disabled: fill on-surface 10% #272922 1.26
+
+=== material light
+The field against what is under it: the new outline | the old outline | the new fill | the old fill | the old bottom line
+surface                      #fef7ff 1.62 | 4.33 | 1.09 | 1.23 | 8.88
+surface-container-lowest     #ffffff 1.70 | 4.55 | 1.15 | 1.30 | 9.34
+surface-container-low        #f7f2fa 1.55 | 4.13 | 1.04 | 1.17 | 8.47
+surface-container            #f3edf7 1.48 | 3.96 | 1.00 | 1.13 | 8.13
+surface-container-high       #ece6f0 1.39 | 3.72 | 1.07 | 1.06 | 7.63
+surface-container-highest    #e6e0e9 1.32 | 3.51 | 1.13 | 1.00 | 7.21
+label and icons (on-surface-variant) | value (on-surface) | ring and caret (primary)
+filled, rest                 #f3edf7 8.13 | 14.85 | 5.60
+filled, hovered              #e2dce6 6.95 | 12.70 | 4.79
+filled, focused              #ded8e2 6.69 | 12.22 | 4.61
+outlined on surface, rest    #fef7ff 8.88 | 16.23 | 6.12
+outlined, hovered            #ece5ed 7.56 | 13.82 | 5.21
+outlined, focused            #e8e1e9 7.29 | 13.32 | 5.02
+in error: label and trailing icon (error) | leading icon | ring (primary) | caret (error)
+filled, rest                 #f9dedc 5.14 | 7.35 | 5.06 | 5.14
+filled, hovered              #f9e1df 5.25 | 7.50 | 5.17 | 5.25
+filled, focused              #fae1e0 5.26 | 7.52 | 5.19 | 5.26
+outlined, rest               #fef7ff 6.21 | 8.88 | 6.12 | 6.21
+outlined, hovered            #fef8ff 6.25 | 8.94 | 6.16 | 6.25
+outlined, focused            #fef8ff 6.25 | 8.94 | 6.16 | 6.25
+error outline on surface 6.21 error fill on surface 1.21 ring against the surface outside 6.12 ring against the error color 1.01
+disabled: fill on-surface 10% #e8e1e9 1.22
+
+=== material dark
+The field against what is under it: the new outline | the old outline | the new fill | the old fill | the old bottom line
+surface                      #141218 1.99 | 5.87 | 1.14 | 1.52 | 10.91
+surface-container-lowest     #0f0d13 2.07 | 6.10 | 1.19 | 1.57 | 11.33
+surface-container-low        #1d1b20 1.83 | 5.39 | 1.05 | 1.39 | 10.02
+surface-container            #211f26 1.74 | 5.14 | 1.00 | 1.33 | 9.56
+surface-container-high       #2b2930 1.54 | 4.53 | 1.13 | 1.17 | 8.42
+surface-container-highest    #36343b 1.31 | 3.87 | 1.33 | 1.00 | 7.20
+label and icons (on-surface-variant) | value (on-surface) | ring and caret (primary)
+filled, rest                 #211f26 9.56 | 12.57 | 9.56
+filled, hovered              #312e36 7.82 | 10.29 | 7.82
+filled, focused              #35323a 7.38 | 9.71 | 7.38
+outlined on surface, rest    #141218 10.91 | 14.35 | 10.91
+outlined, hovered            #252229 9.20 | 12.10 | 9.20
+outlined, focused            #29272d 8.66 | 11.39 | 8.66
+in error: label and trailing icon (error) | leading icon | ring (primary) | caret (error)
+filled, rest                 #8c1d18 5.34 | 5.35 | 5.35 | 5.34
+filled, hovered              #881c17 5.53 | 5.54 | 5.54 | 5.53
+filled, focused              #881c17 5.53 | 5.54 | 5.54 | 5.53
+outlined, rest               #141218 10.89 | 10.91 | 10.91 | 10.89
+outlined, hovered            #1a1217 10.76 | 10.78 | 10.78 | 10.76
+outlined, focused            #1c1217 10.71 | 10.73 | 10.73 | 10.71
+error outline on surface 10.89 error fill on surface 2.04 ring against the surface outside 10.91 ring against the error color 1.00
+disabled: fill on-surface 10% #29272d 1.26

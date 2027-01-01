@@ -1,0 +1,22 @@
+import { createRequire } from 'node:module';
+const require=createRequire('<repo>/package.json'); const sharp=require('sharp');
+const load=async n=>{const {data,info}=await sharp('<repo>/.m3-spec-cache/images/components/text-fields/'+n).ensureAlpha().raw().toBuffer({resolveWithObject:true}); return (x,y)=>'#'+[0,1,2].map(i=>data[(y*info.width+x)*4+i].toString(16).padStart(2,'0')).join('');};
+const f=await load('specs-6.png'), o=await load('specs-7.png'), m=await load('specs-8.png'), c5=await load('specs-5.png');
+console.log('bg', f(10,10), 'filled', f(300,300),'focus',f(650,310),'hover',f(1060,310),'error',f(1420,310),'disabled',f(1903,317),f(1893,311));
+console.log('filled pop: en',f(380,700),'hover',f(1100,705),'dis',f(1893,705));
+console.log('outlined line: en',o(230,220),o(230,221),'focus',o(626,220),o(626,221),'hover',o(1000,220),o(1000,221),'error',o(1420,220),o(1420,221),'dis',o(1816,220),o(1816,221),'hover fill',o(1107,317),'dis fill',o(1903,317));
+// darkest pixel in boxes
+const dark=(p,x0,y0,x1,y1)=>{let b='#ffffff',s=1e9;for(let y=y0;y<y1;y++)for(let x=x0;x<x1;x++){const h=p(x,y);const v=[1,3,5].reduce((a,i)=>a+parseInt(h.slice(i,i+2),16),0);if(v<s){s=v;b=h}}return b};
+console.log('label en',dark(f,160,255,250,290),'label dis',dark(f,1745,255,1835,290),'icon dis',dark(f,1672,256,1712,296),'dis ph',dark(f,1745,655,1930,690),'label hover',dark(f,955,255,1040,290),'label focus',dark(f,560,240,620,262), 'err', dark(f,1270,240,1332,262));
+// corner radius: along top edge find first x where the fill begins, scale 2
+const first=(p,y,x0,bg)=>{for(let x=x0;x<x0+80;x++){if(p(x,y)!==bg)return x-x0}return -1};
+for(const [n,p,x0,y0] of [['disabled',f,1630,220],['error',f,1234,220],['outl err',o,1234,220]]){let left=[];for(const dy of [0,1,2,4,8,12,16,20,24,28,32,40]){let x=x0;let r=-1;const bgish=h=>{const [a,b,c]=[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));return a>240&&b>235&&c>244};for(;x<x0+80;x++)if(!bgish(p(x,y0+dy))){r=x-x0;break}left.push(dy+':'+r)}console.log(n,left.join(' '))}
+console.log('fig5 outline dark', c5(1500,461), c5(1500,460),c5(1500,462));
+
+// The second reading: the most common colors of a disabled part.
+
+import { createRequire } from 'node:module';
+const require=createRequire('<repo>/package.json'); const sharp=require('sharp');
+const {data,info}=await sharp('<repo>/.m3-spec-cache/images/components/text-fields/specs-7.png').ensureAlpha().raw().toBuffer({resolveWithObject:true});
+const hist=(x0,y0,x1,y1)=>{const m=new Map();for(let y=y0;y<y1;y++)for(let x=x0;x<x1;x++){const i=(y*info.width+x)*4;const k='#'+[0,1,2].map(j=>data[i+j].toString(16).padStart(2,'0')).join('');m.set(k,(m.get(k)??0)+1)}return [...m].sort((a,b)=>b[1]-a[1]).slice(0,6).map(e=>e.join('×')).join('  ')};
+console.log('disabled label',hist(1745,255,1835,290)); console.log('disabled icon',hist(1672,256,1712,296)); console.log('disabled value',hist(1745,655,1930,690)); console.log('rest label',hist(160,255,250,290));

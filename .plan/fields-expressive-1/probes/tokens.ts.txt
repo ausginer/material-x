@@ -1,0 +1,13 @@
+import store from '<repo with #1365>/packages/tproc/src/store/index.ts';
+const hex=(c:any)=>c?'#'+[c.red,c.green,c.blue].map((x:any)=>Math.round((x??0)*255).toString(16).padStart(2,'0')).join('')+((c.alpha??1)<1?'@'+c.alpha:''):'';
+for (const n of ['md.comp.text-fields','md.comp.filled-text-field','md.comp.outlined-text-field','md.comp.filled-select','md.comp.outlined-select']) {
+  const set = store.getSet(n)!;
+  console.log('== '+n+' '+set.displayName);
+  for (const t of [...set.tokens].sort((a:any,b:any)=>a.tokenName<b.tokenName?-1:1)) {
+    if (store.isTokenDeprecated(t) || /menu\./.test(t.tokenName)) continue;
+    const s:any = store.select(t); const d:any = store.select(t,{theme:'dark'});
+    const r=s?.entry?.resolvedValue ?? s?.entry?.resolvedCustomCompositeValue ?? s?.value; const rd=d?.entry?.resolvedValue;
+    const show = r?.color ? hex(r.color)+' / '+hex(rd?.color) : JSON.stringify(r).slice(0,420);
+    console.log(t.tokenName.slice(n.length+1).padEnd(52), String(s?.value?.tokenName??'').replace('md.sys.','').padEnd(38), show);
+  }
+}

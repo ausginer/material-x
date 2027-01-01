@@ -1,0 +1,30 @@
+import { readFileSync } from 'node:fs';
+import store from '<repo with #1365>/packages/tproc/src/store/index.ts';
+type C=[number,number,number];
+const ours=JSON.parse(readFileSync('<repo with #1365>/packages/tproc/default-theme.json','utf8')).schemes;
+const role=(n:string,theme:string):C=>{
+ if(theme.startsWith('package')){const h=ours[theme.split(' ')[1]!][n.replace(/-(\w)/g,(_,c)=>c.toUpperCase())]; return [1,3,5].map(i=>parseInt(h.slice(i,i+2),16)) as C;}
+ const t:any=store.getToken('md.sys.color.'+n); const s:any=store.select(t,{theme:theme.split(' ')[1]!}); const c=(s.entry?.resolvedValue??s.value).color; return [c.red??0,c.green??0,c.blue??0].map(x=>Math.round(x*255)) as C;};
+const mix=(a:C,b:C,o:number):C=>a.map((x,i)=>Math.round(x*o+b[i]!*(1-o))) as C;
+const lum=(c:C)=>{const [r,g,b]=c.map(v=>{v/=255;return v<=.03928?v/12.92:((v+.055)/1.055)**2.4}) as C;return .2126*r+.7152*g+.0722*b};
+const cr=(a:C,b:C)=>{const [x,y]=[lum(a),lum(b)].sort((p,q)=>q-p) as [number,number];return ((x+.05)/(y+.05)).toFixed(2)};
+const hex=(c:C)=>'#'+c.map(x=>x.toString(16).padStart(2,'0')).join('');
+for(const th of ['package light','package dark','material light','material dark']){
+ const r=(n:string)=>role(n,th);
+ console.log('\n=== '+th);
+ console.log('The field against what is under it: the new outline | the old outline | the new fill | the old fill | the old bottom line');
+ for(const s of ['surface','surface-container-lowest','surface-container-low','surface-container','surface-container-high','surface-container-highest']){
+  const b=r(s); console.log(s.padEnd(28),hex(b), cr(r('outline-variant'),b),'|',cr(r('outline'),b),'|',cr(r('surface-container'),b),'|',cr(r('surface-container-highest'),b),'|',cr(r('on-surface-variant'),b));
+ }
+ const bg=r('surface'), fill=r('surface-container'), efill=r('error-container');
+ const on=r('on-surface'), onv=r('on-surface-variant'), pri=r('primary'), err=r('error');
+ const states:[string,C][]=[['filled, rest',fill],['filled, hovered',mix(on,fill,.08)],['filled, focused',mix(on,fill,.1)],['outlined on surface, rest',bg],['outlined, hovered',mix(on,bg,.08)],['outlined, focused',mix(on,bg,.1)]];
+ console.log('label and icons (on-surface-variant) | value (on-surface) | ring and caret (primary)');
+ for(const [n,c] of states) console.log(n.padEnd(28),hex(c),cr(onv,c),'|',cr(on,c),'|',cr(pri,c));
+ console.log('in error: label and trailing icon (error) | leading icon | ring (primary) | caret (error)');
+ const oe=r('on-error');
+ const es:[string,C][]=[['filled, rest',efill],['filled, hovered',mix(oe,efill,.08)],['filled, focused',mix(oe,efill,.1)],['outlined, rest',bg],['outlined, hovered',mix(oe,bg,.08)],['outlined, focused',mix(oe,bg,.1)]];
+ for(const [n,c] of es) console.log(n.padEnd(28),hex(c),cr(err,c),'|',cr(onv,c),'|',cr(pri,c),'|',cr(err,c));
+ console.log('error outline on surface',cr(err,bg),'error fill on surface',cr(efill,bg),'ring against the surface outside',cr(pri,bg),'ring against the error color',cr(pri,err));
+ console.log('disabled: fill on-surface 10%',hex(mix(on,bg,.1)),cr(mix(on,bg,.1),bg));
+}

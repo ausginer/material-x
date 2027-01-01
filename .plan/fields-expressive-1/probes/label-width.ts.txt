@@ -1,0 +1,21 @@
+// How much wider does a label's box get when it takes the raised label's weight and tracking, before the scale?
+import { createRequire } from 'node:module';
+import { readFileSync } from 'node:fs';
+const require = createRequire('<repo>/package.json');
+const pw = require('playwright');
+const font = (w: number) => readFileSync('<repo>/node_modules/@fontsource/roboto/files/roboto-latin-' + w + '-normal.woff2').toString('base64');
+const labels = ['Name', 'Email', 'Phone number', 'Card number', 'Delivery address', 'Name of the company (optional)'];
+for (const name of ['chromium', 'firefox', 'webkit'] as const) {
+  const browser = await pw[name].launch();
+  const page = await browser.newPage();
+  await page.setContent('<style>' + [400, 500].map((w) => '@font-face{font-family:R;font-weight:' + w + ';src:url(data:font/woff2;base64,' + font(w) + ')}').join('') + 'span{position:absolute;white-space:nowrap;font:400 16px/24px R}</style><body></body>');
+  const out = await page.evaluate(async (texts: string[]) => {
+    await Promise.all([document.fonts.load('400 16px R'), document.fonts.load('500 16px R')]);
+    const s = 11 / 16;
+    const width = (t: string, w: number, ls: number) => { const e = document.createElement('span'); e.textContent = t; e.style.fontWeight = String(w); e.style.letterSpacing = ls + 'px'; document.body.append(e); const r = e.getBoundingClientRect().width; e.remove(); return r; };
+    return texts.map((t) => { const rest = width(t, 400, .5); return { t, rest: +rest.toFixed(2), weight: +(width(t, 500, .5) - rest).toFixed(2), tracking: +(width(t, 400, .5 / s) - rest).toFixed(2), both: +(width(t, 500, .5 / s) - rest).toFixed(2), fixed: +(width(t, 500, .5) ).toFixed(2) }; });
+  }, labels);
+  console.log('== ' + name + ' ' + browser.version());
+  for (const o of out) console.log(o.t.padEnd(32), 'at rest', String(o.rest).padEnd(8), 'weight 500: +' + o.weight, ' tracking .5/.6875: +' + o.tracking, ' both: +' + o.both);
+  await browser.close();
+}

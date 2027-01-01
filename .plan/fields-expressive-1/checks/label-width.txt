@@ -1,0 +1,23 @@
+The box of a label at 16px, before the raised label's scale, in Roboto. Probe: probes/label-width.ts.txt.
+
+== chromium 158.0.8127.18
+Name                             at rest 44       weight 500: +1  tracking .5/.6875: +0.92  both: +1.92
+Email                            at rest 42.5     weight 500: +0  tracking .5/.6875: +1.14  both: +1.14
+Phone number                     at rest 109      weight 500: +3  tracking .5/.6875: +2.73  both: +5.73
+Card number                      at rest 96.5     weight 500: +3  tracking .5/.6875: +2.5  both: +5.5
+Delivery address                 at rest 124      weight 500: +4  tracking .5/.6875: +3.64  both: +7.64
+Name of the company (optional)   at rest 245      weight 500: +3  tracking .5/.6875: +6.83  both: +9.83
+== firefox 159.0
+Name                             at rest 44.63    weight 500: +-0.15  tracking .5/.6875: +0.93  both: +0.78
+Email                            at rest 42.1     weight 500: +0.17  tracking .5/.6875: +1.17  both: +1.33
+Phone number                     at rest 109.9    weight 500: +0.68  tracking .5/.6875: +2.8  both: +3.48
+Card number                      at rest 97.43    weight 500: +0.6  tracking .5/.6875: +2.57  both: +3.17
+Delivery address                 at rest 124.97   weight 500: +1.43  tracking .5/.6875: +3.73  both: +5.17
+Name of the company (optional)   at rest 245.2    weight 500: +0.8  tracking .5/.6875: +7  both: +7.8
+== webkit 27.2
+Name                             at rest 44.64    weight 500: +-0.16  tracking .5/.6875: +0.91  both: +0.77
+Email                            at rest 42.11    weight 500: +0.16  tracking .5/.6875: +1.14  both: +1.3
+Phone number                     at rest 109.91   weight 500: +0.69  tracking .5/.6875: +2.73  both: +3.42
+Card number                      at rest 97.47    weight 500: +0.56  tracking .5/.6875: +2.5  both: +3.06
+Delivery address                 at rest 125.03   weight 500: +1.36  tracking .5/.6875: +3.64  both: +5
+Name of the company (optional)   at rest 245.19   weight 500: +0.75  tracking .5/.6875: +6.83  both: +7.56

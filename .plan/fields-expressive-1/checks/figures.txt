@@ -1,0 +1,14 @@
+Pixels of Material's figures specs-6 (filled) and specs-7 (outlined), page release 2026-12-17_12-20-16, at 2 pixels per dp.
+Probe: probes/figures.mjs.txt.
+
+bg #fef7ff filled #f3edf7 focus #f3edf7 hover #e2dce6 error #f9dedc disabled #e8e2e9 #e8e2e9
+filled pop: en #f3edf7 hover #e2dce6 dis #e8e2e9
+outlined line: en #cac4d0 #cac4d0 focus #cac4d0 #cac4d0 hover #cac4d0 #cac4d0 error #b3261e #b3261e dis #e3dde4 #e3dde4 hover fill #ece6ed dis fill #fef7ff
+label en #49454f label dis #6b686d icon dis #757276 dis ph #68656a label hover #49454f label focus #49454f err #b3261e
+disabled 0:25 1:21 2:11 4:16 8:12 12:9 16:7 20:6 24:6 28:6 32:6 40:6
+error 0:24 1:21 2:5 4:16 8:11 12:9 16:7 20:6 24:6 28:6 32:6 40:6
+outl err 0:23 1:20 2:5 4:15 8:11 12:8 16:7 20:6 24:6 28:6 32:6 40:6
+fig5 outline dark #49454f #49454f #141218disabled label #fef7ff×2319  #a9a5aa×377  #b4afb5×37  #ddd8de×33  #beb9bf×26  #f9f2fa×26
+disabled icon #fef7ff×1154  #a9a5aa×275  #ded8df×16  #f9f2fa×11  #b3afb4×11  #dfd8e0×10
+disabled value #fef7ff×4654  #a9a5aa×803  #ddd8de×101  #d3ced4×64  #f4edf5×53  #f9f2fa×53
+rest label #fef7ff×2319  #49454f×382  #605b65×37  #b9b4bd×31  #f3ecf4×27  #76717b×26

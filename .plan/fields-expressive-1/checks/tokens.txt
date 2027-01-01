@@ -1,0 +1,389 @@
+The new set beside the four sets that the fields draw today, without deprecated tokens and the select's menu tokens.
+Name, reference, value. A color is light / dark, in the scheme of Material's store.
+Probe: probes/tokens.ts.txt, at d54b1b25d (#1365).
+
+== md.comp.text-fields Text fields
+caret.color                                          color.primary                          #6750a4 / #d0bcff
+container.min-height                                                                        {"length":{"value":56,"unit":"DIPS"}}
+container.shape                                      shape.corner.medium                    {"shape":{"family":"SHAPE_FAMILY_ROUNDED_CORNERS","defaultSize":{"value":12,"unit":"DIPS"}}}
+disabled.active-indicator.opacity                    state.disabled.state-layer-opacity     {"opacity":0.38}
+disabled.container.opacity                                                                  {"opacity":0.1}
+disabled.input-text.opacity                          state.disabled.state-layer-opacity     {"opacity":0.38}
+disabled.label-text.opacity                          state.disabled.state-layer-opacity     {"opacity":0.38}
+disabled.leading-icon.opacity                        state.disabled.state-layer-opacity     {"opacity":0.38}
+disabled.supporting-text.opacity                     state.disabled.state-layer-opacity     {"opacity":0.38}
+disabled.trailing-icon.opacity                       state.disabled.state-layer-opacity     {"opacity":0.38}
+error.caret.color                                                                           #b3261e / #f2b8b5
+error.container.color                                                                       #f9dedc / #8c1d18
+error.container.outline                                                                     #b3261e / #f2b8b5
+error.input-text.color                                                                      #1d1b20 / #e6e0e9
+error.input-text.placeholder.color                                                          #49454f / #cac4d0
+error.label-text.color                                                                      #b3261e / #f2b8b5
+error.leading-icon.color                                                                    #49454f / #cac4d0
+error.state-layer.color                                                                     #ffffff / #601410
+error.supporting-text.color                                                                 #b3261e / #f2b8b5
+error.trailing-icon.color                            color.error                            #b3261e / #f2b8b5
+filled.container.color                                                                      #f3edf7 / #211f26
+focused.indicator.color                              color.primary                          #6750a4 / #d0bcff
+focused.indicator.outline.offset                     state.focus-indicator.inner-offset     {"length":{"value":-3,"unit":"DIPS"}}
+focused.indicator.thickness                          state.focus-indicator.thickness        {"length":{"value":3,"unit":"DIPS"}}
+focused.state-layer.opacity                          state.focus.state-layer-opacity        {"opacity":0.1}
+gap.container-supporting-text                        measurement.space25                    {"length":{"value":2,"unit":"DIPS"}}
+gap.horizontal                                       measurement.space200                   {"length":{"value":16,"unit":"DIPS"}}
+hovered.state-layer.opacity                          state.hover.state-layer-opacity        {"opacity":0.08}
+input-text.color                                                                            #1d1b20 / #e6e0e9
+input-text.placeholder.color                                                                #49454f / #cac4d0
+input-text.prefix.color                                                                     #1d1b20 / #e6e0e9
+input-text.suffix.color                                                                     #1d1b20 / #e6e0e9
+input-text.type                                      typescale.body-large                   {"type":{"fontNames":{"values":["Roboto"]},"fontWeight":400,"fontSize":{"value":16,"unit":"POINTS"},"fontTracking":{"value":0.5,"unit":"POINTS"},"lineHeight":{"value":24,"unit":"POINTS"}}}
+label-text.color                                                                            #49454f / #cac4d0
+label-text.type                                      typescale.label-small                  {"type":{"fontNames":{"values":["Roboto"]},"fontWeight":500,"fontSize":{"value":11,"unit":"POINTS"},"fontTracking":{"value":0.5,"unit":"POINTS"},"lineHeight":{"value":16,"unit":"POINTS"}}}
+label-text.without-placeholder.type                  typescale.body-large                   {"type":{"fontNames":{"values":["Roboto"]},"fontWeight":400,"fontSize":{"value":16,"unit":"POINTS"},"fontTracking":{"value":0.5,"unit":"POINTS"},"lineHeight":{"value":24,"unit":"POINTS"}}}
+leading-icon.color                                                                          #49454f / #cac4d0
+leading-icon.size                                                                           {"length":{"value":24,"unit":"DIPS"}}
+outline.color                                                                               #cac4d0 / #49454f
+outline.width                                                                               {"length":{"value":1,"unit":"DIPS"}}
+padding.horizontal                                   measurement.space200                   {"length":{"value":16,"unit":"DIPS"}}
+padding.vertical                                     measurement.space100                   {"length":{"value":8,"unit":"DIPS"}}
+state-layer.color                                                                           #1d1b20 / #e6e0e9
+supporting-text.color                                                                       #49454f / #cac4d0
+supporting-text.gap.horizontal                       measurement.space200                   {"length":{"value":16,"unit":"DIPS"}}
+supporting-text.padding.horizontal                   measurement.space200                   {"length":{"value":16,"unit":"DIPS"}}
+supporting-text.type                                 typescale.label-small                  {"type":{"fontNames":{"values":["Roboto"]},"fontWeight":500,"fontSize":{"value":11,"unit":"POINTS"},"fontTracking":{"value":0.5,"unit":"POINTS"},"lineHeight":{"value":16,"unit":"POINTS"}}}
+trailing-icon.color                                                                         #49454f / #cac4d0
+trailing-icon.size                                                                          {"length":{"value":24,"unit":"DIPS"}}
+with-input-text.padding.vertical                     measurement.space200                   {"length":{"value":16,"unit":"DIPS"}}
+== md.comp.filled-text-field Text field - Filled
+active-indicator.color                               color.on-surface-variant               #49454f / #cac4d0
+active-indicator.height                                                                     {"length":{"value":1,"unit":"DIPS"}}
+caret.color                                          color.primary                          #6750a4 / #d0bcff
+container.color                                      color.surface-container-highest        #e6e0e9 / #36343b
+container.shape                                      shape.corner.extra-small.top           {"shape":{"family":"SHAPE_FAMILY_ROUNDED_CORNERS","topLeft":{"value":4,"unit":"DIPS"},"topRight":{"value":4,"unit":"DIPS"},"defaultSize":{"unit":"DIPS"}}}
+disabled.active-indicator.color                      color.on-surface                       #1d1b20 / #e6e0e9
+disabled.active-indicator.height                                                            {"length":{"value":1,"unit":"DIPS"}}
+disabled.active-indicator.opacity                                                           {"opacity":0.38}
+disabled.container.color                             color.on-surface                       #1d1b20 / #e6e0e9
+disabled.container.opacity                                                                  {"opacity":0.04}
+disabled.input-text.color                            color.on-surface                       #1d1b20 / #e6e0e9
+disabled.input-text.opacity                                                                 {"opacity":0.38}
+disabled.label-text.color                            color.on-surface                       #1d1b20 / #e6e0e9
+disabled.label-text.opacity                                                                 {"opacity":0.38}
+disabled.leading-icon.color                          color.on-surface                       #1d1b20 / #e6e0e9
+disabled.leading-icon.opacity                                                               {"opacity":0.38}
+disabled.supporting-text.color                       color.on-surface                       #1d1b20 / #e6e0e9
+disabled.supporting-text.opacity                                                            {"opacity":0.38}
+disabled.trailing-icon.color                         color.on-surface                       #1d1b20 / #e6e0e9
+disabled.trailing-icon.opacity                                                              {"opacity":0.38}
+error.active-indicator.color                         color.error                            #b3261e / #f2b8b5
+error.focus.active-indicator.color                   color.error                            #b3261e / #f2b8b5
+error.focus.caret.color                              color.error                            #b3261e / #f2b8b5
+error.focus.input-text.color                         color.on-surface                       #1d1b20 / #e6e0e9
+error.focus.label-text.color                         color.error                            #b3261e / #f2b8b5
+error.focus.leading-icon.color                       color.on-surface-variant               #49454f / #cac4d0
+error.focus.supporting-text.color                    color.error                            #b3261e / #f2b8b5
+error.focus.trailing-icon.color                      color.error                            #b3261e / #f2b8b5
+error.hover.active-indicator.color                   color.on-error-container               #8c1d18 / #f9dedc
+error.hover.input-text.color                         color.on-surface                       #1d1b20 / #e6e0e9
+error.hover.label-text.color                         color.on-error-container               #8c1d18 / #f9dedc
+error.hover.leading-icon.color                       color.on-surface-variant               #49454f / #cac4d0
+error.hover.state-layer.color                        color.on-surface                       #1d1b20 / #e6e0e9
+error.hover.state-layer.opacity                      state.hover.state-layer-opacity        {"opacity":0.08}
+error.hover.supporting-text.color                    color.error                            #b3261e / #f2b8b5
+error.hover.trailing-icon.color                      color.on-error-container               #8c1d18 / #f9dedc
+error.input-text.color                               color.on-surface                       #1d1b20 / #e6e0e9
+error.label-text.color                               color.error                            #b3261e / #f2b8b5
+error.leading-icon.color                             color.on-surface-variant               #49454f / #cac4d0
+error.supporting-text.color                          color.error                            #b3261e / #f2b8b5
+error.trailing-icon.color                            color.error                            #b3261e / #f2b8b5
+focus.active-indicator.color                         color.primary                          #6750a4 / #d0bcff
+focus.active-indicator.height                                                               {"length":{"value":2,"unit":"DIPS"}}
+focus.active-indicator.thickness                     state.focus-indicator.thickness        {"length":{"value":3,"unit":"DIPS"}}
+focus.input-text.color                               color.on-surface                       #1d1b20 / #e6e0e9
+focus.label-text.color                               color.primary                          #6750a4 / #d0bcff
+focus.leading-icon.color                             color.on-surface-variant               #49454f / #cac4d0
+focus.supporting-text.color                          color.on-surface-variant               #49454f / #cac4d0
+focus.trailing-icon.color                            color.on-surface-variant               #49454f / #cac4d0
+hover.active-indicator.color                         color.on-surface                       #1d1b20 / #e6e0e9
+hover.active-indicator.height                                                               {"length":{"value":1,"unit":"DIPS"}}
+hover.input-text.color                               color.on-surface                       #1d1b20 / #e6e0e9
+hover.label-text.color                               color.on-surface-variant               #49454f / #cac4d0
+hover.leading-icon.color                             color.on-surface-variant               #49454f / #cac4d0
+hover.state-layer.color                              color.on-surface                       #1d1b20 / #e6e0e9
+hover.state-layer.opacity                            state.hover.state-layer-opacity        {"opacity":0.08}
+hover.supporting-text.color                          color.on-surface-variant               #49454f / #cac4d0
+hover.trailing-icon.color                            color.on-surface-variant               #49454f / #cac4d0
+input-text.color                                     color.on-surface                       #1d1b20 / #e6e0e9
+input-text.font                                      typescale.body-large.font              {"fontNames":{"values":["Roboto"]}}
+input-text.line-height                               typescale.body-large.line-height       {"lineHeight":{"value":24,"unit":"POINTS"}}
+input-text.placeholder.color                         color.on-surface-variant               #49454f / #cac4d0
+input-text.prefix.color                              color.on-surface-variant               #49454f / #cac4d0
+input-text.size                                      typescale.body-large.size              {"fontSize":{"value":16,"unit":"POINTS"}}
+input-text.suffix.color                              color.on-surface-variant               #49454f / #cac4d0
+input-text.tracking                                  typescale.body-large.tracking          {"fontTracking":{"value":0.5,"unit":"POINTS"}}
+input-text.type                                                                             {"type":{"fontNames":{"values":["Roboto"]},"fontWeight":400,"fontSize":{"value":16,"unit":"POINTS"},"fontTracking":{"value":0.5,"unit":"POINTS"},"lineHeight":{"value":24,"unit":"POINTS"}}}
+input-text.weight                                    typescale.body-large.weight            {"fontWeight":400}
+label-text.color                                     color.on-surface-variant               #49454f / #cac4d0
+label-text.font                                      typescale.body-large.font              {"fontNames":{"values":["Roboto"]}}
+label-text.line-height                               typescale.body-large.line-height       {"lineHeight":{"value":24,"unit":"POINTS"}}
+label-text.populated.line-height                     typescale.body-small.line-height       {"lineHeight":{"value":16,"unit":"POINTS"}}
+label-text.populated.size                            typescale.body-small.size              {"fontSize":{"value":12,"unit":"POINTS"}}
+label-text.size                                      typescale.body-large.size              {"fontSize":{"value":16,"unit":"POINTS"}}
+label-text.tracking                                  typescale.body-large.tracking          {"fontTracking":{"value":0.5,"unit":"POINTS"}}
+label-text.type                                                                             {"type":{"fontNames":{"values":["Roboto"]},"fontWeight":400,"fontSize":{"value":16,"unit":"POINTS"},"fontTracking":{"value":0.5,"unit":"POINTS"},"lineHeight":{"value":24,"unit":"POINTS"}}}
+label-text.weight                                    typescale.body-large.weight            {"fontWeight":400}
+leading-icon.color                                   color.on-surface-variant               #49454f / #cac4d0
+leading-icon.size                                                                           {"length":{"value":24,"unit":"DIPS"}}
+supporting-text.color                                color.on-surface-variant               #49454f / #cac4d0
+supporting-text.font                                 typescale.body-small.font              {"fontNames":{"values":["Roboto"]}}
+supporting-text.line-height                          typescale.body-small.line-height       {"lineHeight":{"value":16,"unit":"POINTS"}}
+supporting-text.size                                 typescale.body-small.size              {"fontSize":{"value":12,"unit":"POINTS"}}
+supporting-text.tracking                             typescale.body-small.tracking          {"fontTracking":{"value":0.4,"unit":"POINTS"}}
+supporting-text.type                                                                        {"type":{"fontNames":{"values":["Roboto"]},"fontWeight":400,"fontSize":{"value":12,"unit":"POINTS"},"fontTracking":{"value":0.4,"unit":"POINTS"},"lineHeight":{"value":16,"unit":"POINTS"}}}
+supporting-text.weight                               typescale.body-small.weight            {"fontWeight":400}
+trailing-icon.color                                  color.on-surface-variant               #49454f / #cac4d0
+trailing-icon.size                                                                          {"length":{"value":24,"unit":"DIPS"}}
+== md.comp.outlined-text-field Text field - Outlined
+caret.color                                          color.primary                          #6750a4 / #d0bcff
+container.shape                                      shape.corner.extra-small               {"shape":{"family":"SHAPE_FAMILY_ROUNDED_CORNERS","defaultSize":{"value":4,"unit":"DIPS"}}}
+disabled.input-text.color                            color.on-surface                       #1d1b20 / #e6e0e9
+disabled.input-text.opacity                                                                 {"opacity":0.38}
+disabled.label-text.color                            color.on-surface                       #1d1b20 / #e6e0e9
+disabled.label-text.opacity                                                                 {"opacity":0.38}
+disabled.leading-icon.color                          color.on-surface                       #1d1b20 / #e6e0e9
+disabled.leading-icon.opacity                                                               {"opacity":0.38}
+disabled.outline.color                               color.on-surface                       #1d1b20 / #e6e0e9
+disabled.outline.opacity                                                                    {"opacity":0.12}
+disabled.outline.width                                                                      {"length":{"value":1,"unit":"DIPS"}}
+disabled.supporting-text.color                       color.on-surface                       #1d1b20 / #e6e0e9
+disabled.supporting-text.opacity                                                            {"opacity":0.38}
+disabled.trailing-icon.color                         color.on-surface                       #1d1b20 / #e6e0e9
+disabled.trailing-icon.opacity                                                              {"opacity":0.38}
+error.focus.caret.color                              color.error                            #b3261e / #f2b8b5
+error.focus.input-text.color                         color.on-surface                       #1d1b20 / #e6e0e9
+error.focus.label-text.color                         color.error                            #b3261e / #f2b8b5
+error.focus.leading-icon.color                       color.on-surface-variant               #49454f / #cac4d0
+error.focus.outline.color                            color.error                            #b3261e / #f2b8b5
+error.focus.supporting-text.color                    color.error                            #b3261e / #f2b8b5
+error.focus.trailing-icon.color                      color.error                            #b3261e / #f2b8b5
+error.hover.input-text.color                         color.on-surface                       #1d1b20 / #e6e0e9
+error.hover.label-text.color                         color.on-error-container               #8c1d18 / #f9dedc
+error.hover.leading-icon.color                       color.on-surface-variant               #49454f / #cac4d0
+error.hover.outline.color                            color.on-error-container               #8c1d18 / #f9dedc
+error.hover.supporting-text.color                    color.error                            #b3261e / #f2b8b5
+error.hover.trailing-icon.color                      color.on-error-container               #8c1d18 / #f9dedc
+error.input-text.color                               color.on-surface                       #1d1b20 / #e6e0e9
+error.label-text.color                               color.error                            #b3261e / #f2b8b5
+error.leading-icon.color                             color.on-surface-variant               #49454f / #cac4d0
+error.outline.color                                  color.error                            #b3261e / #f2b8b5
+error.supporting-text.color                          color.error                            #b3261e / #f2b8b5
+error.trailing-icon.color                            color.error                            #b3261e / #f2b8b5
+focus.input-text.color                               color.on-surface                       #1d1b20 / #e6e0e9
+focus.label-text.color                               color.primary                          #6750a4 / #d0bcff
+focus.leading-icon.color                             color.on-surface-variant               #49454f / #cac4d0
+focus.outline.color                                  color.primary                          #6750a4 / #d0bcff
+focus.outline.width                                                                         {"length":{"value":3,"unit":"DIPS"}}
+focus.supporting-text.color                          color.on-surface-variant               #49454f / #cac4d0
+focus.trailing-icon.color                            color.on-surface-variant               #49454f / #cac4d0
+hover.input-text.color                               color.on-surface                       #1d1b20 / #e6e0e9
+hover.label-text.color                               color.on-surface                       #1d1b20 / #e6e0e9
+hover.leading-icon.color                             color.on-surface-variant               #49454f / #cac4d0
+hover.outline.color                                  color.on-surface                       #1d1b20 / #e6e0e9
+hover.outline.width                                                                         {"length":{"value":1,"unit":"DIPS"}}
+hover.supporting-text.color                          color.on-surface-variant               #49454f / #cac4d0
+hover.trailing-icon.color                            color.on-surface-variant               #49454f / #cac4d0
+input-text.color                                     color.on-surface                       #1d1b20 / #e6e0e9
+input-text.font                                      typescale.body-large.font              {"fontNames":{"values":["Roboto"]}}
+input-text.line-height                               typescale.body-large.line-height       {"lineHeight":{"value":24,"unit":"POINTS"}}
+input-text.placeholder.color                         color.on-surface-variant               #49454f / #cac4d0
+input-text.prefix.color                              color.on-surface-variant               #49454f / #cac4d0
+input-text.size                                      typescale.body-large.size              {"fontSize":{"value":16,"unit":"POINTS"}}
+input-text.suffix.color                              color.on-surface-variant               #49454f / #cac4d0
+input-text.tracking                                  typescale.body-large.tracking          {"fontTracking":{"value":0.5,"unit":"POINTS"}}
+input-text.type                                                                             {"type":{"fontNames":{"values":["Roboto"]},"fontWeight":400,"fontSize":{"value":16,"unit":"POINTS"},"fontTracking":{"value":0.5,"unit":"POINTS"},"lineHeight":{"value":24,"unit":"POINTS"}}}
+input-text.weight                                    typescale.body-large.weight            {"fontWeight":400}
+label-text.color                                     color.on-surface-variant               #49454f / #cac4d0
+label-text.font                                      typescale.body-large.font              {"fontNames":{"values":["Roboto"]}}
+label-text.line-height                               typescale.body-large.line-height       {"lineHeight":{"value":24,"unit":"POINTS"}}
+label-text.populated.line-height                     typescale.body-small.line-height       {"lineHeight":{"value":16,"unit":"POINTS"}}
+label-text.populated.size                            typescale.body-small.size              {"fontSize":{"value":12,"unit":"POINTS"}}
+label-text.size                                      typescale.body-large.size              {"fontSize":{"value":16,"unit":"POINTS"}}
+label-text.tracking                                  typescale.body-large.tracking          {"fontTracking":{"value":0.5,"unit":"POINTS"}}
+label-text.type                                                                             {"type":{"fontNames":{"values":["Roboto"]},"fontWeight":400,"fontSize":{"value":16,"unit":"POINTS"},"fontTracking":{"value":0.5,"unit":"POINTS"},"lineHeight":{"value":24,"unit":"POINTS"}}}
+label-text.weight                                    typescale.body-large.weight            {"fontWeight":400}
+leading-icon.color                                   color.on-surface-variant               #49454f / #cac4d0
+leading-icon.size                                                                           {"length":{"value":24,"unit":"DIPS"}}
+outline.color                                        color.outline                          #79747e / #938f99
+outline.width                                                                               {"length":{"value":1,"unit":"DIPS"}}
+supporting-text.color                                color.on-surface-variant               #49454f / #cac4d0
+supporting-text.font                                 typescale.body-small.font              {"fontNames":{"values":["Roboto"]}}
+supporting-text.line-height                          typescale.body-small.line-height       {"lineHeight":{"value":16,"unit":"POINTS"}}
+supporting-text.size                                 typescale.body-small.size              {"fontSize":{"value":12,"unit":"POINTS"}}
+supporting-text.tracking                             typescale.body-small.tracking          {"fontTracking":{"value":0.4,"unit":"POINTS"}}
+supporting-text.type                                                                        {"type":{"fontNames":{"values":["Roboto"]},"fontWeight":400,"fontSize":{"value":12,"unit":"POINTS"},"fontTracking":{"value":0.4,"unit":"POINTS"},"lineHeight":{"value":16,"unit":"POINTS"}}}
+supporting-text.weight                               typescale.body-small.weight            {"fontWeight":400}
+trailing-icon.color                                  color.on-surface-variant               #49454f / #cac4d0
+trailing-icon.size                                                                          {"length":{"value":24,"unit":"DIPS"}}
+== md.comp.filled-select Text field - Select, filled
+text-field.active-indicator.color                    color.on-surface-variant               #49454f / #cac4d0
+text-field.active-indicator.height                                                          {"length":{"value":1,"unit":"DIPS"}}
+text-field.container.color                           color.surface-container-highest        #e6e0e9 / #36343b
+text-field.container.shape                           shape.corner.extra-small.top           {"shape":{"family":"SHAPE_FAMILY_ROUNDED_CORNERS","topLeft":{"value":4,"unit":"DIPS"},"topRight":{"value":4,"unit":"DIPS"},"defaultSize":{"unit":"DIPS"}}}
+text-field.disabled.active-indicator.color           color.on-surface                       #1d1b20 / #e6e0e9
+text-field.disabled.active-indicator.height                                                 {"length":{"value":1,"unit":"DIPS"}}
+text-field.disabled.active-indicator.opacity                                                {"opacity":0.38}
+text-field.disabled.container.color                  color.on-surface                       #1d1b20 / #e6e0e9
+text-field.disabled.container.opacity                                                       {"opacity":0.04}
+text-field.disabled.input-text.color                 color.on-surface                       #1d1b20 / #e6e0e9
+text-field.disabled.input-text.opacity                                                      {"opacity":0.38}
+text-field.disabled.label-text.color                 color.on-surface                       #1d1b20 / #e6e0e9
+text-field.disabled.label-text.opacity                                                      {"opacity":0.38}
+text-field.disabled.leading-icon.color               color.on-surface                       #1d1b20 / #e6e0e9
+text-field.disabled.leading-icon.opacity                                                    {"opacity":0.38}
+text-field.disabled.supporting-text.color            color.on-surface                       #1d1b20 / #e6e0e9
+text-field.disabled.supporting-text.opacity                                                 {"opacity":0.38}
+text-field.disabled.trailing-icon.color              color.on-surface                       #1d1b20 / #e6e0e9
+text-field.disabled.trailing-icon.opacity                                                   {"opacity":0.38}
+text-field.error.active-indicator.color              color.error                            #b3261e / #f2b8b5
+text-field.error.focus.active-indicator.color        color.error                            #b3261e / #f2b8b5
+text-field.error.focus.input-text.color              color.on-surface                       #1d1b20 / #e6e0e9
+text-field.error.focus.label-text.color              color.error                            #b3261e / #f2b8b5
+text-field.error.focus.leading-icon.color            color.on-surface-variant               #49454f / #cac4d0
+text-field.error.focus.supporting-text.color         color.error                            #b3261e / #f2b8b5
+text-field.error.focus.trailing-icon.color           color.error                            #b3261e / #f2b8b5
+text-field.error.hover.active-indicator.color        color.on-error-container               #8c1d18 / #f9dedc
+text-field.error.hover.input-text.color              color.on-surface                       #1d1b20 / #e6e0e9
+text-field.error.hover.label-text.color              color.on-error-container               #8c1d18 / #f9dedc
+text-field.error.hover.leading-icon.color            color.on-surface-variant               #49454f / #cac4d0
+text-field.error.hover.state-layer.color             color.on-surface                       #1d1b20 / #e6e0e9
+text-field.error.hover.state-layer.opacity           state.hover.state-layer-opacity        {"opacity":0.08}
+text-field.error.hover.supporting-text.color         color.error                            #b3261e / #f2b8b5
+text-field.error.hover.trailing-icon.color           color.on-error-container               #8c1d18 / #f9dedc
+text-field.error.input-text.color                    color.on-surface                       #1d1b20 / #e6e0e9
+text-field.error.label-text.color                    color.error                            #b3261e / #f2b8b5
+text-field.error.leading-icon.color                  color.on-surface-variant               #49454f / #cac4d0
+text-field.error.supporting-text.color               color.error                            #b3261e / #f2b8b5
+text-field.error.trailing-icon.color                 color.error                            #b3261e / #f2b8b5
+text-field.focus.active-indicator.color              color.primary                          #6750a4 / #d0bcff
+text-field.focus.active-indicator.height                                                    {"length":{"value":2,"unit":"DIPS"}}
+text-field.focus.input-text.color                    color.on-surface                       #1d1b20 / #e6e0e9
+text-field.focus.label-text.color                    color.primary                          #6750a4 / #d0bcff
+text-field.focus.leading-icon.color                  color.on-surface-variant               #49454f / #cac4d0
+text-field.focus.supporting-text.color               color.on-surface-variant               #49454f / #cac4d0
+text-field.focus.trailing-icon.color                 color.primary                          #6750a4 / #d0bcff
+text-field.hover.active-indicator.color              color.on-surface                       #1d1b20 / #e6e0e9
+text-field.hover.active-indicator.height                                                    {"length":{"value":1,"unit":"DIPS"}}
+text-field.hover.input-text.color                    color.on-surface                       #1d1b20 / #e6e0e9
+text-field.hover.label-text.color                    color.on-surface                       #1d1b20 / #e6e0e9
+text-field.hover.leading-icon.color                  color.on-surface-variant               #49454f / #cac4d0
+text-field.hover.state-layer.color                   color.on-surface                       #1d1b20 / #e6e0e9
+text-field.hover.state-layer.opacity                 state.hover.state-layer-opacity        {"opacity":0.08}
+text-field.hover.supporting-text.color               color.on-surface-variant               #49454f / #cac4d0
+text-field.hover.trailing-icon.color                 color.on-surface-variant               #49454f / #cac4d0
+text-field.input-text.color                          color.on-surface                       #1d1b20 / #e6e0e9
+text-field.input-text.font                           typescale.body-large.font              {"fontNames":{"values":["Roboto"]}}
+text-field.input-text.line-height                    typescale.body-large.line-height       {"lineHeight":{"value":24,"unit":"POINTS"}}
+text-field.input-text.size                           typescale.body-large.size              {"fontSize":{"value":16,"unit":"POINTS"}}
+text-field.input-text.tracking                       typescale.body-large.tracking          {"fontTracking":{"value":0.5,"unit":"POINTS"}}
+text-field.input-text.type                                                                  {"type":{"fontNames":{"values":["Roboto"]},"fontWeight":400,"fontSize":{"value":16,"unit":"POINTS"},"fontTracking":{"value":0.5,"unit":"POINTS"},"lineHeight":{"value":24,"unit":"POINTS"}}}
+text-field.input-text.weight                         typescale.body-large.weight            {"fontWeight":400}
+text-field.label-text.color                          color.on-surface-variant               #49454f / #cac4d0
+text-field.label-text.font                           typescale.body-large.font              {"fontNames":{"values":["Roboto"]}}
+text-field.label-text.line-height                    typescale.body-large.line-height       {"lineHeight":{"value":24,"unit":"POINTS"}}
+text-field.label-text.populated.line-height          typescale.body-small.line-height       {"lineHeight":{"value":16,"unit":"POINTS"}}
+text-field.label-text.populated.size                 typescale.body-small.size              {"fontSize":{"value":12,"unit":"POINTS"}}
+text-field.label-text.size                           typescale.body-large.size              {"fontSize":{"value":16,"unit":"POINTS"}}
+text-field.label-text.tracking                       typescale.body-large.tracking          {"fontTracking":{"value":0.5,"unit":"POINTS"}}
+text-field.label-text.type                                                                  {"type":{"fontNames":{"values":["Roboto"]},"fontWeight":400,"fontSize":{"value":16,"unit":"POINTS"},"fontTracking":{"value":0.5,"unit":"POINTS"},"lineHeight":{"value":24,"unit":"POINTS"}}}
+text-field.label-text.weight                         typescale.body-large.weight            {"fontWeight":400}
+text-field.leading-icon.color                        color.on-surface-variant               #49454f / #cac4d0
+text-field.leading-icon.size                                                                {"length":{"value":24,"unit":"DIPS"}}
+text-field.supporting-text.color                     color.on-surface-variant               #49454f / #cac4d0
+text-field.supporting-text.font                      typescale.body-small.font              {"fontNames":{"values":["Roboto"]}}
+text-field.supporting-text.line-height               typescale.body-small.line-height       {"lineHeight":{"value":16,"unit":"POINTS"}}
+text-field.supporting-text.size                      typescale.body-small.size              {"fontSize":{"value":12,"unit":"POINTS"}}
+text-field.supporting-text.tracking                  typescale.body-small.tracking          {"fontTracking":{"value":0.4,"unit":"POINTS"}}
+text-field.supporting-text.type                                                             {"type":{"fontNames":{"values":["Roboto"]},"fontWeight":400,"fontSize":{"value":12,"unit":"POINTS"},"fontTracking":{"value":0.4,"unit":"POINTS"},"lineHeight":{"value":16,"unit":"POINTS"}}}
+text-field.supporting-text.weight                    typescale.body-small.weight            {"fontWeight":400}
+text-field.trailing-icon.color                       color.on-surface-variant               #49454f / #cac4d0
+text-field.trailing-icon.size                                                               {"length":{"value":24,"unit":"DIPS"}}
+== md.comp.outlined-select Text field - Select, outlined
+text-field.container.color                           color.surface-container-highest        #e6e0e9 / #36343b
+text-field.container.shape                           shape.corner.extra-small               {"shape":{"family":"SHAPE_FAMILY_ROUNDED_CORNERS","defaultSize":{"value":4,"unit":"DIPS"}}}
+text-field.disabled.input-text.color                 color.on-surface                       #1d1b20 / #e6e0e9
+text-field.disabled.input-text.opacity                                                      {"opacity":0.38}
+text-field.disabled.label-text.color                 color.on-surface                       #1d1b20 / #e6e0e9
+text-field.disabled.label-text.opacity                                                      {"opacity":0.38}
+text-field.disabled.leading-icon.color               color.on-surface                       #1d1b20 / #e6e0e9
+text-field.disabled.leading-icon.opacity                                                    {"opacity":0.38}
+text-field.disabled.outline.color                    color.on-surface                       #1d1b20 / #e6e0e9
+text-field.disabled.outline.opacity                                                         {"opacity":0.12}
+text-field.disabled.outline.width                                                           {"length":{"value":1,"unit":"DIPS"}}
+text-field.disabled.supporting-text.color            color.on-surface                       #1d1b20 / #e6e0e9
+text-field.disabled.supporting-text.opacity                                                 {"opacity":0.38}
+text-field.disabled.trailing-icon.color              color.on-surface                       #1d1b20 / #e6e0e9
+text-field.disabled.trailing-icon.opacity                                                   {"opacity":0.38}
+text-field.error.focus.input-text.color              color.on-surface                       #1d1b20 / #e6e0e9
+text-field.error.focus.label-text.color              color.error                            #b3261e / #f2b8b5
+text-field.error.focus.leading-icon.color            color.on-surface-variant               #49454f / #cac4d0
+text-field.error.focus.outline.color                 color.error                            #b3261e / #f2b8b5
+text-field.error.focus.supporting-text.color         color.error                            #b3261e / #f2b8b5
+text-field.error.focus.trailing-icon.color           color.error                            #b3261e / #f2b8b5
+text-field.error.hover.input-text.color              color.on-surface                       #1d1b20 / #e6e0e9
+text-field.error.hover.label-text.color              color.on-error-container               #8c1d18 / #f9dedc
+text-field.error.hover.leading-icon.color            color.on-surface-variant               #49454f / #cac4d0
+text-field.error.hover.outline.color                 color.on-error-container               #8c1d18 / #f9dedc
+text-field.error.hover.state-layer.color             color.on-surface                       #1d1b20 / #e6e0e9
+text-field.error.hover.state-layer.opacity           state.hover.state-layer-opacity        {"opacity":0.08}
+text-field.error.hover.supporting-text.color         color.error                            #b3261e / #f2b8b5
+text-field.error.hover.trailing-icon.color           color.on-error-container               #8c1d18 / #f9dedc
+text-field.error.input-text.color                    color.on-surface                       #1d1b20 / #e6e0e9
+text-field.error.label-text.color                    color.error                            #b3261e / #f2b8b5
+text-field.error.leading-icon.color                  color.on-surface-variant               #49454f / #cac4d0
+text-field.error.outline.color                       color.error                            #b3261e / #f2b8b5
+text-field.error.supporting-text.color               color.error                            #b3261e / #f2b8b5
+text-field.error.trailing-icon.color                 color.error                            #b3261e / #f2b8b5
+text-field.focus.input-text.color                    color.on-surface                       #1d1b20 / #e6e0e9
+text-field.focus.label-text.color                    color.primary                          #6750a4 / #d0bcff
+text-field.focus.leading-icon.color                  color.on-surface-variant               #49454f / #cac4d0
+text-field.focus.outline.color                       color.primary                          #6750a4 / #d0bcff
+text-field.focus.outline.width                       state.focus-indicator.thickness        {"length":{"value":3,"unit":"DIPS"}}
+text-field.focus.supporting-text.color               color.on-surface-variant               #49454f / #cac4d0
+text-field.focus.trailing-icon.color                 color.primary                          #6750a4 / #d0bcff
+text-field.hover.input-text.color                    color.on-surface                       #1d1b20 / #e6e0e9
+text-field.hover.label-text.color                    color.on-surface                       #1d1b20 / #e6e0e9
+text-field.hover.leading-icon.color                  color.on-surface-variant               #49454f / #cac4d0
+text-field.hover.outline.color                       color.on-surface                       #1d1b20 / #e6e0e9
+text-field.hover.outline.width                                                              {"length":{"value":1,"unit":"DIPS"}}
+text-field.hover.state-layer.color                   color.on-surface                       #1d1b20 / #e6e0e9
+text-field.hover.state-layer.opacity                 state.hover.state-layer-opacity        {"opacity":0.08}
+text-field.hover.supporting-text.color               color.on-surface-variant               #49454f / #cac4d0
+text-field.hover.trailing-icon.color                 color.on-surface-variant               #49454f / #cac4d0
+text-field.input-text.color                          color.on-surface                       #1d1b20 / #e6e0e9
+text-field.input-text.font                           typescale.body-large.font              {"fontNames":{"values":["Roboto"]}}
+text-field.input-text.line-height                    typescale.body-large.line-height       {"lineHeight":{"value":24,"unit":"POINTS"}}
+text-field.input-text.size                           typescale.body-large.size              {"fontSize":{"value":16,"unit":"POINTS"}}
+text-field.input-text.tracking                       typescale.body-large.tracking          {"fontTracking":{"value":0.5,"unit":"POINTS"}}
+text-field.input-text.type                                                                  {"type":{"fontNames":{"values":["Roboto"]},"fontWeight":400,"fontSize":{"value":16,"unit":"POINTS"},"fontTracking":{"value":0.5,"unit":"POINTS"},"lineHeight":{"value":24,"unit":"POINTS"}}}
+text-field.input-text.weight                         typescale.body-large.weight            {"fontWeight":400}
+text-field.label-text.color                          color.on-surface-variant               #49454f / #cac4d0
+text-field.label-text.font                           typescale.body-large.font              {"fontNames":{"values":["Roboto"]}}
+text-field.label-text.line-height                    typescale.body-large.line-height       {"lineHeight":{"value":24,"unit":"POINTS"}}
+text-field.label-text.populated.line-height          typescale.body-small.line-height       {"lineHeight":{"value":16,"unit":"POINTS"}}
+text-field.label-text.populated.size                 typescale.body-small.size              {"fontSize":{"value":12,"unit":"POINTS"}}
+text-field.label-text.size                           typescale.body-large.size              {"fontSize":{"value":16,"unit":"POINTS"}}
+text-field.label-text.tracking                       typescale.body-large.tracking          {"fontTracking":{"value":0.5,"unit":"POINTS"}}
+text-field.label-text.type                                                                  {"type":{"fontNames":{"values":["Roboto"]},"fontWeight":400,"fontSize":{"value":16,"unit":"POINTS"},"fontTracking":{"value":0.5,"unit":"POINTS"},"lineHeight":{"value":24,"unit":"POINTS"}}}
+text-field.label-text.weight                         typescale.body-large.weight            {"fontWeight":400}
+text-field.leading-icon.color                        color.on-surface-variant               #49454f / #cac4d0
+text-field.leading-icon.size                                                                {"length":{"value":24,"unit":"DIPS"}}
+text-field.outline.color                             color.outline                          #79747e / #938f99
+text-field.outline.width                                                                    {"length":{"value":1,"unit":"DIPS"}}
+text-field.supporting-text.color                     color.on-surface-variant               #49454f / #cac4d0
+text-field.supporting-text.font                      typescale.body-small.font              {"fontNames":{"values":["Roboto"]}}
+text-field.supporting-text.line-height               typescale.body-small.line-height       {"lineHeight":{"value":16,"unit":"POINTS"}}
+text-field.supporting-text.size                      typescale.body-small.size              {"fontSize":{"value":12,"unit":"POINTS"}}
+text-field.supporting-text.tracking                  typescale.body-small.tracking          {"fontTracking":{"value":0.4,"unit":"POINTS"}}
+text-field.supporting-text.type                                                             {"type":{"fontNames":{"values":["Roboto"]},"fontWeight":400,"fontSize":{"value":12,"unit":"POINTS"},"fontTracking":{"value":0.4,"unit":"POINTS"},"lineHeight":{"value":16,"unit":"POINTS"}}}
+text-field.supporting-text.weight                    typescale.body-small.weight            {"fontWeight":400}
+text-field.trailing-icon.color                       color.on-surface-variant               #49454f / #cac4d0
+text-field.trailing-icon.size                                                               {"length":{"value":24,"unit":"DIPS"}}
