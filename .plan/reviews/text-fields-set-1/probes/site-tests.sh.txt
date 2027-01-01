@@ -1,0 +1,14 @@
+#!/usr/bin/env bash
+# The site's files that read the copy, and the components file's rows that read the store.
+# usage: site-tests.sh <clone at the head, built> <output directory>
+set -uo pipefail
+clone="${1:?}"; out="${2:?}"; cd "$clone/packages/site" || exit 1
+git log -1 --format='%h %s'; git status --short | head -3
+for e in chromium firefox webkit; do
+  s=$(date +%s)
+  MX_TEST_ENGINES=$e aube exec just test tests/rows/spec-files.node.test.ts tests/rows/spec-page.node.test.ts tests/rows/spec-rendering.node.test.ts > "$out/site-$e.log" 2>&1
+  echo "spec files, $e: exit $?, $(( $(date +%s) - s )) s"; grep -E '^ *(FAIL|×|Tests|Test Files|AssertionError|Error:)' "$out/site-$e.log" | sort -u | head -20
+  MX_TEST_ENGINES=$e aube exec just test tests/rows/components.node.test.ts -t "store" > "$out/components-$e.log" 2>&1
+  echo "components' store rows, $e: exit $?"; grep -E '^ *(FAIL|×|Tests|Test Files|AssertionError|Error:)' "$out/components-$e.log" | sort -u | head
+done
+echo done
