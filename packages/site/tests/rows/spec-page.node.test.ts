@@ -14,8 +14,12 @@ import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import fonts from '../../fonts/fonts.json' with { type: 'json' };
 import { readCopy } from '../../src/spec/copy.ts';
 import { CATEGORIES } from '../support/categories.ts';
-import { png } from '../support/png.ts';
 import '../support/require-build.ts';
+import {
+  openWithImages,
+  type OpenOptions,
+  scrollPage,
+} from '../support/open-with-images.ts';
 import { serveSite, type SiteServer } from '../support/serve.ts';
 import {
   CLIPBOARD_PERMISSIONS,
@@ -1096,7 +1100,6 @@ describe('SP13: search', () => {
         'Filter pages',
         'For agents',
         'manifest.json',
-        'Back to top',
       ].filter((phrase) => text!.includes(phrase)),
     ).toEqual([]);
   });
@@ -1125,11 +1128,11 @@ describe('SP16 and TB5: no jump, no flash, no runtime', () => {
       { width, height: 900 },
       // The copy's images are SP6's. A lazy image loads only with scripts on,
       // so the row leaves them out of both pages.
-      // The button to the top is shown without scripts, by design.
+      // The tree's button is shown without scripts, by design.
       {
         style:
           state === 'off'
-            ? `${HIDE_IMAGES} .to-top { display: none !important }`
+            ? `${HIDE_IMAGES} .tree-button { display: none !important }`
             : HIDE_IMAGES,
       },
     );
@@ -1788,12 +1791,6 @@ type Box = Readonly<{
   right: number;
 }>;
 
-const areApart = (first: Box, second: Box) =>
-  first.bottom <= second.top ||
-  second.bottom <= first.top ||
-  first.right <= second.left ||
-  second.right <= first.left;
-
 describe('Navigation (repo:RD-288)', () => {
   const BUTTONS = 'spec/components/buttons';
   /** Each page's sections, as its tree has to hold them. */
@@ -1803,77 +1800,13 @@ describe('Navigation (repo:RD-288)', () => {
     return tabs.length > 1 ? tabs.map(({ name }) => name) : [];
   };
 
-  type Options = Readonly<{
-    javaScriptEnabled?: boolean;
-    colorScheme?: 'light' | 'dark';
-    /** What happens to each of the page's scripts. */
-    scripts?: 'held' | 'failed';
-  }>;
-
-  /**
-   * The page at `path` under `material-x/`, in a window of `width` by `height`.
-   * Each image gets a file of its size, because WebKit collapses an image whose
-   * request fails, and the page is then shorter.
-   */
-  async function open(
+  const open = (
     path: string,
     width: number,
     height: number,
-    { javaScriptEnabled = true, colorScheme, scripts }: Options = {},
-  ): Promise<Page> {
-    const page = await openPage(browser, {
-      viewport: { width, height },
-      javaScriptEnabled,
-      permissions: CLIPBOARD_PERMISSIONS,
-      ...(colorScheme && { colorScheme }),
-    });
-    const [address] = path.replace(/^spec\//u, '').split('#');
-    const document = documents.get(address!);
-    const files = new Map(
-      document
-        ? findAll(document, ({ tagName }) => tagName === 'img').map((image) => [
-            attribute(image, 'src')!,
-            [
-              Number(attribute(image, 'width')),
-              Number(attribute(image, 'height') ?? 600),
-            ] as const,
-          ])
-        : [],
-    );
-    await page.context().route(
-      ({ href }) => files.has(href),
-      (route) =>
-        route.fulfill({
-          contentType: 'image/png',
-          body: png(...files.get(route.request().url())!),
-        }),
-    );
-
-    if (scripts) {
-      await page.context().route('**/*.js', (route) =>
-        // A held request is never answered.
-        scripts === 'failed' ? route.abort() : undefined,
-      );
-    }
-
-    const [route, fragment] = path.split('#');
-    await page.goto(
-      `${server.url}material-x/${route}/${fragment ? `#${fragment}` : ''}`,
-      { waitUntil: scripts === 'held' ? 'commit' : 'load' },
-    );
-
-    if (scripts) {
-      await page.locator('footer').waitFor({ state: 'attached' });
-    } else {
-      if (javaScriptEnabled) {
-        await page.waitForFunction(() => customElements.get('mx-link-card'));
-      }
-
-      await waitForFonts(page);
-    }
-
-    return page;
-  }
+    options?: OpenOptions,
+  ): Promise<Page> =>
+    openWithImages(browser, server, path, width, height, options);
 
   /** The boxes of the tree, its field, its list and its displayed links. */
   function readTreeBoxes(page: Page) {
@@ -1910,17 +1843,6 @@ describe('Navigation (repo:RD-288)', () => {
     boxes.every(
       ({ top, bottom }) => top >= list.top - 0.5 && bottom <= list.bottom + 0.5,
     );
-
-  async function scrollPage(page: Page, top: number): Promise<void> {
-    await page.evaluate(async (y) => {
-      scrollTo(0, y);
-      await new Promise((resolve) => {
-        requestAnimationFrame(() => {
-          requestAnimationFrame(resolve);
-        });
-      });
-    }, top);
-  }
 
   for (const [width, height] of [
     [1440, 900],
@@ -2229,11 +2151,17 @@ describe('Navigation (repo:RD-288)', () => {
         try {
           await expect(readMarks(page)).resolves.toEqual([]);
 
-          if (width < 840) {
-            await page.locator('.spec-tree > summary').click();
-          }
-
           for (const name of sections) {
+            // The tree's sheet closes at each press.
+            if (width < 840) {
+              // oxlint-disable-next-line no-await-in-loop -- one press at a time
+              await page
+                .locator('.spec-tree > summary, .tree-button')
+                .filter({ visible: true })
+                .first()
+                .click();
+            }
+
             // oxlint-disable-next-line no-await-in-loop -- one press at a time
             await page
               .locator('.tree-sections')
@@ -2241,6 +2169,11 @@ describe('Navigation (repo:RD-288)', () => {
               .click();
             // oxlint-disable-next-line no-await-in-loop -- after its press
             await expect.poll(() => readMarks(page)).toEqual([name]);
+          }
+
+          // A closed sheet's list has no place once its motion has ended.
+          if (width < 840) {
+            await page.locator('.tree-list').waitFor({ state: 'hidden' });
           }
 
           const pressed = await readPlace(page);
@@ -2399,247 +2332,10 @@ describe('Navigation (repo:RD-288)', () => {
     });
   }
 
-  /** The button to the top, by its box, or `null` when it isn't displayed. */
-  function readButton(page: Page): Promise<Box | null> {
-    return page.evaluate(() => {
-      const link = document
-        .querySelector('.to-top')
-        ?.shadowRoot!.querySelector('a');
-
-      if (!link?.checkVisibility()) {
-        return null;
-      }
-
-      const { top, bottom, left, right } = link.getBoundingClientRect();
-
-      return { top, bottom, left, right };
-    });
-  }
-
-  const PRESSES = ['mouse', 'Enter'] as const;
-
-  /** Presses the button to the top, and waits until the page is there. */
-  async function pressButton(
-    page: Page,
-    press: (typeof PRESSES)[number],
-  ): Promise<void> {
-    if (press === 'mouse') {
-      await page.locator('.to-top').click();
-    } else {
-      await page.locator('.to-top a').focus();
-      await page.keyboard.press('Enter');
-    }
-
-    await expect.poll(() => page.evaluate(() => scrollY)).toBe(0);
-  }
-
-  for (const [width, height] of [
-    [390, 844],
-    [800, 900],
-  ] as const) {
-    it(`should lead to the top with a button once the Pages disclosure is out of view, in a window of ${width}×${height}`, async () => {
-      const page = await open(BUTTONS, width, height);
-
-      try {
-        await expect(readButton(page)).resolves.toBeNull();
-
-        for (const press of PRESSES) {
-          // oxlint-disable-next-line no-await-in-loop -- one press at a time
-          await scrollPage(page, 3000);
-          // oxlint-disable-next-line no-await-in-loop -- one press at a time
-          await expect.poll(() => readButton(page)).not.toBeNull();
-          // oxlint-disable-next-line no-await-in-loop -- one press at a time
-          const box = (await readButton(page))!;
-          // oxlint-disable-next-line no-await-in-loop -- one press at a time
-          const end = await page.evaluate(() => {
-            const bar = document.querySelector('body > mx-navigation-bar')!;
-
-            return bar.checkVisibility()
-              ? bar.getBoundingClientRect().top
-              : innerHeight;
-          });
-
-          expect([end - box.bottom, width - box.right]).toEqual([16, 16]);
-
-          // oxlint-disable-next-line no-await-in-loop -- one press at a time
-          await pressButton(page, press);
-          // oxlint-disable-next-line no-await-in-loop -- one press at a time
-          await expect.poll(() => readButton(page)).toBeNull();
-          // oxlint-disable-next-line no-await-in-loop -- one press at a time
-          await page.keyboard.press('Tab');
-          // oxlint-disable-next-line no-await-in-loop -- one press at a time
-          await expect(
-            page.evaluate(() =>
-              document.activeElement!.matches('.spec-tree > summary'),
-            ),
-          ).resolves.toBe(true);
-          // oxlint-disable-next-line no-await-in-loop -- one press at a time
-          await page.goBack();
-          // oxlint-disable-next-line no-await-in-loop -- one press at a time
-          await expect.poll(() => page.evaluate(() => scrollY)).toBe(3000);
-        }
-      } finally {
-        await page.context().close();
-      }
-    });
-  }
-
-  for (const [width, height] of [
-    [390, 844],
-    [800, 900],
-  ] as const) {
-    for (const press of PRESSES) {
-      // One press, because Chromium's Back is right after a second one.
-      it(`should return with Back to the place of a press by ${press}, for a reader who read on from a section's address, in a window of ${width}×${height}`, async () => {
-        const page = await open(`${BUTTONS}#specs`, width, height);
-
-        try {
-          const start = await page.evaluate(() => scrollY);
-          expect(start).toBeGreaterThan(height);
-
-          // Firefox keeps a fraction of a pixel less exactly than a whole one.
-          const place = Math.round(start) + 1500;
-          await scrollPage(page, place);
-          await pressButton(page, press);
-
-          await page.goBack();
-          await expect.poll(() => page.evaluate(() => scrollY)).toBe(place);
-        } finally {
-          await page.context().close();
-        }
-      });
-    }
-
-    for (const fragment of ['', '#page-start']) {
-      for (const press of PRESSES) {
-        it(`should return with Back to the place of each of two presses by ${press}, on a page opened ${fragment ? "at the button's address" : 'with no fragment'}, in a window of ${width}×${height}`, async () => {
-          const page = await open(`${BUTTONS}${fragment}`, width, height);
-
-          try {
-            await scrollPage(page, 3000);
-            await pressButton(page, press);
-            await scrollPage(page, 5000);
-            await pressButton(page, press);
-
-            await page.goBack();
-            await expect.poll(() => page.evaluate(() => scrollY)).toBe(5000);
-            await page.goBack();
-            await expect.poll(() => page.evaluate(() => scrollY)).toBe(3000);
-          } finally {
-            await page.context().close();
-          }
-        });
-      }
-    }
-  }
-
-  it('should have a name for the button that says where it leads', () => {
-    expect(
-      new Set(
-        PAGES.map(({ address }) => {
-          const [button] = findAll(documents.get(address)!, (element) =>
-            hasClass(element, 'to-top'),
-          );
-
-          return [
-            button!.tagName,
-            attribute(button!, 'aria-label'),
-            attribute(button!, 'hidden') !== undefined,
-          ].join();
-        }),
-      ),
-    ).toEqual(new Set(['mx-link-icon-button,Back to top,true']));
-  });
-
-  for (const [path, width] of [
-    [BUTTONS, 840],
-    [BUTTONS, 1280],
-    ['components/buttons', 390],
-  ] as const) {
-    it(`should have no button to the top on /material-x/${path}/ at ${width}px`, async () => {
-      const page = await open(path, width, 900);
-
-      try {
-        await scrollPage(page, 1e9);
-        await page.waitForTimeout(300);
-        await expect(readButton(page)).resolves.toBeNull();
-      } finally {
-        await page.context().close();
-      }
-    });
-  }
-
-  for (const width of [320, 390, 800]) {
-    it(`should cover no link or control with the button at the page's end, nor lie under a message, at ${width}px`, async () => {
-      const page = await open('spec/components/dialogs', width, 844);
-
-      try {
-        await scrollPage(page, 1e9);
-        await expect.poll(() => readButton(page)).not.toBeNull();
-        const button = (await readButton(page))!;
-        const others = await page.evaluate(() => {
-          const boxes: Box[] = [];
-          const read = (root: ParentNode) => {
-            for (const element of root.querySelectorAll('*')) {
-              if (element.matches('.to-top')) {
-                continue;
-              }
-
-              if (
-                element.matches('a, button, input, summary') &&
-                element.checkVisibility()
-              ) {
-                const { top, bottom, left, right } =
-                  element.getBoundingClientRect();
-                boxes.push({ top, bottom, left, right });
-              }
-
-              if (element.shadowRoot) {
-                read(element.shadowRoot);
-              }
-            }
-          };
-          read(document);
-
-          return boxes.filter(
-            ({ top, bottom }) => bottom > 0 && top < innerHeight,
-          );
-        });
-
-        expect(others.length).toBeGreaterThan(5);
-        expect(others.filter((other) => !areApart(button, other))).toEqual([]);
-
-        await page.locator('.copy-token').first().click();
-        await expect.poll(() => readStatus(page)).toMatch(/^Copied /u);
-        const message = await page
-          .locator('.copy-status')
-          .evaluate((status): Box => {
-            const { top, bottom, left, right } = status
-              .shadowRoot!.querySelector('[part="impl"]')!
-              .getBoundingClientRect();
-
-            return { top, bottom, left, right };
-          });
-
-        expect(message.bottom).toBeGreaterThan(message.top);
-        expect(areApart((await readButton(page))!, message)).toBe(true);
-      } finally {
-        await page.context().close();
-      }
-    });
-  }
-
-  it('should show the button without scripts, and lead with it, the sections and the previous and the next page by links', async () => {
+  it('should lead to the sections and to the previous and the next page by links without scripts', async () => {
     const page = await open(BUTTONS, 390, 844, { javaScriptEnabled: false });
 
     try {
-      await expect(readButton(page)).resolves.not.toBeNull();
-      // No frame callback runs with scripts disabled.
-      await page.evaluate(() => {
-        scrollTo(0, 3000);
-      });
-      await page.locator('.to-top a').click();
-      await expect.poll(() => page.evaluate(() => scrollY)).toBe(0);
       await expect(readMarks(page)).resolves.toEqual([]);
       await expect(
         page.evaluate(() =>

@@ -4124,8 +4124,13 @@ describe('CG1: no jump, no flash, no runtime', () => {
         state,
         { width, height: 900 },
         // With scripts disabled, a component page shows every section, and
-        // with them one (`repo:RD-190`), so both show every section.
-        state === 'off' ? { style: EVERY_SECTION } : {},
+        // with them one (`repo:RD-190`), so both show every section. The
+        // tree's button is shown without scripts, by design.
+        state === 'off'
+          ? {
+              style: `${EVERY_SECTION} .tree-button { display: none !important }`,
+            }
+          : {},
       ),
     ]);
     // A key is the host's, or one of the anchors in its root.

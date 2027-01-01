@@ -24,6 +24,7 @@ import Page from '../../../layouts/Page.astro';
 import { url } from '../../../site.ts';
 import { MARKER } from '../../../snapshot/page.ts';
 import { markdownPath, pagePath, readSpecCopy } from '../../../spec/copy.ts';
+import TreeButton from '../../../spec/TreeButton.astro';
 import '../../../styles/code.styles.css';
 import '../../../styles/components.styles.css';
 import '../../../styles/dot-grid.styles.css';
@@ -367,6 +368,7 @@ const valueOf = (attribute: string) =>
       next={page.next}
     />
   </div>
+  <TreeButton title="Components" />
 </Page>
 
 <script>
