@@ -3,8 +3,8 @@
  * (`repo:RD-172` property 15): the material-x elements that the pages draw, the
  * previews and the instances included, and the filter, the playground, the copy
  * buttons, the page tree's two controls and the opening of the extended FABs in
- * an entry's own rows. The page inlines the section bar's script. The chrome's entry defines the chrome's
- * elements, `mx-card` and `mx-icon` among them.
+ * an entry's own rows. The page inlines the section bar's script. The chrome's
+ * entry defines the chrome's elements, `mx-card` and `mx-icon` among them.
  */
 import '@ydinjs/material-x/badge/badge.js';
 import '@ydinjs/material-x/bottom-sheet/bottom-sheet.js';

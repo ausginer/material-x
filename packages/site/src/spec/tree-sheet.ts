@@ -43,7 +43,6 @@ export function createTreeSheet(
   const root = document.documentElement;
   const tree = document.querySelector<HTMLDetailsElement>('.spec-tree')!;
   const nav = tree.querySelector('.page-tree')!;
-  const heading = document.querySelector('main h1')!;
   const wide = matchMedia('(width >= 840px)');
   const sheet = document.createElement('mx-side-sheet');
 
@@ -95,11 +94,9 @@ export function createTreeSheet(
 
     if (nav.parentElement !== sheet) {
       // A tree that is open in place makes the page shorter as it leaves, and
-      // the text that the reader sees stays where it is.
-      const { top } = heading.getBoundingClientRect();
+      // the browser's scroll anchoring keeps the text in its place.
       sheet.append(nav);
       tree.open = false;
-      scrollBy(0, heading.getBoundingClientRect().top - top);
     }
 
     // Read before the lock, which takes the scrollbar away.
