@@ -1,6 +1,6 @@
 # The group of seeds as the site's own element
 
-**Status: amended 2027-01-01 by the architect, on the owner's answer after his look at #1342. [_After the owner's look_](#after-the-owners-look-2027-01-01) is the plan in force, and says which parts above it still hold. The amendment isn't implemented.**
+**Status: replaced 2027-01-01 by the [plan of the swatch](swatch-plan.md), on the owner's decision of that day. Nothing here is to be implemented.** The unit was built up to [_After the owner's look_](#after-the-owners-look-2027-01-01), without a shadow root, and that part was never built. The readings still hold.
 
 **First planned 2026-12-30 by the architect, on the coordinator's task for #1265, on `repo/site-own-elements-1` from `origin/main` at `cef71505a`.** The decision is [`repo:RD-285`](../decisions/RD-285.md). Nothing was implemented then. No question is open for the owner.
 

@@ -1,5 +1,7 @@
 # The group of seeds is the site's own element: what was built and read
 
+**Status: history.** The owner didn't accept `site-seeds`, and it doesn't reach `main`. The [plan of the swatch](swatch-plan.md) replaces it, and that unit has a report of its own.
+
 The implementation of the [plan](site-own-elements-plan.md) and [`repo:RD-285`](../decisions/RD-285.md), for #1265 and #1279, on `repo/site-own-elements-1` with `main` at `e12dc14bc`, which has #1302 and #1314.
 
 ## What was built
