@@ -1,0 +1,36 @@
+The examples of core's API reference, by the architect on 2027-01-01, at ac5a2bd12, with TypeDoc 0.28.20 and its
+@gerrit0/mini-shiki 3.23.0. The probes are in probes/api-reference/, copied out without ".txt" and run in packages/core.
+Each list has the number of colored parts of each line of one example.
+
+1. Whole builds: typedoc --options typedoc.json --out <out>, read with read.mjs.
+
+The real clock, on an idle machine:
+  CSSVariableError  [4,6,5]
+  CSSVariableError  [4,3,1,4,3,1,4,2,7,7,9,7,2,10,5,1,2]
+  Spring            [4,5,5,5,5,1,16,6]
+  startTogether     [4,7,7,7,1]
+The clock of step-clock.mjs, 600 ms at each reading (NODE_OPTIONS="--import <path>/step-clock.mjs"):
+  CSSVariableError  [1,1,1]
+  CSSVariableError  [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1]
+  Spring            [1,1,1,1,1,1,1,1]
+  startTogether     [1,1,1,1,1]
+The same clock, with the plugin own-highlight.mjs (--plugin), which takes the light theme alone, so a part that has
+the block's own color isn't always counted:
+  CSSVariableError  [3,6,5]
+  CSSVariableError  [3,2,1,3,2,1,3,1,6,6,6,6,1,9,3,1,2]
+  Spring            [4,3,3,3,3,1,14,6]
+  startTogether     [4,6,6,6,1]
+The real clock, on one core shared with 12 busy processes (starved.sh), one run, 143 s: as on the idle machine.
+
+2. TypeDoc's highlighter alone, with the real clock, in a new process for each run, on the two examples of
+spring.ts (first-lines.mjs, starved-first-lines.sh). A 0 is an empty line.
+
+Idle, 1 run:        Spring [4,5,5,5,5,1,0,16,0,6]  startTogether [4,7,7,7,1]
+12 busy, 4 runs:    Spring [4,8,8,6,8,1,0,16,0,6]  startTogether [4,7,7,7,1]
+40 busy, 3 runs:    Spring [4,7,8,5,8,1,0,9,0,6]   startTogether [4,7,7,7,1]
+The runs of one row gave the same numbers.
+
+With 12 busy, the first line is probably cut after its last colored part: the next lines are read as if they weren't
+in an object. One line, with a number for each color:
+  idle:     [1   ][3 name:][1  ][4 '--press'][1 ,]
+  12 busy:  [1   ][3 name][4 :][1  ][5 '--][6 press][5 '][1 ,]

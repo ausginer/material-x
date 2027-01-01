@@ -1,0 +1,29 @@
+probes/mutate.ts.txt, in Chromium on 2027-01-01, on a build of the code of c2661b812.
+Each change is made in the built site, or in the source for the last one, and taken back after its run.
+
+no change (0 files)
+   Tests  20 passed | 255 skipped (275)
+a role in the column Resolved has the part too (27 files)
+   Tests  1 failed | 19 passed | 255 skipped (275)
+   The set's part of a token's name > should be apart in each name of the first column on every component page, as the set of the heading and a dot, and nowhere else
+the part without its dot (33 files)
+   Tests  1 failed | 19 passed | 255 skipped (275)
+   The set's part of a token's name > should be apart in each name of the first column on every component page, as the set of the heading and a dot, and nowhere else
+on-surface-variant as the color on the component pages (1 file)
+   Tests  2 failed | 18 passed | 255 skipped (275)
+   The set's part of a token's name > should have the color that it has on a spec page, and not the color of the name's rest, in the light scheme
+   The set's part of a token's name > should have the color that it has on a spec page, and not the color of the name's rest, in the dark scheme
+the set's part left out of the text (33 files)
+   Tests  10 failed | 10 passed | 255 skipped (275)
+   CC8 > should hold each set's tokens on every component page as tproc's store gives them: full name, value, and resolved value or color role
+   CC8 > should copy each row's token's full name
+   The set's part of a token's name > should be apart in each name of the first column on every component page, as the set of the heading and a dot, and nowhere else
+   The set's part of a token's name > should let a reader select a name whole
+   #851 > the two rows on a line's breaks and on a copied cell's text, each at 600, 840 and 1280px
+the part not selected (1 file)
+   Tests  4 failed | 16 passed | 255 skipped (275)
+   The set's part of a token's name > should let a reader select a name whole
+   #851 > should copy each cell's text with no added character, at 600, 840 and 1280px
+no time limit given to Shiki (1 file)
+   Tests  1 failed | 63 skipped (64)
+   #1367: a slow build > should give a playground's markup the same HTML when each reading of the clock is 600 ms after the last one

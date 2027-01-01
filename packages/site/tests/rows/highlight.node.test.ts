@@ -9,7 +9,7 @@ import { resolve } from 'node:path';
 import { parse } from 'parse5';
 import type { Browser, BrowserContextOptions, Page } from 'playwright';
 import type { BundledLanguage } from 'shiki';
-import { afterAll, beforeAll, describe, expect, it } from 'vitest';
+import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
 import '../support/require-build.ts';
 import { highlight, highlightPlayground } from '../../src/code/highlight.ts';
 import {
@@ -212,6 +212,24 @@ describe('SH1: every code block is highlighted by the build', () => {
 
     expect(blocks).not.toEqual([]);
     expect(blocks.flatMap((pre) => [...elementsOf(pre)])).toEqual([]);
+  });
+});
+
+describe('#1367: a slow build', () => {
+  it("should give a playground's markup the same HTML when each reading of the clock is 600 ms after the last one", async () => {
+    const { markup } = content.get('button-groups')!.entry.playground;
+    const expected = await highlightPlayground(markup);
+    let now = Date.now();
+    const clock = vi.spyOn(Date, 'now').mockImplementation(() => {
+      now += 600;
+      return now;
+    });
+
+    try {
+      await expect(highlightPlayground(markup)).resolves.toBe(expected);
+    } finally {
+      clock.mockRestore();
+    }
   });
 });
 

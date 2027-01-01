@@ -1,0 +1,5 @@
+# One core shared with 12 busy processes, and the real clock. Run in packages/core: bash starved.sh <out directory>
+pids=()
+for i in $(seq 12); do taskset -c 0 node -e 'for(;;);' & pids+=($!); done
+trap 'kill "${pids[@]}"' EXIT
+taskset -c 0 ../../node_modules/.bin/typedoc --options typedoc.json --out "${1:?}"
