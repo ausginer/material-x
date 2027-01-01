@@ -1,0 +1,247 @@
+[
+  [
+    "S1 value by adding steps",
+    "utils.ts",
+    "const at = (index: number) => (start + index * distance) / scale;",
+    "const at = (index: number) => { let v = min; for (let i = 0; i < index && i < 20000; i += 1) v += step; return v; };",
+    "scroll-field"
+  ],
+  [
+    "S2 overscroll-behavior removed",
+    "styles/main.styles.css",
+    "overscroll-behavior: contain;",
+    "",
+    "scroll-field-scrolling"
+  ],
+  [
+    "S3 placing at the first box removed",
+    "hooks/useScrolling.ts",
+    "} else if (!isPlaced) {\n        present();",
+    "} else if (!isPlaced) {",
+    "scroll-field-scrolling"
+  ],
+  [
+    "S4 lang not read across the shadow root",
+    "hooks/useDecimalSeparator.ts",
+    "current = (current.getRootNode() as Partial<ShadowRoot>).host;",
+    "current = undefined;",
+    "scroll-field"
+  ],
+  [
+    "S5 focus not moved to the drawn control",
+    "hooks/useTyping.ts",
+    "if (isFocused(other)) {\n      drawn.focus();\n    }",
+    "",
+    "scroll-field"
+  ],
+  [
+    "S6 refused text not put back",
+    "hooks/useTyping.ts",
+    "text.value = source;\n        text.setSelectionRange(start, end);",
+    "",
+    "scroll-field-typing"
+  ],
+  [
+    "S7 Escape not prevented",
+    "hooks/useTyping.ts",
+    "event.preventDefault();\n      finish(true);",
+    "finish(true);",
+    "scroll-field-typing"
+  ],
+  [
+    "S8 references not resolved at focus",
+    "scroll-field.ts",
+    "control.addEventListener('focus', resolveReferences);",
+    "",
+    "scroll-field"
+  ],
+  [
+    "S9 change from each scrollend",
+    "hooks/useScrolling.ts",
+    "scroller.addEventListener('scrollend', () => {",
+    "scroller.addEventListener('scrollend', () => { report();",
+    "scroll-field"
+  ],
+  [
+    "S10 core: the old count of hosts",
+    "../../../core/controllers/useImplicitSubmission.js",
+    "fields.get(control)?.hidden === false",
+    "fields.has(control)",
+    "scroll-field"
+  ],
+  [
+    "S10 no scroll container inert",
+    "scroll-field.ts",
+    "this.#scroller.inert = isDisabled;",
+    "",
+    "scroll-field"
+  ],
+  [
+    "S10 message stays at the old control",
+    "scroll-field.ts",
+    "this.setCustomValidity(this.validationMessage);",
+    "",
+    "scroll-field"
+  ],
+  [
+    "S11 target within the container",
+    "styles/main.styles.css",
+    "mod(50% - var(--_row-height) / 2, var(--_row-height)) - 48px",
+    "0px",
+    "scroll-field"
+  ],
+  [
+    "S13 reduced motion not read",
+    "hooks/useScrolling.ts",
+    "REDUCED_MOTION.matches ? 'instant' : 'smooth'",
+    "'smooth'",
+    "scroll-field-scrolling"
+  ],
+  [
+    "S13 no edge in forced colors",
+    "styles/main.styles.css",
+    "outline: 1px solid CanvasText;",
+    "",
+    "../forced-colors/forced-colors.spec"
+  ],
+  [
+    "S14 rows drawn again around the value",
+    "hooks/useScrolling.ts",
+    "middle = placeAt(0);\n    draw(middle);",
+    "middle = placeAt(0);\n    redraw(middle);",
+    "scroll-field-scrolling"
+  ],
+  [
+    "S15 scroll-snap-type",
+    "styles/main.styles.css",
+    "overflow-anchor: none;",
+    "overflow-anchor: none; scroll-snap-type: y mandatory; & > div { scroll-snap-align: center; }",
+    "scroll-field-scrolling"
+  ],
+  [
+    "S15 at once after small steps",
+    "hooks/useScrolling.ts",
+    "if (isGlideNearEnd(turn)) {\n        travel(aim());",
+    "if (true) {\n        travel(aim());",
+    "scroll-field-scrolling"
+  ],
+  [
+    "S16 no departure from the own way",
+    "hooks/useScrolling.ts",
+    "if (left - nearest < rowHeight() / 2) {",
+    "if (true) {",
+    "scroll-field-scrolling"
+  ],
+  [
+    "S16 a scroll that stops fast counts as run out",
+    "hooks/useScrolling.ts",
+    "speed <= RUN_OUT_SPEED &&",
+    "",
+    "scroll-field-scrolling"
+  ],
+  [
+    "S16 no own end without scrollend",
+    "hooks/useScrolling.ts",
+    "rest = setTimeout(end, REST_MS);",
+    "",
+    "scroll-field-scrolling"
+  ],
+  [
+    "S17 a scrollend counts at any distance",
+    "hooks/useScrolling.ts",
+    "Math.abs(top - current.asked) < rowHeight();",
+    "true;",
+    "scroll-field-scrolling"
+  ],
+  [
+    "S17 a glide with a large last step has no sign",
+    "hooks/useScrolling.ts",
+    "(Math.abs(top - turn.asked) < 2 || (way <= GLIDE_END && way < previous))",
+    "(way <= GLIDE_END && way < previous)",
+    "scroll-field-scrolling"
+  ],
+  [
+    "S17 a leap counts as a glide",
+    "hooks/useScrolling.ts",
+    "!isLeap(current) &&",
+    "",
+    "scroll-field-scrolling"
+  ],
+  [
+    "S17 a leap doesn't end the own way",
+    "hooks/useScrolling.ts",
+    "scroller.scrollTo({ top, behavior: 'instant' });",
+    "",
+    "scroll-field-scrolling"
+  ],
+  [
+    "S18 hint transfer left out",
+    "scroll-field.ts",
+    "enterkeyhint: transfer(this.#text, 'enterkeyhint'),",
+    "",
+    "scroll-field"
+  ],
+  [
+    "RD-143 no rule before the upgrade",
+    "styles/main.styles.css",
+    ":host(:not(:defined)) .scroller {",
+    ":host(.never) .scroller {",
+    "scroll-field"
+  ],
+  [
+    "the text field keeps no selection on focus",
+    "hooks/useTyping.ts",
+    "queueMicrotask(select);",
+    "",
+    "scroll-field-typing"
+  ],
+  [
+    "S12 no error colors",
+    "styles/main.styles.css",
+    "  background-color: var(--_error-container-color);\n  color: var(--_error-item-color);",
+    "",
+    "scroll-field.spec"
+  ],
+  [
+    "S12 no outline while typing",
+    "styles/main.styles.css",
+    "    box-shadow: inset 0 0 0 var(--_active-container-outline-width)\n      var(--_active-container-outline-color);",
+    "",
+    "scroll-field.spec"
+  ],
+  [
+    "S12 no outline when disabled",
+    "styles/main.styles.css",
+    "    box-shadow: inset 0 0 0 var(--_active-container-outline-width)\n      var(--_active-container-disabled-outline-color);",
+    "",
+    "scroll-field.spec"
+  ],
+  [
+    "S12 no focus indicator",
+    "styles/main.styles.css",
+    "  outline: var(--_focused-indicator-thickness) solid\n    var(--_focused-indicator-color);",
+    "",
+    "scroll-field.spec"
+  ],
+  [
+    "S12 the other numbers in the color of the chosen one",
+    "styles/main.styles.css",
+    "    color: var(--_item-unselected-color);",
+    "",
+    "scroll-field.spec"
+  ],
+  [
+    "S12 a slow size of a number",
+    "styles/main.styles.css",
+    "    transition: font-size var(--_selection-duration) var(--_selection-easing);",
+    "    transition: font-size 1s linear;",
+    "scroll-field.spec"
+  ],
+  [
+    "S12 no least width by the digits",
+    "styles/main.styles.css",
+    "    min-inline-size: var(--_container-3-digits-min-width);",
+    "",
+    "scroll-field.spec"
+  ]
+]

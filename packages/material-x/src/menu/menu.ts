@@ -120,11 +120,11 @@ const MenuConstructor: Composed<
  * `ArrowUp` focus the next and the previous item, and wrap. `Home` and `End`
  * focus the first and the last. A typed character focuses the next item whose
  * label starts with the typed text. `Enter` and `Space` activate the focused
- * item. `Escape` closes the menu. `Tab` closes the menu, and focus moves on. A
- * disabled item takes focus and isn't activated. The menu itself takes no
- * focus. When the menu closes with focus in it, by `Escape`, `hidePopover()` or
- * an item's `click`, focus returns to the element that had it when the menu
- * opened.
+ * item, once for each press, however long the key is held. `Escape` closes the
+ * menu. `Tab` closes the menu, and focus moves on. A disabled item takes focus
+ * and isn't activated. The menu itself takes no focus. When the menu closes with
+ * focus in it, by `Escape`, `hidePopover()` or an item's `click`, focus returns
+ * to the element that had it when the menu opened.
  *
  * **Activation.** Activating an enabled item fires `click` at it, and closes the
  * menu before the page's listeners on the item and on the menu run. Canceling or

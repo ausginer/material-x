@@ -1,0 +1,36 @@
+# probes/fling-pairs.ts at 799e396e2, 2026-12-29, headless Chromium, 12 cores with a load of 41 to 48 from other sessions.
+# In rows of 52px from the start. Each run flings two plain scroll containers and then the field.
+
+# chromium 158.0.8127.18
+plain 38.65 | plain 39.13 | field 39, its own scrolls: smooth at 38.65 to 39.00 | events late by up to 63, 169, 76ms
+plain 38.65 | plain 38.65 | field 39, its own scrolls: smooth at 38.65 to 39.00 | events late by up to 44, 54, 153ms
+plain 38.65 | plain 38.65 | field 39, its own scrolls: smooth at 38.65 to 39.00 | events late by up to 58, 70, 121ms
+plain 38.65 | plain 38.65 | field 39, its own scrolls: smooth at 38.65 to 39.00 | events late by up to 56, 68, 108ms
+plain 38.65 | plain 38.65 | field 39, its own scrolls: smooth at 38.65 to 39.00 | events late by up to 84, 61, 94ms
+plain 38.65 | plain 38.65 | field 39, its own scrolls: smooth at 38.65 to 39.00 | events late by up to 51, 70, 114ms
+plain 38.65 | plain 38.65 | field 39, its own scrolls: smooth at 38.65 to 39.00 | events late by up to 83, 95, 124ms
+plain 39.13 | plain 38.65 | field 39, its own scrolls: smooth at 38.65 to 39.00 | events late by up to 146, 104, 237ms
+plain 39.46 | plain 38.65 | field 39, its own scrolls: smooth at 38.65 to 39.00 | events late by up to 82, 45, 140ms
+plain 39.46 | plain 38.65 | field 39, its own scrolls: smooth at 38.65 to 39.00 | events late by up to 116, 59, 142ms
+plain 38.65 | plain 38.65 | field 39, its own scrolls: smooth at 38.65 to 39.00 | events late by up to 59, 103, 175ms
+plain 38.65 | plain 38.65 | field 39, its own scrolls: smooth at 38.65 to 39.00 | events late by up to 33, 147, 176ms
+plain 38.65 | plain 37.69 | field 39, its own scrolls: smooth at 38.65 to 39.00 | events late by up to 48, 48, 122ms
+plain 38.65 | plain 38.65 | field 38, its own scrolls: smooth at 38.17 to 38.00 | events late by up to 36, 55, 100ms
+plain 37.69 | plain 38.65 | field 39, its own scrolls: smooth at 38.65 to 39.00 | events late by up to 61, 51, 150ms
+plain 38.65 | plain 39.13 | field 39, its own scrolls: smooth at 38.65 to 39.00 | events late by up to 67, 95, 128ms
+plain 38.65 | plain 39.13 | field 39, its own scrolls: smooth at 38.65 to 39.00 | events late by up to 66, 104, 157ms
+plain 38.65 | plain 38.65 | field 39, its own scrolls: smooth at 38.65 to 39.00 | events late by up to 86, 79, 132ms
+plain 38.65 | plain 38.65 | field 39, its own scrolls: smooth at 38.65 to 39.00 | events late by up to 70, 52, 91ms
+plain 37.69 | plain 38.65 | field 39, its own scrolls: smooth at 38.65 to 39.00 | events late by up to 98, 60, 107ms
+# of 20: the field isn't on the first container's row in 3, the second container in 3
+
+## With `snap`: the browser snaps the field. The load was 69 a minute before.
+
+# chromium 158.0.8127.18
+plain 37.21 | plain 35.29 | field 7, its own scrolls:  | events late by up to 263, 165, 200ms
+plain 37.21 | plain 38.65 | field 6, its own scrolls:  | events late by up to 118, 68, 131ms
+plain 37.21 | plain 38.65 | field 6, its own scrolls:  | events late by up to 134, 198, 164ms
+plain 37.69 | plain 38.65 | field 8, its own scrolls:  | events late by up to 104, 113, 186ms
+plain 38.65 | plain 37.69 | field 8, its own scrolls:  | events late by up to 79, 127, 228ms
+plain 38.65 | plain 38.65 | field 7, its own scrolls:  | events late by up to 53, 164, 185ms
+# of 6: the field isn't on the first container's row in 6, the second container in 5

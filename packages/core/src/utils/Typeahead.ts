@@ -26,6 +26,9 @@ export class Typeahead<T> {
   #origin: T | undefined;
 
   /**
+   * Makes a typeahead with no string yet. {@link Typeahead} says how a string
+   * names an item, and which keys the caller treats as characters.
+   *
    * @param label - Returns the text that an item's string is matched against.
    * @param delay - The longest pause, in milliseconds, between two characters
    *   of one string.

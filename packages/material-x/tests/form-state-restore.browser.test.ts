@@ -1,6 +1,6 @@
 /**
  * After a navigation away and back, with the page kept out of the
- * back/forward cache, the text fields and the slider have back the value that
+ * back/forward cache, the text fields, the slider and the scroll field have back the value that
  * the user gave them, as a native field beside them has, and no element takes
  * another element's state. A controlled element's state stays the markup's,
  * and its form value follows that state (#214). The form runs in an iframe
@@ -8,6 +8,7 @@
  */
 import { describe, expect, it } from 'vitest';
 import { userEvent } from 'vitest/browser';
+import '../src/scroll-field/scroll-field.ts';
 import '../src/slider/slider.ts';
 import '../src/text-field/multiline-text-field.ts';
 import '../src/text-field/text-field.ts';
@@ -109,6 +110,18 @@ const VALUE_CASES: readonly ValueCase[] = [
         .shadowRoot!.querySelector<HTMLElement>('.track')!
         .style.getPropertyValue('--_fraction') === String(Number(value) / 100),
   },
+  {
+    tag: 'mx-scroll-field',
+    module: new URL('../src/scroll-field/scroll-field.ts', import.meta.url)
+      .href,
+    keys: '{ArrowRight}{ArrowRight}',
+    typed: 2,
+    initial: 0,
+    draws: (element, value) =>
+      element.shadowRoot!.querySelector<HTMLElement>('.chosen')!.dataset[
+        'text'
+      ] === String(value),
+  },
 ];
 
 /**
@@ -201,6 +214,7 @@ const ENTERED_AGAIN: Readonly<
   'mx-text-field': { keys: 'again', entered: 'again' },
   'mx-multiline-text-field': { keys: 'again', entered: 'again' },
   'mx-slider': { keys: '{ArrowLeft}'.repeat(5), entered: 45 },
+  'mx-scroll-field': { keys: '{ArrowRight}'.repeat(5), entered: 5 },
 };
 
 /**
@@ -224,6 +238,11 @@ const ATTRIBUTE_EDITS: Readonly<
     entered: 'Adabc',
   },
   'mx-slider': { value: '30', keys: '{ArrowRight}{ArrowRight}', entered: 32 },
+  'mx-scroll-field': {
+    value: '30',
+    keys: '{ArrowRight}{ArrowRight}',
+    entered: 32,
+  },
 };
 
 /** Defines the held elements of `page`, and returns the one named `element`. */

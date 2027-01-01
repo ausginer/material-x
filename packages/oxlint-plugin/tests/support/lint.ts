@@ -5,9 +5,9 @@ import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 
 const REPOSITORY = resolve(import.meta.dirname, '../../../..');
-const OXLINT_PACKAGE = createRequire(import.meta.url).resolve(
-  'oxlint/package.json',
-);
+const { resolve: resolvePackage } = createRequire(import.meta.url);
+const OXLINT_PACKAGE = resolvePackage('oxlint/package.json');
+const TSGOLINT = resolvePackage('oxlint-tsgolint/bin/tsgolint.js');
 
 /** The configuration of a run, as an `.oxlintrc.json` states it. */
 export type Configuration = Readonly<{
@@ -79,7 +79,13 @@ export async function lint(
           '--format=json',
           path,
         ],
-        { cwd: root, maxBuffer: 64 * 1024 * 1024 },
+        {
+          cwd: root,
+          // oxlint looks for its type-aware program in `node_modules` of the
+          // run's directory, which has none, and then on `PATH`.
+          env: { ...process.env, OXLINT_TSGOLINT_PATH: TSGOLINT },
+          maxBuffer: 64 * 1024 * 1024,
+        },
         (_, output) => {
           done(output);
         },

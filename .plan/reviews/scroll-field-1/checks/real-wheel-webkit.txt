@@ -1,0 +1,16 @@
+# webkit 27.2, headless
+one notch | 10 runs | values 43 x10 | another number or place drawn 0 | longest pause 53ms, over 100ms in 0 | back up to 0px | changes 1 x10
+8 notches 40ms apart | 10 runs | values 59 x10 | another number or place drawn 0 | longest pause 85ms, over 100ms in 0 | back up to 0px | changes 1 x10
+20 notches 165ms apart | 10 runs | values 100 x10 | another number or place drawn 0 | longest pause 196ms, over 100ms in 6 (at row 43, 55, 73, 97, 84.31, 85.13) | back up to 0px | changes 1 x10
+a notch, and ArrowUp after 60ms | 10 runs | values 41 x10 | another number or place drawn 0 | longest pause 79ms, over 100ms in 0 | back up to 32px | changes 1 x10
+a notch, and a write of 500 after 60ms | 10 runs | values 500 x10 | another number or place drawn 0 | longest pause 76ms, over 100ms in 0 | back up to 0px | changes 0 x10
+a write of 500, and a notch at once | 10 runs | values 503 x10 | another number or place drawn 0 | longest pause 35ms, over 100ms in 0 | back up to 0px | changes 1 x10
+a notch down, and one up after 100ms | 10 runs | values 40 x10 | another number or place drawn 0 | longest pause 89ms, over 100ms in 0 | back up to 72px | changes 1 x10
+a notch, hidden after 60ms for 300ms | 10 runs | values 41 x2, 42 x8 | another number or place drawn 0 | longest pause 331ms, over 100ms in 10 (at row 0 x10) | back up to 2181px | changes 1 x10
+a notch, moved after 60ms | 10 runs | values 41 x2, 42 x8 | another number or place drawn 0 | longest pause 64ms, over 100ms in 0 | back up to 2182px | changes 1 x10
+a notch that the page prevents | 10 runs | values 43 x10 | another number or place drawn 0 | longest pause 111ms, over 100ms in 1 (at row 41.54) | back up to 0px | changes 1 x10
+one notch, zoom 0.5 | 10 runs | values 45 x10 | another number or place drawn 0 | longest pause 226ms, over 100ms in 10 (at row 44.62 x10) | back up to 0px | changes 1 x10
+one notch, zoom 0.75 | 10 runs | values 43, 44 x9 | another number or place drawn 0 | longest pause 99ms, over 100ms in 0 | back up to 0px | changes 1 x10
+one notch, zoom 1.5 | 10 runs | values 43 x10 | another number or place drawn 0 | longest pause 93ms, over 100ms in 0 | back up to 0px | changes 1 x10
+one notch, zoom 2 | 10 runs | values 43 x10 | another number or place drawn 0 | longest pause 284ms, over 100ms in 10 (at row 41.15 x10) | back up to 0px | changes 1 x10
+a mix of notches, keys, writes and presses | 40 rounds | wrong at rest 0 []

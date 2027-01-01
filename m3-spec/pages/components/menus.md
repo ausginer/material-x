@@ -7,7 +7,7 @@ This is a copy. The official page wins wherever this copy differs. Official page
 - Guidelines: <https://m3.material.io/components/menus/guidelines>
 - Accessibility: <https://m3.material.io/components/menus/accessibility>
 
-Material Design 3 content by Google LLC, from the official pages above, under CC BY 4.0 (<https://creativecommons.org/licenses/by/4.0/>). Modified: converted to Markdown, without the site's chrome, images and baseline content, and with token values from tproc's store at its release ⟨2026-12-01_23-50-07⟩. This project isn't affiliated with, sponsored by or endorsed by Google. Page release 2026-12-01_23-50-07, pulled on 2026-12-03.
+Material Design 3 content by Google LLC, from the official pages above, under CC BY 4.0 (<https://creativecommons.org/licenses/by/4.0/>). Modified: converted to Markdown, without the site's chrome, images and baseline content, and with token values from tproc's store at its release ⟨2026-12-01_23-50-07⟩. This project isn't affiliated with, sponsored by or endorsed by Google. Page release 2026-12-17_12-20-16, pulled on 2026-12-30.
 
 Left out of this copy:
 
@@ -34,6 +34,10 @@ The status of this component on each platform is on the official page: <https://
 
 **Vertical menus** were introduced with new shapes, color styles, selection states, and refined submenu motion. Gaps can be used for a more flexible layout on Android. [More on M3 Expressive](https://m3.material.io/blog/building-with-m3-expressive)
 
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
+
 Variants:
 
 - Added **vertical menus**, recommended for new designs
@@ -44,22 +48,36 @@ Color styles:
 - Standard
 - Vibrant
 
+<!-- m3-spec:cell {"share":2} -->
+
 ![A vertical menu using shape and vibrant color to show a selected state.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmhk9jsmw-02.png?alt=media>) — size not given, `just m3-spec-images components/menus` → `.m3-spec-cache/images/components/menus/overview-2.png`
 
 Vibrant colors help selected menu items stand out
 
+<!-- /m3-spec:row -->
+
 ### Differences from M2
+
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
 
 - **Color**: New color mappings and compatibility with [dynamic color](../styles/color/dynamic.md#choosing-a-source)
 - **Variants**: Dropdown menu and exposed dropdown menu are now both referred to as menu, since they differ only in the element which opens the menu surface
+
+<!-- m3-spec:cell {"share":1} -->
 
 ![Menu with gray color.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fm3%2Fimages%2Fmi5n1krh-4.png?alt=media>) — 656×700, `just m3-spec-images components/menus` → `.m3-spec-cache/images/components/menus/overview-3.png`
 
 M2: Former menu colors don’t contrast with the background
 
+<!-- m3-spec:cell {"share":1} -->
+
 ![Menu with purple background and outline.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmhlt7xid-04.png?alt=media>) — size not given, `just m3-spec-images components/menus` → `.m3-spec-cache/images/components/menus/overview-4.png`
 
 M3: Menus feature new color mappings and dynamic color
+
+<!-- /m3-spec:row -->
 
 ## Specs
 
@@ -348,6 +366,10 @@ Token values from tproc's store at release 2026-12-01_23-50-07, in the rendered 
 
 Color values are implemented through [design tokens](../foundations/design-tokens.md#overview). For designers, this means working with color values that correspond with tokens. In implementation, a color value will be a token that references a value. [Learn more about design tokens](../foundations/design-tokens.md#overview)
 
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
+
 Menus have two color mappings:
 
 - Standard: Surface-based
@@ -355,10 +377,14 @@ Menus have two color mappings:
 
 These mappings provide options for lower or higher visual emphasis. Vibrant menus are more prominent so should be used sparingly.
 
+<!-- m3-spec:cell {"share":2} -->
+
 ![2 vertical menus: 1 with lower visual emphasis, and 1 vibrant menu with bold shades.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fm3%2Fimages%2Fmhp4jv7k-07-3P.png?alt=media>) — size not given, `just m3-spec-images components/menus` → `.m3-spec-cache/images/components/menus/specs-4.png`
 
 1. Standard color scheme
 2. Vibrant color scheme
+
+<!-- /m3-spec:row -->
 
 #### Standard colors
 
@@ -424,6 +450,10 @@ A menu in the **vibrant** color style is more expressive, and one with **standar
 
 ### Usage
 
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
+
 Use a menu to show a temporary set of actions. To show actions on screen at all times, use a [toolbar](toolbars.md#overview) instead.
 
 A menu takes up less space than a set of [radio buttons](radio-button.md#overview) or [chips](chips.md#overview).
@@ -437,9 +467,17 @@ Menus have two color mappings:
 
 Vibrant menus are more prominent, and should be used sparingly.
 
+<!-- m3-spec:cell {"share":2} -->
+
 ![Menu shows item “Line spacing” opening a submenu. In the second menu, “Custom 1.2” is selected with vibrant color.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fm3%2Fimages%2Fmi5nyyrq-02.png?alt=media>) — 1352×1320, `just m3-spec-images components/menus` → `.m3-spec-cache/images/components/menus/guidelines-1.png`
 
 On web, menus can open submenus
+
+<!-- /m3-spec:row -->
+
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
 
 #### Opening menus
 
@@ -457,9 +495,17 @@ Use menus in situations that need extra actions, like:
 - Select menus
 - Context menus
 
+<!-- m3-spec:cell {"share":2} -->
+
 ![A grouped menu with Undo, Redo, Cut, Copy, and Paste options appear over highlighted text in an ebook.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmhlkhju5-04.png?alt=media>) — 1352×790, `just m3-spec-images components/menus` → `.m3-spec-cache/images/components/menus/guidelines-2.png`
 
 Menus appear in front of all other UI elements
+
+<!-- /m3-spec:row -->
+
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
 
 #### Menu groups
 
@@ -467,12 +513,16 @@ Vertical menu items can be grouped by adding a divider or small gap. Use groups 
 
 [Gaps and dividers guidelines](menus.md#guidelines)
 
+<!-- m3-spec:cell {"share":2} -->
+
 ![2 vertical menus: a standard menu with no gap and a grouped menu with 1 gap.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fm3%2Fimages%2Fmi5o0xc8-05.png?alt=media>) — 1352×696, `just m3-spec-images components/menus` → `.m3-spec-cache/images/components/menus/guidelines-3.png`
 
 Menu items can be grouped to be more scannable:
 
 1. Standard vertical menu
 2. Grouped vertical menu
+
+<!-- /m3-spec:row -->
 
 #### Context menus
 
@@ -500,13 +550,25 @@ A context menu appears when right clicking with a mouse or trackpad. It can reve
 
 #### Menu items
 
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
+
 Menu items can include label text, leading icons, trailing icons, and keyboard commands.
 
 When a menu item can only be used under specific conditions, it should appear [disabled](../foundations/interaction/states.md#applying-states) rather than be removed.
 
+<!-- m3-spec:cell {"share":2} -->
+
 ![Menu shows 1 item that’s disabled, “Redo”. The text color of the disabled item is lighter than the active items.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmhll6qil-08.png?alt=media>) — size not given, `just m3-spec-images components/menus` → `.m3-spec-cache/images/components/menus/guidelines-6.png`
 
 The **Redo** action is disabled when that action isn’t available
+
+<!-- /m3-spec:row -->
+
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
 
 #### Gaps & dividers (optional)
 
@@ -520,11 +582,19 @@ Use a gap to visually divide menu items into distinct groups. Gaps are more expr
 - Limit the number of gaps in a menu to one or two
 - Don’t use gaps in scrollable menus
 
+<!-- m3-spec:cell {"share":2} -->
+
 ![2 vertical menus with 5 items. A gap separates items into a group of 3 and group of 2.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fm3%2Fimages%2Fmi5o2orv-09.png?alt=media>) — 1352×716, `just m3-spec-images components/menus` → `.m3-spec-cache/images/components/menus/guidelines-7.png`
 
 Gaps separate menu items using expressive shapes
 
+<!-- /m3-spec:row -->
+
 > **Note:** Gaps are not currently available on web
+
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
 
 **Dividers**
 
@@ -535,11 +605,19 @@ Dividers create a more subtle separation between items. Use a divider for:
 
 On web, use a divider to separate menu items.
 
+<!-- m3-spec:cell {"share":2} -->
+
 ![A menu on a web interface with items separated by a divider line.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fm3%2Fimages%2Fmigxyr8q-10.png?alt=media>) — 1352×600, `just m3-spec-images components/menus` → `.m3-spec-cache/images/components/menus/guidelines-8.png`
 
 Dividers separate menu items in baseline menus and on web
 
+<!-- /m3-spec:row -->
+
 ### Flexibility & slots
+
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
 
 Menus have custom slots that support more flexible item layouts.
 
@@ -551,9 +629,17 @@ Slots work best with simple content such as:
 - Progress indicators
 - Color swatches
 
+<!-- m3-spec:cell {"share":2} -->
+
 ![A menu showing an undefined slot that could be used for a different element, such as an image.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmhllndkg-11.png?alt=media>) — size not given, `just m3-spec-images components/menus` → `.m3-spec-cache/images/components/menus/guidelines-9.png`
 
 Slots can appear anywhere in a menu
+
+<!-- /m3-spec:row -->
+
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
 
 **Slot accessibility**  
 Use caution when adding slots to menus:
@@ -567,21 +653,37 @@ Don't add buttons, switches, or other direct actions into the menu item. Nested 
 
 [More on required accessibility guidelines](menus.md#accessibility)
 
+<!-- m3-spec:cell {"share":2} -->
+
 ![1 diagram and 1 menu showing icons in each item’s leading slot.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmhllqs3p-12-alt.png?alt=media>) — size not given, `just m3-spec-images components/menus` → `.m3-spec-cache/images/components/menus/guidelines-10.png`
 
 **Caution**
 
 Reserve the use of slots for use cases that maintain the menu’s accessibility and functionality
 
+<!-- /m3-spec:row -->
+
 ### Placement
+
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
 
 A menu is positioned relative to the window edge. It typically appears below, next to, or in front of the element that generates it.
 
 If a menu is in a position to be cut off, it should automatically reposition to appear to the left, right, or above the element that generates it.
 
+<!-- m3-spec:cell {"share":2} -->
+
 ![6 abstract shapes showing how a menu can extend from the edge of the screen.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmhllv77j-13.png?alt=media>) — size not given, `just m3-spec-images components/menus` → `.m3-spec-cache/images/components/menus/guidelines-11.png`
 
 Menus can appear around or in front of the element that opened them
+
+<!-- /m3-spec:row -->
+
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
 
 #### Submenus
 
@@ -589,31 +691,55 @@ Submenus should open next to the parent menu item without overlapping it.
 
 Submenus are best used on large screens where there's space. [See adaptive guidance](menus.md#guidelines) for alternatives on mobile.
 
+<!-- m3-spec:cell {"share":2} -->
+
 ![A submenu opens to the right of its parent menu item, and doesn’t cover it. A selected submenu item includes a checkmark and vibrant highlight.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmhlm1f1q-15.png?alt=media>) — size not given, `just m3-spec-images components/menus` → `.m3-spec-cache/images/components/menus/guidelines-12.png`
 
 Position submenus to the side of the parent item
+
+<!-- /m3-spec:row -->
 
 > **Note:** Submenus are not currently available on Jetpack Compose
 
 ### Adaptive design
 
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
+
 #### Compact breakpoints
 
 Consider adapting menus into [bottom sheets](bottom-sheets.md#overview) on small screens. They have more space to display additional items and longer labels.
+
+<!-- m3-spec:cell {"share":2} -->
 
 ![A bottom sheet shows longer labels and improved readability on a compact window.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmhlm7yx1-16.png?alt=media>) — 1352×748, `just m3-spec-images components/menus` → `.m3-spec-cache/images/components/menus/guidelines-13.png`
 
 A bottom sheet can replace a menu on smaller screens
 
+<!-- /m3-spec:row -->
+
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
+
 #### Other breakpoints
 
 On [medium](../foundations/layout/breakpoints.md#medium) and [expanded](../foundations/layout/breakpoints.md#expanded) windows, menus are most effective as they appear in context with the content. On larger screens, menus can also display more items, and can use submenus to organize complex sets of options.
+
+<!-- m3-spec:cell {"share":2} -->
 
 ![A menu with vibrant color on a mid-size screen, with the same elements as a bottom sheet.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmhlmbxni-17.png?alt=media>) — 1352×600, `just m3-spec-images components/menus` → `.m3-spec-cache/images/components/menus/guidelines-14.png`
 
 On large screens, a menu is often more appropriate than a bottom sheet
 
+<!-- /m3-spec:row -->
+
 ### Behavior
+
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
 
 #### Appearing
 
@@ -621,25 +747,49 @@ A menu can appear when a person interacts with an element on the page, like a bu
 
 A menu’s position on screen affects where and how it appears. If opened at the top of the screen, it expands downwards to avoid being cropped.
 
+<!-- m3-spec:cell {"share":2} -->
+
 Video: A menu activated at the top of the screen expands downwards, then a menu opened at the bottom of the screen expands upward. — 1352×2044, <https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmhln3y77-GM3_Menus_Guidelines%2018_IA_v02.mp4?alt=media>
 
 Menus at different positions on a screen open in different directions, adapting to the available space
+
+<!-- /m3-spec:row -->
+
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
 
 Video: A menu expands downward from the top of the screen, appearing below a split button. — size not given, <https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmhln8qym-GM3_Menus_Guidelines%2019_IA_v01.mp4?alt=media>
 
 A menu can open from a split button
 
+<!-- m3-spec:cell {"share":1} -->
+
 Video: A menu expands both above and below a line of selected text, separated by a gap. — size not given, <https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmhlna20p-GM3_Menus_Guidelines%2020_IA_v02.mp4?alt=media>
 
 A menu can appear in context, like next to highlighted text or a selected image
+
+<!-- /m3-spec:row -->
+
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
 
 Video: Selecting the “Phone type” text field reveals a menu with multiple options: Business, Mobile (selected), and Home. — size not given, <https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmhlnd4tn-GM3_Menus_Guidelines%2021_IA_v01.mp4?alt=media>
 
 A menu can open from a text field
 
+<!-- m3-spec:cell {"share":1} -->
+
 Video: A filter chip for “Cycling” in a map UI reveals more menus items: Running, Walking, and Hiking. — size not given, <https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmhlnelhq-GM3_Menus_Guidelines%2022_IA_v02.mp4?alt=media>
 
 A menu can open from a filter chip
+
+<!-- /m3-spec:row -->
+
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
 
 **Motion**
 
@@ -647,15 +797,31 @@ Menus use an enter and exit transition. This animation creates a relationship be
 
 When a menu expands, the trigger element becomes pressed. When an item is selected, a ripple appears on touch.
 
+<!-- m3-spec:cell {"share":2} -->
+
 Video: An animation for entering a new contact’s address. The state selection menu expands and the state California is selected. — size not given, <https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmhlnmpgd-GM3_Menus_Guidelines%2024_IA_v02.mp4?alt=media>
 
 A menu expands when opened, and has a ripple when an item is selected
 
+<!-- /m3-spec:row -->
+
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
+
 In dense products, such as on desktop, menus can open instantly to reduce motion.
+
+<!-- m3-spec:cell {"share":2} -->
 
 Video: A menu for changing a font type opens instantly on a desktop UI. — 1352×1156, <https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmhlnu8z2-GM3_Menus_Guidelines%2023_IA_v01.mp4?alt=media>
 
 Desktop menus can open instantly
+
+<!-- /m3-spec:row -->
+
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
 
 #### Searching and filtering
 
@@ -663,9 +829,17 @@ A menu can be paired with a text field to help people choose the right option. T
 As text is entered, the list highlights the nearest matching value, or filters to the items matching the input.  
 [More on this pattern at the W3C](https://www.w3.org/WAI/ARIA/apg/patterns/combobox/)
 
+<!-- m3-spec:cell {"share":2} -->
+
 Video: An animation showing a text field being typed into. As text is added, the list of menu items below filters down to show only matching options. — 1352×1000, <https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fm3%2Fimages%2Fmufvcs9i-Baseline%20%20-%20ComboBox%20-%20Guidelines%2013%20-%20IA%20-V01%20(1).mp4?alt=media>
 
 As a person types in the text field, the menu options filter to match the input
+
+<!-- /m3-spec:row -->
+
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
 
 #### Scrolling
 
@@ -673,9 +847,17 @@ Menus can scroll when all menu items can’t display at once. In this state, men
 
 Don’t use gaps if a menu scrolls; this is currently unsupported.
 
+<!-- m3-spec:cell {"share":2} -->
+
 Video: A font menu on a document shows a scrollbar to access font options not currently visible. — size not given, <https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmhloe6n0-GM3_Menus_Guidelines%2027_IA_v01.mp4?alt=media>
 
 When content is scrollable, menus display scrollbars
+
+<!-- /m3-spec:row -->
+
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
 
 #### Selecting
 
@@ -683,9 +865,17 @@ When a menu is opened, the corresponding [button](buttons.md#overview) or [icon 
 
 This should happen even when opening from a keyboard shortcut.
 
+<!-- m3-spec:cell {"share":2} -->
+
 ![The overflow icon remains the same, even after the menu is opened.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmhlohkz8-28.png?alt=media>) — 1352×820, `just m3-spec-images components/menus` → `.m3-spec-cache/images/components/menus/guidelines-15.png`
 
 Tapping the icon triggers a menu. Choosing a menu option doesn’t change the icon generating the menu.
+
+<!-- /m3-spec:row -->
+
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
 
 #### Single- and multi-select menus
 
@@ -696,9 +886,17 @@ Menus can allow either single-select or multi-select actions:
 
 [More on selection accessibility requirements](menus.md#accessibility)
 
+<!-- m3-spec:cell {"share":2} -->
+
 ![1 menu for dietary options shows a single selection, Vegan. Another menu shows Vegan and Nut-free selections at the same time.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmhkpbo8d-30.png?alt=media>) — size not given, `just m3-spec-images components/menus` → `.m3-spec-cache/images/components/menus/guidelines-16.png`
 
 Menus can be single- or multi-select
+
+<!-- /m3-spec:row -->
+
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
 
 ### Focus
 
@@ -708,9 +906,13 @@ When a menu has multiple submenus, focus follows the current hovered or focused 
 
 As a person moves from one submenu to the next, the corners of the focused submenu become more rounded, while the unfocused submenu becomes less rounded. This adds a dynamic quality to menu interactions.
 
+<!-- m3-spec:cell {"share":2} -->
+
 Video: On a submenu next to a main menu, a selected item’s corner shape expands for added emphasis. — 1352×1212, <https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmhloky2g-GM3_Menus_Guidelines%2031_IA_v01.mp4?alt=media>
 
 On a custom menu, the corner shape changes to indicate focus as the cursor moves across submenus
+
+<!-- /m3-spec:row -->
 
 ### Density
 
@@ -731,17 +933,29 @@ People should be able to do the following using assistive technology:
 
 ### Interaction & style
 
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
+
 Menu items need certain cues to clearly show when they're selected:
 
 - By default, menu items change shape and color when selected
 - The default color contrast is 3:1 between selected and unselected menu items
 - It's recommended to include another visual cue, like a checkmark
 
+<!-- m3-spec:cell {"share":2} -->
+
 ![A state dropdown menu with the selected item Alaska highlighted in a vibrant color, with a checkmark icon.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fm3%2Fimages%2Fmi5oa1gs-01.png?alt=media>) — 1352×750, `just m3-spec-images components/menus` → `.m3-spec-cache/images/components/menus/accessibility-1.png`
 
 Use multiple visual cues like color, shape, and icons to show that an item is selected
 
+<!-- /m3-spec:row -->
+
 ### Flexibility & slots
+
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
 
 Use caution when adding slots to menus:
 
@@ -754,13 +968,21 @@ Don't add buttons, switches, or other direct actions into the menu item. Nested 
 
 [More on slots in menus](menus.md#guidelines)
 
+<!-- m3-spec:cell {"share":2} -->
+
 ![1 diagram and 1 menu showing icons in each item’s leading slot.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmhkskcq8-02-caution.png?alt=media>) — size not given, `just m3-spec-images components/menus` → `.m3-spec-cache/images/components/menus/accessibility-2.png`
 
 **Caution**
 
 Reserve the use of slots for use cases that maintain the menu’s accessibility and functionality
 
+<!-- /m3-spec:row -->
+
 ### Focus
+
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
 
 **Initial focus**
 
@@ -776,6 +998,8 @@ People expect to exit a menu by:
 
 Where focus is placed after closing the menu depends on the app.
 
+<!-- m3-spec:cell {"share":2} -->
+
 ![4 common keyboard navigation methods for menus on Android and web.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmhkewf5t-03.png?alt=media>) — size not given, `just m3-spec-images components/menus` → `.m3-spec-cache/images/components/menus/accessibility-3.png`
 
 Keyboard navigation on Android and web:
@@ -784,6 +1008,8 @@ Keyboard navigation on Android and web:
 2. **Space** or **Enter** to open a menu
 3. **Space** or **Enter** to select a menu item
 4. **Escape** to close a menu
+
+<!-- /m3-spec:row -->
 
 ### Keyboard navigation
 
@@ -798,9 +1024,15 @@ Keyboard navigation on Android and web:
 
 ### Interactability
 
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
+
 [Disabled](../foundations/interaction/states.md#applying-states) menu items can receive focus but aren't selectable.
 
 Dividers and gaps can't receive focus.
+
+<!-- m3-spec:cell {"share":1} -->
 
 ![A disabled menu item “Share” is in focus.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmhkkp9r3-05-do.png?alt=media>) — 656×600, `just m3-spec-images components/menus` → `.m3-spec-cache/images/components/menus/accessibility-4.png`
 
@@ -808,13 +1040,21 @@ Dividers and gaps can't receive focus.
 
 Disabled menu items can receive focus
 
+<!-- m3-spec:cell {"share":1} -->
+
 ![A divider with focus.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmhkkqmt3-05-don't.png?alt=media>) — 656×600, `just m3-spec-images components/menus` → `.m3-spec-cache/images/components/menus/accessibility-5.png`
 
 **Don't**
 
 A divider or gap can’t receive focus
 
+<!-- /m3-spec:row -->
+
 ### Labeling elements
+
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
 
 [Accessibility](../foundations/overview.md#principles) labels are used with assistive technology devices like screen readers.
 
@@ -822,16 +1062,28 @@ The accessibility label should be the same as the menu item text.
 
 The role is [dependent on platform](menus.md#accessibility).
 
+<!-- m3-spec:cell {"share":2} -->
+
 ![A “Preview” menu item has an accessibility label of ”preview”.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmhkl2sea-07.png?alt=media>) — 1352×810, `just m3-spec-images components/menus` → `.m3-spec-cache/images/components/menus/accessibility-6.png`
 
 The menu item’s accessibility label aligns with the UI text
+
+<!-- /m3-spec:row -->
 
 | **Element** | **A11y label** | **Role (Web)** | **Role (Android Views)** | **Role (Jetpack Compose)** |
 | --- | --- | --- | --- | --- |
 | Menu item text | Preview | Menu item | Generic actionable element | Generic actionable element |
 
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
+
 For menu items with text and an icon, the icon’s accessibility label should be marked as **decorative** to avoid redundant verbalizations.
+
+<!-- m3-spec:cell {"share":2} -->
 
 ![A menu item icon of an eye next to the word “preview” has a note of “Decorative.”](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmhkkynea-08.png?alt=media>) — 1352×810, `just m3-spec-images components/menus` → `.m3-spec-cache/images/components/menus/accessibility-7.png`
 
 For menu items with text and an icon, the icon’s accessibility label is **decorative**
+
+<!-- /m3-spec:row -->

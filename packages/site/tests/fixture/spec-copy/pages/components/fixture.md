@@ -21,6 +21,30 @@ Addresses: [one](javascript:alert(1)), [two](JAVASCRIPT:alert(1)), [three](java&
 
 ![ten](<javascript:alert(3)>) — size not given, `just m3-spec-images components/fixture` → `.m3-spec-cache/images/components/fixture/overview-1.png`
 
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
+
+A text beside a video.
+
+**Do**
+
+<!-- m3-spec:cell {"share":2} -->
+
+Video: A video — 1352×600, <https://example.com/ten.mp4>
+
+**Caution**
+
+Its caption.
+
+<!-- /m3-spec:row -->
+
+Video: A script — 1352×600, <javascript:alert(3)>
+
+![An image](<https://example.com/eleven.png>) — 1352×600, `just m3-spec-images components/fixture` → `overview-1.png`
+
+**A custom name**
+
 ## Specs
 
 <!-- m3-spec:tokens {"type":"TOKEN_TABLE"} -->

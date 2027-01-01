@@ -1,0 +1,190 @@
+The site's mutations, 2026-12-30, slot c at 08b75af5a, by the reviewer. Each is one replacement (probes/mutations.json),
+built with `astro build --force` for the site and the fixture copy, then run in Chromium, Firefox and WebKit, one engine at
+a time (probes/mutations.mjs.txt). The first ran the whole of spec-rendering.node.test.ts. Each other ran the rows that
+the reviewer named for it with -t, so its counts are of those rows. "anon" is the machine's memory reading before the run.
+
+## marksDropped chromium 33/49 failed 16 (anon 9961)
+   - should draw each row of the copy as its cells, with their shares and their blocks, in order
+   - should draw each image and video of the copy in its place, at its cell’s width and its file’s ratio, with its attributes
+   - should draw a row of 1+2 side by side as Material does, in a window of 1440px
+   - should draw a row of 1+2 side by side as Material does, in a window of 2560px
+   - should draw a row of 2+1 side by side as Material does, in a window of 1440px
+   - should draw a row of 2+1 side by side as Material does, in a window of 2560px
+   - should draw a row of 1+1 side by side as Material does, in a window of 1440px
+   - should draw a row of 1+1 side by side as Material does, in a window of 2560px
+   - should draw a row of 1+1+1 side by side as Material does, in a window of 1440px
+   - should draw a row of 1+1+1 side by side as Material does, in a window of 2560px
+   - should draw the cells one under another, each as wide as the article, in a window of 1024px
+   - should draw the cells one under another, each as wide as the article, in a window of 599px
+   - should draw each label's line under its image or video and as wide as it, with its colors' contrast, in the light scheme and a window of 1440px
+   - should draw each label's line under its image or video and as wide as it, with its colors' contrast, in the light scheme and a window of 2560px
+   - should draw each label's line under its image or video and as wide as it, with its colors' contrast, in the dark scheme and a window of 1440px
+   - should draw each label's line under its image or video and as wide as it, with its colors' contrast, in the dark scheme and a window of 2560px
+## marksDropped firefox 33/49 failed 16 (anon 10249)
+   - should draw each row of the copy as its cells, with their shares and their blocks, in order
+   - should draw each image and video of the copy in its place, at its cell’s width and its file’s ratio, with its attributes
+   - should draw a row of 1+2 side by side as Material does, in a window of 1440px
+   - should draw a row of 1+2 side by side as Material does, in a window of 2560px
+   - should draw a row of 2+1 side by side as Material does, in a window of 1440px
+   - should draw a row of 2+1 side by side as Material does, in a window of 2560px
+   - should draw a row of 1+1 side by side as Material does, in a window of 1440px
+   - should draw a row of 1+1 side by side as Material does, in a window of 2560px
+   - should draw a row of 1+1+1 side by side as Material does, in a window of 1440px
+   - should draw a row of 1+1+1 side by side as Material does, in a window of 2560px
+   - should draw the cells one under another, each as wide as the article, in a window of 1024px
+   - should draw the cells one under another, each as wide as the article, in a window of 599px
+   - should draw each label's line under its image or video and as wide as it, with its colors' contrast, in the light scheme and a window of 1440px
+   - should draw each label's line under its image or video and as wide as it, with its colors' contrast, in the light scheme and a window of 2560px
+   - should draw each label's line under its image or video and as wide as it, with its colors' contrast, in the dark scheme and a window of 1440px
+   - should draw each label's line under its image or video and as wide as it, with its colors' contrast, in the dark scheme and a window of 2560px
+## marksDropped webkit 33/49 failed 16 (anon 9831)
+   - should draw each row of the copy as its cells, with their shares and their blocks, in order
+   - should draw each image and video of the copy in its place, at its cell’s width and its file’s ratio, with its attributes
+   - should draw a row of 1+2 side by side as Material does, in a window of 1440px
+   - should draw a row of 1+2 side by side as Material does, in a window of 2560px
+   - should draw a row of 2+1 side by side as Material does, in a window of 1440px
+   - should draw a row of 2+1 side by side as Material does, in a window of 2560px
+   - should draw a row of 1+1 side by side as Material does, in a window of 1440px
+   - should draw a row of 1+1 side by side as Material does, in a window of 2560px
+   - should draw a row of 1+1+1 side by side as Material does, in a window of 1440px
+   - should draw a row of 1+1+1 side by side as Material does, in a window of 2560px
+   - should draw the cells one under another, each as wide as the article, in a window of 1024px
+   - should draw the cells one under another, each as wide as the article, in a window of 599px
+   - should draw each label's line under its image or video and as wide as it, with its colors' contrast, in the light scheme and a window of 1440px
+   - should draw each label's line under its image or video and as wide as it, with its colors' contrast, in the light scheme and a window of 2560px
+   - should draw each label's line under its image or video and as wide as it, with its colors' contrast, in the dark scheme and a window of 1440px
+   - should draw each label's line under its image or video and as wide as it, with its colors' contrast, in the dark scheme and a window of 2560px
+   589s
+
+## flexShares chromium 4 passed of 8 failed 4 (anon 9625)
+   - should draw a row of 1+2 side by side as Material does, in a window of 1440px
+   - should draw a row of 1+2 side by side as Material does, in a window of 2560px
+   - should draw a row of 2+1 side by side as Material does, in a window of 1440px
+   - should draw a row of 2+1 side by side as Material does, in a window of 2560px
+## flexShares firefox 4 passed of 8 failed 4 (anon 9039)
+   - should draw a row of 1+2 side by side as Material does, in a window of 1440px
+   - should draw a row of 1+2 side by side as Material does, in a window of 2560px
+   - should draw a row of 2+1 side by side as Material does, in a window of 1440px
+   - should draw a row of 2+1 side by side as Material does, in a window of 2560px
+## flexShares webkit 4 passed of 8 failed 4 (anon 9636)
+   - should draw a row of 1+2 side by side as Material does, in a window of 1440px
+   - should draw a row of 1+2 side by side as Material does, in a window of 2560px
+   - should draw a row of 2+1 side by side as Material does, in a window of 1440px
+   - should draw a row of 2+1 side by side as Material does, in a window of 2560px
+   334s
+## windowWidth chromium 2 passed of 3 failed 1 (anon 10355)
+   - should draw the cells one under another, each as wide as the article, in a window of 1024px
+## windowWidth firefox 2 passed of 3 failed 1 (anon 10469)
+   - should draw the cells one under another, each as wide as the article, in a window of 1024px
+## windowWidth webkit 2 passed of 3 failed 1 (anon 10289)
+   - should draw the cells one under another, each as wide as the article, in a window of 1024px
+   406s
+## heightKept chromium 2 passed of 3 failed 1 (anon 9450)
+   - should draw no image or video wider than the article or 1024px in a window of 599px, each keeping its ratio
+## heightKept firefox 2 passed of 3 failed 1 (anon 10349)
+   - should draw no image or video wider than the article or 1024px in a window of 599px, each keeping its ratio
+## heightKept webkit 2 passed of 3 failed 1 (anon 10967)
+   - should draw no image or video wider than the article or 1024px in a window of 599px, each keeping its ratio
+   313s
+## mediaNoFill chromium 8 passed of 10 failed 2 (anon 8630)
+   - should draw the cells one under another, each as wide as the article, in a window of 1024px
+   - should draw the cells one under another, each as wide as the article, in a window of 599px
+## mediaNoFill firefox 8 passed of 10 failed 2 (anon 9941)
+   - should draw the cells one under another, each as wide as the article, in a window of 1024px
+   - should draw the cells one under another, each as wide as the article, in a window of 599px
+## mediaNoFill webkit 8 passed of 10 failed 2 (anon 7899)
+   - should draw the cells one under another, each as wide as the article, in a window of 1024px
+   - should draw the cells one under another, each as wide as the article, in a window of 599px
+   340s
+## lineAsArticle chromium 0 passed of 2 failed 2 (anon 9273)
+   - should draw each label's line under its image or video and as wide as it, with its colors' contrast, in the light scheme and a window of 2560px
+   - should draw each label's line under its image or video and as wide as it, with its colors' contrast, in the dark scheme and a window of 2560px
+## lineAsArticle firefox 0 passed of 2 failed 2 (anon 10537)
+   - should draw each label's line under its image or video and as wide as it, with its colors' contrast, in the light scheme and a window of 2560px
+   - should draw each label's line under its image or video and as wide as it, with its colors' contrast, in the dark scheme and a window of 2560px
+## lineAsArticle webkit 0 passed of 2 failed 2 (anon 8788)
+   - should draw each label's line under its image or video and as wide as it, with its colors' contrast, in the light scheme and a window of 2560px
+   - should draw each label's line under its image or video and as wide as it, with its colors' contrast, in the dark scheme and a window of 2560px
+   330s
+## noPreload chromium 0 passed of 2 failed 2 (anon 9437)
+   - should draw each image and video of the copy in its place, at its cell’s width and its file’s ratio, with its attributes
+   - should request nothing from a video before the reader plays it, and then with no referrer
+## noPreload firefox 0 passed of 2 failed 2 (anon 9226)
+   - should draw each image and video of the copy in its place, at its cell’s width and its file’s ratio, with its attributes
+   - should request nothing from a video before the reader plays it, and then with no referrer
+## noPreload webkit 0 passed of 2 failed 2 (anon 10183)
+   - should draw each image and video of the copy in its place, at its cell’s width and its file’s ratio, with its attributes
+   - should request nothing from a video before the reader plays it, and then with no referrer
+   238s
+## noReferrer chromium 1 passed of 3 failed 2 (anon 8165)
+   - should give each spec page the referrer policy no-referrer
+   - should request nothing from a video before the reader plays it, and then with no referrer
+## noReferrer firefox 1 passed of 3 failed 2 (anon 8856)
+   - should give each spec page the referrer policy no-referrer
+   - should request nothing from a video before the reader plays it, and then with no referrer
+## noReferrer webkit 1 passed of 3 failed 2 (anon 7823)
+   - should give each spec page the referrer policy no-referrer
+   - should request nothing from a video before the reader plays it, and then with no referrer
+   276s
+## cellWidthIgnored chromium 1 passed of 2 failed 1 (anon 8125)
+   - should draw each image and video of the copy in its place, at its cell’s width and its file’s ratio, with its attributes
+## cellWidthIgnored firefox 1 passed of 2 failed 1 (anon 8814)
+   - should draw each image and video of the copy in its place, at its cell’s width and its file’s ratio, with its attributes
+## cellWidthIgnored webkit 1 passed of 2 failed 1 (anon 7152)
+   - should draw each image and video of the copy in its place, at its cell’s width and its file’s ratio, with its attributes
+   202s
+## noLabel chromium 0 passed of 5 failed 5 (anon 10598)
+   - should draw the paragraph of a bold Do, Don’t or Caution after an image or a video as its label
+   - should draw each label's line under its image or video and as wide as it, with its colors' contrast, in the light scheme and a window of 1440px
+   - should draw each label's line under its image or video and as wide as it, with its colors' contrast, in the light scheme and a window of 2560px
+   - should draw each label's line under its image or video and as wide as it, with its colors' contrast, in the dark scheme and a window of 1440px
+   - should draw each label's line under its image or video and as wide as it, with its colors' contrast, in the dark scheme and a window of 2560px
+## noLabel firefox 0 passed of 5 failed 5 (anon 10936)
+   - should draw the paragraph of a bold Do, Don’t or Caution after an image or a video as its label
+   - should draw each label's line under its image or video and as wide as it, with its colors' contrast, in the light scheme and a window of 1440px
+   - should draw each label's line under its image or video and as wide as it, with its colors' contrast, in the light scheme and a window of 2560px
+   - should draw each label's line under its image or video and as wide as it, with its colors' contrast, in the dark scheme and a window of 1440px
+   - should draw each label's line under its image or video and as wide as it, with its colors' contrast, in the dark scheme and a window of 2560px
+## noLabel webkit 0 passed of 5 failed 5 (anon 10232)
+   - should draw the paragraph of a bold Do, Don’t or Caution after an image or a video as its label
+   - should draw each label's line under its image or video and as wide as it, with its colors' contrast, in the light scheme and a window of 1440px
+   - should draw each label's line under its image or video and as wide as it, with its colors' contrast, in the light scheme and a window of 2560px
+   - should draw each label's line under its image or video and as wide as it, with its colors' contrast, in the dark scheme and a window of 1440px
+   - should draw each label's line under its image or video and as wide as it, with its colors' contrast, in the dark scheme and a window of 2560px
+   527s
+## noPlayer chromium 0 passed of 4 failed 4 (anon 10374)
+   - should draw each image and video of the copy in its place, at its cell’s width and its file’s ratio, with its attributes
+   - should draw no image or video wider than the article or 1024px in a window of 599px, each keeping its ratio
+   - should draw no image or video wider than the article or 1024px in a window of 2560px, each keeping its ratio
+   - should request nothing from a video before the reader plays it, and then with no referrer
+## noPlayer firefox 0 passed of 4 failed 4 (anon 10939)
+   - should draw each image and video of the copy in its place, at its cell’s width and its file’s ratio, with its attributes
+   - should draw no image or video wider than the article or 1024px in a window of 599px, each keeping its ratio
+   - should draw no image or video wider than the article or 1024px in a window of 2560px, each keeping its ratio
+   - should request nothing from a video before the reader plays it, and then with no referrer
+## noPlayer webkit 0 passed of 4 failed 4 (anon 10501)
+   - should draw each image and video of the copy in its place, at its cell’s width and its file’s ratio, with its attributes
+   - should draw no image or video wider than the article or 1024px in a window of 599px, each keeping its ratio
+   - should draw no image or video wider than the article or 1024px in a window of 2560px, each keeping its ratio
+   - should request nothing from a video before the reader plays it, and then with no referrer
+   641s
+## mediaNoMax chromium 1 passed of 3 failed 2 (anon 10391)
+   - should draw no image or video wider than the article or 1024px in a window of 2560px, each keeping its ratio
+   - should draw an image alone 1024px wide in a window of 2560px
+## mediaNoMax firefox 1 passed of 3 failed 2 (anon 10175)
+   - should draw no image or video wider than the article or 1024px in a window of 2560px, each keeping its ratio
+   - should draw an image alone 1024px wide in a window of 2560px
+## mediaNoMax webkit 1 passed of 3 failed 2 (anon 10296)
+   - should draw no image or video wider than the article or 1024px in a window of 2560px, each keeping its ratio
+   - should draw an image alone 1024px wide in a window of 2560px
+   214s
+## darkBox chromium 0 passed of 1 failed 1 (anon 10850)
+   - should show the light surface in the box of a video that the reader hasn’t played, in the dark scheme
+## darkBox firefox 1 passed of 1 failed 0 (anon 10333)
+
+## darkBox webkit 1 passed of 1 failed 0 (anon 10187)
+
+   233s
+MUTDONE
+
+- darkBox removes a rule on Chromium's own pseudo-element, as the rule's comment says, so Firefox and WebKit pass.

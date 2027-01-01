@@ -1,0 +1,26 @@
+# probes/enabled-finger.ts at 66ab0cd80, 2026-12-30, headless Chromium, the finger is a dispatched touch. 5 runs a case.
+# RESTS and RESTED: the scroll position in rows as the finger comes to rest, and 500ms later. The finger is down until LIFTED.
+# `trial` has one line more in the listener of touchmove: isTouched ||= !scroller.inert
+
+# chromium 158.0.8127.18, head
+no page: rests between two numbers, goes on, lifts
+    x5 input 41, input 42, input 43, RESTS at 43.40, RESTED at 43.40, input 44, input 45, RESTS at 44.81, RESTED at 44.81, LIFTED, change 45, END at 45.00
+disabled for 50ms at 42: the same
+    x3 input 41, input 42, input 43, input 44, RESTS at 43.73, change 44, RESTED at 44.00, input 45, RESTS at 45.38, change 45, RESTED at 45.00, LIFTED, END at 45.00
+    x1 input 41, input 42, input 43, input 44, RESTS at 43.81, change 44, RESTED at 44.00, input 45, RESTS at 45.38, change 45, RESTED at 45.00, LIFTED, END at 45.00
+    x1 input 41, input 42, input 43, input 44, RESTS at 43.69, change 44, RESTED at 44.00, input 45, RESTS at 45.38, change 45, RESTED at 45.00, LIFTED, END at 45.00
+disabled for 50ms at 42, and the finger rests at once
+    x5 input 41, input 42, change 42, RESTED at 42.00, LIFTED, END at 42.00
+disabled at 42 and not enabled, the finger goes on
+    x5 input 41, input 42, change 42, RESTS at 42.00, RESTED at 42.00, RESTS at 42.00, RESTED at 42.00, LIFTED, END at 42.00
+# chromium 158.0.8127.18, trial
+no page: rests between two numbers, goes on, lifts
+    x5 input 41, input 42, input 43, RESTS at 43.40, RESTED at 43.40, input 44, input 45, RESTS at 44.81, RESTED at 44.81, LIFTED, change 45, END at 45.00
+disabled for 50ms at 42: the same
+    x4 input 41, input 42, input 43, input 44, RESTS at 43.73, RESTED at 43.73, input 45, RESTS at 45.12, RESTED at 45.12, LIFTED, change 45, END at 45.00
+    x1 input 41, input 42, input 43, input 44, RESTS at 43.73, RESTED at 43.73, input 45, RESTS at 45.15, RESTED at 45.15, LIFTED, change 45, END at 45.00
+disabled for 50ms at 42, and the finger rests at once
+    x4 input 41, input 42, change 42, RESTED at 42.00, LIFTED, END at 42.00
+    x1 input 41, input 42, RESTED at 42.00, LIFTED, change 42, END at 42.00
+disabled at 42 and not enabled, the finger goes on
+    x5 input 41, input 42, change 42, RESTS at 42.00, RESTED at 42.00, RESTS at 42.00, RESTED at 42.00, LIFTED, END at 42.00

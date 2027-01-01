@@ -1,0 +1,45 @@
+// #1318: what makes WebKit's scroll anchoring take an opening from the items' end, with the motion in its own time.
+// Run it as packages/material-x/tests/fab-menu/<name>.browser.test.ts. Each case has 15 openings of a closed FAB menu.
+import { it } from 'vitest';
+import { nextFrame } from '../browser.ts';
+import { CORNER, SIX_LABELS, markup, render, setWindow, type FABMenuParts } from './fab-menu.fixtures.ts';
+
+const add = (parts: FABMenuParts, css: string) => {
+  const root = parts.menu.shadowRoot!;
+  const sheet = new CSSStyleSheet();
+  sheet.replaceSync(css);
+  root.adoptedStyleSheets = [...root.adoptedStyleSheets, sheet];
+};
+const AUTO = '.items{overflow-anchor:auto !important}';
+const LARGE = markup('size="large" style="' + CORNER + '"', SIX_LABELS);
+
+const motions = ({ menu, buttons }: FABMenuParts) => [menu.shadowRoot!, ...buttons.map((b) => b.getRootNode() as ShadowRoot)].flatMap((root) => root.getAnimations());
+const ACTS: Record<string, (parts: FABMenuParts, i: number) => void> = {
+  'nothing': () => {},
+  'a read of the popover': ({ popover }) => { popover.getBoundingClientRect(); },
+  'a layout of the list': ({ list }, i) => { list.style.paddingInlineStart = 16 + (i % 2) + 'px'; },
+  'a layout of the list and a read': ({ list }, i) => { list.style.paddingInlineStart = 16 + (i % 2) + 'px'; list.getBoundingClientRect(); },
+  'a layout of an item': ({ buttons }, i) => { buttons[2]!.style.paddingInlineStart = 16 + (i % 2) + 'px'; },
+  'a scroll event': ({ list }) => { list.dispatchEvent(new Event('scroll')); },
+};
+for (const rate of [1, 0.25]) for (const [what, act] of Object.entries(ACTS)) for (const [name, css] of Object.entries({ 'overflow-anchor: auto': AUTO, 'the unit': '' })) {
+  it(rate + what + name, async () => {
+    const ends: string[] = [];
+    for (let round = 0; round < 15; round++) {
+      await setWindow(400, 260);
+      const parts = await render(LARGE);
+      add(parts, css);
+      parts.fab.click();
+      for (const motion of motions(parts)) motion.updatePlaybackRate(rate);
+      const start = performance.now();
+      let first = '';
+      for (let i = 0; performance.now() < start + 550 / rate; i++) {
+        await nextFrame();
+        act(parts, i);
+        if (!first && Math.round(parts.list.scrollTop) !== 232) first = '@' + i;
+      }
+      ends.push(Math.round(parts.list.scrollTop) + first);
+    }
+    console.log('PROBE rate ' + rate + ' | ' + what + ' | ' + name + ' | lost ' + ends.filter((e) => e !== '232').length + ' of 15 | ' + ends.join(' '));
+  }, 90000);
+}

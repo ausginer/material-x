@@ -67,8 +67,9 @@ const FABMenuConstructor: Composed<
  *
  * **Keyboard and focus.** Opening keeps focus on the FAB. `Tab` then moves
  * through the items from the top, and `Enter` and `Space` activate the focused
- * one. The arrow keys move no focus. `focus()` focuses the FAB, open or closed.
- * While focus is in an item, Chromium and Firefox leave it there.
+ * one, once for each press, however long the key is held. The arrow keys move no
+ * focus. `focus()` focuses the FAB, open or closed. While focus is in an item,
+ * Chromium and Firefox leave it there.
  *
  * **Closing.** A press on the FAB, `Escape`, a press outside, `Tab` out of the
  * FAB menu and an item's `click` close it, and focus that was in an item returns

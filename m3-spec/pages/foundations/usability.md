@@ -5,7 +5,7 @@ This is a copy. The official page wins wherever this copy differs. Official page
 - Overview: <https://m3.material.io/foundations/usability/overview>
 - Applying M3 Expressive: <https://m3.material.io/foundations/usability/applying-m3-expressive>
 
-Material Design 3 content by Google LLC, from the official pages above, under CC BY 4.0 (<https://creativecommons.org/licenses/by/4.0/>). Modified: converted to Markdown, without the site's chrome, images and baseline content, and with token values from tproc's store at its release ⟨2026-12-01_23-50-07⟩. This project isn't affiliated with, sponsored by or endorsed by Google. Page release 2026-11-19_06-20-01, pulled on 2026-12-02.
+Material Design 3 content by Google LLC, from the official pages above, under CC BY 4.0 (<https://creativecommons.org/licenses/by/4.0/>). Modified: converted to Markdown, without the site's chrome, images and baseline content, and with token values from tproc's store at its release ⟨2026-12-01_23-50-07⟩. This project isn't affiliated with, sponsored by or endorsed by Google. Page release 2026-12-17_12-20-16, pulled on 2026-12-30.
 
 Usability focuses on making products intuitive and easy to understand for everyone
 
@@ -50,6 +50,10 @@ There are many ways to design for usability; not all design tactics need to be c
 
 Start by creating a strong visual hierarchy to emphasize important information by using color, size, spacing, placement, containment, and other [tactics](https://m3.material.io/blog/building-with-m3-expressive#what-rsquo-s-in-the-update). Then add unique emphasis to celebrate success or progress, by adding illustrations, scale, shapes, and shape morph.
 
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
+
 #### Color & color contrast
 
 Use eye-catching primary and secondary colors to create hierarchy and emphasize key actions. Instead of similar colors, try using contrasting colors, like purple and green. Colors should always follow [basic accessibility guidelines](designing.md#color-contrast).
@@ -58,19 +62,43 @@ Tip: Material Design’s dynamic [color roles](../styles/color/roles.md) automat
 
 More on [Color](../styles/color/system.md#overview) & [color contrast](designing.md#color-contrast)
 
+<!-- m3-spec:cell {"share":1} -->
+
 ![Light purple, dark purple, yellow and dark green colors on a light purple background](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmejighrd-Contrast.png?alt=media>) — size not given, `just m3-spec-images foundations/usability` → `.m3-spec-cache/images/foundations/usability/overview-2.png`
+
+<!-- /m3-spec:row -->
+
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
 
 #### Containment & grouping content
 
 Group related elements in subtle containers to make them easier to understand. Break content into manageable sections using containment, [spacing](layout/grids-spacing.md#spacing), and headings.
 
+<!-- m3-spec:cell {"share":1} -->
+
 ![Four different rectangular shapes with round or rounded corners](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmejiivyt-Visual%20Hierarchy.png?alt=media>) — size not given, `just m3-spec-images foundations/usability` → `.m3-spec-cache/images/foundations/usability/overview-3.png`
+
+<!-- /m3-spec:row -->
+
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
 
 #### [Motion](../styles/motion/overview.md#how-it-works)
 
 Motion emphasizes key moments or unique experiences. However, use it sparingly since motion can be distracting.
 
+<!-- m3-spec:cell {"share":1} -->
+
 Video: The flower expands and contracts — size not given, <https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fm3%2Fimages%2Fmhjgvjyu-GM3_Usability_Aura%20app%20Flower%20only_IA_v01.mp4?alt=media>
+
+<!-- /m3-spec:row -->
+
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
 
 #### Shape & shape morph
 
@@ -91,7 +119,15 @@ Every shape can morph into another in the set. Shape morph is also applied when 
 
 More on [shape](../styles/shape.md#overview--principles) & [shape morph](../styles/shape.md#shape-morph)
 
+<!-- m3-spec:cell {"share":1} -->
+
 ![Five shapes from the Material Shape set](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmejiksvb-Shape.png?alt=media>) — size not given, `just m3-spec-images foundations/usability` → `.m3-spec-cache/images/foundations/usability/overview-4.png`
+
+<!-- /m3-spec:row -->
+
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
 
 #### Size
 
@@ -99,7 +135,15 @@ The size and scale of elements shows their level of importance. The most importa
 
 Using larger sizes for key actions dramatically increases usability and makes products more efficient. Users are satisfied, they make fewer errors, and find the products to be more learnable.
 
+<!-- m3-spec:cell {"share":1} -->
+
 ![Small, medium, and large soft burst](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmejimbjk-Size.png?alt=media>) — size not given, `just m3-spec-images foundations/usability` → `.m3-spec-cache/images/foundations/usability/overview-5.png`
+
+<!-- /m3-spec:row -->
+
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
 
 #### Typography
 
@@ -111,7 +155,11 @@ Type can separate different hierarchies of information. More important informati
 
 [More on typography](../styles/typography.md#overview)
 
+<!-- m3-spec:cell {"share":1} -->
+
 ![Different weights and width of letters](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmejin9xv-Typography.png?alt=media>) — size not given, `just m3-spec-images foundations/usability` → `.m3-spec-cache/images/foundations/usability/overview-6.png`
+
+<!-- /m3-spec:row -->
 
 ### Design based on primary goals
 
@@ -153,6 +201,10 @@ Examples include:
 
 ### Example 1: Start a breathing session
 
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
+
 Starting the session is the primary goal when opening the app. Size, placement, color, and contrast guide the user to the **Start breathing** button. The button’s large size and low placement makes it easy to reach when holding a phone.
 
 The **settings** use a secondary color to draw attention, but they’re not as emphasized as the button.
@@ -166,6 +218,8 @@ Expressive components used:
 - [Switch](../components/switch.md#overview)
 - [Navigation bar](../components/navigation-bar.md#overview)
 
+<!-- m3-spec:cell {"share":1} -->
+
 ![3 elements of the landing page of a breathing app.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmejir1iw-Visual%20Hierarchy%20(1).png?alt=media>) — size not given, `just m3-spec-images foundations/usability` → `.m3-spec-cache/images/foundations/usability/applying-m3-expressive-2.png`
 
 App elements in order of emphasis:
@@ -173,6 +227,8 @@ App elements in order of emphasis:
 1. The **Start breathing** button is the primary goal of the app
 2. Breathing session settings
 3. Daily welcome message
+
+<!-- /m3-spec:row -->
 
 #### Usability design tactics
 
@@ -188,6 +244,10 @@ App elements in order of emphasis:
 
 ### Example 2: Breathing session (inhale & exhale)
 
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
+
 The guided breathing exercise is the [hero moment](https://m3.material.io/blog/building-with-m3-expressive). A large central flower expands and contracts, serving as the visual guide for each breath, while a countdown shows remaining seconds for inhaling, exhaling, and holding the breath.
 
 The **pause** and **stop** buttons are less prominent than the flower to encourage people to focus on the session. The buttons are placed at the bottom so they’re easy to reach.
@@ -198,9 +258,13 @@ Expressive components and styles used:
 - [Material shape library](../styles/shape.md#overview--principles) (“flower” and “sunny”)
 - [Emphasized typography](../styles/typography.md#type-scale--tokens)
 
+<!-- m3-spec:cell {"share":1} -->
+
 Video: A flower shape getting larger as a user inhales, and smaller as they exhale. — size not given, <https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fm3%2Fimages%2Fmhjh7by4-GM3_Usability_Aura%20app_Hold%20included_IA_v02.mp4?alt=media>
 
 The flower’s shape, size, and movement guide the user to inhale, exhale, and hold the breath.
+
+<!-- /m3-spec:row -->
 
 #### Usability design tactics
 
@@ -214,6 +278,10 @@ The flower’s shape, size, and movement guide the user to inhale, exhale, and h
 
 ### Example 3: Breathing report
 
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
+
 The breathing report comes after the breathing exercise. It’s the secondary goal in the app, not the primary hero moment, so it uses fewer design tactics to reduce cognitive load.
 
 It draws attention to each data point on the page using shapes and decreasing size. The button is less emphasized than the **Start breathing** button on the landing page.
@@ -224,9 +292,13 @@ Expressive components and elements used:
 - [Material shape library](../styles/shape.md#overview--principles)
 - [Emphasized typography](../styles/typography.md#type-scale--tokens)
 
+<!-- m3-spec:cell {"share":1} -->
+
 ![The breathing report provides data (total breaths taken, exercise duration, heart rate/beats per minute (BPM), and breaths per minute) from the user’s breathing session.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmejiz13p-Breathing%20Report%20Do.png?alt=media>) — size not given, `just m3-spec-images foundations/usability` → `.m3-spec-cache/images/foundations/usability/applying-m3-expressive-3.png`
 
 Shapes and smaller sizes emphasize key information and draw attention down the screen to the **Finish** button
+
+<!-- /m3-spec:row -->
 
 #### Usability design tactics
 
@@ -238,6 +310,10 @@ Shapes and smaller sizes emphasize key information and draw attention down the s
 | Spacing & grouping | Ample spacing around each metric avoids clutter, while making the layout tide any scannable.<br>Playful Material shapes serve as clear containers, making the grouping feel lively. |
 
 ### Example 4: Check progress
+
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
 
 The progress report is a tertiary goal in the app to track statistics and see progress over a monthly view. Since it’s not a primary goal or hero moment, it uses more subtle design tactics to make the app usable and draw more attention.
 
@@ -252,9 +328,13 @@ Expressive components and elements used:
 - [Material shape library](../styles/shape.md#overview--principles)
 - [Emphasized typography](../styles/typography.md#type-scale--tokens)
 
+<!-- m3-spec:cell {"share":1} -->
+
 ![A progress screen shows data in dark primary colors, then statuses in secondary yellow colors in a progress bar and calendar view.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmejj1yj5-Progress%20-%20WIP.png?alt=media>) — size not given, `just m3-spec-images foundations/usability` → `.m3-spec-cache/images/foundations/usability/applying-m3-expressive-4.png`
 
 Large text and colorful completed sessions draw attention to the key progress information
+
+<!-- /m3-spec:row -->
 
 #### Usability design tactics
 
@@ -268,13 +348,21 @@ Large text and colorful completed sessions draw attention to the key progress in
 
 By testing the experience with users, it’s easy to identify usability issues and address them. From version 1 to 2, the design shifts from cluttered to calm and simplified.
 
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
+
 ![A button to start breathing followed by loosely-grouped settings for duration, sound, and haptics, all with their own styles.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmejj3nr8-Home%20Caution%20Uglyfied.png?alt=media>) — size not given, `just m3-spec-images foundations/usability` → `.m3-spec-cache/images/foundations/usability/applying-m3-expressive-5.png`
 
 Version 1: No containment, similar sizes, and inconsistent colors
 
+<!-- m3-spec:cell {"share":1} -->
+
 ![A list of settings consistently styled followed by an extra large button to start breathing.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmejj4ua6-Home%20Right.png?alt=media>) — size not given, `just m3-spec-images foundations/usability` → `.m3-spec-cache/images/foundations/usability/applying-m3-expressive-6.png`
 
 Version 2: Neatly grouped settings, an extra large button, and consistent secondary color usage
+
+<!-- /m3-spec:row -->
 
 Version 1 loaded the screen with settings for duration, sound, and haptics all fighting for attention, creating unnecessary complexity. In Version 2, these options are neatly grouped as list items above the main action. The focus stays on starting the breathing session.
 
@@ -286,6 +374,10 @@ By carefully using hierarchy, containment, shape, and color, the final design is
 
 Avoid crowding the screen with too many large or equally prominent elements. Scale and placement create a clear focal point.
 
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
+
 ![The aura app home page with similar-sized elements competing for attention.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmejj6t5h-Home%20Caution%20Uglyfied%20Deux.png?alt=media>) — size not given, `just m3-spec-images foundations/usability` → `.m3-spec-cache/images/foundations/usability/applying-m3-expressive-7.png`
 
 **Before**
@@ -294,6 +386,8 @@ Avoid crowding the screen with too many large or equally prominent elements. Sca
 - The visual hierarchy was unclear
 - The settings weren’t grouped together
 
+<!-- m3-spec:cell {"share":1} -->
+
 ![The aura app home page with a clear visual hierarchy and appropriate emphasis per element.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmejj8ce1-Frame%202147228808.png?alt=media>) — size not given, `just m3-spec-images foundations/usability` → `.m3-spec-cache/images/foundations/usability/applying-m3-expressive-8.png`
 
 **After**
@@ -301,15 +395,23 @@ Avoid crowding the screen with too many large or equally prominent elements. Sca
 - The large **Start breathing** button is a strong visual focal point
 - The supporting controls are clear, but less prominent than the **Start breathing** button
 
+<!-- /m3-spec:row -->
+
 #### Reinforce with consistent color roles
 
 Use different color roles for actions and data to create a visual hierarchy that makes it simple for users to identify what they can do.
+
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
 
 ![3 color roles incorrectly used in the aura app.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmejjaaz6-BEFORE%20Primary%20Secondary%20roles.png?alt=media>) — size not given, `just m3-spec-images foundations/usability` → `.m3-spec-cache/images/foundations/usability/applying-m3-expressive-9.png`
 
 **Before**
 
 - The same color roles, primary (1, 2) and primary container (3), are used for all actions and data
+
+<!-- m3-spec:cell {"share":1} -->
 
 ![3 color roles used in the aura app.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmejjb7xf-AFTER%20Primary%20Secondary%20roles.png?alt=media>) — size not given, `just m3-spec-images foundations/usability` → `.m3-spec-cache/images/foundations/usability/applying-m3-expressive-10.png`
 
@@ -318,9 +420,15 @@ Use different color roles for actions and data to create a visual hierarchy that
 - The primary color role (1) makes the button clear and prominent
 - The secondary color on selected settings (2) and secondary container color on the dates (3) contrast with the background and primary colors
 
+<!-- /m3-spec:row -->
+
 #### Create calm, balanced layouts
 
 Use uniform shapes and sizes. Add space between shapes and data to make it simple to compare data. Create gentle visual rhythm by aligning elements in a consistent flow to support a serene, focused experience.
+
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
 
 ![Breathing report statistics in containers that overlap each other.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmejjcz6i-Breathing%20Report%20Caution.png?alt=media>) — size not given, `just m3-spec-images foundations/usability` → `.m3-spec-cache/images/foundations/usability/applying-m3-expressive-11.png`
 
@@ -329,6 +437,8 @@ Use uniform shapes and sizes. Add space between shapes and data to make it simpl
 - The shapes have different forms and sizes
 - The shapes overlap
 
+<!-- m3-spec:cell {"share":1} -->
+
 ![Breathing reports statistics in containers neatly organized on the page.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmejjk8lk-Breathing%20Report%20Do%20(1).png?alt=media>) — size not given, `just m3-spec-images foundations/usability` → `.m3-spec-cache/images/foundations/usability/applying-m3-expressive-12.png`
 
 **After**
@@ -336,14 +446,24 @@ Use uniform shapes and sizes. Add space between shapes and data to make it simpl
 - There’s more even spacing between shapes
 - The shapes are uniform
 
+<!-- /m3-spec:row -->
+
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
+
 Video: Arrows, countdown numbers and text move along with the purple and yellow flower that opens and compresses. — size not given, <https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fm3%2Fimages%2Fmhjhu4pj-GM3_Usability_Aura%20app%20Caution_IA_v01.mp4?alt=media>
 
 **Caution**
 
 - The text shifts from very condensed (inhale) and expanded (exhale) while the large arrows animate at the same time as the moving flower
 
+<!-- m3-spec:cell {"share":1} -->
+
 Video: The purple and yellow flower expands and contracts, numbers appear for the exhale, hold and inhale — size not given, <https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fm3%2Fimages%2Fmhjhxmxp-GM3_Usability_Aura%20app%20Do_IA_v02.mp4?alt=media>
 
 **Do**
 
 - The text spacing is consistent so the user can focus on the flower’s pulsating and morphing shape guiding the pace of breathing
+
+<!-- /m3-spec:row -->

@@ -1,0 +1,94 @@
+import { it } from 'vitest';
+import { commands, server, userEvent } from 'vitest/browser';
+import '../src/fab-menu/fab-menu.ts';
+import '../src/icon/icon.ts';
+import '../src/select/select.ts';
+import { nextFrame } from './browser.ts';
+import { frameAndTask } from './menu/menu-opener.ts';
+
+const wait = async (ms: number) => await new Promise((r) => { setTimeout(r, ms); });
+const downs = async (key: string, count = 6) => { for (let i = 0; i < count; i++) { await commands.keyPress(key as any); await frameAndTask(); } };
+const up = async (key: string) => { await commands.keyRelease(key as any); await wait(100); };
+const out = (n: string, v: object) => { console.log('PROBE ' + server.browser + ' | ' + n + ' | ' + JSON.stringify(v)); };
+const mount = async (html: string) => { document.body.innerHTML = html; scrollTo(0, 0); await nextFrame(); await nextFrame(); };
+const $ = (s: string): any => document.querySelector(s);
+const SELECT = '<button id="before">Before</button><mx-select id="s" aria-label="S"><mx-option value="1">One</mx-option><mx-option value="2">Two</mx-option><mx-option value="3">Two b</mx-option></mx-select><div style="height: 3000px"></div>';
+const FAB = '<button id="before">Before</button><mx-fab-menu id="m" aria-label="A" style="position: fixed; bottom: 16px; right: 16px"><mx-icon slot="icon">add</mx-icon><mx-fab-menu-item id="a" keepopen>One</mx-fab-menu-item><mx-fab-menu-item id="b" keepopen>Two</mx-fab-menu-item></mx-fab-menu>';
+
+customElements.define('page-fab', class extends HTMLElement {
+  constructor() { super(); this.attachShadow({ mode: 'open' }).innerHTML = '<mx-fab-menu aria-label="A"><mx-icon slot="icon">add</mx-icon><slot></slot></mx-fab-menu>'; }
+});
+
+const select = async () => {
+  await mount(SELECT);
+  const s = $('#s'); const changes: string[] = []; let opens = 0;
+  s.addEventListener('change', () => { changes.push(s.shadowRoot ? 'change' : ''); });
+  s.shadowRoot.querySelector('mx-menu').addEventListener('beforetoggle', (e: ToggleEvent) => { if (e.newState === 'open') opens++; });
+  return { s, read: () => ({ changes: changes.length, opens, open: s.matches(':state(open)'), y: Math.round(scrollY) }) };
+};
+
+const fab = async () => {
+  await mount(FAB);
+  const m = $('#m'), a = $('#a'), b = $('#b'); const clicks: string[] = [];
+  for (const i of [a, b]) i.addEventListener('click', () => { clicks.push(i.id); });
+  await userEvent.click(m.shadowRoot.querySelector('.fab')); await wait(700);
+  return { m, a, b, read: () => ({ clicks: clicks.join(''), open: m.matches(':state(open)'), focus: document.activeElement?.id }) };
+};
+
+it('select', { tags: ['playwright'], timeout: 300_000 }, async () => {
+  for (const key of ['Enter', 'Space']) {
+    let t = await select();
+    $('#before').focus(); await downs(key, 1); t.s.focus(); await downs(key, 5); await up(key);
+    const held = t.read(); await downs(key, 1); await up(key);
+    out(key + ' select, first pressed on a button of the page', { held, newPress: t.read() });
+
+    t = await select();
+    t.s.focus(); await downs(key); await up(key); const first = t.read();
+    await userEvent.keyboard('{ArrowDown}'); await downs(key); await up(key); const second = t.read();
+    await downs(key); await up(key);
+    out(key + ' select, three holds', { first, second, third: t.read() });
+
+    t = await select();
+    t.s.focus(); await userEvent.keyboard('{Enter}'); await wait(100); await userEvent.keyboard('{ArrowDown}');
+    await commands.keyPress('Shift'); await downs(key); await commands.keyRelease(key as any); await commands.keyRelease('Shift'); await wait(100);
+    out('Shift+' + key + ' select, open', t.read());
+  }
+  const t = await select();
+  t.s.focus(); await userEvent.keyboard('{Enter}'); await wait(100); await userEvent.keyboard('{ArrowDown}');
+  await userEvent.keyboard('two'); await downs('Space'); await commands.keyPress('b'); await commands.keyRelease('b'); await up('Space'); await wait(700);
+  out('Space select, real keys t w o Space held b', { ...t.read(), scrolledLater: Math.round(scrollY) });
+});
+
+it('fab', { tags: ['playwright'], timeout: 300_000 }, async () => {
+  for (const key of ['Enter', 'Space']) {
+    let t = await fab();
+    $('#before').focus(); await downs(key, 1); t.a.focus(); await downs(key, 5); const during = t.read(); await up(key);
+    const released = t.read(); await downs(key, 1); await up(key);
+    out(key + ' item, first pressed on a button of the page', { during, released, newPress: t.read() });
+
+    t = await fab();
+    t.a.focus(); await downs(key); await up(key); const first = t.read(); await downs(key); await up(key);
+    out(key + ' item, two holds', { first, second: t.read() });
+
+    t = await fab();
+    t.a.addEventListener('click', () => { t.b.focus(); }); t.a.focus(); await downs(key); await up(key);
+    out(key + ' item, its listener focuses the next item', t.read());
+
+    t = await fab();
+    const c = new AbortController(); addEventListener('keydown', (e) => { e.stopPropagation(); }, { capture: true, signal: c.signal });
+    t.a.focus(); await downs(key); await up(key); c.abort();
+    out(key + ' item, the page stops each keydown', t.read());
+
+    await mount('<page-fab><mx-fab-menu-item id="a" keepopen>One</mx-fab-menu-item></page-fab>');
+    const f = $('page-fab').shadowRoot.querySelector('mx-fab-menu'), a = $('#a'); let n = 0;
+    a.addEventListener('click', () => { n++; });
+    await userEvent.click(f.shadowRoot.querySelector('.fab')); await wait(700); a.focus(); await downs(key); await up(key);
+    out(key + ' item that an element of the page passes on', { clicks: n, open: f.matches(':state(open)') });
+
+    await mount(FAB);
+    const g = $('#m'), button = g.shadowRoot.querySelector('.fab'); let p = 0, toggles = 0;
+    button.addEventListener('click', () => { p++; }); g.shadowRoot.querySelector('[popover=auto]')?.addEventListener('beforetoggle', () => { toggles++; });
+    button.focus(); await downs(key); await up(key);
+    out(key + ' held on the closed FAB', { presses: p, toggles, open: g.matches(':state(open)') });
+  }
+});

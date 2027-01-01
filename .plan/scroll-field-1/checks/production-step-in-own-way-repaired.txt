@@ -1,0 +1,58 @@
+# The field that ends its own way at a leap, 2026-12-28, in Chromium 158, Firefox 159 and WebKit 27.2
+# Other sessions worked at the same time. The lists of the second part are shortened to their counts, and the "own scrolls"
+# lines of the third are left out.
+
+# 1. step-in-own-way.ts field chromium 6137 14 headless series
+
+chromium | field | 20 x 120px, 165ms apart | went back in 0 of 14, at once by at most 0px | rows (own ways, px back in all): 47.0 (1, 0) 47.0 (4, 0) 47.0 (1, 0) 47.0 (1, 0) 47.0 (1, 0) 47.0 (1, 0) 47.0 (1, 0) 47.0 (1, 0) 47.0 (1, 0) 47.0 (1, 0) 47.0 (1, 0) 47.0 (1, 0) 47.0 (1, 0) 47.0 (1, 0)
+chromium | field | 20 x 120px, 180ms apart | went back in 0 of 14, at once by at most 0px | rows (own ways, px back in all): 47.0 (1, 0) 47.0 (1, 0) 49.0 (6, 0) 50.0 (7, 0) 50.0 (8, 0) 49.0 (5, 0) 47.0 (1, 0) 48.0 (4, 0) 56.0 (15, 0) 57.0 (17, 0) 47.0 (1, 0) 47.0 (1, 0) 47.0 (2, 0) 51.0 (9, 0)
+chromium | field | 20 x 120px, 190ms apart | went back in 0 of 14, at once by at most 0px | rows (own ways, px back in all): 47.0 (2, 0) 57.0 (16, 0) 47.0 (1, 0) 53.0 (10, 0) 47.0 (2, 0) 49.0 (5, 0) 47.0 (1, 0) 47.0 (1, 0) 47.0 (1, 0) 47.0 (2, 0) 47.0 (1, 0) 47.0 (1, 0) 47.0 (1, 0) 47.0 (1, 0)
+chromium | field | 20 x 120px, 200ms apart | went back in 0 of 14, at once by at most 0px | rows (own ways, px back in all): 60.0 (20, 0) 60.0 (20, 0) 60.0 (20, 0) 60.0 (20, 0) 60.0 (20, 0) 60.0 (20, 0) 60.0 (20, 0) 60.0 (20, 0) 60.0 (20, 0) 60.0 (20, 0) 60.0 (20, 0) 60.0 (20, 0) 60.0 (20, 0) 60.0 (20, 0)
+
+# 2. way-back-control.ts field 20x165x80,1x0x200, with a real X server's wheel
+
+TRACE 74 PAUSE 248ms | -482 5380; -465 5390; -456 WHEEL 120; ...
+chromium | field | 20 notches 165ms apart | 80 series | back in 0 | paused above 100ms in 1 | scrollend after the last move, ms: 31 32 24 33 48 30 46 34 35 28 29 25 27
+chromium | field | 1 notches 0ms apart | 200 series | back in 0 | paused above 100ms in 0 | scrollend after the last move, ms: 49 51 48 28 50 31 46 44 47 29 30 34 38 24 45 32 42 33
+
+# 3. second-notch.ts, 8 times for each distance, with a real X server's wheel
+
+chromium 158.0.8127.18
+chromium | 350ms apart | rests at 6 6 6 6 6 6 6 6 rows
+chromium | 440ms apart | rests at 6 6 6 6 6 6 6 6 rows
+chromium | 450ms apart | rests at 6 6 6 6 6 6 6 6 rows
+chromium | 460ms apart | rests at 6 6 6 6 6 6 6 6 rows
+firefox 159.0
+firefox | 350ms apart | rests at 6 6 6 6 6 6 6 6 rows
+firefox | 440ms apart | rests at 6 6 6 6 6 6 6 6 rows
+firefox | 450ms apart | rests at 6 6 6 6 6 6 6 6 rows
+firefox | 460ms apart | rests at 6 6 6 6 6 6 6 6 rows
+webkit 27.2
+webkit | 350ms apart | rests at 4 with 2 change 4 with 2 change 4 with 2 change 4 with 2 change 4 with 2 change 4 with 2 change 4 with 2 change 4 with 2 change rows
+webkit | 440ms apart | rests at 4 with 2 change 4 with 2 change 4 with 2 change 4 with 2 change 4 with 2 change 4 with 2 change 4 with 2 change 4 with 2 change rows
+webkit | 450ms apart | rests at 4 with 2 change 4 with 2 change 4 with 2 change 4 with 2 change 4 with 2 change 4 with 2 change 4 with 2 change 4 with 2 change rows
+webkit | 460ms apart | rests at 4 with 2 change 4 with 2 change 4 with 2 change 4 with 2 change 4 with 2 change 4 with 2 change 4 with 2 change 4 with 2 change rows
+
+# 4. way-back-control.ts field 20x165x40, on four displays at the same time, in alternation: the code as it is, and without
+# the end of the field's own way at a leap
+
+with | chromium | field | 20 notches 165ms apart | 40 series | back in 0 | paused above 100ms in 0
+with | chromium | field | 20 notches 165ms apart | 40 series | back in 0 | paused above 100ms in 0
+with | chromium | field | 20 notches 165ms apart | 40 series | back in 0 | paused above 100ms in 0
+with | chromium | field | 20 notches 165ms apart | 40 series | back in 0 | paused above 100ms in 0
+without | chromium | field | 20 notches 165ms apart | 40 series | back in 0 | paused above 100ms in 0
+without | chromium | field | 20 notches 165ms apart | 40 series | back in 0 | paused above 100ms in 0
+without | TRACE 5 PAUSE 247ms | -497 5363; -483 5376; -464 5387; -453 WHEEL 120; -451 5394; -433 5402; -416 5412; -399 5424; -378 5439; -366 5455; -349 5471; -330 5486; -308 5499; -297 5509; -281 5516; -257 5519; -247 5520; -233 5520; -215 5520; -200 5520; -184 5520; -167 5520; -151 5520; -133 5520; -116 5520; -99 5520; -84 5520; -67 5520; -50 5520; -46 OWN scrollTo from 5520 to {"top":5616,"behavior":"smooth"}; -33 5520; -17 5520; 0 5523; 17 5541; 36 5577; 51 scrollend at 5577; 51 5594
+without | chromium | field | 20 notches 165ms apart | 40 series | back in 0 | paused above 100ms in 1
+without | chromium | field | 20 notches 165ms apart | 40 series | back in 0 | paused above 100ms in 0
+with | chromium | field | 20 notches 165ms apart | 40 series | back in 0 | paused above 100ms in 0
+with | chromium | field | 20 notches 165ms apart | 40 series | back in 0 | paused above 100ms in 0
+with | chromium | field | 20 notches 165ms apart | 40 series | back in 0 | paused above 100ms in 0
+with | chromium | field | 20 notches 165ms apart | 40 series | back in 0 | paused above 100ms in 0
+without | TRACE 1 PAUSE 251ms | -499 5370; -475 5382; -459 5391; -430 OWN scrollTo from 5397 to {"top":5460,"behavior":"smooth"}; -430 5397; -410 5397; -384 5400; -362 5423; -355 WHEEL 120; -353 5451; -320 5456; -292 5458; -276 5460; -251 scrollend at 5496; -251 5496; -245 5496; -234 5496; -217 5496; -201 5496; -183 5496; -167 5496; -148 5496; -134 5496; -109 5496; -100 5496; -79 5496; -61 5496; -49 5496; -44 OWN scrollTo from 5496 to {"top":5616,"behavior":"smooth"}; -33 5496; -17 5496; 0 5499; 24 5514; 38 5556; 59 5581
+without | chromium | field | 20 notches 165ms apart | 40 series | back in 0 | paused above 100ms in 1
+without | chromium | field | 20 notches 165ms apart | 40 series | back in 0 | paused above 100ms in 0
+without | TRACE 37 PAUSE 244ms | -499 5359; -476 5373; -462 5384; -445 5393; -437 WHEEL 120; -431 5399; -406 5408; -376 5434; -363 5449; -348 5465; -330 5481; -312 5495; -296 5506; -283 5514; -265 5518; -244 5520; -234 5520; -217 5520; -197 5520; -184 5520; -167 5520; -151 5520; -134 5520; -118 5520; -101 5520; -85 5520; -67 5520; -51 5520; -44 OWN scrollTo from 5520 to {"top":5616,"behavior":"smooth"}; -34 5520; -17 5520; 0 5523; 20 5541; 45 5577; 50 5594
+without | chromium | field | 20 notches 165ms apart | 40 series | back in 0 | paused above 100ms in 1
+without | TRACE 23 PAUSE 264ms | -483 5381; -456 5390; -450 WHEEL 120; -448 5397; -434 5405; -414 5415; -399 5428; -380 5443; -368 5460; -345 5476; -329 5490; -298 5502; -284 5511; -264 5520; -253 5520; -234 5520; -221 5520; -201 5520; -181 5520; -168 5520; -151 5520; -137 5520; -119 5520; -101 5520; -79 5520; -59 5520; -40 OWN scrollTo from 5520 to {"top":5564,"behavior":"smooth"}; -35 5520; -19 5520; 0 5524; 14 5545; 36 5556; 47 scrollend at 5556; 47 5561
+without | chromium | field | 20 notches 165ms apart | 40 series | back in 0 | paused above 100ms in 1

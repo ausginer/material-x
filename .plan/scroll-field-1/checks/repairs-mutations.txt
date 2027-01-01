@@ -1,0 +1,165 @@
+# Mutations of the repairs after the feature proof, 2026-12-28. Each is one change of the source, with the rows that fail in the
+# file that holds its property, and the engine that it ran in. "None" is an engine in which the mutation doesn't show.
+
+## S11 no least width for four digits | chromium
+× mx-scroll-field container contract > should be as wide with a list to 9999 as its token, or its digits with their space
+× mx-scroll-field container contract in a narrow font > should be as wide with a list to 9999 as its token
+Tests  2 failed | 14 passed (16)
+
+## S11 no least width for three digits | chromium
+× mx-scroll-field container contract in a narrow font > should be as wide with a list to 999 as its token
+Tests  1 failed | 15 passed (16)
+
+## S11 no least width for two digits | chromium
+× mx-scroll-field container contract > should be as wide with a list to 99 as its token, or its digits with their space
+× mx-scroll-field container contract in a narrow font > should be as wide with a list to 99 as its token
+Tests  2 failed | 14 passed (16)
+
+## S14 the rows drawn again around the value | chromium
+× One element for a number > should grow the number once after a key, and not shrink it
+× One element for a number > should grow the number once after a key that goes farther than the drawn rows, and not shrink it
+× One element for a number > should grow the number once after a press, and not shrink it
+× One element for a number > should grow the number once after a wheel, and not shrink it
+Tests  4 failed | 62 passed (66)
+
+## S23 no placing after a change of the zoom | chromium
+None
+Tests  51 passed (51)
+
+## S23 no placing after a change of the zoom | firefox
+× A field under a CSS zoom > should show its number in a list from 0 to 10000 after the zoom becomes 0.55
+× A field under a CSS zoom > should show its number in a list from 0 to 10000 after the zoom becomes 0.75
+× A field under a CSS zoom > should show its number in a list from 0 to 10000 after the zoom becomes 0.8
+× A field under a CSS zoom > should show its number in a list from 0 to 10000 after the zoom becomes 1.5
+× A field under a CSS zoom > should show its number in a list with loop after the zoom becomes 0.55
+× A field under a CSS zoom > should show its number in a list with loop after the zoom becomes 0.75
+× A field under a CSS zoom > should show its number in a list with loop after the zoom becomes 0.8
+× A field under a CSS zoom > should show its number in a list with loop after the zoom becomes 1.5
+× A field under a CSS zoom > should show its number in a list from 0 to 10000 after a transition of the zoom to 0.55
+× A field under a CSS zoom > should show its number in a list from 0 to 10000 after a transition of the zoom to 0.75
+× A field under a CSS zoom > should show its number in a list from 0 to 10000 after a transition of the zoom to 0.8
+× A field under a CSS zoom > should show its number in a list from 0 to 10000 after a transition of the zoom to 1.5
+× A field under a CSS zoom > should show its number in a list with loop after a transition of the zoom to 0.55
+× A field under a CSS zoom > should show its number in a list with loop after a transition of the zoom to 0.75
+× A field under a CSS zoom > should show its number in a list with loop after a transition of the zoom to 0.8
+× A field under a CSS zoom > should show its number in a list with loop after a transition of the zoom to 1.5
+Tests  16 failed | 35 passed (51)
+
+## S23 no placing after a change of the zoom | webkit
+None
+Tests  55 passed (55)
+
+## S23 offsetHeight as the height of a row | chromium
+None
+Tests  51 passed (51)
+
+## S23 offsetHeight as the height of a row | firefox
+None
+Tests  55 passed (55)
+
+## S23 offsetHeight as the height of a row | webkit
+× A field under a CSS zoom > should show its number in a list from 0 to 10000 at a zoom of 0.55
+× A field under a CSS zoom > should show its number in a list from 0 to 10000 at a zoom of 0.8
+× A field under a CSS zoom > should show its number in a list with loop at a zoom of 0.55
+× A field under a CSS zoom > should show its number in a list with loop at a zoom of 0.8
+× A field under a CSS zoom > should show its number in a list from 0 to 10000 after the zoom becomes 0.55
+× A field under a CSS zoom > should show its number in a list from 0 to 10000 after the zoom becomes 0.8
+× A field under a CSS zoom > should show its number in a list with loop after the zoom becomes 0.55
+× A field under a CSS zoom > should show its number in a list with loop after the zoom becomes 0.8
+× A field under a CSS zoom > should show its number in a list from 0 to 10000 after a transition of the zoom to 0.55
+× A field under a CSS zoom > should show its number in a list from 0 to 10000 after a transition of the zoom to 0.75
+× A field under a CSS zoom > should show its number in a list from 0 to 10000 after a transition of the zoom to 0.8
+× A field under a CSS zoom > should show its number in a list with loop after a transition of the zoom to 0.55
+× A field under a CSS zoom > should show its number in a list with loop after a transition of the zoom to 0.75
+× A field under a CSS zoom > should show its number in a list with loop after a transition of the zoom to 0.8
+× A field under a CSS zoom > should keep the number of a key whose rest ends before the browser tells of a zoom of 0.55
+× A field under a CSS zoom > should keep the number of a key whose rest ends before the browser tells of a zoom of 0.8
+× A notch under a CSS zoom > should go forward as far as a plain scroll container, or one number more, at 0.8
+Tests  17 failed | 34 passed (51)
+
+## S23 the zoom not compared at the end of the 200ms | firefox
+× A field under a CSS zoom > should keep the number of a scroll between two numbers whose rest ends before the browser tells of a zoom of 0.55
+× A field under a CSS zoom > should keep the number of a scroll between two numbers whose rest ends before the browser tells of a zoom of 0.75
+× A field under a CSS zoom > should keep the number of a scroll between two numbers whose rest ends before the browser tells of a zoom of 0.8
+× A field under a CSS zoom > should keep the number of a scroll between two numbers whose rest ends before the browser tells of a zoom of 1.5
+Tests  4 failed | 51 passed (55)
+
+## S24 the pointer's distance in the window's pixels | chromium
+× A press under a zoom and a transform > should go to the number that is pressed under zoom: 2;
+× A press under a zoom and a transform > should go to the number that is pressed under transform: scale(2);
+× A press under a zoom and a transform > should go to the number that is pressed under transform: rotate(180deg);
+× A press under a zoom and a transform > should go to the number that is pressed under zoom: 0.5; transform: scale(3);
+Tests  4 failed | 47 passed (51)
+
+## S24 the side outside the field by the window's pixels | chromium
+× A press under a zoom and a transform > should go to 39 at a press above the field under transform: rotate(180deg);
+× A press under a zoom and a transform > should go to 41 at a press below the field under transform: rotate(180deg);
+Tests  2 failed | 53 passed (55)
+
+## S25 the wheel's pixels not divided by the zoom | chromium
+× The glide of a notch > should go on at once under a zoom that the event is multiplied by
+Tests  1 failed | 66 passed (67)
+
+## S25 the wheel's pixels not divided by the zoom | firefox
+× The glide of a notch > should go on at once under a zoom that the event is multiplied by
+Tests  1 failed | 59 passed | 5 skipped (65)
+
+## S26 a prevented notch never counts, also while one glides | chromium
+× The glide of a notch > should go on at once after a notch that the browser glides although the page prevents it
+Tests  1 failed | 66 passed (67)
+
+## S26 a prevented notch that did not interrupt the own way is never forgotten | chromium
+× The glide of a notch > should rest where it would without a notch that the page prevents after one that leaps during the field's own way
+Tests  1 failed | 66 passed (67)
+
+## S26 a small step counts without a scroll | chromium
+× A wheel by which the browser does not scroll > should change and fire nothing at an event of 3 pixels that scrolls nothing
+Tests  1 failed | 66 passed (67)
+
+## S26 a wheel with Shift counts | chromium
+× A wheel by which the browser does not scroll > should move with Shift after a key only where a plain scroll container does
+Tests  1 failed | 66 passed (67)
+
+## S26 after the 200ms, the place that the events ask for | chromium
+× A wheel by which the browser does not scroll > should change and fire nothing at an event of 120 pixels that scrolls nothing
+Tests  1 failed | 66 passed (67)
+
+## S26 the way not given back after a prevented notch | chromium
+× A wheel by which the browser does not scroll > should add no event at one notch that the page prevents during the field's own way
+× A wheel by which the browser does not scroll > should add no event at two notches that the page prevents during the field's own way
+× The glide of a notch > should rest where it would without a notch that the page prevents after one that leaps during the field's own way
+Tests  3 failed | 64 passed (67)
+
+## S27 a stop that takes the change away | chromium
+× A field that gets disabled during a movement > should stay on the number of the first input of three notches, which disables the field
+× A field that gets disabled during a movement > should stay on the number of the first input of three notches, which disables its fieldset
+× A field that gets disabled during a movement > should stay on the number of the first input of a key, which disables the field
+× A field that gets disabled during a movement > should stay on the number of the first input of a key, which disables its fieldset
+× A field that gets disabled during a movement > should stay on the number of the first input of a finger that goes on, which disables the field
+× A field that gets disabled during a movement > should stay on the number of the first input of a finger that goes on, which disables its fieldset
+Tests  6 failed | 61 passed (67)
+
+## S27 no stop when the field gets disabled | chromium
+× A field that gets disabled during a movement > should stay on the number of the first input of three notches, which disables the field
+× A field that gets disabled during a movement > should stay on the number of the first input of three notches, which disables its fieldset
+× A field that gets disabled during a movement > should stay on the number of the first input of a key, which disables the field
+× A field that gets disabled during a movement > should stay on the number of the first input of a key, which disables its fieldset
+× A field that gets disabled during a movement > should stay on the number of the first input of a finger that goes on, which disables the field
+× A field that gets disabled during a movement > should stay on the number of the first input of a finger that goes on, which disables its fieldset
+Tests  6 failed | 61 passed (67)
+
+## S6 no second selection | chromium
+None
+Tests  41 passed (41)
+
+## S6 no second selection | firefox
+None
+Tests  41 passed (41)
+
+## S6 no second selection | webkit
+× A field in a dialog that showModal() opens > should have its whole number selected, and a digit replaces it
+Tests  1 failed | 40 passed (41)
+
+## S8 the names not updated at focus | chromium
+× The accessible control > should take its name at the focus from an element that the page adds after it
+Tests  1 failed | 91 passed (92)

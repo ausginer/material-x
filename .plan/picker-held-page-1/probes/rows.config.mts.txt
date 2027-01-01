@@ -1,0 +1,134 @@
+/*
+ * Runs rows of the site against the build that is in `packages/site/dist`,
+ * without the tests' own builds, and puts a delay or a mutation into the
+ * files as they are loaded or served. Run it in `packages/site`:
+ *
+ *   CASES=late,norule aube exec vitest run -c <this file> <rows> -t <name>
+ *
+ * - base: the rows as they are in the file that BASE names
+ * - late: the page up to its body, and the rest 500 ms later
+ * - busy: the page's thread is busy for BUSY ms, 2000 by default, before the
+ *   parser starts
+ * - fonts: each font file 2 s late
+ * - picker: the picker's `schemes.json` PICKER ms late, 1500 by default
+ * - norule: without the rule that hides the bar's controls until their script
+ */
+import { readFileSync } from 'node:fs';
+import { fileURLToPath, pathToFileURL } from 'node:url';
+
+const root = pathToFileURL(`${process.cwd()}/`);
+const { createSiteTestConfig } = await import(
+  new URL('../../.scripts/vitest/vitest-config.ts', root).href
+);
+const cases = new Set((process.env['CASES'] ?? '').split(','));
+
+function replace(code: string, from: string, to: string): string {
+  if (code.split(from).length !== 2) {
+    throw new Error(`not found once: ${from}`);
+  }
+
+  return code.replace(from, () => to);
+}
+
+const plugin = {
+  name: 'cases',
+  enforce: 'pre',
+  transform(source: string, idWithQuery: string) {
+    const id = idWithQuery.split('?')[0]!;
+    let code = source;
+
+    if (/support\/(?:serve|site)\.ts$|rows\/picker\.node\.test\.ts$/u.test(id)) {
+      console.log('case', process.env['CASES'] || 'nothing late', 'for', id.split('/').at(-1));
+    }
+
+    if (id.endsWith('support/serve.ts')) {
+      if (cases.has('late')) {
+        code = replace(
+          code,
+          'for (const [part, end] of [',
+          `if (splitPage) {
+            start = html.indexOf('<body');
+            response.write(html.slice(0, start));
+            console.log('case late: the body waits, in', path);
+            await setTimeout(500);
+          }
+          for (const [part, end] of [`,
+        );
+      }
+
+      if (cases.has('fonts')) {
+        code = replace(
+          code,
+          'await hold?.(path);',
+          `await hold?.(path);
+          if (path.endsWith('.woff2')) {
+            console.log('case fonts: 2 s late,', path);
+            await setTimeout(2000);
+          }`,
+        );
+      }
+
+      if (cases.has('picker')) {
+        code = replace(
+          code,
+          'await hold?.(path);',
+          `await hold?.(path);
+          if (path === 'schemes.json') {
+            console.log('case picker: ${Number(process.env['PICKER'] ?? 1500)} ms late,', path);
+            await setTimeout(${Number(process.env['PICKER'] ?? 1500)});
+          }`,
+        );
+      }
+
+      if (cases.has('norule')) {
+        code = replace(
+          code,
+          'const body = await readFile(file);',
+          `let body = await readFile(file);
+          if (/\\.(css|html)$/.test(file)) {
+            const text = body.toString('utf8');
+            const without = text.replaceAll(
+              /\\.recolor:not\\(:has\\(\\s*\\+\\s*script\\s*\\+\\s*\\*\\)\\)\\s*\\.controls/g,
+              '.none',
+            );
+            if (without !== text) {
+              console.log('case norule: removed in', path);
+              body = Buffer.from(without);
+            }
+          }`,
+        );
+      }
+
+      return code;
+    }
+
+    if (id.endsWith('support/site.ts') && cases.has('busy')) {
+      return replace(
+        code,
+        'window.__isWaiting = () =>',
+        `const start = performance.now();
+        while (performance.now() - start < ${Number(process.env['BUSY'] ?? 2000)});
+        window.__isWaiting = () =>`,
+      );
+    }
+
+    if (id.endsWith('rows/picker.node.test.ts') && cases.has('base')) {
+      console.log('case base: the rows of', process.env['BASE']);
+      return readFileSync(process.env['BASE']!, 'utf8');
+    }
+
+    return undefined;
+  },
+};
+
+const config = createSiteTestConfig(root);
+// The disk cache would give a run the files as an earlier run loaded them.
+config.test.fsModuleCache = false;
+
+for (const project of config.test.projects) {
+  project.test.globalSetup = [fileURLToPath(new URL('./no-build.ts', import.meta.url))];
+  project.test.fsModuleCache = false;
+  project.plugins = [...(project.plugins ?? []), plugin];
+}
+
+export default config;
