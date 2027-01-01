@@ -2,7 +2,7 @@
 
 By the implementer, on the coordinator's task for #936, by unit 1 of the [plan](date-pickers-plan.md#work), against [`repo:RD-217`](../decisions/RD-217.md) and [`repo:RD-218`](../decisions/RD-218.md). The element, its rows with their witnesses, its documentation and the site's page are here. The field and the range dialog are units 2 and 3.
 
-**Status: implemented** by #1178, and [repaired](#the-repair-after-the-feature-proof) after its [feature proof](../reviews/date-pickers-1/feature-proof-claude.md). After the [second feature proof](../reviews/date-pickers-1/feature-proof-2-claude.md), the [months stand at fixed places](#the-months-at-fixed-places). After the [third](../reviews/date-pickers-1/feature-proof-3-claude.md), [one rule ends every scroll](#one-end-for-every-scroll), with [one known limit in WebKit](#a-picker-that-webkit-moves-at-rest). After the [fourth](../reviews/date-pickers-1/feature-proof-4-claude.md), the owner kept the swipe. The repair stopped once by its rule, at [a direction that changes and changes back](#a-direction-that-changes-and-changes-back), and is now [done](#the-repair-that-keeps-the-swipe). Three rows then [stopped depending on a busy machine](#the-rows-on-a-busy-machine). Two ways in which a busy machine undoes a turn of the wheel are known limits now (#1293), and DP-15's row [repeats such a try](#the-rows-that-repeat-a-try). DP-64's rows [hold the picker's timer](#the-row-of-a-wheel-that-turns-the-months-back) instead.
+**Status: implemented** by #1178, and [repaired](#the-repair-after-the-feature-proof) after its [feature proof](../reviews/date-pickers-1/feature-proof-claude.md). After the [second feature proof](../reviews/date-pickers-1/feature-proof-2-claude.md), the [months stand at fixed places](#the-months-at-fixed-places). After the [third](../reviews/date-pickers-1/feature-proof-3-claude.md), [one rule ends every scroll](#one-end-for-every-scroll), with [one known limit in WebKit](#a-picker-that-webkit-moves-at-rest). After the [fourth](../reviews/date-pickers-1/feature-proof-4-claude.md), the owner kept the swipe. The repair stopped once by its rule, at [a direction that changes and changes back](#a-direction-that-changes-and-changes-back), and is now [done](#the-repair-that-keeps-the-swipe). Three rows then [stopped depending on a busy machine](#the-rows-on-a-busy-machine). Two ways in which a busy machine undoes a turn of the wheel are known limits now (#1293), and DP-15's row [repeats such a try](#the-rows-that-repeat-a-try). DP-64's rows [hold the picker's timer](#the-row-of-a-wheel-that-turns-the-months-back) instead. After the [fifth](../reviews/date-pickers-1/feature-proof-5-claude.md), [`main` is merged](#the-merge-of-main-and-the-row-of-a-wheel-downward) through #1359, and DP-65's wheel downward holds the timer too.
 
 ## What there is
 
@@ -412,10 +412,51 @@ By the implementer, 2026-12-31, on proof-27 of the [fifth feature proof](../revi
 
 The typecheck of material-x and the lint of the file pass, and the legacy scan has no finding.
 
+## The merge of `main`, and the row of a wheel downward
+
+By the implementer, 2027-01-01, by the plan's [list](date-pickers-plan.md#a-calendar-that-stays-between-two-months), from `8ba2ce593`. **No code of the picker changed:** `src/date-picker/` is the one of `86def4f64`. The [readings](checks/repair-17-merge.txt) have each run with its load, and the [probes](probes/repair-17/) are the rows with their recording.
+
+**The merge** came in two steps, because `main` went on meanwhile: first through #1335 (`3761ac9fd`), then through #1359 (`123f97c75`). #1179 is merged into the branch too.
+
+| What met | How it is resolved |
+| --- | --- |
+| `files` in material-x's `package.json` | `core` and `date-picker` are both there |
+| `traits-baseline`'s comment on an error's message | `main`'s, and the branch's own, which said the same, is gone |
+| `traits-baseline`'s snapshot, which Git merged without a conflict and wrongly | Written again. The picker gets the two traits that are new on `main`, and the scroll field gets the picker's. The picker's `lang` is no longer in it, because `main`'s row reads no `lang` |
+| The site's icon font | The recipe `fonts` wrote it again: the icons of `main` with the picker's four. No other font file changed |
+| `RD-159`'s amendments | Both are kept |
+| CC1's number of components with a page | 34. Each side had written 33 |
+| CC13's rows of the picker | They open the page at its new address, under `material-x/` |
+
+**`useRipple`'s JSDoc** is built by `documentation.md` §5.4, which came with `main`. The growth report named it, because this unit had made it longer. Only the comment changed.
+
+**DP-65's wheel across and one downward** holds the picker's time of standing still until the page has heard of the wheel downward, in the way of DP-64. Both use one function of the file, `holdStillTime()`.
+
+| In Chromium, in two files side by side | Load | Result |
+| --- | --- | --- |
+| The row now, 20 runs | 37 to 73 | 20 of 20 pass, 640 tries |
+| The row before, 4 runs | 56 to 59 | 4 of 4 pass |
+| The row before, 6 runs with a recording | 68 to 73 | In 11 of 192 tries, the picker had sent the months on before the page heard of the wheel downward. All end at a month |
+| The row now, 3 runs with a recording | 69 to 72 | In 0 of 96 |
+
+- **What this shows, and what not.** The calendar that stays between two months didn't come in these runs, in either form of the row. So the 20 runs alone don't show that the row is better. The recording does: what the limit needs, a scroll of the picker's that the wheel downward can stop, still happens with the old row and not with the new one.
+- **The witness still fails it.** With a watch over the scrolls that code started alone, all 16 tries fail, and so do DP-65's 12 other rows. With `scrollend` alone, 14 of the 16 fail.
+
+**DP-15 stays as it is.** In WebKit, its row alone passed 20 of 20 runs at a load of 57 to 84, and no try was repeated. In 17 of them the picker sent the months on itself, and each ended at September. So it took no wheel back.
+
+**The runs over the merged code,** in Chromium:
+
+- **The picker's eight files and the five shared suites:** 1,120 of 1,121 rows passed at a load of 23 to 37. The other one was `traits-baseline`, which passes with its new snapshot.
+- **The site's rows** of the components, the roadmap, the fonts and the color picker: 454 of 458 passed. The four others were CC1 and CC13 of the table above, and pass now. In the run of those alone, CC13's row that closes the bottom sheet by touch failed once. It had passed in the run before and passed in the run after, and this unit doesn't change the sheet.
+- **The typecheck** of material-x and the site, their lint, the JSDoc examples and the check of the built declarations pass. The legacy scan has no finding.
+- **`docs-build`** passes, and `docs-smoke` passes all 469 pages.
+- **The visual rows didn't run here.** Whether the merge changes one of #1179's 22 images is read from `verify` on the pushed head.
+
 ## Not checked
 
+- DP-65's rows as amended on 2027-01-01, in Firefox and WebKit.
 - DP-64's rows as amended on 2026-12-31, in Firefox.
-- DP-15's row that repeats a try, in Firefox and WebKit.
+- DP-15's row that repeats a try, in Firefox.
 - The rows as amended on 2026-12-30 in Firefox and WebKit. The finger's rows run in Chromium alone, and DP-72's new try runs in all three.
 
 - A screen reader, a page in React, and a phone. The owner tried prototype P2 on his phone, and not this code.
