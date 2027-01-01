@@ -23,6 +23,7 @@
     "chip/filter-chip",
     "chip/input-chip",
     "date-picker/modal-date-picker",
+    "date-picker/modal-date-range-picker",
     "dialog/dialog",
     "divider/divider",
     "fab/fab",

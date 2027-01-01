@@ -21,8 +21,10 @@ import {
   finish,
   frames,
   hasBox,
+  keepsDialogShown,
   LOW,
   monthName,
+  moveBefore,
   nativeButton,
   nativeInput,
   offsetOfMonth,
@@ -30,6 +32,7 @@ import {
   openPicker,
   part,
   PHONE,
+  pressScrim,
   scrolled,
   selectedDays,
   setToday,
@@ -56,13 +59,6 @@ const pressCancel = async (picker: Picker) =>
 const pressSwitch = async (picker: Picker) =>
   await clickCentre(nativeButton(picker, '.switch'));
 
-/** A real click at the window's corner, on the scrim. */
-async function pressScrim(): Promise<void> {
-  await commands.pointerPress(5, 5);
-  await commands.pointerRelease();
-  await nextFrame();
-}
-
 /** Types `text` in place of what the text field has. */
 async function type(picker: Picker, text: string): Promise<void> {
   await userEvent.fill(nativeInput(picker), text);
@@ -70,40 +66,6 @@ async function type(picker: Picker, text: string): Promise<void> {
 
 const headline = (picker: Picker) => part(picker, '.date').textContent;
 const isWrong = (picker: Picker) => !part(picker, '.error').hidden;
-
-/** Moves `element` as `moveBefore()` does, into a new element of the page. */
-function moveBefore(element: Element): void {
-  const place = document.createElement('div');
-  document.body.append(place);
-  // Chromium draws the opening again in a parent that it hasn't styled yet.
-  place.getBoundingClientRect();
-  (
-    place as unknown as { moveBefore: (node: Node, child: null) => void }
-  ).moveBefore(element, null);
-}
-
-/**
- * Whether the browser keeps a dialog of the picker's structure shown through a
- * `moveBefore()`: a modal dialog in a popover in a shadow root. Firefox keeps a
- * popover of the page, and not this one.
- */
-function keepsDialogShown(): boolean {
-  const host = document.createElement('div');
-  const layer = document.createElement('div');
-  const dialog = document.createElement('dialog');
-  layer.popover = 'manual';
-  layer.append(dialog);
-  host.attachShadow({ mode: 'open' }).append(layer);
-  document.body.append(host);
-  layer.showPopover();
-  dialog.showModal();
-  moveBefore(host);
-  const isKept = layer.matches(':popover-open') && dialog.matches(':modal');
-  dialog.close();
-  host.remove();
-
-  return isKept;
-}
 
 describe('mx-modal-date-picker dates', () => {
   it.each([

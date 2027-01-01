@@ -9,10 +9,11 @@ import type { DateRule } from './CalendarState.ts';
 import type { DateInput } from './ISODate.ts';
 
 export type DatePickerMode = 'calendar' | 'input';
+export type DateRangePickerLayout = 'full-screen' | 'basic';
 
 /**
- * The text attributes of a dialog for one date. The element has the dates
- * itself, because a page writes a date or its text and reads a date.
+ * The text attributes of the dialogs. Each element has its dates itself, because
+ * a page writes a date or its text and reads a date.
  */
 @trait
 export class DatePickerLike extends AnyElement {
@@ -25,8 +26,18 @@ export class DatePickerLike extends AnyElement {
 
 export type DatePickerLikeProps = Props<typeof DatePickerLike> &
   Readonly<{
-    value?: DateInput;
     min?: DateInput;
     max?: DateInput;
     isDateDisabled?: DateRule | null;
   }>;
+
+/** What the dialog for a range has beside {@link DatePickerLike}. */
+@trait
+export class DateRangePickerLike extends AnyElement {
+  // oxlint-disable-next-line typescript/no-unsafe-type-assertion
+  @attribute(Str as ConverterOf<DateRangePickerLayout>)
+  accessor layout!: DateRangePickerLayout | null;
+  @attribute(Str) accessor closelabel!: string | null;
+}
+
+export type DateRangePickerLikeProps = Props<typeof DateRangePickerLike>;

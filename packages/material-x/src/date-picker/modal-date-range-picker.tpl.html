@@ -1,0 +1,117 @@
+<div class="layer" popover="manual">
+  <dialog class="host" part="impl" closedby="any" aria-labelledby="label">
+    <mx-icon-button class="close" color="standard"
+      ><mx-icon aria-hidden="true">close</mx-icon></mx-icon-button
+    >
+    <div class="label" id="label"><slot name="label"></slot></div>
+    <div class="headline">
+      <span class="empty"><slot name="empty"></slot></span>
+      <span class="date" hidden></span>
+    </div>
+    <mx-icon-button class="switch" color="standard">
+      <mx-icon class="edit" aria-hidden="true">edit</mx-icon>
+      <mx-icon class="today" aria-hidden="true">calendar_today</mx-icon>
+    </mx-icon-button>
+    <div class="view calendar">
+      <div class="names" aria-hidden="true">
+        <span class="weekday"></span>
+        <span class="weekday"></span>
+        <span class="weekday"></span>
+        <span class="weekday"></span>
+        <span class="weekday"></span>
+        <span class="weekday"></span>
+        <span class="weekday"></span>
+      </div>
+      <div class="months">
+        <div class="track">
+          <div class="section">
+            <div class="title" aria-hidden="true"></div>
+            <!--#include "month.tpl.html"-->
+          </div>
+          <div class="section">
+            <div class="title" aria-hidden="true"></div>
+            <!--#include "month.tpl.html"-->
+          </div>
+          <div class="section">
+            <div class="title" aria-hidden="true"></div>
+            <!--#include "month.tpl.html"-->
+          </div>
+          <div class="section">
+            <div class="title" aria-hidden="true"></div>
+            <!--#include "month.tpl.html"-->
+          </div>
+          <div class="section">
+            <div class="title" aria-hidden="true"></div>
+            <!--#include "month.tpl.html"-->
+          </div>
+          <div class="section">
+            <div class="title" aria-hidden="true"></div>
+            <!--#include "month.tpl.html"-->
+          </div>
+          <div class="section">
+            <div class="title" aria-hidden="true"></div>
+            <!--#include "month.tpl.html"-->
+          </div>
+          <div class="section">
+            <div class="title" aria-hidden="true"></div>
+            <!--#include "month.tpl.html"-->
+          </div>
+          <!--#include "../core/animations/ripple/ripple.tpl.html"-->
+        </div>
+      </div>
+    </div>
+    <div class="view years" role="listbox" hidden>
+      <div class="track">
+        <div class="year" role="option"></div>
+        <div class="year" role="option"></div>
+        <div class="year" role="option"></div>
+        <div class="year" role="option"></div>
+        <div class="year" role="option"></div>
+        <div class="year" role="option"></div>
+        <div class="year" role="option"></div>
+        <div class="year" role="option"></div>
+        <div class="year" role="option"></div>
+        <div class="year" role="option"></div>
+        <div class="year" role="option"></div>
+        <div class="year" role="option"></div>
+        <div class="year" role="option"></div>
+        <div class="year" role="option"></div>
+        <div class="year" role="option"></div>
+        <div class="year" role="option"></div>
+        <div class="year" role="option"></div>
+        <div class="year" role="option"></div>
+        <div class="year" role="option"></div>
+        <div class="year" role="option"></div>
+        <div class="year" role="option"></div>
+        <div class="year" role="option"></div>
+        <div class="year" role="option"></div>
+        <div class="year" role="option"></div>
+        <!--#include "../core/animations/ripple/ripple.tpl.html"-->
+      </div>
+    </div>
+    <div class="view inputs" hidden>
+      <mx-text-field class="field start" outlined enterkeyhint="done">
+        <slot name="start" slot="label"></slot>
+        <span class="hint" slot="support"></span>
+        <span class="error" slot="support" role="alert" hidden
+          ><slot name="error"></slot
+        ></span>
+      </mx-text-field>
+      <mx-text-field class="field end" outlined enterkeyhint="done">
+        <slot name="end" slot="label"></slot>
+        <span class="hint" slot="support"></span>
+        <span class="error" slot="support" role="alert" hidden
+          ><slot name="no-error"></slot
+        ></span>
+      </mx-text-field>
+    </div>
+    <div class="actions">
+      <mx-button class="cancel" color="text"
+        ><slot name="cancel"></slot
+      ></mx-button>
+      <mx-button class="confirm" color="text"
+        ><slot name="confirm"></slot
+      ></mx-button>
+    </div>
+  </dialog>
+</div>

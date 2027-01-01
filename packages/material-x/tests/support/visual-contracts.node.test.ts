@@ -150,6 +150,11 @@ describe('resolveTokenContract', () => {
     ['bottom-sheet', 'drag-handle.width', '32px'],
     ['date-picker.modal', 'header.container.height', '120px'],
     ['date-picker.modal.input', 'input.container.width', '328px'],
+    [
+      'date-picker.modal.range',
+      'range-selection.active-indicator.container.height',
+      '40px',
+    ],
     ['fab-menu', 'close-button.between-space', '8px'],
     [
       'fab-menu.close-button.primary',

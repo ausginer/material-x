@@ -31,6 +31,7 @@ Project status: early-stage / pre-release.
 - `mx-input-chip`
 - `mx-chip-set`
 - `mx-modal-date-picker`
+- `mx-modal-date-range-picker`
 - `mx-dialog`
 - `mx-divider`
 - `mx-fab`

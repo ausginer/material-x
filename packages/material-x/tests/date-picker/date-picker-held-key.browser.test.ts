@@ -10,16 +10,23 @@ import {
   holdKey,
   nativeInput,
   open,
-  type Picker,
+  type Mounted,
+  type PickerElement,
 } from './modal-date-picker.fixtures.ts';
+import {
+  createRange,
+  RANGE,
+  type RangeElement,
+} from './modal-date-range-picker.fixtures.ts';
 
-const INPUT = { value: '2025-08-17', mode: 'input' };
+type Opened = Readonly<{
+  picker: Mounted<PickerElement | RangeElement>;
+  /** The number of times that the page's button opened it. */
+  opens: () => number;
+}>;
 
-/** A picker whose button opens it, and the number of times that it did. */
-async function createOpenedByButton(): Promise<
-  Readonly<{ picker: Picker; opens: () => number }>
-> {
-  const picker = await createPicker({ attributes: INPUT });
+/** Lets the page's button open `picker`. */
+function openByButton(picker: Opened['picker']): Opened {
   let count = 0;
   picker.opener.addEventListener('click', () => {
     count += 1;
@@ -29,12 +36,28 @@ async function createOpenedByButton(): Promise<
   return { picker, opens: () => count };
 }
 
-describe('mx-modal-date-picker held Enter (DP-77)', () => {
+const PICKERS: ReadonlyArray<
+  readonly [string, () => Promise<Opened['picker']>]
+> = [
+  [
+    'mx-modal-date-picker',
+    async () =>
+      await createPicker({
+        attributes: { value: '2025-08-17', mode: 'input' },
+      }),
+  ],
+  [
+    'mx-modal-date-range-picker',
+    async () => await createRange({ attributes: { ...RANGE, mode: 'input' } }),
+  ],
+];
+
+describe.each(PICKERS)('%s held Enter (DP-77)', (_name, create) => {
   it(
     'should close once when Enter is held in its text field, and open again at most once',
     { tags: ['playwright'] },
     async () => {
-      const { picker, opens } = await createOpenedByButton();
+      const { picker, opens } = openByButton(await create());
       await open(picker);
       await holdKey('Enter', 6);
       await finish(picker);
@@ -48,7 +71,7 @@ describe('mx-modal-date-picker held Enter (DP-77)', () => {
     'should open once and stay open when Enter is held on the page’s button',
     { tags: ['playwright'] },
     async () => {
-      const { picker, opens } = await createOpenedByButton();
+      const { picker, opens } = openByButton(await create());
       picker.opener.focus();
       await holdKey('Enter', 6);
       await finish(picker);

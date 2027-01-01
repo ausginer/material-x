@@ -14,12 +14,13 @@ export type DateCell = Readonly<{
 }>;
 
 /**
- * Holds the date whose initial value is the attribute `value`. It follows the
+ * Holds the date whose initial value is the attribute `name`. It follows the
  * attribute until the user or a script sets it. `onChange` runs after the
  * attribute has changed it to another day.
  */
 export function useDate(
   host: ControlledElement,
+  name: string,
   onChange: () => void,
 ): DateCell {
   let date: Temporal.PlainDate | null = null;
@@ -35,7 +36,7 @@ export function useDate(
   };
 
   useAttributes(host, {
-    value: via(ISODate, (_, value) => {
+    [name]: via(ISODate, (_, value) => {
       if (!isDirty && write(value)) {
         onChange();
       }

@@ -45,6 +45,19 @@ const MODAL_TOKENS: ReadonlySet<string> = new Set([
   'year-selection.year.pressed.state-layer.opacity',
 ]);
 
+/** What the dialog for a range reads beside {@link MODAL_TOKENS}. */
+const RANGE_TOKENS: ReadonlySet<string> = new Set([
+  'range-selection.container.shape',
+  'range-selection.container.elevation',
+  'range-selection.header.container.height',
+  ...type('range-selection.header.headline').slice(1),
+  ...type('range-selection.month.subhead'),
+  'range-selection.active-indicator.container.color',
+  'range-selection.active-indicator.container.height',
+  'range-selection.date.in-range.label-text.color',
+  'range-selection.date.in-range.hover.state-layer.color',
+]);
+
 /*
  * Values that no token of the date pickers gives:
  * - the fade of `mx-dialog`, `md.sys.motion`'s expressive default and fast
@@ -85,6 +98,11 @@ export const modalTokens: ReadonlySignal<TokenPackage> = computed(() =>
     .group(createGrouper(MODAL_TOKENS))
     .append('default', NAMED_TOKENS)
     .build(),
+);
+
+/** `md.comp.date-picker.modal`: what the dialog for a range adds. */
+export const rangeTokens: ReadonlySignal<TokenPackage> = computed(() =>
+  t.set('md.comp.date-picker.modal').group(createGrouper(RANGE_TOKENS)).build(),
 );
 
 /** `md.comp.date-input.modal`: the dialog's width with the text field. */

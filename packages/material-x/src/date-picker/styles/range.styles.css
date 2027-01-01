@@ -1,0 +1,279 @@
+/*
+ * What the dialog for a range adds to `dialog.styles.css`. Its months are a list
+ * that scrolls between one row of weekdays and the actions. Each has a title and
+ * the height of six weeks, so a month's place depends on its index alone.
+ *
+ * Full-screen, which is the default, the dialog fills the window, and the close
+ * button and the confirm action are in the header. Basic, it is as large as the
+ * dialog for one date, and its actions are at the bottom. In a low window the
+ * list is lower, and the dialog itself scrolls once two rows don't fit.
+ *
+ * The sizes that no token gives are those of the page's figure of the range
+ * selector's measurements (`components/date-pickers`, specs-16).
+ */
+.host {
+  --_day-size: 48px;
+  /* `MONTH_SIZE` of `useDateRangeDialog`: the title and six weeks. */
+  --_month-size: 336px;
+  /* The weekdays and a month. The list of years draws no more rows. */
+  --_years-size: 384px;
+  /* The header, the weekdays, a month and the actions. */
+  --_dialog-size: 572px;
+  /* The weekdays and two rows, the least that is in view. */
+  --_view-size: 144px;
+
+  block-size: var(--_dialog-size);
+  grid-template:
+    'label label' minmax(36px, auto)
+    'headline switch'
+    minmax(calc(var(--_range-selection-header-container-height) - 36px), auto)
+    'view view' minmax(var(--_view-size), 1fr)
+    'actions actions' auto / minmax(0, 1fr) auto;
+
+  &.input {
+    --_view-size: auto;
+
+    block-size: fit-content;
+  }
+
+  &::before {
+    grid-area: 2 / 1 / 3 / -1;
+  }
+}
+
+.headline {
+  padding-block-end: 22px;
+  font-family: var(--_range-selection-header-headline-font);
+  font-size: var(--_range-selection-header-headline-size);
+  font-weight: var(--_range-selection-header-headline-weight);
+  line-height: var(--_range-selection-header-headline-line-height);
+  letter-spacing: var(--_range-selection-header-headline-tracking);
+}
+
+.calendar {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  min-block-size: 0;
+}
+
+.names {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  padding-inline: 12px;
+}
+
+/* The eight months of the template are enough for a list this high, wherever it
+ * stops. A scrollbar that takes room would move the columns from under the
+ * weekdays. */
+.months {
+  overflow: hidden auto;
+  scrollbar-width: none;
+  max-block-size: calc(6.5 * var(--_month-size));
+  overscroll-behavior: contain;
+
+  .track {
+    block-size: calc(var(--_rows) * var(--_month-size));
+  }
+}
+
+/* A month and its title, at the place of the month that it shows. */
+.section {
+  position: absolute;
+  inset-block-start: calc(var(--_row) * var(--_month-size));
+  inset-inline: 0;
+  box-sizing: border-box;
+  block-size: var(--_month-size);
+  padding-inline: 12px;
+
+  &[hidden] {
+    display: none;
+  }
+
+  /* The row over the list shows them. The grid keeps its own for assistive
+   * technology. */
+  .weekdays {
+    position: absolute;
+    block-size: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+}
+
+.title {
+  display: grid;
+  align-content: center;
+  block-size: 48px;
+  padding-inline: 12px;
+  color: var(--_range-selection-month-subhead-color);
+  font-family: var(--_range-selection-month-subhead-font);
+  font-size: var(--_range-selection-month-subhead-size);
+  font-weight: var(--_range-selection-month-subhead-weight);
+  line-height: var(--_range-selection-month-subhead-line-height);
+  letter-spacing: var(--_range-selection-month-subhead-tracking);
+}
+
+/* The indicator of the range is under the circles of its two ends, and goes on
+ * to the edges of the list where a week ends. */
+.day {
+  &.range-start,
+  &.between,
+  &.range-end {
+    &::before {
+      content: '';
+      position: absolute;
+      z-index: -2;
+      inset-block: calc(
+        (100% - var(--_range-selection-active-indicator-container-height)) / 2
+      );
+      inset-inline: 0;
+      background-color: var(
+        --_range-selection-active-indicator-container-color
+      );
+    }
+
+    &:first-child:not(.range-start)::before {
+      inset-inline-start: -12px;
+    }
+
+    &:last-child:not(.range-end)::before {
+      inset-inline-end: -12px;
+    }
+  }
+
+  &.range-start::before {
+    inset-inline-start: 50%;
+  }
+
+  &.range-end::before {
+    inset-inline-end: 50%;
+  }
+
+  &.between {
+    --_state-color: var(
+      --_range-selection-date-in-range-hover-state-layer-color
+    );
+    --_day-color: var(--_range-selection-date-in-range-label-text-color);
+  }
+}
+
+.years {
+  max-block-size: 100%;
+}
+
+.view[hidden] {
+  display: none;
+}
+
+.inputs {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  box-sizing: border-box;
+}
+
+.field {
+  flex: 1;
+  min-inline-size: 0;
+}
+
+.close {
+  display: none;
+}
+
+/* Full-screen */
+
+:host(:not([layout='basic'])) {
+  --_level: var(--_range-selection-container-elevation);
+
+  .layer::backdrop {
+    background-color: transparent;
+  }
+
+  .host {
+    margin: 0;
+    inline-size: 100%;
+    block-size: 100%;
+    border-radius: var(--_range-selection-container-shape-top-left)
+      var(--_range-selection-container-shape-top-right)
+      var(--_range-selection-container-shape-bottom-right)
+      var(--_range-selection-container-shape-bottom-left);
+    grid-template:
+      'close actions actions' 56px
+      'label label switch' minmax(20px, auto)
+      'headline headline switch'
+      minmax(calc(var(--_range-selection-header-container-height) - 76px), auto)
+      'view view view' minmax(var(--_view-size), 1fr)
+      / auto minmax(0, 1fr) auto;
+
+    &::before {
+      grid-area: 3 / 1 / 4 / -1;
+    }
+  }
+
+  .close {
+    display: contents;
+
+    &::part(impl) {
+      grid-area: close;
+      align-self: center;
+      margin-inline-start: 4px;
+    }
+  }
+
+  .label,
+  .headline {
+    padding-inline: 64px 8px;
+  }
+
+  .headline {
+    padding-block-end: 16px;
+  }
+
+  .switch::part(impl) {
+    margin-block-end: 16px;
+  }
+
+  .actions {
+    align-self: center;
+    padding: 0;
+    padding-inline-end: 12px;
+  }
+
+  .cancel {
+    display: none;
+  }
+
+  .view {
+    justify-self: center;
+    inline-size: 100%;
+    max-inline-size: 412px;
+  }
+}
+
+/* The days between the ends have no fill of the page's colors, so lines show the
+ * range. A dialog as large as the window needs no edge. */
+@media (forced-colors: active) {
+  .day {
+    &.range-start,
+    &.between,
+    &.range-end {
+      &::before {
+        border-block: 2px solid Highlight;
+        background: none;
+      }
+    }
+  }
+
+  :host(:not([layout='basic'])) .host:not(:focus-visible) {
+    outline: none;
+  }
+}
+
+/* The private properties that this sheet reads and that the host doesn't
+ * always declare, unset so that no ancestor's value reaches them. */
+@layer {
+  :host {
+    --_month-size: initial;
+    --_view-size: initial;
+  }
+}

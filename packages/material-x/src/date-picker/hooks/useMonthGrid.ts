@@ -2,6 +2,8 @@ import { setAttribute } from '@ydinjs/core/attribute.js';
 import type { ControlledElement } from '@ydinjs/core/element.js';
 import {
   clampDate,
+  getColumn,
+  isBefore,
   isSameDate,
   isSelectable,
   type CalendarState,
@@ -13,8 +15,11 @@ export type MonthGridOptions = Readonly<{
   getState(): CalendarState;
   /** The user pressed `date`, or selected it with a key. */
   select(date: Temporal.PlainDate): void;
-  /** The user pressed Enter on the selected day, which can be selected. */
-  confirm(): void;
+  /**
+   * The user pressed Enter on the selected day, which can be selected. Without
+   * it, Enter selects that day as Space does.
+   */
+  confirm?(): void;
   /** A key moved the tab stop to `date`, which takes focus. */
   move(date: Temporal.PlainDate): void;
   openYears(): void;
@@ -80,7 +85,7 @@ export function useMonthGrid(
 
     const state = getState();
     const own = date.withCalendar(state.locale.calendar);
-    const column = (date.dayOfWeek - state.locale.firstDay + 7) % 7;
+    const column = getColumn(date, state.locale);
     const forward = host.matches(':dir(rtl)') ? -1 : 1;
     let next: Temporal.PlainDate | undefined;
 
@@ -103,7 +108,7 @@ export function useMonthGrid(
     } else if (event.key === 'Enter' || event.key === ' ') {
       // A held key selects once, and doesn't go on to confirm.
       if (!event.repeat && isSelectable(host, date)) {
-        if (event.key === 'Enter' && isSameDate(state.selected, date)) {
+        if (confirm && event.key === 'Enter' && isSameDate(state.start, date)) {
           confirm();
         } else {
           select(date);
@@ -128,7 +133,11 @@ export function useMonthGrid(
     render(element, month) {
       const state = getState();
       const { weekdays, weeks, days } = partsOf.get(element)!;
-      const offset = (month.dayOfWeek - state.locale.firstDay + 7) % 7;
+      const { start, end } = state;
+      /** The dates of a range of more than one day, or `null`. */
+      const range =
+        start && end && isBefore(start, end) ? { start, end } : null;
+      const offset = getColumn(month, state.locale);
       // oxlint-disable-next-line ydin/no-alias -- a getter of the calendar, taken out of the loop over the days
       const { daysInMonth } = month;
       const firstDate = month
@@ -168,14 +177,23 @@ export function useMonthGrid(
 
         const date = firstDate.add({ days: index });
 
+        const isStart = isSameDate(date, start);
+        const isEnd = isSameDate(date, end);
+        const isBetween =
+          !!range && isBefore(range.start, date) && isBefore(date, range.end);
+
         dates.set(day, date);
         day.className = 'day';
+        day.classList.toggle('selected', isStart || isEnd);
+        day.classList.toggle('range-start', !!range && isStart);
+        day.classList.toggle('range-end', !!range && isEnd);
+        day.classList.toggle('between', isBetween);
         day.textContent = state.locale.formatNumber(number);
         day.tabIndex = isSameDate(date, state.cursor) ? 0 : -1;
         day.setAttribute('aria-label', state.locale.formatFullDate(date));
         day.setAttribute(
           'aria-selected',
-          String(isSameDate(state.selected, date)),
+          String(isStart || isEnd || isBetween),
         );
         setAttribute(
           day,

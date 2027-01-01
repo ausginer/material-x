@@ -28,7 +28,8 @@ export type { DateRule } from './CalendarState.ts';
 export type { DatePickerMode } from './date-picker-like.ts';
 export type { DateInput } from './ISODate.ts';
 
-export type ModalDatePickerProperties = DatePickerLikeProps;
+export type ModalDatePickerProperties = DatePickerLikeProps &
+  Readonly<{ value?: DateInput }>;
 export type ModalDatePickerEvents = Readonly<{
   change: Event;
   cancel: Event;
@@ -170,7 +171,7 @@ export default class ModalDatePicker extends ModalDatePickerConstructor {
         monthLabel: root.querySelector<HTMLElement>('.month-label')!,
         previous: root.querySelector('mx-icon-button.previous')!,
         next: root.querySelector('mx-icon-button.next')!,
-        scroller: root.querySelector<HTMLElement>('.months')!,
+        calendar: root.querySelector<HTMLElement>('.months')!,
         months: [...root.querySelectorAll<HTMLElement>('.month')],
         dayRipple: root.querySelector<HTMLElement>('.months .ripple')!,
         years: root.querySelector<HTMLElement>('.years')!,
