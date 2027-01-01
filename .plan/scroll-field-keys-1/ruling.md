@@ -131,3 +131,35 @@ Merge `origin/material-x/scroll-field-moves-1`, or `main` when #1354 is there, b
 **Stop and return to the architect if** the `change` comes later than today on a page that isn't blocked, or a row that exists has to change for the repair.
 
 **The recheck** reads the change since `62a2fba95`, the field's files in the three engines, the three rows with a mutation that makes one part of the two, and the reviewer's probe.
+
+## A pause that begins late
+
+The architect's ruling of 2027-01-01 on the question of the [report](report.md#a-pause-that-begins-late) at `829b13b3e`. It is added to the two rulings above, which stay as they were.
+
+**The unit doesn't cover the case. It is a known limit of `repo:RD-225`,** whose [property 11](../decisions/RD-225.md) is amended for the third time on 2027-01-01. **The source and the rows stay as they are,** and the recheck can start.
+
+### The reasons
+
+- **The property was too wide, and not the code too short.** I wrote property 11 for a pause that covers the end of the 200ms, and each pause that I aimed began at a step or a scroll event.
+- **What is given up ends like something that the field does anyway.** Two steps 150 to 200ms apart are at the edge of one movement. When the second comes some milliseconds later, they are two movements without any pause, each with its `change`. `RD-225` accepted that on 2026-12-25. A pause in the last 50ms gives the same result.
+- **Two things have to meet for it:** steps that are 150 to 200ms apart, and a pause that begins in just those 50ms and outlasts them. Work that a page does in its own `input` listener begins at the step, and is covered. How often users meet it wasn't read.
+- **It is no worse than `main`.** With a single timer, the same pauses were wrong in 36 of 36 runs, and the real wheel in 21 of 24.
+- **The faults of #1272 and #1387 don't come back by it.** An older scroll that goes on after a key gives an event in each frame, and each one starts the 200ms again. So a pause during it begins early in the wait. That is by the code, and the runs with the aimed pause agree: 65 of 65 series of arrows were right, and 40 of 40 flings, of which 35 had the pause. In the traced runs of #1387, the steps were mostly 50 to 115ms apart.
+
+### Why not the trial
+
+[The trial](probes/late-pause.patch.txt) was right in each of its 96 runs, 60 of them with such a pause. It has three costs:
+
+- **It can wait without an end.** It waits again each time that its timer is late. By the code, a page that is free for 30ms in every 290ms then gets no `change` and no way to the number until it calms down. A bound repairs that, with one more state.
+- **The rows would depend on the machine again.** `holdMovement` stops `setTimeout` and not `performance.now()`. The [plan of #1387](https://github.com/ausginer/material-x/blob/material-x/scroll-field-pause-1/.plan/scroll-field-pause-1/scroll-field-pause-plan.md) moves that clock in parts, with a move of the finger between them. When more than 60ms of real time pass between two parts, the field would take its timer for late.
+- **It is one more rule in the end of each movement,** which every other case of this field goes through, for a second `change` with a right number.
+
+A reading of the trial with the rows and the suite would be owed too, and none was made.
+
+### The implementer's list
+
+1. **The description of #1379:** _One case is left_ no longer names a question. It says that the case is a known limit of `RD-225`.
+
+Nothing else changes, so no row is owed. The comment of `REST_END_MS` is right as it is. The report keeps its question, which this section answers.
+
+**The recheck** reads what the ruling above says, with property 11 as amended for the third time. A pause that begins 150 to 200ms after the last move is no finding.
