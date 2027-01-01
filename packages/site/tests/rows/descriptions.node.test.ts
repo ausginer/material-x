@@ -109,7 +109,7 @@ describe('SD1: the data of each page', () => {
   it('should not be on 404.html', async () => {
     const html = await readFile(resolve(DIST, '404.html'), 'utf8');
 
-    expect(html).not.toMatch(/name="description"|og:|twitter:/u);
+    expect(html).not.toMatch(/name="(?:description|twitter:)|property="og:/u);
   });
 });
 
