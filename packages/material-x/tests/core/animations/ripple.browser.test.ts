@@ -491,7 +491,12 @@ describe.runIf(server.browser === 'chromium')(
       readonly [element: HTMLElement, x: number, y: number]
     > {
       const element = await create();
-      element.style.touchAction = 'none';
+      // The host of a button has no box, so `touch-action` does nothing on it.
+      const area = document.createElement('div');
+      area.style.touchAction = 'none';
+      document.body.append(area);
+      area.append(element);
+      await nextFrame();
       const { left, top, width, height } =
         controlOf(element).getBoundingClientRect();
       return [element, left + width / 2, top + height / 2];
@@ -617,13 +622,22 @@ describe.runIf(server.browser === 'chromium')(
       expect([left, ...readWave(element)]).toEqual([[false], 2, false]);
     });
 
-    /** Holds a finger past the delay, slides it off the element and lifts it. */
-    async function slideOff(x: number, y: number): Promise<void> {
+    /**
+     * Holds a finger past the delay, slides it off the element and lifts it.
+     * Gives the wave as it is before the finger is lifted.
+     */
+    async function slideOff(
+      element: HTMLElement,
+      x: number,
+      y: number,
+    ): Promise<ReturnType<typeof readWave>> {
       await hold(x, y, TOUCH_DELAY_MS);
       await commands.touch('touchMove', [x, y + 150]);
       await passWaveTimers();
+      const held = readWave(element);
       await commands.touch('touchEnd');
       await passWaveTimers();
+      return held;
     }
 
     it('should end the wave of a finger that slides off and is lifted (#1392)', async () => {
@@ -632,7 +646,7 @@ describe.runIf(server.browser === 'chromium')(
       const clicked = vi.fn<() => void>();
       element.addEventListener('click', clicked);
 
-      await slideOff(x, y);
+      expect(await slideOff(element, x, y)).toEqual([2, false]);
 
       await expect.poll(() => rippleAnimations(element).length).toBe(0);
       expect([waves(), clicked.mock.calls.length, waveWidth(element)]).toEqual([
@@ -668,7 +682,7 @@ describe.runIf(server.browser === 'chromium')(
       const [element, x, y] = await createTouchTarget();
       const waves = countWaves(element);
 
-      await slideOff(x, y);
+      expect(await slideOff(element, x, y)).toEqual([2, false]);
       const released = waves();
       vi.useRealTimers();
       controlOf(element).focus();
@@ -691,7 +705,10 @@ describe.runIf(server.browser === 'chromium')(
       const { right } = label.getBoundingClientRect();
       const y = box.top + box.height / 2;
 
-      await slideOff(box.left + box.width / 2, y);
+      expect(await slideOff(checkbox, box.left + box.width / 2, y)).toEqual([
+        2,
+        false,
+      ]);
       const released = waves();
       vi.useRealTimers();
       await commands.touch('touchStart', [right - 4, y]);

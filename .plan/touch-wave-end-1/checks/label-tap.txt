@@ -1,0 +1,11 @@
+Chromium, with the source of 2aadcba8b, by label-tap.browser.test.ts.txt. The first
+START is the wave of the finger that slides off.
+
+{"tag":"mx-button","log":"START | first tap: START click, detail 0 | second tap: START click, detail 0"}
+{"tag":"mx-icon-button","log":"START | first tap: START click, detail 0 | second tap: START click, detail 0"}
+{"tag":"mx-switch-button","log":"START | first tap: START click, detail 0 | second tap: START click, detail 0"}
+{"tag":"mx-switch-icon-button","log":"START | first tap: START click, detail 0 | second tap: START click, detail 0"}
+{"tag":"mx-checkbox","log":"START | first tap: START click, detail 0 | second tap: START click, detail 0"}
+{"tag":"mx-fab","log":"START | first tap: click, detail 1 | second tap: START click, detail 1"}
+{"tag":"mx-radio","log":"START | first tap: START click, detail 0 | second tap: START click, detail 0"}
+{"tag":"mx-switch","log":"START | first tap: START click, detail 0 | second tap: START click, detail 0"}

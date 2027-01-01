@@ -1,0 +1,56 @@
+// The wave of a tap on the `<label>` of an element, after a finger slid off the
+// element and was lifted. Copy it to `packages/material-x/tests/list/` without
+// `.txt`. Each row fails on purpose, because its failure prints the reading.
+import { expect, it } from 'vitest';
+import { commands } from 'vitest/browser';
+import '../../src/button/button.ts';
+import '../../src/button/icon-button.ts';
+import '../../src/button/switch-button.ts';
+import '../../src/button/switch-icon-button.ts';
+import '../../src/checkbox/checkbox.ts';
+import '../../src/fab/fab.ts';
+import '../../src/radio/radio.ts';
+import '../../src/switch/switch.ts';
+import { nextFrame } from '../browser.ts';
+
+const sleep = (ms: number) => new Promise((resolve) => { setTimeout(resolve, ms); });
+
+it.each(['mx-button', 'mx-icon-button', 'mx-switch-button', 'mx-switch-icon-button', 'mx-checkbox', 'mx-fab', 'mx-radio', 'mx-switch'])('%s', async (tag) => {
+  const label = document.createElement('label');
+  label.htmlFor = 'control';
+  label.textContent = 'Label text';
+  const element = document.createElement(tag);
+  element.id = 'control';
+  element.textContent = 'A';
+  // A host that is `display: contents` ignores its own `touch-action`.
+  const area = document.createElement('div');
+  area.style.touchAction = 'none';
+  area.append(element);
+  document.body.append(label, area);
+  await nextFrame();
+  await nextFrame();
+  const log: string[] = [];
+  element.addEventListener('click', (event) => log.push('click, detail ' + event.detail));
+  const ripple = element.shadowRoot!.querySelector<HTMLElement>('.ripple')!;
+  const animate = ripple.animate.bind(ripple);
+  ripple.animate = (frames, options) => {
+    if (Array.isArray(frames) && frames.some((f) => 'scale' in f)) log.push('START');
+    return animate(frames, options);
+  };
+  const own = element.getBoundingClientRect();
+  const box = own.width ? own : element.shadowRoot!.querySelector('.host')!.getBoundingClientRect();
+  const [x, y] = [box.left + box.width / 2, box.top + box.height / 2];
+  await commands.touch('touchStart', [x, y]);
+  await sleep(300);
+  await commands.touch('touchMove', [x, y + 150]);
+  await commands.touch('touchEnd');
+  await sleep(500);
+  const text = label.getBoundingClientRect();
+  for (const name of ['first tap', 'second tap']) {
+    log.push('| ' + name + ':');
+    await commands.touch('touchStart', [text.left + 5, text.top + text.height / 2]);
+    await commands.touch('touchEnd');
+    await sleep(500);
+  }
+  expect('READING ' + JSON.stringify({ tag, log: log.join(' ') }) + ' END').toBe('');
+});
