@@ -19,6 +19,7 @@ import {
 
 const HOME = 'material-x/';
 const NAVIGATION_BAR = 'material-x/components/navigation-bar/';
+const SPEC_PAGE = 'material-x/spec/components/buttons/';
 const GET_STARTED = 'material-x/get-started/';
 
 /** The pages that show every cause of a page that is wider than its window. */
@@ -27,6 +28,7 @@ const PAGES = [
   'material-x/components/',
   NAVIGATION_BAR,
   'material-x/components/buttons/',
+  SPEC_PAGE,
   GET_STARTED,
   'roadmap/',
 ] as const;
@@ -49,9 +51,7 @@ const ENLARGED: Case = {
   name: 'at 320px with every text at 200%',
   width: 320,
   isPhone: true,
-  // The cards to the previous and the next component don't fit yet.
-  style:
-    'html { text-size-adjust: 200% !important; } .neighbors { display: none; }',
+  style: 'html { text-size-adjust: 200% !important; }',
 };
 const CASES = ENGINE === 'chromium' ? [NARROW, ENLARGED] : [NARROW];
 
@@ -201,15 +201,32 @@ describe('ET3: what a visitor opens', () => {
       }
     });
 
-    it(`should fit the list of components in the window ${current.name}`, async () => {
-      const page = await open(NAVIGATION_BAR, current);
+    for (const [name, path, selector] of [
+      ['components', NAVIGATION_BAR, '.component-tree'],
+      ['pages', SPEC_PAGE, '.spec-tree'],
+    ] as const) {
+      it(`should fit the list of ${name} in the window ${current.name}`, async () => {
+        const page = await open(path, current);
+
+        try {
+          const tree = page.locator(selector);
+          await tree.locator('summary').first().click();
+          await expect(
+            tree.evaluate((list) => (list as HTMLDetailsElement).open),
+          ).resolves.toBe(true);
+          await expect(readOverflow(page)).resolves.toBe(0);
+        } finally {
+          await page.context().close();
+        }
+      });
+    }
+
+    it(`should fit a spec page's Markdown in the window ${current.name}`, async () => {
+      const page = await open(SPEC_PAGE, current);
 
       try {
-        const tree = page.locator('.component-tree');
-        await tree.locator('summary').first().click();
-        await expect(
-          tree.evaluate((list) => (list as HTMLDetailsElement).open),
-        ).resolves.toBe(true);
+        await page.locator('.spec-view [value="markdown"]').click();
+        await page.locator('.spec-markdown code:not(:empty)').waitFor();
         await expect(readOverflow(page)).resolves.toBe(0);
       } finally {
         await page.context().close();
@@ -226,7 +243,7 @@ describe('ET4: the buttons', () => {
 
         try {
           await expect(
-            page.evaluate((isPhone) => {
+            page.evaluate(() => {
               const range = document.createRange();
               const faults: string[] = [];
               // A tile's preview is a picture, which cuts what doesn't fit.
@@ -268,14 +285,21 @@ describe('ET4: the buttons', () => {
                 }
 
                 for (const icon of button.querySelectorAll('mx-icon')) {
+                  if (!icon.checkVisibility()) {
+                    continue;
+                  }
+
                   const { width } = icon.getBoundingClientRect();
                   const size = Number.parseFloat(
                     getComputedStyle(icon).fontSize,
                   );
+                  range.selectNodeContents(icon);
+                  const { width: drawn } = range.getBoundingClientRect();
 
-                  // The element keeps its box when every text is enlarged.
-                  if (!isPhone && width < size - 0.5) {
-                    faults.push(`the icon of "${name}" is ${width}px wide`);
+                  if (width < Math.max(size, drawn) - 0.5) {
+                    faults.push(
+                      `the icon of "${name}" is ${width}px wide and drawn ${drawn}px wide`,
+                    );
                   }
                 }
 
@@ -294,7 +318,7 @@ describe('ET4: the buttons', () => {
               }
 
               return faults;
-            }, current.isPhone),
+            }),
           ).resolves.toEqual([]);
         } finally {
           await page.context().close();
@@ -314,7 +338,7 @@ describe('ET5: nothing is cut off or covered', () => {
           await expect(
             page
               .locator(
-                'main, main section, main mx-card, main .code-card, main .coverage, main .playground, main .spec-excerpt',
+                'main, main section, main mx-card, main mx-link-card, main .spec-toolbar, main .spec-body, main .code-card, main .coverage, main .playground, main .spec-excerpt',
               )
               .evaluateAll((areas) =>
                 areas
@@ -410,10 +434,11 @@ describe('ET5: nothing is cut off or covered', () => {
   }
 });
 
-describe('ET6: the variants at 240px', () => {
+describe('ET6: a row of choices at 240px', () => {
   for (const [name, path, selector] of [
     ["the palette's popover", GET_STARTED, '#picker'],
     ["Home's bar", HOME, '.recolor'],
+    ["a spec page's toolbar", SPEC_PAGE, '.spec-toolbar'],
   ] as const) {
     it(`should be one line that shows the last one's focus indicator whole at its end in ${name}`, async () => {
       const page = await open(path, NARROW);
@@ -506,6 +531,38 @@ describe("ET7: Home with the root's font size enlarged", () => {
 });
 
 describe('ET8: a title at its own size', () => {
+  const TITLES = [
+    'material-x/components/',
+    NAVIGATION_BAR,
+    'roadmap/',
+    'api/',
+    '404.html',
+  ] as const;
+
+  for (const [width, paths, size] of [
+    [320, [SPEC_PAGE, ...TITLES], { fontSize: '32px', lineHeight: '40px' }],
+    [599, [SPEC_PAGE, ...TITLES], { fontSize: '32px', lineHeight: '40px' }],
+    [600, TITLES, { fontSize: '57px', lineHeight: '64px' }],
+  ] as const) {
+    for (const path of paths) {
+      it(`should be ${size.fontSize} on /${path} at ${width}px`, async () => {
+        const page = await open(path, { ...NARROW, width });
+
+        try {
+          await expect(
+            page.locator('main h1').evaluate((title) => {
+              const { fontSize, lineHeight } = getComputedStyle(title);
+
+              return { fontSize, lineHeight };
+            }),
+          ).resolves.toEqual(size);
+        } finally {
+          await page.context().close();
+        }
+      });
+    }
+  }
+
   it("should have each word of Navigation bar's title whole at 320px", async () => {
     const page = await open(NAVIGATION_BAR, { ...NARROW, width: 320 });
 

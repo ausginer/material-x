@@ -21,14 +21,6 @@
   }
 }
 
-/* At the display size, the title's one word is wider than a 360px window. */
-@media (width < 600px) {
-  .components-index > h1 {
-    font-size: var(--md-sys-typescale-display-medium-size);
-    line-height: var(--md-sys-typescale-display-medium-line-height);
-  }
-}
-
 .components-intro {
   max-inline-size: 72ch;
   margin: 0;
@@ -150,16 +142,6 @@
     outline: 3px solid var(--md-sys-color-secondary);
     outline-offset: 2px;
     border-radius: 4px;
-  }
-}
-
-/*
- * At 320px, the word _Navigation_ is 2px wider than the column, and it fits with
- * a little of the page's padding.
- */
-@media (width < 360px) {
-  .component-page h1 {
-    margin-inline-end: -4px;
   }
 }
 

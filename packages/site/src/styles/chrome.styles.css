@@ -163,10 +163,11 @@ mx-link-button {
 }
 
 /*
- * In these rows of links, a label wraps where it doesn't fit, and its button
+ * In these rows of buttons, a label wraps where it doesn't fit, and its button
  * grows with it.
  */
-:is(.home-buttons, .component-links) > mx-link-button::part(impl) {
+:is(.home-buttons, .component-links, .spec-toolbar)
+  > :is(mx-button, mx-link-button)::part(impl) {
   max-block-size: none;
   white-space: normal;
 }
@@ -212,6 +213,14 @@ main h1 {
   font-weight: var(--site-display-weight);
   line-height: var(--md-sys-typescale-display-large-line-height);
   letter-spacing: var(--site-display-tracking);
+}
+
+/* At the display size, a title's one long word is wider than a small window. */
+@media (width < 600px) {
+  main h1 {
+    font-size: var(--md-sys-typescale-headline-large-size);
+    line-height: var(--md-sys-typescale-headline-large-line-height);
+  }
 }
 
 /* A word is divided only where it is wider than its line. */
