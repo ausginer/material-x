@@ -1,0 +1,23 @@
+The reviewer's probe, probes/chips.ts.txt, at be13d813c, 2026-12-30.
+Each line: the engine, the reading's name, the values. A pair [corner, animations] is one frame.
+
+chromium remove press {"rest":"0","hovered":"1","pressed":"0","corner":"12px"}
+chromium remove-only avatar ["12px",["12.3665px",["--_roundness"]],["13.1822px",["--_roundness"]],["14.1141px",["--_roundness"]],["14.953px",["--_roundness"]],"16px",["16px",["--_roundness"]],["15.6376px",["--_roundness"]],["14.8234px",["--_roundness"]],"12px"]
+chromium removeonly during press {"held":"8px","after":"12px"}
+chromium ring ltr {"focused":true,"reach":5,"gap":4}
+chromium ring rtl {"focused":true,"reach":5,"gap":4}
+chromium zoom [[64,"16px","32px"],[64,"12px","32px"]]
+
+firefox remove press {"rest":"0","hovered":"1","pressed":"0","corner":"12px"}
+firefox remove-only avatar ["12px",["12.3426px",["--_roundness"]],["13.17px",["--_roundness"]],["14.0695px",["--_roundness"]],["14.9386px",["--_roundness"]],"16px",["16px",["--_roundness"]],["15.6552px",["--_roundness"]],["14.8281px",["--_roundness"]],"12px"]
+firefox removeonly during press {"held":"8px","after":"12px"}
+firefox ring ltr {"focused":true,"reach":5,"gap":4}
+firefox ring rtl {"focused":true,"reach":5,"gap":4}
+firefox zoom [[64,"16px","32px"],[64,"12px","32px"]]
+
+webkit remove press {"rest":"0","hovered":"1","pressed":"0","corner":"12px"}
+webkit remove-only avatar ["12px",["12.303088px",["--_roundness"]],["13.052224px",["--_roundness"]],["13.94296px",["--_roundness"]],["14.77962px",["--_roundness"]],"16px",["16px",["--_roundness"]],["15.660608px",["--_roundness"]],["14.8945px",["--_roundness"]],"12px"]
+webkit removeonly during press {"held":"8px","after":"12px"}
+webkit ring ltr {"focused":true,"reach":5,"gap":4}
+webkit ring rtl {"focused":true,"reach":5,"gap":4}
+webkit zoom [[64,"16px","32px"],[64,"12px","32px"]]

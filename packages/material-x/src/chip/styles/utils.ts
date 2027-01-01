@@ -11,24 +11,9 @@ import type { GroupResult } from '@ydinjs/tproc/utils.js';
 export const CHIP_STATES = [
   'default',
   'hovered',
-  'focused',
   'pressed',
   'disabled',
 ] as const;
-
-const STATE_NAMES: Readonly<Record<string, string>> = {
-  hover: 'hovered',
-  focus: 'focused',
-  pressed: 'pressed',
-  disabled: 'disabled',
-};
-
-const STATE_PARAMS: Readonly<Record<string, Param>> = {
-  hovered: pseudoClass('hover'),
-  focused: pseudoClass('focus-within'),
-  pressed: pseudoClass('active'),
-  disabled: pseudoClass('state', 'disabled'),
-};
 
 /** Keeps a press rule off a disabled chip. */
 const notDisabled = pseudoClass(
@@ -48,71 +33,65 @@ const notDisabledOrPressed = pseudoClass(
   ),
 );
 
-/**
- * A chip's parts as the variant sets name them, by the name of the private
- * property that draws them: the leading icon is `icon`, and the input chip's
- * trailing icon is its remove button's `remove-icon`.
- */
-const PART_NAMES: Readonly<Record<string, string>> = {
-  'leading-icon': 'icon',
-  'trailing-icon': 'remove-icon',
+const STATE_PARAMS: Readonly<Record<string, readonly Param[]>> = {
+  default: [],
+  hovered: [pseudoClass('hover'), notDisabledOrPressed],
+  pressed: [pseudoClass('active'), notDisabled],
+  disabled: [pseudoClass('state', 'disabled')],
 };
 
 /**
- * Groups a variant set's tokens by state, for the flat chip or the elevated
- * one. A token's path is its state, after `selected.` for a selected filter
- * chip's. `flat.` and `elevated.` choose the chip, and the tokens of the other
- * one are left out, as are the dragged state's, which no chip has. The
- * `with-…` prefixes, which name the content that a token draws, are dropped.
- * The focused state's state layer is the focus layer, which the focus
- * indicator's trigger draws rather than the host's `:focus-within`. An
- * elevated chip's `container.elevation` is `elevated.container.elevation`.
+ * The container's corners by the names that the sheets read. The sheets mix
+ * them, so all of them apply at rest, and no rule changes one by a state.
+ */
+const CORNER_NAMES: Readonly<Record<string, string>> = {
+  'unselected.container.shape': 'container.shape',
+  'selected.container.shape': 'container.shape.round',
+  'input.with-avatar.unselected.container.shape': 'container.shape.round',
+  'pressed.container.shape': 'container.shape.pressed',
+};
+
+/**
+ * Groups the tokens of `md.comp.chips` by state, for the filter chip, flat or
+ * elevated, or the input chip. A group's path is its state, after `selected.`
+ * for a selected chip's. The other chip's tokens are left out, and so are the
+ * selected state's for the input chip and the dragged state's, which no chip
+ * has. The `focused.` tokens keep their names and apply at rest, because the
+ * sheets draw them on the focus indicator's trigger.
  */
 export function createChipGrouper(
-  elevated: boolean,
+  chip: 'filter' | 'input',
+  elevated = false,
 ): (tokenName: string) => GroupResult | null {
   return (tokenName) => {
-    if (tokenName.startsWith('focus.indicator.')) {
-      return elevated ? null : { path: 'default', tokenName };
-    }
+    const parts = tokenName.split('.');
 
-    let variant: string | undefined;
-    let selection: string | undefined;
-    let state = 'default';
-    const nameParts: string[] = [];
-
-    for (const part of tokenName.split('.')) {
-      if (part === 'flat' || part === 'elevated') {
-        variant = part;
-      } else if (part === 'selected' || part === 'unselected') {
-        selection = part;
-      } else if (part === 'dragged') {
-        return null;
-      } else if (part in STATE_NAMES) {
-        state = STATE_NAMES[part]!;
-      } else if (!part.startsWith('with-')) {
-        nameParts.push(PART_NAMES[part] ?? part);
-      }
-    }
-
-    if ((variant === 'elevated') !== elevated) {
+    if (
+      parts.includes('dragged') ||
+      parts.includes('elevated') !== elevated ||
+      parts.includes(chip === 'filter' ? 'input' : 'filter') ||
+      (chip === 'input' && parts.includes('selected'))
+    ) {
       return null;
     }
 
-    if (state === 'focused' && nameParts[0] === 'state-layer') {
-      nameParts[0] = 'focus-layer';
+    const cornerName = CORNER_NAMES[tokenName];
+
+    if (cornerName) {
+      return { path: 'default', tokenName: cornerName };
     }
 
-    // The elevated chip's levels have a property of their own, so that no
-    // rule of the flat chip's, such as a selected flat chip's pressed level,
-    // reaches an elevated chip.
-    if (elevated && nameParts.join('.') === 'container.elevation') {
-      nameParts.unshift('elevated');
-    }
+    const state = parts.find((part) => part in STATE_PARAMS) ?? 'default';
 
     return {
-      path: selection === 'selected' ? `selected.${state}` : state,
-      tokenName: nameParts.join('.'),
+      path: parts.includes('selected') ? `selected.${state}` : state,
+      tokenName: parts
+        .filter(
+          (part) =>
+            part !== state &&
+            ![chip, 'elevated', 'selected', 'unselected'].includes(part),
+        )
+        .join('.'),
     };
   };
 }
@@ -121,13 +100,10 @@ export function createChipGrouper(
  * Renders a chip's state path as the host's selector: `selected.` adds the
  * `selected` state, and an elevated package adds the `elevated` state.
  */
-export function createChipRenderer(
-  elevated: boolean,
-): DeclarationBlockRenderer {
+export function createChipRenderer(elevated = false): DeclarationBlockRenderer {
   return (path, declarations) => {
     const index = path.indexOf('.');
     const isSelected = index >= 0;
-    const state = isSelected ? path.slice(index + 1) : path;
 
     return {
       path,
@@ -137,9 +113,7 @@ export function createChipRenderer(
           ':host',
           elevated ? pseudoClass('state', 'elevated') : null,
           isSelected ? pseudoClass('state', 'selected') : null,
-          state === 'default' ? null : STATE_PARAMS[state],
-          state === 'hovered' ? notDisabledOrPressed : null,
-          state === 'pressed' ? notDisabled : null,
+          ...STATE_PARAMS[isSelected ? path.slice(index + 1) : path]!,
         ),
       ],
     };

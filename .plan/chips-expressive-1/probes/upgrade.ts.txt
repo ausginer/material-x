@@ -1,0 +1,43 @@
+// The corner of an input chip with an avatar that is in the page before its
+// element is defined. Run as a browser test in packages/material-x/tests/chip/,
+// with MX_TEST_ENGINES=chromium,firefox,webkit. The output is checks/upgrade.txt.
+import { expect, it } from 'vitest';
+
+const AV = '<span slot="avatar" style="background:teal"></span>';
+const chip = (inner = '') => '<mx-input-chip removelabel="Remove">' + inner + AV + 'A longer label</mx-input-chip>';
+const frame = () => new Promise((r) => requestAnimationFrame(r));
+
+it('probe upgrade', async () => {
+  // The CSS of the sheets, without defining the elements.
+  const d = document.createElement('div');
+  d.innerHTML = '<style>.rule :not(:defined){transition:none} .none :not(:defined){display:none}</style>' +
+    '<div class="plain">' + chip() + '</div><div class="rule">' + chip() + '</div><div class="none">' + chip() + '</div>' +
+    '<div class="list"><mx-list-button-item selected>Item<button slot="actions">x</button></mx-list-button-item></div><div class="dsd"></div>';
+  document.body.append(d);
+
+  // A serialized chip: built from the sheets' text, with the states as attributes.
+  const [main, host, box, press] = await Promise.all([
+    import('../../src/chip/styles/input/main.css.ts?inline-probe'),
+    import('../../src/core/styles/host/host.css.ts?inline-probe'),
+    import('../../src/core/styles/elevation/host-box.css.ts?inline-probe'),
+    import('../../src/chip/press.runtime.ts'),
+  ]).catch((e) => { console.log('IMPORT', String(e)); return []; });
+  const text = (m) => { const s = m?.default; return typeof s === 'string' ? s : s ? [...s.cssRules].map((r) => r.cssText).join('\n') : ''; };
+  const css = [main, host, box].map(text).join('\n').replaceAll(/:state\(([^)]+)\)/gu, '[data-s~="$1"]');
+  const dsd = d.querySelector('.dsd');
+  dsd.setHTMLUnsafe('<style>:not(:defined){transition:none}</style><mx-input-chip data-s="has-avatar has-default" removelabel="Remove"><template shadowrootmode="open" shadowrootdelegatesfocus><style>' + css + '</style><button class="primary" part="impl"><slot class="avatar has-slotted" name="avatar"></slot><slot class="label"></slot></button><button class="remove"></button></template>' + AV + 'A longer label</mx-input-chip>');
+  await frame(); await frame(); await frame();
+  const names = ['plain', 'rule', 'none', 'dsd', 'list'];
+  const read = () => Object.fromEntries(names.map((n) => {
+    const e = d.querySelector('.' + n + ' > :not(style)');
+    return [n, getComputedStyle(e).borderTopLeftRadius + '/' + e.getAnimations().map((a) => a.transitionProperty ?? 'anim').join('+')];
+  }));
+  const out = [['before', read()]];
+  await Promise.all([import('../../src/chip/input-chip.ts'), import('../../src/list/list-button-item.ts')]);
+  out.push(['defined', read()]);
+  for (let i = 0; i < 4; i++) { await frame(); out.push(['frame' + i, read()]); }
+  await new Promise((r) => setTimeout(r, 800));
+  out.push(['end', read()]);
+  const ua = navigator.userAgent; console.log('PROBE ' + JSON.stringify({ engine: /Firefox/.test(ua) ? 'firefox' : /Chrome/.test(ua) ? 'chromium' : 'webkit', out }));
+  expect(1).toBe(1);
+});

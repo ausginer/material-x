@@ -76,7 +76,7 @@ const { BottomSheetLike } = await import('../src/bottom-sheet/bottom-sheet.ts');
 const { SideSheetLike } = await import('../src/side-sheet/side-sheet.ts');
 const { DialogLike } = await import('../src/dialog/dialog.ts');
 const { RichTooltipLike } = await import('../src/tooltip/rich-tooltip.ts');
-const { ChipLike } = await import('../src/chip/ChipCore.ts');
+const { FilterChipLike } = await import('../src/chip/filter-chip.ts');
 const { InputChipLike } = await import('../src/chip/input-chip.ts');
 const { SnackbarLike } = await import('../src/snackbar/snackbar.ts');
 const { TabsLike } = await import('../src/tabs/tabs-like.ts');
@@ -117,7 +117,7 @@ const TRAITS: Readonly<Record<string, unknown>> = {
   SideSheetLike,
   DialogLike,
   RichTooltipLike,
-  ChipLike,
+  FilterChipLike,
   InputChipLike,
   SnackbarLike,
   TabsLike,
@@ -328,4 +328,10 @@ it('should keep the runtime shape of every element', async () => {
   await expect(`${JSON.stringify(shapes, null, 2)}\n`).toMatchFileSnapshot(
     './__snapshots__/traits-baseline.json',
   );
+});
+
+it("should define no chip of Material's older sets (repo:RD-287)", () => {
+  expect(
+    ['assist', 'suggestion'].filter((kind) => defined.has(`mx-${kind}-chip`)),
+  ).toEqual([]);
 });

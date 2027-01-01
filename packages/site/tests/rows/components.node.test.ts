@@ -3594,6 +3594,11 @@ const secondRadio: InstancePress = {
 const CHECKED = '<mx-checkbox tabindex="0" checked>';
 const UNCHECKED = '<mx-checkbox tabindex="0">';
 
+const FILTER_CHIP = `<mx-filter-chip>
+    <mx-icon`;
+const SELECTED_FILTER_CHIP = `<mx-filter-chip selected>
+    <mx-icon`;
+
 const INSTANCE_PRESSES: Readonly<Record<string, readonly InstancePress[]>> = {
   checkbox: [
     { press: pressOn('mx-checkbox'), changes: [[CHECKED, UNCHECKED]] },
@@ -3603,6 +3608,24 @@ const INSTANCE_PRESSES: Readonly<Record<string, readonly InstancePress[]>> = {
       changes: [[CHECKED, '<mx-checkbox tabindex="0" checked indeterminate>']],
     },
     { press: pressOn('mx-checkbox'), changes: [[CHECKED, UNCHECKED]] },
+  ],
+  chips: [
+    {
+      press: pressOn('mx-filter-chip'),
+      changes: [[FILTER_CHIP, SELECTED_FILTER_CHIP]],
+    },
+    { press: pressOn('mx-filter-chip'), changes: [] },
+    {
+      press: pressControl('selected'),
+      changes: [[FILTER_CHIP, SELECTED_FILTER_CHIP]],
+    },
+    {
+      press: pressOn('mx-filter-chip', 1),
+      changes: [
+        [FILTER_CHIP, SELECTED_FILTER_CHIP],
+        ['<mx-filter-chip>Places', '<mx-filter-chip selected>Places'],
+      ],
+    },
   ],
   switch: [
     {

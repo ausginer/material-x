@@ -3,46 +3,28 @@
  * `aria-pressed`, disabled chips, the press targets, activation, the input
  * chip's removal, its presses from one button to the other (`repo:RD-227`),
  * its buttons' tab stops and arrows, a change of `selected`,
- * reduced motion and the remove-only input chip, the names and the descriptions
- * that the page and a tooltip give a chip (#950), and the assist chip's menu
- * as its page opens it. The set's rows are in `chip-set.browser.test.ts`.
+ * reduced motion and the remove-only input chip, and the names and the
+ * descriptions that the page and a tooltip give a chip (#950). The set's rows
+ * are in `chip-set.browser.test.ts`, and those of the corners' motion in
+ * `chip-press.browser.test.ts`.
  */
 import { afterEach, describe, expect, it } from 'vitest';
 import { commands, server, userEvent } from 'vitest/browser';
-import '../../src/chip/assist-chip.ts';
 import '../../src/chip/chip-set.ts';
 import '../../src/chip/filter-chip.ts';
 import type FilterChip from '../../src/chip/filter-chip.ts';
 import '../../src/chip/input-chip.ts';
 import type InputChip from '../../src/chip/input-chip.ts';
-import '../../src/chip/suggestion-chip.ts';
-import '../../src/menu/menu-item.ts';
-import '../../src/menu/menu.ts';
 import '../../src/tooltip/tooltip.ts';
 import {
   centreOf,
   clickCentre,
   nextFrame,
-  pressFocuses,
   setReducedMotion,
   settleAnimations,
   slotChanged,
 } from '../browser.ts';
 import { TAB } from '../focus-indicator.ts';
-import {
-  addMenuListeners,
-  ANCHOR_RULE,
-  AWAY,
-  cornerOf,
-  isOpen,
-  lowerCornerOf,
-  MENU,
-  openAfterClicks,
-  openAfterPresses,
-  press,
-  pressAndLeave,
-  pressEnter,
-} from '../menu/menu-opener.ts';
 import type { AccessibilityNode } from '../support/accessibility-commands.node.ts';
 import {
   type Point,
@@ -51,13 +33,7 @@ import {
   recordPresses,
 } from '../support/press-across.ts';
 
-const BUTTON_CHIPS = [
-  'mx-assist-chip',
-  'mx-suggestion-chip',
-  'mx-filter-chip',
-] as const;
-
-const CHIPS = [...BUTTON_CHIPS, 'mx-input-chip'] as const;
+const CHIPS = ['mx-filter-chip', 'mx-input-chip'] as const;
 
 type ChipTag = (typeof CHIPS)[number];
 
@@ -100,7 +76,7 @@ async function createChip<T extends HTMLElement = HTMLElement>(
   return chip;
 }
 
-/** The chip's button: the assist, filter and suggestion chip's only one, the input chip's primary one. */
+/** The chip's button: the filter chip's only one, the input chip's primary one. */
 function buttonOf(chip: Element): HTMLButtonElement {
   return chip.shadowRoot!.querySelector<HTMLButtonElement>('[part="impl"]')!;
 }
@@ -825,14 +801,16 @@ describe('chips outside a set', () => {
       <button id="before">Before</button>
       <mx-filter-chip>Filter</mx-filter-chip>
       <mx-input-chip removelabel="Remove Input">Input</mx-input-chip>
-      <mx-assist-chip>Assist</mx-assist-chip>
+      <mx-filter-chip id="last">Last</mx-filter-chip>
       <button id="after">After</button>
     `);
     await slotChanged();
     await nextFrame();
-    const [filter, input, assist] = ['filter', 'input', 'assist'].map((name) =>
-      fixture.querySelector(`mx-${name}-chip`)!,
-    );
+    const [filter, input, last] = [
+      'mx-filter-chip',
+      'mx-input-chip',
+      '#last',
+    ].map((selector) => fixture.querySelector(selector)!);
     const stops: Array<Element | null> = [];
 
     fixture.querySelector<HTMLElement>('#before')!.focus();
@@ -847,7 +825,7 @@ describe('chips outside a set', () => {
       buttonOf(filter!),
       buttonOf(input!),
       removeButtonOf(input!),
-      buttonOf(assist!),
+      buttonOf(last!),
       fixture.querySelector('#after'),
     ]);
   });
@@ -903,7 +881,7 @@ describe('mx-filter-chip change of selected', () => {
   );
 
   it.each([false, true])(
-    'should run no animation after a change from selected %s',
+    'should run no animation but the corner’s transition and the ripple’s after a change from selected %s',
     async (selected) => {
       const chip = await createChip<FilterChip>(
         'mx-filter-chip',
@@ -914,10 +892,21 @@ describe('mx-filter-chip change of selected', () => {
       chip.selected = !selected;
       await nextFrame();
 
-      expect([
-        ...chip.getAnimations({ subtree: true }),
-        ...chip.shadowRoot!.getAnimations(),
-      ]).toEqual([]);
+      expect(
+        [
+          ...chip.getAnimations({ subtree: true }),
+          ...chip.shadowRoot!.getAnimations(),
+        ]
+          .filter(
+            ({ effect }) =>
+              !(effect as KeyframeEffect).target!.matches('.ripple'),
+          )
+          .map((animation) =>
+            animation instanceof CSSTransition
+              ? animation.transitionProperty
+              : animation,
+          ),
+      ).toEqual(['--_roundness']);
     },
   );
 });
@@ -967,46 +956,40 @@ function timedMotion(chip: HTMLElement): string[] {
 }
 
 describe(
-  'elevated chips under reduced motion',
+  'elevated filter chips under reduced motion',
   { tags: ['playwright'] },
   () => {
-    it.each(BUTTON_CHIPS)(
-      "should draw %s's hovered level at once",
-      async (tag) => {
-        await setReducedMotion(true);
-        const chip = await createChip(tag, 'elevated');
-        const button = buttonOf(chip);
+    it('should draw the hovered level at once', async () => {
+      await setReducedMotion(true);
+      const chip = await createChip('mx-filter-chip', 'elevated');
+      const button = buttonOf(chip);
 
-        await userEvent.hover(button);
-        const level = getComputedStyle(button).getPropertyValue('--_level');
-        const motion = timedMotion(chip);
-        await settleAnimations(chip);
+      await userEvent.hover(button);
+      const level = getComputedStyle(button).getPropertyValue('--_level');
+      const motion = timedMotion(chip);
+      await settleAnimations(chip);
 
-        expect({ level, motion }).toEqual({
-          level: getComputedStyle(button).getPropertyValue('--_level'),
-          motion: [],
-        });
-      },
-    );
+      expect({ level, motion }).toEqual({
+        level: getComputedStyle(button).getPropertyValue('--_level'),
+        motion: [],
+      });
+    });
 
-    it.each(BUTTON_CHIPS)(
-      'should run no motion that takes time while %s is pressed',
-      async (tag) => {
-        await setReducedMotion(true);
-        const chip = await createChip(tag, 'elevated');
+    it('should run no motion that takes time while pressed', async () => {
+      await setReducedMotion(true);
+      const chip = await createChip('mx-filter-chip', 'elevated');
 
-        await commands.pointerPress(...centreOf(buttonOf(chip)));
-        await nextFrame();
+      await commands.pointerPress(...centreOf(buttonOf(chip)));
+      await nextFrame();
 
-        expect(timedMotion(chip)).toEqual([]);
-      },
-    );
+      expect(timedMotion(chip)).toEqual([]);
+    });
   },
 );
 
 describe('elevated chips without reduced motion', () => {
   it('should run the ripple in time while a chip is pressed', async () => {
-    const chip = await createChip('mx-assist-chip', 'elevated');
+    const chip = await createChip('mx-filter-chip', 'elevated');
 
     await commands.pointerPress(...centreOf(buttonOf(chip)));
     await nextFrame();
@@ -1077,12 +1060,12 @@ describe('mx-input-chip removeonly', () => {
       <mx-chip-set aria-label="Chips">
         <mx-filter-chip>Filter</mx-filter-chip>
         <mx-input-chip removeonly removelabel="Remove Ping">Ping</mx-input-chip>
-        <mx-suggestion-chip>Suggestion</mx-suggestion-chip>
+        <mx-filter-chip>Last</mx-filter-chip>
       </mx-chip-set>
     `);
     await slotChanged();
     await nextFrame();
-    const [filter, input, suggestion] = fixture.querySelector('mx-chip-set')!
+    const [filter, input, last] = fixture.querySelector('mx-chip-set')!
       .children as unknown as readonly HTMLElement[];
     const stops: Array<Element | null> = [];
 
@@ -1096,7 +1079,7 @@ describe('mx-input-chip removeonly', () => {
 
     expect(stops).toEqual([
       removeButtonOf(input!),
-      buttonOf(suggestion!),
+      buttonOf(last!),
       removeButtonOf(input!),
       buttonOf(filter!),
     ]);
@@ -1326,118 +1309,6 @@ describe('mx-input-chip references', () => {
   });
 });
 
-describe('mx-assist-chip menu', () => {
-  // The page's rule and listeners of the chip page's section "Opening a menu"
-  // (#428): the chip's host has no box, so the anchor is its part `impl`.
-  async function createWithMenu() {
-    const fixture = mount(`${ANCHOR_RULE}
-      <mx-chip-set aria-label="Event actions" style="${AWAY}">
-        <mx-assist-chip id="opener">Remind me</mx-assist-chip>
-      </mx-chip-set>
-      ${MENU}`);
-    const chip = fixture.querySelector<HTMLElement>('#opener')!;
-    const menu = fixture.querySelector<HTMLElement>('#menu')!;
-    addMenuListeners(chip, menu, 'click');
-    await slotChanged();
-    await nextFrame();
-
-    return { chip, menu };
-  }
-
-  it("should open at a press, at the lower edge of the chip's part impl and its inline start", async () => {
-    const { chip, menu } = await createWithMenu();
-
-    await press(buttonOf(chip));
-
-    expect({ open: isOpen(menu), ...cornerOf(menu) }).toEqual({
-      open: true,
-      ...lowerCornerOf(buttonOf(chip)),
-    });
-  });
-
-  it('should return focus into the chip at Escape', async () => {
-    const { chip, menu } = await createWithMenu();
-
-    await pressEnter(buttonOf(chip));
-    const focusedWhileOpen = focused() === buttonOf(chip);
-    await userEvent.keyboard('{Escape}');
-    await nextFrame();
-
-    expect({
-      focusedWhileOpen,
-      open: isOpen(menu),
-      focused: focused(),
-    }).toEqual({
-      focusedWhileOpen: false,
-      open: false,
-      focused: buttonOf(chip),
-    });
-  });
-
-  it('should return focus into the chip at Escape after a press, where a press focuses a native button', async () => {
-    const isFocused = await pressFocuses('<button>Native</button>');
-    const { chip, menu } = await createWithMenu();
-
-    await press(buttonOf(chip));
-    const whileOpen = {
-      open: isOpen(menu),
-      focused: focused() === buttonOf(chip),
-    };
-    await userEvent.keyboard('{Escape}');
-    await nextFrame();
-
-    expect({
-      whileOpen,
-      open: isOpen(menu),
-      focused: focused() === buttonOf(chip),
-    }).toEqual({
-      whileOpen: { open: true, focused: false },
-      open: false,
-      focused: isFocused,
-    });
-  });
-
-  it('should close the menu at a second press, and open it at a third', async () => {
-    const { chip, menu } = await createWithMenu();
-
-    expect(await openAfterPresses(buttonOf(chip), menu, 3)).toEqual([
-      true,
-      false,
-      true,
-    ]);
-  });
-
-  it('should open the menu at Enter after a press that begins on the chip with the menu open and ends away from it', async () => {
-    const { chip, menu } = await createWithMenu();
-
-    await press(buttonOf(chip));
-    const before = isOpen(menu);
-    await pressAndLeave(buttonOf(chip));
-    const after = isOpen(menu);
-    chip.focus();
-    await userEvent.keyboard('{Enter}');
-    await nextFrame();
-
-    expect({ before, after, atEnter: isOpen(menu) }).toEqual({
-      before: true,
-      after: false,
-      atEnter: true,
-    });
-  });
-
-  it('should open the menu at a click() after a second press, and close it at the next click()', async () => {
-    const { chip, menu } = await createWithMenu();
-
-    const presses = await openAfterPresses(buttonOf(chip), menu, 2);
-    const clicks = await openAfterClicks(buttonOf(chip), menu, 2);
-
-    expect({ presses, clicks }).toEqual({
-      presses: [true, false],
-      clicks: [true, false],
-    });
-  });
-});
-
 // Only Chromium exposes its accessibility tree to the test.
 describe.runIf(server.browser === 'chromium')(
   'chips in the accessibility tree',
@@ -1535,8 +1406,6 @@ describe.runIf(server.browser === 'chromium')(
         names: string[],
       ]
     >([
-      ['mx-assist-chip', 'mx-assist-chip', '', ['Label']],
-      ['mx-suggestion-chip', 'mx-suggestion-chip', '', ['Label']],
       ['mx-filter-chip', 'mx-filter-chip', '', ['Label']],
       [
         'mx-input-chip',
