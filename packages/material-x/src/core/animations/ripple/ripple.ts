@@ -467,9 +467,10 @@ export function useRipple(
     void endAnimation();
   });
   // When something else captures a touch, such as a drag, the host hears neither
-  // its `pointerup` nor its `pointercancel` (#1372). A released touch loses its
-  // capture too, but only after `pointerup`, and its wave waits for the `click`.
-  host.addEventListener('lostpointercapture', ({ pointerId }: PointerEvent) => {
+  // its `pointerup` nor its `pointercancel`, and the touch leaves the host at its
+  // next event (#1372). A released touch leaves too, but only after `pointerup`,
+  // and its wave waits for the `click`.
+  host.addEventListener('pointerleave', ({ pointerId }: PointerEvent) => {
     if (
       startEvent?.pointerId === pointerId &&
       (state === TOUCH_DELAY || state === HOLDING)
