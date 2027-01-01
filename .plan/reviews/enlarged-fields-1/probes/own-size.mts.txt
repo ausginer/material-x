@@ -1,0 +1,67 @@
+// Does the repair of #1347 change a field at the text's own size, in a page's layout and with a page's styles?
+// A bundle of the field entries before and after the repair is in <scratch> (before.js, after.js). Run: ENG=<engine> node <this file>.
+import { createRequire } from 'node:module';
+const require=createRequire('<material-x>/package.json');
+const { chromium, firefox, webkit } = require('playwright');
+import { readFile, writeFile } from 'node:fs/promises';
+const S='<scratch>';
+const engine=process.env.ENG??'chromium';
+const font=(await readFile('<material-x>/tests/support/fonts/material-symbols-subset.ttf')).toString('base64');
+const rob=(await readFile('<repository>/node_modules/@fontsource/roboto/files/roboto-latin-400-normal.woff2')).toString('base64');
+const L='<span slot="label">Name</span>',SU='<span slot="support">Support</span>',C='<span slot="counter">4/20</span>';
+const I=(s:string)=>'<mx-icon slot="'+s+'">archive</mx-icon>';
+const O='<mx-option value="Text">Text</mx-option>';
+const cases:[string,string][]=[];
+const tags=['mx-text-field','mx-multiline-text-field','mx-select'];
+const f=(tag:string,o:string,style:string,inner:string,val:string|null,attr='')=>'<'+tag+' '+o+' '+attr+(val?' value="'+val+'"':'')+' style="inline-size:260px;'+style+'">'+inner+(tag==='mx-select'?O:'')+'</'+tag+'>';
+const add=(n:string,fn:(tag:string,o:string)=>string,ts=tags)=>{for(const t of ts)for(const o of ['','outlined'])cases.push([t+' | '+(o||'filled')+' | '+n,fn(t,o)])};
+const full=L+I('lead')+I('trail')+SU+C;
+for(const z of [0.9,1.1,1.25,1.3333,1.5,1.75]) { add('zoom '+z+' value',(t,o)=>'<div style="zoom:'+z+'">'+f(t,o,'',full,'Text')+'</div>'); add('zoom '+z+' rest',(t,o)=>'<div style="zoom:'+z+'">'+f(t,o,'',L+I('lead'),null)+'</div>'); }
+for(const lh of ['21px','22.5px','25px','27px','32px','18px']) for (const v of ['Text',null]) add('lh '+lh+' '+(v?'value':'rest'),(t,o)=>f(t,o,'--md-text-field-input-line-height:'+lh,full,v));
+add('baseline flex value',(t,o)=>'<div style="display:flex;align-items:baseline;gap:8px"><span class=ref>Ref</span>'+f(t,o,'',L+SU,'Text')+'</div>');
+add('baseline flex rest',(t,o)=>'<div style="display:flex;align-items:baseline;gap:8px"><span class=ref>Ref</span>'+f(t,o,'',L,null)+'</div>');
+add('baseline flex icons',(t,o)=>'<div style="display:flex;align-items:baseline;gap:8px"><span class=ref>Ref</span>'+f(t,o,'',L+I('lead'),'Text')+'</div>');
+add('baseline inline-grid',(t,o)=>'<div><span class=ref>Ref</span> '+f(t,o,'display:inline-grid;',L,'Text')+'</div>');
+add('baseline inline-grid nolabel',(t,o)=>'<div><span class=ref>Ref</span> '+f(t,o,'display:inline-grid;','','Text')+'</div>');
+add('last baseline',(t,o)=>'<div style="display:flex;align-items:last baseline;gap:8px"><span class=ref>Ref</span>'+f(t,o,'',L+SU,'Text')+'</div>');
+add('flex stretch tall',(t,o)=>'<div style="display:flex;gap:8px"><div style="height:120px;width:10px"></div>'+f(t,o,'',full,'Text')+'</div>');
+for(const v of ['Text',null]){
+add('label sup '+v,(t,o)=>f(t,o,'','<span slot="label">Name<sup>*</sup></span>',v));
+add('label icon '+v,(t,o)=>f(t,o,'','<span slot="label">Name <mx-icon>archive</mx-icon></span>',v));
+add('label big icon '+v,(t,o)=>f(t,o,'','<span slot="label">Name <mx-icon style="font-size:24px">archive</mx-icon></span>',v));
+add('label 2 lines '+v,(t,o)=>f(t,o,'','<span slot="label">Name<br>two</span>',v));
+add('label fallback font '+v,(t,o)=>f(t,o,'','<span slot="label">名前 שם</span>',v));
+}
+for(const st of ['block-size:100px','block-size:100px;align-content:center','align-items:center','block-size:40px','min-block-size:100px','max-block-size:40px','row-gap:8px','padding-block:8px','block-size:100px;--md-text-field-container-height:72px','font-size:0','font-size:40px','line-height:3','letter-spacing:10px;text-indent:30px','text-align:center','writing-mode:vertical-rl;inline-size:200px','--md-text-field-container-height:56.5px','--md-text-field-container-height:40px','--md-text-field-container-height:32px','--md-text-field-container-height:16px','--md-text-field-container-height:10rem','inline-size:max-content','inline-size:fit-content','inline-size:80px','--md-text-field-supporting-text-row-gap:0px','--md-text-field-supporting-text-row-gap:-4px','box-sizing:content-box','border:2px solid red','overflow:hidden','display:inline-grid'])
+ for(const v of ['Text',null]) add('style '+st+' '+(v?'value':'rest'),(t,o)=>f(t,o,st,full+'<span slot="prefix">$</span><span slot="suffix">kg</span>',v));
+add('three lines',(t,o)=>f(t,o,'',full,'One&#10;Two&#10;Three'),['mx-multiline-text-field']);
+for(const st of ['block-size:200px','--md-text-field-container-height:200px','block-size:60px']) add('three lines '+st,(t,o)=>f(t,o,st,full,'One&#10;Two&#10;Three'),['mx-multiline-text-field']);
+add('rtl full',(t,o)=>'<div dir=rtl>'+f(t,o,'',full,'Text')+'</div>');
+add('disabled',(t,o)=>f(t,o,'',full,'Text','disabled'));
+const b=await ({chromium,firefox,webkit} as any)[engine].launch();
+const out:any={};
+const all=cases.slice();const CH=Number(process.env.CH??40);
+for(const build of ['before','after']) for(const dsf of [1,1.5]) { out[build+dsf]=[];
+ for(let at=0;at<all.length;at+=CH){ const cases=all.slice(at,at+CH);
+ const ctx=await b.newContext({viewport:{width:600,height:900},deviceScaleFactor:dsf,reducedMotion:'reduce'});
+ const p=await ctx.newPage(); p.on('pageerror',(e:any)=>console.log('ERR',e.message));
+ await p.setContent('<!doctype html><style>@font-face{font-family:"Material Symbols Outlined";src:url(data:font/ttf;base64,'+font+')}@font-face{font-family:Roboto;src:url(data:font/woff2;base64,'+rob+')}:root{--md-ref-typeface-plain:Roboto;--md-ref-typeface-brand:Roboto}body{font-family:Roboto;margin:16px}.c{margin-block-end:16px;padding-block-start:12px;display:flow-root}</style><body>'+cases.map(c=>'<div class=c>'+c[1]+'</div>').join(''));
+ await p.addScriptTag({type:'module',content:await readFile(S+'/'+build+'.js','utf8')});
+ await p.evaluate(async()=>{document.querySelectorAll<any>('mx-text-field,mx-multiline-text-field,mx-select').forEach(e=>e.style.setProperty('--md-text-field-focus-duration','0s'));await document.fonts.load('24px "Material Symbols Outlined"');await document.fonts.load('16px Roboto')});
+ await p.waitForTimeout(400);
+ out[build+dsf].push(...await p.evaluate(()=>[...document.querySelectorAll('.c')].map((c:any)=>{
+  const h=c.querySelector('mx-text-field,mx-multiline-text-field,mx-select'),r=h.shadowRoot,H=h.getBoundingClientRect(),B=c.getBoundingClientRect();
+  const y=(e:any)=>{if(!e)return null;const q=e.getBoundingClientRect();return [q.top-H.top,q.bottom-H.top,q.left-H.left,q.right-H.left].map((v:number)=>Math.round(v*100)/100)};
+  const o:any={c:[B.height],host:[H.top-B.top,H.width,H.height].map(v=>Math.round(v*100)/100),scroll:[h.scrollWidth,h.scrollHeight],ref:y(c.querySelector('.ref')),box:y(r.querySelector('.notched-outline')),input:y(r.querySelector('.input')),label:y(r.querySelector('.label slot')),lead:y(h.querySelector('[slot=lead]')),trail:h.localName==='mx-select'?null:y(h.querySelector('[slot=trail]')),prefix:y(h.querySelector('[slot=prefix]')),suffix:y(h.querySelector('[slot=suffix]')),support:y(h.querySelector('[slot=support]')),counter:h.localName==='mx-select'?null:y(h.querySelector('[slot=counter]'))};
+  if(h.localName==='mx-select'){const s=new CSSStyleSheet();s.replaceSync(':host::after{anchor-name:--arrow}.ap{position:absolute;visibility:hidden;top:anchor(--arrow top);bottom:anchor(--arrow bottom);left:anchor(--arrow left);right:anchor(--arrow right)}');r.adoptedStyleSheets.push(s);const d=document.createElement('div');d.className='ap';r.append(d);o.arrow=y(d)}
+  scrollTo(0,h.getBoundingClientRect().top+scrollY-100);const q=h.getBoundingClientRect();let hits='';
+  for(let yy=2;yy<Math.min(q.height,130);yy+=5)for(let xx=3;xx<Math.min(q.width,300);xx+=12){const e:any=r.elementFromPoint(q.left+xx,q.top+yy);hits+=(e?(e.className||e.slot||e.localName):'-')+','}
+  o.hits=hits;return o;})));
+ await ctx.close();
+ }}
+await b.close();
+await writeFile(S+'/probe-'+engine+'.json',JSON.stringify({cases,out}));
+let n=0;const sum:Record<string,string[]>={};
+for(const d of [1,1.5]) cases.forEach(([name],i)=>{const x=out['before'+d][i],z=out['after'+d][i];const df:string[]=[];for(const k of Object.keys(x)){const u=JSON.stringify(x[k]),w=JSON.stringify(z[k]);if(u!==w){df.push(k==='hits'?'hits '+x.hits.split(',').filter((v:string,j:number)=>v!==z.hits.split(',')[j]).length:k+' '+u+'->'+w)}}if(df.length){n++;(sum[name]??=[]).push('@'+d+' '+df.join('; '))}});
+console.log(engine,'cases',cases.length,'differ',Object.keys(sum).length);
+for(const [k,v] of Object.entries(sum))console.log(k+'\n    '+v[0]+(v.length>1?' (and @1.5)':''));

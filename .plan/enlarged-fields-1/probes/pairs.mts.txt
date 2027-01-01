@@ -1,0 +1,59 @@
+// Do the properties of #1347 hold where a page sets two or three of a field's public sizes together: the container height, the input line height and the icon size?
+// Part 1 reads boxes, at 100% against a build from before the repair (old.js, of 1d0c92426) and at 130% and 200% against the properties (new.js).
+// Part 2 reads how many rows of pixels the letters of the raised label and of the value share (GAP below 0), with a plain label and with one that has a <sup>.
+import { createRequire } from 'node:module';
+import { readFile } from 'node:fs/promises';
+const W='<repository>', S='<scratch>';
+const { chromium } = createRequire(W+'/packages/material-x/package.json')('playwright');
+const font=(await readFile(W+'/packages/material-x/tests/support/fonts/material-symbols-subset.ttf')).toString('base64');
+const rob=(await readFile(W+'/node_modules/@fontsource/roboto/files/roboto-latin-400-normal.woff2')).toString('base64');
+// Run as it is; then with LOW=1, which reads the boxes of lower fields; then with NOLABEL=1, which reads the boxes of fields without a label.
+const LOW=!!process.env.LOW, NOLABEL=!!process.env.NOLABEL, MORE=LOW||NOLABEL;
+const HS=LOW?[20,24,28,32,36]:NOLABEL?[24,32,40,56,72]:[40,42,44,48,56,72], LH=MORE?[0,16,18,20,24,30,48]:[0,12,14,16,18,20,22,24,30,48,64], IC=MORE?[0,64]:[0,18,40,64];
+const TAGS=['mx-text-field','mx-multiline-text-field','mx-select'];
+const field=(t:string,o:string,v:boolean,h:number,lh:number,ic:number,label:string,text:string,icons:boolean)=>'<'+t+' '+o+(v?' value="'+text+'"':'')+' style="inline-size:260px;--md-text-field-container-height:'+h+'px;'+(lh?'--md-text-field-input-line-height:'+lh+'px;':'')+(ic?'--md-text-field-leading-icon-size:'+ic+'px;--md-text-field-trailing-icon-size:'+ic+'px':'')+'">'+(label?'<span slot="label">'+label+'</span>':'')+(icons?'<mx-icon slot="lead">archive</mx-icon>'+(t==='mx-select'?'':'<mx-icon slot="trail">archive</mx-icon>'):'')+(t==='mx-select'?'<mx-option value="'+text+'">'+text+'</mx-option>':'')+'</'+t+'>';
+const b=await chromium.launch();
+async function page(build:string,html:string[]){
+ const ctx=await b.newContext({viewport:{width:412,height:900},isMobile:true,hasTouch:true,reducedMotion:'reduce'});const p=await ctx.newPage();p.on('pageerror',(e:any)=>console.log('ERR',e.message));
+ await p.setContent('<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width"><style id=z></style><style>@font-face{font-family:"Material Symbols Outlined";src:url(data:font/ttf;base64,'+font+')}@font-face{font-family:Roboto;src:url(data:font/woff2;base64,'+rob+')}:root{--md-ref-typeface-plain:Roboto;--md-ref-typeface-brand:Roboto}body{font-family:Roboto;margin:16px;background:#fff}.c{padding-block-start:24px;margin-block-end:12px;display:flow-root}</style><body>'+html.map(h=>'<div class=c>'+h+'</div>').join(''));
+ await p.addScriptTag({type:'module',content:await readFile(S+'/'+build+'.js','utf8')});
+ await p.evaluate(async()=>{await document.fonts.load('16px Roboto');await document.fonts.load('24px "Material Symbols Outlined"')});
+ await p.evaluate(()=>{for(const h of document.querySelectorAll('mx-select') as any){const s=new CSSStyleSheet();s.replaceSync(':host::after{anchor-name:--arrow}.ap{position:absolute;visibility:hidden;inset:anchor(--arrow inside)}');h.shadowRoot.adoptedStyleSheets.push(s);const d=document.createElement('div');d.className='ap';h.shadowRoot.append(d)}});
+ await p.waitForTimeout(500);
+ return {ctx,p};
+}
+const size=async(p:any,k:number)=>{await p.evaluate((k:number)=>{document.querySelector('#z')!.textContent='html{-webkit-text-size-adjust:'+k+'%;text-size-adjust:'+k+'%}'},k);await p.waitForTimeout(1500)};
+const read=(p:any)=>p.evaluate(()=>[...document.querySelectorAll('.c')].map((c:any)=>{const h=c.firstElementChild,s=h.shadowRoot,T=h.getBoundingClientRect().top;const y=(e:any)=>{if(!e)return null;const q=e.getBoundingClientRect();return [q.top-T,q.bottom-T].map(v=>Math.round(v*10)/10)};return {host:y(h),box:y(s.querySelector('.notched-outline')),label:y(s.querySelector('.label slot')),value:y(s.querySelector('.input')),lead:y(h.querySelector('[slot=lead]')),trail:y(h.querySelector('[slot=trail]')),arrow:y(s.querySelector('.ap'))}}));
+const mid=(x:any)=>(x[0]+x[1])/2, f=(x:any)=>x?x.join('..'):'-';
+
+const cs:any[]=[];
+for(const t of TAGS)for(const o of ['outlined',''])for(const h of HS)for(const lh of LH)for(const ic of IC)for(const v of [true,false])cs.push({t,o,h,lh,ic,v,n:t+' '+(o||'filled')+' h'+h+' lh'+(lh||'default')+' icon'+(ic||'default')+(v?' value':' rest')});
+let n=0;const found:Record<string,string[]>={};const put=(g:string,l:string)=>(found[g]??=[]).push(l);
+for(let at=0;at<cs.length;at+=264){const part=cs.slice(at,at+264),html=part.map(c=>field(c.t,c.o,c.v,c.h,c.lh,c.ic,NOLABEL?'':'Name','Text',true));
+ const A=await page('old',html),N=await page('new',html);await size(A.p,100);
+ const old=await read(A.p);await A.ctx.close();let base:any;
+ for(const k of [100,130,200]){await size(N.p,k);const r=await read(N.p);if(k===100)base=r;
+  r.forEach((x:any,i:number)=>{const c=part[i],L=c.lh||24,line=k+' '+c.n+': '+Object.entries(x).map(([q,w])=>q+' '+f(w)).join(' ');n++;
+   if(k===100){const a=old[i];for(const q of Object.keys(x)){if(!x[q])continue;const moved=q==='label'?Math.abs(mid(x[q])-mid(a[q]))>0.35:Math.abs(x[q][0]-a[q][0])>0.35||Math.abs(x[q][1]-a[q][1])>0.35;if(moved&&!(c.t==='mx-select'&&q==='value'))put('property 4, '+q,line+' | was '+f(a[q]))}}
+   if(!NOLABEL&&c.v&&c.o&&Math.abs(mid(x.label))>0.6)put('property 2',line);
+   for(const q of ['lead','trail','arrow'])if(x[q]&&Math.abs(mid(x[q])-mid(x.box))>0.6)put('property 3, '+q,line+' | off '+(mid(x[q])-mid(x.box)).toFixed(1));
+   if(!NOLABEL&&!c.v&&Math.abs(mid(x.label)-mid(x.box))>0.6)put('property 3, label at rest',line+' | off '+(mid(x.label)-mid(x.box)).toFixed(1));
+   if(!NOLABEL&&c.v&&!c.o){const want=mid(base[i].label)+8*(k-100)/100;if(Math.abs(mid(x.label)-want)>0.6)put('property 3, raised label',line+' | off '+(mid(x.label)-want).toFixed(1))}
+   if(k>100){const g=(x.box[1]-x.box[0])-(base[i].box[1]-base[i].box[0]),want=(L+(c.o||NOLABEL?0:16))*(k-100)/100;if(Math.abs(g-want)>0.6)put('property 1, growth',line+' | grew '+g.toFixed(1)+', its lines '+want.toFixed(1))}
+   if(!NOLABEL&&k>100&&!c.lh&&c.v&&(!c.o||c.h>=56)){const over=(x.label[1]-x.value[0]);if(over>2.3)put('property 1, lines',line+' | overlap '+over.toFixed(1))}
+  })}
+ await N.ctx.close();}
+console.log('## Part 1:',n,'readings of',cs.length,'cases');
+for(const [g,l] of Object.entries(found)){console.log('\n### '+g+': '+l.length);for(const q of l)console.log(q)}
+
+if(MORE){await b.close();process.exit()}
+console.log('\n## Part 2');
+for(const [name,label] of [['plain','Ågjpqy'],['sup','Ågjpqy<sup>*</sup>']] as const){
+ const q:any[]=[];for(const t of TAGS)for(const o of ['outlined',''])for(const h of HS)for(const lh of LH)for(const ic of [0,64]){if(ic&&!(name==='plain'&&[40,56].includes(h)&&[0,18,30].includes(lh)))continue;q.push({n:name+' '+t+' '+(o||'filled')+' h'+h+' lh'+(lh||'default')+(ic?' icon'+ic:''),html:field(t,o,true,h,lh,ic,label,'ÅÉlh',!!ic)})}
+ const {ctx,p}=await page('new',q.map(c=>c.html));
+ await p.evaluate(()=>{for(const h of document.querySelectorAll('mx-text-field,mx-multiline-text-field,mx-select') as any){const s=new CSSStyleSheet();s.replaceSync('.input{color:#00f !important}.notched-outline,.notched-outline *{border-color:transparent !important;background:none !important}:host::after{visibility:hidden}');h.shadowRoot.adoptedStyleSheets=[...h.shadowRoot.adoptedStyleSheets,s];h.querySelector('[slot=label]').style.color='#f00';for(const i of h.querySelectorAll('mx-icon'))i.style.visibility='hidden'}});
+ for(const k of [100,130,200]){await size(p,k);for(let i=0;i<q.length;i++){const png=(await p.locator('.c').nth(i).screenshot()).toString('base64');
+  const g=await p.evaluate(async(s:string)=>{const im=new Image();im.src='data:image/png;base64,'+s;await im.decode();const c=document.createElement('canvas');c.width=im.width;c.height=im.height;const g=c.getContext('2d')!;g.drawImage(im,0,0);const d=g.getImageData(0,0,c.width,c.height).data;let r=-1,b=-1;for(let y=0;y<c.height;y++)for(let x=0;x<c.width;x++){const j=(y*c.width+x)*4,a=d[j],e=d[j+1],f=d[j+2];if(a>200&&e<140&&f<140)r=y;if(b<0&&f>200&&a<140&&e<140)b=y}return r<0||b<0?NaN:b-r-1},png);
+  console.log(k,q[i].n,'GAP',g)}}
+ await ctx.close();}
+await b.close();

@@ -1,0 +1,11 @@
+// How high does each browser make the line of an <input>, a <textarea> and a <div>, in Roboto at 16px, for a line height lower than the font's own?
+import { createRequire } from 'node:module';
+import { readFile } from 'node:fs/promises';
+const W='<repository>';
+const require=createRequire(W+'/packages/material-x/package.json');
+const pw=require('playwright');
+const rob=(await readFile(W+'/node_modules/@fontsource/roboto/files/roboto-latin-400-normal.woff2')).toString('base64');
+for(const e of ['chromium','firefox','webkit']){const b=await pw[e].launch();const p=await b.newPage();
+await p.setContent('<!doctype html><style>@font-face{font-family:Roboto;src:url(data:font/woff2;base64,'+rob+')}input,textarea,div{font:16px Roboto;border:0;padding:0;margin:0;display:block;width:200px}</style>'+[12,16,17,18,19,20,24].map(l=>'<input value=Text style="line-height:'+l+'px"><textarea rows=1 style="line-height:'+l+'px">Text</textarea><div style="line-height:'+l+'px">Text</div>').join(''));
+await p.evaluate(()=>document.fonts.load('16px Roboto'));
+console.log(e,b.version(),await p.evaluate(()=>[...document.querySelectorAll('input,textarea,div')].map((x:any)=>x.localName+' '+x.style.lineHeight+' -> '+x.getBoundingClientRect().height).join('; ')));await b.close();}

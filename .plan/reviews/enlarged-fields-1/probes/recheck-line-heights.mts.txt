@@ -1,0 +1,37 @@
+// At 100%, 130% and 200%: the middles of the label, the icons and the arrow at each input line height, and a page's own pseudo-elements.
+import { createRequire } from 'node:module';
+const require=createRequire('<material-x>/package.json');
+const { chromium } = require('playwright');
+import { readFile } from 'node:fs/promises';
+const S='<scratch>';
+const font=(await readFile('<material-x>/tests/support/fonts/material-symbols-subset.ttf')).toString('base64');
+const rob=(await readFile('<repository>/node_modules/@fontsource/roboto/files/roboto-latin-400-normal.woff2')).toString('base64');
+const L='<span slot="label">Name</span>',I=(s:string)=>'<mx-icon slot="'+s+'">archive</mx-icon>',O='<mx-option value="Text">Text</mx-option>';
+const cases:any[]=[];
+for(const t of ['mx-text-field','mx-multiline-text-field','mx-select'])for(const o of ['','outlined']){
+ for(const lh of [16,18,20,21,24,27,30,36,40])for(const v of [1,0])cases.push({n:t+' '+(o||'filled')+' lh'+lh+(v?' value':' rest'),t,o,v,lh,h:f(t,o,v,'--md-text-field-input-line-height:'+lh+'px')});
+ for(const c of ['','abs-b','abs-a','flow-b'].filter(c=>!(c==='abs-a'&&t==='mx-select')))for(const v of [1,0])cases.push({n:t+' '+(o||'filled')+' page '+(c||'none')+(v?' value':' rest'),t,o,v,lh:24,c,h:f(t,o,v,'',c)});
+}
+function f(t:string,o:string,v:number,st:string,c=''){return '<'+t+' class="'+c+'" '+o+(v?' value="Text"':'')+' style="inline-size:260px;'+st+'">'+L+I('lead')+(t==='mx-select'?O:I('trail'))+'</'+t+'>'}
+const b=await chromium.launch();const ctx=await b.newContext({viewport:{width:412,height:900},isMobile:true,hasTouch:true,reducedMotion:'reduce'});const p=await ctx.newPage();p.on('pageerror',(e:any)=>console.log('ERR',e.message));
+await p.setContent('<!doctype html><meta name=viewport content="width=device-width"><style id=z></style><style>@font-face{font-family:"Material Symbols Outlined";src:url(data:font/ttf;base64,'+font+')}@font-face{font-family:Roboto;src:url(data:font/woff2;base64,'+rob+')}:root{--md-ref-typeface-plain:Roboto;--md-ref-typeface-brand:Roboto}body{font-family:Roboto;margin:16px}.c{margin-block-end:16px;padding-block-start:12px;display:flow-root}.abs-b::before,.abs-a::after{content:"";position:absolute;inset:4px 4px auto auto;inline-size:10px;block-size:10px;background:red}.flow-b::before{content:"*"}</style><body>'+cases.map(c=>'<div class=c>'+c.h+'</div>').join(''));
+await p.addScriptTag({type:'module',content:await readFile(S+'/'+(process.env.BUILD??'after')+'.js','utf8')});
+await p.evaluate(async()=>{await document.fonts.load('24px "Material Symbols Outlined"');await document.fonts.load('16px Roboto');
+ for(const h of document.querySelectorAll('mx-select') as any){const s=new CSSStyleSheet();s.replaceSync(':host::after{anchor-name:--arrow}.ap{position:absolute;visibility:hidden;inset:anchor(--arrow inside)}');h.shadowRoot.adoptedStyleSheets.push(s);const d=document.createElement('div');d.className='ap';h.shadowRoot.append(d)}});
+let bad=0;
+for(const k of [100,130,200]){
+ await p.evaluate((k:number)=>{document.querySelector('#z')!.textContent='html{-webkit-text-size-adjust:'+k+'%;text-size-adjust:'+k+'%}'},k);await p.waitForTimeout(3000);
+ const r=await p.evaluate(()=>[...document.querySelectorAll('.c')].map((c:any)=>{const h=c.firstElementChild,s=h.shadowRoot,H=h.getBoundingClientRect();const y=(e:any)=>{if(!e)return null;const q=e.getBoundingClientRect();return [q.top-H.top,q.bottom-H.top]};const n=s.querySelector('.notched-outline');return {box:y(n),notch:y(n.children[0]),label:y(s.querySelector('.label slot')),input:y(s.querySelector('.input')),lead:y(h.querySelector('[slot=lead]')),trail:y(h.querySelector('[slot=trail]')),arrow:y(s.querySelector('.ap')),vis:getComputedStyle(h,'::before').visibility+'/'+getComputedStyle(h,'::after').visibility,own:h.className?[getComputedStyle(h,h.className.endsWith('-a')?'::after':'::before').inlineSize]:null}}));
+ const R=(x:any)=>x&&x.map((v:number)=>Math.round(v*10)/10).join('..');const m=(x:any)=>(x[0]+x[1])/2;
+ r.forEach((x:any,i:number)=>{const c=cases[i];const pr:string[]=[];const mid=m(x.box);
+  for(const q of ['lead','trail','arrow'])if(x[q]&&Math.abs(m(x[q])-mid)>0.6)pr.push(q+' off '+(m(x[q])-mid).toFixed(2));
+  if(!c.v&&Math.abs(m(x.label)-mid)>0.6)pr.push('rest label off '+(m(x.label)-mid).toFixed(2));
+  if(c.v&&c.o&&Math.abs(m(x.label))>0.6)pr.push('outlined label off '+m(x.label).toFixed(2));
+  if(c.v&&!c.o){const pad=Math.min(8,(56-16-c.lh)/2);const want=pad+8*k/100;if(Math.abs(m(x.label)-want)>0.6)pr.push('filled label off '+(m(x.label)-want).toFixed(2))}
+  const ref=c.c?r[cases.findIndex(d=>d.n===c.n.replace(c.c,'none'))]:null;
+  if(ref&&c.c!=='flow-b')for(const q of ['box','label','input','lead','trail','arrow'])if(R(x[q])!==R(ref[q]))pr.push(q+' moved by the page: '+R(ref[q])+' -> '+R(x[q]));
+  if(c.c&&c.c.startsWith('abs')&&(!/visible/.test(x.vis.split('/')[c.c==='abs-a'?1:0])))pr.push('hidden page box '+x.vis);
+  if(pr.length)bad++;
+  console.log((pr.length?'BAD ':'ok  ')+k+' '+c.n+': box '+R(x.box)+' label '+R(x.label)+' value '+R(x.input)+' lead '+R(x.lead)+(x.trail?' trail '+R(x.trail):'')+(x.arrow?' arrow '+R(x.arrow):'')+(pr.length?' | '+pr.join('; '):''))});
+}
+console.log('cases',cases.length,'bad',bad);await b.close();

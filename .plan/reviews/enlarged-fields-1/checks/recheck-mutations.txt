@@ -1,0 +1,262 @@
+The mutations of the recheck at e988fa232, and the rows that each one fails in field-enlarged.browser.test.ts and text-field.spec.browser.test.ts.
+label-line-20 ran the second file alone in Firefox and WebKit.
+
+[host-pseudo-chromium: 12 failed, 508 passed, 2 skipped]
+text-field/field-enlarged.browser.test.ts > filled mx-text-field with a page's own ::before (#1347) should show the page's box and keep every part in place
+text-field/field-enlarged.browser.test.ts > filled mx-text-field with a page's own ::after (#1347) should show the page's box and keep every part in place
+text-field/field-enlarged.browser.test.ts > outlined mx-text-field with a page's own ::before (#1347) should show the page's box and keep every part in place
+text-field/field-enlarged.browser.test.ts > outlined mx-text-field with a page's own ::after (#1347) should show the page's box and keep every part in place
+text-field/field-enlarged.browser.test.ts > filled mx-multiline-text-field with a page's own ::before (#1347) should show the page's box and keep every part in place
+text-field/field-enlarged.browser.test.ts > filled mx-multiline-text-field with a page's own ::after (#1347) should show the page's box and keep every part in place
+text-field/field-enlarged.browser.test.ts > outlined mx-multiline-text-field with a page's own ::before (#1347) should show the page's box and keep every part in place
+text-field/field-enlarged.browser.test.ts > outlined mx-multiline-text-field with a page's own ::after (#1347) should show the page's box and keep every part in place
+text-field/field-enlarged.browser.test.ts > filled mx-select with a page's own ::before (#1347) should show the page's box and keep every part in place
+text-field/field-enlarged.browser.test.ts > outlined mx-select with a page's own ::before (#1347) should show the page's box and keep every part in place
+text-field/field-enlarged.browser.test.ts > mx-select in a row aligned to the baseline (#1347) should start a filled container where the container of a filled mx-text-field starts
+text-field/field-enlarged.browser.test.ts > mx-select in a row aligned to the baseline (#1347) should start a outlined container 1px above where the container of a filled mx-text-field starts
+
+[lines-first-chromium: 2 failed, 518 passed, 2 skipped]
+text-field/field-enlarged.browser.test.ts > mx-select in a row aligned to the baseline (#1347) should start a filled container where the container of a filled mx-text-field starts
+text-field/field-enlarged.browser.test.ts > mx-select in a row aligned to the baseline (#1347) should start a outlined container 1px above where the container of a filled mx-text-field starts
+
+[no-band-line-chromium: 38 failed, 482 passed, 2 skipped]
+text-field/field-enlarged.browser.test.ts > fields with every text enlarged (#1347) filled mx-text-field should keep the raised label clear of the value at 100%
+text-field/field-enlarged.browser.test.ts > fields with every text enlarged (#1347) filled mx-text-field should keep the raised label clear of the value at 130%
+text-field/field-enlarged.browser.test.ts > fields with every text enlarged (#1347) filled mx-text-field should keep the raised label clear of the value at 200%
+text-field/field-enlarged.browser.test.ts > fields with every text enlarged (#1347) filled mx-text-field should be as high as its lines and its paddings at 100%
+text-field/field-enlarged.browser.test.ts > fields with every text enlarged (#1347) filled mx-text-field should be as high as its lines and its paddings at 130%
+text-field/field-enlarged.browser.test.ts > fields with every text enlarged (#1347) filled mx-text-field should be as high as its lines and its paddings at 200%
+text-field/field-enlarged.browser.test.ts > fields with every text enlarged (#1347) filled mx-text-field should have its icons and its label at rest in its middle at 200%, with a value
+text-field/field-enlarged.browser.test.ts > fields with every text enlarged (#1347) filled mx-text-field should have its icons and its label at rest in its middle at 200%, without a value
+text-field/field-enlarged.browser.test.ts > fields with every text enlarged (#1347) filled mx-text-field should have its parts in their middles at 200% with an input line height of 30px
+text-field/field-enlarged.browser.test.ts > fields with every text enlarged (#1347) filled mx-multiline-text-field should keep the raised label clear of the value at 100%
+text-field/field-enlarged.browser.test.ts > fields with every text enlarged (#1347) filled mx-multiline-text-field should keep the raised label clear of the value at 130%
+text-field/field-enlarged.browser.test.ts > fields with every text enlarged (#1347) filled mx-multiline-text-field should keep the raised label clear of the value at 200%
+text-field/field-enlarged.browser.test.ts > fields with every text enlarged (#1347) filled mx-multiline-text-field should be as high as its lines and its paddings at 100%
+text-field/field-enlarged.browser.test.ts > fields with every text enlarged (#1347) filled mx-multiline-text-field should be as high as its lines and its paddings at 130%
+text-field/field-enlarged.browser.test.ts > fields with every text enlarged (#1347) filled mx-multiline-text-field should be as high as its lines and its paddings at 200%
+text-field/field-enlarged.browser.test.ts > fields with every text enlarged (#1347) filled mx-multiline-text-field should have its icons and its label at rest in its middle at 200%, with a value
+text-field/field-enlarged.browser.test.ts > fields with every text enlarged (#1347) filled mx-multiline-text-field should have its icons and its label at rest in its middle at 200%, without a value
+text-field/field-enlarged.browser.test.ts > fields with every text enlarged (#1347) filled mx-multiline-text-field should have its parts in their middles at 200% with an input line height of 30px
+text-field/field-enlarged.browser.test.ts > fields with every text enlarged (#1347) filled mx-select should keep the raised label clear of the value at 100%
+text-field/field-enlarged.browser.test.ts > fields with every text enlarged (#1347) filled mx-select should keep the raised label clear of the value at 130%
+text-field/field-enlarged.browser.test.ts > fields with every text enlarged (#1347) filled mx-select should keep the raised label clear of the value at 200%
+text-field/field-enlarged.browser.test.ts > fields with every text enlarged (#1347) filled mx-select should be as high as its lines and its paddings at 100%
+text-field/field-enlarged.browser.test.ts > fields with every text enlarged (#1347) filled mx-select should be as high as its lines and its paddings at 130%
+text-field/field-enlarged.browser.test.ts > fields with every text enlarged (#1347) filled mx-select should be as high as its lines and its paddings at 200%
+text-field/field-enlarged.browser.test.ts > fields with every text enlarged (#1347) filled mx-select should have its icons and its label at rest in its middle at 200%, without a value
+text-field/field-enlarged.browser.test.ts > fields with every text enlarged (#1347) filled mx-select should have its parts in their middles at 200% with an input line height of 30px
+text-field/field-enlarged.browser.test.ts > fields with every text enlarged (#1347) should keep the raised label of a filled mx-text-field clear of the value at 200% with a container height of 40px
+text-field/field-enlarged.browser.test.ts > fields with every text enlarged (#1347) should keep the raised label of a filled mx-text-field clear of the value at 200% with a container height of 72px
+text-field/field-enlarged.browser.test.ts > fields with every text enlarged (#1347) should keep the raised label of a filled mx-text-field clear of the value at 200% with a height of 100px
+text-field/field-enlarged.browser.test.ts > fields with every text enlarged (#1347) should keep the raised label of a filled mx-multiline-text-field clear of the value at 200% with a container height of 40px
+text-field/field-enlarged.browser.test.ts > fields with every text enlarged (#1347) should keep the raised label of a filled mx-multiline-text-field clear of the value at 200% with a container height of 72px
+text-field/field-enlarged.browser.test.ts > fields with every text enlarged (#1347) should keep the raised label of a filled mx-multiline-text-field clear of the value at 200% with a height of 100px
+text-field/field-enlarged.browser.test.ts > fields with every text enlarged (#1347) should keep the raised label of a filled mx-select clear of the value at 200% with a container height of 40px
+text-field/field-enlarged.browser.test.ts > fields with every text enlarged (#1347) should keep the raised label of a filled mx-select clear of the value at 200% with a container height of 72px
+text-field/field-enlarged.browser.test.ts > fields with every text enlarged (#1347) should keep the raised label of a filled mx-select clear of the value at 200% with a height of 100px
+text-field/field-enlarged.browser.test.ts > fields with every text enlarged (#1347) should keep the icon of a filled mx-multiline-text-field beside its first line at 200%
+text-field/text-field.spec.browser.test.ts > mx-text-field filled container contract should render the container height
+text-field/text-field.spec.browser.test.ts > mx-multiline-text-field filled container contract should render the container height
+
+[no-icon-line-chromium: 16 failed, 504 passed, 2 skipped]
+text-field/field-enlarged.browser.test.ts > fields with every text enlarged (#1347) filled mx-text-field should have its icons and its label at rest in its middle at 200%, with a value
+text-field/field-enlarged.browser.test.ts > fields with every text enlarged (#1347) filled mx-text-field should have its icons and its label at rest in its middle at 200%, without a value
+text-field/field-enlarged.browser.test.ts > fields with every text enlarged (#1347) filled mx-text-field should have its parts in their middles at 200% with an input line height of 30px
+text-field/field-enlarged.browser.test.ts > fields with every text enlarged (#1347) outlined mx-text-field should have its icons and its label at rest in its middle at 200%, with a value
+text-field/field-enlarged.browser.test.ts > fields with every text enlarged (#1347) outlined mx-text-field should have its icons and its label at rest in its middle at 200%, without a value
+text-field/field-enlarged.browser.test.ts > fields with every text enlarged (#1347) outlined mx-text-field should have its parts in their middles at 200% with an input line height of 30px
+text-field/field-enlarged.browser.test.ts > fields with every text enlarged (#1347) filled mx-multiline-text-field should have its icons and its label at rest in its middle at 200%, with a value
+text-field/field-enlarged.browser.test.ts > fields with every text enlarged (#1347) filled mx-multiline-text-field should have its icons and its label at rest in its middle at 200%, without a value
+text-field/field-enlarged.browser.test.ts > fields with every text enlarged (#1347) filled mx-multiline-text-field should have its parts in their middles at 200% with an input line height of 30px
+text-field/field-enlarged.browser.test.ts > fields with every text enlarged (#1347) outlined mx-multiline-text-field should have its icons and its label at rest in its middle at 200%, with a value
+text-field/field-enlarged.browser.test.ts > fields with every text enlarged (#1347) outlined mx-multiline-text-field should have its icons and its label at rest in its middle at 200%, without a value
+text-field/field-enlarged.browser.test.ts > fields with every text enlarged (#1347) outlined mx-multiline-text-field should have its parts in their middles at 200% with an input line height of 30px
+text-field/field-enlarged.browser.test.ts > filled mx-text-field with content that is no icon (#1347) should start a leading box of 20px where an icon starts
+text-field/field-enlarged.browser.test.ts > outlined mx-text-field with content that is no icon (#1347) should start a leading box of 20px where an icon starts
+text-field/field-enlarged.browser.test.ts > filled mx-multiline-text-field with content that is no icon (#1347) should start a leading box of 20px where an icon starts
+text-field/field-enlarged.browser.test.ts > outlined mx-multiline-text-field with content that is no icon (#1347) should start a leading box of 20px where an icon starts
+
+[label-from-bottom-chromium: 56 failed, 464 passed, 2 skipped]
+text-field/field-enlarged.browser.test.ts > fields with every text enlarged (#1347) filled mx-text-field should keep the raised label clear of the value at 100%
+text-field/field-enlarged.browser.test.ts > fields with every text enlarged (#1347) filled mx-text-field should keep the raised label clear of the value at 130%
+text-field/field-enlarged.browser.test.ts > fields with every text enlarged (#1347) filled mx-text-field should keep the raised label clear of the value at 200%
+text-field/field-enlarged.browser.test.ts > fields with every text enlarged (#1347) filled mx-text-field should have the middle of the raised label in the middle of its line below the padding at 100%
+text-field/field-enlarged.browser.test.ts > fields with every text enlarged (#1347) filled mx-text-field should have the middle of the raised label in the middle of its line below the padding at 130%
+text-field/field-enlarged.browser.test.ts > fields with every text enlarged (#1347) filled mx-text-field should have the middle of the raised label in the middle of its line below the padding at 200%
+text-field/field-enlarged.browser.test.ts > fields with every text enlarged (#1347) filled mx-text-field should have its parts in their middles at 200% with an input line height of 30px
+text-field/field-enlarged.browser.test.ts > fields with every text enlarged (#1347) outlined mx-text-field should keep the raised label clear of the value at 200%
+text-field/field-enlarged.browser.test.ts > fields with every text enlarged (#1347) outlined mx-text-field should have the middle of the raised label on the top edge at 100%
+text-field/field-enlarged.browser.test.ts > fields with every text enlarged (#1347) outlined mx-text-field should have the middle of the raised label on the top edge at 130%
+text-field/field-enlarged.browser.test.ts > fields with every text enlarged (#1347) outlined mx-text-field should have the middle of the raised label on the top edge at 200%
+text-field/field-enlarged.browser.test.ts > fields with every text enlarged (#1347) outlined mx-text-field should have its parts in their middles at 200% with an input line height of 30px
+text-field/field-enlarged.browser.test.ts > fields with every text enlarged (#1347) filled mx-multiline-text-field should keep the raised label clear of the value at 100%
+text-field/field-enlarged.browser.test.ts > fields with every text enlarged (#1347) filled mx-multiline-text-field should keep the raised label clear of the value at 130%
+text-field/field-enlarged.browser.test.ts > fields with every text enlarged (#1347) filled mx-multiline-text-field should keep the raised label clear of the value at 200%
+text-field/field-enlarged.browser.test.ts > fields with every text enlarged (#1347) filled mx-multiline-text-field should have the middle of the raised label in the middle of its line below the padding at 100%
+text-field/field-enlarged.browser.test.ts > fields with every text enlarged (#1347) filled mx-multiline-text-field should have the middle of the raised label in the middle of its line below the padding at 130%
+text-field/field-enlarged.browser.test.ts > fields with every text enlarged (#1347) filled mx-multiline-text-field should have the middle of the raised label in the middle of its line below the padding at 200%
+text-field/field-enlarged.browser.test.ts > fields with every text enlarged (#1347) filled mx-multiline-text-field should have its parts in their middles at 200% with an input line height of 30px
+text-field/field-enlarged.browser.test.ts > fields with every text enlarged (#1347) outlined mx-multiline-text-field should keep the raised label clear of the value at 200%
+text-field/field-enlarged.browser.test.ts > fields with every text enlarged (#1347) outlined mx-multiline-text-field should have the middle of the raised label on the top edge at 100%
+text-field/field-enlarged.browser.test.ts > fields with every text enlarged (#1347) outlined mx-multiline-text-field should have the middle of the raised label on the top edge at 130%
+text-field/field-enlarged.browser.test.ts > fields with every text enlarged (#1347) outlined mx-multiline-text-field should have the middle of the raised label on the top edge at 200%
+text-field/field-enlarged.browser.test.ts > fields with every text enlarged (#1347) outlined mx-multiline-text-field should have its parts in their middles at 200% with an input line height of 30px
+text-field/field-enlarged.browser.test.ts > fields with every text enlarged (#1347) filled mx-select should keep the raised label clear of the value at 100%
+text-field/field-enlarged.browser.test.ts > fields with every text enlarged (#1347) filled mx-select should keep the raised label clear of the value at 130%
+text-field/field-enlarged.browser.test.ts > fields with every text enlarged (#1347) filled mx-select should keep the raised label clear of the value at 200%
+text-field/field-enlarged.browser.test.ts > fields with every text enlarged (#1347) filled mx-select should have the middle of the raised label in the middle of its line below the padding at 100%
+text-field/field-enlarged.browser.test.ts > fields with every text enlarged (#1347) filled mx-select should have the middle of the raised label in the middle of its line below the padding at 130%
+text-field/field-enlarged.browser.test.ts > fields with every text enlarged (#1347) filled mx-select should have the middle of the raised label in the middle of its line below the padding at 200%
+text-field/field-enlarged.browser.test.ts > fields with every text enlarged (#1347) filled mx-select should have its parts in their middles at 200% with an input line height of 30px
+text-field/field-enlarged.browser.test.ts > fields with every text enlarged (#1347) outlined mx-select should keep the raised label clear of the value at 200%
+text-field/field-enlarged.browser.test.ts > fields with every text enlarged (#1347) outlined mx-select should have the middle of the raised label on the top edge at 100%
+text-field/field-enlarged.browser.test.ts > fields with every text enlarged (#1347) outlined mx-select should have the middle of the raised label on the top edge at 130%
+text-field/field-enlarged.browser.test.ts > fields with every text enlarged (#1347) outlined mx-select should have the middle of the raised label on the top edge at 200%
+text-field/field-enlarged.browser.test.ts > fields with every text enlarged (#1347) outlined mx-select should have its parts in their middles at 200% with an input line height of 30px
+text-field/field-enlarged.browser.test.ts > fields with every text enlarged (#1347) should keep the raised label of a filled mx-text-field clear of the value at 200% with a container height of 40px
+text-field/field-enlarged.browser.test.ts > fields with every text enlarged (#1347) should keep the raised label of a filled mx-text-field clear of the value at 200% with a container height of 72px
+text-field/field-enlarged.browser.test.ts > fields with every text enlarged (#1347) should keep the raised label of a filled mx-text-field clear of the value at 200% with a height of 100px
+text-field/field-enlarged.browser.test.ts > fields with every text enlarged (#1347) should keep the raised label of a filled mx-multiline-text-field clear of the value at 200% with a container height of 40px
+text-field/field-enlarged.browser.test.ts > fields with every text enlarged (#1347) should keep the raised label of a filled mx-multiline-text-field clear of the value at 200% with a container height of 72px
+text-field/field-enlarged.browser.test.ts > fields with every text enlarged (#1347) should keep the raised label of a filled mx-multiline-text-field clear of the value at 200% with a height of 100px
+text-field/field-enlarged.browser.test.ts > fields with every text enlarged (#1347) should keep the raised label of a filled mx-select clear of the value at 200% with a container height of 40px
+text-field/field-enlarged.browser.test.ts > fields with every text enlarged (#1347) should keep the raised label of a filled mx-select clear of the value at 200% with a container height of 72px
+text-field/field-enlarged.browser.test.ts > fields with every text enlarged (#1347) should keep the raised label of a filled mx-select clear of the value at 200% with a height of 100px
+text-field/field-enlarged.browser.test.ts > fields with every text enlarged (#1347) should grow an outlined mx-text-field of 40px by its line alone at 200%
+text-field/field-enlarged.browser.test.ts > fields with every text enlarged (#1347) should grow an outlined mx-multiline-text-field of 40px by its line alone at 200%
+text-field/field-enlarged.browser.test.ts > fields with every text enlarged (#1347) should grow an outlined mx-select of 40px by its line alone at 200%
+text-field/field-enlarged.browser.test.ts > filled mx-text-field with a label higher than its line (#1347) should have the middle of the raised label in the middle of its band
+text-field/field-enlarged.browser.test.ts > outlined mx-text-field with a label higher than its line (#1347) should have the middle of the raised label on the top edge
+text-field/field-enlarged.browser.test.ts > filled mx-multiline-text-field with a label higher than its line (#1347) should have the middle of the raised label in the middle of its band
+text-field/field-enlarged.browser.test.ts > outlined mx-multiline-text-field with a label higher than its line (#1347) should have the middle of the raised label on the top edge
+text-field/field-enlarged.browser.test.ts > filled mx-select with a label higher than its line (#1347) should have the middle of the raised label in the middle of its band
+text-field/field-enlarged.browser.test.ts > outlined mx-select with a label higher than its line (#1347) should have the middle of the raised label on the top edge
+text-field/text-field.spec.browser.test.ts > mx-text-field filled populated label position contract should centre the populated label in its line below the top padding
+text-field/text-field.spec.browser.test.ts > mx-multiline-text-field filled populated label position contract should centre the populated label in its line below the top padding
+
+[label-line-24-chromium: 6 failed, 514 passed, 2 skipped]
+text-field/field-enlarged.browser.test.ts > fields with every text enlarged (#1347) filled mx-text-field should have its parts in their middles at 200% with an input line height of 30px
+text-field/field-enlarged.browser.test.ts > fields with every text enlarged (#1347) outlined mx-text-field should have its parts in their middles at 200% with an input line height of 30px
+text-field/field-enlarged.browser.test.ts > fields with every text enlarged (#1347) filled mx-multiline-text-field should have its parts in their middles at 200% with an input line height of 30px
+text-field/field-enlarged.browser.test.ts > fields with every text enlarged (#1347) outlined mx-multiline-text-field should have its parts in their middles at 200% with an input line height of 30px
+text-field/field-enlarged.browser.test.ts > fields with every text enlarged (#1347) filled mx-select should have its parts in their middles at 200% with an input line height of 30px
+text-field/field-enlarged.browser.test.ts > fields with every text enlarged (#1347) outlined mx-select should have its parts in their middles at 200% with an input line height of 30px
+
+[label-line-20-chromium: 20 failed, 500 passed, 2 skipped]
+text-field/field-enlarged.browser.test.ts > fields with every text enlarged (#1347) filled mx-text-field should have its icons and its label at rest in its middle at 200%, without a value
+text-field/field-enlarged.browser.test.ts > fields with every text enlarged (#1347) filled mx-text-field should have its parts in their middles at 200% with an input line height of 30px
+text-field/field-enlarged.browser.test.ts > fields with every text enlarged (#1347) outlined mx-text-field should have its icons and its label at rest in its middle at 200%, without a value
+text-field/field-enlarged.browser.test.ts > fields with every text enlarged (#1347) outlined mx-text-field should have its parts in their middles at 200% with an input line height of 30px
+text-field/field-enlarged.browser.test.ts > fields with every text enlarged (#1347) filled mx-multiline-text-field should have its icons and its label at rest in its middle at 200%, without a value
+text-field/field-enlarged.browser.test.ts > fields with every text enlarged (#1347) filled mx-multiline-text-field should have its parts in their middles at 200% with an input line height of 30px
+text-field/field-enlarged.browser.test.ts > fields with every text enlarged (#1347) outlined mx-multiline-text-field should have its icons and its label at rest in its middle at 200%, without a value
+text-field/field-enlarged.browser.test.ts > fields with every text enlarged (#1347) outlined mx-multiline-text-field should have its parts in their middles at 200% with an input line height of 30px
+text-field/field-enlarged.browser.test.ts > fields with every text enlarged (#1347) filled mx-select should have its icons and its label at rest in its middle at 200%, without a value
+text-field/field-enlarged.browser.test.ts > fields with every text enlarged (#1347) filled mx-select should have its parts in their middles at 200% with an input line height of 30px
+text-field/field-enlarged.browser.test.ts > fields with every text enlarged (#1347) outlined mx-select should have its icons and its label at rest in its middle at 200%, without a value
+text-field/field-enlarged.browser.test.ts > fields with every text enlarged (#1347) outlined mx-select should have its parts in their middles at 200% with an input line height of 30px
+text-field/text-field.spec.browser.test.ts > text field typography contract should set the mx-text-field filled label in its typeface
+text-field/text-field.spec.browser.test.ts > text field typography contract should set the mx-multiline-text-field filled label in its typeface
+text-field/text-field.spec.browser.test.ts > text field typography contract should set the mx-text-field outlined label in its typeface
+text-field/text-field.spec.browser.test.ts > text field typography contract should set the mx-multiline-text-field outlined label in its typeface
+text-field/text-field.spec.browser.test.ts > text field typography contract should give the mx-text-field filled label the line height of Material's label
+text-field/text-field.spec.browser.test.ts > text field typography contract should give the mx-multiline-text-field filled label the line height of Material's label
+text-field/text-field.spec.browser.test.ts > text field typography contract should give the mx-text-field outlined label the line height of Material's label
+text-field/text-field.spec.browser.test.ts > text field typography contract should give the mx-multiline-text-field outlined label the line height of Material's label
+
+[host-pseudo-firefox: 12 failed, 416 passed, 94 skipped]
+text-field/field-enlarged.browser.test.ts > filled mx-text-field with a page's own ::before (#1347) should show the page's box and keep every part in place
+text-field/field-enlarged.browser.test.ts > filled mx-text-field with a page's own ::after (#1347) should show the page's box and keep every part in place
+text-field/field-enlarged.browser.test.ts > outlined mx-text-field with a page's own ::before (#1347) should show the page's box and keep every part in place
+text-field/field-enlarged.browser.test.ts > outlined mx-text-field with a page's own ::after (#1347) should show the page's box and keep every part in place
+text-field/field-enlarged.browser.test.ts > filled mx-multiline-text-field with a page's own ::before (#1347) should show the page's box and keep every part in place
+text-field/field-enlarged.browser.test.ts > filled mx-multiline-text-field with a page's own ::after (#1347) should show the page's box and keep every part in place
+text-field/field-enlarged.browser.test.ts > outlined mx-multiline-text-field with a page's own ::before (#1347) should show the page's box and keep every part in place
+text-field/field-enlarged.browser.test.ts > outlined mx-multiline-text-field with a page's own ::after (#1347) should show the page's box and keep every part in place
+text-field/field-enlarged.browser.test.ts > filled mx-select with a page's own ::before (#1347) should show the page's box and keep every part in place
+text-field/field-enlarged.browser.test.ts > outlined mx-select with a page's own ::before (#1347) should show the page's box and keep every part in place
+text-field/field-enlarged.browser.test.ts > mx-select in a row aligned to the baseline (#1347) should start a filled container where the container of a filled mx-text-field starts
+text-field/field-enlarged.browser.test.ts > mx-select in a row aligned to the baseline (#1347) should start a outlined container 1px above where the container of a filled mx-text-field starts
+
+[lines-first-firefox: 2 failed, 426 passed, 94 skipped]
+text-field/field-enlarged.browser.test.ts > mx-select in a row aligned to the baseline (#1347) should start a filled container where the container of a filled mx-text-field starts
+text-field/field-enlarged.browser.test.ts > mx-select in a row aligned to the baseline (#1347) should start a outlined container 1px above where the container of a filled mx-text-field starts
+
+[no-band-line-firefox: 2 failed, 426 passed, 94 skipped]
+text-field/text-field.spec.browser.test.ts > mx-text-field filled container contract should render the container height
+text-field/text-field.spec.browser.test.ts > mx-multiline-text-field filled container contract should render the container height
+
+[no-icon-line-firefox: 4 failed, 424 passed, 94 skipped]
+text-field/field-enlarged.browser.test.ts > filled mx-text-field with content that is no icon (#1347) should start a leading box of 20px where an icon starts
+text-field/field-enlarged.browser.test.ts > outlined mx-text-field with content that is no icon (#1347) should start a leading box of 20px where an icon starts
+text-field/field-enlarged.browser.test.ts > filled mx-multiline-text-field with content that is no icon (#1347) should start a leading box of 20px where an icon starts
+text-field/field-enlarged.browser.test.ts > outlined mx-multiline-text-field with content that is no icon (#1347) should start a leading box of 20px where an icon starts
+
+[label-from-bottom-firefox: 8 failed, 420 passed, 94 skipped]
+text-field/field-enlarged.browser.test.ts > filled mx-text-field with a label higher than its line (#1347) should have the middle of the raised label in the middle of its band
+text-field/field-enlarged.browser.test.ts > outlined mx-text-field with a label higher than its line (#1347) should have the middle of the raised label on the top edge
+text-field/field-enlarged.browser.test.ts > filled mx-multiline-text-field with a label higher than its line (#1347) should have the middle of the raised label in the middle of its band
+text-field/field-enlarged.browser.test.ts > outlined mx-multiline-text-field with a label higher than its line (#1347) should have the middle of the raised label on the top edge
+text-field/field-enlarged.browser.test.ts > filled mx-select with a label higher than its line (#1347) should have the middle of the raised label in the middle of its band
+text-field/field-enlarged.browser.test.ts > outlined mx-select with a label higher than its line (#1347) should have the middle of the raised label on the top edge
+text-field/text-field.spec.browser.test.ts > mx-text-field filled populated label position contract should centre the populated label in its line below the top padding
+text-field/text-field.spec.browser.test.ts > mx-multiline-text-field filled populated label position contract should centre the populated label in its line below the top padding
+
+[label-line-20-firefox: 8 failed, 386 passed, 0 skipped]
+text-field/text-field.spec.browser.test.ts > text field typography contract should set the mx-text-field filled label in its typeface
+text-field/text-field.spec.browser.test.ts > text field typography contract should set the mx-multiline-text-field filled label in its typeface
+text-field/text-field.spec.browser.test.ts > text field typography contract should set the mx-text-field outlined label in its typeface
+text-field/text-field.spec.browser.test.ts > text field typography contract should set the mx-multiline-text-field outlined label in its typeface
+text-field/text-field.spec.browser.test.ts > text field typography contract should give the mx-text-field filled label the line height of Material's label
+text-field/text-field.spec.browser.test.ts > text field typography contract should give the mx-multiline-text-field filled label the line height of Material's label
+text-field/text-field.spec.browser.test.ts > text field typography contract should give the mx-text-field outlined label the line height of Material's label
+text-field/text-field.spec.browser.test.ts > text field typography contract should give the mx-multiline-text-field outlined label the line height of Material's label
+
+[host-pseudo-webkit: 12 failed, 416 passed, 94 skipped]
+text-field/field-enlarged.browser.test.ts > filled mx-text-field with a page's own ::before (#1347) should show the page's box and keep every part in place
+text-field/field-enlarged.browser.test.ts > filled mx-text-field with a page's own ::after (#1347) should show the page's box and keep every part in place
+text-field/field-enlarged.browser.test.ts > outlined mx-text-field with a page's own ::before (#1347) should show the page's box and keep every part in place
+text-field/field-enlarged.browser.test.ts > outlined mx-text-field with a page's own ::after (#1347) should show the page's box and keep every part in place
+text-field/field-enlarged.browser.test.ts > filled mx-multiline-text-field with a page's own ::before (#1347) should show the page's box and keep every part in place
+text-field/field-enlarged.browser.test.ts > filled mx-multiline-text-field with a page's own ::after (#1347) should show the page's box and keep every part in place
+text-field/field-enlarged.browser.test.ts > outlined mx-multiline-text-field with a page's own ::before (#1347) should show the page's box and keep every part in place
+text-field/field-enlarged.browser.test.ts > outlined mx-multiline-text-field with a page's own ::after (#1347) should show the page's box and keep every part in place
+text-field/field-enlarged.browser.test.ts > filled mx-select with a page's own ::before (#1347) should show the page's box and keep every part in place
+text-field/field-enlarged.browser.test.ts > outlined mx-select with a page's own ::before (#1347) should show the page's box and keep every part in place
+text-field/field-enlarged.browser.test.ts > mx-select in a row aligned to the baseline (#1347) should start a filled container where the container of a filled mx-text-field starts
+text-field/field-enlarged.browser.test.ts > mx-select in a row aligned to the baseline (#1347) should start a outlined container 1px above where the container of a filled mx-text-field starts
+
+[lines-first-webkit: 2 failed, 426 passed, 94 skipped]
+text-field/field-enlarged.browser.test.ts > mx-select in a row aligned to the baseline (#1347) should start a filled container where the container of a filled mx-text-field starts
+text-field/field-enlarged.browser.test.ts > mx-select in a row aligned to the baseline (#1347) should start a outlined container 1px above where the container of a filled mx-text-field starts
+
+[no-band-line-webkit: 2 failed, 426 passed, 94 skipped]
+text-field/text-field.spec.browser.test.ts > mx-text-field filled container contract should render the container height
+text-field/text-field.spec.browser.test.ts > mx-multiline-text-field filled container contract should render the container height
+
+[no-icon-line-webkit: 4 failed, 424 passed, 94 skipped]
+text-field/field-enlarged.browser.test.ts > filled mx-text-field with content that is no icon (#1347) should start a leading box of 20px where an icon starts
+text-field/field-enlarged.browser.test.ts > outlined mx-text-field with content that is no icon (#1347) should start a leading box of 20px where an icon starts
+text-field/field-enlarged.browser.test.ts > filled mx-multiline-text-field with content that is no icon (#1347) should start a leading box of 20px where an icon starts
+text-field/field-enlarged.browser.test.ts > outlined mx-multiline-text-field with content that is no icon (#1347) should start a leading box of 20px where an icon starts
+
+[label-from-bottom-webkit: 8 failed, 420 passed, 94 skipped]
+text-field/field-enlarged.browser.test.ts > filled mx-text-field with a label higher than its line (#1347) should have the middle of the raised label in the middle of its band
+text-field/field-enlarged.browser.test.ts > outlined mx-text-field with a label higher than its line (#1347) should have the middle of the raised label on the top edge
+text-field/field-enlarged.browser.test.ts > filled mx-multiline-text-field with a label higher than its line (#1347) should have the middle of the raised label in the middle of its band
+text-field/field-enlarged.browser.test.ts > outlined mx-multiline-text-field with a label higher than its line (#1347) should have the middle of the raised label on the top edge
+text-field/field-enlarged.browser.test.ts > filled mx-select with a label higher than its line (#1347) should have the middle of the raised label in the middle of its band
+text-field/field-enlarged.browser.test.ts > outlined mx-select with a label higher than its line (#1347) should have the middle of the raised label on the top edge
+text-field/text-field.spec.browser.test.ts > mx-text-field filled populated label position contract should centre the populated label in its line below the top padding
+text-field/text-field.spec.browser.test.ts > mx-multiline-text-field filled populated label position contract should centre the populated label in its line below the top padding
+
+[label-line-20-webkit: 8 failed, 386 passed, 0 skipped]
+text-field/text-field.spec.browser.test.ts > text field typography contract should set the mx-text-field filled label in its typeface
+text-field/text-field.spec.browser.test.ts > text field typography contract should set the mx-multiline-text-field filled label in its typeface
+text-field/text-field.spec.browser.test.ts > text field typography contract should set the mx-text-field outlined label in its typeface
+text-field/text-field.spec.browser.test.ts > text field typography contract should set the mx-multiline-text-field outlined label in its typeface
+text-field/text-field.spec.browser.test.ts > text field typography contract should give the mx-text-field filled label the line height of Material's label
+text-field/text-field.spec.browser.test.ts > text field typography contract should give the mx-multiline-text-field filled label the line height of Material's label
+text-field/text-field.spec.browser.test.ts > text field typography contract should give the mx-text-field outlined label the line height of Material's label
+text-field/text-field.spec.browser.test.ts > text field typography contract should give the mx-multiline-text-field outlined label the line height of Material's label
