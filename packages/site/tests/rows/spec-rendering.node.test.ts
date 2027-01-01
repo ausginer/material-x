@@ -502,6 +502,42 @@ describe('SP5: attribution', () => {
   });
 });
 
+describe('#1346: bold text', () => {
+  /** The texts under `node` that aren't in code. */
+  function proseOf(node: Element): string[] {
+    return node.childNodes.flatMap((child) => {
+      if ('value' in child) {
+        return [child.value];
+      }
+
+      return 'tagName' in child && child.tagName !== 'code'
+        ? proseOf(child)
+        : [];
+    });
+  }
+
+  it('should show no bold mark of the copy as text', () => {
+    expect(
+      PAGES.flatMap(({ address }) =>
+        proseOf(documentOf(address))
+          .filter((text) => text.includes('**'))
+          .map((text) => `${address}: ${text}`),
+      ),
+    ).toEqual([]);
+  });
+
+  it('should draw the title of the emphasized type scale’s table in bold', () => {
+    expect(
+      findAll(
+        documentOf('styles/typography'),
+        (element) =>
+          element.tagName === 'strong' &&
+          textOf(element) === 'Type scale - Emphasized',
+      ).length,
+    ).toBe(1);
+  });
+});
+
 /** An element's children that are elements. */
 function childElements(element: Element): Element[] {
   return element.childNodes.filter(

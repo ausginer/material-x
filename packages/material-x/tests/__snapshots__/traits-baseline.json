@@ -1,162 +1,5 @@
 [
   {
-    "tag": "mx-assist-chip",
-    "className": "AssistChip",
-    "observedAttributes": [
-      "elevated",
-      "disabled",
-      "hidden"
-    ],
-    "reflection": [
-      {
-        "name": "elevated",
-        "property": {
-          "1": "",
-          "true": "",
-          "false": null,
-          "\"x\"": "",
-          "null": null
-        },
-        "attribute": {
-          "null": false,
-          "\"\"": true,
-          "\"x\"": true,
-          "\"1\"": true
-        }
-      },
-      {
-        "name": "disabled",
-        "property": {
-          "1": "",
-          "true": "",
-          "false": null,
-          "\"x\"": "",
-          "null": null
-        },
-        "attribute": {
-          "null": false,
-          "\"\"": true,
-          "\"x\"": true,
-          "\"1\"": true
-        }
-      },
-      {
-        "name": "hidden",
-        "property": {
-          "1": "",
-          "true": "",
-          "false": null,
-          "\"x\"": "",
-          "null": null
-        },
-        "attribute": {
-          "null": false,
-          "\"\"": true,
-          "\"x\"": true,
-          "\"1\"": true
-        }
-      }
-    ],
-    "instanceOf": {
-      "Checkable": false,
-      "Disableable": true,
-      "Linkable": false,
-      "Nameable": false,
-      "Selectable": false,
-      "Typeable": false,
-      "Valuable": false,
-      "ButtonLike": false,
-      "IconButtonLike": false,
-      "FABLike": false,
-      "FABMenuLike": false,
-      "KeepOpen": false,
-      "SelectLike": false,
-      "ScrollFieldLike": false,
-      "SliderLike": false,
-      "SplitButtonLike": false,
-      "ButtonGroupLike": false,
-      "CardLike": false,
-      "CarouselLike": false,
-      "BadgeLike": false,
-      "Indeterminable": false,
-      "DividerLike": false,
-      "LoadingIndicatorLike": false,
-      "ProgressIndicatorLike": false,
-      "TextFieldLike": false,
-      "NavigationBarLike": false,
-      "NavigationRailLike": false,
-      "SearchViewLike": false,
-      "BottomSheetLike": false,
-      "DatePickerLike": false,
-      "SideSheetLike": false,
-      "DialogLike": false,
-      "RichTooltipLike": false,
-      "ChipLike": true,
-      "InputChipLike": false,
-      "SnackbarLike": false,
-      "TabsLike": false,
-      "FocusForwarding": true
-    },
-    "statics": [
-      {
-        "key": "length",
-        "value": 0
-      },
-      {
-        "key": "name",
-        "value": "AssistChip"
-      },
-      {
-        "key": "observedAttributes"
-      },
-      {
-        "key": "prototype"
-      }
-    ],
-    "prototype": [
-      {
-        "constructor": "AssistChip",
-        "keys": [
-          {
-            "key": "constructor",
-            "kind": "function",
-            "enumerable": false
-          },
-          {
-            "key": "disabled",
-            "kind": "get+set",
-            "enumerable": false
-          },
-          {
-            "key": "elevated",
-            "kind": "get+set",
-            "enumerable": false
-          },
-          {
-            "key": "focus",
-            "kind": "function",
-            "enumerable": false
-          },
-          {
-            "key": "symbol:ChipLike",
-            "kind": "value",
-            "enumerable": false
-          },
-          {
-            "key": "symbol:Disableable",
-            "kind": "value",
-            "enumerable": false
-          },
-          {
-            "key": "symbol:FocusForwarding",
-            "kind": "value",
-            "enumerable": false
-          }
-        ]
-      }
-    ]
-  },
-  {
     "tag": "mx-badge",
     "className": "Badge",
     "observedAttributes": [
@@ -214,7 +57,7 @@
       "SideSheetLike": false,
       "DialogLike": false,
       "RichTooltipLike": false,
-      "ChipLike": false,
+      "FilterChipLike": false,
       "InputChipLike": false,
       "SnackbarLike": false,
       "TabsLike": false,
@@ -334,7 +177,7 @@
       "SideSheetLike": false,
       "DialogLike": false,
       "RichTooltipLike": false,
-      "ChipLike": false,
+      "FilterChipLike": false,
       "InputChipLike": false,
       "SnackbarLike": false,
       "TabsLike": false,
@@ -579,7 +422,7 @@
       "SideSheetLike": false,
       "DialogLike": false,
       "RichTooltipLike": false,
-      "ChipLike": false,
+      "FilterChipLike": false,
       "InputChipLike": false,
       "SnackbarLike": false,
       "TabsLike": false,
@@ -736,7 +579,7 @@
       "SideSheetLike": false,
       "DialogLike": false,
       "RichTooltipLike": false,
-      "ChipLike": false,
+      "FilterChipLike": false,
       "InputChipLike": false,
       "SnackbarLike": false,
       "TabsLike": false,
@@ -907,7 +750,7 @@
       "SideSheetLike": false,
       "DialogLike": false,
       "RichTooltipLike": false,
-      "ChipLike": false,
+      "FilterChipLike": false,
       "InputChipLike": false,
       "SnackbarLike": false,
       "TabsLike": false,
@@ -1045,7 +888,7 @@
       "SideSheetLike": false,
       "DialogLike": false,
       "RichTooltipLike": false,
-      "ChipLike": false,
+      "FilterChipLike": false,
       "InputChipLike": false,
       "SnackbarLike": false,
       "TabsLike": false,
@@ -1165,7 +1008,7 @@
       "SideSheetLike": false,
       "DialogLike": false,
       "RichTooltipLike": false,
-      "ChipLike": false,
+      "FilterChipLike": false,
       "InputChipLike": false,
       "SnackbarLike": false,
       "TabsLike": false,
@@ -1290,7 +1133,7 @@
       "SideSheetLike": false,
       "DialogLike": false,
       "RichTooltipLike": false,
-      "ChipLike": false,
+      "FilterChipLike": false,
       "InputChipLike": false,
       "SnackbarLike": false,
       "TabsLike": false,
@@ -1393,7 +1236,7 @@
       "SideSheetLike": false,
       "DialogLike": false,
       "RichTooltipLike": false,
-      "ChipLike": false,
+      "FilterChipLike": false,
       "InputChipLike": false,
       "SnackbarLike": false,
       "TabsLike": false,
@@ -1537,7 +1380,7 @@
       "SideSheetLike": false,
       "DialogLike": false,
       "RichTooltipLike": false,
-      "ChipLike": false,
+      "FilterChipLike": false,
       "InputChipLike": false,
       "SnackbarLike": false,
       "TabsLike": false,
@@ -1757,7 +1600,7 @@
       "SideSheetLike": false,
       "DialogLike": false,
       "RichTooltipLike": false,
-      "ChipLike": false,
+      "FilterChipLike": false,
       "InputChipLike": false,
       "SnackbarLike": false,
       "TabsLike": false,
@@ -1940,7 +1783,7 @@
       "SideSheetLike": false,
       "DialogLike": false,
       "RichTooltipLike": false,
-      "ChipLike": false,
+      "FilterChipLike": false,
       "InputChipLike": false,
       "SnackbarLike": false,
       "TabsLike": false,
@@ -2064,7 +1907,7 @@
       "SideSheetLike": false,
       "DialogLike": false,
       "RichTooltipLike": false,
-      "ChipLike": false,
+      "FilterChipLike": false,
       "InputChipLike": false,
       "SnackbarLike": false,
       "TabsLike": false,
@@ -2245,7 +2088,7 @@
       "SideSheetLike": false,
       "DialogLike": false,
       "RichTooltipLike": false,
-      "ChipLike": false,
+      "FilterChipLike": false,
       "InputChipLike": false,
       "SnackbarLike": false,
       "TabsLike": false,
@@ -2418,7 +2261,7 @@
       "SideSheetLike": false,
       "DialogLike": true,
       "RichTooltipLike": false,
-      "ChipLike": false,
+      "FilterChipLike": false,
       "InputChipLike": false,
       "SnackbarLike": false,
       "TabsLike": false,
@@ -2573,7 +2416,7 @@
       "SideSheetLike": false,
       "DialogLike": false,
       "RichTooltipLike": false,
-      "ChipLike": false,
+      "FilterChipLike": false,
       "InputChipLike": false,
       "SnackbarLike": false,
       "TabsLike": false,
@@ -2698,7 +2541,7 @@
       "SideSheetLike": false,
       "DialogLike": false,
       "RichTooltipLike": false,
-      "ChipLike": false,
+      "FilterChipLike": false,
       "InputChipLike": false,
       "SnackbarLike": false,
       "TabsLike": false,
@@ -2889,7 +2732,7 @@
       "SideSheetLike": false,
       "DialogLike": false,
       "RichTooltipLike": false,
-      "ChipLike": false,
+      "FilterChipLike": false,
       "InputChipLike": false,
       "SnackbarLike": false,
       "TabsLike": false,
@@ -3066,7 +2909,7 @@
       "SideSheetLike": false,
       "DialogLike": false,
       "RichTooltipLike": false,
-      "ChipLike": false,
+      "FilterChipLike": false,
       "InputChipLike": false,
       "SnackbarLike": false,
       "TabsLike": false,
@@ -3179,7 +3022,7 @@
       "SideSheetLike": false,
       "DialogLike": false,
       "RichTooltipLike": false,
-      "ChipLike": false,
+      "FilterChipLike": false,
       "InputChipLike": false,
       "SnackbarLike": false,
       "TabsLike": false,
@@ -3343,7 +3186,7 @@
       "SideSheetLike": false,
       "DialogLike": false,
       "RichTooltipLike": false,
-      "ChipLike": true,
+      "FilterChipLike": true,
       "InputChipLike": false,
       "SnackbarLike": false,
       "TabsLike": false,
@@ -3395,12 +3238,12 @@
             "enumerable": false
           },
           {
-            "key": "symbol:ChipLike",
+            "key": "symbol:Disableable",
             "kind": "value",
             "enumerable": false
           },
           {
-            "key": "symbol:Disableable",
+            "key": "symbol:FilterChipLike",
             "kind": "value",
             "enumerable": false
           },
@@ -3493,7 +3336,7 @@
       "SideSheetLike": false,
       "DialogLike": false,
       "RichTooltipLike": false,
-      "ChipLike": false,
+      "FilterChipLike": false,
       "InputChipLike": false,
       "SnackbarLike": false,
       "TabsLike": false,
@@ -3597,7 +3440,7 @@
       "SideSheetLike": false,
       "DialogLike": false,
       "RichTooltipLike": false,
-      "ChipLike": false,
+      "FilterChipLike": false,
       "InputChipLike": false,
       "SnackbarLike": false,
       "TabsLike": false,
@@ -3789,7 +3632,7 @@
       "SideSheetLike": false,
       "DialogLike": false,
       "RichTooltipLike": false,
-      "ChipLike": false,
+      "FilterChipLike": false,
       "InputChipLike": false,
       "SnackbarLike": false,
       "TabsLike": false,
@@ -3997,7 +3840,7 @@
       "SideSheetLike": false,
       "DialogLike": false,
       "RichTooltipLike": false,
-      "ChipLike": false,
+      "FilterChipLike": false,
       "InputChipLike": true,
       "SnackbarLike": false,
       "TabsLike": false,
@@ -4159,7 +4002,7 @@
       "SideSheetLike": false,
       "DialogLike": false,
       "RichTooltipLike": false,
-      "ChipLike": false,
+      "FilterChipLike": false,
       "InputChipLike": false,
       "SnackbarLike": false,
       "TabsLike": false,
@@ -4374,7 +4217,7 @@
       "SideSheetLike": false,
       "DialogLike": false,
       "RichTooltipLike": false,
-      "ChipLike": false,
+      "FilterChipLike": false,
       "InputChipLike": false,
       "SnackbarLike": false,
       "TabsLike": false,
@@ -4556,7 +4399,7 @@
       "SideSheetLike": false,
       "DialogLike": false,
       "RichTooltipLike": false,
-      "ChipLike": false,
+      "FilterChipLike": false,
       "InputChipLike": false,
       "SnackbarLike": false,
       "TabsLike": false,
@@ -4759,7 +4602,7 @@
       "SideSheetLike": false,
       "DialogLike": false,
       "RichTooltipLike": false,
-      "ChipLike": false,
+      "FilterChipLike": false,
       "InputChipLike": false,
       "SnackbarLike": false,
       "TabsLike": false,
@@ -5038,7 +4881,7 @@
       "SideSheetLike": false,
       "DialogLike": false,
       "RichTooltipLike": false,
-      "ChipLike": false,
+      "FilterChipLike": false,
       "InputChipLike": false,
       "SnackbarLike": false,
       "TabsLike": false,
@@ -5274,7 +5117,7 @@
       "SideSheetLike": false,
       "DialogLike": false,
       "RichTooltipLike": false,
-      "ChipLike": false,
+      "FilterChipLike": false,
       "InputChipLike": false,
       "SnackbarLike": false,
       "TabsLike": false,
@@ -5419,7 +5262,7 @@
       "SideSheetLike": false,
       "DialogLike": false,
       "RichTooltipLike": false,
-      "ChipLike": false,
+      "FilterChipLike": false,
       "InputChipLike": false,
       "SnackbarLike": false,
       "TabsLike": true,
@@ -5508,7 +5351,7 @@
       "SideSheetLike": false,
       "DialogLike": false,
       "RichTooltipLike": false,
-      "ChipLike": false,
+      "FilterChipLike": false,
       "InputChipLike": false,
       "SnackbarLike": false,
       "TabsLike": false,
@@ -5615,7 +5458,7 @@
       "SideSheetLike": false,
       "DialogLike": false,
       "RichTooltipLike": false,
-      "ChipLike": false,
+      "FilterChipLike": false,
       "InputChipLike": false,
       "SnackbarLike": false,
       "TabsLike": false,
@@ -5709,7 +5552,7 @@
       "SideSheetLike": false,
       "DialogLike": false,
       "RichTooltipLike": false,
-      "ChipLike": false,
+      "FilterChipLike": false,
       "InputChipLike": false,
       "SnackbarLike": false,
       "TabsLike": false,
@@ -5850,7 +5693,7 @@
       "SideSheetLike": false,
       "DialogLike": false,
       "RichTooltipLike": false,
-      "ChipLike": false,
+      "FilterChipLike": false,
       "InputChipLike": false,
       "SnackbarLike": false,
       "TabsLike": false,
@@ -5978,7 +5821,7 @@
       "SideSheetLike": false,
       "DialogLike": false,
       "RichTooltipLike": false,
-      "ChipLike": false,
+      "FilterChipLike": false,
       "InputChipLike": false,
       "SnackbarLike": false,
       "TabsLike": false,
@@ -6081,7 +5924,7 @@
       "SideSheetLike": false,
       "DialogLike": false,
       "RichTooltipLike": false,
-      "ChipLike": false,
+      "FilterChipLike": false,
       "InputChipLike": false,
       "SnackbarLike": false,
       "TabsLike": false,
@@ -6201,7 +6044,7 @@
       "SideSheetLike": false,
       "DialogLike": false,
       "RichTooltipLike": false,
-      "ChipLike": false,
+      "FilterChipLike": false,
       "InputChipLike": false,
       "SnackbarLike": false,
       "TabsLike": false,
@@ -6412,7 +6255,7 @@
       "SideSheetLike": false,
       "DialogLike": false,
       "RichTooltipLike": false,
-      "ChipLike": false,
+      "FilterChipLike": false,
       "InputChipLike": false,
       "SnackbarLike": false,
       "TabsLike": false,
@@ -6702,7 +6545,7 @@
       "SideSheetLike": false,
       "DialogLike": false,
       "RichTooltipLike": false,
-      "ChipLike": false,
+      "FilterChipLike": false,
       "InputChipLike": false,
       "SnackbarLike": false,
       "TabsLike": false,
@@ -6921,7 +6764,7 @@
       "SideSheetLike": false,
       "DialogLike": false,
       "RichTooltipLike": false,
-      "ChipLike": false,
+      "FilterChipLike": false,
       "InputChipLike": false,
       "SnackbarLike": false,
       "TabsLike": false,
@@ -7068,7 +6911,7 @@
       "SideSheetLike": false,
       "DialogLike": false,
       "RichTooltipLike": false,
-      "ChipLike": false,
+      "FilterChipLike": false,
       "InputChipLike": false,
       "SnackbarLike": false,
       "TabsLike": false,
@@ -7196,7 +7039,7 @@
       "SideSheetLike": false,
       "DialogLike": false,
       "RichTooltipLike": false,
-      "ChipLike": false,
+      "FilterChipLike": false,
       "InputChipLike": false,
       "SnackbarLike": false,
       "TabsLike": false,
@@ -7326,7 +7169,7 @@
       "SideSheetLike": false,
       "DialogLike": false,
       "RichTooltipLike": false,
-      "ChipLike": false,
+      "FilterChipLike": false,
       "InputChipLike": false,
       "SnackbarLike": false,
       "TabsLike": false,
@@ -7524,7 +7367,7 @@
       "SideSheetLike": false,
       "DialogLike": false,
       "RichTooltipLike": false,
-      "ChipLike": false,
+      "FilterChipLike": false,
       "InputChipLike": false,
       "SnackbarLike": false,
       "TabsLike": false,
@@ -7716,7 +7559,7 @@
       "SideSheetLike": false,
       "DialogLike": false,
       "RichTooltipLike": true,
-      "ChipLike": false,
+      "FilterChipLike": false,
       "InputChipLike": false,
       "SnackbarLike": false,
       "TabsLike": false,
@@ -8008,7 +7851,7 @@
       "SideSheetLike": false,
       "DialogLike": false,
       "RichTooltipLike": false,
-      "ChipLike": false,
+      "FilterChipLike": false,
       "InputChipLike": false,
       "SnackbarLike": false,
       "TabsLike": false,
@@ -8201,7 +8044,7 @@
       "SideSheetLike": false,
       "DialogLike": false,
       "RichTooltipLike": false,
-      "ChipLike": false,
+      "FilterChipLike": false,
       "InputChipLike": false,
       "SnackbarLike": false,
       "TabsLike": false,
@@ -8318,7 +8161,7 @@
       "SideSheetLike": false,
       "DialogLike": false,
       "RichTooltipLike": false,
-      "ChipLike": false,
+      "FilterChipLike": false,
       "InputChipLike": false,
       "SnackbarLike": false,
       "TabsLike": false,
@@ -8556,7 +8399,7 @@
       "SideSheetLike": false,
       "DialogLike": false,
       "RichTooltipLike": false,
-      "ChipLike": false,
+      "FilterChipLike": false,
       "InputChipLike": false,
       "SnackbarLike": false,
       "TabsLike": false,
@@ -8776,7 +8619,7 @@
       "SideSheetLike": true,
       "DialogLike": false,
       "RichTooltipLike": false,
-      "ChipLike": false,
+      "FilterChipLike": false,
       "InputChipLike": false,
       "SnackbarLike": false,
       "TabsLike": false,
@@ -9084,7 +8927,7 @@
       "SideSheetLike": false,
       "DialogLike": false,
       "RichTooltipLike": false,
-      "ChipLike": false,
+      "FilterChipLike": false,
       "InputChipLike": false,
       "SnackbarLike": false,
       "TabsLike": false,
@@ -9313,7 +9156,7 @@
       "SideSheetLike": false,
       "DialogLike": false,
       "RichTooltipLike": false,
-      "ChipLike": false,
+      "FilterChipLike": false,
       "InputChipLike": false,
       "SnackbarLike": true,
       "TabsLike": false,
@@ -9417,7 +9260,7 @@
       "SideSheetLike": false,
       "DialogLike": false,
       "RichTooltipLike": false,
-      "ChipLike": false,
+      "FilterChipLike": false,
       "InputChipLike": false,
       "SnackbarLike": false,
       "TabsLike": false,
@@ -9592,7 +9435,7 @@
       "SideSheetLike": false,
       "DialogLike": false,
       "RichTooltipLike": false,
-      "ChipLike": false,
+      "FilterChipLike": false,
       "InputChipLike": false,
       "SnackbarLike": false,
       "TabsLike": false,
@@ -9679,163 +9522,6 @@
           },
           {
             "key": "symbol:SplitButtonLike",
-            "kind": "value",
-            "enumerable": false
-          }
-        ]
-      }
-    ]
-  },
-  {
-    "tag": "mx-suggestion-chip",
-    "className": "SuggestionChip",
-    "observedAttributes": [
-      "elevated",
-      "disabled",
-      "hidden"
-    ],
-    "reflection": [
-      {
-        "name": "elevated",
-        "property": {
-          "1": "",
-          "true": "",
-          "false": null,
-          "\"x\"": "",
-          "null": null
-        },
-        "attribute": {
-          "null": false,
-          "\"\"": true,
-          "\"x\"": true,
-          "\"1\"": true
-        }
-      },
-      {
-        "name": "disabled",
-        "property": {
-          "1": "",
-          "true": "",
-          "false": null,
-          "\"x\"": "",
-          "null": null
-        },
-        "attribute": {
-          "null": false,
-          "\"\"": true,
-          "\"x\"": true,
-          "\"1\"": true
-        }
-      },
-      {
-        "name": "hidden",
-        "property": {
-          "1": "",
-          "true": "",
-          "false": null,
-          "\"x\"": "",
-          "null": null
-        },
-        "attribute": {
-          "null": false,
-          "\"\"": true,
-          "\"x\"": true,
-          "\"1\"": true
-        }
-      }
-    ],
-    "instanceOf": {
-      "Checkable": false,
-      "Disableable": true,
-      "Linkable": false,
-      "Nameable": false,
-      "Selectable": false,
-      "Typeable": false,
-      "Valuable": false,
-      "ButtonLike": false,
-      "IconButtonLike": false,
-      "FABLike": false,
-      "FABMenuLike": false,
-      "KeepOpen": false,
-      "SelectLike": false,
-      "ScrollFieldLike": false,
-      "SliderLike": false,
-      "SplitButtonLike": false,
-      "ButtonGroupLike": false,
-      "CardLike": false,
-      "CarouselLike": false,
-      "BadgeLike": false,
-      "Indeterminable": false,
-      "DividerLike": false,
-      "LoadingIndicatorLike": false,
-      "ProgressIndicatorLike": false,
-      "TextFieldLike": false,
-      "NavigationBarLike": false,
-      "NavigationRailLike": false,
-      "SearchViewLike": false,
-      "BottomSheetLike": false,
-      "DatePickerLike": false,
-      "SideSheetLike": false,
-      "DialogLike": false,
-      "RichTooltipLike": false,
-      "ChipLike": true,
-      "InputChipLike": false,
-      "SnackbarLike": false,
-      "TabsLike": false,
-      "FocusForwarding": true
-    },
-    "statics": [
-      {
-        "key": "length",
-        "value": 0
-      },
-      {
-        "key": "name",
-        "value": "SuggestionChip"
-      },
-      {
-        "key": "observedAttributes"
-      },
-      {
-        "key": "prototype"
-      }
-    ],
-    "prototype": [
-      {
-        "constructor": "SuggestionChip",
-        "keys": [
-          {
-            "key": "constructor",
-            "kind": "function",
-            "enumerable": false
-          },
-          {
-            "key": "disabled",
-            "kind": "get+set",
-            "enumerable": false
-          },
-          {
-            "key": "elevated",
-            "kind": "get+set",
-            "enumerable": false
-          },
-          {
-            "key": "focus",
-            "kind": "function",
-            "enumerable": false
-          },
-          {
-            "key": "symbol:ChipLike",
-            "kind": "value",
-            "enumerable": false
-          },
-          {
-            "key": "symbol:Disableable",
-            "kind": "value",
-            "enumerable": false
-          },
-          {
-            "key": "symbol:FocusForwarding",
             "kind": "value",
             "enumerable": false
           }
@@ -9986,7 +9672,7 @@
       "SideSheetLike": false,
       "DialogLike": false,
       "RichTooltipLike": false,
-      "ChipLike": false,
+      "FilterChipLike": false,
       "InputChipLike": false,
       "SnackbarLike": false,
       "TabsLike": false,
@@ -10314,7 +10000,7 @@
       "SideSheetLike": false,
       "DialogLike": false,
       "RichTooltipLike": false,
-      "ChipLike": false,
+      "FilterChipLike": false,
       "InputChipLike": false,
       "SnackbarLike": false,
       "TabsLike": false,
@@ -10679,7 +10365,7 @@
       "SideSheetLike": false,
       "DialogLike": false,
       "RichTooltipLike": false,
-      "ChipLike": false,
+      "FilterChipLike": false,
       "InputChipLike": false,
       "SnackbarLike": false,
       "TabsLike": false,
@@ -10935,7 +10621,7 @@
       "SideSheetLike": false,
       "DialogLike": false,
       "RichTooltipLike": false,
-      "ChipLike": false,
+      "FilterChipLike": false,
       "InputChipLike": false,
       "SnackbarLike": false,
       "TabsLike": false,
@@ -11029,7 +10715,7 @@
       "SideSheetLike": false,
       "DialogLike": false,
       "RichTooltipLike": false,
-      "ChipLike": false,
+      "FilterChipLike": false,
       "InputChipLike": false,
       "SnackbarLike": false,
       "TabsLike": false,
@@ -11136,7 +10822,7 @@
       "SideSheetLike": false,
       "DialogLike": false,
       "RichTooltipLike": false,
-      "ChipLike": false,
+      "FilterChipLike": false,
       "InputChipLike": false,
       "SnackbarLike": false,
       "TabsLike": true,
@@ -11381,7 +11067,7 @@
       "SideSheetLike": false,
       "DialogLike": false,
       "RichTooltipLike": false,
-      "ChipLike": false,
+      "FilterChipLike": false,
       "InputChipLike": false,
       "SnackbarLike": false,
       "TabsLike": false,
@@ -11581,7 +11267,7 @@
       "SideSheetLike": false,
       "DialogLike": false,
       "RichTooltipLike": false,
-      "ChipLike": false,
+      "FilterChipLike": false,
       "InputChipLike": false,
       "SnackbarLike": false,
       "TabsLike": false,
@@ -11667,7 +11353,7 @@
       "SideSheetLike": false,
       "DialogLike": false,
       "RichTooltipLike": false,
-      "ChipLike": false,
+      "FilterChipLike": false,
       "InputChipLike": false,
       "SnackbarLike": false,
       "TabsLike": false,

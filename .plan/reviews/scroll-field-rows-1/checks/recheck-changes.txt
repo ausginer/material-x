@@ -1,0 +1,35 @@
+# The additions to the fling's row for the recheck at 8af10b725, as a diff of a copy of the file. All were removed after the runs.
+# The mutations of properties 2, 3 and 4, and the command that slows the page, are those of changes.txt: "the browser snaps",
+# "one number farther", CUT<2, CUT<1, EARLY<2 and "The command that slows the page".
+
+## 5 flings (20 in the other runs), the trace, and one task of 200ms that starts 100ms after the fling's last scroll event
+# The timer of the task starts again at each scroll event, so the task runs once no event has come for 100ms.
+# PREV has the same trace and task. OLD has the task in the field's fling alone.
+@@ -432,6 +432,6 @@ describe('One element for a number', () => {
+ describe('The way of a scroll', () => {
+-  it.runIf(hasTouch)(
+-    'should go on to the nearest number from where a long fling ends',
++  it.runIf(hasTouch).each(Array.from({ length: 5 }, (_, i) => i))(
++    'should go on to the nearest number from where a long fling ends %i',
+     async () => {
+-      document.body.style.paddingBlockStart = '300px';
++       document.body.style.paddingBlockStart = '300px';
+       onTestFinished(() => {
+@@ -442,3 +442,12 @@ describe('The way of a scroll', () => {
+       const scroller = getScroller(field);
+-      const scrollTo = vi.spyOn(scroller, 'scrollTo');
++      const native = scroller.scrollTo.bind(scroller);
++      const calls: string[] = []; let lastS = 0;
++      scroller.addEventListener('scroll', () => { lastS = performance.now(); }, { capture: true });
++      field.shadowRoot!.addEventListener('scrollend', () => { calls.push('scrollend ' + (scroller.scrollTop / ROW).toFixed(2) + ' +' + (performance.now() - lastS).toFixed(0)); }, { capture: true });
++{ let t0: any; let done = false; scroller.addEventListener('scroll', () => { clearTimeout(t0); if (!done && scroller.scrollTop > 1031 * ROW) t0 = setTimeout(() => { done = true; const s0 = performance.now(); while (performance.now() - s0 < 200) {} }, 100); }); }
++
++      const scrollTo = vi.spyOn(scroller, 'scrollTo').mockImplementation(((o: any) => { calls.push('scrollTo ' + (scroller.scrollTop / ROW).toFixed(2) + ' +' + (performance.now() - lastS).toFixed(0)); native(o); }) as any);
++      let lastE = 0, maxGap = 0; const ends: string[] = [];
++      scroller.addEventListener('scroll', () => { const t = performance.now(); if (lastE) maxGap = Math.max(maxGap, t - lastE); lastE = t; });
++      scroller.addEventListener('scrollend', () => { ends.push((scroller.scrollTop / ROW).toFixed(2)); });
+       // Where the browser's scrolling ended. Chromium doesn't repeat a fling
+@@ -462,2 +471,3 @@ describe('The way of a scroll', () => {
+       const place = end / ROW;
++      console.log('FLING', place.toFixed(2), field.value, isCutShort, 'gap', maxGap.toFixed(0), 'ends', ends.join('/'), 'changes', countChanges(log), '[' + calls.join(', ') + ']');
+       expect(isCutShort).toBe(false);

@@ -16,7 +16,6 @@
  * component's element, such as `mx-card { padding: 8px; }`, still applies.
  */
 :where(
-  mx-assist-chip,
   mx-badge,
   mx-bottom-sheet,
   mx-button,
@@ -72,7 +71,6 @@
   mx-snackbar,
   mx-sortable-list,
   mx-split-button,
-  mx-suggestion-chip,
   mx-switch,
   mx-switch-button,
   mx-switch-icon-button,
@@ -85,7 +83,6 @@
   mx-top-app-bar
 ),
 :where(
-  mx-assist-chip,
   mx-badge,
   mx-bottom-sheet,
   mx-button,
@@ -141,7 +138,6 @@
   mx-snackbar,
   mx-sortable-list,
   mx-split-button,
-  mx-suggestion-chip,
   mx-switch,
   mx-switch-button,
   mx-switch-icon-button,
@@ -154,7 +150,6 @@
   mx-top-app-bar
 )::before,
 :where(
-  mx-assist-chip,
   mx-badge,
   mx-bottom-sheet,
   mx-button,
@@ -210,7 +205,6 @@
   mx-snackbar,
   mx-sortable-list,
   mx-split-button,
-  mx-suggestion-chip,
   mx-switch,
   mx-switch-button,
   mx-switch-icon-button,

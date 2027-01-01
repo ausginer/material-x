@@ -34,8 +34,9 @@ const grouper: Grouper = (tokenName) =>
  * - the measurements (`components/bottom-sheets`, "Specs", "Measurements"):
  *   the maximum width, the top margin, and the top and side margins in a
  *   window wider than 640px; the drag handle's padding above and below its
- *   visible part, which makes its target 48px tall ("Accessibility", "Touch
- *   target area");
+ *   visible part;
+ * - the height of the drag handle's target, from the sheet's top edge
+ *   (`components/bottom-sheets`, "Accessibility", "Touch target area");
  * - the collapsed height's limit, half the window's height
  *   (`components/bottom-sheets`, "Guidelines", "Visibility": "capped at 50%
  *   of the screen height").
@@ -47,7 +48,8 @@ const NAMED_TOKENS: TokenSet = {
   'container.top-margin': '72px',
   'container.wide.top-margin': '56px',
   'container.wide.side-margin': '56px',
-  'drag-handle.padding': '22px',
+  'drag-handle.padding': '16px',
+  'drag-handle.target-height': '48px',
   'container.collapsed.max-height': '50%',
 };
 

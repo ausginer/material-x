@@ -7,13 +7,14 @@ This is a copy. The official page wins wherever this copy differs. Official page
 - Guidelines: <https://m3.material.io/components/lists/guidelines>
 - Accessibility: <https://m3.material.io/components/lists/accessibility>
 
-Material Design 3 content by Google LLC, from the official pages above, under CC BY 4.0 (<https://creativecommons.org/licenses/by/4.0/>). Modified: converted to Markdown, without the site's chrome, images and baseline content, and with token values from tproc's store at its release ⟨2026-12-01_23-50-07⟩. This project isn't affiliated with, sponsored by or endorsed by Google. Page release 2026-12-17_12-20-16, pulled on 2026-12-30.
+Material Design 3 content by Google LLC, from the official pages above, under CC BY 4.0 (<https://creativecommons.org/licenses/by/4.0/>). Modified: converted to Markdown, without the site's chrome, images and baseline content, and with token values from tproc's store at its release ⟨2026-12-01_23-50-07⟩. This project isn't affiliated with, sponsored by or endorsed by Google. Page release 2026-12-17_12-20-16, pulled on 2027-01-01.
 
 Left out of this copy:
 
 - "Differences from M2 to M3 baseline" and its parts, Overview tab, a heading with the word baseline — <https://m3.material.io/components/lists/overview#0d2dff28-83e1-4c09-94b6-d750db2b9911>
 - "Baseline lists" and its parts, Specs tab, a heading with the word baseline — <https://m3.material.io/components/lists/specs#bdb78358-44e0-4315-be32-3190a27a6963>
 - "List (baseline)" and its parts, Specs tab, a heading with the word baseline — <https://m3.material.io/components/lists/specs#94cf7f4d-fe29-4fab-9aae-a99e9b754329>
+- the M3 column of a variant table, Specs tab, an M3 and an M3 Expressive column — <https://m3.material.io/components/lists/specs#c9a72560-6757-40bc-b81c-8419c423bd49>
 
 ## Overview
 
@@ -151,12 +152,12 @@ A list item can be **swiped** to reveal more actions
 
 <!-- /m3-spec:row -->
 
-| **Category** | **Configuration** | **M3** | **M3 Expressive** |
-| --- | --- | --- | --- |
-| Styles | Standard | Available | Available |
-| Styles | Segmented | -- | Available |
-| Selection modes | Single-action, multi-action,<br>single-select, multi-select | Available | Available |
-| Interactions | Expand, swipe\* | Available | Available |
+| **Category** | **Configuration** | **M3 Expressive** |
+| --- | --- | --- |
+| Styles | Standard | Available |
+| Styles | Segmented | Available |
+| Selection modes | Single-action, multi-action,<br>single-select, multi-select | Available |
+| Interactions | Expand, swipe\* | Available |
 
 \* Swipe-to-reveal interactions are only available on Android Views
 

@@ -1,8 +1,8 @@
 /**
  * The state of a live instance (`repo:RD-172` properties 7 and 8).
- * material-x's checkable elements, select, tabs and navigation items report an
- * activation and leave their state to the page, so the page answers as each
- * element's documentation says.
+ * material-x's checkable elements, filter chips, select, tabs and navigation
+ * items report an activation and leave their state to the page, so the page
+ * answers as each element's documentation says.
  */
 
 /** Sets an attribute of an instance's element, or removes it for `null`. */
@@ -55,6 +55,9 @@ export function keepState(instance: Element, write: WriteAttribute): void {
         }
 
         write(target, 'checked', target.hasAttribute('checked') ? null : '');
+        break;
+      case 'mx-filter-chip':
+        write(target, 'selected', target.hasAttribute('selected') ? null : '');
         break;
       case 'mx-radio':
         selectRadio(target, instance, write);

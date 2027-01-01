@@ -41,16 +41,10 @@ const LITERALS = {
     reason: 'no token of md.comp.sheet.bottom gives a margin',
   },
   handlePadding: {
-    value: 22,
-    source: `${PAGE}/specs, Measurements: Drag handle padding top/bottom, 22dp`,
-    reviewed: '2026-12-23',
+    value: 16,
+    source: `${PAGE}/specs, Measurements: Drag handle padding top/bottom, 16dp`,
+    reviewed: '2026-12-30',
     reason: 'no token of md.comp.sheet.bottom gives the handle’s padding',
-  },
-  handleTarget: {
-    value: 48,
-    source: `${PAGE}/accessibility: an accessible 48dp hit target`,
-    reviewed: '2026-12-23',
-    reason: 'no token of md.comp.sheet.bottom gives the handle’s target',
   },
   collapsedShare: {
     value: 0.5,
@@ -93,6 +87,15 @@ async function openSheet(
   await open(sheet, modal, expanded);
 
   return sheet;
+}
+
+/** The height of the handle's box, below which the content starts. */
+async function resolveHandleBox(): Promise<number> {
+  const values = await resolve(['drag-handle.height']);
+
+  return (
+    pixels(values['drag-handle.height']!) + 2 * LITERALS.handlePadding.value
+  );
 }
 
 /** The y offsets of a box shadow's layers, in px. */
@@ -240,6 +243,7 @@ describe('mx-bottom-sheet heights (B2)', () => {
     ['collapsed', false],
     ['expanded', true],
   ])('should be as tall as short content, %s', async (_height, expanded) => {
+    const handleBox = await resolveHandleBox();
     const { dialog, content } = await openSheet(true, {
       blockSize: 176,
       expanded,
@@ -249,7 +253,7 @@ describe('mx-bottom-sheet heights (B2)', () => {
     expect([
       content.getBoundingClientRect().height,
       dialog.getBoundingClientRect().height,
-    ]).toEqual([200, 200 + LITERALS.handleTarget.value]);
+    ]).toEqual([200, 200 + handleBox]);
   });
 
   it('should take the page’s limit of the collapsed height', async () => {
@@ -278,14 +282,15 @@ describe('mx-bottom-sheet handle (B4)', () => {
   });
 
   it.each(['ltr', 'rtl'] as const)(
-    'should draw its visible part centered in a target across the sheet, %s',
+    'should draw its visible part centered in a box across the sheet, above the content, %s',
     async (dir) => {
+      const handleBox = await resolveHandleBox();
       const values = await resolve([
         'drag-handle.width',
         'drag-handle.height',
         'drag-handle.color',
       ]);
-      const { handle, dialog } = await openSheet(true, { dir });
+      const { handle, dialog, content } = await openSheet(true, { dir });
       const box = handle.getBoundingClientRect();
       const sheet = dialog.getBoundingClientRect();
       const style = getComputedStyle(handle, '::before');
@@ -293,12 +298,14 @@ describe('mx-bottom-sheet handle (B4)', () => {
 
       expect([
         [box.left, box.top, box.width, box.height],
+        content.getBoundingClientRect().top - sheet.top,
         getComputedStyle(handle).paddingTop,
         [style.width, style.height],
         [style.marginLeft, style.marginRight],
         style.backgroundColor,
       ]).toEqual([
-        [sheet.left, sheet.top, sheet.width, LITERALS.handleTarget.value],
+        [sheet.left, sheet.top, sheet.width, handleBox],
+        handleBox,
         `${LITERALS.handlePadding.value}px`,
         [values['drag-handle.width'], values['drag-handle.height']],
         Array.from({ length: 2 }, () => `${(sheet.width - width) / 2}px`),

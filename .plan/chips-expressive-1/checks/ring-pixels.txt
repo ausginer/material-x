@@ -1,0 +1,15 @@
+One row of pixels through the center of the remove icon, by probes/ring-pixels.py.txt, 2026-12-30.
+Each line after a file's name and size: the row, then x:color.
+
+new.png is chip-set-wrapped-focused of #1320 at c4a1b9a05, at 1px for each CSS pixel. The label's last letter ends at 115,
+the ring (586249) has 28px, 116 to 143, with a mixed color in its first and last pixel.
+accessibility-4 is Material's figure of the release 2026-12-17, at 2px for each dp. The ring (86468c) has 32dp and is 4dp thick.
+specs-7 is of the same release, at 2px for each dp. The label ends at 1222, the ring (625b71) has 23dp, 1226 to 1271, and is
+3dp thick.
+
+new.png 332 112
+80 112:f9ffff 113:ffffff 114:edc079 115:4f4849 116:59654f 117:586249 118:586249 119:f8f9f8 120:ffffff 121:ffffff 122:ffffff 123:ffffff 124:ffffff 125:ffffff 126:ffffff 127:ffffff 128:969892 129:44483d 130:44483d 131:969892 132:ffffff 133:ffffff 134:ffffff 135:ffffff 136:ffffff 137:ffffff 138:ffffff 139:ffffff 140:f8f8f7 141:586249 142:586249 143:5f6951 144:ffffff 145:f9f9f8
+accessibility-4.png 1352 660
+262 908:fef7ff 909:fef7ff 910:fef7ff 911:fef7ff 912:86468c 913:86468c 914:86468c 915:86468c 916:86468c 917:86468c 918:86468c 919:86468c 920:fef7ff 921:fef7ff 922:fef7ff 923:fef7ff 924:fef7ff 925:fef7ff 926:fef7ff 927:fef7ff 928:fef7ff 929:fef7ff 930:fef7ff 931:fef7ff 932:fef7ff 933:fef7ff 934:fef7ff 935:fef7ff 936:fef7ff 937:fef7ff 938:fef7ff 939:fef7ff 940:fef7ff 941:a19fa3 942:444746 943:444746 944:444746 945:444746 946:a19fa2 947:fef7ff 948:fef7ff 949:fef7ff 950:fef7ff 951:fef7ff 952:fef7ff 953:fef7ff 954:fef7ff 955:fef7ff 956:fef7ff 957:fef7ff 958:fef7ff 959:fef7ff 960:fef7ff 961:fef7ff 962:fef7ff 963:fef7ff 964:fef7ff 965:fef7ff 966:fef7ff 967:fef7ff 968:86468c 969:86468c 970:86468c 971:86468c 972:86468c 973:86468c 974:86468c 975:86468c 976:fef7ff 977:fef7ff 978:fef7ff 979:fef7ff
+specs-7.png 2048 2356
+424 1218:c3bdc5 1219:49454f 1220:49454f 1221:49454f 1222:d8d1d9 1223:ece5ed 1224:ece5ed 1225:ece5ed 1226:625b71 1227:625b71 1228:625b71 1229:625b71 1230:625b71 1231:625b71 1232:ece5ed 1233:ece5ed 1234:ece5ed 1235:ece5ed 1236:ece5ed 1237:ece5ed 1238:ece5ed 1239:ece5ed 1240:ece5ed 1241:ece5ed 1242:ece5ed 1243:ece5ed 1244:ece5ed 1245:ece5ed 1246:ece5ed 1247:9a959e 1248:49454f 1249:49454f 1250:49454f 1251:49454f 1252:9b959e 1253:ece5ed 1254:ece5ed 1255:ece5ed 1256:ece5ed 1257:ece5ed 1258:ece5ed 1259:ece5ed 1260:ece5ed 1261:ece5ed 1262:ece5ed 1263:ece5ed 1264:ece5ed 1265:ece5ed 1266:625b71 1267:625b71 1268:625b71 1269:625b71 1270:625b71 1271:625b71 1272:ece5ed 1273:ece5ed 1274:ece5ed 1275:ece5ed

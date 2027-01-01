@@ -1,0 +1,210 @@
+# The tokens of md.comp.chips, md.comp.filter-chip and md.comp.input-chip in the store at release 2026-12-01_23-50-07,
+# read 2026-12-30 at 1a29f2a5f with probes/tokens.ts.txt. Left out: deprecated tokens and those of the dragged state.
+# Each line: the token without its set's name, the token that it references or its own value, and the resolved value (none for a color).
+== md.comp.chips Chips
+avatar.shape                                                   md.sys.shape.corner.full {"shape":{"family":"SHAPE_FAMILY_CIRCULAR"}}
+avatar.size                                                    {"length":{"value":24,"unit":"DIPS"}} {"length":{"value":24,"unit":"DIPS"}}
+container.elevation                                            md.sys.elevation.level0 {"elevation":{"unit":"DIPS"}}
+container.height                                               {"length":{"value":32,"unit":"DIPS"}} {"length":{"value":32,"unit":"DIPS"}}
+disabled.avatar.opacity                                        md.sys.state.disabled.state-layer-opacity {"opacity":0.38}
+disabled.label-text.color                                      md.sys.color.on-surface 
+disabled.label-text.opacity                                    md.sys.state.disabled.state-layer-opacity {"opacity":0.38}
+disabled.leading-icon.color                                    md.sys.color.on-surface 
+disabled.leading-icon.opacity                                  md.sys.state.disabled.state-layer-opacity {"opacity":0.38}
+disabled.trailing-icon.color                                   md.sys.color.on-surface 
+disabled.trailing-icon.opacity                                 md.sys.state.disabled.state-layer-opacity {"opacity":0.38}
+filter.elevated.container.elevation                            md.sys.elevation.level1 {"elevation":{"value":1,"unit":"DIPS"}}
+filter.elevated.hovered.container.elevation                    md.sys.elevation.level2 {"elevation":{"value":3,"unit":"DIPS"}}
+filter.elevated.unselected.container.color                     {"colorAndOpacity":{"baseTokenName":"md.sys.color.surface-container-low"}} 
+filter.elevated.unselected.outline.width                       {"length":{"unit":"DIPS"}} {"length":{"unit":"DIPS"}}
+filter.padding.leading                                         md.sys.measurement.space200 {"length":{"value":16,"unit":"DIPS"}}
+filter.padding.trailing                                        md.sys.measurement.space200 {"length":{"value":16,"unit":"DIPS"}}
+focused.indicator.color                                        md.sys.color.secondary 
+focused.indicator.offset                                       md.sys.state.focus-indicator.outer-offset {"length":{"value":2,"unit":"DIPS"}}
+focused.indicator.thickness                                    md.sys.state.focus-indicator.thickness {"length":{"value":3,"unit":"DIPS"}}
+focused.state-layer.opacity                                    md.sys.state.focus.state-layer-opacity {"opacity":0.1}
+gap.horizontal                                                 md.sys.measurement.space50 {"length":{"value":4,"unit":"DIPS"}}
+hovered.container.elevation                                    md.sys.elevation.level1 {"elevation":{"value":1,"unit":"DIPS"}}
+hovered.state-layer.opacity                                    md.sys.state.hover.state-layer-opacity {"opacity":0.08}
+input.padding.leading                                          md.sys.measurement.space150 {"length":{"value":12,"unit":"DIPS"}}
+input.padding.trailing                                         md.sys.measurement.space150 {"length":{"value":12,"unit":"DIPS"}}
+input.with-avatar.padding.leading                              md.sys.measurement.space50 {"length":{"value":4,"unit":"DIPS"}}
+input.with-avatar.unselected.container.shape                   md.sys.shape.corner.full {"shape":{"family":"SHAPE_FAMILY_CIRCULAR"}}
+label-text.type                                                md.sys.typescale.label-large {"type":{"fontNames":{"values":["Roboto"]},"fontWeight":500,"fontSize":{"value":14,"unit":
+leading-icon.size                                              {"length":{"value":18,"unit":"DIPS"}} {"length":{"value":18,"unit":"DIPS"}}
+padding.vertical                                               md.sys.measurement.space75 {"length":{"value":6,"unit":"DIPS"}}
+pressed.container.shape                                        md.sys.shape.corner.small {"shape":{"family":"SHAPE_FAMILY_ROUNDED_CORNERS","defaultSize":{"value":8,"unit":"DIPS"}}
+pressed.container.shape.motion                                 md.sys.motion.spring.fast.spatial {}
+pressed.state-layer.opacity                                    md.sys.state.pressed.state-layer-opacity {"opacity":0.1}
+selected.container.color                                       md.sys.color.secondary-container 
+selected.container.shape                                       md.sys.shape.corner.full {"shape":{"family":"SHAPE_FAMILY_CIRCULAR"}}
+selected.disabled.container.color                              md.sys.color.on-surface 
+selected.disabled.container.opacity                            {"opacity":0.1} {"opacity":0.1}
+selected.label-text.color                                      md.sys.color.on-secondary-container 
+selected.leading-icon.color                                    md.sys.color.on-secondary-container 
+selected.outline.width                                         {"length":{"unit":"DIPS"}} {"length":{"unit":"DIPS"}}
+selected.state-layer.color                                     md.sys.color.on-secondary-container 
+selected.trailing-icon.color                                   md.sys.color.on-secondary-container 
+state-layer.opacity                                            {"opacity":0} {"opacity":0}
+trailing-icon.size                                             {"length":{"value":18,"unit":"DIPS"}} {"length":{"value":18,"unit":"DIPS"}}
+unselected.container.shape                                     md.sys.shape.corner.medium {"shape":{"family":"SHAPE_FAMILY_ROUNDED_CORNERS","defaultSize":{"value":12,"unit":"DIPS"}
+unselected.disabled.outline.color                              md.sys.color.on-surface 
+unselected.disabled.outline.opacity                            {"opacity":0.1} {"opacity":0.1}
+unselected.label-text.color                                    md.sys.color.on-surface-variant 
+unselected.leading-icon.color                                  md.sys.color.on-surface-variant 
+unselected.outline.color                                       md.sys.color.outline-variant 
+unselected.outline.width                                       {"length":{"value":1,"unit":"DIPS"}} {"length":{"value":1,"unit":"DIPS"}}
+unselected.state-layer.color                                   md.sys.color.on-surface-variant 
+unselected.trailing-icon.color                                 md.sys.color.on-surface-variant 
+with-leading-icon.padding.leading                              md.sys.measurement.space100 {"length":{"value":8,"unit":"DIPS"}}
+with-trailing-icon.padding.trailing                            md.sys.measurement.space100 {"length":{"value":8,"unit":"DIPS"}}
+== md.comp.filter-chip Chip - Filter
+container.height                                               {"length":{"value":32,"unit":"DIPS"}} {"length":{"value":32,"unit":"DIPS"}}
+container.shape                                                md.sys.shape.corner.small {"shape":{"family":"SHAPE_FAMILY_ROUNDED_CORNERS","defaultSize":{"value":8,"unit":"DIPS"}}
+disabled.label-text.color                                      md.sys.color.on-surface 
+disabled.label-text.opacity                                    {"opacity":0.38} {"opacity":0.38}
+elevated.container.elevation                                   md.sys.elevation.level1 {"elevation":{"value":1,"unit":"DIPS"}}
+elevated.container.shadow-color                                md.sys.color.shadow 
+elevated.disabled.container.color                              md.sys.color.on-surface 
+elevated.disabled.container.elevation                          md.sys.elevation.level0 {"elevation":{"unit":"DIPS"}}
+elevated.disabled.container.opacity                            {"opacity":0.12} {"opacity":0.12}
+elevated.focus.container.elevation                             md.sys.elevation.level1 {"elevation":{"value":1,"unit":"DIPS"}}
+elevated.hover.container.elevation                             md.sys.elevation.level2 {"elevation":{"value":3,"unit":"DIPS"}}
+elevated.pressed.container.elevation                           md.sys.elevation.level1 {"elevation":{"value":1,"unit":"DIPS"}}
+elevated.selected.container.color                              md.sys.color.secondary-container 
+elevated.unselected.container.color                            md.sys.color.surface-container-low 
+flat.container.elevation                                       md.sys.elevation.level0 {"elevation":{"unit":"DIPS"}}
+flat.disabled.selected.container.color                         md.sys.color.on-surface 
+flat.disabled.selected.container.opacity                       {"opacity":0.12} {"opacity":0.12}
+flat.disabled.unselected.outline.color                         md.sys.color.on-surface 
+flat.disabled.unselected.outline.opacity                       {"opacity":0.12} {"opacity":0.12}
+flat.selected.container.color                                  md.sys.color.secondary-container 
+flat.selected.focus.container.elevation                        md.sys.elevation.level0 {"elevation":{"unit":"DIPS"}}
+flat.selected.hover.container.elevation                        md.sys.elevation.level1 {"elevation":{"value":1,"unit":"DIPS"}}
+flat.selected.outline.width                                    {"length":{"unit":"DIPS"}} {"length":{"unit":"DIPS"}}
+flat.selected.pressed.container.elevation                      md.sys.elevation.level0 {"elevation":{"unit":"DIPS"}}
+flat.unselected.focus.container.elevation                      md.sys.elevation.level0 {"elevation":{"unit":"DIPS"}}
+flat.unselected.focus.outline.color                            md.sys.color.on-surface-variant 
+flat.unselected.hover.container.elevation                      md.sys.elevation.level0 {"elevation":{"unit":"DIPS"}}
+flat.unselected.outline.color                                  md.sys.color.outline-variant 
+flat.unselected.outline.width                                  {"length":{"value":1,"unit":"DIPS"}} {"length":{"value":1,"unit":"DIPS"}}
+flat.unselected.pressed.container.elevation                    md.sys.elevation.level0 {"elevation":{"unit":"DIPS"}}
+focus.indicator.color                                          md.sys.color.secondary 
+focus.indicator.outline.offset                                 md.sys.state.focus-indicator.outer-offset {"length":{"value":2,"unit":"DIPS"}}
+focus.indicator.thickness                                      md.sys.state.focus-indicator.thickness {"length":{"value":3,"unit":"DIPS"}}
+label-text.font                                                md.sys.typescale.label-large.font {"fontNames":{"values":["Roboto"]}}
+label-text.line-height                                         md.sys.typescale.label-large.line-height {"lineHeight":{"value":20,"unit":"POINTS"}}
+label-text.size                                                md.sys.typescale.label-large.size {"fontSize":{"value":14,"unit":"POINTS"}}
+label-text.tracking                                            md.sys.typescale.label-large.tracking {"fontTracking":{"value":0.1,"unit":"POINTS"}}
+label-text.type                                                {"type":{"fontNameTokenName":"md.comp.filter-chip.label-text.font","fontWeightTokenName":"md.comp.filter-chip.label-text.weight","fontSizeTokenName":"md.comp.filter-chip.label-text.size","fontTrackingTokenName":"md.comp.filter-chip.label-text.tracking","lineHeightTokenName":"md.comp.filter-chip.label-text.line-height"}} {"type":{"fontNames":{"values":["Roboto"]},"fontWeight":500,"fontSize":{"value":14,"unit":
+label-text.weight                                              md.sys.typescale.label-large.weight {"fontWeight":500}
+selected.focus.label-text.color                                md.sys.color.on-secondary-container 
+selected.focus.state-layer.color                               md.sys.color.on-secondary-container 
+selected.focus.state-layer.opacity                             md.sys.state.focus.state-layer-opacity {"opacity":0.1}
+selected.hover.label-text.color                                md.sys.color.on-secondary-container 
+selected.hover.state-layer.color                               md.sys.color.on-secondary-container 
+selected.hover.state-layer.opacity                             md.sys.state.hover.state-layer-opacity {"opacity":0.08}
+selected.label-text.color                                      md.sys.color.on-secondary-container 
+selected.pressed.label-text.color                              md.sys.color.on-secondary-container 
+selected.pressed.state-layer.color                             md.sys.color.on-surface-variant 
+selected.pressed.state-layer.opacity                           md.sys.state.pressed.state-layer-opacity {"opacity":0.1}
+unselected.focus.label-text.color                              md.sys.color.on-surface-variant 
+unselected.focus.state-layer.color                             md.sys.color.on-surface-variant 
+unselected.focus.state-layer.opacity                           md.sys.state.focus.state-layer-opacity {"opacity":0.1}
+unselected.hover.label-text.color                              md.sys.color.on-surface-variant 
+unselected.hover.state-layer.color                             md.sys.color.on-surface-variant 
+unselected.hover.state-layer.opacity                           md.sys.state.hover.state-layer-opacity {"opacity":0.08}
+unselected.label-text.color                                    md.sys.color.on-surface-variant 
+unselected.pressed.label-text.color                            md.sys.color.on-surface-variant 
+unselected.pressed.state-layer.color                           md.sys.color.on-secondary-container 
+unselected.pressed.state-layer.opacity                         md.sys.state.pressed.state-layer-opacity {"opacity":0.1}
+with-icon.icon.size                                            {"length":{"value":18,"unit":"DIPS"}} {"length":{"value":18,"unit":"DIPS"}}
+with-leading-icon.disabled.leading-icon.color                  md.sys.color.on-surface 
+with-leading-icon.disabled.leading-icon.opacity                {"opacity":0.38} {"opacity":0.38}
+with-leading-icon.selected.focus.leading-icon.color            md.sys.color.on-secondary-container 
+with-leading-icon.selected.hover.leading-icon.color            md.sys.color.on-secondary-container 
+with-leading-icon.selected.leading-icon.color                  md.sys.color.on-secondary-container 
+with-leading-icon.selected.pressed.leading-icon.color          md.sys.color.on-secondary-container 
+with-leading-icon.unselected.focus.leading-icon.color          md.sys.color.primary 
+with-leading-icon.unselected.hover.leading-icon.color          md.sys.color.primary 
+with-leading-icon.unselected.leading-icon.color                md.sys.color.primary 
+with-leading-icon.unselected.pressed.leading-icon.color        md.sys.color.primary 
+with-trailing-icon.disabled.trailing-icon.color                md.sys.color.on-surface 
+with-trailing-icon.disabled.trailing-icon.opacity              {"opacity":0.38} {"opacity":0.38}
+with-trailing-icon.selected.focus.trailing-icon.color          md.sys.color.on-secondary-container 
+with-trailing-icon.selected.hover.trailing-icon.color          md.sys.color.on-secondary-container 
+with-trailing-icon.selected.pressed.trailing-icon.color        md.sys.color.on-secondary-container 
+with-trailing-icon.selected.trailing-icon.color                md.sys.color.on-secondary-container 
+with-trailing-icon.unselected.focus.trailing-icon.color        md.sys.color.on-surface-variant 
+with-trailing-icon.unselected.hover.trailing-icon.color        md.sys.color.on-surface-variant 
+with-trailing-icon.unselected.pressed.trailing-icon.color      md.sys.color.on-surface-variant 
+with-trailing-icon.unselected.trailing-icon.color              md.sys.color.on-surface-variant 
+== md.comp.input-chip Chip - Input
+container.elevation                                            md.sys.elevation.level0 {"elevation":{"unit":"DIPS"}}
+container.height                                               {"length":{"value":32,"unit":"DIPS"}} {"length":{"value":32,"unit":"DIPS"}}
+container.shape                                                md.sys.shape.corner.small {"shape":{"family":"SHAPE_FAMILY_ROUNDED_CORNERS","defaultSize":{"value":8,"unit":"DIPS"}}
+disabled.label-text.color                                      md.sys.color.on-surface 
+disabled.label-text.opacity                                    {"opacity":0.38} {"opacity":0.38}
+disabled.selected.container.color                              md.sys.color.on-surface 
+disabled.selected.container.opacity                            {"opacity":0.12} {"opacity":0.12}
+disabled.unselected.outline.color                              md.sys.color.on-surface 
+disabled.unselected.outline.opacity                            {"opacity":0.12} {"opacity":0.12}
+focus.indicator.color                                          md.sys.color.secondary 
+focus.indicator.outline.offset                                 md.sys.state.focus-indicator.outer-offset {"length":{"value":2,"unit":"DIPS"}}
+focus.indicator.thickness                                      md.sys.state.focus-indicator.thickness {"length":{"value":3,"unit":"DIPS"}}
+label-text.font                                                md.sys.typescale.label-large.font {"fontNames":{"values":["Roboto"]}}
+label-text.line-height                                         md.sys.typescale.label-large.line-height {"lineHeight":{"value":20,"unit":"POINTS"}}
+label-text.size                                                md.sys.typescale.label-large.size {"fontSize":{"value":14,"unit":"POINTS"}}
+label-text.tracking                                            md.sys.typescale.label-large.tracking {"fontTracking":{"value":0.1,"unit":"POINTS"}}
+label-text.type                                                {"type":{"fontNameTokenName":"md.comp.input-chip.label-text.font","fontWeightTokenName":"md.comp.input-chip.label-text.weight","fontSizeTokenName":"md.comp.input-chip.label-text.size","fontTrackingTokenName":"md.comp.input-chip.label-text.tracking","lineHeightTokenName":"md.comp.input-chip.label-text.line-height"}} {"type":{"fontNames":{"values":["Roboto"]},"fontWeight":500,"fontSize":{"value":14,"unit":
+label-text.weight                                              md.sys.typescale.label-large.weight {"fontWeight":500}
+selected.container.color                                       md.sys.color.secondary-container 
+selected.focus.label-text.color                                md.sys.color.on-secondary-container 
+selected.focus.state-layer.color                               md.sys.color.on-secondary-container 
+selected.focus.state-layer.opacity                             md.sys.state.focus.state-layer-opacity {"opacity":0.1}
+selected.hover.label-text.color                                md.sys.color.on-secondary-container 
+selected.hover.state-layer.color                               md.sys.color.on-secondary-container 
+selected.hover.state-layer.opacity                             md.sys.state.hover.state-layer-opacity {"opacity":0.08}
+selected.label-text.color                                      md.sys.color.on-secondary-container 
+selected.outline.width                                         {"length":{"unit":"DIPS"}} {"length":{"unit":"DIPS"}}
+selected.pressed.label-text.color                              md.sys.color.on-secondary-container 
+selected.pressed.state-layer.color                             md.sys.color.on-secondary-container 
+selected.pressed.state-layer.opacity                           md.sys.state.pressed.state-layer-opacity {"opacity":0.1}
+unselected.focus.label-text.color                              md.sys.color.on-surface-variant 
+unselected.focus.outline.color                                 md.sys.color.on-surface-variant 
+unselected.focus.state-layer.color                             md.sys.color.on-surface-variant 
+unselected.focus.state-layer.opacity                           md.sys.state.focus.state-layer-opacity {"opacity":0.1}
+unselected.hover.label-text.color                              md.sys.color.on-surface-variant 
+unselected.hover.state-layer.color                             md.sys.color.on-surface-variant 
+unselected.hover.state-layer.opacity                           md.sys.state.hover.state-layer-opacity {"opacity":0.08}
+unselected.label-text.color                                    md.sys.color.on-surface-variant 
+unselected.outline.color                                       md.sys.color.outline-variant 
+unselected.outline.width                                       {"length":{"value":1,"unit":"DIPS"}} {"length":{"value":1,"unit":"DIPS"}}
+unselected.pressed.label-text.color                            md.sys.color.on-surface-variant 
+unselected.pressed.state-layer.color                           md.sys.color.on-surface-variant 
+unselected.pressed.state-layer.opacity                         md.sys.state.pressed.state-layer-opacity {"opacity":0.1}
+with-avatar.avatar.shape                                       md.sys.shape.corner.full {"shape":{"family":"SHAPE_FAMILY_CIRCULAR"}}
+with-avatar.avatar.size                                        {"length":{"value":24,"unit":"DIPS"}} {"length":{"value":24,"unit":"DIPS"}}
+with-avatar.disabled.avatar.opacity                            {"opacity":0.38} {"opacity":0.38}
+with-leading-icon.disabled.leading-icon.color                  md.sys.color.on-surface 
+with-leading-icon.disabled.leading-icon.opacity                {"opacity":0.38} {"opacity":0.38}
+with-leading-icon.leading-icon.size                            {"length":{"value":18,"unit":"DIPS"}} {"length":{"value":18,"unit":"DIPS"}}
+with-leading-icon.selected.focus.leading-icon.color            md.sys.color.primary 
+with-leading-icon.selected.hover.leading-icon.color            md.sys.color.primary 
+with-leading-icon.selected.leading-icon.color                  md.sys.color.primary 
+with-leading-icon.selected.pressed.leading-icon.color          md.sys.color.primary 
+with-leading-icon.unselected.focus.leading-icon.color          md.sys.color.primary 
+with-leading-icon.unselected.hover.leading-icon.color          md.sys.color.primary 
+with-leading-icon.unselected.leading-icon.color                md.sys.color.on-surface-variant 
+with-leading-icon.unselected.pressed.leading-icon.color        md.sys.color.primary 
+with-trailing-icon.disabled.trailing-icon.color                md.sys.color.on-surface 
+with-trailing-icon.disabled.trailing-icon.opacity              {"opacity":0.38} {"opacity":0.38}
+with-trailing-icon.selected.focus.trailing-icon.color          md.sys.color.on-secondary-container 
+with-trailing-icon.selected.hover.trailing-icon.color          md.sys.color.on-secondary-container 
+with-trailing-icon.selected.pressed.trailing-icon.color        md.sys.color.on-secondary-container 
+with-trailing-icon.selected.trailing-icon.color                md.sys.color.on-secondary-container 
+with-trailing-icon.trailing-icon.size                          {"length":{"value":18,"unit":"DIPS"}} {"length":{"value":18,"unit":"DIPS"}}
+with-trailing-icon.unselected.focus.trailing-icon.color        md.sys.color.on-surface-variant 
+with-trailing-icon.unselected.hover.trailing-icon.color        md.sys.color.on-surface-variant 
+with-trailing-icon.unselected.pressed.trailing-icon.color      md.sys.color.on-surface-variant 
+with-trailing-icon.unselected.trailing-icon.color              md.sys.color.on-surface-variant

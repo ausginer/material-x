@@ -287,27 +287,7 @@ const ROWS: Readonly<Record<string, readonly Row[]>> = {
   'mx-chip-set': [
     {
       state: 'named, with a chip of each kind',
-      html: `<mx-chip-set aria-label="Actions"><mx-assist-chip>${ICON_SLOT}Copy</mx-assist-chip><mx-filter-chip selected>Images</mx-filter-chip><mx-input-chip removelabel="Remove Ping Qiang">Ping Qiang</mx-input-chip><mx-suggestion-chip>Reply</mx-suggestion-chip></mx-chip-set>`,
-    },
-  ],
-  'mx-assist-chip': [
-    {
-      state: 'in a set, with an icon',
-      html: `<mx-chip-set aria-label="Actions"><mx-assist-chip>${ICON_SLOT}Copy</mx-assist-chip><mx-assist-chip elevated>Share</mx-assist-chip></mx-chip-set>`,
-    },
-    {
-      state: 'disabled',
-      html: '<mx-chip-set aria-label="Actions"><mx-assist-chip disabled>Copy</mx-assist-chip></mx-chip-set>',
-    },
-  ],
-  'mx-suggestion-chip': [
-    {
-      state: 'in a set',
-      html: '<mx-chip-set aria-label="Suggestions"><mx-suggestion-chip>Reply</mx-suggestion-chip><mx-suggestion-chip elevated>Forward</mx-suggestion-chip></mx-chip-set>',
-    },
-    {
-      state: 'disabled',
-      html: '<mx-chip-set aria-label="Suggestions"><mx-suggestion-chip disabled>Reply</mx-suggestion-chip></mx-chip-set>',
+      html: `<mx-chip-set aria-label="Actions"><mx-filter-chip>${ICON_SLOT}Videos</mx-filter-chip><mx-filter-chip selected>Images</mx-filter-chip><mx-input-chip removelabel="Remove Ping Qiang">Ping Qiang</mx-input-chip></mx-chip-set>`,
     },
   ],
   'mx-filter-chip': [

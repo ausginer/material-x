@@ -4,7 +4,6 @@ import type ScrollField from '../../src/scroll-field/scroll-field.ts';
 import '../../src/text-field/text-field.ts';
 import { centreOf, nextFrame } from '../browser.ts';
 import {
-  countChanges,
   createField,
   getRange,
   getScroller,
@@ -530,25 +529,33 @@ describe('The events', () => {
   });
 
   it(
-    'should be one change for 40 notches 100ms apart, after the field has stood still',
+    'should have a change only after the field has stood still, for 40 notches 100ms apart',
     { tags: ['playwright'], timeout: 30_000 },
     async () => {
       const field = await createField({ max: '1000', value: '40' });
       const log = recordEvents(field);
-      let scrolled = 0;
-      let changed = 0;
-      getScroller(field).addEventListener('scroll', () => {
-        scrolled = performance.now();
-      });
+      // How long the field had stood still at each `change`. On a busy machine,
+      // two notches can come so far apart that each has its own.
+      const rests: number[] = [];
+      let scrolled = Infinity;
+      // Runs before the field's own listener, which starts the field's wait.
+      field.shadowRoot!.addEventListener(
+        'scroll',
+        () => {
+          scrolled = performance.now();
+        },
+        { capture: true },
+      );
       field.addEventListener('change', () => {
-        changed = performance.now();
+        rests.push(performance.now() - scrolled);
+        // A second `change` without a scroll before it is one too many.
+        scrolled = Infinity;
       });
 
       await turnWheel(field, 120, 40, 100);
 
-      expect(countChanges(log)).toBe(1);
       expect(log.at(-1)).toBe(`change ${field.value}`);
-      expect(changed - scrolled).toBeGreaterThanOrEqual(REST_MS - 5);
+      expect(rests.filter((rest) => rest < REST_MS - 5)).toStrictEqual([]);
       expect(readMiddle(field).offset).toBe(0);
     },
   );

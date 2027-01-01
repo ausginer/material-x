@@ -7,13 +7,14 @@ This is a copy. The official page wins wherever this copy differs. Official page
 - Guidelines: <https://m3.material.io/components/chips/guidelines>
 - Accessibility: <https://m3.material.io/components/chips/accessibility>
 
-Material Design 3 content by Google LLC, from the official pages above, under CC BY 4.0 (<https://creativecommons.org/licenses/by/4.0/>). Modified: converted to Markdown, without the site's chrome, images and baseline content, and with token values from tproc's store at its release ⟨2026-12-01_23-50-07⟩. This project isn't affiliated with, sponsored by or endorsed by Google. Page release 2026-12-17_12-20-16, pulled on 2026-12-30.
+Material Design 3 content by Google LLC, from the official pages above, under CC BY 4.0 (<https://creativecommons.org/licenses/by/4.0/>). Modified: converted to Markdown, without the site's chrome, images and baseline content, and with token values from tproc's store at its release ⟨2026-12-01_23-50-07⟩. This project isn't affiliated with, sponsored by or endorsed by Google. Page release 2026-12-17_12-20-16, pulled on 2027-01-01.
 
 Left out of this copy:
 
 - "Differences from M2 to M3 baseline" and its parts, Overview tab, a heading with the word baseline — <https://m3.material.io/components/chips/overview#efcb23ed-8e3f-49af-9a0f-17d7887ba7ac>
 - "Baseline variants: Filter, suggestion, assist, & input chips" and its parts, Specs tab, a heading with the word baseline — <https://m3.material.io/components/chips/specs#a39caa6d-30e3-40e3-8550-17977dd06791>
 - "Baseline chips" and its parts, Specs tab, a heading with the word baseline — <https://m3.material.io/components/chips/specs#0f4f7421-7fa7-4f4e-bfc1-202d37a584c6>
+- the M3 column of a variant table, Specs tab, an M3 and an M3 Expressive column — <https://m3.material.io/components/chips/specs#3492c971-8568-4ba9-ae25-21153f3504de>
 - "Assist chips (baseline)" and its parts, Guidelines tab, a heading with the word baseline — <https://m3.material.io/components/chips/guidelines#8d453d50-8d8e-43aa-9ae3-87ed134d2e64>
 - "Suggestion chips (baseline)" and its parts, Guidelines tab, a heading with the word baseline — <https://m3.material.io/components/chips/guidelines#36d7bb16-a9bf-4cf6-a73d-8e05510d66a7>
 
@@ -114,10 +115,10 @@ The avatar configuration rounds corners and adds a leading image. Use this confi
 1. Default
 2. Avatar
 
-| **Category** | **Configuration** | **M3** | **M3 Expressive** |
-| --- | --- | --- | --- |
-| Style | Elevated, outlined | Available | Available |
-| Input chip shape | Default, avatar | Available | Available |
+| **Category** | **Configuration** | **M3 Expressive** |
+| --- | --- | --- |
+| Style | Elevated, outlined | Available |
+| Input chip shape | Default, avatar | Available |
 
 ### Tokens & specs
 

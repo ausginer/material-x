@@ -1,0 +1,13 @@
+import {execFileSync as x} from 'node:child_process';
+const f='packages/material-x/tests/__snapshots__/traits-baseline.json';
+const g=c=>JSON.parse(x('git',['show',c+':'+f],{maxBuffer:1e9}));
+const main=g('123f97c75'),head=g('54e1b643e'),pre=g('f4191de61');
+const gone=['mx-assist-chip','mx-suggestion-chip'];
+console.log('main',main.length,'head',head.length,'pre-merge',pre.length);
+console.log('only in main',main.filter(e=>!head.some(h=>h.tag===e.tag)).map(e=>e.tag??JSON.stringify(e).slice(0,80)),'only in head',head.filter(e=>!main.some(h=>h.tag===e.tag)).map(e=>e.tag));
+const ren=s=>s==='ChipLike'?'FilterChipLike':s==='symbol:ChipLike'?'symbol:FilterChipLike':s;
+const norm=(v,r)=>{ if(Array.isArray(v)){const a=v.map(i=>norm(i,r)); return a.every(i=>i&&typeof i==='object'&&'key' in i)?a.sort((p,q)=>p.key<q.key?-1:1):a;} if(v&&typeof v==='object')return Object.fromEntries(Object.entries(v).filter(([k])=>!(r&&gone.includes(k))).map(([k,w])=>[r?ren(k):k,k==='key'&&r?ren(w):norm(w,r)])); return v;};
+const A=JSON.stringify(norm(main.filter(e=>!gone.includes(e.tag)),true)),B=JSON.stringify(norm(head,false));
+console.log('main minus the two elements, with the rename == head:',A===B);
+if(A!==B){const a=norm(main.filter(e=>!gone.includes(e.tag)),true),b=norm(head,false);a.forEach((e,i)=>{if(JSON.stringify(e)!==JSON.stringify(b[i]))console.log('differs',e.tag,b[i]?.tag)})}
+console.log('names of the removed elements left in head:',/assist|suggestion/i.test(JSON.stringify(head)),' ChipLike left:',/"(symbol:)?ChipLike"/.test(JSON.stringify(head)),' KeepOpen entries:',head.filter(e=>e.instanceOf&&'KeepOpen' in e.instanceOf).length);
