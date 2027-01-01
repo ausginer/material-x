@@ -1,0 +1,40 @@
+// Do the previous and next cards have the same boxes in two builds, on each page that has them, with the text at its own size?
+// Run in packages/site, from a copy of this file there: BASE=<dist of the base> NEW=<dist of the change> node part-2-cards.ts. It reads each 1px from 320 to 364px, and eight wider windows. "Other" is a box that differs by more than 0.2px, or other lines of a title.
+import { serveSite } from './tests/support/serve.ts';
+import { ENGINE, launchBrowser, listPages, openPage, waitForFonts } from './tests/support/site.ts';
+const servers = await Promise.all([serveSite(process.env['BASE']!), serveSite(process.env['NEW']!)]);
+const browser = await launchBrowser();
+const widths = [...Array.from({ length: 45 }, (_, index) => 320 + index), 390, 412, 599, 600, 700, 840, 1200, 1440];
+const read = () => {
+  const range = document.createRange();
+  return [...document.querySelectorAll('.neighbors mx-link-card')].map((card) => {
+    const { left, top, width, height } = card.shadowRoot!.querySelector('.host')!.getBoundingClientRect();
+    range.selectNodeContents(card.querySelector('.neighbor-title')!);
+    return { box: [left, top + scrollY, width, height], lines: new Set([...range.getClientRects()].map((rect) => rect.top)).size };
+  });
+};
+let count = 0;
+for (const path of (await listPages()).map((page) => page.replace(/index\.html$/u, '')).filter((page) => /^material-x\/(?:components|spec)\//u.test(page))) {
+  const pages = await Promise.all(servers.map(async ({ url }) => {
+    const page = await openPage(browser, { viewport: { width: 320, height: 800 }, reducedMotion: 'reduce' });
+    await page.goto(url + path);
+    await waitForFonts(page);
+    return page;
+  }));
+  if (await pages[0]!.locator('.neighbors').count()) {
+    count++;
+    const other: number[] = [];
+    let unequal = 0;
+    for (const width of widths) {
+      const [before, after] = await Promise.all(pages.map(async (page) => { await page.setViewportSize({ width, height: 800 }); return page.evaluate(read); }));
+      // The page above the cards can end at another height only with another layout, which the comparison of the builds reads.
+      if (before!.some(({ box, lines }, index) => lines !== after![index]!.lines || box.some((value, side) => Math.abs(value - after![index]!.box[side]!) > 0.2))) other.push(width);
+      if (after![0]!.box[1] === after![1]!.box[1]) unequal = Math.max(unequal, Math.abs(after![0]!.box[2]! - after![1]!.box[2]!));
+    }
+    if (other.length || unequal > 0.2) console.log(ENGINE, '/' + path, 'other at', other.length ? other[0] + '-' + other.at(-1) + 'px, ' + other.length + ' widths' : 'none', '| side by side, unequal by up to', unequal.toFixed(1));
+  }
+  await Promise.all(pages.map((page) => page.context().close()));
+}
+console.log(ENGINE, count, 'pages with cards read at', widths.length, 'widths');
+await browser.close();
+await Promise.all(servers.map((server) => server.close()));

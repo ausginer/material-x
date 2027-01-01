@@ -1,0 +1,53 @@
+// Takes each repair out of the built site in turn and runs the rows that must then fail.
+// Run in packages/site after a build of the site, from a copy of this file there: BUILD=<a copy of dist> CONFIG=<a Vitest config whose global setup builds nothing> node part-2-mutate.ts [first] [last]
+import { execFileSync, spawnSync } from 'node:child_process';
+import { readdir, readFile, writeFile } from 'node:fs/promises';
+
+const { BUILD, CONFIG } = process.env;
+const [first = 0, last = Infinity] = process.argv.slice(2).map(Number);
+const mutations: ReadonlyArray<readonly [name: string, rows: string, from: string | RegExp, to: string]> = [
+  ['a long word of a title is not divided', 'ET[12]', 'main :is(h1,h2,h3){overflow-wrap:break-word}', ''],
+  ["Home's title has no limit from the window", 'ET7', /font-size:min\((clamp\(2\.25rem,1\.5rem \+ 3\.5vw,4\.5rem\)),[^)]*\)/gu, 'font-size:$1'],
+  ['the variants have no scroll area', 'ET[1236]', '.controls mx-connected-button-group{box-sizing:border-box;max-inline-size:calc(100% + 16px);margin:-8px;padding:8px;overflow-x:auto}', ''],
+  ['the variants have no room for the focus indicator', 'ET6', 'max-inline-size:calc(100% + 16px);margin:-8px;padding:8px;overflow-x:auto}', 'max-inline-size:100%;overflow-x:auto}'],
+  ["the bar's controls are as wide as their content", 'ET[12]', 'gap:12px 24px;min-inline-size:0;display:flex', 'gap:12px 24px;display:flex'],
+  ['the swatches do not wrap', 'ET[123]', '.seeds{flex-wrap:wrap;', '.seeds{'],
+  ["the facts' addresses do not break", 'ET[12]', /(body-small-size\));overflow-wrap:anywhere;flex-wrap:wrap;gap:4px 16px/gu, '$1;flex-wrap:wrap;gap:4px 16px'],
+  ["a button's label does not wrap", 'ET[12]', '::part(impl){white-space:normal;max-block-size:none}', '::part(impl){max-block-size:none}'],
+  ["the cap on a button's height stays", 'ET4', '::part(impl){white-space:normal;max-block-size:none}', '::part(impl){white-space:normal}'],
+  ['an arrow in a label shrinks', 'ET4', '{flex:none;font-size:24px}', '{font-size:24px}'],
+  ['the count has no place to break', 'ET[12]', '<wbr>', ''],
+  ["a path in a step's text is not divided", 'ET[12]', 'p{overflow-wrap:break-word;margin:0}}.get-started-banner', 'p{margin:0}}.get-started-banner'],
+  ["a note's card is at least 220px wide", 'ET1', 'minmax(min(100%,220px),1fr)', 'minmax(220px,1fr)'],
+  ["the size chart's names do not widen their columns", 'ET5', 'grid-template-columns:minmax(auto,1fr)', 'grid-template-columns:minmax(0,1fr)'],
+  ["the closing band's column is as wide as its content", 'ET5', /(\.home-closing\{[^}]*?)grid-template-columns:minmax\(0,1fr\);/gu, '$1'],
+  ["the spec band's column is as wide as its content", 'ET5', /(div:first-child\{)grid-template-columns:minmax\(0,1fr\);/gu, '$1'],
+  ["the facts card's column is as wide as its content", 'ET5', /(\.component-header\{[^}]*?)grid-template-columns:minmax\(0,1fr\);/gu, '$1'],
+  ['the titles keep the display size under 600px', 'ET8', /@media \(width<600px\)\{main h1\{[^}]*\}\}/gu, ''],
+  ['the titles are smaller up to and with 600px', 'ET8', '@media (width<600px){main h1{', '@media (width<=600px){main h1{'],
+  ['the switch of a spec page has no scroll area', 'ET[1236]', '.spec-view{box-sizing:border-box;flex-grow:1;max-inline-size:calc(100% + 16px);margin:-8px;padding:8px;overflow-x:auto}', '.spec-view{flex-grow:1}'],
+  ['the switch of a spec page has no room for the focus indicator', 'ET6', '.spec-view{box-sizing:border-box;flex-grow:1;max-inline-size:calc(100% + 16px);margin:-8px;padding:8px;overflow-x:auto}', '.spec-view{flex-grow:1;max-inline-size:100%;overflow-x:auto}'],
+  ["a label of a spec page's toolbar does not wrap", 'ET[12]', '.component-links,.spec-toolbar)>', '.component-links)>'],
+  ["a spec page's fact is one line that does not break", 'ET[12]', /(\.spec-facts\{[^}]*?>div\{)flex-wrap:wrap;([^}]*\})/gu, '$1$2& dd{white-space:nowrap}'],
+  ['the previous and next cards stay side by side', 'ET[12]', '.neighbors{flex-wrap:wrap;', '.neighbors{'],
+  ['the cards are two columns of a fixed width', 'ET10', '.neighbors{flex-wrap:wrap;gap:12px;margin-block-start:24px;display:flex;', '.neighbors{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-block-start:24px;display:grid;'],
+  ['the cards are two columns and a long word is divided', 'ET10', '.neighbors{flex-wrap:wrap;gap:12px;margin-block-start:24px;display:flex;', '.neighbors{overflow-wrap:anywhere;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-block-start:24px;display:grid;'],
+  ['the basis of a card is 12px under half', 'ET10', 'flex:calc(50% - 7px)', 'flex:calc(50% - 12px)'],
+  ['an icon grows with the text in its own box', 'ET4', /(?:-webkit-)?text-size-adjust:none;?/gu, ''],
+  ['main hides what does not fit, in place of the title, count and variants repairs', 'ET[125]', /main :is\(h1,h2,h3\)\{overflow-wrap:break-word\}/gu, 'main{overflow-x:hidden}'],
+];
+const files = (await readdir('dist', { recursive: true })).filter((file) => /\.(?:css|html|js)$/u.test(file) && !file.startsWith('pagefind'));
+
+for (const [name, rows, from, to] of mutations.slice(first, last)) {
+  const changed: string[] = [];
+  for (const file of files) {
+    const text = await readFile('dist/' + file, 'utf8');
+    const next = text.replaceAll(from, to);
+    if (next !== text) { changed.push(file); await writeFile('dist/' + file, next); }
+  }
+  if (!changed.length) { console.log('NOT FOUND', name); continue; }
+  const { stdout, stderr } = spawnSync('aube', ['exec', 'vitest', 'run', '-c', CONFIG!, 'tests/rows/enlarged-text.node.test.ts', '-t', rows], { encoding: 'utf8', env: { ...process.env, NO_COLOR: '1' } });
+  const failed = new Set([...(stdout + stderr).matchAll(/FAIL .*?:\d+ > (.*)/gu)].map(([, row]) => row));
+  console.log((failed.size ? 'CAUGHT ' : 'MISSED ') + name + ' (' + changed.length + ' files; ' + rows + ')\n   ' + (/Tests .*/u.exec(stdout)?.[0] ?? 'NO RESULT') + '\n   ' + [...failed].join('\n   '));
+  for (const file of changed) execFileSync('cp', [BUILD + '/' + file, 'dist/' + file]);
+}

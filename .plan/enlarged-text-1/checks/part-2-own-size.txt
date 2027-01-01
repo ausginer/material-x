@@ -1,0 +1,451 @@
+The text at its own size, in Chromium, 2027-01-01 (probes/part-2-compare-builds.ts.txt): this branch against a build of main at 5c538454f, whose titles under 600px have 32px and a line of 40px, but for Home's and Get started's.
+A switch's or a variants' group is left out, and its members are read.
+Each entry is a page, and how many boxes of each kind differ over the widths read. {} is none. The kinds named here paint nothing, but for those of Home's chart, which move by up to 0.02px, and the line above a facts card's links at 320px, which is 0.14px longer. "TEXT" is a line of text that differs.
+
+1. Ten pages at 320, 360, 412, 599, 600, 840, 1200 and 1440px
+
+/material-x/ {"/li/code":64,"/ul.size-chart/li":3,"/li/span.size-bar":3,"/li/span.size-value":2}
+/material-x/components/ {}
+/material-x/components/navigation-bar/ {"/mx-card.component-header/div.table-scroll":1,"/mx-card.component-header/dl.component-facts":1,"/dl.component-facts/div":1,"/div/dt":1,"/div/dd":1,"/dd/a.spec-link":1,"/mx-card.component-header/div.component-links":1}
+/material-x/components/buttons/ {"/mx-card.component-header/div.table-scroll":1,"/mx-card.component-header/dl.component-facts":1,"/dl.component-facts/div":1,"/div/dt":1,"/div/dd":1,"/dd/a.spec-link":1,"/mx-card.component-header/div.component-links":1}
+/material-x/spec/components/buttons/ {"/div.fact-status/dt":8,"/div/dt":30}
+/material-x/get-started/ {}
+/roadmap/ {}
+/api/ {}
+/404.html {}
+/material-x/spec/ {}
+
+2. Every page at 320px: the number of pages, the first of them or all, and the kinds
+
+6 /404.html and others {}
+34 /material-x/components/app-bars/ and others {"/mx-card.component-header/div.table-scroll":1,"/mx-card.component-header/dl.component-facts":1,"/dl.component-facts/div":1,"/div/dt":1,"/div/dd":1,"/dd/a.spec-link":1,"/mx-card.component-header/div.component-links":1}
+1 /material-x/ {"/li/code":8}
+38 /material-x/spec/components/all-buttons/ and others {"/div/dt":2}
+35 /material-x/spec/components/app-bars/ and others {"/div.fact-status/dt":1,"/div/dt":2}
+1 /material-x/spec/foundations/content-design/global-writing/ {"/nav.neighbors/mx-link-card.previous":1,"/mx-link-card.previous#/a.host":1,"/a.host/slot":2,"/a.host/span.outline":2,"/a.host/div.ripple":2,"/mx-link-card.previous/span.neighbor-label":1,"/mx-link-card.previous/span.neighbor-title":1,"/nav.neighbors/mx-link-card.next":1,"/mx-link-card.next#/a.host":1,"/mx-link-card.next/span.neighbor-label":1,"/mx-link-card.next/span.neighbor-title":1,"/div/dt":2}
+1 /material-x/spec/foundations/content-design/overview/ {"/nav.neighbors/mx-link-card.previous":1,"/nav.neighbors/mx-link-card.next":1,"/mx-link-card.next#/a.host":1,"/a.host/slot":1,"/a.host/span.outline":1,"/a.host/div.ripple":1,"/mx-link-card.next/span.neighbor-label":1,"/mx-link-card.next/span.neighbor-title":1,"/div/dt":2}
+4 /material-x/spec/foundations/interaction/states/ /material-x/spec/foundations/layout/breakpoints/ /material-x/spec/styles/color/choosing-a-scheme/ /material-x/spec/styles/ {"/div.frame":1,"/div.frame/div.content":1,"/div.content/main.spec-page":1,"/main.spec-page/nav.neighbors":1,"/nav.neighbors/mx-link-card.previous":1,"/mx-link-card.previous#/a.host":1,"/a.host/slot":2,"/a.host/span.outline":2,"/a.host/div.ripple":2,"/mx-link-card.previous/span.neighbor-label":1,"/mx-link-card.previous/span.neighbor-title":1,"/nav.neighbors/mx-link-card.next":1,"/mx-link-card.next#/a.host":1,"/mx-link-card.next/span.neighbor-label":1,"/mx-link-card.next/span.neighbor-title":1,"/main.spec-page/aside.spec-side":1,"/aside.spec-side/mx-card.agents-card":1,"/mx-card.agents-card/h":1,"/mx-card.agents-card/p":1,"/p/a":1,"/mx-card.agents-card/pre":1,"/pre/code":1,"/code/span.syntax-
+
+The cards of global-writing/ and overview/ move by 0.05px.
+
+3. The four pages whose cards change, at 320px, in full
+
+chromium /material-x/spec/foundations/interaction/states/ 320:53 of 1570 differ 
+     /div.frame2 0.00 64.00 320.00 23797.86
+  -> 0.00 64.00 320.00 23865.86 
+     /div.frame2/div.content1 0.00 64.00 320.00 23797.86
+  -> 0.00 64.00 320.00 23865.86 
+     /div.content1/main.spec-page0 0.00 64.00 320.00 23468.86
+  -> 0.00 64.00 320.00 23536.86 
+     /main.spec-page0/nav.neighbors8 24.00 22193.86 272.00 104.00
+  -> 24.00 22193.86 272.00 172.00 
+     /nav.neighbors8/mx-link-card.previous0 24.00 22193.86 130.00 104.00
+  -> 24.00 22193.86 272.00 80.00 
+     /mx-link-card.previous0#/a.host0 24.00 22193.86 130.00 104.00
+  -> 24.00 22193.86 272.00 80.00 
+     /a.host0/slot0 40.00 22209.86 98.00 72.00
+  -> 40.00 22209.86 240.00 48.00 
+     /a.host0/span.outline1 24.00 22193.86 130.00 104.00
+  -> 24.00 22193.86 272.00 80.00 
+     /a.host0/div.ripple2 24.00 22193.86 130.00 104.00
+  -> 24.00 22193.86 272.00 80.00 
+     /mx-link-card.previous0/span.neighbor-label0 40.00 22209.86 98.00 24.00
+  -> 40.00 22209.86 240.00 24.00 
+     /mx-link-card.previous0/span.neighbor-title1 40.00 22233.86 98.00 24.00
+  -> 40.00 22233.86 240.00 24.00 
+     /nav.neighbors8/mx-link-card.next1 166.00 22193.86 130.00 104.00
+  -> 24.00 22285.86 272.00 80.00 
+     /mx-link-card.next1#/a.host0 166.00 22193.86 145.28 104.00
+  -> 24.00 22285.86 272.00 80.00 
+     /a.host0/slot0 182.00 22209.86 113.28 72.00
+  -> 40.00 22301.86 240.00 48.00 
+     /a.host0/span.outline1 166.00 22193.86 145.28 104.00
+  -> 24.00 22285.86 272.00 80.00 
+     /a.host0/div.ripple2 166.00 22193.86 145.28 104.00
+  -> 24.00 22285.86 272.00 80.00 
+     /mx-link-card.next1/span.neighbor-label0 182.00 22209.86 113.28 24.00
+  -> 40.00 22301.86 240.00 24.00 
+     /mx-link-card.next1/span.neighbor-title1 182.00 22233.86 113.28 48.00
+  -> 40.00 22325.86 240.00 24.00 
+     TEXT /div.frame2/div.content1/main.spec-page0/nav.neighbors8/mx-link-card.next1/span.neighbor-title1 Bidirectionality¦& RTL
+  -> TEXT /div.frame2/div.content1/main.spec-page0/nav.neighbors8/mx-link-card.next1/span.neighbor-title1 Bidirectionality & RTL 
+     /main.spec-page0/aside.spec-side9 24.00 22329.86 272.00 1179.00
+  -> 24.00 22397.86 272.00 1179.00 
+     /aside.spec-side9/mx-card.agents-card0 24.00 22329.86 272.00 995.00
+  -> 24.00 22397.86 272.00 995.00 
+     /mx-card.agents-card0/h20 48.00 22345.86 224.00 24.00
+  -> 48.00 22413.86 224.00 24.00 
+     /mx-card.agents-card0/p1 48.00 22385.86 224.00 72.00
+  -> 48.00 22453.86 224.00 72.00 
+     /p1/a0 199.63 22435.86 56.70 19.00
+  -> 199.63 22503.86 56.70 19.00 
+     /mx-card.agents-card0/pre2 48.00 22473.86 224.00 799.00
+  -> 48.00 22541.86 224.00 799.00 
+     /pre2/code0 64.00 22489.86 192.53 766.00
+  -> 64.00 22557.86 192.53 766.00 
+     /code0/span.syntax-name0 64.00 22489.86 92.42 16.00
+  -> 64.00 22557.86 92.42 16.00 
+     /code0/span.syntax-name1 64.00 22964.86 100.13 16.00
+  -> 64.00 23032.86 100.13 16.00 
+     /code0/span.syntax-string2 87.11 23014.86 77.02 16.00
+  -> 87.11 23082.86 77.02 16.00 
+     /code0/span.syntax-string3 87.11 23114.86 84.72 16.00
+  -> 87.11 23182.86 84.72 16.00 
+     /mx-card.agents-card0/p.agents-format3 48.00 23284.86 224.00 24.00
+  -> 48.00 23352.86 224.00 24.00 
+     /p.agents-format3/a0 48.00 23289.86 143.70 14.00
+  -> 48.00 23357.86 143.70 14.00 
+     /aside.spec-side9/dl.spec-facts1 24.00 23340.86 272.00 168.00
+  -> 24.00 23408.86 272.00 168.00 
+     /dl.spec-facts1/div0 32.00 23340.86 256.00 48.00
+  -> 32.00 23408.86 256.00 48.00 
+     /div0/dt0 32.00 23340.86 93.67 48.00
+  -> 32.00 23408.86 93.67 48.00 
+     /div0/dd1 141.67 23340.86 146.33 48.00
+  -> 141.67 23408.86 146.33 48.00 
+     /dl.spec-facts1/div1 32.00 23396.86 256.00 48.00
+  -> 32.00 23464.86 256.00 48.00 
+     /div1/dt0 32.00 23396.86 93.67 48.00
+  -> 32.00 23464.86 93.67 48.00 
+     /div1/dd1 141.67 23396.86 146.33 48.00
+  -> 141.67 23464.86 146.33 48.00 
+     /dl.spec-facts1/div2 32.00 23452.86 256.00 24.00
+  -> 32.00 23520.86 256.00 24.00 
+     /div2/dt0 32.00 23452.86 32.30 24.00
+  -> 32.00 23520.86 232.30 24.00 
+     /div2/dd1 280.30 23452.86 7.70 24.00
+  -> 280.30 23520.86 7.70 24.00 
+     /dl.spec-facts1/div3 32.00 23484.86 256.00 24.00
+  -> 32.00 23552.86 256.00 24.00 
+     /div3/dt0 32.00 23484.86 85.36 24.00
+  -> 32.00 23552.86 232.30 24.00 
+     /div3/dd1 280.30 23484.86 7.70 24.00
+  -> 280.30 23552.86 7.70 24.00 
+     /div.content1/footer1 24.00 23532.86 272.00 193.00
+  -> 24.00 23600.86 272.00 193.00 
+     /footer1/p.notices0 24.00 23557.86 272.00 80.00
+  -> 24.00 23625.86 272.00 80.00 
+     /footer1/nav.links1 24.00 23653.86 272.00 48.00
+  -> 24.00 23721.86 272.00 48.00 
+     /nav.links1/a0 24.00 23653.86 45.77 16.00
+  -> 24.00 23721.86 45.77 16.00 
+     /nav.links1/a1 85.77 23653.86 43.27 16.00
+  -> 85.77 23721.86 43.27 16.00 
+     /nav.links1/a2 145.03 23653.86 70.75 16.00
+  -> 145.03 23721.86 70.75 16.00 
+     /nav.links1/a3 24.00 23685.86 67.52 16.00
+  -> 24.00 23753.86 67.52 16.00 
+     /nav.links1/a4 107.52 23685.86 23.39 16.00
+  -> 107.52 23753.86 23.39 16.00
+
+chromium /material-x/spec/foundations/layout/breakpoints/ 320:51 of 1662 differ 
+     /div.frame2 0.00 64.00 320.00 29206.91
+  -> 0.00 64.00 320.00 29250.91 
+     /div.frame2/div.content1 0.00 64.00 320.00 29206.91
+  -> 0.00 64.00 320.00 29250.91 
+     /div.content1/main.spec-page0 0.00 64.00 320.00 28877.91
+  -> 0.00 64.00 320.00 28921.91 
+     /main.spec-page0/nav.neighbors8 24.00 27634.91 272.00 128.00
+  -> 24.00 27634.91 272.00 172.00 
+     /nav.neighbors8/mx-link-card.previous0 24.00 27634.91 130.00 128.00
+  -> 24.00 27634.91 272.00 80.00 
+     /mx-link-card.previous0#/a.host0 24.00 27634.91 145.28 128.00
+  -> 24.00 27634.91 272.00 80.00 
+     /a.host0/slot0 40.00 27650.91 113.28 96.00
+  -> 40.00 27650.91 240.00 48.00 
+     /a.host0/span.outline1 24.00 27634.91 145.28 128.00
+  -> 24.00 27634.91 272.00 80.00 
+     /a.host0/div.ripple2 24.00 27634.91 145.28 128.00
+  -> 24.00 27634.91 272.00 80.00 
+     /mx-link-card.previous0/span.neighbor-label0 40.00 27650.91 113.28 24.00
+  -> 40.00 27650.91 240.00 24.00 
+     /mx-link-card.previous0/span.neighbor-title1 40.00 27674.91 113.28 48.00
+  -> 40.00 27674.91 240.00 24.00 
+     TEXT /div.frame2/div.content1/main.spec-page0/nav.neighbors8/mx-link-card.previous0/span.neighbor-title1 Bidirectionality¦& RTL
+  -> TEXT /div.frame2/div.content1/main.spec-page0/nav.neighbors8/mx-link-card.previous0/span.neighbor-title1 Bidirectionality & RTL 
+     /nav.neighbors8/mx-link-card.next1 166.00 27634.91 130.00 128.00
+  -> 24.00 27726.91 272.00 80.00 
+     /mx-link-card.next1#/a.host0 166.00 27634.91 130.00 128.00
+  -> 24.00 27726.91 272.00 80.00 
+     /a.host0/slot0 182.00 27650.91 98.00 96.00
+  -> 40.00 27742.91 240.00 48.00 
+     /a.host0/span.outline1 166.00 27634.91 130.00 128.00
+  -> 24.00 27726.91 272.00 80.00 
+     /a.host0/div.ripple2 166.00 27634.91 130.00 128.00
+  -> 24.00 27726.91 272.00 80.00 
+     /mx-link-card.next1/span.neighbor-label0 182.00 27650.91 98.00 24.00
+  -> 40.00 27742.91 240.00 24.00 
+     /mx-link-card.next1/span.neighbor-title1 182.00 27674.91 98.00 72.00
+  -> 40.00 27766.91 240.00 24.00 
+     TEXT /div.frame2/div.content1/main.spec-page0/nav.neighbors8/mx-link-card.next1/span.neighbor-title1 Canonical¦layout¦examples
+  -> TEXT /div.frame2/div.content1/main.spec-page0/nav.neighbors8/mx-link-card.next1/span.neighbor-title1 Canonical layout examples 
+     /main.spec-page0/aside.spec-side9 24.00 27794.91 272.00 1123.00
+  -> 24.00 27838.91 272.00 1123.00 
+     /aside.spec-side9/mx-card.agents-card0 24.00 27794.91 272.00 995.00
+  -> 24.00 27838.91 272.00 995.00 
+     /mx-card.agents-card0/h20 48.00 27810.91 224.00 24.00
+  -> 48.00 27854.91 224.00 24.00 
+     /mx-card.agents-card0/p1 48.00 27850.91 224.00 72.00
+  -> 48.00 27894.91 224.00 72.00 
+     /p1/a0 199.63 27900.91 56.70 19.00
+  -> 199.63 27944.91 56.70 19.00 
+     /mx-card.agents-card0/pre2 48.00 27938.91 224.00 799.00
+  -> 48.00 27982.91 224.00 799.00 
+     /pre2/code0 64.00 27954.91 192.53 766.00
+  -> 64.00 27998.91 192.53 766.00 
+     /code0/span.syntax-name0 64.00 27954.91 92.42 16.00
+  -> 64.00 27998.91 92.42 16.00 
+     /code0/span.syntax-name1 64.00 28429.91 100.13 16.00
+  -> 64.00 28473.91 100.13 16.00 
+     /code0/span.syntax-string2 87.11 28479.91 77.02 16.00
+  -> 87.11 28523.91 77.02 16.00 
+     /code0/span.syntax-string3 87.11 28579.91 84.72 16.00
+  -> 87.11 28623.91 84.72 16.00 
+     /mx-card.agents-card0/p.agents-format3 48.00 28749.91 224.00 24.00
+  -> 48.00 28793.91 224.00 24.00 
+     /p.agents-format3/a0 48.00 28754.91 143.70 14.00
+  -> 48.00 28798.91 143.70 14.00 
+     /aside.spec-side9/dl.spec-facts1 24.00 28805.91 272.00 112.00
+  -> 24.00 28849.91 272.00 112.00 
+     /dl.spec-facts1/div0 32.00 28805.91 256.00 48.00
+  -> 32.00 28849.91 256.00 48.00 
+     /div0/dt0 32.00 28805.91 93.67 48.00
+  -> 32.00 28849.91 93.67 48.00 
+     /div0/dd1 141.67 28805.91 146.33 48.00
+  -> 141.67 28849.91 146.33 48.00 
+     /dl.spec-facts1/div1 32.00 28861.91 256.00 24.00
+  -> 32.00 28905.91 256.00 24.00 
+     /div1/dt0 32.00 28861.91 32.30 24.00
+  -> 32.00 28905.91 232.30 24.00 
+     /div1/dd1 280.30 28861.91 7.70 24.00
+  -> 280.30 28905.91 7.70 24.00 
+     /dl.spec-facts1/div2 32.00 28893.91 256.00 24.00
+  -> 32.00 28937.91 256.00 24.00 
+     /div2/dt0 32.00 28893.91 85.36 24.00
+  -> 32.00 28937.91 232.30 24.00 
+     /div2/dd1 280.30 28893.91 7.70 24.00
+  -> 280.30 28937.91 7.70 24.00 
+     /div.content1/footer1 24.00 28941.91 272.00 193.00
+  -> 24.00 28985.91 272.00 193.00 
+     /footer1/p.notices0 24.00 28966.91 272.00 80.00
+  -> 24.00 29010.91 272.00 80.00 
+     /footer1/nav.links1 24.00 29062.91 272.00 48.00
+  -> 24.00 29106.91 272.00 48.00 
+     /nav.links1/a0 24.00 29062.91 45.77 16.00
+  -> 24.00 29106.91 45.77 16.00 
+     /nav.links1/a1 85.77 29062.91 43.27 16.00
+  -> 85.77 29106.91 43.27 16.00 
+     /nav.links1/a2 145.03 29062.91 70.75 16.00
+  -> 145.03 29106.91 70.75 16.00 
+     /nav.links1/a3 24.00 29094.91 67.52 16.00
+  -> 24.00 29138.91 67.52 16.00 
+     /nav.links1/a4 107.52 29094.91 23.39 16.00
+  -> 107.52 29138.91 23.39 16.00
+
+chromium /material-x/spec/styles/color/choosing-a-scheme/ 320:51 of 795 differ 
+     /div.frame2 0.00 64.00 320.00 6205.00
+  -> 0.00 64.00 320.00 6249.00 
+     /div.frame2/div.content1 0.00 64.00 320.00 6205.00
+  -> 0.00 64.00 320.00 6249.00 
+     /div.content1/main.spec-page0 0.00 64.00 320.00 5876.00
+  -> 0.00 64.00 320.00 5920.00 
+     /main.spec-page0/nav.neighbors8 24.00 4633.00 272.00 128.00
+  -> 24.00 4633.00 272.00 172.00 
+     /nav.neighbors8/mx-link-card.previous0 24.00 4633.00 130.00 128.00
+  -> 24.00 4633.00 272.00 80.00 
+     /mx-link-card.previous0#/a.host0 24.00 4633.00 148.56 128.00
+  -> 24.00 4633.00 272.00 80.00 
+     /a.host0/slot0 40.00 4649.00 116.56 96.00
+  -> 40.00 4649.00 240.00 48.00 
+     /a.host0/span.outline1 24.00 4633.00 148.56 128.00
+  -> 24.00 4633.00 272.00 80.00 
+     /a.host0/div.ripple2 24.00 4633.00 148.56 128.00
+  -> 24.00 4633.00 272.00 80.00 
+     /mx-link-card.previous0/span.neighbor-label0 40.00 4649.00 116.56 24.00
+  -> 40.00 4649.00 240.00 24.00 
+     /mx-link-card.previous0/span.neighbor-title1 40.00 4673.00 116.56 48.00
+  -> 40.00 4673.00 240.00 24.00 
+     TEXT /div.frame2/div.content1/main.spec-page0/nav.neighbors8/mx-link-card.previous0/span.neighbor-title1 Advanced¦customizations
+  -> TEXT /div.frame2/div.content1/main.spec-page0/nav.neighbors8/mx-link-card.previous0/span.neighbor-title1 Advanced customizations 
+     /nav.neighbors8/mx-link-card.next1 166.00 4633.00 130.00 128.00
+  -> 24.00 4725.00 272.00 80.00 
+     /mx-link-card.next1#/a.host0 166.00 4633.00 130.00 128.00
+  -> 24.00 4725.00 272.00 80.00 
+     /a.host0/slot0 182.00 4649.00 98.00 96.00
+  -> 40.00 4741.00 240.00 48.00 
+     /a.host0/span.outline1 166.00 4633.00 130.00 128.00
+  -> 24.00 4725.00 272.00 80.00 
+     /a.host0/div.ripple2 166.00 4633.00 130.00 128.00
+  -> 24.00 4725.00 272.00 80.00 
+     /mx-link-card.next1/span.neighbor-label0 182.00 4649.00 98.00 24.00
+  -> 40.00 4741.00 240.00 24.00 
+     /mx-link-card.next1/span.neighbor-title1 182.00 4673.00 98.00 72.00
+  -> 40.00 4765.00 240.00 24.00 
+     TEXT /div.frame2/div.content1/main.spec-page0/nav.neighbors8/mx-link-card.next1/span.neighbor-title1 Dynamic¦color¦schemes
+  -> TEXT /div.frame2/div.content1/main.spec-page0/nav.neighbors8/mx-link-card.next1/span.neighbor-title1 Dynamic color schemes 
+     /main.spec-page0/aside.spec-side9 24.00 4793.00 272.00 1123.00
+  -> 24.00 4837.00 272.00 1123.00 
+     /aside.spec-side9/mx-card.agents-card0 24.00 4793.00 272.00 995.00
+  -> 24.00 4837.00 272.00 995.00 
+     /mx-card.agents-card0/h20 48.00 4809.00 224.00 24.00
+  -> 48.00 4853.00 224.00 24.00 
+     /mx-card.agents-card0/p1 48.00 4849.00 224.00 72.00
+  -> 48.00 4893.00 224.00 72.00 
+     /p1/a0 199.63 4899.00 56.70 19.00
+  -> 199.63 4943.00 56.70 19.00 
+     /mx-card.agents-card0/pre2 48.00 4937.00 224.00 799.00
+  -> 48.00 4981.00 224.00 799.00 
+     /pre2/code0 64.00 4953.00 192.53 766.00
+  -> 64.00 4997.00 192.53 766.00 
+     /code0/span.syntax-name0 64.00 4953.00 92.42 16.00
+  -> 64.00 4997.00 92.42 16.00 
+     /code0/span.syntax-name1 64.00 5428.00 100.13 16.00
+  -> 64.00 5472.00 100.13 16.00 
+     /code0/span.syntax-string2 87.11 5478.00 77.02 16.00
+  -> 87.11 5522.00 77.02 16.00 
+     /code0/span.syntax-string3 87.11 5578.00 84.72 16.00
+  -> 87.11 5622.00 84.72 16.00 
+     /mx-card.agents-card0/p.agents-format3 48.00 5748.00 224.00 24.00
+  -> 48.00 5792.00 224.00 24.00 
+     /p.agents-format3/a0 48.00 5753.00 143.70 14.00
+  -> 48.00 5797.00 143.70 14.00 
+     /aside.spec-side9/dl.spec-facts1 24.00 5804.00 272.00 112.00
+  -> 24.00 5848.00 272.00 112.00 
+     /dl.spec-facts1/div0 32.00 5804.00 256.00 48.00
+  -> 32.00 5848.00 256.00 48.00 
+     /div0/dt0 32.00 5804.00 93.67 48.00
+  -> 32.00 5848.00 93.67 48.00 
+     /div0/dd1 141.67 5804.00 146.33 48.00
+  -> 141.67 5848.00 146.33 48.00 
+     /dl.spec-facts1/div1 32.00 5860.00 256.00 24.00
+  -> 32.00 5904.00 256.00 24.00 
+     /div1/dt0 32.00 5860.00 32.30 24.00
+  -> 32.00 5904.00 232.30 24.00 
+     /div1/dd1 280.30 5860.00 7.70 24.00
+  -> 280.30 5904.00 7.70 24.00 
+     /dl.spec-facts1/div2 32.00 5892.00 256.00 24.00
+  -> 32.00 5936.00 256.00 24.00 
+     /div2/dt0 32.00 5892.00 85.36 24.00
+  -> 32.00 5936.00 232.30 24.00 
+     /div2/dd1 280.30 5892.00 7.70 24.00
+  -> 280.30 5936.00 7.70 24.00 
+     /div.content1/footer1 24.00 5940.00 272.00 193.00
+  -> 24.00 5984.00 272.00 193.00 
+     /footer1/p.notices0 24.00 5965.00 272.00 80.00
+  -> 24.00 6009.00 272.00 80.00 
+     /footer1/nav.links1 24.00 6061.00 272.00 48.00
+  -> 24.00 6105.00 272.00 48.00 
+     /nav.links1/a0 24.00 6061.00 45.77 16.00
+  -> 24.00 6105.00 45.77 16.00 
+     /nav.links1/a1 85.77 6061.00 43.27 16.00
+  -> 85.77 6105.00 43.27 16.00 
+     /nav.links1/a2 145.03 6061.00 70.75 16.00
+  -> 145.03 6105.00 70.75 16.00 
+     /nav.links1/a3 24.00 6093.00 67.52 16.00
+  -> 24.00 6137.00 67.52 16.00 
+     /nav.links1/a4 107.52 6093.00 23.39 16.00
+  -> 107.52 6137.00 23.39 16.00
+
+chromium /material-x/spec/styles/ 320:51 of 716 differ 
+     /div.frame2 0.00 64.00 320.00 4749.78
+  -> 0.00 64.00 320.00 4793.78 
+     /div.frame2/div.content1 0.00 64.00 320.00 4749.78
+  -> 0.00 64.00 320.00 4793.78 
+     /div.content1/main.spec-page0 0.00 64.00 320.00 4420.78
+  -> 0.00 64.00 320.00 4464.78 
+     /main.spec-page0/nav.neighbors8 24.00 3177.78 272.00 128.00
+  -> 24.00 3177.78 272.00 172.00 
+     /nav.neighbors8/mx-link-card.previous0 24.00 3177.78 130.00 128.00
+  -> 24.00 3177.78 272.00 80.00 
+     /mx-link-card.previous0#/a.host0 24.00 3177.78 130.00 128.00
+  -> 24.00 3177.78 272.00 80.00 
+     /a.host0/slot0 40.00 3193.78 98.00 96.00
+  -> 40.00 3193.78 240.00 48.00 
+     /a.host0/span.outline1 24.00 3177.78 130.00 128.00
+  -> 24.00 3177.78 272.00 80.00 
+     /a.host0/div.ripple2 24.00 3177.78 130.00 128.00
+  -> 24.00 3177.78 272.00 80.00 
+     /mx-link-card.previous0/span.neighbor-label0 40.00 3193.78 98.00 24.00
+  -> 40.00 3193.78 240.00 24.00 
+     /mx-link-card.previous0/span.neighbor-title1 40.00 3217.78 98.00 72.00
+  -> 40.00 3217.78 240.00 24.00 
+     TEXT /div.frame2/div.content1/main.spec-page0/nav.neighbors8/mx-link-card.previous0/span.neighbor-title1 Design for¦immersive¦XR
+  -> TEXT /div.frame2/div.content1/main.spec-page0/nav.neighbors8/mx-link-card.previous0/span.neighbor-title1 Design for immersive XR 
+     /nav.neighbors8/mx-link-card.next1 166.00 3177.78 130.00 128.00
+  -> 24.00 3269.78 272.00 80.00 
+     /mx-link-card.next1#/a.host0 166.00 3177.78 148.56 128.00
+  -> 24.00 3269.78 272.00 80.00 
+     /a.host0/slot0 182.00 3193.78 116.56 96.00
+  -> 40.00 3285.78 240.00 48.00 
+     /a.host0/span.outline1 166.00 3177.78 148.56 128.00
+  -> 24.00 3269.78 272.00 80.00 
+     /a.host0/div.ripple2 166.00 3177.78 148.56 128.00
+  -> 24.00 3269.78 272.00 80.00 
+     /mx-link-card.next1/span.neighbor-label0 182.00 3193.78 116.56 24.00
+  -> 40.00 3285.78 240.00 24.00 
+     /mx-link-card.next1/span.neighbor-title1 182.00 3217.78 116.56 48.00
+  -> 40.00 3309.78 240.00 24.00 
+     TEXT /div.frame2/div.content1/main.spec-page0/nav.neighbors8/mx-link-card.next1/span.neighbor-title1 Advanced¦customizations
+  -> TEXT /div.frame2/div.content1/main.spec-page0/nav.neighbors8/mx-link-card.next1/span.neighbor-title1 Advanced customizations 
+     /main.spec-page0/aside.spec-side9 24.00 3337.78 272.00 1123.00
+  -> 24.00 3381.78 272.00 1123.00 
+     /aside.spec-side9/mx-card.agents-card0 24.00 3337.78 272.00 995.00
+  -> 24.00 3381.78 272.00 995.00 
+     /mx-card.agents-card0/h20 48.00 3353.78 224.00 24.00
+  -> 48.00 3397.78 224.00 24.00 
+     /mx-card.agents-card0/p1 48.00 3393.78 224.00 72.00
+  -> 48.00 3437.78 224.00 72.00 
+     /p1/a0 199.63 3443.78 56.70 19.00
+  -> 199.63 3487.78 56.70 19.00 
+     /mx-card.agents-card0/pre2 48.00 3481.78 224.00 799.00
+  -> 48.00 3525.78 224.00 799.00 
+     /pre2/code0 64.00 3497.78 192.53 766.00
+  -> 64.00 3541.78 192.53 766.00 
+     /code0/span.syntax-name0 64.00 3497.78 92.42 16.00
+  -> 64.00 3541.78 92.42 16.00 
+     /code0/span.syntax-name1 64.00 3972.78 100.13 16.00
+  -> 64.00 4016.78 100.13 16.00 
+     /code0/span.syntax-string2 87.11 4022.78 77.02 16.00
+  -> 87.11 4066.78 77.02 16.00 
+     /code0/span.syntax-string3 87.11 4122.78 84.72 16.00
+  -> 87.11 4166.78 84.72 16.00 
+     /mx-card.agents-card0/p.agents-format3 48.00 4292.78 224.00 24.00
+  -> 48.00 4336.78 224.00 24.00 
+     /p.agents-format3/a0 48.00 4297.78 143.70 14.00
+  -> 48.00 4341.78 143.70 14.00 
+     /aside.spec-side9/dl.spec-facts1 24.00 4348.78 272.00 112.00
+  -> 24.00 4392.78 272.00 112.00 
+     /dl.spec-facts1/div0 32.00 4348.78 256.00 48.00
+  -> 32.00 4392.78 256.00 48.00 
+     /div0/dt0 32.00 4348.78 93.67 48.00
+  -> 32.00 4392.78 93.67 48.00 
+     /div0/dd1 141.67 4348.78 146.33 48.00
+  -> 141.67 4392.78 146.33 48.00 
+     /dl.spec-facts1/div1 32.00 4404.78 256.00 24.00
+  -> 32.00 4448.78 256.00 24.00 
+     /div1/dt0 32.00 4404.78 32.30 24.00
+  -> 32.00 4448.78 232.30 24.00 
+     /div1/dd1 280.30 4404.78 7.70 24.00
+  -> 280.30 4448.78 7.70 24.00 
+     /dl.spec-facts1/div2 32.00 4436.78 256.00 24.00
+  -> 32.00 4480.78 256.00 24.00 
+     /div2/dt0 32.00 4436.78 85.36 24.00
+  -> 32.00 4480.78 232.30 24.00 
+     /div2/dd1 280.30 4436.78 7.70 24.00
+  -> 280.30 4480.78 7.70 24.00 
+     /div.content1/footer1 24.00 4484.78 272.00 193.00
+  -> 24.00 4528.78 272.00 193.00 
+     /footer1/p.notices0 24.00 4509.78 272.00 80.00
+  -> 24.00 4553.78 272.00 80.00 
+     /footer1/nav.links1 24.00 4605.78 272.00 48.00
+  -> 24.00 4649.78 272.00 48.00 
+     /nav.links1/a0 24.00 4605.78 45.77 16.00
+  -> 24.00 4649.78 45.77 16.00 
+     /nav.links1/a1 85.77 4605.78 43.27 16.00
+  -> 85.77 4649.78 43.27 16.00 
+     /nav.links1/a2 145.03 4605.78 70.75 16.00
+  -> 145.03 4649.78 70.75 16.00 
+     /nav.links1/a3 24.00 4637.78 67.52 16.00
+  -> 24.00 4681.78 67.52 16.00 
+     /nav.links1/a4 107.52 4637.78 23.39 16.00
+  -> 107.52 4681.78 23.39 16.00

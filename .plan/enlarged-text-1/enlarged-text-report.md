@@ -1,6 +1,8 @@
-# The site's pages fit a small phone with enlarged text: the first part
+# The site's pages fit a small phone with enlarged text
 
 The implementer's report for [#1339](https://github.com/ausginer/material-x/issues/1339) r1, on `repo/enlarged-text-1` from `7fbba234d`, 2026-12-31. The [plan](enlarged-text-plan.md) has the approach, and [`repo:RD-292`](../decisions/RD-292.md) the properties.
+
+**The second part is [below](#the-second-part),** and it changes some of what the first one says.
 
 ## What is done
 
@@ -34,13 +36,40 @@ The row of #1278 on the recolor bar's lines read the box of the variants' group,
 - the least width of a tile on Components, which would otherwise go 8px into the page's padding at 240px;
 - the rules that only keep the look at the text's own size, apart from the title of Navigation bar. They are the count's margin, the links' margin, and the icon size, the padding and the alignment of Home's buttons. Witness 9 reads them.
 
-## What is left for the second part
-
-1. `main` with #1286 and #1322, then the spec pages: the switch _Rendered_ and _Markdown_, the facts and the toolbar's buttons, and the parts that #1322 adds.
-2. The previous and next cards. Then the rule that hides them goes out of the rows.
-3. The spec page in `PAGES` of the rows, and in ET3 the _Markdown_ view and the list of pages. In ET6, the switch.
-4. Witness 9 again, against a build of `main` with those two.
-5. After #1342, or in it: `.seeds` becomes `site-seeds` in the rule that wraps the swatches.
-6. The status sentence of `repo:RD-292`.
-
 **Not read:** a real phone, and the files of rows that this part doesn't touch, which `verify` runs.
+
+## The second part
+
+On 2027-01-01, for #1339 r2 and then the draft of r3, which adds property 6 of `RD-292` and witness 10. `main` is merged up to `5c538454f`, with #1286, #1343, #1355 and #1342. The whole unit is done with it.
+
+- **The titles are 32px under 600px,** by one rule for the shared title. The rules for Components and API reference, the one that gave a component's title 4px of room, and the spec pages' own rule under 600px are gone. From 600px to 1199px, the spec pages keep their 45px.
+- **_Rendered_ and _Markdown_** scroll in their own area, as the color variants do. The area takes the free space of its row, where a margin did before. An automatic margin and the padding together would make the toolbar wrap in windows up to 8px wider than today.
+- **The toolbar's labels wrap,** by the rule that Home's buttons have.
+- **A value of the spec page's facts** that doesn't fit beside its name is on the next line, and breaks only where it is wider than the whole line. The trial breaks it beside its name.
+- **The previous and next cards** are by property 6.
+- **The swatches:** #1342 keeps the class `seeds`, so the rule that wraps them needs no new name. Step 6 of the plan's work list has nothing to do.
+
+### The rows
+
+- **ET10 is witness 10.** ET1 to ET8 now open the spec page too, and no rule hides the cards. ET3 also opens the list of spec pages and the _Markdown_ view, and ET6 reads the switch. ET8 reads the titles' size.
+- **ET4 reads the icons at 200% too,** against the width of the drawn icon and not the font size alone, because #1355 keeps them whole.
+- **The rows TB2 of the spec page's toolbar changed:** they read the switch's box without its padding, as the changed row of #1278 does.
+
+### Readings
+
+All in Chromium.
+
+- **The width of the 119 pages and of the 404 page:** none is wider than its window, at 240px and at 320px with the text at 200%.
+- **[The mutations](checks/part-2-mutations.txt):** each fails a row.
+- **[The text at its own size](checks/part-2-own-size.txt), witness 9,** against a build of `main` at `5c538454f` with the titles' new size: ten pages at the eight widths, and every page at 320px. Lines of text and drawn boxes differ on the four pages of property 6 alone. In addition, the names in the spec page's facts have wider boxes, which paint nothing.
+- **[The cards](checks/part-2-cards.txt)** of all 113 pages that have them, at each 1px from 320 to 364px and at eight wider windows: only the four pages differ, up to 350px and 356px. Side by side, two cards are at most 1.6px unequal.
+- **The toolbar** of the Buttons spec page at each 1px from 320 to 1700px: each control is where it is on `main`.
+
+- **The site's rows:** the whole suite ran before the cards' basis was 7px, and eight files of it again after the merge of #1342: 660 of 662 rows pass. Every row that failed in either run passes now, but for one that timed out. Most of them failed on a machine with a load of about 50, where a limit of time was too short. The toolbar's rows TB2 are the exception, and they are [changed](#the-rows). The one left is the snapshot's _should serialize the site to the same bytes a second time_, which reached its limit of 240 seconds in both runs. `verify` runs it.
+
+### Files shared with other open units
+
+- **#1358:** `spec.styles.css`, `components.styles.css` and `spec-page.node.test.ts`. It also makes the list of pages open in a side sheet, so the rows of ET3 for the two lists must open the sheet after it.
+- **#1324 with #1367:** none.
+
+**Not read:** a real phone, and the second part in Firefox and WebKit.

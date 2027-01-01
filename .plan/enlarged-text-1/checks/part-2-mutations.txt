@@ -1,0 +1,161 @@
+The rows of enlarged-text.node.test.ts in Chromium, with one repair at a time taken out of the built site (probes/part-2-mutate.ts.txt). 2027-01-01.
+"ET[12]" and the like is the filter of the run, so the rows of the other groups were skipped. A run of 82 rows is from before ET10 was there.
+The four runs on the variants, the bar and the swatches were made after the merge of #1342, and the others before it.
+One run was made with another mutation first: without the rule that puts a fact's value on the next line, no page is too wide, because the value breaks at its hyphens beside its name. The entry here is of the cause itself, a value that doesn't break.
+
+CAUGHT a long word of a title is not divided (1 files; ET[12])
+   Tests  4 failed | 11 passed | 67 skipped (82)
+   ET2: the page's width at 320px with every text at 200% > should not be wider than the window on /material-x/
+   ET2: the page's width at 320px with every text at 200% > should not be wider than the window on /material-x/components/
+   ET2: the page's width at 320px with every text at 200% > should not be wider than the window on /material-x/components/navigation-bar/
+   ET2: the page's width at 320px with every text at 200% > should not be wider than the window on /material-x/components/buttons/
+CAUGHT Home's title has no limit from the window (1 files; ET7)
+   Tests  3 failed | 1 passed | 78 skipped (82)
+   ET7: Home with the root's font size enlarged > should fit the window, with each word of the title whole, at 320px with the root at 150%
+   ET7: Home with the root's font size enlarged > should fit the window, with each word of the title whole, at 440px with the root at 200%
+   ET7: Home with the root's font size enlarged > should fit the window, with each word of the title whole, at 320px with the root at 200%
+CAUGHT the variants have no scroll area (2 files; ET[1236])
+   Tests  6 failed | 23 passed | 56 skipped (85)
+   ET1: the page's width at 240px > should not be wider than the window on /material-x/
+   ET2: the page's width at 320px with every text at 200% > should not be wider than the window on /material-x/
+   ET3: what a visitor opens > should fit the palette's popover and its content in the window at 240px
+   ET3: what a visitor opens > should fit the palette's popover and its content in the window at 320px with every text at 200%
+   ET6: a row of choices at 240px > should be one line that shows the last one's focus indicator whole at its end in the palette's popover
+   ET6: a row of choices at 240px > should be one line that shows the last one's focus indicator whole at its end in Home's bar
+CAUGHT the variants have no room for the focus indicator (3 files; ET6)
+   Tests  3 failed | 82 skipped (85)
+   ET6: a row of choices at 240px > should be one line that shows the last one's focus indicator whole at its end in the palette's popover
+   ET6: a row of choices at 240px > should be one line that shows the last one's focus indicator whole at its end in Home's bar
+   ET6: a row of choices at 240px > should be one line that shows the last one's focus indicator whole at its end in a spec page's toolbar
+CAUGHT the bar's controls are as wide as their content (1 files; ET[12])
+   Tests  2 failed | 16 passed | 67 skipped (85)
+   ET1: the page's width at 240px > should not be wider than the window on /material-x/
+   ET2: the page's width at 320px with every text at 200% > should not be wider than the window on /material-x/
+CAUGHT the swatches do not wrap (2 files; ET[123])
+   Tests  2 failed | 24 passed | 59 skipped (85)
+   ET1: the page's width at 240px > should not be wider than the window on /material-x/
+   ET3: what a visitor opens > should fit the palette's popover and its content in the window at 240px
+CAUGHT the facts' addresses do not break (1 files; ET[12])
+   Tests  4 failed | 11 passed | 67 skipped (82)
+   ET1: the page's width at 240px > should not be wider than the window on /material-x/components/navigation-bar/
+   ET1: the page's width at 240px > should not be wider than the window on /material-x/components/buttons/
+   ET2: the page's width at 320px with every text at 200% > should not be wider than the window on /material-x/components/navigation-bar/
+   ET2: the page's width at 320px with every text at 200% > should not be wider than the window on /material-x/components/buttons/
+CAUGHT a button's label does not wrap (1 files; ET[12])
+   Tests  7 failed | 8 passed | 67 skipped (82)
+   ET1: the page's width at 240px > should not be wider than the window on /material-x/
+   ET1: the page's width at 240px > should not be wider than the window on /material-x/components/navigation-bar/
+   ET1: the page's width at 240px > should not be wider than the window on /material-x/components/buttons/
+   ET2: the page's width at 320px with every text at 200% > should not be wider than the window on /material-x/
+   ET2: the page's width at 320px with every text at 200% > should not be wider than the window on /material-x/components/navigation-bar/
+   ET2: the page's width at 320px with every text at 200% > should not be wider than the window on /material-x/components/buttons/
+   ET2: the page's width at 320px with every text at 200% > should not be wider than the window on /material-x/spec/components/buttons/
+CAUGHT the cap on a button's height stays (1 files; ET4)
+   Tests  4 failed | 10 passed | 68 skipped (82)
+   ET4: the buttons > should hold their labels and icons and not overlap on /material-x/ at 320px with every text at 200%
+   ET4: the buttons > should hold their labels and icons and not overlap on /material-x/components/navigation-bar/ at 320px with every text at 200%
+   ET4: the buttons > should hold their labels and icons and not overlap on /material-x/components/buttons/ at 320px with every text at 200%
+   ET4: the buttons > should hold their labels and icons and not overlap on /material-x/spec/components/buttons/ at 320px with every text at 200%
+CAUGHT an arrow in a label shrinks (1 files; ET4)
+   Tests  2 failed | 12 passed | 68 skipped (82)
+   ET4: the buttons > should hold their labels and icons and not overlap on /material-x/ at 240px
+   ET4: the buttons > should hold their labels and icons and not overlap on /material-x/ at 320px with every text at 200%
+CAUGHT the count has no place to break (62 files; ET[12])
+   Tests  4 failed | 11 passed | 67 skipped (82)
+   ET1: the page's width at 240px > should not be wider than the window on /material-x/
+   ET1: the page's width at 240px > should not be wider than the window on /roadmap/
+   ET2: the page's width at 320px with every text at 200% > should not be wider than the window on /material-x/
+   ET2: the page's width at 320px with every text at 200% > should not be wider than the window on /roadmap/
+CAUGHT a path in a step's text is not divided (1 files; ET[12])
+   Tests  2 failed | 13 passed | 67 skipped (82)
+   ET1: the page's width at 240px > should not be wider than the window on /material-x/get-started/
+   ET2: the page's width at 320px with every text at 200% > should not be wider than the window on /material-x/get-started/
+CAUGHT a note's card is at least 220px wide (1 files; ET1)
+   Tests  2 failed | 5 passed | 75 skipped (82)
+   ET1: the page's width at 240px > should not be wider than the window on /material-x/components/navigation-bar/
+   ET1: the page's width at 240px > should not be wider than the window on /material-x/components/buttons/
+CAUGHT the size chart's names do not widen their columns (1 files; ET5)
+   Tests  2 failed | 18 passed | 62 skipped (82)
+   ET5: nothing is cut off or covered > should keep the names of Home's size chart apart at 240px
+   ET5: nothing is cut off or covered > should keep the names of Home's size chart apart at 320px with every text at 200%
+CAUGHT the closing band's column is as wide as its content (1 files; ET5)
+   Tests  1 failed | 19 passed | 62 skipped (82)
+   ET5: nothing is cut off or covered > should keep the content of .home-band out of its padding on /material-x/ at 320px with every text at 200%
+CAUGHT the spec band's column is as wide as its content (1 files; ET5)
+   Tests  1 failed | 19 passed | 62 skipped (82)
+   ET5: nothing is cut off or covered > should keep the content of .home-band out of its padding on /material-x/ at 320px with every text at 200%
+CAUGHT the facts card's column is as wide as its content (1 files; ET5)
+   Tests  2 failed | 18 passed | 62 skipped (82)
+   ET5: nothing is cut off or covered > should keep the content of .component-header out of its padding on /material-x/components/navigation-bar/ at 240px
+   ET5: nothing is cut off or covered > should keep the content of .component-header out of its padding on /material-x/components/navigation-bar/ at 320px with every text at 200%
+CAUGHT the titles keep the display size under 600px (1 files; ET8)
+   Tests  13 failed | 5 passed | 64 skipped (82)
+   ET8: a title at its own size > should be 32px on /material-x/spec/components/buttons/ at 320px
+   ET8: a title at its own size > should be 32px on /material-x/components/ at 320px
+   ET8: a title at its own size > should be 32px on /material-x/components/navigation-bar/ at 320px
+   ET8: a title at its own size > should be 32px on /roadmap/ at 320px
+   ET8: a title at its own size > should be 32px on /404.html at 320px
+   ET8: a title at its own size > should be 32px on /material-x/spec/components/buttons/ at 599px
+   ET8: a title at its own size > should be 32px on /material-x/components/ at 599px
+   ET8: a title at its own size > should be 32px on /material-x/components/navigation-bar/ at 599px
+   ET8: a title at its own size > should be 32px on /roadmap/ at 599px
+   ET8: a title at its own size > should be 32px on /api/ at 599px
+   ET8: a title at its own size > should be 32px on /404.html at 599px
+   ET8: a title at its own size > should be 32px on /api/ at 320px
+   ET8: a title at its own size > should have each word of Navigation bar's title whole at 320px
+CAUGHT the titles are smaller up to and with 600px (1 files; ET8)
+   Tests  5 failed | 13 passed | 64 skipped (82)
+   ET8: a title at its own size > should be 57px on /material-x/components/ at 600px
+   ET8: a title at its own size > should be 57px on /api/ at 600px
+   ET8: a title at its own size > should be 57px on /404.html at 600px
+   ET8: a title at its own size > should be 57px on /material-x/components/navigation-bar/ at 600px
+   ET8: a title at its own size > should be 57px on /roadmap/ at 600px
+CAUGHT the switch of a spec page has no scroll area (1 files; ET[1236])
+   Tests  7 failed | 19 passed | 56 skipped (82)
+   ET1: the page's width at 240px > should not be wider than the window on /material-x/spec/components/buttons/
+   ET2: the page's width at 320px with every text at 200% > should not be wider than the window on /material-x/spec/components/buttons/
+   ET3: what a visitor opens > should fit the list of pages in the window at 240px
+   ET3: what a visitor opens > should fit a spec page's Markdown in the window at 240px
+   ET3: what a visitor opens > should fit the list of pages in the window at 320px with every text at 200%
+   ET3: what a visitor opens > should fit a spec page's Markdown in the window at 320px with every text at 200%
+   ET6: a row of choices at 240px > should be one line that shows the last one's focus indicator whole at its end in a spec page's toolbar
+CAUGHT the switch of a spec page has no room for the focus indicator (1 files; ET6)
+   Tests  1 failed | 2 passed | 79 skipped (82)
+   ET6: a row of choices at 240px > should be one line that shows the last one's focus indicator whole at its end in a spec page's toolbar
+CAUGHT a label of a spec page's toolbar does not wrap (1 files; ET[12])
+   Tests  1 failed | 14 passed | 67 skipped (82)
+   ET2: the page's width at 320px with every text at 200% > should not be wider than the window on /material-x/spec/components/buttons/
+CAUGHT an icon grows with the text in its own box (121 files; ET4)
+   Tests  5 failed | 9 passed | 68 skipped (82)
+   ET4: the buttons > should hold their labels and icons and not overlap on /material-x/ at 320px with every text at 200%
+   ET4: the buttons > should hold their labels and icons and not overlap on /material-x/components/navigation-bar/ at 320px with every text at 200%
+   ET4: the buttons > should hold their labels and icons and not overlap on /material-x/components/buttons/ at 320px with every text at 200%
+   ET4: the buttons > should hold their labels and icons and not overlap on /material-x/spec/components/buttons/ at 320px with every text at 200%
+   ET4: the buttons > should hold their labels and icons and not overlap on /material-x/get-started/ at 320px with every text at 200%
+CAUGHT main hides what does not fit, in place of the title, count and variants repairs (1 files; ET[125])
+   Tests  4 failed | 31 passed | 47 skipped (82)
+   ET5: nothing is cut off or covered > should not clip a part of a section or a card on /material-x/ at 320px with every text at 200%
+   ET5: nothing is cut off or covered > should not clip a part of a section or a card on /material-x/components/ at 320px with every text at 200%
+   ET5: nothing is cut off or covered > should not clip a part of a section or a card on /material-x/components/navigation-bar/ at 320px with every text at 200%
+   ET5: nothing is cut off or covered > should not clip a part of a section or a card on /material-x/components/buttons/ at 320px with every text at 200%
+CAUGHT a spec page's fact is one line that does not break (1 files; ET[12])
+   Tests  2 failed | 16 passed | 67 skipped (85)
+   ET1: the page's width at 240px > should not be wider than the window on /material-x/spec/components/buttons/
+   ET2: the page's width at 320px with every text at 200% > should not be wider than the window on /material-x/spec/components/buttons/
+CAUGHT the previous and next cards stay side by side (113 files; ET[12])
+   Tests  4 failed | 14 passed | 67 skipped (85)
+   ET2: the page's width at 320px with every text at 200% > should not be wider than the window on /material-x/components/navigation-bar/
+   ET2: the page's width at 320px with every text at 200% > should not be wider than the window on /material-x/components/buttons/
+   ET10: the previous and next cards at their own size > should be one under the other and hold each word of their titles at 320px
+   ET10: the previous and next cards at their own size > should be whole and hold each word of their titles at 350px
+CAUGHT the cards are two columns of a fixed width (113 files; ET10)
+   Tests  2 failed | 1 passed | 82 skipped (85)
+   ET10: the previous and next cards at their own size > should be one under the other and hold each word of their titles at 320px
+   ET10: the previous and next cards at their own size > should be whole and hold each word of their titles at 350px
+CAUGHT the cards are two columns and a long word is divided (113 files; ET10)
+   Tests  2 failed | 1 passed | 82 skipped (85)
+   ET10: the previous and next cards at their own size > should be one under the other and hold each word of their titles at 320px
+   ET10: the previous and next cards at their own size > should be whole and hold each word of their titles at 350px
+CAUGHT the basis of a card is 12px under half (113 files; ET10)
+   Tests  1 failed | 2 passed | 82 skipped (85)
+   ET10: the previous and next cards at their own size > should be whole and hold each word of their titles at 350px
