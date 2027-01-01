@@ -6,8 +6,8 @@
 
 | Part of #1387 | Where |
 | --- | --- |
-| Properties 1 and 2, the field: a pause of the page isn't a rest | #1379, before it merges |
-| Properties 3 and 4, the four rows | This unit, on `material-x/scroll-field-pause-1`, after #1354 and #1379 have merged |
+| `RD-225` property 11, the field: a pause of the page isn't a rest | #1379, before it merges |
+| Its own properties 1 and 2, the four rows | This unit, on `material-x/scroll-field-pause-1`, after #1354 and #1379 have merged |
 
 **The field's repair is in #1379** because the `proof-1` of its feature proof has the same cause, and is that unit's own property. The [ruling](#the-ruling) is there, with the approach, the readings and the list for its implementer. This unit changes no source of the field.
 
@@ -46,7 +46,7 @@ Both can still change. Read these before the work, and return to the architect w
 ## The work
 
 1. `packages/material-x/tests/scroll-field/scroll-field-scrolling.browser.test.ts`: the four rows. The fixtures change only when two of the rows need the same new thing.
-2. The witnesses of properties 3 and 4, in Chromium. The review runs the other engines. The finger's rows run in Chromium alone.
+2. The witnesses of properties 1 and 2, in Chromium. The review runs the other engines. The finger's rows run in Chromium alone.
 3. The links of #1387 that lead to a merged branch go to `main`. That is the architect's.
 
 **One session can do the whole unit,** as [`agent-workflow.md`](../../.agents/docs/agent-workflow.md#one-architect-session-for-a-whole-unit) allows, when the coordinator gives it: one file of rows changes, and the fixture that repairs them is there.
