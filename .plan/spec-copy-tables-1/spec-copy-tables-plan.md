@@ -16,7 +16,9 @@ The unit adds no mechanism. Both solutions are in the tool that writes the copy,
 | #1288 | `expressiveTable` in `convert.ts` leaves out the column and the rows, and `convertPage` records the part | It compares a head cell's Markdown with the column's name, and the Markdown of a bold cell has its marks |
 | #1346 | `wrap` in `html.ts` keeps the outer spaces of bold text outside its marks | `renderModule` in `build.ts` writes its marks itself, around the store's name as it is |
 
-The only change outside the tool and its copy is one row of the site's tests, because #1346's property 2 is about the page that the site renders.
+Two changes are outside the tool and its copy. The site's tests get the rows of #1346's property 2, which is about the page that the site renders. The root's `devDependencies` get `satteri`, at the version that the site already has, because #1346's witness 1 asks for a CommonMark parser in the tool's own tests, and this is the one that the site renders the copy with.
+
+**Amended 2027-01-01 by the architect, with the code:** this paragraph named the site's row alone, and the plan didn't say which parser witness 3 uses.
 
 ## Readings
 
