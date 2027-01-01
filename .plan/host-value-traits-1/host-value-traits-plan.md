@@ -20,6 +20,14 @@
 
 No test is added. A row that reads the absence of an export would guard nothing that the type check doesn't, and #755 added none.
 
+## What the change gives
+
+Read on 2027-01-01, at the commit that removes the two functions.
+
+- **The build** ([`checks/build.txt`](checks/build.txt)): of core's 102 built files, the script, the declarations and the source map of `traits/checkable` and `traits/valuable` differ, and no other. They lose the two functions and the imports that only those used. The four names that stay are exported as before.
+- **The checks:** the repository's typecheck passes, the examples in JSDoc included. Core's 659 tests pass in Chromium, and so does `packages/material-x/tests/traits-baseline.browser.test.ts`. Core's API reference builds with no error and names neither function.
+- **The README** has `checked: boolean` alone beside `Checkable`.
+
 ## Beside #1362
 
 #1362 rewrites core's long JSDoc, and it changes neither of the two modules nor the README. The two merge in either order with no conflict, and the later one has nothing to do. Its record, `.plan/core-jsdoc-1/core-jsdoc.md`, says that `useCheckable` keeps its text and its code. That is about its own unit, and is true on its date.
