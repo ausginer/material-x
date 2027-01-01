@@ -7,7 +7,7 @@ This is a copy. The official page wins wherever this copy differs. Official page
 - Guidelines: <https://m3.material.io/components/floating-action-button/guidelines>
 - Accessibility: <https://m3.material.io/components/floating-action-button/accessibility>
 
-Material Design 3 content by Google LLC, from the official pages above, under CC BY 4.0 (<https://creativecommons.org/licenses/by/4.0/>). Modified: converted to Markdown, without the site's chrome, images and baseline content, and with token values from tproc's store at its release ⟨2026-12-01_23-50-07⟩. This project isn't affiliated with, sponsored by or endorsed by Google. Page release 2026-12-17_12-20-16, pulled on 2026-12-30.
+Material Design 3 content by Google LLC, from the official pages above, under CC BY 4.0 (<https://creativecommons.org/licenses/by/4.0/>). Modified: converted to Markdown, without the site's chrome, images and baseline content, and with token values from tproc's store at its release ⟨2026-12-17_12-20-16⟩. This project isn't affiliated with, sponsored by or endorsed by Google. Page release 2026-12-17_12-20-16, pulled on 2026-12-30.
 
 Left out of this copy:
 
@@ -113,7 +113,7 @@ In the expressive update, the **primary**, **secondary**, and **tertiary** set c
 Use the table's menu to select a token set. FAB tokens are organized by size and color. [Learn more about design tokens](../foundations/design-tokens.md#overview)
 
 <!-- m3-spec:tokens {"type":"TOKEN_TABLE","componentId":"41587918e51cca98","sets":["FAB - Size - Regular","FAB - Size - Medium","FAB - Size - Large","FAB - Color - Tonal primary","FAB - Color - Tonal secondary","FAB - Color - Tonal tertiary","FAB - Color - Primary","FAB - Color - Secondary","FAB - Color - Tertiary"]} -->
-Token values from tproc's store at release 2026-12-01_23-50-07, in the rendered context.
+Token values from tproc's store at release 2026-12-17_12-20-16, in the rendered context.
 
 **FAB - Size - Regular** (`md.comp.fab`)
 
@@ -303,7 +303,7 @@ FABs can use several combinations of **color** and **on-color** styles, such as 
 ### States
 
 States are visual representations used to communicate the status of a component or interactive element.  
-When using a non-default color mapping for FABs, make sure the state layer color is the same as the icon color. For example, the state layer color for the **primary** color style should be `md.sys.color.primary` ⟨store 2026-12-01_23-50-07: md.ref.palette.primary40⟩.
+When using a non-default color mapping for FABs, make sure the state layer color is the same as the icon color. For example, the state layer color for the **primary** color style should be `md.sys.color.primary` ⟨store 2026-12-17_12-20-16: md.ref.palette.primary40⟩.
 
 ![4 states of a FAB shown in light and dark themes.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fm3%2Fimages%2Fmkc6fdu1-06-3P.png?alt=media>) — 2048×1200, `just m3-spec-images components/floating-action-button` → `.m3-spec-cache/images/components/floating-action-button/specs-4.png`
 

@@ -7,7 +7,7 @@ This is a copy. The official page wins wherever this copy differs. Official page
 - Guidelines: <https://m3.material.io/components/chips/guidelines>
 - Accessibility: <https://m3.material.io/components/chips/accessibility>
 
-Material Design 3 content by Google LLC, from the official pages above, under CC BY 4.0 (<https://creativecommons.org/licenses/by/4.0/>). Modified: converted to Markdown, without the site's chrome, images and baseline content, and with token values from tproc's store at its release ⟨2026-12-01_23-50-07⟩. This project isn't affiliated with, sponsored by or endorsed by Google. Page release 2026-12-17_12-20-16, pulled on 2026-12-30.
+Material Design 3 content by Google LLC, from the official pages above, under CC BY 4.0 (<https://creativecommons.org/licenses/by/4.0/>). Modified: converted to Markdown, without the site's chrome, images and baseline content, and with token values from tproc's store at its release ⟨2026-12-17_12-20-16⟩. This project isn't affiliated with, sponsored by or endorsed by Google. Page release 2026-12-17_12-20-16, pulled on 2026-12-30.
 
 Left out of this copy:
 
@@ -124,7 +124,7 @@ The avatar configuration rounds corners and adds a leading image. Use this confi
 Select a component variant below to see its elements, attributes, tokens, and values. [More on design tokens](../foundations/design-tokens.md#overview)
 
 <!-- m3-spec:tokens {"type":"TOKEN_TABLE","componentId":"484a63be03b01a17","sets":["Chips"]} -->
-Token values from tproc's store at release 2026-12-01_23-50-07, in the rendered context.
+Token values from tproc's store at release 2026-12-17_12-20-16, in the rendered context.
 
 **Chips** (`md.comp.chips`)
 

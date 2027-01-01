@@ -107,6 +107,21 @@
       ]
     },
     {
+      "tokenName": "md.sys.measurement.space25",
+      "displayName": "Space 25",
+      "tokenValueType": "LENGTH",
+      "description": ".25 x base measurement",
+      "orderInDisplayGroup": 2,
+      "values": [
+        {
+          "length": {
+            "value": 2,
+            "unit": "DIPS"
+          }
+        }
+      ]
+    },
+    {
       "tokenName": "md.sys.measurement.space250",
       "displayName": "Space 250",
       "tokenValueType": "LENGTH",
@@ -191,21 +206,6 @@
         {
           "length": {
             "value": 10,
-            "unit": "DIPS"
-          }
-        }
-      ]
-    },
-    {
-      "tokenName": "md.sys.measurement.space25",
-      "displayName": "Space 25",
-      "tokenValueType": "LENGTH",
-      "description": ".25 x base measurement",
-      "orderInDisplayGroup": 2,
-      "values": [
-        {
-          "length": {
-            "value": 2,
             "unit": "DIPS"
           }
         }

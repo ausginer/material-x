@@ -7,7 +7,7 @@ This is a copy. The official page wins wherever this copy differs. Official page
 - Guidelines: <https://m3.material.io/components/sliders/guidelines>
 - Accessibility: <https://m3.material.io/components/sliders/accessibility>
 
-Material Design 3 content by Google LLC, from the official pages above, under CC BY 4.0 (<https://creativecommons.org/licenses/by/4.0/>). Modified: converted to Markdown, without the site's chrome, images and baseline content, and with token values from tproc's store at its release ⟨2026-12-01_23-50-07⟩. This project isn't affiliated with, sponsored by or endorsed by Google. Page release 2026-12-17_12-20-16, pulled on 2026-12-30.
+Material Design 3 content by Google LLC, from the official pages above, under CC BY 4.0 (<https://creativecommons.org/licenses/by/4.0/>). Modified: converted to Markdown, without the site's chrome, images and baseline content, and with token values from tproc's store at its release ⟨2026-12-17_12-20-16⟩. This project isn't affiliated with, sponsored by or endorsed by Google. Page release 2026-12-17_12-20-16, pulled on 2026-12-30.
 
 Left out of this copy:
 
@@ -148,14 +148,14 @@ M3: Sliders have new color mappings and support dynamic color
 | Stop indicators | No (default), Yes | Available |
 | Value Indicator | No (default), Yes | Available |
 
-> \*Configurations only available using tokens don’t have implemented presets in code. To change the size, swap the default size tokens `md.comp.slider` ⟨store 2026-12-01_23-50-07: not a token of the store⟩.**xsmall**.\[...\] with those of the desired size.
+> \*Configurations only available using tokens don’t have implemented presets in code. To change the size, swap the default size tokens `md.comp.slider` ⟨store 2026-12-17_12-20-16: not a token of the store⟩.**xsmall**.\[...\] with those of the desired size.
 
 ### Tokens & specs
 
 Slider tokens are organized into a common token set, and token sets for each size. Switch token sets from the table’s menu. [Learn more about design tokens](../foundations/design-tokens.md#overview)
 
 <!-- m3-spec:tokens {"type":"TOKEN_TABLE","componentId":"0045edb815f2325e"} -->
-Token values from tproc's store at release 2026-12-01_23-50-07, in the rendered context.
+Token values from tproc's store at release 2026-12-17_12-20-16, in the rendered context.
 
 **Slider** (`md.comp.slider`)
 

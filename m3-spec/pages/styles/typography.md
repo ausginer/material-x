@@ -8,7 +8,7 @@ This is a copy. The official page wins wherever this copy differs. Official page
 - Applying type: <https://m3.material.io/styles/typography/applying-type>
 - Editorial treatments: <https://m3.material.io/styles/typography/editorial-treatments>
 
-Material Design 3 content by Google LLC, from the official pages above, under CC BY 4.0 (<https://creativecommons.org/licenses/by/4.0/>). Modified: converted to Markdown, without the site's chrome, images and baseline content, and with token values from tproc's store at its release ⟨2026-12-01_23-50-07⟩. This project isn't affiliated with, sponsored by or endorsed by Google. Page release 2026-12-17_12-20-16, pulled on 2026-12-30.
+Material Design 3 content by Google LLC, from the official pages above, under CC BY 4.0 (<https://creativecommons.org/licenses/by/4.0/>). Modified: converted to Markdown, without the site's chrome, images and baseline content, and with token values from tproc's store at its release ⟨2026-12-17_12-20-16⟩. This project isn't affiliated with, sponsored by or endorsed by Google. Page release 2026-12-17_12-20-16, pulled on 2026-12-30.
 
 Use typography to make content readable and beautiful
 
@@ -312,7 +312,7 @@ Each of the 30 styles has a single [token](../foundations/design-tokens.md#overv
 #### Baseline type style tokens
 
 <!-- m3-spec:tokens {"type":"TYPOGRAPHY","componentId":"20543ce18892f7d9","sets":["Type scale"]} -->
-Token values from tproc's store at release 2026-12-01_23-50-07, in the rendered context.
+Token values from tproc's store at release 2026-12-17_12-20-16, in the rendered context.
 
 **Type scale** (`md.sys.typescale`)
 
@@ -554,7 +554,7 @@ The M3 type scale has 15 emphasized type styles. Use both baseline and emphasize
 #### Emphasized type style tokens
 
 <!-- m3-spec:tokens {"type":"TYPOGRAPHY","componentId":"20543ce18892f7d9","sets":["Type scale - Emphasized "]} -->
-Token values from tproc's store at release 2026-12-01_23-50-07, in the rendered context.
+Token values from tproc's store at release 2026-12-17_12-20-16, in the rendered context.
 
 **Type scale - Emphasized ** (`md.sys.typescale.emphasized`)
 
@@ -801,8 +801,8 @@ When used in components, emphasized type styles can communicate hierarchy or imp
 
 Material components don’t use emphasized type styles by default. To use an emphasized type style, swap the baseline token for the emphasized token of the same style. For example:
 
-- Baseline: `md.sys.typescale.display-large` ⟨store 2026-12-01_23-50-07: font-name: md.sys.typescale.display-large.font; font-weight: md.sys.typescale.display-large.weight; font-size: md.sys.typescale.display-large.size; font-tracking: md.sys.typescale.display-large.tracking; line-height: md.sys.typescale.display-large.line-height⟩
-- Emphasized: `md.sys.typescale` ⟨store 2026-12-01_23-50-07: not a token of the store⟩.**emphasized**.display-large
+- Baseline: `md.sys.typescale.display-large` ⟨store 2026-12-17_12-20-16: font-name: md.sys.typescale.display-large.font; font-weight: md.sys.typescale.display-large.weight; font-size: md.sys.typescale.display-large.size; font-tracking: md.sys.typescale.display-large.tracking; line-height: md.sys.typescale.display-large.line-height⟩
+- Emphasized: `md.sys.typescale` ⟨store 2026-12-17_12-20-16: not a token of the store⟩.**emphasized**.display-large
 
 <!-- m3-spec:row -->
 
@@ -852,7 +852,7 @@ Roboto can be replaced with another font, like Roboto Flex
 #### Brand and plain typeface tokens
 
 <!-- m3-spec:tokens {"type":"TYPOGRAPHY","componentId":"20543ce18892f7d9","sets":["Fonts & weights"]} -->
-Token values from tproc's store at release 2026-12-01_23-50-07, in the rendered context.
+Token values from tproc's store at release 2026-12-17_12-20-16, in the rendered context.
 
 **Fonts & weights** (`md.ref.typeface`)
 
@@ -925,7 +925,7 @@ To view the language height tokens:
 - Change the language height context at the top of the token module
 
 <!-- m3-spec:tokens {"type":"TYPOGRAPHY","componentId":"20543ce18892f7d9","sets":["Fonts & weights"]} -->
-Token values from tproc's store at release 2026-12-01_23-50-07, in the rendered context.
+Token values from tproc's store at release 2026-12-17_12-20-16, in the rendered context.
 
 **Fonts & weights** (`md.ref.typeface`)
 
@@ -1528,7 +1528,7 @@ Hyperlinked text must also be underlined.
 
 <!-- m3-spec:cell {"share":2} -->
 
-![In a paragraph, `md.sys.color.primary` ⟨store 2026-12-01_23-50-07: md.ref.palette.primary40⟩ color is applied to an underlined hyperlink.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fm3%2Fimages%2Fmadprtta-31.png?alt=media>) — 1353×600, `just m3-spec-images styles/typography` → `.m3-spec-cache/images/styles/typography/applying-type-31.png`
+![In a paragraph, `md.sys.color.primary` ⟨store 2026-12-17_12-20-16: md.ref.palette.primary40⟩ color is applied to an underlined hyperlink.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fm3%2Fimages%2Fmadprtta-31.png?alt=media>) — 1353×600, `just m3-spec-images styles/typography` → `.m3-spec-cache/images/styles/typography/applying-type-31.png`
 
 Hyperlinks should be underlined and use primary or tertiary color
 
