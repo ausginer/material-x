@@ -4,6 +4,8 @@
 
 **Commit read:** `7a023cb41` on `drag/jsdoc-1`, from `main` at `2ab179851`.
 
+**After the repair:** the unit is accepted at `14c5b5462`, as the [recheck](#recheck-at-14c5b5462) says. The verdict below is the one on `7a023cb41`.
+
 **Verdict:** no condition that a caller has to meet is lost, and the built code is the same. Two sentences or examples can mislead a reader, `reviewer-1` and `reviewer-2`, and the unit isn't accepted before they are answered. `reviewer-3` to `reviewer-5` are smaller.
 
 ## Scope
@@ -120,4 +122,62 @@ packages/drag/src/free-drag.ts | FreeDragController.invalidate | 17 -> 35 words 
 packages/drag/src/kernel/gesture.ts | DraggableController.requestCancel | 10 -> 23 words (+13) | no growth on main before it
 packages/drag/src/shared/landing.ts | landing | 63 -> 75 words (+12) | no growth on main before it
 packages/drag/src/kernel/drag.ts | Drag.requestCancel | 9 -> 19 words (+10) | no growth on main before it
+```
+
+## Recheck at `14c5b5462`
+
+Requested by the coordinator on 2027-01-01, after the repair of `reviewer-1` to `reviewer-5`.
+
+**Verdict:** the five findings are closed, and the unit is accepted at `14c5b5462`. `verify` passed on it, with the browser jobs in Chromium only. One new finding, `reviewer-6`, is on two texts that the unit didn't change, and doesn't hold it.
+
+**Scope:** the eight source files that the repair changes, its new rows, and the record's answers. For each changed text I read whether the code does what it says, and whether a caller who follows it gets that. The rest of the unit wasn't read again.
+
+| Finding | Result | What shows it |
+| --- | --- | --- |
+| `reviewer-1` | **Closed** | An accepted drop on a target that nothing commits is back at its old place, also with a `landing` |
+| `reviewer-2` | **Closed** | The text at `SortableController.invalidate` matches `reconcileCollection`. A row added on either side of the placeholder, or moved there, cancels the drag. One added beyond a neighbor, two far rows swapped, and a row removed beside the item's old place don't. A neighbor or the item itself removed in `onEnd` leaves the drop accepted |
+| `reviewer-3` | **Closed** | The four sentences are gone, and none held a condition. What `y` says instead is true: without the call, the placeholder goes to the wrong place after a row grows |
+| `reviewer-4` | **Closed** | Bounds and targets that change between two drags are right in the next one without a call. During a drag they need it |
+| `reviewer-5` | **Closed** | The text says what `drag` and `measure` are and where the code goes. `items` says what `controller` is |
+
+- **The runs:** the implementer's 17 rows and 15 of mine pass in Chromium, Firefox and WebKit against the sources, 32 of 32 in each ([probe](probes/recheck.browser.test.ts.txt), [output](checks/recheck-runs.txt)). I didn't run them against the published build, where the implementer's 17 pass in Chromium.
+- **Only comments changed:** the eight files are equal without comments. The seven examples are in the probe word for word, and `just jsdoc-examples` ends without an error.
+- **Mutations:** none is owed, because the program is the same. None is repeated, and none is read from the record.
+- **Baselines:** no proposal is owed.
+
+### `reviewer-6` (tier B, from before the unit): two other texts still say that an accepted drop stays where it was dropped
+
+- **Where:** `README.md:134`, _"**An accepted drop stays where it was dropped:** nothing lands into the target, and `onEnd` commits the new parent or position"_, and `FreeDragConfig.onDrop` at `src/free-drag/behavior.ts:19`, _"accept to keep the visual where it was dropped"_.
+- **Current behavior:** as in `reviewer-1`, the element is back at its old place unless the page commits the drop.
+- **Why it is a problem:** the README now says the opposite of the repaired JSDoc of `dropTargets`. Both texts also say to commit in `onEnd`, so a reader who follows them whole gets the right result.
+- **Why it doesn't hold the unit:** the unit changes neither text, and the README is outside #1296. My proof named only the sentence in `dropTargets`.
+- **Required property:** each text on an accepted drop is true of a page that commits nothing.
+
+### Two cases that the cancel rule's text leaves out
+
+I don't report them as findings. Each is rare, and a sentence for it would cost every reader more than it gives.
+
+- **An arrow key with a change in `onStart`:** the gap is then already where the key moves the item, while the placeholder is still beside the item. So a row removed at the new gap cancels the move, and a row added beside the placeholder doesn't.
+- **The only item of a list:** each `invalidate()` cancels its drag, because its gap has no neighbor. That drag has nothing to reorder.
+
+### The `comments` pass of the recheck
+
+It read the diff from `634402adc` to `14c5b5462` and has no findings.
+
+**Files that it read:**
+
+- **Whole:** `free-drag.ts`, `free-drag/behavior.ts`, `free-drag/bounds.ts`, `free-drag/drop-targets.ts`, `free-drag/operation.ts`, `kernel/drag.ts`, `shared/landing.ts`, `sortable.ts`, `sortable/behavior.ts`, `sortable/collection.ts`, `sortable/domain.ts`, `sortable/operation.ts` and `sortable/y.ts`.
+- **In part:** `sortable/layout-animation.ts` (without lines 61 to 97), `sortable/rect-index.ts`, `sortable/linear-shift.ts` and `lift.ts`.
+
+**Its growth report:**
+
+```text
+packages/drag/src/sortable/y.ts | y | 182 -> 162 words (-20) | growths in a row on main before it: 3, from 7 words
+packages/drag/src/sortable/layout-animation.ts | layoutAnimation | 62 -> 57 words (-5) | growths in a row on main before it: 1, from 20 words
+packages/drag/src/sortable.ts | SortableController.invalidate | 43 -> 80 words (+37) | no growth on main before it
+packages/drag/src/sortable/behavior.ts | SortableConfig.items | 223 -> 257 words (+34) | no growth on main before it
+packages/drag/src/kernel/drag.ts | Drag.requestStep | 197 -> 214 words (+17) | no growth on main before it
+packages/drag/src/free-drag.ts | FreeDragController.invalidate | 35 -> 45 words (+10) | no growth on main before it
+packages/drag/src/free-drag/drop-targets.ts | dropTargets | 116 -> 123 words (+7) | no growth on main before it
+packages/drag/src/shared/landing.ts | landing | 75 -> 48 words (-27) | no growth on main before it
 ```
