@@ -17,7 +17,7 @@ Each case of the finding holds on `main`, in the three engines, with the numbers
 - the full-screen `mx-dialog`, over its content;
 - the full-screen `mx-search-view`, over its results;
 - the docked `mx-side-sheet`, over its content;
-- `mx-modal-date-picker`, over its toolbar, its view and its actions, and the months and the years over their track.
+- `mx-modal-date-picker`, over its view, and the months and the years over their track. The view needs its own layer for the track's, because a track under a view without one gets no press.
 
 **The dialog draws the ring of a scroller of slotted content,** in the full-screen `mx-dialog` and in `mx-side-sheet`. The slotted elements have no box of the package around them in the scroller, so nothing can put them under its outline. A `::after` of the dialog has the scroller's place in the grid and draws `outline: auto` there. With the color `-webkit-focus-ring-color`, and `Highlight` in forced colors, it is the browser's ring to the pixel, but for up to 8 pixels at the corners in Chromium that differ by a little (part 5).
 
