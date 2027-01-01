@@ -1,0 +1,56 @@
+# Plan: four rows of the scroll field that fail when the page pauses (#1387)
+
+**Decided 2027-01-01 by the architect,** on the coordinator's task for #1387, from `main` at `6f0d77d17`. The finding at revision 1 is the contract: it has the cause, the properties and the witnesses, and this plan restates none of them. The decision is `repo:RD-225`, property 11, as amended for the second time on 2027-01-01 on the branch of #1379.
+
+## Two pull requests
+
+| Part of #1387 | Where |
+| --- | --- |
+| Properties 1 and 2, the field: a pause of the page isn't a rest | #1379, before it merges |
+| Properties 3 and 4, the four rows | This unit, on `material-x/scroll-field-pause-1`, after #1354 and #1379 have merged |
+
+**The field's repair is in #1379** because the `proof-1` of its feature proof has the same cause, and is that unit's own property. The [ruling](#the-ruling) is there, with the approach, the readings and the list for its implementer. This unit changes no source of the field.
+
+**The unit then closes #1387.** #1379 refers to it and doesn't close it.
+
+## The approach
+
+**The four rows stop the field's clock with `holdMovement`,** which #1354 adds to the fixtures. Their subject is how steps add up, what a zoom holds and what a disabled field does. None of them is about how long 200ms are on a busy machine. The row of #1292 reads that time, and the rows of #1379 read what a pause does.
+
+**The repair of the field alone isn't enough for them.** With a real pause of more than 200ms between two of the test's own steps, the field is right to end the movement. And the row of the disabled field measures the blocked time itself: with the repair's trial it still failed in 7 of 12 runs.
+
+| Row | What it needs beside the stopped clock |
+| --- | --- |
+| _should go … after … small steps of … pixels_, all four of its cases | Nothing |
+| _should round 40 quick notches once_ | Nothing |
+| _should stay on the number that is reached when the page changes the zoom_ | It waits for the finger's `touchend` before `rest()`. Without that, 3 of 116 runs had no `change` |
+| _should not hold the change back while it …_, both cases | It moves the clock itself, in parts with a move of the finger between them: no `change` before 200ms, and one at 200ms. `rest()` alone would pass with a `change` that waits for the finger |
+
+**The readings** are of `holdMovement` at `5af64a08e` on the field of `6f0d77d17` ([runs](checks/readings.txt), [probe](probes/pauses.browser.test.ts), and the [command](probes/wheel-command.patch.txt) whose wheel doesn't wait for the page).
+
+**Rejected:**
+
+- **A longer pause between the steps, or another try of a row.** The first doesn't change what a pause does, and the second hides a fault of the field.
+- **To ask for less,** such as 133 or more. A field that rounds each notch up would pass.
+- **A higher limit than 300ms for the disabled field.** There is no number that a busy machine can't pass, and a `change` that waits for the finger comes after 600ms.
+
+## What is read again once both pull requests are on `main`
+
+Both can still change. Read these before the work, and return to the architect when one of them is otherwise:
+
+1. **`holdMovement`,** its name, its `rest()` and its `turnWheel()`, and how it stops the `scrollend`.
+2. **The field's wait** in `useScrolling.ts`. This plan expects two parts of 200ms together, and nothing else than `setTimeout`. A wait by frames would go on while the clock is stopped.
+3. **The four rows.** At `5af64a08e` and at `62a2fba95` they are those of `main`. When #1379 has changed one of them, its text there is the one to repair.
+4. **#1387's revision,** and `RD-225` on `main`.
+
+## The work
+
+1. `packages/material-x/tests/scroll-field/scroll-field-scrolling.browser.test.ts`: the four rows. The fixtures change only when two of the rows need the same new thing.
+2. The witnesses of properties 3 and 4, in Chromium. The review runs the other engines. The finger's rows run in Chromium alone.
+3. The links of #1387 that lead to a merged branch go to `main`. That is the architect's.
+
+**One session can do the whole unit,** as [`agent-workflow.md`](../../.agents/docs/agent-workflow.md#one-architect-session-for-a-whole-unit) allows, when the coordinator gives it: one file of rows changes, and the fixture that repairs them is there.
+
+## The ruling
+
+`.plan/scroll-field-keys-1/ruling.md`, _A pause of the page_, on `material-x/scroll-field-keys-1`. It reaches `main` with #1379.
