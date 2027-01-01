@@ -65,6 +65,15 @@ export function useDateInput(
     select(read());
   });
 
+  // One press of the key confirms once, however long it is held. Without the
+  // default, a repeat gives no `keypress`. A held key can also arrive from the
+  // page's button that opened the dialog.
+  field.addEventListener('keydown', (event) => {
+    if (event.repeat && event.key === 'Enter') {
+      event.preventDefault();
+    }
+  });
+
   // A `keypress`, because the browser fires none for an Enter that only
   // confirms a word of an input method. A native field submits its form at the
   // same ones, by `charCode`.

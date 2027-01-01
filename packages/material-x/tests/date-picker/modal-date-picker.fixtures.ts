@@ -1,6 +1,6 @@
 import '../../src/date-picker/modal-date-picker.ts';
 import { expect, onTestFinished, vi } from 'vitest';
-import { page, userEvent } from 'vitest/browser';
+import { commands, page, userEvent } from 'vitest/browser';
 import { nextFrame } from '../browser.ts';
 
 export type PickerElement = HTMLElementTagNameMap['mx-modal-date-picker'];
@@ -203,6 +203,19 @@ export function deepActiveElement(): Element | null {
   }
 
   return active;
+}
+
+/** Holds `key` for `count` `keydown` events, and releases it. */
+export async function holdKey(key: string, count: number): Promise<void> {
+  for (let press = 0; press < count; press += 1) {
+    // oxlint-disable-next-line no-await-in-loop -- one repeat after another
+    await commands.keyPress(key);
+    // oxlint-disable-next-line no-await-in-loop -- the same
+    await frames(2);
+  }
+
+  await commands.keyRelease(key);
+  await frames(2);
 }
 
 /** Resolves after `count` frames. */
