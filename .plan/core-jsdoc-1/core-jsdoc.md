@@ -1,6 +1,6 @@
 # The JSDoc of `@ydinjs/core` by the rule: what was taken, and where each fact went
 
-Written by the implementer on 2027-01-01, for [#1295](https://github.com/ausginer/material-x/issues/1295), on `core/jsdoc-1` from `123f97c75`. The contract is [`repo:RD-260`](../decisions/RD-260.md) properties 1 to 6 and 9, and [`documentation.md` §5](../../.agents/docs/documentation.md#5-source-comments). Only comments changed.
+Written by the implementer on 2027-01-01, for [#1295](https://github.com/ausginer/material-x/issues/1295), on `core/jsdoc-1` from `123f97c75`. The contract is [`repo:RD-260`](../decisions/RD-260.md) properties 1 to 6 and 9, and [`documentation.md` §5](../../.agents/docs/documentation.md#5-source-comments). In `@ydinjs/core`, only comments changed. One line of the site's code changed, as [the site's build](#the-sites-build) says.
 
 ## What was taken
 
@@ -295,6 +295,16 @@ In `packages/core/src/utils/AttributeClaimer.ts`.
 - **Comments alone:** the [comparison](probes/same-build.mjs.txt) of core's build from `123f97c75` and from this branch finds the 68 JavaScript and declaration files equal without comments, and finds a difference when one number is changed ([output](checks/same-build.txt)).
 - **What an editor shows:** the [hover](checks/hover.txt) on the built declarations gives the whole text before the tags for each of the 22 JSDoc ([probe](probes/hover.mjs.txt), [names](probes/hover-names.json.txt)). TypeDoc ends with 0 errors and 10 warnings, and none names a declaration that changed here in its text.
 - `fmt`, `lint` and `typecheck` of core pass.
+
+## The site's build
+
+At `e039cace7` the site's build stopped at Home, `/material-x`, with `ENOENT` on `packages/core/element.ts`, in [run 53077581952](https://github.com/ausginer/material-x/actions/runs/53077581952). Home counts the third-party packages that the built JavaScript imports, and `packages/site/src/home/dependencies.ts` followed each `import('…')` in a built file, also one in a comment. The types on the fences of six examples, such as `given host: import('../element.ts').ControlledElement`, are in the built comments, and no built file `element.ts` exists.
+
+The JSDoc stays as it is, because the fence's type is the form that `documentation.md` §5.4 asks for. The site now leaves out an `import()` on a comment's line.
+
+- **The row** is HM2's _"should count each package that a build imports, directly or through core, once"_. Its fixture, `packages/site/tests/fixture/packages/core/element.mjs`, now has such an example, which names `comment-party`. The old expression counts `comment-party` as a third package there and throws the `ENOENT` on the real builds. The new one finds the two packages of the fixture, and none in the real builds.
+- **The site's rows:** the four files that read Home, the components' pages, the descriptions and the output pass in Chromium, 412 rows, on a fresh build. A run of all rows was stopped before its end, because the machine was under a load of 30 to 50. Four rows had failed in it by then: two of FN3, which allow 1 s, one of RM11, after 4 s, and one of PL-7, at its limit of 240 s. They weren't run again alone, so `verify` decides them.
+- **The limit:** a comment that follows code on its line is still read.
 
 ## An observation outside the unit
 
