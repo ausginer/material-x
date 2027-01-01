@@ -8,10 +8,13 @@ import { stripVTControlCharacters } from 'node:util';
 
 const BASE = 'b45776b88';
 const BEFORE_1372 = '97b0c1266';
+// The repair whose signal was `lostpointercapture`.
+const LOST_CAPTURE = '1407736ba';
 const ROOT = 'packages/material-x';
 const SRC = `${ROOT}/src`;
 const SPEC = 'tests/list/sortable-list.spec.browser.test.ts';
 const BEHAVIOR = 'tests/list/sortable-list.browser.test.ts';
+const WAVE = 'tests/core/animations/ripple.browser.test.ts';
 
 const LIST = `${SRC}/list/styles/sortable/tokens.ts`;
 const ITEM = `${SRC}/list/styles/item/interactive-box.styles.css`;
@@ -22,6 +25,7 @@ const MUTATIONS = [
   ['the source as it is'],
   ['the source of the base', BASE],
   ['the source before the repair of #1372', BEFORE_1372],
+  ['the wave ends at lostpointercapture', LOST_CAPTURE],
   [
     'the lifted look in a key move too',
     LIST,
@@ -47,22 +51,28 @@ const MUTATIONS = [
     '@media (width < 0px)',
   ],
   [
-    'the ripple ignores the lost capture',
+    'the ripple ignores the leave of a touch',
     PRESS,
-    "host.addEventListener('lostpointercapture',",
-    "host.addEventListener('unknown',",
+    "host.addEventListener('pointerleave', ({ pointerId }",
+    "host.addEventListener('unknown', ({ pointerId }",
   ],
   [
-    'the loss of the capture after a release ends the press too',
+    'the leave after a release ends the press too',
     PRESS,
     '(state === TOUCH_DELAY || state === HOLDING)',
     'state !== INACTIVE',
   ],
   [
-    'the loss of the capture during the delay ends nothing',
+    'the leave during the delay ends nothing',
     PRESS,
     '(state === TOUCH_DELAY || state === HOLDING)',
     'state === HOLDING',
+  ],
+  [
+    "another pointer's leave ends the press too",
+    PRESS,
+    'startEvent?.pointerId === pointerId &&\n      (state',
+    'pointerId &&\n      (state',
   ],
 ];
 
@@ -123,6 +133,7 @@ for (const [name, path, from, to] of MUTATIONS) {
       run(engine, SPEC, '-t', 'state layer');
     }
     run('chromium', BEHAVIOR, '-t', 'mx-sortable-list touch');
+    run('chromium', WAVE);
   } finally {
     git('checkout', 'HEAD', '--', SRC);
   }
