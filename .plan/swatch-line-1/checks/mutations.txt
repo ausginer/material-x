@@ -1,0 +1,152 @@
+The probe probes/mutate.ts, 2026-12-30, in Chromium, on the build of the unit's source.
+
+## none
+33 pass, 0 fail
+
+## the style before the unit
+21 pass, 12 fail
+  - #1261: the line and the gap of each swatch should have the seed's darker or lighter color in the line and the panel's in the gap, all around, in each state in Home's bar in the light scheme
+  - #1261: the line and the gap of each swatch should have the seed's darker or lighter color in the line and the panel's in the gap, all around, in each state in the popover in the light scheme
+  - #1261: the line and the gap of each swatch should have the seed's darker or lighter color in the line and the panel's in the gap, all around, in each state in Home's bar in the dark scheme
+  - #1261: the line and the gap of each swatch should have the seed's darker or lighter color in the line and the panel's in the gap, all around, in each state in the popover in the dark scheme
+  - B-6: the swatches should draw the line and the gap of each swatch of material-x inside the shape in the light scheme
+  - B-6: the swatches should draw the line and the gap of each swatch of material-x inside the shape in the dark scheme
+  - B-6: the swatches should draw the line and the gap of each swatch of box-quad inside the shape in the light scheme
+  - B-6: the swatches should draw the line and the gap of each swatch of box-quad inside the shape in the dark scheme
+  - B-6: the swatches should draw the line and the gap of each swatch of drag inside the shape in the light scheme
+  - B-6: the swatches should draw the line and the gap of each swatch of drag inside the shape in the dark scheme
+  - B-6: the swatches should draw the line and the gap of each swatch of core inside the shape in the light scheme
+  - B-6: the swatches should draw the line and the gap of each swatch of core inside the shape in the dark scheme
+
+## the state layer over the line
+29 pass, 4 fail
+  - #1261: the line and the gap of each swatch should have the seed's darker or lighter color in the line and the panel's in the gap, all around, in each state in Home's bar in the light scheme
+  - #1261: the line and the gap of each swatch should have the seed's darker or lighter color in the line and the panel's in the gap, all around, in each state in the popover in the light scheme
+  - #1261: the line and the gap of each swatch should have the seed's darker or lighter color in the line and the panel's in the gap, all around, in each state in Home's bar in the dark scheme
+  - #1261: the line and the gap of each swatch should have the seed's darker or lighter color in the line and the panel's in the gap, all around, in each state in the popover in the dark scheme
+
+## black in both schemes
+27 pass, 6 fail
+  - #1261: the line and the gap of each swatch should have the seed's darker or lighter color in the line and the panel's in the gap, all around, in each state in Home's bar in the dark scheme
+  - #1261: the line and the gap of each swatch should have the seed's darker or lighter color in the line and the panel's in the gap, all around, in each state in the popover in the dark scheme
+  - B-6: the swatches should draw the line and the gap of each swatch of material-x inside the shape in the dark scheme
+  - B-6: the swatches should draw the line and the gap of each swatch of box-quad inside the shape in the dark scheme
+  - B-6: the swatches should draw the line and the gap of each swatch of drag inside the shape in the dark scheme
+  - B-6: the swatches should draw the line and the gap of each swatch of core inside the shape in the dark scheme
+
+## the swatch's own color in the line
+21 pass, 12 fail
+  - #1261: the line and the gap of each swatch should have the seed's darker or lighter color in the line and the panel's in the gap, all around, in each state in Home's bar in the light scheme
+  - #1261: the line and the gap of each swatch should have the seed's darker or lighter color in the line and the panel's in the gap, all around, in each state in the popover in the light scheme
+  - #1261: the line and the gap of each swatch should have the seed's darker or lighter color in the line and the panel's in the gap, all around, in each state in Home's bar in the dark scheme
+  - #1261: the line and the gap of each swatch should have the seed's darker or lighter color in the line and the panel's in the gap, all around, in each state in the popover in the dark scheme
+  - B-6: the swatches should draw the line and the gap of each swatch of material-x inside the shape in the light scheme
+  - B-6: the swatches should draw the line and the gap of each swatch of material-x inside the shape in the dark scheme
+  - B-6: the swatches should draw the line and the gap of each swatch of box-quad inside the shape in the light scheme
+  - B-6: the swatches should draw the line and the gap of each swatch of box-quad inside the shape in the dark scheme
+  - B-6: the swatches should draw the line and the gap of each swatch of drag inside the shape in the light scheme
+  - B-6: the swatches should draw the line and the gap of each swatch of drag inside the shape in the dark scheme
+  - B-6: the swatches should draw the line and the gap of each swatch of core inside the shape in the light scheme
+  - B-6: the swatches should draw the line and the gap of each swatch of core inside the shape in the dark scheme
+
+## a gap in the color of the page
+21 pass, 12 fail
+  - #1261: the line and the gap of each swatch should have the seed's darker or lighter color in the line and the panel's in the gap, all around, in each state in Home's bar in the light scheme
+  - #1261: the line and the gap of each swatch should have the seed's darker or lighter color in the line and the panel's in the gap, all around, in each state in the popover in the light scheme
+  - #1261: the line and the gap of each swatch should have the seed's darker or lighter color in the line and the panel's in the gap, all around, in each state in Home's bar in the dark scheme
+  - #1261: the line and the gap of each swatch should have the seed's darker or lighter color in the line and the panel's in the gap, all around, in each state in the popover in the dark scheme
+  - B-6: the swatches should draw the line and the gap of each swatch of material-x inside the shape in the light scheme
+  - B-6: the swatches should draw the line and the gap of each swatch of material-x inside the shape in the dark scheme
+  - B-6: the swatches should draw the line and the gap of each swatch of box-quad inside the shape in the light scheme
+  - B-6: the swatches should draw the line and the gap of each swatch of box-quad inside the shape in the dark scheme
+  - B-6: the swatches should draw the line and the gap of each swatch of drag inside the shape in the light scheme
+  - B-6: the swatches should draw the line and the gap of each swatch of drag inside the shape in the dark scheme
+  - B-6: the swatches should draw the line and the gap of each swatch of core inside the shape in the light scheme
+  - B-6: the swatches should draw the line and the gap of each swatch of core inside the shape in the dark scheme
+
+## no gap
+21 pass, 12 fail
+  - #1261: the line and the gap of each swatch should have the seed's darker or lighter color in the line and the panel's in the gap, all around, in each state in Home's bar in the light scheme
+  - #1261: the line and the gap of each swatch should have the seed's darker or lighter color in the line and the panel's in the gap, all around, in each state in the popover in the light scheme
+  - #1261: the line and the gap of each swatch should have the seed's darker or lighter color in the line and the panel's in the gap, all around, in each state in Home's bar in the dark scheme
+  - #1261: the line and the gap of each swatch should have the seed's darker or lighter color in the line and the panel's in the gap, all around, in each state in the popover in the dark scheme
+  - B-6: the swatches should draw the line and the gap of each swatch of material-x inside the shape in the light scheme
+  - B-6: the swatches should draw the line and the gap of each swatch of material-x inside the shape in the dark scheme
+  - B-6: the swatches should draw the line and the gap of each swatch of box-quad inside the shape in the light scheme
+  - B-6: the swatches should draw the line and the gap of each swatch of box-quad inside the shape in the dark scheme
+  - B-6: the swatches should draw the line and the gap of each swatch of drag inside the shape in the light scheme
+  - B-6: the swatches should draw the line and the gap of each swatch of drag inside the shape in the dark scheme
+  - B-6: the swatches should draw the line and the gap of each swatch of core inside the shape in the light scheme
+  - B-6: the swatches should draw the line and the gap of each swatch of core inside the shape in the dark scheme
+
+## the line 3px larger than the shape
+21 pass, 12 fail
+  - #1261: the line and the gap of each swatch should have the seed's darker or lighter color in the line and the panel's in the gap, all around, in each state in Home's bar in the light scheme
+  - #1261: the line and the gap of each swatch should have the seed's darker or lighter color in the line and the panel's in the gap, all around, in each state in the popover in the light scheme
+  - #1261: the line and the gap of each swatch should have the seed's darker or lighter color in the line and the panel's in the gap, all around, in each state in Home's bar in the dark scheme
+  - #1261: the line and the gap of each swatch should have the seed's darker or lighter color in the line and the panel's in the gap, all around, in each state in the popover in the dark scheme
+  - B-6: the swatches should draw the line and the gap of each swatch of material-x inside the shape in the light scheme
+  - B-6: the swatches should draw the line and the gap of each swatch of material-x inside the shape in the dark scheme
+  - B-6: the swatches should draw the line and the gap of each swatch of box-quad inside the shape in the light scheme
+  - B-6: the swatches should draw the line and the gap of each swatch of box-quad inside the shape in the dark scheme
+  - B-6: the swatches should draw the line and the gap of each swatch of drag inside the shape in the light scheme
+  - B-6: the swatches should draw the line and the gap of each swatch of drag inside the shape in the dark scheme
+  - B-6: the swatches should draw the line and the gap of each swatch of core inside the shape in the light scheme
+  - B-6: the swatches should draw the line and the gap of each swatch of core inside the shape in the dark scheme
+
+## the gap without the shape's turn
+27 pass, 6 fail
+  - #1261: the line and the gap of each swatch should have the seed's darker or lighter color in the line and the panel's in the gap, all around, in each state in Home's bar in the light scheme
+  - #1261: the line and the gap of each swatch should have the seed's darker or lighter color in the line and the panel's in the gap, all around, in each state in the popover in the light scheme
+  - #1261: the line and the gap of each swatch should have the seed's darker or lighter color in the line and the panel's in the gap, all around, in each state in Home's bar in the dark scheme
+  - #1261: the line and the gap of each swatch should have the seed's darker or lighter color in the line and the panel's in the gap, all around, in each state in the popover in the dark scheme
+  - B-6: the swatches should draw the line and the gap of each swatch of material-x inside the shape in the light scheme
+  - B-6: the swatches should draw the line and the gap of each swatch of material-x inside the shape in the dark scheme
+
+## the gap sized and not scaled
+21 pass, 12 fail
+  - #1261: the line and the gap of each swatch should have the seed's darker or lighter color in the line and the panel's in the gap, all around, in each state in Home's bar in the light scheme
+  - #1261: the line and the gap of each swatch should have the seed's darker or lighter color in the line and the panel's in the gap, all around, in each state in the popover in the light scheme
+  - #1261: the line and the gap of each swatch should have the seed's darker or lighter color in the line and the panel's in the gap, all around, in each state in Home's bar in the dark scheme
+  - #1261: the line and the gap of each swatch should have the seed's darker or lighter color in the line and the panel's in the gap, all around, in each state in the popover in the dark scheme
+  - B-6: the swatches should draw the line and the gap of each swatch of material-x inside the shape in the light scheme
+  - B-6: the swatches should draw the line and the gap of each swatch of material-x inside the shape in the dark scheme
+  - B-6: the swatches should draw the line and the gap of each swatch of box-quad inside the shape in the light scheme
+  - B-6: the swatches should draw the line and the gap of each swatch of box-quad inside the shape in the dark scheme
+  - B-6: the swatches should draw the line and the gap of each swatch of drag inside the shape in the light scheme
+  - B-6: the swatches should draw the line and the gap of each swatch of drag inside the shape in the dark scheme
+  - B-6: the swatches should draw the line and the gap of each swatch of core inside the shape in the light scheme
+  - B-6: the swatches should draw the line and the gap of each swatch of core inside the shape in the dark scheme
+
+## no stacking context
+31 pass, 2 fail
+  - #1261: the line and the gap of each swatch should have the seed's darker or lighter color in the line and the panel's in the gap, all around, in each state in Home's bar in the light scheme
+  - #1261: the line and the gap of each swatch should have the seed's darker or lighter color in the line and the panel's in the gap, all around, in each state in Home's bar in the dark scheme
+
+## a swatch of 50px
+27 pass, 6 fail
+  - #1261: the line and the gap of each swatch should have the seed's darker or lighter color in the line and the panel's in the gap, all around, in each state in Home's bar in the light scheme
+  - #1261: the line and the gap of each swatch should have the seed's darker or lighter color in the line and the panel's in the gap, all around, in each state in Home's bar in the dark scheme
+  - #1261: the line and the gap of each swatch should keep the boxes of the swatches of Home's bar at 48px and 56px apart
+  - #1261: the line and the gap of each swatch should keep the boxes of the swatches of the popover at 48px and 56px apart
+  - B-6: the swatches should draw the line and the gap of each swatch of drag inside the shape in the light scheme
+  - B-6: the swatches should draw the line and the gap of each swatch of drag inside the shape in the dark scheme
+
+## the swatch's own color in the rows' calculation
+17 pass, 16 fail
+  - #1261: the line and the gap of each swatch should have the seed's darker or lighter color in the line and the panel's in the gap, all around, in each state in Home's bar in the light scheme
+  - #1261: the line and the gap of each swatch should have the seed's darker or lighter color in the line and the panel's in the gap, all around, in each state in the popover in the light scheme
+  - #1261: the line and the gap of each swatch should have the seed's darker or lighter color in the line and the panel's in the gap, all around, in each state in Home's bar in the dark scheme
+  - #1261: the line and the gap of each swatch should have the seed's darker or lighter color in the line and the panel's in the gap, all around, in each state in the popover in the dark scheme
+  - B-6: the swatches should draw the line and the gap of each swatch of material-x inside the shape in the light scheme
+  - B-6: the swatches should draw the line and the gap of each swatch of material-x inside the shape in the dark scheme
+  - B-6: the swatches should have a line at 3:1 or more with the panel in each scheme of material-x
+  - B-6: the swatches should draw the line and the gap of each swatch of box-quad inside the shape in the light scheme
+  - B-6: the swatches should draw the line and the gap of each swatch of box-quad inside the shape in the dark scheme
+  - B-6: the swatches should have a line at 3:1 or more with the panel in each scheme of box-quad
+  - B-6: the swatches should draw the line and the gap of each swatch of drag inside the shape in the light scheme
+  - B-6: the swatches should draw the line and the gap of each swatch of drag inside the shape in the dark scheme
+  - B-6: the swatches should have a line at 3:1 or more with the panel in each scheme of drag
+  - B-6: the swatches should draw the line and the gap of each swatch of core inside the shape in the light scheme
+  - B-6: the swatches should draw the line and the gap of each swatch of core inside the shape in the dark scheme
+  - B-6: the swatches should have a line at 3:1 or more with the panel in each scheme of core

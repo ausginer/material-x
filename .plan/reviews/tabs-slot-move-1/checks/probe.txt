@@ -1,0 +1,636 @@
+== chromium, probe-1
+76 readings
+READ|link-tabs|01 slot then select, moved tab after the others, closed|"motion, start-rest=-594, start-former=0"
+READ|link-tabs|01 slot then select, moved tab after the others, open|"motion, start-rest=-594, start-former=0"
+READ|link-tabs|02 slot then select, moved tab before the others, closed|"motion, start-rest=206, start-former=0"
+READ|link-tabs|02 slot then select, moved tab before the others, open|"motion, start-rest=206, start-former=0"
+READ|link-tabs|03 two tabs move, the second is selected|"motion, start-rest=166, start-former=0"
+READ|link-tabs|04 moves there and back, then is selected|"motion, start-rest=-392, start-former=0"
+READ|link-tabs|05 the drawn tab moves there and back, another is selected|"motion, start-rest=-392, start-former=0"
+READ|link-tabs|06 the drawn tab moves away, another is selected|"none"
+READ|link-tabs|07 select then slot, second has a drawn tab|"none"
+READ|link-tabs|08 select, some frames, then slot|"none"
+READ|link-tabs|09 one bar with two slots: slot then select|"motion, start-rest=208, start-former=0"
+READ|link-tabs|10 one bar with two slots: select then slot|"none"
+READ|link-tabs|11 the same slot value again|"none"
+READ|link-tabs|12 forwarded slot renamed, then select|["none","none"]
+READ|link-tabs|13 select, then forwarded slot renamed|"motion, start-rest=-640, start-former=-38"
+READ|link-tabs|14 scrollable, forwarded slot renamed, then select|{"first":60,"second":0,"cut":[0,446]}
+READ|link-tabs|15 a wrapper in a wrapper, the forwarded slot's slot moves it, then select|"none"
+READ|link-tabs|15 a wrapper in a wrapper, the tab's own slot moves it, then select|"motion, start-rest=198, start-former=0"
+READ|link-tabs|16 scrollable ltr, append, select, moved after the others|{"first":60,"cut":[0,0]}
+READ|link-tabs|16 scrollable ltr, append, select, moved before the others|{"first":60,"cut":[0,0]}
+READ|link-tabs|16 scrollable ltr, select, append, moved after the others|{"first":60,"cut":[0,453]}
+READ|link-tabs|16 scrollable ltr, select, append, moved before the others|{"first":60,"cut":[387,0]}
+READ|link-tabs|16 scrollable ltr, select, slot, moved after the others|{"first":60,"cut":[0,453]}
+READ|link-tabs|16 scrollable ltr, select, slot, moved before the others|{"first":60,"cut":[387,0]}
+READ|link-tabs|16 scrollable ltr, slot, select, moved after the others|{"first":60,"cut":[0,0]}
+READ|link-tabs|16 scrollable ltr, slot, select, moved before the others|{"first":60,"cut":[0,0]}
+READ|link-tabs|16 scrollable rtl, append, select, moved after the others|{"first":-60,"cut":[0,0]}
+READ|link-tabs|16 scrollable rtl, append, select, moved before the others|{"first":-60,"cut":[0,0]}
+READ|link-tabs|16 scrollable rtl, select, append, moved after the others|{"first":-60,"cut":[453,0]}
+READ|link-tabs|16 scrollable rtl, select, append, moved before the others|{"first":-60,"cut":[0,386]}
+READ|link-tabs|16 scrollable rtl, select, slot, moved after the others|{"first":-60,"cut":[453,0]}
+READ|link-tabs|16 scrollable rtl, select, slot, moved before the others|{"first":-60,"cut":[0,386]}
+READ|link-tabs|16 scrollable rtl, slot, select, moved after the others|{"first":-60,"cut":[0,0]}
+READ|link-tabs|16 scrollable rtl, slot, select, moved before the others|{"first":-60,"cut":[0,0]}
+READ|link-tabs|17 markup with selected slot="other"|{"now":0,"later":0,"cut":[0,0]}
+READ|link-tabs|17 markup with slot="other" selected|{"now":0,"later":0,"cut":[0,0]}
+READ|link-tabs|18 tab stops, panels and states after the task|[{"stops":"0,-1,0,-1,-1,-1,-1","secondary":"1,1,0,1,0,0,0","shown":["",""]},{"stops":"-1,0,-1,-1,0,-1,-1","secondary":"1,1,1,1,0,0,0","shown":["",""]}]
+READ|link-tabs|19 the moved tab goes to no slot, then is selected, then returns|[0,"none","motion, start-rest=-206, start-former=0","-1,-1,0,-1,0,-1,-1"]
+READ|tabs|01 slot then select, moved tab after the others, closed|"motion, start-rest=-594, start-former=0"
+READ|tabs|01 slot then select, moved tab after the others, open|"motion, start-rest=-594, start-former=0"
+READ|tabs|02 slot then select, moved tab before the others, closed|"motion, start-rest=206, start-former=0"
+READ|tabs|02 slot then select, moved tab before the others, open|"motion, start-rest=206, start-former=0"
+READ|tabs|03 two tabs move, the second is selected|"motion, start-rest=166, start-former=0"
+READ|tabs|04 moves there and back, then is selected|"motion, start-rest=-392, start-former=0"
+READ|tabs|05 the drawn tab moves there and back, another is selected|"motion, start-rest=-392, start-former=0"
+READ|tabs|06 the drawn tab moves away, another is selected|"none"
+READ|tabs|07 select then slot, second has a drawn tab|"none"
+READ|tabs|08 select, some frames, then slot|"none"
+READ|tabs|09 one bar with two slots: slot then select|"motion, start-rest=208, start-former=0"
+READ|tabs|10 one bar with two slots: select then slot|"none"
+READ|tabs|11 the same slot value again|"none"
+READ|tabs|12 forwarded slot renamed, then select|["none","none"]
+READ|tabs|13 select, then forwarded slot renamed|"motion, start-rest=-640, start-former=-38"
+READ|tabs|14 scrollable, forwarded slot renamed, then select|{"first":60,"second":0,"cut":[0,446]}
+READ|tabs|15 a wrapper in a wrapper, the forwarded slot's slot moves it, then select|"none"
+READ|tabs|15 a wrapper in a wrapper, the tab's own slot moves it, then select|"motion, start-rest=198, start-former=0"
+READ|tabs|16 scrollable ltr, append, select, moved after the others|{"first":60,"cut":[0,0]}
+READ|tabs|16 scrollable ltr, append, select, moved before the others|{"first":60,"cut":[0,0]}
+READ|tabs|16 scrollable ltr, select, append, moved after the others|{"first":60,"cut":[0,453]}
+READ|tabs|16 scrollable ltr, select, append, moved before the others|{"first":60,"cut":[387,0]}
+READ|tabs|16 scrollable ltr, select, slot, moved after the others|{"first":60,"cut":[0,453]}
+READ|tabs|16 scrollable ltr, select, slot, moved before the others|{"first":60,"cut":[387,0]}
+READ|tabs|16 scrollable ltr, slot, select, moved after the others|{"first":60,"cut":[0,0]}
+READ|tabs|16 scrollable ltr, slot, select, moved before the others|{"first":60,"cut":[0,0]}
+READ|tabs|16 scrollable rtl, append, select, moved after the others|{"first":-60,"cut":[0,0]}
+READ|tabs|16 scrollable rtl, append, select, moved before the others|{"first":-60,"cut":[0,0]}
+READ|tabs|16 scrollable rtl, select, append, moved after the others|{"first":-60,"cut":[453,0]}
+READ|tabs|16 scrollable rtl, select, append, moved before the others|{"first":-60,"cut":[0,386]}
+READ|tabs|16 scrollable rtl, select, slot, moved after the others|{"first":-60,"cut":[453,0]}
+READ|tabs|16 scrollable rtl, select, slot, moved before the others|{"first":-60,"cut":[0,386]}
+READ|tabs|16 scrollable rtl, slot, select, moved after the others|{"first":-60,"cut":[0,0]}
+READ|tabs|16 scrollable rtl, slot, select, moved before the others|{"first":-60,"cut":[0,0]}
+READ|tabs|17 markup with selected slot="other"|{"now":0,"later":0,"cut":[0,0]}
+READ|tabs|17 markup with slot="other" selected|{"now":0,"later":0,"cut":[0,0]}
+READ|tabs|18 tab stops, panels and states after the task|[{"stops":"0,-1,0,-1,-1,-1,-1","secondary":"1,1,0,1,0,0,0","shown":["","1"]},{"stops":"-1,0,-1,-1,0,-1,-1","secondary":"1,1,1,1,0,0,0","shown":["2","1"]}]
+READ|tabs|19 the moved tab goes to no slot, then is selected, then returns|[0,"none","motion, start-rest=-206, start-former=0","-1,-1,0,-1,0,-1,-1"]
+
+== chromium, probe-1-base
+76 readings
+READ|link-tabs|01 slot then select, moved tab after the others, closed|"motion, start-rest=-558, start-former=35"
+READ|link-tabs|01 slot then select, moved tab after the others, open|"motion, start-rest=-558, start-former=35"
+READ|link-tabs|02 slot then select, moved tab before the others, closed|"motion, start-rest=42, start-former=-165"
+READ|link-tabs|02 slot then select, moved tab before the others, open|"motion, start-rest=42, start-former=-165"
+READ|link-tabs|03 two tabs move, the second is selected|"motion, start-rest=-32, start-former=-198"
+READ|link-tabs|04 moves there and back, then is selected|"motion, start-rest=-392, start-former=0"
+READ|link-tabs|05 the drawn tab moves there and back, another is selected|"motion, start-rest=-392, start-former=0"
+READ|link-tabs|06 the drawn tab moves away, another is selected|"none"
+READ|link-tabs|07 select then slot, second has a drawn tab|"motion, start-rest=-392"
+READ|link-tabs|08 select, some frames, then slot|"motion, start-rest=-392"
+READ|link-tabs|09 one bar with two slots: slot then select|"motion, start-rest=208, start-former=0"
+READ|link-tabs|10 one bar with two slots: select then slot|"motion, start-rest=-392, start-former=-600"
+READ|link-tabs|11 the same slot value again|"motion, start-rest=-392, start-former=0"
+READ|link-tabs|12 forwarded slot renamed, then select|["motion, start-rest=-600, start-former=2","none"]
+READ|link-tabs|13 select, then forwarded slot renamed|"motion, start-rest=-640, start-former=-38"
+READ|link-tabs|14 scrollable, forwarded slot renamed, then select|{"first":507,"second":0,"cut":[0,446]}
+READ|link-tabs|15 a wrapper in a wrapper, the forwarded slot's slot moves it, then select|"motion, start-rest=0, start-former=-198"
+READ|link-tabs|15 a wrapper in a wrapper, the tab's own slot moves it, then select|"motion, start-rest=0, start-former=-198"
+READ|link-tabs|16 scrollable ltr, append, select, moved after the others|{"first":60,"cut":[0,0]}
+READ|link-tabs|16 scrollable ltr, append, select, moved before the others|{"first":60,"cut":[0,0]}
+READ|link-tabs|16 scrollable ltr, select, append, moved after the others|{"first":60,"cut":[0,453]}
+READ|link-tabs|16 scrollable ltr, select, append, moved before the others|{"first":60,"cut":[387,0]}
+READ|link-tabs|16 scrollable ltr, select, slot, moved after the others|{"first":60,"cut":[0,453]}
+READ|link-tabs|16 scrollable ltr, select, slot, moved before the others|{"first":60,"cut":[387,0]}
+READ|link-tabs|16 scrollable ltr, slot, select, moved after the others|{"first":514,"cut":[0,453]}
+READ|link-tabs|16 scrollable ltr, slot, select, moved before the others|{"first":0,"cut":[387,0]}
+READ|link-tabs|16 scrollable rtl, append, select, moved after the others|{"first":-60,"cut":[0,0]}
+READ|link-tabs|16 scrollable rtl, append, select, moved before the others|{"first":-60,"cut":[0,0]}
+READ|link-tabs|16 scrollable rtl, select, append, moved after the others|{"first":-60,"cut":[453,0]}
+READ|link-tabs|16 scrollable rtl, select, append, moved before the others|{"first":-60,"cut":[0,386]}
+READ|link-tabs|16 scrollable rtl, select, slot, moved after the others|{"first":-60,"cut":[453,0]}
+READ|link-tabs|16 scrollable rtl, select, slot, moved before the others|{"first":-60,"cut":[0,386]}
+READ|link-tabs|16 scrollable rtl, slot, select, moved after the others|{"first":-514,"cut":[453,0]}
+READ|link-tabs|16 scrollable rtl, slot, select, moved before the others|{"first":0,"cut":[0,386]}
+READ|link-tabs|17 markup with selected slot="other"|{"now":0,"later":0,"cut":[0,0]}
+READ|link-tabs|17 markup with slot="other" selected|{"now":0,"later":0,"cut":[0,0]}
+READ|link-tabs|18 tab stops, panels and states after the task|[{"stops":"0,-1,0,-1,-1,-1,-1","secondary":"1,1,0,1,0,0,0","shown":["",""]},{"stops":"-1,0,-1,-1,0,-1,-1","secondary":"1,1,1,1,0,0,0","shown":["",""]}]
+READ|link-tabs|19 the moved tab goes to no slot, then is selected, then returns|[0,"none","motion, start-rest=-206, start-former=0","-1,-1,0,-1,0,-1,-1"]
+READ|tabs|01 slot then select, moved tab after the others, closed|"motion, start-rest=-558, start-former=35"
+READ|tabs|01 slot then select, moved tab after the others, open|"motion, start-rest=-558, start-former=35"
+READ|tabs|02 slot then select, moved tab before the others, closed|"motion, start-rest=42, start-former=-165"
+READ|tabs|02 slot then select, moved tab before the others, open|"motion, start-rest=42, start-former=-165"
+READ|tabs|03 two tabs move, the second is selected|"motion, start-rest=-32, start-former=-198"
+READ|tabs|04 moves there and back, then is selected|"motion, start-rest=-392, start-former=0"
+READ|tabs|05 the drawn tab moves there and back, another is selected|"motion, start-rest=-392, start-former=0"
+READ|tabs|06 the drawn tab moves away, another is selected|"none"
+READ|tabs|07 select then slot, second has a drawn tab|"motion, start-rest=-392"
+READ|tabs|08 select, some frames, then slot|"motion, start-rest=-392"
+READ|tabs|09 one bar with two slots: slot then select|"motion, start-rest=208, start-former=0"
+READ|tabs|10 one bar with two slots: select then slot|"motion, start-rest=-392, start-former=-600"
+READ|tabs|11 the same slot value again|"motion, start-rest=-392, start-former=0"
+READ|tabs|12 forwarded slot renamed, then select|["motion, start-rest=-600, start-former=2","none"]
+READ|tabs|13 select, then forwarded slot renamed|"motion, start-rest=-640, start-former=-38"
+READ|tabs|14 scrollable, forwarded slot renamed, then select|{"first":507,"second":0,"cut":[0,446]}
+READ|tabs|15 a wrapper in a wrapper, the forwarded slot's slot moves it, then select|"motion, start-rest=0, start-former=-198"
+READ|tabs|15 a wrapper in a wrapper, the tab's own slot moves it, then select|"motion, start-rest=0, start-former=-198"
+READ|tabs|16 scrollable ltr, append, select, moved after the others|{"first":60,"cut":[0,0]}
+READ|tabs|16 scrollable ltr, append, select, moved before the others|{"first":60,"cut":[0,0]}
+READ|tabs|16 scrollable ltr, select, append, moved after the others|{"first":60,"cut":[0,453]}
+READ|tabs|16 scrollable ltr, select, append, moved before the others|{"first":60,"cut":[387,0]}
+READ|tabs|16 scrollable ltr, select, slot, moved after the others|{"first":60,"cut":[0,453]}
+READ|tabs|16 scrollable ltr, select, slot, moved before the others|{"first":60,"cut":[387,0]}
+READ|tabs|16 scrollable ltr, slot, select, moved after the others|{"first":514,"cut":[0,453]}
+READ|tabs|16 scrollable ltr, slot, select, moved before the others|{"first":0,"cut":[387,0]}
+READ|tabs|16 scrollable rtl, append, select, moved after the others|{"first":-60,"cut":[0,0]}
+READ|tabs|16 scrollable rtl, append, select, moved before the others|{"first":-60,"cut":[0,0]}
+READ|tabs|16 scrollable rtl, select, append, moved after the others|{"first":-60,"cut":[453,0]}
+READ|tabs|16 scrollable rtl, select, append, moved before the others|{"first":-60,"cut":[0,386]}
+READ|tabs|16 scrollable rtl, select, slot, moved after the others|{"first":-60,"cut":[453,0]}
+READ|tabs|16 scrollable rtl, select, slot, moved before the others|{"first":-60,"cut":[0,386]}
+READ|tabs|16 scrollable rtl, slot, select, moved after the others|{"first":-514,"cut":[453,0]}
+READ|tabs|16 scrollable rtl, slot, select, moved before the others|{"first":0,"cut":[0,386]}
+READ|tabs|17 markup with selected slot="other"|{"now":0,"later":0,"cut":[0,0]}
+READ|tabs|17 markup with slot="other" selected|{"now":0,"later":0,"cut":[0,0]}
+READ|tabs|18 tab stops, panels and states after the task|[{"stops":"0,-1,0,-1,-1,-1,-1","secondary":"1,1,0,1,0,0,0","shown":["","1"]},{"stops":"-1,0,-1,-1,0,-1,-1","secondary":"1,1,1,1,0,0,0","shown":["2","1"]}]
+READ|tabs|19 the moved tab goes to no slot, then is selected, then returns|[0,"none","motion, start-rest=-206, start-former=0","-1,-1,0,-1,0,-1,-1"]
+
+== chromium, probe-2
+24 readings
+READ|link-tabs|20 a wrapper, select alone (control)|"motion, start-rest=-392, start-former=0"
+READ|link-tabs|20 no wrapper, select alone (control)|"motion, start-rest=-392, start-former=0"
+READ|link-tabs|21 a wrapper, select, then slot = "" on a tab without the attribute|"none"
+READ|link-tabs|21 no wrapper, select, then slot = "" on a tab without the attribute|"none"
+READ|link-tabs|22 a wrapper, select, then the empty attribute is removed|"none"
+READ|link-tabs|22 no wrapper, select, then the empty attribute is removed|"none"
+READ|link-tabs|23 a wrapper, slot = "", then select|"motion, start-rest=-392, start-former=0"
+READ|link-tabs|23 no wrapper, slot = "", then select|"motion, start-rest=-392, start-former=0"
+READ|link-tabs|24 a wrapper, select, two frames, then slot = ""|{"before":1,"after":0}
+READ|link-tabs|24 no wrapper, select, two frames, then slot = ""|{"before":1,"after":0}
+READ|link-tabs|25 a wrapper, select, then slot = "" on a tab whose attribute is empty|"motion, start-rest=-392, start-former=0"
+READ|link-tabs|25 no wrapper, select, then slot = "" on a tab whose attribute is empty|"motion, start-rest=-392, start-former=0"
+READ|tabs|20 a wrapper, select alone (control)|"motion, start-rest=-392, start-former=0"
+READ|tabs|20 no wrapper, select alone (control)|"motion, start-rest=-392, start-former=0"
+READ|tabs|21 a wrapper, select, then slot = "" on a tab without the attribute|"none"
+READ|tabs|21 no wrapper, select, then slot = "" on a tab without the attribute|"none"
+READ|tabs|22 a wrapper, select, then the empty attribute is removed|"none"
+READ|tabs|22 no wrapper, select, then the empty attribute is removed|"none"
+READ|tabs|23 a wrapper, slot = "", then select|"motion, start-rest=-392, start-former=0"
+READ|tabs|23 no wrapper, slot = "", then select|"motion, start-rest=-392, start-former=0"
+READ|tabs|24 a wrapper, select, two frames, then slot = ""|{"before":1,"after":0}
+READ|tabs|24 no wrapper, select, two frames, then slot = ""|{"before":1,"after":0}
+READ|tabs|25 a wrapper, select, then slot = "" on a tab whose attribute is empty|"motion, start-rest=-392, start-former=0"
+READ|tabs|25 no wrapper, select, then slot = "" on a tab whose attribute is empty|"motion, start-rest=-392, start-former=0"
+
+== chromium, probe-2-base
+24 readings
+READ|link-tabs|20 a wrapper, select alone (control)|"motion, start-rest=-392, start-former=0"
+READ|link-tabs|20 no wrapper, select alone (control)|"motion, start-rest=-392, start-former=0"
+READ|link-tabs|21 a wrapper, select, then slot = "" on a tab without the attribute|"motion, start-rest=-392, start-former=0"
+READ|link-tabs|21 no wrapper, select, then slot = "" on a tab without the attribute|"motion, start-rest=-392, start-former=0"
+READ|link-tabs|22 a wrapper, select, then the empty attribute is removed|"motion, start-rest=-392, start-former=0"
+READ|link-tabs|22 no wrapper, select, then the empty attribute is removed|"motion, start-rest=-392, start-former=0"
+READ|link-tabs|23 a wrapper, slot = "", then select|"motion, start-rest=-392, start-former=0"
+READ|link-tabs|23 no wrapper, slot = "", then select|"motion, start-rest=-392, start-former=0"
+READ|link-tabs|24 a wrapper, select, two frames, then slot = ""|{"before":1,"after":1}
+READ|link-tabs|24 no wrapper, select, two frames, then slot = ""|{"before":1,"after":1}
+READ|link-tabs|25 a wrapper, select, then slot = "" on a tab whose attribute is empty|"motion, start-rest=-392, start-former=0"
+READ|link-tabs|25 no wrapper, select, then slot = "" on a tab whose attribute is empty|"motion, start-rest=-392, start-former=0"
+READ|tabs|20 a wrapper, select alone (control)|"motion, start-rest=-392, start-former=0"
+READ|tabs|20 no wrapper, select alone (control)|"motion, start-rest=-392, start-former=0"
+READ|tabs|21 a wrapper, select, then slot = "" on a tab without the attribute|"motion, start-rest=-392, start-former=0"
+READ|tabs|21 no wrapper, select, then slot = "" on a tab without the attribute|"motion, start-rest=-392, start-former=0"
+READ|tabs|22 a wrapper, select, then the empty attribute is removed|"motion, start-rest=-392, start-former=0"
+READ|tabs|22 no wrapper, select, then the empty attribute is removed|"motion, start-rest=-392, start-former=0"
+READ|tabs|23 a wrapper, slot = "", then select|"motion, start-rest=-392, start-former=0"
+READ|tabs|23 no wrapper, slot = "", then select|"motion, start-rest=-392, start-former=0"
+READ|tabs|24 a wrapper, select, two frames, then slot = ""|{"before":1,"after":1}
+READ|tabs|24 no wrapper, select, two frames, then slot = ""|{"before":1,"after":1}
+READ|tabs|25 a wrapper, select, then slot = "" on a tab whose attribute is empty|"motion, start-rest=-392, start-former=0"
+READ|tabs|25 no wrapper, select, then slot = "" on a tab whose attribute is empty|"motion, start-rest=-392, start-former=0"
+
+== firefox, probe-2
+24 readings
+READ|link-tabs|20 a wrapper, select alone (control)|"motion, start-rest=-392, start-former=0"
+READ|link-tabs|20 no wrapper, select alone (control)|"motion, start-rest=-392, start-former=0"
+READ|link-tabs|21 a wrapper, select, then slot = "" on a tab without the attribute|"none"
+READ|link-tabs|21 no wrapper, select, then slot = "" on a tab without the attribute|"none"
+READ|link-tabs|22 a wrapper, select, then the empty attribute is removed|"none"
+READ|link-tabs|22 no wrapper, select, then the empty attribute is removed|"none"
+READ|link-tabs|23 a wrapper, slot = "", then select|"motion, start-rest=-392, start-former=0"
+READ|link-tabs|23 no wrapper, slot = "", then select|"motion, start-rest=-392, start-former=0"
+READ|link-tabs|24 a wrapper, select, two frames, then slot = ""|{"before":1,"after":0}
+READ|link-tabs|24 no wrapper, select, two frames, then slot = ""|{"before":1,"after":0}
+READ|link-tabs|25 a wrapper, select, then slot = "" on a tab whose attribute is empty|"motion, start-rest=-392, start-former=0"
+READ|link-tabs|25 no wrapper, select, then slot = "" on a tab whose attribute is empty|"motion, start-rest=-392, start-former=0"
+READ|tabs|20 a wrapper, select alone (control)|"motion, start-rest=-392, start-former=0"
+READ|tabs|20 no wrapper, select alone (control)|"motion, start-rest=-392, start-former=0"
+READ|tabs|21 a wrapper, select, then slot = "" on a tab without the attribute|"none"
+READ|tabs|21 no wrapper, select, then slot = "" on a tab without the attribute|"none"
+READ|tabs|22 a wrapper, select, then the empty attribute is removed|"none"
+READ|tabs|22 no wrapper, select, then the empty attribute is removed|"none"
+READ|tabs|23 a wrapper, slot = "", then select|"motion, start-rest=-392, start-former=0"
+READ|tabs|23 no wrapper, slot = "", then select|"motion, start-rest=-392, start-former=0"
+READ|tabs|24 a wrapper, select, two frames, then slot = ""|{"before":1,"after":0}
+READ|tabs|24 no wrapper, select, two frames, then slot = ""|{"before":1,"after":0}
+READ|tabs|25 a wrapper, select, then slot = "" on a tab whose attribute is empty|"motion, start-rest=-392, start-former=0"
+READ|tabs|25 no wrapper, select, then slot = "" on a tab whose attribute is empty|"motion, start-rest=-392, start-former=0"
+
+== firefox, probe-2-base
+24 readings
+READ|link-tabs|20 a wrapper, select alone (control)|"motion, start-rest=-392, start-former=0"
+READ|link-tabs|20 no wrapper, select alone (control)|"motion, start-rest=-392, start-former=0"
+READ|link-tabs|21 a wrapper, select, then slot = "" on a tab without the attribute|"motion, start-rest=-392, start-former=0"
+READ|link-tabs|21 no wrapper, select, then slot = "" on a tab without the attribute|"motion, start-rest=-392, start-former=0"
+READ|link-tabs|22 a wrapper, select, then the empty attribute is removed|"motion, start-rest=-392, start-former=0"
+READ|link-tabs|22 no wrapper, select, then the empty attribute is removed|"motion, start-rest=-392, start-former=0"
+READ|link-tabs|23 a wrapper, slot = "", then select|"motion, start-rest=-392, start-former=0"
+READ|link-tabs|23 no wrapper, slot = "", then select|"motion, start-rest=-392, start-former=0"
+READ|link-tabs|24 a wrapper, select, two frames, then slot = ""|{"before":1,"after":1}
+READ|link-tabs|24 no wrapper, select, two frames, then slot = ""|{"before":1,"after":1}
+READ|link-tabs|25 a wrapper, select, then slot = "" on a tab whose attribute is empty|"motion, start-rest=-392, start-former=0"
+READ|link-tabs|25 no wrapper, select, then slot = "" on a tab whose attribute is empty|"motion, start-rest=-392, start-former=0"
+READ|tabs|20 a wrapper, select alone (control)|"motion, start-rest=-392, start-former=0"
+READ|tabs|20 no wrapper, select alone (control)|"motion, start-rest=-392, start-former=0"
+READ|tabs|21 a wrapper, select, then slot = "" on a tab without the attribute|"motion, start-rest=-392, start-former=0"
+READ|tabs|21 no wrapper, select, then slot = "" on a tab without the attribute|"motion, start-rest=-392, start-former=0"
+READ|tabs|22 a wrapper, select, then the empty attribute is removed|"motion, start-rest=-392, start-former=0"
+READ|tabs|22 no wrapper, select, then the empty attribute is removed|"motion, start-rest=-392, start-former=0"
+READ|tabs|23 a wrapper, slot = "", then select|"motion, start-rest=-392, start-former=0"
+READ|tabs|23 no wrapper, slot = "", then select|"motion, start-rest=-392, start-former=0"
+READ|tabs|24 a wrapper, select, two frames, then slot = ""|{"before":1,"after":1}
+READ|tabs|24 no wrapper, select, two frames, then slot = ""|{"before":1,"after":1}
+READ|tabs|25 a wrapper, select, then slot = "" on a tab whose attribute is empty|"motion, start-rest=-392, start-former=0"
+READ|tabs|25 no wrapper, select, then slot = "" on a tab whose attribute is empty|"motion, start-rest=-392, start-former=0"
+
+== webkit, probe-2
+24 readings
+READ|link-tabs|20 a wrapper, select alone (control)|"motion, start-rest=-392, start-former=0"
+READ|link-tabs|20 no wrapper, select alone (control)|"motion, start-rest=-392, start-former=0"
+READ|link-tabs|21 a wrapper, select, then slot = "" on a tab without the attribute|"none"
+READ|link-tabs|21 no wrapper, select, then slot = "" on a tab without the attribute|"none"
+READ|link-tabs|22 a wrapper, select, then the empty attribute is removed|"none"
+READ|link-tabs|22 no wrapper, select, then the empty attribute is removed|"none"
+READ|link-tabs|23 a wrapper, slot = "", then select|"motion, start-rest=-392, start-former=0"
+READ|link-tabs|23 no wrapper, slot = "", then select|"motion, start-rest=-392, start-former=0"
+READ|link-tabs|24 a wrapper, select, two frames, then slot = ""|{"before":1,"after":0}
+READ|link-tabs|24 no wrapper, select, two frames, then slot = ""|{"before":1,"after":0}
+READ|link-tabs|25 a wrapper, select, then slot = "" on a tab whose attribute is empty|"motion, start-rest=-392, start-former=0"
+READ|link-tabs|25 no wrapper, select, then slot = "" on a tab whose attribute is empty|"motion, start-rest=-392, start-former=0"
+READ|tabs|20 a wrapper, select alone (control)|"motion, start-rest=-392, start-former=0"
+READ|tabs|20 no wrapper, select alone (control)|"motion, start-rest=-392, start-former=0"
+READ|tabs|21 a wrapper, select, then slot = "" on a tab without the attribute|"none"
+READ|tabs|21 no wrapper, select, then slot = "" on a tab without the attribute|"none"
+READ|tabs|22 a wrapper, select, then the empty attribute is removed|"none"
+READ|tabs|22 no wrapper, select, then the empty attribute is removed|"none"
+READ|tabs|23 a wrapper, slot = "", then select|"motion, start-rest=-392, start-former=0"
+READ|tabs|23 no wrapper, slot = "", then select|"motion, start-rest=-392, start-former=0"
+READ|tabs|24 a wrapper, select, two frames, then slot = ""|{"before":1,"after":0}
+READ|tabs|24 no wrapper, select, two frames, then slot = ""|{"before":1,"after":0}
+READ|tabs|25 a wrapper, select, then slot = "" on a tab whose attribute is empty|"motion, start-rest=-392, start-former=0"
+READ|tabs|25 no wrapper, select, then slot = "" on a tab whose attribute is empty|"motion, start-rest=-392, start-former=0"
+
+== webkit, probe-2-base
+24 readings
+READ|link-tabs|20 a wrapper, select alone (control)|"motion, start-rest=-392, start-former=0"
+READ|link-tabs|20 no wrapper, select alone (control)|"motion, start-rest=-392, start-former=0"
+READ|link-tabs|21 a wrapper, select, then slot = "" on a tab without the attribute|"none"
+READ|link-tabs|21 no wrapper, select, then slot = "" on a tab without the attribute|"none"
+READ|link-tabs|22 a wrapper, select, then the empty attribute is removed|"none"
+READ|link-tabs|22 no wrapper, select, then the empty attribute is removed|"none"
+READ|link-tabs|23 a wrapper, slot = "", then select|"motion, start-rest=-392, start-former=0"
+READ|link-tabs|23 no wrapper, slot = "", then select|"motion, start-rest=-392, start-former=0"
+READ|link-tabs|24 a wrapper, select, two frames, then slot = ""|{"before":1,"after":0}
+READ|link-tabs|24 no wrapper, select, two frames, then slot = ""|{"before":1,"after":0}
+READ|link-tabs|25 a wrapper, select, then slot = "" on a tab whose attribute is empty|"motion, start-rest=-392, start-former=0"
+READ|link-tabs|25 no wrapper, select, then slot = "" on a tab whose attribute is empty|"motion, start-rest=-392, start-former=0"
+READ|tabs|20 a wrapper, select alone (control)|"motion, start-rest=-392, start-former=0"
+READ|tabs|20 no wrapper, select alone (control)|"motion, start-rest=-392, start-former=0"
+READ|tabs|21 a wrapper, select, then slot = "" on a tab without the attribute|"none"
+READ|tabs|21 no wrapper, select, then slot = "" on a tab without the attribute|"none"
+READ|tabs|22 a wrapper, select, then the empty attribute is removed|"none"
+READ|tabs|22 no wrapper, select, then the empty attribute is removed|"none"
+READ|tabs|23 a wrapper, slot = "", then select|"motion, start-rest=-392, start-former=0"
+READ|tabs|23 no wrapper, slot = "", then select|"motion, start-rest=-392, start-former=0"
+READ|tabs|24 a wrapper, select, two frames, then slot = ""|{"before":1,"after":0}
+READ|tabs|24 no wrapper, select, two frames, then slot = ""|{"before":1,"after":0}
+READ|tabs|25 a wrapper, select, then slot = "" on a tab whose attribute is empty|"motion, start-rest=-392, start-former=0"
+READ|tabs|25 no wrapper, select, then slot = "" on a tab whose attribute is empty|"motion, start-rest=-392, start-former=0"
+
+== firefox, probe-1
+76 readings
+READ|link-tabs|01 slot then select, moved tab after the others, closed|"motion, start-rest=-594, start-former=0"
+READ|link-tabs|01 slot then select, moved tab after the others, open|"motion, start-rest=-594, start-former=0"
+READ|link-tabs|02 slot then select, moved tab before the others, closed|"motion, start-rest=206, start-former=0"
+READ|link-tabs|02 slot then select, moved tab before the others, open|"motion, start-rest=206, start-former=0"
+READ|link-tabs|03 two tabs move, the second is selected|"motion, start-rest=166, start-former=0"
+READ|link-tabs|04 moves there and back, then is selected|"motion, start-rest=-392, start-former=0"
+READ|link-tabs|05 the drawn tab moves there and back, another is selected|"motion, start-rest=-392, start-former=0"
+READ|link-tabs|06 the drawn tab moves away, another is selected|"none"
+READ|link-tabs|07 select then slot, second has a drawn tab|"none"
+READ|link-tabs|08 select, some frames, then slot|"none"
+READ|link-tabs|09 one bar with two slots: slot then select|"motion, start-rest=208, start-former=0"
+READ|link-tabs|10 one bar with two slots: select then slot|"none"
+READ|link-tabs|11 the same slot value again|"none"
+READ|link-tabs|12 forwarded slot renamed, then select|["none","none"]
+READ|link-tabs|13 select, then forwarded slot renamed|"motion, start-rest=-640, start-former=-38"
+READ|link-tabs|14 scrollable, forwarded slot renamed, then select|{"first":60,"second":0,"cut":[0,447]}
+READ|link-tabs|15 a wrapper in a wrapper, the forwarded slot's slot moves it, then select|"none"
+READ|link-tabs|15 a wrapper in a wrapper, the tab's own slot moves it, then select|"motion, start-rest=198, start-former=0"
+READ|link-tabs|16 scrollable ltr, append, select, moved after the others|{"first":60,"cut":[0,0]}
+READ|link-tabs|16 scrollable ltr, append, select, moved before the others|{"first":60,"cut":[0,0]}
+READ|link-tabs|16 scrollable ltr, select, append, moved after the others|{"first":60,"cut":[0,453]}
+READ|link-tabs|16 scrollable ltr, select, append, moved before the others|{"first":60,"cut":[386,0]}
+READ|link-tabs|16 scrollable ltr, select, slot, moved after the others|{"first":60,"cut":[0,453]}
+READ|link-tabs|16 scrollable ltr, select, slot, moved before the others|{"first":60,"cut":[386,0]}
+READ|link-tabs|16 scrollable ltr, slot, select, moved after the others|{"first":60,"cut":[0,0]}
+READ|link-tabs|16 scrollable ltr, slot, select, moved before the others|{"first":60,"cut":[0,0]}
+READ|link-tabs|16 scrollable rtl, append, select, moved after the others|{"first":-60,"cut":[0,0]}
+READ|link-tabs|16 scrollable rtl, append, select, moved before the others|{"first":-60,"cut":[0,0]}
+READ|link-tabs|16 scrollable rtl, select, append, moved after the others|{"first":-60,"cut":[453,0]}
+READ|link-tabs|16 scrollable rtl, select, append, moved before the others|{"first":-60,"cut":[0,386]}
+READ|link-tabs|16 scrollable rtl, select, slot, moved after the others|{"first":-60,"cut":[453,0]}
+READ|link-tabs|16 scrollable rtl, select, slot, moved before the others|{"first":-60,"cut":[0,386]}
+READ|link-tabs|16 scrollable rtl, slot, select, moved after the others|{"first":-60,"cut":[0,0]}
+READ|link-tabs|16 scrollable rtl, slot, select, moved before the others|{"first":-60,"cut":[0,0]}
+READ|link-tabs|17 markup with selected slot="other"|{"now":0,"later":0,"cut":[0,0]}
+READ|link-tabs|17 markup with slot="other" selected|{"now":0,"later":0,"cut":[0,0]}
+READ|link-tabs|18 tab stops, panels and states after the task|[{"stops":"0,-1,0,-1,-1,-1,-1","secondary":"1,1,0,1,0,0,0","shown":["",""]},{"stops":"-1,0,-1,-1,0,-1,-1","secondary":"1,1,1,1,0,0,0","shown":["",""]}]
+READ|link-tabs|19 the moved tab goes to no slot, then is selected, then returns|[0,"none","motion, start-rest=-206, start-former=0","-1,-1,0,-1,0,-1,-1"]
+READ|tabs|01 slot then select, moved tab after the others, closed|"motion, start-rest=-594, start-former=0"
+READ|tabs|01 slot then select, moved tab after the others, open|"motion, start-rest=-594, start-former=0"
+READ|tabs|02 slot then select, moved tab before the others, closed|"motion, start-rest=206, start-former=0"
+READ|tabs|02 slot then select, moved tab before the others, open|"motion, start-rest=206, start-former=0"
+READ|tabs|03 two tabs move, the second is selected|"motion, start-rest=166, start-former=0"
+READ|tabs|04 moves there and back, then is selected|"motion, start-rest=-392, start-former=0"
+READ|tabs|05 the drawn tab moves there and back, another is selected|"motion, start-rest=-392, start-former=0"
+READ|tabs|06 the drawn tab moves away, another is selected|"none"
+READ|tabs|07 select then slot, second has a drawn tab|"none"
+READ|tabs|08 select, some frames, then slot|"none"
+READ|tabs|09 one bar with two slots: slot then select|"motion, start-rest=208, start-former=0"
+READ|tabs|10 one bar with two slots: select then slot|"none"
+READ|tabs|11 the same slot value again|"none"
+READ|tabs|12 forwarded slot renamed, then select|["none","none"]
+READ|tabs|13 select, then forwarded slot renamed|"motion, start-rest=-640, start-former=-38"
+READ|tabs|14 scrollable, forwarded slot renamed, then select|{"first":60,"second":0,"cut":[0,447]}
+READ|tabs|15 a wrapper in a wrapper, the forwarded slot's slot moves it, then select|"none"
+READ|tabs|15 a wrapper in a wrapper, the tab's own slot moves it, then select|"motion, start-rest=198, start-former=0"
+READ|tabs|16 scrollable ltr, append, select, moved after the others|{"first":60,"cut":[0,0]}
+READ|tabs|16 scrollable ltr, append, select, moved before the others|{"first":60,"cut":[0,0]}
+READ|tabs|16 scrollable ltr, select, append, moved after the others|{"first":60,"cut":[0,453]}
+READ|tabs|16 scrollable ltr, select, append, moved before the others|{"first":60,"cut":[386,0]}
+READ|tabs|16 scrollable ltr, select, slot, moved after the others|{"first":60,"cut":[0,453]}
+READ|tabs|16 scrollable ltr, select, slot, moved before the others|{"first":60,"cut":[386,0]}
+READ|tabs|16 scrollable ltr, slot, select, moved after the others|{"first":60,"cut":[0,0]}
+READ|tabs|16 scrollable ltr, slot, select, moved before the others|{"first":60,"cut":[0,0]}
+READ|tabs|16 scrollable rtl, append, select, moved after the others|{"first":-60,"cut":[0,0]}
+READ|tabs|16 scrollable rtl, append, select, moved before the others|{"first":-60,"cut":[0,0]}
+READ|tabs|16 scrollable rtl, select, append, moved after the others|{"first":-60,"cut":[453,0]}
+READ|tabs|16 scrollable rtl, select, append, moved before the others|{"first":-60,"cut":[0,386]}
+READ|tabs|16 scrollable rtl, select, slot, moved after the others|{"first":-60,"cut":[453,0]}
+READ|tabs|16 scrollable rtl, select, slot, moved before the others|{"first":-60,"cut":[0,386]}
+READ|tabs|16 scrollable rtl, slot, select, moved after the others|{"first":-60,"cut":[0,0]}
+READ|tabs|16 scrollable rtl, slot, select, moved before the others|{"first":-60,"cut":[0,0]}
+READ|tabs|17 markup with selected slot="other"|{"now":0,"later":0,"cut":[0,0]}
+READ|tabs|17 markup with slot="other" selected|{"now":0,"later":0,"cut":[0,0]}
+READ|tabs|18 tab stops, panels and states after the task|[{"stops":"0,-1,0,-1,-1,-1,-1","secondary":"1,1,0,1,0,0,0","shown":["","1"]},{"stops":"-1,0,-1,-1,0,-1,-1","secondary":"1,1,1,1,0,0,0","shown":["2","1"]}]
+READ|tabs|19 the moved tab goes to no slot, then is selected, then returns|[0,"none","motion, start-rest=-206, start-former=0","-1,-1,0,-1,0,-1,-1"]
+
+== firefox, probe-1-base
+76 readings
+READ|link-tabs|01 slot then select, moved tab after the others, closed|"motion, start-rest=-558, start-former=35"
+READ|link-tabs|01 slot then select, moved tab after the others, open|"motion, start-rest=-558, start-former=35"
+READ|link-tabs|02 slot then select, moved tab before the others, closed|"motion, start-rest=42, start-former=-165"
+READ|link-tabs|02 slot then select, moved tab before the others, open|"motion, start-rest=42, start-former=-165"
+READ|link-tabs|03 two tabs move, the second is selected|"motion, start-rest=-32, start-former=-198"
+READ|link-tabs|04 moves there and back, then is selected|"motion, start-rest=-392, start-former=0"
+READ|link-tabs|05 the drawn tab moves there and back, another is selected|"motion, start-rest=-392, start-former=0"
+READ|link-tabs|06 the drawn tab moves away, another is selected|"none"
+READ|link-tabs|07 select then slot, second has a drawn tab|"motion, start-rest=-392"
+READ|link-tabs|08 select, some frames, then slot|"motion, start-rest=-392"
+READ|link-tabs|09 one bar with two slots: slot then select|"motion, start-rest=208, start-former=0"
+READ|link-tabs|10 one bar with two slots: select then slot|"motion, start-rest=-392, start-former=-600"
+READ|link-tabs|11 the same slot value again|"motion, start-rest=-392, start-former=0"
+READ|link-tabs|12 forwarded slot renamed, then select|["motion, start-rest=-600, start-former=2","none"]
+READ|link-tabs|13 select, then forwarded slot renamed|"motion, start-rest=-640, start-former=-38"
+READ|link-tabs|14 scrollable, forwarded slot renamed, then select|{"first":508,"second":0,"cut":[0,447]}
+READ|link-tabs|15 a wrapper in a wrapper, the forwarded slot's slot moves it, then select|"motion, start-rest=0, start-former=-198"
+READ|link-tabs|15 a wrapper in a wrapper, the tab's own slot moves it, then select|"motion, start-rest=0, start-former=-198"
+READ|link-tabs|16 scrollable ltr, append, select, moved after the others|{"first":60,"cut":[0,0]}
+READ|link-tabs|16 scrollable ltr, append, select, moved before the others|{"first":60,"cut":[0,0]}
+READ|link-tabs|16 scrollable ltr, select, append, moved after the others|{"first":60,"cut":[0,453]}
+READ|link-tabs|16 scrollable ltr, select, append, moved before the others|{"first":60,"cut":[386,0]}
+READ|link-tabs|16 scrollable ltr, select, slot, moved after the others|{"first":60,"cut":[0,453]}
+READ|link-tabs|16 scrollable ltr, select, slot, moved before the others|{"first":60,"cut":[386,0]}
+READ|link-tabs|16 scrollable ltr, slot, select, moved after the others|{"first":514,"cut":[0,453]}
+READ|link-tabs|16 scrollable ltr, slot, select, moved before the others|{"first":0,"cut":[386,0]}
+READ|link-tabs|16 scrollable rtl, append, select, moved after the others|{"first":-60,"cut":[0,0]}
+READ|link-tabs|16 scrollable rtl, append, select, moved before the others|{"first":-60,"cut":[0,0]}
+READ|link-tabs|16 scrollable rtl, select, append, moved after the others|{"first":-60,"cut":[453,0]}
+READ|link-tabs|16 scrollable rtl, select, append, moved before the others|{"first":-60,"cut":[0,386]}
+READ|link-tabs|16 scrollable rtl, select, slot, moved after the others|{"first":-60,"cut":[453,0]}
+READ|link-tabs|16 scrollable rtl, select, slot, moved before the others|{"first":-60,"cut":[0,386]}
+READ|link-tabs|16 scrollable rtl, slot, select, moved after the others|{"first":-514,"cut":[453,0]}
+READ|link-tabs|16 scrollable rtl, slot, select, moved before the others|{"first":0,"cut":[0,386]}
+READ|link-tabs|17 markup with selected slot="other"|{"now":0,"later":0,"cut":[0,0]}
+READ|link-tabs|17 markup with slot="other" selected|{"now":0,"later":0,"cut":[0,0]}
+READ|link-tabs|18 tab stops, panels and states after the task|[{"stops":"0,-1,0,-1,-1,-1,-1","secondary":"1,1,0,1,0,0,0","shown":["",""]},{"stops":"-1,0,-1,-1,0,-1,-1","secondary":"1,1,1,1,0,0,0","shown":["",""]}]
+READ|link-tabs|19 the moved tab goes to no slot, then is selected, then returns|[0,"none","motion, start-rest=-206, start-former=0","-1,-1,0,-1,0,-1,-1"]
+READ|tabs|01 slot then select, moved tab after the others, closed|"motion, start-rest=-558, start-former=35"
+READ|tabs|01 slot then select, moved tab after the others, open|"motion, start-rest=-558, start-former=35"
+READ|tabs|02 slot then select, moved tab before the others, closed|"motion, start-rest=42, start-former=-165"
+READ|tabs|02 slot then select, moved tab before the others, open|"motion, start-rest=42, start-former=-165"
+READ|tabs|03 two tabs move, the second is selected|"motion, start-rest=-32, start-former=-198"
+READ|tabs|04 moves there and back, then is selected|"motion, start-rest=-392, start-former=0"
+READ|tabs|05 the drawn tab moves there and back, another is selected|"motion, start-rest=-392, start-former=0"
+READ|tabs|06 the drawn tab moves away, another is selected|"none"
+READ|tabs|07 select then slot, second has a drawn tab|"motion, start-rest=-392"
+READ|tabs|08 select, some frames, then slot|"motion, start-rest=-392"
+READ|tabs|09 one bar with two slots: slot then select|"motion, start-rest=208, start-former=0"
+READ|tabs|10 one bar with two slots: select then slot|"motion, start-rest=-392, start-former=-600"
+READ|tabs|11 the same slot value again|"motion, start-rest=-392, start-former=0"
+READ|tabs|12 forwarded slot renamed, then select|["motion, start-rest=-600, start-former=2","none"]
+READ|tabs|13 select, then forwarded slot renamed|"motion, start-rest=-640, start-former=-38"
+READ|tabs|14 scrollable, forwarded slot renamed, then select|{"first":508,"second":0,"cut":[0,447]}
+READ|tabs|15 a wrapper in a wrapper, the forwarded slot's slot moves it, then select|"motion, start-rest=0, start-former=-198"
+READ|tabs|15 a wrapper in a wrapper, the tab's own slot moves it, then select|"motion, start-rest=0, start-former=-198"
+READ|tabs|16 scrollable ltr, append, select, moved after the others|{"first":60,"cut":[0,0]}
+READ|tabs|16 scrollable ltr, append, select, moved before the others|{"first":60,"cut":[0,0]}
+READ|tabs|16 scrollable ltr, select, append, moved after the others|{"first":60,"cut":[0,453]}
+READ|tabs|16 scrollable ltr, select, append, moved before the others|{"first":60,"cut":[386,0]}
+READ|tabs|16 scrollable ltr, select, slot, moved after the others|{"first":60,"cut":[0,453]}
+READ|tabs|16 scrollable ltr, select, slot, moved before the others|{"first":60,"cut":[386,0]}
+READ|tabs|16 scrollable ltr, slot, select, moved after the others|{"first":514,"cut":[0,453]}
+READ|tabs|16 scrollable ltr, slot, select, moved before the others|{"first":0,"cut":[386,0]}
+READ|tabs|16 scrollable rtl, append, select, moved after the others|{"first":-60,"cut":[0,0]}
+READ|tabs|16 scrollable rtl, append, select, moved before the others|{"first":-60,"cut":[0,0]}
+READ|tabs|16 scrollable rtl, select, append, moved after the others|{"first":-60,"cut":[453,0]}
+READ|tabs|16 scrollable rtl, select, append, moved before the others|{"first":-60,"cut":[0,386]}
+READ|tabs|16 scrollable rtl, select, slot, moved after the others|{"first":-60,"cut":[453,0]}
+READ|tabs|16 scrollable rtl, select, slot, moved before the others|{"first":-60,"cut":[0,386]}
+READ|tabs|16 scrollable rtl, slot, select, moved after the others|{"first":-514,"cut":[453,0]}
+READ|tabs|16 scrollable rtl, slot, select, moved before the others|{"first":0,"cut":[0,386]}
+READ|tabs|17 markup with selected slot="other"|{"now":0,"later":0,"cut":[0,0]}
+READ|tabs|17 markup with slot="other" selected|{"now":0,"later":0,"cut":[0,0]}
+READ|tabs|18 tab stops, panels and states after the task|[{"stops":"0,-1,0,-1,-1,-1,-1","secondary":"1,1,0,1,0,0,0","shown":["","1"]},{"stops":"-1,0,-1,-1,0,-1,-1","secondary":"1,1,1,1,0,0,0","shown":["2","1"]}]
+READ|tabs|19 the moved tab goes to no slot, then is selected, then returns|[0,"none","motion, start-rest=-206, start-former=0","-1,-1,0,-1,0,-1,-1"]
+
+== webkit, probe-1
+76 readings
+READ|link-tabs|01 slot then select, moved tab after the others, closed|"motion, start-rest=-594, start-former=0"
+READ|link-tabs|01 slot then select, moved tab after the others, open|"motion, start-rest=-594, start-former=0"
+READ|link-tabs|02 slot then select, moved tab before the others, closed|"motion, start-rest=206, start-former=0"
+READ|link-tabs|02 slot then select, moved tab before the others, open|"motion, start-rest=206, start-former=0"
+READ|link-tabs|03 two tabs move, the second is selected|"motion, start-rest=166, start-former=0"
+READ|link-tabs|04 moves there and back, then is selected|"motion, start-rest=-392, start-former=0"
+READ|link-tabs|05 the drawn tab moves there and back, another is selected|"motion, start-rest=-392, start-former=0"
+READ|link-tabs|06 the drawn tab moves away, another is selected|"none"
+READ|link-tabs|07 select then slot, second has a drawn tab|"none"
+READ|link-tabs|08 select, some frames, then slot|"none"
+READ|link-tabs|09 one bar with two slots: slot then select|"motion, start-rest=208, start-former=0"
+READ|link-tabs|10 one bar with two slots: select then slot|"none"
+READ|link-tabs|11 the same slot value again|"none"
+READ|link-tabs|12 forwarded slot renamed, then select|["none","none"]
+READ|link-tabs|13 select, then forwarded slot renamed|"motion, start-rest=-640, start-former=-38"
+READ|link-tabs|14 scrollable, forwarded slot renamed, then select|{"first":60,"second":0,"cut":[0,446]}
+READ|link-tabs|15 a wrapper in a wrapper, the forwarded slot's slot moves it, then select|"none"
+READ|link-tabs|15 a wrapper in a wrapper, the tab's own slot moves it, then select|"motion, start-rest=198, start-former=0"
+READ|link-tabs|16 scrollable ltr, append, select, moved after the others|{"first":60,"cut":[0,0]}
+READ|link-tabs|16 scrollable ltr, append, select, moved before the others|{"first":60,"cut":[387,0]}
+READ|link-tabs|16 scrollable ltr, select, append, moved after the others|{"first":60,"cut":[0,453]}
+READ|link-tabs|16 scrollable ltr, select, append, moved before the others|{"first":60,"cut":[387,0]}
+READ|link-tabs|16 scrollable ltr, select, slot, moved after the others|{"first":60,"cut":[0,453]}
+READ|link-tabs|16 scrollable ltr, select, slot, moved before the others|{"first":60,"cut":[387,0]}
+READ|link-tabs|16 scrollable ltr, slot, select, moved after the others|{"first":60,"cut":[0,0]}
+READ|link-tabs|16 scrollable ltr, slot, select, moved before the others|{"first":60,"cut":[387,0]}
+READ|link-tabs|16 scrollable rtl, append, select, moved after the others|{"first":-60,"cut":[0,0]}
+READ|link-tabs|16 scrollable rtl, append, select, moved before the others|{"first":-60,"cut":[0,387]}
+READ|link-tabs|16 scrollable rtl, select, append, moved after the others|{"first":-60,"cut":[453,0]}
+READ|link-tabs|16 scrollable rtl, select, append, moved before the others|{"first":-60,"cut":[0,387]}
+READ|link-tabs|16 scrollable rtl, select, slot, moved after the others|{"first":-60,"cut":[453,0]}
+READ|link-tabs|16 scrollable rtl, select, slot, moved before the others|{"first":-60,"cut":[0,387]}
+READ|link-tabs|16 scrollable rtl, slot, select, moved after the others|{"first":-60,"cut":[0,0]}
+READ|link-tabs|16 scrollable rtl, slot, select, moved before the others|{"first":-60,"cut":[0,387]}
+READ|link-tabs|17 markup with selected slot="other"|{"now":0,"later":0,"cut":[0,0]}
+READ|link-tabs|17 markup with slot="other" selected|{"now":0,"later":0,"cut":[0,0]}
+READ|link-tabs|18 tab stops, panels and states after the task|[{"stops":"0,-1,0,-1,-1,-1,-1","secondary":"1,1,0,1,0,0,0","shown":["",""]},{"stops":"-1,0,-1,-1,0,-1,-1","secondary":"1,1,1,1,0,0,0","shown":["",""]}]
+READ|link-tabs|19 the moved tab goes to no slot, then is selected, then returns|[0,"none","motion, start-rest=-206, start-former=0","-1,-1,0,-1,0,-1,-1"]
+READ|tabs|01 slot then select, moved tab after the others, closed|"motion, start-rest=-594, start-former=0"
+READ|tabs|01 slot then select, moved tab after the others, open|"motion, start-rest=-594, start-former=0"
+READ|tabs|02 slot then select, moved tab before the others, closed|"motion, start-rest=206, start-former=0"
+READ|tabs|02 slot then select, moved tab before the others, open|"motion, start-rest=206, start-former=0"
+READ|tabs|03 two tabs move, the second is selected|"motion, start-rest=166, start-former=0"
+READ|tabs|04 moves there and back, then is selected|"motion, start-rest=-392, start-former=0"
+READ|tabs|05 the drawn tab moves there and back, another is selected|"motion, start-rest=-392, start-former=0"
+READ|tabs|06 the drawn tab moves away, another is selected|"none"
+READ|tabs|07 select then slot, second has a drawn tab|"none"
+READ|tabs|08 select, some frames, then slot|"none"
+READ|tabs|09 one bar with two slots: slot then select|"motion, start-rest=208, start-former=0"
+READ|tabs|10 one bar with two slots: select then slot|"none"
+READ|tabs|11 the same slot value again|"none"
+READ|tabs|12 forwarded slot renamed, then select|["none","none"]
+READ|tabs|13 select, then forwarded slot renamed|"motion, start-rest=-640, start-former=-38"
+READ|tabs|14 scrollable, forwarded slot renamed, then select|{"first":60,"second":0,"cut":[0,446]}
+READ|tabs|15 a wrapper in a wrapper, the forwarded slot's slot moves it, then select|"none"
+READ|tabs|15 a wrapper in a wrapper, the tab's own slot moves it, then select|"motion, start-rest=198, start-former=0"
+READ|tabs|16 scrollable ltr, append, select, moved after the others|{"first":60,"cut":[0,0]}
+READ|tabs|16 scrollable ltr, append, select, moved before the others|{"first":60,"cut":[387,0]}
+READ|tabs|16 scrollable ltr, select, append, moved after the others|{"first":60,"cut":[0,453]}
+READ|tabs|16 scrollable ltr, select, append, moved before the others|{"first":60,"cut":[387,0]}
+READ|tabs|16 scrollable ltr, select, slot, moved after the others|{"first":60,"cut":[0,453]}
+READ|tabs|16 scrollable ltr, select, slot, moved before the others|{"first":60,"cut":[387,0]}
+READ|tabs|16 scrollable ltr, slot, select, moved after the others|{"first":60,"cut":[0,0]}
+READ|tabs|16 scrollable ltr, slot, select, moved before the others|{"first":60,"cut":[387,0]}
+READ|tabs|16 scrollable rtl, append, select, moved after the others|{"first":-60,"cut":[0,0]}
+READ|tabs|16 scrollable rtl, append, select, moved before the others|{"first":-60,"cut":[0,387]}
+READ|tabs|16 scrollable rtl, select, append, moved after the others|{"first":-60,"cut":[453,0]}
+READ|tabs|16 scrollable rtl, select, append, moved before the others|{"first":-60,"cut":[0,387]}
+READ|tabs|16 scrollable rtl, select, slot, moved after the others|{"first":-60,"cut":[453,0]}
+READ|tabs|16 scrollable rtl, select, slot, moved before the others|{"first":-60,"cut":[0,387]}
+READ|tabs|16 scrollable rtl, slot, select, moved after the others|{"first":-60,"cut":[0,0]}
+READ|tabs|16 scrollable rtl, slot, select, moved before the others|{"first":-60,"cut":[0,387]}
+READ|tabs|17 markup with selected slot="other"|{"now":0,"later":0,"cut":[0,0]}
+READ|tabs|17 markup with slot="other" selected|{"now":0,"later":0,"cut":[0,0]}
+READ|tabs|18 tab stops, panels and states after the task|[{"stops":"0,-1,0,-1,-1,-1,-1","secondary":"1,1,0,1,0,0,0","shown":["","1"]},{"stops":"-1,0,-1,-1,0,-1,-1","secondary":"1,1,1,1,0,0,0","shown":["2","1"]}]
+READ|tabs|19 the moved tab goes to no slot, then is selected, then returns|[0,"none","motion, start-rest=-206, start-former=0","-1,-1,0,-1,0,-1,-1"]
+
+== webkit, probe-1-base
+76 readings
+READ|link-tabs|01 slot then select, moved tab after the others, closed|"motion, start-rest=-558, start-former=35"
+READ|link-tabs|01 slot then select, moved tab after the others, open|"motion, start-rest=-558, start-former=35"
+READ|link-tabs|02 slot then select, moved tab before the others, closed|"motion, start-rest=42, start-former=-165"
+READ|link-tabs|02 slot then select, moved tab before the others, open|"motion, start-rest=42, start-former=-165"
+READ|link-tabs|03 two tabs move, the second is selected|"motion, start-rest=-32, start-former=-198"
+READ|link-tabs|04 moves there and back, then is selected|"motion, start-rest=-392, start-former=0"
+READ|link-tabs|05 the drawn tab moves there and back, another is selected|"motion, start-rest=-392, start-former=0"
+READ|link-tabs|06 the drawn tab moves away, another is selected|"none"
+READ|link-tabs|07 select then slot, second has a drawn tab|"none"
+READ|link-tabs|08 select, some frames, then slot|"none"
+READ|link-tabs|09 one bar with two slots: slot then select|"motion, start-rest=208, start-former=0"
+READ|link-tabs|10 one bar with two slots: select then slot|"none"
+READ|link-tabs|11 the same slot value again|"none"
+READ|link-tabs|12 forwarded slot renamed, then select|["motion, start-rest=-600, start-former=2","none"]
+READ|link-tabs|13 select, then forwarded slot renamed|"motion, start-rest=-640, start-former=-38"
+READ|link-tabs|14 scrollable, forwarded slot renamed, then select|{"first":507,"second":0,"cut":[0,446]}
+READ|link-tabs|15 a wrapper in a wrapper, the forwarded slot's slot moves it, then select|"motion, start-rest=0, start-former=-198"
+READ|link-tabs|15 a wrapper in a wrapper, the tab's own slot moves it, then select|"motion, start-rest=0, start-former=-198"
+READ|link-tabs|16 scrollable ltr, append, select, moved after the others|{"first":60,"cut":[0,0]}
+READ|link-tabs|16 scrollable ltr, append, select, moved before the others|{"first":60,"cut":[387,0]}
+READ|link-tabs|16 scrollable ltr, select, append, moved after the others|{"first":60,"cut":[0,453]}
+READ|link-tabs|16 scrollable ltr, select, append, moved before the others|{"first":60,"cut":[387,0]}
+READ|link-tabs|16 scrollable ltr, select, slot, moved after the others|{"first":60,"cut":[0,453]}
+READ|link-tabs|16 scrollable ltr, select, slot, moved before the others|{"first":60,"cut":[387,0]}
+READ|link-tabs|16 scrollable ltr, slot, select, moved after the others|{"first":514,"cut":[0,453]}
+READ|link-tabs|16 scrollable ltr, slot, select, moved before the others|{"first":0,"cut":[387,0]}
+READ|link-tabs|16 scrollable rtl, append, select, moved after the others|{"first":-60,"cut":[0,0]}
+READ|link-tabs|16 scrollable rtl, append, select, moved before the others|{"first":-60,"cut":[0,387]}
+READ|link-tabs|16 scrollable rtl, select, append, moved after the others|{"first":-60,"cut":[453,0]}
+READ|link-tabs|16 scrollable rtl, select, append, moved before the others|{"first":-60,"cut":[0,387]}
+READ|link-tabs|16 scrollable rtl, select, slot, moved after the others|{"first":-60,"cut":[453,0]}
+READ|link-tabs|16 scrollable rtl, select, slot, moved before the others|{"first":-60,"cut":[0,387]}
+READ|link-tabs|16 scrollable rtl, slot, select, moved after the others|{"first":-514,"cut":[453,0]}
+READ|link-tabs|16 scrollable rtl, slot, select, moved before the others|{"first":0,"cut":[0,387]}
+READ|link-tabs|17 markup with selected slot="other"|{"now":0,"later":0,"cut":[0,0]}
+READ|link-tabs|17 markup with slot="other" selected|{"now":0,"later":0,"cut":[0,0]}
+READ|link-tabs|18 tab stops, panels and states after the task|[{"stops":"0,-1,0,-1,-1,-1,-1","secondary":"1,1,0,1,0,0,0","shown":["",""]},{"stops":"-1,0,-1,-1,0,-1,-1","secondary":"1,1,1,1,0,0,0","shown":["",""]}]
+READ|link-tabs|19 the moved tab goes to no slot, then is selected, then returns|[0,"none","motion, start-rest=-206, start-former=0","-1,-1,0,-1,0,-1,-1"]
+READ|tabs|01 slot then select, moved tab after the others, closed|"motion, start-rest=-558, start-former=35"
+READ|tabs|01 slot then select, moved tab after the others, open|"motion, start-rest=-558, start-former=35"
+READ|tabs|02 slot then select, moved tab before the others, closed|"motion, start-rest=42, start-former=-165"
+READ|tabs|02 slot then select, moved tab before the others, open|"motion, start-rest=42, start-former=-165"
+READ|tabs|03 two tabs move, the second is selected|"motion, start-rest=-32, start-former=-198"
+READ|tabs|04 moves there and back, then is selected|"motion, start-rest=-392, start-former=0"
+READ|tabs|05 the drawn tab moves there and back, another is selected|"motion, start-rest=-392, start-former=0"
+READ|tabs|06 the drawn tab moves away, another is selected|"none"
+READ|tabs|07 select then slot, second has a drawn tab|"none"
+READ|tabs|08 select, some frames, then slot|"none"
+READ|tabs|09 one bar with two slots: slot then select|"motion, start-rest=208, start-former=0"
+READ|tabs|10 one bar with two slots: select then slot|"none"
+READ|tabs|11 the same slot value again|"none"
+READ|tabs|12 forwarded slot renamed, then select|["motion, start-rest=-600, start-former=2","none"]
+READ|tabs|13 select, then forwarded slot renamed|"motion, start-rest=-640, start-former=-38"
+READ|tabs|14 scrollable, forwarded slot renamed, then select|{"first":507,"second":0,"cut":[0,446]}
+READ|tabs|15 a wrapper in a wrapper, the forwarded slot's slot moves it, then select|"motion, start-rest=0, start-former=-198"
+READ|tabs|15 a wrapper in a wrapper, the tab's own slot moves it, then select|"motion, start-rest=0, start-former=-198"
+READ|tabs|16 scrollable ltr, append, select, moved after the others|{"first":60,"cut":[0,0]}
+READ|tabs|16 scrollable ltr, append, select, moved before the others|{"first":60,"cut":[387,0]}
+READ|tabs|16 scrollable ltr, select, append, moved after the others|{"first":60,"cut":[0,453]}
+READ|tabs|16 scrollable ltr, select, append, moved before the others|{"first":60,"cut":[387,0]}
+READ|tabs|16 scrollable ltr, select, slot, moved after the others|{"first":60,"cut":[0,453]}
+READ|tabs|16 scrollable ltr, select, slot, moved before the others|{"first":60,"cut":[387,0]}
+READ|tabs|16 scrollable ltr, slot, select, moved after the others|{"first":514,"cut":[0,453]}
+READ|tabs|16 scrollable ltr, slot, select, moved before the others|{"first":0,"cut":[387,0]}
+READ|tabs|16 scrollable rtl, append, select, moved after the others|{"first":-60,"cut":[0,0]}
+READ|tabs|16 scrollable rtl, append, select, moved before the others|{"first":-60,"cut":[0,387]}
+READ|tabs|16 scrollable rtl, select, append, moved after the others|{"first":-60,"cut":[453,0]}
+READ|tabs|16 scrollable rtl, select, append, moved before the others|{"first":-60,"cut":[0,387]}
+READ|tabs|16 scrollable rtl, select, slot, moved after the others|{"first":-60,"cut":[453,0]}
+READ|tabs|16 scrollable rtl, select, slot, moved before the others|{"first":-60,"cut":[0,387]}
+READ|tabs|16 scrollable rtl, slot, select, moved after the others|{"first":-514,"cut":[453,0]}
+READ|tabs|16 scrollable rtl, slot, select, moved before the others|{"first":0,"cut":[0,387]}
+READ|tabs|17 markup with selected slot="other"|{"now":0,"later":0,"cut":[0,0]}
+READ|tabs|17 markup with slot="other" selected|{"now":0,"later":0,"cut":[0,0]}
+READ|tabs|18 tab stops, panels and states after the task|[{"stops":"0,-1,0,-1,-1,-1,-1","secondary":"1,1,0,1,0,0,0","shown":["","1"]},{"stops":"-1,0,-1,-1,0,-1,-1","secondary":"1,1,1,1,0,0,0","shown":["2","1"]}]
+READ|tabs|19 the moved tab goes to no slot, then is selected, then returns|[0,"none","motion, start-rest=-206, start-former=0","-1,-1,0,-1,0,-1,-1"]
+

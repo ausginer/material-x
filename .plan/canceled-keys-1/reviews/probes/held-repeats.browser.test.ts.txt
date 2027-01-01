@@ -1,0 +1,19 @@
+// Feature-proof probe: a held Space whose first keydown alone is canceled, and whose repeats aren't. It asserts nothing.
+import { it } from 'vitest';
+import { server, userEvent } from 'vitest/browser';
+import '../src/checkbox/checkbox.ts';
+import '../src/switch/switch.ts';
+import '../src/button/button.ts';
+import { nextFrame } from './browser.ts';
+const task = async (ms = 0) => { await new Promise((r) => { setTimeout(r, ms); }); };
+const HTML: Record<string, string> = { 'native checkbox': '<input id="c" type="checkbox">', 'mx-checkbox': '<mx-checkbox id="c" aria-label="c"></mx-checkbox>', 'mx-switch': '<mx-switch id="c" aria-label="c"></mx-switch>', 'native button': '<button id="c">b</button>', 'mx-button': '<mx-button id="c">b</mx-button>' };
+for (const [name, html] of Object.entries(HTML)) for (const cancels of ['nothing', 'the first keydown', 'each keydown']) it(name + cancels, async () => {
+  document.body.innerHTML = html; await nextFrame(); await task(40); const c: any = document.querySelector('#c'); let clicks = 0; const downs: string[] = [];
+  c.addEventListener('click', () => { clicks += 1; });
+  c.addEventListener('keydown', (e: KeyboardEvent) => { if (cancels === 'each keydown' || (cancels === 'the first keydown' && !e.repeat)) e.preventDefault(); downs.push((e.repeat ? 'repeat' : 'first') + (e.defaultPrevented ? '-canceled' : '')); }, { capture: true });
+  c.focus(); await userEvent.keyboard('{Space>3}'); await task(900);
+  const inner = c.shadowRoot?.querySelector('button.host, .host') ?? c;
+  const v = { downs: downs.join(), active: inner.matches(':active'), press: Number(getComputedStyle(inner).getPropertyValue('--_press')) || 0, state: name.startsWith('mx') ? c.matches(':state(pressed)') : '' };
+  await userEvent.keyboard('{/Space}'); await task(60);
+  console.log('PROBE|' + server.browser + '|' + name + ', canceled: ' + cancels + '|' + JSON.stringify({ ...v, clicks }));
+});

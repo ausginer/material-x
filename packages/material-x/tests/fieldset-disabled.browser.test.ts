@@ -1,6 +1,6 @@
 /**
- * A disabled `<fieldset>` disables the buttons, the split button, the FAB and
- * the text fields as it does a native control, and each source of disabling
+ * A disabled `<fieldset>` disables the buttons, the split button, the FAB, the
+ * scroll field and the text fields as it does a native control, and each source of disabling
  * holds on its own (#212). The checkable controls, the slider and the select
  * have their fieldset rows in their own suites.
  */
@@ -13,6 +13,7 @@ import '../src/button/split-button.ts';
 import '../src/button/switch-button.ts';
 import '../src/button/switch-icon-button.ts';
 import '../src/fab/fab.ts';
+import '../src/scroll-field/scroll-field.ts';
 import '../src/text-field/multiline-text-field.ts';
 import '../src/text-field/text-field.ts';
 import { nextFrame } from './browser.ts';
@@ -43,6 +44,12 @@ const CASES: readonly Case[] = [
       ),
   },
   { tag: 'mx-fab', pressTargets: own },
+  {
+    tag: 'mx-scroll-field',
+    pressTargets: (element) => [
+      element.shadowRoot!.querySelector<HTMLElement>('.scroller')!,
+    ],
+  },
   { tag: 'mx-text-field', pressTargets: own, isTextField: true },
   { tag: 'mx-multiline-text-field', pressTargets: own, isTextField: true },
 ];

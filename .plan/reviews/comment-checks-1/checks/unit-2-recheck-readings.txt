@@ -1,0 +1,74 @@
+Read by the reviewer at 9723f53a5 on 2026-12-30.
+
+=== jsdoc-examples.ts on fixtures (probes/unit-2-recheck.mts.txt). "[]" is no error
+js2 ["a.ts:4 Property 'too' does not exist on type 'Spring'.","a.ts:5 Property 'too' does not exist on type 'Spring'.","a.ts:6 Property 'showModl' does not exist on type 'HTMLDialogElement'. Did you mean 'showModal'?"]
+ts2 ["a.ts:4 Property 'too' does not exist on type 'Spring'.","a.ts:5 Property 'too' does not exist on type 'Spring'.","a.ts:6 Property 'showModl' does not exist on type 'HTMLDialogElement'. Did you mean 'showModal'?"]
+js2badType ["a.ts:3 Cannot find name 'Sprng'. Did you mean 'Spring'?"]
+js2noType ["a.ts:3 Type expected."]
+jsMiddleNoType ["a.ts:3 Type expected."]
+jsCommaTypes ["a.ts:4 Property 'too' does not exist on type 'Spring'.","a.ts:5 Property 'too' does not exist on type 'Spring'.","a.ts:6 Argument of type 'number' is not assignable to parameter of type 'string'.","a.ts:7 Property 'too' does not exist on type 'Spring'.","a.ts:8 Property 'foo' does not exist on type 'number'."]
+jsUnion ["a.ts:4 This comparison appears to be unintentional because the types '\"x\" | \"y\"' and '\"z\"' have no overlap.","a.ts:6 Property 'push' does not exist on type 'readonly Spring[]'."]
+jsRight []
+jsRedeclares ["a.ts:3 Cannot redeclare block-scoped variable 'b'.","a.ts:4 Cannot redeclare block-scoped variable 'b'."]
+jsReassign ["a.ts:4 Cannot assign to 'a' because it is a constant."]
+jsNoLeak ["a.ts:7 Cannot find name 'b'."]
+jsJSDocInCode ["a.ts:4 Property 'too' does not exist on type 'Spring'."]
+aliasDefault ["a.ts:5 Property 'too' does not exist on type 'Spring'."]
+aliasBoth ["a.ts:5 Property 'too' does not exist on type 'Spring'."]
+assignDefault ["a.ts:5 Property 'too' does not exist on type 'Spring'."]
+assignBoth ["a.ts:5 Property 'too' does not exist on type 'Spring'."]
+inlineDefault ["a.ts:5 Property 'too' does not exist on type 'Spring'."]
+reexport ["a.ts:5 Property 'too' does not exist on type 'Spring'."]
+reexportNamed ["a.ts:5 Property 'too' does not exist on type 'Spring'."]
+reexportChain ["a.ts:5 Property 'too' does not exist on type 'Spring'."]
+reexportBoth ["a.ts:5 Property 'too' does not exist on type 'Spring'."]
+typeDefault ["a.ts:5 Property 'too' does not exist on type 'Spring'."]
+anon []
+reexportAnon []
+nsDefault []
+constDefault ["a.ts:5 Property 'tooo' does not exist on type 'number'."]
+fnDefault ["a.ts:5 Property 'tooo' does not exist on type 'number'."]
+unresolved []
+renamedImport ["a.ts:5 Property 'too' does not exist on type 'Spring'."]
+renamedImportQ ["a.ts:4 Cannot find name 'Q'."]
+defaultImported ["a.ts:4 Cannot find name 'Spring'. Did you mean 'String'?","a.ts:5 Cannot find name 'Spring'. Did you mean 'String'?"]
+clash []
+ownDefault []
+jsDefault ["a.ts:4 Property 'too' does not exist on type 'Spring'."]
+
+=== declaration-comments.ts on a comment with each text. "[]" is no report
+#000 []
+#0123 []
+#333 ["#333"]
+#3333 ["#3333"]
+#33333 ["#33333"]
+#121212 []
+#333333 []
+#11223344 []
+#1a1a1a []
+#1298 ["#1298"]
+(#12) ["#12"]
+#12345 ["#12345"]
+#123456 []
+
+=== The witness of #1334: node node_modules/vitest/vitest.mjs run packages/oxlint-plugin/tests
+At 9723f53a5:
+  no tsgolint or tsrs on PATH: 42 passed
+  a tsgolint and a tsrs first on PATH that exit with 7: 42 passed
+  PATH=/usr/bin:/bin, which has no node, vitest started with /usr/local/bin/node: 19 failed, 23 passed
+    Error: oxlint didn't run: Error running tsgolint: "exit status: exit status: 127"
+  PATH with no program at all: the same 19 failed
+With support/lint.ts of e638dcc2a, in the trial merge below:
+  no tsgolint or tsrs on PATH: 19 failed, 23 passed
+  a tsgolint and a tsrs first on PATH that exit with 7: 19 failed, 23 passed
+
+=== A trial merge of origin/main 3e21ccba5 into 9723f53a5, no conflict
+just _test-builds, just typecheck, just typecheck-declarations: exit 0
+oxlint in packages/material-x, packages/core, packages/oxlint-plugin and on .scripts: exit 0
+the four test files: 91 passed, 0 failed, load average 38 to 43. The slowest row of jsdoc-examples took 2315 ms, of another file 1175 ms
+jsdoc-examples.node.test.ts with testTimeout 50: 30 of 30 rows fail
+
+=== The same merge, with a mistake on each name of the example of mx-rich-tooltip
+packages/material-x/src/tooltip/rich-tooltip.ts:92: Property 'addEventListenr' does not exist on type 'HTMLElement'. Did you mean 'addEventListener'?
+packages/material-x/src/tooltip/rich-tooltip.ts:93: Property 'clos' does not exist on type 'RichTooltip'. Did you mean 'close'?
+packages/material-x/src/tooltip/rich-tooltip.ts:94: Property 'showModl' does not exist on type 'HTMLDialogElement'. Did you mean 'showModal'?

@@ -264,6 +264,19 @@ describe('mx-switch activation', () => {
     ]);
   });
 
+  it('should fire nothing on an Enter whose keydown is canceled (#1311)', async () => {
+    const element = createSwitch();
+    const events = recordEvents(element);
+    element.addEventListener('keydown', (event) => event.preventDefault(), {
+      capture: true,
+    });
+
+    element.focus();
+    await userEvent.keyboard('{Enter}');
+
+    expect(events).toStrictEqual([]);
+  });
+
   // Chromium blurs a switch that is disabled while focused. Firefox and WebKit
   // keep it focused, so the key is still held on it.
   it('should neither be pressed nor draw a pressed handle once disabled while Space is held', async () => {

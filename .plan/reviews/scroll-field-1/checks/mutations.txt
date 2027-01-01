@@ -1,0 +1,133 @@
+# Mutations of the unit at d027aed9d, one at a time, each restored after its run (2026-12-28, 07:42 to 08:45 UTC).
+# The change is the first string replaced by the second; `mutations.json` has them. A file is under packages/material-x/src/scroll-field/.
+
+## chromium
+S1 value by adding steps | utils.ts | Tests  2 failed | 89 passed (91)
+S2 overscroll-behavior removed | main.styles.css | Tests  2 failed | 45 passed (47)
+S3 placing at the first box removed | useScrolling.ts | Tests  35 failed | 12 passed (47)
+S4 lang not read across the shadow root | useDecimalSeparator.ts | Tests  1 failed | 90 passed (91)
+S5 focus not moved to the drawn control | useTyping.ts | Tests  2 failed | 89 passed (91)
+S6 refused text not put back | useTyping.ts | Tests  10 failed | 30 passed (40)
+S7 Escape not prevented | useTyping.ts | Tests  1 failed | 39 passed (40)
+S8 references not resolved at focus | scroll-field.ts | Tests  91 passed (91)
+S9 change from each scrollend | useScrolling.ts | Tests  1 failed | 90 passed (91)
+S10 core: the old count of hosts | useImplicitSubmission.js | Tests  1 failed | 90 passed (91)
+S10 no scroll container inert | scroll-field.ts | Tests  1 failed | 90 passed (91)
+S10 message stays at the old control | scroll-field.ts | Tests  1 failed | 90 passed (91)
+S11 target within the container | main.styles.css | Tests  2 failed | 89 passed (91)
+S13 reduced motion not read | useScrolling.ts | Tests  1 failed | 46 passed (47)
+S13 no edge in forced colors | main.styles.css | Tests  4 failed | 3 passed | 215 skipped (222)
+S14 rows drawn again around the value | useScrolling.ts | Tests  47 passed (47)
+S15 scroll-snap-type | main.styles.css | Tests  12 failed | 35 passed (47)
+S15 at once after small steps | useScrolling.ts | Tests  4 failed | 43 passed (47)
+S16 no departure from the own way | useScrolling.ts | Tests  2 failed | 45 passed (47)
+S16 a scroll that stops fast counts as run out | useScrolling.ts | Tests  1 failed | 46 passed (47)
+S16 no own end without scrollend | useScrolling.ts | Tests  17 failed | 30 passed (47)
+S17 a scrollend counts at any distance | useScrolling.ts | Tests  1 failed | 46 passed (47)
+S17 a glide with a large last step has no sign | useScrolling.ts | Tests  2 failed | 45 passed (47)
+S17 a leap counts as a glide | useScrolling.ts | Tests  3 failed | 44 passed (47)
+S17 a leap doesn't end the own way | useScrolling.ts | Tests  1 failed | 46 passed (47)
+S18 hint transfer left out | scroll-field.ts | Tests  4 failed | 87 passed (91)
+RD-143 no rule before the upgrade | main.styles.css | Tests  4 failed | 87 passed (91)
+the text field keeps no selection on focus | useTyping.ts | Tests  40 passed (40)
+
+## firefox
+S1 value by adding steps | utils.ts | Tests  2 failed | 88 passed | 1 skipped (91)
+S2 overscroll-behavior removed | main.styles.css | Tests  1 failed | 41 passed | 5 skipped (47)
+S3 placing at the first box removed | useScrolling.ts | Tests  30 failed | 12 passed | 5 skipped (47)
+S4 lang not read across the shadow root | useDecimalSeparator.ts | Tests  1 failed | 89 passed | 1 skipped (91)
+S5 focus not moved to the drawn control | useTyping.ts | Tests  3 failed | 87 passed | 1 skipped (91)
+S6 refused text not put back | useTyping.ts | Tests  10 failed | 30 passed (40)
+S7 Escape not prevented | useTyping.ts | Tests  1 failed | 39 passed (40)
+S8 references not resolved at focus | scroll-field.ts | Tests  90 passed | 1 skipped (91)
+S9 change from each scrollend | useScrolling.ts | Tests  1 failed | 89 passed | 1 skipped (91)
+S10 core: the old count of hosts | useImplicitSubmission.js | Tests  1 failed | 89 passed | 1 skipped (91)
+S10 no scroll container inert | scroll-field.ts | Tests  1 failed | 89 passed | 1 skipped (91)
+S10 message stays at the old control | scroll-field.ts | Tests  1 failed | 89 passed | 1 skipped (91)
+S11 target within the container | main.styles.css | Tests  2 failed | 88 passed | 1 skipped (91)
+S13 reduced motion not read | useScrolling.ts | Tests  1 failed | 41 passed | 5 skipped (47)
+S13 no edge in forced colors | main.styles.css | Tests  4 failed | 3 passed | 215 skipped (222)
+S14 rows drawn again around the value | useScrolling.ts | Tests  42 passed | 5 skipped (47)
+S15 scroll-snap-type | main.styles.css | Tests  11 failed | 31 passed | 5 skipped (47)
+S15 at once after small steps | useScrolling.ts | Tests  3 failed | 39 passed | 5 skipped (47)
+S16 no departure from the own way | useScrolling.ts | Tests  2 failed | 40 passed | 5 skipped (47)
+S16 a scroll that stops fast counts as run out | useScrolling.ts | Tests  1 failed | 41 passed | 5 skipped (47)
+S16 no own end without scrollend | useScrolling.ts | Tests  14 failed | 28 passed | 5 skipped (47)
+S17 a scrollend counts at any distance | useScrolling.ts | Tests  1 failed | 41 passed | 5 skipped (47)
+S17 a glide with a large last step has no sign | useScrolling.ts | Tests  2 failed | 40 passed | 5 skipped (47)
+S17 a leap counts as a glide | useScrolling.ts | Tests  3 failed | 39 passed | 5 skipped (47)
+S17 a leap doesn't end the own way | useScrolling.ts | Tests  1 failed | 41 passed | 5 skipped (47)
+S18 hint transfer left out | scroll-field.ts | Tests  4 failed | 86 passed | 1 skipped (91)
+RD-143 no rule before the upgrade | main.styles.css | Tests  4 failed | 86 passed | 1 skipped (91)
+the text field keeps no selection on focus | useTyping.ts | Tests  40 passed (40)
+
+## webkit
+S1 value by adding steps | utils.ts | Tests  2 failed | 87 passed | 2 skipped (91)
+S2 overscroll-behavior removed | main.styles.css | Tests  3 failed | 40 passed | 4 skipped (47)
+S3 placing at the first box removed | useScrolling.ts | Tests  31 failed | 12 passed | 4 skipped (47)
+S4 lang not read across the shadow root | useDecimalSeparator.ts | Tests  1 failed | 88 passed | 2 skipped (91)
+S5 focus not moved to the drawn control | useTyping.ts | Tests  3 failed | 86 passed | 2 skipped (91)
+S6 refused text not put back | useTyping.ts | Tests  10 failed | 30 passed (40)
+S7 Escape not prevented | useTyping.ts | Tests  1 failed | 39 passed (40)
+S8 references not resolved at focus | scroll-field.ts | Tests  89 passed | 2 skipped (91)
+S9 change from each scrollend | useScrolling.ts | Tests  1 failed | 88 passed | 2 skipped (91)
+S10 core: the old count of hosts | useImplicitSubmission.js | Tests  1 failed | 88 passed | 2 skipped (91)
+S10 no scroll container inert | scroll-field.ts | Tests  1 failed | 88 passed | 2 skipped (91)
+S10 message stays at the old control | scroll-field.ts | Tests  1 failed | 88 passed | 2 skipped (91)
+S11 target within the container | main.styles.css | Tests  2 failed | 87 passed | 2 skipped (91)
+S13 reduced motion not read | useScrolling.ts | Tests  1 failed | 42 passed | 4 skipped (47)
+S13 no edge in forced colors | main.styles.css | Tests  222 skipped (222)
+S14 rows drawn again around the value | useScrolling.ts | Tests  43 passed | 4 skipped (47)
+S15 scroll-snap-type | main.styles.css | Tests  12 failed | 31 passed | 4 skipped (47)
+S15 at once after small steps | useScrolling.ts | Tests  4 failed | 39 passed | 4 skipped (47)
+S16 no departure from the own way | useScrolling.ts | Tests  2 failed | 41 passed | 4 skipped (47)
+S16 a scroll that stops fast counts as run out | useScrolling.ts | Tests  1 failed | 42 passed | 4 skipped (47)
+S16 no own end without scrollend | useScrolling.ts | Tests  13 failed | 30 passed | 4 skipped (47)
+S17 a scrollend counts at any distance | useScrolling.ts | Tests  1 failed | 42 passed | 4 skipped (47)
+S17 a glide with a large last step has no sign | useScrolling.ts | Tests  2 failed | 41 passed | 4 skipped (47)
+S17 a leap counts as a glide | useScrolling.ts | Tests  1 failed | 42 passed | 4 skipped (47)
+S17 a leap doesn't end the own way | useScrolling.ts | Tests  1 failed | 42 passed | 4 skipped (47)
+S18 hint transfer left out | scroll-field.ts | Tests  3 failed | 86 passed | 2 skipped (91)
+RD-143 no rule before the upgrade | main.styles.css | Tests  4 failed | 85 passed | 2 skipped (91)
+the text field keeps no selection on focus | useTyping.ts | Tests  40 passed (40)
+
+# S12, 2026-12-28, 12:18 to 12:22 UTC, each with the row that fails
+## S12 no error colors | chromium | Tests  1 failed | 12 passed (13)
+x mx-scroll-field input contract > should draw the error
+## S12 no outline while typing | chromium | Tests  1 failed | 12 passed (13)
+x mx-scroll-field input contract > should draw the outline, the number and the caret of a typing
+## S12 no outline when disabled | chromium | Tests  1 failed | 12 passed (13)
+x mx-scroll-field input contract > should draw the disabled outline and number at the disabled opacity
+## S12 no focus indicator | chromium | Tests  1 failed | 12 passed (13)
+x mx-scroll-field state contract > should draw the indicator and the state layer of the keyboard focus
+## S12 the other numbers in the color of the chosen one | chromium | Tests  1 failed | 12 passed (13)
+x mx-scroll-field number contract > should draw the unselected number in its color and its type
+## S12 a slow size of a number | chromium | Tests  1 failed | 12 passed (13)
+x mx-scroll-field number contract > should move a number to its new size with the fast spatial spring
+## S12 no least width by the digits | chromium | Tests  13 passed (13)
+## S12 no error colors | firefox | Tests  1 failed | 12 passed (13)
+x mx-scroll-field input contract > should draw the error
+## S12 no outline while typing | firefox | Tests  1 failed | 12 passed (13)
+x mx-scroll-field input contract > should draw the outline, the number and the caret of a typing
+## S12 no outline when disabled | firefox | Tests  1 failed | 12 passed (13)
+x mx-scroll-field input contract > should draw the disabled outline and number at the disabled opacity
+## S12 no focus indicator | firefox | Tests  1 failed | 12 passed (13)
+x mx-scroll-field state contract > should draw the indicator and the state layer of the keyboard focus
+## S12 the other numbers in the color of the chosen one | firefox | Tests  1 failed | 12 passed (13)
+x mx-scroll-field number contract > should draw the unselected number in its color and its type
+## S12 a slow size of a number | firefox | Tests  1 failed | 12 passed (13)
+x mx-scroll-field number contract > should move a number to its new size with the fast spatial spring
+## S12 no least width by the digits | firefox | Tests  13 passed (13)
+## S12 no error colors | webkit | Tests  1 failed | 12 passed (13)
+x mx-scroll-field input contract > should draw the error
+## S12 no outline while typing | webkit | Tests  1 failed | 12 passed (13)
+x mx-scroll-field input contract > should draw the outline, the number and the caret of a typing
+## S12 no outline when disabled | webkit | Tests  1 failed | 12 passed (13)
+x mx-scroll-field input contract > should draw the disabled outline and number at the disabled opacity
+## S12 no focus indicator | webkit | Tests  1 failed | 12 passed (13)
+x mx-scroll-field state contract > should draw the indicator and the state layer of the keyboard focus
+## S12 the other numbers in the color of the chosen one | webkit | Tests  1 failed | 12 passed (13)
+x mx-scroll-field number contract > should draw the unselected number in its color and its type
+## S12 a slow size of a number | webkit | Tests  1 failed | 12 passed (13)
+x mx-scroll-field number contract > should move a number to its new size with the fast spatial spring
+## S12 no least width by the digits | webkit | Tests  13 passed (13)

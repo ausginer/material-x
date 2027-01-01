@@ -1,0 +1,31 @@
+# second-notch.ts on production, 2026-12-28, each engine in a run of its own
+
+chromium 158.0.8127.18
+chromium | 350ms apart | rests at 6 6 5 5 6 6 6 6 rows
+  own scrolls: -155 smooth, 234 smooth / -118 smooth, 66 smooth / 405 smooth / 201 smooth / -155 smooth, 175 smooth / -144 smooth, 179 smooth / -173 smooth, 181 smooth / -167 smooth, 192 smooth
+chromium | 440ms apart | rests at 6 6 6 6 6 6 6 6 rows
+  own scrolls: -262 smooth, 184 smooth / -271 smooth, 172 smooth / -263 smooth, 166 smooth / -274 smooth, 197 smooth / -262 smooth, 172 smooth / -255 smooth, 189 smooth / -259 smooth, 177 smooth / -264 smooth, 165 smooth
+chromium | 450ms apart | rests at 6 6 6 6 6 6 6 6 rows
+  own scrolls: -253 smooth, 196 smooth / -261 smooth, 212 smooth / -263 smooth, 189 smooth / -256 smooth, 159 smooth / -269 smooth, 172 smooth / -267 smooth, 180 smooth / -50 smooth, 119 smooth / -240 smooth, 193 smooth
+chromium | 460ms apart | rests at 6 6 6 6 6 6 6 6 rows
+  own scrolls: -286 smooth, 414 smooth / -298 smooth, 171 smooth / -220 smooth, 179 smooth / -259 smooth, 181 smooth / -290 smooth, 178 smooth / -292 smooth, 181 smooth / -248 smooth, 226 smooth / -263 smooth, 177 smooth
+
+firefox 159.0
+firefox | 350ms apart | rests at 6 6 6 6 6 6 6 6 rows
+  own scrolls: -180 smooth, 235 smooth / -158 smooth, 207 smooth / -146 smooth, 38 smooth / -117 smooth, 239 smooth / -116 smooth, 218 smooth / -164 smooth, 203 smooth / -137 smooth, 210 smooth / -135 smooth, 198 smooth
+firefox | 440ms apart | rests at 6 6 6 6 6 6 6 6 rows
+  own scrolls: -236 smooth, 204 smooth / -219 smooth, 208 smooth / -232 smooth, 22 smooth / -218 smooth, 225 smooth / -229 smooth, 218 smooth / -199 smooth, 191 smooth / -247 smooth, 163 smooth / -239 smooth, 209 smooth
+firefox | 450ms apart | rests at 6 6 6 6 6 6 6 6 rows
+  own scrolls: -227 smooth, 239 smooth / -244 smooth, 186 smooth / -236 smooth, 212 smooth / -223 smooth, 219 smooth / -238 smooth, 22 smooth / -244 smooth, 206 smooth / -226 smooth, 195 smooth / -270 smooth, 226 smooth
+firefox | 460ms apart | rests at 6 6 6 6 6 6 6 6 rows
+  own scrolls: -245 smooth, 212 smooth / -276 smooth, 230 smooth / -214 smooth, 208 smooth / -264 smooth, 219 smooth / -241 smooth, 221 smooth / -245 smooth, 200 smooth / -259 smooth, 181 smooth / -258 smooth, 183 smooth
+
+webkit 27.2
+webkit | 350ms apart | rests at 4 with 2 change 4 with 2 change 4 4 with 2 change 4 4 4 with 2 change 4 rows
+  own scrolls: -348 smooth, 82 smooth / -295 smooth, 73 smooth / -242 smooth, 103 smooth / -295 smooth, 68 smooth / -258 smooth, 56 smooth / -259 smooth, 79 smooth / -267 smooth, 81 smooth / -237 smooth, 80 smooth
+webkit | 440ms apart | rests at 4 with 2 change 4 with 2 change 4 with 2 change 4 with 2 change 4 with 2 change 4 with 2 change 4 with 2 change 4 with 2 change rows
+  own scrolls: -371 smooth, 94 smooth / -389 smooth, 68 smooth / -370 smooth, 65 smooth / -324 smooth, 75 smooth / -379 smooth, 96 smooth / -370 smooth, 289 smooth / -366 smooth, 77 smooth / -343 smooth, 82 smooth
+webkit | 450ms apart | rests at 4 with 2 change 4 with 2 change 4 with 2 change 4 with 2 change 4 with 2 change 4 with 2 change 4 with 2 change 4 with 2 change rows
+  own scrolls: -387 smooth, 69 smooth / -417 smooth, 101 smooth / -316 smooth, 75 smooth / -418 smooth, 84 smooth / -308 smooth, 125 smooth / -400 smooth, 107 smooth / -441 smooth, 102 smooth / -386 smooth, 70 smooth
+webkit | 460ms apart | rests at 4 with 2 change 4 with 2 change 4 with 2 change 4 with 2 change 4 with 2 change 4 with 2 change 4 with 2 change 4 with 2 change rows
+  own scrolls: -383 smooth, 67 smooth / -379 smooth, 72 smooth / -443 smooth, 110 smooth / -377 smooth, 83 smooth / -376 smooth, 78 smooth / -366 smooth, 77 smooth / -410 smooth, 103 smooth / -373 smooth, 86 smooth

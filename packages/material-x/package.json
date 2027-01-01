@@ -21,6 +21,7 @@
     "carousel",
     "checkbox",
     "chip",
+    "core",
     "dialog",
     "custom-elements.json",
     "divider",
@@ -35,6 +36,7 @@
     "progress-indicator",
     "radio",
     "react.d.ts",
+    "scroll-field",
     "search",
     "select",
     "shape",
@@ -229,6 +231,10 @@
     "./radio/radio.js": {
       "types": "./radio/radio.d.ts",
       "default": "./radio/radio.js"
+    },
+    "./scroll-field/scroll-field.js": {
+      "types": "./scroll-field/scroll-field.d.ts",
+      "default": "./scroll-field/scroll-field.js"
     },
     "./search/search-bar.js": {
       "types": "./search/search-bar.d.ts",

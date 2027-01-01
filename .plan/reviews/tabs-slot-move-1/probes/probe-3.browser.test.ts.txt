@@ -1,0 +1,87 @@
+/* Reads, and each test passes: each line READ|case|value is compared between commits and engines. */
+import { it } from 'vitest';
+import { nextFrame, nextPaint, slotChanged } from '../browser.ts';
+import { barOf, createTab, cutOf, indicatorDrawn, indicatorOf, implOf, type TabsKind } from './tabs.fixtures.ts';
+
+const animationsOf = (item: HTMLElement) =>
+  item.shadowRoot!.getAnimations().filter(({ effect }) => (effect as KeyframeEffect).target === indicatorOf(item));
+const on = (item: HTMLElement, value = true) => item.toggleAttribute('selected', value);
+
+/** none, or whether the motion starts at the drawn tab's indicator. */
+const motion = (item: HTMLElement, from?: HTMLElement) => {
+  const [animation] = animationsOf(item);
+  if (!animation) return 'none';
+  animation.pause();
+  animation.currentTime = 0;
+  const { left } = indicatorOf(item).getBoundingClientRect();
+  const place = from?.getBoundingClientRect().left;
+  animation.cancel();
+  const rest = indicatorOf(item).getBoundingClientRect().left;
+  return 'motion, start-rest=' + Math.round(left - rest) + (place === undefined ? '' : ', start-former=' + Math.round(left - place));
+};
+
+type Setup = Readonly<{ shadow: string; items: ReadonlyArray<readonly [string, string, boolean?]>; mode?: ShadowRootMode }>;
+const build = async (kind: TabsKind, { shadow, items, mode = 'open' }: Setup) => {
+  const wrapper = document.createElement('div');
+  const root = wrapper.attachShadow({ mode });
+  root.innerHTML = shadow.replaceAll('BAR', 'mx-' + kind);
+  document.body.append(wrapper);
+  const tabs = items.map(([label, slot, selected]) => {
+    const tab = createTab(kind, label);
+    if (slot) tab.slot = slot;
+    if (selected) on(tab);
+    return tab;
+  });
+  wrapper.append(...tabs);
+  await Promise.all(tabs.filter((tab) => tab.hasAttribute('selected')).map((tab) => indicatorDrawn(tab)));
+  await nextFrame();
+  return { wrapper, root, tabs, bars: [...root.querySelectorAll<HTMLElement>('mx-' + kind)] };
+};
+const W = 'style="inline-size: 800px"';
+const TWO = '<BAR ' + W + '><slot></slot></BAR><BAR ' + W + '><slot name="other"></slot></BAR>';
+const SC = 'layout="scrollable" style="inline-size: 400px"';
+const TWO_SC = '<BAR ' + SC + '><slot></slot></BAR><BAR ' + SC + '><slot name="other"></slot></BAR>';
+const A: Setup['items'] = [['Alfa', '', true], ['Bravo', ''], ['Charlie', ''], ['Delta', '']];
+const B: Setup['items'] = [['Papa', 'other', true], ['Quebec', 'other'], ['Romeo', 'other']];
+const many = (name: string, slot: string, count: number): Setup['items'] =>
+  Array.from({ length: count }, (_, index) => [name + ' ' + index, slot, index === 0] as const);
+
+for (const kind of ['tabs', 'link-tabs'] as const) {
+  const read = (name: string, run: () => Promise<unknown>) =>
+    it(kind + ' ' + name, async ({ task }) => {
+      let value: unknown;
+      try { value = await run(); } catch (error) { value = 'THROWS ' + String(error); }
+      document.body.replaceChildren();
+      (task.meta as { read?: string }).read = 'READ|' + kind + '|' + name + '|' + JSON.stringify(value);
+    });
+
+
+
+  for (const wait of ['same task', 'a frame between'] as const) {
+    for (const scrolled of [400, 200, 0]) {
+      for (const at of ['first', 'second'] as const) {
+        read('30 no wrapper, bar at ' + scrolled + ', a new tab ' + at + ', selected, ' + wait, async () => {
+          const bar = document.createElement('mx-' + kind);
+          bar.setAttribute('layout', 'scrollable');
+          bar.style.inlineSize = '400px';
+          const tabs = many('Other', '', 10).map(([label, , selected]) => { const tab = createTab(kind, label); if (selected) on(tab); return tab; });
+          bar.append(...tabs);
+          document.body.append(bar);
+          await indicatorDrawn(tabs[0]!); await nextPaint();
+          barOf(bar).scrollLeft = scrolled; await nextPaint();
+          const item = createTab(kind, 'Tab 1');
+          tabs[0]!.before(item); if (at === 'second') tabs[0]!.after(item);
+          const inserted = barOf(bar).scrollLeft;
+          if (wait !== 'same task') { await nextFrame(); await nextFrame(); }
+          const box = item.getBoundingClientRect.call(implOf(item));
+          on(tabs[0]!, false); on(item);
+          const now = barOf(bar).scrollLeft;
+          const lefts: number[] = [];
+          for (let index = 0; index < 5; index++) { await nextFrame(); lefts.push(barOf(bar).scrollLeft); }
+          await new Promise((resolve) => { setTimeout(resolve, 600); });
+          return { inserted, width: Math.round(box.width), left: Math.round(box.left - barOf(bar).getBoundingClientRect().left), now, lefts, end: barOf(bar).scrollLeft, cut: cutOf(bar, item).map(Math.round) };
+        });
+      }
+    }
+  }
+}

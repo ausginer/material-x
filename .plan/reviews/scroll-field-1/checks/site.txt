@@ -1,0 +1,26 @@
+# The site's three files that the unit changes, at d027aed9d, one engine at a time, on a busy machine (2026-12-28, 11:10 to 12:10 UTC)
+# tests/rows/components.node.test.ts, roadmap.node.test.ts, spec-page.node.test.ts
+
+## chromium
+ FAIL  |rows| tests/rows/spec-page.node.test.ts:1007 > SP13: search > should find navigation-rail by a word of its article alone, in the section Spec
+AssertionError: promise rejected "AssertionError: expected '' to match /res… { …(4) }" instead of resolving
+Caused by: AssertionError: expected '' to match /result/u
+Caused by: Error: Matcher did not succeed in time.
+ Test Files  1 failed | 2 passed (3)
+      Tests  1 failed | 362 passed (363)
+   Duration  1190.04s (tests 98%, import 2%)
+
+## firefox
+ Test Files  3 passed (3)
+      Tests  360 passed | 3 skipped (363)
+   Duration  1283.65s (tests 99%, import 1%)
+
+## webkit
+ Test Files  3 passed (3)
+      Tests  354 passed | 9 skipped (363)
+   Duration  1109.74s (tests 99%, import 1%)
+
+## chromium, the rows of SP13 alone
+ Test Files  1 passed (1)
+      Tests  2 passed | 72 skipped (74)
+   Duration  444.26s (import 54%, tests 44%, transform 1%)

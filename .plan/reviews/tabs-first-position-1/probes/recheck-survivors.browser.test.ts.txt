@@ -1,0 +1,61 @@
+import { it } from 'vitest';
+import { nextPaint } from '../browser.ts';
+import { barOf, createTab, createTabs, cutOf, indicatorLaidOut, nextTask, openPrerenderedTabs } from './tabs.fixtures.ts';
+
+// The recheck's probe of the lines whose mutations fail no row: the position that the bar takes over once, and the calls of
+// start() after a selection and after a read of the items.
+const KIND = '%KIND%' as 'tabs' | 'link-tabs';
+const twenty = Array.from({ length: 20 }, (_, i) => 'Tab ' + i);
+const selected = (tab: HTMLElement) => { tab.toggleAttribute('selected', true); return tab; };
+const rest = async () => { await nextPaint(); await nextPaint(); };
+
+const CASES: Record<string, () => Promise<string>> = {
+  'an upgrade without a selected tab at 300, the visitor scrolls to 100, the page appends a selected tab': async () => {
+    const { tabs, items, upgrade } = await openPrerenderedTabs({ kind: KIND, labels: twenty, layout: 'scrollable', width: 400 });
+    barOf(tabs).style.cssText = 'display: flex; overflow-x: auto; inline-size: 400px';
+    for (const item of items) item.style.cssText = 'flex: none; inline-size: 75px';
+    barOf(tabs).scrollLeft = 300;
+    await nextPaint();
+    upgrade();
+    for (const item of items) item.style.cssText = '';
+    await rest();
+    const after = Math.round(barOf(tabs).scrollLeft);
+    barOf(tabs).scrollLeft = 100;
+    await rest();
+    const added = tabs.ownerDocument.createElement(items[0]!.localName);
+    added.textContent = 'Added';
+    tabs.append(selected(added));
+    await indicatorLaidOut(added);
+    await rest();
+    return 'after the upgrade ' + after + ', then 100, in the end ' + Math.round(barOf(tabs).scrollLeft);
+  },
+  'the page selects a hidden tab, and shows it later': async () => {
+    const { tabs, items } = await createTabs({ kind: KIND, labels: twenty, layout: 'scrollable', width: 400 });
+    await nextPaint(); await nextTask();
+    items[19]!.hidden = true;
+    selected(items[19]!);
+    await rest();
+    const before = Math.round(barOf(tabs).scrollLeft);
+    items[19]!.hidden = false;
+    await rest();
+    return 'hidden: ' + before + ', shown: ' + Math.round(barOf(tabs).scrollLeft) + ', cut off by ' + cutOf(tabs, items[19]!).join('/');
+  },
+  'the page appends a hidden, selected tab, and shows it later': async () => {
+    const { tabs } = await createTabs({ kind: KIND, labels: twenty, layout: 'scrollable', width: 400 });
+    await nextPaint(); await nextTask();
+    const added = selected(createTab(KIND, 'Added'));
+    added.hidden = true;
+    tabs.append(added);
+    await rest();
+    const before = Math.round(barOf(tabs).scrollLeft);
+    added.hidden = false;
+    await rest();
+    return 'hidden: ' + before + ', shown: ' + Math.round(barOf(tabs).scrollLeft) + ', cut off by ' + cutOf(tabs, added).join('/');
+  },
+};
+
+for (const [name, read] of Object.entries(CASES)) {
+  it(name, async ({ task }) => {
+    (task.meta as Record<string, unknown>)['reading'] = 'READING ' + KIND + ' | ' + name + ' | ' + (await read()) + ' ENDR';
+  });
+}

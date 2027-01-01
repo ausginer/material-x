@@ -1,0 +1,70 @@
+/**
+ * Probe of the feature proof of #1244: which elements an opening brings into view, and what the page scrolls.
+ *
+ * Copy it to packages/material-x/tests/bottom-sheet/zz-probe.browser.test.ts. Every case "fails" with its
+ * reading. Run it in packages/material-x, once for each engine:
+ *
+ * MX_TEST_ENGINES=webkit aube exec vitest run -c vitest.config.ts --reporter=json tests/bottom-sheet/zz-probe.browser.test.ts
+ */
+import { afterEach, it } from 'vitest';
+import { page } from 'vitest/browser';
+import '../../src/bottom-sheet/bottom-sheet.ts';
+import '../../src/side-sheet/side-sheet.ts';
+import '../../src/text-field/text-field.ts';
+import '../../src/text-field/multiline-text-field.ts';
+import '../../src/button/button.ts';
+import '../../src/button/icon-button.ts';
+import '../../src/button/switch-button.ts';
+import '../../src/button/split-button.ts';
+import '../../src/chip/assist-chip.ts';
+import '../../src/fab/fab.ts';
+import '../../src/switch/switch.ts';
+import '../../src/list/list-button-item.ts';
+const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
+const frame = () => new Promise((r) => requestAnimationFrame(r));
+afterEach(() => { document.body.replaceChildren(); document.body.removeAttribute('style'); document.documentElement.removeAttribute('style'); window.scrollTo(0, 0); });
+const say = (s: string) => { const e = new Error(s); e.stack = s; throw e; };
+class PageForm extends HTMLElement { constructor() { super(); this.attachShadow({ mode: 'open', delegatesFocus: true }).innerHTML = '<div style="height:900px">Terms</div><button>Accept</button><div style="height:300px"></div>'; this.style.display = 'block'; } }
+customElements.define('zz-form', PageForm);
+const GAP = '<div style="height:1200px">text</div>';
+const deep = (html: string) => GAP + html + GAP;
+const C: Record<string, string> = {
+  'deep <button>': deep('<button id="x">Accept</button>'),
+  'deep mx-button': deep('<mx-button id="x">Accept</mx-button>'),
+  'last mx-button': GAP + '<mx-button id="x">Accept</mx-button>',
+  'deep mx-icon-button': deep('<mx-icon-button id="x" aria-label="A">A</mx-icon-button>'),
+  'deep mx-switch-button': deep('<mx-switch-button id="x">Accept</mx-switch-button>'),
+  'deep mx-split-button': deep('<mx-split-button id="x">Accept</mx-split-button>'),
+  'deep mx-assist-chip': deep('<mx-assist-chip id="x">Accept</mx-assist-chip>'),
+  'deep mx-fab': deep('<mx-fab id="x" aria-label="A">A</mx-fab>'),
+  'deep mx-switch': deep('<mx-switch id="x" aria-label="A"></mx-switch>'),
+  'deep mx-list-button-item': deep('<mx-list-button-item id="x">Item</mx-list-button-item>'),
+  'deep mx-text-field': deep('<mx-text-field id="x" value="abcdef"></mx-text-field>'),
+  'deep mx-button autofocus after a button': '<button>First</button>' + deep('<mx-button id="x" autofocus>Accept</mx-button>'),
+  'page element, tall, its button at 900px': '<zz-form id="x"></zz-form>',
+  'top <input value>': '<input id="x" value="abcdef">',
+  'top mx-text-field, selected': '<mx-text-field id="x" value="abcdef"></mx-text-field>',
+  'deep <input value>': deep('<input id="x" value="abcdef">'),
+};
+const inner = () => { let a: any = document.activeElement; while (a?.shadowRoot?.activeElement) a = a.shadowRoot.activeElement; return a as HTMLElement; };
+async function read(tag: string, m: string, html: string, at: readonly [number, number], doc = '') {
+  await page.viewport(1000, 600);
+  document.documentElement.style.cssText = doc;
+  document.body.style.margin = '0';
+  document.body.innerHTML = '<div style="inline-size:3000px;block-size:3000px"></div><' + tag + '>' + html + '</' + tag + '>';
+  await wait(60);
+  const h = document.querySelector(tag) as any; const x = h.querySelector('#x') as any;
+  if (x.localName === 'input' || x.localName === 'mx-text-field') { (x.shadowRoot?.querySelector('input') ?? x).setSelectionRange(1, 3); }
+  window.scrollTo({ left: at[0], top: at[1], behavior: 'instant' }); await wait(60);
+  const before = [Math.round(scrollX), Math.round(scrollY)].join();
+  h[m](); for (let i = 0; i < 20; i++) await frame(); await wait(900);
+  const c = h.shadowRoot.querySelector('.content') as HTMLElement; const v = c.getBoundingClientRect(); const f = inner(); const b = f.getBoundingClientRect();
+  const seen = b.top >= v.top - 1 && b.bottom <= v.bottom + 1 ? 'IN VIEW' : 'OUT OF VIEW';
+  const moved = [...h.shadowRoot.querySelectorAll('.layer, .host')].map((e: any) => e.scrollLeft + ',' + e.scrollTop).join('/');
+  return m + ': page ' + before + ' -> ' + [Math.round(scrollX), Math.round(scrollY)].join() + ', focus ' + (document.activeElement === x ? 'yes' : document.activeElement?.localName) + ' on ' + f.localName + ', ' + seen + ' (' + Math.round(b.top) + '..' + Math.round(b.bottom) + ' in ' + Math.round(v.top) + '..' + Math.round(v.bottom) + '), content ' + Math.round(c.scrollLeft) + ',' + Math.round(c.scrollTop) + ', layer/host ' + moved;
+}
+for (const [k, html] of Object.entries(C)) {
+  it('mx-bottom-sheet | ' + k, async () => { say(await read('mx-bottom-sheet', 'show', html, [0, 0]) + '\n    ' + await read('mx-bottom-sheet', 'showModal', html, [0, 0])); });
+  it('mx-side-sheet | ' + k, async () => { say(await read('mx-side-sheet', 'showModal', html, [0, 0])); });
+}
+for (const k of ['deep <button>', 'top <input value>', 'deep <input value>']) for (const doc of ['', 'scroll-behavior: smooth']) it('page at 300,500 ' + doc + ' | ' + k, async () => { say(await read('mx-bottom-sheet', 'show', C[k]!, [300, 500], doc) + '\n    ' + await read('mx-bottom-sheet', 'showModal', C[k]!, [300, 500], doc) + '\n    side ' + await read('mx-side-sheet', 'showModal', C[k]!, [300, 500], doc)); });

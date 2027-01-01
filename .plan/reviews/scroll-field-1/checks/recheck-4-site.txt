@@ -1,0 +1,72 @@
+# The site's rows that hold the scroll field's addresses, at 3cb2c519a, 2026-12-30.
+# One run and one build; one file and one engine at a time, in the order Chromium, Firefox, WebKit.
+# From packages/site:
+# MX_TEST_ENGINES=chromium,firefox,webkit aube exec just test --no-file-parallelism --maxWorkers=1 <the four files> -t "'#956|[Ss]croll[ -]fields?|CP1:|CS1:|CG1:|RM5:|SP12:|A-[1-9]:'"
+
+195 passed, 0 failed, 1035 left out by -t. 65 rows, each passed in the three engines:
+
+components.node.test.ts | CP1: tiles should draw the six categories in order, each with its count of available components and its components by title
+components.node.test.ts | CP1: tiles should draw a tile for each of the 35 components, with its glyph, name, status and first element
+components.node.test.ts | #956: a component page that the _Components_ page leaves out should be a component of the site when it has a category
+components.node.test.ts | #956: a component page that the _Components_ page leaves out should be none without a category, and All buttons is the only such page
+components.node.test.ts | #956: a component page that the _Components_ page leaves out should be refused when the copy has no component page components/not-a-page
+components.node.test.ts | #956: a component page that the _Components_ page leaves out should be refused when the copy has no component page styles/typography
+components.node.test.ts | CC14: the instance's state should keep the state of each press in /material-x/components/scroll-fields/'s playground, in its code and in its controls
+components.node.test.ts | CS1: the status fact should say available on Buttons' spec page and link its component page
+components.node.test.ts | CS1: the status fact should say available on Scroll fields' spec page and link its component page, and give All buttons' no fact (#956)
+components.node.test.ts | CS1: the status fact should give Time pickers' status as text with no link
+components.node.test.ts | CG1: no jump, no flash, no runtime should draw /material-x/components/ at 599px, off, as upgraded
+components.node.test.ts | CG1: no jump, no flash, no runtime should draw /material-x/components/ at 599px, held, as upgraded
+components.node.test.ts | CG1: no jump, no flash, no runtime should draw /material-x/components/ at 1280px, off, as upgraded
+components.node.test.ts | CG1: no jump, no flash, no runtime should draw /material-x/components/ at 1280px, held, as upgraded
+components.node.test.ts | CG1: no jump, no flash, no runtime should draw /material-x/components/buttons/ at 599px, off, as upgraded
+components.node.test.ts | CG1: no jump, no flash, no runtime should draw /material-x/components/buttons/ at 599px, held, as upgraded
+components.node.test.ts | CG1: no jump, no flash, no runtime should draw /material-x/components/buttons/ at 1280px, off, as upgraded
+components.node.test.ts | CG1: no jump, no flash, no runtime should draw /material-x/components/buttons/ at 1280px, held, as upgraded
+components.node.test.ts | CG1: no jump, no flash, no runtime should draw /material-x/components/scroll-fields/ at 599px, off, as upgraded
+components.node.test.ts | CG1: no jump, no flash, no runtime should draw /material-x/components/scroll-fields/ at 599px, held, as upgraded
+components.node.test.ts | CG1: no jump, no flash, no runtime should draw /material-x/components/scroll-fields/ at 1280px, off, as upgraded
+components.node.test.ts | CG1: no jump, no flash, no runtime should draw /material-x/components/scroll-fields/ at 1280px, held, as upgraded
+components.node.test.ts | CG1: no jump, no flash, no runtime should draw /material-x/components/carousel/ at 599px, off, as upgraded
+components.node.test.ts | CG1: no jump, no flash, no runtime should draw /material-x/components/carousel/ at 599px, held, as upgraded
+components.node.test.ts | CG1: no jump, no flash, no runtime should draw /material-x/components/carousel/ at 1280px, off, as upgraded
+components.node.test.ts | CG1: no jump, no flash, no runtime should draw /material-x/components/carousel/ at 1280px, held, as upgraded
+components.node.test.ts | CG1: no jump, no flash, no runtime should draw the number of each scroll field on /material-x/components/ in its middle, off
+components.node.test.ts | CG1: no jump, no flash, no runtime should draw the number of each scroll field on /material-x/components/ in its middle, held
+components.node.test.ts | CG1: no jump, no flash, no runtime should draw the number of each scroll field on /material-x/components/ in its middle, on
+components.node.test.ts | CG1: no jump, no flash, no runtime should draw the number of each scroll field on /material-x/components/scroll-fields/ in its middle, off
+components.node.test.ts | CG1: no jump, no flash, no runtime should draw the number of each scroll field on /material-x/components/scroll-fields/ in its middle, held
+components.node.test.ts | CG1: no jump, no flash, no runtime should draw the number of each scroll field on /material-x/components/scroll-fields/ in its middle, on
+components.node.test.ts | CG1: no jump, no flash, no runtime should carry no script but the chrome and the components entry
+move.node.test.ts | A-1: each old address should end at the page of the new sitemap with the same path, under /material-x/ where it moved
+move.node.test.ts | A-2: a redirect should keep the query and the fragment
+move.node.test.ts | A-2: a redirect should lead Back to the page before
+move.node.test.ts | A-3: a redirect with scripts disabled should lead / on
+move.node.test.ts | A-3: a redirect with scripts disabled should lead /components/buttons/ on
+move.node.test.ts | A-3: a redirect with scripts disabled should have a link to the new address
+move.node.test.ts | A-5: what lists the pages should give each redirect its new address as canonical
+move.node.test.ts | A-5: what lists the pages should find by the search the pages of the sitemap and no redirect
+move.node.test.ts | A-8: an address that only the copy under /material-x/ gave should lead /material-x/roadmap/?a=b&c#tokens to /roadmap/?a=b&c#tokens, and Back to the page before
+move.node.test.ts | A-8: an address that only the copy under /material-x/ gave should lead /material-x/api/?a=b&c#tokens to /api/?a=b&c#tokens, and Back to the page before
+move.node.test.ts | A-8: an address that only the copy under /material-x/ gave should lead /material-x/api/box-quad/?a=b&c#tokens to /api/box-quad/?a=b&c#tokens, and Back to the page before
+move.node.test.ts | A-8: an address that only the copy under /material-x/ gave should lead /material-x/api/core/?a=b&c#tokens to /api/core/?a=b&c#tokens, and Back to the page before
+move.node.test.ts | A-8: an address that only the copy under /material-x/ gave should lead /material-x/storybook/?a=b&c#tokens to /storybook/?a=b&c#tokens, and Back to the page before
+move.node.test.ts | A-8: an address that only the copy under /material-x/ gave should lead /material-x/storybook/?path=/docs/x--docs&globals=theme:dark#y to /storybook/?path=/docs/x--docs&globals=theme:dark#y, and Back to the page before
+move.node.test.ts | A-9: the redirect of such an address should lead /material-x/roadmap/ to /roadmap/ with scripts disabled
+move.node.test.ts | A-9: the redirect of such an address should lead /material-x/api/ to /api/ with scripts disabled
+move.node.test.ts | A-9: the redirect of such an address should lead /material-x/api/box-quad/ to /api/box-quad/ with scripts disabled
+move.node.test.ts | A-9: the redirect of such an address should lead /material-x/api/core/ to /api/core/ with scripts disabled
+move.node.test.ts | A-9: the redirect of such an address should lead /material-x/storybook/ to /storybook/ with scripts disabled
+move.node.test.ts | A-9: the redirect of such an address should have at /material-x/roadmap/ a link to /roadmap/, and name it as canonical
+move.node.test.ts | A-9: the redirect of such an address should have at /material-x/api/ a link to /api/, and name it as canonical
+move.node.test.ts | A-9: the redirect of such an address should have at /material-x/api/box-quad/ a link to /api/box-quad/, and name it as canonical
+move.node.test.ts | A-9: the redirect of such an address should have at /material-x/api/core/ a link to /api/core/, and name it as canonical
+move.node.test.ts | A-9: the redirect of such an address should have at /material-x/storybook/ a link to /storybook/, and name it as canonical
+roadmap.node.test.ts | RM5: the components' status should draw each of the 35 components in its category's row, by title, with the categories in order
+roadmap.node.test.ts | RM5: the components' status should give a component with elements available, and the others their entries' statuses
+roadmap.node.test.ts | RM5: the components' status should draw each component of the fixture's page with the status that the site's mapping gives it
+roadmap.node.test.ts | RM5: the components' status should count the available components over 35, and those in progress
+spec-page.node.test.ts | SP12: stamps and facts should show navigation-rail’s category, its release and the store’s, and its facts
+spec-page.node.test.ts | SP12: stamps and facts should stamp each component's page with its category, and no other page
+spec-page.node.test.ts | SP12: stamps and facts should show no store release in the stamps of a page without token tables
+spec-page.node.test.ts | SP12: stamps and facts should show the Material X fact on the components’ pages alone

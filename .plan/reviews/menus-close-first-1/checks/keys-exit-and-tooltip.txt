@@ -1,0 +1,168 @@
+Read at d00cd2021 on 2026-12-29 and 2026-12-30, in Playwright's engines. "main" is the same probe with origin/main's src/menu, src/fab-menu and useCloseOnItemClick.ts.
+Probe: keys-after-the-close.browser.test.ts.txt
+
+== chromium, the unit
+N button,held  {"itemClicksAt":["0closed"],"itemLostFocusAtMs":1}
+N button,two presses  {"itemClicksAt":["0closed"],"itemLostFocusAtMs":12}
+N nothing focused,held  {"itemClicksAt":["0closed"],"itemLostFocusAtMs":25}
+N nothing focused,two presses  {"itemClicksAt":["0closed"],"itemLostFocusAtMs":31}
+N disabled,held  {"itemClicksAt":["0closed"],"itemLostFocusAtMs":14}
+N disabled,two presses  {"itemClicksAt":["0closed"],"itemLostFocusAtMs":10}
+P input in a form,Backspace  {"value":"abc","submits":0,"open":false}
+P input in a form,Delete  {"value":"abcd","submits":0,"open":false}
+P input in a form,Enter, stopped at the item  {"value":"abcd","submits":1,"open":false}
+P input in a form,x, stopped at the item  {"value":"abcdx","submits":0,"open":false}
+P input in a form,Backspace, canceled  {"value":"abcd","submits":0,"open":false}
+P mx-text-field,Backspace  {"value":"abc","submits":0,"open":false}
+P mx-text-field,Delete  {"value":"abcd","submits":0,"open":false}
+P mx-text-field,Enter, stopped at the item  {"value":"abcd","submits":0,"open":false}
+P mx-text-field,x, stopped at the item  {"value":"abcdx","submits":0,"open":false}
+P mx-text-field,Backspace, canceled  {"value":"abcd","submits":0,"open":false}
+P contenteditable,Backspace  {"value":"abc","submits":0,"open":false}
+P contenteditable,Delete  {"value":"abcd","submits":0,"open":false}
+P contenteditable,Enter, stopped at the item  {"value":"abcd","submits":0,"open":false}
+P contenteditable,x, stopped at the item  {"value":"abcdx","submits":0,"open":false}
+P contenteditable,Backspace, canceled  {"value":"abcd","submits":0,"open":false}
+
+== chromium, main
+N button,held  {"itemClicksAt":["0open"],"itemLostFocusAtMs":55}
+N button,two presses  {"itemClicksAt":["0open"],"itemLostFocusAtMs":40}
+N nothing focused,held  {"itemClicksAt":["0open","45closed"],"itemLostFocusAtMs":68}
+N nothing focused,two presses  {"itemClicksAt":["0open"],"itemLostFocusAtMs":35}
+N disabled,held  {"itemClicksAt":["0open"],"itemLostFocusAtMs":86}
+N disabled,two presses  {"itemClicksAt":["0open"],"itemLostFocusAtMs":30}
+P input in a form,Backspace  {"value":"abcd","submits":0,"open":false}
+P input in a form,Delete  {"value":"abcd","submits":0,"open":false}
+P input in a form,Enter, stopped at the item  {"value":"abcd","submits":0,"open":false}
+P input in a form,x, stopped at the item  {"value":"abcd","submits":0,"open":false}
+P input in a form,Backspace, canceled  {"value":"abcd","submits":0,"open":false}
+P mx-text-field,Backspace  {"value":"abcd","submits":0,"open":false}
+P mx-text-field,Delete  {"value":"abcd","submits":0,"open":false}
+P mx-text-field,Enter, stopped at the item  {"value":"abcd","submits":0,"open":false}
+P mx-text-field,x, stopped at the item  {"value":"abcd","submits":0,"open":false}
+P mx-text-field,Backspace, canceled  {"value":"abcd","submits":0,"open":false}
+P contenteditable,Backspace  {"value":"abcd","submits":0,"open":false}
+P contenteditable,Delete  {"value":"abcd","submits":0,"open":false}
+P contenteditable,Enter, stopped at the item  {"value":"abcd","submits":0,"open":false}
+P contenteditable,x, stopped at the item  {"value":"abcd","submits":0,"open":false}
+P contenteditable,Backspace, canceled  {"value":"abcd","submits":0,"open":false}
+
+== firefox, the unit
+N button,held  {"itemClicksAt":["0closed"],"itemLostFocusAtMs":4}
+N button,two presses  {"itemClicksAt":["0closed"],"itemLostFocusAtMs":6}
+N nothing focused,held  {"itemClicksAt":["0closed"],"itemLostFocusAtMs":29}
+N nothing focused,two presses  {"itemClicksAt":["0closed"],"itemLostFocusAtMs":33}
+N disabled,held  {"itemClicksAt":["0closed"],"itemLostFocusAtMs":24}
+N disabled,two presses  {"itemClicksAt":["0closed"],"itemLostFocusAtMs":20}
+P input in a form,Backspace  {"value":"abc","submits":0,"open":false}
+P input in a form,Delete  {"value":"abcd","submits":0,"open":false}
+P input in a form,Enter, stopped at the item  {"value":"abcd","submits":1,"open":false}
+P input in a form,x, stopped at the item  {"value":"abcdx","submits":0,"open":false}
+P input in a form,Backspace, canceled  {"value":"abcd","submits":0,"open":false}
+P mx-text-field,Backspace  {"value":"abc","submits":0,"open":false}
+P mx-text-field,Delete  {"value":"abcd","submits":0,"open":false}
+P mx-text-field,Enter, stopped at the item  {"value":"abcd","submits":0,"open":false}
+P mx-text-field,x, stopped at the item  {"value":"abcdx","submits":0,"open":false}
+P mx-text-field,Backspace, canceled  {"value":"abcd","submits":0,"open":false}
+P contenteditable,Backspace  {"value":"abc","submits":0,"open":false}
+P contenteditable,Delete  {"value":"abcd","submits":0,"open":false}
+P contenteditable,Enter, stopped at the item  {"value":"abcd","submits":0,"open":false}
+P contenteditable,x, stopped at the item  {"value":"abcdx","submits":0,"open":false}
+P contenteditable,Backspace, canceled  {"value":"abcd","submits":0,"open":false}
+
+== firefox, main
+N button,held  {"itemClicksAt":["0open"],"itemLostFocusAtMs":101}
+N button,two presses  {"itemClicksAt":["0open"],"itemLostFocusAtMs":46}
+N nothing focused,held  {"itemClicksAt":["0open"],"itemLostFocusAtMs":40}
+N nothing focused,two presses  {"itemClicksAt":["0open"],"itemLostFocusAtMs":31}
+N disabled,held  {"itemClicksAt":["0open"],"itemLostFocusAtMs":68}
+N disabled,two presses  {"itemClicksAt":["0open"],"itemLostFocusAtMs":77}
+P input in a form,Backspace  {"value":"abcd","submits":0,"open":false}
+P input in a form,Delete  {"value":"abcd","submits":0,"open":false}
+P input in a form,Enter, stopped at the item  {"value":"abcd","submits":0,"open":false}
+P input in a form,x, stopped at the item  {"value":"abcd","submits":0,"open":false}
+P input in a form,Backspace, canceled  {"value":"abcd","submits":0,"open":false}
+P mx-text-field,Backspace  {"value":"abcd","submits":0,"open":false}
+P mx-text-field,Delete  {"value":"abcd","submits":0,"open":false}
+P mx-text-field,Enter, stopped at the item  {"value":"abcd","submits":0,"open":false}
+P mx-text-field,x, stopped at the item  {"value":"abcd","submits":0,"open":false}
+P mx-text-field,Backspace, canceled  {"value":"abcd","submits":0,"open":false}
+P contenteditable,Backspace  {"value":"abcd","submits":0,"open":false}
+P contenteditable,Delete  {"value":"abcd","submits":0,"open":false}
+P contenteditable,Enter, stopped at the item  {"value":"abcd","submits":0,"open":false}
+P contenteditable,x, stopped at the item  {"value":"abcd","submits":0,"open":false}
+P contenteditable,Backspace, canceled  {"value":"abcd","submits":0,"open":false}
+
+== webkit, the unit
+N button,held  {"itemClicksAt":["0closed"],"itemLostFocusAtMs":44}
+N button,two presses  {"itemClicksAt":["0closed"],"itemLostFocusAtMs":104}
+N nothing focused,held  {"itemClicksAt":["0closed","53closed"],"itemLostFocusAtMs":109}
+N nothing focused,two presses  {"itemClicksAt":["0closed","19closed"],"itemLostFocusAtMs":81}
+N disabled,held  {"itemClicksAt":["0closed","23closed","37closed","43closed","55closed"],"itemLostFocusAtMs":123}
+N disabled,two presses  {"itemClicksAt":["0closed","32closed","48closed"],"itemLostFocusAtMs":105}
+P input in a form,Backspace  {"value":"abc","submits":0,"open":false}
+P input in a form,Delete  {"value":"abcd","submits":0,"open":false}
+P input in a form,Enter, stopped at the item  {"value":"abcd","submits":1,"open":false}
+P input in a form,x, stopped at the item  {"value":"abcdx","submits":0,"open":false}
+P input in a form,Backspace, canceled  {"value":"abcd","submits":0,"open":false}
+P mx-text-field,Backspace  {"value":"abc","submits":0,"open":false}
+P mx-text-field,Delete  {"value":"abcd","submits":0,"open":false}
+P mx-text-field,Enter, stopped at the item  {"value":"abcd","submits":0,"open":false}
+P mx-text-field,x, stopped at the item  {"value":"abcdx","submits":0,"open":false}
+P mx-text-field,Backspace, canceled  {"value":"abcd","submits":0,"open":false}
+P contenteditable,Backspace  {"value":"abcd","submits":0,"open":false}
+P contenteditable,Delete  {"value":"bcd","submits":0,"open":false}
+P contenteditable,Enter, stopped at the item  {"value":"abcd","submits":0,"open":false}
+P contenteditable,x, stopped at the item  {"value":"xabcd","submits":0,"open":false}
+P contenteditable,Backspace, canceled  {"value":"abcd","submits":0,"open":false}
+
+== webkit, main
+N button,held  {"itemClicksAt":["0open"],"itemLostFocusAtMs":74}
+N button,two presses  {"itemClicksAt":["0open"],"itemLostFocusAtMs":91}
+N nothing focused,held  {"itemClicksAt":["0open","9closed","15closed","25closed","38closed"],"itemLostFocusAtMs":90}
+N nothing focused,two presses  {"itemClicksAt":["0open","58closed","86closed","132closed"],"itemLostFocusAtMs":192}
+N disabled,held  {"itemClicksAt":["0open","74closed"],"itemLostFocusAtMs":201}
+N disabled,two presses  {"itemClicksAt":["0open"],"itemLostFocusAtMs":134}
+P input in a form,Backspace  {"value":"abcd","submits":0,"open":false}
+P input in a form,Delete  {"value":"abcd","submits":0,"open":false}
+P input in a form,Enter, stopped at the item  {"value":"abcd","submits":0,"open":false}
+P input in a form,x, stopped at the item  {"value":"abcd","submits":0,"open":false}
+P input in a form,Backspace, canceled  {"value":"abcd","submits":0,"open":false}
+P mx-text-field,Backspace  {"value":"abcd","submits":0,"open":false}
+P mx-text-field,Delete  {"value":"abcd","submits":0,"open":false}
+P mx-text-field,Enter, stopped at the item  {"value":"abcd","submits":0,"open":false}
+P mx-text-field,x, stopped at the item  {"value":"abcd","submits":0,"open":false}
+P mx-text-field,Backspace, canceled  {"value":"abcd","submits":0,"open":false}
+P contenteditable,Backspace  {"value":"abcd","submits":0,"open":false}
+P contenteditable,Delete  {"value":"abcd","submits":0,"open":false}
+P contenteditable,Enter, stopped at the item  {"value":"abcd","submits":0,"open":false}
+P contenteditable,x, stopped at the item  {"value":"abcd","submits":0,"open":false}
+P contenteditable,Backspace, canceled  {"value":"abcd","submits":0,"open":false}
+
+Probe: real-exit.browser.test.ts.txt, the unit. focusLost and boxLost are ms after hidePopover().
+chromium T  {"reduced":false,"dur":"0.138s, 0.348s, 0.348s, 0.348s","anims":["display:348:1","opacity:138:1","overlay:348:1","scale:348:1","undefined:Infinity:1"],"focusLost":23,"boxLost":375}
+firefox T  {"reduced":false,"dur":"0.138s, 0.348s, 0.348s, 0.348s","anims":[],"focusLost":19,"boxLost":4}
+webkit T  {"reduced":false,"dur":"0.138s, 0.348s, 0.348s, 0.348s","anims":[],"focusLost":62,"boxLost":24}
+
+Probe: tooltip-close-first.browser.test.ts.txt, the unit
+== chromium
+Q close() first,press  {"inListener":"anchor","dialogOpened":true,"after":"anchor","anchorClicks":0}
+Q close() first,Enter  {"inListener":"anchor","dialogOpened":true,"after":"anchor","anchorClicks":0}
+Q close() first,Space  {"inListener":"anchor","dialogOpened":true,"after":"anchor","anchorClicks":0}
+Q no close(),press  {"inListener":"action","dialogOpened":true,"after":"body","anchorClicks":0}
+Q no close(),Enter  {"inListener":"action","dialogOpened":true,"after":"body","anchorClicks":0}
+Q no close(),Space  {"inListener":"action","dialogOpened":true,"after":"body","anchorClicks":0}
+== firefox
+Q close() first,press  {"inListener":"anchor","dialogOpened":true,"after":"anchor","anchorClicks":0}
+Q close() first,Enter  {"inListener":"anchor","dialogOpened":true,"after":"anchor","anchorClicks":0}
+Q close() first,Space  {"inListener":"anchor","dialogOpened":true,"after":"anchor","anchorClicks":0}
+Q no close(),press  {"inListener":"action","dialogOpened":true,"after":"body","anchorClicks":0}
+Q no close(),Enter  {"inListener":"action","dialogOpened":true,"after":"body","anchorClicks":0}
+Q no close(),Space  {"inListener":"action","dialogOpened":true,"after":"body","anchorClicks":0}
+== webkit
+Q close() first,press  {"inListener":"anchor","dialogOpened":true,"after":"anchor","anchorClicks":0}
+Q close() first,Enter  {"inListener":"anchor","dialogOpened":true,"after":"anchor","anchorClicks":0}
+Q close() first,Space  {"inListener":"anchor","dialogOpened":true,"after":"anchor","anchorClicks":0}
+Q no close(),press  {"inListener":"action","dialogOpened":true,"after":"body","anchorClicks":0}
+Q no close(),Enter  {"inListener":"action","dialogOpened":true,"after":"body","anchorClicks":0}
+Q no close(),Space  {"inListener":"action","dialogOpened":true,"after":"button","anchorClicks":0}

@@ -26,6 +26,10 @@ export class AttributeClaimer {
   readonly #observer: MutationObserver;
 
   /**
+   * Makes a claimer for `element`, which writes nothing until the first call of
+   * {@link set}. {@link AttributeClaimer} says which values it leaves alone, and
+   * when to call {@link release}.
+   *
    * @param element - The element whose attributes the instance claims.
    */
   constructor(element: Element) {

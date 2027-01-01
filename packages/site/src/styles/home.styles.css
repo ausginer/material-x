@@ -151,10 +151,6 @@
     align-items: center;
     gap: 12px 24px;
   }
-
-  .selection {
-    margin-inline-start: auto;
-  }
 }
 
 /*
@@ -168,7 +164,9 @@
   display: none;
 }
 
+/* A line of its own, above the controls, until the bar fits on one line. */
 .recolor-label {
+  flex-basis: 100%;
   font-size: var(--md-sys-typescale-label-large-size);
   font-weight: var(--md-sys-typescale-label-large-weight);
 }
@@ -647,8 +645,13 @@
     flex: 1 1 100%;
   }
 
-  .recolor .selection {
-    margin-inline-start: 0;
+  /*
+   * The bar is wider at 599px than at 600px, where the rail takes room beside
+   * the page. The swatches keep a line of their own, so the wider window
+   * doesn't have more lines.
+   */
+  .recolor .seeds {
+    flex-basis: 100%;
   }
 }
 
@@ -721,6 +724,14 @@
 }
 
 @media (width >= 1200px) {
+  .recolor-label {
+    flex-basis: auto;
+  }
+
+  .recolor .selection {
+    margin-inline-start: auto;
+  }
+
   .size-chart {
     grid-template-columns: repeat(8, minmax(0, 1fr));
   }

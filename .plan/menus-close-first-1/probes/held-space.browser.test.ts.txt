@@ -1,0 +1,18 @@
+
+import { it, expect, onTestFinished } from 'vitest';
+import { commands } from 'vitest/browser';
+import { render, open, isOpen } from './fab-menu.fixtures.ts';
+import { deepActiveElement, frameAndTask } from '../tooltip/tooltip.fixtures.ts';
+for (const mode of ['stops each repeat','stops nothing','stops each repeat, item click by page at keydown']) it(mode, {tags:['playwright']}, async () => {
+  const parts = await render(); await open(parts);
+  let clicks=0; parts.fab.addEventListener('click',()=>{clicks++});
+  const c=new AbortController(); onTestFinished(()=>c.abort());
+  window.addEventListener('keydown',(e)=>{ if(mode!=='stops nothing' && e.repeat) e.stopPropagation(); },{capture:true,signal:c.signal});
+  if (mode.includes('item click')) parts.items[1]!.addEventListener('keydown',()=>parts.items[1]!.click(),{once:true});
+  parts.items[1]!.focus();
+  await commands.keyPress('Space'); await frameAndTask();
+  const a=[isOpen(parts), deepActiveElement()===parts.fab];
+  await commands.keyPress('Space'); await commands.keyPress('Space'); await commands.keyRelease('Space'); await frameAndTask();
+  console.log('PROBE', mode, JSON.stringify({afterDown:a, open:isOpen(parts), fab:deepActiveElement()===parts.fab, clicks}));
+  expect(JSON.stringify({afterDown:a, open:isOpen(parts), fab:deepActiveElement()===parts.fab, clicks})).toBe('PROBE '+mode);
+});

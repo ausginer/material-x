@@ -1,0 +1,49 @@
+/**
+ * Probe of #1230: the slide starts some frames after the opening.
+ *
+ * Copy it to packages/material-x/tests/bottom-sheet/zz-probe.browser.test.ts. Every case "fails" with its
+ * reading. Run it in packages/material-x, once for each engine:
+ *
+ * MX_TEST_ENGINES=webkit aube exec vitest run -c vitest.config.ts --reporter=json tests/bottom-sheet/zz-probe.browser.test.ts
+ */
+import { afterEach, it } from 'vitest';
+import { page } from 'vitest/browser';
+import '../../src/bottom-sheet/bottom-sheet.ts';
+import '../../src/text-field/text-field.ts';
+afterEach(() => { document.body.replaceChildren(); document.body.removeAttribute('style'); window.scrollTo(0, 0); });
+const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
+const frame = () => new Promise((r) => requestAnimationFrame(r));
+
+const LAYOUT=(html:string,tag='mx-bottom-sheet')=>'<button id="o" style="position:fixed;top:0;left:0">Open</button><div style="display:flex;align-items:flex-start"><main style="flex:1"><div style="block-size:3000px"></div></main><div style="position:sticky;top:0;block-size:100vh;display:flex"><'+tag+'>'+html+'</'+tag+'></div></div>';
+const orig=Element.prototype.attachShadow; Element.prototype.attachShadow=function(i){const r=orig.call(this,i); (this as any).__root=r; return r;};
+const css=(h:any,t:string)=>{const s=new CSSStyleSheet(); s.replaceSync(t); h.__root.adoptedStyleSheets=[...h.__root.adoptedStyleSheets,s];};
+const say=(s:string)=>{const e=new Error(s); e.stack=s; throw e;};
+
+import '../../src/dialog/dialog.ts';
+import '../../src/side-sheet/side-sheet.ts';
+import '../../src/text-field/multiline-text-field.ts';
+import { userEvent } from 'vitest/browser';
+const sel=(a:number,b:number)=>(h:any)=>{h.querySelector('#x').setSelectionRange(a,b);};
+const C: Record<string,[string,(h:any)=>void]> = {
+ 'input empty':['<input id="x">',()=>{}],
+ 'input value untouched':['<input id="x" value="abcdef">',()=>{}],
+ 'input value set by script':['<input id="x">',(h)=>{h.querySelector('#x').value='abcdef';}],
+ 'input caret 2,2':['<input id="x" value="abcdef">',sel(2,2)],
+ 'input caret 0,0':['<input id="x" value="abcdef">',sel(0,0)],
+ 'input sel 1,3':['<input id="x" value="abcdef">',sel(1,3)],
+ 'input select()':['<input id="x" value="abcdef">',(h)=>{h.querySelector('#x').select();}],
+ 'textarea untouched':['<textarea id="x">abcdef</textarea>',()=>{}],
+ 'textarea caret':['<textarea id="x">abcdef</textarea>',sel(2,2)],
+ 'textarea sel':['<textarea id="x">abcdef</textarea>',sel(1,3)],
+ 'mx-text-field sel':['<mx-text-field id="x" value="abcdef"></mx-text-field>',sel(1,3)],
+ 'mx-text-field untouched':['<mx-text-field id="x" value="abcdef"></mx-text-field>',()=>{}],
+ 'mx-multiline sel':['<mx-multiline-text-field id="x" value="abcdef"></mx-multiline-text-field>',sel(1,3)],
+ 'contenteditable':['<div contenteditable id="x">abcdef</div>',()=>{}],
+ 'button':['<button id="x">B</button>',()=>{}],
+};
+const run=async(h:any,m:string)=>{ const b=Math.round(scrollY); h[m](); let max=b; for(let i=0;i<45;i++){await frame(); max=Math.max(max,Math.round(scrollY));} return b+'->'+Math.round(scrollY)+(max>scrollY?' max '+max:'')+' '+(document.activeElement?.id||document.activeElement?.localName);};
+const setup=async(html:string,tag='mx-bottom-sheet')=>{ await page.viewport(1000,600); document.body.style.margin='0'; document.body.innerHTML=html; await wait(50); return document.querySelector(tag) as any; };
+
+for(const n of [0,1,2,3]) for(const m of ['show','showModal']) it('slide held for '+n+' frames | '+m, async()=>{ const out=[]; for(let k=0;k<5;k++){ const h=await setup(LAYOUT(C['input sel 1,3']![0])); sel(1,3)(h); (document.querySelector('#o') as HTMLElement).focus(); await wait(50);
+ const d=h.__root.querySelector('.host'); const b=scrollY; h[m](); if(n){ d.style.transition='none'; d.style.translate='0 0'; d.style.opacity='0'; for(let i=0;i<n;i++) await frame(); d.style.translate='0 100%'; d.getBoundingClientRect(); d.style.transition=''; d.style.translate=''; d.style.opacity=''; }
+ for(let i=0;i<45;i++) await frame(); out.push(b+'->'+scrollY); h.close(); await wait(400); scrollTo(0,0);} say(out.join(' ; ')); });

@@ -1,0 +1,7 @@
+The reply of the `comments` agent on 62552e821 to 76eb9a3ed, 2026-12-30: "No findings." Its growth report and its list of files are in feature-proof-unit-2-claude.md.
+
+Its reading of lost conditions:
+
+I looked for a lost condition in the two places where the unit removes the most text, and found none.
+- The `@example` of `bind`: its JSDoc still says that each signature needs a `this: void` overload directly above the implementation. The example itself is in `packages/macros/README.md:23-38`.
+- The code block in `declaration-doc.ts`: the sentence that replaces it (lines 8-9) states the same move of `export`.

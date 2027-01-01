@@ -1,0 +1,90 @@
+vitest run -c vitest.config.ts tests/scroll-field/zz-two.browser.test.ts --reporter=default --silent=false
+
+ RUN  v5.1.0 /workspaces/worktrees/p/packages/material-x
+
+stdout | tests/scroll-field/zz-two.browser.test.ts:15 > zoom look > zoom 0.5
+PROBE chromium LOOK 0.5 list {"value":40,"chosen":"40","off":0,"top":2080,"row":52,"ch":120,"sh":5320,"seen":["40","41","39"]} KEY {"value":41,"chosen":"41","off":0,"top":2132,"row":52,"ch":120,"sh":5320,"seen":["40","41","42"]} WHEEL {"value":48,"chosen":"48","off":0,"top":2496,"row":52,"ch":120,"sh":5320,"seen":["47","48","49"]}
+stdout | tests/scroll-field/zz-two.browser.test.ts:15 > zoom look > zoom 0.5
+PROBE chromium LOOK 0.5 loop {"value":40,"chosen":"40","off":0,"top":520000,"row":52,"ch":120,"sh":1040068,"seen":["40","41","39"]} KEY {"value":41,"chosen":"41","off":0,"top":520052,"row":52,"ch":120,"sh":1040068,"seen":["40","41","42"]} WHEEL {"value":48,"chosen":"48","off":0,"top":520416,"row":52,"ch":120,"sh":1040068,"seen":["47","48","49"]}
+stdout | tests/scroll-field/zz-two.browser.test.ts:15 > zoom look > zoom 0.5
+PROBE chromium LOOK 0.5 long {"value":9000,"chosen":"9000","off":0,"top":468000,"row":52,"ch":120,"sh":520120,"seen":["9000","9001","8999"]} KEY {"value":9001,"chosen":"9001","off":0,"top":468052,"row":52,"ch":120,"sh":520120,"seen":["9000","9001","9002"]} WHEEL {"value":9008,"chosen":"9008","off":0,"top":468416,"row":52,"ch":120,"sh":520120,"seen":["9007","9008","9009"]}
+stdout | tests/scroll-field/zz-two.browser.test.ts:15 > zoom look > zoom 0.67
+PROBE chromium LOOK 0.67 list {"value":40,"chosen":"40","off":-0.42,"top":2080.596923828125,"row":52,"ch":120,"sh":5320,"seen":["40","41","39"]} KEY {"value":41,"chosen":"41","off":0.42,"top":2131.34326171875,"row":52,"ch":120,"sh":5320,"seen":["40","41","42"]} WHEEL {"value":47,"chosen":"47","off":0.46,"top":2443.283447265625,"row":52,"ch":120,"sh":5320,"seen":["46","47","48"]}
+stdout | tests/scroll-field/zz-two.browser.test.ts:15 > zoom look > zoom 0.67
+PROBE chromium LOOK 0.67 loop {"value":40,"chosen":"40","off":-0.03,"top":520000,"row":52,"ch":120,"sh":1040068,"seen":["40","41","39"]} KEY {"value":41,"chosen":"41","off":-0.19,"top":520052.21875,"row":52,"ch":120,"sh":1040068,"seen":["40","41","42"]} WHEEL {"value":47,"chosen":"47","off":-0.16,"top":520364.15625,"row":52,"ch":120,"sh":1040068,"seen":["46","47","48"]}
+stdout | tests/scroll-field/zz-two.browser.test.ts:15 > zoom look > zoom 0.67
+PROBE chromium LOOK 0.67 long {"value":9000,"chosen":"9000","off":-0.03,"top":468000,"row":52,"ch":120,"sh":520120,"seen":["9000","9001","8999"]} KEY {"value":9001,"chosen":"9001","off":-0.19,"top":468052.21875,"row":52,"ch":120,"sh":520120,"seen":["9000","9001","9002"]} WHEEL {"value":9007,"chosen":"9007","off":-0.16,"top":468364.15625,"row":52,"ch":120,"sh":520120,"seen":["9006","9007","9008"]}
+stdout | tests/scroll-field/zz-two.browser.test.ts:15 > zoom look > zoom 0.75
+PROBE chromium LOOK 0.75 list {"value":40,"chosen":"40","off":0,"top":2080,"row":52,"ch":120,"sh":5320,"seen":["40","41","39"]} KEY {"value":41,"chosen":"41","off":0,"top":2132,"row":52,"ch":120,"sh":5320,"seen":["40","41","42"]} WHEEL {"value":47,"chosen":"47","off":0,"top":2444,"row":52,"ch":120,"sh":5320,"seen":["46","47","48"]}
+stdout | tests/scroll-field/zz-two.browser.test.ts:15 > zoom look > zoom 0.75
+PROBE chromium LOOK 0.75 loop {"value":40,"chosen":"40","off":0,"top":520000,"row":52,"ch":120,"sh":1040068,"seen":["40","41","39"]} KEY {"value":41,"chosen":"41","off":0,"top":520052,"row":52,"ch":120,"sh":1040068,"seen":["40","41","42"]} WHEEL {"value":47,"chosen":"47","off":0,"top":520364,"row":52,"ch":120,"sh":1040068,"seen":["46","47","48"]}
+stdout | tests/scroll-field/zz-two.browser.test.ts:15 > zoom look > zoom 0.75
+PROBE chromium LOOK 0.75 long {"value":9000,"chosen":"9000","off":0,"top":468000,"row":52,"ch":120,"sh":520120,"seen":["9000","9001","8999"]} KEY {"value":9001,"chosen":"9001","off":0,"top":468052,"row":52,"ch":120,"sh":520120,"seen":["9000","9001","9002"]} WHEEL {"value":9007,"chosen":"9007","off":0,"top":468364,"row":52,"ch":120,"sh":520120,"seen":["9006","9007","9008"]}
+stdout | tests/scroll-field/zz-two.browser.test.ts:15 > zoom look > zoom 0.8
+PROBE chromium LOOK 0.8 list {"value":40,"chosen":"40","off":-0.02,"top":2080,"row":52,"ch":120,"sh":5320,"seen":["40","41","39"]} KEY {"value":41,"chosen":"41","off":-0.42,"top":2132.5,"row":52,"ch":120,"sh":5320,"seen":["40","41","42"]} WHEEL {"value":47,"chosen":"47","off":0.18,"top":2443.75,"row":52,"ch":120,"sh":5320,"seen":["46","47","48"]}
+stdout | tests/scroll-field/zz-two.browser.test.ts:15 > zoom look > zoom 0.8
+PROBE chromium LOOK 0.8 loop {"value":40,"chosen":"40","off":-0.02,"top":520000,"row":52,"ch":120,"sh":1040068,"seen":["40","41","39"]} KEY {"value":41,"chosen":"41","off":-0.42,"top":520052.5,"row":52,"ch":120,"sh":1040068,"seen":["40","41","42"]} WHEEL {"value":47,"chosen":"47","off":0.2,"top":520363.75,"row":52,"ch":120,"sh":1040068,"seen":["46","47","48"]}
+stdout | tests/scroll-field/zz-two.browser.test.ts:15 > zoom look > zoom 0.8
+PROBE chromium LOOK 0.8 long {"value":9000,"chosen":"9000","off":-0.02,"top":468000,"row":52,"ch":120,"sh":520120,"seen":["9000","9001","8999"]} KEY {"value":9001,"chosen":"9001","off":-0.42,"top":468052.5,"row":52,"ch":120,"sh":520120,"seen":["9000","9001","9002"]} WHEEL {"value":9007,"chosen":"9007","off":0.2,"top":468363.75,"row":52,"ch":120,"sh":520120,"seen":["9006","9007","9008"]}
+stdout | tests/scroll-field/zz-two.browser.test.ts:15 > zoom look > zoom 0.9
+PROBE chromium LOOK 0.9 list {"value":40,"chosen":"40","off":-0.01,"top":2080,"row":52,"ch":120,"sh":5320,"seen":["40","41","39"]} KEY {"value":41,"chosen":"41","off":-0.21,"top":2132.22216796875,"row":52,"ch":120,"sh":5320,"seen":["40","41","42"]} WHEEL {"value":46,"chosen":"46","off":-0.21,"top":2392.22216796875,"row":52,"ch":120,"sh":5320,"seen":["45","46","47"]}
+stdout | tests/scroll-field/zz-two.browser.test.ts:15 > zoom look > zoom 0.9
+PROBE chromium LOOK 0.9 loop {"value":40,"chosen":"40","off":-0.01,"top":520000,"row":52,"ch":120,"sh":1040068,"seen":["40","41","39"]} KEY {"value":41,"chosen":"41","off":-0.23,"top":520052.25,"row":52,"ch":120,"sh":1040068,"seen":["40","41","42"]} WHEEL {"value":46,"chosen":"46","off":-0.23,"top":520312.25,"row":52,"ch":120,"sh":1040068,"seen":["45","46","47"]}
+stdout | tests/scroll-field/zz-two.browser.test.ts:15 > zoom look > zoom 0.9
+PROBE chromium LOOK 0.9 long {"value":9000,"chosen":"9000","off":-0.01,"top":468000,"row":52,"ch":120,"sh":520120,"seen":["9000","9001","8999"]} KEY {"value":9001,"chosen":"9001","off":-0.23,"top":468052.25,"row":52,"ch":120,"sh":520120,"seen":["9000","9001","9002"]} WHEEL {"value":9006,"chosen":"9006","off":-0.23,"top":468312.25,"row":52,"ch":120,"sh":520120,"seen":["9005","9006","9007"]}
+stdout | tests/scroll-field/zz-two.browser.test.ts:15 > zoom look > zoom 1.1
+PROBE chromium LOOK 1.1 list {"value":40,"chosen":"40","off":-0.02,"top":2080,"row":52,"ch":120,"sh":5320,"seen":["40","41","39"]} KEY {"value":41,"chosen":"41","off":0.18,"top":2131.818115234375,"row":52,"ch":120,"sh":5320,"seen":["40","41","42"]} WHEEL {"value":44,"chosen":"44","off":-0.22,"top":2288.181884765625,"row":52,"ch":120,"sh":5320,"seen":["43","44","45"]}
+stdout | tests/scroll-field/zz-two.browser.test.ts:15 > zoom look > zoom 1.1
+PROBE chromium LOOK 1.1 loop {"value":40,"chosen":"40","off":-0.03,"top":520000,"row":52,"ch":120,"sh":1040068,"seen":["40","41","39"]} KEY {"value":41,"chosen":"41","off":0.16,"top":520051.8125,"row":52,"ch":120,"sh":1040068,"seen":["40","41","42"]} WHEEL {"value":44,"chosen":"44","off":-0.22,"top":520208.15625,"row":52,"ch":120,"sh":1040068,"seen":["43","44","45"]}
+stdout | tests/scroll-field/zz-two.browser.test.ts:15 > zoom look > zoom 1.1
+PROBE chromium LOOK 1.1 long {"value":9000,"chosen":"9000","off":-0.03,"top":468000,"row":52,"ch":120,"sh":520120,"seen":["9000","9001","8999"]} KEY {"value":9001,"chosen":"9001","off":0.19,"top":468051.8125,"row":52,"ch":120,"sh":520120,"seen":["9000","9001","9002"]} WHEEL {"value":9004,"chosen":"9004","off":-0.22,"top":468208.15625,"row":52,"ch":120,"sh":520120,"seen":["9003","9004","9005"]}
+stdout | tests/scroll-field/zz-two.browser.test.ts:15 > zoom look > zoom 1.25
+PROBE chromium LOOK 1.25 list {"value":40,"chosen":"40","off":0,"top":2080,"row":52,"ch":120,"sh":5320,"seen":["40","41","39"]} KEY {"value":41,"chosen":"41","off":0,"top":2132,"row":52,"ch":120,"sh":5320,"seen":["40","41","42"]} WHEEL {"value":44,"chosen":"44","off":0,"top":2288,"row":52,"ch":120,"sh":5320,"seen":["43","44","45"]}
+stdout | tests/scroll-field/zz-two.browser.test.ts:15 > zoom look > zoom 1.25
+PROBE chromium LOOK 1.25 loop {"value":40,"chosen":"40","off":0,"top":520000,"row":52,"ch":120,"sh":1040068,"seen":["40","41","39"]} KEY {"value":41,"chosen":"41","off":0,"top":520052,"row":52,"ch":120,"sh":1040068,"seen":["40","41","42"]} WHEEL {"value":44,"chosen":"44","off":0,"top":520208,"row":52,"ch":120,"sh":1040068,"seen":["43","44","45"]}
+stdout | tests/scroll-field/zz-two.browser.test.ts:15 > zoom look > zoom 1.25
+PROBE chromium LOOK 1.25 long {"value":9000,"chosen":"9000","off":0,"top":468000,"row":52,"ch":120,"sh":520120,"seen":["9000","9001","8999"]} KEY {"value":9001,"chosen":"9001","off":0,"top":468052,"row":52,"ch":120,"sh":520120,"seen":["9000","9001","9002"]} WHEEL {"value":9004,"chosen":"9004","off":0,"top":468208,"row":52,"ch":120,"sh":520120,"seen":["9003","9004","9005"]}
+stdout | tests/scroll-field/zz-two.browser.test.ts:15 > zoom look > zoom 1.33
+PROBE chromium LOOK 1.33 list {"value":40,"chosen":"40","off":0.38,"top":2079.69921875,"row":52,"ch":120,"sh":5320,"seen":["40","41","39"]} KEY {"value":41,"chosen":"41","off":-0.46,"top":2132.330810546875,"row":52,"ch":120,"sh":5320,"seen":["40","41","42"]} WHEEL {"value":44,"chosen":"44","off":0.02,"top":2287.969970703125,"row":52,"ch":120,"sh":5320,"seen":["43","44","45"]}
+stdout | tests/scroll-field/zz-two.browser.test.ts:15 > zoom look > zoom 1.33
+PROBE chromium LOOK 1.33 loop {"value":40,"chosen":"40","off":-0.03,"top":519999.96875,"row":52,"ch":120,"sh":1040068,"seen":["40","41","39"]} KEY {"value":41,"chosen":"41","off":0.16,"top":520051.875,"row":52,"ch":120,"sh":1040068,"seen":["40","41","42"]} WHEEL {"value":44,"chosen":"44","off":-0.34,"top":520208.25,"row":52,"ch":120,"sh":1040068,"seen":["43","44","45"]}
+stdout | tests/scroll-field/zz-two.browser.test.ts:15 > zoom look > zoom 1.33
+PROBE chromium LOOK 1.33 long {"value":9000,"chosen":"9000","off":-0.03,"top":468000,"row":52,"ch":120,"sh":520120,"seen":["9000","9001","8999"]} KEY {"value":9001,"chosen":"9001","off":0.16,"top":468051.875,"row":52,"ch":120,"sh":520120,"seen":["9000","9001","9002"]} WHEEL {"value":9004,"chosen":"9004","off":-0.34,"top":468208.25,"row":52,"ch":120,"sh":520120,"seen":["9003","9004","9005"]}
+stdout | tests/scroll-field/zz-two.browser.test.ts:15 > zoom look > zoom 1.7
+PROBE chromium LOOK 1.7 list {"value":40,"chosen":"40","off":-0.01,"top":2080,"row":52,"ch":120,"sh":5320,"seen":["40","41","39"]} KEY {"value":41,"chosen":"41","off":0.39,"top":2131.7646484375,"row":52,"ch":120,"sh":5320,"seen":["40","41","42"]} WHEEL {"value":44,"chosen":"44","off":-0.41,"top":2288.2353515625,"row":52,"ch":120,"sh":5320,"seen":["43","44","45"]}
+stdout | tests/scroll-field/zz-two.browser.test.ts:15 > zoom look > zoom 1.7
+PROBE chromium LOOK 1.7 loop {"value":40,"chosen":"40","off":0.01,"top":520000,"row":52,"ch":120,"sh":1040068,"seen":["40","41","39"]} KEY {"value":41,"chosen":"41","off":0.45,"top":520051.75,"row":52,"ch":120,"sh":1040068,"seen":["40","41","42"]} WHEEL {"value":44,"chosen":"44","off":-0.37,"top":520208.21875,"row":52,"ch":120,"sh":1040068,"seen":["43","44","45"]}
+stdout | tests/scroll-field/zz-two.browser.test.ts:15 > zoom look > zoom 1.7
+PROBE chromium LOOK 1.7 long {"value":9000,"chosen":"9000","off":0.01,"top":468000,"row":52,"ch":120,"sh":520120,"seen":["9000","9001","8999"]} KEY {"value":9001,"chosen":"9001","off":0.45,"top":468051.75,"row":52,"ch":120,"sh":520120,"seen":["9000","9001","9002"]} WHEEL {"value":9004,"chosen":"9004","off":-0.37,"top":468208.21875,"row":52,"ch":120,"sh":520120,"seen":["9003","9004","9005"]}
+stdout | tests/scroll-field/zz-two.browser.test.ts:15 > zoom look > zoom 2
+PROBE chromium LOOK 2 list {"value":40,"chosen":"40","off":0,"top":2080,"row":52,"ch":120,"sh":5320,"seen":["40","41","39"]} KEY {"value":41,"chosen":"41","off":0,"top":2132,"row":52,"ch":120,"sh":5320,"seen":["40","41","42"]} WHEEL {"value":44,"chosen":"44","off":0,"top":2288,"row":52,"ch":120,"sh":5320,"seen":["43","44","45"]}
+stdout | tests/scroll-field/zz-two.browser.test.ts:15 > zoom look > zoom 2
+PROBE chromium LOOK 2 loop {"value":40,"chosen":"40","off":0,"top":520000,"row":52,"ch":120,"sh":1040068,"seen":["40","41","39"]} KEY {"value":41,"chosen":"41","off":0,"top":520052,"row":52,"ch":120,"sh":1040068,"seen":["40","41","42"]} WHEEL {"value":44,"chosen":"44","off":0,"top":520208,"row":52,"ch":120,"sh":1040068,"seen":["43","44","45"]}
+stdout | tests/scroll-field/zz-two.browser.test.ts:15 > zoom look > zoom 2
+PROBE chromium LOOK 2 long {"value":9000,"chosen":"9000","off":0,"top":468000,"row":52,"ch":120,"sh":520120,"seen":["9000","9001","8999"]} KEY {"value":9001,"chosen":"9001","off":0,"top":468052,"row":52,"ch":120,"sh":520120,"seen":["9000","9001","9002"]} WHEEL {"value":9004,"chosen":"9004","off":0,"top":468208,"row":52,"ch":120,"sh":520120,"seen":["9003","9004","9005"]}
+stdout | tests/scroll-field/zz-two.browser.test.ts:19 > zoom look > zoom changes under a drawn field
+PROBE chromium LATER 0.8 {"value":9000,"chosen":"9000","off":-0.02,"top":468000,"row":52,"ch":120,"sh":520120,"seen":["9000","9001","8999"]}
+stdout | tests/scroll-field/zz-two.browser.test.ts:19 > zoom look > zoom changes under a drawn field
+PROBE chromium LATER 1.1 {"value":9000,"chosen":"9000","off":-0.03,"top":468000,"row":52,"ch":120,"sh":520120,"seen":["9000","9001","8999"]}
+stdout | tests/scroll-field/zz-two.browser.test.ts:19 > zoom look > zoom changes under a drawn field
+PROBE chromium LATER 2 {"value":9000,"chosen":"9000","off":0,"top":468000,"row":52,"ch":120,"sh":520120,"seen":["9000","9001","8999"]}
+stdout | tests/scroll-field/zz-two.browser.test.ts:19 > zoom look > zoom changes under a drawn field
+PROBE chromium LATER 1 {"value":9000,"chosen":"9000","off":0,"top":468000,"row":52,"ch":120,"sh":520120,"seen":["9000","9001","8999"]}
+ ✓ |browser (chromium)| tests/scroll-field/zz-two.browser.test.ts (11 tests) 49589ms
+   ✓ zoom look (11)
+     ✓ zoom 0.5 5077ms
+     ✓ zoom 0.67 5028ms
+     ✓ zoom 0.75 5086ms
+     ✓ zoom 0.8 5224ms
+     ✓ zoom 0.9 5173ms
+     ✓ zoom 1.1 4354ms
+     ✓ zoom 1.25 4609ms
+     ✓ zoom 1.33 4604ms
+     ✓ zoom 1.7 4749ms
+     ✓ zoom 2 5416ms
+
+ Test Files  1 passed (1)
+      Tests  11 passed (11)
+   Start at  10:55:12
+   Duration  53.11s (tests 95%, import 3%, worker 2%)
+

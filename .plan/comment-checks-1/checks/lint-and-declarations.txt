@@ -1,0 +1,26 @@
+Read 2026-12-30 by the architect at 70ac34279, oxlint 1.93.0.
+
+=== The lint probe (probes/lint-plugin.mjs.txt) on every tracked .ts and .tsx file outside .plan
+EXAMPLE is an @example tag, AT an @ in an example's code, CTOR a constructor's JSDoc that starts with @param.
+CTOR packages/core/src/utils/spring.ts:301
+EXAMPLE packages/tproc/src/variable.ts:6
+CTOR packages/core/src/utils/Typeahead.ts:33
+AT packages/vite-traits-plugin/src/declaration-doc.ts:1
+EXAMPLE packages/macros/src/bind.ts:1
+AT packages/macros/src/bind.ts:1
+CTOR packages/core/src/utils/AttributeClaimer.ts:31
+CTOR packages/core/src/utils/ActiveDescendant.ts:47
+
+=== JSDoc in packages/*/src that names a decision or an issue, by the same probe
+site: 114
+material-x: 32
+oxlint-plugin: 7
+tproc: 1
+macros: 1
+vite-custom-element-assets: 2
+
+=== The same in the .d.ts files, after a fresh build of all nine packages that write declarations
+packages/material-x/core/traits/focus-forwarding.d.ts:10 and :12, one JSDoc
+packages/tproc/store/schema.d.ts:242
+None in core, drag, box-quad, macros, the two Vite plugins and size-limit-preset-rolldown,
+and none in packages/material-x/custom-elements.json.

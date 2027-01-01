@@ -1,0 +1,9 @@
+import type { UserConfigFnObject } from 'vite';
+import { defineConfig } from 'vitest/config';
+import { createMaterialXTestConfig } from '../../.scripts/vitest/vitest-config.ts';
+import { materialXBrowserCommands } from './tests/support/commands.node.ts';
+const timedKeys = async (ctx: any, steps: Array<[string, string, number]>) => {
+  for (const [op, key, ms] of steps) { if (op === 'down') await ctx.page.keyboard.down(key); else await ctx.page.keyboard.up(key); await new Promise((r) => { setTimeout(r, ms); }); }
+};
+const config: UserConfigFnObject = defineConfig((env) => createMaterialXTestConfig(env, new URL('./', import.meta.url), { ...materialXBrowserCommands, timedKeys } as any));
+export default config;

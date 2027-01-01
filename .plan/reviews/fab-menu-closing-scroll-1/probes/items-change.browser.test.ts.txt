@@ -1,0 +1,40 @@
+// #1318: what the list's overflow-anchor changes for a page that changes the items while the FAB menu is open and rests.
+// Run it as packages/material-x/tests/fab-menu/<name>.browser.test.ts, in each engine.
+import { it } from 'vitest';
+import { nextFrame } from '../browser.ts';
+import { CORNER, SIX_LABELS, markup, open, render, setWindow, type FABMenuParts } from './fab-menu.fixtures.ts';
+
+const add = (parts: FABMenuParts, css: string) => {
+  const root = parts.menu.shadowRoot!;
+  const sheet = new CSSStyleSheet();
+  sheet.replaceSync(css);
+  root.adoptedStyleSheets = [...root.adoptedStyleSheets, sheet];
+};
+const AUTO = '.items{overflow-anchor:auto !important}';
+const LARGE = markup('size="large" style="' + CORNER + '"', SIX_LABELS);
+
+const makeItem = () => {
+  const item = document.createElement('mx-fab-menu-item');
+  item.textContent = 'Added';
+  return item;
+};
+const CHANGES: Record<string, (parts: FABMenuParts) => void> = {
+  'an item is added before the first': ({ menu, items }) => { menu.insertBefore(makeItem(), items[0]!); },
+  'the first item is removed': ({ items }) => { items[0]!.remove(); },
+  'the label of the first item goes on to more lines': ({ items }) => { items[0]!.textContent = 'A label of many words that goes on to more lines '.repeat(3); },
+};
+for (const [what, change] of Object.entries(CHANGES)) for (const [name, css] of Object.entries({ 'overflow-anchor: auto': AUTO, 'the unit': '' })) for (const from of [232, 150]) {
+  it([what, name, from].join(' '), async () => {
+    await setWindow(400, 260);
+    const parts = await render(LARGE);
+    add(parts, css);
+    await open(parts);
+    parts.list.scrollTop = from;
+    await nextFrame(); await nextFrame();
+    const button = parts.buttons.at(-1)!;
+    const before = [parts.list.scrollTop, Math.round(button.getBoundingClientRect().top)];
+    change(parts);
+    await nextFrame(); await nextFrame(); await nextFrame();
+    console.log('PROBE ' + what + ' | ' + name + ' | position ' + before[0] + ' to ' + Math.round(parts.list.scrollTop) + ' of ' + (parts.list.scrollHeight - parts.list.clientHeight) + ' | the last item\'s top edge ' + before[1] + ' to ' + Math.round(button.getBoundingClientRect().top));
+  });
+}

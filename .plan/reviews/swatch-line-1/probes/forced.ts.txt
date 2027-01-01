@@ -1,0 +1,36 @@
+/*
+ * The drawn pixels of the line and the gap with forced colors on, on the build
+ * with a page of each project. Playwright emulates forced colors in Chromium and
+ * Firefox, not WebKit.
+ *
+ * node review/forced.ts <engine>
+ */
+import { resolve } from 'node:path';
+import * as playwright from 'playwright';
+import { PNG } from 'pngjs';
+import { serveSite } from '../packages/site/tests/support/serve.ts';
+const engine = process.argv[2] as 'chromium' | 'firefox';
+const server = await serveSite(resolve(import.meta.dirname, '../packages/site/tests/fixture/dist/projects'));
+const browser = await playwright[engine].launch(engine === 'chromium' ? { channel: 'chromium' } : {});
+console.log('# ' + engine);
+for (const id of ['material-x', 'box-quad', 'drag', 'core']) for (const colorScheme of ['light', 'dark'] as const) {
+  const page = await (await browser.newContext({ deviceScaleFactor: 4, colorScheme, forcedColors: 'active', reducedMotion: 'reduce', viewport: { width: 1280, height: 900 } })).newPage();
+  await page.goto(server.url + 'projects/' + id + '/');
+  await page.waitForFunction(() => customElements.get('mx-icon-button') && !document.documentElement.hasAttribute('data-fonts'));
+  await page.locator('mx-icon-button.palette').click();
+  await page.waitForTimeout(700);
+  await page.mouse.move(2, 2);
+  const out: string[] = [];
+  for (const swatch of await page.locator('#picker .swatch').all()) {
+    const { x, y } = (await swatch.boundingBox())!;
+    const { data } = PNG.sync.read(await page.screenshot({ clip: { x: Math.floor(x), y: Math.floor(y), width: 49, height: 49 } }));
+    const count = new Map<string, number>();
+    for (let p = 0; p < data.length; p += 4) { const c = [...data.subarray(p, p + 3)].join(','); count.set(c, (count.get(c) ?? 0) + 1); }
+    out.push([...count].filter(([, n]) => n > 300).sort((a, b) => b[1] - a[1]).map(([c, n]) => c + ' x' + n).join(' '));
+  }
+  const forced = await page.evaluate(() => matchMedia('(forced-colors: active)').matches);
+  console.log(id + ' ' + colorScheme + ', forced ' + forced + ': ' + out.join(' | '));
+  await page.context().close();
+}
+await browser.close();
+await server.close();

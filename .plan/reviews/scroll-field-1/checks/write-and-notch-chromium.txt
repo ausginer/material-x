@@ -1,0 +1,5 @@
+# chromium 158.0.8127.18, headed, 40 runs of a row; it starts at 40, the page writes 500, and one notch asks for 2.3 to 2.6 rows
+field | notch asked 0ms after the write, its event read 3 to 23ms after it | ends at 503 x40 | the write is lost in 0 of 40
+field | notch asked -6ms after the write, its event read -6 to 19ms after it | ends at 500 x27, 501 x2, 502 x6, 503 x5 | the write is lost in 0 of 40
+plain container | notch asked 0ms after the write, its event read 8 to 21ms after it | ends at 502.3 x40 | the write is lost in 0 of 40
+plain container | notch asked -6ms after the write, its event read -7 to 27ms after it | ends at 500 x3, 502.3 x35, 42.3 x2 | the write is lost in 2 of 40 (event at 2, 5ms; events none x2)

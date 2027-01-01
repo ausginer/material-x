@@ -1,0 +1,47 @@
+
+import { mkdir, mkdtemp, writeFile, rm } from 'node:fs/promises';
+import { dirname, join } from 'node:path';
+import { checkJSDocExamples } from '<repository>/.scripts/checks/jsdoc-examples.ts';
+const S = 'export class Spring {\n  to(target: number): void {}\n}\n';
+const doc=(b,d=S)=>'/**\n * T.\n'+b.split('\n').map(l=>' * '+l).join('\n')+'\n */\n'+d;
+const f=(l,c)=>'```'+l+'\n'+c+'\n```';
+const cases={
+ twoJsSameConst: {'packages/a/src/a.ts': doc(f('js',"const menu = document.body;\nmenu.focus();")+'\n'+f('js',"const menu = document.body;\nmenu.focus();"))},
+ jsLeak: {'packages/a/src/a.ts': doc(f('js',"const leaked = document.body;")+'\n'+f('js',"leaked.focus();"))},
+ tsLeak: {'packages/a/src/a.ts': doc(f('ts',"const leaked = document.body;")+'\n'+f('ts',"leaked.focus();"))},
+ longLang: {'packages/a/src/a.ts': doc(f('typescript',"nope.x();")+'\n'+f('javascript',"nope.x();")+'\n'+f('mts',"nope.x();")+'\n'+f('jsx',"nope.x();")+'\n'+f('TS',"nope.x();"))},
+ tilde: {'packages/a/src/a.ts': doc('~~~ts\nnope.x();\n~~~')},
+ four: {'packages/a/src/a.ts': doc('````ts\nnope.x();\n````')},
+ listItem: {'packages/a/src/a.ts': doc('- item\n\n  '+f('ts','nope.x();').split('\n').join('\n  '))},
+ crlf: {'packages/a/src/a.ts': doc(f('ts given q: Spring','q.to(1);\nnope.x();')).replaceAll('\n','\r\n')},
+ crlfHtml: {'packages/a/src/a.ts': doc(f('html','nope.x()')).replaceAll('\n','\r\n')},
+ aliasDefault: {'packages/a/src/a.ts': doc(f('ts','new Spring().to(1);'),'class Spring {\n  to(target: number): void {}\n}\nexport { Spring as default };\n')},
+ reexportDefault: {'packages/a/src/b.ts': 'export default class Spring { to(a: number): void {} }\n','packages/a/src/a.ts': doc(f('ts','1;'),"export { default } from './b.ts';\n")},
+ anonDefault: {'packages/a/src/a.ts': doc(f('ts','1;'),'export default { a: 1 };\n')},
+ defaultId: {'packages/a/src/a.ts': doc(f('ts','S1.to(1); S1.tu(1);'),'const S1 = { to(a: number): void {} };\nexport default S1;\n')},
+ star: {'packages/a/src/b.ts': S,'packages/a/src/a.ts': doc(f('ts','new Spring().too(1);'),"export * from './b.ts';\n")},
+ givenShadows: {'packages/a/src/a.ts': doc(f('ts given Spring: number','Spring.toFixed();'))},
+ badJsGiven: {'packages/a/src/a.ts': doc(f('js given 1x','1;'))},
+ emptyJsGiven: {'packages/a/src/a.ts': doc(f('js given {a}: {a: number}','a.toFixed(); a.nope();'))},
+ givenTypo: {'packages/a/src/a.ts': doc(f('ts gven q: Spring','q.to(1);'))},
+ givenNoType: {'packages/a/src/a.ts': doc(f('ts given q','q.to(1);'))},
+ jsImport: {'packages/a/src/a.ts': doc(f('js',"import { Spring } from './a.ts';\nnew Spring().too(1);"))},
+ jsArrowParam: {'packages/a/src/a.ts': doc(f('js',"const g = (a) => a.x; g(1); let z; z = 1; z.foo;"))},
+ returnDoc: {'packages/a/src/a.ts': 'export function a(): number {\n  /**\n   * ```ts\n   * nope.x();\n   * ```\n   */\n  return 1;\n}\n'},
+ unionDoc: {'packages/a/src/a.ts': 'export type A =\n  /**\n   * ```ts\n   * nope.x();\n   * ```\n   */\n  | "a";\n'},
+ orphanEnd: {'packages/a/src/a.ts': 'export const a = 1;\n/**\n * ```ts\n * nope.x();\n * ```\n */\n'},
+ header: {'packages/a/src/a.ts': '/**\n * ```ts\n * nope.x();\n * ```\n */\nimport { b } from "./b.ts";\nexport { b };\n','packages/a/src/b.ts':'export const b = 1;\n'},
+ propDoc: {'packages/a/src/a.ts': 'export const a = {\n  /**\n   * ```ts\n   * nope.x();\n   * ```\n   */\n  b: 1,\n};\nexport interface I {\n  /**\n   * ```ts\n   * nope.y();\n   * ```\n   */\n  c: number;\n}\n'},
+ twoOnOneNode: {'packages/a/src/a.ts': doc(f('ts','nope.x();'),doc(f('ts','nope.y();')))},
+ commentInText: {'packages/a/src/a.ts': doc('Text ```ts nope``` inline.\n'+f('ts','nope.x();'))},
+ declOnly: {'packages/a/src/a.ts': doc(f('ts','const s: T = 1;'),'type T = number;\nexport const a: T = 1;\n')},
+ oneLine: {'packages/a/src/a.ts': '/** ```ts\n * nope.x();\n * ``` */\nexport const a = 1;\n'},
+ noExportModule: {'packages/a/src/a.ts': doc(f('ts','1;'),'const a = 1;\n')},
+};
+const only=process.argv[2];
+for (const [n,files] of Object.entries(cases)) { if(only&&n!==only) continue;
+ const root=await mkdtemp('<scratch>/fx/r-');
+ for (const [p,t] of Object.entries(files)) { await mkdir(dirname(join(root,p)),{recursive:true}); await writeFile(join(root,p),t); }
+ let r; try { r=(await checkJSDocExamples(root)).map(e=>e.path.split('/').pop()+':'+e.line+' '+e.message.slice(0,140)); } catch(e){ r='THROWS '+e; }
+ console.log(n, JSON.stringify(r)); await rm(root,{recursive:true});
+}

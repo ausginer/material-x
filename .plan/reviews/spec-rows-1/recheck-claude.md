@@ -45,3 +45,14 @@ The output is in [`recheck.txt`](checks/recheck.txt), and the probes are in [`re
 - A video that plays. The feature proof played one in each engine, and only the box's background and color scheme have changed since.
 - The base's later commit `081beb818`, which changes records only.
 - **Baselines:** no proposal exists and none is owed. The unit changes nothing that a visual row draws, so the `baselines` pass wasn't launched.
+
+## Recheck of the merge of `main` after #1275
+
+**Files were read at:** `4cd611520`, on 2026-12-30, in slot `c`. **Subject:** that commit's tree alone, as the plan's [_Closure_](../../spec-rows-1/spec-rows-plan.md#the-merge-of-main-after-1275) asks.
+
+**Verdict: the merge is what the closure owes, with no finding. The acceptance stands once `verify` passes on this head.** It ran when this was written ([run 52857298886](https://github.com/ausginer/material-x/actions/runs/52857298886)).
+
+- **The tree is the computed one.** `git merge-tree --write-tree --merge-base=081beb818 0909d162b 67e7f983c`, run on the merge's two parents, reports no conflict and prints `885fc50a3617596029e6de65f7d96cae18c024eb`, which is the tree of `4cd611520`.
+- **The unit's diff is unchanged.** `git diff 0909d162b 4cd611520` and `git diff 081beb818 67e7f983c` are the same, byte for byte.
+
+**Not read:** anything else. No test was run, and no browser run or baselines proposal is owed.

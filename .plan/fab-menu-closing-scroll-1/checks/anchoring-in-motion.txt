@@ -1,0 +1,114 @@
+The architect's runs for the ruling on the feature proof of #1318 r1, 2026-12-30, at f411f28ea, in the development container, in slot k.
+Other sessions ran browsers at the same time, so the load is given for each run. One run at a time, each started with an anon under 11000 MB.
+From packages/material-x: MX_TEST_ENGINES=<engine> aube exec -- vitest run -c vitest.config.ts --silent=false --project 'browser*' tests/fab-menu/<file> -t <title>
+The probe is ../probes/anchoring-in-motion.browser.test.ts.txt, copied to packages/material-x/tests/fab-menu/ for its run.
+"never off" is the unit with overflow-anchor: auto given back to the list. "the unit" has overflow-anchor: none for as long as the list is drawn.
+"off for the motion" is the unit with none during the opening and the closing, and auto while the FAB menu is open and rests.
+"value" is the computed overflow-anchor of the last. After a closing it is auto because the closed list isn't drawn.
+
+# webkit (value|changes), load 19.10 18.99 26.21, anon 7935 MB
+PROBE value | opening | none from 96 ms, auto from 576 ms | an item last moved at 560 ms | position 232
+PROBE value | closing | none from 43 ms, auto from 459 ms | an item last moved at 549 ms | position 0
+PROBE value | opening again | none from 69 ms, auto from 553 ms | an item last moved at 535 ms | position 232
+PROBE change | an item is added before the first | from 232 | never off | the last item 84 to 144
+PROBE change | an item is added before the first | from 232 | the unit | the last item 84 to 144
+PROBE change | an item is added before the first | from 232 | off for the motion | the last item 84 to 144
+PROBE change | an item is added before the first | from 150 | never off | the last item 166 to 226
+PROBE change | an item is added before the first | from 150 | the unit | the last item 166 to 226
+PROBE change | an item is added before the first | from 150 | off for the motion | the last item 166 to 226
+PROBE change | the first item is removed | from 232 | never off | the last item 84 to 84
+PROBE change | the first item is removed | from 232 | the unit | the last item 84 to 84
+PROBE change | the first item is removed | from 232 | off for the motion | the last item 84 to 84
+PROBE change | the first item is removed | from 150 | never off | the last item 166 to 106
+PROBE change | the first item is removed | from 150 | the unit | the last item 166 to 106
+PROBE change | the first item is removed | from 150 | off for the motion | the last item 166 to 106
+PROBE change | the label of the first item goes on to more lines | from 232 | never off | the last item 84 to 84
+PROBE change | the label of the first item goes on to more lines | from 232 | the unit | the last item 84 to 156
+PROBE change | the label of the first item goes on to more lines | from 232 | off for the motion | the last item 84 to 84
+PROBE change | the label of the first item goes on to more lines | from 150 | never off | the last item 166 to 166
+PROBE change | the label of the first item goes on to more lines | from 150 | the unit | the last item 166 to 238
+PROBE change | the label of the first item goes on to more lines | from 150 | off for the motion | the last item 166 to 166
+      Tests  2 passed | 1 skipped (3)
+exit 0
+
+# firefox (value|changes|closings), load 17.75 18.78 25.76, anon 7963 MB
+PROBE value | opening | none from 44 ms, auto from 565 ms | an item last moved at 547 ms | position 232
+PROBE value | closing | none from 15 ms, auto from 415 ms | an item last moved at 399 ms | position 0
+PROBE value | opening again | none from 17 ms, auto from 567 ms | an item last moved at 550 ms | position 232
+PROBE change | an item is added before the first | from 232 | never off | the last item 84 to 122
+PROBE change | an item is added before the first | from 232 | the unit | the last item 84 to 144
+PROBE change | an item is added before the first | from 232 | off for the motion | the last item 84 to 84
+PROBE change | an item is added before the first | from 150 | never off | the last item 166 to 166
+PROBE change | an item is added before the first | from 150 | the unit | the last item 166 to 226
+PROBE change | an item is added before the first | from 150 | off for the motion | the last item 166 to 166
+PROBE change | the first item is removed | from 232 | never off | the last item 84 to 122
+PROBE change | the first item is removed | from 232 | the unit | the last item 84 to 84
+PROBE change | the first item is removed | from 232 | off for the motion | the last item 84 to 84
+PROBE change | the first item is removed | from 150 | never off | the last item 166 to 166
+PROBE change | the first item is removed | from 150 | the unit | the last item 166 to 106
+PROBE change | the first item is removed | from 150 | off for the motion | the last item 166 to 166
+PROBE change | the label of the first item goes on to more lines | from 232 | never off | the last item 84 to 122
+PROBE change | the label of the first item goes on to more lines | from 232 | the unit | the last item 84 to 156
+PROBE change | the label of the first item goes on to more lines | from 232 | off for the motion | the last item 84 to 84
+PROBE change | the label of the first item goes on to more lines | from 150 | never off | the last item 166 to 166
+PROBE change | the label of the first item goes on to more lines | from 150 | the unit | the last item 166 to 238
+PROBE change | the label of the first item goes on to more lines | from 150 | off for the motion | the last item 166 to 166
+PROBE closings | never off | from 232 | moved in 0 of 10, 170 frames | 
+PROBE closings | never off | from 116 | moved in 0 of 10, 168 frames | 
+PROBE closings | the unit | from 232 | moved in 0 of 10, 161 frames | 
+PROBE closings | the unit | from 116 | moved in 0 of 10, 140 frames | 
+PROBE closings | off for the motion | from 232 | moved in 0 of 10, 162 frames | 
+PROBE closings | off for the motion | from 116 | moved in 0 of 10, 166 frames | 
+      Tests  3 passed | 1 skipped (4)
+exit 0
+
+# chromium (value|changes|closings), load 23.08 20.53 25.72, anon 7489 MB
+PROBE value | opening | none from 23 ms, auto from 585 ms | an item last moved at 568 ms | position 232
+PROBE value | closing | none from 19 ms, auto from 434 ms | an item last moved at 416 ms | position 0
+PROBE value | opening again | none from 37 ms, auto from 600 ms | an item last moved at 584 ms | position 232
+PROBE change | an item is added before the first | from 232 | never off | the last item 84 to 144
+PROBE change | an item is added before the first | from 232 | the unit | the last item 84 to 144
+PROBE change | an item is added before the first | from 232 | off for the motion | the last item 84 to 144
+PROBE change | an item is added before the first | from 150 | never off | the last item 166 to 226
+PROBE change | an item is added before the first | from 150 | the unit | the last item 166 to 226
+PROBE change | an item is added before the first | from 150 | off for the motion | the last item 166 to 226
+PROBE change | the first item is removed | from 232 | never off | the last item 84 to 84
+PROBE change | the first item is removed | from 232 | the unit | the last item 84 to 84
+PROBE change | the first item is removed | from 232 | off for the motion | the last item 84 to 84
+PROBE change | the first item is removed | from 150 | never off | the last item 166 to 106
+PROBE change | the first item is removed | from 150 | the unit | the last item 166 to 106
+PROBE change | the first item is removed | from 150 | off for the motion | the last item 166 to 106
+PROBE change | the label of the first item goes on to more lines | from 232 | never off | the last item 84 to 156
+PROBE change | the label of the first item goes on to more lines | from 232 | the unit | the last item 84 to 156
+PROBE change | the label of the first item goes on to more lines | from 232 | off for the motion | the last item 84 to 156
+PROBE change | the label of the first item goes on to more lines | from 150 | never off | the last item 166 to 238
+PROBE change | the label of the first item goes on to more lines | from 150 | the unit | the last item 166 to 238
+PROBE change | the label of the first item goes on to more lines | from 150 | off for the motion | the last item 166 to 238
+PROBE closings | never off | from 232 | moved in 0 of 10, 179 frames | 
+PROBE closings | never off | from 116 | moved in 0 of 10, 176 frames | 
+PROBE closings | the unit | from 232 | moved in 0 of 10, 178 frames | 
+PROBE closings | the unit | from 116 | moved in 0 of 10, 181 frames | 
+PROBE closings | off for the motion | from 232 | moved in 0 of 10, 181 frames | 
+PROBE closings | off for the motion | from 116 | moved in 0 of 10, 177 frames | 
+      Tests  3 passed | 1 skipped (4)
+exit 0
+
+# webkit closings, load 20.78 20.68 25.30, anon 9348 MB
+PROBE closings | never off | from 232 | moved in 0 of 10, 66 frames | 
+PROBE closings | never off | from 116 | moved in 6 of 10, 86 frames | 116/123 116/122 116/124/130 116/124 116/124 116/123
+PROBE closings | the unit | from 232 | moved in 0 of 10, 76 frames | 
+PROBE closings | the unit | from 116 | moved in 0 of 10, 75 frames | 
+PROBE closings | off for the motion | from 232 | moved in 0 of 10, 81 frames | 
+PROBE closings | off for the motion | from 116 | moved in 0 of 10, 92 frames | 
+      Tests  1 passed | 3 skipped (4)
+exit 0
+
+# webkit openings, load 17.82 19.94 24.74, anon 10335 MB
+PROBE openings | never off | opening while closed | not at 232: 0 of 40 | 
+PROBE openings | the unit | opening while closed | not at 232: 0 of 40 | 
+PROBE openings | off for the motion | opening while closed | not at 232: 0 of 40 | 
+PROBE openings | never off | opening while closing | not at 232: 4 of 40 | 230 230 231 229
+PROBE openings | the unit | opening while closing | not at 232: 0 of 40 | 
+PROBE openings | off for the motion | opening while closing | not at 232: 0 of 40 | 
+      Tests  1 passed | 3 skipped (4)
+exit 0

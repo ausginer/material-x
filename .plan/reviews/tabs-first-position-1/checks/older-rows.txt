@@ -1,0 +1,57 @@
+The three behavior files of the tabs in Chromium, 2026-12-28. The two mutations of TabCore.ts are those of probes/mutate.mjs.
+
+== the tests of f22b69630, the head's source
+      Tests  13 failed | 130 passed (143)
+- mx-tabs indicator motion > a former tab without a box > should draw the indicator in place when the page removes the former tab and selects a tab again during its own motion
+- mx-tabs indicator motion > mx-link-tabs whose page adds a tab > should move the indicator from the first tab when the appended tab is unselected
+- mx-tabs indicator motion > mx-link-tabs whose page adds a tab > should move the indicator from the first tab when the appended, selected tab is hidden
+- mx-tabs indicator motion > mx-link-tabs whose page adds a tab > should move the indicator from the first tab when the page appends a selected tab, deselects the first and selects a third in one task
+- mx-tabs indicator motion > mx-link-tabs whose page adds a tab > should move the indicator from the first tab when the page deselects the first tab, appends a selected one and selects a third in one task
+- mx-tabs indicator motion > mx-link-tabs whose page adds a tab > should move the indicator from the first tab when the page deselects the first tab, inserts a selected one before the others and selects a third in one task
+- mx-tabs indicator motion > mx-tabs whose page adds a tab > should move the indicator from the first tab when the appended tab is unselected
+- mx-tabs indicator motion > mx-tabs whose page adds a tab > should move the indicator from the first tab when the appended, selected tab is hidden
+- mx-tabs indicator motion > mx-tabs whose page adds a tab > should move the indicator from the first tab when the page appends a selected tab, deselects the first and selects a third in one task
+- mx-tabs indicator motion > mx-tabs whose page adds a tab > should move the indicator from the first tab when the page deselects the first tab, appends a selected one and selects a third in one task
+- mx-tabs indicator motion > mx-tabs whose page adds a tab > should move the indicator from the first tab when the page deselects the first tab, inserts a selected one before the others and selects a third in one task
+- mx-tabs indicator motion > should move it from the former tab when the page selects a tab again during its own motion
+- mx-tabs indicator motion > should move the indicator from the former tab's place and width in expressive.fast-spatial's duration
+
+== the tests and the source of f22b69630
+      Tests  143 passed (143)
+
+== both of f22b69630; TabCore: its own motion counts in its place
+      Tests  30 failed | 113 passed (143)
+- mx-tabs indicator motion > a former tab without a box > should draw the indicator in place when the page removes the former tab and selects a tab again during its own motion
+- mx-tabs indicator motion > mx-link-tabs whose page adds a tab > should move the indicator from a selected tab that the page inserts before the others
+- mx-tabs indicator motion > mx-link-tabs whose page adds a tab > should move the indicator from the appended, selected tab when the page deselects the first tab a frame later and selects a third
+- mx-tabs indicator motion > mx-link-tabs whose page adds a tab > should move the indicator from the appended, selected tab when the page deselects the first tab two frames before the append and selects a third
+- mx-tabs indicator motion > mx-link-tabs whose page adds a tab > should move the indicator from the appended, selected tab when the page removed the first tab in place of deselecting it
+- mx-tabs indicator motion > mx-link-tabs whose page adds a tab > should move the indicator from the appended, selected tab when the page selects a third tab
+- mx-tabs indicator motion > mx-link-tabs whose page adds a tab > should move the indicator from the appended, selected tab when the page selects the first tab again
+- mx-tabs indicator motion > mx-link-tabs whose page adds a tab > should move the indicator from the first tab when the appended tab is unselected
+- mx-tabs indicator motion > mx-link-tabs whose page adds a tab > should move the indicator from the first tab when the appended, selected tab is hidden
+- mx-tabs indicator motion > mx-link-tabs whose page adds a tab > should move the indicator from the first tab when the page appends a selected tab, deselects the first and selects a third in one task
+- mx-tabs indicator motion > mx-link-tabs whose page adds a tab > should move the indicator from the first tab when the page deselects the first tab and appends a selected one, and selects a third before a frame is drawn
+- mx-tabs indicator motion > mx-link-tabs whose page adds a tab > should move the indicator from the first tab when the page deselects the first tab, appends a selected one and selects a third in one task
+- mx-tabs indicator motion > mx-link-tabs whose page adds a tab > should move the indicator from the first tab when the page deselects the first tab, inserts a selected one before the others and selects a third in one task
+- mx-tabs indicator motion > mx-tabs whose page adds a tab > should move the indicator from a selected tab that the page inserts before the others
+- mx-tabs indicator motion > mx-tabs whose page adds a tab > should move the indicator from the appended, selected tab when the page deselects the first tab a frame later and selects a third
+- mx-tabs indicator motion > mx-tabs whose page adds a tab > should move the indicator from the appended, selected tab when the page deselects the first tab two frames before the append and selects a third
+- mx-tabs indicator motion > mx-tabs whose page adds a tab > should move the indicator from the appended, selected tab when the page removed the first tab in place of deselecting it
+- mx-tabs indicator motion > mx-tabs whose page adds a tab > should move the indicator from the appended, selected tab when the page selects a third tab
+- mx-tabs indicator motion > mx-tabs whose page adds a tab > should move the indicator from the appended, selected tab when the page selects the first tab again
+- mx-tabs indicator motion > mx-tabs whose page adds a tab > should move the indicator from the first tab when the appended tab is unselected
+- mx-tabs indicator motion > mx-tabs whose page adds a tab > should move the indicator from the first tab when the appended, selected tab is hidden
+- mx-tabs indicator motion > mx-tabs whose page adds a tab > should move the indicator from the first tab when the page appends a selected tab, deselects the first and selects a third in one task
+- mx-tabs indicator motion > mx-tabs whose page adds a tab > should move the indicator from the first tab when the page deselects the first tab and appends a selected one, and selects a third before a frame is drawn
+- mx-tabs indicator motion > mx-tabs whose page adds a tab > should move the indicator from the first tab when the page deselects the first tab, appends a selected one and selects a third in one task
+- mx-tabs indicator motion > mx-tabs whose page adds a tab > should move the indicator from the first tab when the page deselects the first tab, inserts a selected one before the others and selects a third in one task
+- mx-tabs indicator motion > should move it again when the page selects another tab during the motion
+- mx-tabs indicator motion > should move it from the former tab when the page selects a tab again during its own motion
+- mx-tabs indicator motion > should move it from the tab that the page selected last, also after the page hid the former tab before it deselected it
+- mx-tabs indicator motion > should move the indicator from the former tab's place and width in expressive.fast-spatial's duration
+- mx-tabs indicator motion > tabs in a <details> > should draw the indicator in place when the page selects a tab again while it is closed, during the tab’s own motion
+
+== both of f22b69630; TabCore: without a place to start from, its own motion goes on
+      Tests  1 failed | 142 passed (143)
+- mx-tabs indicator motion > a former tab without a box > should draw the indicator in place when the page removes the former tab and selects a tab again during its own motion

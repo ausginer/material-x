@@ -1,0 +1,23 @@
+# The field's four files of behavior with the trial "move" written into useScrolling.ts for the run, one engine at a time, at 20ec0fcae,
+# 2026-12-29, with a load of 40 to 65 on 12 cores. The source was put back after the runs.
+#   MX_TEST_ENGINES=<engine> aube exec just test tests/scroll-field/scroll-field{-scrolling,-zoom,,-typing}.browser.test.ts
+
+## chromium
+ FAIL  |browser (chromium)| tests/scroll-field/scroll-field-scrolling.browser.test.ts:434 > The way of a scroll > should go as far with a fling as a scroll container without snapping
+AssertionError: expected 1046 to be 1045 // Object.is equality
+      Tests  1 failed | 293 passed (294)
+The scrolling file again, twice: 82 passed of 82, both times.
+
+## firefox
+ FAIL  |browser/firefox (firefox)| tests/scroll-field/scroll-field-scrolling.browser.test.ts:1389 > Many quick keys > should follow a turn back in the middle of its way
+AssertionError: expected { value: 49, middle: '49', events: 65 } to strictly equal { value: 48, middle: '48', events: 64 }
+      Tests  1 failed | 282 passed | 9 skipped (292)
+This is recheck-2-4, which fails the same way without the trial.
+
+## webkit
+ FAIL  |browser/webkit (webkit)| tests/scroll-field/scroll-field-scrolling.browser.test.ts:633 > A notch of the wheel > should round 40 quick notches once
+AssertionError: expected { value: 135, changes: 1 } to strictly equal { value: 133, changes: 1 }
+ FAIL  |browser/webkit (webkit)| tests/scroll-field/scroll-field-scrolling.browser.test.ts:646 > A notch of the wheel > should go to the nearest number when a small step follows it
+AssertionError: expected 44 to be 42 // Object.is equality
+      Tests  2 failed | 265 passed | 23 skipped (290)
+"A notch of the wheel" again: 38 passed of 38 with the trial, and the same without it. Neither row has a finger, and the trial changes nothing else.

@@ -1,0 +1,42 @@
+/**
+ * Probe of the answers to the third recheck of #1244: a main thread that is busy for 80ms in one of the first frames of an
+ * opening, five openings each, in WebKit. "alone" is focus({ preventScroll: true }) and no scroll of the sheet's own.
+ *
+ * Copy it to packages/material-x/tests/bottom-sheet/zz-busy.browser.test.ts, at f113d3580. Every case "fails" with its
+ * reading, the page's scroll position after each opening. Run it in packages/material-x:
+ *
+ * MX_TEST_ENGINES=webkit aube exec vitest run -c vitest.config.ts --reporter=json tests/bottom-sheet/zz-busy.browser.test.ts
+ */
+import { afterEach, it } from 'vitest';
+import { page } from 'vitest/browser';
+import '../../src/bottom-sheet/bottom-sheet.ts';
+import '../../src/side-sheet/side-sheet.ts';
+afterEach(() => { document.body.replaceChildren(); window.scrollTo(0, 0); });
+const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
+const frame = () => new Promise((r) => requestAnimationFrame(r));
+const say = (s: string) => { const e = new Error(s); e.stack = s; throw e; };
+let way = 'alone';
+Element.prototype.scrollIntoView = () => {};
+const focus = HTMLElement.prototype.focus;
+HTMLElement.prototype.focus = function (o: any) { focus.call(this, way === 'base' ? undefined : o); };
+const block = (ms: number) => { const t = performance.now(); while (performance.now() - t < ms); };
+const gap = '<div style="height:1200px">text</div>';
+for (const tag of ['mx-bottom-sheet', 'mx-side-sheet']) for (const [name, before] of [['at the top', ''], ['far below', gap]] as const) for (const at of [0, 1, 2, 3]) {
+  it(tag + ' | <input> with a selection ' + name + ' | busy in frame ' + at, async () => {
+    const o: Record<string, string[]> = { base: [], alone: [] };
+    for (way of ['base', 'alone']) for (let k = 0; k < 5; k += 1) {
+      await page.viewport(1000, 600);
+      document.body.style.margin = '0';
+      document.body.innerHTML = '<div style="inline-size:3000px;block-size:3000px"></div><' + tag + '>' + before + '<input id="x" value="abcdef">' + gap + '</' + tag + '>';
+      window.scrollTo(0, 0);
+      await wait(60);
+      const h = document.querySelector(tag) as any; const x = h.querySelector('#x') as HTMLInputElement; x.setSelectionRange(1, 3);
+      h.showModal();
+      for (let i = 0; i < 60; i += 1) { if (i === at) block(80); await frame(); }
+      const v = h.shadowRoot.querySelector('.content').getBoundingClientRect(); const b = x.getBoundingClientRect();
+      o[way]!.push(Math.round(scrollX) + ',' + Math.round(scrollY) + (b.top >= v.top - 1 && b.bottom <= v.bottom + 1 ? '' : ' out of view'));
+    }
+    way = 'alone';
+    say('  ' + Object.entries(o).map(([w, r]) => w + ': ' + r.join(' | ')).join('\n  '));
+  }, 60000);
+}
