@@ -2,6 +2,8 @@
 
 By the implementer on 2027-01-01, on the coordinator's task for #1358, by the [plan](spec-drawer-plan.md), under [`repo:RD-294`](../decisions/RD-294.md) with its two amendments. The input is `ac11b34ff`.
 
+The pull request is #1396.
+
 **Status: implemented, and not yet seen by the owner.** The feature proof and [his look](spec-drawer-plan.md#the-owners-look-before-the-merge) follow.
 
 ## What there is
