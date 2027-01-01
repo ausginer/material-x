@@ -2,6 +2,7 @@
 
 - **Reviewed:** `bdc5ffad7`, on `core/jsdoc-1`, pull request #1362. The repair is `1be8e4f57`, read against `53f5d309a`.
 - **Contract:** [`repo:RD-260`](../../decisions/RD-260.md) properties 1 to 6 and 9, and [`documentation.md` §5](../../../.agents/docs/documentation.md#5-source-comments). The findings are in the [feature proof](feature-proof-claude.md), and the answers in [`core-jsdoc.md`](../../core-jsdoc-1/core-jsdoc.md#the-answers-to-the-feature-proof).
+- **After the repair:** the unit is accepted at `da540eecb`, as the [second recheck](#second-recheck-at-da540eecb) says, once `verify` passes there. The verdict below is the one on `bdc5ffad7`.
 - **Verdict:** the unit isn't accepted yet. `reviewer-1` to `reviewer-7` are closed. One new finding, `reviewer-8`, tier B, comes from the removal of C44, which the feature proof itself had asked for.
 
 ## Scope
@@ -53,3 +54,50 @@ It read the seven changed sources at the head, and for its claims `useClickActiv
   - A component that can't use `setOwnARIA`, because it writes element references, has to write again at each connect. `useTextFieldARIA` in `material-x` does so, and its comment gives this reason: _"This and the observer run after `useARIA`'s, which clear the description."_ The remaining sentence, _"isn't kept: the last write stands"_, doesn't say that a connect is such a write.
 - **The feature proof's part:** `reviewer-5` asked for this removal and was wrong on this sentence. The sentence named no action, which is a fault of its wording, and the fact behind it has one.
 - **Required property:** the JSDoc says when the attributes that the host already has reach `target`, in a form that tells the caller when to read it or write to it. Its statement that the connection doesn't matter is true of what it is said about.
+
+## Second recheck, at `da540eecb`
+
+Requested by the coordinator on 2027-01-01, after the repair of `reviewer-8`. The repair is read against `813458112`.
+
+**Verdict:** `reviewer-8` is closed, and the unit is accepted at `da540eecb`. One new finding, `reviewer-9`, tier B, doesn't hold it. `verify` was still running there when this was written, and the unit isn't proposed for merging before it passes.
+
+**Scope:** the list in the JSDoc of `useARIA`, the rows C40, C42, C44 and C46 of the record, and its answer. Nothing else was read again.
+
+| Changed text | Reading |
+| --- | --- |
+| An attribute that the host already has is written when the host connects, so read `target` after the connect | True. The observer sees only later changes, and the connect writes every `aria-*` name of the host. The first recheck's probe read both |
+| A later change is written in a microtask, or at the connect if that is first. For a change, the connection doesn't matter | True. A change has reached `target` after one microtask, on a connected host and on a disconnected one |
+| Each connect writes the host's attributes again | True. A reconnect with no change takes away element references that were written once |
+| Where `setOwnARIA` can't be used, write the value again after each connect and each change | True when "after" means after `useARIA`'s own write. A component that does so keeps its references after a connect, a change, a change while disconnected, a reconnect and the attribute's loss. For the other reading, see `reviewer-9` |
+
+- **No condition is lost.** The old list's conditions are all there: when to read `target`, `setOwnARIA` for the component's own values, and that the last write stands.
+- **The record's four rows** quote the new text word for word.
+- **Only comments changed:** `useARIA.ts` is equal to the one of `813458112` without comments, and a control differs. The example didn't change.
+- **Engines:** the new [probe](probes/recheck-2.browser.test.ts.txt) gives the same 19 lines in Chromium, Firefox and WebKit, one at a time ([readings](checks/recheck-2-readings.txt)). The existing test files of `useARIA` didn't run, because the program is the same.
+- **Mutations and baselines:** none is owed.
+
+### `reviewer-9` (tier B): `useARIA` doesn't say that a value written again at a connect has to come after its own write
+
+- **Finding:** _"Where `setOwnARIA` can't be used, as for element references, write the value again after each connect and each change of the host's attribute."_ (`useARIA.ts`, lines 81 to 83).
+- **Current behavior:** the value stays only when it is written after `useARIA`'s write.
+  - **At a connect,** the callbacks run in the order in which they were registered. Element references that a `useConnected` callback writes are lost when that callback was registered before the call of `useARIA`, and the host has the attribute.
+  - **At a change,** references that are written in the task of the change are lost in the microtask.
+- **Why it is a problem:** a component whose callback comes first follows the sentence and has no description, with no error. Nothing in the JSDoc gives the order for the connect. For a change, the item above gives the microtask, so a reader can work it out.
+- **Evidence:** the probe's lines _"callback registered before useARIA, connect"_ and _"the same, after the microtask"_. Both callers in `material-x` write the order down for themselves: `useARIAReferences` says _"Call after `useARIA`"_, and `useTextFieldARIA` says that its callbacks _"run after `useARIA`'s"_.
+- **Why it doesn't hold the unit:** the text on `main` doesn't give the order either, so nothing is lost. The new sentence is right about when a write is needed, and both callers have the right order.
+- **Required property:** a reader who writes such a value again knows that his write has to come after `useARIA`'s, at a connect too.
+
+### The `comments` agent of the second recheck
+
+It read the diff from `813458112` to `da540eecb`. It found no lost condition and one finding, which I confirmed by the probe and report as `reviewer-9`.
+
+**Files that it read:**
+
+- **Whole:** `useARIA.ts`, `useConnected.ts`, `useAttributes.ts`, `attribute.ts` and `element.ts` of core, and `useTextFieldARIA.ts` of `material-x`.
+- **In part:** `tests/controllers/useARIA.browser.test.ts` of core, the record's diff, and this file.
+
+**Its growth report:**
+
+```text
+packages/core/src/controllers/useARIA.ts | useARIA | 196 -> 256 words (+60) | growths in a row on main before it: 2, from 71 words
+```
