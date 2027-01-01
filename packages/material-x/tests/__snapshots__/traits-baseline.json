@@ -6376,22 +6376,6 @@
           "\"x\"": null,
           "\"1\"": null
         }
-      },
-      {
-        "name": "lang",
-        "property": {
-          "1": "1",
-          "true": "true",
-          "false": "false",
-          "\"x\"": "x",
-          "null": "null"
-        },
-        "attribute": {
-          "null": "",
-          "\"\"": "",
-          "\"x\"": "x",
-          "\"1\"": "1"
-        }
       }
     ],
     "instanceOf": {
@@ -6406,7 +6390,9 @@
       "IconButtonLike": false,
       "FABLike": false,
       "FABMenuLike": false,
+      "KeepOpen": false,
       "SelectLike": false,
+      "ScrollFieldLike": false,
       "SliderLike": false,
       "SplitButtonLike": false,
       "ButtonGroupLike": false,
@@ -8018,6 +8004,7 @@
       "NavigationRailLike": false,
       "SearchViewLike": false,
       "BottomSheetLike": false,
+      "DatePickerLike": false,
       "SideSheetLike": false,
       "DialogLike": false,
       "RichTooltipLike": false,

@@ -880,7 +880,7 @@ describe('CC1: routes', () => {
     expect(built).toEqual(
       ['components', ...withPage.map(({ address }) => address)].sort(),
     );
-    expect(withPage).toHaveLength(33);
+    expect(withPage).toHaveLength(34);
   });
 
   it('should give no page to a component that a fixture mapping gives no element, and lead its tile to its spec page', () => {
@@ -3545,7 +3545,7 @@ describe('CC13: opening and closing', () => {
   for (const [way, press] of Object.entries(ways)) {
     it(`should open the date picker by Show, keep it open at a day, and close it by each of its actions, by ${way}`, async () => {
       const page = await openComponents(1280, {
-        path: 'components/date-pickers/',
+        path: 'material-x/components/date-pickers/',
         hasTouch: way === 'touch',
       });
 

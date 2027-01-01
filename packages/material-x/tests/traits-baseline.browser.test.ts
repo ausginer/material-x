@@ -143,7 +143,6 @@ function encode(value: unknown): Reading {
   return `<${typeof value}>`;
 }
 
-/** What was read, or the error's class alone: each engine words its message. */
 function attempt(read: () => unknown): Reading {
   try {
     return encode(read());
