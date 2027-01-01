@@ -211,6 +211,17 @@ The probes read a form with these three. Every row of T4 and T6 in forced colors
 - **The merge of `main`:** at `123f97c75` it has no conflict, and `main` changes nothing of the tabs. Since #1333, `static` type-checks the examples in JSDoc. The implementer merges `main` before the last run.
 - **The runs, in Chromium:** the behavior and spec files of the tabs, then the package's typecheck and lint. T8 and its witness also run in Firefox, because the repair answers a finding in both.
 
+### Result of the repair after the third recheck
+
+**Implemented on this branch,** on the merge of `origin/main` at `123f97c75`, which had no conflict. The approach held. The [output](checks/after-recheck-3-repair.txt) has the rows, the witness and the images' hashes.
+
+- **The form.** In forced colors the bar is `position: relative` and has no `contain`. The line's element and its styles are as they were.
+- **The comments.** The one on the containment is gone. The one on the line says why it is a border image, apart from what the image fills (`reviewer-16`).
+- **T6** has no case `position: static`. **T8** is two rows, one for the title and one for the page's box. `contain: layout` on the bar fails both, in Chromium and Firefox.
+- **Images:** the two forced-colors images have the hashes of `after-recheck.txt`, so none changes.
+- **Runs:** the five behavior and spec files of the tabs pass in Chromium, and the forced-colors rows in Firefox too. The package's typecheck and lint pass.
+- **Not run here after the merge:** the bottom sheet's files, the site's rows and WebKit.
+
 ## Questions for the owner
 
 None.
