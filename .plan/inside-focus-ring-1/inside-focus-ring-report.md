@@ -15,16 +15,17 @@ The report of [#1195](https://github.com/ausginer/material-x/issues/1195) at rev
 
 - **The rows of property 1** in Chromium, Firefox and WebKit: 32 pass. 16 are skipped: the forced colors in WebKit, the scrollers in WebKit, and the months and the years of the date picker outside Firefox, which alone stops at them.
 - **In Chromium:** the rows of the dialog, the search view, the side sheet, the date picker and the bottom sheet, those of the forced colors, the zoom, the private properties, the first paint and the closing place, and the axe checks. All pass. `tests/axe.browser.test.ts` ran with a hook timeout of 180 s, because its start took more than 30 s on a machine with a load of 67.
-- **Not run:** the images, which only CI compares.
+- **The images,** which only CI compares: with the date picker's layers at all times, three of its images differed in run 53197407031. The layers are there only while a ring shows, and the pictures of all 22 rows are then the same as with the style sheet of `6f0d77d17`, byte for byte, in four rounds on this machine ([readings](checks/readings.txt), part 7).
 
 ## Which rows fail without each part
 
 | The change | The rows that fail |
 | --- | --- |
 | The style sheets of `6f0d77d17` | All 28 that run in Chromium and Firefox |
-| No `z-index: -1` in the four sheets | 22 of the 28: each one of the dialog, the search view and the side sheet, and the date picker's dialog in Firefox |
-| No `z-index: -1` on the date picker's track alone | The years, in Firefox |
-| No `z-index: -1` on the date picker's view alone | 43 rows of the date picker in Chromium: the view gets the presses in place of the days |
+| No `z-index: -1` in the four sheets | 23 of the 28: each one of the dialog, the search view and the side sheet, and in Firefox the date picker's dialog and, outside forced colors, its years |
+| No `.view:focus-visible .track` in the date picker's layers | The years, in Firefox outside forced colors |
+| No `.host:focus-visible .view` in them | The date picker's dialog, in Firefox |
+| The date picker's track in a layer at all times, and its view in none | 43 rows of the date picker in Chromium: the view gets the presses in place of the days |
 | No `Highlight` in forced colors | The content of the dialog and of the side sheet, in Chromium |
 | The dialog's `:has()` rule after `:host([layout='full-screen'])` | The content of the dialog, in Firefox |
 | `:not(:focus)` in place of `:not(:focus-visible)` on the basic dialog's edge | The row of property 3 |
