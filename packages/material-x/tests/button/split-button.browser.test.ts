@@ -32,6 +32,11 @@ import {
 } from '../menu/menu-opener.ts';
 import type { AccessibilityNode } from '../support/accessibility-commands.node.ts';
 import {
+  type FrameWindow,
+  openFrame,
+  serializePrerendered,
+} from '../support/frame-page.ts';
+import {
   type Point,
   pressAcross,
   putInSummary,
@@ -1177,4 +1182,80 @@ describe('mx-split-button focus', () => {
       },
     );
   });
+});
+
+describe('mx-split-button prerendered', () => {
+  const MODULE = new URL('../../src/button/split-button.ts', import.meta.url)
+    .href;
+
+  /**
+   * A prerendered split button in a page that holds its definitions, with the
+   * focus on `part` by Tab, and the events of its buttons.
+   */
+  async function focusPrerendered(part: Part) {
+    const { frame } = await openFrame({
+      markup: serializePrerendered('mx-split-button'),
+      modules: [MODULE],
+      isHeld: true,
+    });
+    const page = frame.contentDocument!;
+    const splitButton = page.querySelector('mx-split-button')!;
+    const events: string[] = [];
+
+    for (const type of ['click', 'secondaryaction']) {
+      splitButton.addEventListener(type, () => {
+        events.push(type);
+      });
+    }
+
+    page.querySelector<HTMLInputElement>('[name=native]')!.focus();
+
+    for (let index = 0; index <= PARTS.indexOf(part); index++) {
+      // oxlint-disable-next-line no-await-in-loop -- one key at a time
+      await userEvent.keyboard(TAB);
+    }
+
+    expect(focusedPart(splitButton)).toBe(part);
+
+    return {
+      splitButton,
+      events,
+      release: (frame.contentWindow as FrameWindow).release,
+    };
+  }
+
+  /** The part whose native button has the focus. */
+  function focusedPart(splitButton: HTMLElement): string | null | undefined {
+    const member = splitButton.shadowRoot!.activeElement;
+
+    return member?.shadowRoot?.activeElement?.localName === 'button'
+      ? member.getAttribute('part')
+      : undefined;
+  }
+
+  it.each(PARTS)(
+    'should keep the focus on the %s button through the upgrade',
+    async (part) => {
+      const { splitButton, release } = await focusPrerendered(part);
+      release();
+      await nextFrame();
+
+      expect(focusedPart(splitButton)).toBe(part);
+    },
+  );
+
+  it.each([
+    ['leading', 'click'],
+    ['trailing', 'secondaryaction'],
+  ] as const)(
+    'should press the %s button at Enter after the upgrade when it had the focus before it',
+    async (part, event) => {
+      const { events, release } = await focusPrerendered(part);
+      release();
+      await nextFrame();
+      await userEvent.keyboard('{Enter}');
+
+      expect(events).toEqual([event]);
+    },
+  );
 });

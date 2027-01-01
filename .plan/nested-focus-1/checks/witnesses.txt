@@ -1,0 +1,175 @@
+The rows of #1398 on main's useShadowDOM.ts and on the repaired one, and the mutations.
+Local runs, one at a time. Each run has the unit's tests; core was built before each split button run.
+Commands, from the package: MX_TEST_ENGINES=<engine> aube exec just test <file>
+
+## main's source, chromium, core
+           × should focus the same control when the inner elements are defined first, in one task 119ms
+           × should focus the same control when the inner elements are defined first, each in a task of its own 34ms
+           × should focus the same control when the inner elements are defined first, in one task 32ms
+           × should focus the same control when the inner elements are defined first, each in a task of its own 38ms
+         × should focus the same control when microtasks define the outer elements 17ms
+         × should focus the same control when an element beside the outer one is defined later in the task 11ms
+AssertionError: expected [ '' ] to deeply equal [ 'outer', 'second', 'second' ]
+AssertionError: expected [ 'outer', 'second', 'first' ] to deeply equal [ 'outer', 'second', 'second' ]
+AssertionError: expected [ '' ] to deeply equal [ 'outer', 'second', 'second', …(1) ]
+AssertionError: expected [ 'outer', 'second', 'first', 'first' ] to deeply equal [ 'outer', 'second', 'second', …(1) ]
+AssertionError: expected [ '' ] to deeply equal [ 'outer', 'second', 'second', …(1) ]
+AssertionError: expected [ '' ] to deeply equal [ 'outer', 'second', 'second' ]
+ Test Files  1 failed (1)
+      Tests  6 failed | 9 passed (15)
+error: recipe `test` failed on line 28 with exit code 1
+## main's source, chromium, split button, -t prerendered
+     × should keep the focus on the leading button through the upgrade 652ms
+     × should keep the focus on the trailing button through the upgrade 418ms
+     × should press the leading button at Enter after the upgrade when it had the focus before it 454ms
+     × should press the trailing button at Enter after the upgrade when it had the focus before it 443ms
+AssertionError: expected undefined to be 'leading' // Object.is equality
+AssertionError: expected undefined to be 'trailing' // Object.is equality
+AssertionError: expected [] to deeply equal [ 'click' ]
+AssertionError: expected [] to deeply equal [ 'secondaryaction' ]
+ Test Files  1 failed (1)
+      Tests  4 failed | 114 skipped (118)
+error: recipe `test` failed on line 73 with exit code 1
+## main's source, firefox, core
+           × should focus the same control when the inner elements are defined first, in one task 380ms
+           × should focus the same control when the inner elements are defined first, each in a task of its own 267ms
+           × should focus the same control when the inner elements are defined first, in one task 733ms
+           × should focus the same control when the inner elements are defined first, each in a task of its own 707ms
+         × should focus the same control when microtasks define the outer elements 672ms
+         × should focus the same control when an element beside the outer one is defined later in the task 614ms
+AssertionError: expected [ '' ] to deeply equal [ 'outer', 'second', 'second' ]
+AssertionError: expected [ 'outer', 'second', 'first' ] to deeply equal [ 'outer', 'second', 'second' ]
+AssertionError: expected [ '' ] to deeply equal [ 'outer', 'second', 'second', …(1) ]
+AssertionError: expected [ 'outer', 'second', 'first', 'first' ] to deeply equal [ 'outer', 'second', 'second', …(1) ]
+AssertionError: expected [ '' ] to deeply equal [ 'outer', 'second', 'second', …(1) ]
+AssertionError: expected [ '' ] to deeply equal [ 'outer', 'second', 'second' ]
+ Test Files  1 failed (1)
+      Tests  6 failed | 9 passed (15)
+error: recipe `test` failed on line 28 with exit code 1
+## main's source, firefox, split button, -t prerendered
+     × should keep the focus on the leading button through the upgrade 2460ms
+     × should keep the focus on the trailing button through the upgrade 1447ms
+     × should press the leading button at Enter after the upgrade when it had the focus before it 975ms
+     × should press the trailing button at Enter after the upgrade when it had the focus before it 1329ms
+AssertionError: expected undefined to be 'leading' // Object.is equality
+AssertionError: expected undefined to be 'trailing' // Object.is equality
+AssertionError: expected [] to deeply equal [ 'click' ]
+AssertionError: expected [] to deeply equal [ 'secondaryaction' ]
+ Test Files  1 failed (1)
+      Tests  4 failed | 114 skipped (118)
+error: recipe `test` failed on line 73 with exit code 1
+## main's source, webkit, core
+           × should focus the same control when the inner elements are defined first, in one task 438ms
+           × should focus the same control when the inner elements are defined first, each in a task of its own 150ms
+           × should focus the same control when the inner elements are defined first, in one task 54ms
+           × should focus the same control when the inner elements are defined first, each in a task of its own 91ms
+         × should focus the same control when microtasks define the outer elements 34ms
+         × should focus the same control when an element beside the outer one is defined later in the task 23ms
+AssertionError: expected [ '' ] to deeply equal [ 'outer', 'second', 'second' ]
+AssertionError: expected [ 'outer', 'second', 'first' ] to deeply equal [ 'outer', 'second', 'second' ]
+AssertionError: expected [ '' ] to deeply equal [ 'outer', 'second', 'second', …(1) ]
+AssertionError: expected [ 'outer', 'second', 'first', 'first' ] to deeply equal [ 'outer', 'second', 'second', …(1) ]
+AssertionError: expected [ '' ] to deeply equal [ 'outer', 'second', 'second', …(1) ]
+AssertionError: expected [ '' ] to deeply equal [ 'outer', 'second', 'second' ]
+ Test Files  1 failed (1)
+      Tests  6 failed | 9 passed (15)
+error: recipe `test` failed on line 28 with exit code 1
+## main's source, webkit, split button, -t prerendered
+     × should keep the focus on the leading button through the upgrade 1173ms
+     × should keep the focus on the trailing button through the upgrade 1333ms
+     × should press the leading button at Enter after the upgrade when it had the focus before it 737ms
+     × should press the trailing button at Enter after the upgrade when it had the focus before it 402ms
+AssertionError: expected undefined to be 'leading' // Object.is equality
+AssertionError: expected undefined to be 'trailing' // Object.is equality
+AssertionError: expected [] to deeply equal [ 'click' ]
+AssertionError: expected [] to deeply equal [ 'secondaryaction' ]
+ Test Files  1 failed (1)
+      Tests  4 failed | 114 skipped (118)
+error: recipe `test` failed on line 73 with exit code 1
+## repaired, chromium, core
+ Test Files  1 passed (1)
+      Tests  15 passed (15)
+## repaired, firefox, core
+ Test Files  1 passed (1)
+      Tests  15 passed (15)
+## repaired, webkit, core
+ Test Files  1 passed (1)
+      Tests  15 passed (15)
+## repaired, chromium, split button, whole file
+ Test Files  1 passed (1)
+      Tests  118 passed (118)
+## repaired, firefox, split button, whole file
+ Test Files  1 passed (1)
+      Tests  112 passed | 6 skipped (118)
+## repaired, webkit, split button, whole file
+ Test Files  1 passed (1)
+      Tests  112 passed | 6 skipped (118)
+
+# Mutations of the repaired source, Chromium, core's file
+
+## M1 no takeover of the pending focus
+           × should focus the same control when the inner elements are defined first, in one task 172ms
+           × should focus the same control when the inner elements are defined first, in one task 22ms
+         × should focus the same control when microtasks define the outer elements 22ms
+         × should focus the same control when an element beside the outer one is defined later in the task 32ms
+AssertionError: expected [ '' ] to deeply equal [ 'outer', 'second', 'second' ]
+AssertionError: expected [ '' ] to deeply equal [ 'outer', 'second', 'second', …(1) ]
+AssertionError: expected [ '' ] to deeply equal [ 'outer', 'second', 'second', …(1) ]
+AssertionError: expected [ '' ] to deeply equal [ 'outer', 'second', 'second' ]
+ Test Files  1 failed (1)
+      Tests  4 failed | 11 passed (15)
+error: recipe `test` failed on line 28 with exit code 1
+## M2 pending never cleared
+         × should leave the focus on a control of the page that got it before the outer element is defined 236ms
+AssertionError: expected [ 'outer', 'second', 'second' ] to deeply equal [ 'page' ]
+ Test Files  1 failed (1)
+      Tests  1 failed | 14 passed (15)
+error: recipe `test` failed on line 28 with exit code 1
+## M3 no descent into the focused component
+           × should focus the same control when the inner elements are defined first, each in a task of its own 326ms
+           × should focus the same control when the inner elements are defined first, each in a task of its own 56ms
+AssertionError: expected [ 'outer', 'second', 'first' ] to deeply equal [ 'outer', 'second', 'second' ]
+AssertionError: expected [ 'outer', 'second', 'first', 'first' ] to deeply equal [ 'outer', 'second', 'second', …(1) ]
+ Test Files  1 failed (1)
+      Tests  2 failed | 13 passed (15)
+error: recipe `test` failed on line 28 with exit code 1
+## M4 pending place dropped
+           × should focus the same control when the inner elements are defined first, in one task 355ms
+           × should focus the same control when the inner elements are defined first, in one task 32ms
+         × should focus the same control when microtasks define the outer elements 27ms
+         × should focus the same control when an element beside the outer one is defined later in the task 18ms
+AssertionError: expected [ 'outer', 'second', 'first' ] to deeply equal [ 'outer', 'second', 'second' ]
+AssertionError: expected [ 'outer', 'second', 'first', 'first' ] to deeply equal [ 'outer', 'second', 'second', …(1) ]
+AssertionError: expected [ 'outer', 'second', 'first', 'first' ] to deeply equal [ 'outer', 'second', 'second', …(1) ]
+AssertionError: expected [ 'outer', 'second', 'first' ] to deeply equal [ 'outer', 'second', 'second' ]
+ Test Files  1 failed (1)
+      Tests  4 failed | 11 passed (15)
+error: recipe `test` failed on line 28 with exit code 1
+## M5 no check for a later takeover
+         × should focus the same control when microtasks define the outer elements 327ms
+AssertionError: expected [ '' ] to deeply equal [ 'outer', 'second', 'second', …(1) ]
+ Test Files  1 failed (1)
+      Tests  1 failed | 14 passed (15)
+error: recipe `test` failed on line 28 with exit code 1
+## M6 any pending host is taken
+           × should focus the same control when the inner elements are defined first, in one task 199ms
+         × should focus the same control when microtasks define the outer elements 26ms
+         × should focus the same control when an element beside the outer one is defined later in the task 21ms
+AssertionError: expected [ '' ] to deeply equal [ 'outer', 'second', 'second', …(1) ]
+AssertionError: expected [ '' ] to deeply equal [ 'outer', 'second', 'second', …(1) ]
+AssertionError: expected [ '' ] to deeply equal [ 'outer', 'second', 'second' ]
+ Test Files  1 failed (1)
+      Tests  3 failed | 12 passed (15)
+error: recipe `test` failed on line 28 with exit code 1
+## M7 style elements counted
+       × should find the place when style elements precede the tree 137ms
+AssertionError: expected undefined to be 'new' // Object.is equality
+ Test Files  1 failed (1)
+      Tests  1 failed | 14 passed (15)
+error: recipe `test` failed on line 28 with exit code 1
+## M8 target found before the microtask
+         × should focus the same component when the outer element is defined first, in one task 581ms
+AssertionError: expected [ '' ] to deeply equal [ 'outer', 'second' ]
+ Test Files  1 failed (1)
+      Tests  1 failed | 14 passed (15)
+error: recipe `test` failed on line 28 with exit code 1
