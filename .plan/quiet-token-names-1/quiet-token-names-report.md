@@ -2,7 +2,7 @@
 
 By the architect on 2027-01-01, by the [plan](quiet-token-names-plan.md), for #1324 ([`repo:RD-289`](../decisions/RD-289.md) property 5) and #1367 r0. The pull request is #1380. The code is `c2661b812`, from `origin/main` at `10490b1bb`.
 
-**Status: implemented.** The feature proof and the owner's look at the built pages are owed.
+**Status: implemented.** The [feature proof](../reviews/quiet-token-names-1/feature-proof-claude.md) accepted `88ff3abef`, and the owner has looked at the built pages and accepts them. What followed is [at the end](#after-the-feature-proof).
 
 ## What changed
 
@@ -32,3 +32,11 @@ By the architect on 2027-01-01, by the [plan](quiet-token-names-plan.md), for #1
 - The site's other row files, Firefox and WebKit. The review and the merge queue run them.
 - `main` after `10490b1bb`, which has a new component page, _Date pickers_ (#1178). It merges with no conflict, and the rows read every component page, so the merge queue reads that one too.
 - A whole build on a machine slow enough to pass Shiki's limit. The finding's witness stands for it.
+
+## After the feature proof
+
+By another architect on 2027-01-01, on the review's two findings. #1367 is at r1, whose property 1 asks the same of this unit as r0 did.
+
+- **reviewer-1, accepted and repaired:** the comment in `highlight.ts` now says that colors would be missing or wrong. No code changed. #1367's own text was corrected too.
+- **reviewer-2, accepted as a finding of its own, #1395:** the property holds for the API reference too. A real clock on a busy core changes the colors of an example there ([readings](checks/api-reference.txt), [probes](probes/api-reference)).
+- **Checked:** format, lint and typecheck of `packages/site`. No test was run again, because only a comment changed.

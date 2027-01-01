@@ -1,0 +1,3 @@
+// Preloaded into TypeDoc's process: each reading of the clock is 600 ms after the last one.
+let now = Date.now();
+Date.now = () => (now += 600);

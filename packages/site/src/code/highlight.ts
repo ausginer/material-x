@@ -67,8 +67,8 @@ async function readTokens(
   const lines = await codeToTokensBase(text, {
     lang: language,
     theme: THEME,
-    // Shiki leaves the rest of a line plain after a time limit, and reports
-    // nothing, so on a slow machine a line would lose its colors (#1367).
+    // After a time limit, Shiki stops reading a line and reports nothing, so on
+    // a slow machine colors would be missing or wrong (#1367).
     tokenizeTimeLimit: 0,
   });
   const tokens: Token[] = [];
