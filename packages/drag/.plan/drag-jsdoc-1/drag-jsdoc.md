@@ -1,6 +1,6 @@
 # The JSDoc of `@ydinjs/drag` by the rule: what was taken, and where each fact went
 
-Written by the implementer on 2027-01-01, for [#1296](https://github.com/ausginer/material-x/issues/1296), on `drag/jsdoc-1` from `2ab179851`. The contract is [`repo:RD-260`](../../../../.plan/decisions/RD-260.md) properties 1 to 6 and 9, and [`documentation.md` §5](../../../../.agents/docs/documentation.md#5-source-comments). Only comments changed, in 13 source files.
+Written by the implementer on 2027-01-01, for [#1296](https://github.com/ausginer/material-x/issues/1296), on `drag/jsdoc-1` from `2ab179851`. The contract is [`repo:RD-260`](../../../../.plan/decisions/RD-260.md) properties 1 to 6 and 9, and [`documentation.md` §5](../../../../.agents/docs/documentation.md#5-source-comments). Only comments changed, in 14 source files, and one paragraph of the package's README.
 
 ## What was taken
 
@@ -23,7 +23,7 @@ The three comments that the issue counts are `draggable`, `Drag.requestStep` and
 
 ## What was left
 
-- **Short, and by the rule:** `Drag` and its other members, `DragDisposer`, `DraggableController.use`, `Behavior`, `BehaviorOperation` and `Admission` with their other members, the outcomes, `DragFault`, `Lift`, `Landing`, `xy`, the options and the results of the two built-ins, and `onReorder` and `onDrop`.
+- **Short, and by the rule:** `Drag` and its other members, `DragDisposer`, `DraggableController.use`, `Behavior`, `BehaviorOperation` and `Admission` with their other members, the outcomes, `DragFault`, `Lift`, `Landing`, `xy`, the options and the results of the two built-ins, and `onReorder`. `onDrop` changed only for `reviewer-6`, below.
 - **Long, and for the package's own modules:** `Gesture.enter` and `RectIndex.holds`. Each says first what it does, and then what each caller passes, or why a slot is chosen.
 - **The comments at the top of a module,** which are the JSDoc of no declaration.
 - **A declaration without a JSDoc** stays without one, such as `bounds`.
@@ -122,7 +122,7 @@ Each quotation is from the new JSDoc. A script compared each one with the source
 | `sortable`: the arrow keys need an item or a handle that can take focus, one controller serves a changing list, and a destruction gives no `onEnd` | The README, and `Session.terminate`, which runs no `end` |
 | `freeDrag`: a position written in `onDrop` is lost, and `home` is needed in a scrolling container | `FreeDragConfig.onDrop`, `ResolveHome` and the README |
 | `y` and the two `invalidate`: call it when rows, bounds or targets move for another reason than a scroll or a resize | The README for `sortable`. For `freeDrag`, `listenForInvalidation` listens to those two alone |
-| `dropTargets`: an accepted drop that nothing commits is back at its old place | A row of the probe |
+| `dropTargets`, `FreeDragConfig.onDrop` and the README: an accepted drop that nothing commits is back at its old place | A row of the probe |
 | `items` and `SortableController.invalidate`: which changes cancel a drag, and that `onEnd` is the place for them | The README, `SortableOperation.rebase`, `reconcileCollection` and rows of the probe |
 | `FreeDragController.invalidate`: nothing needs to be called between drags | `FreeDragBehavior.activate`, and a row of the probe |
 | `requestDestroy`: what it ends | `Gesture.#teardown` |
@@ -137,6 +137,8 @@ Each finding of the [proof](../reviews/drag-jsdoc-1/feature-proof-claude.md) is 
 - **`reviewer-3`:** the four sentences are gone. `y` says instead what goes wrong without the call, and a row shows it with a row that grows.
 - **`reviewer-4`:** `FreeDragController.invalidate` asks for the call during a drag only, for the bounds and the targets. A row changes the bounds between two drags without a call, and during one with it.
 - **`reviewer-5`:** `Drag.requestStep` says that `drag` is the one that `activate` receives, and that the code is there. `items` had the same gap for `controller`, and says now what it is.
+
+**`reviewer-6`,** from the [recheck](../reviews/drag-jsdoc-1/feature-proof-claude.md#recheck-at-14c5b5462), is accepted and repaired too. `FreeDragConfig.onDrop` and the README's paragraph on drop targets said that an accepted drop stays where it was dropped. Both now say to commit it in `onEnd`, and that it is back at its old place without a commit. The row of `reviewer-1` shows this, so no probe ran again. `free-drag/behavior.ts` is equal to the one of `c02defbf0` without comments.
 
 ## The witnesses
 
