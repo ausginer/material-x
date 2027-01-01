@@ -1,0 +1,87 @@
+import { expect, it } from 'vitest';
+import { server } from 'vitest/browser';
+import { capture, nextFrame, whenFontsReady } from './browser.ts';
+import { barOf, createTabs } from './tabs/tabs.fixtures.ts';
+// What a page sees of the divider's box outside forced colors, against the sheet of e464a5256.
+const out = (k: string, v: unknown) => console.log('PROBE ' + server.browser + ' ' + k + ' ' + JSON.stringify(v));
+const LAB = ['First destination', 'Second destination', 'Third destination', 'Fourth destination'];
+const px = (im: ImageData, x: number, y: number) => [...im.data.slice((y * im.width + x) * 4, (y * im.width + x) * 4 + 3)].join(' ');
+const BOX = `.bar { position: relative; background-image: none; }
+.divider { display: block; position: absolute; inset: auto 0 0; box-sizing: border-box; block-size: var(--_divider-thickness); border-block-end: var(--_divider-thickness) solid; border-image: linear-gradient(var(--_divider-color) 0 0) fill 0 / 0; pointer-events: none; }
+:host([layout='scrollable']) .divider { border-image-outset: 0 100000px; }`;
+const FORMS: Record<string, string> = { current: '', box: BOX };
+const add = (host: Element, css: string) => { if (!css) return; const s = new CSSStyleSheet(); s.replaceSync(css); host.shadowRoot!.adoptedStyleSheets.push(s); };
+const PART = 'mx-tabs::part(bar)';
+// The color of the divider is the page's, so that the count is of it alone.
+const RED = 'mx-tabs { --md-sys-color-outline-variant: rgb(255 0 0); } ';
+const STYLES: Record<string, string> = {
+  none: '',
+  'image none': PART + ' { background-image: none; }',
+  background: PART + ' { background: rgb(0 200 0); }',
+  border: PART + ' { border-block-end: 4px solid rgb(0 0 255); }',
+  'inline padding': PART + ' { padding-inline: 52px 20px; }',
+  'token on the part': PART + ' { --md-sys-color-outline-variant: transparent; }',
+  'own after': PART + "::after { content: ''; position: absolute; inset: 0 0 0 auto; inline-size: 40px; background: rgb(0 200 0 / 50%); }",
+  relative: PART + ' { position: relative; }',
+  sticky: PART + ' { position: sticky; inset-block-start: 0; }',
+  static: PART + ' { position: static; }',
+  'overflow visible': PART + ' { overflow: visible; }',
+  'flex-wrap': PART + ' { flex-wrap: wrap; }',
+};
+for (const [name, css] of Object.entries(STYLES)) {
+  it('style ' + name, { tags: ['playwright'] }, async () => {
+    for (const layout of [undefined, 'scrollable'] as const) for (const dir of ['ltr', 'rtl'] as const) {
+      const seen: Record<string, unknown> = {};
+      for (const [form, sheet] of Object.entries(FORMS)) {
+        const style = document.createElement('style'); style.textContent = RED + css; document.head.append(style);
+        // The bar is at 20..320 in a box of 360px, with 20px below it.
+        const wrap = document.createElement('div'); wrap.style.cssText = 'padding: 20px; inline-size: 300px; background: white'; document.body.append(wrap);
+        const { tabs } = await createTabs({ layout, dir, labels: LAB, width: 300, selected: 0, panels: 0, parent: wrap });
+        add(tabs, sheet); await whenFontsReady();
+        const bar = barOf(tabs); const res: string[] = [];
+        for (const end of [false, true]) {
+          bar.scrollLeft = end ? (dir === 'rtl' ? -5000 : 5000) : 0; await nextFrame();
+          const im = await capture(wrap); const rows: string[] = [];
+          for (let y = 0; y < im.height; y++) { let n = 0; for (let x = 0; x < im.width; x++) if (px(im, x, y) === '255 0 0') n++; if (n) rows.push(y - 20 + ':' + n); }
+          res.push(rows.join(',') || 'no line');
+        }
+        seen[form] = { h: bar.getBoundingClientRect().height, over: bar.scrollWidth - bar.clientWidth, overBlock: bar.scrollHeight - bar.clientHeight, start: res[0], end: res[1] };
+        wrap.remove(); style.remove();
+      }
+      const same = JSON.stringify(seen['current']) === JSON.stringify(seen['box']);
+      out('style ' + name + ' ' + (layout ?? 'fixed') + ' ' + dir, same ? { same: seen['box'] } : seen);
+    }
+    expect(true).toBe(true);
+  });
+}
+it('the page around', { tags: ['playwright'] }, async () => {
+  for (const layout of [undefined, 'scrollable'] as const) { const seen: Record<string, unknown> = {};
+  for (const [form, sheet] of Object.entries(FORMS)) {
+    const row = document.createElement('div'); row.style.cssText = 'display: flex; align-items: baseline'; const title = document.createElement('span'); title.textContent = 'Orders'; row.append(title); document.body.append(row);
+    const a = await createTabs({ layout, width: 600, panels: 0, parent: row }); add(a.tabs, sheet); await nextFrame();
+    const baseline = title.getBoundingClientRect().top - a.tabs.getBoundingClientRect().top; row.remove();
+    const style = document.createElement('style'); style.textContent = 'mx-tab::part(impl) { min-inline-size: 150px; }'; document.head.append(style);
+    const box = document.createElement('div'); box.style.cssText = 'overflow: auto; inline-size: 300px'; document.body.append(box);
+    const b = await createTabs({ layout, labels: LAB, panels: 0, parent: box }); add(b.tabs, sheet); await nextFrame();
+    const scroll = [box.scrollWidth - box.clientWidth, box.scrollHeight - box.clientHeight]; box.remove(); style.remove();
+    const c = await createTabs({ layout, width: 300, panels: 0 }); add(c.tabs, sheet); const fixed = document.createElement('span'); fixed.style.cssText = 'position: fixed; inset: 7px auto auto 9px; inline-size: 5px; block-size: 5px'; c.items[0]!.append(fixed); await nextFrame();
+    const f = fixed.getBoundingClientRect(); const place = [f.left, f.top]; c.tabs.remove();
+    // A later box without a position, pulled 10px over the bar.
+    const wrap = document.createElement('div'); wrap.style.cssText = 'inline-size: 300px; background: white'; document.body.append(wrap);
+    const d = await createTabs({ layout, labels: ['A'], width: 300, panels: 0, parent: wrap }); add(d.tabs, sheet); const over = document.createElement('div'); over.style.cssText = 'margin-block-start: -10px; block-size: 20px; background: rgb(0 0 255)'; wrap.append(over);
+    const im = await capture(wrap); const pulled = [40, 46, 47, 50].map((y) => px(im, 290, y)); wrap.remove();
+    seen[form] = { baseline, scroll, fixed: place, pulled };
+  }
+  const same = JSON.stringify(seen['current']) === JSON.stringify(seen['box']);
+  out('around ' + (layout ?? 'fixed'), same ? { same: seen['box'] } : seen); }
+  expect(true).toBe(true);
+});
+it('the token takes nothing else', { tags: ['playwright'] }, async () => {
+  for (const variant of [undefined, 'secondary'] as const) {
+    const read = async (css: string) => { const style = document.createElement('style'); style.textContent = css; document.head.append(style); const { tabs } = await createTabs({ variant, icon: 'flight', labels: LAB, width: 600, selected: 1, panels: 0 }); await whenFontsReady(); const im = await capture(tabs); tabs.remove(); style.remove(); return im; };
+    const a = await read(''); const b = await read(PART + ' { --md-sys-color-outline-variant: transparent; }'); const rows: number[] = [];
+    for (let y = 0; y < a.height; y++) if (a.data.slice(y * a.width * 4, (y + 1) * a.width * 4).join() !== b.data.slice(y * a.width * 4, (y + 1) * a.width * 4).join()) rows.push(y);
+    out('token ' + (variant ?? 'primary'), { height: a.height, rowsThatDiffer: rows });
+  }
+  expect(true).toBe(true);
+});
