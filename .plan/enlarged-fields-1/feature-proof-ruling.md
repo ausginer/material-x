@@ -60,3 +60,18 @@ Then a recheck reads the head.
 - A real phone, and enlarged text in Firefox and WebKit.
 - The three rare cases that property 4 now names. The reviewer read them, and I accept them from that record.
 - A baseline with the hidden lines as elements. The trial changes the order of the line that `8920584b1` has.
+
+## The recheck's findings
+
+By the architect, on the coordinator's task, 2027-01-01, on `proof-5` and `proof-6` of the [recheck](../reviews/enlarged-fields-1/feature-proof-claude.md#recheck-of-the-repair), at `2c309d16f`. It amends #1347 to revision 4.
+
+### proof-6: both cases are excepted, and the code stays
+
+- **A page's `::before` or `::after` that stays in the flow.** Its row is below the supporting text, and the 4px above it came from the `row-gap` that the rows no longer have. No part of the field moves, and nothing is cut. To keep the 4px, the sheet would need the `row-gap` back, which separates the band and the value's line too. A page that wants the distance sets a margin on its own box.
+- **An input line height of 16px in `mx-text-field`.** An `<input>` draws that line 19px high in the three engines, and a `<textarea>` and a `<div>` draw it 16px high ([readings](checks/input-line.txt), [probe](probes/input-line.mts.txt)). So the container grows by 3px below the middle that the sheet computes. `main` draws the same at 100%, and the 3px at 200% are the same error, enlarged. The value is whole. Material's line is 24px, and I know no page that sets one lower than its font's own.
+
+I read the recheck's boxes for both cases and didn't run them again.
+
+### proof-5: what the comment has to say
+
+The comment on the hidden lines in `field.styles.css` gives the reason why they aren't on the host's own pseudo-elements. It has to be true of the three elements that use the sheet: the host's `::before` and `::after` are the page's, except the `::after` of the select, which is its arrow. Only the comment changes.

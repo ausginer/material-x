@@ -80,3 +80,5 @@ Each mutation, in Chromium, failed at least one row of the two files:
 
 - No real phone was read, and no enlarged text in Firefox and WebKit, whose desktop builds don't do it.
 - A single-line field that is higher than its container height draws its value lower than its prefix, as at `1d0c92426`. It is #1357, and this unit leaves it.
+- In `mx-text-field`, the browser draws an input line of 16px 19px high. So the icons and the label at rest are 1.5px above the middle at 100%, as at `1d0c92426`, and 3px at 200%. Property 3 of #1347 excepts it.
+- A page's `::before` or `::after` that stays in the flow, in a field with a supporting text, makes the field 4px less high than at `1d0c92426`. Property 4 excepts it.
