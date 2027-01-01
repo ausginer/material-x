@@ -1,6 +1,6 @@
 # One swatch is an Astro component
 
-**Status: planned 2027-01-01 by the architect, on the owner's decision of that day, for #1265 and #1279, on `repo/site-own-elements-1`.** Nothing of it is implemented. The decision is [`repo:RD-285`](../decisions/RD-285.md), and this plan is for its properties 1 to 3 and 7. It replaces the [plan of `site-seeds`](site-own-elements-plan.md). No question is open for the owner.
+**Status: planned 2027-01-01 by the architect, on the owner's decision of that day, for #1265 and #1279, on `repo/site-own-elements-1`.** **Implemented** by #1342, as the [report](swatch-report.md) says. The decision is [`repo:RD-285`](../decisions/RD-285.md), and this plan is for its properties 1 to 3 and 7. It replaces the [plan of `site-seeds`](site-own-elements-plan.md). No question is open for the owner.
 
 ## What the unit delivers
 
