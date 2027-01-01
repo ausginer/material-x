@@ -5,6 +5,7 @@
 import { afterEach, describe, expect, it } from 'vitest';
 import { commands, page, server, userEvent } from 'vitest/browser';
 import {
+  clickCentre,
   expectedColor,
   nextFrame,
   paintedColor,
@@ -779,6 +780,27 @@ describe.skipIf(server.browser === 'webkit')(
         ]).toEqual([dialog, 'auto', unfocused]);
       },
     );
+
+    it('should keep the edge of the basic dialog that a press focused, which has no ring (#1195)', async () => {
+      await commands.emulateForcedColors(true);
+      const { dialog, headline } = await openDialog();
+      await clickCentre(headline!);
+      const style = getComputedStyle(dialog);
+
+      expect([
+        deepActiveElement(),
+        dialog.matches(':focus-visible'),
+        style.outlineStyle,
+        style.outlineWidth,
+        style.outlineColor,
+      ]).toEqual([
+        dialog,
+        false,
+        'solid',
+        '1px',
+        resolveComputed('color', 'CanvasText'),
+      ]);
+    });
 
     it('should draw a 1px CanvasText edge at the full-screen header’s block end while the content is scrolled', async () => {
       await commands.emulateForcedColors(true);

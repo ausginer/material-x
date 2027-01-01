@@ -209,10 +209,45 @@
       var(--_header-actions-trailing-space);
   }
 
+  /* The layer under the dialog's focus ring. */
   .content {
+    z-index: -1;
     grid-area: content;
     padding-inline: var(--_content-padding-inline);
   }
+
+  /* The box is the window, so the browser's focus ring is inside it. */
+  .host {
+    outline-offset: -3px;
+  }
+
+  .content:focus-visible {
+    outline: none;
+  }
+}
+
+/* The browser's focus ring of the full-screen content, which the dialog draws
+ * over it, because the slotted elements would cover one that the content draws
+ * inside its box. The rule names no layout: Firefox doesn't apply a change of a
+ * `:has()` that stands after a `:host()`. */
+.host:has(> .content:focus-visible)::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  grid-area: content;
+  outline: auto;
+  outline-color: -webkit-focus-ring-color;
+  outline-offset: -3px;
+  pointer-events: none;
+
+  /* The color that the browser's ring has in forced colors. */
+  @media (forced-colors: active) {
+    outline-color: Highlight;
+  }
+}
+
+:host(:not([layout='full-screen'])) .host::after {
+  content: none;
 }
 
 :host([layout='full-screen']:state(has-close)) .host {

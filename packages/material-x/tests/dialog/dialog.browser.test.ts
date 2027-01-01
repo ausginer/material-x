@@ -858,7 +858,7 @@ describe('mx-dialog role and name (D16)', () => {
     expect(roles).toEqual([null, 'alertdialog']);
   });
 
-  it('should describe an alert dialog by its content slot', async () => {
+  it('should describe an alert dialog by its content', async () => {
     const dialog = await createDialog();
     dialog.host.toggleAttribute('alert', true);
     await nextFrame();

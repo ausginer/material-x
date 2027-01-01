@@ -147,7 +147,10 @@
 /* Full-screen */
 
 :host(:not([layout='docked'])) {
+  /* The box is the window, so the browser's focus ring is inside it, and the
+   * results are in the layer under it. */
   .host {
+    outline-offset: -3px;
     border-radius: var(--_full-screen-container-shape-top-left)
       var(--_full-screen-container-shape-top-right)
       var(--_full-screen-container-shape-bottom-right)
@@ -169,6 +172,10 @@
     .host[open] {
       opacity: 0;
     }
+  }
+
+  .results {
+    z-index: -1;
   }
 
   .header {
