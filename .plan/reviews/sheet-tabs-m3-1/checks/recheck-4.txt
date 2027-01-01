@@ -1,0 +1,343 @@
+The fourth recheck of #1329 at b8696ed18, 2027-01-01, in Playwright's engines, one at a time.
+
+## The affected files, unmutated
+The five behavior and spec files of tests/tabs, the four of tests/bottom-sheet, axe.browser.test.ts
+and traits-baseline.browser.test.ts.
+chromium  10 files passed, 561 rows. axe.browser.test.ts: its beforeAll, which loads every
+          component, timed out at 30000ms. Alone, right after: 183 rows passed
+firefox   10 files passed, 1 skipped. 549 rows passed, 195 skipped
+webkit    10 files passed, 1 skipped. 505 rows passed, 239 skipped
+
+## verify on this head: run 53072525846, passes
+chromium       443 files, 19257 rows passed, 38 skipped, with tabs.visual and bottom-sheet.visual
+site-chromium  30 files, 1356 rows passed, with code-card.node.test.ts and components.node.test.ts
+
+## The merge
+git merge-tree --write-tree 0bb6dc87f 123f97c75  959642942ec774673841d27808b7c0b5268f9196
+git rev-parse ccc84b0b6^{tree}                   959642942ec774673841d27808b7c0b5268f9196
+
+## The images
+git diff 3829e5319 b8696ed18 of the two components' __screenshots__: empty.
+96 pictures in forced colors and 96 outside them (the test "states" of recheck-3.browser.test.ts.txt),
+with the bar's sheet of 88cc02b6b and of this head: the same hashes in Chromium and in Firefox.
+
+## The mutations
+The filter "forced colors" also took rows of tests/forced-colors, so a run has 272 rows: 35 are the
+tabs'. Every failure is in the tabs' 35.
+chromium | unmutated
+   Tests  272 passed | 96 skipped (368)
+chromium | T8 witness: contain: layout in place of position: relative
+     × should keep the place of a page's title on the tabs' baseline (repo:RD-291) 397ms
+     × should keep how far a page's own box scrolls to tabs wider than the bar (repo:RD-291) 309ms
+   Tests  2 failed | 270 passed | 96 skipped (368)
+chromium | position: relative and contain: layout (mine)
+     × should keep the place of a page's title on the tabs' baseline (repo:RD-291) 624ms
+     × should keep how far a page's own box scrolls to tabs wider than the bar (repo:RD-291) 290ms
+   Tests  2 failed | 270 passed | 96 skipped (368)
+chromium | no position on the bar (mine)
+     × should keep the bar's background and draw the divider across the bar, with no style (repo:RD-291) 1070ms
+     × should keep the bar's background and draw the divider across the bar, with a background on the part (repo:RD-291) 811ms
+     × should keep the bar's background and draw the divider across the bar, with a transparent background on the part (repo:RD-291) 812ms
+     × should keep the bar's background and draw the divider across the bar, with a system color on the part (repo:RD-291) 840ms
+     × should keep the bar's background and draw the divider across the bar, with no border on the part (repo:RD-291) 658ms
+     × should keep the bar's background and draw the divider across the bar, with the part out of forced colors (repo:RD-291) 658ms
+     × should keep the bar's background and draw the divider across the bar, with a transparent container on a system col… (repo:RD-291) 822ms
+     × should keep the bar's background and draw the divider across the bar, with the host out of forced colors (repo:RD-291) 726ms
+     × should keep the bar's background and draw the divider across the bar, with a scrollable bar and its padding (repo:RD-291) 770ms
+     × should keep the bar's background and draw the divider across the bar, with a scrollable bar right to left (repo:RD-291) 822ms
+     × should keep the bar's background and draw the divider across the bar, with a scrollable bar and the page's own box… (repo:RD-291) 813ms
+     × should draw the divider right below the indicator at every position, zoom 0.5, layout undefined (repo:RD-291) 2294ms
+     × should draw the divider right below the indicator at every position, zoom 0.5, layout scrollable (repo:RD-291) 2144ms
+     × should draw the divider right below the indicator at every position, zoom 0.9, layout undefined (repo:RD-291) 2168ms
+     × should draw the divider right below the indicator at every position, zoom 0.9, layout scrollable (repo:RD-291) 2104ms
+     × should draw the divider right below the indicator at every position, zoom 1.25, layout undefined (repo:RD-291) 2262ms
+     × should draw the divider right below the indicator at every position, zoom 1.25, layout scrollable (repo:RD-291) 2314ms
+   Tests  17 failed | 255 passed | 96 skipped (368)
+chromium | will-change: transform in place of position: relative (mine)
+   Tests  272 passed | 96 skipped (368)
+chromium | the image past the right end only
+     × should keep the bar's background and draw the divider across the bar, with a scrollable bar right to left (repo:RD-291) 683ms
+   Tests  1 failed | 271 passed | 96 skipped (368)
+chromium | the border without the size
+     × should draw the divider right below the indicator at every position, zoom 1.25, layout undefined (repo:RD-291) 2765ms
+     × should draw the divider right below the indicator at every position, zoom 1.25, layout scrollable (repo:RD-291) 2745ms
+   Tests  2 failed | 270 passed | 96 skipped (368)
+chromium | the size without the border
+     × should keep the bar's background and draw the divider across the bar, with a scrollable bar and its padding (repo:RD-291) 1261ms
+     × should keep the bar's background and draw the divider across the bar, with a scrollable bar right to left (repo:RD-291) 1035ms
+     × should keep the bar's background and draw the divider across the bar, with a scrollable bar and the page's own box… (repo:RD-291) 917ms
+     × should draw the divider right below the indicator at every position, zoom 0.5, layout scrollable (repo:RD-291) 2530ms
+     × should draw the divider right below the indicator at every position, zoom 0.9, layout scrollable (repo:RD-291) 2817ms
+   Tests  5 failed | 267 passed | 96 skipped (368)
+chromium | the box takes presses
+       × should click the tab above the divider, and none below the bar, variant undefined, layout undefined (repo:RD-291) 872ms
+       × should click the tab above the divider, and none below the bar, variant undefined, layout scrollable (repo:RD-291) 435ms
+       × should click the tab above the divider, and none below the bar, variant secondary, layout undefined (repo:RD-291) 388ms
+       × should click the tab above the divider, and none below the bar, variant secondary, layout scrollable (repo:RD-291) 382ms
+       × should click the tab above the divider, and none below the bar, variant undefined, layout undefined (repo:RD-291) 434ms
+       × should click the tab above the divider, and none below the bar, variant undefined, layout scrollable (repo:RD-291) 324ms
+       × should click the tab above the divider, and none below the bar, variant secondary, layout undefined (repo:RD-291) 371ms
+       × should click the tab above the divider, and none below the bar, variant secondary, layout scrollable (repo:RD-291) 294ms
+   Tests  8 failed | 264 passed | 96 skipped (368)
+firefox | unmutated
+   Tests  272 passed | 96 skipped (368)
+firefox | T8 witness: contain: layout in place of position: relative
+     × should keep the place of a page's title on the tabs' baseline (repo:RD-291) 1767ms
+     × should keep how far a page's own box scrolls to tabs wider than the bar (repo:RD-291) 665ms
+   Tests  2 failed | 270 passed | 96 skipped (368)
+firefox | position: relative and contain: layout (mine)
+     × should keep the place of a page's title on the tabs' baseline (repo:RD-291) 872ms
+     × should keep how far a page's own box scrolls to tabs wider than the bar (repo:RD-291) 377ms
+   Tests  2 failed | 270 passed | 96 skipped (368)
+firefox | no position on the bar (mine)
+     × should keep the bar's background and draw the divider across the bar, with no style (repo:RD-291) 682ms
+     × should keep the bar's background and draw the divider across the bar, with a background on the part (repo:RD-291) 602ms
+     × should keep the bar's background and draw the divider across the bar, with a transparent background on the part (repo:RD-291) 822ms
+     × should keep the bar's background and draw the divider across the bar, with a system color on the part (repo:RD-291) 753ms
+     × should keep the bar's background and draw the divider across the bar, with no border on the part (repo:RD-291) 866ms
+     × should keep the bar's background and draw the divider across the bar, with the part out of forced colors (repo:RD-291) 659ms
+     × should keep the bar's background and draw the divider across the bar, with a transparent container on a system col… (repo:RD-291) 914ms
+     × should keep the bar's background and draw the divider across the bar, with the host out of forced colors (repo:RD-291) 893ms
+     × should keep the bar's background and draw the divider across the bar, with a scrollable bar and its padding (repo:RD-291) 922ms
+     × should keep the bar's background and draw the divider across the bar, with a scrollable bar right to left (repo:RD-291) 1011ms
+     × should keep the bar's background and draw the divider across the bar, with a scrollable bar and the page's own box… (repo:RD-291) 1027ms
+     × should draw the divider right below the indicator at every position, zoom 0.5, layout undefined (repo:RD-291) 1914ms
+     × should draw the divider right below the indicator at every position, zoom 0.5, layout scrollable (repo:RD-291) 2496ms
+     × should draw the divider right below the indicator at every position, zoom 0.9, layout undefined (repo:RD-291) 2576ms
+     × should draw the divider right below the indicator at every position, zoom 0.9, layout scrollable (repo:RD-291) 1946ms
+     × should draw the divider right below the indicator at every position, zoom 1.25, layout undefined (repo:RD-291) 2402ms
+     × should draw the divider right below the indicator at every position, zoom 1.25, layout scrollable (repo:RD-291) 2562ms
+   Tests  17 failed | 255 passed | 96 skipped (368)
+firefox | will-change: transform in place of position: relative (mine)
+   Tests  272 passed | 96 skipped (368)
+firefox | the image past the right end only
+     × should keep the bar's background and draw the divider across the bar, with a scrollable bar right to left (repo:RD-291) 1465ms
+   Tests  1 failed | 271 passed | 96 skipped (368)
+firefox | the border without the size
+     × should draw the divider right below the indicator at every position, zoom 1.25, layout undefined (repo:RD-291) 1567ms
+     × should draw the divider right below the indicator at every position, zoom 1.25, layout scrollable (repo:RD-291) 1592ms
+   Tests  2 failed | 270 passed | 96 skipped (368)
+firefox | the size without the border
+     × should keep the bar's background and draw the divider across the bar, with a scrollable bar and its padding (repo:RD-291) 1490ms
+     × should keep the bar's background and draw the divider across the bar, with a scrollable bar right to left (repo:RD-291) 1320ms
+     × should keep the bar's background and draw the divider across the bar, with a scrollable bar and the page's own box… (repo:RD-291) 1128ms
+     × should draw the divider right below the indicator at every position, zoom 0.5, layout undefined (repo:RD-291) 2104ms
+     × should draw the divider right below the indicator at every position, zoom 0.5, layout scrollable (repo:RD-291) 1841ms
+     × should draw the divider right below the indicator at every position, zoom 0.9, layout undefined (repo:RD-291) 2012ms
+     × should draw the divider right below the indicator at every position, zoom 0.9, layout scrollable (repo:RD-291) 1599ms
+   Tests  7 failed | 265 passed | 96 skipped (368)
+firefox | the box takes presses
+       × should click the tab above the divider, and none below the bar, variant undefined, layout undefined (repo:RD-291) 606ms
+       × should click the tab above the divider, and none below the bar, variant undefined, layout scrollable (repo:RD-291) 550ms
+       × should click the tab above the divider, and none below the bar, variant secondary, layout undefined (repo:RD-291) 477ms
+       × should click the tab above the divider, and none below the bar, variant secondary, layout scrollable (repo:RD-291) 592ms
+       × should click the tab above the divider, and none below the bar, variant undefined, layout undefined (repo:RD-291) 498ms
+       × should click the tab above the divider, and none below the bar, variant undefined, layout scrollable (repo:RD-291) 668ms
+       × should click the tab above the divider, and none below the bar, variant secondary, layout undefined (repo:RD-291) 1155ms
+       × should click the tab above the divider, and none below the bar, variant secondary, layout scrollable (repo:RD-291) 1348ms
+   Tests  8 failed | 264 passed | 96 skipped (368)
+
+## The probes at this head
+"plain" and "forced": the reading outside forced colors and in them. "same": whether they are equal.
+"rows": the rows of the bar that are the line, from its top edge. 109 is the bottom of the positioned
+box around the tabs. "rtlzoom": how many rows the line has at ten positions.
+PROBE chromium absolute in a tab fixed {"same":true,"plain":[545,63,false],"forced":[545,63,false]}
+PROBE chromium absolute in a tab scrollable {"same":true,"plain":[605.40625,73,false],"forced":[605.40625,73,false]}
+PROBE chromium baseline link-tabs fixed baseline {"plain":{"row":51,"title":0,"tabs":3},"forced":{"row":51,"title":0,"tabs":3},"same":true}
+PROBE chromium baseline link-tabs fixed center {"plain":{"row":48,"title":12,"tabs":0},"forced":{"row":48,"title":12,"tabs":0},"same":true}
+PROBE chromium baseline link-tabs fixed last baseline {"plain":{"row":54,"title":30,"tabs":0},"forced":{"row":54,"title":30,"tabs":0},"same":true}
+PROBE chromium baseline link-tabs scrollable baseline {"plain":{"row":51,"title":0,"tabs":3},"forced":{"row":51,"title":0,"tabs":3},"same":true}
+PROBE chromium baseline link-tabs scrollable center {"plain":{"row":48,"title":12,"tabs":0},"forced":{"row":48,"title":12,"tabs":0},"same":true}
+PROBE chromium baseline link-tabs scrollable last baseline {"plain":{"row":54,"title":30,"tabs":0},"forced":{"row":54,"title":30,"tabs":0},"same":true}
+PROBE chromium baseline tabs fixed baseline {"plain":{"row":51,"title":0,"tabs":3},"forced":{"row":51,"title":0,"tabs":3},"same":true}
+PROBE chromium baseline tabs fixed center {"plain":{"row":48,"title":12,"tabs":0},"forced":{"row":48,"title":12,"tabs":0},"same":true}
+PROBE chromium baseline tabs fixed last baseline {"plain":{"row":54,"title":30,"tabs":0},"forced":{"row":54,"title":30,"tabs":0},"same":true}
+PROBE chromium baseline tabs scrollable baseline {"plain":{"row":51,"title":0,"tabs":3},"forced":{"row":51,"title":0,"tabs":3},"same":true}
+PROBE chromium baseline tabs scrollable center {"plain":{"row":48,"title":12,"tabs":0},"forced":{"row":48,"title":12,"tabs":0},"same":true}
+PROBE chromium baseline tabs scrollable last baseline {"plain":{"row":54,"title":30,"tabs":0},"forced":{"row":54,"title":30,"tabs":0},"same":true}
+PROBE chromium divider plain "none"
+PROBE chromium divider {"hidden":"true","display":"block","part":null,"focus":-1,"text":"","bar":"none"}
+PROBE chromium fixed in a tab fixed {"same":true,"plain":[400,5,true],"forced":[400,5,true]}
+PROBE chromium fixed in a tab scrollable {"same":true,"plain":[400,5,true],"forced":[400,5,true]}
+PROBE chromium focus link-tabs ltr {"same":true,"plain":[0,0,225,300],"forced":[0,0,225,300]}
+PROBE chromium focus link-tabs rtl {"same":true,"plain":[0,0,0,75],"forced":[0,0,0,75]}
+PROBE chromium focus tabs ltr {"same":true,"plain":[300,300,150,300],"forced":[300,300,150,300]}
+PROBE chromium focus tabs rtl {"same":true,"plain":[300,-300,0,150],"forced":[300,-300,0,150]}
+PROBE chromium inline inline-block fixed {"plain":{"row":51,"title":3,"tabs":3},"forced":{"row":51,"title":3,"tabs":3},"same":true}
+PROBE chromium inline inline-block scrollable {"plain":{"row":51,"title":3,"tabs":3},"forced":{"row":51,"title":3,"tabs":3},"same":true}
+PROBE chromium inline inline-flex fixed {"plain":{"row":51,"title":3,"tabs":3},"forced":{"row":51,"title":3,"tabs":3},"same":true}
+PROBE chromium inline inline-flex scrollable {"plain":{"row":51,"title":3,"tabs":3},"forced":{"row":51,"title":3,"tabs":3},"same":true}
+PROBE chromium inline inline-grid fixed {"plain":{"row":51,"title":3,"tabs":3},"forced":{"row":51,"title":3,"tabs":3},"same":true}
+PROBE chromium inline inline-grid scrollable {"plain":{"row":51,"title":3,"tabs":3},"forced":{"row":51,"title":3,"tabs":3},"same":true}
+PROBE chromium overflow none 120 {"plain":{"scroll":[4,0],"bar":[124,120],"last":120},"forced":{"scroll":[4,0],"bar":[124,120],"last":120},"same":true}
+PROBE chromium overflow none 300 {"plain":{"scroll":[0,0],"bar":[300,300],"last":300},"forced":{"scroll":[0,0],"bar":[300,300],"last":300},"same":true}
+PROBE chromium overflow none 60 {"plain":{"scroll":[12,0],"bar":[72,60],"last":60},"forced":{"scroll":[12,0],"bar":[72,60],"last":60},"same":true}
+PROBE chromium overflow tabs min 150px 120 {"plain":{"scroll":[480,0],"bar":[600,120],"last":600},"forced":{"scroll":[480,0],"bar":[600,120],"last":600},"same":true}
+PROBE chromium overflow tabs min 150px 300 {"plain":{"scroll":[300,0],"bar":[600,300],"last":600},"forced":{"scroll":[300,0],"bar":[600,300],"last":600},"same":true}
+PROBE chromium overflow tabs min 150px 60 {"plain":{"scroll":[540,0],"bar":[600,60],"last":600},"forced":{"scroll":[540,0],"bar":[600,60],"last":600},"same":true}
+PROBE chromium overflow visible scrollable 120 {"plain":{"scroll":[497,0],"bar":[617,120],"last":616.96875},"forced":{"scroll":[497,0],"bar":[617,120],"last":616.96875},"same":true}
+PROBE chromium overflow visible scrollable 300 {"plain":{"scroll":[317,0],"bar":[617,300],"last":616.96875},"forced":{"scroll":[317,0],"bar":[617,300],"last":616.96875},"same":true}
+PROBE chromium overflow visible scrollable 60 {"plain":{"scroll":[557,0],"bar":[617,60],"last":616.96875},"forced":{"scroll":[557,0],"bar":[617,60],"last":616.96875},"same":true}
+PROBE chromium overflow visible wrap scrollable 120 {"plain":{"scroll":[67,0],"bar":[187,120],"last":187.328125},"forced":{"scroll":[67,0],"bar":[187,120],"last":187.328125},"same":true}
+PROBE chromium overflow visible wrap scrollable 300 {"plain":{"scroll":[0,0],"bar":[300,300],"last":187.328125},"forced":{"scroll":[0,0],"bar":[300,300],"last":187.328125},"same":true}
+PROBE chromium overflow visible wrap scrollable 60 {"plain":{"scroll":[127,0],"bar":[187,60],"last":187.328125},"forced":{"scroll":[127,0],"bar":[187,60],"last":187.328125},"same":true}
+PROBE chromium part contain: none fixed {"rows":[47],"scroll":[0,0]}
+PROBE chromium part contain: none scrollable {"rows":[47],"scroll":[0,0]}
+PROBE chromium part none fixed {"rows":[47],"scroll":[0,0]}
+PROBE chromium part none scrollable {"rows":[47],"scroll":[0,0]}
+PROBE chromium part position: absolute; inset-inline: 0 fixed {"rows":[47],"scroll":[0,0]}
+PROBE chromium part position: absolute; inset-inline: 0 scrollable {"rows":[47],"scroll":[0,0]}
+PROBE chromium part position: relative fixed {"rows":[47],"scroll":[0,0]}
+PROBE chromium part position: relative scrollable {"rows":[47],"scroll":[0,0]}
+PROBE chromium part position: static fixed {"rows":[109],"scroll":[0,0]}
+PROBE chromium part position: static scrollable {"rows":[109],"scroll":[0,0]}
+PROBE chromium part position: sticky; inset-block-start: 0 fixed {"rows":[47],"scroll":[0,0]}
+PROBE chromium part position: sticky; inset-block-start: 0 scrollable {"rows":[47],"scroll":[0,0]}
+PROBE chromium part will-change: scroll-position fixed {"rows":[47],"scroll":[0,0]}
+PROBE chromium part will-change: scroll-position scrollable {"rows":[47],"scroll":[0,0]}
+PROBE chromium part z-index: 1 fixed {"rows":[47],"scroll":[0,0]}
+PROBE chromium part z-index: 1 scrollable {"rows":[47],"scroll":[0,0]}
+PROBE chromium reach mx-tabs::part(bar) { contain: none; position: relative } forced {"max":300,"focused":[300,300],"row":58,"heading":0,"tabs":10,"line":"0 0 0"}
+PROBE chromium reach mx-tabs::part(bar) { contain: none; position: relative } plain {"max":300,"focused":[300,300],"row":58,"heading":0,"tabs":10,"line":"197 200 186"}
+PROBE chromium reach mx-tabs::part(bar) { contain: none; will-change: transform } forced {"max":300,"focused":[300,300],"row":58,"heading":0,"tabs":10,"line":"0 0 0"}
+PROBE chromium reach mx-tabs::part(bar) { contain: none; will-change: transform } plain {"max":300,"focused":[300,300],"row":58,"heading":0,"tabs":10,"line":"197 200 186"}
+PROBE chromium reach sheet forced {"max":300,"focused":[300,300],"row":58,"heading":0,"tabs":10,"line":"0 0 0"}
+PROBE chromium reach sheet plain {"max":300,"focused":[300,300],"row":58,"heading":0,"tabs":10,"line":"197 200 186"}
+PROBE chromium rtlzoom 0.25 "1 1 1 1 1 1 1 1 1 1"
+PROBE chromium rtlzoom 0.4 "1 1 1 1 1 1 1 1 1 1"
+PROBE chromium rtlzoom 0.67 "1 1 1 1 1 1 1 1 1 1"
+PROBE chromium rtlzoom 0.8 "1 1 1 1 1 1 1 1 1 1"
+PROBE chromium rtlzoom 1 "1 1 1 1 1 1 1 1 1 1"
+PROBE chromium rtlzoom 1.1 "1 1 1 1 1 1 1 1 2 1"
+PROBE chromium rtlzoom 1.75 "2 2 2 1 1 1 2 2 2 2"
+PROBE firefox absolute in a tab fixed {"same":true,"plain":[545,63,false],"forced":[545,63,false]}
+PROBE firefox absolute in a tab scrollable {"same":true,"plain":[605.433349609375,73,false],"forced":[605.433349609375,73,false]}
+PROBE firefox baseline link-tabs fixed baseline {"plain":{"row":51.5,"title":0,"tabs":3.5},"forced":{"row":51.5,"title":0,"tabs":3.5},"same":true}
+PROBE firefox baseline link-tabs fixed center {"plain":{"row":48,"title":12,"tabs":0},"forced":{"row":48,"title":12,"tabs":0},"same":true}
+PROBE firefox baseline link-tabs fixed last baseline {"plain":{"row":53.5,"title":29.5,"tabs":0},"forced":{"row":53.5,"title":29.5,"tabs":0},"same":true}
+PROBE firefox baseline link-tabs scrollable baseline {"plain":{"row":51.5,"title":0,"tabs":3.5},"forced":{"row":51.5,"title":0,"tabs":3.5},"same":true}
+PROBE firefox baseline link-tabs scrollable center {"plain":{"row":48,"title":12,"tabs":0},"forced":{"row":48,"title":12,"tabs":0},"same":true}
+PROBE firefox baseline link-tabs scrollable last baseline {"plain":{"row":51.5,"title":0,"tabs":3.5},"forced":{"row":51.5,"title":0,"tabs":3.5},"same":true}
+PROBE firefox baseline tabs fixed baseline {"plain":{"row":51.5,"title":0,"tabs":3.5},"forced":{"row":51.5,"title":0,"tabs":3.5},"same":true}
+PROBE firefox baseline tabs fixed center {"plain":{"row":48,"title":12,"tabs":0},"forced":{"row":48,"title":12,"tabs":0},"same":true}
+PROBE firefox baseline tabs fixed last baseline {"plain":{"row":53.5,"title":29.5,"tabs":0},"forced":{"row":53.5,"title":29.5,"tabs":0},"same":true}
+PROBE firefox baseline tabs scrollable baseline {"plain":{"row":51.5,"title":0,"tabs":3.5},"forced":{"row":51.5,"title":0,"tabs":3.5},"same":true}
+PROBE firefox baseline tabs scrollable center {"plain":{"row":48,"title":12,"tabs":0},"forced":{"row":48,"title":12,"tabs":0},"same":true}
+PROBE firefox baseline tabs scrollable last baseline {"plain":{"row":51.5,"title":0,"tabs":3.5},"forced":{"row":51.5,"title":0,"tabs":3.5},"same":true}
+PROBE firefox fixed in a tab fixed {"same":true,"plain":[400,5,true],"forced":[400,5,true]}
+PROBE firefox fixed in a tab scrollable {"same":true,"plain":[400,5,true],"forced":[400,5,true]}
+PROBE firefox reach mx-tabs::part(bar) { contain: none; position: relative } forced {"max":300,"focused":[300,300],"row":58,"heading":0,"tabs":10,"line":"0 0 0"}
+PROBE firefox reach mx-tabs::part(bar) { contain: none; position: relative } plain {"max":300,"focused":[300,300],"row":58,"heading":0,"tabs":10,"line":"197 200 186"}
+PROBE firefox reach mx-tabs::part(bar) { contain: none; will-change: transform } forced {"max":300,"focused":[300,300],"row":58,"heading":0,"tabs":10,"line":"0 0 0"}
+PROBE firefox reach mx-tabs::part(bar) { contain: none; will-change: transform } plain {"max":300,"focused":[300,300],"row":58,"heading":0,"tabs":10,"line":"197 200 186"}
+PROBE firefox reach sheet forced {"max":300,"focused":[300,300],"row":58,"heading":0,"tabs":10,"line":"0 0 0"}
+PROBE firefox reach sheet plain {"max":300,"focused":[300,300],"row":58,"heading":0,"tabs":10,"line":"197 200 186"}
+PROBE firefox focus link-tabs ltr {"same":true,"plain":[0,0,225,300],"forced":[0,0,225,300]}
+PROBE firefox focus link-tabs rtl {"same":true,"plain":[0,0,0,75],"forced":[0,0,0,75]}
+PROBE firefox focus tabs ltr {"same":true,"plain":[300,300,150,300],"forced":[300,300,150,300]}
+PROBE firefox focus tabs rtl {"same":true,"plain":[300,-300,0,150],"forced":[300,-300,0,150]}
+PROBE firefox inline inline-block fixed {"plain":{"row":51.5,"title":1.5,"tabs":3.5},"forced":{"row":51.5,"title":1.5,"tabs":3.5},"same":true}
+PROBE firefox inline inline-block scrollable {"plain":{"row":51.5,"title":1.5,"tabs":3.5},"forced":{"row":51.5,"title":1.5,"tabs":3.5},"same":true}
+PROBE firefox inline inline-flex fixed {"plain":{"row":51.5,"title":1.5,"tabs":3.5},"forced":{"row":51.5,"title":1.5,"tabs":3.5},"same":true}
+PROBE firefox inline inline-flex scrollable {"plain":{"row":51.5,"title":1.5,"tabs":3.5},"forced":{"row":51.5,"title":1.5,"tabs":3.5},"same":true}
+PROBE firefox inline inline-grid fixed {"plain":{"row":51.5,"title":1.5,"tabs":3.5},"forced":{"row":51.5,"title":1.5,"tabs":3.5},"same":true}
+PROBE firefox inline inline-grid scrollable {"plain":{"row":51.5,"title":1.5,"tabs":3.5},"forced":{"row":51.5,"title":1.5,"tabs":3.5},"same":true}
+PROBE firefox overflow none 120 {"plain":{"scroll":[4,0],"bar":[124,120],"last":120},"forced":{"scroll":[4,0],"bar":[124,120],"last":120},"same":true}
+PROBE firefox overflow none 300 {"plain":{"scroll":[0,0],"bar":[300,300],"last":300},"forced":{"scroll":[0,0],"bar":[300,300],"last":300},"same":true}
+PROBE firefox overflow none 60 {"plain":{"scroll":[12,0],"bar":[72,60],"last":60},"forced":{"scroll":[12,0],"bar":[72,60],"last":60},"same":true}
+PROBE firefox overflow tabs min 150px 120 {"plain":{"scroll":[480,0],"bar":[600,120],"last":600},"forced":{"scroll":[480,0],"bar":[600,120],"last":600},"same":true}
+PROBE firefox overflow tabs min 150px 300 {"plain":{"scroll":[300,0],"bar":[600,300],"last":600},"forced":{"scroll":[300,0],"bar":[600,300],"last":600},"same":true}
+PROBE firefox overflow tabs min 150px 60 {"plain":{"scroll":[540,0],"bar":[600,60],"last":600},"forced":{"scroll":[540,0],"bar":[600,60],"last":600},"same":true}
+PROBE firefox overflow visible scrollable 120 {"plain":{"scroll":[497,0],"bar":[617,120],"last":617.0166778564453},"forced":{"scroll":[497,0],"bar":[617,120],"last":617.0166778564453},"same":true}
+PROBE firefox overflow visible scrollable 300 {"plain":{"scroll":[317,0],"bar":[617,300],"last":617.0166778564453},"forced":{"scroll":[317,0],"bar":[617,300],"last":617.0166778564453},"same":true}
+PROBE firefox overflow visible scrollable 60 {"plain":{"scroll":[557,0],"bar":[617,60],"last":617.0166778564453},"forced":{"scroll":[557,0],"bar":[617,60],"last":617.0166778564453},"same":true}
+PROBE firefox overflow visible wrap scrollable 120 {"plain":{"scroll":[67,0],"bar":[187,120],"last":187.31666564941406},"forced":{"scroll":[67,0],"bar":[187,120],"last":187.31666564941406},"same":true}
+PROBE firefox overflow visible wrap scrollable 300 {"plain":{"scroll":[0,0],"bar":[300,300],"last":187.31666564941406},"forced":{"scroll":[0,0],"bar":[300,300],"last":187.31666564941406},"same":true}
+PROBE firefox overflow visible wrap scrollable 60 {"plain":{"scroll":[127,0],"bar":[187,60],"last":187.31666564941406},"forced":{"scroll":[127,0],"bar":[187,60],"last":187.31666564941406},"same":true}
+PROBE firefox part contain: none fixed {"rows":[47],"scroll":[0,0]}
+PROBE firefox part contain: none scrollable {"rows":[47],"scroll":[0,0]}
+PROBE firefox part none fixed {"rows":[47],"scroll":[0,0]}
+PROBE firefox part none scrollable {"rows":[47],"scroll":[0,0]}
+PROBE firefox part position: absolute; inset-inline: 0 fixed {"rows":[47],"scroll":[0,0]}
+PROBE firefox part position: absolute; inset-inline: 0 scrollable {"rows":[47],"scroll":[0,0]}
+PROBE firefox part position: relative fixed {"rows":[47],"scroll":[0,0]}
+PROBE firefox part position: relative scrollable {"rows":[47],"scroll":[0,0]}
+PROBE firefox part position: static fixed {"rows":[109],"scroll":[0,0]}
+PROBE firefox part position: static scrollable {"rows":[109],"scroll":[0,0]}
+PROBE firefox part position: sticky; inset-block-start: 0 fixed {"rows":[47],"scroll":[0,0]}
+PROBE firefox part position: sticky; inset-block-start: 0 scrollable {"rows":[47],"scroll":[0,0]}
+PROBE firefox part will-change: scroll-position fixed {"rows":[47],"scroll":[0,0]}
+PROBE firefox part will-change: scroll-position scrollable {"rows":[47],"scroll":[0,0]}
+PROBE firefox part z-index: 1 fixed {"rows":[47],"scroll":[0,0]}
+PROBE firefox part z-index: 1 scrollable {"rows":[47],"scroll":[0,0]}
+PROBE firefox divider plain "none"
+PROBE firefox divider {"hidden":"true","display":"block","part":null,"focus":-1,"text":"","bar":"none"}
+PROBE firefox rtlzoom 0.25 "1 1 1 1 1 1 1 1 1 1"
+PROBE firefox rtlzoom 0.4 "1 1 1 1 1 1 1 1 1 1"
+PROBE firefox rtlzoom 0.67 "1 1 1 1 1 1 1 1 1 1"
+PROBE firefox rtlzoom 0.8 "1 1 1 1 1 1 1 1 1 1"
+PROBE firefox rtlzoom 1 "1 1 1 1 1 1 1 1 1 1"
+PROBE firefox rtlzoom 1.1 "1 1 1 1 1 1 1 2 1 1"
+PROBE firefox rtlzoom 1.75 "2 2 2 1 1 2 2 2 2 2"
+
+## The same probes with the sheet of 88cc02b6b, Chromium, only the readings that differ
+PROBE chromium baseline link-tabs fixed baseline {"plain":{"row":51,"title":0,"tabs":3},"forced":{"row":55,"title":31,"tabs":0},"same":false}
+PROBE chromium baseline link-tabs fixed last baseline {"plain":{"row":54,"title":30,"tabs":0},"forced":{"row":55,"title":31,"tabs":0},"same":false}
+PROBE chromium baseline link-tabs scrollable baseline {"plain":{"row":51,"title":0,"tabs":3},"forced":{"row":55,"title":31,"tabs":0},"same":false}
+PROBE chromium baseline link-tabs scrollable last baseline {"plain":{"row":54,"title":30,"tabs":0},"forced":{"row":55,"title":31,"tabs":0},"same":false}
+PROBE chromium baseline tabs fixed baseline {"plain":{"row":51,"title":0,"tabs":3},"forced":{"row":55,"title":31,"tabs":0},"same":false}
+PROBE chromium baseline tabs fixed last baseline {"plain":{"row":54,"title":30,"tabs":0},"forced":{"row":55,"title":31,"tabs":0},"same":false}
+PROBE chromium baseline tabs scrollable baseline {"plain":{"row":51,"title":0,"tabs":3},"forced":{"row":55,"title":31,"tabs":0},"same":false}
+PROBE chromium baseline tabs scrollable last baseline {"plain":{"row":54,"title":30,"tabs":0},"forced":{"row":55,"title":31,"tabs":0},"same":false}
+PROBE chromium fixed in a tab fixed {"same":false,"plain":[400,5,true],"forced":[454,59,true]}
+PROBE chromium fixed in a tab scrollable {"same":false,"plain":[400,5,true],"forced":[454,59,false]}
+PROBE chromium focus tabs ltr {"same":false,"plain":[300,300,150,300],"forced":[0,0,450,600]}
+PROBE chromium focus tabs rtl {"same":false,"plain":[300,-300,0,150],"forced":[0,0,-300,-150]}
+PROBE chromium inline inline-block fixed {"plain":{"row":51,"title":3,"tabs":3},"forced":{"row":55,"title":34,"tabs":0},"same":false}
+PROBE chromium inline inline-block scrollable {"plain":{"row":51,"title":3,"tabs":3},"forced":{"row":55,"title":34,"tabs":0},"same":false}
+PROBE chromium inline inline-flex fixed {"plain":{"row":51,"title":3,"tabs":3},"forced":{"row":55,"title":34,"tabs":0},"same":false}
+PROBE chromium inline inline-flex scrollable {"plain":{"row":51,"title":3,"tabs":3},"forced":{"row":55,"title":34,"tabs":0},"same":false}
+PROBE chromium inline inline-grid fixed {"plain":{"row":51,"title":3,"tabs":3},"forced":{"row":55,"title":34,"tabs":0},"same":false}
+PROBE chromium inline inline-grid scrollable {"plain":{"row":51,"title":3,"tabs":3},"forced":{"row":55,"title":34,"tabs":0},"same":false}
+PROBE chromium overflow none 120 {"plain":{"scroll":[4,0],"bar":[124,120],"last":120},"forced":{"scroll":[0,0],"bar":[124,120],"last":120},"same":false}
+PROBE chromium overflow none 60 {"plain":{"scroll":[12,0],"bar":[72,60],"last":60},"forced":{"scroll":[0,0],"bar":[72,60],"last":60},"same":false}
+PROBE chromium overflow tabs min 150px 120 {"plain":{"scroll":[480,0],"bar":[600,120],"last":600},"forced":{"scroll":[0,0],"bar":[600,120],"last":600},"same":false}
+PROBE chromium overflow tabs min 150px 300 {"plain":{"scroll":[300,0],"bar":[600,300],"last":600},"forced":{"scroll":[0,0],"bar":[600,300],"last":600},"same":false}
+PROBE chromium overflow tabs min 150px 60 {"plain":{"scroll":[540,0],"bar":[600,60],"last":600},"forced":{"scroll":[0,0],"bar":[600,60],"last":600},"same":false}
+PROBE chromium overflow visible scrollable 120 {"plain":{"scroll":[497,0],"bar":[617,120],"last":616.96875},"forced":{"scroll":[0,0],"bar":[617,120],"last":616.96875},"same":false}
+PROBE chromium overflow visible scrollable 300 {"plain":{"scroll":[317,0],"bar":[617,300],"last":616.96875},"forced":{"scroll":[0,0],"bar":[617,300],"last":616.96875},"same":false}
+PROBE chromium overflow visible scrollable 60 {"plain":{"scroll":[557,0],"bar":[617,60],"last":616.96875},"forced":{"scroll":[0,0],"bar":[617,60],"last":616.96875},"same":false}
+PROBE chromium overflow visible wrap scrollable 120 {"plain":{"scroll":[67,0],"bar":[187,120],"last":187.328125},"forced":{"scroll":[0,0],"bar":[187,120],"last":187.328125},"same":false}
+PROBE chromium overflow visible wrap scrollable 60 {"plain":{"scroll":[127,0],"bar":[187,60],"last":187.328125},"forced":{"scroll":[0,0],"bar":[187,60],"last":187.328125},"same":false}
+
+## The site's code card in a build of this head (recheck-3-card.ts.txt)
+chromium none light {"card":[216,597,660],"bar":[12,0,592,48],"tab":47,"preTop":48,"image":"none","color":"rgba(0, 0, 0, 0)","layout":"scrollable","divider":"none auto none","scroll":[0,0],"forced":false,"cardColor":"rgb(238, 239, 227)"}
+  pixels {"above":["0-29:238 239 227","30-30:85 110 54","31-149:76 102 43","150-150:85 110 54","151-659:238 239 227"],"line":["0-659:238 239 227"],"below":["0-659:255 255 255"]}
+  last pixel selects the last of 4 tabs: true
+chromium none dark {"card":[216,597,660],"bar":[12,0,592,48],"tab":47,"preTop":48,"image":"none","color":"rgba(0, 0, 0, 0)","layout":"scrollable","divider":"none auto none","scroll":[0,0],"forced":false,"cardColor":"rgb(30, 32, 26)"}
+  pixels {"above":["0-29:30 32 26","30-30:167 198 130","31-149:177 209 138","150-150:167 198 130","151-659:30 32 26"],"line":["0-659:30 32 26"],"below":["0-659:12 15 9"]}
+  last pixel selects the last of 4 tabs: true
+chromium active light {"card":[216,597,660],"bar":[12,0,592,48],"tab":47,"preTop":48,"image":"none","color":"rgba(255, 255, 255, 0)","layout":"scrollable","divider":"block 1px none","scroll":[0,0],"forced":true,"cardColor":"rgb(255, 255, 255)"}
+  pixels {"above":["0-29:255 255 255","30-30:15 15 15","31-149:0 0 0","150-150:15 15 15","151-659:255 255 255"],"line":["0-11:255 255 255","12-603:0 0 0","604-659:255 255 255"],"below":["0-659:255 255 255"]}
+  last pixel selects the last of 4 tabs: true
+chromium active dark {"card":[216,597,660],"bar":[12,0,592,48],"tab":47,"preTop":48,"image":"none","color":"rgba(0, 0, 0, 0)","layout":"scrollable","divider":"block 1px none","scroll":[0,0],"forced":true,"cardColor":"rgb(0, 0, 0)"}
+  pixels {"above":["0-29:0 0 0","30-30:240 240 240","31-149:255 255 255","150-150:240 240 240","151-659:0 0 0"],"line":["0-11:0 0 0","12-603:255 255 255","604-659:0 0 0"],"below":["0-659:0 0 0"]}
+  last pixel selects the last of 4 tabs: true
+firefox none light {"card":[216,597,660],"bar":[12,0,592,48],"tab":47,"preTop":48,"image":"none","color":"rgba(0, 0, 0, 0)","layout":"scrollable","divider":"none auto none","scroll":[0,0],"forced":false,"cardColor":"rgb(238, 239, 227)"}
+  pixels {"above":["0-29:238 239 227","30-30:91 114 60","31-149:76 102 43","150-150:91 114 60","151-659:238 239 227"],"line":["0-659:238 239 227"],"below":["0-659:255 255 255"]}
+  last pixel selects the last of 4 tabs: true
+firefox none dark {"card":[216,597,660],"bar":[12,0,592,48],"tab":47,"preTop":48,"image":"none","color":"rgba(0, 0, 0, 0)","layout":"scrollable","divider":"none auto none","scroll":[0,0],"forced":false,"cardColor":"rgb(30, 32, 26)"}
+  pixels {"above":["0-29:30 32 26","30-30:163 193 127","31-149:177 209 138","150-150:163 193 127","151-659:30 32 26"],"line":["0-659:30 32 26"],"below":["0-659:12 15 9"]}
+  last pixel selects the last of 4 tabs: true
+firefox active light {"card":[216,597,660],"bar":[12,0,592,48],"tab":47,"preTop":48,"image":"none","color":"rgba(0, 0, 0, 0)","layout":"scrollable","divider":"block 1px none","scroll":[0,0],"forced":true,"cardColor":"rgb(255, 255, 255)"}
+  pixels {"above":["0-29:255 255 255","30-30:23 23 23","31-149:0 0 0","150-150:23 23 23","151-659:255 255 255"],"line":["0-11:255 255 255","12-603:0 0 0","604-659:255 255 255"],"below":["0-659:255 255 255"]}
+  last pixel selects the last of 4 tabs: true
+firefox active dark {"card":[216,597,660],"bar":[12,0,592,48],"tab":47,"preTop":48,"image":"none","color":"rgba(0, 0, 0, 0)","layout":"scrollable","divider":"block 1px none","scroll":[0,0],"forced":true,"cardColor":"rgb(255, 255, 255)"}
+  pixels {"above":["0-29:255 255 255","30-30:23 23 23","31-149:0 0 0","150-150:23 23 23","151-659:255 255 255"],"line":["0-11:255 255 255","12-603:0 0 0","604-659:255 255 255"],"below":["0-659:255 255 255"]}
+  last pixel selects the last of 4 tabs: true
+webkit none light {"card":[216,597,660],"bar":[12,0,592,48],"tab":47,"preTop":48,"image":"none","color":"rgba(0, 0, 0, 0)","layout":"scrollable","divider":"none auto none","scroll":[0,0],"forced":false,"cardColor":"rgb(238, 239, 227)"}
+  pixels {"above":["0-29:238 239 227","30-30:85 110 54","31-149:76 102 43","150-150:85 110 54","151-659:238 239 227"],"line":["0-659:238 239 227"],"below":["0-659:255 255 255"]}
+  last pixel selects the last of 4 tabs: true
+webkit none dark {"card":[216,597,660],"bar":[12,0,592,48],"tab":47,"preTop":48,"image":"none","color":"rgba(0, 0, 0, 0)","layout":"scrollable","divider":"none auto none","scroll":[0,0],"forced":false,"cardColor":"rgb(30, 32, 26)"}
+  pixels {"above":["0-29:30 32 26","30-30:167 198 130","31-149:177 209 138","150-150:167 198 130","151-659:30 32 26"],"line":["0-659:30 32 26"],"below":["0-659:12 15 9"]}
+  last pixel selects the last of 4 tabs: true
