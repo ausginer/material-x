@@ -7,10 +7,14 @@ import { commands, page } from 'vitest/browser';
 import { nextFrame, settleAnimations, whenFontsReady } from '../browser.ts';
 import { focusFirst } from '../focus-indicator.ts';
 import navigationIconsFontUrl from '../support/fonts/navigation-icons.woff2?url';
-import { addBadge, createTabs } from './tabs.fixtures.ts';
+import { addBadge, barOf, createTabs } from './tabs.fixtures.ts';
 
 /** The family of `navigation-icons.woff2`. */
 const ICON_FAMILY = 'Navigation Icons';
+
+/** A `surface-container` other than the bar's default color. No style of the
+ * package declares the role, so the test gives the color itself. */
+const SURFACE_CONTAINER = 'rgb(225, 228, 213)';
 
 const ICONS = ['home', 'inbox', 'favorite', 'settings'];
 
@@ -152,11 +156,8 @@ describe('mx-tabs visual regression', () => {
       width: 480,
       panels: 4,
     });
-    tabs.style.setProperty(
-      '--md-tabs-container-color',
-      'var(--md-sys-color-surface-container)',
-    );
-    tabs.style.backgroundColor = 'var(--md-sys-color-surface-container)';
+    tabs.style.setProperty('--md-tabs-container-color', SURFACE_CONTAINER);
+    tabs.style.backgroundColor = SURFACE_CONTAINER;
     panels.forEach((panel, index) => {
       const code = document.createElement('pre');
       code.style.margin = '16px';
@@ -166,6 +167,10 @@ describe('mx-tabs visual regression', () => {
     frame(tabs);
     await settle(items);
 
+    // The image shows the color only if the declaration above is valid.
+    expect(getComputedStyle(barOf(tabs)).backgroundColor).toBe(
+      SURFACE_CONTAINER,
+    );
     await expect
       .element(page.getByTestId('frame'))
       .toMatchScreenshot('tabs-scrollable-panel.png');

@@ -1,0 +1,95 @@
+# chromium 158.0.8127.18
+871x361 en-US calendar: dialog 560x353 at 4; fits; actions in, end at 345; day 48.0x43.6, 31/31 days in
+871x361 en-US years: dialog 560x353 at 4; fits; actions in, end at 345; years 305 high, in
+871x361 en-US input: dialog 560x192 at 4; fits; actions in, end at 184; field in, ends at 68
+871x361 de calendar: dialog 560x353 at 4; fits; actions in, stacked, end at 345; day 48.0x43.6, 31/31 days in
+871x361 de years: dialog 560x353 at 4; fits; actions in, stacked, end at 345; years 305 high, in
+871x361 de input: dialog 560x272 at 4; fits; actions in, stacked, end at 264; field in, ends at 68
+871x361 fa calendar: dialog 560x353 at 4; fits; actions in, end at 345; day 48.0x43.6, 31/31 days in
+871x361 fa years: dialog 560x353 at 4; fits; actions in, end at 345; years 305 high, in
+871x361 fa input: dialog 560x192 at 4; fits; actions in, end at 184; field in, ends at 68
+865x303 en-US calendar: dialog 560x295 at 4; fits; actions in, end at 287; day 48.0x35.3, 31/31 days in
+865x303 en-US years: dialog 560x295 at 4; fits; actions in, end at 287; years 247 high, in
+865x303 en-US input: dialog 560x192 at 4; fits; actions in, end at 184; field in, ends at 68
+865x303 de calendar: dialog 560x295 at 4; fits; actions in, stacked, end at 287; day 48.0x35.3, 31/31 days in
+865x303 de years: dialog 560x295 at 4; fits; actions in, stacked, end at 287; years 247 high, in
+865x303 de input: dialog 560x272 at 4; fits; actions in, stacked, end at 264; field in, ends at 68
+865x303 fa calendar: dialog 560x295 at 4; fits; actions in, end at 287; day 48.0x35.3, 31/31 days in
+865x303 fa years: dialog 560x295 at 4; fits; actions in, end at 287; years 247 high, in
+865x303 fa input: dialog 560x192 at 4; fits; actions in, end at 184; field in, ends at 68
+640x293 en-US calendar: dialog 560x285 at 4; fits; actions in, end at 277; day 48.0x33.8, 31/31 days in
+640x293 en-US years: dialog 560x285 at 4; fits; actions in, end at 277; years 237 high, in
+640x293 en-US input: dialog 560x192 at 4; fits; actions in, end at 184; field in, ends at 68
+640x293 de calendar: dialog 560x285 at 4; fits; actions in, stacked, end at 277; day 48.0x33.8, 31/31 days in
+640x293 de years: dialog 560x285 at 4; fits; actions in, stacked, end at 277; years 237 high, in
+640x293 de input: dialog 560x272 at 4; fits; actions in, stacked, end at 264; field in, ends at 68
+640x293 fa calendar: dialog 560x285 at 4; fits; actions in, end at 277; day 48.0x33.8, 31/31 days in
+640x293 fa years: dialog 560x285 at 4; fits; actions in, end at 277; years 237 high, in
+640x293 fa input: dialog 560x192 at 4; fits; actions in, end at 184; field in, ends at 68
+568x320 en-US calendar: dialog 560x312 at 4; fits; actions in, end at 304; day 48.0x37.7, 31/31 days in
+568x320 en-US years: dialog 560x312 at 4; fits; actions in, end at 304; years 264 high, in
+568x320 en-US input: dialog 560x192 at 4; fits; actions in, end at 184; field in, ends at 68
+568x320 de calendar: dialog 560x312 at 4; fits; actions in, stacked, end at 304; day 48.0x37.7, 31/31 days in
+568x320 de years: dialog 560x312 at 4; fits; actions in, stacked, end at 304; years 264 high, in
+568x320 de input: dialog 560x272 at 4; fits; actions in, stacked, end at 264; field in, ends at 68
+568x320 fa calendar: dialog 560x312 at 4; fits; actions in, end at 304; day 48.0x37.7, 31/31 days in
+568x320 fa years: dialog 560x312 at 4; fits; actions in, end at 304; years 264 high, in
+568x320 fa input: dialog 560x192 at 4; fits; actions in, end at 184; field in, ends at 68
+560x280 en-US calendar: dialog 560x272 at 4; fits; actions in, end at 264; day 48.0x32.0, 31/31 days in
+560x280 en-US years: dialog 560x272 at 4; fits; actions in, end at 264; years 224 high, in
+560x280 en-US input: dialog 560x192 at 4; fits; actions in, end at 184; field in, ends at 68
+560x280 de calendar: dialog 560x272 at 4; fits; actions in, stacked, end at 264; day 48.0x32.0, 31/31 days in
+560x280 de years: dialog 560x272 at 4; fits; actions in, stacked, end at 264; years 224 high, in
+560x280 de input: dialog 560x272 at 4; fits; actions in, stacked, end at 264; field in, ends at 68
+560x280 fa calendar: dialog 560x272 at 4; fits; actions in, end at 264; day 48.0x32.0, 31/31 days in
+560x280 fa years: dialog 560x272 at 4; fits; actions in, end at 264; years 224 high, in
+560x280 fa input: dialog 560x192 at 4; fits; actions in, end at 184; field in, ends at 68
+375x553 en-US calendar: dialog 360x553 at 0; fits; actions in, end at 541; day 48.0x46.4, 31/31 days in
+375x553 en-US years: dialog 360x553 at 0; fits; actions in, end at 541; years 325 high, in
+375x553 en-US input: dialog 328x296 at 0; fits; actions in, end at 284; field in, ends at 184
+375x553 de calendar: dialog 360x553 at 0; fits; actions in, end at 541; headline CUT, 308x52 of 361x52; day 48.0x46.4, 31/31 days in
+375x553 de years: dialog 360x553 at 0; fits; actions in, end at 541; headline CUT, 308x52 of 361x52; years 325 high, in
+375x553 de input: dialog 328x312 at 0; fits; actions in, end at 300; headline CUT, 276x52 of 361x52; field in, ends at 184
+375x553 fa calendar: dialog 360x553 at 0; fits; actions in, end at 541; day 48.0x46.4, 31/31 days in
+375x553 fa years: dialog 360x553 at 0; fits; actions in, end at 541; years 325 high, in
+375x553 fa input: dialog 328x296 at 0; fits; actions in, end at 284; field in, ends at 184
+360x452 en-US calendar: dialog 360x452 at 0; fits; actions in, end at 440; day 48.0x32.0, 31/31 days in
+360x452 en-US years: dialog 360x452 at 0; fits; actions in, end at 440; years 224 high, in
+360x452 en-US input: dialog 328x296 at 0; fits; actions in, end at 284; field in, ends at 184
+360x452 de calendar: dialog 360x452 at 0; fits; actions in, end at 440; headline CUT, 308x52 of 361x52; day 48.0x32.0, 31/31 days in
+360x452 de years: dialog 360x452 at 0; fits; actions in, end at 440; headline CUT, 308x52 of 361x52; years 224 high, in
+360x452 de input: dialog 328x312 at 0; fits; actions in, end at 300; headline CUT, 276x52 of 361x52; field in, ends at 184
+360x452 fa calendar: dialog 360x452 at 0; fits; actions in, end at 440; day 48.0x32.0, 31/31 days in
+360x452 fa years: dialog 360x452 at 0; fits; actions in, end at 440; years 224 high, in
+360x452 fa input: dialog 328x296 at 0; fits; actions in, end at 284; field in, ends at 184
+412x780 en-US calendar: dialog 360x564 at 108; fits; actions in, end at 660; day 48.0x48.0, 31/31 days in
+412x780 en-US years: dialog 360x564 at 108; fits; actions in, end at 660; years 336 high, in
+412x780 en-US input: dialog 328x296 at 108; fits; actions in, end at 392; field in, ends at 292
+412x780 de calendar: dialog 360x564 at 108; fits; actions in, end at 660; headline CUT, 308x52 of 361x52; day 48.0x48.0, 31/31 days in
+412x780 de years: dialog 360x564 at 108; fits; actions in, end at 660; headline CUT, 308x52 of 361x52; years 336 high, in
+412x780 de input: dialog 328x312 at 108; fits; actions in, end at 408; headline CUT, 276x52 of 361x52; field in, ends at 292
+412x780 fa calendar: dialog 360x564 at 108; fits; actions in, end at 660; day 48.0x48.0, 31/31 days in
+412x780 fa years: dialog 360x564 at 108; fits; actions in, end at 660; years 336 high, in
+412x780 fa input: dialog 328x296 at 108; fits; actions in, end at 392; field in, ends at 292
+900x700 en-US calendar: dialog 360x564 at 68; fits; actions in, end at 620; day 48.0x48.0, 31/31 days in
+900x700 en-US years: dialog 360x564 at 68; fits; actions in, end at 620; years 336 high, in
+900x700 en-US input: dialog 328x296 at 68; fits; actions in, end at 352; field in, ends at 252
+900x700 de calendar: dialog 360x564 at 68; fits; actions in, end at 620; headline CUT, 308x52 of 361x52; day 48.0x48.0, 31/31 days in
+900x700 de years: dialog 360x564 at 68; fits; actions in, end at 620; headline CUT, 308x52 of 361x52; years 336 high, in
+900x700 de input: dialog 328x312 at 68; fits; actions in, end at 368; headline CUT, 276x52 of 361x52; field in, ends at 252
+900x700 fa calendar: dialog 360x564 at 68; fits; actions in, end at 620; day 48.0x48.0, 31/31 days in
+900x700 fa years: dialog 360x564 at 68; fits; actions in, end at 620; years 336 high, in
+900x700 fa input: dialog 328x296 at 68; fits; actions in, end at 352; field in, ends at 252
+docked, window 900x900, field at 100, en-US: 360x460 at 40, 156; inside the window, beside the field (56-312, 116-140)
+docked, window 900x900, field at 100, fa: 360x412 at 500, 156; inside the window, beside the field (588-844, 116-140)
+docked, window 900x900, field at 700, en-US: 360x460 at 40, 240; inside the window, beside the field (56-312, 716-740)
+docked, window 900x900, field at 700, fa: 360x412 at 500, 288; inside the window, beside the field (588-844, 716-740)
+docked, window 900x700, field at 320, en-US: 360x460 at 360, 118; inside the window, beside the field (56-312, 336-360)
+docked, window 900x700, field at 320, fa: 360x412 at 180, 142; inside the window, beside the field (588-844, 336-360)
+docked, window 900x480, field at 200, en-US: 360x460 at 360, 0; inside the window, beside the field (56-312, 216-240)
+docked, window 900x480, field at 200, fa: 360x412 at 180, 22; inside the window, beside the field (588-844, 216-240)
+docked, window 620x560, field at 200, en-US: 360x460 at 40, 100; inside the window, OVER the field (56-312, 216-240)
+docked, window 620x560, field at 200, fa: 360x412 at 220, 148; inside the window, OVER the field (308-564, 216-240)
+three-dates at 900x700, the third date: calendar at 336, 170, the field ends at 336
+system light: {"inherited":"rgb(26, 28, 22)","enabled":"rgb(26, 28, 22)","disabled":"color(srgb 0.101961 0.109804 0.0862745 / 0.38)"}
+system dark: {"inherited":"rgb(26, 28, 22)","enabled":"rgb(26, 28, 22)","disabled":"color(srgb 0.101961 0.109804 0.0862745 / 0.38)"}

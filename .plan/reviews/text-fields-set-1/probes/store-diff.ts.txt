@@ -1,0 +1,40 @@
+// The two stores through the head's reader, and the page's table against the head's.
+// usage: node store-diff.ts <base store clone> <head worktree>
+import { readFile, readdir } from 'node:fs/promises';
+import { createHash } from 'node:crypto';
+const [baseRoot, headRoot] = process.argv.slice(2);
+const { loadStore } = await import(headRoot + '/packages/tproc/src/store/Store.ts');
+const { toCSSValue } = await import(headRoot + '/packages/tproc/src/processToken.ts');
+const dir = (r: string) => new URL('file://' + r + '/packages/tproc/tokens/');
+const a = await loadStore(dir(baseRoot)), b = await loadStore(dir(headRoot));
+const ta = new Map([...a.tokens].map((t: any) => [t.tokenName, t])), tb = new Map([...b.tokens].map((t: any) => [t.tokenName, t]));
+console.log('tokens', ta.size, tb.size, 'sets', a.sets.length, b.sets.length);
+const added = [...tb.keys()].filter((k) => !ta.has(k)), removed = [...ta.keys()].filter((k) => !tb.has(k));
+const changed = [...ta.keys()].filter((k) => tb.has(k) && JSON.stringify(ta.get(k)) !== JSON.stringify(tb.get(k)));
+const selected = [...ta.keys()].filter((k) => tb.has(k) && JSON.stringify(a.select(ta.get(k))) !== JSON.stringify(b.select(tb.get(k))));
+console.log('added', added.length, 'all of the new set', added.every((k) => k.startsWith('md.comp.text-fields.')), 'removed', removed.length, 'records changed', changed.length, changed.slice(0, 5), 'selections changed', selected.length);
+console.log('tag groups equal', JSON.stringify(a.tagGroups) === JSON.stringify(b.tagGroups));
+for (const s of a.sets as any[]) {
+  const n: any = b.getSet(s.tokenSetName);
+  if (!n) { console.log('set missing', s.tokenSetName); continue; }
+  const { tokens: x, ...ra } = s, { tokens: y, ...rb } = n;
+  if (JSON.stringify(ra) !== JSON.stringify(rb)) console.log('set head differs', s.tokenSetName);
+  const nx = x.map((t: any) => t.tokenName), ny = y.map((t: any) => t.tokenName);
+  if (nx.join() !== ny.join()) console.log('order differs', s.tokenSetName, '\n  ', nx.map((v: string) => v.split('.').pop()).join(' '), '\n  ', ny.map((v: string) => v.split('.').pop()).join(' '));
+}
+console.log('set order without the new set equal', a.sets.map((s: any) => s.tokenSetName).join() === b.sets.map((s: any) => s.tokenSetName).filter((n: string) => n !== 'md.comp.text-fields').join());
+const manifest = JSON.parse(await readFile(new URL('manifest.json', dir(headRoot)), 'utf8'));
+const onDisk = (await readdir(new URL('sets/', dir(headRoot)))).map((f) => 'sets/' + f);
+let wrong = 0; for (const f of manifest.files) if (createHash('sha256').update(await readFile(new URL(f.path, dir(headRoot)))).digest('hex') !== f.sha256) wrong++;
+console.log('manifest files', manifest.files.length, 'wrong hashes', wrong, 'sets on disk not in the manifest', onDisk.filter((f) => !manifest.files.some((x: any) => x.path === f)).length);
+// The page.
+const set: any = b.getSet('md.comp.text-fields');
+console.log('set', set.displayName, set.tokens.length, 'deprecated', set.tokens.filter((t: any) => b.isTokenDeprecated(t)).length, 'without a selection', set.tokens.filter((t: any) => !b.select(t)).length);
+const page = await readFile(headRoot + '/m3-spec/pages/components/text-fields.md', 'utf8');
+const blocks = [...page.matchAll(/<!-- m3-spec:tokens (.*?) -->\n([\s\S]*?)<!-- \/m3-spec:tokens -->/g)];
+console.log('token blocks', blocks.length, blocks.map((m) => m[1]), 'Gap lines', page.split('\n').filter((l) => l.startsWith('Gap:')).length);
+const rows = blocks.flatMap((m) => [...m[2]!.matchAll(/^\| `([^`]+)` \| (.*) \|$/gm)].map((r) => [r[1]!, r[2]!]));
+const plain = (v: any): string => v == null ? 'no CSS value' : typeof v === 'object' ? Object.entries(v).map(([k, p]) => k + ': ' + plain(p)).join('; ') : String(v);
+const want = set.tokens.map((t: any) => [t.tokenName, plain(toCSSValue(b.select(t).value))]);
+console.log('rows', rows.length, 'names, values and order equal', JSON.stringify(rows) === JSON.stringify(want));
+for (const [n, v] of rows) console.log('  ', n, '|', v);

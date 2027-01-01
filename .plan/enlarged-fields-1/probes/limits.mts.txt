@@ -1,0 +1,88 @@
+// Low outlined fields, a page's own input line height, and a page's own ::before, ::after and row-gap: what do they do to the label, the value and the icon?
+// Bundles of the build before the repair and at 8920584b1 are <scratch>/before.js and after.js. Its second trial has the hidden lines as elements of the
+// shadow tree and gives the label the input's line height, by the minified name that the property has in that build.
+
+import { chromium } from '<repository>/node_modules/playwright/index.mjs';
+import { readFile } from 'node:fs/promises';
+const S='<scratch>';
+const font=(await readFile('<repository>/packages/material-x/tests/support/fonts/material-symbols-subset.ttf')).toString('base64');
+const rob=(await readFile('<repository>/node_modules/@fontsource/roboto/files/roboto-latin-400-normal.woff2')).toString('base64');
+const VAL='ÅÉlh';
+const L=(t='Ågjpqy')=>'<span slot="label" style="color:#f00">'+t+'</span>';
+const O='<mx-option value="ÅÉlh">ÅÉlh</mx-option><mx-option value="Text">Text</mx-option>';
+const T=['mx-text-field','mx-multiline-text-field','mx-select'];
+const f=(tag:string,o:string,st:string,v=VAL,inner='')=>'<'+tag+' '+o+' '+(v?'value="'+v+'"':'')+' style="inline-size:260px;'+st+'">'+L()+inner+(tag==='mx-select'?O:'')+'</'+tag+'>';
+const I='<mx-icon slot="lead">archive</mx-icon>';
+const cases:[string,string][]=[];
+for(const tag of T){for(const h of [56,52,48,44,40,36,32])cases.push([tag+' outlined '+h,f(tag,'outlined','--md-text-field-container-height:'+h+'px')]);
+ for(const o of ['','outlined'])for(const lh of [20,30,36])for(const v of [VAL,''])cases.push([tag+' '+(o||'filled')+' lh'+lh+(v?'':' rest'),f(tag,o,'--md-text-field-input-line-height:'+lh+'px',v)]);}
+for(const tag of T)for(const o of ['','outlined'])for(const [n,c] of [['none',''],['own before','pb'],['own after','pa'],['row-gap 8','rg']])cases.push(['PAGE '+tag+' '+(o||'filled')+' '+n,f(tag,o,'',VAL,I+'<span slot="support">Support</span>').replace('<'+tag,'<'+tag+' class="'+c+'"')]);
+const b=await chromium.launch();
+for(const [build,extra] of [['before',''],['after',''],['after','.label{line-height:var(LH)}']] as const){
+ const ctx=await b.newContext({viewport:{width:412,height:900},isMobile:true,hasTouch:true,reducedMotion:'reduce'});const p=await ctx.newPage();p.on('pageerror',e=>console.log('ERR',e.message));
+ await p.setContent('<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width"><style>@font-face{font-family:"Material Symbols Outlined";src:url(data:font/ttf;base64,'+font+')}@font-face{font-family:Roboto;src:url(data:font/woff2;base64,'+rob+')}:root{--md-ref-typeface-plain:Roboto;--md-ref-typeface-brand:Roboto}body{font-family:Roboto;margin:16px;background:#fff}.c{padding-block-start:24px;margin-block-end:12px;display:flow-root}.pb::before,.pa::after{content:"";position:absolute;inset:4px 4px auto auto;inline-size:10px;block-size:10px;background:#0f0}.rg{row-gap:8px}</style><style id=z></style><body>'+cases.map(c=>'<div class=c>'+c[1]+'</div>').join(''));
+ await p.addScriptTag({type:'module',content:await readFile(S+'/'+build+'.js','utf8')});
+ await p.evaluate(async()=>{await document.fonts.load('24px "Material Symbols Outlined"');await document.fonts.load('16px Roboto')});
+ await p.waitForTimeout(600);
+ await p.evaluate((x)=>{for(const h of document.querySelectorAll('mx-text-field,mx-multiline-text-field,mx-select') as any){const s=new CSSStyleSheet();const lh=h.style.getPropertyValue('--md-text-field-input-line-height')||'24px';s.replaceSync('.input{color:#00f !important}.notched-outline,.notched-outline *{border-color:transparent !important;background:none !important}.label{color:#f00!important}'+(x?x.replace('var(LH)',lh):''));h.shadowRoot.adoptedStyleSheets=[...h.shadowRoot.adoptedStyleSheets,s]}},extra);
+ for(const k of [100,130,200]){
+  await p.evaluate(k=>{document.querySelector('#z')!.textContent='html{-webkit-text-size-adjust:'+k+'%;text-size-adjust:'+k+'%}'},k);await p.waitForTimeout(500);
+  const boxes=await p.evaluate(()=>[...document.querySelectorAll('.c')].map((c:any)=>{const h=c.firstElementChild,r=h.shadowRoot,H=h.getBoundingClientRect();const y=(e:any)=>{if(!e)return null;const q=e.getBoundingClientRect();return [q.top-H.top,q.bottom-H.top].map(v=>Math.round(v*10)/10)};return {host:Math.round(H.height*10)/10,box:y(r.querySelector('.notched-outline')),label:y(r.querySelector('.label slot')),input:y(r.querySelector('.input')),icon:y(h.querySelector('mx-icon')),sup:y(h.querySelector('[slot=support]')),before:getComputedStyle(h,'::before').visibility,after:getComputedStyle(h,'::after').visibility}}));
+  console.log('\n## '+build+(extra?' + label line-height trial':'')+' '+k+'%');
+  for(let i=0;i<cases.length;i++){
+   const isPage=cases[i]![0].startsWith('PAGE');if(isPage&&(k!==100||extra))continue;if(extra&&!/ lh/.test(cases[i]![0]))continue;if(build==='before'&&!isPage&&k!==100)continue;
+   const png=(await p.locator('.c').nth(i).screenshot()).toString('base64');
+   const ink=await p.evaluate(async(s)=>{const im=new Image();im.src='data:image/png;base64,'+s;await im.decode();const c=document.createElement('canvas');c.width=im.width;c.height=im.height;const g=c.getContext('2d')!;g.drawImage(im,0,0);const d=g.getImageData(0,0,c.width,c.height).data;const R:number[]=[],B:number[]=[],G:number[]=[];for(let y=0;y<c.height;y++){let r=0,b=0,gg=0;for(let x=0;x<c.width;x++){const j=(y*c.width+x)*4;const [a,e,f]=[d[j]!,d[j+1]!,d[j+2]!];if(a>200&&e<140&&f<140)r++;if(f>200&&a<140&&e<140)b++;if(e>200&&a<60&&f<60)gg++}if(r)R.push(y-24);if(b)B.push(y-24);if(gg)G.push(y-24)}return {red:[R[0],R.at(-1)],blue:[B[0],B.at(-1)],green:G.length}},png);
+   const x=boxes[i]!;const over=x.label&&x.input?Math.round((x.label[1]!-x.input[0]!)*10)/10:0;
+   console.log(cases[i]![0].padEnd(52),'box',x.box!.join('..'),'label',x.label!.join('..'),'value',x.input!.join('..'),'lines overlap',over,'| ink label',ink.red.join('..'),'value',ink.blue.join('..'),'GAP',(ink.blue[0]??0)-(ink.red[1]??0)-1,isPage?'icon '+x.icon+' sup '+x.sup+' host '+x.host+' own box px '+ink.green+' vis '+x.before+'/'+x.after:'');
+   if(isPage&&build==='after'||/outlined 40$/.test(cases[i]![0])&&k===200)await p.locator('.c').nth(i).screenshot({path:S+'/'+build+k+'-'+cases[i]![0].replaceAll(' ','_')+'.png'});
+  }}
+ await ctx.close();}
+await b.close();
+
+// ===== The same with the trial =====
+
+import { chromium } from '<repository>/node_modules/playwright/index.mjs';
+import { readFile } from 'node:fs/promises';
+const S='<scratch>';
+const font=(await readFile('<repository>/packages/material-x/tests/support/fonts/material-symbols-subset.ttf')).toString('base64');
+const rob=(await readFile('<repository>/node_modules/@fontsource/roboto/files/roboto-latin-400-normal.woff2')).toString('base64');
+const VAL='ÅÉlh';
+const L=(t='Ågjpqy')=>'<span slot="label" style="color:#f00">'+t+'</span>';
+const O='<mx-option value="ÅÉlh">ÅÉlh</mx-option><mx-option value="Text">Text</mx-option>';
+const T=['mx-text-field','mx-multiline-text-field','mx-select'];
+const f=(tag:string,o:string,st:string,v=VAL,inner='')=>'<'+tag+' '+o+' '+(v?'value="'+v+'"':'')+' style="inline-size:260px;'+st+'">'+L()+inner+(tag==='mx-select'?O:'')+'</'+tag+'>';
+const I='<mx-icon slot="lead">archive</mx-icon>';
+const cases:[string,string][]=[];
+for(const tag of T){for(const h of [40])cases.push([tag+' outlined '+h,f(tag,'outlined','--md-text-field-container-height:'+h+'px')]);
+ for(const o of ['','outlined'])for(const lh of [20,21,30,36])for(const v of [VAL,''])cases.push([tag+' '+(o||'filled')+' lh'+lh+(v?'':' rest'),f(tag,o,'--md-text-field-input-line-height:'+lh+'px',v)]);}
+for(const tag of T)for(const o of ['','outlined'])for(const [n,c] of [['none',''],['own before','pb'],['own after','pa'],['row-gap 8','rg']])cases.push(['PAGE '+tag+' '+(o||'filled')+' '+n,f(tag,o,'',VAL,I+'<span slot="support">Support</span>').replace('<'+tag,'<'+tag+' class="'+c+'"')]);
+const b=await chromium.launch();
+for(const [build,extra] of [['after',''],['after',':host{--mx-ee:var(LH) !important}']] as const){
+ const ctx=await b.newContext({viewport:{width:412,height:900},isMobile:true,hasTouch:true,reducedMotion:'reduce'});const p=await ctx.newPage();p.on('console',m=>console.log('LOG',m.text()));p.on('pageerror',e=>console.log('ERR',e.message));
+ await p.setContent('<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width"><style>@font-face{font-family:"Material Symbols Outlined";src:url(data:font/ttf;base64,'+font+')}@font-face{font-family:Roboto;src:url(data:font/woff2;base64,'+rob+')}:root{--md-ref-typeface-plain:Roboto;--md-ref-typeface-brand:Roboto}body{font-family:Roboto;margin:16px;background:#fff}.c{padding-block-start:24px;margin-block-end:12px;display:flow-root}.pb::before,.pa::after{content:"";position:absolute;inset:4px 4px auto auto;inline-size:10px;block-size:10px;background:#0f0}.rg{row-gap:8px}</style><style id=z></style><body>'+cases.map(c=>'<div class=c>'+c[1]+'</div>').join(''));
+ await p.addScriptTag({type:'module',content:await readFile(S+'/'+build+'.js','utf8')});
+ await p.evaluate(async()=>{await document.fonts.load('24px "Material Symbols Outlined"');await document.fonts.load('16px Roboto')});
+ await p.waitForTimeout(600);
+ await p.evaluate((x)=>{for(const h of document.querySelectorAll('mx-text-field,mx-multiline-text-field,mx-select') as any){const s=new CSSStyleSheet();const lh=h.style.getPropertyValue('--md-text-field-input-line-height')||'24px';s.replaceSync('.input{color:#00f !important}.notched-outline,.notched-outline *{border-color:transparent !important;background:none !important}.label{color:#f00!important}'+(x?x.replace('var(LH)',lh):''));h.shadowRoot.adoptedStyleSheets=[...h.shadowRoot.adoptedStyleSheets,s]}},extra);
+ if(extra)await p.evaluate(()=>{for(const h of document.querySelectorAll('mx-text-field,mx-multiline-text-field,mx-select') as any){const r=h.shadowRoot;const cs0=getComputedStyle(h,'::before'),cs1=getComputedStyle(h,'::after');
+  let bandRule='',midRule='';const walk=(rules:any)=>{for(const x of rules){if(x.selectorText?.includes('has-slotted')&&/::?before$/.test(x.selectorText)&&/grid-area/.test(x.cssText)&&x.selectorText.startsWith(':host'))bandRule=x.selectorText.replace(/::?before$/,'')+' .band{'+x.style.cssText+'}';if(/^:host::?after$/.test(x.selectorText??'')&&x.style.visibility==='hidden')midRule=':host .mid{'+x.style.cssText+'}'}};for(const s of r.adoptedStyleSheets)walk(s.cssRules);
+  for(const c of ['band','mid']){const d=document.createElement('div');d.className=c;d.textContent=' ';r.prepend(d)}
+  const s=new CSSStyleSheet();s.replaceSync(bandRule+midRule+'.mid:not(:host *){}'+(midRule?'':'.mid{display:none}'));(h as any).__r=[bandRule,midRule];r.adoptedStyleSheets=[...r.adoptedStyleSheets,s];
+  const t=document.createElement('style');}
+  const off=document.createElement('style');off.id='off';off.textContent='mx-text-field:not(.pb)::before,mx-multiline-text-field:not(.pb)::before,mx-select:not(.pb)::before,mx-text-field:not(.pa)::after,mx-multiline-text-field:not(.pa)::after{content:none}.pb::before,.pa::after{visibility:visible}';document.head.append(off);
+  console.log(JSON.stringify((document.querySelector('mx-text-field') as any).__r))});
+ for(const k of [100,130,200]){
+  await p.evaluate(k=>{document.querySelector('#z')!.textContent='html{-webkit-text-size-adjust:'+k+'%;text-size-adjust:'+k+'%}'},k);await p.waitForTimeout(500);
+  const boxes=await p.evaluate(()=>[...document.querySelectorAll('.c')].map((c:any)=>{const h=c.firstElementChild,r=h.shadowRoot,H=h.getBoundingClientRect();const y=(e:any)=>{if(!e)return null;const q=e.getBoundingClientRect();return [q.top-H.top,q.bottom-H.top].map(v=>Math.round(v*10)/10)};return {host:Math.round(H.height*10)/10,box:y(r.querySelector('.notched-outline')),label:y(r.querySelector('.label slot')),input:y(r.querySelector('.input')),icon:y(h.querySelector('mx-icon')),sup:y(h.querySelector('[slot=support]')),before:getComputedStyle(h,'::before').visibility,after:getComputedStyle(h,'::after').visibility}}));
+  console.log('\n## '+build+(extra?' + label line-height trial':'')+' '+k+'%');
+  for(let i=0;i<cases.length;i++){
+   const isPage=cases[i]![0].startsWith('PAGE');if(!isPage&&!/ lh/.test(cases[i]![0]))continue;if(build==='before'&&!isPage&&k!==100)continue;
+   const png=(await p.locator('.c').nth(i).screenshot()).toString('base64');
+   const ink=await p.evaluate(async(s)=>{const im=new Image();im.src='data:image/png;base64,'+s;await im.decode();const c=document.createElement('canvas');c.width=im.width;c.height=im.height;const g=c.getContext('2d')!;g.drawImage(im,0,0);const d=g.getImageData(0,0,c.width,c.height).data;const R:number[]=[],B:number[]=[],G:number[]=[];for(let y=0;y<c.height;y++){let r=0,b=0,gg=0;for(let x=0;x<c.width;x++){const j=(y*c.width+x)*4;const [a,e,f]=[d[j]!,d[j+1]!,d[j+2]!];if(a>200&&e<140&&f<140)r++;if(f>200&&a<140&&e<140)b++;if(e>200&&a<60&&f<60)gg++}if(r)R.push(y-24);if(b)B.push(y-24);if(gg)G.push(y-24)}return {red:[R[0],R.at(-1)],blue:[B[0],B.at(-1)],green:G.length}},png);
+   const x=boxes[i]!;const over=x.label&&x.input?Math.round((x.label[1]!-x.input[0]!)*10)/10:0;
+   console.log(cases[i]![0].padEnd(52),'box',x.box!.join('..'),'label',x.label!.join('..'),'value',x.input!.join('..'),'lines overlap',over,'| ink label',ink.red.join('..'),'value',ink.blue.join('..'),'GAP',(ink.blue[0]??0)-(ink.red[1]??0)-1,isPage?'icon '+x.icon+' sup '+x.sup+' host '+x.host+' own box px '+ink.green+' vis '+x.before+'/'+x.after:'');
+   
+  }}
+ await ctx.close();}
+await b.close();

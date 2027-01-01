@@ -1,0 +1,131 @@
+# second-notch.ts, going-on.ts, step-in-own-way.ts, way-back-control.ts and firefox-finger.ts, on the final build of the repairs after the feature proof, 2026-12-28
+
+## second-notch.ts, without its "own scrolls" lines
+
+chromium 158.0.8127.18
+chromium | 350ms apart | rests at 6 6 6 6 6 6 6 6 rows
+chromium | 440ms apart | rests at 6 6 6 6 6 6 6 6 rows
+chromium | 450ms apart | rests at 6 6 6 6 6 6 6 6 rows
+chromium | 460ms apart | rests at 6 6 6 6 6 6 6 6 rows
+
+firefox 159.0
+firefox | 350ms apart | rests at 6 6 6 6 6 6 6 6 rows
+firefox | 440ms apart | rests at 6 6 6 6 6 6 6 6 rows
+firefox | 450ms apart | rests at 6 6 6 6 6 6 6 6 rows
+firefox | 460ms apart | rests at 6 6 6 6 6 6 6 6 rows
+
+webkit 27.2
+webkit | 350ms apart | rests at 4 with 2 change 4 with 2 change 4 with 2 change 4 with 2 change 4 with 2 change 4 with 2 change 4 with 2 change 4 with 2 change rows
+webkit | 440ms apart | rests at 4 with 2 change 4 with 2 change 4 with 2 change 4 with 2 change 4 with 2 change 4 with 2 change 4 with 2 change 4 with 2 change rows
+webkit | 450ms apart | rests at 4 with 2 change 4 with 2 change 4 with 2 change 4 with 2 change 4 with 2 change 4 with 2 change 4 with 2 change 4 with 2 change rows
+webkit | 460ms apart | rests at 4 with 2 change 4 with 2 change 4 with 2 change 4 with 2 change 4 with 2 change 4 with 2 change 4 with 2 change 4 with 2 change rows
+
+## going-on.ts
+
+chromium 158.0.8127.18
+chromium | jump | 1 notches 0ms apart | asked 2.3 rows | went (pause, changes): 3 (244ms, 1)
+chromium | jump | 40 notches 65ms apart | asked 92.3 rows | went (pause, changes): 93 (250ms, 1)
+chromium | jump | 20 notches 100ms apart | asked 46.2 rows | went (pause, changes): 47 (246ms, 1)
+chromium | jump | 20 notches 165ms apart | asked 46.2 rows | went (pause, changes): 47 (247ms, 1)
+chromium | jump | 12 notches 500ms apart | asked 27.7 rows | went (pause, changes): 36 (244ms, 1)
+chromium | jump | 54 notches 16ms apart | asked 26.9 rows | went (pause, changes): 27 (249ms, 1)
+chromium | glide | 1 notches 0ms apart | asked 2.3 rows | went (pause, changes): 3 (28ms, 1) 3 (31ms, 1) 3 (33ms, 1) 3 (34ms, 1)
+chromium | glide | 8 notches 40ms apart | asked 18.5 rows | went (pause, changes): 19 (34ms, 1) 19 (32ms, 1) 19 (33ms, 1) 19 (32ms, 1) 19 (33ms, 1) 19 (32ms, 1) 19 (31ms, 1) 19 (32ms, 1)
+chromium | glide | 20 notches 165ms apart | asked 46.2 rows | went (pause, changes): 47 (34ms, 1) 47 (38ms, 1) 47 (32ms, 1)
+chromium | glide | 2 notches 250ms apart | asked 4.6 rows | went (pause, changes): 6 (50ms, 1) 6 (50ms, 1) 6 (55ms, 1) 6 (52ms, 1) 6 (49ms, 1) 6 (52ms, 1)
+chromium | glide | 2 notches 350ms apart | asked 4.6 rows | went (pause, changes): 6 (31ms, 1) 6 (34ms, 1) 6 (33ms, 1) 6 (29ms, 1)
+chromium | glide | 2 notches 440ms apart | asked 4.6 rows | went (pause, changes): 6 (31ms, 1) 6 (34ms, 1) 6 (32ms, 1) 6 (33ms, 1) 6 (32ms, 1) 6 (34ms, 1)
+chromium | glide | 12 notches 500ms apart | asked 27.7 rows | went (pause, changes): 36 (32ms, 12)
+
+firefox 159.0
+firefox | jump | 1 notches 0ms apart | asked 2.3 rows | went (pause, changes): 3 (245ms, 1)
+firefox | jump | 40 notches 65ms apart | asked 92.3 rows | went (pause, changes): 93 (232ms, 1)
+firefox | jump | 20 notches 100ms apart | asked 46.2 rows | went (pause, changes): 47 (231ms, 1)
+firefox | jump | 20 notches 165ms apart | asked 46.2 rows | went (pause, changes): 47 (244ms, 1)
+firefox | jump | 12 notches 500ms apart | asked 27.7 rows | went (pause, changes): 36 (244ms, 1)
+firefox | jump | 54 notches 16ms apart | asked 26.9 rows | went (pause, changes): 27 (237ms, 1)
+firefox | glide | 1 notches 0ms apart | asked 2.4 rows | went (pause, changes): 3 (37ms, 1) 3 (35ms, 1) 3 (36ms, 1) 3 (35ms, 1)
+firefox | glide | 8 notches 40ms apart | asked 19.4 rows | went (pause, changes): 20 (35ms, 1) 20 (35ms, 1) 20 (40ms, 1) 20 (36ms, 1) 20 (36ms, 1) 20 (36ms, 1) 20 (35ms, 1) 20 (35ms, 1)
+firefox | glide | 20 notches 165ms apart | asked 48.5 rows | went (pause, changes): 49 (35ms, 1) 49 (39ms, 1) 49 (39ms, 1)
+firefox | glide | 2 notches 250ms apart | asked 4.8 rows | went (pause, changes): 6 (38ms, 1) 6 (37ms, 1) 6 (36ms, 1) 6 (38ms, 1) 6 (35ms, 1) 6 (35ms, 1)
+firefox | glide | 2 notches 350ms apart | asked 4.8 rows | went (pause, changes): 6 (39ms, 1) 6 (40ms, 1) 6 (36ms, 1) 6 (36ms, 1)
+firefox | glide | 2 notches 440ms apart | asked 4.8 rows | went (pause, changes): 6 (36ms, 1) 6 (51ms, 1) 6 (35ms, 1) 6 (35ms, 1) 6 (36ms, 1) 6 (36ms, 1)
+firefox | glide | 12 notches 500ms apart | asked 29.1 rows | went (pause, changes): 36 (37ms, 1)
+
+webkit 27.2
+webkit | jump | 1 notches 0ms apart | asked 2.3 rows | went (pause, changes): 3 (19ms, 1)
+webkit | jump | 40 notches 65ms apart | asked 92.3 rows | went (pause, changes): 93 (18ms, 1)
+webkit | jump | 20 notches 100ms apart | asked 46.2 rows | went (pause, changes): 47 (19ms, 1)
+webkit | jump | 20 notches 165ms apart | asked 46.2 rows | went (pause, changes): 60 (19ms, 1)
+webkit | jump | 12 notches 500ms apart | asked 27.7 rows | went (pause, changes): 36 (17ms, 12)
+webkit | jump | 54 notches 16ms apart | asked 26.9 rows | went (pause, changes): 27 (210ms, 1)
+webkit | glide | 1 notches 0ms apart | asked 1.2 rows | went (pause, changes): 2 (21ms, 1) 2 (24ms, 1) 2 (19ms, 1) 2 (20ms, 1)
+webkit | glide | 8 notches 40ms apart | asked 9.5 rows | went (pause, changes): 10 (22ms, 1) 10 (19ms, 1) 10 (20ms, 1) 10 (26ms, 1) 10 (19ms, 1) 10 (19ms, 1) 10 (18ms, 1) 10 (18ms, 1)
+webkit | glide | 20 notches 165ms apart | asked 23.8 rows | went (pause, changes): 40 (19ms, 1) 40 (18ms, 1) 40 (21ms, 1)
+webkit | glide | 2 notches 250ms apart | asked 2.4 rows | went (pause, changes): 4 (19ms, 1) 4 (20ms, 1) 4 (20ms, 1) 4 (18ms, 1) 4 (19ms, 1) 4 (18ms, 1)
+webkit | glide | 2 notches 350ms apart | asked 2.4 rows | went (pause, changes): 4 (20ms, 2) 4 (65ms, 2) 4 (19ms, 2) 4 (17ms, 2)
+webkit | glide | 2 notches 440ms apart | asked 2.4 rows | went (pause, changes): 4 (21ms, 2) 4 (19ms, 2) 4 (20ms, 2) 4 (17ms, 2) 4 (18ms, 2) 4 (19ms, 2)
+webkit | glide | 12 notches 500ms apart | asked 14.3 rows | went (pause, changes): 24 (22ms, 12)
+
+## step-in-own-way.ts field chromium 6137 10 headless series
+
+chromium | field | 20 x 120px, 165ms apart | went back in 0 of 10, at once by at most 0px | rows (own ways, px back in all): 47.0 (2, 0) 47.0 (1, 0) 47.0 (1, 0) 47.0 (1, 0) 47.0 (1, 0) 47.0 (1, 0) 47.0 (1, 0) 47.0 (1, 0) 47.0 (1, 0) 47.0 (1, 0)
+chromium | field | 20 x 120px, 180ms apart | went back in 0 of 10, at once by at most 0px | rows (own ways, px back in all): 47.0 (1, 0) 47.0 (1, 0) 47.0 (1, 0) 48.0 (3, 0) 47.0 (1, 0) 47.0 (1, 0) 47.0 (1, 0) 47.0 (1, 0) 50.0 (9, 0) 48.0 (3, 0)
+chromium | field | 20 x 120px, 190ms apart | went back in 0 of 10, at once by at most 0px | rows (own ways, px back in all): 47.0 (2, 0) 47.0 (1, 0) 47.0 (1, 0) 48.0 (3, 0) 47.0 (2, 0) 49.0 (5, 0) 50.0 (8, 0) 55.0 (14, 0) 51.0 (10, 0) 58.0 (18, 0)
+chromium | field | 20 x 120px, 200ms apart | went back in 0 of 10, at once by at most 0px | rows (own ways, px back in all): 60.0 (20, 0) 60.0 (20, 0) 60.0 (20, 0) 60.0 (20, 0) 60.0 (20, 0) 60.0 (20, 0) 60.0 (20, 0) 60.0 (20, 0) 60.0 (20, 0) 60.0 (20, 0)
+
+## way-back-control.ts field 20x165x80,1x0x200, a real X server's wheel, shortened to the counts
+
+chromium | field | 20 notches 165ms apart | 80 series | back in 0 | paused above 100ms in 0
+chromium | field | 1 notches 0ms apart | 200 series | back in 0 | paused above 100ms in 0
+
+## firefox-finger.ts
+
+### one fling | from 72 | value 35, at row 10.00 (35)
+0 touchstart 84.0 72
+36-36 1 scrolls 80.3/70 -> 80.3/70 gap 0
+40 touchend 80.3 70
+54-3292 163 scrolls 75.0/67.5 -> 10.1/35 gap 45
+3327 scrollend 10.1 35
+3327 SCROLLTO 10.00 smooth at 10.1
+3361-3682 20 scrolls 10.1/35 -> 10.0/35 gap 22
+3693 scrollend 10.0 35
+3882 change 35
+### one fling, the page busy for 700ms | from 72 | value 30, at row 0.00 (30)
+0 touchstart 84.0 72
+18-32 2 scrolls 81.1/70.5 -> 79.7/70 gap 14
+36 touchend 79.7 70
+47-319 14 scrolls 73.4/66.5 -> 41.9/51 gap 46
+333 busy 700
+1039-1712 35 scrolls 7.9/34 -> 0.0/30 gap 37
+1914 change 30
+2128 scrollend 0.0 30
+### two flings, 300ms apart | from 72 | value 30, at row 0.00 (30)
+0 touchstart 84.0 72
+31-31 1 scrolls 80.3/70 -> 80.3/70 gap 0
+36 touchend 80.3 70
+54-333 15 scrolls 75.5/67.5 -> 47.6/54 gap 38
+345 scrollend 47.6 54
+365-551 11 scrolls 45.1/52.5 -> 0.0/30 gap 42
+752 change 30
+1365 scrollend 0.0 30
+### two flings, 700ms apart | from 72 | value 30, at row 0.00 (30)
+0 touchstart 84.0 72
+19-19 1 scrolls 81.5/71 -> 81.5/71 gap 0
+32 touchend 81.5 71
+39-718 34 scrolls 76.6/68.5 -> 23.9/42 gap 39
+747 scrollend 23.9 42
+768-850 6 scrolls 20.1/40 -> 0.0/30 gap 18
+1049 change 30
+1681 scrollend 0.0 30
+### three flings, 150ms apart | from 72 | value 30, at row 0.00 (30)
+0 touchstart 84.0 72
+29-29 1 scrolls 80.3/70 -> 80.3/70 gap 0
+34 touchend 80.3 70
+48-179 8 scrolls 79.0/69.5 -> 59.9/60 gap 33
+194 scrollend 59.9 60
+214-368 8 scrolls 57.4/58.5 -> 16.4/38 gap 33
+380 scrollend 16.4 38
+398-452 4 scrolls 13.9/37 -> 0.0/30 gap 22
+646 change 30
+1327 scrollend 0.0 30

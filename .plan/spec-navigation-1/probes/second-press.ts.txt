@@ -1,0 +1,50 @@
+/**
+ * Can Back return the reader to where they were after each press on the button
+ * to the top, also when the address already ends in the button's own?
+ * as-built: the link alone. step: a press adds a step first when the address already ends in #page-start.
+ * other-address: a press first takes #page-start from the current step's address.
+ * Then the tree at the page's end. Run: node second-press.ts <packages/site>
+ */
+import { createRequire } from 'node:module';
+import { pathToFileURL } from 'node:url';
+const root = process.argv[2]!;
+const pw = createRequire(root + '/package.json')('playwright');
+const { serveSite } = await import(pathToFileURL(root + '/tests/support/serve.ts').href);
+const s = await serveSite(root + '/dist');
+const PAGE = s.url + 'material-x/spec/components/buttons/';
+const ready = (p: any) => p.waitForFunction(() => customElements.get('mx-link-card') && !document.documentElement.hasAttribute('data-fonts'));
+const y = (p: any) => p.evaluate(() => Math.round(scrollY) + (location.hash || ' (no fragment)'));
+const to = async (p: any, top: number) => { await p.evaluate((t: number) => scrollTo(0, t), top); await p.waitForTimeout(500); };
+for (const name of ['chromium', 'firefox', 'webkit']) {
+  const b = await pw[name].launch(name === 'chromium' ? { channel: 'chromium' } : {});
+  console.log(name, b.version());
+  const c = await b.newContext({ viewport: { width: 390, height: 844 } });
+  await c.route((u: URL) => u.protocol.startsWith('http') && u.hostname !== '127.0.0.1', () => {/* Never answered: WebKit collapses an image whose request fails. */});
+  for (const variant of ['as-built', 'step', 'other-address']) for (const by of ['mouse', 'Enter']) for (const start of ['', '#page-start']) {
+    const p = await c.newPage();
+    await p.goto(s.url + 'roadmap/', { waitUntil: 'domcontentloaded' }); await p.goto(PAGE + start, { waitUntil: 'domcontentloaded' }); await ready(p);
+    await p.evaluate((v: string) => {
+      if (v === 'as-built') return;
+      document.querySelector('.to-top')!.addEventListener('click', () => {
+        if (location.hash !== '#page-start') return;
+        if (v === 'step') history.pushState(null, '', location.href); else history.replaceState(null, '', location.pathname);
+      });
+    }, variant);
+    const out: string[] = [];
+    const press = async () => { out.push('at ' + await y(p)); if (by === 'mouse') await p.locator('.to-top a').click(); else { await p.locator('.to-top a').focus(); await p.keyboard.press('Enter'); } await p.waitForTimeout(500); };
+    await to(p, 3000); await press(); out.push('press ' + await y(p));
+    await to(p, 5000); await press(); out.push('press ' + await y(p));
+    await p.keyboard.press('Tab'); out.push('Tab: ' + await p.evaluate(() => document.activeElement!.textContent!.trim().slice(0, 12)));
+    for (let i = 0; i < 2; i++) { await p.goBack({ waitUntil: 'commit' }); await p.waitForTimeout(700); out.push('Back ' + (p.url().includes('/roadmap/') ? 'left the page' : await y(p))); if (p.url().includes('/roadmap/')) break; }
+    console.log(' ', variant.padEnd(14), by.padEnd(6), ('opened at ' + (start || 'no fragment')).padEnd(22), out.join(' | '));
+    await p.close();
+  }
+  for (const [w, h] of [[1440, 900], [1280, 800], [1024, 600], [844, 390]]) {
+    const p = await c.newPage(); await p.setViewportSize({ width: w, height: h }); await p.goto(PAGE, { waitUntil: 'domcontentloaded' }); await ready(p);
+    await p.evaluate(() => scrollTo(0, 1e7)); await p.waitForTimeout(700);
+    console.log('  end', w + 'x' + h, await p.evaluate(() => { const r = (q: string) => { const x = document.querySelector(q)!.getBoundingClientRect(); return Math.round(x.top) + ' to ' + Math.round(x.bottom); }; return 'bar ' + r('mx-top-app-bar') + ', field ' + r('.tree-filter') + ', list ' + r('.tree-list'); }));
+    await p.close();
+  }
+  await b.close();
+}
+await s.close(); process.exit(0);

@@ -1,0 +1,68 @@
+probes/repair-9/direction.browser.test.ts.txt, run as a file of packages/material-x/tests/date-picker/, 2026-12-28, in Playwright's three engines.
+The four numbers of a failure are the months' scrollLeft: at rest, after the change of dir, after the change back, and 800ms later. Two months are 360px apart.
+A file without a failure isn't listed with its rows: Chromium passes all 14 in each part. vitest prints equal failures once.
+
+## Part 1. The source of d0b64e3ec, with main at f22b69630 merged
+ ❯ |browser/firefox (firefox)| tests/date-picker/zz-flip.browser.test.ts (14 tests | 6 failed) 26192ms
+     × flip and back in one task with a read, try 1 1902ms
+     × flip and back in one task with a read, try 2 1759ms
+     × flip and back in one task with a read, try 3 1727ms
+     × flip and back in one task with a read, try 1 1539ms
+     × flip and back in one task with a read, try 2 1542ms
+     × flip and back in one task with a read, try 3 1606ms
+ ❯ |browser/webkit (webkit)| tests/date-picker/zz-flip.browser.test.ts (14 tests | 8 failed) 25230ms
+     × flip and back in one task with a read, try 1 1814ms
+     × flip and back in one task with a read, try 2 1605ms
+     × flip and back in one task with a read, try 3 1459ms
+     × flip and back, next frame 1478ms
+     × flip and back in one task with a read, try 1 1501ms
+     × flip and back in one task with a read, try 2 1483ms
+     × flip and back in one task with a read, try 3 1527ms
+     × flip and back, next frame 1542ms
+AssertionError: [542519.9375,-542159.9375,542159.9375,542159.9375]: expected [ 'July 2025', true ] to deeply equal [ 'August 2025', true ]
+AssertionError: [-542519.9375,542159.9375,-542159.9375,-542159.9375]: expected [ 'July 2025', true ] to deeply equal [ 'August 2025', true ]
+AssertionError: [542520,-542880,542880,542880]: expected [ 'September 2025', true ] to deeply equal [ 'August 2025', true ]
+AssertionError: [542520,-542880,542880,542880]: expected [ 'September 2025', true ] to deeply equal [ 'August 2025', true ]
+AssertionError: expected [ 'October 2025', true ] to deeply equal [ 'August 2025', true ]
+      Tests  14 failed | 28 passed (42)
+
+## Part 2. With probes/repair-7/form.patch.txt, the architect's trial
+ ❯ |browser/firefox (firefox)| tests/date-picker/zz-flip.browser.test.ts (14 tests | 6 failed) 25426ms
+     × flip and back in one task with a read, try 1 1981ms
+     × flip and back in one task with a read, try 2 1668ms
+     × flip and back in one task with a read, try 3 1600ms
+     × flip and back in one task with a read, try 1 1541ms
+     × flip and back in one task with a read, try 2 1574ms
+     × flip and back in one task with a read, try 3 1545ms
+ ❯ |browser/webkit (webkit)| tests/date-picker/zz-flip.browser.test.ts (14 tests | 6 failed) 24935ms
+     × flip and back in one task with a read, try 1 1747ms
+     × flip and back in one task with a read, try 2 1505ms
+     × flip and back in one task with a read, try 3 1445ms
+     × flip and back in one task with a read, try 1 1486ms
+     × flip and back in one task with a read, try 2 1541ms
+     × flip and back in one task with a read, try 3 1535ms
+AssertionError: [542519.9375,-542159.9375,542159.9375,542159.9375]: expected [ 'July 2025', true ] to deeply equal [ 'August 2025', true ]
+AssertionError: [-542519.9375,542159.9375,-542159.9375,-542159.9375]: expected [ 'July 2025', true ] to deeply equal [ 'August 2025', true ]
+AssertionError: [542520,-542160,542160,542160]: expected [ 'July 2025', true ] to deeply equal [ 'August 2025', true ]
+AssertionError: [542520,-542160,542160,542160]: expected [ 'July 2025', true ] to deeply equal [ 'August 2025', true ]
+      Tests  12 failed | 30 passed (42)
+
+## Part 3. With probes/repair-9/form.patch.txt, the implementer's form of points 2 and 4
+ ❯ |browser/firefox (firefox)| tests/date-picker/zz-flip.browser.test.ts (14 tests | 6 failed) 24961ms
+     × flip and back in one task with a read, try 1 1763ms
+     × flip and back in one task with a read, try 2 1542ms
+     × flip and back in one task with a read, try 3 1561ms
+     × flip and back in one task with a read, try 1 1542ms
+     × flip and back in one task with a read, try 2 1627ms
+     × flip and back in one task with a read, try 3 1553ms
+ ❯ |browser/webkit (webkit)| tests/date-picker/zz-flip.browser.test.ts (14 tests | 6 failed) 24543ms
+     × flip and back in one task with a read, try 1 1650ms
+     × flip and back in one task with a read, try 2 1452ms
+     × flip and back in one task with a read, try 3 1466ms
+     × flip and back in one task with a read, try 1 1439ms
+     × flip and back in one task with a read, try 2 1490ms
+     × flip and back in one task with a read, try 3 1484ms
+AssertionError: [542519.9375,-542159.9375,542159.9375,542159.9375]: expected [ 'July 2025', true ] to deeply equal [ 'August 2025', true ]
+AssertionError: [542520,-542160,542160,542160]: expected [ 'July 2025', true ] to deeply equal [ 'August 2025', true ]
+AssertionError: [542520,-542160,542160,542160]: expected [ 'July 2025', true ] to deeply equal [ 'August 2025', true ]
+      Tests  12 failed | 30 passed (42)

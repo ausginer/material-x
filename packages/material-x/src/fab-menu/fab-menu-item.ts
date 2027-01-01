@@ -18,6 +18,7 @@ import {
   withoutReferences,
 } from '../core/utils/useARIAReferences.ts';
 import { useCore } from '../core/utils/useCore.ts';
+import { cancelKeyRepeats } from './cancelKeyRepeats.ts';
 import template from './fab-menu-item.tpl.html' with { type: 'html' };
 import itemStyles from './styles/item/main.css.ts' with { type: 'css' };
 
@@ -36,9 +37,10 @@ const FABMenuItemConstructor: Composed<
  * An item is a child of an `mx-fab-menu`, which gives it its colors and its
  * place. It is a button, and its label names it.
  *
- * **Activation.** A press, `Enter` and `Space` fire `click` at the item. The FAB
- * menu closes before the page's listeners on the item run, unless the item has
- * `keepopen`. Activation changes no state of the item.
+ * **Activation.** A press, `Enter` and `Space` fire `click` at the item, and a
+ * held key fires it once. The FAB menu closes before the page's listeners on the
+ * item run, unless the item has `keepopen`. Activation changes no state of the
+ * item.
  *
  * @tag mx-fab-menu-item
  *
@@ -76,6 +78,7 @@ export default class FABMenuItem extends FABMenuItemConstructor {
     useARIA(this, target, withoutReferences);
     useARIAReferences(this, [target], [target]);
     useFocusForwarding(this, target);
+    cancelKeyRepeats(target);
     useRipple(this, root.querySelector<HTMLElement>('.ripple')!, target);
   }
 }

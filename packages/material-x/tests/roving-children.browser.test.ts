@@ -10,11 +10,9 @@ import '../src/button/switch-icon-button.ts';
 import '../src/carousel/carousel-button-item.ts';
 import '../src/carousel/carousel-link-item.ts';
 import '../src/carousel/carousel.ts';
-import '../src/chip/assist-chip.ts';
 import '../src/chip/chip-set.ts';
 import '../src/chip/filter-chip.ts';
 import '../src/chip/input-chip.ts';
-import '../src/chip/suggestion-chip.ts';
 import '../src/tabs/link-tab.ts';
 import '../src/tabs/link-tabs.ts';
 import '../src/tabs/tab.ts';
@@ -38,10 +36,8 @@ const BUTTONS_AND_CHIPS: readonly Family[] = [
   { parent: 'mx-docked-toolbar', child: 'mx-link-icon-button' },
   { parent: 'mx-connected-button-group', child: 'mx-switch-button' },
   { parent: 'mx-connected-button-group', child: 'mx-switch-icon-button' },
-  { parent: 'mx-chip-set', child: 'mx-assist-chip' },
   { parent: 'mx-chip-set', child: 'mx-filter-chip' },
   { parent: 'mx-chip-set', child: 'mx-input-chip' },
-  { parent: 'mx-chip-set', child: 'mx-suggestion-chip' },
 ];
 
 // A tab has no `disabled`.

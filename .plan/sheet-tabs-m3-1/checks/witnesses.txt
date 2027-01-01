@@ -1,0 +1,65 @@
+The witnesses of sheet-tabs-m3-plan.md, run 2026-12-30 in Chromium, one mutation
+of the source at a time, on the rows that a title filter selects. Each source was
+restored after its run. Unmutated, the nine behavior and spec files of
+tests/bottom-sheet and tests/tabs pass: 496 rows.
+
+## S2/S5 no target
+      Tests  3 failed | 8 passed | 168 skipped (179)
+ FAIL  |browser (chromium)| tests/bottom-sheet/bottom-sheet-drag.browser.test.ts:131 > mx-bottom-sheet drag (B12) > should follow a drag that starts over the content, in the sheet’s top 48px (repo:RD-290)
+ FAIL  |browser (chromium)| tests/bottom-sheet/bottom-sheet.browser.test.ts:262 > mx-bottom-sheet handle’s target (repo:RD-290) > should take a press in the sheet’s top 48px, over content
+ FAIL  |browser (chromium)| tests/bottom-sheet/bottom-sheet.browser.test.ts:262 > mx-bottom-sheet handle’s target (repo:RD-290) > should take a press in the sheet’s top 48px, over positioned content with a z-index
+ Test Files  2 failed | 1 passed (3)
+## S2 no stacking context of the content
+      Tests  1 failed | 10 passed | 168 skipped (179)
+ FAIL  |browser (chromium)| tests/bottom-sheet/bottom-sheet.browser.test.ts:262 > mx-bottom-sheet handle’s target (repo:RD-290) > should take a press in the sheet’s top 48px, over positioned content with a z-index
+ Test Files  1 failed | 2 passed (3)
+## S3 target of 52px
+      Tests  1 failed | 10 passed | 168 skipped (179)
+ FAIL  |browser (chromium)| tests/bottom-sheet/bottom-sheet.browser.test.ts:271 > mx-bottom-sheet handle’s target (repo:RD-290) > should leave a press below the top 48px to the content
+ Test Files  1 failed | 2 passed (3)
+## T1 icon-and-label tab at the whole height
+      Tests  1 failed | 173 skipped (174)
+ FAIL  |spec (chromium)| tests/tabs/tabs.spec.browser.test.ts:291 > mx-tabs primary drawing > should be the icon-and-label height with an icon, the icon above the label
+ Test Files  1 failed | 2 skipped (3)
+## T3 free pixel beside the border
+      Tests  2 failed | 3 passed | 169 skipped (174)
+ FAIL  |browser (chromium)| tests/tabs/tabs-reduced-motion.browser.test.ts:970 > mx-tabs forced colors > should keep the heights of the bar and its tabs, variant secondary
+ FAIL  |browser (chromium)| tests/tabs/tabs-reduced-motion.browser.test.ts:970 > mx-tabs forced colors > should keep the heights of the bar and its tabs, variant undefined
+ Test Files  1 failed | 1 passed | 1 skipped (3)
+## S1 padding 22px
+      Tests  4 failed | 18 passed | 157 skipped (179)
+ FAIL  |spec (chromium)| tests/bottom-sheet/bottom-sheet.spec.browser.test.ts:245 > mx-bottom-sheet heights (B2) > should be as tall as short content, collapsed
+ FAIL  |spec (chromium)| tests/bottom-sheet/bottom-sheet.spec.browser.test.ts:245 > mx-bottom-sheet heights (B2) > should be as tall as short content, expanded
+ FAIL  |spec (chromium)| tests/bottom-sheet/bottom-sheet.spec.browser.test.ts:285 > mx-bottom-sheet handle (B4) > should draw its visible part centered in a box across the sheet, above the content, ltr
+ FAIL  |spec (chromium)| tests/bottom-sheet/bottom-sheet.spec.browser.test.ts:285 > mx-bottom-sheet handle (B4) > should draw its visible part centered in a box across the sheet, above the content, rtl
+ Test Files  1 failed | 2 passed (3)
+AssertionError: expected [ 200, 248 ] to deeply equal [ 200, 236 ]
+AssertionError: expected [ [ +0, 400, 412, 48 ], 48, …(4) ] to deeply equal [ [ +0, 400, 412, 36 ], 36, …(4) ]
+## S4 handle drawn without the attribute
+      Tests  1 failed | 4 passed | 174 skipped (179)
+ FAIL  |browser (chromium)| tests/bottom-sheet/bottom-sheet.browser.test.ts:275 > mx-bottom-sheet handle’s target (repo:RD-290) > should leave each press to the content without handle
+ Test Files  1 failed | 1 passed | 1 skipped (3)
+AssertionError: expected { expanded: true, clicks: +0 } to deeply equal { expanded: false, clicks: 1 }
+## T1 tab at the whole container height
+      Tests  4 failed | 1 passed | 169 skipped (174)
+ FAIL  |spec (chromium)| tests/tabs/link-tabs.spec.browser.test.ts:21 > mx-link-tabs primary > should draw the bar, the tab, the label and the indicator from its variant's set
+ FAIL  |spec (chromium)| tests/tabs/link-tabs.spec.browser.test.ts:21 > mx-link-tabs secondary > should draw the bar, the tab, the label and the indicator from its variant's set
+ FAIL  |spec (chromium)| tests/tabs/tabs.spec.browser.test.ts:89 > mx-tabs primary container > should be the container height with labels only, the divider below the tabs
+ FAIL  |spec (chromium)| tests/tabs/tabs.spec.browser.test.ts:89 > mx-tabs secondary container > should be the container height with labels only, the divider below the tabs
+ Test Files  2 failed | 1 skipped (3)
+AssertionError: expected [ 'rgb(249, 250, 239)', 48, …(3) ] to deeply equal [ 'rgb(249, 250, 239)', 47, …(3) ]
+AssertionError: expected [ 49, 48 ] to deeply equal [ 48, 47 ]
+## T2 no free pixel
+      Tests  7 failed | 1 passed | 166 skipped (174)
+ FAIL  |spec (chromium)| tests/tabs/tabs.spec.browser.test.ts:221 > mx-tabs primary container > should draw the indicator on the divider, at its height and in its colour, only while selected
+ FAIL  |spec (chromium)| tests/tabs/tabs.spec.browser.test.ts:221 > mx-tabs secondary container > should draw the indicator on the divider, at its height and in its colour, only while selected
+ FAIL  |spec (chromium)| tests/tabs/tabs.spec.browser.test.ts:419 > mx-tabs secondary drawing > should keep the container height with an icon, which precedes the label
+ FAIL  |spec (chromium)| tests/tabs/tabs.spec.browser.test.ts:89 > mx-tabs primary container > should be the container height with labels only, the divider below the tabs
+ FAIL  |spec (chromium)| tests/tabs/tabs.spec.browser.test.ts:89 > mx-tabs secondary container > should be the container height with labels only, the divider below the tabs
+ FAIL  |spec (chromium)| tests/tabs/tabs.spec.browser.test.ts:98 > mx-tabs primary container > should draw the divider across the whole bar at its bottom, below the indicator
+ FAIL  |spec (chromium)| tests/tabs/tabs.spec.browser.test.ts:98 > mx-tabs secondary container > should draw the divider across the whole bar at its bottom, below the indicator
+ Test Files  1 failed | 1 passed | 1 skipped (3)
+AssertionError: expected [ 2, 71, 'rgb(76, 102, 43)', …(1) ] to deeply equal [ 2, 70, 'rgb(76, 102, 43)', …(1) ]
+AssertionError: expected [ 3, 71, 'rgb(76, 102, 43)', …(1) ] to deeply equal [ 3, 70, 'rgb(76, 102, 43)', …(1) ]
+AssertionError: expected [ 47, 47 ] to deeply equal [ 48, 47 ]
+AssertionError: expected { thickness: 1, …(5) } to deeply equal { thickness: 1, …(5) }

@@ -1,0 +1,49 @@
+// #1318: how often an opening ends away from the items' end by WebKit's scroll anchoring, under conditions that could make it certain.
+// Run it as packages/material-x/tests/fab-menu/<name>.browser.test.ts. Each case has 20 openings, of a closing FAB menu or of a closed one.
+import { it } from 'vitest';
+import { nextFrame } from '../browser.ts';
+import { CORNER, SIX_LABELS, markup, open, render, setWindow, type FABMenuParts } from './fab-menu.fixtures.ts';
+
+const add = (parts: FABMenuParts, css: string) => {
+  const root = parts.menu.shadowRoot!;
+  const sheet = new CSSStyleSheet();
+  sheet.replaceSync(css);
+  root.adoptedStyleSheets = [...root.adoptedStyleSheets, sheet];
+};
+const AUTO = '.items{overflow-anchor:auto !important}';
+const LARGE = markup('size="large" style="' + CORNER + '"', SIX_LABELS);
+
+const SLOW = ':host{--_fab-menu-spatial-duration:1400ms !important;--_fab-menu-effects-duration:600ms !important}';
+const read = (parts: FABMenuParts) => { parts.popover.getBoundingClientRect(); void parts.list.scrollTop; void getComputedStyle(parts.buttons.at(-1)!).opacity; };
+const busy = (ms: number) => { const end = performance.now() + ms; while (performance.now() < end); };
+const CASES: Record<string, readonly [css: string, act: (parts: FABMenuParts) => void, wait: number]> = {
+  'reads': [AUTO, read, 550],
+  'reads, slow motion': [AUTO + SLOW, read, 1700],
+  'a busy thread of 40 ms': [AUTO, () => busy(40), 550],
+  'reads and a busy thread of 40 ms': [AUTO, (parts) => { read(parts); busy(40); }, 550],
+  'a layout of the list and reads': [AUTO, (parts) => { parts.list.style.paddingInlineStart = parts.list.style.paddingInlineStart === '17px' ? '16px' : '17px'; read(parts); }, 550],
+  'the unit, reads and a busy thread of 40 ms': ['', (parts) => { read(parts); busy(40); }, 550],
+};
+for (const [what, [css, act, wait]] of Object.entries(CASES)) for (const from of ['closing', 'closed']) {
+  it(what + from, async () => {
+    await setWindow(400, 260);
+    const ends: number[] = [];
+    for (let round = 0; round < 20; round++) {
+      const parts = await render(LARGE);
+      add(parts, css);
+      if (from === 'closing') {
+        await open(parts);
+        parts.fab.click();
+        await nextFrame();
+        await new Promise((r) => setTimeout(r, (200 + (round % 6) * 15) * (wait > 1000 ? 2.5 : 1)));
+      }
+      parts.fab.click();
+      const end = performance.now() + wait;
+      while (performance.now() < end) { await nextFrame(); act(parts); }
+      await nextFrame();
+      ends.push(Math.round(parts.list.scrollTop));
+    }
+    const lost = ends.filter((e) => e !== 232);
+    console.log('PROBE ' + what + ' | opening while ' + from + ' | not at 232: ' + lost.length + ' of 20 | ' + lost.join(' '));
+  }, 120000);
+}

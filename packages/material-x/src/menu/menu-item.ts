@@ -34,10 +34,10 @@ const MenuItemConstructor: Composed<
  * from a press, and has no tab stop: it writes `tabindex="-1"` when it
  * connects without a `tabindex`.
  *
- * **Activation.** A press, `Enter` and `Space` fire `click` at the item. The
- * menu closes before the page's listeners on the item run, unless the item has
- * `keepopen`. Listen for `click` to act on the item. Activation changes no state
- * of the item.
+ * **Activation.** A press, `Enter` and `Space` fire `click` at the item, and a
+ * held key fires it once. The menu closes before the page's listeners on the
+ * item run, unless the item has `keepopen`. Listen for `click` to act on the
+ * item. Activation changes no state of the item.
  *
  * @tag mx-menu-item
  *

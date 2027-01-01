@@ -1,0 +1,399 @@
+What moves the months of an open picker without a scroll of the user's, 2026-12-28, at d0b64e3ec.
+Each case opens a picker with 2025-08-17 in a window of 412 by 780 and waits 500ms ("rest"), presses "next" ("next") or writes 2027-03-05 ("value"), and then acts. A try is read 1.2 or 1.5s after the act.
+A try reads: the month that the header names, its distance from its place in pixels, what the act returned, the class "free", the selected day in view. BAD is another month than August, September or March 2027, or 1px or more off.
+In place-4 every "ok" with "free" is the probe's own: it writes lang once more before it reads.
+
+# 1. An ancestor's style, the direction, the zoom and the place in the document
+## chromium, 3 tries. Probe ../probes/place-4-chromium.browser.test.ts.txt
+control | ltr | rest: 0/3 bad ["ok","August 2025",0,"","","Sunday, August 17, 2025"]
+control | ltr | next: 0/3 bad ["ok","September 2025",0,"","",""]
+control | ltr | value: 0/3 bad ["ok","March 2027",0,"","","Friday, March 5, 2027"]
+control | rtl | rest: 0/3 bad ["ok","August 2025",0,"","","Sunday, August 17, 2025"]
+control | rtl | next: 0/3 bad ["ok","September 2025",0,"","",""]
+control | rtl | value: 0/3 bad ["ok","March 2027",0,"","","Friday, March 5, 2027"]
+wrapper block to grid | ltr | rest: 0/3 bad ["ok","August 2025",0,"","","Sunday, August 17, 2025"]
+wrapper block to grid | ltr | next: 0/3 bad ["ok","September 2025",0,"","",""]
+wrapper block to grid | ltr | value: 0/3 bad ["ok","March 2027",0,"","","Friday, March 5, 2027"]
+wrapper block to grid | rtl | rest: 0/3 bad ["ok","August 2025",0,"","","Sunday, August 17, 2025"]
+wrapper block to grid | rtl | next: 0/3 bad ["ok","September 2025",0,"","",""]
+wrapper block to grid | rtl | value: 0/3 bad ["ok","March 2027",0,"","","Friday, March 5, 2027"]
+wrapper block to contents | ltr | rest: 0/3 bad ["ok","August 2025",0,"","","Sunday, August 17, 2025"]
+wrapper block to contents | ltr | next: 0/3 bad ["ok","September 2025",0,"","",""]
+wrapper block to contents | ltr | value: 0/3 bad ["ok","March 2027",0,"","","Friday, March 5, 2027"]
+wrapper block to contents | rtl | rest: 0/3 bad ["ok","August 2025",0,"","","Sunday, August 17, 2025"]
+wrapper block to contents | rtl | next: 0/3 bad ["ok","September 2025",0,"","",""]
+wrapper block to contents | rtl | value: 0/3 bad ["ok","March 2027",0,"","","Friday, March 5, 2027"]
+wrapper block to flex and back, frames between | ltr | rest: 0/3 bad ["ok","August 2025",0,"","","Sunday, August 17, 2025"]
+wrapper block to flex and back, frames between | ltr | next: 0/3 bad ["ok","September 2025",0,"","",""]
+wrapper block to flex and back, frames between | ltr | value: 0/3 bad ["ok","March 2027",0,"","","Friday, March 5, 2027"]
+wrapper block to flex and back, frames between | rtl | rest: 0/3 bad ["ok","August 2025",0,"","","Sunday, August 17, 2025"]
+wrapper block to flex and back, frames between | rtl | next: 0/3 bad ["ok","September 2025",0,"","",""]
+wrapper block to flex and back, frames between | rtl | value: 0/3 bad ["ok","March 2027",0,"","","Friday, March 5, 2027"]
+host contents to block | ltr | rest: 0/3 bad ["ok","August 2025",0,"","","Sunday, August 17, 2025"]
+host contents to block | ltr | next: 0/3 bad ["ok","September 2025",0,"","",""]
+host contents to block | ltr | value: 0/3 bad ["ok","March 2027",0,"","","Friday, March 5, 2027"]
+host contents to block | rtl | rest: 0/3 bad ["ok","August 2025",0,"","","Sunday, August 17, 2025"]
+host contents to block | rtl | next: 0/3 bad ["ok","September 2025",0,"","",""]
+host contents to block | rtl | value: 0/3 bad ["ok","March 2027",0,"","","Friday, March 5, 2027"]
+turn, a media query makes the wrapper a grid | ltr | rest: 0/3 bad ["ok","August 2025",0,"","","Sunday, August 17, 2025"]
+turn, a media query makes the wrapper a grid | ltr | next: 0/3 bad ["ok","September 2025",0,"","",""]
+turn, a media query makes the wrapper a grid | ltr | value: 0/3 bad ["ok","March 2027",0,"","","Friday, March 5, 2027"]
+turn, a media query makes the wrapper a grid | rtl | rest: 0/3 bad ["ok","August 2025",0,"","","Sunday, August 17, 2025"]
+turn, a media query makes the wrapper a grid | rtl | next: 0/3 bad ["ok","September 2025",0,"","",""]
+turn, a media query makes the wrapper a grid | rtl | value: 0/3 bad ["ok","March 2027",0,"","","Friday, March 5, 2027"]
+turn alone | ltr | rest: 0/3 bad ["ok","August 2025",0,"","","Sunday, August 17, 2025"]
+turn alone | ltr | next: 0/3 bad ["ok","September 2025",0,"","",""]
+turn alone | ltr | value: 0/3 bad ["ok","March 2027",0,"","","Friday, March 5, 2027"]
+turn alone | rtl | rest: 0/3 bad ["ok","August 2025",0,"","","Sunday, August 17, 2025"]
+turn alone | rtl | next: 0/3 bad ["ok","September 2025",0,"","",""]
+turn alone | rtl | value: 0/3 bad ["ok","March 2027",0,"","","Friday, March 5, 2027"]
+wrapper position fixed | ltr | rest: 0/3 bad ["ok","August 2025",0,"","","Sunday, August 17, 2025"]
+wrapper position fixed | ltr | next: 0/3 bad ["ok","September 2025",0,"","",""]
+wrapper position fixed | ltr | value: 0/3 bad ["ok","March 2027",0,"","","Friday, March 5, 2027"]
+wrapper position fixed | rtl | rest: 0/3 bad ["ok","August 2025",0,"","","Sunday, August 17, 2025"]
+wrapper position fixed | rtl | next: 0/3 bad ["ok","September 2025",0,"","",""]
+wrapper position fixed | rtl | value: 0/3 bad ["ok","March 2027",0,"","","Friday, March 5, 2027"]
+wrapper visibility hidden 300ms | ltr | rest: 0/3 bad ["ok","August 2025",0,"","","Sunday, August 17, 2025"]
+wrapper visibility hidden 300ms | ltr | next: 0/3 bad ["ok","September 2025",0,"","",""]
+wrapper visibility hidden 300ms | ltr | value: 0/3 bad ["ok","March 2027",0,"","","Friday, March 5, 2027"]
+wrapper visibility hidden 300ms | rtl | rest: 0/3 bad ["ok","August 2025",0,"","","Sunday, August 17, 2025"]
+wrapper visibility hidden 300ms | rtl | next: 0/3 bad ["ok","September 2025",0,"","",""]
+wrapper visibility hidden 300ms | rtl | value: 0/3 bad ["ok","March 2027",0,"","","Friday, March 5, 2027"]
+wrapper content-visibility hidden 300ms | ltr | rest: 0/3 bad ["ok","August 2025",0,"","","Sunday, August 17, 2025"]
+wrapper content-visibility hidden 300ms | ltr | next: 3/3 bad ["BAD","September 2025",358,"","free",""] ["BAD","September 2025",358,"","free",""] ["BAD","September 2025",358,"","free",""]
+wrapper content-visibility hidden 300ms | ltr | value: 0/3 bad ["ok","March 2027",0,"","free","Friday, March 5, 2027"]
+wrapper content-visibility hidden 300ms | rtl | rest: 0/3 bad ["ok","August 2025",0,"","","Sunday, August 17, 2025"]
+wrapper content-visibility hidden 300ms | rtl | next: 3/3 bad ["BAD","September 2025",-358,"","free",""] ["BAD","September 2025",-358,"","free",""] ["BAD","September 2025",-358,"","free",""]
+wrapper content-visibility hidden 300ms | rtl | value: 0/3 bad ["ok","March 2027",0,"","free","Friday, March 5, 2027"]
+wrapper zoom 1.25 | ltr | rest: 0/3 bad ["ok","August 2025",0,"","","Sunday, August 17, 2025"]
+wrapper zoom 1.25 | ltr | next: 0/3 bad ["ok","September 2025",0,"","",""]
+wrapper zoom 1.25 | ltr | value: 0/3 bad ["ok","March 2027",0,"","","Friday, March 5, 2027"]
+wrapper zoom 1.25 | rtl | rest: 0/3 bad ["ok","August 2025",0,"","","Sunday, August 17, 2025"]
+wrapper zoom 1.25 | rtl | next: 0/3 bad ["ok","September 2025",0,"","",""]
+wrapper zoom 1.25 | rtl | value: 0/3 bad ["ok","March 2027",0,"","","Friday, March 5, 2027"]
+moveBefore | ltr | rest: 0/3 bad ["ok","August 2025",0,"","","Sunday, August 17, 2025"]
+moveBefore | ltr | next: 0/3 bad ["ok","September 2025",0,"","",""]
+moveBefore | ltr | value: 0/3 bad ["ok","March 2027",0,"","","Friday, March 5, 2027"]
+moveBefore | rtl | rest: 0/3 bad ["ok","August 2025",0,"","","Sunday, August 17, 2025"]
+moveBefore | rtl | next: 0/3 bad ["ok","September 2025",0,"","",""]
+moveBefore | rtl | value: 0/3 bad ["ok","March 2027",0,"","","Friday, March 5, 2027"]
+wrapper dir turned | ltr | rest: 3/3 bad ["BAD","July 2025",0,"","",""] ["BAD","July 2025",0,"","",""] ["BAD","July 2025",0,"","",""]
+wrapper dir turned | ltr | next: 0/3 bad ["ok","September 2025",0,"","",""]
+wrapper dir turned | ltr | value: 0/3 bad ["ok","March 2027",0,"","","Friday, March 5, 2027"]
+wrapper dir turned | rtl | rest: 3/3 bad ["BAD","July 2025",0,"","",""] ["BAD","July 2025",0,"","",""] ["BAD","July 2025",0,"","",""]
+wrapper dir turned | rtl | next: 0/3 bad ["ok","September 2025",0,"","",""]
+wrapper dir turned | rtl | value: 0/3 bad ["ok","March 2027",0,"","","Friday, March 5, 2027"]
+host dir turned | ltr | rest: 3/3 bad ["BAD","July 2025",0,"","",""] ["BAD","July 2025",0,"","",""] ["BAD","July 2025",0,"","",""]
+host dir turned | ltr | next: 0/3 bad ["ok","September 2025",0,"","",""]
+host dir turned | ltr | value: 0/3 bad ["ok","March 2027",0,"","","Friday, March 5, 2027"]
+host dir turned | rtl | rest: 3/3 bad ["BAD","July 2025",0,"","",""] ["BAD","July 2025",0,"","",""] ["BAD","July 2025",0,"","",""]
+host dir turned | rtl | next: 0/3 bad ["ok","September 2025",0,"","",""]
+host dir turned | rtl | value: 0/3 bad ["ok","March 2027",0,"","","Friday, March 5, 2027"]
+
+## chromium, 2 tries, the cases of the direction and the language. Probe ../probes/place-4.browser.test.ts.txt
+host lang and then dir | ltr | rest: 0/2 bad ["ok","August 2025",0,"","free","Sunday, August 17, 2025"]
+host lang and then dir | ltr | next: 0/2 bad ["ok","September 2025",0,"","free",""]
+host lang and then dir | rtl | rest: 0/2 bad ["ok","August 2025",0,"","free","Sunday, August 17, 2025"]
+host lang and then dir | rtl | next: 0/2 bad ["ok","September 2025",0,"","free",""]
+host dir and then lang | ltr | rest: 0/2 bad ["ok","August 2025",0,"","free","Sunday, August 17, 2025"]
+host dir and then lang | ltr | next: 0/2 bad ["ok","September 2025",0,"","free",""]
+host dir and then lang | rtl | rest: 0/2 bad ["ok","August 2025",0,"","free","Sunday, August 17, 2025"]
+host dir and then lang | rtl | next: 0/2 bad ["ok","September 2025",0,"","free",""]
+wrapper dir turned | ltr | rest: 2/2 bad ["BAD","July 2025",0,"","",""] ["BAD","July 2025",0,"","",""]
+wrapper dir turned | ltr | next: 0/2 bad ["ok","September 2025",0,"","",""]
+wrapper dir turned | rtl | rest: 2/2 bad ["BAD","July 2025",0,"","",""] ["BAD","July 2025",0,"","",""]
+wrapper dir turned | rtl | next: 0/2 bad ["ok","September 2025",0,"","",""]
+host dir turned | ltr | rest: 2/2 bad ["BAD","July 2025",0,"","",""] ["BAD","July 2025",0,"","",""]
+host dir turned | ltr | next: 0/2 bad ["ok","September 2025",0,"","",""]
+host dir turned | rtl | rest: 2/2 bad ["BAD","July 2025",0,"","",""] ["BAD","July 2025",0,"","",""]
+host dir turned | rtl | next: 0/2 bad ["ok","September 2025",0,"","",""]
+
+## firefox, 2 tries, the same probe. Its moveBefore closes the dialog
+control | ltr | rest: 0/2 bad ["ok","August 2025",0,"","","Sunday, August 17, 2025"]
+control | ltr | next: 0/2 bad ["ok","September 2025",0,"","",""]
+control | rtl | rest: 0/2 bad ["ok","August 2025",0,"","","Sunday, August 17, 2025"]
+control | rtl | next: 0/2 bad ["ok","September 2025",0,"","",""]
+host lang and then dir | ltr | rest: 0/2 bad ["ok","August 2025",0,"","free","Sunday, August 17, 2025"]
+host lang and then dir | ltr | next: 0/2 bad ["ok","September 2025",0,"","free",""]
+host lang and then dir | rtl | rest: 0/2 bad ["ok","August 2025",0,"","free","Sunday, August 17, 2025"]
+host lang and then dir | rtl | next: 0/2 bad ["ok","September 2025",0,"","free",""]
+host dir and then lang | ltr | rest: 0/2 bad ["ok","August 2025",0,"","free","Sunday, August 17, 2025"]
+host dir and then lang | ltr | next: 0/2 bad ["ok","September 2025",0,"","free",""]
+host dir and then lang | rtl | rest: 0/2 bad ["ok","August 2025",0,"","free","Sunday, August 17, 2025"]
+host dir and then lang | rtl | next: 0/2 bad ["ok","September 2025",0,"","free",""]
+wrapper block to grid | ltr | rest: 0/2 bad ["ok","August 2025",0,"","","Sunday, August 17, 2025"]
+wrapper block to grid | ltr | next: 0/2 bad ["ok","September 2025",0,"","",""]
+wrapper block to grid | rtl | rest: 0/2 bad ["ok","August 2025",0,"","","Sunday, August 17, 2025"]
+wrapper block to grid | rtl | next: 0/2 bad ["ok","September 2025",0,"","",""]
+wrapper block to contents | ltr | rest: 0/2 bad ["ok","August 2025",0,"","","Sunday, August 17, 2025"]
+wrapper block to contents | ltr | next: 0/2 bad ["ok","September 2025",0,"","",""]
+wrapper block to contents | rtl | rest: 0/2 bad ["ok","August 2025",0,"","","Sunday, August 17, 2025"]
+wrapper block to contents | rtl | next: 0/2 bad ["ok","September 2025",0,"","",""]
+wrapper block to flex and back, frames between | ltr | rest: 0/2 bad ["ok","August 2025",0,"","","Sunday, August 17, 2025"]
+wrapper block to flex and back, frames between | ltr | next: 0/2 bad ["ok","September 2025",0,"","",""]
+wrapper block to flex and back, frames between | rtl | rest: 0/2 bad ["ok","August 2025",0,"","","Sunday, August 17, 2025"]
+wrapper block to flex and back, frames between | rtl | next: 0/2 bad ["ok","September 2025",0,"","",""]
+host contents to block | ltr | rest: 0/2 bad ["ok","August 2025",0,"","","Sunday, August 17, 2025"]
+host contents to block | ltr | next: 0/2 bad ["ok","September 2025",0,"","",""]
+host contents to block | rtl | rest: 0/2 bad ["ok","August 2025",0,"","","Sunday, August 17, 2025"]
+host contents to block | rtl | next: 0/2 bad ["ok","September 2025",0,"","",""]
+turn, a media query makes the wrapper a grid | ltr | rest: 0/2 bad ["ok","August 2025",0,"","","Sunday, August 17, 2025"]
+turn, a media query makes the wrapper a grid | ltr | next: 0/2 bad ["ok","September 2025",0,"","",""]
+turn, a media query makes the wrapper a grid | rtl | rest: 0/2 bad ["ok","August 2025",0,"","","Sunday, August 17, 2025"]
+turn, a media query makes the wrapper a grid | rtl | next: 0/2 bad ["ok","September 2025",0,"","",""]
+turn alone | ltr | rest: 0/2 bad ["ok","August 2025",0,"","","Sunday, August 17, 2025"]
+turn alone | ltr | next: 0/2 bad ["ok","September 2025",0,"","",""]
+turn alone | rtl | rest: 0/2 bad ["ok","August 2025",0,"","","Sunday, August 17, 2025"]
+turn alone | rtl | next: 0/2 bad ["ok","September 2025",0,"","",""]
+wrapper content-visibility hidden 300ms | ltr | rest: 0/2 bad ["ok","August 2025",0,"","","Sunday, August 17, 2025"]
+wrapper content-visibility hidden 300ms | ltr | next: 0/2 bad ["ok","September 2025",0,"","",""]
+wrapper content-visibility hidden 300ms | rtl | rest: 0/2 bad ["ok","August 2025",0,"","","Sunday, August 17, 2025"]
+wrapper content-visibility hidden 300ms | rtl | next: 0/2 bad ["ok","September 2025",0,"","",""]
+wrapper zoom 1.25 | ltr | rest: 0/2 bad ["ok","August 2025",0,"","","Sunday, August 17, 2025"]
+wrapper zoom 1.25 | ltr | next: 0/2 bad ["ok","September 2025",0,"","",""]
+wrapper zoom 1.25 | rtl | rest: 0/2 bad ["ok","August 2025",0,"","","Sunday, August 17, 2025"]
+wrapper zoom 1.25 | rtl | next: 0/2 bad ["ok","September 2025",0,"","",""]
+moveBefore | ltr | rest: 0/2 bad ["ok","August 2025",0,"closed","","Sunday, August 17, 2025"]
+moveBefore | ltr | next: 0/2 bad ["ok","September 2025",0,"closed","free",""]
+moveBefore | rtl | rest: 0/2 bad ["ok","August 2025",0,"closed","","Sunday, August 17, 2025"]
+moveBefore | rtl | next: 0/2 bad ["ok","September 2025",0,"closed","free",""]
+wrapper dir turned | ltr | rest: 2/2 bad ["BAD","July 2025",0,"","",""] ["BAD","July 2025",0,"","",""]
+wrapper dir turned | ltr | next: 0/2 bad ["ok","September 2025",0,"","",""]
+wrapper dir turned | rtl | rest: 2/2 bad ["BAD","July 2025",0,"","",""] ["BAD","July 2025",0,"","",""]
+wrapper dir turned | rtl | next: 0/2 bad ["ok","September 2025",0,"","",""]
+host dir turned | ltr | rest: 2/2 bad ["BAD","July 2025",0,"","",""] ["BAD","July 2025",0,"","",""]
+host dir turned | ltr | next: 0/2 bad ["ok","September 2025",0,"","",""]
+host dir turned | rtl | rest: 2/2 bad ["BAD","July 2025",0,"","",""] ["BAD","July 2025",0,"","",""]
+host dir turned | rtl | next: 0/2 bad ["ok","September 2025",0,"","",""]
+
+## webkit, 2 tries, the same probe. It has no moveBefore. "wrapper zoom" in rtl reads the left edge of a month that is drawn too wide, part 4
+control | ltr | rest: 0/2 bad ["ok","August 2025",0,"","","Sunday, August 17, 2025"]
+control | ltr | next: 0/2 bad ["ok","September 2025",0,"","",""]
+control | rtl | rest: 0/2 bad ["ok","August 2025",0,"","","Sunday, August 17, 2025"]
+control | rtl | next: 0/2 bad ["ok","September 2025",0,"","",""]
+host lang and then dir | ltr | rest: 0/2 bad ["ok","August 2025",0,"","free","Sunday, August 17, 2025"]
+host lang and then dir | ltr | next: 0/2 bad ["ok","September 2025",0,"","free",""]
+host lang and then dir | rtl | rest: 0/2 bad ["ok","August 2025",0,"","free","Sunday, August 17, 2025"]
+host lang and then dir | rtl | next: 0/2 bad ["ok","September 2025",0,"","free",""]
+host dir and then lang | ltr | rest: 0/2 bad ["ok","August 2025",0,"","free","Sunday, August 17, 2025"]
+host dir and then lang | ltr | next: 0/2 bad ["ok","September 2025",0,"","free",""]
+host dir and then lang | rtl | rest: 0/2 bad ["ok","August 2025",0,"","free","Sunday, August 17, 2025"]
+host dir and then lang | rtl | next: 0/2 bad ["ok","September 2025",0,"","free",""]
+wrapper block to grid | ltr | rest: 2/2 bad ["BAD","July 2025",0,"","",""] ["BAD","July 2025",0,"","",""]
+wrapper block to grid | ltr | next: 0/2 bad ["ok","September 2025",0,"","",""]
+wrapper block to grid | rtl | rest: 2/2 bad ["BAD","July 2025",0,"","",""] ["BAD","July 2025",0,"","",""]
+wrapper block to grid | rtl | next: 0/2 bad ["ok","September 2025",0,"","",""]
+wrapper block to contents | ltr | rest: 2/2 bad ["BAD","July 2025",0,"","",""] ["BAD","July 2025",0,"","",""]
+wrapper block to contents | ltr | next: 0/2 bad ["ok","September 2025",0,"","",""]
+wrapper block to contents | rtl | rest: 2/2 bad ["BAD","July 2025",0,"","",""] ["BAD","July 2025",0,"","",""]
+wrapper block to contents | rtl | next: 0/2 bad ["ok","September 2025",0,"","",""]
+wrapper block to flex and back, frames between | ltr | rest: 2/2 bad ["BAD","June 2025",0,"","",""] ["BAD","June 2025",0,"","",""]
+wrapper block to flex and back, frames between | ltr | next: 0/2 bad ["ok","September 2025",0,"","",""]
+wrapper block to flex and back, frames between | rtl | rest: 2/2 bad ["BAD","June 2025",0,"","",""] ["BAD","June 2025",0,"","",""]
+wrapper block to flex and back, frames between | rtl | next: 0/2 bad ["ok","September 2025",0,"","",""]
+host contents to block | ltr | rest: 2/2 bad ["BAD","July 2025",0,"","",""] ["BAD","July 2025",0,"","",""]
+host contents to block | ltr | next: 0/2 bad ["ok","September 2025",0,"","",""]
+host contents to block | rtl | rest: 2/2 bad ["BAD","July 2025",0,"","",""] ["BAD","July 2025",0,"","",""]
+host contents to block | rtl | next: 0/2 bad ["ok","September 2025",0,"","",""]
+turn, a media query makes the wrapper a grid | ltr | rest: 2/2 bad ["BAD","July 2025",0,"","",""] ["BAD","July 2025",0,"","",""]
+turn, a media query makes the wrapper a grid | ltr | next: 0/2 bad ["ok","September 2025",0,"","",""]
+turn, a media query makes the wrapper a grid | rtl | rest: 2/2 bad ["BAD","July 2025",0,"","",""] ["BAD","July 2025",0,"","",""]
+turn, a media query makes the wrapper a grid | rtl | next: 0/2 bad ["ok","September 2025",0,"","",""]
+turn alone | ltr | rest: 0/2 bad ["ok","August 2025",0,"","","Sunday, August 17, 2025"]
+turn alone | ltr | next: 0/2 bad ["ok","September 2025",0,"","",""]
+turn alone | rtl | rest: 0/2 bad ["ok","August 2025",0,"","","Sunday, August 17, 2025"]
+turn alone | rtl | next: 0/2 bad ["ok","September 2025",0,"","",""]
+wrapper content-visibility hidden 300ms | ltr | rest: 0/2 bad ["ok","August 2025",0,"","","Sunday, August 17, 2025"]
+wrapper content-visibility hidden 300ms | ltr | next: 0/2 bad ["ok","September 2025",0,"","",""]
+wrapper content-visibility hidden 300ms | rtl | rest: 0/2 bad ["ok","August 2025",0,"","","Sunday, August 17, 2025"]
+wrapper content-visibility hidden 300ms | rtl | next: 0/2 bad ["ok","September 2025",0,"","",""]
+wrapper zoom 1.25 | ltr | rest: 2/2 bad ["BAD","September 2025",0,"","",""] ["BAD","September 2025",0,"","",""]
+wrapper zoom 1.25 | ltr | next: 0/2 bad ["ok","September 2025",0,"","",""]
+wrapper zoom 1.25 | rtl | rest: 2/2 bad ["BAD","September 2025",-103,"","",""] ["BAD","September 2025",-103,"","",""]
+wrapper zoom 1.25 | rtl | next: 2/2 bad ["BAD","September 2025",-103,"","",""] ["BAD","September 2025",-103,"","",""]
+moveBefore | ltr | rest: 0/2 bad ["ok","August 2025",0,"none","","Sunday, August 17, 2025"]
+moveBefore | ltr | next: 0/2 bad ["ok","September 2025",0,"none","",""]
+moveBefore | rtl | rest: 0/2 bad ["ok","August 2025",0,"none","","Sunday, August 17, 2025"]
+moveBefore | rtl | next: 0/2 bad ["ok","September 2025",0,"none","",""]
+wrapper dir turned | ltr | rest: 2/2 bad ["BAD","September 2025",0,"","",""] ["BAD","September 2025",0,"","",""]
+wrapper dir turned | ltr | next: 0/2 bad ["ok","September 2025",0,"","",""]
+wrapper dir turned | rtl | rest: 2/2 bad ["BAD","September 2025",0,"","",""] ["BAD","September 2025",0,"","",""]
+wrapper dir turned | rtl | next: 0/2 bad ["ok","September 2025",0,"","",""]
+host dir turned | ltr | rest: 2/2 bad ["BAD","September 2025",0,"","",""] ["BAD","September 2025",0,"","",""]
+host dir turned | ltr | next: 0/2 bad ["ok","September 2025",0,"","",""]
+host dir turned | rtl | rest: 2/2 bad ["BAD","September 2025",0,"","",""] ["BAD","September 2025",0,"","",""]
+host dir turned | rtl | next: 0/2 bad ["ok","September 2025",0,"","",""]
+
+# 2. What the user is left with, a second finger, and a hidden part of the page. Probe ../probes/more-4.browser.test.ts.txt
+## chromium
+1 a phone turns and turns back, main is a grid from 600px, then next and OK | ltr
+  [["August 2025",0,"at rest","headline Sun, Aug 17","selected in view Sunday, August 17, 2025"],["August 2025",0,"at rest","headline Sun, Aug 17","selected in view Sunday, August 17, 2025"],["August 2025",0,"at rest","headline Sun, Aug 17","selected in view Sunday, August 17, 2025"],["September 2025",0,"at rest","headline Sun, Aug 17","selected in view "],"OK: 2025-08-17"]
+  [["August 2025",0,"at rest","headline Sun, Aug 17","selected in view Sunday, August 17, 2025"],["August 2025",0,"at rest","headline Sun, Aug 17","selected in view Sunday, August 17, 2025"],["August 2025",0,"at rest","headline Sun, Aug 17","selected in view Sunday, August 17, 2025"],["September 2025",0,"at rest","headline Sun, Aug 17","selected in view "],"OK: 2025-08-17"]
+  [["August 2025",0,"at rest","headline Sun, Aug 17","selected in view Sunday, August 17, 2025"],["August 2025",0,"at rest","headline Sun, Aug 17","selected in view Sunday, August 17, 2025"],["August 2025",0,"at rest","headline Sun, Aug 17","selected in view Sunday, August 17, 2025"],["September 2025",0,"at rest","headline Sun, Aug 17","selected in view "],"OK: 2025-08-17"]
+2 the same turn with the list of years open | ltr
+  [["August 2025",0,"at rest","headline Sun, Aug 17","selected in view Sunday, August 17, 2025"],"first year 2014","first year 2014",["August 2025",0,"at rest","headline Sun, Aug 17","selected in view Sunday, August 17, 2025"]]
+  [["August 2025",0,"at rest","headline Sun, Aug 17","selected in view Sunday, August 17, 2025"],"first year 2014","first year 2014",["August 2025",0,"at rest","headline Sun, Aug 17","selected in view Sunday, August 17, 2025"]]
+3 zoom 1.25 on main before the opening | ltr
+  [["August 2025",0,"at rest","headline Sun, Aug 17","selected in view Sunday, August 17, 2025"],["September 2025",0,"at rest","headline Sun, Aug 17","selected in view "]]
+  [["August 2025",0,"at rest","headline Sun, Aug 17","selected in view Sunday, August 17, 2025"],["September 2025",0,"at rest","headline Sun, Aug 17","selected in view "]]
+4 html dir turned at rest | ltr
+  [["August 2025",0,"at rest","headline Sun, Aug 17","selected in view Sunday, August 17, 2025"],["August 2025",0,"at rest","headline Sun, Aug 17","selected in view Sunday, August 17, 2025"],["August 2025",0,"at rest","headline Sun, Aug 17","selected in view Sunday, August 17, 2025"]]
+  [["August 2025",0,"at rest","headline Sun, Aug 17","selected in view Sunday, August 17, 2025"],["August 2025",0,"at rest","headline Sun, Aug 17","selected in view Sunday, August 17, 2025"],["August 2025",0,"at rest","headline Sun, Aug 17","selected in view Sunday, August 17, 2025"]]
+  [["August 2025",0,"at rest","headline Sun, Aug 17","selected in view Sunday, August 17, 2025"],["August 2025",0,"at rest","headline Sun, Aug 17","selected in view Sunday, August 17, 2025"],["August 2025",0,"at rest","headline Sun, Aug 17","selected in view Sunday, August 17, 2025"]]
+5 content-visibility hidden during next, 5s later, then next | ltr
+  [["August 2025",0,"at rest","headline Sun, Aug 17","selected in view Sunday, August 17, 2025"],"height while hidden 0",["September 2025",358,"free","headline Sun, Aug 17","selected in view "],["October 2025",0,"at rest","headline Sun, Aug 17","selected in view "]]
+  [["August 2025",0,"at rest","headline Sun, Aug 17","selected in view Sunday, August 17, 2025"],"height while hidden 0",["September 2025",358,"free","headline Sun, Aug 17","selected in view "],["October 2025",0,"at rest","headline Sun, Aug 17","selected in view "]]
+6 two fingers: one holds the months in the scroll of next, one rests on the header; the first leaves, then the second | ltr
+  [["August 2025",0,"at rest","headline Sun, Aug 17","selected in view Sunday, August 17, 2025"],"held",["September 2025",-60,"free","headline Sun, Aug 17","selected in view "],"first left",["September 2025",-60,"free","headline Sun, Aug 17","selected in view "],"both left",["September 2025",-60,"free","headline Sun, Aug 17","selected in view "]]
+  [["August 2025",0,"at rest","headline Sun, Aug 17","selected in view Sunday, August 17, 2025"],"held",["September 2025",-60,"free","headline Sun, Aug 17","selected in view "],"first left",["September 2025",-60,"free","headline Sun, Aug 17","selected in view "],"both left",["September 2025",-60,"free","headline Sun, Aug 17","selected in view "]]
+  [["August 2025",0,"at rest","headline Sun, Aug 17","selected in view Sunday, August 17, 2025"],"held",["September 2025",-60,"free","headline Sun, Aug 17","selected in view "],"first left",["September 2025",-60,"free","headline Sun, Aug 17","selected in view "],"both left",["September 2025",-60,"free","headline Sun, Aug 17","selected in view "]]
+1 a phone turns and turns back, main is a grid from 600px, then next and OK | rtl
+  [["August 2025",0,"at rest","headline Sun, Aug 17","selected in view Sunday, August 17, 2025"],["August 2025",0,"at rest","headline Sun, Aug 17","selected in view Sunday, August 17, 2025"],["August 2025",0,"at rest","headline Sun, Aug 17","selected in view Sunday, August 17, 2025"],["September 2025",0,"at rest","headline Sun, Aug 17","selected in view "],"OK: 2025-08-17"]
+  [["August 2025",0,"at rest","headline Sun, Aug 17","selected in view Sunday, August 17, 2025"],["August 2025",0,"at rest","headline Sun, Aug 17","selected in view Sunday, August 17, 2025"],["August 2025",0,"at rest","headline Sun, Aug 17","selected in view Sunday, August 17, 2025"],["September 2025",0,"at rest","headline Sun, Aug 17","selected in view "],"OK: 2025-08-17"]
+  [["August 2025",0,"at rest","headline Sun, Aug 17","selected in view Sunday, August 17, 2025"],["August 2025",0,"at rest","headline Sun, Aug 17","selected in view Sunday, August 17, 2025"],["August 2025",0,"at rest","headline Sun, Aug 17","selected in view Sunday, August 17, 2025"],["September 2025",0,"at rest","headline Sun, Aug 17","selected in view "],"OK: 2025-08-17"]
+2 the same turn with the list of years open | rtl
+  [["August 2025",0,"at rest","headline Sun, Aug 17","selected in view Sunday, August 17, 2025"],"first year 2014","first year 2014",["August 2025",0,"at rest","headline Sun, Aug 17","selected in view Sunday, August 17, 2025"]]
+  [["August 2025",0,"at rest","headline Sun, Aug 17","selected in view Sunday, August 17, 2025"],"first year 2014","first year 2014",["August 2025",0,"at rest","headline Sun, Aug 17","selected in view Sunday, August 17, 2025"]]
+3 zoom 1.25 on main before the opening | rtl
+  [["August 2025",0,"at rest","headline Sun, Aug 17","selected in view Sunday, August 17, 2025"],["September 2025",0,"at rest","headline Sun, Aug 17","selected in view "]]
+  [["August 2025",0,"at rest","headline Sun, Aug 17","selected in view Sunday, August 17, 2025"],["September 2025",0,"at rest","headline Sun, Aug 17","selected in view "]]
+4 html dir turned at rest | rtl
+  [["August 2025",0,"at rest","headline Sun, Aug 17","selected in view Sunday, August 17, 2025"],["August 2025",0,"at rest","headline Sun, Aug 17","selected in view Sunday, August 17, 2025"],["August 2025",0,"at rest","headline Sun, Aug 17","selected in view Sunday, August 17, 2025"]]
+  [["August 2025",0,"at rest","headline Sun, Aug 17","selected in view Sunday, August 17, 2025"],["August 2025",0,"at rest","headline Sun, Aug 17","selected in view Sunday, August 17, 2025"],["August 2025",0,"at rest","headline Sun, Aug 17","selected in view Sunday, August 17, 2025"]]
+  [["August 2025",0,"at rest","headline Sun, Aug 17","selected in view Sunday, August 17, 2025"],["August 2025",0,"at rest","headline Sun, Aug 17","selected in view Sunday, August 17, 2025"],["August 2025",0,"at rest","headline Sun, Aug 17","selected in view Sunday, August 17, 2025"]]
+5 content-visibility hidden during next, 5s later, then next | rtl
+  [["August 2025",0,"at rest","headline Sun, Aug 17","selected in view Sunday, August 17, 2025"],"height while hidden 0",["September 2025",-358,"free","headline Sun, Aug 17","selected in view "],["October 2025",0,"at rest","headline Sun, Aug 17","selected in view "]]
+  [["August 2025",0,"at rest","headline Sun, Aug 17","selected in view Sunday, August 17, 2025"],"height while hidden 0",["September 2025",-358,"free","headline Sun, Aug 17","selected in view "],["October 2025",0,"at rest","headline Sun, Aug 17","selected in view "]]
+6 two fingers: one holds the months in the scroll of next, one rests on the header; the first leaves, then the second | rtl
+  [["August 2025",0,"at rest","headline Sun, Aug 17","selected in view Sunday, August 17, 2025"],"held",["September 2025",60,"free","headline Sun, Aug 17","selected in view "],"first left",["September 2025",60,"free","headline Sun, Aug 17","selected in view "],"both left",["September 2025",60,"free","headline Sun, Aug 17","selected in view "]]
+  [["August 2025",0,"at rest","headline Sun, Aug 17","selected in view Sunday, August 17, 2025"],"held",["September 2025",65,"free","headline Sun, Aug 17","selected in view "],"first left",["September 2025",65,"free","headline Sun, Aug 17","selected in view "],"both left",["September 2025",65,"free","headline Sun, Aug 17","selected in view "]]
+  [["August 2025",0,"at rest","headline Sun, Aug 17","selected in view Sunday, August 17, 2025"],"held",["September 2025",65,"free","headline Sun, Aug 17","selected in view "],"first left",["September 2025",65,"free","headline Sun, Aug 17","selected in view "],"both left",["September 2025",65,"free","headline Sun, Aug 17","selected in view "]]
+
+## webkit
+1 a phone turns and turns back, main is a grid from 600px, then next and OK | ltr
+  [["August 2025",0,"at rest","headline Sun, Aug 17","selected in view Sunday, August 17, 2025"],["July 2025",0,"at rest","headline Sun, Aug 17","selected in view "],["June 2025",0,"at rest","headline Sun, Aug 17","selected in view "],["July 2025",0,"at rest","headline Sun, Aug 17","selected in view "],"OK: 2025-08-17"]
+  [["August 2025",0,"at rest","headline Sun, Aug 17","selected in view Sunday, August 17, 2025"],["July 2025",0,"at rest","headline Sun, Aug 17","selected in view "],["June 2025",0,"at rest","headline Sun, Aug 17","selected in view "],["July 2025",0,"at rest","headline Sun, Aug 17","selected in view "],"OK: 2025-08-17"]
+  [["August 2025",0,"at rest","headline Sun, Aug 17","selected in view Sunday, August 17, 2025"],["July 2025",0,"at rest","headline Sun, Aug 17","selected in view "],["June 2025",0,"at rest","headline Sun, Aug 17","selected in view "],["July 2025",0,"at rest","headline Sun, Aug 17","selected in view "],"OK: 2025-08-17"]
+2 the same turn with the list of years open | ltr
+  [["August 2025",0,"at rest","headline Sun, Aug 17","selected in view Sunday, August 17, 2025"],"first year 2014","first year 2014",["August 2025",0,"at rest","headline Sun, Aug 17","selected in view Sunday, August 17, 2025"]]
+  [["August 2025",0,"at rest","headline Sun, Aug 17","selected in view Sunday, August 17, 2025"],"first year 2014","first year 2014",["August 2025",0,"at rest","headline Sun, Aug 17","selected in view Sunday, August 17, 2025"]]
+3 zoom 1.25 on main before the opening | ltr
+  [["August 2025",0,"at rest","headline Sun, Aug 17","selected in view Sunday, August 17, 2025"],["September 2025",0,"at rest","headline Sun, Aug 17","selected in view "]]
+  [["August 2025",0,"at rest","headline Sun, Aug 17","selected in view Sunday, August 17, 2025"],["September 2025",0,"at rest","headline Sun, Aug 17","selected in view "]]
+4 html dir turned at rest | ltr
+  [["August 2025",0,"at rest","headline Sun, Aug 17","selected in view Sunday, August 17, 2025"],["August 2025",0,"at rest","headline Sun, Aug 17","selected in view Sunday, August 17, 2025"],["September 2025",0,"at rest","headline Sun, Aug 17","selected in view "]]
+  [["August 2025",0,"at rest","headline Sun, Aug 17","selected in view Sunday, August 17, 2025"],["August 2025",0,"at rest","headline Sun, Aug 17","selected in view Sunday, August 17, 2025"],["September 2025",0,"at rest","headline Sun, Aug 17","selected in view "]]
+  [["August 2025",0,"at rest","headline Sun, Aug 17","selected in view Sunday, August 17, 2025"],["August 2025",0,"at rest","headline Sun, Aug 17","selected in view Sunday, August 17, 2025"],["September 2025",0,"at rest","headline Sun, Aug 17","selected in view "]]
+5 content-visibility hidden during next, 5s later, then next | ltr
+  [["August 2025",0,"at rest","headline Sun, Aug 17","selected in view Sunday, August 17, 2025"],"height while hidden 0",["September 2025",0,"at rest","headline Sun, Aug 17","selected in view "],["October 2025",0,"at rest","headline Sun, Aug 17","selected in view "]]
+  [["August 2025",0,"at rest","headline Sun, Aug 17","selected in view Sunday, August 17, 2025"],"height while hidden 0",["September 2025",0,"at rest","headline Sun, Aug 17","selected in view "],["October 2025",0,"at rest","headline Sun, Aug 17","selected in view "]]
+1 a phone turns and turns back, main is a grid from 600px, then next and OK | rtl
+  [["August 2025",0,"at rest","headline Sun, Aug 17","selected in view Sunday, August 17, 2025"],["July 2025",0,"at rest","headline Sun, Aug 17","selected in view "],["June 2025",0,"at rest","headline Sun, Aug 17","selected in view "],["July 2025",0,"at rest","headline Sun, Aug 17","selected in view "],"OK: 2025-08-17"]
+  [["August 2025",0,"at rest","headline Sun, Aug 17","selected in view Sunday, August 17, 2025"],["July 2025",0,"at rest","headline Sun, Aug 17","selected in view "],["June 2025",0,"at rest","headline Sun, Aug 17","selected in view "],["July 2025",0,"at rest","headline Sun, Aug 17","selected in view "],"OK: 2025-08-17"]
+  [["August 2025",0,"at rest","headline Sun, Aug 17","selected in view Sunday, August 17, 2025"],["July 2025",0,"at rest","headline Sun, Aug 17","selected in view "],["June 2025",0,"at rest","headline Sun, Aug 17","selected in view "],["July 2025",0,"at rest","headline Sun, Aug 17","selected in view "],"OK: 2025-08-17"]
+2 the same turn with the list of years open | rtl
+  [["August 2025",0,"at rest","headline Sun, Aug 17","selected in view Sunday, August 17, 2025"],"first year 2014","first year 2014",["August 2025",0,"at rest","headline Sun, Aug 17","selected in view Sunday, August 17, 2025"]]
+  [["August 2025",0,"at rest","headline Sun, Aug 17","selected in view Sunday, August 17, 2025"],"first year 2014","first year 2014",["August 2025",0,"at rest","headline Sun, Aug 17","selected in view Sunday, August 17, 2025"]]
+3 zoom 1.25 on main before the opening | rtl
+  [["August 2025",-103,"at rest","headline Sun, Aug 17","selected in view Sunday, August 17, 2025"],["September 2025",-103,"at rest","headline Sun, Aug 17","selected in view "]]
+  [["August 2025",-103,"at rest","headline Sun, Aug 17","selected in view Sunday, August 17, 2025"],["September 2025",-103,"at rest","headline Sun, Aug 17","selected in view "]]
+4 html dir turned at rest | rtl
+  [["August 2025",0,"at rest","headline Sun, Aug 17","selected in view Sunday, August 17, 2025"],["August 2025",0,"at rest","headline Sun, Aug 17","selected in view Sunday, August 17, 2025"],["September 2025",0,"at rest","headline Sun, Aug 17","selected in view "]]
+  [["August 2025",0,"at rest","headline Sun, Aug 17","selected in view Sunday, August 17, 2025"],["August 2025",0,"at rest","headline Sun, Aug 17","selected in view Sunday, August 17, 2025"],["September 2025",0,"at rest","headline Sun, Aug 17","selected in view "]]
+  [["August 2025",0,"at rest","headline Sun, Aug 17","selected in view Sunday, August 17, 2025"],["August 2025",0,"at rest","headline Sun, Aug 17","selected in view Sunday, August 17, 2025"],["September 2025",0,"at rest","headline Sun, Aug 17","selected in view "]]
+5 content-visibility hidden during next, 5s later, then next | rtl
+  [["August 2025",0,"at rest","headline Sun, Aug 17","selected in view Sunday, August 17, 2025"],"height while hidden 0",["September 2025",0,"at rest","headline Sun, Aug 17","selected in view "],["October 2025",0,"at rest","headline Sun, Aug 17","selected in view "]]
+  [["August 2025",0,"at rest","headline Sun, Aug 17","selected in view Sunday, August 17, 2025"],"height while hidden 0",["September 2025",0,"at rest","headline Sun, Aug 17","selected in view "],["October 2025",0,"at rest","headline Sun, Aug 17","selected in view "]]
+
+## firefox, three of the cases
+1 a phone turns and turns back, main is a grid from 600px, then next and OK | ltr
+  [["August 2025",0,"at rest","headline Sun, Aug 17","selected in view Sunday, August 17, 2025"],["August 2025",0,"at rest","headline Sun, Aug 17","selected in view Sunday, August 17, 2025"],["August 2025",0,"at rest","headline Sun, Aug 17","selected in view Sunday, August 17, 2025"],["September 2025",0,"at rest","headline Sun, Aug 17","selected in view "],"OK: 2025-08-17"]
+  [["August 2025",0,"at rest","headline Sun, Aug 17","selected in view Sunday, August 17, 2025"],["August 2025",0,"at rest","headline Sun, Aug 17","selected in view Sunday, August 17, 2025"],["August 2025",0,"at rest","headline Sun, Aug 17","selected in view Sunday, August 17, 2025"],["September 2025",0,"at rest","headline Sun, Aug 17","selected in view "],"OK: 2025-08-17"]
+  [["August 2025",0,"at rest","headline Sun, Aug 17","selected in view Sunday, August 17, 2025"],["August 2025",0,"at rest","headline Sun, Aug 17","selected in view Sunday, August 17, 2025"],["August 2025",0,"at rest","headline Sun, Aug 17","selected in view Sunday, August 17, 2025"],["September 2025",0,"at rest","headline Sun, Aug 17","selected in view "],"OK: 2025-08-17"]
+4 html dir turned at rest | ltr
+  [["August 2025",0,"at rest","headline Sun, Aug 17","selected in view Sunday, August 17, 2025"],["August 2025",0,"at rest","headline Sun, Aug 17","selected in view Sunday, August 17, 2025"],["July 2025",0,"at rest","headline Sun, Aug 17","selected in view "]]
+  [["August 2025",0,"at rest","headline Sun, Aug 17","selected in view Sunday, August 17, 2025"],["August 2025",0,"at rest","headline Sun, Aug 17","selected in view Sunday, August 17, 2025"],["July 2025",0,"at rest","headline Sun, Aug 17","selected in view "]]
+  [["August 2025",0,"at rest","headline Sun, Aug 17","selected in view Sunday, August 17, 2025"],["August 2025",0,"at rest","headline Sun, Aug 17","selected in view Sunday, August 17, 2025"],["July 2025",0,"at rest","headline Sun, Aug 17","selected in view "]]
+5 content-visibility hidden during next, 5s later, then next | ltr
+  [["August 2025",0,"at rest","headline Sun, Aug 17","selected in view Sunday, August 17, 2025"],"height while hidden 336",["September 2025",0,"at rest","headline Sun, Aug 17","selected in view "],["October 2025",0,"at rest","headline Sun, Aug 17","selected in view "]]
+  [["August 2025",0,"at rest","headline Sun, Aug 17","selected in view Sunday, August 17, 2025"],"height while hidden 336",["September 2025",0,"at rest","headline Sun, Aug 17","selected in view "],["October 2025",0,"at rest","headline Sun, Aug 17","selected in view "]]
+1 a phone turns and turns back, main is a grid from 600px, then next and OK | rtl
+  [["August 2025",0,"at rest","headline Sun, Aug 17","selected in view Sunday, August 17, 2025"],["August 2025",0,"at rest","headline Sun, Aug 17","selected in view Sunday, August 17, 2025"],["August 2025",0,"at rest","headline Sun, Aug 17","selected in view Sunday, August 17, 2025"],["September 2025",0,"at rest","headline Sun, Aug 17","selected in view "],"OK: 2025-08-17"]
+  [["August 2025",0,"at rest","headline Sun, Aug 17","selected in view Sunday, August 17, 2025"],["August 2025",0,"at rest","headline Sun, Aug 17","selected in view Sunday, August 17, 2025"],["August 2025",0,"at rest","headline Sun, Aug 17","selected in view Sunday, August 17, 2025"],["September 2025",0,"at rest","headline Sun, Aug 17","selected in view "],"OK: 2025-08-17"]
+  [["August 2025",0,"at rest","headline Sun, Aug 17","selected in view Sunday, August 17, 2025"],["August 2025",0,"at rest","headline Sun, Aug 17","selected in view Sunday, August 17, 2025"],["August 2025",0,"at rest","headline Sun, Aug 17","selected in view Sunday, August 17, 2025"],["September 2025",0,"at rest","headline Sun, Aug 17","selected in view "],"OK: 2025-08-17"]
+4 html dir turned at rest | rtl
+  [["August 2025",0,"at rest","headline Sun, Aug 17","selected in view Sunday, August 17, 2025"],["August 2025",0,"at rest","headline Sun, Aug 17","selected in view Sunday, August 17, 2025"],["July 2025",0,"at rest","headline Sun, Aug 17","selected in view "]]
+  [["August 2025",0,"at rest","headline Sun, Aug 17","selected in view Sunday, August 17, 2025"],["August 2025",0,"at rest","headline Sun, Aug 17","selected in view Sunday, August 17, 2025"],["July 2025",0,"at rest","headline Sun, Aug 17","selected in view "]]
+  [["August 2025",0,"at rest","headline Sun, Aug 17","selected in view Sunday, August 17, 2025"],["August 2025",0,"at rest","headline Sun, Aug 17","selected in view Sunday, August 17, 2025"],["July 2025",0,"at rest","headline Sun, Aug 17","selected in view "]]
+5 content-visibility hidden during next, 5s later, then next | rtl
+  [["August 2025",0,"at rest","headline Sun, Aug 17","selected in view Sunday, August 17, 2025"],"height while hidden 336",["September 2025",0,"at rest","headline Sun, Aug 17","selected in view "],["October 2025",0,"at rest","headline Sun, Aug 17","selected in view "]]
+  [["August 2025",0,"at rest","headline Sun, Aug 17","selected in view Sunday, August 17, 2025"],"height while hidden 336",["September 2025",0,"at rest","headline Sun, Aug 17","selected in view "],["October 2025",0,"at rest","headline Sun, Aug 17","selected in view "]]
+
+# 3. A page zoom by the user while the picker is open. Probe ../probes/page-zoom-open-4.mjs.txt, over the built package
+webkit, 4 tries each: the month at rest at page zoom 1, after the zoom, and after the return to 1
+ltr and rtl alike: 0.8 and 0.9: Aug > Jul > Aug, 16 of 16. 1.1, 1.25 and 1.5: Aug > Sep > Aug, 24 of 24.
+chromium, 3 tries each, the device scale factor and the window's size changed by the protocol to those of a zoom of 0.8, 1.1, 1.25 and 1.5: August in 24 of 24. It is no page zoom.
+A page zoom that was set before the opening (0.8 to 2) shows August and every day of it, in webkit. Probe ../probes/page-zoom-4.mjs.txt
+
+# 4. A CSS zoom of an ancestor, set before the opening: the boxes of the calendar and of its month, and the days that aren't wholly in it. Probe ../probes/zoom-4.browser.test.ts.txt
+## chromium
+zoom 1 ltr: {"calendar":[80,440],"month":[80,440],"daysOutside":""}
+zoom 1 rtl: {"calendar":[80,440],"month":[80,440],"daysOutside":""}
+zoom 1.25 ltr: {"calendar":[35,485],"month":[35,485],"daysOutside":""}
+zoom 1.25 rtl: {"calendar":[35,485],"month":[35,485],"daysOutside":""}
+zoom 0.8 ltr: {"calendar":[116,404],"month":[116,404],"daysOutside":""}
+zoom 0.8 rtl: {"calendar":[116,404],"month":[116,404],"daysOutside":""}
+## firefox
+zoom 1 ltr: {"calendar":[80,440],"month":[80.03334045410156,440.03334045410156],"daysOutside":""}
+zoom 1 rtl: {"calendar":[80,440],"month":[79.96665954589844,439.96665954589844],"daysOutside":""}
+zoom 1.25 ltr: {"calendar":[35,485],"month":[35,485],"daysOutside":""}
+zoom 1.25 rtl: {"calendar":[35,485],"month":[35,485],"daysOutside":""}
+zoom 0.8 ltr: {"calendar":[116,404],"month":[116,404],"daysOutside":""}
+zoom 0.8 rtl: {"calendar":[116,404],"month":[116,404],"daysOutside":""}
+## webkit
+zoom 1 ltr: {"calendar":[80,440],"month":[80,440],"daysOutside":""}
+zoom 1 rtl: {"calendar":[80,440],"month":[80,440],"daysOutside":""}
+zoom 1.25 ltr: {"calendar":[35,485],"month":[35,597.5],"daysOutside":"1 2 8 9 15 16 22 23 29 30"}
+zoom 1.25 rtl: {"calendar":[35,485],"month":[-77.5,485],"daysOutside":"1 2 8 9 15 16 22 23 29 30"}
+zoom 0.8 ltr: {"calendar":[116,404],"month":[116,346.390625],"daysOutside":""}
+zoom 0.8 rtl: {"calendar":[116,404],"month":[173.609375,404],"daysOutside":""}
+A plain page without the package, at zoom 1.25: a container of 360px is 450px wide in both, and its child of 100cqi is 562.5px wide in webkit and 450 in chromium.
+
+# 5. The code before this repair, src/date-picker of 841283e43, with the same probes
+## webkit
+1 a phone turns and turns back, main is a grid from 600px, then next and OK | ltr
+  [["August 2025",0,"at rest","headline Sun, Aug 17","selected in view Sunday, August 17, 2025"],["July 2025",0,"at rest","headline Sun, Aug 17","selected in view "],["June 2025",0,"at rest","headline Sun, Aug 17","selected in view "],["July 2025",0,"at rest","headline Sun, Aug 17","selected in view "],"OK: 2025-08-17"]
+  [["August 2025",0,"at rest","headline Sun, Aug 17","selected in view Sunday, August 17, 2025"],["July 2025",0,"at rest","headline Sun, Aug 17","selected in view "],["June 2025",0,"at rest","headline Sun, Aug 17","selected in view "],["July 2025",0,"at rest","headline Sun, Aug 17","selected in view "],"OK: 2025-08-17"]
+  [["August 2025",0,"at rest","headline Sun, Aug 17","selected in view Sunday, August 17, 2025"],["July 2025",0,"at rest","headline Sun, Aug 17","selected in view "],["June 2025",0,"at rest","headline Sun, Aug 17","selected in view "],["July 2025",0,"at rest","headline Sun, Aug 17","selected in view "],"OK: 2025-08-17"]
+4 html dir turned at rest | ltr
+  [["August 2025",0,"at rest","headline Sun, Aug 17","selected in view Sunday, August 17, 2025"],["August 2025",0,"at rest","headline Sun, Aug 17","selected in view Sunday, August 17, 2025"],["September 2025",0,"at rest","headline Sun, Aug 17","selected in view "]]
+  [["August 2025",0,"at rest","headline Sun, Aug 17","selected in view Sunday, August 17, 2025"],["August 2025",0,"at rest","headline Sun, Aug 17","selected in view Sunday, August 17, 2025"],["September 2025",0,"at rest","headline Sun, Aug 17","selected in view "]]
+  [["August 2025",0,"at rest","headline Sun, Aug 17","selected in view Sunday, August 17, 2025"],["August 2025",0,"at rest","headline Sun, Aug 17","selected in view Sunday, August 17, 2025"],["September 2025",0,"at rest","headline Sun, Aug 17","selected in view "]]
+1 a phone turns and turns back, main is a grid from 600px, then next and OK | rtl
+  [["August 2025",0,"at rest","headline Sun, Aug 17","selected in view Sunday, August 17, 2025"],["July 2025",0,"at rest","headline Sun, Aug 17","selected in view "],["June 2025",0,"at rest","headline Sun, Aug 17","selected in view "],["July 2025",0,"at rest","headline Sun, Aug 17","selected in view "],"OK: 2025-08-17"]
+  [["August 2025",0,"at rest","headline Sun, Aug 17","selected in view Sunday, August 17, 2025"],["July 2025",0,"at rest","headline Sun, Aug 17","selected in view "],["June 2025",0,"at rest","headline Sun, Aug 17","selected in view "],["July 2025",0,"at rest","headline Sun, Aug 17","selected in view "],"OK: 2025-08-17"]
+  [["August 2025",0,"at rest","headline Sun, Aug 17","selected in view Sunday, August 17, 2025"],["July 2025",0,"at rest","headline Sun, Aug 17","selected in view "],["June 2025",0,"at rest","headline Sun, Aug 17","selected in view "],["July 2025",0,"at rest","headline Sun, Aug 17","selected in view "],"OK: 2025-08-17"]
+4 html dir turned at rest | rtl
+  [["August 2025",0,"at rest","headline Sun, Aug 17","selected in view Sunday, August 17, 2025"],["August 2025",0,"at rest","headline Sun, Aug 17","selected in view Sunday, August 17, 2025"],["September 2025",0,"at rest","headline Sun, Aug 17","selected in view "]]
+  [["August 2025",0,"at rest","headline Sun, Aug 17","selected in view Sunday, August 17, 2025"],["August 2025",0,"at rest","headline Sun, Aug 17","selected in view Sunday, August 17, 2025"],["September 2025",0,"at rest","headline Sun, Aug 17","selected in view "]]
+  [["August 2025",0,"at rest","headline Sun, Aug 17","selected in view Sunday, August 17, 2025"],["August 2025",0,"at rest","headline Sun, Aug 17","selected in view Sunday, August 17, 2025"],["September 2025",0,"at rest","headline Sun, Aug 17","selected in view "]]
+## chromium
+5 content-visibility hidden during next, 5s later, then next | ltr
+  [["August 2025",0,"at rest","headline Sun, Aug 17","selected in view Sunday, August 17, 2025"],"height while hidden 0",["September 2025",358,"free","headline Sun, Aug 17","selected in view "],["October 2025",0,"at rest","headline Sun, Aug 17","selected in view "]]
+  [["August 2025",0,"at rest","headline Sun, Aug 17","selected in view Sunday, August 17, 2025"],"height while hidden 0",["September 2025",358,"free","headline Sun, Aug 17","selected in view "],["October 2025",0,"at rest","headline Sun, Aug 17","selected in view "]]
+6 two fingers: one holds the months in the scroll of next, one rests on the header; the first leaves, then the second | ltr
+  [["August 2025",0,"at rest","headline Sun, Aug 17","selected in view Sunday, August 17, 2025"],"held",["September 2025",-60,"free","headline Sun, Aug 17","selected in view "],"first left",["September 2025",-60,"free","headline Sun, Aug 17","selected in view "],"both left",["September 2025",-60,"free","headline Sun, Aug 17","selected in view "]]
+  [["August 2025",0,"at rest","headline Sun, Aug 17","selected in view Sunday, August 17, 2025"],"held",["September 2025",-60,"free","headline Sun, Aug 17","selected in view "],"first left",["September 2025",-60,"free","headline Sun, Aug 17","selected in view "],"both left",["September 2025",-60,"free","headline Sun, Aug 17","selected in view "]]
+  [["August 2025",0,"at rest","headline Sun, Aug 17","selected in view Sunday, August 17, 2025"],"held",["September 2025",-60,"free","headline Sun, Aug 17","selected in view "],"first left",["September 2025",-60,"free","headline Sun, Aug 17","selected in view "],"both left",["September 2025",-60,"free","headline Sun, Aug 17","selected in view "]]
+5 content-visibility hidden during next, 5s later, then next | rtl
+  [["August 2025",0,"at rest","headline Sun, Aug 17","selected in view Sunday, August 17, 2025"],"height while hidden 0",["September 2025",-358,"free","headline Sun, Aug 17","selected in view "],["October 2025",0,"at rest","headline Sun, Aug 17","selected in view "]]
+  [["August 2025",0,"at rest","headline Sun, Aug 17","selected in view Sunday, August 17, 2025"],"height while hidden 0",["September 2025",-358,"free","headline Sun, Aug 17","selected in view "],["October 2025",0,"at rest","headline Sun, Aug 17","selected in view "]]
+6 two fingers: one holds the months in the scroll of next, one rests on the header; the first leaves, then the second | rtl
+  [["August 2025",0,"at rest","headline Sun, Aug 17","selected in view Sunday, August 17, 2025"],"held",["September 2025",65,"free","headline Sun, Aug 17","selected in view "],"first left",["September 2025",65,"free","headline Sun, Aug 17","selected in view "],"both left",["September 2025",65,"free","headline Sun, Aug 17","selected in view "]]
+  [["August 2025",0,"at rest","headline Sun, Aug 17","selected in view Sunday, August 17, 2025"],"held",["September 2025",60,"free","headline Sun, Aug 17","selected in view "],"first left",["September 2025",60,"free","headline Sun, Aug 17","selected in view "],"both left",["September 2025",60,"free","headline Sun, Aug 17","selected in view "]]
+  [["August 2025",0,"at rest","headline Sun, Aug 17","selected in view Sunday, August 17, 2025"],"held",["September 2025",60,"free","headline Sun, Aug 17","selected in view "],"first left",["September 2025",60,"free","headline Sun, Aug 17","selected in view "],"both left",["September 2025",60,"free","headline Sun, Aug 17","selected in view "]]
+## chromium, the direction at rest, 3 tries
+wrapper dir turned | ltr | rest: 0/3 bad ["ok","August 2025",0,"","","Sunday, August 17, 2025"]
+wrapper dir turned | rtl | rest: 0/3 bad ["ok","August 2025",0,"","","Sunday, August 17, 2025"]
+host dir turned | ltr | rest: 0/3 bad ["ok","August 2025",0,"","","Sunday, August 17, 2025"]
+host dir turned | rtl | rest: 0/3 bad ["ok","August 2025",0,"","","Sunday, August 17, 2025"]

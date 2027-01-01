@@ -1,0 +1,31 @@
+
+import { readFileSync, writeFileSync } from 'node:fs';
+import { execFileSync, spawnSync } from 'node:child_process';
+const site='/workspaces/worktrees/c/packages/site/', S='/tmp/claude-1000/s/672259552836/scratchpad';
+const SM=JSON.parse(readFileSync(S+'/probe/muts.json','utf8'));
+const names=process.argv.slice(2);
+const T={flexShares:'side by side as Material',windowWidth:'cells one under another|784px',cellWidthIgnored:'in its place|without a size',heightKept:'keeping its ratio|without a size',mediaNoFill:'one under another|side by side as Material',noLabel:'as its label|label.s line',lineAsArticle:'label.s line.*2560px',noPlayer:'in its place|before the reader plays|keeping its ratio',noPreload:'in its place|before the reader plays',noReferrer:'referrer',mediaNoMax:'1024px wide|keeping its ratio',darkBox:'light surface in the box'};
+const FC={SITE_ROADMAP:'tests/fixture/roadmap-empty',SITE_COMPONENT_CONTENT:'tests/fixture/content-none',SITE_COMPONENT_ICONS:'tests/fixture/spec-copy-icons.ts',SITE_COMPONENT_CATEGORIES:'tests/fixture/spec-copy-categories.ts',SITE_COMPONENT_ELEMENTS:'tests/fixture/spec-copy-elements.ts',SITE_HOME_COMPONENTS:'tests/fixture/home-components-none.ts'};
+const run=(cmd,args,env={})=>spawnSync(cmd,args,{cwd:site,encoding:'utf8',maxBuffer:2**28,env:{...process.env,ASTRO_TELEMETRY_DISABLED:'1',MX_STAR_COUNT:'',...env}});
+const gate=()=>{for(;;){const a=+/"anon":(\d+)/.exec(execFileSync('.scripts/coordinator.sh',['status','memory'],{cwd:'/workspaces/worktrees/c',encoding:'utf8'}))[1];if(a<11000)return a;execFileSync('sleep',['5']);}};
+const build=()=>{const a=run('aube',['exec','--','astro','build','--force']);if(a.status)return a.stdout.slice(-800)+a.stderr.slice(-1500);const b=run('aube',['exec','--','astro','build','--force','--outDir','tests/fixture/dist/spec-copy'],{SITE_SPEC_COPY:'tests/fixture/spec-copy',...FC});return b.status?b.stderr.slice(-1500):null;};
+for(const n of names){
+  const t0=Date.now();
+  const [f,a,b]=n==='none'?['src/spec/markdown.ts','','']:SM[n];
+  const orig=readFileSync(site+f,'utf8');
+  if(n!=='none'&&orig.split(a).length!==2){console.log(n,'NO MATCH');continue;}
+  try{
+    writeFileSync(site+f,n==='none'?orig:orig.split(a).join(b));
+    const fail=build();
+    if(fail){console.log('## '+n+' BUILD FAILED '+fail);continue;}
+    for(const e of ['chromium','firefox','webkit']){
+      const g=gate();
+      const r=run('node',['/workspaces/worktrees/c/node_modules/vitest/vitest.mjs','run','-c',S+'/probe/mut.config.ts',...(T[n]?['-t',T[n]]:[]),'--reporter=json','--outputFile='+S+'/mut-'+n+'-'+e+'.json'],{MX_TEST_ENGINES:e});
+      let j;try{j=JSON.parse(readFileSync(S+'/mut-'+n+'-'+e+'.json','utf8'));}catch{console.log('## '+n+' '+e+' NO REPORT '+r.stderr.slice(-600));continue;}
+      const bad=j.testResults.flatMap(t=>t.assertionResults).filter(t=>t.status==='failed').map(t=>t.title);
+      console.log('## '+n+' '+e+' '+j.numPassedTests+' passed of '+(j.numPassedTests+j.numFailedTests)+' failed '+bad.length+' (anon '+g+')\n'+bad.map(x=>'   - '+x).join('\n'));
+    }
+  }finally{writeFileSync(site+f,orig);}
+  console.log('   '+Math.round((Date.now()-t0)/1000)+'s');
+}
+console.log('MUTDONE');

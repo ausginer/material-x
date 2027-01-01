@@ -6,13 +6,13 @@
  * so its press target is a 48×48px area centred on its icon, above the
  * primary button's.
  *
- * The space between the leading content and the label, and between the label
- * and the remove icon, is 8px (the measurements tables' "Padding between
- * elements", and figure `specs-12`). An input chip that has a primary action
- * is at least 88px wide, so that the primary button keeps a part of the chip
- * outside the remove icon's target (Material's guidelines, "Trailing icon").
+ * An input chip that has a primary action is at least 88px wide, so that the
+ * primary button keeps a part of the chip outside the remove icon's target
+ * (Material's guidelines, "Trailing icon").
  */
 :host {
+  /* A spring moves the press here, on the chip's box. */
+  --_press: 0;
   display: inline-flex;
   position: relative;
   align-items: center;
@@ -20,7 +20,24 @@
   block-size: var(--_container-height);
   max-inline-size: 100%;
   border: var(--_outline-width) solid var(--_outline-color);
-  border-radius: var(--_container-shape);
+  /*
+   * The corner at rest is a mix of the corner without an avatar and the full
+   * one, by `--_roundness`, and the press mixes it with the pressed corner. A
+   * change of the avatar is a transition of `--_roundness`. `border-radius`
+   * has none: one would smooth the press's spring (`repo:RD-156`).
+   */
+  --_roundness: 0;
+  --_rest-corner: calc(
+    var(--_container-shape) +
+      (var(--_container-shape-round) - var(--_container-shape)) *
+      var(--_roundness)
+  );
+  --_corner: calc(
+    var(--_rest-corner) +
+      (var(--_container-shape-pressed) - var(--_rest-corner)) * var(--_press)
+  );
+  border-radius: var(--_corner);
+  transition: --_roundness var(--_corner-duration) var(--_corner-easing);
   color: var(--_label-text-color);
   font-family: var(--_label-text-type-font-name);
   font-size: var(--_label-text-type-font-size);
@@ -38,11 +55,12 @@
 }
 
 :host:has(.icon:has-slotted) {
-  --_leading-space: var(--_icon-leading-space);
+  --_padding-leading: var(--_with-leading-icon-padding-leading);
 }
 
 :host:has(.avatar:has-slotted) {
-  --_leading-space: var(--_avatar-leading-space);
+  --_roundness: 1;
+  --_padding-leading: var(--_with-avatar-padding-leading);
 }
 
 .primary,
@@ -55,10 +73,11 @@
   display: flex;
   flex: 1 1 auto;
   align-items: center;
-  gap: 8px;
+  gap: var(--_gap-horizontal);
   min-inline-size: 0;
   block-size: 100%;
-  padding-inline: calc(var(--_leading-space) - var(--_outline-width)) 8px;
+  padding-inline: calc(var(--_padding-leading) - var(--_outline-width))
+    var(--_gap-horizontal);
 }
 
 .label {
@@ -75,10 +94,10 @@
 
 .icon::slotted(*) {
   flex: none;
-  inline-size: var(--_icon-size);
-  block-size: var(--_icon-size);
-  font-size: var(--_icon-size);
-  color: var(--_icon-color);
+  inline-size: var(--_leading-icon-size);
+  block-size: var(--_leading-icon-size);
+  font-size: var(--_leading-icon-size);
+  color: var(--_leading-icon-color);
   pointer-events: none;
 }
 
@@ -96,13 +115,13 @@
   position: relative;
   flex: none;
   place-items: center;
-  inline-size: var(--_remove-icon-size);
-  block-size: var(--_remove-icon-size);
+  inline-size: var(--_trailing-icon-size);
+  block-size: var(--_trailing-icon-size);
   margin-inline-end: calc(
-    var(--_remove-icon-trailing-space) - var(--_outline-width)
+    var(--_with-trailing-icon-padding-trailing) - var(--_outline-width)
   );
   border-radius: 50%;
-  color: var(--_remove-icon-color);
+  color: var(--_trailing-icon-color);
 }
 
 .close {
@@ -111,28 +130,31 @@
   fill: currentColor;
 }
 
-.ripple {
-  border-radius: calc(var(--_container-shape) - var(--_outline-width));
+/* More specific than the ripple's own rule. The ripple is inside the border. */
+:host .ripple {
+  border-radius: calc(var(--_corner) - var(--_outline-width));
 }
 
 .primary:focus-visible::after {
   content: '';
   position: absolute;
   inset: calc(-1 * var(--_outline-width));
-  border-radius: var(--_container-shape);
-  outline: var(--_focus-indicator-thickness) solid var(--_focus-indicator-color);
-  outline-offset: var(--_focus-indicator-outline-offset);
+  border-radius: var(--_corner);
+  outline: var(--_focused-indicator-thickness) solid
+    var(--_focused-indicator-color);
+  outline-offset: var(--_focused-indicator-offset);
   pointer-events: none;
 }
 
 .remove:focus-visible {
-  outline: var(--_focus-indicator-thickness) solid var(--_focus-indicator-color);
-  outline-offset: var(--_focus-indicator-outline-offset);
+  outline: var(--_focused-indicator-thickness) solid
+    var(--_focused-indicator-color);
+  outline-offset: var(--_focused-indicator-offset);
 }
 
 .primary:focus-visible > .ripple::before {
-  background-color: var(--_focus-layer-color);
-  opacity: var(--_focus-layer-opacity, 0);
+  background-color: var(--_state-layer-color);
+  opacity: var(--_focused-state-layer-opacity);
 }
 
 /*
@@ -144,8 +166,9 @@
 }
 
 :host(:state(removeonly):state(focus-visible)) {
-  outline: var(--_focus-indicator-thickness) solid var(--_focus-indicator-color);
-  outline-offset: var(--_focus-indicator-outline-offset);
+  outline: var(--_focused-indicator-thickness) solid
+    var(--_focused-indicator-color);
+  outline-offset: var(--_focused-indicator-offset);
 }
 
 :host(:state(disabled)) {
@@ -163,8 +186,8 @@
   .icon::slotted(*) {
     color: color-mix(
       in srgb,
-      var(--_icon-color),
-      transparent calc(100% - var(--_icon-opacity, 1) * 100%)
+      var(--_leading-icon-color),
+      transparent calc(100% - var(--_leading-icon-opacity, 1) * 100%)
     );
   }
 
@@ -175,8 +198,8 @@
   .remove {
     color: color-mix(
       in srgb,
-      var(--_remove-icon-color),
-      transparent calc(100% - var(--_remove-icon-opacity, 1) * 100%)
+      var(--_trailing-icon-color),
+      transparent calc(100% - var(--_trailing-icon-opacity, 1) * 100%)
     );
   }
 }
@@ -207,13 +230,10 @@
 @layer {
   :host {
     --_avatar-opacity: initial;
-    --_focus-layer-color: initial;
-    --_focus-layer-opacity: initial;
-    --_icon-opacity: initial;
     --_label-text-opacity: initial;
+    --_leading-icon-opacity: initial;
     --_outline-opacity: initial;
-    --_remove-icon-opacity: initial;
-    --_state-layer-color: initial;
-    --_state-layer-opacity: initial;
+    --_shadow-color: initial;
+    --_trailing-icon-opacity: initial;
   }
 }

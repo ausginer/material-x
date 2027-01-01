@@ -1,0 +1,22 @@
+probes/section-rule.ts.txt. Read 2026-12-30 in the build of `5d4b3e77d` (its last change of the site is `865257555`), served by probes/serve.ts.txt.
+
+A first run counted the footer only when the whole of it was in view, and missed the last tab of `components/divider` in Chromium at 1920x1080, 2560x1440 and 1440x2560. This is the second run, with nine tenths.
+
+chromium 844x390 pressed 27 wrong 0  marked at the page top 0
+chromium 390x844 pressed 27 wrong 0  marked at the page top 0
+chromium 1440x900 pressed 27 wrong 0  marked at the page top 0
+chromium 1920x1080 pressed 27 wrong 0  marked at the page top 0
+chromium 2560x1440 pressed 27 wrong 0  marked at the page top 0
+chromium 1440x2560 pressed 27 wrong 1 components/checkbox pressed 0 of 4 marked 1 y 562/10105 64,555,6548,9916 end false marked at the page top 8
+firefox 844x390 pressed 27 wrong 0  marked at the page top 0
+firefox 390x844 pressed 27 wrong 0  marked at the page top 0
+firefox 1440x900 pressed 27 wrong 0  marked at the page top 0
+firefox 1920x1080 pressed 27 wrong 0  marked at the page top 0
+firefox 2560x1440 pressed 27 wrong 0  marked at the page top 0
+firefox 1440x2560 pressed 27 wrong 1 components/checkbox pressed 0 of 4 marked 1 y 566/10103 64,558,6544,9914 end false marked at the page top 7
+webkit 844x390 pressed 27 wrong 0  marked at the page top 0
+webkit 390x844 pressed 27 wrong 0  marked at the page top 0
+webkit 1440x900 pressed 27 wrong 0  marked at the page top 0
+webkit 1920x1080 pressed 27 wrong 0  marked at the page top 0
+webkit 2560x1440 pressed 27 wrong 0  marked at the page top 0
+webkit 1440x2560 pressed 27 wrong 1 components/checkbox pressed 0 of 4 marked 1 y 562/10103 64,555,6547,9914 end false marked at the page top 8

@@ -9,7 +9,19 @@ function text(html: string, extra: Chunk = {}): Chunk {
     contentChunkType: 'TEXT',
     htmlValue: html,
     updatedTimestamp: '2026-01-01T00:00:00Z',
+    flex: 1,
     ...extra,
+  };
+}
+
+function image(name: string, flex: number): Chunk {
+  return {
+    contentChunkType: 'IMAGE',
+    imageUrl: `https://a/${name}.png`,
+    altText: name,
+    footer: `<p>Caption of ${name}</p>`,
+    captionModifier: 'DO',
+    flex,
   };
 }
 
@@ -53,11 +65,39 @@ function convert(address: string, file: unknown): Conversion {
   );
 }
 
-function page(address: string, file: unknown): ConvertedPage {
+/** A content file with each chunk in a block of its own, so with no row. */
+function withoutRows(file: Chunk): Chunk {
+  const sections = file['sections'] as ReadonlyArray<
+    Readonly<{ contentBlocks: ReadonlyArray<{ contentChunks: Chunk[] }> }>
+  >;
+  return {
+    ...file,
+    sections: sections.map((part) => ({
+      ...part,
+      contentBlocks: part.contentBlocks.flatMap((block) =>
+        block.contentChunks.map((chunk) => ({
+          ...block,
+          contentChunks: [chunk],
+        })),
+      ),
+    })),
+  };
+}
+
+/** Each line of a row's mark, with the blank line before it. */
+const MARK_LINES = /\n\n<!-- \/?m3-spec:(?:row|cell)\b[^\n]*-->(?=\n)/gu;
+
+/**
+ * A page of the copy. Without its rows' marks, it is byte for byte what the
+ * converter writes for the same chunks outside a row.
+ */
+function page(address: string, file: Chunk): ConvertedPage {
   const result = convert(address, file);
-  if (result.kind !== 'page') {
+  const unmarked = convert(address, withoutRows(file));
+  if (result.kind !== 'page' || unmarked.kind !== 'page') {
     throw new Error(`${address} is left out`);
   }
+  expect(result.markdown.replaceAll(MARK_LINES, '')).toBe(unmarked.markdown);
   return result;
 }
 
@@ -112,7 +152,7 @@ describe('convertPage allow list (P1)', () => {
       content(
         section(
           'Specs',
-          text('<p>Kept</p>', { pageContentChunkId: 'chunk-id-1', flex: 2 }),
+          text('<p>Kept</p>', { pageContentChunkId: 'chunk-id-1' }),
         ),
       ),
     );
@@ -409,6 +449,19 @@ describe('convertPage what the site shows and hides (P22)', () => {
     );
   });
 
+  it('should write a caption’s custom name in bold without the spaces around it (#1346)', () => {
+    const { markdown } = page(
+      'components',
+      content(
+        section('Tab 1', {
+          ...image('a', 1),
+          captionModifierCustomName: ' Button groups ',
+        }),
+      ),
+    );
+    expect(markdown).toContain('\n\n**Button groups**\n\nCaption of a');
+  });
+
   it('should refuse a caption modifier that has no label', () => {
     expect(() =>
       convert(
@@ -480,7 +533,155 @@ describe('convertPage media', () => {
   });
 });
 
+describe('convertPage rows (repo:RD-283)', () => {
+  /** The page's Markdown under its head, with each block of `blocks` a list of chunks. */
+  function body(...blocks: Chunk[][]): string {
+    const { markdown } = page('components/switch', {
+      ...content(),
+      sections: [
+        {
+          name: 'Specs',
+          isVisible: true,
+          contentBlocks: blocks.map((contentChunks) => ({ contentChunks })),
+        },
+      ],
+    });
+    return markdown.slice(markdown.indexOf('## Specs\n\n') + 10);
+  }
+
+  /** The rows of `markdown`, each as its cells' shares and their text. */
+  function rows(markdown: string): Array<Array<[number, string]>> {
+    return [
+      ...markdown.matchAll(
+        /^<!-- m3-spec:row -->\n\n([\s\S]*?)\n?^<!-- \/m3-spec:row -->$/gmu,
+      ),
+    ].map(([, row]) =>
+      row!
+        .split('<!-- m3-spec:cell ')
+        .slice(1)
+        .map((cell) => {
+          const end = cell.indexOf(' -->');
+          return [
+            (JSON.parse(cell.slice(0, end)) as { share: number }).share,
+            cell.slice(end + 4).trim(),
+          ];
+        }),
+    );
+  }
+
+  const A = `![a](<https://a/a.png>) — size not given, \`just m3-spec-images components/switch\` → \`.m3-spec-cache/images/components/switch/specs-1.png\`\n\n**Do**\n\nCaption of a`;
+
+  it('should write each mark as a comment on a line and in a block of its own', () => {
+    expect(body([text('<h4>Label</h4><p>Text</p>'), image('a', 2)])).toBe(
+      `<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
+
+##### Label
+
+Text
+
+<!-- m3-spec:cell {"share":2} -->
+
+${A}
+
+<!-- /m3-spec:row -->
+`,
+    );
+  });
+
+  it('should give each cell the share of its chunk, in order', () => {
+    const p = (flex: number): Chunk => text('<p>t</p>', { flex });
+    expect(
+      rows(
+        body([p(1), p(2)], [p(2), p(1)], [p(1), p(1)], [p(1), p(1), p(1)]),
+      ).map((cells) => cells.map(([share]) => share)),
+    ).toEqual([
+      [1, 2],
+      [2, 1],
+      [1, 1],
+      [1, 1, 1],
+    ]);
+  });
+
+  it('should write an EMPTY or NULL chunk as a cell mark alone', () => {
+    expect(
+      rows(
+        body(
+          [{ contentChunkType: 'EMPTY', flex: 1 }, image('a', 2)],
+          [
+            text('<p>b</p>', { flex: 2 }),
+            { contentChunkType: 'NULL', flex: 1 },
+          ],
+        ),
+      ),
+    ).toEqual([
+      [
+        [1, ''],
+        [2, A],
+      ],
+      [
+        [2, 'b'],
+        [1, ''],
+      ],
+    ]);
+  });
+
+  it('should write no mark for a block of one chunk', () => {
+    expect(body([text('<p>a</p>', { flex: 2 })], [text('<p>b</p>')])).toBe(
+      'a\n\nb\n',
+    );
+  });
+
+  it('should refuse a share that the list doesn’t have', () => {
+    expect(() =>
+      body([text('<p>a</p>'), text('<p>b</p>', { flex: 3 })]),
+    ).toThrow(/components\/switch: the share 3 of a row's cell/u);
+  });
+
+  it('should keep the rows balanced where a baseline part runs from one into others', () => {
+    expect(
+      rows(
+        body(
+          [
+            text('<p>Before</p><h3>Baseline switch</h3><p>Cut</p>'),
+            image('cut', 2),
+          ],
+          [text('<h4>Cut</h4>'), image('cut', 1), image('cut', 1)],
+          [text('<p>Cut</p>'), text('<h3>Kept</h3>', { flex: 2 })],
+        ),
+      ),
+    ).toEqual([
+      [
+        [1, 'Before'],
+        [2, ''],
+      ],
+      [
+        [1, ''],
+        [2, '#### Kept'],
+      ],
+    ]);
+  });
+});
+
 describe('convertPage page left out (P14)', () => {
+  it('should leave out a component page whose every tab opens with the note in a row', () => {
+    const note = text(
+      NOTE(
+        'This is no longer recommended in the Material 3 Expressive update.',
+      ),
+    );
+    expect(
+      convert(
+        'components/segmented-buttons',
+        content(
+          section('Overview', note, image('a', 2)),
+          section('Specs', note),
+        ),
+      ).kind,
+    ).toBe('left-out');
+  });
+
   it('should leave out a component page whose every tab opens with the note', () => {
     const note = NOTE(
       'Segmented buttons are no longer recommended in the Material 3 expressive update. Use the <a href="/m3/pages/button-groups/overview/">connected button group</a> instead.',
@@ -543,6 +744,24 @@ describe('convertPage page left out (P14)', () => {
     );
   });
 
+  it('should read a page that the rulings list names for its record alone, and refuse the same chunk on another page', () => {
+    const file = content(
+      section('Applying easing', { contentChunkType: '', flex: 1 }),
+      section('Specs', text('<p>a</p>', { authorEmail: 'x' })),
+    );
+    expect(convert('styles/motion/easing-and-duration', file)).toMatchObject({
+      kind: 'left-out',
+      title: 'Switch',
+      slug: 'switch',
+      tabs: [{ name: 'Applying easing' }, { name: 'Specs' }],
+      updated: '2026-01-02T00:00:00Z',
+      latestChunk: '2026-01-01T00:00:00Z',
+    });
+    expect(() => convert('styles/shape', file)).toThrow(
+      /styles\/shape: the chunk type ``/u,
+    );
+  });
+
   it('should leave out a page that the rulings list names', () => {
     expect(
       convert(
@@ -567,6 +786,7 @@ describe('convertPage part left out (P15)', () => {
         contentChunkType: 'RESOURCE',
         libraryModuleType: 'TOKEN_TABLE',
         resourceName: 'designSystems/a/components/b',
+        flex: 1,
       },
       text('<h4>Deeper</h4><p>Dropped too</p>'),
       text('<h3>Expressive variants</h3><p>Kept after</p>'),
@@ -667,5 +887,32 @@ describe('convertPage variant table (P16)', () => {
         url: 'https://m3.material.io/components/fab#block-Overview',
       },
     ]);
+  });
+
+  describe('with a bold head (#1288)', () => {
+    const bold = content(
+      section(
+        'Overview',
+        text(
+          '<table><thead><tr><th><strong>Variant</strong></th><th><strong>M3</strong></th><th><strong>M3 Expressive</strong></th></tr></thead><tbody><tr><td>FAB</td><td>Available</td><td>Available</td></tr><tr><td>Small FAB</td><td>Available</td><td>Not recommended</td></tr></tbody></table>',
+        ),
+      ),
+    );
+
+    it('should drop the M3 column and the rows marked Not recommended', () => {
+      const { markdown } = page('components/fab', bold);
+      expect([
+        markdown.includes(
+          '| **Variant** | **M3 Expressive** |\n| --- | --- |\n| FAB | Available |\n',
+        ),
+        markdown.includes('Small FAB'),
+      ]).toEqual([true, false]);
+    });
+
+    it('should name the table in the page’s head', () => {
+      expect(page('components/fab', bold).leftOut).toEqual(
+        page('components/fab', file).leftOut,
+      );
+    });
   });
 });

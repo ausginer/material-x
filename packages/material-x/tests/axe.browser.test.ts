@@ -2,7 +2,8 @@ import type { Result } from 'axe-core';
 import { beforeAll, describe, expect, it, vi } from 'vitest';
 import { server } from 'vitest/browser';
 import files from '../files.json' with { type: 'json' };
-import { nextFrame } from './browser.ts';
+import { nextFrame, settleAnimations } from './browser.ts';
+import datePickerIconsFontUrl from './support/fonts/date-picker-icons.ttf?url';
 import arrowFontUrl from './support/fonts/keyboard-arrow-down.ttf?url';
 
 /**
@@ -25,8 +26,8 @@ import arrowFontUrl from './support/fonts/keyboard-arrow-down.ttf?url';
  *   trees, so without the attribute a control that loses its name isn't
  *   reported.
  * - A fixture's icons are `check`, because an icon that the test font doesn't
- *   have renders its name as text. The split button renders its own icon, so
- *   its rows use a font that has it.
+ *   have renders its name as text. The split button and the date dialog render
+ *   icons of their own, so their rows use a font that has them.
  *
  * Limits: axe doesn't see a role that a host has through `ElementInternals`,
  * axe names an `mx-icon` by its text, and it reports only what it has a rule
@@ -113,6 +114,15 @@ const DIALOG_CONTENT =
 const BOTTOM_SHEET_CONTENT =
   '<mx-list><mx-list-button-item>Copy link</mx-list-button-item><mx-list-button-item>Email</mx-list-button-item></mx-list>';
 
+/** A family of its own, so the document's icon font renders the other icons. */
+const DATE_PICKER_FAMILY = 'Date Picker Icons';
+/** A date dialog with its texts, and a date in it. */
+const DATE_PICKER = (attributes = '') =>
+  `<mx-modal-date-picker style="--md-icon-font: ${DATE_PICKER_FAMILY}" lang="en-US" value="2025-08-17" pickerlabel="Show the calendar" inputlabel="Type the date"${attributes}><span slot="label">Select date</span><span slot="empty">No date</span><span slot="error">Enter a date that you can choose</span><span slot="cancel">Cancel</span><span slot="confirm">OK</span></mx-modal-date-picker>`;
+
+function openDatePicker(fixture: HTMLElement): void {
+  fixture.querySelector('mx-modal-date-picker')!.showModal();
+}
 /** A side sheet's header, its text and its actions. */
 const SIDE_SHEET_CONTENT = `<mx-icon-button slot="back" color="standard" aria-label="Back">${ICON}</mx-icon-button><h2 slot="headline">Filters</h2><mx-icon-button slot="close" color="standard" aria-label="Close">${ICON}</mx-icon-button><p>Sort by date.</p><mx-button slot="actions">Save</mx-button><mx-button slot="actions" color="outlined">Cancel</mx-button>`;
 
@@ -277,27 +287,7 @@ const ROWS: Readonly<Record<string, readonly Row[]>> = {
   'mx-chip-set': [
     {
       state: 'named, with a chip of each kind',
-      html: `<mx-chip-set aria-label="Actions"><mx-assist-chip>${ICON_SLOT}Copy</mx-assist-chip><mx-filter-chip selected>Images</mx-filter-chip><mx-input-chip removelabel="Remove Ping Qiang">Ping Qiang</mx-input-chip><mx-suggestion-chip>Reply</mx-suggestion-chip></mx-chip-set>`,
-    },
-  ],
-  'mx-assist-chip': [
-    {
-      state: 'in a set, with an icon',
-      html: `<mx-chip-set aria-label="Actions"><mx-assist-chip>${ICON_SLOT}Copy</mx-assist-chip><mx-assist-chip elevated>Share</mx-assist-chip></mx-chip-set>`,
-    },
-    {
-      state: 'disabled',
-      html: '<mx-chip-set aria-label="Actions"><mx-assist-chip disabled>Copy</mx-assist-chip></mx-chip-set>',
-    },
-  ],
-  'mx-suggestion-chip': [
-    {
-      state: 'in a set',
-      html: '<mx-chip-set aria-label="Suggestions"><mx-suggestion-chip>Reply</mx-suggestion-chip><mx-suggestion-chip elevated>Forward</mx-suggestion-chip></mx-chip-set>',
-    },
-    {
-      state: 'disabled',
-      html: '<mx-chip-set aria-label="Suggestions"><mx-suggestion-chip disabled>Reply</mx-suggestion-chip></mx-chip-set>',
+      html: `<mx-chip-set aria-label="Actions"><mx-filter-chip>${ICON_SLOT}Videos</mx-filter-chip><mx-filter-chip selected>Images</mx-filter-chip><mx-input-chip removelabel="Remove Ping Qiang">Ping Qiang</mx-input-chip></mx-chip-set>`,
     },
   ],
   'mx-filter-chip': [
@@ -735,6 +725,34 @@ const ROWS: Readonly<Record<string, readonly Row[]>> = {
       change: openDialog,
     },
   ],
+  'mx-modal-date-picker': [
+    {
+      state: 'open, with a calendar',
+      html: DATE_PICKER(),
+      change: openDatePicker,
+    },
+    {
+      state: 'open, with the years',
+      html: DATE_PICKER(),
+      change(fixture) {
+        openDatePicker(fixture);
+        fixture
+          .querySelector('mx-modal-date-picker')!
+          .shadowRoot!.querySelector<HTMLElement>('.year-button')!
+          .click();
+      },
+    },
+    {
+      state: 'open, with the text field',
+      html: DATE_PICKER(' mode="input"'),
+      change: openDatePicker,
+    },
+    {
+      state: 'open, with disabled days',
+      html: DATE_PICKER(' min="2025-08-10"'),
+      change: openDatePicker,
+    },
+  ],
   'mx-tooltip': [
     {
       state: 'open, around an icon button',
@@ -836,6 +854,28 @@ const ROWS: Readonly<Record<string, readonly Row[]>> = {
     {
       state: 'in a select',
       html: `<mx-select value="Banana">${LABEL_SLOT}<mx-option>Apple</mx-option><mx-option>Banana</mx-option><mx-option disabled>Cherry</mx-option></mx-select>`,
+    },
+  ],
+  'mx-scroll-field': [
+    {
+      state: 'with aria-label',
+      html: '<mx-scroll-field value="40" aria-label="Weight"></mx-scroll-field>',
+    },
+    {
+      state: 'with a value text',
+      html: '<mx-scroll-field value="40" aria-label="Weight" aria-valuetext="40 kilograms"></mx-scroll-field>',
+    },
+    {
+      state: 'typed',
+      html: '<mx-scroll-field mode="input" value="40" aria-label="Weight"></mx-scroll-field>',
+    },
+    {
+      state: 'typed, with an error',
+      html: '<mx-scroll-field mode="input" value="40" error aria-label="Weight"></mx-scroll-field>',
+    },
+    {
+      state: 'disabled',
+      html: '<mx-scroll-field value="40" disabled aria-label="Weight"></mx-scroll-field>',
     },
   ],
   'mx-slider': [
@@ -1090,6 +1130,12 @@ describe.runIf(server.browser === 'chromium')('axe-core', () => {
 
     const arrow = new FontFace(ARROW_FAMILY, `url(${arrowFontUrl})`);
     document.fonts.add(await arrow.load());
+
+    const datePickerIcons = new FontFace(
+      DATE_PICKER_FAMILY,
+      `url(${datePickerIconsFontUrl})`,
+    );
+    document.fonts.add(await datePickerIcons.load());
   });
 
   it('should have a row for each element that a runtime entry defines', () => {
@@ -1113,6 +1159,8 @@ describe.runIf(server.browser === 'chromium')('axe-core', () => {
         if (change) {
           change(fixture);
           await nextFrame();
+          // axe leaves out what has no opacity, as a dialog that starts to open.
+          await settleAnimations(fixture);
         }
 
         expect(fixture.querySelector(tag)).not.toBeNull();

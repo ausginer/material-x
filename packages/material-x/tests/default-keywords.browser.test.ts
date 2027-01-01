@@ -8,6 +8,7 @@ import '../src/card/card.ts';
 import '../src/card/link-card.ts';
 import '../src/carousel/carousel-item.ts';
 import '../src/carousel/carousel.ts';
+import '../src/date-picker/modal-date-picker.ts';
 import '../src/dialog/dialog.ts';
 import '../src/divider/divider.ts';
 import '../src/fab/fab.ts';
@@ -18,6 +19,7 @@ import '../src/menu/menu-item.ts';
 import '../src/menu/menu.ts';
 import '../src/navigation/navigation-bar.ts';
 import '../src/navigation/navigation-item.ts';
+import '../src/scroll-field/scroll-field.ts';
 import '../src/search/search-view.ts';
 import '../src/select/option.ts';
 import '../src/select/select.ts';
@@ -253,6 +255,20 @@ async function readDialog(element: HTMLElement): Promise<unknown> {
     boxOf(dialog),
     readStyle(dialog, ['border-start-start-radius', 'border-end-end-radius']),
   ];
+  host.close();
+  await nextFrame();
+
+  return look;
+}
+
+/** Whether the open date dialog draws its calendar and its text field. */
+async function readDatePicker(element: HTMLElement): Promise<unknown> {
+  const host = element as HTMLElementTagNameMap['mx-modal-date-picker'];
+  host.showModal();
+  await nextFrame();
+  const look = ['.months', '.inputs'].map((view) =>
+    part(host, view).checkVisibility(),
+  );
   host.close();
   await nextFrame();
 
@@ -508,6 +524,13 @@ const CASES: readonly Case[] = [
     },
   },
   {
+    elements: ['mx-modal-date-picker'],
+    attr: 'mode',
+    keyword: 'calendar',
+    reads: 'whether the open dialog draws its calendar and its text field',
+    read: readDatePicker,
+  },
+  {
     elements: ['mx-dialog'],
     attr: 'layout',
     keyword: 'basic',
@@ -537,6 +560,18 @@ const CASES: readonly Case[] = [
     reads: "the open view's box in the window and the native dialog's closedby",
     attributes: { placeholder: 'Search' },
     read: readSearchView,
+  },
+  {
+    elements: ['mx-scroll-field'],
+    attr: 'mode',
+    keyword: 'scroll',
+    reads: 'which of its two controls is drawn',
+    async read(element) {
+      return await Promise.resolve([
+        part(element, '.range').hidden,
+        part(element, '.text').hidden,
+      ]);
+    },
   },
   {
     elements: ['mx-slider'],

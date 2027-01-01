@@ -1,0 +1,31 @@
+import { expect, it, onTestFinished } from 'vitest';
+import { commands, server } from 'vitest/browser';
+import { capture, nextFrame, whenFontsReady } from './browser.ts';
+import { barOf, createTabs } from './tabs/tabs.fixtures.ts';
+const out = (k: string, v: unknown) => console.log('PROBE ' + server.browser + ' ' + k + ' ' + JSON.stringify(v));
+const LAB = ['First destination', 'Second destination', 'Third destination', 'Fourth destination'];
+const at = (im: ImageData, x: number, y: number) => im.data[(y * im.width + x) * 4]!;
+const part = 'mx-tabs::part(bar)';
+const S: Record<string, string> = {
+  none: '',
+  static: part + '{ position: static }',
+  sticky: part + '{ position: sticky; top: 0 }',
+  visible: part + '{ overflow: visible }',
+  'after small': part + '::after { content: ""; position: absolute; inset: 0 0 auto auto; inline-size: 24px; block-size: 20px; background: Highlight }',
+  'after fade': part + '::after { content: ""; position: absolute; inset: 0 0 0 auto; inline-size: 24px; background: linear-gradient(to right, transparent, white) }',
+  'after sticky fade': part + '::after { content: ""; position: sticky; inset-inline-end: 0; flex: none; inline-size: 24px; margin-inline-start: -24px; background: linear-gradient(to right, transparent, white) }',
+  'after full height': part + '::after { content: ""; position: absolute; inset: 0 0 0 auto; block-size: 100%; inline-size: 24px; background: linear-gradient(to right, transparent, white) }',
+  wrap: part + '{ flex-wrap: wrap }',
+  'before fade': part + '::before { content: ""; position: absolute; inset: 0 0 0 auto; inline-size: 24px; background: linear-gradient(to right, transparent, white) }',
+};
+it.skipIf(server.browser === 'webkit').each(Object.keys(S).flatMap((n) => [undefined, 'scrollable'].map((l) => [n, l] as const)))('%s %s', { tags: ['playwright'] }, async (name, layout) => {
+  const e = document.createElement('style'); e.textContent = S[name]!; document.head.append(e); onTestFinished(() => e.remove());
+  await commands.emulateForcedColors(true);
+  const wrap = document.createElement('div'); wrap.style.cssText = 'padding: 20px; inline-size: 340px; background: Canvas'; document.body.append(wrap);
+  const { tabs } = await createTabs({ layout: layout as 'scrollable' | undefined, width: 300, labels: LAB, selected: 2, parent: wrap });
+  await whenFontsReady(); await nextFrame();
+  const bar = barOf(tabs); const h = Math.round(bar.getBoundingClientRect().height); const im = await capture(wrap);
+  const dark = (y: number) => { let n = 0; for (let x = 0; x < im.width; x++) if (at(im, x, y) < 128) n++; return n; };
+  out(name + ' ' + (layout ?? 'fixed'), { h, over: bar.scrollWidth - bar.clientWidth, 'dark at 3,24,44': [dark(23), dark(44), dark(64)].join(','), last: dark(20 + h - 1), below: dark(20 + h) });
+  await commands.emulateForcedColors(false); wrap.remove(); expect(true).toBe(true);
+});

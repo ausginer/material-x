@@ -1,0 +1,7 @@
+
+import { createRequire } from 'node:module';
+const require = createRequire('/workspaces/worktrees/c/packages/site/package.json');
+const pw = require('playwright');
+for (const n of ['chromium','firefox','webkit']) { const b = await pw[n].launch(); const p = await b.newPage();
+  const r = await p.evaluate(() => ({ video: 'loading' in HTMLVideoElement.prototype, ua: navigator.userAgent.slice(0,120) }));
+  console.log(n, b.version(), JSON.stringify(r)); await b.close(); }

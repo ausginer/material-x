@@ -1,0 +1,39 @@
+import { afterEach, expect, it } from 'vitest';
+import { commands, server } from 'vitest/browser';
+import { capture, nextFrame, whenFontsReady } from './browser.ts';
+import { barOf, createTabs, implOf } from './tabs/tabs.fixtures.ts';
+const LOG: string[] = [];
+const out = (k: string, v: unknown) => LOG.push('PROBE ' + server.browser + ' ' + k + ' ' + JSON.stringify(v));
+afterEach(() => { const m = LOG.splice(0).join('\n'); if (m) throw new Error('OUT\n' + m); });
+const LAB = ['First destination', 'Second destination', 'Third destination', 'Fourth destination'];
+const opt = { tags: ['playwright'], timeout: 90000 };
+const both = async (f: () => Promise<unknown>) => { const r: unknown[] = []; for (const forced of [false, true]) { await commands.emulateForcedColors(forced); await nextFrame(); r.push(await f()); } await commands.emulateForcedColors(false); return { same: JSON.stringify(r[0]) === JSON.stringify(r[1]), plain: r[0], forced: r[1] }; };
+// A page's own fixed and absolute boxes in a tab, and where a page's anchor and sticky host put the tabs.
+it.skipIf(server.browser === 'webkit')('boxes', opt, async () => {
+  for (const position of ['fixed', 'absolute']) for (const layout of [undefined, 'scrollable'] as const) out(position + ' in a tab ' + (layout ?? 'fixed'), await both(async () => {
+    const wrap = document.createElement('div'); wrap.style.cssText = 'position: relative; padding: 30px'; document.body.append(wrap);
+    const { items } = await createTabs({ layout, width: 300, labels: LAB, parent: wrap, panels: 0 }); const b = document.createElement('div'); b.style.cssText = 'position: ' + position + '; inset: 5px auto auto 400px; inline-size: 20px; block-size: 20px'; items[1]!.append(b); await whenFontsReady(); await nextFrame();
+    const r = b.getBoundingClientRect(); const hit = document.elementFromPoint(r.left + 10, r.top + 10) === b; wrap.remove(); return [r.left, r.top, hit]; }));
+});
+// The styles of a page that property 8 still covers, and the two outside it.
+it.skipIf(server.browser === 'webkit')('positions on the part', opt, async () => {
+  await commands.emulateForcedColors(true);
+  for (const css of ['', 'position: relative', 'position: sticky; inset-block-start: 0', 'position: absolute; inset-inline: 0', 'will-change: scroll-position', 'z-index: 1', 'contain: none', 'position: static']) for (const layout of [undefined, 'scrollable'] as const) {
+    const e = document.createElement('style'); e.textContent = 'mx-tabs::part(bar) {' + css + '}'; document.head.append(e);
+    const wrap = document.createElement('div'); wrap.style.cssText = 'position: relative; padding: 20px; inline-size: 340px; block-size: 90px; background: Canvas'; document.body.append(wrap);
+    const { tabs } = await createTabs({ layout, width: 300, labels: LAB, parent: wrap, panels: 0, selected: 1 }); await whenFontsReady(); await nextFrame();
+    const im = await capture(wrap); const r = barOf(tabs).getBoundingClientRect(); const w = wrap.getBoundingClientRect(); const rows: number[] = [];
+    const px = (x: number, y: number) => [...im.data.slice((y * im.width + x) * 4, (y * im.width + x) * 4 + 3)].join(' ');
+    for (let y = 0; y < im.height; y++) if ([2, 150, 297].every((x) => px(Math.round(r.left - w.left) + x, y) === '0 0 0')) rows.push(y - Math.round(r.top - w.top));
+    out('part ' + (css || 'none') + ' ' + (layout ?? 'fixed'), { rows, scroll: [barOf(tabs).scrollHeight - barOf(tabs).clientHeight, wrap.scrollWidth - wrap.clientWidth] }); wrap.remove(); e.remove(); }
+  await commands.emulateForcedColors(false); expect(true).toBe(true);
+});
+// The focused last tab in a page's own scroller, as a keyboard user reaches it.
+it.skipIf(server.browser === 'webkit')('focus', opt, async () => {
+  const e = document.createElement('style'); e.textContent = 'mx-tab::part(impl) { min-inline-size: 150px }'; document.head.append(e);
+  for (const kind of ['tabs', 'link-tabs'] as const) for (const dir of ['ltr', 'rtl'] as const) out('focus ' + kind + ' ' + dir, await both(async () => {
+    const row = document.createElement('div'); row.dir = dir; row.style.cssText = 'overflow: auto; inline-size: 300px'; document.body.append(row);
+    const { items } = await createTabs({ kind, dir, parent: row, labels: LAB, panels: 0, selected: 0 }); await whenFontsReady(); await nextFrame();
+    implOf(items[3]!).focus(); await nextFrame(); const r = row.getBoundingClientRect(); const i = implOf(items[3]!).getBoundingClientRect(); const v = [row.scrollWidth - row.clientWidth, row.scrollLeft, i.left - r.left, i.right - r.left]; row.remove(); return v; }));
+  e.remove();
+});

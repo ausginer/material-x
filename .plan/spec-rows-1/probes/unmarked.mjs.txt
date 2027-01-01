@@ -1,0 +1,68 @@
+// Compares the copy of one commit with that of another, without the marks of Material's rows (#1267).
+// Run from the repository's root, with the commits of the pull without marks and of the pull with marks:
+//   cp .plan/spec-rows-1/probes/unmarked.mjs.txt /tmp/unmarked.mjs && node /tmp/unmarked.mjs <without> <with>
+import { execFileSync } from 'node:child_process';
+
+const [without, marked] = process.argv.slice(2);
+const git = (...args) =>
+  execFileSync('git', args, { encoding: 'utf8', maxBuffer: 2 ** 28 });
+const MARK = /^<!-- \/?m3-spec:(?:row|cell)\b.*-->$/u;
+
+// The text without each mark's line and the blank line after it. The last mark
+// of a file has none after it, so there the blank line before it goes.
+const strip = (text) => {
+  const lines = text.split('\n');
+  const kept = [];
+  for (let i = 0; i < lines.length; i += 1) {
+    if (!MARK.test(lines[i])) kept.push(lines[i]);
+    else if (i + 1 === lines.length - 1) kept.pop();
+    else if (lines[(i += 1)] !== '') throw new Error('no blank line after a mark');
+  }
+  return kept.join('\n');
+};
+
+// The rows of a page, each a list of shares. Marks out of order throw.
+const rowsOf = (path, text) => {
+  const rows = [];
+  let open = false;
+  for (const line of text.split('\n')) {
+    if (!MARK.test(line)) {
+      if (/m3-spec:(?!tokens)/u.test(line) && !line.includes('m3-spec-images')) throw new Error(`${path}: ${line}`);
+      continue;
+    }
+    const share = /^<!-- m3-spec:cell \{"share":([12])\} -->$/u.exec(line)?.[1];
+    if (line === '<!-- m3-spec:row -->' && !open) { rows.push([]); open = true; }
+    else if (share && open) rows.at(-1).push(share);
+    else if (line === '<!-- /m3-spec:row -->' && open && rows.at(-1).length > 1) open = false;
+    else throw new Error(`${path}: ${line} out of order`);
+  }
+  if (open) throw new Error(`${path}: a row without its end`);
+  return rows.map((row) => row.join('+'));
+};
+
+const files = git('ls-tree', '-r', '--name-only', marked, 'm3-spec/').trim().split('\n');
+const before = git('ls-tree', '-r', '--name-only', without, 'm3-spec/').trim().split('\n');
+console.log('files:', files.length, 'the same names:', files.join() === before.join());
+const differing = [];
+const shares = {};
+let pages = 0;
+for (const path of files) {
+  const a = git('show', `${without}:${path}`);
+  const b = git('show', `${marked}:${path}`);
+  if (path.endsWith('manifest.json')) {
+    const bare = (text) => {
+      const manifest = JSON.parse(text);
+      return JSON.stringify({ ...manifest, pages: manifest.pages.map(({ sha256, ...page }) => page) });
+    };
+    console.log('the manifest, but for each page\'s SHA-256, is the same:', bare(a) === bare(b));
+    continue;
+  }
+  if (path.startsWith('m3-spec/pages/')) {
+    pages += 1;
+    for (const row of rowsOf(path, b)) shares[row] = (shares[row] ?? 0) + 1;
+  }
+  if (strip(b) !== a) differing.push(path);
+}
+console.log('pages:', pages, 'rows by their shares:', JSON.stringify(shares));
+console.log('files that differ without their marks:', differing.length, differing.join(' '));
+process.exitCode = differing.length === 0 ? 0 : 1;

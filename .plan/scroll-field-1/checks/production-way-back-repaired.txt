@@ -1,0 +1,23 @@
+# way-back-control.ts field on the repaired production, 2026-12-28, in Chromium 158 with a real X server's wheel
+# Four browsers at the same time, on 12 threads whose load average was 18 to 28 from other sessions' work.
+# Each result is shortened to its counts.
+
+# 1. The repaired code alone
+
+chromium | field | 20 notches 165ms apart | 40 series | back in 0 | paused above 100ms in 0 | longest pause, ms: median 33, the five longest 37 37 40 47 78 | scrolls of the field's own, and series: 1: 37, 2: 3
+chromium | field | 20 notches 165ms apart | 40 series | back in 0 | paused above 100ms in 0 | longest pause, ms: median 32, the five longest 36 36 36 37 40 | scrolls of the field's own, and series: 1: 40
+chromium | field | 1 notches 0ms apart | 100 series | back in 0 | paused above 100ms in 0 | longest pause, ms: median 33, the five longest 39 39 40 41 43 | scrolls of the field's own, and series: 1: 100
+chromium | field | 1 notches 0ms apart | 100 series | back in 0 | paused above 100ms in 0 | longest pause, ms: median 32, the five longest 41 41 41 47 61 | scrolls of the field's own, and series: 1: 100
+
+# 2. The code before the repair, at 2c44640ea, and the repaired code at the same time
+
+before | chromium | field | 20 notches 165ms apart | 50 series | back in 1 | paused above 100ms in 2 | longest pause, ms: median 33, the five longest 38 41 44 231 246 | scrolls of the field's own, and series: 1: 48, 4: 1, 9: 1 | went back: 99px
+repaired | chromium | field | 20 notches 165ms apart | 50 series | back in 0 | paused above 100ms in 0 | longest pause, ms: median 33, the five longest 37 37 39 39 46 | scrolls of the field's own, and series: 1: 45, 2: 5
+before | chromium | field | 1 notches 0ms apart | 110 series | back in 0 | paused above 100ms in 0 | longest pause, ms: median 32, the five longest 38 38 38 39 39 | scrolls of the field's own, and series: 1: 110
+repaired | chromium | field | 1 notches 0ms apart | 110 series | back in 0 | paused above 100ms in 0 | longest pause, ms: median 33, the five longest 39 40 43 44 45 | scrolls of the field's own, and series: 1: 110
+
+# The traces of the code before the repair. The repaired code gave none
+
+TRACE 13 PAUSE 246ms | -495 5363; -483 5376; -452 5387; -436 WHEEL 120; -434 5400; -405 5409; -393 5420; -382 5433; -353 5448; -346 5465; -320 5480; -294 5494; -264 5505; -246 5520; -231 5520; -216 5520; -198 5520; -183 5520; -167 5520; -146 5520; -127 5520; -117 5520; -100 5520; -83 5520; -66 5520; -46 5520; -37 OWN scrollTo from 5520 to {"top":5564,"behavior":"smooth"}; -31 5520; -18 5520; 0 5524; 24 5545; 44 5556; 56 5561
+TRACE 26 last OWN 0ms OWN scrollTo from 3938 to {"top":4212,"behavior":"smooth"} | -449 3738; -434 3757; -414 3770; -409 WHEEL 120; -401 3779; -374 3790; -364 3793; -346 3795; -316 3796; -307 3796; -292 scrollend at 3806; -292 OWN scrollTo from 3806 to {"top":3952,"behavior":"smooth"}; -292 3806; -275 3806; -259 3809; -250 WHEEL 120; -248 3822; -225 3864; -214 3901; -196 3920; -172 3931; -155 3939; -127 3945; -79 3950; -76 WHEEL 120; -60 3952; -33 3952; -1 scrollend at 3938; 0 OWN scrollTo from 3938 to {"top":4212,"behavior":"smooth"}; 0 3938; 8 3938; 26 3941; 40 3951; 54 3979; 78 4040; 85 WHEEL 120; 88 4097; 111 4131; 125 4154; 146 4170
+TRACE 31 PAUSE 231ms | -495 5353; -479 5368; -464 5381; -444 5390; -437 WHEEL 120; -433 5397; -413 5404; -397 5414; -378 5426; -360 5440; -349 5456; -328 5472; -304 5487; -291 5500; -276 5510; -262 5516; -248 5519; -231 5520; -215 5520; -198 5520; -183 5520; -166 5520; -150 5520; -134 5520; -117 5520; -100 5520; -83 5520; -67 5520; -49 5520; -29 OWN scrollTo from 5520 to {"top":5616,"behavior":"smooth"}; -28 5520; -16 5520; 0 5523; 20 5541; 40 5577; 51 5594

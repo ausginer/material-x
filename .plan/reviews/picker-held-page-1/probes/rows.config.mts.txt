@@ -1,0 +1,191 @@
+/*
+ * Runs rows of the site against the build that is in `packages/site/dist`,
+ * without the tests' own builds (no-build.ts is the unit's own probe), and puts a delay or a mutation into the
+ * files as they are loaded or served. Run it in `packages/site`:
+ *
+ *   CASES=late,norule aube exec vitest run -c <this file> <rows> -t <name>
+ *
+ * - base: the rows as they are in the file that BASE names
+ * - late: the page up to its body, and the rest 500 ms later
+ * - busy: the page's thread is busy for BUSY ms, 2000 by default, before the
+ *   parser starts
+ * - fonts: each font file 2 s late
+ * - nopoll: the two rows' wait for `main` looks at each frame again
+ * - nogate: the row in parts pauses for 40 ms after its first part too
+ * - picker: the picker's `schemes.json` 1.5 s late
+ * - wait: the row waits up to 15 s for the colors of its press on Coral
+ * - redirect: the row in parts opens `/`
+ * - halfrule: the controls are displayed once their last part, and not the
+ *   script after the bar, has arrived
+ * - steps: the row with a stored theme writes a line before each of its steps
+ * - norule: without the rule that hides the bar's controls until their script
+ */
+import { readFileSync } from 'node:fs';
+import { fileURLToPath, pathToFileURL } from 'node:url';
+
+const root = pathToFileURL(`${process.cwd()}/`);
+const { createSiteTestConfig } = await import(
+  new URL('../../.scripts/vitest/vitest-config.ts', root).href
+);
+const cases = new Set((process.env['CASES'] ?? '').split(','));
+
+function replace(code: string, from: string, to: string): string {
+  if (code.split(from).length !== 2) {
+    throw new Error(`not found once: ${from}`);
+  }
+
+  return code.replace(from, () => to);
+}
+
+const plugin = {
+  name: 'cases',
+  enforce: 'pre',
+  transform(source: string, idWithQuery: string) {
+    const id = idWithQuery.split('?')[0]!;
+    let code = source;
+
+    if (/support\/(?:serve|site)\.ts$|rows\/picker\.node\.test\.ts$/u.test(id)) {
+      console.log('case', process.env['CASES'] || 'nothing late', 'for', id.split('/').at(-1));
+    }
+
+    if (id.endsWith('support/serve.ts')) {
+      if (cases.has('late')) {
+        code = replace(
+          code,
+          'for (const [part, end] of [',
+          `if (splitPage) {
+            start = html.indexOf('<body');
+            response.write(html.slice(0, start));
+            console.log('case late: the body waits, in', path);
+            await setTimeout(${Number(process.env['LATE'] ?? 500)});
+          }
+          for (const [part, end] of [`,
+        );
+      }
+
+      if (cases.has('fonts')) {
+        code = replace(
+          code,
+          'await hold?.(path);',
+          `await hold?.(path);
+          if (path.endsWith('.woff2')) {
+            console.log('case fonts: 2 s late,', path);
+            await setTimeout(${Number(process.env['FONTS'] ?? 2000)});
+          }`,
+        );
+      }
+
+      if (cases.has('picker')) {
+        code = replace(
+          code,
+          'await hold?.(path);',
+          `await hold?.(path);
+          if (path === 'schemes.json') {
+            console.log('case picker: 1.5 s late,', path);
+            await setTimeout(1500);
+          }`,
+        );
+      }
+
+      if (cases.has('norule') || cases.has('halfrule')) {
+        code = replace(
+          code,
+          'const body = await readFile(file);',
+          `let body = await readFile(file);
+          if (/\\.(css|html)$/.test(file)) {
+            const text = body.toString('utf8');
+            const without = text.replaceAll(
+              /\\.recolor:not\\(:has\\(\\s*\\+\\s*script\\s*\\+\\s*\\*\\)\\)\\s*\\.controls/g,
+              '${cases.has('halfrule') ? '.recolor:not(:has(.selection)) .controls' : '.none'}',
+            );
+            if (without !== text) {
+              console.log('case rule: changed in', path);
+              body = Buffer.from(without);
+            }
+          }`,
+        );
+      }
+
+      return code;
+    }
+
+    if (id.endsWith('support/site.ts') && cases.has('busy')) {
+      return replace(
+        code,
+        'window.__isWaiting = () =>',
+        `const start = performance.now();
+        while (performance.now() - start < ${Number(process.env['BUSY'] ?? 2000)});
+        window.__isWaiting = () =>`,
+      );
+    }
+
+    if (id.endsWith('rows/picker.node.test.ts') && cases.has('base') && !cases.has('steps')) {
+      console.log('case base: the rows of', process.env['BASE']);
+      return readFileSync(process.env['BASE']!, 'utf8');
+    }
+
+    if (id.endsWith('rows/picker.node.test.ts') && cases.has('steps')) {
+      if (cases.has('base')) {
+        code = readFileSync(process.env['BASE']!, 'utf8');
+      }
+      const begin = code.indexOf('const expectPageSelection = async');
+      const end = code.indexOf('await held.close();', begin);
+      let step = 0;
+      const region = code
+        .slice(begin, end)
+        .replace(/^( *)(?=(?:const other = )?await (?!isOtherStored|page\.waitForFunction\(\(\) => window\.__frames!\.length|route)|isOtherStored\.resolve)/gmu, (all) => {
+          step += 1;
+          return `${all}console.log('case step ${step} at', Math.round(performance.now()));\n`;
+        });
+      console.log(region);
+      return code.slice(0, begin) + region + code.slice(end);
+    }
+
+    if (id.endsWith('rows/picker.node.test.ts')) {
+      const from = code;
+      if (cases.has('nopoll')) {
+        code = replace(code, '{ polling: 100 },', '{},');
+      }
+      if (cases.has('nogate')) {
+        code = replace(code, 'await (part === 0', 'await (part === -1');
+      }
+      if (cases.has('wait')) {
+        code = replace(
+          code,
+          `await page.locator(\`\${BAR} input[value="coral"]\`).click();
+        await expect
+          .poll(() => readColors(page))`,
+          `await page.locator(\`\${BAR} input[value="coral"]\`).click();
+        const pressed = Date.now();
+        await expect
+          .poll(async () => {
+            const colors = await readColors(page);
+            console.log('case wait: colors read at', Date.now() - pressed, 'ms', colors.primary);
+            return colors;
+          }, { timeout: 15000 })`,
+        );
+      }
+      if (cases.has('redirect')) {
+        code = replace(code, '`${arriving.url}material-x/`', 'arriving.url');
+      }
+      if (code !== from) {
+        console.log('case mutated: the rows');
+        return code;
+      }
+    }
+
+    return undefined;
+  },
+};
+
+const config = createSiteTestConfig(root);
+// The disk cache would give a run the files as an earlier run loaded them.
+config.test.fsModuleCache = false;
+
+for (const project of config.test.projects) {
+  project.test.globalSetup = [fileURLToPath(new URL('./no-build.ts', import.meta.url))];
+  project.test.fsModuleCache = false;
+  project.plugins = [...(project.plugins ?? []), plugin];
+}
+
+export default config;

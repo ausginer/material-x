@@ -1,0 +1,155 @@
+The reviewer's mutations at be13d813c, 2026-12-30, each applied alone, run in Chromium, Firefox and WebKit, and taken back.
+The same rows fail in the three engines in each case. E6 and E8 are the reviewer's own: the implementer's list has none for them.
+
+An E8 mutation with the literal 350ms as the duration passed all 120 rows. It is equivalent: the build writes the
+multiplier into each duration of a sheet, a literal one too.
+
+== E1. --_roundness stays 0 in a selected filter chip and an input chip with an avatar: 19 rows fail
+  a press that selects a filter chip should move the corners from where the press left them to the new ones at rest, from selected
+  a press that selects a filter chip should move the corners from where the press left them to the new ones at rest, from unselected
+  mx-filter-chip elevated selected corners (E1, E2, E7) should draw the corners at rest when default
+  mx-filter-chip elevated selected corners (E1, E2, E7) should draw the corners at rest when disabled
+  mx-filter-chip elevated selected corners (E1, E2, E7) should draw the corners at rest when focused
+  mx-filter-chip elevated selected corners (E1, E2, E7) should draw the corners at rest when hovered
+  mx-filter-chip elevated selected corners (E1, E2, E7) should settle at the pressed corners under a held pointer, and at rest after its release
+  mx-filter-chip flat selected corners (E1, E2, E7) should draw the corners at rest when default
+  mx-filter-chip flat selected corners (E1, E2, E7) should draw the corners at rest when disabled
+  mx-filter-chip flat selected corners (E1, E2, E7) should draw the corners at rest when focused
+  mx-filter-chip flat selected corners (E1, E2, E7) should draw the corners at rest when hovered
+  mx-filter-chip flat selected corners (E1, E2, E7) should settle at the pressed corners under a held pointer, and at rest after its release
+  mx-input-chip flat with an avatar corners (E1, E2, E7) should draw the corners at rest when default
+  mx-input-chip flat with an avatar corners (E1, E2, E7) should draw the corners at rest when disabled
+  mx-input-chip flat with an avatar corners (E1, E2, E7) should draw the corners at rest when focused
+  mx-input-chip flat with an avatar corners (E1, E2, E7) should draw the corners at rest when hovered
+  mx-input-chip flat with an avatar corners (E1, E2, E7) should settle at the pressed corners under a held pointer, and at rest after its release
+  the first frame should draw the corners of a selected filter chip at rest, with no running animation
+  the first frame should draw the corners of an input chip with an avatar at rest, with no running animation
+
+== E2. usePress is not called in either chip: 30 rows fail
+  a press that selects a filter chip should move the corners from where the press left them to the new ones at rest, from selected
+  a press that selects a filter chip should move the corners from where the press left them to the new ones at rest, from unselected
+  mx-filter-chip elevated selected corners (E1, E2, E7) should draw the ripple's edge and the focus indicator along the moving corners
+  mx-filter-chip elevated selected corners (E1, E2, E7) should settle at the pressed corners under a held pointer, and at rest after its release
+  mx-filter-chip elevated unselected corners (E1, E2, E7) should draw the ripple's edge and the focus indicator along the moving corners
+  mx-filter-chip elevated unselected corners (E1, E2, E7) should settle at the pressed corners under a held pointer, and at rest after its release
+  mx-filter-chip flat selected corners (E1, E2, E7) should draw the ripple's edge and the focus indicator along the moving corners
+  mx-filter-chip flat selected corners (E1, E2, E7) should settle at the pressed corners under a held pointer, and at rest after its release
+  mx-filter-chip flat unselected corners (E1, E2, E7) should draw the ripple's edge and the focus indicator along the moving corners
+  mx-filter-chip flat unselected corners (E1, E2, E7) should settle at the pressed corners under a held pointer, and at rest after its release
+  mx-input-chip flat with an avatar corners (E1, E2, E7) should draw the ripple's edge and the focus indicator along the moving corners
+  mx-input-chip flat with an avatar corners (E1, E2, E7) should settle at the pressed corners under a held pointer, and at rest after its release
+  mx-input-chip flat without an avatar corners (E1, E2, E7) should draw the ripple's edge and the focus indicator along the moving corners
+  mx-input-chip flat without an avatar corners (E1, E2, E7) should settle at the pressed corners under a held pointer, and at rest after its release
+  the press of a filter chip should draw corners between the two ends in successive frames
+  the press of a filter chip should end the press when the chip becomes disabled
+  the press of a filter chip should hold the press while the pointer is held off the chip, until its release
+  the press of a filter chip should move the corners while Space is held, and back at its release
+  the press of a selected filter chip should draw corners between the two ends in successive frames
+  the press of a selected filter chip should end the press when the chip becomes disabled
+  the press of a selected filter chip should hold the press while the pointer is held off the chip, until its release
+  the press of a selected filter chip should move the corners while Space is held, and back at its release
+  the press of an input chip should draw corners between the two ends in successive frames
+  the press of an input chip should end the press when the chip becomes disabled
+  the press of an input chip should hold the press while the pointer is held off the chip, until its release
+  the press of an input chip should move the corners while Space is held, and back at its release
+  the press of an input chip with an avatar should draw corners between the two ends in successive frames
+  the press of an input chip with an avatar should end the press when the chip becomes disabled
+  the press of an input chip with an avatar should hold the press while the pointer is held off the chip, until its release
+  the press of an input chip with an avatar should move the corners while Space is held, and back at its release
+
+== E2. Neither chip ends its press when it becomes disabled: 4 rows fail
+  the press of a filter chip should end the press when the chip becomes disabled
+  the press of a selected filter chip should end the press when the chip becomes disabled
+  the press of an input chip should end the press when the chip becomes disabled
+  the press of an input chip with an avatar should end the press when the chip becomes disabled
+
+== E3. The input chip's host is the press's target: 4 rows fail
+  the press of an input chip should move the corners while Space is held, and back at its release
+  the press of an input chip with an avatar should move the corners while Space is held, and back at its release
+  the remove button of a remove-only input chip should start no press of the chip while the pointer is held on it
+  the remove button of an input chip should start no press of the chip while the pointer is held on it
+
+== E4. The filter chip's press moves its host: 10 rows fail
+  a press that selects a filter chip should move the corners from where the press left them to the new ones at rest, from selected
+  a press that selects a filter chip should move the corners from where the press left them to the new ones at rest, from unselected
+  the press of a filter chip should draw corners between the two ends in successive frames
+  the press of a filter chip should end the press when the chip becomes disabled
+  the press of a filter chip should hold the press while the pointer is held off the chip, until its release
+  the press of a filter chip should move the corners while Space is held, and back at its release
+  the press of a selected filter chip should draw corners between the two ends in successive frames
+  the press of a selected filter chip should end the press when the chip becomes disabled
+  the press of a selected filter chip should hold the press while the pointer is held off the chip, until its release
+  the press of a selected filter chip should move the corners while Space is held, and back at its release
+
+== E5. --_roundness has no transition in either chip: 5 rows fail
+  a press that selects a filter chip should move the corners from where the press left them to the new ones at rest, from selected
+  a press that selects a filter chip should move the corners from where the press left them to the new ones at rest, from unselected
+  mx-filter-chip elevated press spring (E4) should change its corners at rest by the same spring, as a transition
+  mx-filter-chip flat press spring (E4) should change its corners at rest by the same spring, as a transition
+  mx-input-chip flat press spring (E4) should change its corners at rest by the same spring, as a transition
+
+== E6. A @starting-style rule makes each chip enter with --_roundness 0: 2 rows fail
+  the first frame should draw the corners of a selected filter chip at rest, with no running animation
+  the first frame should draw the corners of an input chip with an avatar at rest, with no running animation
+
+== E7. The ripple's corner is the one at rest, in both chips: 6 rows fail
+  mx-filter-chip elevated selected corners (E1, E2, E7) should draw the ripple's edge and the focus indicator along the moving corners
+  mx-filter-chip elevated unselected corners (E1, E2, E7) should draw the ripple's edge and the focus indicator along the moving corners
+  mx-filter-chip flat selected corners (E1, E2, E7) should draw the ripple's edge and the focus indicator along the moving corners
+  mx-filter-chip flat unselected corners (E1, E2, E7) should draw the ripple's edge and the focus indicator along the moving corners
+  mx-input-chip flat with an avatar corners (E1, E2, E7) should draw the ripple's edge and the focus indicator along the moving corners
+  mx-input-chip flat without an avatar corners (E1, E2, E7) should draw the ripple's edge and the focus indicator along the moving corners
+
+== E7. The corner of the input chip's focus indicator is the one at rest: 2 rows fail
+  mx-input-chip flat with an avatar corners (E1, E2, E7) should draw the ripple's edge and the focus indicator along the moving corners
+  mx-input-chip flat without an avatar corners (E1, E2, E7) should draw the ripple's edge and the focus indicator along the moving corners
+
+== E8. --_motion: 1 on the box of each chip, which takes the reduced-motion multiplier away: 6 rows fail
+  #183 reduced motion property 1: the animations that a change starts should start no motion that takes time when it gives an input chip an avatar
+  #183 reduced motion property 1: the animations that a change starts should start no motion that takes time when it selects a filter chip
+  #183 reduced motion property 2: the resting appearance should rest at once where its animations end when it gives an input chip an avatar
+  #183 reduced motion property 2: the resting appearance should rest at once where its animations end when it selects a filter chip
+  #183 reduced motion repo:RD-154 property 16: the chips should take no time for mx-filter-chip elevated, hovered’s motion, and keep its colour’s
+  #183 reduced motion repo:RD-154 property 16: the chips should take no time for mx-input-chip, hovered’s motion, and keep its colour’s
+
+== E9. leading-icon.color is md.sys.color.primary: 2 rows fail
+  filter-chip values of the common table (E9, E10, E11) should take each default value from md.comp.chips
+  input-chip values of the common table (E9, E10, E11) should take each default value from md.comp.chips
+
+== E10. The filter chip draws one layer of the shadow, and the input chip's root has no host-box sheet: 10 rows fail
+  mx-filter-chip elevated container (C1) should draw the container elevation's shadow
+  mx-filter-chip elevated states (C4) selected should draw the focused state's elevation in all three layers, and no other shadow
+  mx-filter-chip elevated states (C4) selected should draw the hovered state's elevation in all three layers, and no other shadow
+  mx-filter-chip elevated states (C4) selected should draw the pressed state's elevation in all three layers, and no other shadow
+  mx-filter-chip elevated states (C4) unselected should draw the focused state's elevation in all three layers, and no other shadow
+  mx-filter-chip elevated states (C4) unselected should draw the hovered state's elevation in all three layers, and no other shadow
+  mx-filter-chip elevated states (C4) unselected should draw the pressed state's elevation in all three layers, and no other shadow
+  mx-filter-chip flat states (C4) selected should draw the hovered state's elevation in all three layers, and no other shadow
+  mx-filter-chip flat states (C4) unselected should draw the hovered state's elevation in all three layers, and no other shadow
+  mx-input-chip flat states (C4) unselected should draw the hovered state's elevation in all three layers, and no other shadow
+
+== E11. The elevated package has no disabled values: 4 rows fail
+  filter-chip.elevated values of the filter-chip.elevated table (E9, E10, E11) should take each disabled value from md.comp.chips
+  mx-filter-chip elevated disabled (C7) should keep the level at rest under the pointer while disabled
+  mx-filter-chip elevated selected disabled container (C7, E11) should draw the disabled selected container, with no outline and no shadow
+  mx-filter-chip elevated unselected disabled container (C7, E11) should draw the disabled selected container, with no outline and no shadow
+
+== E12. 8px in place of the gap token, in both chips: 18 rows fail
+  chip paddings, ltr (C3) mx-filter-chip elevated should draw the icon at the padding with an icon, and the label a gap after it
+  chip paddings, ltr (C3) mx-filter-chip flat should draw the icon at the padding with an icon, and the label a gap after it
+  chip paddings, ltr (C3) mx-input-chip should draw the avatar at the padding with an avatar, and the label a gap after it
+  chip paddings, ltr (C3) mx-input-chip should draw the icon at the padding with an icon, and the label a gap after it
+  chip paddings, ltr (C3) mx-input-chip should start the label at the input padding, and end the remove icon a gap after it and at the trailing padding
+  chip paddings, rtl (C3) mx-filter-chip elevated should draw the icon at the padding with an icon, and the label a gap after it
+  chip paddings, rtl (C3) mx-filter-chip flat should draw the icon at the padding with an icon, and the label a gap after it
+  chip paddings, rtl (C3) mx-input-chip should draw the avatar at the padding with an avatar, and the label a gap after it
+  chip paddings, rtl (C3) mx-input-chip should draw the icon at the padding with an icon, and the label a gap after it
+  chip paddings, rtl (C3) mx-input-chip should start the label at the input padding, and end the remove icon a gap after it and at the trailing padding
+  selected filter chip, ltr (C6) mx-filter-chip elevated should draw the checkmark at the padding with an icon, and the label a gap after it, with an icon
+  selected filter chip, ltr (C6) mx-filter-chip elevated should draw the checkmark at the padding with an icon, and the label a gap after it, without an icon
+  selected filter chip, ltr (C6) mx-filter-chip flat should draw the checkmark at the padding with an icon, and the label a gap after it, with an icon
+  selected filter chip, ltr (C6) mx-filter-chip flat should draw the checkmark at the padding with an icon, and the label a gap after it, without an icon
+  selected filter chip, rtl (C6) mx-filter-chip elevated should draw the checkmark at the padding with an icon, and the label a gap after it, with an icon
+  selected filter chip, rtl (C6) mx-filter-chip elevated should draw the checkmark at the padding with an icon, and the label a gap after it, without an icon
+  selected filter chip, rtl (C6) mx-filter-chip flat should draw the checkmark at the padding with an icon, and the label a gap after it, with an icon
+  selected filter chip, rtl (C6) mx-filter-chip flat should draw the checkmark at the padding with an icon, and the label a gap after it, without an icon

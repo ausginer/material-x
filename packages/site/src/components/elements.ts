@@ -37,13 +37,8 @@ export const COMPONENT_ELEMENTS: Readonly<Record<string, readonly string[]>> = {
     'mx-carousel-link-item',
   ],
   'components/checkbox': ['mx-checkbox'],
-  'components/chips': [
-    'mx-assist-chip',
-    'mx-filter-chip',
-    'mx-input-chip',
-    'mx-suggestion-chip',
-    'mx-chip-set',
-  ],
+  'components/chips': ['mx-filter-chip', 'mx-input-chip', 'mx-chip-set'],
+  'components/date-pickers': ['mx-modal-date-picker'],
   'components/dialogs': ['mx-dialog'],
   'components/divider': ['mx-divider'],
   'components/lists': [
@@ -56,6 +51,7 @@ export const COMPONENT_ELEMENTS: Readonly<Record<string, readonly string[]>> = {
   // Material's select is a menu that a field opens.
   'components/menus': ['mx-menu', 'mx-menu-item', 'mx-select', 'mx-option'],
   'components/radio-button': ['mx-radio'],
+  'components/scroll-fields': ['mx-scroll-field'],
   'components/search': ['mx-search-bar', 'mx-search-view'],
   'components/sliders': ['mx-slider'],
   'components/snackbar': ['mx-snackbar'],

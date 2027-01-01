@@ -5,6 +5,7 @@ import '../src/button/switch-button.ts';
 import '../src/button/switch-icon-button.ts';
 import '../src/checkbox/checkbox.ts';
 import '../src/radio/radio.ts';
+import '../src/scroll-field/scroll-field.ts';
 import '../src/switch/switch.ts';
 import '../src/text-field/multiline-text-field.ts';
 import '../src/text-field/text-field.ts';
@@ -12,7 +13,7 @@ import { nextFrame } from './browser.ts';
 import type { AccessibilityNode } from './support/accessibility-commands.node.ts';
 
 /**
- * The validation contract that `Validatable` gives the seven form controls:
+ * The validation contract that `Validatable` gives the eight form controls:
  * validity follows `setCustomValidity` only, and the error display follows
  * `error` only.
  */
@@ -21,6 +22,7 @@ type ValidatableTag =
   | 'mx-multiline-text-field'
   | 'mx-checkbox'
   | 'mx-radio'
+  | 'mx-scroll-field'
   | 'mx-switch-button'
   | 'mx-switch-icon-button'
   | 'mx-switch';
@@ -47,6 +49,7 @@ const CASES: readonly ValidatableCase[] = [
   ...TEXT_FIELD_CASES,
   { tag: 'mx-checkbox', control: null, role: 'checkbox' },
   { tag: 'mx-radio', control: null, role: 'radio' },
+  { tag: 'mx-scroll-field', control: '.range', role: 'slider' },
   { tag: 'mx-switch-button', control: '.host', role: 'switch' },
   { tag: 'mx-switch-icon-button', control: '.host', role: 'switch' },
   { tag: 'mx-switch', control: null, role: 'switch' },

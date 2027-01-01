@@ -1,0 +1,29 @@
+---
+/**
+ * The previous and the next page after a page's content, each as a card
+ * (`repo:RD-172` property 6, `repo:RD-288` property 5).
+ */
+import '../styles/neighbors.styles.css';
+
+type Neighbor = Readonly<{ title: string; href: string }>;
+
+type Props = {
+  /** The landmark's name, which no other landmark of the page has. */
+  label: string;
+  previous: Neighbor;
+  next: Neighbor;
+};
+
+const { label, previous, next } = Astro.props;
+---
+
+<nav class="neighbors" aria-label={label} data-pagefind-ignore>
+  <mx-link-card class="previous" href={previous.href}>
+    <span class="neighbor-label">Previous</span>
+    <span class="neighbor-title">{previous.title}</span>
+  </mx-link-card>
+  <mx-link-card class="next" href={next.href}>
+    <span class="neighbor-label">Next</span>
+    <span class="neighbor-title">{next.title}</span>
+  </mx-link-card>
+</nav>

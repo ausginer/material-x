@@ -1,0 +1,29 @@
+The images with a focus ring, 2026-12-28. Each group is the first digits of the MD5 of each run's image.
+
+## GitHub's runner, the head 155d95ca7, without the change of the rows
+Runs 52286310545 (Intel Xeon 6975P-C) and 52286645187 (AMD EPYC 9V74): all 22 images are the same in both.
+Against the recording of 7c7e30f5a (684c03c23): input-error and day-disabled-focused differ. No source of the second one changed. 160 of its pixels differ, by up to 4 levels of a channel in the pixels read, at the ring.
+
+## This machine, the same rows, 7 runs
+day-disabled-focused 1f6c 1f6c 1f6c 1f6c 1f6c 8c44 1f6c
+day-ordinary-focused 9946 9946 9946 9946 726e 9946 726e
+day-selected-focused 770f 770f 770f 770f 770f 770f 6817
+day-today-focused 95de 95de 95de 95de 8db1 95de 8db1
+years 5049 5049 2ef2 2ef2 2ef2 5049 2ef2
+
+## This machine, today's day focused, what was tried after the focus, by the images that came
+nothing                                       95de 11, 8db1 1
+three more waits for a paint                  95de 9, 8db1 3
+400ms more after the focus                    95de 10, 8db1 2
+400ms more before it                          95de 8, 8db1 4
+the page transparent for a frame              95de 13, 8db1 3
+the months transparent for a frame            4349 16
+the month hidden and shown in one frame       8db1 16, and in the rows themselves 8db1 9, 4349 5
+the dialog in a layer of its own              1f21 12
+
+## This machine, the rows as they are now, with the month or the years in a layer: 10 runs, and 8 with 12 busy processes
+day-disabled-focused 6c43 in 18 of 18
+day-ordinary-focused 613f in 18 of 18
+day-selected-focused 4161 in 18 of 18
+day-today-focused 1f70 in 18 of 18
+years 7f72 in 18 of 18

@@ -1,0 +1,15 @@
+import { it } from 'vitest';
+import { userEvent } from 'vitest/browser';
+import { frames, monthName, offsetOfMonth, openPicker, part, turnAcross } from './modal-date-picker.fixtures.ts';
+for (const dir of ['ltr', 'rtl']) for (const count of [2, 5]) for (let n = 0; n < 6; n += 1) it('across 0.4 and down ' + count + ' | ' + dir + ' | ' + n, async ({ task }) => {
+  const picker = await openPicker({ attributes: { value: '2025-08-17', dir } }); const scroller = part(picker, '.months'); const log: unknown[] = []; const t0 = performance.now();
+  const at = () => Math.round(performance.now() - t0);
+  const own = scroller.scrollTo.bind(scroller); (scroller as any).scrollTo = (o: any) => { log.push([at(), 'scrollTo ' + o.left + ' ' + o.behavior]); own(o); };
+  for (const type of ['scroll', 'wheel', 'scrollend']) scroller.addEventListener(type, (e) => { log.push([at(), type + ((e as any).deltaY || (e as any).deltaX ? ' ' + (e as any).deltaX + '/' + (e as any).deltaY : ''), Math.round(scroller.scrollLeft * 10) / 10]); });
+  await turnAcross(picker, dir, 0.4); await frames(count); await userEvent.wheel(scroller, { delta: { y: 60 } });
+  // The longest time that the months stand still off their place, by frames, over 5s.
+  let position = NaN; let since = performance.now(); let still = 0; let gap = 0; let last = since; const start = since;
+  while (performance.now() - start < 5000) { await frames(1); const now = performance.now(); gap = Math.max(gap, now - last); last = now; if (scroller.scrollLeft !== position) { position = scroller.scrollLeft; since = now; } if (Math.abs(offsetOfMonth(picker)) >= 1) still = Math.max(still, now - since); }
+  const isGood = Math.abs(offsetOfMonth(picker)) < 1 && !scroller.classList.contains('free');
+  (task.meta as any).probe = { bad: isGood ? 0 : 1, month: monthName(picker), off: offsetOfMonth(picker), stillOffPlace: Math.round(still), longestFrame: Math.round(gap), log: isGood && still < 400 ? log.length : log.slice(0, 80) };
+}, 60000);

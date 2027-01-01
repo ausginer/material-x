@@ -1,0 +1,78 @@
+import { expect, it, onTestFinished } from 'vitest';
+import { commands, server } from 'vitest/browser';
+import { capture, nextFrame, whenFontsReady } from './browser.ts';
+import { barOf, createTabs, implOf } from './tabs/tabs.fixtures.ts';
+const out = (k: string, v: unknown) => console.log('PROBE ' + server.browser + ' ' + k + ' ' + JSON.stringify(v));
+const css = (text: string) => { const e = document.createElement('style'); e.textContent = text; document.head.append(e); onTestFinished(() => e.remove()); };
+const part = ':is(mx-tabs, mx-link-tabs)::part(bar)';
+const runs = (image: ImageData, y: number) => { const r: string[] = []; let last = ''; let n = 0; for (let x = 0; x < image.width; x++) { const c = [...image.data.slice((y * image.width + x) * 4, (y * image.width + x) * 4 + 3)].join(' '); if (c === last) n++; else { if (n) r.push(n + 'x' + last); last = c; n = 1; } } r.push(n + 'x' + last); return r.length > 6 ? [...r.slice(0, 3), '..' + r.length, ...r.slice(-2)] : r; };
+const PAGE: Record<string, string> = {
+  none: '',
+  'background: red': part + '{ background: red }',
+  'background: transparent': part + '{ background: transparent }',
+  'background-size: auto': part + '{ background-size: auto }',
+  'background-image: none': part + '{ background-image: none }',
+  'background-color: Highlight': part + '{ background-color: Highlight }',
+  'background: Highlight !important': part + '{ background: Highlight !important }',
+  'part unforced, red': part + '{ forced-color-adjust: none; background-color: red }',
+  'container transparent on Highlight': 'mx-tabs, mx-link-tabs { --md-tabs-container-color: transparent; background-color: Highlight }',
+  'host unforced': 'mx-tabs, mx-link-tabs { forced-color-adjust: none }',
+  'border-block-end: 0': part + '{ border-block-end: 0 }',
+  'border-block-end: 4px solid Highlight': part + '{ border-block-end: 4px solid Highlight }',
+  'border: 3px solid': part + '{ border: 3px solid Highlight }',
+  'padding-inline: 52px 20px': part + '{ padding-inline: 52px 20px }',
+  'position: sticky': part + '{ position: sticky; top: 0 }',
+  'border-radius: 12px': part + '{ border-radius: 12px }',
+  'overflow: visible': part + '{ overflow: visible }',
+  'overflow: clip': part + '{ overflow: clip }',
+};
+const MORE: Record<string, string> = {
+  'position: static': part + '{ position: static }',
+  'its own ::after': part + '::after { content: ""; position: absolute; inset: 0 0 auto auto; inline-size: 24px; block-size: 20px; background: Highlight }',
+  'flex-wrap and overflow: visible': part + '{ flex-wrap: wrap; overflow: visible }',
+}; // run in place of PAGE for the last three styles
+const LAB = ['First destination', 'Second destination', 'Third destination', 'Fourth destination'];
+for (const [kind, layout, dir] of [['tabs', undefined, 'ltr'], ['tabs', 'scrollable', 'ltr'], ['link-tabs', 'scrollable', 'rtl']] as const)
+it.skipIf(server.browser === 'webkit').each(Object.keys(PAGE))('forced ' + kind + ' ' + layout + ' ' + dir + ' %s', { tags: ['playwright'] }, async (name) => {
+  css(PAGE[name]!);
+  const wrap = document.createElement('div'); wrap.style.cssText = 'padding: 20px; inline-size: 340px; background: Canvas'; document.body.append(wrap);
+  const { tabs, items } = await createTabs({ kind, layout, dir, selected: 2, width: 300, labels: LAB, parent: wrap });
+  const b = barOf(tabs);
+  const before = [b.scrollWidth, b.scrollHeight - b.clientHeight, document.documentElement.scrollWidth];
+  await commands.emulateForcedColors(true);
+  await whenFontsReady(); await nextFrame();
+  const after = [b.scrollWidth, b.scrollHeight - b.clientHeight, document.documentElement.scrollWidth];
+  const h = Math.round(b.getBoundingClientRect().height);
+  const s = dir === 'rtl' ? -1 : 1;
+  const max = b.scrollWidth - b.clientWidth;
+  const rows: unknown[] = [];
+  for (const left of layout ? [0, max / 2, max] : [0]) { b.scrollLeft = s * left; await nextFrame(); const im = await capture(wrap); rows.push({ above: runs(im, 20 + h - 2), last: runs(im, 20 + h - 1), below: runs(im, 20 + h) }); }
+  out('forced | ' + kind + ' ' + (layout ?? 'fixed') + ' ' + dir + ' | ' + name, { h, scroll: before.join() === after.join() ? 'same' : [before, after], rows, label: getComputedStyle(implOf(items[0]!).querySelector('.label')!).color });
+  await commands.emulateForcedColors(false); wrap.remove();
+  expect(true).toBe(true);
+});
+it.skipIf(server.browser === 'webkit').each([0.9, 1.1, 1.25, 1.5, 1.75])('forced zoom %s', { tags: ['playwright'] }, async (zoom) => {
+  await commands.emulateForcedColors(true);
+  const res: unknown[] = [];
+  for (const layout of [undefined, 'scrollable'] as const) for (const variant of [undefined, 'secondary'] as const) for (const top of [0, 0.3, 0.5]) {
+    const wrap = document.createElement('div'); wrap.style.cssText = 'padding: 20px; inline-size: 440px; background: Canvas'; document.body.append(wrap);
+    const { tabs } = await createTabs({ variant, layout, width: 200, labels: LAB, selected: 1, parent: wrap });
+    tabs.style.zoom = String(zoom); tabs.style.marginTop = top + 'px'; const b = barOf(tabs); b.scrollLeft = 9999; await nextFrame();
+    const im = await capture(wrap); const col: string[] = []; for (let y = 21; y < im.height; y++) { const v = im.data[(y * im.width + 24) * 4]!; const e = im.data[(y * im.width + 20 + Math.round(200 * zoom) - 4) * 4]!; if (v < 250 && e < 250) col.push(y + ':' + v + '/' + e); }
+    res.push([layout ?? 'fixed', variant ?? 'primary', top, b.scrollHeight - b.clientHeight, 'bottom ' + (20 + top * zoom + b.getBoundingClientRect().height).toFixed(2), col.join(' ')]); wrap.remove();
+  }
+  out('forced zoom ' + zoom, res); await commands.emulateForcedColors(false);
+});
+const hash = (d: Uint8ClampedArray) => { let h = 5381; for (const v of d) h = ((h * 33) ^ v) >>> 0; return h.toString(16); };
+it.skipIf(server.browser === 'webkit')('forced states', { tags: ['playwright'] }, async () => {
+  await commands.emulateForcedColors(true); const res: Record<string, string> = {};
+  for (const kind of ['tabs', 'link-tabs'] as const) for (const variant of [undefined, 'secondary'] as const) for (const icon of [undefined, 'flight']) for (const layout of [undefined, 'scrollable'] as const) {
+    const { tabs, items } = await createTabs({ kind, variant, layout, icon, width: 400, selected: 1 }); await whenFontsReady(); await nextFrame();
+    const k = [kind, variant ?? 'primary', icon ? 'icon' : 'label', layout ?? 'fixed'].join(' ');
+    res[k + ' rest'] = hash((await capture(tabs)).data);
+    implOf(items[1]!).focus({ focusVisible: true } as FocusOptions); await nextFrame(); res[k + ' focus selected'] = hash((await capture(tabs)).data);
+    implOf(items[0]!).focus({ focusVisible: true } as FocusOptions); await nextFrame(); res[k + ' focus other'] = hash((await capture(tabs)).data);
+    tabs.remove();
+  }
+  out('states', res); await commands.emulateForcedColors(false);
+});

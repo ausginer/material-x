@@ -1,0 +1,14 @@
+Run 2026-12-30 by the architect: node .plan/spec-rows-1/probes/marks-probe.ts, from the root of repo/spec-rows-1 at
+80dbe9fa4, with @astrojs/markdown-satteri 0.4.10 and satteri 0.11.7.
+
+root children the hast plugin saw: h1 | text: | p | text: | raw:<!-- m3-spec:row [1,2] --> | text: | raw:<!-- m3-spec:cell --> | text: | h4 | text: | p | text: | raw:<!-- m3-spec:cell --> | text: | p | text: | p | text: | p | text: | raw:<!-- /m3-spec:row --> | text: | h2
+headings: [{"depth":1,"slug":"t","text":"T"},{"depth":4,"slug":"label-text","text":"Label text"},{"depth":2,"slug":"after","text":"After"}]
+<h1 id="t">T</h1>
+<p>Intro.</p>
+<div class="row"><div class="cell"><h4 id="label-text">Label text</h4><p>Some text.</p></div><div class="cell"><p><img src="https://example.com/a.png" alt="alt"> — 1352×600, note</p><p><strong>Do</strong></p><p>Caption.</p></div></div>
+<h2 id="after">After</h2>
+
+- A mark that the mdast plugin keeps reaches the hast plugin as a raw node among the root's children, in the copy's
+  order, so the hook after the visitors can put the nodes between two marks in a row and its cells.
+- A heading inside a cell keeps the id of its GitHub slug: Astro adds the ids after the hast plugins.
+- An ordinary comment is still dropped by the mdast plugin.

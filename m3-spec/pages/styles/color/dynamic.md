@@ -6,7 +6,7 @@ This is a copy. The official page wins wherever this copy differs. Official page
 - User-generated source: <https://m3.material.io/styles/color/dynamic/user-generated-source>
 - Content-based source: <https://m3.material.io/styles/color/dynamic/content-based-source>
 
-Material Design 3 content by Google LLC, from the official pages above, under CC BY 4.0 (<https://creativecommons.org/licenses/by/4.0/>). Modified: converted to Markdown, without the site's chrome, images and baseline content, and with token values from tproc's store at its release ⟨2026-12-01_23-50-07⟩. This project isn't affiliated with, sponsored by or endorsed by Google. Page release 2026-11-19_06-20-01, pulled on 2026-12-02.
+Material Design 3 content by Google LLC, from the official pages above, under CC BY 4.0 (<https://creativecommons.org/licenses/by/4.0/>). Modified: converted to Markdown, without the site's chrome, images and baseline content, and with token values from tproc's store at its release ⟨2026-12-17_12-20-16⟩. This project isn't affiliated with, sponsored by or endorsed by Google. Page release 2026-12-17_12-20-16, pulled on 2026-12-30.
 
 Dynamic color can change a color palette to match user settings, like wallpapers, or in-product content
 
@@ -17,24 +17,36 @@ There are two ways your product can get a source color:
 1. **User-generated color** from a user's wallpaper
 2. **Content-based color** from in-app content like a music album or book cover
 
-Learn [how dynamic color works](system.md#how-the-system-works)
+[Learn how dynamic color works](system.md#how-the-system-works)
 
 Both types of dynamic color are accessible and personalized, so deciding which type to use is based on what's most important in the product: content or user preference.
 
 ### User-generated color
+
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
 
 Choose a user-generated color source if:
 
 - Your users would benefit from a personalized experience that's tested well
 - You want your product to showcase the latest and greatest Material features
 
-[**Get started with user-generated color**](dynamic.md#user-generated-source)
+[More on user-generated color](dynamic.md#user-generated-source)
+
+<!-- m3-spec:cell {"share":1} -->
 
 ![Thumbnail of a floral red wallpaper with a line pointing to an app screen with a red color scheme.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Flnc8u840-01.png?alt=media>) — 1004×1208, `just m3-spec-images styles/color/dynamic` → `.m3-spec-cache/images/styles/color/dynamic/choosing-a-source-1.png`
 
 An app colored with a dynamic user-generated scheme sourced from the user's red wallpaper.
 
+<!-- /m3-spec:row -->
+
 ### Content-based color
+
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
 
 Choose a content-based color source if:
 
@@ -43,20 +55,28 @@ Choose a content-based color source if:
 - Content-based color would support usability of specific features like media players
 - Content-based color is best used for contained screen elements adjacent to the source image, though the source image is not always visible.
 
-[**Get started with content-based color**](dynamic.md#content-based-source)
+[More on content-based color](dynamic.md#content-based-source)
+
+<!-- m3-spec:cell {"share":1} -->
 
 ![A thumbnail of a teal album art with a line pointing to an app screen with a teal color scheme.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgm3sandbox%2Fimages%2Fln4j2i04-02.png?alt=media>) — 1004×1208, `just m3-spec-images styles/color/dynamic` → `.m3-spec-cache/images/styles/color/dynamic/choosing-a-source-2.png`
 
 An app colored with a dynamic content-based scheme sourced from the in-app album art.
 
+<!-- /m3-spec:row -->
+
 ### Multiple color sources
+
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
 
 Choose to use multiple color sources if:
 
 - Your product requirements meet multiple criteria above
 - You don't mind doing a bit of advanced customization
 
-[**Get started with user-generated color**](dynamic.md#user-generated-source) **before customizing**
+<!-- m3-spec:cell {"share":1} -->
 
 ![Thumbnail of green plants with a line (1) indicating green edit buttons in a photo app. Thumbnail of red wallpaper with a line (2) indicating red share buttons in the same photo app.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgm3sandbox%2Fimages%2Fln4j3qu9-03.png?alt=media>) — 1004×1208, `just m3-spec-images styles/color/dynamic` → `.m3-spec-cache/images/styles/color/dynamic/choosing-a-source-3.png`
 
@@ -64,6 +84,8 @@ An app colored with schemes from multiple sources.
 
 1. Content-based color sourced from the in-app photo
 2. User-generated color sourced from the user's wallpaper
+
+<!-- /m3-spec:row -->
 
 ## User-generated source
 
@@ -74,17 +96,27 @@ An app colored with schemes from multiple sources.
 - Their apps and system UI change to a color pulled from their device wallpaper
 - A product that looks personalized
 
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
+
 ![Mobile screenshot of Google Photos](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fm3%2Fimages%2Fm4k2c1o5-4.png?alt=media>) — 656×1230, `just m3-spec-images styles/color/dynamic` → `.m3-spec-cache/images/styles/color/dynamic/user-generated-source-1.png`
 
 Dynamic color in a work app
+
+<!-- m3-spec:cell {"share":1} -->
 
 ![Mobile screenshot of Gmail in light theme.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fm3%2Fimages%2Fm4k2c5u0-5.png?alt=media>) — 656×1230, `just m3-spec-images styles/color/dynamic` → `.m3-spec-cache/images/styles/color/dynamic/user-generated-source-2.png`
 
 Dynamic color in a work app
 
+<!-- m3-spec:cell {"share":1} -->
+
 ![Mobile screenshot of Gmail.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fm3%2Fimages%2Fm4k2caip-6.png?alt=media>) — 656×1230, `just m3-spec-images styles/color/dynamic` → `.m3-spec-cache/images/styles/color/dynamic/user-generated-source-3.png`
 
 Dynamic color in a work app
+
+<!-- /m3-spec:row -->
 
 ### Design with user-generated color
 
@@ -151,7 +183,7 @@ The easiest way to do this is by using a color scheme generated by the [Material
 
 Like user-generated color, the image is digitally analyzed through quantization, a single color selected as the source color, and tones are chosen and assigned to each color role.
 
-**With a dynamic content-based color scheme, end-users see**
+With a dynamic content-based color scheme, end-users see:
 
 - The product (and possibly system UI) change to a color corresponding to on-screen imagery
 - A product that looks "smart"
@@ -160,14 +192,22 @@ Like user-generated color, the image is digitally analyzed through quantization,
 
 Messaging app with content-based color
 
+### Resources
+
+| Type | Resource | Status |
+| --- | --- | --- |
+| Design | [Material Theme Builder](https://www.figma.com/community/plugin/1034969338659738588/material-theme-builder) (Figma plugin) | Available |
+| Implementation | [MDC-Android: Content-based dynamic color](https://github.com/material-components/material-components-android/blob/master/docs/theming/Color.md#content-based-dynamic-colors) | Available |
+
 ### Design with content-based color
 
-- Apply content color in apps and areas where it can enhance brand identity and convey the spirit of personalization.
+- Apply content color in apps and areas where it can enhance brand identity and convey the GM3 spirit of personalization.
 - For example, a music app might derive color from a specific album’s artwork to build upon the personal connection to a music library. For a news feed, content-based color may be applied from a given publication to differentiate brands and help users navigate the platform.
 - In-app content provides a color source for any content-based color scheme, and can be applied within a specified area of an app, such as a set of components or a particular screen.
-- Get started: Use the color tokens and roles built into the Theme Builder. Check that the preferred scheme is selected when using [Material Theme Builder](https://www.figma.com/community/plugin/1034969338659738588/material-theme-builder) to create color schemes from images.
-- Explore advanced customizations
+- Use the color tokens and roles built into the [Material Theme Builder.](https://www.figma.com/community/plugin/1034969338659738588/material-theme-builder) Check that the preferred scheme is selected when using the theme builder to create color schemes from images.
+
+Need to make adjustments to the scheme? [Check out advanced customizations](advanced.md#overview)
 
 ### Develop with content-based color
 
-- MDC-Android – [Content-based dynamic color](https://github.com/material-components/material-components-android/blob/master/docs/theming/Color.md#content-based-dynamic-colors)
+- MDC-Android: [Content-based dynamic color](https://github.com/material-components/material-components-android/blob/master/docs/theming/Color.md#content-based-dynamic-colors)

@@ -1,0 +1,18 @@
+The affected files, 2026-12-31, at 3a951cbec, in a worktree of the reviewer's, one engine at a time. Other sessions ran tests on the machine.
+Files: spec-page, spec-rendering, output, components, fonts, spec-files, snapshot, snapshot-rest (tests/rows/*.node.test.ts).
+
+Chromium, with the rows' own builds: 588 passed.
+
+Firefox and WebKit read those builds through a config without the global setup, which gives no output of the builds that
+must fail. So six rows of fonts and components that read that output fail there by the setup. They read no engine, and pass
+in Chromium's run: FN6 (3), FN10 (1), #1163 (1), CC11 (1).
+
+Firefox: 577 passed, 3 skipped, 8 failed: the six, and
+  - SP13, the first search: its 1 s poll ran out. Alone: 3 of 3.
+  - CC4, "#playground-title that arrives in parts, with the script held": no frame was read during a pause of 200 ms, while
+    the reviewer's own builds ran. The group alone, four times: 66 of 66 each time.
+WebKit: 577 passed, 4 skipped, 7 failed: the six, and
+  - FN3, navigation-rail's text within 1 s with scripts disabled. The group alone, four times on the head and four on
+    67e7f983c: 12 of 12 each time. The first contentful paint, ten loads each, in ms:
+    head 304 342 330 535 454 335 277 319 338 358
+    base 351 282 379 507 278 392 242 292 388 315

@@ -1,10 +1,9 @@
+import motionEffects from '@ydinjs/tproc/default/motion-effects.js';
 import { afterEach, describe, expect, it, onTestFinished } from 'vitest';
 import { commands, server, userEvent } from 'vitest/browser';
-import '../../src/chip/assist-chip.ts';
 import '../../src/chip/chip-set.ts';
 import '../../src/chip/filter-chip.ts';
 import '../../src/chip/input-chip.ts';
-import '../../src/chip/suggestion-chip.ts';
 import {
   centreOf,
   expectedColor,
@@ -15,107 +14,61 @@ import {
   slotChanged,
   srgb,
 } from '../browser.ts';
+import { pressOf, seek } from '../list/list-item-press.fixtures.ts';
 import { pseudoElementShadow } from '../support/elevation-layers.ts';
 
 const TAB = server.browser === 'safari' ? '{Alt>}{Tab}{/Alt}' : '{Tab}';
 
-type ChipTag =
-  | 'mx-assist-chip'
-  | 'mx-filter-chip'
-  | 'mx-input-chip'
-  | 'mx-suggestion-chip';
+type ChipTag = 'mx-filter-chip' | 'mx-input-chip';
 
 type ChipCase = Readonly<{
   tag: ChipTag;
   name: 'flat' | 'elevated';
   /**
    * The chip's registered token package. An elevated chip's gives only what
-   * its set names under `elevated.`: the container colour and opacity, and
-   * the level.
+   * the set names under `filter.elevated.`, the color of a selected one, and
+   * the values that `RD-287` properties 6 and 7 name for a disabled one.
    */
   contract: string;
   /** The flat chip's package, which draws everything else of either chip. */
   flat: string;
 }>;
 
-const FLAT_CHIPS: readonly ChipCase[] = [
-  {
-    tag: 'mx-assist-chip',
-    name: 'flat',
-    contract: 'assist-chip',
-    flat: 'assist-chip',
-  },
-  {
-    tag: 'mx-suggestion-chip',
-    name: 'flat',
-    contract: 'suggestion-chip',
-    flat: 'suggestion-chip',
-  },
-  {
-    tag: 'mx-filter-chip',
-    name: 'flat',
-    contract: 'filter-chip',
-    flat: 'filter-chip',
-  },
-  {
-    tag: 'mx-input-chip',
-    name: 'flat',
-    contract: 'input-chip',
-    flat: 'input-chip',
-  },
-];
+const FLAT_FILTER_CHIP: ChipCase = {
+  tag: 'mx-filter-chip',
+  name: 'flat',
+  contract: 'filter-chip',
+  flat: 'filter-chip',
+};
+
+const ELEVATED_FILTER_CHIP: ChipCase = {
+  tag: 'mx-filter-chip',
+  name: 'elevated',
+  contract: 'filter-chip.elevated',
+  flat: 'filter-chip',
+};
 
 /** The input chip is flat only (`RD-154` 3). */
-const ELEVATED_CHIPS: readonly ChipCase[] = [
-  {
-    tag: 'mx-assist-chip',
-    name: 'elevated',
-    contract: 'assist-chip.elevated',
-    flat: 'assist-chip',
-  },
-  {
-    tag: 'mx-suggestion-chip',
-    name: 'elevated',
-    contract: 'suggestion-chip.elevated',
-    flat: 'suggestion-chip',
-  },
-  {
-    tag: 'mx-filter-chip',
-    name: 'elevated',
-    contract: 'filter-chip.elevated',
-    flat: 'filter-chip',
-  },
-];
+const INPUT_CHIP: ChipCase = {
+  tag: 'mx-input-chip',
+  name: 'flat',
+  contract: 'input-chip',
+  flat: 'input-chip',
+};
 
-const CHIPS: readonly ChipCase[] = [...FLAT_CHIPS, ...ELEVATED_CHIPS];
+const FLAT_CHIPS: readonly ChipCase[] = [FLAT_FILTER_CHIP, INPUT_CHIP];
 
 /** The chips whose button is the box, under a `display: contents` host. */
-const BUTTON_CHIPS: readonly ChipCase[] = CHIPS.filter(
-  ({ tag }) => tag !== 'mx-input-chip',
-);
+const FILTER_CHIPS: readonly ChipCase[] = [
+  FLAT_FILTER_CHIP,
+  ELEVATED_FILTER_CHIP,
+];
 
-const FILTER_CHIPS: readonly ChipCase[] = CHIPS.filter(
-  ({ tag }) => tag === 'mx-filter-chip',
-);
-
-const INPUT_CHIP: ChipCase = FLAT_CHIPS.at(-1)!;
+const CHIPS: readonly ChipCase[] = [...FILTER_CHIPS, INPUT_CHIP];
 
 const DIRECTIONS = ['ltr', 'rtl'] as const;
 
 type Direction = (typeof DIRECTIONS)[number];
-
-/**
- * The space between a leading icon, the checkmark or the avatar and the
- * label, and between the label and the remove icon.
- *
- * source: Material 3, Chips, Specs: each measurements table's "Padding
- *   between elements" row, 8dp, and the input chip's figure `specs-12`
- *   (`m3-spec/pages/components/chips.md`); `RD-154` property 13.
- * reviewed: 2026-12-10
- * reason: no token of the variant sets gives it, and `RD-154` reads no
- *   `md.comp.chips` token but its paddings.
- */
-const ELEMENT_SPACE = 8;
 
 /**
  * The space between chips in a set, inline and between rows.
@@ -123,18 +76,15 @@ const ELEMENT_SPACE = 8;
  * source: Material 3, Chips, Guidelines, "Suggestion chips", "Placement":
  *   "Keep an 8dp minimum space between chips", and its figure
  *   `guidelines-49` for the 16dp between rows
- *   (`m3-spec/pages/components/chips.md`); `RD-154` property 7.
+ *   (`m3-spec/pages/components/chips.md` at release 2026-11-19_06-20-01);
+ *   `RD-154` property 7.
  * reviewed: 2026-12-10
- * reason: no Material token gives either: `RD-154` reads no
- *   `md.comp.chips.gap.horizontal`.
+ * reason: no Material token gives either: `md.comp.chips.gap.horizontal` is
+ *   the space inside a chip (`RD-287` property 8).
  */
 const SET_GAP = { inline: 8, rows: 16 } as const;
 
-/**
- * The paddings of `md.comp.chips` that each chip names by hand (`RD-154` 13).
- * Assist and suggestion chips take the filter chip's padding without an icon,
- * the only 16px padding token of the set.
- */
+/** The tokens of a chip's paddings and of the space between its parts. */
 const PADDING_TOKENS = {
   leading: 'md.comp.chips.filter.padding.leading',
   trailing: 'md.comp.chips.filter.padding.trailing',
@@ -142,6 +92,7 @@ const PADDING_TOKENS = {
   inputLeading: 'md.comp.chips.input.padding.leading',
   avatarLeading: 'md.comp.chips.input.with-avatar.padding.leading',
   removeTrailing: 'md.comp.chips.with-trailing-icon.padding.trailing',
+  gap: 'md.comp.chips.gap.horizontal',
 } as const;
 
 afterEach(async () => {
@@ -249,15 +200,33 @@ async function material(
 }
 
 /**
- * The variant set's `container.shape`, which `RD-154` 13 names for every
- * state: a chip that named another shape for a state would give it in its
- * package's `effective`, so the corners compare with the set's own token.
+ * The chip's corner at rest, the full one or an unselected chip's.
+ *
+ * source: `md.comp.chips`: `selected.container.shape` and
+ *   `input.with-avatar.unselected.container.shape` are full, which is half of
+ *   `container.height` (`RD-287` property 4).
+ * reviewed: 2026-12-30
+ * reason: a full shape has no length of its own.
  */
-async function variantShape({ tag }: Pick<ChipCase, 'tag'>): Promise<string> {
-  const name = `md.comp.${tag.slice('mx-'.length)}.container.shape`;
-  const values = await material(name);
+async function restCorner(
+  { flat }: Pick<ChipCase, 'flat'>,
+  isRound: boolean,
+): Promise<string> {
+  const values = await tokens(
+    flat,
+    'default',
+    'container.shape',
+    'container.height',
+  );
 
-  return String(values[name]);
+  return isRound
+    ? `${pixels(values['container.height']!) / 2}px`
+    : String(values['container.shape']);
+}
+
+/** The value of each of the four corners. */
+function each(corner: string): readonly string[] {
+  return Array.from({ length: 4 }, () => corner);
 }
 
 function corners(element: Element, pseudo?: string): readonly string[] {
@@ -436,7 +405,7 @@ describe.each(CHIPS)('$tag $name container (C1)', (testCase) => {
       const values = await tokens(
         testCase.contract,
         'default',
-        'elevated.container.elevation',
+        'container.elevation',
       );
       const chip = await createChip(testCase);
 
@@ -445,66 +414,262 @@ describe.each(CHIPS)('$tag $name container (C1)', (testCase) => {
         visibleLayers: shadowAlphas(boxOf(chip)).filter((alpha) => alpha > 0)
           .length,
       }).toEqual({
-        level: Number(values['elevated.container.elevation']),
+        level: Number(values['container.elevation']),
         visibleLayers: 3,
       });
     });
   }
+});
 
-  it.each(STATES)(
-    'should draw the container shape on each corner when $state',
-    async ({ state, enter }) => {
-      const shape = await variantShape(testCase);
-      const chip = await createChip(testCase);
-
-      await enter(chip);
-
-      expect({ state, corners: corners(boxOf(chip)) }).toEqual({
-        state,
-        corners: Array.from({ length: 4 }, () => shape),
-      });
+/** Each chip with the content or the state that gives it full corners, and without. */
+const CORNER_CASES = [
+  ...FILTER_CHIPS.flatMap((testCase) => [
+    { ...testCase, content: 'unselected', isRound: false, options: {} },
+    {
+      ...testCase,
+      content: 'selected',
+      isRound: true,
+      options: { selected: true },
     },
-  );
+  ]),
+  { ...INPUT_CHIP, content: 'without an avatar', isRound: false, options: {} },
+  {
+    ...INPUT_CHIP,
+    content: 'with an avatar',
+    isRound: true,
+    options: { avatar: true },
+  },
+] as const;
 
-  it('should draw the container shape on each corner when disabled', async () => {
-    const shape = await variantShape(testCase);
-    const chip = await createChip(testCase, { disabled: true });
+describe.each(CORNER_CASES)(
+  '$tag $name $content corners (E1, E2, E7)',
+  (testCase) => {
+    const { isRound, options } = testCase;
 
-    expect(corners(boxOf(chip))).toEqual(
-      Array.from({ length: 4 }, () => shape),
+    it.each(STATES.filter(({ state }) => state !== 'pressed'))(
+      'should draw the corners at rest when $state',
+      async ({ state, enter }) => {
+        const chip = await createChip(testCase, options);
+
+        await enter(chip);
+
+        expect({ state, corners: corners(boxOf(chip)) }).toEqual({
+          state,
+          corners: each(await restCorner(testCase, isRound)),
+        });
+      },
     );
+
+    it('should draw the corners at rest when disabled', async () => {
+      const chip = await createChip(testCase, { ...options, disabled: true });
+
+      expect(corners(boxOf(chip))).toEqual(
+        each(await restCorner(testCase, isRound)),
+      );
+    });
+
+    it('should settle at the pressed corners under a held pointer, and at rest after its release', async () => {
+      const { 'container.shape.pressed': pressed } = await tokens(
+        testCase.flat,
+        'default',
+        'container.shape.pressed',
+      );
+      const chip = await createChip(testCase, options);
+
+      await press(chip);
+      await settleAnimations(chip);
+      const held = corners(boxOf(chip));
+      await commands.pointerRelease();
+      await settleAnimations(chip);
+
+      expect({ held, released: corners(boxOf(chip)) }).toEqual({
+        held: each(String(pressed)),
+        released: each(await restCorner(testCase, isRound)),
+      });
+    });
+
+    it("should draw the ripple's edge and the focus indicator along the moving corners", async () => {
+      const chip = await createChip(testCase, options);
+      const box = boxOf(chip);
+      await focusByKeyboard(chip);
+      await userEvent.keyboard('{ >}');
+      onTestFinished(async () => {
+        await userEvent.keyboard('{/ }');
+      });
+      // In the middle of the press, at no token's corner.
+      seek(pressOf(box), 60);
+      const corner = pixels(corners(box)[0]!);
+      const ripple = getComputedStyle(part(chip, '.ripple'));
+      const isInput = testCase.tag === 'mx-input-chip';
+      const indicator = isInput ? part(chip, '.primary') : box;
+      const pseudo = isInput ? '::after' : undefined;
+
+      expect(corner).toBeLessThan(
+        pixels(await restCorner(testCase, isRound)) - 0.5,
+      );
+      expect({
+        ripple: pixels(ripple.borderTopLeftRadius),
+        isClipped: ripple.overflow !== 'visible',
+        indicator: corners(indicator, pseudo).map(pixels),
+        style: getComputedStyle(indicator, pseudo).outlineStyle,
+      }).toEqual({
+        ripple: expect.closeTo(
+          corner - pixels(getComputedStyle(box).borderTopWidth),
+          2,
+        ),
+        isClipped: true,
+        indicator: each('').map(() => expect.closeTo(corner, 2)),
+        style: 'solid',
+      });
+    });
+  },
+);
+
+describe.each(CHIPS)('$tag $name press spring (E4)', (testCase) => {
+  it('should move by the expressive fast spatial spring', async () => {
+    const spring = 'md.sys.motion.spring.fast.spatial';
+    const values = await material(`${spring}.stiffness`, `${spring}.damping`);
+    const style = getComputedStyle(boxOf(await createChip(testCase)));
+
+    expect([
+      Number(style.getPropertyValue('--_press-stiffness')),
+      Number(style.getPropertyValue('--_press-damping')),
+    ]).toEqual([
+      Number(values[`${spring}.stiffness`]),
+      Number(values[`${spring}.damping`]),
+    ]);
   });
 
-  it('should run no corner transition when pressed', async () => {
-    const chip = await createChip(testCase);
+  it('should change its corners at rest by the same spring, as a transition', async () => {
+    const row = 'expressive.fast-spatial';
+    const style = getComputedStyle(boxOf(await createChip(testCase)));
 
-    await press(chip);
-
-    expect(
-      boxOf(chip)
-        .getAnimations()
-        .filter(
-          (animation) =>
-            animation instanceof CSSTransition &&
-            animation.transitionProperty.includes('radius'),
-        ),
-    ).toEqual([]);
+    expect({
+      property: style.transitionProperty,
+      duration: style.transitionDuration,
+      easing: style.transitionTimingFunction,
+    }).toEqual({
+      property: '--_roundness',
+      duration: resolveComputed(
+        'transition-duration',
+        motionEffects[`${row}.duration`],
+      ),
+      easing: resolveComputed('transition-timing-function', motionEffects[row]),
+    });
   });
 });
 
-describe.each(FILTER_CHIPS)('$tag $name selected corners (C1)', (testCase) => {
-  it.each(STATES)(
-    'should draw the container shape on each corner when selected and $state',
-    async ({ state, enter }) => {
-      const shape = await variantShape(testCase);
-      const chip = await createChip(testCase, { selected: true });
+/**
+ * The `md.comp.chips` token of each value that a chip draws in each state
+ * (`RD-287` properties 3, 6 and 7). The other rows compare a chip with its own
+ * package, so these rows compare the package with Material's tokens.
+ */
+const SOURCES: Readonly<
+  Record<string, Readonly<Record<string, Readonly<Record<string, string>>>>>
+> = {
+  common: {
+    default: {
+      'container.elevation': 'container.elevation',
+      'container.height': 'container.height',
+      'container.shape': 'unselected.container.shape',
+      'container.shape.pressed': 'pressed.container.shape',
+      'focused.indicator.color': 'focused.indicator.color',
+      'focused.state-layer.opacity': 'focused.state-layer.opacity',
+      'label-text.color': 'unselected.label-text.color',
+      'leading-icon.color': 'unselected.leading-icon.color',
+      'leading-icon.size': 'leading-icon.size',
+      'outline.color': 'unselected.outline.color',
+      'outline.width': 'unselected.outline.width',
+      'state-layer.color': 'unselected.state-layer.color',
+      'state-layer.opacity': 'state-layer.opacity',
+    },
+    hovered: {
+      'container.elevation': 'hovered.container.elevation',
+      'state-layer.opacity': 'hovered.state-layer.opacity',
+    },
+    pressed: {
+      'container.elevation': 'container.elevation',
+      'state-layer.opacity': 'pressed.state-layer.opacity',
+    },
+    disabled: {
+      'container.elevation': 'container.elevation',
+      'label-text.color': 'disabled.label-text.color',
+      'label-text.opacity': 'disabled.label-text.opacity',
+      'leading-icon.color': 'disabled.leading-icon.color',
+      'leading-icon.opacity': 'disabled.leading-icon.opacity',
+      'outline.color': 'unselected.disabled.outline.color',
+      'outline.opacity': 'unselected.disabled.outline.opacity',
+    },
+  },
+  'filter-chip': {
+    'selected.default': {
+      'container.color': 'selected.container.color',
+      'label-text.color': 'selected.label-text.color',
+      'leading-icon.color': 'selected.leading-icon.color',
+      'outline.width': 'selected.outline.width',
+      'state-layer.color': 'selected.state-layer.color',
+    },
+    'selected.hovered': {
+      'container.elevation': 'hovered.container.elevation',
+    },
+    'selected.disabled': {
+      'container.color': 'selected.disabled.container.color',
+      'container.opacity': 'selected.disabled.container.opacity',
+    },
+  },
+  'filter-chip.elevated': {
+    default: {
+      'container.color': 'filter.elevated.unselected.container.color',
+      'container.elevation': 'filter.elevated.container.elevation',
+      'outline.width': 'filter.elevated.unselected.outline.width',
+    },
+    hovered: {
+      'container.elevation': 'filter.elevated.hovered.container.elevation',
+    },
+    disabled: {
+      'container.color': 'selected.disabled.container.color',
+      'container.opacity': 'selected.disabled.container.opacity',
+      'container.elevation': 'container.elevation',
+    },
+    'selected.default': {
+      'container.color': 'selected.container.color',
+      'container.elevation': 'filter.elevated.container.elevation',
+    },
+  },
+  'input-chip': {
+    default: {
+      'avatar.size': 'avatar.size',
+      'trailing-icon.color': 'unselected.trailing-icon.color',
+      'trailing-icon.size': 'trailing-icon.size',
+    },
+    disabled: {
+      'avatar.opacity': 'disabled.avatar.opacity',
+      'trailing-icon.color': 'disabled.trailing-icon.color',
+      'trailing-icon.opacity': 'disabled.trailing-icon.opacity',
+    },
+  },
+};
 
-      await enter(chip);
+describe.each([
+  ['filter-chip', 'common'],
+  ['filter-chip', 'filter-chip'],
+  ['filter-chip.elevated', 'filter-chip.elevated'],
+  ['input-chip', 'common'],
+  ['input-chip', 'input-chip'],
+] as const)('%s values of the %s table (E9, E10, E11)', (contract, table) => {
+  it.each(Object.entries(SOURCES[table]!))(
+    'should take each %s value from md.comp.chips',
+    async (state, sources) => {
+      const names = Object.keys(sources);
+      const sourceNames = Object.values(sources).map(
+        (name) => `md.comp.chips.${name}`,
+      );
+      const drawn = await tokens(contract, state, ...names);
+      const given = await material(...sourceNames);
 
-      expect({ state, corners: corners(boxOf(chip)) }).toEqual({
-        state,
-        corners: Array.from({ length: 4 }, () => shape),
-      });
+      expect(names.map((name) => [name, String(drawn[name])])).toEqual(
+        names.map((name, index) => [name, String(given[sourceNames[index]!])]),
+      );
     },
   );
 });
@@ -594,7 +759,7 @@ describe.each(CHIPS)('$tag $name label (C2)', (testCase) => {
 });
 
 describe.each(DIRECTIONS)('chip paddings, %s (C3)', (dir) => {
-  describe.each(BUTTON_CHIPS)('$tag $name', (testCase) => {
+  describe.each(FILTER_CHIPS)('$tag $name', (testCase) => {
     it('should start and end the label at the padding without an icon', async () => {
       const values = await material(
         PADDING_TOKENS.leading,
@@ -608,10 +773,11 @@ describe.each(DIRECTIONS)('chip paddings, %s (C3)', (dir) => {
       });
     });
 
-    it('should draw the icon at the padding with an icon, and the label 8px after it', async () => {
+    it('should draw the icon at the padding with an icon, and the label a gap after it', async () => {
       const values = await material(
         PADDING_TOKENS.iconLeading,
         PADDING_TOKENS.trailing,
+        PADDING_TOKENS.gap,
       );
       const chip = await createChip(testCase, { icon: true, dir });
       const icon = slotted(chip, 'icon');
@@ -623,17 +789,18 @@ describe.each(DIRECTIONS)('chip paddings, %s (C3)', (dir) => {
         end: inlineOffsets(boxOf(chip), label, dir).end,
       }).toEqual({
         icon: pixels(values[PADDING_TOKENS.iconLeading]!),
-        space: ELEMENT_SPACE,
+        space: pixels(values[PADDING_TOKENS.gap]!),
         end: pixels(values[PADDING_TOKENS.trailing]!),
       });
     });
   });
 
   describe('mx-input-chip', () => {
-    it('should start the label at the input padding, and end the remove icon 8px after it and at the trailing padding', async () => {
+    it('should start the label at the input padding, and end the remove icon a gap after it and at the trailing padding', async () => {
       const values = await material(
         PADDING_TOKENS.inputLeading,
         PADDING_TOKENS.removeTrailing,
+        PADDING_TOKENS.gap,
       );
       const chip = await createChip(INPUT_CHIP, {
         label: 'A label wider than the minimum',
@@ -648,13 +815,16 @@ describe.each(DIRECTIONS)('chip paddings, %s (C3)', (dir) => {
         end: inlineOffsets(chip, remove, dir).end,
       }).toEqual({
         label: pixels(values[PADDING_TOKENS.inputLeading]!),
-        space: ELEMENT_SPACE,
+        space: pixels(values[PADDING_TOKENS.gap]!),
         end: pixels(values[PADDING_TOKENS.removeTrailing]!),
       });
     });
 
-    it('should draw the icon at the padding with an icon, and the label 8px after it', async () => {
-      const values = await material(PADDING_TOKENS.iconLeading);
+    it('should draw the icon at the padding with an icon, and the label a gap after it', async () => {
+      const values = await material(
+        PADDING_TOKENS.iconLeading,
+        PADDING_TOKENS.gap,
+      );
       const chip = await createChip(INPUT_CHIP, { icon: true, dir });
       const icon = slotted(chip, 'icon');
 
@@ -663,12 +833,15 @@ describe.each(DIRECTIONS)('chip paddings, %s (C3)', (dir) => {
         space: spaceBetween(icon, part(chip, '.label'), dir),
       }).toEqual({
         icon: pixels(values[PADDING_TOKENS.iconLeading]!),
-        space: ELEMENT_SPACE,
+        space: pixels(values[PADDING_TOKENS.gap]!),
       });
     });
 
-    it('should draw the avatar at the padding with an avatar, and the label 8px after it', async () => {
-      const values = await material(PADDING_TOKENS.avatarLeading);
+    it('should draw the avatar at the padding with an avatar, and the label a gap after it', async () => {
+      const values = await material(
+        PADDING_TOKENS.avatarLeading,
+        PADDING_TOKENS.gap,
+      );
       const chip = await createChip(INPUT_CHIP, { avatar: true, dir });
       const avatar = slotted(chip, 'avatar');
 
@@ -677,7 +850,7 @@ describe.each(DIRECTIONS)('chip paddings, %s (C3)', (dir) => {
         space: spaceBetween(avatar, part(chip, '.label'), dir),
       }).toEqual({
         avatar: pixels(values[PADDING_TOKENS.avatarLeading]!),
-        space: ELEMENT_SPACE,
+        space: pixels(values[PADDING_TOKENS.gap]!),
       });
     });
   });
@@ -688,16 +861,16 @@ describe.each(CHIPS)('$tag $name leading content (C3)', (testCase) => {
     const values = await tokens(
       testCase.flat,
       'default',
-      'icon.size',
-      'icon.color',
+      'leading-icon.size',
+      'leading-icon.color',
     );
     const icon = slotted(await createChip(testCase, { icon: true }), 'icon');
     const { width, height } = icon.getBoundingClientRect();
 
     expect({ width, height, color: getComputedStyle(icon).color }).toEqual({
-      width: pixels(values['icon.size']!),
-      height: pixels(values['icon.size']!),
-      color: resolveComputed('color', String(values['icon.color'])),
+      width: pixels(values['leading-icon.size']!),
+      height: pixels(values['leading-icon.size']!),
+      color: resolveComputed('color', String(values['leading-icon.color'])),
     });
   });
 });
@@ -723,16 +896,16 @@ describe('mx-input-chip avatar and remove icon (C3)', () => {
     const values = await tokens(
       INPUT_CHIP.contract,
       'default',
-      'remove-icon.size',
-      'remove-icon.color',
+      'trailing-icon.size',
+      'trailing-icon.color',
     );
     const close = part(await createChip(INPUT_CHIP), '.close');
     const { width, height } = close.getBoundingClientRect();
 
     expect({ width, height, color: getComputedStyle(close).fill }).toEqual({
-      width: pixels(values['remove-icon.size']!),
-      height: pixels(values['remove-icon.size']!),
-      color: resolveComputed('color', String(values['remove-icon.color'])),
+      width: pixels(values['trailing-icon.size']!),
+      height: pixels(values['trailing-icon.size']!),
+      color: resolveComputed('color', String(values['trailing-icon.color'])),
     });
   });
 });
@@ -769,51 +942,55 @@ describe.each(CHIPS)('$tag $name states (C4)', (testCase) => {
     it.each(INTERACTIONS)(
       "should draw the $state state's layer colour and opacity",
       async ({ state, enter }) => {
-        const layer = state === 'focused' ? 'focus-layer' : 'state-layer';
-        const values = await tokens(
+        // The set gives the layer's colour by the selection, and its opacity by
+        // the state. The sheet draws the focused layer from values at rest.
+        const [opacity, opacityState] =
+          state === 'focused'
+            ? ['focused.state-layer.opacity', 'default']
+            : ['state-layer.opacity', state];
+        const colors = await tokens(
           testCase.flat,
-          `${prefix}${state}`,
-          `${layer}.color`,
-          `${layer}.opacity`,
+          `${prefix}default`,
+          'state-layer.color',
         );
+        const opacities = await tokens(testCase.flat, opacityState, opacity);
         const chip = await createChip(testCase, { selected });
 
         await enter(chip);
         await settleAnimations(chip);
 
         expect(layerOf(chip, state)).toEqual(
-          expectedColor(values[`${layer}.color`]!, values[`${layer}.opacity`]),
+          expectedColor(colors['state-layer.color']!, opacities[opacity]),
         );
       },
     );
 
-    if (testCase.name === 'elevated') {
-      it.each(INTERACTIONS)(
-        "should draw the $state state's elevation",
-        async ({ state, enter }) => {
-          const values = await tokens(
-            testCase.contract,
-            `${prefix}${state}`,
-            'elevated.container.elevation',
-          );
-          const chip = await createChip(testCase, { selected });
-
-          await enter(chip);
-          await settleAnimations(chip);
-
-          expect(levelOf(chip)).toBe(
-            Number(values['elevated.container.elevation']),
-          );
-        },
-      );
-    } else if (!selected) {
-      // A selected flat filter chip draws no outline (C6).
-      it("should draw the focused state's outline colour", async () => {
+    it.each(INTERACTIONS)(
+      "should draw the $state state's elevation in all three layers, and no other shadow",
+      async ({ state, enter }) => {
         const values = await tokens(
-          testCase.flat,
-          `${prefix}focused`,
-          'outline.color',
+          testCase.contract,
+          // Focus doesn't change the level (`RD-287` property 6).
+          `${prefix}${state === 'focused' ? 'default' : state}`,
+          'container.elevation',
         );
+        const level = Number(values['container.elevation']);
+        const chip = await createChip(testCase, { selected });
+
+        await enter(chip);
+        await settleAnimations(chip);
+
+        expect({
+          level: levelOf(chip),
+          visibleLayers: shadowAlphas(boxOf(chip)).filter((alpha) => alpha > 0)
+            .length,
+        }).toEqual({ level, visibleLayers: level > 0 ? 3 : 0 });
+      },
+    );
+
+    if (testCase.name === 'flat' && !selected) {
+      it('should keep the outline colour at rest while focused', async () => {
+        const values = await tokens(testCase.flat, 'default', 'outline.color');
         const chip = await createChip(testCase, { selected });
 
         await focusByKeyboard(chip);
@@ -847,23 +1024,23 @@ async function expectedIndicator(
   const values = await tokens(
     contract,
     'default',
-    'focus.indicator.color',
-    'focus.indicator.thickness',
-    'focus.indicator.outline.offset',
+    'focused.indicator.color',
+    'focused.indicator.thickness',
+    'focused.indicator.offset',
   );
 
   return {
     color: resolveComputed(
       'outline-color',
-      String(values['focus.indicator.color']),
+      String(values['focused.indicator.color']),
     ),
     style: 'solid',
-    width: pixels(values['focus.indicator.thickness']!),
-    offset: pixels(values['focus.indicator.outline.offset']!),
+    width: pixels(values['focused.indicator.thickness']!),
+    offset: pixels(values['focused.indicator.offset']!),
   };
 }
 
-describe.each(BUTTON_CHIPS)('$tag $name focus indicator (C5)', (testCase) => {
+describe.each(FILTER_CHIPS)('$tag $name focus indicator (C5)', (testCase) => {
   it("should draw the focus indicator along the chip's shape after a Tab", async () => {
     const expected = await expectedIndicator(testCase.flat);
     const { 'container.shape': shape } = await tokens(
@@ -921,7 +1098,7 @@ describe('mx-input-chip focus indicator (C5)', () => {
     const values = await tokens(
       INPUT_CHIP.contract,
       'default',
-      'remove-icon.size',
+      'trailing-icon.size',
     );
     const chip = await createChip(INPUT_CHIP);
 
@@ -939,8 +1116,8 @@ describe('mx-input-chip focus indicator (C5)', () => {
       focused: true,
       indicator: expected,
       size: [
-        pixels(values['remove-icon.size']!),
-        pixels(values['remove-icon.size']!),
+        pixels(values['trailing-icon.size']!),
+        pixels(values['trailing-icon.size']!),
       ],
       chip: 'none',
     });
@@ -982,15 +1159,18 @@ describe.each(DIRECTIONS)('selected filter chip, %s (C6)', (dir) => {
       { content: 'without an icon', icon: false },
       { content: 'with an icon', icon: true },
     ])(
-      'should draw the checkmark at the padding with an icon, and the label 8px after it, $content',
+      'should draw the checkmark at the padding with an icon, and the label a gap after it, $content',
       async ({ icon }) => {
         const values = await tokens(
           testCase.flat,
           'selected.default',
-          'icon.size',
-          'icon.color',
+          'leading-icon.size',
+          'leading-icon.color',
         );
-        const padding = await material(PADDING_TOKENS.iconLeading);
+        const padding = await material(
+          PADDING_TOKENS.iconLeading,
+          PADDING_TOKENS.gap,
+        );
         const chip = await createChip(testCase, { selected: true, icon, dir });
         const check = part(chip, '.check');
         const { width, height } = check.getBoundingClientRect();
@@ -1002,10 +1182,13 @@ describe.each(DIRECTIONS)('selected filter chip, %s (C6)', (dir) => {
           space: spaceBetween(check, part(chip, '.label'), dir),
           icon: icon ? slotted(chip, 'icon').getClientRects().length : 0,
         }).toEqual({
-          size: [pixels(values['icon.size']!), pixels(values['icon.size']!)],
-          color: resolveComputed('color', String(values['icon.color'])),
+          size: [
+            pixels(values['leading-icon.size']!),
+            pixels(values['leading-icon.size']!),
+          ],
+          color: resolveComputed('color', String(values['leading-icon.color'])),
           start: pixels(padding[PADDING_TOKENS.iconLeading]!),
-          space: ELEMENT_SPACE,
+          space: pixels(padding[PADDING_TOKENS.gap]!),
           icon: 0,
         });
       },
@@ -1015,11 +1198,9 @@ describe.each(DIRECTIONS)('selected filter chip, %s (C6)', (dir) => {
 
 describe.each(FILTER_CHIPS)('$tag $name selected (C6)', (testCase) => {
   it('should draw the selected container colour and label colour', async () => {
-    const container = await tokens(
-      testCase.contract,
-      'selected.default',
-      'container.color',
-    );
+    // An elevated chip takes the flat one's, which the set gives (`RD-287` 3).
+    const fill = 'md.comp.chips.selected.container.color';
+    const container = await material(fill);
     const values = await tokens(
       testCase.flat,
       'selected.default',
@@ -1030,10 +1211,7 @@ describe.each(FILTER_CHIPS)('$tag $name selected (C6)', (testCase) => {
     );
 
     expect({ fill: style.backgroundColor, label: style.color }).toEqual({
-      fill: resolveComputed(
-        'background-color',
-        String(container['container.color']),
-      ),
+      fill: resolveComputed('background-color', String(container[fill])),
       label: resolveComputed('color', String(values['label-text.color'])),
     });
   });
@@ -1053,19 +1231,17 @@ describe.each(FILTER_CHIPS)('$tag $name selected (C6)', (testCase) => {
     ).toBe(width);
   });
 
-  if (testCase.name === 'elevated') {
-    it("should draw the selected chip's elevation", async () => {
-      const values = await tokens(
-        testCase.contract,
-        'selected.default',
-        'elevated.container.elevation',
-      );
+  it("should draw the selected chip's elevation", async () => {
+    const values = await tokens(
+      testCase.contract,
+      'selected.default',
+      'container.elevation',
+    );
 
-      expect(levelOf(await createChip(testCase, { selected: true }))).toBe(
-        Number(values['elevated.container.elevation']),
-      );
-    });
-  }
+    expect(levelOf(await createChip(testCase, { selected: true }))).toBe(
+      Number(values['container.elevation']),
+    );
+  });
 
   it('should draw no checkmark while unselected', async () => {
     const chip = await createChip(testCase);
@@ -1091,8 +1267,8 @@ describe.each(CHIPS)('$tag $name disabled (C7)', (testCase) => {
       'disabled',
       'label-text.color',
       'label-text.opacity',
-      'icon.color',
-      'icon.opacity',
+      'leading-icon.color',
+      'leading-icon.opacity',
     );
     const chip = await createChip(testCase, { disabled: true, icon: true });
 
@@ -1104,12 +1280,15 @@ describe.each(CHIPS)('$tag $name disabled (C7)', (testCase) => {
         values['label-text.color']!,
         values['label-text.opacity'],
       ),
-      icon: expectedColor(values['icon.color']!, values['icon.opacity']),
+      icon: expectedColor(
+        values['leading-icon.color']!,
+        values['leading-icon.opacity'],
+      ),
     });
   });
 
   if (testCase.name === 'flat') {
-    it('should draw the outline colour at its disabled opacity', async () => {
+    it('should draw the outline colour at its disabled opacity, with no fill and no shadow', async () => {
       const values = await tokens(
         testCase.flat,
         'disabled',
@@ -1118,56 +1297,61 @@ describe.each(CHIPS)('$tag $name disabled (C7)', (testCase) => {
       );
       const chip = await createChip(testCase, { disabled: true });
 
-      expect(paintedColor(boxOf(chip), 'border-top-color')).toEqual(
-        expectedColor(values['outline.color']!, values['outline.opacity']),
-      );
-    });
-  } else {
-    it('should draw the disabled container at its opacity, at its level', async () => {
-      const values = await tokens(
-        testCase.contract,
-        'disabled',
-        'container.color',
-        'container.opacity',
-        'elevated.container.elevation',
-      );
-      const chip = await createChip(testCase, { disabled: true });
-
       expect({
-        fill: paintedColor(boxOf(chip), 'background-color'),
+        outline: paintedColor(boxOf(chip), 'border-top-color'),
+        fill: srgb(getComputedStyle(boxOf(chip)).backgroundColor)[3],
         level: levelOf(chip),
       }).toEqual({
-        fill: expectedColor(
-          values['container.color']!,
-          values['container.opacity'],
+        outline: expectedColor(
+          values['outline.color']!,
+          values['outline.opacity'],
         ),
-        level: Number(values['elevated.container.elevation']),
+        fill: 0,
+        level: 0,
       });
     });
   }
+
+  it('should keep the level at rest under the pointer while disabled', async () => {
+    const elevation = 'md.comp.chips.container.elevation';
+    const values = await material(elevation);
+    const chip = await createChip(testCase, { disabled: true });
+
+    await commands.pointerMove(...centreOf(actionOf(chip)), 1);
+    await settleAnimations(chip);
+
+    expect(levelOf(chip)).toBe(Number(values[elevation]));
+  });
 });
 
-describe.each(FILTER_CHIPS)(
-  '$tag $name selected and disabled (C7)',
-  (testCase) => {
-    it('should draw the disabled selected container at its opacity', async () => {
-      const values = await tokens(
-        testCase.contract,
-        'selected.disabled',
-        'container.color',
-        'container.opacity',
-      );
-      const chip = await createChip(testCase, {
-        disabled: true,
-        selected: true,
-      });
-
-      expect(paintedColor(boxOf(chip), 'background-color')).toEqual(
-        expectedColor(values['container.color']!, values['container.opacity']),
-      );
+describe.each([
+  { ...FLAT_FILTER_CHIP, selection: 'selected', selected: true },
+  { ...ELEVATED_FILTER_CHIP, selection: 'unselected', selected: false },
+  { ...ELEVATED_FILTER_CHIP, selection: 'selected', selected: true },
+])('$tag $name $selection disabled container (C7, E11)', (testCase) => {
+  it('should draw the disabled selected container, with no outline and no shadow', async () => {
+    // `RD-287` property 7 gives an elevated chip the selected chip's fill.
+    const set = 'md.comp.chips';
+    const color = `${set}.selected.disabled.container.color`;
+    const opacity = `${set}.selected.disabled.container.opacity`;
+    const elevation = `${set}.container.elevation`;
+    const values = await material(color, opacity, elevation);
+    const chip = await createChip(testCase, {
+      disabled: true,
+      selected: testCase.selected,
     });
-  },
-);
+
+    expect({
+      fill: paintedColor(boxOf(chip), 'background-color'),
+      outline: getComputedStyle(boxOf(chip)).borderTopWidth,
+      level: levelOf(chip),
+    }).toEqual({
+      fill: expectedColor(values[color]!, values[opacity]),
+      outline: '0px',
+      level: Number(values[elevation]),
+    });
+  });
+});
 
 describe('mx-input-chip disabled avatar and remove icon (C7)', () => {
   it('should draw the avatar at its disabled opacity', async () => {
@@ -1187,15 +1371,15 @@ describe('mx-input-chip disabled avatar and remove icon (C7)', () => {
     const values = await tokens(
       INPUT_CHIP.contract,
       'disabled',
-      'remove-icon.color',
-      'remove-icon.opacity',
+      'trailing-icon.color',
+      'trailing-icon.opacity',
     );
     const chip = await createChip(INPUT_CHIP, { disabled: true });
 
     expect(paintedColor(part(chip, '.close'), 'fill')).toEqual(
       expectedColor(
-        values['remove-icon.color']!,
-        values['remove-icon.opacity'],
+        values['trailing-icon.color']!,
+        values['trailing-icon.opacity'],
       ),
     );
   });
@@ -1208,15 +1392,15 @@ describe.skipIf(server.browser === 'webkit')(
   () => {
     const system = (color: string) => resolveComputed('color', color);
 
-    describe.each(ELEVATED_CHIPS)('$tag $name', (testCase) => {
+    describe('mx-filter-chip elevated', () => {
       it("should draw a 1px CanvasText edge along the chip's shape", async () => {
         const { 'container.shape': shape } = await tokens(
-          testCase.flat,
+          ELEVATED_FILTER_CHIP.flat,
           'default',
           'container.shape',
         );
         await commands.emulateForcedColors(true);
-        const box = boxOf(await createChip(testCase));
+        const box = boxOf(await createChip(ELEVATED_FILTER_CHIP));
         const style = getComputedStyle(box);
 
         expect({
@@ -1309,7 +1493,7 @@ describe.each(DIRECTIONS)('mx-chip-set gaps, %s (C12)', (dir) => {
     container.append(set);
     document.body.append(container);
     const chips = await Promise.all(
-      [...CHIPS, ...FLAT_CHIPS].map(
+      [...CHIPS, ...CHIPS].map(
         async (testCase, index) =>
           await createChip(testCase, { label: `Chip ${index}`, parent: set }),
       ),

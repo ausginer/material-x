@@ -290,6 +290,124 @@ append('a');
   });
 });
 
+describe('jsdoc-form', () => {
+  it('should report an `@example` tag at its line', async () => {
+    await expect(
+      lint(
+        only('jsdoc-form'),
+        `/**
+ * Text.
+ *
+ * @example
+ * f();
+ */
+export const a = 1;
+/** Text. @example f(); */
+export const b = 1;
+`,
+      ),
+    ).resolves.toEqual(['jsdoc-form@4', 'jsdoc-form@8']);
+  });
+
+  it("should report an `@` at a line's start and after a space in an example's code", async () => {
+    await expect(
+      lint(
+        only('jsdoc-form'),
+        `/**
+ * \`\`\`ts
+ * class Menu {
+ *   @bind
+ *   open() {} // through @bind
+ * }
+ * \`\`\`
+ */
+export const a = 1;
+`,
+      ),
+    ).resolves.toEqual(['jsdoc-form@4', 'jsdoc-form@5']);
+  });
+
+  it("should report a constructor's JSDoc that starts with a tag", async () => {
+    await expect(
+      lint(
+        only('jsdoc-form'),
+        `class A {
+  /**
+   * @param a - A value.
+   */
+  constructor(a) {}
+}
+class B {
+  /** @internal */
+  constructor() {}
+}
+`,
+      ),
+    ).resolves.toEqual(['jsdoc-form@5', 'jsdoc-form@9']);
+  });
+
+  it('should accept a fenced example, and another tag outside it', async () => {
+    await expect(
+      lint(
+        only('jsdoc-form'),
+        `/**
+ * Text.
+ *
+ * \`\`\`ts
+ * f('a@b'); // \`@bind\` (@c)
+ * \`\`\`
+ *
+ * @param a - A value, as \`@example\` or @examples.
+ */
+export const f = (a) => a;
+`,
+      ),
+    ).resolves.toEqual([]);
+  });
+
+  it("should accept a comment that isn't a JSDoc", async () => {
+    await expect(
+      lint(
+        only('jsdoc-form'),
+        `// @example
+/*
+ * @example
+ * \`\`\`ts
+ * @bind
+ * \`\`\`
+ */
+class A {
+  /* @param a - A value. */
+  constructor(a) {}
+}
+`,
+      ),
+    ).resolves.toEqual([]);
+  });
+
+  it('should accept a constructor with a sentence first or with no JSDoc', async () => {
+    await expect(
+      lint(
+        only('jsdoc-form'),
+        `class A {
+  /**
+   * Makes a value.
+   *
+   * @param a - A value.
+   */
+  constructor(a) {}
+  /** @internal */
+  read() {}
+}
+class B {
+  constructor() {}
+}
+`,
+      ),
+    ).resolves.toEqual([]);
+  });
+});
+
 describe('a suppression', () => {
   it('should accept the next line alone, with its reason', async () => {
     await expect(

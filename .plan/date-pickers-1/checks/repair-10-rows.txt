@@ -1,0 +1,123 @@
+The fallback, ../probes/repair-10/form.patch.txt, over f380c8f0c's source, 2026-12-29, in Playwright's three engines, one after another. The form was then taken out again. Other sessions used the machine.
+
+# 1. The picker's seven behavior and spec files, no row changed
+chromium: 310 passed
+firefox: 282 passed, 28 skipped
+webkit: 278 passed, 32 skipped
+The visual rows didn't run.
+
+# 2. The earlier probes and the new rows as a probe, 96 cases
+direction.browser.test.ts.txt of ../probes/repair-9/, and rows.browser.test.ts.txt of ../probes/repair-8/ and of ../probes/repair-10/
+chromium: 96 passed
+firefox: 88 passed, 8 skipped
+webkit: 85 passed, 8 skipped, 3 failed: repair-8's "B dir at rest, then next", which asks for a scroll that still runs four frames after the press. Part 4 has the cause: WebKit often ends a smooth scroll sooner, also without a change of dir and without the fallback
+
+# 3. The witnesses, over ../probes/repair-10/rows.browser.test.ts.txt: what fails
+## no month is placed again after a jump at rest
+chromium
+  ltr DP-75 there and back in one task: ancestor
+  ltr DP-75 there and back in one task: host
+  ltr DP-75 without a frame loop
+  rtl DP-75 there and back in one task: ancestor
+  rtl DP-75 there and back in one task: host
+  rtl DP-75 without a frame loop
+firefox
+  ltr DP-75 there and back in one task: ancestor
+  ltr DP-75 there and back in one task: host
+  ltr DP-75 without a frame loop
+  ltr DP-75 after a wheel has come to rest
+  rtl DP-75 there and back in one task: ancestor
+  rtl DP-75 there and back in one task: host
+  rtl DP-75 without a frame loop
+  rtl DP-75 after a wheel has come to rest
+webkit
+  ltr DP-75 there and back in one task: ancestor
+  ltr DP-75 there and back in one task: host
+  ltr DP-75 without a frame loop
+  ltr DP-75 after a wheel has come to rest
+  rtl DP-75 there and back in one task: ancestor
+  rtl DP-75 there and back in one task: host
+  rtl DP-75 without a frame loop
+  rtl DP-75 after a wheel has come to rest
+## a wheel doesn't end the rest
+chromium
+  ltr DP-75 after a wheel has come to rest
+  ltr DP-76 a wheel at rest on a busy page
+  ltr DP-76 the same, busy for 400ms
+  rtl DP-75 after a wheel has come to rest
+  rtl DP-76 a wheel at rest on a busy page
+  rtl DP-76 the same, busy for 400ms
+firefox
+  ltr DP-75 after a wheel has come to rest
+  ltr DP-76 a wheel at rest on a busy page
+  ltr DP-76 the same, busy for 400ms
+  rtl DP-75 after a wheel has come to rest
+  rtl DP-76 a wheel at rest on a busy page
+  rtl DP-76 the same, busy for 400ms
+webkit
+  none
+## a finger doesn't end the rest
+chromium
+  rtl DP-76 the same, busy for 400ms
+firefox
+  none
+webkit
+  none
+The one failure in chromium is a wheel's row, which that change doesn't reach. Part 4 repeats it.
+
+# 4. Repeated, 12 tries each: ../probes/repair-10/count.browser.test.ts.txt, with form-count.patch.txt
+nine: no fallback. ten: the fallback. frame: the fallback, with the rest counted one frame later. "smooth": the scroll still ran four frames after the press.
+## chromium
+dir once, 800ms, next | ltr | nine: Sep smooth 12 | ten: Sep smooth 12 | frame: Sep smooth 12
+dir once, 800ms, next | rtl | nine: Sep smooth 12 | ten: Sep smooth 12 | frame: Sep smooth 12
+finger, busy 400ms at its first move | ltr | nine: Sep 12 | ten: Sep 12 | frame: Sep 12
+finger, busy 400ms at its first move | rtl | nine: Sep 12 | ten: Sep 12 | frame: Sep 12
+flip | ltr | nine: Jul 12 | ten: Aug 12 | frame: Aug 12
+flip | rtl | nine: Jul 12 | ten: Aug 12 | frame: Aug 12
+no change of dir, next | ltr | nine: Sep smooth 12 | ten: Sep smooth 12 | frame: Sep smooth 12
+no change of dir, next | rtl | nine: Sep smooth 12 | ten: Sep smooth 12 | frame: Sep smooth 12
+wheel, busy 150ms at its event | ltr | nine: Sep 12 | ten: Sep 12 | frame: Sep 12
+wheel, busy 150ms at its event | rtl | nine: Sep 12 | ten: Sep 12 | frame: Sep 12
+wheel, busy 150ms, 10ms, 150ms and so on | ltr | nine: Sep 12 | ten: Sep 12 | frame: Sep 12
+wheel, busy 150ms, 10ms, 150ms and so on | rtl | nine: Sep 12 | ten: Sep 12 | frame: Sep 12
+wheel, busy 400ms 4ms after it was sent | ltr | nine: Sep 12 | ten: Sep 12 | frame: Sep 12
+wheel, busy 400ms 4ms after it was sent | rtl | nine: Sep 12 | ten: Sep 12 | frame: Sep 12
+wheel, busy 400ms at its event | ltr | nine: Sep 12 | ten: Sep 12 | frame: Sep 12
+wheel, busy 400ms at its event | rtl | nine: Sep 12 | ten: Sep 12 | frame: Sep 12
+
+## firefox
+dir once, 800ms, next | ltr | nine: Sep smooth 12 | ten: Sep smooth 12 | frame: Sep smooth 12
+dir once, 800ms, next | rtl | nine: Sep smooth 12 | ten: Sep smooth 12 | frame: Sep smooth 12
+flip | ltr | nine: Jul 12 | ten: Aug 12 | frame: Aug 12
+flip | rtl | nine: Jul 12 | ten: Aug 12 | frame: Aug 12
+no change of dir, next | ltr | nine: Sep smooth 12 | ten: Sep smooth 12 | frame: Sep smooth 12
+no change of dir, next | rtl | nine: Sep smooth 12 | ten: Sep smooth 12 | frame: Sep smooth 12
+wheel, busy 150ms at its event | ltr | nine: Sep 12 | ten: Sep 12 | frame: Sep 12
+wheel, busy 150ms at its event | rtl | nine: Sep 12 | ten: Sep 12 | frame: Sep 12
+wheel, busy 150ms, 10ms, 150ms and so on | ltr | nine: Sep 12 | ten: Sep 12 | frame: Sep 12
+wheel, busy 150ms, 10ms, 150ms and so on | rtl | nine: Sep 12 | ten: Sep 12 | frame: Sep 12
+wheel, busy 400ms 4ms after it was sent | ltr | nine: Sep 12 | ten: Sep 12 | frame: Sep 12
+wheel, busy 400ms 4ms after it was sent | rtl | nine: Sep 12 | ten: Sep 12 | frame: Sep 12
+wheel, busy 400ms at its event | ltr | nine: Sep 12 | ten: Sep 12 | frame: Sep 12
+wheel, busy 400ms at its event | rtl | nine: Sep 12 | ten: Sep 12 | frame: Sep 12
+
+## webkit
+dir once, 800ms, next | ltr | nine: Sep smooth 5, Sep done after 4 frames 7 | ten: Sep smooth 4, Sep done after 4 frames 8 | frame: Sep done after 4 frames 6, Sep smooth 6
+dir once, 800ms, next | rtl | nine: Sep smooth 6, Sep done after 4 frames 6 | ten: Sep done after 4 frames 9, Sep smooth 3 | frame: Sep done after 4 frames 5, Sep smooth 7
+flip | ltr | nine: Jul 12 | ten: Aug 12 | frame: Aug 12
+flip | rtl | nine: Jul 12 | ten: Aug 12 | frame: Aug 12
+no change of dir, next | ltr | nine: Sep smooth 9, Sep done after 4 frames 3 | ten: Sep smooth 10, Sep done after 4 frames 2 | frame: Sep done after 4 frames 12
+no change of dir, next | rtl | nine: Sep done after 4 frames 5, Sep smooth 7 | ten: Sep done after 4 frames 9, Sep smooth 3 | frame: Sep smooth 5, Sep done after 4 frames 7
+wheel, busy 150ms at its event | ltr | nine: Sep 12 | ten: Sep 12 | frame: Sep 12
+wheel, busy 150ms at its event | rtl | nine: Sep 11, Aug 1 | ten: Sep 12 | frame: Sep 12
+wheel, busy 150ms, 10ms, 150ms and so on | ltr | nine: Sep 12 | ten: Sep 12 | frame: Sep 12
+wheel, busy 150ms, 10ms, 150ms and so on | rtl | nine: Sep 12 | ten: Sep 12 | frame: Sep 12
+wheel, busy 400ms 4ms after it was sent | ltr | nine: Sep 12 | ten: Sep 12 | frame: Sep 12
+wheel, busy 400ms 4ms after it was sent | rtl | nine: Sep 12 | ten: Sep 12 | frame: Sep 12
+wheel, busy 400ms at its event | ltr | nine: Sep 11, Aug 1 | ten: Sep 12 | frame: Sep 12
+wheel, busy 400ms at its event | rtl | nine: Sep 12 | ten: Sep 12 | frame: Sep 12
+
+# 5. The fourth proof's probes, ../../reviews/date-pickers-1/probes/
+place-4 (56 cases) and more-4 (12 cases in chromium, 10 in firefox and in webkit): 0 bad in the three engines
+turn-2 (56 cases in chromium, 24 in firefox and in webkit): read by eye in part. Its wheel of 0.8 comes four frames after the opening, so before the months are at rest, and in webkit some such wheels end at August. That is so without the fallback too. Of 48 tries a run, these ended at August, in the order of the runs: 15 without it, 5 with it, 1 without it, 7 with it. In the first run, beside the other probes, 22 with it
+Not run with this form: ends-3-wide, size-2, a page zoom.

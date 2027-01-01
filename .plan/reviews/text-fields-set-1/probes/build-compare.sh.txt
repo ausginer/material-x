@@ -1,0 +1,30 @@
+#!/usr/bin/env bash
+# Builds every package at each of five states, each from a cleaned clone, and
+# records the SHA-256 of every file that git doesn't track.
+#   usage: build-compare.sh <clone> <output directory>
+set -uo pipefail
+clone="${1:?}"; out="${2:?}"; mkdir -p "$out"; cd "$clone" || exit 1
+capture() {
+  git ls-files -o | grep -v -E '(^|/)node_modules/|^\.nx/' | LC_ALL=C sort | tr '\n' '\0' | xargs -0 sha256sum > "$out/$1.sums"
+  git rev-parse HEAD^{tree} > "$out/$1.tree"
+  echo "$1: $(wc -l < "$out/$1.sums") files, material-x $(grep -c '  packages/material-x/' "$out/$1.sums")"
+}
+build() {
+  git clean -fdxq -e node_modules . ; rm -rf "${clone:?}/.nx"
+  aube install > "$out/$1.log" 2>&1 || echo "$1: install failed"
+  { aube exec just _test-builds && (cd packages/material-x && aube exec just build); } >> "$out/$1.log" 2>&1 || { echo "$1: BUILD FAILED"; tail -20 "$out/$1.log"; }
+  capture "$1"
+}
+git checkout -q --detach 2992e0828 && build base
+git checkout -q --detach head && build head
+# Control: one value of a token that material-x uses, with its hash repaired.
+node -e '
+const fs=require("fs"),c=require("crypto");const p="packages/tproc/tokens/sets/md.sys.measurement.json";
+let t=fs.readFileSync(p,"utf8");const j=JSON.parse(t);const k=j.tokens.find(x=>x.tokenName==="md.sys.measurement.space100");
+k.values[0].length.value=9;t=JSON.stringify(j,null,2)+"\n";fs.writeFileSync(p,t);
+const m="packages/tproc/tokens/manifest.json";let h=fs.readFileSync(m,"utf8");const mj=JSON.parse(h);const e=mj.files.find(x=>x.path==="sets/md.sys.measurement.json");
+h=h.replace(e.sha256,c.createHash("sha256").update(t).digest("hex"));fs.writeFileSync(m,h);'
+build control; git checkout -q -- packages/tproc/tokens
+git checkout -q --detach mainref && build main
+git -c user.name=probe -c user.email=probe@example.invalid merge -q --no-edit head && build merge
+git status --short | head

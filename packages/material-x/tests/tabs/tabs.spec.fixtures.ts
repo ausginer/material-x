@@ -1,4 +1,5 @@
 import { commands } from 'vitest/browser';
+import { pixels } from '../browser.ts';
 import { implOf, type TabsKind } from './tabs.fixtures.ts';
 
 /** Values that no token gives, each with where it comes from. */
@@ -72,6 +73,22 @@ export async function resolveTab(
     tokens,
   });
   return values;
+}
+
+/**
+ * A tab's height: `token`, a container height of its set, less the thickness of
+ * the divider, which has its own room below the tab (`repo:RD-291`).
+ */
+export async function resolveTabHeight(
+  variant: Variant,
+  token: 'container.height' | 'icon-and-label.container.height',
+): Promise<number> {
+  const [tab, divider] = await Promise.all([
+    resolveTab(variant, [token]),
+    resolveMaterialToken('md.comp.divider.thickness'),
+  ]);
+
+  return pixels(tab[token]!) - pixels(divider);
 }
 
 /** A token of the tab's set that the container gives its bar. */

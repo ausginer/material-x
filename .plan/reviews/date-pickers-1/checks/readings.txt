@@ -1,0 +1,115 @@
+## chromium
+popover itself true
+popover in a wrapper true
+popover in a shadow root true
+modal dialog in a popover in a shadow root [true,true,true]
+custom element, no connectedMoveCallback [["c","d:true","c"],true]
+picker [true,true,true,true,[]]
+bottom sheet [true]
+min {"drawn":[["Tue, Aug 5",false],["Tuesday, August 5, 2025"],"true"],"value":"2025-08-05","events":["change","close"],"open":false}
+rule-enter {"drawn":[["Tue, Aug 5",false],["Tuesday, August 5, 2025"],"true"],"value":"2025-08-05","events":["change","close"],"open":false}
+initial {"drawn":[["Sun, Aug 17",false],["Sunday, August 17, 2025"]],"value":"2025-08-17","events":["close"],"open":false}
+initial-input {"drawn":["Sun, Aug 17",false],"after":[null,false],"value":"2025-08-17","events":[],"open":true,"error":true}
+typed 01/15/1850 {"typed":["Tue, Jan 15",false],"a":{"month":"January 1900","sel":[],"head":["Tue, Jan 15",false],"focus":"Type the date","prev":true,"next":false,"tab":["Monday, January 1, 1900"]},"value":"1850-01-15","reopened":["input","01/15/1850"]}
+typed 06/20/2150 {"typed":["Sat, Jun 20",false],"a":{"month":"December 2100","sel":[],"head":["Sat, Jun 20",false],"focus":"Type the date","prev":false,"next":true,"tab":["Friday, December 31, 2100"]},"value":"2150-06-20","reopened":["input","06/20/2150"]}
+key .confirm "{Enter}" {"open":false,"clicks":1,"events":["close"],"active":true}
+key .cancel "{Enter}" {"open":false,"clicks":1,"events":["cancel","close"],"active":true}
+key .confirm " " {"open":false,"clicks":1,"events":["close"],"active":true}
+key .cancel " " {"open":false,"clicks":1,"events":["cancel","close"],"active":true}
+day enter {"open":false,"clicks":1,"events":["close"]}
+inner events []
+lang en-US-u-fw-mon {"first":"Sunday","month":"August 2025"}
+lang de-u-fw-sun {"first":"Montag","month":"August 2025"}
+lang  {"first":"Sunday","month":"August 2025"}
+turn [[871,361,"September 2025","September 2025",0],[412,780,"September 2025","September 2025",0],[300,700,"September 2025","September 2025",0],[412,780,"September 2025","September 2025",0]]
+turn-mid 1 871,361 {"at":{"name":"September 2025","free":true,"left":542778,"w":336,"months":[["July 2034",true,-474],["August 2034",true,-138],["September 2034",true,198]],"focus":"body"},"after":{"name":"September 2025","free":false,"left":506688,"w":336,"months":[["October 2025",true,336],["August 2025",true,-336],["September 2025",false,0]],"focus":"body"},"next":{"name":"October 2025","free":false,"left":507024,"w":336,"months":[["October 2025",false,0],["November 2025",true,336],["September 2025",true,-336]],"focus":"body"}}
+turn-mid 2 871,361 {"at":{"name":"October 2025","free":true,"left":542993,"w":336,"months":[["July 2034",true,-689],["August 2034",true,-353],["September 2034",true,-17]],"focus":"body"},"after":{"name":"October 2025","free":false,"left":507024,"w":336,"months":[["October 2025",false,0],["November 2025",true,336],["September 2025",true,-336]],"focus":"body"},"next":{"name":"November 2025","free":false,"left":507360,"w":336,"months":[["October 2025",true,-336],["November 2025",false,0],["December 2025",true,336]],"focus":"body"}}
+turn-mid 3 871,361 {"at":{"name":"November 2025","free":true,"left":542545,"w":336,"months":[["July 2034",true,-241],["August 2034",true,95],["September 2034",true,431]],"focus":"body"},"after":{"name":"November 2025","free":false,"left":507360,"w":336,"months":[["October 2025",true,-336],["November 2025",false,0],["December 2025",true,336]],"focus":"body"},"next":{"name":"December 2025","free":false,"left":507696,"w":336,"months":[["January 2026",true,336],["November 2025",true,-336],["December 2025",false,0]],"focus":"body"}}
+turn-mid 2 300,700 {"at":{"name":"October 2025","free":true,"left":542579,"w":300,"months":[["October 2050",true,121],["August 2050",true,-479],["September 2050",true,-179]],"focus":"body"},"after":{"name":"October 2025","free":false,"left":452700,"w":300,"months":[["October 2025",false,0],["November 2025",true,300],["September 2025",true,-300]],"focus":"body"},"next":{"name":"November 2025","free":false,"left":453000,"w":300,"months":[["October 2025",true,-300],["November 2025",false,0],["December 2025",true,300]],"focus":"body"}}
+targets {"prev":[294,334],"next":[334,374],"r":[[-6,"July 2025"],[-3,"September 2025"],[-1,"September 2025"],[1,"September 2025"]]}
+wheel-mid ["September 2025","September 2025",0,"view months",1]
+two months ["September 2025",[[false,true,"August 2025"],[false,false,"September 2025"],[true,false,null]]]
+hint ja ["年/月/日","2025/08/17","2025-08-17",false]
+hint ko ["년. 월. 일.","2025. 08. 17.","2025-08-17",false]
+hint de ["TT.MM.JJJJ","17.08.2025","2025-08-17",false]
+hint ar-EG ["يوم‏/الشهر‏/السنة","١٧‏/٠٨‏/٢٠٢٥","2025-08-17",false]
+hint th ["วัน/เดือน/ปี","17/08/2568","2025-08-17",false]
+hint fa ["سال/ماه/روز","۱۴۰۴/۰۵/۲۶","2025-08-17",false]
+hint ru ["ДД.ММ.ГГГГ","17.08.2025","2025-08-17",false]
+hint zh-Hant-TW ["年/月/日","2025/08/17","2025-08-17",false]
+hint bg ["ДД.ММ.ГГГГ г.","17.08.2025 г.","2025-08-17",false]
+hint he ["יום.חודש.שנה","17.08.2025","2025-08-17",false]
+switch focus [true,"Type the date","mx-modal-date-picker"]
+error keeps [true,true,true,true,"soon"]
+label "Select date"
+empty A ["en-US","gregory","en-US"]
+empty B 1
+empty C "December 2026"
+fw [1,7,7]
+
+## firefox
+popover itself true
+popover in a wrapper true
+popover in a shadow root false
+modal dialog in a popover in a shadow root [false,true,false]
+custom element, no connectedMoveCallback [["c","d:false","c"],false]
+picker [false,false,false,false,["close"]]
+bottom sheet [false]
+min {"drawn":[["Tue, Aug 5",false],["Tuesday, August 5, 2025"],"true"],"value":"2025-08-05","events":["change","close"],"open":false}
+rule-enter {"drawn":[["Tue, Aug 5",false],["Tuesday, August 5, 2025"],"true"],"value":"2025-08-05","events":["change","close"],"open":false}
+initial {"drawn":[["Sun, Aug 17",false],["Sunday, August 17, 2025"]],"value":"2025-08-17","events":["close"],"open":false}
+initial-input {"drawn":["Sun, Aug 17",false],"after":[null,false],"value":"2025-08-17","events":[],"open":true,"error":true}
+typed 01/15/1850 {"typed":["Tue, Jan 15",false],"a":{"month":"January 1900","sel":[],"head":["Tue, Jan 15",false],"focus":"Type the date","prev":true,"next":false,"tab":["Monday, January 1, 1900"]},"value":"1850-01-15","reopened":["input","01/15/1850"]}
+typed 06/20/2150 {"typed":["Sat, Jun 20",false],"a":{"month":"December 2100","sel":[],"head":["Sat, Jun 20",false],"focus":"Type the date","prev":false,"next":true,"tab":["Friday, December 31, 2100"]},"value":"2150-06-20","reopened":["input","06/20/2150"]}
+key .confirm "{Enter}" {"open":false,"clicks":1,"events":["close"],"active":true}
+day enter {"open":false,"clicks":1,"events":["close"]}
+inner events []
+lang en-US-u-fw-mon {"first":"Sunday","month":"August 2025"}
+turn [[871,361,"September 2025","September 2025",0],[412,780,"September 2025","September 2025",0],[300,700,"September 2025","September 2025",0],[412,780,"September 2025","September 2025",0]]
+turn-mid 1 871,361 {"at":{"name":"September 2025","free":true,"left":542867,"w":336,"months":[["October 2034",true,445],["August 2034",true,-227],["September 2034",true,109]],"focus":"body"},"after":{"name":"September 2025","free":false,"left":506688,"w":336,"months":[["October 2025",true,336],["August 2025",true,-336],["September 2025",false,0]],"focus":"body"},"next":{"name":"October 2025","free":false,"left":507024,"w":336,"months":[["October 2025",false,0],["November 2025",true,336],["September 2025",true,-336]],"focus":"body"}}
+targets {"prev":[294,334],"next":[334,374],"r":[[-6,"July 2025"],[-3,"September 2025"],[-1,"September 2025"],[1,"September 2025"]]}
+wheel-mid ["December 2025","December 2025",0,"view months",1]
+two months ["September 2025",[[false,true,"August 2025"],[false,false,"September 2025"],[true,false,null]]]
+hint ja ["年/月/日","2025/08/17","2025-08-17",false]
+switch focus [true,"Type the date","mx-modal-date-picker"]
+error keeps [true,true,true,true,"soon"]
+label "Select date"
+empty A ["en-US","gregory","en-US"]
+empty B 1
+empty C "December 2026"
+fw [1,7,7]
+
+## webkit
+no moveBefore null
+min {"drawn":[["Tue, Aug 5",false],["Tuesday, August 5, 2025"],"true"],"value":"2025-08-05","events":["change","close"],"open":false}
+rule-enter {"drawn":[["Tue, Aug 5",false],["Tuesday, August 5, 2025"],"true"],"value":"2025-08-05","events":["change","close"],"open":false}
+initial {"drawn":[["Sun, Aug 17",false],["Sunday, August 17, 2025"]],"value":"2025-08-17","events":["close"],"open":false}
+initial-input {"drawn":["Sun, Aug 17",false],"after":[null,false],"value":"2025-08-17","events":[],"open":true,"error":true}
+typed 01/15/1850 {"typed":["Tue, Jan 15",false],"a":{"month":"January 1900","sel":[],"head":["Tue, Jan 15",false],"focus":"Type the date","prev":true,"next":false,"tab":["Monday, January 1, 1900"]},"value":"1850-01-15","reopened":["input","01/15/1850"]}
+key .confirm "{Enter}" {"open":false,"clicks":1,"events":["close"],"active":true}
+day enter {"open":false,"clicks":1,"events":["close"]}
+inner events []
+lang en-US-u-fw-mon {"first":"Sunday","month":"August 2025"}
+turn [[871,361,"September 2025","September 2025",0],[412,780,"September 2025","September 2025",0],[300,700,"September 2025","September 2025",0],[412,780,"September 2025","September 2025",0]]
+turn-mid 1 871,361 {"at":{"name":"September 2025","free":false,"left":506688,"w":336,"months":[["October 2025",true,336],["August 2025",true,-336],["September 2025",false,0]],"focus":"Wednesday, September 17, 2025"},"after":{"name":"September 2025","free":false,"left":506688,"w":336,"months":[["October 2025",true,336],["August 2025",true,-336],["September 2025",false,0]],"focus":"Wednesday, September 17, 2025"},"next":{"name":"October 2025","free":false,"left":507024,"w":336,"months":[["October 2025",false,0],["November 2025",true,336],["September 2025",true,-336]],"focus":"Friday, October 17, 2025"}}
+targets {"prev":[294,334],"next":[334,374],"r":[[-6,"July 2025"],[-3,"September 2025"],[-1,"September 2025"],[1,"September 2025"]]}
+wheel-mid ["December 2025","December 2025",0,"view months",1]
+two months ["September 2025",[[false,true,"August 2025"],[false,false,"September 2025"],[true,false,null]]]
+hint ja ["年/月/日","2025/08/17","2025-08-17",false]
+switch focus [true,"Type the date","mx-modal-date-picker"]
+error keeps [true,true,true,true,"soon"]
+label "Select date"
+empty A ["en-US","gregory","en-US"]
+empty B 1
+empty C "December 2026"
+fw [1,7,7]
+
+## chromium, a turn during a scroll
+turn {"wasMoving":true,"msWithoutTheMonth":1571,"frames":94,"otherMonths":29,"first":"August 2034","end":"September 2025"}
+turn {"wasMoving":true,"msWithoutTheMonth":1521,"frames":88,"otherMonths":29,"first":"August 2034","end":"September 2025"}
+turn {"wasMoving":true,"msWithoutTheMonth":1500,"frames":89,"otherMonths":29,"first":"August 2034","end":"September 2025"}
+## firefox, a turn during a scroll
+turn {"wasMoving":true,"msWithoutTheMonth":843,"frames":40,"otherMonths":14,"first":"September 2034","end":"September 2025"}
+## webkit, a turn during a scroll
+turn {"wasMoving":true,"msWithoutTheMonth":287,"frames":2,"otherMonths":2,"first":"September 2034","end":"September 2025"}
+turn {"wasMoving":true,"msWithoutTheMonth":436,"frames":3,"otherMonths":2,"first":"September 2034","end":"September 2025"}

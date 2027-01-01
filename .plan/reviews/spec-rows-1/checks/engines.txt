@@ -1,0 +1,19 @@
+The affected files, 2026-12-30, slot c at 08b75af5a: spec-rendering, spec-page, spec-files, descriptions, fonts, search.
+One engine at a time. Other sessions ran tests on the machine, with a load of 31 to 43.
+
+  Chromium: 217 of 218. search.node.test.ts, "should find a word that is only in Home's Why band", passed its 1 s poll's
+            limit. The file alone on the same source: 18 of 18.
+  Firefox:  216 passed, 2 skipped.
+  WebKit:   211 passed, 3 skipped, 4 failed, all in fonts.node.test.ts: three rows with a limit of 1 s, and one row whose
+            input, the failing fixture's output, the reviewer's lighter setup didn't give. With it, the file: 49 passed, 1 skipped.
+
+A mark that the site can't read fails the build, with the fixture copy: a share of 3, a row without its end, and a cell
+outside a row each exit 1 and name the page. The unchanged copy exits 0.
+
+A real video of components/cards, from Material's storage, in the dark scheme: nothing before play, then it plays at
+676 x 437 with no Referer in each engine. WebKit's Playwright reports one request event for each video as the page loads
+with preload="none". They open no connection: against a local server (probes/webkit-preload.mts.txt), "none" makes 0
+connections, "metadata" 19, and "none" with one video played 1.
+
+Every one of the 80 built spec pages at 1440, 1024 and 599px in Chromium: no block wider than its cell, no cells that touch
+one under another, and no page wider than its window.

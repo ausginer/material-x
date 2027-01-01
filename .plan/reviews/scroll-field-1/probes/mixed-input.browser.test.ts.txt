@@ -1,0 +1,137 @@
+
+/* oxlint-disable */
+import { describe, expect, it, onTestFinished } from 'vitest';
+import { commands, server, userEvent } from 'vitest/browser';
+import { centreOf, nextFrame, setReducedMotion } from '../browser.ts';
+import { createField, getScroller, getText, getRange, readMiddle, readShown, recordEvents, whenRested, whenStill, ROW } from './scroll-field.fixtures.ts';
+const T = { tags: ['playwright'], timeout: 120000 };
+const out = (...a: unknown[]) => console.log('PROBE', server.browser, ...a.map((x) => typeof x === 'string' ? x : JSON.stringify(x)));
+const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
+async function box(css: string, attrs: Record<string,string> = { value: '40' }) {
+  const b = document.createElement('div'); b.style.cssText = css; document.body.append(b);
+  onTestFinished(() => b.remove());
+  const f = await createField(attrs, b); await nextFrame(); return { b, f };
+}
+async function press(x: number, y: number) { await commands.pointerPress(x, y); await commands.pointerRelease(); }
+async function trace(f: any, act: () => Promise<void>) {
+  const s = getScroller(f); const t: [number, number][] = []; let over = false; const t0 = performance.now();
+  const tick = () => { t.push([Math.round(performance.now() - t0), Math.round(s.scrollTop)]); if (!over) requestAnimationFrame(tick); };
+  tick(); await act(); await whenRested(f); over = true;
+  const moves = t.filter(([, y], i) => i && y !== t[i - 1]![1]);
+  let pause = 0; for (let i = 1; i < moves.length; i++) pause = Math.max(pause, moves[i]![0] - moves[i - 1]![0]);
+  return { from: t[0]![1], to: t.at(-1)![1], pause, stops: moves.filter((m, i) => i + 1 < moves.length && moves[i + 1]![0] - m[0] > 100).map((m) => m[1]) };
+}
+describe('zoom', () => {
+  for (const css of ['zoom: 1', 'zoom: 0.5', 'zoom: 0.8', 'zoom: 1.1', 'zoom: 1.5', 'zoom: 2', 'transform: scale(2); transform-origin: 0 0; margin: 60px', 'transform: scale(0.5); transform-origin: 0 0; margin: 60px'])
+    it(css, T, async () => {
+      const res: any = { css };
+      { const { f } = await box('padding: 60px; ' + css); res.start = readMiddle(f);
+        const cells = [...getScroller(f).children] as HTMLElement[];
+        const next = cells.find((c) => c.dataset['text'] === '41')!; const r = next.getBoundingClientRect(); const h = getScroller(f).getBoundingClientRect();
+        await press((r.left + r.right) / 2, (Math.max(r.top, h.top) + Math.min(r.bottom, h.bottom)) / 2);
+        await whenRested(f); res.pressNext = [f.value, readMiddle(f).text, readMiddle(f).offset]; f.parentElement!.remove(); }
+      for (const d of [120, -120]) { const { f } = await box('padding: 60px; ' + css); const log = recordEvents(f);
+        const tr = await trace(f, async () => commands.wheel(...centreOf(f), d)); res['wheel' + d] = [f.value, readMiddle(f).text, readMiddle(f).offset, tr, log.filter((e) => e.startsWith('change')).length]; f.parentElement!.remove(); }
+      { const { f } = await box('padding: 60px; ' + css); f.focus(); await userEvent.keyboard('{ArrowDown}{ArrowDown}'); await whenRested(f); res.key = [f.value, readMiddle(f).text, readMiddle(f).offset]; f.parentElement!.remove(); }
+      { const { f } = await box('padding: 60px; ' + css, { value: '40', loop: '' }); res.loop = [f.value, readMiddle(f).text, readMiddle(f).offset]; f.parentElement!.remove(); }
+      out('ZOOM', res);
+    });
+});
+describe('wheel that does not scroll', () => {
+  it('prevented by the page', T, async () => {
+    const { f, b } = await box('padding: 60px'); const log = recordEvents(f);
+    b.addEventListener('wheel', (e) => e.preventDefault(), { passive: false });
+    await commands.wheel(...centreOf(f), 120); await whenRested(f); out('PREVENTED', f.value, log);
+    await commands.wheel(...centreOf(f), 3); await whenRested(f); out('PREVENTED small', f.value, log);
+  });
+  it('with shift', T, async () => {
+    const { f } = await box('padding: 60px'); const log = recordEvents(f); const seen: any[] = [];
+    getScroller(f).addEventListener('wheel', (e) => seen.push([e.deltaX, e.deltaY, e.shiftKey]));
+    await userEvent.keyboard('{Shift>}'); await commands.wheel(...centreOf(f), 120); await userEvent.keyboard('{/Shift}'); await whenRested(f); out('SHIFT', f.value, log, seen);
+  });
+});
+describe('plain', () => { it('a plain container takes no prevented and no shifted wheel', T, async () => {
+  const p = document.createElement('div'); p.style.cssText = 'width:120px;height:120px;overflow:hidden scroll;overscroll-behavior:contain;margin:60px'; const c = document.createElement('div'); c.style.height = '5000px'; p.append(c); document.body.append(p); onTestFinished(() => p.remove()); p.scrollTop = 2080; await nextFrame();
+  await userEvent.keyboard('{Shift>}'); await commands.wheel(...centreOf(p), 120); await userEvent.keyboard('{/Shift}'); await whenStill(p); out('PLAIN shift', p.scrollTop);
+  for (const z of ['0.5', '0.8', '2']) { document.body.style.zoom = z; p.scrollTop = 2080; await commands.wheel(...centreOf(p), 120); await whenStill(p); out('PLAIN zoom', z, p.scrollTop - 2080, 'rows', (p.scrollTop - 2080) / ROW); } document.body.style.zoom = '';
+  p.scrollTop = 2080; p.addEventListener('wheel', (e) => e.preventDefault(), { passive: false }); await commands.wheel(...centreOf(p), 120); await whenStill(p); out('PLAIN prevented', p.scrollTop);
+}); });
+describe('disabled by a listener', () => {
+  it('at the first input', T, async () => {
+    for (const how of ['wheel', 'swipe', 'keys']) { if (how === 'swipe' && server.browser !== 'chromium') continue;
+      const { f, b } = await box('padding: 80px'); const log: string[] = []; let v: number | undefined;
+      f.addEventListener('input', () => { log.push('input ' + f.value + (f.disabled ? ' DISABLED' : '')); if (!f.disabled) { f.disabled = true; v = f.value; } }); f.addEventListener('change', () => log.push('change ' + f.value + (f.disabled ? ' DISABLED' : '')));
+      const [x, y] = centreOf(f);
+      if (how === 'wheel') await commands.wheel(x, y, 120, 3, 60); else if (how === 'swipe') await commands.swipe([x, y], [x, y - 90], 40); else { f.focus(); await userEvent.keyboard('{ArrowDown}'); }
+      await whenRested(f); out('DISABLED BY LISTENER', how, v, f.value, log, readMiddle(f)); b.remove(); }
+  });
+});
+describe('size, hidden, moved', () => {
+  it('new size at rest and during a way', T, async () => {
+    const res: any[] = [];
+    for (const h of ['121px', '137.5px', '240px', '333px', '120px']) { const { f } = await box(''); f.style.blockSize = h; await nextFrame(); await nextFrame(); res.push([h, readMiddle(f)]);
+      f.focus(); await userEvent.keyboard('{ArrowDown}{ArrowDown}{ArrowDown}'); f.style.blockSize = '200px'; await whenRested(f); res.push(['during', f.value, readMiddle(f)]); f.parentElement!.remove(); }
+    out('SIZE', res);
+    const { f, b } = await box('block-size: 300px; inline-size: 200px'); f.style.blockSize = '100%'; f.style.inlineSize = '100%'; await nextFrame(); await nextFrame(); b.style.blockSize = '417px'; await nextFrame(); await nextFrame(); out('FILL', readMiddle(f), readShown(f));
+  });
+  it('hidden during a movement', T, async () => {
+    for (const how of ['key', 'scroll', 'wheel'] as const) for (const kind of ['hidden', 'move', 'moveBefore', 'disabled', 'mode'] as const) {
+      const { f, b } = await box('padding: 60px'); const log = recordEvents(f); const s = getScroller(f);
+      if (how === 'key') { f.focus(); await userEvent.keyboard('{ArrowDown}{ArrowDown}{ArrowDown}'); }
+      else if (how === 'scroll') { s.scrollTo({ top: 60 * ROW, behavior: 'smooth' }); await sleep(120); }
+      else { await commands.wheel(...centreOf(f), 120); await sleep(230); }
+      const at = [f.value, Math.round(s.scrollTop / ROW * 10) / 10];
+      const nb = document.createElement('div'); b.append(nb);
+      if (kind === 'hidden') { b.hidden = true; b.style.display = 'none'; await sleep(300); b.style.display = ''; b.hidden = false; }
+      else if (kind === 'move') nb.append(f);
+      else if (kind === 'moveBefore') { if (!(nb as any).moveBefore) continue; (nb as any).moveBefore(f, null); }
+      else if (kind === 'disabled') f.disabled = true; else f.mode = 'input';
+      await whenRested(f); const v = f.value; if (kind === 'mode') { const t = getText(f).value; f.mode = 'scroll'; await nextFrame(); out('MODE text', t); }
+      const m = readMiddle(f);
+      out('INTERRUPT', how, kind, at, 'value', v, 'middle', m.text, m.offset, 'log', log.length, log.at(-1) ?? null, 'changes', log.filter((e) => e.startsWith('change')).length, String(v) === m.text && Math.abs(m.offset) <= 1 ? 'ok' : 'WRONG'); b.remove();
+    }
+  });
+});
+describe.runIf(server.browser === 'chromium')('fingers', () => {
+  it('two fingers', T, async () => {
+    const { f } = await box('padding: 80px'); f.style.blockSize = '320px'; await nextFrame(); await nextFrame(); const [x, y] = centreOf(f); const s = getScroller(f);
+    await commands.touch('touchStart', [x, y, 0]); for (const w of [10, 20, 30, 40]) await commands.touch('touchMove', [x, y - w, 0]);
+    await nextFrame(); await nextFrame(); const a = s.scrollTop;
+    const ev: any[] = []; for (const n of ['touchstart', 'touchend', 'touchcancel']) s.addEventListener(n, (e: any) => ev.push([n, e.touches.length, e.targetTouches.length, (e.target as HTMLElement).dataset['text']]));
+    await commands.touch('touchMove', [x, y - 40, 0], [x, y + 110, 1]); await sleep(50); const mid = s.scrollTop; await commands.touch('touchMove', [x, y + 110, 1]); await sleep(700); const b2 = s.scrollTop; await commands.touch('touchEnd'); await whenRested(f); out('TWO FINGERS', a, mid, b2, s.scrollTop, f.value, ev);
+  });
+  it('a write under a finger', T, async () => {
+    const { f } = await box('padding: 80px'); const [x, y] = centreOf(f); const s = getScroller(f); const log = recordEvents(f);
+    await commands.touch('touchStart', [x, y]); for (const w of [10, 20, 30, 40]) await commands.touch('touchMove', [x, y - w]);
+    await nextFrame(); f.value = 70; await nextFrame(); await nextFrame(); const a = [f.value, s.scrollTop / ROW]; for (const w of [50, 60, 70]) await commands.touch('touchMove', [x, y - w]); await commands.touch('touchEnd'); await whenRested(f);
+    out('WRITE UNDER FINGER', a, f.value, readMiddle(f), log);
+  });
+});
+describe('fuzz', () => {
+  for (const [seed, attrs] of [[1, { value: '40' }], [2, { value: '40', loop: '', max: '59', mindigits: '2' }], [3, { value: '72', min: '30', max: '200', step: '0.5' }], [4, { value: '3', max: '5' }], [5, { value: '-3', min: '-30', max: '50' }], [6, { value: '12000', max: '1000000' }], [7, { value: '40', loop: '', rm: '1' }], [8, { value: '40', dir: 'rtl', lang: 'de', step: '0.1' }]] as const)
+    it('seed ' + seed, T, async () => {
+      if ('rm' in attrs) await setReducedMotion(true);
+      const { f } = await box('padding: 80px', attrs as any); let x = seed * 7919; const rnd = (n: number) => { x = (x * 1103515245 + 12345) % 2147483648; return Math.floor(x / 2147483648 * n); };
+      const log = recordEvents(f); const bad: any[] = []; const hist: string[] = []; let before: string[] = []; let logged = 0;
+      const acts = 14;
+      for (let round = 0; round < acts; round++) {
+        before = [...hist, '| ' + log.slice(logged).join(', ')]; logged = log.length; hist.length = 0; const n = 1 + rnd(4);
+        for (let k = 0; k < n; k++) {
+          const kind = rnd(server.browser === 'chromium' ? 8 : 7); const [cx, cy] = centreOf(f);
+          if (kind === 0) { const d = [120, -120, 3, -3, 40, -40, 300][rnd(7)]!; const c = 1 + rnd(4); const g = [0, 30, 120, 210][rnd(4)]!; hist.push('wheel ' + d + 'x' + c + '@' + g); await commands.wheel(cx, cy, d, c, g); }
+          else if (kind === 1) { const key = ['ArrowDown', 'ArrowUp', 'PageDown', 'PageUp', 'Home', 'End'][rnd(6)]!; hist.push(key); getRange(f).focus(); await userEvent.keyboard('{' + key + '}'); }
+          else if (kind === 2) { const s = rnd(2) ? 1 : -1; hist.push('press ' + s); await press(cx, cy + s * 50); }
+          else if (kind === 3) { const v = rnd(60); hist.push('write ' + v); f.value = v; }
+          else if (kind === 4) { hist.push('type'); f.focus(); await userEvent.keyboard('{Enter}'); await userEvent.keyboard(String(rnd(6))); await userEvent.keyboard(rnd(2) ? '{Enter}' : '{Escape}'); }
+          else if (kind === 5) { const p = rnd(5000); hist.push('scroll ' + p); getScroller(f).scrollBy({ top: rnd(2) ? 333.3 : -333.3, behavior: rnd(2) ? 'smooth' : 'instant' }); }
+          else if (kind === 6) { const ms = [20, 90, 190, 210, 260][rnd(5)]!; hist.push('sleep ' + ms); await sleep(ms); }
+          else { const w = (rnd(2) ? 1 : -1) * 90; hist.push('swipe ' + w); await commands.swipe([cx, cy], [cx, cy + w], 40 + rnd(200)); }
+        }
+        await whenRested(f); const m = readMiddle(f); const text = m.text.replace(',', '.');
+        const last = log.at(-1);
+        if (Number(text) !== f.value || Math.abs(m.offset) > 1 || Math.abs(m.fontSize - 57) > 0.5 || Number(getRange(f).value) !== f.value || (last?.startsWith('input') && !hist.some((h) => h === 'type' || h.startsWith('write')))) bad.push({ round, hist: [...hist], value: f.value, m, last, before });
+      }
+      out('FUZZ', seed, 'bad', bad.length, bad);
+      if ('rm' in attrs) await setReducedMotion(false);
+    });
+});

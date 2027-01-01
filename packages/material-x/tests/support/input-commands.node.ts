@@ -9,6 +9,7 @@
  * Chromium, Firefox and WebKit, and WebDriver actions for Safari. Coordinates
  * are the viewport's CSS pixels.
  */
+import { setTimeout as sleep } from 'node:timers/promises';
 import { defineBrowserCommand } from '@vitest/browser';
 import type { BrowserCommand } from 'vitest/node';
 
@@ -20,6 +21,7 @@ interface Mouse {
   ): Promise<void>;
   down(options: Readonly<{ button: Button }>): Promise<void>;
   up(options: Readonly<{ button: Button }>): Promise<void>;
+  wheel(deltaX: number, deltaY: number): Promise<void>;
 }
 
 interface Keyboard {
@@ -202,6 +204,58 @@ export const inputBrowserCommands: Readonly<
       })),
     });
   }),
+  swipe: defineBrowserCommand<
+    [readonly [number, number], readonly [number, number], number]
+  >(async (context, from, to, duration): Promise<void> => {
+    const { provider, page } = context as unknown as Context;
+
+    if (provider.name !== 'playwright') {
+      throw new Error('swipe needs Playwright');
+    }
+
+    const session = await openSession(page);
+    const steps = Math.ceil(duration / 8);
+    const start = Date.now();
+
+    for (let step = 0; step <= steps; step += 1) {
+      // oxlint-disable-next-line no-await-in-loop -- each point follows the last
+      await sleep(Math.max(0, start + step * 8 - Date.now()));
+      const [x, y] = [0, 1].map(
+        (axis) => from[axis]! + ((to[axis]! - from[axis]!) * step) / steps,
+      );
+      // oxlint-disable-next-line no-await-in-loop -- each point follows the last
+      await session.send('Input.dispatchTouchEvent', {
+        type: step ? 'touchMove' : 'touchStart',
+        touchPoints: [{ x, y, id: 0 }],
+        // The speed of the fling is by these times, whatever the delay.
+        timestamp: (start + step * 8) / 1000,
+      });
+    }
+
+    await session.send('Input.dispatchTouchEvent', {
+      type: 'touchEnd',
+      touchPoints: [],
+      timestamp: (start + steps * 8) / 1000,
+    });
+  }),
+  wheel: defineBrowserCommand<[number, number, number, number?, number?]>(
+    async (context, x, y, deltaY, count = 1, gap = 0): Promise<void> => {
+      const { provider, page } = context as unknown as Context;
+
+      if (provider.name !== 'playwright') {
+        throw new Error('wheel needs Playwright');
+      }
+
+      await page.mouse.move(x, y);
+
+      for (let step = 0; step < count; step += 1) {
+        // oxlint-disable-next-line no-await-in-loop -- each step follows the last
+        await page.mouse.wheel(0, deltaY);
+        // oxlint-disable-next-line no-await-in-loop -- each step follows the last
+        await sleep(gap);
+      }
+    },
+  ),
   pen: defineBrowserCommand<['down' | 'up', number, number]>(
     async (context, type, x, y): Promise<void> => {
       const { provider, page } = context as unknown as Context;

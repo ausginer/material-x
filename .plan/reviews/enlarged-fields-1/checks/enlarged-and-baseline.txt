@@ -1,0 +1,52 @@
+At 8920584b1, in Chromium: the boxes at 200% (top bottom left right from the host), then the row aligned to the baseline at 100%, before and after.
+
+mx-text-field filled plain: host 132; box 0 96 0 260; label 6 42 16 81.3; input 40 88 16 244; lead null; trail null; notch  0 95 0 0 /  0 96 0 0 /  0 96 0 260; support 102 130 16 102.8
+mx-text-field filled full: host 132; box 0 96 0 260; label 6 42 52 117.3; input 40 88 72.5 171; lead 36 60 12 36; trail 36 60 224 248; notch  0 95 0 0 /  0 96 0 0 /  0 96 0 260; support 102 130 16 102.8
+mx-text-field filled rtl: host 132; box 0 96 0 260; label 6 42 142.8 208; input 40 88 89 187.5; lead 36 60 224 248; trail 36 60 12 36; notch  0 95 260 260 /  0 96 260 260 /  0 96 0 260; support 102 130 157.2 244
+mx-text-field filled rest: host 132; box 0 96 0 260; label 24 72 52 139; input 40 88 72.5 171; lead 36 60 12 36; trail 36 60 224 248; notch  0 95 0 0 /  0 96 0 0 /  0 96 0 260; support 102 130 16 102.8
+mx-text-field filled h100: host 100; box 0 96 0 260; label 6 42 52 117.3; input 40 88 72.5 171; lead 36 60 12 36; trail 36 60 224 248; notch  0 95 0 0 /  0 96 0 0 /  0 96 0 260; support 102 130 16 102.8
+mx-text-field filled h180: host 180; box 0 144 0 260; label 6 42 52 117.3; input 40 136 72.5 171; lead 36 60 12 36; trail 36 60 224 248; notch  0 143 0 0 /  0 144 0 0 /  0 144 0 260; support 150 178 16 102.8
+mx-text-field filled c40: host 116; box 0 80 0 260; label -2 34 52 117.3; input 32 80 72.5 171; lead 28 52 12 36; trail 28 52 224 248; notch  0 79 0 0 /  0 80 0 0 /  0 80 0 260; support 86 114 16 102.8
+mx-text-field filled c72: host 148; box 0 112 0 260; label 6 42 52 117.3; input 40 88 72.5 171; lead 44 68 12 36; trail 44 68 224 248; notch  0 111 0 0 /  0 112 0 0 /  0 112 0 260; support 118 146 16 102.8
+mx-text-field outlined plain: host 116; box 0 80 0 260; label -18 18 20 85.3; input 16 64 16 244; lead null; trail null; notch  0 80 0 16 /  0 80 16 89.3 /  0 80 89.3 260; support 86 114 16 102.8
+mx-text-field outlined full: host 116; box 0 80 0 260; label -18 18 16 81.3; input 16 64 72.5 171; lead 28 52 12 36; trail 28 52 224 248; notch  0 80 0 12 /  0 80 12 85.3 /  0 80 85.3 260; support 86 114 16 102.8
+mx-text-field outlined rtl: host 116; box 0 80 0 260; label -18 18 178.8 244; input 16 64 89 187.5; lead 28 52 224 248; trail 28 52 12 36; notch  0 80 248 260 /  0 80 174.8 248 /  0 80 0 174.8; support 86 114 157.2 244
+mx-text-field outlined rest: host 116; box 0 80 0 260; label 16 64 52 139; input 16 64 72.5 171; lead 28 52 12 36; trail 28 52 224 248; notch  0 80 0 12 /  0 80 12 85.3 /  0 80 85.3 260; support 86 114 16 102.8
+mx-text-field outlined h100: host 100; box 0 80 0 260; label -18 18 16 81.3; input 16 64 72.5 171; lead 28 52 12 36; trail 28 52 224 248; notch  0 80 0 12 /  0 80 12 85.3 /  0 80 85.3 260; support 86 114 16 102.8
+mx-text-field outlined h180: host 180; box 0 144 0 260; label -18 18 16 81.3; input 16 128 72.5 171; lead 28 52 12 36; trail 28 52 224 248; notch  0 144 0 12 /  0 144 12 85.3 /  0 144 85.3 260; support 150 178 16 102.8
+mx-text-field outlined c40: host 100; box 0 64 0 260; label -18 18 16 81.3; input 8 56 72.5 171; lead 20 44 12 36; trail 20 44 224 248; notch  0 64 0 12 /  0 64 12 85.3 /  0 64 85.3 260; support 70 98 16 102.8
+mx-text-field outlined c72: host 132; box 0 96 0 260; label -18 18 16 81.3; input 24 72 72.5 171; lead 36 60 12 36; trail 36 60 224 248; notch  0 96 0 12 /  0 96 12 85.3 /  0 96 85.3 260; support 102 130 16 102.8
+mx-multiline-text-field filled plain: host 132; box 0 96 0 260; label 6 42 16 81.3; input 40 88 16 244; lead null; trail null; notch  0 95 0 0 /  0 96 0 0 /  0 96 0 260; support 102 130 16 102.8
+mx-multiline-text-field filled full: host 180; box 0 144 0 260; label 6 42 52 117.3; input 40 136 72.5 171; lead 36 60 12 36; trail 36 60 224 248; notch  0 143 0 0 /  0 144 0 0 /  0 144 0 260; support 150 178 16 102.8
+mx-multiline-text-field filled rtl: host 132; box 0 96 0 260; label 6 42 142.8 208; input 40 88 89 187.5; lead 36 60 224 248; trail 36 60 12 36; notch  0 95 260 260 /  0 96 260 260 /  0 96 0 260; support 102 130 157.2 244
+mx-multiline-text-field filled rest: host 132; box 0 96 0 260; label 24 72 52 139; input 40 88 72.5 171; lead 36 60 12 36; trail 36 60 224 248; notch  0 95 0 0 /  0 96 0 0 /  0 96 0 260; support 102 130 16 102.8
+mx-multiline-text-field filled h100: host 100; box 0 96 0 260; label 6 42 52 117.3; input 40 88 72.5 171; lead 36 60 12 36; trail 36 60 224 248; notch  0 95 0 0 /  0 96 0 0 /  0 96 0 260; support 102 130 16 102.8
+mx-multiline-text-field filled h180: host 180; box 0 144 0 260; label 6 42 52 117.3; input 40 136 72.5 171; lead 36 60 12 36; trail 36 60 224 248; notch  0 143 0 0 /  0 144 0 0 /  0 144 0 260; support 150 178 16 102.8
+mx-multiline-text-field filled c40: host 116; box 0 80 0 260; label -2 34 52 117.3; input 32 80 72.5 171; lead 28 52 12 36; trail 28 52 224 248; notch  0 79 0 0 /  0 80 0 0 /  0 80 0 260; support 86 114 16 102.8
+mx-multiline-text-field filled c72: host 148; box 0 112 0 260; label 6 42 52 117.3; input 40 88 72.5 171; lead 36 60 12 36; trail 36 60 224 248; notch  0 111 0 0 /  0 112 0 0 /  0 112 0 260; support 118 146 16 102.8
+mx-multiline-text-field outlined plain: host 116; box 0 80 0 260; label -18 18 20 85.3; input 16 64 16 244; lead null; trail null; notch  0 80 0 16 /  0 80 16 89.3 /  0 80 89.3 260; support 86 114 16 102.8
+mx-multiline-text-field outlined full: host 164; box 0 128 0 260; label -18 18 16 81.3; input 16 112 72.5 171; lead 28 52 12 36; trail 28 52 224 248; notch  0 128 0 12 /  0 128 12 85.3 /  0 128 85.3 260; support 134 162 16 102.8
+mx-multiline-text-field outlined rtl: host 116; box 0 80 0 260; label -18 18 178.8 244; input 16 64 89 187.5; lead 28 52 224 248; trail 28 52 12 36; notch  0 80 248 260 /  0 80 174.8 248 /  0 80 0 174.8; support 86 114 157.2 244
+mx-multiline-text-field outlined rest: host 116; box 0 80 0 260; label 16 64 52 139; input 16 64 72.5 171; lead 28 52 12 36; trail 28 52 224 248; notch  0 80 0 12 /  0 80 12 85.3 /  0 80 85.3 260; support 86 114 16 102.8
+mx-multiline-text-field outlined h100: host 100; box 0 80 0 260; label -18 18 16 81.3; input 16 64 72.5 171; lead 28 52 12 36; trail 28 52 224 248; notch  0 80 0 12 /  0 80 12 85.3 /  0 80 85.3 260; support 86 114 16 102.8
+mx-multiline-text-field outlined h180: host 180; box 0 144 0 260; label -18 18 16 81.3; input 16 128 72.5 171; lead 28 52 12 36; trail 28 52 224 248; notch  0 144 0 12 /  0 144 12 85.3 /  0 144 85.3 260; support 150 178 16 102.8
+mx-multiline-text-field outlined c40: host 100; box 0 64 0 260; label -18 18 16 81.3; input 8 56 72.5 171; lead 20 44 12 36; trail 20 44 224 248; notch  0 64 0 12 /  0 64 12 85.3 /  0 64 85.3 260; support 70 98 16 102.8
+mx-multiline-text-field outlined c72: host 132; box 0 96 0 260; label -18 18 16 81.3; input 16 64 72.5 171; lead 28 52 12 36; trail 28 52 224 248; notch  0 96 0 12 /  0 96 12 85.3 /  0 96 85.3 260; support 102 130 16 102.8
+mx-select filled plain: host 132; box 0 96 0 260; label 6 42 16 81.3; input 40 88 16 208; lead null; trail null; notch  0 95 0 0 /  0 96 0 0 /  0 96 0 260; support 102 130 16 102.8
+mx-select filled full: host 132; box 0 96 0 260; label 6 42 52 117.3; input 40 88 52 208; lead 36 60 12 36; trail null; notch  0 95 0 0 /  0 96 0 0 /  0 96 0 260; support 102 130 16 102.8
+mx-select filled rtl: host 132; box 0 96 0 260; label 6 42 142.8 208; input 40 88 52 208; lead 36 60 224 248; trail null; notch  0 95 260 260 /  0 96 260 260 /  0 96 0 260; support 102 130 157.2 244
+mx-select filled rest: host 132; box 0 96 0 260; label 24 72 52 139; input 40 88 52 208; lead 36 60 12 36; trail null; notch  0 95 0 0 /  0 96 0 0 /  0 96 0 260; support 102 130 16 102.8
+mx-select filled h100: host 100; box 0 96 0 260; label 6 42 52 117.3; input 40 88 52 208; lead 36 60 12 36; trail null; notch  0 95 0 0 /  0 96 0 0 /  0 96 0 260; support 102 130 16 102.8
+mx-select filled h180: host 180; box 0 144 0 260; label 6 42 52 117.3; input 40 88 52 208; lead 36 60 12 36; trail null; notch  0 143 0 0 /  0 144 0 0 /  0 144 0 260; support 150 178 16 102.8
+mx-select filled c40: host 116; box 0 80 0 260; label -2 34 52 117.3; input 32 80 52 208; lead 28 52 12 36; trail null; notch  0 79 0 0 /  0 80 0 0 /  0 80 0 260; support 86 114 16 102.8
+mx-select filled c72: host 148; box 0 112 0 260; label 6 42 52 117.3; input 40 88 52 208; lead 44 68 12 36; trail null; notch  0 111 0 0 /  0 112 0 0 /  0 112 0 260; support 118 146 16 102.8
+mx-select outlined plain: host 116; box 0 80 0 260; label -18 18 20 85.3; input 16 64 16 208; lead null; trail null; notch  0 80 0 16 /  0 80 16 89.3 /  0 80 89.3 260; support 86 114 16 102.8
+mx-select outlined full: host 116; box 0 80 0 260; label -18 18 16 81.3; input 16 64 52 208; lead 28 52 12 36; trail null; notch  0 80 0 12 /  0 80 12 85.3 /  0 80 85.3 260; support 86 114 16 102.8
+mx-select outlined rtl: host 116; box 0 80 0 260; label -18 18 178.8 244; input 16 64 52 208; lead 28 52 224 248; trail null; notch  0 80 248 260 /  0 80 174.8 248 /  0 80 0 174.8; support 86 114 157.2 244
+mx-select outlined rest: host 116; box 0 80 0 260; label 16 64 52 139; input 16 64 52 208; lead 28 52 12 36; trail null; notch  0 80 0 12 /  0 80 12 85.3 /  0 80 85.3 260; support 86 114 16 102.8
+mx-select outlined h100: host 100; box 0 80 0 260; label -18 18 16 81.3; input 16 64 52 208; lead 28 52 12 36; trail null; notch  0 80 0 12 /  0 80 12 85.3 /  0 80 85.3 260; support 86 114 16 102.8
+mx-select outlined h180: host 180; box 0 144 0 260; label -18 18 16 81.3; input 16 64 52 208; lead 28 52 12 36; trail null; notch  0 144 0 12 /  0 144 12 85.3 /  0 144 85.3 260; support 150 178 16 102.8
+mx-select outlined c40: host 100; box 0 64 0 260; label -18 18 16 81.3; input 8 56 52 208; lead 20 44 12 36; trail null; notch  0 64 0 12 /  0 64 12 85.3 /  0 64 85.3 260; support 70 98 16 102.8
+mx-select outlined c72: host 132; box 0 96 0 260; label -18 18 16 81.3; input 24 72 52 208; lead 36 60 12 36; trail null; notch  0 96 0 12 /  0 96 12 85.3 /  0 96 85.3 260; support 102 130 16 102.8
+before span 81..100, mx-text-field 41..97, mx-select 41..97, mx-select 40..96
+after span 81..100, mx-text-field 41..97, mx-select 84..140, mx-select 40..96

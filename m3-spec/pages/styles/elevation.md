@@ -6,7 +6,7 @@ This is a copy. The official page wins wherever this copy differs. Official page
 - Applying elevation: <https://m3.material.io/styles/elevation/applying-elevation>
 - Tokens: <https://m3.material.io/styles/elevation/tokens>
 
-Material Design 3 content by Google LLC, from the official pages above, under CC BY 4.0 (<https://creativecommons.org/licenses/by/4.0/>). Modified: converted to Markdown, without the site's chrome, images and baseline content, and with token values from tproc's store at its release ⟨2026-12-01_23-50-07⟩. This project isn't affiliated with, sponsored by or endorsed by Google. Page release 2026-12-01_23-50-07, pulled on 2026-12-03.
+Material Design 3 content by Google LLC, from the official pages above, under CC BY 4.0 (<https://creativecommons.org/licenses/by/4.0/>). Modified: converted to Markdown, without the site's chrome, images and baseline content, and with token values from tproc's store at its release ⟨2026-12-17_12-20-16⟩. This project isn't affiliated with, sponsored by or endorsed by Google. Page release 2026-12-17_12-20-16, pulled on 2026-12-30.
 
 Elevation is the distance between two surfaces on the z-axis
 
@@ -40,19 +40,33 @@ Elevation represents the distance between elements. The product applies color to
 
 ### Differences from M2
 
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
+
 - Shadows: Instead of applying shadows by default to all levels, use shadows only when required to create additional protection against a background or to encourage interaction
 - Color: New color mappings and compatibility with dynamic color
 - Levels: Elevation is now described in terms of levels
+
+<!-- m3-spec:cell {"share":1} -->
 
 ![Diagram of 2 concentric squares. The inner square is at 12dp and has a larger shadow than the outer square, which is at 3dp.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fm3%2Fimages%2Fmx56613f-02.png?alt=media>) — 656×640, `just m3-spec-images styles/elevation` → `.m3-spec-cache/images/styles/elevation/overview-2.png`
 
 M2: Shadows applied at all levels
 
+<!-- m3-spec:cell {"share":1} -->
+
 ![Diagram of 2 concentric squares without shadows. Instead, the inner square is at level and tonally darker than the outer square, which is at level 2.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fm3%2Fimages%2Fmx566b2w-03.png?alt=media>) — 656×640, `just m3-spec-images styles/elevation` → `.m3-spec-cache/images/styles/elevation/overview-3.png`
 
 M3: Using color instead of shadows to communicate elevation
 
+<!-- /m3-spec:row -->
+
 ### All surfaces & components have elevation values
+
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
 
 Surfaces at different elevations do the following:
 
@@ -60,27 +74,47 @@ Surfaces at different elevations do the following:
 2. Reflect spatial relationships, such as how a [FAB](../components/floating-action-button.md#overview)'s shadow indicates it's separate from a [card](../components/cards.md#overview) collection
 3. Focus attention on the highest elevation, such as a [dialog](../components/dialogs.md#overview) temporarily appearing in front of other surfaces
 
+<!-- m3-spec:cell {"share":2} -->
+
 Video: 2 screens showing surfaces moving in front of and behind other surfaces, the shadow of a FAB, and a dialog appearing at the highest elevation. — 1352×1132, <https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Flwykjf69-GM3-Styles-Elevation-Overview-1-v01.mp4?alt=media>
 
 Elevation can be depicted using shadows or other visual cues, such as surface fills with a tone difference
 
+<!-- /m3-spec:row -->
+
 #### Resting elevation (default)
 
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
+
 All components have a default resting elevation. Avoid changing the default elevation of Material components.
+
+<!-- m3-spec:cell {"share":2} -->
 
 ![A floating action button with a shadow.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Flwykcxkh-5.png?alt=media>) — 1352×512, `just m3-spec-images styles/elevation` → `.m3-spec-cache/images/styles/elevation/overview-4.png`
 
 All components have a default elevation which should be used
 
+<!-- /m3-spec:row -->
+
 #### Changing elevation
+
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
 
 Components should change elevation in response to system events or user interaction, like hovering. This elevation change should be consistent across all similar elements.
 
 For example, hovering a FAB temporarily increases the elevation by 1 level, from level 3 to level 4. All Material [buttons](../components/buttons.md#overview) increase elevation by 1 level when hovered.
 
+<!-- m3-spec:cell {"share":2} -->
+
 Video: FAB elevation from the top and side showing the button elevation changing from 5dp to 8dp on hover. — 1352×512, <https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Flwykkk4p-GM3-Styles-Elevation-Overview-2-v01.mp4?alt=media>
 
 Hovering over a button increases its elevation to show user interaction
+
+<!-- /m3-spec:row -->
 
 ## Applying elevation
 
@@ -94,17 +128,25 @@ Material uses six levels of elevation, each with a corresponding dp value. These
 
 Elevation can be depicted using shadows or other visual cues, such as surface fills with a tone difference or scrims.
 
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
+
 To successfully depict elevation, a surface must show:
 
 - Surface edges, contrasting the surface from its surroundings
 - Overlap with other surfaces, either at rest or in motion
 - Distance from other surfaces
 
+<!-- m3-spec:cell {"share":2} -->
+
 ![3 images. The first shows a violet square overlapping a white square. The second shows 2 overlapping squares with the same color, but with shadows beneath the top square. The third shows a violet square overlapping a dark gray square.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmx54zfbv-2.png?alt=media>) — 1352×600, `just m3-spec-images styles/elevation` → `.m3-spec-cache/images/styles/elevation/applying-elevation-2.png`
 
 1. Two overlapping surfaces with distinct tonal values
 2. Two overlapping surfaces with the same tonal values separated via shadow
 3. Two overlapping surfaces with the same tonal values separated via scrim
+
+<!-- /m3-spec:row -->
 
 #### Tonal difference
 
@@ -121,7 +163,13 @@ By default, Material 3's surfaces use tonal difference to indicate separation. O
 2. A scrim appears below a modal to communicate importance
 3. Tonal differences between a navigation bar and body content indicate separate surfaces
 
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
+
 For interactive components, edges must create sufficient contrast between surfaces (by meeting or exceeding accessible contrast ratios) for them to be seen as separate from one another.
+
+<!-- m3-spec:cell {"share":1} -->
 
 ![FAB separated from the surface beneath it using a shadow.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmkdohtwk-4_do.png?alt=media>) — 656×600, `just m3-spec-images styles/elevation` → `.m3-spec-cache/images/styles/elevation/applying-elevation-4.png`
 
@@ -129,22 +177,34 @@ For interactive components, edges must create sufficient contrast between surfac
 
 Ensure floating elements have sufficient contrast with surfaces beneath
 
+<!-- m3-spec:cell {"share":1} -->
+
 ![FAB without shadows, insufficiently separated from the surface beneath it.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmkdoi8yi-5_dont.png?alt=media>) — 656×600, `just m3-spec-images styles/elevation` → `.m3-spec-cache/images/styles/elevation/applying-elevation-5.png`
 
 **Don't**
 
 Don't use colors with insufficient contrast. The relationship between surfaces must be clear.
 
+<!-- /m3-spec:row -->
+
 #### Surface color roles & elevation
+
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
 
 You can pick from a range of surface and surface container color roles. These roles are not tied to elevation, and provide flexibility for defining containment areas.  
 Any overlapping containment areas or components should have different color roles in order to visually communicate separation.  
 [More on surface color roles](color/roles.md)
 
+<!-- m3-spec:cell {"share":2} -->
+
 ![Diagram of email home screen with "1" indicating the list item background color and "2" indicating the navigation bar background color.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmkdoj7cu-6.png?alt=media>) — 1352×800, `just m3-spec-images styles/elevation` → `.m3-spec-cache/images/styles/elevation/applying-elevation-6.png`
 
 1. Surface
 2. Surface container
+
+<!-- /m3-spec:row -->
 
 ### Shadows
 
@@ -152,33 +212,57 @@ Shadows can express the degree of elevation between surfaces in ways that other 
 
 Both a shadow’s size and amount of softness or diffusion express the degree of distance between two surfaces. For example, a surface with a shadow that's small and sharp indicates a surface’s close proximity to the surface behind it. Larger, softer shadows express more distance.
 
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
+
 ![Podcast app with each show displayed as a card separated from the background using small dark shadows.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmx55axgg-7.png?alt=media>) — 1004×910, `just m3-spec-images styles/elevation` → `.m3-spec-cache/images/styles/elevation/applying-elevation-7.png`
 
 Smaller, sharper shadows indicate a surface’s close proximity to the surface behind it
+
+<!-- m3-spec:cell {"share":1} -->
 
 ![Podcast app with each show displayed as a card separated from the background using more fuzzy and diffused shadows.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmx55b275-8.png?alt=media>) — 1004×910, `just m3-spec-images styles/elevation` → `.m3-spec-cache/images/styles/elevation/applying-elevation-8.png`
 
 Larger, softer shadows express more distance between a surface and the one behind it
 
+<!-- /m3-spec:row -->
+
 When it comes to applying shadows, less is more. The fewer levels in your UI, the more power they have to direct attention and action.
 
 #### When to use visible shadows
+
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
 
 ##### Protect elements
 
 When a background is patterned or visually busy, the hairline style might not provide sufficient protection. In these cases, use elevation to separate and emphasize elements such as [cards](../components/cards.md#overview), [chips](../components/chips.md#overview), or [buttons](../components/buttons.md#overview).
 
+<!-- m3-spec:cell {"share":2} -->
+
 ![Buttons with shadows separating them from a background image.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmkdol9kk-9.png?alt=media>) — 1352×738, `just m3-spec-images styles/elevation` → `.m3-spec-cache/images/styles/elevation/applying-elevation-9.png`
 
 Interactive elements are emphasized with elevation
+
+<!-- /m3-spec:row -->
+
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
 
 ##### Encourage interaction
 
 Elements can temporarily lift on focus, selection, or another kind of interaction, like swipe. A raised element can also lower when a higher element appears.
 
+<!-- m3-spec:cell {"share":2} -->
+
 Video: Screen in an email app in which sliding over an email card allows you to delete it. — 1352×986, <https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Flwynmywr-GM3-Styles-Elevation-Applying_Elevation-1-v01.mp4?alt=media>
 
 Elevation encourages interaction
+
+<!-- /m3-spec:row -->
 
 ### Scrims
 
@@ -197,7 +281,7 @@ Scrims help bring focus to important elements like the navigation rail
 Elevation levels can be implemented with tokens. Surface tint color is deprecated. Use elevation level tokens (0–5) instead. [Learn more about design tokens](../foundations/design-tokens.md#overview)
 
 <!-- m3-spec:tokens {"type":"ELEVATION","componentId":"20543ce18892f7d9"} -->
-Token values from tproc's store at release 2026-12-01_23-50-07, in the rendered context.
+Token values from tproc's store at release 2026-12-17_12-20-16, in the rendered context.
 
 **Elevation** (`md.sys.elevation`)
 

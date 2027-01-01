@@ -1,0 +1,126 @@
+Read by the reviewer at 76eb9a3ed on 2026-12-30.
+
+=== jsdoc-examples.ts on fixtures (probes/unit-2-given.mts.txt). "[]" is no error
+js1 ["a.ts:4 Property 'too' does not exist on type 'Spring'."]
+js2 ["a.ts:4 Property 'too' does not exist on type 'Spring'."]
+ts2 ["a.ts:4 Property 'too' does not exist on type 'Spring'.","a.ts:5 Property 'too' does not exist on type 'Spring'.","a.ts:6 Property 'showModl' does not exist on type 'HTMLDialogElement'. Did you mean 'showModal'?"]
+js2badType []
+js1badType ["a.ts:3 Cannot find name 'Sprng'. Did you mean 'Spring'?"]
+js2noType []
+=== How TypeScript reads the line that the script writes for a js example with two names
+"const a = /** @type {any} */ (null);" => type tag: A
+"const b = /** @type {any} */ (null);" => type tag: undefined
+"const c = 1;" => type tag: C
+=== The same fixtures and the real sources with a line break between the names, in a temporary copy of the script. The lines move by one for each name
+clean-sources exit 0
+js2 ["a.ts:6 Property 'too' does not exist on type 'Spring'.","a.ts:7 Property 'too' does not exist on type 'Spring'.","a.ts:8 Property 'showModl' does not exist on type 'HTMLDialogElement'. Did you mean 'showModal'?"]
+ts2 ["a.ts:4 Property 'too' does not exist on type 'Spring'.","a.ts:5 Property 'too' does not exist on type 'Spring'.","a.ts:6 Property 'showModl' does not exist on type 'HTMLDialogElement'. Did you mean 'showModal'?"]
+js2badType ["a.ts:4 Cannot find name 'Sprng'. Did you mean 'Spring'?"]
+js1badType ["a.ts:3 Cannot find name 'Sprng'. Did you mean 'Spring'?"]
+js2noType ["a.ts:4 Type expected."]
+
+=== Two misspelled members put into the example of mx-rich-tooltip, on the second and the third name, and one on the first (line 95)
+tooltip.clos();  dialog.showModl();  action.nope();
+packages/material-x/src/tooltip/rich-tooltip.ts:95: Property 'nope' does not exist on type 'HTMLElement'.
+
+=== One mistake in each other example, two in mx-select and in Spring
+packages/core/src/utils/spring.ts:256: Property 'too' does not exist on type 'Spring'.
+packages/core/src/utils/spring.ts:257: Property 'clik' does not exist on type 'HTMLElement'. Did you mean 'click'?
+packages/core/src/utils/spring.ts:493: Property 'too' does not exist on type 'Spring'.
+packages/material-x/src/menu/menu.ts:91: Property 'getElementByIds' does not exist on type 'Document'. Did you mean 'getElementById'?
+packages/material-x/src/select/select.ts:91: Property 'valu' does not exist on type '{ addEventListener(type: "change", listener: (event: { target: { value: string; }; }) => void): void; } & Select'. Did you mean 'value'?
+packages/material-x/src/select/select.ts:91: Property 'vale' does not exist on type '{ value: string; }'. Did you mean 'value'?
+packages/mutator/src/format.ts:15: Type '"mechanisme"' is not assignable to type 'Group'. Did you mean '"mechanism"'?
+packages/tproc/src/variable.ts:10: Cannot find name 'reff'. Did you mean 'ref'?
+
+=== jsdoc-examples.ts on other fixtures (probes/unit-2-examples.mts.txt)
+twoJsSameConst []
+jsLeak ["a.ts:7 Cannot find name 'leaked'."]
+tsLeak ["a.ts:7 Cannot find name 'leaked'."]
+longLang []
+tilde []
+four []
+listItem ["a.ts:6 Cannot find name 'nope'."]
+crlf []
+crlfHtml []
+aliasDefault ["a.ts:3 Identifier expected.","a.ts:4 Cannot find name 'Spring'. Did you mean 'String'?"]
+reexportDefault ["a.ts:3 Identifier expected."]
+anonDefault []
+defaultId ["a.ts:4 Property 'tu' does not exist on type '{ to(a: number): void; }'."]
+star ["a.ts:4 Property 'too' does not exist on type 'Spring'."]
+givenShadows ["a.ts:3 Import declaration conflicts with local declaration of 'Spring'."]
+badJsGiven []
+emptyJsGiven ["a.ts:4 Property 'nope' does not exist on type 'number'."]
+givenTypo ["a.ts:4 Cannot find name 'q'."]
+givenNoType ["a.ts:3 Variable 'q' implicitly has an 'any' type."]
+jsImport ["a.ts:5 Property 'too' does not exist on type 'Spring'."]
+jsArrowParam ["a.ts:4 Property 'foo' does not exist on type 'number'."]
+returnDoc ["a.ts:4 Cannot find name 'nope'."]
+unionDoc []
+orphanEnd ["a.ts:4 Cannot find name 'nope'."]
+header ["a.ts:3 Cannot find name 'nope'."]
+propDoc ["a.ts:4 Cannot find name 'nope'.","a.ts:12 Cannot find name 'nope'."]
+twoOnOneNode ["a.ts:4 Cannot find name 'nope'.","a.ts:10 Cannot find name 'nope'."]
+commentInText ["a.ts:5 Cannot find name 'nope'."]
+declOnly ["a.ts:4 Cannot find name 'T'."]
+oneLine []
+noExportModule []
+=== declaration-comments.ts on one comment each
+#121212 ["#121212"]
+#333333 ["#333333"]
+#333 ["#333"]
+#1a1a1a []
+ausginer/material-x#1298 []
+https://github.com/ausginer/material-x/issues/1298 []
+GH-1298 []
+(#12) ["#12"]
+D-171 []
+F-439 []
+CSS Color 4 (UTF-8, ISO-8859-1) []
+DRI-3 ["DRI-3"]
+DRO-1 ["DRO-1"]
+RQ-2 ["RQ-2"]
+repo:RD-1 ["repo:RD-1"]
+issue 1298 []
+.plan/x.md []
+&#39; []
+a#12 []
+/#12 []
+=== jsdoc-form on one source each
+overload ["jsdoc-form@3"]
+priv ["jsdoc-form@3"]
+lineBetween ["jsdoc-form@4"]
+declare ["jsdoc-form@3"]
+abstractC ["jsdoc-form@3"]
+iface []
+firstLineFence ["jsdoc-form@2"]
+inlineFence ["jsdoc-form@3"]
+cssMedia ["jsdoc-form@4"]
+htmlClick ["jsdoc-form@3"]
+paren []
+listFence ["jsdoc-form@5"]
+linkFirst []
+blankFirst ["jsdoc-form@6"]
+fenceAt []
+four []
+
+=== The sources without their comments, base against head: the output of TypeScript, and the printed syntax tree
+packages/core/src/utils/ActiveDescendant.ts true true
+packages/core/src/utils/AttributeClaimer.ts true true
+packages/core/src/utils/Typeahead.ts true true
+packages/core/src/utils/spring.ts true true
+packages/macros/src/bind.ts true true
+packages/material-x/src/core/traits/focus-forwarding.ts true true
+packages/material-x/src/select/select.ts true true
+packages/material-x/src/tooltip/rich-tooltip.ts true true
+packages/mutator/src/format.ts true true
+packages/tproc/src/store/schema.ts true true
+packages/tproc/src/variable.ts true true
+packages/vite-traits-plugin/src/declaration-doc.ts true true
+=== .oxlintrc.json by hand, configuration.node.test.ts
+the rule off: 4 fail, all of jsdoc-form
+declarations not excluded: 5 fail, those four and bind-overload's row on a declaration file
+
+=== The row "the command should print an error with its place and exit with 1" of jsdoc-examples.node.test.ts, limit 5000 ms
+three runs of the file alone, load average 34 to 40: 2849, 3004 and 3640 ms
+timed out in 5000 ms under the mutations "no address" and "any constructor", which change other files

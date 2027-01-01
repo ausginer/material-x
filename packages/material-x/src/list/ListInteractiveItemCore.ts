@@ -159,7 +159,9 @@ export function useInteractiveListItemBehavior(
   useDisableable(host, target);
   useARIA(host, target, withoutReferences);
   useARIAReferences(host, [target], [target]);
-  useRipple(host, ripple, target, target);
+  useRipple(host, ripple, target, (event) =>
+    event.composedPath().includes(target),
+  );
   const press = usePress(host, host, target, () => host.disabled);
 
   // An event on the space, which is the host's own box and the `actions` slot's,

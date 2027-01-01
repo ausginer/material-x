@@ -112,11 +112,6 @@ import type {
   CheckboxEvents,
   CheckboxProperties,
 } from './checkbox/checkbox.ts';
-import type {
-  AssistChipEvents,
-  AssistChipProperties,
-} from './chip/assist-chip.ts';
-import type AssistChip from './chip/assist-chip.ts';
 import type { ChipSetEvents, ChipSetProperties } from './chip/chip-set.ts';
 import type ChipSet from './chip/chip-set.ts';
 import type {
@@ -129,11 +124,11 @@ import type {
   InputChipProperties,
 } from './chip/input-chip.ts';
 import type InputChip from './chip/input-chip.ts';
+import type ModalDatePicker from './date-picker/modal-date-picker.ts';
 import type {
-  SuggestionChipEvents,
-  SuggestionChipProperties,
-} from './chip/suggestion-chip.ts';
-import type SuggestionChip from './chip/suggestion-chip.ts';
+  ModalDatePickerEvents,
+  ModalDatePickerProperties,
+} from './date-picker/modal-date-picker.ts';
 import type Dialog from './dialog/dialog.ts';
 import type { DialogEvents, DialogProperties } from './dialog/dialog.ts';
 import type Divider from './divider/divider.ts';
@@ -250,6 +245,11 @@ import type {
   RadioEvents,
   RadioProperties,
 } from './radio/radio.ts';
+import type {
+  ScrollFieldEvents,
+  ScrollFieldProperties,
+} from './scroll-field/scroll-field.ts';
+import type ScrollField from './scroll-field/scroll-field.ts';
 import type {
   SearchBarEvents,
   SearchBarProperties,
@@ -424,11 +424,6 @@ type ConnectedButtonGroupJSX = JSXWrapper<
   ConnectedButtonGroupEvents
 >;
 
-type AssistChipJSX = JSXWrapper<
-  AssistChip,
-  AssistChipProperties,
-  AssistChipEvents
->;
 type ChipSetJSX = JSXWrapper<ChipSet, ChipSetProperties, ChipSetEvents>;
 type FilterChipJSX = JSXWrapper<
   FilterChip,
@@ -436,12 +431,6 @@ type FilterChipJSX = JSXWrapper<
   FilterChipEvents
 >;
 type InputChipJSX = JSXWrapper<InputChip, InputChipProperties, InputChipEvents>;
-type SuggestionChipJSX = JSXWrapper<
-  SuggestionChip,
-  SuggestionChipProperties,
-  SuggestionChipEvents
->;
-
 type FABJSX = JSXWrapper<FAB, FABProperties, FABEvents>;
 type LinkFABJSX = JSXWrapper<LinkFAB, LinkFABProperties, LinkFABEvents>;
 
@@ -502,6 +491,12 @@ type CarouselLinkItemJSX = JSXWrapper<
 
 type CheckboxJSX = JSXWrapper<Checkbox, CheckboxProperties, CheckboxEvents>;
 
+type ModalDatePickerJSX = JSXWrapper<
+  ModalDatePicker,
+  ModalDatePickerProperties,
+  ModalDatePickerEvents
+>;
+
 type DialogJSX = JSXWrapper<Dialog, DialogProperties, DialogEvents>;
 
 type DividerJSX = JSXWrapper<Divider, DividerProperties, DividerEvents>;
@@ -559,6 +554,12 @@ type NavigationItemJSX = JSXWrapper<
   NavigationItem,
   NavigationItemProperties,
   NavigationItemEvents
+>;
+
+type ScrollFieldJSX = JSXWrapper<
+  ScrollField,
+  ScrollFieldProperties,
+  ScrollFieldEvents
 >;
 
 type SearchBarJSX = JSXWrapper<SearchBar, SearchBarProperties, SearchBarEvents>;
@@ -628,11 +629,10 @@ declare module 'react' {
       'mx-carousel-button-item': CarouselButtonItemJSX;
       'mx-carousel-link-item': CarouselLinkItemJSX;
       'mx-checkbox': CheckboxJSX;
-      'mx-assist-chip': AssistChipJSX;
       'mx-chip-set': ChipSetJSX;
       'mx-filter-chip': FilterChipJSX;
       'mx-input-chip': InputChipJSX;
-      'mx-suggestion-chip': SuggestionChipJSX;
+      'mx-modal-date-picker': ModalDatePickerJSX;
       'mx-dialog': DialogJSX;
       'mx-divider': DividerJSX;
       'mx-fab': FABJSX;
@@ -645,6 +645,7 @@ declare module 'react' {
       'mx-list-link-item': ListLinkItemJSX;
       'mx-sortable-list': SortableListJSX;
       'mx-radio': RadioJSX;
+      'mx-scroll-field': ScrollFieldJSX;
       'mx-search-bar': SearchBarJSX;
       'mx-search-view': SearchViewJSX;
       'mx-select': SelectJSX;

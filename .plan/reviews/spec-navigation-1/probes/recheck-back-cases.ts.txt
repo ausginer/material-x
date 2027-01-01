@@ -1,0 +1,49 @@
+/**
+ * Back after presses on the button to the top, in cases that the rows and second-press.ts don't read.
+ * Buttons at 390x844 on the built site. Each position is scrollY and the address after the path.
+ * Run: node back-cases.ts <packages/site> [<dist>]
+ */
+import { createRequire } from 'node:module';
+import { pathToFileURL } from 'node:url';
+const root = process.argv[2]!;
+const pw = createRequire(root + '/package.json')('playwright');
+const { serveSite } = await import(pathToFileURL(root + '/tests/support/serve.ts').href);
+const s = await serveSite(process.argv[3] ?? root + '/dist');
+const PATH = 'material-x/spec/components/buttons/';
+const html = await (await fetch(s.url + PATH)).text();
+// Each image is answered with one of its size, so the page's load event fires and no image collapses.
+const sizes = new Map([...html.matchAll(/<img [^>]*>/g)].map(([t]) => { const a = (n: string) => new RegExp(' ' + n + '="([^"]*)"').exec(t)?.[1]; return [a('src')!.replaceAll('&amp;', '&'), [a('width') ?? '600', a('height') ?? '600']]; }));
+const ready = (p: any) => p.waitForFunction(() => customElements.get('mx-link-card') && !document.documentElement.hasAttribute('data-fonts') && document.readyState === 'complete');
+const y = (p: any) => p.evaluate(() => (location.pathname.endsWith('/buttons/') ? '' : location.pathname + ' ') + Math.round(scrollY) + location.search + location.hash);
+const wait = (p: any, ms = 700) => p.waitForTimeout(ms);
+const to = async (p: any, top: number) => { await p.evaluate((t: number) => scrollTo(0, t), top); await wait(p, 400); };
+const press = async (p: any) => { await p.locator('.to-top a').click(); await wait(p, 400); };
+const back = async (p: any) => { await p.goBack({ waitUntil: 'commit' }).catch(() => {}); await wait(p); return 'Back ' + await y(p); };
+const forward = async (p: any) => { await p.goForward({ waitUntil: 'commit' }).catch(() => {}); await wait(p); return 'Forward ' + await y(p); };
+const cases: Record<string, (p: any, c: any) => Promise<string[]>> = {
+  'three presses, Back x3, Forward x3': async (p) => { for (const t of [3000, 5000, 7000]) { await to(p, t); await press(p); } return [await back(p), await back(p), await back(p), await forward(p), await forward(p), await forward(p)]; },
+  'press, Back, press, Back': async (p) => { await to(p, 3000); await press(p); await to(p, 5000); await press(p); const a = await back(p); await to(p, 6000); await press(p); return [a, await back(p), await back(p)]; },
+  'a query string is kept': async (p) => { await p.goto(s.url + PATH + '?a=1#page-start'); await ready(p); await to(p, 3000); await press(p); return [await y(p), await back(p)]; },
+  "a section's link between two presses": async (p) => { await to(p, 3000); await press(p); await p.evaluate(() => { location.hash = '#specs'; }); await wait(p); const a = await y(p); await p.evaluate(() => scrollBy(0, 500)); await wait(p, 400); const b = await y(p); await press(p); return ['at ' + a, 'moved ' + b, await back(p), await back(p), await back(p)]; },
+  'Markdown view': async (p) => { await p.locator('mx-switch-button', { hasText: 'Markdown' }).first().click(); await wait(p); await to(p, 3000); await press(p); await to(p, 5000); await press(p); return [await back(p), await back(p)]; },
+  'wheel, and a press at once': async (p) => { const out = []; for (const d of [3000, 5000]) { await p.mouse.move(150, 400); await p.mouse.wheel(0, d); await p.waitForFunction((t: number) => scrollY > t - 1500, d); await p.waitForFunction(() => !(document.querySelector('.to-top') as HTMLElement).hidden); const before = await p.evaluate(() => { addEventListener('click', () => { (window as any).at = Math.round(scrollY); }, { capture: true, once: true }); }); await p.locator('.to-top a').click({ noWaitAfter: true }); out.push('pressed at ' + await p.evaluate(() => (window as any).at)); await wait(p, 900); } return [...out, await back(p), await back(p)]; },
+  'touch': async (p) => { await to(p, 3000); await p.locator('.to-top a').tap(); await wait(p, 400); await to(p, 5000); await p.locator('.to-top a').tap(); await wait(p, 400); return [await y(p), await back(p), await back(p)]; },
+  'leave to the next page and return': async (p) => { await to(p, 3000); await press(p); await to(p, 5000); await press(p); await to(p, 4000); await p.goto(s.url + 'roadmap/'); return [await back(p), await back(p), await back(p)]; },
+  'reload after two presses': async (p) => { await to(p, 3000); await press(p); await to(p, 5000); await press(p); await p.reload(); await ready(p); await wait(p); return [await y(p), await back(p), await back(p)]; },
+  'Ctrl+click at the button address': async (p, c) => { await to(p, 3000); await press(p); await to(p, 5000); const n = c.pages().length; await p.locator('.to-top a').click({ modifiers: ['Control'] }); await wait(p, 1000); const out = ['tabs +' + (c.pages().length - n), await y(p)]; for (const q of c.pages().slice(n)) await q.close(); return [...out, await back(p)]; },
+};
+for (const name of ['chromium', 'firefox', 'webkit']) {
+  const b = await pw[name].launch(name === 'chromium' ? { channel: 'chromium' } : {});
+  console.log(name, b.version());
+  for (const [title, run] of Object.entries(cases)) {
+    const c = await b.newContext({ viewport: { width: 390, height: 844 }, hasTouch: title === 'touch' });
+    await c.route((u: URL) => u.protocol.startsWith('http') && u.hostname !== '127.0.0.1', (r: any) => { const [w, h] = sizes.get(r.request().url()) ?? ['1', '1']; return r.fulfill({ contentType: 'image/svg+xml', body: `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}"/>` }); });
+    const p = await c.newPage();
+    await p.goto(s.url + 'roadmap/', { waitUntil: 'domcontentloaded' }); await p.goto(s.url + PATH, { waitUntil: 'domcontentloaded' }); await ready(p); await wait(p, 300);
+    let out; try { out = await run(p, c); } catch (e) { out = ['ERROR ' + String(e).split('\n')[0]]; }
+    console.log(' ', title.padEnd(38), out.join(' | '));
+    await c.close();
+  }
+  await b.close();
+}
+await s.close(); process.exit(0);

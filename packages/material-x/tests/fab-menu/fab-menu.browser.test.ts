@@ -122,6 +122,43 @@ async function waitForState(
 
 const LARGE = markup(`size="large" style="${CORNER}"`);
 
+/**
+ * The items' scroll position in each frame of a closing by `close`, until they
+ * have faded. Each frame is drawn, because the browser can lose the position
+ * between two frames and not in a style read.
+ */
+async function readClosingScroll(
+  parts: FABMenuParts,
+  close: (parts: FABMenuParts) => Promise<void>,
+): Promise<readonly number[]> {
+  const { list, popover } = parts;
+  const positions: number[] = [];
+
+  // The motion stops at its start, because `close` takes frames of its own.
+  popover.addEventListener(
+    'beforetoggle',
+    () => {
+      queueMicrotask(() => stopAt(parts, 0));
+    },
+    { once: true },
+  );
+  await close(parts);
+  positions.push(list.scrollTop);
+
+  for (
+    let time = 0;
+    getComputedStyle(list).visibility === 'visible';
+    time += 1000 / 60
+  ) {
+    stopAt(parts, time);
+    // oxlint-disable-next-line no-await-in-loop -- the frames are in sequence
+    await nextFrame();
+    positions.push(list.scrollTop);
+  }
+
+  return positions;
+}
+
 /** Each way in which a user closes the FAB menu. */
 const WAYS: ReadonlyArray<
   readonly [way: string, close: (parts: FABMenuParts) => Promise<void>]
@@ -807,6 +844,96 @@ describe('mx-fab-menu closing', () => {
     },
   );
 
+  describe(
+    'at a key held on an item with keepopen (#1341)',
+    { tags: ['playwright'] },
+    () => {
+      /** Opens a FAB menu, focuses its item with `keepopen` and counts its clicks. */
+      const openAtKeepOpen = async (html?: string) => {
+        const parts = await renderKeepOpen(html);
+        const onClick = vi.fn<() => void>();
+        parts.items[1]!.addEventListener('click', onClick);
+        await open(parts);
+        parts.items[1]!.focus();
+
+        return { parts, onClick };
+      };
+
+      /** Holds `key` for four `keydown` events and releases it. */
+      const holdAndRelease = async (key: string) => {
+        await commands.keyPress(key);
+        await repeatKey(key);
+        await commands.keyRelease(key);
+        await frameAndTask();
+      };
+
+      it.each(['Enter', 'Space'])(
+        'should give the item one click for each hold of %s',
+        async (key) => {
+          const { parts, onClick } = await openAtKeepOpen();
+          await holdAndRelease(key);
+          const first = onClick.mock.calls.length;
+          await holdAndRelease(key);
+
+          expect([first, onClick.mock.calls.length, isOpen(parts)]).toEqual([
+            1,
+            2,
+            true,
+          ]);
+        },
+      );
+
+      it('should give the item one click by a held Enter when the page stops each keydown', async () => {
+        const { onClick } = await openAtKeepOpen();
+        const controller = new AbortController();
+        onTestFinished(() => controller.abort());
+        window.addEventListener('keydown', (event) => event.stopPropagation(), {
+          capture: true,
+          signal: controller.signal,
+        });
+        await holdAndRelease('Enter');
+
+        expect(onClick).toHaveBeenCalledOnce();
+      });
+
+      it.each(['Enter', 'Space'])(
+        'should give the item no click by a held %s that was first pressed on another element',
+        async (key) => {
+          const { parts, onClick } = await openAtKeepOpen(
+            `${PAGE_BUTTONS}${markup()}`,
+          );
+          document.querySelector<HTMLElement>('#before')!.focus();
+          await commands.keyPress(key);
+          parts.items[1]!.focus();
+          await repeatKey(key);
+          await commands.keyRelease(key);
+          await frameAndTask();
+
+          expect([
+            onClick.mock.calls.length,
+            hasFocus(parts.buttons[1]!),
+          ]).toEqual([0, true]);
+        },
+      );
+
+      it('should move focus on from the item at each repeat of Tab', async () => {
+        const { parts } = await openAtKeepOpen();
+        parts.fab.focus();
+        const focused: boolean[] = [];
+
+        for (const button of parts.buttons) {
+          // oxlint-disable-next-line no-await-in-loop -- each event follows the last
+          await commands.keyPress('Tab');
+          focused.push(hasFocus(button));
+        }
+
+        await commands.keyRelease('Tab');
+
+        expect(focused).toEqual([true, true, true]);
+      });
+    },
+  );
+
   it('should leave focus where the listener of an item with keepopen puts it', async () => {
     const parts = await renderKeepOpen(`${PAGE_BUTTONS}${markup()}`);
     const button = document.querySelector<HTMLElement>('#before')!;
@@ -1328,6 +1455,45 @@ describe.each(['regular', 'large'] as const)(
       expect(lastGap(parts)).toBeCloseTo(8, 1);
     });
 
+    it.each(['end', 'start'])(
+      'should open at the end of the items by a press during a closing that began at their %s (#1318)',
+      async (from) => {
+        const parts = await openShort();
+
+        if (from === 'start') {
+          parts.list.scrollTop = 0;
+        }
+
+        parts.fab.click();
+        stopAt(parts, 150);
+        await nextFrame();
+        const isClosing = parts.layer.matches(':popover-open');
+        await clickCentre(parts.fab);
+        resume(parts);
+        await settle(parts);
+
+        expect([isClosing, isOpen(parts)]).toEqual([true, true]);
+        expect(lastGap(parts)).toBeCloseTo(8, 1);
+      },
+    );
+
+    it.each(
+      WAYS.slice(0, 2).flatMap(([way, close]) => [
+        [way, 'at their end', openShort, close] as const,
+        [way, 'between their ends', openBetween, close] as const,
+      ]),
+    )(
+      'should keep the scroll position in each frame of the closing by %s with the items %s (#1318)',
+      async (_, __, openAt, close) => {
+        const parts = await openAt();
+        const { scrollTop } = parts.list;
+        const positions = await readClosingScroll(parts, close);
+
+        expect(scrollTop).toBeGreaterThan(0);
+        expect(new Set(positions)).toEqual(new Set([scrollTop]));
+      },
+    );
+
     it('should show the first item by a scroll', async () => {
       const parts = await openShort();
       const first = parts.buttons[0]!;
@@ -1432,6 +1598,83 @@ function containerPoint(button: Element): readonly [number, number] {
 
 /** The items' container color, `tertiary-container`. */
 const ITEM_COLOR = [188, 236, 231];
+
+describe("mx-fab-menu and the browser's scroll anchoring", () => {
+  const anchoringOf = ({ list }: FABMenuParts) =>
+    getComputedStyle(list).overflowAnchor;
+
+  const startClosing = async () => {
+    const parts = await render(LARGE);
+    await open(parts);
+    parts.fab.click();
+    return parts;
+  };
+
+  const startOpeningDuringClosing = async () => {
+    const parts = await startClosing();
+    stopAt(parts, 150);
+    await nextFrame();
+    expect(parts.layer.matches(':popover-open')).toBe(true);
+    parts.fab.click();
+    return parts;
+  };
+
+  const startOpening = async () => {
+    const parts = await render(LARGE);
+    parts.fab.click();
+    return parts;
+  };
+
+  // A lost scroll position comes in some motions only, so the rows read the
+  // value that prevents it.
+  it.each([
+    ['an opening', startOpening],
+    ['a closing', startClosing],
+    ['an opening during closing', startOpeningDuringClosing],
+  ])('should be off in each frame of %s (#1318)', async (_, start) => {
+    const parts = await start();
+
+    expect(new Set(readFrames(parts, () => anchoringOf(parts)))).toEqual(
+      new Set(['none']),
+    );
+  });
+
+  it.each([
+    ['an opening', startOpening],
+    ['an opening during closing', startOpeningDuringClosing],
+  ])('should be on when %s has ended (#1318)', async (_, start) => {
+    const parts = await start();
+    resume(parts);
+    await settle(parts);
+
+    expect([isOpen(parts), anchoringOf(parts)]).toEqual([true, 'auto']);
+  });
+});
+
+describe('mx-fab-menu scrolling with labels on several lines', () => {
+  // The place's far edge leaves the labels more lines than the window would.
+  it.each([
+    ['ltr', 'right'],
+    ['rtl', 'left'],
+  ])(
+    'should keep the scroll position in each frame of the closing in %s (#1318)',
+    async (direction, side) => {
+      await setWindow(800, 200);
+      const parts = await render(
+        markup(
+          `dir="${direction}" style="position: fixed; ${side}: 600px; bottom: 16px"`,
+          SIX_LABELS.map((label) => `${label} and all of the other pages too`),
+        ),
+      );
+      await open(parts);
+      const { scrollTop } = parts.list;
+      const positions = await readClosingScroll(parts, WAYS[0]![1]);
+
+      expect(scrollTop).toBeGreaterThan(0);
+      expect(new Set(positions)).toEqual(new Set([scrollTop]));
+    },
+  );
+});
 
 describe('mx-fab-menu layering', () => {
   it('should be whole and above the page in a box that clips it', async () => {

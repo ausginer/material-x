@@ -1,0 +1,41 @@
+
+import { afterEach, it } from 'vitest';
+import { commands, server, userEvent } from 'vitest/browser';
+import { nextFrame } from '../browser.ts';
+import { createPicker, frames, monthName, nativeButton, offsetOfMonth, open, part, type Picker } from './modal-date-picker.fixtures.ts';
+const TRIES = 12;
+const SHARD = 0; // the runs had a copy of the file for each part
+let count = 0;
+const wait = async (ms: number) => { await new Promise((r) => { setTimeout(r, ms); }); };
+let main: HTMLElement;
+afterEach(async () => { await commands.touch('touchCancel').catch(() => {}); document.documentElement.removeAttribute('dir'); document.body.replaceChildren(); });
+const other = (d: string) => (d === 'rtl' ? 'ltr' : 'rtl');
+const sign = (d: string) => (d === 'rtl' ? -1 : 1);
+const s = (p: Picker) => part(p, '.months');
+const read = (p: Picker) => { void s(p).scrollLeft; };
+const wheel = async (p: Picker, dir: string, x: number) => { await userEvent.wheel(s(p), { delta: { x: sign(dir) * x } }); };
+type Act = (p: Picker, dir: string) => Promise<void> | void;
+const swipe = async (p: Picker, dir: string, total: number, steps: number, hold: number) => { const b = s(p).getBoundingClientRect(); const x = dir === 'rtl' ? b.left + 15 : b.right - 15; const y = b.top + 150; await commands.touch('touchStart', [x, y]); for (let k = 1; k <= steps; k += 1) { await commands.touch('touchMove', [x - sign(dir) * total * k / steps, y]); await nextFrame(); } if (hold) await wait(hold); await commands.touch('touchEnd'); };
+
+const block = (ms: number) => { const t = performance.now(); while (performance.now() - t < ms); };
+const flip = (p: Picker, d: string) => { main.dir = other(d); read(p); main.dir = d; };
+
+void frames; void count;
+const CASES: Record<string, Act> = {
+  'flip': flip,
+  'dir once, 800ms, next': async (p, d) => { main.dir = other(d); await wait(800); const before = s(p).scrollLeft; nativeButton(p, '.next').click(); await frames(4); extra = Math.abs(s(p).scrollLeft - before) < 359 ? 'smooth' : 'done after 4 frames'; },
+  'no change of dir, next': async (p) => { const before = s(p).scrollLeft; nativeButton(p, '.next').click(); await frames(4); extra = Math.abs(s(p).scrollLeft - before) < 359 ? 'smooth' : 'done after 4 frames'; },
+  'wheel, busy 150ms at its event': async (p, d) => { s(p).addEventListener('wheel', () => { block(150); }, { once: true, passive: true }); await wheel(p, d, 288); },
+  'wheel, busy 400ms at its event': async (p, d) => { s(p).addEventListener('wheel', () => { block(400); }, { once: true, passive: true }); await wheel(p, d, 288); },
+  'wheel, busy 400ms 4ms after it was sent': async (p, d) => { const w = wheel(p, d, 288); await wait(4); block(400); await w; },
+  'wheel, busy 150ms, 10ms, 150ms and so on': async (p, d) => { let on = true; const go = () => { if (on) { block(150); setTimeout(go, 10); } }; const w = wheel(p, d, 288); go(); await w; await wait(1200); on = false; },
+  ...(server.browser === 'chromium' ? { 'finger, busy 400ms at its first move': async (p: Picker, d: string) => { s(p).addEventListener('touchmove', () => { block(400); }, { once: true, passive: true }); await swipe(p, d, 216, 6, 500); } } : {}),
+};
+let extra = '';
+for (const [name, act] of Object.entries(CASES)) for (const dir of ['ltr', 'rtl']) if ((count++ >> 1) % 4 === SHARD) it(name + ' ' + dir, async ({ task }) => { const line: string[] = [];
+  for (const form of ['nine', 'ten', 'frame']) { const ends: Record<string, number> = {};
+    for (let k = 0; k < TRIES; k += 1) { extra = ''; document.documentElement.dataset['form'] = form; main = document.createElement('main'); main.dir = dir; document.body.append(main);
+      const p = await createPicker({ attributes: { value: '2025-08-17' }, parent: main }); await open(p); await wait(500); await act(p, dir); await wait(1300);
+      const key = monthName(p).slice(0, 3) + (Math.abs(offsetOfMonth(p)) < 1 ? '' : ' OFF') + (extra ? ' ' + extra : ''); ends[key] = (ends[key] ?? 0) + 1; document.body.replaceChildren(); }
+    line.push(form + ': ' + Object.entries(ends).map(([m, n]) => m + ' ' + n).join(', ')); }
+  (task.meta as any).probe = (server.browser + ' | ' + name + ' | ' + dir + ' | ' + line.join(' | ')); }, 200000);

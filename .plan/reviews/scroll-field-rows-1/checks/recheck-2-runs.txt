@@ -1,0 +1,402 @@
+# The runs of the second recheck at 0ea86b6bd, 2027-01-01, on 12 cores. "load" is the 1-minute average after the run.
+# Other sessions made the load, except in the run that names its own loops. Nothing throttles the page.
+# NEW is the row of 0ea86b6bd. recheck-2-changes.txt has the additions.
+# NEW, a fling: where the field last began its own way, the field's number at rest, the starts that the row calls a cut, the `change` events,
+#   the distance from the middle at rest, the `scroll` events, the longest time between two of them (the field's own way included), and in
+#   brackets each `scrollend` and each start of the field's own way, with the place and the ms since the last `scroll`, and each `change`.
+# CASE: "task at 1006 300" is a task of 300ms in the page once the fling has passed 1006. "gpu 250 300" is a pause of Chromium's GPU process
+#   for 300ms, 250ms after the swipe began. "browser" and "renderer" are its other processes, and "x1" how many of them were paused.
+# One run isn't here: the first with tasks and pauses, whose output was cut. 48 of its 56 flings passed. The runs with tasks and pauses below repeat its cases.
+
+NEW x20 | chromium | load 30.27 | Tests  20 passed | 86 skipped (106)
+   1045.58 1046 cuts 0 changes 1 offset 0 scrolls 108 gap 188 [scrollend 1045.58 +138, start 1045.58 +138, scrollend 1046.00 +17, change 1046 at 2493ms]
+   1045.58 1046 cuts 0 changes 1 offset 0 scrolls 108 gap 215 [scrollend 1045.58 +168, start 1045.58 +168, scrollend 1046.00 +10, change 1046 at 2445ms]
+   1045.58 1046 cuts 0 changes 1 offset 0 scrolls 110 gap 215 [scrollend 1045.58 +167, start 1045.58 +167, scrollend 1046.00 +23, change 1046 at 2524ms]
+   1045.58 1046 cuts 0 changes 1 offset 0 scrolls 109 gap 208 [scrollend 1045.58 +152, start 1045.58 +153, scrollend 1046.00 +16, change 1046 at 2455ms]
+   1045.58 1046 cuts 0 changes 1 offset 0 scrolls 108 gap 216 [scrollend 1045.58 +169, start 1045.58 +169, scrollend 1046.00 +17, change 1046 at 2483ms]
+   1045.58 1046 cuts 0 changes 1 offset 0 scrolls 109 gap 216 [scrollend 1045.58 +167, start 1045.58 +171, scrollend 1046.00 +17, change 1046 at 2477ms]
+   1045.58 1046 cuts 0 changes 1 offset 0 scrolls 107 gap 235 [scrollend 1045.58 +191, start 1045.58 +192, scrollend 1046.00 +17, change 1046 at 2491ms]
+   1045.58 1046 cuts 0 changes 1 offset 0 scrolls 108 gap 202 [scrollend 1045.58 +154, start 1045.58 +154, scrollend 1046.00 +17, change 1046 at 2474ms]
+   1045.58 1046 cuts 0 changes 1 offset 0 scrolls 106 gap 195 [scrollend 1045.58 +148, start 1045.58 +149, scrollend 1046.00 +17, change 1046 at 2464ms]
+   1045.58 1046 cuts 0 changes 1 offset 0 scrolls 110 gap 217 [scrollend 1045.58 +166, start 1045.58 +167, scrollend 1046.00 +17, change 1046 at 2482ms]
+   1045.58 1046 cuts 0 changes 1 offset 0 scrolls 108 gap 217 [scrollend 1045.58 +171, start 1045.58 +172, scrollend 1046.00 +21, change 1046 at 2484ms]
+   1045.58 1046 cuts 0 changes 1 offset 0 scrolls 108 gap 215 [scrollend 1045.58 +168, start 1045.58 +168, scrollend 1046.00 +17, change 1046 at 2509ms]
+   1045.58 1046 cuts 0 changes 1 offset 0 scrolls 110 gap 214 [scrollend 1045.58 +186, start 1045.58 +186, scrollend 1046.00 +18, change 1046 at 2484ms]
+   1045.58 1046 cuts 0 changes 1 offset 0 scrolls 109 gap 214 [scrollend 1045.58 +167, start 1045.58 +167, scrollend 1046.00 +17, change 1046 at 2500ms]
+   1045.58 1046 cuts 0 changes 1 offset 0 scrolls 109 gap 218 [scrollend 1045.58 +170, start 1045.58 +170, scrollend 1046.00 +16, change 1046 at 2489ms]
+   1045.58 1046 cuts 0 changes 1 offset 0 scrolls 111 gap 193 [scrollend 1045.58 +152, start 1045.58 +153, scrollend 1046.00 +18, change 1046 at 2500ms]
+   1045.58 1046 cuts 0 changes 1 offset 0 scrolls 110 gap 219 [scrollend 1045.58 +170, start 1045.58 +177, scrollend 1046.00 +18, change 1046 at 2416ms]
+   1045.58 1046 cuts 0 changes 1 offset 0 scrolls 111 gap 215 [scrollend 1045.58 +170, start 1045.58 +171, scrollend 1046.00 +17, change 1046 at 2473ms]
+   1045.58 1046 cuts 0 changes 1 offset 0 scrolls 109 gap 217 [scrollend 1045.58 +166, start 1045.58 +166, scrollend 1046.00 +20, change 1046 at 2473ms]
+   1045.58 1046 cuts 0 changes 1 offset 0 scrolls 105 gap 198 [scrollend 1045.58 +149, start 1045.58 +150, scrollend 1046.00 +16, change 1046 at 2481ms]
+
+NEW, a swipe of 180px | chromium | load 32.07 | Tests  5 passed | 86 skipped (91)
+   1045.13 1045 cuts 0 changes 1 offset 0 scrolls 99 gap 234 [scrollend 1045.13 +185, start 1045.13 +185, scrollend 1045.00 +16, change 1045 at 2524ms]
+   1045.13 1045 cuts 0 changes 1 offset 0 scrolls 106 gap 251 [start 1045.13 +201, scrollend 1045.13 +206, scrollend 1045.00 +20, change 1045 at 2467ms]
+   1045.13 1045 cuts 0 changes 1 offset 0 scrolls 105 gap 249 [scrollend 1045.13 +198, start 1045.13 +199, scrollend 1045.00 +19, change 1045 at 2444ms]
+   1045.13 1045 cuts 0 changes 1 offset 0 scrolls 106 gap 247 [scrollend 1045.13 +197, start 1045.13 +198, scrollend 1045.00 +17, change 1045 at 2412ms]
+   1045.13 1045 cuts 0 changes 1 offset 0 scrolls 103 gap 233 [scrollend 1045.13 +187, start 1045.13 +187, scrollend 1045.00 +15, change 1045 at 2458ms]
+
+NEW, one task of 200ms, 100ms after the fling's last scroll | chromium | load 33.42 | Tests  5 passed | 86 skipped (91)
+   1045.58 1046 cuts 0 changes 1 offset 0 scrolls 107 gap 366 [scrollend 1045.58 +313, start 1045.58 +314, scrollend 1046.00 +13, change 1046 at 2687ms]
+   1045.58 1046 cuts 0 changes 1 offset 0 scrolls 103 gap 347 [start 1045.58 +306, scrollend 1045.58 +307, scrollend 1046.00 +20, change 1046 at 2654ms]
+   1045.58 1046 cuts 0 changes 1 offset 0 scrolls 108 gap 368 [start 1045.58 +313, scrollend 1045.58 +313, scrollend 1046.00 +17, change 1046 at 2641ms]
+   1045.58 1046 cuts 0 changes 1 offset 0 scrolls 108 gap 346 [start 1045.58 +305, scrollend 1045.58 +306, scrollend 1046.00 +11, change 1046 at 2632ms]
+   1045.58 1046 cuts 0 changes 1 offset 0 scrolls 104 gap 345 [start 1045.58 +308, scrollend 1045.58 +308, scrollend 1046.00 +17, change 1046 at 2614ms]
+
+NEW, a task of 250ms after each scroll | chromium | load 32.72 | Tests  5 passed | 86 skipped (91)
+   1045.58 1046 cuts 0 changes 1 offset 0 scrolls 22 gap 1816 [scrollend 1045.58 +509, start 1045.58 +1765, scrollend 1046.00 +17, change 1046 at 4125ms]
+   1045.58 1046 cuts 0 changes 1 offset 0 scrolls 19 gap 759 [scrollend 1045.58 +0, start 1045.58 +0, scrollend 1046.00 +0, change 1046 at 3825ms]
+   1045.58 1046 cuts 0 changes 1 offset 0 scrolls 20 gap 1017 [scrollend 1045.58 +257, start 1045.58 +257, scrollend 1046.00 +0, change 1046 at 4076ms]
+   1045.58 1046 cuts 0 changes 1 offset 0 scrolls 18 gap 1012 [scrollend 1045.58 +253, start 1045.58 +253, scrollend 1046.00 +0, change 1046 at 3527ms]
+   1045.58 1046 cuts 0 changes 1 offset 0 scrolls 19 gap 1019 [scrollend 1045.58 +258, start 1045.58 +258, scrollend 1046.00 +0, change 1046 at 3832ms]
+
+ROW of 8af10b725, one task of 200ms, 100ms after the fling's last scroll | chromium | load 32.67 | Tests  5 failed | 86 skipped (91)
+   AssertionError: expected true to be false
+
+ROW of 8af10b725, a task of 250ms after each scroll | chromium | load 31.99 | Tests  5 failed | 86 skipped (91)
+   AssertionError: expected 22 to be +0
+
+ROW of 99a70c674, a swipe of 180px on the field alone | chromium | load 30.73 | Tests  5 failed | 86 skipped (91)
+   AssertionError: expected 1045 to be 1046
+
+NEW, property 2, the browser snaps | chromium | load 33.43 | Tests  3 failed | 86 skipped (89)
+   1008.00 1008 cuts 0 changes 1 offset 0 scrolls 29 gap 57 [scrollend 1008.00 +0, change 1008 at 936ms]
+   1015.00 1015 cuts 0 changes 1 offset 0 scrolls 40 gap 57 [scrollend 1015.00 +30, change 1015 at 1142ms]
+   1008.00 1008 cuts 0 changes 1 offset 0 scrolls 30 gap 47 [scrollend 1008.00 +0, change 1008 at 824ms]
+   AssertionError: expected 1008 to be greater than 1030
+   AssertionError: expected 1015 to be greater than 1030
+
+NEW, property 3, one number farther | chromium | load 33.75 | Tests  3 failed | 86 skipped (89)
+   1045.58 1047 cuts 0 changes 1 offset 0 scrolls 113 gap 215 [scrollend 1045.58 +169, start 1045.58 +175, scrollend 1047.00 +17, change 1047 at 2570ms]
+   1045.58 1047 cuts 0 changes 1 offset 0 scrolls 112 gap 209 [scrollend 1045.58 +169, start 1045.58 +170, scrollend 1047.00 +25, change 1047 at 2521ms]
+   1045.58 1047 cuts 0 changes 1 offset 0 scrolls 109 gap 199 [scrollend 1045.58 +152, start 1045.58 +152, scrollend 1047.00 +19, change 1047 at 2580ms]
+   AssertionError: expected 1047 to be 1046
+
+NEW, property 4, CUT<2 | chromium | load 34.74 | Tests  3 failed | 86 skipped (89)
+   1039.23 1039 cuts 1 changes 1 offset 0 scrolls 111 gap 199 [start 1031.17 +1, scrollend 1031.48 +5, start 1031.48 +5, scrollend 1031.37 +0, scrollend 1039.23 +153, start 1039.23 +153, scrollend 1039.00 +18, change 1039 at 2486ms]
+   1039.90 1040 cuts 1 changes 1 offset 0 scrolls 107 gap 201 [start 1032.29 +1, scrollend 1032.46 +0, start 1032.46 +0, scrollend 1032.35 +2, scrollend 1039.90 +152, start 1039.90 +153, scrollend 1040.00 +17, change 1040 at 2447ms]
+   1042.67 1043 cuts 1 changes 1 offset 0 scrolls 112 gap 199 [start 1030.54 +5, scrollend 1031.48 +4, scrollend 1042.67 +150, start 1042.67 +150, scrollend 1043.00 +17, change 1043 at 2473ms]
+   AssertionError: expected [ 1031.173076923077 ] to strictly equal []
+   AssertionError: expected [ 1032.2884615384614 ] to strictly equal []
+   AssertionError: expected [ 1030.5384615384614 ] to strictly equal []
+
+NEW, property 4, CUT<1 | chromium | load 33.72 | Tests  3 failed | 86 skipped (89)
+   1044.19 1044 cuts 1 changes 1 offset 0 scrolls 106 gap 199 [start 1038.69 +2, scrollend 1039.25 +0, scrollend 1044.19 +152, start 1044.19 +152, scrollend 1044.00 +18, change 1044 at 2514ms]
+   1037.33 1037 cuts 1 changes 1 offset 0 scrolls 108 gap 216 [start 1006.29 +2, scrollend 1008.62 +6, scrollend 1037.33 +172, start 1037.33 +172, scrollend 1037.00 +14, change 1037 at 2501ms]
+   1044.54 1045 cuts 1 changes 1 offset 0 scrolls 105 gap 196 [start 1038.88 +0, scrollend 1039.25 +0, scrollend 1044.54 +149, start 1044.54 +149, scrollend 1045.00 +18, change 1045 at 2482ms]
+   AssertionError: expected [ 1038.6923076923076 ] to strictly equal []
+   AssertionError: expected [ 1006.2884615384615 ] to strictly equal []
+   AssertionError: expected [ 1038.8846153846155 ] to strictly equal []
+
+NEW, property 4, a scroll doesn't start the 200ms again | chromium | load 34.86 | Tests  3 failed | 86 skipped (89)
+   1033.27 1033 cuts 4 changes 1 offset 0 scrolls 105 gap 213 [start 1021.75 +11, scrollend 1022.67 +0, start 1022.67 +1, scrollend 1023.52 +0, start 1028.62 +8, scrollend 1029.25 +0, start 1031.56 +35, scrollend 1032.12 +5, start 1033.25 +3, scrollend 1033.02 +0, scrollend 1033.27 +151, start 1033.27 +209, change 1033 at 2246ms, scrollend 1033.00 +0]
+   1034.31 1034 cuts 4 changes 1 offset 0 scrolls 107 gap 241 [start 1022.75 +7, scrollend 1023.63 +0, start 1023.63 +3, scrollend 1024.50 +12, start 1029.62 +11, scrollend 1030.50 +13, start 1032.81 +3, scrollend 1033.13 +0, start 1034.46 +1, scrollend 1034.04 +0, scrollend 1034.31 +169, start 1034.31 +231, change 1034 at 2269ms, scrollend 1034.00 +0]
+   1033.25 1033 cuts 4 changes 1 offset 0 scrolls 104 gap 219 [start 1021.79 +8, scrollend 1022.65 +0, start 1022.65 +0, scrollend 1023.50 +0, start 1028.62 +8, scrollend 1029.25 +0, start 1031.69 +16, scrollend 1032.10 +0, start 1033.29 +1, scrollend 1033.02 +0, scrollend 1033.25 +167, start 1033.25 +218, change 1033 at 2268ms, scrollend 1033.00 +0]
+   AssertionError: expected [ 1021.75, 1028.6153846153845, …(2) ] to strictly equal []
+   AssertionError: expected [ 1022.75, 1029.6153846153845, …(2) ] to strictly equal []
+   AssertionError: expected [ 1021.7884615384615, …(3) ] to strictly equal []
+
+NEW, late touch events | chromium | load 28.69 | Tests  33 passed | 86 skipped (119)
+   1045.58 1046 cuts 0 changes 1 offset 0 scrolls 102 gap 216 [CASE before move 1 300, scrollend 1045.58 +171, start 1045.58 +176, scrollend 1046.00 +17, change 1046 at 2859ms]
+   1045.58 1046 cuts 0 changes 1 offset 0 scrolls 105 gap 216 [CASE before move 1 300, scrollend 1045.58 +167, start 1045.58 +167, scrollend 1046.00 +21, change 1046 at 2802ms]
+   1045.58 1046 cuts 0 changes 1 offset 0 scrolls 109 gap 194 [CASE before move 1 300, scrollend 1045.58 +147, start 1045.58 +147, scrollend 1046.00 +17, change 1046 at 2766ms]
+   1045.58 1046 cuts 0 changes 1 offset 0 scrolls 108 gap 217 [CASE before move 1 700, scrollend 1045.58 +167, start 1045.58 +167, scrollend 1046.00 +17, change 1046 at 3266ms]
+   1045.58 1046 cuts 0 changes 1 offset 0 scrolls 105 gap 201 [CASE before move 1 700, scrollend 1045.58 +151, start 1045.58 +151, scrollend 1046.00 +16, change 1046 at 3132ms]
+   1045.58 1046 cuts 0 changes 1 offset 0 scrolls 108 gap 213 [CASE before move 1 700, scrollend 1045.58 +164, start 1045.58 +164, scrollend 1046.00 +17, change 1046 at 3183ms]
+   1045.58 1046 cuts 0 changes 1 offset 0 scrolls 107 gap 227 [CASE before move 1 1500, scrollend 1045.58 +186, start 1045.58 +186, scrollend 1046.00 +17, change 1046 at 3975ms]
+   1045.58 1046 cuts 0 changes 1 offset 0 scrolls 109 gap 215 [CASE before move 1 1500, scrollend 1045.58 +167, start 1045.58 +167, scrollend 1046.00 +13, change 1046 at 3972ms]
+   1045.58 1046 cuts 0 changes 1 offset 0 scrolls 111 gap 222 [CASE before move 1 1500, scrollend 1045.58 +172, start 1045.58 +172, scrollend 1046.00 +20, change 1046 at 3961ms]
+   1045.58 1046 cuts 0 changes 1 offset 0 scrolls 111 gap 300 [CASE before move 2 300, scrollend 1045.58 +168, start 1045.58 +168, scrollend 1046.00 +17, change 1046 at 2751ms]
+   1045.58 1046 cuts 0 changes 1 offset 0 scrolls 109 gap 301 [CASE before move 2 300, scrollend 1045.58 +170, start 1045.58 +170, scrollend 1046.00 +9, change 1046 at 2786ms]
+   1045.58 1046 cuts 0 changes 1 offset 0 scrolls 109 gap 301 [CASE before move 2 300, scrollend 1045.58 +171, start 1045.58 +171, scrollend 1046.00 +15, change 1046 at 2768ms]
+   1045.58 1046 cuts 0 changes 1 offset 0 scrolls 110 gap 987 [CASE before move 2 1000, scrollend 1045.58 +134, start 1045.58 +135, scrollend 1046.00 +18, change 1046 at 3433ms]
+   1045.58 1046 cuts 0 changes 1 offset 0 scrolls 111 gap 1022 [CASE before move 2 1000, scrollend 1045.58 +170, start 1045.58 +170, scrollend 1046.00 +17, change 1046 at 3475ms]
+   1045.58 1046 cuts 0 changes 1 offset 0 scrolls 105 gap 985 [CASE before move 2 1000, scrollend 1045.58 +148, start 1045.58 +148, scrollend 1046.00 +18, change 1046 at 3464ms]
+   1045.58 1046 cuts 0 changes 1 offset 0 scrolls 104 gap 356 [CASE before the last move 300, scrollend 1045.58 +177, start 1045.58 +177, scrollend 1046.00 +15, change 1046 at 2798ms]
+   1045.58 1046 cuts 0 changes 1 offset 0 scrolls 102 gap 349 [CASE before the last move 300, scrollend 1045.58 +163, start 1045.58 +163, scrollend 1046.00 +15, change 1046 at 2811ms]
+   1045.58 1046 cuts 0 changes 1 offset 0 scrolls 108 gap 335 [CASE before the last move 300, scrollend 1045.58 +166, start 1045.58 +166, scrollend 1046.00 +17, change 1046 at 2811ms]
+   1045.58 1046 cuts 0 changes 1 offset 0 scrolls 111 gap 1016 [CASE before the last move 1000, scrollend 1045.58 +144, start 1045.58 +144, scrollend 1046.00 +17, change 1046 at 3451ms]
+   1045.58 1046 cuts 0 changes 1 offset 0 scrolls 103 gap 998 [CASE before the last move 1000, scrollend 1045.58 +184, start 1045.58 +184, scrollend 1046.00 +14, change 1046 at 3479ms]
+   1045.58 1046 cuts 0 changes 1 offset 0 scrolls 104 gap 999 [CASE before the last move 1000, scrollend 1045.58 +165, start 1045.58 +165, scrollend 1046.00 +16, change 1046 at 3481ms]
+   1045.58 1046 cuts 0 changes 1 offset 0 scrolls 106 gap 231 [CASE before touchend 100, scrollend 1045.58 +184, start 1045.58 +184, scrollend 1046.00 +20, change 1046 at 2604ms]
+   1045.58 1046 cuts 0 changes 1 offset 0 scrolls 109 gap 214 [CASE before touchend 100, scrollend 1045.58 +175, start 1045.58 +175, scrollend 1046.00 +18, change 1046 at 2573ms]
+   1045.58 1046 cuts 0 changes 1 offset 0 scrolls 107 gap 204 [CASE before touchend 100, scrollend 1045.58 +150, start 1045.58 +150, scrollend 1046.00 +18, change 1046 at 2584ms]
+   1045.58 1046 cuts 0 changes 1 offset 0 scrolls 108 gap 331 [CASE before touchend 300, scrollend 1045.58 +150, start 1045.58 +150, scrollend 1046.00 +11, change 1046 at 2787ms]
+   1045.58 1046 cuts 0 changes 1 offset 0 scrolls 111 gap 332 [CASE before touchend 300, scrollend 1045.58 +169, start 1045.58 +169, scrollend 1046.00 +14, change 1046 at 2784ms]
+   1045.58 1046 cuts 0 changes 1 offset 0 scrolls 109 gap 335 [CASE before touchend 300, scrollend 1045.58 +169, start 1045.58 +169, scrollend 1046.00 +18, change 1046 at 2777ms]
+   1045.58 1046 cuts 0 changes 1 offset 0 scrolls 111 gap 1000 [CASE before touchend 1000, scrollend 1045.58 +169, start 1045.58 +174, scrollend 1046.00 +17, change 1046 at 3465ms]
+   1045.58 1046 cuts 0 changes 1 offset 0 scrolls 111 gap 1004 [CASE before touchend 1000, scrollend 1045.58 +166, start 1045.58 +166, scrollend 1046.00 +17, change 1046 at 3465ms]
+   1045.58 1046 cuts 0 changes 1 offset 0 scrolls 110 gap 1003 [CASE before touchend 1000, scrollend 1045.58 +163, start 1045.58 +164, scrollend 1046.00 +17, change 1046 at 3465ms]
+   1045.58 1046 cuts 0 changes 1 offset 0 scrolls 110 gap 215 [CASE each event 60, scrollend 1045.58 +166, start 1045.58 +166, scrollend 1046.00 +16, change 1046 at 2769ms]
+   1045.58 1046 cuts 0 changes 1 offset 0 scrolls 109 gap 199 [CASE each event 60, scrollend 1045.58 +152, start 1045.58 +152, scrollend 1046.00 +20, change 1046 at 2786ms]
+   1045.58 1046 cuts 0 changes 1 offset 0 scrolls 109 gap 219 [CASE each event 60, scrollend 1045.58 +168, start 1045.58 +169, scrollend 1046.00 +18, change 1046 at 2779ms]
+
+NEW, random tasks, and pauses of a process | chromium | load 27.84 | Tests  8 failed | 28 passed | 86 skipped (122)
+   1045.69 1046 cuts 0 changes 1 offset 0 scrolls 32 gap 618 [CASE random tasks 0, scrollend 1045.58 +0, start 1045.58 +1, start 1045.69 +342, change 1046 at 2886ms, scrollend 1046.00 +0]
+   1045.69 1046 cuts 0 changes 1 offset 0 scrolls 42 gap 573 [CASE random tasks 0, scrollend 1045.58 +203, start 1045.58 +203, start 1045.69 +573, change 1046 at 3077ms, scrollend 1046.00 +0]
+   1045.56 1046 cuts 0 changes 1 offset 0 scrolls 47 gap 375 [CASE random tasks 0, start 1045.56 +292, scrollend 1045.58 +0, scrollend 1046.00 +17, change 1046 at 3012ms]
+   1045.58 1046 cuts 0 changes 1 offset 0 scrolls 65 gap 491 [CASE random tasks 0, scrollend 1045.58 +427, start 1045.58 +428, scrollend 1046.00 +1, change 1046 at 3668ms]
+   1045.58 1046 cuts 0 changes 1 offset 0 scrolls 107 gap 334 [CASE gpu 100 300, gpu x1, scrollend 1045.58 +164, start 1045.58 +164, scrollend 1046.00 +18, change 1046 at 2833ms]
+   1045.58 1046 cuts 0 changes 1 offset 0 scrolls 107 gap 354 [CASE gpu 100 300, gpu x1, scrollend 1045.58 +146, start 1045.58 +146, scrollend 1046.00 +15, change 1046 at 2835ms]
+   1045.58 1046 cuts 0 changes 1 offset 0 scrolls 108 gap 333 [CASE gpu 100 300, gpu x1, scrollend 1045.58 +166, start 1045.58 +166, scrollend 1046.00 +15, change 1046 at 2836ms]
+   1045.58 1046 cuts 0 changes 1 offset 0 scrolls 108 gap 333 [CASE gpu 100 300, gpu x1, scrollend 1045.58 +168, start 1045.58 +168, scrollend 1046.00 +19, change 1046 at 2865ms]
+   1045.58 1046 cuts 0 changes 1 offset 0 scrolls 110 gap 738 [CASE gpu 100 700, gpu x1, scrollend 1045.58 +170, start 1045.58 +170, scrollend 1046.00 +17, change 1046 at 3213ms]
+   1045.58 1046 cuts 0 changes 1 offset 0 scrolls 106 gap 721 [CASE gpu 100 700, gpu x1, scrollend 1045.58 +172, start 1045.58 +173, scrollend 1046.00 +18, change 1046 at 3216ms]
+   1045.58 1046 cuts 0 changes 1 offset 0 scrolls 108 gap 734 [CASE gpu 100 700, gpu x1, scrollend 1045.58 +167, start 1045.58 +167, scrollend 1046.00 +16, change 1046 at 3210ms]
+   1045.58 1046 cuts 0 changes 1 offset 0 scrolls 107 gap 732 [CASE gpu 100 700, gpu x1, scrollend 1045.58 +153, start 1045.58 +153, scrollend 1046.00 +17, change 1046 at 3191ms]
+   1045.27 1045 cuts 0 changes 2 offset 0 scrolls 83 gap 428 [CASE gpu 1000 400, start 1041.31 +203, gpu x1, start 1041.31 +427, change 1041 at 1496ms, scrollend 1044.25 +4, scrollend 1045.27 +168, start 1045.27 +170, scrollend 1045.00 +17, change 1045 at 2501ms]
+   1040.50 1040 cuts 0 changes 1 offset 0 scrolls 80 gap 405 [CASE gpu 1000 400, start 1040.37 +201, gpu x1, scrollend 1040.06 +0, start 1040.06 +0, scrollend 1040.04 +0, scrollend 1040.50 +170, start 1040.50 +220, change 1040 at 2318ms, scrollend 1040.00 +0]
+   1040.54 1041 cuts 0 changes 2 offset 0 scrolls 82 gap 439 [CASE gpu 1000 400, start 1040.40 +203, start 1040.40 +437, change 1040 at 1527ms, scrollend 1040.25 +0, start 1040.25 +0, gpu x1, scrollend 1040.12 +1, start 1040.12 +2, scrollend 1040.04 +0, scrollend 1040.54 +155, start 1040.54 +155, scrollend 1041.00 +16, change 1041 at 2588ms]
+   1045.52 1046 cuts 0 changes 2 offset 0 scrolls 86 gap 411 [CASE gpu 1000 400, start 1041.06 +201, start 1041.06 +410, change 1041 at 1461ms, scrollend 1041.00 +0, gpu x1, scrollend 1045.52 +166, start 1045.52 +167, scrollend 1046.00 +32, change 1046 at 2521ms]
+   1045.52 1046 cuts 0 changes 1 offset 0 scrolls 99 gap 438 [CASE gpu 1900 400, start 1045.52 +201, start 1045.52 +437, change 1046 at 2415ms, scrollend 1046.00 +0, scrollend 1046.00 +4, gpu x1]
+   1045.54 1046 cuts 0 changes 1 offset 0 scrolls 102 gap 418 [CASE gpu 1900 400, start 1045.54 +202, start 1045.54 +414, change 1046 at 2366ms, gpu x1, scrollend 1046.00 +0, scrollend 1046.00 +5]
+   1045.54 1046 cuts 0 changes 1 offset 0 scrolls 104 gap 415 [CASE gpu 1900 400, start 1045.54 +201, gpu x1, scrollend 1045.54 +401, start 1045.54 +415, change 1046 at 2384ms, scrollend 1046.00 +0]
+   1045.56 1046 cuts 0 changes 1 offset 0 scrolls 102 gap 433 [CASE gpu 1900 400, start 1045.56 +203, start 1045.56 +422, change 1046 at 2380ms, gpu x1, scrollend 1046.00 +0, scrollend 1046.00 +7]
+   1045.58 1046 cuts 0 changes 1 offset 0 scrolls 108 gap 534 [CASE renderer 100 500, renderer x3, scrollend 1045.58 +166, start 1045.58 +166, scrollend 1046.00 +17, change 1046 at 3016ms]
+   1045.58 1046 cuts 0 changes 1 offset 0 scrolls 109 gap 569 [CASE renderer 100 500, renderer x3, scrollend 1045.58 +155, start 1045.58 +155, scrollend 1046.00 +17, change 1046 at 3057ms]
+   1045.58 1046 cuts 0 changes 1 offset 0 scrolls 109 gap 533 [CASE renderer 100 500, renderer x3, scrollend 1045.58 +173, start 1045.58 +173, scrollend 1046.00 +22, change 1046 at 2966ms]
+   1045.58 1046 cuts 0 changes 1 offset 0 scrolls 110 gap 534 [CASE renderer 100 500, renderer x3, scrollend 1045.58 +171, start 1045.58 +171, scrollend 1046.00 +19, change 1046 at 3079ms]
+   1045.58 1046 cuts 0 changes 1 offset 0 scrolls 81 gap 517 [CASE renderer 1000 500, renderer x3, scrollend 1045.58 +150, start 1045.58 +150, scrollend 1046.00 +17, change 1046 at 2550ms]
+   1045.58 1046 cuts 0 changes 1 offset 0 scrolls 79 gap 512 [CASE renderer 1000 500, renderer x3, scrollend 1045.58 +143, start 1045.58 +143, scrollend 1046.00 +18, change 1046 at 2450ms]
+   1045.58 1046 cuts 0 changes 1 offset 0 scrolls 80 gap 524 [CASE renderer 1000 500, renderer x3, scrollend 1045.58 +162, start 1045.58 +162, scrollend 1046.00 +14, change 1046 at 2552ms]
+   1045.58 1046 cuts 0 changes 1 offset 0 scrolls 83 gap 513 [CASE renderer 1000 500, renderer x3, scrollend 1045.58 +151, start 1045.58 +151, scrollend 1046.00 +17, change 1046 at 2533ms]
+   1045.58 1046 cuts 0 changes 1 offset 0 scrolls 111 gap 499 [CASE browser 100 500, browser x1, scrollend 1045.58 +173, start 1045.58 +174, scrollend 1046.00 +16, change 1046 at 2934ms]
+   1045.58 1046 cuts 0 changes 1 offset 0 scrolls 110 gap 517 [CASE browser 100 500, browser x1, scrollend 1045.58 +174, start 1045.58 +174, scrollend 1046.00 +16, change 1046 at 3003ms]
+   1045.58 1046 cuts 0 changes 1 offset 0 scrolls 109 gap 516 [CASE browser 100 500, browser x1, scrollend 1045.58 +153, start 1045.58 +153, scrollend 1046.00 +16, change 1046 at 3014ms]
+   1045.58 1046 cuts 0 changes 1 offset 0 scrolls 110 gap 515 [CASE browser 100 500, browser x1, scrollend 1045.58 +187, start 1045.58 +188, scrollend 1046.00 +16, change 1046 at 3032ms]
+   1045.75 1046 cuts 0 changes 2 offset 0 scrolls 81 gap 254 [CASE browser 1000 500, start 1040.83 +202, scrollend 1041.00 +34, change 1041 at 1538ms, browser x1, scrollend 1045.75 +147, start 1045.75 +147, scrollend 1046.00 +17, change 1046 at 2533ms]
+   1045.63 1046 cuts 0 changes 2 offset 0 scrolls 79 gap 260 [CASE browser 1000 500, start 1041.94 +202, scrollend 1042.00 +17, change 1042 at 1522ms, browser x1, scrollend 1045.63 +169, start 1045.63 +169, scrollend 1046.00 +17, change 1046 at 2465ms]
+   1045.62 1046 cuts 0 changes 2 offset 0 scrolls 80 gap 262 [CASE browser 1000 500, start 1041.96 +203, scrollend 1042.00 +17, change 1042 at 1535ms, browser x1, scrollend 1045.62 +146, start 1045.62 +147, scrollend 1046.00 +13, change 1046 at 2481ms]
+   1045.69 1046 cuts 0 changes 2 offset 0 scrolls 82 gap 262 [CASE browser 1000 500, start 1040.88 +203, scrollend 1041.00 +17, change 1041 at 1522ms, browser x1, scrollend 1045.69 +167, start 1045.69 +167, scrollend 1046.00 +33, change 1046 at 2516ms]
+   AssertionError: expected 2 to be 1
+   AssertionError: expected 1040 to be 1041
+
+NEW, short pauses of a process | chromium | load 53.85 | Tests  1 failed | 31 passed | 86 skipped (118)
+   1045.58 1046 cuts 0 changes 1 offset 0 scrolls 94 gap 218 [CASE gpu 1000 150, gpu x1, scrollend 1045.58 +166, start 1045.58 +167, scrollend 1046.00 +21, change 1046 at 2716ms]
+   1045.58 1046 cuts 0 changes 1 offset 0 scrolls 86 gap 209 [CASE gpu 1000 150, gpu x1, scrollend 1045.58 +180, start 1045.58 +180, scrollend 1046.00 +14, change 1046 at 2587ms]
+   1045.58 1046 cuts 0 changes 1 offset 0 scrolls 92 gap 195 [CASE gpu 1000 150, gpu x1, scrollend 1045.58 +149, start 1045.58 +149, scrollend 1046.00 +9, change 1046 at 2570ms]
+   1045.58 1046 cuts 0 changes 1 offset 0 scrolls 84 gap 239 [CASE gpu 1000 150, gpu x1, scrollend 1045.58 +194, start 1045.58 +194, scrollend 1046.00 +19, change 1046 at 2607ms]
+   1041.77 1042 cuts 0 changes 1 offset 0 scrolls 93 gap 248 [CASE gpu 1000 220, start 1039.52 +205, gpu x1, scrollend 1040.13 +0, start 1040.13 +0, scrollend 1040.12 +0, scrollend 1041.77 +168, start 1041.77 +169, scrollend 1042.00 +16, change 1042 at 2745ms]
+   1041.17 1041 cuts 0 changes 1 offset 0 scrolls 83 gap 220 [CASE gpu 1000 220, start 1040.38 +208, gpu x1, scrollend 1040.10 +0, start 1040.10 +1, scrollend 1040.08 +0, scrollend 1041.17 +168, start 1041.17 +169, scrollend 1041.00 +34, change 1041 at 2575ms]
+   1041.90 1042 cuts 0 changes 1 offset 0 scrolls 91 gap 240 [CASE gpu 1000 220, start 1039.73 +204, scrollend 1040.13 +0, start 1040.13 +1, gpu x1, scrollend 1040.12 +0, scrollend 1041.90 +150, start 1041.90 +150, scrollend 1042.00 +3, change 1042 at 2664ms]
+   1045.58 1046 cuts 0 changes 2 offset 0 scrolls 84 gap 279 [CASE gpu 1000 220, change 1039 at 1288ms, gpu x1, scrollend 1045.58 +213, start 1045.58 +214, scrollend 1046.00 +1, change 1046 at 2736ms]
+   1041.27 1041 cuts 0 changes 1 offset 0 scrolls 83 gap 302 [CASE gpu 1000 300, start 1039.83 +210, gpu x1, scrollend 1040.10 +0, start 1040.10 +0, scrollend 1040.10 +0, scrollend 1041.27 +176, start 1041.27 +176, scrollend 1041.00 +19, change 1041 at 2668ms]
+   1040.83 1041 cuts 0 changes 1 offset 0 scrolls 86 gap 296 [CASE gpu 1000 300, start 1040.35 +201, gpu x1, scrollend 1040.08 +8, start 1040.08 +8, scrollend 1040.06 +0, scrollend 1040.83 +159, start 1040.83 +159, scrollend 1041.00 +34, change 1041 at 2601ms]
+   1037.83 1038 cuts 0 changes 1 offset 0 scrolls 89 gap 319 [CASE gpu 1000 300, start 1036.85 +203, gpu x1, scrollend 1037.10 +3, start 1037.10 +3, scrollend 1037.06 +0, scrollend 1037.83 +153, start 1037.83 +153, scrollend 1038.00 +34, change 1038 at 2787ms]
+   1040.81 1041 cuts 0 changes 1 offset 0 scrolls 89 gap 308 [CASE gpu 1000 300, start 1040.38 +203, gpu x1, scrollend 1040.08 +0, start 1040.08 +0, scrollend 1040.06 +0, scrollend 1040.81 +155, start 1040.81 +155, scrollend 1041.00 +14, change 1041 at 2603ms]
+   1045.58 1046 cuts 0 changes 1 offset 0 scrolls 96 gap 210 [CASE browser 1000 150, browser x1, scrollend 1045.58 +166, start 1045.58 +166, scrollend 1046.00 +19, change 1046 at 2629ms]
+   1045.58 1046 cuts 0 changes 1 offset 0 scrolls 93 gap 218 [CASE browser 1000 150, browser x1, scrollend 1045.58 +166, start 1045.58 +166, scrollend 1046.00 +15, change 1046 at 2712ms]
+   1045.58 1046 cuts 0 changes 1 offset 0 scrolls 97 gap 228 [CASE browser 1000 150, browser x1, scrollend 1045.58 +188, start 1045.58 +188, scrollend 1046.00 +11, change 1046 at 2588ms]
+   1045.58 1046 cuts 0 changes 1 offset 0 scrolls 95 gap 238 [CASE browser 1000 150, browser x1, scrollend 1045.58 +196, start 1045.58 +196, scrollend 1046.00 +18, change 1046 at 2554ms]
+   1040.25 1040 cuts 0 changes 1 offset 0 scrolls 91 gap 245 [CASE browser 1000 220, start 1039.44 +208, browser x1, scrollend 1039.23 +0, start 1039.23 +0, scrollend 1039.08 +0, scrollend 1040.25 +169, start 1040.25 +169, scrollend 1040.00 +15, change 1040 at 2590ms]
+   1041.48 1041 cuts 0 changes 1 offset 0 scrolls 82 gap 229 [CASE browser 1000 220, start 1040.29 +205, browser x1, scrollend 1040.12 +0, start 1040.12 +0, scrollend 1040.10 +0, scrollend 1041.48 +150, start 1041.48 +150, scrollend 1041.00 +33, change 1041 at 2721ms]
+   1041.63 1042 cuts 0 changes 1 offset 0 scrolls 93 gap 249 [CASE browser 1000 220, start 1039.60 +222, browser x1, scrollend 1040.12 +0, start 1040.12 +0, scrollend 1040.10 +6, scrollend 1041.63 +150, start 1041.63 +150, scrollend 1042.00 +15, change 1042 at 2829ms]
+   1041.42 1041 cuts 0 changes 1 offset 0 scrolls 72 gap 244 [CASE browser 1000 220, start 1039.62 +215, browser x1, scrollend 1040.12 +0, start 1040.12 +0, scrollend 1040.10 +0, scrollend 1041.42 +164, start 1041.42 +165, scrollend 1041.00 +23, change 1041 at 2726ms]
+   1043.98 1044 cuts 0 changes 1 offset 0 scrolls 90 gap 264 [CASE browser 1000 300, start 1040.60 +202, browser x1, scrollend 1042.42 +10, scrollend 1043.98 +145, start 1043.98 +145, scrollend 1044.00 +17, change 1044 at 2570ms]
+   1041.85 1042 cuts 0 changes 1 offset 0 scrolls 88 gap 265 [CASE browser 1000 300, start 1040.38 +201, browser x1, scrollend 1040.10 +5, scrollend 1041.85 +184, start 1041.85 +184, scrollend 1042.00 +20, change 1042 at 2676ms]
+   1045.75 1046 cuts 0 changes 1 offset 0 scrolls 88 gap 269 [CASE browser 1000 300, start 1038.83 +206, browser x1, scrollend 1041.58 +30, scrollend 1045.75 +137, start 1045.75 +137, scrollend 1046.00 +21, change 1046 at 2737ms]
+   1045.75 1046 cuts 0 changes 1 offset 0 scrolls 91 gap 256 [CASE browser 1000 300, start 1039.83 +202, browser x1, scrollend 1042.27 +27, scrollend 1045.75 +147, start 1045.75 +147, scrollend 1046.00 +14, change 1046 at 2733ms]
+   1032.54 1033 cuts 0 changes 1 offset 0 scrolls 82 gap 315 [CASE gpu 600 300, start 1029.67 +205, gpu x1, scrollend 1030.40 +0, start 1030.40 +0, scrollend 1030.13 +0, scrollend 1032.54 +139, start 1032.54 +140, scrollend 1033.00 +15, change 1033 at 2695ms]
+   1036.79 1037 cuts 0 changes 1 offset 0 scrolls 87 gap 313 [CASE gpu 600 300, start 1031.54 +201, gpu x1, scrollend 1032.23 +0, scrollend 1036.79 +137, start 1036.79 +137, scrollend 1037.00 +14, change 1037 at 2655ms]
+   1033.69 1034 cuts 0 changes 1 offset 0 scrolls 88 gap 323 [CASE gpu 600 300, start 1029.73 +202, gpu x1, scrollend 1030.23 +4, start 1030.23 +4, scrollend 1030.19 +0, scrollend 1033.69 +163, start 1033.69 +163, scrollend 1034.00 +28, change 1034 at 2754ms]
+   1035.50 1036 cuts 0 changes 1 offset 0 scrolls 78 gap 319 [CASE gpu 600 300, start 1031.06 +205, gpu x1, scrollend 1031.27 +0, start 1031.27 +0, scrollend 1031.42 +0, scrollend 1035.50 +153, start 1035.50 +154, scrollend 1036.00 +48, change 1036 at 2636ms]
+   1045.52 1046 cuts 0 changes 1 offset 0 scrolls 86 gap 270 [CASE browser 600 300, start 1032.06 +208, browser x1, scrollend 1032.00 +17, scrollend 1045.52 +134, start 1045.52 +134, scrollend 1046.00 +29, change 1046 at 2566ms]
+   1040.40 1040 cuts 0 changes 1 offset 0 scrolls 81 gap 260 [CASE browser 600 300, start 1031.17 +204, browser x1, scrollend 1034.42 +15, scrollend 1040.40 +155, start 1040.40 +155, scrollend 1040.00 +18, change 1040 at 2613ms]
+   1045.40 1045 cuts 0 changes 1 offset 0 scrolls 91 gap 257 [CASE browser 600 300, start 1032.17 +203, browser x1, scrollend 1032.56 +31, scrollend 1045.40 +171, start 1045.40 +171, scrollend 1045.00 +18, change 1045 at 2524ms]
+   1045.79 1046 cuts 0 changes 1 offset 0 scrolls 91 gap 270 [CASE browser 600 300, start 1029.79 +223, browser x1, scrollend 1030.65 +13, scrollend 1045.79 +163, start 1045.79 +163, scrollend 1046.00 +17, change 1046 at 2633ms]
+   AssertionError: expected 2 to be 1
+
+NEW x60, with 6 busy loops of this recheck on 6 of the 12 cores | chromium | load 49.46 | Tests  60 passed | 86 skipped (146)
+   1045.58 1046 cuts 0 changes 1 offset 0 scrolls 106 gap 205 [scrollend 1045.58 +160, start 1045.58 +161, scrollend 1046.00 +15, change 1046 at 2543ms]
+   1045.58 1046 cuts 0 changes 1 offset 0 scrolls 106 gap 196 [scrollend 1045.58 +145, start 1045.58 +145, scrollend 1046.00 +17, change 1046 at 2464ms]
+   1045.58 1046 cuts 0 changes 1 offset 0 scrolls 102 gap 213 [scrollend 1045.58 +169, start 1045.58 +169, scrollend 1046.00 +9, change 1046 at 2471ms]
+   1045.58 1046 cuts 0 changes 1 offset 0 scrolls 107 gap 218 [scrollend 1045.58 +170, start 1045.58 +171, scrollend 1046.00 +14, change 1046 at 2461ms]
+   1045.58 1046 cuts 0 changes 1 offset 0 scrolls 98 gap 261 [scrollend 1045.58 +149, start 1045.58 +149, scrollend 1046.00 +8, change 1046 at 2840ms]
+   1045.58 1046 cuts 0 changes 1 offset 0 scrolls 100 gap 210 [scrollend 1045.58 +148, start 1045.58 +148, scrollend 1046.00 +23, change 1046 at 2480ms]
+   1045.58 1046 cuts 0 changes 1 offset 0 scrolls 85 gap 196 [scrollend 1045.58 +161, start 1045.58 +162, scrollend 1046.00 +19, change 1046 at 2515ms]
+   1045.58 1046 cuts 0 changes 1 offset 0 scrolls 105 gap 211 [scrollend 1045.58 +179, start 1045.58 +179, scrollend 1046.00 +20, change 1046 at 2577ms]
+   1045.58 1046 cuts 0 changes 1 offset 0 scrolls 103 gap 195 [scrollend 1045.58 +150, start 1045.58 +159, scrollend 1046.00 +8, change 1046 at 2475ms]
+   1045.58 1046 cuts 0 changes 1 offset 0 scrolls 99 gap 196 [scrollend 1045.58 +155, start 1045.58 +155, scrollend 1046.00 +16, change 1046 at 2471ms]
+   1045.58 1046 cuts 0 changes 1 offset 0 scrolls 105 gap 204 [scrollend 1045.58 +158, start 1045.58 +158, scrollend 1046.00 +21, change 1046 at 2632ms]
+   1045.58 1046 cuts 0 changes 1 offset 0 scrolls 107 gap 217 [scrollend 1045.58 +167, start 1045.58 +167, scrollend 1046.00 +18, change 1046 at 2510ms]
+   1045.58 1046 cuts 0 changes 1 offset 0 scrolls 103 gap 247 [scrollend 1045.58 +203, start 1045.58 +203, scrollend 1046.00 +18, change 1046 at 2533ms]
+   1045.10 1045 cuts 0 changes 1 offset 0 scrolls 101 gap 197 [scrollend 1045.10 +149, start 1045.10 +149, scrollend 1045.00 +17, change 1045 at 2487ms]
+   1045.58 1046 cuts 0 changes 1 offset 0 scrolls 105 gap 234 [scrollend 1045.58 +199, start 1045.58 +199, scrollend 1046.00 +19, change 1046 at 2521ms]
+   1045.58 1046 cuts 0 changes 1 offset 0 scrolls 103 gap 219 [scrollend 1045.58 +170, start 1045.58 +170, scrollend 1046.00 +18, change 1046 at 2485ms]
+   1045.58 1046 cuts 0 changes 1 offset 0 scrolls 90 gap 210 [scrollend 1045.58 +172, start 1045.58 +173, scrollend 1046.00 +17, change 1046 at 2583ms]
+   1045.58 1046 cuts 0 changes 1 offset 0 scrolls 100 gap 209 [scrollend 1045.58 +175, start 1045.58 +175, scrollend 1046.00 +6, change 1046 at 2488ms]
+   1045.58 1046 cuts 0 changes 1 offset 0 scrolls 104 gap 192 [scrollend 1045.58 +140, start 1045.58 +140, scrollend 1046.00 +18, change 1046 at 2504ms]
+   1045.58 1046 cuts 0 changes 1 offset 0 scrolls 99 gap 207 [scrollend 1045.58 +163, start 1045.58 +163, scrollend 1046.00 +16, change 1046 at 2590ms]
+   1045.58 1046 cuts 0 changes 1 offset 0 scrolls 94 gap 196 [scrollend 1045.58 +154, start 1045.58 +154, scrollend 1046.00 +11, change 1046 at 2512ms]
+   1045.58 1046 cuts 0 changes 1 offset 0 scrolls 95 gap 208 [scrollend 1045.58 +154, start 1045.58 +154, scrollend 1046.00 +22, change 1046 at 2523ms]
+   1045.58 1046 cuts 0 changes 1 offset 0 scrolls 99 gap 251 [scrollend 1045.58 +157, start 1045.58 +158, scrollend 1046.00 +0, change 1046 at 2616ms]
+   1045.58 1046 cuts 0 changes 1 offset 0 scrolls 102 gap 216 [scrollend 1045.58 +186, start 1045.58 +186, scrollend 1046.00 +20, change 1046 at 2517ms]
+   1045.58 1046 cuts 0 changes 1 offset 0 scrolls 101 gap 271 [start 1045.58 +204, scrollend 1045.58 +230, scrollend 1046.00 +14, change 1046 at 2549ms]
+   1045.58 1046 cuts 0 changes 1 offset 0 scrolls 85 gap 206 [scrollend 1045.58 +153, start 1045.58 +153, scrollend 1046.00 +0, change 1046 at 2559ms]
+   1045.58 1046 cuts 0 changes 1 offset 0 scrolls 109 gap 198 [scrollend 1045.58 +150, start 1045.58 +151, scrollend 1046.00 +13, change 1046 at 2504ms]
+   1045.58 1046 cuts 0 changes 1 offset 0 scrolls 94 gap 216 [scrollend 1045.58 +167, start 1045.58 +167, scrollend 1046.00 +17, change 1046 at 2483ms]
+   1045.58 1046 cuts 0 changes 1 offset 0 scrolls 95 gap 206 [scrollend 1045.58 +163, start 1045.58 +163, scrollend 1046.00 +15, change 1046 at 2531ms]
+   1045.58 1046 cuts 0 changes 1 offset 0 scrolls 104 gap 192 [scrollend 1045.58 +143, start 1045.58 +147, scrollend 1046.00 +14, change 1046 at 2498ms]
+   1045.58 1046 cuts 0 changes 1 offset 0 scrolls 105 gap 217 [scrollend 1045.58 +167, start 1045.58 +168, scrollend 1046.00 +19, change 1046 at 2547ms]
+   1045.58 1046 cuts 0 changes 1 offset 0 scrolls 106 gap 217 [scrollend 1045.58 +168, start 1045.58 +172, scrollend 1046.00 +11, change 1046 at 2612ms]
+   1045.58 1046 cuts 0 changes 1 offset 0 scrolls 104 gap 184 [scrollend 1045.58 +133, start 1045.58 +133, scrollend 1046.00 +11, change 1046 at 2509ms]
+   1045.58 1046 cuts 0 changes 1 offset 0 scrolls 95 gap 206 [scrollend 1045.58 +165, start 1045.58 +165, scrollend 1046.00 +12, change 1046 at 2562ms]
+   1045.58 1046 cuts 0 changes 1 offset 0 scrolls 106 gap 190 [scrollend 1045.58 +134, start 1045.58 +134, scrollend 1046.00 +18, change 1046 at 2471ms]
+   1045.58 1046 cuts 0 changes 1 offset 0 scrolls 92 gap 232 [scrollend 1045.58 +178, start 1045.58 +178, scrollend 1046.00 +15, change 1046 at 2696ms]
+   1045.58 1046 cuts 0 changes 1 offset 0 scrolls 106 gap 181 [scrollend 1045.58 +131, start 1045.58 +131, scrollend 1046.00 +15, change 1046 at 2483ms]
+   1045.58 1046 cuts 0 changes 1 offset 0 scrolls 79 gap 231 [scrollend 1045.58 +178, start 1045.58 +178, scrollend 1046.00 +11, change 1046 at 2518ms]
+   1045.58 1046 cuts 0 changes 1 offset 0 scrolls 100 gap 219 [scrollend 1045.58 +170, start 1045.58 +170, scrollend 1046.00 +24, change 1046 at 2510ms]
+   1045.58 1046 cuts 0 changes 1 offset 0 scrolls 92 gap 230 [scrollend 1045.58 +181, start 1045.58 +181, scrollend 1046.00 +7, change 1046 at 2635ms]
+   1045.58 1046 cuts 0 changes 1 offset 0 scrolls 103 gap 195 [scrollend 1045.58 +150, start 1045.58 +150, scrollend 1046.00 +12, change 1046 at 2551ms]
+   1045.58 1046 cuts 0 changes 1 offset 0 scrolls 102 gap 215 [scrollend 1045.58 +167, start 1045.58 +167, scrollend 1046.00 +7, change 1046 at 2543ms]
+   1045.58 1046 cuts 0 changes 1 offset 0 scrolls 100 gap 193 [scrollend 1045.58 +148, start 1045.58 +148, scrollend 1046.00 +17, change 1046 at 2488ms]
+   1045.58 1046 cuts 0 changes 1 offset 0 scrolls 106 gap 217 [scrollend 1045.58 +172, start 1045.58 +172, scrollend 1046.00 +17, change 1046 at 2548ms]
+   1045.58 1046 cuts 0 changes 1 offset 0 scrolls 99 gap 237 [scrollend 1045.58 +187, start 1045.58 +187, scrollend 1046.00 +16, change 1046 at 2475ms]
+   1045.58 1046 cuts 0 changes 1 offset 0 scrolls 90 gap 207 [scrollend 1045.58 +171, start 1045.58 +171, scrollend 1046.00 +14, change 1046 at 2692ms]
+   1045.58 1046 cuts 0 changes 1 offset 0 scrolls 102 gap 184 [scrollend 1045.58 +146, start 1045.58 +146, scrollend 1046.00 +17, change 1046 at 2553ms]
+   1045.58 1046 cuts 0 changes 1 offset 0 scrolls 99 gap 198 [scrollend 1045.58 +153, start 1045.58 +153, scrollend 1046.00 +19, change 1046 at 2488ms]
+   1045.58 1046 cuts 0 changes 1 offset 0 scrolls 98 gap 202 [scrollend 1045.58 +158, start 1045.58 +158, scrollend 1046.00 +17, change 1046 at 2513ms]
+   1045.58 1046 cuts 0 changes 1 offset 0 scrolls 103 gap 189 [scrollend 1045.58 +139, start 1045.58 +139, scrollend 1046.00 +15, change 1046 at 2510ms]
+   1045.58 1046 cuts 0 changes 1 offset 0 scrolls 108 gap 199 [scrollend 1045.58 +146, start 1045.58 +147, scrollend 1046.00 +20, change 1046 at 2548ms]
+   1045.58 1046 cuts 0 changes 1 offset 0 scrolls 100 gap 201 [scrollend 1045.58 +157, start 1045.58 +158, scrollend 1046.00 +15, change 1046 at 2496ms]
+   1045.58 1046 cuts 0 changes 1 offset 0 scrolls 100 gap 214 [scrollend 1045.58 +172, start 1045.58 +173, scrollend 1046.00 +13, change 1046 at 2541ms]
+   1045.58 1046 cuts 0 changes 1 offset 0 scrolls 104 gap 214 [scrollend 1045.58 +167, start 1045.58 +167, scrollend 1046.00 +15, change 1046 at 2477ms]
+   1045.58 1046 cuts 0 changes 1 offset 0 scrolls 108 gap 194 [scrollend 1045.58 +148, start 1045.58 +149, scrollend 1046.00 +12, change 1046 at 2532ms]
+   1045.58 1046 cuts 0 changes 1 offset 0 scrolls 101 gap 209 [scrollend 1045.58 +161, start 1045.58 +161, scrollend 1046.00 +16, change 1046 at 2483ms]
+   1045.58 1046 cuts 0 changes 1 offset 0 scrolls 108 gap 218 [scrollend 1045.58 +169, start 1045.58 +169, scrollend 1046.00 +11, change 1046 at 2512ms]
+   1045.58 1046 cuts 0 changes 1 offset 0 scrolls 108 gap 215 [scrollend 1045.58 +169, start 1045.58 +169, scrollend 1046.00 +19, change 1046 at 2505ms]
+   1045.58 1046 cuts 0 changes 1 offset 0 scrolls 107 gap 207 [scrollend 1045.58 +152, start 1045.58 +152, scrollend 1046.00 +5, change 1046 at 2459ms]
+   1045.58 1046 cuts 0 changes 1 offset 0 scrolls 108 gap 195 [scrollend 1045.58 +148, start 1045.58 +148, scrollend 1046.00 +20, change 1046 at 2516ms]
+
+NEW, a swipe of 173.5px, which ends on a number | chromium | load 40.74 | Tests  5 passed | 86 skipped (91)
+   1045.00 1045 cuts 0 changes 1 offset 0 scrolls 101 gap 77 [scrollend 1045.00 +169, change 1045 at 2228ms]
+   1045.00 1045 cuts 0 changes 1 offset 0 scrolls 104 gap 81 [scrollend 1045.00 +167, change 1045 at 2229ms]
+   1045.00 1045 cuts 0 changes 1 offset 0 scrolls 103 gap 64 [scrollend 1045.00 +171, change 1045 at 2222ms]
+   1045.00 1045 cuts 0 changes 1 offset 0 scrolls 104 gap 85 [scrollend 1045.00 +164, change 1045 at 2239ms]
+   1045.00 1045 cuts 0 changes 1 offset 0 scrolls 105 gap 66 [scrollend 1045.00 +168, change 1045 at 2232ms]
+
+whole, unmutated | chromium | load 24.68 | Tests  87 passed (87)
+
+whole, unmutated | firefox | load 21.01 | Tests  1 failed | 71 passed | 13 skipped (85)
+   AssertionError: expected { value: 48, middle: '48', events: 68 } to strictly equal { value: 48, middle: '48', events: 64 }
+
+whole, unmutated | webkit | load 19.94 | Tests  69 passed | 14 skipped (83)
+
+whole, unmutated, again | firefox | load 13.74 | Tests  72 passed | 13 skipped (85)
+
+whole, unmutated, again | firefox | load 17.62 | Tests  1 failed | 71 passed | 13 skipped (85)
+   AssertionError: expected { value: 49, middle: '49', events: 65 } to strictly equal { value: 48, middle: '48', events: 64 }
+
+whole, unmutated, again | firefox | load 26.59 | Tests  72 passed | 13 skipped (85)
+
+whole, unmutated, again | firefox | load 22.56 | Tests  1 failed | 71 passed | 13 skipped (85)
+   AssertionError: expected { value: 48, middle: '48', events: 68 } to strictly equal { value: 48, middle: '48', events: 64 }
+
+NEW, early tasks, and random tasks, 8 flings each | chromium | load 52.96 | Tests  48 passed | 86 skipped (134)
+   1045.58 1046 cuts 0 changes 1 offset 0 scrolls 90 gap 309 [CASE task at touchend 300, scrollend 1045.58 +166, start 1045.58 +167, scrollend 1046.00 +16, change 1046 at 2557ms]
+   1045.58 1046 cuts 0 changes 1 offset 0 scrolls 85 gap 310 [CASE task at touchend 300, scrollend 1045.58 +143, start 1045.58 +143, scrollend 1046.00 +17, change 1046 at 2537ms]
+   1045.58 1046 cuts 0 changes 1 offset 0 scrolls 87 gap 379 [CASE task at touchend 300, scrollend 1045.58 +198, start 1045.58 +199, scrollend 1046.00 +20, change 1046 at 2572ms]
+   1045.58 1046 cuts 0 changes 1 offset 0 scrolls 90 gap 327 [CASE task at touchend 300, scrollend 1045.58 +170, start 1045.58 +170, scrollend 1046.00 +17, change 1046 at 2471ms]
+   1045.58 1046 cuts 0 changes 1 offset 0 scrolls 84 gap 328 [CASE task at touchend 300, scrollend 1045.58 +170, start 1045.58 +173, scrollend 1046.00 +19, change 1046 at 2557ms]
+   1045.58 1046 cuts 0 changes 1 offset 0 scrolls 83 gap 326 [CASE task at touchend 300, scrollend 1045.58 +186, start 1045.58 +186, scrollend 1046.00 +20, change 1046 at 2516ms]
+   1045.58 1046 cuts 0 changes 1 offset 0 scrolls 85 gap 308 [CASE task at touchend 300, scrollend 1045.58 +149, start 1045.58 +149, scrollend 1046.00 +18, change 1046 at 2511ms]
+   1045.58 1046 cuts 0 changes 1 offset 0 scrolls 80 gap 325 [CASE task at touchend 300, scrollend 1045.58 +145, start 1045.58 +145, scrollend 1046.00 +15, change 1046 at 2484ms]
+   1045.58 1046 cuts 0 changes 1 offset 0 scrolls 67 gap 708 [CASE task at touchend 700, scrollend 1045.58 +195, start 1045.58 +196, scrollend 1046.00 +15, change 1046 at 2576ms]
+   1045.58 1046 cuts 0 changes 1 offset 0 scrolls 66 gap 713 [CASE task at touchend 700, scrollend 1045.58 +134, start 1045.58 +135, scrollend 1046.00 +14, change 1046 at 2510ms]
+   1045.58 1046 cuts 0 changes 1 offset 0 scrolls 67 gap 706 [CASE task at touchend 700, scrollend 1045.58 +171, start 1045.58 +171, scrollend 1046.00 +18, change 1046 at 2493ms]
+   1045.58 1046 cuts 0 changes 1 offset 0 scrolls 64 gap 736 [CASE task at touchend 700, scrollend 1045.58 +168, start 1045.58 +168, scrollend 1046.00 +17, change 1046 at 2531ms]
+   1045.58 1046 cuts 0 changes 1 offset 0 scrolls 64 gap 706 [CASE task at touchend 700, scrollend 1045.58 +151, start 1045.58 +152, scrollend 1046.00 +17, change 1046 at 2477ms]
+   1045.58 1046 cuts 0 changes 1 offset 0 scrolls 66 gap 708 [CASE task at touchend 700, scrollend 1045.58 +156, start 1045.58 +157, scrollend 1046.00 +26, change 1046 at 2520ms]
+   1045.58 1046 cuts 0 changes 1 offset 0 scrolls 59 gap 754 [CASE task at touchend 700, scrollend 1045.58 +184, start 1045.58 +184, scrollend 1046.00 +18, change 1046 at 2525ms]
+   1045.58 1046 cuts 0 changes 1 offset 0 scrolls 69 gap 711 [CASE task at touchend 700, scrollend 1045.58 +156, start 1045.58 +156, scrollend 1046.00 +21, change 1046 at 2439ms]
+   1045.58 1046 cuts 0 changes 1 offset 0 scrolls 88 gap 306 [CASE task at 1006 300, scrollend 1045.58 +140, start 1045.58 +141, scrollend 1046.00 +14, change 1046 at 2496ms]
+   1044.62 1045 cuts 0 changes 1 offset 0 scrolls 85 gap 313 [CASE task at 1006 300, scrollend 1044.62 +177, start 1044.62 +178, scrollend 1045.00 +17, change 1045 at 2510ms]
+   1045.58 1046 cuts 0 changes 1 offset 0 scrolls 86 gap 307 [CASE task at 1006 300, scrollend 1045.58 +168, start 1045.58 +168, scrollend 1046.00 +18, change 1046 at 2534ms]
+   1045.58 1046 cuts 0 changes 1 offset 0 scrolls 90 gap 307 [CASE task at 1006 300, scrollend 1045.58 +152, start 1045.58 +152, scrollend 1046.00 +14, change 1046 at 2521ms]
+   1045.58 1046 cuts 0 changes 1 offset 0 scrolls 84 gap 346 [CASE task at 1006 300, scrollend 1045.58 +166, start 1045.58 +167, scrollend 1046.00 +19, change 1046 at 2539ms]
+   1045.58 1046 cuts 0 changes 1 offset 0 scrolls 87 gap 304 [CASE task at 1006 300, scrollend 1045.58 +151, start 1045.58 +158, scrollend 1046.00 +16, change 1046 at 2503ms]
+   1045.58 1046 cuts 0 changes 1 offset 0 scrolls 84 gap 322 [CASE task at 1006 300, scrollend 1045.58 +171, start 1045.58 +171, scrollend 1046.00 +16, change 1046 at 2526ms]
+   1045.58 1046 cuts 0 changes 1 offset 0 scrolls 88 gap 309 [CASE task at 1006 300, scrollend 1045.58 +162, start 1045.58 +162, scrollend 1046.00 +16, change 1046 at 2536ms]
+   1045.58 1046 cuts 0 changes 1 offset 0 scrolls 61 gap 716 [CASE task at 1006 700, scrollend 1045.58 +163, start 1045.58 +164, scrollend 1046.00 +23, change 1046 at 2501ms]
+   1045.58 1046 cuts 0 changes 1 offset 0 scrolls 65 gap 714 [CASE task at 1006 700, scrollend 1045.58 +151, start 1045.58 +151, scrollend 1046.00 +19, change 1046 at 2498ms]
+   1045.58 1046 cuts 0 changes 1 offset 0 scrolls 59 gap 735 [CASE task at 1006 700, scrollend 1045.58 +145, start 1045.58 +145, scrollend 1046.00 +19, change 1046 at 2511ms]
+   1045.58 1046 cuts 0 changes 1 offset 0 scrolls 62 gap 710 [CASE task at 1006 700, scrollend 1045.58 +168, start 1045.58 +168, scrollend 1046.00 +13, change 1046 at 2502ms]
+   1045.58 1046 cuts 0 changes 1 offset 0 scrolls 64 gap 714 [CASE task at 1006 700, scrollend 1045.58 +166, start 1045.58 +166, scrollend 1046.00 +15, change 1046 at 2548ms]
+   1045.58 1046 cuts 0 changes 1 offset 0 scrolls 68 gap 710 [CASE task at 1006 700, scrollend 1045.58 +180, start 1045.58 +180, scrollend 1046.00 +21, change 1046 at 2616ms]
+   1045.58 1046 cuts 0 changes 1 offset 0 scrolls 62 gap 714 [CASE task at 1006 700, scrollend 1045.58 +171, start 1045.58 +171, scrollend 1046.00 +16, change 1046 at 2485ms]
+   1045.58 1046 cuts 0 changes 1 offset 0 scrolls 66 gap 705 [CASE task at 1006 700, scrollend 1045.58 +167, start 1045.58 +167, scrollend 1046.00 +17, change 1046 at 2516ms]
+   1045.58 1046 cuts 0 changes 1 offset 0 scrolls 65 gap 711 [CASE task at 1020 700, scrollend 1045.58 +147, start 1045.58 +152, scrollend 1046.00 +17, change 1046 at 2490ms]
+   1045.58 1046 cuts 0 changes 1 offset 0 scrolls 66 gap 710 [CASE task at 1020 700, scrollend 1045.58 +184, start 1045.58 +184, scrollend 1046.00 +17, change 1046 at 2573ms]
+   1045.58 1046 cuts 0 changes 1 offset 0 scrolls 67 gap 717 [CASE task at 1020 700, scrollend 1045.58 +168, start 1045.58 +169, scrollend 1046.00 +20, change 1046 at 2488ms]
+   1045.58 1046 cuts 0 changes 1 offset 0 scrolls 62 gap 705 [CASE task at 1020 700, scrollend 1045.58 +206, start 1045.58 +206, scrollend 1046.00 +10, change 1046 at 2578ms]
+   1045.58 1046 cuts 0 changes 1 offset 0 scrolls 65 gap 718 [CASE task at 1020 700, scrollend 1045.58 +162, start 1045.58 +162, scrollend 1046.00 +14, change 1046 at 2491ms]
+   1045.58 1046 cuts 0 changes 1 offset 0 scrolls 61 gap 723 [CASE task at 1020 700, scrollend 1045.58 +149, start 1045.58 +149, scrollend 1046.00 +16, change 1046 at 2498ms]
+   1045.58 1046 cuts 0 changes 1 offset 0 scrolls 63 gap 714 [CASE task at 1020 700, scrollend 1045.58 +169, start 1045.58 +170, scrollend 1046.00 +17, change 1046 at 2645ms]
+   1045.58 1046 cuts 0 changes 1 offset 0 scrolls 68 gap 714 [CASE task at 1020 700, scrollend 1045.58 +174, start 1045.58 +174, scrollend 1046.00 +21, change 1046 at 2542ms]
+   1045.48 1045 cuts 0 changes 1 offset 0 scrolls 44 gap 375 [CASE random tasks 0, start 1045.48 +324, scrollend 1045.58 +35, scrollend 1045.00 +39, change 1045 at 3291ms]
+   1045.58 1046 cuts 0 changes 1 offset 0 scrolls 44 gap 379 [CASE random tasks 0, scrollend 1045.58 +12, start 1045.58 +12, scrollend 1046.00 +55, change 1046 at 3163ms]
+   1045.58 1046 cuts 0 changes 1 offset 0 scrolls 63 gap 380 [CASE random tasks 0, scrollend 1045.58 +8, start 1045.58 +8, scrollend 1046.00 +0, change 1046 at 3281ms]
+   1045.58 1046 cuts 0 changes 1 offset 0 scrolls 38 gap 452 [CASE random tasks 0, scrollend 1045.58 +408, start 1045.58 +409, scrollend 1046.00 +15, change 1046 at 3010ms]
+   1045.58 1046 cuts 0 changes 1 offset 0 scrolls 46 gap 378 [CASE random tasks 0, scrollend 1045.58 +0, start 1045.58 +0, scrollend 1046.00 +11, change 1046 at 2824ms]
+   1045.56 1046 cuts 0 changes 1 offset 0 scrolls 40 gap 340 [CASE random tasks 0, start 1045.56 +245, scrollend 1045.58 +0, scrollend 1046.00 +37, change 1046 at 2834ms]
+   1045.58 1046 cuts 0 changes 1 offset 0 scrolls 42 gap 384 [CASE random tasks 0, scrollend 1045.58 +0, start 1045.58 +0, scrollend 1046.00 +0, change 1046 at 3100ms]
+   1045.23 1045 cuts 0 changes 1 offset 0 scrolls 43 gap 385 [CASE random tasks 0, start 1045.23 +285, scrollend 1045.56 +0, scrollend 1045.00 +5, change 1045 at 2824ms]
+
+NEW, pauses of a process early in the fling, 6 flings each | chromium | load 47.69 | Tests  12 failed | 36 passed | 86 skipped (134)
+   1045.58 1046 cuts 0 changes 1 offset 0 scrolls 104 gap 176 [CASE gpu 50 300, gpu x1, scrollend 1045.58 +128, start 1045.58 +128, scrollend 1046.00 +13, change 1046 at 3003ms]
+   1045.58 1046 cuts 0 changes 1 offset 0 scrolls 88 gap 320 [CASE gpu 50 300, gpu x1, scrollend 1045.58 +151, start 1045.58 +152, scrollend 1046.00 +16, change 1046 at 2969ms]
+   1045.58 1046 cuts 0 changes 1 offset 0 scrolls 99 gap 211 [CASE gpu 50 300, gpu x1, scrollend 1045.58 +164, start 1045.58 +164, scrollend 1046.00 +17, change 1046 at 2960ms]
+   1045.58 1046 cuts 0 changes 1 offset 0 scrolls 104 gap 197 [CASE gpu 50 300, gpu x1, scrollend 1045.58 +148, start 1045.58 +148, scrollend 1046.00 +15, change 1046 at 2930ms]
+   1045.58 1046 cuts 0 changes 1 offset 0 scrolls 108 gap 304 [CASE gpu 50 300, gpu x1, scrollend 1045.58 +151, start 1045.58 +151, scrollend 1046.00 +18, change 1046 at 2838ms]
+   1045.58 1046 cuts 0 changes 1 offset 0 scrolls 104 gap 216 [CASE gpu 50 300, gpu x1, scrollend 1045.58 +160, start 1045.58 +160, scrollend 1046.00 +9, change 1046 at 2897ms]
+   1045.58 1046 cuts 0 changes 1 offset 0 scrolls 99 gap 318 [CASE gpu 100 300, gpu x1, scrollend 1045.58 +173, start 1045.58 +173, scrollend 1046.00 +10, change 1046 at 2998ms]
+   1045.58 1046 cuts 0 changes 1 offset 0 scrolls 100 gap 332 [CASE gpu 100 300, gpu x1, scrollend 1045.58 +171, start 1045.58 +171, scrollend 1046.00 +17, change 1046 at 2891ms]
+   1045.58 1046 cuts 0 changes 1 offset 0 scrolls 97 gap 329 [CASE gpu 100 300, gpu x1, scrollend 1045.58 +156, start 1045.58 +156, scrollend 1046.00 +12, change 1046 at 2977ms]
+   1045.58 1046 cuts 0 changes 1 offset 0 scrolls 104 gap 316 [CASE gpu 100 300, gpu x1, scrollend 1045.58 +147, start 1045.58 +147, scrollend 1046.00 +16, change 1046 at 2813ms]
+   1045.58 1046 cuts 0 changes 1 offset 0 scrolls 102 gap 330 [CASE gpu 100 300, gpu x1, scrollend 1045.58 +169, start 1045.58 +169, scrollend 1046.00 +20, change 1046 at 2933ms]
+   1045.58 1046 cuts 0 changes 1 offset 0 scrolls 105 gap 351 [CASE gpu 100 300, gpu x1, scrollend 1045.58 +143, start 1045.58 +143, scrollend 1046.00 +19, change 1046 at 2900ms]
+   1020.81 1021 cuts 0 changes 1 offset 0 scrolls 78 gap 316 [CASE gpu 250 300, start 1008.48 +206, gpu x1, scrollend 1008.00 +14, scrollend 1020.81 +164, start 1020.81 +164, scrollend 1021.00 +19, change 1021 at 2586ms]
+   1045.58 1046 cuts 0 changes 1 offset 0 scrolls 99 gap 345 [CASE gpu 250 300, gpu x1, scrollend 1045.58 +156, start 1045.58 +157, scrollend 1046.00 +0, change 1046 at 3115ms]
+   1015.48 1015 cuts 0 changes 1 offset 0 scrolls 89 gap 314 [CASE gpu 250 300, start 1013.44 +206, gpu x1, scrollend 1013.15 +0, start 1013.15 +0, scrollend 1013.13 +0, scrollend 1015.48 +153, start 1015.48 +153, scrollend 1015.00 +34, change 1015 at 2518ms]
+   1017.23 1017 cuts 0 changes 1 offset 0 scrolls 90 gap 303 [CASE gpu 250 300, start 1010.29 +201, gpu x1, scrollend 1010.44 +0, start 1010.44 +0, scrollend 1010.00 +0, scrollend 1017.23 +171, start 1017.23 +172, scrollend 1017.00 +17, change 1017 at 2612ms]
+   1015.35 1015 cuts 0 changes 1 offset 0 scrolls 91 gap 316 [CASE gpu 250 300, start 1008.04 +202, gpu x1, scrollend 1008.44 +0, start 1008.44 +0, scrollend 1008.33 +0, scrollend 1015.35 +170, start 1015.35 +170, scrollend 1015.00 +26, change 1015 at 2667ms]
+   1022.77 1023 cuts 0 changes 1 offset 0 scrolls 85 gap 276 [CASE gpu 250 300, start 1005.98 +201, gpu x1, scrollend 1006.69 +0, scrollend 1022.77 +144, start 1022.77 +144, scrollend 1023.00 +9, change 1023 at 2713ms]
+   1045.58 1046 cuts 0 changes 1 offset 0 scrolls 100 gap 720 [CASE gpu 100 700, gpu x1, scrollend 1045.58 +179, start 1045.58 +179, scrollend 1046.00 +16, change 1046 at 3297ms]
+   1045.54 1046 cuts 0 changes 2 offset 0 scrolls 67 gap 705 [CASE gpu 100 700, start 1004.04 +211, start 1004.04 +425, change 1004 at 604ms, scrollend 1005.94 +2, gpu x1, scrollend 1045.54 +162, start 1045.54 +162, scrollend 1046.00 +16, change 1046 at 2485ms]
+   1045.58 1046 cuts 0 changes 1 offset 0 scrolls 101 gap 723 [CASE gpu 100 700, gpu x1, scrollend 1045.58 +162, start 1045.58 +162, scrollend 1046.00 +20, change 1046 at 3369ms]
+   1045.58 1046 cuts 0 changes 1 offset 0 scrolls 96 gap 737 [CASE gpu 100 700, gpu x1, scrollend 1045.58 +173, start 1045.58 +173, scrollend 1046.00 +13, change 1046 at 3274ms]
+   1045.58 1046 cuts 0 changes 1 offset 0 scrolls 105 gap 730 [CASE gpu 100 700, gpu x1, scrollend 1045.58 +151, start 1045.58 +151, scrollend 1046.00 +22, change 1046 at 3297ms]
+   1045.58 1046 cuts 0 changes 1 offset 0 scrolls 107 gap 714 [CASE gpu 100 700, gpu x1, scrollend 1045.58 +143, start 1045.58 +143, scrollend 1046.00 +17, change 1046 at 3239ms]
+   1045.58 1046 cuts 0 changes 1 offset 0 scrolls 101 gap 511 [CASE browser 50 500, browser x1, scrollend 1045.58 +140, start 1045.58 +140, scrollend 1046.00 +22, change 1046 at 3137ms]
+   1045.58 1046 cuts 0 changes 1 offset 0 scrolls 98 gap 195 [CASE browser 50 500, browser x1, scrollend 1045.58 +147, start 1045.58 +147, scrollend 1046.00 +17, change 1046 at 3231ms]
+   1045.58 1046 cuts 0 changes 1 offset 0 scrolls 100 gap 502 [CASE browser 50 500, browser x1, scrollend 1045.58 +166, start 1045.58 +168, scrollend 1046.00 +16, change 1046 at 3137ms]
+   1045.58 1046 cuts 0 changes 1 offset 0 scrolls 100 gap 487 [CASE browser 50 500, browser x1, scrollend 1045.58 +175, start 1045.58 +176, scrollend 1046.00 +14, change 1046 at 3159ms]
+   1045.58 1046 cuts 0 changes 1 offset 0 scrolls 98 gap 519 [CASE browser 50 500, browser x1, scrollend 1045.58 +165, start 1045.58 +165, scrollend 1046.00 +14, change 1046 at 3091ms]
+   1045.58 1046 cuts 0 changes 1 offset 0 scrolls 97 gap 515 [CASE browser 50 500, browser x1, scrollend 1045.58 +158, start 1045.58 +158, scrollend 1046.00 +22, change 1046 at 3159ms]
+   1045.10 1045 cuts 0 changes 1 offset 0 scrolls 100 gap 544 [CASE browser 100 500, browser x1, scrollend 1045.10 +151, start 1045.10 +152, scrollend 1045.00 +16, change 1045 at 3325ms]
+   1045.58 1046 cuts 0 changes 1 offset 0 scrolls 105 gap 528 [CASE browser 100 500, browser x1, scrollend 1045.58 +149, start 1045.58 +149, scrollend 1046.00 +20, change 1046 at 3096ms]
+   1045.58 1046 cuts 0 changes 1 offset 0 scrolls 100 gap 511 [CASE browser 100 500, browser x1, scrollend 1045.58 +174, start 1045.58 +174, scrollend 1046.00 +28, change 1046 at 3133ms]
+   1045.58 1046 cuts 0 changes 1 offset 0 scrolls 97 gap 514 [CASE browser 100 500, browser x1, scrollend 1045.58 +166, start 1045.58 +167, scrollend 1046.00 +18, change 1046 at 3110ms]
+   1045.58 1046 cuts 0 changes 1 offset 0 scrolls 104 gap 534 [CASE browser 100 500, browser x1, scrollend 1045.58 +145, start 1045.58 +146, scrollend 1046.00 +16, change 1046 at 3085ms]
+   1045.58 1046 cuts 0 changes 1 offset 0 scrolls 103 gap 519 [CASE browser 100 500, browser x1, scrollend 1045.58 +167, start 1045.58 +167, scrollend 1046.00 +18, change 1046 at 3081ms]
+   1045.46 1045 cuts 0 changes 2 offset 0 scrolls 76 gap 267 [CASE browser 250 500, start 1007.12 +202, scrollend 1007.00 +25, browser x1, change 1007 at 937ms, scrollend 1045.46 +156, start 1045.46 +156, scrollend 1045.00 +16, change 1045 at 2692ms]
+   1045.92 1046 cuts 0 changes 1 offset 0 scrolls 75 gap 303 [CASE browser 250 500, start 1008.65 +201, scrollend 1009.00 +9, browser x1, scrollend 1045.92 +165, start 1045.92 +165, scrollend 1046.00 +18, change 1046 at 2606ms]
+   1045.75 1046 cuts 0 changes 2 offset 0 scrolls 81 gap 268 [CASE browser 250 500, start 1011.83 +201, scrollend 1012.00 +32, change 1012 at 841ms, browser x1, scrollend 1045.75 +157, start 1045.75 +157, scrollend 1046.00 +18, change 1046 at 2548ms]
+   1045.77 1046 cuts 0 changes 2 offset 0 scrolls 80 gap 257 [CASE browser 250 500, start 1011.81 +210, scrollend 1012.00 +17, change 1012 at 813ms, browser x1, scrollend 1045.77 +136, start 1045.77 +136, scrollend 1046.00 +18, change 1046 at 2540ms]
+   1045.21 1045 cuts 0 changes 2 offset 0 scrolls 78 gap 256 [CASE browser 250 500, start 1013.37 +202, scrollend 1013.00 +17, browser x1, change 1013 at 842ms, scrollend 1045.21 +167, start 1045.21 +168, scrollend 1045.00 +21, change 1045 at 2537ms]
+   1045.15 1045 cuts 0 changes 1 offset 0 scrolls 79 gap 266 [CASE browser 250 500, start 1010.42 +201, scrollend 1010.00 +19, browser x1, scrollend 1045.15 +162, start 1045.15 +162, scrollend 1045.00 +17, change 1045 at 2577ms]
+   1007.83 1008 cuts 0 changes 1 offset 0 scrolls 73 gap 528 [CASE renderer 250 500, renderer x3, start 1006.87 +524, scrollend 1007.08 +0, start 1007.08 +0, scrollend 1007.08 +0, scrollend 1007.83 +197, start 1007.83 +197, scrollend 1008.00 +9, change 1008 at 2609ms]
+   1045.58 1046 cuts 0 changes 1 offset 0 scrolls 80 gap 553 [CASE renderer 250 500, renderer x3, scrollend 1045.58 +151, start 1045.58 +152, scrollend 1046.00 +17, change 1046 at 2632ms]
+   1045.58 1046 cuts 0 changes 1 offset 0 scrolls 77 gap 591 [CASE renderer 250 500, renderer x3, scrollend 1045.58 +149, start 1045.58 +149, scrollend 1046.00 +20, change 1046 at 2586ms]
+   1045.58 1046 cuts 0 changes 1 offset 0 scrolls 76 gap 542 [CASE renderer 250 500, renderer x3, scrollend 1045.58 +164, start 1045.58 +164, scrollend 1046.00 +16, change 1046 at 2593ms]
+   1013.83 1014 cuts 0 changes 1 offset 0 scrolls 78 gap 510 [CASE renderer 250 500, renderer x3, start 1013.10 +510, scrollend 1013.08 +0, start 1013.08 +0, scrollend 1013.06 +15, scrollend 1013.83 +159, start 1013.83 +159, scrollend 1014.00 +33, change 1014 at 2577ms]
+   1045.58 1046 cuts 0 changes 1 offset 0 scrolls 77 gap 528 [CASE renderer 250 500, renderer x3, scrollend 1045.58 +168, start 1045.58 +168, scrollend 1046.00 +17, change 1046 at 2611ms]
+   AssertionError: expected 1020.8076923076923 to be greater than 1030
+   AssertionError: expected 1015.4807692307693 to be greater than 1030
+   AssertionError: expected 1017.2307692307693 to be greater than 1030
+   AssertionError: expected 1015.3461538461538 to be greater than 1030
+   AssertionError: expected 1022.7692307692307 to be greater than 1030
+   AssertionError: expected 2 to be 1
+   AssertionError: expected 1007.8269230769231 to be greater than 1030
+   AssertionError: expected 1013.8269230769231 to be greater than 1030
