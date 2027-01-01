@@ -1,0 +1,337 @@
+# The starts of the field's own way after a fling, with probes/fling-starts.browser.test.ts, 2026-12-31 and 2027-01-01, at 256a10a2d.
+# Playwright's headless Chromium, on 12 cores that other sessions share. "load" is the 1-minute average after the run.
+# A fling: whether the rule passes it, the number at rest, the `change` events, whether the 500ms of `whenRested` were enough to see
+# the `change`, and in brackets each start of the field's own way: the place in rows, the ms since the last `scroll`, and "scrollend"
+# when one had come since that `scroll`, else "timer" (any start without one, so a cut too).
+# The runs marked 1 list the first start alone, and the rule reads its place. The others list each start, and the rule reads the last place.
+# The mutations CUT<2, CUT<1, "one number farther" and "the browser snaps" are those of reviews/scroll-field-rows-1/checks/changes.txt.
+# "the timer isn't restarted" leaves out the `wait()` of the `scroll` listener, unless a wheel or the field's own way is at work.
+
+## The field as it is
+
+no change (1) | load 16.49 | 5 of 5 pass
+   true 1046 changes 1 wait true [1045.58 +151 scrollend]
+   true 1046 changes 1 wait true [1045.58 +150 scrollend]
+   true 1046 changes 1 wait true [1045.58 +167 scrollend]
+   true 1046 changes 1 wait true [1045.58 +168 scrollend]
+   true 1046 changes 1 wait true [1045.58 +168 scrollend]
+
+no change (1) | load 11.61 | 40 of 40 pass
+   true 1046 changes 1 wait true [1045.58 +169 scrollend]
+   true 1046 changes 1 wait true [1045.58 +167 scrollend]
+   true 1046 changes 1 wait true [1045.58 +167 scrollend]
+   true 1046 changes 1 wait true [1045.58 +167 scrollend]
+   true 1046 changes 1 wait true [1045.58 +167 scrollend]
+   true 1046 changes 1 wait true [1045.58 +170 scrollend]
+   true 1046 changes 1 wait true [1045.58 +167 scrollend]
+   true 1046 changes 1 wait true [1045.58 +168 scrollend]
+   true 1046 changes 1 wait true [1045.58 +166 scrollend]
+   true 1046 changes 1 wait true [1045.58 +166 scrollend]
+   true 1046 changes 1 wait true [1045.58 +167 scrollend]
+   true 1046 changes 1 wait true [1045.58 +151 scrollend]
+   true 1046 changes 1 wait true [1045.58 +151 scrollend]
+   true 1046 changes 1 wait true [1045.58 +167 scrollend]
+   true 1046 changes 1 wait true [1045.58 +151 scrollend]
+   true 1046 changes 1 wait true [1045.58 +167 scrollend]
+   true 1046 changes 1 wait true [1045.58 +167 scrollend]
+   true 1046 changes 1 wait true [1045.58 +167 scrollend]
+   true 1046 changes 1 wait true [1045.58 +158 scrollend]
+   true 1046 changes 1 wait true [1045.58 +140 scrollend]
+   true 1046 changes 1 wait true [1045.58 +197 scrollend]
+   true 1046 changes 1 wait true [1045.58 +171 scrollend]
+   true 1046 changes 1 wait true [1045.58 +167 scrollend]
+   true 1046 changes 1 wait true [1045.58 +167 scrollend]
+   true 1046 changes 1 wait true [1045.58 +167 scrollend]
+   true 1046 changes 1 wait true [1045.58 +184 scrollend]
+   true 1046 changes 1 wait true [1045.58 +168 scrollend]
+   true 1046 changes 1 wait true [1045.58 +167 scrollend]
+   true 1046 changes 1 wait true [1045.58 +167 scrollend]
+   true 1046 changes 1 wait true [1045.58 +167 scrollend]
+   true 1046 changes 1 wait true [1045.58 +167 scrollend]
+   true 1046 changes 1 wait true [1045.58 +167 scrollend]
+   true 1046 changes 1 wait true [1045.58 +167 scrollend]
+   true 1046 changes 1 wait true [1045.58 +167 scrollend]
+   true 1046 changes 1 wait true [1045.58 +168 scrollend]
+   true 1046 changes 1 wait true [1045.58 +167 scrollend]
+   true 1046 changes 1 wait true [1045.58 +169 scrollend]
+   true 1046 changes 1 wait true [1045.58 +168 scrollend]
+   true 1046 changes 1 wait true [1045.58 +167 scrollend]
+   true 1046 changes 1 wait true [1045.58 +169 scrollend]
+
+no change | load 67.42 | 60 of 60 pass
+   true 1046 changes 1 wait true [1045.58 +170 scrollend]
+   true 1046 changes 1 wait true [1045.58 +161 scrollend]
+   true 1046 changes 1 wait true [1045.58 +152 scrollend]
+   true 1046 changes 1 wait true [1045.58 +158 scrollend]
+   true 1046 changes 1 wait true [1045.58 +160 scrollend]
+   true 1046 changes 1 wait true [1045.58 +193 scrollend]
+   true 1046 changes 1 wait true [1045.58 +145 scrollend]
+   true 1046 changes 1 wait true [1045.58 +229 timer]
+   true 1046 changes 1 wait true [1045.58 +117 scrollend]
+   true 1046 changes 1 wait true [1045.58 +153 scrollend]
+   true 1046 changes 1 wait true [1045.58 +156 scrollend]
+   true 1046 changes 1 wait true [1045.58 +149 scrollend]
+   true 1046 changes 1 wait true [1045.58 +160 scrollend]
+   true 1046 changes 1 wait true [1045.58 +154 scrollend]
+   true 1046 changes 1 wait true [1045.58 +176 scrollend]
+   true 1046 changes 1 wait true [1045.58 +151 scrollend]
+   true 1046 changes 1 wait true [1045.58 +189 scrollend]
+   true 1046 changes 1 wait true [1045.58 +145 scrollend]
+   true 1046 changes 1 wait true [1045.58 +189 scrollend]
+   true 1046 changes 1 wait true [1045.58 +195 scrollend]
+   true 1046 changes 1 wait true [1045.58 +206 scrollend]
+   true 1046 changes 1 wait true [1045.58 +148 scrollend]
+   true 1046 changes 1 wait true [1045.58 +277 scrollend]
+   true 1046 changes 1 wait true [1045.58 +177 scrollend]
+   true 1045 changes 1 wait true [1044.62 +183 scrollend]
+   true 1046 changes 1 wait true [1045.58 +166 scrollend]
+   true 1046 changes 1 wait true [1045.58 +212 scrollend]
+   true 1046 changes 1 wait true [1045.58 +138 scrollend]
+   true 1046 changes 1 wait true [1045.58 +189 scrollend]
+   true 1046 changes 1 wait true [1045.58 +151 scrollend]
+   true 1046 changes 1 wait true [1045.58 +168 scrollend]
+   true 1046 changes 1 wait true [1045.58 +168 scrollend]
+   true 1046 changes 1 wait true [1045.58 +211 scrollend]
+   true 1046 changes 1 wait true [1045.58 +152 scrollend]
+   true 1046 changes 1 wait true [1045.58 +208 scrollend]
+   true 1046 changes 1 wait true [1045.58 +152 scrollend]
+   true 1046 changes 1 wait true [1045.58 +218 scrollend]
+   true 1046 changes 1 wait true [1045.58 +148 scrollend]
+   true 1046 changes 1 wait true [1045.58 +210 scrollend]
+   true 1046 changes 1 wait true [1045.58 +164 scrollend]
+   true 1046 changes 1 wait true [1045.58 +184 scrollend]
+   true 1046 changes 1 wait true [1045.58 +161 scrollend]
+   true 1046 changes 1 wait true [1045.58 +180 scrollend]
+   true 1046 changes 1 wait true [1045.58 +182 scrollend]
+   true 1046 changes 1 wait true [1045.58 +150 scrollend]
+   true 1046 changes 1 wait true [1045.58 +151 scrollend]
+   true 1046 changes 1 wait true [1045.58 +151 scrollend]
+   true 1046 changes 1 wait true [1045.58 +204 scrollend]
+   true 1046 changes 1 wait true [1045.58 +168 scrollend]
+   true 1046 changes 1 wait true [1045.58 +157 scrollend]
+   true 1046 changes 1 wait true [1045.58 +195 scrollend]
+   true 1046 changes 1 wait true [1045.58 +151 scrollend]
+   true 1046 changes 1 wait true [1045.58 +155 scrollend]
+   true 1046 changes 1 wait true [1045.58 +168 scrollend]
+   true 1046 changes 1 wait true [1045.58 +156 scrollend]
+   true 1046 changes 1 wait true [1045.58 +157 scrollend]
+   true 1046 changes 1 wait true [1045.58 +116 scrollend]
+   true 1046 changes 1 wait true [1045.58 +186 scrollend]
+   true 1046 changes 1 wait true [1045.58 +140 scrollend]
+   true 1046 changes 1 wait true [1045.58 +167 scrollend]
+
+TASK 200 (1) | load 14.36 | 10 of 10 pass
+   true 1046 changes 1 wait true [1045.58 +304 timer]
+   true 1046 changes 1 wait true [1045.58 +302 timer]
+   true 1046 changes 1 wait true [1045.58 +302 timer]
+   true 1046 changes 1 wait true [1045.58 +303 timer]
+   true 1046 changes 1 wait true [1045.58 +303 timer]
+   true 1046 changes 1 wait true [1045.58 +302 timer]
+   true 1046 changes 1 wait true [1045.58 +303 timer]
+   true 1046 changes 1 wait true [1045.58 +302 timer]
+   true 1046 changes 1 wait true [1045.58 +306 timer]
+   true 1046 changes 1 wait true [1045.58 +302 timer]
+
+TASK 200 | load 14.33 | 5 of 5 pass
+   true 1046 changes 1 wait true [1045.58 +304 timer]
+   true 1046 changes 1 wait true [1045.58 +302 scrollend]
+   true 1046 changes 1 wait true [1045.58 +303 timer]
+   true 1046 changes 1 wait true [1045.58 +305 timer]
+   true 1046 changes 1 wait true [1045.58 +312 timer]
+
+TASK 200, the probe as it is saved | 5 of 5 pass
+   each: true 1046 changes 1 wait true, one start at 1045.58, +307 to +346 timer
+
+TASK 100 (1) | load 11.75 | 10 of 10 pass
+   true 1046 changes 1 wait true [1045.58 +202 timer]
+   true 1046 changes 1 wait true [1045.58 +204 scrollend]
+   true 1046 changes 1 wait true [1045.58 +203 scrollend]
+   true 1046 changes 1 wait true [1045.58 +203 scrollend]
+   true 1046 changes 1 wait true [1045.58 +203 scrollend]
+   true 1046 changes 1 wait true [1045.58 +203 scrollend]
+   true 1046 changes 1 wait true [1045.58 +204 scrollend]
+   true 1046 changes 1 wait true [1045.58 +203 scrollend]
+   true 1046 changes 1 wait true [1045.58 +204 scrollend]
+   true 1046 changes 1 wait true [1045.58 +203 scrollend]
+
+EACH 250 | load 12.56 | 10 of 10 pass
+   true 1046 changes 1 wait false [1045.58 +2 scrollend]
+   true 1046 changes 1 wait false [1045.58 +1 scrollend]
+   true 1046 changes 1 wait false [1045.58 +1 scrollend]
+   true 1046 changes 1 wait false [1045.58 +3 scrollend]
+   true 1046 changes 1 wait false [1045.58 +0 scrollend]
+   true 1046 changes 1 wait false [1045.58 +2 scrollend]
+   true 1046 changes 1 wait false [1045.58 +1 scrollend]
+   true 1046 changes 1 wait false [1045.58 +4 scrollend]
+   true 1046 changes 1 wait false [1045.58 +1 scrollend]
+   true 1046 changes 1 wait false [1045.58 +1 scrollend]
+
+EACH 400 | load 10.69 | 10 of 10 pass
+   true 1046 changes 1 wait false [1045.58 +2405 scrollend]
+   true 1046 changes 1 wait false [1045.58 +2 scrollend]
+   true 1046 changes 1 wait false [1045.58 +1 scrollend]
+   true 1046 changes 1 wait false [1045.58 +2005 scrollend]
+   true 1046 changes 1 wait false [1045.58 +2 scrollend]
+   true 1046 changes 1 wait false [1045.58 +2810 scrollend]
+   true 1046 changes 1 wait false [1045.58 +3 scrollend]
+   true 1046 changes 1 wait false [1045.58 +3 scrollend]
+   true 1046 changes 1 wait false [1045.58 +1 scrollend]
+   true 1046 changes 1 wait false [1045.58 +2 scrollend]
+
+RATE 20 (1) | load 15.02 | 20 of 20 pass
+   true 1046 changes 1 wait true [1045.58 +170 scrollend]
+   true 1046 changes 1 wait true [1045.58 +187 scrollend]
+   true 1046 changes 1 wait true [1045.58 +127 scrollend]
+   true 1046 changes 1 wait true [1045.58 +144 scrollend]
+   true 1046 changes 1 wait true [1045.58 +149 scrollend]
+   true 1046 changes 1 wait true [1045.58 +87 scrollend]
+   true 1046 changes 1 wait true [1045.58 +171 scrollend]
+   true 1046 changes 1 wait true [1045.58 +163 scrollend]
+   true 1046 changes 1 wait true [1045.58 +211 scrollend]
+   true 1046 changes 1 wait true [1045.58 +230 scrollend]
+   true 1046 changes 1 wait true [1045.58 +181 scrollend]
+   true 1046 changes 1 wait true [1045.58 +206 scrollend]
+   true 1046 changes 1 wait true [1045.58 +208 scrollend]
+   true 1046 changes 1 wait true [1045.58 +170 scrollend]
+   true 1046 changes 1 wait true [1045.58 +73 scrollend]
+   true 1046 changes 1 wait true [1045.58 +147 scrollend]
+   true 1046 changes 1 wait true [1045.58 +152 scrollend]
+   true 1046 changes 1 wait true [1045.58 +155 scrollend]
+   true 1046 changes 1 wait true [1045.58 +190 scrollend]
+   true 1046 changes 1 wait true [1045.58 +159 scrollend]
+
+RATE 20 (1) | load 10.94 | 20 of 20 pass
+   true 1046 changes 1 wait true [1045.58 +171 scrollend]
+   true 1046 changes 1 wait true [1045.58 +211 scrollend]
+   true 1046 changes 1 wait true [1045.58 +210 scrollend]
+   true 1046 changes 1 wait true [1045.58 +190 scrollend]
+   true 1046 changes 1 wait true [1045.58 +193 scrollend]
+   true 1046 changes 1 wait true [1045.58 +187 scrollend]
+   true 1046 changes 1 wait true [1045.58 +364 scrollend]
+   true 1046 changes 1 wait true [1045.58 +187 scrollend]
+   true 1046 changes 1 wait true [1045.58 +161 scrollend]
+   true 1046 changes 1 wait true [1045.58 +185 scrollend]
+   true 1046 changes 1 wait true [1045.58 +194 scrollend]
+   true 1046 changes 1 wait true [1045.58 +184 scrollend]
+   true 1046 changes 1 wait true [1045.58 +147 scrollend]
+   true 1046 changes 1 wait true [1045.58 +151 scrollend]
+   true 1046 changes 1 wait true [1045.58 +187 scrollend]
+   true 1046 changes 1 wait true [1045.58 +153 scrollend]
+   true 1046 changes 1 wait true [1045.58 +207 scrollend]
+   true 1045 changes 1 wait true [1045.1 +174 scrollend]
+   true 1046 changes 1 wait true [1045.58 +182 scrollend]
+   true 1046 changes 1 wait true [1045.58 +150 scrollend]
+
+RATE 40 (1) | load 10.53 | 20 of 20 pass
+   true 1046 changes 1 wait true [1045.58 +166 scrollend]
+   true 1046 changes 1 wait true [1045.58 +219 scrollend]
+   true 1046 changes 1 wait true [1045.58 +211 scrollend]
+   true 1046 changes 1 wait true [1045.58 +136 scrollend]
+   true 1046 changes 1 wait true [1045.58 +204 scrollend]
+   true 1046 changes 1 wait true [1045.58 +183 scrollend]
+   true 1046 changes 1 wait true [1045.58 +139 scrollend]
+   true 1046 changes 1 wait true [1045.58 +158 scrollend]
+   true 1046 changes 1 wait true [1045.58 +127 scrollend]
+   true 1046 changes 1 wait true [1045.58 +145 scrollend]
+   true 1046 changes 1 wait true [1045.58 +219 scrollend]
+   true 1046 changes 1 wait true [1045.58 +205 scrollend]
+   true 1046 changes 1 wait true [1045.58 +140 scrollend]
+   true 1046 changes 1 wait true [1045.58 +255 scrollend]
+   true 1046 changes 1 wait true [1045.58 +135 scrollend]
+   true 1046 changes 1 wait true [1045.58 +221 scrollend]
+   true 1046 changes 1 wait true [1045.58 +123 scrollend]
+   true 1046 changes 1 wait true [1045.58 +229 scrollend]
+   true 1046 changes 1 wait true [1045.58 +161 scrollend]
+   true 1046 changes 1 wait true [1045.58 +199 scrollend]
+
+RATE 40, with much other load | load 67.99 | 15 of 20 pass
+   false 1023 changes 1 wait false [1023.08 +461 timer]
+   true 1046 changes 1 wait false [1045.58 +2861 scrollend, 1045.58 +4754 scrollend]
+   false 1025 changes 1 wait false [1025.06 +214 timer, 1025 +1305 timer]
+   true 1045 changes 1 wait false [1040.06 +724 timer, 1045.46 +617 timer]
+   true 1046 changes 1 wait false [1045.58 +703 scrollend]
+   true 1040 changes 1 wait false [1040.35 +718 timer, 1040 +289 scrollend]
+   true 1046 changes 1 wait false [1045.58 +1334 scrollend, 1045.58 +3244 scrollend]
+   true 1046 changes 1 wait true [1045.58 +2 scrollend]
+   true 1046 changes 1 wait true [1045.58 +214 scrollend]
+   true 1045 changes 1 wait true [1038.54 +613 timer, 1045.38 +77 scrollend, 1045.27 +822 scrollend]
+   true 1046 changes 1 wait false [1045.58 +738 scrollend, 1045.58 +1560 scrollend]
+   true 1040 changes 1 wait false [1040.35 +517 timer]
+   false 1043 changes 2 wait true [1043.46 +375 timer]
+   true 1039 changes 1 wait true [1038.65 +312 timer, 1039.04 +251 timer]
+   true 1046 changes 1 wait true [1045.58 +271 scrollend]
+   true 1032 changes 1 wait true [1032.35 +500 timer]
+   true 1046 changes 1 wait true [1045.58 +142 scrollend]
+   false 1045 changes 1 wait true [1043.88 +308 timer, 1045.35 +1711 timer, 1045.58 +1314 scrollend]
+   false 1010 changes 1 wait false [1010.04 +526 timer]
+   true 1044 changes 1 wait true [1018.42 +212 timer, 1044.23 +321 timer]
+
+FRAME 250: the known limit of RD-225, forced | load 48.40 | 9 of 10 pass
+   true 1045 changes 1 wait true [1044.94 +260 timer, 1045.46 +282 timer, 1045.12 +1 scrollend, 1045.12 +255 scrollend]
+   true 1043 changes 1 wait true [1035.58 +263 timer, 1040.79 +271 timer, 1042.15 +264 timer, 1042.71 +255 timer, 1042.81 +337 timer]
+   true 1040 changes 1 wait true [1024.6 +274 timer, 1035.33 +264 timer, 1037.92 +293 timer, 1039.42 +277 timer, 1039.92 +257 timer, 1040.02 +263 scrollend]
+   true 1045 changes 1 wait true [1040.85 +266 timer, 1043.6 +277 timer, 1045.04 +254 timer, 1045.48 +280 timer, 1045.1 +1 scrollend, 1045.1 +258 scrollend]
+   true 1045 changes 1 wait true [1043.58 +261 timer, 1044.92 +262 timer, 1045.46 +278 timer, 1045.12 +1 scrollend, 1045.12 +254 scrollend]
+   true 1035 changes 1 wait true [1035.19 +265 timer, 1035.02 +311 timer, 1035.08 +267 scrollend]
+   true 1041 changes 1 wait true [1035.17 +260 timer, 1040.56 +258 timer, 1041 +258 timer, 1041.17 +284 scrollend]
+   true 1045 changes 1 wait true [1043.69 +268 timer, 1044.92 +252 timer, 1045.04 +261 timer]
+   true 1043 changes 1 wait true [1025.27 +288 timer, 1036.1 +276 timer, 1041.29 +263 timer, 1042.6 +259 timer, 1043.04 +278 timer, 1043.12 +1 scrollend, 1043.12 +260 scrollend]
+   false 1045 changes 2 wait true [1040.4 +265 timer, 1043.5 +272 timer, 1044.94 +294 timer, 1044.5 +258 scrollend, 1044.63 +282 scrollend]
+
+FRAME 210: the same | load 50.33 | 9 of 10 pass
+   true 1045 changes 1 wait true [1045.42 +218 timer, 1045.56 +264 timer, 1045.02 +1 scrollend, 1045.02 +224 scrollend]
+   false 1042 changes 2 wait true [1032.77 +222 timer, 1038.63 +223 timer, 1040.65 +219 timer, 1041.71 +242 timer, 1041.6 +220 scrollend]
+   true 1045 changes 1 wait true [1038.69 +223 timer, 1041.92 +218 timer, 1043.85 +221 timer, 1044.94 +223 timer, 1045.4 +233 timer, 1045.15 +1 scrollend, 1045.15 +219 scrollend, 1045.02 +0 scrollend, 1045.02 +244 scrollend]
+   true 1044 changes 1 wait true [1041.92 +230 timer, 1044.04 +221 timer, 1044.48 +257 timer, 1044.15 +6 scrollend, 1044.15 +228 scrollend]
+   true 1042 changes 1 wait true [1023.71 +230 timer, 1033.4 +229 timer, 1039.02 +308 timer, 1041.48 +217 timer, 1042.29 +226 timer, 1042.58 +241 timer, 1042.08 +10 scrollend, 1042.08 +226 scrollend]
+   true 1033 changes 1 wait true [1032.81 +226 timer, 1033.1 +225 timer, 1033 +221 timer, 1033.46 +248 scrollend, 1033.13 +12 scrollend, 1033.13 +243 scrollend]
+   true 1045 changes 1 wait true [1023.58 +228 timer, 1033.35 +235 timer, 1038.98 +228 timer, 1042.27 +233 timer, 1044.13 +223 timer, 1045.08 +219 timer, 1045.46 +220 timer]
+   true 1033 changes 1 wait true [1033.35 +224 timer, 1033.1 +229 timer, 1033 +218 timer, 1033.44 +235 scrollend, 1033.13 +2 scrollend, 1033.13 +223 scrollend]
+   true 1035 changes 1 wait true [1024.46 +234 timer, 1033.83 +238 timer, 1034.12 +226 timer, 1034 +222 timer, 1034.5 +217 scrollend]
+   true 1044 changes 1 wait true [1038.69 +216 timer, 1041.92 +222 timer, 1043.94 +214 timer, 1044.4 +223 timer, 1044.15 +2 scrollend, 1044.15 +215 scrollend, 1044.02 +1 scrollend, 1044.02 +216 scrollend]
+
+WAY 180 (1) | load 62.82 | 5 of 5 pass
+   each: true 1045 changes 1 wait true, place 1045.13, +182 to +201 scrollend
+
+## The mutations
+
+property 2, the browser snaps (1) | load 9.68 | 0 of 3 pass
+   false 1008 changes 1 wait true [none]
+   false 1009 changes 1 wait true [none]
+   false 1008 changes 1 wait true [none]
+
+property 3, one number farther (1) | load 14.45 | 0 of 3 pass
+   false 1047 changes 1 wait true [1045.58 +154 scrollend]
+   false 1047 changes 1 wait true [1045.58 +167 scrollend]
+   false 1047 changes 1 wait true [1045.58 +152 scrollend]
+
+property 3, one number farther | load 42.21 | 0 of 3 pass
+   false 1047 changes 1 wait true [1045.58 +165 scrollend]
+   false 1047 changes 1 wait true [1045.58 +154 scrollend]
+   false 1047 changes 1 wait true [1045.58 +162 scrollend]
+
+property 4, CUT<2 (1) | load 11.88 | 0 of 3 pass
+   false 1042 changes 1 wait true [1030.52 +4 timer]
+   false 1041 changes 1 wait true [1031.13 +1 timer]
+   false 1040 changes 1 wait true [1031.17 +1 timer]
+
+property 4, CUT<2 | load 32.60 | 0 of 3 pass
+   false 1040 changes 1 wait true [1030.46 +4 timer, 1030.5 +3 scrollend, 1039.65 +166 scrollend]
+   false 1040 changes 1 wait true [1032.27 +1 timer, 1032.46 +6 scrollend, 1039.92 +164 scrollend]
+   false 1043 changes 1 wait true [1030.54 +6 timer, 1042.67 +184 scrollend]
+
+property 4, CUT<1 (1) | load 9.90 | 0 of 3 pass
+   false 1045 changes 1 wait true [1039.02 +2 timer]
+   false 1045 changes 1 wait true [1039.02 +1 timer]
+   false 1045 changes 1 wait true [1039.02 +1 timer]
+
+property 4, the timer isn't restarted (1) | load 16.35 | 0 of 3 pass
+   false 1030 changes 1 wait true [1020.85 +6 timer]
+   false 1030 changes 1 wait true [1020.75 +8 timer]
+   false 1032 changes 1 wait true [1021.58 +8 timer]
+
+## The earlier rows
+the row of 8af10b725, EACH 250 | load 63.35 | 0 of 5 pass
+   AssertionError: expected 22 to be +0, and expected +0 to be 1: it read the field before it rested
+the row of 99a70c674, with a swipe of 180px on the field and of 200px on the container | load 58.41 | 0 of 5 pass
+   AssertionError: expected 1045 to be 1046

@@ -8,6 +8,7 @@
  * spec pages already index.
  */
 import type { GetStaticPaths } from 'astro';
+import NeighborCards from '../../../cards/NeighborCards.astro';
 import { highlightPlayground } from '../../../code/highlight.ts';
 import BreakableCode from '../../../components/BreakableCode.astro';
 import ComponentTree from '../../../components/ComponentTree.astro';
@@ -360,16 +361,11 @@ const valueOf = (attribute: string) =>
         ))}
       </ul>
     </section>
-    <nav class="neighbors" aria-label="Components" data-pagefind-ignore>
-      <mx-link-card class="previous" href={page.previous.href}>
-        <span class="neighbor-label">Previous</span>
-        <span class="neighbor-title">{page.previous.title}</span>
-      </mx-link-card>
-      <mx-link-card class="next" href={page.next.href}>
-        <span class="neighbor-label">Next</span>
-        <span class="neighbor-title">{page.next.title}</span>
-      </mx-link-card>
-    </nav>
+    <NeighborCards
+      label="Components"
+      previous={page.previous}
+      next={page.next}
+    />
   </div>
 </Page>
 

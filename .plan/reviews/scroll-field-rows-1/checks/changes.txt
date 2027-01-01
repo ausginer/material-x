@@ -1,0 +1,143 @@
+# The changes of the feature proof at 48f6f384d, as diffs. Each was made alone, and undone after its run.
+# OLD is the row of 99a70c674 with the same change.
+
+## #1277, 2: the browser snaps
+# packages/material-x/src/scroll-field/styles/main.styles.css
+@@ -43,2 +43,3 @@
+   block-size: 100%;
++  scroll-snap-type: y mandatory;
+   overflow: hidden scroll;
+@@ -305 +306,3 @@
+ }
++
++.scroller div { scroll-snap-align: center; }
+
+## #1277, 3: one number farther
+# packages/material-x/src/scroll-field/hooks/useScrolling.ts
+@@ -531,3 +531,3 @@ export function useScrolling(
+     } else if (speed <= RUN_OUT_SPEED && distanceTo(placeAt(0)) >= 1) {
+-      travel(placeAt(0));
++      travel(placeAt(0) + 1);
+     }
+
+## CUT<2: the field ends a finger's fling while it is slower than 2px/ms (CUT<1: 1px/ms)
+# packages/material-x/src/scroll-field/hooks/useScrolling.ts
+@@ -158,2 +158,3 @@ export function useScrolling(
+   let isTouched = false;
++  let isFlung = false;
+   // Whether an `input` waits for its `change`.
+@@ -506,2 +507,8 @@ export function useScrolling(
+ 
++    if (isFlung && !turn && way < previous && speed < 2) {
++      isFlung = false;
++      travel(placeAt(0));
++      return;
++    }
++
+     // The glide slows down, or has reached its place, also with a large step
+@@ -625,2 +632,3 @@ export function useScrolling(
+     isTouched = targetTouches.length > 0;
++    isFlung = !isTouched;
+     wait();
+
+## EARLY<2: the same for each scroll that slows down, a script's too (EARLY<1: 1px/ms)
+# packages/material-x/src/scroll-field/hooks/useScrolling.ts
+@@ -506,2 +506,7 @@ export function useScrolling(
+ 
++    if (!turn && destination === null && !isTouched && way < previous && speed < 2) {
++      travel(placeAt(0));
++      return;
++    }
++
+     // The glide slows down, or has reached its place, also with a large step
+
+## #1292, 3: 150ms
+# packages/material-x/src/scroll-field/hooks/useScrolling.ts
+@@ -76,3 +76,3 @@ const REDUCED_MOTION = matchMedia('(prefers-reduced-motion: reduce)');
+  */
+-const REST_MS = 200;
++const REST_MS = 150;
+
+## #1292, 3: change at each scrollend
+# packages/material-x/src/scroll-field/hooks/useScrolling.ts
+@@ -517,2 +517,3 @@ export function useScrolling(
+   scroller.addEventListener('scrollend', () => {
++    report();
+     dropPrevented();
+
+## change twice
+# packages/material-x/src/scroll-field/hooks/useScrolling.ts
+@@ -205,2 +205,3 @@ export function useScrolling(
+       change();
++      change();
+     }
+
+## #1292, 1: the 30ms listener
+# packages/material-x/tests/scroll-field/scroll-field.browser.test.ts
+@@ -536,2 +536,6 @@ describe('The events', () => {
+       const log = recordEvents(field);
++      getScroller(field).addEventListener('scroll', () => {
++        const since = performance.now();
++        while (performance.now() - since < 30) {}
++      });
+       // How long the field had stood still at each `change`. On a busy machine,
+
+## #1292, 2: a pause of 1000ms (400: 300 in place of 900)
+# packages/material-x/tests/scroll-field/scroll-field.browser.test.ts
+@@ -554,3 +554,5 @@ describe('The events', () => {
+ 
+-      await turnWheel(field, 120, 40, 100);
++      await commands.wheel(...centreOf(field), 120, 20, 100);
++      await new Promise((r) => { setTimeout(r, 900); });
++      await turnWheel(field, 120, 20, 100);
+
+## The command that slows the page
+# packages/material-x/tests/support/input-commands.node.ts
+@@ -206,2 +206,6 @@ export const inputBrowserCommands: Readonly<
+   }),
++  cpu: defineBrowserCommand<[number]>(async (context, rate): Promise<void> => {
++    const { page } = context as unknown as Context;
++    await (await openSession(page)).send('Emulation.setCPUThrottlingRate', { rate });
++  }),
+   swipe: defineBrowserCommand<
+
+## 20 flings at a rate, set and not reset
+# packages/material-x/tests/scroll-field/scroll-field-scrolling.browser.test.ts
+@@ -432,5 +432,6 @@ describe('One element for a number', () => {
+ describe('The way of a scroll', () => {
+-  it.runIf(hasTouch)(
+-    'should go on to the nearest number from where a long fling ends',
++  it.runIf(hasTouch).each(Array.from({ length: 20 }, (_, i) => i))(
++    'should go on to the nearest number from where a long fling ends %i',
+     async () => {
++      await (commands as any).cpu(20);
+       document.body.style.paddingBlockStart = '300px';
+
+## The trace of what ends a fling, and one task of 300ms in it
+# packages/material-x/tests/scroll-field/scroll-field-scrolling.browser.test.ts
+@@ -447,2 +447,17 @@ describe('The way of a scroll', () => {
+       let end: number | undefined;
++      const trace: string[] = [];
++      let isBusy = false;
++      scroller.addEventListener('scroll', () => {
++        if (!isBusy && scroller.scrollTop > 1015 * ROW) {
++          isBusy = true;
++          setTimeout(() => {
++            const since = performance.now();
++            while (performance.now() - since < 300) {}
++          });
++        }
++      });
++      let last = performance.now(), maxGap = 0, lastWay = 0, lastTop = 0;
++      scroller.addEventListener('scroll', () => { const n = performance.now(); if (lastTop) maxGap = Math.max(maxGap, n - last); last = n; lastWay = Math.abs(scroller.scrollTop - lastTop); lastTop = scroller.scrollTop; });
++      scroller.addEventListener('scrollend', () => { trace.push(`scrollend ${(scroller.scrollTop / ROW).toFixed(2)} way ${lastWay.toFixed(0)}`); });
++      field.addEventListener('change', () => { console.log('FLING T', trace.join(', ')); });
+       vi.spyOn(scroller, 'scrollTo').mockImplementation(
+@@ -452,2 +467,3 @@ describe('The way of a scroll', () => {
+               end = scroller.scrollTop;
++              trace.push(`${(new Error('x').stack ?? '').includes('at end') ? 'timer' : 'scrollend/other'} at ${(end / ROW).toFixed(2)} gap ${(performance.now() - last).toFixed(0)} maxgap ${maxGap.toFixed(0)}`);
+             }
+@@ -463,2 +479,3 @@ describe('The way of a scroll', () => {
+       const place = (end ?? scroller.scrollTop) / ROW;
++      (globalThis as any).console.log('FLING', place.toFixed(2), field.value, countChanges(log), end === undefined ? 'no smooth' : '');
+       // Farther than the rows that are drawn at its start. A fling that the

@@ -1,6 +1,6 @@
 /**
  * The page's side of a menu that a package element opens, as the documentation
- * of `mx-menu`, `mx-assist-chip` and `mx-split-button` shows it, and the real
+ * of `mx-menu` and `mx-split-button` shows it, and the real
  * presses that the rows of each element share.
  */
 import { commands, userEvent } from 'vitest/browser';

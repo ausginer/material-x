@@ -1,0 +1,109 @@
+# The witnesses of #1277 r4, 2027-01-01, with the fling's row of 0c4d30314, in Playwright's headless Chromium without throttling,
+# on 12 cores that other sessions share. "load" is the 1-minute average after the run.
+# Each run is a copy of the row, repeated in one file with the change, which was removed after it.
+# FLING has the events of one fling in order, each with the place in rows:
+#   "start" is a call of `scrollTo`, which begins the field's own way, and "+" the ms since the last `scroll`.
+#   "change" has the field's number, and the ms since the swipe began.
+# The mutations of properties 2 and 3 and the two cuts are those of .plan/reviews/scroll-field-rows-1/checks/changes.txt.
+# In the third mutation of property 4, the `scroll` listener calls `wait()` only if `turn` is set or `destination` isn't null.
+
+## The row
+no change | load 15.99 | Tests  20 passed | 86 skipped (106)
+   FLING [scrollend 1045.58 +167, start 1045.58 +167, scrollend 1046.00 +14, change 1046 after 2473ms at 1046.000 offset 0]
+   FLING [scrollend 1045.58 +184, start 1045.58 +184, scrollend 1046.00 +17, change 1046 after 2514ms at 1046.000 offset 0]
+   FLING [scrollend 1045.58 +168, start 1045.58 +168, scrollend 1046.00 +17, change 1046 after 2416ms at 1046.000 offset 0]
+   FLING [scrollend 1045.58 +150, start 1045.58 +150, scrollend 1046.00 +16, change 1046 after 2484ms at 1046.000 offset 0]
+   FLING [scrollend 1045.58 +166, start 1045.58 +166, scrollend 1046.00 +17, change 1046 after 2482ms at 1046.000 offset 0]
+   FLING [scrollend 1045.58 +151, start 1045.58 +151, scrollend 1046.00 +17, change 1046 after 2481ms at 1046.000 offset 0]
+   FLING [scrollend 1045.58 +174, start 1045.58 +175, scrollend 1046.00 +17, change 1046 after 2485ms at 1046.000 offset 0]
+   FLING [scrollend 1045.58 +166, start 1045.58 +166, scrollend 1046.00 +17, change 1046 after 2483ms at 1046.000 offset 0]
+   FLING [scrollend 1045.58 +151, start 1045.58 +152, scrollend 1046.00 +17, change 1046 after 2479ms at 1046.000 offset 0]
+   FLING [scrollend 1045.58 +150, start 1045.58 +150, scrollend 1046.00 +17, change 1046 after 2483ms at 1046.000 offset 0]
+   FLING [scrollend 1045.58 +167, start 1045.58 +167, scrollend 1046.00 +17, change 1046 after 2483ms at 1046.000 offset 0]
+   FLING [scrollend 1045.58 +166, start 1045.58 +166, scrollend 1046.00 +14, change 1046 after 2486ms at 1046.000 offset 0]
+   FLING [scrollend 1045.58 +167, start 1045.58 +167, scrollend 1046.00 +17, change 1046 after 2476ms at 1046.000 offset 0]
+   FLING [scrollend 1045.58 +150, start 1045.58 +150, scrollend 1046.00 +19, change 1046 after 2484ms at 1046.000 offset 0]
+   FLING [scrollend 1045.58 +152, start 1045.58 +152, scrollend 1046.00 +17, change 1046 after 2487ms at 1046.000 offset 0]
+   FLING [scrollend 1045.58 +186, start 1045.58 +186, scrollend 1046.00 +20, change 1046 after 2498ms at 1046.000 offset 0]
+   FLING [scrollend 1045.58 +164, start 1045.58 +164, scrollend 1046.00 +17, change 1046 after 2484ms at 1046.000 offset 0]
+   FLING [scrollend 1045.58 +168, start 1045.58 +168, scrollend 1046.00 +18, change 1046 after 2481ms at 1046.000 offset 0]
+   FLING [scrollend 1045.58 +167, start 1045.58 +167, scrollend 1046.00 +17, change 1046 after 2411ms at 1046.000 offset 0]
+   FLING [scrollend 1045.58 +168, start 1045.58 +168, scrollend 1046.00 +17, change 1046 after 2484ms at 1046.000 offset 0]
+
+a swipe of 180px | load 18.37 | Tests  5 passed | 86 skipped (91)
+   FLING [scrollend 1045.13 +188, start 1045.13 +188, scrollend 1045.00 +18, change 1045 after 2491ms at 1045.000 offset 0]
+   FLING [start 1045.13 +201, scrollend 1045.13 +202, scrollend 1045.00 +17, change 1045 after 2467ms at 1045.000 offset 0]
+   FLING [scrollend 1045.13 +184, start 1045.13 +184, scrollend 1045.00 +17, change 1045 after 2450ms at 1045.000 offset 0]
+   FLING [scrollend 1045.13 +201, start 1045.13 +201, scrollend 1045.00 +18, change 1045 after 2450ms at 1045.000 offset 0]
+   FLING [start 1045.13 +201, scrollend 1045.13 +214, scrollend 1045.00 +19, change 1045 after 2466ms at 1045.000 offset 0]
+
+one task of 200ms, 100ms after the last scroll | load 17.36 | Tests  5 passed | 86 skipped (91)
+   FLING [start 1045.58 +305, scrollend 1045.58 +306, scrollend 1046.00 +15, change 1046 after 2610ms at 1046.000 offset 0]
+   FLING [start 1045.58 +303, scrollend 1045.58 +303, scrollend 1046.00 +17, change 1046 after 2617ms at 1046.000 offset 0]
+   FLING [scrollend 1045.58 +303, start 1045.58 +304, scrollend 1046.00 +17, change 1046 after 2616ms at 1046.000 offset 0]
+   FLING [start 1045.58 +304, scrollend 1045.58 +304, scrollend 1046.00 +18, change 1046 after 2615ms at 1046.000 offset 0]
+   FLING [start 1045.58 +305, scrollend 1045.58 +306, scrollend 1046.00 +18, change 1046 after 2616ms at 1046.000 offset 0]
+
+a task of 250ms after each scroll | load 23.26 | Tests  5 passed | 86 skipped (91)
+   FLING [scrollend 1045.58 +0, start 1045.58 +1, scrollend 1046.00 +0, change 1046 after 4072ms at 1046.000 offset 0]
+   FLING [scrollend 1045.58 +0, start 1045.58 +0, scrollend 1046.00 +0, change 1046 after 4250ms at 1046.000 offset 0]
+   FLING [scrollend 1045.58 +0, start 1045.58 +0, scrollend 1046.00 +0, change 1046 after 3761ms at 1046.000 offset 0]
+   FLING [scrollend 1045.58 +506, start 1045.58 +1760, scrollend 1046.00 +0, change 1046 after 4822ms at 1046.000 offset 0]
+   FLING [scrollend 1045.58 +2, start 1045.58 +2, scrollend 1046.00 +0, change 1046 after 4234ms at 1046.000 offset 0]
+
+a swipe of 173.5px, which ends on a number | load 35.29 | Tests  5 passed | 86 skipped (91)
+   FLING [scrollend 1045.00 +180, change 1045 after 2278ms at 1045.000 offset 0]
+   FLING [scrollend 1045.00 +167, change 1045 after 2265ms at 1045.000 offset 0]
+   FLING [scrollend 1045.00 +168, change 1045 after 2241ms at 1045.000 offset 0]
+   FLING [scrollend 1045.00 +185, change 1045 after 2251ms at 1045.000 offset 0]
+   FLING [scrollend 1045.00 +174, change 1045 after 2225ms at 1045.000 offset 0]
+
+property 2, the browser snaps | load 43.11 | Tests  3 failed | 86 skipped (89)
+   FLING [scrollend 1006.00 +31, change 1006 after 484ms at 1006.000 offset 0]
+   FLING [scrollend 1008.00 +0, change 1008 after 864ms at 1008.000 offset 0]
+   FLING [scrollend 1007.00 +9, change 1007 after 698ms at 1007.000 offset 0]
+   AssertionError: expected 1006 to be greater than 1030
+   AssertionError: expected 1008 to be greater than 1030
+   AssertionError: expected 1007 to be greater than 1030
+
+property 3, one number farther | load 41.59 | Tests  3 failed | 86 skipped (89)
+   FLING [scrollend 1045.58 +169, start 1045.58 +169, scrollend 1047.00 +17, change 1047 after 2556ms at 1047.000 offset 0]
+   FLING [scrollend 1045.58 +148, start 1045.58 +149, scrollend 1047.00 +21, change 1047 after 2556ms at 1047.000 offset 0]
+   FLING [scrollend 1045.58 +133, start 1045.58 +133, scrollend 1047.00 +22, change 1047 after 2586ms at 1047.000 offset 0]
+   AssertionError: expected 1047 to be 1046 // Object.is equality
+
+property 4, cut below 2px/ms | load 41.38 | Tests  3 failed | 86 skipped (89)
+   FLING [start 1031.19 +0, scrollend 1031.50 +0, start 1031.50 +1, scrollend 1032.37 +0, scrollend 1040.60 +152, start 1040.60 +152, scrollend 1041.00 +12, change 1041 after 2649ms at 1041.000 offset 0]
+   FLING [start 1030.50 +3, scrollend 1031.48 +19, scrollend 1042.69 +141, start 1042.69 +141, scrollend 1043.00 +33, change 1043 after 2573ms at 1043.000 offset 0]
+   FLING [start 1031.02 +7, scrollend 1031.54 +0, start 1031.54 +0, scrollend 1032.38 +0, start 1032.38 +0, scrollend 1032.31 +1, scrollend 1038.63 +165, start 1038.63 +165, scrollend 1039.00 +12, change 1039 after 2507ms at 1039.000 offset 0]
+   AssertionError: expected [ 1031.1923076923076 ] to strictly equal []
+   AssertionError: expected [ 1030.5 ] to strictly equal []
+   AssertionError: expected [ 1031.0192307692307 ] to strictly equal []
+
+property 4, cut below 1px/ms | load 41.51 | Tests  3 failed | 86 skipped (89)
+   FLING [start 1039.31 +5, scrollend 1039.21 +0, start 1039.21 +1, scrollend 1039.17 +0, scrollend 1042.12 +171, start 1042.12 +172, scrollend 1042.00 +17, change 1042 after 2540ms at 1042.000 offset 0]
+   FLING [start 1039.04 +0, scrollend 1039.27 +4, scrollend 1044.69 +120, start 1044.69 +120, scrollend 1045.00 +31, change 1045 after 2520ms at 1045.000 offset 0]
+   FLING [start 1039.23 +0, scrollend 1039.25 +0, start 1039.25 +0, scrollend 1039.21 +0, scrollend 1042.90 +169, start 1042.90 +173, scrollend 1043.00 +21, change 1043 after 2426ms at 1043.000 offset 0]
+   AssertionError: expected [ 1039.3076923076924 ] to strictly equal []
+   AssertionError: expected [ 1039.0384615384614 ] to strictly equal []
+   AssertionError: expected [ 1039.2307692307693 ] to strictly equal []
+
+property 4, a scroll doesn't start the 200ms again | load 39.05 | Tests  3 failed | 86 skipped (89)
+   FLING [start 1022.29 +6, scrollend 1023.23 +0, start 1024.38 +1, scrollend 1024.37 +0, start 1024.37 +0, scrollend 1024.27 +17, start 1026.29 +1, scrollend 1026.15 +0, start 1027.73 +1, scrollend 1028.06 +0, start 1028.60 +65, scrollend 1029.00 +17, scrollend 1029.00 +30, change 1029 after 2410ms at 1029.000 offset 0]
+   FLING [start 1022.75 +10, scrollend 1023.73 +1, start 1023.73 +1, scrollend 1024.58 +0, start 1030.29 +1, scrollend 1030.48 +18, start 1030.48 +18, scrollend 1030.15 +0, start 1030.15 +0, scrollend 1030.25 +0, start 1031.52 +20, scrollend 1032.02 +0, scrollend 1032.37 +148, start 1032.37 +244, change 1032 after 2322ms at 1032.000 offset 0, scrollend 1032.00 +0]
+   FLING [start 1022.77 +4, scrollend 1024.31 +0, start 1026.63 +7, scrollend 1027.44 +0, start 1027.44 +0, scrollend 1027.00 +0, start 1030.88 +15, scrollend 1031.31 +1, start 1032.77 +6, scrollend 1033.06 +0, start 1033.71 +34, scrollend 1034.00 +15, scrollend 1034.00 +143, change 1034 after 2322ms at 1034.000 offset 0]
+   AssertionError: expected [ 1022.2884615384615, …(4) ] to strictly equal []
+   AssertionError: expected [ 1022.75, 1030.2884615384614, …(1) ] to strictly equal []
+   AssertionError: expected [ 1022.7692307692307, …(4) ] to strictly equal []
+
+## The earlier rows
+the row of 8af10b725, a task of 250ms after each scroll | load 24.15 | Tests  5 failed | 86 skipped (91)
+   AssertionError: expected +0 to be 1 // Object.is equality
+   AssertionError: expected 22 to be +0 // Object.is equality
+the row of 8af10b725, one task of 200ms, 100ms after the last scroll | load 22.60 | Tests  5 failed | 86 skipped (91)
+   AssertionError: expected true to be false // Object.is equality
+the row of 99a70c674, a swipe of 180px on the field alone | load 18.28 | Tests  5 failed | 86 skipped (91)
+   AssertionError: expected 1045 to be 1046 // Object.is equality
+
+## The file whole, unmutated, at 0c4d30314
+load 35.08 | Tests  87 passed (87)

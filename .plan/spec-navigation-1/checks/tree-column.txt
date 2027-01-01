@@ -1,0 +1,19 @@
+probes/tree-column.ts.txt. Read 2026-12-30 in the build of `5d4b3e77d` (its last change of the site is `865257555`), served by probes/serve.ts.txt.
+
+`top`, `mid` and `end` are the tree's top and bottom and the current link's top, with the page at its top, its middle and its end.
+
+chromium spec/styles/typography 1440x900 {"linkBefore":740,"pageMoved":0,"listScrolls":false,"top":"88 851 link 740 in view","mid":"88 851 link 740 in view","end":"32 795 link 684 in view","footer":81} wheel over the list moves the page by 0
+chromium spec/components/tooltips 1440x900 {"linkBefore":1488,"pageMoved":0,"listScrolls":true,"top":"88 900 link 709 in view","mid":"88 900 link 709 in view","end":"-17 795 link 604 in view","footer":81} wheel over the list moves the page by 0
+chromium spec/components/buttons 1024x600 {"linkBefore":408,"pageMoved":0,"listScrolls":true,"top":"88 600 link 301 in view","mid":"88 600 link 301 in view","end":"-33 479 link 180 in view","footer":97} wheel over the list moves the page by 0
+chromium components/tooltips 1440x900 {"linkBefore":312,"pageMoved":0,"listScrolls":false,"top":"88 508 link 312 in view","mid":"88 508 link 312 in view","end":"88 508 link 312 in view","footer":81} wheel over the list moves the page by 427
+chromium components/tooltips 1024x500 {"linkBefore":312,"pageMoved":0,"listScrolls":true,"top":"88 500 link 304 in view","mid":"88 500 link 304 in view","end":"-33 379 link 183 in view","footer":97} wheel over the list moves the page by 0
+firefox spec/styles/typography 1440x900 {"linkBefore":740,"pageMoved":0,"listScrolls":false,"top":"88 852 link 740 in view","mid":"88 852 link 740 in view","end":"31 795 link 683 in view","footer":81} wheel over the list moves the page by 7200
+firefox spec/components/tooltips 1440x900 {"linkBefore":1488,"pageMoved":0,"listScrolls":true,"top":"88 900 link 708 in view","mid":"88 900 link 708 in view","end":"-17 795 link 603 in view","footer":81} wheel over the list moves the page by 7200
+firefox spec/components/buttons 1024x600 {"linkBefore":408,"pageMoved":0,"listScrolls":true,"top":"88 600 link 301 in view","mid":"88 600 link 301 in view","end":"-33 479 link 180 in view","footer":97} wheel over the list moves the page by 0
+firefox components/tooltips 1440x900 {"linkBefore":312,"pageMoved":0,"listScrolls":false,"top":"88 508 link 312 in view","mid":"88 508 link 312 in view","end":"88 508 link 312 in view","footer":81} wheel over the list moves the page by 429
+firefox components/tooltips 1024x500 {"linkBefore":312,"pageMoved":0,"listScrolls":true,"top":"88 500 link 304 in view","mid":"88 500 link 304 in view","end":"-33 379 link 183 in view","footer":97} wheel over the list moves the page by 598
+webkit spec/styles/typography 1440x900 {"linkBefore":740,"pageMoved":0,"listScrolls":false,"top":"88 851 link 740 in view","mid":"88 851 link 740 in view","end":"32 795 link 684 in view","footer":81} wheel over the list moves the page by 0
+webkit spec/components/tooltips 1440x900 {"linkBefore":1488,"pageMoved":0,"listScrolls":true,"top":"88 900 link 709 in view","mid":"88 900 link 709 in view","end":"-17 795 link 604 in view","footer":81} wheel over the list moves the page by 0
+webkit spec/components/buttons 1024x600 {"linkBefore":408,"pageMoved":0,"listScrolls":true,"top":"88 600 link 302 in view","mid":"88 600 link 302 in view","end":"-33 479 link 181 in view","footer":97} wheel over the list moves the page by 0
+webkit components/tooltips 1440x900 {"linkBefore":312,"pageMoved":0,"listScrolls":false,"top":"88 508 link 312 in view","mid":"88 508 link 312 in view","end":"88 508 link 312 in view","footer":81} wheel over the list moves the page by 428
+webkit components/tooltips 1024x500 {"linkBefore":312,"pageMoved":0,"listScrolls":true,"top":"88 500 link 304 in view","mid":"88 500 link 304 in view","end":"-33 379 link 183 in view","footer":97} wheel over the list moves the page by 0

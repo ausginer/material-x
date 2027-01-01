@@ -1,0 +1,61 @@
+# The merge of main into material-x/chips-expressive-1 after #1286, simulated
+# Read by the architect on 2026-12-30, in slot h, at e27d5ddb0.
+# main at dad2b8c37, repo/spec-rows-1 (#1286) at 67e7f983c, this branch at e27d5ddb0.
+# #1286 is simulated as one squash commit on main: the tree of its merge with
+# main, with main as its only parent. #1275 isn't on main yet; once it is,
+# #1286's closure gives the same tree for that merge.
+
+$ T=$(git merge-tree --write-tree origin/main origin/repo/spec-rows-1)
+885fc50a3617596029e6de65f7d96cae18c024eb   (no conflict)
+$ M=$(git commit-tree "$T" -p origin/main -m 'sim: #1286 squashed onto main')
+7a3237820c3d01f45be16e71a58e869ae13094f3
+
+## Git's own merge base (2c1e243f7)
+$ git merge-tree --write-tree --name-only "$M" HEAD
+.plan/reviews/spec-image-sizes-1/checks/recheck.txt
+.plan/reviews/spec-image-sizes-1/recheck-claude.md
+.plan/spec-image-sizes-1/spec-image-sizes-plan.md
+.plan/spec-rows-1/spec-rows-plan.md
+packages/material-x/src/chip/styles/input/main.styles.css
+packages/material-x/src/chip/styles/main.styles.css
+packages/material-x/tests/__snapshots__/traits-baseline.json
+packages/material-x/tests/chip/chip.spec.browser.test.ts
+
+CONFLICT (add/add): .plan/reviews/spec-image-sizes-1/checks/recheck.txt
+CONFLICT (add/add): .plan/reviews/spec-image-sizes-1/recheck-claude.md
+CONFLICT (add/add): .plan/spec-image-sizes-1/spec-image-sizes-plan.md
+CONFLICT (add/add): .plan/spec-rows-1/spec-rows-plan.md
+CONFLICT (content): packages/material-x/src/chip/styles/input/main.styles.css
+CONFLICT (modify/delete): packages/material-x/src/chip/styles/main.styles.css deleted in HEAD and modified in 7a3237820
+CONFLICT (content): packages/material-x/tests/__snapshots__/traits-baseline.json
+CONFLICT (content): packages/material-x/tests/chip/chip.spec.browser.test.ts
+
+## The newest commit of repo/spec-rows-1 that this branch holds as the base
+$ git merge-base HEAD origin/repo/spec-rows-1
+18f17c2d5a1abc4881d9b50146224047bb1d0f08
+$ git merge-tree --write-tree --name-only --merge-base=18f17c2d5 "$M" HEAD
+401ce5bdef42f8e92e0c43860a0c3385b3034562
+packages/material-x/tests/__snapshots__/traits-baseline.json
+
+CONFLICT (content): packages/material-x/tests/__snapshots__/traits-baseline.json
+
+## The same conflict with today's main, before #1286
+$ git merge-tree --write-tree --name-only origin/main HEAD
+CONFLICT (content): packages/material-x/tests/__snapshots__/traits-baseline.json
+$ git log --format='%h %s' 2c1e243f7..origin/main -- packages/material-x/tests/__snapshots__/traits-baseline.json
+62552e821 material-x: a menu and a FAB menu close at an item's click before the page's listeners, keepopen keeps them open, and the menu gives the focus back (#1170, #1225, #1242, #1247) (#1268)
+# main's new rows that name the removed elements:
++mx-bottom-sheet | deep mx-suggestion-chip
++mx-side-sheet | deep mx-suggestion-chip
++mx-bottom-sheet | deep mx-assist-chip
++mx-side-sheet | deep mx-assist-chip
+(each more than once)
+
+## A mechanism of the chips that main changes
+$ git log --format='%h %s' 2c1e243f7..origin/main -- packages/material-x/src/core/animations/press/press.ts
+dad2b8c37 material-x: a key that the page cancels does nothing in the select, the checkable controls and the snackbar, and holds no button pressed (#1310, #1311, #1312, #1313) (#1317)
+# It ends the press of a Space keydown that a listener cancels, in a task after the dispatch.
+$ grep -rln 'usePress' packages/material-x/src/chip
+packages/material-x/src/chip/input-chip.ts
+packages/material-x/src/chip/filter-chip.ts
+# No chip listener cancels Space: useChipActions.ts cancels Backspace, Delete and the arrows only.

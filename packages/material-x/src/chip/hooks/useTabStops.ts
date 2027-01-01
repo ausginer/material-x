@@ -2,7 +2,7 @@ import { Bool, setAttribute } from '@ydinjs/core/attribute.js';
 import { useAttributes, via } from '@ydinjs/core/controllers/useAttributes.js';
 import type { ControlledElement } from '@ydinjs/core/element.js';
 import { useChildContext } from '../../core/utils/useChildContext.ts';
-import { chipContext } from '../ChipCore.ts';
+import { chipContext } from '../chipContext.ts';
 
 /**
  * Makes one of an input chip's two buttons its tab stop while a chip set holds

@@ -17,7 +17,6 @@ import { defaultTokens } from '../default/tokens.ts';
 
 const SPECIAL_OUTLINED_TOKENS: TokenSet = {
   'label.populated.padding': '4px',
-  'outline.width.max': 'md.comp.outlined-text-field.focus.outline.width',
   'outline.transition.easing': motionEffects['expressive.fast-effects'],
   'outline.transition.duration':
     motionEffects['expressive.fast-effects.duration'],

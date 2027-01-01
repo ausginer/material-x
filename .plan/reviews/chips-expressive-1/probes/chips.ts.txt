@@ -1,0 +1,59 @@
+// Run as a browser test in packages/material-x/tests/chip/, one engine at a time, with --silent=false.
+// The output is checks/probe.txt.
+import { afterEach, it } from 'vitest';
+import { commands, userEvent } from 'vitest/browser';
+import '../../src/chip/chip-set.ts';
+import '../../src/chip/filter-chip.ts';
+import '../../src/chip/input-chip.ts';
+import { centreOf, nextFrame, nextPaint, settleAnimations, slotChanged } from '../browser.ts';
+const ua = navigator.userAgent;
+const engine = /Firefox/.test(ua) ? 'firefox' : /Chrome/.test(ua) ? 'chromium' : 'webkit';
+const say = (name: string, value: unknown) => { console.log('PROBE ' + engine + ' ' + name + ' ' + JSON.stringify(value)); };
+const mount = async (html: string) => {
+  const d = document.createElement('div'); d.style.cssText = 'padding:40px'; d.innerHTML = html; document.body.append(d);
+  await slotChanged(); await nextFrame(); return d;
+};
+afterEach(async () => { await commands.pointerRelease().catch(() => {}); document.body.replaceChildren(); });
+const run = (e: Element) => e.getAnimations().map((a) => (a as CSSTransition).transitionProperty ?? 'anim');
+it('remove-only avatar', async () => {
+  const d = await mount('<mx-input-chip removeonly removelabel="Remove">A longer label</mx-input-chip>');
+  const chip = d.firstElementChild as HTMLElement; await nextPaint();
+  const corner = () => getComputedStyle(chip).borderTopLeftRadius;
+  const out: unknown[] = [corner()];
+  const a = document.createElement('span'); a.slot = 'avatar'; chip.append(a); await slotChanged();
+  for (let i = 0; i < 4; i++) { await nextFrame(); out.push([corner(), run(chip)]); }
+  await settleAnimations(chip); out.push(corner());
+  a.remove(); await slotChanged(); for (let i = 0; i < 3; i++) { await nextFrame(); out.push([corner(), run(chip)]); }
+  await settleAnimations(chip); out.push(corner());
+  say('remove-only avatar', out);
+});
+it('ring geometry', async () => {
+  for (const dir of ['ltr', 'rtl']) {
+    const d = await mount('<div dir="' + dir + '"><mx-input-chip removelabel="Remove"><span slot="avatar"></span>Ping Qiang</mx-input-chip></div>');
+    const chip = d.querySelector('mx-input-chip')!; const root = chip.shadowRoot!;
+    const label = root.querySelector('.label')!.getBoundingClientRect(); const remove = root.querySelector<HTMLElement>('.remove')!;
+    root.querySelector<HTMLElement>('.primary')!.focus(); await userEvent.keyboard(dir === 'ltr' ? '{ArrowRight}' : '{ArrowLeft}');
+    const r = remove.getBoundingClientRect(); const s = getComputedStyle(remove); const reach = parseFloat(s.outlineWidth) + parseFloat(s.outlineOffset);
+    say('ring ' + dir, { focused: remove.matches(':focus-visible'), reach, gap: dir === 'ltr' ? r.left - label.right : label.left - r.right });
+  }
+});
+it('press on the remove button', async () => {
+  const d = await mount('<mx-input-chip removelabel="Remove">A longer label</mx-input-chip>');
+  const chip = d.firstElementChild as HTMLElement; const remove = chip.shadowRoot!.querySelector('.remove')!;
+  const level = () => getComputedStyle(chip).getPropertyValue('--_level');
+  const rest = level(); await commands.pointerMove(...centreOf(remove), 1); const hovered = level();
+  await commands.pointerPress(...centreOf(remove)); await nextFrame();
+  say('remove press', { rest, hovered, pressed: level(), corner: getComputedStyle(chip).borderTopLeftRadius });
+});
+it('zoom', async () => {
+  const d = await mount('<div style="zoom:2"><mx-filter-chip selected>Label</mx-filter-chip><mx-filter-chip>Label</mx-filter-chip></div>');
+  say('zoom', [...d.querySelectorAll('mx-filter-chip')].map((c) => { const b = c.shadowRoot!.querySelector('.host')!; return [b.getBoundingClientRect().height, getComputedStyle(b).borderTopLeftRadius, getComputedStyle(b).height]; }));
+});
+it('removeonly during a press', async () => {
+  const d = await mount('<mx-input-chip removelabel="Remove">A longer label</mx-input-chip>');
+  const chip = d.firstElementChild as HTMLElement & { removeonly: boolean };
+  const { left, top } = chip.getBoundingClientRect();
+  await commands.pointerPress(left + 16, top + 16); await settleAnimations(chip); const held = getComputedStyle(chip).borderTopLeftRadius;
+  chip.removeonly = true; await nextFrame(); await commands.pointerRelease(); await settleAnimations(chip);
+  say('removeonly during press', { held, after: getComputedStyle(chip).borderTopLeftRadius });
+});

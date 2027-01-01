@@ -12,7 +12,7 @@ import { followForwardedSlots } from '../core/utils/followForwardedSlots.ts';
 import { useChildren } from '../core/utils/useChildren.ts';
 import { useCore } from '../core/utils/useCore.ts';
 import chipSetTemplate from './chip-set.tpl.html' with { type: 'html' };
-import { chipContext } from './ChipCore.ts';
+import { chipContext } from './chipContext.ts';
 import { useBackwardKey } from './hooks/useBackwardKey.ts';
 import { useRemovedFocus } from './hooks/useRemovedFocus.ts';
 import setStyles from './styles/set/main.css.ts' with { type: 'css' };
@@ -35,7 +35,8 @@ const ChipSetConstructor: Composed<ControlledElementConstructor, []> =
  * first chip, and leaves it. The arrow keys move through the chips' actions,
  * an input chip's two buttons included, mirrored in right-to-left text, and
  * wrap. Home and End move to the first and the last chip. A disabled chip, and
- * a chip with `hidden`, are skipped.
+ * a chip with `hidden`, are skipped. A button in the set is no item of it: it
+ * is a tab stop of its own, which the arrow keys pass by.
  *
  * The set changes no chip's `selected`. When the page removes an input chip
  * that has focus, the set moves focus to the chip that took its place, or to
@@ -45,7 +46,7 @@ const ChipSetConstructor: Composed<ControlledElementConstructor, []> =
  * It lays its chips out in rows that wrap. A page that wants one row that
  * scrolls sets `flex-wrap: nowrap` and `overflow-x: auto` on the host.
  *
- * @slot - The chips.
+ * @slot - The chips: `mx-filter-chip` and `mx-input-chip`.
  */
 export default class ChipSet extends ChipSetConstructor {
   constructor() {

@@ -1,0 +1,958 @@
+Read 2027-01-01 at 550c011a0 in Chromium with probes/pairs.mts.txt, and against a build of 1d0c92426 at 100%. Grouped from its output.
+h is the container height and lh the input line height. A group is a property that a reading doesn't meet, as the probe tests it: it knows none of the contract's exceptions.
+Every height, line height and icon size of a run is combined, and each case is read with a value and without one.
+
+## Heights of 40, 42, 44, 48, 56 and 72px, line heights from 12 to 64px, icons of 18 to 64px
+
+9504 readings of 3168 cases
+
+### property 3, lead: 1592
+100 mx-text-field outlined lh 12: off -3.5 | h 40,42,44,48,56,72
+100 mx-text-field outlined lh 14: off -2.5 | h 40,42,44,48,56,72
+100 mx-text-field outlined lh 16: off -1.5 | h 40,42,44,48,56,72
+130 mx-text-field outlined lh 12: off -4.2 | h 40,42,44,48,56,72
+130 mx-text-field outlined lh 14: off -2.9 | h 40,42,44,48,56,72
+130 mx-text-field outlined lh 16: off -1.6 | h 40,42,44,48,56,72
+200 mx-text-field outlined lh 12: off -7.0 | h 40,42,44,48,56,72
+200 mx-text-field outlined lh 14: off -5.0 | h 40,42,44,48,56,72
+200 mx-text-field outlined lh 16: off -3.0 | h 40,42,44,48,56,72
+100 mx-text-field filled lh 12: off -1.5 | h 40,42,44,48,56,72
+100 mx-text-field filled lh 14: off -1.5 | h 40,42,44,48,56,72
+100 mx-text-field filled lh 16: off -1.5 | h 40,42,44,48,56,72
+130 mx-text-field filled lh 12: off -1.6 | h 40,42,44,48,56,72
+130 mx-text-field filled lh 14: off -1.6 | h 40,42,44,48,56,72
+130 mx-text-field filled lh 16: off -1.6 | h 40,42,44,48,56,72
+200 mx-text-field filled lh 12: off -3.0 | h 40,42,44,48,56,72
+200 mx-text-field filled lh 14: off -3.0 | h 40,42,44,48,56,72
+200 mx-text-field filled lh 16: off -3.0 | h 40,42,44,48,56,72
+100 mx-multiline-text-field outlined lh default: off -8.0 | h 72
+100 mx-multiline-text-field outlined lh 12: off -8.0 | h 72
+100 mx-multiline-text-field outlined lh 14: off -8.0 | h 72
+100 mx-multiline-text-field outlined lh 16: off -8.0 | h 72
+100 mx-multiline-text-field outlined lh 18: off -8.0 | h 72
+100 mx-multiline-text-field outlined lh 20: off -8.0 | h 72
+100 mx-multiline-text-field outlined lh 22: off -8.0 | h 72
+100 mx-multiline-text-field outlined lh 24: off -8.0 | h 72
+100 mx-multiline-text-field outlined lh 30: off -8.0 | h 72
+100 mx-multiline-text-field outlined lh 48: off -8.0 | h 72
+100 mx-multiline-text-field outlined lh 64: off -8.0 | h 72
+130 mx-multiline-text-field outlined lh default: off -8.0 | h 72
+130 mx-multiline-text-field outlined lh 12: off -8.0 | h 72
+130 mx-multiline-text-field outlined lh 14: off -8.0 | h 72
+130 mx-multiline-text-field outlined lh 16: off -8.0 | h 72
+130 mx-multiline-text-field outlined lh 18: off -8.0 | h 72
+130 mx-multiline-text-field outlined lh 20: off -8.0 | h 72
+130 mx-multiline-text-field outlined lh 22: off -8.0 | h 72
+130 mx-multiline-text-field outlined lh 24: off -8.0 | h 72
+130 mx-multiline-text-field outlined lh 30: off -8.0 | h 72
+130 mx-multiline-text-field outlined lh 48: off -8.0 | h 72
+130 mx-multiline-text-field outlined lh 64: off -8.0 | h 72
+200 mx-multiline-text-field outlined lh default: off -8.0 | h 72
+200 mx-multiline-text-field outlined lh 12: off -8.0 | h 72
+200 mx-multiline-text-field outlined lh 14: off -8.0 | h 72
+200 mx-multiline-text-field outlined lh 16: off -8.0 | h 72
+200 mx-multiline-text-field outlined lh 18: off -8.0 | h 72
+200 mx-multiline-text-field outlined lh 20: off -8.0 | h 72
+200 mx-multiline-text-field outlined lh 22: off -8.0 | h 72
+200 mx-multiline-text-field outlined lh 24: off -8.0 | h 72
+200 mx-multiline-text-field outlined lh 30: off -8.0 | h 72
+200 mx-multiline-text-field outlined lh 48: off -8.0 | h 72
+200 mx-multiline-text-field outlined lh 64: off -8.0 | h 72
+100 mx-multiline-text-field filled lh 12: off 1.0 | h 40,42,44,48,56
+130 mx-multiline-text-field filled lh 12: off 2.6 | h 40,42,44,48,56
+130 mx-multiline-text-field filled lh 14: off 1.3 | h 40,42,44,48,56
+200 mx-multiline-text-field filled lh 12: off 4.0 | h 40,42,44,48,56
+200 mx-multiline-text-field filled lh 14: off 2.0 | h 40,42,44,48,56
+100 mx-multiline-text-field filled lh default: off -8.0 | h 72
+100 mx-multiline-text-field filled lh 12: off -7.0 | h 72
+100 mx-multiline-text-field filled lh 14: off -7.5 | h 72
+100 mx-multiline-text-field filled lh 16: off -8.0 | h 72
+100 mx-multiline-text-field filled lh 18: off -8.0 | h 72
+100 mx-multiline-text-field filled lh 20: off -8.0 | h 72
+100 mx-multiline-text-field filled lh 22: off -8.0 | h 72
+100 mx-multiline-text-field filled lh 24: off -8.0 | h 72
+100 mx-multiline-text-field filled lh 30: off -8.0 | h 72
+100 mx-multiline-text-field filled lh 48: off -8.0 | h 72
+100 mx-multiline-text-field filled lh 64: off -8.0 | h 72
+130 mx-multiline-text-field filled lh default: off -8.0 | h 72
+130 mx-multiline-text-field filled lh 12: off -5.4 | h 72
+130 mx-multiline-text-field filled lh 14: off -6.7 | h 72
+130 mx-multiline-text-field filled lh 16: off -8.0 | h 72
+130 mx-multiline-text-field filled lh 18: off -8.0 | h 72
+130 mx-multiline-text-field filled lh 20: off -8.0 | h 72
+130 mx-multiline-text-field filled lh 22: off -8.0 | h 72
+130 mx-multiline-text-field filled lh 24: off -8.0 | h 72
+130 mx-multiline-text-field filled lh 30: off -8.0 | h 72
+130 mx-multiline-text-field filled lh 48: off -8.0 | h 72
+130 mx-multiline-text-field filled lh 64: off -8.0 | h 72
+200 mx-multiline-text-field filled lh default: off -8.0 | h 72
+200 mx-multiline-text-field filled lh 12: off -4.0 | h 72
+200 mx-multiline-text-field filled lh 14: off -6.0 | h 72
+200 mx-multiline-text-field filled lh 16: off -8.0 | h 72
+200 mx-multiline-text-field filled lh 18: off -8.0 | h 72
+200 mx-multiline-text-field filled lh 20: off -8.0 | h 72
+200 mx-multiline-text-field filled lh 22: off -8.0 | h 72
+200 mx-multiline-text-field filled lh 24: off -8.0 | h 72
+200 mx-multiline-text-field filled lh 30: off -8.0 | h 72
+200 mx-multiline-text-field filled lh 48: off -8.0 | h 72
+200 mx-multiline-text-field filled lh 64: off -8.0 | h 72
+
+### property 3, trail: 1592
+100 mx-text-field outlined lh 12: off -3.5 | h 40,42,44,48,56,72
+100 mx-text-field outlined lh 14: off -2.5 | h 40,42,44,48,56,72
+100 mx-text-field outlined lh 16: off -1.5 | h 40,42,44,48,56,72
+130 mx-text-field outlined lh 12: off -4.2 | h 40,42,44,48,56,72
+130 mx-text-field outlined lh 14: off -2.9 | h 40,42,44,48,56,72
+130 mx-text-field outlined lh 16: off -1.6 | h 40,42,44,48,56,72
+200 mx-text-field outlined lh 12: off -7.0 | h 40,42,44,48,56,72
+200 mx-text-field outlined lh 14: off -5.0 | h 40,42,44,48,56,72
+200 mx-text-field outlined lh 16: off -3.0 | h 40,42,44,48,56,72
+100 mx-text-field filled lh 12: off -1.5 | h 40,42,44,48,56,72
+100 mx-text-field filled lh 14: off -1.5 | h 40,42,44,48,56,72
+100 mx-text-field filled lh 16: off -1.5 | h 40,42,44,48,56,72
+130 mx-text-field filled lh 12: off -1.6 | h 40,42,44,48,56,72
+130 mx-text-field filled lh 14: off -1.6 | h 40,42,44,48,56,72
+130 mx-text-field filled lh 16: off -1.6 | h 40,42,44,48,56,72
+200 mx-text-field filled lh 12: off -3.0 | h 40,42,44,48,56,72
+200 mx-text-field filled lh 14: off -3.0 | h 40,42,44,48,56,72
+200 mx-text-field filled lh 16: off -3.0 | h 40,42,44,48,56,72
+100 mx-multiline-text-field outlined lh default: off -8.0 | h 72
+100 mx-multiline-text-field outlined lh 12: off -8.0 | h 72
+100 mx-multiline-text-field outlined lh 14: off -8.0 | h 72
+100 mx-multiline-text-field outlined lh 16: off -8.0 | h 72
+100 mx-multiline-text-field outlined lh 18: off -8.0 | h 72
+100 mx-multiline-text-field outlined lh 20: off -8.0 | h 72
+100 mx-multiline-text-field outlined lh 22: off -8.0 | h 72
+100 mx-multiline-text-field outlined lh 24: off -8.0 | h 72
+100 mx-multiline-text-field outlined lh 30: off -8.0 | h 72
+100 mx-multiline-text-field outlined lh 48: off -8.0 | h 72
+100 mx-multiline-text-field outlined lh 64: off -8.0 | h 72
+130 mx-multiline-text-field outlined lh default: off -8.0 | h 72
+130 mx-multiline-text-field outlined lh 12: off -8.0 | h 72
+130 mx-multiline-text-field outlined lh 14: off -8.0 | h 72
+130 mx-multiline-text-field outlined lh 16: off -8.0 | h 72
+130 mx-multiline-text-field outlined lh 18: off -8.0 | h 72
+130 mx-multiline-text-field outlined lh 20: off -8.0 | h 72
+130 mx-multiline-text-field outlined lh 22: off -8.0 | h 72
+130 mx-multiline-text-field outlined lh 24: off -8.0 | h 72
+130 mx-multiline-text-field outlined lh 30: off -8.0 | h 72
+130 mx-multiline-text-field outlined lh 48: off -8.0 | h 72
+130 mx-multiline-text-field outlined lh 64: off -8.0 | h 72
+200 mx-multiline-text-field outlined lh default: off -8.0 | h 72
+200 mx-multiline-text-field outlined lh 12: off -8.0 | h 72
+200 mx-multiline-text-field outlined lh 14: off -8.0 | h 72
+200 mx-multiline-text-field outlined lh 16: off -8.0 | h 72
+200 mx-multiline-text-field outlined lh 18: off -8.0 | h 72
+200 mx-multiline-text-field outlined lh 20: off -8.0 | h 72
+200 mx-multiline-text-field outlined lh 22: off -8.0 | h 72
+200 mx-multiline-text-field outlined lh 24: off -8.0 | h 72
+200 mx-multiline-text-field outlined lh 30: off -8.0 | h 72
+200 mx-multiline-text-field outlined lh 48: off -8.0 | h 72
+200 mx-multiline-text-field outlined lh 64: off -8.0 | h 72
+100 mx-multiline-text-field filled lh 12: off 1.0 | h 40,42,44,48,56
+130 mx-multiline-text-field filled lh 12: off 2.6 | h 40,42,44,48,56
+130 mx-multiline-text-field filled lh 14: off 1.3 | h 40,42,44,48,56
+200 mx-multiline-text-field filled lh 12: off 4.0 | h 40,42,44,48,56
+200 mx-multiline-text-field filled lh 14: off 2.0 | h 40,42,44,48,56
+100 mx-multiline-text-field filled lh default: off -8.0 | h 72
+100 mx-multiline-text-field filled lh 12: off -7.0 | h 72
+100 mx-multiline-text-field filled lh 14: off -7.5 | h 72
+100 mx-multiline-text-field filled lh 16: off -8.0 | h 72
+100 mx-multiline-text-field filled lh 18: off -8.0 | h 72
+100 mx-multiline-text-field filled lh 20: off -8.0 | h 72
+100 mx-multiline-text-field filled lh 22: off -8.0 | h 72
+100 mx-multiline-text-field filled lh 24: off -8.0 | h 72
+100 mx-multiline-text-field filled lh 30: off -8.0 | h 72
+100 mx-multiline-text-field filled lh 48: off -8.0 | h 72
+100 mx-multiline-text-field filled lh 64: off -8.0 | h 72
+130 mx-multiline-text-field filled lh default: off -8.0 | h 72
+130 mx-multiline-text-field filled lh 12: off -5.4 | h 72
+130 mx-multiline-text-field filled lh 14: off -6.7 | h 72
+130 mx-multiline-text-field filled lh 16: off -8.0 | h 72
+130 mx-multiline-text-field filled lh 18: off -8.0 | h 72
+130 mx-multiline-text-field filled lh 20: off -8.0 | h 72
+130 mx-multiline-text-field filled lh 22: off -8.0 | h 72
+130 mx-multiline-text-field filled lh 24: off -8.0 | h 72
+130 mx-multiline-text-field filled lh 30: off -8.0 | h 72
+130 mx-multiline-text-field filled lh 48: off -8.0 | h 72
+130 mx-multiline-text-field filled lh 64: off -8.0 | h 72
+200 mx-multiline-text-field filled lh default: off -8.0 | h 72
+200 mx-multiline-text-field filled lh 12: off -4.0 | h 72
+200 mx-multiline-text-field filled lh 14: off -6.0 | h 72
+200 mx-multiline-text-field filled lh 16: off -8.0 | h 72
+200 mx-multiline-text-field filled lh 18: off -8.0 | h 72
+200 mx-multiline-text-field filled lh 20: off -8.0 | h 72
+200 mx-multiline-text-field filled lh 22: off -8.0 | h 72
+200 mx-multiline-text-field filled lh 24: off -8.0 | h 72
+200 mx-multiline-text-field filled lh 30: off -8.0 | h 72
+200 mx-multiline-text-field filled lh 48: off -8.0 | h 72
+200 mx-multiline-text-field filled lh 64: off -8.0 | h 72
+
+### property 3, label at rest: 716
+100 mx-text-field outlined lh 12: off -3.5 | h 40,42,44,48,56,72
+100 mx-text-field outlined lh 14: off -2.5 | h 40,42,44,48,56,72
+100 mx-text-field outlined lh 16: off -1.5 | h 40,42,44,48,56,72
+130 mx-text-field outlined lh 12: off -4.2 | h 40,42,44,48,56,72
+130 mx-text-field outlined lh 14: off -2.9 | h 40,42,44,48,56,72
+130 mx-text-field outlined lh 16: off -1.6 | h 40,42,44,48,56,72
+200 mx-text-field outlined lh 12: off -7.0 | h 40,42,44,48,56,72
+200 mx-text-field outlined lh 14: off -5.0 | h 40,42,44,48,56,72
+200 mx-text-field outlined lh 16: off -3.0 | h 40,42,44,48,56,72
+100 mx-text-field filled lh 12: off -3.5 | h 40,42,44,48,56,72
+100 mx-text-field filled lh 14: off -2.5 | h 40,42,44,48,56,72
+100 mx-text-field filled lh 16: off -1.5 | h 40,42,44,48,56,72
+130 mx-text-field filled lh 12: off -4.2 | h 40,42,44,48,56,72
+130 mx-text-field filled lh 14: off -2.9 | h 40,42,44,48,56,72
+130 mx-text-field filled lh 16: off -1.6 | h 40,42,44,48,56,72
+200 mx-text-field filled lh 12: off -7.0 | h 40,42,44,48,56,72
+200 mx-text-field filled lh 14: off -5.0 | h 40,42,44,48,56,72
+200 mx-text-field filled lh 16: off -3.0 | h 40,42,44,48,56,72
+100 mx-multiline-text-field outlined lh default: off -8.0 | h 72
+100 mx-multiline-text-field outlined lh 12: off -8.0 | h 72
+100 mx-multiline-text-field outlined lh 14: off -8.0 | h 72
+100 mx-multiline-text-field outlined lh 16: off -8.0 | h 72
+100 mx-multiline-text-field outlined lh 18: off -8.0 | h 72
+100 mx-multiline-text-field outlined lh 20: off -8.0 | h 72
+100 mx-multiline-text-field outlined lh 22: off -8.0 | h 72
+100 mx-multiline-text-field outlined lh 24: off -8.0 | h 72
+100 mx-multiline-text-field outlined lh 30: off -8.0 | h 72
+100 mx-multiline-text-field outlined lh 48: off -8.0 | h 72
+100 mx-multiline-text-field outlined lh 64: off -8.0 | h 72
+130 mx-multiline-text-field outlined lh default: off -8.0 | h 72
+130 mx-multiline-text-field outlined lh 12: off -8.0 | h 72
+130 mx-multiline-text-field outlined lh 14: off -8.0 | h 72
+130 mx-multiline-text-field outlined lh 16: off -8.0 | h 72
+130 mx-multiline-text-field outlined lh 18: off -8.0 | h 72
+130 mx-multiline-text-field outlined lh 20: off -8.0 | h 72
+130 mx-multiline-text-field outlined lh 22: off -8.0 | h 72
+130 mx-multiline-text-field outlined lh 24: off -8.0 | h 72
+130 mx-multiline-text-field outlined lh 30: off -8.0 | h 72
+130 mx-multiline-text-field outlined lh 48: off -8.0 | h 72
+130 mx-multiline-text-field outlined lh 64: off -8.0 | h 72
+200 mx-multiline-text-field outlined lh default: off -8.0 | h 72
+200 mx-multiline-text-field outlined lh 12: off -8.0 | h 72
+200 mx-multiline-text-field outlined lh 14: off -8.0 | h 72
+200 mx-multiline-text-field outlined lh 16: off -8.0 | h 72
+200 mx-multiline-text-field outlined lh 18: off -8.0 | h 72
+200 mx-multiline-text-field outlined lh 20: off -8.0 | h 72
+200 mx-multiline-text-field outlined lh 22: off -8.0 | h 72
+200 mx-multiline-text-field outlined lh 24: off -8.0 | h 72
+200 mx-multiline-text-field outlined lh 30: off -8.0 | h 72
+200 mx-multiline-text-field outlined lh 48: off -8.0 | h 72
+200 mx-multiline-text-field outlined lh 64: off -8.0 | h 72
+100 mx-multiline-text-field filled lh 12: off -1.0 | h 40,42,44,48,56
+100 mx-multiline-text-field filled lh default: off -8.0 | h 72
+100 mx-multiline-text-field filled lh 12: off -9.0 | h 72
+100 mx-multiline-text-field filled lh 14: off -8.5 | h 72
+100 mx-multiline-text-field filled lh 16: off -8.0 | h 72
+100 mx-multiline-text-field filled lh 18: off -8.0 | h 72
+100 mx-multiline-text-field filled lh 20: off -8.0 | h 72
+100 mx-multiline-text-field filled lh 22: off -8.0 | h 72
+100 mx-multiline-text-field filled lh 24: off -8.0 | h 72
+100 mx-multiline-text-field filled lh 30: off -8.0 | h 72
+100 mx-multiline-text-field filled lh 48: off -8.0 | h 72
+100 mx-multiline-text-field filled lh 64: off -8.0 | h 72
+130 mx-multiline-text-field filled lh default: off -8.0 | h 72
+130 mx-multiline-text-field filled lh 12: off -8.0 | h 72
+130 mx-multiline-text-field filled lh 14: off -8.0 | h 72
+130 mx-multiline-text-field filled lh 16: off -8.0 | h 72
+130 mx-multiline-text-field filled lh 18: off -8.0 | h 72
+130 mx-multiline-text-field filled lh 20: off -8.0 | h 72
+130 mx-multiline-text-field filled lh 22: off -8.0 | h 72
+130 mx-multiline-text-field filled lh 24: off -8.0 | h 72
+130 mx-multiline-text-field filled lh 30: off -8.0 | h 72
+130 mx-multiline-text-field filled lh 48: off -8.0 | h 72
+130 mx-multiline-text-field filled lh 64: off -8.0 | h 72
+200 mx-multiline-text-field filled lh default: off -8.0 | h 72
+200 mx-multiline-text-field filled lh 12: off -8.0 | h 72
+200 mx-multiline-text-field filled lh 14: off -8.0 | h 72
+200 mx-multiline-text-field filled lh 16: off -8.0 | h 72
+200 mx-multiline-text-field filled lh 18: off -8.0 | h 72
+200 mx-multiline-text-field filled lh 20: off -8.0 | h 72
+200 mx-multiline-text-field filled lh 22: off -8.0 | h 72
+200 mx-multiline-text-field filled lh 24: off -8.0 | h 72
+200 mx-multiline-text-field filled lh 30: off -8.0 | h 72
+200 mx-multiline-text-field filled lh 48: off -8.0 | h 72
+200 mx-multiline-text-field filled lh 64: off -8.0 | h 72
+
+### property 1, growth: 672
+130 mx-text-field outlined lh 12: grew 5.0, its lines 3.6 | h 40,42,44,48,56,72
+130 mx-text-field outlined lh 14: grew 5.0, its lines 4.2 | h 40,42,44,48,56,72
+200 mx-text-field outlined lh 12: grew 19.0, its lines 12.0 | h 40,42,44,48,56,72
+200 mx-text-field outlined lh 14: grew 19.0, its lines 14.0 | h 40,42,44,48,56,72
+200 mx-text-field outlined lh 16: grew 19.0, its lines 16.0 | h 40,42,44,48,56,72
+130 mx-text-field filled lh 12: grew 9.8, its lines 8.4 | h 40,42,44,48,56,72
+130 mx-text-field filled lh 14: grew 9.8, its lines 9.0 | h 40,42,44,48,56,72
+200 mx-text-field filled lh 12: grew 35.0, its lines 28.0 | h 40,42,44,48,56,72
+200 mx-text-field filled lh 14: grew 35.0, its lines 30.0 | h 40,42,44,48,56,72
+200 mx-text-field filled lh 16: grew 35.0, its lines 32.0 | h 40,42,44,48,56,72
+130 mx-multiline-text-field filled lh 12: grew 6.4, its lines 8.4 | h 40,42,44,48,56,72
+130 mx-multiline-text-field filled lh 14: grew 8.0, its lines 9.0 | h 40,42,44,48,56,72
+200 mx-multiline-text-field filled lh 12: grew 26.0, its lines 28.0 | h 40,42,44,48,56,72
+200 mx-multiline-text-field filled lh 14: grew 29.0, its lines 30.0 | h 40,42,44,48,56,72
+
+### property 4, lead: 192
+100 mx-text-field filled lh 12, h 40, icon default, now 10..34: was 8..32
+100 mx-text-field filled lh 12, h 40, icon 18, now 13..31: was 11..29
+100 mx-text-field filled lh 12, h 40, icon 40, now 2..42: was 0..40
+100 mx-text-field filled lh 12, h 40, icon 64, now -10..54: was -12..52
+100 mx-text-field filled lh 14, h 40, icon default, now 9..33: was 8..32
+100 mx-text-field filled lh 14, h 40, icon 18, now 12..30: was 11..29
+100 mx-text-field filled lh 14, h 40, icon 40, now 1..41: was 0..40
+100 mx-text-field filled lh 14, h 40, icon 64, now -11..53: was -12..52
+100 mx-text-field filled lh 12, h 42, icon default, now 11..35: was 9..33
+100 mx-text-field filled lh 12, h 42, icon 18, now 14..32: was 12..30
+100 mx-text-field filled lh 12, h 42, icon 40, now 3..43: was 1..41
+100 mx-text-field filled lh 12, h 42, icon 64, now -9..55: was -11..53
+100 mx-text-field filled lh 14, h 42, icon default, now 10..34: was 9..33
+100 mx-text-field filled lh 14, h 42, icon 18, now 13..31: was 12..30
+100 mx-text-field filled lh 14, h 42, icon 40, now 2..42: was 1..41
+100 mx-text-field filled lh 14, h 42, icon 64, now -10..54: was -11..53
+100 mx-text-field filled lh 12, h 44, icon default, now 12..36: was 10..34
+100 mx-text-field filled lh 12, h 44, icon 18, now 15..33: was 13..31
+100 mx-text-field filled lh 12, h 44, icon 40, now 4..44: was 2..42
+100 mx-text-field filled lh 12, h 44, icon 64, now -8..56: was -10..54
+100 mx-text-field filled lh 14, h 44, icon default, now 11..35: was 10..34
+100 mx-text-field filled lh 14, h 44, icon 18, now 14..32: was 13..31
+100 mx-text-field filled lh 14, h 44, icon 40, now 3..43: was 2..42
+100 mx-text-field filled lh 14, h 44, icon 64, now -9..55: was -10..54
+100 mx-text-field filled lh 12, h 48, icon default, now 14..38: was 12..36
+100 mx-text-field filled lh 12, h 48, icon 18, now 17..35: was 15..33
+100 mx-text-field filled lh 12, h 48, icon 40, now 6..46: was 4..44
+100 mx-text-field filled lh 12, h 48, icon 64, now -6..58: was -8..56
+100 mx-text-field filled lh 14, h 48, icon default, now 13..37: was 12..36
+100 mx-text-field filled lh 14, h 48, icon 18, now 16..34: was 15..33
+100 mx-text-field filled lh 14, h 48, icon 40, now 5..45: was 4..44
+100 mx-text-field filled lh 14, h 48, icon 64, now -7..57: was -8..56
+100 mx-text-field filled lh 12, h 56, icon default, now 18..42: was 16..40
+100 mx-text-field filled lh 12, h 56, icon 18, now 21..39: was 19..37
+100 mx-text-field filled lh 12, h 56, icon 40, now 10..50: was 8..48
+100 mx-text-field filled lh 12, h 56, icon 64, now -2..62: was -4..60
+100 mx-text-field filled lh 14, h 56, icon default, now 17..41: was 16..40
+100 mx-text-field filled lh 14, h 56, icon 18, now 20..38: was 19..37
+100 mx-text-field filled lh 14, h 56, icon 40, now 9..49: was 8..48
+100 mx-text-field filled lh 14, h 56, icon 64, now -3..61: was -4..60
+100 mx-text-field filled lh 12, h 72, icon default, now 26..50: was 24..48
+100 mx-text-field filled lh 12, h 72, icon 18, now 29..47: was 27..45
+100 mx-text-field filled lh 12, h 72, icon 40, now 18..58: was 16..56
+100 mx-text-field filled lh 12, h 72, icon 64, now 6..70: was 4..68
+100 mx-text-field filled lh 14, h 72, icon default, now 25..49: was 24..48
+100 mx-text-field filled lh 14, h 72, icon 18, now 28..46: was 27..45
+100 mx-text-field filled lh 14, h 72, icon 40, now 17..57: was 16..56
+100 mx-text-field filled lh 14, h 72, icon 64, now 5..69: was 4..68
+100 mx-multiline-text-field filled lh 12, h 40, icon default, now 10..34: was 8..32
+100 mx-multiline-text-field filled lh 12, h 40, icon 18, now 13..31: was 11..29
+100 mx-multiline-text-field filled lh 12, h 40, icon 40, now 2..42: was 0..40
+100 mx-multiline-text-field filled lh 12, h 40, icon 64, now -10..54: was -12..52
+100 mx-multiline-text-field filled lh 14, h 40, icon default, now 9..33: was 8..32
+100 mx-multiline-text-field filled lh 14, h 40, icon 18, now 12..30: was 11..29
+100 mx-multiline-text-field filled lh 14, h 40, icon 40, now 1..41: was 0..40
+100 mx-multiline-text-field filled lh 14, h 40, icon 64, now -11..53: was -12..52
+100 mx-multiline-text-field filled lh 12, h 42, icon default, now 11..35: was 9..33
+100 mx-multiline-text-field filled lh 12, h 42, icon 18, now 14..32: was 12..30
+100 mx-multiline-text-field filled lh 12, h 42, icon 40, now 3..43: was 1..41
+100 mx-multiline-text-field filled lh 12, h 42, icon 64, now -9..55: was -11..53
+100 mx-multiline-text-field filled lh 14, h 42, icon default, now 10..34: was 9..33
+100 mx-multiline-text-field filled lh 14, h 42, icon 18, now 13..31: was 12..30
+100 mx-multiline-text-field filled lh 14, h 42, icon 40, now 2..42: was 1..41
+100 mx-multiline-text-field filled lh 14, h 42, icon 64, now -10..54: was -11..53
+100 mx-multiline-text-field filled lh 12, h 44, icon default, now 12..36: was 10..34
+100 mx-multiline-text-field filled lh 12, h 44, icon 18, now 15..33: was 13..31
+100 mx-multiline-text-field filled lh 12, h 44, icon 40, now 4..44: was 2..42
+100 mx-multiline-text-field filled lh 12, h 44, icon 64, now -8..56: was -10..54
+100 mx-multiline-text-field filled lh 14, h 44, icon default, now 11..35: was 10..34
+100 mx-multiline-text-field filled lh 14, h 44, icon 18, now 14..32: was 13..31
+100 mx-multiline-text-field filled lh 14, h 44, icon 40, now 3..43: was 2..42
+100 mx-multiline-text-field filled lh 14, h 44, icon 64, now -9..55: was -10..54
+100 mx-multiline-text-field filled lh 12, h 48, icon default, now 14..38: was 12..36
+100 mx-multiline-text-field filled lh 12, h 48, icon 18, now 17..35: was 15..33
+100 mx-multiline-text-field filled lh 12, h 48, icon 40, now 6..46: was 4..44
+100 mx-multiline-text-field filled lh 12, h 48, icon 64, now -6..58: was -8..56
+100 mx-multiline-text-field filled lh 14, h 48, icon default, now 13..37: was 12..36
+100 mx-multiline-text-field filled lh 14, h 48, icon 18, now 16..34: was 15..33
+100 mx-multiline-text-field filled lh 14, h 48, icon 40, now 5..45: was 4..44
+100 mx-multiline-text-field filled lh 14, h 48, icon 64, now -7..57: was -8..56
+100 mx-multiline-text-field filled lh 12, h 56, icon default, now 18..42: was 16..40
+100 mx-multiline-text-field filled lh 12, h 56, icon 18, now 21..39: was 19..37
+100 mx-multiline-text-field filled lh 12, h 56, icon 40, now 10..50: was 8..48
+100 mx-multiline-text-field filled lh 12, h 56, icon 64, now -2..62: was -4..60
+100 mx-multiline-text-field filled lh 14, h 56, icon default, now 17..41: was 16..40
+100 mx-multiline-text-field filled lh 14, h 56, icon 18, now 20..38: was 19..37
+100 mx-multiline-text-field filled lh 14, h 56, icon 40, now 9..49: was 8..48
+100 mx-multiline-text-field filled lh 14, h 56, icon 64, now -3..61: was -4..60
+100 mx-multiline-text-field filled lh 12, h 72, icon default, now 18..42: was 16..40
+100 mx-multiline-text-field filled lh 12, h 72, icon 18, now 21..39: was 19..37
+100 mx-multiline-text-field filled lh 12, h 72, icon 40, now 10..50: was 8..48
+100 mx-multiline-text-field filled lh 12, h 72, icon 64, now -2..62: was -4..60
+100 mx-multiline-text-field filled lh 14, h 72, icon default, now 17..41: was 16..40
+100 mx-multiline-text-field filled lh 14, h 72, icon 18, now 20..38: was 19..37
+100 mx-multiline-text-field filled lh 14, h 72, icon 40, now 9..49: was 8..48
+100 mx-multiline-text-field filled lh 14, h 72, icon 64, now -3..61: was -4..60
+
+### property 4, trail: 192
+100 mx-text-field filled lh 12, h 40, icon default, now 10..34: was 8..32
+100 mx-text-field filled lh 12, h 40, icon 18, now 13..31: was 11..29
+100 mx-text-field filled lh 12, h 40, icon 40, now 2..42: was 0..40
+100 mx-text-field filled lh 12, h 40, icon 64, now -10..54: was -12..52
+100 mx-text-field filled lh 14, h 40, icon default, now 9..33: was 8..32
+100 mx-text-field filled lh 14, h 40, icon 18, now 12..30: was 11..29
+100 mx-text-field filled lh 14, h 40, icon 40, now 1..41: was 0..40
+100 mx-text-field filled lh 14, h 40, icon 64, now -11..53: was -12..52
+100 mx-text-field filled lh 12, h 42, icon default, now 11..35: was 9..33
+100 mx-text-field filled lh 12, h 42, icon 18, now 14..32: was 12..30
+100 mx-text-field filled lh 12, h 42, icon 40, now 3..43: was 1..41
+100 mx-text-field filled lh 12, h 42, icon 64, now -9..55: was -11..53
+100 mx-text-field filled lh 14, h 42, icon default, now 10..34: was 9..33
+100 mx-text-field filled lh 14, h 42, icon 18, now 13..31: was 12..30
+100 mx-text-field filled lh 14, h 42, icon 40, now 2..42: was 1..41
+100 mx-text-field filled lh 14, h 42, icon 64, now -10..54: was -11..53
+100 mx-text-field filled lh 12, h 44, icon default, now 12..36: was 10..34
+100 mx-text-field filled lh 12, h 44, icon 18, now 15..33: was 13..31
+100 mx-text-field filled lh 12, h 44, icon 40, now 4..44: was 2..42
+100 mx-text-field filled lh 12, h 44, icon 64, now -8..56: was -10..54
+100 mx-text-field filled lh 14, h 44, icon default, now 11..35: was 10..34
+100 mx-text-field filled lh 14, h 44, icon 18, now 14..32: was 13..31
+100 mx-text-field filled lh 14, h 44, icon 40, now 3..43: was 2..42
+100 mx-text-field filled lh 14, h 44, icon 64, now -9..55: was -10..54
+100 mx-text-field filled lh 12, h 48, icon default, now 14..38: was 12..36
+100 mx-text-field filled lh 12, h 48, icon 18, now 17..35: was 15..33
+100 mx-text-field filled lh 12, h 48, icon 40, now 6..46: was 4..44
+100 mx-text-field filled lh 12, h 48, icon 64, now -6..58: was -8..56
+100 mx-text-field filled lh 14, h 48, icon default, now 13..37: was 12..36
+100 mx-text-field filled lh 14, h 48, icon 18, now 16..34: was 15..33
+100 mx-text-field filled lh 14, h 48, icon 40, now 5..45: was 4..44
+100 mx-text-field filled lh 14, h 48, icon 64, now -7..57: was -8..56
+100 mx-text-field filled lh 12, h 56, icon default, now 18..42: was 16..40
+100 mx-text-field filled lh 12, h 56, icon 18, now 21..39: was 19..37
+100 mx-text-field filled lh 12, h 56, icon 40, now 10..50: was 8..48
+100 mx-text-field filled lh 12, h 56, icon 64, now -2..62: was -4..60
+100 mx-text-field filled lh 14, h 56, icon default, now 17..41: was 16..40
+100 mx-text-field filled lh 14, h 56, icon 18, now 20..38: was 19..37
+100 mx-text-field filled lh 14, h 56, icon 40, now 9..49: was 8..48
+100 mx-text-field filled lh 14, h 56, icon 64, now -3..61: was -4..60
+100 mx-text-field filled lh 12, h 72, icon default, now 26..50: was 24..48
+100 mx-text-field filled lh 12, h 72, icon 18, now 29..47: was 27..45
+100 mx-text-field filled lh 12, h 72, icon 40, now 18..58: was 16..56
+100 mx-text-field filled lh 12, h 72, icon 64, now 6..70: was 4..68
+100 mx-text-field filled lh 14, h 72, icon default, now 25..49: was 24..48
+100 mx-text-field filled lh 14, h 72, icon 18, now 28..46: was 27..45
+100 mx-text-field filled lh 14, h 72, icon 40, now 17..57: was 16..56
+100 mx-text-field filled lh 14, h 72, icon 64, now 5..69: was 4..68
+100 mx-multiline-text-field filled lh 12, h 40, icon default, now 10..34: was 8..32
+100 mx-multiline-text-field filled lh 12, h 40, icon 18, now 13..31: was 11..29
+100 mx-multiline-text-field filled lh 12, h 40, icon 40, now 2..42: was 0..40
+100 mx-multiline-text-field filled lh 12, h 40, icon 64, now -10..54: was -12..52
+100 mx-multiline-text-field filled lh 14, h 40, icon default, now 9..33: was 8..32
+100 mx-multiline-text-field filled lh 14, h 40, icon 18, now 12..30: was 11..29
+100 mx-multiline-text-field filled lh 14, h 40, icon 40, now 1..41: was 0..40
+100 mx-multiline-text-field filled lh 14, h 40, icon 64, now -11..53: was -12..52
+100 mx-multiline-text-field filled lh 12, h 42, icon default, now 11..35: was 9..33
+100 mx-multiline-text-field filled lh 12, h 42, icon 18, now 14..32: was 12..30
+100 mx-multiline-text-field filled lh 12, h 42, icon 40, now 3..43: was 1..41
+100 mx-multiline-text-field filled lh 12, h 42, icon 64, now -9..55: was -11..53
+100 mx-multiline-text-field filled lh 14, h 42, icon default, now 10..34: was 9..33
+100 mx-multiline-text-field filled lh 14, h 42, icon 18, now 13..31: was 12..30
+100 mx-multiline-text-field filled lh 14, h 42, icon 40, now 2..42: was 1..41
+100 mx-multiline-text-field filled lh 14, h 42, icon 64, now -10..54: was -11..53
+100 mx-multiline-text-field filled lh 12, h 44, icon default, now 12..36: was 10..34
+100 mx-multiline-text-field filled lh 12, h 44, icon 18, now 15..33: was 13..31
+100 mx-multiline-text-field filled lh 12, h 44, icon 40, now 4..44: was 2..42
+100 mx-multiline-text-field filled lh 12, h 44, icon 64, now -8..56: was -10..54
+100 mx-multiline-text-field filled lh 14, h 44, icon default, now 11..35: was 10..34
+100 mx-multiline-text-field filled lh 14, h 44, icon 18, now 14..32: was 13..31
+100 mx-multiline-text-field filled lh 14, h 44, icon 40, now 3..43: was 2..42
+100 mx-multiline-text-field filled lh 14, h 44, icon 64, now -9..55: was -10..54
+100 mx-multiline-text-field filled lh 12, h 48, icon default, now 14..38: was 12..36
+100 mx-multiline-text-field filled lh 12, h 48, icon 18, now 17..35: was 15..33
+100 mx-multiline-text-field filled lh 12, h 48, icon 40, now 6..46: was 4..44
+100 mx-multiline-text-field filled lh 12, h 48, icon 64, now -6..58: was -8..56
+100 mx-multiline-text-field filled lh 14, h 48, icon default, now 13..37: was 12..36
+100 mx-multiline-text-field filled lh 14, h 48, icon 18, now 16..34: was 15..33
+100 mx-multiline-text-field filled lh 14, h 48, icon 40, now 5..45: was 4..44
+100 mx-multiline-text-field filled lh 14, h 48, icon 64, now -7..57: was -8..56
+100 mx-multiline-text-field filled lh 12, h 56, icon default, now 18..42: was 16..40
+100 mx-multiline-text-field filled lh 12, h 56, icon 18, now 21..39: was 19..37
+100 mx-multiline-text-field filled lh 12, h 56, icon 40, now 10..50: was 8..48
+100 mx-multiline-text-field filled lh 12, h 56, icon 64, now -2..62: was -4..60
+100 mx-multiline-text-field filled lh 14, h 56, icon default, now 17..41: was 16..40
+100 mx-multiline-text-field filled lh 14, h 56, icon 18, now 20..38: was 19..37
+100 mx-multiline-text-field filled lh 14, h 56, icon 40, now 9..49: was 8..48
+100 mx-multiline-text-field filled lh 14, h 56, icon 64, now -3..61: was -4..60
+100 mx-multiline-text-field filled lh 12, h 72, icon default, now 18..42: was 16..40
+100 mx-multiline-text-field filled lh 12, h 72, icon 18, now 21..39: was 19..37
+100 mx-multiline-text-field filled lh 12, h 72, icon 40, now 10..50: was 8..48
+100 mx-multiline-text-field filled lh 12, h 72, icon 64, now -2..62: was -4..60
+100 mx-multiline-text-field filled lh 14, h 72, icon default, now 17..41: was 16..40
+100 mx-multiline-text-field filled lh 14, h 72, icon 18, now 20..38: was 19..37
+100 mx-multiline-text-field filled lh 14, h 72, icon 40, now 9..49: was 8..48
+100 mx-multiline-text-field filled lh 14, h 72, icon 64, now -3..61: was -4..60
+
+### property 4, host: 96
+100 mx-multiline-text-field filled lh 12, h 40, icon default, now 0..42: was 0..40
+100 mx-multiline-text-field filled lh 12, h 40, icon 18, now 0..42: was 0..40
+100 mx-multiline-text-field filled lh 12, h 40, icon 40, now 0..42: was 0..40
+100 mx-multiline-text-field filled lh 12, h 40, icon 64, now 0..42: was 0..40
+100 mx-multiline-text-field filled lh 14, h 40, icon default, now 0..41: was 0..40
+100 mx-multiline-text-field filled lh 14, h 40, icon 18, now 0..41: was 0..40
+100 mx-multiline-text-field filled lh 14, h 40, icon 40, now 0..41: was 0..40
+100 mx-multiline-text-field filled lh 14, h 40, icon 64, now 0..41: was 0..40
+100 mx-multiline-text-field filled lh 12, h 42, icon default, now 0..44: was 0..42
+100 mx-multiline-text-field filled lh 12, h 42, icon 18, now 0..44: was 0..42
+100 mx-multiline-text-field filled lh 12, h 42, icon 40, now 0..44: was 0..42
+100 mx-multiline-text-field filled lh 12, h 42, icon 64, now 0..44: was 0..42
+100 mx-multiline-text-field filled lh 14, h 42, icon default, now 0..43: was 0..42
+100 mx-multiline-text-field filled lh 14, h 42, icon 18, now 0..43: was 0..42
+100 mx-multiline-text-field filled lh 14, h 42, icon 40, now 0..43: was 0..42
+100 mx-multiline-text-field filled lh 14, h 42, icon 64, now 0..43: was 0..42
+100 mx-multiline-text-field filled lh 12, h 44, icon default, now 0..46: was 0..44
+100 mx-multiline-text-field filled lh 12, h 44, icon 18, now 0..46: was 0..44
+100 mx-multiline-text-field filled lh 12, h 44, icon 40, now 0..46: was 0..44
+100 mx-multiline-text-field filled lh 12, h 44, icon 64, now 0..46: was 0..44
+100 mx-multiline-text-field filled lh 14, h 44, icon default, now 0..45: was 0..44
+100 mx-multiline-text-field filled lh 14, h 44, icon 18, now 0..45: was 0..44
+100 mx-multiline-text-field filled lh 14, h 44, icon 40, now 0..45: was 0..44
+100 mx-multiline-text-field filled lh 14, h 44, icon 64, now 0..45: was 0..44
+100 mx-multiline-text-field filled lh 12, h 48, icon default, now 0..50: was 0..48
+100 mx-multiline-text-field filled lh 12, h 48, icon 18, now 0..50: was 0..48
+100 mx-multiline-text-field filled lh 12, h 48, icon 40, now 0..50: was 0..48
+100 mx-multiline-text-field filled lh 12, h 48, icon 64, now 0..50: was 0..48
+100 mx-multiline-text-field filled lh 14, h 48, icon default, now 0..49: was 0..48
+100 mx-multiline-text-field filled lh 14, h 48, icon 18, now 0..49: was 0..48
+100 mx-multiline-text-field filled lh 14, h 48, icon 40, now 0..49: was 0..48
+100 mx-multiline-text-field filled lh 14, h 48, icon 64, now 0..49: was 0..48
+100 mx-multiline-text-field filled lh 12, h 56, icon default, now 0..58: was 0..56
+100 mx-multiline-text-field filled lh 12, h 56, icon 18, now 0..58: was 0..56
+100 mx-multiline-text-field filled lh 12, h 56, icon 40, now 0..58: was 0..56
+100 mx-multiline-text-field filled lh 12, h 56, icon 64, now 0..58: was 0..56
+100 mx-multiline-text-field filled lh 14, h 56, icon default, now 0..57: was 0..56
+100 mx-multiline-text-field filled lh 14, h 56, icon 18, now 0..57: was 0..56
+100 mx-multiline-text-field filled lh 14, h 56, icon 40, now 0..57: was 0..56
+100 mx-multiline-text-field filled lh 14, h 56, icon 64, now 0..57: was 0..56
+100 mx-multiline-text-field filled lh 12, h 72, icon default, now 0..74: was 0..72
+100 mx-multiline-text-field filled lh 12, h 72, icon 18, now 0..74: was 0..72
+100 mx-multiline-text-field filled lh 12, h 72, icon 40, now 0..74: was 0..72
+100 mx-multiline-text-field filled lh 12, h 72, icon 64, now 0..74: was 0..72
+100 mx-multiline-text-field filled lh 14, h 72, icon default, now 0..73: was 0..72
+100 mx-multiline-text-field filled lh 14, h 72, icon 18, now 0..73: was 0..72
+100 mx-multiline-text-field filled lh 14, h 72, icon 40, now 0..73: was 0..72
+100 mx-multiline-text-field filled lh 14, h 72, icon 64, now 0..73: was 0..72
+
+### property 4, box: 96
+100 mx-multiline-text-field filled lh 12, h 40, icon default, now 0..42: was 0..40
+100 mx-multiline-text-field filled lh 12, h 40, icon 18, now 0..42: was 0..40
+100 mx-multiline-text-field filled lh 12, h 40, icon 40, now 0..42: was 0..40
+100 mx-multiline-text-field filled lh 12, h 40, icon 64, now 0..42: was 0..40
+100 mx-multiline-text-field filled lh 14, h 40, icon default, now 0..41: was 0..40
+100 mx-multiline-text-field filled lh 14, h 40, icon 18, now 0..41: was 0..40
+100 mx-multiline-text-field filled lh 14, h 40, icon 40, now 0..41: was 0..40
+100 mx-multiline-text-field filled lh 14, h 40, icon 64, now 0..41: was 0..40
+100 mx-multiline-text-field filled lh 12, h 42, icon default, now 0..44: was 0..42
+100 mx-multiline-text-field filled lh 12, h 42, icon 18, now 0..44: was 0..42
+100 mx-multiline-text-field filled lh 12, h 42, icon 40, now 0..44: was 0..42
+100 mx-multiline-text-field filled lh 12, h 42, icon 64, now 0..44: was 0..42
+100 mx-multiline-text-field filled lh 14, h 42, icon default, now 0..43: was 0..42
+100 mx-multiline-text-field filled lh 14, h 42, icon 18, now 0..43: was 0..42
+100 mx-multiline-text-field filled lh 14, h 42, icon 40, now 0..43: was 0..42
+100 mx-multiline-text-field filled lh 14, h 42, icon 64, now 0..43: was 0..42
+100 mx-multiline-text-field filled lh 12, h 44, icon default, now 0..46: was 0..44
+100 mx-multiline-text-field filled lh 12, h 44, icon 18, now 0..46: was 0..44
+100 mx-multiline-text-field filled lh 12, h 44, icon 40, now 0..46: was 0..44
+100 mx-multiline-text-field filled lh 12, h 44, icon 64, now 0..46: was 0..44
+100 mx-multiline-text-field filled lh 14, h 44, icon default, now 0..45: was 0..44
+100 mx-multiline-text-field filled lh 14, h 44, icon 18, now 0..45: was 0..44
+100 mx-multiline-text-field filled lh 14, h 44, icon 40, now 0..45: was 0..44
+100 mx-multiline-text-field filled lh 14, h 44, icon 64, now 0..45: was 0..44
+100 mx-multiline-text-field filled lh 12, h 48, icon default, now 0..50: was 0..48
+100 mx-multiline-text-field filled lh 12, h 48, icon 18, now 0..50: was 0..48
+100 mx-multiline-text-field filled lh 12, h 48, icon 40, now 0..50: was 0..48
+100 mx-multiline-text-field filled lh 12, h 48, icon 64, now 0..50: was 0..48
+100 mx-multiline-text-field filled lh 14, h 48, icon default, now 0..49: was 0..48
+100 mx-multiline-text-field filled lh 14, h 48, icon 18, now 0..49: was 0..48
+100 mx-multiline-text-field filled lh 14, h 48, icon 40, now 0..49: was 0..48
+100 mx-multiline-text-field filled lh 14, h 48, icon 64, now 0..49: was 0..48
+100 mx-multiline-text-field filled lh 12, h 56, icon default, now 0..58: was 0..56
+100 mx-multiline-text-field filled lh 12, h 56, icon 18, now 0..58: was 0..56
+100 mx-multiline-text-field filled lh 12, h 56, icon 40, now 0..58: was 0..56
+100 mx-multiline-text-field filled lh 12, h 56, icon 64, now 0..58: was 0..56
+100 mx-multiline-text-field filled lh 14, h 56, icon default, now 0..57: was 0..56
+100 mx-multiline-text-field filled lh 14, h 56, icon 18, now 0..57: was 0..56
+100 mx-multiline-text-field filled lh 14, h 56, icon 40, now 0..57: was 0..56
+100 mx-multiline-text-field filled lh 14, h 56, icon 64, now 0..57: was 0..56
+100 mx-multiline-text-field filled lh 12, h 72, icon default, now 0..74: was 0..72
+100 mx-multiline-text-field filled lh 12, h 72, icon 18, now 0..74: was 0..72
+100 mx-multiline-text-field filled lh 12, h 72, icon 40, now 0..74: was 0..72
+100 mx-multiline-text-field filled lh 12, h 72, icon 64, now 0..74: was 0..72
+100 mx-multiline-text-field filled lh 14, h 72, icon default, now 0..73: was 0..72
+100 mx-multiline-text-field filled lh 14, h 72, icon 18, now 0..73: was 0..72
+100 mx-multiline-text-field filled lh 14, h 72, icon 40, now 0..73: was 0..72
+100 mx-multiline-text-field filled lh 14, h 72, icon 64, now 0..73: was 0..72
+
+### property 4, value: 96
+100 mx-multiline-text-field filled lh 12, h 40, icon default, now 22..36: was 22..34
+100 mx-multiline-text-field filled lh 12, h 40, icon 18, now 22..36: was 22..34
+100 mx-multiline-text-field filled lh 12, h 40, icon 40, now 22..36: was 22..34
+100 mx-multiline-text-field filled lh 12, h 40, icon 64, now 22..36: was 22..34
+100 mx-multiline-text-field filled lh 14, h 40, icon default, now 21..36: was 21..35
+100 mx-multiline-text-field filled lh 14, h 40, icon 18, now 21..36: was 21..35
+100 mx-multiline-text-field filled lh 14, h 40, icon 40, now 21..36: was 21..35
+100 mx-multiline-text-field filled lh 14, h 40, icon 64, now 21..36: was 21..35
+100 mx-multiline-text-field filled lh 12, h 42, icon default, now 23..37: was 23..35
+100 mx-multiline-text-field filled lh 12, h 42, icon 18, now 23..37: was 23..35
+100 mx-multiline-text-field filled lh 12, h 42, icon 40, now 23..37: was 23..35
+100 mx-multiline-text-field filled lh 12, h 42, icon 64, now 23..37: was 23..35
+100 mx-multiline-text-field filled lh 14, h 42, icon default, now 22..37: was 22..36
+100 mx-multiline-text-field filled lh 14, h 42, icon 18, now 22..37: was 22..36
+100 mx-multiline-text-field filled lh 14, h 42, icon 40, now 22..37: was 22..36
+100 mx-multiline-text-field filled lh 14, h 42, icon 64, now 22..37: was 22..36
+100 mx-multiline-text-field filled lh 12, h 44, icon default, now 24..38: was 24..36
+100 mx-multiline-text-field filled lh 12, h 44, icon 18, now 24..38: was 24..36
+100 mx-multiline-text-field filled lh 12, h 44, icon 40, now 24..38: was 24..36
+100 mx-multiline-text-field filled lh 12, h 44, icon 64, now 24..38: was 24..36
+100 mx-multiline-text-field filled lh 14, h 44, icon default, now 23..38: was 23..37
+100 mx-multiline-text-field filled lh 14, h 44, icon 18, now 23..38: was 23..37
+100 mx-multiline-text-field filled lh 14, h 44, icon 40, now 23..38: was 23..37
+100 mx-multiline-text-field filled lh 14, h 44, icon 64, now 23..38: was 23..37
+100 mx-multiline-text-field filled lh 12, h 48, icon default, now 24..38: was 24..36
+100 mx-multiline-text-field filled lh 12, h 48, icon 18, now 24..38: was 24..36
+100 mx-multiline-text-field filled lh 12, h 48, icon 40, now 24..38: was 24..36
+100 mx-multiline-text-field filled lh 12, h 48, icon 64, now 24..38: was 24..36
+100 mx-multiline-text-field filled lh 14, h 48, icon default, now 24..39: was 24..38
+100 mx-multiline-text-field filled lh 14, h 48, icon 18, now 24..39: was 24..38
+100 mx-multiline-text-field filled lh 14, h 48, icon 40, now 24..39: was 24..38
+100 mx-multiline-text-field filled lh 14, h 48, icon 64, now 24..39: was 24..38
+100 mx-multiline-text-field filled lh 12, h 56, icon default, now 24..38: was 24..36
+100 mx-multiline-text-field filled lh 12, h 56, icon 18, now 24..38: was 24..36
+100 mx-multiline-text-field filled lh 12, h 56, icon 40, now 24..38: was 24..36
+100 mx-multiline-text-field filled lh 12, h 56, icon 64, now 24..38: was 24..36
+100 mx-multiline-text-field filled lh 14, h 56, icon default, now 24..39: was 24..38
+100 mx-multiline-text-field filled lh 14, h 56, icon 18, now 24..39: was 24..38
+100 mx-multiline-text-field filled lh 14, h 56, icon 40, now 24..39: was 24..38
+100 mx-multiline-text-field filled lh 14, h 56, icon 64, now 24..39: was 24..38
+100 mx-multiline-text-field filled lh 12, h 72, icon default, now 24..38: was 24..36
+100 mx-multiline-text-field filled lh 12, h 72, icon 18, now 24..38: was 24..36
+100 mx-multiline-text-field filled lh 12, h 72, icon 40, now 24..38: was 24..36
+100 mx-multiline-text-field filled lh 12, h 72, icon 64, now 24..38: was 24..36
+100 mx-multiline-text-field filled lh 14, h 72, icon default, now 24..39: was 24..38
+100 mx-multiline-text-field filled lh 14, h 72, icon 18, now 24..39: was 24..38
+100 mx-multiline-text-field filled lh 14, h 72, icon 40, now 24..39: was 24..38
+100 mx-multiline-text-field filled lh 14, h 72, icon 64, now 24..39: was 24..38
+
+## LOW=1: heights from 20 to 36px
+
+2520 readings of 840 cases
+
+### property 3, lead: 168
+100 mx-text-field outlined lh 16: off -1.5 | h 20,24,28,32,36
+100 mx-text-field outlined lh 48: off -2.0 | h 20
+100 mx-text-field filled lh 16: off -1.5 | h 20,24,28,32,36
+100 mx-text-field filled lh 30: off -1.5 | h 20
+100 mx-text-field filled lh 48: off -6.0 | h 20
+100 mx-text-field filled lh 48: off -4.0 | h 24
+100 mx-text-field filled lh 48: off -2.0 | h 28
+130 mx-text-field outlined lh 16: off -1.6 | h 20,24,28,32,36
+130 mx-text-field filled lh 16: off -1.6 | h 20,24,28,32,36
+130 mx-text-field filled lh 48: off -1.2 | h 20
+200 mx-text-field outlined lh 16: off -3.0 | h 20,24,28,32,36
+200 mx-text-field filled lh 16: off -3.0 | h 20,24,28,32,36
+100 mx-multiline-text-field outlined lh 48: off -2.0 | h 20
+100 mx-multiline-text-field filled lh 30: off -1.5 | h 20
+100 mx-multiline-text-field filled lh 48: off -6.0 | h 20
+100 mx-multiline-text-field filled lh 48: off -4.0 | h 24
+100 mx-multiline-text-field filled lh 48: off -2.0 | h 28
+130 mx-multiline-text-field filled lh 48: off -1.2 | h 20
+
+### property 3, trail: 168
+100 mx-text-field outlined lh 16: off -1.5 | h 20,24,28,32,36
+100 mx-text-field outlined lh 48: off -2.0 | h 20
+100 mx-text-field filled lh 16: off -1.5 | h 20,24,28,32,36
+100 mx-text-field filled lh 30: off -1.5 | h 20
+100 mx-text-field filled lh 48: off -6.0 | h 20
+100 mx-text-field filled lh 48: off -4.0 | h 24
+100 mx-text-field filled lh 48: off -2.0 | h 28
+130 mx-text-field outlined lh 16: off -1.6 | h 20,24,28,32,36
+130 mx-text-field filled lh 16: off -1.6 | h 20,24,28,32,36
+130 mx-text-field filled lh 48: off -1.2 | h 20
+200 mx-text-field outlined lh 16: off -3.0 | h 20,24,28,32,36
+200 mx-text-field filled lh 16: off -3.0 | h 20,24,28,32,36
+100 mx-multiline-text-field outlined lh 48: off -2.0 | h 20
+100 mx-multiline-text-field filled lh 30: off -1.5 | h 20
+100 mx-multiline-text-field filled lh 48: off -6.0 | h 20
+100 mx-multiline-text-field filled lh 48: off -4.0 | h 24
+100 mx-multiline-text-field filled lh 48: off -2.0 | h 28
+130 mx-multiline-text-field filled lh 48: off -1.2 | h 20
+
+### property 3, label at rest: 84
+100 mx-text-field outlined lh 16: off -1.5 | h 20,24,28,32,36
+100 mx-text-field outlined lh 48: off -2.0 | h 20
+100 mx-text-field filled lh 16: off -1.5 | h 20,24,28,32,36
+100 mx-text-field filled lh 30: off -1.5 | h 20
+100 mx-text-field filled lh 48: off -6.0 | h 20
+100 mx-text-field filled lh 48: off -4.0 | h 24
+100 mx-text-field filled lh 48: off -2.0 | h 28
+130 mx-text-field outlined lh 16: off -1.6 | h 20,24,28,32,36
+130 mx-text-field filled lh 16: off -1.6 | h 20,24,28,32,36
+130 mx-text-field filled lh 48: off -1.2 | h 20
+200 mx-text-field outlined lh 16: off -3.0 | h 20,24,28,32,36
+200 mx-text-field filled lh 16: off -3.0 | h 20,24,28,32,36
+100 mx-multiline-text-field outlined lh 48: off -2.0 | h 20
+100 mx-multiline-text-field filled lh 30: off -1.5 | h 20
+100 mx-multiline-text-field filled lh 48: off -6.0 | h 20
+100 mx-multiline-text-field filled lh 48: off -4.0 | h 24
+100 mx-multiline-text-field filled lh 48: off -2.0 | h 28
+130 mx-multiline-text-field filled lh 48: off -1.2 | h 20
+
+### property 4, host: 40
+100 mx-text-field outlined lh 48, h 20, icon default, now 0..24: was 0..20
+100 mx-text-field outlined lh 48, h 20, icon 64, now 0..24: was 0..20
+100 mx-text-field filled lh 30, h 20, icon default, now 0..23: was 0..20
+100 mx-text-field filled lh 30, h 20, icon 64, now 0..23: was 0..20
+100 mx-text-field filled lh 48, h 20, icon default, now 0..32: was 0..20
+100 mx-text-field filled lh 48, h 20, icon 64, now 0..32: was 0..20
+100 mx-text-field filled lh 48, h 24, icon default, now 0..32: was 0..24
+100 mx-text-field filled lh 48, h 24, icon 64, now 0..32: was 0..24
+100 mx-text-field filled lh 48, h 28, icon default, now 0..32: was 0..28
+100 mx-text-field filled lh 48, h 28, icon 64, now 0..32: was 0..28
+100 mx-multiline-text-field outlined lh 48, h 20, icon default, now 0..24: was 0..20
+100 mx-multiline-text-field outlined lh 48, h 20, icon 64, now 0..24: was 0..20
+100 mx-multiline-text-field filled lh 30, h 20, icon default, now 0..23: was 0..20
+100 mx-multiline-text-field filled lh 30, h 20, icon 64, now 0..23: was 0..20
+100 mx-multiline-text-field filled lh 48, h 20, icon default, now 0..32: was 0..20
+100 mx-multiline-text-field filled lh 48, h 20, icon 64, now 0..32: was 0..20
+100 mx-multiline-text-field filled lh 48, h 24, icon default, now 0..32: was 0..24
+100 mx-multiline-text-field filled lh 48, h 24, icon 64, now 0..32: was 0..24
+100 mx-multiline-text-field filled lh 48, h 28, icon default, now 0..32: was 0..28
+100 mx-multiline-text-field filled lh 48, h 28, icon 64, now 0..32: was 0..28
+
+### property 4, box: 40
+100 mx-text-field outlined lh 48, h 20, icon default, now 0..24: was 0..20
+100 mx-text-field outlined lh 48, h 20, icon 64, now 0..24: was 0..20
+100 mx-text-field filled lh 30, h 20, icon default, now 0..23: was 0..20
+100 mx-text-field filled lh 30, h 20, icon 64, now 0..23: was 0..20
+100 mx-text-field filled lh 48, h 20, icon default, now 0..32: was 0..20
+100 mx-text-field filled lh 48, h 20, icon 64, now 0..32: was 0..20
+100 mx-text-field filled lh 48, h 24, icon default, now 0..32: was 0..24
+100 mx-text-field filled lh 48, h 24, icon 64, now 0..32: was 0..24
+100 mx-text-field filled lh 48, h 28, icon default, now 0..32: was 0..28
+100 mx-text-field filled lh 48, h 28, icon 64, now 0..32: was 0..28
+100 mx-multiline-text-field outlined lh 48, h 20, icon default, now 0..24: was 0..20
+100 mx-multiline-text-field outlined lh 48, h 20, icon 64, now 0..24: was 0..20
+100 mx-multiline-text-field filled lh 30, h 20, icon default, now 0..23: was 0..20
+100 mx-multiline-text-field filled lh 30, h 20, icon 64, now 0..23: was 0..20
+100 mx-multiline-text-field filled lh 48, h 20, icon default, now 0..32: was 0..20
+100 mx-multiline-text-field filled lh 48, h 20, icon 64, now 0..32: was 0..20
+100 mx-multiline-text-field filled lh 48, h 24, icon default, now 0..32: was 0..24
+100 mx-multiline-text-field filled lh 48, h 24, icon 64, now 0..32: was 0..24
+100 mx-multiline-text-field filled lh 48, h 28, icon default, now 0..32: was 0..28
+100 mx-multiline-text-field filled lh 48, h 28, icon 64, now 0..32: was 0..28
+
+### property 4, value: 40
+100 mx-text-field outlined lh 48, h 20, icon default, now -14..38: was -14..34
+100 mx-text-field outlined lh 48, h 20, icon 64, now -14..38: was -14..34
+100 mx-text-field filled lh 30, h 20, icon default, now 3..36: was 3..33
+100 mx-text-field filled lh 30, h 20, icon 64, now 3..36: was 3..33
+100 mx-text-field filled lh 48, h 20, icon default, now -6..54: was -6..42
+100 mx-text-field filled lh 48, h 20, icon 64, now -6..54: was -6..42
+100 mx-text-field filled lh 48, h 24, icon default, now -4..52: was -4..44
+100 mx-text-field filled lh 48, h 24, icon 64, now -4..52: was -4..44
+100 mx-text-field filled lh 48, h 28, icon default, now -2..50: was -2..46
+100 mx-text-field filled lh 48, h 28, icon 64, now -2..50: was -2..46
+100 mx-multiline-text-field outlined lh 48, h 20, icon default, now -14..38: was -14..34
+100 mx-multiline-text-field outlined lh 48, h 20, icon 64, now -14..38: was -14..34
+100 mx-multiline-text-field filled lh 30, h 20, icon default, now 3..36: was 3..33
+100 mx-multiline-text-field filled lh 30, h 20, icon 64, now 3..36: was 3..33
+100 mx-multiline-text-field filled lh 48, h 20, icon default, now -6..54: was -6..42
+100 mx-multiline-text-field filled lh 48, h 20, icon 64, now -6..54: was -6..42
+100 mx-multiline-text-field filled lh 48, h 24, icon default, now -4..52: was -4..44
+100 mx-multiline-text-field filled lh 48, h 24, icon 64, now -4..52: was -4..44
+100 mx-multiline-text-field filled lh 48, h 28, icon default, now -2..50: was -2..46
+100 mx-multiline-text-field filled lh 48, h 28, icon 64, now -2..50: was -2..46
+
+### property 1, growth: 120
+130 mx-text-field outlined lh 48: grew 10.4, its lines 14.4 | h 20
+130 mx-text-field filled lh 30: grew 10.8, its lines 13.8 | h 20
+130 mx-text-field filled lh 48: grew 9.6, its lines 19.2 | h 20
+130 mx-text-field filled lh 48: grew 11.2, its lines 19.2 | h 24
+130 mx-text-field filled lh 48: grew 15.2, its lines 19.2 | h 28
+200 mx-text-field outlined lh 16: grew 19.0, its lines 16.0 | h 20,24,28,32,36
+200 mx-text-field outlined lh 48: grew 44.0, its lines 48.0 | h 20
+200 mx-text-field filled lh 16: grew 35.0, its lines 32.0 | h 20,24,28,32,36
+200 mx-text-field filled lh 30: grew 43.0, its lines 46.0 | h 20
+200 mx-text-field filled lh 48: grew 52.0, its lines 64.0 | h 20
+200 mx-text-field filled lh 48: grew 56.0, its lines 64.0 | h 24
+200 mx-text-field filled lh 48: grew 60.0, its lines 64.0 | h 28
+130 mx-multiline-text-field outlined lh 48: grew 10.4, its lines 14.4 | h 20
+130 mx-multiline-text-field filled lh 30: grew 10.8, its lines 13.8 | h 20
+130 mx-multiline-text-field filled lh 48: grew 9.6, its lines 19.2 | h 20
+130 mx-multiline-text-field filled lh 48: grew 11.2, its lines 19.2 | h 24
+130 mx-multiline-text-field filled lh 48: grew 15.2, its lines 19.2 | h 28
+200 mx-multiline-text-field outlined lh 48: grew 44.0, its lines 48.0 | h 20
+200 mx-multiline-text-field filled lh 30: grew 43.0, its lines 46.0 | h 20
+200 mx-multiline-text-field filled lh 48: grew 52.0, its lines 64.0 | h 20
+200 mx-multiline-text-field filled lh 48: grew 56.0, its lines 64.0 | h 24
+200 mx-multiline-text-field filled lh 48: grew 60.0, its lines 64.0 | h 28
+
+## NOLABEL=1: no label, heights from 24 to 72px
+
+2520 readings of 840 cases
+
+### property 3, lead: 288
+100 mx-text-field outlined lh 16: off -1.5 | h 24,32,40,56,72
+100 mx-text-field filled lh 16: off -1.5 | h 24,32,40,56,72
+130 mx-text-field outlined lh 16: off -1.6 | h 24,32,40,56,72
+130 mx-text-field filled lh 16: off -1.6 | h 24,32,40,56,72
+200 mx-text-field outlined lh 16: off -3.0 | h 24,32,40,56,72
+200 mx-text-field filled lh 16: off -3.0 | h 24,32,40,56,72
+100 mx-multiline-text-field outlined lh default: off -8.0 | h 72
+100 mx-multiline-text-field outlined lh 16: off -8.0 | h 72
+100 mx-multiline-text-field outlined lh 18: off -8.0 | h 72
+100 mx-multiline-text-field outlined lh 20: off -8.0 | h 72
+100 mx-multiline-text-field outlined lh 24: off -8.0 | h 72
+100 mx-multiline-text-field outlined lh 30: off -8.0 | h 72
+100 mx-multiline-text-field outlined lh 48: off -8.0 | h 72
+130 mx-multiline-text-field outlined lh default: off -8.0 | h 72
+130 mx-multiline-text-field outlined lh 16: off -8.0 | h 72
+130 mx-multiline-text-field outlined lh 18: off -8.0 | h 72
+130 mx-multiline-text-field outlined lh 20: off -8.0 | h 72
+130 mx-multiline-text-field outlined lh 24: off -8.0 | h 72
+130 mx-multiline-text-field outlined lh 30: off -8.0 | h 72
+130 mx-multiline-text-field outlined lh 48: off -8.0 | h 72
+200 mx-multiline-text-field outlined lh default: off -8.0 | h 72
+200 mx-multiline-text-field outlined lh 16: off -8.0 | h 72
+200 mx-multiline-text-field outlined lh 18: off -8.0 | h 72
+200 mx-multiline-text-field outlined lh 20: off -8.0 | h 72
+200 mx-multiline-text-field outlined lh 24: off -8.0 | h 72
+200 mx-multiline-text-field outlined lh 30: off -8.0 | h 72
+200 mx-multiline-text-field outlined lh 48: off -8.0 | h 72
+100 mx-multiline-text-field filled lh default: off -8.0 | h 72
+100 mx-multiline-text-field filled lh 16: off -8.0 | h 72
+100 mx-multiline-text-field filled lh 18: off -8.0 | h 72
+100 mx-multiline-text-field filled lh 20: off -8.0 | h 72
+100 mx-multiline-text-field filled lh 24: off -8.0 | h 72
+100 mx-multiline-text-field filled lh 30: off -8.0 | h 72
+100 mx-multiline-text-field filled lh 48: off -8.0 | h 72
+130 mx-multiline-text-field filled lh default: off -8.0 | h 72
+130 mx-multiline-text-field filled lh 16: off -8.0 | h 72
+130 mx-multiline-text-field filled lh 18: off -8.0 | h 72
+130 mx-multiline-text-field filled lh 20: off -8.0 | h 72
+130 mx-multiline-text-field filled lh 24: off -8.0 | h 72
+130 mx-multiline-text-field filled lh 30: off -8.0 | h 72
+130 mx-multiline-text-field filled lh 48: off -8.0 | h 72
+200 mx-multiline-text-field filled lh default: off -8.0 | h 72
+200 mx-multiline-text-field filled lh 16: off -8.0 | h 72
+200 mx-multiline-text-field filled lh 18: off -8.0 | h 72
+200 mx-multiline-text-field filled lh 20: off -8.0 | h 72
+200 mx-multiline-text-field filled lh 24: off -8.0 | h 72
+200 mx-multiline-text-field filled lh 30: off -8.0 | h 72
+200 mx-multiline-text-field filled lh 48: off -8.0 | h 72
+
+### property 3, trail: 288
+100 mx-text-field outlined lh 16: off -1.5 | h 24,32,40,56,72
+100 mx-text-field filled lh 16: off -1.5 | h 24,32,40,56,72
+130 mx-text-field outlined lh 16: off -1.6 | h 24,32,40,56,72
+130 mx-text-field filled lh 16: off -1.6 | h 24,32,40,56,72
+200 mx-text-field outlined lh 16: off -3.0 | h 24,32,40,56,72
+200 mx-text-field filled lh 16: off -3.0 | h 24,32,40,56,72
+100 mx-multiline-text-field outlined lh default: off -8.0 | h 72
+100 mx-multiline-text-field outlined lh 16: off -8.0 | h 72
+100 mx-multiline-text-field outlined lh 18: off -8.0 | h 72
+100 mx-multiline-text-field outlined lh 20: off -8.0 | h 72
+100 mx-multiline-text-field outlined lh 24: off -8.0 | h 72
+100 mx-multiline-text-field outlined lh 30: off -8.0 | h 72
+100 mx-multiline-text-field outlined lh 48: off -8.0 | h 72
+130 mx-multiline-text-field outlined lh default: off -8.0 | h 72
+130 mx-multiline-text-field outlined lh 16: off -8.0 | h 72
+130 mx-multiline-text-field outlined lh 18: off -8.0 | h 72
+130 mx-multiline-text-field outlined lh 20: off -8.0 | h 72
+130 mx-multiline-text-field outlined lh 24: off -8.0 | h 72
+130 mx-multiline-text-field outlined lh 30: off -8.0 | h 72
+130 mx-multiline-text-field outlined lh 48: off -8.0 | h 72
+200 mx-multiline-text-field outlined lh default: off -8.0 | h 72
+200 mx-multiline-text-field outlined lh 16: off -8.0 | h 72
+200 mx-multiline-text-field outlined lh 18: off -8.0 | h 72
+200 mx-multiline-text-field outlined lh 20: off -8.0 | h 72
+200 mx-multiline-text-field outlined lh 24: off -8.0 | h 72
+200 mx-multiline-text-field outlined lh 30: off -8.0 | h 72
+200 mx-multiline-text-field outlined lh 48: off -8.0 | h 72
+100 mx-multiline-text-field filled lh default: off -8.0 | h 72
+100 mx-multiline-text-field filled lh 16: off -8.0 | h 72
+100 mx-multiline-text-field filled lh 18: off -8.0 | h 72
+100 mx-multiline-text-field filled lh 20: off -8.0 | h 72
+100 mx-multiline-text-field filled lh 24: off -8.0 | h 72
+100 mx-multiline-text-field filled lh 30: off -8.0 | h 72
+100 mx-multiline-text-field filled lh 48: off -8.0 | h 72
+130 mx-multiline-text-field filled lh default: off -8.0 | h 72
+130 mx-multiline-text-field filled lh 16: off -8.0 | h 72
+130 mx-multiline-text-field filled lh 18: off -8.0 | h 72
+130 mx-multiline-text-field filled lh 20: off -8.0 | h 72
+130 mx-multiline-text-field filled lh 24: off -8.0 | h 72
+130 mx-multiline-text-field filled lh 30: off -8.0 | h 72
+130 mx-multiline-text-field filled lh 48: off -8.0 | h 72
+200 mx-multiline-text-field filled lh default: off -8.0 | h 72
+200 mx-multiline-text-field filled lh 16: off -8.0 | h 72
+200 mx-multiline-text-field filled lh 18: off -8.0 | h 72
+200 mx-multiline-text-field filled lh 20: off -8.0 | h 72
+200 mx-multiline-text-field filled lh 24: off -8.0 | h 72
+200 mx-multiline-text-field filled lh 30: off -8.0 | h 72
+200 mx-multiline-text-field filled lh 48: off -8.0 | h 72
+
+### property 1, growth: 40
+200 mx-text-field outlined lh 16: grew 19.0, its lines 16.0 | h 24,32,40,56,72
+200 mx-text-field filled lh 16: grew 19.0, its lines 16.0 | h 24,32,40,56,72
+
+## The letters: 2484 readings, and these share rows of pixels (below 0)
+
+200% plain label text-field outlined h 40: lh 16 -1, lh 18 -2, lh 18 icon64 -2, lh 20 -2, lh 22 -1
+200% plain label text-field outlined h 42: lh 18 -1, lh 20 -1
+200% plain label multiline-text-field outlined h 40: lh 16 -1, lh 18 -2, lh 18 icon64 -2, lh 20 -2, lh 22 -1
+200% plain label multiline-text-field outlined h 42: lh 18 -1, lh 20 -1
+200% plain label select outlined h 40: lh 16 -1, lh 18 -2, lh 18 icon64 -2, lh 20 -2, lh 22 -1
+200% plain label select outlined h 42: lh 18 -1, lh 20 -1
+130% label with a <sup> text-field outlined h 40: lh 20 -1, lh 22 -1
+130% label with a <sup> text-field filled h 40: lh 16 -1, lh 20 -1
+130% label with a <sup> text-field filled h 42: lh 14 -1, lh 16 -1, lh 20 -1
+130% label with a <sup> text-field filled h 44: lh 14 -1, lh 16 -1, lh 20 -1
+130% label with a <sup> text-field filled h 48: lh 14 -1
+130% label with a <sup> text-field filled h 72: lh 16 -1, lh 20 -1
+130% label with a <sup> multiline-text-field outlined h 40: lh 20 -1, lh 22 -1
+130% label with a <sup> multiline-text-field filled h 40: lh 20 -1
+130% label with a <sup> multiline-text-field filled h 42: lh 14 -1, lh 16 -1
+130% label with a <sup> multiline-text-field filled h 44: lh 14 -1, lh 16 -1, lh 20 -1
+130% label with a <sup> multiline-text-field filled h 56: lh 14 -1, lh 16 -1, lh 20 -1
+130% label with a <sup> multiline-text-field filled h 72: lh 20 -1
+130% label with a <sup> select outlined h 40: lh 20 -1, lh 22 -1
+130% label with a <sup> select filled h 40: lh 20 -1
+130% label with a <sup> select filled h 42: lh 14 -1, lh 16 -1
+130% label with a <sup> select filled h 44: lh 14 -1, lh 16 -1, lh 20 -1
+130% label with a <sup> select filled h 48: lh 20 -1
+130% label with a <sup> select filled h 56: lh 14 -1, lh 16 -1
+130% label with a <sup> select filled h 72: lh 14 -1, lh 16 -1, lh 20 -1
+200% label with a <sup> text-field outlined h 40: lh default -4, lh 12 -3, lh 14 -4, lh 16 -5, lh 18 -6, lh 20 -6, lh 22 -5, lh 24 -4, lh 30 -1
+200% label with a <sup> text-field outlined h 42: lh default -3, lh 12 -2, lh 14 -3, lh 16 -4, lh 18 -5, lh 20 -5, lh 22 -4, lh 24 -3
+200% label with a <sup> text-field outlined h 44: lh default -2, lh 12 -1, lh 14 -2, lh 16 -3, lh 18 -4, lh 20 -4, lh 22 -3, lh 24 -2
+200% label with a <sup> text-field outlined h 48: lh 16 -1, lh 18 -2, lh 20 -2, lh 22 -1
+200% label with a <sup> text-field filled h 40: lh 12 -1, lh 14 -1, lh 16 -1, lh 18 -1
+200% label with a <sup> text-field filled h 42: lh 12 -1, lh 14 -1, lh 16 -1, lh 18 -1
+200% label with a <sup> text-field filled h 44: lh 12 -1, lh 14 -1, lh 16 -1, lh 18 -1
+200% label with a <sup> text-field filled h 48: lh 12 -1, lh 14 -1, lh 16 -1, lh 18 -1
+200% label with a <sup> text-field filled h 56: lh 12 -1, lh 14 -1, lh 16 -1, lh 18 -1
+200% label with a <sup> text-field filled h 72: lh 12 -1, lh 14 -1, lh 16 -1, lh 18 -1
+200% label with a <sup> multiline-text-field outlined h 40: lh default -4, lh 12 -3, lh 14 -4, lh 16 -5, lh 18 -6, lh 20 -6, lh 22 -5, lh 24 -4, lh 30 -1
+200% label with a <sup> multiline-text-field outlined h 42: lh default -3, lh 12 -2, lh 14 -3, lh 16 -4, lh 18 -5, lh 20 -5, lh 22 -4, lh 24 -3
+200% label with a <sup> multiline-text-field outlined h 44: lh default -2, lh 12 -1, lh 14 -2, lh 16 -3, lh 18 -4, lh 20 -4, lh 22 -3, lh 24 -2
+200% label with a <sup> multiline-text-field outlined h 48: lh 16 -1, lh 18 -2, lh 20 -2, lh 22 -1
+200% label with a <sup> multiline-text-field filled h 40: lh 12 -1, lh 14 -1, lh 16 -1, lh 18 -1
+200% label with a <sup> multiline-text-field filled h 42: lh 12 -1, lh 14 -1, lh 16 -1, lh 18 -1
+200% label with a <sup> multiline-text-field filled h 44: lh 12 -1, lh 14 -1, lh 16 -1, lh 18 -1
+200% label with a <sup> multiline-text-field filled h 48: lh 12 -1, lh 14 -1, lh 16 -1, lh 18 -1
+200% label with a <sup> multiline-text-field filled h 56: lh 12 -1, lh 14 -1, lh 16 -1, lh 18 -1
+200% label with a <sup> multiline-text-field filled h 72: lh 12 -1, lh 14 -1, lh 16 -1, lh 18 -1
+200% label with a <sup> select outlined h 40: lh default -4, lh 12 -3, lh 14 -4, lh 16 -5, lh 18 -6, lh 20 -6, lh 22 -5, lh 24 -4, lh 30 -1
+200% label with a <sup> select outlined h 42: lh default -3, lh 12 -2, lh 14 -3, lh 16 -4, lh 18 -5, lh 20 -5, lh 22 -4, lh 24 -3
+200% label with a <sup> select outlined h 44: lh default -2, lh 12 -1, lh 14 -2, lh 16 -3, lh 18 -4, lh 20 -4, lh 22 -3, lh 24 -2
+200% label with a <sup> select outlined h 48: lh 16 -1, lh 18 -2, lh 20 -2, lh 22 -1
+200% label with a <sup> select filled h 40: lh 12 -1, lh 14 -1, lh 16 -1, lh 18 -1
+200% label with a <sup> select filled h 42: lh 12 -1, lh 14 -1, lh 16 -1, lh 18 -1
+200% label with a <sup> select filled h 44: lh 12 -1, lh 14 -1, lh 16 -1, lh 18 -1
+200% label with a <sup> select filled h 48: lh 12 -1, lh 14 -1, lh 16 -1, lh 18 -1
+200% label with a <sup> select filled h 56: lh 12 -1, lh 14 -1, lh 16 -1, lh 18 -1
+200% label with a <sup> select filled h 72: lh 12 -1, lh 14 -1, lh 16 -1, lh 18 -1

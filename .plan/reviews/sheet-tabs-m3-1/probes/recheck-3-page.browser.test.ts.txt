@@ -1,0 +1,38 @@
+import { afterEach, expect, it } from 'vitest';
+import { commands, server } from 'vitest/browser';
+import { capture, nextFrame, whenFontsReady } from './browser.ts';
+import { barOf, createTabs, implOf } from './tabs/tabs.fixtures.ts';
+const LOG: string[] = [];
+const out = (k: string, v: unknown) => LOG.push('PROBE ' + server.browser + ' ' + k + ' ' + JSON.stringify(v));
+afterEach(() => { const m = LOG.splice(0).join('\n'); if (m) throw new Error('OUT\n' + m); });
+const LAB = ['First destination', 'Second destination', 'Third destination', 'Fourth destination'];
+it('reach', { tags: ['playwright'], timeout: 90000 }, async () => {
+  for (const css of ['', 'mx-tabs::part(bar) { contain: none; position: relative }', 'mx-tabs::part(bar) { contain: none; will-change: transform }']) for (const forced of [false, true]) {
+    await commands.emulateForcedColors(forced);
+    const e = document.createElement('style'); e.textContent = css + ' mx-tab::part(impl) { min-inline-size: 150px }'; document.head.append(e);
+    const row = document.createElement('div'); row.style.cssText = 'overflow: auto; inline-size: 300px'; document.body.append(row);
+    const { tabs, items } = await createTabs({ parent: row, labels: LAB, panels: 0, selected: 0 }); await whenFontsReady(); await nextFrame();
+    const max = row.scrollWidth - row.clientWidth; implOf(items[3]!).focus(); await nextFrame();
+    const r = row.getBoundingClientRect(); const focused = [row.scrollLeft, implOf(items[3]!).getBoundingClientRect().right - r.left];
+    row.style.cssText = 'display: flex; align-items: baseline; gap: 16px; inline-size: 700px; font: 24px/32px sans-serif'; const h = document.createElement('h2'); h.style.cssText = 'margin: 0; font: inherit'; h.textContent = 'Orders'; row.prepend(h); tabs.style.inlineSize = '600px'; await nextFrame();
+    const q = row.getBoundingClientRect();
+    out('reach ' + (css || 'sheet') + (forced ? ' forced' : ' plain'), { max, focused, row: q.height, heading: h.getBoundingClientRect().top - q.top, tabs: tabs.getBoundingClientRect().top - q.top, line: await (async () => { const im = await capture(tabs); return [...im.data.slice((47 * im.width + 300) * 4, (47 * im.width + 300) * 4 + 3)].join(' '); })() });
+    row.remove(); e.remove();
+  }
+  await commands.emulateForcedColors(false); expect(true).toBe(true);
+});
+it('rtlzoom', { tags: ['playwright'], timeout: 120000 }, async () => {
+  await commands.emulateForcedColors(true);
+  const px = (im: ImageData, x: number, y: number) => [...im.data.slice((y * im.width + x) * 4, (y * im.width + x) * 4 + 3)].join(' ');
+  for (const zoom of [0.25, 0.4, 0.67, 0.8, 1, 1.1, 1.75]) { const seen: string[] = [];
+  for (let i = 0; i < 10; i++) {
+    const wrap = document.createElement('div'); wrap.style.cssText = 'padding: 20px; inline-size: 440px; background: Canvas'; document.body.append(wrap);
+    const { tabs } = await createTabs({ kind: 'link-tabs', dir: 'rtl', layout: 'scrollable', width: 200, labels: LAB, selected: 1, parent: wrap });
+    tabs.style.zoom = String(zoom); tabs.style.marginTop = i / 10 / zoom + 'px'; const b = barOf(tabs); b.scrollLeft = -9999; await nextFrame();
+    const im = await capture(wrap); const w = wrap.getBoundingClientRect(); const r = b.getBoundingClientRect(); const bottom = Math.round(r.bottom - w.top);
+    let n = 0; for (let y = bottom - 3; y < bottom + 2; y++) if (px(im, Math.round(r.left - w.left) + 3, y) === '0 0 0' && px(im, Math.round(r.right - w.left) - 4, y) === '0 0 0') n++;
+    seen.push(n + ''); wrap.remove();
+  }
+  out('rtlzoom ' + zoom, seen.join(' ')); }
+  await commands.emulateForcedColors(false); expect(true).toBe(true);
+});
