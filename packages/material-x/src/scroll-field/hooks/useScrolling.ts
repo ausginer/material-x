@@ -143,6 +143,10 @@ export function useScrolling(
   // the user's, and how near to it the scroll position has come.
   let destination: number | null = null;
   let nearest = 0;
+  // The direction of an older scroll, which the browser can go on with after the
+  // user chose the destination: 1 or -1, undefined until the position moves, and
+  // 0 when it has turned round or no scroll went on.
+  let olderSign: number | undefined = 0;
   let turn: Turn | undefined;
   // The last event of the wheel, with what it replaced.
   let step:
@@ -325,8 +329,13 @@ export function useScrolling(
     }
   };
 
-  /** Scrolls to a place and chooses its row. */
-  const travel = (next: number) => {
+  /**
+   * Scrolls to a place and chooses its row.
+   *
+   * @param isReplacing - Whether an older scroll can go on first, which then
+   *   chooses nothing. Firefox takes its speed along into the new one.
+   */
+  const travel = (next: number, isReplacing = false) => {
     if (hold === 'until-rest') {
       // The older scroll would take a smooth one along.
       take(next);
@@ -337,8 +346,15 @@ export function useScrolling(
     hold = null;
     destination = next;
     nearest = distanceTo(next);
+    olderSign = isReplacing ? undefined : 0;
     turn = undefined;
     step = undefined;
+
+    if (isReplacing) {
+      // What the older scroll has gone until now says nothing of the time after.
+      top = scroller.scrollTop;
+    }
+
     take(next);
 
     // A listener can write another choice, which the field then shows.
@@ -412,6 +428,17 @@ export function useScrolling(
 
     dropPrevented(true);
 
+    // The older scroll turns round before it ends, so one that rests beyond the
+    // destination is the user's, which the engine didn't tell of.
+    if (
+      destination !== null &&
+      olderSign &&
+      (scroller.scrollTop - destination * rowHeight()) * olderSign >= 1
+    ) {
+      destination = null;
+      take(middle);
+    }
+
     if (destination === null) {
       const next = aim(true);
 
@@ -457,6 +484,9 @@ export function useScrolling(
     }
 
     let next = current() + delta;
+    // A finger that is down scrolls by itself, and its scroll is never an older
+    // one. `place` below ends the movement.
+    const isReplacing = !isTouched && isMoving();
     const last = clamp(next - middle, -reach, reach);
 
     if (last !== next - middle || next < 0 || next >= places) {
@@ -467,7 +497,7 @@ export function useScrolling(
       next = middle + last;
     }
 
-    travel(next);
+    travel(next, isReplacing);
     report();
   };
   /** Goes `delta` rows further for the user, up to the end of the list. */
@@ -529,6 +559,7 @@ export function useScrolling(
 
     const now = performance.now();
     const previous = way;
+    const sign = Math.sign(scroller.scrollTop - top);
     way = Math.abs(scroller.scrollTop - top);
     speed = way / clamp(now - time, 1, FRAME_MS);
     top = scroller.scrollTop;
@@ -538,16 +569,20 @@ export function useScrolling(
     wait();
 
     if (destination !== null) {
+      // An event without a move says nothing of a turn.
+      if (sign) {
+        olderSign = (olderSign ?? sign) === sign ? sign : 0;
+      }
+
       const left = distanceTo(destination);
-      nearest = Math.min(nearest, left);
+      nearest = olderSign ? left : Math.min(nearest, left);
 
       if (left - nearest < rowHeight() / 2) {
         return;
       }
 
       // The position leaves the field's way, so the scroll is the user's,
-      // whether or not the engine tells of a finger or a wheel. A smooth scroll
-      // that replaces one the other way goes on for a few pixels first.
+      // whether or not the engine tells of a finger or a wheel.
       rested = destination;
       destination = null;
     }
