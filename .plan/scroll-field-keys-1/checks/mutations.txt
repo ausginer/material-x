@@ -1,5 +1,7 @@
 # Mutations of the repair in useScrolling.ts, 2027-01-01, and the rows of "A key while the field still scrolls" that
-# fail with each. All but M5 ran before the finger's row and the read of the size got their last form. Without a mutation, the group's rows pass in the three engines. Runner cuts long titles with "…".
+# fail with each. Without a mutation, the group's rows pass in the three engines. The runner cuts long titles with "…".
+# The Chromium ones but M5 ran before the finger's row had its last form, and all of them before the rows left the
+# number's size out.
 
 chromium M1, the older scroll is never waited for:
   should keep its number while the user's scroll goes on before it turns back
