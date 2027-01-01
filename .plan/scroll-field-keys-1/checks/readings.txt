@@ -1,0 +1,25 @@
+# probes/quick-keys.ts, 2027-01-01, on 12 cores. The right runs of each series, and value/events of each wrong one.
+# The load was 31 to 78, all of it other sessions' work, with one browser of the probe at a time.
+# arrows: 20 ArrowDown and 12 ArrowUp from 40, so 48/64. page: 20 ArrowDown and one PageUp, so 50/42.
+# unreported: 3 ArrowDown, and then a smooth scroll by a script to 80 or to 10, which has to win.
+
+main at 2992e0828, firefox, the first 20: arrows 5/20 [50/65 49/65 49/65 50/65 49/70 49/65 50/65 50/65 49/65 51/65 50/65 48/70 53/66 49/65 53/66]
+main at 2992e0828, firefox: arrows 6/20 [50/65 48/69 49/65 52/65 49/65 48/68 51/65 48/67 49/65 49/65 50/66 50/65 48/70 52/65]; page 18/20 [50/45 50/47]
+#1354 at d0c4c0592, firefox: arrows 15/20 [49/65 48/68 48/70 48/68 48/69]; page 19/20 [50/47]
+main, until nearer, firefox: arrows 20/20 []; page 16/20 [50/50 50/45 50/48 50/46]
+#1354, until nearer, firefox: arrows 20/20 []; page 17/20 [50/47 50/48 50/47]
+main, until turn, firefox: arrows 20/20 []; page 20/20 []; unreported 3/10 [43 to 80 changes 41,42,43 43 to 80 changes 41,42,43 43 to 80 changes 41,42,43 43 to 80 changes 41,42,43 43 to 80 changes 41,42,43 43 to 10 changes 41,42,43 43 to 10 changes 41,42,43]
+main, stop first, firefox: arrows 5/20 [42/65 42/65 50/65 38/67 49/67 49/66 48/68 47/66 46/66 39/69 37/67 38/66 43/66 48/73 47/67]; page 5/20 [50/52 50/49 50/52 50/46 50/51 50/49 50/49 50/50 50/47 50/52 50/48 50/48 50/46 50/50 50/47]; unreported 10/10 []
+main at 2992e0828, firefox: arrows 7/20 [48/69 49/65 52/65 49/73 52/70 51/70 50/65 49/65 50/69 51/65 50/65 53/66 50/65]; page 16/20 [50/52 50/54 50/49 50/50]; unreported 10/10 []
+#1354 at d0c4c0592, firefox: arrows 10/20 [50/65 53/66 51/65 50/65 50/65 51/66 50/65 51/65 49/65 51/65]; page 7/20 [50/52 50/50 50/52 50/48 50/45 50/50 50/51 50/47 50/51 50/51 50/48 50/53 50/50]; unreported 10/10 []
+main, until turn, then rest, firefox: arrows 20/20 []; page 20/20 []; unreported 10/10 []
+#1354, until turn, then rest, firefox: arrows 20/20 []; page 20/20 []; unreported 10/10 []
+main, until turn, then rest, chromium: arrows 20/20 []; page 20/20 []; unreported 10/10 []
+main at 2992e0828, chromium: arrows 20/20 []; page 20/20 []; unreported 10/10 []
+main, until turn, then rest, webkit: arrows 20/20 []; page 20/20 []; unreported 10/10 []
+
+# "until turn, then rest" had a first form without `take`, which ended on 43 with 80 in the middle. It isn't listed.
+
+# The same after the packages' builds were made again at 2992e0828. The readings above had older builds of the slot.
+main at 2992e0828, firefox: arrows 11/20 [49/65 49/65 50/65 50/65 50/65 50/65 50/65 49/65 49/65]; page 14/20 [50/53 50/50 50/46 50/46 50/45 50/51]; unreported 10/10 []
+main, until turn, then rest, firefox: arrows 20/20 []; page 20/20 []; unreported 10/10 []

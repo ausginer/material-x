@@ -1,0 +1,28 @@
+--- a/useScrolling.ts
++++ b/useScrolling.ts
+@@ -136,6 +136,7 @@
+   // the user's, and how near to it the scroll position has come.
+   let destination: number | null = null;
+   let nearest = 0;
++  let isTurning = false;
+   let turn: Turn | undefined;
+   // The last event of the wheel, with what it replaced.
+   let step:
+@@ -297,6 +298,7 @@
+     }
+ 
+     hold = null;
++    isTurning = destination !== null;
+     destination = next;
+     nearest = distanceTo(next);
+     turn = undefined;
+@@ -482,7 +484,8 @@
+ 
+     if (destination !== null) {
+       const left = distanceTo(destination);
+-      nearest = Math.min(nearest, left);
++      isTurning &&= left >= nearest;
++      nearest = isTurning ? left : Math.min(nearest, left);
+ 
+       if (left - nearest < rowHeight() / 2) {
+         return;

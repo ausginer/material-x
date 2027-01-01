@@ -1,0 +1,61 @@
+--- a/useScrolling.ts
++++ b/useScrolling.ts
+@@ -143,6 +143,9 @@
+   // the user's, and how near to it the scroll position has come.
+   let destination: number | null = null;
+   let nearest = 0;
++  // The way of the scroll that the field's own one replaced, which goes on for a
++  // while: -1, 1 or 0, and undefined until the next scroll event tells.
++  let carried: number | undefined = 0;
+   let turn: Turn | undefined;
+   // The last event of the wheel, with what it replaced.
+   let step:
+@@ -348,6 +351,7 @@
+     }
+ 
+     hold = null;
++    carried = destination === null ? 0 : undefined;
+     destination = next;
+     nearest = distanceTo(next);
+     turn = undefined;
+@@ -422,6 +426,17 @@
+ 
+     dropPrevented(true);
+ 
++    // A replaced scroll turns back before it ends, so one that has stopped
++    // beyond the destination is the user's.
++    if (
++      destination !== null &&
++      carried &&
++      (scroller.scrollTop - destination * rowHeight()) * carried >= 1
++    ) {
++      destination = null;
++      take(middle);
++    }
++
+     if (destination === null) {
+       const next = aim(true);
+ 
+@@ -524,6 +539,7 @@
+ 
+     const now = performance.now();
+     const previous = way;
++    const sign = Math.sign(scroller.scrollTop - top);
+     way = Math.abs(scroller.scrollTop - top);
+     speed = way / clamp(now - time, 1, FRAME_MS);
+     top = scroller.scrollTop;
+@@ -534,7 +550,13 @@
+ 
+     if (destination !== null) {
+       const left = distanceTo(destination);
+-      nearest = Math.min(nearest, left);
++      carried ??= sign;
++
++      if (sign !== carried) {
++        carried = 0;
++      }
++
++      nearest = carried ? left : Math.min(nearest, left);
+ 
+       if (left - nearest < rowHeight() / 2) {
+         return;

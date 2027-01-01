@@ -1,0 +1,17 @@
+--- a/useScrolling.ts
++++ b/useScrolling.ts
+@@ -297,6 +297,14 @@
+     }
+ 
+     hold = null;
++
++    if (
++      destination !== null &&
++      (next - destination) * (destination * rowHeight() - scroller.scrollTop) < 0
++    ) {
++      scroller.scrollTo({ top: scroller.scrollTop, behavior: 'instant' });
++    }
++
+     destination = next;
+     nearest = distanceTo(next);
+     turn = undefined;
