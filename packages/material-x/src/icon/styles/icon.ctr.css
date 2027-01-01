@@ -26,6 +26,12 @@
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizelegibility;
   -moz-osx-font-smoothing: grayscale;
+  /*
+   * A phone's browser that enlarges every text does so after the box is
+   * computed from the font size, so the box would cut an enlarged glyph.
+   */
+  -webkit-text-size-adjust: none;
+  text-size-adjust: none;
 }
 
 /*

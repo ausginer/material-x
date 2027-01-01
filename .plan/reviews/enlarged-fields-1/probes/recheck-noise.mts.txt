@@ -1,0 +1,22 @@
+// Is the difference of a few pixels beside an icon button the browser's own? Each build is drawn several times, each in a fresh page, and every pair is compared.
+import { createRequire } from 'node:module';
+const require=createRequire('<material-x>/package.json');
+const { chromium } = require('playwright');
+import { readFile } from 'node:fs/promises';
+const S='<scratch>';
+const font=(await readFile('<material-x>/tests/support/fonts/material-symbols-subset.ttf')).toString('base64');
+const rob=(await readFile('<repository>/node_modules/@fontsource/roboto/files/roboto-latin-400-normal.woff2')).toString('base64');
+const L='<span slot="label">Name</span>',O='<mx-option value="Text">Text</mx-option>';const cases:any[]=[];
+for(const btn of [1,0])for(const t of ['mx-text-field','mx-multiline-text-field','mx-select'])for(const o of ['','outlined'])for(const d of ['ltr','rtl'])for(const two of t.includes('multi')?[0,1]:[0])
+ cases.push([(btn?'icon button':'icon')+' | '+t+' '+(o||'filled')+' '+d+(two?' 2 lines':''),'<'+t+' '+o+' dir='+d+' value="'+(two?'One&#10;Two':'Text')+'" style="inline-size:260px">'+L+(btn?'<mx-icon-button slot="trail" aria-label="x"><mx-icon>archive</mx-icon></mx-icon-button>':'<mx-icon slot="trail">archive</mx-icon>')+'<svg slot="lead" width="20" height="20"><rect width="20" height="20"/></svg>'+(t==='mx-select'?O:'')+'</'+t+'>']);
+const b=await chromium.launch();const draws:any[]=[];
+for(const build of ['before','after','before','after','before','after','before','after']){const ctx=await b.newContext({viewport:{width:412,height:900},isMobile:true,hasTouch:true,reducedMotion:'reduce'});const p=await ctx.newPage();
+ await p.setContent('<!doctype html><meta name=viewport content="width=device-width"><style>@font-face{font-family:"Material Symbols Outlined";src:url(data:font/ttf;base64,'+font+')}@font-face{font-family:Roboto;src:url(data:font/woff2;base64,'+rob+')}:root{--md-ref-typeface-plain:Roboto;--md-ref-typeface-brand:Roboto}body{font-family:Roboto;margin:16px}.c{margin-block-end:16px;padding-block-start:12px;display:flow-root}</style><body>'+cases.map(c=>'<div class=c>'+c[1]+'</div>').join(''));
+ await p.addScriptTag({type:'module',content:await readFile(S+'/'+build+'.js','utf8')});await p.evaluate(async()=>{await document.fonts.load('24px "Material Symbols Outlined"');await document.fonts.load('16px Roboto')});await p.waitForTimeout(1500);
+ const im:string[]=[];for(let i=0;i<cases.length;i++)im.push((await p.locator('.c').nth(i).screenshot()).toString('base64'));draws.push({build,im});await ctx.close()}
+const g=await b.newPage();
+const px=(x:string,y:string)=>x===y?[0,0]:g.evaluate(async([x,y]:string[])=>{const [m,n]=await Promise.all([x,y].map(async s=>{const i=new Image();i.src='data:image/png;base64,'+s;await i.decode();const c=document.createElement('canvas');c.width=i.width;c.height=i.height;const k=c.getContext('2d')!;k.drawImage(i,0,0);return {w:i.width,h:i.height,d:k.getImageData(0,0,i.width,i.height).data}}));if(m!.w!==n!.w||m!.h!==n!.h)return [-1,0];let count=0,most=0;for(let i=0;i<m!.d.length;i+=4){const e=Math.max(...[0,1,2].map(j=>Math.abs(m!.d[i+j]!-n!.d[i+j]!)));if(e){count++;most=Math.max(most,e)}}return [count,most]},[x,y]);
+const t:any={};
+for(let a=0;a<draws.length;a++)for(let c=a+1;c<draws.length;c++){const kind=[draws[a].build,draws[c].build].sort().join('-');for(let i=0;i<cases.length;i++){const [n,m]=await px(draws[a].im[i],draws[c].im[i]) as number[];const k=kind+' | '+cases[i][0].split(' | ')[0];const q=t[k]??={pairs:0,differ:0,mostPixels:0,mostChannel:0,cases:new Set()};q.pairs++;if(n){q.differ++;q.mostPixels=Math.max(q.mostPixels,n);q.mostChannel=Math.max(q.mostChannel,m);q.cases.add(cases[i][0])}}}
+for(const [k,v] of Object.entries(t) as any)console.log(k+': '+v.differ+' of '+v.pairs+' pairs differ, by '+v.mostPixels+' pixels and '+v.mostChannel+' of 255 at most'+(v.cases.size?' ['+[...v.cases].join('; ')+']':''));
+await b.close();

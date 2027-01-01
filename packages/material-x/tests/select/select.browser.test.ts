@@ -3045,7 +3045,7 @@ describe('mx-select container height (#795)', () => {
 
   /**
    * The arrow is the host's `::after`, which has no box that a script reads.
-   * It is a grid item at the start of the first row, so its top is the host's
+   * It and its margins are as high as the container, so its top is the host's
    * top and its margin.
    */
   function getArrowCentreOffset(select: Select): number {
