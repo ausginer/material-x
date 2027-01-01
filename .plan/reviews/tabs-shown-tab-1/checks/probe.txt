@@ -1,0 +1,204 @@
+== chromium, tests/tabs/zz-probe-1.browser.test.ts at the head
+Tests  31 passed (31) | 13s, load 9.75
+tabs 1 the slot goes before the second bar's own slot, scrollable, second scrolled to its end | {"first":60,"second":0,"cut":[0,0]}
+tabs 2 the same in fixed bars: motion start and the drawn tab | {"start":310,"drawn":310}
+tabs 3 two tabs in the moved slot; the page selects the one, then the other | {"start":90,"drawn":90,"other":1}
+tabs 4 moves, selects, then selects a tab that was in the second bar | {"start":110,"drawn":110}
+tabs 5 the slot goes out of every bar, scrollable, and the page selects the tab | {"first":60,"anims":0}
+tabs 6 moves, selects, and moves the slot back in one task | {"anims":0,"transform":"none","tabStop":null,"selectedOther":true}
+tabs 7 a motion that frames have drawn, then the slot moves in a later task | {"before":1,"after":0,"transform":"none"}
+tabs 8 the slot attribute of the passing slot changes, in a wrapper in a wrapper | {"first":60,"second":0,"cut":[0,0],"start":1}
+tabs 9 a tab that is the slot's fallback content, not shown, is selected | {"before":60,"after":60,"anims":0}
+tabs 10 a tab is removed, selected and put back at the end | {"bar":60,"anims":0}
+tabs 11 a tab joins a detached container, is selected, and the container comes back | {"cut":[0,1020],"anims":0,"tabStop":null}
+tabs 12 a smooth scroll of the user by 300px goes on for 30ms, and the page selects a tab that is in view | {"during":false,"goesOn":false}
+tabs 12 a smooth scroll of the user by 300px goes on for 100ms, and the page selects a tab that is in view | {"during":true,"goesOn":false}
+tabs 13 right-to-left: a wide scroll to the last, the first and a middle tab | [[0,0],[0,0],[0,0]]
+tabs 14 a fraction: the bar at 100.5px keeps its place when a tab in view is selected | {"at":101,"after":101}
+link-tabs 1 the slot goes before the second bar's own slot, scrollable, second scrolled to its end | {"first":60,"second":0,"cut":[0,0]}
+link-tabs 2 the same in fixed bars: motion start and the drawn tab | {"start":310,"drawn":310}
+link-tabs 3 two tabs in the moved slot; the page selects the one, then the other | {"start":90,"drawn":90,"other":1}
+link-tabs 4 moves, selects, then selects a tab that was in the second bar | {"start":110,"drawn":110}
+link-tabs 5 the slot goes out of every bar, scrollable, and the page selects the tab | {"first":60,"anims":0}
+link-tabs 6 moves, selects, and moves the slot back in one task | {"anims":0,"transform":"none","tabStop":null,"selectedOther":true}
+link-tabs 7 a motion that frames have drawn, then the slot moves in a later task | {"before":1,"after":0,"transform":"none"}
+link-tabs 8 the slot attribute of the passing slot changes, in a wrapper in a wrapper | {"first":60,"second":0,"cut":[0,0],"start":1}
+link-tabs 9 a tab that is the slot's fallback content, not shown, is selected | {"before":60,"after":60,"anims":0}
+link-tabs 10 a tab is removed, selected and put back at the end | {"bar":60,"anims":0}
+link-tabs 11 a tab joins a detached container, is selected, and the container comes back | {"cut":[0,1020],"anims":0,"tabStop":null}
+link-tabs 12 a smooth scroll of the user by 300px goes on for 30ms, and the page selects a tab that is in view | {"during":false,"goesOn":false}
+link-tabs 12 a smooth scroll of the user by 300px goes on for 100ms, and the page selects a tab that is in view | {"during":true,"goesOn":false}
+link-tabs 13 right-to-left: a wide scroll to the last, the first and a middle tab | [[0,0],[0,0],[0,0]]
+link-tabs 14 a fraction: the bar at 100.5px keeps its place when a tab in view is selected | {"at":101,"after":101}
+tabs 15 panels of a moved and selected tab, in the same task and a frame later | {"sync":[false,false,false,true],"aria":false,"later":[false,false,false,true],"ariaLater":false,"tabStops":["-1","-1","-1",null]}
+
+== chromium, tests/tabs/zz-probe-1.browser.test.ts with the sources of origin/main
+Tests  31 passed (31) | 13s, load 9.92
+tabs 1 the slot goes before the second bar's own slot, scrollable, second scrolled to its end | {"first":60,"second":387,"cut":[387,0]}
+tabs 2 the same in fixed bars: motion start and the drawn tab | {"start":null,"drawn":310}
+tabs 3 two tabs in the moved slot; the page selects the one, then the other | {"start":null,"drawn":90,"other":0}
+tabs 4 moves, selects, then selects a tab that was in the second bar | {"start":110,"drawn":110}
+tabs 5 the slot goes out of every bar, scrollable, and the page selects the tab | {"first":60,"anims":0}
+tabs 6 moves, selects, and moves the slot back in one task | {"anims":0,"transform":"none","tabStop":null,"selectedOther":true}
+tabs 7 a motion that frames have drawn, then the slot moves in a later task | {"before":1,"after":0,"transform":"none"}
+tabs 8 the slot attribute of the passing slot changes, in a wrapper in a wrapper | {"first":60,"second":0,"cut":[0,0],"start":0}
+tabs 9 a tab that is the slot's fallback content, not shown, is selected | {"before":60,"after":60,"anims":0}
+tabs 10 a tab is removed, selected and put back at the end | {"bar":60,"anims":0}
+tabs 11 a tab joins a detached container, is selected, and the container comes back | {"cut":[0,1020],"anims":0,"tabStop":null}
+tabs 12 a smooth scroll of the user by 300px goes on for 30ms, and the page selects a tab that is in view | {"during":false,"goesOn":false}
+tabs 12 a smooth scroll of the user by 300px goes on for 100ms, and the page selects a tab that is in view | {"during":true,"goesOn":false}
+tabs 13 right-to-left: a wide scroll to the last, the first and a middle tab | [[0,0],[0,0],[0,0]]
+tabs 14 a fraction: the bar at 100.5px keeps its place when a tab in view is selected | {"at":101,"after":101}
+link-tabs 1 the slot goes before the second bar's own slot, scrollable, second scrolled to its end | {"first":60,"second":387,"cut":[387,0]}
+link-tabs 2 the same in fixed bars: motion start and the drawn tab | {"start":null,"drawn":310}
+link-tabs 3 two tabs in the moved slot; the page selects the one, then the other | {"start":null,"drawn":90,"other":0}
+link-tabs 4 moves, selects, then selects a tab that was in the second bar | {"start":110,"drawn":110}
+link-tabs 5 the slot goes out of every bar, scrollable, and the page selects the tab | {"first":60,"anims":0}
+link-tabs 6 moves, selects, and moves the slot back in one task | {"anims":0,"transform":"none","tabStop":null,"selectedOther":true}
+link-tabs 7 a motion that frames have drawn, then the slot moves in a later task | {"before":1,"after":0,"transform":"none"}
+link-tabs 8 the slot attribute of the passing slot changes, in a wrapper in a wrapper | {"first":60,"second":0,"cut":[0,0],"start":0}
+link-tabs 9 a tab that is the slot's fallback content, not shown, is selected | {"before":60,"after":60,"anims":0}
+link-tabs 10 a tab is removed, selected and put back at the end | {"bar":60,"anims":0}
+link-tabs 11 a tab joins a detached container, is selected, and the container comes back | {"cut":[0,1020],"anims":0,"tabStop":null}
+link-tabs 12 a smooth scroll of the user by 300px goes on for 30ms, and the page selects a tab that is in view | {"during":false,"goesOn":false}
+link-tabs 12 a smooth scroll of the user by 300px goes on for 100ms, and the page selects a tab that is in view | {"during":true,"goesOn":false}
+link-tabs 13 right-to-left: a wide scroll to the last, the first and a middle tab | [[0,0],[0,0],[0,0]]
+link-tabs 14 a fraction: the bar at 100.5px keeps its place when a tab in view is selected | {"at":101,"after":101}
+tabs 15 panels of a moved and selected tab, in the same task and a frame later | {"sync":[false,false,false,false],"aria":false,"later":[false,false,false,true],"ariaLater":false,"tabStops":["-1","-1","-1",null]}
+
+== firefox, tests/tabs/zz-probe-1.browser.test.ts at the head
+Tests  31 passed (31) | 18s, load 16.22
+tabs 1 the slot goes before the second bar's own slot, scrollable, second scrolled to its end | {"first":60,"second":0,"cut":[0,0]}
+tabs 2 the same in fixed bars: motion start and the drawn tab | {"start":310,"drawn":310}
+tabs 3 two tabs in the moved slot; the page selects the one, then the other | {"start":90,"drawn":90,"other":1}
+tabs 4 moves, selects, then selects a tab that was in the second bar | {"start":110,"drawn":110}
+tabs 5 the slot goes out of every bar, scrollable, and the page selects the tab | {"first":60,"anims":0}
+tabs 6 moves, selects, and moves the slot back in one task | {"anims":0,"transform":"none","tabStop":null,"selectedOther":true}
+tabs 7 a motion that frames have drawn, then the slot moves in a later task | {"before":1,"after":0,"transform":"none"}
+tabs 8 the slot attribute of the passing slot changes, in a wrapper in a wrapper | {"first":60,"second":0,"cut":[0,0],"start":1}
+tabs 9 a tab that is the slot's fallback content, not shown, is selected | {"before":60,"after":60,"anims":0}
+tabs 10 a tab is removed, selected and put back at the end | {"bar":60,"anims":0}
+tabs 11 a tab joins a detached container, is selected, and the container comes back | {"cut":[0,1019],"anims":0,"tabStop":null}
+tabs 12 a smooth scroll of the user by 300px goes on for 30ms, and the page selects a tab that is in view | {"during":false,"goesOn":false}
+tabs 12 a smooth scroll of the user by 300px goes on for 100ms, and the page selects a tab that is in view | {"during":true,"goesOn":true}
+tabs 13 right-to-left: a wide scroll to the last, the first and a middle tab | [[0,0],[0,0],[0,0]]
+tabs 14 a fraction: the bar at 100.5px keeps its place when a tab in view is selected | {"at":100.5,"after":100.5}
+link-tabs 1 the slot goes before the second bar's own slot, scrollable, second scrolled to its end | {"first":60,"second":0,"cut":[0,0]}
+link-tabs 2 the same in fixed bars: motion start and the drawn tab | {"start":310,"drawn":310}
+link-tabs 3 two tabs in the moved slot; the page selects the one, then the other | {"start":90,"drawn":90,"other":1}
+link-tabs 4 moves, selects, then selects a tab that was in the second bar | {"start":110,"drawn":110}
+link-tabs 5 the slot goes out of every bar, scrollable, and the page selects the tab | {"first":60,"anims":0}
+link-tabs 6 moves, selects, and moves the slot back in one task | {"anims":0,"transform":"none","tabStop":null,"selectedOther":true}
+link-tabs 7 a motion that frames have drawn, then the slot moves in a later task | {"before":1,"after":0,"transform":"none"}
+link-tabs 8 the slot attribute of the passing slot changes, in a wrapper in a wrapper | {"first":60,"second":0,"cut":[0,0],"start":1}
+link-tabs 9 a tab that is the slot's fallback content, not shown, is selected | {"before":60,"after":60,"anims":0}
+link-tabs 10 a tab is removed, selected and put back at the end | {"bar":60,"anims":0}
+link-tabs 11 a tab joins a detached container, is selected, and the container comes back | {"cut":[0,1019],"anims":0,"tabStop":null}
+link-tabs 12 a smooth scroll of the user by 300px goes on for 30ms, and the page selects a tab that is in view | {"during":true,"goesOn":true}
+link-tabs 12 a smooth scroll of the user by 300px goes on for 100ms, and the page selects a tab that is in view | {"during":true,"goesOn":true}
+link-tabs 13 right-to-left: a wide scroll to the last, the first and a middle tab | [[0,0],[0,0],[0,0]]
+link-tabs 14 a fraction: the bar at 100.5px keeps its place when a tab in view is selected | {"at":100.5,"after":100.5}
+tabs 15 panels of a moved and selected tab, in the same task and a frame later | {"sync":[false,false,false,true],"aria":false,"later":[false,false,false,true],"ariaLater":false,"tabStops":["-1","-1","-1",null]}
+
+== firefox, tests/tabs/zz-probe-1.browser.test.ts with the sources of origin/main
+Tests  31 passed (31) | 18s, load 17.26
+tabs 1 the slot goes before the second bar's own slot, scrollable, second scrolled to its end | {"first":60,"second":386.8333435058594,"cut":[386,0]}
+tabs 2 the same in fixed bars: motion start and the drawn tab | {"start":null,"drawn":310}
+tabs 3 two tabs in the moved slot; the page selects the one, then the other | {"start":null,"drawn":90,"other":0}
+tabs 4 moves, selects, then selects a tab that was in the second bar | {"start":110,"drawn":110}
+tabs 5 the slot goes out of every bar, scrollable, and the page selects the tab | {"first":60,"anims":0}
+tabs 6 moves, selects, and moves the slot back in one task | {"anims":0,"transform":"none","tabStop":null,"selectedOther":true}
+tabs 7 a motion that frames have drawn, then the slot moves in a later task | {"before":1,"after":1,"transform":"matrix(1.08963, 0, 0, 1, -153.503, 0)"}
+tabs 8 the slot attribute of the passing slot changes, in a wrapper in a wrapper | {"first":60,"second":0,"cut":[0,0],"start":0}
+tabs 9 a tab that is the slot's fallback content, not shown, is selected | {"before":60,"after":60,"anims":0}
+tabs 10 a tab is removed, selected and put back at the end | {"bar":60,"anims":0}
+tabs 11 a tab joins a detached container, is selected, and the container comes back | {"cut":[0,1019],"anims":0,"tabStop":null}
+tabs 12 a smooth scroll of the user by 300px goes on for 30ms, and the page selects a tab that is in view | {"during":false,"goesOn":true}
+tabs 12 a smooth scroll of the user by 300px goes on for 100ms, and the page selects a tab that is in view | {"during":true,"goesOn":true}
+tabs 13 right-to-left: a wide scroll to the last, the first and a middle tab | [[0,0],[0,0],[0,0]]
+tabs 14 a fraction: the bar at 100.5px keeps its place when a tab in view is selected | {"at":100.5,"after":100.5}
+link-tabs 1 the slot goes before the second bar's own slot, scrollable, second scrolled to its end | {"first":60,"second":386.8333435058594,"cut":[386,0]}
+link-tabs 2 the same in fixed bars: motion start and the drawn tab | {"start":null,"drawn":310}
+link-tabs 3 two tabs in the moved slot; the page selects the one, then the other | {"start":null,"drawn":90,"other":0}
+link-tabs 4 moves, selects, then selects a tab that was in the second bar | {"start":110,"drawn":110}
+link-tabs 5 the slot goes out of every bar, scrollable, and the page selects the tab | {"first":60,"anims":0}
+link-tabs 6 moves, selects, and moves the slot back in one task | {"anims":0,"transform":"none","tabStop":null,"selectedOther":true}
+link-tabs 7 a motion that frames have drawn, then the slot moves in a later task | {"before":1,"after":1,"transform":"matrix(1.09253, 0, 0, 1, -158.469, 0)"}
+link-tabs 8 the slot attribute of the passing slot changes, in a wrapper in a wrapper | {"first":60,"second":0,"cut":[0,0],"start":0}
+link-tabs 9 a tab that is the slot's fallback content, not shown, is selected | {"before":60,"after":60,"anims":0}
+link-tabs 10 a tab is removed, selected and put back at the end | {"bar":60,"anims":0}
+link-tabs 11 a tab joins a detached container, is selected, and the container comes back | {"cut":[0,1019],"anims":0,"tabStop":null}
+link-tabs 12 a smooth scroll of the user by 300px goes on for 30ms, and the page selects a tab that is in view | {"during":false,"goesOn":true}
+link-tabs 12 a smooth scroll of the user by 300px goes on for 100ms, and the page selects a tab that is in view | {"during":true,"goesOn":true}
+link-tabs 13 right-to-left: a wide scroll to the last, the first and a middle tab | [[0,0],[0,0],[0,0]]
+link-tabs 14 a fraction: the bar at 100.5px keeps its place when a tab in view is selected | {"at":100.5,"after":100.5}
+tabs 15 panels of a moved and selected tab, in the same task and a frame later | {"sync":[false,false,false,false],"aria":false,"later":[false,false,false,true],"ariaLater":false,"tabStops":["-1","-1","-1",null]}
+
+== webkit, tests/tabs/zz-probe-1.browser.test.ts at the head
+Tests  31 passed (31) | 16s, load 15.94
+tabs 1 the slot goes before the second bar's own slot, scrollable, second scrolled to its end | {"first":60,"second":0,"cut":[0,0]}
+tabs 2 the same in fixed bars: motion start and the drawn tab | {"start":310,"drawn":310}
+tabs 3 two tabs in the moved slot; the page selects the one, then the other | {"start":90,"drawn":90,"other":1}
+tabs 4 moves, selects, then selects a tab that was in the second bar | {"start":110,"drawn":110}
+tabs 5 the slot goes out of every bar, scrollable, and the page selects the tab | {"first":60,"anims":0}
+tabs 6 moves, selects, and moves the slot back in one task | {"anims":0,"transform":"none","tabStop":null,"selectedOther":true}
+tabs 7 a motion that frames have drawn, then the slot moves in a later task | {"before":1,"after":0,"transform":"none"}
+tabs 8 the slot attribute of the passing slot changes, in a wrapper in a wrapper | {"first":60,"second":0,"cut":[0,0],"start":1}
+tabs 9 a tab that is the slot's fallback content, not shown, is selected | {"before":60,"after":60,"anims":0}
+tabs 10 a tab is removed, selected and put back at the end | {"bar":60,"anims":0}
+tabs 11 a tab joins a detached container, is selected, and the container comes back | {"cut":[0,1020],"anims":0,"tabStop":null}
+tabs 12 a smooth scroll of the user by 300px goes on for 30ms, and the page selects a tab that is in view | {"during":true,"goesOn":false}
+tabs 12 a smooth scroll of the user by 300px goes on for 100ms, and the page selects a tab that is in view | {"during":true,"goesOn":false}
+tabs 13 right-to-left: a wide scroll to the last, the first and a middle tab | [[0,0],[0,0],[0,0]]
+tabs 14 a fraction: the bar at 100.5px keeps its place when a tab in view is selected | {"at":100,"after":100}
+link-tabs 1 the slot goes before the second bar's own slot, scrollable, second scrolled to its end | {"first":60,"second":0,"cut":[0,0]}
+link-tabs 2 the same in fixed bars: motion start and the drawn tab | {"start":310,"drawn":310}
+link-tabs 3 two tabs in the moved slot; the page selects the one, then the other | {"start":90,"drawn":90,"other":1}
+link-tabs 4 moves, selects, then selects a tab that was in the second bar | {"start":110,"drawn":110}
+link-tabs 5 the slot goes out of every bar, scrollable, and the page selects the tab | {"first":60,"anims":0}
+link-tabs 6 moves, selects, and moves the slot back in one task | {"anims":0,"transform":"none","tabStop":null,"selectedOther":true}
+link-tabs 7 a motion that frames have drawn, then the slot moves in a later task | {"before":1,"after":0,"transform":"none"}
+link-tabs 8 the slot attribute of the passing slot changes, in a wrapper in a wrapper | {"first":60,"second":0,"cut":[0,0],"start":1}
+link-tabs 9 a tab that is the slot's fallback content, not shown, is selected | {"before":60,"after":60,"anims":0}
+link-tabs 10 a tab is removed, selected and put back at the end | {"bar":60,"anims":0}
+link-tabs 11 a tab joins a detached container, is selected, and the container comes back | {"cut":[0,1020],"anims":0,"tabStop":null}
+link-tabs 12 a smooth scroll of the user by 300px goes on for 30ms, and the page selects a tab that is in view | {"during":true,"goesOn":false}
+link-tabs 12 a smooth scroll of the user by 300px goes on for 100ms, and the page selects a tab that is in view | {"during":true,"goesOn":false}
+link-tabs 13 right-to-left: a wide scroll to the last, the first and a middle tab | [[0,0],[0,0],[0,0]]
+link-tabs 14 a fraction: the bar at 100.5px keeps its place when a tab in view is selected | {"at":100,"after":100}
+tabs 15 panels of a moved and selected tab, in the same task and a frame later | {"sync":[false,false,false,true],"aria":false,"later":[false,false,false,true],"ariaLater":false,"tabStops":["-1","-1","-1",null]}
+
+== webkit, tests/tabs/zz-probe-1.browser.test.ts with the sources of origin/main
+Tests  31 passed (31) | 15s, load 14.85
+tabs 1 the slot goes before the second bar's own slot, scrollable, second scrolled to its end | {"first":60,"second":387,"cut":[387,0]}
+tabs 2 the same in fixed bars: motion start and the drawn tab | {"start":null,"drawn":310}
+tabs 3 two tabs in the moved slot; the page selects the one, then the other | {"start":null,"drawn":90,"other":0}
+tabs 4 moves, selects, then selects a tab that was in the second bar | {"start":110,"drawn":110}
+tabs 5 the slot goes out of every bar, scrollable, and the page selects the tab | {"first":60,"anims":0}
+tabs 6 moves, selects, and moves the slot back in one task | {"anims":0,"transform":"none","tabStop":null,"selectedOther":true}
+tabs 7 a motion that frames have drawn, then the slot moves in a later task | {"before":1,"after":0,"transform":"none"}
+tabs 8 the slot attribute of the passing slot changes, in a wrapper in a wrapper | {"first":60,"second":0,"cut":[0,0],"start":0}
+tabs 9 a tab that is the slot's fallback content, not shown, is selected | {"before":60,"after":60,"anims":0}
+tabs 10 a tab is removed, selected and put back at the end | {"bar":60,"anims":0}
+tabs 11 a tab joins a detached container, is selected, and the container comes back | {"cut":[0,1020],"anims":0,"tabStop":null}
+tabs 12 a smooth scroll of the user by 300px goes on for 30ms, and the page selects a tab that is in view | {"during":true,"goesOn":false}
+tabs 12 a smooth scroll of the user by 300px goes on for 100ms, and the page selects a tab that is in view | {"during":true,"goesOn":false}
+tabs 13 right-to-left: a wide scroll to the last, the first and a middle tab | [[0,0],[0,0],[0,0]]
+tabs 14 a fraction: the bar at 100.5px keeps its place when a tab in view is selected | {"at":100,"after":100}
+link-tabs 1 the slot goes before the second bar's own slot, scrollable, second scrolled to its end | {"first":60,"second":387,"cut":[387,0]}
+link-tabs 2 the same in fixed bars: motion start and the drawn tab | {"start":null,"drawn":310}
+link-tabs 3 two tabs in the moved slot; the page selects the one, then the other | {"start":null,"drawn":90,"other":0}
+link-tabs 4 moves, selects, then selects a tab that was in the second bar | {"start":110,"drawn":110}
+link-tabs 5 the slot goes out of every bar, scrollable, and the page selects the tab | {"first":60,"anims":0}
+link-tabs 6 moves, selects, and moves the slot back in one task | {"anims":0,"transform":"none","tabStop":null,"selectedOther":true}
+link-tabs 7 a motion that frames have drawn, then the slot moves in a later task | {"before":1,"after":0,"transform":"none"}
+link-tabs 8 the slot attribute of the passing slot changes, in a wrapper in a wrapper | {"first":60,"second":0,"cut":[0,0],"start":0}
+link-tabs 9 a tab that is the slot's fallback content, not shown, is selected | {"before":60,"after":60,"anims":0}
+link-tabs 10 a tab is removed, selected and put back at the end | {"bar":60,"anims":0}
+link-tabs 11 a tab joins a detached container, is selected, and the container comes back | {"cut":[0,1020],"anims":0,"tabStop":null}
+link-tabs 12 a smooth scroll of the user by 300px goes on for 30ms, and the page selects a tab that is in view | {"during":true,"goesOn":false}
+link-tabs 12 a smooth scroll of the user by 300px goes on for 100ms, and the page selects a tab that is in view | {"during":true,"goesOn":false}
+link-tabs 13 right-to-left: a wide scroll to the last, the first and a middle tab | [[0,0],[0,0],[0,0]]
+link-tabs 14 a fraction: the bar at 100.5px keeps its place when a tab in view is selected | {"at":100,"after":100}
+tabs 15 panels of a moved and selected tab, in the same task and a frame later | {"sync":[false,false,false,false],"aria":false,"later":[false,false,false,true],"ariaLater":false,"tabStops":["-1","-1","-1",null]}
+

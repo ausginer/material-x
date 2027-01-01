@@ -33,6 +33,7 @@ import {
   DIST,
   ENGINE,
   launchBrowser,
+  listPages,
   openPage,
   openPicker,
   pressSchemeButton,
@@ -395,6 +396,31 @@ describe('PK2: nothing before use', () => {
         ),
       ).resolves.toEqual([]);
     });
+  });
+
+  // Every page has the popover's template, so a sheet that `Swatch.astro`
+  // imported would reach them all (`repo:RD-285` property 3).
+  it('should have no rule of the swatch in the HTML or the style sheets of a page but Home', async () => {
+    const paths = await listPages();
+    const pages = await Promise.all(
+      paths.map(async (path) => {
+        const html = await readBuiltFile(path);
+        const sheets = await Promise.all(
+          [...html.matchAll(/<link\b[^>]*\brel="stylesheet"[^>]*>/gu)].map(
+            ([link]) => readBuiltFile(/\bhref="\/([^"]+)"/u.exec(link)![1]!),
+          ),
+        );
+
+        return { path, text: [html, ...sheets].join('\n') };
+      }),
+    );
+
+    expect(pages.length).toBeGreaterThan(1);
+    expect(
+      pages
+        .filter(({ text }) => text.includes('.swatch'))
+        .map(({ path }) => path),
+    ).toEqual(['material-x/index.html']);
   });
 
   it("should load the picker's script and the schemes on the first press", async () => {
@@ -1729,6 +1755,50 @@ describe("PK12: Home's bar", () => {
       await expect(readEntry(page)).resolves.toBe(entryOf('blue', 'vibrant'));
       await openPicker(page);
       await expect(readControlsOf(page, '#picker')).resolves.toEqual(expected);
+    } finally {
+      await page.context().close();
+    }
+  });
+
+  it('should pick a seed whose press begins before its elements upgrade and ends after it', async () => {
+    const page = await openStored(server.url, false, async (opened) => {
+      const press = async () => {
+        await opened.locator(`${BAR} input[value="blue"]`).hover();
+        await opened.mouse.down();
+      };
+      let pressed: Promise<void> | undefined;
+
+      // No module arrives until the press has begun.
+      await opened.route('**/*.js', async (route) => {
+        pressed ??= press();
+        await pressed;
+        await route.fallback();
+      });
+    });
+
+    try {
+      await waitForChrome(page);
+      await page.waitForFunction(
+        (bar) => !document.querySelector(`${bar} :not(:defined)`),
+        BAR,
+      );
+      await expect(readControlsOf(page, BAR)).resolves.toMatchObject({
+        seed: 'violet',
+      });
+
+      await page.mouse.up();
+
+      await expect
+        .poll(() => readControlsOf(page, BAR))
+        .toEqual({
+          seed: 'blue',
+          variant: 'vibrant',
+          dark: true,
+          text: '#2F6BFF · Vibrant',
+        });
+      await expect
+        .poll(() => readColors(page))
+        .toEqual(expectedColors(schemeOf('blue', 'vibrant'), 'dark'));
     } finally {
       await page.context().close();
     }

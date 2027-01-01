@@ -1,12 +1,13 @@
 /*
  * The rows of the projects' colors, B-1 to B-7 (`repo:RD-277`,
- * `.plan/ydinjs-site-1/ydinjs-site-plan.md`). They read the site built with a
- * page of each project, `tests/fixture/project-page.astro`, which also has a
- * part of each project.
+ * `.plan/ydinjs-site-1/ydinjs-site-plan.md`), and of the shapes that the
+ * picker brings (#1279). They read the site built with a page of each project,
+ * `tests/fixture/project-page.astro`, which also has a part of each project.
  */
 import { createHash } from 'node:crypto';
 import { readFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import type { Browser, Page } from 'playwright';
 import { PNG } from 'pngjs';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
@@ -686,6 +687,49 @@ describe('B-6: the swatches', () => {
               .getAttribute('value'),
           ).resolves.toBe(seed.id);
         }
+      });
+    });
+  }
+});
+
+describe('#1279: the shapes that the picker brings', () => {
+  for (const { id } of PROJECTS) {
+    it(`should draw the swatches of ${id} in the project's shape on a page that has none of the shapes itself`, async () => {
+      const css = await readFile(
+        fileURLToPath(
+          import.meta.resolve(`@ydinjs/material-x/shape/${SHAPES[id]!}.css`),
+        ),
+        'utf8',
+      );
+      const [outline] = /polygon\([^)]*\)/u.exec(css)!;
+
+      await withPage(open(id), async (page) => {
+        await expect(
+          page.evaluate(
+            (shapes) =>
+              shapes.filter((shape) =>
+                getComputedStyle(document.documentElement).getPropertyValue(
+                  `--md-shape-${shape}`,
+                ),
+              ),
+            Object.values(SHAPES),
+          ),
+        ).resolves.toEqual([]);
+
+        await openStillPicker(page);
+
+        const seeds = page.locator('#picker .seeds');
+        const drawn = await seeds.screenshot();
+
+        // The outline is the library's own and not the page's custom property,
+        // which is empty when the picker doesn't bring the shape.
+        await page.addStyleTag({
+          content: `#picker .swatch .shape, #picker .swatch::before, #picker .swatch::after {
+            clip-path: ${outline} !important;
+          }`,
+        });
+
+        expect(drawn.equals(await seeds.screenshot())).toBe(true);
       });
     });
   }

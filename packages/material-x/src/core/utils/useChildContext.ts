@@ -47,7 +47,9 @@ export type ChildContext<
  * parent releases the child, each value that it gave becomes `undefined`.
  *
  * The child alone writes the states, the ARIA and the attributes that result.
- * `actions` are its answers to the parent's questions and commands.
+ * `actions` are its answers to the parent's questions and commands. `onRelease`
+ * runs when the parent releases the child, before another parent's join goes on.
+ * In it, the child ends what the parent started by an action, such as a motion.
  *
  * @internal
  * @returns The function that reports a change in the child to the parent that
@@ -62,6 +64,7 @@ export function useChildContext<
   handlers: ChildValueHandlers<V>,
   // oxlint-disable-next-line typescript/no-unsafe-type-assertion
   actions: A = {} as A,
+  onRelease?: () => void,
 ): () => void {
   let given: Partial<V> = {};
 
@@ -90,6 +93,8 @@ export function useChildContext<
       for (const name in values) {
         handlers[name]?.(undefined, values[name]);
       }
+
+      onRelease?.();
     },
   };
 
