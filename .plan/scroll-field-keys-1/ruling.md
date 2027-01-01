@@ -124,8 +124,9 @@ Merge `origin/material-x/scroll-field-moves-1`, or `main` when #1354 is there, b
    - **The test stands in for what waits.** It lets the browser's own `scroll` event of the last move pass, blocks the page for 260ms, and gives the next move 20ms after that. Without the first of the three, that event starts the 200ms again, and the row passes with the fault.
    - **The row of the zoom doesn't run in WebKit,** which doesn't tell a page of a zoom (`RD-225`, known limits).
 3. **The reviewer's probe** [`real-keys.ts`](../reviews/scroll-field-keys-1/probes/real-keys.ts) with its aimed pause: the arrows in Firefox, 65 runs, and the two flings in Chromium, 20 runs each. Each run is right.
-4. **`proof-2` and `proof-3`** as the finding says. The repair removes neither comment.
-5. **The texts:** the report, and the status of `RD-225`'s second amendment of 2027-01-01.
+4. **#1387's witnesses of property 11:** its runs of the small steps, the notches and the finger on a page that is blocked for 260ms in every 600ms, 12 each. The probe is `.plan/scroll-field-pause-1/probes/pauses.browser.test.ts` on `material-x/scroll-field-pause-1`. The pull request says `Refs #1387`, whose four older rows have a unit of their own.
+5. **`proof-2` and `proof-3`** as the finding says. The repair removes neither comment.
+6. **The texts:** the report, and the status of `RD-225`'s second amendment of 2027-01-01.
 
 **Stop and return to the architect if** the `change` comes later than today on a page that isn't blocked, or a row that exists has to change for the repair.
 
