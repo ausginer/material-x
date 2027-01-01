@@ -75,3 +75,22 @@ I read the recheck's boxes for both cases and didn't run them again.
 ### proof-5: what the comment has to say
 
 The comment on the hidden lines in `field.styles.css` gives the reason why they aren't on the host's own pseudo-elements. It has to be true of the three elements that use the sheet: the host's `::before` and `::after` are the page's, except the `::after` of the select, which is its arrow. Only the comment changes.
+
+## The closure's finding, and the pairs of settings
+
+By the architect, on the coordinator's task, 2027-01-01, at `550c011a0`. It amends #1347 to revision 5, and the code stays.
+
+**The finding:** in an outlined field lower than 44px with an input line height lower than 24px, the letters of the label and of the value share up to 2 rows of pixels at 200% ([readings](checks/letters.txt), [probe](probes/letters.mts.txt), both by the architect of the closure). My own probe reads the same: 2 rows at 40px and 1 at 42px, and none from 44px.
+
+- **It is excepted.** Each of the two settings alone keeps the letters apart. A lower line leaves the value's letters nearer to the outline, where property 2 puts the label. To part them, the field would have to grow further, which #1347 rejects for a low field already.
+
+**To find what else is unread, I combined a field's public sizes:** the container height, the input line height and the icon size, with a value and without one, with a label, with a `<sup>` in it and without one ([readings](checks/pairs.txt), [probe](probes/pairs.mts.txt)). No other pair of settings breaks a property. An icon of any size read changes nothing. But four sentences of the contract were wider than what holds:
+
+| The case | What is drawn | In revision 5 |
+| --- | --- | --- |
+| An input line height lower than the text, which is 16px | At 100%, a filled field's icons are 1 or 2px lower than at `1d0c92426`, and a multiline one is 1 or 2px higher | No property is for it. Such a line cuts its letters |
+| A container height lower than the input line height | At 100%, the field is 3 to 12px higher than at `1d0c92426` | No property is for it. It was a rare case of property 4, for the filled text field alone |
+| A `<sup>` in the label, in a low outlined field, or in a filled one with a low line | At 200%, the letters share up to 4 rows at 40px and 6 with a low line, and 1 row in a filled field | Outside property 1 whole. Revision 3 took it out of the overlap of the boxes only |
+| A multiline field with a container height above 56px | The icons and the label at rest stand where they do in a field of 56px, and not in the middle, as at `1d0c92426` | Property 3 says so |
+
+**Not read with a second setting:** the gaps and the paddings along the line, because they move nothing up or down, and the gap of the supporting text, which is below the container.

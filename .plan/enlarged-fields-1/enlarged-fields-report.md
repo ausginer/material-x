@@ -82,3 +82,4 @@ Each mutation, in Chromium, failed at least one row of the two files:
 - A single-line field that is higher than its container height draws its value lower than its prefix, as at `1d0c92426`. It is #1357, and this unit leaves it.
 - In `mx-text-field`, the browser draws an input line of 16px 19px high. So the icons and the label at rest are 1.5px above the middle at 100%, as at `1d0c92426`, and 3px at 200%. Property 3 of #1347 excepts it.
 - A page's `::before` or `::after` that stays in the flow, in a field with a supporting text, makes the field 4px less high than at `1d0c92426`. Property 4 excepts it.
+- In an outlined field lower than 44px with an input line height lower than 24px, the letters of the raised label and of the value share up to 2 rows of pixels at 200%. Property 1 excepts it. With a `<sup>` in the label, they share up to 4 rows in a field of 40px, and up to 6 with such a line height too. Property 1 is for a plain label.
