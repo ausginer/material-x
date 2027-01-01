@@ -91,19 +91,7 @@ export function useInteractiveListItemCore(
  * Attaches an interactive list item's behavior to its target, the native
  * element of its shadow tree, to its `.ripple` element and to its `actions`
  * slot, all of which the component finds and passes. `useListItemBehavior`
- * comes first, with the target as the item's box, and the two take each other's
- * result:
- *
- * ```ts given host: ListInteractiveItemCore, target: HTMLButtonElement, ripple: HTMLElement, lead: HTMLSlotElement, trail: HTMLSlotElement, actions: HTMLSlotElement, slots: Iterable<HTMLSlotElement>
- * import { useListItemBehavior } from './ListItemCore.ts';
- *
- * const updateSortable = useListItemBehavior(
- *   host, target, lead, trail, actions, slots, () => endWave(),
- * );
- * const endWave = useInteractiveListItemBehavior(
- *   host, target, ripple, actions, 'true', updateSortable,
- * );
- * ```
+ * comes first, with the target as the item's box, and returns `updateSortable`.
  *
  * The item's press, from its native element, moves the host's `--_press`,
  * which mixes the container's corners at rest and pressed (`repo:RD-164`). A
@@ -159,10 +147,6 @@ export function useInteractiveListItemCore(
  *
  * A `click` that no press made stays the item's: a page's script's, and the one
  * that the browser fires for the item's access key.
- *
- * @returns The function that ends the wave of the item's press. Drag takes the
- * pointer from the item, which then hears no release of a touch, and the wave
- * would stay after the drop (#1366).
  */
 export function useInteractiveListItemBehavior(
   host: ListInteractiveItemCore,
@@ -171,11 +155,11 @@ export function useInteractiveListItemBehavior(
   actions: HTMLSlotElement,
   current: 'page' | 'true',
   updateSortable: () => void,
-): () => void {
+): void {
   useDisableable(host, target);
   useARIA(host, target, withoutReferences);
   useARIAReferences(host, [target], [target]);
-  const endWave = useRipple(host, ripple, target, target);
+  useRipple(host, ripple, target, target);
   const press = usePress(host, host, target, () => host.disabled);
 
   // An event on the space, which is the host's own box and the `actions` slot's,
@@ -273,6 +257,4 @@ export function useInteractiveListItemBehavior(
       updateSortable();
     }),
   });
-
-  return endWave;
 }

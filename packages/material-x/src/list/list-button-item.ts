@@ -90,9 +90,8 @@ export default class ListButtonItem extends ListButtonItemConstructor {
       root.querySelector<HTMLSlotElement>('.trail')!,
       actions,
       root.querySelectorAll('slot'),
-      () => endWave(),
     );
-    const endWave = useInteractiveListItemBehavior(
+    useInteractiveListItemBehavior(
       this,
       target,
       root.querySelector<HTMLElement>('.ripple')!,
