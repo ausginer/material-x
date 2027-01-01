@@ -2,7 +2,7 @@
 
 Read on 2027-01-01 at `main` `2992e0828`, and with the source of #1354 at `d0c4c0592` and at `be4333b19`, its head when this was written. **The cause is known, and the field is at fault, not the row.** #1354 has the same fault. No source is changed: the repair touches what #1354 changes and a sentence of `repo:RD-225` property 6, so an architect decides. A trial of it passes.
 
-**Since then, the [ruling](ruling.md) has decided, and the field is repaired** ([below](#the-repair)). The sections from _Cause_ on are about the source before the repair.
+**Since then, the [ruling](ruling.md) has decided, and the field is repaired** ([below](#the-repair)), also for [a pause of the page](#a-pause-of-the-page). The sections from _Cause_ on are about the source before the repair.
 
 ## The repair
 
@@ -30,7 +30,48 @@ Made on 2027-01-01 at `1da54d4dc`, on `863362209`, which has #1354's `be4333b19`
 - **On a busy machine:** with the page blocked for 260ms in every 600ms, all 11 rows pass in 12 of 12 runs in the three engines. That first showed that the number's size isn't at its end yet at times, so these rows don't read it.
 - **The suites:** the field's 379 rows pass in Chromium, and the scrolling file's 127 in Firefox.
 
-**Not read:** a press on a number and a screen reader's adjustment, which use the same code as a key, a key that turns a finger's fling back, and the merge queue's runners.
+**Not read:** a screen reader's adjustment, which uses the same code as a key, and the merge queue's runners. The [feature proof](../reviews/scroll-field-keys-1/feature-proof-claude.md) has read a press on a number and a key that turns a finger's fling back.
+
+## A pause of the page
+
+Made on 2027-01-01 at `f1aa96092`, with #1354 merged at `723f49a8f`. It answers `proof-1` to `proof-3` of the feature proof, by `repo:RD-225` property 11 and the [ruling](ruling.md#a-pause-of-the-page). **The repair holds in every run that the ruling asks for. One case of property 11 is left, and it is a question for the architect** ([below](#a-pause-that-begins-late)).
+
+- **What the field does.** It waits for its 200ms in two parts, 150ms and 50ms, each with a timer in the same variable. So `isMoving` and each place that stops the timer see the second part as the first.
+- **`proof-2`:** the sentence that gave a wrong reason is gone from `go`.
+- **`proof-3`:** the comment of `olderSign` says that the direction can be the one of the scroll to the key's number.
+
+[Every reading](checks/pause-repaired.txt) is saved. _Before_ is this source with one timer of 200ms:
+
+| Reading | Before | Repaired |
+| --- | --- | --- |
+| The three new rows, Chromium | Each fails in 10 of 10 runs | Each passes in 8 of 8 |
+| The reviewer's arrows with the aimed pause, Firefox | 58 of 65, by the reviewer | 65 of 65 |
+| His two flings with it, Chromium | 2 of 47, by the reviewer | 40 of 40 |
+| Small steps on #1387's blocked page, Chromium | 11 of 12 | 12 of 12 |
+| Notches on it | 0 of 12 | 12 of 12 |
+| The finger after a zoom on it | 7 of 12 | 12 of 12 |
+| The probes of the keys and the glide, Firefox | Not read again | 250 of 250 |
+| The `change` after the last scroll event, without a pause, Chromium | 194 to 217ms | 198 to 216ms |
+
+- **The rows** are one for the steps of a wheel, one for a key that turns a scroll back and one for a number that is held after a zoom. The row of the wheel also fails when a new move doesn't stop the second part.
+- **The suite:** the field's 385 rows pass in Chromium, the visual ones left out. No row that existed has changed what it expects.
+- **Not read:** the rows and the suite in Firefox and WebKit, which the recheck runs, and the mutations of the first repair on this source.
+
+### A pause that begins late
+
+**When the page's pause begins in the last 50ms of the 200ms, the field still takes it for a rest,** as it did before the repair. The first part is then over, and the second runs out in the pause. Property 11 says that a step less than 200ms after the one before belongs to the same movement, so this case is against it. The ruling's pauses all begin at a step or at a scroll event, and don't show it. One run whose pause began after the 200ms isn't counted below.
+
+[The probe](probes/late-pause.browser.test.ts), in Chromium:
+
+| The pause | One timer | Repaired | [A trial](probes/late-pause.patch.txt) |
+| --- | --- | --- | --- |
+| Begins 0, 100 or 140ms after the last move | 0 of 36 right | 36 of 36 | 36 of 36 |
+| Begins 160, 175 or 190ms after it | 0 of 36 | 0 of 35 | 36 of 36 |
+| A real wheel, whose second step comes in such a pause | 3 of 24 | 4 of 22 | 24 of 24 |
+
+- **Who meets it:** a user whose steps are 150 to 200ms apart, on a page that pauses in just that time. The movement then gives two `change` events, or the field begins its way to a number between two steps.
+- **The trial** waits for the second part once more when its timer comes more than 10ms late. The `change` without a pause came after 191 to 212ms with it. Only this probe was run with it, and neither the rows nor the suite.
+- **The question for the architect:** does the unit take the second wait, or does property 11 name this case as a known limit?
 
 ## Cause
 
