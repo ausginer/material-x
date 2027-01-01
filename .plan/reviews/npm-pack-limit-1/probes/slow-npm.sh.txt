@@ -1,0 +1,8 @@
+#!/bin/sh
+echo "$(date +%T) called: npm $*, wait $SLOW_NPM_WAIT s" >> "$SLOW_NPM_LOG"
+sleep "$SLOW_NPM_WAIT"
+start=$(date +%s%N)
+/usr/local/bin/npm "$@"
+status=$?
+echo "$(date +%T) npm exited with $status after $(( ($(date +%s%N) - start) / 1000000 )) ms of its own" >> "$SLOW_NPM_LOG"
+exit $status
