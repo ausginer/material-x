@@ -19,21 +19,35 @@ import type { Fallible } from './drag.ts';
 import { Session } from './session.ts';
 
 /**
- * Call each method on the controller, as in `controller.requestDestroy()`: a
- * method may depend on the controller as its receiver.
+ * What the page holds of a `draggable`: it cancels the current operation, runs a
+ * step in it, and ends the controller. Call each method on the controller, as in
+ * `controller.requestDestroy()`: a method may depend on the controller as its
+ * receiver.
  */
 export interface DraggableController<Operation> {
   /**
-   * As `Drag.requestStep`, for whichever operation is current: the step receives
-   * the operation `activate` returned, from the end of activation until the drop
-   * or the decision, and `null` otherwise. It is called as a function, with no
-   * receiver, so pass a bound method or an arrow. The same function requested
-   * again before it runs runs once.
+   * Runs `step` with the current operation, while no hook and no other step runs.
+   * Write an operation's state through it from code outside a hook, such as a method
+   * that the page calls. `Drag.requestStep` does the same for one operation alone,
+   * and says when the step runs.
+   *
+   * The same function requested again before it runs runs once.
+   *
+   * @param step - Receives the operation that `activate` returned, from the end of
+   *   activation until the drop or the decision, and `null` otherwise. It is called
+   *   as a function, with no receiver, so pass a bound method or an arrow.
    */
   requestStep(step: (this: void, operation: Operation | null) => void): void;
-  /** The first decision wins. Nothing happens on an idle controller. */
+  /**
+   * Cancels the current operation, and gives `reason` to its outcome. An outcome
+   * that is already decided stands. Nothing happens on an idle controller.
+   */
   requestCancel(reason?: unknown): void;
-  /** Every call returns one promise, settled after teardown. */
+  /**
+   * Ends the controller: it removes the listeners of the root, releases a running
+   * operation without its `settle` and `end`, and runs the disposers of `use`. Every
+   * call returns one promise, settled after that teardown.
+   */
   requestDestroy(): Promise<void>;
   /**
    * Controller-lifetime cleanup: runs on destruction, last in first out, and

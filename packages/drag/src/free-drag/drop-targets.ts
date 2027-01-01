@@ -144,12 +144,35 @@ class ElementTargetTracker implements DropTargetTracker {
 }
 
 /**
- * Tracks the target under the pointer. The mark follows the pointer at most once
- * per frame, and the targets are measured only when stale: at the first
- * resolution of each operation, after a scroll, a resize or `invalidate()`, and
- * at the drop.
- * The operation's release removes the mark. An accepted drop stays where it was
- * dropped, and the consumer commits it in `onEnd`.
+ * Adds drag and drop to `freeDrag`: the target under the pointer has the
+ * `data-drop-over` attribute during the drag, so a page can style it, and the
+ * request of the drop names it. Give it to `freeDrag` as `targets`.
+ *
+ * In this example, a card moves into the zone that it is dropped on:
+ *
+ * ```ts given card: HTMLElement
+ * import { freeDrag, FreeDragResolution } from '@ydinjs/drag/free-drag.js';
+ *
+ * freeDrag(card, {
+ *   targets: dropTargets({
+ *     targets: () => [...document.querySelectorAll<HTMLElement>('.zone')],
+ *   }),
+ *   onDrop: ({ target }) =>
+ *     target ? FreeDragResolution.accept() : FreeDragResolution.reject(),
+ *   onEnd(result) {
+ *     if (result.type === 'accepted') {
+ *       result.request.target!.append(card);
+ *     }
+ *   },
+ * });
+ * ```
+ *
+ * An accepted drop stays where it was dropped, so commit it in `onEnd`, as here.
+ *
+ * The attribute follows the pointer at most once per frame, and is removed however
+ * the drag ends. The targets are measured at the first use in each drag, after a
+ * scroll, a resize or the controller's `invalidate()`, and at the drop. Call
+ * `invalidate()` when they move for another reason.
  */
 export function dropTargets(options: DropTargetsOptions): DropTargets {
   return (drag, window) => new ElementTargetTracker(drag, window, options);

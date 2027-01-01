@@ -1,0 +1,19 @@
+draggable | words 302 | the whole text before the tags: true | tags: 
+requestStep | words 190 | the whole text before the tags: true | tags: param
+requestCancel | words 19 | the whole text before the tags: true | tags: 
+activate | words 51 | the whole text before the tags: true | tags: param
+requestStep | words 57 | the whole text before the tags: true | tags: param
+requestCancel | words 23 | the whole text before the tags: true | tags: 
+requestDestroy | words 34 | the whole text before the tags: true | tags: 
+items | words 253 | the whole text before the tags: true | tags: 
+sortable | words 195 | the whole text before the tags: true | tags: 
+invalidate | words 43 | the whole text before the tags: true | tags: 
+PlaceholderFactory | words 71 | the whole text before the tags: true | tags: 
+y | words 185 | the whole text before the tags: true | tags: 
+layoutAnimation | words 62 | the whole text before the tags: true | tags: 
+freeDrag | words 154 | the whole text before the tags: true | tags: 
+invalidate | words 35 | the whole text before the tags: true | tags: 
+dropTargets | words 158 | the whole text before the tags: true | tags: 
+landing | words 75 | the whole text before the tags: true | tags: 
+Lifter | words 178 | the whole text before the tags: true | tags: 
+acquire | words 71 | the whole text before the tags: true | tags: param param throws

@@ -1,0 +1,26 @@
+Testing types with tsc and vue-tsc is an experimental feature.
+Breaking changes might not follow SemVer, please pin Vitest's version when using it.
+
+ RUN  v5.1.0 /workspaces/worktrees/f/packages/drag
+
+ ✓ |browser (chromium)| tests/jsdoc-examples.browser.test.ts:15 > draggable: the handle sets the width from the first sample, and Escape gives it back 240ms
+ ✓ |browser (chromium)| tests/jsdoc-examples.browser.test.ts:57 > Drag.requestStep: a scroll runs the step, until the drag ends 165ms
+ ✓ |browser (chromium)| tests/jsdoc-examples.browser.test.ts:85 > SortableConfig.items: a row is added during a drag 283ms
+ ✓ |browser (chromium)| tests/jsdoc-examples.browser.test.ts:122 > sortable: a drag and an arrow key reorder, and focus stays on the row 234ms
+ ✓ |browser (chromium)| tests/jsdoc-examples.browser.test.ts:145 > freeDrag: each drop is committed 333ms
+ ✓ |browser (chromium)| tests/jsdoc-examples.browser.test.ts:172 > dropTargets: the card moves into the zone, which has the attribute until then 334ms
+ ✓ |browser (chromium)| tests/jsdoc-examples.browser.test.ts:202 > Lifter: the card is lifted, and flies home 351ms
+ ✓ |consumer (chromium)| tests/jsdoc-examples.browser.test.ts:15 > draggable: the handle sets the width from the first sample, and Escape gives it back 236ms
+ ✓ |consumer (chromium)| tests/jsdoc-examples.browser.test.ts:57 > Drag.requestStep: a scroll runs the step, until the drag ends 163ms
+ ✓ |consumer (chromium)| tests/jsdoc-examples.browser.test.ts:85 > SortableConfig.items: a row is added during a drag 284ms
+ ✓ |consumer (chromium)| tests/jsdoc-examples.browser.test.ts:122 > sortable: a drag and an arrow key reorder, and focus stays on the row 233ms
+ ✓ |consumer (chromium)| tests/jsdoc-examples.browser.test.ts:145 > freeDrag: each drop is committed 336ms
+ ✓ |consumer (chromium)| tests/jsdoc-examples.browser.test.ts:172 > dropTargets: the card moves into the zone, which has the attribute until then 365ms
+ ✓ |consumer (chromium)| tests/jsdoc-examples.browser.test.ts:202 > Lifter: the card is lifted, and flies home 349ms
+
+ Test Files  2 passed (2)
+      Tests  14 passed (14)
+Type Errors  no errors
+   Start at  05:22:03
+   Duration  7.71s (tests 71%, worker 24%, setup 3%, import 2%)
+

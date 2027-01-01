@@ -109,12 +109,13 @@ function startLandingAnimation(
 }
 
 /**
- * Composes a landing: an additive flight from where the visual was released,
- * with the visual above its siblings for the flight. Without it, a behavior
- * measures no landing target and the lift starts no animation. With
- * `prefers-reduced-motion: reduce`, every landing it starts has zero duration,
- * and the `duration` function is still called. It returns a new value per call
- * and holds no state.
+ * Makes a released visual fly to the place where it lands, where it would otherwise
+ * jump. Give it to `sortable` or `freeDrag` as its `landing`, or to `Lift.land` in
+ * a behavior of your own. One value can serve several controllers.
+ *
+ * The flight is added to the other animations of the visual, which is above its
+ * siblings until the flight ends. With `prefers-reduced-motion: reduce`, every
+ * landing has zero duration, and a `duration` function is still called.
  */
 export function landing(options: LandingOptions = {}): Landing {
   const {

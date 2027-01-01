@@ -107,16 +107,24 @@ class YAxisGeometry implements InsertionGeometry {
 }
 
 /**
- * The axis rule for a single column. The rows' centers must increase along y in
- * the collection's order: a reversed column, a row that isn't rendered, or a
- * transform that carries a row's center past a neighbor's is outside this rule.
- * Moving the placeholder must move only the rows it crosses, all by one distance:
- * a wrapping list is outside this rule, and so is a block column whose vertical
- * margins collapse on both sides of a row, unless the placeholder has the rows'
- * margins. The library gives it the lifted visual's margins, so a column whose
- * rows have the visual's margins meets the rule. A resolution measures only rows
- * it hasn't measured since the last scroll, resize or `invalidate()`: the rows
- * between the placeholder and the pointer, and one beyond.
+ * The axis rule for a list in a single column. The placeholder goes to the row
+ * whose center is nearest to the pointer along y, also when the pointer is beside
+ * the list. Use `xy` for items that wrap.
+ *
+ * The caller makes sure that:
+ *
+ * - The rows' centers increase along y in the collection's order. A reversed
+ *   column, a row that isn't rendered, or a transform that carries a row's center
+ *   past a neighbor's is outside this rule.
+ * - Moving the placeholder moves only the rows that it crosses, all by one
+ *   distance. A wrapping list is outside this rule. So is a block column whose
+ *   vertical margins collapse on both sides of a row, unless its rows have the
+ *   margins of the lifted visual, which the library gives to the placeholder.
+ * - The controller's `invalidate()` is called when rows change size or position
+ *   during a drag for another reason than a scroll or a resize. To find the
+ *   nearest row, the library measures only rows that it hasn't measured since
+ *   the last of these: those between the placeholder and the pointer, and one
+ *   beyond.
  */
 export function y(): AxisInstaller {
   return () => new YAxisGeometry();

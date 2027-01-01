@@ -27,20 +27,37 @@ import { type PlaceholderFactory, createPlaceholder } from './placement.ts';
 
 export type SortableConfig = Readonly<{
   /**
-   * The collection, pulled at each admission, at activation, and on `invalidate()`
-   * during a drag. It holds no duplicates and is in DOM order under `root`.
+   * Returns the items of the collection, in DOM order under `root` and without
+   * duplicates. It is called at each press and each arrow key, again when the drag
+   * starts, and on the controller's `invalidate()` during a drag. So a list that
+   * changes between drags or during a press needs no call.
    *
-   * The library keeps the array returned at activation, or at the last
-   * `invalidate()`, until the drop, and doesn't copy it. In that window, change it
-   * in place only when the change is complete before the library can read again:
-   * the array changed, the DOM showing the change, and `invalidate()` called. In a
-   * callback the library called, such as `onStart`, complete it before the callback
-   * returns. In your own code, such as an event handler, a timer or an `await`
-   * continuation, complete it within the microtasks that code queues. Otherwise
-   * leave the array unchanged, return a new array from later calls, and call
-   * `invalidate()` once the DOM shows the change. Never change it in place from
-   * `handle`, `visual`, `box` or the placeholder element's own callbacks. Between
-   * drags, during a press and from the drop on, change it freely.
+   * In this example, `items` is `() => rows`, and a row is added during a drag:
+   *
+   * ```ts given list: HTMLElement, controller: { invalidate(): void }
+   * let rows = [...list.querySelectorAll<HTMLElement>('.row')];
+   *
+   * function prepend(row: HTMLElement): void {
+   *   rows = [row, ...rows];
+   *   list.prepend(row);
+   *   controller.invalidate();
+   * }
+   * ```
+   *
+   * The library doesn't copy the array. It keeps the one returned when the drag
+   * started, or at the last `invalidate()`, until the drop. Between drags, during a
+   * press and from the drop on, change it freely. In the time that it is kept,
+   * change the collection in one of two ways:
+   *
+   * - **With a new array,** as here. Leave the kept array unchanged, return a new one
+   *   from later calls, and call `invalidate()` once the DOM shows the change.
+   * - **In place,** when the change is complete before the library can read again:
+   *   the array changed, the DOM showing the change, and `invalidate()` called. In a
+   *   callback that the library called, such as `onStart`, complete it before the
+   *   callback returns. In your own code, such as an event handler, a timer or an
+   *   `await` continuation, complete it within the microtasks that the code queues.
+   *   Never change the array in place from `handle`, `visual`, `box` or the
+   *   placeholder element's own callbacks.
    */
   items(): readonly HTMLElement[];
   axis: AxisInstaller;

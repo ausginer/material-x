@@ -247,10 +247,13 @@ class LayoutAnimationSink implements DisplacementSink {
 }
 
 /**
- * Written `displacement: layoutAnimation()`. Row animations outlive the operation
- * that started them, and the controller cancels what is running on destruction. With
- * `prefers-reduced-motion: reduce`, a row that moves starts none, and its running one
- * ends.
+ * Makes the rows that a drag pushes aside slide to their new places, where they
+ * would otherwise jump. Give it to `sortable` as its `displacement`:
+ * `displacement: layoutAnimation()`.
+ *
+ * A slide can go on after the drag that started it. The controller cancels the
+ * running ones when it is destroyed. With `prefers-reduced-motion: reduce`, a row
+ * that moves starts none, and its running one ends.
  */
 export function layoutAnimation({
   timing = DEFAULT_TIMING,

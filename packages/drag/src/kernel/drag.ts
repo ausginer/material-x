@@ -49,23 +49,44 @@ export type Drag<Operation = unknown> = Readonly<{
    */
   use(dispose: DragDisposer): void;
   /**
-   * Runs `step` in a pass: at once when no pass is running, otherwise between
-   * steps, in request order. The same step requested again before it runs runs
-   * once: steps coalesce by identity. The step receives the operation `activate`
-   * returned, from the end of activation until the drop or the decision, and
-   * `null` otherwise. It is called as a function, with no receiver, so pass a
-   * bound method or an arrow.
+   * Runs `step` while no hook and no other step of the controller runs. Write the
+   * operation's state through it from code outside a hook, such as a frame
+   * callback, a listener or a method that the page calls. Such code can run during
+   * any DOM write that the library makes, and a direct write would then change the
+   * running step.
    *
-   * Acts only while this operation is the controller's current one, so a
-   * retained `Drag` never reaches a later operation. Afterwards it does nothing:
+   * In this example, the operation has a method that measures the page again after
+   * a scroll:
+   *
+   * ```ts given drag: Drag<{ measure(): void }>
+   * const measure = (operation: { measure(): void } | null) => {
+   *   operation?.measure();
+   * };
+   *
+   * window.addEventListener('scroll', () => drag.requestStep(measure), {
+   *   capture: true,
+   *   signal: drag.signal,
+   * });
+   * ```
+   *
+   * The step runs at once when the library is running nothing for the controller,
+   * and otherwise between steps, in the order of the requests. The same function
+   * requested again before it runs runs once. So keep the function, as here: an
+   * arrow made at each request runs each time.
+   *
+   * It acts only while this operation is the controller's current one, so a `Drag`
+   * that you keep never reaches a later operation. Afterwards it does nothing:
    * cleanup after an operation belongs in `use`.
    *
-   * Code outside a hook, such as a consumer's method or a frame callback, must
-   * write operation state through this. Foreign code can run during any DOM write
-   * the kernel makes, and a direct write would change the running step.
+   * @param step - Receives the operation that `activate` returned, from the end of
+   *   activation until the drop or the decision, and `null` otherwise. It is called
+   *   as a function, with no receiver, so pass a bound method or an arrow.
    */
   requestStep(step: (this: void, operation: Operation | null) => void): void;
-  /** Acts only while this operation is current and undecided. */
+  /**
+   * Cancels this operation, and gives `reason` to its outcome. It acts only while
+   * the operation is current and undecided.
+   */
   requestCancel(reason?: unknown): void;
 }>;
 

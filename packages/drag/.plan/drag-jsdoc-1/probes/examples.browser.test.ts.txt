@@ -1,0 +1,239 @@
+import { expect, it } from 'vitest';
+import { draggable, type BehaviorOperation } from '../src/draggable.ts';
+import { dropTargets } from '../src/free-drag/drop-targets.ts';
+import { freeDrag, FreeDragResolution } from '../src/free-drag.ts';
+import { Lifter } from '../src/lift.ts';
+import { landing } from '../src/lift/landing.ts';
+import { y } from '../src/sortable/y.ts';
+import { ReorderResolution, sortable } from '../src/sortable.ts';
+import { centerOf, commands, faults, focusableList, frames, grab, log, makeBox, makeList, onCleanup, order, release, row } from './support/harness.ts';
+
+// Each block between two marks is the example of a JSDoc, copied by a script
+// without its imports.
+const widthOf = (element: Element) => element.getBoundingClientRect().width;
+
+it('draggable: the handle sets the width from the first sample, and Escape gives it back', async () => {
+  const pane = document.createElement('div');
+  pane.style.cssText = 'box-sizing:border-box;width:200px;height:80px;padding:10px;border:1px solid';
+  const handle = makeBox();
+  document.body.prepend(pane);
+// --- example
+const controller = draggable<number>(handle, {
+  admit: () => ({ item: handle, state: pane.offsetWidth }),
+  activate(drag, width) {
+    const draw = () => {
+      pane.style.width = `${width + drag.x - drag.originX}px`;
+    };
+
+    return {
+      start: draw,
+      move: draw,
+      end(outcome) {
+        if (outcome.type === 'canceled') {
+          pane.style.width = `${width}px`;
+        }
+      },
+    };
+  },
+});
+// ---
+  onCleanup(() => controller.requestDestroy());
+  const { x, y: top } = centerOf(handle);
+  await commands.pointerMove(x, top);
+  await commands.pointerDown();
+  await commands.pointerMove(x + 30, top);
+  expect(widthOf(pane)).toBe(230);
+  await commands.pointerMove(x + 50, top);
+  expect(widthOf(pane)).toBe(250);
+  await commands.keyPress('Escape');
+  expect(widthOf(pane)).toBe(200);
+  await commands.pointerUp();
+  await grab(handle, 40, 0);
+  await release();
+  expect(widthOf(pane)).toBe(240);
+  expect(faults).toEqual([]);
+});
+
+it('Drag.requestStep: a scroll runs the step, until the drag ends', async () => {
+  const box = makeBox();
+  let measured = 0;
+  const controller = draggable<undefined, unknown, BehaviorOperation & { measure(): void }>(box, {
+    admit: () => ({ item: box }),
+    activate(drag) {
+// --- example
+const measure = (operation: { measure(): void } | null) => {
+  operation?.measure();
+};
+
+window.addEventListener('scroll', () => drag.requestStep(measure), {
+  capture: true,
+  signal: drag.signal,
+});
+// ---
+      return { measure: () => { measured += 1; } };
+    },
+  });
+  onCleanup(() => controller.requestDestroy());
+  await grab(box, 40, 0);
+  window.dispatchEvent(new Event('scroll'));
+  expect(measured).toBe(1);
+  await release();
+  window.dispatchEvent(new Event('scroll'));
+  expect(measured).toBe(1);
+});
+
+it('SortableConfig.items: a row is added during a drag', async () => {
+  const list = makeList(3);
+  const added = makeList(1).firstElementChild as HTMLElement;
+  added.id = 'new';
+  let invalidate = () => {};
+  const controller = { invalidate: () => invalidate() };
+// --- example
+let rows = [...list.querySelectorAll<HTMLElement>('.row')];
+
+function prepend(row: HTMLElement): void {
+  rows = [row, ...rows];
+  list.prepend(row);
+  controller.invalidate();
+}
+// ---
+  const real = sortable(list, {
+    items: () => rows,
+    axis: y(),
+    onReorder({ item, next }) {
+      list.insertBefore(item, next);
+      return ReorderResolution.accept();
+    },
+    onEnd: ({ type }) => { log.push(type); },
+  });
+  invalidate = () => real.invalidate();
+  onCleanup(() => real.requestDestroy());
+  await grab(row('r0'), 0, 45);
+  prepend(added);
+  await frames();
+  await commands.pointerMove(20, 155, 3);
+  await frames();
+  await release();
+  expect(log).toEqual(['accepted']);
+  expect(order(list)).toBe('new,r1,r2,r0');
+  expect(faults).toEqual([]);
+});
+
+it('sortable: a drag and an arrow key reorder, and focus stays on the row', async () => {
+  const list = focusableList(3);
+// --- example
+const controller = sortable(list, {
+  items: () => [...list.querySelectorAll<HTMLElement>('.row')],
+  axis: y(),
+  onReorder({ item, next }) {
+    list.insertBefore(item, next);
+    return ReorderResolution.accept();
+  },
+});
+// ---
+  onCleanup(() => controller.requestDestroy());
+  await grab(row('r0'), 0, 45);
+  await release();
+  expect(order(list)).toBe('r1,r0,r2');
+  row('r0').focus();
+  await commands.keyPress('ArrowDown');
+  await frames();
+  expect(order(list)).toBe('r1,r2,r0');
+  expect(document.activeElement).toBe(row('r0'));
+});
+
+it('freeDrag: each drop is committed', async () => {
+  const box = makeBox();
+// --- example
+let x = 0;
+let y = 0;
+
+const controller = freeDrag(box, {
+  onDrop: () => FreeDragResolution.accept(),
+  onEnd(result) {
+    if (result.type === 'accepted') {
+      x += result.request.localDeltaX;
+      y += result.request.localDeltaY;
+      box.style.translate = `${x}px ${y}px`;
+    }
+  },
+});
+// ---
+  onCleanup(() => controller.requestDestroy());
+  await grab(box, 60, 40);
+  await release();
+  expect(box.style.translate).toBe('60px 40px');
+  await grab(box, 10, 20);
+  await release();
+  expect(box.style.translate).toBe('70px 60px');
+  expect(centerOf(box).x).toBeCloseTo(135, 0);
+});
+
+it('dropTargets: the card moves into the zone, which has the attribute until then', async () => {
+  const card = makeBox();
+  const zone = document.createElement('div');
+  zone.className = 'zone';
+  zone.style.cssText = 'position:absolute;left:200px;top:0;width:200px;height:200px';
+  document.body.append(zone);
+// --- example
+freeDrag(card, {
+  targets: dropTargets({
+    targets: () => [...document.querySelectorAll<HTMLElement>('.zone')],
+  }),
+  onDrop: ({ target }) =>
+    target ? FreeDragResolution.accept() : FreeDragResolution.reject(),
+  onEnd(result) {
+    if (result.type === 'accepted') {
+      result.request.target!.append(card);
+    }
+  },
+});
+// ---
+  await grab(card, 0, 60);
+  await release();
+  expect(card.parentElement).toBe(document.body);
+  await grab(card, 200, 0);
+  expect(zone.hasAttribute('data-drop-over')).toBe(true);
+  await release();
+  expect(zone.hasAttribute('data-drop-over')).toBe(false);
+  expect(card.parentElement).toBe(zone);
+});
+
+it('Lifter: the card is lifted, and flies home', async () => {
+  const card = makeBox();
+  const root = document.body;
+// --- example
+const lifter = new Lifter(window);
+const cardLanding = landing();
+const controller = draggable(root, {
+  admit: () => ({ item: card }),
+  activate(drag) {
+    const lift = lifter.acquire(drag);
+    const draw = () => {
+      lift.translate(drag.x - drag.originX, drag.y - drag.originY);
+    };
+
+    return {
+      start: draw,
+      move: draw,
+      settle() {
+        lift.land(lift.rect.left, lift.rect.top, cardLanding);
+      },
+    };
+  },
+});
+
+controller.use(() => lifter.cancelLanding());
+// ---
+  onCleanup(() => controller.requestDestroy());
+  const home = centerOf(card);
+  await grab(card, 60, 0);
+  expect(card.matches(':popover-open')).toBe(true);
+  expect(centerOf(card).x).toBeCloseTo(home.x + 60, 0);
+  await commands.pointerUp();
+  expect(card.matches(':popover-open')).toBe(false);
+  expect(card.getAnimations().length).toBeGreaterThan(0);
+  await Promise.all(card.getAnimations().map(({ finished }) => finished));
+  expect(centerOf(card).x).toBeCloseTo(home.x, 0);
+  expect(faults).toEqual([]);
+});
