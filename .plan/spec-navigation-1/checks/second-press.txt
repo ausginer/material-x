@@ -1,0 +1,57 @@
+The button to the top pressed twice, and the tree at the page's end, on the built site of 3a951cbec (the head was 3c3d032f7, which
+adds records alone), 2026-12-31. The probe is probes/second-press.ts.txt. Buttons at 390x844. Each position is scrollY and the
+address's fragment. The images are never answered.
+as-built: the link alone. step: a press adds a step to the history first, when the address already ends in #page-start.
+other-address: a press first takes #page-start from the address of the current step, and the link then adds its step.
+
+chromium 158.0.8127.18
+  as-built       mouse  opened at no fragment  at 3000 (no fragment) | press 0#page-start | at 5000#page-start | press 0#page-start | Tab: Pages | Back 3000 (no fragment) | Back left the page
+  as-built       mouse  opened at #page-start  at 3000#page-start | press 0#page-start | at 5000#page-start | press 0#page-start | Tab: Pages | Back left the page
+  as-built       Enter  opened at no fragment  at 3000 (no fragment) | press 0#page-start | at 5000#page-start | press 0#page-start | Tab: Pages | Back 3000 (no fragment) | Back left the page
+  as-built       Enter  opened at #page-start  at 3000#page-start | press 0#page-start | at 5000#page-start | press 0#page-start | Tab: Pages | Back left the page
+  step           mouse  opened at no fragment  at 3000 (no fragment) | press 0#page-start | at 5000#page-start | press 0#page-start | Tab: Pages | Back 0#page-start | Back 3000 (no fragment)
+  step           mouse  opened at #page-start  at 3000#page-start | press 0#page-start | at 5000#page-start | press 0#page-start | Tab: Pages | Back 0#page-start | Back 3000#page-start
+  step           Enter  opened at no fragment  at 3000 (no fragment) | press 0#page-start | at 5000#page-start | press 0#page-start | Tab: Pages | Back 0#page-start | Back 3000 (no fragment)
+  step           Enter  opened at #page-start  at 3000#page-start | press 0#page-start | at 5000#page-start | press 0#page-start | Tab: Pages | Back 0#page-start | Back 3000#page-start
+  other-address  mouse  opened at no fragment  at 3000 (no fragment) | press 0#page-start | at 5000#page-start | press 0#page-start | Tab: Pages | Back 5000 (no fragment) | Back 3000 (no fragment)
+  other-address  mouse  opened at #page-start  at 3000#page-start | press 0#page-start | at 5000#page-start | press 0#page-start | Tab: Pages | Back 5000 (no fragment) | Back 3000 (no fragment)
+  other-address  Enter  opened at no fragment  at 3000 (no fragment) | press 0#page-start | at 5000#page-start | press 0#page-start | Tab: Pages | Back 5000 (no fragment) | Back 3000 (no fragment)
+  other-address  Enter  opened at #page-start  at 3000#page-start | press 0#page-start | at 5000#page-start | press 0#page-start | Tab: Pages | Back 5000 (no fragment) | Back 3000 (no fragment)
+  end 1440x900 bar 0 to 64, field -17 to 39, list 47 to 795
+  end 1280x800 bar 0 to 64, field -17 to 39, list 47 to 695
+  end 1024x600 bar 0 to 64, field -33 to 23, list 31 to 479
+  end 844x390 bar 0 to 64, field -49 to 7, list 15 to 253
+firefox 159.0
+  as-built       mouse  opened at no fragment  at 3000 (no fragment) | press 0#page-start | at 5000#page-start | press 0#page-start | Tab: Pages | Back 3000 (no fragment) | Back left the page
+  as-built       mouse  opened at #page-start  at 3000#page-start | press 0#page-start | at 5000#page-start | press 0#page-start | Tab: Pages | Back left the page
+  as-built       Enter  opened at no fragment  at 3000 (no fragment) | press 0#page-start | at 5000#page-start | press 0#page-start | Tab: Pages | Back 3000 (no fragment) | Back left the page
+  as-built       Enter  opened at #page-start  at 3000#page-start | press 0#page-start | at 5000#page-start | press 0#page-start | Tab: Pages | Back left the page
+  step           mouse  opened at no fragment  at 3000 (no fragment) | press 0#page-start | at 5000#page-start | press 0#page-start | Tab: Pages | Back 5000#page-start | Back 3000 (no fragment)
+  step           mouse  opened at #page-start  at 3000#page-start | press 0#page-start | at 5000#page-start | press 0#page-start | Tab: Pages | Back 5000#page-start | Back 3000#page-start
+  step           Enter  opened at no fragment  at 3000 (no fragment) | press 0#page-start | at 5000#page-start | press 0#page-start | Tab: Pages | Back 5000#page-start | Back 3000 (no fragment)
+  step           Enter  opened at #page-start  at 3000#page-start | press 0#page-start | at 5000#page-start | press 0#page-start | Tab: Pages | Back 5000#page-start | Back 3000#page-start
+  other-address  mouse  opened at no fragment  at 3000 (no fragment) | press 0#page-start | at 5000#page-start | press 0#page-start | Tab: Pages | Back 5000 (no fragment) | Back 3000 (no fragment)
+  other-address  mouse  opened at #page-start  at 3000#page-start | press 0#page-start | at 5000#page-start | press 0#page-start | Tab: Pages | Back 5000 (no fragment) | Back 3000 (no fragment)
+  other-address  Enter  opened at no fragment  at 3000 (no fragment) | press 0#page-start | at 5000#page-start | press 0#page-start | Tab: Pages | Back 5000 (no fragment) | Back 3000 (no fragment)
+  other-address  Enter  opened at #page-start  at 3000#page-start | press 0#page-start | at 5000#page-start | press 0#page-start | Tab: Pages | Back 5000 (no fragment) | Back 3000 (no fragment)
+  end 1440x900 bar 0 to 64, field -17 to 39, list 47 to 795
+  end 1280x800 bar 0 to 64, field -17 to 39, list 47 to 695
+  end 1024x600 bar 0 to 64, field -33 to 23, list 31 to 479
+  end 844x390 bar 0 to 64, field -49 to 7, list 15 to 253
+webkit 27.2
+  as-built       mouse  opened at no fragment  at 3000 (no fragment) | press 0#page-start | at 5000#page-start | press 0#page-start | Tab: Pages | Back 3000 (no fragment) | Back left the page
+  as-built       mouse  opened at #page-start  at 3000#page-start | press 0#page-start | at 5000#page-start | press 0#page-start | Tab: Pages | Back left the page
+  as-built       Enter  opened at no fragment  at 3000 (no fragment) | press 0#page-start | at 5000#page-start | press 0#page-start | Tab: Pages | Back 3000 (no fragment) | Back left the page
+  as-built       Enter  opened at #page-start  at 3000#page-start | press 0#page-start | at 5000#page-start | press 0#page-start | Tab: Pages | Back left the page
+  step           mouse  opened at no fragment  at 3000 (no fragment) | press 0#page-start | at 5000#page-start | press 0#page-start | Tab: Pages | Back 5000#page-start | Back 3000 (no fragment)
+  step           mouse  opened at #page-start  at 3000#page-start | press 0#page-start | at 5000#page-start | press 0#page-start | Tab: Pages | Back 5000#page-start | Back 0#page-start
+  step           Enter  opened at no fragment  at 3000 (no fragment) | press 0#page-start | at 5000#page-start | press 0#page-start | Tab: Pages | Back 5000#page-start | Back 3000 (no fragment)
+  step           Enter  opened at #page-start  at 3000#page-start | press 0#page-start | at 5000#page-start | press 0#page-start | Tab: Pages | Back 5000#page-start | Back 0#page-start
+  other-address  mouse  opened at no fragment  at 3000 (no fragment) | press 0#page-start | at 5000#page-start | press 0#page-start | Tab: Pages | Back 5000 (no fragment) | Back 3000 (no fragment)
+  other-address  mouse  opened at #page-start  at 3000#page-start | press 0#page-start | at 5000#page-start | press 0#page-start | Tab: Pages | Back 5000 (no fragment) | Back 3000 (no fragment)
+  other-address  Enter  opened at no fragment  at 3000 (no fragment) | press 0#page-start | at 5000#page-start | press 0#page-start | Tab: Pages | Back 5000 (no fragment) | Back 3000 (no fragment)
+  other-address  Enter  opened at #page-start  at 3000#page-start | press 0#page-start | at 5000#page-start | press 0#page-start | Tab: Pages | Back 5000 (no fragment) | Back 3000 (no fragment)
+  end 1440x900 bar 0 to 64, field -17 to 39, list 47 to 795
+  end 1280x800 bar 0 to 64, field -17 to 39, list 47 to 695
+  end 1024x600 bar 0 to 64, field -33 to 23, list 31 to 479
+  end 844x390 bar 0 to 64, field -49 to 7, list 15 to 253

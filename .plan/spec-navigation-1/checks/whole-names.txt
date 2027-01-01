@@ -1,0 +1,15 @@
+probes/drawn.ts.txt, and Pagefind over a page whose name has the quiet part in a `<span>`. Read 2026-12-30 in the build of `5d4b3e77d` (its last change of the site is `865257555`), served by probes/serve.ts.txt.
+
+The accessibility tree of a list with the quiet part in a `<span>`:
+
+- group:
+  - text: 23 deprecated tokens left out of this table
+  - list:
+    - listitem:
+      - code: md.comp.full-screen-dialog.header.container.surface-tint-layer.color
+    - listitem:
+find in page true
+
+Pagefind's text of the page, with each name whole:
+
+t. 1 deprecated token md.comp.zebra-dialog.header.quokka.color. md.comp.plain-dialog.header.wombat.color.

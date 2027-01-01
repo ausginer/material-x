@@ -218,6 +218,22 @@ export function readSpecCopy(): Promise<SpecCopy> {
   return copy;
 }
 
+/**
+ * The copy's groups with their pages, in the order of the index. A group
+ * without a page is left out, as the rows' fixture copy has none of two.
+ */
+export function groupPages(
+  pages: readonly SpecPage[],
+): ReadonlyArray<
+  Readonly<{ group: Group; title: string; pages: readonly SpecPage[] }>
+> {
+  return GROUPS.map((group) => ({
+    group,
+    title: GROUP_TITLES[group],
+    pages: pages.filter((page) => page.group === group),
+  })).filter(({ pages: members }) => members.length > 0);
+}
+
 /** A page's file, byte for byte (`repo:RD-162` property 2). */
 export function readPageFile(page: SpecPage): Promise<Buffer> {
   return readFile(page.file);
