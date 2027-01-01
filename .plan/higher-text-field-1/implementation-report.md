@@ -1,6 +1,6 @@
 # A press beside the value, and the value of a higher field: implementation report
 
-**Written 2027-01-01 by the implementer,** on `material-x/higher-text-field-1`, for [#1357](https://github.com/ausginer/material-x/issues/1357) at revision 2, [#1370](https://github.com/ausginer/material-x/issues/1370) at revision 1 and [#1374](https://github.com/ausginer/material-x/issues/1374) at revision 0. `main` at `10490b1bb` is merged into the branch.
+**Written 2027-01-01 by the implementer,** on `material-x/higher-text-field-1`, for [#1357](https://github.com/ausginer/material-x/issues/1357) at revision 2, [#1370](https://github.com/ausginer/material-x/issues/1370) at revision 1 and [#1374](https://github.com/ausginer/material-x/issues/1374) at revision 0. `main` at `6f0d77d17` is merged into the branch.
 
 ## What changed
 
@@ -37,6 +37,7 @@ The rows with a tap run in Chromium alone, because only its touch has a command.
 ## Checks
 
 - In Chromium, the behavior rows of the text fields, search, list, select, tooltip and axe: 2326 pass, 12 are skipped. The spec rows of the text fields, search and select: 879 pass.
+- After `main` at `6f0d77d17` was merged, whose date picker has an `mx-text-field`: the 172 new rows, and the 807 behavior rows of the date picker and the list, pass in Chromium. The other counts are from before that merge, at `10490b1bb`.
 - The typecheck and lint pass, each size row is inside its limit, and the legacy scan finds nothing.
 - Visual rows run only in CI.
 
