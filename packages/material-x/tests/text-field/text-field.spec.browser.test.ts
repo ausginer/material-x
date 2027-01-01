@@ -733,17 +733,21 @@ describe('text field edge contract', () => {
 type Typography = Readonly<{
   name: string;
   prefix: string;
+  /** The line's height, where `prefix` doesn't name it. */
+  lineHeight?: string;
   element: (field: HTMLElement) => HTMLElement;
 }>;
 
 /**
  * The prefix and the suffix are part of the input's line, so they take the
- * input text's typography.
+ * input text's typography. The label has the input's line height, so that its
+ * place follows the input's line when a phone enlarges the text.
  */
 const TYPOGRAPHY: readonly Typography[] = [
   {
     name: 'label',
     prefix: 'label-text',
+    lineHeight: 'input-text.line-height',
     element: (field) => getSlotted(field, 'label'),
   },
   {
@@ -781,9 +785,13 @@ describe('text field typography contract', () => {
   it.each(TYPOGRAPHY_ROWS)(
     'should set the $tag $name $typography.name in its typeface',
     async ({ tag, outlined, typography, ...variant }) => {
-      const tokens = ['font', 'size', 'weight', 'line-height', 'tracking'].map(
-        (name) => `${typography.prefix}.${name}`,
-      );
+      const tokens = [
+        `${typography.prefix}.font`,
+        `${typography.prefix}.size`,
+        `${typography.prefix}.weight`,
+        typography.lineHeight ?? `${typography.prefix}.line-height`,
+        `${typography.prefix}.tracking`,
+      ];
       const values = await resolveTokens(
         { ...variant, outlined },
         'rest',
@@ -809,6 +817,21 @@ describe('text field typography contract', () => {
         lineHeight: lineHeight!,
         letterSpacing: resolveComputed('letter-spacing', tracking!),
       });
+    },
+  );
+
+  it.each(CASES)(
+    "should give the $tag $name label the line height of Material's label",
+    async ({ tag, name, outlined }) => {
+      const token = `md.comp.${name}-text-field.label-text.line-height`;
+      const { values } = await commands.resolveMaterialTokens({
+        tokens: [token],
+      });
+      const field = await createField(tag, outlined);
+
+      expect(getComputedStyle(getSlotted(field, 'label')).lineHeight).toBe(
+        String(values[token]!),
+      );
     },
   );
 });

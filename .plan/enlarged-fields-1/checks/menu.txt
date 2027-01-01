@@ -1,0 +1,144 @@
+Read 2026-12-31 in Chromium, a phone of 412 by 900px. "after" is 8920584b1.
+## before filled 4, top 100% {"open":true,"field":[16,40,276,96],"menu":[16,96,326.9,276],"scroll":[176,176]}
+    {"h":44,"label":"64,110,310.9,130","cut":"","cutY":"","icon":"32,110,52,130","trail":"","selected":false}
+    {"h":44,"label":"64,154,259.3,174","cut":"","cutY":"","icon":"32,154,52,174","trail":"271.3,154,310.9,174","selected":true}
+    {"h":44,"label":"64,198,310.9,218","cut":"","cutY":"","icon":"32,198,52,218","trail":"","selected":false}
+    {"h":44,"label":"64,242,310.9,262","cut":"","cutY":"","icon":"32,242,52,262","trail":"","selected":false}
+
+## before filled 4, top 130% {"open":true,"field":[16,40,276,103.2],"menu":[16,103.2,392.9,283.2],"scroll":[176,176]}
+    {"h":44,"label":"64,114.2,376.9,140.2","cut":"","cutY":"","icon":"32,117.2,52,137.2","trail":"","selected":false}
+    {"h":44,"label":"64,158.2,315.3,184.2","cut":"","cutY":"","icon":"32,161.2,52,181.2","trail":"327.3,158.2,376.9,184.2","selected":true}
+    {"h":44,"label":"64,202.2,376.9,228.2","cut":"","cutY":"","icon":"32,205.2,52,225.2","trail":"","selected":false}
+    {"h":44,"label":"64,246.2,376.9,272.2","cut":"","cutY":"","icon":"32,249.2,52,269.2","trail":"","selected":false}
+
+## before filled 4, top 200% {"open":true,"field":[16,40,276,120],"menu":[16,120,412,348],"scroll":[224,224]}
+    {"h":56,"label":"64,130,396,170","cut":"","cutY":"","icon":"32,140,52,160","trail":"","selected":false}
+    {"h":56,"label":"64,186,307.4,226","cut":"","cutY":"","icon":"32,196,52,216","trail":"319.4,186,396,226","selected":true}
+    {"h":56,"label":"64,242,396,282","cut":"489/332","cutY":"","icon":"32,252,52,272","trail":"","selected":false}
+    {"h":56,"label":"64,298,396,338","cut":"","cutY":"","icon":"32,308,52,328","trail":"","selected":false}
+
+## before outlined 4, top 100% {"open":true,"field":[16,40,276,96],"menu":[16,96,326.9,276],"scroll":[176,176]}
+    {"h":44,"label":"64,110,310.9,130","cut":"","cutY":"","icon":"32,110,52,130","trail":"","selected":false}
+    {"h":44,"label":"64,154,259.3,174","cut":"","cutY":"","icon":"32,154,52,174","trail":"271.3,154,310.9,174","selected":true}
+    {"h":44,"label":"64,198,310.9,218","cut":"","cutY":"","icon":"32,198,52,218","trail":"","selected":false}
+    {"h":44,"label":"64,242,310.9,262","cut":"","cutY":"","icon":"32,242,52,262","trail":"","selected":false}
+
+## before outlined 4, top 130% {"open":true,"field":[16,40,276,103.2],"menu":[16,103.2,392.9,283.2],"scroll":[176,176]}
+    {"h":44,"label":"64,114.2,376.9,140.2","cut":"","cutY":"","icon":"32,117.2,52,137.2","trail":"","selected":false}
+    {"h":44,"label":"64,158.2,315.3,184.2","cut":"","cutY":"","icon":"32,161.2,52,181.2","trail":"327.3,158.2,376.9,184.2","selected":true}
+    {"h":44,"label":"64,202.2,376.9,228.2","cut":"","cutY":"","icon":"32,205.2,52,225.2","trail":"","selected":false}
+    {"h":44,"label":"64,246.2,376.9,272.2","cut":"","cutY":"","icon":"32,249.2,52,269.2","trail":"","selected":false}
+
+## before outlined 4, top 200% {"open":true,"field":[16,40,276,120],"menu":[16,120,412,348],"scroll":[224,224]}
+    {"h":56,"label":"64,130,396,170","cut":"","cutY":"","icon":"32,140,52,160","trail":"","selected":false}
+    {"h":56,"label":"64,186,307.4,226","cut":"","cutY":"","icon":"32,196,52,216","trail":"319.4,186,396,226","selected":true}
+    {"h":56,"label":"64,242,396,282","cut":"489/332","cutY":"","icon":"32,252,52,272","trail":"","selected":false}
+    {"h":56,"label":"64,298,396,338","cut":"","cutY":"","icon":"32,308,52,328","trail":"","selected":false}
+
+## before filled 10, middle 100% {"open":true,"field":[16,400,276,456],"menu":[16,456,326.9,900],"scroll":[440,440]}
+    {"h":44,"label":"64,470,310.9,490","cut":"","cutY":"","icon":"32,470,52,490","trail":"","selected":false}
+    {"h":44,"label":"64,514,259.3,534","cut":"","cutY":"","icon":"32,514,52,534","trail":"271.3,514,310.9,534","selected":false}
+    {"h":44,"label":"64,558,310.9,578","cut":"","cutY":"","icon":"32,558,52,578","trail":"","selected":false}
+    {"h":44,"label":"64,602,310.9,622","cut":"","cutY":"","icon":"32,602,52,622","trail":"","selected":false}
+
+## before filled 10, middle 130% {"open":true,"field":[16,400,276,463.2],"menu":[16,463.2,392.9,900],"scroll":[440,433]}
+    {"h":44,"label":"64,474.2,376.9,500.2","cut":"","cutY":"","icon":"32,477.2,52,497.2","trail":"","selected":false}
+    {"h":44,"label":"64,518.2,315.3,544.2","cut":"","cutY":"","icon":"32,521.2,52,541.2","trail":"327.3,518.2,376.9,544.2","selected":false}
+    {"h":44,"label":"64,562.2,376.9,588.2","cut":"","cutY":"","icon":"32,565.2,52,585.2","trail":"","selected":false}
+    {"h":44,"label":"64,606.2,376.9,632.2","cut":"","cutY":"","icon":"32,609.2,52,629.2","trail":"","selected":false}
+
+## before filled 10, middle 200% {"open":true,"field":[16,400,276,480],"menu":[16,480,412,900],"scroll":[560,416]}
+    {"h":56,"label":"64,490,396,530","cut":"","cutY":"","icon":"32,500,52,520","trail":"","selected":false}
+    {"h":56,"label":"64,546,307.4,586","cut":"","cutY":"","icon":"32,556,52,576","trail":"319.4,546,396,586","selected":false}
+    {"h":56,"label":"64,602,396,642","cut":"489/332","cutY":"","icon":"32,612,52,632","trail":"","selected":false}
+    {"h":56,"label":"64,658,396,698","cut":"","cutY":"","icon":"32,668,52,688","trail":"","selected":false}
+
+## before outlined 4, bottom 100% {"open":true,"field":[16,760,276,816],"menu":[16,580,326.9,760],"scroll":[176,176]}
+    {"h":44,"label":"64,594,310.9,614","cut":"","cutY":"","icon":"32,594,52,614","trail":"","selected":false}
+    {"h":44,"label":"64,638,259.3,658","cut":"","cutY":"","icon":"32,638,52,658","trail":"271.3,638,310.9,658","selected":true}
+    {"h":44,"label":"64,682,310.9,702","cut":"","cutY":"","icon":"32,682,52,702","trail":"","selected":false}
+    {"h":44,"label":"64,726,310.9,746","cut":"","cutY":"","icon":"32,726,52,746","trail":"","selected":false}
+
+## before outlined 4, bottom 130% {"open":true,"field":[16,760,276,823.2],"menu":[16,580,392.9,760],"scroll":[176,176]}
+    {"h":44,"label":"64,591,376.9,617","cut":"","cutY":"","icon":"32,594,52,614","trail":"","selected":false}
+    {"h":44,"label":"64,635,315.3,661","cut":"","cutY":"","icon":"32,638,52,658","trail":"327.3,635,376.9,661","selected":true}
+    {"h":44,"label":"64,679,376.9,705","cut":"","cutY":"","icon":"32,682,52,702","trail":"","selected":false}
+    {"h":44,"label":"64,723,376.9,749","cut":"","cutY":"","icon":"32,726,52,746","trail":"","selected":false}
+
+## before outlined 4, bottom 200% {"open":true,"field":[16,760,276,840],"menu":[16,532,412,760],"scroll":[224,224]}
+    {"h":56,"label":"64,542,396,582","cut":"","cutY":"","icon":"32,552,52,572","trail":"","selected":false}
+    {"h":56,"label":"64,598,307.4,638","cut":"","cutY":"","icon":"32,608,52,628","trail":"319.4,598,396,638","selected":true}
+    {"h":56,"label":"64,654,396,694","cut":"489/332","cutY":"","icon":"32,664,52,684","trail":"","selected":false}
+    {"h":56,"label":"64,710,396,750","cut":"","cutY":"","icon":"32,720,52,740","trail":"","selected":false}
+
+## after filled 4, top 100% {"open":true,"field":[16,40,276,96],"menu":[16,96,326.9,276],"scroll":[176,176]}
+    {"h":44,"label":"64,110,310.9,130","cut":"","cutY":"","icon":"32,110,52,130","trail":"","selected":false}
+    {"h":44,"label":"64,154,259.3,174","cut":"","cutY":"","icon":"32,154,52,174","trail":"271.3,154,310.9,174","selected":true}
+    {"h":44,"label":"64,198,310.9,218","cut":"","cutY":"","icon":"32,198,52,218","trail":"","selected":false}
+    {"h":44,"label":"64,242,310.9,262","cut":"","cutY":"","icon":"32,242,52,262","trail":"","selected":false}
+
+## after filled 4, top 130% {"open":true,"field":[16,40,276,108],"menu":[16,108,392.9,288],"scroll":[176,176]}
+    {"h":44,"label":"64,119,376.9,145","cut":"","cutY":"","icon":"32,122,52,142","trail":"","selected":false}
+    {"h":44,"label":"64,163,315.3,189","cut":"","cutY":"","icon":"32,166,52,186","trail":"327.3,163,376.9,189","selected":true}
+    {"h":44,"label":"64,207,376.9,233","cut":"","cutY":"","icon":"32,210,52,230","trail":"","selected":false}
+    {"h":44,"label":"64,251,376.9,277","cut":"","cutY":"","icon":"32,254,52,274","trail":"","selected":false}
+
+## after filled 4, top 200% {"open":true,"field":[16,40,276,136],"menu":[16,136,412,364],"scroll":[224,224]}
+    {"h":56,"label":"64,146,396,186","cut":"","cutY":"","icon":"32,156,52,176","trail":"","selected":false}
+    {"h":56,"label":"64,202,307.4,242","cut":"","cutY":"","icon":"32,212,52,232","trail":"319.4,202,396,242","selected":true}
+    {"h":56,"label":"64,258,396,298","cut":"489/332","cutY":"","icon":"32,268,52,288","trail":"","selected":false}
+    {"h":56,"label":"64,314,396,354","cut":"","cutY":"","icon":"32,324,52,344","trail":"","selected":false}
+
+## after outlined 4, top 100% {"open":true,"field":[16,40,276,96],"menu":[16,96,326.9,276],"scroll":[176,176]}
+    {"h":44,"label":"64,110,310.9,130","cut":"","cutY":"","icon":"32,110,52,130","trail":"","selected":false}
+    {"h":44,"label":"64,154,259.3,174","cut":"","cutY":"","icon":"32,154,52,174","trail":"271.3,154,310.9,174","selected":true}
+    {"h":44,"label":"64,198,310.9,218","cut":"","cutY":"","icon":"32,198,52,218","trail":"","selected":false}
+    {"h":44,"label":"64,242,310.9,262","cut":"","cutY":"","icon":"32,242,52,262","trail":"","selected":false}
+
+## after outlined 4, top 130% {"open":true,"field":[16,40,276,103.2],"menu":[16,103.2,392.9,283.2],"scroll":[176,176]}
+    {"h":44,"label":"64,114.2,376.9,140.2","cut":"","cutY":"","icon":"32,117.2,52,137.2","trail":"","selected":false}
+    {"h":44,"label":"64,158.2,315.3,184.2","cut":"","cutY":"","icon":"32,161.2,52,181.2","trail":"327.3,158.2,376.9,184.2","selected":true}
+    {"h":44,"label":"64,202.2,376.9,228.2","cut":"","cutY":"","icon":"32,205.2,52,225.2","trail":"","selected":false}
+    {"h":44,"label":"64,246.2,376.9,272.2","cut":"","cutY":"","icon":"32,249.2,52,269.2","trail":"","selected":false}
+
+## after outlined 4, top 200% {"open":true,"field":[16,40,276,120],"menu":[16,120,412,348],"scroll":[224,224]}
+    {"h":56,"label":"64,130,396,170","cut":"","cutY":"","icon":"32,140,52,160","trail":"","selected":false}
+    {"h":56,"label":"64,186,307.4,226","cut":"","cutY":"","icon":"32,196,52,216","trail":"319.4,186,396,226","selected":true}
+    {"h":56,"label":"64,242,396,282","cut":"489/332","cutY":"","icon":"32,252,52,272","trail":"","selected":false}
+    {"h":56,"label":"64,298,396,338","cut":"","cutY":"","icon":"32,308,52,328","trail":"","selected":false}
+
+## after filled 10, middle 100% {"open":true,"field":[16,400,276,456],"menu":[16,456,326.9,900],"scroll":[440,440]}
+    {"h":44,"label":"64,470,310.9,490","cut":"","cutY":"","icon":"32,470,52,490","trail":"","selected":false}
+    {"h":44,"label":"64,514,259.3,534","cut":"","cutY":"","icon":"32,514,52,534","trail":"271.3,514,310.9,534","selected":false}
+    {"h":44,"label":"64,558,310.9,578","cut":"","cutY":"","icon":"32,558,52,578","trail":"","selected":false}
+    {"h":44,"label":"64,602,310.9,622","cut":"","cutY":"","icon":"32,602,52,622","trail":"","selected":false}
+
+## after filled 10, middle 130% {"open":true,"field":[16,400,276,468],"menu":[16,468,392.9,900],"scroll":[440,428]}
+    {"h":44,"label":"64,479,376.9,505","cut":"","cutY":"","icon":"32,482,52,502","trail":"","selected":false}
+    {"h":44,"label":"64,523,315.3,549","cut":"","cutY":"","icon":"32,526,52,546","trail":"327.3,523,376.9,549","selected":false}
+    {"h":44,"label":"64,567,376.9,593","cut":"","cutY":"","icon":"32,570,52,590","trail":"","selected":false}
+    {"h":44,"label":"64,611,376.9,637","cut":"","cutY":"","icon":"32,614,52,634","trail":"","selected":false}
+
+## after filled 10, middle 200% {"open":true,"field":[16,400,276,496],"menu":[16,496,412,900],"scroll":[560,400]}
+    {"h":56,"label":"64,506,396,546","cut":"","cutY":"","icon":"32,516,52,536","trail":"","selected":false}
+    {"h":56,"label":"64,562,307.4,602","cut":"","cutY":"","icon":"32,572,52,592","trail":"319.4,562,396,602","selected":false}
+    {"h":56,"label":"64,618,396,658","cut":"489/332","cutY":"","icon":"32,628,52,648","trail":"","selected":false}
+    {"h":56,"label":"64,674,396,714","cut":"","cutY":"","icon":"32,684,52,704","trail":"","selected":false}
+
+## after outlined 4, bottom 100% {"open":true,"field":[16,760,276,816],"menu":[16,580,326.9,760],"scroll":[176,176]}
+    {"h":44,"label":"64,594,310.9,614","cut":"","cutY":"","icon":"32,594,52,614","trail":"","selected":false}
+    {"h":44,"label":"64,638,259.3,658","cut":"","cutY":"","icon":"32,638,52,658","trail":"271.3,638,310.9,658","selected":true}
+    {"h":44,"label":"64,682,310.9,702","cut":"","cutY":"","icon":"32,682,52,702","trail":"","selected":false}
+    {"h":44,"label":"64,726,310.9,746","cut":"","cutY":"","icon":"32,726,52,746","trail":"","selected":false}
+
+## after outlined 4, bottom 130% {"open":true,"field":[16,760,276,823.2],"menu":[16,580,392.9,760],"scroll":[176,176]}
+    {"h":44,"label":"64,591,376.9,617","cut":"","cutY":"","icon":"32,594,52,614","trail":"","selected":false}
+    {"h":44,"label":"64,635,315.3,661","cut":"","cutY":"","icon":"32,638,52,658","trail":"327.3,635,376.9,661","selected":true}
+    {"h":44,"label":"64,679,376.9,705","cut":"","cutY":"","icon":"32,682,52,702","trail":"","selected":false}
+    {"h":44,"label":"64,723,376.9,749","cut":"","cutY":"","icon":"32,726,52,746","trail":"","selected":false}
+
+## after outlined 4, bottom 200% {"open":true,"field":[16,760,276,840],"menu":[16,532,412,760],"scroll":[224,224]}
+    {"h":56,"label":"64,542,396,582","cut":"","cutY":"","icon":"32,552,52,572","trail":"","selected":false}
+    {"h":56,"label":"64,598,307.4,638","cut":"","cutY":"","icon":"32,608,52,628","trail":"319.4,598,396,638","selected":true}
+    {"h":56,"label":"64,654,396,694","cut":"489/332","cutY":"","icon":"32,664,52,684","trail":"","selected":false}
+    {"h":56,"label":"64,710,396,750","cut":"","cutY":"","icon":"32,720,52,740","trail":"","selected":false}

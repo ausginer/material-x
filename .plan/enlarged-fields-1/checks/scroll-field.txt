@@ -1,0 +1,71 @@
+# mx-scroll-field with every text enlarged, read 2026-12-31 in Chromium with the emulation of a phone, 412px wide.
+# probes/scroll-field.ts.txt, on the built Components page at 99a70c674. CUT says that the digits are higher than their row.
+# A row's line height is enlarged too, and the row isn't, so the digits also stand too low in it: the images show the lower
+# part of each number cut, at 130% too. "the numbers keep their size" is text-size-adjust: none on mx-scroll-field.
+# "the rows and the field grow" sets the row's private height and the field's from outside, and changes no script.
+# The field's script then leaves its number out of the middle, and the images show the numbers in the rows still cut.
+
+the property of the row height: --mx-tx
+
+[as built, text at 100%]
+  2 digits: field 100x120, row 52, number 30 at 57px, 64.8 wide, digits 43 high, 0 from the middle; the next 31 at 45px, digits 32 high, 24 of them in the field
+  3 digits: field 128.5x120, row 52, number 180 at 57px, 97.2 wide, digits 43 high, 0 from the middle; the next 181 at 45px, digits 32 high, 24 of them in the field
+  4 digits: field 186x120, row 52, number 2010 at 57px, 129.6 wide, digits 43 high, 0 from the middle; the next 2011 at 45px, digits 32 high, 24 of them in the field
+  200px high: field 100x200, row 52, number 30 at 57px, 64.8 wide, digits 43 high, 0 from the middle; the next 31 at 45px, digits 32 high, 32 of them in the field
+  typed: field 100x120, number 30 at 57px, digits 43 high
+
+[as built, text at 130%]
+  2 digits: field 115.7x120, row 52, number 30 at 74.1px, 84.2 wide, digits 55 high CUT, 0 from the middle; the next 31 at 58.5px, digits 44 high, 30 of them in the field
+  3 digits: field 157.6x120, row 52, number 180 at 74.1px, 126.3 wide, digits 55 high CUT, 0 from the middle; the next 181 at 58.5px, digits 44 high, 30 of them in the field
+  4 digits: field 215.5x120, row 52, number 2010 at 74.1px, 168.4 wide, digits 55 high CUT, 0 from the middle; the next 2011 at 58.5px, digits 44 high, 30 of them in the field
+  200px high: field 115.7x200, row 52, number 30 at 74.1px, 84.2 wide, digits 55 high CUT, 0 from the middle; the next 31 at 58.5px, digits 44 high, 44 of them in the field
+  typed: field 115.7x120, number 30 at 74.1px, digits 55 high
+
+[as built, text at 200%]
+  2 digits: field 161.1x120, row 52, number 30 at 114px, 129.6 wide, digits 83 high CUT, 0 from the middle; the next 31 at 90px, digits 67 high CUT, 41.5 of them in the field
+  3 digits: field 225.6x120, row 52, number 180 at 114px, 194.4 wide, digits 83 high CUT, 0 from the middle; the next 181 at 90px, digits 67 high CUT, 41.5 of them in the field
+  4 digits: field 306.2x120, row 52, number 2010 at 114px, 259.2 wide, digits 83 high CUT, 0 from the middle; the next 2011 at 90px, digits 67 high CUT, 41.5 of them in the field
+  200px high: field 161.1x200, row 52, number 30 at 114px, 129.6 wide, digits 83 high CUT, 0 from the middle; the next 31 at 90px, digits 67 high CUT, 67 of them in the field
+  typed: field 161.1x120, number 30 at 114px, digits 83 high
+
+[the numbers keep their size, text at 100%]
+  2 digits: field 100x120, row 52, number 30 at 57px, 64.8 wide, digits 43 high, 0 from the middle; the next 31 at 45px, digits 32 high, 24 of them in the field
+  3 digits: field 128.5x120, row 52, number 180 at 57px, 97.2 wide, digits 43 high, 0 from the middle; the next 181 at 45px, digits 32 high, 24 of them in the field
+  4 digits: field 186x120, row 52, number 2010 at 57px, 129.6 wide, digits 43 high, 0 from the middle; the next 2011 at 45px, digits 32 high, 24 of them in the field
+  200px high: field 100x200, row 52, number 30 at 57px, 64.8 wide, digits 43 high, 0 from the middle; the next 31 at 45px, digits 32 high, 32 of them in the field
+  typed: field 100x120, number 30 at 57px, digits 43 high
+
+[the numbers keep their size, text at 130%]
+  2 digits: field 100x120, row 52, number 30 at 57px, 64.8 wide, digits 43 high, 0 from the middle; the next 31 at 45px, digits 32 high, 24 of them in the field
+  3 digits: field 128.5x120, row 52, number 180 at 57px, 97.2 wide, digits 43 high, 0 from the middle; the next 181 at 45px, digits 32 high, 24 of them in the field
+  4 digits: field 186x120, row 52, number 2010 at 57px, 129.6 wide, digits 43 high, 0 from the middle; the next 2011 at 45px, digits 32 high, 24 of them in the field
+  200px high: field 100x200, row 52, number 30 at 57px, 64.8 wide, digits 43 high, 0 from the middle; the next 31 at 45px, digits 32 high, 32 of them in the field
+  typed: field 100x120, number 30 at 57px, digits 43 high
+
+[the numbers keep their size, text at 200%]
+  2 digits: field 100x120, row 52, number 30 at 57px, 64.8 wide, digits 43 high, 0 from the middle; the next 31 at 45px, digits 32 high, 24 of them in the field
+  3 digits: field 128.5x120, row 52, number 180 at 57px, 97.2 wide, digits 43 high, 0 from the middle; the next 181 at 45px, digits 32 high, 24 of them in the field
+  4 digits: field 186x120, row 52, number 2010 at 57px, 129.6 wide, digits 43 high, 0 from the middle; the next 2011 at 45px, digits 32 high, 24 of them in the field
+  200px high: field 100x200, row 52, number 30 at 57px, 64.8 wide, digits 43 high, 0 from the middle; the next 31 at 45px, digits 32 high, 32 of them in the field
+  typed: field 100x120, number 30 at 57px, digits 43 high
+
+[the rows and the field grow, text at 100%]
+  2 digits: field 100x120, row 52, number 30 at 57px, 64.8 wide, digits 43 high, 0 from the middle; the next 31 at 45px, digits 32 high, 24 of them in the field
+  3 digits: field 128.5x120, row 52, number 180 at 57px, 97.2 wide, digits 43 high, 0 from the middle; the next 181 at 45px, digits 32 high, 24 of them in the field
+  4 digits: field 186x120, row 52, number 2010 at 57px, 129.6 wide, digits 43 high, 0 from the middle; the next 2011 at 45px, digits 32 high, 24 of them in the field
+  200px high: field 100x200, row 52, number 30 at 57px, 64.8 wide, digits 43 high, 0 from the middle; the next 31 at 45px, digits 32 high, 32 of them in the field
+  typed: field 100x120, number 30 at 57px, digits 43 high
+
+[the rows and the field grow, text at 130%]
+  2 digits: field 115.7x145, row 63, number 30 at 74.1px, 84.2 wide, digits 55 high, 330 from the middle; the next 31 at 58.5px, digits 44 high, 0 of them in the field
+  3 digits: field 157.6x145, row 63, number 180 at 74.1px, 126.3 wide, digits 55 high, 880 from the middle; the next 181 at 58.5px, digits 44 high, 0 of them in the field
+  4 digits: field 215.5x145, row 63, number 2010 at 74.1px, 168.4 wide, digits 55 high, 220 from the middle; the next 2011 at 58.5px, digits 44 high, 0 of them in the field
+  200px high: field 115.7x200, row 63, number 30 at 74.1px, 84.2 wide, digits 55 high, 330 from the middle; the next 31 at 58.5px, digits 44 high, 0 of them in the field
+  typed: field 115.7x145, number 30 at 74.1px, digits 55 high
+
+[the rows and the field grow, text at 200%]
+  2 digits: field 161.1x203, row 88, number 30 at 114px, 129.6 wide, digits 83 high, 1080 from the middle; the next 31 at 90px, digits 67 high, 0 of them in the field
+  3 digits: field 225.6x203, row 88, number 180 at 114px, 194.4 wide, digits 83 high, 2880 from the middle; the next 181 at 90px, digits 67 high, 0 of them in the field
+  4 digits: field 306.2x203, row 88, number 2010 at 114px, 259.2 wide, digits 83 high, 720 from the middle; the next 2011 at 90px, digits 67 high, 0 of them in the field
+  200px high: field 161.1x200, row 88, number 30 at 114px, 129.6 wide, digits 83 high, 1080 from the middle; the next 31 at 90px, digits 67 high, 0 of them in the field
+  typed: field 161.1x203, number 30 at 114px, digits 83 high

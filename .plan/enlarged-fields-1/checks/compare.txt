@@ -1,0 +1,375 @@
+Read on 2026-12-31 and 2027-01-01 with probes/compare.mts.txt: a build of 1d0c92426, then one of the repair after the feature proof.
+A box is its top, bottom, left and right, in px from the field's own, or its width and height.
+
+## chromium: 584 cases
+boxes  mx-text-field | filled | d48 l20 | value | ltr | : label [5,23,16,49] -> [6.5,21.5,16,49]
+boxes  mx-text-field | filled | d48 l20 | rest | ltr | : label [12,36,16,60] -> [14,34,16,60]
+boxes  mx-text-field | filled | d48 l20 | icons | ltr | : label [5,23,52,85] -> [6.5,21.5,52,85]
+boxes  mx-text-field | filled | d48 l20 | icons rest | ltr | : label [12,36,52,96] -> [14,34,52,96]
+boxes  mx-text-field | filled | d48 l20 | big trail | ltr | : label [5,23,48,81] -> [6.5,21.5,48,81]
+boxes  mx-text-field | filled | lh30 | value | ltr | : label [4,22,16,49] -> [1.8,24.3,16,49]
+boxes  mx-text-field | filled | lh30 | rest | ltr | : label [16,40,16,60] -> [13,43,16,60]
+boxes  mx-text-field | filled | lh30 | icons | ltr | : label [4,22,52,85] -> [1.8,24.3,52,85]
+boxes  mx-text-field | filled | lh30 | icons rest | ltr | : label [16,40,52,96] -> [13,43,52,96]
+boxes  mx-text-field | filled | lh30 | big trail | ltr | : label [4,22,48,81] -> [1.8,24.3,48,81]
+boxes  mx-text-field | outlined | d48 l20 | value | ltr | : label [-9,9,20,53] -> [-7.5,7.5,20,53]
+boxes  mx-text-field | outlined | d48 l20 | rest | ltr | : label [12,36,16,60] -> [14,34,16,60]
+boxes  mx-text-field | outlined | d48 l20 | icons | ltr | : label [-9,9,16,49] -> [-7.5,7.5,16,49]
+boxes  mx-text-field | outlined | d48 l20 | icons rest | ltr | : label [12,36,52,96] -> [14,34,52,96]
+boxes  mx-text-field | outlined | d48 l20 | big trail | ltr | : label [-9,9,12,45] -> [-7.5,7.5,12,45]
+boxes  mx-text-field | outlined | lh30 | value | ltr | : label [-9,9,20,53] -> [-11.2,11.3,20,53]
+boxes  mx-text-field | outlined | lh30 | rest | ltr | : label [16,40,16,60] -> [13,43,16,60]
+boxes  mx-text-field | outlined | lh30 | icons | ltr | : label [-9,9,16,49] -> [-11.2,11.3,16,49]
+boxes  mx-text-field | outlined | lh30 | icons rest | ltr | : label [16,40,52,96] -> [13,43,52,96]
+boxes  mx-text-field | outlined | lh30 | big trail | ltr | : label [-9,9,12,45] -> [-11.2,11.3,12,45]
+image  mx-multiline-text-field | filled | plain | big trail | ltr | 2 lines: 9 pixels, by 16 of 255 at most
+image  mx-multiline-text-field | filled | plain | big trail | rtl | : 7 pixels, by 16 of 255 at most
+image  mx-multiline-text-field | filled | plain | big trail | rtl | 2 lines: 20 pixels, by 11 of 255 at most
+boxes  mx-multiline-text-field | filled | d48 l20 | value | ltr | : label [5,23,16,49] -> [6.5,21.5,16,49]
+boxes  mx-multiline-text-field | filled | d48 l20 | value | ltr | 2 lines: label [5,23,16,49] -> [6.5,21.5,16,49]
+boxes  mx-multiline-text-field | filled | d48 l20 | rest | ltr | : label [12,36,16,60] -> [14,34,16,60]
+boxes  mx-multiline-text-field | filled | d48 l20 | icons | ltr | : label [5,23,52,85] -> [6.5,21.5,52,85]
+boxes  mx-multiline-text-field | filled | d48 l20 | icons | ltr | 2 lines: label [5,23,52,85] -> [6.5,21.5,52,85]
+boxes  mx-multiline-text-field | filled | d48 l20 | icons rest | ltr | : label [12,36,52,96] -> [14,34,52,96]
+boxes  mx-multiline-text-field | filled | d48 l20 | big trail | ltr | : label [5,23,48,81] -> [6.5,21.5,48,81]
+boxes  mx-multiline-text-field | filled | d48 l20 | big trail | ltr | 2 lines: label [5,23,48,81] -> [6.5,21.5,48,81]
+boxes  mx-multiline-text-field | filled | lh30 | value | ltr | : label [4,22,16,49] -> [1.8,24.3,16,49]
+boxes  mx-multiline-text-field | filled | lh30 | value | ltr | 2 lines: label [4,22,16,49] -> [1.8,24.3,16,49]
+boxes  mx-multiline-text-field | filled | lh30 | rest | ltr | : label [16,40,16,60] -> [13,43,16,60]
+boxes  mx-multiline-text-field | filled | lh30 | icons | ltr | : label [4,22,52,85] -> [1.8,24.3,52,85]
+boxes  mx-multiline-text-field | filled | lh30 | icons | ltr | 2 lines: label [4,22,52,85] -> [1.8,24.3,52,85]
+boxes  mx-multiline-text-field | filled | lh30 | icons rest | ltr | : label [16,40,52,96] -> [13,43,52,96]
+boxes  mx-multiline-text-field | filled | lh30 | big trail | ltr | : label [4,22,48,81] -> [1.8,24.3,48,81]
+boxes  mx-multiline-text-field | filled | lh30 | big trail | ltr | 2 lines: label [4,22,48,81] -> [1.8,24.3,48,81]
+image  mx-multiline-text-field | outlined | plain | big trail | ltr | : 6 pixels, by 20 of 255 at most
+image  mx-multiline-text-field | outlined | plain | big trail | rtl | : 4 pixels, by 20 of 255 at most
+image  mx-multiline-text-field | outlined | plain | big trail | rtl | 2 lines: 36 pixels, by 55 of 255 at most
+boxes  mx-multiline-text-field | outlined | d48 l20 | value | ltr | : label [-9,9,20,53] -> [-7.5,7.5,20,53]
+boxes  mx-multiline-text-field | outlined | d48 l20 | value | ltr | 2 lines: label [-9,9,20,53] -> [-7.5,7.5,20,53]
+boxes  mx-multiline-text-field | outlined | d48 l20 | rest | ltr | : label [12,36,16,60] -> [14,34,16,60]
+boxes  mx-multiline-text-field | outlined | d48 l20 | icons | ltr | : label [-9,9,16,49] -> [-7.5,7.5,16,49]
+boxes  mx-multiline-text-field | outlined | d48 l20 | icons | ltr | 2 lines: label [-9,9,16,49] -> [-7.5,7.5,16,49]
+boxes  mx-multiline-text-field | outlined | d48 l20 | icons rest | ltr | : label [12,36,52,96] -> [14,34,52,96]
+boxes  mx-multiline-text-field | outlined | d48 l20 | big trail | ltr | : label [-9,9,12,45] -> [-7.5,7.5,12,45]
+boxes  mx-multiline-text-field | outlined | d48 l20 | big trail | ltr | 2 lines: label [-9,9,12,45] -> [-7.5,7.5,12,45]
+boxes  mx-multiline-text-field | outlined | lh30 | value | ltr | : label [-9,9,20,53] -> [-11.2,11.3,20,53]
+boxes  mx-multiline-text-field | outlined | lh30 | value | ltr | 2 lines: label [-9,9,20,53] -> [-11.2,11.3,20,53]
+boxes  mx-multiline-text-field | outlined | lh30 | rest | ltr | : label [16,40,16,60] -> [13,43,16,60]
+boxes  mx-multiline-text-field | outlined | lh30 | icons | ltr | : label [-9,9,16,49] -> [-11.2,11.3,16,49]
+boxes  mx-multiline-text-field | outlined | lh30 | icons | ltr | 2 lines: label [-9,9,16,49] -> [-11.2,11.3,16,49]
+boxes  mx-multiline-text-field | outlined | lh30 | icons rest | ltr | : label [16,40,52,96] -> [13,43,52,96]
+boxes  mx-multiline-text-field | outlined | lh30 | big trail | ltr | : label [-9,9,12,45] -> [-11.2,11.3,12,45]
+boxes  mx-multiline-text-field | outlined | lh30 | big trail | ltr | 2 lines: label [-9,9,12,45] -> [-11.2,11.3,12,45]
+boxes  mx-select | filled | d48 l20 | value | ltr | : label [5,23,16,49] -> [6.5,21.5,16,49]
+boxes  mx-select | filled | d48 l20 | rest | ltr | : label [12,36,16,60] -> [14,34,16,60]
+boxes  mx-select | filled | d48 l20 | icons | ltr | : label [5,23,52,85] -> [6.5,21.5,52,85]
+boxes  mx-select | filled | d48 l20 | icons rest | ltr | : label [12,36,52,96] -> [14,34,52,96]
+boxes  mx-select | filled | d48 l20 | big trail | ltr | : label [5,23,48,81] -> [6.5,21.5,48,81]
+boxes  mx-select | filled | lh30 | value | ltr | : label [4,22,16,49] -> [1.8,24.3,16,49]
+boxes  mx-select | filled | lh30 | rest | ltr | : label [16,40,16,60] -> [13,43,16,60]
+boxes  mx-select | filled | lh30 | icons | ltr | : label [4,22,52,85] -> [1.8,24.3,52,85]
+boxes  mx-select | filled | lh30 | icons rest | ltr | : label [16,40,52,96] -> [13,43,52,96]
+boxes  mx-select | filled | lh30 | big trail | ltr | : label [4,22,48,81] -> [1.8,24.3,48,81]
+boxes  mx-select | filled | host 100 | value | ltr | : input [24,72,16,208] -> [24,48,16,208]
+boxes  mx-select | filled | host 100 | rest | ltr | : input [24,92,16,208] -> [24,48,16,208]
+boxes  mx-select | filled | host 100 | nolabel | ltr | : input [16,84,52,208] -> [16,40,52,208]; leadpart [16,84,12,36] -> [16,40,12,36]
+boxes  mx-select | filled | host 100 | icons | ltr | : input [24,72,52,208] -> [24,48,52,208]; leadpart [16,64,12,36] -> [16,40,12,36]
+boxes  mx-select | filled | host 100 | icons rest | ltr | : input [24,92,52,208] -> [24,48,52,208]; leadpart [16,84,12,36] -> [16,40,12,36]
+boxes  mx-select | filled | host 100 | big trail | ltr | : input [24,92,48,208] -> [24,48,48,208]; leadpart [16,84,12,32] -> [16,40,12,32]
+boxes  mx-select | filled | min 100 | value | ltr | : input [24,72,16,208] -> [24,48,16,208]
+boxes  mx-select | filled | min 100 | rest | ltr | : input [24,92,16,208] -> [24,48,16,208]
+boxes  mx-select | filled | min 100 | nolabel | ltr | : input [16,84,52,208] -> [16,40,52,208]; leadpart [16,84,12,36] -> [16,40,12,36]
+boxes  mx-select | filled | min 100 | icons | ltr | : input [24,72,52,208] -> [24,48,52,208]; leadpart [16,64,12,36] -> [16,40,12,36]
+boxes  mx-select | filled | min 100 | icons rest | ltr | : input [24,92,52,208] -> [24,48,52,208]; leadpart [16,84,12,36] -> [16,40,12,36]
+boxes  mx-select | filled | min 100 | big trail | ltr | : input [24,92,48,208] -> [24,48,48,208]; leadpart [16,84,12,32] -> [16,40,12,32]
+boxes  mx-select | outlined | d48 l20 | value | ltr | : label [-9,9,20,53] -> [-7.5,7.5,20,53]
+boxes  mx-select | outlined | d48 l20 | rest | ltr | : label [12,36,16,60] -> [14,34,16,60]
+boxes  mx-select | outlined | d48 l20 | icons | ltr | : label [-9,9,16,49] -> [-7.5,7.5,16,49]
+boxes  mx-select | outlined | d48 l20 | icons rest | ltr | : label [12,36,52,96] -> [14,34,52,96]
+boxes  mx-select | outlined | d48 l20 | big trail | ltr | : label [-9,9,12,45] -> [-7.5,7.5,12,45]
+boxes  mx-select | outlined | lh30 | value | ltr | : label [-9,9,20,53] -> [-11.2,11.3,20,53]
+boxes  mx-select | outlined | lh30 | rest | ltr | : label [16,40,16,60] -> [13,43,16,60]
+boxes  mx-select | outlined | lh30 | icons | ltr | : label [-9,9,16,49] -> [-11.2,11.3,16,49]
+boxes  mx-select | outlined | lh30 | icons rest | ltr | : label [16,40,52,96] -> [13,43,52,96]
+boxes  mx-select | outlined | lh30 | big trail | ltr | : label [-9,9,12,45] -> [-11.2,11.3,12,45]
+boxes  mx-select | outlined | host 100 | value | ltr | : input [16,64,16,208] -> [16,40,16,208]
+boxes  mx-select | outlined | host 100 | rest | ltr | : input [16,84,16,208] -> [16,40,16,208]
+boxes  mx-select | outlined | host 100 | nolabel | ltr | : input [16,84,52,208] -> [16,40,52,208]; leadpart [16,84,12,36] -> [16,40,12,36]
+boxes  mx-select | outlined | host 100 | icons | ltr | : input [16,64,52,208] -> [16,40,52,208]; leadpart [16,64,12,36] -> [16,40,12,36]
+boxes  mx-select | outlined | host 100 | icons rest | ltr | : input [16,84,52,208] -> [16,40,52,208]; leadpart [16,84,12,36] -> [16,40,12,36]
+boxes  mx-select | outlined | host 100 | big trail | ltr | : input [16,84,48,208] -> [16,40,48,208]; leadpart [16,84,12,32] -> [16,40,12,32]
+boxes  mx-select | outlined | min 100 | value | ltr | : input [16,64,16,208] -> [16,40,16,208]
+boxes  mx-select | outlined | min 100 | rest | ltr | : input [16,84,16,208] -> [16,40,16,208]
+boxes  mx-select | outlined | min 100 | nolabel | ltr | : input [16,84,52,208] -> [16,40,52,208]; leadpart [16,84,12,36] -> [16,40,12,36]
+boxes  mx-select | outlined | min 100 | icons | ltr | : input [16,64,52,208] -> [16,40,52,208]; leadpart [16,64,12,36] -> [16,40,12,36]
+boxes  mx-select | outlined | min 100 | icons rest | ltr | : input [16,84,52,208] -> [16,40,52,208]; leadpart [16,84,12,36] -> [16,40,12,36]
+boxes  mx-select | outlined | min 100 | big trail | ltr | : input [16,84,48,208] -> [16,40,48,208]; leadpart [16,84,12,32] -> [16,40,12,32]
+boxes that differ: 96, images that differ: 6
+200%  mx-text-field | filled | plain | value | ltr | : container 0,96 label 6,42 value 40,88
+200%  mx-text-field | filled | plain | rest | ltr | : container 0,96 label 24,72 value 40,88
+200%  mx-text-field | filled | d40 | value | ltr | : container 0,80 label -2,34 value 32,80
+200%  mx-text-field | filled | d40 | rest | ltr | : container 0,80 label 16,64 value 32,80
+200%  mx-text-field | filled | lh30 | value | ltr | : container 0,102 label -1.5,43.5 value 37,97
+200%  mx-text-field | filled | lh30 | rest | ltr | : container 0,102 label 21,81 value 37,97
+200%  mx-text-field | outlined | plain | value | ltr | : container 0,80 label -18,18 value 16,64
+200%  mx-text-field | outlined | plain | rest | ltr | : container 0,80 label 16,64 value 16,64
+200%  mx-text-field | outlined | d40 | value | ltr | : container 0,64 label -18,18 value 8,56
+200%  mx-text-field | outlined | d40 | rest | ltr | : container 0,64 label 8,56 value 8,56
+200%  mx-text-field | outlined | lh30 | value | ltr | : container 0,86 label -22.5,22.5 value 13,73
+200%  mx-text-field | outlined | lh30 | rest | ltr | : container 0,86 label 13,73 value 13,73
+200%  mx-multiline-text-field | filled | plain | value | ltr | : container 0,96 label 6,42 value 40,88
+200%  mx-multiline-text-field | filled | plain | value | ltr | 2 lines: container 0,144 label 6,42 value 40,136
+200%  mx-multiline-text-field | filled | plain | rest | ltr | : container 0,96 label 24,72 value 40,88
+200%  mx-multiline-text-field | filled | d40 | value | ltr | : container 0,80 label -2,34 value 32,80
+200%  mx-multiline-text-field | filled | d40 | value | ltr | 2 lines: container 0,128 label -2,34 value 32,128
+200%  mx-multiline-text-field | filled | d40 | rest | ltr | : container 0,80 label 16,64 value 32,80
+200%  mx-multiline-text-field | filled | lh30 | value | ltr | : container 0,102 label -1.5,43.5 value 37,97
+200%  mx-multiline-text-field | filled | lh30 | value | ltr | 2 lines: container 0,162 label -1.5,43.5 value 37,157
+200%  mx-multiline-text-field | filled | lh30 | rest | ltr | : container 0,102 label 21,81 value 37,97
+200%  mx-multiline-text-field | outlined | plain | value | ltr | : container 0,80 label -18,18 value 16,64
+200%  mx-multiline-text-field | outlined | plain | value | ltr | 2 lines: container 0,128 label -18,18 value 16,112
+200%  mx-multiline-text-field | outlined | plain | rest | ltr | : container 0,80 label 16,64 value 16,64
+200%  mx-multiline-text-field | outlined | d40 | value | ltr | : container 0,64 label -18,18 value 8,56
+200%  mx-multiline-text-field | outlined | d40 | value | ltr | 2 lines: container 0,112 label -18,18 value 8,104
+200%  mx-multiline-text-field | outlined | d40 | rest | ltr | : container 0,64 label 8,56 value 8,56
+200%  mx-multiline-text-field | outlined | lh30 | value | ltr | : container 0,86 label -22.5,22.5 value 13,73
+200%  mx-multiline-text-field | outlined | lh30 | value | ltr | 2 lines: container 0,146 label -22.5,22.5 value 13,133
+200%  mx-multiline-text-field | outlined | lh30 | rest | ltr | : container 0,86 label 13,73 value 13,73
+200%  mx-select | filled | plain | value | ltr | : container 0,96 label 6,42 value 40,88 arrow 36,60
+200%  mx-select | filled | plain | rest | ltr | : container 0,96 label 24,72 value 40,88 arrow 36,60
+200%  mx-select | filled | d40 | value | ltr | : container 0,80 label -2,34 value 32,80 arrow 28,52
+200%  mx-select | filled | d40 | rest | ltr | : container 0,80 label 16,64 value 32,80 arrow 28,52
+200%  mx-select | filled | lh30 | value | ltr | : container 0,102 label -1.5,43.5 value 37,97 arrow 39,63
+200%  mx-select | filled | lh30 | rest | ltr | : container 0,102 label 21,81 value 37,97 arrow 39,63
+200%  mx-select | outlined | plain | value | ltr | : container 0,80 label -18,18 value 16,64 arrow 28,52
+200%  mx-select | outlined | plain | rest | ltr | : container 0,80 label 16,64 value 16,64 arrow 28,52
+200%  mx-select | outlined | d40 | value | ltr | : container 0,64 label -18,18 value 8,56 arrow 20,44
+200%  mx-select | outlined | d40 | rest | ltr | : container 0,64 label 8,56 value 8,56 arrow 20,44
+200%  mx-select | outlined | lh30 | value | ltr | : container 0,86 label -22.5,22.5 value 13,73 arrow 31,55
+200%  mx-select | outlined | lh30 | rest | ltr | : container 0,86 label 13,73 value 13,73 arrow 31,55
+
+## firefox: 584 cases
+boxes  mx-text-field | filled | d48 l20 | value | ltr | : label [5,23,16,49.5] -> [6.5,21.5,16,49.5]
+boxes  mx-text-field | filled | d48 l20 | rest | ltr | : label [12,36,16,60.6] -> [14,34,16,60.6]
+boxes  mx-text-field | filled | d48 l20 | icons | ltr | : label [5,23,52,85.5] -> [6.5,21.5,52,85.5]
+boxes  mx-text-field | filled | d48 l20 | icons rest | ltr | : label [12,36,52,96.6] -> [14,34,52,96.6]
+boxes  mx-text-field | filled | d48 l20 | big trail | ltr | : label [5,23,48,81.5] -> [6.5,21.5,48,81.5]
+boxes  mx-text-field | filled | lh30 | value | ltr | : label [4,22,16,49.5] -> [1.8,24.3,16,49.5]
+boxes  mx-text-field | filled | lh30 | rest | ltr | : label [16,40,16,60.6] -> [13,43,16,60.6]
+boxes  mx-text-field | filled | lh30 | icons | ltr | : label [4,22,52,85.5] -> [1.8,24.3,52,85.5]
+boxes  mx-text-field | filled | lh30 | icons rest | ltr | : label [16,40,52,96.6] -> [13,43,52,96.6]
+boxes  mx-text-field | filled | lh30 | big trail | ltr | : label [4,22,48,81.5] -> [1.8,24.3,48,81.5]
+boxes  mx-text-field | outlined | d48 l20 | value | ltr | : label [-9,9,20,53.5] -> [-7.5,7.5,20,53.5]
+boxes  mx-text-field | outlined | d48 l20 | rest | ltr | : label [12,36,16,60.6] -> [14,34,16,60.6]
+boxes  mx-text-field | outlined | d48 l20 | icons | ltr | : label [-9,9,16,49.5] -> [-7.5,7.5,16,49.5]
+boxes  mx-text-field | outlined | d48 l20 | icons rest | ltr | : label [12,36,52,96.6] -> [14,34,52,96.6]
+boxes  mx-text-field | outlined | d48 l20 | big trail | ltr | : label [-9,9,12,45.5] -> [-7.5,7.5,12,45.5]
+boxes  mx-text-field | outlined | lh30 | value | ltr | : label [-9,9,20,53.5] -> [-11.2,11.3,20,53.5]
+boxes  mx-text-field | outlined | lh30 | rest | ltr | : label [16,40,16,60.6] -> [13,43,16,60.6]
+boxes  mx-text-field | outlined | lh30 | icons | ltr | : label [-9,9,16,49.5] -> [-11.2,11.3,16,49.5]
+boxes  mx-text-field | outlined | lh30 | icons rest | ltr | : label [16,40,52,96.6] -> [13,43,52,96.6]
+boxes  mx-text-field | outlined | lh30 | big trail | ltr | : label [-9,9,12,45.5] -> [-11.2,11.3,12,45.5]
+boxes  mx-multiline-text-field | filled | d48 l20 | value | ltr | : label [5,23,16,49.5] -> [6.5,21.5,16,49.5]
+boxes  mx-multiline-text-field | filled | d48 l20 | value | ltr | 2 lines: label [5,23,16,49.5] -> [6.5,21.5,16,49.5]
+boxes  mx-multiline-text-field | filled | d48 l20 | rest | ltr | : label [12,36,16,60.6] -> [14,34,16,60.6]
+boxes  mx-multiline-text-field | filled | d48 l20 | icons | ltr | : label [5,23,52,85.5] -> [6.5,21.5,52,85.5]
+boxes  mx-multiline-text-field | filled | d48 l20 | icons | ltr | 2 lines: label [5,23,52,85.5] -> [6.5,21.5,52,85.5]
+boxes  mx-multiline-text-field | filled | d48 l20 | icons rest | ltr | : label [12,36,52,96.6] -> [14,34,52,96.6]
+boxes  mx-multiline-text-field | filled | d48 l20 | big trail | ltr | : label [5,23,48,81.5] -> [6.5,21.5,48,81.5]
+boxes  mx-multiline-text-field | filled | d48 l20 | big trail | ltr | 2 lines: label [5,23,48,81.5] -> [6.5,21.5,48,81.5]
+boxes  mx-multiline-text-field | filled | lh30 | value | ltr | : label [4,22,16,49.5] -> [1.8,24.3,16,49.5]
+boxes  mx-multiline-text-field | filled | lh30 | value | ltr | 2 lines: label [4,22,16,49.5] -> [1.8,24.3,16,49.5]
+boxes  mx-multiline-text-field | filled | lh30 | rest | ltr | : label [16,40,16,60.6] -> [13,43,16,60.6]
+boxes  mx-multiline-text-field | filled | lh30 | icons | ltr | : label [4,22,52,85.5] -> [1.8,24.3,52,85.5]
+boxes  mx-multiline-text-field | filled | lh30 | icons | ltr | 2 lines: label [4,22,52,85.5] -> [1.8,24.3,52,85.5]
+boxes  mx-multiline-text-field | filled | lh30 | icons rest | ltr | : label [16,40,52,96.6] -> [13,43,52,96.6]
+boxes  mx-multiline-text-field | filled | lh30 | big trail | ltr | : label [4,22,48,81.5] -> [1.8,24.3,48,81.5]
+boxes  mx-multiline-text-field | filled | lh30 | big trail | ltr | 2 lines: label [4,22,48,81.5] -> [1.8,24.3,48,81.5]
+boxes  mx-multiline-text-field | outlined | d48 l20 | value | ltr | : label [-9,9,20,53.5] -> [-7.5,7.5,20,53.5]
+boxes  mx-multiline-text-field | outlined | d48 l20 | value | ltr | 2 lines: label [-9,9,20,53.5] -> [-7.5,7.5,20,53.5]
+boxes  mx-multiline-text-field | outlined | d48 l20 | rest | ltr | : label [12,36,16,60.6] -> [14,34,16,60.6]
+boxes  mx-multiline-text-field | outlined | d48 l20 | icons | ltr | : label [-9,9,16,49.5] -> [-7.5,7.5,16,49.5]
+boxes  mx-multiline-text-field | outlined | d48 l20 | icons | ltr | 2 lines: label [-9,9,16,49.5] -> [-7.5,7.5,16,49.5]
+boxes  mx-multiline-text-field | outlined | d48 l20 | icons rest | ltr | : label [12,36,52,96.6] -> [14,34,52,96.6]
+boxes  mx-multiline-text-field | outlined | d48 l20 | big trail | ltr | : label [-9,9,12,45.5] -> [-7.5,7.5,12,45.5]
+boxes  mx-multiline-text-field | outlined | d48 l20 | big trail | ltr | 2 lines: label [-9,9,12,45.5] -> [-7.5,7.5,12,45.5]
+boxes  mx-multiline-text-field | outlined | lh30 | value | ltr | : label [-9,9,20,53.5] -> [-11.2,11.3,20,53.5]
+boxes  mx-multiline-text-field | outlined | lh30 | value | ltr | 2 lines: label [-9,9,20,53.5] -> [-11.2,11.3,20,53.5]
+boxes  mx-multiline-text-field | outlined | lh30 | rest | ltr | : label [16,40,16,60.6] -> [13,43,16,60.6]
+boxes  mx-multiline-text-field | outlined | lh30 | icons | ltr | : label [-9,9,16,49.5] -> [-11.2,11.3,16,49.5]
+boxes  mx-multiline-text-field | outlined | lh30 | icons | ltr | 2 lines: label [-9,9,16,49.5] -> [-11.2,11.3,16,49.5]
+boxes  mx-multiline-text-field | outlined | lh30 | icons rest | ltr | : label [16,40,52,96.6] -> [13,43,52,96.6]
+boxes  mx-multiline-text-field | outlined | lh30 | big trail | ltr | : label [-9,9,12,45.5] -> [-11.2,11.3,12,45.5]
+boxes  mx-multiline-text-field | outlined | lh30 | big trail | ltr | 2 lines: label [-9,9,12,45.5] -> [-11.2,11.3,12,45.5]
+boxes  mx-select | filled | d48 l20 | value | ltr | : label [5,23,16,49.5] -> [6.5,21.5,16,49.5]
+boxes  mx-select | filled | d48 l20 | rest | ltr | : label [12,36,16,60.6] -> [14,34,16,60.6]
+boxes  mx-select | filled | d48 l20 | icons | ltr | : label [5,23,52,85.5] -> [6.5,21.5,52,85.5]
+boxes  mx-select | filled | d48 l20 | icons rest | ltr | : label [12,36,52,96.6] -> [14,34,52,96.6]
+boxes  mx-select | filled | d48 l20 | big trail | ltr | : label [5,23,48,81.5] -> [6.5,21.5,48,81.5]
+boxes  mx-select | filled | lh30 | value | ltr | : label [4,22,16,49.5] -> [1.8,24.3,16,49.5]
+boxes  mx-select | filled | lh30 | rest | ltr | : label [16,40,16,60.6] -> [13,43,16,60.6]
+boxes  mx-select | filled | lh30 | icons | ltr | : label [4,22,52,85.5] -> [1.8,24.3,52,85.5]
+boxes  mx-select | filled | lh30 | icons rest | ltr | : label [16,40,52,96.6] -> [13,43,52,96.6]
+boxes  mx-select | filled | lh30 | big trail | ltr | : label [4,22,48,81.5] -> [1.8,24.3,48,81.5]
+boxes  mx-select | filled | host 100 | value | ltr | : input [24,72,16,208] -> [24,48,16,208]
+boxes  mx-select | filled | host 100 | rest | ltr | : input [24,92,16,208] -> [24,48,16,208]
+boxes  mx-select | filled | host 100 | nolabel | ltr | : input [16,84,52,208] -> [16,40,52,208]; leadpart [16,84,12,36] -> [16,40,12,36]
+boxes  mx-select | filled | host 100 | icons | ltr | : input [24,72,52,208] -> [24,48,52,208]; leadpart [16,64,12,36] -> [16,40,12,36]
+boxes  mx-select | filled | host 100 | icons rest | ltr | : input [24,92,52,208] -> [24,48,52,208]; leadpart [16,84,12,36] -> [16,40,12,36]
+boxes  mx-select | filled | host 100 | big trail | ltr | : input [24,92,48,208] -> [24,48,48,208]; leadpart [16,84,12,32] -> [16,40,12,32]
+boxes  mx-select | filled | min 100 | value | ltr | : input [24,72,16,208] -> [24,48,16,208]
+boxes  mx-select | filled | min 100 | rest | ltr | : input [24,92,16,208] -> [24,48,16,208]
+boxes  mx-select | filled | min 100 | nolabel | ltr | : input [16,84,52,208] -> [16,40,52,208]; leadpart [16,84,12,36] -> [16,40,12,36]
+boxes  mx-select | filled | min 100 | icons | ltr | : input [24,72,52,208] -> [24,48,52,208]; leadpart [16,64,12,36] -> [16,40,12,36]
+boxes  mx-select | filled | min 100 | icons rest | ltr | : input [24,92,52,208] -> [24,48,52,208]; leadpart [16,84,12,36] -> [16,40,12,36]
+boxes  mx-select | filled | min 100 | big trail | ltr | : input [24,92,48,208] -> [24,48,48,208]; leadpart [16,84,12,32] -> [16,40,12,32]
+boxes  mx-select | outlined | d48 l20 | value | ltr | : label [-9,9,20,53.5] -> [-7.5,7.5,20,53.5]
+boxes  mx-select | outlined | d48 l20 | rest | ltr | : label [12,36,16,60.6] -> [14,34,16,60.6]
+boxes  mx-select | outlined | d48 l20 | icons | ltr | : label [-9,9,16,49.5] -> [-7.5,7.5,16,49.5]
+boxes  mx-select | outlined | d48 l20 | icons rest | ltr | : label [12,36,52,96.6] -> [14,34,52,96.6]
+boxes  mx-select | outlined | d48 l20 | big trail | ltr | : label [-9,9,12,45.5] -> [-7.5,7.5,12,45.5]
+boxes  mx-select | outlined | lh30 | value | ltr | : label [-9,9,20,53.5] -> [-11.2,11.3,20,53.5]
+boxes  mx-select | outlined | lh30 | rest | ltr | : label [16,40,16,60.6] -> [13,43,16,60.6]
+boxes  mx-select | outlined | lh30 | icons | ltr | : label [-9,9,16,49.5] -> [-11.2,11.3,16,49.5]
+boxes  mx-select | outlined | lh30 | icons rest | ltr | : label [16,40,52,96.6] -> [13,43,52,96.6]
+boxes  mx-select | outlined | lh30 | big trail | ltr | : label [-9,9,12,45.5] -> [-11.2,11.3,12,45.5]
+boxes  mx-select | outlined | host 100 | value | ltr | : input [16,64,16,208] -> [16,40,16,208]
+boxes  mx-select | outlined | host 100 | rest | ltr | : input [16,84,16,208] -> [16,40,16,208]
+boxes  mx-select | outlined | host 100 | nolabel | ltr | : input [16,84,52,208] -> [16,40,52,208]; leadpart [16,84,12,36] -> [16,40,12,36]
+boxes  mx-select | outlined | host 100 | icons | ltr | : input [16,64,52,208] -> [16,40,52,208]; leadpart [16,64,12,36] -> [16,40,12,36]
+boxes  mx-select | outlined | host 100 | icons rest | ltr | : input [16,84,52,208] -> [16,40,52,208]; leadpart [16,84,12,36] -> [16,40,12,36]
+boxes  mx-select | outlined | host 100 | big trail | ltr | : input [16,84,48,208] -> [16,40,48,208]; leadpart [16,84,12,32] -> [16,40,12,32]
+boxes  mx-select | outlined | min 100 | value | ltr | : input [16,64,16,208] -> [16,40,16,208]
+boxes  mx-select | outlined | min 100 | rest | ltr | : input [16,84,16,208] -> [16,40,16,208]
+boxes  mx-select | outlined | min 100 | nolabel | ltr | : input [16,84,52,208] -> [16,40,52,208]; leadpart [16,84,12,36] -> [16,40,12,36]
+boxes  mx-select | outlined | min 100 | icons | ltr | : input [16,64,52,208] -> [16,40,52,208]; leadpart [16,64,12,36] -> [16,40,12,36]
+boxes  mx-select | outlined | min 100 | icons rest | ltr | : input [16,84,52,208] -> [16,40,52,208]; leadpart [16,84,12,36] -> [16,40,12,36]
+boxes  mx-select | outlined | min 100 | big trail | ltr | : input [16,84,48,208] -> [16,40,48,208]; leadpart [16,84,12,32] -> [16,40,12,32]
+boxes that differ: 96, images that differ: 0
+
+## webkit: 584 cases, read in 16 parts
+boxes  mx-text-field | outlined | lh30 | icons rest | ltr | : label [16,40,52,96.6] -> [13,43,52,96.6]
+boxes  mx-multiline-text-field | filled | d48 l20 | rest | ltr | : label [12,36,16,60.6] -> [14,34,16,60.6]
+boxes  mx-select | outlined | lh30 | icons rest | ltr | : label [16,40,52,96.6] -> [13,43,52,96.6]
+boxes  mx-select | outlined | min 100 | nolabel | ltr | : input [16,84,52,208] -> [16,40,52,208]; leadpart [16,84,12,36] -> [16,40,12,36]
+boxes  mx-text-field | outlined | lh30 | big trail | ltr | : label [-9,9,12,45.5] -> [-11.2,11.3,12,45.5]
+boxes  mx-multiline-text-field | filled | lh30 | icons | ltr | : label [4,22,52,85.5] -> [1.8,24.3,52,85.5]
+boxes  mx-select | outlined | lh30 | big trail | ltr | : label [-9,9,12,45.5] -> [-11.2,11.3,12,45.5]
+boxes  mx-select | outlined | min 100 | icons | ltr | : input [16,64,52,208] -> [16,40,52,208]; leadpart [16,64,12,36] -> [16,40,12,36]
+boxes  mx-text-field | filled | d48 l20 | value | ltr | : label [5,23,16,49.5] -> [6.5,21.5,16,49.5]
+boxes  mx-multiline-text-field | filled | lh30 | icons | ltr | 2 lines: label [4,22,52,85.5] -> [1.8,24.3,52,85.5]
+boxes  mx-select | filled | d48 l20 | value | ltr | : label [5,23,16,49.5] -> [6.5,21.5,16,49.5]
+boxes  mx-select | outlined | host 100 | value | ltr | : input [16,64,16,208] -> [16,40,16,208]
+boxes  mx-select | outlined | min 100 | icons rest | ltr | : input [16,84,52,208] -> [16,40,52,208]; leadpart [16,84,12,36] -> [16,40,12,36]
+boxes  mx-text-field | filled | d48 l20 | rest | ltr | : label [12,36,16,60.6] -> [14,34,16,60.6]
+boxes  mx-multiline-text-field | filled | d48 l20 | icons | ltr | : label [5,23,52,85.5] -> [6.5,21.5,52,85.5]
+boxes  mx-multiline-text-field | filled | lh30 | icons rest | ltr | : label [16,40,52,96.6] -> [13,43,52,96.6]
+boxes  mx-select | filled | d48 l20 | rest | ltr | : label [12,36,16,60.6] -> [14,34,16,60.6]
+boxes  mx-select | outlined | host 100 | rest | ltr | : input [16,84,16,208] -> [16,40,16,208]
+boxes  mx-select | outlined | min 100 | big trail | ltr | : input [16,84,48,208] -> [16,40,48,208]; leadpart [16,84,12,32] -> [16,40,12,32]
+boxes  mx-text-field | filled | lh30 | value | ltr | : label [4,22,16,49.5] -> [1.8,24.3,16,49.5]
+boxes  mx-multiline-text-field | filled | d48 l20 | icons | ltr | 2 lines: label [5,23,52,85.5] -> [6.5,21.5,52,85.5]
+boxes  mx-multiline-text-field | filled | lh30 | big trail | ltr | : label [4,22,48,81.5] -> [1.8,24.3,48,81.5]
+boxes  mx-multiline-text-field | outlined | lh30 | value | ltr | : label [-9,9,20,53.5] -> [-11.2,11.3,20,53.5]
+boxes  mx-select | filled | lh30 | value | ltr | : label [4,22,16,49.5] -> [1.8,24.3,16,49.5]
+boxes  mx-select | outlined | host 100 | nolabel | ltr | : input [16,84,52,208] -> [16,40,52,208]; leadpart [16,84,12,36] -> [16,40,12,36]
+boxes  mx-text-field | filled | d48 l20 | icons | ltr | : label [5,23,52,85.5] -> [6.5,21.5,52,85.5]
+boxes  mx-text-field | filled | lh30 | rest | ltr | : label [16,40,16,60.6] -> [13,43,16,60.6]
+boxes  mx-multiline-text-field | filled | d48 l20 | icons rest | ltr | : label [12,36,52,96.6] -> [14,34,52,96.6]
+boxes  mx-multiline-text-field | filled | lh30 | big trail | ltr | 2 lines: label [4,22,48,81.5] -> [1.8,24.3,48,81.5]
+boxes  mx-multiline-text-field | outlined | lh30 | value | ltr | 2 lines: label [-9,9,20,53.5] -> [-11.2,11.3,20,53.5]
+boxes  mx-select | filled | d48 l20 | icons | ltr | : label [5,23,52,85.5] -> [6.5,21.5,52,85.5]
+boxes  mx-select | filled | lh30 | rest | ltr | : label [16,40,16,60.6] -> [13,43,16,60.6]
+boxes  mx-select | outlined | host 100 | icons | ltr | : input [16,64,52,208] -> [16,40,52,208]; leadpart [16,64,12,36] -> [16,40,12,36]
+boxes  mx-text-field | filled | d48 l20 | icons rest | ltr | : label [12,36,52,96.6] -> [14,34,52,96.6]
+boxes  mx-multiline-text-field | filled | d48 l20 | big trail | ltr | : label [5,23,48,81.5] -> [6.5,21.5,48,81.5]
+boxes  mx-multiline-text-field | outlined | d48 l20 | value | ltr | : label [-9,9,20,53.5] -> [-7.5,7.5,20,53.5]
+boxes  mx-multiline-text-field | outlined | lh30 | rest | ltr | : label [16,40,16,60.6] -> [13,43,16,60.6]
+boxes  mx-select | filled | d48 l20 | icons rest | ltr | : label [12,36,52,96.6] -> [14,34,52,96.6]
+boxes  mx-select | filled | min 100 | value | ltr | : input [24,72,16,208] -> [24,48,16,208]
+boxes  mx-select | outlined | host 100 | icons rest | ltr | : input [16,84,52,208] -> [16,40,52,208]; leadpart [16,84,12,36] -> [16,40,12,36]
+boxes  mx-text-field | filled | d48 l20 | big trail | ltr | : label [5,23,48,81.5] -> [6.5,21.5,48,81.5]
+boxes  mx-text-field | filled | lh30 | icons | ltr | : label [4,22,52,85.5] -> [1.8,24.3,52,85.5]
+boxes  mx-multiline-text-field | filled | d48 l20 | big trail | ltr | 2 lines: label [5,23,48,81.5] -> [6.5,21.5,48,81.5]
+boxes  mx-multiline-text-field | outlined | d48 l20 | value | ltr | 2 lines: label [-9,9,20,53.5] -> [-7.5,7.5,20,53.5]
+boxes  mx-select | filled | d48 l20 | big trail | ltr | : label [5,23,48,81.5] -> [6.5,21.5,48,81.5]
+boxes  mx-select | filled | lh30 | icons | ltr | : label [4,22,52,85.5] -> [1.8,24.3,52,85.5]
+boxes  mx-select | filled | min 100 | rest | ltr | : input [24,92,16,208] -> [24,48,16,208]
+boxes  mx-select | outlined | host 100 | big trail | ltr | : input [16,84,48,208] -> [16,40,48,208]; leadpart [16,84,12,32] -> [16,40,12,32]
+boxes  mx-text-field | filled | lh30 | icons rest | ltr | : label [16,40,52,96.6] -> [13,43,52,96.6]
+boxes  mx-multiline-text-field | outlined | d48 l20 | rest | ltr | : label [12,36,16,60.6] -> [14,34,16,60.6]
+boxes  mx-select | filled | lh30 | icons rest | ltr | : label [16,40,52,96.6] -> [13,43,52,96.6]
+boxes  mx-select | filled | min 100 | nolabel | ltr | : input [16,84,52,208] -> [16,40,52,208]; leadpart [16,84,12,36] -> [16,40,12,36]
+boxes  mx-text-field | filled | lh30 | big trail | ltr | : label [4,22,48,81.5] -> [1.8,24.3,48,81.5]
+boxes  mx-multiline-text-field | outlined | lh30 | icons | ltr | : label [-9,9,16,49.5] -> [-11.2,11.3,16,49.5]
+boxes  mx-select | filled | lh30 | big trail | ltr | : label [4,22,48,81.5] -> [1.8,24.3,48,81.5]
+boxes  mx-select | filled | min 100 | icons | ltr | : input [24,72,52,208] -> [24,48,52,208]; leadpart [16,64,12,36] -> [16,40,12,36]
+boxes  mx-text-field | outlined | d48 l20 | value | ltr | : label [-9,9,20,53.5] -> [-7.5,7.5,20,53.5]
+boxes  mx-multiline-text-field | outlined | lh30 | icons | ltr | 2 lines: label [-9,9,16,49.5] -> [-11.2,11.3,16,49.5]
+boxes  mx-select | filled | host 100 | value | ltr | : input [24,72,16,208] -> [24,48,16,208]
+boxes  mx-select | filled | min 100 | icons rest | ltr | : input [24,92,52,208] -> [24,48,52,208]; leadpart [16,84,12,36] -> [16,40,12,36]
+boxes  mx-select | outlined | d48 l20 | value | ltr | : label [-9,9,20,53.5] -> [-7.5,7.5,20,53.5]
+boxes  mx-text-field | outlined | d48 l20 | rest | ltr | : label [12,36,16,60.6] -> [14,34,16,60.6]
+boxes  mx-multiline-text-field | outlined | d48 l20 | icons | ltr | : label [-9,9,16,49.5] -> [-7.5,7.5,16,49.5]
+boxes  mx-multiline-text-field | outlined | lh30 | icons rest | ltr | : label [16,40,52,96.6] -> [13,43,52,96.6]
+boxes  mx-select | filled | host 100 | rest | ltr | : input [24,92,16,208] -> [24,48,16,208]
+boxes  mx-select | filled | min 100 | big trail | ltr | : input [24,92,48,208] -> [24,48,48,208]; leadpart [16,84,12,32] -> [16,40,12,32]
+boxes  mx-select | outlined | d48 l20 | rest | ltr | : label [12,36,16,60.6] -> [14,34,16,60.6]
+boxes  mx-text-field | outlined | lh30 | value | ltr | : label [-9,9,20,53.5] -> [-11.2,11.3,20,53.5]
+boxes  mx-multiline-text-field | filled | lh30 | value | ltr | : label [4,22,16,49.5] -> [1.8,24.3,16,49.5]
+boxes  mx-multiline-text-field | outlined | d48 l20 | icons | ltr | 2 lines: label [-9,9,16,49.5] -> [-7.5,7.5,16,49.5]
+boxes  mx-multiline-text-field | outlined | lh30 | big trail | ltr | : label [-9,9,12,45.5] -> [-11.2,11.3,12,45.5]
+boxes  mx-select | filled | host 100 | nolabel | ltr | : input [16,84,52,208] -> [16,40,52,208]; leadpart [16,84,12,36] -> [16,40,12,36]
+boxes  mx-select | outlined | lh30 | value | ltr | : label [-9,9,20,53.5] -> [-11.2,11.3,20,53.5]
+boxes  mx-text-field | outlined | d48 l20 | icons | ltr | : label [-9,9,16,49.5] -> [-7.5,7.5,16,49.5]
+boxes  mx-text-field | outlined | lh30 | rest | ltr | : label [16,40,16,60.6] -> [13,43,16,60.6]
+boxes  mx-multiline-text-field | filled | lh30 | value | ltr | 2 lines: label [4,22,16,49.5] -> [1.8,24.3,16,49.5]
+boxes  mx-multiline-text-field | outlined | d48 l20 | icons rest | ltr | : label [12,36,52,96.6] -> [14,34,52,96.6]
+boxes  mx-multiline-text-field | outlined | lh30 | big trail | ltr | 2 lines: label [-9,9,12,45.5] -> [-11.2,11.3,12,45.5]
+boxes  mx-select | filled | host 100 | icons | ltr | : input [24,72,52,208] -> [24,48,52,208]; leadpart [16,64,12,36] -> [16,40,12,36]
+boxes  mx-select | outlined | d48 l20 | icons | ltr | : label [-9,9,16,49.5] -> [-7.5,7.5,16,49.5]
+boxes  mx-select | outlined | lh30 | rest | ltr | : label [16,40,16,60.6] -> [13,43,16,60.6]
+boxes  mx-text-field | outlined | d48 l20 | icons rest | ltr | : label [12,36,52,96.6] -> [14,34,52,96.6]
+boxes  mx-multiline-text-field | filled | d48 l20 | value | ltr | : label [5,23,16,49.5] -> [6.5,21.5,16,49.5]
+boxes  mx-multiline-text-field | filled | lh30 | rest | ltr | : label [16,40,16,60.6] -> [13,43,16,60.6]
+boxes  mx-multiline-text-field | outlined | d48 l20 | big trail | ltr | : label [-9,9,12,45.5] -> [-7.5,7.5,12,45.5]
+boxes  mx-select | filled | host 100 | icons rest | ltr | : input [24,92,52,208] -> [24,48,52,208]; leadpart [16,84,12,36] -> [16,40,12,36]
+boxes  mx-select | outlined | d48 l20 | icons rest | ltr | : label [12,36,52,96.6] -> [14,34,52,96.6]
+boxes  mx-select | outlined | min 100 | value | ltr | : input [16,64,16,208] -> [16,40,16,208]
+boxes  mx-text-field | outlined | d48 l20 | big trail | ltr | : label [-9,9,12,45.5] -> [-7.5,7.5,12,45.5]
+boxes  mx-text-field | outlined | lh30 | icons | ltr | : label [-9,9,16,49.5] -> [-11.2,11.3,16,49.5]
+boxes  mx-multiline-text-field | filled | d48 l20 | value | ltr | 2 lines: label [5,23,16,49.5] -> [6.5,21.5,16,49.5]
+boxes  mx-multiline-text-field | outlined | d48 l20 | big trail | ltr | 2 lines: label [-9,9,12,45.5] -> [-7.5,7.5,12,45.5]
+boxes  mx-select | filled | host 100 | big trail | ltr | : input [24,92,48,208] -> [24,48,48,208]; leadpart [16,84,12,32] -> [16,40,12,32]
+boxes  mx-select | outlined | d48 l20 | big trail | ltr | : label [-9,9,12,45.5] -> [-7.5,7.5,12,45.5]
+boxes  mx-select | outlined | lh30 | icons | ltr | : label [-9,9,16,49.5] -> [-11.2,11.3,16,49.5]
+boxes  mx-select | outlined | min 100 | rest | ltr | : input [16,84,16,208] -> [16,40,16,208]
+boxes that differ: 96, images that differ: 0
+
+## chromium: the 16 cases with an icon button at the plain sizes, the old build drawn twice, four times
+## chromium: 16 cases
+image  mx-text-field | outlined | plain | big trail | ltr | : 10 pixels, by 27 of 255 at most
+boxes that differ: 0, images that differ: 1---
+## chromium: 16 cases
+boxes that differ: 0, images that differ: 0---
+## chromium: 16 cases
+image  mx-multiline-text-field | filled | plain | big trail | ltr | 2 lines: 9 pixels, by 16 of 255 at most
+boxes that differ: 0, images that differ: 1---
+## chromium: 16 cases
+boxes that differ: 0, images that differ: 0
+
+## chromium: the same cases, the old build and the new one, five times
+image  mx-multiline-text-field | filled | plain | big trail | ltr | : 9 pixels, by 10 of 255 at most
+image  mx-multiline-text-field | filled | plain | big trail | ltr | 2 lines: 9 pixels, by 16 of 255 at most
+boxes that differ: 0, images that differ: 2---
+image  mx-text-field | outlined | plain | big trail | ltr | : 6 pixels, by 20 of 255 at most
+image  mx-multiline-text-field | filled | plain | big trail | rtl | : 10 pixels, by 16 of 255 at most
+image  mx-multiline-text-field | filled | plain | big trail | rtl | 2 lines: 11 pixels, by 16 of 255 at most
+boxes that differ: 0, images that differ: 3---
+image  mx-text-field | outlined | plain | big trail | ltr | : 6 pixels, by 20 of 255 at most
+image  mx-multiline-text-field | filled | plain | big trail | ltr | : 9 pixels, by 10 of 255 at most
+image  mx-multiline-text-field | filled | plain | big trail | ltr | 2 lines: 9 pixels, by 16 of 255 at most
+boxes that differ: 0, images that differ: 3---
+image  mx-multiline-text-field | filled | plain | big trail | rtl | : 10 pixels, by 16 of 255 at most
+boxes that differ: 0, images that differ: 1---
+boxes that differ: 0, images that differ: 0
