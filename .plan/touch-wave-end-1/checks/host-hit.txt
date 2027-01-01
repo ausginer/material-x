@@ -1,0 +1,24 @@
+Chromium, at e171d4d44, by host-hit.browser.test.ts.txt. `onHost` counts the
+points at which the shadow root names no element of its own, and `log` has the
+touch on one of them: each landed on a slot's parent, which slotted text fills,
+and none on the host.
+
+{"tag":"mx-button","hits":2928,"onHost":0,"log":""}
+{"tag":"mx-icon-button","hits":2352,"onHost":0,"log":""}
+{"tag":"mx-link-button","hits":2928,"onHost":0,"log":""}
+{"tag":"mx-switch-button","hits":2928,"onHost":0,"log":""}
+{"tag":"mx-switch-icon-button","hits":2352,"onHost":0,"log":""}
+{"tag":"mx-button-card","hits":56712,"onHost":681,"log":"pointerdown@slot detail 0 pointerup@slot detail 0 START click@slot detail 1"}
+{"tag":"mx-carousel-button-item","hits":10624,"onHost":446,"log":"pointerdown@slot detail 0 pointerup@slot detail 0 START click@slot detail 1"}
+{"tag":"mx-checkbox","hits":2304,"onHost":0,"log":""}
+{"tag":"mx-filter-chip","hits":2860,"onHost":0,"log":""}
+{"tag":"mx-input-chip","hits":4530,"onHost":18,"log":"pointerdown@press-target detail 0 pointerup@press-target detail 0 START click@press-target detail 1"}
+{"tag":"mx-fab","hits":856,"onHost":0,"log":""}
+{"tag":"mx-fab-menu-item","hits":608,"onHost":589,"log":"pointerdown@label detail 0 pointerup@label detail 0 START click@label detail 1"}
+{"tag":"mx-list-button-item","hits":62272,"onHost":631,"log":"pointerdown@label has-slotted detail 0 pointerup@label has-slotted detail 0 START click@label has-slotted detail 1"}
+{"tag":"mx-list-link-item","hits":62272,"onHost":631,"log":"pointerdown@label has-slotted detail 0 pointerup@label has-slotted detail 0 START click@label has-slotted detail 1"}
+{"tag":"mx-navigation-item","hits":21128,"onHost":608,"log":"pointerdown@label detail 0 pointerup@label detail 0 START click@label detail 1"}
+{"tag":"mx-radio","hits":2304,"onHost":0,"log":""}
+{"tag":"mx-search-bar","hits":39744,"onHost":627,"log":"pointerdown@label has-slotted detail 0 pointerup@label has-slotted detail 0 START click@label has-slotted detail 1"}
+{"tag":"mx-switch","hits":2496,"onHost":0,"log":""}
+{"tag":"mx-tab","hits":1216,"onHost":589,"log":"pointerdown@label has-slotted detail 0 pointerup@label has-slotted detail 0 START click@label has-slotted detail 1"}

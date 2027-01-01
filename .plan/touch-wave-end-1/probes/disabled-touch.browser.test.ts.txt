@@ -1,0 +1,41 @@
+// The press wave of a touch whose button the page disables during the ripple's
+// delay, and enables after the release. Copy it to
+// `packages/material-x/tests/list/` without `.txt`. Each row fails on purpose,
+// because its failure prints the reading.
+import { expect, it } from 'vitest';
+import { commands } from 'vitest/browser';
+import '../../src/button/button.ts';
+import { nextFrame } from '../browser.ts';
+
+const sleep = (ms: number) => new Promise((resolve) => { setTimeout(resolve, ms); });
+
+it.each([['a tap', 0], ['a hold', 400]] as const)('%s', async (name, ms) => {
+  const element = document.createElement('mx-button');
+  element.textContent = 'AAA';
+  element.style.touchAction = 'none';
+  document.body.append(element);
+  await nextFrame();
+  await nextFrame();
+  const log: string[] = [];
+  for (const type of ['pointerdown', 'pointerup', 'pointercancel', 'pointerleave', 'click'])
+    element.addEventListener(type, () => log.push(type));
+  element.addEventListener('pointerdown', () => element.toggleAttribute('disabled', true), { once: true });
+  const ripple = element.shadowRoot!.querySelector<HTMLElement>('.ripple')!;
+  const animate = ripple.animate.bind(ripple);
+  ripple.animate = (frames, options) => {
+    if (!Array.isArray(frames)) log.push('FADE');
+    else if (frames.some((f) => 'scale' in f)) log.push('START, drawn ' + (getComputedStyle(ripple).display !== 'none'));
+    return animate(frames, options);
+  };
+  const count = () => ripple.getAnimations({ subtree: true }).filter((a) => !(a instanceof CSSTransition)).length;
+  const { left, top, width, height } = element.shadowRoot!.querySelector('.host')!.getBoundingClientRect();
+  await commands.touch('touchStart', [left + width / 2, top + height / 2]);
+  await sleep(ms);
+  log.push('[held: ' + count() + ']');
+  await commands.touch('touchEnd');
+  await sleep(700);
+  element.toggleAttribute('disabled', false);
+  await nextFrame();
+  await nextFrame();
+  expect('READING ' + JSON.stringify({ name, log: log.join(' '), leftWhenEnabled: count(), width: getComputedStyle(ripple, '::after').width }) + ' END').toBe('');
+});

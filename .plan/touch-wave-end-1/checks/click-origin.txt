@@ -1,0 +1,72 @@
+
+=== chromium 158.0.8127.18 ===
+a tap
+  b pointerdown: PointerEvent, id 2, type "touch", detail 0, trusted true
+  b pointerup: PointerEvent, id 2, type "touch", detail 0, trusted true
+  b pointerleave: PointerEvent, id 2, type "touch", detail 0, trusted true
+  b click: PointerEvent, id 2, type "touch", detail 1, trusted true
+a second tap
+  b pointerdown: PointerEvent, id 3, type "touch", detail 0, trusted true
+  b pointerup: PointerEvent, id 3, type "touch", detail 0, trusted true
+  b pointerleave: PointerEvent, id 3, type "touch", detail 0, trusted true
+  b click: PointerEvent, id 3, type "touch", detail 1, trusted true
+a mouse click
+  b pointerdown: PointerEvent, id 1, type "mouse", detail 0, trusted true
+  b pointerup: PointerEvent, id 1, type "mouse", detail 0, trusted true
+  b click: PointerEvent, id 1, type "mouse", detail 1, trusted true
+Enter
+  b click: PointerEvent, id -1, type "", detail 0, trusted true
+Space
+  b click: PointerEvent, id -1, type "", detail 0, trusted true
+a script's click()
+  b click: PointerEvent, id -1, type "", detail 0, trusted false
+a tap on the label of a checkbox
+  i click: PointerEvent, id 4, type "touch", detail 1, trusted true
+
+=== firefox 159.0 ===
+a tap
+  b pointerdown: PointerEvent, id 0, type "touch", detail 0, trusted true
+  b pointerup: PointerEvent, id 0, type "touch", detail 0, trusted true
+  b pointerleave: PointerEvent, id 0, type "touch", detail 0, trusted true
+  b click: PointerEvent, id 0, type "touch", detail 1, trusted true
+a second tap
+  b pointerdown: PointerEvent, id 0, type "touch", detail 0, trusted true
+  b pointerup: PointerEvent, id 0, type "touch", detail 0, trusted true
+  b pointerleave: PointerEvent, id 0, type "touch", detail 0, trusted true
+  b click: PointerEvent, id 0, type "touch", detail 1, trusted true
+a mouse click
+  b pointerdown: PointerEvent, id 1, type "mouse", detail 0, trusted true
+  b pointerup: PointerEvent, id 1, type "mouse", detail 0, trusted true
+  b click: PointerEvent, id 1, type "mouse", detail 1, trusted true
+Enter
+  b click: PointerEvent, id -1, type "", detail 0, trusted true
+Space
+  b click: PointerEvent, id -1, type "", detail 0, trusted true
+a script's click()
+  b click: PointerEvent, id -1, type "", detail 0, trusted false
+a tap on the label of a checkbox
+  i click: PointerEvent, id 0, type "touch", detail 1, trusted true
+
+=== webkit 27.2 ===
+a tap
+  b pointerdown: PointerEvent, id 2, type "touch", detail 0, trusted true
+  b pointerup: PointerEvent, id 2, type "touch", detail 0, trusted true
+  b pointerleave: PointerEvent, id 2, type "touch", detail 0, trusted true
+  b click: PointerEvent, id 1, type "mouse", detail 1, trusted true
+a second tap
+  b pointerdown: PointerEvent, id 2, type "touch", detail 0, trusted true
+  b pointerup: PointerEvent, id 2, type "touch", detail 0, trusted true
+  b pointerleave: PointerEvent, id 2, type "touch", detail 0, trusted true
+  b click: PointerEvent, id 1, type "mouse", detail 1, trusted true
+a mouse click
+  b pointerdown: PointerEvent, id 1, type "mouse", detail 1, trusted true
+  b pointerup: PointerEvent, id 1, type "mouse", detail 1, trusted true
+  b click: PointerEvent, id 1, type "mouse", detail 1, trusted true
+Enter
+  b click: PointerEvent, id -1, type "", detail 0, trusted true
+Space
+  b click: PointerEvent, id -1, type "", detail 0, trusted true
+a script's click()
+  b click: PointerEvent, id -1, type "", detail 0, trusted false
+a tap on the label of a checkbox
+  i click: PointerEvent, id -1, type "", detail 0, trusted true
