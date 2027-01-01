@@ -2,7 +2,7 @@
 
 The implementer's report on the time pickers' first unit (#939), begun 2027-01-01, by the [plan](time-pickers-plan.md) and [`repo:RD-219`](../decisions/RD-219.md), on `material-x/time-pickers-1`. The prototype's report is [prototype-p1.md](prototype-p1.md).
 
-**Status: session 1 of 5 is done.** `mx-time-picker` works and its behavior rows pass in Chromium. Session 2 owes the token and the visual rows, the documentation, the site and the pull request ([what it starts from](#what-session-2-starts-from)). One [question](#open-question) is open.
+**Status: sessions 1 and 2 of 5 are done,** and with them the first unit, `mx-time-picker`. Its visual rows wait for their baselines. Session 3 begins the modal picker ([what it starts from](#what-session-3-starts-from)).
 
 ## What is built
 
@@ -30,9 +30,33 @@ The implementer's report on the time pickers' first unit (#939), begun 2027-01-0
 - **The support text takes the text field's gap and padding too,** and not only its type and its color, which the plan names.
 - **`useValueRestore` takes any object as the edit,** because it reads only whether there is one.
 
+## What session 2 added
+
+| Part | Where |
+| --- | --- |
+| The rows of the tokens, the names and the literals (T13) | `tests/time-picker/time-picker.spec.browser.test.ts`, with two contracts in `tests/support/visual-contracts.node.ts` |
+| Forced colors and reduced motion (T15) | `tests/forced-colors/forced-colors.spec.browser.test.ts` and `tests/reduced-motion.browser.test.ts` |
+| Enlarged text (T27) | `tests/time-picker/time-picker-enlarged.browser.test.ts` |
+| The visual rows | `tests/time-picker/time-picker.visual.browser.test.ts`: both modes in 12 and 24 hours, an error, the keyboard focus on the hour, forced colors, and the disabled picker, which the plan doesn't list |
+| The page | `src/time-picker/time-picker.mdx` |
+| The place on the site | `packages/site/src/components/content/time-pickers.ts`, and the icon `swipe_vertical` in the site's icon font |
+| The text for `accessibility.md` | [accessibility-section.md](accessibility-section.md), for a unit of project documentation |
+
+**Three faults of session 1.** The rows of T13 found the first two, and the page in a built Storybook the third:
+
+- An empty `support` slot took the 2px of its gap, so a picker without a support text was 2px too high. `useHasSlottedPolyfill` now marks the slot.
+- In a container narrower than the picker, the periods were drawn over the minute. The column of the fields no longer shrinks below its least width.
+- The story `Events` threw in the built Storybook, because its effect ran before React had set the ref. It takes the events as props now.
+
+**What the site's rows needed.** With Time pickers, all 35 components have a page, so four rows that took it as the one without a page take another example: the spec page's status is read in the build from the fixture copy, the refused content entry is Buttons' in a list without its page, and the Home that the build refuses lists _All buttons_, which is no component. The row for `404.html` looked for `og:` anywhere in the page, and a shortened custom property's name now ends in it, so the row looks for the meta elements.
+
+**T27 doesn't read whether something is outside the window.** That sentence of the row waits for #1348, as the plan says.
+
 ## Readings
 
-**Rows.** In Chromium, each row of session 1 passes: T1, T2, T4 to T8, T11, T14, T17, T20, T21, T23, T26 and the prerendered picker's. So do the suites that list elements, and the date picker's and the scroll field's, which the move of `getLanguage.ts` reaches. No other engine ran the rows.
+**Rows.** In Chromium, each row of session 1 passes: T1, T2, T4 to T8, T11, T14, T17, T20, T21, T23, T26 and the prerendered picker's. So do the suites that list elements, and the date picker's and the scroll field's, which the move of `getLanguage.ts` reaches. Session 2 ran the picker's rows and `reduced-motion` in Firefox and WebKit, where they pass, and its own rows in Chromium. Enlarged text, the accessibility tree and forced colors are read in Chromium alone. Two rows first failed outside Chromium by what they assumed of the engine, and not by the picker: Firefox keeps the focus on the document's last control at a Tab, and neither engine shows the keyboard focus after a script's `focus()` and a key.
+
+**The site's suite.** The first whole run had 10 failures of 1,440. Three were this unit's: a press in the new row for the picker, the same press in the row of every page's icons, and the row for `404.html`. They are repaired. The other seven are of the search, the first paint and a second serialization. They waited past their limits at a load of about 40 on 12 cores, a second run failed a different set of them, and all pass with two workers. No whole run followed the repairs.
 
 **Mutations.** Each was put in `src/`, run on `time-picker.browser.test.ts` and taken out:
 
@@ -40,25 +64,27 @@ The implementer's report on the time pickers' first unit (#939), begun 2027-01-0
 | --- | --- |
 | T2: the fields' `input` and `change` leave the picker | 4 of 71: the wheel, the press on a number, the key and the typed digits |
 | T7: `lang` is ignored, and the browser's language is used | 28 of 71, with each row of the clock and the names that has a `lang` |
+| T27: a period has a fixed width | 3 of 104: both languages of T27, and T7's equal width |
+| T27: the colon grows with the text | 2 of 104: both languages of T27 |
+| T13: the gap of `support` without a text | 2 of 104 |
+| T13: 4px between the periods | 2 of 104: the sizes, and a press below AM |
 
-At first the wheel's row passed with T2's mutation. A field's event has the picker as its target outside, so a leak is a second event with the same time. The row now asks that no event comes twice.
+The last four ran on `time-picker.browser`, `time-picker.spec` and `time-picker-enlarged`. At first the wheel's row passed with T2's mutation. A field's event has the picker as its target outside, so a leak is a second event with the same time. The row now asks that no event comes twice.
 
 **A press on AM or PM in WebKit** gives the focus to that radio button and not to the hour, as in Chromium. This was read with a probe of one press for each picker, which isn't kept.
 
-**Size,** in Brotli, by composition: `time-picker/time-picker` is 17,375 B, and `complete` is 82,638 B with it. `scroll-field/scroll-field`, which the picker includes, is 8,017 B alone. `complete` without the picker wasn't measured.
+**Size,** in Brotli, by composition, after session 2: `time-picker/time-picker` is 17,444 B, and `complete` is 82,556 B with it. `scroll-field/scroll-field`, which the picker includes, is 8,017 B alone. `complete` without the picker wasn't measured.
 
 ## Known limits
 
 - **A capture listener above the picker sees a field's own `input`,** before the picker stops it. This is by the platform's order of events and wasn't measured. The scroll field and the text field have the same.
 - **axe reports `label-title-only` on both fields.** It doesn't read a name that `ariaLabelledByElements` gives. Chromium's accessibility tree has both names (T8), so `axe.browser.test.ts` lists the reports.
+- **A prerendered picker loses the focus at its upgrade,** when it was in the hour or the minute. The time that the user entered is kept. The fault is `useShadowDOM`'s in `@ydinjs/core`, and [#1398](https://github.com/ausginer/material-x/issues/1398) repairs it, so the picker has no code of its own for it. The unit that merges second, of #1398 and this one, writes the picker's focus rows. AM and PM keep the focus, by the architect's probe in the three engines.
 
-## Open question
+## What session 3 starts from
 
-**May a prerendered picker lose the focus at its upgrade?** In Chromium, a focus in the minute before the script runs is gone after it. The time that the user entered is kept. By reading `useShadowDOM` of `@ydinjs/core`, and not by a probe: the scroll field's definition runs first and replaces its own tree, and the picker then finds no focused element to carry over. [`repo:RD-189`](../decisions/RD-189.md) leaves core as it is and speaks only of a text field's own focus. The question went to the coordinator on 2027-01-01. Until the answer, no row holds the focus.
-
-## What session 2 starts from
-
-- **The element, its stories and its behavior rows are done.** The stories are in `time-picker.stories.tsx`.
-- **Owed by the plan:** the token and visual rows (T13, T15, T27), `time-picker.mdx`, the page on the site, the section of `accessibility.md`, the status sentences and the pull request.
-- **Font:** `tests/support/fonts/time-picker-icons.ttf` has the button's two icons. Without it, the button shows a letter.
-- **The range date dialog (#936)** also moves `getLanguage.ts` and adds to the lists of elements. The plan says what the unit that merges second does.
+- **The plan's [session 3](time-pickers-plan.md#work),** on `material-x/time-pickers-2` from this branch. `createTimeFields`, `hooks/`, the two included templates and `styles/fields.styles.css` are shared as they are.
+- **The contracts** `time-picker.inline` and `time-picker.support` are the page picker's. The dialog's sheets need their own.
+- **Say in both pages which picker to choose.** `time-picker.mdx` says only that the modal one isn't built.
+- **The site's content entry** has the page's picker as its subject. The modal one joins `src/components/elements.ts`.
+- **The range date dialog (#936)** adds to the lists of elements too. The plan says what the unit that merges second does.
