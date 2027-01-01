@@ -68,3 +68,65 @@ To run one file, give `just test` the file alone. `just` splits an argument with
 **Stop and return to the architect if** a scroll without a key or a press before it behaves otherwise than before, or a key ends elsewhere than its number.
 
 **The review** reads the change since #1354's head, the rows with their mutations, and both probes in Firefox.
+
+## A pause of the page
+
+The architect's ruling of 2027-01-01 on `proof-1` of the [feature proof](../reviews/scroll-field-keys-1/feature-proof-claude.md) at `62a2fba95`, together with #1387. It is added to the ruling above, which stays as it was. The property is `repo:RD-225`'s, [property 11](../decisions/RD-225.md) as amended for the second time on 2027-01-01, and the witnesses are #1272's at revision 3 and #1387's at revision 1.
+
+### The answer to `proof-1`
+
+**Accepted, tier A, and #1379 is repaired before it merges.**
+
+- **The reviewer's question** was whether the property says how the user's scroll and an older one are told apart after a pause, or whether the pause is a known limit. Neither is needed. The older scroll goes on after the pause and turns round, and the field only has to wait for that. Property 6 and #1272's words stay.
+- **One thing in the finding isn't so.** It says that Chromium often ends its scroll in the pause, beyond the number. With the repair's trial, a fling that a key turns back was right in 24 of 24 runs there, 20 of them with the pause, and in 8 of 24 without it. So the scroll was still to go on, and the field had gone ahead of it. The comment in `end`, _"The older scroll turns round before it ends"_, is right.
+- **The cause is that of #1387.** When the page's main thread is blocked as the field's 200ms run out, the timer runs before the events that wait.
+
+**Why it is repaired here,** and not by the unit of #1387:
+
+- #1272 asks that each key ends on its number however busy the machine is. So the case belongs to this unit, and in Firefox the unit makes it.
+- The repair is in one place, and was tried on this head. #1379 needs a recheck anyway, for the merge of #1354's last repair.
+- The change touches the end of each movement. It is proven once here, and the unit of #1387 then changes rows alone.
+
+**Rejected: to merge #1379 first, and to leave #1272 open for the unit of #1387.** It would be better than `main` in every reading without an aimed pause, and the row of #1272 would fail less often in the merge queue sooner. But `main` would get a wrong number that it doesn't have today, for a repair of a few lines.
+
+### The approach
+
+**The field waits for its 200ms in two parts, a long one and then a short one, such as 150ms and 50ms.** When a pause covers the end of the first part, the second still gives the page time for what waits. When nothing pauses, the `change` comes after 200ms as before.
+
+[The probe](probes/pause-ways.browser.test.ts) pauses the page once, from a step of a real wheel until 190 to 400ms after it, with a [trial](probes/pause-ways.patch.txt) of each way ([every run](checks/pause-ways.txt)):
+
+| Way, in Chromium | Small steps, right | `change` without a pause |
+| --- | --- | --- |
+| As it is | 7 of 18 | 200ms |
+| 200ms once more when the timer is more than 20ms late | 26 of 32 | 200ms |
+| One frame after the 200ms | 16 of 18 | Up to 25ms later |
+| Two frames after them | 32 of 32 | About 30ms later |
+| 20ms after them | 32 of 32 | About 20ms later |
+| **180ms and 20ms** | 40 of 40 | 200ms |
+| **150ms and 50ms** | 40 of 40 | 200ms |
+
+- **The short part is longer than two frames.** 50ms is three frames of a usual screen. 20ms was right in each run too, but leaves little on a busy machine. 100ms and 100ms was no better on a page that is blocked nearly all the time.
+- **The notches** were right in 12 of 12 with 150ms and 50ms, and in 6 of 12 without. In Firefox and WebKit, the small steps and the notches were right in 32 of 32, and in 28 of 32 without.
+- **The keys,** with the reviewer's probe and its aimed pause ([runs](checks/pause-keys.txt)): 100 of 100 in Firefox, where his 65 runs had 7 wrong ones and mine had 1 of 30.
+- **The field's files** pass in Chromium with it, 454 of 454, the visual one left out.
+- **On #1387's page,** which is blocked for 260ms in every 600ms, the small steps, the notches and the finger after a zoom were right in 12 of 12 each.
+
+**Not read:** the field's files in Firefox and WebKit with the trial, a pause that isn't the page's own, and the rows of #1354's last repair, which stop the field's clock. Their `rest()` goes on by 200ms, so by the code both parts run in it.
+
+### The implementer's list
+
+Merge `origin/material-x/scroll-field-moves-1`, or `main` when #1354 is there, before the work.
+
+1. **The repair,** by property 11. Design it from the property. Two things to keep:
+   - The field's movement goes on through both parts. `isMoving`, and each place that stops the timer today, has to see the second part as it sees the first.
+   - A comment says why there are two parts, because one timer of 200ms looks the same.
+2. **Three rows,** one each for a step of a wheel, a key that turns a scroll back, and a number that is held after a zoom. [This probe](probes/pause-rows.browser.test.ts) shows that each can fail in every run on the source before the repair: 10 of 10 in each engine, and 10 of 10 right with the trial ([runs](checks/pause-rows.txt)).
+   - **The test stands in for what waits.** It lets the browser's own `scroll` event of the last move pass, blocks the page for 260ms, and gives the next move 20ms after that. Without the first of the three, that event starts the 200ms again, and the row passes with the fault.
+   - **The row of the zoom doesn't run in WebKit,** which doesn't tell a page of a zoom (`RD-225`, known limits).
+3. **The reviewer's probe** [`real-keys.ts`](../reviews/scroll-field-keys-1/probes/real-keys.ts) with its aimed pause: the arrows in Firefox, 65 runs, and the two flings in Chromium, 20 runs each. Each run is right.
+4. **`proof-2` and `proof-3`** as the finding says. The repair removes neither comment.
+5. **The texts:** the report, and the status of `RD-225`'s second amendment of 2027-01-01.
+
+**Stop and return to the architect if** the `change` comes later than today on a page that isn't blocked, or a row that exists has to change for the repair.
+
+**The recheck** reads the change since `62a2fba95`, the field's files in the three engines, the three rows with a mutation that makes one part of the two, and the reviewer's probe.
