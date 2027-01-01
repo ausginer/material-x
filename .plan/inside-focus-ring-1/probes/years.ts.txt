@@ -1,0 +1,126 @@
+// The architect's probe for #1195, 2027-01-01: the focus ring of the date picker's dialog and of its list of years.
+//
+// Copy this file to a name without .txt, and run it once per engine:
+// node years.ts <chromium|firefox|webkit> <checkout> years <cache directory>
+//
+// It is ../../observations-14/probes/focus-ring.ts.txt with one case, and that file says how each number is read. "stops" is where Tab stops.
+import { createRequire } from 'node:module';
+import { resolve } from 'node:path';
+import { pathToFileURL } from 'node:url';
+
+const [engine, checkout, set, cacheDir, only = ''] = process.argv.slice(2);
+const tree = resolve(checkout);
+const root = tree + '/packages/material-x/';
+const require = createRequire(tree + '/package.json');
+const playwright = await import(pathToFileURL(require.resolve('playwright')).href);
+const { createServer } = await import(tree + '/node_modules/vite/dist/node/index.js');
+
+const server = await createServer({
+  configFile: root + 'vite.config.ts',
+  configLoader: 'native',
+  root,
+  cacheDir: resolve(cacheDir),
+  logLevel: 'error',
+  server: { port: 0, fs: { strict: false }, hmr: false, watch: null },
+});
+await server.listen();
+const url = server.resolvedUrls.local[0];
+
+const text = '<div style="height: 3000px">Terms</div>';
+const title = '<h2 slot="headline">Title</h2>';
+const wide = [1280, 720];
+const narrow = [360, 640];
+const both = [wide, narrow];
+
+// name: [module, markup, windows]
+const sets = { years: { 'years': ['date-picker/modal-date-picker.ts', '<mx-modal-date-picker id="x" pickerlabel="Calendar" inputlabel="Type"><span slot="label">Select date</span><span slot="empty">Selected date</span>' +
+        '<span slot="cancel">Cancel</span><span slot="confirm">OK</span></mx-modal-date-picker>', [wide, narrow, [320,400],[320,180]]] } };
+
+const browser = await (playwright.default ?? playwright)[engine].launch();
+const canvas = await browser.newPage();
+
+const compare = (first, second, box) =>
+  canvas.evaluate(
+    async ([one, two, [left, top, right, bottom]]) => {
+      const read = async (data) => {
+        const image = new Image();
+        image.src = 'data:image/png;base64,' + data;
+        await image.decode();
+        const context = new OffscreenCanvas(image.width, image.height).getContext('2d');
+        context.drawImage(image, 0, 0);
+        return context.getImageData(0, 0, image.width, image.height);
+      };
+      const [a, b] = [await read(one), await read(two)];
+      const differs = (x, y) => {
+        if (x < 0 || y < 0 || x >= a.width || y >= a.height) return false;
+        const i = (y * a.width + x) * 4;
+        return [0, 1, 2].reduce((sum, c) => sum + Math.abs(a.data[i + c] - b.data[i + c]), 0) > 12;
+      };
+      let count = 0;
+      const area = [Infinity, Infinity, -1, -1];
+      for (let y = 0; y < a.height; y++)
+        for (let x = 0; x < a.width; x++)
+          if (differs(x, y)) {
+            count++;
+            area[0] = Math.min(area[0], x);
+            area[1] = Math.min(area[1], y);
+            area[2] = Math.max(area[2], x);
+            area[3] = Math.max(area[3], y);
+          }
+      const middleX = Math.round((left + right) / 2);
+      const middleY = Math.round((top + bottom) / 2);
+      const across = [-8, -7, -6, -5, -4, -3, -2, -1, 0, 1, 2, 3, 4, 5, 6, 7];
+      const width = (at) => across.filter((d) => differs(...at(d))).length;
+      const edges = [
+        width((d) => [middleX, top + d]),
+        width((d) => [right + d, middleY]),
+        width((d) => [middleX, bottom + d]),
+        width((d) => [left + d, middleY]),
+      ];
+      return `px ${count}${count ? ` [${area}]` : ''} edges ${edges.join('/')}`;
+    },
+    [first.toString('base64'), second.toString('base64'), box],
+  );
+
+console.log(`=== ${engine} ${browser.version()}, ${set} ===`);
+
+for (const [name, [module, markup, windows]] of Object.entries(sets[set]).filter(([key]) => key.startsWith(only)))
+  for (const [width, height] of windows)
+    for (const forced of engine === 'webkit' ? [false] : [false, true]) {
+      const page = await browser.newPage({ viewport: { width, height } });
+      if (forced) await page.emulateMedia({ forcedColors: 'active' });
+      await page.route('**/probe-page', (route) =>
+        route.fulfill({
+          contentType: 'text/html',
+          body: `<!doctype html><style>body { margin: 0; }</style><button id="b">Open</button>${markup}<script type="module" src="/src/${module}"></script>`,
+        }),
+      );
+      await page.goto(url + 'probe-page');
+      await page.waitForFunction(() => x.matches(':defined'));
+      await page.evaluate(() => {
+        b.onclick = () => ('standard' in x.dataset ? x.show() : x.showModal());
+        b.focus();
+      });
+      await page.keyboard.press('Enter');
+      await page.waitForTimeout(900);
+      console.log(`${name}, ${width}x${height}${forced ? ', forced colors' : ''}`);
+      
+      await page.evaluate(() => x.shadowRoot.querySelector('.year-button').click()); await page.waitForTimeout(300);
+      const seen = [];
+      for (let i = 0; i < 12; i++) { await page.keyboard.press('Tab'); seen.push(await page.evaluate(() => { let a = document.activeElement; while (a?.shadowRoot?.activeElement) a = a.shadowRoot.activeElement; window.active = a; return a.className || a.localName; }));
+        if (await page.evaluate(() => active.classList.contains('years'))) break; }
+      console.log('  stops ' + seen.join(', '));
+      for (const sel of ['dialog', '.years']) {
+        await page.evaluate((s) => { window.active = x.shadowRoot.querySelector(s); if (s !== 'dialog' && active.tabIndex < 0) active.tabIndex = -1; active.focus({ focusVisible: true, preventScroll: true }); }, sel);
+        const box = await page.evaluate(() => { const { left, top, right, bottom } = active.getBoundingClientRect(); return [left, top, right, bottom].map(Math.round); });
+        const res = [];
+        for (const offset of ['']) { await page.evaluate((v) => { active.style.outlineOffset = v; active.focus({ focusVisible: true, preventScroll: true }); }, offset);
+          const a = await page.screenshot(); await page.evaluate(() => active.blur()); res.push(await compare(a, await page.screenshot(), box)); }
+        console.log('  ' + sel + ' box ' + box + ' | own ' + res[0] );
+      }
+      await page.close();
+    }
+
+await browser.close();
+await server.close();
+process.exit(0);
