@@ -1,0 +1,22 @@
+
+import {createRequire} from 'node:module';
+import {execFileSync} from 'node:child_process';
+const cwd='/workspaces/material-x';
+const ts=createRequire(cwd+'/package.json')('typescript');
+const git=(...a)=>execFileSync('git',a,{cwd,encoding:'utf8',maxBuffer:1e9});
+const files=git('ls-files','packages/core/src','packages/material-x/src','packages/drag/src','packages/box-quad/src').trim().split('\n').filter(f=>/\.ts$/.test(f)&&!/\.d\.ts$|test/.test(f));
+// 1. words
+const pat={history:/\b(no longer|previously|used to be|formerly|was changed|anymore|this was added)\b/i, record:/\b(RD|RF|F|D|I)-\d+/, issue:/#\d{2,}\b/};
+const hits={history:[],record:[],issue:[]};
+const docs=(s,f)=>{const m=new Map();const sf=ts.createSourceFile(f,s,ts.ScriptTarget.Latest,true);
+ for(const st of sf.statements){if(!st.modifiers?.some(x=>x.kind===ts.SyntaxKind.ExportKeyword))continue;const d=st.jsDoc?.at(-1);const n=(st.name??st.declarationList?.declarations[0].name)?.getText();if(n)m.set(n,d?d.getText().split('\n').map(l=>l.replace(/^\s*\*? ?/,'')).join(' ').replace(/\s+/g,' '):'');}return m;};
+for(const f of files){const s=git('show','HEAD:'+f);for(const [n,d] of docs(s,f))for(const k in pat){const m=d.match(pat[k]);if(m)hits[k].push(f.replace('packages/','')+' '+n+': …'+d.slice(Math.max(0,m.index-50),m.index+50)+'…')}}
+for(const k in hits)console.log('##',k,hits[k].length,'\n'+hits[k].slice(0,k==='history'?25:6).join('\n'));
+// 2. growth: commits that made a JSDoc longer by words vs shorter
+const words=d=>d.split(' ').length;const rows=[];
+for(const f of files){let log;try{log=git('log','--first-parent','--format=%h','--',f).trim().split('\n').reverse()}catch{continue}
+ const prev=new Map();const st=new Map();
+ for(const c of log){let s;try{s=execFileSync('git',['show',c+':'+f],{cwd,encoding:'utf8',maxBuffer:1e8,stdio:['ignore','pipe','ignore']})}catch{continue}
+  for(const [n,d] of docs(s,f)){const w=words(d);const p=prev.get(n);const o=st.get(n)??{up:0,down:0,same:0,first:w};if(p!==undefined&&p!==d){const pw=words(p);w>pw+5?o.up++:w<pw-5?o.down++:o.same++}prev.set(n,d);o.last=w;st.set(n,o)}}
+ for(const [n,o] of st)if(o.up>=3)rows.push([o.up,o.down,o.first,o.last,f.replace('packages/',''),n]);}
+rows.sort((a,b)=>b[0]-a[0]);console.log('## growth up/down/firstWords/lastWords',rows.length);console.log(rows.slice(0,25).map(r=>r.join(' ')).join('\n'));

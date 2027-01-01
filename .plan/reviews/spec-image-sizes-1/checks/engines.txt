@@ -1,0 +1,12 @@
+Read 2026-12-30 by the reviewer, on 80dbe9fa4 in slot i, packages/site, one engine at a time. Other slots of the container ran tests too.
+Files: tests/rows/spec-rendering.node.test.ts, spec-page.node.test.ts, spec-files.node.test.ts.
+
+node_modules/.astro/data-store.json was removed before each build of this review (#1276).
+
+Chromium, just test, with its global setup's builds:   Test Files 3 passed (3), Tests 110 passed (110), 1053 s
+Firefox, on the builds of the Chromium run:            Test Files 3 passed (3), Tests 109 passed | 1 skipped (110)
+WebKit, on the builds of the Chromium run:             Test Files 3 passed (3), Tests 109 passed | 1 skipped (110)
+Chromium, -t SP6, after the mutations, clean rebuild:  Tests 9 passed | 15 skipped (24)
+
+Firefox and WebKit ran through probes/vitest.config.ts.txt, which is the site's configuration with the global setup replaced
+by one that builds nothing (probes/setup.mjs.txt). The skipped row is in spec-page.node.test.ts, which this unit doesn't change.

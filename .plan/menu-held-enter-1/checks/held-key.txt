@@ -1,0 +1,146 @@
+The probe ../probes/held-key.browser.test.ts.txt, copied to packages/material-x/tests/.
+"main" has useMenuKeyboard.ts of 62552e821, and "repair" has this unit's. Each hold is 16 keydown events, a frame and a task apart.
+
+## main, chromium
+PROBE chromium | button popovertarget, Enter held on the item | {"itemClicks":8,"buttonClicks":8,"open":true,"downs":16,"repeats":15}
+PROBE chromium | button popovertarget, Enter held on the item keepopen | {"itemClicks":16,"buttonClicks":0,"open":true,"downs":16,"repeats":15}
+PROBE chromium | button popovertarget, Enter held on the button | {"itemClicks":8,"buttonClicks":8,"open":false,"downs":16,"repeats":15}
+PROBE chromium | button popovertarget, Space held on the item | {"itemClicks":1,"buttonClicks":1,"open":true,"downs":16,"repeats":15}
+PROBE chromium | button popovertarget, Space held on the item keepopen | {"itemClicks":16,"buttonClicks":0,"open":true,"downs":16,"repeats":15}
+PROBE chromium | button popovertarget, Space held on the button | {"itemClicks":0,"buttonClicks":1,"open":true,"downs":16,"repeats":15}
+PROBE chromium | mx-button with the documented listeners, Enter held on the item | {"itemClicks":8,"buttonClicks":8,"open":true,"downs":16,"repeats":15}
+PROBE chromium | mx-button with the documented listeners, Enter held on the item keepopen | {"itemClicks":16,"buttonClicks":0,"open":true,"downs":16,"repeats":15}
+PROBE chromium | mx-button with the documented listeners, Enter held on the button | {"itemClicks":8,"buttonClicks":8,"open":false,"downs":16,"repeats":15}
+PROBE chromium | mx-button with the documented listeners, Space held on the item | {"itemClicks":1,"buttonClicks":1,"open":true,"downs":16,"repeats":15}
+PROBE chromium | mx-button with the documented listeners, Space held on the item keepopen | {"itemClicks":16,"buttonClicks":0,"open":true,"downs":16,"repeats":15}
+PROBE chromium | mx-button with the documented listeners, Space held on the button | {"itemClicks":0,"buttonClicks":1,"open":true,"downs":16,"repeats":15}
+PROBE chromium | mx-select closed, Enter held | {"changes":["1","1","1","1","1","1","1","1"],"opens":8,"closes":8,"open":false,"downs":16,"repeats":15}
+PROBE chromium | mx-select closed, the page writes the value, Enter held | {"changes":["1"],"opens":8,"closes":8,"open":false,"downs":16,"repeats":15}
+PROBE chromium | mx-select open, second option active, Enter held | {"changes":["2","1","1","1","1","1","1","1"],"opens":8,"closes":8,"open":true,"downs":16,"repeats":15}
+PROBE chromium | mx-select open, second option active, the page writes the value, Enter held | {"changes":["2"],"opens":8,"closes":8,"open":true,"downs":16,"repeats":15}
+PROBE chromium | mx-select closed, Space held | {"changes":["1","1","1","1","1","1","1","1"],"opens":8,"closes":8,"open":false,"downs":16,"repeats":15}
+PROBE chromium | mx-select closed, the page writes the value, Space held | {"changes":["1"],"opens":8,"closes":8,"open":false,"downs":16,"repeats":15}
+PROBE chromium | mx-select open, second option active, Space held | {"changes":["2","1","1","1","1","1","1","1"],"opens":8,"closes":8,"open":true,"downs":16,"repeats":15}
+PROBE chromium | mx-select open, second option active, the page writes the value, Space held | {"changes":["2"],"opens":8,"closes":8,"open":true,"downs":16,"repeats":15}
+PROBE chromium | mx-fab-menu item keepopen, Enter held | {"itemClicks":16,"downs":16,"repeats":15}
+PROBE chromium | mx-fab-menu item keepopen, Space held | {"itemClicks":1,"downs":16,"repeats":15}
+
+## repair, chromium
+PROBE chromium | button popovertarget, Enter held on the item | {"itemClicks":1,"buttonClicks":1,"open":true,"downs":16,"repeats":15}
+PROBE chromium | button popovertarget, Enter held on the item keepopen | {"itemClicks":1,"buttonClicks":0,"open":true,"downs":16,"repeats":15}
+PROBE chromium | button popovertarget, Enter held on the button | {"itemClicks":0,"buttonClicks":1,"open":true,"downs":16,"repeats":15}
+PROBE chromium | button popovertarget, Space held on the item | {"itemClicks":1,"buttonClicks":1,"open":true,"downs":16,"repeats":15}
+PROBE chromium | button popovertarget, Space held on the item keepopen | {"itemClicks":1,"buttonClicks":0,"open":true,"downs":16,"repeats":15}
+PROBE chromium | button popovertarget, Space held on the button | {"itemClicks":0,"buttonClicks":1,"open":true,"downs":16,"repeats":15}
+PROBE chromium | mx-button with the documented listeners, Enter held on the item | {"itemClicks":1,"buttonClicks":1,"open":true,"downs":16,"repeats":15}
+PROBE chromium | mx-button with the documented listeners, Enter held on the item keepopen | {"itemClicks":1,"buttonClicks":0,"open":true,"downs":16,"repeats":15}
+PROBE chromium | mx-button with the documented listeners, Enter held on the button | {"itemClicks":0,"buttonClicks":1,"open":true,"downs":16,"repeats":15}
+PROBE chromium | mx-button with the documented listeners, Space held on the item | {"itemClicks":1,"buttonClicks":1,"open":true,"downs":16,"repeats":15}
+PROBE chromium | mx-button with the documented listeners, Space held on the item keepopen | {"itemClicks":1,"buttonClicks":0,"open":true,"downs":16,"repeats":15}
+PROBE chromium | mx-button with the documented listeners, Space held on the button | {"itemClicks":0,"buttonClicks":1,"open":true,"downs":16,"repeats":15}
+PROBE chromium | mx-select closed, Enter held | {"changes":["1","1","1","1","1","1","1","1"],"opens":8,"closes":8,"open":false,"downs":16,"repeats":15}
+PROBE chromium | mx-select closed, the page writes the value, Enter held | {"changes":["1"],"opens":8,"closes":8,"open":false,"downs":16,"repeats":15}
+PROBE chromium | mx-select open, second option active, Enter held | {"changes":["2","1","1","1","1","1","1","1"],"opens":8,"closes":8,"open":true,"downs":16,"repeats":15}
+PROBE chromium | mx-select open, second option active, the page writes the value, Enter held | {"changes":["2"],"opens":8,"closes":8,"open":true,"downs":16,"repeats":15}
+PROBE chromium | mx-select closed, Space held | {"changes":["1","1","1","1","1","1","1","1"],"opens":8,"closes":8,"open":false,"downs":16,"repeats":15}
+PROBE chromium | mx-select closed, the page writes the value, Space held | {"changes":["1"],"opens":8,"closes":8,"open":false,"downs":16,"repeats":15}
+PROBE chromium | mx-select open, second option active, Space held | {"changes":["2","1","1","1","1","1","1","1"],"opens":8,"closes":8,"open":true,"downs":16,"repeats":15}
+PROBE chromium | mx-select open, second option active, the page writes the value, Space held | {"changes":["2"],"opens":8,"closes":8,"open":true,"downs":16,"repeats":15}
+PROBE chromium | mx-fab-menu item keepopen, Enter held | {"itemClicks":16,"downs":16,"repeats":15}
+PROBE chromium | mx-fab-menu item keepopen, Space held | {"itemClicks":1,"downs":16,"repeats":15}
+
+## main, firefox
+PROBE firefox | button popovertarget, Enter held on the item | {"itemClicks":8,"buttonClicks":8,"open":true,"downs":16,"repeats":15}
+PROBE firefox | button popovertarget, Enter held on the item keepopen | {"itemClicks":16,"buttonClicks":0,"open":true,"downs":16,"repeats":15}
+PROBE firefox | button popovertarget, Enter held on the button | {"itemClicks":8,"buttonClicks":8,"open":false,"downs":16,"repeats":15}
+PROBE firefox | button popovertarget, Space held on the item | {"itemClicks":1,"buttonClicks":1,"open":true,"downs":16,"repeats":15}
+PROBE firefox | button popovertarget, Space held on the item keepopen | {"itemClicks":16,"buttonClicks":0,"open":true,"downs":16,"repeats":15}
+PROBE firefox | button popovertarget, Space held on the button | {"itemClicks":0,"buttonClicks":1,"open":true,"downs":16,"repeats":15}
+PROBE firefox | mx-button with the documented listeners, Enter held on the item | {"itemClicks":8,"buttonClicks":8,"open":true,"downs":16,"repeats":15}
+PROBE firefox | mx-button with the documented listeners, Enter held on the item keepopen | {"itemClicks":16,"buttonClicks":0,"open":true,"downs":16,"repeats":15}
+PROBE firefox | mx-button with the documented listeners, Enter held on the button | {"itemClicks":8,"buttonClicks":8,"open":false,"downs":16,"repeats":15}
+PROBE firefox | mx-button with the documented listeners, Space held on the item | {"itemClicks":1,"buttonClicks":1,"open":true,"downs":16,"repeats":15}
+PROBE firefox | mx-button with the documented listeners, Space held on the item keepopen | {"itemClicks":16,"buttonClicks":0,"open":true,"downs":16,"repeats":15}
+PROBE firefox | mx-button with the documented listeners, Space held on the button | {"itemClicks":0,"buttonClicks":1,"open":true,"downs":16,"repeats":15}
+PROBE firefox | mx-select closed, Enter held | {"changes":["1","1","1","1","1","1","1","1"],"opens":8,"closes":8,"open":false,"downs":16,"repeats":15}
+PROBE firefox | mx-select closed, the page writes the value, Enter held | {"changes":["1"],"opens":8,"closes":8,"open":false,"downs":16,"repeats":15}
+PROBE firefox | mx-select open, second option active, Enter held | {"changes":["2","1","1","1","1","1","1","1"],"opens":8,"closes":8,"open":true,"downs":16,"repeats":15}
+PROBE firefox | mx-select open, second option active, the page writes the value, Enter held | {"changes":["2"],"opens":8,"closes":8,"open":true,"downs":16,"repeats":15}
+PROBE firefox | mx-select closed, Space held | {"changes":["1","1","1","1","1","1","1","1"],"opens":8,"closes":8,"open":false,"downs":16,"repeats":15}
+PROBE firefox | mx-select closed, the page writes the value, Space held | {"changes":["1"],"opens":8,"closes":8,"open":false,"downs":16,"repeats":15}
+PROBE firefox | mx-select open, second option active, Space held | {"changes":["2","1","1","1","1","1","1","1"],"opens":8,"closes":8,"open":true,"downs":16,"repeats":15}
+PROBE firefox | mx-select open, second option active, the page writes the value, Space held | {"changes":["2"],"opens":8,"closes":8,"open":true,"downs":16,"repeats":15}
+PROBE firefox | mx-fab-menu item keepopen, Enter held | {"itemClicks":16,"downs":16,"repeats":15}
+PROBE firefox | mx-fab-menu item keepopen, Space held | {"itemClicks":1,"downs":16,"repeats":15}
+
+## repair, firefox
+PROBE firefox | button popovertarget, Enter held on the item | {"itemClicks":1,"buttonClicks":1,"open":true,"downs":16,"repeats":15}
+PROBE firefox | button popovertarget, Enter held on the item keepopen | {"itemClicks":1,"buttonClicks":0,"open":true,"downs":16,"repeats":15}
+PROBE firefox | button popovertarget, Enter held on the button | {"itemClicks":0,"buttonClicks":1,"open":true,"downs":16,"repeats":15}
+PROBE firefox | button popovertarget, Space held on the item | {"itemClicks":1,"buttonClicks":1,"open":true,"downs":16,"repeats":15}
+PROBE firefox | button popovertarget, Space held on the item keepopen | {"itemClicks":1,"buttonClicks":0,"open":true,"downs":16,"repeats":15}
+PROBE firefox | button popovertarget, Space held on the button | {"itemClicks":0,"buttonClicks":1,"open":true,"downs":16,"repeats":15}
+PROBE firefox | mx-button with the documented listeners, Enter held on the item | {"itemClicks":1,"buttonClicks":1,"open":true,"downs":16,"repeats":15}
+PROBE firefox | mx-button with the documented listeners, Enter held on the item keepopen | {"itemClicks":1,"buttonClicks":0,"open":true,"downs":16,"repeats":15}
+PROBE firefox | mx-button with the documented listeners, Enter held on the button | {"itemClicks":0,"buttonClicks":1,"open":true,"downs":16,"repeats":15}
+PROBE firefox | mx-button with the documented listeners, Space held on the item | {"itemClicks":1,"buttonClicks":1,"open":true,"downs":16,"repeats":15}
+PROBE firefox | mx-button with the documented listeners, Space held on the item keepopen | {"itemClicks":1,"buttonClicks":0,"open":true,"downs":16,"repeats":15}
+PROBE firefox | mx-button with the documented listeners, Space held on the button | {"itemClicks":0,"buttonClicks":1,"open":true,"downs":16,"repeats":15}
+PROBE firefox | mx-select closed, Enter held | {"changes":["1","1","1","1","1","1","1","1"],"opens":8,"closes":8,"open":false,"downs":16,"repeats":15}
+PROBE firefox | mx-select closed, the page writes the value, Enter held | {"changes":["1"],"opens":8,"closes":8,"open":false,"downs":16,"repeats":15}
+PROBE firefox | mx-select open, second option active, Enter held | {"changes":["2","1","1","1","1","1","1","1"],"opens":8,"closes":8,"open":true,"downs":16,"repeats":15}
+PROBE firefox | mx-select open, second option active, the page writes the value, Enter held | {"changes":["2"],"opens":8,"closes":8,"open":true,"downs":16,"repeats":15}
+PROBE firefox | mx-select closed, Space held | {"changes":["1","1","1","1","1","1","1","1"],"opens":8,"closes":8,"open":false,"downs":16,"repeats":15}
+PROBE firefox | mx-select closed, the page writes the value, Space held | {"changes":["1"],"opens":8,"closes":8,"open":false,"downs":16,"repeats":15}
+PROBE firefox | mx-select open, second option active, Space held | {"changes":["2","1","1","1","1","1","1","1"],"opens":8,"closes":8,"open":true,"downs":16,"repeats":15}
+PROBE firefox | mx-select open, second option active, the page writes the value, Space held | {"changes":["2"],"opens":8,"closes":8,"open":true,"downs":16,"repeats":15}
+PROBE firefox | mx-fab-menu item keepopen, Enter held | {"itemClicks":16,"downs":16,"repeats":15}
+PROBE firefox | mx-fab-menu item keepopen, Space held | {"itemClicks":1,"downs":16,"repeats":15}
+
+## main, webkit
+PROBE webkit | button popovertarget, Enter held on the item | {"itemClicks":8,"buttonClicks":8,"open":true,"downs":16,"repeats":15}
+PROBE webkit | button popovertarget, Enter held on the item keepopen | {"itemClicks":16,"buttonClicks":0,"open":true,"downs":16,"repeats":15}
+PROBE webkit | button popovertarget, Enter held on the button | {"itemClicks":8,"buttonClicks":8,"open":false,"downs":16,"repeats":15}
+PROBE webkit | button popovertarget, Space held on the item | {"itemClicks":1,"buttonClicks":1,"open":true,"downs":16,"repeats":15}
+PROBE webkit | button popovertarget, Space held on the item keepopen | {"itemClicks":16,"buttonClicks":0,"open":true,"downs":16,"repeats":15}
+PROBE webkit | button popovertarget, Space held on the button | {"itemClicks":0,"buttonClicks":1,"open":true,"downs":16,"repeats":15}
+PROBE webkit | mx-button with the documented listeners, Enter held on the item | {"itemClicks":8,"buttonClicks":8,"open":true,"downs":16,"repeats":15}
+PROBE webkit | mx-button with the documented listeners, Enter held on the item keepopen | {"itemClicks":16,"buttonClicks":0,"open":true,"downs":16,"repeats":15}
+PROBE webkit | mx-button with the documented listeners, Enter held on the button | {"itemClicks":8,"buttonClicks":8,"open":false,"downs":16,"repeats":15}
+PROBE webkit | mx-button with the documented listeners, Space held on the item | {"itemClicks":1,"buttonClicks":1,"open":true,"downs":16,"repeats":15}
+PROBE webkit | mx-button with the documented listeners, Space held on the item keepopen | {"itemClicks":16,"buttonClicks":0,"open":true,"downs":16,"repeats":15}
+PROBE webkit | mx-button with the documented listeners, Space held on the button | {"itemClicks":0,"buttonClicks":1,"open":true,"downs":16,"repeats":15}
+PROBE webkit | mx-select closed, Enter held | {"changes":["1","1","1","1","1","1","1","1"],"opens":8,"closes":8,"open":false,"downs":16,"repeats":15}
+PROBE webkit | mx-select closed, the page writes the value, Enter held | {"changes":["1"],"opens":8,"closes":8,"open":false,"downs":16,"repeats":15}
+PROBE webkit | mx-select open, second option active, Enter held | {"changes":["2","1","1","1","1","1","1","1"],"opens":8,"closes":8,"open":true,"downs":16,"repeats":15}
+PROBE webkit | mx-select open, second option active, the page writes the value, Enter held | {"changes":["2"],"opens":8,"closes":8,"open":true,"downs":16,"repeats":15}
+PROBE webkit | mx-select closed, Space held | {"changes":["1","1","1","1","1","1","1","1"],"opens":8,"closes":8,"open":false,"downs":16,"repeats":15}
+PROBE webkit | mx-select closed, the page writes the value, Space held | {"changes":["1"],"opens":8,"closes":8,"open":false,"downs":16,"repeats":15}
+PROBE webkit | mx-select open, second option active, Space held | {"changes":["2","1","1","1","1","1","1","1"],"opens":8,"closes":8,"open":true,"downs":16,"repeats":15}
+PROBE webkit | mx-select open, second option active, the page writes the value, Space held | {"changes":["2"],"opens":8,"closes":8,"open":true,"downs":16,"repeats":15}
+PROBE webkit | mx-fab-menu item keepopen, Enter held | {"itemClicks":16,"downs":16,"repeats":15}
+PROBE webkit | mx-fab-menu item keepopen, Space held | {"itemClicks":1,"downs":16,"repeats":15}
+
+## repair, webkit
+PROBE webkit | button popovertarget, Enter held on the item | {"itemClicks":1,"buttonClicks":1,"open":true,"downs":16,"repeats":15}
+PROBE webkit | button popovertarget, Enter held on the item keepopen | {"itemClicks":1,"buttonClicks":0,"open":true,"downs":16,"repeats":15}
+PROBE webkit | button popovertarget, Enter held on the button | {"itemClicks":0,"buttonClicks":1,"open":true,"downs":16,"repeats":15}
+PROBE webkit | button popovertarget, Space held on the item | {"itemClicks":1,"buttonClicks":1,"open":true,"downs":16,"repeats":15}
+PROBE webkit | button popovertarget, Space held on the item keepopen | {"itemClicks":1,"buttonClicks":0,"open":true,"downs":16,"repeats":15}
+PROBE webkit | button popovertarget, Space held on the button | {"itemClicks":0,"buttonClicks":1,"open":true,"downs":16,"repeats":15}
+PROBE webkit | mx-button with the documented listeners, Enter held on the item | {"itemClicks":1,"buttonClicks":1,"open":true,"downs":16,"repeats":15}
+PROBE webkit | mx-button with the documented listeners, Enter held on the item keepopen | {"itemClicks":1,"buttonClicks":0,"open":true,"downs":16,"repeats":15}
+PROBE webkit | mx-button with the documented listeners, Enter held on the button | {"itemClicks":0,"buttonClicks":1,"open":true,"downs":16,"repeats":15}
+PROBE webkit | mx-button with the documented listeners, Space held on the item | {"itemClicks":1,"buttonClicks":1,"open":true,"downs":16,"repeats":15}
+PROBE webkit | mx-button with the documented listeners, Space held on the item keepopen | {"itemClicks":1,"buttonClicks":0,"open":true,"downs":16,"repeats":15}
+PROBE webkit | mx-button with the documented listeners, Space held on the button | {"itemClicks":0,"buttonClicks":1,"open":true,"downs":16,"repeats":15}
+PROBE webkit | mx-select closed, Enter held | {"changes":["1","1","1","1","1","1","1","1"],"opens":8,"closes":8,"open":false,"downs":16,"repeats":15}
+PROBE webkit | mx-select closed, the page writes the value, Enter held | {"changes":["1"],"opens":8,"closes":8,"open":false,"downs":16,"repeats":15}
+PROBE webkit | mx-select open, second option active, Enter held | {"changes":["2","1","1","1","1","1","1","1"],"opens":8,"closes":8,"open":true,"downs":16,"repeats":15}
+PROBE webkit | mx-select open, second option active, the page writes the value, Enter held | {"changes":["2"],"opens":8,"closes":8,"open":true,"downs":16,"repeats":15}
+PROBE webkit | mx-select closed, Space held | {"changes":["1","1","1","1","1","1","1","1"],"opens":8,"closes":8,"open":false,"downs":16,"repeats":15}
+PROBE webkit | mx-select closed, the page writes the value, Space held | {"changes":["1"],"opens":8,"closes":8,"open":false,"downs":16,"repeats":15}
+PROBE webkit | mx-select open, second option active, Space held | {"changes":["2","1","1","1","1","1","1","1"],"opens":8,"closes":8,"open":true,"downs":16,"repeats":15}
+PROBE webkit | mx-select open, second option active, the page writes the value, Space held | {"changes":["2"],"opens":8,"closes":8,"open":true,"downs":16,"repeats":15}
+PROBE webkit | mx-fab-menu item keepopen, Enter held | {"itemClicks":16,"downs":16,"repeats":15}
+PROBE webkit | mx-fab-menu item keepopen, Space held | {"itemClicks":1,"downs":16,"repeats":15}

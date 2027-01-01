@@ -1,0 +1,4 @@
+/** Provides no failure and builds nothing: the rows read the build that is there. */
+export function setup(project: any): void {
+  for (const key of ['siteBuildFailure','fixtureFailOutput','roadmapFailOutput','iconFailOutput','roadmapIconFailOutput','contentFailOutput','releaseFailOutput','excerptFailOutput','tilesFailOutput','categoriesFailOutput']) project.provide(key, null);
+}

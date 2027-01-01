@@ -1,0 +1,37 @@
+The growth report on fixture repositories, one case to a line, and the JSDoc in packages/*/src that it can't
+read. Read by the reviewer at 7d77a03b7 with probes/edges.mts.txt and probes/gaps.mts.txt.
+"word" is repeated N times in each JSDoc, so "before" and "after" are the words that the case sets.
+
+JSDoc removed, declaration stays []
+JSDoc added to an old declaration []
+merge commit on main [{"path":"packages/a/src/s.ts","name":"Spring","before":20,"after":30,"growths":1,"start":10}]
+side commits not counted on main [{"path":"packages/a/src/s.ts","name":"Spring","before":40,"after":50,"growths":1,"start":10}]
+branch merged main in [{"path":"packages/a/src/s.ts","name":"Spring","before":30,"after":40,"growths":2,"start":10}]
+file deleted and restored on main [{"path":"packages/a/src/s.ts","name":"Spring","before":40,"after":50,"growths":1,"start":30}]
+export { } [{"path":"packages/a/src/s.ts","name":"Spring","before":10,"after":20,"growths":0,"start":10}]
+export default expression []
+call signature of an interface []
+steps of 5 words on main [{"path":"packages/a/src/s.ts","name":"Spring","before":60,"after":70,"growths":0,"start":60}]
+growth 6 then steps down 5,5 [{"path":"packages/a/src/s.ts","name":"Spring","before":10,"after":20,"growths":1,"start":10}]
+  vs lower [{"path":"packages/a/src/t.ts","name":"Spring","before":20,"after":30,"growths":1,"start":10}]
+lower branch renames, upper edits [{"path":"packages/a/src/t.ts","name":"Spring","before":20,"after":30,"growths":1,"start":10}]
+
+=== the sources at 7d77a03b7: JSDoc on a call signature, on an index signature, and on a declaration that
+=== only "export default name" exports
+{
+ "files": 630,
+ "callSig": [],
+ "defaultExpr": [
+  "packages/material-x/src/card/styles/interactive/main.css.ts styles",
+  "packages/oxlint-plugin/src/index.ts plugin",
+  "packages/oxlint-plugin/src/rules/bind-overload.ts bindOverload",
+  "packages/oxlint-plugin/src/rules/host-first.ts hostFirst",
+  "packages/oxlint-plugin/src/rules/no-added-nodes.ts noAddedNodes",
+  "packages/oxlint-plugin/src/rules/no-alias.ts noAlias",
+  "packages/oxlint-plugin/src/rules/no-mutation-observer.ts noMutationObserver",
+  "packages/oxlint-plugin/src/rules/no-use-this.ts noUseThis",
+  "packages/tproc/src/default/motion-effects.ts motionEffects",
+  "packages/tproc/src/theme.ts theme"
+ ],
+ "indexSig": []
+}

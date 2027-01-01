@@ -1,0 +1,212 @@
+[
+  [
+    "S23 offsetHeight as a row's height",
+    "rows.ts",
+    "Math.round(Number.parseFloat(getComputedStyle(chosen!).height))",
+    "chosen!.offsetHeight",
+    ["scroll-field-zoom"]
+  ],
+  [
+    "S23 no placing after a change of the zoom",
+    "hooks/useScrolling.ts",
+    "if (!hasPosition() || readZoom() === zoom) {\n      return false;",
+    "if (hasPosition() || readZoom() === zoom) {\n      return false;",
+    ["scroll-field-zoom"]
+  ],
+  [
+    "S23 the zoom not compared at the end of the 200ms",
+    "hooks/useScrolling.ts",
+    "isTouched || followZoom()) {",
+    "isTouched) {",
+    ["scroll-field-zoom"]
+  ],
+  [
+    "S23 the observer of the content box alone",
+    "hooks/useScrolling.ts",
+    "    { box: OBSERVED_BOX },",
+    "    {},",
+    ["scroll-field-zoom"]
+  ],
+  [
+    "S23 no comparison on each frame",
+    "hooks/useScrolling.ts",
+    "    requestAnimationFrame(() => {\n      followZoom();\n    });\n",
+    "",
+    ["scroll-field-zoom"]
+  ],
+  [
+    "S23 no comparison at a scroll event",
+    "hooks/useScrolling.ts",
+    "if (!hasPosition() || followZoom()) {\n      return;\n    }\n\n    // The browser can go on",
+    "if (!hasPosition()) {\n      return;\n    }\n\n    // The browser can go on",
+    ["scroll-field-zoom"]
+  ],
+  [
+    "S23 no comparison at a key and a press",
+    "hooks/useScrolling.ts",
+    "  const current = () => {\n    followZoom();",
+    "  const current = () => {",
+    ["scroll-field-zoom"]
+  ],
+  [
+    "S24 the pointer's distance in the window's pixels",
+    "hooks/useScrolling.ts",
+    "scroller.addEventListener('click', () => {\n    const from = current();\n    const next = placeOf(pressed);",
+    "scroller.addEventListener('click', ({ clientY }) => {\n    const from = current();\n    const box = scroller.getBoundingClientRect();\n    const next = placeAt(clientY - box.top - box.height / 2);",
+    ["scroll-field-zoom"]
+  ],
+  [
+    "S24 the click's target in place of the mouseup's",
+    "hooks/useScrolling.ts",
+    "scroller.addEventListener('click', () => {\n    const from = current();\n    const next = placeOf(pressed);",
+    "scroller.addEventListener('click', (event) => {\n    const from = current();\n    const next = placeOf(event.target);",
+    ["scroll-field-zoom"]
+  ],
+  [
+    "S24 the side outside by the window's pixels",
+    "hooks/useScrolling.ts",
+    "target.addEventListener('click', ({ offsetY }) => {",
+    "target.addEventListener('click', ({ clientY }) => {\n    const box = scroller.getBoundingClientRect();\n    const offsetY = clientY - box.top - box.height / 2;",
+    ["scroll-field-zoom"]
+  ],
+  [
+    "S25 the wheel's pixels not divided by the zoom",
+    "hooks/useScrolling.ts",
+    "event.deltaY / readZoom()",
+    "event.deltaY",
+    ["scroll-field-zoom", "scroll-field-scrolling"]
+  ],
+  [
+    "S26 after the 200ms, the place that the events ask for",
+    "hooks/useScrolling.ts",
+    "isStill && !turn.isFromOwnWay ? scroller.scrollTop : turn.asked",
+    "turn.asked",
+    ["scroll-field-scrolling", "scroll-field-zoom"]
+  ],
+  [
+    "S26 after the 200ms, always the browser's place",
+    "hooks/useScrolling.ts",
+    "isStill && !turn.isFromOwnWay ? scroller.scrollTop : turn.asked",
+    "isStill ? scroller.scrollTop : turn.asked",
+    ["scroll-field-scrolling"]
+  ],
+  [
+    "S26 a wheel with Shift counts",
+    "hooks/useScrolling.ts",
+    "event.ctrlKey || event.shiftKey ||",
+    "event.ctrlKey ||",
+    ["scroll-field-scrolling"]
+  ],
+  [
+    "S26 a small step counts without a scroll",
+    "hooks/useScrolling.ts",
+    "closest === start && distanceTo(start) >= 1",
+    "closest === start",
+    ["scroll-field-scrolling"]
+  ],
+  [
+    "S26 the way not given back after a prevented notch",
+    "hooks/useScrolling.ts",
+    "(isStill || step.destination !== null)",
+    "isStill",
+    ["scroll-field-scrolling"]
+  ],
+  [
+    "S26 a prevented notch never counts, also while one glides",
+    "hooks/useScrolling.ts",
+    "      step?.event.defaultPrevented &&\n      (isStill || step.destination !== null)",
+    "      step?.event.defaultPrevented",
+    ["scroll-field-scrolling"]
+  ],
+  [
+    "S26 a prevented notch that did not interrupt the own way is never forgotten",
+    "hooks/useScrolling.ts",
+    "(isStill || step.destination !== null)",
+    "step.destination !== null",
+    ["scroll-field-scrolling"]
+  ],
+  [
+    "S27 no stop when the field gets disabled",
+    "hooks/useScrolling.ts",
+    "if (isDisabled && hasPosition()) {",
+    "if (!isDisabled && !hasPosition()) {",
+    ["scroll-field-scrolling"]
+  ],
+  [
+    "S27 a stop that takes the change away",
+    "hooks/useScrolling.ts",
+    "        isTouched = false;\n        present();\n        wait();",
+    "        isTouched = false;\n        isMoved = false;\n        present();\n        wait();",
+    ["scroll-field-scrolling"]
+  ],
+  [
+    "S27 the browser's scrolling goes on in a disabled field",
+    "hooks/useScrolling.ts",
+    "      if (distanceTo(middle) >= 1) {\n        scrollTo(middle, 'instant');\n      }\n\n      return;",
+    "      return;",
+    ["scroll-field-scrolling"]
+  ],
+  [
+    "S27 no guard at a scroll event of a disabled field",
+    "hooks/useScrolling.ts",
+    "if (scroller.inert) {\n      if (distanceTo",
+    "if (false) {\n      if (distanceTo",
+    ["scroll-field-scrolling"]
+  ],
+  [
+    "S27 a disabled field chooses at the end of the 200ms",
+    "hooks/useScrolling.ts",
+    "destination === null && !scroller.inert",
+    "destination === null",
+    ["scroll-field-scrolling"]
+  ],
+  [
+    "S27 a finger holds a disabled field's change back",
+    "hooks/useScrolling.ts",
+    "        isTouched = false;\n        present();",
+    "        present();",
+    ["scroll-field-scrolling"]
+  ],
+  [
+    "S6 no second selection",
+    "hooks/useTyping.ts",
+    "queueMicrotask(select);",
+    "",
+    ["scroll-field-typing"]
+  ],
+  [
+    "S8 the names not updated at focus",
+    "scroll-field.ts",
+    "control.addEventListener('focus', resolveReferences);",
+    "",
+    ["scroll-field.browser"]
+  ],
+  [
+    "S11 no least width for two digits",
+    "styles/main.styles.css",
+    "    min-inline-size: var(--_container-2-digits-min-width);",
+    "",
+    ["scroll-field.spec"]
+  ],
+  [
+    "S11 no least width for three digits",
+    "styles/main.styles.css",
+    "    min-inline-size: var(--_container-3-digits-min-width);",
+    "",
+    ["scroll-field.spec"]
+  ],
+  [
+    "S11 no least width for four digits",
+    "styles/main.styles.css",
+    "    min-inline-size: var(--_container-4-digits-min-width);",
+    "",
+    ["scroll-field.spec"]
+  ],
+  [
+    "S14 the rows drawn again around the value",
+    "hooks/useScrolling.ts",
+    "middle = placeAt(0);\n    draw(middle);",
+    "middle = placeAt(0);\n    redraw(middle);",
+    ["scroll-field-scrolling"]
+  ]
+]

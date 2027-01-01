@@ -1,0 +1,143 @@
+tests/menu/menu-closing.browser.test.ts, with the row "two presses of Enter when its button is disabled by then"
+that dispatches its two presses in one task.
+
+no check: Enter and Space also activate an item of a closed menu.
+with the check: the committed useMenuKeyboard.ts.
+
+## with the check, chromium (exit 0)
+ Test Files  1 passed (1)
+      Tests  44 passed (44)
+
+## no check, chromium (exit 1)
+     × should give an item one click by Enter, and stay closed, when a keydown listener of the page on the item clicks it 375ms
+     × should give an item one click by Space, and stay closed, when a keydown listener of the page on the item clicks it 184ms
+     × should give an item one click by two presses of Enter when its button is disabled by then 111ms
+AssertionError: expected [ 2, false ] to deeply equal [ 1, false ]
+AssertionError: expected [ true, 2 ] to deeply equal [ true, 1 ]
+ Test Files  1 failed (1)
+      Tests  3 failed | 41 passed (44)
+
+## with the check, webkit (exit 0)
+ Test Files  1 passed (1)
+      Tests  44 passed (44)
+
+## with the check, firefox (exit 0)
+ Test Files  1 passed (1)
+      Tests  44 passed (44)
+
+## no check, firefox (exit 1)
+     × should give an item one click by Enter, and stay closed, when a keydown listener of the page on the item clicks it 678ms
+     × should give an item one click by Space, and stay closed, when a keydown listener of the page on the item clicks it 466ms
+     × should give an item one click by two presses of Enter when its button is disabled by then 370ms
+AssertionError: expected [ 2, false ] to deeply equal [ 1, false ]
+AssertionError: expected [ true, 2 ] to deeply equal [ true, 1 ]
+ Test Files  1 failed (1)
+      Tests  3 failed | 41 passed (44)
+
+## no check, webkit 1 (exit 1)
+     × should give an item one click by Enter, and stay closed, when a keydown listener of the page on the item clicks it 562ms
+     × should give an item one click by Space, and stay closed, when a keydown listener of the page on the item clicks it 339ms
+     × should give an item one click by two presses of Enter when its button is disabled by then 269ms
+AssertionError: expected [ 2, false ] to deeply equal [ 1, false ]
+AssertionError: expected [ true, 2 ] to deeply equal [ true, 1 ]
+ Test Files  1 failed (1)
+      Tests  3 failed | 41 passed (44)
+
+## no check, webkit 2 (exit 1)
+     × should give an item one click by Enter, and stay closed, when a keydown listener of the page on the item clicks it 414ms
+     × should give an item one click by Space, and stay closed, when a keydown listener of the page on the item clicks it 166ms
+     × should give an item one click by two presses of Enter when its button is disabled by then 187ms
+AssertionError: expected [ 2, false ] to deeply equal [ 1, false ]
+AssertionError: expected [ true, 2 ] to deeply equal [ true, 1 ]
+ Test Files  1 failed (1)
+      Tests  3 failed | 41 passed (44)
+
+## no check, webkit 3 (exit 1)
+     × should give an item one click by Enter, and stay closed, when a keydown listener of the page on the item clicks it 396ms
+     × should give an item one click by Space, and stay closed, when a keydown listener of the page on the item clicks it 206ms
+     × should give an item one click by two presses of Enter when its button is disabled by then 345ms
+AssertionError: expected [ 2, false ] to deeply equal [ 1, false ]
+AssertionError: expected [ true, 2 ] to deeply equal [ true, 1 ]
+ Test Files  1 failed (1)
+      Tests  3 failed | 41 passed (44)
+
+## no check, webkit 4 (exit 1)
+     × should give an item one click by Enter, and stay closed, when a keydown listener of the page on the item clicks it 496ms
+     × should give an item one click by Space, and stay closed, when a keydown listener of the page on the item clicks it 304ms
+     × should give an item one click by two presses of Enter when its button is disabled by then 367ms
+AssertionError: expected [ 2, false ] to deeply equal [ 1, false ]
+AssertionError: expected [ true, 2 ] to deeply equal [ true, 1 ]
+ Test Files  1 failed (1)
+      Tests  3 failed | 41 passed (44)
+
+## no check, webkit 5 (exit 1)
+     × should give an item one click by Enter, and stay closed, when a keydown listener of the page on the item clicks it 413ms
+     × should give an item one click by Space, and stay closed, when a keydown listener of the page on the item clicks it 284ms
+     × should give an item one click by two presses of Enter when its button is disabled by then 152ms
+AssertionError: expected [ 2, false ] to deeply equal [ 1, false ]
+AssertionError: expected [ true, 2 ] to deeply equal [ true, 1 ]
+ Test Files  1 failed (1)
+      Tests  3 failed | 41 passed (44)
+
+## no check, webkit 6 (exit 1)
+     × should give an item one click by Enter, and stay closed, when a keydown listener of the page on the item clicks it 415ms
+     × should give an item one click by Space, and stay closed, when a keydown listener of the page on the item clicks it 309ms
+     × should give an item one click by two presses of Enter when its button is disabled by then 256ms
+AssertionError: expected [ 2, false ] to deeply equal [ 1, false ]
+AssertionError: expected [ true, 2 ] to deeply equal [ true, 1 ]
+ Test Files  1 failed (1)
+      Tests  3 failed | 41 passed (44)
+
+## no check, webkit 7 (exit 1)
+     × should give an item one click by Enter, and stay closed, when a keydown listener of the page on the item clicks it 713ms
+     × should give an item one click by Space, and stay closed, when a keydown listener of the page on the item clicks it 482ms
+     × should give an item one click by two presses of Enter when its button is disabled by then 354ms
+AssertionError: expected [ 2, false ] to deeply equal [ 1, false ]
+AssertionError: expected [ true, 2 ] to deeply equal [ true, 1 ]
+ Test Files  1 failed (1)
+      Tests  3 failed | 41 passed (44)
+
+## no check, webkit 8 (exit 1)
+     × should give an item one click by Enter, and stay closed, when a keydown listener of the page on the item clicks it 415ms
+     × should give an item one click by Space, and stay closed, when a keydown listener of the page on the item clicks it 310ms
+     × should give an item one click by two presses of Enter when its button is disabled by then 228ms
+AssertionError: expected [ 2, false ] to deeply equal [ 1, false ]
+AssertionError: expected [ true, 2 ] to deeply equal [ true, 1 ]
+ Test Files  1 failed (1)
+      Tests  3 failed | 41 passed (44)
+
+## no check, webkit 9 (exit 1)
+     × should give an item one click by Enter, and stay closed, when a keydown listener of the page on the item clicks it 396ms
+     × should give an item one click by Space, and stay closed, when a keydown listener of the page on the item clicks it 136ms
+     × should give an item one click by two presses of Enter when its button is disabled by then 124ms
+AssertionError: expected [ 2, false ] to deeply equal [ 1, false ]
+AssertionError: expected [ true, 2 ] to deeply equal [ true, 1 ]
+ Test Files  1 failed (1)
+      Tests  3 failed | 41 passed (44)
+
+## no check, webkit 10 (exit 1)
+     × should give an item one click by Enter, and stay closed, when a keydown listener of the page on the item clicks it 541ms
+     × should give an item one click by Space, and stay closed, when a keydown listener of the page on the item clicks it 360ms
+     × should give an item one click by two presses of Enter when its button is disabled by then 176ms
+AssertionError: expected [ 2, false ] to deeply equal [ 1, false ]
+AssertionError: expected [ true, 2 ] to deeply equal [ true, 1 ]
+ Test Files  1 failed (1)
+      Tests  3 failed | 41 passed (44)
+
+## no check, webkit 11 (exit 1)
+     × should give an item one click by Enter, and stay closed, when a keydown listener of the page on the item clicks it 265ms
+     × should give an item one click by Space, and stay closed, when a keydown listener of the page on the item clicks it 140ms
+     × should give an item one click by two presses of Enter when its button is disabled by then 142ms
+AssertionError: expected [ 2, false ] to deeply equal [ 1, false ]
+AssertionError: expected [ true, 2 ] to deeply equal [ true, 1 ]
+ Test Files  1 failed (1)
+      Tests  3 failed | 41 passed (44)
+
+## no check, webkit 12 (exit 1)
+     × should give an item one click by Enter, and stay closed, when a keydown listener of the page on the item clicks it 510ms
+     × should give an item one click by Space, and stay closed, when a keydown listener of the page on the item clicks it 299ms
+     × should give an item one click by two presses of Enter when its button is disabled by then 194ms
+AssertionError: expected [ 2, false ] to deeply equal [ 1, false ]
+AssertionError: expected [ true, 2 ] to deeply equal [ true, 1 ]
+ Test Files  1 failed (1)
+      Tests  3 failed | 41 passed (44)

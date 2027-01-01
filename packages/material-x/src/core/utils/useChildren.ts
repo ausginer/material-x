@@ -15,8 +15,9 @@ export type ChildrenCallbacks<C extends ControlledElement = ControlledElement> =
      */
     update?: (children: readonly C[]) => void;
     /**
-     * Runs after a child that announced its connection joins after the last
-     * child, with that child. `update` runs at the read that the join queues.
+     * Runs after a child that announced its connection or its new slot joins
+     * after the last child, with that child. The child can have been connected
+     * before. `update` runs at the read that the join queues.
      */
     append?: (child: C) => void;
     /** Runs when a child reports a change. */
@@ -60,13 +61,14 @@ export type Children<
  *
  * A child that upgrades or connects after the read fires no `slotchange`, so
  * every child announces its connections with `useConnectionAnnouncement`. The
- * parent reads only the announcing element and its position after the last
- * child. When it isn't a child yet and follows the last child, with the same
- * parent and the same `slot` attribute, as each child of an insertion in order
- * does, it joins alone, without `update`, and the join queues one read in a
- * microtask. Any other new child makes the parent read the slot. So a child
- * joins before the call that inserts it returns, and an insertion in order
- * costs a number of reads that doesn't depend on its children.
+ * JSDoc of {@link CHILD_CONNECTED} says which child also announces a change of
+ * its `slot` attribute. The parent reads only the announcing element and its
+ * position after the last child. When it isn't a child yet and follows the last
+ * child, with the same parent and the same `slot` attribute, as each child of an
+ * insertion in order does, it joins alone, without `update`, and the join queues
+ * one read in a microtask. Any other new child makes the parent read the slot.
+ * So a child joins before the call that inserts it returns, and an insertion in
+ * order costs a number of reads that doesn't depend on its children.
  *
  * A parent holds a child from its join to its release, and one parent holds it
  * at a time: a join first runs the release of the parent that holds the
@@ -143,8 +145,8 @@ export function useChildren<
     update?.(children);
   };
 
-  // Joins the element that announced its connection, which an element nested
-  // in a slotted one can also be.
+  // Joins the element that announced its connection or its new slot, which an
+  // element nested in a slotted one can also be.
   const join = (event: Event): void => {
     // oxlint-disable-next-line typescript/no-unsafe-type-assertion
     const child = event.target as C;

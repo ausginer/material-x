@@ -1,0 +1,216 @@
+The runs of the recheck of #1268 at bb4a390be, on 2026-12-30, in Playwright's Chromium, Firefox and WebKit, one engine at a time.
+c, f and w are the engines. "m" is the anon memory in MiB before the run, "s" its seconds.
+Probes: ../probes/recheck-keys.browser.test.ts.txt (mine), ../probes/recheck-fab-menu.browser.test.ts.txt (fab), both put in packages/material-x/tests/menu/, and the architect's .plan/menus-close-first-1/probes/after-the-close.browser.test.ts.txt (arch). Each ran with --reporter=default, because the default for an agent hides the console.
+
+== Runs
+SUITE is tests/menu tests/select tests/fab-menu/fab-menu.browser. MUT is one edit of the source, undone after its run.
+PROBE mine firefox {"m":8195,"s":105,"exit":0,"sum":"Test Files  1 passed (1) / Tests  105 passed (105)","fails":[]}
+PROBE mine webkit {"m":8926,"s":92,"exit":0,"sum":"Test Files  1 passed (1) / Tests  105 passed (105)","fails":[]}
+SUITE chromium {"m":9938,"s":164,"exit":0,"sum":"Test Files  12 passed (12) / Tests  981 passed | 5 skipped (986)","fails":[]}
+SUITE firefox {"m":10373,"s":455,"exit":0,"sum":"Test Files  12 passed (12) / Tests  950 passed | 36 skipped (986)","fails":[]}
+SUITE webkit {"m":10269,"s":425,"exit":1,"sum":"Test Files  1 failed | 11 passed (12) / Tests  2 failed | 946 passed | 38 skipped (986)","fails":["× should have no step in the size and shape of a large button when the pointer leaves after the press","× should have no step in the size and shape of a regular button when the pointer leaves after the press"]}
+MUT chromium | no check that the menu is open | {"m":10911,"s":37,"exit":1,"sum":"Test Files  1 failed (1) / Tests  2 failed | 33 passed (35)","fails":["× should give an item one click by Enter, and stay closed, when a keydown listener of the page on the item clicks it","× should give an item one click by Space, and stay closed, when a keydown listener of the page on the item clicks it"]}
+MUT chromium | a closed menu leaves the key | {"m":10334,"s":26,"exit":1,"sum":"Test Files  1 failed (1) / Tests  1 failed | 34 passed (35)","fails":["× should give an item one click by Enter, and stay closed, when a keydown listener of the page on the item clicks it"]}
+MUT chromium | close in a microtask | {"m":8893,"s":26,"exit":1,"sum":"Test Files  1 failed (1) / Tests  1 failed | 35 passed | 182 skipped (218)","fails":["× should be closed with focus on the FAB when the listener of an item activated by a script's click() runs (#1170)"]}
+MUT firefox | no check that the menu is open | {"m":10328,"s":25,"exit":1,"sum":"Test Files  1 failed (1) / Tests  2 failed | 33 passed (35)","fails":["× should give an item one click by Enter, and stay closed, when a keydown listener of the page on the item clicks it","× should give an item one click by Space, and stay closed, when a keydown listener of the page on the item clicks it"]}
+MUT firefox | a closed menu leaves the key | {"m":8658,"s":24,"exit":1,"sum":"Test Files  1 failed (1) / Tests  1 failed | 34 passed (35)","fails":["× should give an item one click by Enter, and stay closed, when a keydown listener of the page on the item clicks it"]}
+MUT firefox | close in a microtask | {"m":9188,"s":36,"exit":1,"sum":"Test Files  1 failed (1) / Tests  3 failed | 33 passed | 182 skipped (218)","fails":["× should be closed with focus on the FAB when the listener of an item activated by Enter runs (#1170)","× should be closed with focus on the FAB when the listener of an item activated by a script's click() runs (#1170)","× should close at the click of an item that a listener on it removes, by Enter, with focus on the FAB (#1242)"]}
+MUT webkit | no check that the menu is open | {"m":9794,"s":35,"exit":1,"sum":"Test Files  1 failed (1) / Tests  3 failed | 32 passed (35)","fails":["× should give an item one click by Enter, and stay closed, when a keydown listener of the page on the item clicks it","× should give an item one click by Space, and stay closed, when a keydown listener of the page on the item clicks it","× should give an item one click by a held Enter when its button is disabled by then"]}
+MUT webkit | a closed menu leaves the key | {"m":9148,"s":40,"exit":1,"sum":"Test Files  1 failed (1) / Tests  1 failed | 34 passed (35)","fails":["× should give an item one click by Enter, and stay closed, when a keydown listener of the page on the item clicks it"]}
+MUT webkit | close in a microtask | {"m":10708,"s":53,"exit":1,"sum":"Test Files  1 failed (1) / Tests  1 failed | 35 passed | 182 skipped (218)","fails":["× should be closed with focus on the FAB when the listener of an item activated by a script's click() runs (#1170)"]}
+PROBE arch chromium {"m":9449,"s":119,"exit":0,"sum":"Test Files  1 passed (1) / Tests  156 passed (156)","fails":[]}
+PROBE arch firefox {"m":8400,"s":113,"exit":0,"sum":"Test Files  1 passed (1) / Tests  156 passed (156)","fails":[]}
+PROBE arch webkit {"m":7362,"s":111,"exit":0,"sum":"Test Files  1 passed (1) / Tests  156 passed (156)","fails":[]}
+PROBE fab chromium {"m":10239,"s":16,"exit":0,"sum":"Test Files  1 passed (1) / Tests  6 passed (6)","fails":[]}
+PROBE fab firefox {"m":8632,"s":21,"exit":0,"sum":"Test Files  1 passed (1) / Tests  6 passed (6)","fails":[]}
+PROBE fab webkit {"m":10342,"s":14,"exit":0,"sum":"Test Files  1 passed (1) / Tests  6 passed (6)","fails":[]}
+
+== The two WebKit failures of SUITE, run again
+tests/fab-menu/fab-menu.browser -t 'should have no step in the size and shape', webkit, three times at a load of 35 to 38: 8 passed each time.
+In SUITE each failed at line 1891, "expected [ true, false ] to deeply equal [ true, true ]", for the large and the regular button when the pointer leaves after the press.
+
+== The row on a held Enter alone, webkit, four times each
+The unit: 1 passed, 4 of 4.
+No check that the menu is open: failed 3 of 4 (3, 4 and 4 clicks), passed 1.
+These eight runs started at an anon of 11253, over the limit of 11000 that the task gave.
+
+== A: a page's keydown listener closes the menu at o, x, ArrowDown or Home
+96 cases in each engine: button or field as the opener; listener on the item, the menu, or the document in the capture phase; click() or hidePopover(); canceled or not.
+In each, the opener has the focus in the listener, after the key, 60 ms and 560 ms later, the menu is closed, the item gets one click by click() and none by hidePopover(), and the field keeps "abcd".
+
+== B and C
+B keepopen, {Enter}, canceled :: cfw {"clicks":2,"open":true,"focus":"two"}
+B keepopen, {Enter}, not canceled :: cfw {"clicks":2,"open":true,"focus":"two"}
+B keepopen,  , canceled :: cfw {"clicks":2,"open":true,"focus":"two"}
+B keepopen,  , not canceled :: cfw {"clicks":2,"open":true,"focus":"two"}
+B no keepopen, {Enter}, canceled :: cfw {"clicks":1,"open":false,"focus":"opener"}
+B no keepopen, {Enter}, not canceled :: cfw {"clicks":1,"open":false,"focus":"opener"}
+B no keepopen,  , canceled :: cfw {"clicks":1,"open":false,"focus":"opener"}
+B no keepopen,  , not canceled :: cfw {"clicks":1,"open":false,"focus":"opener"}
+C reopened during its exit, Enter :: cfw {"clicks":2,"open":false}
+
+== D
+D FAB menu, Enter, canceled :: cfw {"clicks":1,"open":false}
+D FAB menu, Enter, not canceled :: cfw {"clicks":1,"open":true}
+D FAB menu, Space, canceled :: cfw {"clicks":1,"open":false}
+D FAB menu, Space, not canceled :: cfw {"clicks":1,"open":false}
+D FAB menu, Backspace, canceled :: cfw {"clicks":1,"open":false}
+D FAB menu, Backspace, not canceled :: cfw {"clicks":1,"open":false}
+
+== The architect's probe
+K native popover, hidePopover(), Backspace, not canceled :: cfw {"value":"acd","submits":0,"open":false,"focus":"opener"}
+K native popover, hidePopover(), Backspace, canceled :: cfw {"value":"abcd","submits":0,"open":false,"focus":"opener"}
+K native popover, hidePopover(), Enter, not canceled :: cfw {"value":"abcd","submits":1,"open":false,"focus":"opener"}
+K native popover, hidePopover(), Enter, canceled :: cfw {"value":"abcd","submits":0,"open":false,"focus":"opener"}
+K mx-menu, hidePopover(), Backspace, not canceled :: cfw {"value":"acd","submits":0,"open":false,"focus":"opener"}
+K mx-menu, hidePopover(), Backspace, canceled :: cfw {"value":"abcd","submits":0,"open":false,"focus":"opener"}
+K mx-menu, hidePopover(), Enter, not canceled :: cfw {"value":"abcd","submits":1,"open":false,"focus":"opener"}
+K mx-menu, hidePopover(), Enter, canceled :: cfw {"value":"abcd","submits":0,"open":false,"focus":"opener"}
+K mx-menu, click(), Backspace, not canceled :: cfw {"value":"acd","submits":0,"open":false,"focus":"opener"}
+K mx-menu, click(), Backspace, canceled :: cfw {"value":"abcd","submits":0,"open":false,"focus":"opener"}
+K mx-menu, click(), Enter, not canceled :: cfw {"value":"abcd","submits":1,"open":false,"focus":"opener"}
+K mx-menu, click(), Enter, canceled :: cfw {"value":"abcd","submits":0,"open":false,"focus":"opener"}
+L field, item, Enter :: cfw {"value":"abcd","submits":0,"open":false,"clicks":1}
+L field, item, Space :: cfw {"value":"abcd","submits":0,"open":false,"clicks":1}
+L field, item, Backspace :: cfw {"value":"acd","submits":0,"open":false,"clicks":1}
+L field, menu, Enter :: cfw {"value":"abcd","submits":0,"open":false,"clicks":2}
+L field, menu, Space :: cfw {"value":"abcd","submits":0,"open":false,"clicks":2}
+L field, menu, Backspace :: cfw {"value":"acd","submits":0,"open":false,"clicks":1}
+L field, document, Enter :: cfw {"value":"abcd","submits":0,"open":false,"clicks":2}
+L field, document, Space :: cfw {"value":"abcd","submits":0,"open":false,"clicks":2}
+L field, document, Backspace :: cfw {"value":"acd","submits":0,"open":false,"clicks":1}
+L field, document capture, Enter :: cfw {"value":"abcd","submits":0,"open":false,"clicks":1}
+L field, document capture, Space :: cfw {"value":"abcd","submits":0,"open":false,"clicks":1}
+L field, document capture, Backspace :: cfw {"value":"acd","submits":0,"open":false,"clicks":1}
+L button, item, Enter :: cfw {"value":"","submits":0,"open":false,"clicks":1}
+L button, item, Space :: cfw {"value":"","submits":0,"open":false,"clicks":1}
+L button, item, Backspace :: cfw {"value":"","submits":0,"open":false,"clicks":1}
+L button, menu, Enter :: cfw {"value":"","submits":0,"open":false,"clicks":2}
+L button, menu, Space :: cfw {"value":"","submits":0,"open":false,"clicks":2}
+L button, menu, Backspace :: cfw {"value":"","submits":0,"open":false,"clicks":1}
+L button, document, Enter :: cfw {"value":"","submits":0,"open":false,"clicks":2}
+L button, document, Space :: cfw {"value":"","submits":0,"open":false,"clicks":2}
+L button, document, Backspace :: cfw {"value":"","submits":0,"open":false,"clicks":1}
+L button, document capture, Enter :: cfw {"value":"","submits":0,"open":false,"clicks":1}
+L button, document capture, Space :: cfw {"value":"","submits":0,"open":false,"clicks":1}
+L button, document capture, Backspace :: cfw {"value":"","submits":0,"open":false,"clicks":1}
+F own, button, Enter :: cfw {"inListener":false,"clicks":1,"keptMs":0,"end":"opener"}
+F own, button, Enter, Enter :: cfw {"inListener":false,"clicks":1,"keptMs":0,"end":"opener"}
+F own, button, press :: cfw {"inListener":false,"clicks":1,"keptMs":0,"end":"opener"}
+F own, button, Escape :: cfw {"clicks":0,"keptMs":0,"end":"opener"}
+F own, button, Escape, Enter :: cfw {"clicks":0,"keptMs":0,"end":"opener"}
+F own, button, hidePopover() :: cfw {"afterCall":false,"clicks":0,"keptMs":0,"end":"opener"}
+F own, nothing focused, Enter :: c {"inListener":true,"clicks":1,"keptMs":21,"end":"nothing"} ## f {"inListener":true,"clicks":1,"keptMs":9,"end":"nothing"} ## w {"inListener":true,"clicks":1,"keptMs":24,"end":"nothing"}
+F own, nothing focused, Enter, Enter :: c {"inListener":true,"clicks":1,"keptMs":18,"end":"nothing"} ## f {"inListener":true,"clicks":1,"keptMs":5,"end":"nothing"} ## w {"inListener":true,"clicks":1,"keptMs":58,"end":"nothing"}
+F own, nothing focused, press :: c {"inListener":true,"clicks":1,"keptMs":34,"end":"nothing"} ## f {"inListener":true,"clicks":1,"keptMs":5,"end":"nothing"} ## w {"inListener":true,"clicks":1,"keptMs":15,"end":"nothing"}
+F own, nothing focused, Escape :: c {"clicks":0,"keptMs":19,"end":"nothing"} ## f {"clicks":0,"keptMs":4,"end":"nothing"} ## w {"clicks":0,"keptMs":17,"end":"nothing"}
+F own, nothing focused, Escape, Enter :: c {"clicks":0,"keptMs":16,"end":"nothing"} ## f {"clicks":0,"keptMs":6,"end":"nothing"} ## w {"clicks":0,"keptMs":12,"end":"nothing"}
+F own, nothing focused, hidePopover() :: c {"afterCall":true,"clicks":0,"keptMs":18,"end":"nothing"} ## f {"afterCall":true,"clicks":0,"keptMs":12,"end":"nothing"} ## w {"afterCall":true,"clicks":0,"keptMs":2,"end":"nothing"}
+F own, disabled, Enter :: c {"inListener":true,"clicks":1,"keptMs":13,"end":"nothing"} ## f {"inListener":true,"clicks":1,"keptMs":14,"end":"nothing"} ## w {"inListener":true,"clicks":1,"keptMs":56,"end":"nothing"}
+F own, disabled, Enter, Enter :: c {"inListener":true,"clicks":1,"keptMs":11,"end":"nothing"} ## f {"inListener":true,"clicks":1,"keptMs":8,"end":"nothing"} ## w {"inListener":true,"clicks":1,"keptMs":5,"end":"nothing"}
+F own, disabled, press :: c {"inListener":true,"clicks":1,"keptMs":8,"end":"nothing"} ## f {"inListener":true,"clicks":1,"keptMs":2,"end":"nothing"} ## w {"inListener":true,"clicks":1,"keptMs":18,"end":"nothing"}
+F own, disabled, Escape :: c {"clicks":0,"keptMs":18,"end":"nothing"} ## f {"clicks":0,"keptMs":7,"end":"nothing"} ## w {"clicks":0,"keptMs":76,"end":"nothing"}
+F own, disabled, Escape, Enter :: c {"clicks":0,"keptMs":7,"end":"nothing"} ## f {"clicks":0,"keptMs":6,"end":"nothing"} ## w {"clicks":0,"keptMs":13,"end":"nothing"}
+F own, disabled, hidePopover() :: c {"afterCall":true,"clicks":0,"keptMs":4,"end":"nothing"} ## f {"afterCall":true,"clicks":0,"keptMs":7,"end":"nothing"} ## w {"afterCall":true,"clicks":0,"keptMs":2,"end":"nothing"}
+F own, removed, Enter :: c {"inListener":true,"clicks":1,"keptMs":11,"end":"nothing"} ## f {"inListener":true,"clicks":1,"keptMs":13,"end":"nothing"} ## w {"inListener":true,"clicks":1,"keptMs":19,"end":"nothing"}
+F own, removed, Enter, Enter :: c {"inListener":true,"clicks":1,"keptMs":23,"end":"nothing"} ## f {"inListener":true,"clicks":1,"keptMs":8,"end":"nothing"} ## w {"inListener":true,"clicks":1,"keptMs":10,"end":"nothing"}
+F own, removed, press :: c {"inListener":true,"clicks":1,"keptMs":35,"end":"nothing"} ## f {"inListener":true,"clicks":1,"keptMs":2,"end":"nothing"} ## w {"inListener":true,"clicks":1,"keptMs":1,"end":"nothing"}
+F own, removed, Escape :: c {"clicks":0,"keptMs":16,"end":"nothing"} ## f {"clicks":0,"keptMs":5,"end":"nothing"} ## w {"clicks":0,"keptMs":4,"end":"nothing"}
+F own, removed, Escape, Enter :: c {"clicks":0,"keptMs":7,"end":"nothing"} ## f {"clicks":0,"keptMs":6,"end":"nothing"} ## w {"clicks":0,"keptMs":40,"end":"nothing"}
+F own, removed, hidePopover() :: c {"afterCall":true,"clicks":0,"keptMs":12,"end":"nothing"} ## f {"afterCall":true,"clicks":0,"keptMs":7,"end":"nothing"} ## w {"afterCall":true,"clicks":0,"keptMs":16,"end":"nothing"}
+F passed on, button, Enter :: cfw {"inListener":false,"clicks":1,"keptMs":0,"end":"opener"}
+F passed on, button, Enter, Enter :: cfw {"inListener":false,"clicks":1,"keptMs":0,"end":"opener"}
+F passed on, button, press :: cfw {"inListener":false,"clicks":1,"keptMs":0,"end":"opener"}
+F passed on, button, Escape :: cfw {"clicks":0,"keptMs":0,"end":"opener"}
+F passed on, button, Escape, Enter :: cfw {"clicks":0,"keptMs":0,"end":"opener"}
+F passed on, button, hidePopover() :: cfw {"afterCall":false,"clicks":0,"keptMs":0,"end":"opener"}
+F passed on, nothing focused, Enter :: cf {"inListener":true,"clicks":1,"keptMs":14,"end":"nothing"} ## w {"inListener":true,"clicks":1,"keptMs":16,"end":"nothing"}
+F passed on, nothing focused, Enter, Enter :: c {"inListener":true,"clicks":1,"keptMs":17,"end":"nothing"} ## f {"inListener":true,"clicks":1,"keptMs":2,"end":"nothing"} ## w {"inListener":true,"clicks":1,"keptMs":6,"end":"nothing"}
+F passed on, nothing focused, press :: c {"inListener":true,"clicks":1,"keptMs":13,"end":"nothing"} ## f {"inListener":true,"clicks":1,"keptMs":0,"end":"nothing"} ## w {"inListener":true,"clicks":1,"keptMs":16,"end":"nothing"}
+F passed on, nothing focused, Escape :: c {"clicks":0,"keptMs":18,"end":"nothing"} ## f {"clicks":0,"keptMs":12,"end":"nothing"} ## w {"clicks":0,"keptMs":22,"end":"nothing"}
+F passed on, nothing focused, Escape, Enter :: cw {"clicks":0,"keptMs":21,"end":"nothing"} ## f {"clicks":0,"keptMs":18,"end":"nothing"}
+F passed on, nothing focused, hidePopover() :: c {"afterCall":true,"clicks":0,"keptMs":39,"end":"nothing"} ## f {"afterCall":true,"clicks":0,"keptMs":2,"end":"nothing"} ## w {"afterCall":true,"clicks":0,"keptMs":23,"end":"nothing"}
+F passed on, disabled, Enter :: c {"inListener":true,"clicks":1,"keptMs":26,"end":"nothing"} ## f {"inListener":true,"clicks":1,"keptMs":9,"end":"nothing"} ## w {"inListener":true,"clicks":1,"keptMs":11,"end":"nothing"}
+F passed on, disabled, Enter, Enter :: c {"inListener":true,"clicks":1,"keptMs":8,"end":"nothing"} ## f {"inListener":true,"clicks":1,"keptMs":5,"end":"nothing"} ## w {"inListener":true,"clicks":1,"keptMs":20,"end":"nothing"}
+F passed on, disabled, press :: c {"inListener":true,"clicks":1,"keptMs":13,"end":"nothing"} ## f {"inListener":true,"clicks":1,"keptMs":2,"end":"nothing"} ## w {"inListener":true,"clicks":1,"keptMs":27,"end":"nothing"}
+F passed on, disabled, Escape :: c {"clicks":0,"keptMs":21,"end":"nothing"} ## f {"clicks":0,"keptMs":2,"end":"nothing"} ## w {"clicks":0,"keptMs":20,"end":"nothing"}
+F passed on, disabled, Escape, Enter :: c {"clicks":0,"keptMs":14,"end":"nothing"} ## f {"clicks":0,"keptMs":4,"end":"nothing"} ## w {"clicks":0,"keptMs":6,"end":"nothing"}
+F passed on, disabled, hidePopover() :: c {"afterCall":true,"clicks":0,"keptMs":10,"end":"nothing"} ## f {"afterCall":true,"clicks":0,"keptMs":4,"end":"nothing"} ## w {"afterCall":true,"clicks":0,"keptMs":62,"end":"nothing"}
+F passed on, removed, Enter :: c {"inListener":true,"clicks":1,"keptMs":41,"end":"nothing"} ## f {"inListener":true,"clicks":1,"keptMs":4,"end":"nothing"} ## w {"inListener":true,"clicks":1,"keptMs":18,"end":"nothing"}
+F passed on, removed, Enter, Enter :: c {"inListener":true,"clicks":1,"keptMs":14,"end":"nothing"} ## f {"inListener":true,"clicks":1,"keptMs":13,"end":"nothing"} ## w {"inListener":true,"clicks":1,"keptMs":5,"end":"nothing"}
+F passed on, removed, press :: c {"inListener":true,"clicks":1,"keptMs":19,"end":"nothing"} ## f {"inListener":true,"clicks":1,"keptMs":3,"end":"nothing"} ## w {"inListener":true,"clicks":1,"keptMs":27,"end":"nothing"}
+F passed on, removed, Escape :: c {"clicks":0,"keptMs":15,"end":"nothing"} ## f {"clicks":0,"keptMs":9,"end":"nothing"} ## w {"clicks":0,"keptMs":38,"end":"nothing"}
+F passed on, removed, Escape, Enter :: c {"clicks":0,"keptMs":16,"end":"nothing"} ## fw {"clicks":0,"keptMs":9,"end":"nothing"}
+F passed on, removed, hidePopover() :: c {"afterCall":true,"clicks":0,"keptMs":10,"end":"nothing"} ## f {"afterCall":true,"clicks":0,"keptMs":9,"end":"nothing"} ## w {"afterCall":true,"clicks":0,"keptMs":36,"end":"nothing"}
+F in a shadow tree, button, Enter :: cfw {"inListener":false,"clicks":1,"keptMs":0,"end":"opener"}
+F in a shadow tree, button, Enter, Enter :: cfw {"inListener":false,"clicks":1,"keptMs":0,"end":"opener"}
+F in a shadow tree, button, press :: cfw {"inListener":false,"clicks":1,"keptMs":0,"end":"opener"}
+F in a shadow tree, button, Escape :: cfw {"clicks":0,"keptMs":0,"end":"opener"}
+F in a shadow tree, button, Escape, Enter :: cfw {"clicks":0,"keptMs":0,"end":"opener"}
+F in a shadow tree, button, hidePopover() :: cfw {"afterCall":false,"clicks":0,"keptMs":0,"end":"opener"}
+F in a shadow tree, nothing focused, Enter :: c {"inListener":true,"clicks":1,"keptMs":24,"end":"nothing"} ## f {"inListener":true,"clicks":1,"keptMs":12,"end":"nothing"} ## w {"inListener":true,"clicks":1,"keptMs":2,"end":"nothing"}
+F in a shadow tree, nothing focused, Enter, Enter :: c {"inListener":true,"clicks":1,"keptMs":23,"end":"nothing"} ## f {"inListener":true,"clicks":1,"keptMs":12,"end":"nothing"} ## w {"inListener":true,"clicks":1,"keptMs":24,"end":"nothing"}
+F in a shadow tree, nothing focused, press :: c {"inListener":true,"clicks":1,"keptMs":20,"end":"nothing"} ## f {"inListener":true,"clicks":1,"keptMs":1,"end":"nothing"} ## w {"inListener":true,"clicks":1,"keptMs":6,"end":"nothing"}
+F in a shadow tree, nothing focused, Escape :: c {"clicks":0,"keptMs":10,"end":"nothing"} ## f {"clicks":0,"keptMs":6,"end":"nothing"} ## w {"clicks":0,"keptMs":12,"end":"nothing"}
+F in a shadow tree, nothing focused, Escape, Enter :: c {"clicks":0,"keptMs":28,"end":"nothing"} ## f {"clicks":0,"keptMs":3,"end":"nothing"} ## w {"clicks":0,"keptMs":17,"end":"nothing"}
+F in a shadow tree, nothing focused, hidePopover() :: cf {"afterCall":true,"clicks":0,"keptMs":11,"end":"nothing"} ## w {"afterCall":true,"clicks":0,"keptMs":1,"end":"nothing"}
+F in a shadow tree, disabled, Enter :: c {"inListener":true,"clicks":1,"keptMs":26,"end":"nothing"} ## f {"inListener":true,"clicks":1,"keptMs":15,"end":"nothing"} ## w {"inListener":true,"clicks":1,"keptMs":12,"end":"nothing"}
+F in a shadow tree, disabled, Enter, Enter :: c {"inListener":true,"clicks":1,"keptMs":21,"end":"nothing"} ## f {"inListener":true,"clicks":1,"keptMs":3,"end":"nothing"} ## w {"inListener":true,"clicks":1,"keptMs":32,"end":"nothing"}
+F in a shadow tree, disabled, press :: c {"inListener":true,"clicks":1,"keptMs":21,"end":"nothing"} ## f {"inListener":true,"clicks":1,"keptMs":2,"end":"nothing"} ## w {"inListener":true,"clicks":1,"keptMs":13,"end":"nothing"}
+F in a shadow tree, disabled, Escape :: c {"clicks":0,"keptMs":39,"end":"nothing"} ## f {"clicks":0,"keptMs":14,"end":"nothing"} ## w {"clicks":0,"keptMs":22,"end":"nothing"}
+F in a shadow tree, disabled, Escape, Enter :: c {"clicks":0,"keptMs":27,"end":"nothing"} ## f {"clicks":0,"keptMs":11,"end":"nothing"} ## w {"clicks":0,"keptMs":25,"end":"nothing"}
+F in a shadow tree, disabled, hidePopover() :: c {"afterCall":true,"clicks":0,"keptMs":11,"end":"nothing"} ## f {"afterCall":true,"clicks":0,"keptMs":12,"end":"nothing"} ## w {"afterCall":true,"clicks":0,"keptMs":27,"end":"nothing"}
+F in a shadow tree, removed, Enter :: c {"inListener":true,"clicks":1,"keptMs":10,"end":"nothing"} ## f {"inListener":true,"clicks":1,"keptMs":9,"end":"nothing"} ## w {"inListener":true,"clicks":1,"keptMs":19,"end":"nothing"}
+F in a shadow tree, removed, Enter, Enter :: c {"inListener":true,"clicks":1,"keptMs":16,"end":"nothing"} ## f {"inListener":true,"clicks":1,"keptMs":11,"end":"nothing"} ## w {"inListener":true,"clicks":1,"keptMs":23,"end":"nothing"}
+F in a shadow tree, removed, press :: c {"inListener":true,"clicks":1,"keptMs":13,"end":"nothing"} ## f {"inListener":true,"clicks":1,"keptMs":0,"end":"nothing"} ## w {"inListener":true,"clicks":1,"keptMs":23,"end":"nothing"}
+F in a shadow tree, removed, Escape :: c {"clicks":0,"keptMs":19,"end":"nothing"} ## f {"clicks":0,"keptMs":2,"end":"nothing"} ## w {"clicks":0,"keptMs":8,"end":"nothing"}
+F in a shadow tree, removed, Escape, Enter :: c {"clicks":0,"keptMs":21,"end":"nothing"} ## f {"clicks":0,"keptMs":14,"end":"nothing"} ## w {"clicks":0,"keptMs":47,"end":"nothing"}
+F in a shadow tree, removed, hidePopover() :: c {"afterCall":true,"clicks":0,"keptMs":22,"end":"nothing"} ## f {"afterCall":true,"clicks":0,"keptMs":2,"end":"nothing"} ## w {"afterCall":true,"clicks":0,"keptMs":5,"end":"nothing"}
+F in a closed shadow tree, button, Enter :: c {"inListener":true,"clicks":1,"keptMs":6,"end":"nothing"} ## fw {"inListener":false,"clicks":1,"keptMs":0,"end":"opener"}
+F in a closed shadow tree, button, Enter, Enter :: c {"inListener":true,"clicks":1,"keptMs":7,"end":"nothing"} ## fw {"inListener":false,"clicks":1,"keptMs":0,"end":"opener"}
+F in a closed shadow tree, button, press :: c {"inListener":true,"clicks":1,"keptMs":10,"end":"nothing"} ## fw {"inListener":false,"clicks":1,"keptMs":0,"end":"opener"}
+F in a closed shadow tree, button, Escape :: c {"clicks":0,"keptMs":10,"end":"nothing"} ## fw {"clicks":0,"keptMs":0,"end":"opener"}
+F in a closed shadow tree, button, Escape, Enter :: c {"clicks":0,"keptMs":12,"end":"nothing"} ## fw {"clicks":0,"keptMs":0,"end":"opener"}
+F in a closed shadow tree, button, hidePopover() :: c {"afterCall":true,"clicks":0,"keptMs":15,"end":"nothing"} ## fw {"afterCall":false,"clicks":0,"keptMs":0,"end":"opener"}
+F in a closed shadow tree, nothing focused, Enter :: c {"inListener":true,"clicks":1,"keptMs":35,"end":"nothing"} ## f {"inListener":true,"clicks":1,"keptMs":14,"end":"nothing"} ## w {"inListener":true,"clicks":1,"keptMs":26,"end":"nothing"}
+F in a closed shadow tree, nothing focused, Enter, Enter :: c {"inListener":true,"clicks":1,"keptMs":14,"end":"nothing"} ## f {"inListener":true,"clicks":1,"keptMs":8,"end":"nothing"} ## w {"inListener":true,"clicks":1,"keptMs":9,"end":"nothing"}
+F in a closed shadow tree, nothing focused, press :: c {"inListener":true,"clicks":1,"keptMs":28,"end":"nothing"} ## f {"inListener":true,"clicks":1,"keptMs":1,"end":"nothing"} ## w {"inListener":true,"clicks":1,"keptMs":22,"end":"nothing"}
+F in a closed shadow tree, nothing focused, Escape :: c {"clicks":0,"keptMs":12,"end":"nothing"} ## f {"clicks":0,"keptMs":4,"end":"nothing"} ## w {"clicks":0,"keptMs":20,"end":"nothing"}
+F in a closed shadow tree, nothing focused, Escape, Enter :: c {"clicks":0,"keptMs":9,"end":"nothing"} ## f {"clicks":0,"keptMs":11,"end":"nothing"} ## w {"clicks":0,"keptMs":25,"end":"nothing"}
+F in a closed shadow tree, nothing focused, hidePopover() :: c {"afterCall":true,"clicks":0,"keptMs":12,"end":"nothing"} ## f {"afterCall":true,"clicks":0,"keptMs":5,"end":"nothing"} ## w {"afterCall":true,"clicks":0,"keptMs":8,"end":"nothing"}
+F in a closed shadow tree, disabled, Enter :: c {"inListener":true,"clicks":1,"keptMs":6,"end":"nothing"} ## f {"inListener":true,"clicks":1,"keptMs":10,"end":"nothing"} ## w {"inListener":true,"clicks":1,"keptMs":33,"end":"nothing"}
+F in a closed shadow tree, disabled, Enter, Enter :: c {"inListener":true,"clicks":1,"keptMs":16,"end":"nothing"} ## f {"inListener":true,"clicks":1,"keptMs":51,"end":"nothing"} ## w {"inListener":true,"clicks":1,"keptMs":14,"end":"nothing"}
+F in a closed shadow tree, disabled, press :: c {"inListener":true,"clicks":1,"keptMs":11,"end":"nothing"} ## f {"inListener":true,"clicks":1,"keptMs":4,"end":"nothing"} ## w {"inListener":true,"clicks":1,"keptMs":2,"end":"nothing"}
+F in a closed shadow tree, disabled, Escape :: c {"clicks":0,"keptMs":8,"end":"nothing"} ## f {"clicks":0,"keptMs":9,"end":"nothing"} ## w {"clicks":0,"keptMs":18,"end":"nothing"}
+F in a closed shadow tree, disabled, Escape, Enter :: c {"clicks":0,"keptMs":25,"end":"nothing"} ## f {"clicks":0,"keptMs":7,"end":"nothing"} ## w {"clicks":0,"keptMs":105,"end":"nothing"}
+F in a closed shadow tree, disabled, hidePopover() :: c {"afterCall":true,"clicks":0,"keptMs":7,"end":"nothing"} ## f {"afterCall":true,"clicks":0,"keptMs":16,"end":"nothing"} ## w {"afterCall":true,"clicks":0,"keptMs":6,"end":"nothing"}
+F in a closed shadow tree, removed, Enter :: c {"inListener":true,"clicks":1,"keptMs":10,"end":"nothing"} ## f {"inListener":true,"clicks":1,"keptMs":8,"end":"nothing"} ## w {"inListener":true,"clicks":1,"keptMs":20,"end":"nothing"}
+F in a closed shadow tree, removed, Enter, Enter :: cw {"inListener":true,"clicks":1,"keptMs":11,"end":"nothing"} ## f {"inListener":true,"clicks":1,"keptMs":8,"end":"nothing"}
+F in a closed shadow tree, removed, press :: c {"inListener":true,"clicks":1,"keptMs":15,"end":"nothing"} ## f {"inListener":true,"clicks":1,"keptMs":1,"end":"nothing"} ## w {"inListener":true,"clicks":1,"keptMs":32,"end":"nothing"}
+F in a closed shadow tree, removed, Escape :: c {"clicks":0,"keptMs":20,"end":"nothing"} ## f {"clicks":0,"keptMs":6,"end":"nothing"} ## w {"clicks":0,"keptMs":27,"end":"nothing"}
+F in a closed shadow tree, removed, Escape, Enter :: c {"clicks":0,"keptMs":17,"end":"nothing"} ## f {"clicks":0,"keptMs":3,"end":"nothing"} ## w {"clicks":0,"keptMs":27,"end":"nothing"}
+F in a closed shadow tree, removed, hidePopover() :: c {"afterCall":true,"clicks":0,"keptMs":11,"end":"nothing"} ## f {"afterCall":true,"clicks":0,"keptMs":9,"end":"nothing"} ## w {"afterCall":true,"clicks":0,"keptMs":63,"end":"nothing"}
+F the button alone in a closed shadow tree, button, Enter :: cfw {"inListener":false,"clicks":1,"keptMs":0,"end":"opener"}
+F the button alone in a closed shadow tree, button, Enter, Enter :: cfw {"inListener":false,"clicks":1,"keptMs":0,"end":"opener"}
+F the button alone in a closed shadow tree, button, press :: cfw {"inListener":false,"clicks":1,"keptMs":0,"end":"opener"}
+F the button alone in a closed shadow tree, button, Escape :: cfw {"clicks":0,"keptMs":0,"end":"opener"}
+F the button alone in a closed shadow tree, button, Escape, Enter :: cfw {"clicks":0,"keptMs":0,"end":"opener"}
+F the button alone in a closed shadow tree, button, hidePopover() :: cfw {"afterCall":false,"clicks":0,"keptMs":0,"end":"opener"}
+F the button alone in a closed shadow tree, nothing focused, Enter :: c {"inListener":true,"clicks":1,"keptMs":15,"end":"nothing"} ## f {"inListener":true,"clicks":1,"keptMs":5,"end":"nothing"} ## w {"inListener":true,"clicks":1,"keptMs":24,"end":"nothing"}
+F the button alone in a closed shadow tree, nothing focused, Enter, Enter :: c {"inListener":true,"clicks":1,"keptMs":21,"end":"nothing"} ## f {"inListener":true,"clicks":1,"keptMs":16,"end":"nothing"} ## w {"inListener":true,"clicks":1,"keptMs":14,"end":"nothing"}
+F the button alone in a closed shadow tree, nothing focused, press :: c {"inListener":true,"clicks":1,"keptMs":16,"end":"nothing"} ## f {"inListener":true,"clicks":1,"keptMs":1,"end":"nothing"} ## w {"inListener":true,"clicks":1,"keptMs":15,"end":"nothing"}
+F the button alone in a closed shadow tree, nothing focused, Escape :: c {"clicks":0,"keptMs":15,"end":"nothing"} ## f {"clicks":0,"keptMs":7,"end":"nothing"} ## w {"clicks":0,"keptMs":51,"end":"nothing"}
+F the button alone in a closed shadow tree, nothing focused, Escape, Enter :: c {"clicks":0,"keptMs":34,"end":"nothing"} ## f {"clicks":0,"keptMs":9,"end":"nothing"} ## w {"clicks":0,"keptMs":7,"end":"nothing"}
+F the button alone in a closed shadow tree, nothing focused, hidePopover() :: c {"afterCall":true,"clicks":0,"keptMs":5,"end":"nothing"} ## f {"afterCall":true,"clicks":0,"keptMs":10,"end":"nothing"} ## w {"afterCall":true,"clicks":0,"keptMs":28,"end":"nothing"}
+F the button alone in a closed shadow tree, disabled, Enter :: c {"inListener":true,"clicks":1,"keptMs":5,"end":"nothing"} ## f {"inListener":true,"clicks":1,"keptMs":3,"end":"nothing"} ## w {"inListener":true,"clicks":1,"keptMs":2,"end":"nothing"}
+F the button alone in a closed shadow tree, disabled, Enter, Enter :: c {"inListener":true,"clicks":1,"keptMs":7,"end":"nothing"} ## f {"inListener":true,"clicks":1,"keptMs":8,"end":"nothing"} ## w {"inListener":true,"clicks":1,"keptMs":38,"end":"nothing"}
+F the button alone in a closed shadow tree, disabled, press :: c {"inListener":true,"clicks":1,"keptMs":14,"end":"nothing"} ## f {"inListener":true,"clicks":1,"keptMs":3,"end":"nothing"} ## w {"inListener":true,"clicks":1,"keptMs":2,"end":"nothing"}
+F the button alone in a closed shadow tree, disabled, Escape :: cf {"clicks":0,"keptMs":10,"end":"nothing"} ## w {"clicks":0,"keptMs":28,"end":"nothing"}
+F the button alone in a closed shadow tree, disabled, Escape, Enter :: c {"clicks":0,"keptMs":13,"end":"nothing"} ## f {"clicks":0,"keptMs":10,"end":"nothing"} ## w {"clicks":0,"keptMs":29,"end":"nothing"}
+F the button alone in a closed shadow tree, disabled, hidePopover() :: c {"afterCall":true,"clicks":0,"keptMs":15,"end":"nothing"} ## f {"afterCall":true,"clicks":0,"keptMs":11,"end":"nothing"} ## w {"afterCall":true,"clicks":0,"keptMs":9,"end":"nothing"}
+F the button alone in a closed shadow tree, removed, Enter :: c {"inListener":true,"clicks":1,"keptMs":7,"end":"nothing"} ## f {"inListener":true,"clicks":1,"keptMs":18,"end":"nothing"} ## w {"inListener":true,"clicks":1,"keptMs":56,"end":"nothing"}
+F the button alone in a closed shadow tree, removed, Enter, Enter :: cw {"inListener":true,"clicks":1,"keptMs":6,"end":"nothing"} ## f {"inListener":true,"clicks":1,"keptMs":4,"end":"nothing"}
+F the button alone in a closed shadow tree, removed, press :: c {"inListener":true,"clicks":1,"keptMs":8,"end":"nothing"} ## f {"inListener":true,"clicks":1,"keptMs":0,"end":"nothing"} ## w {"inListener":true,"clicks":1,"keptMs":21,"end":"nothing"}
+F the button alone in a closed shadow tree, removed, Escape :: c {"clicks":0,"keptMs":11,"end":"nothing"} ## f {"clicks":0,"keptMs":16,"end":"nothing"} ## w {"clicks":0,"keptMs":10,"end":"nothing"}
+F the button alone in a closed shadow tree, removed, Escape, Enter :: c {"clicks":0,"keptMs":7,"end":"nothing"} ## f {"clicks":0,"keptMs":4,"end":"nothing"} ## w {"clicks":0,"keptMs":17,"end":"nothing"}
+F the button alone in a closed shadow tree, removed, hidePopover() :: c {"afterCall":true,"clicks":0,"keptMs":5,"end":"nothing"} ## f {"afterCall":true,"clicks":0,"keptMs":6,"end":"nothing"} ## w {"afterCall":true,"clicks":0,"keptMs":16,"end":"nothing"}

@@ -1,0 +1,39 @@
+// The reviewer's probe for the recheck of #1268 at bb4a390be. It asserts nothing.
+import { it } from 'vitest';
+import { commands, server, userEvent } from 'vitest/browser';
+import '../../src/menu/menu.ts';
+import { nextFrame, settleAnimations } from '../browser.ts';
+const out = (n: string, v: unknown) => console.log('PROBE|' + server.browser + '|' + n + '|' + JSON.stringify(v));
+const task = async (ms = 0) => { await new Promise((r) => { setTimeout(r, ms); }); };
+const name = () => { const a = document.activeElement; return !a || a === document.body ? 'nothing' : a.id || a.localName; };
+async function build(opener: string, attr = '') {
+  document.body.innerHTML = '<div style="position:absolute;top:100px;left:200px">' + (opener === 'field' ? '<input id="opener" value="abcd">' : '<button id="opener">M</button>') + '<mx-menu id="list" aria-label="M"><mx-menu-item id="one">One</mx-menu-item><mx-menu-item id="two" ' + attr + '>Two</mx-menu-item></mx-menu></div>';
+  await nextFrame(); await task(30);
+  const q = (s: string) => document.querySelector<HTMLElement>(s)!;
+  const list = q('#list'), two = q('#two'), o = q('#opener');
+  o.focus(); if (opener === 'field') (o as HTMLInputElement).setSelectionRange(2, 2);
+  list.showPopover(); await nextFrame(); await task(30); await settleAnimations(list); await nextFrame(); two.focus();
+  return { list, two, o };
+}
+// A. A keydown listener of the page closes the menu at a key by which the menu moves the focus.
+for (const opener of ['button', 'field']) for (const place of ['item', 'document capture', 'menu']) for (const key of ['o', 'x', '{ArrowDown}', '{Home}']) for (const act of ['click()', 'hidePopover()']) for (const cancel of [true, false])
+  it('A ' + [opener, place, key, act, cancel].join(), async () => {
+    const { list, two, o } = await build(opener); const stop = new AbortController(); const k = key.replace(/[{}]/g, '');
+    let clicks = 0; two.addEventListener('click', () => { clicks++; }); let inListener = '';
+    (place === 'item' ? two : place === 'menu' ? list : document).addEventListener('keydown', (e) => { if ((e as KeyboardEvent).key !== k) return; if (cancel) e.preventDefault(); if (act === 'click()') two.click(); else list.hidePopover(); inListener = name(); }, { capture: place === 'document capture', signal: stop.signal });
+    await userEvent.keyboard(key); const at0 = name(); await task(60); const at60 = name(); await task(500); stop.abort();
+    out('A ' + [opener, place, k, act, cancel ? 'canceled' : 'not canceled'].join(', '), { inListener, at0, at60, at560: name(), open: list.matches(':popover-open'), clicks, value: (o as HTMLInputElement).value });
+  });
+// B. The same listener at Enter and Space, on an item with keepopen and on one without.
+for (const attr of ['keepopen', '']) for (const key of ['{Enter}', ' ']) for (const cancel of [true, false])
+  it('B ' + [attr, key, cancel].join(), async () => {
+    const { list, two } = await build('button', attr); let clicks = 0; two.addEventListener('click', () => { clicks++; });
+    two.addEventListener('keydown', (e) => { if (cancel) e.preventDefault(); two.click(); });
+    await userEvent.keyboard(key); await task(60); out('B ' + [attr || 'no keepopen', key, cancel ? 'canceled' : 'not canceled'].join(', '), { clicks, open: list.matches(':popover-open'), focus: name() });
+  });
+// C. A second opening right after the close: a key activates its item again.
+it('C', { tags: ['playwright'] }, async () => {
+  const { list, two } = await build('button'); let clicks = 0; two.addEventListener('click', () => { clicks++; });
+  await userEvent.keyboard('{Enter}'); list.showPopover(); await task(60); two.focus(); await commands.keyPress('Enter'); await commands.keyRelease('Enter'); await task(60);
+  out('C reopened during its exit, Enter', { clicks, open: list.matches(':popover-open') });
+});

@@ -1,0 +1,49 @@
+import { it } from 'vitest';
+import { nextFrame, nextPaint } from '../browser.ts';
+import { barOf, createTab, createTabs, cutOf, indicatorOf, nextTask } from './tabs.fixtures.ts';
+
+// The recheck's probe of a page that asks for no frame for 400ms after its change of a scrollable bar. "idle" is read then,
+// and "asked" after two frames that the probe asks for. Only the cases with "leaves" or "removes" have the step that
+// repo:RD-270's second ruling of 2026-12-29 names: the page selects a tab of a drawn bar before, and leaves it.
+const KIND = '%KIND%' as 'tabs' | 'link-tabs';
+const twenty = Array.from({ length: 20 }, (_, i) => 'Tab ' + i);
+const made = (label: string, isSelected = false) => { const item = createTab(KIND, label); item.toggleAttribute('selected', isSelected); return item; };
+const CASES: Record<string, (tabs: HTMLElement, items: readonly HTMLElement[]) => HTMLElement> = {
+  'appends a selected tab': (tabs) => { const added = made('Added', true); tabs.append(added); return added; },
+  'appends a tab, then selects it': (tabs) => { const added = made('Added'); tabs.append(added); added.toggleAttribute('selected', true); return added; },
+  'selects the last tab': (_, items) => { items[19]!.toggleAttribute('selected', true); return items[19]!; },
+  'selects the last tab, which is new': (tabs, items) => { const added = made('Added', true); items[19]!.replaceWith(added); return added; },
+  'replaces all tabs, the last selected': (tabs) => { const next = twenty.map((label, i) => made('New ' + label, i === 19)); tabs.replaceChildren(...next); return next[19]!; },
+  'appends three tabs, the last selected': (tabs) => { const next = ['A', 'B', 'C'].map((label, i) => made(label, i === 2)); tabs.append(...next); return next[2]!; },
+  'fixed, one selected: deselects it, appends a selected one, becomes scrollable': (tabs, items) => { const added = made('Added', true); items[0]!.toggleAttribute('selected', false); tabs.append(added); tabs.setAttribute('layout', 'scrollable'); return added; },
+  'a new bar in place of the old, the last selected': (tabs) => { const next = document.createElement(tabs.localName); next.setAttribute('layout', 'scrollable'); next.style.inlineSize = '400px'; const all = twenty.map((label, i) => made(label, i === 19)); next.append(...all); tabs.replaceWith(next); return all[19]!; },
+  'WITH THE STEP: selects a tab, leaves it, appends a selected one': (tabs, items) => { const added = made('Added', true); items[10]!.toggleAttribute('selected', true); items[10]!.toggleAttribute('selected', false); tabs.append(added); return added; },
+  'WITH THE STEP: selects a tab, removes it, appends a selected one': (tabs, items) => { const added = made('Added', true); items[10]!.toggleAttribute('selected', true); items[10]!.remove(); tabs.append(added); return added; },
+};
+
+it('reads', { timeout: 400_000 }, async ({ task }) => {
+  const tally: Record<string, number> = {};
+  for (let round = 0; round < 12; round++) {
+    for (const [name, change] of Object.entries(CASES)) {
+      const isFixed = name.startsWith('fixed');
+      const { tabs, items } = await createTabs({ kind: KIND, labels: twenty, width: 400, layout: isFixed ? undefined : 'scrollable', selected: isFixed ? 0 : undefined });
+      await nextPaint();
+      if (round % 2) await nextFrame(); else await nextTask();
+      const item = change(tabs, items);
+      const widths: number[] = [];
+      const observer = new ResizeObserver(([entry]) => { widths.push(Math.round(entry!.contentRect.width)); });
+      observer.observe(indicatorOf(item));
+      await new Promise((resolve) => { setTimeout(resolve, 400); });
+      const host = item.parentElement!;
+      const read = () => { const [a, b] = cutOf(host, item); return a + b === 0 ? 'shown' : 'CUT OFF by ' + a + '/' + b + ', bar at ' + Math.round(barOf(host).scrollLeft); };
+      const bare = widths[0] === 0 ? (widths.some((width) => width > 0) ? 'no sheet at first, then a frame with it' : 'NO SHEET, NO OTHER FRAME') : 'sheet';
+      const idle = read();
+      await nextPaint();
+      const reading = name + ' | ' + (round % 2 ? 'in a frame callback' : 'in a task') + ' | ' + bare + ' | idle: ' + idle + ' | asked: ' + read();
+      tally[reading] = (tally[reading] ?? 0) + 1;
+      observer.disconnect();
+      host.remove();
+    }
+  }
+  (task.meta as Record<string, unknown>)['reading'] = tally;
+});

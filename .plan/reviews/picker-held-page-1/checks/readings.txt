@@ -1,0 +1,947 @@
+# The feature proof of #1335, read on 2026-12-30 and 2026-12-31 with probes/rows.config.mts.txt and the build of the
+# site that was in slot e, whose sources are those of the head. PARTS is the row of the page in parts, and OTHER TAB
+# the two rows with another tab. Each heading has the label, the engine, the cases, the variables and the machine's
+# load average at the start. "base" is picker.node.test.ts at 530e24e10. A run of "file" that ends with exit 124 was
+# stopped by this review's own limit of 400 s, with no failure until then, and "file-again" repeats it with 1200 s.
+# Of the lines "case wait", the last before each result is kept, and of the lines "case step", those of the run that
+# hung. "onecore" and "steps" were made on one processor core, with taskset, and "steps" writes a line before each
+# step of the row. Two runs aren't here, because they ran at the same time and wrote to one file: steps-base12, which
+# timed out at a step that is lost, and steps-more1.
+
+## plain [chromium; ; ] load 30.46
+exit 0
+ ✓ |rows| picker:1574 > PARTS
+ ✓ |rows| picker:1939 > OTHER TAB, a stored theme
+ ✓ |rows| picker:1939 > OTHER TAB, no stored theme
+      Tests  3 passed | 88 skipped (91)
+
+## late [chromium; late; ] load 31.95
+exit 0
+case late: the body waits, in material-x/
+ ✓ |rows| picker:1574 > PARTS
+ ✓ |rows| picker:1939 > OTHER TAB, a stored theme
+ ✓ |rows| picker:1939 > OTHER TAB, no stored theme
+      Tests  3 passed | 88 skipped (91)
+
+## fonts [chromium; fonts; ] load 36.52
+exit 0
+case fonts: late, _astro/roboto-latin.ccAYIvAh.woff2
+case fonts: late, _astro/roboto-flex-latin.CMgIJTQb.woff2
+case fonts: late, _astro/roboto-mono-latin.GekRknry.woff2
+case fonts: late, _astro/material-symbols-outlined.BtP73RKV.woff2
+ ✓ |rows| picker:1574 > PARTS
+ ✓ |rows| picker:1939 > OTHER TAB, a stored theme
+ ✓ |rows| picker:1939 > OTHER TAB, no stored theme
+      Tests  3 passed | 88 skipped (91)
+
+## busy [chromium; busy; ] load 37.16
+exit 0
+ ✓ |rows| picker:1574 > PARTS
+ ✓ |rows| picker:1939 > OTHER TAB, a stored theme
+ ✓ |rows| picker:1939 > OTHER TAB, no stored theme
+      Tests  3 passed | 88 skipped (91)
+
+## nopoll-late [chromium; nopoll,late; ] load 33.35
+exit 1
+case mutated: the rows
+case late: the body waits, in material-x/
+ ✓ |rows| picker:1574 > PARTS
+ × |rows| picker:1939 > OTHER TAB, a stored theme
+ × |rows| picker:1939 > OTHER TAB, no stored theme
+Error: Test timed out in 30000ms.
+      Tests  2 failed | 1 passed | 88 skipped (91)
+
+## nogate-fonts [chromium; nogate,fonts; ] load 21.64
+exit 1
+case mutated: the rows
+case fonts: late, _astro/roboto-latin.ccAYIvAh.woff2
+case fonts: late, _astro/roboto-flex-latin.CMgIJTQb.woff2
+case fonts: late, _astro/roboto-mono-latin.GekRknry.woff2
+case fonts: late, _astro/material-symbols-outlined.BtP73RKV.woff2
+ × |rows| picker:1574 > PARTS
+AssertionError: expected 0 to be greater than 0
+      Tests  1 failed | 90 skipped (91)
+
+## nogate-busy1 [chromium; nogate,busy; ] load 20.74
+exit 1
+case mutated: the rows
+ × |rows| picker:1574 > PARTS
+AssertionError: expected 0 to be greater than 0
+      Tests  1 failed | 90 skipped (91)
+
+## nogate-busy2 [chromium; nogate,busy; ] load 19.72
+exit 1
+case mutated: the rows
+ × |rows| picker:1574 > PARTS
+AssertionError: expected 0 to be greater than 0
+      Tests  1 failed | 90 skipped (91)
+
+## nogate-busy3 [chromium; nogate,busy; ] load 18.30
+exit 0
+case mutated: the rows
+ ✓ |rows| picker:1574 > PARTS
+      Tests  1 passed | 90 skipped (91)
+
+## norule [chromium; norule; ] load 16.79
+exit 1
+case rule: changed in _astro/index.DwlKVYFF.css
+ × |rows| picker:1574 > PARTS
+AssertionError: expected [ { isDefined: true, …(5) }, …(6) ] to deeply equal [ { isDefined: false, …(5) } ]
+      Tests  1 failed | 90 skipped (91)
+
+## norule-fonts [chromium; norule,fonts; ] load 17.21
+exit 1
+case fonts: late, _astro/roboto-latin.ccAYIvAh.woff2
+case fonts: late, _astro/roboto-flex-latin.CMgIJTQb.woff2
+case fonts: late, _astro/roboto-mono-latin.GekRknry.woff2
+case fonts: late, _astro/material-symbols-outlined.BtP73RKV.woff2
+case rule: changed in _astro/index.DwlKVYFF.css
+ × |rows| picker:1574 > PARTS
+AssertionError: expected [ { isDefined: true, …(5) }, …(8) ] to deeply equal [ { isDefined: false, …(5) } ]
+      Tests  1 failed | 90 skipped (91)
+
+## norule-busy [chromium; norule,busy; ] load 20.43
+exit 1
+case rule: changed in _astro/index.DwlKVYFF.css
+ × |rows| picker:1574 > PARTS
+AssertionError: expected [ { isDefined: true, …(5) }, …(6) ] to deeply equal [ { isDefined: false, …(5) } ]
+      Tests  1 failed | 90 skipped (91)
+
+## halfrule [chromium; halfrule; ] load 22.07
+exit 1
+case rule: changed in _astro/index.DwlKVYFF.css
+ × |rows| picker:1574 > PARTS
+AssertionError: expected [ { isDefined: false, …(5) }, …(3) ] to deeply equal [ { isDefined: false, …(5) } ]
+      Tests  1 failed | 90 skipped (91)
+
+## late5s [chromium; late; LATE=5000] load 23.11
+exit 0
+case late: the body waits, in material-x/
+ ✓ |rows| picker:1574 > PARTS
+ ✓ |rows| picker:1939 > OTHER TAB, a stored theme
+ ✓ |rows| picker:1939 > OTHER TAB, no stored theme
+      Tests  3 passed | 88 skipped (91)
+
+## fonts10s [chromium; fonts; FONTS=10000] load 19.93
+exit 0
+case fonts: late, _astro/roboto-latin.ccAYIvAh.woff2
+case fonts: late, _astro/roboto-flex-latin.CMgIJTQb.woff2
+case fonts: late, _astro/roboto-mono-latin.GekRknry.woff2
+case fonts: late, _astro/material-symbols-outlined.BtP73RKV.woff2
+ ✓ |rows| picker:1574 > PARTS
+ ✓ |rows| picker:1939 > OTHER TAB, a stored theme
+ ✓ |rows| picker:1939 > OTHER TAB, no stored theme
+      Tests  3 passed | 88 skipped (91)
+
+## file [chromium; ; ] load 23.06
+exit 0
+ ✓ |rows| picker:1574 > PARTS
+ ✓ |rows| picker:1939 > OTHER TAB, a stored theme
+ ✓ |rows| picker:1939 > OTHER TAB, no stored theme
+      Tests  91 passed (91)
+
+## late [firefox; late; ] load 19.92
+exit 0
+case late: the body waits, in material-x/
+ ✓ |rows/firefox| picker:1574 > PARTS
+ ✓ |rows/firefox| picker:1939 > OTHER TAB, a stored theme
+ ✓ |rows/firefox| picker:1939 > OTHER TAB, no stored theme
+      Tests  3 passed | 88 skipped (91)
+
+## fonts [firefox; fonts; ] load 27.56
+exit 0
+case fonts: late, _astro/roboto-latin.ccAYIvAh.woff2
+case fonts: late, _astro/roboto-flex-latin.CMgIJTQb.woff2
+case fonts: late, _astro/roboto-mono-latin.GekRknry.woff2
+case fonts: late, _astro/material-symbols-outlined.BtP73RKV.woff2
+ ✓ |rows/firefox| picker:1574 > PARTS
+ ✓ |rows/firefox| picker:1939 > OTHER TAB, a stored theme
+ ✓ |rows/firefox| picker:1939 > OTHER TAB, no stored theme
+      Tests  3 passed | 88 skipped (91)
+
+## busy [firefox; busy; ] load 30.49
+exit 0
+ ✓ |rows/firefox| picker:1574 > PARTS
+ ✓ |rows/firefox| picker:1939 > OTHER TAB, a stored theme
+ ✓ |rows/firefox| picker:1939 > OTHER TAB, no stored theme
+      Tests  3 passed | 88 skipped (91)
+
+## nopoll-late [firefox; nopoll,late; ] load 31.10
+exit 0
+case mutated: the rows
+case late: the body waits, in material-x/
+ ✓ |rows/firefox| picker:1574 > PARTS
+ ✓ |rows/firefox| picker:1939 > OTHER TAB, a stored theme
+ ✓ |rows/firefox| picker:1939 > OTHER TAB, no stored theme
+      Tests  3 passed | 88 skipped (91)
+
+## nogate-fonts [firefox; nogate,fonts; ] load 26.72
+exit 1
+case mutated: the rows
+case fonts: late, _astro/roboto-latin.ccAYIvAh.woff2
+case fonts: late, _astro/roboto-flex-latin.CMgIJTQb.woff2
+case fonts: late, _astro/roboto-mono-latin.GekRknry.woff2
+case fonts: late, _astro/material-symbols-outlined.BtP73RKV.woff2
+ × |rows/firefox| picker:1574 > PARTS
+AssertionError: expected 0 to be greater than 0
+      Tests  1 failed | 90 skipped (91)
+
+## nogate-busy1 [firefox; nogate,busy; ] load 28.75
+exit 1
+case mutated: the rows
+ × |rows/firefox| picker:1574 > PARTS
+AssertionError: expected 0 to be greater than 0
+      Tests  1 failed | 90 skipped (91)
+
+## nogate-busy2 [firefox; nogate,busy; ] load 28.01
+exit 1
+case mutated: the rows
+ × |rows/firefox| picker:1574 > PARTS
+AssertionError: expected 0 to be greater than 0
+      Tests  1 failed | 90 skipped (91)
+
+## nogate-busy3 [firefox; nogate,busy; ] load 26.21
+exit 1
+case mutated: the rows
+ × |rows/firefox| picker:1574 > PARTS
+AssertionError: expected 0 to be greater than 0
+      Tests  1 failed | 90 skipped (91)
+
+## norule [firefox; norule; ] load 23.53
+exit 1
+case rule: changed in _astro/index.DwlKVYFF.css
+ × |rows/firefox| picker:1574 > PARTS
+AssertionError: expected [ { isDefined: true, …(5) }, …(5) ] to deeply equal [ { isDefined: false, …(5) } ]
+      Tests  1 failed | 90 skipped (91)
+
+## norule-fonts [firefox; norule,fonts; ] load 23.01
+exit 1
+case fonts: late, _astro/roboto-latin.ccAYIvAh.woff2
+case fonts: late, _astro/roboto-flex-latin.CMgIJTQb.woff2
+case fonts: late, _astro/roboto-mono-latin.GekRknry.woff2
+case fonts: late, _astro/material-symbols-outlined.BtP73RKV.woff2
+case rule: changed in _astro/index.DwlKVYFF.css
+ × |rows/firefox| picker:1574 > PARTS
+AssertionError: expected [ { isDefined: true, …(5) }, …(7) ] to deeply equal [ { isDefined: false, …(5) } ]
+      Tests  1 failed | 90 skipped (91)
+
+## norule-busy [firefox; norule,busy; ] load 25.57
+exit 1
+case rule: changed in _astro/index.DwlKVYFF.css
+ × |rows/firefox| picker:1574 > PARTS
+AssertionError: expected [ { isDefined: true, …(5) }, …(6) ] to deeply equal [ { isDefined: false, …(5) } ]
+      Tests  1 failed | 90 skipped (91)
+
+## halfrule [firefox; halfrule; ] load 26.62
+exit 1
+case rule: changed in _astro/index.DwlKVYFF.css
+ × |rows/firefox| picker:1574 > PARTS
+AssertionError: expected [ { isDefined: false, …(5) }, …(3) ] to deeply equal [ { isDefined: false, …(5) } ]
+      Tests  1 failed | 90 skipped (91)
+
+## late5s [firefox; late; LATE=5000] load 26.94
+exit 0
+case late: the body waits, in material-x/
+ ✓ |rows/firefox| picker:1574 > PARTS
+ ✓ |rows/firefox| picker:1939 > OTHER TAB, a stored theme
+ ✓ |rows/firefox| picker:1939 > OTHER TAB, no stored theme
+      Tests  3 passed | 88 skipped (91)
+
+## fonts10s [firefox; fonts; FONTS=10000] load 27.77
+exit 0
+case fonts: late, _astro/roboto-latin.ccAYIvAh.woff2
+case fonts: late, _astro/roboto-flex-latin.CMgIJTQb.woff2
+case fonts: late, _astro/roboto-mono-latin.GekRknry.woff2
+case fonts: late, _astro/material-symbols-outlined.BtP73RKV.woff2
+ ✓ |rows/firefox| picker:1574 > PARTS
+ ✓ |rows/firefox| picker:1939 > OTHER TAB, a stored theme
+ ✓ |rows/firefox| picker:1939 > OTHER TAB, no stored theme
+      Tests  3 passed | 88 skipped (91)
+
+## file [firefox; ; ] load 28.70
+exit 124
+ ✓ |rows/firefox| picker:1574 > PARTS
+ ✓ |rows/firefox| picker:1939 > OTHER TAB, a stored theme
+ ✓ |rows/firefox| picker:1939 > OTHER TAB, no stored theme
+
+## late [webkit; late; ] load 54.46
+exit 0
+case late: the body waits, in material-x/
+ ✓ |rows/webkit| picker:1574 > PARTS
+ ✓ |rows/webkit| picker:1939 > OTHER TAB, a stored theme
+ ✓ |rows/webkit| picker:1939 > OTHER TAB, no stored theme
+      Tests  3 passed | 84 skipped (87)
+
+## fonts [webkit; fonts; ] load 49.33
+exit 1
+case fonts: late, _astro/roboto-latin.ccAYIvAh.woff2
+case fonts: late, _astro/material-symbols-outlined.BtP73RKV.woff2
+case fonts: late, _astro/roboto-flex-latin.CMgIJTQb.woff2
+case fonts: late, _astro/roboto-mono-latin.GekRknry.woff2
+ ✓ |rows/webkit| picker:1574 > PARTS
+ × |rows/webkit| picker:1939 > OTHER TAB, a stored theme
+ ✓ |rows/webkit| picker:1939 > OTHER TAB, no stored theme
+AssertionError: the colors after the press on Coral
+Caused by: Error: Matcher did not succeed in time.
+      Tests  1 failed | 2 passed | 84 skipped (87)
+
+## busy [webkit; busy; ] load 44.53
+exit 0
+ ✓ |rows/webkit| picker:1574 > PARTS
+ ✓ |rows/webkit| picker:1939 > OTHER TAB, a stored theme
+ ✓ |rows/webkit| picker:1939 > OTHER TAB, no stored theme
+      Tests  3 passed | 84 skipped (87)
+
+## nopoll-late [webkit; nopoll,late; ] load 48.43
+exit 1
+case mutated: the rows
+case late: the body waits, in material-x/
+ ✓ |rows/webkit| picker:1574 > PARTS
+ × |rows/webkit| picker:1939 > OTHER TAB, a stored theme
+ ✓ |rows/webkit| picker:1939 > OTHER TAB, no stored theme
+AssertionError: the colors after the press on Coral
+Caused by: Error: Matcher did not succeed in time.
+      Tests  1 failed | 2 passed | 84 skipped (87)
+
+## nogate-fonts [webkit; nogate,fonts; ] load 47.23
+exit 1
+case mutated: the rows
+case fonts: late, _astro/roboto-latin.ccAYIvAh.woff2
+case fonts: late, _astro/roboto-flex-latin.CMgIJTQb.woff2
+case fonts: late, _astro/roboto-mono-latin.GekRknry.woff2
+case fonts: late, _astro/material-symbols-outlined.BtP73RKV.woff2
+ × |rows/webkit| picker:1574 > PARTS
+AssertionError: expected 0 to be greater than 0
+      Tests  1 failed | 86 skipped (87)
+
+## nogate-busy1 [webkit; nogate,busy; ] load 44.39
+exit 1
+case mutated: the rows
+ × |rows/webkit| picker:1574 > PARTS
+AssertionError: expected 0 to be greater than 0
+      Tests  1 failed | 86 skipped (87)
+
+## nogate-busy2 [webkit; nogate,busy; ] load 44.87
+exit 1
+case mutated: the rows
+ × |rows/webkit| picker:1574 > PARTS
+AssertionError: expected 0 to be greater than 0
+      Tests  1 failed | 86 skipped (87)
+
+## nogate-busy3 [webkit; nogate,busy; ] load 43.89
+exit 1
+case mutated: the rows
+ × |rows/webkit| picker:1574 > PARTS
+AssertionError: expected 0 to be greater than 0
+      Tests  1 failed | 86 skipped (87)
+
+## norule [webkit; norule; ] load 42.10
+exit 1
+case rule: changed in _astro/index.DwlKVYFF.css
+ × |rows/webkit| picker:1574 > PARTS
+AssertionError: expected [ { isDefined: true, …(5) }, …(5) ] to deeply equal [ { isDefined: false, …(5) } ]
+      Tests  1 failed | 86 skipped (87)
+
+## norule-fonts [webkit; norule,fonts; ] load 40.35
+exit 1
+case fonts: late, _astro/roboto-latin.ccAYIvAh.woff2
+case rule: changed in _astro/index.DwlKVYFF.css
+case fonts: late, _astro/material-symbols-outlined.BtP73RKV.woff2
+case fonts: late, _astro/roboto-flex-latin.CMgIJTQb.woff2
+case fonts: late, _astro/roboto-mono-latin.GekRknry.woff2
+ × |rows/webkit| picker:1574 > PARTS
+AssertionError: expected [ { isDefined: true, …(5) }, …(5) ] to deeply equal [ { isDefined: false, …(5) } ]
+      Tests  1 failed | 86 skipped (87)
+
+## norule-busy [webkit; norule,busy; ] load 38.35
+exit 1
+case rule: changed in _astro/index.DwlKVYFF.css
+ × |rows/webkit| picker:1574 > PARTS
+AssertionError: expected [ { isDefined: true, …(5) }, …(5) ] to deeply equal [ { isDefined: false, …(5) } ]
+      Tests  1 failed | 86 skipped (87)
+
+## halfrule [webkit; halfrule; ] load 37.39
+exit 1
+case rule: changed in _astro/index.DwlKVYFF.css
+ × |rows/webkit| picker:1574 > PARTS
+AssertionError: expected [ { isDefined: false, …(5) }, …(1) ] to deeply equal [ { isDefined: false, …(5) } ]
+      Tests  1 failed | 86 skipped (87)
+
+## late5s [webkit; late; LATE=5000] load 37.04
+exit 0
+case late: the body waits, in material-x/
+ ✓ |rows/webkit| picker:1574 > PARTS
+ ✓ |rows/webkit| picker:1939 > OTHER TAB, a stored theme
+ ✓ |rows/webkit| picker:1939 > OTHER TAB, no stored theme
+      Tests  3 passed | 84 skipped (87)
+
+## fonts10s [webkit; fonts; FONTS=10000] load 35.21
+exit 0
+case fonts: late, _astro/material-symbols-outlined.BtP73RKV.woff2
+case fonts: late, _astro/roboto-latin.ccAYIvAh.woff2
+case fonts: late, _astro/roboto-flex-latin.CMgIJTQb.woff2
+case fonts: late, _astro/roboto-mono-latin.GekRknry.woff2
+ ✓ |rows/webkit| picker:1574 > PARTS
+ ✓ |rows/webkit| picker:1939 > OTHER TAB, a stored theme
+ ✓ |rows/webkit| picker:1939 > OTHER TAB, no stored theme
+      Tests  3 passed | 84 skipped (87)
+
+## file [webkit; ; ] load 28.74
+exit 124
+ ✓ |rows/webkit| picker:1574 > PARTS
+ ✓ |rows/webkit| picker:1939 > OTHER TAB, a stored theme
+ ✓ |rows/webkit| picker:1939 > OTHER TAB, no stored theme
+
+## redirect [chromium; redirect; ] load 20.72
+exit 1
+case mutated: the rows
+ × |rows| picker:1574 > PARTS
+Error: Test timed out in 30000ms.
+      Tests  1 failed | 90 skipped (91)
+
+## file-again [firefox; ; ] load 19.21
+exit 0
+ ✓ |rows/firefox| picker:1574 > PARTS
+ ✓ |rows/firefox| picker:1939 > OTHER TAB, a stored theme
+ ✓ |rows/firefox| picker:1939 > OTHER TAB, no stored theme
+      Tests  90 passed | 1 skipped (91)
+
+## picker [chromium; picker; ] load 16.43
+exit 1
+case picker: 1.5 s late, schemes.json
+ × |rows| picker:1939 > OTHER TAB, a stored theme
+ × |rows| picker:1939 > OTHER TAB, no stored theme
+AssertionError: the colors after the press on Coral
+Caused by: Error: Matcher did not succeed in time.
+      Tests  2 failed | 89 skipped (91)
+
+## picker [firefox; picker; ] load 14.52
+exit 1
+case picker: 1.5 s late, schemes.json
+ × |rows/firefox| picker:1939 > OTHER TAB, a stored theme
+ × |rows/firefox| picker:1939 > OTHER TAB, no stored theme
+AssertionError: the colors after the press on Coral
+Caused by: Error: Matcher did not succeed in time.
+      Tests  2 failed | 89 skipped (91)
+
+## picker [webkit; picker; ] load 16.06
+exit 1
+case picker: 1.5 s late, schemes.json
+ × |rows/webkit| picker:1939 > OTHER TAB, a stored theme
+ × |rows/webkit| picker:1939 > OTHER TAB, no stored theme
+AssertionError: the colors after the press on Coral
+Caused by: Error: Matcher did not succeed in time.
+      Tests  2 failed | 85 skipped (87)
+
+## base-picker [chromium; base,picker; BASE=<scratch>/base.ts] load 16.09
+exit 1
+case base: the rows of <scratch>/base.ts
+case picker: 1.5 s late, schemes.json
+ × |rows| picker:1909 > OTHER TAB, a stored theme
+ × |rows| picker:1909 > OTHER TAB, no stored theme
+AssertionError: the colors after the press on Coral
+Caused by: Error: Matcher did not succeed in time.
+      Tests  2 failed | 89 skipped (91)
+
+## base-picker [webkit; base,picker; BASE=<scratch>/base.ts] load 18.07
+exit 1
+case base: the rows of <scratch>/base.ts
+case picker: 1.5 s late, schemes.json
+ × |rows/webkit| picker:1909 > OTHER TAB, a stored theme
+ × |rows/webkit| picker:1909 > OTHER TAB, no stored theme
+AssertionError: the colors after the press on Coral
+Caused by: Error: Matcher did not succeed in time.
+      Tests  2 failed | 85 skipped (87)
+
+## wait1 [webkit; wait; ] load 16.12
+exit 0
+case mutated: the rows
+case wait: colors read at 160 ms rgb(255, 180, 166)
+ ✓ |rows/webkit| picker:1944 > OTHER TAB, a stored theme
+      Tests  1 passed | 86 skipped (87)
+
+## head1 [webkit; ; ] load 16.67
+exit 0
+ ✓ |rows/webkit| picker:1939 > OTHER TAB, a stored theme
+      Tests  1 passed | 86 skipped (87)
+
+## base1 [webkit; base; BASE=<scratch>/base.ts] load 15.65
+exit 0
+case base: the rows of <scratch>/base.ts
+ ✓ |rows/webkit| picker:1909 > OTHER TAB, a stored theme
+      Tests  1 passed | 86 skipped (87)
+
+## wait2 [webkit; wait; ] load 14.88
+exit 0
+case mutated: the rows
+case wait: colors read at 138 ms rgb(255, 180, 166)
+ ✓ |rows/webkit| picker:1944 > OTHER TAB, a stored theme
+      Tests  1 passed | 86 skipped (87)
+
+## head2 [webkit; ; ] load 14.33
+exit 0
+ ✓ |rows/webkit| picker:1939 > OTHER TAB, a stored theme
+      Tests  1 passed | 86 skipped (87)
+
+## base2 [webkit; base; BASE=<scratch>/base.ts] load 15.10
+exit 0
+case base: the rows of <scratch>/base.ts
+ ✓ |rows/webkit| picker:1909 > OTHER TAB, a stored theme
+      Tests  1 passed | 86 skipped (87)
+
+## wait3 [webkit; wait; ] load 14.86
+exit 0
+case mutated: the rows
+case wait: colors read at 111 ms rgb(255, 180, 166)
+ ✓ |rows/webkit| picker:1944 > OTHER TAB, a stored theme
+      Tests  1 passed | 86 skipped (87)
+
+## head3 [webkit; ; ] load 14.71
+exit 0
+ ✓ |rows/webkit| picker:1939 > OTHER TAB, a stored theme
+      Tests  1 passed | 86 skipped (87)
+
+## base3 [webkit; base; BASE=<scratch>/base.ts] load 14.73
+exit 0
+case base: the rows of <scratch>/base.ts
+ ✓ |rows/webkit| picker:1909 > OTHER TAB, a stored theme
+      Tests  1 passed | 86 skipped (87)
+
+## wait4 [webkit; wait; ] load 14.67
+exit 0
+case mutated: the rows
+case wait: colors read at 135 ms rgb(255, 180, 166)
+ ✓ |rows/webkit| picker:1944 > OTHER TAB, a stored theme
+      Tests  1 passed | 86 skipped (87)
+
+## head4 [webkit; ; ] load 14.62
+exit 0
+ ✓ |rows/webkit| picker:1939 > OTHER TAB, a stored theme
+      Tests  1 passed | 86 skipped (87)
+
+## base4 [webkit; base; BASE=<scratch>/base.ts] load 14.09
+exit 0
+case base: the rows of <scratch>/base.ts
+ ✓ |rows/webkit| picker:1909 > OTHER TAB, a stored theme
+      Tests  1 passed | 86 skipped (87)
+
+## wait5 [webkit; wait; ] load 14.48
+exit 0
+case mutated: the rows
+case wait: colors read at 227 ms rgb(255, 180, 166)
+ ✓ |rows/webkit| picker:1944 > OTHER TAB, a stored theme
+      Tests  1 passed | 86 skipped (87)
+
+## head5 [webkit; ; ] load 13.72
+exit 0
+ ✓ |rows/webkit| picker:1939 > OTHER TAB, a stored theme
+      Tests  1 passed | 86 skipped (87)
+
+## base5 [webkit; base; BASE=<scratch>/base.ts] load 13.34
+exit 0
+case base: the rows of <scratch>/base.ts
+ ✓ |rows/webkit| picker:1909 > OTHER TAB, a stored theme
+      Tests  1 passed | 86 skipped (87)
+
+## file-again [webkit; ; ] load 12.83
+exit 0
+ ✓ |rows/webkit| picker:1574 > PARTS
+ ✓ |rows/webkit| picker:1939 > OTHER TAB, a stored theme
+ ✓ |rows/webkit| picker:1939 > OTHER TAB, no stored theme
+      Tests  76 passed | 11 skipped (87)
+
+## onecore-wait1 [webkit; wait; ] load 26.56
+exit 0
+case mutated: the rows
+case wait: colors read at 721 ms rgb(255, 180, 166)
+ ✓ |rows/webkit| picker:1944 > OTHER TAB, a stored theme
+      Tests  1 passed | 86 skipped (87)
+
+## onecore-head1 [webkit; ; ] load 25.74
+exit 1
+ × |rows/webkit| picker:1939 > OTHER TAB, a stored theme
+Error: Test timed out in 30000ms.
+      Tests  1 failed | 86 skipped (87)
+
+## onecore-wait2 [webkit; wait; ] load 18.30
+exit 0
+case mutated: the rows
+case wait: colors read at 805 ms rgb(255, 180, 166)
+ ✓ |rows/webkit| picker:1944 > OTHER TAB, a stored theme
+      Tests  1 passed | 86 skipped (87)
+
+## onecore-head2 [webkit; ; ] load 20.26
+exit 0
+ ✓ |rows/webkit| picker:1939 > OTHER TAB, a stored theme
+      Tests  1 passed | 86 skipped (87)
+
+## onecore-wait3 [webkit; wait; ] load 18.96
+exit 1
+case mutated: the rows
+ × |rows/webkit| picker:1944 > OTHER TAB, a stored theme
+Error: Test timed out in 30000ms.
+      Tests  1 failed | 86 skipped (87)
+
+## onecore-head3 [webkit; ; ] load 18.75
+exit 0
+ ✓ |rows/webkit| picker:1939 > OTHER TAB, a stored theme
+      Tests  1 passed | 86 skipped (87)
+
+## onecore-wait4 [webkit; wait; ] load 20.89
+exit 0
+case mutated: the rows
+case wait: colors read at 621 ms rgb(255, 180, 166)
+ ✓ |rows/webkit| picker:1944 > OTHER TAB, a stored theme
+      Tests  1 passed | 86 skipped (87)
+
+## onecore-head4 [webkit; ; ] load 22.02
+exit 0
+ ✓ |rows/webkit| picker:1939 > OTHER TAB, a stored theme
+      Tests  1 passed | 86 skipped (87)
+
+## steps0 [webkit; steps; ] load 20.01
+exit 0
+ ✓ |rows/webkit| picker:1967 > OTHER TAB, a stored theme
+      Tests  1 passed | 86 skipped (87)
+
+## steps-head1 [webkit; steps; ] load 18.32
+exit 0
+ ✓ |rows/webkit| picker:1967 > OTHER TAB, a stored theme
+      Tests  1 passed | 86 skipped (87)
+
+## steps-base1 [webkit; steps,base; BASE=<scratch>/base.ts] load 19.54
+exit 0
+ ✓ |rows/webkit| picker:1937 > OTHER TAB, a stored theme
+      Tests  1 passed | 86 skipped (87)
+
+## steps-head2 [webkit; steps; ] load 19.68
+exit 0
+ ✓ |rows/webkit| picker:1967 > OTHER TAB, a stored theme
+      Tests  1 passed | 86 skipped (87)
+
+## steps-base2 [webkit; steps,base; BASE=<scratch>/base.ts] load 18.73
+exit 0
+ ✓ |rows/webkit| picker:1937 > OTHER TAB, a stored theme
+      Tests  1 passed | 86 skipped (87)
+
+## steps-head3 [webkit; steps; ] load 17.30
+exit 0
+ ✓ |rows/webkit| picker:1967 > OTHER TAB, a stored theme
+      Tests  1 passed | 86 skipped (87)
+
+## steps-base3 [webkit; steps,base; BASE=<scratch>/base.ts] load 17.52
+exit 0
+ ✓ |rows/webkit| picker:1937 > OTHER TAB, a stored theme
+      Tests  1 passed | 86 skipped (87)
+
+## steps-head4 [webkit; steps; ] load 17.60
+exit 0
+ ✓ |rows/webkit| picker:1967 > OTHER TAB, a stored theme
+      Tests  1 passed | 86 skipped (87)
+
+## steps-base4 [webkit; steps,base; BASE=<scratch>/base.ts] load 15.90
+exit 1
+ × |rows/webkit| picker:1937 > OTHER TAB, a stored theme
+AssertionError: the colors after the press on Coral
+Caused by: Error: Matcher did not succeed in time.
+      Tests  1 failed | 86 skipped (87)
+
+## steps-head5 [webkit; steps; ] load 15.34
+exit 0
+ ✓ |rows/webkit| picker:1967 > OTHER TAB, a stored theme
+      Tests  1 passed | 86 skipped (87)
+
+## steps-base5 [webkit; steps,base; BASE=<scratch>/base.ts] load 23.72
+exit 1
+ × |rows/webkit| picker:1937 > OTHER TAB, a stored theme
+AssertionError: the colors after the press on Coral
+Caused by: Error: Matcher did not succeed in time.
+      Tests  1 failed | 86 skipped (87)
+
+## steps-head6 [webkit; steps; ] load 28.40
+exit 1
+ × |rows/webkit| picker:1967 > OTHER TAB, a stored theme
+AssertionError: the colors after the press on Coral
+Caused by: Error: Matcher did not succeed in time.
+      Tests  1 failed | 86 skipped (87)
+
+## steps-base6 [webkit; steps,base; BASE=<scratch>/base.ts] load 38.28
+exit 1
+ × |rows/webkit| picker:1937 > OTHER TAB, a stored theme
+AssertionError: the colors after the press on Coral
+Caused by: Error: Matcher did not succeed in time.
+      Tests  1 failed | 86 skipped (87)
+
+## steps-head7 [webkit; steps; ] load 41.29
+exit 0
+ ✓ |rows/webkit| picker:1967 > OTHER TAB, a stored theme
+      Tests  1 passed | 86 skipped (87)
+
+## steps-base7 [webkit; steps,base; BASE=<scratch>/base.ts] load 47.87
+exit 1
+ × |rows/webkit| picker:1937 > OTHER TAB, a stored theme
+AssertionError: the colors after the press on Coral
+Caused by: Error: Matcher did not succeed in time.
+      Tests  1 failed | 86 skipped (87)
+
+## steps-head8 [webkit; steps; ] load 39.06
+exit 1
+ × |rows/webkit| picker:1967 > OTHER TAB, a stored theme
+AssertionError: the colors after the press on Coral
+Caused by: Error: Matcher did not succeed in time.
+      Tests  1 failed | 86 skipped (87)
+
+## steps-base8 [webkit; steps,base; BASE=<scratch>/base.ts] load 38.27
+exit 1
+ × |rows/webkit| picker:1937 > OTHER TAB, a stored theme
+AssertionError: the colors after the press on Coral
+Caused by: Error: Matcher did not succeed in time.
+      Tests  1 failed | 86 skipped (87)
+
+## steps-head9 [webkit; steps; ] load 38.53
+exit 1
+ × |rows/webkit| picker:1967 > OTHER TAB, a stored theme
+AssertionError: the colors after the press on Coral
+Caused by: Error: Matcher did not succeed in time.
+      Tests  1 failed | 86 skipped (87)
+
+## steps-base9 [webkit; steps,base; BASE=<scratch>/base.ts] load 38.17
+exit 1
+ × |rows/webkit| picker:1937 > OTHER TAB, a stored theme
+AssertionError: the colors after the press on Coral
+Caused by: Error: Matcher did not succeed in time.
+      Tests  1 failed | 86 skipped (87)
+
+## steps-head10 [webkit; steps; ] load 42.07
+exit 1
+ × |rows/webkit| picker:1967 > OTHER TAB, a stored theme
+AssertionError: the colors after the press on Coral
+Caused by: Error: Matcher did not succeed in time.
+      Tests  1 failed | 86 skipped (87)
+
+## steps-base10 [webkit; steps,base; BASE=<scratch>/base.ts] load 49.60
+exit 0
+ ✓ |rows/webkit| picker:1937 > OTHER TAB, a stored theme
+      Tests  1 passed | 86 skipped (87)
+
+## steps-head11 [webkit; steps; ] load 48.84
+exit 1
+ × |rows/webkit| picker:1967 > OTHER TAB, a stored theme
+AssertionError: the colors after the press on Coral
+Caused by: Error: Matcher did not succeed in time.
+      Tests  1 failed | 86 skipped (87)
+
+## steps-base11 [webkit; steps,base; BASE=<scratch>/base.ts] load 51.36
+exit 1
+ × |rows/webkit| picker:1937 > OTHER TAB, a stored theme
+AssertionError: the colors after the press on Coral
+Caused by: Error: Matcher did not succeed in time.
+      Tests  1 failed | 86 skipped (87)
+
+## steps-head12 [webkit; steps; ] load 51.91
+exit 1
+ × |rows/webkit| picker:1967 > OTHER TAB, a stored theme
+AssertionError: the colors after the press on Coral
+Caused by: Error: Matcher did not succeed in time.
+      Tests  1 failed | 86 skipped (87)
+
+## steps-hunt-head1 [webkit; steps; ] load 44.97
+exit 0
+ ✓ |rows/webkit| picker:1967 > OTHER TAB, a stored theme
+      Tests  1 passed | 86 skipped (87)
+
+## steps-hunt-base2 [webkit; steps,base; BASE=<scratch>/base.ts] load 41.77
+exit 0
+ ✓ |rows/webkit| picker:1937 > OTHER TAB, a stored theme
+      Tests  1 passed | 86 skipped (87)
+
+## steps-hunt-head3 [webkit; steps; ] load 36.17
+exit 1
+ × |rows/webkit| picker:1967 > OTHER TAB, a stored theme
+AssertionError: the colors after the press on Coral
+Caused by: Error: Matcher did not succeed in time.
+      Tests  1 failed | 86 skipped (87)
+
+## steps-hunt-base4 [webkit; steps,base; BASE=<scratch>/base.ts] load 34.75
+exit 0
+ ✓ |rows/webkit| picker:1937 > OTHER TAB, a stored theme
+      Tests  1 passed | 86 skipped (87)
+
+## steps-hunt-head5 [webkit; steps; ] load 36.73
+exit 0
+ ✓ |rows/webkit| picker:1967 > OTHER TAB, a stored theme
+      Tests  1 passed | 86 skipped (87)
+
+## steps-hunt-base6 [webkit; steps,base; BASE=<scratch>/base.ts] load 32.17
+exit 0
+ ✓ |rows/webkit| picker:1937 > OTHER TAB, a stored theme
+      Tests  1 passed | 86 skipped (87)
+
+## steps-hunt-head7 [webkit; steps; ] load 30.35
+exit 0
+ ✓ |rows/webkit| picker:1967 > OTHER TAB, a stored theme
+      Tests  1 passed | 86 skipped (87)
+
+## steps-hunt-base8 [webkit; steps,base; BASE=<scratch>/base.ts] load 28.39
+exit 0
+ ✓ |rows/webkit| picker:1937 > OTHER TAB, a stored theme
+      Tests  1 passed | 86 skipped (87)
+
+## steps-hunt-head9 [webkit; steps; ] load 28.89
+exit 1
+case step 1 at 3694
+case step 2 at 3695
+case step 3 at 3732
+case step 4 at 3745
+case step 5 at 3758
+case step 6 at 3872
+case step 7 at 4254
+case step 8 at 4391
+case step 9 at 4793
+case step 10 at 4893
+case step 11 at 4948
+case step 12 at 4969
+case step 13 at 4970
+case step 14 at 7482
+case step 15 at 7495
+case step 16 at 8005
+ × |rows/webkit| picker:1967 > OTHER TAB, a stored theme
+Error: Test timed out in 30000ms.
+      Tests  1 failed | 86 skipped (87)
+
+## steps-hunt-base10 [webkit; steps,base; BASE=<scratch>/base.ts] load 26.49
+exit 1
+ × |rows/webkit| picker:1937 > OTHER TAB, a stored theme
+AssertionError: the colors after the press on Coral
+Caused by: Error: Matcher did not succeed in time.
+      Tests  1 failed | 86 skipped (87)
+
+## steps-hunt-head11 [webkit; steps; ] load 25.77
+exit 0
+ ✓ |rows/webkit| picker:1967 > OTHER TAB, a stored theme
+      Tests  1 passed | 86 skipped (87)
+
+## steps-hunt-base12 [webkit; steps,base; BASE=<scratch>/base.ts] load 26.99
+exit 0
+ ✓ |rows/webkit| picker:1937 > OTHER TAB, a stored theme
+      Tests  1 passed | 86 skipped (87)
+
+## steps-hunt-head13 [webkit; steps; ] load 25.26
+exit 0
+ ✓ |rows/webkit| picker:1967 > OTHER TAB, a stored theme
+      Tests  1 passed | 86 skipped (87)
+
+## steps-hunt-base14 [webkit; steps,base; BASE=<scratch>/base.ts] load 24.88
+exit 0
+ ✓ |rows/webkit| picker:1937 > OTHER TAB, a stored theme
+      Tests  1 passed | 86 skipped (87)
+
+## steps-hunt-head15 [webkit; steps; ] load 26.39
+exit 0
+ ✓ |rows/webkit| picker:1967 > OTHER TAB, a stored theme
+      Tests  1 passed | 86 skipped (87)
+
+## steps-hunt-base16 [webkit; steps,base; BASE=<scratch>/base.ts] load 27.73
+exit 0
+ ✓ |rows/webkit| picker:1937 > OTHER TAB, a stored theme
+      Tests  1 passed | 86 skipped (87)
+
+## steps-hunt-head17 [webkit; steps; ] load 28.19
+exit 0
+ ✓ |rows/webkit| picker:1967 > OTHER TAB, a stored theme
+      Tests  1 passed | 86 skipped (87)
+
+## steps-hunt-base18 [webkit; steps,base; BASE=<scratch>/base.ts] load 29.91
+exit 0
+ ✓ |rows/webkit| picker:1937 > OTHER TAB, a stored theme
+      Tests  1 passed | 86 skipped (87)
+
+## steps-hunt-head19 [webkit; steps; ] load 27.57
+exit 0
+ ✓ |rows/webkit| picker:1967 > OTHER TAB, a stored theme
+      Tests  1 passed | 86 skipped (87)
+
+## steps-hunt-base20 [webkit; steps,base; BASE=<scratch>/base.ts] load 30.60
+exit 0
+ ✓ |rows/webkit| picker:1937 > OTHER TAB, a stored theme
+      Tests  1 passed | 86 skipped (87)
+
+## steps-hunt-head21 [webkit; steps; ] load 34.21
+exit 0
+ ✓ |rows/webkit| picker:1967 > OTHER TAB, a stored theme
+      Tests  1 passed | 86 skipped (87)
+
+## steps-hunt-base22 [webkit; steps,base; BASE=<scratch>/base.ts] load 33.13
+exit 0
+ ✓ |rows/webkit| picker:1937 > OTHER TAB, a stored theme
+      Tests  1 passed | 86 skipped (87)
+
+## steps-hunt-head23 [webkit; steps; ] load 31.25
+exit 0
+ ✓ |rows/webkit| picker:1967 > OTHER TAB, a stored theme
+      Tests  1 passed | 86 skipped (87)
+
+## steps-hunt-base24 [webkit; steps,base; BASE=<scratch>/base.ts] load 29.68
+exit 0
+ ✓ |rows/webkit| picker:1937 > OTHER TAB, a stored theme
+      Tests  1 passed | 86 skipped (87)
+
+## steps-hunt-head25 [webkit; steps; ] load 30.44
+exit 0
+ ✓ |rows/webkit| picker:1967 > OTHER TAB, a stored theme
+      Tests  1 passed | 86 skipped (87)
+
+## steps-hunt-base26 [webkit; steps,base; BASE=<scratch>/base.ts] load 28.47
+exit 0
+ ✓ |rows/webkit| picker:1937 > OTHER TAB, a stored theme
+      Tests  1 passed | 86 skipped (87)
+
+## steps-hunt-head27 [webkit; steps; ] load 27.35
+exit 0
+ ✓ |rows/webkit| picker:1967 > OTHER TAB, a stored theme
+      Tests  1 passed | 86 skipped (87)
+
+## steps-hunt-base28 [webkit; steps,base; BASE=<scratch>/base.ts] load 26.44
+exit 0
+ ✓ |rows/webkit| picker:1937 > OTHER TAB, a stored theme
+      Tests  1 passed | 86 skipped (87)
+
+## steps-hunt-head29 [webkit; steps; ] load 24.53
+exit 0
+ ✓ |rows/webkit| picker:1967 > OTHER TAB, a stored theme
+      Tests  1 passed | 86 skipped (87)
+
+## steps-hunt-base30 [webkit; steps,base; BASE=<scratch>/base.ts] load 22.97
+exit 0
+ ✓ |rows/webkit| picker:1937 > OTHER TAB, a stored theme
+      Tests  1 passed | 86 skipped (87)
+
+## wait-picker [chromium; wait,picker; ] load 18.90
+exit 0
+case mutated: the rows
+case picker: 1.5 s late, schemes.json
+case wait: colors read at 1596 ms rgb(255, 180, 166)
+ ✓ |rows| picker:1944 > OTHER TAB, a stored theme
+case wait: colors read at 1618 ms rgb(255, 180, 166)
+ ✓ |rows| picker:1944 > OTHER TAB, no stored theme
+      Tests  2 passed | 89 skipped (91)
+
+## wait-picker [firefox; wait,picker; ] load 19.27
+exit 0
+case mutated: the rows
+case picker: 1.5 s late, schemes.json
+case wait: colors read at 1586 ms rgb(255, 180, 166)
+ ✓ |rows/firefox| picker:1944 > OTHER TAB, a stored theme
+case wait: colors read at 1560 ms rgb(255, 180, 166)
+ ✓ |rows/firefox| picker:1944 > OTHER TAB, no stored theme
+      Tests  2 passed | 89 skipped (91)
+
+## wait-picker [webkit; wait,picker; ] load 17.71
+exit 0
+case mutated: the rows
+case picker: 1.5 s late, schemes.json
+case wait: colors read at 1863 ms rgb(255, 180, 166)
+ ✓ |rows/webkit| picker:1944 > OTHER TAB, a stored theme
+case wait: colors read at 1798 ms rgb(255, 180, 166)
+ ✓ |rows/webkit| picker:1944 > OTHER TAB, no stored theme
+      Tests  2 passed | 85 skipped (87)

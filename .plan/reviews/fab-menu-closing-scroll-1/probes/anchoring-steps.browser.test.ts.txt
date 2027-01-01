@@ -1,0 +1,42 @@
+// #1318: whether an opening whose motion a script steps through can lose the items' end by WebKit's scroll anchoring in every run.
+// Run it as packages/material-x/tests/fab-menu/<name>.browser.test.ts.
+import { it } from 'vitest';
+import { nextFrame } from '../browser.ts';
+import { CORNER, SIX_LABELS, markup, render, settle, setWindow, stopAt, type FABMenuParts } from './fab-menu.fixtures.ts';
+
+const add = (parts: FABMenuParts, css: string) => {
+  const root = parts.menu.shadowRoot!;
+  const sheet = new CSSStyleSheet();
+  sheet.replaceSync(css);
+  root.adoptedStyleSheets = [...root.adoptedStyleSheets, sheet];
+};
+const AUTO = '.items{overflow-anchor:auto !important}';
+const LARGE = markup('size="large" style="' + CORNER + '"', SIX_LABELS);
+
+const WAYS: Record<string, (parts: FABMenuParts, i: number) => void> = {
+  'frames alone': () => {},
+  'a layout of the list in each frame': ({ list }, i) => { list.style.paddingInlineStart = 16 + (i % 2) + 'px'; },
+  'a layout of the popover in each frame': ({ popover }, i) => { popover.style.paddingInlineStart = (i % 2) + 'px'; },
+  'a layout of an item in each frame': ({ buttons }, i) => { buttons[2]!.style.paddingInlineStart = 16 + (i % 2) + 'px'; },
+};
+for (const [way, act] of Object.entries(WAYS)) for (const [name, css] of Object.entries({ 'overflow-anchor: auto': AUTO, 'the unit': '' })) {
+  it(way + name, async () => {
+    const ends: number[] = [];
+    for (let round = 0; round < 10; round++) {
+      await setWindow(400, 260);
+      const parts = await render(LARGE);
+      add(parts, css);
+      parts.fab.click();
+      stopAt(parts, 0);
+      await nextFrame();
+      for (let i = 0; i < 12; i++) {
+        stopAt(parts, i * 40);
+        act(parts, i);
+        await nextFrame();
+      }
+      await settle(parts);
+      ends.push(Math.round(parts.list.scrollTop));
+    }
+    console.log('PROBE ' + way + ' | ' + name + ' | ends at ' + ends.join(' '));
+  }, 60000);
+}

@@ -1,0 +1,20 @@
+
+import {readFileSync,readdirSync} from 'node:fs';
+const root='/workspaces/worktrees/i/m3-spec/pages';
+const IMG=/^!\[(?<alt>(?:\\.|[^\]\\])*)\]\(<(?<src>[^>]+)>\) — (?:(?<w>\d+)×(?<h>\d+)|size not given),/gmu;
+const all=[];
+for(const f of readdirSync(root,{recursive:true})) if(f.endsWith('.md')){ for(const m of readFileSync(root+'/'+f,'utf8').matchAll(IMG)) all.push({p:f,src:m.groups.src,w:+m.groups.w||0,h:+m.groups.h||0}); }
+const CELLS=[328,502,676,1024];
+const exact=all.filter(i=>CELLS.includes(i.w));
+console.log('exact cell widths', exact.length, JSON.stringify(exact.map(i=>i.w+' '+i.p)));
+console.log('under 656', JSON.stringify(all.filter(i=>i.w&&i.w<1300&&!(i.w>=1000&&i.w<=1010)&&!(i.w>=652&&i.w<=660)).map(i=>i.w+'x'+i.h+' '+i.p)));
+for (const w of [2672,5204,2028,1026,1023,985,840,1002,2046,2712,2106])  console.log(w, all.filter(i=>i.w===w).map(i=>i.p+' '+i.src.split('/').pop().slice(0,50)).join(' | '));
+// material sample
+const mj=JSON.parse(readFileSync('<scratchpad of material-sample.txt's run>/material.json','utf8'));
+const dens=w=>[2,4,8].find(d=>w/d<=1280);
+const rule=(w,amend)=>Math.min(amend&&CELLS.includes(w)?w:w/dens(w),1024);
+const scale=d=>d*1024/944;
+const cellOf=d=>CELLS.find(c=>Math.abs(c-scale(d))<6)??scale(d);
+for (const amend of [false,true]) { const nar=[];
+ for(const t of mj) for(const i of t.imgs??[]) { if(i.drawn<280) continue; const m=cellOf(i.drawn), s=rule(i.nat,amend); if(s<m-2) nar.push(i.nat+'→'+Math.round(s)+' vs '+Math.round(m)+' '+t.address+' '+t.tab); }
+ console.log(amend?'amended':'RD-282', 'narrow', nar.length, JSON.stringify(nar)); }

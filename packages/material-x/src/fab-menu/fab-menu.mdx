@@ -38,9 +38,11 @@ export const clickSnippet = `fabMenu.addEventListener('click', (event) => {
   const item = event.target.closest('mx-fab-menu-item');
 
   if (item) {
-    // Act on the item. Call event.preventDefault() to keep the FAB menu open.
+    // Act on the item. The FAB menu is closed by now, unless the item has
+    // keepopen.
   }
 });`;
+export const keepOpenSnippet = `<mx-fab-menu-item keepopen>Add another</mx-fab-menu-item>`;
 export const createSnippet = `<mx-fab id="create" extended="open" aria-haspopup="menu" aria-expanded="false">
   <mx-icon slot="icon" aria-hidden="true">add</mx-icon>
   Create
@@ -141,11 +143,25 @@ A FAB menu that is removed from the document while it is open is closed when it 
 
 ## Activation
 
-Pressing an item, or `Enter` or `Space` on it, fires `click` at the item. When the `click` reaches the FAB menu, the FAB menu closes. Cancel the `click` to keep it open. A listener that stops the `click` before it reaches the FAB menu keeps it open too. The FAB fires a `click` at the FAB menu itself, open or closed, so a listener there looks for an item:
+Pressing an item, or `Enter` or `Space` on it, fires `click` at the item, and closes the FAB menu before the page's listeners on the item and on the FAB menu run. The FAB fires a `click` at the FAB menu itself, open or closed, so a listener there looks for an item:
 
 <Source code={clickSnippet} language="js" />
 
-A page can open a modal dialog in an item's `click` listener. When the dialog closes, focus returns to the FAB. A page that opens a dialog by itself, without an item's `click`, while the FAB menu is open calls `focus()` on the FAB menu at the dialog's `close` event.
+### Keep the FAB menu open
+
+`keepopen` on an item keeps the FAB menu open at that item's `click`, with focus on the item. Every other way to close the FAB menu still works. Canceling or stopping the `click` in a listener on the item or on the FAB menu doesn't keep the FAB menu open, and `keepopen` that such a listener sets comes too late for that `click`.
+
+<Source code={keepOpenSnippet} language="html" />
+
+### Dialogs, removed items and the item's place
+
+A page can open a modal dialog in an item's `click` listener. Focus is on the FAB by then, and returns there when the dialog closes.
+
+- **A dialog that opens in another way while focus is in an item,** or in the `click` listener of an item with `keepopen`, closes the FAB menu, and focus is lost after the dialog. Call `focus()` on the FAB menu at the dialog's `close` event.
+- **A capturing listener above the FAB menu,** such as on the document, runs before the FAB menu closes. When it opens a dialog or removes the item, focus is lost. Do that in a listener on the item or on the FAB menu.
+- **An item may have no box in its `click` listener,** because the FAB menu is closed, and `getBoundingClientRect()` then gives an empty rectangle. To place something at the item, measure it earlier, or use the FAB menu.
+- **An item with `keepopen` that its listener removes** leaves focus on nothing. Focus the next item.
+- **A `keydown` listener that calls an item's `click()`** cancels the key with `preventDefault()`. The FAB menu closes in that listener, and the key then acts at the FAB, which has focus. For example, `Enter` opens the FAB menu again. With `keepopen` on the item, the FAB menu stays open, and `Enter` or `Space` that isn't canceled activates the item a second time.
 
 ## A FAB with a menu
 
@@ -168,7 +184,7 @@ The listeners open the menu, close it on a second press, and keep the FAB's `ari
 - **Name:** Set `aria-label` or `aria-labelledby` on the FAB menu, with a name that describes its actions. The FAB has it, open and closed. The icons aren't part of a name.
 - **Description:** `aria-describedby` and the text of a tooltip around the FAB menu describe the FAB too.
 - **Role and state:** The FAB is one button, which is collapsed or expanded. Each item is a button that its label names, and not a menu item.
-- **Keyboard:** Opening keeps focus on the FAB. `Tab` then moves through the items from the top. `Enter` and `Space` activate the focused button, and `Escape` closes the FAB menu. The arrow keys move no focus.
+- **Keyboard:** Opening keeps focus on the FAB. `Tab` then moves through the items from the top. `Enter` and `Space` activate the focused button, once for each press, however long the key is held. `Escape` closes the FAB menu. The arrow keys move no focus.
 - **Reduced motion:** nothing moves or changes its size, and the FAB menu still fades.
 
 ## Anatomy

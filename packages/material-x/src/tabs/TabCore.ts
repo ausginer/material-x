@@ -17,6 +17,7 @@ import {
   type ChildValueHandlers,
   useChildContext,
 } from '../core/utils/useChildContext.ts';
+import { CHILD_CONNECTED } from '../core/utils/useConnectionAnnouncement.ts';
 import { useCore } from '../core/utils/useCore.ts';
 import tabStyles from './styles/tab/main.css.ts' with { type: 'css' };
 import type { TabContext, TabValues } from './utils.ts';
@@ -95,7 +96,7 @@ export function useTabBehavior(
         indicator.style.transition = 'none';
         const to = indicator.getBoundingClientRect();
 
-        // A former tab that left the bar gives no box, and a hidden one has
+        // Without a drawn tab in the bar there is no box, and a hidden one has
         // none, so there is no place to move from. An indicator that isn't
         // rendered, or is in a box that skips its content, such as a closed
         // `<details>`, is drawn in its place next.
@@ -129,5 +130,25 @@ export function useTabBehavior(
       notify();
     }),
     hidden: notify,
+    slot(old, value) {
+      // A tab without the attribute and one whose attribute is empty are in the
+      // same slot.
+      if (!old && !value) {
+        return;
+      }
+
+      // A motion starts at an offset from the tab's place, which another slot
+      // changes, also one of the same container. Only a selected tab shows one,
+      // and the read computes the style, so no other tab pays for it.
+      if (host.selected) {
+        for (const animation of indicator.getAnimations()) {
+          animation.cancel();
+        }
+      }
+
+      // The container that has the tab now holds it before the page's next
+      // change of it, such as its selection. The `slotchange` comes later.
+      host.dispatchEvent(new Event(CHILD_CONNECTED));
+    },
   });
 }

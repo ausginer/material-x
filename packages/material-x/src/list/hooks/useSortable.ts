@@ -21,7 +21,6 @@ import {
   type SortableController,
 } from '@ydinjs/drag/sortable.js';
 import { useAriaNotifyPolyfill } from '../../core/polyfills/aria-notify/aria-notify.ts';
-import { identity } from '../../core/utils/fns.ts';
 import { useChildren } from '../../core/utils/useChildren.ts';
 import { ReorderEvent } from '../ReorderEvent.ts';
 import { listItemContext, type SortableItem } from '../utils.ts';
@@ -181,13 +180,13 @@ const COMMAND_STATE = 'command';
 /** The landing's timing. */
 const DRAG_CSS_PROPS = {
   duration: ['--_drag-duration', parseMs],
-  easing: ['--_drag-easing', identity<string>],
+  easing: ['--_drag-easing', (s) => s],
 } as const satisfies Readonly<Record<string, CSSPropDescription<unknown>>>;
 
 /** The layout animation's timing. */
 const LAYOUT_CSS_PROPS = {
   duration: ['--_layout-animation-duration', parseMs],
-  easing: ['--_layout-animation-easing', identity<string>],
+  easing: ['--_layout-animation-easing', (s) => s],
 } as const satisfies Readonly<Record<string, CSSPropDescription<unknown>>>;
 
 /** One proposed move, from its `reorder` event until the drag ends. */

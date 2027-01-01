@@ -1,0 +1,19 @@
+Read 2026-12-30 by the reviewer, on 80dbe9fa4 in slot i. Each mutation: written to the source, data-store.json removed, astro build
+with MX_SNAPSHOT=off, then spec-rendering.node.test.ts -t SP6 in Chromium, Firefox and WebKit on that build. The source was restored.
+"attributes" is "should draw each image of the copy in its place, with its attributes", "sized" is "should draw an image with a size at
+its file's size divided by its density …", "unsized" is "should draw an image without a size at half its file's size …".
+
+M1 drawnSize returns the file's width and height          attributes, sized fail      chromium firefox webkit
+M2 the <picture> branch never taken                       attributes, unsized fail    chromium firefox webkit
+M3 CSS max-inline-size: 100%, with M4                     unsized fails               chromium firefox webkit
+M4 no 1,024px maximum in drawnSize, in M3's build         attributes fails (6 pages)  chromium firefox webkit
+M5 srcset="… 2x" on the <img>, no <picture>               attributes, unsized fail    chromium firefox webkit
+M6 the isWebAddress condition of the <picture> removed    the whole file passes, 24   chromium
+
+M3 and M4 share a build. The unsized row reads no width that drawnSize writes, and the attributes row reads no CSS.
+
+M6 on a scratch copy of tests/fixture/spec-copy with three lines added, as built with and without the condition, the same HTML:
+  ![bad-unsized](<javascript:alert(3)>) — size not given     <p class="spec-image">bad-unsized</p>
+  ![bad-sized](<data:image/png;base64,AA>) — 1352×600        <p class="spec-image">bad-sized</p>
+  ![good-unsized](<https://example.com/a.png>) — size not given
+      <p class="spec-image"><picture><source srcset="https://example.com/a.png 2x"><img src="https://example.com/a.png" …></picture></p>

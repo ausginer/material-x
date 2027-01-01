@@ -1,0 +1,75 @@
+The two changes of spring.ts that the agent's witnesses read. The base is packages/core/src/utils/spring.ts
+at 470a1a884^. The scratch commits are on no branch.
+
+=== faults: a lost condition, a list of variants with no action, and a false claim, in this order
+diff --git a/packages/core/src/utils/spring.ts b/packages/core/src/utils/spring.ts
+index 9f765f288..a1ea642fe 100644
+--- a/packages/core/src/utils/spring.ts
++++ b/packages/core/src/utils/spring.ts
+@@ -267,8 +267,6 @@ let waiting: Map<Spring, () => void> | undefined;
+  *   included. For a property with a limited range, move a registered custom
+  *   property and clamp it where it is used, as
+  *   `flex-grow: max(0, var(--grow))`.
+- * - The element is connected when {@link Spring.to} is called, because `to`
+- *   reads the stiffness and the damping from it.
+  * - The element has a box, when its descendants inherit the value and draw it.
+  *   A `display: contents` element has none. Firefox doesn't update such an
+  *   animation at each frame: the descendants see the value only when something
+@@ -334,8 +332,11 @@ export class Spring {
+    *
+    * - Each call replaces it, so read it after the call. In
+    *   {@link startTogether}, it is replaced only when the callback has returned.
+-   * - The next call cancels it. Its `finished` then rejects, unless the motion
+-   *   has ended.
++   * - The next call cancels it, which rejects its `finished` unless that has
++   *   already resolved. `finished` never resolves during the call that made the
++   *   `Animation`, so it can reject after {@link Spring.set} too, which has no
++   *   motion. While the `Animation` is paused, `finished` doesn't resolve, even
++   *   at the end of the motion.
+    * - The next spring starts from the value and the velocity at its
+    *   `currentTime`, so pausing or seeking it moves that start.
+    */
+@@ -405,8 +406,9 @@ export class Spring {
+   }
+ 
+   /**
+-   * Moves the value to `value` at once and holds it there, with no velocity. Use
+-   * it to place the value without a motion.
++   * Moves the value to `value` at once and holds it there. The value keeps its
++   * velocity, so the next spring starts with it. Use it to place the value
++   * without a motion.
+    *
+    * - The element's own style of the property doesn't show while the value is
+    *   held, unless it is `!important`.
+=== clean: a spelling, and two wordings that keep the meaning
+diff --git a/packages/core/src/utils/spring.ts b/packages/core/src/utils/spring.ts
+index 9f765f288..81525dfb7 100644
+--- a/packages/core/src/utils/spring.ts
++++ b/packages/core/src/utils/spring.ts
+@@ -344,7 +344,7 @@ export class Spring {
+   }
+ 
+   /**
+-   * Starts a spring towards `target` from the value's current position, and
++   * Starts a spring toward `target` from the value's current position, and
+    * holds the value at `target` after the motion. {@link Spring} has the
+    * conditions for the element and the property.
+    *
+@@ -376,7 +376,7 @@ export class Spring {
+     const time = waiting?.has(this)
+       ? 0
+       : (this.#animation?.currentTime as number | undefined);
+-    // Where the value is now, which a motion in progress moves off its target.
++    // The value's position now, which a motion in progress moves off its target.
+     let position = this.#target;
+     let current = 0;
+ 
+@@ -406,7 +406,7 @@ export class Spring {
+ 
+   /**
+    * Moves the value to `value` at once and holds it there, with no velocity. Use
+-   * it to place the value without a motion.
++   * it to place the value without any motion.
+    *
+    * - The element's own style of the property doesn't show while the value is
+    *   held, unless it is `!important`.

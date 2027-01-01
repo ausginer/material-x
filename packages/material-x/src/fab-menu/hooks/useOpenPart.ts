@@ -5,6 +5,7 @@ import {
   type ControlledElement,
 } from '@ydinjs/core/element.js';
 import { toggleState } from '@ydinjs/core/utils/DOM.js';
+import { cancelKeyRepeats } from '../cancelKeyRepeats.ts';
 
 /** The elements of the FAB menu's shadow tree that open and close. */
 export type OpenPart = Readonly<{
@@ -26,9 +27,10 @@ export type OpenPart = Readonly<{
  * which only a closed FAB takes from the host. Each opening scrolls the items to
  * their end, which is next to the FAB.
  *
- * A held Enter or Space presses the FAB at most once. A native button acts at
- * each repeat of Enter, so a held key would open and close the FAB menu in turn,
- * also when it was first pressed on an item whose `click` moved focus to the FAB.
+ * A held Enter or Space presses the FAB at most once, and not at all when it was
+ * first pressed on another element, such as an item whose `click` moved focus to
+ * the FAB. Otherwise each repeat of Enter would open or close the FAB menu, and
+ * the release of a Space that was first pressed elsewhere would press the FAB.
  *
  * An `auto` popover leaves the top layer when it closes, before its closing is
  * drawn. So the layer around it stays shown until the motion has ended, and
@@ -119,17 +121,7 @@ export function useOpenPart(
     },
   });
 
-  // The other keys repeat: a held Tab moves focus on from the FAB.
-  const cancelRepeat = (event: KeyboardEvent) => {
-    if (event.repeat && (event.key === 'Enter' || event.key === ' ')) {
-      event.preventDefault();
-    }
-  };
-
-  fab.addEventListener('keydown', cancelRepeat);
-  // When the page stops a repeat's `keydown`, only its `keypress` reaches the
-  // FAB.
-  fab.addEventListener('keypress', cancelRepeat);
+  cancelKeyRepeats(fab);
 
   fab.addEventListener('click', () => {
     if (isPopoverOpen()) {
@@ -147,14 +139,17 @@ export function useOpenPart(
 
     // An opening during closing finds the layer shown.
     if (!isLayerShown()) {
+      // In WebKit, an element whose ancestor enters the top layer has no earlier
+      // style. The release of a press raises the FAB, and this read starts that
+      // motion while the FAB still has the style of the press.
+      getComputedStyle(fab).getPropertyValue('opacity');
       layer.showPopover();
     }
 
     popover.showPopover();
-    // In WebKit, an element whose ancestor enters the top layer has no earlier
-    // style. The read gives it the closed FAB's, which the opening starts from.
-    // It comes after both popovers, because WebKit drops the scroll position of
-    // a list that enters the top layer after a read.
+    // This read gives the FAB in the top layer the closed one's style, which the
+    // opening starts from. In WebKit, the list has its closing style only by it,
+    // and the opening holds that style's `overflow-anchor`.
     getComputedStyle(fab).getPropertyValue('opacity');
     reflectOpen(true);
     // A scroll position can outlive the close.

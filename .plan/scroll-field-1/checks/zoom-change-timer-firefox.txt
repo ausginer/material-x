@@ -1,0 +1,15 @@
+# A CSS zoom that changes under a list from 0 to 59 at 40 with loop, 12 times, with a first form of the trial of probes/proof-repair.ts, whose timer of 200ms didn't compare the zoom.
+# Each line: the new zoom, the value at the end, and the field's own scrolls (OWN) and the scroll events by the milliseconds after the change. "OWN ... smooth" is the timer's, before the observer's call.
+# firefox 159.0, trial
+0.75 13 ["12 OWN 693316 smooth from 693333.3125","12 now 693333.3125","21 OWN 520000 instant from 693333.3125","21 now 520000","31 scroll 520000 value 13"]
+1.25 20 ["29 OWN 416000 smooth from 416000","29 now 416000","38 OWN 520000 instant from 416000","38 now 520000","44 scroll 520000 value 20"]
+1.5 7 ["26 OWN 346684 smooth from 346666.65625","26 now 346666.65625","34 OWN 520000 instant from 346666.65625","34 now 520000","38 scroll 520000 value 7"]
+0.75 40 ["22 OWN 520000 instant from 693333.3125","22 now 520000","30 scroll 520000 value 40"]
+1.25 40 ["9 OWN 520000 instant from 416000","9 now 520000","20 scroll 520000 value 40"]
+1.5 7 ["30 OWN 346684 smooth from 346666.65625","30 now 346666.65625","46 OWN 520000 instant from 346666.65625","46 now 520000","51 scroll 520000 value 7"]
+0.75 40 ["10 OWN 520000 instant from 693333.3125","10 now 520000","21 scroll 520000 value 40"]
+1.25 20 ["22 OWN 416000 smooth from 416000","22 now 416000","28 OWN 520000 instant from 416000","28 now 520000","33 scroll 520000 value 20"]
+1.5 40 ["26 OWN 520000 instant from 346666.65625","26 now 520000","30 scroll 520000 value 40"]
+0.75 13 ["32 OWN 693316 smooth from 693333.3125","32 now 693333.3125","41 OWN 520000 instant from 693333.3125","42 now 520000","50 scroll 520000 value 13"]
+1.25 40 ["17 OWN 520000 instant from 416000","18 now 520000","27 scroll 520000 value 40"]
+1.5 40 ["23 OWN 520000 instant from 346666.65625","24 now 520000","27 scroll 520000 value 40"]

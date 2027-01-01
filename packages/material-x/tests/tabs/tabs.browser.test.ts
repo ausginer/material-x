@@ -1,20 +1,31 @@
 import { describe, expect, it } from 'vitest';
 import { commands, server, userEvent } from 'vitest/browser';
-import { nextFrame, resizeObserved, slotChanged } from '../browser.ts';
+import {
+  nextFrame,
+  nextPaint,
+  resizeObserved,
+  slotChanged,
+} from '../browser.ts';
 import { focusFirst, TAB } from '../focus-indicator.ts';
 import {
   addBadge,
   barOf,
   createPanel,
+  createSlottedBars,
   createTab,
   createTabs,
   cutOf,
   findRole,
   implOf,
+  indicatorDrawn,
+  indicatorLaidOut,
   internalsOf,
   isRendered,
   meaningfulChildren,
+  nextTask,
+  openPrerenderedTabs,
   select,
+  type SlottedBars,
   type TabsFixture,
   type TabsOptions,
 } from './tabs.fixtures.ts';
@@ -318,6 +329,59 @@ describe.each(['tabs', 'link-tabs'] as const)(
 
       expect(bar.scrollLeft).toBeGreaterThan(0);
     });
+
+    /**
+     * Two bars, or a bar and a plain element, that a page's own element gives
+     * its tabs to by their `slot`. The user has scrolled the first bar to 60px.
+     */
+    const createScrolledBars = async (isSecondPlain = false) => {
+      const fixture = await createSlottedBars({
+        kind,
+        labels: Array.from({ length: 20 }, (_, index) => `Tab ${index}`),
+        others: Array.from({ length: 10 }, (_, index) => `Other ${index}`),
+        layout: 'scrollable',
+        width: 400,
+        isSecondPlain,
+      });
+      barOf(fixture.first).scrollLeft = 60;
+      await nextPaint();
+
+      return fixture;
+    };
+
+    /** Selects the second tab of the first bar in the task that moves it. */
+    const moveAndSelect = ({ items, others }: SlottedBars) => {
+      items[0]!.toggleAttribute('selected', false);
+      others[0]!.toggleAttribute('selected', false);
+      items[1]!.slot = 'other';
+      items[1]!.toggleAttribute('selected', true);
+    };
+
+    it('should show the tab in the second bar, and leave the first where the user scrolled it, when the slot attribute moves the tab there and the page selects it in one task (#1281)', async () => {
+      const fixture = await createScrolledBars();
+      const { first, second, items } = fixture;
+
+      moveAndSelect(fixture);
+      await nextPaint();
+
+      expect({
+        first: barOf(first).scrollLeft,
+        hasScrolled: barOf(second).scrollLeft > 0,
+        cut: cutOf(second, items[1]!),
+      }).toEqual({ first: 60, hasScrolled: true, cut: [0, 0] });
+    });
+
+    it('should stay where the user scrolled it when the slot attribute moves a tab out of every bar and the page selects it in one task (#1281)', async () => {
+      const fixture = await createScrolledBars(true);
+      // The tab's new place is out of the bar's view along the inline axis, and
+      // the bar would scroll towards it.
+      fixture.second.style.marginInlineStart = '600px';
+
+      moveAndSelect(fixture);
+      await nextPaint();
+
+      expect(barOf(fixture.first).scrollLeft).toBe(60);
+    });
   },
 );
 
@@ -338,10 +402,80 @@ describe.each(['tabs', 'link-tabs'] as const)(
         ...options,
       });
 
+    /**
+     * A bar of 20 tabs without a selected one that a frame has drawn, scrolled by
+     * the user to `scrolled`. The row goes on in a task of its own.
+     */
+    const createDrawnBar = async (scrolled = 0): Promise<TabsFixture> => {
+      const fixture = await createBar({ selected: undefined });
+      await nextPaint();
+      barOf(fixture.tabs).scrollLeft = scrolled;
+      await nextPaint();
+      await nextTask();
+
+      return fixture;
+    };
+
+    /** A selected tab for the page to add. */
+    const createSelectedTab = (label = 'Added') => {
+      const added = createTab(kind, label);
+      added.toggleAttribute('selected', true);
+
+      return added;
+    };
+
+    /** Takes the tab's sheets away. The function that it returns gives them back. */
+    const removeSheets = (item: HTMLElement) => {
+      const root = item.shadowRoot!;
+      const sheets = [...root.adoptedStyleSheets];
+      root.adoptedStyleSheets = [];
+
+      return () => {
+        root.adoptedStyleSheets = sheets;
+      };
+    };
+
+    /**
+     * A bar of 20 tabs in a declarative root that the user has scrolled to 300px.
+     * `added` is a selected tab for the page to add.
+     */
+    const openScrolledBar = async (selected?: number) => {
+      const { tabs, items, upgrade } = await openPrerenderedTabs({
+        kind,
+        labels: Array.from({ length: 20 }, (_, index) => `Tab ${index}`),
+        layout: 'scrollable',
+        width: 400,
+        selected,
+      });
+      // The declarative roots have no style sheets, which a page's own have.
+      barOf(tabs).style.cssText =
+        'display: flex; overflow-x: auto; inline-size: 400px';
+      for (const item of items) {
+        item.style.cssText = 'flex: none; inline-size: 75px';
+      }
+      barOf(tabs).scrollLeft = 300;
+      await nextPaint();
+      const added = tabs.ownerDocument.createElement(items[0]!.localName);
+      added.textContent = 'Added';
+      added.toggleAttribute('selected', true);
+
+      return {
+        tabs,
+        items,
+        added,
+        upgrade: () => {
+          upgrade();
+          for (const item of items) {
+            item.style.cssText = '';
+          }
+        },
+      };
+    };
+
     for (const dir of ['ltr', 'rtl'] as const) {
       it(`should show the whole selected tab, ${dir}`, async () => {
         const { tabs, items } = await createBar({ dir });
-        await resizeObserved();
+        await indicatorLaidOut(items[19]!);
 
         expect(cutOf(tabs, items[19]!)).toEqual([0, 0]);
       });
@@ -352,7 +486,7 @@ describe.each(['tabs', 'link-tabs'] as const)(
           labels: ['First', 'A long label '.repeat(8), 'Last'],
           selected: 1,
         });
-        await resizeObserved();
+        await indicatorLaidOut(items[1]!);
         const cut = cutOf(tabs, items[1]!);
         const [start, end] = dir === 'ltr' ? cut : cut.toReversed();
 
@@ -374,8 +508,7 @@ describe.each(['tabs', 'link-tabs'] as const)(
         await nextFrame();
 
         parent.toggleAttribute(show);
-        await nextFrame();
-        await resizeObserved();
+        await indicatorLaidOut(items[19]!);
 
         expect(cutOf(tabs, items[19]!)).toEqual([0, 0]);
       });
@@ -385,14 +518,187 @@ describe.each(['tabs', 'link-tabs'] as const)(
       const { tabs } = await createBar({ selected: undefined });
       await nextFrame();
       await nextFrame();
-      const added = createTab(kind, 'Added');
-      added.toggleAttribute('selected', true);
+      const added = createSelectedTab();
 
       tabs.append(added);
-      await nextFrame();
-      await resizeObserved();
+      await indicatorLaidOut(added);
 
       expect(cutOf(tabs, added)).toEqual([0, 0]);
+    });
+
+    describe('whose page appends a selected tab that the first frame draws without its sheets (#1234)', () => {
+      /**
+       * The row goes on after the frame that draws the appended tab without its
+       * sheets. `style` gives the tab its sheets back.
+       */
+      async function appendUnstyled() {
+        const { tabs } = await createBar({ selected: undefined });
+        await nextPaint();
+        const added = createSelectedTab();
+        const style = removeSheets(added);
+        tabs.append(added);
+        await nextPaint();
+
+        return { tabs, added, style };
+      }
+
+      it('should show the whole tab once a frame draws it with them', async () => {
+        const { tabs, added, style } = await appendUnstyled();
+
+        style();
+        await nextPaint();
+
+        expect(cutOf(tabs, added)).toEqual([0, 0]);
+      });
+
+      it('should show the whole tab once a frame draws it with them, when the page selected it again without them', async () => {
+        const { tabs, added, style } = await appendUnstyled();
+        added.toggleAttribute('selected', false);
+        added.toggleAttribute('selected', true);
+        await nextPaint();
+
+        style();
+        await nextPaint();
+
+        expect(cutOf(tabs, added)).toEqual([0, 0]);
+      });
+
+      it('should stay where the user scrolled it before a frame draws the tab with them', async () => {
+        const { tabs, style } = await appendUnstyled();
+        barOf(tabs).scrollLeft = 100;
+        await nextPaint();
+
+        style();
+        await nextPaint();
+
+        expect(barOf(tabs).scrollLeft).toBe(100);
+      });
+    });
+
+    it.each<readonly [name: string, leave: (item: HTMLElement) => void]>([
+      [
+        'left',
+        (item) => {
+          item.toggleAttribute('selected', false);
+        },
+      ],
+      ['removed', (item) => item.remove()],
+    ])(
+      'should show a selected tab that the page appends in the task in which it selected another and %s it',
+      async (_, leave) => {
+        const { tabs, items } = await createDrawnBar();
+        const added = createSelectedTab();
+
+        items[10]!.toggleAttribute('selected', true);
+        leave(items[10]!);
+        tabs.append(added);
+        await indicatorLaidOut(added);
+
+        expect(cutOf(tabs, added)).toEqual([0, 0]);
+      },
+    );
+
+    it('should show the selected first of the fewer tabs that replace all others in the task in which the page selected the last', async () => {
+      const { tabs, items } = await createDrawnBar();
+      const first = createSelectedTab('New 0');
+
+      items[19]!.toggleAttribute('selected', true);
+      for (const item of items) {
+        item.remove();
+      }
+      tabs.append(
+        first,
+        ...Array.from({ length: 7 }, (_, index) =>
+          createTab(kind, `New ${index + 1}`),
+        ),
+      );
+      await indicatorLaidOut(first);
+
+      expect(cutOf(tabs, first)).toEqual([0, 0]);
+    });
+
+    it.each([
+      ['in view', 6, true],
+      ['out of view', 17, false],
+    ] as const)(
+      'should stay where the user scrolled it when the page selects a tab that is %s, leaves it and appends a selected one in one task',
+      async (_, index, isInView) => {
+        const { tabs, items } = await createDrawnBar(300);
+        const cut = cutOf(tabs, items[index]!);
+        const added = createSelectedTab();
+
+        items[index]!.toggleAttribute('selected', true);
+        items[index]!.toggleAttribute('selected', false);
+        tabs.append(added);
+        await indicatorLaidOut(added);
+
+        expect({
+          isInView: cut.every((side) => side === 0),
+          scrollLeft: barOf(tabs).scrollLeft,
+        }).toEqual({ isInView, scrollLeft: 300 });
+      },
+    );
+
+    it('should show the whole tab that the page selects without its sheets after the user scrolled the bar, once a frame draws it with them', async () => {
+      const { tabs, items } = await createDrawnBar(300);
+      const style = removeSheets(items[19]!);
+
+      items[19]!.toggleAttribute('selected', true);
+      await nextPaint();
+      style();
+      await indicatorLaidOut(items[19]!);
+
+      expect(cutOf(tabs, items[19]!)).toEqual([0, 0]);
+    });
+
+    it('should stay where the user scrolled the bar of a declarative root when the page selects a tab that is in view and replaces it with a selected one in the task of the upgrade', async () => {
+      const { tabs, items, added, upgrade } = await openScrolledBar(0);
+
+      upgrade();
+      select(items, items[6]!);
+      items[6]!.remove();
+      tabs.append(added);
+      await indicatorDrawn(added);
+
+      expect(Math.abs(barOf(tabs).scrollLeft - 300)).toBeLessThanOrEqual(1);
+    });
+
+    it('should stay where the user scrolled it after the upgrade of a scrolled declarative root when the page then appends a selected tab', async () => {
+      const { tabs, added, upgrade } = await openScrolledBar();
+      upgrade();
+      await nextPaint();
+      barOf(tabs).scrollLeft = 100;
+      await nextPaint();
+
+      tabs.append(added);
+      await indicatorDrawn(added);
+
+      expect(barOf(tabs).scrollLeft).toBe(100);
+    });
+
+    it('should stay at its start when the page selects a hidden tab and shows it after a frame', async () => {
+      const { tabs, items } = await createDrawnBar();
+      items[19]!.hidden = true;
+      items[19]!.toggleAttribute('selected', true);
+      await nextPaint();
+
+      items[19]!.hidden = false;
+      await indicatorDrawn(items[19]!);
+
+      expect(barOf(tabs).scrollLeft).toBe(0);
+    });
+
+    it('should stay at its start when the page appends a hidden, selected tab and shows it after a frame', async () => {
+      const { tabs } = await createDrawnBar();
+      const added = createSelectedTab();
+      added.hidden = true;
+      tabs.append(added);
+      await nextPaint();
+
+      added.hidden = false;
+      await indicatorDrawn(added);
+
+      expect(barOf(tabs).scrollLeft).toBe(0);
     });
 
     it('should show the whole selected tab once a fixed layout becomes scrollable', async () => {
@@ -400,8 +706,7 @@ describe.each(['tabs', 'link-tabs'] as const)(
       await nextFrame();
 
       tabs.setAttribute('layout', 'scrollable');
-      await nextFrame();
-      await resizeObserved();
+      await indicatorLaidOut(items[19]!);
 
       expect(cutOf(tabs, items[19]!)).toEqual([0, 0]);
     });
@@ -412,16 +717,14 @@ describe.each(['tabs', 'link-tabs'] as const)(
         selected: 0,
       });
       await nextFrame();
-      const added = createTab(kind, 'Added');
-      added.toggleAttribute('selected', true);
+      const added = createSelectedTab();
       tabs.append(added);
       await nextFrame();
       items[0]!.toggleAttribute('selected', false);
       await nextFrame();
 
       tabs.setAttribute('layout', 'scrollable');
-      await nextFrame();
-      await resizeObserved();
+      await indicatorLaidOut(added);
 
       expect(cutOf(tabs, added)).toEqual([0, 0]);
     });
@@ -431,20 +734,12 @@ describe.each(['tabs', 'link-tabs'] as const)(
         layout: undefined,
         selected: 0,
       });
-      // The fixture is ready in a frame's callback, and WebKit can draw a tab
-      // that joins there without its sheet (#1234). So the page changes the bar
-      // in a later task.
-      await new Promise((resolve) => {
-        setTimeout(resolve);
-      });
-      const added = createTab(kind, 'Added');
-      added.toggleAttribute('selected', true);
+      const added = createSelectedTab();
 
       items[0]!.toggleAttribute('selected', false);
       tabs.append(added);
       tabs.setAttribute('layout', 'scrollable');
-      await nextFrame();
-      await resizeObserved();
+      await indicatorLaidOut(added);
 
       expect(cutOf(tabs, added)).toEqual([0, 0]);
     });
@@ -466,9 +761,35 @@ describe.each(['tabs', 'link-tabs'] as const)(
       style.textContent = '::part(bar) { scroll-behavior: smooth; }';
       document.body.append(style);
       const { tabs, items } = await createBar();
-      await resizeObserved();
+      await indicatorLaidOut(items[19]!);
 
       expect(cutOf(tabs, items[19]!)).toEqual([0, 0]);
+    });
+
+    it("should show the whole tab at once that the page selects first, where the page's part bar scrolls smoothly", async () => {
+      const style = document.createElement('style');
+      style.textContent = '::part(bar) { scroll-behavior: smooth; }';
+      document.body.append(style);
+      const { tabs, items } = await createDrawnBar();
+
+      items[19]!.toggleAttribute('selected', true);
+      await indicatorLaidOut(items[19]!);
+
+      expect(cutOf(tabs, items[19]!)).toEqual([0, 0]);
+    });
+
+    it("should follow the smooth scroll of the page's part bar when the page selects a tab after it", async () => {
+      const style = document.createElement('style');
+      style.textContent = '::part(bar) { scroll-behavior: smooth; }';
+      document.body.append(style);
+      const { tabs, items } = await createBar({ selected: 0 });
+      await nextPaint();
+
+      select(items, items[19]!);
+      const { scrollLeft } = barOf(tabs);
+      await expect.poll(() => cutOf(tabs, items[19]!)).toEqual([0, 0]);
+
+      expect(scrollLeft).toBe(0);
     });
 
     it('should leave the page where it is when the bar is below the end of the window', async () => {
@@ -476,7 +797,7 @@ describe.each(['tabs', 'link-tabs'] as const)(
       space.style.blockSize = '3000px';
       document.body.append(space);
       const { tabs, items } = await createBar();
-      await resizeObserved();
+      await indicatorLaidOut(items[19]!);
 
       expect({
         cut: cutOf(tabs, items[19]!),

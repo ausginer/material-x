@@ -1,0 +1,12 @@
+diff --git a/packages/material-x/src/fab-menu/hooks/useOpenPart.ts b/packages/material-x/src/fab-menu/hooks/useOpenPart.ts
+index 58cdde1ba..89ba4a7ba 100644
+--- a/packages/material-x/src/fab-menu/hooks/useOpenPart.ts
++++ b/packages/material-x/src/fab-menu/hooks/useOpenPart.ts
+@@ -142,6 +142,7 @@ export function useOpenPart(
+       return;
+     }
+ 
++    getComputedStyle(fab).getPropertyValue('--_level');
+     // A press gives a button no focus in Safari.
+     fab.focus({ preventScroll: true });
+ 

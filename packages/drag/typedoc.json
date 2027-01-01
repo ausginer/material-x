@@ -19,7 +19,7 @@
   ],
   "entryPointStrategy": "resolve",
   "readme": "none",
-  "navigationLinks": { "All packages": "/material-x/api/" },
+  "navigationLinks": { "All packages": "/api/" },
   "skipErrorChecking": true,
   "excludePrivate": true,
   "excludeProtected": true,

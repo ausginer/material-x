@@ -57,6 +57,7 @@ export const COMPONENT_ELEMENTS: Readonly<Record<string, readonly string[]>> = {
   // Material's select is a menu that a field opens.
   'components/menus': ['mx-menu', 'mx-menu-item', 'mx-select', 'mx-option'],
   'components/radio-button': ['mx-radio'],
+  'components/scroll-fields': ['mx-scroll-field'],
   'components/search': ['mx-search-bar', 'mx-search-view'],
   'components/sliders': ['mx-slider'],
   'components/snackbar': ['mx-snackbar'],

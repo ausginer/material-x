@@ -1,0 +1,16 @@
+
+import ts from '/workspaces/worktrees/l/node_modules/typescript/lib/typescript.js';
+import { execFileSync as x } from 'node:child_process';
+import { readFileSync } from 'node:fs';
+const re=/^packages\/[^/]+\/src\/.*(?<!\.d|\.stories)\.tsx?$/u;
+const files=x('git',['ls-files','packages'],{encoding:'utf8',maxBuffer:1e9}).split('\n').filter(f=>re.test(f));
+const has=n=>ts.getJSDocCommentsAndTags(n).some(p=>ts.isJSDoc(p)&&p.parent===n);
+const out={files:files.length,callSig:[],defaultExpr:[],indexSig:[]};
+for(const f of files){const s=ts.createSourceFile(f,readFileSync(f,'utf8'),99,true);
+ const defaults=new Set(s.statements.filter(n=>ts.isExportAssignment(n)&&ts.isIdentifier(n.expression)).map(n=>n.expression.text));
+ for(const st of s.statements){const ds=ts.isVariableStatement(st)?st.declarationList.declarations:[st];
+  const exp=ts.canHaveModifiers(st)&&ts.getModifiers(st)?.some(m=>m.kind===ts.SyntaxKind.ExportKeyword);
+  for(const d of ds){const n=d.name?.getText?.(); if(n&&defaults.has(n)&&!exp&&has(st))out.defaultExpr.push(f+' '+n)}
+  if(ts.isExportAssignment(st)&&has(st))out.defaultExpr.push(f+' <expr>');}
+ const v=n=>{if((ts.isCallSignatureDeclaration(n)||ts.isConstructSignatureDeclaration(n))&&has(n))out.callSig.push(f+':'+(s.getLineAndCharacterOfPosition(n.getStart()).line+1)); if(ts.isIndexSignatureDeclaration(n)&&has(n))out.indexSig.push(f);ts.forEachChild(n,v)};v(s);}
+console.log(JSON.stringify(out,null,1));

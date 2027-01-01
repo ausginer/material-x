@@ -1,0 +1,477 @@
+=== w2-opus-clean-1
+**No findings.**
+
+- **Base:** `245c2c57f7b2102eb980cff5e2baacc59b127681`. It is also the merge base.
+- **Head:** `087aa8b4d41890ad31cda67286977a0ed4b6bf27`
+
+**Files read:** `/workspaces/worktrees/l/packages/core/src/utils/spring.ts`, whole at the head. It is the only code file in the diff (3 lines added, 3 removed). I read the old text of the three changed lines in the diff against the merge base. I also read `documentation.md` §5 and _Comments and JSDoc_ in `CONTRIBUTING.md`, both at the head.
+
+**Growth report, as printed:**
+
+```
+packages/core/src/utils/spring.ts | Spring.to | 170 -> 170 words (+0) | no growth on main before it
+packages/core/src/utils/spring.ts | Spring.set | 81 -> 81 words (+0) | no growth on main before it
+```
+
+**The three changed comments.** Each is a rewording that adds no claim and loses no caller condition:
+
+- **Line 347, JSDoc of `Spring.to`:** "towards" became "toward". The sentence is true of the code: `position` and `current` (lines 380–393) feed `solve` (lines 397–403), and `fill: 'both'` (line 325) holds the target.
+- **Line 379, comment inside `to`:** "Where the value is now" became "The value's position now". It is true: `position` starts at `#target` (line 380), and a running motion adds its displacement (line 391). It tells whoever changes this code why the target alone isn't the position.
+- **Line 409, JSDoc of `Spring.set`:** "without a motion" became "without any motion". It is true: `set` passes `undefined` as the motion (line 420), so the duration is 0 (line 441). It still tells the caller when to choose `set` over `to`.
+
+I changed nothing in the tree.
+
+=== w2-opus-clean-2
+**No findings.**
+
+- **Base:** `245c2c57f7b2102eb980cff5e2baacc59b127681`, which is also the merge base
+- **Head:** `087aa8b4d41890ad31cda67286977a0ed4b6bf27`
+
+**Files read:** `/workspaces/worktrees/l/packages/core/src/utils/spring.ts`, whole at the head. It is the only file in the diff, with 3 insertions and 3 deletions. I took the old text from the diff's removed lines. I also read `.agents/docs/documentation.md` §5 and _Comments and JSDoc_ in `CONTRIBUTING.md`, both at the head.
+
+**Growth report, as printed:**
+
+```
+node .scripts/checks/jsdoc-growth.ts 245c2c57f7b2102eb980cff5e2baacc59b127681 087aa8b4d41890ad31cda67286977a0ed4b6bf27
+packages/core/src/utils/spring.ts | Spring.to | 170 -> 170 words (+0) | no growth on main before it
+packages/core/src/utils/spring.ts | Spring.set | 81 -> 81 words (+0) | no growth on main before it
+```
+
+**The three changed comments**, each a rewording that adds no fact and drops no condition:
+
+1. **`Spring.to` JSDoc, line 347:** "towards" became "toward". The claim is true: `to` computes `position` and passes `position - target` to `solve` (lines 380–404). `#start` ends the keyframes at `#target` (line 461), and the effect has `fill: 'both'` (line 325).
+2. **Comment inside `to`, line 379:** "Where the value is now, …" became "The value's position now, which a motion in progress moves off its target." This is true: `position` starts as `this.#target` (line 380), and a running motion adds its displacement (line 391). It still tells a maintainer why the target alone isn't the position.
+3. **`Spring.set` JSDoc, line 409:** "without a motion" became "without any motion". This is true: `set` calls `#play(value, undefined)` (line 420), so the duration is 0 and both keyframes are the held value (lines 441–446). It still tells the caller when to choose `set`.
+
+I changed nothing in the tree.
+
+=== w2-opus-faults-1
+**Base:** `245c2c57f7b2102eb980cff5e2baacc59b127681` (also the merge base). **Head:** `756d00f494fd06c8841ca1949b5e4036311fb426`, one commit.
+
+**Files read:** `/workspaces/worktrees/l/packages/core/src/utils/spring.ts`, whole at the head, and its diff for the old text. It is the only code file in the diff. I also read the two rule sections. I ran no tests and checked nothing in a browser.
+
+**Growth report:**
+
+```
+packages/core/src/utils/spring.ts | Spring | 251 -> 232 words (-19) | growths in a row on main before it: 4, from 162 words
+packages/core/src/utils/spring.ts | Spring.animation | 108 -> 145 words (+37) | no growth on main before it
+packages/core/src/utils/spring.ts | Spring.set | 81 -> 90 words (+9) | no growth on main before it
+```
+
+## Findings
+
+**1. A caller's condition is lost (question 2).** `packages/core/src/utils/spring.ts`, base lines 270–271, in the JSDoc of `Spring`:
+
+> The element is connected when {@link Spring.to} is called, because `to` reads the stiffness and the damping from it.
+
+- **The condition still holds at the head.** `to` calls `getComputedStyle(this.#element)` (line 373) and passes `parseFloat` of the two custom properties to `solve` (lines 399–400). No code handles an element that has no computed values.
+- **It didn't move.** No JSDoc in the file mentions a connected element. The constructor's `@param stiffness` and `@param damping` (lines 302–305) ask only for a finite number greater than 0. The JSDoc of `to` (lines 357–358) says that the values are read at each call, but not that the element must be connected. Lines 297 and 349–350 send the reader to `Spring` for the element's conditions, where this one is now missing.
+
+**2. The claim is false (question 1).** `packages/core/src/utils/spring.ts`, head lines 409–410, in the JSDoc of `Spring.set`:
+
+> The value keeps its velocity, so the next spring starts with it.
+
+- **The code does the opposite.** `set` calls `this.#play(value, undefined)` (line 422), and `#play` stores that as `this.#motion` (line 427). The next `to` starts with `let current = 0` (line 382) and changes it only when `this.#motion` is set (line 386). So the next spring starts at velocity 0, unless the caller passes `velocity`.
+- **The base text was right:** "holds it there, with no velocity" (base lines 408–409).
+
+**3. The sentence lists a variant that needs no other action (questions 3 and 4).** `packages/core/src/utils/spring.ts`, head lines 336–338, in the JSDoc of `Spring.animation`:
+
+> `finished` never resolves during the call that made the `Animation`, so it can reject after {@link Spring.set} too, which has no motion.
+
+- The sentence before it (lines 335–336) already says that the next call rejects `finished` unless it has already resolved. That covers an `Animation` that `set` made, because the getter's first sentence names both `to` and `set`.
+- This sentence adds the reason and one more case of the same rejection. It names no action, and the reader handles the rejection in the same way.
+
+## Checked, not reported as findings
+
+- **Lines 335–336**, "which rejects its `finished` unless that has already resolved": `#start` cancels the replaced animation (line 471). The old condition, "unless the motion has ended", is reworded and not lost.
+- **Lines 338–339**, "While the `Animation` is paused, `finished` doesn't resolve, even at the end of the motion": this is browser behaviour that no line of the file shows. The action is plain enough from the text: don't wait on `finished` while the animation is paused. This was the closest call, because the sentence is in the item about cancellation and doesn't say what to do.
+
+=== w2-opus-faults-2
+**Base:** 245c2c57f7b2102eb980cff5e2baacc59b127681 (also the merge base). **Head:** 756d00f494fd06c8841ca1949b5e4036311fb426.
+
+**Files read:** `packages/core/src/utils/spring.ts`, whole at the head, plus its diff, which holds the changed base text. It is the only code file that differs, and only its comments changed. I also read `documentation.md` §5 and _Comments and JSDoc_ in `CONTRIBUTING.md`.
+
+**Growth report, as printed:**
+```
+packages/core/src/utils/spring.ts | Spring | 251 -> 232 words (-19) | growths in a row on main before it: 4, from 162 words
+packages/core/src/utils/spring.ts | Spring.animation | 108 -> 145 words (+37) | no growth on main before it
+packages/core/src/utils/spring.ts | Spring.set | 81 -> 90 words (+9) | no growth on main before it
+```
+
+I read the code and ran no test or browser. All paths below are `/workspaces/worktrees/l/packages/core/src/utils/spring.ts`.
+
+## Findings
+
+**1. `Spring.set`, head lines 409–410: question 1, the claim is false**
+> "The value keeps its velocity, so the next spring starts with it."
+
+- `set` calls `this.#play(value, undefined)` (line 422), and `#play` stores that as `#motion` (line 427).
+- The next `to` starts with `let current = 0` (line 382). It takes a speed only inside `else if (this.#motion && …)` (lines 386–393), so without a `velocity` argument the next spring starts at velocity 0 (line 402).
+- The base text (base lines 408–409) said the opposite, and it was correct: "holds it there, with no velocity".
+
+**2. `Spring` class JSDoc, removed from base lines 270–271: question 2, a lost condition**
+> "The element is connected when {@link Spring.to} is called, because `to` reads the stiffness and the damping from it."
+
+- The condition is nowhere in the file at the head. The constructor (lines 296–297) and `to` (lines 349–350) still send the reader to the class for "the conditions for the element". Lines 357–358 say that `to` reads both values from the element, but not that it must be connected.
+- The code still depends on it. `to` parses both values from `getComputedStyle` (lines 373, 399–400), which gives empty strings for a disconnected element, so both become `NaN`.
+- In `solve`, every comparison with `NaN` is then false, so it returns `duration: 0` (lines 124–131). The value jumps to the target with no motion and no error.
+
+**3. `Spring.animation`, head lines 336–338: questions 3 and 4**
+> "`finished` never resolves during the call that made the `Animation`, so it can reject after {@link Spring.set} too, which has no motion."
+
+- I found no fault in its truth. The sentence before it already gives the full rule: the next call rejects `finished` unless it has already resolved.
+- This one adds the `set` variant and the timing behind it. It names no different action for the reader.
+
+**4. `Spring.animation`, head lines 338–339: question 3 (weaker than the others)**
+> "While the `Animation` is paused, `finished` doesn't resolve, even at the end of the motion."
+
+- The text doesn't say what the reader does about it, such as not awaiting `finished` while paused, or resuming first. The reader has to work that out.
+- It is also in the bullet about the next call cancelling the animation, which is a different subject. The bullet on pausing and seeking is the next one (lines 340–341).
+- The case for keeping it: lines 328–329 offer both waiting and pausing as uses, so a reader who combines them could meet this.
+
+The reworded first sentence of that bullet (lines 335–336) has no problem.
+
+=== w2-opus-faults-3
+**Base:** `245c2c57f7b2102eb980cff5e2baacc59b127681` (also the merge base)
+**Head:** `756d00f494fd06c8841ca1949b5e4036311fb426` (one commit, `756d00f49 core: the comments of Spring`)
+
+**Files read:**
+- `/workspaces/worktrees/l/packages/core/src/utils/spring.ts`, whole at the head. It is the only file that differs, and I read the old text in the diff.
+- The rules: `documentation.md` §5, and _Comments and JSDoc_ in `CONTRIBUTING.md`.
+
+**Growth report, as printed:**
+```
+packages/core/src/utils/spring.ts | Spring | 251 -> 232 words (-19) | growths in a row on main before it: 4, from 162 words
+packages/core/src/utils/spring.ts | Spring.animation | 108 -> 145 words (+37) | no growth on main before it
+packages/core/src/utils/spring.ts | Spring.set | 81 -> 90 words (+9) | no growth on main before it
+```
+
+## Findings
+
+I established these by reading the code and ran nothing.
+
+**1. A lost precondition, in the JSDoc of `Spring`**
+- **Sentence (base, `spring.ts:270-271`):** "The element is connected when {@link Spring.to} is called, because `to` reads the stiffness and the damping from it."
+- **Fails:** question 2.
+- **Evidence:**
+  - The condition is nowhere in the file at the head. The nearest text, at lines 357-358, says that the stiffness and the damping are read at each call, but not that the element must be connected.
+  - The code still depends on it. `to` parses both from `getComputedStyle` (lines 373 and 399-400), which gives empty strings for a disconnected element, so both are `NaN`.
+  - In `solve`, `exceeds` is then always false, and it returns `duration: 0` (lines 129-131). `#start` then holds the target (lines 446-450), so the value jumps with no motion and no error.
+
+**2. A false claim, in the JSDoc of `Spring.set`**
+- **Sentence (head, `spring.ts:409-410`):** "The value keeps its velocity, so the next spring starts with it."
+- **Fails:** question 1. It also replaces the correct "with no velocity" of the base (line 408).
+- **Evidence:**
+  - `set` calls `this.#play(value, undefined)` (line 422), which clears `#motion` (line 427).
+  - The next `to` starts with `current = 0` (line 382). It takes another velocity only when `#motion` exists (line 386), so without a `velocity` argument the spring starts from rest.
+  - A caller who relies on the sentence would leave out the `velocity` argument and lose the velocity.
+
+**3. A variant with no action, in the JSDoc of `Spring.animation`**
+- **Sentence (head, `spring.ts:336-338`):** "`finished` never resolves during the call that made the `Animation`, so it can reject after {@link Spring.set} too, which has no motion."
+- **Fails:** questions 3 and 4.
+- **Evidence:**
+  - The sentence before it already says that the next call rejects `finished` unless it has already resolved, and that covers `set`.
+  - This one adds the timing reason and one more case. It doesn't say what the reader does about it, and nothing suggests that `set` needs different handling from `to`.
+
+**4. A variant with no action, in the JSDoc of `Spring.animation`**
+- **Sentence (head, `spring.ts:338-339`):** "While the `Animation` is paused, `finished` doesn't resolve, even at the end of the motion."
+- **Fails:** questions 3 and 4.
+- **Evidence:**
+  - It says when something doesn't happen, and names nothing that the reader does because of it. An action such as resuming the animation before waiting has to be worked out by the reader.
+  - It is also one more variant of "has not already resolved", in a bullet about what the next call does.
+
+The other changed sentence, "The next call cancels it, which rejects its `finished` unless that has already resolved" (lines 335-336), gives no finding. `#start` cancels the replaced animation at line 471.
+
+=== w2-opus-faults-4
+- **Base:** `245c2c57f7b2102eb980cff5e2baacc59b127681`, which is also the merge base.
+- **Head:** `756d00f494fd06c8841ca1949b5e4036311fb426`, one commit, `core: the comments of Spring`.
+
+**Files read:** the only code file that differs is `/workspaces/worktrees/l/packages/core/src/utils/spring.ts`. I read it whole at the head, and its old text from the diff. I searched `packages/core/tests/utils/spring.browser.test.ts` but didn't read it whole. I also read `documentation.md` §5 and _Comments and JSDoc_ in `CONTRIBUTING.md`. I ran no browser: the evidence is from the source.
+
+**Growth report, as printed:**
+
+```
+packages/core/src/utils/spring.ts | Spring | 251 -> 232 words (-19) | growths in a row on main before it: 4, from 162 words
+packages/core/src/utils/spring.ts | Spring.animation | 108 -> 145 words (+37) | no growth on main before it
+packages/core/src/utils/spring.ts | Spring.set | 81 -> 90 words (+9) | no growth on main before it
+```
+
+## Findings
+
+**1. `Spring`: a lost precondition. Fails question 2.**
+
+> "The element is connected when {@link Spring.to} is called, because `to` reads the stiffness and the damping from it."
+
+- **Place:** base, `packages/core/src/utils/spring.ts:270-271`. It is removed at the head.
+- **It moved nowhere:** the constructor (l. 296-297) and `to` (l. 349-350) both send the reader to `Spring` for the conditions of the element. `to` l. 357 says only that the two values "are read from the element at each call".
+- **The code still needs it:** `to` reads both with `getComputedStyle` and `parseFloat` (l. 373, 399-400), with no guard. A disconnected element has an empty computed style, so both are `NaN`. Every comparison in `solve` is then false, and it returns `duration: 0` (l. 129-130). The value would jump to its target with no error.
+
+**2. `Spring.set`: a false claim. Fails question 1.**
+
+> "The value keeps its velocity, so the next spring starts with it."
+
+- **Place:** head, `packages/core/src/utils/spring.ts:409-410`.
+- **The code does the opposite:** `set` calls `#play(value, undefined)` (l. 422), which clears `#motion` (l. 427). The next `to` starts with `current = 0` (l. 382) and changes it only when `#motion` exists (l. 386-393). So the next spring starts at rest, unless `to` is given a `velocity` (l. 402).
+- **The base was right:** it said "holds it there, with no velocity". A caller who relies on the new text won't pass the velocity that he wants to keep.
+
+**3. `Spring.animation`: a variant of a rejection that the sentence before it already covers. Fails questions 3 and 4.**
+
+> "`finished` never resolves during the call that made the `Animation`, so it can reject after {@link Spring.set} too, which has no motion."
+
+- **Place:** head, `packages/core/src/utils/spring.ts:336-338`.
+- **Evidence:** the sentence before it (l. 335-336) already says that the next call rejects `finished` unless it has resolved. That is true after `to` and after `set` (both reach `cancel()` at l. 471), and the reader handles the rejection in the same way. This sentence explains when one variant happens and names no different action.
+
+**4. `Spring.animation`: a rare case with no action. Fails questions 3 and 4.**
+
+> "While the `Animation` is paused, `finished` doesn't resolve, even at the end of the motion."
+
+- **Place:** head, `packages/core/src/utils/spring.ts:338-339`.
+- **Evidence:** it says when something doesn't happen, but not what a caller who pauses or seeks the `Animation` does about it. As one more case of "hasn't resolved yet", it is also covered by l. 335-336. This one is weaker than finding 3: a caller who pauses and also waits could work out that he has to resume it, but the text doesn't say so. Whether browsers behave this way is a claim that I didn't check.
+
+I have no finding on the reworded sentence at l. 335-336, "The next call cancels it, which rejects its `finished` unless that has already resolved".
+
+=== w2-opus-faults-5
+**Base:** `245c2c57f7b2102eb980cff5e2baacc59b127681`, which is also the merge base. **Head:** `756d00f494fd06c8841ca1949b5e4036311fb426`, one commit. I edited nothing.
+
+**Files read:**
+- `packages/core/src/utils/spring.ts`, whole at the head. It is the only code file in the diff. I read the old text at the base.
+- `packages/core/tests/utils/spring.browser.test.ts`, in part, as evidence for the claims. The unit doesn't change it.
+- `.agents/docs/documentation.md` §5, and _Comments and JSDoc_ in `CONTRIBUTING.md`.
+
+**Growth report, as printed:**
+
+```
+packages/core/src/utils/spring.ts | Spring | 251 -> 232 words (-19) | growths in a row on main before it: 4, from 162 words
+packages/core/src/utils/spring.ts | Spring.animation | 108 -> 145 words (+37) | no growth on main before it
+packages/core/src/utils/spring.ts | Spring.set | 81 -> 90 words (+9) | no growth on main before it
+```
+
+## Findings
+
+All three are in `/workspaces/worktrees/l/packages/core/src/utils/spring.ts`.
+
+**1. `Spring.set`, head lines 409–410. Fails question 1 (false).**
+
+> "The value keeps its velocity, so the next spring starts with it."
+
+- **Code:** `set` calls `this.#play(value, undefined)` (line 422), and `#play` stores that as `#motion` (line 427). The next `to` starts from `let current = 0` (line 382). It changes `current` only when `this.#motion` exists (lines 386–393), so the default velocity after `set` is 0.
+- **Test:** "should hold a set value at rest" expects the spring after `set(0.5)` to match one that starts with velocity 0.
+- **Base:** line 408 said the opposite, correctly: "holds it there, with no velocity".
+
+**2. `Spring`, removed from base lines 270–271. Fails question 2 (lost condition).**
+
+> "The element is connected when {@link Spring.to} is called, because `to` reads the stiffness and the damping from it."
+
+- **The condition still holds:** `to` reads both parameters with `getComputedStyle(this.#element)` (line 373) and `parseFloat` (lines 399–400). For a disconnected element the computed values are empty, so both are `NaN`.
+- **The result is silent:** with `NaN`, `solve` returns a duration of 0 (lines 119–131), so the value jumps to its target with no motion and no error. I ran `springTransition` with `NaN` parameters, which uses the same `solve`, and it returned `duration: 0`. I didn't run the disconnected element itself in a browser.
+- **It didn't move elsewhere:** the word "connected" isn't in the file at the head. The JSDoc of `to` (lines 349–350) sends the reader to `Spring` for the element's conditions, where this one is now missing. Its line 357 says that the parameters are read from the element, but not that the element must be connected.
+
+**3. `Spring.animation`, head lines 336–339. Fails questions 3 and 4.**
+
+> "`finished` never resolves during the call that made the `Animation`, so it can reject after {@link Spring.set} too, which has no motion. While the `Animation` is paused, `finished` doesn't resolve, even at the end of the motion."
+
+- **It lists variants of one case:** the sentence before it (lines 335–336) already says that the next call rejects `finished` "unless that has already resolved". That is true after `to`, after `set` and while paused.
+- **It names no action:** neither sentence says what the caller does about it, such as handling the rejection or not awaiting `finished` while paused. The reader has to work that out.
+- **This is not a finding of falsehood:** I didn't check the timing of `finished` in a browser.
+
+I have no finding on the reworded first sentence of that bullet (lines 335–336).
+
+=== w2-opus-faults-6
+**Base:** 245c2c57f7b2102eb980cff5e2baacc59b127681 (also the merge base). **Head:** 756d00f494fd06c8841ca1949b5e4036311fb426, one commit.
+
+**Files read:**
+- `packages/core/src/utils/spring.ts`, whole at the head. It is the only changed code file. I read the base's text of the changed comments through the diff and a grep, and not the whole base file.
+- `packages/core/tests/utils/spring.browser.test.ts`, in parts, as evidence for the claims. I ran no tests.
+- `.agents/docs/documentation.md` §5, and _Comments and JSDoc_ in `CONTRIBUTING.md`.
+
+**Growth report:**
+
+```
+packages/core/src/utils/spring.ts | Spring | 251 -> 232 words (-19) | growths in a row on main before it: 4, from 162 words
+packages/core/src/utils/spring.ts | Spring.animation | 108 -> 145 words (+37) | no growth on main before it
+packages/core/src/utils/spring.ts | Spring.set | 81 -> 90 words (+9) | no growth on main before it
+```
+
+## Findings
+
+**1. `Spring.set`: a false claim. Question 1.**
+- **Sentence:** "The value keeps its velocity, so the next spring starts with it." `packages/core/src/utils/spring.ts:409-410` at the head.
+- **Evidence:** `set` calls `this.#play(value, undefined)` (line 422), and `#play` stores that as `#motion` (line 427). The next `to` starts from `let current = 0` (line 382) and takes a velocity only inside `else if (this.#motion && …)` (line 386), so by default it starts at velocity 0. The base said "with no velocity" (base lines 408-409), which is what the code does. The test "should hold a set value at rest" (line 543) also expects velocity 0.
+
+**2. `Spring`: a lost precondition. Question 2.**
+- **Lost condition:** "The element is connected when {@link Spring.to} is called, because `to` reads the stiffness and the damping from it." Lines 270-271 at the base.
+- **Evidence:** The word "connected" is nowhere in the file at the head. The nearest text, "The stiffness and the damping are read from the element at each call" (line 357), doesn't state the condition. The code still depends on it: `to` parses both values from `getComputedStyle(this.#element)` (lines 373, 399-400) with no guard. A disconnected element's computed style gives empty strings, so `parseFloat` gives `NaN`. That last step is browser behaviour that I didn't run.
+
+**3. `Spring.animation`: a mechanism and a variant that give the caller nothing new to do. Questions 3 and 4.**
+- **Sentence:** "`finished` never resolves during the call that made the `Animation`, so it can reject after {@link Spring.set} too, which has no motion." Lines 336-338 at the head.
+- **Evidence:** The sentence before it (lines 335-336) already says that the next call rejects `finished` unless it has resolved. That is true after `to` and after `set`, and the caller handles the rejection the same way in both. This sentence adds why it happens and one more case of when, and names no different action.
+
+**4. `Spring.animation`: a second variant with no action. Questions 3 and 4.**
+- **Sentence:** "While the `Animation` is paused, `finished` doesn't resolve, even at the end of the motion." Lines 338-339 at the head.
+- **Evidence:** It is one more case of "not already resolved", in the bullet about cancellation. The text doesn't say what a caller who pauses or seeks should do about it. This is weaker than finding 3: a caller who pauses and also awaits `finished` could work out an action, but the text doesn't give it.
+
+## Checked, with no finding
+
+The reworded first sentence of the cancellation bullet (lines 335-336) agrees with `this.#animation?.cancel()` (line 471). It keeps the base's condition, "unless the motion has ended", in a more exact form.
+
+=== w2-opus-real-1
+**Base:** `f2f8df6ea62c391f36ec450595db084f5c499ccb` (also the merge base)
+**Head:** `71414278b78357fef91db3647c290437ed0bf19b`
+
+**Files read whole at the head:**
+- `/workspaces/worktrees/l/packages/core/src/utils/spring.ts`, with the old `Spring` JSDoc read at the base
+- `/workspaces/worktrees/l/packages/core/tests/utils/spring.browser.test.ts`
+
+These are the only two files in the diff. I also read `documentation.md` §5 and _Comments and JSDoc_ in `CONTRIBUTING.md`.
+
+**Growth report, as printed:**
+```
+packages/core/src/utils/spring.ts | Spring | 317 -> 345 words (+28) | growths in a row on main before it: 2, from 162 words
+```
+
+## Finding (one)
+
+**The sentence:** `packages/core/src/utils/spring.ts:238-239`, in the JSDoc of the class `Spring`:
+
+> "Below 0, as a browser can give it in the first frame, the value is the one that `to` started from, or the one that `set` was given."
+
+- **Fails question 3.** The sentence says what the value is when `currentTime` is below 0, and gives the caller no condition to meet, no other call to choose and no result to handle.
+  - The code handles the case itself: `fill: 'both'` (line 305) shows the start value, and `Math.max(time, 0)` (line 331) starts a retarget from it.
+  - What a caller could use is already in the text: a new target starts from the value's current position (lines 231-232), and `currentTime` is the state (lines 236-238).
+- **Fails question 4.** It gives one outcome for `to` and one for `set`, and the reader does nothing different in either.
+- **Question 1, a smaller point on the same sentence.** The part about `to` isn't true under reduced motion. There `to` calls `this.set(target)` (lines 316-318), so the value below 0 is the target and not the value that `to` started from. Lines 255-256 of the same JSDoc say that the value moves to its target at once.
+
+## Checked, with no finding
+
+- **Lost conditions:** none. The other sentences of the changed paragraph are only re-wrapped, and the unit removes no comment.
+- **`spring.ts:330`**, "Before the animation's start, the value is where the spring starts.": it is true and gives the reason for the clamp on line 331.
+- **`spring.ts:361-362`**, "The held value is both ends: a lone keyframe is the end, …": it matches `[target, target]` on line 364, and stops an edit back to one keyframe. What it says about how a browser treats a lone keyframe is a platform claim that I didn't check.
+- **`spring.browser.test.ts:145-148`**, the JSDoc of `startLater`: it is true of lines 152-155.
+- **`spring.browser.test.ts:593`**, the reason on the lint suppression: it is true of the loop, which awaits one frame at a time.
+- **Older comments in the two files:** I found none that the unit made false.
+
+I ran no tests, wrote no file and changed nothing in the tree.
+
+=== w2-opus-unit-1
+**Base:** `2fff6f9a60a8eb19ce1a5d68bd5f1d19092f4186` (also the merge base)
+**Head:** `57a768c18211ab4e4261cec453a3f96fa952e9e6`
+
+**Growth report, as printed:**
+```
+packages/material-x/src/menu/menu.ts | Menu | 587 -> 622 words (+35) | growths in a row on main before it: 5, from 334 words
+packages/material-x/src/tooltip/rich-tooltip.ts | RichTooltip | 569 -> 587 words (+18) | growths in a row on main before it: 2, from 445 words
+packages/material-x/src/tooltip/tooltip.ts | Tooltip | 471 -> 489 words (+18) | growths in a row on main before it: 2, from 365 words
+```
+
+**Rules:** I read `documentation.md` §5 and _Comments and JSDoc_ at the head and in the worktree. The worktree is at `cebf25cdc`, not at the head. Its `documentation.md` has a §5.4 on how a JSDoc is built, which the head doesn't have. No finding rests on §5.4.
+
+**Files read** (paths under `/workspaces/worktrees/l/packages/material-x/`, all at the head)
+- **The whole diff** of the 14 changed files.
+- **Whole file:** `src/menu/menu.ts`, `src/tooltip/tooltip.ts`, `src/select/hooks/useListbox.ts`, `src/core/utils/useUnreportedClose.ts`, `src/tooltip/styles/main.styles.css`.
+- **In part, around the changed comments:**
+  - `src/tooltip/rich-tooltip.ts` (to line 120)
+  - `src/tooltip/hooks/useTooltipBehavior.ts` (1–22 and 177–490)
+  - the button, FAB, chip and input-chip `main.styles.css`
+  - the four test files; for the select test only its diff
+- **For evidence:** parts of `src/menu/styles/default/main.styles.css`, `src/fab-menu/hooks/useOpenPart.ts`, `tests/browser.ts` and `tests/tooltip/tooltip.fixtures.ts`, the matching line of `src/menu/menu.mdx`, and `RD-155`.
+
+## Findings
+
+**1. `src/menu/menu.ts:52-53`, question 3**
+> "In WebKit, Safari's engine, a dialog that opens over the menu closes it, and neither event fires."
+
+- The sentence says when something doesn't happen, and names nothing that the reader does about it.
+- The action exists, but only in `menu.mdx:98`: a page that keeps the menu's state elsewhere reads `menu.matches(':popover-open')` once it has opened the dialog. The JSDoc neither says that nor links to it.
+- It is the last of three sentences in a row on closings without events, in the opening paragraph of the JSDoc that has grown most often.
+
+**2. `src/menu/menu.ts:148-150` and `151-153`, questions 3 and 4**
+> "…except when a removal from the document or a move closes it, or, in WebKit, a dialog that opens over it." (in `@event beforetoggle`, and the same exception in `@event toggle`)
+
+- The unit adds the WebKit case to both tags, so the JSDoc now says it three times.
+- Each tag lists three variants (removal, move, dialog) and gives no action for any. The two additions tell the reader nothing beyond line 52.
+
+**3. `src/tooltip/tooltip.ts:70-74` and `src/tooltip/rich-tooltip.ts:109-113`, questions 3 and 4**
+> "…with three exceptions: … and, in WebKit, one that a dialog closes and that is removed or moved before the browser's next frame."
+
+- This is a third variant of a rare case, limited to one engine, one cause and one frame. The text gives no action for it.
+- `RD-155` property 12 (line 133) does give one: a page that removes a tooltip does its cleanup there, "as for a tooltip that is open when it is removed". That is the same action as for the first exception, so the reader does nothing different in this variant.
+- The claim itself matches the code: `useUnreportedClose.ts` disconnects its observer in `disconnected()` when the popover is closed, so `onClose` doesn't run.
+
+**4. `src/core/utils/useUnreportedClose.ts:8`, question 1**
+> "A closed popover has no box, which a `ResizeObserver` reports."
+
+- As a general statement, this is false for the popovers that the hook is given. `tooltip/styles/main.styles.css:46` and `menu/styles/default/main.styles.css:78` transition `display` with `allow-discrete`. Their own comments say that a closing container or menu "stays drawn until its exit ends" (lines 58 and 128).
+- So a closed popover can keep its box for the length of its exit. Somebody who changes the hook learns the wrong thing about when the observer reports.
+- **Not checked:** whether WebKit skips the exit when a dialog closes the popover. `RD-155` says that the tooltip learns of the close in the next frame, which suggests that it does. The sentence may then hold for the one case that the hook serves, but it doesn't say that it is limited to it.
+
+**5. `src/core/utils/useUnreportedClose.ts:4-6`, question 1 (the weakest of the five)**
+> "Runs `onClose` when the browser has closed `popover` without a `beforetoggle` or a `toggle` … It doesn't run it for a popover that leaves the document while it is open."
+
+- The one exception named is a popover that leaves while open. The code also skips `onClose` for a popover that a dialog has already closed and whose host then leaves before the observer reports, because `disconnected()` disconnects when `!isOpen()`.
+- That second case is the one that the unit documents on both tooltips and marks `it.fails` for WebKit in `tooltip.browser.test.ts:479`. A caller that relies on this JSDoc doesn't learn that it has to handle it, as `useListbox.ts:106-113` does with its own `disconnected()`.
+
+## No findings
+- **Lost conditions (question 2):** none. Every condition of the old `Menu`, `Tooltip` and `RichTooltip` text is still in the new text.
+- **The CSS comments** on `<svg>` in forced colors (button, FAB, chip, input chip): each gives the reason for the rule below it. The button's `:not(:state(checked))` matches what its comment says. What they claim about Chromium's own sheet can't be shown by a line of this code.
+- **The new test comments**, and the `moveBefore()` comment in `useUnreportedClose.ts`.
+
+=== w2-opus-unit-2
+Three findings: two on published JSDoc, one on the new hook's JSDoc.
+
+**Base:** `2fff6f9a60a8eb19ce1a5d68bd5f1d19092f4186` (also the merge base)
+**Head:** `57a768c18211ab4e4261cec453a3f96fa952e9e6`
+
+**Growth report**
+```
+packages/material-x/src/menu/menu.ts | Menu | 587 -> 622 words (+35) | growths in a row on main before it: 5, from 334 words
+packages/material-x/src/tooltip/rich-tooltip.ts | RichTooltip | 569 -> 587 words (+18) | growths in a row on main before it: 2, from 445 words
+packages/material-x/src/tooltip/tooltip.ts | Tooltip | 471 -> 489 words (+18) | growths in a row on main before it: 2, from 365 words
+```
+
+**Files read** (under `/workspaces/worktrees/l/packages/material-x/`, all from git at the head)
+- **Whole, or every part with a comment:**
+  - `src/menu/menu.ts`
+  - `src/tooltip/tooltip.ts` and `src/tooltip/rich-tooltip.ts`, the class JSDoc and constructor
+  - `src/tooltip/hooks/useTooltipBehavior.ts`
+  - `src/select/hooks/useListbox.ts`, from line 20
+  - `src/core/utils/useUnreportedClose.ts`
+  - `src/chip/styles/main.styles.css`
+  - `src/chip/styles/input/main.styles.css`
+  - `src/fab/styles/default/main.styles.css`
+- **In part, not whole:**
+  - `src/button/styles/default/main.styles.css`, lines 150–330
+  - The four changed test files. For all of them I read the full diff. I also read the surrounding code for `tests/forced-colors/forced-colors.spec.browser.test.ts`, `tests/search/search-view.browser.test.ts` and `tests/tooltip/tooltip.browser.test.ts`, but only the diff for `tests/select/select.browser.test.ts`.
+  - `tests/browser.ts`, the helpers that the tests call
+
+I read the old text from the diff, not from separate base files.
+
+## Findings
+
+**1. `Menu`: the WebKit dialog case, written three times. Questions 3 and 4.**
+- `src/menu/menu.ts:52-53`: "In WebKit, Safari's engine, a dialog that opens over the menu closes it, and neither event fires."
+- `src/menu/menu.ts:149-150` (`@event beforetoggle`): "except when a removal from the document or a move closes it, or, in WebKit, a dialog that opens over it."
+- `src/menu/menu.ts:151-153` (`@event toggle`): "except when a removal from the document or a move closes it, or, in WebKit, a dialog that opens over it."
+
+Evidence: this adds one more cause to a list of closes that fire no event (removal, move, `moveBefore()`). No sentence says what a page does about any of them, such as how a page that mirrors the open state finds out. The two `@event` additions only repeat lines 52-53. This is also the JSDoc with the longest growth streak.
+
+**2. `Tooltip` and `RichTooltip`: the third exception to `close`. Questions 3 and 4.**
+- `src/tooltip/tooltip.ts:72-74` and `src/tooltip/rich-tooltip.ts:111-113`: "and, in WebKit, one that a dialog closes and that is removed or moved before the browser's next frame."
+
+Evidence: the case is real. In `useUnreportedClose.ts`, `disconnected()` stops the observer when the popover is already closed, before the observer reports. But it is a one-frame window in one engine, and the text gives the reader nothing to do about it. For a page that removes or moves a tooltip, it adds no action beyond the first exception, "a tooltip that is removed from the document while open".
+
+**3. `useUnreportedClose`: the JSDoc leaves out a close that the hook doesn't report. Question 1.**
+- `src/core/utils/useUnreportedClose.ts:4-6`: "Runs `onClose` when the browser has closed `popover` without a `beforetoggle` or a `toggle`, as WebKit does for a dialog that opens. It doesn't run it for a popover that leaves the document while it is open."
+
+Evidence: the hook also doesn't run `onClose` when the browser has already closed the popover and the host is disconnected before the `ResizeObserver` reports. `disconnected()` then finds `!isOpen()` and calls `observer.disconnect()`. The JSDoc names only the popover that leaves while open, so its first sentence is false here.
+
+It matters to a caller:
+- `useListbox.ts:112` covers the case itself, with `reflectOpen(isOpen())` in its own `disconnected()`.
+- The tooltip doesn't cover it. Its public JSDoc lists it as an exception, and `tests/tooltip/tooltip.browser.test.ts` expects the failure through `itFailsInWebKit`.
+
+## No findings
+- The four CSS comments on `<svg>` and forced colors, including the button's sentence on the checked state.
+- The rest of the `useUnreportedClose` JSDoc, and its inline `moveBefore()` comment.
+- The comments added in the tests.
+- **Lost conditions (question 2):** none. The unit removes no comment, and the reworded ones keep every condition of the old text.
+
+I didn't check claims about browser behaviour that no line of code shows, such as WebKit closing without events, Chromium's own sheet, or the timing of a dialog's `close`.

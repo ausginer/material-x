@@ -1,0 +1,5 @@
+import { createSiteTestConfig } from '/workspaces/worktrees/i/.scripts/vitest/vitest-config.ts';
+import { pathToFileURL } from 'node:url';
+const c = createSiteTestConfig(pathToFileURL('/workspaces/worktrees/i/packages/site/'));
+for (const p of c.test.projects) { p.test.globalSetup = ['/tmp/claude-1000/s/946812049425/scratchpad/setup.mjs']; }
+export default { ...c, root: '/workspaces/worktrees/i/packages/site' };

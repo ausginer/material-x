@@ -1,0 +1,73 @@
+# chromium 158.0.8127.18
+## notches one after another under a zoom
+zoom series: 1, 3 notches 150ms apart | 4 runs | plain 360px=6.9 rows x4 | field goes 7 x4 | wrong place 0 | pause 34ms, over 100ms in 0 | back 0px | events input 41, input 42, input 43, input 44, input 45, input 46, input 47, change 47 x4
+zoom series: 1, 3 notches 330ms apart | 4 runs | plain 360px=6.9 rows x4 | field goes 9 x4 | wrong place 0 | pause 63ms, over 100ms in 0 | back 0px | events 10 x4
+zoom series: 1, 3 notches 440ms apart | 4 runs | plain 360px=6.9 rows x4 | field goes 9 x4 | wrong place 0 | pause 184ms, over 100ms in 4 | back 0px | events 10 x4
+zoom series: 1, 3 notches 700ms apart | 4 runs | plain 360px=6.9 rows x4 | field goes 9 x4 | wrong place 0 | pause 450ms, over 100ms in 4 | back 0px | events 12 x4
+zoom series: 0.5, 3 notches 150ms apart | 4 runs | plain 600px=11.5 rows x4 | field goes 12 x4 | wrong place 0 | pause 250ms, over 100ms in 4 | back 0px | events 13 x4
+zoom series: 0.5, 3 notches 330ms apart | 4 runs | plain 360px=6.9 rows x4 | field goes 7 x4 | wrong place 0 | pause 249ms, over 100ms in 4 | back 0px | events input 41, input 42, input 43, input 44, input 45, input 46, input 47, change 47 x4
+zoom series: 0.5, 3 notches 440ms apart | 4 runs | plain 360px=6.9 rows x4 | field goes 13 x4 | wrong place 0 | pause 250ms, over 100ms in 4 | back 64px | events 11 x3, 13
+zoom series: 0.5, 3 notches 700ms apart | 4 runs | plain 360px=6.9 rows x4 | field goes 9 x4 | wrong place 0 | pause 251ms, over 100ms in 4 | back 0px | events 12 x4
+zoom series: 0.8, 3 notches 150ms apart | 4 runs | plain 420px=8.1 rows x4 | field goes 9 x4 | wrong place 0 | pause 34ms, over 100ms in 0 | back 0px | events 10 x4
+zoom series: 0.8, 3 notches 330ms apart | 4 runs | plain 360px=6.9 rows x4 | field goes 9 x4 | wrong place 0 | pause 68ms, over 100ms in 0 | back 0px | events 10 x4
+zoom series: 0.8, 3 notches 440ms apart | 4 runs | plain 360px=6.9 rows x4 | field goes 9 x4 | wrong place 0 | pause 183ms, over 100ms in 4 | back 0px | events 10 x4
+zoom series: 0.8, 3 notches 700ms apart | 4 runs | plain 360px=6.9 rows x4 | field goes 9 x4 | wrong place 0 | pause 429ms, over 100ms in 4 | back 0px | events 12 x4
+zoom series: 2, 3 notches 150ms apart | 4 runs | plain 180px=3.5 rows x4 | field goes 5 x2, 6 x2 | wrong place 0 | pause 265ms, over 100ms in 2 | back 0px | events 10 x2, input 41, input 42, input 41, input 42, input 43, input 45, change 45 x2
+zoom series: 2, 3 notches 330ms apart | 4 runs | plain 180px=3.5 rows x4 | field goes 6 x4 | wrong place 0 | pause 51ms, over 100ms in 0 | back 0px | events input 41, input 42, input 43, input 44, input 45, input 46, change 46 x4
+zoom series: 2, 3 notches 440ms apart | 4 runs | plain 180px=3.5 rows x4 | field goes 6 x4 | wrong place 0 | pause 150ms, over 100ms in 4 | back 0px | events input 41, input 42, input 43, input 44, input 45, input 46, change 46 x4
+zoom series: 2, 3 notches 700ms apart | 4 runs | plain 180px=3.5 rows x4 | field goes 6 x4 | wrong place 0 | pause 416ms, over 100ms in 4 | back 0px | events input 41, input 42, change 42, input 43, input 44, change 44, input 45, input 46, change 46 x4
+## notches of which the page prevents some
+prevented: both of 2, 60ms apart | 4 runs | plain 0px=0.0 rows prevented true/true true/true x4 | field goes 0 x4 | wrong place 0 | pause 0ms, over 100ms in 0 | back 0px | events none x4
+prevented: the first of 2, 60ms apart | 4 runs | plain 120px=2.3 rows prevented true/true x4 | field goes 3 x4 | wrong place 0 | pause 250ms, over 100ms in 4 | back 0px | events input 41, input 42, input 43, change 43 x4
+prevented: the second of 2, 60ms apart | 4 runs | plain 240px=4.6 rows prevented false/false x4 | field goes 5 x4 | wrong place 0 | pause 32ms, over 100ms in 0 | back 0px | events input 41, input 42, input 43, input 44, input 45, change 45 x4
+prevented: the second of 3, 60ms apart | 4 runs | plain 360px=6.9 rows prevented false/false x4 | field goes 7 x4 | wrong place 0 | pause 36ms, over 100ms in 0 | back 0px | events input 41, input 42, input 43, input 44, input 45, input 46, input 47, change 47 x4
+prevented: the second of 2, 330ms apart | 4 runs | plain 240px=4.6 rows prevented false/false x4 | field goes 6 x4 | wrong place 0 | pause 65ms, over 100ms in 0 | back 0px | events input 41, input 42, input 43, input 44, input 45, input 46, change 46 x4
+prevented: the last 3 of 4, 60ms apart after 300ms | 4 runs | plain 480px=9.2 rows prevented false/false false/false false/false x4 | field goes 10 x4 | wrong place 0 | pause 54ms, over 100ms in 0 | back 0px | events 11 x4
+prevented: the second of 2, 700ms apart | 4 runs | plain 120px=2.3 rows prevented true/true x4 | field goes 3 x4 | wrong place 0 | pause 34ms, over 100ms in 0 | back 0px | events input 41, input 42, input 43, change 43 x4
+## a field that is disabled and enabled again
+enabled: 0ms after the first input disabled it, 3 notches | 4 runs | values 45 x3, 48 | not in the middle 0 | longest pause 249ms, over 100ms in 4 | back up to 0px | events 11 ending change 48, 8 ending change 45 x3
+enabled: 60ms after the first input disabled it, 3 notches | 4 runs | values 44 x4 | not in the middle 0 | longest pause 74ms, over 100ms in 0 | back up to 0px | events 7 ending change 44 x4
+enabled: 250ms after the first input disabled it, 3 notches | 4 runs | values 41 x4 | not in the middle 0 | longest pause 24ms, over 100ms in 0 | back up to 0px | events input 41, LOCK, change 41, FREE x4
+enabled: disabled at rest, and then a notch | 4 runs | values 40 x4 | not in the middle 0 | longest pause 0ms, over 100ms in 0 | back up to 0px | events none x4
+enabled: a write of 500 while disabled in the first input | 4 runs | values 500 x4 | not in the middle 0 | longest pause 33ms, over 100ms in 0 | back up to 0px | events input 41 x4
+## more ways to change a zoom
+change: the field’s own zoom, 0 to 10000 | value 5000, off 0, events none x3
+change: the root’s zoom, 0 to 10000 | value 5000, off 0, events none x3
+change: by 0.01, 0 to 10000 | value 5000, off 0, events none x3
+change: a transition of 3s, 0 to 10000 | value 5000, off 0, events none x3
+change: a transition in steps, 0 to 10000 | value 5000, off 0, events none x3
+change: while hidden, 0 to 10000 | value 5000, off 0, events none x3
+change: back within a frame, 0 to 10000 | value 5000, off 0, events none x3
+change: during a notch, 0 to 10000 | value 3335, off 1, events input 5001, input 3334, input 3335, change 3335, value 3334, off 0, events input 3333, input 3334, change 3334, value 5001, off 0, events input 5001, input 3334, input 3335, input 5001, change 5001
+change: the field’s own zoom, loop | value 40, off 0, events none x3
+change: the root’s zoom, loop | value 40, off 0, events none x3
+change: by 0.01, loop | value 40, off 0, events none x3
+change: a transition of 3s, loop | value 40, off 0, events none x3
+change: a transition in steps, loop | value 40, off 0, events none x3
+change: while hidden, loop | value 40, off 0, events none x3
+change: back within a frame, loop | value 40, off 0, events none x3
+change: during a notch, loop | value 8, off 0, events input 7, input 8, change 8 x2, value 8, off 0, events input 41, input 8, change 8
+## presses under more transforms
+press: the next number, transform:rotate(90deg) | value 41, by a tap 41
+press: above the field, transform:rotate(90deg) | value 39, by a tap 39
+press: below the field, transform:rotate(90deg) | value 41, by a tap 41
+press: the next number, transform:rotate(-30deg) | value 41, by a tap 41
+press: above the field, transform:rotate(-30deg) | value 39, by a tap 39
+press: below the field, transform:rotate(-30deg) | value 41, by a tap 41
+press: the next number, transform:skewY(20deg) | value 41, by a tap 41
+press: above the field, transform:skewY(20deg) | value 39, by a tap 39
+press: below the field, transform:skewY(20deg) | value 41, by a tap 41
+press: the next number, transform:scaleY(-1) | value 41, by a tap 41
+press: above the field, transform:scaleY(-1) | value 39, by a tap 39
+press: below the field, transform:scaleY(-1) | value 41, by a tap 41
+press: the next number, transform:perspective(400px) rotateX(40deg) | value 41, by a tap 41
+press: above the field, transform:perspective(400px) rotateX(40deg) | value 39, by a tap 39
+press: below the field, transform:perspective(400px) rotateX(40deg) | value 41, by a tap 41
+press: the next number, rotate:45deg;scale:0.7 | value 41, by a tap 41
+press: above the field, rotate:45deg;scale:0.7 | value 39, by a tap 39
+press: below the field, rotate:45deg;scale:0.7 | value 41, by a tap 41
+press: the next number, zoom:0.7;transform:rotate(200deg) | value 41, by a tap 41
+press: above the field, zoom:0.7;transform:rotate(200deg) | value 39, by a tap 39
+press: below the field, zoom:0.7;transform:rotate(200deg) | value 41, by a tap 41
+## a listener of the page that reads deltaMode first
+deltaMode: read in the capture phase, one notch | 4 runs | values 43 x4 | not in the middle 0 | longest pause 33ms, over 100ms in 0 | back up to 0px | events input 41, input 42, input 43, change 43 x4

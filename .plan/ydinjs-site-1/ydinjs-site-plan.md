@@ -117,7 +117,79 @@ Two pull requests with the owner's steps between them.
 | A-6 | `docs-smoke` fails on a loaded page with a link to an old address | such a link added |
 | A-7 | no built file has `ausginer.github.io` in it, except the copies of published texts | one link left |
 
-**After A2's deployment** the implementer reads the live site with `curl`, following redirects: each address of the fixture at `ausginer.github.io/material-x/`, box-quad's README link, `llms.txt`, a Storybook address with `?path=`, and one address that never existed, which gives 404. The reading goes in the record.
+**Dated 2026-12-29 by the implementer: A2 is implemented on `repo/ydinjs-move-2`.** An integration of the site writes the redirects after the build, so Astro never has them as pages. The rows A-1, A-2, A-3 and A-5 are in `packages/site/tests/rows/move.node.test.ts`. A-4 is PB1 of `publish.node.test.ts`, and PB2 there reads the sitemap for A-5. `docs-smoke` holds A-6 and A-7. The fixture is the old site's sitemap of that day: 117 addresses, of which 115 move, the first one, `/`, among them. After the owner's steps, the live site's sitemap had the same 117.
+
+| Row | Witness | What failed |
+| --- | --- | --- |
+| A-1 | `components/buttons/` left out of the redirects | A-1, and the rows of A-2, A-3 and A-5 that read this address |
+| A-2 | the fragment dropped | the query and the fragment |
+| A-2 | an entry added with `history.pushState` | Back |
+| A-3 | no `<noscript>` refresh | both addresses with scripts disabled |
+| A-3 | no link | the link |
+| A-4 | the order of the two swapped | the Storybook addresses, and `/` |
+| A-4 | `path` ignored | the Storybook addresses |
+| A-5 | a redirect in the sitemap | PB2 |
+| A-5 | a redirect in the search index | the search |
+| A-5 | no canonical address | the canonical address |
+| A-6 | Storybook's _Reference/API_ page, which still linked `/components/` | `docs-smoke`, naming the page and the link |
+| A-7 | a link to `ausginer.github.io/material-x/roadmap/` on the roadmap | `docs-smoke`, naming the file |
+
+`location.assign` in place of `location.replace` fails no row in Chromium, because the browser gives no entry of its own to a page that leaves while it loads. The witness for the history therefore adds the entry itself.
+
+No file of the output has `ausginer.github.io` in it, so A-7 needs no exception. The README that npm has for `@ydinjs/box-quad` 1.0.0 keeps its old link, which GitHub redirects. The addresses that the site shows as text are longer by `/material-x`: on the roadmap's cards and in Home's excerpt they take two lines at 1280px, and three at 320px, and break after `/material-`. Nothing overflows at 320, 360, 700 and 1280px.
+
+#### The answers to the feature proof of A2
+
+**Dated 2026-12-30 by the architect,** on the [feature proof](../reviews/ydinjs-move-2/feature-proof-claude.md) of #1270 at `e72094053`. Both findings are accepted.
+
+**`reviewer-1`: five addresses of the copy get a redirect, and the rest are given up.** [`repo:RD-276`](../decisions/RD-276.md) property 8 names both and says why. #1270 owes the code and these rows before its merge.
+
+| Row | What it shows | Witness that makes it fail |
+| --- | --- | --- |
+| A-8 | each of the five addresses ends at the same path without `material-x/`, with its query and fragment, and Back leads to the page before it | one of the five left out |
+| A-9 | each of the five leads on with scripts disabled, has a link to its new address and names it as canonical, and isn't in the sitemap or the search | one without its canonical address; one in the sitemap |
+| A-10 | `docs-smoke` fails on a loaded page with a link to one of the five, and names the redirect as the reason | `docs-smoke`'s rule without the five, on a page with a link to `/material-x/roadmap/`: the redirect is then a file, so the link passes as a good one |
+
+The site's build doesn't hold Storybook or the packages' sections, so A-8 may use a stand-in for them, as PB1 does. On the output of `docs-build` the implementer reads once that each of the five leads to a file that exists. `/material-x/storybook/?path=/docs/…` is among the addresses of A-8, because its query says which page it is.
+
+**Dated 2026-12-30 by the implementer: A-8 to A-10 are implemented by #1270.** A-8 and A-9 are in `move.node.test.ts`. For A-9, PB2 reads the sitemap and A-5's row reads the search. `docs-smoke` holds A-10. Its rule names the five and no address below them: a link to `/material-x/api/core/never.html` fails because `.docs` holds no file for it. Each witness was run in Chromium, A-8's and A-9's on the built site and A-10's on `.docs`, with `docs-smoke` cut to one page.
+
+| Row | Witness | What failed |
+| --- | --- | --- |
+| A-8 | `api/core/` left out, then `storybook/` | A-8 and A-9 at that address |
+| A-8 | the query dropped, or the fragment | A-8 at that address |
+| A-8 | an entry added with `history.pushState` | Back |
+| A-9 | no canonical address, or no link | the row of the link and the canonical address |
+| A-9 | no `<noscript>` refresh | the address with scripts disabled |
+| A-9 | a redirect in the sitemap | PB2, and A-5's search |
+| A-9 | a redirect in the search index | A-5's search |
+| A-10 | a link to `/material-x/roadmap/` on the roadmap, with the rule without the five | nothing: the link passes, as the row says. With the rule, `docs-smoke` fails and names the redirect |
+
+**Read once on the output of `docs-build`:** each of the five leads to a file that exists, and opens its page in Chromium. `/material-x/storybook/?path=/docs/actions-button-icon--docs` opens that page of Storybook. `docs-smoke` passed 446 of 446 pages.
+
+**`reviewer-2`: #1270 merges before a pull request that adds a page of the site, and the live sitemap is compared just before.**
+
+1. #1205 and #1178 aren't armed until #1270 has merged. No other pull request that adds a page of the site is in the merge queue before it.
+2. Just before arming #1270, when `main`'s last commit is deployed, the coordinator compares the two sitemaps, in the branch's checkout. The command prints nothing when they are equal:
+
+   ```sh
+   diff <(curl -sS --fail https://ydinjs.ausginer.com/sitemap.xml) packages/site/tests/fixture/old-sitemap.xml
+   ```
+
+3. An address that only the live sitemap has goes into the list of redirects and into the fixture, and #1270 merges after that. A-1 then reads it.
+
+No check in the repository holds this, because the comparison is right only until the merge: from then on each new page is one that the old site never had. **Read 2026-12-30 at 01:30 UTC:** the two are equal, at `main`'s last commit `c55101975`. #1258, #1273 and #1275 add no page to the deployed site. #1258's pages of projects are in the tests' builds alone.
+
+**A pull request that merges after #1270** takes the new paths when it merges `main`. Git reports no conflict on a row that it adds with an old path. Such a row fails, or passes through a redirect when the old site had the page. As read that day: #1205 and #1178 have rows with `components/…`, and #1275 opens `spec/…` in two rows, which would pass through the redirects. In #1258 the comment of the recipe `projects` names `/material-x/projects/drag/`, which becomes `/projects/drag/`.
+
+**After A2's deployment** the implementer reads the live site with `curl`, following redirects: each address of the fixture at `ausginer.github.io/material-x/`, box-quad's README link, `llms.txt`, a Storybook address with `?path=`, and one address that never existed, which gives 404. At `ydinjs.ausginer.com` it also reads the five addresses of `RD-276` property 8. `curl` doesn't run a redirect's script, so for a page that moved the reading is that the address answers 200 with the redirect that names the right address, and that this address answers 200. The reading goes in the record.
+
+**Read 2026-12-30 at 20:20 UTC by the implementer,** after the deployment of #1270 at `2c1e243f7`: **no address fails.** The [readings](checks/live-site.txt) name each address.
+
+- **The fixture:** its 117 addresses at `ausginer.github.io/material-x/` each reach the new domain by one redirect of GitHub's and answer 200. For the 115 that moved, the redirect page names the right address, which answers 200. `api/` and `roadmap/` keep their paths.
+- **The other addresses:** both links that box-quad's README has had, the one in 1.0.0 on npm and today's, answer 200, and so do `llms.txt` and the two Storybook addresses with `?path=`. The five of `RD-276` property 8 name their new addresses, which answer 200. An address that never existed gives 404 at both domains.
+- **More than the paragraph asks:** the 117 addresses of the live sitemap and the 79 Markdown addresses in `llms.txt` answer 200.
+- **In Chromium:** Home, _Buttons_, its spec page and Storybook load with no failed request and no error, and `/` leads to `/material-x/`. An old page address keeps its query and fragment, an old Storybook address opens its page, and each of the five opens its page. No other browser was run.
 
 **Stop and report** when the live domain doesn't serve the files that A1 deployed.
 

@@ -1,0 +1,29 @@
+**Range:** base `245c2c57f7b2102eb980cff5e2baacc59b127681`, head `756d00f494fd06c8841ca1949b5e4036311fb426`. The merge base is the base. The only code file that changed is `packages/core/src/utils/spring.ts`.
+
+**Read:**
+- `packages/core/src/utils/spring.ts`, whole at the head, and its diff.
+- `.agents/docs/documentation.md` §5.
+- _Comments and JSDoc_ in `CONTRIBUTING.md`.
+
+**Growth report, as printed:**
+```
+packages/core/src/utils/spring.ts | Spring | 251 -> 232 words (-19) | growths in a row on main before it: 4, from 162 words
+packages/core/src/utils/spring.ts | Spring.animation | 108 -> 145 words (+37) | no growth on main before it
+packages/core/src/utils/spring.ts | Spring.set | 81 -> 90 words (+9) | no growth on main before it
+```
+
+## Findings
+
+**1. `Spring.set`, lines 409–410: the new claim is false.**
+> "The value keeps its velocity, so the next spring starts with it."
+
+- **Fails:** question 1.
+- **Evidence:** `set` calls `#play(value, undefined)` (line 422), which sets `#motion = undefined` (line 427). The next `to` starts with `current = 0` (line 382) and changes it only when `this.#motion` exists (lines 386–393), so without an explicit `velocity` the spring starts at rest. This also holds inside `startTogether`, and the old text, "with no velocity", was true.
+
+**2. `Spring` class JSDoc: a precondition is removed.** It is quoted from the base, lines 270–271:
+> "The element is connected when {@link Spring.to} is called, because `to` reads the stiffness and the damping from it."
+
+- **Fails:** question 2.
+- **Evidence:** the condition appears nowhere in the head's text, neither in the class list (lines 261–273), nor on `to`, nor in the constructor's `@param`s. The code still needs it: `to` reads both values from `getComputedStyle(this.#element)` (lines 373, 399–400) with no guard, and a disconnected element's computed style is empty, so `parseFloat` gives `NaN`. Only the reduced-motion path (lines 368–371) skips the read.
+
+I have no other findings in the `Spring.animation` changes. I changed nothing in the tree.

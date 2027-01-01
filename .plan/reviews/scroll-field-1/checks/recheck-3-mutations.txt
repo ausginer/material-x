@@ -1,0 +1,54 @@
+# S30's three mutations in the three engines, and S28's on a new touch and two of my own in Chromium, at a0fdd9d38, 2026-12-30.
+# Each ran scroll-field-scrolling.browser.test.ts. Firefox and WebKit skip the rows with a finger.
+# "Many quick keys" in Firefox is #1272, and the row of the fling in Chromium is #1277.
+# The first of my own: `hold === 'until-act' && !isMoved`. The second: `hold === 'until-rest'`.
+
+## S28 a finger does not end the hold | chromium
+× The way of a scroll > should go as far with a fling as a scroll container without snapping
+× A finger and a number that the field holds > should follow a finger that comes down after a change of the zoom
+Tests  2 failed | 85 passed (87)
+
+## S30 a finger's move does not end the hold | chromium
+× A finger and a number that the field holds > should follow it back from a number that the page keeps
+× A finger and a number that the field holds > should follow it to the end of a list that the page makes shorter
+× A finger and a number that the field holds > should stay on the page's number while it rests, and follow it when it goes on
+Tests  3 failed | 84 passed (87)
+
+## S30 a write does not hold the field under a finger | chromium
+× A finger and a number that the field holds > should stay on the page's number while it rests, and follow it when it goes on
+Tests  1 failed | 86 passed (87)
+
+## S30 a finger's move ends the hold after a zoom too | chromium
+× A finger and a number that the field holds > should stay on the number that is reached when the page changes the zoom
+Tests  1 failed | 86 passed (87)
+
+## own: the hold ends at a finger's first move after it came down only | chromium
+Tests  87 passed (87)
+
+## own: a finger's move ends the hold of a zoom and not that of a write | chromium
+× The way of a scroll > should go as far with a fling as a scroll container without snapping
+× A finger and a number that the field holds > should follow it back from a number that the page keeps
+× A finger and a number that the field holds > should follow it to the end of a list that the page makes shorter
+× A finger and a number that the field holds > should stay on the page's number while it rests, and follow it when it goes on
+× A finger and a number that the field holds > should stay on the number that is reached when the page changes the zoom
+Tests  5 failed | 82 passed (87)
+
+## S30 a finger's move does not end the hold | firefox
+Tests  72 passed | 13 skipped (85)
+
+## S30 a write does not hold the field under a finger | firefox
+× Many quick keys > should follow a turn back in the middle of its way
+Tests  1 failed | 71 passed | 13 skipped (85)
+
+## S30 a finger's move ends the hold after a zoom too | firefox
+× Many quick keys > should follow a turn back in the middle of its way
+Tests  1 failed | 71 passed | 13 skipped (85)
+
+## S30 a finger's move does not end the hold | webkit
+Tests  69 passed | 14 skipped (83)
+
+## S30 a write does not hold the field under a finger | webkit
+Tests  69 passed | 14 skipped (83)
+
+## S30 a finger's move ends the hold after a zoom too | webkit
+Tests  69 passed | 14 skipped (83)

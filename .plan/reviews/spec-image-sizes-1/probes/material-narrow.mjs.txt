@@ -1,0 +1,18 @@
+
+import {readFileSync,writeFileSync} from 'node:fs';
+import {createRequire} from 'node:module';
+const require=createRequire('/workspaces/worktrees/i/packages/site/package.json');
+const {chromium}=require('playwright');
+const man=JSON.parse(readFileSync('/workspaces/worktrees/i/m3-spec/manifest.json','utf8'));
+const b=await chromium.launch(); const out=[];
+for(const w of [1920,1440]) for(const a of ['foundations/content-design/global-writing','foundations/writing','foundations/building-for-all','foundations/customization','components/fab-menu','styles/typography']){
+ for(const t of man.pages.find(p=>p.address===a).tabs){ if(a==='components/fab-menu'&&!/guidelines|overview/i.test(t.name)) continue;
+  const c=await b.newContext({viewport:{width:w,height:1000}}); const p=await c.newPage();
+  try{ await p.goto(t.url,{waitUntil:'domcontentloaded',timeout:60000}); await p.waitForTimeout(3500);
+   let last=-1; for(let i=0;i<100;i++){ await p.mouse.move(w/2,500); await p.mouse.wheel(0,800); await p.waitForTimeout(150); const y=await p.evaluate(()=>scrollY); if(y===last&&i>5)break; last=y; }
+   await p.waitForTimeout(1500);
+   const r=await p.evaluate(()=>[...document.images].map(i=>({alt:i.alt.slice(0,60),nat:i.naturalWidth+'x'+i.naturalHeight,d:Math.round(i.getBoundingClientRect().width),src:(i.currentSrc||i.src).slice(0,140)})).filter(i=>i.d>60));
+   out.push({w,a,t:t.name,url:t.url,r}); const g={}; for(const i of r) (g[i.nat+'→'+i.d]??=0,g[i.nat+'→'+i.d]++); console.log(w,a,t.name,JSON.stringify(g));
+   if(w===1920&&a.endsWith('global-writing')&&r.length) { const e=(await p.$$('img'));  await p.evaluate(()=>{const i=[...document.images].find(i=>i.naturalWidth===328); i?.scrollIntoView({block:'center'})}); await p.waitForTimeout(800); await p.screenshot({path:'/tmp/claude-1000/s/946812049425/scratchpad/m3-gw-'+t.name.replace(/\W/g,'_')+'.png'}); }
+  }catch(e){console.log('fail',t.url,String(e).slice(0,100));} await c.close(); } }
+await b.close(); writeFileSync('/tmp/claude-1000/s/946812049425/scratchpad/narrow.json',JSON.stringify(out,null,1));

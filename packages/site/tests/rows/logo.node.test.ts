@@ -114,7 +114,7 @@ async function open({
     );
   }
 
-  await page.goto(server.url);
+  await page.goto(`${server.url}material-x/`);
   await waitForChrome(page);
   return page;
 }
@@ -421,7 +421,7 @@ describe('LG4: the icon', () => {
               link.getAttribute('type'),
             ]),
           ),
-      ).resolves.toEqual([['/material-x/icon.svg', 'image/svg+xml']]);
+      ).resolves.toEqual([['/icon.svg', 'image/svg+xml']]);
     } finally {
       await page.context().close();
     }

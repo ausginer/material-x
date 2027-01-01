@@ -102,6 +102,10 @@ describe('custom-elements.json', () => {
       "What the Enter key of an on-screen keyboard shows. It doesn't change what Enter does, so `next` doesn't move the focus.",
     ],
     [
+      'mx-scroll-field',
+      "What the Enter key of an on-screen keyboard shows. It doesn't change what Enter does, so `next` doesn't move the focus.",
+    ],
+    [
       'mx-multiline-text-field',
       "What the Enter key of an on-screen keyboard shows. It doesn't change what Enter does, so `send` still adds a line.",
     ],

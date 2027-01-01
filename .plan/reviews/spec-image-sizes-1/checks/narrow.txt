@@ -1,0 +1,24 @@
+Read 2026-12-30 by the reviewer. Material: probes/material-narrow.mjs.txt, Chromium at 1920x1000 and 1440x1000, file size → drawn width,
+with count. The site: the build of 80dbe9fa4, Chromium at 1440x1000, the images loaded from Google's storage.
+
+foundations/content-design/global-writing
+  Material 1920  1024x395→1024 (1)  328x300→328 (10)  676x419→676 (1)  676x300→676 (2)  656x600→328 (2)
+  Material 1440  1024x395→944 (1)   328x300→301 (10)  676x419→623 (1)  676x300→623 (2)  656x600→301 (2)
+  the site 1440  1024x395→512       328x300→164       676x419→338      676x300→338      656x600→328
+components/fab-menu, Accessibility
+  Material 1920  676x300→676 (1)      RD-282's rule: 338
+foundations/customization
+  Material 1920  1026x744→676 (1)     RD-282's rule: 513
+  Material 1440  1026x744→623 (1)
+
+Drawn narrower than Material: 14 + 1 + 1 = 16.
+
+Files near those widths that Material draws at half or less, at 1920: 664 and 670 → 328 (foundations/building-for-all), 672 → 328
+(foundations/writing), 1023 → 502 (foundations/customization).
+
+How the pages were chosen: every image with a size whose width under the rule isn't within 3px of 328, 502, 676 or 1024, and of those
+the ones that the rule draws at 676px or less where the file could be at 1x. Not located on Material: the 985px file of
+styles/typography. An image whose width under the rule is a cell's, but in a wider cell, isn't covered.
+
+The limit, from the copy with probes/count.mjs.txt: the limits that give today's 2,080 sizes the same densities as 1280 are 1053 to 1300.
+At 1301 the 5,204px file of foundations/desktop goes from density 8 to 4 (5204 / 4 = 1301).

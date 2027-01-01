@@ -15,7 +15,6 @@ import {
   use,
   type ControlledElement,
 } from '@ydinjs/core/element.js';
-import { identity } from '../../utils/fns.ts';
 import css from './styles/main.css.ts' with { type: 'css' };
 
 type Point = Readonly<{
@@ -53,9 +52,9 @@ const FORCED_COLORS = matchMedia('(forced-colors: active)');
 const REDUCED_MOTION = matchMedia('(prefers-reduced-motion: reduce)');
 
 const CSS_PROPS = {
-  easing: ['--_ripple-easing', identity<string>],
+  easing: ['--_ripple-easing', (s) => s],
   duration: ['--_ripple-duration', parseMs],
-  driftEasing: ['--_ripple-drift-easing', identity<string>],
+  driftEasing: ['--_ripple-drift-easing', (s) => s],
   driftDuration: ['--_ripple-drift-duration', parseMs],
 } as const satisfies Readonly<Record<string, CSSPropDescription<unknown>>>;
 

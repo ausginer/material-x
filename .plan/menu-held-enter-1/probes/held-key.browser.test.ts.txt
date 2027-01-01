@@ -1,0 +1,62 @@
+import { it } from 'vitest';
+import { commands, server, userEvent } from 'vitest/browser';
+import '../src/button/button.ts';
+import '../src/fab-menu/fab-menu.ts';
+import '../src/icon/icon.ts';
+import '../src/menu/menu.ts';
+import '../src/select/select.ts';
+import { nextFrame } from './browser.ts';
+import { addMenuListeners, frameAndTask } from './menu/menu-opener.ts';
+
+const wait = async (ms: number) => await new Promise((r) => { setTimeout(r, ms); });
+const ITEMS = '<mx-menu-item id="a">One</mx-menu-item><mx-menu-item>Two</mx-menu-item>';
+const MENU = '<mx-menu id="m">' + ITEMS + '</mx-menu>';
+const count = (e: Element, type: string) => { const c = { n: 0 }; e.addEventListener(type, () => { c.n += 1; }); return c; };
+// 16 keydown events, a frame and a task apart.
+const hold = async (key: string) => {
+  let downs = 0, repeats = 0; const c = new AbortController();
+  addEventListener('keydown', (e) => { downs++; if (e.repeat) repeats++; }, { capture: true, signal: c.signal });
+  for (let i = 0; i < 16; i++) { await commands.keyPress(key as any); await frameAndTask(); }
+  await commands.keyRelease(key as any); await wait(200); c.abort();
+  return { downs, repeats };
+};
+const out = (n: string, v: object) => { console.log('PROBE ' + server.browser + ' | ' + n + ' | ' + JSON.stringify(v)); };
+const mount = async (html: string) => { document.body.innerHTML = html; await nextFrame(); await nextFrame(); };
+const $ = (s: string): any => document.querySelector(s);
+
+it('menu', { tags: ['playwright'], timeout: 300_000 }, async () => {
+  for (const [name, button] of [['button popovertarget', '<button id="b" popovertarget="m">b</button>'], ['mx-button with the documented listeners', '<mx-button id="b">b</mx-button>']] as const)
+    for (const key of ['Enter', 'Space']) for (const where of ['item', 'item keepopen', 'button']) {
+      await mount(button + MENU);
+      const menu = $('#m'), item = $('#a'), b = $('#b');
+      if (name.startsWith('mx')) addMenuListeners(b, menu, 'click');
+      item.toggleAttribute('keepopen', where === 'item keepopen');
+      b.focus();
+      if (where !== 'button') { await userEvent.keyboard('{Enter}'); await wait(150); item.focus(); }
+      const clicks = count(menu, 'click'), presses = count(b, 'click');
+      const h = await hold(key);
+      out(name + ', ' + key + ' held on the ' + where, { itemClicks: clicks.n, buttonClicks: presses.n, open: menu.matches(':popover-open'), ...h });
+    }
+});
+
+it('select', { tags: ['playwright'], timeout: 300_000 }, async () => {
+  for (const key of ['Enter', 'Space']) for (const start of ['closed', 'open, second option active']) for (const written of [false, true]) {
+    await mount('<mx-select id="s" aria-label="S"><mx-option value="1">One</mx-option><mx-option value="2">Two</mx-option></mx-select>');
+    const s = $('#s'); s.focus();
+    if (start !== 'closed') { await userEvent.keyboard('{Enter}'); await wait(100); await userEvent.keyboard('{ArrowDown}'); }
+    const values: string[] = []; let opens = 0, closes = 0;
+    s.addEventListener('change', (e: any) => { values.push(e.target.value); if (written) s.value = e.target.value; });
+    s.shadowRoot.querySelector('mx-menu').addEventListener('beforetoggle', (e: ToggleEvent) => { if (e.newState === 'open') opens++; else closes++; });
+    const h = await hold(key);
+    out('mx-select ' + start + (written ? ', the page writes the value' : '') + ', ' + key + ' held', { changes: values, opens, closes, open: s.matches(':state(open)'), ...h });
+  }
+});
+
+it('fab menu', { tags: ['playwright'], timeout: 300_000 }, async () => {
+  for (const key of ['Enter', 'Space']) {
+    await mount('<mx-fab-menu id="m" aria-label="A"><mx-icon slot="icon">add</mx-icon><mx-fab-menu-item id="a" keepopen>One</mx-fab-menu-item></mx-fab-menu>');
+    const m = $('#m'), a = $('#a'); await userEvent.click(m.shadowRoot.querySelector('.fab')); await wait(700); a.focus();
+    const clicks = count(a, 'click'); const h = await hold(key);
+    out('mx-fab-menu item keepopen, ' + key + ' held', { itemClicks: clicks.n, ...h });
+  }
+});

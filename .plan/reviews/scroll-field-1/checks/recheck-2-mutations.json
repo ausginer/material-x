@@ -1,0 +1,182 @@
+[
+  [
+    "S23 no comparison of the zoom at a scroll event",
+    "if (!hasPosition() || followZoom()) {\n      return;\n    }\n\n    if (hold)",
+    "if (!hasPosition()) {\n      return;\n    }\n\n    if (hold)",
+    "hooks/useScrolling.ts"
+  ],
+  [
+    "S23 no comparison at a scrollend",
+    "followZoom() || isTouched || destination !== null",
+    "isTouched || destination !== null",
+    "hooks/useScrolling.ts"
+  ],
+  [
+    "S23 no comparison at a key and a press",
+    "const current = () => {\n    followZoom();",
+    "const current = () => {",
+    "hooks/useScrolling.ts"
+  ],
+  [
+    "S23 no comparison at the end of the 200ms",
+    "isTouched || followZoom()) {",
+    "isTouched) {",
+    "hooks/useScrolling.ts"
+  ],
+  [
+    "S23 the observer of the content box alone",
+    "'device-pixel-content-box'\n",
+    "'content-box'\n",
+    "hooks/useScrolling.ts"
+  ],
+  [
+    "S23 no placing after a change of the zoom",
+    "readZoom() === zoom) {",
+    "readZoom() !== -1) {",
+    "hooks/useScrolling.ts"
+  ],
+  [
+    "S28 no hold at a scroll event",
+    "    if (hold) {\n      if",
+    "    if (false as boolean) {\n      if",
+    "hooks/useScrolling.ts"
+  ],
+  [
+    "S28 a notch does not end the hold after a write",
+    "      hold = null;\n      dropPrevented();\n      step =",
+    "      dropPrevented();\n      step =",
+    "hooks/useScrolling.ts"
+  ],
+  [
+    "S28 a finger does not end the hold",
+    "      dropPrevented();\n      hold = null;\n      isTouched",
+    "      dropPrevented();\n      isTouched",
+    "hooks/useScrolling.ts"
+  ],
+  [
+    "S28 the hold has no end when the field stands still",
+    "    if (!scroller.inert) {\n      hold = null;\n    }\n",
+    "",
+    "hooks/useScrolling.ts"
+  ],
+  [
+    "S28 a field that is enabled again keeps the hold of its disabling",
+    "isDisabled ? 'until-rest' : 'until-act'",
+    "'until-rest'",
+    "hooks/useScrolling.ts"
+  ],
+  [
+    "S27 no placing when the field is disabled",
+    "        hold = isDisabled ? 'until-rest' : 'until-act';\n        present();",
+    "",
+    "hooks/useScrolling.ts"
+  ],
+  [
+    "S27 the hold of a disabled field ends",
+    "    if (!scroller.inert) {\n      hold = null;\n    }\n",
+    "    hold = null;\n",
+    "hooks/useScrolling.ts"
+  ],
+  [
+    "S27 the change waits for a scroll that goes on",
+    "      if (!scroller.inert) {\n        wait();\n      }",
+    "      wait();",
+    "hooks/useScrolling.ts"
+  ],
+  [
+    "S27 the finger is not released",
+    "        isTouched = false;\n        hold",
+    "        hold",
+    "hooks/useScrolling.ts"
+  ],
+  [
+    "S29 a smooth scroll in place of the placing",
+    "    if (hold === 'until-rest') {\n      // The",
+    "    if (false as boolean) {\n      // The",
+    "hooks/useScrolling.ts"
+  ],
+  [
+    "S29 a notch ends the hold after a zoom",
+    "        !event.deltaY ||\n        hold === 'until-rest'",
+    "        !event.deltaY",
+    "hooks/useScrolling.ts"
+  ],
+  [
+    "S25 the least ends the glide",
+    "    !current.isLeast &&\n",
+    "",
+    "hooks/useScrolling.ts"
+  ],
+  [
+    "S25 the least is forgotten at the next notch",
+    " || turn?.isLeast === true",
+    "",
+    "hooks/useScrolling.ts"
+  ],
+  [
+    "S25 the least is not divided by a zoom above 1",
+    "event.deltaY / Math.max(1, cssZoom)",
+    "event.deltaY",
+    "hooks/useScrolling.ts"
+  ],
+  [
+    "S25 the division by each zoom",
+    "event.deltaY / Math.max(1, cssZoom)",
+    "event.deltaY / cssZoom",
+    "hooks/useScrolling.ts"
+  ],
+  [
+    "S25 lines taken for pixels",
+    "const delta = event.deltaMode\n        ? Math.sign(event.deltaY) * height\n        : ",
+    "const delta = ",
+    "hooks/useScrolling.ts"
+  ],
+  [
+    "S25 lines not taken as the least",
+    " || event.deltaMode !== 0",
+    "",
+    "hooks/useScrolling.ts"
+  ],
+  [
+    "S23 the row's height by offsetHeight",
+    "      Math.round(Number.parseFloat(getComputedStyle(chosen!).height)),",
+    "      chosen!.offsetHeight,",
+    "rows.ts"
+  ],
+  [
+    "own: no wait after a number is put in the middle",
+    "    hold ??= 'until-act';\n    wait();\n",
+    "    hold ??= 'until-act';\n",
+    "hooks/useScrolling.ts"
+  ],
+  [
+    "own: a key after a zoom weakens the hold",
+    "hold ??= 'until-act'",
+    "hold = 'until-act'",
+    "hooks/useScrolling.ts"
+  ],
+  [
+    "own: a key does not end the hold after a write",
+    "    hold = null;\n    destination = next;",
+    "    destination = next;",
+    "hooks/useScrolling.ts"
+  ],
+  [
+    "own: the zoom without devicePixelRatio",
+    "readCSSZoom() * devicePixelRatio",
+    "readCSSZoom()",
+    "hooks/useScrolling.ts"
+  ],
+  [
+    "own: a finger that is down is not held",
+    "    if (hold) {\n      if",
+    "    if (hold && !isTouched) {\n      if",
+    "hooks/useScrolling.ts"
+  ],
+  [
+    "own: enabling does not place the number",
+    "      if (hasPosition()) {\n        // A finger",
+    "      if (isDisabled && hasPosition()) {\n        // A finger",
+    "hooks/useScrolling.ts"
+  ]
+]

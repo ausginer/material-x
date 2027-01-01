@@ -29,6 +29,10 @@ tooltip.show();
 tooltip.querySelector('[slot=action]').addEventListener('click', () => {
   tooltip.close();
 });`;
+export const dialogSnippet = `action.addEventListener('click', () => {
+  tooltip.close();
+  dialog.showModal();
+});`;
 export const placeSnippet = `.above::part(impl) {
   position-area: top right;
   margin-block: 0 4px;
@@ -106,6 +110,9 @@ The anchor is the first element in the default slot, one element. The subhead, t
 - Opening doesn't move focus. The actions take focus after the anchor, and focus in them keeps a transient tooltip open.
 - Escape and `close()` with focus on an action put focus on the anchor. A press outside leaves focus where it put it.
 - When a `keydown` listener on an action closes the tooltip, the tooltip cancels that `keydown`, so the key doesn't also press the anchor or type in it. The next key acts at the anchor. So do the repeats of a key that is still held.
+- An action that opens a dialog calls `close()` on the tooltip first, so that the anchor has focus when the dialog opens and gets it back when the dialog closes. Otherwise the dialog returns focus to the action, which is in a closed tooltip by then, and focus is lost:
+
+<Source code={dialogSnippet} language="js" />
 
 ## Anchors and layout
 

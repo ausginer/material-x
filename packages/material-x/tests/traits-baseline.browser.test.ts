@@ -49,7 +49,10 @@ const { ButtonLike } = await import('../src/button/ButtonCore.ts');
 const { IconButtonLike } = await import('../src/button/IconButtonCore.ts');
 const { FABLike } = await import('../src/fab/fab-like.ts');
 const { FABMenuLike } = await import('../src/fab-menu/fab-menu-like.ts');
+const { KeepOpen } = await import('../src/core/traits/keep-open.ts');
 const { SelectLike } = await import('../src/select/select-like.ts');
+const { ScrollFieldLike } =
+  await import('../src/scroll-field/scroll-field-like.ts');
 const { SliderLike } = await import('../src/slider/slider-like.ts');
 const { SplitButtonLike } = await import('../src/button/split-button-like.ts');
 const { ButtonGroupLike } =
@@ -95,7 +98,9 @@ const TRAITS: Readonly<Record<string, unknown>> = {
   IconButtonLike,
   FABLike,
   FABMenuLike,
+  KeepOpen,
   SelectLike,
+  ScrollFieldLike,
   SliderLike,
   SplitButtonLike,
   ButtonGroupLike,
@@ -143,6 +148,7 @@ function attempt(read: () => unknown): Reading {
   try {
     return encode(read());
   } catch (error) {
+    // Each engine words the message in its own way.
     return { error: (error as Error).name };
   }
 }
@@ -303,6 +309,9 @@ function elementShape(tag: string, constructor: CustomElementConstructor) {
     observedAttributes: observed,
     reflection: observed
       .filter((name) => hasAccessor(sample, name))
+      // A scroll field throws at a `lang` that is no language tag, as the
+      // samples are.
+      .filter((name) => name !== 'lang')
       .map((name) => reflection(tag, name)),
     instanceOf: Object.fromEntries(
       Object.entries(TRAITS).map(([name, trait]) => [

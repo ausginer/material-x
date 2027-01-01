@@ -1,0 +1,240 @@
+Runs of 2026-12-30 at f113d3580, one engine at a time. Each run started while the container's anon memory was under 11 GB.
+Each mutation was reverted. Other sessions ran on the same machine. "Skipped" counts the rows that a filter or a condition
+leaves out. M0 to M11 are the implementer's, by what they do. M12 to M14 are the review's.
+
+# The three behavior files, unmutated
+chromium: 3 files, passed 293 failed 0 skipped 0
+firefox: 3 files, passed 280 failed 0 skipped 13
+webkit: 3 files, passed 275 failed 0 skipped 18
+
+# The mutations, on the rows whose names have 1230, RD-271 or RD-273
+
+## chromium
+chromium: 3 files, passed 17 failed 0 skipped 276
+- M0: the source at d186eee72
+chromium: 3 files, passed 12 failed 5 skipped 276
+  FAIL mx-bottom-sheet opening on a page that scrolls (repo:RD-273) should bring the control of an element without a box to the middle of the content’s view, and keep the page where it is (#1230)
+  FAIL mx-bottom-sheet opening on a page that scrolls (repo:RD-273) should bring the control of an element without a box in a tall element of the page to the middle of the content’s view (#1230)
+  FAIL mx-bottom-sheet opening on a page that scrolls (repo:RD-273) should show the heading above the first control when a sheet whose content was scrolled opens again (#1230)
+  FAIL mx-bottom-sheet opening on a page that scrolls (repo:RD-273) should bring a control that the lower edge of the content’s view cuts off to that edge (#1230)
+  FAIL mx-side-sheet modal opening on a page that scrolls (repo:RD-273) should bring the control of an element without a box to the middle of the content’s view, and keep the page where it is (#1230)
+- M0b: the source at 4ccf864ba
+chromium: 3 files, passed 9 failed 8 skipped 276
+  FAIL mx-bottom-sheet opening on a page that scrolls (repo:RD-273) should bring the control of an element without a box to the middle of the content’s view, and keep the page where it is (#1230)
+  FAIL mx-bottom-sheet opening on a page that scrolls (repo:RD-273) should keep the content where it is when the control is in view at the top of a taller element with an open shadow tree (#1230)
+  FAIL mx-bottom-sheet opening on a page that scrolls (repo:RD-273) should keep the content where it is when the control is in view at the top of a taller element with a closed shadow tree (#1230)
+  FAIL mx-bottom-sheet opening on a page that scrolls (repo:RD-273) should keep the content where it is when the control is in view at the top of an element that fits and reaches below the view (#1230)
+  FAIL mx-bottom-sheet opening on a page that scrolls (repo:RD-273) should bring the control of an element without a box in a tall element of the page to the middle of the content’s view (#1230)
+  FAIL mx-bottom-sheet opening on a page that scrolls (repo:RD-273) should show the heading above the first control when a sheet whose content was scrolled opens again (#1230)
+  FAIL mx-bottom-sheet opening on a page that scrolls (repo:RD-273) should bring a control that the lower edge of the content’s view cuts off to that edge (#1230)
+  FAIL mx-side-sheet modal opening on a page that scrolls (repo:RD-273) should bring the control of an element without a box to the middle of the content’s view, and keep the page where it is (#1230)
+- M1: the browser’s own focus() in both sheets
+chromium: 3 files, passed 17 failed 0 skipped 276
+- M2: preventScroll, and no scrollIntoView()
+chromium: 3 files, passed 12 failed 5 skipped 276
+  FAIL mx-bottom-sheet opening on a page that scrolls (repo:RD-273) should bring the control of an element without a box to the middle of the content’s view, and keep the page where it is (#1230)
+  FAIL mx-bottom-sheet opening on a page that scrolls (repo:RD-273) should bring the control of an element without a box in a tall element of the page to the middle of the content’s view (#1230)
+  FAIL mx-bottom-sheet opening on a page that scrolls (repo:RD-273) should show the heading above the first control when a sheet whose content was scrolled opens again (#1230)
+  FAIL mx-bottom-sheet opening on a page that scrolls (repo:RD-273) should bring a control that the lower edge of the content’s view cuts off to that edge (#1230)
+  FAIL mx-side-sheet modal opening on a page that scrolls (repo:RD-273) should bring the control of an element without a box to the middle of the content’s view, and keep the page where it is (#1230)
+- M3: mx-dialog focuses as the sheets do
+chromium: 3 files, passed 16 failed 1 skipped 276
+  FAIL mx-dialog initial focus (D12) should scroll a long text to its caret, as the browser does (repo:RD-273, #1230)
+- M4: the standard side sheet focuses as the modal one does
+chromium: 3 files, passed 17 failed 0 skipped 276
+- M5: scrollIntoView() on the slotted element alone, whatever its size and wherever the control is
+chromium: 3 files, passed 9 failed 8 skipped 276
+  FAIL mx-bottom-sheet opening on a page that scrolls (repo:RD-273) should bring the control of an element without a box to the middle of the content’s view, and keep the page where it is (#1230)
+  FAIL mx-bottom-sheet opening on a page that scrolls (repo:RD-273) should keep the content where it is when the control is in view at the top of a taller element with an open shadow tree (#1230)
+  FAIL mx-bottom-sheet opening on a page that scrolls (repo:RD-273) should keep the content where it is when the control is in view at the top of a taller element with a closed shadow tree (#1230)
+  FAIL mx-bottom-sheet opening on a page that scrolls (repo:RD-273) should keep the content where it is when the control is in view at the top of an element that fits and reaches below the view (#1230)
+  FAIL mx-bottom-sheet opening on a page that scrolls (repo:RD-273) should bring the control of an element without a box in a tall element of the page to the middle of the content’s view (#1230)
+  FAIL mx-bottom-sheet opening on a page that scrolls (repo:RD-273) should show the heading above the first control when a sheet whose content was scrolled opens again (#1230)
+  FAIL mx-bottom-sheet opening on a page that scrolls (repo:RD-273) should bring a control that the lower edge of the content’s view cuts off to that edge (#1230)
+  FAIL mx-side-sheet modal opening on a page that scrolls (repo:RD-273) should bring the control of an element without a box to the middle of the content’s view, and keep the page where it is (#1230)
+- M6: the least scroll to the control alone
+chromium: 3 files, passed 13 failed 4 skipped 276
+  FAIL mx-bottom-sheet opening on a page that scrolls (repo:RD-273) should bring the control of an element without a box to the middle of the content’s view, and keep the page where it is (#1230)
+  FAIL mx-bottom-sheet opening on a page that scrolls (repo:RD-273) should bring the control of an element without a box in a tall element of the page to the middle of the content’s view (#1230)
+  FAIL mx-bottom-sheet opening on a page that scrolls (repo:RD-273) should show the heading above the first control when a sheet whose content was scrolled opens again (#1230)
+  FAIL mx-side-sheet modal opening on a page that scrolls (repo:RD-273) should bring the control of an element without a box to the middle of the content’s view, and keep the page where it is (#1230)
+- M7: a scroll to the slotted element when it fits, also when the control is in view
+chromium: 3 files, passed 14 failed 3 skipped 276
+  FAIL mx-bottom-sheet opening on a page that scrolls (repo:RD-273) should keep the content where it is when the control is in view at the top of an element that fits and reaches below the view (#1230)
+  FAIL mx-bottom-sheet opening on a page that scrolls (repo:RD-273) should show the heading above the first control when a sheet whose content was scrolled opens again (#1230)
+  FAIL mx-bottom-sheet opening on a page that scrolls (repo:RD-273) should bring a control that the lower edge of the content’s view cuts off to that edge (#1230)
+- M8: a scroll also to a control taller than the view that is partly in it
+chromium: 3 files, passed 16 failed 1 skipped 276
+  FAIL mx-bottom-sheet opening on a page that scrolls (repo:RD-273) should keep the content where it is when the control is in view at the top of a taller element with a closed shadow tree (#1230)
+- M9: no scroll below the first open shadow tree
+chromium: 3 files, passed 16 failed 1 skipped 276
+  FAIL mx-bottom-sheet opening on a page that scrolls (repo:RD-273) should bring the control of an element without a box in a tall element of the page to the middle of the content’s view (#1230)
+- M10: a control that the edge cuts off goes to the middle
+chromium: 3 files, passed 15 failed 2 skipped 276
+  FAIL mx-bottom-sheet opening on a page that scrolls (repo:RD-273) should keep the content where it is when the control is in view at the top of a taller element with a closed shadow tree (#1230)
+  FAIL mx-bottom-sheet opening on a page that scrolls (repo:RD-273) should bring a control that the lower edge of the content’s view cuts off to that edge (#1230)
+- M11: the middle without asking whether the content had to move
+chromium: 3 files, passed 16 failed 1 skipped 276
+  FAIL mx-bottom-sheet opening on a page that scrolls (repo:RD-273) should keep the content where it is when only the element’s own scroller hides the control (#1230)
+- M12 (the review’s): a control taller than the view goes to the middle too when it is out of view
+chromium: 3 files, passed 17 failed 0 skipped 276
+- M13 (the review’s): only a control below the view counts as out of view
+chromium: 3 files, passed 16 failed 1 skipped 276
+  FAIL mx-bottom-sheet opening on a page that scrolls (repo:RD-273) should show the heading above the first control when a sheet whose content was scrolled opens again (#1230)
+- M14 (the review’s): only a control above the view counts as out of view
+chromium: 3 files, passed 14 failed 3 skipped 276
+  FAIL mx-bottom-sheet opening on a page that scrolls (repo:RD-273) should bring the control of an element without a box to the middle of the content’s view, and keep the page where it is (#1230)
+  FAIL mx-bottom-sheet opening on a page that scrolls (repo:RD-273) should bring the control of an element without a box in a tall element of the page to the middle of the content’s view (#1230)
+  FAIL mx-side-sheet modal opening on a page that scrolls (repo:RD-273) should bring the control of an element without a box to the middle of the content’s view, and keep the page where it is (#1230)
+
+## firefox
+firefox: 3 files, passed 17 failed 0 skipped 276
+- M0: the source at d186eee72
+firefox: 3 files, passed 12 failed 5 skipped 276
+  FAIL mx-bottom-sheet opening on a page that scrolls (repo:RD-273) should bring the control of an element without a box to the middle of the content’s view, and keep the page where it is (#1230)
+  FAIL mx-bottom-sheet opening on a page that scrolls (repo:RD-273) should bring the control of an element without a box in a tall element of the page to the middle of the content’s view (#1230)
+  FAIL mx-bottom-sheet opening on a page that scrolls (repo:RD-273) should show the heading above the first control when a sheet whose content was scrolled opens again (#1230)
+  FAIL mx-bottom-sheet opening on a page that scrolls (repo:RD-273) should bring a control that the lower edge of the content’s view cuts off to that edge (#1230)
+  FAIL mx-side-sheet modal opening on a page that scrolls (repo:RD-273) should bring the control of an element without a box to the middle of the content’s view, and keep the page where it is (#1230)
+- M0b: the source at 4ccf864ba
+firefox: 3 files, passed 9 failed 8 skipped 276
+  FAIL mx-bottom-sheet opening on a page that scrolls (repo:RD-273) should bring the control of an element without a box to the middle of the content’s view, and keep the page where it is (#1230)
+  FAIL mx-bottom-sheet opening on a page that scrolls (repo:RD-273) should keep the content where it is when the control is in view at the top of a taller element with an open shadow tree (#1230)
+  FAIL mx-bottom-sheet opening on a page that scrolls (repo:RD-273) should keep the content where it is when the control is in view at the top of a taller element with a closed shadow tree (#1230)
+  FAIL mx-bottom-sheet opening on a page that scrolls (repo:RD-273) should keep the content where it is when the control is in view at the top of an element that fits and reaches below the view (#1230)
+  FAIL mx-bottom-sheet opening on a page that scrolls (repo:RD-273) should bring the control of an element without a box in a tall element of the page to the middle of the content’s view (#1230)
+  FAIL mx-bottom-sheet opening on a page that scrolls (repo:RD-273) should show the heading above the first control when a sheet whose content was scrolled opens again (#1230)
+  FAIL mx-bottom-sheet opening on a page that scrolls (repo:RD-273) should bring a control that the lower edge of the content’s view cuts off to that edge (#1230)
+  FAIL mx-side-sheet modal opening on a page that scrolls (repo:RD-273) should bring the control of an element without a box to the middle of the content’s view, and keep the page where it is (#1230)
+- M1: the browser’s own focus() in both sheets
+firefox: 3 files, passed 16 failed 1 skipped 276
+  FAIL mx-bottom-sheet opening on a page that scrolls (repo:RD-273) should bring a control that the lower edge of the content’s view cuts off to that edge (#1230)
+- M2: preventScroll, and no scrollIntoView()
+firefox: 3 files, passed 12 failed 5 skipped 276
+  FAIL mx-bottom-sheet opening on a page that scrolls (repo:RD-273) should bring the control of an element without a box to the middle of the content’s view, and keep the page where it is (#1230)
+  FAIL mx-bottom-sheet opening on a page that scrolls (repo:RD-273) should bring the control of an element without a box in a tall element of the page to the middle of the content’s view (#1230)
+  FAIL mx-bottom-sheet opening on a page that scrolls (repo:RD-273) should show the heading above the first control when a sheet whose content was scrolled opens again (#1230)
+  FAIL mx-bottom-sheet opening on a page that scrolls (repo:RD-273) should bring a control that the lower edge of the content’s view cuts off to that edge (#1230)
+  FAIL mx-side-sheet modal opening on a page that scrolls (repo:RD-273) should bring the control of an element without a box to the middle of the content’s view, and keep the page where it is (#1230)
+- M3: mx-dialog focuses as the sheets do
+firefox: 3 files, passed 16 failed 1 skipped 276
+  FAIL mx-dialog initial focus (D12) should scroll a long text to its caret, as the browser does (repo:RD-273, #1230)
+- M4: the standard side sheet focuses as the modal one does
+firefox: 3 files, passed 16 failed 1 skipped 276
+  FAIL mx-side-sheet scroll position at an opening (repo:RD-271) should bring an action with autofocus below the window’s edge into view
+- M5: scrollIntoView() on the slotted element alone, whatever its size and wherever the control is
+firefox: 3 files, passed 9 failed 8 skipped 276
+  FAIL mx-bottom-sheet opening on a page that scrolls (repo:RD-273) should bring the control of an element without a box to the middle of the content’s view, and keep the page where it is (#1230)
+  FAIL mx-bottom-sheet opening on a page that scrolls (repo:RD-273) should keep the content where it is when the control is in view at the top of a taller element with an open shadow tree (#1230)
+  FAIL mx-bottom-sheet opening on a page that scrolls (repo:RD-273) should keep the content where it is when the control is in view at the top of a taller element with a closed shadow tree (#1230)
+  FAIL mx-bottom-sheet opening on a page that scrolls (repo:RD-273) should keep the content where it is when the control is in view at the top of an element that fits and reaches below the view (#1230)
+  FAIL mx-bottom-sheet opening on a page that scrolls (repo:RD-273) should bring the control of an element without a box in a tall element of the page to the middle of the content’s view (#1230)
+  FAIL mx-bottom-sheet opening on a page that scrolls (repo:RD-273) should show the heading above the first control when a sheet whose content was scrolled opens again (#1230)
+  FAIL mx-bottom-sheet opening on a page that scrolls (repo:RD-273) should bring a control that the lower edge of the content’s view cuts off to that edge (#1230)
+  FAIL mx-side-sheet modal opening on a page that scrolls (repo:RD-273) should bring the control of an element without a box to the middle of the content’s view, and keep the page where it is (#1230)
+- M6: the least scroll to the control alone
+firefox: 3 files, passed 13 failed 4 skipped 276
+  FAIL mx-bottom-sheet opening on a page that scrolls (repo:RD-273) should bring the control of an element without a box to the middle of the content’s view, and keep the page where it is (#1230)
+  FAIL mx-bottom-sheet opening on a page that scrolls (repo:RD-273) should bring the control of an element without a box in a tall element of the page to the middle of the content’s view (#1230)
+  FAIL mx-bottom-sheet opening on a page that scrolls (repo:RD-273) should show the heading above the first control when a sheet whose content was scrolled opens again (#1230)
+  FAIL mx-side-sheet modal opening on a page that scrolls (repo:RD-273) should bring the control of an element without a box to the middle of the content’s view, and keep the page where it is (#1230)
+- M7: a scroll to the slotted element when it fits, also when the control is in view
+firefox: 3 files, passed 14 failed 3 skipped 276
+  FAIL mx-bottom-sheet opening on a page that scrolls (repo:RD-273) should keep the content where it is when the control is in view at the top of an element that fits and reaches below the view (#1230)
+  FAIL mx-bottom-sheet opening on a page that scrolls (repo:RD-273) should show the heading above the first control when a sheet whose content was scrolled opens again (#1230)
+  FAIL mx-bottom-sheet opening on a page that scrolls (repo:RD-273) should bring a control that the lower edge of the content’s view cuts off to that edge (#1230)
+- M8: a scroll also to a control taller than the view that is partly in it
+firefox: 3 files, passed 16 failed 1 skipped 276
+  FAIL mx-bottom-sheet opening on a page that scrolls (repo:RD-273) should keep the content where it is when the control is in view at the top of a taller element with a closed shadow tree (#1230)
+- M9: no scroll below the first open shadow tree
+firefox: 3 files, passed 16 failed 1 skipped 276
+  FAIL mx-bottom-sheet opening on a page that scrolls (repo:RD-273) should bring the control of an element without a box in a tall element of the page to the middle of the content’s view (#1230)
+- M10: a control that the edge cuts off goes to the middle
+firefox: 3 files, passed 15 failed 2 skipped 276
+  FAIL mx-bottom-sheet opening on a page that scrolls (repo:RD-273) should keep the content where it is when the control is in view at the top of a taller element with a closed shadow tree (#1230)
+  FAIL mx-bottom-sheet opening on a page that scrolls (repo:RD-273) should bring a control that the lower edge of the content’s view cuts off to that edge (#1230)
+- M11: the middle without asking whether the content had to move
+firefox: 3 files, passed 17 failed 0 skipped 276
+- M12 (the review’s): a control taller than the view goes to the middle too when it is out of view
+firefox: 3 files, passed 17 failed 0 skipped 276
+- M13 (the review’s): only a control below the view counts as out of view
+firefox: 3 files, passed 16 failed 1 skipped 276
+  FAIL mx-bottom-sheet opening on a page that scrolls (repo:RD-273) should show the heading above the first control when a sheet whose content was scrolled opens again (#1230)
+- M14 (the review’s): only a control above the view counts as out of view
+firefox: 3 files, passed 14 failed 3 skipped 276
+  FAIL mx-bottom-sheet opening on a page that scrolls (repo:RD-273) should bring the control of an element without a box to the middle of the content’s view, and keep the page where it is (#1230)
+  FAIL mx-bottom-sheet opening on a page that scrolls (repo:RD-273) should bring the control of an element without a box in a tall element of the page to the middle of the content’s view (#1230)
+  FAIL mx-side-sheet modal opening on a page that scrolls (repo:RD-273) should bring the control of an element without a box to the middle of the content’s view, and keep the page where it is (#1230)
+
+## webkit
+webkit: 3 files, passed 17 failed 0 skipped 276
+- M0: the source at d186eee72
+webkit: 3 files, passed 12 failed 5 skipped 276
+  FAIL mx-bottom-sheet opening on a page that scrolls (repo:RD-273) should bring the control of an element without a box to the middle of the content’s view, and keep the page where it is (#1230)
+  FAIL mx-bottom-sheet opening on a page that scrolls (repo:RD-273) should bring the control of an element without a box in a tall element of the page to the middle of the content’s view (#1230)
+  FAIL mx-bottom-sheet opening on a page that scrolls (repo:RD-273) should show the heading above the first control when a sheet whose content was scrolled opens again (#1230)
+  FAIL mx-bottom-sheet opening on a page that scrolls (repo:RD-273) should bring a control that the lower edge of the content’s view cuts off to that edge (#1230)
+  FAIL mx-side-sheet modal opening on a page that scrolls (repo:RD-273) should bring the control of an element without a box to the middle of the content’s view, and keep the page where it is (#1230)
+- M0b: the source at 4ccf864ba
+webkit: 3 files, passed 9 failed 8 skipped 276
+  FAIL mx-bottom-sheet opening on a page that scrolls (repo:RD-273) should bring the control of an element without a box to the middle of the content’s view, and keep the page where it is (#1230)
+  FAIL mx-bottom-sheet opening on a page that scrolls (repo:RD-273) should keep the content where it is when the control is in view at the top of a taller element with an open shadow tree (#1230)
+  FAIL mx-bottom-sheet opening on a page that scrolls (repo:RD-273) should keep the content where it is when the control is in view at the top of a taller element with a closed shadow tree (#1230)
+  FAIL mx-bottom-sheet opening on a page that scrolls (repo:RD-273) should keep the content where it is when the control is in view at the top of an element that fits and reaches below the view (#1230)
+  FAIL mx-bottom-sheet opening on a page that scrolls (repo:RD-273) should bring the control of an element without a box in a tall element of the page to the middle of the content’s view (#1230)
+  FAIL mx-bottom-sheet opening on a page that scrolls (repo:RD-273) should show the heading above the first control when a sheet whose content was scrolled opens again (#1230)
+  FAIL mx-bottom-sheet opening on a page that scrolls (repo:RD-273) should bring a control that the lower edge of the content’s view cuts off to that edge (#1230)
+  FAIL mx-side-sheet modal opening on a page that scrolls (repo:RD-273) should bring the control of an element without a box to the middle of the content’s view, and keep the page where it is (#1230)
+- M1: the browser’s own focus() in both sheets
+webkit: 3 files, passed 14 failed 3 skipped 276
+  FAIL mx-bottom-sheet opening on a page that scrolls (repo:RD-273) should keep the page where it is when a field with a selection gets the focus in a modal sheet (#1230)
+  FAIL mx-bottom-sheet opening on a page that scrolls (repo:RD-273) should keep the page where it is when a field with a selection gets the focus in a standard sheet (#1230)
+  FAIL mx-side-sheet modal opening on a page that scrolls (repo:RD-273) should keep the page where it is when a field with a selection gets the focus (#1230)
+- M2: preventScroll, and no scrollIntoView()
+webkit: 3 files, passed 17 failed 0 skipped 276
+- M3: mx-dialog focuses as the sheets do
+webkit: 3 files, passed 16 failed 1 skipped 276
+  FAIL mx-dialog initial focus (D12) should scroll a long text to its caret, as the browser does (repo:RD-273, #1230)
+- M4: the standard side sheet focuses as the modal one does
+webkit: 3 files, passed 17 failed 0 skipped 276
+- M5: scrollIntoView() on the slotted element alone, whatever its size and wherever the control is
+webkit: 3 files, passed 11 failed 6 skipped 276
+  FAIL mx-bottom-sheet opening on a page that scrolls (repo:RD-273) should keep the content where it is when the control is in view at the top of a taller element with an open shadow tree (#1230)
+  FAIL mx-bottom-sheet opening on a page that scrolls (repo:RD-273) should keep the content where it is when the control is in view at the top of a taller element with a closed shadow tree (#1230)
+  FAIL mx-bottom-sheet opening on a page that scrolls (repo:RD-273) should keep the content where it is when the control is in view at the top of an element that fits and reaches below the view (#1230)
+  FAIL mx-bottom-sheet opening on a page that scrolls (repo:RD-273) should bring the control of an element without a box in a tall element of the page to the middle of the content’s view (#1230)
+  FAIL mx-bottom-sheet opening on a page that scrolls (repo:RD-273) should show the heading above the first control when a sheet whose content was scrolled opens again (#1230)
+  FAIL mx-bottom-sheet opening on a page that scrolls (repo:RD-273) should bring a control that the lower edge of the content’s view cuts off to that edge (#1230)
+- M6: the least scroll to the control alone
+webkit: 3 files, passed 13 failed 4 skipped 276
+  FAIL mx-bottom-sheet opening on a page that scrolls (repo:RD-273) should bring the control of an element without a box to the middle of the content’s view, and keep the page where it is (#1230)
+  FAIL mx-bottom-sheet opening on a page that scrolls (repo:RD-273) should bring the control of an element without a box in a tall element of the page to the middle of the content’s view (#1230)
+  FAIL mx-bottom-sheet opening on a page that scrolls (repo:RD-273) should show the heading above the first control when a sheet whose content was scrolled opens again (#1230)
+  FAIL mx-side-sheet modal opening on a page that scrolls (repo:RD-273) should bring the control of an element without a box to the middle of the content’s view, and keep the page where it is (#1230)
+- M7: a scroll to the slotted element when it fits, also when the control is in view
+webkit: 3 files, passed 14 failed 3 skipped 276
+  FAIL mx-bottom-sheet opening on a page that scrolls (repo:RD-273) should keep the content where it is when the control is in view at the top of an element that fits and reaches below the view (#1230)
+  FAIL mx-bottom-sheet opening on a page that scrolls (repo:RD-273) should show the heading above the first control when a sheet whose content was scrolled opens again (#1230)
+  FAIL mx-bottom-sheet opening on a page that scrolls (repo:RD-273) should bring a control that the lower edge of the content’s view cuts off to that edge (#1230)
+- M8: a scroll also to a control taller than the view that is partly in it
+webkit: 3 files, passed 16 failed 1 skipped 276
+  FAIL mx-bottom-sheet opening on a page that scrolls (repo:RD-273) should keep the content where it is when the control is in view at the top of a taller element with a closed shadow tree (#1230)
+- M9: no scroll below the first open shadow tree
+webkit: 3 files, passed 17 failed 0 skipped 276
+- M10: a control that the edge cuts off goes to the middle
+webkit: 3 files, passed 15 failed 2 skipped 276
+  FAIL mx-bottom-sheet opening on a page that scrolls (repo:RD-273) should keep the content where it is when the control is in view at the top of a taller element with a closed shadow tree (#1230)
+  FAIL mx-bottom-sheet opening on a page that scrolls (repo:RD-273) should bring a control that the lower edge of the content’s view cuts off to that edge (#1230)
+- M11: the middle without asking whether the content had to move
+webkit: 3 files, passed 16 failed 1 skipped 276
+  FAIL mx-bottom-sheet opening on a page that scrolls (repo:RD-273) should keep the content where it is when only the element’s own scroller hides the control (#1230)
+- M12 (the review’s): a control taller than the view goes to the middle too when it is out of view
+webkit: 3 files, passed 17 failed 0 skipped 276
+- M13 (the review’s): only a control below the view counts as out of view
+webkit: 3 files, passed 16 failed 1 skipped 276
+  FAIL mx-bottom-sheet opening on a page that scrolls (repo:RD-273) should show the heading above the first control when a sheet whose content was scrolled opens again (#1230)
+- M14 (the review’s): only a control above the view counts as out of view
+webkit: 3 files, passed 14 failed 3 skipped 276
+  FAIL mx-bottom-sheet opening on a page that scrolls (repo:RD-273) should bring the control of an element without a box to the middle of the content’s view, and keep the page where it is (#1230)
+  FAIL mx-bottom-sheet opening on a page that scrolls (repo:RD-273) should bring the control of an element without a box in a tall element of the page to the middle of the content’s view (#1230)
+  FAIL mx-side-sheet modal opening on a page that scrolls (repo:RD-273) should bring the control of an element without a box to the middle of the content’s view, and keep the page where it is (#1230)

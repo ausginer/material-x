@@ -1,0 +1,27 @@
+# The traits row at d35ee386f, 2026-12-30, one engine at a time, from packages/material-x:
+# MX_TEST_ENGINES=<engine> aube exec just test --reporter=verbose tests/traits-baseline.browser.test.ts
+# The row: should keep the runtime shape of every element
+
+chromium: 1 passed (1), exit 0
+firefox:  1 passed (1), exit 0
+webkit:   1 passed (1), exit 0
+
+# Mutation, in Chromium, with CI=1: the line "KeepOpen": false taken out of mx-scroll-field's entry
+# in tests/__snapshots__/traits-baseline.json. The file was put back after the run.
+
+chromium: 1 failed (1), exit 1
+
+@@ -7669,10 +7669,11 @@
+        "FABLike": false,
+        "FABMenuLike": false,
++       "KeepOpen": false,
+        "SelectLike": false,
+        "ScrollFieldLike": true,
+
+# The snapshot of d35ee386f against its two parents, read entry by entry with a script:
+
+62552e821 (main), 65 elements -> d35ee386f, 66 elements:
+  mx-scroll-field's entry is new; "ScrollFieldLike": false is new in each of the 65 others; nothing else.
+5a0db52e0 (the unit), 66 elements -> d35ee386f, 66 elements:
+  "KeepOpen": false is new in 64 elements; mx-menu-item and mx-fab-menu-item have the trait and the
+  keepopen attribute; nothing else.

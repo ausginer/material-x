@@ -1,0 +1,69 @@
+// The button's elevation, size and corners in the frames after the release of a
+// press that opens the FAB menu, closed or closing. Nothing reads a style before
+// the FAB menu's own click listener has run.
+// It ran as a file of packages/material-x/tests/fab-menu/, at f27467c38.
+import { it } from 'vitest';
+import { commands, userEvent } from 'vitest/browser';
+import { nextFrame } from '../browser.ts';
+import { hoverAway } from '../tooltip/tooltip.fixtures.ts';
+import { CORNER, markup, open, partsOf, settle } from './fab-menu.fixtures.ts';
+
+const sleep = async (ms: number) => await new Promise((resolve) => { setTimeout(resolve, ms); });
+
+const CASES = [
+  ...[0, 100, 300, 600, 900].flatMap((ms) => [1, 2, 3].map((n) => ['closed, mouse', ms, n] as const)),
+  ...[600].flatMap((ms) => [1, 2, 3].map((n) => ['closed, Space', ms, n] as const)),
+  ...[170, 200, 230, 260, 300].flatMap((ms) => [1, 2, 3].map((n) => ['closing, mouse', ms, n] as const)),
+];
+
+it.each(CASES)('%s, held %s ms, %s', async (what, ms, n) => {
+  await hoverAway();
+  document.body.innerHTML = markup(`size="large" style="${CORNER}"`);
+  await nextFrame();
+  const parts = partsOf(document.querySelector('mx-fab-menu')!);
+  const { menu, fab, layer, list } = parts as typeof parts & { list?: HTMLElement };
+  const { right, top } = menu.getBoundingClientRect();
+  if (what === 'closing, mouse') await open(parts);
+  await commands.pointerMove(right - 20, top + 20, 1);
+  await sleep(50);
+  await settle(parts);
+  await sleep(100);
+  const frames: string[] = [];
+  let shown: boolean | null = null;
+  let start = NaN;
+  let motion = '';
+  const runs: string[] = [];
+  const read = () => {
+    const style = getComputedStyle(fab);
+    return [Number(style.getPropertyValue('--_level')).toFixed(2), fab.getBoundingClientRect().width.toFixed(0), parseFloat(style.borderTopLeftRadius).toFixed(0)].join('/');
+  };
+  const listen = () => {
+    addEventListener('click', () => { shown = layer.matches(':popover-open'); }, { capture: true, once: true });
+    addEventListener('click', () => {
+      start = Number(getComputedStyle(fab).getPropertyValue('--_level'));
+      const all = fab.getAnimations() as CSSTransition[];
+      const level = all.find((a) => a.transitionProperty === '--_level');
+      motion = level ? `${level.effect!.getComputedTiming().duration} ms` : 'none';
+      fab.addEventListener('transitionrun', ({ propertyName }) => { runs.push(propertyName); });
+      void (async () => { for (let i = 0; i < 45; i++) { await nextFrame(); frames.push(read()); } })();
+    }, { once: true });
+  };
+  if (what === 'closed, Space') {
+    fab.focus();
+    listen();
+    await userEvent.keyboard('{ >}');
+    await sleep(ms);
+    await userEvent.keyboard('{/ }');
+  } else {
+    if (what === 'closing, mouse') fab.click();
+    listen();
+    await commands.pointerPress(right - 20, top + 20);
+    await sleep(ms);
+    await commands.pointerRelease();
+  }
+  await sleep(900);
+  const levels = frames.map((f) => Number(f.split('/')[0]));
+  const between = levels.filter((l) => l > 6.05 && l < 7.95).length;
+  console.log(`PROBE ${what} | held ${ms} | #${n} | layer shown before ${shown} | level in the click ${start} | its transition ${motion} | transitionrun of the level ${runs.filter((r) => r === '--_level').length} | drawn frames between 6 and 8: ${between} | ${frames.slice(0, 12).join(' ')} | end ${read()}`);
+  await hoverAway();
+});

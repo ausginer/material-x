@@ -1,0 +1,1258 @@
+Readings of 2026-12-29 at 4ccf864ba (the head), with the four source files of 2fff6f9a6 (the base), and in Chromium with
+those of 31c3ea436 (the head of the feature proof). Each case of a probe "fails" with its reading. One engine at a time.
+Window 1000px by 600px. "in A..B" is the view of the sheet's content, "content" its scroll position.
+The snippet runs in its element at the base too. "title" is a heading of 100px before the slotted element.
+
+# probes/recheck-scroll, head, chromium
+mx-bottom-sheet | a title, then a tall element with its button at its top
+    show: page 0,0, focus true on button IN VIEW (300..321 in 300..600), content 100, title OUT OF VIEW
+    showModal: page 0,0, focus true on button IN VIEW (300..321 in 300..600), content 100, title OUT OF VIEW
+mx-side-sheet | a title, then a tall element with its button at its top
+    showModal: page 0,0, focus true on button IN VIEW (0..21 in 0..600), content 124, title OUT OF VIEW
+mx-bottom-sheet | a title, then a tall element with its mx-button at its top
+    show: page 0,0, focus true on button IN VIEW (300..340 in 300..600), content 100, title OUT OF VIEW
+    showModal: page 0,0, focus true on button IN VIEW (300..340 in 300..600), content 100, title OUT OF VIEW
+mx-side-sheet | a title, then a tall element with its mx-button at its top
+    showModal: page 0,0, focus true on button IN VIEW (0..40 in 0..600), content 124, title OUT OF VIEW
+mx-bottom-sheet | a title, then a tall element with its input at its top
+    show: page 0,0, focus true on input IN VIEW (300..321 in 300..600), content 100, title OUT OF VIEW
+    showModal: page 0,0, focus true on input IN VIEW (300..321 in 300..600), content 100, title OUT OF VIEW
+mx-side-sheet | a title, then a tall element with its input at its top
+    showModal: page 0,0, focus true on input IN VIEW (0..21 in 0..600), content 124, title OUT OF VIEW
+mx-bottom-sheet | a title, then a tall element with its mx-text-field at its top
+    show: page 0,0, focus true on input IN VIEW (316..340 in 300..600), content 100, title OUT OF VIEW
+    showModal: page 0,0, focus true on input IN VIEW (316..340 in 300..600), content 100, title OUT OF VIEW
+mx-side-sheet | a title, then a tall element with its mx-text-field at its top
+    showModal: page 0,0, focus true on input IN VIEW (16..40 in 0..600), content 124, title OUT OF VIEW
+mx-bottom-sheet | a title, then a tall element with a closed tree, its button at its top
+    show: page 0,0, focus true on button IN VIEW (300..321 in 300..600), content 100, title OUT OF VIEW
+    showModal: page 0,0, focus true on button IN VIEW (300..321 in 300..600), content 100, title OUT OF VIEW
+mx-side-sheet | a title, then a tall element with a closed tree, its button at its top
+    showModal: page 0,0, focus true on button IN VIEW (0..21 in 0..600), content 124, title OUT OF VIEW
+mx-bottom-sheet | a title, then a text that takes focus, 1200px
+    show: page 0,0, focus true on div PARTLY (300..1500 in 300..600), content 100, title OUT OF VIEW
+    showModal: page 0,0, focus true on div PARTLY (300..1500 in 300..600), content 100, title OUT OF VIEW
+mx-side-sheet | a title, then a text that takes focus, 1200px
+    showModal: page 0,0, focus true on div PARTLY (0..1200 in 0..600), content 124, title OUT OF VIEW
+mx-bottom-sheet | a title, then a <button> in view
+    show: page 0,0, focus true on button IN VIEW (400..421 in 300..600), content 0, title IN VIEW
+    showModal: page 0,0, focus true on button IN VIEW (400..421 in 300..600), content 0, title IN VIEW
+mx-side-sheet | a title, then a <button> in view
+    showModal: page 0,0, focus true on button IN VIEW (124..145 in 0..600), content 0, title IN VIEW
+mx-bottom-sheet | a title, then an mx-button in view
+    show: page 0,0, focus true on button IN VIEW (400..440 in 300..600), content 0, title IN VIEW
+    showModal: page 0,0, focus true on button IN VIEW (400..440 in 300..600), content 0, title IN VIEW
+mx-side-sheet | a title, then an mx-button in view
+    showModal: page 0,0, focus true on button IN VIEW (124..164 in 0..600), content 0, title IN VIEW
+mx-bottom-sheet | tall open tree, its button at 900px
+    show: page 0,0, focus true on button IN VIEW (579..600 in 300..600), content 621
+    showModal: page 0,0, focus true on button IN VIEW (579..600 in 300..600), content 621
+mx-side-sheet | tall open tree, its button at 900px
+    showModal: page 0,0, focus true on button IN VIEW (579..600 in 0..600), content 345
+mx-bottom-sheet | tall open tree, its mx-button at 900px
+    show: page 0,0, focus true on button IN VIEW (560..600 in 300..600), content 640
+    showModal: page 0,0, focus true on button IN VIEW (560..600 in 300..600), content 640
+mx-side-sheet | tall open tree, its mx-button at 900px
+    showModal: page 0,0, focus true on button IN VIEW (560..600 in 0..600), content 364
+mx-bottom-sheet | tall open tree, its input at 900px
+    show: page 0,0, focus true on input IN VIEW (579..600 in 300..600), content 621
+    showModal: page 0,0, focus true on input IN VIEW (579..600 in 300..600), content 621
+mx-side-sheet | tall open tree, its input at 900px
+    showModal: page 0,0, focus true on input IN VIEW (579..600 in 0..600), content 345
+mx-bottom-sheet | tall open tree, its mx-text-field at 900px
+    show: page 0,0, focus true on input IN VIEW (560..584 in 300..600), content 656
+    showModal: page 0,0, focus true on input IN VIEW (560..584 in 300..600), content 656
+mx-side-sheet | tall open tree, its mx-text-field at 900px
+    showModal: page 0,0, focus true on input IN VIEW (560..584 in 0..600), content 380
+mx-bottom-sheet | the snippet, tall, its button at 900px
+    show: page 0,0, focus true on button IN VIEW (579..600 in 300..600), content 621
+    showModal: page 0,0, focus true on button IN VIEW (579..600 in 300..600), content 621
+mx-side-sheet | the snippet, tall, its button at 900px
+    showModal: page 0,0, focus true on button IN VIEW (579..600 in 0..600), content 345
+mx-bottom-sheet | the snippet, tall, its mx-button at 900px
+    show: page 0,0, focus true on button OUT OF VIEW (1200..1240 in 300..600), content 0
+    showModal: page 0,0, focus true on button OUT OF VIEW (1200..1240 in 300..600), content 0
+mx-side-sheet | the snippet, tall, its mx-button at 900px
+    showModal: page 0,0, focus true on button OUT OF VIEW (900..940 in 0..600), content 24
+mx-bottom-sheet | the snippet, tall, its input at 900px
+    show: page 0,0, focus true on input IN VIEW (579..600 in 300..600), content 621
+    showModal: page 0,0, focus true on input IN VIEW (579..600 in 300..600), content 621
+mx-side-sheet | the snippet, tall, its input at 900px
+    showModal: page 0,0, focus true on input IN VIEW (579..600 in 0..600), content 345
+mx-bottom-sheet | the snippet, tall, its mx-text-field at 900px
+    show: page 0,0, focus true on input IN VIEW (560..584 in 300..600), content 656
+    showModal: page 0,0, focus true on input IN VIEW (560..584 in 300..600), content 656
+mx-side-sheet | the snippet, tall, its mx-text-field at 900px
+    showModal: page 0,0, focus true on input IN VIEW (560..584 in 0..600), content 380
+mx-bottom-sheet | the snippet, no box, its button, far below
+    show: page 0,0, focus true on button IN VIEW (579..600 in 300..600), content 921
+    showModal: page 0,0, focus true on button IN VIEW (579..600 in 300..600), content 921
+mx-side-sheet | the snippet, no box, its button, far below
+    showModal: page 0,0, focus true on button IN VIEW (579..600 in 0..600), content 645
+mx-bottom-sheet | the snippet, no box, its mx-button, far below
+    show: page 0,0, focus true on button OUT OF VIEW (1500..1540 in 300..600), content 0
+    showModal: page 0,0, focus true on button OUT OF VIEW (1500..1540 in 300..600), content 0
+mx-side-sheet | the snippet, no box, its mx-button, far below
+    showModal: page 0,0, focus true on button OUT OF VIEW (1224..1264 in 0..600), content 0
+mx-bottom-sheet | the snippet, no box, its input, far below
+    show: page 0,0, focus true on input IN VIEW (579..600 in 300..600), content 921
+    showModal: page 0,0, focus true on input IN VIEW (579..600 in 300..600), content 921
+mx-side-sheet | the snippet, no box, its input, far below
+    showModal: page 0,0, focus true on input IN VIEW (579..600 in 0..600), content 645
+mx-bottom-sheet | the snippet, no box, its mx-text-field, far below
+    show: page 0,0, focus true on input IN VIEW (560..584 in 300..600), content 956
+    showModal: page 0,0, focus true on input IN VIEW (560..584 in 300..600), content 956
+mx-side-sheet | the snippet, no box, its mx-text-field, far below
+    showModal: page 0,0, focus true on input IN VIEW (560..584 in 0..600), content 680
+mx-bottom-sheet | deep mx-filter-chip
+    show: page 0,0, focus true on button IN VIEW (568..600 in 300..600), content 932
+    showModal: page 0,0, focus true on button IN VIEW (568..600 in 300..600), content 932
+mx-side-sheet | deep mx-filter-chip
+    showModal: page 0,0, focus true on button IN VIEW (568..600 in 0..600), content 656
+mx-bottom-sheet | deep mx-suggestion-chip
+    show: page 0,0, focus true on button IN VIEW (568..600 in 300..600), content 932
+    showModal: page 0,0, focus true on button IN VIEW (568..600 in 300..600), content 932
+mx-side-sheet | deep mx-suggestion-chip
+    showModal: page 0,0, focus true on button IN VIEW (568..600 in 0..600), content 656
+mx-bottom-sheet | deep mx-search-bar
+    show: page 0,0, focus true on button IN VIEW (544..600 in 300..600), content 956
+    showModal: page 0,0, focus true on button IN VIEW (544..600 in 300..600), content 956
+mx-side-sheet | deep mx-search-bar
+    showModal: page 0,0, focus true on button IN VIEW (544..600 in 0..600), content 680
+
+# probes/recheck-scroll, head, firefox
+mx-bottom-sheet | a title, then a tall element with its button at its top
+    show: page 0,0, focus true on button IN VIEW (300..323 in 300..600), content 100, title OUT OF VIEW
+    showModal: page 0,0, focus true on button IN VIEW (300..323 in 300..600), content 100, title OUT OF VIEW
+mx-side-sheet | a title, then a tall element with its button at its top
+    showModal: page 0,0, focus true on button IN VIEW (0..23 in 0..600), content 124, title OUT OF VIEW
+mx-bottom-sheet | a title, then a tall element with its mx-button at its top
+    show: page 0,0, focus true on button IN VIEW (300..340 in 300..600), content 100, title OUT OF VIEW
+    showModal: page 0,0, focus true on button IN VIEW (300..340 in 300..600), content 100, title OUT OF VIEW
+mx-side-sheet | a title, then a tall element with its mx-button at its top
+    showModal: page 0,0, focus true on button IN VIEW (0..40 in 0..600), content 124, title OUT OF VIEW
+mx-bottom-sheet | a title, then a tall element with its input at its top
+    show: page 0,0, focus true on input IN VIEW (300..323 in 300..600), content 100, title OUT OF VIEW
+    showModal: page 0,0, focus true on input IN VIEW (300..323 in 300..600), content 100, title OUT OF VIEW
+mx-side-sheet | a title, then a tall element with its input at its top
+    showModal: page 0,0, focus true on input IN VIEW (0..23 in 0..600), content 124, title OUT OF VIEW
+mx-bottom-sheet | a title, then a tall element with its mx-text-field at its top
+    show: page 0,0, focus true on input IN VIEW (316..340 in 300..600), content 100, title OUT OF VIEW
+    showModal: page 0,0, focus true on input IN VIEW (316..340 in 300..600), content 100, title OUT OF VIEW
+mx-side-sheet | a title, then a tall element with its mx-text-field at its top
+    showModal: page 0,0, focus true on input IN VIEW (16..40 in 0..600), content 124, title OUT OF VIEW
+mx-bottom-sheet | a title, then a tall element with a closed tree, its button at its top
+    show: page 0,0, focus true on button IN VIEW (300..323 in 300..600), content 100, title OUT OF VIEW
+    showModal: page 0,0, focus true on button IN VIEW (300..323 in 300..600), content 100, title OUT OF VIEW
+mx-side-sheet | a title, then a tall element with a closed tree, its button at its top
+    showModal: page 0,0, focus true on button IN VIEW (0..23 in 0..600), content 124, title OUT OF VIEW
+mx-bottom-sheet | a title, then a text that takes focus, 1200px
+    show: page 0,0, focus true on div PARTLY (300..1500 in 300..600), content 100, title OUT OF VIEW
+    showModal: page 0,0, focus true on div PARTLY (300..1500 in 300..600), content 100, title OUT OF VIEW
+mx-side-sheet | a title, then a text that takes focus, 1200px
+    showModal: page 0,0, focus true on div PARTLY (0..1200 in 0..600), content 124, title OUT OF VIEW
+mx-bottom-sheet | a title, then a <button> in view
+    show: page 0,0, focus true on button IN VIEW (400..423 in 300..600), content 0, title IN VIEW
+    showModal: page 0,0, focus true on button IN VIEW (400..423 in 300..600), content 0, title IN VIEW
+mx-side-sheet | a title, then a <button> in view
+    showModal: page 0,0, focus true on button IN VIEW (124..147 in 0..600), content 0, title IN VIEW
+mx-bottom-sheet | a title, then an mx-button in view
+    show: page 0,0, focus true on button IN VIEW (400..440 in 300..600), content 0, title IN VIEW
+    showModal: page 0,0, focus true on button IN VIEW (400..440 in 300..600), content 0, title IN VIEW
+mx-side-sheet | a title, then an mx-button in view
+    showModal: page 0,0, focus true on button IN VIEW (124..164 in 0..600), content 0, title IN VIEW
+mx-bottom-sheet | tall open tree, its button at 900px
+    show: page 0,0, focus true on button IN VIEW (577..600 in 300..600), content 623
+    showModal: page 0,0, focus true on button IN VIEW (577..600 in 300..600), content 623
+mx-side-sheet | tall open tree, its button at 900px
+    showModal: page 0,0, focus true on button IN VIEW (577..600 in 0..600), content 347
+mx-bottom-sheet | tall open tree, its mx-button at 900px
+    show: page 0,0, focus true on button IN VIEW (560..600 in 300..600), content 640
+    showModal: page 0,0, focus true on button IN VIEW (560..600 in 300..600), content 640
+mx-side-sheet | tall open tree, its mx-button at 900px
+    showModal: page 0,0, focus true on button IN VIEW (560..600 in 0..600), content 364
+mx-bottom-sheet | tall open tree, its input at 900px
+    show: page 0,0, focus true on input IN VIEW (577..600 in 300..600), content 623
+    showModal: page 0,0, focus true on input IN VIEW (577..600 in 300..600), content 623
+mx-side-sheet | tall open tree, its input at 900px
+    showModal: page 0,0, focus true on input IN VIEW (577..600 in 0..600), content 347
+mx-bottom-sheet | tall open tree, its mx-text-field at 900px
+    show: page 0,0, focus true on input IN VIEW (560..584 in 300..600), content 656
+    showModal: page 0,0, focus true on input IN VIEW (560..584 in 300..600), content 656
+mx-side-sheet | tall open tree, its mx-text-field at 900px
+    showModal: page 0,0, focus true on input IN VIEW (560..584 in 0..600), content 380
+mx-bottom-sheet | the snippet, tall, its button at 900px
+    show: page 0,0, focus true on button IN VIEW (577..600 in 300..600), content 623
+    showModal: page 0,0, focus true on button IN VIEW (577..600 in 300..600), content 623
+mx-side-sheet | the snippet, tall, its button at 900px
+    showModal: page 0,0, focus true on button IN VIEW (577..600 in 0..600), content 347
+mx-bottom-sheet | the snippet, tall, its mx-button at 900px
+    show: page 0,0, focus true on button OUT OF VIEW (1200..1240 in 300..600), content 0
+    showModal: page 0,0, focus true on button OUT OF VIEW (1200..1240 in 300..600), content 0
+mx-side-sheet | the snippet, tall, its mx-button at 900px
+    showModal: page 0,0, focus true on button OUT OF VIEW (900..940 in 0..600), content 24
+mx-bottom-sheet | the snippet, tall, its input at 900px
+    show: page 0,0, focus true on input IN VIEW (577..600 in 300..600), content 623
+    showModal: page 0,0, focus true on input IN VIEW (577..600 in 300..600), content 623
+mx-side-sheet | the snippet, tall, its input at 900px
+    showModal: page 0,0, focus true on input IN VIEW (577..600 in 0..600), content 347
+mx-bottom-sheet | the snippet, tall, its mx-text-field at 900px
+    show: page 0,0, focus true on input IN VIEW (560..584 in 300..600), content 656
+    showModal: page 0,0, focus true on input IN VIEW (560..584 in 300..600), content 656
+mx-side-sheet | the snippet, tall, its mx-text-field at 900px
+    showModal: page 0,0, focus true on input IN VIEW (560..584 in 0..600), content 380
+mx-bottom-sheet | the snippet, no box, its button, far below
+    show: page 0,0, focus false on dialog IN VIEW (300..600 in 300..600), content 0
+    showModal: page 0,0, focus false on dialog IN VIEW (300..600 in 300..600), content 0
+mx-side-sheet | the snippet, no box, its button, far below
+    showModal: page 0,0, focus false on dialog IN VIEW (0..600 in 0..600), content 0
+mx-bottom-sheet | the snippet, no box, its mx-button, far below
+    show: page 0,0, focus false on dialog IN VIEW (300..600 in 300..600), content 0
+    showModal: page 0,0, focus false on dialog IN VIEW (300..600 in 300..600), content 0
+mx-side-sheet | the snippet, no box, its mx-button, far below
+    showModal: page 0,0, focus false on dialog IN VIEW (0..600 in 0..600), content 0
+mx-bottom-sheet | the snippet, no box, its input, far below
+    show: page 0,0, focus false on dialog IN VIEW (300..600 in 300..600), content 0
+    showModal: page 0,0, focus false on dialog IN VIEW (300..600 in 300..600), content 0
+mx-side-sheet | the snippet, no box, its input, far below
+    showModal: page 0,0, focus false on dialog IN VIEW (0..600 in 0..600), content 0
+mx-bottom-sheet | the snippet, no box, its mx-text-field, far below
+    show: page 0,0, focus false on dialog IN VIEW (300..600 in 300..600), content 0
+    showModal: page 0,0, focus false on dialog IN VIEW (300..600 in 300..600), content 0
+mx-side-sheet | the snippet, no box, its mx-text-field, far below
+    showModal: page 0,0, focus false on dialog IN VIEW (0..600 in 0..600), content 0
+mx-bottom-sheet | deep mx-filter-chip
+    show: page 0,0, focus true on button IN VIEW (568..600 in 300..600), content 932
+    showModal: page 0,0, focus true on button IN VIEW (568..600 in 300..600), content 932
+mx-side-sheet | deep mx-filter-chip
+    showModal: page 0,0, focus true on button IN VIEW (568..600 in 0..600), content 656
+mx-bottom-sheet | deep mx-suggestion-chip
+    show: page 0,0, focus true on button IN VIEW (568..600 in 300..600), content 932
+    showModal: page 0,0, focus true on button IN VIEW (568..600 in 300..600), content 932
+mx-side-sheet | deep mx-suggestion-chip
+    showModal: page 0,0, focus true on button IN VIEW (568..600 in 0..600), content 656
+mx-bottom-sheet | deep mx-search-bar
+    show: page 0,0, focus true on button IN VIEW (544..600 in 300..600), content 956
+    showModal: page 0,0, focus true on button IN VIEW (544..600 in 300..600), content 956
+mx-side-sheet | deep mx-search-bar
+    showModal: page 0,0, focus true on button IN VIEW (544..600 in 0..600), content 680
+
+# probes/recheck-scroll, head, webkit
+mx-bottom-sheet | a title, then a tall element with its button at its top
+    show: page 0,0, focus true on button IN VIEW (300..330 in 300..600), content 100, title OUT OF VIEW
+    showModal: page 0,0, focus true on button IN VIEW (300..330 in 300..600), content 100, title OUT OF VIEW
+mx-side-sheet | a title, then a tall element with its button at its top
+    showModal: page 0,0, focus true on button IN VIEW (0..30 in 0..600), content 124, title OUT OF VIEW
+mx-bottom-sheet | a title, then a tall element with its mx-button at its top
+    show: page 0,0, focus true on button IN VIEW (300..340 in 300..600), content 100, title OUT OF VIEW
+    showModal: page 0,0, focus true on button IN VIEW (300..340 in 300..600), content 100, title OUT OF VIEW
+mx-side-sheet | a title, then a tall element with its mx-button at its top
+    showModal: page 0,0, focus true on button IN VIEW (0..40 in 0..600), content 124, title OUT OF VIEW
+mx-bottom-sheet | a title, then a tall element with its input at its top
+    show: page 0,0, focus true on input IN VIEW (300..327 in 300..600), content 100, title OUT OF VIEW
+    showModal: page 0,0, focus true on input IN VIEW (300..327 in 300..600), content 100, title OUT OF VIEW
+mx-side-sheet | a title, then a tall element with its input at its top
+    showModal: page 0,0, focus true on input IN VIEW (0..27 in 0..600), content 124, title OUT OF VIEW
+mx-bottom-sheet | a title, then a tall element with its mx-text-field at its top
+    show: page 0,0, focus true on input IN VIEW (316..340 in 300..600), content 100, title OUT OF VIEW
+    showModal: page 0,0, focus true on input IN VIEW (316..340 in 300..600), content 100, title OUT OF VIEW
+mx-side-sheet | a title, then a tall element with its mx-text-field at its top
+    showModal: page 0,0, focus true on input IN VIEW (16..40 in 0..600), content 124, title OUT OF VIEW
+mx-bottom-sheet | a title, then a tall element with a closed tree, its button at its top
+    show: page 0,0, focus true on button IN VIEW (300..330 in 300..600), content 100, title OUT OF VIEW
+    showModal: page 0,0, focus true on button IN VIEW (300..330 in 300..600), content 100, title OUT OF VIEW
+mx-side-sheet | a title, then a tall element with a closed tree, its button at its top
+    showModal: page 0,0, focus true on button IN VIEW (0..30 in 0..600), content 124, title OUT OF VIEW
+mx-bottom-sheet | a title, then a text that takes focus, 1200px
+    show: page 0,0, focus true on div PARTLY (300..1500 in 300..600), content 100, title OUT OF VIEW
+    showModal: page 0,0, focus true on div PARTLY (300..1500 in 300..600), content 100, title OUT OF VIEW
+mx-side-sheet | a title, then a text that takes focus, 1200px
+    showModal: page 0,0, focus true on div PARTLY (0..1200 in 0..600), content 124, title OUT OF VIEW
+mx-bottom-sheet | a title, then a <button> in view
+    show: page 0,0, focus true on button IN VIEW (400..430 in 300..600), content 0, title IN VIEW
+    showModal: page 0,0, focus true on button IN VIEW (400..430 in 300..600), content 0, title IN VIEW
+mx-side-sheet | a title, then a <button> in view
+    showModal: page 0,0, focus true on button IN VIEW (124..154 in 0..600), content 0, title IN VIEW
+mx-bottom-sheet | a title, then an mx-button in view
+    show: page 0,0, focus true on button IN VIEW (400..440 in 300..600), content 0, title IN VIEW
+    showModal: page 0,0, focus true on button IN VIEW (400..440 in 300..600), content 0, title IN VIEW
+mx-side-sheet | a title, then an mx-button in view
+    showModal: page 0,0, focus true on button IN VIEW (124..164 in 0..600), content 0, title IN VIEW
+mx-bottom-sheet | tall open tree, its button at 900px
+    show: page 0,0, focus true on button IN VIEW (570..600 in 300..600), content 630
+    showModal: page 0,0, focus true on button IN VIEW (570..600 in 300..600), content 630
+mx-side-sheet | tall open tree, its button at 900px
+    showModal: page 0,0, focus true on button IN VIEW (570..600 in 0..600), content 354
+mx-bottom-sheet | tall open tree, its mx-button at 900px
+    show: page 0,0, focus true on button IN VIEW (560..600 in 300..600), content 640
+    showModal: page 0,0, focus true on button IN VIEW (560..600 in 300..600), content 640
+mx-side-sheet | tall open tree, its mx-button at 900px
+    showModal: page 0,0, focus true on button IN VIEW (560..600 in 0..600), content 364
+mx-bottom-sheet | tall open tree, its input at 900px
+    show: page 0,0, focus true on input IN VIEW (573..600 in 300..600), content 627
+    showModal: page 0,0, focus true on input IN VIEW (573..600 in 300..600), content 627
+mx-side-sheet | tall open tree, its input at 900px
+    showModal: page 0,0, focus true on input IN VIEW (573..600 in 0..600), content 351
+mx-bottom-sheet | tall open tree, its mx-text-field at 900px
+    show: page 0,0, focus true on input IN VIEW (560..584 in 300..600), content 656
+    showModal: page 0,0, focus true on input IN VIEW (560..584 in 300..600), content 656
+mx-side-sheet | tall open tree, its mx-text-field at 900px
+    showModal: page 0,0, focus true on input IN VIEW (560..584 in 0..600), content 380
+mx-bottom-sheet | the snippet, tall, its button at 900px
+    show: page 0,0, focus true on button IN VIEW (570..600 in 300..600), content 630
+    showModal: page 0,0, focus true on button IN VIEW (570..600 in 300..600), content 630
+mx-side-sheet | the snippet, tall, its button at 900px
+    showModal: page 0,0, focus true on button IN VIEW (570..600 in 0..600), content 354
+mx-bottom-sheet | the snippet, tall, its mx-button at 900px
+    show: page 0,0, focus true on button OUT OF VIEW (1200..1240 in 300..600), content 0
+    showModal: page 0,0, focus true on button OUT OF VIEW (1200..1240 in 300..600), content 0
+mx-side-sheet | the snippet, tall, its mx-button at 900px
+    showModal: page 0,0, focus true on button OUT OF VIEW (900..940 in 0..600), content 24
+mx-bottom-sheet | the snippet, tall, its input at 900px
+    show: page 0,0, focus true on input IN VIEW (573..600 in 300..600), content 627
+    showModal: page 0,0, focus true on input IN VIEW (573..600 in 300..600), content 627
+mx-side-sheet | the snippet, tall, its input at 900px
+    showModal: page 0,0, focus true on input IN VIEW (573..600 in 0..600), content 351
+mx-bottom-sheet | the snippet, tall, its mx-text-field at 900px
+    show: page 0,0, focus true on input IN VIEW (560..584 in 300..600), content 656
+    showModal: page 0,0, focus true on input IN VIEW (560..584 in 300..600), content 656
+mx-side-sheet | the snippet, tall, its mx-text-field at 900px
+    showModal: page 0,0, focus true on input IN VIEW (560..584 in 0..600), content 380
+mx-bottom-sheet | the snippet, no box, its button, far below
+    show: page 0,0, focus true on button IN VIEW (570..600 in 300..600), content 930
+    showModal: page 0,0, focus true on button IN VIEW (570..600 in 300..600), content 930
+mx-side-sheet | the snippet, no box, its button, far below
+    showModal: page 0,0, focus true on button IN VIEW (570..600 in 0..600), content 654
+mx-bottom-sheet | the snippet, no box, its mx-button, far below
+    show: page 0,0, focus true on button IN VIEW (430..470 in 300..600), content 1070
+    showModal: page 0,0, focus true on button IN VIEW (430..470 in 300..600), content 1070
+mx-side-sheet | the snippet, no box, its mx-button, far below
+    showModal: page 0,0, focus true on button IN VIEW (280..320 in 0..600), content 944
+mx-bottom-sheet | the snippet, no box, its input, far below
+    show: page 0,0, focus true on input IN VIEW (573..600 in 300..600), content 927
+    showModal: page 0,0, focus true on input IN VIEW (573..600 in 300..600), content 927
+mx-side-sheet | the snippet, no box, its input, far below
+    showModal: page 0,0, focus true on input IN VIEW (573..600 in 0..600), content 651
+mx-bottom-sheet | the snippet, no box, its mx-text-field, far below
+    show: page 0,0, focus true on input IN VIEW (560..584 in 300..600), content 956
+    showModal: page 0,0, focus true on input IN VIEW (560..584 in 300..600), content 956
+mx-side-sheet | the snippet, no box, its mx-text-field, far below
+    showModal: page 0,0, focus true on input IN VIEW (560..584 in 0..600), content 680
+mx-bottom-sheet | deep mx-filter-chip
+    show: page 0,0, focus true on button IN VIEW (568..600 in 300..600), content 932
+    showModal: page 0,0, focus true on button IN VIEW (568..600 in 300..600), content 932
+mx-side-sheet | deep mx-filter-chip
+    showModal: page 0,0, focus true on button IN VIEW (568..600 in 0..600), content 656
+mx-bottom-sheet | deep mx-suggestion-chip
+    show: page 0,0, focus true on button IN VIEW (568..600 in 300..600), content 932
+    showModal: page 0,0, focus true on button IN VIEW (568..600 in 300..600), content 932
+mx-side-sheet | deep mx-suggestion-chip
+    showModal: page 0,0, focus true on button IN VIEW (568..600 in 0..600), content 656
+mx-bottom-sheet | deep mx-search-bar
+    show: page 0,0, focus true on button IN VIEW (544..600 in 300..600), content 956
+    showModal: page 0,0, focus true on button IN VIEW (544..600 in 300..600), content 956
+mx-side-sheet | deep mx-search-bar
+    showModal: page 0,0, focus true on button IN VIEW (544..600 in 0..600), content 680
+
+# probes/recheck-scroll, base, chromium
+mx-bottom-sheet | a title, then a tall element with its button at its top
+    show: page 0,0, focus true on button IN VIEW (400..421 in 300..600), content 0, title IN VIEW
+    showModal: page 0,0, focus true on button IN VIEW (400..421 in 300..600), content 0, title IN VIEW
+mx-side-sheet | a title, then a tall element with its button at its top
+    showModal: page 0,0, focus true on button IN VIEW (124..145 in 0..600), content 0, title IN VIEW
+mx-bottom-sheet | a title, then a tall element with its mx-button at its top
+    show: page 0,0, focus true on button IN VIEW (400..440 in 300..600), content 0, title IN VIEW
+    showModal: page 0,0, focus true on button IN VIEW (400..440 in 300..600), content 0, title IN VIEW
+mx-side-sheet | a title, then a tall element with its mx-button at its top
+    showModal: page 0,0, focus true on button IN VIEW (124..164 in 0..600), content 0, title IN VIEW
+mx-bottom-sheet | a title, then a tall element with its input at its top
+    show: page 0,0, focus true on input IN VIEW (400..421 in 300..600), content 0, title IN VIEW
+    showModal: page 0,0, focus true on input IN VIEW (400..421 in 300..600), content 0, title IN VIEW
+mx-side-sheet | a title, then a tall element with its input at its top
+    showModal: page 0,0, focus true on input IN VIEW (124..145 in 0..600), content 0, title IN VIEW
+mx-bottom-sheet | a title, then a tall element with its mx-text-field at its top
+    show: page 0,0, focus true on input IN VIEW (416..440 in 300..600), content 0, title IN VIEW
+    showModal: page 0,0, focus true on input IN VIEW (416..440 in 300..600), content 0, title IN VIEW
+mx-side-sheet | a title, then a tall element with its mx-text-field at its top
+    showModal: page 0,0, focus true on input IN VIEW (140..164 in 0..600), content 0, title IN VIEW
+mx-bottom-sheet | a title, then a tall element with a closed tree, its button at its top
+    show: page 0,0, focus true on button IN VIEW (400..421 in 300..600), content 0, title IN VIEW
+    showModal: page 0,0, focus true on button IN VIEW (400..421 in 300..600), content 0, title IN VIEW
+mx-side-sheet | a title, then a tall element with a closed tree, its button at its top
+    showModal: page 0,0, focus true on button IN VIEW (124..145 in 0..600), content 0, title IN VIEW
+mx-bottom-sheet | a title, then a text that takes focus, 1200px
+    show: page 0,0, focus true on div PARTLY (300..1500 in 300..600), content 100, title OUT OF VIEW
+    showModal: page 0,0, focus true on div PARTLY (300..1500 in 300..600), content 100, title OUT OF VIEW
+mx-side-sheet | a title, then a text that takes focus, 1200px
+    showModal: page 0,0, focus true on div PARTLY (0..1200 in 0..600), content 124, title OUT OF VIEW
+mx-bottom-sheet | a title, then a <button> in view
+    show: page 0,0, focus true on button IN VIEW (400..421 in 300..600), content 0, title IN VIEW
+    showModal: page 0,0, focus true on button IN VIEW (400..421 in 300..600), content 0, title IN VIEW
+mx-side-sheet | a title, then a <button> in view
+    showModal: page 0,0, focus true on button IN VIEW (124..145 in 0..600), content 0, title IN VIEW
+mx-bottom-sheet | a title, then an mx-button in view
+    show: page 0,0, focus true on button IN VIEW (400..440 in 300..600), content 0, title IN VIEW
+    showModal: page 0,0, focus true on button IN VIEW (400..440 in 300..600), content 0, title IN VIEW
+mx-side-sheet | a title, then an mx-button in view
+    showModal: page 0,0, focus true on button IN VIEW (124..164 in 0..600), content 0, title IN VIEW
+mx-bottom-sheet | tall open tree, its button at 900px
+    show: page 0,0, focus true on button IN VIEW (439..460 in 300..600), content 761
+    showModal: page 0,0, focus true on button IN VIEW (439..460 in 300..600), content 761
+mx-side-sheet | tall open tree, its button at 900px
+    showModal: page 0,0, focus true on button IN VIEW (289..310 in 0..600), content 635
+mx-bottom-sheet | tall open tree, its mx-button at 900px
+    show: page 0,0, focus true on button IN VIEW (430..470 in 300..600), content 770
+    showModal: page 0,0, focus true on button IN VIEW (430..470 in 300..600), content 770
+mx-side-sheet | tall open tree, its mx-button at 900px
+    showModal: page 0,0, focus true on button IN VIEW (280..320 in 0..600), content 644
+mx-bottom-sheet | tall open tree, its input at 900px
+    show: page 0,0, focus true on input IN VIEW (439..460 in 300..600), content 761
+    showModal: page 0,0, focus true on input IN VIEW (439..460 in 300..600), content 761
+mx-side-sheet | tall open tree, its input at 900px
+    showModal: page 0,0, focus true on input IN VIEW (289..310 in 0..600), content 635
+mx-bottom-sheet | tall open tree, its mx-text-field at 900px
+    show: page 0,0, focus true on input IN VIEW (438..462 in 300..600), content 778
+    showModal: page 0,0, focus true on input IN VIEW (438..462 in 300..600), content 778
+mx-side-sheet | tall open tree, its mx-text-field at 900px
+    showModal: page 0,0, focus true on input IN VIEW (288..312 in 0..600), content 652
+mx-bottom-sheet | the snippet, tall, its button at 900px
+    show: page 0,0, focus true on button IN VIEW (439..460 in 300..600), content 761
+    showModal: page 0,0, focus true on button IN VIEW (439..460 in 300..600), content 761
+mx-side-sheet | the snippet, tall, its button at 900px
+    showModal: page 0,0, focus true on button IN VIEW (289..310 in 0..600), content 635
+mx-bottom-sheet | the snippet, tall, its mx-button at 900px
+    show: page 0,0, focus true on button IN VIEW (430..470 in 300..600), content 770
+    showModal: page 0,0, focus true on button IN VIEW (430..470 in 300..600), content 770
+mx-side-sheet | the snippet, tall, its mx-button at 900px
+    showModal: page 0,0, focus true on button IN VIEW (280..320 in 0..600), content 644
+mx-bottom-sheet | the snippet, tall, its input at 900px
+    show: page 0,0, focus true on input IN VIEW (439..460 in 300..600), content 761
+    showModal: page 0,0, focus true on input IN VIEW (439..460 in 300..600), content 761
+mx-side-sheet | the snippet, tall, its input at 900px
+    showModal: page 0,0, focus true on input IN VIEW (289..310 in 0..600), content 635
+mx-bottom-sheet | the snippet, tall, its mx-text-field at 900px
+    show: page 0,0, focus true on input IN VIEW (438..462 in 300..600), content 778
+    showModal: page 0,0, focus true on input IN VIEW (438..462 in 300..600), content 778
+mx-side-sheet | the snippet, tall, its mx-text-field at 900px
+    showModal: page 0,0, focus true on input IN VIEW (288..312 in 0..600), content 652
+mx-bottom-sheet | the snippet, no box, its button, far below
+    show: page 0,0, focus true on button IN VIEW (439..460 in 300..600), content 1061
+    showModal: page 0,0, focus true on button IN VIEW (439..460 in 300..600), content 1061
+mx-side-sheet | the snippet, no box, its button, far below
+    showModal: page 0,0, focus true on button IN VIEW (289..310 in 0..600), content 935
+mx-bottom-sheet | the snippet, no box, its mx-button, far below
+    show: page 0,0, focus true on button IN VIEW (430..470 in 300..600), content 1070
+    showModal: page 0,0, focus true on button IN VIEW (430..470 in 300..600), content 1070
+mx-side-sheet | the snippet, no box, its mx-button, far below
+    showModal: page 0,0, focus true on button IN VIEW (280..320 in 0..600), content 944
+mx-bottom-sheet | the snippet, no box, its input, far below
+    show: page 0,0, focus true on input IN VIEW (439..460 in 300..600), content 1061
+    showModal: page 0,0, focus true on input IN VIEW (439..460 in 300..600), content 1061
+mx-side-sheet | the snippet, no box, its input, far below
+    showModal: page 0,0, focus true on input IN VIEW (289..310 in 0..600), content 935
+mx-bottom-sheet | the snippet, no box, its mx-text-field, far below
+    show: page 0,0, focus true on input IN VIEW (438..462 in 300..600), content 1078
+    showModal: page 0,0, focus true on input IN VIEW (438..462 in 300..600), content 1078
+mx-side-sheet | the snippet, no box, its mx-text-field, far below
+    showModal: page 0,0, focus true on input IN VIEW (288..312 in 0..600), content 952
+mx-bottom-sheet | deep mx-filter-chip
+    show: page 0,0, focus true on button IN VIEW (434..466 in 300..600), content 1066
+    showModal: page 0,0, focus true on button IN VIEW (434..466 in 300..600), content 1066
+mx-side-sheet | deep mx-filter-chip
+    showModal: page 0,0, focus true on button IN VIEW (284..316 in 0..600), content 940
+mx-bottom-sheet | deep mx-suggestion-chip
+    show: page 0,0, focus true on button IN VIEW (434..466 in 300..600), content 1066
+    showModal: page 0,0, focus true on button IN VIEW (434..466 in 300..600), content 1066
+mx-side-sheet | deep mx-suggestion-chip
+    showModal: page 0,0, focus true on button IN VIEW (284..316 in 0..600), content 940
+mx-bottom-sheet | deep mx-search-bar
+    show: page 0,0, focus true on button IN VIEW (422..478 in 300..600), content 1078
+    showModal: page 0,0, focus true on button IN VIEW (422..478 in 300..600), content 1078
+mx-side-sheet | deep mx-search-bar
+    showModal: page 0,0, focus true on button IN VIEW (272..328 in 0..600), content 952
+
+# probes/recheck-scroll, base, firefox
+mx-bottom-sheet | a title, then a tall element with its button at its top
+    show: page 0,0, focus true on button IN VIEW (400..423 in 300..600), content 0, title IN VIEW
+    showModal: page 0,0, focus true on button IN VIEW (400..423 in 300..600), content 0, title IN VIEW
+mx-side-sheet | a title, then a tall element with its button at its top
+    showModal: page 0,0, focus true on button IN VIEW (124..147 in 0..600), content 0, title IN VIEW
+mx-bottom-sheet | a title, then a tall element with its mx-button at its top
+    show: page 0,0, focus true on button IN VIEW (400..440 in 300..600), content 0, title IN VIEW
+    showModal: page 0,0, focus true on button IN VIEW (400..440 in 300..600), content 0, title IN VIEW
+mx-side-sheet | a title, then a tall element with its mx-button at its top
+    showModal: page 0,0, focus true on button IN VIEW (124..164 in 0..600), content 0, title IN VIEW
+mx-bottom-sheet | a title, then a tall element with its input at its top
+    show: page 0,0, focus true on input IN VIEW (400..423 in 300..600), content 0, title IN VIEW
+    showModal: page 0,0, focus true on input IN VIEW (400..423 in 300..600), content 0, title IN VIEW
+mx-side-sheet | a title, then a tall element with its input at its top
+    showModal: page 0,0, focus true on input IN VIEW (124..147 in 0..600), content 0, title IN VIEW
+mx-bottom-sheet | a title, then a tall element with its mx-text-field at its top
+    show: page 0,0, focus true on input IN VIEW (416..440 in 300..600), content 0, title IN VIEW
+    showModal: page 0,0, focus true on input IN VIEW (416..440 in 300..600), content 0, title IN VIEW
+mx-side-sheet | a title, then a tall element with its mx-text-field at its top
+    showModal: page 0,0, focus true on input IN VIEW (140..164 in 0..600), content 0, title IN VIEW
+mx-bottom-sheet | a title, then a tall element with a closed tree, its button at its top
+    show: page 0,0, focus true on button IN VIEW (400..423 in 300..600), content 0, title IN VIEW
+    showModal: page 0,0, focus true on button IN VIEW (400..423 in 300..600), content 0, title IN VIEW
+mx-side-sheet | a title, then a tall element with a closed tree, its button at its top
+    showModal: page 0,0, focus true on button IN VIEW (124..147 in 0..600), content 0, title IN VIEW
+mx-bottom-sheet | a title, then a text that takes focus, 1200px
+    show: page 0,0, focus true on div PARTLY (400..1600 in 300..600), content 0, title IN VIEW
+    showModal: page 0,0, focus true on div PARTLY (400..1600 in 300..600), content 0, title IN VIEW
+mx-side-sheet | a title, then a text that takes focus, 1200px
+    showModal: page 0,0, focus true on div PARTLY (124..1324 in 0..600), content 0, title IN VIEW
+mx-bottom-sheet | a title, then a <button> in view
+    show: page 0,0, focus true on button IN VIEW (400..423 in 300..600), content 0, title IN VIEW
+    showModal: page 0,0, focus true on button IN VIEW (400..423 in 300..600), content 0, title IN VIEW
+mx-side-sheet | a title, then a <button> in view
+    showModal: page 0,0, focus true on button IN VIEW (124..147 in 0..600), content 0, title IN VIEW
+mx-bottom-sheet | a title, then an mx-button in view
+    show: page 0,0, focus true on button IN VIEW (400..440 in 300..600), content 0, title IN VIEW
+    showModal: page 0,0, focus true on button IN VIEW (400..440 in 300..600), content 0, title IN VIEW
+mx-side-sheet | a title, then an mx-button in view
+    showModal: page 0,0, focus true on button IN VIEW (124..164 in 0..600), content 0, title IN VIEW
+mx-bottom-sheet | tall open tree, its button at 900px
+    show: page 0,0, focus true on button IN VIEW (439..462 in 300..600), content 762
+    showModal: page 0,0, focus true on button IN VIEW (439..462 in 300..600), content 762
+mx-side-sheet | tall open tree, its button at 900px
+    showModal: page 0,0, focus true on button IN VIEW (289..312 in 0..600), content 636
+mx-bottom-sheet | tall open tree, its mx-button at 900px
+    show: page 0,0, focus true on button IN VIEW (430..470 in 300..600), content 770
+    showModal: page 0,0, focus true on button IN VIEW (430..470 in 300..600), content 770
+mx-side-sheet | tall open tree, its mx-button at 900px
+    showModal: page 0,0, focus true on button IN VIEW (280..320 in 0..600), content 644
+mx-bottom-sheet | tall open tree, its input at 900px
+    show: page 0,0, focus true on input IN VIEW (439..462 in 300..600), content 762
+    showModal: page 0,0, focus true on input IN VIEW (439..462 in 300..600), content 762
+mx-side-sheet | tall open tree, its input at 900px
+    showModal: page 0,0, focus true on input IN VIEW (289..312 in 0..600), content 636
+mx-bottom-sheet | tall open tree, its mx-text-field at 900px
+    show: page 0,0, focus true on input IN VIEW (438..462 in 300..600), content 778
+    showModal: page 0,0, focus true on input IN VIEW (438..462 in 300..600), content 778
+mx-side-sheet | tall open tree, its mx-text-field at 900px
+    showModal: page 0,0, focus true on input IN VIEW (288..312 in 0..600), content 652
+mx-bottom-sheet | the snippet, tall, its button at 900px
+    show: page 0,0, focus true on button IN VIEW (439..462 in 300..600), content 762
+    showModal: page 0,0, focus true on button IN VIEW (439..462 in 300..600), content 762
+mx-side-sheet | the snippet, tall, its button at 900px
+    showModal: page 0,0, focus true on button IN VIEW (289..312 in 0..600), content 636
+mx-bottom-sheet | the snippet, tall, its mx-button at 900px
+    show: page 0,0, focus true on button IN VIEW (430..470 in 300..600), content 770
+    showModal: page 0,0, focus true on button IN VIEW (430..470 in 300..600), content 770
+mx-side-sheet | the snippet, tall, its mx-button at 900px
+    showModal: page 0,0, focus true on button IN VIEW (280..320 in 0..600), content 644
+mx-bottom-sheet | the snippet, tall, its input at 900px
+    show: page 0,0, focus true on input IN VIEW (439..462 in 300..600), content 762
+    showModal: page 0,0, focus true on input IN VIEW (439..462 in 300..600), content 762
+mx-side-sheet | the snippet, tall, its input at 900px
+    showModal: page 0,0, focus true on input IN VIEW (289..312 in 0..600), content 636
+mx-bottom-sheet | the snippet, tall, its mx-text-field at 900px
+    show: page 0,0, focus true on input IN VIEW (438..462 in 300..600), content 778
+    showModal: page 0,0, focus true on input IN VIEW (438..462 in 300..600), content 778
+mx-side-sheet | the snippet, tall, its mx-text-field at 900px
+    showModal: page 0,0, focus true on input IN VIEW (288..312 in 0..600), content 652
+mx-bottom-sheet | the snippet, no box, its button, far below
+    show: page 0,0, focus false on dialog IN VIEW (300..600 in 300..600), content 0
+    showModal: page 0,0, focus false on dialog IN VIEW (300..600 in 300..600), content 0
+mx-side-sheet | the snippet, no box, its button, far below
+    showModal: page 0,0, focus false on dialog IN VIEW (0..600 in 0..600), content 0
+mx-bottom-sheet | the snippet, no box, its mx-button, far below
+    show: page 0,0, focus false on dialog IN VIEW (300..600 in 300..600), content 0
+    showModal: page 0,0, focus false on dialog IN VIEW (300..600 in 300..600), content 0
+mx-side-sheet | the snippet, no box, its mx-button, far below
+    showModal: page 0,0, focus false on dialog IN VIEW (0..600 in 0..600), content 0
+mx-bottom-sheet | the snippet, no box, its input, far below
+    show: page 0,0, focus false on dialog IN VIEW (300..600 in 300..600), content 0
+    showModal: page 0,0, focus false on dialog IN VIEW (300..600 in 300..600), content 0
+mx-side-sheet | the snippet, no box, its input, far below
+    showModal: page 0,0, focus false on dialog IN VIEW (0..600 in 0..600), content 0
+mx-bottom-sheet | the snippet, no box, its mx-text-field, far below
+    show: page 0,0, focus false on dialog IN VIEW (300..600 in 300..600), content 0
+    showModal: page 0,0, focus false on dialog IN VIEW (300..600 in 300..600), content 0
+mx-side-sheet | the snippet, no box, its mx-text-field, far below
+    showModal: page 0,0, focus false on dialog IN VIEW (0..600 in 0..600), content 0
+mx-bottom-sheet | deep mx-filter-chip
+    show: page 0,0, focus true on button IN VIEW (434..466 in 300..600), content 1066
+    showModal: page 0,0, focus true on button IN VIEW (434..466 in 300..600), content 1066
+mx-side-sheet | deep mx-filter-chip
+    showModal: page 0,0, focus true on button IN VIEW (284..316 in 0..600), content 940
+mx-bottom-sheet | deep mx-suggestion-chip
+    show: page 0,0, focus true on button IN VIEW (434..466 in 300..600), content 1066
+    showModal: page 0,0, focus true on button IN VIEW (434..466 in 300..600), content 1066
+mx-side-sheet | deep mx-suggestion-chip
+    showModal: page 0,0, focus true on button IN VIEW (284..316 in 0..600), content 940
+mx-bottom-sheet | deep mx-search-bar
+    show: page 0,0, focus true on button IN VIEW (422..478 in 300..600), content 1078
+    showModal: page 0,0, focus true on button IN VIEW (422..478 in 300..600), content 1078
+mx-side-sheet | deep mx-search-bar
+    showModal: page 0,0, focus true on button IN VIEW (272..328 in 0..600), content 952
+
+# probes/recheck-scroll, base, webkit
+mx-bottom-sheet | a title, then a tall element with its button at its top
+    show: page 0,0, focus true on button IN VIEW (400..430 in 300..600), content 0, title IN VIEW
+    showModal: page 0,0, focus true on button IN VIEW (400..430 in 300..600), content 0, title IN VIEW
+mx-side-sheet | a title, then a tall element with its button at its top
+    showModal: page 0,0, focus true on button IN VIEW (124..154 in 0..600), content 0, title IN VIEW
+mx-bottom-sheet | a title, then a tall element with its mx-button at its top
+    show: page 0,0, focus true on button IN VIEW (400..440 in 300..600), content 0, title IN VIEW
+    showModal: page 0,0, focus true on button IN VIEW (400..440 in 300..600), content 0, title IN VIEW
+mx-side-sheet | a title, then a tall element with its mx-button at its top
+    showModal: page 0,0, focus true on button IN VIEW (124..164 in 0..600), content 0, title IN VIEW
+mx-bottom-sheet | a title, then a tall element with its input at its top
+    show: page 0,123, focus true on input IN VIEW (400..427 in 300..600), content 0, title IN VIEW
+    showModal: page 0,119, focus true on input IN VIEW (400..427 in 300..600), content 0, title IN VIEW
+mx-side-sheet | a title, then a tall element with its input at its top
+    showModal: page 53,0, focus true on input IN VIEW (124..151 in 0..600), content 0, title IN VIEW
+mx-bottom-sheet | a title, then a tall element with its mx-text-field at its top
+    show: page 0,126, focus true on input IN VIEW (416..440 in 300..600), content 0, title IN VIEW
+    showModal: page 0,136, focus true on input IN VIEW (416..440 in 300..600), content 0, title IN VIEW
+mx-side-sheet | a title, then a tall element with its mx-text-field at its top
+    showModal: page 68,0, focus true on input IN VIEW (140..164 in 0..600), content 0, title IN VIEW
+mx-bottom-sheet | a title, then a tall element with a closed tree, its button at its top
+    show: page 0,0, focus true on button IN VIEW (400..430 in 300..600), content 0, title IN VIEW
+    showModal: page 0,0, focus true on button IN VIEW (400..430 in 300..600), content 0, title IN VIEW
+mx-side-sheet | a title, then a tall element with a closed tree, its button at its top
+    showModal: page 0,0, focus true on button IN VIEW (124..154 in 0..600), content 0, title IN VIEW
+mx-bottom-sheet | a title, then a text that takes focus, 1200px
+    show: page 0,0, focus true on div PARTLY (300..1500 in 300..600), content 100, title OUT OF VIEW
+    showModal: page 0,0, focus true on div PARTLY (300..1500 in 300..600), content 100, title OUT OF VIEW
+mx-side-sheet | a title, then a text that takes focus, 1200px
+    showModal: page 0,0, focus true on div PARTLY (0..1200 in 0..600), content 124, title OUT OF VIEW
+mx-bottom-sheet | a title, then a <button> in view
+    show: page 0,0, focus true on button IN VIEW (400..430 in 300..600), content 0, title IN VIEW
+    showModal: page 0,0, focus true on button IN VIEW (400..430 in 300..600), content 0, title IN VIEW
+mx-side-sheet | a title, then a <button> in view
+    showModal: page 0,0, focus true on button IN VIEW (124..154 in 0..600), content 0, title IN VIEW
+mx-bottom-sheet | a title, then an mx-button in view
+    show: page 0,0, focus true on button IN VIEW (400..440 in 300..600), content 0, title IN VIEW
+    showModal: page 0,0, focus true on button IN VIEW (400..440 in 300..600), content 0, title IN VIEW
+mx-side-sheet | a title, then an mx-button in view
+    showModal: page 0,0, focus true on button IN VIEW (124..164 in 0..600), content 0, title IN VIEW
+mx-bottom-sheet | tall open tree, its button at 900px
+    show: page 0,0, focus true on button IN VIEW (435..465 in 300..600), content 765
+    showModal: page 0,0, focus true on button IN VIEW (435..465 in 300..600), content 765
+mx-side-sheet | tall open tree, its button at 900px
+    showModal: page 0,0, focus true on button IN VIEW (285..315 in 0..600), content 639
+mx-bottom-sheet | tall open tree, its mx-button at 900px
+    show: page 0,0, focus true on button IN VIEW (430..470 in 300..600), content 770
+    showModal: page 0,0, focus true on button IN VIEW (430..470 in 300..600), content 770
+mx-side-sheet | tall open tree, its mx-button at 900px
+    showModal: page 0,0, focus true on button IN VIEW (280..320 in 0..600), content 644
+mx-bottom-sheet | tall open tree, its input at 900px
+    show: page 0,294, focus true on input PARTLY (577..604 in 300..600), content 623
+    showModal: page 0,154, focus true on input IN VIEW (436..463 in 300..600), content 764
+mx-side-sheet | tall open tree, its input at 900px
+    showModal: page 52,0, focus true on input PARTLY (577..604 in 0..600), content 347
+mx-bottom-sheet | tall open tree, its mx-text-field at 900px
+    show: page 0,152, focus true on input IN VIEW (438..462 in 300..600), content 778
+    showModal: page 0,158, focus true on input IN VIEW (438..462 in 300..600), content 778
+mx-side-sheet | tall open tree, its mx-text-field at 900px
+    showModal: page 68,0, focus true on input PARTLY (579..603 in 0..600), content 361
+mx-bottom-sheet | the snippet, tall, its button at 900px
+    show: page 0,0, focus true on button IN VIEW (570..600 in 300..600), content 630
+    showModal: page 0,0, focus true on button IN VIEW (570..600 in 300..600), content 630
+mx-side-sheet | the snippet, tall, its button at 900px
+    showModal: page 0,0, focus true on button IN VIEW (570..600 in 0..600), content 354
+mx-bottom-sheet | the snippet, tall, its mx-button at 900px
+    show: page 0,0, focus true on button IN VIEW (430..470 in 300..600), content 770
+    showModal: page 0,0, focus true on button IN VIEW (430..470 in 300..600), content 770
+mx-side-sheet | the snippet, tall, its mx-button at 900px
+    showModal: page 0,0, focus true on button IN VIEW (280..320 in 0..600), content 644
+mx-bottom-sheet | the snippet, tall, its input at 900px
+    show: page 0,296, focus true on input IN VIEW (573..600 in 300..600), content 627
+    showModal: page 0,293, focus true on input IN VIEW (573..600 in 300..600), content 627
+mx-side-sheet | the snippet, tall, its input at 900px
+    showModal: page 53,0, focus true on input IN VIEW (573..600 in 0..600), content 351
+mx-bottom-sheet | the snippet, tall, its mx-text-field at 900px
+    show: page 0,278, focus true on input IN VIEW (560..584 in 300..600), content 656
+    showModal: page 0,278, focus true on input IN VIEW (560..584 in 300..600), content 656
+mx-side-sheet | the snippet, tall, its mx-text-field at 900px
+    showModal: page 67,0, focus true on input IN VIEW (560..584 in 0..600), content 380
+mx-bottom-sheet | the snippet, no box, its button, far below
+    show: page 0,0, focus true on button IN VIEW (570..600 in 300..600), content 930
+    showModal: page 0,0, focus true on button IN VIEW (570..600 in 300..600), content 930
+mx-side-sheet | the snippet, no box, its button, far below
+    showModal: page 0,0, focus true on button IN VIEW (570..600 in 0..600), content 654
+mx-bottom-sheet | the snippet, no box, its mx-button, far below
+    show: page 0,0, focus true on button IN VIEW (430..470 in 300..600), content 1070
+    showModal: page 0,0, focus true on button IN VIEW (429..469 in 300..600), content 1071
+mx-side-sheet | the snippet, no box, its mx-button, far below
+    showModal: page 0,0, focus true on button IN VIEW (280..320 in 0..600), content 944
+mx-bottom-sheet | the snippet, no box, its input, far below
+    show: page 0,296, focus true on input IN VIEW (573..600 in 300..600), content 927
+    showModal: page 0,291, focus true on input IN VIEW (573..600 in 300..600), content 927
+mx-side-sheet | the snippet, no box, its input, far below
+    showModal: page 48,0, focus true on input IN VIEW (573..600 in 0..600), content 651
+mx-bottom-sheet | the snippet, no box, its mx-text-field, far below
+    show: page 0,279, focus true on input IN VIEW (560..584 in 300..600), content 956
+    showModal: page 0,280, focus true on input IN VIEW (560..584 in 300..600), content 956
+mx-side-sheet | the snippet, no box, its mx-text-field, far below
+    showModal: page 68,0, focus true on input IN VIEW (560..584 in 0..600), content 680
+mx-bottom-sheet | deep mx-filter-chip
+    show: page 0,0, focus true on button IN VIEW (434..466 in 300..600), content 1066
+    showModal: page 0,0, focus true on button IN VIEW (434..466 in 300..600), content 1066
+mx-side-sheet | deep mx-filter-chip
+    showModal: page 0,0, focus true on button IN VIEW (284..316 in 0..600), content 940
+mx-bottom-sheet | deep mx-suggestion-chip
+    show: page 0,0, focus true on button IN VIEW (433..465 in 300..600), content 1067
+    showModal: page 0,0, focus true on button IN VIEW (434..466 in 300..600), content 1066
+mx-side-sheet | deep mx-suggestion-chip
+    showModal: page 0,0, focus true on button IN VIEW (284..316 in 0..600), content 940
+mx-bottom-sheet | deep mx-search-bar
+    show: page 0,0, focus true on button IN VIEW (422..478 in 300..600), content 1078
+    showModal: page 0,0, focus true on button IN VIEW (422..478 in 300..600), content 1078
+mx-side-sheet | deep mx-search-bar
+    showModal: page 0,0, focus true on button IN VIEW (272..328 in 0..600), content 952
+
+# probes/recheck-scroll, 31c3ea436, chromium
+mx-bottom-sheet | a title, then a tall element with its button at its top
+    show: page 0,0, focus true on button IN VIEW (300..321 in 300..600), content 100, title OUT OF VIEW
+    showModal: page 0,0, focus true on button IN VIEW (300..321 in 300..600), content 100, title OUT OF VIEW
+mx-side-sheet | a title, then a tall element with its button at its top
+    showModal: page 0,0, focus true on button IN VIEW (0..21 in 0..600), content 124, title OUT OF VIEW
+mx-bottom-sheet | a title, then a tall element with its mx-button at its top
+    show: page 0,0, focus true on button IN VIEW (300..340 in 300..600), content 100, title OUT OF VIEW
+    showModal: page 0,0, focus true on button IN VIEW (300..340 in 300..600), content 100, title OUT OF VIEW
+mx-side-sheet | a title, then a tall element with its mx-button at its top
+    showModal: page 0,0, focus true on button IN VIEW (0..40 in 0..600), content 124, title OUT OF VIEW
+mx-bottom-sheet | a title, then a tall element with its input at its top
+    show: page 0,0, focus true on input IN VIEW (300..321 in 300..600), content 100, title OUT OF VIEW
+    showModal: page 0,0, focus true on input IN VIEW (300..321 in 300..600), content 100, title OUT OF VIEW
+mx-side-sheet | a title, then a tall element with its input at its top
+    showModal: page 0,0, focus true on input IN VIEW (0..21 in 0..600), content 124, title OUT OF VIEW
+mx-bottom-sheet | a title, then a tall element with its mx-text-field at its top
+    show: page 0,0, focus true on input IN VIEW (316..340 in 300..600), content 100, title OUT OF VIEW
+    showModal: page 0,0, focus true on input IN VIEW (316..340 in 300..600), content 100, title OUT OF VIEW
+mx-side-sheet | a title, then a tall element with its mx-text-field at its top
+    showModal: page 0,0, focus true on input IN VIEW (16..40 in 0..600), content 124, title OUT OF VIEW
+mx-bottom-sheet | a title, then a tall element with a closed tree, its button at its top
+    show: page 0,0, focus true on button IN VIEW (300..321 in 300..600), content 100, title OUT OF VIEW
+    showModal: page 0,0, focus true on button IN VIEW (300..321 in 300..600), content 100, title OUT OF VIEW
+mx-side-sheet | a title, then a tall element with a closed tree, its button at its top
+    showModal: page 0,0, focus true on button IN VIEW (0..21 in 0..600), content 124, title OUT OF VIEW
+mx-bottom-sheet | a title, then a text that takes focus, 1200px
+    show: page 0,0, focus true on div PARTLY (300..1500 in 300..600), content 100, title OUT OF VIEW
+    showModal: page 0,0, focus true on div PARTLY (300..1500 in 300..600), content 100, title OUT OF VIEW
+mx-side-sheet | a title, then a text that takes focus, 1200px
+    showModal: page 0,0, focus true on div PARTLY (0..1200 in 0..600), content 124, title OUT OF VIEW
+mx-bottom-sheet | a title, then a <button> in view
+    show: page 0,0, focus true on button IN VIEW (400..421 in 300..600), content 0, title IN VIEW
+    showModal: page 0,0, focus true on button IN VIEW (400..421 in 300..600), content 0, title IN VIEW
+mx-side-sheet | a title, then a <button> in view
+    showModal: page 0,0, focus true on button IN VIEW (124..145 in 0..600), content 0, title IN VIEW
+mx-bottom-sheet | a title, then an mx-button in view
+    show: page 0,0, focus true on button IN VIEW (400..440 in 300..600), content 0, title IN VIEW
+    showModal: page 0,0, focus true on button IN VIEW (400..440 in 300..600), content 0, title IN VIEW
+mx-side-sheet | a title, then an mx-button in view
+    showModal: page 0,0, focus true on button IN VIEW (124..164 in 0..600), content 0, title IN VIEW
+mx-bottom-sheet | tall open tree, its button at 900px
+    show: page 0,0, focus true on button OUT OF VIEW (1200..1221 in 300..600), content 0
+    showModal: page 0,0, focus true on button OUT OF VIEW (1200..1221 in 300..600), content 0
+mx-side-sheet | tall open tree, its button at 900px
+    showModal: page 0,0, focus true on button OUT OF VIEW (900..921 in 0..600), content 24
+mx-bottom-sheet | tall open tree, its mx-button at 900px
+    show: page 0,0, focus true on button OUT OF VIEW (1200..1240 in 300..600), content 0
+    showModal: page 0,0, focus true on button OUT OF VIEW (1200..1240 in 300..600), content 0
+mx-side-sheet | tall open tree, its mx-button at 900px
+    showModal: page 0,0, focus true on button OUT OF VIEW (900..940 in 0..600), content 24
+mx-bottom-sheet | tall open tree, its input at 900px
+    show: page 0,0, focus true on input OUT OF VIEW (1200..1221 in 300..600), content 0
+    showModal: page 0,0, focus true on input OUT OF VIEW (1200..1221 in 300..600), content 0
+mx-side-sheet | tall open tree, its input at 900px
+    showModal: page 0,0, focus true on input OUT OF VIEW (900..921 in 0..600), content 24
+mx-bottom-sheet | tall open tree, its mx-text-field at 900px
+    show: page 0,0, focus true on input OUT OF VIEW (1216..1240 in 300..600), content 0
+    showModal: page 0,0, focus true on input OUT OF VIEW (1216..1240 in 300..600), content 0
+mx-side-sheet | tall open tree, its mx-text-field at 900px
+    showModal: page 0,0, focus true on input OUT OF VIEW (916..940 in 0..600), content 24
+mx-bottom-sheet | the snippet, tall, its button at 900px
+    show: page 0,0, focus true on button IN VIEW (579..600 in 300..600), content 621
+    showModal: page 0,0, focus true on button IN VIEW (579..600 in 300..600), content 621
+mx-side-sheet | the snippet, tall, its button at 900px
+    showModal: page 0,0, focus true on button IN VIEW (579..600 in 0..600), content 345
+mx-bottom-sheet | the snippet, tall, its mx-button at 900px
+    show: page 0,0, focus true on button OUT OF VIEW (1200..1240 in 300..600), content 0
+    showModal: page 0,0, focus true on button OUT OF VIEW (1200..1240 in 300..600), content 0
+mx-side-sheet | the snippet, tall, its mx-button at 900px
+    showModal: page 0,0, focus true on button OUT OF VIEW (900..940 in 0..600), content 24
+mx-bottom-sheet | the snippet, tall, its input at 900px
+    show: page 0,0, focus true on input IN VIEW (579..600 in 300..600), content 621
+    showModal: page 0,0, focus true on input IN VIEW (579..600 in 300..600), content 621
+mx-side-sheet | the snippet, tall, its input at 900px
+    showModal: page 0,0, focus true on input IN VIEW (579..600 in 0..600), content 345
+mx-bottom-sheet | the snippet, tall, its mx-text-field at 900px
+    show: page 0,0, focus true on input IN VIEW (560..584 in 300..600), content 656
+    showModal: page 0,0, focus true on input IN VIEW (560..584 in 300..600), content 656
+mx-side-sheet | the snippet, tall, its mx-text-field at 900px
+    showModal: page 0,0, focus true on input IN VIEW (560..584 in 0..600), content 380
+mx-bottom-sheet | the snippet, no box, its button, far below
+    show: page 0,0, focus true on button IN VIEW (579..600 in 300..600), content 921
+    showModal: page 0,0, focus true on button IN VIEW (579..600 in 300..600), content 921
+mx-side-sheet | the snippet, no box, its button, far below
+    showModal: page 0,0, focus true on button IN VIEW (579..600 in 0..600), content 645
+mx-bottom-sheet | the snippet, no box, its mx-button, far below
+    show: page 0,0, focus true on button OUT OF VIEW (1500..1540 in 300..600), content 0
+    showModal: page 0,0, focus true on button OUT OF VIEW (1500..1540 in 300..600), content 0
+mx-side-sheet | the snippet, no box, its mx-button, far below
+    showModal: page 0,0, focus true on button OUT OF VIEW (1224..1264 in 0..600), content 0
+mx-bottom-sheet | the snippet, no box, its input, far below
+    show: page 0,0, focus true on input IN VIEW (579..600 in 300..600), content 921
+    showModal: page 0,0, focus true on input IN VIEW (579..600 in 300..600), content 921
+mx-side-sheet | the snippet, no box, its input, far below
+    showModal: page 0,0, focus true on input IN VIEW (579..600 in 0..600), content 645
+mx-bottom-sheet | the snippet, no box, its mx-text-field, far below
+    show: page 0,0, focus true on input IN VIEW (560..584 in 300..600), content 956
+    showModal: page 0,0, focus true on input IN VIEW (560..584 in 300..600), content 956
+mx-side-sheet | the snippet, no box, its mx-text-field, far below
+    showModal: page 0,0, focus true on input IN VIEW (560..584 in 0..600), content 680
+mx-bottom-sheet | deep mx-filter-chip
+    show: page 0,0, focus true on button OUT OF VIEW (1500..1532 in 300..600), content 0
+    showModal: page 0,0, focus true on button OUT OF VIEW (1500..1532 in 300..600), content 0
+mx-side-sheet | deep mx-filter-chip
+    showModal: page 0,0, focus true on button OUT OF VIEW (1224..1256 in 0..600), content 0
+mx-bottom-sheet | deep mx-suggestion-chip
+    show: page 0,0, focus true on button OUT OF VIEW (1500..1532 in 300..600), content 0
+    showModal: page 0,0, focus true on button OUT OF VIEW (1500..1532 in 300..600), content 0
+mx-side-sheet | deep mx-suggestion-chip
+    showModal: page 0,0, focus true on button OUT OF VIEW (1224..1256 in 0..600), content 0
+mx-bottom-sheet | deep mx-search-bar
+    show: page 0,0, focus true on button OUT OF VIEW (1500..1556 in 300..600), content 0
+    showModal: page 0,0, focus true on button OUT OF VIEW (1500..1556 in 300..600), content 0
+mx-side-sheet | deep mx-search-bar
+    showModal: page 0,0, focus true on button OUT OF VIEW (1224..1280 in 0..600), content 0
+
+# probes/recheck-scroll, head with mutation M10 (no scroll below the first open shadow tree), chromium
+mx-bottom-sheet | a title, then a tall element with its button at its top
+    show: page 0,0, focus true on button IN VIEW (300..321 in 300..600), content 100, title OUT OF VIEW
+    showModal: page 0,0, focus true on button IN VIEW (300..321 in 300..600), content 100, title OUT OF VIEW
+mx-side-sheet | a title, then a tall element with its button at its top
+    showModal: page 0,0, focus true on button IN VIEW (0..21 in 0..600), content 124, title OUT OF VIEW
+mx-bottom-sheet | a title, then a tall element with its mx-button at its top
+    show: page 0,0, focus true on button IN VIEW (300..340 in 300..600), content 100, title OUT OF VIEW
+    showModal: page 0,0, focus true on button IN VIEW (300..340 in 300..600), content 100, title OUT OF VIEW
+mx-side-sheet | a title, then a tall element with its mx-button at its top
+    showModal: page 0,0, focus true on button IN VIEW (0..40 in 0..600), content 124, title OUT OF VIEW
+mx-bottom-sheet | a title, then a tall element with its input at its top
+    show: page 0,0, focus true on input IN VIEW (300..321 in 300..600), content 100, title OUT OF VIEW
+    showModal: page 0,0, focus true on input IN VIEW (300..321 in 300..600), content 100, title OUT OF VIEW
+mx-side-sheet | a title, then a tall element with its input at its top
+    showModal: page 0,0, focus true on input IN VIEW (0..21 in 0..600), content 124, title OUT OF VIEW
+mx-bottom-sheet | a title, then a tall element with its mx-text-field at its top
+    show: page 0,0, focus true on input IN VIEW (316..340 in 300..600), content 100, title OUT OF VIEW
+    showModal: page 0,0, focus true on input IN VIEW (316..340 in 300..600), content 100, title OUT OF VIEW
+mx-side-sheet | a title, then a tall element with its mx-text-field at its top
+    showModal: page 0,0, focus true on input IN VIEW (16..40 in 0..600), content 124, title OUT OF VIEW
+mx-bottom-sheet | a title, then a tall element with a closed tree, its button at its top
+    show: page 0,0, focus true on button IN VIEW (300..321 in 300..600), content 100, title OUT OF VIEW
+    showModal: page 0,0, focus true on button IN VIEW (300..321 in 300..600), content 100, title OUT OF VIEW
+mx-side-sheet | a title, then a tall element with a closed tree, its button at its top
+    showModal: page 0,0, focus true on button IN VIEW (0..21 in 0..600), content 124, title OUT OF VIEW
+mx-bottom-sheet | a title, then a text that takes focus, 1200px
+    show: page 0,0, focus true on div PARTLY (300..1500 in 300..600), content 100, title OUT OF VIEW
+    showModal: page 0,0, focus true on div PARTLY (300..1500 in 300..600), content 100, title OUT OF VIEW
+mx-side-sheet | a title, then a text that takes focus, 1200px
+    showModal: page 0,0, focus true on div PARTLY (0..1200 in 0..600), content 124, title OUT OF VIEW
+mx-bottom-sheet | a title, then a <button> in view
+    show: page 0,0, focus true on button IN VIEW (400..421 in 300..600), content 0, title IN VIEW
+    showModal: page 0,0, focus true on button IN VIEW (400..421 in 300..600), content 0, title IN VIEW
+mx-side-sheet | a title, then a <button> in view
+    showModal: page 0,0, focus true on button IN VIEW (124..145 in 0..600), content 0, title IN VIEW
+mx-bottom-sheet | a title, then an mx-button in view
+    show: page 0,0, focus true on button IN VIEW (400..440 in 300..600), content 0, title IN VIEW
+    showModal: page 0,0, focus true on button IN VIEW (400..440 in 300..600), content 0, title IN VIEW
+mx-side-sheet | a title, then an mx-button in view
+    showModal: page 0,0, focus true on button IN VIEW (124..164 in 0..600), content 0, title IN VIEW
+mx-bottom-sheet | tall open tree, its button at 900px
+    show: page 0,0, focus true on button IN VIEW (579..600 in 300..600), content 621
+    showModal: page 0,0, focus true on button IN VIEW (579..600 in 300..600), content 621
+mx-side-sheet | tall open tree, its button at 900px
+    showModal: page 0,0, focus true on button IN VIEW (579..600 in 0..600), content 345
+mx-bottom-sheet | tall open tree, its mx-button at 900px
+    show: page 0,0, focus true on button OUT OF VIEW (1200..1240 in 300..600), content 0
+    showModal: page 0,0, focus true on button OUT OF VIEW (1200..1240 in 300..600), content 0
+mx-side-sheet | tall open tree, its mx-button at 900px
+    showModal: page 0,0, focus true on button OUT OF VIEW (900..940 in 0..600), content 24
+mx-bottom-sheet | tall open tree, its input at 900px
+    show: page 0,0, focus true on input IN VIEW (579..600 in 300..600), content 621
+    showModal: page 0,0, focus true on input IN VIEW (579..600 in 300..600), content 621
+mx-side-sheet | tall open tree, its input at 900px
+    showModal: page 0,0, focus true on input IN VIEW (579..600 in 0..600), content 345
+mx-bottom-sheet | tall open tree, its mx-text-field at 900px
+    show: page 0,0, focus true on input IN VIEW (560..584 in 300..600), content 656
+    showModal: page 0,0, focus true on input IN VIEW (560..584 in 300..600), content 656
+mx-side-sheet | tall open tree, its mx-text-field at 900px
+    showModal: page 0,0, focus true on input IN VIEW (560..584 in 0..600), content 380
+mx-bottom-sheet | the snippet, tall, its button at 900px
+    show: page 0,0, focus true on button IN VIEW (579..600 in 300..600), content 621
+    showModal: page 0,0, focus true on button IN VIEW (579..600 in 300..600), content 621
+mx-side-sheet | the snippet, tall, its button at 900px
+    showModal: page 0,0, focus true on button IN VIEW (579..600 in 0..600), content 345
+mx-bottom-sheet | the snippet, tall, its mx-button at 900px
+    show: page 0,0, focus true on button OUT OF VIEW (1200..1240 in 300..600), content 0
+    showModal: page 0,0, focus true on button OUT OF VIEW (1200..1240 in 300..600), content 0
+mx-side-sheet | the snippet, tall, its mx-button at 900px
+    showModal: page 0,0, focus true on button OUT OF VIEW (900..940 in 0..600), content 24
+mx-bottom-sheet | the snippet, tall, its input at 900px
+    show: page 0,0, focus true on input IN VIEW (579..600 in 300..600), content 621
+    showModal: page 0,0, focus true on input IN VIEW (579..600 in 300..600), content 621
+mx-side-sheet | the snippet, tall, its input at 900px
+    showModal: page 0,0, focus true on input IN VIEW (579..600 in 0..600), content 345
+mx-bottom-sheet | the snippet, tall, its mx-text-field at 900px
+    show: page 0,0, focus true on input IN VIEW (560..584 in 300..600), content 656
+    showModal: page 0,0, focus true on input IN VIEW (560..584 in 300..600), content 656
+mx-side-sheet | the snippet, tall, its mx-text-field at 900px
+    showModal: page 0,0, focus true on input IN VIEW (560..584 in 0..600), content 380
+mx-bottom-sheet | the snippet, no box, its button, far below
+    show: page 0,0, focus true on button IN VIEW (579..600 in 300..600), content 921
+    showModal: page 0,0, focus true on button IN VIEW (579..600 in 300..600), content 921
+mx-side-sheet | the snippet, no box, its button, far below
+    showModal: page 0,0, focus true on button IN VIEW (579..600 in 0..600), content 645
+mx-bottom-sheet | the snippet, no box, its mx-button, far below
+    show: page 0,0, focus true on button OUT OF VIEW (1500..1540 in 300..600), content 0
+    showModal: page 0,0, focus true on button OUT OF VIEW (1500..1540 in 300..600), content 0
+mx-side-sheet | the snippet, no box, its mx-button, far below
+    showModal: page 0,0, focus true on button OUT OF VIEW (1224..1264 in 0..600), content 0
+mx-bottom-sheet | the snippet, no box, its input, far below
+    show: page 0,0, focus true on input IN VIEW (579..600 in 300..600), content 921
+    showModal: page 0,0, focus true on input IN VIEW (579..600 in 300..600), content 921
+mx-side-sheet | the snippet, no box, its input, far below
+    showModal: page 0,0, focus true on input IN VIEW (579..600 in 0..600), content 645
+mx-bottom-sheet | the snippet, no box, its mx-text-field, far below
+    show: page 0,0, focus true on input IN VIEW (560..584 in 300..600), content 956
+    showModal: page 0,0, focus true on input IN VIEW (560..584 in 300..600), content 956
+mx-side-sheet | the snippet, no box, its mx-text-field, far below
+    showModal: page 0,0, focus true on input IN VIEW (560..584 in 0..600), content 680
+mx-bottom-sheet | deep mx-filter-chip
+    show: page 0,0, focus true on button IN VIEW (568..600 in 300..600), content 932
+    showModal: page 0,0, focus true on button IN VIEW (568..600 in 300..600), content 932
+mx-side-sheet | deep mx-filter-chip
+    showModal: page 0,0, focus true on button IN VIEW (568..600 in 0..600), content 656
+mx-bottom-sheet | deep mx-suggestion-chip
+    show: page 0,0, focus true on button IN VIEW (568..600 in 300..600), content 932
+    showModal: page 0,0, focus true on button IN VIEW (568..600 in 300..600), content 932
+mx-side-sheet | deep mx-suggestion-chip
+    showModal: page 0,0, focus true on button IN VIEW (568..600 in 0..600), content 656
+mx-bottom-sheet | deep mx-search-bar
+    show: page 0,0, focus true on button IN VIEW (544..600 in 300..600), content 956
+    showModal: page 0,0, focus true on button IN VIEW (544..600 in 300..600), content 956
+mx-side-sheet | deep mx-search-bar
+    showModal: page 0,0, focus true on button IN VIEW (544..600 in 0..600), content 680
+
+# probes/into-view, head, chromium
+mx-bottom-sheet | deep <button>
+    show: page 0,0 -> 0,0, focus yes on button, IN VIEW (579..600 in 300..600), content 0,921, layer/host 0,0/0,0
+    showModal: page 0,0 -> 0,0, focus yes on button, IN VIEW (579..600 in 300..600), content 0,921, layer/host 0,0/0,0
+mx-side-sheet | deep <button>
+    showModal: page 0,0 -> 0,0, focus yes on button, IN VIEW (579..600 in 0..600), content 0,645, layer/host 0,0/0,0
+mx-bottom-sheet | deep mx-button
+    show: page 0,0 -> 0,0, focus yes on button, IN VIEW (560..600 in 300..600), content 0,940, layer/host 0,0/0,0
+    showModal: page 0,0 -> 0,0, focus yes on button, IN VIEW (560..600 in 300..600), content 0,940, layer/host 0,0/0,0
+mx-side-sheet | deep mx-button
+    showModal: page 0,0 -> 0,0, focus yes on button, IN VIEW (560..600 in 0..600), content 0,664, layer/host 0,0/0,0
+mx-bottom-sheet | last mx-button
+    show: page 0,0 -> 0,0, focus yes on button, IN VIEW (560..600 in 300..600), content 0,940, layer/host 0,0/0,0
+    showModal: page 0,0 -> 0,0, focus yes on button, IN VIEW (560..600 in 300..600), content 0,940, layer/host 0,0/0,0
+mx-side-sheet | last mx-button
+    showModal: page 0,0 -> 0,0, focus yes on button, IN VIEW (560..600 in 0..600), content 0,664, layer/host 0,0/0,0
+mx-bottom-sheet | deep mx-icon-button
+    show: page 0,0 -> 0,0, focus yes on button, IN VIEW (564..600 in 300..600), content 0,936, layer/host 0,0/0,0
+    showModal: page 0,0 -> 0,0, focus yes on button, IN VIEW (564..600 in 300..600), content 0,936, layer/host 0,0/0,0
+mx-side-sheet | deep mx-icon-button
+    showModal: page 0,0 -> 0,0, focus yes on button, IN VIEW (564..600 in 0..600), content 0,660, layer/host 0,0/0,0
+mx-bottom-sheet | deep mx-switch-button
+    show: page 0,0 -> 0,0, focus yes on button, IN VIEW (560..600 in 300..600), content 0,940, layer/host 0,0/0,0
+    showModal: page 0,0 -> 0,0, focus yes on button, IN VIEW (560..600 in 300..600), content 0,940, layer/host 0,0/0,0
+mx-side-sheet | deep mx-switch-button
+    showModal: page 0,0 -> 0,0, focus yes on button, IN VIEW (560..600 in 0..600), content 0,664, layer/host 0,0/0,0
+mx-bottom-sheet | deep mx-split-button
+    show: page 0,0 -> 0,0, focus yes on button, IN VIEW (560..600 in 300..600), content 0,940, layer/host 0,0/0,0
+    showModal: page 0,0 -> 0,0, focus yes on button, IN VIEW (560..600 in 300..600), content 0,940, layer/host 0,0/0,0
+mx-side-sheet | deep mx-split-button
+    showModal: page 0,0 -> 0,0, focus yes on button, IN VIEW (560..600 in 0..600), content 0,664, layer/host 0,0/0,0
+mx-bottom-sheet | deep mx-assist-chip
+    show: page 0,0 -> 0,0, focus yes on button, IN VIEW (568..600 in 300..600), content 0,932, layer/host 0,0/0,0
+    showModal: page 0,0 -> 0,0, focus yes on button, IN VIEW (568..600 in 300..600), content 0,932, layer/host 0,0/0,0
+mx-side-sheet | deep mx-assist-chip
+    showModal: page 0,0 -> 0,0, focus yes on button, IN VIEW (568..600 in 0..600), content 0,656, layer/host 0,0/0,0
+mx-bottom-sheet | deep mx-fab
+    show: page 0,0 -> 0,0, focus yes on button, IN VIEW (568..600 in 300..600), content 0,932, layer/host 0,0/0,0
+    showModal: page 0,0 -> 0,0, focus yes on button, IN VIEW (568..600 in 300..600), content 0,932, layer/host 0,0/0,0
+mx-side-sheet | deep mx-fab
+    showModal: page 0,0 -> 0,0, focus yes on button, IN VIEW (568..600 in 0..600), content 0,656, layer/host 0,0/0,0
+mx-bottom-sheet | deep mx-switch
+    show: page 0,0 -> 0,0, focus yes on mx-switch, IN VIEW (568..600 in 300..600), content 0,932, layer/host 0,0/0,0
+    showModal: page 0,0 -> 0,0, focus yes on mx-switch, IN VIEW (568..600 in 300..600), content 0,932, layer/host 0,0/0,0
+mx-side-sheet | deep mx-switch
+    showModal: page 0,0 -> 0,0, focus yes on mx-switch, IN VIEW (568..600 in 0..600), content 0,656, layer/host 0,0/0,0
+mx-bottom-sheet | deep mx-list-button-item
+    show: page 0,0 -> 0,0, focus yes on button, IN VIEW (544..600 in 300..600), content 0,956, layer/host 0,0/0,0
+    showModal: page 0,0 -> 0,0, focus yes on button, IN VIEW (544..600 in 300..600), content 0,956, layer/host 0,0/0,0
+mx-side-sheet | deep mx-list-button-item
+    showModal: page 0,0 -> 0,0, focus yes on button, IN VIEW (544..600 in 0..600), content 0,680, layer/host 0,0/0,0
+mx-bottom-sheet | deep mx-text-field
+    show: page 0,0 -> 0,0, focus yes on input, IN VIEW (560..584 in 300..600), content 0,956, layer/host 0,0/0,0
+    showModal: page 0,0 -> 0,0, focus yes on input, IN VIEW (560..584 in 300..600), content 0,956, layer/host 0,0/0,0
+mx-side-sheet | deep mx-text-field
+    showModal: page 0,0 -> 0,0, focus yes on input, IN VIEW (560..584 in 0..600), content 0,680, layer/host 0,0/0,0
+mx-bottom-sheet | deep mx-button autofocus after a button
+    show: page 0,0 -> 0,0, focus yes on button, IN VIEW (560..600 in 300..600), content 0,961, layer/host 0,0/0,0
+    showModal: page 0,0 -> 0,0, focus yes on button, IN VIEW (560..600 in 300..600), content 0,961, layer/host 0,0/0,0
+mx-side-sheet | deep mx-button autofocus after a button
+    showModal: page 0,0 -> 0,0, focus yes on button, IN VIEW (560..600 in 0..600), content 0,685, layer/host 0,0/0,0
+mx-bottom-sheet | page element, tall, its button at 900px
+    show: page 0,0 -> 0,0, focus yes on button, IN VIEW (579..600 in 300..600), content 0,621, layer/host 0,0/0,0
+    showModal: page 0,0 -> 0,0, focus yes on button, IN VIEW (579..600 in 300..600), content 0,621, layer/host 0,0/0,0
+mx-side-sheet | page element, tall, its button at 900px
+    showModal: page 0,0 -> 0,0, focus yes on button, IN VIEW (579..600 in 0..600), content 0,345, layer/host 0,0/0,0
+mx-bottom-sheet | top <input value>
+    show: page 0,0 -> 0,0, focus yes on input, IN VIEW (579..600 in 579..600), content 0,0, layer/host 0,0/0,0
+    showModal: page 0,0 -> 0,0, focus yes on input, IN VIEW (579..600 in 579..600), content 0,0, layer/host 0,0/0,0
+mx-side-sheet | top <input value>
+    showModal: page 0,0 -> 0,0, focus yes on input, IN VIEW (24..45 in 0..600), content 0,0, layer/host 0,0/0,0
+mx-bottom-sheet | top mx-text-field, selected
+    show: page 0,0 -> 0,0, focus yes on input, IN VIEW (560..584 in 544..600), content 0,0, layer/host 0,0/0,0
+    showModal: page 0,0 -> 0,0, focus yes on input, IN VIEW (560..584 in 544..600), content 0,0, layer/host 0,0/0,0
+mx-side-sheet | top mx-text-field, selected
+    showModal: page 0,0 -> 0,0, focus yes on input, IN VIEW (40..64 in 0..600), content 0,0, layer/host 0,0/0,0
+mx-bottom-sheet | deep <input value>
+    show: page 0,0 -> 0,0, focus yes on input, IN VIEW (579..600 in 300..600), content 0,921, layer/host 0,0/0,0
+    showModal: page 0,0 -> 0,0, focus yes on input, IN VIEW (579..600 in 300..600), content 0,921, layer/host 0,0/0,0
+mx-side-sheet | deep <input value>
+    showModal: page 0,0 -> 0,0, focus yes on input, IN VIEW (579..600 in 0..600), content 0,645, layer/host 0,0/0,0
+page at 300,500  | deep <button>
+    show: page 300,500 -> 300,500, focus yes on button, IN VIEW (579..600 in 300..600), content 0,921, layer/host 0,0/0,0
+    showModal: page 300,500 -> 300,500, focus yes on button, IN VIEW (579..600 in 300..600), content 0,921, layer/host 0,0/0,0
+    side showModal: page 300,500 -> 300,500, focus yes on button, IN VIEW (579..600 in 0..600), content 0,645, layer/host 0,0/0,0
+page at 300,500 scroll-behavior: smooth | deep <button>
+    show: page 300,500 -> 300,500, focus yes on button, IN VIEW (579..600 in 300..600), content 0,921, layer/host 0,0/0,0
+    showModal: page 300,500 -> 300,500, focus yes on button, IN VIEW (579..600 in 300..600), content 0,921, layer/host 0,0/0,0
+    side showModal: page 300,500 -> 300,500, focus yes on button, IN VIEW (579..600 in 0..600), content 0,645, layer/host 0,0/0,0
+page at 300,500  | top <input value>
+    show: page 300,500 -> 300,500, focus yes on input, IN VIEW (579..600 in 579..600), content 0,0, layer/host 0,0/0,0
+    showModal: page 300,500 -> 300,500, focus yes on input, IN VIEW (579..600 in 579..600), content 0,0, layer/host 0,0/0,0
+    side showModal: page 300,500 -> 300,500, focus yes on input, IN VIEW (24..45 in 0..600), content 0,0, layer/host 0,0/0,0
+page at 300,500 scroll-behavior: smooth | top <input value>
+    show: page 300,500 -> 300,500, focus yes on input, IN VIEW (579..600 in 579..600), content 0,0, layer/host 0,0/0,0
+    showModal: page 300,500 -> 300,500, focus yes on input, IN VIEW (579..600 in 579..600), content 0,0, layer/host 0,0/0,0
+    side showModal: page 300,500 -> 300,500, focus yes on input, IN VIEW (24..45 in 0..600), content 0,0, layer/host 0,0/0,0
+page at 300,500  | deep <input value>
+    show: page 300,500 -> 300,500, focus yes on input, IN VIEW (579..600 in 300..600), content 0,921, layer/host 0,0/0,0
+    showModal: page 300,500 -> 300,500, focus yes on input, IN VIEW (579..600 in 300..600), content 0,921, layer/host 0,0/0,0
+    side showModal: page 300,500 -> 300,500, focus yes on input, IN VIEW (579..600 in 0..600), content 0,645, layer/host 0,0/0,0
+page at 300,500 scroll-behavior: smooth | deep <input value>
+    show: page 300,500 -> 300,500, focus yes on input, IN VIEW (579..600 in 300..600), content 0,921, layer/host 0,0/0,0
+    showModal: page 300,500 -> 300,500, focus yes on input, IN VIEW (579..600 in 300..600), content 0,921, layer/host 0,0/0,0
+    side showModal: page 300,500 -> 300,500, focus yes on input, IN VIEW (579..600 in 0..600), content 0,645, layer/host 0,0/0,0
+
+# probes/into-view, head, firefox
+mx-bottom-sheet | deep <button>
+    show: page 0,0 -> 0,0, focus yes on button, IN VIEW (577..600 in 300..600), content 0,923, layer/host 0,0/0,0
+    showModal: page 0,0 -> 0,0, focus yes on button, IN VIEW (577..600 in 300..600), content 0,923, layer/host 0,0/0,0
+mx-side-sheet | deep <button>
+    showModal: page 0,0 -> 0,0, focus yes on button, IN VIEW (577..600 in 0..600), content 0,647, layer/host 0,0/0,0
+mx-bottom-sheet | deep mx-button
+    show: page 0,0 -> 0,0, focus yes on button, IN VIEW (560..600 in 300..600), content 0,940, layer/host 0,0/0,0
+    showModal: page 0,0 -> 0,0, focus yes on button, IN VIEW (560..600 in 300..600), content 0,940, layer/host 0,0/0,0
+mx-side-sheet | deep mx-button
+    showModal: page 0,0 -> 0,0, focus yes on button, IN VIEW (560..600 in 0..600), content 0,664, layer/host 0,0/0,0
+mx-bottom-sheet | last mx-button
+    show: page 0,0 -> 0,0, focus yes on button, IN VIEW (560..600 in 300..600), content 0,940, layer/host 0,0/0,0
+    showModal: page 0,0 -> 0,0, focus yes on button, IN VIEW (560..600 in 300..600), content 0,940, layer/host 0,0/0,0
+mx-side-sheet | last mx-button
+    showModal: page 0,0 -> 0,0, focus yes on button, IN VIEW (560..600 in 0..600), content 0,664, layer/host 0,0/0,0
+mx-bottom-sheet | deep mx-icon-button
+    show: page 0,0 -> 0,0, focus yes on button, IN VIEW (564..600 in 300..600), content 0,936, layer/host 0,0/0,0
+    showModal: page 0,0 -> 0,0, focus yes on button, IN VIEW (564..600 in 300..600), content 0,936, layer/host 0,0/0,0
+mx-side-sheet | deep mx-icon-button
+    showModal: page 0,0 -> 0,0, focus yes on button, IN VIEW (564..600 in 0..600), content 0,660, layer/host 0,0/0,0
+mx-bottom-sheet | deep mx-switch-button
+    show: page 0,0 -> 0,0, focus yes on button, IN VIEW (560..600 in 300..600), content 0,940, layer/host 0,0/0,0
+    showModal: page 0,0 -> 0,0, focus yes on button, IN VIEW (560..600 in 300..600), content 0,940, layer/host 0,0/0,0
+mx-side-sheet | deep mx-switch-button
+    showModal: page 0,0 -> 0,0, focus yes on button, IN VIEW (560..600 in 0..600), content 0,664, layer/host 0,0/0,0
+mx-bottom-sheet | deep mx-split-button
+    show: page 0,0 -> 0,0, focus yes on button, IN VIEW (560..600 in 300..600), content 0,940, layer/host 0,0/0,0
+    showModal: page 0,0 -> 0,0, focus yes on button, IN VIEW (560..600 in 300..600), content 0,940, layer/host 0,0/0,0
+mx-side-sheet | deep mx-split-button
+    showModal: page 0,0 -> 0,0, focus yes on button, IN VIEW (560..600 in 0..600), content 0,664, layer/host 0,0/0,0
+mx-bottom-sheet | deep mx-assist-chip
+    show: page 0,0 -> 0,0, focus yes on button, IN VIEW (568..600 in 300..600), content 0,932, layer/host 0,0/0,0
+    showModal: page 0,0 -> 0,0, focus yes on button, IN VIEW (568..600 in 300..600), content 0,932, layer/host 0,0/0,0
+mx-side-sheet | deep mx-assist-chip
+    showModal: page 0,0 -> 0,0, focus yes on button, IN VIEW (568..600 in 0..600), content 0,656, layer/host 0,0/0,0
+mx-bottom-sheet | deep mx-fab
+    show: page 0,0 -> 0,0, focus yes on button, IN VIEW (568..600 in 300..600), content 0,932, layer/host 0,0/0,0
+    showModal: page 0,0 -> 0,0, focus yes on button, IN VIEW (568..600 in 300..600), content 0,932, layer/host 0,0/0,0
+mx-side-sheet | deep mx-fab
+    showModal: page 0,0 -> 0,0, focus yes on button, IN VIEW (568..600 in 0..600), content 0,656, layer/host 0,0/0,0
+mx-bottom-sheet | deep mx-switch
+    show: page 0,0 -> 0,0, focus yes on mx-switch, IN VIEW (568..600 in 300..600), content 0,932, layer/host 0,0/0,0
+    showModal: page 0,0 -> 0,0, focus yes on mx-switch, IN VIEW (568..600 in 300..600), content 0,932, layer/host 0,0/0,0
+mx-side-sheet | deep mx-switch
+    showModal: page 0,0 -> 0,0, focus yes on mx-switch, IN VIEW (568..600 in 0..600), content 0,656, layer/host 0,0/0,0
+mx-bottom-sheet | deep mx-list-button-item
+    show: page 0,0 -> 0,0, focus yes on button, IN VIEW (544..600 in 300..600), content 0,956, layer/host 0,0/0,0
+    showModal: page 0,0 -> 0,0, focus yes on button, IN VIEW (544..600 in 300..600), content 0,956, layer/host 0,0/0,0
+mx-side-sheet | deep mx-list-button-item
+    showModal: page 0,0 -> 0,0, focus yes on button, IN VIEW (544..600 in 0..600), content 0,680, layer/host 0,0/0,0
+mx-bottom-sheet | deep mx-text-field
+    show: page 0,0 -> 0,0, focus yes on input, IN VIEW (560..584 in 300..600), content 0,956, layer/host 0,0/0,0
+    showModal: page 0,0 -> 0,0, focus yes on input, IN VIEW (560..584 in 300..600), content 0,956, layer/host 0,0/0,0
+mx-side-sheet | deep mx-text-field
+    showModal: page 0,0 -> 0,0, focus yes on input, IN VIEW (560..584 in 0..600), content 0,680, layer/host 0,0/0,0
+mx-bottom-sheet | deep mx-button autofocus after a button
+    show: page 0,0 -> 0,0, focus yes on button, IN VIEW (560..600 in 300..600), content 0,963, layer/host 0,0/0,0
+    showModal: page 0,0 -> 0,0, focus yes on button, IN VIEW (560..600 in 300..600), content 0,963, layer/host 0,0/0,0
+mx-side-sheet | deep mx-button autofocus after a button
+    showModal: page 0,0 -> 0,0, focus yes on button, IN VIEW (560..600 in 0..600), content 0,687, layer/host 0,0/0,0
+mx-bottom-sheet | page element, tall, its button at 900px
+    show: page 0,0 -> 0,0, focus yes on button, IN VIEW (577..600 in 300..600), content 0,623, layer/host 0,0/0,0
+    showModal: page 0,0 -> 0,0, focus yes on button, IN VIEW (577..600 in 300..600), content 0,623, layer/host 0,0/0,0
+mx-side-sheet | page element, tall, its button at 900px
+    showModal: page 0,0 -> 0,0, focus yes on button, IN VIEW (577..600 in 0..600), content 0,347, layer/host 0,0/0,0
+mx-bottom-sheet | top <input value>
+    show: page 0,0 -> 0,0, focus yes on input, IN VIEW (577..600 in 577..600), content 0,0, layer/host 0,0/0,0
+    showModal: page 0,0 -> 0,0, focus yes on input, IN VIEW (577..600 in 577..600), content 0,0, layer/host 0,0/0,0
+mx-side-sheet | top <input value>
+    showModal: page 0,0 -> 0,0, focus yes on input, IN VIEW (24..47 in 0..600), content 0,0, layer/host 0,0/0,0
+mx-bottom-sheet | top mx-text-field, selected
+    show: page 0,0 -> 0,0, focus yes on input, IN VIEW (560..584 in 544..600), content 0,0, layer/host 0,0/0,0
+    showModal: page 0,0 -> 0,0, focus yes on input, IN VIEW (560..584 in 544..600), content 0,0, layer/host 0,0/0,0
+mx-side-sheet | top mx-text-field, selected
+    showModal: page 0,0 -> 0,0, focus yes on input, IN VIEW (40..64 in 0..600), content 0,0, layer/host 0,0/0,0
+mx-bottom-sheet | deep <input value>
+    show: page 0,0 -> 0,0, focus yes on input, IN VIEW (577..600 in 300..600), content 0,923, layer/host 0,0/0,0
+    showModal: page 0,0 -> 0,0, focus yes on input, IN VIEW (577..600 in 300..600), content 0,923, layer/host 0,0/0,0
+mx-side-sheet | deep <input value>
+    showModal: page 0,0 -> 0,0, focus yes on input, IN VIEW (577..600 in 0..600), content 0,647, layer/host 0,0/0,0
+page at 300,500  | deep <button>
+    show: page 300,500 -> 300,500, focus yes on button, IN VIEW (577..600 in 300..600), content 0,923, layer/host 0,0/0,0
+    showModal: page 300,500 -> 300,500, focus yes on button, IN VIEW (577..600 in 300..600), content 0,923, layer/host 0,0/0,0
+    side showModal: page 300,500 -> 300,500, focus yes on button, IN VIEW (577..600 in 0..600), content 0,647, layer/host 0,0/0,0
+page at 300,500 scroll-behavior: smooth | deep <button>
+    show: page 300,500 -> 300,500, focus yes on button, IN VIEW (577..600 in 300..600), content 0,923, layer/host 0,0/0,0
+    showModal: page 300,500 -> 300,500, focus yes on button, IN VIEW (577..600 in 300..600), content 0,923, layer/host 0,0/0,0
+    side showModal: page 300,500 -> 300,500, focus yes on button, IN VIEW (577..600 in 0..600), content 0,647, layer/host 0,0/0,0
+page at 300,500  | top <input value>
+    show: page 300,500 -> 300,500, focus yes on input, IN VIEW (577..600 in 577..600), content 0,0, layer/host 0,0/0,0
+    showModal: page 300,500 -> 300,500, focus yes on input, IN VIEW (577..600 in 577..600), content 0,0, layer/host 0,0/0,0
+    side showModal: page 300,500 -> 300,500, focus yes on input, IN VIEW (24..47 in 0..600), content 0,0, layer/host 0,0/0,0
+page at 300,500 scroll-behavior: smooth | top <input value>
+    show: page 300,500 -> 300,500, focus yes on input, IN VIEW (577..600 in 577..600), content 0,0, layer/host 0,0/0,0
+    showModal: page 300,500 -> 300,500, focus yes on input, IN VIEW (577..600 in 577..600), content 0,0, layer/host 0,0/0,0
+    side showModal: page 300,500 -> 300,500, focus yes on input, IN VIEW (24..47 in 0..600), content 0,0, layer/host 0,0/0,0
+page at 300,500  | deep <input value>
+    show: page 300,500 -> 300,500, focus yes on input, IN VIEW (577..600 in 300..600), content 0,923, layer/host 0,0/0,0
+    showModal: page 300,500 -> 300,500, focus yes on input, IN VIEW (577..600 in 300..600), content 0,923, layer/host 0,0/0,0
+    side showModal: page 300,500 -> 300,500, focus yes on input, IN VIEW (577..600 in 0..600), content 0,647, layer/host 0,0/0,0
+page at 300,500 scroll-behavior: smooth | deep <input value>
+    show: page 300,500 -> 300,500, focus yes on input, IN VIEW (577..600 in 300..600), content 0,923, layer/host 0,0/0,0
+    showModal: page 300,500 -> 300,500, focus yes on input, IN VIEW (577..600 in 300..600), content 0,923, layer/host 0,0/0,0
+    side showModal: page 300,500 -> 300,500, focus yes on input, IN VIEW (577..600 in 0..600), content 0,647, layer/host 0,0/0,0
+
+# probes/into-view, head, webkit
+mx-bottom-sheet | deep <button>
+    show: page 0,0 -> 0,0, focus yes on button, IN VIEW (570..600 in 300..600), content 0,930, layer/host 0,0/0,0
+    showModal: page 0,0 -> 0,0, focus yes on button, IN VIEW (570..600 in 300..600), content 0,930, layer/host 0,0/0,0
+mx-side-sheet | deep <button>
+    showModal: page 0,0 -> 0,0, focus yes on button, IN VIEW (570..600 in 0..600), content 0,654, layer/host 0,0/0,0
+mx-bottom-sheet | deep mx-button
+    show: page 0,0 -> 0,0, focus yes on button, IN VIEW (560..600 in 300..600), content 0,940, layer/host 0,0/0,0
+    showModal: page 0,0 -> 0,0, focus yes on button, IN VIEW (560..600 in 300..600), content 0,940, layer/host 0,0/0,0
+mx-side-sheet | deep mx-button
+    showModal: page 0,0 -> 0,0, focus yes on button, IN VIEW (560..600 in 0..600), content 0,664, layer/host 0,0/0,0
+mx-bottom-sheet | last mx-button
+    show: page 0,0 -> 0,0, focus yes on button, IN VIEW (560..600 in 300..600), content 0,940, layer/host 0,0/0,0
+    showModal: page 0,0 -> 0,0, focus yes on button, IN VIEW (560..600 in 300..600), content 0,940, layer/host 0,0/0,0
+mx-side-sheet | last mx-button
+    showModal: page 0,0 -> 0,0, focus yes on button, IN VIEW (560..600 in 0..600), content 0,664, layer/host 0,0/0,0
+mx-bottom-sheet | deep mx-icon-button
+    show: page 0,0 -> 0,0, focus yes on button, IN VIEW (564..600 in 300..600), content 0,936, layer/host 0,0/0,0
+    showModal: page 0,0 -> 0,0, focus yes on button, IN VIEW (564..600 in 300..600), content 0,936, layer/host 0,0/0,0
+mx-side-sheet | deep mx-icon-button
+    showModal: page 0,0 -> 0,0, focus yes on button, IN VIEW (564..600 in 0..600), content 0,660, layer/host 0,0/0,0
+mx-bottom-sheet | deep mx-switch-button
+    show: page 0,0 -> 0,0, focus yes on button, IN VIEW (560..600 in 300..600), content 0,940, layer/host 0,0/0,0
+    showModal: page 0,0 -> 0,0, focus yes on button, IN VIEW (560..600 in 300..600), content 0,940, layer/host 0,0/0,0
+mx-side-sheet | deep mx-switch-button
+    showModal: page 0,0 -> 0,0, focus yes on button, IN VIEW (560..600 in 0..600), content 0,664, layer/host 0,0/0,0
+mx-bottom-sheet | deep mx-split-button
+    show: page 0,0 -> 0,0, focus yes on button, IN VIEW (560..600 in 300..600), content 0,940, layer/host 0,0/0,0
+    showModal: page 0,0 -> 0,0, focus yes on button, IN VIEW (560..600 in 300..600), content 0,940, layer/host 0,0/0,0
+mx-side-sheet | deep mx-split-button
+    showModal: page 0,0 -> 0,0, focus yes on button, IN VIEW (560..600 in 0..600), content 0,664, layer/host 0,0/0,0
+mx-bottom-sheet | deep mx-assist-chip
+    show: page 0,0 -> 0,0, focus yes on button, IN VIEW (568..600 in 300..600), content 0,932, layer/host 0,0/0,0
+    showModal: page 0,0 -> 0,0, focus yes on button, IN VIEW (568..600 in 300..600), content 0,932, layer/host 0,0/0,0
+mx-side-sheet | deep mx-assist-chip
+    showModal: page 0,0 -> 0,0, focus yes on button, IN VIEW (568..600 in 0..600), content 0,656, layer/host 0,0/0,0
+mx-bottom-sheet | deep mx-fab
+    show: page 0,0 -> 0,0, focus yes on button, IN VIEW (568..600 in 300..600), content 0,932, layer/host 0,0/0,0
+    showModal: page 0,0 -> 0,0, focus yes on button, IN VIEW (568..600 in 300..600), content 0,932, layer/host 0,0/0,0
+mx-side-sheet | deep mx-fab
+    showModal: page 0,0 -> 0,0, focus yes on button, IN VIEW (568..600 in 0..600), content 0,656, layer/host 0,0/0,0
+mx-bottom-sheet | deep mx-switch
+    show: page 0,0 -> 0,0, focus yes on mx-switch, IN VIEW (568..600 in 300..600), content 0,932, layer/host 0,0/0,0
+    showModal: page 0,0 -> 0,0, focus yes on mx-switch, IN VIEW (568..600 in 300..600), content 0,932, layer/host 0,0/0,0
+mx-side-sheet | deep mx-switch
+    showModal: page 0,0 -> 0,0, focus yes on mx-switch, IN VIEW (568..600 in 0..600), content 0,656, layer/host 0,0/0,0
+mx-bottom-sheet | deep mx-list-button-item
+    show: page 0,0 -> 0,0, focus yes on button, IN VIEW (544..600 in 300..600), content 0,956, layer/host 0,0/0,0
+    showModal: page 0,0 -> 0,0, focus yes on button, IN VIEW (544..600 in 300..600), content 0,956, layer/host 0,0/0,0
+mx-side-sheet | deep mx-list-button-item
+    showModal: page 0,0 -> 0,0, focus yes on button, IN VIEW (544..600 in 0..600), content 0,680, layer/host 0,0/0,0
+mx-bottom-sheet | deep mx-text-field
+    show: page 0,0 -> 0,0, focus yes on input, IN VIEW (560..584 in 300..600), content 0,956, layer/host 0,0/0,0
+    showModal: page 0,0 -> 0,0, focus yes on input, IN VIEW (560..584 in 300..600), content 0,956, layer/host 0,0/0,0
+mx-side-sheet | deep mx-text-field
+    showModal: page 0,0 -> 0,0, focus yes on input, IN VIEW (560..584 in 0..600), content 0,680, layer/host 0,0/0,0
+mx-bottom-sheet | deep mx-button autofocus after a button
+    show: page 0,0 -> 0,0, focus yes on button, IN VIEW (560..600 in 300..600), content 0,970, layer/host 0,0/0,0
+    showModal: page 0,0 -> 0,0, focus yes on button, IN VIEW (560..600 in 300..600), content 0,970, layer/host 0,0/0,0
+mx-side-sheet | deep mx-button autofocus after a button
+    showModal: page 0,0 -> 0,0, focus yes on button, IN VIEW (560..600 in 0..600), content 0,694, layer/host 0,0/0,0
+mx-bottom-sheet | page element, tall, its button at 900px
+    show: page 0,0 -> 0,0, focus yes on button, IN VIEW (570..600 in 300..600), content 0,630, layer/host 0,0/0,0
+    showModal: page 0,0 -> 0,0, focus yes on button, IN VIEW (570..600 in 300..600), content 0,630, layer/host 0,0/0,0
+mx-side-sheet | page element, tall, its button at 900px
+    showModal: page 0,0 -> 0,0, focus yes on button, IN VIEW (570..600 in 0..600), content 0,354, layer/host 0,0/0,0
+mx-bottom-sheet | top <input value>
+    show: page 0,0 -> 0,0, focus yes on input, IN VIEW (573..600 in 573..600), content 0,0, layer/host 0,0/0,0
+    showModal: page 0,0 -> 0,0, focus yes on input, IN VIEW (573..600 in 573..600), content 0,0, layer/host 0,0/0,0
+mx-side-sheet | top <input value>
+    showModal: page 0,0 -> 0,0, focus yes on input, IN VIEW (24..51 in 0..600), content 0,0, layer/host 0,0/0,0
+mx-bottom-sheet | top mx-text-field, selected
+    show: page 0,0 -> 0,0, focus yes on input, IN VIEW (560..584 in 544..600), content 0,0, layer/host 0,0/0,0
+    showModal: page 0,0 -> 0,0, focus yes on input, IN VIEW (560..584 in 544..600), content 0,0, layer/host 0,0/0,0
+mx-side-sheet | top mx-text-field, selected
+    showModal: page 0,0 -> 0,0, focus yes on input, IN VIEW (40..64 in 0..600), content 0,0, layer/host 0,0/0,0
+mx-bottom-sheet | deep <input value>
+    show: page 0,0 -> 0,0, focus yes on input, IN VIEW (573..600 in 300..600), content 0,927, layer/host 0,0/0,0
+    showModal: page 0,0 -> 0,0, focus yes on input, IN VIEW (573..600 in 300..600), content 0,927, layer/host 0,0/0,0
+mx-side-sheet | deep <input value>
+    showModal: page 0,0 -> 0,0, focus yes on input, IN VIEW (573..600 in 0..600), content 0,651, layer/host 0,0/0,0
+page at 300,500  | deep <button>
+    show: page 300,500 -> 300,500, focus yes on button, IN VIEW (570..600 in 300..600), content 0,930, layer/host 0,0/0,0
+    showModal: page 300,500 -> 300,500, focus yes on button, IN VIEW (570..600 in 300..600), content 0,930, layer/host 0,0/0,0
+    side showModal: page 300,500 -> 300,500, focus yes on button, IN VIEW (570..600 in 0..600), content 0,654, layer/host 0,0/0,0
+page at 300,500 scroll-behavior: smooth | deep <button>
+    show: page 300,500 -> 300,500, focus yes on button, IN VIEW (570..600 in 300..600), content 0,930, layer/host 0,0/0,0
+    showModal: page 300,500 -> 300,500, focus yes on button, IN VIEW (570..600 in 300..600), content 0,930, layer/host 0,0/0,0
+    side showModal: page 300,500 -> 300,500, focus yes on button, IN VIEW (570..600 in 0..600), content 0,654, layer/host 0,0/0,0
+page at 300,500  | top <input value>
+    show: page 300,500 -> 300,500, focus yes on input, IN VIEW (573..600 in 573..600), content 0,0, layer/host 0,0/0,0
+    showModal: page 300,500 -> 300,500, focus yes on input, IN VIEW (573..600 in 573..600), content 0,0, layer/host 0,0/0,0
+    side showModal: page 300,500 -> 300,500, focus yes on input, IN VIEW (24..51 in 0..600), content 0,0, layer/host 0,0/0,0
+page at 300,500 scroll-behavior: smooth | top <input value>
+    show: page 300,500 -> 300,500, focus yes on input, IN VIEW (573..600 in 573..600), content 0,0, layer/host 0,0/0,0
+    showModal: page 300,500 -> 300,500, focus yes on input, IN VIEW (573..600 in 573..600), content 0,0, layer/host 0,0/0,0
+    side showModal: page 300,500 -> 300,500, focus yes on input, IN VIEW (24..51 in 0..600), content 0,0, layer/host 0,0/0,0
+page at 300,500  | deep <input value>
+    show: page 300,500 -> 300,500, focus yes on input, IN VIEW (573..600 in 300..600), content 0,927, layer/host 0,0/0,0
+    showModal: page 300,500 -> 300,500, focus yes on input, IN VIEW (573..600 in 300..600), content 0,927, layer/host 0,0/0,0
+    side showModal: page 300,500 -> 300,500, focus yes on input, IN VIEW (573..600 in 0..600), content 0,651, layer/host 0,0/0,0
+page at 300,500 scroll-behavior: smooth | deep <input value>
+    show: page 300,500 -> 300,500, focus yes on input, IN VIEW (573..600 in 300..600), content 0,927, layer/host 0,0/0,0
+    showModal: page 300,500 -> 300,500, focus yes on input, IN VIEW (573..600 in 300..600), content 0,927, layer/host 0,0/0,0
+    side showModal: page 300,500 -> 300,500, focus yes on input, IN VIEW (573..600 in 0..600), content 0,651, layer/host 0,0/0,0

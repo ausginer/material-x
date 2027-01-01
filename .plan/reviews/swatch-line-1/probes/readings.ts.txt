@@ -1,0 +1,100 @@
+/*
+ * What no row reads of the swatches, on the build with a page of each project:
+ * the line at 1 and 2 image pixels to a CSS pixel against the line before the
+ * unit, the turn at its half, and a scheme that the visitor chose against the
+ * system's. Run in a copy of the tree, after a build.
+ *
+ * node review/readings.ts <engine>
+ */
+import { resolve } from 'node:path';
+import * as playwright from 'playwright';
+import { PNG } from 'pngjs';
+import { contrast } from '../packages/site/tests/support/contrast.ts';
+import { serveSite } from '../packages/site/tests/support/serve.ts';
+import { readSwatch } from '../packages/site/tests/support/swatch.ts';
+
+const engine = process.argv[2] as 'chromium' | 'firefox' | 'webkit';
+const server = await serveSite(resolve(import.meta.dirname, '../packages/site/tests/fixture/dist/projects'));
+const browser = await playwright[engine].launch(engine === 'chromium' ? { channel: 'chromium' } : {});
+const OLD = '.swatch::before{background-color:var(--md-sys-color-outline)!important;scale:calc((var(--swatch-size) + 3)/var(--swatch-size))!important}.swatch::after{display:none!important}.swatch .shape{scale:1!important}';
+const ALONE = '.swatch .shape,.swatch mx-icon{visibility:hidden!important}';
+// Without the middle, the line before the unit is a whole shape: a copy at the
+// shape's size in the panel's color stands for the middle.
+const OLD_ALONE = '.swatch::before{background-color:var(--md-sys-color-outline)!important;scale:calc((var(--swatch-size) + 3)/var(--swatch-size))!important}.swatch::after{scale:1!important}';
+type Options = { path: string; scheme: 'light' | 'dark'; scale: number; still?: boolean };
+async function open({ path, scheme, scale, still = true }: Options) {
+  const context = await browser.newContext({ deviceScaleFactor: scale, colorScheme: scheme, reducedMotion: still ? 'reduce' : 'no-preference', viewport: { width: 1280, height: 900 } });
+  const page = await context.newPage();
+  await page.goto(server.url + path);
+  await page.waitForFunction(() => customElements.get('mx-icon-button') && !document.documentElement.hasAttribute('data-fonts'));
+  await page.locator('mx-icon-button.palette').click();
+  await page.waitForFunction(() => document.querySelector('#picker')!.matches(':popover-open'));
+  await page.waitForTimeout(700);
+  await page.mouse.move(2, 2);
+  return page;
+}
+/** The least, over 360 directions, of the line's greatest contrast on the way out. */
+async function faintest(page: playwright.Page, swatch: playwright.Locator, scale: number) {
+  const { x, y } = (await swatch.boundingBox())!;
+  const clip = { x: Math.floor(x) - 4, y: Math.floor(y) - 4, width: 57, height: 57 };
+  const { data, width } = PNG.sync.read(await page.screenshot({ clip }));
+  const at = (r: number, a: number) => {
+    const p = Math.floor((y - clip.y + 24 + r * Math.sin(a)) * scale) * width + Math.floor((x - clip.x + 24 + r * Math.cos(a)) * scale);
+    return 'rgb(' + [...data.subarray(p * 4, p * 4 + 3)].join(', ') + ')';
+  };
+  const panel = 'rgb(' + [...data.subarray(0, 3)].join(', ') + ')';
+  const all: number[] = [];
+  for (let d = 0; d < 360; d++) {
+    let best = 1;
+    for (let r = 13; r < 25.5; r += 0.25) best = Math.max(best, contrast(at(r, (d * Math.PI) / 180), panel));
+    all.push(best);
+  }
+  all.sort((a, b) => a - b);
+  return { least: all[0]!, median: all[180]!, under3: all.filter((c) => c < 3).length };
+}
+const PATHS = ['material-x', 'box-quad', 'drag', 'core'];
+console.log('# ' + engine + ' ' + browser.version());
+console.log('## The line alone: the least and the median, over 360 directions, of its greatest contrast with the panel, and the directions under 3:1. now | before the unit');
+for (const scale of [1, 2]) for (const id of PATHS) for (const scheme of ['light', 'dark'] as const) {
+  const out: string[][] = [];
+  for (const css of [ALONE, ALONE + OLD_ALONE]) {
+    const page = await open({ path: 'projects/' + id + '/', scheme, scale });
+    await page.addStyleTag({ content: css });
+    const row: string[] = [];
+    for (const swatch of await page.locator('#picker .swatch').all()) { const f = await faintest(page, swatch, scale); row.push(f.least.toFixed(2) + '/' + f.median.toFixed(2) + ' (' + f.under3 + ')'); }
+    out.push(row);
+    await page.context().close();
+  }
+  console.log(scale + 'x ' + id + ' ' + scheme + ': ' + out[0]!.join(', ') + ' | ' + out[1]!.join(', '));
+}
+console.log('## The turn: the second swatch is chosen, and its and the first one\'s copies are held at a time');
+for (const id of PATHS) {
+  const page = await open({ path: 'projects/' + id + '/', scheme: 'light', scale: 4, still: false });
+  await page.locator('#picker .swatch input').nth(1).evaluate((input: HTMLInputElement) => { input.click(); });
+  for (const time of [40, 100, 150, 250]) {
+    const count = await page.evaluate((t) => {
+      const all = document.querySelector('#picker')!.getAnimations({ subtree: true }).filter((a: any) => a.transitionProperty === 'rotate');
+      for (const a of all) { a.pause(); a.currentTime = t; }
+      return all.length;
+    }, time);
+    for (const n of [0, 1]) {
+      const s = await readSwatch(page, page.locator('#picker .swatch').nth(n));
+      console.log(id + ' ' + time + 'ms, swatch ' + n + ', ' + count + ' transitions: regions ' + s.regions + ', line ' + s.lineWidths.map((w) => w.toFixed(2)).join('-') + ', gap ' + s.gapWidths.map((w) => w.toFixed(2)).join('-') + ', lines ' + s.line.length + ', gaps ' + s.gap.length + ', beside ' + s.beside.length);
+    }
+  }
+  await page.context().close();
+}
+console.log('## The scheme that the visitor chose against the system\'s');
+for (const scheme of ['light', 'dark'] as const) {
+  const page = await open({ path: 'projects/drag/', scheme, scale: 4 });
+  const before = await readSwatch(page, page.locator('#picker .swatch').nth(1));
+  await page.locator('#picker mx-switch').click();
+  await page.mouse.move(2, 2);
+  await page.waitForTimeout(600);
+  const after = await readSwatch(page, page.locator('#picker .swatch').nth(1));
+  console.log('system ' + scheme + ': ' + before.line.join('/') + ' on ' + before.gap.join('/') + ' -> ' + after.line.join('/') + ' on ' + after.gap.join('/') + ', beside ' + after.beside.join('/') + ', regions ' + after.regions);
+  await page.context().close();
+}
+console.log('## The 48 schemes: the least contrast with the panel, of the swatch alone, pressed, and of the line');
+await browser.close();
+await server.close();

@@ -78,7 +78,7 @@ const [
   reading,
   fixtureEntries,
   fixtureReading,
-  { components },
+  specCopy,
 ] = await Promise.all([
   readRoadmapPage(DIST),
   readRoadmapPage(FIXTURE_DIST),
@@ -187,15 +187,7 @@ describe('RM2: cards', () => {
       await Promise.all(
         read.flatMap(({ specHref }) =>
           specHref
-            ? [
-                access(
-                  resolve(
-                    DIST,
-                    specHref.slice('/material-x/'.length),
-                    'index.html',
-                  ),
-                ),
-              ]
+            ? [access(resolve(DIST, specHref.slice(1), 'index.html'))]
             : [],
         ),
       );
@@ -303,7 +295,7 @@ describe('RM4: the build refuses a mismatch', () => {
     };
 
     expect(() =>
-      readStatuses([], roadmap, declared, {
+      readStatuses({ components: [], pages: [] }, roadmap, declared, {
         'components/tabs': ['mx-not-an-element'],
       }),
     ).toThrow(
@@ -339,10 +331,10 @@ function readMap(document: Document5) {
 describe("RM5: the components' status", () => {
   const fixtureRoadmap = joinRoadmap(fixtureEntries, fixtureReading, copy);
 
-  it("should draw each of the 34 components in its category's row, by title, with the categories in order", () => {
+  it("should draw each of the 35 components in its category's row, by title, with the categories in order", () => {
     const { rows } = readMap(built);
 
-    expect(components).toHaveLength(34);
+    expect(rows.flatMap(({ glyphs }) => glyphs)).toHaveLength(35);
     expect(
       rows.map(({ category, glyphs }) => [
         category,
@@ -355,7 +347,7 @@ describe("RM5: the components' status", () => {
   // changes none of these statuses.
   it("should give a component with elements available, and the others their entries' statuses", () => {
     const states = readStatuses(
-      components,
+      specCopy,
       fixtureRoadmap,
       new Set(['mx-button']),
       { 'components/buttons': ['mx-button'] },
@@ -375,18 +367,18 @@ describe("RM5: the components' status", () => {
 
   it("should draw each component of the fixture's page with the status that the site's mapping gives it", async () => {
     const states = readStatuses(
-      components,
+      specCopy,
       fixtureRoadmap,
       await readDeclaredElements(MANIFEST),
     );
 
-    expect(states).toHaveLength(34);
+    expect(states).toHaveLength(35);
     expect(readMap(fixture).rows.flatMap(({ glyphs }) => glyphs)).toEqual(
       states.map(({ title, status }) => `${title}: ${STATUS_LABELS[status]}`),
     );
   });
 
-  it('should count the available components over 34, and those in progress', () => {
+  it('should count the available components over 35, and those in progress', () => {
     for (const document of [built, fixture]) {
       const { rows, available, inProgress } = readMap(document);
       const glyphs = rows.flatMap(({ glyphs: list }) => list);
@@ -394,7 +386,7 @@ describe("RM5: the components' status", () => {
         glyphs.filter((glyph) => glyph.endsWith(`: ${status}`)).length;
 
       expect([available, inProgress]).toEqual([
-        `${count('available')}/34`,
+        `${count('available')}/35`,
         String(count('in progress')),
       ]);
     }
@@ -468,7 +460,7 @@ describe('RM7: the map without color', () => {
       const snapshot = await page.locator('.coverage-groups').ariaSnapshot();
       const glyphs = readMap(built).rows.flatMap(({ glyphs: list }) => list);
 
-      expect(glyphs).toHaveLength(34);
+      expect(glyphs).toHaveLength(35);
       expect(
         glyphs.filter((glyph) => !snapshot.includes(`- listitem: "${glyph}"`)),
       ).toEqual([]);
@@ -626,7 +618,7 @@ describe('RM8: links before the script', () => {
       expect(links.filter(([name, href]) => name !== 'a' || !href)).toEqual([]);
       await expect(
         map.evaluate((link) => (link as HTMLAnchorElement).href),
-      ).resolves.toBe(`${server.url}components/`);
+      ).resolves.toBe(`${server.url}material-x/components/`);
     } finally {
       await page.context().close();
     }
@@ -746,7 +738,7 @@ describe('RM11: search', () => {
             item.querySelector('[slot="overline"]')?.textContent.trim(),
           ]),
         ),
-      ).resolves.toContainEqual(['/material-x/roadmap/', 'Roadmap']);
+      ).resolves.toContainEqual(['/roadmap/', 'Roadmap']);
     } finally {
       await page.context().close();
     }

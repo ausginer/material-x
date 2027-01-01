@@ -50,7 +50,10 @@ const TabConstructor: Composed<
  * element itself never does.
  */
 export default class Tab extends TabConstructor {
-  static override readonly observedAttributes: readonly string[] = ['hidden'];
+  static override readonly observedAttributes: readonly string[] = [
+    'hidden',
+    'slot',
+  ];
 
   constructor() {
     super();

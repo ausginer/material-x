@@ -1,0 +1,43 @@
+**Base:** `245c2c57f7b2102eb980cff5e2baacc59b127681` (also the merge base)
+**Head:** `756d00f494fd06c8841ca1949b5e4036311fb426`
+
+**Files read:**
+- `packages/core/src/utils/spring.ts`, whole at the head. It is the only code file in the diff. I took the old text from the diff.
+- `.agents/docs/documentation.md` §5 and _Comments and JSDoc_ in `CONTRIBUTING.md`, both at the head.
+
+I ran no code. The evidence is from reading the source.
+
+**Growth report:**
+```
+packages/core/src/utils/spring.ts | Spring | 251 -> 232 words (-19) | growths in a row on main before it: 4, from 162 words
+packages/core/src/utils/spring.ts | Spring.animation | 108 -> 145 words (+37) | no growth on main before it
+packages/core/src/utils/spring.ts | Spring.set | 81 -> 90 words (+9) | no growth on main before it
+```
+
+## Findings
+
+**1. `Spring.set`: a false claim. Question 1, and question 2 for the text it replaces.**
+- **Head, lines 409-410:** "The value keeps its velocity, so the next spring starts with it."
+- **Base, lines 408-409:** "Moves the value to `value` at once and holds it there, with no velocity."
+- **Evidence:**
+  - `set` calls `this.#play(value, undefined)` (line 422), and `#play` stores that as `#motion` (line 427).
+  - The next `to` starts from `let current = 0` (line 382). It takes a speed only inside `else if (this.#motion && …)` (lines 386-393), which is skipped after a `set`.
+  - So the next spring starts with velocity 0, unless the caller passes `velocity` (line 402). The old text was right, and the new text says the opposite.
+  - A caller who relies on the new text to carry a velocity through `set` gets a spring from rest.
+
+**2. `Spring` class JSDoc: a lost precondition. Question 2.**
+- **Base, lines 270-271, removed:** "The element is connected when {@link Spring.to} is called, because `to` reads the stiffness and the damping from it."
+- **Evidence:**
+  - The code still needs the condition. `to` reads both parameters with `getComputedStyle(this.#element)` (line 373) and `parseFloat(style.getPropertyValue(…))` (lines 399-400), with no guard. For a disconnected element the computed values are empty, so `solve` gets `NaN`.
+  - The condition didn't move. Nothing in the file at the head says that the element must be connected. Lines 357-358 say only that the values are read at each call. The constructor (lines 302-305) says only that they are finite and greater than 0, and it sends the reader to the class for the element's conditions.
+
+**3. `Spring.animation`: a variant with no action of its own. Questions 3 and 4. This one is less clear-cut than the first two.**
+- **Head, lines 336-338:** "`finished` never resolves during the call that made the `Animation`, so it can reject after {@link Spring.set} too, which has no motion."
+- **Evidence:**
+  - The sentence before it (lines 335-336) already says that the next call rejects `finished` unless it has resolved. That is true after `to` and after `set`, and the reader handles the rejection the same way in both.
+  - This sentence adds the timing mechanism and one more case, and names nothing different to do.
+  - In its favour, the old condition "unless the motion has ended" could be read as excluding `set`. The reworded first sentence no longer has that problem.
+
+## Checked, no finding
+- **Lines 335-336,** "The next call cancels it, which rejects its `finished` unless that has already resolved": `#start` calls `this.#animation?.cancel()` (line 471). The rest is browser behavior.
+- **Lines 338-339,** "While the `Animation` is paused, `finished` doesn't resolve, even at the end of the motion": this is browser behavior, which no line can show. The getter's JSDoc invites the reader to pause, seek and wait, so not waiting on `finished` while paused is plain from the text.

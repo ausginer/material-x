@@ -1,0 +1,55 @@
+The example probe (probes/examples.mjs.txt). Read 2026-12-30 by the architect at 70ac34279, with TypeScript 6.0.3's API.
+It left out packages/mutator and packages/site. The number of blocks in the last line counts two files for each js block.
+A ts block is checked with the strict settings and a js block without them.
+
+=== The sources as they are
+## packages/macros/src/bind.ts:1 ts OK
+## packages/material-x/src/menu/menu.ts:43 js OK
+## packages/material-x/src/select/select.ts:82 js 
+   TS2552 Cannot find name 'select'. Did you mean 'onselect'?
+   TS2552 Cannot find name 'select'. Did you mean 'onselect'?
+## packages/tproc/src/variable.ts:6 ts OK
+## packages/vite-traits-plugin/src/declaration-doc.ts:1 ts 
+   TS1010 '*/' expected.
+ms 2338 blocks 7
+
+=== The JSDoc of the trial, origin/core/spring-jsdoc-1
+## packages/core/src/utils/spring.ts:235 ts 
+   TS2304 Cannot find name 'button'.
+## packages/core/src/utils/spring.ts:483 ts OK
+
+=== With a type on the fence's line: "ts given button: HTMLElement" in the trial, "js given select: Select" in select.ts
+## packages/core/src/utils/spring.ts:235 ts OK
+## packages/core/src/utils/spring.ts:483 ts OK
+## packages/macros/src/bind.ts:1 ts OK
+## packages/material-x/src/menu/menu.ts:43 js OK
+## packages/material-x/src/select/select.ts:82 js 
+   TS2339 Property 'value' does not exist on type 'EventTarget'.
+## packages/tproc/src/variable.ts:6 ts OK
+## packages/vite-traits-plugin/src/declaration-doc.ts:1 ts 
+   TS1010 '*/' expected.
+ms 3351 blocks 9
+
+=== The same, with a misspelled member in each: spring.too, menu.togglePopver, select.valeu
+## packages/core/src/utils/spring.ts:235 ts 
+   TS2339 Property 'too' does not exist on type 'Spring'.
+## packages/core/src/utils/spring.ts:483 ts OK
+## packages/macros/src/bind.ts:1 ts OK
+## packages/material-x/src/menu/menu.ts:43 js 
+   TS2551 Property 'togglePopver' does not exist on type 'HTMLElement'. Did you mean 'togglePopover'?
+## packages/material-x/src/select/select.ts:82 js 
+   TS2551 Property 'valeu' does not exist on type 'Select'. Did you mean 'value'?
+   TS2339 Property 'value' does not exist on type 'EventTarget'.
+## packages/tproc/src/variable.ts:6 ts OK
+## packages/vite-traits-plugin/src/declaration-doc.ts:1 ts 
+   TS1010 '*/' expected.
+ms 3977 blocks 9
+
+=== The two js blocks with the strict settings, by the first version of the probe
+menu.ts: 'button' and 'menu' are possibly null (TS18047, four times), and null isn't assignable to 'source' (TS2322)
+
+=== What a reader sees of "ts given button: HTMLElement"
+TypeScript's language service passes the fence's line to the editor as it is.
+TypeDoc 0.28.20 writes <code class="ts"> and nothing of the rest, the same page as for a plain "ts".
+VS Code takes the language up to the first space: postProcessCodeBlockLanguageId in
+src/vs/base/browser/markdownRenderer.ts, main, read 2026-12-30. No editor was opened.
