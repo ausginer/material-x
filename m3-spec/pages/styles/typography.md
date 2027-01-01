@@ -556,7 +556,7 @@ The M3 type scale has 15 emphasized type styles. Use both baseline and emphasize
 <!-- m3-spec:tokens {"type":"TYPOGRAPHY","componentId":"20543ce18892f7d9","sets":["Type scale - Emphasized "]} -->
 Token values from tproc's store at release 2026-12-01_23-50-07, in the rendered context.
 
-**Type scale - Emphasized ** (`md.sys.typescale.emphasized`)
+**Type scale - Emphasized** (`md.sys.typescale.emphasized`)
 
 | Token | Value |
 | --- | --- |

@@ -1,0 +1,12 @@
+The two probes at 80de3c542, before the repair.
+
+m3-spec/pages/styles/typography.md:559: **Type scale - Emphasized ** (
+80 files, 1 texts with bold marks
+
+m3-spec/pages/components/chips.md:117: | **Category** | **Configuration** | **M3** | **M3 Expressive** |
+m3-spec/pages/components/lists.md:154: | **Category** | **Configuration** | **M3** | **M3 Expressive** |
+m3-spec/pages/components/menus.md:104: | **Category** | **Configuration** | **M3** | **M3 Expressive** |
+m3-spec/pages/components/search.md:76: | **Variant** | **M3** | **M3 Expressive** |
+23 × "M3 Expressive"
+4 × "**M3**"
+4 × "**M3 Expressive**"

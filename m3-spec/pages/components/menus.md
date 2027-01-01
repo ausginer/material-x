@@ -7,12 +7,13 @@ This is a copy. The official page wins wherever this copy differs. Official page
 - Guidelines: <https://m3.material.io/components/menus/guidelines>
 - Accessibility: <https://m3.material.io/components/menus/accessibility>
 
-Material Design 3 content by Google LLC, from the official pages above, under CC BY 4.0 (<https://creativecommons.org/licenses/by/4.0/>). Modified: converted to Markdown, without the site's chrome, images and baseline content, and with token values from tproc's store at its release ⟨2026-12-01_23-50-07⟩. This project isn't affiliated with, sponsored by or endorsed by Google. Page release 2026-12-17_12-20-16, pulled on 2026-12-30.
+Material Design 3 content by Google LLC, from the official pages above, under CC BY 4.0 (<https://creativecommons.org/licenses/by/4.0/>). Modified: converted to Markdown, without the site's chrome, images and baseline content, and with token values from tproc's store at its release ⟨2026-12-01_23-50-07⟩. This project isn't affiliated with, sponsored by or endorsed by Google. Page release 2026-12-17_12-20-16, pulled on 2027-01-01.
 
 Left out of this copy:
 
 - "Baseline variant" and its parts, Specs tab, a heading with the word baseline — <https://m3.material.io/components/menus/specs#8a8d697a-cd74-44c2-b502-f7ce0704d44e>
 - "Menu (baseline)" and its parts, Specs tab, a heading with the word baseline — <https://m3.material.io/components/menus/specs#a80df2f9-8610-4ce0-b3a3-b9ee749d5c98>
+- the M3 column of a variant table, Specs tab, an M3 and an M3 Expressive column — <https://m3.material.io/components/menus/specs#63bcd48f-fcd5-4e0f-8e36-5a40e5a7b096>
 
 ## Overview
 
@@ -101,12 +102,12 @@ Use vertical menus for a more expressive look and feel, including rounded corner
 1. Standard
 2. Grouped
 
-| **Category** | **Configuration** | **M3** | **M3 Expressive** |
-| --- | --- | --- | --- |
-| Color | Standard | Available | Available |
-| Color | Vibrant | -- | Available |
-| Layout | Standard | Available | Available |
-| Layout | Grouped | -- | Available |
+| **Category** | **Configuration** | **M3 Expressive** |
+| --- | --- | --- |
+| Color | Standard | Available |
+| Color | Vibrant | Available |
+| Layout | Standard | Available |
+| Layout | Grouped | Available |
 
 ### Tokens & specs
 

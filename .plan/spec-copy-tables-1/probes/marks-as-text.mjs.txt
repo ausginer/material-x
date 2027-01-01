@@ -1,0 +1,23 @@
+// Which pages of the copy show bold marks as text? It parses each page with
+// markdown-it, a CommonMark parser, and prints each text outside code that
+// holds `**`. Run from the repository's root:
+//   node --input-type=module < .plan/spec-copy-tables-1/probes/marks-as-text.mjs.txt
+import { glob, readFile } from 'node:fs/promises';
+import MarkdownIt from 'markdown-it';
+
+const parser = new MarkdownIt('commonmark').enable('table');
+let pages = 0;
+let hits = 0;
+for (const path of (await Array.fromAsync(glob('m3-spec/**/*.md'))).toSorted()) {
+  pages += 1;
+  const tokens = parser.parse(await readFile(path, 'utf8'), {});
+  for (const { map, children } of tokens) {
+    for (const { type, content } of children ?? []) {
+      if (type === 'text' && content.includes('**')) {
+        hits += 1;
+        console.log(`${path}:${map?.[0] + 1}: ${content}`);
+      }
+    }
+  }
+}
+console.log(`${pages} files, ${hits} texts with bold marks`);
