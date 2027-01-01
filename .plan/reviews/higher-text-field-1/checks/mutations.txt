@@ -1,0 +1,745 @@
+The mutations at 37d4968cd, one engine at a time, with the rows that fail.
+
+## 1 no align-self | chromium | 6 of 153 fail
+   filled mx-text-field higher than it is by itself (#1357) > should have its parts in their places at a height of 100px
+   filled mx-text-field higher than it is by itself (#1357) > should have its parts in their places where its row stretches it
+   filled mx-text-field higher than it is by itself (#1357) > with enlarged text > should have its parts in their places at 200% where its row stretches it
+   outlined mx-text-field higher than it is by itself (#1357) > should have its parts in their places at a height of 100px
+   outlined mx-text-field higher than it is by itself (#1357) > should have its parts in their places where its row stretches it
+   outlined mx-text-field higher than it is by itself (#1357) > with enlarged text > should have its parts in their places at 200% where its row stretches it
+## 1 no align-self | firefox | 4 of 133 fail
+   filled mx-text-field higher than it is by itself (#1357) > should have its parts in their places at a height of 100px
+   filled mx-text-field higher than it is by itself (#1357) > should have its parts in their places where its row stretches it
+   outlined mx-text-field higher than it is by itself (#1357) > should have its parts in their places at a height of 100px
+   outlined mx-text-field higher than it is by itself (#1357) > should have its parts in their places where its row stretches it
+## 1 no align-self | webkit | 4 of 135 fail
+   filled mx-text-field higher than it is by itself (#1357) > should have its parts in their places at a height of 100px
+   filled mx-text-field higher than it is by itself (#1357) > should have its parts in their places where its row stretches it
+   outlined mx-text-field higher than it is by itself (#1357) > should have its parts in their places at a height of 100px
+   outlined mx-text-field higher than it is by itself (#1357) > should have its parts in their places where its row stretches it
+## 2 handler off | chromium | 135 of 171 fail
+   full-screen mx-search-view pressed beside its field (#1374) > should put the caret by a press above the text at the start
+   full-screen mx-search-view pressed beside its field (#1374) > should put the caret by a press below the text at the end
+   full-screen mx-search-view pressed beside its field (#1374) > should put the caret by a press before the text at the start
+   full-screen mx-search-view pressed beside its field (#1374) > should put the caret by a press on the leading icon at the start
+   full-screen mx-search-view pressed beside its field (#1374) > should put the caret by a press on the trailing icon at the end
+   full-screen mx-search-view pressed beside its field (#1374) > should put the caret by a tap above the text at the start
+   full-screen mx-search-view pressed beside its field (#1374) > should put the caret by a tap below the text at the end
+   full-screen mx-search-view pressed beside its field (#1374) > should put the caret by a tap before the text at the start
+   full-screen mx-search-view pressed beside its field (#1374) > should put the caret by a tap on the leading icon at the start
+   full-screen mx-search-view pressed beside its field (#1374) > should put the caret by a tap on the trailing icon at the end
+   full-screen mx-search-view pressed beside its field (#1374) > should put the caret by a press before a right-to-left text at its start
+   docked mx-search-view pressed beside its field (#1374) > should put the caret by a press above the text at the start
+   docked mx-search-view pressed beside its field (#1374) > should put the caret by a press below the text at the end
+   docked mx-search-view pressed beside its field (#1374) > should put the caret by a press before the text at the start
+   docked mx-search-view pressed beside its field (#1374) > should put the caret by a press on the leading icon at the start
+   docked mx-search-view pressed beside its field (#1374) > should put the caret by a press on the trailing icon at the end
+   docked mx-search-view pressed beside its field (#1374) > should put the caret by a tap above the text at the start
+   docked mx-search-view pressed beside its field (#1374) > should put the caret by a tap below the text at the end
+   docked mx-search-view pressed beside its field (#1374) > should put the caret by a tap before the text at the start
+   docked mx-search-view pressed beside its field (#1374) > should put the caret by a tap on the leading icon at the start
+   docked mx-search-view pressed beside its field (#1374) > should put the caret by a tap on the trailing icon at the end
+   docked mx-search-view pressed beside its field (#1374) > should put the caret by a press before a right-to-left text at its start
+   filled mx-text-field pressed beside its value (#1370) > should put the caret of a field without the focus by a press above the value at the start
+   filled mx-text-field pressed beside its value (#1370) > should put the caret of a field without the focus by a press on the label at the start
+   filled mx-text-field pressed beside its value (#1370) > should put the caret of a field without the focus by a press below the value at the end
+   filled mx-text-field pressed beside its value (#1370) > should put the caret of a field without the focus by a press before the value at the start
+   filled mx-text-field pressed beside its value (#1370) > should put the caret of a field without the focus by a press after the value at the end
+   filled mx-text-field pressed beside its value (#1370) > should put the caret of a field without the focus by a press on the leading icon at the start
+   filled mx-text-field pressed beside its value (#1370) > should put the caret of a field without the focus by a press on the prefix at the start
+   filled mx-text-field pressed beside its value (#1370) > should put the caret of a field without the focus by a press on the suffix at the end
+   filled mx-text-field pressed beside its value (#1370) > should put the caret of a field without the focus by a press on the trailing icon at the end
+   filled mx-text-field pressed beside its value (#1370) > should put the caret of a field without the focus by a press on the trailing icon's top at the end
+   filled mx-text-field pressed beside its value (#1370) > should put the caret of a field without the focus by a press on the supporting text at the end
+   filled mx-text-field pressed beside its value (#1370) > should put the caret of a field without the focus by a press on the counter at the end
+   filled mx-text-field pressed beside its value (#1370) > should move the caret of a focused field by a press above the value to the start
+   filled mx-text-field pressed beside its value (#1370) > should move the caret of a focused field by a press on the label to the start
+   filled mx-text-field pressed beside its value (#1370) > should move the caret of a focused field by a press below the value to the end
+   filled mx-text-field pressed beside its value (#1370) > should move the caret of a focused field by a press before the value to the start
+   filled mx-text-field pressed beside its value (#1370) > should move the caret of a focused field by a press after the value to the end
+   filled mx-text-field pressed beside its value (#1370) > should move the caret of a focused field by a press on the leading icon to the start
+   filled mx-text-field pressed beside its value (#1370) > should move the caret of a focused field by a press on the prefix to the start
+   filled mx-text-field pressed beside its value (#1370) > should move the caret of a focused field by a press on the suffix to the end
+   filled mx-text-field pressed beside its value (#1370) > should move the caret of a focused field by a press on the trailing icon to the end
+   filled mx-text-field pressed beside its value (#1370) > should move the caret of a focused field by a press on the trailing icon's top to the end
+   filled mx-text-field pressed beside its value (#1370) > should move the caret of a focused field by a press on the supporting text to the end
+   filled mx-text-field pressed beside its value (#1370) > should move the caret of a focused field by a press on the counter to the end
+   filled mx-text-field pressed beside its value (#1370) > should put the caret by a press before a right-to-left value at its start
+   filled mx-text-field pressed beside its value (#1370) > should put the caret by a press after a right-to-left value at its end
+   filled mx-text-field pressed beside its value (#1370) > should put the caret by a tap above the value at the start
+   filled mx-text-field pressed beside its value (#1370) > should put the caret by a tap before the value at the start
+   filled mx-text-field pressed beside its value (#1370) > should put the caret by a tap after the value at the end
+   filled mx-text-field pressed beside its value (#1370) > should put the caret at the end by a press on the free space of a field 100px high (#1357)
+   outlined mx-text-field pressed beside its value (#1370) > should put the caret of a field without the focus by a press above the value at the start
+   outlined mx-text-field pressed beside its value (#1370) > should put the caret of a field without the focus by a press on the label at the start
+   outlined mx-text-field pressed beside its value (#1370) > should put the caret of a field without the focus by a press below the value at the end
+   outlined mx-text-field pressed beside its value (#1370) > should put the caret of a field without the focus by a press before the value at the start
+   outlined mx-text-field pressed beside its value (#1370) > should put the caret of a field without the focus by a press after the value at the end
+   outlined mx-text-field pressed beside its value (#1370) > should put the caret of a field without the focus by a press on the leading icon at the start
+   outlined mx-text-field pressed beside its value (#1370) > should put the caret of a field without the focus by a press on the prefix at the start
+   outlined mx-text-field pressed beside its value (#1370) > should put the caret of a field without the focus by a press on the suffix at the end
+   outlined mx-text-field pressed beside its value (#1370) > should put the caret of a field without the focus by a press on the trailing icon at the end
+   outlined mx-text-field pressed beside its value (#1370) > should put the caret of a field without the focus by a press on the trailing icon's top at the end
+   outlined mx-text-field pressed beside its value (#1370) > should put the caret of a field without the focus by a press on the supporting text at the end
+   outlined mx-text-field pressed beside its value (#1370) > should put the caret of a field without the focus by a press on the counter at the end
+   outlined mx-text-field pressed beside its value (#1370) > should move the caret of a focused field by a press above the value to the start
+   outlined mx-text-field pressed beside its value (#1370) > should move the caret of a focused field by a press on the label to the start
+   outlined mx-text-field pressed beside its value (#1370) > should move the caret of a focused field by a press below the value to the end
+   outlined mx-text-field pressed beside its value (#1370) > should move the caret of a focused field by a press before the value to the start
+   outlined mx-text-field pressed beside its value (#1370) > should move the caret of a focused field by a press after the value to the end
+   outlined mx-text-field pressed beside its value (#1370) > should move the caret of a focused field by a press on the leading icon to the start
+   outlined mx-text-field pressed beside its value (#1370) > should move the caret of a focused field by a press on the prefix to the start
+   outlined mx-text-field pressed beside its value (#1370) > should move the caret of a focused field by a press on the suffix to the end
+   outlined mx-text-field pressed beside its value (#1370) > should move the caret of a focused field by a press on the trailing icon to the end
+   outlined mx-text-field pressed beside its value (#1370) > should move the caret of a focused field by a press on the trailing icon's top to the end
+   outlined mx-text-field pressed beside its value (#1370) > should move the caret of a focused field by a press on the supporting text to the end
+   outlined mx-text-field pressed beside its value (#1370) > should move the caret of a focused field by a press on the counter to the end
+   outlined mx-text-field pressed beside its value (#1370) > should put the caret by a press before a right-to-left value at its start
+   outlined mx-text-field pressed beside its value (#1370) > should put the caret by a press after a right-to-left value at its end
+   outlined mx-text-field pressed beside its value (#1370) > should put the caret by a tap above the value at the start
+   outlined mx-text-field pressed beside its value (#1370) > should put the caret by a tap below the value at the end
+   outlined mx-text-field pressed beside its value (#1370) > should put the caret by a tap before the value at the start
+   outlined mx-text-field pressed beside its value (#1370) > should put the caret by a tap after the value at the end
+   outlined mx-text-field pressed beside its value (#1370) > should put the caret at the end by a press on the free space of a field 100px high (#1357)
+   filled mx-multiline-text-field pressed beside its value (#1370) > should put the caret of a field without the focus by a press above the value at the start
+   filled mx-multiline-text-field pressed beside its value (#1370) > should put the caret of a field without the focus by a press on the label at the start
+   filled mx-multiline-text-field pressed beside its value (#1370) > should put the caret of a field without the focus by a press before the value at the start
+   filled mx-multiline-text-field pressed beside its value (#1370) > should put the caret of a field without the focus by a press on the leading icon at the start
+   filled mx-multiline-text-field pressed beside its value (#1370) > should put the caret of a field without the focus by a press on the prefix at the start
+   filled mx-multiline-text-field pressed beside its value (#1370) > should move the caret of a focused field by a press above the value to the start
+   filled mx-multiline-text-field pressed beside its value (#1370) > should move the caret of a focused field by a press on the label to the start
+   filled mx-multiline-text-field pressed beside its value (#1370) > should move the caret of a focused field by a press below the value to the end
+   filled mx-multiline-text-field pressed beside its value (#1370) > should move the caret of a focused field by a press before the value to the start
+   filled mx-multiline-text-field pressed beside its value (#1370) > should move the caret of a focused field by a press after the value to the end
+   filled mx-multiline-text-field pressed beside its value (#1370) > should move the caret of a focused field by a press on the leading icon to the start
+   filled mx-multiline-text-field pressed beside its value (#1370) > should move the caret of a focused field by a press on the prefix to the start
+   filled mx-multiline-text-field pressed beside its value (#1370) > should move the caret of a focused field by a press on the suffix to the end
+   filled mx-multiline-text-field pressed beside its value (#1370) > should move the caret of a focused field by a press on the trailing icon to the end
+   filled mx-multiline-text-field pressed beside its value (#1370) > should move the caret of a focused field by a press on the trailing icon's top to the end
+   filled mx-multiline-text-field pressed beside its value (#1370) > should move the caret of a focused field by a press on the supporting text to the end
+   filled mx-multiline-text-field pressed beside its value (#1370) > should move the caret of a focused field by a press on the counter to the end
+   filled mx-multiline-text-field pressed beside its value (#1370) > should put the caret by a press before a right-to-left value at its start
+   filled mx-multiline-text-field pressed beside its value (#1370) > should put the caret by a tap above the value at the start
+   filled mx-multiline-text-field pressed beside its value (#1370) > should put the caret by a tap before the value at the start
+   outlined mx-multiline-text-field pressed beside its value (#1370) > should put the caret of a field without the focus by a press above the value at the start
+   outlined mx-multiline-text-field pressed beside its value (#1370) > should put the caret of a field without the focus by a press on the label at the start
+   outlined mx-multiline-text-field pressed beside its value (#1370) > should put the caret of a field without the focus by a press before the value at the start
+   outlined mx-multiline-text-field pressed beside its value (#1370) > should put the caret of a field without the focus by a press on the leading icon at the start
+   outlined mx-multiline-text-field pressed beside its value (#1370) > should put the caret of a field without the focus by a press on the prefix at the start
+   outlined mx-multiline-text-field pressed beside its value (#1370) > should move the caret of a focused field by a press above the value to the start
+   outlined mx-multiline-text-field pressed beside its value (#1370) > should move the caret of a focused field by a press on the label to the start
+   outlined mx-multiline-text-field pressed beside its value (#1370) > should move the caret of a focused field by a press below the value to the end
+   outlined mx-multiline-text-field pressed beside its value (#1370) > should move the caret of a focused field by a press before the value to the start
+   outlined mx-multiline-text-field pressed beside its value (#1370) > should move the caret of a focused field by a press after the value to the end
+   outlined mx-multiline-text-field pressed beside its value (#1370) > should move the caret of a focused field by a press on the leading icon to the start
+   outlined mx-multiline-text-field pressed beside its value (#1370) > should move the caret of a focused field by a press on the prefix to the start
+   outlined mx-multiline-text-field pressed beside its value (#1370) > should move the caret of a focused field by a press on the suffix to the end
+   outlined mx-multiline-text-field pressed beside its value (#1370) > should move the caret of a focused field by a press on the trailing icon to the end
+   outlined mx-multiline-text-field pressed beside its value (#1370) > should move the caret of a focused field by a press on the trailing icon's top to the end
+   outlined mx-multiline-text-field pressed beside its value (#1370) > should move the caret of a focused field by a press on the supporting text to the end
+   outlined mx-multiline-text-field pressed beside its value (#1370) > should move the caret of a focused field by a press on the counter to the end
+   outlined mx-multiline-text-field pressed beside its value (#1370) > should put the caret by a press before a right-to-left value at its start
+   outlined mx-multiline-text-field pressed beside its value (#1370) > should put the caret by a tap above the value at the start
+   outlined mx-multiline-text-field pressed beside its value (#1370) > should put the caret by a tap before the value at the start
+   mx-multiline-text-field pressed beside its second line (#1370) > should put the caret by a press before it at its start
+   mx-multiline-text-field pressed beside its second line (#1370) > should put the caret by a press after it at its end
+   mx-text-field pressed beside its value (#1370) > should put the caret where the field cuts a longer value by a press after it
+   mx-text-field pressed beside its value (#1370) > should put the caret at the start by a press before it, in a shadow tree of the page
+   mx-text-field pressed beside its value (#1370) > should put the caret at the end of a field of the type email
+   mx-text-field pressed beside its value (#1370) > should put the caret at the end of a field of the type number
+   mx-text-field pressed beside its value (#1370) > should select nothing in a field of the type text whose value Tab selected
+   mx-text-field pressed beside its value (#1370) > should select nothing in a field of the type email whose value Tab selected
+   mx-text-field pressed beside its value (#1370) > should select nothing in a field of the type number whose value Tab selected
+   mx-text-field pressed beside its value (#1370) > should move the caret from the middle of a field of the type email to the end
+   mx-text-field pressed beside its value (#1370) > should move the caret from the middle of a field of the type number to the end
+   mx-text-field pressed beside its value (#1370) > should keep the text "-", which a number shows and which is no value
+## 2 handler off | firefox | 91 of 143 fail
+   full-screen mx-search-view pressed beside its field (#1374) > should put the caret by a press above the text at the start
+   full-screen mx-search-view pressed beside its field (#1374) > should put the caret by a press below the text at the end
+   full-screen mx-search-view pressed beside its field (#1374) > should put the caret by a press before the text at the start
+   full-screen mx-search-view pressed beside its field (#1374) > should put the caret by a press on the leading icon at the start
+   full-screen mx-search-view pressed beside its field (#1374) > should put the caret by a press on the trailing icon at the end
+   full-screen mx-search-view pressed beside its field (#1374) > should put the caret by a press before a right-to-left text at its start
+   docked mx-search-view pressed beside its field (#1374) > should put the caret by a press above the text at the start
+   docked mx-search-view pressed beside its field (#1374) > should put the caret by a press below the text at the end
+   docked mx-search-view pressed beside its field (#1374) > should put the caret by a press before the text at the start
+   docked mx-search-view pressed beside its field (#1374) > should put the caret by a press on the leading icon at the start
+   docked mx-search-view pressed beside its field (#1374) > should put the caret by a press on the trailing icon at the end
+   docked mx-search-view pressed beside its field (#1374) > should put the caret by a press before a right-to-left text at its start
+   filled mx-text-field pressed beside its value (#1370) > should put the caret of a field without the focus by a press above the value at the start
+   filled mx-text-field pressed beside its value (#1370) > should put the caret of a field without the focus by a press on the label at the start
+   filled mx-text-field pressed beside its value (#1370) > should put the caret of a field without the focus by a press before the value at the start
+   filled mx-text-field pressed beside its value (#1370) > should put the caret of a field without the focus by a press on the leading icon at the start
+   filled mx-text-field pressed beside its value (#1370) > should put the caret of a field without the focus by a press on the prefix at the start
+   filled mx-text-field pressed beside its value (#1370) > should move the caret of a focused field by a press above the value to the start
+   filled mx-text-field pressed beside its value (#1370) > should move the caret of a focused field by a press on the label to the start
+   filled mx-text-field pressed beside its value (#1370) > should move the caret of a focused field by a press below the value to the end
+   filled mx-text-field pressed beside its value (#1370) > should move the caret of a focused field by a press before the value to the start
+   filled mx-text-field pressed beside its value (#1370) > should move the caret of a focused field by a press after the value to the end
+   filled mx-text-field pressed beside its value (#1370) > should move the caret of a focused field by a press on the leading icon to the start
+   filled mx-text-field pressed beside its value (#1370) > should move the caret of a focused field by a press on the prefix to the start
+   filled mx-text-field pressed beside its value (#1370) > should move the caret of a focused field by a press on the suffix to the end
+   filled mx-text-field pressed beside its value (#1370) > should move the caret of a focused field by a press on the trailing icon to the end
+   filled mx-text-field pressed beside its value (#1370) > should move the caret of a focused field by a press on the trailing icon's top to the end
+   filled mx-text-field pressed beside its value (#1370) > should move the caret of a focused field by a press on the supporting text to the end
+   filled mx-text-field pressed beside its value (#1370) > should move the caret of a focused field by a press on the counter to the end
+   filled mx-text-field pressed beside its value (#1370) > should put the caret by a press before a right-to-left value at its start
+   outlined mx-text-field pressed beside its value (#1370) > should put the caret of a field without the focus by a press above the value at the start
+   outlined mx-text-field pressed beside its value (#1370) > should put the caret of a field without the focus by a press on the label at the start
+   outlined mx-text-field pressed beside its value (#1370) > should put the caret of a field without the focus by a press before the value at the start
+   outlined mx-text-field pressed beside its value (#1370) > should put the caret of a field without the focus by a press on the leading icon at the start
+   outlined mx-text-field pressed beside its value (#1370) > should put the caret of a field without the focus by a press on the prefix at the start
+   outlined mx-text-field pressed beside its value (#1370) > should move the caret of a focused field by a press above the value to the start
+   outlined mx-text-field pressed beside its value (#1370) > should move the caret of a focused field by a press on the label to the start
+   outlined mx-text-field pressed beside its value (#1370) > should move the caret of a focused field by a press below the value to the end
+   outlined mx-text-field pressed beside its value (#1370) > should move the caret of a focused field by a press before the value to the start
+   outlined mx-text-field pressed beside its value (#1370) > should move the caret of a focused field by a press after the value to the end
+   outlined mx-text-field pressed beside its value (#1370) > should move the caret of a focused field by a press on the leading icon to the start
+   outlined mx-text-field pressed beside its value (#1370) > should move the caret of a focused field by a press on the prefix to the start
+   outlined mx-text-field pressed beside its value (#1370) > should move the caret of a focused field by a press on the suffix to the end
+   outlined mx-text-field pressed beside its value (#1370) > should move the caret of a focused field by a press on the trailing icon to the end
+   outlined mx-text-field pressed beside its value (#1370) > should move the caret of a focused field by a press on the trailing icon's top to the end
+   outlined mx-text-field pressed beside its value (#1370) > should move the caret of a focused field by a press on the supporting text to the end
+   outlined mx-text-field pressed beside its value (#1370) > should move the caret of a focused field by a press on the counter to the end
+   outlined mx-text-field pressed beside its value (#1370) > should put the caret by a press before a right-to-left value at its start
+   filled mx-multiline-text-field pressed beside its value (#1370) > should put the caret of a field without the focus by a press above the value at the start
+   filled mx-multiline-text-field pressed beside its value (#1370) > should put the caret of a field without the focus by a press on the label at the start
+   filled mx-multiline-text-field pressed beside its value (#1370) > should put the caret of a field without the focus by a press before the value at the start
+   filled mx-multiline-text-field pressed beside its value (#1370) > should put the caret of a field without the focus by a press on the leading icon at the start
+   filled mx-multiline-text-field pressed beside its value (#1370) > should put the caret of a field without the focus by a press on the prefix at the start
+   filled mx-multiline-text-field pressed beside its value (#1370) > should move the caret of a focused field by a press above the value to the start
+   filled mx-multiline-text-field pressed beside its value (#1370) > should move the caret of a focused field by a press on the label to the start
+   filled mx-multiline-text-field pressed beside its value (#1370) > should move the caret of a focused field by a press below the value to the end
+   filled mx-multiline-text-field pressed beside its value (#1370) > should move the caret of a focused field by a press before the value to the start
+   filled mx-multiline-text-field pressed beside its value (#1370) > should move the caret of a focused field by a press after the value to the end
+   filled mx-multiline-text-field pressed beside its value (#1370) > should move the caret of a focused field by a press on the leading icon to the start
+   filled mx-multiline-text-field pressed beside its value (#1370) > should move the caret of a focused field by a press on the prefix to the start
+   filled mx-multiline-text-field pressed beside its value (#1370) > should move the caret of a focused field by a press on the suffix to the end
+   filled mx-multiline-text-field pressed beside its value (#1370) > should move the caret of a focused field by a press on the trailing icon to the end
+   filled mx-multiline-text-field pressed beside its value (#1370) > should move the caret of a focused field by a press on the trailing icon's top to the end
+   filled mx-multiline-text-field pressed beside its value (#1370) > should move the caret of a focused field by a press on the supporting text to the end
+   filled mx-multiline-text-field pressed beside its value (#1370) > should move the caret of a focused field by a press on the counter to the end
+   filled mx-multiline-text-field pressed beside its value (#1370) > should put the caret by a press before a right-to-left value at its start
+   outlined mx-multiline-text-field pressed beside its value (#1370) > should put the caret of a field without the focus by a press above the value at the start
+   outlined mx-multiline-text-field pressed beside its value (#1370) > should put the caret of a field without the focus by a press on the label at the start
+   outlined mx-multiline-text-field pressed beside its value (#1370) > should put the caret of a field without the focus by a press before the value at the start
+   outlined mx-multiline-text-field pressed beside its value (#1370) > should put the caret of a field without the focus by a press on the leading icon at the start
+   outlined mx-multiline-text-field pressed beside its value (#1370) > should put the caret of a field without the focus by a press on the prefix at the start
+   outlined mx-multiline-text-field pressed beside its value (#1370) > should move the caret of a focused field by a press above the value to the start
+   outlined mx-multiline-text-field pressed beside its value (#1370) > should move the caret of a focused field by a press on the label to the start
+   outlined mx-multiline-text-field pressed beside its value (#1370) > should move the caret of a focused field by a press below the value to the end
+   outlined mx-multiline-text-field pressed beside its value (#1370) > should move the caret of a focused field by a press before the value to the start
+   outlined mx-multiline-text-field pressed beside its value (#1370) > should move the caret of a focused field by a press after the value to the end
+   outlined mx-multiline-text-field pressed beside its value (#1370) > should move the caret of a focused field by a press on the leading icon to the start
+   outlined mx-multiline-text-field pressed beside its value (#1370) > should move the caret of a focused field by a press on the prefix to the start
+   outlined mx-multiline-text-field pressed beside its value (#1370) > should move the caret of a focused field by a press on the suffix to the end
+   outlined mx-multiline-text-field pressed beside its value (#1370) > should move the caret of a focused field by a press on the trailing icon to the end
+   outlined mx-multiline-text-field pressed beside its value (#1370) > should move the caret of a focused field by a press on the trailing icon's top to the end
+   outlined mx-multiline-text-field pressed beside its value (#1370) > should move the caret of a focused field by a press on the supporting text to the end
+   outlined mx-multiline-text-field pressed beside its value (#1370) > should move the caret of a focused field by a press on the counter to the end
+   outlined mx-multiline-text-field pressed beside its value (#1370) > should put the caret by a press before a right-to-left value at its start
+   mx-multiline-text-field pressed beside its second line (#1370) > should put the caret by a press before it at its start
+   mx-multiline-text-field pressed beside its second line (#1370) > should put the caret by a press after it at its end
+   mx-text-field pressed beside its value (#1370) > should put the caret where the field cuts a longer value by a press after it
+   mx-text-field pressed beside its value (#1370) > should put the caret at the start by a press before it, in a shadow tree of the page
+   mx-text-field pressed beside its value (#1370) > should select nothing in a field of the type text whose value Tab selected
+   mx-text-field pressed beside its value (#1370) > should select nothing in a field of the type email whose value Tab selected
+   mx-text-field pressed beside its value (#1370) > should select nothing in a field of the type number whose value Tab selected
+## 2 handler off | webkit | 111 of 145 fail
+   full-screen mx-search-view pressed beside its field (#1374) > should put the caret by a press above the text at the start
+   full-screen mx-search-view pressed beside its field (#1374) > should put the caret by a press below the text at the end
+   full-screen mx-search-view pressed beside its field (#1374) > should put the caret by a press before the text at the start
+   full-screen mx-search-view pressed beside its field (#1374) > should put the caret by a press on the leading icon at the start
+   full-screen mx-search-view pressed beside its field (#1374) > should put the caret by a press on the trailing icon at the end
+   full-screen mx-search-view pressed beside its field (#1374) > should put the caret by a press before a right-to-left text at its start
+   docked mx-search-view pressed beside its field (#1374) > should put the caret by a press above the text at the start
+   docked mx-search-view pressed beside its field (#1374) > should put the caret by a press below the text at the end
+   docked mx-search-view pressed beside its field (#1374) > should put the caret by a press before the text at the start
+   docked mx-search-view pressed beside its field (#1374) > should put the caret by a press on the leading icon at the start
+   docked mx-search-view pressed beside its field (#1374) > should put the caret by a press on the trailing icon at the end
+   docked mx-search-view pressed beside its field (#1374) > should put the caret by a press before a right-to-left text at its start
+   filled mx-text-field pressed beside its value (#1370) > should put the caret of a field without the focus by a press above the value at the start
+   filled mx-text-field pressed beside its value (#1370) > should put the caret of a field without the focus by a press on the label at the start
+   filled mx-text-field pressed beside its value (#1370) > should put the caret of a field without the focus by a press below the value at the end
+   filled mx-text-field pressed beside its value (#1370) > should put the caret of a field without the focus by a press before the value at the start
+   filled mx-text-field pressed beside its value (#1370) > should put the caret of a field without the focus by a press after the value at the end
+   filled mx-text-field pressed beside its value (#1370) > should put the caret of a field without the focus by a press on the leading icon at the start
+   filled mx-text-field pressed beside its value (#1370) > should put the caret of a field without the focus by a press on the prefix at the start
+   filled mx-text-field pressed beside its value (#1370) > should put the caret of a field without the focus by a press on the suffix at the end
+   filled mx-text-field pressed beside its value (#1370) > should put the caret of a field without the focus by a press on the trailing icon at the end
+   filled mx-text-field pressed beside its value (#1370) > should put the caret of a field without the focus by a press on the trailing icon's top at the end
+   filled mx-text-field pressed beside its value (#1370) > should put the caret of a field without the focus by a press on the supporting text at the end
+   filled mx-text-field pressed beside its value (#1370) > should put the caret of a field without the focus by a press on the counter at the end
+   filled mx-text-field pressed beside its value (#1370) > should move the caret of a focused field by a press above the value to the start
+   filled mx-text-field pressed beside its value (#1370) > should move the caret of a focused field by a press on the label to the start
+   filled mx-text-field pressed beside its value (#1370) > should move the caret of a focused field by a press below the value to the end
+   filled mx-text-field pressed beside its value (#1370) > should move the caret of a focused field by a press before the value to the start
+   filled mx-text-field pressed beside its value (#1370) > should move the caret of a focused field by a press after the value to the end
+   filled mx-text-field pressed beside its value (#1370) > should move the caret of a focused field by a press on the leading icon to the start
+   filled mx-text-field pressed beside its value (#1370) > should move the caret of a focused field by a press on the prefix to the start
+   filled mx-text-field pressed beside its value (#1370) > should move the caret of a focused field by a press on the suffix to the end
+   filled mx-text-field pressed beside its value (#1370) > should move the caret of a focused field by a press on the trailing icon to the end
+   filled mx-text-field pressed beside its value (#1370) > should move the caret of a focused field by a press on the trailing icon's top to the end
+   filled mx-text-field pressed beside its value (#1370) > should move the caret of a focused field by a press on the supporting text to the end
+   filled mx-text-field pressed beside its value (#1370) > should move the caret of a focused field by a press on the counter to the end
+   filled mx-text-field pressed beside its value (#1370) > should put the caret by a press before a right-to-left value at its start
+   filled mx-text-field pressed beside its value (#1370) > should put the caret by a press after a right-to-left value at its end
+   filled mx-text-field pressed beside its value (#1370) > should put the caret at the end by a press on the free space of a field 100px high (#1357)
+   outlined mx-text-field pressed beside its value (#1370) > should put the caret of a field without the focus by a press above the value at the start
+   outlined mx-text-field pressed beside its value (#1370) > should put the caret of a field without the focus by a press on the label at the start
+   outlined mx-text-field pressed beside its value (#1370) > should put the caret of a field without the focus by a press below the value at the end
+   outlined mx-text-field pressed beside its value (#1370) > should put the caret of a field without the focus by a press before the value at the start
+   outlined mx-text-field pressed beside its value (#1370) > should put the caret of a field without the focus by a press after the value at the end
+   outlined mx-text-field pressed beside its value (#1370) > should put the caret of a field without the focus by a press on the leading icon at the start
+   outlined mx-text-field pressed beside its value (#1370) > should put the caret of a field without the focus by a press on the prefix at the start
+   outlined mx-text-field pressed beside its value (#1370) > should put the caret of a field without the focus by a press on the suffix at the end
+   outlined mx-text-field pressed beside its value (#1370) > should put the caret of a field without the focus by a press on the trailing icon at the end
+   outlined mx-text-field pressed beside its value (#1370) > should put the caret of a field without the focus by a press on the trailing icon's top at the end
+   outlined mx-text-field pressed beside its value (#1370) > should put the caret of a field without the focus by a press on the supporting text at the end
+   outlined mx-text-field pressed beside its value (#1370) > should put the caret of a field without the focus by a press on the counter at the end
+   outlined mx-text-field pressed beside its value (#1370) > should move the caret of a focused field by a press above the value to the start
+   outlined mx-text-field pressed beside its value (#1370) > should move the caret of a focused field by a press on the label to the start
+   outlined mx-text-field pressed beside its value (#1370) > should move the caret of a focused field by a press below the value to the end
+   outlined mx-text-field pressed beside its value (#1370) > should move the caret of a focused field by a press before the value to the start
+   outlined mx-text-field pressed beside its value (#1370) > should move the caret of a focused field by a press after the value to the end
+   outlined mx-text-field pressed beside its value (#1370) > should move the caret of a focused field by a press on the leading icon to the start
+   outlined mx-text-field pressed beside its value (#1370) > should move the caret of a focused field by a press on the prefix to the start
+   outlined mx-text-field pressed beside its value (#1370) > should move the caret of a focused field by a press on the suffix to the end
+   outlined mx-text-field pressed beside its value (#1370) > should move the caret of a focused field by a press on the trailing icon to the end
+   outlined mx-text-field pressed beside its value (#1370) > should move the caret of a focused field by a press on the trailing icon's top to the end
+   outlined mx-text-field pressed beside its value (#1370) > should move the caret of a focused field by a press on the supporting text to the end
+   outlined mx-text-field pressed beside its value (#1370) > should move the caret of a focused field by a press on the counter to the end
+   outlined mx-text-field pressed beside its value (#1370) > should put the caret by a press before a right-to-left value at its start
+   outlined mx-text-field pressed beside its value (#1370) > should put the caret by a press after a right-to-left value at its end
+   outlined mx-text-field pressed beside its value (#1370) > should put the caret at the end by a press on the free space of a field 100px high (#1357)
+   filled mx-multiline-text-field pressed beside its value (#1370) > should put the caret of a field without the focus by a press below the value at the end
+   filled mx-multiline-text-field pressed beside its value (#1370) > should put the caret of a field without the focus by a press after the value at the end
+   filled mx-multiline-text-field pressed beside its value (#1370) > should put the caret of a field without the focus by a press on the suffix at the end
+   filled mx-multiline-text-field pressed beside its value (#1370) > should put the caret of a field without the focus by a press on the trailing icon at the end
+   filled mx-multiline-text-field pressed beside its value (#1370) > should put the caret of a field without the focus by a press on the trailing icon's top at the end
+   filled mx-multiline-text-field pressed beside its value (#1370) > should put the caret of a field without the focus by a press on the supporting text at the end
+   filled mx-multiline-text-field pressed beside its value (#1370) > should put the caret of a field without the focus by a press on the counter at the end
+   filled mx-multiline-text-field pressed beside its value (#1370) > should move the caret of a focused field by a press below the value to the end
+   filled mx-multiline-text-field pressed beside its value (#1370) > should move the caret of a focused field by a press after the value to the end
+   filled mx-multiline-text-field pressed beside its value (#1370) > should move the caret of a focused field by a press on the suffix to the end
+   filled mx-multiline-text-field pressed beside its value (#1370) > should move the caret of a focused field by a press on the trailing icon to the end
+   filled mx-multiline-text-field pressed beside its value (#1370) > should move the caret of a focused field by a press on the trailing icon's top to the end
+   filled mx-multiline-text-field pressed beside its value (#1370) > should move the caret of a focused field by a press on the supporting text to the end
+   filled mx-multiline-text-field pressed beside its value (#1370) > should move the caret of a focused field by a press on the counter to the end
+   filled mx-multiline-text-field pressed beside its value (#1370) > should put the caret by a press after a right-to-left value at its end
+   filled mx-multiline-text-field pressed beside its value (#1370) > should put the caret at the end by a press on the free space of a field 100px high (#1357)
+   outlined mx-multiline-text-field pressed beside its value (#1370) > should put the caret of a field without the focus by a press below the value at the end
+   outlined mx-multiline-text-field pressed beside its value (#1370) > should put the caret of a field without the focus by a press after the value at the end
+   outlined mx-multiline-text-field pressed beside its value (#1370) > should put the caret of a field without the focus by a press on the suffix at the end
+   outlined mx-multiline-text-field pressed beside its value (#1370) > should put the caret of a field without the focus by a press on the trailing icon at the end
+   outlined mx-multiline-text-field pressed beside its value (#1370) > should put the caret of a field without the focus by a press on the trailing icon's top at the end
+   outlined mx-multiline-text-field pressed beside its value (#1370) > should put the caret of a field without the focus by a press on the supporting text at the end
+   outlined mx-multiline-text-field pressed beside its value (#1370) > should put the caret of a field without the focus by a press on the counter at the end
+   outlined mx-multiline-text-field pressed beside its value (#1370) > should move the caret of a focused field by a press below the value to the end
+   outlined mx-multiline-text-field pressed beside its value (#1370) > should move the caret of a focused field by a press after the value to the end
+   outlined mx-multiline-text-field pressed beside its value (#1370) > should move the caret of a focused field by a press on the suffix to the end
+   outlined mx-multiline-text-field pressed beside its value (#1370) > should move the caret of a focused field by a press on the trailing icon to the end
+   outlined mx-multiline-text-field pressed beside its value (#1370) > should move the caret of a focused field by a press on the trailing icon's top to the end
+   outlined mx-multiline-text-field pressed beside its value (#1370) > should move the caret of a focused field by a press on the supporting text to the end
+   outlined mx-multiline-text-field pressed beside its value (#1370) > should move the caret of a focused field by a press on the counter to the end
+   outlined mx-multiline-text-field pressed beside its value (#1370) > should put the caret by a press after a right-to-left value at its end
+   outlined mx-multiline-text-field pressed beside its value (#1370) > should put the caret at the end by a press on the free space of a field 100px high (#1357)
+   mx-multiline-text-field pressed beside its second line (#1370) > should put the caret by a press before it at its start
+   mx-multiline-text-field pressed beside its second line (#1370) > should put the caret by a press after it at its end
+   mx-text-field pressed beside its value (#1370) > should put the caret where the field cuts a longer value by a press after it
+   mx-text-field pressed beside its value (#1370) > should put the caret at the start by a press before it, in a shadow tree of the page
+   mx-text-field pressed beside its value (#1370) > should put the caret at the end of a field of the type email
+   mx-text-field pressed beside its value (#1370) > should put the caret at the end of a field of the type number
+   mx-text-field pressed beside its value (#1370) > should select nothing in a field of the type text whose value Tab selected
+   mx-text-field pressed beside its value (#1370) > should select nothing in a field of the type email whose value Tab selected
+   mx-text-field pressed beside its value (#1370) > should select nothing in a field of the type number whose value Tab selected
+   mx-text-field pressed beside its value (#1370) > should move the caret from the middle of a field of the type email to the end
+   mx-text-field pressed beside its value (#1370) > should move the caret from the middle of a field of the type number to the end
+   mx-text-field pressed beside its value (#1370) > should keep the text "1e", which a number shows and which is no value
+   mx-text-field pressed beside its value (#1370) > should keep the text "-", which a number shows and which is no value
+## 3 no takesFocus guard | chromium | 10 of 171 fail
+   full-screen mx-search-view pressed beside its field (#1374) > should give an mx-icon-button in trail its press's focus and click
+   docked mx-search-view pressed beside its field (#1374) > should give an mx-icon-button in trail its press's focus and click
+   filled mx-text-field pressed beside its value (#1370) > should give an mx-icon-button in trail its press's focus and click
+   filled mx-text-field pressed beside its value (#1370) > should give a link in support its press's focus and click
+   outlined mx-text-field pressed beside its value (#1370) > should give an mx-icon-button in trail its press's focus and click
+   outlined mx-text-field pressed beside its value (#1370) > should give a link in support its press's focus and click
+   filled mx-multiline-text-field pressed beside its value (#1370) > should give an mx-icon-button in trail its press's focus and click
+   filled mx-multiline-text-field pressed beside its value (#1370) > should give a link in support its press's focus and click
+   outlined mx-multiline-text-field pressed beside its value (#1370) > should give an mx-icon-button in trail its press's focus and click
+   outlined mx-multiline-text-field pressed beside its value (#1370) > should give a link in support its press's focus and click
+## 3 no takesFocus guard | firefox | 10 of 143 fail
+   full-screen mx-search-view pressed beside its field (#1374) > should give an mx-icon-button in trail its press's focus and click
+   docked mx-search-view pressed beside its field (#1374) > should give an mx-icon-button in trail its press's focus and click
+   filled mx-text-field pressed beside its value (#1370) > should give an mx-icon-button in trail its press's focus and click
+   filled mx-text-field pressed beside its value (#1370) > should give a link in support its press's focus and click
+   outlined mx-text-field pressed beside its value (#1370) > should give an mx-icon-button in trail its press's focus and click
+   outlined mx-text-field pressed beside its value (#1370) > should give a link in support its press's focus and click
+   filled mx-multiline-text-field pressed beside its value (#1370) > should give an mx-icon-button in trail its press's focus and click
+   filled mx-multiline-text-field pressed beside its value (#1370) > should give a link in support its press's focus and click
+   outlined mx-multiline-text-field pressed beside its value (#1370) > should give an mx-icon-button in trail its press's focus and click
+   outlined mx-multiline-text-field pressed beside its value (#1370) > should give a link in support its press's focus and click
+## 3 no takesFocus guard | webkit | 10 of 145 fail
+   full-screen mx-search-view pressed beside its field (#1374) > should give an mx-icon-button in trail its press's focus and click
+   docked mx-search-view pressed beside its field (#1374) > should give an mx-icon-button in trail its press's focus and click
+   filled mx-text-field pressed beside its value (#1370) > should give an mx-icon-button in trail its press's focus and click
+   filled mx-text-field pressed beside its value (#1370) > should give a link in support its press's focus and click
+   outlined mx-text-field pressed beside its value (#1370) > should give an mx-icon-button in trail its press's focus and click
+   outlined mx-text-field pressed beside its value (#1370) > should give a link in support its press's focus and click
+   filled mx-multiline-text-field pressed beside its value (#1370) > should give an mx-icon-button in trail its press's focus and click
+   filled mx-multiline-text-field pressed beside its value (#1370) > should give a link in support its press's focus and click
+   outlined mx-multiline-text-field pressed beside its value (#1370) > should give an mx-icon-button in trail its press's focus and click
+   outlined mx-multiline-text-field pressed beside its value (#1370) > should give a link in support its press's focus and click
+## 4 no preventDefault | chromium | 23 of 171 fail
+   full-screen mx-search-view pressed beside its field (#1374) > should put the caret by a press above the text at the start
+   full-screen mx-search-view pressed beside its field (#1374) > should put the caret by a press below the text at the end
+   full-screen mx-search-view pressed beside its field (#1374) > should put the caret by a press before the text at the start
+   full-screen mx-search-view pressed beside its field (#1374) > should put the caret by a press on the leading icon at the start
+   full-screen mx-search-view pressed beside its field (#1374) > should put the caret by a press on the trailing icon at the end
+   full-screen mx-search-view pressed beside its field (#1374) > should put the caret by a tap above the text at the start
+   full-screen mx-search-view pressed beside its field (#1374) > should put the caret by a tap below the text at the end
+   full-screen mx-search-view pressed beside its field (#1374) > should put the caret by a tap before the text at the start
+   full-screen mx-search-view pressed beside its field (#1374) > should put the caret by a tap on the leading icon at the start
+   full-screen mx-search-view pressed beside its field (#1374) > should put the caret by a tap on the trailing icon at the end
+   full-screen mx-search-view pressed beside its field (#1374) > should put the caret by a press before a right-to-left text at its start
+   docked mx-search-view pressed beside its field (#1374) > should put the caret by a press above the text at the start
+   docked mx-search-view pressed beside its field (#1374) > should put the caret by a press below the text at the end
+   docked mx-search-view pressed beside its field (#1374) > should put the caret by a press before the text at the start
+   docked mx-search-view pressed beside its field (#1374) > should put the caret by a press on the leading icon at the start
+   docked mx-search-view pressed beside its field (#1374) > should put the caret by a press on the trailing icon at the end
+   docked mx-search-view pressed beside its field (#1374) > should put the caret by a tap above the text at the start
+   docked mx-search-view pressed beside its field (#1374) > should put the caret by a tap below the text at the end
+   docked mx-search-view pressed beside its field (#1374) > should put the caret by a tap before the text at the start
+   docked mx-search-view pressed beside its field (#1374) > should put the caret by a tap on the leading icon at the start
+   docked mx-search-view pressed beside its field (#1374) > should put the caret by a tap on the trailing icon at the end
+   docked mx-search-view pressed beside its field (#1374) > should put the caret by a press before a right-to-left text at its start
+   mx-text-field pressed beside its value (#1370) > should keep the text "-", which a number shows and which is no value
+## 4 no preventDefault | firefox | 12 of 143 fail
+   full-screen mx-search-view pressed beside its field (#1374) > should put the caret by a press above the text at the start
+   full-screen mx-search-view pressed beside its field (#1374) > should put the caret by a press below the text at the end
+   full-screen mx-search-view pressed beside its field (#1374) > should put the caret by a press before the text at the start
+   full-screen mx-search-view pressed beside its field (#1374) > should put the caret by a press on the leading icon at the start
+   full-screen mx-search-view pressed beside its field (#1374) > should put the caret by a press on the trailing icon at the end
+   full-screen mx-search-view pressed beside its field (#1374) > should put the caret by a press before a right-to-left text at its start
+   docked mx-search-view pressed beside its field (#1374) > should put the caret by a press above the text at the start
+   docked mx-search-view pressed beside its field (#1374) > should put the caret by a press below the text at the end
+   docked mx-search-view pressed beside its field (#1374) > should put the caret by a press before the text at the start
+   docked mx-search-view pressed beside its field (#1374) > should put the caret by a press on the leading icon at the start
+   docked mx-search-view pressed beside its field (#1374) > should put the caret by a press on the trailing icon at the end
+   docked mx-search-view pressed beside its field (#1374) > should put the caret by a press before a right-to-left text at its start
+## 4 no preventDefault | webkit | 111 of 145 fail
+   full-screen mx-search-view pressed beside its field (#1374) > should put the caret by a press above the text at the start
+   full-screen mx-search-view pressed beside its field (#1374) > should put the caret by a press below the text at the end
+   full-screen mx-search-view pressed beside its field (#1374) > should put the caret by a press before the text at the start
+   full-screen mx-search-view pressed beside its field (#1374) > should put the caret by a press on the leading icon at the start
+   full-screen mx-search-view pressed beside its field (#1374) > should put the caret by a press on the trailing icon at the end
+   full-screen mx-search-view pressed beside its field (#1374) > should put the caret by a press before a right-to-left text at its start
+   docked mx-search-view pressed beside its field (#1374) > should put the caret by a press above the text at the start
+   docked mx-search-view pressed beside its field (#1374) > should put the caret by a press below the text at the end
+   docked mx-search-view pressed beside its field (#1374) > should put the caret by a press before the text at the start
+   docked mx-search-view pressed beside its field (#1374) > should put the caret by a press on the leading icon at the start
+   docked mx-search-view pressed beside its field (#1374) > should put the caret by a press on the trailing icon at the end
+   docked mx-search-view pressed beside its field (#1374) > should put the caret by a press before a right-to-left text at its start
+   filled mx-text-field pressed beside its value (#1370) > should put the caret of a field without the focus by a press above the value at the start
+   filled mx-text-field pressed beside its value (#1370) > should put the caret of a field without the focus by a press on the label at the start
+   filled mx-text-field pressed beside its value (#1370) > should put the caret of a field without the focus by a press below the value at the end
+   filled mx-text-field pressed beside its value (#1370) > should put the caret of a field without the focus by a press before the value at the start
+   filled mx-text-field pressed beside its value (#1370) > should put the caret of a field without the focus by a press after the value at the end
+   filled mx-text-field pressed beside its value (#1370) > should put the caret of a field without the focus by a press on the leading icon at the start
+   filled mx-text-field pressed beside its value (#1370) > should put the caret of a field without the focus by a press on the prefix at the start
+   filled mx-text-field pressed beside its value (#1370) > should put the caret of a field without the focus by a press on the suffix at the end
+   filled mx-text-field pressed beside its value (#1370) > should put the caret of a field without the focus by a press on the trailing icon at the end
+   filled mx-text-field pressed beside its value (#1370) > should put the caret of a field without the focus by a press on the trailing icon's top at the end
+   filled mx-text-field pressed beside its value (#1370) > should put the caret of a field without the focus by a press on the supporting text at the end
+   filled mx-text-field pressed beside its value (#1370) > should put the caret of a field without the focus by a press on the counter at the end
+   filled mx-text-field pressed beside its value (#1370) > should move the caret of a focused field by a press above the value to the start
+   filled mx-text-field pressed beside its value (#1370) > should move the caret of a focused field by a press on the label to the start
+   filled mx-text-field pressed beside its value (#1370) > should move the caret of a focused field by a press below the value to the end
+   filled mx-text-field pressed beside its value (#1370) > should move the caret of a focused field by a press before the value to the start
+   filled mx-text-field pressed beside its value (#1370) > should move the caret of a focused field by a press after the value to the end
+   filled mx-text-field pressed beside its value (#1370) > should move the caret of a focused field by a press on the leading icon to the start
+   filled mx-text-field pressed beside its value (#1370) > should move the caret of a focused field by a press on the prefix to the start
+   filled mx-text-field pressed beside its value (#1370) > should move the caret of a focused field by a press on the suffix to the end
+   filled mx-text-field pressed beside its value (#1370) > should move the caret of a focused field by a press on the trailing icon to the end
+   filled mx-text-field pressed beside its value (#1370) > should move the caret of a focused field by a press on the trailing icon's top to the end
+   filled mx-text-field pressed beside its value (#1370) > should move the caret of a focused field by a press on the supporting text to the end
+   filled mx-text-field pressed beside its value (#1370) > should move the caret of a focused field by a press on the counter to the end
+   filled mx-text-field pressed beside its value (#1370) > should put the caret by a press before a right-to-left value at its start
+   filled mx-text-field pressed beside its value (#1370) > should put the caret by a press after a right-to-left value at its end
+   filled mx-text-field pressed beside its value (#1370) > should put the caret at the end by a press on the free space of a field 100px high (#1357)
+   outlined mx-text-field pressed beside its value (#1370) > should put the caret of a field without the focus by a press above the value at the start
+   outlined mx-text-field pressed beside its value (#1370) > should put the caret of a field without the focus by a press on the label at the start
+   outlined mx-text-field pressed beside its value (#1370) > should put the caret of a field without the focus by a press below the value at the end
+   outlined mx-text-field pressed beside its value (#1370) > should put the caret of a field without the focus by a press before the value at the start
+   outlined mx-text-field pressed beside its value (#1370) > should put the caret of a field without the focus by a press after the value at the end
+   outlined mx-text-field pressed beside its value (#1370) > should put the caret of a field without the focus by a press on the leading icon at the start
+   outlined mx-text-field pressed beside its value (#1370) > should put the caret of a field without the focus by a press on the prefix at the start
+   outlined mx-text-field pressed beside its value (#1370) > should put the caret of a field without the focus by a press on the suffix at the end
+   outlined mx-text-field pressed beside its value (#1370) > should put the caret of a field without the focus by a press on the trailing icon at the end
+   outlined mx-text-field pressed beside its value (#1370) > should put the caret of a field without the focus by a press on the trailing icon's top at the end
+   outlined mx-text-field pressed beside its value (#1370) > should put the caret of a field without the focus by a press on the supporting text at the end
+   outlined mx-text-field pressed beside its value (#1370) > should put the caret of a field without the focus by a press on the counter at the end
+   outlined mx-text-field pressed beside its value (#1370) > should move the caret of a focused field by a press above the value to the start
+   outlined mx-text-field pressed beside its value (#1370) > should move the caret of a focused field by a press on the label to the start
+   outlined mx-text-field pressed beside its value (#1370) > should move the caret of a focused field by a press below the value to the end
+   outlined mx-text-field pressed beside its value (#1370) > should move the caret of a focused field by a press before the value to the start
+   outlined mx-text-field pressed beside its value (#1370) > should move the caret of a focused field by a press after the value to the end
+   outlined mx-text-field pressed beside its value (#1370) > should move the caret of a focused field by a press on the leading icon to the start
+   outlined mx-text-field pressed beside its value (#1370) > should move the caret of a focused field by a press on the prefix to the start
+   outlined mx-text-field pressed beside its value (#1370) > should move the caret of a focused field by a press on the suffix to the end
+   outlined mx-text-field pressed beside its value (#1370) > should move the caret of a focused field by a press on the trailing icon to the end
+   outlined mx-text-field pressed beside its value (#1370) > should move the caret of a focused field by a press on the trailing icon's top to the end
+   outlined mx-text-field pressed beside its value (#1370) > should move the caret of a focused field by a press on the supporting text to the end
+   outlined mx-text-field pressed beside its value (#1370) > should move the caret of a focused field by a press on the counter to the end
+   outlined mx-text-field pressed beside its value (#1370) > should put the caret by a press before a right-to-left value at its start
+   outlined mx-text-field pressed beside its value (#1370) > should put the caret by a press after a right-to-left value at its end
+   outlined mx-text-field pressed beside its value (#1370) > should put the caret at the end by a press on the free space of a field 100px high (#1357)
+   filled mx-multiline-text-field pressed beside its value (#1370) > should put the caret of a field without the focus by a press below the value at the end
+   filled mx-multiline-text-field pressed beside its value (#1370) > should put the caret of a field without the focus by a press after the value at the end
+   filled mx-multiline-text-field pressed beside its value (#1370) > should put the caret of a field without the focus by a press on the suffix at the end
+   filled mx-multiline-text-field pressed beside its value (#1370) > should put the caret of a field without the focus by a press on the trailing icon at the end
+   filled mx-multiline-text-field pressed beside its value (#1370) > should put the caret of a field without the focus by a press on the trailing icon's top at the end
+   filled mx-multiline-text-field pressed beside its value (#1370) > should put the caret of a field without the focus by a press on the supporting text at the end
+   filled mx-multiline-text-field pressed beside its value (#1370) > should put the caret of a field without the focus by a press on the counter at the end
+   filled mx-multiline-text-field pressed beside its value (#1370) > should move the caret of a focused field by a press below the value to the end
+   filled mx-multiline-text-field pressed beside its value (#1370) > should move the caret of a focused field by a press after the value to the end
+   filled mx-multiline-text-field pressed beside its value (#1370) > should move the caret of a focused field by a press on the suffix to the end
+   filled mx-multiline-text-field pressed beside its value (#1370) > should move the caret of a focused field by a press on the trailing icon to the end
+   filled mx-multiline-text-field pressed beside its value (#1370) > should move the caret of a focused field by a press on the trailing icon's top to the end
+   filled mx-multiline-text-field pressed beside its value (#1370) > should move the caret of a focused field by a press on the supporting text to the end
+   filled mx-multiline-text-field pressed beside its value (#1370) > should move the caret of a focused field by a press on the counter to the end
+   filled mx-multiline-text-field pressed beside its value (#1370) > should put the caret by a press after a right-to-left value at its end
+   filled mx-multiline-text-field pressed beside its value (#1370) > should put the caret at the end by a press on the free space of a field 100px high (#1357)
+   outlined mx-multiline-text-field pressed beside its value (#1370) > should put the caret of a field without the focus by a press below the value at the end
+   outlined mx-multiline-text-field pressed beside its value (#1370) > should put the caret of a field without the focus by a press after the value at the end
+   outlined mx-multiline-text-field pressed beside its value (#1370) > should put the caret of a field without the focus by a press on the suffix at the end
+   outlined mx-multiline-text-field pressed beside its value (#1370) > should put the caret of a field without the focus by a press on the trailing icon at the end
+   outlined mx-multiline-text-field pressed beside its value (#1370) > should put the caret of a field without the focus by a press on the trailing icon's top at the end
+   outlined mx-multiline-text-field pressed beside its value (#1370) > should put the caret of a field without the focus by a press on the supporting text at the end
+   outlined mx-multiline-text-field pressed beside its value (#1370) > should put the caret of a field without the focus by a press on the counter at the end
+   outlined mx-multiline-text-field pressed beside its value (#1370) > should move the caret of a focused field by a press below the value to the end
+   outlined mx-multiline-text-field pressed beside its value (#1370) > should move the caret of a focused field by a press after the value to the end
+   outlined mx-multiline-text-field pressed beside its value (#1370) > should move the caret of a focused field by a press on the suffix to the end
+   outlined mx-multiline-text-field pressed beside its value (#1370) > should move the caret of a focused field by a press on the trailing icon to the end
+   outlined mx-multiline-text-field pressed beside its value (#1370) > should move the caret of a focused field by a press on the trailing icon's top to the end
+   outlined mx-multiline-text-field pressed beside its value (#1370) > should move the caret of a focused field by a press on the supporting text to the end
+   outlined mx-multiline-text-field pressed beside its value (#1370) > should move the caret of a focused field by a press on the counter to the end
+   outlined mx-multiline-text-field pressed beside its value (#1370) > should put the caret by a press after a right-to-left value at its end
+   outlined mx-multiline-text-field pressed beside its value (#1370) > should put the caret at the end by a press on the free space of a field 100px high (#1357)
+   mx-multiline-text-field pressed beside its second line (#1370) > should put the caret by a press before it at its start
+   mx-multiline-text-field pressed beside its second line (#1370) > should put the caret by a press after it at its end
+   mx-text-field pressed beside its value (#1370) > should put the caret where the field cuts a longer value by a press after it
+   mx-text-field pressed beside its value (#1370) > should put the caret at the start by a press before it, in a shadow tree of the page
+   mx-text-field pressed beside its value (#1370) > should put the caret at the end of a field of the type email
+   mx-text-field pressed beside its value (#1370) > should put the caret at the end of a field of the type number
+   mx-text-field pressed beside its value (#1370) > should select nothing in a field of the type text whose value Tab selected
+   mx-text-field pressed beside its value (#1370) > should select nothing in a field of the type email whose value Tab selected
+   mx-text-field pressed beside its value (#1370) > should select nothing in a field of the type number whose value Tab selected
+   mx-text-field pressed beside its value (#1370) > should move the caret from the middle of a field of the type email to the end
+   mx-text-field pressed beside its value (#1370) > should move the caret from the middle of a field of the type number to the end
+   mx-text-field pressed beside its value (#1370) > should keep the text "1e", which a number shows and which is no value
+   mx-text-field pressed beside its value (#1370) > should keep the text "-", which a number shows and which is no value
+## 5 no Selection.modify | chromium | 2 of 147 fail
+   mx-text-field pressed beside its value (#1370) > should move the caret from the middle of a field of the type email to the end
+   mx-text-field pressed beside its value (#1370) > should move the caret from the middle of a field of the type number to the end
+## 5 no Selection.modify | firefox | 0 of 129 fail
+## 5 no Selection.modify | webkit | 2 of 131 fail
+   mx-text-field pressed beside its value (#1370) > should move the caret from the middle of a field of the type email to the end
+   mx-text-field pressed beside its value (#1370) > should move the caret from the middle of a field of the type number to the end
+## 6 no second write of the value | chromium | 0 of 147 fail
+## 6 no second write of the value | firefox | 2 of 129 fail
+   mx-text-field pressed beside its value (#1370) > should select nothing in a field of the type email whose value Tab selected
+   mx-text-field pressed beside its value (#1370) > should select nothing in a field of the type number whose value Tab selected
+## 6 no second write of the value | webkit | 0 of 131 fail
+## 7 writes an empty value (8bb7cec2c) | chromium | 2 of 147 fail
+   mx-text-field pressed beside its value (#1370) > should keep the text "1e", which a number shows and which is no value
+   mx-text-field pressed beside its value (#1370) > should keep the text "-", which a number shows and which is no value
+## 7 writes an empty value (8bb7cec2c) | firefox | 2 of 129 fail
+   mx-text-field pressed beside its value (#1370) > should keep the text "1e", which a number shows and which is no value
+   mx-text-field pressed beside its value (#1370) > should keep the text "-", which a number shows and which is no value
+## 7 writes an empty value (8bb7cec2c) | webkit | 2 of 131 fail
+   mx-text-field pressed beside its value (#1370) > should keep the text "1e", which a number shows and which is no value
+   mx-text-field pressed beside its value (#1370) > should keep the text "-", which a number shows and which is no value
+## 8 no beside elements | chromium | 4 of 171 fail
+   filled mx-text-field pressed beside its value (#1370) > should put the caret of a field without the focus by a press on the trailing icon's top at the end
+   filled mx-text-field pressed beside its value (#1370) > should move the caret of a focused field by a press on the trailing icon's top to the end
+   filled mx-multiline-text-field pressed beside its value (#1370) > should put the caret of a field without the focus by a press on the trailing icon's top at the end
+   filled mx-multiline-text-field pressed beside its value (#1370) > should move the caret of a focused field by a press on the trailing icon's top to the end
+## 8 no beside elements | firefox | 4 of 143 fail
+   filled mx-text-field pressed beside its value (#1370) > should put the caret of a field without the focus by a press on the trailing icon's top at the end
+   filled mx-text-field pressed beside its value (#1370) > should move the caret of a focused field by a press on the trailing icon's top to the end
+   filled mx-multiline-text-field pressed beside its value (#1370) > should put the caret of a field without the focus by a press on the trailing icon's top at the end
+   filled mx-multiline-text-field pressed beside its value (#1370) > should move the caret of a focused field by a press on the trailing icon's top to the end
+## 8 no beside elements | webkit | 4 of 145 fail
+   filled mx-text-field pressed beside its value (#1370) > should put the caret of a field without the focus by a press on the trailing icon's top at the end
+   filled mx-text-field pressed beside its value (#1370) > should move the caret of a focused field by a press on the trailing icon's top to the end
+   filled mx-multiline-text-field pressed beside its value (#1370) > should put the caret of a field without the focus by a press on the trailing icon's top at the end
+   filled mx-multiline-text-field pressed beside its value (#1370) > should move the caret of a focused field by a press on the trailing icon's top to the end
+## 9 no caretPositionFromPoint: the start or the end of the value by the middle | chromium | 13 of 171 fail
+   full-screen mx-search-view pressed beside its field (#1374) > should put the caret by a press before a right-to-left text at its start
+   docked mx-search-view pressed beside its field (#1374) > should put the caret by a press before a right-to-left text at its start
+   filled mx-text-field pressed beside its value (#1370) > should put the caret by a press before a right-to-left value at its start
+   filled mx-text-field pressed beside its value (#1370) > should put the caret by a press after a right-to-left value at its end
+   outlined mx-text-field pressed beside its value (#1370) > should put the caret by a press before a right-to-left value at its start
+   outlined mx-text-field pressed beside its value (#1370) > should put the caret by a press after a right-to-left value at its end
+   filled mx-multiline-text-field pressed beside its value (#1370) > should put the caret by a press before a right-to-left value at its start
+   filled mx-multiline-text-field pressed beside its value (#1370) > should put the caret by a press after a right-to-left value at its end
+   outlined mx-multiline-text-field pressed beside its value (#1370) > should put the caret by a press before a right-to-left value at its start
+   outlined mx-multiline-text-field pressed beside its value (#1370) > should put the caret by a press after a right-to-left value at its end
+   mx-multiline-text-field pressed beside its second line (#1370) > should put the caret by a press before it at its start
+   mx-multiline-text-field pressed beside its second line (#1370) > should put the caret by a press after it at its end
+   mx-text-field pressed beside its value (#1370) > should put the caret where the field cuts a longer value by a press after it
+## 9 no caretPositionFromPoint: the start or the end of the value by the middle | firefox | 13 of 143 fail
+   full-screen mx-search-view pressed beside its field (#1374) > should put the caret by a press before a right-to-left text at its start
+   docked mx-search-view pressed beside its field (#1374) > should put the caret by a press before a right-to-left text at its start
+   filled mx-text-field pressed beside its value (#1370) > should put the caret by a press before a right-to-left value at its start
+   filled mx-text-field pressed beside its value (#1370) > should put the caret by a press after a right-to-left value at its end
+   outlined mx-text-field pressed beside its value (#1370) > should put the caret by a press before a right-to-left value at its start
+   outlined mx-text-field pressed beside its value (#1370) > should put the caret by a press after a right-to-left value at its end
+   filled mx-multiline-text-field pressed beside its value (#1370) > should put the caret by a press before a right-to-left value at its start
+   filled mx-multiline-text-field pressed beside its value (#1370) > should put the caret by a press after a right-to-left value at its end
+   outlined mx-multiline-text-field pressed beside its value (#1370) > should put the caret by a press before a right-to-left value at its start
+   outlined mx-multiline-text-field pressed beside its value (#1370) > should put the caret by a press after a right-to-left value at its end
+   mx-multiline-text-field pressed beside its second line (#1370) > should put the caret by a press before it at its start
+   mx-multiline-text-field pressed beside its second line (#1370) > should put the caret by a press after it at its end
+   mx-text-field pressed beside its value (#1370) > should put the caret where the field cuts a longer value by a press after it
+## 9 no caretPositionFromPoint: the start or the end of the value by the middle | webkit | 13 of 145 fail
+   full-screen mx-search-view pressed beside its field (#1374) > should put the caret by a press before a right-to-left text at its start
+   docked mx-search-view pressed beside its field (#1374) > should put the caret by a press before a right-to-left text at its start
+   filled mx-text-field pressed beside its value (#1370) > should put the caret by a press before a right-to-left value at its start
+   filled mx-text-field pressed beside its value (#1370) > should put the caret by a press after a right-to-left value at its end
+   outlined mx-text-field pressed beside its value (#1370) > should put the caret by a press before a right-to-left value at its start
+   outlined mx-text-field pressed beside its value (#1370) > should put the caret by a press after a right-to-left value at its end
+   filled mx-multiline-text-field pressed beside its value (#1370) > should put the caret by a press before a right-to-left value at its start
+   filled mx-multiline-text-field pressed beside its value (#1370) > should put the caret by a press after a right-to-left value at its end
+   outlined mx-multiline-text-field pressed beside its value (#1370) > should put the caret by a press before a right-to-left value at its start
+   outlined mx-multiline-text-field pressed beside its value (#1370) > should put the caret by a press after a right-to-left value at its end
+   mx-multiline-text-field pressed beside its second line (#1370) > should put the caret by a press before it at its start
+   mx-multiline-text-field pressed beside its second line (#1370) > should put the caret by a press after it at its end
+   mx-text-field pressed beside its value (#1370) > should put the caret where the field cuts a longer value by a press after it
+## 10 no shadowRoots | chromium | 46 of 171 fail
+   full-screen mx-search-view pressed beside its field (#1374) > should put the caret by a press before the text at the start
+   full-screen mx-search-view pressed beside its field (#1374) > should put the caret by a press on the leading icon at the start
+   full-screen mx-search-view pressed beside its field (#1374) > should put the caret by a tap before the text at the start
+   full-screen mx-search-view pressed beside its field (#1374) > should put the caret by a tap on the leading icon at the start
+   full-screen mx-search-view pressed beside its field (#1374) > should put the caret by a press before a right-to-left text at its start
+   docked mx-search-view pressed beside its field (#1374) > should put the caret by a press before the text at the start
+   docked mx-search-view pressed beside its field (#1374) > should put the caret by a press on the leading icon at the start
+   docked mx-search-view pressed beside its field (#1374) > should put the caret by a tap before the text at the start
+   docked mx-search-view pressed beside its field (#1374) > should put the caret by a tap on the leading icon at the start
+   docked mx-search-view pressed beside its field (#1374) > should put the caret by a press before a right-to-left text at its start
+   filled mx-text-field pressed beside its value (#1370) > should put the caret of a field without the focus by a press before the value at the start
+   filled mx-text-field pressed beside its value (#1370) > should put the caret of a field without the focus by a press on the leading icon at the start
+   filled mx-text-field pressed beside its value (#1370) > should put the caret of a field without the focus by a press on the prefix at the start
+   filled mx-text-field pressed beside its value (#1370) > should move the caret of a focused field by a press before the value to the start
+   filled mx-text-field pressed beside its value (#1370) > should move the caret of a focused field by a press on the leading icon to the start
+   filled mx-text-field pressed beside its value (#1370) > should move the caret of a focused field by a press on the prefix to the start
+   filled mx-text-field pressed beside its value (#1370) > should put the caret by a press before a right-to-left value at its start
+   filled mx-text-field pressed beside its value (#1370) > should put the caret by a tap before the value at the start
+   outlined mx-text-field pressed beside its value (#1370) > should put the caret of a field without the focus by a press before the value at the start
+   outlined mx-text-field pressed beside its value (#1370) > should put the caret of a field without the focus by a press on the leading icon at the start
+   outlined mx-text-field pressed beside its value (#1370) > should put the caret of a field without the focus by a press on the prefix at the start
+   outlined mx-text-field pressed beside its value (#1370) > should move the caret of a focused field by a press before the value to the start
+   outlined mx-text-field pressed beside its value (#1370) > should move the caret of a focused field by a press on the leading icon to the start
+   outlined mx-text-field pressed beside its value (#1370) > should move the caret of a focused field by a press on the prefix to the start
+   outlined mx-text-field pressed beside its value (#1370) > should put the caret by a press before a right-to-left value at its start
+   outlined mx-text-field pressed beside its value (#1370) > should put the caret by a tap before the value at the start
+   filled mx-multiline-text-field pressed beside its value (#1370) > should put the caret of a field without the focus by a press before the value at the start
+   filled mx-multiline-text-field pressed beside its value (#1370) > should put the caret of a field without the focus by a press on the leading icon at the start
+   filled mx-multiline-text-field pressed beside its value (#1370) > should put the caret of a field without the focus by a press on the prefix at the start
+   filled mx-multiline-text-field pressed beside its value (#1370) > should move the caret of a focused field by a press before the value to the start
+   filled mx-multiline-text-field pressed beside its value (#1370) > should move the caret of a focused field by a press on the leading icon to the start
+   filled mx-multiline-text-field pressed beside its value (#1370) > should move the caret of a focused field by a press on the prefix to the start
+   filled mx-multiline-text-field pressed beside its value (#1370) > should put the caret by a press before a right-to-left value at its start
+   filled mx-multiline-text-field pressed beside its value (#1370) > should put the caret by a tap before the value at the start
+   outlined mx-multiline-text-field pressed beside its value (#1370) > should put the caret of a field without the focus by a press before the value at the start
+   outlined mx-multiline-text-field pressed beside its value (#1370) > should put the caret of a field without the focus by a press on the leading icon at the start
+   outlined mx-multiline-text-field pressed beside its value (#1370) > should put the caret of a field without the focus by a press on the prefix at the start
+   outlined mx-multiline-text-field pressed beside its value (#1370) > should move the caret of a focused field by a press before the value to the start
+   outlined mx-multiline-text-field pressed beside its value (#1370) > should move the caret of a focused field by a press on the leading icon to the start
+   outlined mx-multiline-text-field pressed beside its value (#1370) > should move the caret of a focused field by a press on the prefix to the start
+   outlined mx-multiline-text-field pressed beside its value (#1370) > should put the caret by a press before a right-to-left value at its start
+   outlined mx-multiline-text-field pressed beside its value (#1370) > should put the caret by a tap before the value at the start
+   mx-multiline-text-field pressed beside its second line (#1370) > should put the caret by a press before it at its start
+   mx-multiline-text-field pressed beside its second line (#1370) > should put the caret by a press after it at its end
+   mx-text-field pressed beside its value (#1370) > should put the caret where the field cuts a longer value by a press after it
+   mx-text-field pressed beside its value (#1370) > should put the caret at the start by a press before it, in a shadow tree of the page
+## 10 no shadowRoots | firefox | 38 of 143 fail
+   full-screen mx-search-view pressed beside its field (#1374) > should put the caret by a press before the text at the start
+   full-screen mx-search-view pressed beside its field (#1374) > should put the caret by a press on the leading icon at the start
+   full-screen mx-search-view pressed beside its field (#1374) > should put the caret by a press before a right-to-left text at its start
+   docked mx-search-view pressed beside its field (#1374) > should put the caret by a press before the text at the start
+   docked mx-search-view pressed beside its field (#1374) > should put the caret by a press on the leading icon at the start
+   docked mx-search-view pressed beside its field (#1374) > should put the caret by a press before a right-to-left text at its start
+   filled mx-text-field pressed beside its value (#1370) > should put the caret of a field without the focus by a press before the value at the start
+   filled mx-text-field pressed beside its value (#1370) > should put the caret of a field without the focus by a press on the leading icon at the start
+   filled mx-text-field pressed beside its value (#1370) > should put the caret of a field without the focus by a press on the prefix at the start
+   filled mx-text-field pressed beside its value (#1370) > should move the caret of a focused field by a press before the value to the start
+   filled mx-text-field pressed beside its value (#1370) > should move the caret of a focused field by a press on the leading icon to the start
+   filled mx-text-field pressed beside its value (#1370) > should move the caret of a focused field by a press on the prefix to the start
+   filled mx-text-field pressed beside its value (#1370) > should put the caret by a press before a right-to-left value at its start
+   outlined mx-text-field pressed beside its value (#1370) > should put the caret of a field without the focus by a press before the value at the start
+   outlined mx-text-field pressed beside its value (#1370) > should put the caret of a field without the focus by a press on the leading icon at the start
+   outlined mx-text-field pressed beside its value (#1370) > should put the caret of a field without the focus by a press on the prefix at the start
+   outlined mx-text-field pressed beside its value (#1370) > should move the caret of a focused field by a press before the value to the start
+   outlined mx-text-field pressed beside its value (#1370) > should move the caret of a focused field by a press on the leading icon to the start
+   outlined mx-text-field pressed beside its value (#1370) > should move the caret of a focused field by a press on the prefix to the start
+   outlined mx-text-field pressed beside its value (#1370) > should put the caret by a press before a right-to-left value at its start
+   filled mx-multiline-text-field pressed beside its value (#1370) > should put the caret of a field without the focus by a press before the value at the start
+   filled mx-multiline-text-field pressed beside its value (#1370) > should put the caret of a field without the focus by a press on the leading icon at the start
+   filled mx-multiline-text-field pressed beside its value (#1370) > should put the caret of a field without the focus by a press on the prefix at the start
+   filled mx-multiline-text-field pressed beside its value (#1370) > should move the caret of a focused field by a press before the value to the start
+   filled mx-multiline-text-field pressed beside its value (#1370) > should move the caret of a focused field by a press on the leading icon to the start
+   filled mx-multiline-text-field pressed beside its value (#1370) > should move the caret of a focused field by a press on the prefix to the start
+   filled mx-multiline-text-field pressed beside its value (#1370) > should put the caret by a press before a right-to-left value at its start
+   outlined mx-multiline-text-field pressed beside its value (#1370) > should put the caret of a field without the focus by a press before the value at the start
+   outlined mx-multiline-text-field pressed beside its value (#1370) > should put the caret of a field without the focus by a press on the leading icon at the start
+   outlined mx-multiline-text-field pressed beside its value (#1370) > should put the caret of a field without the focus by a press on the prefix at the start
+   outlined mx-multiline-text-field pressed beside its value (#1370) > should move the caret of a focused field by a press before the value to the start
+   outlined mx-multiline-text-field pressed beside its value (#1370) > should move the caret of a focused field by a press on the leading icon to the start
+   outlined mx-multiline-text-field pressed beside its value (#1370) > should move the caret of a focused field by a press on the prefix to the start
+   outlined mx-multiline-text-field pressed beside its value (#1370) > should put the caret by a press before a right-to-left value at its start
+   mx-multiline-text-field pressed beside its second line (#1370) > should put the caret by a press before it at its start
+   mx-multiline-text-field pressed beside its second line (#1370) > should put the caret by a press after it at its end
+   mx-text-field pressed beside its value (#1370) > should put the caret where the field cuts a longer value by a press after it
+   mx-text-field pressed beside its value (#1370) > should put the caret at the start by a press before it, in a shadow tree of the page
+## 10 no shadowRoots | webkit | 38 of 145 fail
+   full-screen mx-search-view pressed beside its field (#1374) > should put the caret by a press before the text at the start
+   full-screen mx-search-view pressed beside its field (#1374) > should put the caret by a press on the leading icon at the start
+   full-screen mx-search-view pressed beside its field (#1374) > should put the caret by a press before a right-to-left text at its start
+   docked mx-search-view pressed beside its field (#1374) > should put the caret by a press before the text at the start
+   docked mx-search-view pressed beside its field (#1374) > should put the caret by a press on the leading icon at the start
+   docked mx-search-view pressed beside its field (#1374) > should put the caret by a press before a right-to-left text at its start
+   filled mx-text-field pressed beside its value (#1370) > should put the caret of a field without the focus by a press before the value at the start
+   filled mx-text-field pressed beside its value (#1370) > should put the caret of a field without the focus by a press on the leading icon at the start
+   filled mx-text-field pressed beside its value (#1370) > should put the caret of a field without the focus by a press on the prefix at the start
+   filled mx-text-field pressed beside its value (#1370) > should move the caret of a focused field by a press before the value to the start
+   filled mx-text-field pressed beside its value (#1370) > should move the caret of a focused field by a press on the leading icon to the start
+   filled mx-text-field pressed beside its value (#1370) > should move the caret of a focused field by a press on the prefix to the start
+   filled mx-text-field pressed beside its value (#1370) > should put the caret by a press before a right-to-left value at its start
+   outlined mx-text-field pressed beside its value (#1370) > should put the caret of a field without the focus by a press before the value at the start
+   outlined mx-text-field pressed beside its value (#1370) > should put the caret of a field without the focus by a press on the leading icon at the start
+   outlined mx-text-field pressed beside its value (#1370) > should put the caret of a field without the focus by a press on the prefix at the start
+   outlined mx-text-field pressed beside its value (#1370) > should move the caret of a focused field by a press before the value to the start
+   outlined mx-text-field pressed beside its value (#1370) > should move the caret of a focused field by a press on the leading icon to the start
+   outlined mx-text-field pressed beside its value (#1370) > should move the caret of a focused field by a press on the prefix to the start
+   outlined mx-text-field pressed beside its value (#1370) > should put the caret by a press before a right-to-left value at its start
+   filled mx-multiline-text-field pressed beside its value (#1370) > should put the caret of a field without the focus by a press before the value at the start
+   filled mx-multiline-text-field pressed beside its value (#1370) > should put the caret of a field without the focus by a press on the leading icon at the start
+   filled mx-multiline-text-field pressed beside its value (#1370) > should put the caret of a field without the focus by a press on the prefix at the start
+   filled mx-multiline-text-field pressed beside its value (#1370) > should move the caret of a focused field by a press before the value to the start
+   filled mx-multiline-text-field pressed beside its value (#1370) > should move the caret of a focused field by a press on the leading icon to the start
+   filled mx-multiline-text-field pressed beside its value (#1370) > should move the caret of a focused field by a press on the prefix to the start
+   filled mx-multiline-text-field pressed beside its value (#1370) > should put the caret by a press before a right-to-left value at its start
+   outlined mx-multiline-text-field pressed beside its value (#1370) > should put the caret of a field without the focus by a press before the value at the start
+   outlined mx-multiline-text-field pressed beside its value (#1370) > should put the caret of a field without the focus by a press on the leading icon at the start
+   outlined mx-multiline-text-field pressed beside its value (#1370) > should put the caret of a field without the focus by a press on the prefix at the start
+   outlined mx-multiline-text-field pressed beside its value (#1370) > should move the caret of a focused field by a press before the value to the start
+   outlined mx-multiline-text-field pressed beside its value (#1370) > should move the caret of a focused field by a press on the leading icon to the start
+   outlined mx-multiline-text-field pressed beside its value (#1370) > should move the caret of a focused field by a press on the prefix to the start
+   outlined mx-multiline-text-field pressed beside its value (#1370) > should put the caret by a press before a right-to-left value at its start
+   mx-multiline-text-field pressed beside its second line (#1370) > should put the caret by a press before it at its start
+   mx-multiline-text-field pressed beside its second line (#1370) > should put the caret by a press after it at its end
+   mx-text-field pressed beside its value (#1370) > should put the caret where the field cuts a longer value by a press after it
+   mx-text-field pressed beside its value (#1370) > should put the caret at the start by a press before it, in a shadow tree of the page
+ALL DONE

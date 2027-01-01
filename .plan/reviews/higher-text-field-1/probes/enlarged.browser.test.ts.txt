@@ -1,0 +1,42 @@
+
+import { afterAll, afterEach, describe, expect, it } from 'vitest';
+import { commands, server, userEvent } from 'vitest/browser';
+import '../../src/button/icon-button.ts';
+import '../../src/icon/icon.ts';
+import '../../src/text-field/multiline-text-field.ts';
+import '../../src/text-field/text-field.ts';
+import { nextFrame, nextPaint, settleAnimations } from '../browser.ts';
+import { enlargeText, restoreText } from '../enlarged-text.fixtures.ts';
+import { createView, open } from '../search/search.fixtures.ts';
+const TREE = '@@TREE@@';
+const rows: string[] = [];
+const out = (k: string, v: unknown) => rows.push('@@' + [server.browser, TREE, k, JSON.stringify(v)].join(' | '));
+afterAll(() => { throw new Error('\n' + rows.join('\n')); });
+const ctl = (f: any) => f.shadowRoot.querySelector('.input') as any;
+const box = (f: any) => f.shadowRoot.querySelector('.notched-outline').getBoundingClientRect();
+async function field(html: string, tag = 'mx-text-field', attrs: Record<string, string> = {}, style = '', parent: Node = document.body, value: string | null = '12345') {
+  const f: any = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) f.setAttribute(k, v);
+  f.style.cssText = 'inline-size:300px;margin:40px;' + style;
+  f.innerHTML = html;
+  parent.appendChild(f);
+  if (value != null) f.value = value;
+  await nextPaint(); await settleAnimations(f);
+  return f;
+}
+async function press(x: number, y: number) { await commands.pointerPress(x, y); await commands.pointerRelease(); await nextFrame(); }
+async function drag(x: number, y: number, x2: number, y2: number) { await commands.pointerPress(x, y); await commands.pointerMove((x + x2) / 2, (y + y2) / 2, 3); await commands.pointerMove(x2, y2, 3); await commands.pointerRelease(); await nextFrame(); }
+const sel = () => getSelection()!.toString();
+const L = '<span slot="label">Name</span>';
+afterEach(async () => { await commands.pointerRelease().catch(() => {}); getSelection()?.removeAllRanges(); });
+
+describe('probe4', () => { afterEach(restoreText);
+  for (const pc of [100, 150, 200]) for (const o of [false, true]) for (const tag of ['mx-text-field', 'mx-multiline-text-field']) it('E ' + pc + o + tag, async () => {
+    await enlargeText(pc);
+    const f = await field(L + '<mx-icon slot="lead">sell</mx-icon>', tag, o ? { outlined: '' } : {}); await nextPaint(); const b = box(f), c = ctl(f).getBoundingClientRect();
+    const i = f.querySelector('mx-icon').getBoundingClientRect();
+    const scan = async (x: number, from: number, to: number, e: any) => { const a: number[] = []; for (let y = Math.ceil(from) + 0.5; y < to; y += 1) { e.setSelectionRange(2, 2); await press(x, y); a.push(e.selectionStart); } return a.join(''); };
+    out('E ' + tag + (o ? ' outlined ' : ' filled ') + pc + '%', { line: c.height, font: getComputedStyle(ctl(f)).fontSize, before: await scan(b.left + 3, c.top, c.bottom, ctl(f)), icon: await scan(i.left + 12, i.top, i.bottom, ctl(f)) });
+  }, 60000);
+  for (const pc of [100, 200]) it('search ' + pc, async () => { await enlargeText(pc); const v = await createView({ lead: 'icon' } as any); await open(v); v.view.value = '12345'; const i = v.view.querySelector('[slot=lead]')!.getBoundingClientRect(); const a: number[] = []; for (let y = i.top + 0.5; y < i.bottom; y++) { v.field.setSelectionRange(2, 2); await press(i.left + 12, y); a.push(v.field.selectionStart!); } out('search view ' + pc + '% leading icon', { line: v.field.getBoundingClientRect().height, icon: a.join('') }); v.view.close(); });
+});
