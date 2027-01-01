@@ -1,0 +1,49 @@
+// What does the next key do to the value after a press on the padding of a text field, is the cause the delegated focus, and does a press handler repair it for each type?
+// <scratch>/head.js is the bundle of probes/caret.mts.txt, at 55b8f56d5. Run: ENG=<engine> node <this file>.
+import { createRequire } from 'node:module';
+import { readFile } from 'node:fs/promises';
+const ROOT='<repository>',S='<scratch>';
+const MX=ROOT+'/packages/material-x';
+const pw=createRequire(MX+'/package.json')('playwright');
+const engine=process.env.ENG??'chromium';
+const LB='<span slot="label">Name</span>',SU='<span slot="support">Support</span>';
+const f=(t,a)=>'<'+t+' '+a+' style="inline-size:260px">'+LB+SU+'</'+t+'>';
+const cases={
+ 'native input with a padding':'<input value="12345" style="box-sizing:border-box;inline-size:260px;block-size:56px;border:0;padding:24px 16px 8px;font:16px/24px sans-serif">',
+ 'a plain element with delegatesFocus around an input':'<x-plain></x-plain>',
+ 'the same without delegatesFocus':'<x-none></x-none>',
+ 'text-field':f('mx-text-field','value="12345"'),
+ 'text-field number':f('mx-text-field','type=number value="12345"'),
+ 'text-field email':f('mx-text-field','type=email value="12345"'),
+ 'text-field password':f('mx-text-field','type=password value="12345"'),
+ 'text-field readonly':f('mx-text-field','readonly value="12345"'),
+ 'multiline-text-field':f('mx-multiline-text-field','value="12345"'),
+};
+// The trial: a press outside the control keeps the browser's own focusing away, and gives the focus and the caret itself.
+const HANDLER=()=>{for(const h of document.querySelectorAll('mx-text-field,mx-multiline-text-field')){const i=h.shadowRoot.querySelector('.input');h.addEventListener('mousedown',e=>{if(e.composedPath()[0]===i||i.disabled)return;e.preventDefault();const r=i.getBoundingClientRect();const end=e.clientY>r.bottom||(e.clientY>=r.top&&e.clientX>r.right);i.focus();try{const n=end?i.value.length:0;i.setSelectionRange(n,n)}catch{}})}};
+const b=await pw[engine].launch();
+for(const trial of process.env.TRIAL?[process.env.TRIAL]:['as built','a press handler'])for(const touch of [false,true]){
+ console.log('\n## '+engine+', '+(touch?'a tap':'a mouse')+', '+trial+': the value after a press and the key 9, on a field of "12345": without the focus and never focused / with the focus and the caret at 2 (at the end for a type without a selection)');
+ for(const [name,html] of Object.entries(cases)){
+  if(trial!=='as built'&&!name.includes('text-field'))continue;
+  const out=[];
+  for(const where of ['above','below','before','after','on the supporting text']){
+   if(where==='on the supporting text'&&!name.includes('text-field'))continue;
+   const r=[];
+   for(const had of [false,true]){
+    const ctx=await b.newContext({viewport:{width:400,height:300},reducedMotion:'reduce',hasTouch:touch});const p=await ctx.newPage();
+    await p.setContent('<!doctype html><body style="margin:40px 16px">'+html);
+    await p.evaluate(()=>{for(const [t,d] of [['x-plain',true],['x-none',false]])customElements.define(t,class extends HTMLElement{constructor(){super();this.attachShadow({mode:'open',delegatesFocus:d}).innerHTML='<style>:host{display:block;box-sizing:border-box;inline-size:260px;block-size:56px;padding:24px 16px 8px;background:#eee}input{all:unset;display:block;inline-size:100%;block-size:24px}</style><input class="input" value="12345">'}})});
+    await p.addScriptTag({type:'module',content:await readFile(S+'/head.js','utf8')});await p.waitForTimeout(100);
+    if(trial!=='as built')await p.evaluate(HANDLER);
+    const h=p.locator('body > *').first(),B=await h.boundingBox();
+    if(had){await h.evaluate(e=>{const i=e.shadowRoot?.querySelector('.input')??e;i.focus();try{i.setSelectionRange(2,2)}catch{}});if(/number|email/.test(name))await p.keyboard.press('End')}
+    const [x,y]={above:[56,3],below:[56,53],before:[5,36],after:[255,36],'on the supporting text':[40,68]}[where];
+    if(touch)await p.touchscreen.tap(B.x+x,B.y+y);else await p.mouse.click(B.x+x,B.y+y);await p.waitForTimeout(touch?150:20);
+    await p.keyboard.press('9');
+    r.push(await h.evaluate(e=>(document.activeElement===e?'':'no focus, ')+(e.shadowRoot?.querySelector('.input')??e).value).catch(()=>'?'));
+    await ctx.close();}
+   out.push(where+' '+r.join(' / '));}
+  console.log(name+'\n    '+out.join('\n    '));
+ }}
+await b.close();

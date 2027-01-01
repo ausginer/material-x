@@ -1,0 +1,547 @@
+The readings of probes/keys.mts.txt at 55b8f56d5. The trial is its handler.
+
+## chromium, a mouse, as built: the value after a press and the key 9, on a field of "12345": without the focus and never focused / with the focus and the caret at 2 (at the end for a type without a selection)
+native input with a padding
+    above 912345 / 912345
+    below 123459 / 123459
+    before 912345 / 912345
+    after 123459 / 123459
+a plain element with delegatesFocus around an input
+    above 9 / 129345
+    below 9 / 129345
+    before 9 / 129345
+    after 9 / 129345
+the same without delegatesFocus
+    above no focus, 12345 / no focus, 12345
+    below no focus, 12345 / no focus, 12345
+    before no focus, 12345 / no focus, 12345
+    after no focus, 12345 / no focus, 12345
+text-field
+    above 9 / 129345
+    below 9 / 129345
+    before 9 / 129345
+    after 9 / 129345
+    on the supporting text 9 / 129345
+text-field number
+    above 9 / 123459
+    below 9 / 123459
+    before 9 / 123459
+    after 9 / 123459
+    on the supporting text 9 / 123459
+text-field email
+    above 9 / 123459
+    below 9 / 123459
+    before 9 / 123459
+    after 9 / 123459
+    on the supporting text 9 / 123459
+text-field password
+    above 9 / 129345
+    below 9 / 129345
+    before 9 / 129345
+    after 9 / 129345
+    on the supporting text 9 / 129345
+text-field readonly
+    above 12345 / 12345
+    below 12345 / 12345
+    before 12345 / 12345
+    after 12345 / 12345
+    on the supporting text 12345 / 12345
+multiline-text-field
+    above 123459 / 129345
+    below 123459 / 129345
+    before 123459 / 129345
+    after 123459 / 129345
+    on the supporting text 123459 / 129345
+
+## chromium, a tap, as built: the value after a press and the key 9, on a field of "12345": without the focus and never focused / with the focus and the caret at 2 (at the end for a type without a selection)
+native input with a padding
+    above 912345 / 912345
+    below 123495 / 123495
+    before 912345 / 912345
+    after 123459 / 123459
+a plain element with delegatesFocus around an input
+    above 9 / 129345
+    below 123459 / 123459
+    before 9 / 129345
+    after 9 / 129345
+the same without delegatesFocus
+    above no focus, 12345 / no focus, 12345
+    below 123459 / 123459
+    before no focus, 12345 / no focus, 12345
+    after no focus, 12345 / no focus, 12345
+text-field
+    above 9 / 129345
+    below 123459 / 123459
+    before 9 / 129345
+    after 9 / 129345
+    on the supporting text 9 / 129345
+text-field number
+    above 9 / 123459
+    below 123459 / 123459
+    before 9 / 123459
+    after 9 / 123459
+    on the supporting text 9 / 123459
+text-field email
+    above 9 / 123459
+    below 123459 / 123459
+    before 9 / 123459
+    after 9 / 123459
+    on the supporting text 9 / 123459
+text-field password
+    above 9 / 129345
+    below 123459 / 123459
+    before 9 / 129345
+    after 9 / 129345
+    on the supporting text 9 / 129345
+text-field readonly
+    above 12345 / 12345
+    below 12345 / 12345
+    before 12345 / 12345
+    after 12345 / 12345
+    on the supporting text 12345 / 12345
+multiline-text-field
+    above 123459 / 129345
+    below 123459 / 123459
+    before 123459 / 129345
+    after 123459 / 129345
+    on the supporting text 123459 / 129345
+
+## chromium, a mouse, a press handler: the value after a press and the key 9, on a field of "12345": without the focus and never focused / with the focus and the caret at 2 (at the end for a type without a selection)
+text-field
+    above 912345 / 912345
+    below 123459 / 123459
+    before 912345 / 912345
+    after 123459 / 123459
+    on the supporting text 123459 / 123459
+text-field number
+    above 123459 / 123459
+    below 123459 / 123459
+    before 123459 / 123459
+    after 123459 / 123459
+    on the supporting text 123459 / 123459
+text-field email
+    above 123459 / 123459
+    below 123459 / 123459
+    before 123459 / 123459
+    after 123459 / 123459
+    on the supporting text 123459 / 123459
+text-field password
+    above 912345 / 912345
+    below 123459 / 123459
+    before 912345 / 912345
+    after 123459 / 123459
+    on the supporting text 123459 / 123459
+text-field readonly
+    above 12345 / 12345
+    below 12345 / 12345
+    before 12345 / 12345
+    after 12345 / 12345
+    on the supporting text 12345 / 12345
+multiline-text-field
+    above 912345 / 912345
+    below 123459 / 123459
+    before 912345 / 912345
+    after 123459 / 123459
+    on the supporting text 123459 / 123459
+
+## chromium, a tap, a press handler: the value after a press and the key 9, on a field of "12345": without the focus and never focused / with the focus and the caret at 2 (at the end for a type without a selection)
+text-field
+    above 912345 / 912345
+    below 123459 / 123459
+    before 912345 / 912345
+    after 123459 / 123459
+    on the supporting text 123459 / 123459
+text-field number
+    above 123459 / 123459
+    below 123459 / 123459
+    before 123459 / 123459
+    after 123459 / 123459
+    on the supporting text 123459 / 123459
+text-field email
+    above 123459 / 123459
+    below 123459 / 123459
+    before 123459 / 123459
+    after 123459 / 123459
+    on the supporting text 123459 / 123459
+text-field password
+    above 912345 / 912345
+    below 123459 / 123459
+    before 912345 / 912345
+    after 123459 / 123459
+    on the supporting text 123459 / 123459
+text-field readonly
+    above 12345 / 12345
+    below 12345 / 12345
+    before 12345 / 12345
+    after 12345 / 12345
+    on the supporting text 12345 / 12345
+multiline-text-field
+    above 912345 / 912345
+    below 123459 / 123459
+    before 912345 / 912345
+    after 123459 / 123459
+    on the supporting text 123459 / 123459
+
+## firefox, a mouse, as built: the value after a press and the key 9, on a field of "12345": without the focus and never focused / with the focus and the caret at 2 (at the end for a type without a selection)
+native input with a padding
+    above 912345 / 912345
+    below 123459 / 123459
+    before 912345 / 912345
+    after 123459 / 123459
+a plain element with delegatesFocus around an input
+    above 912345 / 129345
+    below 912345 / 129345
+    before 912345 / 129345
+    after 912345 / 129345
+the same without delegatesFocus
+    above no focus, 12345 / no focus, 12345
+    below no focus, 12345 / no focus, 12345
+    before no focus, 12345 / no focus, 12345
+    after no focus, 12345 / no focus, 12345
+text-field
+    above 123459 / 129345
+    below 123459 / 129345
+    before 123459 / 129345
+    after 123459 / 129345
+    on the supporting text 123459 / 129345
+text-field number
+    above 123459 / 123459
+    below 123459 / 123459
+    before 123459 / 123459
+    after 123459 / 123459
+    on the supporting text 123459 / 123459
+text-field email
+    above 123459 / 123459
+    below 123459 / 123459
+    before 123459 / 123459
+    after 123459 / 123459
+    on the supporting text 123459 / 123459
+text-field password
+    above 123459 / 129345
+    below 123459 / 129345
+    before 123459 / 129345
+    after 123459 / 129345
+    on the supporting text 123459 / 129345
+text-field readonly
+    above 12345 / 12345
+    below 12345 / 12345
+    before 12345 / 12345
+    after 12345 / 12345
+    on the supporting text 12345 / 12345
+multiline-text-field
+    above 123459 / 129345
+    below 123459 / 129345
+    before 123459 / 129345
+    after 123459 / 129345
+    on the supporting text 123459 / 129345
+
+## firefox, a tap, as built: the value after a press and the key 9, on a field of "12345": without the focus and never focused / with the focus and the caret at 2 (at the end for a type without a selection)
+native input with a padding
+    above 912345 / 912345
+    below 123459 / 123459
+    before 912345 / 912345
+    after 123459 / 123459
+a plain element with delegatesFocus around an input
+    above 912345 / 129345
+    below 912345 / 129345
+    before 912345 / 129345
+    after 912345 / 129345
+the same without delegatesFocus
+    above no focus, 12345 / no focus, 12345
+    below no focus, 12345 / no focus, 12345
+    before no focus, 12345 / no focus, 12345
+    after no focus, 12345 / no focus, 12345
+text-field
+    above 123459 / 129345
+    below 123459 / 129345
+    before 123459 / 129345
+    after 123459 / 129345
+    on the supporting text 123459 / 129345
+text-field number
+    above 123459 / 123459
+    below 123459 / 123459
+    before 123459 / 123459
+    after 123459 / 123459
+    on the supporting text 123459 / 123459
+text-field email
+    above 123459 / 123459
+    below 123459 / 123459
+    before 123459 / 123459
+    after 123459 / 123459
+    on the supporting text 123459 / 123459
+text-field password
+    above 123459 / 129345
+    below 123459 / 129345
+    before 123459 / 129345
+    after 123459 / 129345
+    on the supporting text 123459 / 129345
+text-field readonly
+    above 12345 / 12345
+    below 12345 / 12345
+    before 12345 / 12345
+    after 12345 / 12345
+    on the supporting text 12345 / 12345
+multiline-text-field
+    above 123459 / 129345
+    below 123459 / 129345
+    before 123459 / 129345
+    after 123459 / 129345
+    on the supporting text 123459 / 129345
+
+## firefox, a mouse, a press handler: the value after a press and the key 9, on a field of "12345": without the focus and never focused / with the focus and the caret at 2 (at the end for a type without a selection)
+text-field
+    above 912345 / 912345
+    below 123459 / 123459
+    before 912345 / 912345
+    after 123459 / 123459
+    on the supporting text 123459 / 123459
+text-field number
+    above 123459 / 123459
+    below 123459 / 123459
+    before 123459 / 123459
+    after 123459 / 123459
+    on the supporting text 123459 / 123459
+text-field email
+    above 123459 / 123459
+    below 123459 / 123459
+    before 123459 / 123459
+    after 123459 / 123459
+    on the supporting text 123459 / 123459
+text-field password
+    above 912345 / 912345
+    below 123459 / 123459
+    before 912345 / 912345
+    after 123459 / 123459
+    on the supporting text 123459 / 123459
+text-field readonly
+    above 12345 / 12345
+    below 12345 / 12345
+    before 12345 / 12345
+    after 12345 / 12345
+    on the supporting text 12345 / 12345
+multiline-text-field
+    above 912345 / 912345
+    below 123459 / 123459
+    before 912345 / 912345
+    after 123459 / 123459
+    on the supporting text 123459 / 123459
+
+## firefox, a tap, a press handler: the value after a press and the key 9, on a field of "12345": without the focus and never focused / with the focus and the caret at 2 (at the end for a type without a selection)
+text-field
+    above 912345 / 912345
+    below 123459 / 123459
+    before 912345 / 912345
+    after 123459 / 123459
+    on the supporting text 123459 / 123459
+text-field number
+    above 123459 / 123459
+    below 123459 / 123459
+    before 123459 / 123459
+    after 123459 / 123459
+    on the supporting text 123459 / 123459
+text-field email
+    above 123459 / 123459
+    below 123459 / 123459
+    before 123459 / 123459
+    after 123459 / 123459
+    on the supporting text 123459 / 123459
+text-field password
+    above 912345 / 912345
+    below 123459 / 123459
+    before 912345 / 912345
+    after 123459 / 123459
+    on the supporting text 123459 / 123459
+text-field readonly
+    above 12345 / 12345
+    below 12345 / 12345
+    before 12345 / 12345
+    after 12345 / 12345
+    on the supporting text 12345 / 12345
+multiline-text-field
+    above 912345 / 912345
+    below 123459 / 123459
+    before 912345 / 912345
+    after 123459 / 123459
+    on the supporting text 123459 / 123459
+
+## webkit, a mouse, as built: the value after a press and the key 9, on a field of "12345": without the focus and never focused / with the focus and the caret at 2 (at the end for a type without a selection)
+native input with a padding
+    above 912345 / 912345
+    below 123459 / 123459
+    before 912345 / 912345
+    after 123459 / 123459
+a plain element with delegatesFocus around an input
+    above 9 / 9
+    below 9 / 9
+    before 9 / 9
+    after 9 / 9
+the same without delegatesFocus
+    above no focus, 12345 / no focus, 12345
+    below no focus, 12345 / no focus, 12345
+    before no focus, 12345 / no focus, 12345
+    after no focus, 12345 / no focus, 12345
+text-field
+    above 9 / 9
+    below 9 / 9
+    before 9 / 9
+    after 9 / 9
+    on the supporting text 9 / 9
+text-field number
+    above 9 / 9
+    below 9 / 9
+    before 9 / 9
+    after 9 / 9
+    on the supporting text 9 / 9
+text-field email
+    above 9 / 9
+    below 9 / 9
+    before 9 / 9
+    after 9 / 9
+    on the supporting text 9 / 9
+text-field password
+    above 9 / 9
+    below 9 / 9
+    before 9 / 9
+    after 9 / 9
+    on the supporting text 9 / 9
+text-field readonly
+    above 12345 / 12345
+    below 12345 / 12345
+    before 12345 / 12345
+    after 12345 / 12345
+    on the supporting text 12345 / 12345
+multiline-text-field
+    above 912345 / 912345
+    below 912345 / 912345
+    before 912345 / 912345
+    after 912345 / 912345
+    on the supporting text 912345 / 912345
+
+## webkit, a tap, as built: the value after a press and the key 9, on a field of "12345": without the focus and never focused / with the focus and the caret at 2 (at the end for a type without a selection)
+native input with a padding
+    above 912345 / 912345
+    below 123459 / 123459
+    before 912345 / 912345
+    after 123459 / 123459
+a plain element with delegatesFocus around an input
+    above 9 / 9
+    below 9 / 9
+    before 9 / 9
+    after 9 / 9
+the same without delegatesFocus
+    above no focus, 12345 / 129345
+    below 123459 / 123459
+    before 912345 / 912345
+    after 123459 / 123459
+text-field
+    above 9 / 9
+    below 9 / 9
+    before 9 / 9
+    after 9 / 9
+    on the supporting text 9 / 9
+text-field number
+    above 9 / 9
+    below 9 / 9
+    before 9 / 9
+    after 9 / 9
+    on the supporting text 9 / 9
+text-field email
+    above 9 / 9
+    below 9 / 9
+    before 9 / 9
+    after 9 / 9
+    on the supporting text 9 / 9
+text-field password
+    above 9 / 9
+    below 9 / 9
+    before 9 / 9
+    after 9 / 9
+    on the supporting text 9 / 9
+text-field readonly
+    above 12345 / 12345
+    below 12345 / 12345
+    before 12345 / 12345
+    after 12345 / 12345
+    on the supporting text 12345 / 12345
+multiline-text-field
+    above 912345 / 912345
+    below 912345 / 912345
+    before 912345 / 912345
+    after 912345 / 912345
+    on the supporting text 912345 / 912345
+
+## webkit, a mouse, a press handler: the value after a press and the key 9, on a field of "12345": without the focus and never focused / with the focus and the caret at 2 (at the end for a type without a selection)
+text-field
+    above 912345 / 912345
+    below 123459 / 123459
+    before 912345 / 912345
+    after 123459 / 123459
+    on the supporting text 123459 / 123459
+text-field number
+    above 123459 / 123459
+    below 123459 / 123459
+    before 123459 / 123459
+    after 123459 / 123459
+    on the supporting text 123459 / 123459
+text-field email
+    above 123459 / 123459
+    below 123459 / 123459
+    before 123459 / 123459
+    after 123459 / 123459
+    on the supporting text 123459 / 123459
+text-field password
+    above 912345 / 912345
+    below 123459 / 123459
+    before 912345 / 912345
+    after 123459 / 123459
+    on the supporting text 123459 / 123459
+text-field readonly
+    above 12345 / 12345
+    below 12345 / 12345
+    before 12345 / 12345
+    after 12345 / 12345
+    on the supporting text 12345 / 12345
+multiline-text-field
+    above 912345 / 912345
+    below 123459 / 123459
+    before 912345 / 912345
+    after 123459 / 123459
+    on the supporting text 123459 / 123459
+
+## webkit, a tap, a press handler: the value after a press and the key 9, on a field of "12345": without the focus and never focused / with the focus and the caret at 2 (at the end for a type without a selection)
+text-field
+    above 912345 / 912345
+    below 123459 / 123459
+    before 912345 / 912345
+    after 123459 / 123459
+    on the supporting text 123459 / 123459
+text-field number
+    above 123459 / 123459
+    below 123459 / 123459
+    before 123459 / 123459
+    after 123459 / 123459
+    on the supporting text 123459 / 123459
+text-field email
+    above 123459 / 123459
+    below 123459 / 123459
+    before 123459 / 123459
+    after 123459 / 123459
+    on the supporting text 123459 / 123459
+text-field password
+    above 912345 / 912345
+    below 123459 / 123459
+    before 912345 / 912345
+    after 123459 / 123459
+    on the supporting text 123459 / 123459
+text-field readonly
+    above 12345 / 12345
+    below 12345 / 12345
+    before 12345 / 12345
+    after 12345 / 12345
+    on the supporting text 12345 / 12345
+multiline-text-field
+    above 912345 / 912345
+    below 123459 / 123459
+    before 912345 / 912345
+    after 123459 / 123459
+    on the supporting text 123459 / 123459
