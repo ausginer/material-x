@@ -199,6 +199,7 @@ The probes read a form with these three. Every row of T4 and T6 in forced colors
 1. In forced colors, the bar is `position: relative` and has no `contain`. This replaces the third point of _The form_ in _After the second recheck_. The line's element and its styles don't change.
 2. The sheet's two comments: `reviewer-16`, and the one on the containment, which goes with it.
 3. T6 loses its case `position: static`, and its witness _"the bar positioned with `relative`"_ with it. T8 is added.
+4. The description of #1329: `position` leaves the list of a page's styles that don't change the line, `position: static` joins the style that it names as outside, and the code card in forced colors is no longer unchecked, because the third recheck read it.
 
 | Row | Property | Witness |
 | --- | --- | --- |
