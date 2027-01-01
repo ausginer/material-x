@@ -193,12 +193,19 @@
 }
 
 /* The dialog clips the browser's focus ring around the months and the years, so
- * it is inside them too. The view is in the layer under the dialog's ring, and
- * its track in the one under its own. */
+ * it is inside them too. */
 .view {
-  z-index: -1;
   grid-area: view;
   outline-offset: -3px;
+}
+
+/* While a ring shows, the view is in the layer under the dialog's ring, and its
+ * track in the one under its own. Without a ring they have no layer, because
+ * Chromium draws the edges of the text and the shapes in one differently. */
+.host:focus-visible .view,
+.view:focus-visible,
+.view:focus-visible .track {
+  z-index: -1;
 }
 
 /* One month at a time, and the scroll stops at each. An element stands at the
@@ -246,7 +253,6 @@
  * view past a new, earlier end. */
 .track {
   position: relative;
-  z-index: -1;
   overflow: clip;
 }
 
