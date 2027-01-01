@@ -1,0 +1,107 @@
+The readings of the value's place in a field that its own content makes higher (#1357), at 0c855eb90, whose package sources are those of 37d4968cd.
+By probes/own-content.browser.test.ts.txt, which runs as a file in packages/material-x/tests/text-field/.
+
+"before" is the same code with the control stretched, as at 6f0d77d17. Its numbers are those of the feature proof's checks/places.txt, where both read a case.
+"now" is the code as it is. "trial" gives an icon button's slot the margins of a box 40px high, in place of those of an icon.
+Each number is the middle of a part, in px from the top of the field: of the value's first line, the prefix, an icon, the button's icon and the label of an empty field.
+A "higher prefix" has font-size 30px and line-height 40px. A "large prefix" has font-size 30px alone.
+
+## Chromium, Firefox and WebKit
+
+before | mx-text-field | button | filled | height 72, value 36, button 36
+before | mx-text-field | button | outlined | height 72, value 36, button 36
+before | mx-text-field | label+button | filled | height 72, value 44, button 36, label at rest 28
+before | mx-text-field | label+button | outlined | height 72, value 36, button 36, label at rest 28
+before | mx-text-field | label+icon+prefix+button | filled | height 72, value 44, prefix 36, lead icon 28, button 36, label at rest 28
+before | mx-text-field | label+icon+prefix+button | outlined | height 72, value 36, prefix 28, lead icon 28, button 36, label at rest 28
+before | mx-text-field | icon in trail | filled | height 56, value 28, trail icon 28
+before | mx-text-field | icon in trail | outlined | height 56, value 28, trail icon 28
+before | mx-text-field | label+button in lead | filled | height 72, value 44, button 36, label at rest 28
+before | mx-text-field | label+button in lead | outlined | height 72, value 36, button 36, label at rest 28
+before | mx-text-field | large prefix, no line height of its own | filled | height 61, value 39, prefix 36, label at rest 28
+before | mx-text-field | large prefix, no line height of its own | outlined | height 61, value 31, prefix 28, label at rest 28
+before | mx-text-field | higher prefix | filled | height 72, value 36, prefix 36
+before | mx-text-field | higher prefix | outlined | height 72, value 36, prefix 36
+before | mx-text-field | label+higher prefix | filled | height 72, value 44, prefix 44, label at rest 28
+before | mx-text-field | label+higher prefix | outlined | height 72, value 36, prefix 36, label at rest 28
+before | mx-text-field | label+icon+higher prefix | filled | height 72, value 44, prefix 44, lead icon 28, label at rest 28
+before | mx-text-field | label+icon+higher prefix | outlined | height 72, value 36, prefix 36, lead icon 28, label at rest 28
+now | mx-text-field | button | filled | height 72, value 28, button 36
+now | mx-text-field | button | outlined | height 72, value 28, button 36
+now | mx-text-field | label+button | filled | height 72, value 36, button 36, label at rest 28
+now | mx-text-field | label+button | outlined | height 72, value 28, button 36, label at rest 28
+now | mx-text-field | label+icon+prefix+button | filled | height 72, value 36, prefix 36, lead icon 28, button 36, label at rest 28
+now | mx-text-field | label+icon+prefix+button | outlined | height 72, value 28, prefix 28, lead icon 28, button 36, label at rest 28
+now | mx-text-field | icon in trail | filled | height 56, value 28, trail icon 28
+now | mx-text-field | icon in trail | outlined | height 56, value 28, trail icon 28
+now | mx-text-field | label+button in lead | filled | height 72, value 36, button 36, label at rest 28
+now | mx-text-field | label+button in lead | outlined | height 72, value 28, button 36, label at rest 28
+now | mx-text-field | large prefix, no line height of its own | filled | height 61, value 36, prefix 36, label at rest 28
+now | mx-text-field | large prefix, no line height of its own | outlined | height 61, value 28, prefix 28, label at rest 28
+now | mx-text-field | higher prefix | filled | height 72, value 28, prefix 36
+now | mx-text-field | higher prefix | outlined | height 72, value 28, prefix 36
+now | mx-text-field | label+higher prefix | filled | height 72, value 36, prefix 44, label at rest 28
+now | mx-text-field | label+higher prefix | outlined | height 72, value 28, prefix 36, label at rest 28
+now | mx-text-field | label+icon+higher prefix | filled | height 72, value 36, prefix 44, lead icon 28, label at rest 28
+now | mx-text-field | label+icon+higher prefix | outlined | height 72, value 28, prefix 36, lead icon 28, label at rest 28
+now | mx-multiline-text-field | button | filled | height 72, value 28, button 36
+now | mx-multiline-text-field | button | outlined | height 72, value 28, button 36
+now | mx-multiline-text-field | label+button | filled | height 72, value 36, button 36, label at rest 28
+now | mx-multiline-text-field | label+button | outlined | height 72, value 28, button 36, label at rest 28
+now | mx-multiline-text-field | label+icon+prefix+button | filled | height 72, value 36, prefix 36, lead icon 28, button 36, label at rest 28
+now | mx-multiline-text-field | label+icon+prefix+button | outlined | height 72, value 28, prefix 28, lead icon 28, button 36, label at rest 28
+now | mx-multiline-text-field | icon in trail | filled | height 56, value 28, trail icon 28
+now | mx-multiline-text-field | icon in trail | outlined | height 56, value 28, trail icon 28
+now | mx-multiline-text-field | label+button in lead | filled | height 72, value 36, button 36, label at rest 28
+now | mx-multiline-text-field | label+button in lead | outlined | height 72, value 28, button 36, label at rest 28
+now | mx-multiline-text-field | large prefix, no line height of its own | filled | height 61, value 36, prefix 36, label at rest 28
+now | mx-multiline-text-field | large prefix, no line height of its own | outlined | height 61, value 28, prefix 28, label at rest 28
+now | mx-multiline-text-field | higher prefix | filled | height 72, value 28, prefix 36
+now | mx-multiline-text-field | higher prefix | outlined | height 72, value 28, prefix 36
+now | mx-multiline-text-field | label+higher prefix | filled | height 72, value 36, prefix 44, label at rest 28
+now | mx-multiline-text-field | label+higher prefix | outlined | height 72, value 28, prefix 36, label at rest 28
+now | mx-multiline-text-field | label+icon+higher prefix | filled | height 72, value 36, prefix 44, lead icon 28, label at rest 28
+now | mx-multiline-text-field | label+icon+higher prefix | outlined | height 72, value 28, prefix 36, lead icon 28, label at rest 28
+now | mx-select | label+button in lead | filled | height 72, value 36, button 36, label at rest 28
+now | mx-select | label+button in lead | outlined | height 72, value 28, button 36, label at rest 28
+trial | mx-text-field | button | filled | height 56, value 28, button 28
+trial | mx-text-field | button | outlined | height 56, value 28, button 28
+trial | mx-text-field | label+button | filled | height 56, value 36, button 28, label at rest 28
+trial | mx-text-field | label+button | outlined | height 56, value 28, button 28, label at rest 28
+trial | mx-text-field | label+icon+prefix+button | filled | height 56, value 36, prefix 36, lead icon 28, button 28, label at rest 28
+trial | mx-text-field | label+icon+prefix+button | outlined | height 56, value 28, prefix 28, lead icon 28, button 28, label at rest 28
+trial | mx-text-field | icon in trail | filled | height 56, value 28, trail icon 28
+trial | mx-text-field | icon in trail | outlined | height 56, value 28, trail icon 28
+trial | mx-text-field | label+button in lead | filled | height 56, value 36, button 28, label at rest 28
+trial | mx-text-field | label+button in lead | outlined | height 56, value 28, button 28, label at rest 28
+trial | mx-text-field | large prefix, no line height of its own | filled | height 61, value 36, prefix 36, label at rest 28
+trial | mx-text-field | large prefix, no line height of its own | outlined | height 61, value 28, prefix 28, label at rest 28
+trial | mx-text-field | higher prefix | filled | height 72, value 28, prefix 36
+trial | mx-text-field | higher prefix | outlined | height 72, value 28, prefix 36
+trial | mx-text-field | label+higher prefix | filled | height 72, value 36, prefix 44, label at rest 28
+trial | mx-text-field | label+higher prefix | outlined | height 72, value 28, prefix 36, label at rest 28
+trial | mx-text-field | label+icon+higher prefix | filled | height 72, value 36, prefix 44, lead icon 28, label at rest 28
+trial | mx-text-field | label+icon+higher prefix | outlined | height 72, value 28, prefix 36, lead icon 28, label at rest 28
+trial | mx-multiline-text-field | button | filled | height 56, value 28, button 28
+trial | mx-multiline-text-field | button | outlined | height 56, value 28, button 28
+trial | mx-multiline-text-field | label+button | filled | height 56, value 36, button 28, label at rest 28
+trial | mx-multiline-text-field | label+button | outlined | height 56, value 28, button 28, label at rest 28
+trial | mx-multiline-text-field | label+icon+prefix+button | filled | height 56, value 36, prefix 36, lead icon 28, button 28, label at rest 28
+trial | mx-multiline-text-field | label+icon+prefix+button | outlined | height 56, value 28, prefix 28, lead icon 28, button 28, label at rest 28
+trial | mx-multiline-text-field | icon in trail | filled | height 56, value 28, trail icon 28
+trial | mx-multiline-text-field | icon in trail | outlined | height 56, value 28, trail icon 28
+trial | mx-multiline-text-field | label+button in lead | filled | height 56, value 36, button 28, label at rest 28
+trial | mx-multiline-text-field | label+button in lead | outlined | height 56, value 28, button 28, label at rest 28
+trial | mx-multiline-text-field | large prefix, no line height of its own | filled | height 61, value 36, prefix 36, label at rest 28
+trial | mx-multiline-text-field | large prefix, no line height of its own | outlined | height 61, value 28, prefix 28, label at rest 28
+trial | mx-multiline-text-field | higher prefix | filled | height 72, value 28, prefix 36
+trial | mx-multiline-text-field | higher prefix | outlined | height 72, value 28, prefix 36
+trial | mx-multiline-text-field | label+higher prefix | filled | height 72, value 36, prefix 44, label at rest 28
+trial | mx-multiline-text-field | label+higher prefix | outlined | height 72, value 28, prefix 36, label at rest 28
+trial | mx-multiline-text-field | label+icon+higher prefix | filled | height 72, value 36, prefix 44, lead icon 28, label at rest 28
+trial | mx-multiline-text-field | label+icon+higher prefix | outlined | height 72, value 28, prefix 36, lead icon 28, label at rest 28
+
+## Firefox, where it differs
+
+before | mx-text-field | large prefix, no line height of its own | filled | height 61, value 38, prefix 36, label at rest 28
+before | mx-text-field | large prefix, no line height of its own | outlined | height 61, value 30, prefix 28, label at rest 28
