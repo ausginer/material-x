@@ -11,6 +11,7 @@ import {
   getScroller,
   glide,
   holdMovement,
+  pausePage,
   readMiddle,
   readShown,
   recordEvents,
@@ -642,6 +643,36 @@ describe("The user's scrolling and the field's own way", () => {
 
     expect(field.value).toBe(22);
     expect(went - ended).toBeLessThan(REST_MS / 2);
+  });
+
+  it('should count the steps of a wheel before and after a pause of the page as one movement', async () => {
+    const field = await createField({ value: '40' });
+    const scroller = getScroller(field);
+    const log = recordEvents(field);
+    await whenFree();
+    // Two steps are one row, so a field that rests in the pause is on a number
+    // and fires its `change` there.
+    const turnByRow = () => {
+      for (let step = 0; step < 2; step += 1) {
+        scroller.dispatchEvent(new WheelEvent('wheel', { deltaY: ROW / 2 }));
+        scroller.scrollBy({ top: ROW / 2, behavior: 'instant' });
+        scroller.dispatchEvent(new Event('scroll'));
+      }
+    };
+
+    turnByRow();
+    await pausePage(scroller, turnByRow);
+    // The steps after the pause have started the whole rest again.
+    await new Promise((resolve) => {
+      setTimeout(resolve, REST_MS / 2);
+    });
+    turnByRow();
+    await whenRested(field);
+
+    expect({ middle: readMiddle(field).text, log }).toStrictEqual({
+      middle: '43',
+      log: ['input 41', 'input 42', 'input 43', 'change 43'],
+    });
   });
 
   it(
@@ -2423,13 +2454,14 @@ describe('Many quick keys', () => {
 
 describe('A key while the field still scrolls', () => {
   /**
-   * Stands in for the browser's scrolling around one key. All of it is in the
-   * key's own task, so a pause of the browser can't end the movement in it.
+   * Stands in for the browser's scrolling around one key. Unless `after` waits,
+   * all of it is in the key's own task, so a pause of the browser can't end the
+   * movement in it.
    */
   async function pressInScroll(
     key: string,
     before: (scroller: HTMLElement) => void,
-    after: (scroller: HTMLElement) => void,
+    after: (scroller: HTMLElement) => Promise<void> | void,
   ) {
     const field = await createField({ value: '40' });
     const scroller = getScroller(field);
@@ -2440,10 +2472,15 @@ describe('A key while the field still scrolls', () => {
       once: true,
     });
     // The field fires it after it has begun to scroll to the key's number.
-    field.addEventListener('change', () => after(scroller), { once: true });
+    const scrolled = new Promise<void>((resolve) => {
+      field.addEventListener('change', () => resolve(after(scroller)), {
+        once: true,
+      });
+    });
     getRange(field).focus();
 
     await userEvent.keyboard(key);
+    await scrolled;
     await whenRested(field);
 
     // Without the size, whose animation can outlast the rest on a busy machine.
@@ -2488,6 +2525,22 @@ describe('A key while the field still scrolls', () => {
       });
     },
   );
+
+  it('should keep its number when the page pauses before the older scroll turns back', async () => {
+    const result = await pressInScroll(
+      '{ArrowUp}',
+      (scroller) => scrollBy(scroller, 42, 44),
+      async (scroller) => {
+        scrollBy(scroller, 45.5, 47);
+        await pausePage(scroller, () => scrollBy(scroller, 45, 43));
+      },
+    );
+
+    expect(result).toStrictEqual({
+      middle: { text: '43', offset: 0 },
+      log: ['input 42', 'input 44', 'input 43', 'change 43'],
+    });
+  });
 
   it.each([50, 50.25])(
     'should end on 50 after a scroll that goes on beyond its number and rests at %d',

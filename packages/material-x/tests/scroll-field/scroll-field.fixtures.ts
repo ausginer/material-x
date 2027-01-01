@@ -57,6 +57,35 @@ export async function glide(
   }
 }
 
+/**
+ * Blocks the page for longer than a rest, and then makes a move that waited for
+ * it. `move` stands in for the browser's own, which a test can't time.
+ *
+ * The browser's events of the last move come before the pause. One that came
+ * after it would start the rest again, also in a field that takes the pause for
+ * a rest.
+ */
+export async function pausePage(
+  scroller: HTMLElement,
+  move: () => void,
+): Promise<void> {
+  await nextFrame();
+  await nextFrame();
+  // The rest starts here, and not some late frames ago.
+  scroller.dispatchEvent(new Event('scroll'));
+  const end = performance.now() + 1.3 * REST_MS;
+
+  while (performance.now() < end) {
+    // The page does nothing else.
+  }
+
+  // The field's timer that is due runs first.
+  await new Promise((resolve) => {
+    setTimeout(resolve, 20);
+  });
+  move();
+}
+
 /** Adds an element with a style, for the current test. */
 export function createBox(
   css: string,

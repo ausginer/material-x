@@ -82,6 +82,14 @@ const REDUCED_MOTION = matchMedia('(prefers-reduced-motion: reduce)');
 const REST_MS = 200;
 
 /**
+ * The last part of `REST_MS`, which has a timer of its own. After the page was
+ * blocked, a timer that is due runs before the scrolls and the steps that wait
+ * for the page, so a single timer would take the pause for a rest. This part is
+ * long enough for them to come first, which takes up to two frames.
+ */
+const REST_END_MS = 50;
+
+/**
  * A scroll that was faster than this at its last event, in pixels per
  * millisecond, hasn't run out: something stopped it. Firefox doesn't give the
  * page a finger that lands in a fast fling, and ends the scroll.
@@ -143,9 +151,11 @@ export function useScrolling(
   // the user's, and how near to it the scroll position has come.
   let destination: number | null = null;
   let nearest = 0;
-  // The direction of an older scroll, which the browser can go on with after the
-  // user chose the destination: 1 or -1, undefined until the position moves, and
-  // 0 when it has turned round or no scroll went on.
+  // The direction in which the position first moves after the user chose the
+  // destination while an older scroll could go on: 1 or -1, and undefined until
+  // it moves. An older scroll gives it when the browser goes on with one, and
+  // otherwise the scroll to the destination does. It is 0 once the position has
+  // turned round, and for every other destination.
   let olderSign: number | undefined = 0;
   let turn: Turn | undefined;
   // The last event of the wheel, with what it replaced.
@@ -471,7 +481,9 @@ export function useScrolling(
   };
   const wait = () => {
     clearTimeout(rest);
-    rest = setTimeout(end, REST_MS);
+    rest = setTimeout(() => {
+      rest = setTimeout(end, REST_END_MS);
+    }, REST_MS - REST_END_MS);
   };
 
   /** The place that the next step starts from. */
@@ -489,7 +501,7 @@ export function useScrolling(
 
     let next = current() + delta;
     // A finger that is down scrolls by itself, and its scroll is never an older
-    // one. `place` below ends the movement.
+    // one.
     const isReplacing = !isTouched && isMoving();
     const last = clamp(next - middle, -reach, reach);
 
