@@ -26,13 +26,17 @@ type Point = Readonly<{
 const INACTIVE = 0;
 const TOUCH_DELAY = 1;
 const HOLDING = 2;
+// A mouse or a pen holds its wave until its `click`.
 const WAITING_FOR_CLICK = 3;
+// The wave of a touch ended at its release, whose `click` may still come.
+const TOUCH_RELEASED = 4;
 
 type State =
   | typeof INACTIVE
   | typeof TOUCH_DELAY
   | typeof HOLDING
-  | typeof WAITING_FOR_CLICK;
+  | typeof WAITING_FOR_CLICK
+  | typeof TOUCH_RELEASED;
 
 const MINIMUM_PRESS_MS = 225;
 const INITIAL_ORIGIN_SCALE = 0.1;
@@ -171,10 +175,6 @@ function shouldReactToEvent(
 
   if (startEvent && startEvent.pointerId !== event.pointerId) {
     return false;
-  }
-
-  if (event.type === 'pointerenter' || event.type === 'pointerleave') {
-    return !isTouch(event);
   }
 
   const isPrimaryButton = event.buttons === 1;
@@ -363,7 +363,15 @@ export function useRipple(
       return;
     }
 
-    if (state === INACTIVE && !isOutside(event)) {
+    // The released touch's own `click`. Its `detail` is the number of presses,
+    // and that of a key's or a script's is 0. Its `pointerId` isn't the touch's
+    // in WebKit.
+    if (state === TOUCH_RELEASED && event.detail > 0) {
+      state = INACTIVE;
+      return;
+    }
+
+    if ((state === INACTIVE || state === TOUCH_RELEASED) && !isOutside(event)) {
       // keyboard synthesized click event
       startAnimation();
       void endAnimation();
@@ -418,16 +426,13 @@ export function useRipple(
       startAnimation();
     }, TOUCH_DELAY_MS);
   });
-  host.addEventListener('pointerleave', (event: PointerEvent) => {
-    if (
-      shouldIgnoreForForcedColors() ||
-      !shouldReactToEvent(event, host, startEvent)
-    ) {
-      return;
-    }
-
-    // release a held mouse or pen press that moves outside the element
-    if (state !== INACTIVE) {
+  // The press in progress ends when its pointer leaves the host. A mouse or a
+  // pen leaves when it moves off. A touch leaves when something else captures
+  // it, such as a drag, and the host then hears neither its `pointerup` nor its
+  // `pointercancel` (#1372). A released touch leaves too, and is no longer the
+  // press in progress.
+  host.addEventListener('pointerleave', ({ pointerId }: PointerEvent) => {
+    if (startEvent?.pointerId === pointerId && state !== INACTIVE) {
       void endAnimation();
     }
   });
@@ -446,15 +451,19 @@ export function useRipple(
       return;
     }
 
-    if (state === HOLDING) {
-      state = WAITING_FOR_CLICK;
+    if (state !== TOUCH_DELAY && state !== HOLDING) {
       return;
     }
 
+    // A tap shorter than the delay shows its wave too.
     if (state === TOUCH_DELAY) {
-      state = WAITING_FOR_CLICK;
       startAnimation();
     }
+
+    // The browser doesn't send a `click` after every release, such as one off
+    // the host, so the wave of a touch doesn't wait for it (#1392).
+    void endAnimation();
+    state = TOUCH_RELEASED;
   });
   host.addEventListener('pointercancel', (event: PointerEvent) => {
     if (
@@ -465,17 +474,5 @@ export function useRipple(
     }
 
     void endAnimation();
-  });
-  // When something else captures a touch, such as a drag, the host hears neither
-  // its `pointerup` nor its `pointercancel`, and the touch leaves the host at its
-  // next event (#1372). A released touch leaves too, but only after `pointerup`,
-  // and its wave waits for the `click`.
-  host.addEventListener('pointerleave', ({ pointerId }: PointerEvent) => {
-    if (
-      startEvent?.pointerId === pointerId &&
-      (state === TOUCH_DELAY || state === HOLDING)
-    ) {
-      void endAnimation();
-    }
   });
 }
