@@ -1,6 +1,6 @@
 # The scroll field and what a page does during a movement
 
-The report of #1291 r2 and #1271 r2, on `material-x/scroll-field-moves-1`, from `main` at `8259bc0b1`. The contract is `repo:RD-225`, properties 6 and 11. The code is at `35d276881`, after the repair that the [ruling](ruling.md) asks for.
+The report of #1291 r2 and #1271 r2, on `material-x/scroll-field-moves-1`, from `main` at `8259bc0b1`. The contract is `repo:RD-225`, properties 6 and 11. The code is at `35d276881`, after the repair that the [ruling](ruling.md) asks for. The rows are those of the repair of the [recheck](../reviews/scroll-field-moves-1/recheck-claude.md)'s findings, which changes one comment of the source and nothing that the field does.
 
 ## What a user of the package sees change
 
@@ -28,12 +28,30 @@ The report of #1291 r2 and #1271 r2, on `material-x/scroll-field-moves-1`, from 
 | `proof-5`, R4 | _should reach the first number at once after the page changed it twice at rest_ fails with it (K6) |
 | `proof-5`, R5 | No subject any more. Drawing another list doesn't use the scroll position, so a changed zoom is followed at the next use of that position, as elsewhere. The line is gone |
 
+## The recheck's findings
+
+| Finding | Answer |
+| --- | --- |
+| `recheck-1` | Repaired, as below |
+| `recheck-2` | _should give the change of the number that the list now begins at when one step of a scroll goes far past it_ fails with R7 |
+| `recheck-3` | _should fire nothing at a press above the field on its end_ and _below_ fail with R9 |
+| `recheck-4` | The comment says that the place always has a row, and that it can be after the scroll position |
+
+**Why the rows failed.** With a pause of 260ms after each step, 18 of the unit's 48 rows with a changed list failed in Chromium, more than the recheck names. There were three causes:
+
+- The field's 200ms ran out between two steps.
+- A scroll by a script has a `scrollend` after each step, so the field began its own way to a number between two steps.
+- A row read the size of the number in the middle while the number still grew.
+
+**What they do now.** `holdMovement` in the fixtures stops the field's clock and keeps the `scrollend` from it until the row lets the movement end. `whenRested` also waits until the number has its size, which the older rows of the field's files have too.
+
+**The rows of the wheel** no longer compare two series. While the wheel turns, the field doesn't move the scroll position at once. It then ends on a number that isn't before the place where the browser's scrolling ended, nor farther than the notches can ask for, with one `change`.
+
+**[Readings](checks/repaired-rows.txt):** with a pause after each step the unit's rows pass in the three engines, and with a page that is blocked for 260ms in every 600ms in Chromium. So do the rows of the wheel when the browser scrolls by one notch less. Each mutation that was read still fails a row.
+
 ## Rows
 
-In Chromium, the field's four behavior files and its spec file pass, 369 of 369. `scroll-field-scrolling.browser.test.ts` also ran in the other engines, because Chromium doesn't show what WebKit does with a glide:
-
-- **WebKit:** all pass, 23 skipped, before the last change of the rows. The row of the wheel no longer leaves WebKit out.
-- **Firefox:** six rows failed in that run. Five were new rows whose own scrolls Firefox added up differently. They are changed, and pass. The sixth is under _Findings that this unit doesn't cause_.
+In Chromium, the field's four behavior files and its spec file pass, 372 of 372. `scroll-field-scrolling.browser.test.ts` also ran in the other engines, because Chromium doesn't show what WebKit does with a glide, and the recheck's failures were in Firefox and WebKit. It passes in both: 120 with 22 skipped in Firefox, and 117 with 23 skipped in WebKit.
 
 The rows with a finger run in Chromium alone, because only it takes a dispatched touch. Each of the [mutations](checks/mutations.txt) fails a row.
 
@@ -61,6 +79,15 @@ The probe of #1291 wasn't run again: [5 of 5 runs](checks/enabled-finger.txt) at
 ## Findings that this unit doesn't cause
 
 **In Firefox on a busy machine, 20 quick ArrowDown and 12 ArrowUp can end on 49 to 55 for 48,** or give up to 72 events for 64. The row _should follow a turn back in the middle of its way_ failed in 13 of 21 runs with `main`'s sources, and about as often with this unit's ([readings](checks/quick-keys-firefox.txt)). The cause wasn't read.
+
+**Older rows that fail at random in Chromium while the page is blocked for 260ms in every 600ms.** They are on `main`, and this unit doesn't change them. The cause wasn't read. In two runs of the whole file:
+
+| Row | Failed in | Read |
+| --- | --- | --- |
+| _should go 4 after 26 small steps of 8 pixels_ | 2 of 2 | 2 `change` events for 1, and 45 for 44 |
+| _should round 40 quick notches once_ | 2 of 2 | 136 and 135 for 133 |
+| _should not hold the change back while it moves on_ | 1 of 2 | 397ms for less than 300 |
+| _should stay on the number that is reached when the page changes the zoom_ | 1 of 2 | 44 for 42 |
 
 ## Not read
 
