@@ -1,0 +1,105 @@
+/*
+ * The picker in the page. The fields take the width that the column of the
+ * periods and the switch leaves, and share it evenly. The support text is below
+ * both.
+ *
+ * In 12 hours the fields are as high as that column, and in 24 hours, where it
+ * has the switch alone, as high as the token says.
+ */
+:host {
+  /* `components/time-pickers`, "Specs", "Measurements", "Inline time picker". */
+  --_fields-size: 140px;
+  --_period-height: 40px;
+  --_period-width: var(--_inline-period-selector-width);
+  --_period-shape: var(--_inline-period-selector-selected-shape);
+  --_ripple-color: currentColor;
+  --_ripple-opacity: var(--_pressed-state-layer-opacity);
+
+  display: grid;
+  grid-template: 1fr auto / minmax(0, 1fr) auto;
+  column-gap: var(--_gap-fields-periods);
+}
+
+.fields:has(+ .side > .period[hidden]) {
+  --_fields-size: var(--_scroll-field-container-height);
+}
+
+.hour,
+.minute {
+  /* `mx-scroll-field` takes the space between two numbers from it. */
+  --_items-gap: var(--_inline-scroll-field-items-gap);
+}
+
+.side {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--_inline-gap-periods-input-toggle);
+}
+
+.side:has(> .period[hidden]) {
+  justify-content: end;
+}
+
+.switch.typed .type,
+.switch:not(.typed) .scroll {
+  display: none;
+}
+
+.support {
+  grid-column: 1 / -1;
+  padding-inline: var(--_supporting-text-padding-horizontal);
+  color: var(--_supporting-text-color);
+  font-family: var(--_supporting-text-type-font-name);
+  font-size: var(--_supporting-text-type-font-size);
+  font-weight: var(--_supporting-text-type-font-weight);
+  line-height: var(--_supporting-text-type-line-height);
+  letter-spacing: var(--_supporting-text-type-font-tracking);
+
+  &:has(:has-slotted) {
+    margin-block-start: var(--_gap-container-supporting-text);
+  }
+
+  ::slotted(*) {
+    margin: 0;
+    font: inherit;
+  }
+}
+
+:host(:state(error)) .support {
+  color: var(--_error-supporting-text-color);
+}
+
+/* The fields and the switch draw their own disabled state. */
+:host(:disabled) {
+  .separator,
+  .period,
+  .support {
+    opacity: var(--_disabled-opacity);
+  }
+
+  .choice {
+    pointer-events: none;
+  }
+}
+
+@media (forced-colors: active) {
+  :host(:disabled) {
+    .separator,
+    .period,
+    .support {
+      color: GrayText;
+      opacity: 1;
+    }
+
+    .choice {
+      color: GrayText;
+      outline-color: GrayText;
+    }
+
+    .choice:has(:checked) {
+      background: GrayText;
+      color: Canvas;
+    }
+  }
+}

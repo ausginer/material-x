@@ -68,6 +68,7 @@ Project status: early-stage / pre-release.
 - `mx-link-tab`
 - `mx-text-field`
 - `mx-multiline-text-field`
+- `mx-time-picker`
 - `mx-docked-toolbar`
 - `mx-floating-toolbar`
 - `mx-tooltip`
@@ -134,7 +135,7 @@ A choice, and each other state that an attribute sets, is your app's: the compon
 
 Form-associated components take part in their `<form>` as native controls do, with no wrappers:
 
-- `mx-checkbox`, `mx-radio`, `mx-switch`, `mx-switch-button`, `mx-switch-icon-button`, `mx-select`, `mx-slider`, `mx-scroll-field`, `mx-text-field` and `mx-multiline-text-field` submit a value under their `name`.
+- `mx-checkbox`, `mx-radio`, `mx-switch`, `mx-switch-button`, `mx-switch-icon-button`, `mx-select`, `mx-slider`, `mx-scroll-field`, `mx-time-picker`, `mx-text-field` and `mx-multiline-text-field` submit a value under their `name`.
 - `mx-button` and `mx-icon-button` submit or reset the form, by their `type`.
 - `mx-fab` and `mx-split-button` submit nothing: they only follow a disabled `<fieldset>` around them, as every form-associated component does.
 

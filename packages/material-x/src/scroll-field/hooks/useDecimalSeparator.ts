@@ -1,28 +1,7 @@
 import { useAttributes } from '@ydinjs/core/controllers/useAttributes.js';
 import { useConnected } from '@ydinjs/core/controllers/useConnected.js';
 import type { ControlledElement } from '@ydinjs/core/element.js';
-
-/**
- * The language of the nearest `lang`: the element's own, else its closest
- * ancestor's, across shadow roots. `undefined` is the browser's language.
- */
-function readLanguage(element: Element): string | undefined {
-  let current: Element | undefined = element;
-
-  while (current) {
-    const closest: Element | null = current.closest('[lang]');
-
-    if (closest) {
-      // An empty `lang` names no language.
-      return closest.getAttribute('lang')! || undefined;
-    }
-
-    // oxlint-disable-next-line typescript/no-unsafe-type-assertion
-    current = (current.getRootNode() as Partial<ShadowRoot>).host;
-  }
-
-  return undefined;
-}
+import { getLanguage } from '../../core/utils/getLanguage.ts';
 
 /**
  * Gives `update` the decimal separator of the host's language, with the digits
@@ -35,7 +14,7 @@ export function useDecimalSeparator(
 ): void {
   const read = () => {
     update(
-      new Intl.NumberFormat(readLanguage(host), { numberingSystem: 'latn' })
+      new Intl.NumberFormat(getLanguage(host), { numberingSystem: 'latn' })
         .formatToParts(0.5)
         .find(({ type }) => type === 'decimal')!.value,
     );

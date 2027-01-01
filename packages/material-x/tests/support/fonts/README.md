@@ -46,6 +46,10 @@ The glyphs `edit`, `menu` and `menu_open` of the shared subset's family and axes
 
 The glyphs `arrow_drop_down`, `calendar_today`, `chevron_left`, `chevron_right` and `edit` of the shared subset's family and axes, under the same license. Retrieved on 2026-12-26 as above, with `icon_names=arrow_drop_down,calendar_today,chevron_left,chevron_right,edit`. `tests/date-picker/modal-date-picker.visual.browser.test.ts` and `tests/axe.browser.test.ts` load it, as the family `Date Picker Icons`, for the icons that the dialog draws itself. Without it, axe reports in `axe.browser` that the names of the dialog's icon buttons don't contain the icons' names, as it does for the split button's. The shared subset doesn't hold these glyphs, for the reason given for `keyboard-arrow-down.ttf`.
 
+## `time-picker-icons.ttf`
+
+The glyphs `keyboard` and `swipe_vertical` of the shared subset's family and axes, under the same license. Retrieved on 2027-01-01 as above, with `icon_names=keyboard,swipe_vertical`. `tests/axe.browser.test.ts` loads it, as the family `Time Picker Icons`, for the icon of the button that switches the picker's mode. Without it, axe reports that the button's name doesn't contain the icon's name, as it does for the split button's. The shared subset doesn't hold these glyphs, for the reason given for `keyboard-arrow-down.ttf`.
+
 ## Missing glyphs
 
 A component whose glyph is missing from the subset renders its ligature name as text, which is visible in review as stray letters instead of an icon. Add the glyph and regenerate rather than accepting such a baseline.

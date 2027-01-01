@@ -5,6 +5,7 @@
  * of a prerendered element enter a value before its definition.
  */
 import { expect, onTestFinished } from 'vitest';
+import { userEvent } from 'vitest/browser';
 
 export type FrameWindow = Window &
   Readonly<{
@@ -122,16 +123,62 @@ export async function openFrame(
   return { frame, url };
 }
 
+export type Restored = Readonly<{
+  document: Document;
+  data: FormData;
+  events: readonly string[];
+}>;
+
+/**
+ * Opens `page`, types into its native field, runs `act`, navigates away and
+ * back, and returns the restored document, its form's data and the events
+ * that reached it.
+ */
+export async function navigateAndBack(
+  page: FramePage,
+  act: (document: Document) => Promise<void> | void,
+): Promise<Restored> {
+  const { frame, url } = await openFrame(page);
+  const otherURL = URL.createObjectURL(
+    new Blob(['other'], { type: 'text/html' }),
+  );
+
+  const before = frame.contentDocument!;
+  before.querySelector<HTMLInputElement>('[name=native]')!.focus();
+  await userEvent.keyboard('native');
+  await act(before);
+
+  frame.contentWindow!.location.href = otherURL;
+  await whenAt(frame, otherURL, false);
+  frame.contentWindow!.history.back();
+  await whenAt(frame, url);
+
+  const restored = frame.contentDocument!;
+
+  return {
+    document: restored,
+    data: new FormData(restored.querySelector('form')!),
+    events: [...(frame.contentWindow as FrameWindow).events],
+  };
+}
+
+/** The roots of the components in `root`, at any depth. */
+function nestedRoots(root: ShadowRoot): readonly ShadowRoot[] {
+  return [...root.querySelectorAll('*')].flatMap(({ shadowRoot }) =>
+    shadowRoot ? [shadowRoot, ...nestedRoots(shadowRoot)] : [],
+  );
+}
+
 /**
  * The markup of `<tag attributes>` with its root serialized as a declarative
- * one, as a prerendered page has it. `tag` is defined in the row's document.
+ * one, and the roots of the components in it, as a prerendered page has them. `tag` is defined in the row's document.
  */
 export function serializePrerendered(tag: string, attributes = ''): string {
   const box = document.createElement('div');
   box.innerHTML = `<${tag} ${attributes}></${tag}>`;
   document.body.append(box);
   const root = box.firstElementChild!.shadowRoot!;
-  const html = `<${tag} ${attributes}><template shadowrootmode=open${root.delegatesFocus ? ' shadowrootdelegatesfocus' : ''}>${root.getHTML()}</template></${tag}>`;
+  const html = `<${tag} ${attributes}><template shadowrootmode=open${root.delegatesFocus ? ' shadowrootdelegatesfocus' : ''}>${root.getHTML({ shadowRoots: [...nestedRoots(root)] })}</template></${tag}>`;
   box.remove();
 
   return html;

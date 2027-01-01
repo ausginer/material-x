@@ -38,6 +38,8 @@
       "KeepOpen": false,
       "SelectLike": false,
       "ScrollFieldLike": false,
+      "TimePickerLike": false,
+      "TimePickerModeLike": false,
       "SliderLike": false,
       "SplitButtonLike": false,
       "ButtonGroupLike": false,
@@ -158,6 +160,8 @@
       "KeepOpen": false,
       "SelectLike": false,
       "ScrollFieldLike": false,
+      "TimePickerLike": false,
+      "TimePickerModeLike": false,
       "SliderLike": false,
       "SplitButtonLike": false,
       "ButtonGroupLike": false,
@@ -403,6 +407,8 @@
       "KeepOpen": false,
       "SelectLike": false,
       "ScrollFieldLike": false,
+      "TimePickerLike": false,
+      "TimePickerModeLike": false,
       "SliderLike": false,
       "SplitButtonLike": false,
       "ButtonGroupLike": false,
@@ -560,6 +566,8 @@
       "KeepOpen": false,
       "SelectLike": false,
       "ScrollFieldLike": false,
+      "TimePickerLike": false,
+      "TimePickerModeLike": false,
       "SliderLike": false,
       "SplitButtonLike": false,
       "ButtonGroupLike": false,
@@ -731,6 +739,8 @@
       "KeepOpen": false,
       "SelectLike": false,
       "ScrollFieldLike": false,
+      "TimePickerLike": false,
+      "TimePickerModeLike": false,
       "SliderLike": false,
       "SplitButtonLike": false,
       "ButtonGroupLike": true,
@@ -869,6 +879,8 @@
       "KeepOpen": false,
       "SelectLike": false,
       "ScrollFieldLike": false,
+      "TimePickerLike": false,
+      "TimePickerModeLike": false,
       "SliderLike": false,
       "SplitButtonLike": false,
       "ButtonGroupLike": false,
@@ -989,6 +1001,8 @@
       "KeepOpen": false,
       "SelectLike": false,
       "ScrollFieldLike": false,
+      "TimePickerLike": false,
+      "TimePickerModeLike": false,
       "SliderLike": false,
       "SplitButtonLike": false,
       "ButtonGroupLike": false,
@@ -1114,6 +1128,8 @@
       "KeepOpen": false,
       "SelectLike": false,
       "ScrollFieldLike": false,
+      "TimePickerLike": false,
+      "TimePickerModeLike": false,
       "SliderLike": false,
       "SplitButtonLike": false,
       "ButtonGroupLike": false,
@@ -1217,6 +1233,8 @@
       "KeepOpen": false,
       "SelectLike": false,
       "ScrollFieldLike": false,
+      "TimePickerLike": false,
+      "TimePickerModeLike": false,
       "SliderLike": false,
       "SplitButtonLike": false,
       "ButtonGroupLike": false,
@@ -1361,6 +1379,8 @@
       "KeepOpen": false,
       "SelectLike": false,
       "ScrollFieldLike": false,
+      "TimePickerLike": false,
+      "TimePickerModeLike": false,
       "SliderLike": false,
       "SplitButtonLike": false,
       "ButtonGroupLike": false,
@@ -1581,6 +1601,8 @@
       "KeepOpen": false,
       "SelectLike": false,
       "ScrollFieldLike": false,
+      "TimePickerLike": false,
+      "TimePickerModeLike": false,
       "SliderLike": false,
       "SplitButtonLike": false,
       "ButtonGroupLike": false,
@@ -1764,6 +1786,8 @@
       "KeepOpen": false,
       "SelectLike": false,
       "ScrollFieldLike": false,
+      "TimePickerLike": false,
+      "TimePickerModeLike": false,
       "SliderLike": false,
       "SplitButtonLike": false,
       "ButtonGroupLike": false,
@@ -1888,6 +1912,8 @@
       "KeepOpen": false,
       "SelectLike": false,
       "ScrollFieldLike": false,
+      "TimePickerLike": false,
+      "TimePickerModeLike": false,
       "SliderLike": false,
       "SplitButtonLike": false,
       "ButtonGroupLike": false,
@@ -2069,6 +2095,8 @@
       "KeepOpen": false,
       "SelectLike": false,
       "ScrollFieldLike": false,
+      "TimePickerLike": false,
+      "TimePickerModeLike": false,
       "SliderLike": false,
       "SplitButtonLike": false,
       "ButtonGroupLike": true,
@@ -2242,6 +2270,8 @@
       "KeepOpen": false,
       "SelectLike": false,
       "ScrollFieldLike": false,
+      "TimePickerLike": false,
+      "TimePickerModeLike": false,
       "SliderLike": false,
       "SplitButtonLike": false,
       "ButtonGroupLike": false,
@@ -2397,6 +2427,8 @@
       "KeepOpen": false,
       "SelectLike": false,
       "ScrollFieldLike": false,
+      "TimePickerLike": false,
+      "TimePickerModeLike": false,
       "SliderLike": false,
       "SplitButtonLike": false,
       "ButtonGroupLike": false,
@@ -2522,6 +2554,8 @@
       "KeepOpen": false,
       "SelectLike": false,
       "ScrollFieldLike": false,
+      "TimePickerLike": false,
+      "TimePickerModeLike": false,
       "SliderLike": false,
       "SplitButtonLike": false,
       "ButtonGroupLike": false,
@@ -2713,6 +2747,8 @@
       "KeepOpen": false,
       "SelectLike": false,
       "ScrollFieldLike": false,
+      "TimePickerLike": false,
+      "TimePickerModeLike": false,
       "SliderLike": false,
       "SplitButtonLike": false,
       "ButtonGroupLike": false,
@@ -2890,6 +2926,8 @@
       "KeepOpen": false,
       "SelectLike": false,
       "ScrollFieldLike": false,
+      "TimePickerLike": false,
+      "TimePickerModeLike": false,
       "SliderLike": false,
       "SplitButtonLike": false,
       "ButtonGroupLike": false,
@@ -3003,6 +3041,8 @@
       "KeepOpen": true,
       "SelectLike": false,
       "ScrollFieldLike": false,
+      "TimePickerLike": false,
+      "TimePickerModeLike": false,
       "SliderLike": false,
       "SplitButtonLike": false,
       "ButtonGroupLike": false,
@@ -3167,6 +3207,8 @@
       "KeepOpen": false,
       "SelectLike": false,
       "ScrollFieldLike": false,
+      "TimePickerLike": false,
+      "TimePickerModeLike": false,
       "SliderLike": false,
       "SplitButtonLike": false,
       "ButtonGroupLike": false,
@@ -3317,6 +3359,8 @@
       "KeepOpen": false,
       "SelectLike": false,
       "ScrollFieldLike": false,
+      "TimePickerLike": false,
+      "TimePickerModeLike": false,
       "SliderLike": false,
       "SplitButtonLike": false,
       "ButtonGroupLike": false,
@@ -3421,6 +3465,8 @@
       "KeepOpen": false,
       "SelectLike": false,
       "ScrollFieldLike": false,
+      "TimePickerLike": false,
+      "TimePickerModeLike": false,
       "SliderLike": false,
       "SplitButtonLike": false,
       "ButtonGroupLike": false,
@@ -3613,6 +3659,8 @@
       "KeepOpen": false,
       "SelectLike": false,
       "ScrollFieldLike": false,
+      "TimePickerLike": false,
+      "TimePickerModeLike": false,
       "SliderLike": false,
       "SplitButtonLike": false,
       "ButtonGroupLike": false,
@@ -3821,6 +3869,8 @@
       "KeepOpen": false,
       "SelectLike": false,
       "ScrollFieldLike": false,
+      "TimePickerLike": false,
+      "TimePickerModeLike": false,
       "SliderLike": false,
       "SplitButtonLike": false,
       "ButtonGroupLike": false,
@@ -3983,6 +4033,8 @@
       "KeepOpen": false,
       "SelectLike": false,
       "ScrollFieldLike": false,
+      "TimePickerLike": false,
+      "TimePickerModeLike": false,
       "SliderLike": false,
       "SplitButtonLike": false,
       "ButtonGroupLike": false,
@@ -4198,6 +4250,8 @@
       "KeepOpen": false,
       "SelectLike": false,
       "ScrollFieldLike": false,
+      "TimePickerLike": false,
+      "TimePickerModeLike": false,
       "SliderLike": false,
       "SplitButtonLike": false,
       "ButtonGroupLike": false,
@@ -4380,6 +4434,8 @@
       "KeepOpen": false,
       "SelectLike": false,
       "ScrollFieldLike": false,
+      "TimePickerLike": false,
+      "TimePickerModeLike": false,
       "SliderLike": false,
       "SplitButtonLike": false,
       "ButtonGroupLike": false,
@@ -4583,6 +4639,8 @@
       "KeepOpen": false,
       "SelectLike": false,
       "ScrollFieldLike": false,
+      "TimePickerLike": false,
+      "TimePickerModeLike": false,
       "SliderLike": false,
       "SplitButtonLike": false,
       "ButtonGroupLike": false,
@@ -4862,6 +4920,8 @@
       "KeepOpen": false,
       "SelectLike": false,
       "ScrollFieldLike": false,
+      "TimePickerLike": false,
+      "TimePickerModeLike": false,
       "SliderLike": false,
       "SplitButtonLike": false,
       "ButtonGroupLike": false,
@@ -5098,6 +5158,8 @@
       "KeepOpen": false,
       "SelectLike": false,
       "ScrollFieldLike": false,
+      "TimePickerLike": false,
+      "TimePickerModeLike": false,
       "SliderLike": false,
       "SplitButtonLike": false,
       "ButtonGroupLike": false,
@@ -5243,6 +5305,8 @@
       "KeepOpen": false,
       "SelectLike": false,
       "ScrollFieldLike": false,
+      "TimePickerLike": false,
+      "TimePickerModeLike": false,
       "SliderLike": false,
       "SplitButtonLike": false,
       "ButtonGroupLike": false,
@@ -5332,6 +5396,8 @@
       "KeepOpen": false,
       "SelectLike": false,
       "ScrollFieldLike": false,
+      "TimePickerLike": false,
+      "TimePickerModeLike": false,
       "SliderLike": false,
       "SplitButtonLike": false,
       "ButtonGroupLike": false,
@@ -5439,6 +5505,8 @@
       "KeepOpen": false,
       "SelectLike": false,
       "ScrollFieldLike": false,
+      "TimePickerLike": false,
+      "TimePickerModeLike": false,
       "SliderLike": false,
       "SplitButtonLike": false,
       "ButtonGroupLike": false,
@@ -5533,6 +5601,8 @@
       "KeepOpen": false,
       "SelectLike": false,
       "ScrollFieldLike": false,
+      "TimePickerLike": false,
+      "TimePickerModeLike": false,
       "SliderLike": false,
       "SplitButtonLike": false,
       "ButtonGroupLike": false,
@@ -5674,6 +5744,8 @@
       "KeepOpen": false,
       "SelectLike": false,
       "ScrollFieldLike": false,
+      "TimePickerLike": false,
+      "TimePickerModeLike": false,
       "SliderLike": false,
       "SplitButtonLike": false,
       "ButtonGroupLike": false,
@@ -5802,6 +5874,8 @@
       "KeepOpen": false,
       "SelectLike": false,
       "ScrollFieldLike": false,
+      "TimePickerLike": false,
+      "TimePickerModeLike": false,
       "SliderLike": false,
       "SplitButtonLike": false,
       "ButtonGroupLike": false,
@@ -5905,6 +5979,8 @@
       "KeepOpen": false,
       "SelectLike": false,
       "ScrollFieldLike": false,
+      "TimePickerLike": false,
+      "TimePickerModeLike": false,
       "SliderLike": false,
       "SplitButtonLike": false,
       "ButtonGroupLike": false,
@@ -6025,6 +6101,8 @@
       "KeepOpen": true,
       "SelectLike": false,
       "ScrollFieldLike": false,
+      "TimePickerLike": false,
+      "TimePickerModeLike": false,
       "SliderLike": false,
       "SplitButtonLike": false,
       "ButtonGroupLike": false,
@@ -6236,6 +6314,8 @@
       "KeepOpen": false,
       "SelectLike": false,
       "ScrollFieldLike": false,
+      "TimePickerLike": false,
+      "TimePickerModeLike": false,
       "SliderLike": false,
       "SplitButtonLike": false,
       "ButtonGroupLike": false,
@@ -6526,6 +6606,8 @@
       "KeepOpen": false,
       "SelectLike": false,
       "ScrollFieldLike": false,
+      "TimePickerLike": false,
+      "TimePickerModeLike": false,
       "SliderLike": false,
       "SplitButtonLike": false,
       "ButtonGroupLike": false,
@@ -6745,6 +6827,8 @@
       "KeepOpen": false,
       "SelectLike": false,
       "ScrollFieldLike": false,
+      "TimePickerLike": false,
+      "TimePickerModeLike": false,
       "SliderLike": false,
       "SplitButtonLike": false,
       "ButtonGroupLike": false,
@@ -6892,6 +6976,8 @@
       "KeepOpen": false,
       "SelectLike": false,
       "ScrollFieldLike": false,
+      "TimePickerLike": false,
+      "TimePickerModeLike": false,
       "SliderLike": false,
       "SplitButtonLike": false,
       "ButtonGroupLike": false,
@@ -7020,6 +7106,8 @@
       "KeepOpen": false,
       "SelectLike": false,
       "ScrollFieldLike": false,
+      "TimePickerLike": false,
+      "TimePickerModeLike": false,
       "SliderLike": false,
       "SplitButtonLike": false,
       "ButtonGroupLike": false,
@@ -7150,6 +7238,8 @@
       "KeepOpen": false,
       "SelectLike": false,
       "ScrollFieldLike": false,
+      "TimePickerLike": false,
+      "TimePickerModeLike": false,
       "SliderLike": false,
       "SplitButtonLike": false,
       "ButtonGroupLike": false,
@@ -7348,6 +7438,8 @@
       "KeepOpen": false,
       "SelectLike": false,
       "ScrollFieldLike": false,
+      "TimePickerLike": false,
+      "TimePickerModeLike": false,
       "SliderLike": false,
       "SplitButtonLike": false,
       "ButtonGroupLike": false,
@@ -7540,6 +7632,8 @@
       "KeepOpen": false,
       "SelectLike": false,
       "ScrollFieldLike": false,
+      "TimePickerLike": false,
+      "TimePickerModeLike": false,
       "SliderLike": false,
       "SplitButtonLike": false,
       "ButtonGroupLike": false,
@@ -7832,6 +7926,8 @@
       "KeepOpen": false,
       "SelectLike": false,
       "ScrollFieldLike": true,
+      "TimePickerLike": false,
+      "TimePickerModeLike": false,
       "SliderLike": false,
       "SplitButtonLike": false,
       "ButtonGroupLike": false,
@@ -8025,6 +8121,8 @@
       "KeepOpen": false,
       "SelectLike": false,
       "ScrollFieldLike": false,
+      "TimePickerLike": false,
+      "TimePickerModeLike": false,
       "SliderLike": false,
       "SplitButtonLike": false,
       "ButtonGroupLike": false,
@@ -8142,6 +8240,8 @@
       "KeepOpen": false,
       "SelectLike": false,
       "ScrollFieldLike": false,
+      "TimePickerLike": false,
+      "TimePickerModeLike": false,
       "SliderLike": false,
       "SplitButtonLike": false,
       "ButtonGroupLike": false,
@@ -8380,6 +8480,8 @@
       "KeepOpen": false,
       "SelectLike": true,
       "ScrollFieldLike": false,
+      "TimePickerLike": false,
+      "TimePickerModeLike": false,
       "SliderLike": false,
       "SplitButtonLike": false,
       "ButtonGroupLike": false,
@@ -8600,6 +8702,8 @@
       "KeepOpen": false,
       "SelectLike": false,
       "ScrollFieldLike": false,
+      "TimePickerLike": false,
+      "TimePickerModeLike": false,
       "SliderLike": false,
       "SplitButtonLike": false,
       "ButtonGroupLike": false,
@@ -8908,6 +9012,8 @@
       "KeepOpen": false,
       "SelectLike": false,
       "ScrollFieldLike": false,
+      "TimePickerLike": false,
+      "TimePickerModeLike": false,
       "SliderLike": true,
       "SplitButtonLike": false,
       "ButtonGroupLike": false,
@@ -9137,6 +9243,8 @@
       "KeepOpen": false,
       "SelectLike": false,
       "ScrollFieldLike": false,
+      "TimePickerLike": false,
+      "TimePickerModeLike": false,
       "SliderLike": false,
       "SplitButtonLike": false,
       "ButtonGroupLike": false,
@@ -9241,6 +9349,8 @@
       "KeepOpen": false,
       "SelectLike": false,
       "ScrollFieldLike": false,
+      "TimePickerLike": false,
+      "TimePickerModeLike": false,
       "SliderLike": false,
       "SplitButtonLike": false,
       "ButtonGroupLike": false,
@@ -9416,6 +9526,8 @@
       "KeepOpen": false,
       "SelectLike": false,
       "ScrollFieldLike": false,
+      "TimePickerLike": false,
+      "TimePickerModeLike": false,
       "SliderLike": false,
       "SplitButtonLike": true,
       "ButtonGroupLike": false,
@@ -9653,6 +9765,8 @@
       "KeepOpen": false,
       "SelectLike": false,
       "ScrollFieldLike": false,
+      "TimePickerLike": false,
+      "TimePickerModeLike": false,
       "SliderLike": false,
       "SplitButtonLike": false,
       "ButtonGroupLike": false,
@@ -9981,6 +10095,8 @@
       "KeepOpen": false,
       "SelectLike": false,
       "ScrollFieldLike": false,
+      "TimePickerLike": false,
+      "TimePickerModeLike": false,
       "SliderLike": false,
       "SplitButtonLike": false,
       "ButtonGroupLike": false,
@@ -10346,6 +10462,8 @@
       "KeepOpen": false,
       "SelectLike": false,
       "ScrollFieldLike": false,
+      "TimePickerLike": false,
+      "TimePickerModeLike": false,
       "SliderLike": false,
       "SplitButtonLike": false,
       "ButtonGroupLike": false,
@@ -10602,6 +10720,8 @@
       "KeepOpen": false,
       "SelectLike": false,
       "ScrollFieldLike": false,
+      "TimePickerLike": false,
+      "TimePickerModeLike": false,
       "SliderLike": false,
       "SplitButtonLike": false,
       "ButtonGroupLike": false,
@@ -10696,6 +10816,8 @@
       "KeepOpen": false,
       "SelectLike": false,
       "ScrollFieldLike": false,
+      "TimePickerLike": false,
+      "TimePickerModeLike": false,
       "SliderLike": false,
       "SplitButtonLike": false,
       "ButtonGroupLike": false,
@@ -10803,6 +10925,8 @@
       "KeepOpen": false,
       "SelectLike": false,
       "ScrollFieldLike": false,
+      "TimePickerLike": false,
+      "TimePickerModeLike": false,
       "SliderLike": false,
       "SplitButtonLike": false,
       "ButtonGroupLike": false,
@@ -11048,6 +11172,8 @@
       "KeepOpen": false,
       "SelectLike": false,
       "ScrollFieldLike": false,
+      "TimePickerLike": false,
+      "TimePickerModeLike": false,
       "SliderLike": false,
       "SplitButtonLike": false,
       "ButtonGroupLike": false,
@@ -11229,6 +11355,352 @@
     ]
   },
   {
+    "tag": "mx-time-picker",
+    "className": "TimePicker",
+    "observedAttributes": [
+      "hourcycle",
+      "inputlabel",
+      "pickerlabel",
+      "mode",
+      "disabled",
+      "name",
+      "error",
+      "required",
+      "value",
+      "lang"
+    ],
+    "reflection": [
+      {
+        "name": "hourcycle",
+        "property": {
+          "1": "1",
+          "true": "true",
+          "false": "false",
+          "\"x\"": "x",
+          "null": null
+        },
+        "attribute": {
+          "null": null,
+          "\"\"": "",
+          "\"x\"": "x",
+          "\"1\"": "1"
+        }
+      },
+      {
+        "name": "inputlabel",
+        "property": {
+          "1": "1",
+          "true": "true",
+          "false": "false",
+          "\"x\"": "x",
+          "null": null
+        },
+        "attribute": {
+          "null": null,
+          "\"\"": "",
+          "\"x\"": "x",
+          "\"1\"": "1"
+        }
+      },
+      {
+        "name": "pickerlabel",
+        "property": {
+          "1": "1",
+          "true": "true",
+          "false": "false",
+          "\"x\"": "x",
+          "null": null
+        },
+        "attribute": {
+          "null": null,
+          "\"\"": "",
+          "\"x\"": "x",
+          "\"1\"": "1"
+        }
+      },
+      {
+        "name": "mode",
+        "property": {
+          "1": "1",
+          "true": "true",
+          "false": "false",
+          "\"x\"": "x",
+          "null": null
+        },
+        "attribute": {
+          "null": null,
+          "\"\"": "",
+          "\"x\"": "x",
+          "\"1\"": "1"
+        }
+      },
+      {
+        "name": "disabled",
+        "property": {
+          "1": "",
+          "true": "",
+          "false": null,
+          "\"x\"": "",
+          "null": null
+        },
+        "attribute": {
+          "null": false,
+          "\"\"": true,
+          "\"x\"": true,
+          "\"1\"": true
+        }
+      },
+      {
+        "name": "name",
+        "property": {
+          "1": "1",
+          "true": "true",
+          "false": "false",
+          "\"x\"": "x",
+          "null": null
+        },
+        "attribute": {
+          "null": null,
+          "\"\"": "",
+          "\"x\"": "x",
+          "\"1\"": "1"
+        }
+      },
+      {
+        "name": "error",
+        "property": {
+          "1": "",
+          "true": "",
+          "false": null,
+          "\"x\"": "",
+          "null": null
+        },
+        "attribute": {
+          "null": false,
+          "\"\"": true,
+          "\"x\"": true,
+          "\"1\"": true
+        }
+      },
+      {
+        "name": "required",
+        "property": {
+          "1": "",
+          "true": "",
+          "false": null,
+          "\"x\"": "",
+          "null": null
+        },
+        "attribute": {
+          "null": false,
+          "\"\"": true,
+          "\"x\"": true,
+          "\"1\"": true
+        }
+      },
+      {
+        "name": "value",
+        "property": {
+          "1": null,
+          "true": null,
+          "false": null,
+          "\"x\"": null,
+          "null": null
+        },
+        "attribute": {
+          "null": "<object>",
+          "\"\"": "<object>",
+          "\"x\"": "<object>",
+          "\"1\"": "<object>"
+        }
+      }
+    ],
+    "instanceOf": {
+      "Checkable": false,
+      "Disableable": true,
+      "Linkable": false,
+      "Nameable": true,
+      "Selectable": false,
+      "Typeable": false,
+      "Valuable": false,
+      "ButtonLike": false,
+      "IconButtonLike": false,
+      "FABLike": false,
+      "FABMenuLike": false,
+      "KeepOpen": false,
+      "SelectLike": false,
+      "ScrollFieldLike": false,
+      "TimePickerLike": true,
+      "TimePickerModeLike": true,
+      "SliderLike": false,
+      "SplitButtonLike": false,
+      "ButtonGroupLike": false,
+      "CardLike": false,
+      "CarouselLike": false,
+      "BadgeLike": false,
+      "Indeterminable": false,
+      "DividerLike": false,
+      "LoadingIndicatorLike": false,
+      "ProgressIndicatorLike": false,
+      "TextFieldLike": false,
+      "NavigationBarLike": false,
+      "NavigationRailLike": false,
+      "SearchViewLike": false,
+      "BottomSheetLike": false,
+      "DatePickerLike": false,
+      "SideSheetLike": false,
+      "DialogLike": false,
+      "RichTooltipLike": false,
+      "FilterChipLike": false,
+      "InputChipLike": false,
+      "SnackbarLike": false,
+      "TabsLike": false,
+      "FocusForwarding": false
+    },
+    "statics": [
+      {
+        "key": "formAssociated",
+        "value": true
+      },
+      {
+        "key": "length",
+        "value": 0
+      },
+      {
+        "key": "name",
+        "value": "TimePicker"
+      },
+      {
+        "key": "observedAttributes"
+      },
+      {
+        "key": "prototype"
+      }
+    ],
+    "prototype": [
+      {
+        "constructor": "TimePicker",
+        "keys": [
+          {
+            "key": "checkValidity",
+            "kind": "function",
+            "enumerable": false
+          },
+          {
+            "key": "constructor",
+            "kind": "function",
+            "enumerable": false
+          },
+          {
+            "key": "disabled",
+            "kind": "get+set",
+            "enumerable": false
+          },
+          {
+            "key": "error",
+            "kind": "get+set",
+            "enumerable": false
+          },
+          {
+            "key": "form",
+            "kind": "get",
+            "enumerable": false
+          },
+          {
+            "key": "hourcycle",
+            "kind": "get+set",
+            "enumerable": false
+          },
+          {
+            "key": "inputlabel",
+            "kind": "get+set",
+            "enumerable": false
+          },
+          {
+            "key": "labels",
+            "kind": "get",
+            "enumerable": false
+          },
+          {
+            "key": "mode",
+            "kind": "get+set",
+            "enumerable": false
+          },
+          {
+            "key": "name",
+            "kind": "get+set",
+            "enumerable": false
+          },
+          {
+            "key": "pickerlabel",
+            "kind": "get+set",
+            "enumerable": false
+          },
+          {
+            "key": "reportValidity",
+            "kind": "function",
+            "enumerable": false
+          },
+          {
+            "key": "required",
+            "kind": "get+set",
+            "enumerable": false
+          },
+          {
+            "key": "setCustomValidity",
+            "kind": "function",
+            "enumerable": false
+          },
+          {
+            "key": "symbol:Disableable",
+            "kind": "value",
+            "enumerable": false
+          },
+          {
+            "key": "symbol:Nameable",
+            "kind": "value",
+            "enumerable": false
+          },
+          {
+            "key": "symbol:TimePickerLike",
+            "kind": "value",
+            "enumerable": false
+          },
+          {
+            "key": "symbol:TimePickerModeLike",
+            "kind": "value",
+            "enumerable": false
+          },
+          {
+            "key": "symbol:Validatable",
+            "kind": "value",
+            "enumerable": false
+          },
+          {
+            "key": "validationMessage",
+            "kind": "get",
+            "enumerable": false
+          },
+          {
+            "key": "validity",
+            "kind": "get",
+            "enumerable": false
+          },
+          {
+            "key": "value",
+            "kind": "get+set",
+            "enumerable": false
+          },
+          {
+            "key": "willValidate",
+            "kind": "get",
+            "enumerable": false
+          }
+        ]
+      }
+    ]
+  },
+  {
     "tag": "mx-tooltip",
     "className": "Tooltip",
     "observedAttributes": [],
@@ -11248,6 +11720,8 @@
       "KeepOpen": false,
       "SelectLike": false,
       "ScrollFieldLike": false,
+      "TimePickerLike": false,
+      "TimePickerModeLike": false,
       "SliderLike": false,
       "SplitButtonLike": false,
       "ButtonGroupLike": false,
@@ -11334,6 +11808,8 @@
       "KeepOpen": false,
       "SelectLike": false,
       "ScrollFieldLike": false,
+      "TimePickerLike": false,
+      "TimePickerModeLike": false,
       "SliderLike": false,
       "SplitButtonLike": false,
       "ButtonGroupLike": false,

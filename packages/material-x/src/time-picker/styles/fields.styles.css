@@ -1,0 +1,164 @@
+/*
+ * The hour and the minute with the separator between them, and the period
+ * selector. The sheet of each layout gives the height of the fields in
+ * `--_fields-size`, and the least sizes and the selected corner of a period in
+ * `--_period-width`, `--_period-height` and `--_period-shape`.
+ *
+ * The hour stands before the minute, left to right, in every text direction.
+ */
+.fields {
+  display: grid;
+  grid-template-columns:
+    minmax(var(--_scroll-field-container-width), 1fr)
+    var(--_separator-width)
+    minmax(var(--_scroll-field-container-width), 1fr);
+  min-block-size: var(--_fields-size);
+  direction: ltr;
+}
+
+/* A field fills its place, whatever size it has alone. */
+.hour,
+.minute {
+  inline-size: auto;
+  block-size: auto;
+  min-block-size: 0;
+}
+
+/* It keeps its size where a phone's browser enlarges every text, as the numbers
+ * beside it do. */
+.separator {
+  align-self: center;
+  color: var(--_separator-color);
+  font-family: var(--_separator-label-text-type-font-name);
+  font-size: var(--_separator-label-text-type-font-size);
+  font-weight: var(--_separator-label-text-type-font-weight);
+  line-height: 1;
+  letter-spacing: var(--_separator-label-text-type-font-tracking);
+  text-align: center;
+  user-select: none;
+  -webkit-text-size-adjust: none;
+  text-size-adjust: none;
+}
+
+/* One column, so both periods are as wide as the longer text needs. */
+.period {
+  display: grid;
+  gap: var(--_period-selector-gap);
+
+  &[hidden] {
+    display: none;
+  }
+}
+
+.choice {
+  --_state-opacity: 0;
+
+  position: relative;
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  min-inline-size: var(--_period-width);
+  min-block-size: var(--_period-height);
+  padding-inline: 6px;
+  /* The set has no token for the corner of a period in the page that isn't
+   * selected. It is a full one, half of the height. */
+  border-radius: calc(var(--_period-height) / 2);
+  background-color: var(--_period-selector-unselected-container-color);
+  background-image: linear-gradient(
+    color-mix(
+        in srgb,
+        currentColor calc(var(--_state-opacity) * 100%),
+        transparent
+      )
+      0 0
+  );
+  color: var(--_period-selector-unselected-label-text-color);
+  font-family: var(--_period-selector-unselected-label-text-type-font-name);
+  font-size: var(--_period-selector-unselected-label-text-type-font-size);
+  font-weight: var(--_period-selector-unselected-label-text-type-font-weight);
+  line-height: var(--_period-selector-unselected-label-text-type-line-height);
+  letter-spacing: var(
+    --_period-selector-unselected-label-text-type-font-tracking
+  );
+  white-space: nowrap;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: border-radius var(--_spatial-duration) var(--_spatial-easing);
+
+  &:has(:checked) {
+    background-color: var(--_period-selector-selected-container-color);
+    color: var(--_period-selector-selected-label-text-color);
+    font-family: var(--_period-selector-selected-label-text-type-font-name);
+    font-size: var(--_period-selector-selected-label-text-type-font-size);
+    font-weight: var(--_period-selector-selected-label-text-type-font-weight);
+    line-height: var(--_period-selector-selected-label-text-type-line-height);
+    letter-spacing: var(
+      --_period-selector-selected-label-text-type-font-tracking
+    );
+  }
+
+  &:is(:active, :has(:checked)) {
+    border-radius: var(--_period-shape);
+  }
+
+  &:hover {
+    --_state-opacity: var(--_hovered-state-layer-opacity);
+  }
+
+  &:has(:focus-visible) {
+    --_state-opacity: var(--_focused-state-layer-opacity);
+
+    outline: var(--_focused-indicator-thickness) solid
+      var(--_focused-indicator-color);
+    outline-offset: var(--_focused-indicator-outline-offset);
+  }
+
+  /* The ripple draws a press alone: its own hover is the host's. */
+  .ripple::before {
+    content: none;
+  }
+}
+
+/* The native radio button takes the press of the whole period. */
+.radio {
+  inline-size: max(100%, 48px);
+  block-size: max(100%, 48px);
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+/* One element is drawn in system colors, so the selected period shows it by its
+ * fill, and the other one has an edge. */
+@media (forced-colors: active) {
+  .choice {
+    &:not(:has(:focus-visible)) {
+      outline: 1px solid ButtonBorder;
+      outline-offset: -1px;
+    }
+
+    &:has(:checked) {
+      forced-color-adjust: none;
+      background: Highlight;
+      color: HighlightText;
+      outline-color: Highlight;
+    }
+
+    &:has(:focus-visible) {
+      outline-color: CanvasText;
+    }
+  }
+}
+
+/* The private properties that this sheet reads and that the host doesn't
+ * always declare, unset so that no ancestor's value reaches them. Every other
+ * declaration of the element stands above the layer (#217). */
+@layer {
+  :host {
+    --_fields-size: initial;
+    --_period-height: initial;
+    --_period-shape: initial;
+    --_period-width: initial;
+    --_state-opacity: initial;
+  }
+}

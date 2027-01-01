@@ -1,6 +1,5 @@
 import { useFormStateRestore } from '@ydinjs/core/controllers/useFormStateRestore.js';
 import type { ControlledElement } from '@ydinjs/core/element.js';
-import type { Edit } from './readEdit.ts';
 
 /**
  * Takes back the value that the user or a script gave the host before a
@@ -21,7 +20,7 @@ import type { Edit } from './readEdit.ts';
  */
 export function useValueRestore(
   host: ControlledElement,
-  edit: Edit | undefined,
+  edit: object | undefined,
   take: (value: string) => void,
   sync: () => void,
 ): void {

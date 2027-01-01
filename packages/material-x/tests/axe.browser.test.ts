@@ -5,6 +5,7 @@ import files from '../files.json' with { type: 'json' };
 import { nextFrame, settleAnimations } from './browser.ts';
 import datePickerIconsFontUrl from './support/fonts/date-picker-icons.ttf?url';
 import arrowFontUrl from './support/fonts/keyboard-arrow-down.ttf?url';
+import timePickerIconsFontUrl from './support/fonts/time-picker-icons.ttf?url';
 
 /**
  * axe-core over every element that a runtime entry of `files.json` defines, in
@@ -26,8 +27,9 @@ import arrowFontUrl from './support/fonts/keyboard-arrow-down.ttf?url';
  *   trees, so without the attribute a control that loses its name isn't
  *   reported.
  * - A fixture's icons are `check`, because an icon that the test font doesn't
- *   have renders its name as text. The split button and the date dialog render
- *   icons of their own, so their rows use a font that has them.
+ *   have renders its name as text. The split button, the date dialog and the
+ *   time picker render icons of their own, so their rows use a font that has
+ *   them.
  *
  * Limits: axe doesn't see a role that a host has through `ElementInternals`,
  * axe names an `mx-icon` by its text, and it reports only what it has a rule
@@ -115,6 +117,21 @@ const BOTTOM_SHEET_CONTENT =
   '<mx-list><mx-list-button-item>Copy link</mx-list-button-item><mx-list-button-item>Email</mx-list-button-item></mx-list>';
 
 /** A family of its own, so the document's icon font renders the other icons. */
+const TIME_PICKER_FAMILY = 'Time Picker Icons';
+/** A time picker with its names. */
+const TIME_PICKER = (attributes: string, support = '') =>
+  `<mx-time-picker style="--md-icon-font: ${TIME_PICKER_FAMILY}" aria-label="Alarm" inputlabel="Type the time" pickerlabel="Scroll the time" value="19:30" ${attributes}>${support}</mx-time-picker>`;
+/**
+ * axe reports that the hour and the minute have a description and no name: it
+ * doesn't read a name that `ariaLabelledByElements` gives. The picker's rows in
+ * `time-picker.browser.test.ts` read both names in Chromium's tree.
+ */
+const unreadNames = (hour: string, minute: string): readonly Violation[] =>
+  [`.hour > ${hour}`, `.minute > ${minute}`].map((target) => ({
+    rule: 'label-title-only',
+    target: `mx-time-picker > ${target}`,
+    owner: 'repo:RD-219',
+  }));
 const DATE_PICKER_FAMILY = 'Date Picker Icons';
 /** A date dialog with its texts, and a date in it. */
 const DATE_PICKER = (attributes = '') =>
@@ -878,6 +895,51 @@ const ROWS: Readonly<Record<string, readonly Row[]>> = {
       html: '<mx-scroll-field value="40" disabled aria-label="Weight"></mx-scroll-field>',
     },
   ],
+  'mx-time-picker': [
+    {
+      state: 'in 12 hours',
+      violations: unreadNames(
+        '.range[type="range"][min="1"]',
+        'input[min="0"]',
+      ),
+      html: TIME_PICKER('lang="en-US"'),
+    },
+    {
+      state: 'in 24 hours',
+      violations: unreadNames(
+        '.range[type="range"][max="23"]',
+        '.range[type="range"][max="59"]',
+      ),
+      html: TIME_PICKER('lang="de"'),
+    },
+    {
+      state: 'typed',
+      violations: unreadNames(
+        'input[value="07"]',
+        'input[autocomplete="off"][inputmode="numeric"][value="30"]',
+      ),
+      html: TIME_PICKER('lang="en-US" mode="input"'),
+    },
+    {
+      state: 'typed, with an error and its message',
+      violations: unreadNames(
+        'input[value="07"]',
+        'input[autocomplete="off"][inputmode="numeric"][value="30"]',
+      ),
+      html: TIME_PICKER(
+        'lang="en-US" mode="input" error',
+        '<span slot="support">Choose a later time</span>',
+      ),
+    },
+    {
+      state: 'disabled',
+      violations: unreadNames(
+        '.range[type="range"][min="1"]',
+        'input[min="0"]',
+      ),
+      html: TIME_PICKER('lang="en-US" disabled'),
+    },
+  ],
   'mx-slider': [
     {
       state: 'with a label',
@@ -1136,6 +1198,12 @@ describe.runIf(server.browser === 'chromium')('axe-core', () => {
       `url(${datePickerIconsFontUrl})`,
     );
     document.fonts.add(await datePickerIcons.load());
+
+    const timePickerIcons = new FontFace(
+      TIME_PICKER_FAMILY,
+      `url(${timePickerIconsFontUrl})`,
+    );
+    document.fonts.add(await timePickerIcons.load());
   });
 
   it('should have a row for each element that a runtime entry defines', () => {
