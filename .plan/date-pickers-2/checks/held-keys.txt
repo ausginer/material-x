@@ -1,15 +1,17 @@
 A held key: one keydown and five repeats, on 6f0d77d17, 2027-01-01. Probe: ../probes/held-keys.ts, copied to packages/material-x/tests/date-picker/ for the run.
-"opensByOpener" counts the presses of the page's own button that opened the dialog again; "events" are the picker's.
+"opensByOpener" counts the presses of the page's own button that opened the dialog, which was already open at the start but for "opener" and "opener-input"; "events" are the picker's. "field" and "opener-input" have mode="input".
 
 chromium | Enter held from confirm | {"opensByOpener":1,"open":true,"events":["close"],"value":"2025-08-17","focus":"DIV.day"}
 chromium | Enter held from day | {"opensByOpener":1,"open":true,"events":["close"],"value":"2025-08-17","focus":"DIV.day"}
 chromium | Enter held from field | {"opensByOpener":3,"open":true,"events":["close","close","close"],"value":"2025-08-17","focus":"INPUT.input txt"}
 chromium | Enter held from opener | {"opensByOpener":1,"open":true,"events":[],"value":"2025-08-17","focus":"DIV.day"}
+chromium | Enter held from opener-input | {"opensByOpener":3,"open":false,"events":["close","close","close"],"value":"2025-08-17","focus":"BUTTON."}
 chromium | Enter held from other-day | {"opensByOpener":0,"open":true,"events":[],"value":"2025-08-17","focus":"DIV.day"}
 chromium | Space held from confirm | {"opensByOpener":0,"open":false,"events":["close"],"value":"2025-08-17","focus":"BUTTON."}
 chromium | Space held from day | {"opensByOpener":0,"open":true,"events":[],"value":"2025-08-17","focus":"DIV.day"}
 chromium | Space held from field | {"opensByOpener":0,"open":true,"events":[],"value":"2025-08-17","focus":"INPUT.input txt"}
 chromium | Space held from opener | {"opensByOpener":1,"open":true,"events":[],"value":"2025-08-17","focus":"DIV.day"}
+chromium | Space held from opener-input | {"opensByOpener":1,"open":true,"events":[],"value":"2025-08-17","focus":"INPUT.input txt"}
 chromium | Space held from other-day | {"opensByOpener":0,"open":true,"events":[],"value":"2025-08-17","focus":"DIV.day"}
 chromium | form, Enter held in input | {"submits":6}
 chromium | form, Enter held in mx-text-field | {"submits":6}
@@ -18,11 +20,13 @@ firefox | Enter held from confirm | {"opensByOpener":1,"open":true,"events":["cl
 firefox | Enter held from day | {"opensByOpener":1,"open":true,"events":["close"],"value":"2025-08-17","focus":"DIV.day"}
 firefox | Enter held from field | {"opensByOpener":3,"open":true,"events":["close","close","close"],"value":"2025-08-17","focus":"INPUT.input txt"}
 firefox | Enter held from opener | {"opensByOpener":1,"open":true,"events":[],"value":"2025-08-17","focus":"DIV.day"}
+firefox | Enter held from opener-input | {"opensByOpener":3,"open":false,"events":["close","close","close"],"value":"2025-08-17","focus":"BUTTON."}
 firefox | Enter held from other-day | {"opensByOpener":0,"open":true,"events":[],"value":"2025-08-17","focus":"DIV.day"}
 firefox | Space held from confirm | {"opensByOpener":0,"open":false,"events":["close"],"value":"2025-08-17","focus":"BUTTON."}
 firefox | Space held from day | {"opensByOpener":0,"open":true,"events":[],"value":"2025-08-17","focus":"DIV.day"}
 firefox | Space held from field | {"opensByOpener":0,"open":true,"events":[],"value":"2025-08-17","focus":"INPUT.input txt"}
 firefox | Space held from opener | {"opensByOpener":1,"open":true,"events":[],"value":"2025-08-17","focus":"DIV.day"}
+firefox | Space held from opener-input | {"opensByOpener":1,"open":true,"events":[],"value":"2025-08-17","focus":"INPUT.input txt"}
 firefox | Space held from other-day | {"opensByOpener":0,"open":true,"events":[],"value":"2025-08-17","focus":"DIV.day"}
 firefox | form, Enter held in input | {"submits":6}
 firefox | form, Enter held in mx-text-field | {"submits":6}
@@ -31,11 +35,13 @@ webkit | Enter held from confirm | {"opensByOpener":1,"open":true,"events":["clo
 webkit | Enter held from day | {"opensByOpener":1,"open":true,"events":["close"],"value":"2025-08-17","focus":"DIV.day"}
 webkit | Enter held from field | {"opensByOpener":3,"open":true,"events":["close","close","close"],"value":"2025-08-17","focus":"INPUT.input txt"}
 webkit | Enter held from opener | {"opensByOpener":1,"open":true,"events":[],"value":"2025-08-17","focus":"DIV.day"}
+webkit | Enter held from opener-input | {"opensByOpener":3,"open":false,"events":["close","close","close"],"value":"2025-08-17","focus":"BUTTON."}
 webkit | Enter held from other-day | {"opensByOpener":0,"open":true,"events":[],"value":"2025-08-17","focus":"DIV.day"}
 webkit | Space held from confirm | {"opensByOpener":0,"open":false,"events":["close"],"value":"2025-08-17","focus":"BUTTON."}
 webkit | Space held from day | {"opensByOpener":0,"open":true,"events":[],"value":"2025-08-17","focus":"DIV.day"}
 webkit | Space held from field | {"opensByOpener":0,"open":true,"events":[],"value":"2025-08-17","focus":"INPUT.input txt"}
 webkit | Space held from opener | {"opensByOpener":1,"open":true,"events":[],"value":"2025-08-17","focus":"DIV.day"}
+webkit | Space held from opener-input | {"opensByOpener":1,"open":true,"events":[],"value":"2025-08-17","focus":"INPUT.input txt"}
 webkit | Space held from other-day | {"opensByOpener":0,"open":true,"events":[],"value":"2025-08-17","focus":"DIV.day"}
 webkit | form, Enter held in input | {"submits":6}
 webkit | form, Enter held in mx-text-field | {"submits":6}

@@ -36,19 +36,26 @@ it('held', { tags: ['playwright'], timeout: 120_000 }, async () => {
       'other-day',
       'field',
       'confirm',
+      'opener-input',
     ] as const) {
       const picker = await createPicker({
         attributes: {
           value: '2025-08-17',
-          ...(start === 'field' ? { mode: 'input' } : {}),
+          ...(start === 'field' || start === 'opener-input'
+            ? { mode: 'input' }
+            : {}),
         },
       });
       let opens = 0;
+      if (start === 'opener-input') {
+        picker.opener.focus();
+      }
+
       picker.opener.addEventListener('click', () => {
         opens++;
         picker.host.showModal();
       });
-      if (start !== 'opener') {
+      if (!start.startsWith('opener')) {
         picker.host.showModal();
         await finish(picker);
         if (start === 'confirm')
