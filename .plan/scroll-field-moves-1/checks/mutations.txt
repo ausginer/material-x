@@ -1,5 +1,6 @@
 #1291's were read at 78ff69c33, before the repair, which doesn't change those lines. #1271's are of useScrolling.ts at 35d276881.
-All ran in Chromium. K22 ran with the rows "right after the lowest number", and the others with "A list that the page changes".
+K1 to K3, K6, K9 and K11 to K18 were read one line earlier, when the notches' place was also limited to the first number. A mutation of
+that line had no effect, so it is gone. Their counts are of 48 rows, and the others' of 52. All ran in Chromium. K22 ran with the rows "right after the lowest number", and the others with "A list that the page changes".
 "-" is the code, and "+" the mutation.
 
 #1291, rows "A finger", at 78ff69c33

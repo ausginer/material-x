@@ -1,5 +1,6 @@
 Outputs of the feature proof's probe and of probes/kept-places.ts, both with the variant head, on 2027-01-01, with material-x built from the
-sources of 35d276881. Other sessions worked at the same time, with a load of 24 to 75. The first line of each part has the engine, the variant and the part.
+sources of 35d276881. Other sessions worked at the same time. The load was 75 before the
+probes and 24 after them, and wasn't read between. The first line of each part has the engine, the variant and the part.
 The last part is after-rest with min 5, 3 and 7 and a gap of 60ms alone, in four rounds of 20 runs, by a copy of the probe.
 
 # chromium 158.0.8127.18, a real wheel, head, each
