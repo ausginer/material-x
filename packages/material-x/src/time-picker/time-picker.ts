@@ -34,6 +34,7 @@ import type { EmptyObject } from 'type-fest';
 import type IconButton from '../button/icon-button.ts';
 // oxlint-disable-next-line import/no-duplicates
 import '../button/icon-button.ts';
+import { useHasSlottedPolyfill } from '../core/polyfills/has-slotted.ts';
 import pressTargetStyles from '../core/styles/press-target/press-target.css.ts' with { type: 'css' };
 import '../icon/icon.ts';
 import { useCore } from '../core/utils/useCore.ts';
@@ -302,6 +303,7 @@ export default class TimePicker extends TimePickerConstructor {
       (value) => this.#time.set(readTime(value)),
       this.#update,
     );
+    useHasSlottedPolyfill(this, root.querySelectorAll('slot'));
     // Both fields are in it, so the picker counts as one text field of its form.
     useImplicitSubmission(this, fields);
 
