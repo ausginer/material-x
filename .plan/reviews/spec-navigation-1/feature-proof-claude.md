@@ -4,6 +4,8 @@
 
 **Governing records:** [`repo:RD-288`](../../decisions/RD-288.md), [`repo:RD-289`](../../decisions/RD-289.md) properties 1 to 4, the [plan](../../spec-navigation-1/spec-navigation-plan.md), and #1325 r1.
 
+**Rechecked at `ec4be609d` on 2027-01-01: [the recheck](#recheck-of-the-repair)** has the verdict that stands now.
+
 **Verdict: not accepted yet, for one point.** `RD-288` property 6 says that Back returns the reader to where they were. After the button's second press on a page, it doesn't (reviewer-1). The decision itself chose the link that causes it, so the architect rules on it. Everything else that the contract requires holds in Chromium, Firefox and WebKit, and the other four findings are tier C.
 
 ## Findings
@@ -72,3 +74,41 @@ Two more, from his report: the `<wbr>` in a listed name adds no character, so `R
 - The merge with the base's later commits, up to `6cbe9c4ec`. A trial merge has no conflict.
 - A window higher than 2,200px, which `RD-288` property 4 accepts.
 - **Baselines:** no proposal exists and none is owed. The site has no visual rows, so the `baselines` pass wasn't launched.
+
+## Recheck of the repair
+
+**Files were read at:** `ec4be609d` (slot `p`). **Diff reviewed:** `f533cf7d1..ec4be609d`, with the architect's answer, `f533cf7d1`. By a reviewer on 2027-01-01.
+
+**Verdict: not accepted yet, for one point.** The repair does what the architect ruled, and the five findings are answered. But `RD-288` property 6 now promises Back for each press, and in Chromium that is false when the address names a section (reviewer-6). That is how Chromium treats any link inside a page, so the architect rules on it.
+
+### The five findings
+
+| Finding | Answer |
+| --- | --- |
+| reviewer-1 | Repaired. Two presses by mouse and by Enter, on a page opened with no fragment and at `#page-start`, return to 5000px and then to 3000px in the three engines |
+| reviewer-2 | Repaired in `RD-288` and in the plan. The numbers agree with [`second-press.txt`](../../spec-navigation-1/checks/second-press.txt) |
+| reviewer-3 | Repaired. Witnesses 10 and 17 are the ones that the rows have |
+| reviewer-4 | Repaired. The JSDoc of `type Box` is true of one box |
+| reviewer-5 | Repaired. The comment gives the reason for `hidden`, and doesn't speak of the element's place |
+
+### After a section's link, Back from the button leads to the section's start in Chromium (reviewer-6)
+
+- **Tier:** A. For the architect, because it is also a finding on the decision.
+- **Current behavior:** at 390×844 on Buttons, a reader opens _Pages_, presses _Specs_, reads on by 1500px to 7234px, and presses the button. Back puts the page at 5734px, the start of _Specs_. Firefox and WebKit return to the place of the press. It is the same on a page opened at `#specs`, and with the wheel, the keys or a script as the scroll ([`recheck-back.txt`](checks/recheck-back.txt)).
+- **The cause is Chromium's, and not the repair's.** The link alone does the same, and so does a plain page with no script. With no fragment in the address, Chromium's Back is right. So is the Back after a second press from the section, once the first Back has returned there.
+- **Why it is a problem:** property 6 says that Back returns the reader _"to where they were at the press. This holds for each press"_. Under 840px the sections are in the _Pages_ disclosure, so a section's link and then the button is ordinary use, and the reader loses their place by as much as they read.
+- **The decision's reading is wider than its evidence:** R8 says _"When the step that the reader leaves has another address than the button's, each Back is right in the three"_. Its probe read only steps with no fragment.
+- **Why no row sees it:** witness 11 opens its pages with no fragment and at the button's own address, and never at a section's.
+- **Required property:** Back returns the reader to where they were at the press when the address names a section too, or the decision says that it doesn't in Chromium. The comment on the button, _"With the page's script, Back undoes each press"_, is then true of the same cases.
+
+### What the recheck read
+
+- **The affected files, unmutated, in the three engines, one at a time:** `spec-page`, `snapshot` and `snapshot-rest`. Chromium has 221 of 221. Firefox and WebKit have 220 each, and skip the one row that is Chromium's alone ([`recheck-engines.txt`](checks/recheck-engines.txt)). `verify` passed on `ec4be609d` with Chromium's jobs only.
+- **Mutations repeated in the three engines:** 11d, the link alone, fails the eight new rows in each. 11e, a step with the same address added first, fails them in Chromium and passes in Firefox and WebKit, as the plan's witness 11 and the implementer's record say.
+- **Mutations read from the implementer's record:** none. The repair has no others.
+- **The reviewer's own probe** ([`recheck-back.txt`](checks/recheck-back.txt)): three presses with Back and Forward, a press after Back, a query string, the _Markdown_ view, a press straight after the wheel, touch, a return from another page, a reload, and Ctrl+click. Each is right in the three engines.
+- **Nothing that the proof accepted is lost.** The code of the site changes in the click listener alone. The older rows check what they checked before, and the press has moved into one function. The rows on the button, on its absence and without scripts pass.
+- **The comments:** the agent `comments` read `to-top.ts` and `[...address].astro` whole, and the diff and the parts around it of `spec-page.node.test.ts`. It has no finding. Its growth report, run with another branch's copy of `jsdoc-growth.ts` because this branch doesn't have the script: _"No JSDoc of an exported declaration or its member changed."_ The reviewer's own list of the old texts' conditions finds each one in the new texts.
+- **The owner's pages:** slot `p`'s `dist` is a clean build of `ec4be609d`, made after `data-store.json` was deleted.
+
+**What the recheck didn't read:** the affected files of the first proof that the repair doesn't touch, in Firefox and WebKit. `verify` ran them in Chromium. The merge with the base's later commits wasn't tried again. No baselines are owed, as before.
