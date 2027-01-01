@@ -1,0 +1,28 @@
+The probe of the recheck, packages/core at bdc5ffad7 (probes/recheck.browser.test.ts.txt), as tests/zz-recheck.browser.test.ts,
+one engine at a time. Chromium, Firefox and WebKit print the same eight lines:
+
+constructed true connected false after a task:
+after a change of another attribute, disconnected: x label:
+after the connect: Save
+written in another way: Own
+after a reconnect with no change: Save
+role left out of the call:  tabindex -1
+role in the next call: button
+the owner's own role, after set and release: link tabindex
+
+The 14 sources of core that differ between 123f97c75 and bdc5ffad7, printed by TypeScript without comments
+
+sources 14 equal without comments 14
+
+aube exec just jsdoc-examples at bdc5ffad7: passes
+
+The growth report from 53f5d309a to bdc5ffad7, as the comments agent printed it, without the directories
+
+useRovingTabindex.ts | useRovingTabindex | 540 -> 543 words (+3) | growths in a row on main before it: 7, from 132 words
+linkable.ts | useDisableableLinkable | 230 -> 248 words (+18) | growths in a row on main before it: 5, from 62 words
+useFormActivation.ts | useFormActivation | 220 -> 213 words (-7) | growths in a row on main before it: 3, from 90 words
+useRovingTabindex.ts | RovingTabStopUpdate | 115 -> 131 words (+16) | growths in a row on main before it: 2, from 18 words
+useARIA.ts | useARIA | 205 -> 196 words (-9) | growths in a row on main before it: 2, from 71 words
+useCSSProps.ts | useCSSProps | 215 -> 213 words (-2) | growths in a row on main before it: 1, from 72 words
+useImplicitSubmission.ts | useImplicitSubmission | 258 -> 240 words (-18) | growths in a row on main before it: 1, from 254 words
+AttributeClaimer.ts | AttributeClaimer | 199 -> 191 words (-8) | no growth on main before it
