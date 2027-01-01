@@ -1,0 +1,59 @@
+DP-64's and DP-15's rows that repeat a try, 2026-12-30, over the merge of cef71505a (815f6fb43), in Chromium, on 12 cores. No code of the picker changed.
+Each run is one Vitest process with the rows below alone. For the recording, each try of the rows as committed also printed one line, right before it returned:
+  DP-64: the direction and the time from the last scroll event before the wheel's event to that event. A try of 200ms or more is repeated.
+  DP-15: the month at the end and the picker's calls of scrollTo() during the try. A try that ends in August with no call is repeated.
+"load" is the load of one minute at the start and at the end of the run. "loops" is the number of busy loops of this run's own; the rest of the load is the other sessions'.
+
+## 1. DP-64, "should leave the button's scroll for a wheel that turns the months back", ltr and rtl, and the one with Shift (ltr, last)
+dp64 0 exit=0 load=50.26->59.29 loops=0 | 3 passed | ltr 147ms;rtl 237ms;rtl 221ms;rtl 166ms;ltr 162ms
+dp64 1 exit=0 load=59.29->67.83 loops=0 | 3 passed | ltr 140ms;rtl 238ms;rtl 174ms;ltr 122ms
+dp64 2 exit=0 load=66.56->72.67 loops=0 | 3 passed | ltr 305ms;ltr 185ms;rtl 230ms;rtl 270ms;rtl 186ms;ltr 192ms
+dp64 3 exit=0 load=72.67->69.05 loops=0 | 3 passed | ltr 151ms;rtl 129ms;ltr 171ms
+dp64 4 exit=0 load=66.32->63.81 loops=0 | 3 passed | ltr 206ms;ltr 150ms;rtl 193ms;ltr 149ms
+dp64 5 exit=0 load=62.55->67.18 loops=0 | 3 passed | ltr 360ms;ltr 268ms;ltr 130ms;rtl 147ms;ltr 230ms;ltr 151ms
+dp64 6 exit=0 load=68.57->75.65 loops=0 | 3 passed | ltr 168ms;rtl 188ms;ltr 167ms
+dp64 7 exit=0 load=72.84->67.84 loops=0 | 3 passed | ltr 157ms;rtl 163ms;ltr 123ms
+dp64 8 exit=0 load=67.84->60.65 loops=0 | 3 passed | ltr 194ms;rtl 169ms;ltr 114ms
+dp64 9 exit=0 load=64.95->63.32 loops=0 | 3 passed | ltr 208ms;ltr 162ms;rtl 221ms;rtl 101ms;ltr 177ms
+dp64 10 exit=0 load=63.32->64.17 loops=0 | 3 passed | ltr 319ms;ltr 196ms;rtl 115ms;ltr 150ms
+dp64 11 exit=0 load=66.27->65.27 loops=0 | 3 passed | ltr 183ms;rtl 164ms;ltr 175ms
+dp64 12 exit=0 load=66.29->67.13 loops=0 | 3 passed | ltr 117ms;rtl 167ms;ltr 132ms
+dp64 13 exit=0 load=60.23->65.96 loops=0 | 3 passed | ltr 245ms;ltr 11ms;rtl 178ms;ltr 200ms;ltr 122ms
+dp64 14 exit=0 load=63.00->56.61 loops=0 | 3 passed | ltr 100ms;rtl 133ms;ltr 169ms
+dp64 15 exit=0 load=56.61->53.16 loops=0 | 3 passed | ltr 133ms;rtl 150ms;ltr 168ms
+dp64 16 exit=0 load=53.16->46.72 loops=0 | 3 passed | ltr 148ms;rtl 200ms;rtl 114ms;ltr 130ms
+dp64 17 exit=0 load=46.72->44.75 loops=0 | 3 passed | ltr 85ms;rtl 97ms;ltr 84ms
+dp64 18 exit=0 load=44.75->43.72 loops=0 | 3 passed | ltr 117ms;rtl 101ms;ltr 87ms
+dp64 19 exit=0 load=43.72->41.38 loops=0 | 3 passed | ltr 83ms;rtl 97ms;ltr 82ms
+
+## 2. DP-15, "should give the shown month its name and the tab stop after a scroll by the wheel"
+dp15 0 exit=0 load=40.63->38.27 loops=0 | 1 passed | September 2025 0 calls
+dp15 1 exit=0 load=38.27->37.13 loops=0 | 1 passed | September 2025 0 calls
+dp15 2 exit=0 load=39.55->39.09 loops=4 | 1 passed | August 2025 0 calls;September 2025 0 calls
+dp15 3 exit=0 load=39.09->39.17 loops=4 | 1 passed | September 2025 0 calls
+dp15 4 exit=0 load=39.17->40.78 loops=4 | 1 passed | September 2025 0 calls
+dp15 5 exit=0 load=40.78->41.22 loops=4 | 1 passed | September 2025 0 calls
+dp15 6 exit=0 load=41.22->42.80 loops=4 | 1 passed | September 2025 0 calls
+dp15 7 exit=0 load=42.80->46.05 loops=4 | 1 passed | September 2025 0 calls
+dp15 8 exit=0 load=47.01->44.61 loops=4 | 1 passed | September 2025 0 calls
+dp15 9 exit=0 load=44.40->44.05 loops=4 | 1 passed | August 2025 0 calls;August 2025 0 calls;September 2025 0 calls
+dp15 10 exit=0 load=44.77->45.02 loops=4 | 1 passed | September 2025 0 calls
+dp15 11 exit=0 load=46.30->48.05 loops=4 | 1 passed | September 2025 0 calls
+dp15 12 exit=0 load=45.49->42.34 loops=4 | 1 passed | September 2025 0 calls
+dp15 13 exit=0 load=42.34->45.14 loops=4 | 1 passed | August 2025 0 calls;September 2025 0 calls
+dp15 14 exit=0 load=45.14->45.90 loops=4 | 1 passed | September 2025 0 calls
+dp15 15 exit=0 load=45.90->43.33 loops=4 | 1 passed | September 2025 0 calls
+dp15 16 exit=0 load=43.33->42.15 loops=4 | 1 passed | September 2025 0 calls
+dp15 17 exit=0 load=42.15->40.88 loops=4 | 1 passed | September 2025 0 calls
+dp15 18 exit=0 load=40.88->41.34 loops=4 | 1 passed | August 2025 0 calls;September 2025 0 calls
+dp15 19 exit=0 load=41.34->41.61 loops=4 | 1 passed | September 2025 0 calls
+
+## 3. Changes that the rows must fail, each alone, three runs, restored after
+m64: a wheel keeps the month that the button named. The months end in September.
+m15: the picker itself sends the months back to August by scrollTo() when the wheel shows September. The try isn't repeated.
+m64 0: ltr 98ms;rtl 82ms;ltr 100ms |  Tests 3 failed | 96 skipped (99)
+m64 1: ltr 102ms;rtl 183ms;ltr 100ms |  Tests 3 failed | 96 skipped (99)
+m64 2: ltr 132ms;rtl 135ms;ltr 115ms |  Tests 3 failed | 96 skipped (99)
+m15 0: August 2025 1 calls |  Tests 1 failed | 51 skipped (52)
+m15 1: August 2025 1 calls |  Tests 1 failed | 51 skipped (52)
+m15 2: August 2025 1 calls |  Tests 1 failed | 51 skipped (52)

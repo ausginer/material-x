@@ -1,0 +1,15 @@
+import { it } from 'vitest';
+import { userEvent, page } from 'vitest/browser';
+import { nextFrame, clickCentre, settleAnimations, whenFontsReady } from '../browser.ts';
+import { openPicker, nativeButton, nativeInput } from './modal-date-picker.fixtures.ts';
+const px = async (p: any) => { const t0 = performance.now(); const f = document.querySelector('[data-testid=frame]')!; const s: any = await page.screenshot({ element: f, base64: true, save: false } as any); const b = typeof s === 'string' ? s : s.base64; const t1 = performance.now(); const i = new Image(); i.src = 'data:image/png;base64,' + b; await i.decode(); const c = document.createElement('canvas'); c.width = i.width; c.height = i.height; const g = c.getContext('2d')!; g.drawImage(i, 0, 0); const r = nativeButton(p, '.confirm').getBoundingClientRect(); return [[...g.getImageData(Math.round(r.left + 8), Math.round(r.top + 20), 1, 1).data].slice(0, 3).join('/'), Math.round(t0), Math.round(t1)]; };
+it('reads', async ({ task }) => { const out: unknown[] = []; const fr = document.createElement('div'); fr.dataset['testid'] = 'frame'; fr.style.cssText = 'position:fixed;inset:0;background:white'; document.body.append(fr);
+ for (let k = 0; k < 4; k += 1) {
+  const p = await openPicker({ attributes: { value: '2025-08-13', min: '2025-08-05', max: '2025-08-27', mode: 'input' } }); await settleAnimations(p.host);
+  const plain = await px(p); await userEvent.fill(nativeInput(p), '08/31/2025');
+  let t = 0; nativeButton(p, '.confirm').addEventListener('pointerup', () => { t = performance.now(); }, { once: true });
+  await userEvent.hover(nativeButton(p, '.confirm')); await settleAnimations(p.host); const hov = await px(p);
+  await clickCentre(nativeButton(p, '.confirm')); await settleAnimations(p.host); await whenFontsReady(); await nextFrame(); const a = await px(p);
+  await new Promise((r) => setTimeout(r, 1000)); await settleAnimations(p.host); const c = await px(p);
+  out.push(['plain', plain[0], 'hovered', hov[0], 'pressed, as the row', a[0], (a[1] as number) - t, (a[2] as number) - t, 'a second later', c[0]]); await userEvent.unhover(nativeButton(p, '.confirm')); p.host.remove(); p.opener.remove(); }
+ (task.meta as any).probe = out.map((l) => JSON.stringify(l)).join('\n'); }, 60000);

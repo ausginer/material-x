@@ -1,0 +1,88 @@
+What a user is left with after a page hides the picker, reads the layout and shows it again in one task, 2026-12-28, over 5b105b163 of material-x/date-pickers-1.
+Probe: ../probes/repair-5/limits.browser.test.ts.txt. Three tries for each case, from August 2025 at rest with 17 August selected. Equal tries are written once.
+A try reads, 1.2s after the act: the month that the header names, its distance from its place in pixels, the headline, and the selected day if it is in view; then the month after a press on _next_, the value after OK, and the events read one frame after it. The event "close" comes later than that frame in some tries.
+"present" is the code of 5b105b163. "hold" is that code with ../probes/repair-5/hold.patch.txt: the month that is shown at rest holds until a wheel across or a finger.
+
+## present webkit
+hidden host | ltr: [["July 2025",0,"headline Sun, Aug 17","selected in view "],"next: August 2025","OK: 2025-08-17",""] // [["July 2025",0,"headline Sun, Aug 17","selected in view "],"next: August 2025","OK: 2025-08-17","close"]
+hidden host | rtl: [["July 2025",0,"headline Sun, Aug 17","selected in view "],"next: August 2025","OK: 2025-08-17","close"]
+hidden body | ltr: [["July 2025",0,"headline Sun, Aug 17","selected in view "],"next: August 2025","OK: 2025-08-17","close"]
+hidden body | rtl: [["July 2025",0,"headline Sun, Aug 17","selected in view "],"next: August 2025","OK: 2025-08-17","close"]
+hidden host, twice | ltr: [["June 2025",0,"headline Sun, Aug 17","selected in view "],"next: July 2025","OK: 2025-08-17","close"]
+hidden host, twice | rtl: [["June 2025",0,"headline Sun, Aug 17","selected in view "],"next: July 2025","OK: 2025-08-17","close"] // [["June 2025",0,"headline Sun, Aug 17","selected in view "],"next: July 2025","OK: 2025-08-17",""]
+hidden host after a wheel to the next month | ltr: [["August 2025",0,"headline Sun, Aug 17","selected in view Sunday, August 17, 2025"],"next: September 2025","OK: 2025-08-17","close"]
+hidden host after a wheel to the next month | rtl: [["August 2025",0,"headline Sun, Aug 17","selected in view Sunday, August 17, 2025"],"next: September 2025","OK: 2025-08-17",""]
+hidden host, the snapping off | ltr: [["January 1900",0,"headline Sun, Aug 17","selected in view "],"next: February 1900","OK: 2025-08-17",""] // [["January 1900",0,"headline Sun, Aug 17","selected in view "],"next: February 1900","OK: 2025-08-17","close"]
+hidden host, the snapping off | rtl: [["January 1900",0,"headline Sun, Aug 17","selected in view "],"next: February 1900","OK: 2025-08-17",""]
+a scroll by a month without a wheel or a finger | ltr: [["September 2025",0,"headline Sun, Aug 17","selected in view "],"next: October 2025","OK: 2025-08-17","close"] // [["September 2025",0,"headline Sun, Aug 17","selected in view "],"next: October 2025","OK: 2025-08-17",""]
+a scroll by a month without a wheel or a finger | rtl: [["September 2025",0,"headline Sun, Aug 17","selected in view "],"next: October 2025","OK: 2025-08-17",""]
+
+## present chromium
+hidden host | ltr: [["August 2025",0,"headline Sun, Aug 17","selected in view Sunday, August 17, 2025"],"next: September 2025","OK: 2025-08-17","close"]
+hidden host | rtl: [["August 2025",0,"headline Sun, Aug 17","selected in view Sunday, August 17, 2025"],"next: September 2025","OK: 2025-08-17","close"]
+hidden body | ltr: [["August 2025",0,"headline Sun, Aug 17","selected in view Sunday, August 17, 2025"],"next: September 2025","OK: 2025-08-17","close"]
+hidden body | rtl: [["August 2025",0,"headline Sun, Aug 17","selected in view Sunday, August 17, 2025"],"next: September 2025","OK: 2025-08-17","close"]
+hidden host, twice | ltr: [["August 2025",0,"headline Sun, Aug 17","selected in view Sunday, August 17, 2025"],"next: September 2025","OK: 2025-08-17","close"]
+hidden host, twice | rtl: [["August 2025",0,"headline Sun, Aug 17","selected in view Sunday, August 17, 2025"],"next: September 2025","OK: 2025-08-17","close"]
+hidden host after a wheel to the next month | ltr: [["September 2025",0,"headline Sun, Aug 17","selected in view "],"next: October 2025","OK: 2025-08-17","close"]
+hidden host after a wheel to the next month | rtl: [["September 2025",0,"headline Sun, Aug 17","selected in view "],"next: October 2025","OK: 2025-08-17","close"]
+hidden host, the snapping off | ltr: [["August 2025",0,"headline Sun, Aug 17","selected in view Sunday, August 17, 2025"],"next: September 2025","OK: 2025-08-17","close"]
+hidden host, the snapping off | rtl: [["August 2025",0,"headline Sun, Aug 17","selected in view Sunday, August 17, 2025"],"next: September 2025","OK: 2025-08-17","close"]
+a scroll by a month without a wheel or a finger | ltr: [["September 2025",0,"headline Sun, Aug 17","selected in view "],"next: October 2025","OK: 2025-08-17","close"]
+a scroll by a month without a wheel or a finger | rtl: [["September 2025",0,"headline Sun, Aug 17","selected in view "],"next: October 2025","OK: 2025-08-17","close"]
+
+## present firefox
+hidden host | ltr: [["August 2025",0,"headline Sun, Aug 17","selected in view Sunday, August 17, 2025"],"next: September 2025","OK: 2025-08-17",""]
+hidden host | rtl: [["August 2025",0,"headline Sun, Aug 17","selected in view Sunday, August 17, 2025"],"next: September 2025","OK: 2025-08-17",""]
+hidden body | ltr: [["August 2025",0,"headline Sun, Aug 17","selected in view Sunday, August 17, 2025"],"next: September 2025","OK: 2025-08-17",""]
+hidden body | rtl: [["August 2025",0,"headline Sun, Aug 17","selected in view Sunday, August 17, 2025"],"next: September 2025","OK: 2025-08-17",""]
+hidden host, twice | ltr: [["August 2025",0,"headline Sun, Aug 17","selected in view Sunday, August 17, 2025"],"next: September 2025","OK: 2025-08-17",""]
+hidden host, twice | rtl: [["August 2025",0,"headline Sun, Aug 17","selected in view Sunday, August 17, 2025"],"next: September 2025","OK: 2025-08-17",""]
+hidden host after a wheel to the next month | ltr: [["September 2025",0,"headline Sun, Aug 17","selected in view "],"next: October 2025","OK: 2025-08-17",""]
+hidden host after a wheel to the next month | rtl: [["September 2025",0,"headline Sun, Aug 17","selected in view "],"next: October 2025","OK: 2025-08-17",""]
+hidden host, the snapping off | ltr: [["August 2025",0,"headline Sun, Aug 17","selected in view Sunday, August 17, 2025"],"next: September 2025","OK: 2025-08-17",""]
+hidden host, the snapping off | rtl: [["August 2025",0,"headline Sun, Aug 17","selected in view Sunday, August 17, 2025"],"next: September 2025","OK: 2025-08-17",""]
+a scroll by a month without a wheel or a finger | ltr: [["September 2025",0,"headline Sun, Aug 17","selected in view "],"next: October 2025","OK: 2025-08-17",""]
+a scroll by a month without a wheel or a finger | rtl: [["September 2025",0,"headline Sun, Aug 17","selected in view "],"next: October 2025","OK: 2025-08-17",""]
+
+## hold webkit
+hidden host | ltr: [["August 2025",0,"headline Sun, Aug 17","selected in view Sunday, August 17, 2025"],"next: September 2025","OK: 2025-08-17","close"] // [["August 2025",0,"headline Sun, Aug 17","selected in view Sunday, August 17, 2025"],"next: September 2025","OK: 2025-08-17",""]
+hidden host | rtl: [["August 2025",0,"headline Sun, Aug 17","selected in view Sunday, August 17, 2025"],"next: September 2025","OK: 2025-08-17",""]
+hidden body | ltr: [["August 2025",0,"headline Sun, Aug 17","selected in view Sunday, August 17, 2025"],"next: September 2025","OK: 2025-08-17","close"]
+hidden body | rtl: [["August 2025",0,"headline Sun, Aug 17","selected in view Sunday, August 17, 2025"],"next: September 2025","OK: 2025-08-17","close"]
+hidden host, twice | ltr: [["August 2025",0,"headline Sun, Aug 17","selected in view Sunday, August 17, 2025"],"next: September 2025","OK: 2025-08-17","close"]
+hidden host, twice | rtl: [["August 2025",0,"headline Sun, Aug 17","selected in view Sunday, August 17, 2025"],"next: September 2025","OK: 2025-08-17",""] // [["August 2025",0,"headline Sun, Aug 17","selected in view Sunday, August 17, 2025"],"next: September 2025","OK: 2025-08-17","close"]
+hidden host after a wheel to the next month | ltr: [["September 2025",0,"headline Sun, Aug 17","selected in view "],"next: October 2025","OK: 2025-08-17","close"] // [["September 2025",0,"headline Sun, Aug 17","selected in view "],"next: October 2025","OK: 2025-08-17",""]
+hidden host after a wheel to the next month | rtl: [["September 2025",0,"headline Sun, Aug 17","selected in view "],"next: October 2025","OK: 2025-08-17",""] // [["September 2025",0,"headline Sun, Aug 17","selected in view "],"next: October 2025","OK: 2025-08-17","close"]
+hidden host, the snapping off | ltr: [["August 2025",0,"headline Sun, Aug 17","selected in view Sunday, August 17, 2025"],"next: September 2025","OK: 2025-08-17","close"] // [["August 2025",0,"headline Sun, Aug 17","selected in view Sunday, August 17, 2025"],"next: September 2025","OK: 2025-08-17",""]
+hidden host, the snapping off | rtl: [["August 2025",0,"headline Sun, Aug 17","selected in view Sunday, August 17, 2025"],"next: September 2025","OK: 2025-08-17",""]
+a scroll by a month without a wheel or a finger | ltr: [["August 2025",0,"headline Sun, Aug 17","selected in view Sunday, August 17, 2025"],"next: September 2025","OK: 2025-08-17",""] // [["August 2025",0,"headline Sun, Aug 17","selected in view Sunday, August 17, 2025"],"next: September 2025","OK: 2025-08-17","close"]
+a scroll by a month without a wheel or a finger | rtl: [["August 2025",0,"headline Sun, Aug 17","selected in view Sunday, August 17, 2025"],"next: September 2025","OK: 2025-08-17","close"] // [["August 2025",0,"headline Sun, Aug 17","selected in view Sunday, August 17, 2025"],"next: September 2025","OK: 2025-08-17",""]
+
+## hold chromium
+hidden host | ltr: [["August 2025",0,"headline Sun, Aug 17","selected in view Sunday, August 17, 2025"],"next: September 2025","OK: 2025-08-17","close"]
+hidden host | rtl: [["August 2025",0,"headline Sun, Aug 17","selected in view Sunday, August 17, 2025"],"next: September 2025","OK: 2025-08-17","close"]
+hidden body | ltr: [["August 2025",0,"headline Sun, Aug 17","selected in view Sunday, August 17, 2025"],"next: September 2025","OK: 2025-08-17","close"]
+hidden body | rtl: [["August 2025",0,"headline Sun, Aug 17","selected in view Sunday, August 17, 2025"],"next: September 2025","OK: 2025-08-17","close"]
+hidden host, twice | ltr: [["August 2025",0,"headline Sun, Aug 17","selected in view Sunday, August 17, 2025"],"next: September 2025","OK: 2025-08-17","close"]
+hidden host, twice | rtl: [["August 2025",0,"headline Sun, Aug 17","selected in view Sunday, August 17, 2025"],"next: September 2025","OK: 2025-08-17","close"]
+hidden host after a wheel to the next month | ltr: [["September 2025",0,"headline Sun, Aug 17","selected in view "],"next: October 2025","OK: 2025-08-17","close"]
+hidden host after a wheel to the next month | rtl: [["September 2025",0,"headline Sun, Aug 17","selected in view "],"next: October 2025","OK: 2025-08-17","close"]
+hidden host, the snapping off | ltr: [["August 2025",0,"headline Sun, Aug 17","selected in view Sunday, August 17, 2025"],"next: September 2025","OK: 2025-08-17","close"]
+hidden host, the snapping off | rtl: [["August 2025",0,"headline Sun, Aug 17","selected in view Sunday, August 17, 2025"],"next: September 2025","OK: 2025-08-17","close"]
+a scroll by a month without a wheel or a finger | ltr: [["August 2025",0,"headline Sun, Aug 17","selected in view Sunday, August 17, 2025"],"next: September 2025","OK: 2025-08-17","close"]
+a scroll by a month without a wheel or a finger | rtl: [["August 2025",0,"headline Sun, Aug 17","selected in view Sunday, August 17, 2025"],"next: September 2025","OK: 2025-08-17","close"]
+
+## hold firefox
+hidden host | ltr: [["August 2025",0,"headline Sun, Aug 17","selected in view Sunday, August 17, 2025"],"next: September 2025","OK: 2025-08-17",""]
+hidden host | rtl: [["August 2025",0,"headline Sun, Aug 17","selected in view Sunday, August 17, 2025"],"next: September 2025","OK: 2025-08-17",""]
+hidden body | ltr: [["August 2025",0,"headline Sun, Aug 17","selected in view Sunday, August 17, 2025"],"next: September 2025","OK: 2025-08-17",""]
+hidden body | rtl: [["August 2025",0,"headline Sun, Aug 17","selected in view Sunday, August 17, 2025"],"next: September 2025","OK: 2025-08-17",""]
+hidden host, twice | ltr: [["August 2025",0,"headline Sun, Aug 17","selected in view Sunday, August 17, 2025"],"next: September 2025","OK: 2025-08-17",""]
+hidden host, twice | rtl: [["August 2025",0,"headline Sun, Aug 17","selected in view Sunday, August 17, 2025"],"next: September 2025","OK: 2025-08-17",""]
+hidden host after a wheel to the next month | ltr: [["September 2025",0,"headline Sun, Aug 17","selected in view "],"next: October 2025","OK: 2025-08-17",""]
+hidden host after a wheel to the next month | rtl: [["September 2025",0,"headline Sun, Aug 17","selected in view "],"next: October 2025","OK: 2025-08-17",""]
+hidden host, the snapping off | ltr: [["August 2025",0,"headline Sun, Aug 17","selected in view Sunday, August 17, 2025"],"next: September 2025","OK: 2025-08-17",""]
+hidden host, the snapping off | rtl: [["August 2025",0,"headline Sun, Aug 17","selected in view Sunday, August 17, 2025"],"next: September 2025","OK: 2025-08-17",""]
+a scroll by a month without a wheel or a finger | ltr: [["August 2025",-18,"headline Sun, Aug 17","selected in view Sunday, August 17, 2025"],"next: September 2025","OK: 2025-08-17",""] // [["August 2025",-17,"headline Sun, Aug 17","selected in view Sunday, August 17, 2025"],"next: September 2025","OK: 2025-08-17",""]
+a scroll by a month without a wheel or a finger | rtl: [["August 2025",16,"headline Sun, Aug 17","selected in view Sunday, August 17, 2025"],"next: September 2025","OK: 2025-08-17",""] // [["August 2025",13,"headline Sun, Aug 17","selected in view Sunday, August 17, 2025"],"next: September 2025","OK: 2025-08-17",""]

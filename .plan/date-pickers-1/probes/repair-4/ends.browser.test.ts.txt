@@ -1,0 +1,42 @@
+import { it } from 'vitest';
+import { commands, server, userEvent } from 'vitest/browser';
+import { nextFrame } from '../browser.ts';
+import { LOW, PHONE, monthName, nativeButton, openPicker, part, shownMonth } from './modal-date-picker.fixtures.ts';
+const wait = async (ms: number) => { await new Promise((r) => setTimeout(r, ms)); };
+const frames = async (n: number) => { for (let i = 0; i < n; i += 1) await nextFrame(); };
+const off = (p: any) => Math.round((shownMonth(p).getBoundingClientRect().left - part(p, '.months').getBoundingClientRect().left) * 10) / 10;
+const frame = () => window.frameElement as HTMLElement; const css0 = frame().style.cssText;
+const setSize = ([w, h]: readonly [number, number]) => { frame().style.width = w + 'px'; frame().style.height = h + 'px'; };
+const inView = (p: any) => { const s = part(p, '.months').getBoundingClientRect(); return [...part(p, '.months').querySelectorAll('.month')].filter((m) => { const b = m.getBoundingClientRect(); return b.width && b.right > s.left + 1 && b.left < s.right - 1; }).map((m) => m.ariaLabel).join('+') || 'none'; };
+type Act = (p: any, sg: number) => Promise<void>;
+const go = (name: string, want: string[], act: Act, reps = 2) => { for (const dir of ['ltr', 'rtl']) it(name + ' | ' + dir, async ({ task }) => { const ends: unknown[] = []; let bad = 0;
+  for (let r = 0; r < reps; r += 1) { const p = await openPicker({ attributes: { value: '2025-08-17', dir }, window: PHONE }); await frames(4);
+    await act(p, dir === 'rtl' ? -1 : 1);
+    const seen: string[] = []; let pos = NaN; let since = performance.now(); const t0 = since;
+    while (performance.now() - since < 900 && performance.now() - t0 < 9000) { await nextFrame(); const v = inView(p); if (seen.at(-1) !== v) seen.push(v); const s = part(p, '.months').scrollLeft; if (s !== pos) { pos = s; since = performance.now(); } }
+    const isBad = !want.includes(monthName(p)) || Math.abs(off(p)) >= 0.1 || inView(p) !== monthName(p) || part(p, '.months').classList.contains('free'); if (isBad) bad += 1;
+    const act2 = p.host.shadowRoot!.activeElement?.ariaLabel ?? 'none'; if (!isBad && /key/.test(name) && !String(act2).includes(monthName(p).split(' ')[0]!)) { bad += 1; } ends.push([act2, isBad ? 'BAD' : 'ok', monthName(p), off(p), part(p, '.months').classList.contains('free') ? 'free' : '', seen.length > 7 ? [...seen.slice(0, 4), '…', ...seen.slice(-2)] : seen]);
+    frame().style.cssText = css0; p.host.remove(); p.opener.remove(); }
+  (task.meta as any).probe = { bad, reps, ends }; }, 60000); };
+const next = (p: any) => nativeButton(p, '.next').click();
+const across = async (p: any, sg: number, q: number) => { await userEvent.wheel(part(p, '.months'), { delta: { x: sg * 360 * q } }); };
+const down = async (p: any, y = 60) => { await userEvent.wheel(part(p, '.months'), { delta: { y } }); };
+const at = (p: any, sg: number, q: number) => { const x = part(p, '.months').getBoundingClientRect(); return [sg < 0 ? x.left + 15 + q * x.width : x.right - 15 - q * x.width, x.top + 150] as [number, number]; };
+const swipe = async (p: any, sg: number, b: number, k: number) => { await commands.touch('touchStart', at(p, sg, 0)); for (let i = 1; i <= k; i += 1) { await commands.touch('touchMove', at(p, sg, (b * i) / k)); await nextFrame(); } await commands.touch('touchEnd'); };
+const [J, A, S, O, N] = ['July 2025', 'August 2025', 'September 2025', 'October 2025', 'November 2025'] as const;
+const STARTS: Array<[string, Act, string[]]> = [['wheel 0.8', async (p, sg) => across(p, sg, 0.8), [A, S]], ['wheel 0.4', async (p, sg) => across(p, sg, 0.4), [A, S]], ['next', async (p) => { next(p); }, [S]]];
+if (server.browser === 'chromium') STARTS.push(['finger 0.6', async (p, sg) => swipe(p, sg, 0.6, 8), [A, S]], ['fling 0.35', async (p, sg) => swipe(p, sg, 0.35, 2), [A, S, O]]);
+const NEXTS: Record<string, string[]> = { 'wheel 0.8': [S, O], 'wheel 0.4': [S, O], next: [O], 'finger 0.6': [S, O], 'fling 0.35': [S, O, N] };
+const YEAR = (names: string[]) => names.map((n) => n.replace('2025', '2026'));
+
+void LOW; void server; void J; void NEXTS; void YEAR; void S; void N; void O;
+const key = async (p: any) => { (shownMonth(p).querySelector('[tabindex="0"]') as HTMLElement).focus({ preventScroll: true }); await userEvent.keyboard('{Shift>}{PageDown}{/Shift}'); };
+for (const v of ['form']) for (const [n, start] of STARTS) { if (n === 'next' || n === 'wheel 0.8') continue;
+ for (const w of [1, 5]) {
+  go(v + ' ' + n + ' value ' + w, ['March 2027'], async (p, sg) => { (globalThis as any).VARIANT = v; await start(p, sg); await frames(w); p.host.value = '2027-03-05'; });
+  go(v + ' ' + n + ' key ' + w, ['August 2026', 'September 2026', 'October 2026'], async (p, sg) => { (globalThis as any).VARIANT = v; await start(p, sg); await frames(w); await key(p); });
+ } }
+for (const [n, start, ends] of STARTS) for (const w of [2, 5, 8]) { if (n === 'next') continue; go(n + ' down ' + w, ends, async (p, sg) => { await start(p, sg); await frames(w); await down(p); }, 6); }
+for (const [n, start] of STARTS) for (const w of [1, 5]) go(n + ' min ' + w, [A, S, O], async (p, sg) => { await start(p, sg); await frames(w); p.host.min = '2000-01-01'; });
+for (const w of [2, 4, 12]) for (const h of [50, 300]) go('hidden ' + h + ' after next ' + w, [S], async (p) => { (globalThis as any).VARIANT = 'none'; next(p); await frames(w); p.host.style.display = 'none'; await wait(h); p.host.style.display = ''; });
+go('hidden 300 after wheel 0.4', [A, S], async (p, sg) => { await across(p, sg, 0.4); await frames(3); p.host.style.display = 'none'; await wait(300); p.host.style.display = ''; });

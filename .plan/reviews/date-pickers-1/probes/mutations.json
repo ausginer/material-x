@@ -1,0 +1,692 @@
+[
+  {
+    "id": "DP-1",
+    "what": "press gives the drawn calendar",
+    "test": "tests/date-picker/modal-date-picker.browser.test.ts",
+    "filter": "DP-1\\)",
+    "edits": [
+      {
+        "file": "hooks/useMonthGrid.ts",
+        "from": "const firstDate = month\n        .withCalendar('iso8601')\n",
+        "to": "const firstDate = month\n"
+      }
+    ]
+  },
+  {
+    "id": "DP-3",
+    "what": "an invalid text throws",
+    "test": "tests/date-picker/modal-date-picker.browser.test.ts",
+    "filter": "DP-3",
+    "edits": [
+      {
+        "file": "ISODate.ts",
+        "from": "} catch {\n      return null;\n    }\n  },\n  to:",
+        "to": "} catch (error) {\n      throw error;\n    }\n  },\n  to:"
+      }
+    ]
+  },
+  {
+    "id": "DP-4",
+    "what": "module body reads Temporal",
+    "test": "tests/date-picker/modal-date-picker-no-temporal.browser.test.ts",
+    "filter": "DP-4",
+    "edits": [
+      {
+        "file": "CalendarState.ts",
+        "from": "export function isSameDate(",
+        "to": "export const NOW: unknown = Temporal.Now;\n\nexport function isSameDate("
+      }
+    ]
+  },
+  {
+    "id": "DP-5",
+    "what": "a press writes the value",
+    "test": "tests/date-picker/modal-date-picker.browser.test.ts",
+    "filter": "DP-5",
+    "edits": [
+      {
+        "file": "hooks/useDateDialog.ts",
+        "from": "const drawHeader = () => {",
+        "to": "const drawHeader = () => {\n    if (dialog.open && state.selected) { date.set(state.selected); }"
+      }
+    ]
+  },
+  {
+    "id": "DP-7a",
+    "what": "a press selects a disabled day",
+    "test": "tests/date-picker/modal-date-picker.browser.test.ts",
+    "filter": "DP-7",
+    "edits": [
+      {
+        "file": "hooks/useMonthGrid.ts",
+        "from": "if (date && isSelectable(host, date)) {",
+        "to": "if (date) {"
+      }
+    ]
+  },
+  {
+    "id": "DP-7b",
+    "what": "a key selects a disabled day",
+    "test": "tests/date-picker/modal-date-picker.browser.test.ts",
+    "filter": "DP-7",
+    "edits": [
+      {
+        "file": "hooks/useMonthGrid.ts",
+        "from": "} else if (isSelectable(host, date)) {",
+        "to": "} else {"
+      }
+    ]
+  },
+  {
+    "id": "DP-9a",
+    "what": "own lang alone",
+    "test": "tests/date-picker/modal-date-picker.browser.test.ts",
+    "filter": "DP-9",
+    "edits": [
+      {
+        "file": "getLanguage.ts",
+        "from": "element = element.parentElement ?? shadowHost;",
+        "to": "element = undefined; void shadowHost;"
+      }
+    ]
+  },
+  {
+    "id": "DP-9b",
+    "what": "no follow of own lang",
+    "test": "tests/date-picker/modal-date-picker.browser.test.ts",
+    "filter": "DP-9",
+    "edits": [
+      {
+        "file": "hooks/useDateDialog.ts",
+        "from": "    lang: update,\n",
+        "to": ""
+      }
+    ]
+  },
+  {
+    "id": "DP-10",
+    "what": "ISO month in the grid",
+    "test": "tests/date-picker/modal-date-picker.browser.test.ts",
+    "filter": "DP-10",
+    "edits": [
+      {
+        "file": "CalendarState.ts",
+        "from": "return date.withCalendar(calendar).with({ day: 1 });",
+        "to": "void calendar;\n  return date.withCalendar('iso8601').with({ day: 1 });"
+      }
+    ]
+  },
+  {
+    "id": "DP-11",
+    "what": "fixed first day",
+    "test": "tests/date-picker/modal-date-picker.browser.test.ts",
+    "filter": "DP-11",
+    "edits": [
+      {
+        "file": "getDateLocale.ts",
+        "from": "const { firstDay } = new Intl.Locale(locale).getWeekInfo();",
+        "to": "const firstDay: number = 1;"
+      }
+    ]
+  },
+  {
+    "id": "DP-12a",
+    "what": "one order",
+    "test": "tests/date-picker/modal-date-picker.browser.test.ts",
+    "filter": "DP-12",
+    "edits": [
+      {
+        "file": "getDateLocale.ts",
+        "from": "const order = parts.map(({ type }) => type).filter(isDatePart);",
+        "to": "const order: readonly DatePart[] = ['month', 'day', 'year'];"
+      }
+    ]
+  },
+  {
+    "id": "DP-12b",
+    "what": "ASCII digits alone",
+    "test": "tests/date-picker/modal-date-picker.browser.test.ts",
+    "filter": "DP-12",
+    "edits": [
+      {
+        "file": "getDateLocale.ts",
+        "from": "toASCIIDigits(text).trim()",
+        "to": "text.trim()"
+      }
+    ]
+  },
+  {
+    "id": "DP-14a",
+    "what": "target from the scroll position",
+    "test": "tests/date-picker/modal-date-picker-calendar.browser.test.ts",
+    "filter": "DP-14",
+    "edits": [
+      {
+        "file": "hooks/useScrollPool.ts",
+        "from": "return shown;\n    },",
+        "to": "return Math.round(getPosition());\n    },"
+      }
+    ]
+  },
+  {
+    "id": "DP-14b",
+    "what": "snapping stays on in a button scroll",
+    "test": "tests/date-picker/modal-date-picker-calendar.browser.test.ts",
+    "filter": "DP-14",
+    "edits": [
+      {
+        "file": "hooks/useScrollPool.ts",
+        "from": "scroller.classList.toggle('free', isSmooth);",
+        "to": ""
+      }
+    ]
+  },
+  {
+    "id": "DP-15a",
+    "what": "other months not inert",
+    "test": "tests/date-picker/modal-date-picker-calendar.browser.test.ts",
+    "filter": "DP-15",
+    "edits": [
+      {
+        "file": "hooks/useDateDialog.ts",
+        "from": "month.inert = index !== pool.shown;",
+        "to": "month.inert = false;"
+      }
+    ]
+  },
+  {
+    "id": "DP-15b",
+    "what": "a scroll leaves the tab stop",
+    "test": "tests/date-picker/modal-date-picker-calendar.browser.test.ts",
+    "filter": "DP-15",
+    "edits": [
+      {
+        "file": "hooks/useDateDialog.ts",
+        "from": "if (isScrolledAway) {",
+        "to": "if (isScrolledAway && index0) {"
+      },
+      {
+        "file": "hooks/useDateDialog.ts",
+        "from": "const isScrolledAway = ",
+        "to": "const index0 = false as boolean;\n      const isScrolledAway = "
+      }
+    ]
+  },
+  {
+    "id": "DP-16a",
+    "what": "keys ignore the direction",
+    "test": "tests/date-picker/modal-date-picker-calendar.browser.test.ts",
+    "filter": "DP-16",
+    "edits": [
+      {
+        "file": "hooks/useMonthGrid.ts",
+        "from": "const forward = host.matches(':dir(rtl)') ? -1 : 1;",
+        "to": "const forward = 1;"
+      }
+    ]
+  },
+  {
+    "id": "DP-16b",
+    "what": "PageDown is 30 days",
+    "test": "tests/date-picker/modal-date-picker-calendar.browser.test.ts",
+    "filter": "DP-16",
+    "edits": [
+      {
+        "file": "hooks/useMonthGrid.ts",
+        "from": "next = own.add(event.shiftKey ? { years: 1 } : { months: 1 });",
+        "to": "next = date.add({ days: 30 });"
+      }
+    ]
+  },
+  {
+    "id": "DP-17a",
+    "what": "no aria-current",
+    "test": "tests/date-picker/modal-date-picker-calendar.browser.test.ts",
+    "filter": "DP-17",
+    "edits": [
+      {
+        "file": "hooks/useMonthGrid.ts",
+        "from": "isSameDate(state.today, date) ? 'date' : null",
+        "to": "null"
+      }
+    ]
+  },
+  {
+    "id": "DP-17b",
+    "what": "no name of a day",
+    "test": "tests/date-picker/modal-date-picker-calendar.browser.test.ts",
+    "filter": "DP-17",
+    "edits": [
+      {
+        "file": "hooks/useMonthGrid.ts",
+        "from": "day.setAttribute('aria-label', state.locale.formatFullDate(date));",
+        "to": "day.setAttribute('aria-label', '');"
+      }
+    ]
+  },
+  {
+    "id": "DP-20",
+    "what": "cancel action closes without cancel",
+    "test": "tests/date-picker/modal-date-picker.browser.test.ts",
+    "filter": "DP-20",
+    "edits": [
+      {
+        "file": "hooks/useDateDialog.ts",
+        "from": "dialog.requestClose();",
+        "to": "dialog.close();"
+      }
+    ]
+  },
+  {
+    "id": "DP-21a",
+    "what": "a wrong date closes",
+    "test": "tests/date-picker/modal-date-picker.browser.test.ts",
+    "filter": "DP-21",
+    "edits": [
+      {
+        "file": "hooks/useDateDialog.ts",
+        "from": "input.fail();\n        return;",
+        "to": "input.fail();\n        dialog.close();\n        return;"
+      }
+    ]
+  },
+  {
+    "id": "DP-21b",
+    "what": "no focus of the wrong field",
+    "test": "tests/date-picker/modal-date-picker.browser.test.ts",
+    "filter": "DP-21",
+    "edits": [
+      {
+        "file": "hooks/useDateInput.ts",
+        "from": "drawError(true);\n      field.focus();",
+        "to": "drawError(true);"
+      }
+    ]
+  },
+  {
+    "id": "DP-22a",
+    "what": "the switch clears the selection",
+    "test": "tests/date-picker/modal-date-picker.browser.test.ts",
+    "filter": "DP-22",
+    "edits": [
+      {
+        "file": "hooks/useDateDialog.ts",
+        "from": "if (view === 'input') {\n      state.cursor =",
+        "to": "if (view === 'input') {\n      state.selected = null;\n      state.cursor ="
+      }
+    ]
+  },
+  {
+    "id": "DP-22b",
+    "what": "the opening keeps the last view",
+    "test": "tests/date-picker/modal-date-picker.browser.test.ts",
+    "filter": "DP-22",
+    "edits": [
+      {
+        "file": "hooks/useDateDialog.ts",
+        "from": "if (host.mode === 'input') {",
+        "to": "if (view === 'input') {"
+      }
+    ]
+  },
+  {
+    "id": "DP-25",
+    "what": "today read once",
+    "test": "tests/date-picker/modal-date-picker.browser.test.ts",
+    "filter": "DP-25",
+    "edits": [
+      {
+        "file": "CalendarState.ts",
+        "from": "const today = Temporal.Now.plainDateISO();",
+        "to": "const today = ((globalThis as any).today0 ??= Temporal.Now.plainDateISO()) as Temporal.PlainDate;"
+      }
+    ]
+  },
+  {
+    "id": "DP-31a",
+    "what": "one height of the days",
+    "test": "tests/date-picker/modal-date-picker.spec.browser.test.ts",
+    "filter": "DP-31",
+    "edits": [
+      {
+        "file": "styles/main.styles.css",
+        "from": "--_day-size: clamp(32px, (100dvh - 56px) / 7, 48px);",
+        "to": "--_day-size: 48px;"
+      }
+    ]
+  },
+  {
+    "id": "DP-31b",
+    "what": "the header always above",
+    "test": "tests/date-picker/modal-date-picker.spec.browser.test.ts",
+    "filter": "DP-31",
+    "edits": [
+      {
+        "file": "hooks/useLowLayout.ts",
+        "from": "dialog.classList.toggle('low', LOW_WINDOW.matches);",
+        "to": "dialog.classList.toggle('low', false);"
+      }
+    ]
+  },
+  {
+    "id": "DP-32",
+    "what": "mixed from currentColor",
+    "test": "tests/date-picker/modal-date-picker.spec.browser.test.ts",
+    "filter": "DP-32",
+    "edits": [
+      {
+        "file": "styles/month.styles.css",
+        "from": "color-mix(in srgb, var(--_day-color) 38%, transparent)",
+        "to": "color-mix(in srgb, currentColor 38%, transparent)"
+      }
+    ]
+  },
+  {
+    "id": "DP-35",
+    "what": "the input view in the middle",
+    "test": "tests/date-picker/modal-date-picker.spec.browser.test.ts",
+    "filter": "DP-35",
+    "edits": [
+      {
+        "file": "styles/main.styles.css",
+        "from": "margin-block-start: max(0px, (100dvh - var(--_dialog-size)) / 2);",
+        "to": ""
+      }
+    ]
+  },
+  {
+    "id": "DP-36a",
+    "what": "actions in one row",
+    "test": "tests/date-picker/modal-date-picker.spec.browser.test.ts",
+    "filter": "DP-36",
+    "edits": [
+      {
+        "file": "styles/main.styles.css",
+        "from": "flex-wrap: wrap-reverse;",
+        "to": ""
+      }
+    ]
+  },
+  {
+    "id": "DP-36b",
+    "what": "the cancel action above",
+    "test": "tests/date-picker/modal-date-picker.spec.browser.test.ts",
+    "filter": "DP-36",
+    "edits": [
+      {
+        "file": "styles/main.styles.css",
+        "from": "flex-wrap: wrap-reverse;",
+        "to": "flex-wrap: wrap;"
+      }
+    ]
+  },
+  {
+    "id": "DP-37",
+    "what": "a turn shows the selected month",
+    "test": "tests/date-picker/modal-date-picker.browser.test.ts",
+    "filter": "DP-37",
+    "edits": [
+      {
+        "file": "hooks/useDateDialog.ts",
+        "from": "const readWindow = useLowLayout(host, dialog);",
+        "to": "const readWindow = useLowLayout(host, dialog);\n  matchMedia('(min-width: 560px) and (height < 564px)').addEventListener('change', () => { if (dialog.open) { showDate(state.selected ?? state.cursor, 'instant'); drawToolbar(); } });"
+      }
+    ]
+  },
+  {
+    "id": "DP-38",
+    "what": "an equal write redraws",
+    "test": "tests/date-picker/modal-date-picker.browser.test.ts",
+    "filter": "DP-38",
+    "edits": [
+      {
+        "file": "hooks/useDateDialog.ts",
+        "from": "if (date.set(value)) {\n        replace();\n      }",
+        "to": "date.set(value);\n      replace();"
+      }
+    ]
+  },
+  {
+    "id": "DP-39",
+    "what": "a write is compared with the last write",
+    "test": "tests/date-picker/modal-date-picker.browser.test.ts",
+    "filter": "DP-39",
+    "edits": [
+      {
+        "file": "hooks/useDateDialog.ts",
+        "from": "setValue(value) {",
+        "to": "setValue(value) {\n      const key = String(value); const memo = host as unknown as { last0?: string };\n      if (memo.last0 === key) { return; }\n      memo.last0 = key;"
+      }
+    ]
+  },
+  {
+    "id": "DP-40",
+    "what": "a text is set as it is",
+    "test": "tests/date-picker/modal-date-picker.browser.test.ts",
+    "filter": "DP-40",
+    "edits": [
+      {
+        "file": "ISODate.ts",
+        "from": "return ISODate.from(value);\n  }\n\n  return value ?",
+        "to": "return value as never;\n  }\n\n  return value ?"
+      }
+    ]
+  },
+  {
+    "id": "DP-41",
+    "what": "keydown and key alone",
+    "test": "tests/date-picker/modal-date-picker.browser.test.ts",
+    "filter": "DP-41",
+    "edits": [
+      {
+        "file": "hooks/useDateInput.ts",
+        "from": "addEventListener('keypress'",
+        "to": "addEventListener('keydown'"
+      },
+      {
+        "file": "hooks/useDateInput.ts",
+        "from": "event.charCode === 13",
+        "to": "event.key === 'Enter'"
+      }
+    ]
+  },
+  {
+    "id": "DP-46a",
+    "what": "Enter keeps its default in the text field",
+    "test": "tests/date-picker/modal-date-picker.browser.test.ts",
+    "filter": "DP-46",
+    "edits": [
+      {
+        "file": "hooks/useDateInput.ts",
+        "from": "event.preventDefault();\n      confirm();",
+        "to": "confirm();"
+      }
+    ]
+  },
+  {
+    "id": "DP-46b",
+    "what": "Enter keeps its default on a day",
+    "test": "tests/date-picker/modal-date-picker.browser.test.ts",
+    "filter": "DP-46",
+    "edits": [
+      {
+        "file": "hooks/useMonthGrid.ts",
+        "from": "event.preventDefault();\n\n    if (next)",
+        "to": "if (event.key !== 'Enter') { event.preventDefault(); }\n\n    if (next)"
+      }
+    ]
+  },
+  {
+    "id": "DP-47",
+    "what": "no hint for the Enter key",
+    "test": "tests/date-picker/modal-date-picker.browser.test.ts",
+    "filter": "DP-47",
+    "edits": [
+      {
+        "file": "modal-date-picker.tpl.html",
+        "from": " enterkeyhint=\"done\"",
+        "to": ""
+      }
+    ]
+  },
+  {
+    "id": "DP-48a",
+    "what": "the closing ends at once",
+    "test": "tests/date-picker/modal-date-picker-motion.browser.test.ts",
+    "filter": "DP-48",
+    "edits": [
+      {
+        "file": "../core/utils/useDialogLayer.ts",
+        "from": "void closing.then(() => {",
+        "to": "void Promise.resolve().then(() => {"
+      }
+    ]
+  },
+  {
+    "id": "DP-48b",
+    "what": "a transition of display and overlay alone",
+    "test": "tests/date-picker/modal-date-picker-motion.browser.test.ts",
+    "filter": "DP-48",
+    "edits": [
+      {
+        "file": "../core/utils/useDialogLayer.ts",
+        "from": "void closing.then(() => {",
+        "to": "void Promise.resolve().then(() => {"
+      },
+      {
+        "file": "../core/styles/dialog-layer/dialog-layer.styles.css",
+        "from": ".layer {\n",
+        "to": ".layer {\n  transition: display var(--_exit-duration) allow-discrete, overlay var(--_exit-duration) allow-discrete;\n"
+      }
+    ]
+  },
+  {
+    "id": "DP-49",
+    "what": "no reaction to a disconnection",
+    "test": "tests/date-picker/modal-date-picker.browser.test.ts",
+    "filter": "DP-49",
+    "edits": [
+      {
+        "file": "../core/utils/useDialogLayer.ts",
+        "from": "dialog.close();\n        end();",
+        "to": ""
+      }
+    ]
+  },
+  {
+    "id": "DP-50a",
+    "what": "state drawn before the layer shows",
+    "test": "tests/date-picker/modal-date-picker.browser.test.ts",
+    "filter": "DP-50",
+    "edits": [
+      {
+        "file": "hooks/useDateDialog.ts",
+        "from": "openLayer(true);\n      state = createCalendarState(host, date.get());",
+        "to": "state = createCalendarState(host, date.get());\n      showView('calendar');\n      openLayer(true);"
+      }
+    ]
+  },
+  {
+    "id": "DP-50b",
+    "what": "another scrim color",
+    "test": "tests/date-picker/modal-date-picker.spec.browser.test.ts",
+    "filter": "DP-50",
+    "edits": [
+      {
+        "file": "../core/styles/dialog-layer/dialog-layer.styles.css",
+        "from": "var(--_scrim-color) calc",
+        "to": "black calc"
+      }
+    ]
+  },
+  {
+    "id": "DP-51",
+    "what": "an @media in the shadow tree",
+    "test": "tests/date-picker/modal-date-picker.spec.browser.test.ts",
+    "filter": "DP-51",
+    "edits": [
+      {
+        "file": "styles/main.styles.css",
+        "from": ".low {\n",
+        "to": "@media (min-width: 560px) and (height < 564px) { .host {\n"
+      },
+      {
+        "file": "styles/main.styles.css",
+        "from": "\n/* The scrim is transparent in forced colors",
+        "to": "\n}\n/* The scrim is transparent in forced colors"
+      }
+    ]
+  },
+  {
+    "id": "DP-56a",
+    "what": "no other calendar",
+    "test": "tests/date-picker/modal-date-picker.browser.test.ts",
+    "filter": "DP-56",
+    "edits": [
+      {
+        "file": "getDateLocale.ts",
+        "from": "return new Intl.Locale(tag, { calendar: 'islamic-tbla' }).toString();",
+        "to": "return tag;"
+      }
+    ]
+  },
+  {
+    "id": "DP-56b",
+    "what": "the grid alone has the other calendar",
+    "test": "tests/date-picker/modal-date-picker.browser.test.ts",
+    "filter": "DP-56",
+    "edits": [
+      {
+        "file": "getDateLocale.ts",
+        "from": "new Intl.DateTimeFormat(supported, options);",
+        "to": "new Intl.DateTimeFormat(language, options);"
+      },
+      {
+        "file": "getDateLocale.ts",
+        "from": "const { locale, calendar, numberingSystem } = field.resolvedOptions();",
+        "to": "const { locale, numberingSystem } = field.resolvedOptions();\n  const { calendar } = new Intl.DateTimeFormat(supported).resolvedOptions();"
+      }
+    ]
+  },
+  {
+    "id": "RM",
+    "what": "a smooth step under reduced motion",
+    "test": "tests/date-picker/modal-date-picker-calendar.browser.test.ts",
+    "filter": "reduced motion",
+    "edits": [
+      {
+        "file": "hooks/useScrollPool.ts",
+        "from": "!REDUCED_MOTION.matches &&",
+        "to": ""
+      }
+    ]
+  },
+  {
+    "id": "LIT",
+    "what": "the redline literals of the header, the month button, the gaps and the input view",
+    "test": "tests/date-picker/modal-date-picker.browser.test.ts tests/date-picker/modal-date-picker-calendar.browser.test.ts tests/date-picker/modal-date-picker.spec.browser.test.ts",
+    "filter": "mx-modal-date-picker",
+    "edits": [
+      {
+        "file": "styles/main.styles.css",
+        "from": "padding: 24px 24px 16px;",
+        "to": "padding: 10px 8px 4px;"
+      },
+      {
+        "file": "styles/main.styles.css",
+        "from": "block-size: 40px;\n  border-radius: 20px;",
+        "to": "block-size: 30px;\n  border-radius: 20px;"
+      },
+      {
+        "file": "styles/main.styles.css",
+        "from": "column-gap: 8px;\n  padding: 8px 12px 12px;",
+        "to": "column-gap: 2px;\n  padding: 8px 4px 12px;"
+      },
+      {
+        "file": "styles/main.styles.css",
+        "from": "padding-block-end: 12px;\n  padding-inline-start: 24px;",
+        "to": "padding-block-end: 4px;\n  padding-inline-start: 8px;"
+      }
+    ]
+  }
+]

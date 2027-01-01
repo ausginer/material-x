@@ -30,6 +30,7 @@ Project status: early-stage / pre-release.
 - `mx-filter-chip`
 - `mx-input-chip`
 - `mx-chip-set`
+- `mx-modal-date-picker`
 - `mx-dialog`
 - `mx-divider`
 - `mx-fab`

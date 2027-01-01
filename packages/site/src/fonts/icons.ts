@@ -20,8 +20,12 @@ type Node5 = DefaultTreeAdapterMap['node'];
  * hand.
  */
 const UNNAMED_ICONS = [
+  'arrow_drop_down',
+  'calendar_today',
   'check_indeterminate_small',
   'check_small',
+  'chevron_left',
+  'chevron_right',
   'close',
   'keyboard_arrow_down',
   'radio_button_checked',

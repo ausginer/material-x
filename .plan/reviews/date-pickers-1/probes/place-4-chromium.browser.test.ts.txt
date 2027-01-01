@@ -1,0 +1,39 @@
+import { it } from 'vitest';
+import { nextFrame } from '../browser.ts';
+import { frames, LOW, monthName, offsetOfMonth, createPicker, open, part, nativeButton, selectedDays, PHONE } from './modal-date-picker.fixtures.ts';
+// What a page does to an element around an open picker, or to its direction, zoom or place in the document, without a scroll of the user's. 'rest': 500ms after the opening; 'next': during the scroll of next; 'value': one frame after the page wrote a date of March 2027.
+const wait=(t:number)=>new Promise((r)=>{setTimeout(r,t)});
+const resize=([w,h]:readonly [number,number])=>{Object.assign((window.frameElement as HTMLElement).style,{width:w+'px',height:h+'px'});};
+type P=Awaited<ReturnType<typeof createPicker>>;
+const ways:Record<string,(p:P,w:HTMLElement,dir:string)=>unknown>={
+ 'control':()=>{},
+ 'wrapper block to grid':(_,w)=>{w.style.display='grid';},
+ 'wrapper block to contents':(_,w)=>{w.style.display='contents';},
+ 'wrapper block to flex and back, frames between':async(_,w)=>{w.style.display='flex';await frames(2);w.style.display='';},
+ 'host contents to block':(p)=>{p.host.style.display='block';},
+ 'turn, a media query makes the wrapper a grid':()=>{resize(LOW);},
+ 'turn alone':(_,w)=>{w.className='';resize(LOW);},
+ 'wrapper position fixed':(_,w)=>{w.style.position='fixed';},
+ 'wrapper visibility hidden 300ms':async(_,w)=>{w.style.visibility='hidden';await wait(300);w.style.visibility='';},
+ 'wrapper content-visibility hidden 300ms':async(_,w)=>{w.style.contentVisibility='hidden';await wait(300);w.style.contentVisibility='';},
+ 'wrapper zoom 1.25':(_,w)=>{w.style.zoom='1.25';},
+ 'moveBefore':(p,w)=>{const o=document.createElement('div');w.append(o);if(!('moveBefore' in o))return 'none';(o as any).moveBefore(p.host,null);return p.dialog.open?'':'closed';},
+ 'wrapper dir turned':(_,w,dir)=>{w.dir=dir==='rtl'?'ltr':'rtl';},
+ 'host dir turned':(p,_,dir)=>{p.host.dir=dir==='rtl'?'ltr':'rtl';},
+};
+for (const [name,act] of Object.entries(ways)) for (const dir of ['ltr','rtl']) for (const start of ['rest','next','value']) it(name+' | '+dir+' | '+start, async({task})=>{
+ const ends:unknown[]=[]; let bad=0;
+ for(let i=0;i<3;i+=1){
+  const style=document.createElement('style'); style.textContent='@media (orientation: landscape){.turns{display:grid}}'; document.head.append(style);
+  const w=document.createElement('div'); w.className='turns'; w.dir=dir; document.body.append(w);
+  const p=await createPicker({attributes:{value:'2025-08-17'},parent:w,window:[871,780]}); const css=(window.frameElement as HTMLElement).style.cssText;
+  if(!name.startsWith('turn'))w.className='';
+  resize(PHONE); await nextFrame(); await open(p); await wait(500);
+  if(start==='next'){nativeButton(p,'.next').click();await frames(3);} if(start==='value'){p.host.value='2027-03-05' as any;await nextFrame();}
+  const s=part(p,'.months'); const said=await act(p,w,dir); await wait(1500);
+  const want={rest:'August 2025',next:'September 2025',value:'March 2027'}[start]!; const ok=monthName(p)===want&&Math.abs(offsetOfMonth(p))<1;
+  if(!ok)bad+=1; ends.push([ok?'ok':'BAD',monthName(p),Math.round(offsetOfMonth(p)*10)/10,said??'',s.classList.contains('free')?'free':'',selectedDays(p).join()]);
+  (window.frameElement as HTMLElement).style.cssText=css; w.remove(); p.opener.remove(); style.remove();
+ }
+ (task.meta as any).probe={bad,ends};
+},60000);

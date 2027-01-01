@@ -1,0 +1,20 @@
+import { it } from 'vitest';
+import { nextFrame } from '../browser.ts';
+import { frames, monthName, offsetOfMonth, openPicker, part, nativeButton } from './modal-date-picker.fixtures.ts';
+const wait=(t:number)=>new Promise((r)=>{setTimeout(r,t)});
+const task=()=>new Promise((r)=>{const c=new MessageChannel(); c.port1.onmessage=r; c.port2.postMessage(0);});
+// How the page hides and shows the picker: 'plain' without a read of the layout between, 'read' with one, 'task' with one and in two tasks of a frame, 'frames' two frames apart.
+for (const dir of ['ltr','rtl']) for (const way of ['plain','read','task','frames']) for (const start of ['rest','next']) it(dir+' '+way+' '+start, async ({task:t}) => {
+ const ends:unknown[]=[];
+ for(let i=0;i<4;i+=1){
+ const p = await openPicker({attributes:{value:'2025-08-17',dir}}); await wait(500);
+ if(start==='next'){nativeButton(p,'.next').click(); await frames(3);}
+ const s=part(p,'.months'); const before=Math.abs(s.scrollLeft)/360; const ev:number[]=[]; s.addEventListener('scroll',()=>{ev.push(Math.round(Math.abs(s.scrollLeft)/3.6)/100);});
+ await nextFrame();
+ p.host.style.display='none'; if(way!=='plain') void s.clientHeight; if(way==='task') await task(); if(way==='frames') await frames(2); p.host.style.display=''; if(way!=='plain') void s.clientHeight;
+ const back=Math.abs(s.scrollLeft)/360; await wait(1200);
+ const want=start==='next'?'September 2025':'August 2025';
+ ends.push([monthName(p)===want&&Math.abs(offsetOfMonth(p))<1?'ok':'BAD',monthName(p),Math.round(offsetOfMonth(p)),'before '+before.toFixed(2),'back at '+back.toFixed(2),'scroll events at '+[...new Set(ev)].slice(0,4).join(' ')]);
+ p.host.remove(); p.opener.remove(); }
+ (t.meta as any).probe={ends};
+});

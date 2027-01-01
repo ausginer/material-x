@@ -1,0 +1,14 @@
+import { it } from 'vitest';
+import { frames, monthName, monthsInView, offsetOfMonth, openPicker, part, startNext, turnAcross, wait } from './modal-date-picker.fixtures.ts';
+for (const dir of ['ltr', 'rtl']) for (let n = 0; n < 20; n += 1) it('a wheel back during next | ' + dir + ' | ' + n, async ({ task }) => {
+  const picker = await openPicker({ attributes: { value: '2025-08-17', dir } }); const scroller = part(picker, '.months'); const log: unknown[] = []; const t0 = performance.now(); let last = NaN; let heard = NaN;
+  const at = () => Math.round(performance.now() - t0);
+  const own = scroller.scrollTo.bind(scroller); (scroller as any).scrollTo = (o: any) => { log.push([at(), 'scrollTo ' + Math.round(o.left) + ' ' + o.behavior]); own(o); };
+  scroller.addEventListener('scroll', () => { last = performance.now(); }, { capture: true });
+  scroller.addEventListener('wheel', (e) => { heard = performance.now() - last; log.push([at(), 'wheel ' + Math.round(e.deltaX), Math.round(scroller.scrollLeft)]); }, { capture: true, passive: true });
+  for (const type of ['scroll', 'scrollend']) scroller.addEventListener(type, () => { log.push([at(), type, Math.round(scroller.scrollLeft), monthName(picker)]); });
+  const seen = new Set<unknown>(); await startNext(picker); log.push([at(), 'wheel is sent']); await turnAcross(picker, dir, -0.9);
+  const start = performance.now(); while (performance.now() - start < 2500) { await frames(1); for (const m of monthsInView(picker)) seen.add(m); } await wait(0);
+  const isGood = ['July 2025', 'August 2025'].includes(monthName(picker)) && Math.abs(offsetOfMonth(picker)) < 1 && [...seen].every((m) => ['July 2025', 'August 2025', 'September 2025'].includes(m as string));
+  (task.meta as any).probe = { bad: isGood ? 0 : 1, month: monthName(picker), off: offsetOfMonth(picker), heard: Math.round(heard), log: isGood ? log.length : log.slice(0, 60) };
+}, 60000);

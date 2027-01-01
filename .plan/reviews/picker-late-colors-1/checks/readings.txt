@@ -1,0 +1,505 @@
+# The review of #1360 at 0f7275768, read on 2027-01-01 with probes/rows.config.mts.txt and a build of the site that
+# this review made from that commit. Each heading has the engine, the label, the cases, the delay in ms, the name
+# filter, the machine's `anon` in MB, its load average and the time at the start. "base" is picker.node.test.ts at
+# 3761ac9fd. The number before a line says how often it was printed. The times of passed rows are given for the runs
+# with a filter. The rows' names are shortened: POPOVER AND COLORS, BEFORE THE UPGRADE, the four ALONE and the two HM9
+# are the eight polling rows of #1345, OTHER TAB the two rows with another tab, LINE AND GAP the four rows of #1261.
+# TEN is the filter for those fourteen rows, which also takes the two rows of #1261 that read the boxes, BOXES.
+# "chromium stuckentry-coral" expected Coral's entry, and the later runs expect Violet's. A first run of "stuckcolors"
+# in Chromium expected Coral's colors, which the page has before the press in two of the rows, so it shows nothing for
+# them, and it isn't here.
+
+## chromium plain [cases: none; late: 0; filter: none] anon 8074 load 71.15 at 01:05:06
+     1 Tests  93 passed (93)
+     1 exit 0
+
+## chromium new-1500 [cases: late; late: 1500; filter: none] anon 10612 load 37.01 at 01:15:50
+    72 case late: 1500 ms, schemes.json
+     1 Tests  93 passed (93)
+     1 exit 0
+
+## chromium new-10000 [cases: late; late: 10000; filter: TEN] anon 8677 load 24.15 at 01:22:02
+    23 case late: 10000 ms, schemes.json
+     1 Tests  16 passed | 77 skipped (93)
+     1 exit 0
+       ✓ 1413 > POPOVER AND COLORS 11895ms
+       ✓ 1688 > BEFORE THE UPGRADE 11751ms
+       ✓ 1809 > ALONE after a step back when another seed 33821ms
+       ✓ 1809 > ALONE after a step back when the starting seed 34241ms
+       ✓ 1809 > ALONE after a reload when another seed 34227ms
+       ✓ 1809 > ALONE after a reload when the starting seed 35011ms
+       ✓ 1959 > OTHER TAB, a stored theme 12290ms
+       ✓ 1959 > OTHER TAB, no stored theme 12594ms
+       ✓ 2025 > HM9, seed 12433ms
+       ✓ 2025 > HM9, variant 12461ms
+       ✓ 2393 > LINE AND GAP, Home's bar, light 31296ms
+       ✓ 2393 > LINE AND GAP, the popover, light 34268ms
+       ✓ 2393 > LINE AND GAP, Home's bar, dark 31215ms
+       ✓ 2393 > LINE AND GAP, the popover, dark 37390ms
+       ✓ 2481 > BOXES, Home's bar 1476ms
+       ✓ 2481 > BOXES, the popover 12861ms
+
+## chromium alone-all-10000 [cases: late,all; late: 10000; filter: alone after] anon 13647 load 42.77 at 01:28:06
+    12 case late: 10000 ms, _astro/picker.rV5ZpbsD.js
+    12 case late: 10000 ms, schemes.json
+     1 Tests  4 passed | 89 skipped (93)
+     1 exit 0
+       ✓ 1809 > ALONE after a step back when another seed 38874ms
+       ✓ 1809 > ALONE after a step back when the starting seed 36336ms
+       ✓ 1809 > ALONE after a reload when another seed 36880ms
+       ✓ 1809 > ALONE after a reload when the starting seed 35777ms
+
+## chromium base-1500 [cases: late,base; late: 1500; filter: TEN] anon 10212 load 31.37 at 01:30:42
+    15 case late: 1500 ms, schemes.json
+     3 → expected { Object (primary, surface-tint, ...) } to deeply equal { Object (primary, surface-tint, ...) }
+     4 → expected null to be '{"version":"2c2a76a6d0ae","seed":"blu…' // Object.is equality
+     1 → expected { Object (primary, surface-tint, ...) } to deeply equal { primary: 'rgb(138, 220, 0)', …(48) }
+     1 Tests  8 failed | 8 passed | 77 skipped (93)
+     1 exit 1
+       × 1403 > POPOVER AND COLORS 3199ms
+       × 1678 > BEFORE THE UPGRADE 2701ms
+       × 1799 > ALONE after a step back when another seed 2408ms
+       × 1799 > ALONE after a step back when the starting seed 3248ms
+       × 1799 > ALONE after a reload when another seed 2646ms
+       × 1799 > ALONE after a reload when the starting seed 2633ms
+       ✓ 1951 > OTHER TAB, a stored theme 5308ms
+       ✓ 1951 > OTHER TAB, no stored theme 4840ms
+       × 2019 > HM9, seed 3619ms
+       × 2019 > HM9, variant 3668ms
+       ✓ 2387 > LINE AND GAP, Home's bar, light 14973ms
+       ✓ 2387 > LINE AND GAP, the popover, light 15168ms
+       ✓ 2387 > LINE AND GAP, Home's bar, dark 11525ms
+       ✓ 2387 > LINE AND GAP, the popover, dark 13082ms
+       ✓ 2467 > BOXES, Home's bar 766ms
+       ✓ 2467 > BOXES, the popover 2642ms
+
+## chromium nowait-10000 [cases: late,nowait; late: 10000; filter: #1261: the line and the gap] anon 8383 load 29.90 at 01:32:19
+     5 case late: 10000 ms, schemes.json
+     2 → expected [ …(21) ] to deeply equal []
+     1 Tests  2 failed | 4 passed | 87 skipped (93)
+     1 exit 1
+       × 2393 > LINE AND GAP, Home's bar, light 8773ms
+       ✓ 2393 > LINE AND GAP, the popover, light 19875ms
+       × 2393 > LINE AND GAP, Home's bar, dark 7897ms
+       ✓ 2393 > LINE AND GAP, the popover, dark 24438ms
+       ✓ 2477 > BOXES, Home's bar 1329ms
+       ✓ 2477 > BOXES, the popover 11507ms
+
+## chromium nolimit-1500 [cases: late,nolimit; late: 1500; filter: TEN] anon 8911 load 33.98 at 01:33:36
+    15 case late: 1500 ms, schemes.json
+     5 → expected { Object (primary, surface-tint, ...) } to deeply equal { Object (primary, surface-tint, ...) }
+     4 → expected null to be '{"version":"2c2a76a6d0ae","seed":"blu…' // Object.is equality
+     1 → expected { Object (primary, surface-tint, ...) } to deeply equal { primary: 'rgb(138, 220, 0)', …(48) }
+     1 Tests  10 failed | 6 passed | 77 skipped (93)
+     1 exit 1
+       × 1413 > POPOVER AND COLORS 2651ms
+       × 1688 > BEFORE THE UPGRADE 2004ms
+       × 1809 > ALONE after a step back when another seed 2118ms
+       × 1809 > ALONE after a step back when the starting seed 2240ms
+       × 1809 > ALONE after a reload when another seed 2385ms
+       × 1809 > ALONE after a reload when the starting seed 2740ms
+       × 1959 > OTHER TAB, a stored theme 3504ms
+       × 1959 > OTHER TAB, no stored theme 3742ms
+       × 2025 > HM9, seed 3396ms
+       × 2025 > HM9, variant 3560ms
+       ✓ 2393 > LINE AND GAP, Home's bar, light 14350ms
+       ✓ 2393 > LINE AND GAP, the popover, light 15522ms
+       ✓ 2393 > LINE AND GAP, Home's bar, dark 12257ms
+       ✓ 2393 > LINE AND GAP, the popover, dark 18245ms
+       ✓ 2481 > BOXES, Home's bar 1581ms
+       ✓ 2481 > BOXES, the popover 3334ms
+
+## chromium blue [cases: blue; late: 0; filter: another tab] anon 10272 load 35.21 at 01:35:14
+     2 → expected { Object (primary, surface-tint, ...) } to deeply equal { Object (primary, surface-tint, ...) }
+     1 Tests  2 failed | 91 skipped (93)
+     1 exit 1
+       × 1959 > OTHER TAB, a stored theme 18450ms
+       × 1959 > OTHER TAB, no stored theme 17818ms
+
+## chromium norowlimit-10000 [cases: late,norowlimit; late: 10000; filter: alone after] anon 12169 load 30.99 at 01:35:55
+    12 case late: 10000 ms, schemes.json
+     4 → Test timed out in 30000ms.
+     1 Tests  4 failed | 89 skipped (93)
+     1 exit 1
+       × 1809 > ALONE after a step back when another seed 30005ms
+       × 1809 > ALONE after a step back when the starting seed 30014ms
+       × 1809 > ALONE after a reload when another seed 30016ms
+       × 1809 > ALONE after a reload when the starting seed 30011ms
+
+## chromium stuckentry-coral [cases: stuckentry; late: 0; filter: alone after] anon 13793 load 31.38 at 01:38:00
+     4 → expected '{"version":"2c2a76a6d0ae","seed":"blu…' to be '{"version":"2c2a76a6d0ae","seed":"cor…' // Object.is equality
+     1 Tests  4 failed | 89 skipped (93)
+     1 exit 1
+       × 1809 > ALONE after a step back when another seed 18222ms
+       × 1809 > ALONE after a step back when the starting seed 17213ms
+       × 1809 > ALONE after a reload when another seed 16982ms
+       × 1809 > ALONE after a reload when the starting seed 16320ms
+
+## firefox plain [cases: none; late: 0; filter: none] anon 9553 load 33.91 at 01:40:17
+     1 Tests  92 passed | 1 skipped (93)
+     1 exit 0
+
+## firefox new-1500 [cases: late; late: 1500; filter: none] anon 7150 load 27.32 at 01:46:15
+    71 case late: 1500 ms, schemes.json
+     1 Tests  92 passed | 1 skipped (93)
+     1 exit 0
+
+## firefox new-10000 [cases: late; late: 10000; filter: TEN] anon 12062 load 45.31 at 01:56:22
+    23 case late: 10000 ms, schemes.json
+     1 Tests  16 passed | 77 skipped (93)
+     1 exit 0
+       ✓ 1413 > POPOVER AND COLORS 16482ms
+       ✓ 1688 > BEFORE THE UPGRADE 13711ms
+       ✓ 1809 > ALONE after a step back when another seed 37814ms
+       ✓ 1809 > ALONE after a step back when the starting seed 36105ms
+       ✓ 1809 > ALONE after a reload when another seed 36230ms
+       ✓ 1809 > ALONE after a reload when the starting seed 35977ms
+       ✓ 1959 > OTHER TAB, a stored theme 13640ms
+       ✓ 1959 > OTHER TAB, no stored theme 13114ms
+       ✓ 2025 > HM9, seed 12592ms
+       ✓ 2025 > HM9, variant 13189ms
+       ✓ 2393 > LINE AND GAP, Home's bar, light 19342ms
+       ✓ 2393 > LINE AND GAP, the popover, light 22018ms
+       ✓ 2393 > LINE AND GAP, Home's bar, dark 20316ms
+       ✓ 2393 > LINE AND GAP, the popover, dark 21613ms
+       ✓ 2481 > BOXES, Home's bar 1174ms
+       ✓ 2481 > BOXES, the popover 11345ms
+
+## firefox alone-all-10000 [cases: late,all; late: 10000; filter: alone after] anon 7174 load 17.84 at 02:01:52
+    12 case late: 10000 ms, _astro/picker.rV5ZpbsD.js
+    12 case late: 10000 ms, schemes.json
+     1 Tests  4 passed | 89 skipped (93)
+     1 exit 0
+       ✓ 1809 > ALONE after a step back when another seed 37031ms
+       ✓ 1809 > ALONE after a step back when the starting seed 35238ms
+       ✓ 1809 > ALONE after a reload when another seed 35921ms
+       ✓ 1809 > ALONE after a reload when the starting seed 35680ms
+
+## firefox base-1500 [cases: late,base; late: 1500; filter: TEN] anon 8453 load 16.57 at 02:04:20
+    15 case late: 1500 ms, schemes.json
+     3 → expected { Object (primary, surface-tint, ...) } to deeply equal { Object (primary, surface-tint, ...) }
+     4 → expected null to be '{"version":"2c2a76a6d0ae","seed":"blu…' // Object.is equality
+     1 → expected { Object (primary, surface-tint, ...) } to deeply equal { primary: 'rgb(138, 220, 0)', …(48) }
+     1 → expected [ …(2) ] to deeply equal []
+     1 Tests  9 failed | 7 passed | 77 skipped (93)
+     1 exit 1
+       × 1403 > POPOVER AND COLORS 5200ms
+       × 1678 > BEFORE THE UPGRADE 2633ms
+       × 1799 > ALONE after a step back when another seed 2836ms
+       × 1799 > ALONE after a step back when the starting seed 2739ms
+       × 1799 > ALONE after a reload when another seed 2581ms
+       × 1799 > ALONE after a reload when the starting seed 2713ms
+       ✓ 1951 > OTHER TAB, a stored theme 5301ms
+       ✓ 1951 > OTHER TAB, no stored theme 5481ms
+       × 2019 > HM9, seed 4680ms
+       × 2019 > HM9, variant 7322ms
+       ✓ 2387 > LINE AND GAP, Home's bar, light 18770ms
+       ✓ 2387 > LINE AND GAP, the popover, light 16406ms
+       × 2387 > LINE AND GAP, Home's bar, dark 9466ms
+       ✓ 2387 > LINE AND GAP, the popover, dark 12053ms
+       ✓ 2467 > BOXES, Home's bar 1187ms
+       ✓ 2467 > BOXES, the popover 2862ms
+
+## firefox nowait-10000 [cases: late,nowait; late: 10000; filter: #1261: the line and the gap] anon 7528 load 26.78 at 02:06:06
+     5 case late: 10000 ms, schemes.json
+     2 → expected [ …(21) ] to deeply equal []
+     1 Tests  2 failed | 4 passed | 87 skipped (93)
+     1 exit 1
+       × 2393 > LINE AND GAP, Home's bar, light 11981ms
+       ✓ 2393 > LINE AND GAP, the popover, light 22414ms
+       × 2393 > LINE AND GAP, Home's bar, dark 10600ms
+       ✓ 2393 > LINE AND GAP, the popover, dark 22675ms
+       ✓ 2477 > BOXES, Home's bar 1242ms
+       ✓ 2477 > BOXES, the popover 11579ms
+
+## firefox nolimit-1500 [cases: late,nolimit; late: 1500; filter: TEN] anon 9382 load 25.16 at 02:07:33
+    15 case late: 1500 ms, schemes.json
+     4 → expected { Object (primary, surface-tint, ...) } to deeply equal { Object (primary, surface-tint, ...) }
+     4 → expected null to be '{"version":"2c2a76a6d0ae","seed":"blu…' // Object.is equality
+     1 → expected { Object (primary, surface-tint, ...) } to deeply equal { primary: 'rgb(138, 220, 0)', …(48) }
+     1 Tests  9 failed | 7 passed | 77 skipped (93)
+     1 exit 1
+       ✓ 1413 > POPOVER AND COLORS 10574ms
+       × 1688 > BEFORE THE UPGRADE 5770ms
+       × 1809 > ALONE after a step back when another seed 4536ms
+       × 1809 > ALONE after a step back when the starting seed 4744ms
+       × 1809 > ALONE after a reload when another seed 5715ms
+       × 1809 > ALONE after a reload when the starting seed 5362ms
+       × 1959 > OTHER TAB, a stored theme 8695ms
+       × 1959 > OTHER TAB, no stored theme 8503ms
+       × 2025 > HM9, seed 6253ms
+       × 2025 > HM9, variant 7305ms
+       ✓ 2393 > LINE AND GAP, Home's bar, light 22768ms
+       ✓ 2393 > LINE AND GAP, the popover, light 29910ms
+       ✓ 2393 > LINE AND GAP, Home's bar, dark 24805ms
+       ✓ 2393 > LINE AND GAP, the popover, dark 28198ms
+       ✓ 2481 > BOXES, Home's bar 2941ms
+       ✓ 2481 > BOXES, the popover 5653ms
+
+## firefox blue [cases: blue; late: 0; filter: another tab] anon 12166 load 53.65 at 02:10:43
+     2 → expected { Object (primary, surface-tint, ...) } to deeply equal { Object (primary, surface-tint, ...) }
+     1 Tests  2 failed | 91 skipped (93)
+     1 exit 1
+       × 1959 > OTHER TAB, a stored theme 27463ms
+       × 1959 > OTHER TAB, no stored theme 23377ms
+
+## firefox norowlimit-10000 [cases: late,norowlimit; late: 10000; filter: alone after] anon 10651 load 49.29 at 02:11:46
+    11 case late: 10000 ms, schemes.json
+     4 → Test timed out in 30000ms.
+     1 Tests  4 failed | 89 skipped (93)
+     1 exit 1
+       × 1809 > ALONE after a step back when another seed 30035ms
+       × 1809 > ALONE after a step back when the starting seed 30015ms
+       × 1809 > ALONE after a reload when another seed 30004ms
+       × 1809 > ALONE after a reload when the starting seed 30004ms
+
+## firefox stuckentry [cases: stuckentry; late: 0; filter: alone after] anon 11558 load 52.60 at 02:13:57
+     4 → expected '{"version":"2c2a76a6d0ae","seed":"blu…' to be '{"version":"2c2a76a6d0ae","seed":"vio…' // Object.is equality
+     1 Tests  4 failed | 89 skipped (93)
+     1 exit 1
+       × 1809 > ALONE after a step back when another seed 22040ms
+       × 1809 > ALONE after a step back when the starting seed 18447ms
+       × 1809 > ALONE after a reload when another seed 18199ms
+       × 1809 > ALONE after a reload when the starting seed 18336ms
+
+## firefox stuckcolors [cases: stuckcolors; late: 0; filter: alone after] anon 10379 load 45.01 at 02:15:24
+     4 → expected { primary: 'rgb(76, 92, 146)', …(48) } to deeply equal { primary: 'rgb(103, 85, 142)', …(48) }
+     1 Tests  4 failed | 89 skipped (93)
+     1 exit 1
+       × 1809 > ALONE after a step back when another seed 29977ms
+       × 1809 > ALONE after a step back when the starting seed 29713ms
+       × 1809 > ALONE after a reload when another seed 35635ms
+       × 1809 > ALONE after a reload when the starting seed 30199ms
+
+## webkit plain [cases: none; late: 0; filter: none] anon 10256 load 61.42 at 02:17:39
+     1 Tests  74 passed | 15 skipped (89)
+     1 exit 0
+
+## webkit new-1500 [cases: late; late: 1500; filter: none] anon 6715 load 34.96 at 02:25:39
+    57 case late: 1500 ms, schemes.json
+     1 Tests  74 passed | 15 skipped (89)
+     1 exit 0
+
+## webkit new-10000 [cases: late; late: 10000; filter: TEN] anon 9267 load 52.75 at 02:36:17
+    23 case late: 10000 ms, schemes.json
+     1 Tests  16 passed | 73 skipped (89)
+     1 exit 0
+       ✓ 1413 > POPOVER AND COLORS 14034ms
+       ✓ 1688 > BEFORE THE UPGRADE 15100ms
+       ✓ 1809 > ALONE after a step back when another seed 48089ms
+       ✓ 1809 > ALONE after a step back when the starting seed 47765ms
+       ✓ 1809 > ALONE after a reload when another seed 48343ms
+       ✓ 1809 > ALONE after a reload when the starting seed 45446ms
+       ✓ 1959 > OTHER TAB, a stored theme 14790ms
+       ✓ 1959 > OTHER TAB, no stored theme 14215ms
+       ✓ 2025 > HM9, seed 13590ms
+       ✓ 2025 > HM9, variant 12467ms
+       ✓ 2393 > LINE AND GAP, Home's bar, light 32448ms
+       ✓ 2393 > LINE AND GAP, the popover, light 39683ms
+       ✓ 2393 > LINE AND GAP, Home's bar, dark 37337ms
+       ✓ 2393 > LINE AND GAP, the popover, dark 42772ms
+       ✓ 2481 > BOXES, Home's bar 1683ms
+       ✓ 2481 > BOXES, the popover 11704ms
+
+## webkit alone-all-10000 [cases: late,all; late: 10000; filter: alone after] anon 6745 load 31.58 at 02:43:44
+     8 case late: 10000 ms, _astro/picker.rV5ZpbsD.js
+    12 case late: 10000 ms, schemes.json
+     1 Tests  4 passed | 85 skipped (89)
+     1 exit 0
+       ✓ 1809 > ALONE after a step back when another seed 38367ms
+       ✓ 1809 > ALONE after a step back when the starting seed 38545ms
+       ✓ 1809 > ALONE after a reload when another seed 37277ms
+       ✓ 1809 > ALONE after a reload when the starting seed 36005ms
+
+## webkit base-1500 [cases: late,base; late: 1500; filter: TEN] anon 6122 load 16.80 at 02:46:18
+    15 case late: 1500 ms, schemes.json
+     3 → expected { Object (primary, surface-tint, ...) } to deeply equal { Object (primary, surface-tint, ...) }
+     4 → expected null to be '{"version":"2c2a76a6d0ae","seed":"blu…' // Object.is equality
+     1 → expected { Object (primary, surface-tint, ...) } to deeply equal { primary: 'rgb(138, 220, 0)', …(48) }
+     1 Tests  8 failed | 8 passed | 73 skipped (89)
+     1 exit 1
+       × 1403 > POPOVER AND COLORS 2730ms
+       × 1678 > BEFORE THE UPGRADE 2508ms
+       × 1799 > ALONE after a step back when another seed 2347ms
+       × 1799 > ALONE after a step back when the starting seed 2486ms
+       × 1799 > ALONE after a reload when another seed 2411ms
+       × 1799 > ALONE after a reload when the starting seed 2011ms
+       ✓ 1951 > OTHER TAB, a stored theme 4736ms
+       ✓ 1951 > OTHER TAB, no stored theme 4359ms
+       × 2019 > HM9, seed 3892ms
+       × 2019 > HM9, variant 3739ms
+       ✓ 2387 > LINE AND GAP, Home's bar, light 22556ms
+       ✓ 2387 > LINE AND GAP, the popover, light 24110ms
+       ✓ 2387 > LINE AND GAP, Home's bar, dark 20065ms
+       ✓ 2387 > LINE AND GAP, the popover, dark 33845ms
+       ✓ 2467 > BOXES, Home's bar 1346ms
+       ✓ 2467 > BOXES, the popover 2958ms
+
+## webkit nowait-10000 [cases: late,nowait; late: 10000; filter: #1261: the line and the gap] anon 6982 load 21.34 at 02:48:37
+     5 case late: 10000 ms, schemes.json
+     1 → expected [ …(8) ] to deeply equal []
+     1 → expected [ …(10) ] to deeply equal []
+     1 Tests  2 failed | 4 passed | 83 skipped (89)
+     1 exit 1
+       × 2393 > LINE AND GAP, Home's bar, light 27003ms
+       ✓ 2393 > LINE AND GAP, the popover, light 42846ms
+       × 2393 > LINE AND GAP, Home's bar, dark 24783ms
+       ✓ 2393 > LINE AND GAP, the popover, dark 52669ms
+       ✓ 2477 > BOXES, Home's bar 1642ms
+       ✓ 2477 > BOXES, the popover 12174ms
+
+## webkit nolimit-1500 [cases: late,nolimit; late: 1500; filter: TEN] anon 6762 load 34.24 at 02:51:21
+    15 case late: 1500 ms, schemes.json
+     4 → expected { Object (primary, surface-tint, ...) } to deeply equal { Object (primary, surface-tint, ...) }
+     4 → expected null to be '{"version":"2c2a76a6d0ae","seed":"blu…' // Object.is equality
+     1 → expected { Object (primary, surface-tint, ...) } to deeply equal { primary: 'rgb(138, 220, 0)', …(48) }
+     1 Tests  9 failed | 7 passed | 73 skipped (89)
+     1 exit 1
+       ✓ 1413 > POPOVER AND COLORS 4917ms
+       × 1688 > BEFORE THE UPGRADE 3736ms
+       × 1809 > ALONE after a step back when another seed 3952ms
+       × 1809 > ALONE after a step back when the starting seed 3382ms
+       × 1809 > ALONE after a reload when another seed 2547ms
+       × 1809 > ALONE after a reload when the starting seed 2394ms
+       × 1959 > OTHER TAB, a stored theme 4450ms
+       × 1959 > OTHER TAB, no stored theme 5004ms
+       × 2025 > HM9, seed 4297ms
+       × 2025 > HM9, variant 3994ms
+       ✓ 2393 > LINE AND GAP, Home's bar, light 36049ms
+       ✓ 2393 > LINE AND GAP, the popover, light 38684ms
+       ✓ 2393 > LINE AND GAP, Home's bar, dark 27945ms
+       ✓ 2393 > LINE AND GAP, the popover, dark 45817ms
+       ✓ 2481 > BOXES, Home's bar 2007ms
+       ✓ 2481 > BOXES, the popover 3648ms
+
+## webkit blue [cases: blue; late: 0; filter: another tab] anon 7730 load 42.96 at 02:54:38
+     2 → expected { Object (primary, surface-tint, ...) } to deeply equal { Object (primary, surface-tint, ...) }
+     1 Tests  2 failed | 87 skipped (89)
+     1 exit 1
+       × 1959 > OTHER TAB, a stored theme 19362ms
+       × 1959 > OTHER TAB, no stored theme 19153ms
+
+## webkit norowlimit-10000 [cases: late,norowlimit; late: 10000; filter: alone after] anon 8543 load 43.14 at 02:55:22
+    11 case late: 10000 ms, schemes.json
+     4 → Test timed out in 30000ms.
+     1 Tests  4 failed | 85 skipped (89)
+     1 exit 1
+       × 1809 > ALONE after a step back when another seed 30012ms
+       × 1809 > ALONE after a step back when the starting seed 30003ms
+       × 1809 > ALONE after a reload when another seed 30005ms
+       × 1809 > ALONE after a reload when the starting seed 30002ms
+
+## webkit stuckentry [cases: stuckentry; late: 0; filter: alone after] anon 9295 load 52.81 at 02:57:28
+     4 → expected '{"version":"2c2a76a6d0ae","seed":"blu…' to be '{"version":"2c2a76a6d0ae","seed":"vio…' // Object.is equality
+     1 Tests  4 failed | 85 skipped (89)
+     1 exit 1
+       × 1809 > ALONE after a step back when another seed 18508ms
+       × 1809 > ALONE after a step back when the starting seed 18019ms
+       × 1809 > ALONE after a reload when another seed 18031ms
+       × 1809 > ALONE after a reload when the starting seed 18237ms
+
+## webkit stuckcolors [cases: stuckcolors; late: 0; filter: alone after] anon 8114 load 46.97 at 02:58:47
+     4 → expected { primary: 'rgb(76, 92, 146)', …(48) } to deeply equal { primary: 'rgb(103, 85, 142)', …(48) }
+     1 Tests  4 failed | 85 skipped (89)
+     1 exit 1
+       × 1809 > ALONE after a step back when another seed 24632ms
+       × 1809 > ALONE after a step back when the starting seed 23330ms
+       × 1809 > ALONE after a reload when another seed 26845ms
+       × 1809 > ALONE after a reload when the starting seed 22750ms
+
+## chromium stuckentry [cases: stuckentry; late: 0; filter: alone after] anon 7122 load 39.60 at 03:00:39
+     4 → expected '{"version":"2c2a76a6d0ae","seed":"blu…' to be '{"version":"2c2a76a6d0ae","seed":"vio…' // Object.is equality
+     1 Tests  4 failed | 89 skipped (93)
+     1 exit 1
+       × 1809 > ALONE after a step back when another seed 17085ms
+       × 1809 > ALONE after a step back when the starting seed 16466ms
+       × 1809 > ALONE after a reload when another seed 16873ms
+       × 1809 > ALONE after a reload when the starting seed 16900ms
+
+## chromium stuckcolors [cases: stuckcolors; late: 0; filter: alone after] anon 8468 load 40.39 at 03:01:51
+     4 → expected { primary: 'rgb(76, 92, 146)', …(48) } to deeply equal { primary: 'rgb(103, 85, 142)', …(48) }
+     1 Tests  4 failed | 89 skipped (93)
+     1 exit 1
+       × 1809 > ALONE after a step back when another seed 21657ms
+       × 1809 > ALONE after a step back when the starting seed 22008ms
+       × 1809 > ALONE after a reload when another seed 21171ms
+       × 1809 > ALONE after a reload when the starting seed 20702ms
+
+## chromium nolimit-popover-1 [cases: late,nolimit; late: 1500; filter: change in the bar in the popover] anon 8380 load 38.03 at 03:03:31
+     1 case late: 1500 ms, schemes.json
+     1 → expected { Object (primary, surface-tint, ...) } to deeply equal { Object (primary, surface-tint, ...) }
+     1 Tests  1 failed | 92 skipped (93)
+     1 exit 1
+       × 1413 > POPOVER AND COLORS 2677ms
+
+## firefox nolimit-popover-1 [cases: late,nolimit; late: 1500; filter: change in the bar in the popover] anon 8115 load 38.22 at 03:03:38
+     1 case late: 1500 ms, schemes.json
+     1 Tests  1 passed | 92 skipped (93)
+     1 exit 0
+       ✓ 1413 > POPOVER AND COLORS 7817ms
+
+## webkit nolimit-popover-1 [cases: late,nolimit; late: 1500; filter: change in the bar in the popover] anon 5046 load 39.33 at 03:03:53
+     1 case late: 1500 ms, schemes.json
+     1 → expected { Object (primary, surface-tint, ...) } to deeply equal { Object (primary, surface-tint, ...) }
+     1 Tests  1 failed | 88 skipped (89)
+     1 exit 1
+       × 1413 > POPOVER AND COLORS 3972ms
+
+## chromium nolimit-popover-2 [cases: late,nolimit; late: 1500; filter: change in the bar in the popover] anon 5529 load 40.93 at 03:04:01
+     1 case late: 1500 ms, schemes.json
+     1 Tests  1 passed | 92 skipped (93)
+     1 exit 0
+       ✓ 1413 > POPOVER AND COLORS 4094ms
+
+## firefox nolimit-popover-2 [cases: late,nolimit; late: 1500; filter: change in the bar in the popover] anon 5845 load 40.02 at 03:04:10
+     1 case late: 1500 ms, schemes.json
+     1 Tests  1 passed | 92 skipped (93)
+     1 exit 0
+       ✓ 1413 > POPOVER AND COLORS 7899ms
+
+## webkit nolimit-popover-2 [cases: late,nolimit; late: 1500; filter: change in the bar in the popover] anon 7223 load 39.94 at 03:04:25
+     1 case late: 1500 ms, schemes.json
+     1 → expected { Object (primary, surface-tint, ...) } to deeply equal { Object (primary, surface-tint, ...) }
+     1 Tests  1 failed | 88 skipped (89)
+     1 exit 1
+       × 1413 > POPOVER AND COLORS 3981ms
+
+## chromium nolimit-popover-3 [cases: late,nolimit; late: 1500; filter: change in the bar in the popover] anon 5716 load 41.51 at 03:04:33
+     1 case late: 1500 ms, schemes.json
+     1 Tests  1 passed | 92 skipped (93)
+     1 exit 0
+       ✓ 1413 > POPOVER AND COLORS 3439ms
+
+## firefox nolimit-popover-3 [cases: late,nolimit; late: 1500; filter: change in the bar in the popover] anon 6835 load 40.75 at 03:04:41
+     1 case late: 1500 ms, schemes.json
+     1 Tests  1 passed | 92 skipped (93)
+     1 exit 0
+       ✓ 1413 > POPOVER AND COLORS 7094ms
+
+## webkit nolimit-popover-3 [cases: late,nolimit; late: 1500; filter: change in the bar in the popover] anon 5819 load 38.90 at 03:04:54
+     1 case late: 1500 ms, schemes.json
+     1 → expected { Object (primary, surface-tint, ...) } to deeply equal { Object (primary, surface-tint, ...) }
+     1 Tests  1 failed | 88 skipped (89)
+     1 exit 1
+       × 1413 > POPOVER AND COLORS 3871ms
+
+## chromium nolimit-popover-4 [cases: late,nolimit; late: 1500; filter: change in the bar in the popover] anon 6445 load 38.59 at 03:05:02
+     1 case late: 1500 ms, schemes.json
+     1 → expected { Object (primary, surface-tint, ...) } to deeply equal { Object (primary, surface-tint, ...) }
+     1 Tests  1 failed | 92 skipped (93)
+     1 exit 1
+       × 1413 > POPOVER AND COLORS 2702ms
+
+## firefox nolimit-popover-4 [cases: late,nolimit; late: 1500; filter: change in the bar in the popover] anon 5974 load 38.22 at 03:05:08
+     1 case late: 1500 ms, schemes.json
+     1 → expected { Object (primary, surface-tint, ...) } to deeply equal { Object (primary, surface-tint, ...) }
+     1 Tests  1 failed | 92 skipped (93)
+     1 exit 1
+       × 1413 > POPOVER AND COLORS 5269ms
+
+## webkit nolimit-popover-4 [cases: late,nolimit; late: 1500; filter: change in the bar in the popover] anon 6345 load 38.40 at 03:05:18
+     1 case late: 1500 ms, schemes.json
+     1 → expected { Object (primary, surface-tint, ...) } to deeply equal { Object (primary, surface-tint, ...) }
+     1 Tests  1 failed | 88 skipped (89)
+     1 exit 1
+       × 1413 > POPOVER AND COLORS 3264ms

@@ -2,16 +2,16 @@
   "storeVersion": 4,
   "source": {
     "baseUrl": "https://m3.material.io/_dsm/data/dsdb-m3/",
-    "release": "2026-12-01_23-50-07",
+    "release": "2026-12-17_12-20-16",
     "databases": [
       {
-        "versionName": "42.0.1",
-        "versionId": "6e7016ef0b5a7a82",
-        "publishTime": "2026-11-20T20:27:30.919595Z"
+        "versionName": "42.1.24",
+        "versionId": "361cdfbc51db861b",
+        "publishTime": "2026-12-04T15:48:15.312057Z"
       }
     ]
   },
-  "fetchDate": "2026-12-03",
+  "fetchDate": "2027-01-01",
   "tables": [
     {
       "kind": "COLOR",
@@ -108,6 +108,7 @@
       "componentId": "60990dd98dea0998",
       "componentName": "Text fields",
       "tokenSetNames": [
+        "md.comp.text-fields",
         "md.comp.outlined-text-field",
         "md.comp.filled-text-field",
         "md.comp.outlined-select",
@@ -669,6 +670,10 @@
       "sha256": "a271f5b9a30bffaf7c2d070a8606ea442d1ece89f5b528b868038b1b8a1b820d"
     },
     {
+      "path": "sets/md.comp.text-fields.json",
+      "sha256": "9865eaaa3291e832a6374e4eb015f3514d525172552702b65079ce31223f1c88"
+    },
+    {
       "path": "sets/md.comp.outlined-text-field.json",
       "sha256": "b18fd76821c5647262d4dbcedb84ff99a69c780ddbd50bc00e159bd4fdb85181"
     },
@@ -1202,7 +1207,7 @@
     },
     {
       "path": "sets/md.sys.measurement.json",
-      "sha256": "51c0494c2272dbd005c67d9b08a0a50ec4d11acd912828e5b67b091d8ba67f97"
+      "sha256": "98fe1fca5025e70148459a3e5da04b88ac9015efc423c49ffbb61c970ba0bf0f"
     }
   ]
 }

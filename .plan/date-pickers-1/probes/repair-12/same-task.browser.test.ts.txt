@@ -1,0 +1,7 @@
+import { it } from 'vitest';
+import { monthName, nativeButton, openPicker, part, shownMonth, offsetOfMonth, wait } from './modal-date-picker.fixtures.ts';
+for (const dir of ['ltr','rtl']) it(dir, async ({ task }) => { const out: string[] = [];
+ for (let k=0;k<6;k+=1){ const main=document.createElement('main'); main.dir=dir; document.body.append(main); const p=await openPicker({attributes:{value:'2025-08-17'},parent:main}); await wait(500);
+  const s=part(p,'.months'); main.dir=dir==='ltr'?'rtl':'ltr'; const r=s.scrollLeft; main.dir=dir; nativeButton(p,'.next').click(); const t0=performance.now(); let last=0; s.addEventListener('scroll',()=>{last=performance.now()-t0});
+  await wait(4500); out.push(monthName(p)+' '+(shownMonth(p)?offsetOfMonth(p):'NONE')+' free '+s.classList.contains('free')+' last scroll '+Math.round(last)+'ms'); void r; document.body.replaceChildren(); }
+ (task.meta as any).probe=dir+'\n'+out.join('\n'); }, 120000);
