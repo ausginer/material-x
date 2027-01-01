@@ -91,8 +91,19 @@ export function useInteractiveListItemCore(
  * Attaches an interactive list item's behavior to its target, the native
  * element of its shadow tree, to its `.ripple` element and to its `actions`
  * slot, all of which the component finds and passes. `useListItemBehavior`
- * comes first, with the target as the item's box, and returns `updateSortable`.
- * Its `onDrag` calls the function that this one returns.
+ * comes first, with the target as the item's box, and the two take each other's
+ * result:
+ *
+ * ```ts given host: ListInteractiveItemCore, target: HTMLButtonElement, ripple: HTMLElement, lead: HTMLSlotElement, trail: HTMLSlotElement, actions: HTMLSlotElement, slots: Iterable<HTMLSlotElement>
+ * import { useListItemBehavior } from './ListItemCore.ts';
+ *
+ * const updateSortable = useListItemBehavior(
+ *   host, target, lead, trail, actions, slots, () => endWave(),
+ * );
+ * const endWave = useInteractiveListItemBehavior(
+ *   host, target, ripple, actions, 'true', updateSortable,
+ * );
+ * ```
  *
  * The item's press, from its native element, moves the host's `--_press`,
  * which mixes the container's corners at rest and pressed (`repo:RD-164`). A

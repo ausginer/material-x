@@ -6,7 +6,6 @@ import {
   type GroupResult,
   type GroupSelector,
 } from '@ydinjs/tproc/utils.js';
-import * as CSSVariable from '@ydinjs/tproc/variable.js';
 
 const SET_NAME = 'md.comp.list.reorder';
 
@@ -35,7 +34,7 @@ const LIFTED_ITEM =
  * the two would add up.
  */
 const LIFTED_TOKENS = {
-  'drag-layer.opacity': CSSVariable.ref('state-layer.opacity'),
+  'drag-layer.opacity': `${SET_NAME}.list-item.state-layer.opacity`,
   'press-layer.opacity': '0',
 };
 
