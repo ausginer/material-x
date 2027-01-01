@@ -4,7 +4,7 @@
 
 **Governing records:** [`repo:RD-288`](../../decisions/RD-288.md), [`repo:RD-289`](../../decisions/RD-289.md) properties 1 to 4, the [plan](../../spec-navigation-1/spec-navigation-plan.md), and #1325 r1.
 
-**Rechecked at `ec4be609d` on 2027-01-01: [the recheck](#recheck-of-the-repair)** has the verdict that stands now.
+**Rechecked twice on 2027-01-01,** at `ec4be609d` ([the first recheck](#recheck-of-the-repair)) and at `67ff80583`. [The second recheck](#second-recheck-reviewer-6-and-the-color) has the verdict that stands now: accepted.
 
 **Verdict: not accepted yet, for one point.** `RD-288` property 6 says that Back returns the reader to where they were. After the button's second press on a page, it doesn't (reviewer-1). The decision itself chose the link that causes it, so the architect rules on it. Everything else that the contract requires holds in Chromium, Firefox and WebKit, and the other four findings are tier C.
 
@@ -112,3 +112,26 @@ Two more, from his report: the `<wbr>` in a listed name adds no character, so `R
 - **The owner's pages:** slot `p`'s `dist` is a clean build of `ec4be609d`, made after `data-store.json` was deleted.
 
 **What the recheck didn't read:** the affected files of the first proof that the repair doesn't touch, in Firefox and WebKit. `verify` ran them in Chromium. The merge with the base's later commits wasn't tried again. No baselines are owed, as before.
+
+## Second recheck: reviewer-6 and the color
+
+**Files were read at:** `67ff80583` (slot `p`). **Diff reviewed:** `9e0d15438..67ff80583`, and the merge `9e0d15438` by its tree. By a reviewer on 2027-01-01.
+
+**Verdict: accepted, with no findings.** reviewer-6 is repaired, the color is the one that the owner chose, and the amended records say what the pages do.
+
+- **The merge of `main`** has the tree that `git merge-tree --write-tree --merge-base=67e7f983c 16589d141 80de3c542` prints, `23de04302`. The unit adds and removes the same lines against its base before and after it.
+- **reviewer-6 is repaired.** After a reader has read on from a section's address, Back returns to the place of the press in the three engines, by mouse and by Enter, at 390×844 and 800×900. The eight rows of two presses still pass.
+- **The color** of the set's part is the scheme's `outline` in both schemes of each theme of the picker, in the three engines. Its contrast is 4.2:1 or more, and less than that of the rest of the name. It is under 4.5:1 in the light scheme, which the owner accepts for this part alone, as `RD-289` property 2 says.
+- **The amendments of 2027-01-01** in `RD-288`, `RD-289` and the plan agree with the code, the rows and the readings. Each quotes what it replaced. `RD-288` property 6 on a page without scripts was read again, because no row reads its part on Chromium: Back is right with no fragment in the three engines, leads to the section's start in Chromium alone, and leaves a page that was opened at the button's own address.
+
+### What the second recheck read
+
+- **The two changed rows in the three engines, one at a time** ([`recheck-2-engines.txt`](checks/recheck-2-engines.txt)), with the rows on the button and on two presses. 15 of 15 pass in each.
+- **Mutations repeated in the three engines:** 11d, 11f, 16c and 16d. 16c and 16d fail the row of the color in each. 11f fails the four new cases in Chromium and passes in Firefox and WebKit, as the plan's witness 11 says. This also answers the implementer's note that 11f wasn't run again in Firefox after the row rounded its position. 11d fails the eight rows of two presses in each, and the four new cases in Chromium.
+- **Mutations read from the implementer's record:** none. The change has no others.
+- **The build:** slot `p`'s `dist` is byte for byte what a clean build of `67ff80583` writes, made after `data-store.json` was deleted. Pagefind's index wasn't compared. The mutations are changes in copies of that build.
+- **`verify`** passed on `67ff80583` ([run 53077694759](https://github.com/ausginer/material-x/actions/runs/53077694759)), with Chromium's jobs only. `site-chromium` has 1,423 of 1,423.
+- **FN3 on the page of the navigation rail** passes there: its text is drawn with scripts disabled in a row that took 502 ms in all, and the limit is 1 s. The 1.7 s of the implementer's run was read on a busy machine.
+- **The comments:** the agent `comments` read `to-top.ts` whole, lines 1 to 420 of `spec.styles.css`, lines 2330 to 2640 of `spec-page.node.test.ts` and lines 1625 to 1700 of `spec-rendering.node.test.ts`. It has no finding. Its growth report: _"No JSDoc of an exported declaration or its member changed."_
+
+**What the second recheck didn't read:** the other rows of `spec-page` and `spec-rendering` in Firefox and WebKit after the merge. The implementer's record has them passing in both. No baselines are owed, as before.
