@@ -11,7 +11,12 @@
 import type { HTMLAttributes } from 'astro/types';
 /** The native attributes are the radio's. */
 type Props = Omit<HTMLAttributes<'input'>, 'type'> & {
-  /** The color, at least 3:1 with white, which the check has. */
+  /**
+   * The color, at least 3:1 with white, which the check has. Its line, which
+   * `swatch.styles.css` mixes from it, is also at least 3:1 with
+   * `surface-container-high` in both schemes. A dark color, such as `#333333`,
+   * doesn't meet this in the dark scheme.
+   */
   color: string;
   value: string;
   'aria-label': string;

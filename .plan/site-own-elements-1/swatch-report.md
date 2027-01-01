@@ -28,6 +28,10 @@ The implementation of the [plan of the swatch](swatch-plan.md) and [`repo:RD-285
 
 **SW-3 needs the snapshot.** On a build without it, the row fails on the code as it is. The suite's build and the deployed one have the snapshot.
 
+## The answer to the feature proof
+
+**swatch-1 is accepted and repaired, in comments alone.** The condition on `color` in `Swatch.astro` now also asks that the line, which the sheet mixes from the color, has at least 3:1 with `surface-container-high` in both schemes. The comment on the line in `swatch.styles.css` points to that condition. The seeds of each project meet it, by the row that reads their lines. No check at run time was added: the colors are written in the source, and that row reads them.
+
 ## Not checked
 
 - Firefox, and the look in WebKit, which the feature proof reads.
