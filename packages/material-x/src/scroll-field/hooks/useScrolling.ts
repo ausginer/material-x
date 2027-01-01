@@ -197,7 +197,11 @@ export function useScrolling(
    * list lost rows at its start during a movement.
    */
   const firstPlace = () => (rows.isLooping ? 0 : Math.max(0, -base));
-  /** The place that is nearest to the middle of the scroll container. */
+  /**
+   * The place that is nearest to the middle of the scroll container, among those
+   * that have a row. So it can be after the scroll position, when the list lost
+   * rows at its start during a movement.
+   */
   const reachedPlace = () =>
     clamp(
       Math.round(scroller.scrollTop / rowHeight()),

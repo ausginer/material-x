@@ -10,6 +10,7 @@ import {
   getRange,
   getScroller,
   glide,
+  holdMovement,
   readMiddle,
   readShown,
   recordEvents,
@@ -20,6 +21,7 @@ import {
   whenRested,
   whenStill,
   type Attributes,
+  type HeldField,
 } from './scroll-field.fixtures.ts';
 
 /** Only Chromium takes a dispatched touch. */
@@ -175,6 +177,30 @@ describe('The ends of a list', () => {
 
     expect({ value: field.value, log }).toStrictEqual({ value: 0, log: [] });
   });
+
+  it.each([
+    { name: 'above', value: '0', way: -68 },
+    { name: 'below', value: '5', way: 68 },
+  ])(
+    'should fire nothing at a press $name the field on its end, $value',
+    async ({ value, way }) => {
+      const field = await createField(
+        { max: '5', value },
+        createBox('padding-block: 100px;'),
+      );
+      const log = recordEvents(field);
+
+      const [x, y] = centreOf(field);
+      await commands.pointerPress(x, y + way);
+      await commands.pointerRelease();
+      await whenRested(field);
+
+      expect({ middle: readMiddle(field), log }).toStrictEqual({
+        middle: { text: value, offset: 0, fontSize: 57 },
+        log: [],
+      });
+    },
+  );
 
   // Playwright's wheel scrolls the page in Firefox also past a plain element
   // with the same `overscroll-behavior`.
@@ -1443,9 +1469,10 @@ describe('A list that the page changes during a movement', () => {
       const field = await createChanging(change);
       const log = recordEvents(field);
       await whenFree();
+      const held = holdMovement(field);
 
-      await glide(getScroller(field), 13, 16);
-      await whenRested(field);
+      await held.scroll(13, 16);
+      await held.rest();
 
       expect({ middle: readMiddle(field), log }).toStrictEqual({
         middle: { text: '44', offset: 0, fontSize: 57 },
@@ -1460,9 +1487,10 @@ describe('A list that the page changes during a movement', () => {
     });
     const log = recordEvents(field);
     await whenFree();
+    const held = holdMovement(field);
 
-    await glide(getScroller(field), 13, 16);
-    await whenRested(field);
+    await held.scroll(13, 16);
+    await held.rest();
 
     expect({ middle: readMiddle(field), log }).toStrictEqual({
       middle: { text: '42.5', offset: 0, fontSize: 57 },
@@ -1471,28 +1499,58 @@ describe('A list that the page changes during a movement', () => {
   });
 
   it.each(CHANGES)(
-    'should go as far with a wheel as without the page when it changes the $name',
+    'should go as far with a wheel as the browser when the page changes the $name',
     { tags: ['playwright'] },
     async ({ change }) => {
-      const plain = await createChanging();
-      await turnWheel(plain, NOTCH, 3, 20);
-      const { value } = plain;
-      plain.remove();
       const field = await createChanging(change);
       const log = recordEvents(field);
+      const scroller = getScroller(field);
+      await whenFree();
+      const held = holdMovement(field);
+      // Where the field last began its own way to a number. The browser doesn't
+      // always scroll by all that the wheel asks for, so another series can't
+      // tell where this one ends.
+      let reached: number | undefined;
+      // How far the field moved the scroll position at once.
+      const jumps: number[] = [];
+      const scrollTo = scroller.scrollTo.bind(scroller);
+      vi.spyOn(scroller, 'scrollTo').mockImplementation(
+        (options?: ScrollToOptions | number) => {
+          const { top, behavior } = options as ScrollToOptions;
 
-      await turnWheel(field, NOTCH, 3, 20);
+          if (behavior === 'smooth') {
+            const { text, offset } = readMiddle(field);
+            reached = Number(text) - offset / ROW;
+          } else if (top !== scroller.scrollTop) {
+            jumps.push(top! - scroller.scrollTop);
+          }
 
-      // More than the first change of the list.
-      expect(value).toBeGreaterThan(41);
+          scrollTo({ top, behavior });
+        },
+      );
+
+      await held.turnWheel(NOTCH, 3, 20);
+      // At rest, the field gives its rows their places in one step.
+      const early = [...jumps];
+      await held.rest();
+
+      expect(early).toStrictEqual([]);
+      // More than the first change of the list, and not before the place that the
+      // browser reached, which is read to a pixel. A wheel that ends on a number
+      // leaves the field where it is.
+      expect(field.value).toBeGreaterThan(41);
+      expect(field.value).toBeGreaterThan((reached ?? 0) - 2 / ROW);
+      // The field can go farther than the browser, which can drop a notch that
+      // comes during the field's own way. A notch asks for 3 numbers at most.
+      expect(field.value).toBeLessThanOrEqual(40 + 3 * 3);
       expect({
         middle: readMiddle(field),
         changes: countChanges(log),
         last: log.at(-1),
       }).toStrictEqual({
-        middle: { text: String(value), offset: 0, fontSize: 57 },
+        middle: { text: String(field.value), offset: 0, fontSize: 57 },
         changes: 1,
-        last: `change ${value}`,
+        last: `change ${field.value}`,
       });
     },
   );
@@ -1522,9 +1580,12 @@ describe('A list that the page changes during a movement', () => {
         },
         { capture: true, once: true },
       );
+      await whenFree();
+      const held = holdMovement(field);
 
       await swipe(field, -200, 30);
-      await whenRested(field);
+      await whenStill(scroller);
+      await held.rest();
 
       // The finger alone goes 4 numbers, and the first change is at the first one.
       expect(way / ROW).toBeGreaterThan(30);
@@ -1585,15 +1646,14 @@ describe('A list that the page changes during a movement', () => {
   it.each([
     {
       name: 'a scroll',
-      move: async (field: ScrollField) => {
-        await whenFree();
-        await glide(getScroller(field), 13, 20);
+      move: async ({ scroll }: HeldField) => {
+        await scroll(13, 20);
       },
     },
     {
       name: 'a wheel',
-      move: async (field: ScrollField) => {
-        await turnWheel(field, NOTCH, 3, 20);
+      move: async ({ turnWheel: turn }: HeldField) => {
+        await turn(NOTCH, 3, 20);
       },
     },
   ])(
@@ -1609,8 +1669,11 @@ describe('A list that the page changes during a movement', () => {
         }
       });
 
-      await move(field);
-      await whenRested(field);
+      await whenFree();
+      const held = holdMovement(field);
+
+      await move(held);
+      await held.rest();
 
       expect({
         middle: readMiddle(field),
@@ -1629,17 +1692,17 @@ describe('A list that the page changes during a movement', () => {
   describe.each([
     {
       stage: 'a scroll',
-      act: async (field: ScrollField) => {
-        await glide(getScroller(field), 13, 5);
+      act: async (_: ScrollField, { scroll }: HeldField) => {
+        await scroll(13, 5);
       },
     },
     {
       stage: 'the glide of a notch',
-      act: async (field: ScrollField) => {
+      act: async (field: ScrollField, { scroll }: HeldField) => {
         getScroller(field).dispatchEvent(
           new WheelEvent('wheel', { deltaY: NOTCH }),
         );
-        await glide(getScroller(field), 20, 2);
+        await scroll(20, 2);
       },
     },
     {
@@ -1664,7 +1727,7 @@ describe('A list that the page changes during a movement', () => {
         const field = await createField({ value: '40', max: '1000' });
         const scroller = getScroller(field);
         await whenFree();
-        await act(field);
+        await act(field, holdMovement(field));
         const { value } = field;
         const top = scroller.scrollTop;
         const scrollTo = vi.spyOn(scroller, 'scrollTo');
@@ -1697,8 +1760,11 @@ describe('A list that the page changes during a movement', () => {
         { min: from },
       );
       const log = recordEvents(field);
+      await whenFree();
+      const held = holdMovement(field);
 
-      await turnWheel(field, -NOTCH, 5, 20);
+      await held.turnWheel(-NOTCH, 5, 20);
+      await held.rest();
 
       expect({
         middle: readMiddle(field),
@@ -1719,11 +1785,29 @@ describe('A list that the page changes during a movement', () => {
     const log = recordEvents(field);
     await whenFree();
 
-    await glide(getScroller(field), -13, 20);
+    await holdMovement(field).scroll(-13, 20);
 
     expect({ middle: readMiddle(field), log }).toStrictEqual({
       middle: { text: '38', offset: 0, fontSize: 57 },
       log: ['input 39', 'input 38'],
+    });
+  });
+
+  it('should give the change of the number that the list now begins at when one step of a scroll goes far past it', async () => {
+    const field = await createChanging((changing) => {
+      changing.min = 38;
+    });
+    const log = recordEvents(field);
+    await whenFree();
+    const held = holdMovement(field);
+
+    await held.scroll(-ROW, 1);
+    await held.scroll(-3 * ROW, 1);
+    await held.rest();
+
+    expect({ middle: readMiddle(field), log }).toStrictEqual({
+      middle: { text: '38', offset: 0, fontSize: 57 },
+      log: ['input 39', 'input 38', 'change 38'],
     });
   });
 
@@ -1825,15 +1909,15 @@ describe('A list that the page changes during a movement', () => {
       );
       const log = recordEvents(field);
       await whenFree();
-      const scroller = getScroller(field);
+      const held = holdMovement(field);
       // A small movement, during which the list gets more numbers.
-      await glide(scroller, 3, 1);
+      await held.scroll(3, 1);
       field.min = 0;
 
       const [x, y] = centreOf(field);
       await commands.pointerPress(x, y + way);
       await commands.pointerRelease();
-      await whenRested(field);
+      await held.rest();
 
       expect({ middle: readMiddle(field), log }).toStrictEqual({
         middle: { text: '36', offset: 0, fontSize: 57 },
@@ -1846,7 +1930,7 @@ describe('A list that the page changes during a movement', () => {
     const field = await createField({ value: '37', min: '37', max: '1000' });
     await whenFree();
     field.focus();
-    await glide(getScroller(field), 20, 1);
+    await holdMovement(field).scroll(20, 1);
     field.min = 0;
     const spy = vi.spyOn(getScroller(field), 'scrollTo');
 
@@ -1867,6 +1951,7 @@ describe('A list that the page changes during a movement', () => {
     );
     const log = recordEvents(field);
     await whenFree();
+    const held = holdMovement(field);
     const spy = vi.spyOn(getScroller(field), 'scrollTo');
     field.focus();
 
@@ -1874,7 +1959,7 @@ describe('A list that the page changes during a movement', () => {
     await nextFrame();
     await nextFrame();
     const calls = [...spy.mock.calls];
-    await whenRested(field);
+    await held.rest();
 
     expect(calls).toStrictEqual([[{ top: 40 * ROW, behavior: 'smooth' }]]);
     expect({ middle: readMiddle(field), log }).toStrictEqual({
@@ -1909,9 +1994,10 @@ describe('A list that the page changes during a movement', () => {
     );
     const log = recordEvents(field);
     await whenFree();
+    const held = holdMovement(field);
 
-    await glide(getScroller(field), 13, 8);
-    await whenRested(field);
+    await held.scroll(13, 8);
+    await held.rest();
 
     expect({ middle: readMiddle(field), log }).toStrictEqual({
       middle: { text: '97', offset: 0, fontSize: 57 },
@@ -1920,22 +2006,27 @@ describe('A list that the page changes during a movement', () => {
   });
 
   /** Scrolls by 25 numbers towards the start, as a fast wheel does. */
-  async function scrollFarUp(field: ScrollField): Promise<void> {
-    const scroller = getScroller(field);
-    scroller.dispatchEvent(new WheelEvent('wheel', { deltaY: -25 * ROW }));
-    await glide(scroller, -5 * ROW, 5);
-    await whenRested(field);
+  async function scrollFarUp(
+    field: ScrollField,
+    { scroll, rest }: HeldField,
+  ): Promise<void> {
+    getScroller(field).dispatchEvent(
+      new WheelEvent('wheel', { deltaY: -25 * ROW }),
+    );
+    await scroll(-5 * ROW, 5);
+    await rest();
   }
 
   it('should reach the first number at once after the page changed it twice at rest', async () => {
     const field = await createField({ value: '37', min: '37' });
     await whenFree();
+    const held = holdMovement(field);
 
     field.min = 20;
     await nextFrame();
     field.min = 0;
     await nextFrame();
-    await scrollFarUp(field);
+    await scrollFarUp(field, held);
 
     expect(readMiddle(field).text).toBe('12');
   });
@@ -1950,17 +2041,17 @@ describe('A list that the page changes during a movement', () => {
       },
       { once: true },
     );
-    const changed = new Promise((resolve) => {
-      field.addEventListener('change', resolve, { once: true });
-    });
-    await glide(getScroller(field), -13, 4);
-    await changed;
+    const held = holdMovement(field);
+    await held.scroll(-13, 4);
+    // The movement ends. The scroll event of the rows' new places comes in the
+    // next frames.
+    vi.advanceTimersByTime(REST_MS);
     await nextFrame();
     await nextFrame();
 
     field.min = 0;
     await nextFrame();
-    await scrollFarUp(field);
+    await scrollFarUp(field, held);
 
     expect(readMiddle(field).text).toBe('12');
   });
@@ -1972,9 +2063,10 @@ describe('A list that the page changes during a movement', () => {
     });
     const log = recordEvents(field);
     await whenFree();
+    const held = holdMovement(field);
 
-    await glide(getScroller(field), 13, 8);
-    await whenRested(field);
+    await held.scroll(13, 8);
+    await held.rest();
 
     expect({ middle: readMiddle(field).text, log }).toStrictEqual({
       middle: '41',
@@ -2093,6 +2185,7 @@ describe('The glide of a notch', () => {
         async (field) => {
           field.min = from;
           await whenFree();
+          holdMovement(field);
           field.min = to;
           await nextFrame();
         },
