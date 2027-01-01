@@ -107,13 +107,13 @@ In `packages/core/src/controllers/useARIA.ts`.
 |  | The old fact | Now at | The text, or why it went |
 | --- | --- | --- | --- |
 | C39 | It copies the `aria-*` attributes from the host to the target | `useARIA` | "Mirrors the `aria-*` attributes that a page writes on a component's host" |
-| C40 | A change is written in a microtask, or at the next connect if that is first | `useARIA` | "is written to `target` in a microtask, or when the host connects if that is first." |
+| C40 | A change is written in a microtask, or at the next connect if that is first | `useARIA` | "A later change of the host's attribute is written in a microtask, or when the host connects if that is first." |
 | C41 | A call of `setOwnARIA` before the microtask writes the value at once, and the microtask writes it again | — | It went. The same value is written twice, so nobody does anything differently. |
-| C42 | It doesn't matter whether the host is connected | `useARIA` | "It doesn't matter whether the host is connected." |
+| C42 | It doesn't matter whether the host is connected | `useARIA` | "For a change, it doesn't matter whether the host is connected." |
 | C43 | An attribute that the host loses is transformed from `null` | `ARIATransformer`, unchanged | "or `null` if the host doesn't have the attribute." |
-| C44 | The host's current attributes are copied on each connect | — | It went. The caller does nothing differently for it: it is a case of "the last write stands", and the next item sends the caller to `setOwnARIA`. |
+| C44 | The host's current attributes are copied on each connect | `useARIA` | "An attribute that the host already has when you call the function is written to `target` when the host connects." And: "each connect writes the host's attributes again." The caller reads `target` after the connect, and writes a value that `setOwnARIA` can't set again after it. |
 | C45 | A transformed `null` gives the own value or no attribute. Any other value comes first, whatever the order of the changes | `useARIA`, `setOwnARIA`, `ARIATransformer` | "`target` has it while the mirrored value is `null`." And: "whatever the order in which the two change." And: "or no attribute if there is none." |
-| C46 | A value written in another way isn't kept, and the last write stands | `useARIA` | "A value that is written to `target` in another way isn't kept: the last write stands." |
+| C46 | A value written in another way isn't kept, and the last write stands | `useARIA` | "A value that is written to `target` in another way isn't kept: the last write stands" |
 | C47 | A connect doesn't remove what was written to the target after the host's loss, nor an attribute that the host never had | — | It went. These are two cases of "the last write stands", and in both the caller uses `setOwnARIA`. |
 | C48 | Attributes outside `aria-*` are ignored | `useARIA` | "Attributes outside the `aria-*` namespace, such as `role`, aren't mirrored." |
 | C49 | The transformer runs before each write and is the identity by default | `@param transform` | "Changes each value before it is written" And: "By default, the host's value is written as it is." |
@@ -317,11 +317,20 @@ The [feature proof](../reviews/core-jsdoc-1/feature-proof-claude.md) of `40d3427
 | `reviewer-2` | The class `AttributeClaimer` says that the next `set` writes a removed attribute again, and how the caller keeps it removed. Its first sentence says "gives them no value", because "hasn't written them" was wrong after a removal too |
 | `reviewer-3` | The conditions on `target` in `useFormActivation` and `useDisableableLinkable`, and on `props` in `useCSSProps`, are in their `@param`. The lists of the other changed JSDoc have no condition on one parameter of a function. Those of the class `ActiveDescendant` stay there, because §5.4 has a constructor link to its class for the conditions |
 | `reviewer-4` | `useDisableableLinkable` says what the other order does |
-| `reviewer-5` | The three sentences went: C44, C84 and C131 |
+| `reviewer-5` | Two sentences went: C84 and C131. C44 went too, and is back for `reviewer-8` |
 | `reviewer-6` | Both sentences say that the function tells the hook to choose the tab stop again |
 | `reviewer-7` | The pull request's description names the site's expression and its fixture |
 
 On the repaired text, core's build is equal to the one from `123f97c75` without comments, the examples type-check, and the [hover](checks/hover.txt) gives each text whole. The site builds from an empty content store. No example changed, so the probe didn't run again.
+
+## The answer to the recheck
+
+The [recheck](../reviews/core-jsdoc-1/recheck-claude.md) of `bdc5ffad7` has one finding, `reviewer-8`. It is right and is repaired, and the rows C40, C42, C44 and C46 have the repaired text.
+
+- **When to read `target`:** an attribute that the host already has is written when the host connects, and the caller reads `target` after that. The microtask, and the statement that the connection doesn't matter, are now said of a later change alone.
+- **When to write to `target`:** each connect writes the host's attributes again, and a value that `setOwnARIA` can't set, such as element references, is written again after each connect and each change of the host's attribute. `useTextFieldARIA` in `material-x` does both.
+
+Only comments changed: `useARIA.ts` is equal to the one of `813458112` without them. The recheck's probe has read the behavior that the text describes, so no probe ran again. The examples type-check, `fmt`, `lint` and `typecheck` of core pass, and the [hover](checks/hover.txt) gives the text whole.
 
 ## An observation outside the unit
 

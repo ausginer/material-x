@@ -4,7 +4,7 @@ getCurrent | words 36 | the whole text before the tags: true | tags:
 applyTabStop | words 89 | the whole text before the tags: true | tags:
 trackSlottedItems | words 203 | the whole text before the tags: true | tags: typeParam param param param returns
 nested | words 125 | the whole text before the tags: true | tags:
-useARIA | words 168 | the whole text before the tags: true | tags: param param param
+useARIA | words 229 | the whole text before the tags: true | tags: param param param
 setOwnARIA | words 106 | the whole text before the tags: true | tags: param param param
 useClickActivation | words 235 | the whole text before the tags: true | tags: param param
 useFormActivation | words 191 | the whole text before the tags: true | tags: param param

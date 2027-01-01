@@ -71,11 +71,16 @@ export function setOwnARIA(
  * The button has the host's `aria-pressed` while the host has one, and `false`
  * otherwise, whatever the order in which the two change.
  *
- * - A change of the host's attribute is written to `target` in a microtask, or
- *   when the host connects if that is first. So read `target` after that. It
+ * - An attribute that the host already has when you call the function is written
+ *   to `target` when the host connects. So read `target` after the connect.
+ * - A later change of the host's attribute is written in a microtask, or when the
+ *   host connects if that is first. So read `target` after that. For a change, it
  *   doesn't matter whether the host is connected.
  * - Set the component's own values with {@link setOwnARIA}. A value that is
- *   written to `target` in another way isn't kept: the last write stands.
+ *   written to `target` in another way isn't kept: the last write stands, and
+ *   each connect writes the host's attributes again. Where {@link setOwnARIA}
+ *   can't be used, as for element references, write the value again after each
+ *   connect and each change of the host's attribute.
  * - Attributes outside the `aria-*` namespace, such as `role`, aren't mirrored.
  *
  * @param host - The host element whose `aria-*` attributes are mirrored.
