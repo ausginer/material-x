@@ -1,0 +1,57 @@
+At 5af64a08e, not mutated. "load" is the machine's, of 12 processors, and other sessions caused it.
+"The unit's rows" are those with -t "A list that the page changes|right after the lowest number|at a press (above|below) the field"
+of scroll-field-scrolling.browser.test.ts.
+
+== The field's four behavior files and its spec file, one engine at a time
+== chromium  load 38.99 36.49 35.13
+exit 0
+ Test Files  5 passed (5)
+      Tests  372 passed (372)
+   Duration  211.41s (tests 95%, import 2%, worker 2%)
+== firefox  load 43.00 40.28 36.97
+exit 1
+     × should follow a smooth scroll that comes during the field's own way 6564ms
+     × should go on at once after a last step of 10 pixels to the place that the notch asked for 1211ms
+     × should follow a turn back in the middle of its way 2941ms
+ FAIL  |browser/firefox (firefox)| tests/scroll-field/scroll-field-scrolling.browser.test.ts:590 > The user's scrolling and the field's own way > should follow a smooth scroll that comes during the field's own way
+AssertionError: expected { value: 13, top: 676, changes: 2 } to strictly equal { value: +0, top: +0, changes: 1 }
+ FAIL  |browser/firefox (firefox)| tests/scroll-field/scroll-field-scrolling.browser.test.ts:2160 > The glide of a notch > should go on at once after a last step of 10 pixels to the place that the notch asked for
+AssertionError: expected { before: [ 2132 ], goings: [ 2132 ] } to strictly equal { before: [], goings: [ 2236 ] }
+ FAIL  |browser/firefox (firefox)| tests/scroll-field/scroll-field-scrolling.browser.test.ts:2350 > Many quick keys > should follow a turn back in the middle of its way
+AssertionError: expected { value: 51, middle: '51', events: 65 } to strictly equal { value: 48, middle: '48', events: 64 }
+ Test Files  1 failed | 4 passed (5)
+      Tests  3 failed | 344 passed | 23 skipped (370)
+   Duration  365.64s (tests 96%, worker 2%, import 1%, setup 1%)
+== webkit  load 56.53 54.49 45.25
+exit 1
+     × should leave the scrolling alone when a page writes the value back 1024ms
+     × should round 40 quick notches once 6490ms
+ FAIL  |browser/webkit (webkit)| tests/scroll-field/scroll-field-scrolling.browser.test.ts:690 > A notch of the wheel > should round 40 quick notches once
+AssertionError: expected { value: 134, changes: 1 } to strictly equal { value: 133, changes: 1 }
+ FAIL  |browser/webkit (webkit)| tests/scroll-field/scroll-field.browser.test.ts:581 > The events > should leave the scrolling alone when a page writes the value back
+AssertionError: expected 2 to be greater than 2
+ Test Files  2 failed | 3 passed (5)
+      Tests  2 failed | 329 passed | 37 skipped (368)
+   Duration  140.91s (tests 95%, worker 3%, import 2%)
+
+== The unit's rows with the browser and the test on two processors (taskset -c 0,1)
+two processors | firefox |  Tests 48 passed | 94 skipped (142) | load 76.91
+two processors | firefox |  Tests 48 passed | 94 skipped (142) | load 81.04
+two processors | firefox |  Tests 48 passed | 94 skipped (142) | load 74.09
+two processors | firefox |  Tests 48 passed | 94 skipped (142) | load 72.63
+two processors | firefox |  Tests 48 passed | 94 skipped (142) | load 57.34
+two processors | webkit |  Tests 48 passed | 92 skipped (140) | load 54.34
+two processors | webkit |  Tests 48 passed | 92 skipped (140) | load 54.26
+two processors | chromium |  Tests 55 passed | 89 skipped (144) | load 57.43
+two processors | chromium |  Tests 55 passed | 89 skipped (144) | load 57.93
+
+== The unit's rows with a page that is blocked
+  setInterval(() => { const until = performance.now() + 260; while (performance.now() < until); }, 600);
+at the end of scroll-field.fixtures.ts.
+page blocked 260ms in every 600ms | firefox |  Tests 48 passed | 94 skipped (142) | load 59.59
+page blocked 260ms in every 600ms | firefox |  Tests 48 passed | 94 skipped (142) | load 58.62
+page blocked 260ms in every 600ms | firefox |  Tests 48 passed | 94 skipped (142) | load 58.15
+page blocked 260ms in every 600ms | webkit |  Tests 48 passed | 92 skipped (140) | load 62.99
+page blocked 260ms in every 600ms | webkit |  Tests 48 passed | 92 skipped (140) | load 60.20
+page blocked 260ms in every 600ms | webkit |  Tests 48 passed | 92 skipped (140) | load 56.55
+page blocked 260ms in every 600ms | chromium |  Tests 55 passed | 89 skipped (144) | load 56.23
