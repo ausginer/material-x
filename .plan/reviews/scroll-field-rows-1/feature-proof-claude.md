@@ -123,3 +123,78 @@ The agent `comments` read `d3467c8c4..8af10b725` and has **no findings**. I chec
 - **The known limit is reached at a rate of 20 too, when the machine is also loaded.** At a load of 51 to 72, the new row failed 45 of 60 flings at that rate. It called 40 of them cut short, and 27 of those rested before 1045, some more than 20 rows short, where it is right to fail. In the other 5 the row's own wait of 500ms was over before the field had rested. The text of `RD-225`, none of 60 at 20, is true of its own runs. A rate alone doesn't describe the state.
 - **Without throttling, no fling was cut** in the 140 that were logged, at a load of 25 to 91. In the one that the row called cut short, the field's timer ran at the fling's end.
 - **The unit's report is incomplete in the same place.** It says that a call before the `scrollend` _"is the field's own way, which cuts the fling short"_, and its _Limit_ names only a fling that the field ends.
+
+## Second recheck at `0ea86b6bd`, 2027-01-01
+
+**Verdict: accepted. `recheck-1` is closed, and each property of #1277 r4 holds with its witness.** #1292 stays proven. `recheck-2-1` is new, tier C, on the text of a known limit in `RD-225`, and holds nothing back. The row can still fail at random in that limit alone. That took a forced pause of one of Chromium's processes, and was in none of 80 flings without one.
+
+**Read at** `0ea86b6bd7adf15be4f12de85c930ff68832b1ca`, against `8af10b725`. The row's repair is `0c4d30314`. **Contract:** #1277 r4, decisions at `614ca3b90`, #1292 r2, and the [ruling](../../scroll-field-rows-1/ruling.md).
+
+**Scope:** the fling's row, its comments, the unit's [report](../../scroll-field-rows-1/scroll-field-rows-report.md), the pull request's description and the limit's new text. **Not covered:** the runners of the merge queue.
+
+**Confirmed unchanged:** the field's source is that of `99a70c674`, and the row of #1292 is that of `48f6f384d`. So that row's mutations weren't repeated. No image changes, so no baselines proposal is owed.
+
+### Runs
+
+The [output](checks/recheck-2-runs.txt) has each run, and the [additions](checks/recheck-2-changes.txt) are there as diffs. The load was 14 to 54 on 12 cores, mostly from other sessions. One run added six busy loops, for three and a half minutes.
+
+- **The changed file whole, unmutated, one engine at a time:** all 87 rows pass in Chromium and all 69 in WebKit. In Firefox, all 72 passed in 2 of 5 runs. The one row that failed in the other 3 is _should follow a turn back in the middle of its way_, with 65 or 68 events in place of 64, and once on 49 in place of 48. That is #1272, which is open, and this unit doesn't change that row.
+- **`verify`** passed on this head in [run 53069684768](https://github.com/ausginer/material-x/actions/runs/53069684768), in Chromium.
+
+| Property of #1277 r4 | The change | Row of `0ea86b6bd` | Earlier row |
+| --- | --- | --- | --- |
+| 1 | None, load 30 | Passes: 20 of 20 | Not run |
+| 1 | None, load 49, with the six loops | Passes: 60 of 60 | Not run |
+| 1 | A swipe of 180px | Passes: 5 of 5 | `99a70c674`: fails 5 of 5 |
+| 1 | One task of 200ms, 100ms after the last `scroll` | Passes: 5 of 5. The field began before the `scrollend` in 4 | `8af10b725`: fails 5 of 5 |
+| 1 | A task of 250ms after each `scroll` | Passes: 5 of 5 | `8af10b725`: fails 5 of 5 |
+| 1 | A swipe of 173.5px, which ends on a number | Passes: 5 of 5 | Not run |
+| 2 | The browser snaps | Fails 3 of 3: 8 to 15 rows | Not run |
+| 3 | One number farther | Fails 3 of 3: 1047 for 1046 | Not run |
+| 4 | A finger's fling ends below 2px/ms, and below 1px/ms | Fails 3 of 3 each: a cut | Not run |
+| 4 | A `scroll` doesn't start the 200ms again | Fails 3 of 3: a cut | Not run |
+
+**The mutations of properties 2, 3 and 4 were all repeated, in Chromium alone,** because the other two engines don't run this row. None was read from the implementer's record.
+
+### The search for a further way to fail
+
+| What a busy machine can do | Flings that pass |
+| --- | --- |
+| Touch events come late: one of four by 100 to 1500ms, or each by 60ms | 33 of 33 |
+| One task of 300 or 700ms in the page, at the finger's end or during the fling | 40 of 40 |
+| Tasks of 30 to 380ms at random, through the whole fling | 12 of 12 |
+| One of Chromium's processes pauses for 150ms, 1000ms after the swipe began | 8 of 8 |
+| The GPU process pauses for 300ms, 250ms after the swipe began | **1 of 6** |
+| The GPU process pauses for 700ms, 100ms after the swipe began | **5 of 6** |
+| The browser process pauses for 500ms, 250ms after the swipe began | **2 of 6** |
+| The renderer pauses for 500ms, 250ms after the swipe began | **4 of 6** |
+| The GPU process for 400ms, or the browser process for 500ms, 1000ms after the swipe began | **0 of 8** |
+
+- **The swipe is safe,** because its command gives each event its own time, so a late event doesn't slow the fling.
+- **Each failure is in the known limit:** the field's 200ms ran out while the browser still had the fling. The row then finds fewer than 30 rows or a second `change`. In one fling the field rested on 1040 and the row expected 1041, because the field put back the number that it was already going to. r4 requires nothing of the row there.
+- **The row calls none of them a cut,** which is right by property 4: the field had stood still for 200ms.
+
+### One short pause reaches the known limit (recheck-2-1, tier C, on the text of `RD-225`)
+
+- **Finding:** the limit names _"a page that draws a frame less often than every 200ms"_, and says that _"a page that is busy for a moment doesn't do it"_. One pause is enough when it stops a process of Chromium and not only the page's own code.
+- **Why it is a problem:** whoever sees the row fail once on a busy runner reads in the limit that a busy moment can't be the cause, and looks for a defect in the field.
+- **Evidence:** with one pause of 220 or 300ms of the GPU or the browser process, 600 or 1000ms after the swipe began, the field began its own way early in 23 of 24 flings. In the other, it fired a `change` during the fling. 17 of the 24 rested 3 to 13 rows short. The row passed 23 of the 24, and the table above has the pauses that it fails.
+- **What the text has right:** a task in the page doesn't do it, here in 40 of 40 flings. Without a pause, none of 80 flings was cut, at a load of up to 49.
+- **Required property:** the limit's text says that one gap of more than 200ms between two frames can be enough, and that its readings of a busy moment are of tasks in the page.
+
+### The earlier findings
+
+- **`recheck-1`, closed.** The row passes whichever of the 200ms and the `scrollend` comes first, and still fails for each mutation of property 4.
+- **`reviewer-1` and `reviewer-2` stay closed.** r4 no longer slows the page, so the rate of `reviewer-2` is gone.
+- **The unit's report and the pull request's description follow r4,** and the report's table agrees with its output.
+
+### Comments
+
+The agent `comments` read `8af10b725..0ea86b6bd` and has **no findings**. I checked each comment of the row against `useScrolling.ts`, and they are true. The unit changes no JSDoc.
+
+- **It read** the changed test file up to line 529, which has every changed comment, and `useScrolling.ts` and `scroll-field.fixtures.ts`.
+- **Its growth report:** _"No JSDoc of an exported declaration or its member changed."_
+
+### For the coordinator
+
+**#1272 can stop this pull request in the merge queue,** whose Firefox runs the same file. It failed in 3 of 5 runs here, at a load of 14 to 27.
