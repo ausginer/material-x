@@ -1,0 +1,118 @@
+# The additions to the fling's row for the second recheck at 0ea86b6bd, as diffs of a copy of the file. All were removed after the runs.
+# The mutations of properties 2 and 3 and the two cuts of property 4 are those of changes.txt.
+
+# The trace, with 5 flings. A swipe of 180px or 173.5px changes the swipe's number alone.
+# packages/material-x/tests/scroll-field/scroll-field-scrolling.browser.test.ts
+@@ -431,6 +431,6 @@
+
+ describe('The way of a scroll', () => {
+-  it.runIf(hasTouch)(
+-    'should go on to the nearest number from where a long fling ends',
++  it.runIf(hasTouch).each(Array.from({ length: 5 }, (_, i) => i))(
++    'should go on to the nearest number from where a long fling ends %i',
+     { timeout: 30_000 },
+     async () => {
+@@ -442,4 +442,11 @@
+       const log = recordEvents(field);
+       const scroller = getScroller(field);
++      const T: string[] = []; let LS = 0, GAP = 0, N = 0; const T0 = performance.now();
++      const TP = () => (scroller.scrollTop / ROW).toFixed(2);
++      const block = (ms: number) => { const s0 = performance.now(); while (performance.now() - s0 < ms) {} };
++      field.shadowRoot!.addEventListener('scroll', () => { const t = performance.now(); if (LS) GAP = Math.max(GAP, t - LS); LS = t; N += 1; }, { capture: true });
++      field.shadowRoot!.addEventListener('scrollend', () => { T.push('scrollend ' + TP() + ' +' + (performance.now() - LS).toFixed(0)); }, { capture: true });
++      field.addEventListener('change', () => { T.push('change ' + field.value + ' at ' + (performance.now() - T0).toFixed(0) + 'ms'); });
++
+       // When the field may begin its own way to a number: at a `scrollend`, or
+       // once it has stood still. On a busy machine, either can come first.
+@@ -467,5 +474,5 @@
+       const scrollTo = scroller.scrollTo.bind(scroller);
+       vi.spyOn(scroller, 'scrollTo').mockImplementation((...args) => {
+-        start = scroller.scrollTop;
++        start = scroller.scrollTop; T.push('start ' + TP() + ' +' + (performance.now() - LS).toFixed(0));
+
+         if (performance.now() < allowedFrom) {
+@@ -479,4 +486,5 @@
+       });
+
++
+       await swipe(field, -200, 30);
+       // No fixed time is long enough for a fling on a busy machine.
+@@ -487,4 +495,5 @@
+       // A fling that ends on a number leaves the field where it is.
+       const place = (start ?? scroller.scrollTop) / ROW;
++      console.log('FLING', place.toFixed(2), field.value, 'cuts', cuts.length, 'changes', countChanges(log), 'offset', readMiddle(field).offset, 'scrolls', N, 'gap', GAP.toFixed(0), '[' + T.join(', ') + ']');
+       expect(cuts).toStrictEqual([]);
+       // Farther than the rows that are drawn at its start. A fling that the
+# One task of 200ms, 100ms after the fling's last scroll, added after the trace
+{ let t0: any; let done = false; scroller.addEventListener('scroll', () => { clearTimeout(t0); if (!done && scroller.scrollTop > 1031 * ROW) t0 = setTimeout(() => { done = true; block(200); }, 100); }); }
+
+# A task of 250ms after each scroll of the fling, added after the trace
+scroller.addEventListener('scroll', () => { if (scroller.scrollTop > 1005 * ROW && !T.some((t) => t.startsWith('start'))) setTimeout(() => block(250)); });
+
+# The third mutation of property 4: a scroll of the fling does not start the 200ms again
+# packages/material-x/src/scroll-field/hooks/useScrolling.ts
+@@ -479,5 +479,7 @@
+     middle = placeAt(0);
+     draw(middle);
+-    wait();
++    if (turn || destination !== null) {
++      wait();
++    }
+
+     if (destination !== null) {
+# Late touch events: `late` has the ms before each event, and the events keep their own times
+# packages/material-x/tests/support/input-commands.node.ts
+@@ -205,4 +205,17 @@
+     });
+   }),
++  swipeLate: defineBrowserCommand<any[]>(async (context, from, to, duration, late): Promise<void> => {
++    const { page } = context as unknown as Context;
++    const session = await openSession(page);
++    const steps = Math.ceil(duration / 8);
++    const start = Date.now();
++    for (let step = 0; step <= steps; step += 1) {
++      await sleep(Math.max(0, start + step * 8 - Date.now()) + (late[step] ?? 0));
++      const [x, y] = [0, 1].map((axis) => from[axis]! + ((to[axis]! - from[axis]!) * step) / steps);
++      await session.send('Input.dispatchTouchEvent', { type: step ? 'touchMove' : 'touchStart', touchPoints: [{ x, y, id: 0 }], timestamp: (start + step * 8) / 1000 });
++    }
++    await sleep(late[steps + 1] ?? 0);
++    await session.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [], timestamp: (start + steps * 8) / 1000 });
++  }),
+   swipe: defineBrowserCommand<
+     [readonly [number, number], readonly [number, number], number]
+# The cases, 3 flings each: [["before move 1",300,[0,300]],["before move 1",700,[0,700]],["before move 1",1500,[0,1500]],["before move 2",300,[0,0,300]],["before move 2",1000,[0,0,1000]],["before the last move",300,[0,0,0,0,300]],["before the last move",1000,[0,0,0,0,1000]],["before touchend",100,[0,0,0,0,0,100]],["before touchend",300,[0,0,0,0,0,300]],["before touchend",1000,[0,0,0,0,0,1000]],["each event",60,[60,60,60,60,60,60]]]
+
+# A pause of Chromium's GPU, renderer or browser process, `after` ms from the start of the swipe
+# packages/material-x/tests/support/input-commands.node.ts
+@@ -10,4 +10,5 @@
+  * are the viewport's CSS pixels.
+  */
++import { execFileSync } from 'node:child_process';
+ import { setTimeout as sleep } from 'node:timers/promises';
+ import { defineBrowserCommand } from '@vitest/browser';
+@@ -205,4 +206,16 @@
+     });
+   }),
++  stall: defineBrowserCommand<any[]>(async (_context, kind, after, ms): Promise<string> => {
++    const rows = execFileSync('ps', ['-eo', 'pid=,ppid=,args='], { encoding: 'utf8', maxBuffer: 1e8 }).split('\n').map((l) => /^\s*(\d+)\s+(\d+)\s+(.*)$/.exec(l)).filter(Boolean).map((m) => ({ pid: +m![1]!, ppid: +m![2]!, args: m![3]! }));
++    const mine = new Set([process.pid]);
++    for (let grew = true; grew; ) { grew = false; for (const r of rows) if (!mine.has(r.pid) && mine.has(r.ppid)) { mine.add(r.pid); grew = true; } }
++    const all = rows.filter((r) => mine.has(r.pid) && /^\S*(chrome|headless_shell)\s/.test(r.args));
++    const hit = all.filter((r) => kind === 'gpu' ? r.args.includes('--type=gpu-process') : kind === 'renderer' ? r.args.includes('--type=renderer') : !r.args.includes('--type='));
++    await sleep(after);
++    for (const r of hit) process.kill(r.pid, 'SIGSTOP');
++    await sleep(ms);
++    for (const r of hit) process.kill(r.pid, 'SIGCONT');
++    return kind + ' x' + hit.length;
++  }),
+   swipe: defineBrowserCommand<
+     [readonly [number, number], readonly [number, number], number]
+# The body of each case, in place of the swipe. The cases are in recheck-2-runs.txt, 4 flings each.
+const C = [["none"]][Math.floor(_i / 1)]; T.push('CASE ' + C.join(' '));
+ let stalled: any;
+ if (C[0] === 'task at touchend') scroller.addEventListener('touchend', () => setTimeout(() => block(C[1])));
+ else if (C[0].startsWith('task at')) { let d = false; scroller.addEventListener('scroll', () => { if (!d && scroller.scrollTop > Number(C[0].split(' ')[2]) * ROW) { d = true; setTimeout(() => block(C[1])); } }); }
+ else if (C[0] === 'random tasks') { let on = true; const next = () => { if (on) setTimeout(() => { block(30 + Math.random() * 350); next(); }, Math.random() * 150); }; next(); field.addEventListener('change', () => { on = false; }); }
+ else if (C[0] !== 'none') { stalled = (commands as any).stall(C[0], C[1], C[2]).then((r: string) => T.push(r)); }
+ await swipe(field, -200, 30);
+
