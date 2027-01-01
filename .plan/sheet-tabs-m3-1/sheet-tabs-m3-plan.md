@@ -174,6 +174,42 @@ The probes read a form with these three. Every row of T4 and T6 in forced colors
 - **Runs in Chromium:** the plan's list passes, and the site's rows too, after one of them ran again. It reads a frame of a page that loads in parts, and failed while another session loaded the machine.
 - **Not read:** WebKit, which skips the forced-colors rows, and the site's code card in forced colors with this sheet.
 
+## After the third recheck
+
+**Amended 2027-01-01 by the architect, at `fe71120cd`,** on the coordinator's task after [the third recheck](../reviews/sheet-tabs-m3-1/feature-proof-recheck-3-claude.md). `RD-291` extends property 5 to the page around the tabs, and property 8 gives up `position: static` on the part. The [readings](checks/after-recheck-3.txt) are from [one probe](checks/line-placement.browser.test.ts.txt), in Chromium and Firefox.
+
+| Finding | Answer |
+| --- | --- |
+| `reviewer-15` | Right, and the plan's choice of `contain: layout` caused it. The bar goes back to `position: relative`, and the case that the containment was for is given up and named |
+| `reviewer-16` | The implementer's. The comment says why the line is a border image: the image can reach beyond its box and gives the bar nothing to scroll |
+
+**Why the case is given up, and not repaired once more.** The containment was there only for `position: static` on the part `bar`. The plan's reason for that case was a page that undoes its own `sticky`, and it doesn't hold: `sticky` on the part never keeps the bar in view, in either engine, because the host is as tall as the bar. We know no other page that writes it. Three other ways to cover it were weighed:
+
+| On the bar in forced colors | The page around the tabs | The line with `position: static` |
+| --- | --- | --- |
+| `position: relative` | The same as outside forced colors in every reading | Not under the tabs, but at the bottom of the nearest positioned box |
+| `contain: layout` | The baseline, the page's scroll and a fixed box in a tab change | Right |
+| `will-change: transform`, which the recheck read | A fixed box in a tab changes | Right, until the page sets its own `will-change` |
+| `will-change: position` | The same in every reading, but the bar becomes a stacking context | Right, until the page sets its own `will-change` |
+
+**The rest of property 8 stays.** Each other case that it covers holds with the form that the branch has, and none needs code of its own beyond that form: the element in place of a pseudo-element, the border inside the box, and the image's reach.
+
+**What the implementer does:**
+
+1. In forced colors, the bar is `position: relative` and has no `contain`. This replaces the third point of _The form_ in _After the second recheck_. The line's element and its styles don't change.
+2. The sheet's two comments: `reviewer-16`, and the one on the containment, which goes with it.
+3. T6 loses its case `position: static`, and its witness _"the bar positioned with `relative`"_ with it. T8 is added.
+
+| Row | Property | Witness |
+| --- | --- | --- |
+| **T8.** The same readings outside forced colors and in them, for a fixed bar: how far a title is from the tabs' top edge, in a flex row with `align-items: baseline`; and how far a page's own 300px box with `overflow: auto` scrolls, with four tabs that the page makes 150px wide. Outside forced colors the second one is more than 0 | `RD-291` 5 | `contain: layout` on the bar |
+
+- **Checked with the source as it will be:** with `position: relative` in place of the containment, `tabs-reduced-motion.browser.test.ts` and `tabs.browser.test.ts` pass in Chromium and Firefox, except T6's case `position: static`. So T4, T7 and the rest of T6 don't need the containment.
+- **The fixed box in a tab has no row.** It rejects `will-change: transform`, and the probe shows it.
+- **The images.** None should change, because the line has the same box and the same paint. The implementer confirms it for the two forced-colors images by their hashes.
+- **The merge of `main`:** at `123f97c75` it has no conflict, and `main` changes nothing of the tabs. Since #1333, `static` type-checks the examples in JSDoc. The implementer merges `main` before the last run.
+- **The runs, in Chromium:** the behavior and spec files of the tabs, then the package's typecheck and lint. T8 and its witness also run in Firefox, because the repair answers a finding in both.
+
 ## Questions for the owner
 
 None.
