@@ -1,0 +1,18 @@
+node .plan/tabs-scroll-2/probes/icon-first.ts <dist>, 2027-01-01, on the fixture's build of slot k at 494bd7b08, whose tabs, tab, template and fixture page are those of 6144ffed1.
+The second line of each element is a run without the reads between the definitions.
+
+chromium 158.0.8127.18
+  mx-link-tabs: scrolled 234 of 234, mx-icon 234 of 234, mx-link-tab 234 of 234, mx-link-tabs 0 of 234, end 234 of 234
+  mx-link-tabs: scrolled 234 of 234, end 234 of 234
+  mx-tabs: scrolled -233 of 234, mx-icon -233 of 234, mx-tab -233 of 234, mx-tabs 0 of 234, end -233 of 234
+  mx-tabs: scrolled -233 of 234, end -233 of 234
+firefox 159.0
+  mx-link-tabs: scrolled 248.5 of 249, mx-icon 248.5 of 249, mx-link-tab 248.5 of 249, mx-link-tabs 0 of 249, end 248.5 of 249
+  mx-link-tabs: scrolled 248.5 of 249, end 248.5 of 249
+  mx-tabs: scrolled -248.5 of 249, mx-icon -248.5 of 249, mx-tab -248.5 of 249, mx-tabs 0 of 249, end -248.5 of 249
+  mx-tabs: scrolled -248.5 of 249, end -248.5 of 249
+webkit 27.2
+  mx-link-tabs: scrolled 249 of 249, mx-icon 249 of 249, mx-link-tab 0 of 249, mx-link-tabs 0 of 249, end 0 of 249
+  mx-link-tabs: scrolled 249 of 249, end 0 of 249
+  mx-tabs: scrolled -249 of 249, mx-icon -249 of 249, mx-tab 0 of 249, mx-tabs 0 of 249, end 0 of 249
+  mx-tabs: scrolled -249 of 249, end 0 of 249
