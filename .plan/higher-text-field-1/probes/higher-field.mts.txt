@@ -1,0 +1,52 @@
+// Does the trial of #1357, the control at the start of its row, still hold on the code that #1355 merged, where does the caret go after a press below the value's line, and where do the multiline field and the select draw their value?
+// <scratch>/head.js is a bundle of the built entries text-field, multiline-text-field, select, option and icon at f2890e072. Run: ENG=<engine> node <this file>.
+import { createRequire } from 'node:module';
+import { readFile } from 'node:fs/promises';
+const ROOT='<repository>',S='<scratch>';
+const MX=ROOT+'/packages/material-x';
+const require=createRequire(MX+'/package.json');
+const pw=require('playwright');
+const font=(await readFile(MX+'/tests/support/fonts/material-symbols-subset.ttf')).toString('base64');
+const rob=(await readFile(ROOT+'/node_modules/@fontsource/roboto/files/roboto-latin-400-normal.woff2')).toString('base64');
+const engine=process.env.ENG??'chromium';
+const IC='<mx-icon slot="lead">archive</mx-icon>',PX='<span slot="prefix">$</span>',SX='<span slot="suffix">kg</span>',LB='<span slot="label">Name</span>',SU='<span slot="support">Support</span>';
+const f=(t,o,st,inner,at='')=>'<'+t+' '+o+' '+at+' value="1234567890" style="inline-size:260px;'+st+'">'+inner+(t==='mx-select'?'<mx-option value="1234567890">1234567890</mx-option>':'')+'</'+t+'>';
+const beside=x=>'<div style="display:flex;gap:8px">'+x+'<mx-text-field style="inline-size:120px" value="x"><span slot="label">B</span><span slot="support">A long supporting text of three lines or so in here</span></mx-text-field></div>';
+const cases=[];
+for(const t of ['mx-text-field','mx-multiline-text-field','mx-select'])for(const o of ['','outlined'])for(const l of [LB,'']){
+ const n=t.slice(3)+' '+(o||'filled')+(l?' label':' no label')+' ',all=l+IC+(t==='mx-select'?'':PX+SX);
+ cases.push([n+'of the usual height',f(t,o,'',all+SU)],[n+'[block-size:100px]',f(t,o,'block-size:100px',all+SU)],[n+'stretched beside a higher field',beside(f(t,o,'',all))]);
+ if(t!=='mx-text-field')continue;
+ for(const st of ['min-block-size:100px','block-size:40px','--md-text-field-container-height:72px','--md-text-field-container-height:72px;block-size:120px','--md-text-field-input-line-height:30px','--md-text-field-input-line-height:30px;block-size:100px'])cases.push([n+'['+st+']',f(t,o,st,all+SU)]);
+ cases.push([n+'disabled [block-size:100px]',f(t,o,'block-size:100px',all+SU,'disabled')]);
+ for(const y of ['number','password','search','email'])cases.push([n+y+' [block-size:100px]',f(t,o,'block-size:100px',all+SU,'type='+y)]);
+}
+const b=await pw[engine].launch();
+const read=async(trial,pct)=>{
+ const ctx=await b.newContext({viewport:{width:600,height:900},reducedMotion:'reduce',...(engine==='chromium'?{isMobile:true,hasTouch:true}:{})});const p=await ctx.newPage();p.on('pageerror',e=>console.log('ERR',e.message));
+ await p.setContent('<!doctype html><meta name=viewport content="width=device-width"><style>html{-webkit-text-size-adjust:'+pct+'%;text-size-adjust:'+pct+'%}@font-face{font-family:"Material Symbols Outlined";src:url(data:font/ttf;base64,'+font+')}@font-face{font-family:Roboto;src:url(data:font/woff2;base64,'+rob+')}:root{--md-ref-typeface-plain:Roboto;--md-ref-typeface-brand:Roboto}body{font-family:Roboto;margin:16px}.c{margin-block-end:16px;padding-block-start:24px;display:flow-root}</style><body>'+cases.map(c=>'<div class=c>'+c[1]+'</div>').join(''));
+ await p.addScriptTag({type:'module',content:await readFile(S+'/head.js','utf8')});
+ await p.evaluate(async()=>{await document.fonts.load('24px "Material Symbols Outlined"');await document.fonts.load('16px Roboto')});
+ await p.waitForTimeout(500);
+ if(trial)await p.evaluate(()=>{for(const h of document.querySelectorAll('mx-text-field')){const s=new CSSStyleSheet();s.replaceSync('input.input{align-self:start}');h.shadowRoot.adoptedStyleSheets=[...h.shadowRoot.adoptedStyleSheets,s]}});
+ await p.waitForTimeout(200);
+ const R=await p.evaluate(()=>[...document.querySelectorAll('.c')].map(c=>{const h=c.querySelector('mx-select,mx-multiline-text-field')??c.querySelector('mx-text-field'),r=h.shadowRoot,H=h.getBoundingClientRect();const mid=x=>Math.round(((x.top+x.bottom)/2-H.top)*10)/10,m=e=>e?mid(e.getBoundingClientRect()):'-';const I=r.querySelector('.input'),B=I.getBoundingClientRect();let v;
+  if(h.localName==='mx-select'){const g=document.createRange();g.selectNodeContents(I);v=mid(g.getBoundingClientRect())}else if(I.localName==='textarea'){const top=B.top-H.top;v=Math.round((top+parseFloat(getComputedStyle(I).lineHeight)/2)*10)/10}else v=mid(B);
+  return 'container '+Math.round(r.querySelector('.notched-outline').getBoundingClientRect().height*10)/10+' high, middles: value '+v+' prefix '+m(h.querySelector('[slot=prefix]'))+' suffix '+m(h.querySelector('[slot=suffix]'))+' icon '+m(h.querySelector('[slot=lead]'))}));
+ const presses=[];
+ if(pct===100)for(const [n,ys] of [['text-field filled label of the usual height',[36,52]],['text-field filled label [block-size:100px]',[4,36,62,76]],['text-field outlined label [block-size:100px]',[4,28,58,76]]]){
+  const h=p.locator('.c').nth(cases.findIndex(c=>c[0]===n)).locator('mx-text-field');await h.scrollIntoViewIfNeeded();const ix=await h.evaluate(e=>e.shadowRoot.querySelector('.input').getBoundingClientRect().left);
+  for(const y of ys)for(const had of [false,true]){
+   await p.evaluate(()=>document.activeElement?.blur?.());await p.waitForTimeout(600);
+   if(had)await h.evaluate(e=>{e.focus();e.shadowRoot.querySelector('.input').setSelectionRange(2,2)});
+   const bx=await h.boundingBox();await p.mouse.click(ix+40,bx.y+y);
+   presses.push(n+', at '+y+'px, '+(had?'with the focus and the caret at 2':'without the focus')+': '+await h.evaluate(e=>(document.activeElement===e?'focus':'NO FOCUS')+', caret at '+e.shadowRoot.querySelector('.input').selectionStart));}}
+ await ctx.close();return {R,presses};
+};
+for(const pct of engine==='chromium'?[100,200]:[100]){
+ const a=await read(false,pct),t=await read(true,pct);
+ console.log('\n## '+engine+', '+pct+'%: as built, then with the trial where it differs');
+ cases.forEach((c,i)=>console.log(c[0]+'\n    '+a.R[i]+(a.R[i]===t.R[i]?'':'\n    '+t.R[i])));
+ if(pct===100){console.log('\n### '+engine+': a press 40px after the start of a value of 10 digits, as built, then with the trial where it differs');a.presses.forEach((x,i)=>console.log(x+(x===t.presses[i]?'':'\n    '+t.presses[i])));}
+}
+await b.close();
