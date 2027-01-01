@@ -1,0 +1,26 @@
+import { readFileSync, writeFileSync } from 'node:fs';
+const [, , name, root] = process.argv;
+const T = root + '/src/text-field/text-field.ts';
+const C = root + '/src/text-field/TextFieldCore.ts';
+const CORE_SYNC = 'sync = (element: TextFieldCore): void => element.#sync();';
+const M = {
+  // Property 1: its mechanism is gone.
+  'no-sync': [T, '        sync(this);\n', ''],
+  // Property 1: a removed type doesn't write.
+  'no-sync-on-removal': [T, '        sync(this);\n', '        if (newValue !== null) sync(this);\n'],
+  // Property 1: written before the input has its type.
+  'sync-first': [T, /( +setAttribute\(input\(this\), 'type', newValue\);\n)([^]*?)( +sync\(this\);\n)/, '$3$1$2'],
+  // Property 1: the form value alone, and the state alone.
+  'form-value-only': [C, CORE_SYNC, 'sync = (element: TextFieldCore): void => { internals(element).setFormValue(element.#input.value); };'],
+  'state-only': [C, CORE_SYNC, "sync = (element: TextFieldCore): void => { toggleState(internals(element), 'populated', !!element.#input.value); };"],
+  // Property 2: the repair writes the value property.
+  'writes-value': [T, '        sync(this);\n', '        this.value = this.value;\n'],
+  // Property 2: the change of type fires the events.
+  'fires-input': [T, '        sync(this);\n', "        sync(this);\n        this.dispatchEvent(new Event('input'));\n"],
+  'fires-change': [T, '        sync(this);\n', "        sync(this);\n        this.dispatchEvent(new Event('change'));\n"],
+};
+const [file, from, to] = M[name];
+const text = readFileSync(file, 'utf8');
+const next = text.replace(from, to);
+if (next === text) throw new Error('nothing changed: ' + name);
+writeFileSync(file, next);

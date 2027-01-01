@@ -1,0 +1,219 @@
+# The last recheck's readings in Chromium at a0fdd9d38 on the package built from it, 2026-12-30. The finger is a dispatched touch.
+
+## probes/recheck-3.ts head, 40 moments and 5 runs a case
+# chromium 158.0.8127.18, head
+moment: the page writes 500, the finger goes on up | 40 of 40 right | rows past what is due: -0.5 x10, 0 x20, 0.5 x10
+moment: the page writes 500, the finger goes on down | 40 of 40 right | rows past what is due: -0.5 x8, 0 x20, 0.5 x12
+moment: the page changes the max | 40 of 40 right | rows past what is due: -0.5 x12, 0 x20, 0.5 x8
+moment: the page writes 500 and a new max | 40 of 40 right | rows past what is due: -0.5 x13, 0 x20, 0.5 x7
+# the time between two touchmove events of a drag: median 69ms, 95% 106ms, longest 233ms, 6203 gaps
+disabled and enabled in one task at 42, 5 rows | 45 or 42 | 45 [input 41, input 42, input 43, input 44, input 45, change 45] x5
+disabled for 50ms at 42, 5 rows | 45 or 42 | 45 [input 41, input 42, input 43, input 44, input 45, change 45] x5
+disabled for 50ms at 42, 3 rows, half a row, a rest of 500ms, 2 rows | 45 [input 41, input 42, input 43, change 43, RESTED, input 44, input 45, change 45] x2; 45 [input 41, input 42, input 43, RESTED, change 43, input 44, input 45, change 45] x1; 46 [input 41, input 42, input 43, input 44, change 44, RESTED, input 45, input 46, change 46] x2
+three notches glide, a finger comes down, 500 is written, 1 row | 501 | 501 [input 42, input 45, input 47, ACT 47, input 501, change 501] x5
+a notch glides, a finger comes down, 500 is written, the finger trembles by 1px | 500 | 500 [input 42, ACT 42] x5
+a finger drags by 2 rows, 500 is written, the finger trembles by 1px | 500 | 500 [input 41, input 42, ACT 42] x5
+a finger drags by 2 rows, 500 is written, 10px more and a lift | 500, no event | 500 [input 41, input 42, ACT 42] x5
+a zoom of 1.25 at 42, 3 rows, a rest of 500ms, 2 rows of the zoom | 44 | 44 [input 41, input 42, RESTED, input 43, input 44, change 44] x5
+a write of 500 and a zoom at 42, 5 rows | 500, no event | 500 [input 41, input 42] x5
+the page takes each number back to 40, 5 rows and back by 8 | about 35 | 32 [input 41, input 41, input 41, input 41, input 41, input 41, input 41, input 39, input 38, input 37, input 36, input 35, input 34, input 33, input 32, change 32] x3; 32 [input 41, input 41, input 41, input 41, input 41, input 41, input 41, input 41, input 39, input 38, input 37, input 36, input 35, input 34, input 33, input 32, change 32] x2
+a loop of 10 from 8, 8 is written at 1, 7 rows | about 2 | 2 [input 9, input 0, input 1, input 9, input 0, input 1, input 2, change 2] x5
+
+## probes/recheck-3.ts before: useScrolling.ts of 20ec0fcae
+# chromium 158.0.8127.18, before
+moment: the page writes 500, the finger goes on up | 10 of 40 right | rows past what is due: -6 x2, -5.5 x3, -5 x3, -4.5 x4, -4 x3, -3.5 x3, -3 x4, -2.5 x3, -2 x3, -1.5 x4, -1 x3, -0.5 x3, 0 x2
+    at 4px: due 505.9, 500 [ACT 40]
+    at 12px: due 505.8, 500 [ACT 40]
+    at 20px: due 505.6, 500 [ACT 40]
+    at 27px: due 505.5, 500 [ACT 40]
+    at 35px: due 505.3, 500 [ACT 40]
+    at 43px: due 505.2, 500 [input 41, ACT 41]
+    at 51px: due 505.0, 500 [input 41, ACT 41]
+    at 59px: due 504.9, 500 [input 41, ACT 41]
+    at 66px: due 504.7, 500 [input 41, ACT 41]
+    at 74px: due 504.6, 500 [input 41, ACT 41]
+    at 82px: due 504.4, 500 [input 41, ACT 41]
+    at 90px: due 504.3, 500 [input 41, ACT 41]
+    at 98px: due 504.1, 500 [input 41, input 42, ACT 42]
+    at 105px: due 504.0, 500 [input 41, input 42, ACT 42]
+    at 113px: due 503.8, 500 [input 41, input 42, ACT 42]
+    at 121px: due 503.7, 500 [input 41, input 42, ACT 42]
+    at 129px: due 503.5, 500 [input 41, input 42, ACT 42]
+    at 137px: due 503.4, 500 [input 41, input 42, ACT 42]
+    at 144px: due 503.2, 500 [input 41, input 42, ACT 42]
+    at 152px: due 503.1, 500 [input 41, input 42, input 43, ACT 43]
+    at 160px: due 502.9, 500 [input 41, input 42, input 43, ACT 43]
+    at 168px: due 502.8, 500 [input 41, input 42, input 43, ACT 43]
+    at 176px: due 502.6, 500 [input 41, input 42, input 43, ACT 43]
+    at 183px: due 502.5, 500 [input 41, input 42, input 43, ACT 43]
+    at 191px: due 502.3, 500 [input 41, input 42, input 43, ACT 43]
+    at 199px: due 502.2, 500 [input 41, input 42, input 43, input 44, ACT 44]
+    at 207px: due 502.0, 500 [input 41, input 42, input 43, input 44, ACT 44]
+    at 215px: due 501.9, 500 [input 41, input 42, input 43, input 44, ACT 44]
+    at 222px: due 501.7, 500 [input 41, input 42, input 43, input 44, ACT 44]
+    at 230px: due 501.6, 500 [input 41, input 42, input 43, input 44, ACT 44]
+moment: the page writes 500, the finger goes on down | 10 of 40 right | rows past what is due: 0 x2, 0.5 x3, 1 x3, 1.5 x4, 2 x3, 2.5 x3, 3 x4, 3.5 x3, 4 x3, 4.5 x4, 5 x3, 5.5 x3, 6 x2
+    at 4px: due 494.1, 500 [ACT 40]
+    at 12px: due 494.2, 500 [ACT 40]
+    at 20px: due 494.4, 500 [ACT 40]
+    at 27px: due 494.5, 500 [ACT 40]
+    at 35px: due 494.7, 500 [ACT 40]
+    at 43px: due 494.8, 500 [input 39, ACT 39]
+    at 51px: due 495.0, 500 [input 39, ACT 39]
+    at 59px: due 495.1, 500 [input 39, ACT 39]
+    at 66px: due 495.3, 500 [input 39, ACT 39]
+    at 74px: due 495.4, 500 [input 39, ACT 39]
+    at 82px: due 495.6, 500 [input 39, ACT 39]
+    at 90px: due 495.7, 500 [input 39, ACT 39]
+    at 98px: due 495.9, 500 [input 39, input 38, ACT 38]
+    at 105px: due 496.0, 500 [input 39, input 38, ACT 38]
+    at 113px: due 496.2, 500 [input 39, input 38, ACT 38]
+    at 121px: due 496.3, 500 [input 39, input 38, ACT 38]
+    at 129px: due 496.5, 500 [input 39, input 38, ACT 38]
+    at 137px: due 496.6, 500 [input 39, input 38, ACT 38]
+    at 144px: due 496.8, 500 [input 39, input 38, ACT 38]
+    at 152px: due 496.9, 500 [input 39, input 38, input 37, ACT 37]
+    at 160px: due 497.1, 500 [input 39, input 38, input 37, ACT 37]
+    at 168px: due 497.2, 500 [input 39, input 38, input 37, ACT 37]
+    at 176px: due 497.4, 500 [input 39, input 38, input 37, ACT 37]
+    at 183px: due 497.5, 500 [input 39, input 38, input 37, ACT 37]
+    at 191px: due 497.7, 500 [input 39, input 38, input 37, ACT 37]
+    at 199px: due 497.8, 500 [input 39, input 38, input 37, input 36, ACT 36]
+    at 207px: due 498.0, 500 [input 39, input 38, input 37, input 36, ACT 36]
+    at 215px: due 498.1, 500 [input 39, input 38, input 37, input 36, ACT 36]
+    at 222px: due 498.3, 500 [input 39, input 38, input 37, input 36, ACT 36]
+    at 230px: due 498.4, 500 [input 39, input 38, input 37, input 36, ACT 36]
+moment: the page changes the max | 10 of 40 right | rows past what is due: -6 x2, -5.5 x3, -5 x3, -4.5 x4, -4 x3, -3.5 x3, -3 x4, -2.5 x3, -2 x3, -1.5 x4, -1 x3, -0.5 x3, 0 x2
+    at 4px: due 45.9, 40 [ACT 40]
+    at 12px: due 45.8, 40 [ACT 40]
+    at 20px: due 45.6, 40 [ACT 40]
+    at 27px: due 45.5, 40 [ACT 40]
+    at 35px: due 45.3, 40 [ACT 40]
+    at 43px: due 46.2, 41 [input 41, ACT 41]
+    at 51px: due 46.0, 41 [input 41, ACT 41]
+    at 59px: due 45.9, 41 [input 41, ACT 41]
+    at 66px: due 45.7, 41 [input 41, ACT 41]
+    at 74px: due 45.6, 41 [input 41, ACT 41]
+    at 82px: due 45.4, 41 [input 41, ACT 41]
+    at 90px: due 45.3, 41 [input 41, ACT 41]
+    at 98px: due 46.1, 42 [input 41, input 42, ACT 42]
+    at 105px: due 46.0, 42 [input 41, input 42, ACT 42]
+    at 113px: due 45.8, 42 [input 41, input 42, ACT 42]
+    at 121px: due 45.7, 42 [input 41, input 42, ACT 42]
+    at 129px: due 45.5, 42 [input 41, input 42, ACT 42]
+    at 137px: due 45.4, 42 [input 41, input 42, ACT 42]
+    at 144px: due 45.2, 42 [input 41, input 42, ACT 42]
+    at 152px: due 46.1, 43 [input 41, input 42, input 43, ACT 43]
+    at 160px: due 45.9, 43 [input 41, input 42, input 43, ACT 43]
+    at 168px: due 45.8, 43 [input 41, input 42, input 43, ACT 43]
+    at 176px: due 45.6, 43 [input 41, input 42, input 43, ACT 43]
+    at 183px: due 45.5, 43 [input 41, input 42, input 43, ACT 43]
+    at 191px: due 45.3, 43 [input 41, input 42, input 43, ACT 43]
+    at 199px: due 46.2, 44 [input 41, input 42, input 43, input 44, ACT 44]
+    at 207px: due 46.0, 44 [input 41, input 42, input 43, input 44, ACT 44]
+    at 215px: due 45.9, 44 [input 41, input 42, input 43, input 44, ACT 44]
+    at 222px: due 45.7, 44 [input 41, input 42, input 43, input 44, ACT 44]
+    at 230px: due 45.6, 44 [input 41, input 42, input 43, input 44, ACT 44]
+moment: the page writes 500 and a new max | 10 of 40 right | rows past what is due: -6 x2, -5.5 x3, -5 x3, -4.5 x4, -4 x3, -3.5 x3, -3 x4, -2.5 x3, -2 x3, -1.5 x4, -1 x3, -0.5 x3, 0 x2
+    at 4px: due 505.9, 500 [ACT 40]
+    at 12px: due 505.8, 500 [ACT 40]
+    at 20px: due 505.6, 500 [ACT 40]
+    at 27px: due 505.5, 500 [ACT 40]
+    at 35px: due 505.3, 500 [ACT 40]
+    at 43px: due 505.2, 500 [input 41, ACT 41]
+    at 51px: due 505.0, 500 [input 41, ACT 41]
+    at 59px: due 504.9, 500 [input 41, ACT 41]
+    at 66px: due 504.7, 500 [input 41, ACT 41]
+    at 74px: due 504.6, 500 [input 41, ACT 41]
+    at 82px: due 504.4, 500 [input 41, ACT 41]
+    at 90px: due 504.3, 500 [input 41, ACT 41]
+    at 98px: due 504.1, 500 [input 41, input 42, ACT 42]
+    at 105px: due 504.0, 500 [input 41, input 42, ACT 42]
+    at 113px: due 503.8, 500 [input 41, input 42, ACT 42]
+    at 121px: due 503.7, 500 [input 41, input 42, ACT 42]
+    at 129px: due 503.5, 500 [input 41, input 42, ACT 42]
+    at 137px: due 503.4, 500 [input 41, input 42, ACT 42]
+    at 144px: due 503.2, 500 [input 41, input 42, ACT 42]
+    at 152px: due 503.1, 500 [input 41, input 42, input 43, ACT 43]
+    at 160px: due 502.9, 500 [input 41, input 42, input 43, ACT 43]
+    at 168px: due 502.8, 500 [input 41, input 42, input 43, ACT 43]
+    at 176px: due 502.6, 500 [input 41, input 42, input 43, ACT 43]
+    at 183px: due 502.5, 500 [input 41, input 42, input 43, ACT 43]
+    at 191px: due 502.3, 500 [input 41, input 42, input 43, ACT 43]
+    at 199px: due 502.2, 500 [input 41, input 42, input 43, input 44, ACT 44]
+    at 207px: due 502.0, 500 [input 41, input 42, input 43, input 44, ACT 44]
+    at 215px: due 501.9, 500 [input 41, input 42, input 43, input 44, ACT 44]
+    at 222px: due 501.7, 500 [input 41, input 42, input 43, input 44, ACT 44]
+    at 230px: due 501.6, 500 [input 41, input 42, input 43, input 44, ACT 44]
+# the time between two touchmove events of a drag: median 34ms, 95% 91ms, longest 184ms, 8221 gaps
+disabled and enabled in one task at 42, 5 rows | 45 or 42 | 42 [input 41, input 42, change 42] x5
+disabled for 50ms at 42, 5 rows | 45 or 42 | 42 [input 41, input 42, change 42] x5
+disabled for 50ms at 42, 3 rows, half a row, a rest of 500ms, 2 rows | 44 [input 41, input 42, change 42, RESTED, input 43, input 44, change 44] x5
+three notches glide, a finger comes down, 500 is written, 1 row | 501 | 500 [input 42, input 45, input 47, ACT 47] x5
+a notch glides, a finger comes down, 500 is written, the finger trembles by 1px | 500 | 500 [input 42, ACT 42] x5
+a finger drags by 2 rows, 500 is written, the finger trembles by 1px | 500 | 500 [input 41, input 42, ACT 42] x5
+a finger drags by 2 rows, 500 is written, 10px more and a lift | 500, no event | 500 [input 41, input 42, ACT 42] x5
+a zoom of 1.25 at 42, 3 rows, a rest of 500ms, 2 rows of the zoom | 44 | 44 [input 41, input 42, RESTED, input 43, input 44, change 44] x5
+a write of 500 and a zoom at 42, 5 rows | 500, no event | 500 [input 41, input 42] x5
+the page takes each number back to 40, 5 rows and back by 8 | about 35 | 40 [input 41] x5
+a loop of 10 from 8, 8 is written at 1, 7 rows | about 2 | 8 [input 9, input 0, input 1] x5
+
+## probes/recheck-3.ts head, then before, 'then rests of 500ms'. The finger is down until the last event
+# chromium 158.0.8127.18, head
+disabled for 50ms at 42, then rests of 500ms under a finger between two numbers | 46 [input 41, input 42, input 43, input 44, change 44, input 45, RESTS at 45.38, change 45, RESTED at 45.00, input 46, RESTS at 46.38, change 46, RESTED at 46.00] x1; 46 [input 41, input 42, input 43, input 44, change 44, input 45, RESTS at 45.38, RESTED at 45.00, change 45, input 46, RESTS at 46.38, change 46, RESTED at 46.00] x1; 45 [input 41, input 42, input 43, change 43, input 44, RESTS at 44.38, change 44, RESTED at 44.00, input 45, RESTS at 45.38, change 45, RESTED at 45.00] x2; 45 [input 41, input 42, input 43, change 43, input 44, RESTS at 44.38, RESTED at 44.00, change 44, input 45, RESTS at 45.38, RESTED at 45.00, change 45] x1
+# chromium 158.0.8127.18, before
+disabled for 50ms at 42, then rests of 500ms under a finger between two numbers | 44 [input 41, input 42, change 42, input 43, RESTS at 43.38, change 43, RESTED at 43.00, input 44, RESTS at 44.38, change 44, RESTED at 44.00] x4; 44 [input 41, input 42, change 42, input 43, RESTS at 43.38, RESTED at 43.00, change 43, input 44, RESTS at 44.38, RESTED at 44.00, change 44] x1
+
+## ../../scroll-field-1/probes/finger-after-write.ts, 5 runs a case
+# chromium 158.0.8127.18
+a notch glides, a finger comes down after 40ms, the page writes 500, the finger rests | 500, no input | 500 [after the write: 0 input, no change] x5
+the same, and the finger goes on by 3 rows | 503 | 503 [after the write: 3 input, change 503] x5
+a finger rests on the field, the page writes 500, the finger lifts | 500, no input | 500 [after the write: 0 input, no change] x5
+a finger drags by 2 rows, the page writes 500, the finger lifts at once | 500, no input | 500 [after the write: 0 input, no change] x5
+a finger flings, the page writes 500 60ms after it left | 500, no input | 500 [after the write: 0 input, no change] x5
+a finger drags by 1 row, the page writes 500, the finger goes on and flings | past 500 | 503 [after the write: 3 input, change 503] x5
+a finger flings x the next even number in each input | what the page wrote last | 50 [5 input, no change] x5
+a finger flings x 42 or below | 42 | 42 [3 input, no change] x5
+a finger flings x another max in each input | as without a page | 45 [5 input, no change] x5
+a finger flings, no page | the browser | 43 [3 input, change 43] x5
+a finger drags by 5 rows, the page changes the CSS zoom at 42 | 42 | 42 [2 input, change 42] x5
+a finger drags by 5 rows, the page disables the field at 42 | 42, one change | 42 [2 input, change 42] x5
+
+## probes/recheck-2.ts chromium head 'corrected: a finger', 3 runs a case
+# chromium 158.0.8127.18
+corrected: a finger drags by 5 rows x a page that does nothing | 45 [input 41, input 42, input 43, input 44, input 45, change 45] x3
+corrected: a finger drags by 5 rows and back by 8 x a page that does nothing | 37 [input 41, input 42, input 43, input 44, input 45, input 44, input 43, input 42, input 41, input 40, input 39, input 38, input 37, change 37] x3
+corrected: a finger drags by 5 rows, rests for 400ms and goes on by 3 x a page that does nothing | 48 [input 41, input 42, input 43, input 44, input 45, input 46, input 47, input 48, change 48] x3
+corrected: a finger drags by 5 rows x a page that writes the next even number in each input | 56 [input 41, input 43, input 45, input 47, input 49, input 51, input 53, input 55] x3
+corrected: a finger drags by 5 rows and back by 8 x a page that writes the next even number in each input | 56 [input 41, input 43, input 45, input 47, input 49, input 51, input 53, input 55, input 55, input 55, input 55, input 55, input 55, input 55, input 55, input 55, input 55, input 55, input 55, input 55, input 55] x3
+corrected: a finger drags by 5 rows, rests for 400ms and goes on by 3 x a page that writes the next even number in each input | 66 [input 41, input 43, input 45, input 47, input 49, input 51, input 53, input 55, input 57, input 59, input 61, input 63, input 65] x3
+corrected: a finger drags by 5 rows x a page that keeps the value at 42 or below | 42 [input 41, input 42, input 43, input 43, input 43, input 43] x3
+corrected: a finger drags by 5 rows and back by 8 x a page that keeps the value at 42 or below | 34 [input 41, input 42, input 43, input 43, input 43, input 43, input 41, input 40, input 39, input 38, input 37, input 36, input 35, input 34, change 34] x3
+corrected: a finger drags by 5 rows, rests for 400ms and goes on by 3 x a page that keeps the value at 42 or below | 42 [input 41, input 42, input 43, input 43, input 43, input 43, input 43, input 43, input 43, input 43, input 43] x3
+corrected: a finger drags by 5 rows x a page that skips 43 | 46 [input 41, input 42, input 43, input 45, input 46, change 46] x3
+corrected: a finger drags by 5 rows and back by 8 x a page that skips 43 | 44 [input 41, input 42, input 43, input 45, input 46, input 45, input 44, input 43, input 43, input 43, input 43, input 43, input 43, input 43, input 43, input 43] x2; 44 [input 41, input 42, input 43, input 45, input 46, input 45, input 44, input 43, input 43, input 43, input 43, input 43, input 43, input 43, input 43, input 43, input 43]
+corrected: a finger drags by 5 rows, rests for 400ms and goes on by 3 x a page that skips 43 | 49 [input 41, input 42, input 43, input 45, input 46, input 47, input 48, input 49, change 49] x3
+corrected: a finger drags by 5 rows x a page that sets the max to 45 at 42 | 45 [input 41, input 42, input 43, input 44, input 45, change 45] x3
+corrected: a finger drags by 5 rows and back by 8 x a page that sets the max to 45 at 42 | 37 [input 41, input 42, input 43, input 44, input 45, input 44, input 43, input 42, input 41, input 40, input 39, input 38, input 37, change 37] x3
+corrected: a finger drags by 5 rows, rests for 400ms and goes on by 3 x a page that sets the max to 45 at 42 | 45 [input 41, input 42, input 43, input 44, input 45, change 45] x3
+corrected: a finger drags by 5 rows x a page that sets the same max again in each input | 45 [input 41, input 42, input 43, input 44, input 45, change 45] x3
+corrected: a finger drags by 5 rows and back by 8 x a page that sets the same max again in each input | 37 [input 41, input 42, input 43, input 44, input 45, input 44, input 43, input 42, input 41, input 40, input 39, input 38, input 37, change 37] x3
+corrected: a finger drags by 5 rows, rests for 400ms and goes on by 3 x a page that sets the same max again in each input | 48 [input 41, input 42, input 43, input 44, input 45, input 46, input 47, input 48, change 48] x3
+corrected: a finger drags by 5 rows x a page that sets another max in each input | 48 [input 41, input 42, input 43, input 44, input 45, input 46, input 47, input 48] x3
+corrected: a finger drags by 5 rows and back by 8 x a page that sets another max in each input | 35 [input 41, input 42, input 43, input 44, input 45, input 46, input 47, input 48, input 47, input 46, input 45, input 44, input 43, input 42, input 41, input 40, input 39, input 38, input 37, input 36, input 35] x3
+corrected: a finger drags by 5 rows, rests for 400ms and goes on by 3 x a page that sets another max in each input | 53 [input 41, input 42, input 43, input 44, input 45, input 46, input 47, input 48, input 49, input 50, input 51, input 52, input 53] x3
+corrected: a finger drags by 5 rows x a page that writes the value back 60ms later | 45 [input 41, input 42, input 43, input 44, input 45, change 45] x3
+corrected: a finger drags by 5 rows and back by 8 x a page that writes the value back 60ms later | 37 [input 41, input 42, input 43, input 44, input 45, input 44, input 43, input 42, input 41, input 40, input 39, input 38, input 37, change 37] x3
+corrected: a finger drags by 5 rows, rests for 400ms and goes on by 3 x a page that writes the value back 60ms later | 48 [input 41, input 42, input 43, input 44, input 45, input 46, input 47, input 48, change 48] x3
+
+## ../../scroll-field-1/probes/pairs.ts chromium 3 finger
+# chromium 158.0.8127.18
+right at rest x finger | value 41 x3 | middle 41 x3 | ACT 40, input 41, change 41 x3
+right glide x finger | value 44 x3 | middle 44 x3 | ACT 40, input 41, input 42, input 43, input 44, change 44 x3
+right 200ms, between two numbers x finger | value 42 x3 | middle 42 x3 | ACT 40, input 41, input 42, change 42 x3
+right 200ms, on a number x finger | value 42 x3 | middle 42 x3 | input 41, change 41, ACT 41, input 42, change 42 x3
+right own way, after a step x finger | value 42 x3 | middle 42 x3 | input 41, ACT 41, input 42, change 42 x3
+right own way, after a key x finger | value 42 x3 | middle 42 x3 | input 41, change 41, ACT 41, input 42, change 42 x3
+right holding, after a write x finger | value 503 x3 | middle 503 x3 | ACT 500, input 501, input 502, input 503, change 503 x3
+right holding, after a zoom x finger | value 42 x3 | middle 42 x3 | ACT 40, input 41, input 42, change 42 x3
+# marked: 0

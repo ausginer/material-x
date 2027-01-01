@@ -13,6 +13,7 @@ import '../../src/select/select.ts';
 import type Select from '../../src/select/select.ts';
 import { nextFrame, nextPaint, settleAnimations } from '../browser.ts';
 import { SHIFT_TAB, TAB } from '../focus-indicator.ts';
+import { frameAndTask } from '../menu/menu-opener.ts';
 import {
   countWhole,
   cutLabels,
@@ -837,6 +838,189 @@ describe('mx-select keyboard while open', () => {
     await userEvent.keyboard('{Escape}');
 
     expect([isOpen(select), dialog.open]).toEqual([false, true]);
+  });
+});
+
+/** Cancels each `keydown` before it reaches the select, as a page does. */
+function cancelKeys(select: Select, options?: AddEventListenerOptions): void {
+  select.addEventListener('keydown', (event) => event.preventDefault(), {
+    ...options,
+    capture: true,
+  });
+}
+
+describe('mx-select at a canceled key (#1310)', () => {
+  it.each(['{Enter}', ' ', '{ArrowDown}', 'c'])(
+    'should stay closed on %s',
+    async (key) => {
+      const select = createSelect({ value: 'Banana' });
+      cancelKeys(select);
+
+      await focusAndOpen(select, key);
+
+      expect(isOpen(select)).toBe(false);
+    },
+  );
+
+  it.each(['{Enter}', ' ', '{ArrowDown}', 'd', TAB])(
+    'should stay open with the same option active and choose nothing on %s',
+    async (key) => {
+      const select = createSelect({ value: 'Banana' });
+      const events = recordChoices();
+      await focusAndOpen(select);
+      await userEvent.keyboard('{ArrowDown}');
+      cancelKeys(select);
+
+      await userEvent.keyboard(key);
+
+      expect([isOpen(select), activeOf(select), events]).toEqual([
+        true,
+        optionNamed(select, 'Cherry'),
+        [],
+      ]);
+    },
+  );
+
+  it('should leave a canceled character out of the typed text', async () => {
+    const select = createSelect({ value: 'Apple' });
+    await focusAndOpen(select);
+    cancelKeys(select, { once: true });
+
+    await userEvent.keyboard('cd');
+
+    expect(activeOf(select)).toBe(optionNamed(select, 'Date'));
+  });
+});
+
+describe('mx-select and a held key (#1340)', { tags: ['playwright'] }, () => {
+  /**
+   * Holds `key` for four `keydown` events, three of them repeats, and returns
+   * what `read` gives after each. The menu opens or closes between two events,
+   * as it does at a keyboard's rate.
+   */
+  const holdKey = async <T>(key: string, read: () => T): Promise<T[]> => {
+    const readings: T[] = [];
+
+    for (let index = 0; index < 4; index++) {
+      // oxlint-disable-next-line no-await-in-loop -- each event follows the last
+      await commands.keyPress(key);
+      // oxlint-disable-next-line no-await-in-loop -- as above
+      await frameAndTask();
+      readings.push(read());
+    }
+
+    await commands.keyRelease(key);
+    await frameAndTask();
+
+    return readings;
+  };
+
+  const ALWAYS_OPEN = [true, true, true, true];
+  const ALWAYS_CLOSED = [false, false, false, false];
+
+  it('should open once and choose nothing by Enter held on it', async () => {
+    const select = createSelect();
+    const events = recordChoices();
+    select.focus();
+    const states = await holdKey('Enter', () => isOpen(select));
+
+    expect([states, isOpen(select), events]).toEqual([ALWAYS_OPEN, true, []]);
+  });
+
+  it('should choose the active option once and stay closed by Enter held on its open menu', async () => {
+    const select = createSelect();
+    await focusAndOpen(select);
+    await userEvent.keyboard('{ArrowDown}');
+    const events = recordChoices();
+    const states = await holdKey('Enter', () => isOpen(select));
+    const banana = optionNamed(select, 'Banana');
+
+    expect([states, isOpen(select), events]).toEqual([
+      ALWAYS_CLOSED,
+      false,
+      [
+        ['input', banana],
+        ['change', banana],
+      ],
+    ]);
+  });
+
+  it('should open by one hold of Space, and choose the active option once by the next', async () => {
+    const select = createSelect();
+    const events = recordChoices();
+    select.focus();
+    const opened = await holdKey('Space', () => isOpen(select));
+    const eventsWhileOpening = events.length;
+    await userEvent.keyboard('{ArrowDown}');
+    const closed = await holdKey('Space', () => isOpen(select));
+    const banana = optionNamed(select, 'Banana');
+
+    expect({ opened, eventsWhileOpening, closed, events }).toEqual({
+      opened: ALWAYS_OPEN,
+      eventsWhileOpening: 0,
+      closed: ALWAYS_CLOSED,
+      events: [
+        ['input', banana],
+        ['change', banana],
+      ],
+    });
+  });
+
+  it('should scroll nothing by Space held on its open menu', async () => {
+    addPageRule('body { block-size: 3000px; }');
+    const select = createSelect();
+    await focusAndOpen(select);
+    await holdKey('Space', () => null);
+
+    expect(window.scrollY).toBe(0);
+  });
+
+  it('should move the active option at each repeat of ArrowDown', async () => {
+    const select = createSelect();
+    await focusAndOpen(select);
+    const labels = await holdKey(
+      'ArrowDown',
+      () => activeOf(select)?.textContent,
+    );
+
+    expect(labels).toEqual(['Banana', 'Cherry', 'Date', 'Elderberry']);
+  });
+
+  it('should type one space by Space held while a label is typed', async () => {
+    // The first space already names New Delhi, so the last key is what tells one
+    // space from three.
+    const select = createSelect({
+      options: ['Newark', 'New Delhi', 'New York'],
+    });
+    const events = recordChoices();
+    await focusAndOpen(select);
+
+    // A pause of half a second ends the typed text, and real keys can be that
+    // slow on a busy machine, so the row dispatches the events itself.
+    for (const [key, repeat] of [
+      ['n', false],
+      ['e', false],
+      ['w', false],
+      [' ', false],
+      [' ', true],
+      [' ', true],
+      ['y', false],
+    ] as const) {
+      select.dispatchEvent(
+        new KeyboardEvent('keydown', {
+          key,
+          repeat,
+          bubbles: true,
+          cancelable: true,
+        }),
+      );
+    }
+
+    expect([isOpen(select), activeOf(select), events]).toEqual([
+      true,
+      optionNamed(select, 'New York'),
+      [],
+    ]);
   });
 });
 

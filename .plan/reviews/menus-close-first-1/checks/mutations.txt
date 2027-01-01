@@ -1,0 +1,286 @@
+Read at d00cd2021 on 2026-12-29 and 2026-12-30, in Playwright's engines. "main" is the same probe with origin/main's src/menu, src/fab-menu and useCloseOnItemClick.ts.
+Each change alone, then restored. A title that both menus have is listed once.
+"a closed menu keeps its box" hung in WebKit twice and gave no reading there.
+
+chromium | disabled not read | Tests  3 failed | 118 passed | 2 skipped (123)
+    × should stay open at a press on a disabled item
+    × should fire nothing at a pressed disabled item
+    × should fire nothing at a disabled item on Enter
+chromium | no check that it is open | Tests  1 failed | 120 passed | 2 skipped (123)
+    × should throw nothing at the click of an item before the menu is connected
+chromium | no return of focus | Tests  10 failed | 111 passed | 2 skipped (123)
+    × should have focus on its button after a dialog that the listener of an item that a page's element passes on opened by Enter (#1170, #1225)
+    × should have focus on its button after a dialog that the listener of an item that a page's element passes on opened by a press (#1170, #1225)
+    × should focus its button when a menu with items that a page's element passes on closes by Escape
+    × should focus its button when a menu with items that a page's element passes on closes by Enter on an item
+    × should focus its button when a menu with items that a page's element passes on closes by hidePopover()
+    × should focus its button when a menu in a shadow tree with its button closes by Escape
+    × should focus its button when a menu in a shadow tree with its button closes by Enter on an item
+    × should focus its button when a menu in a shadow tree with its button closes by hidePopover()
+    × should focus the trailing button of an mx-split-button that opened it
+    × should scroll nothing
+chromium | focus returned at each close | Tests  8 failed | 113 passed | 2 skipped (123)
+    × should leave focus on an element outside it that a script focused
+    × should close on Tab from slotted content to an element outside it
+    × should close on Tab from an item into a frame, which keeps focus
+    × should open on a press on its button after Tab moved focus out, and close on the next
+    × should close on Tab after a listener moves focus to the last button of its slotted content
+    × should open on a press on its button after a listener moved focus out at Tab, and close on the next
+    × should open on a press on its button after a listener on the item moved focus out at Tab, and close on the next
+    × should close on Tab to slotted content whose focusin listener moves focus out of it
+chromium | no walk into shadow trees | Tests  9 failed | 112 passed | 2 skipped (123)
+    × should have focus on its button after a dialog that the listener of an item that a page's element passes on opened by Enter (#1170, #1225)
+    × should have focus on its button after a dialog that the listener of an item that a page's element passes on opened by a press (#1170, #1225)
+    × should focus its button when a menu with items that a page's element passes on closes by Escape
+    × should focus its button when a menu with items that a page's element passes on closes by Enter on an item
+    × should focus its button when a menu with items that a page's element passes on closes by hidePopover()
+    × should focus its button when a menu in a shadow tree with its button closes by Escape
+    × should focus its button when a menu in a shadow tree with its button closes by Enter on an item
+    × should focus its button when a menu in a shadow tree with its button closes by hidePopover()
+    × should focus the trailing button of an mx-split-button that opened it
+chromium | element of an earlier opening kept | Tests  1 failed | 120 passed | 2 skipped (123)
+    × should not focus the button of an earlier opening
+chromium | the return scrolls | Tests  1 failed | 120 passed | 2 skipped (123)
+    × should scroll nothing
+chromium | mine: the return in a microtask | Tests  1 failed | 120 passed | 2 skipped (123)
+    × should have focus on its button after a dialog that the listener of an item that a page's element passes on opened by Enter (#1170, #1225)
+chromium | a closed menu keeps its box | Tests  11 failed | 110 passed | 2 skipped (123)
+    × should not focus the button of an earlier opening
+    × should leave focus on no item when its button is disabled by then
+    × should open below its button, at its inline end and as wide as the room, in a window where no side has the width or the height (#768)
+    × should open 8 items above a low button in a 740x360 window, and scroll to the last (#776)
+    × should keep the whole item that End and Home focus within the list, with 1px to 24px to scroll (#780)
+    × should keep the whole item that End focuses during the entry within the list once the entry ends, with 1px to 24px to scroll (#877)
+    × should be as high as its two items and its padding with room below (#776)
+    × should keep the item that {ArrowDown}{ArrowDown}{ArrowDown}{ArrowDown}{ArrowDown}{ArrowDown}{ArrowDown}{ArrowDown} focuses in view in a menu with room on neither side (#365)
+    × should keep the item that {End} focuses in view in a menu with room on neither side (#365)
+    × should stay within 1px of its list’s end while the pointer rests on an item, in a window without room for three items (#365)
+firefox | disabled not read | Tests  3 failed | 118 passed | 2 skipped (123)
+    × should fire nothing at a pressed disabled item
+    × should fire nothing at a disabled item on Enter
+    × should stay open at a press on a disabled item
+firefox | no check that it is open | Tests  1 failed | 120 passed | 2 skipped (123)
+    × should throw nothing at the click of an item before the menu is connected
+firefox | no return of focus | Tests  7 failed | 114 passed | 2 skipped (123)
+    × should have focus on its button after a dialog that the listener of an item that a page's element passes on opened by Enter (#1170, #1225)
+    × should have focus on its button after a dialog that the listener of an item that a page's element passes on opened by a press (#1170, #1225)
+    × should focus its button when a menu with items that a page's element passes on closes by Escape
+    × should focus its button when a menu with items that a page's element passes on closes by Enter on an item
+    × should focus its button when a menu with items that a page's element passes on closes by hidePopover()
+    × should focus the trailing button of an mx-split-button that opened it
+    × should scroll nothing
+firefox | focus returned at each close | Tests  8 failed | 113 passed | 2 skipped (123)
+    × should leave focus on an element outside it that a script focused
+    × should close on Tab from slotted content to an element outside it
+    × should close on Tab from an item into a frame, which keeps focus
+    × should open on a press on its button after Tab moved focus out, and close on the next
+    × should close on Tab after a listener moves focus to the last button of its slotted content
+    × should open on a press on its button after a listener moved focus out at Tab, and close on the next
+    × should open on a press on its button after a listener on the item moved focus out at Tab, and close on the next
+    × should close on Tab to slotted content whose focusin listener moves focus out of it
+firefox | no walk into shadow trees | Tests  6 failed | 115 passed | 2 skipped (123)
+    × should have focus on its button after a dialog that the listener of an item that a page's element passes on opened by Enter (#1170, #1225)
+    × should have focus on its button after a dialog that the listener of an item that a page's element passes on opened by a press (#1170, #1225)
+    × should focus its button when a menu with items that a page's element passes on closes by Escape
+    × should focus its button when a menu with items that a page's element passes on closes by Enter on an item
+    × should focus its button when a menu with items that a page's element passes on closes by hidePopover()
+    × should focus the trailing button of an mx-split-button that opened it
+firefox | element of an earlier opening kept | Tests  1 failed | 120 passed | 2 skipped (123)
+    × should not focus the button of an earlier opening
+firefox | the return scrolls | Tests  1 failed | 120 passed | 2 skipped (123)
+    × should scroll nothing
+firefox | mine: the return in a microtask | Tests  1 failed | 120 passed | 2 skipped (123)
+    × should have focus on its button after a dialog that the listener of an item that a page's element passes on opened by Enter (#1170, #1225)
+firefox | a closed menu keeps its box | Tests  10 failed | 111 passed | 2 skipped (123)
+    × should not focus the button of an earlier opening
+    × should leave focus on no item when its button is disabled by then
+    × should open below its button, at its inline end and as wide as the room, in a window where no side has the width or the height (#768)
+    × should keep the whole item that End and Home focus within the list, with 1px to 24px to scroll (#780)
+    × should keep the whole item that End focuses during the entry within the list once the entry ends, with 1px to 24px to scroll (#877)
+    × should be as high as its two items and its padding with room below (#776)
+    × should keep the item that {ArrowDown}{ArrowDown}{ArrowDown}{ArrowDown}{ArrowDown}{ArrowDown}{ArrowDown}{ArrowDown} focuses in view in a menu with room on neither side (#365)
+    × should keep the item that {End} focuses in view in a menu with room on neither side (#365)
+    × should stay within 1px of its list’s end while the pointer rests on an item, in a window without room for three items (#365)
+webkit | disabled not read | Tests  3 failed | 118 passed | 2 skipped (123)
+    × should stay open at a press on a disabled item
+    × should fire nothing at a pressed disabled item
+    × should fire nothing at a disabled item on Enter
+webkit | no check that it is open | Tests  1 failed | 120 passed | 2 skipped (123)
+    × should throw nothing at the click of an item before the menu is connected
+webkit | no return of focus | Tests  7 failed | 114 passed | 2 skipped (123)
+    × should have focus on its button after a dialog that the listener of an item that a page's element passes on opened by Enter (#1170, #1225)
+    × should have focus on its button after a dialog that the listener of an item that a page's element passes on opened by a press (#1170, #1225)
+    × should focus its button when a menu with items that a page's element passes on closes by Escape
+    × should focus its button when a menu with items that a page's element passes on closes by Enter on an item
+    × should focus its button when a menu with items that a page's element passes on closes by hidePopover()
+    × should focus the trailing button of an mx-split-button that opened it
+    × should scroll nothing
+webkit | focus returned at each close | Tests  8 failed | 113 passed | 2 skipped (123)
+    × should leave focus on an element outside it that a script focused
+    × should close on Tab from slotted content to an element outside it
+    × should close on Tab from an item into a frame, which keeps focus
+    × should open on a press on its button after Tab moved focus out, and close on the next
+    × should close on Tab after a listener moves focus to the last button of its slotted content
+    × should open on a press on its button after a listener moved focus out at Tab, and close on the next
+    × should open on a press on its button after a listener on the item moved focus out at Tab, and close on the next
+    × should close on Tab to slotted content whose focusin listener moves focus out of it
+webkit | no walk into shadow trees | Tests  6 failed | 115 passed | 2 skipped (123)
+    × should have focus on its button after a dialog that the listener of an item that a page's element passes on opened by Enter (#1170, #1225)
+    × should have focus on its button after a dialog that the listener of an item that a page's element passes on opened by a press (#1170, #1225)
+    × should focus its button when a menu with items that a page's element passes on closes by Escape
+    × should focus its button when a menu with items that a page's element passes on closes by Enter on an item
+    × should focus its button when a menu with items that a page's element passes on closes by hidePopover()
+    × should focus the trailing button of an mx-split-button that opened it
+webkit | element of an earlier opening kept | Tests  1 failed | 120 passed | 2 skipped (123)
+    × should not focus the button of an earlier opening
+webkit | the return scrolls | Tests  1 failed | 120 passed | 2 skipped (123)
+    × should scroll nothing
+webkit | mine: the return in a microtask | Tests  1 failed | 120 passed | 2 skipped (123)
+    × should have focus on its button after a dialog that the listener of an item that a page's element passes on opened by Enter (#1170, #1225)
+chromium | none | Tests  167 passed | 173 skipped (340)
+chromium | close in the bubbling phase | Tests  17 failed | 150 passed | 173 skipped (340)
+    × should close with focus on the FAB when the item's click is stopped at the item (#1170)
+    × should be closed with focus on the FAB when the listener of an item activated by Enter runs (#1170)
+    × should be closed with focus on the FAB when the listener of an item activated by a press runs (#1170)
+    × should close at the click of an item that a listener on it removes, by Enter, with focus on the FAB (#1242)
+    × should close at the click of an item that a listener on it removes, by a press, with focus on the FAB (#1242)
+    × should have focus on its FAB when Escape closes a dialog that an item opened by Enter
+    × should have focus on its FAB when Escape closes a dialog that an item opened by a press
+    × should close when a listener on the item stops the click
+    × should be closed with focus on its button when the listener of an item activated by Enter runs (#1170)
+    × should be closed with focus on its button when the listener of an item activated by a press runs (#1170)
+    × should have focus on its button after a dialog that the listener of an item that the page writes in the menu opened by Enter (#1170, #1225)
+    × should have focus on its button after a dialog that the listener of an item that the page writes in the menu opened by a press (#1170, #1225)
+    × should have focus on its button after a dialog that the listener of an item that a page's element passes on opened by Enter (#1170, #1225)
+    × should have focus on its button after a dialog that the listener of an item that a page's element passes on opened by a press (#1170, #1225)
+    × should close at the click of an item that a listener on it removes, by Enter, with focus on its button (#1242)
+    × should close at the click of an item that a listener on it removes, by a press, with focus on its button (#1242)
+    × should close when the listener on the item sets keepopen
+chromium | close in a microtask | Tests  4 failed | 163 passed | 173 skipped (340)
+    × should be closed with focus on its button when the listener of an item activated by Enter runs (#1170)
+    × should have focus on its button after a dialog that the listener of an item that the page writes in the menu opened by Enter (#1170, #1225)
+    × should have focus on its button after a dialog that the listener of an item that a page's element passes on opened by Enter (#1170, #1225)
+    × should close at the click of an item that a listener on it removes, by Enter, with focus on its button (#1242)
+chromium | item looked up in the slot | Tests  2 failed | 165 passed | 173 skipped (340)
+    × should close at the click of an item that a capturing listener on the document removes (#1242)
+chromium | any item on the path | Tests  2 failed | 165 passed | 173 skipped (340)
+    × should stay open at a click in slotted content that is no item, also on an item inside it (#1242)
+chromium | keepopen not read | Tests  12 failed | 155 passed | 173 skipped (340)
+    × should stay open with focus on the item, which gets one click, by Enter, and close by Escape (#1170)
+    × should stay open with focus on the item, which gets one click, by a press, and close by Escape (#1170)
+    × should stay open when a capturing listener on the document sets keepopen at the click (#1170)
+    × should stay open when the listener removes the item (#1242)
+    × should stay open with focus on an item with keepopen, which gets one click, by Enter, and close by Escape (#1170)
+    × should stay open with focus on an item with keepopen, which gets one click, by a press, and close by Escape (#1170)
+    × should stay open when the listener of an item with keepopen removes it (#1242)
+    × should close by Enter at the FAB after the click of an item with keepopen
+    × should close by Space at the FAB after the click of an item with keepopen
+    × should stay open by a held Enter after the click of an item with keepopen whose listener focuses the FAB (#1224)
+    × should leave focus where the listener of an item with keepopen puts it
+chromium | no rule for a held key | Tests  7 failed | 39 passed | 171 skipped (217)
+    × should stay open by a held Enter after the click of an item with keepopen whose listener focuses the FAB (#1224)
+    × should stay closed by a held Enter when focus leaves the FAB and comes back after an item's click (#1224)
+    × should stay closed by a held Enter after an item's click, and open by a new press of Enter, when the page stops each keydown (#1224)
+    × should stay closed by a held Enter after an item's click, and open by a new press of Space, when the page stops each keydown (#1224)
+    × should stay closed by a held Space whose keydown a listener of the page turns into an item's click (#1224)
+    × should stay closed by a held Enter after an item's click that closed it (#1224)
+    × should open once by a held Enter on the FAB (#1224)
+firefox | none | Tests  167 passed | 173 skipped (340)
+firefox | close in the bubbling phase | Tests  17 failed | 150 passed | 173 skipped (340)
+    × should close when a listener on the item stops the click
+    × should close with focus on the FAB when the item's click is stopped at the item (#1170)
+    × should be closed with focus on the FAB when the listener of an item activated by Enter runs (#1170)
+    × should be closed with focus on the FAB when the listener of an item activated by a press runs (#1170)
+    × should close at the click of an item that a listener on it removes, by Enter, with focus on the FAB (#1242)
+    × should close at the click of an item that a listener on it removes, by a press, with focus on the FAB (#1242)
+    × should have focus on its FAB when Escape closes a dialog that an item opened by Enter
+    × should have focus on its FAB when Escape closes a dialog that an item opened by a press
+    × should be closed with focus on its button when the listener of an item activated by Enter runs (#1170)
+    × should be closed with focus on its button when the listener of an item activated by a press runs (#1170)
+    × should have focus on its button after a dialog that the listener of an item that the page writes in the menu opened by Enter (#1170, #1225)
+    × should have focus on its button after a dialog that the listener of an item that the page writes in the menu opened by a press (#1170, #1225)
+    × should have focus on its button after a dialog that the listener of an item that a page's element passes on opened by Enter (#1170, #1225)
+    × should have focus on its button after a dialog that the listener of an item that a page's element passes on opened by a press (#1170, #1225)
+    × should close at the click of an item that a listener on it removes, by Enter, with focus on its button (#1242)
+    × should close at the click of an item that a listener on it removes, by a press, with focus on its button (#1242)
+    × should close when the listener on the item sets keepopen
+firefox | close in a microtask | Tests  7 failed | 160 passed | 173 skipped (340)
+    × should be closed with focus on the FAB when the listener of an item activated by Enter runs (#1170)
+    × should close at the click of an item that a listener on it removes, by Enter, with focus on the FAB (#1242)
+    × should have focus on its FAB when Escape closes a dialog that an item opened by Enter
+    × should be closed with focus on its button when the listener of an item activated by Enter runs (#1170)
+    × should have focus on its button after a dialog that the listener of an item that the page writes in the menu opened by Enter (#1170, #1225)
+    × should have focus on its button after a dialog that the listener of an item that a page's element passes on opened by Enter (#1170, #1225)
+    × should close at the click of an item that a listener on it removes, by Enter, with focus on its button (#1242)
+firefox | item looked up in the slot | Tests  2 failed | 165 passed | 173 skipped (340)
+    × should close at the click of an item that a capturing listener on the document removes (#1242)
+firefox | any item on the path | Tests  2 failed | 165 passed | 173 skipped (340)
+    × should stay open at a click in slotted content that is no item, also on an item inside it (#1242)
+firefox | keepopen not read | Tests  12 failed | 155 passed | 173 skipped (340)
+    × should stay open with focus on an item with keepopen, which gets one click, by Enter, and close by Escape (#1170)
+    × should stay open with focus on an item with keepopen, which gets one click, by a press, and close by Escape (#1170)
+    × should stay open when a capturing listener on the document sets keepopen at the click (#1170)
+    × should stay open when the listener of an item with keepopen removes it (#1242)
+    × should close by Enter at the FAB after the click of an item with keepopen
+    × should close by Space at the FAB after the click of an item with keepopen
+    × should stay open by a held Enter after the click of an item with keepopen whose listener focuses the FAB (#1224)
+    × should leave focus where the listener of an item with keepopen puts it
+    × should stay open with focus on the item, which gets one click, by Enter, and close by Escape (#1170)
+    × should stay open with focus on the item, which gets one click, by a press, and close by Escape (#1170)
+    × should stay open when the listener removes the item (#1242)
+firefox | no rule for a held key | Tests  7 failed | 39 passed | 171 skipped (217)
+    × should stay open by a held Enter after the click of an item with keepopen whose listener focuses the FAB (#1224)
+    × should stay closed by a held Enter when focus leaves the FAB and comes back after an item's click (#1224)
+    × should stay closed by a held Enter after an item's click, and open by a new press of Enter, when the page stops each keydown (#1224)
+    × should stay closed by a held Enter after an item's click, and open by a new press of Space, when the page stops each keydown (#1224)
+    × should stay closed by a held Space whose keydown a listener of the page turns into an item's click (#1224)
+    × should stay closed by a held Enter after an item's click that closed it (#1224)
+    × should open once by a held Enter on the FAB (#1224)
+webkit | none | Tests  167 passed | 173 skipped (340)
+webkit | close in the bubbling phase | Tests  17 failed | 150 passed | 173 skipped (340)
+    × should close with focus on the FAB when the item's click is stopped at the item (#1170)
+    × should be closed with focus on the FAB when the listener of an item activated by Enter runs (#1170)
+    × should be closed with focus on the FAB when the listener of an item activated by a press runs (#1170)
+    × should close at the click of an item that a listener on it removes, by Enter, with focus on the FAB (#1242)
+    × should close at the click of an item that a listener on it removes, by a press, with focus on the FAB (#1242)
+    × should have focus on its FAB when Escape closes a dialog that an item opened by Enter
+    × should have focus on its FAB when Escape closes a dialog that an item opened by a press
+    × should close when a listener on the item stops the click
+    × should be closed with focus on its button when the listener of an item activated by Enter runs (#1170)
+    × should be closed with focus on its button when the listener of an item activated by a press runs (#1170)
+    × should have focus on its button after a dialog that the listener of an item that the page writes in the menu opened by Enter (#1170, #1225)
+    × should have focus on its button after a dialog that the listener of an item that the page writes in the menu opened by a press (#1170, #1225)
+    × should have focus on its button after a dialog that the listener of an item that a page's element passes on opened by Enter (#1170, #1225)
+    × should have focus on its button after a dialog that the listener of an item that a page's element passes on opened by a press (#1170, #1225)
+    × should close at the click of an item that a listener on it removes, by Enter, with focus on its button (#1242)
+    × should close at the click of an item that a listener on it removes, by a press, with focus on its button (#1242)
+    × should close when the listener on the item sets keepopen
+webkit | close in a microtask | Tests  4 failed | 163 passed | 173 skipped (340)
+    × should be closed with focus on its button when the listener of an item activated by Enter runs (#1170)
+    × should have focus on its button after a dialog that the listener of an item that the page writes in the menu opened by Enter (#1170, #1225)
+    × should have focus on its button after a dialog that the listener of an item that a page's element passes on opened by Enter (#1170, #1225)
+    × should close at the click of an item that a listener on it removes, by Enter, with focus on its button (#1242)
+webkit | item looked up in the slot | Tests  2 failed | 165 passed | 173 skipped (340)
+    × should close at the click of an item that a capturing listener on the document removes (#1242)
+webkit | any item on the path | Tests  2 failed | 165 passed | 173 skipped (340)
+    × should stay open at a click in slotted content that is no item, also on an item inside it (#1242)
+webkit | keepopen not read | Tests  12 failed | 155 passed | 173 skipped (340)
+    × should stay open with focus on the item, which gets one click, by Enter, and close by Escape (#1170)
+    × should stay open with focus on the item, which gets one click, by a press, and close by Escape (#1170)
+    × should stay open when a capturing listener on the document sets keepopen at the click (#1170)
+    × should stay open when the listener removes the item (#1242)
+    × should stay open with focus on an item with keepopen, which gets one click, by Enter, and close by Escape (#1170)
+    × should stay open with focus on an item with keepopen, which gets one click, by a press, and close by Escape (#1170)
+    × should stay open when the listener of an item with keepopen removes it (#1242)
+    × should close by Enter at the FAB after the click of an item with keepopen
+    × should close by Space at the FAB after the click of an item with keepopen
+    × should stay open by a held Enter after the click of an item with keepopen whose listener focuses the FAB (#1224)
+    × should leave focus where the listener of an item with keepopen puts it
+webkit | no rule for a held key | Tests  7 failed | 39 passed | 171 skipped (217)
+    × should stay open by a held Enter after the click of an item with keepopen whose listener focuses the FAB (#1224)
+    × should stay closed by a held Enter when focus leaves the FAB and comes back after an item's click (#1224)
+    × should stay closed by a held Enter after an item's click, and open by a new press of Enter, when the page stops each keydown (#1224)
+    × should stay closed by a held Enter after an item's click, and open by a new press of Space, when the page stops each keydown (#1224)
+    × should stay closed by a held Space whose keydown a listener of the page turns into an item's click (#1224)
+    × should stay closed by a held Enter after an item's click that closed it (#1224)
+    × should open once by a held Enter on the FAB (#1224)

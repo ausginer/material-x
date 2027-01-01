@@ -1,0 +1,131 @@
+vitest run -c vitest.config.ts tests/scroll-field/zz-probe.browser.test.ts --reporter=default --silent=false
+
+ RUN  v5.1.0 /workspaces/worktrees/p/packages/material-x
+
+stdout | tests/scroll-field/zz-probe.browser.test.ts:26 > zoom > zoom: 1
+PROBE firefox ZOOM {"css":"zoom: 1","start":{"text":"40","offset":0,"fontSize":57},"pressNext":[41,"41",0],"wheel120":[43,"43",0,{"from":2080,"to":2236,"pause":253,"stops":[2200]},1],"wheel-120":[37,"37",0,{"from":2080,"to":1924,"pause":266,"stops":[1960]},1],"key":[42,"42",0],"loop":[40,"40",0]}
+stdout | tests/scroll-field/zz-probe.browser.test.ts:26 > zoom > zoom: 0.5
+PROBE firefox ZOOM {"css":"zoom: 0.5","start":{"text":"40","offset":0,"fontSize":57},"pressNext":[40,"40",0],"wheel120":[45,"45",0,{"from":2080,"to":2340,"pause":244,"stops":[2320]},1],"wheel-120":[35,"35",0,{"from":2080,"to":1820,"pause":246,"stops":[1840]},1],"key":[42,"42",0],"loop":[40,"40",0]}
+stdout | tests/scroll-field/zz-probe.browser.test.ts:26 > zoom > zoom: 0.8
+PROBE firefox ZOOM {"css":"zoom: 0.8","start":{"text":"40","offset":0,"fontSize":57},"pressNext":[41,"41",0],"wheel120":[43,"43",0,{"from":2080,"to":2236,"pause":277,"stops":[2230,2235]},1],"wheel-120":[37,"37",0,{"from":2080,"to":1924,"pause":253,"stops":[1930]},1],"key":[42,"42",0],"loop":[40,"40",0]}
+stdout | tests/scroll-field/zz-probe.browser.test.ts:26 > zoom > zoom: 1.1
+PROBE firefox ZOOM {"css":"zoom: 1.1","start":{"text":"40","offset":0,"fontSize":57},"pressNext":[41,"41",0],"wheel120":[43,"43",0,{"from":2080,"to":2236,"pause":229,"stops":[2189]},1],"wheel-120":[37,"37",0,{"from":2080,"to":1924,"pause":262,"stops":[1971]},1],"key":[42,"42",0],"loop":[40,"40",0]}
+stdout | tests/scroll-field/zz-probe.browser.test.ts:26 > zoom > zoom: 1.5
+PROBE firefox ZOOM {"css":"zoom: 1.5","start":{"text":"40","offset":0,"fontSize":57},"pressNext":[41,"41",0],"wheel120":[43,"43",0,{"from":2080,"to":2236,"pause":263,"stops":[2160]},1],"wheel-120":[37,"37",0,{"from":2080,"to":1924,"pause":230,"stops":[2000]},1],"key":[42,"42",0],"loop":[40,"40",0]}
+stdout | tests/scroll-field/zz-probe.browser.test.ts:26 > zoom > zoom: 2
+PROBE firefox ZOOM {"css":"zoom: 2","start":{"text":"40","offset":0,"fontSize":57},"pressNext":[42,"42",0],"wheel120":[43,"43",0,{"from":2080,"to":2236,"pause":247,"stops":[2140]},1],"wheel-120":[37,"37",0,{"from":2080,"to":1924,"pause":233,"stops":[2020]},1],"key":[42,"42",0],"loop":[40,"40",0]}
+stdout | tests/scroll-field/zz-probe.browser.test.ts:26 > zoom > transform: scale(2); transform-origin: 0 0; margin: 60px
+PROBE firefox ZOOM {"css":"transform: scale(2); transform-origin: 0 0; margin: 60px","start":{"text":"40","offset":0,"fontSize":57},"pressNext":[42,"42",0],"wheel120":[43,"43",0,{"from":2080,"to":2236,"pause":288,"stops":[2200]},1],"wheel-120":[37,"37",0,{"from":2080,"to":1924,"pause":246,"stops":[1960]},1],"key":[42,"42",0],"loop":[40,"40",0]}
+stdout | tests/scroll-field/zz-probe.browser.test.ts:26 > zoom > transform: scale(0.5); transform-origin: 0 0; margin: 60px
+PROBE firefox ZOOM {"css":"transform: scale(0.5); transform-origin: 0 0; margin: 60px","start":{"text":"40","offset":0,"fontSize":57},"pressNext":[40,"40",0],"wheel120":[43,"43",0,{"from":2080,"to":2236,"pause":246,"stops":[2200]},1],"wheel-120":[37,"37",0,{"from":2080,"to":1924,"pause":261,"stops":[1960]},1],"key":[42,"42",0],"loop":[40,"40",0]}
+stdout | tests/scroll-field/zz-probe.browser.test.ts:41 > wheel that does not scroll > prevented by the page
+PROBE firefox PREVENTED 43 ["input 43","change 43"]
+stdout | tests/scroll-field/zz-probe.browser.test.ts:41 > wheel that does not scroll > prevented by the page
+PROBE firefox PREVENTED small 44 ["input 43","change 43","input 44","change 44"]
+stdout | tests/scroll-field/zz-probe.browser.test.ts:47 > wheel that does not scroll > with shift
+PROBE firefox SHIFT 43 ["input 43","change 43"] [[0,120,true]]
+stdout | tests/scroll-field/zz-probe.browser.test.ts:53 > plain > a plain container takes no prevented and no shifted wheel
+PROBE firefox PLAIN shift 2080
+stdout | tests/scroll-field/zz-probe.browser.test.ts:53 > plain > a plain container takes no prevented and no shifted wheel
+PROBE firefox PLAIN zoom 0.5 240 rows 4.615384615384615
+stdout | tests/scroll-field/zz-probe.browser.test.ts:53 > plain > a plain container takes no prevented and no shifted wheel
+PROBE firefox PLAIN zoom 0.8 150 rows 2.8846153846153846
+stdout | tests/scroll-field/zz-probe.browser.test.ts:53 > plain > a plain container takes no prevented and no shifted wheel
+PROBE firefox PLAIN zoom 2 60 rows 1.1538461538461537
+stdout | tests/scroll-field/zz-probe.browser.test.ts:53 > plain > a plain container takes no prevented and no shifted wheel
+PROBE firefox PLAIN prevented 2080
+stdout | tests/scroll-field/zz-probe.browser.test.ts:60 > disabled by a listener > at the first input
+PROBE firefox DISABLED BY LISTENER wheel 42 47 ["input 42","input 47 DISABLED","change 47 DISABLED"] {"text":"47","offset":0,"fontSize":57}
+stdout | tests/scroll-field/zz-probe.browser.test.ts:60 > disabled by a listener > at the first input
+PROBE firefox DISABLED BY LISTENER keys 41 41 ["input 41","change 41 DISABLED"] {"text":"41","offset":0,"fontSize":57}
+stdout | tests/scroll-field/zz-probe.browser.test.ts:70 > size, hidden, moved > new size at rest and during a way
+PROBE firefox SIZE [["121px",{"text":"40","offset":0,"fontSize":57}],["during",43,{"text":"43","offset":0,"fontSize":57}],["137.5px",{"text":"40","offset":0,"fontSize":57}],["during",43,{"text":"43","offset":0,"fontSize":57}],["240px",{"text":"40","offset":0,"fontSize":57}],["during",43,{"text":"43","offset":0,"fontSize":57}],["333px",{"text":"40","offset":0,"fontSize":57}],["during",43,{"text":"43","offset":0,"fontSize":57}],["120px",{"text":"40","offset":0,"fontSize":57}],["during",43,{"text":"43","offset":0,"fontSize":57}]]
+stdout | tests/scroll-field/zz-probe.browser.test.ts:70 > size, hidden, moved > new size at rest and during a way
+PROBE firefox FILL {"text":"40","offset":0,"fontSize":57} ["36","37","38","39","40","41","42","43","44"]
+stdout | tests/scroll-field/zz-probe.browser.test.ts:77 > size, hidden, moved > hidden during a movement
+PROBE firefox INTERRUPT key hidden [43,40.2] value 43 middle 43 0 log 6 change 43 changes 3 ok
+stdout | tests/scroll-field/zz-probe.browser.test.ts:77 > size, hidden, moved > hidden during a movement
+PROBE firefox INTERRUPT key move [43,40] value 43 middle 43 0 log 6 change 43 changes 3 ok
+stdout | tests/scroll-field/zz-probe.browser.test.ts:77 > size, hidden, moved > hidden during a movement
+PROBE firefox INTERRUPT key moveBefore [43,40] value 43 middle 43 0 log 6 change 43 changes 3 ok
+stdout | tests/scroll-field/zz-probe.browser.test.ts:77 > size, hidden, moved > hidden during a movement
+PROBE firefox INTERRUPT key disabled [43,40.1] value 43 middle 43 0 log 6 change 43 changes 3 ok
+stdout | tests/scroll-field/zz-probe.browser.test.ts:77 > size, hidden, moved > hidden during a movement
+PROBE firefox MODE text 43
+stdout | tests/scroll-field/zz-probe.browser.test.ts:77 > size, hidden, moved > hidden during a movement
+PROBE firefox INTERRUPT key mode [43,40] value 43 middle 43 0 log 6 change 43 changes 3 ok
+stdout | tests/scroll-field/zz-probe.browser.test.ts:77 > size, hidden, moved > hidden during a movement
+PROBE firefox INTERRUPT scroll hidden [50,50.4] value 50 middle 50 0 log 5 change 50 changes 1 ok
+stdout | tests/scroll-field/zz-probe.browser.test.ts:77 > size, hidden, moved > hidden during a movement
+PROBE firefox INTERRUPT scroll move [50,49.9] value 50 middle 50 0 log 6 change 50 changes 1 ok
+stdout | tests/scroll-field/zz-probe.browser.test.ts:77 > size, hidden, moved > hidden during a movement
+PROBE firefox INTERRUPT scroll moveBefore [49,48.5] value 49 middle 49 0 log 4 change 49 changes 1 ok
+stdout | tests/scroll-field/zz-probe.browser.test.ts:77 > size, hidden, moved > hidden during a movement
+PROBE firefox INTERRUPT scroll disabled [49,48.9] value 51 middle 51 0 log 7 change 51 changes 1 ok
+stdout | tests/scroll-field/zz-probe.browser.test.ts:77 > size, hidden, moved > hidden during a movement
+PROBE firefox MODE text 60
+stdout | tests/scroll-field/zz-probe.browser.test.ts:77 > size, hidden, moved > hidden during a movement
+PROBE firefox INTERRUPT scroll mode [49,49.3] value 60 middle 60 0 log 12 change 60 changes 1 ok
+stdout | tests/scroll-field/zz-probe.browser.test.ts:77 > size, hidden, moved > hidden during a movement
+PROBE firefox INTERRUPT wheel hidden [43,42.3] value 43 middle 43 0 log 3 change 43 changes 1 ok
+stdout | tests/scroll-field/zz-probe.browser.test.ts:77 > size, hidden, moved > hidden during a movement
+PROBE firefox INTERRUPT wheel move [43,42.3] value 43 middle 43 0 log 3 change 43 changes 1 ok
+stdout | tests/scroll-field/zz-probe.browser.test.ts:77 > size, hidden, moved > hidden during a movement
+PROBE firefox INTERRUPT wheel moveBefore [43,42.3] value 43 middle 43 0 log 3 change 43 changes 1 ok
+stdout | tests/scroll-field/zz-probe.browser.test.ts:77 > size, hidden, moved > hidden during a movement
+PROBE firefox INTERRUPT wheel disabled [43,42.3] value 43 middle 43 0 log 3 change 43 changes 1 ok
+stdout | tests/scroll-field/zz-probe.browser.test.ts:77 > size, hidden, moved > hidden during a movement
+PROBE firefox MODE text 43
+stdout | tests/scroll-field/zz-probe.browser.test.ts:77 > size, hidden, moved > hidden during a movement
+PROBE firefox INTERRUPT wheel mode [42,42.3] value 43 middle 43 0 log 3 change 43 changes 1 ok
+stdout | tests/scroll-field/zz-probe.browser.test.ts:112 > fuzz > seed 1
+PROBE firefox FUZZ 1 bad 0 []
+stdout | tests/scroll-field/zz-probe.browser.test.ts:112 > fuzz > seed 2
+PROBE firefox FUZZ 2 bad 0 []
+stdout | tests/scroll-field/zz-probe.browser.test.ts:112 > fuzz > seed 3
+PROBE firefox FUZZ 3 bad 0 []
+stdout | tests/scroll-field/zz-probe.browser.test.ts:112 > fuzz > seed 4
+PROBE firefox FUZZ 4 bad 0 []
+stdout | tests/scroll-field/zz-probe.browser.test.ts:112 > fuzz > seed 5
+PROBE firefox FUZZ 5 bad 1 [{"round":13,"hist":["End"],"value":50,"m":{"text":"50","offset":0,"fontSize":57},"last":"input 50"}]
+stdout | tests/scroll-field/zz-probe.browser.test.ts:112 > fuzz > seed 6
+PROBE firefox FUZZ 6 bad 0 []
+stdout | tests/scroll-field/zz-probe.browser.test.ts:112 > fuzz > seed 7
+PROBE firefox FUZZ 7 bad 0 []
+stdout | tests/scroll-field/zz-probe.browser.test.ts:112 > fuzz > seed 8
+PROBE firefox FUZZ 8 bad 0 []
+ ✓ |browser/firefox (firefox)| tests/scroll-field/zz-probe.browser.test.ts (24 tests | 2 skipped) 201923ms
+   ✓ zoom (8)
+     ✓ zoom: 1 5479ms
+     ✓ zoom: 0.5 4353ms
+     ✓ zoom: 0.8 4923ms
+     ✓ zoom: 1.1 5227ms
+     ✓ zoom: 1.5 5418ms
+     ✓ zoom: 2 5662ms
+     ✓ transform: scale(2); transform-origin: 0 0; margin: 60px 5289ms
+     ✓ transform: scale(0.5); transform-origin: 0 0; margin: 60px 4759ms
+   ✓ wheel that does not scroll (2)
+     ✓ prevented by the page 2764ms
+     ✓ with shift 1500ms
+   ✓ plain (1)
+     ✓ a plain container takes no prevented and no shifted wheel 2984ms
+   ✓ disabled by a listener (1)
+     ✓ at the first input 2767ms
+   ✓ size, hidden, moved (2)
+     ✓ new size at rest and during a way 6601ms
+     ✓ hidden during a movement 15465ms
+   ✓ fuzz (8)
+     ✓ seed 1 17454ms
+     ✓ seed 2 17793ms
+     ✓ seed 3 16686ms
+     ✓ seed 4 14393ms
+     ✓ seed 5 17096ms
+     ✓ seed 6 15594ms
+     ✓ seed 7 12475ms
+     ✓ seed 8 17203ms
+
+ Test Files  1 passed (1)
+      Tests  22 passed | 2 skipped (24)
+   Start at  10:56:10
+   Duration  210.01s (tests 98%, worker 1%, import 1%)
+

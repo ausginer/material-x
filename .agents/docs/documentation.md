@@ -156,6 +156,7 @@ These rules say where a fact goes:
 - **A rewrite keeps every precondition** that the compiler can't state, as §5.1 says. It may move or reword one, and never drops it.
 - **Each member's JSDoc is read by itself,** because an editor shows it without the class's. An editor also shows a constructor's own JSDoc in place of the class's, even one that has only `@param` tags. So a constructor that has a JSDoc starts with a sentence of its own and links to the class for its conditions.
 - **The example is a fenced code block in the text, and not an `@example` tag,** which takes in everything up to the next tag. No line of the code has an `@` at its start or after a space, because an editor reads it as a tag and cuts the text there.
+- **An example in `ts`, `tsx` or `js` compiles,** with the exports of its own module in scope. A `js` example is a script of a page, so it has no import and is checked without the strict settings. A name that the example uses and doesn't declare has its type on the fence's line, after the language, as `ts given button: HTMLElement, label: string`. A reader doesn't see that line, so the text says what the name is. A block that isn't meant to compile has another language, such as `text`.
 
 Length is not the test here either. What counts is whether each sentence matters to the person who reads it. A long JSDoc in this order is right, and a short one that starts with a rare case isn't.
 
@@ -208,9 +209,11 @@ A convention with no instrument is a convention that decays, and the classes abo
 
 | Property | Instrument |
 | --- | --- |
-| No internal identifier reaches a published `.d.ts` | a pattern assertion over the built declaration set, in the package's node suite |
+| No decision's or issue's number reaches a published `.d.ts` | [`declaration-comments.ts`](../../.scripts/checks/declaration-comments.ts), which the root `typecheck-declarations` runs over the declarations that it builds. The other internal identifiers of §5.1 have none |
 | The published declaration weight is visible | a reported figure in the package's size bench |
-| A JSDoc is built as §5.4 says | none available; the feature proof reads each JSDoc that its unit adds or changes, and the `cleanup` pass reads a package's |
+| An example in a JSDoc compiles | [`jsdoc-examples.ts`](../../.scripts/checks/jsdoc-examples.ts), which the root `typecheck` runs, and `just jsdoc-examples` alone. It doesn't show that the example does what its text says |
+| A JSDoc has no `@example` tag and no `@` that cuts an example, and a constructor's starts with a sentence | the lint rule `ydin/jsdoc-form` |
+| The rest of §5.4 holds for a JSDoc | none that decides it. The feature proof reads each JSDoc that its unit adds or changes, with the `comments` agent, and the `cleanup` pass reads a package's. The growth report, `just jsdoc-growth`, is a hint: it says how many times in a row a JSDoc has grown |
 | Links in Markdown resolve | none available; checked manually or by a scratch script, and reported as that |
 | Section numbers are never reused | none available; held by the rule in §2 |
 | The routing graph closes | none available, so this is intended rather than enforced: every file carrying a retrieval header is named by a role definition or a resident file, and every path a role names resolves |
@@ -270,3 +273,5 @@ What this document used to say, and what changed it. Section numbers are permane
 | 2026-12-24 | §4 | **Added:** a list has an owner too, and a current-state document names its source. §4 named only numbers. Record: `repo:RD-241` |
 | 2026-12-24 | §8 | **Changed:** the coordination row no longer names Codex or a relay by the owner, and the row of the other files no longer names a retired measurement record, because the measurement brief moved to `.plan/`. Record: `repo:RD-241` |
 | 2026-12-26 | §5.4, §7 | **Added:** how a JSDoc is built: what the thing is and when one needs it, an example, then the caller's conditions, with each edge case at its member and what the reader does about it, and when an older JSDoc follows. §5 said only what a JSDoc may contain, so a JSDoc to which each unit added one more case broke no rule. Record: `repo:RD-260` |
+| 2026-12-30 | §7 | **Changed:** the row for how a JSDoc is built names the `comments` agent and the growth report. It named only the feature proof and the `cleanup` pass, which see one unit's text and not that a JSDoc has grown with each unit. Record: `repo:RD-286` |
+| 2026-12-30 | §5.4, §7 | **Added:** an example compiles, how it gives the type of a name that it doesn't declare, and the language of a block that isn't meant to compile. §7 has the checks of the examples and of a JSDoc's form. **Corrected:** §7's first row said that each package's node suite asserts that no internal identifier reaches a published `.d.ts`, and no suite did. One check now reads every built declaration, for the numbers of decisions and issues only. Record: `repo:RD-286` |

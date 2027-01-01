@@ -1,0 +1,76 @@
+/**
+ * Probe of the recheck of #1244: how far an opening scrolls the sheet's content for an element of the page that is
+ * taller than the view, and the documentation's snippet for a closed shadow tree, as it is written.
+ *
+ * Copy it to packages/material-x/tests/bottom-sheet/zz-recheck.browser.test.ts. Every case "fails" with its
+ * reading. Run it in packages/material-x, once for each engine:
+ *
+ * MX_TEST_ENGINES=webkit aube exec vitest run -c vitest.config.ts --reporter=json tests/bottom-sheet/zz-recheck.browser.test.ts
+ */
+import { afterEach, it } from 'vitest';
+import { page } from 'vitest/browser';
+import '../../src/bottom-sheet/bottom-sheet.ts';
+import '../../src/side-sheet/side-sheet.ts';
+import '../../src/text-field/text-field.ts';
+import '../../src/search/search-bar.ts';
+import '../../src/button/button.ts';
+import '../../src/chip/filter-chip.ts';
+import '../../src/chip/suggestion-chip.ts';
+const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
+afterEach(() => { document.body.replaceChildren(); window.scrollTo(0, 0); });
+const say = (s: string) => { const e = new Error(s); e.stack = s; throw e; };
+const spy = new WeakMap<Element, ShadowRoot>();
+const TOP = '%<div style="height:1200px">Terms</div>';
+const FAR = '<div style="height:900px">Terms</div>%<div style="height:300px"></div>';
+const CONTROLS = { button: '<button>Accept</button>', 'mx-button': '<mx-button>Accept</mx-button>', input: '<input value="abcdef">', 'mx-text-field': '<mx-text-field value="abcdef"></mx-text-field>' };
+function define(name: string, mode: 'open' | 'closed', html: string, snippet: boolean, display = 'block') {
+  customElements.define(name, snippet
+    ? class extends HTMLElement {
+        constructor() {
+          super();
+          // The documentation's snippet, as it is written.
+          const root = this.attachShadow({ mode: 'closed', delegatesFocus: true });
+          root.addEventListener('focusin', (event) => {
+            (event.target as any).scrollIntoView({ block: 'nearest' });
+          });
+          root.innerHTML = '<style>:host{display:' + display + '}</style>' + html; spy.set(this, root);
+        }
+      }
+    : class extends HTMLElement { constructor() { super(); const r = this.attachShadow({ mode, delegatesFocus: true }); r.innerHTML = '<style>:host{display:' + display + '}</style>' + html; spy.set(this, r); } });
+}
+for (const [k, c] of Object.entries(CONTROLS)) {
+  define('zz-top-' + k, 'open', TOP.replace('%', c), false);
+  define('zz-far-' + k, 'open', FAR.replace('%', c), false);
+  define('zz-snippet-' + k, 'closed', FAR.replace('%', c), true);
+  define('zz-snippet-nobox-' + k, 'closed', c, true, 'contents');
+}
+define('zz-top-closed', 'closed', TOP.replace('%', CONTROLS.button), false);
+const HEAD = '<h2 id="t" style="margin:0;block-size:100px">Title</h2>';
+const GAP = '<div style="height:1200px">text</div>';
+const C: Record<string, string> = {};
+for (const k of Object.keys(CONTROLS)) C['a title, then a tall element with its ' + k + ' at its top'] = HEAD + '<zz-top-' + k + ' id="x"></zz-top-' + k + '>';
+C['a title, then a tall element with a closed tree, its button at its top'] = HEAD + '<zz-top-closed id="x"></zz-top-closed>';
+C['a title, then a text that takes focus, 1200px'] = HEAD + '<div id="x" tabindex="0" style="height:1200px">Terms</div>';
+C['a title, then a <button> in view'] = HEAD + '<button id="x">Accept</button>' + GAP;
+C['a title, then an mx-button in view'] = HEAD + '<mx-button id="x">Accept</mx-button>' + GAP;
+for (const k of Object.keys(CONTROLS)) C['tall open tree, its ' + k + ' at 900px'] = '<zz-far-' + k + ' id="x"></zz-far-' + k + '>';
+for (const k of Object.keys(CONTROLS)) C['the snippet, tall, its ' + k + ' at 900px'] = '<zz-snippet-' + k + ' id="x"></zz-snippet-' + k + '>';
+for (const k of Object.keys(CONTROLS)) C['the snippet, no box, its ' + k + ', far below'] = GAP + '<zz-snippet-nobox-' + k + ' id="x"></zz-snippet-nobox-' + k + '>' + GAP;
+for (const k of ['mx-filter-chip', 'mx-suggestion-chip', 'mx-search-bar']) C['deep ' + k] = GAP + '<' + k + ' id="x">Accept</' + k + '>' + GAP;
+const root = (e: Element) => e.shadowRoot ?? spy.get(e);
+const innermost = () => { let a = document.activeElement!; while (root(a)?.activeElement) a = root(a)!.activeElement!; return a; };
+async function read(tag: string, m: string, html: string) {
+  await page.viewport(1000, 600);
+  document.body.style.margin = '0';
+  document.body.innerHTML = '<div style="inline-size:3000px;block-size:3000px"></div><' + tag + '>' + html + '</' + tag + '>';
+  await wait(60);
+  const h = document.querySelector(tag) as any; const x = h.querySelector('#x') as any;
+  let f: any = root(x)?.querySelector('input, mx-text-field'); f = f?.shadowRoot?.querySelector('input') ?? f; f?.setSelectionRange(1, 3);
+  window.scrollTo(0, 0); await wait(60);
+  h[m](); await wait(1300);
+  const c = h.shadowRoot.querySelector('.content') as HTMLElement;
+  const v = c.getBoundingClientRect(); const i = innermost(); const b = i.getBoundingClientRect(); const t = h.querySelector('#t')?.getBoundingClientRect();
+  const seen = (r: DOMRect) => r.top >= v.top - 1 && r.bottom <= v.bottom + 1 ? 'IN VIEW' : r.bottom <= v.top + 1 || r.top >= v.bottom - 1 ? 'OUT OF VIEW' : 'PARTLY';
+  return m + ': page ' + Math.round(scrollX) + ',' + Math.round(scrollY) + ', focus ' + (document.activeElement === x) + ' on ' + i.localName + ' ' + seen(b) + ' (' + Math.round(b.top) + '..' + Math.round(b.bottom) + ' in ' + Math.round(v.top) + '..' + Math.round(v.bottom) + '), content ' + Math.round(c.scrollTop) + (t ? ', title ' + seen(t) : '');
+}
+for (const [k, html] of Object.entries(C)) for (const [tag, ms] of [['mx-bottom-sheet', ['show', 'showModal']], ['mx-side-sheet', ['showModal']]] as const) it(tag + ' | ' + k, async () => { const out: string[] = []; for (const m of ms) out.push(await read(tag, m, html)); say(out.join('\n    ')); }, 60000);

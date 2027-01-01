@@ -1,0 +1,21 @@
+**No findings.**
+
+- **Base:** `245c2c57f7b2102eb980cff5e2baacc59b127681`, which is also the merge base.
+- **Head:** `087aa8b4d41890ad31cda67286977a0ed4b6bf27` (one commit, `core: the comments of Spring`).
+
+**Files read:**
+- `/workspaces/worktrees/l/packages/core/src/utils/spring.ts`, whole at the head, plus its diff from the base. It is the only code file that differs (3 lines in, 3 out).
+- `/workspaces/worktrees/l/.agents/docs/documentation.md`, §5 only.
+- `/workspaces/worktrees/l/CONTRIBUTING.md`, _Comments and JSDoc_ only.
+
+**Growth report, as printed:**
+```
+node .scripts/checks/jsdoc-growth.ts 245c2c57f7b2102eb980cff5e2baacc59b127681 087aa8b4d41890ad31cda67286977a0ed4b6bf27
+packages/core/src/utils/spring.ts | Spring.to | 170 -> 170 words (+0) | no growth on main before it
+packages/core/src/utils/spring.ts | Spring.set | 81 -> 81 words (+0) | no growth on main before it
+```
+
+**The three changes, none of which drops a condition or adds a rare-case variant:**
+- **`Spring.to` JSDoc:** "towards" became "toward". The meaning is unchanged.
+- **Comment inside `to`:** "Where the value is now" became "The value's position now". It is still true of `let position = this.#target;` and the two branches after it that update `position`.
+- **`Spring.set` JSDoc:** "without a motion" became "without any motion". The meaning is unchanged, and it matches `this.#play(value, undefined)`.

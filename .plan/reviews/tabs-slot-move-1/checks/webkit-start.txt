@@ -1,0 +1,143 @@
+== webkit, probe-3
+24 readings
+READ|link-tabs|30 no wrapper, bar at 0, a new tab first, selected, a frame between|{"inserted":0,"width":67,"left":0,"now":0,"lefts":[0,0,0,0,0],"end":0,"cut":[0,0]}
+READ|link-tabs|30 no wrapper, bar at 0, a new tab first, selected, same task|{"inserted":0,"width":67,"left":0,"now":0,"lefts":[0,0,0,0,0],"end":0,"cut":[0,0]}
+READ|link-tabs|30 no wrapper, bar at 0, a new tab second, selected, a frame between|{"inserted":0,"width":67,"left":79,"now":0,"lefts":[0,0,0,0,0],"end":0,"cut":[0,0]}
+READ|link-tabs|30 no wrapper, bar at 0, a new tab second, selected, same task|{"inserted":0,"width":67,"left":79,"now":0,"lefts":[0,0,0,0,0],"end":0,"cut":[0,0]}
+READ|link-tabs|30 no wrapper, bar at 200, a new tab first, selected, a frame between|{"inserted":200,"width":67,"left":-200,"now":200,"lefts":[200,200,200,200,200],"end":200,"cut":[200,0]}
+READ|link-tabs|30 no wrapper, bar at 200, a new tab first, selected, same task|{"inserted":200,"width":67,"left":-200,"now":200,"lefts":[200,200,200,200,200],"end":200,"cut":[200,0]}
+READ|link-tabs|30 no wrapper, bar at 200, a new tab second, selected, a frame between|{"inserted":200,"width":67,"left":-121,"now":78,"lefts":[78,78,78,78,78],"end":78,"cut":[0,0]}
+READ|link-tabs|30 no wrapper, bar at 200, a new tab second, selected, same task|{"inserted":200,"width":67,"left":-121,"now":78,"lefts":[78,78,78,78,78],"end":78,"cut":[0,0]}
+READ|link-tabs|30 no wrapper, bar at 400, a new tab first, selected, a frame between|{"inserted":387,"width":67,"left":-387,"now":387,"lefts":[387,387,387,387,387],"end":387,"cut":[387,0]}
+READ|link-tabs|30 no wrapper, bar at 400, a new tab first, selected, same task|{"inserted":387,"width":67,"left":-387,"now":387,"lefts":[387,387,387,387,387],"end":387,"cut":[387,0]}
+READ|link-tabs|30 no wrapper, bar at 400, a new tab second, selected, a frame between|{"inserted":387,"width":67,"left":-308,"now":78,"lefts":[78,78,78,78,78],"end":78,"cut":[0,0]}
+READ|link-tabs|30 no wrapper, bar at 400, a new tab second, selected, same task|{"inserted":387,"width":67,"left":-308,"now":78,"lefts":[78,78,78,78,78],"end":78,"cut":[0,0]}
+READ|tabs|30 no wrapper, bar at 0, a new tab first, selected, a frame between|{"inserted":0,"width":67,"left":0,"now":0,"lefts":[0,0,0,0,0],"end":0,"cut":[0,0]}
+READ|tabs|30 no wrapper, bar at 0, a new tab first, selected, same task|{"inserted":0,"width":67,"left":0,"now":0,"lefts":[0,0,0,0,0],"end":0,"cut":[0,0]}
+READ|tabs|30 no wrapper, bar at 0, a new tab second, selected, a frame between|{"inserted":0,"width":67,"left":79,"now":0,"lefts":[0,0,0,0,0],"end":0,"cut":[0,0]}
+READ|tabs|30 no wrapper, bar at 0, a new tab second, selected, same task|{"inserted":0,"width":67,"left":79,"now":0,"lefts":[0,0,0,0,0],"end":0,"cut":[0,0]}
+READ|tabs|30 no wrapper, bar at 200, a new tab first, selected, a frame between|{"inserted":200,"width":67,"left":-200,"now":200,"lefts":[200,200,200,200,200],"end":200,"cut":[200,0]}
+READ|tabs|30 no wrapper, bar at 200, a new tab first, selected, same task|{"inserted":200,"width":67,"left":-200,"now":200,"lefts":[200,200,200,200,200],"end":200,"cut":[200,0]}
+READ|tabs|30 no wrapper, bar at 200, a new tab second, selected, a frame between|{"inserted":200,"width":67,"left":-121,"now":78,"lefts":[78,78,78,78,78],"end":78,"cut":[0,0]}
+READ|tabs|30 no wrapper, bar at 200, a new tab second, selected, same task|{"inserted":200,"width":67,"left":-121,"now":78,"lefts":[78,78,78,78,78],"end":78,"cut":[0,0]}
+READ|tabs|30 no wrapper, bar at 400, a new tab first, selected, a frame between|{"inserted":387,"width":67,"left":-387,"now":387,"lefts":[387,387,387,387,387],"end":387,"cut":[387,0]}
+READ|tabs|30 no wrapper, bar at 400, a new tab first, selected, same task|{"inserted":387,"width":67,"left":-387,"now":387,"lefts":[387,387,387,387,387],"end":387,"cut":[387,0]}
+READ|tabs|30 no wrapper, bar at 400, a new tab second, selected, a frame between|{"inserted":387,"width":67,"left":-308,"now":78,"lefts":[78,78,78,78,78],"end":78,"cut":[0,0]}
+READ|tabs|30 no wrapper, bar at 400, a new tab second, selected, same task|{"inserted":387,"width":67,"left":-308,"now":78,"lefts":[78,78,78,78,78],"end":78,"cut":[0,0]}
+
+== chromium, probe-3
+24 readings
+READ|link-tabs|30 no wrapper, bar at 0, a new tab first, selected, a frame between|{"inserted":0,"width":67,"left":0,"now":0,"lefts":[0,0,0,0,0],"end":0,"cut":[0,0]}
+READ|link-tabs|30 no wrapper, bar at 0, a new tab first, selected, same task|{"inserted":0,"width":67,"left":0,"now":0,"lefts":[0,0,0,0,0],"end":0,"cut":[0,0]}
+READ|link-tabs|30 no wrapper, bar at 0, a new tab second, selected, a frame between|{"inserted":0,"width":67,"left":79,"now":0,"lefts":[0,0,0,0,0],"end":0,"cut":[0,0]}
+READ|link-tabs|30 no wrapper, bar at 0, a new tab second, selected, same task|{"inserted":0,"width":67,"left":79,"now":0,"lefts":[0,0,0,0,0],"end":0,"cut":[0,0]}
+READ|link-tabs|30 no wrapper, bar at 200, a new tab first, selected, a frame between|{"inserted":200,"width":67,"left":-200,"now":0,"lefts":[0,0,0,0,0],"end":0,"cut":[0,0]}
+READ|link-tabs|30 no wrapper, bar at 200, a new tab first, selected, same task|{"inserted":200,"width":67,"left":-200,"now":0,"lefts":[0,0,0,0,0],"end":0,"cut":[0,0]}
+READ|link-tabs|30 no wrapper, bar at 200, a new tab second, selected, a frame between|{"inserted":200,"width":67,"left":-121,"now":78,"lefts":[78,78,78,78,78],"end":78,"cut":[0,0]}
+READ|link-tabs|30 no wrapper, bar at 200, a new tab second, selected, same task|{"inserted":200,"width":67,"left":-121,"now":78,"lefts":[78,78,78,78,78],"end":78,"cut":[0,0]}
+READ|link-tabs|30 no wrapper, bar at 400, a new tab first, selected, a frame between|{"inserted":387,"width":67,"left":-387,"now":0,"lefts":[0,0,0,0,0],"end":0,"cut":[0,0]}
+READ|link-tabs|30 no wrapper, bar at 400, a new tab first, selected, same task|{"inserted":387,"width":67,"left":-387,"now":0,"lefts":[0,0,0,0,0],"end":0,"cut":[0,0]}
+READ|link-tabs|30 no wrapper, bar at 400, a new tab second, selected, a frame between|{"inserted":387,"width":67,"left":-308,"now":78,"lefts":[78,78,78,78,78],"end":78,"cut":[0,0]}
+READ|link-tabs|30 no wrapper, bar at 400, a new tab second, selected, same task|{"inserted":387,"width":67,"left":-308,"now":78,"lefts":[78,78,78,78,78],"end":78,"cut":[0,0]}
+READ|tabs|30 no wrapper, bar at 0, a new tab first, selected, a frame between|{"inserted":0,"width":67,"left":0,"now":0,"lefts":[0,0,0,0,0],"end":0,"cut":[0,0]}
+READ|tabs|30 no wrapper, bar at 0, a new tab first, selected, same task|{"inserted":0,"width":67,"left":0,"now":0,"lefts":[0,0,0,0,0],"end":0,"cut":[0,0]}
+READ|tabs|30 no wrapper, bar at 0, a new tab second, selected, a frame between|{"inserted":0,"width":67,"left":79,"now":0,"lefts":[0,0,0,0,0],"end":0,"cut":[0,0]}
+READ|tabs|30 no wrapper, bar at 0, a new tab second, selected, same task|{"inserted":0,"width":67,"left":79,"now":0,"lefts":[0,0,0,0,0],"end":0,"cut":[0,0]}
+READ|tabs|30 no wrapper, bar at 200, a new tab first, selected, a frame between|{"inserted":200,"width":67,"left":-200,"now":0,"lefts":[0,0,0,0,0],"end":0,"cut":[0,0]}
+READ|tabs|30 no wrapper, bar at 200, a new tab first, selected, same task|{"inserted":200,"width":67,"left":-200,"now":0,"lefts":[0,0,0,0,0],"end":0,"cut":[0,0]}
+READ|tabs|30 no wrapper, bar at 200, a new tab second, selected, a frame between|{"inserted":200,"width":67,"left":-121,"now":78,"lefts":[78,78,78,78,78],"end":78,"cut":[0,0]}
+READ|tabs|30 no wrapper, bar at 200, a new tab second, selected, same task|{"inserted":200,"width":67,"left":-121,"now":78,"lefts":[78,78,78,78,78],"end":78,"cut":[0,0]}
+READ|tabs|30 no wrapper, bar at 400, a new tab first, selected, a frame between|{"inserted":387,"width":67,"left":-387,"now":0,"lefts":[0,0,0,0,0],"end":0,"cut":[0,0]}
+READ|tabs|30 no wrapper, bar at 400, a new tab first, selected, same task|{"inserted":387,"width":67,"left":-387,"now":0,"lefts":[0,0,0,0,0],"end":0,"cut":[0,0]}
+READ|tabs|30 no wrapper, bar at 400, a new tab second, selected, a frame between|{"inserted":387,"width":67,"left":-308,"now":78,"lefts":[78,78,78,78,78],"end":78,"cut":[0,0]}
+READ|tabs|30 no wrapper, bar at 400, a new tab second, selected, same task|{"inserted":387,"width":67,"left":-308,"now":78,"lefts":[78,78,78,78,78],"end":78,"cut":[0,0]}
+
+== webkit, probe-4
+22 readings
+READ|link-tabs|40 scrollBy(-left + 1), script|{"before":300,"after":1}
+READ|link-tabs|40 scrollBy(-left + 1), wheel|{"before":223,"after":1}
+READ|link-tabs|40 scrollBy(-left), behavior undefined, script|{"before":300,"after":0}
+READ|link-tabs|40 scrollBy(-left), behavior undefined, wheel|{"before":223,"after":0}
+READ|link-tabs|40 scrollBy(-left), instant, script|{"before":300,"after":0}
+READ|link-tabs|40 scrollBy(-left), instant, wheel|{"before":223,"after":0}
+READ|link-tabs|40 scrollTo(0), script|{"before":300,"after":0}
+READ|link-tabs|40 scrollTo(0), wheel|{"before":223,"after":0}
+READ|link-tabs|40 select the existing first tab, script|{"before":300,"after":0}
+READ|link-tabs|40 select the existing first tab, wheel|{"before":223,"after":0}
+READ|link-tabs|41 a plain box, scrollBy to its start|0
+READ|tabs|40 scrollBy(-left + 1), script|{"before":300,"after":1}
+READ|tabs|40 scrollBy(-left + 1), wheel|{"before":223,"after":1}
+READ|tabs|40 scrollBy(-left), behavior undefined, script|{"before":300,"after":0}
+READ|tabs|40 scrollBy(-left), behavior undefined, wheel|{"before":223,"after":0}
+READ|tabs|40 scrollBy(-left), instant, script|{"before":300,"after":0}
+READ|tabs|40 scrollBy(-left), instant, wheel|{"before":223,"after":0}
+READ|tabs|40 scrollTo(0), script|{"before":300,"after":0}
+READ|tabs|40 scrollTo(0), wheel|{"before":223,"after":0}
+READ|tabs|40 select the existing first tab, script|{"before":300,"after":0}
+READ|tabs|40 select the existing first tab, wheel|{"before":223,"after":0}
+READ|tabs|41 a plain box, scrollBy to its start|0
+
+== chromium, probe-4
+22 readings
+READ|link-tabs|40 scrollBy(-left + 1), script|{"before":300,"after":1}
+READ|link-tabs|40 scrollBy(-left + 1), wheel|{"before":223,"after":1}
+READ|link-tabs|40 scrollBy(-left), behavior undefined, script|{"before":300,"after":0}
+READ|link-tabs|40 scrollBy(-left), behavior undefined, wheel|{"before":223,"after":0}
+READ|link-tabs|40 scrollBy(-left), instant, script|{"before":300,"after":0}
+READ|link-tabs|40 scrollBy(-left), instant, wheel|{"before":223,"after":0}
+READ|link-tabs|40 scrollTo(0), script|{"before":300,"after":0}
+READ|link-tabs|40 scrollTo(0), wheel|{"before":223,"after":0}
+READ|link-tabs|40 select the existing first tab, script|{"before":300,"after":0}
+READ|link-tabs|40 select the existing first tab, wheel|{"before":223,"after":0}
+READ|link-tabs|41 a plain box, scrollBy to its start|0
+READ|tabs|40 scrollBy(-left + 1), script|{"before":300,"after":1}
+READ|tabs|40 scrollBy(-left + 1), wheel|{"before":223,"after":1}
+READ|tabs|40 scrollBy(-left), behavior undefined, script|{"before":300,"after":0}
+READ|tabs|40 scrollBy(-left), behavior undefined, wheel|{"before":223,"after":0}
+READ|tabs|40 scrollBy(-left), instant, script|{"before":300,"after":0}
+READ|tabs|40 scrollBy(-left), instant, wheel|{"before":223,"after":0}
+READ|tabs|40 scrollTo(0), script|{"before":300,"after":0}
+READ|tabs|40 scrollTo(0), wheel|{"before":223,"after":0}
+READ|tabs|40 select the existing first tab, script|{"before":300,"after":0}
+READ|tabs|40 select the existing first tab, wheel|{"before":223,"after":0}
+READ|tabs|41 a plain box, scrollBy to its start|0
+
+== webkit, probe-5
+10 readings
+READ|link-tabs|50 a new first tab, scrollBy to 1px, no selection|{"now":1,"after":1}
+READ|link-tabs|50 a new first tab, scrollBy to the start, no selection|{"now":200,"after":200}
+READ|link-tabs|50 a new first tab, scrollTo 0, no selection|{"now":0,"after":0}
+READ|link-tabs|50 a new first tab, select it|{"now":200,"after":200}
+READ|link-tabs|51 a plain box with a new first child, scrollBy to the start|{"now":0,"after":0}
+READ|tabs|50 a new first tab, scrollBy to 1px, no selection|{"now":1,"after":1}
+READ|tabs|50 a new first tab, scrollBy to the start, no selection|{"now":200,"after":200}
+READ|tabs|50 a new first tab, scrollTo 0, no selection|{"now":0,"after":0}
+READ|tabs|50 a new first tab, select it|{"now":200,"after":200}
+READ|tabs|51 a plain box with a new first child, scrollBy to the start|{"now":0,"after":0}
+
+== webkit, probe-5-base
+10 readings
+READ|link-tabs|50 a new first tab, scrollBy to 1px, no selection|{"now":1,"after":1}
+READ|link-tabs|50 a new first tab, scrollBy to the start, no selection|{"now":200,"after":200}
+READ|link-tabs|50 a new first tab, scrollTo 0, no selection|{"now":0,"after":0}
+READ|link-tabs|50 a new first tab, select it|{"now":200,"after":200}
+READ|link-tabs|51 a plain box with a new first child, scrollBy to the start|{"now":0,"after":0}
+READ|tabs|50 a new first tab, scrollBy to 1px, no selection|{"now":1,"after":1}
+READ|tabs|50 a new first tab, scrollBy to the start, no selection|{"now":200,"after":200}
+READ|tabs|50 a new first tab, scrollTo 0, no selection|{"now":0,"after":0}
+READ|tabs|50 a new first tab, select it|{"now":200,"after":200}
+READ|tabs|51 a plain box with a new first child, scrollBy to the start|{"now":0,"after":0}
+
+== firefox, probe-5
+10 readings
+READ|link-tabs|50 a new first tab, scrollBy to 1px, no selection|{"now":1,"after":1}
+READ|link-tabs|50 a new first tab, scrollBy to the start, no selection|{"now":0,"after":0}
+READ|link-tabs|50 a new first tab, scrollTo 0, no selection|{"now":0,"after":0}
+READ|link-tabs|50 a new first tab, select it|{"now":0,"after":0}
+READ|link-tabs|51 a plain box with a new first child, scrollBy to the start|{"now":0,"after":0}
+READ|tabs|50 a new first tab, scrollBy to 1px, no selection|{"now":1,"after":1}
+READ|tabs|50 a new first tab, scrollBy to the start, no selection|{"now":0,"after":0}
+READ|tabs|50 a new first tab, scrollTo 0, no selection|{"now":0,"after":0}
+READ|tabs|50 a new first tab, select it|{"now":0,"after":0}
+READ|tabs|51 a plain box with a new first child, scrollBy to the start|{"now":0,"after":0}
+

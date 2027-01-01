@@ -1,0 +1,618 @@
+# The mutations of recheck-2-mutations.json at 0bb5762b1, each in the three engines, 2026-12-29
+# The first two ran both files, the others the file that the author names. "Many quick keys" fails without a mutation too (recheck-2-quick-keys.txt).
+
+## S23 no comparison of the zoom at a scroll event | chromium
+× An act after a change of the zoom > should take a notch only after it has stood still
+Tests  1 failed | 160 passed (161)
+
+## S23 no comparison of the zoom at a scroll event | firefox
+× A zoom that changes during an older scroll > should keep the number that is reached in a list from 0 to 10000 as the zoom becomes 0.8 with ""
+× A zoom that changes during an older scroll > should keep the number that is reached in a list from 0 to 10000 as the zoom becomes 1.5 with ""
+× A zoom that changes during an older scroll > should keep the number that is reached in a list with loop as the zoom becomes 0.8 with ""
+× A zoom that changes during an older scroll > should keep the number that is reached in a list with loop as the zoom becomes 1.5 with ""
+× An act after a change of the zoom > should not follow the glide of a notch that comes while it holds
+× An act after a change of the zoom > should take a notch only after it has stood still
+Tests  6 failed | 145 passed | 8 skipped (159)
+
+## S23 no comparison of the zoom at a scroll event | webkit
+Tests  136 passed | 21 skipped (157)
+
+## S23 no comparison at a scrollend | chromium
+Tests  161 passed (161)
+
+## S23 no comparison at a scrollend | firefox
+× A number that the field puts in the middle by itself > should stay after a zoom while an older scroll goes on
+× Many quick keys > should follow a turn back in the middle of its way
+Tests  2 failed | 149 passed | 8 skipped (159)
+
+## S23 no comparison at a scrollend | webkit
+Tests  136 passed | 21 skipped (157)
+
+## own: no wait after a number is put in the middle | chromium
+× A field that gets disabled during a movement > should stay on the number of the first input of three notches, which disables the field
+× A field that gets disabled during a movement > should stay on the number of the first input of three notches, which disables its fieldset
+× A finger on a field that gets disabled > should not hold the change back while it stays down
+× A finger on a field that gets disabled > should not hold the change back while it moves on
+× A number that the field puts in the middle by itself > should give its change, and stay, during an older scroll that outlasts the rest on a disabled field
+× A number that the field puts in the middle by itself > should stay after its disabling while an older scroll goes on
+Tests  6 failed | 155 passed (161)
+
+## own: no wait after a number is put in the middle | firefox
+× A field that gets disabled during a movement > should stay on the number of the first input of three notches, which disables the field
+× A field that gets disabled during a movement > should stay on the number of the first input of three notches, which disables its fieldset
+× A number that the field puts in the middle by itself > should give its change, and stay, during an older scroll that outlasts the rest on a disabled field
+× A number that the field puts in the middle by itself > should stay after its disabling while an older scroll goes on
+× Many quick keys > should follow a turn back in the middle of its way
+Tests  5 failed | 146 passed | 8 skipped (159)
+
+## own: no wait after a number is put in the middle | webkit
+× A field that gets disabled during a movement > should stay on the number of the first input of three notches, which disables the field
+× A field that gets disabled during a movement > should stay on the number of the first input of three notches, which disables its fieldset
+× A number that the field puts in the middle by itself > should give its change, and stay, during an older scroll that outlasts the rest on a disabled field
+× A number that the field puts in the middle by itself > should stay after its disabling while an older scroll goes on
+Tests  4 failed | 132 passed | 21 skipped (157)
+
+## own: a key after a zoom weakens the hold | chromium
+× An act after a change of the zoom > should put the number of a key in the middle at once, in the same task
+× An act after a change of the zoom > should put the number of a press in the middle at once, in the same task
+× An act after a change of the zoom > should put the number of a key in the middle at once, some frames later
+× An act after a change of the zoom > should put the number of a press in the middle at once, some frames later
+× An act after a change of the zoom > should not follow the glide of a notch that comes while it holds
+Tests  5 failed | 74 passed (79)
+
+## own: a key after a zoom weakens the hold | firefox
+× An act after a change of the zoom > should put the number of a key in the middle at once, in the same task
+× An act after a change of the zoom > should put the number of a press in the middle at once, in the same task
+× An act after a change of the zoom > should put the number of a key in the middle at once, some frames later
+× An act after a change of the zoom > should put the number of a press in the middle at once, some frames later
+× An act after a change of the zoom > should not follow the glide of a notch that comes while it holds
+× An act after a change of the zoom > should take a notch only after it has stood still
+Tests  6 failed | 73 passed (79)
+
+## own: a key after a zoom weakens the hold | webkit
+Tests  67 passed | 12 skipped (79)
+
+## own: a key does not end the hold after a write | chromium
+× One element for a number > should grow the number once after a key, and not shrink it
+× One element for a number > should grow the number once after a key that goes farther than the drawn rows, and not shrink it
+× One element for a number > should grow the number once after a press, and not shrink it
+× prefers-reduced-motion > should go to its number and grow it at once
+Tests  4 failed | 78 passed (82)
+
+## own: a key does not end the hold after a write | firefox
+× One element for a number > should grow the number once after a key, and not shrink it
+× One element for a number > should grow the number once after a key that goes farther than the drawn rows, and not shrink it
+× One element for a number > should grow the number once after a press, and not shrink it
+× prefers-reduced-motion > should go to its number and grow it at once
+Tests  4 failed | 68 passed | 8 skipped (80)
+
+## own: a key does not end the hold after a write | webkit
+× One element for a number > should grow the number once after a key, and not shrink it
+× One element for a number > should grow the number once after a key that goes farther than the drawn rows, and not shrink it
+× One element for a number > should grow the number once after a press, and not shrink it
+× prefers-reduced-motion > should go to its number and grow it at once
+Tests  4 failed | 65 passed | 9 skipped (78)
+
+## own: the zoom without devicePixelRatio | chromium
+Tests  79 passed (79)
+
+## own: the zoom without devicePixelRatio | firefox
+Tests  79 passed (79)
+
+## own: the zoom without devicePixelRatio | webkit
+Tests  67 passed | 12 skipped (79)
+
+## own: a finger that is down is not held | chromium
+Tests  82 passed (82)
+
+## own: a finger that is down is not held | firefox
+× Many quick keys > should follow a turn back in the middle of its way
+Tests  1 failed | 71 passed | 8 skipped (80)
+
+## own: a finger that is down is not held | webkit
+Tests  69 passed | 9 skipped (78)
+
+## own: enabling does not place the number | chromium
+× A number that the field puts in the middle by itself > should not hold back a notch after the field is enabled again
+Tests  1 failed | 81 passed (82)
+
+## own: enabling does not place the number | firefox
+× A number that the field puts in the middle by itself > should not hold back a notch after the field is enabled again
+× Many quick keys > should follow a turn back in the middle of its way
+Tests  2 failed | 70 passed | 8 skipped (80)
+
+## own: enabling does not place the number | webkit
+× A number that the field puts in the middle by itself > should not hold back a notch after the field is enabled again
+Tests  1 failed | 68 passed | 9 skipped (78)
+
+## S23 no comparison at a key and a press | chromium
+× An act after a change of the zoom > should put the number of a key in the middle at once, in the same task
+× An act after a change of the zoom > should put the number of a press in the middle at once, in the same task
+Tests  2 failed | 77 passed (79)
+
+## S23 no comparison at a key and a press | firefox
+× An act after a change of the zoom > should put the number of a key in the middle at once, in the same task
+× An act after a change of the zoom > should put the number of a press in the middle at once, in the same task
+Tests  2 failed | 77 passed (79)
+
+## S23 no comparison at a key and a press | webkit
+Tests  67 passed | 12 skipped (79)
+
+## S23 no comparison at the end of the 200ms | chromium
+Tests  79 passed (79)
+
+## S23 no comparison at the end of the 200ms | firefox
+× A field under a CSS zoom > should show its number in a list from 0 to 10000 after a transition of the zoom to 0.55
+× A field under a CSS zoom > should show its number in a list from 0 to 10000 after a transition of the zoom to 0.75
+× A field under a CSS zoom > should show its number in a list from 0 to 10000 after a transition of the zoom to 0.8
+× A field under a CSS zoom > should show its number in a list from 0 to 10000 after a transition of the zoom to 1.5
+× A field under a CSS zoom > should show its number in a list with loop after a transition of the zoom to 0.55
+× A field under a CSS zoom > should show its number in a list with loop after a transition of the zoom to 0.75
+× A field under a CSS zoom > should show its number in a list with loop after a transition of the zoom to 0.8
+× A field under a CSS zoom > should show its number in a list with loop after a transition of the zoom to 1.5
+× A field under a CSS zoom > should keep the number of a scroll between two numbers whose rest ends before the browser tells of a zoom of 0.55
+× A field under a CSS zoom > should keep the number of a scroll between two numbers whose rest ends before the browser tells of a zoom of 0.75
+× A field under a CSS zoom > should keep the number of a scroll between two numbers whose rest ends before the browser tells of a zoom of 0.8
+× A field under a CSS zoom > should keep the number of a scroll between two numbers whose rest ends before the browser tells of a zoom of 1.5
+× A zoom that changes during an older scroll > should keep the number that is reached in a list from 0 to 10000 as the zoom becomes 0.8 with "zoom: 1; transition: zoom 400ms;"
+× A zoom that changes during an older scroll > should keep the number that is reached in a list from 0 to 10000 as the zoom becomes 1.5 with "zoom: 1; transition: zoom 400ms;"
+× A zoom that changes during an older scroll > should keep the number that is reached in a list with loop as the zoom becomes 0.8 with "zoom: 1; transition: zoom 400ms;"
+× A zoom that changes during an older scroll > should keep the number that is reached in a list with loop as the zoom becomes 1.5 with "zoom: 1; transition: zoom 400ms;"
+Tests  16 failed | 63 passed (79)
+
+## S23 no comparison at the end of the 200ms | webkit
+Tests  67 passed | 12 skipped (79)
+
+## S23 the observer of the content box alone | chromium
+Tests  79 passed (79)
+
+## S23 the observer of the content box alone | firefox
+× A field of a fixed size at rest > should show its number in a list with loop after the zoom becomes 0.55
+× A field of a fixed size at rest > should show its number in a list with loop after the zoom becomes 0.75
+× A field of a fixed size at rest > should show its number in a list with loop after the zoom becomes 0.8
+× A field of a fixed size at rest > should show its number in a list with loop after the zoom becomes 1.5
+Tests  4 failed | 75 passed (79)
+
+## S23 the observer of the content box alone | webkit
+Tests  67 passed | 12 skipped (79)
+
+## S23 no placing after a change of the zoom | chromium
+× An act after a change of the zoom > should put the number of a key in the middle at once, in the same task
+× An act after a change of the zoom > should put the number of a press in the middle at once, in the same task
+× An act after a change of the zoom > should put the number of a key in the middle at once, some frames later
+× An act after a change of the zoom > should put the number of a press in the middle at once, some frames later
+× An act after a change of the zoom > should not follow the glide of a notch that comes while it holds
+× An act after a change of the zoom > should take a notch only after it has stood still
+Tests  6 failed | 73 passed (79)
+
+## S23 no placing after a change of the zoom | firefox
+× A field under a CSS zoom > should show its number in a list from 0 to 10000 after the zoom becomes 0.55
+× A field under a CSS zoom > should show its number in a list from 0 to 10000 after the zoom becomes 0.75
+× A field under a CSS zoom > should show its number in a list from 0 to 10000 after the zoom becomes 0.8
+× A field under a CSS zoom > should show its number in a list with loop after the zoom becomes 0.8
+× A field under a CSS zoom > should show its number in a list from 0 to 10000 after the zoom becomes 1.5
+× A field under a CSS zoom > should show its number in a list with loop after the zoom becomes 0.55
+× A field under a CSS zoom > should show its number in a list with loop after the zoom becomes 0.75
+× A field under a CSS zoom > should show its number in a list with loop after the zoom becomes 1.5
+× A field under a CSS zoom > should show its number in a list from 0 to 10000 after a transition of the zoom to 0.55
+× A field under a CSS zoom > should show its number in a list from 0 to 10000 after a transition of the zoom to 0.75
+× A field under a CSS zoom > should show its number in a list from 0 to 10000 after a transition of the zoom to 0.8
+× A field under a CSS zoom > should show its number in a list from 0 to 10000 after a transition of the zoom to 1.5
+× A field under a CSS zoom > should show its number in a list with loop after a transition of the zoom to 0.55
+× A field under a CSS zoom > should show its number in a list with loop after a transition of the zoom to 0.75
+× A field under a CSS zoom > should show its number in a list with loop after a transition of the zoom to 0.8
+× A field under a CSS zoom > should show its number in a list with loop after a transition of the zoom to 1.5
+× A field under a CSS zoom > should keep the number of a scroll between two numbers whose rest ends before the browser tells of a zoom of 0.55
+× A field under a CSS zoom > should keep the number of a scroll between two numbers whose rest ends before the browser tells of a zoom of 0.75
+× A field under a CSS zoom > should keep the number of a scroll between two numbers whose rest ends before the browser tells of a zoom of 0.8
+× A field under a CSS zoom > should keep the number of a scroll between two numbers whose rest ends before the browser tells of a zoom of 1.5
+× A field of a fixed size at rest > should show its number in a list with loop after the zoom becomes 0.55
+× A field of a fixed size at rest > should show its number in a list with loop after the zoom becomes 0.75
+× A field of a fixed size at rest > should show its number in a list with loop after the zoom becomes 0.8
+× A field of a fixed size at rest > should show its number in a list with loop after the zoom becomes 1.5
+× A zoom that changes during an older scroll > should keep the number that is reached in a list from 0 to 10000 as the zoom becomes 0.8 with ""
+× A zoom that changes during an older scroll > should keep the number that is reached in a list from 0 to 10000 as the zoom becomes 0.8 with "zoom: 1; transition: zoom 400ms;"
+× A zoom that changes during an older scroll > should keep the number that is reached in a list from 0 to 10000 as the zoom becomes 1.5 with ""
+× A zoom that changes during an older scroll > should keep the number that is reached in a list from 0 to 10000 as the zoom becomes 1.5 with "zoom: 1; transition: zoom 400ms;"
+× A zoom that changes during an older scroll > should keep the number that is reached in a list with loop as the zoom becomes 0.8 with ""
+× A zoom that changes during an older scroll > should keep the number that is reached in a list with loop as the zoom becomes 1.5 with ""
+× A zoom that changes during an older scroll > should keep the number that is reached in a list with loop as the zoom becomes 0.8 with "zoom: 1; transition: zoom 400ms;"
+× A zoom that changes during an older scroll > should keep the number that is reached in a list with loop as the zoom becomes 1.5 with "zoom: 1; transition: zoom 400ms;"
+× An act after a change of the zoom > should put the number of a key in the middle at once, in the same task
+× An act after a change of the zoom > should put the number of a key in the middle at once, some frames later
+× An act after a change of the zoom > should put the number of a press in the middle at once, in the same task
+× An act after a change of the zoom > should put the number of a press in the middle at once, some frames later
+× An act after a change of the zoom > should not follow the glide of a notch that comes while it holds
+× An act after a change of the zoom > should take a notch only after it has stood still
+Tests  38 failed | 41 passed (79)
+
+## S23 no placing after a change of the zoom | webkit
+Tests  67 passed | 12 skipped (79)
+
+## S28 no hold at a scroll event | chromium
+× A number that the field puts in the middle by itself > should give its change, and stay, during an older scroll that outlasts the rest on a disabled field
+× A number that the field puts in the middle by itself > should stay after a page's write while an older scroll goes on
+× A number that the field puts in the middle by itself > should stay after a zoom while an older scroll goes on
+× A number that the field puts in the middle by itself > should stay after its disabling while an older scroll goes on
+× A number that the field puts in the middle by itself > should end on a value that the page corrects in each input
+× An act after a change of the zoom > should put the number of a key in the middle at once, in the same task
+× An act after a change of the zoom > should put the number of a press in the middle at once, in the same task
+× An act after a change of the zoom > should not follow the glide of a notch that comes while it holds
+Tests  8 failed | 153 passed (161)
+
+## S28 no hold at a scroll event | firefox
+× A number that the field puts in the middle by itself > should give its change, and stay, during an older scroll that outlasts the rest on a disabled field
+× A number that the field puts in the middle by itself > should stay after a page's write while an older scroll goes on
+× A number that the field puts in the middle by itself > should stay after a zoom while an older scroll goes on
+× A number that the field puts in the middle by itself > should end on a value that the page corrects in each input
+× An act after a change of the zoom > should put the number of a key in the middle at once, in the same task
+× An act after a change of the zoom > should put the number of a press in the middle at once, in the same task
+× An act after a change of the zoom > should put the number of a press in the middle at once, some frames later
+× An act after a change of the zoom > should not follow the glide of a notch that comes while it holds
+× An act after a change of the zoom > should take a notch only after it has stood still
+Tests  9 failed | 142 passed | 8 skipped (159)
+
+## S28 no hold at a scroll event | webkit
+× A number that the field puts in the middle by itself > should give its change, and stay, during an older scroll that outlasts the rest on a disabled field
+× A number that the field puts in the middle by itself > should stay after a page's write while an older scroll goes on
+× A number that the field puts in the middle by itself > should stay after its disabling while an older scroll goes on
+× A number that the field puts in the middle by itself > should end on a value that the page corrects in each input
+Tests  4 failed | 132 passed | 21 skipped (157)
+
+## S28 a notch does not end the hold after a write | chromium
+× The ends of a list > should not scroll the page at a wheel past the end
+× The ends of a list > should rest on the last number after a wheel that goes past it
+× A list with loop > should follow its last number with the first one at a wheel
+× One element for a number > should grow the number once after a wheel, and not shrink it
+× The way of a scroll > should go 4 after 70 small steps of 3 pixels
+× The way of a scroll > should go 4 after 26 small steps of 8 pixels
+× The way of a scroll > should go 1 after 1 small steps of 3 pixels
+× The way of a scroll > should go -1 after 1 small steps of -3 pixels
+× A notch of the wheel > should go on to 43 after 120 pixels, and never back
+× A notch of the wheel > should go on to 37 after -120 pixels, and never back
+× A notch of the wheel > should round 40 quick notches once
+× A notch of the wheel > should go to the nearest number when a small step follows it
+× A notch of the wheel > should end on the last number
+× A notch of the wheel > should leave a key that follows it one number to go
+× A wheel by which the browser does not scroll > should go as far as without a notch that the page prevents after another
+× A notch whose event gives lines > should end as one that gives pixels, and not go back
+× A field that gets disabled during a movement > should stay on the number of the first input of three notches, which disables the field
+× A field that gets disabled during a movement > should stay on the number of the first input of three notches, which disables its fieldset
+× A number that the field puts in the middle by itself > should not hold back a notch after a page's write
+× A number that the field puts in the middle by itself > should not hold back a notch after the field is enabled again
+× The glide of a notch > should make no scroll of its own at a scrollend a row or more before the place that the notch asked for
+× The glide of a notch > should go on at once after a last step of 10 pixels to the place that the notch asked for
+× The glide of a notch > should not go on at once at the least that a notch asks for when it gives lines
+× The glide of a notch > should not go on at once at the least that a notch asks for when it gives lines before one that gives pixels
+× The glide of a notch > should not go on at once at the least that a notch asks for when it comes under a zoom of 0.5
+× The glide of a notch > should go as far as the browser after a notch during its own way that gives 240 pixels under a zoom of 2
+× The glide of a notch > should go as far as the browser after a notch during its own way that gives 120 pixels under a zoom of 0.5
+× The glide of a notch > should end the field's own way at the place of a notch that leaps during it
+× The glide of a notch > should go on at once after a notch that the browser glides although the page prevents it
+× The glide of a notch > should rest where it would without a notch that the page prevents after one that leaps during the field's own way
+× The glide of a notch > should not go on at once after two notches that the browser scrolls without a glide
+Tests  31 failed | 51 passed (82)
+
+## S28 a notch does not end the hold after a write | firefox
+× The ends of a list > should rest on the last number after a wheel that goes past it
+× A list with loop > should follow its last number with the first one at a wheel
+× One element for a number > should grow the number once after a wheel, and not shrink it
+× The way of a scroll > should go 4 after 70 small steps of 3 pixels
+× The way of a scroll > should go 4 after 26 small steps of 8 pixels
+× The way of a scroll > should go 1 after 1 small steps of 3 pixels
+× The way of a scroll > should go -1 after 1 small steps of -3 pixels
+× A notch of the wheel > should go on to 43 after 120 pixels, and never back
+× A notch of the wheel > should go on to 37 after -120 pixels, and never back
+× A notch of the wheel > should round 40 quick notches once
+× A notch of the wheel > should go to the nearest number when a small step follows it
+× A notch of the wheel > should end on the last number
+× A notch of the wheel > should leave a key that follows it one number to go
+× A wheel by which the browser does not scroll > should go as far as without a notch that the page prevents after another
+× A notch whose event gives lines > should end as one that gives pixels, and not go back
+× A field that gets disabled during a movement > should stay on the number of the first input of three notches, which disables the field
+× A field that gets disabled during a movement > should stay on the number of the first input of three notches, which disables its fieldset
+× A number that the field puts in the middle by itself > should not hold back a notch after a page's write
+× A number that the field puts in the middle by itself > should not hold back a notch after the field is enabled again
+× The glide of a notch > should make no scroll of its own at a scrollend a row or more before the place that the notch asked for
+× The glide of a notch > should go on at once after a last step of 10 pixels to the place that the notch asked for
+× The glide of a notch > should not go on at once at the least that a notch asks for when it gives lines
+× The glide of a notch > should not go on at once at the least that a notch asks for when it gives lines before one that gives pixels
+× The glide of a notch > should not go on at once at the least that a notch asks for when it comes under a zoom of 0.5
+× The glide of a notch > should go as far as the browser after a notch during its own way that gives 240 pixels under a zoom of 2
+× The glide of a notch > should go as far as the browser after a notch during its own way that gives 120 pixels under a zoom of 0.5
+× The glide of a notch > should end the field's own way at the place of a notch that leaps during it
+× The glide of a notch > should go on at once after a notch that the browser glides although the page prevents it
+× The glide of a notch > should rest where it would without a notch that the page prevents after one that leaps during the field's own way
+× The glide of a notch > should not go on at once after two notches that the browser scrolls without a glide
+Tests  30 failed | 42 passed | 8 skipped (80)
+
+## S28 a notch does not end the hold after a write | webkit
+× The ends of a list > should not scroll the page at a wheel past the end
+× The ends of a list > should rest on the last number after a wheel that goes past it
+× A list with loop > should follow its last number with the first one at a wheel
+× One element for a number > should grow the number once after a wheel, and not shrink it
+× The way of a scroll > should go 4 after 70 small steps of 3 pixels
+× The way of a scroll > should go 4 after 26 small steps of 8 pixels
+× The way of a scroll > should go 1 after 1 small steps of 3 pixels
+× The way of a scroll > should go -1 after 1 small steps of -3 pixels
+× A notch of the wheel > should go on to 43 after 120 pixels, and never back
+× A notch of the wheel > should go on to 37 after -120 pixels, and never back
+× A notch of the wheel > should round 40 quick notches once
+× A notch of the wheel > should go to the nearest number when a small step follows it
+× A notch of the wheel > should end on the last number
+× A notch of the wheel > should leave a key that follows it one number to go
+× A wheel by which the browser does not scroll > should go as far as without a notch that the page prevents after another
+× A notch whose event gives lines > should end as one that gives pixels, and not go back
+× A field that gets disabled during a movement > should stay on the number of the first input of three notches, which disables the field
+× A field that gets disabled during a movement > should stay on the number of the first input of three notches, which disables its fieldset
+× A number that the field puts in the middle by itself > should not hold back a notch after a page's write
+× A number that the field puts in the middle by itself > should not hold back a notch after the field is enabled again
+× The glide of a notch > should make no scroll of its own at a scrollend a row or more before the place that the notch asked for
+× The glide of a notch > should go on at once after a last step of 10 pixels to the place that the notch asked for
+× The glide of a notch > should not go on at once at the least that a notch asks for when it gives lines
+× The glide of a notch > should not go on at once at the least that a notch asks for when it gives lines before one that gives pixels
+× The glide of a notch > should end the field's own way at the place of a notch that leaps during it
+× The glide of a notch > should go on at once after a notch that the browser glides although the page prevents it
+× The glide of a notch > should rest where it would without a notch that the page prevents after one that leaps during the field's own way
+× The glide of a notch > should not go on at once after two notches that the browser scrolls without a glide
+Tests  28 failed | 41 passed | 9 skipped (78)
+
+## S28 a finger does not end the hold | chromium
+× The ends of a list > should keep the page and rest on the end when it is dragged past it
+× The ends of a list > should keep the page and rest on the end when it is flung past it
+× The way of a scroll > should not move under a finger that rests between two numbers
+× A field that gets disabled during a movement > should stay on the number of the first input of a finger that goes on, which disables the field
+× A field that gets disabled during a movement > should stay on the number of the first input of a finger that goes on, which disables its fieldset
+× A finger on a field that gets disabled > should not hold the change back while it stays down
+× A finger on a field that gets disabled > should not hold the change back while it moves on
+× A number that the field puts in the middle by itself > should not hold back a notch after a page's write
+× A number that the field puts in the middle by itself > should not hold back a finger after a page's write
+Tests  9 failed | 73 passed (82)
+
+## S28 a finger does not end the hold | firefox
+Tests  72 passed | 8 skipped (80)
+
+## S28 a finger does not end the hold | webkit
+Tests  69 passed | 9 skipped (78)
+
+## S28 the hold has no end when the field stands still | chromium
+× A field that is drawn later > should keep the number that the user chose when it leaves the document as it moves
+× The user's scrolling and the field's own way > should follow a smooth scroll that comes during the field's own way
+× The user's scrolling and the field's own way > should follow a instant scroll that comes during the field's own way
+× The user's scrolling and the field's own way > should wait before it goes to a number after a scroll that stops in one leap
+× The user's scrolling and the field's own way > should go to a number at once after a scroll that runs out
+× The user's scrolling and the field's own way > should go the whole way of a notch that comes during the field's own way
+× A number that the field puts in the middle by itself > should give its change, and stay, during an older scroll that outlasts the rest on a disabled field
+× A number that the field puts in the middle by itself > should stay after a page's write while an older scroll goes on
+× A number that the field puts in the middle by itself > should stay after a zoom while an older scroll goes on
+× A number that the field puts in the middle by itself > should stay after its disabling while an older scroll goes on
+× A number that the field puts in the middle by itself > should end on a value that the page corrects in each input
+Tests  11 failed | 71 passed (82)
+
+## S28 the hold has no end when the field stands still | firefox
+× A field that is drawn later > should keep the number that the user chose when it leaves the document as it moves
+× The user's scrolling and the field's own way > should follow a smooth scroll that comes during the field's own way
+× The user's scrolling and the field's own way > should follow a instant scroll that comes during the field's own way
+× The user's scrolling and the field's own way > should wait before it goes to a number after a scroll that stops in one leap
+× The user's scrolling and the field's own way > should go to a number at once after a scroll that runs out
+× The user's scrolling and the field's own way > should go the whole way of a notch that comes during the field's own way
+× A number that the field puts in the middle by itself > should give its change, and stay, during an older scroll that outlasts the rest on a disabled field
+× A number that the field puts in the middle by itself > should stay after a page's write while an older scroll goes on
+× A number that the field puts in the middle by itself > should stay after a zoom while an older scroll goes on
+× A number that the field puts in the middle by itself > should stay after its disabling while an older scroll goes on
+× A number that the field puts in the middle by itself > should end on a value that the page corrects in each input
+× Many quick keys > should follow a turn back in the middle of its way
+Tests  12 failed | 60 passed | 8 skipped (80)
+
+## S28 the hold has no end when the field stands still | webkit
+× A field that is drawn later > should keep the number that the user chose when it leaves the document as it moves
+× The user's scrolling and the field's own way > should follow a smooth scroll that comes during the field's own way
+× The user's scrolling and the field's own way > should follow a instant scroll that comes during the field's own way
+× The user's scrolling and the field's own way > should wait before it goes to a number after a scroll that stops in one leap
+× The user's scrolling and the field's own way > should go to a number at once after a scroll that runs out
+× The user's scrolling and the field's own way > should go the whole way of a notch that comes during the field's own way
+× A wheel by which the browser does not scroll > should move with Shift at rest only where a plain scroll container does
+× A number that the field puts in the middle by itself > should give its change, and stay, during an older scroll that outlasts the rest on a disabled field
+× A number that the field puts in the middle by itself > should stay after a page's write while an older scroll goes on
+× A number that the field puts in the middle by itself > should stay after its disabling while an older scroll goes on
+× A number that the field puts in the middle by itself > should end on a value that the page corrects in each input
+Tests  11 failed | 58 passed | 9 skipped (78)
+
+## S28 a field that is enabled again keeps the hold of its disabling | chromium
+× A number that the field puts in the middle by itself > should not hold back a notch after the field is enabled again
+Tests  1 failed | 81 passed (82)
+
+## S28 a field that is enabled again keeps the hold of its disabling | firefox
+× A number that the field puts in the middle by itself > should not hold back a notch after the field is enabled again
+Tests  1 failed | 71 passed | 8 skipped (80)
+
+## S28 a field that is enabled again keeps the hold of its disabling | webkit
+× A number that the field puts in the middle by itself > should not hold back a notch after the field is enabled again
+Tests  1 failed | 68 passed | 9 skipped (78)
+
+## S27 no placing when the field is disabled | chromium
+× A field that gets disabled during a movement > should stay on the number of the first input of three notches, which disables the field
+× A field that gets disabled during a movement > should stay on the number of the first input of three notches, which disables its fieldset
+× A field that gets disabled during a movement > should stay on the number of the first input of a key, which disables the field
+× A field that gets disabled during a movement > should stay on the number of the first input of a key, which disables its fieldset
+× A field that gets disabled during a movement > should stay on the number of the first input of a finger that goes on, which disables the field
+× A field that gets disabled during a movement > should stay on the number of the first input of a finger that goes on, which disables its fieldset
+× A finger on a field that gets disabled > should not hold the change back while it stays down
+× A finger on a field that gets disabled > should not hold the change back while it moves on
+× A number that the field puts in the middle by itself > should give its change, and stay, during an older scroll that outlasts the rest on a disabled field
+× A number that the field puts in the middle by itself > should stay after its disabling while an older scroll goes on
+Tests  10 failed | 72 passed (82)
+
+## S27 no placing when the field is disabled | firefox
+× A field that gets disabled during a movement > should stay on the number of the first input of three notches, which disables the field
+× A field that gets disabled during a movement > should stay on the number of the first input of three notches, which disables its fieldset
+× A field that gets disabled during a movement > should stay on the number of the first input of a key, which disables the field
+× A field that gets disabled during a movement > should stay on the number of the first input of a key, which disables its fieldset
+× A number that the field puts in the middle by itself > should give its change, and stay, during an older scroll that outlasts the rest on a disabled field
+× A number that the field puts in the middle by itself > should stay after its disabling while an older scroll goes on
+× Many quick keys > should follow a turn back in the middle of its way
+Tests  7 failed | 65 passed | 8 skipped (80)
+
+## S27 no placing when the field is disabled | webkit
+× A field that gets disabled during a movement > should stay on the number of the first input of three notches, which disables the field
+× A field that gets disabled during a movement > should stay on the number of the first input of three notches, which disables its fieldset
+× A field that gets disabled during a movement > should stay on the number of the first input of a key, which disables the field
+× A field that gets disabled during a movement > should stay on the number of the first input of a key, which disables its fieldset
+× A number that the field puts in the middle by itself > should give its change, and stay, during an older scroll that outlasts the rest on a disabled field
+× A number that the field puts in the middle by itself > should stay after its disabling while an older scroll goes on
+Tests  6 failed | 63 passed | 9 skipped (78)
+
+## S27 the hold of a disabled field ends | chromium
+× A number that the field puts in the middle by itself > should give its change, and stay, during an older scroll that outlasts the rest on a disabled field
+Tests  1 failed | 81 passed (82)
+
+## S27 the hold of a disabled field ends | firefox
+× A number that the field puts in the middle by itself > should give its change, and stay, during an older scroll that outlasts the rest on a disabled field
+× Many quick keys > should follow a turn back in the middle of its way
+Tests  2 failed | 70 passed | 8 skipped (80)
+
+## S27 the hold of a disabled field ends | webkit
+× A number that the field puts in the middle by itself > should give its change, and stay, during an older scroll that outlasts the rest on a disabled field
+Tests  1 failed | 68 passed | 9 skipped (78)
+
+## S27 the change waits for a scroll that goes on | chromium
+× A number that the field puts in the middle by itself > should give its change, and stay, during an older scroll that outlasts the rest on a disabled field
+Tests  1 failed | 81 passed (82)
+
+## S27 the change waits for a scroll that goes on | firefox
+× A number that the field puts in the middle by itself > should give its change, and stay, during an older scroll that outlasts the rest on a disabled field
+Tests  1 failed | 71 passed | 8 skipped (80)
+
+## S27 the change waits for a scroll that goes on | webkit
+× A number that the field puts in the middle by itself > should give its change, and stay, during an older scroll that outlasts the rest on a disabled field
+Tests  1 failed | 68 passed | 9 skipped (78)
+
+## S27 the finger is not released | chromium
+× A finger on a field that gets disabled > should not hold the change back while it stays down
+× A finger on a field that gets disabled > should not hold the change back while it moves on
+Tests  2 failed | 80 passed (82)
+
+## S27 the finger is not released | firefox
+Tests  72 passed | 8 skipped (80)
+
+## S27 the finger is not released | webkit
+× A notch of the wheel > should go to the nearest number when a small step follows it
+Tests  1 failed | 68 passed | 9 skipped (78)
+
+## S29 a smooth scroll in place of the placing | chromium
+× An act after a change of the zoom > should put the number of a key in the middle at once, in the same task
+× An act after a change of the zoom > should put the number of a press in the middle at once, in the same task
+× An act after a change of the zoom > should put the number of a key in the middle at once, some frames later
+× An act after a change of the zoom > should put the number of a press in the middle at once, some frames later
+Tests  4 failed | 75 passed (79)
+
+## S29 a smooth scroll in place of the placing | firefox
+× An act after a change of the zoom > should put the number of a key in the middle at once, in the same task
+× An act after a change of the zoom > should put the number of a press in the middle at once, in the same task
+× An act after a change of the zoom > should put the number of a key in the middle at once, some frames later
+× An act after a change of the zoom > should put the number of a press in the middle at once, some frames later
+Tests  4 failed | 75 passed (79)
+
+## S29 a smooth scroll in place of the placing | webkit
+Tests  67 passed | 12 skipped (79)
+
+## S29 a notch ends the hold after a zoom | chromium
+× An act after a change of the zoom > should not follow the glide of a notch that comes while it holds
+Tests  1 failed | 78 passed (79)
+
+## S29 a notch ends the hold after a zoom | firefox
+× An act after a change of the zoom > should not follow the glide of a notch that comes while it holds
+× An act after a change of the zoom > should take a notch only after it has stood still
+Tests  2 failed | 77 passed (79)
+
+## S29 a notch ends the hold after a zoom | webkit
+Tests  67 passed | 12 skipped (79)
+
+## S25 the least ends the glide | chromium
+× A notch whose event gives lines > should end as one that gives pixels, and not go back
+× The glide of a notch > should not go on at once at the least that a notch asks for when it gives lines
+× The glide of a notch > should not go on at once at the least that a notch asks for when it gives lines before one that gives pixels
+× The glide of a notch > should not go on at once at the least that a notch asks for when it comes under a zoom of 0.5
+Tests  4 failed | 78 passed (82)
+
+## S25 the least ends the glide | firefox
+× A notch whose event gives lines > should end as one that gives pixels, and not go back
+× The glide of a notch > should not go on at once at the least that a notch asks for when it gives lines
+× The glide of a notch > should not go on at once at the least that a notch asks for when it gives lines before one that gives pixels
+× The glide of a notch > should not go on at once at the least that a notch asks for when it comes under a zoom of 0.5
+× Many quick keys > should follow a turn back in the middle of its way
+Tests  5 failed | 67 passed | 8 skipped (80)
+
+## S25 the least ends the glide | webkit
+× A notch whose event gives lines > should end as one that gives pixels, and not go back
+× The glide of a notch > should not go on at once at the least that a notch asks for when it gives lines
+× The glide of a notch > should not go on at once at the least that a notch asks for when it gives lines before one that gives pixels
+Tests  3 failed | 66 passed | 9 skipped (78)
+
+## S25 the least is forgotten at the next notch | chromium
+× The glide of a notch > should not go on at once at the least that a notch asks for when it gives lines before one that gives pixels
+Tests  1 failed | 81 passed (82)
+
+## S25 the least is forgotten at the next notch | firefox
+× The glide of a notch > should not go on at once at the least that a notch asks for when it gives lines before one that gives pixels
+Tests  1 failed | 71 passed | 8 skipped (80)
+
+## S25 the least is forgotten at the next notch | webkit
+× The glide of a notch > should not go on at once at the least that a notch asks for when it gives lines before one that gives pixels
+Tests  1 failed | 68 passed | 9 skipped (78)
+
+## S25 the least is not divided by a zoom above 1 | chromium
+× The glide of a notch > should go as far as the browser after a notch during its own way that gives 240 pixels under a zoom of 2
+× A notch under a CSS zoom > should go as far as the browser at 2, or one number more or less, after 3 notches that come during the field's own way
+Tests  2 failed | 159 passed (161)
+
+## S25 the least is not divided by a zoom above 1 | firefox
+× The glide of a notch > should go as far as the browser after a notch during its own way that gives 240 pixels under a zoom of 2
+× Many quick keys > should follow a turn back in the middle of its way
+× A notch under a CSS zoom > should go as far as the browser at 2, or one number more or less, after 3 notches that come during the field's own way
+Tests  3 failed | 148 passed | 8 skipped (159)
+
+## S25 the least is not divided by a zoom above 1 | webkit
+Tests  136 passed | 21 skipped (157)
+
+## S25 the division by each zoom | chromium
+× The glide of a notch > should go as far as the browser after a notch during its own way that gives 120 pixels under a zoom of 0.5
+Tests  1 failed | 160 passed (161)
+
+## S25 the division by each zoom | firefox
+× The glide of a notch > should go as far as the browser after a notch during its own way that gives 120 pixels under a zoom of 0.5
+Tests  1 failed | 150 passed | 8 skipped (159)
+
+## S25 the division by each zoom | webkit
+Tests  136 passed | 21 skipped (157)
+
+## S25 lines taken for pixels | chromium
+× A notch whose event gives lines > should end as one that gives pixels, and not go back
+Tests  1 failed | 81 passed (82)
+
+## S25 lines taken for pixels | firefox
+× A notch whose event gives lines > should end as one that gives pixels, and not go back
+Tests  1 failed | 71 passed | 8 skipped (80)
+
+## S25 lines taken for pixels | webkit
+× A notch whose event gives lines > should end as one that gives pixels, and not go back
+Tests  1 failed | 68 passed | 9 skipped (78)
+
+## S25 lines not taken as the least | chromium
+× A notch whose event gives lines > should end as one that gives pixels, and not go back
+× The glide of a notch > should not go on at once at the least that a notch asks for when it gives lines
+× The glide of a notch > should not go on at once at the least that a notch asks for when it gives lines before one that gives pixels
+Tests  3 failed | 79 passed (82)
+
+## S25 lines not taken as the least | firefox
+× The glide of a notch > should not go on at once at the least that a notch asks for when it gives lines
+× The glide of a notch > should not go on at once at the least that a notch asks for when it gives lines before one that gives pixels
+× Many quick keys > should follow a turn back in the middle of its way
+Tests  3 failed | 69 passed | 8 skipped (80)
+
+## S25 lines not taken as the least | webkit
+× A notch whose event gives lines > should end as one that gives pixels, and not go back
+× The glide of a notch > should not go on at once at the least that a notch asks for when it gives lines
+× The glide of a notch > should not go on at once at the least that a notch asks for when it gives lines before one that gives pixels
+Tests  3 failed | 66 passed | 9 skipped (78)
+

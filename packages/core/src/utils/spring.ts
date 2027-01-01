@@ -233,45 +233,49 @@ const REDUCED_MOTION = '(prefers-reduced-motion: reduce)';
 let waiting: Map<Spring, () => void> | undefined;
 
 /**
- * Moves a numeric CSS property of an element as a spring, with Web
- * Animations. A new target starts a spring from the value's current position
- * and velocity, so a gesture that changes its target mid-flight, such as a
- * press released early or a drag released into a fling, moves on without a
- * jump in position or speed.
+ * Moves a numeric CSS property of an element as a spring, with Web Animations.
+ * Use it for a motion that can get a new target before it ends, such as a press
+ * released early or a drag released into a fling. The spring to the new target
+ * starts from the value's current position and velocity, so the motion doesn't
+ * jump. A CSS transition keeps the position there, but not the velocity.
  *
- * The value has one `Animation` at most, which holds it at rest. Its
- * `currentTime` is the state: pausing or seeking it moves where the next spring
- * starts. Below 0, as a browser can give it in the first frame, the value is the
- * one that `to` started from, or the one that `set` was given. Each call
- * replaces the `Animation`, so read it from {@link Spring.animation} after the
- * call to pause or seek it. A later call cancels it, and its `finished` then
- * rejects. The class writes no attribute and no inline style.
+ * In this example, the button's CSS sets `--stiffness: 800` and
+ * `--damping: 0.6`, and draws the value with
+ * `scale: calc(1 - 0.1 * var(--press))`:
  *
- * A call to `to` or `set` puts the value's animation above every animation of
- * the property made before the call, so the latest call wins. An animation of
- * the property made after the call covers it until the next call. In
- * {@link startTogether}, the value's animation is made only when the callback
- * has returned, so it is above every animation that the callback makes.
+ * ```ts given button: HTMLElement
+ * CSS.registerProperty({
+ *   name: '--press',
+ *   syntax: '<number>',
+ *   inherits: false,
+ *   initialValue: '0',
+ * });
  *
- * The property is named as in CSS. It accepts every value the spring passes
- * through, overshoot included, and its computed value is a `<number>`: a custom
- * property registered with `syntax: '<number>'`, or a property such as
- * `opacity`. A custom property that isn't registered doesn't interpolate. A
- * property with a limited range is driven through a registered custom property,
- * as `flex-grow: max(0, var(--grow))`. The class doesn't check this.
- * The spring's stiffness and damping are read from two custom properties of the
- * element, at each {@link Spring.to}, so the element is connected then. Under
- * `prefers-reduced-motion: reduce` the value moves to its target at once.
+ * const spring = new Spring(button, '--press', '--stiffness', '--damping');
  *
- * That read makes the browser compute the style again when something changed it,
- * as the start of another spring does. {@link startTogether} starts several
- * springs with one such computation.
+ * spring.to(1);
+ * ```
  *
- * Firefox doesn't update, at each frame, an animation whose element has no
- * box, such as a `display: contents` element: its descendants see the value
- * only when something else updates the page's style, and when the animation
- * finishes. So a value that descendants inherit and draw is moved on an
- * element that has a box.
+ * A later `spring.to(0)` moves the value back from wherever it is then.
+ *
+ * The caller makes sure that:
+ *
+ * - The property's computed value is a `<number>`. It is a custom property
+ *   registered with `syntax: '<number>'`, or a property such as `opacity`. A
+ *   custom property that isn't registered doesn't interpolate.
+ * - The property accepts every value that the spring passes through, overshoot
+ *   included. For a property with a limited range, move a registered custom
+ *   property and clamp it where it is used, as
+ *   `flex-grow: max(0, var(--grow))`.
+ * - The element is connected when {@link Spring.to} is called, because `to`
+ *   reads the stiffness and the damping from it.
+ * - The element has a box, when its descendants inherit the value and draw it.
+ *   A `display: contents` element has none. Firefox doesn't update such an
+ *   animation at each frame: the descendants see the value only when something
+ *   else updates the page's style, and when the animation finishes.
+ *
+ * Under `prefers-reduced-motion: reduce`, the value moves to its target at
+ * once.
  */
 export class Spring {
   readonly #element: Element;
@@ -290,13 +294,17 @@ export class Spring {
   #motion: SpringMotion | undefined;
 
   /**
+   * Makes a spring that moves `property` of `element`. Nothing moves until the
+   * first call of {@link Spring.to} or {@link Spring.set}. {@link Spring} has an
+   * example, and the conditions for the element and the property.
+   *
    * @param element - The element whose property moves.
    * @param property - The property's CSS name, such as `--press` or
    *   `opacity`.
-   * @param stiffness - The name of the custom property that holds the
+   * @param stiffness - The name of the element's custom property that holds the
    *   spring's stiffness, a finite number greater than 0.
-   * @param damping - The name of the custom property that holds the spring's
-   *   damping ratio, a finite number greater than 0.
+   * @param damping - The name of the element's custom property that holds the
+   *   spring's damping ratio, a finite number greater than 0.
    */
   constructor(
     element: Element,
@@ -319,18 +327,40 @@ export class Spring {
 
   /**
    * The `Animation` that the latest call of {@link Spring.to} or
-   * {@link Spring.set} made, or `undefined` before the first call. Unlike
-   * `getAnimations()`, it doesn't make the browser compute the style.
+   * {@link Spring.set} made, or `undefined` before the first call. Use it to
+   * wait for the end of the motion, or to pause or seek it, and change nothing
+   * else of it. Unlike `getAnimations()`, it doesn't make the browser compute
+   * the style.
    *
-   * Await, pause or seek it, and change nothing else of it. The next call
-   * replaces it.
+   * - Each call replaces it, so read it after the call. In
+   *   {@link startTogether}, it is replaced only when the callback has returned.
+   * - The next call cancels it, and its `finished` then rejects unless it has
+   *   already resolved. Handle the rejection when you await `finished`. While
+   *   the `Animation` is paused, `finished` doesn't resolve, even at the end of
+   *   the motion. Play it again before you await `finished`.
+   * - The next spring starts from the value and the velocity at its
+   *   `currentTime`, so pausing or seeking it moves that start.
    */
   get animation(): Animation | undefined {
     return this.#animation;
   }
 
   /**
-   * Starts a spring towards `target` from the value's current position.
+   * Starts a spring towards `target` from the value's current position, and
+   * holds the value at `target` after the motion. {@link Spring} has the
+   * conditions for the element and the property.
+   *
+   * - The element's own style of the property doesn't show, during the motion or
+   *   after it, or while {@link Spring.set} holds a value, unless it is
+   *   `!important`.
+   * - The value is above every animation of the property made before the latest
+   *   call of `to` or `set`. An animation of the property made after that call
+   *   covers the value until the next call of either.
+   * - The stiffness and the damping are read from the element at each call, so a
+   *   change of them takes effect at the next call.
+   * - That read makes the browser compute the style again when something changed
+   *   it, as the start of another spring does. To move several springs, call
+   *   `to` in {@link startTogether}, which avoids that.
    *
    * @param target - The value to settle at.
    * @param velocity - The velocity to start with, in the value's units per
@@ -378,7 +408,10 @@ export class Spring {
   }
 
   /**
-   * Holds `value` at once, with no velocity.
+   * Moves the value to `value` at once and holds it there, with no velocity. Use
+   * it to place the value without a motion. {@link Spring.to} says when the
+   * element's own style of the property shows, and which animation of the
+   * property is on top.
    *
    * @param value - The value to hold.
    */
@@ -444,30 +477,49 @@ export class Spring {
 }
 
 /**
- * Starts the springs that move in `callback` together, so the browser computes
- * the style at most once for all of them. One after another, each
- * {@link Spring.to} reads the style that the start of the spring before it has
- * changed, and the browser computes it again.
+ * Starts several springs with one computation of the style. Use it when one
+ * event moves more than one {@link Spring}. Each {@link Spring.to} reads the
+ * computed style and then starts an animation, which makes the style out of
+ * date, so springs that start one after another make the browser compute it
+ * again for each. `startTogether` puts all the reads first and all the starts
+ * after them, so the browser computes the style at most once for all the springs
+ * that move in `callback`.
+ *
+ * In this example, a pressed button gets wider, and the buttons on its left and
+ * right make room for it. Each button's width follows the value of its spring:
+ *
+ * ```ts given pressed: Spring, left: Spring, right: Spring
+ * startTogether(() => {
+ *   pressed.to(1);
+ *   left.to(-0.5);
+ *   right.to(-0.5);
+ * });
+ * ```
  *
  * It calls `callback` once, at once, and covers every `to` and `set` of every
- * {@link Spring} until `callback` returns, also in the functions that
- * `callback` calls. The springs start before `startTogether` returns, with the
- * values, the velocities and the order that the calls have one after another.
- * Until then each property keeps the value that it had before, and
- * {@link Spring.animation} is still the replaced one. So the first call of a
- * `Spring` doesn't see a value that another `Spring` gets in the same
- * `callback`. An animation that `callback` itself makes of a spring's property,
- * such as with `element.animate()`, is below the spring's, even when
- * `callback` makes it after the call.
+ * `Spring` until `callback` returns, also in the functions that `callback`
+ * calls. The springs start before `startTogether` returns, with the values, the
+ * velocities and the order that the calls have one after another.
  *
- * A `callback` that changes the style between two calls of `to` makes the
- * browser compute it again.
+ * What differs from calls one after another:
  *
- * A `startTogether` in `callback` joins this one, which starts all the springs.
- * When `callback` throws, the springs that it moved still start, and
- * `startTogether` throws the error.
+ * - Until `callback` returns, each property keeps the value that it had before,
+ *   and {@link Spring.animation} is still the replaced one. So the first call
+ *   of a `Spring` doesn't see a value that another `Spring` gets in the same
+ *   `callback`. To start from that value, give it to the `Spring` with
+ *   {@link Spring.set} before `to`.
+ * - An animation that `callback` itself makes of a spring's property, such as
+ *   with `element.animate()`, is below the spring's, even when `callback` makes
+ *   it after the call. To have it above, make it after `startTogether`.
+ * - A `startTogether` in `callback` joins this one, which starts all the
+ *   springs. When the inner one returns, none has started.
+ * - When `callback` throws, the springs that it moved still start, and
+ *   `startTogether` throws the error.
  *
- * @param callback - Moves the springs.
+ * @param callback - Moves the springs synchronously. A call of `to` or `set`
+ *   after an `await` isn't covered, and its spring starts by itself. `callback`
+ *   doesn't change the style between two calls of `to`. A change makes the
+ *   browser compute the style again.
  */
 export function startTogether(callback: () => void): void {
   if (waiting) {

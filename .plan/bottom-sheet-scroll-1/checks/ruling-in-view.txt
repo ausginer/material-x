@@ -1,0 +1,564 @@
+Readings of 2026-12-29 at 5e7433995, whose source is that of 31c3ea436, in Playwright 1.65.0's engines.
+WebKit and Firefox ran at the same time, and Chromium after them. Window 1000px by 600px.
+"in A..B" is the view of the sheet's content, and "slotted A..B" the slotted element's box: 0..0 is no box.
+"head", "inner" and "path" are explained in the probe. "inner" puts the content back to its start first, so its
+readings of the elements that scroll themselves say nothing.
+In Firefox, a page element with no box takes no focus, so the sheet itself gets it.
+
+# probes/ruling-in-view, chromium
+mx-bottom-sheet | deep <button>
+    head show: page 0,0, focus true on button IN VIEW (579..600 in 300..600), slotted 579..600, content 921, layer/host 0,0/0,0
+    head showModal: page 0,0, focus true on button IN VIEW (579..600 in 300..600), slotted 579..600, content 921, layer/host 0,0/0,0
+    inner show: page 0,0, focus true on button IN VIEW (579..600 in 300..600), slotted 579..600, content 921, layer/host 0,0/0,0
+    inner showModal: page 0,0, focus true on button IN VIEW (579..600 in 300..600), slotted 579..600, content 921, layer/host 0,0/0,0
+    path show: page 0,0, focus true on button IN VIEW (579..600 in 300..600), slotted 579..600, content 921, layer/host 0,0/0,0
+    path showModal: page 0,0, focus true on button IN VIEW (579..600 in 300..600), slotted 579..600, content 921, layer/host 0,0/0,0
+mx-side-sheet | deep <button>
+    head showModal: page 0,0, focus true on button IN VIEW (579..600 in 0..600), slotted 579..600, content 645, layer/host 0,0/0,0
+    inner showModal: page 0,0, focus true on button IN VIEW (579..600 in 0..600), slotted 579..600, content 645, layer/host 0,0/0,0
+    path showModal: page 0,0, focus true on button IN VIEW (579..600 in 0..600), slotted 579..600, content 645, layer/host 0,0/0,0
+mx-bottom-sheet | deep mx-button
+    head show: page 0,0, focus true on button OUT OF VIEW (1500..1540 in 300..600), slotted 0..0, content 0, layer/host 0,0/0,0
+    head showModal: page 0,0, focus true on button OUT OF VIEW (1500..1540 in 300..600), slotted 0..0, content 0, layer/host 0,0/0,0
+    inner show: page 0,0, focus true on button IN VIEW (560..600 in 300..600), slotted 0..0, content 940, layer/host 0,0/0,0
+    inner showModal: page 0,0, focus true on button IN VIEW (560..600 in 300..600), slotted 0..0, content 940, layer/host 0,0/0,0
+    path show: page 0,0, focus true on button IN VIEW (560..600 in 300..600), slotted 0..0, content 940, layer/host 0,0/0,0
+    path showModal: page 0,0, focus true on button IN VIEW (560..600 in 300..600), slotted 0..0, content 940, layer/host 0,0/0,0
+mx-side-sheet | deep mx-button
+    head showModal: page 0,0, focus true on button OUT OF VIEW (1224..1264 in 0..600), slotted 0..0, content 0, layer/host 0,0/0,0
+    inner showModal: page 0,0, focus true on button IN VIEW (560..600 in 0..600), slotted 0..0, content 664, layer/host 0,0/0,0
+    path showModal: page 0,0, focus true on button IN VIEW (560..600 in 0..600), slotted 0..0, content 664, layer/host 0,0/0,0
+mx-bottom-sheet | deep mx-split-button
+    head show: page 0,0, focus true on button OUT OF VIEW (1500..1540 in 300..600), slotted 0..0, content 0, layer/host 0,0/0,0
+    head showModal: page 0,0, focus true on button OUT OF VIEW (1500..1540 in 300..600), slotted 0..0, content 0, layer/host 0,0/0,0
+    inner show: page 0,0, focus true on button IN VIEW (560..600 in 300..600), slotted 0..0, content 940, layer/host 0,0/0,0
+    inner showModal: page 0,0, focus true on button IN VIEW (560..600 in 300..600), slotted 0..0, content 940, layer/host 0,0/0,0
+    path show: page 0,0, focus true on button IN VIEW (560..600 in 300..600), slotted 0..0, content 940, layer/host 0,0/0,0
+    path showModal: page 0,0, focus true on button IN VIEW (560..600 in 300..600), slotted 0..0, content 940, layer/host 0,0/0,0
+mx-side-sheet | deep mx-split-button
+    head showModal: page 0,0, focus true on button OUT OF VIEW (1224..1264 in 0..600), slotted 0..0, content 0, layer/host 0,0/0,0
+    inner showModal: page 0,0, focus true on button IN VIEW (560..600 in 0..600), slotted 0..0, content 664, layer/host 0,0/0,0
+    path showModal: page 0,0, focus true on button IN VIEW (560..600 in 0..600), slotted 0..0, content 664, layer/host 0,0/0,0
+mx-bottom-sheet | deep mx-filter-chip
+    head show: page 0,0, focus true on button OUT OF VIEW (1500..1532 in 300..600), slotted 0..0, content 0, layer/host 0,0/0,0
+    head showModal: page 0,0, focus true on button OUT OF VIEW (1500..1532 in 300..600), slotted 0..0, content 0, layer/host 0,0/0,0
+    inner show: page 0,0, focus true on button IN VIEW (568..600 in 300..600), slotted 0..0, content 932, layer/host 0,0/0,0
+    inner showModal: page 0,0, focus true on button IN VIEW (568..600 in 300..600), slotted 0..0, content 932, layer/host 0,0/0,0
+    path show: page 0,0, focus true on button IN VIEW (568..600 in 300..600), slotted 0..0, content 932, layer/host 0,0/0,0
+    path showModal: page 0,0, focus true on button IN VIEW (568..600 in 300..600), slotted 0..0, content 932, layer/host 0,0/0,0
+mx-side-sheet | deep mx-filter-chip
+    head showModal: page 0,0, focus true on button OUT OF VIEW (1224..1256 in 0..600), slotted 0..0, content 0, layer/host 0,0/0,0
+    inner showModal: page 0,0, focus true on button IN VIEW (568..600 in 0..600), slotted 0..0, content 656, layer/host 0,0/0,0
+    path showModal: page 0,0, focus true on button IN VIEW (568..600 in 0..600), slotted 0..0, content 656, layer/host 0,0/0,0
+mx-bottom-sheet | deep mx-fab
+    head show: page 0,0, focus true on button OUT OF VIEW (1500..1532 in 300..600), slotted 0..0, content 0, layer/host 0,0/0,0
+    head showModal: page 0,0, focus true on button OUT OF VIEW (1500..1532 in 300..600), slotted 0..0, content 0, layer/host 0,0/0,0
+    inner show: page 0,0, focus true on button IN VIEW (568..600 in 300..600), slotted 0..0, content 932, layer/host 0,0/0,0
+    inner showModal: page 0,0, focus true on button IN VIEW (568..600 in 300..600), slotted 0..0, content 932, layer/host 0,0/0,0
+    path show: page 0,0, focus true on button IN VIEW (568..600 in 300..600), slotted 0..0, content 932, layer/host 0,0/0,0
+    path showModal: page 0,0, focus true on button IN VIEW (568..600 in 300..600), slotted 0..0, content 932, layer/host 0,0/0,0
+mx-side-sheet | deep mx-fab
+    head showModal: page 0,0, focus true on button OUT OF VIEW (1224..1256 in 0..600), slotted 0..0, content 0, layer/host 0,0/0,0
+    inner showModal: page 0,0, focus true on button IN VIEW (568..600 in 0..600), slotted 0..0, content 656, layer/host 0,0/0,0
+    path showModal: page 0,0, focus true on button IN VIEW (568..600 in 0..600), slotted 0..0, content 656, layer/host 0,0/0,0
+mx-bottom-sheet | deep mx-text-field, selected
+    head show: page 0,0, focus true on input IN VIEW (560..584 in 300..600), slotted 544..600, content 956, layer/host 0,0/0,0
+    head showModal: page 0,0, focus true on input IN VIEW (560..584 in 300..600), slotted 544..600, content 956, layer/host 0,0/0,0
+    inner show: page 0,0, focus true on input IN VIEW (576..600 in 300..600), slotted 560..616, content 940, layer/host 0,0/0,0
+    inner showModal: page 0,0, focus true on input IN VIEW (576..600 in 300..600), slotted 560..616, content 940, layer/host 0,0/0,0
+    path show: page 0,0, focus true on input IN VIEW (560..584 in 300..600), slotted 544..600, content 956, layer/host 0,0/0,0
+    path showModal: page 0,0, focus true on input IN VIEW (560..584 in 300..600), slotted 544..600, content 956, layer/host 0,0/0,0
+mx-side-sheet | deep mx-text-field, selected
+    head showModal: page 0,0, focus true on input IN VIEW (560..584 in 0..600), slotted 544..600, content 680, layer/host 0,0/0,0
+    inner showModal: page 0,0, focus true on input IN VIEW (576..600 in 0..600), slotted 560..616, content 664, layer/host 0,0/0,0
+    path showModal: page 0,0, focus true on input IN VIEW (560..584 in 0..600), slotted 544..600, content 680, layer/host 0,0/0,0
+mx-bottom-sheet | top mx-text-field, selected
+    head show: page 0,0, focus true on input IN VIEW (560..584 in 544..600), slotted 544..600, content 0, layer/host 0,0/0,0
+    head showModal: page 0,0, focus true on input IN VIEW (560..584 in 544..600), slotted 544..600, content 0, layer/host 0,0/0,0
+    inner show: page 0,0, focus true on input IN VIEW (560..584 in 544..600), slotted 544..600, content 0, layer/host 0,0/0,0
+    inner showModal: page 0,0, focus true on input IN VIEW (560..584 in 544..600), slotted 544..600, content 0, layer/host 0,0/0,0
+    path show: page 0,0, focus true on input IN VIEW (560..584 in 544..600), slotted 544..600, content 0, layer/host 0,0/0,0
+    path showModal: page 0,0, focus true on input IN VIEW (560..584 in 544..600), slotted 544..600, content 0, layer/host 0,0/0,0
+mx-side-sheet | top mx-text-field, selected
+    head showModal: page 0,0, focus true on input IN VIEW (40..64 in 0..600), slotted 24..80, content 0, layer/host 0,0/0,0
+    inner showModal: page 0,0, focus true on input IN VIEW (40..64 in 0..600), slotted 24..80, content 0, layer/host 0,0/0,0
+    path showModal: page 0,0, focus true on input IN VIEW (40..64 in 0..600), slotted 24..80, content 0, layer/host 0,0/0,0
+mx-bottom-sheet | deep mx-search-bar
+    head show: page 0,0, focus true on button OUT OF VIEW (1500..1556 in 300..600), slotted 0..0, content 0, layer/host 0,0/0,0
+    head showModal: page 0,0, focus true on button OUT OF VIEW (1500..1556 in 300..600), slotted 0..0, content 0, layer/host 0,0/0,0
+    inner show: page 0,0, focus true on button IN VIEW (544..600 in 300..600), slotted 0..0, content 956, layer/host 0,0/0,0
+    inner showModal: page 0,0, focus true on button IN VIEW (544..600 in 300..600), slotted 0..0, content 956, layer/host 0,0/0,0
+    path show: page 0,0, focus true on button IN VIEW (544..600 in 300..600), slotted 0..0, content 956, layer/host 0,0/0,0
+    path showModal: page 0,0, focus true on button IN VIEW (544..600 in 300..600), slotted 0..0, content 956, layer/host 0,0/0,0
+mx-side-sheet | deep mx-search-bar
+    head showModal: page 0,0, focus true on button OUT OF VIEW (1224..1280 in 0..600), slotted 0..0, content 0, layer/host 0,0/0,0
+    inner showModal: page 0,0, focus true on button IN VIEW (544..600 in 0..600), slotted 0..0, content 680, layer/host 0,0/0,0
+    path showModal: page 0,0, focus true on button IN VIEW (544..600 in 0..600), slotted 0..0, content 680, layer/host 0,0/0,0
+mx-bottom-sheet | mx-button in view, 150px down
+    head show: page 0,0, focus true on button IN VIEW (450..490 in 300..600), slotted 0..0, content 0, layer/host 0,0/0,0
+    head showModal: page 0,0, focus true on button IN VIEW (450..490 in 300..600), slotted 0..0, content 0, layer/host 0,0/0,0
+    inner show: page 0,0, focus true on button IN VIEW (450..490 in 300..600), slotted 0..0, content 0, layer/host 0,0/0,0
+    inner showModal: page 0,0, focus true on button IN VIEW (450..490 in 300..600), slotted 0..0, content 0, layer/host 0,0/0,0
+    path show: page 0,0, focus true on button IN VIEW (450..490 in 300..600), slotted 0..0, content 0, layer/host 0,0/0,0
+    path showModal: page 0,0, focus true on button IN VIEW (450..490 in 300..600), slotted 0..0, content 0, layer/host 0,0/0,0
+mx-side-sheet | mx-button in view, 150px down
+    head showModal: page 0,0, focus true on button IN VIEW (174..214 in 0..600), slotted 0..0, content 0, layer/host 0,0/0,0
+    inner showModal: page 0,0, focus true on button IN VIEW (174..214 in 0..600), slotted 0..0, content 0, layer/host 0,0/0,0
+    path showModal: page 0,0, focus true on button IN VIEW (174..214 in 0..600), slotted 0..0, content 0, layer/host 0,0/0,0
+mx-bottom-sheet | page element, tall
+    head show: page 0,0, focus true on button OUT OF VIEW (1200..1221 in 300..600), slotted 300..1521, content 0, layer/host 0,0/0,0
+    head showModal: page 0,0, focus true on button OUT OF VIEW (1200..1221 in 300..600), slotted 300..1521, content 0, layer/host 0,0/0,0
+    inner show: page 0,0, focus true on button IN VIEW (579..600 in 300..600), slotted -321..900, content 621, layer/host 0,0/0,0
+    inner showModal: page 0,0, focus true on button IN VIEW (579..600 in 300..600), slotted -321..900, content 621, layer/host 0,0/0,0
+    path show: page 0,0, focus true on button IN VIEW (579..600 in 300..600), slotted -321..900, content 621, layer/host 0,0/0,0
+    path showModal: page 0,0, focus true on button IN VIEW (579..600 in 300..600), slotted -321..900, content 621, layer/host 0,0/0,0
+mx-side-sheet | page element, tall
+    head showModal: page 0,0, focus true on button OUT OF VIEW (900..921 in 0..600), slotted 0..1221, content 24, layer/host 0,0/0,0
+    inner showModal: page 0,0, focus true on button IN VIEW (579..600 in 0..600), slotted -321..900, content 345, layer/host 0,0/0,0
+    path showModal: page 0,0, focus true on button IN VIEW (579..600 in 0..600), slotted -321..900, content 345, layer/host 0,0/0,0
+mx-bottom-sheet | page element, tall, with an mx-button
+    head show: page 0,0, focus true on button OUT OF VIEW (1200..1240 in 300..600), slotted 300..1540, content 0, layer/host 0,0/0,0
+    head showModal: page 0,0, focus true on button OUT OF VIEW (1200..1240 in 300..600), slotted 300..1540, content 0, layer/host 0,0/0,0
+    inner show: page 0,0, focus true on button IN VIEW (560..600 in 300..600), slotted -340..900, content 640, layer/host 0,0/0,0
+    inner showModal: page 0,0, focus true on button IN VIEW (560..600 in 300..600), slotted -340..900, content 640, layer/host 0,0/0,0
+    path show: page 0,0, focus true on button IN VIEW (560..600 in 300..600), slotted -340..900, content 640, layer/host 0,0/0,0
+    path showModal: page 0,0, focus true on button IN VIEW (560..600 in 300..600), slotted -340..900, content 640, layer/host 0,0/0,0
+mx-side-sheet | page element, tall, with an mx-button
+    head showModal: page 0,0, focus true on button OUT OF VIEW (900..940 in 0..600), slotted 0..1240, content 24, layer/host 0,0/0,0
+    inner showModal: page 0,0, focus true on button IN VIEW (560..600 in 0..600), slotted -340..900, content 364, layer/host 0,0/0,0
+    path showModal: page 0,0, focus true on button IN VIEW (560..600 in 0..600), slotted -340..900, content 364, layer/host 0,0/0,0
+mx-bottom-sheet | page element, tall, with an <input value>
+    head show: page 0,0, focus true on input OUT OF VIEW (1200..1221 in 300..600), slotted 300..1521, content 0, layer/host 0,0/0,0
+    head showModal: page 0,0, focus true on input OUT OF VIEW (1200..1221 in 300..600), slotted 300..1521, content 0, layer/host 0,0/0,0
+    inner show: page 0,0, focus true on input IN VIEW (579..600 in 300..600), slotted -321..900, content 621, layer/host 0,0/0,0
+    inner showModal: page 0,0, focus true on input IN VIEW (579..600 in 300..600), slotted -321..900, content 621, layer/host 0,0/0,0
+    path show: page 0,0, focus true on input IN VIEW (579..600 in 300..600), slotted -321..900, content 621, layer/host 0,0/0,0
+    path showModal: page 0,0, focus true on input IN VIEW (579..600 in 300..600), slotted -321..900, content 621, layer/host 0,0/0,0
+mx-side-sheet | page element, tall, with an <input value>
+    head showModal: page 0,0, focus true on input OUT OF VIEW (900..921 in 0..600), slotted 0..1221, content 24, layer/host 0,0/0,0
+    inner showModal: page 0,0, focus true on input IN VIEW (579..600 in 0..600), slotted -321..900, content 345, layer/host 0,0/0,0
+    path showModal: page 0,0, focus true on input IN VIEW (579..600 in 0..600), slotted -321..900, content 345, layer/host 0,0/0,0
+mx-bottom-sheet | page element, tall, closed tree
+    head show: page 0,0, focus true on button OUT OF VIEW (1200..1221 in 300..600), slotted 300..1521, content 0, layer/host 0,0/0,0
+    head showModal: page 0,0, focus true on button OUT OF VIEW (1200..1221 in 300..600), slotted 300..1521, content 0, layer/host 0,0/0,0
+    inner show: page 0,0, focus true on button OUT OF VIEW (1200..1221 in 300..600), slotted 300..1521, content 0, layer/host 0,0/0,0
+    inner showModal: page 0,0, focus true on button OUT OF VIEW (1200..1221 in 300..600), slotted 300..1521, content 0, layer/host 0,0/0,0
+    path show: page 0,0, focus true on button OUT OF VIEW (1200..1221 in 300..600), slotted 300..1521, content 0, layer/host 0,0/0,0
+    path showModal: page 0,0, focus true on button OUT OF VIEW (1200..1221 in 300..600), slotted 300..1521, content 0, layer/host 0,0/0,0
+mx-side-sheet | page element, tall, closed tree
+    head showModal: page 0,0, focus true on button OUT OF VIEW (900..921 in 0..600), slotted 0..1221, content 24, layer/host 0,0/0,0
+    inner showModal: page 0,0, focus true on button OUT OF VIEW (900..921 in 0..600), slotted 0..1221, content 24, layer/host 0,0/0,0
+    path showModal: page 0,0, focus true on button OUT OF VIEW (900..921 in 0..600), slotted 0..1221, content 24, layer/host 0,0/0,0
+mx-bottom-sheet | page element, tall, closed tree, scrolls itself
+    head show: page 0,0, focus true on button IN VIEW (579..600 in 300..600), slotted -321..900, content 621, layer/host 0,0/0,0
+    head showModal: page 0,0, focus true on button IN VIEW (579..600 in 300..600), slotted -321..900, content 621, layer/host 0,0/0,0
+    inner show: page 0,0, focus true on button OUT OF VIEW (1200..1221 in 300..600), slotted 300..1521, content 0, layer/host 0,0/0,0
+    inner showModal: page 0,0, focus true on button OUT OF VIEW (1200..1221 in 300..600), slotted 300..1521, content 0, layer/host 0,0/0,0
+    path show: page 0,0, focus true on button IN VIEW (579..600 in 300..600), slotted -321..900, content 621, layer/host 0,0/0,0
+    path showModal: page 0,0, focus true on button IN VIEW (579..600 in 300..600), slotted -321..900, content 621, layer/host 0,0/0,0
+mx-side-sheet | page element, tall, closed tree, scrolls itself
+    head showModal: page 0,0, focus true on button IN VIEW (579..600 in 0..600), slotted -321..900, content 345, layer/host 0,0/0,0
+    inner showModal: page 0,0, focus true on button OUT OF VIEW (900..921 in 0..600), slotted 0..1221, content 24, layer/host 0,0/0,0
+    path showModal: page 0,0, focus true on button IN VIEW (579..600 in 0..600), slotted -321..900, content 345, layer/host 0,0/0,0
+mx-bottom-sheet | deep page element, closed tree, no box, scrolls itself
+    head show: page 0,0, focus true on button IN VIEW (579..600 in 300..600), slotted 0..0, content 921, layer/host 0,0/0,0
+    head showModal: page 0,0, focus true on button IN VIEW (579..600 in 300..600), slotted 0..0, content 921, layer/host 0,0/0,0
+    inner show: page 0,0, focus true on button OUT OF VIEW (1500..1521 in 300..600), slotted 0..0, content 0, layer/host 0,0/0,0
+    inner showModal: page 0,0, focus true on button OUT OF VIEW (1500..1521 in 300..600), slotted 0..0, content 0, layer/host 0,0/0,0
+    path show: page 0,0, focus true on button IN VIEW (579..600 in 300..600), slotted 0..0, content 921, layer/host 0,0/0,0
+    path showModal: page 0,0, focus true on button IN VIEW (579..600 in 300..600), slotted 0..0, content 921, layer/host 0,0/0,0
+mx-side-sheet | deep page element, closed tree, no box, scrolls itself
+    head showModal: page 0,0, focus true on button IN VIEW (579..600 in 0..600), slotted 0..0, content 645, layer/host 0,0/0,0
+    inner showModal: page 0,0, focus true on button OUT OF VIEW (1224..1245 in 0..600), slotted 0..0, content 0, layer/host 0,0/0,0
+    path showModal: page 0,0, focus true on button IN VIEW (579..600 in 0..600), slotted 0..0, content 645, layer/host 0,0/0,0
+mx-bottom-sheet | deep page element, closed tree, no box
+    head show: page 0,0, focus true on button OUT OF VIEW (1500..1521 in 300..600), slotted 0..0, content 0, layer/host 0,0/0,0
+    head showModal: page 0,0, focus true on button OUT OF VIEW (1500..1521 in 300..600), slotted 0..0, content 0, layer/host 0,0/0,0
+    inner show: page 0,0, focus true on button OUT OF VIEW (1500..1521 in 300..600), slotted 0..0, content 0, layer/host 0,0/0,0
+    inner showModal: page 0,0, focus true on button OUT OF VIEW (1500..1521 in 300..600), slotted 0..0, content 0, layer/host 0,0/0,0
+    path show: page 0,0, focus true on button OUT OF VIEW (1500..1521 in 300..600), slotted 0..0, content 0, layer/host 0,0/0,0
+    path showModal: page 0,0, focus true on button OUT OF VIEW (1500..1521 in 300..600), slotted 0..0, content 0, layer/host 0,0/0,0
+mx-side-sheet | deep page element, closed tree, no box
+    head showModal: page 0,0, focus true on button OUT OF VIEW (1224..1245 in 0..600), slotted 0..0, content 0, layer/host 0,0/0,0
+    inner showModal: page 0,0, focus true on button OUT OF VIEW (1224..1245 in 0..600), slotted 0..0, content 0, layer/host 0,0/0,0
+    path showModal: page 0,0, focus true on button OUT OF VIEW (1224..1245 in 0..600), slotted 0..0, content 0, layer/host 0,0/0,0
+page focuses <input> in a form | focus()
+    page 0, focus on input 439..460 in 300..600
+page focuses <input> in a form | the snippet
+    page 0, focus on input 579..600 in 300..600
+page focuses <mx-text-field> in a form | focus()
+    page 0, focus on input 438..462 in 300..600
+page focuses <mx-text-field> in a form | the snippet
+    page 0, focus on input 560..584 in 300..600
+
+# probes/ruling-in-view, firefox
+mx-bottom-sheet | deep <button>
+    head show: page 0,0, focus true on button IN VIEW (577..600 in 300..600), slotted 577..600, content 923, layer/host 0,0/0,0
+    head showModal: page 0,0, focus true on button IN VIEW (577..600 in 300..600), slotted 577..600, content 923, layer/host 0,0/0,0
+    inner show: page 0,0, focus true on button IN VIEW (577..600 in 300..600), slotted 577..600, content 923, layer/host 0,0/0,0
+    inner showModal: page 0,0, focus true on button IN VIEW (577..600 in 300..600), slotted 577..600, content 923, layer/host 0,0/0,0
+    path show: page 0,0, focus true on button IN VIEW (577..600 in 300..600), slotted 577..600, content 923, layer/host 0,0/0,0
+    path showModal: page 0,0, focus true on button IN VIEW (577..600 in 300..600), slotted 577..600, content 923, layer/host 0,0/0,0
+mx-side-sheet | deep <button>
+    head showModal: page 0,0, focus true on button IN VIEW (577..600 in 0..600), slotted 577..600, content 647, layer/host 0,0/0,0
+    inner showModal: page 0,0, focus true on button IN VIEW (577..600 in 0..600), slotted 577..600, content 647, layer/host 0,0/0,0
+    path showModal: page 0,0, focus true on button IN VIEW (577..600 in 0..600), slotted 577..600, content 647, layer/host 0,0/0,0
+mx-bottom-sheet | deep mx-button
+    head show: page 0,0, focus true on button OUT OF VIEW (1500..1540 in 300..600), slotted 0..0, content 0, layer/host 0,0/0,0
+    head showModal: page 0,0, focus true on button OUT OF VIEW (1500..1540 in 300..600), slotted 0..0, content 0, layer/host 0,0/0,0
+    inner show: page 0,0, focus true on button IN VIEW (560..600 in 300..600), slotted 0..0, content 940, layer/host 0,0/0,0
+    inner showModal: page 0,0, focus true on button IN VIEW (560..600 in 300..600), slotted 0..0, content 940, layer/host 0,0/0,0
+    path show: page 0,0, focus true on button IN VIEW (560..600 in 300..600), slotted 0..0, content 940, layer/host 0,0/0,0
+    path showModal: page 0,0, focus true on button IN VIEW (560..600 in 300..600), slotted 0..0, content 940, layer/host 0,0/0,0
+mx-side-sheet | deep mx-button
+    head showModal: page 0,0, focus true on button OUT OF VIEW (1224..1264 in 0..600), slotted 0..0, content 0, layer/host 0,0/0,0
+    inner showModal: page 0,0, focus true on button IN VIEW (560..600 in 0..600), slotted 0..0, content 664, layer/host 0,0/0,0
+    path showModal: page 0,0, focus true on button IN VIEW (560..600 in 0..600), slotted 0..0, content 664, layer/host 0,0/0,0
+mx-bottom-sheet | deep mx-split-button
+    head show: page 0,0, focus true on button OUT OF VIEW (1500..1540 in 300..600), slotted 0..0, content 0, layer/host 0,0/0,0
+    head showModal: page 0,0, focus true on button OUT OF VIEW (1500..1540 in 300..600), slotted 0..0, content 0, layer/host 0,0/0,0
+    inner show: page 0,0, focus true on button IN VIEW (560..600 in 300..600), slotted 0..0, content 940, layer/host 0,0/0,0
+    inner showModal: page 0,0, focus true on button IN VIEW (560..600 in 300..600), slotted 0..0, content 940, layer/host 0,0/0,0
+    path show: page 0,0, focus true on button IN VIEW (560..600 in 300..600), slotted 0..0, content 940, layer/host 0,0/0,0
+    path showModal: page 0,0, focus true on button IN VIEW (560..600 in 300..600), slotted 0..0, content 940, layer/host 0,0/0,0
+mx-side-sheet | deep mx-split-button
+    head showModal: page 0,0, focus true on button OUT OF VIEW (1224..1264 in 0..600), slotted 0..0, content 0, layer/host 0,0/0,0
+    inner showModal: page 0,0, focus true on button IN VIEW (560..600 in 0..600), slotted 0..0, content 664, layer/host 0,0/0,0
+    path showModal: page 0,0, focus true on button IN VIEW (560..600 in 0..600), slotted 0..0, content 664, layer/host 0,0/0,0
+mx-bottom-sheet | deep mx-filter-chip
+    head show: page 0,0, focus true on button OUT OF VIEW (1500..1532 in 300..600), slotted 0..0, content 0, layer/host 0,0/0,0
+    head showModal: page 0,0, focus true on button OUT OF VIEW (1500..1532 in 300..600), slotted 0..0, content 0, layer/host 0,0/0,0
+    inner show: page 0,0, focus true on button IN VIEW (568..600 in 300..600), slotted 0..0, content 932, layer/host 0,0/0,0
+    inner showModal: page 0,0, focus true on button IN VIEW (568..600 in 300..600), slotted 0..0, content 932, layer/host 0,0/0,0
+    path show: page 0,0, focus true on button IN VIEW (568..600 in 300..600), slotted 0..0, content 932, layer/host 0,0/0,0
+    path showModal: page 0,0, focus true on button IN VIEW (568..600 in 300..600), slotted 0..0, content 932, layer/host 0,0/0,0
+mx-side-sheet | deep mx-filter-chip
+    head showModal: page 0,0, focus true on button OUT OF VIEW (1224..1256 in 0..600), slotted 0..0, content 0, layer/host 0,0/0,0
+    inner showModal: page 0,0, focus true on button IN VIEW (568..600 in 0..600), slotted 0..0, content 656, layer/host 0,0/0,0
+    path showModal: page 0,0, focus true on button IN VIEW (568..600 in 0..600), slotted 0..0, content 656, layer/host 0,0/0,0
+mx-bottom-sheet | deep mx-fab
+    head show: page 0,0, focus true on button OUT OF VIEW (1500..1532 in 300..600), slotted 0..0, content 0, layer/host 0,0/0,0
+    head showModal: page 0,0, focus true on button OUT OF VIEW (1500..1532 in 300..600), slotted 0..0, content 0, layer/host 0,0/0,0
+    inner show: page 0,0, focus true on button IN VIEW (568..600 in 300..600), slotted 0..0, content 932, layer/host 0,0/0,0
+    inner showModal: page 0,0, focus true on button IN VIEW (568..600 in 300..600), slotted 0..0, content 932, layer/host 0,0/0,0
+    path show: page 0,0, focus true on button IN VIEW (568..600 in 300..600), slotted 0..0, content 932, layer/host 0,0/0,0
+    path showModal: page 0,0, focus true on button IN VIEW (568..600 in 300..600), slotted 0..0, content 932, layer/host 0,0/0,0
+mx-side-sheet | deep mx-fab
+    head showModal: page 0,0, focus true on button OUT OF VIEW (1224..1256 in 0..600), slotted 0..0, content 0, layer/host 0,0/0,0
+    inner showModal: page 0,0, focus true on button IN VIEW (568..600 in 0..600), slotted 0..0, content 656, layer/host 0,0/0,0
+    path showModal: page 0,0, focus true on button IN VIEW (568..600 in 0..600), slotted 0..0, content 656, layer/host 0,0/0,0
+mx-bottom-sheet | deep mx-text-field, selected
+    head show: page 0,0, focus true on input IN VIEW (560..584 in 300..600), slotted 544..600, content 956, layer/host 0,0/0,0
+    head showModal: page 0,0, focus true on input IN VIEW (560..584 in 300..600), slotted 544..600, content 956, layer/host 0,0/0,0
+    inner show: page 0,0, focus true on input IN VIEW (576..600 in 300..600), slotted 560..616, content 940, layer/host 0,0/0,0
+    inner showModal: page 0,0, focus true on input IN VIEW (576..600 in 300..600), slotted 560..616, content 940, layer/host 0,0/0,0
+    path show: page 0,0, focus true on input IN VIEW (560..584 in 300..600), slotted 544..600, content 956, layer/host 0,0/0,0
+    path showModal: page 0,0, focus true on input IN VIEW (560..584 in 300..600), slotted 544..600, content 956, layer/host 0,0/0,0
+mx-side-sheet | deep mx-text-field, selected
+    head showModal: page 0,0, focus true on input IN VIEW (560..584 in 0..600), slotted 544..600, content 680, layer/host 0,0/0,0
+    inner showModal: page 0,0, focus true on input IN VIEW (576..600 in 0..600), slotted 560..616, content 664, layer/host 0,0/0,0
+    path showModal: page 0,0, focus true on input IN VIEW (560..584 in 0..600), slotted 544..600, content 680, layer/host 0,0/0,0
+mx-bottom-sheet | top mx-text-field, selected
+    head show: page 0,0, focus true on input IN VIEW (560..584 in 544..600), slotted 544..600, content 0, layer/host 0,0/0,0
+    head showModal: page 0,0, focus true on input IN VIEW (560..584 in 544..600), slotted 544..600, content 0, layer/host 0,0/0,0
+    inner show: page 0,0, focus true on input IN VIEW (560..584 in 544..600), slotted 544..600, content 0, layer/host 0,0/0,0
+    inner showModal: page 0,0, focus true on input IN VIEW (560..584 in 544..600), slotted 544..600, content 0, layer/host 0,0/0,0
+    path show: page 0,0, focus true on input IN VIEW (560..584 in 544..600), slotted 544..600, content 0, layer/host 0,0/0,0
+    path showModal: page 0,0, focus true on input IN VIEW (560..584 in 544..600), slotted 544..600, content 0, layer/host 0,0/0,0
+mx-side-sheet | top mx-text-field, selected
+    head showModal: page 0,0, focus true on input IN VIEW (40..64 in 0..600), slotted 24..80, content 0, layer/host 0,0/0,0
+    inner showModal: page 0,0, focus true on input IN VIEW (40..64 in 0..600), slotted 24..80, content 0, layer/host 0,0/0,0
+    path showModal: page 0,0, focus true on input IN VIEW (40..64 in 0..600), slotted 24..80, content 0, layer/host 0,0/0,0
+mx-bottom-sheet | deep mx-search-bar
+    head show: page 0,0, focus true on button OUT OF VIEW (1500..1556 in 300..600), slotted 0..0, content 0, layer/host 0,0/0,0
+    head showModal: page 0,0, focus true on button OUT OF VIEW (1500..1556 in 300..600), slotted 0..0, content 0, layer/host 0,0/0,0
+    inner show: page 0,0, focus true on button IN VIEW (544..600 in 300..600), slotted 0..0, content 956, layer/host 0,0/0,0
+    inner showModal: page 0,0, focus true on button IN VIEW (544..600 in 300..600), slotted 0..0, content 956, layer/host 0,0/0,0
+    path show: page 0,0, focus true on button IN VIEW (544..600 in 300..600), slotted 0..0, content 956, layer/host 0,0/0,0
+    path showModal: page 0,0, focus true on button IN VIEW (544..600 in 300..600), slotted 0..0, content 956, layer/host 0,0/0,0
+mx-side-sheet | deep mx-search-bar
+    head showModal: page 0,0, focus true on button OUT OF VIEW (1224..1280 in 0..600), slotted 0..0, content 0, layer/host 0,0/0,0
+    inner showModal: page 0,0, focus true on button IN VIEW (544..600 in 0..600), slotted 0..0, content 680, layer/host 0,0/0,0
+    path showModal: page 0,0, focus true on button IN VIEW (544..600 in 0..600), slotted 0..0, content 680, layer/host 0,0/0,0
+mx-bottom-sheet | mx-button in view, 150px down
+    head show: page 0,0, focus true on button IN VIEW (450..490 in 300..600), slotted 0..0, content 0, layer/host 0,0/0,0
+    head showModal: page 0,0, focus true on button IN VIEW (450..490 in 300..600), slotted 0..0, content 0, layer/host 0,0/0,0
+    inner show: page 0,0, focus true on button IN VIEW (450..490 in 300..600), slotted 0..0, content 0, layer/host 0,0/0,0
+    inner showModal: page 0,0, focus true on button IN VIEW (450..490 in 300..600), slotted 0..0, content 0, layer/host 0,0/0,0
+    path show: page 0,0, focus true on button IN VIEW (450..490 in 300..600), slotted 0..0, content 0, layer/host 0,0/0,0
+    path showModal: page 0,0, focus true on button IN VIEW (450..490 in 300..600), slotted 0..0, content 0, layer/host 0,0/0,0
+mx-side-sheet | mx-button in view, 150px down
+    head showModal: page 0,0, focus true on button IN VIEW (174..214 in 0..600), slotted 0..0, content 0, layer/host 0,0/0,0
+    inner showModal: page 0,0, focus true on button IN VIEW (174..214 in 0..600), slotted 0..0, content 0, layer/host 0,0/0,0
+    path showModal: page 0,0, focus true on button IN VIEW (174..214 in 0..600), slotted 0..0, content 0, layer/host 0,0/0,0
+mx-bottom-sheet | page element, tall
+    head show: page 0,0, focus true on button OUT OF VIEW (1200..1223 in 300..600), slotted 300..1523, content 0, layer/host 0,0/0,0
+    head showModal: page 0,0, focus true on button OUT OF VIEW (1200..1223 in 300..600), slotted 300..1523, content 0, layer/host 0,0/0,0
+    inner show: page 0,0, focus true on button IN VIEW (577..600 in 300..600), slotted -323..900, content 623, layer/host 0,0/0,0
+    inner showModal: page 0,0, focus true on button IN VIEW (577..600 in 300..600), slotted -323..900, content 623, layer/host 0,0/0,0
+    path show: page 0,0, focus true on button IN VIEW (577..600 in 300..600), slotted -323..900, content 623, layer/host 0,0/0,0
+    path showModal: page 0,0, focus true on button IN VIEW (577..600 in 300..600), slotted -323..900, content 623, layer/host 0,0/0,0
+mx-side-sheet | page element, tall
+    head showModal: page 0,0, focus true on button OUT OF VIEW (900..923 in 0..600), slotted 0..1223, content 24, layer/host 0,0/0,0
+    inner showModal: page 0,0, focus true on button IN VIEW (577..600 in 0..600), slotted -323..900, content 347, layer/host 0,0/0,0
+    path showModal: page 0,0, focus true on button IN VIEW (577..600 in 0..600), slotted -323..900, content 347, layer/host 0,0/0,0
+mx-bottom-sheet | page element, tall, with an mx-button
+    head show: page 0,0, focus true on button OUT OF VIEW (1200..1240 in 300..600), slotted 300..1540, content 0, layer/host 0,0/0,0
+    head showModal: page 0,0, focus true on button OUT OF VIEW (1200..1240 in 300..600), slotted 300..1540, content 0, layer/host 0,0/0,0
+    inner show: page 0,0, focus true on button IN VIEW (560..600 in 300..600), slotted -340..900, content 640, layer/host 0,0/0,0
+    inner showModal: page 0,0, focus true on button IN VIEW (560..600 in 300..600), slotted -340..900, content 640, layer/host 0,0/0,0
+    path show: page 0,0, focus true on button IN VIEW (560..600 in 300..600), slotted -340..900, content 640, layer/host 0,0/0,0
+    path showModal: page 0,0, focus true on button IN VIEW (560..600 in 300..600), slotted -340..900, content 640, layer/host 0,0/0,0
+mx-side-sheet | page element, tall, with an mx-button
+    head showModal: page 0,0, focus true on button OUT OF VIEW (900..940 in 0..600), slotted 0..1240, content 24, layer/host 0,0/0,0
+    inner showModal: page 0,0, focus true on button IN VIEW (560..600 in 0..600), slotted -340..900, content 364, layer/host 0,0/0,0
+    path showModal: page 0,0, focus true on button IN VIEW (560..600 in 0..600), slotted -340..900, content 364, layer/host 0,0/0,0
+mx-bottom-sheet | page element, tall, with an <input value>
+    head show: page 0,0, focus true on input OUT OF VIEW (1200..1223 in 300..600), slotted 300..1523, content 0, layer/host 0,0/0,0
+    head showModal: page 0,0, focus true on input OUT OF VIEW (1200..1223 in 300..600), slotted 300..1523, content 0, layer/host 0,0/0,0
+    inner show: page 0,0, focus true on input IN VIEW (577..600 in 300..600), slotted -323..900, content 623, layer/host 0,0/0,0
+    inner showModal: page 0,0, focus true on input IN VIEW (577..600 in 300..600), slotted -323..900, content 623, layer/host 0,0/0,0
+    path show: page 0,0, focus true on input IN VIEW (577..600 in 300..600), slotted -323..900, content 623, layer/host 0,0/0,0
+    path showModal: page 0,0, focus true on input IN VIEW (577..600 in 300..600), slotted -323..900, content 623, layer/host 0,0/0,0
+mx-side-sheet | page element, tall, with an <input value>
+    head showModal: page 0,0, focus true on input OUT OF VIEW (900..923 in 0..600), slotted 0..1223, content 24, layer/host 0,0/0,0
+    inner showModal: page 0,0, focus true on input IN VIEW (577..600 in 0..600), slotted -323..900, content 347, layer/host 0,0/0,0
+    path showModal: page 0,0, focus true on input IN VIEW (577..600 in 0..600), slotted -323..900, content 347, layer/host 0,0/0,0
+mx-bottom-sheet | page element, tall, closed tree
+    head show: page 0,0, focus true on button OUT OF VIEW (1200..1223 in 300..600), slotted 300..1523, content 0, layer/host 0,0/0,0
+    head showModal: page 0,0, focus true on button OUT OF VIEW (1200..1223 in 300..600), slotted 300..1523, content 0, layer/host 0,0/0,0
+    inner show: page 0,0, focus true on button OUT OF VIEW (1200..1223 in 300..600), slotted 300..1523, content 0, layer/host 0,0/0,0
+    inner showModal: page 0,0, focus true on button OUT OF VIEW (1200..1223 in 300..600), slotted 300..1523, content 0, layer/host 0,0/0,0
+    path show: page 0,0, focus true on button OUT OF VIEW (1200..1223 in 300..600), slotted 300..1523, content 0, layer/host 0,0/0,0
+    path showModal: page 0,0, focus true on button OUT OF VIEW (1200..1223 in 300..600), slotted 300..1523, content 0, layer/host 0,0/0,0
+mx-side-sheet | page element, tall, closed tree
+    head showModal: page 0,0, focus true on button OUT OF VIEW (900..923 in 0..600), slotted 0..1223, content 24, layer/host 0,0/0,0
+    inner showModal: page 0,0, focus true on button OUT OF VIEW (900..923 in 0..600), slotted 0..1223, content 24, layer/host 0,0/0,0
+    path showModal: page 0,0, focus true on button OUT OF VIEW (900..923 in 0..600), slotted 0..1223, content 24, layer/host 0,0/0,0
+mx-bottom-sheet | page element, tall, closed tree, scrolls itself
+    head show: page 0,0, focus true on button IN VIEW (577..600 in 300..600), slotted -323..900, content 623, layer/host 0,0/0,0
+    head showModal: page 0,0, focus true on button IN VIEW (577..600 in 300..600), slotted -323..900, content 623, layer/host 0,0/0,0
+    inner show: page 0,0, focus true on button OUT OF VIEW (1200..1223 in 300..600), slotted 300..1523, content 0, layer/host 0,0/0,0
+    inner showModal: page 0,0, focus true on button OUT OF VIEW (1200..1223 in 300..600), slotted 300..1523, content 0, layer/host 0,0/0,0
+    path show: page 0,0, focus true on button IN VIEW (577..600 in 300..600), slotted -323..900, content 623, layer/host 0,0/0,0
+    path showModal: page 0,0, focus true on button IN VIEW (577..600 in 300..600), slotted -323..900, content 623, layer/host 0,0/0,0
+mx-side-sheet | page element, tall, closed tree, scrolls itself
+    head showModal: page 0,0, focus true on button IN VIEW (577..600 in 0..600), slotted -323..900, content 347, layer/host 0,0/0,0
+    inner showModal: page 0,0, focus true on button OUT OF VIEW (900..923 in 0..600), slotted 0..1223, content 24, layer/host 0,0/0,0
+    path showModal: page 0,0, focus true on button IN VIEW (577..600 in 0..600), slotted -323..900, content 347, layer/host 0,0/0,0
+mx-bottom-sheet | deep page element, closed tree, no box, scrolls itself
+    head show: page 0,0, focus false on dialog IN VIEW (300..600 in 300..600), slotted 0..0, content 0, layer/host 0,0/0,0
+    head showModal: page 0,0, focus false on dialog IN VIEW (300..600 in 300..600), slotted 0..0, content 0, layer/host 0,0/0,0
+    inner show: page 0,0, focus false on dialog IN VIEW (300..600 in 300..600), slotted 0..0, content 0, layer/host 0,0/0,0
+    inner showModal: page 0,0, focus false on dialog IN VIEW (300..600 in 300..600), slotted 0..0, content 0, layer/host 0,0/0,0
+    path show: page 0,0, focus false on dialog IN VIEW (300..600 in 300..600), slotted 0..0, content 0, layer/host 0,0/0,0
+    path showModal: page 0,0, focus false on dialog IN VIEW (300..600 in 300..600), slotted 0..0, content 0, layer/host 0,0/0,0
+mx-side-sheet | deep page element, closed tree, no box, scrolls itself
+    head showModal: page 0,0, focus false on dialog IN VIEW (0..600 in 0..600), slotted 0..0, content 0, layer/host 0,0/0,0
+    inner showModal: page 0,0, focus false on dialog IN VIEW (0..600 in 0..600), slotted 0..0, content 0, layer/host 0,0/0,0
+    path showModal: page 0,0, focus false on dialog IN VIEW (0..600 in 0..600), slotted 0..0, content 0, layer/host 0,0/0,0
+mx-bottom-sheet | deep page element, closed tree, no box
+    head show: page 0,0, focus false on dialog IN VIEW (300..600 in 300..600), slotted 0..0, content 0, layer/host 0,0/0,0
+    head showModal: page 0,0, focus false on dialog IN VIEW (300..600 in 300..600), slotted 0..0, content 0, layer/host 0,0/0,0
+    inner show: page 0,0, focus false on dialog IN VIEW (300..600 in 300..600), slotted 0..0, content 0, layer/host 0,0/0,0
+    inner showModal: page 0,0, focus false on dialog IN VIEW (300..600 in 300..600), slotted 0..0, content 0, layer/host 0,0/0,0
+    path show: page 0,0, focus false on dialog IN VIEW (300..600 in 300..600), slotted 0..0, content 0, layer/host 0,0/0,0
+    path showModal: page 0,0, focus false on dialog IN VIEW (300..600 in 300..600), slotted 0..0, content 0, layer/host 0,0/0,0
+mx-side-sheet | deep page element, closed tree, no box
+    head showModal: page 0,0, focus false on dialog IN VIEW (0..600 in 0..600), slotted 0..0, content 0, layer/host 0,0/0,0
+    inner showModal: page 0,0, focus false on dialog IN VIEW (0..600 in 0..600), slotted 0..0, content 0, layer/host 0,0/0,0
+    path showModal: page 0,0, focus false on dialog IN VIEW (0..600 in 0..600), slotted 0..0, content 0, layer/host 0,0/0,0
+page focuses <input> in a form | focus()
+    page 0, focus on input 439..462 in 300..600
+page focuses <input> in a form | the snippet
+    page 0, focus on input 577..600 in 300..600
+page focuses <mx-text-field> in a form | focus()
+    page 0, focus on input 438..462 in 300..600
+page focuses <mx-text-field> in a form | the snippet
+    page 0, focus on input 560..584 in 300..600
+
+# probes/ruling-in-view, webkit
+mx-bottom-sheet | deep <button>
+    head show: page 0,0, focus true on button IN VIEW (570..600 in 300..600), slotted 570..600, content 930, layer/host 0,0/0,0
+    head showModal: page 0,0, focus true on button IN VIEW (570..600 in 300..600), slotted 570..600, content 930, layer/host 0,0/0,0
+    inner show: page 0,0, focus true on button IN VIEW (570..600 in 300..600), slotted 570..600, content 930, layer/host 0,0/0,0
+    inner showModal: page 0,0, focus true on button IN VIEW (570..600 in 300..600), slotted 570..600, content 930, layer/host 0,0/0,0
+    path show: page 0,0, focus true on button IN VIEW (570..600 in 300..600), slotted 570..600, content 930, layer/host 0,0/0,0
+    path showModal: page 0,0, focus true on button IN VIEW (570..600 in 300..600), slotted 570..600, content 930, layer/host 0,0/0,0
+mx-side-sheet | deep <button>
+    head showModal: page 0,0, focus true on button IN VIEW (570..600 in 0..600), slotted 570..600, content 654, layer/host 0,0/0,0
+    inner showModal: page 0,0, focus true on button IN VIEW (570..600 in 0..600), slotted 570..600, content 654, layer/host 0,0/0,0
+    path showModal: page 0,0, focus true on button IN VIEW (570..600 in 0..600), slotted 570..600, content 654, layer/host 0,0/0,0
+mx-bottom-sheet | deep mx-button
+    head show: page 0,0, focus true on button IN VIEW (430..470 in 300..600), slotted 0..0, content 1070, layer/host 0,0/0,0
+    head showModal: page 0,0, focus true on button IN VIEW (430..470 in 300..600), slotted 0..0, content 1070, layer/host 0,0/0,0
+    inner show: page 0,0, focus true on button IN VIEW (560..600 in 300..600), slotted 0..0, content 940, layer/host 0,0/0,0
+    inner showModal: page 0,0, focus true on button IN VIEW (560..600 in 300..600), slotted 0..0, content 940, layer/host 0,0/0,0
+    path show: page 0,0, focus true on button IN VIEW (560..600 in 300..600), slotted 0..0, content 940, layer/host 0,0/0,0
+    path showModal: page 0,0, focus true on button IN VIEW (560..600 in 300..600), slotted 0..0, content 940, layer/host 0,0/0,0
+mx-side-sheet | deep mx-button
+    head showModal: page 0,0, focus true on button IN VIEW (280..320 in 0..600), slotted 0..0, content 944, layer/host 0,0/0,0
+    inner showModal: page 0,0, focus true on button IN VIEW (560..600 in 0..600), slotted 0..0, content 664, layer/host 0,0/0,0
+    path showModal: page 0,0, focus true on button IN VIEW (560..600 in 0..600), slotted 0..0, content 664, layer/host 0,0/0,0
+mx-bottom-sheet | deep mx-split-button
+    head show: page 0,0, focus true on button IN VIEW (429..469 in 300..600), slotted 0..0, content 1071, layer/host 0,0/0,0
+    head showModal: page 0,0, focus true on button IN VIEW (430..470 in 300..600), slotted 0..0, content 1070, layer/host 0,0/0,0
+    inner show: page 0,0, focus true on button IN VIEW (560..600 in 300..600), slotted 0..0, content 940, layer/host 0,0/0,0
+    inner showModal: page 0,0, focus true on button IN VIEW (560..600 in 300..600), slotted 0..0, content 940, layer/host 0,0/0,0
+    path show: page 0,0, focus true on button IN VIEW (560..600 in 300..600), slotted 0..0, content 940, layer/host 0,0/0,0
+    path showModal: page 0,0, focus true on button IN VIEW (560..600 in 300..600), slotted 0..0, content 940, layer/host 0,0/0,0
+mx-side-sheet | deep mx-split-button
+    head showModal: page 0,0, focus true on button IN VIEW (280..320 in 0..600), slotted 0..0, content 944, layer/host 0,0/0,0
+    inner showModal: page 0,0, focus true on button IN VIEW (560..600 in 0..600), slotted 0..0, content 664, layer/host 0,0/0,0
+    path showModal: page 0,0, focus true on button IN VIEW (560..600 in 0..600), slotted 0..0, content 664, layer/host 0,0/0,0
+mx-bottom-sheet | deep mx-filter-chip
+    head show: page 0,0, focus true on button IN VIEW (433..465 in 300..600), slotted 0..0, content 1067, layer/host 0,0/0,0
+    head showModal: page 0,0, focus true on button IN VIEW (434..466 in 300..600), slotted 0..0, content 1066, layer/host 0,0/0,0
+    inner show: page 0,0, focus true on button IN VIEW (568..600 in 300..600), slotted 0..0, content 932, layer/host 0,0/0,0
+    inner showModal: page 0,0, focus true on button IN VIEW (568..600 in 300..600), slotted 0..0, content 932, layer/host 0,0/0,0
+    path show: page 0,0, focus true on button IN VIEW (568..600 in 300..600), slotted 0..0, content 932, layer/host 0,0/0,0
+    path showModal: page 0,0, focus true on button IN VIEW (568..600 in 300..600), slotted 0..0, content 932, layer/host 0,0/0,0
+mx-side-sheet | deep mx-filter-chip
+    head showModal: page 0,0, focus true on button IN VIEW (284..316 in 0..600), slotted 0..0, content 940, layer/host 0,0/0,0
+    inner showModal: page 0,0, focus true on button IN VIEW (568..600 in 0..600), slotted 0..0, content 656, layer/host 0,0/0,0
+    path showModal: page 0,0, focus true on button IN VIEW (568..600 in 0..600), slotted 0..0, content 656, layer/host 0,0/0,0
+mx-bottom-sheet | deep mx-fab
+    head show: page 0,0, focus true on button IN VIEW (433..465 in 300..600), slotted 0..0, content 1067, layer/host 0,0/0,0
+    head showModal: page 0,0, focus true on button IN VIEW (434..466 in 300..600), slotted 0..0, content 1066, layer/host 0,0/0,0
+    inner show: page 0,0, focus true on button IN VIEW (568..600 in 300..600), slotted 0..0, content 932, layer/host 0,0/0,0
+    inner showModal: page 0,0, focus true on button IN VIEW (568..600 in 300..600), slotted 0..0, content 932, layer/host 0,0/0,0
+    path show: page 0,0, focus true on button IN VIEW (568..600 in 300..600), slotted 0..0, content 932, layer/host 0,0/0,0
+    path showModal: page 0,0, focus true on button IN VIEW (568..600 in 300..600), slotted 0..0, content 932, layer/host 0,0/0,0
+mx-side-sheet | deep mx-fab
+    head showModal: page 0,0, focus true on button IN VIEW (284..316 in 0..600), slotted 0..0, content 940, layer/host 0,0/0,0
+    inner showModal: page 0,0, focus true on button IN VIEW (568..600 in 0..600), slotted 0..0, content 656, layer/host 0,0/0,0
+    path showModal: page 0,0, focus true on button IN VIEW (568..600 in 0..600), slotted 0..0, content 656, layer/host 0,0/0,0
+mx-bottom-sheet | deep mx-text-field, selected
+    head show: page 0,0, focus true on input IN VIEW (560..584 in 300..600), slotted 544..600, content 956, layer/host 0,0/0,0
+    head showModal: page 0,0, focus true on input IN VIEW (560..584 in 300..600), slotted 544..600, content 956, layer/host 0,0/0,0
+    inner show: page 0,0, focus true on input IN VIEW (576..600 in 300..600), slotted 560..616, content 940, layer/host 0,0/0,0
+    inner showModal: page 0,0, focus true on input IN VIEW (576..600 in 300..600), slotted 560..616, content 940, layer/host 0,0/0,0
+    path show: page 0,0, focus true on input IN VIEW (560..584 in 300..600), slotted 544..600, content 956, layer/host 0,0/0,0
+    path showModal: page 0,0, focus true on input IN VIEW (560..584 in 300..600), slotted 544..600, content 956, layer/host 0,0/0,0
+mx-side-sheet | deep mx-text-field, selected
+    head showModal: page 0,0, focus true on input IN VIEW (560..584 in 0..600), slotted 544..600, content 680, layer/host 0,0/0,0
+    inner showModal: page 0,0, focus true on input IN VIEW (576..600 in 0..600), slotted 560..616, content 664, layer/host 0,0/0,0
+    path showModal: page 0,0, focus true on input IN VIEW (560..584 in 0..600), slotted 544..600, content 680, layer/host 0,0/0,0
+mx-bottom-sheet | top mx-text-field, selected
+    head show: page 0,0, focus true on input IN VIEW (560..584 in 544..600), slotted 544..600, content 0, layer/host 0,0/0,0
+    head showModal: page 0,0, focus true on input IN VIEW (560..584 in 544..600), slotted 544..600, content 0, layer/host 0,0/0,0
+    inner show: page 0,0, focus true on input IN VIEW (560..584 in 544..600), slotted 544..600, content 0, layer/host 0,0/0,0
+    inner showModal: page 0,0, focus true on input IN VIEW (560..584 in 544..600), slotted 544..600, content 0, layer/host 0,0/0,0
+    path show: page 0,0, focus true on input IN VIEW (560..584 in 544..600), slotted 544..600, content 0, layer/host 0,0/0,0
+    path showModal: page 0,0, focus true on input IN VIEW (560..584 in 544..600), slotted 544..600, content 0, layer/host 0,0/0,0
+mx-side-sheet | top mx-text-field, selected
+    head showModal: page 0,0, focus true on input IN VIEW (40..64 in 0..600), slotted 24..80, content 0, layer/host 0,0/0,0
+    inner showModal: page 0,0, focus true on input IN VIEW (40..64 in 0..600), slotted 24..80, content 0, layer/host 0,0/0,0
+    path showModal: page 0,0, focus true on input IN VIEW (40..64 in 0..600), slotted 24..80, content 0, layer/host 0,0/0,0
+mx-bottom-sheet | deep mx-search-bar
+    head show: page 0,0, focus true on button IN VIEW (421..477 in 300..600), slotted 0..0, content 1079, layer/host 0,0/0,0
+    head showModal: page 0,0, focus true on button IN VIEW (422..478 in 300..600), slotted 0..0, content 1078, layer/host 0,0/0,0
+    inner show: page 0,0, focus true on button IN VIEW (544..600 in 300..600), slotted 0..0, content 956, layer/host 0,0/0,0
+    inner showModal: page 0,0, focus true on button IN VIEW (544..600 in 300..600), slotted 0..0, content 956, layer/host 0,0/0,0
+    path show: page 0,0, focus true on button IN VIEW (544..600 in 300..600), slotted 0..0, content 956, layer/host 0,0/0,0
+    path showModal: page 0,0, focus true on button IN VIEW (544..600 in 300..600), slotted 0..0, content 956, layer/host 0,0/0,0
+mx-side-sheet | deep mx-search-bar
+    head showModal: page 0,0, focus true on button IN VIEW (272..328 in 0..600), slotted 0..0, content 952, layer/host 0,0/0,0
+    inner showModal: page 0,0, focus true on button IN VIEW (544..600 in 0..600), slotted 0..0, content 680, layer/host 0,0/0,0
+    path showModal: page 0,0, focus true on button IN VIEW (544..600 in 0..600), slotted 0..0, content 680, layer/host 0,0/0,0
+mx-bottom-sheet | mx-button in view, 150px down
+    head show: page 0,0, focus true on button IN VIEW (450..490 in 300..600), slotted 0..0, content 0, layer/host 0,0/0,0
+    head showModal: page 0,0, focus true on button IN VIEW (450..490 in 300..600), slotted 0..0, content 0, layer/host 0,0/0,0
+    inner show: page 0,0, focus true on button IN VIEW (450..490 in 300..600), slotted 0..0, content 0, layer/host 0,0/0,0
+    inner showModal: page 0,0, focus true on button IN VIEW (450..490 in 300..600), slotted 0..0, content 0, layer/host 0,0/0,0
+    path show: page 0,0, focus true on button IN VIEW (450..490 in 300..600), slotted 0..0, content 0, layer/host 0,0/0,0
+    path showModal: page 0,0, focus true on button IN VIEW (450..490 in 300..600), slotted 0..0, content 0, layer/host 0,0/0,0
+mx-side-sheet | mx-button in view, 150px down
+    head showModal: page 0,0, focus true on button IN VIEW (174..214 in 0..600), slotted 0..0, content 0, layer/host 0,0/0,0
+    inner showModal: page 0,0, focus true on button IN VIEW (174..214 in 0..600), slotted 0..0, content 0, layer/host 0,0/0,0
+    path showModal: page 0,0, focus true on button IN VIEW (174..214 in 0..600), slotted 0..0, content 0, layer/host 0,0/0,0
+mx-bottom-sheet | page element, tall
+    head show: page 0,0, focus true on button OUT OF VIEW (1200..1230 in 300..600), slotted 300..1530, content 0, layer/host 0,0/0,0
+    head showModal: page 0,0, focus true on button OUT OF VIEW (1200..1230 in 300..600), slotted 300..1530, content 0, layer/host 0,0/0,0
+    inner show: page 0,0, focus true on button IN VIEW (570..600 in 300..600), slotted -330..900, content 630, layer/host 0,0/0,0
+    inner showModal: page 0,0, focus true on button IN VIEW (570..600 in 300..600), slotted -330..900, content 630, layer/host 0,0/0,0
+    path show: page 0,0, focus true on button IN VIEW (570..600 in 300..600), slotted -330..900, content 630, layer/host 0,0/0,0
+    path showModal: page 0,0, focus true on button IN VIEW (570..600 in 300..600), slotted -330..900, content 630, layer/host 0,0/0,0
+mx-side-sheet | page element, tall
+    head showModal: page 0,0, focus true on button OUT OF VIEW (900..930 in 0..600), slotted 0..1230, content 24, layer/host 0,0/0,0
+    inner showModal: page 0,0, focus true on button IN VIEW (570..600 in 0..600), slotted -330..900, content 354, layer/host 0,0/0,0
+    path showModal: page 0,0, focus true on button IN VIEW (570..600 in 0..600), slotted -330..900, content 354, layer/host 0,0/0,0
+mx-bottom-sheet | page element, tall, with an mx-button
+    head show: page 0,0, focus true on button OUT OF VIEW (1200..1240 in 300..600), slotted 300..1540, content 0, layer/host 0,0/0,0
+    head showModal: page 0,0, focus true on button OUT OF VIEW (1200..1240 in 300..600), slotted 300..1540, content 0, layer/host 0,0/0,0
+    inner show: page 0,0, focus true on button IN VIEW (560..600 in 300..600), slotted -340..900, content 640, layer/host 0,0/0,0
+    inner showModal: page 0,0, focus true on button IN VIEW (560..600 in 300..600), slotted -340..900, content 640, layer/host 0,0/0,0
+    path show: page 0,0, focus true on button IN VIEW (560..600 in 300..600), slotted -340..900, content 640, layer/host 0,0/0,0
+    path showModal: page 0,0, focus true on button IN VIEW (560..600 in 300..600), slotted -340..900, content 640, layer/host 0,0/0,0
+mx-side-sheet | page element, tall, with an mx-button
+    head showModal: page 0,0, focus true on button OUT OF VIEW (900..940 in 0..600), slotted 0..1240, content 24, layer/host 0,0/0,0
+    inner showModal: page 0,0, focus true on button IN VIEW (560..600 in 0..600), slotted -340..900, content 364, layer/host 0,0/0,0
+    path showModal: page 0,0, focus true on button IN VIEW (560..600 in 0..600), slotted -340..900, content 364, layer/host 0,0/0,0
+mx-bottom-sheet | page element, tall, with an <input value>
+    head show: page 0,0, focus true on input OUT OF VIEW (1200..1227 in 300..600), slotted 300..1527, content 0, layer/host 0,0/0,0
+    head showModal: page 0,0, focus true on input OUT OF VIEW (1200..1227 in 300..600), slotted 300..1527, content 0, layer/host 0,0/0,0
+    inner show: page 0,0, focus true on input IN VIEW (573..600 in 300..600), slotted -327..900, content 627, layer/host 0,0/0,0
+    inner showModal: page 0,0, focus true on input IN VIEW (573..600 in 300..600), slotted -327..900, content 627, layer/host 0,0/0,0
+    path show: page 0,0, focus true on input IN VIEW (573..600 in 300..600), slotted -327..900, content 627, layer/host 0,0/0,0
+    path showModal: page 0,0, focus true on input IN VIEW (573..600 in 300..600), slotted -327..900, content 627, layer/host 0,0/0,0
+mx-side-sheet | page element, tall, with an <input value>
+    head showModal: page 0,0, focus true on input OUT OF VIEW (900..927 in 0..600), slotted 0..1227, content 24, layer/host 0,0/0,0
+    inner showModal: page 0,0, focus true on input IN VIEW (573..600 in 0..600), slotted -327..900, content 351, layer/host 0,0/0,0
+    path showModal: page 0,0, focus true on input IN VIEW (573..600 in 0..600), slotted -327..900, content 351, layer/host 0,0/0,0
+mx-bottom-sheet | page element, tall, closed tree
+    head show: page 0,0, focus true on button OUT OF VIEW (1200..1230 in 300..600), slotted 300..1530, content 0, layer/host 0,0/0,0
+    head showModal: page 0,0, focus true on button OUT OF VIEW (1200..1230 in 300..600), slotted 300..1530, content 0, layer/host 0,0/0,0
+    inner show: page 0,0, focus true on button OUT OF VIEW (1200..1230 in 300..600), slotted 300..1530, content 0, layer/host 0,0/0,0
+    inner showModal: page 0,0, focus true on button OUT OF VIEW (1200..1230 in 300..600), slotted 300..1530, content 0, layer/host 0,0/0,0
+    path show: page 0,0, focus true on button OUT OF VIEW (1200..1230 in 300..600), slotted 300..1530, content 0, layer/host 0,0/0,0
+    path showModal: page 0,0, focus true on button OUT OF VIEW (1200..1230 in 300..600), slotted 300..1530, content 0, layer/host 0,0/0,0
+mx-side-sheet | page element, tall, closed tree
+    head showModal: page 0,0, focus true on button OUT OF VIEW (900..930 in 0..600), slotted 0..1230, content 24, layer/host 0,0/0,0
+    inner showModal: page 0,0, focus true on button OUT OF VIEW (900..930 in 0..600), slotted 0..1230, content 24, layer/host 0,0/0,0
+    path showModal: page 0,0, focus true on button OUT OF VIEW (900..930 in 0..600), slotted 0..1230, content 24, layer/host 0,0/0,0
+mx-bottom-sheet | page element, tall, closed tree, scrolls itself
+    head show: page 0,0, focus true on button IN VIEW (570..600 in 300..600), slotted -330..900, content 630, layer/host 0,0/0,0
+    head showModal: page 0,0, focus true on button IN VIEW (570..600 in 300..600), slotted -330..900, content 630, layer/host 0,0/0,0
+    inner show: page 0,0, focus true on button OUT OF VIEW (1200..1230 in 300..600), slotted 300..1530, content 0, layer/host 0,0/0,0
+    inner showModal: page 0,0, focus true on button OUT OF VIEW (1200..1230 in 300..600), slotted 300..1530, content 0, layer/host 0,0/0,0
+    path show: page 0,0, focus true on button IN VIEW (570..600 in 300..600), slotted -330..900, content 630, layer/host 0,0/0,0
+    path showModal: page 0,0, focus true on button IN VIEW (570..600 in 300..600), slotted -330..900, content 630, layer/host 0,0/0,0
+mx-side-sheet | page element, tall, closed tree, scrolls itself
+    head showModal: page 0,0, focus true on button IN VIEW (570..600 in 0..600), slotted -330..900, content 354, layer/host 0,0/0,0
+    inner showModal: page 0,0, focus true on button OUT OF VIEW (900..930 in 0..600), slotted 0..1230, content 24, layer/host 0,0/0,0
+    path showModal: page 0,0, focus true on button IN VIEW (570..600 in 0..600), slotted -330..900, content 354, layer/host 0,0/0,0
+mx-bottom-sheet | deep page element, closed tree, no box, scrolls itself
+    head show: page 0,0, focus true on button IN VIEW (570..600 in 300..600), slotted 0..0, content 930, layer/host 0,0/0,0
+    head showModal: page 0,0, focus true on button IN VIEW (570..600 in 300..600), slotted 0..0, content 930, layer/host 0,0/0,0
+    inner show: page 0,0, focus true on button OUT OF VIEW (1500..1530 in 300..600), slotted 0..0, content 0, layer/host 0,0/0,0
+    inner showModal: page 0,0, focus true on button OUT OF VIEW (1500..1530 in 300..600), slotted 0..0, content 0, layer/host 0,0/0,0
+    path show: page 0,0, focus true on button IN VIEW (570..600 in 300..600), slotted 0..0, content 930, layer/host 0,0/0,0
+    path showModal: page 0,0, focus true on button IN VIEW (570..600 in 300..600), slotted 0..0, content 930, layer/host 0,0/0,0
+mx-side-sheet | deep page element, closed tree, no box, scrolls itself
+    head showModal: page 0,0, focus true on button IN VIEW (570..600 in 0..600), slotted 0..0, content 654, layer/host 0,0/0,0
+    inner showModal: page 0,0, focus true on button OUT OF VIEW (1224..1254 in 0..600), slotted 0..0, content 0, layer/host 0,0/0,0
+    path showModal: page 0,0, focus true on button IN VIEW (570..600 in 0..600), slotted 0..0, content 654, layer/host 0,0/0,0
+mx-bottom-sheet | deep page element, closed tree, no box
+    head show: page 0,0, focus true on button IN VIEW (435..465 in 300..600), slotted 0..0, content 1065, layer/host 0,0/0,0
+    head showModal: page 0,0, focus true on button IN VIEW (435..465 in 300..600), slotted 0..0, content 1065, layer/host 0,0/0,0
+    inner show: page 0,0, focus true on button IN VIEW (435..465 in 300..600), slotted 0..0, content 1065, layer/host 0,0/0,0
+    inner showModal: page 0,0, focus true on button IN VIEW (435..465 in 300..600), slotted 0..0, content 1065, layer/host 0,0/0,0
+    path show: page 0,0, focus true on button IN VIEW (435..465 in 300..600), slotted 0..0, content 1065, layer/host 0,0/0,0
+    path showModal: page 0,0, focus true on button IN VIEW (435..465 in 300..600), slotted 0..0, content 1065, layer/host 0,0/0,0
+mx-side-sheet | deep page element, closed tree, no box
+    head showModal: page 0,0, focus true on button IN VIEW (285..315 in 0..600), slotted 0..0, content 939, layer/host 0,0/0,0
+    inner showModal: page 0,0, focus true on button IN VIEW (285..315 in 0..600), slotted 0..0, content 939, layer/host 0,0/0,0
+    path showModal: page 0,0, focus true on button IN VIEW (285..315 in 0..600), slotted 0..0, content 939, layer/host 0,0/0,0
+page focuses <input> in a form | focus()
+    page 143, focus on input 436..463 in 300..600
+page focuses <input> in a form | the snippet
+    page 0, focus on input 573..600 in 300..600
+page focuses <mx-text-field> in a form | focus()
+    page 155, focus on input 438..462 in 300..600
+page focuses <mx-text-field> in a form | the snippet
+    page 0, focus on input 560..584 in 300..600

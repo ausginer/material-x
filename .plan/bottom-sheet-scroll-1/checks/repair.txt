@@ -1,0 +1,65 @@
+Readings of 2026-12-28 of the repair by repo:RD-273, on 0bedc4707 with the change of the commit that adds this file.
+Playwright 1.65.0's engines, one at a time.
+
+# The behavior files of mx-bottom-sheet, mx-side-sheet and mx-dialog, with the repair
+chromium: passed 286 failed 0 skipped 0
+webkit: passed 268 failed 0 skipped 18
+firefox: passed 273 failed 0 skipped 13
+
+# The wider set of 29 files: the three elements' directories, tests/search and the shared suites that list them
+chromium: passed 2194 failed 0 skipped 4 files 29
+webkit: passed 1936 failed 0 skipped 262 files 29
+firefox: passed 1966 failed 0 skipped 232 files 29
+
+# The mutations, on the three behavior files
+# Mutation 1: the browser's own focus() in both sheets
+chromium: passed 286 failed 0 skipped 0 files 3
+
+
+# Mutation 1: the browser's own focus() in both sheets
+webkit: passed 265 failed 3 skipped 18 files 3
+  FAIL mx-bottom-sheet opening on a page that scrolls (repo:RD-273) should keep the page where it is when a field with a selection gets the focus in a modal sheet (#1230) :: @http://127.0.0.1:23317/workspaces/worktrees/j/packages/material-x/tests/bottom-sheet/bottom-sheet.browser.test.ts:599:13
+  FAIL mx-bottom-sheet opening on a page that scrolls (repo:RD-273) should keep the page where it is when a field with a selection gets the focus in a standard sheet (#1230) :: @http://127.0.0.1:23317/workspaces/worktrees/j/packages/material-x/tests/bottom-sheet/bottom-sheet.browser.test.ts:599:13
+  FAIL mx-side-sheet modal opening on a page that scrolls (repo:RD-273) should keep the page where it is when a field with a selection gets the focus (#1230) :: @http://127.0.0.1:23317/workspaces/worktrees/j/packages/material-x/tests/side-sheet/side-sheet.browser.test.ts:516:13
+
+# Mutation 1: the browser's own focus() in both sheets
+firefox: passed 273 failed 0 skipped 13 files 3
+
+
+# Mutation 2: preventScroll and no scrollIntoView()
+chromium: passed 284 failed 2 skipped 0 files 3
+  FAIL mx-bottom-sheet opening on a page that scrolls (repo:RD-273) should bring a button far below into the content’s view, and keep the page where it is (#1230) :: AssertionError: expected [ +0, +0, <button></button>, false ] to deeply equal [ +0, +0, <button></button>, true ]
+  FAIL mx-side-sheet modal opening on a page that scrolls (repo:RD-273) should bring a button far below into the content’s view, and keep the page where it is (#1230) :: AssertionError: expected [ +0, +0, <button></button>, false ] to deeply equal [ +0, +0, <button></button>, true ]
+
+# Mutation 2: preventScroll and no scrollIntoView()
+webkit: passed 268 failed 0 skipped 18 files 3
+
+
+# Mutation 2: preventScroll and no scrollIntoView()
+firefox: passed 271 failed 2 skipped 13 files 3
+  FAIL mx-bottom-sheet opening on a page that scrolls (repo:RD-273) should bring a button far below into the content’s view, and keep the page where it is (#1230) :: @http://127.0.0.1:23317/workspaces/worktrees/j/packages/material-x/tests/bottom-sheet/bottom-sheet.browser.test.ts?import&browserv=1798498802970:617:6
+  FAIL mx-side-sheet modal opening on a page that scrolls (repo:RD-273) should bring a button far below into the content’s view, and keep the page where it is (#1230) :: @http://127.0.0.1:23317/workspaces/worktrees/j/packages/material-x/tests/side-sheet/side-sheet.browser.test.ts?import&browserv=1798498783006:537:6
+
+# Mutation 3: mx-dialog focuses as the sheets do
+chromium: passed 285 failed 1 skipped 0 files 3
+  FAIL mx-dialog initial focus (D12) should scroll a long text to its caret, as the browser does (repo:RD-273, #1230) :: AssertionError: expected 0 to be greater than 0
+
+# Mutation 3: mx-dialog focuses as the sheets do
+webkit: passed 267 failed 1 skipped 18 files 3
+  FAIL mx-dialog initial focus (D12) should scroll a long text to its caret, as the browser does (repo:RD-273, #1230) :: @[native code]
+
+# Mutation 3: mx-dialog focuses as the sheets do
+firefox: passed 272 failed 1 skipped 13 files 3
+  FAIL mx-dialog initial focus (D12) should scroll a long text to its caret, as the browser does (repo:RD-273, #1230) :: @http://127.0.0.1:23317/workspaces/worktrees/j/packages/material-x/tests/dialog/dialog.browser.test.ts?import&browserv=1798498963199:153:27
+
+# Mutation 4: the standard side sheet focuses as the modal one does
+chromium: passed 286 failed 0 skipped 0 files 3
+
+
+# Mutation 4: the standard side sheet focuses as the modal one does
+webkit: passed 268 failed 0 skipped 18 files 3
+
+
+# Mutation 4: the standard side sheet focuses as the modal one does
+firefox: passed 272 failed 1 skipped 13 files 3
+  FAIL mx-side-sheet scroll position at an opening (repo:RD-271) should bring an action with autofocus below the window’s edge into view :: @http://127.0.0.1:23317/workspaces/worktrees/j/packages/material-x/tests/side-sheet/side-sheet.browser.test.ts?import&browserv=1798499107821:498:18

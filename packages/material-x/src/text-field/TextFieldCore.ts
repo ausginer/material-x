@@ -116,6 +116,11 @@ const TextFieldCoreConstructor: Composed<
 > = compose(ControlledElement);
 
 export let input: (element: TextFieldCore) => InputElement;
+/**
+ * Writes the populated state and the form value again. A subclass calls it
+ * after a change of the internal field that can change the field's value.
+ */
+export let sync: (element: TextFieldCore) => void;
 
 export class TextFieldCore extends TextFieldCoreConstructor {
   static override readonly observedAttributes: readonly string[] = [
@@ -124,6 +129,7 @@ export class TextFieldCore extends TextFieldCoreConstructor {
 
   static {
     input = (element: TextFieldCore): InputElement => element.#input;
+    sync = (element: TextFieldCore): void => element.#sync();
   }
 
   readonly #input: InputElement;

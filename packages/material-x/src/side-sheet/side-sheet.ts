@@ -246,7 +246,7 @@ export default class SideSheet extends SideSheetConstructor {
     this.#dialog.returnValue = '';
 
     if (!initial) {
-      focusDialog(this.#dialog, this.#slots);
+      focusDialog(this.#dialog, this.#slots, modal);
     }
   }
 }

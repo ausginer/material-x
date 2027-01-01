@@ -1,0 +1,99 @@
+Local runs at b320d1252 on 2026-12-27, one engine at a time.
+zz-review is probes/review.browser.test.ts.txt, and zz-examples is the implementer's probe. Both ran in packages/core/tests/utils/ and were removed.
+In the first three runs, zz-review only logged the readings of `finished`, apart from two of them. The last three assert all seven.
+
+== chromium: zz-review, zz-examples, spring.browser
+vitest run -c vitest.config.ts tests/utils/zz-review.browser.test.ts tests/utils/zz-examples.browser.test.ts tests/utils/spring.browser.test.ts
+Testing types with tsc and vue-tsc is an experimental feature.
+Breaking changes might not follow SemVer, please pin Vitest's version when using it.
+
+ RUN  v5.1.0 /workspaces/worktrees/d/packages/core
+
+
+ Test Files  3 passed (3)
+      Tests  81 passed (81)
+Type Errors  no errors
+   Start at  23:55:51
+   Duration  5.50s (worker 56%, tests 21%, setup 18%, import 4%)
+
+exit 0
+
+== firefox: zz-review, zz-examples, spring.browser
+vitest run -c vitest.config.ts tests/utils/zz-review.browser.test.ts tests/utils/zz-examples.browser.test.ts tests/utils/spring.browser.test.ts
+Testing types with tsc and vue-tsc is an experimental feature.
+Breaking changes might not follow SemVer, please pin Vitest's version when using it.
+
+ RUN  v5.1.0 /workspaces/worktrees/d/packages/core
+
+
+ Test Files  3 passed (3)
+      Tests  80 passed | 1 skipped (81)
+Type Errors  no errors
+   Start at  23:56:03
+   Duration  12.81s (worker 51%, tests 28%, setup 18%, import 3%)
+
+exit 0
+
+== webkit: zz-review, zz-examples, spring.browser
+vitest run -c vitest.config.ts tests/utils/zz-review.browser.test.ts tests/utils/zz-examples.browser.test.ts tests/utils/spring.browser.test.ts
+Testing types with tsc and vue-tsc is an experimental feature.
+Breaking changes might not follow SemVer, please pin Vitest's version when using it.
+
+ RUN  v5.1.0 /workspaces/worktrees/d/packages/core
+
+
+ Test Files  3 passed (3)
+      Tests  80 passed | 1 skipped (81)
+Type Errors  no errors
+   Start at  23:56:21
+   Duration  7.45s (worker 52%, tests 25%, setup 21%, import 2%)
+
+exit 0
+
+== chromium: zz-review, with every reading of finished asserted
+vitest run -c vitest.config.ts tests/utils/zz-review.browser.test.ts
+Testing types with tsc and vue-tsc is an experimental feature.
+Breaking changes might not follow SemVer, please pin Vitest's version when using it.
+
+ RUN  v5.1.0 /workspaces/worktrees/d/packages/core
+
+
+ Test Files  1 passed (1)
+      Tests  5 passed (5)
+Type Errors  no errors
+   Start at  23:56:53
+   Duration  3.85s (worker 66%, setup 21%, tests 11%, import 2%)
+
+exit 0
+
+== firefox: zz-review, with every reading of finished asserted
+vitest run -c vitest.config.ts tests/utils/zz-review.browser.test.ts
+Testing types with tsc and vue-tsc is an experimental feature.
+Breaking changes might not follow SemVer, please pin Vitest's version when using it.
+
+ RUN  v5.1.0 /workspaces/worktrees/d/packages/core
+
+
+ Test Files  1 passed (1)
+      Tests  5 passed (5)
+Type Errors  no errors
+   Start at  23:57:01
+   Duration  8.75s (worker 69%, setup 18%, tests 11%, import 2%)
+
+exit 0
+
+== webkit: zz-review, with every reading of finished asserted
+vitest run -c vitest.config.ts tests/utils/zz-review.browser.test.ts
+Testing types with tsc and vue-tsc is an experimental feature.
+Breaking changes might not follow SemVer, please pin Vitest's version when using it.
+
+ RUN  v5.1.0 /workspaces/worktrees/d/packages/core
+
+
+ Test Files  1 passed (1)
+      Tests  5 passed (5)
+Type Errors  no errors
+   Start at  23:57:16
+   Duration  5.50s (worker 69%, setup 19%, tests 10%, import 2%)
+
+exit 0

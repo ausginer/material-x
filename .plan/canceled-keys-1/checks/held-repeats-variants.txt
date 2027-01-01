@@ -1,0 +1,93 @@
+The architect's readings for reviewer-1 of the feature proof (#1313), 2026-12-30, at 8ecdf0a9b, in Playwright's Chromium, Firefox and WebKit, one engine at a time.
+Probe: ../probes/held-repeats-variants.browser.test.ts.txt, run as packages/material-x/tests/zz-repeat-probe.browser.test.ts. It holds Space for 24 keydowns, about 30 ms apart, and reads --_press in each frame.
+The condition of the Space listener in press.ts was, for these runs alone:
+  if (event.key === ' ' && ((globalThis as any).variant === 'not held' ? !sources.has('key') : !event.repeat)) {
+"starts when not a repeat" is the unit's own condition. "starts when not held" lets a repeat start the press while no key holds it, and the task still ends the press of a canceled keydown.
+"pressedFrames" is the frames with a press value other than 0, of all frames read. "widthShift" is the greatest change of a button's width in the group, in px. Other sessions' runs shared the machine.
+
+#### each case, one run in each engine
+chromium|starts when not a repeat|native button, canceled: nothing|{"held":0,"peak":0,"pressedFrames":"0/101","widthShift":0,"active":true,"after":0,"clicks":1}
+chromium|starts when not a repeat|native button, canceled: the first keydown|{"held":0,"peak":0,"pressedFrames":"0/103","widthShift":0,"active":true,"after":0,"clicks":1}
+chromium|starts when not a repeat|native button, canceled: the repeats|{"held":0,"peak":0,"pressedFrames":"0/117","widthShift":0,"active":true,"after":0,"clicks":1}
+chromium|starts when not a repeat|native button, canceled: each keydown|{"held":0,"peak":0,"pressedFrames":"0/104","widthShift":0,"active":false,"after":0,"clicks":0}
+chromium|starts when not a repeat|native button, canceled: nothing, and focus arrives during the hold|{"held":0,"peak":0,"pressedFrames":"0/103","widthShift":0,"active":true,"after":0,"clicks":1}
+chromium|starts when not a repeat|mx-button, canceled: nothing|{"held":1,"peak":1.0932,"pressedFrames":"107/110","widthShift":0,"active":true,"after":0,"clicks":1}
+chromium|starts when not a repeat|mx-button, canceled: the first keydown|{"held":0,"peak":0,"pressedFrames":"0/104","widthShift":0,"active":true,"after":0,"clicks":1}
+chromium|starts when not a repeat|mx-button, canceled: the repeats|{"held":1,"peak":1.0932,"pressedFrames":"99/101","widthShift":0,"active":true,"after":0,"clicks":1}
+chromium|starts when not a repeat|mx-button, canceled: each keydown|{"held":0,"peak":0,"pressedFrames":"0/148","widthShift":0,"active":false,"after":0,"clicks":0}
+chromium|starts when not a repeat|mx-button, canceled: nothing, and focus arrives during the hold|{"held":0,"peak":0,"pressedFrames":"0/110","widthShift":0,"active":true,"after":0,"clicks":1}
+chromium|starts when not a repeat|mx-button in a group, canceled: nothing|{"held":1,"peak":1.0932,"pressedFrames":"108/109","widthShift":5.22,"active":true,"after":0,"clicks":1}
+chromium|starts when not a repeat|mx-button in a group, canceled: the first keydown|{"held":0,"peak":0,"pressedFrames":"0/103","widthShift":0,"active":true,"after":0,"clicks":1}
+chromium|starts when not a repeat|mx-button in a group, canceled: the repeats|{"held":1,"peak":1.0932,"pressedFrames":"108/110","widthShift":5.22,"active":true,"after":0,"clicks":1}
+chromium|starts when not a repeat|mx-button in a group, canceled: each keydown|{"held":0,"peak":0,"pressedFrames":"0/110","widthShift":0,"active":false,"after":0,"clicks":0}
+chromium|starts when not a repeat|mx-button in a group, canceled: nothing, and focus arrives during the hold|{"held":0,"peak":0,"pressedFrames":"0/118","widthShift":0,"active":true,"after":0,"clicks":1}
+chromium|starts when not held|mx-button, canceled: nothing|{"held":1,"peak":1.0933,"pressedFrames":"104/106","widthShift":0,"active":true,"after":0,"clicks":1}
+chromium|starts when not held|mx-button, canceled: the first keydown|{"held":1,"peak":1.0933,"pressedFrames":"110/116","widthShift":0,"active":true,"after":0,"clicks":1}
+chromium|starts when not held|mx-button, canceled: the repeats|{"held":1,"peak":1.0932,"pressedFrames":"115/116","widthShift":0,"active":true,"after":0,"clicks":1}
+chromium|starts when not held|mx-button, canceled: each keydown|{"held":0,"peak":0,"pressedFrames":"0/115","widthShift":0,"active":false,"after":0,"clicks":0}
+chromium|starts when not held|mx-button, canceled: nothing, and focus arrives during the hold|{"held":1,"peak":1.0933,"pressedFrames":"101/106","widthShift":0,"active":true,"after":0,"clicks":1}
+chromium|starts when not held|mx-button in a group, canceled: nothing|{"held":1,"peak":1.0902,"pressedFrames":"111/112","widthShift":5.22,"active":true,"after":0,"clicks":1}
+chromium|starts when not held|mx-button in a group, canceled: the first keydown|{"held":1,"peak":1.0933,"pressedFrames":"112/117","widthShift":5.22,"active":true,"after":0,"clicks":1}
+chromium|starts when not held|mx-button in a group, canceled: the repeats|{"held":1,"peak":1.0932,"pressedFrames":"109/110","widthShift":5.22,"active":true,"after":0,"clicks":1}
+chromium|starts when not held|mx-button in a group, canceled: each keydown|{"held":0,"peak":0,"pressedFrames":"0/127","widthShift":0,"active":false,"after":0,"clicks":0}
+chromium|starts when not held|mx-button in a group, canceled: nothing, and focus arrives during the hold|{"held":1,"peak":1.0933,"pressedFrames":"109/113","widthShift":5.22,"active":true,"after":0,"clicks":1}
+firefox|starts when not a repeat|native button, canceled: nothing|{"held":0,"peak":0,"pressedFrames":"0/107","widthShift":0,"active":false,"after":0,"clicks":1}
+firefox|starts when not a repeat|native button, canceled: the first keydown|{"held":0,"peak":0,"pressedFrames":"0/97","widthShift":0,"active":false,"after":0,"clicks":1}
+firefox|starts when not a repeat|native button, canceled: the repeats|{"held":0,"peak":0,"pressedFrames":"0/114","widthShift":0,"active":false,"after":0,"clicks":1}
+firefox|starts when not a repeat|native button, canceled: each keydown|{"held":0,"peak":0,"pressedFrames":"0/109","widthShift":0,"active":false,"after":0,"clicks":0}
+firefox|starts when not a repeat|native button, canceled: nothing, and focus arrives during the hold|{"held":0,"peak":0,"pressedFrames":"0/98","widthShift":0,"active":false,"after":0,"clicks":1}
+firefox|starts when not a repeat|mx-button, canceled: nothing|{"held":1,"peak":1.0933,"pressedFrames":"94/96","widthShift":0,"active":false,"after":0,"clicks":1}
+firefox|starts when not a repeat|mx-button, canceled: the first keydown|{"held":0,"peak":0,"pressedFrames":"0/98","widthShift":0,"active":false,"after":0,"clicks":1}
+firefox|starts when not a repeat|mx-button, canceled: the repeats|{"held":1,"peak":1.0933,"pressedFrames":"92/93","widthShift":0,"active":false,"after":0,"clicks":1}
+firefox|starts when not a repeat|mx-button, canceled: each keydown|{"held":0,"peak":0,"pressedFrames":"0/86","widthShift":0,"active":false,"after":0,"clicks":0}
+firefox|starts when not a repeat|mx-button, canceled: nothing, and focus arrives during the hold|{"held":0,"peak":0,"pressedFrames":"0/97","widthShift":0,"active":false,"after":0,"clicks":1}
+firefox|starts when not a repeat|mx-button in a group, canceled: nothing|{"held":1,"peak":1.0932,"pressedFrames":"95/96","widthShift":5.23,"active":false,"after":0,"clicks":1}
+firefox|starts when not a repeat|mx-button in a group, canceled: the first keydown|{"held":0,"peak":0,"pressedFrames":"0/91","widthShift":0,"active":false,"after":0,"clicks":1}
+firefox|starts when not a repeat|mx-button in a group, canceled: the repeats|{"held":1,"peak":1.0933,"pressedFrames":"89/91","widthShift":5.23,"active":false,"after":0,"clicks":1}
+firefox|starts when not a repeat|mx-button in a group, canceled: each keydown|{"held":0,"peak":0,"pressedFrames":"0/97","widthShift":0,"active":false,"after":0,"clicks":0}
+firefox|starts when not a repeat|mx-button in a group, canceled: nothing, and focus arrives during the hold|{"held":0,"peak":0,"pressedFrames":"0/95","widthShift":0,"active":false,"after":0,"clicks":1}
+firefox|starts when not held|mx-button, canceled: nothing|{"held":1,"peak":1.0932,"pressedFrames":"109/110","widthShift":0,"active":false,"after":0,"clicks":1}
+firefox|starts when not held|mx-button, canceled: the first keydown|{"held":1,"peak":1.0932,"pressedFrames":"90/94","widthShift":0,"active":false,"after":0,"clicks":1}
+firefox|starts when not held|mx-button, canceled: the repeats|{"held":1,"peak":1.0901,"pressedFrames":"100/101","widthShift":0,"active":false,"after":0,"clicks":1}
+firefox|starts when not held|mx-button, canceled: each keydown|{"held":0,"peak":0,"pressedFrames":"0/113","widthShift":0,"active":false,"after":0,"clicks":0}
+firefox|starts when not held|mx-button, canceled: nothing, and focus arrives during the hold|{"held":1,"peak":1.0935,"pressedFrames":"96/99","widthShift":0,"active":false,"after":0,"clicks":1}
+firefox|starts when not held|mx-button in a group, canceled: nothing|{"held":1,"peak":1.0932,"pressedFrames":"100/102","widthShift":5.23,"active":false,"after":0,"clicks":1}
+firefox|starts when not held|mx-button in a group, canceled: the first keydown|{"held":1,"peak":1.0929,"pressedFrames":"93/99","widthShift":5.23,"active":false,"after":0,"clicks":1}
+firefox|starts when not held|mx-button in a group, canceled: the repeats|{"held":1,"peak":1.0901,"pressedFrames":"90/91","widthShift":5.23,"active":false,"after":0,"clicks":1}
+firefox|starts when not held|mx-button in a group, canceled: each keydown|{"held":0,"peak":0,"pressedFrames":"0/101","widthShift":0,"active":false,"after":0,"clicks":0}
+firefox|starts when not held|mx-button in a group, canceled: nothing, and focus arrives during the hold|{"held":1,"peak":1.0934,"pressedFrames":"88/92","widthShift":5.23,"active":false,"after":0,"clicks":1}
+webkit|starts when not a repeat|native button, canceled: nothing|{"held":0,"peak":0,"pressedFrames":"0/94","widthShift":0,"active":true,"after":0,"clicks":1}
+webkit|starts when not a repeat|native button, canceled: the first keydown|{"held":0,"peak":0,"pressedFrames":"0/109","widthShift":0,"active":true,"after":0,"clicks":1}
+webkit|starts when not a repeat|native button, canceled: the repeats|{"held":0,"peak":0,"pressedFrames":"0/112","widthShift":0,"active":true,"after":0,"clicks":1}
+webkit|starts when not a repeat|native button, canceled: each keydown|{"held":0,"peak":0,"pressedFrames":"0/102","widthShift":0,"active":false,"after":0,"clicks":0}
+webkit|starts when not a repeat|native button, canceled: nothing, and focus arrives during the hold|{"held":0,"peak":0,"pressedFrames":"0/87","widthShift":0,"active":true,"after":0,"clicks":1}
+webkit|starts when not a repeat|mx-button, canceled: nothing|{"held":1,"peak":1.0945,"pressedFrames":"92/93","widthShift":0,"active":true,"after":0,"clicks":1}
+webkit|starts when not a repeat|mx-button, canceled: the first keydown|{"held":0,"peak":0,"pressedFrames":"0/117","widthShift":0,"active":true,"after":0,"clicks":1}
+webkit|starts when not a repeat|mx-button, canceled: the repeats|{"held":1,"peak":1,"pressedFrames":"98/98","widthShift":0,"active":true,"after":0,"clicks":1}
+webkit|starts when not a repeat|mx-button, canceled: each keydown|{"held":0,"peak":0,"pressedFrames":"0/107","widthShift":0,"active":false,"after":0,"clicks":0}
+webkit|starts when not a repeat|mx-button, canceled: nothing, and focus arrives during the hold|{"held":0,"peak":0,"pressedFrames":"0/102","widthShift":0,"active":true,"after":0,"clicks":1}
+webkit|starts when not a repeat|mx-button in a group, canceled: nothing|{"held":1,"peak":1.0894,"pressedFrames":"91/92","widthShift":5.22,"active":true,"after":0,"clicks":1}
+webkit|starts when not a repeat|mx-button in a group, canceled: the first keydown|{"held":0,"peak":0,"pressedFrames":"0/98","widthShift":0,"active":true,"after":0,"clicks":1}
+webkit|starts when not a repeat|mx-button in a group, canceled: the repeats|{"held":1,"peak":1.0942,"pressedFrames":"87/88","widthShift":5.25,"active":true,"after":0,"clicks":1}
+webkit|starts when not a repeat|mx-button in a group, canceled: each keydown|{"held":0,"peak":0.0141,"pressedFrames":"15/95","widthShift":0.06,"active":false,"after":0,"clicks":0}
+webkit|starts when not a repeat|mx-button in a group, canceled: nothing, and focus arrives during the hold|{"held":0,"peak":0,"pressedFrames":"0/93","widthShift":0,"active":true,"after":0,"clicks":1}
+webkit|starts when not held|mx-button, canceled: nothing|{"held":1,"peak":1.0945,"pressedFrames":"91/93","widthShift":0,"active":true,"after":0,"clicks":1}
+webkit|starts when not held|mx-button, canceled: the first keydown|{"held":1,"peak":1.0922,"pressedFrames":"94/97","widthShift":0,"active":true,"after":0,"clicks":1}
+webkit|starts when not held|mx-button, canceled: the repeats|{"held":1,"peak":1.0802,"pressedFrames":"95/95","widthShift":0,"active":true,"after":0,"clicks":1}
+webkit|starts when not held|mx-button, canceled: each keydown|{"held":0,"peak":0,"pressedFrames":"0/112","widthShift":0,"active":false,"after":0,"clicks":0}
+webkit|starts when not held|mx-button, canceled: nothing, and focus arrives during the hold|{"held":1,"peak":1.0921,"pressedFrames":"90/92","widthShift":0,"active":true,"after":0,"clicks":1}
+webkit|starts when not held|mx-button in a group, canceled: nothing|{"held":1,"peak":1.0822,"pressedFrames":"87/88","widthShift":5.19,"active":true,"after":0,"clicks":1}
+webkit|starts when not held|mx-button in a group, canceled: the first keydown|{"held":1,"peak":1.0872,"pressedFrames":"96/100","widthShift":5.19,"active":true,"after":0,"clicks":1}
+webkit|starts when not held|mx-button in a group, canceled: the repeats|{"held":1,"peak":1.0852,"pressedFrames":"94/95","widthShift":5.19,"active":true,"after":0,"clicks":1}
+webkit|starts when not held|mx-button in a group, canceled: each keydown|{"held":0,"peak":1.0627,"pressedFrames":"68/79","widthShift":5.09,"active":false,"after":0,"clicks":0}
+webkit|starts when not held|mx-button in a group, canceled: nothing, and focus arrives during the hold|{"held":1,"peak":1.094,"pressedFrames":"94/96","widthShift":5.25,"active":true,"after":0,"clicks":1}
+
+#### WebKit again, the holds whose every keydown is canceled, two more runs
+run 1|webkit|starts when not a repeat|mx-button, canceled: each keydown|{"held":0,"peak":0,"pressedFrames":"0/92","widthShift":0,"active":false,"after":0,"clicks":0}
+run 1|webkit|starts when not a repeat|mx-button in a group, canceled: each keydown|{"held":0,"peak":0,"pressedFrames":"0/96","widthShift":0,"active":false,"after":0,"clicks":0}
+run 1|webkit|starts when not held|mx-button, canceled: each keydown|{"held":0,"peak":1.0567,"pressedFrames":"55/72","widthShift":0,"active":false,"after":0,"clicks":0}
+run 1|webkit|starts when not held|mx-button in a group, canceled: each keydown|{"held":0,"peak":0.8588,"pressedFrames":"61/69","widthShift":4.09,"active":false,"after":0,"clicks":0}
+run 2|webkit|starts when not a repeat|mx-button, canceled: each keydown|{"held":0,"peak":0,"pressedFrames":"0/109","widthShift":0,"active":false,"after":0,"clicks":0}
+run 2|webkit|starts when not a repeat|mx-button in a group, canceled: each keydown|{"held":0,"peak":0.2215,"pressedFrames":"11/99","widthShift":1.06,"active":false,"after":0,"clicks":0}
+run 2|webkit|starts when not held|mx-button, canceled: each keydown|{"held":0,"peak":0.1345,"pressedFrames":"16/102","widthShift":0,"active":false,"after":0,"clicks":0}
+run 2|webkit|starts when not held|mx-button in a group, canceled: each keydown|{"held":0,"peak":1.096,"pressedFrames":"48/76","widthShift":5.25,"active":false,"after":0,"clicks":0}

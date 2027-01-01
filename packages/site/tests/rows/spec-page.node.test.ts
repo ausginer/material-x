@@ -30,6 +30,7 @@ import {
   attribute,
   COPY,
   copyManifest,
+  type CopyPage,
   type Element,
   findAll,
   hasClass,
@@ -913,11 +914,14 @@ describe('SP12: stamps and facts', () => {
 
   it("should stamp each component's page with its category, and no other page", async () => {
     const { components } = await readCopy(COPY);
-    const categoryOf = (address: string) => {
-      const component = components.find((each) => each.address === address);
+    // The _Components_ page can give a component another title than its page
+    // has, and the site takes that one.
+    const categoryOf = ({ address, title }: CopyPage) => {
+      const name =
+        components.find((each) => each.address === address)?.title ?? title;
 
-      return component
-        ? CATEGORIES.find(([, titles]) => titles.includes(component.title))?.[0]
+      return address.startsWith('components/')
+        ? CATEGORIES.find(([, titles]) => titles.includes(name))?.[0]
         : undefined;
     };
     const read = PAGES.map(({ address }) => {
@@ -928,13 +932,12 @@ describe('SP12: stamps and facts', () => {
       return [address, stamp && textOf(stamp).trim()];
     });
 
-    expect(read).toEqual(
-      PAGES.map(({ address }) => [address, categoryOf(address)]),
-    );
+    expect(read).toEqual(PAGES.map((page) => [page.address, categoryOf(page)]));
     // The copy has the first in _All other components_, and doesn't list the
-    // second.
+    // other two, of which one is a component (`repo:RD-262`).
     expect(read).toContainEqual(['components/app-bars', 'Navigation']);
-    expect(read).toContainEqual(['components/scroll-fields', undefined]);
+    expect(read).toContainEqual(['components/scroll-fields', 'Selection']);
+    expect(read).toContainEqual(['components/all-buttons', undefined]);
   });
 
   it('should show no store release in the stamps of a page without token tables', () => {
@@ -951,6 +954,10 @@ describe('SP12: stamps and facts', () => {
   // CS1 reads.
   it('should show the Material X fact on the components’ pages alone', async () => {
     const { components } = await readCopy(COPY);
+    const addresses = new Set([
+      ...components.map(({ address }) => address),
+      'components/scroll-fields',
+    ]);
 
     expect(
       PAGES.filter(({ address }) =>
@@ -958,7 +965,7 @@ describe('SP12: stamps and facts', () => {
       ).map(({ address }) => address),
     ).toEqual(
       PAGES.map(({ address }) => address).filter((address) =>
-        components.some((component) => component.address === address),
+        addresses.has(address),
       ),
     );
   });

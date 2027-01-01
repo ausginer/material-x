@@ -1,0 +1,21 @@
+P1 at d94d466f1
+firefox smooth to 0 {"began":16,"at":22.394871638371395,"low":0,"end":22,"value":41,"log":["input 41","change 41"],"changes":1}
+firefox instant to 0 {"began":14,"at":22.399679330679085,"low":0,"end":22,"value":41,"log":["input 41","change 41"],"changes":1}
+firefox separators {"browser":"en-US","page":"en","own de in en":"0,5","own en in de":"0.5","none in de":"0,5","none in de, across a shadow root":"0,5","own empty in de":"0.5","no lang anywhere":"0.5"}
+chromium smooth to 0 {"began":8,"at":22.28846153846154,"low":0,"end":22,"value":41,"log":["input 41","change 41"],"changes":1}
+chromium instant to 0 {"began":9,"at":22.28846153846154,"low":0,"end":22,"value":41,"log":["input 41","change 41"],"changes":1}
+chromium separators {"browser":"en-US","page":"en","own de in en":"0,5","own en in de":"0.5","none in de":"0,5","none in de, across a shadow root":"0,5","own empty in de":"0.5","no lang anywhere":"0.5"}
+webkit smooth to 0 {"began":6,"at":22.03846153846154,"low":0,"end":22,"value":41,"log":["input 41","change 41"],"changes":1}
+webkit instant to 0 {"began":19,"at":22,"low":0,"end":22,"value":41,"log":["input 41","change 41"],"changes":1}
+webkit separators {"browser":"en-US","page":"en","own de in en":"0,5","own en in de":"0.5","none in de":"0,5","none in de, across a shadow root":"0,5","own empty in de":"0.5","no lang anywhere":"0.5"}
+
+P1 with a correction tried in a copy
+firefox smooth to 0 {"began":217,"at":22.389744685246395,"low":0,"end":0,"value":30,"log":["input 30.5","input 30","change 30"],"changes":1}
+firefox instant to 0 {"began":239,"at":22.390704815204327,"low":0,"end":0,"value":30,"log":["input 41","input 30","change 30"],"changes":1}
+firefox separators {"browser":"en-US","page":"en","own de in en":"0,5","own en in de":"0.5","none in de":"0,5","none in de, across a shadow root":"0,5","own empty in de":"0.5","no lang anywhere":"0.5"}
+chromium smooth to 0 {"began":233,"at":22.28846153846154,"low":0,"end":0,"value":30,"log":["input 30.5","input 30","change 30"],"changes":1}
+chromium instant to 0 {"began":233,"at":22.28846153846154,"low":0,"end":0,"value":30,"log":["input 41","input 30","change 30"],"changes":1}
+chromium separators {"browser":"en-US","page":"en","own de in en":"0,5","own en in de":"0.5","none in de":"0,5","none in de, across a shadow root":"0,5","own empty in de":"0.5","no lang anywhere":"0.5"}
+webkit smooth to 0 {"began":193,"at":22.134615384615383,"low":0,"end":0,"value":30,"log":["input 30.5","input 30","change 30"],"changes":1}
+webkit instant to 0 {"began":193,"at":22.115384615384617,"low":0,"end":0,"value":30,"log":["input 41","input 30","change 30"],"changes":1}
+webkit separators {"browser":"en-US","page":"en","own de in en":"0,5","own en in de":"0.5","none in de":"0,5","none in de, across a shadow root":"0,5","own empty in de":"0.5","no lang anywhere":"0.5"}

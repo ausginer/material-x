@@ -1,0 +1,319 @@
+# The recheck of #1335 at c050ae01e, read on 2026-12-31 with probes/recheck.rows.config.mts.txt and the build of the
+# site that was in slot e, whose sources are those of the head. OTHER TAB is the two rows with another tab. Each
+# heading has the label, the engine, the cases, a command that the run was started with, the machine's `anon` in MB
+# and its load average at the start. "base" is picker.node.test.ts at 530e24e10. The number before a line says how
+# often it was printed. "file" is the whole file with nothing late, "nine" the rows that the implementer names and
+# the other three rows of the outline. "onecore" ran on one processor core, and "busycore" on one core that three endless loops kept
+# busy too. The failures of "base-picker" are all at line 1897, the poll of the colors after the press on Coral.
+
+## picker [chromium; picker;] anon 9592 load 34.76
+exit 0
+      1       Tests  2 passed | 89 skipped (91)
+      1  ✓ |rows| picker:1943 > OTHER TAB, a stored theme 5702ms
+      1  ✓ |rows| picker:1943 > OTHER TAB, no stored theme 4778ms
+      2 case picker: 1500 ms late, schemes.json
+
+## base-picker [chromium; base,picker;] anon 9764 load 32.60
+exit 1
+      1       Tests  2 failed | 89 skipped (91)
+      1  × |rows| picker:1909 > OTHER TAB, a stored theme 4627ms
+      1  × |rows| picker:1909 > OTHER TAB, no stored theme 4806ms
+      2 AssertionError: expected { Object (primary, surface-tint, ...) } to deeply equal { Object (primary, surface-tint, ...) }
+      2 Caused by: Error: Matcher did not succeed in time.
+      1 case base: the rows of <scratch>/base.ts
+      2 case picker: 1500 ms late, schemes.json
+
+## picker [firefox; picker;] anon 10094 load 33.94
+exit 0
+      1       Tests  2 passed | 89 skipped (91)
+      1  ✓ |rows/firefox| picker:1943 > OTHER TAB, a stored theme 9922ms
+      1  ✓ |rows/firefox| picker:1943 > OTHER TAB, no stored theme 5263ms
+      2 case picker: 1500 ms late, schemes.json
+
+## base-picker [firefox; base,picker;] anon 8638 load 28.08
+exit 1
+      1       Tests  2 failed | 89 skipped (91)
+      1  × |rows/firefox| picker:1909 > OTHER TAB, a stored theme 6816ms
+      1  × |rows/firefox| picker:1909 > OTHER TAB, no stored theme 4015ms
+      2 AssertionError: expected { Object (primary, surface-tint, ...) } to deeply equal { Object (primary, surface-tint, ...) }
+      2 Caused by: Error: Matcher did not succeed in time.
+      1 case base: the rows of <scratch>/base.ts
+      2 case picker: 1500 ms late, schemes.json
+
+## picker [webkit; picker;] anon 7988 load 24.61
+exit 0
+      1       Tests  2 passed | 85 skipped (87)
+      1  ✓ |rows/webkit| picker:1943 > OTHER TAB, a stored theme 4417ms
+      1  ✓ |rows/webkit| picker:1943 > OTHER TAB, no stored theme 4320ms
+      2 case picker: 1500 ms late, schemes.json
+
+## base-picker [webkit; base,picker;] anon 7868 load 22.95
+exit 1
+      1       Tests  2 failed | 85 skipped (87)
+      1  × |rows/webkit| picker:1909 > OTHER TAB, a stored theme 3636ms
+      1  × |rows/webkit| picker:1909 > OTHER TAB, no stored theme 3657ms
+      2 AssertionError: expected { Object (primary, surface-tint, ...) } to deeply equal { Object (primary, surface-tint, ...) }
+      2 Caused by: Error: Matcher did not succeed in time.
+      1 case base: the rows of <scratch>/base.ts
+      2 case picker: 1500 ms late, schemes.json
+
+## allpicker [chromium; allpicker;] anon 7991 load 20.42
+exit 0
+      1       Tests  2 passed | 89 skipped (91)
+      1  ✓ |rows| picker:1943 > OTHER TAB, a stored theme 7260ms
+      1  ✓ |rows| picker:1943 > OTHER TAB, no stored theme 7008ms
+      2 case allpicker: 5000 ms late, _astro/picker.DLQNX458.js
+      2 case allpicker: 5000 ms late, schemes.json
+
+## allpicker [firefox; allpicker;] anon 8150 load 16.09
+exit 0
+      1       Tests  2 passed | 89 skipped (91)
+      1  ✓ |rows/firefox| picker:1943 > OTHER TAB, a stored theme 10227ms
+      1  ✓ |rows/firefox| picker:1943 > OTHER TAB, no stored theme 7970ms
+      2 case allpicker: 5000 ms late, _astro/picker.DLQNX458.js
+      2 case allpicker: 5000 ms late, schemes.json
+
+## allpicker [webkit; allpicker;] anon 7887 load 12.39
+exit 0
+      1       Tests  2 passed | 85 skipped (87)
+      1  ✓ |rows/webkit| picker:1943 > OTHER TAB, a stored theme 7664ms
+      1  ✓ |rows/webkit| picker:1943 > OTHER TAB, no stored theme 7423ms
+      2 case allpicker: 5000 ms late, _astro/picker.DLQNX458.js
+      2 case allpicker: 5000 ms late, schemes.json
+
+## file [firefox; ;] anon 6970 load 11.12
+exit 0
+      1       Tests  90 passed | 1 skipped (91)
+      1  ✓ |rows/firefox| picker:1943 > OTHER TAB, a stored theme 2894ms
+      1  ✓ |rows/firefox| picker:1943 > OTHER TAB, no stored theme 2791ms
+
+## file [webkit; ;] anon 9153 load 31.91
+exit 0
+      1       Tests  76 passed | 11 skipped (87)
+      1  ✓ |rows/webkit| picker:1943 > OTHER TAB, a stored theme 2984ms
+      1  ✓ |rows/webkit| picker:1943 > OTHER TAB, no stored theme 2668ms
+
+## file [chromium; ;] anon 7020 load 38.92
+exit 0
+      1       Tests  91 passed (91)
+      1  ✓ |rows| picker:1943 > OTHER TAB, a stored theme 2056ms
+      1  ✓ |rows| picker:1943 > OTHER TAB, no stored theme 2022ms
+
+## blue [chromium; blue;] anon 6532 load 12.24
+exit 1
+      1       Tests  2 failed | 1 passed | 88 skipped (91)
+      1  × |rows| picker:1943 > OTHER TAB, a stored theme 30004ms
+      1  × |rows| picker:1943 > OTHER TAB, no stored theme 30003ms
+      1 Error: Test timed out in 30000ms.
+      1 case blue: the rows are changed
+
+## onecore1 [webkit; ;  taskset -c 0] anon 7751 load 7.54
+exit 0
+      1       Tests  1 passed | 86 skipped (87)
+      1  ✓ |rows/webkit| picker:1943 > OTHER TAB, a stored theme 3284ms
+
+## onecore2 [webkit; ;  taskset -c 0] anon 7721 load 7.89
+exit 0
+      1       Tests  1 passed | 86 skipped (87)
+      1  ✓ |rows/webkit| picker:1943 > OTHER TAB, a stored theme 2684ms
+
+## onecore3 [webkit; ;  taskset -c 0] anon 7733 load 7.66
+exit 0
+      1       Tests  1 passed | 86 skipped (87)
+      1  ✓ |rows/webkit| picker:1943 > OTHER TAB, a stored theme 2926ms
+
+## onecore4 [webkit; ;  taskset -c 0] anon 7856 load 7.45
+exit 0
+      1       Tests  1 passed | 86 skipped (87)
+      1  ✓ |rows/webkit| picker:1943 > OTHER TAB, a stored theme 3213ms
+
+## onecore5 [webkit; ;  taskset -c 0] anon 7734 load 7.81
+exit 0
+      1       Tests  1 passed | 86 skipped (87)
+      1  ✓ |rows/webkit| picker:1943 > OTHER TAB, a stored theme 2907ms
+
+## onecore6 [webkit; ;  taskset -c 0] anon 7650 load 8.07
+exit 0
+      1       Tests  1 passed | 86 skipped (87)
+      1  ✓ |rows/webkit| picker:1943 > OTHER TAB, a stored theme 2743ms
+
+## onecore7 [webkit; ;  taskset -c 0] anon 7618 load 7.82
+exit 0
+      1       Tests  1 passed | 86 skipped (87)
+      1  ✓ |rows/webkit| picker:1943 > OTHER TAB, a stored theme 3018ms
+
+## onecore8 [webkit; ;  taskset -c 0] anon 7738 load 8.16
+exit 0
+      1       Tests  1 passed | 86 skipped (87)
+      1  ✓ |rows/webkit| picker:1943 > OTHER TAB, a stored theme 3117ms
+
+## onecore9 [webkit; ;  taskset -c 0] anon 7507 load 8.06
+exit 0
+      1       Tests  1 passed | 86 skipped (87)
+      1  ✓ |rows/webkit| picker:1943 > OTHER TAB, a stored theme 3530ms
+
+## onecore10 [webkit; ;  taskset -c 0] anon 7721 load 8.70
+exit 0
+      1       Tests  1 passed | 86 skipped (87)
+      1  ✓ |rows/webkit| picker:1943 > OTHER TAB, a stored theme 3476ms
+
+## onecore11 [webkit; ;  taskset -c 0] anon 7673 load 9.77
+exit 0
+      1       Tests  1 passed | 86 skipped (87)
+      1  ✓ |rows/webkit| picker:1943 > OTHER TAB, a stored theme 3343ms
+
+## onecore12 [webkit; ;  taskset -c 0] anon 7714 load 9.70
+exit 0
+      1       Tests  1 passed | 86 skipped (87)
+      1  ✓ |rows/webkit| picker:1943 > OTHER TAB, a stored theme 3303ms
+
+## nine [chromium; picker;] anon 6461 load 7.63
+exit 1
+      1       Tests  8 failed | 6 passed | 77 skipped (91)
+      1  × |rows| picker:1395 > PK12: Home's bar > should show a change in the bar in the popover and in the page's colors 1556ms
+      1  × |rows| picker:1670 > PK12: Home's bar > should take a seed pressed before its elements upgrade as a pick, and mark no other from the press on 1387ms
+      1  × |rows| picker:1791 > PK12: Home's bar > should mark the page's seed alone after a reload when another seed was picked elsewhere, and pick the earlier one with one press 1525ms
+      1  × |rows| picker:1791 > PK12: Home's bar > should mark the page's seed alone after a reload when the starting seed was picked elsewhere, and pick the earlier one with one press 1663ms
+      1  × |rows| picker:1791 > PK12: Home's bar > should mark the page's seed alone after a step back when another seed was picked elsewhere, and pick the earlier one with one press 1456ms
+      1  × |rows| picker:1791 > PK12: Home's bar > should mark the page's seed alone after a step back when the starting seed was picked elsewhere, and pick the earlier one with one press 1404ms
+      1  × |rows| picker:2011 > HM9: the recolor bar loads nothing before its first pick > should request neither the picker's script nor the schemes on load and on a press on Dark, and then both on the first pick, of a seed 2671ms
+      1  × |rows| picker:2011 > HM9: the recolor bar loads nothing before its first pick > should request neither the picker's script nor the schemes on load and on a press on Dark, and then both on the first pick, of a variant 2543ms
+      2 AssertionError: expected null to be '{"version":"2c2a76a6d0ae","seed":"blu…' // Object.is equality
+      3 AssertionError: expected { Object (primary, surface-tint, ...) } to deeply equal { Object (primary, surface-tint, ...) }
+      1 AssertionError: expected { Object (primary, surface-tint, ...) } to deeply equal { primary: 'rgb(138, 220, 0)', …(48) }
+      6 Caused by: Error: Matcher did not succeed in time.
+     12 case picker: 1500 ms late, schemes.json
+
+## nine [firefox; picker;] anon 10855 load 43.99
+exit 1
+      1       Tests  8 failed | 6 passed | 77 skipped (91)
+      1  × |rows/firefox| picker:1395 > PK12: Home's bar > should show a change in the bar in the popover and in the page's colors 3987ms
+      1  × |rows/firefox| picker:1670 > PK12: Home's bar > should take a seed pressed before its elements upgrade as a pick, and mark no other from the press on 4833ms
+      1  × |rows/firefox| picker:1791 > PK12: Home's bar > should mark the page's seed alone after a reload when another seed was picked elsewhere, and pick the earlier one with one press 3634ms
+      1  × |rows/firefox| picker:1791 > PK12: Home's bar > should mark the page's seed alone after a reload when the starting seed was picked elsewhere, and pick the earlier one with one press 3327ms
+      1  × |rows/firefox| picker:1791 > PK12: Home's bar > should mark the page's seed alone after a step back when another seed was picked elsewhere, and pick the earlier one with one press 3292ms
+      1  × |rows/firefox| picker:1791 > PK12: Home's bar > should mark the page's seed alone after a step back when the starting seed was picked elsewhere, and pick the earlier one with one press 3666ms
+      1  × |rows/firefox| picker:2011 > HM9: the recolor bar loads nothing before its first pick > should request neither the picker's script nor the schemes on load and on a press on Dark, and then both on the first pick, of a seed 6821ms
+      1  × |rows/firefox| picker:2011 > HM9: the recolor bar loads nothing before its first pick > should request neither the picker's script nor the schemes on load and on a press on Dark, and then both on the first pick, of a variant 7327ms
+      1 AssertionError: expected null to be '{"version":"2c2a76a6d0ae","seed":"blu…' // Object.is equality
+      3 AssertionError: expected { Object (primary, surface-tint, ...) } to deeply equal { Object (primary, surface-tint, ...) }
+      1 AssertionError: expected { Object (primary, surface-tint, ...) } to deeply equal { primary: 'rgb(138, 220, 0)', …(48) }
+      5 Caused by: Error: Matcher did not succeed in time.
+     12 case picker: 1500 ms late, schemes.json
+
+## nine [webkit; picker;] anon 9892 load 38.96
+exit 1
+      1       Tests  8 failed | 6 passed | 73 skipped (87)
+      1  × |rows/webkit| picker:1395 > PK12: Home's bar > should show a change in the bar in the popover and in the page's colors 3062ms
+      1  × |rows/webkit| picker:1670 > PK12: Home's bar > should take a seed pressed before its elements upgrade as a pick, and mark no other from the press on 2690ms
+      1  × |rows/webkit| picker:1791 > PK12: Home's bar > should mark the page's seed alone after a reload when another seed was picked elsewhere, and pick the earlier one with one press 3171ms
+      1  × |rows/webkit| picker:1791 > PK12: Home's bar > should mark the page's seed alone after a reload when the starting seed was picked elsewhere, and pick the earlier one with one press 2506ms
+      1  × |rows/webkit| picker:1791 > PK12: Home's bar > should mark the page's seed alone after a step back when another seed was picked elsewhere, and pick the earlier one with one press 2659ms
+      1  × |rows/webkit| picker:1791 > PK12: Home's bar > should mark the page's seed alone after a step back when the starting seed was picked elsewhere, and pick the earlier one with one press 3941ms
+      1  × |rows/webkit| picker:2011 > HM9: the recolor bar loads nothing before its first pick > should request neither the picker's script nor the schemes on load and on a press on Dark, and then both on the first pick, of a seed 3888ms
+      1  × |rows/webkit| picker:2011 > HM9: the recolor bar loads nothing before its first pick > should request neither the picker's script nor the schemes on load and on a press on Dark, and then both on the first pick, of a variant 4254ms
+      2 AssertionError: expected null to be '{"version":"2c2a76a6d0ae","seed":"blu…' // Object.is equality
+      3 AssertionError: expected { Object (primary, surface-tint, ...) } to deeply equal { Object (primary, surface-tint, ...) }
+      1 AssertionError: expected { Object (primary, surface-tint, ...) } to deeply equal { primary: 'rgb(138, 220, 0)', …(48) }
+      6 Caused by: Error: Matcher did not succeed in time.
+     12 case picker: 1500 ms late, schemes.json
+
+## busycore-head1 [webkit; ;  taskset -c 0] anon 8133 load 22.29
+exit 0
+      1       Tests  1 passed | 86 skipped (87)
+      1  ✓ |rows/webkit| picker:1943 > OTHER TAB, a stored theme 10876ms
+
+## busycore-base1 [webkit; base;  taskset -c 0] anon 8821 load 20.54
+exit 1
+      1       Tests  1 failed | 86 skipped (87)
+      1  × |rows/webkit| picker:1909 > OTHER TAB, a stored theme 10114ms
+      1 AssertionError: expected { Object (primary, surface-tint, ...) } to deeply equal { Object (primary, surface-tint, ...) }
+      1 Caused by: Error: Matcher did not succeed in time.
+      1 case base: the rows of <scratch>/base.ts
+
+## busycore-head2 [webkit; ;  taskset -c 0] anon 7559 load 20.77
+exit 0
+      1       Tests  1 passed | 86 skipped (87)
+      1  ✓ |rows/webkit| picker:1943 > OTHER TAB, a stored theme 11334ms
+
+## busycore-base2 [webkit; base;  taskset -c 0] anon 8615 load 23.38
+exit 1
+      1       Tests  1 failed | 86 skipped (87)
+      1  × |rows/webkit| picker:1909 > OTHER TAB, a stored theme 11372ms
+      1 AssertionError: expected { Object (primary, surface-tint, ...) } to deeply equal { Object (primary, surface-tint, ...) }
+      1 Caused by: Error: Matcher did not succeed in time.
+      1 case base: the rows of <scratch>/base.ts
+
+## busycore-head3 [webkit; ;  taskset -c 0] anon 9061 load 22.45
+exit 0
+      1       Tests  1 passed | 86 skipped (87)
+      1  ✓ |rows/webkit| picker:1943 > OTHER TAB, a stored theme 9899ms
+
+## busycore-base3 [webkit; base;  taskset -c 0] anon 8213 load 20.67
+exit 1
+      1       Tests  1 failed | 86 skipped (87)
+      1  × |rows/webkit| picker:1909 > OTHER TAB, a stored theme 11223ms
+      1 AssertionError: expected { Object (primary, surface-tint, ...) } to deeply equal { Object (primary, surface-tint, ...) }
+      1 Caused by: Error: Matcher did not succeed in time.
+      1 case base: the rows of <scratch>/base.ts
+
+## busycore-head4 [webkit; ;  taskset -c 0] anon 8121 load 21.22
+exit 0
+      1       Tests  1 passed | 86 skipped (87)
+      1  ✓ |rows/webkit| picker:1943 > OTHER TAB, a stored theme 10097ms
+
+## busycore-base4 [webkit; base;  taskset -c 0] anon 8565 load 20.64
+exit 1
+      1       Tests  1 failed | 86 skipped (87)
+      1  × |rows/webkit| picker:1909 > OTHER TAB, a stored theme 11038ms
+      1 AssertionError: expected { Object (primary, surface-tint, ...) } to deeply equal { Object (primary, surface-tint, ...) }
+      1 Caused by: Error: Matcher did not succeed in time.
+      1 case base: the rows of <scratch>/base.ts
+
+## busycore-head5 [webkit; ;  taskset -c 0] anon 8665 load 19.44
+exit 0
+      1       Tests  1 passed | 86 skipped (87)
+      1  ✓ |rows/webkit| picker:1943 > OTHER TAB, a stored theme 11052ms
+
+## busycore-base5 [webkit; base;  taskset -c 0] anon 7926 load 18.96
+exit 1
+      1       Tests  1 failed | 86 skipped (87)
+      1  × |rows/webkit| picker:1909 > OTHER TAB, a stored theme 10287ms
+      1 AssertionError: expected { Object (primary, surface-tint, ...) } to deeply equal { Object (primary, surface-tint, ...) }
+      1 Caused by: Error: Matcher did not succeed in time.
+      1 case base: the rows of <scratch>/base.ts
+
+## busycore-head6 [webkit; ;  taskset -c 0] anon 7915 load 19.60
+exit 0
+      1       Tests  1 passed | 86 skipped (87)
+      1  ✓ |rows/webkit| picker:1943 > OTHER TAB, a stored theme 10736ms
+
+## busycore-base6 [webkit; base;  taskset -c 0] anon 7797 load 21.05
+exit 0
+      1       Tests  1 passed | 86 skipped (87)
+      1  ✓ |rows/webkit| picker:1909 > OTHER TAB, a stored theme 9842ms
+      1 case base: the rows of <scratch>/base.ts
+
+## busycore-head7 [webkit; ;  taskset -c 0] anon 8235 load 22.51
+exit 0
+      1       Tests  1 passed | 86 skipped (87)
+      1  ✓ |rows/webkit| picker:1943 > OTHER TAB, a stored theme 10933ms
+
+## busycore-base7 [webkit; base;  taskset -c 0] anon 8997 load 23.31
+exit 1
+      1       Tests  1 failed | 86 skipped (87)
+      1  × |rows/webkit| picker:1909 > OTHER TAB, a stored theme 11442ms
+      1 AssertionError: expected { Object (primary, surface-tint, ...) } to deeply equal { Object (primary, surface-tint, ...) }
+      1 Caused by: Error: Matcher did not succeed in time.
+      1 case base: the rows of <scratch>/base.ts
+
+## busycore-head8 [webkit; ;  taskset -c 0] anon 9368 load 21.86
+exit 0
+      1       Tests  1 passed | 86 skipped (87)
+      1  ✓ |rows/webkit| picker:1943 > OTHER TAB, a stored theme 10546ms
+
+## busycore-base8 [webkit; base;  taskset -c 0] anon 8510 load 24.89
+exit 0
+      1       Tests  1 passed | 86 skipped (87)
+      1  ✓ |rows/webkit| picker:1909 > OTHER TAB, a stored theme 9639ms
+      1 case base: the rows of <scratch>/base.ts

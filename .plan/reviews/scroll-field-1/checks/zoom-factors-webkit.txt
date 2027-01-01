@@ -1,0 +1,14 @@
+# webkit 27.2, a list from 0 to 10000 at 5000, CSS zoom 0.50 to 3.00 in steps of 0.01
+off by more than 1.5px: 12 of 251; no number seen: 12
+zoom 0.51 | offsetHeight 53 | height by its box 51.991 | off -2549.0px | numbers seen 0
+zoom 0.53 | offsetHeight 53 | height by its box 51.975 | off -2649.0px | numbers seen 0
+zoom 0.55 | offsetHeight 53 | height by its box 51.989 | off -2750.0px | numbers seen 0
+zoom 0.57 | offsetHeight 53 | height by its box 51.974 | off -2849.0px | numbers seen 0
+zoom 0.59 | offsetHeight 53 | height by its box 51.986 | off -2949.0px | numbers seen 0
+zoom 0.68 | offsetHeight 51 | height by its box 51.999 | off 3400.0px | numbers seen 0
+zoom 0.7 | offsetHeight 51 | height by its box 51.987 | off 3501.0px | numbers seen 0
+zoom 0.72 | offsetHeight 51 | height by its box 51.997 | off 3600.0px | numbers seen 0
+zoom 0.74 | offsetHeight 51 | height by its box 51.985 | off 3700.0px | numbers seen 0
+zoom 0.76 | offsetHeight 53 | height by its box 51.994 | off -3799.0px | numbers seen 0
+zoom 0.78 | offsetHeight 53 | height by its box 51.983 | off -3899.0px | numbers seen 0
+zoom 0.8 | offsetHeight 53 | height by its box 51.992 | off -4000.0px | numbers seen 0

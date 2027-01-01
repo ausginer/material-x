@@ -91,3 +91,8 @@ commands.requestGC = async () => {
   requireTag('requestGC');
   await playwright.requestGC();
 };
+
+commands.wheel = async (...step) => {
+  requireTag('wheel');
+  await playwright.wheel(...step);
+};

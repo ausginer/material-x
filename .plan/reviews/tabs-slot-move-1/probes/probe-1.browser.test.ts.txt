@@ -1,0 +1,231 @@
+/* Reads, and each test passes: each line READ|case|value is compared between commits and engines. */
+import { it } from 'vitest';
+import { nextFrame, nextPaint, slotChanged } from '../browser.ts';
+import { barOf, createTab, cutOf, indicatorDrawn, indicatorOf, implOf, type TabsKind } from './tabs.fixtures.ts';
+
+const animationsOf = (item: HTMLElement) =>
+  item.shadowRoot!.getAnimations().filter(({ effect }) => (effect as KeyframeEffect).target === indicatorOf(item));
+const on = (item: HTMLElement, value = true) => item.toggleAttribute('selected', value);
+
+/** none, or whether the motion starts at the drawn tab's indicator. */
+const motion = (item: HTMLElement, from?: HTMLElement) => {
+  const [animation] = animationsOf(item);
+  if (!animation) return 'none';
+  animation.pause();
+  animation.currentTime = 0;
+  const { left } = indicatorOf(item).getBoundingClientRect();
+  const place = from?.getBoundingClientRect().left;
+  animation.cancel();
+  const rest = indicatorOf(item).getBoundingClientRect().left;
+  return 'motion, start-rest=' + Math.round(left - rest) + (place === undefined ? '' : ', start-former=' + Math.round(left - place));
+};
+
+type Setup = Readonly<{ shadow: string; items: ReadonlyArray<readonly [string, string, boolean?]>; mode?: ShadowRootMode }>;
+const build = async (kind: TabsKind, { shadow, items, mode = 'open' }: Setup) => {
+  const wrapper = document.createElement('div');
+  const root = wrapper.attachShadow({ mode });
+  root.innerHTML = shadow.replaceAll('BAR', 'mx-' + kind);
+  document.body.append(wrapper);
+  const tabs = items.map(([label, slot, selected]) => {
+    const tab = createTab(kind, label);
+    if (slot) tab.slot = slot;
+    if (selected) on(tab);
+    return tab;
+  });
+  wrapper.append(...tabs);
+  await Promise.all(tabs.filter((tab) => tab.hasAttribute('selected')).map((tab) => indicatorDrawn(tab)));
+  await nextFrame();
+  return { wrapper, root, tabs, bars: [...root.querySelectorAll<HTMLElement>('mx-' + kind)] };
+};
+const W = 'style="inline-size: 800px"';
+const TWO = '<BAR ' + W + '><slot></slot></BAR><BAR ' + W + '><slot name="other"></slot></BAR>';
+const SC = 'layout="scrollable" style="inline-size: 400px"';
+const TWO_SC = '<BAR ' + SC + '><slot></slot></BAR><BAR ' + SC + '><slot name="other"></slot></BAR>';
+const A: Setup['items'] = [['Alfa', '', true], ['Bravo', ''], ['Charlie', ''], ['Delta', '']];
+const B: Setup['items'] = [['Papa', 'other', true], ['Quebec', 'other'], ['Romeo', 'other']];
+const many = (name: string, slot: string, count: number): Setup['items'] =>
+  Array.from({ length: count }, (_, index) => [name + ' ' + index, slot, index === 0] as const);
+
+for (const kind of ['tabs', 'link-tabs'] as const) {
+  const read = (name: string, run: () => Promise<unknown>) =>
+    it(kind + ' ' + name, async ({ task }) => {
+      let value: unknown;
+      try { value = await run(); } catch (error) { value = 'THROWS ' + String(error); }
+      document.body.replaceChildren();
+      (task.meta as { read?: string }).read = 'READ|' + kind + '|' + name + '|' + JSON.stringify(value);
+    });
+
+  for (const mode of ['open', 'closed'] as const) {
+    read('01 slot then select, moved tab after the others, ' + mode, async () => {
+      const { tabs } = await build(kind, { shadow: TWO, items: [...B, ...A], mode });
+      on(tabs[3]!, false); on(tabs[0]!, false); tabs[5]!.slot = 'other'; on(tabs[5]!);
+      return motion(tabs[5]!, indicatorOf(tabs[0]!));
+    });
+    read('02 slot then select, moved tab before the others, ' + mode, async () => {
+      const { tabs } = await build(kind, { shadow: TWO, items: [...A, ...B], mode });
+      on(tabs[0]!, false); on(tabs[4]!, false); tabs[2]!.slot = 'other'; on(tabs[2]!);
+      return motion(tabs[2]!, indicatorOf(tabs[4]!));
+    });
+  }
+  read('03 two tabs move, the second is selected', async () => {
+    const { tabs } = await build(kind, { shadow: TWO, items: [...A, ...B] });
+    on(tabs[0]!, false); on(tabs[4]!, false); tabs[1]!.slot = 'other'; tabs[2]!.slot = 'other'; on(tabs[2]!);
+    return motion(tabs[2]!, indicatorOf(tabs[4]!));
+  });
+  read('04 moves there and back, then is selected', async () => {
+    const { tabs } = await build(kind, { shadow: TWO, items: [...A, ...B] });
+    on(tabs[0]!, false); tabs[2]!.slot = 'other'; tabs[2]!.slot = ''; on(tabs[2]!);
+    return motion(tabs[2]!, indicatorOf(tabs[0]!));
+  });
+  read('05 the drawn tab moves there and back, another is selected', async () => {
+    const { tabs } = await build(kind, { shadow: TWO, items: [...A, ...B] });
+    tabs[0]!.slot = 'other'; tabs[0]!.slot = ''; on(tabs[0]!, false); on(tabs[2]!);
+    return motion(tabs[2]!, indicatorOf(tabs[0]!));
+  });
+  read('06 the drawn tab moves away, another is selected', async () => {
+    const { tabs } = await build(kind, { shadow: TWO, items: [...A, ...B] });
+    on(tabs[0]!, false); tabs[0]!.slot = 'other'; on(tabs[2]!);
+    return motion(tabs[2]!, indicatorOf(tabs[0]!));
+  });
+  read('07 select then slot, second has a drawn tab', async () => {
+    const { tabs } = await build(kind, { shadow: TWO, items: [...A, ...B] });
+    on(tabs[0]!, false); on(tabs[4]!, false); on(tabs[2]!); tabs[2]!.slot = 'other';
+    await slotChanged();
+    return motion(tabs[2]!);
+  });
+  read('08 select, some frames, then slot', async () => {
+    const { tabs } = await build(kind, { shadow: TWO, items: [...A, ...B] });
+    on(tabs[0]!, false); on(tabs[2]!);
+    await nextFrame(); await nextFrame();
+    tabs[2]!.slot = 'other';
+    await slotChanged();
+    return motion(tabs[2]!);
+  });
+  const ONE = '<BAR ' + W + '><slot name="start"></slot><slot></slot></BAR>';
+  read('09 one bar with two slots: slot then select', async () => {
+    const { tabs } = await build(kind, { shadow: ONE, items: A });
+    on(tabs[0]!, false); tabs[2]!.slot = 'start'; on(tabs[2]!);
+    return motion(tabs[2]!, indicatorOf(tabs[0]!));
+  });
+  read('10 one bar with two slots: select then slot', async () => {
+    const { tabs } = await build(kind, { shadow: ONE, items: A });
+    on(tabs[0]!, false); on(tabs[2]!); tabs[2]!.slot = 'start';
+    await slotChanged();
+    return motion(tabs[2]!, indicatorOf(tabs[0]!));
+  });
+  read('11 the same slot value again', async () => {
+    const { tabs } = await build(kind, { shadow: TWO, items: [...A, ...B] });
+    on(tabs[0]!, false); on(tabs[2]!); tabs[2]!.slot = ''; tabs[2]!.slot = '';
+    return motion(tabs[2]!, indicatorOf(tabs[0]!));
+  });
+  // The tab's own slot never changes: the forwarded slots are renamed, or put in another slot.
+  const NAMES = (attrs: string) => '<BAR ' + attrs + '><slot></slot><slot name="x"></slot></BAR><BAR ' + attrs + '><slot name="other"></slot><slot name="y"></slot></BAR>';
+  const rename = (root: ShadowRoot) => {
+    root.querySelector<HTMLSlotElement>('slot[name="x"]')!.name = 'z';
+    root.querySelector<HTMLSlotElement>('slot[name="y"]')!.name = 'x';
+  };
+  read('12 forwarded slot renamed, then select', async () => {
+    const { tabs, root } = await build(kind, { shadow: NAMES(W), items: [...A, ['Xray', 'x'], ...B] });
+    on(tabs[0]!, false); on(tabs[5]!, false); rename(root); on(tabs[4]!);
+    const now = motion(tabs[4]!, indicatorOf(tabs[5]!));
+    await slotChanged();
+    return [now, motion(tabs[4]!, indicatorOf(tabs[5]!))];
+  });
+  read('13 select, then forwarded slot renamed', async () => {
+    const { tabs, root } = await build(kind, { shadow: NAMES(W), items: [...A, ['Xray', 'x'], ...B] });
+    on(tabs[0]!, false); on(tabs[5]!, false); on(tabs[4]!); rename(root);
+    await slotChanged();
+    return motion(tabs[4]!, indicatorOf(tabs[5]!));
+  });
+  read('14 scrollable, forwarded slot renamed, then select', async () => {
+    const { tabs, root, bars } = await build(kind, { shadow: NAMES(SC), items: [...many('Tab', '', 20), ['Xray', 'x'], ...many('Other', 'other', 10)] });
+    barOf(bars[0]!).scrollLeft = 60; await nextPaint();
+    on(tabs[0]!, false); on(tabs[21]!, false); rename(root); on(tabs[20]!);
+    await nextPaint(); await nextPaint();
+    return { first: barOf(bars[0]!).scrollLeft, second: barOf(bars[1]!).scrollLeft, cut: cutOf(bars[1]!, tabs[20]!) };
+  });
+  for (const own of [true, false]) {
+    read('15 a wrapper in a wrapper, ' + (own ? "the tab's own slot" : "the forwarded slot's slot") + ' moves it, then select', async () => {
+      const outer = document.createElement('div');
+      const outerRoot = outer.attachShadow({ mode: 'open' });
+      outerRoot.innerHTML = '<div id="inner"><slot></slot><slot name="x"></slot><slot name="other" slot="other"></slot></div>';
+      outerRoot.querySelector('#inner')!.attachShadow({ mode: 'open' }).innerHTML = TWO.replaceAll('BAR', 'mx-' + kind);
+      document.body.append(outer);
+      const tabs = [...A, ['Xray', 'x'] as const, ...B].map(([label, slot, selected]) => {
+        const tab = createTab(kind, label); if (slot) tab.slot = slot; if (selected) on(tab); return tab;
+      });
+      outer.append(...tabs);
+      await Promise.all([indicatorDrawn(tabs[0]!), indicatorDrawn(tabs[5]!)]); await nextFrame();
+      on(tabs[0]!, false); on(tabs[5]!, false);
+      if (own) tabs[4]!.slot = 'other'; else outerRoot.querySelector<HTMLElement>('slot[name="x"]')!.slot = 'other';
+      on(tabs[4]!);
+      return motion(tabs[4]!, indicatorOf(tabs[5]!));
+    });
+  }
+  for (const dir of ['ltr', 'rtl'] as const) {
+    for (const how of ['slot, select', 'append, select', 'select, slot', 'select, append'] as const) {
+      for (const order of ['before', 'after'] as const) {
+        read('16 scrollable ' + dir + ', ' + how + ', moved ' + order + ' the others', async () => {
+          const a = many('Tab', '', 20); const b = many('Other', 'other', 10);
+          const isAfter = order === 'after';
+          const { wrapper, tabs, bars } = await build(kind, { shadow: TWO_SC, items: isAfter ? [...b, ...a] : [...a, ...b] });
+          document.documentElement.dir = dir;
+          await nextPaint();
+          const first = tabs[isAfter ? 10 : 0]!; const second = tabs[isAfter ? 0 : 20]!; const item = tabs[isAfter ? 11 : 1]!;
+          // So that the moved tab is out of view in the second bar.
+          if (!isAfter) barOf(bars[1]!).scrollLeft = dir === 'rtl' ? -400 : 400;
+          barOf(bars[0]!).scrollLeft = dir === 'rtl' ? -60 : 60; await nextPaint();
+          const move = () => {
+            if (how.includes('slot')) { item.slot = 'other'; return; }
+            // The control: another element's tab moves by a connection.
+            item.remove(); item.slot = 'other'; if (isAfter) { second.parentElement!.append(item); } else { wrapper.prepend(item); }
+          };
+          on(first, false); on(second, false);
+          if (how.startsWith('select')) { on(item); move(); } else { move(); on(item); }
+          await nextPaint(); await nextPaint();
+          const value = { first: barOf(bars[0]!).scrollLeft, cut: cutOf(bars[1]!, item).map(Math.round) };
+          document.documentElement.dir = '';
+          return value;
+        });
+      }
+    }
+  }
+  for (const attributes of ['slot="other" selected', 'selected slot="other"']) {
+    read('17 markup with ' + attributes, async () => {
+      const wrapper = document.createElement('div');
+      wrapper.attachShadow({ mode: 'open' }).innerHTML = TWO_SC.replaceAll('BAR', 'mx-' + kind);
+      document.body.append(wrapper);
+      const tag = kind === 'tabs' ? 'mx-tab' : 'mx-link-tab';
+      wrapper.innerHTML = Array.from({ length: 20 }, (_, index) => '<' + tag + ' ' + (index === 15 ? attributes : 'slot="other"') + '>Tab ' + index + '</' + tag + '>').join('');
+      const item = wrapper.children[15] as HTMLElement;
+      const now = animationsOf(item).length;
+      await indicatorDrawn(item); await nextPaint();
+      return { now, later: animationsOf(item).length, cut: cutOf(wrapper.shadowRoot!.querySelectorAll<HTMLElement>('mx-' + kind)[1]!, item).map(Math.round) };
+    });
+  }
+  read('18 tab stops, panels and states after the task', async () => {
+    const panels = '<mx-tab-panel slot="panel">1</mx-tab-panel><mx-tab-panel slot="panel">2</mx-tab-panel><mx-tab-panel slot="panel">3</mx-tab-panel><mx-tab-panel slot="panel">4</mx-tab-panel>';
+    const { tabs, bars } = await build(kind, { shadow: TWO.replace('<slot></slot>', '<slot></slot>' + panels).replace('<slot name="other"></slot></BAR>', '<slot name="other"></slot>' + panels + '</BAR>').replace('<BAR', '<BAR variant="secondary"'), items: [...A, ...B] });
+    const state = () => ({
+      stops: tabs.map((tab) => implOf(tab).tabIndex).join(),
+      secondary: tabs.map((tab) => Number(tab.matches(':state(tabs-secondary)'))).join(),
+      shown: bars.map((bar) => [...bar.querySelectorAll<HTMLElement>('mx-tab-panel')].filter((panel) => panel.checkVisibility()).map((panel) => panel.textContent).join('+')),
+    });
+    on(tabs[0]!, false); on(tabs[4]!, false); tabs[2]!.slot = 'other'; on(tabs[2]!);
+    await slotChanged(); await nextFrame();
+    const moved = state();
+    on(tabs[2]!, false); tabs[2]!.slot = ''; on(tabs[1]!); on(tabs[4]!);
+    await slotChanged(); await nextFrame();
+    return [moved, state()];
+  });
+  read('19 the moved tab goes to no slot, then is selected, then returns', async () => {
+    const { tabs } = await build(kind, { shadow: TWO, items: [...A, ...B] });
+    on(tabs[0]!, false); tabs[2]!.slot = 'nowhere'; on(tabs[2]!);
+    const away = animationsOf(tabs[2]!).length;
+    tabs[2]!.slot = '';
+    await slotChanged(); await nextFrame(); await nextFrame();
+    const back = motion(tabs[2]!);
+    on(tabs[2]!, false); on(tabs[3]!);
+    return [away, back, motion(tabs[3]!, indicatorOf(tabs[2]!)), tabs.map((tab) => implOf(tab).tabIndex).join()];
+  });
+}

@@ -1,0 +1,80 @@
+diff --git a/packages/material-x/src/core/utils/useCloseOnItemClick.ts b/packages/material-x/src/core/utils/useCloseOnItemClick.ts
+index 22922cd87..b42d7b1e5 100644
+--- a/packages/material-x/src/core/utils/useCloseOnItemClick.ts
++++ b/packages/material-x/src/core/utils/useCloseOnItemClick.ts
+@@ -1,31 +1,42 @@
+-/**
+- * Closes `popover` when the `click` of one of its items reaches `host`, unless
+- * a listener canceled it (`repo:RD-147`). A `click` that a listener stopped
+- * before it reached the host closes nothing.
+- *
+- * @param host - The element that hears the items' events: the popover itself,
+- *   or the host of the shadow tree that holds it.
+- * @param getItems - Returns the popover's items.
+- */
+ export function useCloseOnItemClick(
+   host: HTMLElement,
+   popover: HTMLElement,
+   getItems: () => readonly HTMLElement[],
+ ): void {
++  const form = () => (globalThis as any).zz ?? 1;
++  const isItem = (event: Event) => {
++    const path = event.composedPath();
++    const slotIndex = path.findIndex((n) => n instanceof HTMLSlotElement && n.getRootNode() === host.shadowRoot);
++    const clicked = path.findLast((n, i) => i < slotIndex && !(n instanceof HTMLSlotElement)) as HTMLElement | undefined;
++    return clicked && /^mx-(fab-)?menu-item$/u.test(clicked.localName) ? clicked : undefined;
++  };
++  host.addEventListener('click', (event) => {
++    if (!form()) return;
++    const item = isItem(event);
++    if (item && !item.hasAttribute('disabled') && !item.hasAttribute('keep-open') && popover.matches(':popover-open')) popover.hidePopover();
++  }, { capture: true });
+   host.addEventListener('click', (event) => {
+     const items: readonly EventTarget[] = getItems();
+-
+-    if (!event.composedPath().some((node) => items.includes(node))) {
+-      return;
+-    }
+-
+-    // The component's listener runs before the page's on the host, and a
+-    // microtask would run after it, during a dispatch by the user agent, so the
+-    // decision is a task later.
++    if (form() || !event.composedPath().some((node) => items.includes(node))) return;
+     setTimeout(() => {
+-      if (!event.defaultPrevented && popover.matches(':popover-open')) {
+-        popover.hidePopover();
+-      }
++      if (!event.defaultPrevented && popover.matches(':popover-open')) popover.hidePopover();
+     });
+   });
++  if (host === popover) {
++    let opener: HTMLElement | null | undefined;
++    host.addEventListener('beforetoggle', ({ newState }) => {
++      if (newState === 'open') {
++        opener = undefined;
++        if (form() !== 2) {
++          let focused = document.activeElement;
++          while (focused?.shadowRoot?.activeElement) focused = focused.shadowRoot.activeElement;
++          opener = focused as HTMLElement | null;
++        }
++      }
++      else if (form() && host.matches(':focus-within')) opener?.focus({ preventScroll: true });
++    });
++    host.addEventListener('focusin', ({ relatedTarget }) => {
++      if (opener === undefined) opener = relatedTarget as HTMLElement | null;
++    });
++  }
+ }
+diff --git a/packages/material-x/src/fab-menu/hooks/useItemClickFocus.ts b/packages/material-x/src/fab-menu/hooks/useItemClickFocus.ts
+index 21c0a1208..0b257a2c3 100644
+--- a/packages/material-x/src/fab-menu/hooks/useItemClickFocus.ts
++++ b/packages/material-x/src/fab-menu/hooks/useItemClickFocus.ts
+@@ -38,7 +38,7 @@ export function useItemClickFocus(
+       const items = getItems();
+       const clicked = items.find((item) => event.composedPath().includes(item));
+ 
+-      if (!clicked || !list.matches(':focus-within')) {
++      if (((globalThis as any).zz ?? 1) || !clicked || !list.matches(':focus-within')) {
+         return;
+       }
+ 

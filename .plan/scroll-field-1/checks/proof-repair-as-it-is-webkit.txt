@@ -1,0 +1,60 @@
+# webkit 27.2, as-it-is
+## proof-1, the drawing
+zoom before the field, 61 factors | 0 to 10000 at 5000 | wrong at 0.55, 0.7, 0.8, 0.51, 0.53, 0.55, 0.57, 0.59, 0.68, 0.72, 0.74, 0.76, 0.78
+zoom from 1 to 9 factors, 5 times each | 0 to 10000 at 5000 | wrong at 0.8 (value 4906, off -3924, input 4906, change 4906); 0.8 (value 4906, off -3924, input 4906, change 4906); 0.8 (value 4906, off -3924, input 4906, change 4906); 0.8 (value 4906, off -3924, input 4906, change 4906); 0.8 (value 4906, off -3924, input 4906, change 4906)
+zoom from 1 to 0.7 in a transition | 0 to 10000 at 5000 | value 5098, off 3569, events input 4906, input 5000, input 5098, input 5000, input 5098, change 5098
+zoom from 1 to 1.1 in a transition | 0 to 10000 at 5000 | value 4904, off 1, events input 4904, change 4904
+zoom from 1 to 1.5 in a transition | 0 to 10000 at 5000 | value 5000, off 1, events none
+zoom before the field, 61 factors | 0 to 59 at 40, loop | wrong at 0.55, 0.7, 0.8, 0.51, 0.53, 0.55, 0.57, 0.59, 0.68, 0.72, 0.74, 0.76, 0.78
+zoom from 1 to 9 factors, 5 times each | 0 to 59 at 40, loop | wrong at 0.8 (value 31, off -8000, input 31, change 31); 0.8 (value 31, off -8000, input 31, change 31); 0.8 (value 31, off -8000, input 31, change 31); 0.8 (value 31, off -8000, input 31, change 31); 0.8 (value 31, off -8000, input 31, change 31)
+zoom from 1 to 0.7 in a transition | 0 to 59 at 40, loop | value 56, off 7001, events input 31, input 56, change 56
+zoom from 1 to 1.1 in a transition | 0 to 59 at 40, loop | value 28, off 0, events input 23, input 28, change 28
+zoom from 1 to 1.5 in a transition | 0 to 59 at 40, loop | value 40, off 0, events none
+## proof-1, a press on the next number
+press, neither | 1 runs | values 41 | not in the middle 0 | longest pause 17ms, over 100ms in 0 | back up to 0px | events input 41, change 41
+press, zoom:0.5 | 1 runs | values 40 | not in the middle 0 | longest pause 0ms, over 100ms in 0 | back up to 0px | events none
+press, zoom:0.8 | 1 runs | values 41 | not in the middle 1 (off -32) | longest pause 23ms, over 100ms in 0 | back up to 0px | events input 41, change 41
+press, zoom:2 | 1 runs | values 42 | not in the middle 0 | longest pause 33ms, over 100ms in 0 | back up to 0px | events input 42, change 42
+press, transform:scale(0.5);transform-origin:0 0 | 1 runs | values 40 | not in the middle 0 | longest pause 0ms, over 100ms in 0 | back up to 0px | events none
+press, transform:scale(2);transform-origin:0 0 | 1 runs | values 42 | not in the middle 0 | longest pause 40ms, over 100ms in 0 | back up to 0px | events input 42, change 42
+press, zoom:0.5;transform:scale(3);transform-origin:0 0 | 1 runs | values 41 | not in the middle 0 | longest pause 61ms, over 100ms in 0 | back up to 0px | events input 41, change 41
+## proof-1, a notch
+one notch, neither | 4 runs | values 43 x4 | not in the middle 0 | longest pause 54ms, over 100ms in 0 | back up to 0px | events input 41, input 42, input 43, change 43 x4
+one notch, zoom:0.5 | 4 runs | values 45 x4 | not in the middle 0 | longest pause 211ms, over 100ms in 4 | back up to 0px | events input 42, input 43, input 44, input 45, change 45 x3, input 41, input 42, input 43, input 44, input 45, change 45
+one notch, zoom:0.8 | 4 runs | values 43 x4 | not in the middle 4 (off -34 x4) | longest pause 65ms, over 100ms in 0 | back up to 0px | events input 41, input 42, input 43, change 43 x4
+one notch, zoom:1.5 | 4 runs | values 43 x4 | not in the middle 0 | longest pause 90ms, over 100ms in 0 | back up to 0px | events input 41, input 42, input 43, change 43 x4
+one notch, zoom:2 | 4 runs | values 43 x4 | not in the middle 0 | longest pause 233ms, over 100ms in 4 | back up to 0px | events input 41, input 43, change 43 x4
+one notch, transform:scale(0.5);transform-origin:0 0 | 4 runs | values 43 x4 | not in the middle 0 | longest pause 37ms, over 100ms in 0 | back up to 0px | events input 41, input 42, input 43, change 43 x4
+one notch, transform:scale(2);transform-origin:0 0 | 4 runs | values 43 x4 | not in the middle 0 | longest pause 77ms, over 100ms in 0 | back up to 0px | events input 41, input 42, input 43, change 43 x4
+a plain container, one notch, neither | 120px for a deltaY of 120 x2
+a plain container, one notch, zoom:0.5 | 240px for a deltaY of 120 x2
+a plain container, one notch, zoom:0.8 | 150px for a deltaY of 120 x2
+a plain container, one notch, zoom:1.5 | 80px for a deltaY of 120 x2
+a plain container, one notch, zoom:2 | 60px for a deltaY of 120 x2
+a plain container, one notch, transform:scale(0.5);transform-origin:0 0 | 120px for a deltaY of 120 x2
+a plain container, one notch, transform:scale(2);transform-origin:0 0 | 120px for a deltaY of 120 x2
+## proof-2
+prevented: one notch | 4 runs | values 43 x4 | not in the middle 0 | longest pause 46ms, over 100ms in 0 | back up to 0px | events input 43, change 43 x4
+prevented: one step of 3px by Playwright | 4 runs | values 41 x4 | not in the middle 0 | longest pause 55ms, over 100ms in 0 | back up to 0px | events input 41, change 41 x4
+prevented: the second of two notches, 100ms apart | 4 runs | values 46 x4 | not in the middle 0 | longest pause 246ms, over 100ms in 4 | back up to 0px | events input 41, input 42, input 43, input 46, change 46 x4
+prevented: a notch 60ms after ArrowDown | 4 runs | values 44 x4 | not in the middle 0 | longest pause 254ms, over 100ms in 4 | back up to 0px | events input 41, change 41, input 44, change 44 x4
+Shift: one notch 60ms after ArrowDown | 4 runs | values 44 x4 | not in the middle 0 | longest pause 93ms, over 100ms in 0 | back up to 0px | events input 41, change 41, input 42, input 43, input 44, change 44 x4
+Shift: one notch | 4 runs | values 43 x4 | not in the middle 0 | longest pause 29ms, over 100ms in 0 | back up to 0px | events input 41, input 42, input 43, change 43 x4
+   the page is at 480
+   the page is at 480
+   the page is at 480
+   the page is at 480
+the page scrolls by 8 notches, 60ms apart, and the field comes under the pointer | 4 runs | values 50 x4 | not in the middle 0 | longest pause 50ms, over 100ms in 0 | back up to 0px | events 11 ending change 50 x4
+## proof-3
+disabled: itself in the first input of 3 notches | 4 runs | values 45 x4 | not in the middle 0 | longest pause 61ms, over 100ms in 0 | back up to 0px | events 7 ending change 45 x4
+disabled: itself in the first input of ArrowDown | 4 runs | values 41 x4 | not in the middle 0 | longest pause 18ms, over 100ms in 0 | back up to 0px | events input 41, LOCK, change 41 x4
+disabled: its fieldset in the first input of 3 notches | 4 runs | values 45 x4 | not in the middle 0 | longest pause 22ms, over 100ms in 0 | back up to 0px | events 7 ending change 45 x4
+disabled: its fieldset in the first input of ArrowDown | 4 runs | values 41 x4 | not in the middle 0 | longest pause 18ms, over 100ms in 0 | back up to 0px | events input 41, LOCK, change 41 x4
+## What the field did before
+8 notches 40ms apart | 4 runs | values 59 x4 | not in the middle 0 | longest pause 42ms, over 100ms in 0 | back up to 0px | events 20 ending change 59 x3, 19 ending change 59
+20 notches 165ms apart | 4 runs | values 100 x4 | not in the middle 0 | longest pause 125ms, over 100ms in 1 | back up to 0px | events 61 ending change 100 x4
+two notches 250ms apart | 4 runs | values 46 x4 | not in the middle 0 | longest pause 149ms, over 100ms in 4 | back up to 0px | events 7 ending change 46 x4
+two notches 440ms apart | 4 runs | values 46 x4 | not in the middle 0 | longest pause 323ms, over 100ms in 4 | back up to 0px | events 8 ending change 46 x4
+a notch down, and one up after 100ms | 4 runs | values 40 x4 | not in the middle 0 | longest pause 34ms, over 100ms in 0 | back up to 28px | events 7 ending change 40 x4
+12 steps of 10px by Playwright, 60ms apart | 4 runs | values 42 x4 | not in the middle 0 | longest pause 210ms, over 100ms in 4 | back up to 15px | events input 41, input 42, change 42 x4
+one step of 3px by Playwright | 4 runs | values 41 x4 | not in the middle 0 | longest pause 213ms, over 100ms in 4 | back up to 0px | events input 41, change 41 x4

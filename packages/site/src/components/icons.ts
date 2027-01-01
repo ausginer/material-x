@@ -30,6 +30,7 @@ export const COMPONENT_ICONS: Readonly<Record<string, string>> = {
   'components/lists': 'list',
   'components/menus': 'menu',
   'components/radio-button': 'radio_button_checked',
+  'components/scroll-fields': 'unfold_more',
   'components/search': 'search',
   'components/sliders': 'tune',
   'components/snackbar': 'feedback',

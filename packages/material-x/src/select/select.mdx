@@ -157,6 +157,10 @@ With the menu open:
 | `Escape` | Closes and chooses nothing |
 | Characters | Typeahead: the characters typed less than 500 ms apart name an option by the start of its label. A repeated character moves through the options that start with it |
 
+A held `Enter` or `Space` acts once: it opens the menu or chooses the active option, and does nothing more until it is pressed again. The other keys repeat.
+
+To keep a key from the select, cancel its `keydown` with `preventDefault()` in a capture listener, on the select or above it. The select then does nothing at that key. A listener in the bubbling phase there runs after the select has acted.
+
 A press on the field opens and closes the menu. A press on an option chooses it. A `<label>`'s activation focuses the select and doesn't open it.
 
 ## Accessibility

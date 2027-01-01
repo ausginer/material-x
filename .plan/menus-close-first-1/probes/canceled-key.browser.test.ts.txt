@@ -1,0 +1,45 @@
+// The architect's probe for recheck-1 of #1268: which keys act in a menu when a listener of the page cancels them or clicks an item. It asserts nothing.
+import { it } from 'vitest';
+import { server, userEvent } from 'vitest/browser';
+import '../../src/menu/menu.ts';
+import { isOpen, open, partsOf, render } from '../fab-menu/fab-menu.fixtures.ts';
+import { nextFrame, settleAnimations } from '../browser.ts';
+const out = (n: string, v: unknown) => console.log('PROBE|' + server.browser + '|' + n + '|' + JSON.stringify(v));
+const task = async (ms = 0) => { await new Promise((r) => { setTimeout(r, ms); }); };
+const show = (key: string) => (key === ' ' ? 'Space' : key.replace(/[{}]/g, ''));
+const PLACES = ['item', 'menu', 'document', 'document capture'] as const;
+const where = (place: string, item: Element, menu: Element) => (place === 'item' ? item : place === 'menu' ? menu : document);
+async function build(attr: string) {
+  document.body.innerHTML = '<div style="position:absolute;top:100px;left:200px"><button id="opener">M</button><mx-menu id="list" aria-label="M"><mx-menu-item id="one">One</mx-menu-item><mx-menu-item id="two" ' + attr + '>Two</mx-menu-item><mx-menu-item id="three">Other</mx-menu-item></mx-menu></div>';
+  await nextFrame(); await task(30);
+  const list = document.querySelector<HTMLElement>('#list')!, two = document.querySelector<HTMLElement>('#two')!;
+  document.querySelector<HTMLElement>('#opener')!.focus(); list.showPopover(); await nextFrame(); await task(30); await settleAnimations(list); await nextFrame(); two.focus();
+  return { list, two };
+}
+// M: mx-menu. The listener clicks the item, or does nothing but cancel.
+for (const attr of ['keepopen', '']) for (const place of PLACES) for (const key of ['{Enter}', ' ']) for (const act of ['click()', 'nothing']) for (const cancel of [true, false]) {
+  if (act === 'nothing' && !cancel) continue;
+  it('M ' + [attr, place, key, act, cancel].join(), async () => {
+    const { list, two } = await build(attr); let clicks = 0; two.addEventListener('click', () => { clicks++; }); const stop = new AbortController();
+    where(place, two, list).addEventListener('keydown', (e) => { if (cancel) e.preventDefault(); if (act === 'click()') two.click(); }, { capture: place === 'document capture', signal: stop.signal });
+    await userEvent.keyboard(key); await task(60); stop.abort();
+    out('M mx-menu, ' + [attr || 'no keepopen', place, show(key), act, cancel ? 'canceled' : 'not canceled'].join(', '), { clicks, open: list.matches(':popover-open') });
+  });
+}
+// N: mx-menu. A listener on the item cancels a key that moves the focus.
+for (const key of ['{ArrowDown}', '{ArrowUp}', '{Home}', '{End}', 'o', '{Escape}', '{Tab}']) it('N ' + key, async () => {
+  const { list, two } = await build(''); two.addEventListener('keydown', (e) => { e.preventDefault(); });
+  await userEvent.keyboard(key); await task(60);
+  out('N mx-menu, item, ' + show(key) + ', canceled', { focus: document.activeElement!.id || 'nothing', open: list.matches(':popover-open') });
+});
+// P: mx-fab-menu.
+for (const attr of ['keepopen', '']) for (const place of PLACES) for (const key of ['{Enter}', ' ']) for (const act of ['click()', 'nothing']) for (const cancel of [true, false]) {
+  if (act === 'nothing' && !cancel) continue;
+  it('P ' + [attr, place, key, act, cancel].join(), async () => {
+    const parts = partsOf((await render()).menu); const item = parts.items[1]!; if (attr) item.setAttribute(attr, ''); let clicks = 0; item.addEventListener('click', () => { clicks++; }); const stop = new AbortController();
+    await open(parts); item.focus();
+    where(place, item, parts.menu).addEventListener('keydown', (e) => { if (cancel) e.preventDefault(); if (act === 'click()') item.click(); }, { capture: place === 'document capture', signal: stop.signal });
+    await userEvent.keyboard(key); await task(100); stop.abort();
+    out('P mx-fab-menu, ' + [attr || 'no keepopen', place, show(key), act, cancel ? 'canceled' : 'not canceled'].join(', '), { clicks, open: isOpen(parts) });
+  });
+}

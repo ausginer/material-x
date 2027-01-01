@@ -1,0 +1,65 @@
+## chromium, mutation: none
+S14 | sizes of the chosen number, in px: 57 45 46 49 51 54 56 57 58 57
+S8 | the control with the focus is named by: ["Late"]
+S0 | selected of 72: [0,2], focused true, in the same task [0,2]
+Tests  3 passed (3)
+## chromium, mutation: S14 rows drawn again
+S14 | sizes of the chosen number, in px: 57
+S8 | the control with the focus is named by: ["Late"]
+S0 | selected of 72: [0,2], focused true, in the same task [0,2]
+Tests  3 passed (3)
+## chromium, mutation: S8 references
+S14 | sizes of the chosen number, in px: 57 45 46 49 51 54 56 57 58 57
+S8 | the control with the focus is named by: null
+S0 | selected of 72: [0,2], focused true, in the same task [0,2]
+Tests  3 passed (3)
+## chromium, mutation: the text field keeps
+S14 | sizes of the chosen number, in px: 57 45 46 49 51 54 56 57 58 57
+S8 | the control with the focus is named by: ["Late"]
+S0 | selected of 72: [0,2], focused true, in the same task [0,2]
+Tests  3 passed (3)
+## firefox, mutation: none
+S14 | sizes of the chosen number, in px: 57 45 46 49 51 54 56 57 58 57
+S8 | the control with the focus is named by: ["Late"]
+S0 | selected of 72: [0,2], focused true, in the same task [0,2]
+Tests  3 passed (3)
+## firefox, mutation: S14 rows drawn again
+S14 | sizes of the chosen number, in px: 57
+S8 | the control with the focus is named by: ["Late"]
+S0 | selected of 72: [0,2], focused true, in the same task [0,2]
+Tests  3 passed (3)
+## firefox, mutation: S8 references
+S14 | sizes of the chosen number, in px: 57 45 46 49 51 54 56 58 57
+S8 | the control with the focus is named by: null
+S0 | selected of 72: [0,2], focused true, in the same task [0,2]
+Tests  3 passed (3)
+## firefox, mutation: the text field keeps
+S14 | sizes of the chosen number, in px: 57 45 46 48 51 54 56 57 58 57
+S8 | the control with the focus is named by: ["Late"]
+S0 | selected of 72: [0,2], focused true, in the same task [0,2]
+Tests  3 passed (3)
+## webkit, mutation: none
+S14 | sizes of the chosen number, in px: 57 45 47 49 52 54 56 57 58 57
+S8 | the control with the focus is named by: ["Late"]
+S0 | selected of 72: [0,2], focused true, in the same task [0,0]
+Tests  3 passed (3)
+## webkit, mutation: S14 rows drawn again
+S14 | sizes of the chosen number, in px: 57
+S8 | the control with the focus is named by: ["Late"]
+S0 | selected of 72: [0,2], focused true, in the same task [0,0]
+Tests  3 passed (3)
+## webkit, mutation: S8 references
+S14 | sizes of the chosen number, in px: 57 45 46 48 51 53 55 57 58 57
+S8 | the control with the focus is named by: null
+S0 | selected of 72: [0,2], focused true, in the same task [0,0]
+Tests  3 passed (3)
+## webkit, mutation: the text field keeps
+S14 | sizes of the chosen number, in px: 57 45 46 48 51 53 55 56 57 58 57
+S8 | the control with the focus is named by: ["Late"]
+S0 | selected of 72: [0,0], focused true, in the same task [0,0]
+Tests  3 passed (3)
+
+## the width in px of a list to each number, by the built package in the system's sans-serif, and the same without the least width
+chromium [["9",100,60.3],["99",100,88.5],["111",120,112.5],["100",120,116.8],["999",120,116.8],["1111",186,154.7],["9999",186,161],["11111",186,180.8]]
+firefox  [["9",100,65.9],["99",100,99.9],["111",133.8,133.8],["100",133.8,133.8],["999",133.8,133.8],["1111",186,183.7],["9999",186,183.7],["11111",217.7,217.7]]
+webkit   [["9",100,65.9],["99",100,99.9],["111",133.8,133.8],["100",133.8,133.8],["999",133.8,133.8],["1111",186,183.7],["9999",186,183.7],["11111",217.6,217.6]]

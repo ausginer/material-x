@@ -1,0 +1,186 @@
+Read at a29bfa9df. One engine at a time. Other sessions' test runs shared the machine. "anon" is the memory in use before the run, in MB.
+
+clean: tests/select and tests/fab-menu without the visual files, and tests/axe.browser.test.ts, unmutated.
+probe: ../probes/held-key-cases.browser.test.ts.txt, copied to packages/material-x/tests/, with 6 keydown events in each hold.
+probe-no-rule: the same with useSelectKeyboard.ts of 1d0c92426 and a cancelKeyRepeats() that does nothing.
+probe-fab-item-only: the same with the item's rule changed and the FAB's kept, as mutations.txt says. The one line on Space that is first pressed elsewhere is kept here.
+
+## clean-chromium (anon 7576) exit 0
+      Tests  1076 passed | 3 skipped (1079)
+ Test Files  11 passed (11)
+
+## clean-firefox (anon 7322) exit 0
+      Tests  862 passed | 217 skipped (1079)
+ Test Files  10 passed | 1 skipped (11)
+
+## clean-webkit (anon 7683) exit 0
+      Tests  860 passed | 219 skipped (1079)
+ Test Files  10 passed | 1 skipped (11)
+
+## probe-chromium (anon 7365) exit 0
+      Tests  2 passed (2)
+ Test Files  1 passed (1)
+PROBE chromium | Enter held on the closed FAB | {"presses":1,"toggles":1,"open":true}
+PROBE chromium | Enter item that an element of the page passes on | {"clicks":1,"open":true}
+PROBE chromium | Enter item, first pressed on a button of the page | {"during":{"clicks":"","open":true,"focus":"a"},"released":{"clicks":"","open":true,"focus":"a"},"newPress":{"clicks":"a","open":true,"focus":"a"}}
+PROBE chromium | Enter item, its listener focuses the next item | {"clicks":"a","open":true,"focus":"b"}
+PROBE chromium | Enter item, the page stops each keydown | {"clicks":"a","open":true,"focus":"a"}
+PROBE chromium | Enter item, two holds | {"first":{"clicks":"a","open":true,"focus":"a"},"second":{"clicks":"aa","open":true,"focus":"a"}}
+PROBE chromium | Enter select, first pressed on a button of the page | {"held":{"changes":0,"opens":0,"open":false,"y":0},"newPress":{"changes":0,"opens":1,"open":true,"y":0}}
+PROBE chromium | Enter select, three holds | {"first":{"changes":0,"opens":1,"open":true,"y":0},"second":{"changes":1,"opens":1,"open":false,"y":0},"third":{"changes":1,"opens":2,"open":true,"y":0}}
+PROBE chromium | Shift+Enter select, open | {"changes":1,"opens":1,"open":false,"y":0}
+PROBE chromium | Shift+Space select, open | {"changes":1,"opens":1,"open":false,"y":0}
+PROBE chromium | Space held on the closed FAB | {"presses":1,"toggles":1,"open":true}
+PROBE chromium | Space item that an element of the page passes on | {"clicks":1,"open":true}
+PROBE chromium | Space item, first pressed on a button of the page | {"during":{"clicks":"","open":true,"focus":"a"},"released":{"clicks":"","open":true,"focus":"a"},"newPress":{"clicks":"a","open":true,"focus":"a"}}
+PROBE chromium | Space item, its listener focuses the next item | {"clicks":"a","open":true,"focus":"b"}
+PROBE chromium | Space item, the page stops each keydown | {"clicks":"a","open":true,"focus":"a"}
+PROBE chromium | Space item, two holds | {"first":{"clicks":"a","open":true,"focus":"a"},"second":{"clicks":"aa","open":true,"focus":"a"}}
+PROBE chromium | Space select, first pressed on a button of the page | {"held":{"changes":0,"opens":0,"open":false,"y":0},"newPress":{"changes":0,"opens":1,"open":true,"y":0}}
+PROBE chromium | Space select, real keys t w o Space held b | {"changes":0,"opens":1,"open":true,"y":0,"scrolledLater":0}
+PROBE chromium | Space select, three holds | {"first":{"changes":0,"opens":1,"open":true,"y":0},"second":{"changes":1,"opens":1,"open":false,"y":0},"third":{"changes":1,"opens":2,"open":true,"y":0}}
+
+## probe-firefox (anon 7307) exit 0
+      Tests  2 passed (2)
+ Test Files  1 passed (1)
+PROBE firefox | Enter held on the closed FAB | {"presses":1,"toggles":1,"open":true}
+PROBE firefox | Enter item that an element of the page passes on | {"clicks":1,"open":true}
+PROBE firefox | Enter item, first pressed on a button of the page | {"during":{"clicks":"","open":true,"focus":"a"},"released":{"clicks":"","open":true,"focus":"a"},"newPress":{"clicks":"a","open":true,"focus":"a"}}
+PROBE firefox | Enter item, its listener focuses the next item | {"clicks":"a","open":true,"focus":"b"}
+PROBE firefox | Enter item, the page stops each keydown | {"clicks":"a","open":true,"focus":"a"}
+PROBE firefox | Enter item, two holds | {"first":{"clicks":"a","open":true,"focus":"a"},"second":{"clicks":"aa","open":true,"focus":"a"}}
+PROBE firefox | Enter select, first pressed on a button of the page | {"held":{"changes":0,"opens":0,"open":false,"y":0},"newPress":{"changes":0,"opens":1,"open":true,"y":0}}
+PROBE firefox | Enter select, three holds | {"first":{"changes":0,"opens":1,"open":true,"y":0},"second":{"changes":1,"opens":1,"open":false,"y":0},"third":{"changes":1,"opens":2,"open":true,"y":0}}
+PROBE firefox | Shift+Enter select, open | {"changes":1,"opens":1,"open":false,"y":0}
+PROBE firefox | Shift+Space select, open | {"changes":1,"opens":1,"open":false,"y":0}
+PROBE firefox | Space held on the closed FAB | {"presses":1,"toggles":1,"open":true}
+PROBE firefox | Space item that an element of the page passes on | {"clicks":1,"open":true}
+PROBE firefox | Space item, first pressed on a button of the page | {"during":{"clicks":"","open":true,"focus":"a"},"released":{"clicks":"","open":true,"focus":"a"},"newPress":{"clicks":"a","open":true,"focus":"a"}}
+PROBE firefox | Space item, its listener focuses the next item | {"clicks":"a","open":true,"focus":"b"}
+PROBE firefox | Space item, the page stops each keydown | {"clicks":"a","open":true,"focus":"a"}
+PROBE firefox | Space item, two holds | {"first":{"clicks":"a","open":true,"focus":"a"},"second":{"clicks":"aa","open":true,"focus":"a"}}
+PROBE firefox | Space select, first pressed on a button of the page | {"held":{"changes":0,"opens":0,"open":false,"y":0},"newPress":{"changes":0,"opens":1,"open":true,"y":0}}
+PROBE firefox | Space select, real keys t w o Space held b | {"changes":0,"opens":1,"open":true,"y":0,"scrolledLater":0}
+PROBE firefox | Space select, three holds | {"first":{"changes":0,"opens":1,"open":true,"y":0},"second":{"changes":1,"opens":1,"open":false,"y":0},"third":{"changes":1,"opens":2,"open":true,"y":0}}
+
+## probe-webkit (anon 6043) exit 0
+      Tests  2 passed (2)
+ Test Files  1 passed (1)
+PROBE webkit | Enter held on the closed FAB | {"presses":1,"toggles":1,"open":true}
+PROBE webkit | Enter item that an element of the page passes on | {"clicks":1,"open":true}
+PROBE webkit | Enter item, first pressed on a button of the page | {"during":{"clicks":"","open":true,"focus":"a"},"released":{"clicks":"","open":true,"focus":"a"},"newPress":{"clicks":"a","open":true,"focus":"a"}}
+PROBE webkit | Enter item, its listener focuses the next item | {"clicks":"a","open":true,"focus":"b"}
+PROBE webkit | Enter item, the page stops each keydown | {"clicks":"a","open":true,"focus":"a"}
+PROBE webkit | Enter item, two holds | {"first":{"clicks":"a","open":true,"focus":"a"},"second":{"clicks":"aa","open":true,"focus":"a"}}
+PROBE webkit | Enter select, first pressed on a button of the page | {"held":{"changes":0,"opens":0,"open":false,"y":0},"newPress":{"changes":0,"opens":1,"open":true,"y":0}}
+PROBE webkit | Enter select, three holds | {"first":{"changes":0,"opens":1,"open":true,"y":0},"second":{"changes":1,"opens":1,"open":false,"y":0},"third":{"changes":1,"opens":2,"open":true,"y":0}}
+PROBE webkit | Shift+Enter select, open | {"changes":1,"opens":1,"open":false,"y":0}
+PROBE webkit | Shift+Space select, open | {"changes":1,"opens":1,"open":false,"y":0}
+PROBE webkit | Space held on the closed FAB | {"presses":1,"toggles":1,"open":true}
+PROBE webkit | Space item that an element of the page passes on | {"clicks":1,"open":true}
+PROBE webkit | Space item, first pressed on a button of the page | {"during":{"clicks":"","open":true,"focus":"a"},"released":{"clicks":"","open":true,"focus":"a"},"newPress":{"clicks":"a","open":true,"focus":"a"}}
+PROBE webkit | Space item, its listener focuses the next item | {"clicks":"a","open":true,"focus":"b"}
+PROBE webkit | Space item, the page stops each keydown | {"clicks":"a","open":true,"focus":"a"}
+PROBE webkit | Space item, two holds | {"first":{"clicks":"a","open":true,"focus":"a"},"second":{"clicks":"aa","open":true,"focus":"a"}}
+PROBE webkit | Space select, first pressed on a button of the page | {"held":{"changes":0,"opens":0,"open":false,"y":0},"newPress":{"changes":0,"opens":1,"open":true,"y":0}}
+PROBE webkit | Space select, real keys t w o Space held b | {"changes":0,"opens":1,"open":true,"y":0,"scrolledLater":0}
+PROBE webkit | Space select, three holds | {"first":{"changes":0,"opens":1,"open":true,"y":0},"second":{"changes":1,"opens":1,"open":false,"y":0},"third":{"changes":1,"opens":2,"open":true,"y":0}}
+
+## probe-no-rule-chromium (anon 8346) exit 0
+      Tests  2 passed (2)
+ Test Files  1 passed (1)
+PROBE chromium | Enter held on the closed FAB | {"presses":6,"toggles":6,"open":false}
+PROBE chromium | Enter item that an element of the page passes on | {"clicks":6,"open":true}
+PROBE chromium | Enter item, first pressed on a button of the page | {"during":{"clicks":"aaaaa","open":true,"focus":"a"},"released":{"clicks":"aaaaa","open":true,"focus":"a"},"newPress":{"clicks":"aaaaaa","open":true,"focus":"a"}}
+PROBE chromium | Enter item, its listener focuses the next item | {"clicks":"abbbbb","open":true,"focus":"b"}
+PROBE chromium | Enter item, the page stops each keydown | {"clicks":"aaaaaa","open":true,"focus":"a"}
+PROBE chromium | Enter item, two holds | {"first":{"clicks":"aaaaaa","open":true,"focus":"a"},"second":{"clicks":"aaaaaaaaaaaa","open":true,"focus":"a"}}
+PROBE chromium | Enter select, first pressed on a button of the page | {"held":{"changes":2,"opens":3,"open":true,"y":0},"newPress":{"changes":3,"opens":3,"open":false,"y":0}}
+PROBE chromium | Enter select, three holds | {"first":{"changes":3,"opens":3,"open":false,"y":0},"second":{"changes":6,"opens":7,"open":true,"y":0},"third":{"changes":9,"opens":10,"open":true,"y":0}}
+PROBE chromium | Shift+Enter select, open | {"changes":3,"opens":4,"open":true,"y":0}
+PROBE chromium | Shift+Space select, open | {"changes":3,"opens":4,"open":true,"y":0}
+PROBE chromium | Space held on the closed FAB | {"presses":1,"toggles":1,"open":true}
+PROBE chromium | Space item that an element of the page passes on | {"clicks":1,"open":true}
+PROBE chromium | Space item, first pressed on a button of the page | {"during":{"clicks":"","open":true,"focus":"a"},"released":{"clicks":"a","open":true,"focus":"a"},"newPress":{"clicks":"aa","open":true,"focus":"a"}}
+PROBE chromium | Space item, its listener focuses the next item | {"clicks":"a","open":true,"focus":"b"}
+PROBE chromium | Space item, the page stops each keydown | {"clicks":"a","open":true,"focus":"a"}
+PROBE chromium | Space item, two holds | {"first":{"clicks":"a","open":true,"focus":"a"},"second":{"clicks":"aa","open":true,"focus":"a"}}
+PROBE chromium | Space select, first pressed on a button of the page | {"held":{"changes":2,"opens":3,"open":true,"y":0},"newPress":{"changes":3,"opens":3,"open":false,"y":0}}
+PROBE chromium | Space select, real keys t w o Space held b | {"changes":0,"opens":1,"open":true,"y":0,"scrolledLater":0}
+PROBE chromium | Space select, three holds | {"first":{"changes":3,"opens":3,"open":false,"y":0},"second":{"changes":6,"opens":7,"open":true,"y":0},"third":{"changes":9,"opens":10,"open":true,"y":0}}
+
+## probe-no-rule-firefox (anon 7092) exit 0
+      Tests  2 passed (2)
+ Test Files  1 passed (1)
+PROBE firefox | Enter held on the closed FAB | {"presses":6,"toggles":6,"open":false}
+PROBE firefox | Enter item that an element of the page passes on | {"clicks":6,"open":true}
+PROBE firefox | Enter item, first pressed on a button of the page | {"during":{"clicks":"aaaaa","open":true,"focus":"a"},"released":{"clicks":"aaaaa","open":true,"focus":"a"},"newPress":{"clicks":"aaaaaa","open":true,"focus":"a"}}
+PROBE firefox | Enter item, its listener focuses the next item | {"clicks":"abbbbb","open":true,"focus":"b"}
+PROBE firefox | Enter item, the page stops each keydown | {"clicks":"aaaaaa","open":true,"focus":"a"}
+PROBE firefox | Enter item, two holds | {"first":{"clicks":"aaaaaa","open":true,"focus":"a"},"second":{"clicks":"aaaaaaaaaaaa","open":true,"focus":"a"}}
+PROBE firefox | Enter select, first pressed on a button of the page | {"held":{"changes":2,"opens":3,"open":true,"y":0},"newPress":{"changes":3,"opens":3,"open":false,"y":0}}
+PROBE firefox | Enter select, three holds | {"first":{"changes":3,"opens":3,"open":false,"y":0},"second":{"changes":6,"opens":7,"open":true,"y":0},"third":{"changes":9,"opens":10,"open":true,"y":0}}
+PROBE firefox | Shift+Enter select, open | {"changes":3,"opens":4,"open":true,"y":0}
+PROBE firefox | Shift+Space select, open | {"changes":3,"opens":4,"open":true,"y":0}
+PROBE firefox | Space held on the closed FAB | {"presses":1,"toggles":1,"open":true}
+PROBE firefox | Space item that an element of the page passes on | {"clicks":1,"open":true}
+PROBE firefox | Space item, first pressed on a button of the page | {"during":{"clicks":"","open":true,"focus":"a"},"released":{"clicks":"a","open":true,"focus":"a"},"newPress":{"clicks":"aa","open":true,"focus":"a"}}
+PROBE firefox | Space item, its listener focuses the next item | {"clicks":"a","open":true,"focus":"b"}
+PROBE firefox | Space item, the page stops each keydown | {"clicks":"a","open":true,"focus":"a"}
+PROBE firefox | Space item, two holds | {"first":{"clicks":"a","open":true,"focus":"a"},"second":{"clicks":"aa","open":true,"focus":"a"}}
+PROBE firefox | Space select, first pressed on a button of the page | {"held":{"changes":2,"opens":3,"open":true,"y":0},"newPress":{"changes":3,"opens":3,"open":false,"y":0}}
+PROBE firefox | Space select, real keys t w o Space held b | {"changes":0,"opens":1,"open":true,"y":0,"scrolledLater":0}
+PROBE firefox | Space select, three holds | {"first":{"changes":3,"opens":3,"open":false,"y":0},"second":{"changes":6,"opens":7,"open":true,"y":0},"third":{"changes":9,"opens":10,"open":true,"y":0}}
+
+## probe-no-rule-webkit (anon 7153) exit 0
+      Tests  2 passed (2)
+ Test Files  1 passed (1)
+PROBE webkit | Enter held on the closed FAB | {"presses":6,"toggles":6,"open":false}
+PROBE webkit | Enter item that an element of the page passes on | {"clicks":6,"open":true}
+PROBE webkit | Enter item, first pressed on a button of the page | {"during":{"clicks":"aaaaa","open":true,"focus":"a"},"released":{"clicks":"aaaaa","open":true,"focus":"a"},"newPress":{"clicks":"aaaaaa","open":true,"focus":"a"}}
+PROBE webkit | Enter item, its listener focuses the next item | {"clicks":"abbbbb","open":true,"focus":"b"}
+PROBE webkit | Enter item, the page stops each keydown | {"clicks":"aaaaaa","open":true,"focus":"a"}
+PROBE webkit | Enter item, two holds | {"first":{"clicks":"aaaaaa","open":true,"focus":"a"},"second":{"clicks":"aaaaaaaaaaaa","open":true,"focus":"a"}}
+PROBE webkit | Enter select, first pressed on a button of the page | {"held":{"changes":2,"opens":3,"open":true,"y":0},"newPress":{"changes":3,"opens":3,"open":false,"y":0}}
+PROBE webkit | Enter select, three holds | {"first":{"changes":3,"opens":3,"open":false,"y":0},"second":{"changes":6,"opens":7,"open":true,"y":0},"third":{"changes":9,"opens":10,"open":true,"y":0}}
+PROBE webkit | Shift+Enter select, open | {"changes":3,"opens":4,"open":true,"y":0}
+PROBE webkit | Shift+Space select, open | {"changes":3,"opens":4,"open":true,"y":0}
+PROBE webkit | Space held on the closed FAB | {"presses":1,"toggles":1,"open":true}
+PROBE webkit | Space item that an element of the page passes on | {"clicks":1,"open":true}
+PROBE webkit | Space item, first pressed on a button of the page | {"during":{"clicks":"","open":true,"focus":"a"},"released":{"clicks":"a","open":true,"focus":"a"},"newPress":{"clicks":"aa","open":true,"focus":"a"}}
+PROBE webkit | Space item, its listener focuses the next item | {"clicks":"a","open":true,"focus":"b"}
+PROBE webkit | Space item, the page stops each keydown | {"clicks":"a","open":true,"focus":"a"}
+PROBE webkit | Space item, two holds | {"first":{"clicks":"a","open":true,"focus":"a"},"second":{"clicks":"aa","open":true,"focus":"a"}}
+PROBE webkit | Space select, first pressed on a button of the page | {"held":{"changes":2,"opens":3,"open":true,"y":0},"newPress":{"changes":3,"opens":3,"open":false,"y":0}}
+PROBE webkit | Space select, real keys t w o Space held b | {"changes":0,"opens":1,"open":true,"y":0,"scrolledLater":0}
+PROBE webkit | Space select, three holds | {"first":{"changes":3,"opens":3,"open":false,"y":0},"second":{"changes":6,"opens":7,"open":true,"y":0},"third":{"changes":9,"opens":10,"open":true,"y":0}}
+
+## probe-fab-item-only-enter-only-chromium (anon 7503) exit 0
+      Tests  1 passed | 1 skipped (2)
+ Test Files  1 passed (1)
+PROBE chromium | Space item, first pressed on a button of the page | {"during":{"clicks":"","open":true,"focus":"a"},"released":{"clicks":"a","open":true,"focus":"a"},"newPress":{"clicks":"aa","open":true,"focus":"a"}}
+
+## probe-fab-item-only-enter-only-firefox (anon 7066) exit 0
+      Tests  1 passed | 1 skipped (2)
+ Test Files  1 passed (1)
+PROBE firefox | Space item, first pressed on a button of the page | {"during":{"clicks":"","open":true,"focus":"a"},"released":{"clicks":"a","open":true,"focus":"a"},"newPress":{"clicks":"aa","open":true,"focus":"a"}}
+
+## probe-fab-item-only-enter-only-webkit (anon 6974) exit 0
+      Tests  1 passed | 1 skipped (2)
+ Test Files  1 passed (1)
+PROBE webkit | Space item, first pressed on a button of the page | {"during":{"clicks":"","open":true,"focus":"a"},"released":{"clicks":"a","open":true,"focus":"a"},"newPress":{"clicks":"aa","open":true,"focus":"a"}}
+
+## probe-fab-item-only-no-keydown-chromium (anon 6992) exit 0
+      Tests  1 passed | 1 skipped (2)
+ Test Files  1 passed (1)
+PROBE chromium | Space item, first pressed on a button of the page | {"during":{"clicks":"","open":true,"focus":"a"},"released":{"clicks":"a","open":true,"focus":"a"},"newPress":{"clicks":"aa","open":true,"focus":"a"}}
+
+## probe-fab-item-only-no-keydown-firefox (anon 7049) exit 0
+      Tests  1 passed | 1 skipped (2)
+ Test Files  1 passed (1)
+PROBE firefox | Space item, first pressed on a button of the page | {"during":{"clicks":"","open":true,"focus":"a"},"released":{"clicks":"a","open":true,"focus":"a"},"newPress":{"clicks":"aa","open":true,"focus":"a"}}
+
+## probe-fab-item-only-no-keydown-webkit (anon 7492) exit 0
+      Tests  1 passed | 1 skipped (2)
+ Test Files  1 passed (1)
+PROBE webkit | Space item, first pressed on a button of the page | {"during":{"clicks":"","open":true,"focus":"a"},"released":{"clicks":"a","open":true,"focus":"a"},"newPress":{"clicks":"aa","open":true,"focus":"a"}}

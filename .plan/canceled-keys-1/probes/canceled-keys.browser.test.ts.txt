@@ -1,0 +1,125 @@
+// The architect's probe: what each key handler of the package does at a key that a listener of the page cancels, beside the native control. It asserts nothing.
+import { it } from 'vitest';
+import { server, userEvent } from 'vitest/browser';
+import '../src/select/select.ts';
+import '../src/checkbox/checkbox.ts';
+import '../src/radio/radio.ts';
+import '../src/switch/switch.ts';
+import '../src/snackbar/snackbar.ts';
+import '../src/button/button.ts';
+import '../src/button/icon-button.ts';
+import '../src/list/list.ts';
+import '../src/list/list-button-item.ts';
+import '../src/carousel/carousel.ts';
+import '../src/carousel/carousel-button-item.ts';
+import '../src/dialog/dialog.ts';
+import '../src/tabs/tabs.ts';
+import '../src/tabs/tab.ts';
+import '../src/chip/chip-set.ts';
+import '../src/chip/input-chip.ts';
+import { nextFrame } from './browser.ts';
+const out = (n: string, v: unknown) => console.log('PROBE|' + server.browser + '|' + n + '|' + JSON.stringify(v));
+const task = async (ms = 0) => { await new Promise((r) => { setTimeout(r, ms); }); };
+const show = (key: string) => (key === ' ' ? 'Space' : key.replace(/[{}]/g, ''));
+// Where the page's listener is. 'none' cancels nothing.
+const PLACES = ['none', 'control', 'control capture', 'parent', 'document capture'] as const;
+type Place = (typeof PLACES)[number];
+function cancelAt(place: Place, control: Element, type = 'keydown', act?: () => void) {
+  const stop = new AbortController();
+  if (place !== 'none') {
+    const at = place.startsWith('control') ? control : place === 'parent' ? control.parentElement! : document;
+    at.addEventListener(type, (e) => { e.preventDefault(); act?.(); }, { capture: place.endsWith('capture'), signal: stop.signal });
+  }
+  return stop;
+}
+async function put(html: string) {
+  document.body.innerHTML = '<div id="parent" style="position:absolute;top:100px;left:100px;width:300px">' + html + '</div>';
+  await nextFrame(); await task(40);
+}
+const $ = <T extends HTMLElement = any>(s: string) => document.querySelector<T>(s)!;
+const count = (el: Element, types = ['click', 'input', 'change']) => { const seen: string[] = []; for (const t of types) el.addEventListener(t, () => { seen.push(t); }); return seen; };
+const opts = (t: string) => ['Apple', 'Banana', 'Cherry', 'Date'].map((l) => '<' + t + ' value="' + l + '">' + l + '</' + t + '>').join('');
+const isOpenSel = (s: any) => s.shadowRoot.querySelector('[part=menu]').matches(':popover-open');
+const activeSel = (s: any) => [...s.querySelectorAll('mx-option')].find((o: any) => o.matches(':state(active)'))?.textContent ?? null;
+const nativeOpen = (s: any) => { try { return s.matches(':open'); } catch { return 'no :open'; } };
+
+// A: closed select.
+for (const key of ['{Enter}', ' ', '{ArrowDown}', '{End}', 'c']) for (const place of PLACES) {
+  it('A mx ' + key + place, async () => {
+    await put('<mx-select id="s" style="width:200px" value="Banana">' + opts('mx-option') + '</mx-select>'); const s = $('#s'); s.focus();
+    const stop = cancelAt(place, s); await userEvent.keyboard(key); await task(80); stop.abort();
+    out('A mx-select closed, ' + show(key) + ', ' + place, { open: isOpenSel(s) });
+  });
+  it('A native ' + key + place, async () => {
+    await put('<select id="s">' + opts('option') + '</select>'); const s = $('#s'); s.value = 'Banana'; s.focus();
+    const stop = cancelAt(place, s); await userEvent.keyboard(key); await task(80); stop.abort();
+    out('A native select closed, ' + show(key) + ', ' + place, { open: nativeOpen(s), value: s.value }); s.blur(); s.remove();
+  });
+}
+// B: open mx-select, active is Banana, then Cherry by an arrow that nothing cancels.
+for (const key of ['{Enter}', ' ', '{ArrowDown}', '{Home}', 'a', '{Tab}', '{Escape}']) for (const place of PLACES) it('B ' + key + place, async () => {
+  await put('<mx-select id="s" style="width:200px" value="Banana">' + opts('mx-option') + '</mx-select><button id="after">x</button>'); const s = $('#s'); const seen: string[] = []; let asked = '';
+  s.addEventListener('change', () => { seen.push('change'); asked = s.value; }); s.focus();
+  await userEvent.keyboard('{Enter}'); await task(60); await userEvent.keyboard('{ArrowDown}'); await task(60); const before = activeSel(s);
+  const stop = cancelAt(place, s); await userEvent.keyboard(key); await task(80); stop.abort();
+  out('B mx-select open, ' + show(key) + ', ' + place, { before, active: activeSel(s), open: isOpenSel(s), seen: seen.join(), asked, focus: document.activeElement!.id || 'nothing' });
+});
+// C: checkable controls and their native ones, the keydown or the keyup canceled.
+const NATIVE: Record<string, string> = { 'native checkbox': '<input id="c" type="checkbox">', 'native radio': '<input id="c" type="radio">', 'native button': '<button id="c">b</button>' };
+for (const tag of ['mx-checkbox', 'mx-radio', 'mx-switch', ...Object.keys(NATIVE)]) for (const [key, type] of [[' ', 'keydown'], [' ', 'keyup'], ['{Enter}', 'keydown']] as const) for (const place of PLACES) {
+  if (key === '{Enter}' && tag !== 'mx-switch' && tag !== 'native button') continue;
+  if (type === 'keyup' && place === 'none') continue;
+  it('C ' + tag + key + type + place, async () => {
+    await put(NATIVE[tag] ?? '<' + tag + ' id="c" aria-label="c"></' + tag + '>'); const c = $('#c'); const seen = count(c); c.focus();
+    const stop = cancelAt(place, c, type); let held: unknown = '';
+    if (key === ' ') { await userEvent.keyboard('{Space>}'); await task(80); held = tag.startsWith('mx') ? c.matches(':state(pressed)') : c.matches(':active'); await userEvent.keyboard('{/Space}'); } else await userEvent.keyboard(key);
+    await task(60); stop.abort();
+    out('C ' + tag + ', ' + show(key) + ' ' + type + ', ' + place, { events: seen.join(), pressedWhileHeld: held });
+  });
+}
+// D: a page that makes a key its own: it cancels the keydown and calls click().
+for (const tag of ['mx-checkbox', 'mx-switch', 'native checkbox', 'native button']) for (const key of [' ', '{Enter}']) for (const place of ['control', 'document capture'] as const) it('D ' + tag + key + place, async () => {
+  await put(NATIVE[tag] ?? '<' + tag + ' id="c" aria-label="c"></' + tag + '>'); const c = $('#c'); const seen = count(c, ['click']); c.focus();
+  const stop = cancelAt(place, c, 'keydown', () => c.click()); await userEvent.keyboard(key); await task(60); stop.abort();
+  out('D ' + tag + ', the page cancels ' + show(key) + ' and calls click(), ' + place, { clicks: seen.length });
+});
+// E: Escape in an open snackbar, and in a native auto popover.
+for (const place of ['none', 'action', 'control', 'control capture', 'parent', 'document capture'] as const) {
+  it('E mx ' + place, async () => {
+    await put('<button id="opener">o</button><mx-snackbar id="n">Saved<mx-button id="act" slot="action" color="text">Undo</mx-button></mx-snackbar>'); const n = $('#n'); $('#opener').focus(); n.show(); await task(60); $('#act').focus();
+    const stop = place === 'action' ? cancelAt('control', $('#act')) : cancelAt(place, n); await userEvent.keyboard('{Escape}'); await task(100); stop.abort();
+    out('E mx-snackbar, Escape, ' + place, { open: n.open });
+  });
+  it('E native ' + place, async () => {
+    await put('<button id="opener">o</button><div id="n" popover><button id="act">Undo</button></div>'); const n = $('#n'); $('#opener').focus(); n.showPopover(); await task(60); $('#act').focus();
+    const stop = place === 'action' ? cancelAt('control', $('#act')) : cancelAt(place, n); await userEvent.keyboard('{Escape}'); await task(100); stop.abort();
+    out('E native popover, Escape, ' + place, { open: n.matches(':popover-open') });
+  });
+}
+// H: Escape in an open mx-dialog.
+for (const place of ['none', 'control', 'control capture', 'document capture'] as const) it('H ' + place, async () => {
+  await put('<mx-dialog id="n"><h2 slot="headline">D</h2><button id="act">x</button></mx-dialog>'); const n = $<any>('#n'); n.showModal(); await task(400); $('#act').focus();
+  const stop = cancelAt(place, n); await userEvent.keyboard('{Escape}'); await task(500); stop.abort();
+  out('H mx-dialog, Escape, ' + place, { open: n.shadowRoot.querySelector('dialog').open }); if (n.shadowRoot.querySelector('dialog').open) n.close();
+});
+// F: the pressed look of a button while Space is held, its keydown canceled.
+const PRESSED: Record<string, string> = { 'mx-button': '<mx-button id="c">b</mx-button>', 'mx-list-button-item': '<mx-list><mx-list-button-item id="c">b</mx-list-button-item></mx-list>', 'mx-carousel-button-item': '<mx-carousel style="height:200px"><mx-carousel-button-item id="c" aria-label="b"><div style="width:100px;height:100px"></div></mx-carousel-button-item><mx-carousel-button-item aria-label="d"></mx-carousel-button-item></mx-carousel>', 'native button': NATIVE['native button']! };
+for (const place of PLACES) for (const tag of Object.keys(PRESSED)) it('F ' + tag + place, async () => {
+  await put(PRESSED[tag]!); const c = $('#c'); const seen = count(c, ['click']); c.focus(); const stop = cancelAt(place, c);
+  await userEvent.keyboard('{Space>}'); await task(500); const inner = c.shadowRoot?.querySelector('button') ?? c;
+  const v = { press: Math.max(...[c, ...(c.shadowRoot?.querySelectorAll('*') ?? [])].map((e) => Number(getComputedStyle(e).getPropertyValue('--_press')) || 0)), active: inner.matches(':active') };
+  await userEvent.keyboard('{/Space}'); await task(60); stop.abort(); out('F ' + tag + ', Space held, ' + place, { ...v, clicks: seen.length });
+});
+// G: handlers that read the cancellation.
+for (const place of ['none', 'item', 'control', 'control capture', 'document capture'] as const) {
+  it('G tabs ' + place, async () => {
+    await put('<mx-tabs id="t"><mx-tab id="one" selected>One</mx-tab><mx-tab id="two">Two</mx-tab></mx-tabs>'); const t = $('#t'); $('#one').focus();
+    const stop = place === 'item' ? cancelAt('control', $('#one')) : cancelAt(place, t); await userEvent.keyboard('{ArrowRight}'); await task(60); stop.abort();
+    out('G mx-tabs, ArrowRight, ' + place, { focus: document.activeElement!.id || 'nothing' });
+  });
+  if (place !== 'item') it('G chip ' + place, async () => {
+    await put('<mx-chip-set id="t"><mx-input-chip id="one">One</mx-input-chip></mx-chip-set>'); const c = $('#one'); const seen = count(c, ['remove']); c.focus();
+    const stop = cancelAt(place, c); await userEvent.keyboard('{Delete}'); await task(60); stop.abort();
+    out('G mx-input-chip, Delete, ' + place, { removes: seen.length });
+  });
+}

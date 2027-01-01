@@ -12,9 +12,15 @@ import {
 import { FRAME_CASES } from '../dialog-frame.fixtures.ts';
 import { TAB } from '../focus-indicator.ts';
 import {
+  createHostWithoutBox,
   createLongText,
+  createSelectedInput,
+  enlargePage,
   isAtEnd,
+  isInView,
+  scrollSettled,
   stopsAtScroller,
+  surroundWithText,
 } from '../scroller.fixtures.ts';
 import { findRole } from '../search/search.a11y.ts';
 import {
@@ -570,19 +576,6 @@ async function createSheetBelowHeader(options: SheetOptions): Promise<Sheet> {
   return sheet;
 }
 
-/** Resolves once the page has kept its scroll position: WebKit scrolls late. */
-async function scrollSettled(): Promise<void> {
-  for (let still = 0, last = window.scrollY; still < 10; still += 1) {
-    // oxlint-disable-next-line no-await-in-loop -- each frame follows the last
-    await nextFrame();
-
-    if (window.scrollY !== last) {
-      last = window.scrollY;
-      still = 0;
-    }
-  }
-}
-
 describe('mx-side-sheet scroll position at an opening (repo:RD-271)', () => {
   it.each([
     ['a sticky column', 'none'],
@@ -625,6 +618,42 @@ describe('mx-side-sheet scroll position at an opening (repo:RD-271)', () => {
     expect(window.scrollY).toBeGreaterThan(0);
     expect(top).toBeGreaterThanOrEqual(0);
     expect(bottom).toBeLessThanOrEqual(window.innerHeight);
+  });
+});
+
+// The opening's motion runs meanwhile, because WebKit scrolls during it.
+describe('mx-side-sheet modal opening on a page that scrolls (repo:RD-273)', () => {
+  it('should keep the page where it is when a field with a selection gets the focus (#1230)', async () => {
+    const input = createSelectedInput();
+    const sheet = await createSheet({ close: false, content: [input] });
+    enlargePage();
+    start(sheet, true);
+    await scrollSettled();
+
+    expect([window.scrollX, window.scrollY, document.activeElement]).toEqual([
+      0,
+      0,
+      input,
+    ]);
+  });
+
+  it('should bring the control of an element without a box into the content’s view, and keep the page where it is (#1230)', async () => {
+    const button = createHostWithoutBox();
+    const sheet = await createSheet({
+      close: false,
+      content: surroundWithText(button),
+    });
+    enlargePage();
+    start(sheet, true);
+    await scrollSettled();
+    await finish(sheet);
+
+    expect([
+      window.scrollX,
+      window.scrollY,
+      document.activeElement,
+      isInView(deepActiveElement()!, sheet.content),
+    ]).toEqual([0, 0, button, true]);
   });
 });
 

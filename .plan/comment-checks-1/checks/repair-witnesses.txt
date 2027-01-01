@@ -1,0 +1,18 @@
+The repair of reviewer-1 to reviewer-3 of ../../reviews/comment-checks-1/feature-proof-claude.md, read by the
+implementer on 2026-12-30. Each mutation of .scripts/checks/jsdoc-growth.ts ran once against the 27 rows of
+jsdoc-growth.node.test.ts.
+
+none: 27 pass; fails: none
+no --first-parent: 26 pass; fails: should count a merge into main as one change, and not the commits that it brings
+no path of a lower branch's rename: 26 pass; fails: should follow a file that a lower branch renames
+no names of export { }: 26 pass; fails: should report a declaration that a list exports
+no export default name: 26 pass; fails: should report a declaration that a default export of its name exports
+members in a body are read: 26 pass; fails: should not report what a function declares inside its body
+a deleting commit is not handled: 26 pass; fails: should start the row again where main deleted the file
+undocumented declarations left out: 25 pass; fails: should report a JSDoc that the branch adds to a declaration of main | should report a JSDoc that the branch removes from a declaration that stays
+a new JSDoc on main counts as growth: 26 pass; fails: should start the row at the commit of main that added the JSDoc
+no in-place default export: 26 pass; fails: should report a value that a default export declares in place, and its member
+no unnamed signatures: 26 pass; fails: should report a call signature, which has no name
+
+=== The command on merged units, each against its parent: the script at 0ec1b7d30 and the repaired one
+169812a68, 57a768c18, 0788e76a6 and 8b448bba1 print the same lines with both.

@@ -769,6 +769,116 @@ describe.each(FIELD_TAGS)('%s default value in the root (#742)', (tag) => {
   });
 });
 
+describe('mx-text-field type change', () => {
+  /** The form value of a native input after the same steps. */
+  function readNativeFormValue(
+    attributes: string,
+    act: (input: HTMLInputElement) => void = () => {},
+  ): FormDataEntryValue | null {
+    const form = document.createElement('form');
+    form.innerHTML = `<input name="f" ${attributes}>`;
+    document.body.append(form);
+    act(form.querySelector('input')!);
+
+    return new FormData(form).get('f');
+  }
+
+  function readField(
+    form: HTMLFormElement,
+    field: FieldElement,
+  ): readonly [
+    value: string | null,
+    formValue: FormDataEntryValue | null,
+    populated: boolean,
+  ] {
+    return [
+      field.value,
+      new FormData(form).get('f'),
+      field.matches(':state(populated)'),
+    ];
+  }
+
+  it.each([
+    ['value="abc" type="number"', '', false],
+    ['value=" a@b.c " type="email"', 'a@b.c', true],
+  ])(
+    'should submit the value of a native input with %s in the markup',
+    async (attributes, value, populated) => {
+      const { form, field } = await createFieldInForm(
+        'mx-text-field',
+        attributes,
+      );
+
+      expect(readNativeFormValue(attributes)).toBe(value);
+      expect(readField(form, field)).toEqual([value, value, populated]);
+    },
+  );
+
+  it('should submit an empty value, as a native input does, when the type becomes number after a script set the value', async () => {
+    const { form, field } = await createFieldInForm('mx-text-field');
+    field.value = 'abc';
+    field.setAttribute('type', 'number');
+
+    expect(
+      readNativeFormValue('', (input) => {
+        input.value = 'abc';
+        input.type = 'number';
+      }),
+    ).toBe('');
+    expect(readField(form, field)).toEqual(['', '', false]);
+  });
+
+  it('should submit the text without its spaces, as a native input does, when the type becomes email after the user typed it', async () => {
+    const { form, field } = await createFieldInForm('mx-text-field');
+    await userEvent.click(field);
+    await userEvent.keyboard(' a@b.c ');
+
+    expect(new FormData(form).get('f')).toBe(' a@b.c ');
+
+    field.setAttribute('type', 'email');
+
+    expect(
+      readNativeFormValue('', (input) => {
+        input.value = ' a@b.c ';
+        input.type = 'email';
+      }),
+    ).toBe('a@b.c');
+    expect(readField(form, field)).toEqual(['a@b.c', 'a@b.c', true]);
+  });
+
+  // The browsers differ in the value that the native input has once the type
+  // is removed, so the row compares the element with itself.
+  it('should submit its value after the type is removed', async () => {
+    const { form, field } = await createFieldInForm(
+      'mx-text-field',
+      'value="abc" type="number"',
+    );
+    field.removeAttribute('type');
+
+    expect(readField(form, field)).toEqual([
+      field.value,
+      field.value,
+      !!field.value,
+    ]);
+  });
+
+  it('should fire no event and keep following the value attribute when the type changes', async () => {
+    const { field } = await createFieldInForm('mx-text-field', 'value="5"');
+    const events: string[] = [];
+
+    for (const type of ['input', 'change']) {
+      field.addEventListener(type, () => {
+        events.push(type);
+      });
+    }
+
+    field.setAttribute('type', 'number');
+    field.setAttribute('value', '6');
+
+    expect([field.value, events]).toEqual(['6', []]);
+  });
+});
+
 describe('mx-multiline-text-field', () => {
   it('should grow the textarea by one line for each line typed', async () => {
     const field = createField('mx-multiline-text-field');
