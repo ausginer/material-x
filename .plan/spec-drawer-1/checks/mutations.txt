@@ -1,0 +1,297 @@
+The mutations of the side sheet with the page tree (repo:RD-294, #1358)
+By the implementer, 2027-01-01, in Chromium. Each is one change of the source, a
+new build of the site, and tests/rows/tree-sheet.node.test.ts without its rows
+of pages without scripts and with held scripts. The number is the plan's witness.
+
+Builds marked (no snapshot) were made with MX_SNAPSHOT=off. On such a build the
+unmutated source fails four rows too, those of "the reader's last place after
+Back" in Tokens, because the page is shorter until its elements upgrade. They
+are in the counts, and only the lists of 1b, 3, 6b, 6c and the second 11 have them. On the
+full build the unmutated source passes all the rows.
+
+## 1a the round button always shown (no snapshot)
+spec/tree-controls.ts
+  - const isHidden = isSummaryInView || wide.matches;
+  + const isHidden = false;
+  × should have one of them in view at each place of /material-x/spec/components/buttons/, in a window of 390×844
+  × should have one of them in view at each place of /material-x/spec/components/buttons/, in a window of 800×900
+  × should have one of them in view at each place of /material-x/components/buttons/, in a window of 390×844
+  × should have one of them in view at each place of /material-x/components/buttons/, in a window of 800×900
+  Tests  8 failed | 52 passed | 4 skipped (64)
+
+## 1b no controls on a component page (no snapshot)
+components/components-entry.ts
+  - setUpTreeControls(document);
+  × should have one of them in view at each place of /material-x/components/buttons/, in a window of 390×844
+  × should have one of them in view at each place of /material-x/components/buttons/, in a window of 800×900
+  × should cover no link or control with the button at the end of /material-x/components/buttons/, nor lie under a message, at 320px
+  × should cover no link or control with the button at the end of /material-x/components/buttons/, nor lie under a message, at 390px
+  × should cover no link or control with the button at the end of /material-x/components/buttons/, nor lie under a message, at 800px
+  × should open the tree in place and lead to the page's start when the sheet of /material-x/components/buttons/ can't be loaded
+  × should show no round button on /material-x/components/buttons/ from 840px
+  × should request the sheet's module of /material-x/components/buttons/ at the first opening
+  × should fit the window on /material-x/components/buttons/ from 240px, and leave 48px of the page beside it from 320px
+  × should leave the reader of /material-x/components/buttons/ in their place when the close button closes it
+  × should leave the reader of /material-x/components/buttons/ in their place when Escape closes it
+  × should leave the reader of /material-x/components/buttons/ in their place when a press beside it closes it
+  × should keep the text of /material-x/components/buttons/ in its place when it takes a tree that was open in place
+  × should close, and put the tree of /material-x/components/buttons/ in its column at the current page, when the window becomes wide
+  × should lead to the start with the first section, and back to the place and the section each time
+  × should be at the reader's last place after Back and a reload
+  × should be at the reader's last place after Back and a return from another page
+  × should lead to the start with the first section, and back to the place and the section each time
+  × should be at the reader's last place after Back and a reload
+  × should be at the reader's last place after Back and a return from another page
+  × should lead to the start with the first section, and back to the place and the section each time
+  × should be at the reader's last place after Back and a reload
+  × should be at the reader's last place after Back and a return from another page
+  Tests  23 failed | 37 passed | 4 skipped (64)
+
+## 2a the list opened at its top (no snapshot)
+spec/tree-sheet.ts
+  - sheet.showModal();
+  -     showCurrentPage();
+  + sheet.showModal();
+  × should open at the current page with its sections and the mark, under the field and the close button, which stay
+  Tests  5 failed | 55 passed | 4 skipped (64)
+
+## 2b the field focused (no snapshot)
+spec/tree-sheet.ts
+  - sheet.showModal();
+  + sheet.showModal();
+  +     sheet.querySelector<HTMLElement>('mx-text-field')?.focus();
+  × should open at the current page with its sections and the mark, under the field and the close button, which stay
+  Tests  5 failed | 55 passed | 4 skipped (64)
+
+## 2c the tree's styles for .spec-tree alone (no snapshot)
+styles/spec.styles.css
+  - .page-tree {
+  -   display: flex;
+  + .spec-tree .page-tree {
+  +   display: flex;
+  × should open at the current page with its sections and the mark, under the field and the close button, which stay
+  × should draw the tree as the column does
+  × should fit the window on /material-x/spec/components/buttons/ from 240px, and leave 48px of the page beside it from 320px
+  Tests  7 failed | 53 passed | 4 skipped (64)
+
+## 3 the tree copied into the sheet (no snapshot)
+spec/tree-sheet.ts
+  - sheet.append(nav);
+  + sheet.append(nav.cloneNode(true));
+  × should open at the current page with its sections and the mark, under the field and the close button, which stay
+  × should keep the page's one tree, with an opened group and the filter's text, from one opening to the next and in the column
+  × should close, and put the tree of /material-x/spec/components/buttons/ in its column at the current page, when the window becomes wide
+  × should close, and put the tree of /material-x/components/buttons/ in its column at the current page, when the window becomes wide
+  × should lead to the start of a spec page by mouse twice, and back to each place, on a page opened with no fragment
+  × should lead to the start of a spec page by mouse twice, and back to each place, on a page opened at the start's address
+  × should lead to the start of a spec page by Enter twice, and back to each place, on a page opened with no fragment
+  × should lead to the start of a spec page by Enter twice, and back to each place, on a page opened at the start's address
+  × should lead to the start with the first section, and back to the place and the section each time
+  × should lead to the start with the first section, and back to the place and the section each time
+  × should be at the reader's last place after Back and a reload
+  × should be at the reader's last place after Back and a return from another page
+  × should lead to the start with the first section, and back to the place and the section each time
+  × should be at the reader's last place after Back and a reload
+  × should be at the reader's last place after Back and a return from another page
+  Tests  15 failed | 45 passed | 4 skipped (64)
+
+## 4 the sheet 320px wide in each window (no snapshot)
+styles/spec.styles.css
+  - clamp(272px, 100vw - 48px, 320px)
+  + 320px
+  × should fit the window on /material-x/spec/components/buttons/ from 240px, and leave 48px of the page beside it from 320px
+  × should fit the window on /material-x/components/buttons/ from 240px, and leave 48px of the page beside it from 320px
+  Tests  6 failed | 54 passed | 4 skipped (64)
+
+## 5a no lock (no snapshot)
+styles/spec.styles.css
+  - .scroll-locked {
+  -   overflow: hidden;
+  + .scroll-locked {
+  +   overflow: visible;
+  × should leave the reader of /material-x/spec/components/buttons/ in their place when the close button closes it
+  × should leave the reader of /material-x/spec/components/buttons/ in their place when Escape closes it
+  × should leave the reader of /material-x/spec/components/buttons/ in their place when a press beside it closes it
+  × should leave the reader of /material-x/components/buttons/ in their place when the close button closes it
+  × should leave the reader of /material-x/components/buttons/ in their place when Escape closes it
+  × should leave the reader of /material-x/components/buttons/ in their place when a press beside it closes it
+  × should keep the width of a page whose scrollbar takes room
+  Tests  11 failed | 49 passed | 4 skipped (64)
+
+## 5b no room for the scrollbar (no snapshot)
+styles/spec.styles.css
+  - scrollbar-gutter: stable;
+  + scrollbar-gutter: auto;
+  × should keep the width of a page whose scrollbar takes room
+  Tests  5 failed | 55 passed | 4 skipped (64)
+
+## 6a the sheet closed after the link is followed (no snapshot)
+spec/tree-sheet.ts
+  - sheet.close();
+  -     keepPlace(document);
+  + setTimeout(() => {
+  +       sheet.close();
+  +     }, 100);
+  +     keepPlace(document);
+  × should lead to a section by mouse, from which Tab goes on, and back
+  × should lead to a section by Enter, from which Tab goes on, and back
+  Tests  6 failed | 54 passed | 4 skipped (64)
+
+## 6b the current page's link left as it is (no snapshot)
+spec/tree-sheet.ts
+  - link?.pathname !== location.pathname ||
+  + link?.pathname !== location.pathname ||
+  +       !link.hash ||
+  × should lead to the start of a spec page by mouse twice, and back to each place, on a page opened with no fragment
+  × should lead to the start of a spec page by mouse twice, and back to each place, on a page opened at the start's address
+  × should lead to the start of a spec page by Enter twice, and back to each place, on a page opened with no fragment
+  × should lead to the start of a spec page by Enter twice, and back to each place, on a page opened at the start's address
+  × should lead to the start with the first section, and back to the place and the section each time
+  × should be at the reader's last place after Back and a reload
+  × should be at the reader's last place after Back and a return from another page
+  × should lead to the start with the first section, and back to the place and the section each time
+  × should lead to the start with the first section, and back to the place and the section each time
+  × should be at the reader's last place after Back and a reload
+  × should be at the reader's last place after Back and a return from another page
+  Tests  11 failed | 49 passed | 4 skipped (64)
+
+## 6c, 11 the step's address left alone (no snapshot)
+spec/tree-sheet.ts
+  - } else if (location.hash) {
+  + } else if (location.hash === "#never") {
+  × should lead to the start of a spec page by mouse twice, and back to each place, on a page opened with no fragment
+  × should lead to the start of a spec page by mouse twice, and back to each place, on a page opened at the start's address
+  × should lead back to the place of a press on another section's link by mouse, for a reader who read on from a section's address, in a window of 390×844
+  × should lead back to the place of a press on the same section's link by mouse, for a reader who read on from a section's address, in a window of 390×844
+  × should lead back to the place of a press on the current page's link by mouse, for a reader who read on from a section's address, in a window of 390×844
+  × should lead back to the place of a press on another section's link by mouse, for a reader who read on from a section's address, in a window of 800×900
+  × should lead back to the place of a press on the same section's link by mouse, for a reader who read on from a section's address, in a window of 800×900
+  × should lead back to the place of a press on the current page's link by mouse, for a reader who read on from a section's address, in a window of 800×900
+  × should lead to the start of a spec page by Enter twice, and back to each place, on a page opened with no fragment
+  × should lead to the start of a spec page by Enter twice, and back to each place, on a page opened at the start's address
+  × should lead back to the place of a press on another section's link by Enter, for a reader who read on from a section's address, in a window of 390×844
+  × should lead back to the place of a press on the same section's link by Enter, for a reader who read on from a section's address, in a window of 390×844
+  × should lead back to the place of a press on the current page's link by Enter, for a reader who read on from a section's address, in a window of 390×844
+  × should lead back to the place of a press on another section's link by Enter, for a reader who read on from a section's address, in a window of 800×900
+  × should lead back to the place of a press on the same section's link by Enter, for a reader who read on from a section's address, in a window of 800×900
+  × should lead back to the place of a press on the current page's link by Enter, for a reader who read on from a section's address, in a window of 800×900
+  × should lead to the start with the first section, and back to the place and the section each time
+  × should lead to the start with the first section, and back to the place and the section each time
+  × should be at the reader's last place after Back and a reload
+  × should be at the reader's last place after Back and a return from another page
+  × should lead to the start with the first section, and back to the place and the section each time
+  × should be at the reader's last place after Back and a reload
+  × should be at the reader's last place after Back and a return from another page
+  Tests  23 failed | 37 passed | 4 skipped (64)
+
+## 11 the fragment taken only when it is the start's own (no snapshot)
+spec/tree-sheet.ts
+  - } else if (location.hash) {
+  + } else if (location.hash === `#${START_ID}`) {
+  × should lead back to the place of a press on another section's link by mouse, for a reader who read on from a section's address, in a window of 390×844
+  × should lead back to the place of a press on the same section's link by mouse, for a reader who read on from a section's address, in a window of 390×844
+  × should lead back to the place of a press on the current page's link by mouse, for a reader who read on from a section's address, in a window of 390×844
+  × should lead back to the place of a press on another section's link by mouse, for a reader who read on from a section's address, in a window of 800×900
+  × should lead back to the place of a press on the same section's link by mouse, for a reader who read on from a section's address, in a window of 800×900
+  × should lead back to the place of a press on the current page's link by mouse, for a reader who read on from a section's address, in a window of 800×900
+  × should lead back to the place of a press on another section's link by Enter, for a reader who read on from a section's address, in a window of 390×844
+  × should lead back to the place of a press on the same section's link by Enter, for a reader who read on from a section's address, in a window of 390×844
+  × should lead back to the place of a press on the current page's link by Enter, for a reader who read on from a section's address, in a window of 390×844
+  × should lead back to the place of a press on another section's link by Enter, for a reader who read on from a section's address, in a window of 800×900
+  × should lead back to the place of a press on the same section's link by Enter, for a reader who read on from a section's address, in a window of 800×900
+  × should lead back to the place of a press on the current page's link by Enter, for a reader who read on from a section's address, in a window of 800×900
+  × should be at the reader's last place after Back and a reload
+  × should be at the reader's last place after Back and a return from another page
+  × should be at the reader's last place after Back and a reload
+  × should be at the reader's last place after Back and a return from another page
+  Tests  16 failed | 44 passed | 4 skipped (64)
+
+## 7 the page's end without its room
+styles/spec.styles.css
+  - margin-block-end: 72px;
+  + margin-block-end: 0;
+  × should cover no link or control with the button at the end of /material-x/spec/components/buttons/, nor lie under a message, at 390px
+  × should cover no link or control with the button at the end of /material-x/spec/components/buttons/, nor lie under a message, at 800px
+  × should cover no link or control with the button at the end of /material-x/components/buttons/, nor lie under a message, at 390px
+  × should cover no link or control with the button at the end of /material-x/components/buttons/, nor lie under a message, at 800px
+  Tests  4 failed | 56 passed | 4 skipped (64)
+
+## 8 a control that only the sheet answers
+spec/tree-controls.ts
+  - openWithoutSheet();
+  × should open the tree in place and lead to the page's start when the sheet of /material-x/spec/components/buttons/ can't be loaded
+  × should open the tree in place and lead to the page's start when the sheet of /material-x/components/buttons/ can't be loaded
+  Tests  2 failed | 58 passed | 4 skipped (64)
+
+## 10a the tree left in the sheet in a wide window
+spec/tree-sheet.ts
+  - tree.append(nav);
+  -       showCurrentPage();
+  × should keep the page's one tree, with an opened group and the filter's text, from one opening to the next and in the column
+  × should close, and put the tree of /material-x/spec/components/buttons/ in its column at the current page, when the window becomes wide
+  × should close, and put the tree of /material-x/components/buttons/ in its column at the current page, when the window becomes wide
+  Tests  3 failed | 57 passed | 4 skipped (64)
+
+## 10b the sheet's module in the page's entry
+spec/tree-controls.ts
+  - const openTree =
+  + sheet = import('./tree-sheet.ts').then(({ createTreeSheet }) => createTreeSheet(document));
+  +   const openTree =
+  The build stops: its check finds that loading a page adds the sheet to it.
+  × should open the tree in place and lead to the page's start when the sheet of /material-x/spec/components/buttons/ can't be loaded
+  × should open the tree in place and lead to the page's start when the sheet of /material-x/components/buttons/ can't be loaded
+  × should request the sheet's module of /material-x/spec/components/buttons/ at the first opening
+  × should request the sheet's module of /material-x/components/buttons/ at the first opening
+  × should be at the reader's last place after Back and a reload
+  × should be at the reader's last place after Back and a return from another page
+  × should be at the reader's last place after Back and a reload
+  × should be at the reader's last place after Back and a return from another page
+  Tests  8 failed | 52 passed | 4 skipped (64)
+
+## 12a the fragment taken on a component page too
+spec/tree-sheet.ts
+  - target?.closest('.component-section')
+  + target?.closest('.never')
+  × should lead to the start with the first section, and back to the place and the section each time
+  × should be at the reader's last place after Back and a reload
+  × should be at the reader's last place after Back and a return from another page
+  × should lead to the start with the first section, and back to the place and the section each time
+  × should be at the reader's last place after Back and a reload
+  × should be at the reader's last place after Back and a return from another page
+  Tests  6 failed | 54 passed | 4 skipped (64)
+
+## 12b the link's step alone on a component page
+spec/tree-sheet.ts
+  - history.replaceState({ place: scrollY }, '');
+  -     history.scrollRestoration = 'manual';
+  × should be at the reader's last place after Back and a reload
+  × should be at the reader's last place after Back and a return from another page
+  × should lead to the start with the first section, and back to the place and the section each time
+  × should be at the reader's last place after Back and a reload
+  × should be at the reader's last place after Back and a return from another page
+  Tests  5 failed | 55 passed | 4 skipped (64)
+
+## A the place not kept current
+components/section-bar.ts
+  - if (readPlace() !== undefined) {
+  + if (readPlace() === -1) {
+  × should be at the reader's last place after Back and a reload
+  × should be at the reader's last place after Back and a return from another page
+  × should be at the reader's last place after Back and a reload
+  × should be at the reader's last place after Back and a return from another page
+  Tests  4 failed | 56 passed | 4 skipped (64)
+
+## B no scroll anchoring on the page
+styles/spec.styles.css
+  - /* The page stays in its place while the sheet is open. */
+  + html { overflow-anchor: none; }
+  + /* The page stays in its place while the sheet is open. */
+  × should keep the text of /material-x/spec/components/buttons/ in its place when it takes a tree that was open in place
+  × should keep the text of /material-x/components/buttons/ in its place when it takes a tree that was open in place
+
+## C a new entry keeps the mode of the one before
+components/section-bar.ts
+  - history.scrollRestoration = 'auto';
+  × should lead to the start with the first section, and back to the place and the section each time
+  × should lead to the start with the first section, and back to the place and the section each time
+  Tests  2 failed | 58 passed | 4 skipped (64)
