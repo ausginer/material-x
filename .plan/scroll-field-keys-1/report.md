@@ -2,6 +2,36 @@
 
 Read on 2027-01-01 at `main` `2992e0828`, and with the source of #1354 at `d0c4c0592` and at `be4333b19`, its head when this was written. **The cause is known, and the field is at fault, not the row.** #1354 has the same fault. No source is changed: the repair touches what #1354 changes and a sentence of `repo:RD-225` property 6, so an architect decides. A trial of it passes.
 
+**Since then, the [ruling](ruling.md) has decided, and the field is repaired** ([below](#the-repair)). The sections from _Cause_ on are about the source before the repair.
+
+## The repair
+
+Made on 2027-01-01 at `1da54d4dc`, on `863362209`, which has #1354's `be4333b19`. It follows `repo:RD-225` property 6, and only `useScrolling.ts` changes.
+
+- **What the field does.** At a key, a press or a screen reader's adjustment, `go` tells `travel` whether an older scroll can go on. Until the position first turns round, the scroll then chooses nothing. After the turn, the field follows the position as before.
+- **How the field knows that it still scrolls:** by `isMoving`, which is its own way, the user's scroll or a position that hasn't stood still for 200ms. A finger that is down doesn't count, because its scroll is no older one. A scroll without a key or a press before it behaves as before.
+- **Two cases that the trial missed.** An event without a move ended the trial's wait. And a move before the key whose event comes after it looked like a scroll beyond the number, so a scroll that the browser drops, as WebKit can, would have cost the key's number. The position is now read at the key.
+
+**The probes in Firefox,** with no load added ([readings](checks/repaired.txt)):
+
+| Series                         | Before   | Repaired   |
+| ------------------------------ | -------- | ---------- |
+| Arrows                         | 17 of 20 | 40 of 40   |
+| PageUp                         | 19 of 20 | 40 of 40   |
+| Unannounced scroll             | 10 of 10 | 20 of 20   |
+| The four of the glide together | 79 of 80 | 160 of 160 |
+
+**The rows:**
+
+- **The row that moves the position itself can be made.** The test does it in the key's own task, so no pause of the browser comes between two steps. On the source before the repair, it fails in Chromium in the one run that was made, and with the wait taken out it fails in the three engines. One variant has the user's scroll before the key, and one the field's own way.
+- **A scroll that the engine doesn't tell of** is made in the same way, and ends on its number with one `change`.
+- **PageUp after many ArrowDown, and PageUp in a wheel's glide,** are real keys and a real wheel. They show the fault only in Firefox, and there only at times, so the rows above are the sure ones.
+- **Each of 11 mutations fails a row** in Chromium, and the four main ones do in Firefox and WebKit too ([list](checks/mutations.txt)).
+- **On a busy machine:** with the page blocked for 260ms in every 600ms, all 11 rows pass in 12 of 12 runs in the three engines. That first showed that the number's size isn't at its end yet at times, so these rows don't read it.
+- **The suites:** the field's 379 rows pass in Chromium, and the scrolling file's 127 in Firefox.
+
+**Not read:** a press on a number and a screen reader's adjustment, which use the same code as a key, a key that turns a finger's fling back, and the merge queue's runners.
+
 ## Cause
 
 1. Each key starts a smooth scroll of the field's own, which replaces the one before it. **Firefox keeps the speed of the replaced scroll,** so after a turn back the position goes on the old way, by up to 9.6 rows in these runs, and then comes back. That the speed is kept is inferred from the positions.

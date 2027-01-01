@@ -1,0 +1,84 @@
+# Mutations of the repair in useScrolling.ts, 2027-01-01, and the rows of "A key while the field still scrolls" that
+# fail with each. All but M5 ran before the finger's row and the read of the size got their last form. Without a mutation, the group's rows pass in the three engines. Runner cuts long titles with "…".
+
+chromium M1, the older scroll is never waited for:
+  should keep its number while the user's scroll goes on before it turns back
+  should keep its number while the field's own way goes on before it turns back
+  should end on 50 after a scroll that goes on beyond its number and rests at 50
+  should end on 50 after a scroll that goes on beyond its number and rests at 50.25
+  should follow a scroll at once that goes on after the older one turned…
+
+chromium M2, a scroll that rests beyond the number is dropped:
+  should end on 50 after a scroll that goes on beyond its number and rests at 50
+  should end on 50 after a scroll that goes on beyond its number and rests at 50.25
+
+chromium M3, an event without a move counts as a turn:
+  should keep its number while the user's scroll goes on before it turns back
+  should keep its number while the field's own way goes on before it turns back
+  should end on 50 after a scroll that goes on beyond its number and rests at 50
+  should end on 50 after a scroll that goes on beyond its number and rests at 50.25
+
+chromium M4, the move before the key counts as one after it:
+  should go to its number when the browser drops the scroll to it
+
+chromium M5, a finger that is down is waited for too:
+  should follow a finger that stays down, at once
+
+chromium M6, only the field's own way is waited for:
+  should keep its number while the user's scroll goes on before it turns back
+  should end on 50 after a scroll that goes on beyond its number and rests at 50
+  should end on 50 after a scroll that goes on beyond its number and rests at 50.25
+  should follow a scroll at once that goes on after the older one turned…
+
+chromium M7, the number where the scroll rests isn't chosen:
+  should end on 50 after a scroll that goes on beyond its number and rests at 50
+
+chromium M8, the wait goes on after the turn:
+  should follow a scroll at once that goes on after the older one turned…
+
+chromium M9, the way out counts in the distance:
+  should keep its number while the user's scroll goes on before it turns back
+  should keep its number while the field's own way goes on before it turns back
+  should end on 50 after a scroll that goes on beyond its number and rests at 50
+  should end on 50 after a scroll that goes on beyond its number and rests at 50.25
+  should follow a scroll at once that goes on after the older one turned…
+
+chromium M10, a key at rest waits too:
+  should follow a scroll at once that begins after a key at rest
+
+chromium M11, only the user's scroll is waited for:
+  should keep its number while the field's own way goes on before it turns back
+
+firefox M1, the older scroll is never waited for:
+  should keep its number while the user's scroll goes on before it turns back
+  should keep its number while the field's own way goes on before it turns back
+  should end on 50 after a scroll that goes on beyond its number and rests at 50
+  should end on 50 after a scroll that goes on beyond its number and rests at 50.25
+  should follow a scroll at once that goes on after the older one turned…
+
+firefox M2, a scroll that rests beyond the number is dropped:
+  should end on 50 after a scroll that goes on beyond its number and rests at 50
+  should end on 50 after a scroll that goes on beyond its number and rests at 50.25
+
+firefox M4, the move before the key counts as one after it:
+  should go to its number when the browser drops the scroll to it
+
+firefox M8, the wait goes on after the turn:
+  should follow a scroll at once that goes on after the older one turned…
+
+webkit M1, the older scroll is never waited for:
+  should keep its number while the user's scroll goes on before it turns back
+  should keep its number while the field's own way goes on before it turns back
+  should end on 50 after a scroll that goes on beyond its number and rests at 50
+  should end on 50 after a scroll that goes on beyond its number and rests at 50.25
+  should follow a scroll at once that goes on after the older one turned…
+
+webkit M2, a scroll that rests beyond the number is dropped:
+  should end on 50 after a scroll that goes on beyond its number and rests at 50
+  should end on 50 after a scroll that goes on beyond its number and rests at 50.25
+
+webkit M4, the move before the key counts as one after it:
+  should go to its number when the browser drops the scroll to it
+
+webkit M8, the wait goes on after the turn:
+  should follow a scroll at once that goes on after the older one turned…
