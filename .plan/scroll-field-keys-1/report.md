@@ -1,6 +1,6 @@
 # Quick arrow keys that turn back leave a scroll field on another number in Firefox (#1272 r1)
 
-Read on 2027-01-01 at `main` `2992e0828`, and with the source of #1354 at `d0c4c0592`. **The cause is known, and the field is at fault, not the row.** #1354 has the same fault. No source is changed: the repair touches what #1354 changes and a sentence of `repo:RD-225` property 6, so an architect decides. A trial of it passes.
+Read on 2027-01-01 at `main` `2992e0828`, and with the source of #1354 at `d0c4c0592` and at `be4333b19`, its head when this was written. **The cause is known, and the field is at fault, not the row.** #1354 has the same fault. No source is changed: the repair touches what #1354 changes and a sentence of `repo:RD-225` property 6, so an architect decides. A trial of it passes.
 
 ## Cause
 
@@ -28,28 +28,31 @@ At 451 the position is 1.53 rows from 53, and was 0.97 at the key: 0.56 farther.
 
 ## Readings
 
-Right runs in Firefox, at a load of 31 to 78 on 12 cores from other sessions' work. The probe added one browser and no other load ([all readings](checks/readings.txt), [probe](probes/quick-keys.ts)).
+Right runs in Firefox, at a load of 19 to 78 on 12 cores from other sessions' work. The probe added one browser and no other load ([all readings](checks/readings.txt), [probe](probes/quick-keys.ts)).
 
 - **Arrows:** 20 ArrowDown and 12 ArrowUp, the row of #1272.
 - **Page:** 20 ArrowDown and one PageUp.
 - **Unannounced:** 3 ArrowDown, and then a smooth scroll by a script, which stands for a scroll that tells of no finger and no wheel. It has to win, by property 6.
 
-| Source          | Arrows   | Page     | Unannounced |
-| --------------- | -------- | -------- | ----------- |
-| `main`          | 29 of 80 | 48 of 60 | 20 of 20    |
-| #1354           | 25 of 40 | 26 of 40 | 10 of 10    |
-| Way 1 on `main` | 40 of 40 | 40 of 40 | 20 of 20    |
-| Way 1 on #1354  | 20 of 20 | 20 of 20 | 10 of 10    |
-| Way 2 on `main` | 20 of 20 | 20 of 20 | 3 of 10     |
-| Way 3 on `main` | 5 of 20  | 5 of 20  | 10 of 10    |
+| Source                        | Arrows   | Page     | Unannounced |
+| ----------------------------- | -------- | -------- | ----------- |
+| `main`                        | 29 of 80 | 48 of 60 | 20 of 20    |
+| #1354 at `d0c4c0592`          | 25 of 40 | 26 of 40 | 10 of 10    |
+| #1354 at `be4333b19`          | 22 of 40 | 34 of 40 | 20 of 20    |
+| Way 1 on `main`               | 40 of 40 | 40 of 40 | 20 of 20    |
+| Way 1 on #1354 at `d0c4c0592` | 20 of 20 | 20 of 20 | 10 of 10    |
+| Way 1 on #1354 at `be4333b19` | 20 of 20 | 20 of 20 | 10 of 10    |
+| Way 2 on `main`               | 20 of 20 | 20 of 20 | 3 of 10     |
+| Way 3 on `main`               | 5 of 20  | 5 of 20  | 10 of 10    |
 
-The rates of `main` and #1354 change with the load from run to run, so they don't show that one is better. Chromium had no wrong run on `main` or with way 1, and WebKit none with way 1.
+The rates of `main` and #1354 change from run to run, so they don't show that one is better. At a load of 20 to 28 the row of #1272 still failed in 18 of 40 runs on #1354, so a machine needn't be very busy. Chromium had no wrong run on `main` or with way 1, and WebKit none with way 1.
 
 ## Ways
 
 1. **Wait until the scroll turns, and judge at the rest.** Recommended. When the field's own scroll replaces another of its own, the field keeps its destination until the scroll first turns round. A scroll that comes to rest beyond the destination without a turn is the user's, and its row is taken then ([trial](probes/until-turn-then-rest.patch.txt), [on #1354](probes/until-turn-then-rest-on-1354.patch.txt)).
    - **Cost:** about 20 lines and one variable. An unannounced scroll that starts during quick keys changes the value only once it rests, with one `input`. Property 6 says _"The value then follows the scrolling"_, so it needs an amendment.
-   - **After #1354:** the patch for `main` merges with it without a conflict and is then wrong. `take` gets an index on `main` and a place in #1354, both numbers, so no type error tells. The second patch is right there.
+   - **After #1354:** the patch for `main` merges with it without a conflict and is then wrong. `take` gets an index on `main` and a place in #1354, both numbers, so no type error tells. The second patch is for `be4333b19`.
+   - **Put a trial in by hand, or at its own commit.** The patches have no context lines, because `git diff --check` refuses them, so `patch` puts them in wrong places of another version and reports no error. The other four are for `2992e0828`.
 2. **Wait until the scroll turns, and nothing more** ([trial](probes/until-turn.patch.txt)). About 10 lines. An unannounced scroll is lost, and the field jumps back to its number, which property 6 forbids.
 3. **Stop the old scroll before a turn back** ([trial](probes/stop-first.patch.txt)). Worse than `main`. Why wasn't read.
 4. **A larger distance than half a row.** Not tried. The position went up to 9.6 rows too far, so a distance that is safe for the keys would leave most of the user's scrolling unseen.

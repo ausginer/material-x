@@ -4,9 +4,9 @@
 +  // The way of the scroll that the field's own one replaced, which goes on for a
 +  // while: -1, 1 or 0, and undefined until the next scroll event tells.
 +  let carried: number | undefined = 0;
-@@ -350,0 +354 @@
+@@ -337,0 +341 @@
 +    carried = destination === null ? 0 : undefined;
-@@ -424,0 +429,11 @@
+@@ -414,0 +419,11 @@
 +    // A replaced scroll turns back before it ends, so one that has stopped
 +    // beyond the destination is the user's.
 +    if (
@@ -18,9 +18,9 @@
 +      take(middle);
 +    }
 +
-@@ -526,0 +542 @@
+@@ -531,0 +547 @@
 +    const sign = Math.sign(scroller.scrollTop - top);
-@@ -537 +553,7 @@
+@@ -542 +558,7 @@
 -      nearest = Math.min(nearest, left);
 +      carried ??= sign;
 +
