@@ -1,0 +1,74 @@
+import { afterAll, it } from 'vitest';
+import { server } from 'vitest/browser';
+import '../../src/button/icon-button.ts';
+import '../../src/icon/icon.ts';
+import '../../src/select/select.ts';
+import '../../src/text-field/multiline-text-field.ts';
+import '../../src/text-field/text-field.ts';
+import { nextPaint } from '../browser.ts';
+
+// A field whose height the page fixes, as built and with two trials:
+// "item": the slot has a smallest height of its content.
+// "row": the flexible row has a smallest height of its content.
+// The third trial, "split", was a change of the sheet, which checks/fixed-height.txt has. It was read with the one trial `split: ''` here.
+const TRIALS: Record<string, string> = {
+  built: '',
+  item: '.lead, .trail { min-block-size: min-content; }',
+  row: ':host { grid-template-rows: minmax(min-content, 0px) minmax(min-content, auto) minmax(min-content, 1fr) min-content !important; }',
+};
+const BUTTON = (slot: string, size = '') =>
+  `<mx-icon-button slot="${slot}" ${size} aria-label="c"><mx-icon>close</mx-icon></mx-icon-button>`;
+const CONTENTS: Record<string, string> = {
+  none: '',
+  icon: '<mx-icon slot="lead">close</mx-icon>',
+  button: BUTTON('lead'),
+  'two buttons': BUTTON('lead') + BUTTON('lead'),
+  'large button': BUTTON('lead', 'size="large"'),
+  'box 72': '<div slot="lead" style="inline-size:24px;block-size:72px"></div>',
+};
+const STATES: Record<string, string> = {
+  auto: '',
+  '40px': 'block-size:40px',
+  '56px': 'block-size:56px',
+  '80px': 'block-size:80px',
+  '100px': 'block-size:100px',
+  '200px': 'block-size:200px',
+  'row 80px': 'ROW',
+  'container 120px at 80px': 'block-size:80px;--md-text-field-container-height:120px',
+};
+const LONG = Array.from({ length: 12 }, (_, i) => 'line ' + i).join('\n');
+const rows: string[] = [];
+afterAll(() => {
+  throw new Error('\n## probe\n' + rows.join('\n') + '\n## end');
+});
+
+it('reads', async () => {
+  for (const [trial, css] of Object.entries(TRIALS))
+    for (const tag of ['mx-text-field', 'mx-multiline-text-field', 'mx-multiline-text-field long', 'mx-select'])
+      for (const outlined of [false, true])
+        for (const [state, style] of Object.entries(STATES))
+          for (const [name, content] of Object.entries(CONTENTS)) {
+            const field: any = document.createElement(tag.split(' ')[0]!);
+            field.toggleAttribute('outlined', outlined);
+            field.style.cssText = 'inline-size:300px;' + (style === 'ROW' ? '' : style);
+            field.innerHTML = '<span slot="label">Name</span>' + content + '<span slot="support">Support</span>' + (tag === 'mx-select' ? '<mx-option>Ann</mx-option>' : '');
+            const row = document.createElement('div');
+            row.style.cssText = style === 'ROW' ? 'display:flex;block-size:80px' : '';
+            row.append(field);
+            document.body.replaceChildren(row);
+            const sheet = new CSSStyleSheet();
+            sheet.replaceSync(css);
+            field.shadowRoot.adoptedStyleSheets = [...field.shadowRoot.adoptedStyleSheets, sheet];
+            field.value = tag.endsWith('long') ? LONG : 'Ann';
+            await nextPaint();
+            const box = (e: Element) => e.getBoundingClientRect();
+            const origin = box(field.shadowRoot.querySelector('.notched-outline'));
+            const at = (e: Element | null) => {
+              if (!e) return '-';
+              const r = box(e.shadowRoot?.querySelector('button') ?? e);
+              return Math.round(r.top - origin.top) + '..' + Math.round(r.bottom - origin.top);
+            };
+            const leads = [...field.querySelectorAll('[slot=lead]')].map(at).join('+') || '-';
+            rows.push([server.browser, trial, tag, outlined ? 'outlined' : 'filled', state, name, 'element ' + Math.round(box(field).height), 'container ' + Math.round(origin.height), 'content ' + leads, 'value ' + at(field.shadowRoot.querySelector('.input')), 'support ' + at(field.querySelector('[slot=support]'))].join(' | '));
+          }
+}, 300000);

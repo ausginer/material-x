@@ -1,6 +1,6 @@
 # An icon button in a field stands where an icon stands (#1400)
 
-One architect session does this unit whole. The contract is [#1400](https://github.com/ausginer/material-x/issues/1400) at revision 1. This plan has the approach, the readings and the work.
+One architect session does this unit whole. The contract is [#1400](https://github.com/ausginer/material-x/issues/1400) at revision 2. This plan has the approach, the readings and the work. [After the feature proof](#after-the-feature-proof) has the rulings on its findings and the work that is left.
 
 ## The cause
 
@@ -13,7 +13,7 @@ The placement of the two slots is computed for content that is one icon high. A 
 **The solution is in the project already,** in `core/styles/field/field.styles.css`:
 
 - `.label::before` is a hidden line in the label's own box, with the paddings of the placement height as its margin. It places the label at rest, and follows an enlarged text.
-- `.prefix` and `.suffix` span the flexible row `r`, so a higher one moves no other part.
+- `.prefix` and `.suffix` span the flexible row `r`, so a higher one moves no other part. This is enough only while the field takes its height from its content ([button-1](#button-1-is-repaired)).
 
 The slots take both. Every length follows from `--_placement-height`, `--_band-line-height` and `--_field-line-height`, and none is an icon's or 56px. So #1300 can change the height and the band, and the rule holds.
 
@@ -71,3 +71,73 @@ No image changes, because no visual row has a button or a box in these slots. Th
 
 - Where a button stands in the direction of the text. Its box is as far from the field's edge as an icon's, so its own icon is 8px further in.
 - A real phone.
+
+## After the feature proof
+
+The [feature proof](../reviews/field-icon-button-1/feature-proof-claude.md) at `ae0695ecf` has three findings. The coordinator asked for the rulings on 2027-01-02. They are in revision 2 of #1400.
+
+### button-1 is repaired
+
+**The finding is right, and its tier stays.** Property 2 holds when the page fixes the field's height too.
+
+- **The field already refuses to be lower than its parts.** With `block-size: 40px` its container is 56px high, and reaches past the element's foot with the supporting text. The value's line has a smallest height for this. Before this unit, the container held higher content in the same way.
+- **The page didn't ask for the overlap.** A row that stretches its items gives a field a fixed height too. The result now is a button over the supporting text, which is worse than on `main`.
+- **The cost is small.** In a trial, a few lines of the grid and one of the slots were enough.
+
+**The cause is the plan's:** a grid gives an item that spans a flexible row no room from it when the height is fixed. So the slots can't get their room from `r` alone.
+
+**The approach that held: a part of `r` that isn't flexible.** `r` is two rows, the first as high as its content needs and the second flexible. The slots end at the first, and every other part spans both. The row `a` keeps its line's height, as `b` does, so the select's arrow stays. The [readings](checks/fixed-height.txt), by their [probe](probes/fixed-height.browser.test.ts.txt), have 384 cases in each of the three engines:
+
+- no content is outside its container;
+- only fields with content higher than the container change, read in Chromium against the built ones;
+- a multiline field with 12 lines scrolls as before;
+- the rows of the text fields and the select pass.
+
+**Two other ways failed,** in Chromium:
+
+- **A smallest height of `min-content` on the slot** changes nothing.
+- **The flexible row with a smallest height of its content** holds the box, but a multiline field is then as high as all its lines, and no longer scrolls.
+
+The implementer designs the code, and may choose another way that has the properties.
+
+### button-2 is accepted, and the contract says it
+
+**Several elements in one slot stand side by side.** It is property 4 of #1400 now, with a row. The field then keeps its height, which is what this unit is for, and a stack of two would make it 80px high again. Property 3 is about one icon.
+
+- **Material's page** names one leading and one trailing icon, and says nothing of several in one place.
+- **The package's pages and JSDoc** owe no text. They say nothing of how a slot places its content, and nothing in them becomes false.
+- **The pull request's description** names the change.
+
+### button-3 is accepted
+
+Both sentences are wrong, and the repair of button-1 changes what they describe. The comment has to be true for the three elements, at a fixed height and in a multiline field higher than 56px. The supporting text and the counter do move.
+
+### None of it waits for #1300
+
+#1300 changes the same sheet after this unit, and its [plan](https://github.com/ausginer/material-x/blob/material-x/fields-expressive-1/.plan/fields-expressive-1/fields-expressive-plan.md) keeps the grid of the filled field for both styles.
+
+- **button-1** is this unit's own regression, so it can't reach `main` first.
+- **The rules and the rows carry over.** They follow from the container height, which #1300 keeps at 56px, and the rows compare a field with itself or with its box. #1300's 16px beside an icon changes only the place in the direction of the text, which #1400 doesn't name.
+
+### The work that is left
+
+1. **The repair of button-1,** and the comments of the grid and of the slots with it, as button-3 asks.
+2. **The rows,** for each element, slot and style of the file `field-icon-button.browser.test.ts`:
+
+   | Row | Property of #1400 | At `ae0695ecf` |
+   | --- | --- | --- |
+   | A box of 72px at `block-size: 56px`, with a supporting text: the box is inside the container, and the supporting text is below it | 2 | Fails |
+   | Two icon buttons in one slot: both middles and the field's height are an icon's, and the second starts where the first ends | 4 | Passes, and fails at `cbfb0121e` |
+   | A multiline field at a fixed height, with more lines than fit: the container has the height that the page leaves it, and the lines scroll | 3 | Passes |
+
+   The third is owed only if no row fails with its mutation below.
+
+3. **The mutations for the report:** the slots in the flexible row, as at `ae0695ecf`; the slots as a block and not in a row; and the flexible row with a smallest height of its content, which has to fail a row on scrolling.
+4. **The report and the pull request's description:** the fixed height, and several elements in one slot.
+
+This doesn't wait for the repair of #1381. Its merge comes after, and the recheck reads both.
+
+### Not read after the feature proof
+
+- The visual rows with the trial, which run in CI.
+- A prefix or a suffix higher than the container in a field of a fixed height. It spans the flexible row too, before this unit as well, so it may be outside the container. #1400 doesn't name it.

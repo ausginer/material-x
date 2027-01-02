@@ -1,0 +1,206 @@
+The places of a field's parts when the page fixes the field's height, as built at ae0695ecf and with three trials. Each place is from the container's top edge, in px.
+By probes/fixed-height.browser.test.ts.txt, which runs as a file in packages/material-x/tests/text-field/.
+
+The cases: the three elements, and the multiline one with 12 lines too ("long"), filled and outlined, each with a label and a supporting text; six contents of "lead"; eight heights. That is 384 cases for each trial.
+
+States with content outside the container, in Chromium:
+  built  72 of 384
+  item   72 of 384   the slot with "min-block-size: min-content": no case changes
+  row    0 of 384    the flexible row with a smallest height of its content: a long multiline field no longer scrolls (below)
+  split  0 of 384    the row r in two, as in the change below
+
+With "split", the container, the content and the value have the same places in Firefox and WebKit as in Chromium, in each of the 384 cases. 72 cases differ from the built ones, and all have the large button or the box of 72px.
+
+The existing rows with "split" in place, in the files field-icon-button, field-enlarged, field-press and field-higher, in text-field* and multiline* of tests/text-field/, and in tests/select/. Visual rows weren't run.
+  Chromium  1748 passed, 11 skipped
+  Firefox   1587 passed, 172 skipped
+  WebKit    1589 passed, 170 skipped
+
+## The change of "split", which is evidence and not the code to write
+
+diff --git a/packages/material-x/src/core/styles/field/field.styles.css b/packages/material-x/src/core/styles/field/field.styles.css
+index 3ad1d7ba7..5fc5da6d8 100644
+--- a/packages/material-x/src/core/styles/field/field.styles.css
++++ b/packages/material-x/src/core/styles/field/field.styles.css
+@@ -160,7 +160,8 @@
+    */
+   grid-template:
+     'b b b b b b b b b' minmax(min-content, 0px)
+-    'a L P I I I S T z' minmax(min-content, auto)
++    'a L P I I I S T z' minmax(min-content, 0px)
++    'r r r r r r r r r' minmax(min-content, auto)
+     'r r r r r r r r r' 1fr
+     's s s s s s s s s' 0 /
+     var(--_padding-inline-start) /* a */
+@@ -266,6 +267,7 @@ slot:has-slotted {
+   --_input-column-size: 1fr;
+ 
+   grid-template-rows:
++    minmax(min-content, 0px)
+     minmax(min-content, 0px)
+     minmax(min-content, auto)
+     1fr
+@@ -459,7 +461,7 @@ slot:has-slotted {
+  */
+ .trail,
+ .lead {
+-  grid-row: b / r;
++  grid-row: b / span 3;
+   align-self: start;
+   align-items: center;
+   line-height: 0;
+## "row": a multiline field with 12 lines, in Chromium
+
+chromium | row | mx-multiline-text-field long | filled | 40px | none | element 40 | container 320 | content - | value 24..312 | support 325..339
+chromium | row | mx-multiline-text-field long | filled | 40px | icon | element 40 | container 320 | content 16..40 | value 24..312 | support 325..339
+chromium | row | mx-multiline-text-field long | filled | 100px | none | element 100 | container 320 | content - | value 24..312 | support 325..339
+chromium | row | mx-multiline-text-field long | filled | 100px | icon | element 100 | container 320 | content 16..40 | value 24..312 | support 325..339
+chromium | row | mx-multiline-text-field long | filled | 200px | none | element 200 | container 320 | content - | value 24..312 | support 325..339
+chromium | row | mx-multiline-text-field long | filled | 200px | icon | element 200 | container 320 | content 16..40 | value 24..312 | support 325..339
+
+## The cases that "split" changes, in Chromium: as built, then with "split"
+
+chromium | built | mx-text-field | filled | 40px | large button | element 40 | container 56 | content 0..96 | value 24..48 | support 61..75
+chromium | split | mx-text-field | filled | 40px | large button | element 40 | container 96 | content 0..96 | value 24..48 | support 101..115
+chromium | built | mx-text-field | filled | 40px | box 72 | element 40 | container 56 | content 0..72 | value 24..48 | support 61..75
+chromium | split | mx-text-field | filled | 40px | box 72 | element 40 | container 72 | content 0..72 | value 24..48 | support 77..91
+chromium | built | mx-text-field | filled | 56px | large button | element 56 | container 56 | content 0..96 | value 24..48 | support 61..75
+chromium | split | mx-text-field | filled | 56px | large button | element 56 | container 96 | content 0..96 | value 24..48 | support 101..115
+chromium | built | mx-text-field | filled | 56px | box 72 | element 56 | container 56 | content 0..72 | value 24..48 | support 61..75
+chromium | split | mx-text-field | filled | 56px | box 72 | element 56 | container 72 | content 0..72 | value 24..48 | support 77..91
+chromium | built | mx-text-field | filled | 80px | large button | element 80 | container 60 | content 0..96 | value 24..48 | support 65..79
+chromium | split | mx-text-field | filled | 80px | large button | element 80 | container 96 | content 0..96 | value 24..48 | support 101..115
+chromium | built | mx-text-field | filled | 80px | box 72 | element 80 | container 60 | content 0..72 | value 24..48 | support 65..79
+chromium | split | mx-text-field | filled | 80px | box 72 | element 80 | container 72 | content 0..72 | value 24..48 | support 77..91
+chromium | built | mx-text-field | filled | 100px | large button | element 100 | container 80 | content 0..96 | value 24..48 | support 85..99
+chromium | split | mx-text-field | filled | 100px | large button | element 100 | container 96 | content 0..96 | value 24..48 | support 101..115
+chromium | built | mx-text-field | filled | row 80px | large button | element 80 | container 60 | content 0..96 | value 24..48 | support 65..79
+chromium | split | mx-text-field | filled | row 80px | large button | element 80 | container 96 | content 0..96 | value 24..48 | support 101..115
+chromium | built | mx-text-field | filled | row 80px | box 72 | element 80 | container 60 | content 0..72 | value 24..48 | support 65..79
+chromium | split | mx-text-field | filled | row 80px | box 72 | element 80 | container 72 | content 0..72 | value 24..48 | support 77..91
+chromium | built | mx-text-field | outlined | 40px | large button | element 40 | container 56 | content 0..96 | value 16..40 | support 61..75
+chromium | split | mx-text-field | outlined | 40px | large button | element 40 | container 96 | content 0..96 | value 16..40 | support 101..115
+chromium | built | mx-text-field | outlined | 40px | box 72 | element 40 | container 56 | content 0..72 | value 16..40 | support 61..75
+chromium | split | mx-text-field | outlined | 40px | box 72 | element 40 | container 72 | content 0..72 | value 16..40 | support 77..91
+chromium | built | mx-text-field | outlined | 56px | large button | element 56 | container 56 | content 0..96 | value 16..40 | support 61..75
+chromium | split | mx-text-field | outlined | 56px | large button | element 56 | container 96 | content 0..96 | value 16..40 | support 101..115
+chromium | built | mx-text-field | outlined | 56px | box 72 | element 56 | container 56 | content 0..72 | value 16..40 | support 61..75
+chromium | split | mx-text-field | outlined | 56px | box 72 | element 56 | container 72 | content 0..72 | value 16..40 | support 77..91
+chromium | built | mx-text-field | outlined | 80px | large button | element 80 | container 60 | content 0..96 | value 16..40 | support 65..79
+chromium | split | mx-text-field | outlined | 80px | large button | element 80 | container 96 | content 0..96 | value 16..40 | support 101..115
+chromium | built | mx-text-field | outlined | 80px | box 72 | element 80 | container 60 | content 0..72 | value 16..40 | support 65..79
+chromium | split | mx-text-field | outlined | 80px | box 72 | element 80 | container 72 | content 0..72 | value 16..40 | support 77..91
+chromium | built | mx-text-field | outlined | 100px | large button | element 100 | container 80 | content 0..96 | value 16..40 | support 85..99
+chromium | split | mx-text-field | outlined | 100px | large button | element 100 | container 96 | content 0..96 | value 16..40 | support 101..115
+chromium | built | mx-text-field | outlined | row 80px | large button | element 80 | container 60 | content 0..96 | value 16..40 | support 65..79
+chromium | split | mx-text-field | outlined | row 80px | large button | element 80 | container 96 | content 0..96 | value 16..40 | support 101..115
+chromium | built | mx-text-field | outlined | row 80px | box 72 | element 80 | container 60 | content 0..72 | value 16..40 | support 65..79
+chromium | split | mx-text-field | outlined | row 80px | box 72 | element 80 | container 72 | content 0..72 | value 16..40 | support 77..91
+chromium | built | mx-multiline-text-field | filled | 40px | large button | element 40 | container 56 | content 0..96 | value 24..48 | support 61..75
+chromium | split | mx-multiline-text-field | filled | 40px | large button | element 40 | container 96 | content 0..96 | value 24..88 | support 101..115
+chromium | built | mx-multiline-text-field | filled | 40px | box 72 | element 40 | container 56 | content 0..72 | value 24..48 | support 61..75
+chromium | split | mx-multiline-text-field | filled | 40px | box 72 | element 40 | container 72 | content 0..72 | value 24..64 | support 77..91
+chromium | built | mx-multiline-text-field | filled | 56px | large button | element 56 | container 56 | content 0..96 | value 24..48 | support 61..75
+chromium | split | mx-multiline-text-field | filled | 56px | large button | element 56 | container 96 | content 0..96 | value 24..88 | support 101..115
+chromium | built | mx-multiline-text-field | filled | 56px | box 72 | element 56 | container 56 | content 0..72 | value 24..48 | support 61..75
+chromium | split | mx-multiline-text-field | filled | 56px | box 72 | element 56 | container 72 | content 0..72 | value 24..64 | support 77..91
+chromium | built | mx-multiline-text-field | filled | 80px | large button | element 80 | container 60 | content 0..96 | value 24..52 | support 65..79
+chromium | split | mx-multiline-text-field | filled | 80px | large button | element 80 | container 96 | content 0..96 | value 24..88 | support 101..115
+chromium | built | mx-multiline-text-field | filled | 80px | box 72 | element 80 | container 60 | content 0..72 | value 24..52 | support 65..79
+chromium | split | mx-multiline-text-field | filled | 80px | box 72 | element 80 | container 72 | content 0..72 | value 24..64 | support 77..91
+chromium | built | mx-multiline-text-field | filled | 100px | large button | element 100 | container 80 | content 0..96 | value 24..72 | support 85..99
+chromium | split | mx-multiline-text-field | filled | 100px | large button | element 100 | container 96 | content 0..96 | value 24..88 | support 101..115
+chromium | built | mx-multiline-text-field | filled | row 80px | large button | element 80 | container 60 | content 0..96 | value 24..52 | support 65..79
+chromium | split | mx-multiline-text-field | filled | row 80px | large button | element 80 | container 96 | content 0..96 | value 24..88 | support 101..115
+chromium | built | mx-multiline-text-field | filled | row 80px | box 72 | element 80 | container 60 | content 0..72 | value 24..52 | support 65..79
+chromium | split | mx-multiline-text-field | filled | row 80px | box 72 | element 80 | container 72 | content 0..72 | value 24..64 | support 77..91
+chromium | built | mx-multiline-text-field | outlined | 40px | large button | element 40 | container 56 | content 0..96 | value 16..40 | support 61..75
+chromium | split | mx-multiline-text-field | outlined | 40px | large button | element 40 | container 96 | content 0..96 | value 16..80 | support 101..115
+chromium | built | mx-multiline-text-field | outlined | 40px | box 72 | element 40 | container 56 | content 0..72 | value 16..40 | support 61..75
+chromium | split | mx-multiline-text-field | outlined | 40px | box 72 | element 40 | container 72 | content 0..72 | value 16..56 | support 77..91
+chromium | built | mx-multiline-text-field | outlined | 56px | large button | element 56 | container 56 | content 0..96 | value 16..40 | support 61..75
+chromium | split | mx-multiline-text-field | outlined | 56px | large button | element 56 | container 96 | content 0..96 | value 16..80 | support 101..115
+chromium | built | mx-multiline-text-field | outlined | 56px | box 72 | element 56 | container 56 | content 0..72 | value 16..40 | support 61..75
+chromium | split | mx-multiline-text-field | outlined | 56px | box 72 | element 56 | container 72 | content 0..72 | value 16..56 | support 77..91
+chromium | built | mx-multiline-text-field | outlined | 80px | large button | element 80 | container 60 | content 0..96 | value 16..44 | support 65..79
+chromium | split | mx-multiline-text-field | outlined | 80px | large button | element 80 | container 96 | content 0..96 | value 16..80 | support 101..115
+chromium | built | mx-multiline-text-field | outlined | 80px | box 72 | element 80 | container 60 | content 0..72 | value 16..44 | support 65..79
+chromium | split | mx-multiline-text-field | outlined | 80px | box 72 | element 80 | container 72 | content 0..72 | value 16..56 | support 77..91
+chromium | built | mx-multiline-text-field | outlined | 100px | large button | element 100 | container 80 | content 0..96 | value 16..64 | support 85..99
+chromium | split | mx-multiline-text-field | outlined | 100px | large button | element 100 | container 96 | content 0..96 | value 16..80 | support 101..115
+chromium | built | mx-multiline-text-field | outlined | row 80px | large button | element 80 | container 60 | content 0..96 | value 16..44 | support 65..79
+chromium | split | mx-multiline-text-field | outlined | row 80px | large button | element 80 | container 96 | content 0..96 | value 16..80 | support 101..115
+chromium | built | mx-multiline-text-field | outlined | row 80px | box 72 | element 80 | container 60 | content 0..72 | value 16..44 | support 65..79
+chromium | split | mx-multiline-text-field | outlined | row 80px | box 72 | element 80 | container 72 | content 0..72 | value 16..56 | support 77..91
+chromium | built | mx-multiline-text-field long | filled | 40px | large button | element 40 | container 56 | content 0..96 | value 24..48 | support 61..75
+chromium | split | mx-multiline-text-field long | filled | 40px | large button | element 40 | container 96 | content 0..96 | value 24..88 | support 101..115
+chromium | built | mx-multiline-text-field long | filled | 40px | box 72 | element 40 | container 56 | content 0..72 | value 24..48 | support 61..75
+chromium | split | mx-multiline-text-field long | filled | 40px | box 72 | element 40 | container 72 | content 0..72 | value 24..64 | support 77..91
+chromium | built | mx-multiline-text-field long | filled | 56px | large button | element 56 | container 56 | content 0..96 | value 24..48 | support 61..75
+chromium | split | mx-multiline-text-field long | filled | 56px | large button | element 56 | container 96 | content 0..96 | value 24..88 | support 101..115
+chromium | built | mx-multiline-text-field long | filled | 56px | box 72 | element 56 | container 56 | content 0..72 | value 24..48 | support 61..75
+chromium | split | mx-multiline-text-field long | filled | 56px | box 72 | element 56 | container 72 | content 0..72 | value 24..64 | support 77..91
+chromium | built | mx-multiline-text-field long | filled | 80px | large button | element 80 | container 60 | content 0..96 | value 24..52 | support 65..79
+chromium | split | mx-multiline-text-field long | filled | 80px | large button | element 80 | container 96 | content 0..96 | value 24..88 | support 101..115
+chromium | built | mx-multiline-text-field long | filled | 80px | box 72 | element 80 | container 60 | content 0..72 | value 24..52 | support 65..79
+chromium | split | mx-multiline-text-field long | filled | 80px | box 72 | element 80 | container 72 | content 0..72 | value 24..64 | support 77..91
+chromium | built | mx-multiline-text-field long | filled | 100px | large button | element 100 | container 80 | content 0..96 | value 24..72 | support 85..99
+chromium | split | mx-multiline-text-field long | filled | 100px | large button | element 100 | container 96 | content 0..96 | value 24..88 | support 101..115
+chromium | built | mx-multiline-text-field long | filled | row 80px | large button | element 80 | container 60 | content 0..96 | value 24..52 | support 65..79
+chromium | split | mx-multiline-text-field long | filled | row 80px | large button | element 80 | container 96 | content 0..96 | value 24..88 | support 101..115
+chromium | built | mx-multiline-text-field long | filled | row 80px | box 72 | element 80 | container 60 | content 0..72 | value 24..52 | support 65..79
+chromium | split | mx-multiline-text-field long | filled | row 80px | box 72 | element 80 | container 72 | content 0..72 | value 24..64 | support 77..91
+chromium | built | mx-multiline-text-field long | outlined | 40px | large button | element 40 | container 56 | content 0..96 | value 16..40 | support 61..75
+chromium | split | mx-multiline-text-field long | outlined | 40px | large button | element 40 | container 96 | content 0..96 | value 16..80 | support 101..115
+chromium | built | mx-multiline-text-field long | outlined | 40px | box 72 | element 40 | container 56 | content 0..72 | value 16..40 | support 61..75
+chromium | split | mx-multiline-text-field long | outlined | 40px | box 72 | element 40 | container 72 | content 0..72 | value 16..56 | support 77..91
+chromium | built | mx-multiline-text-field long | outlined | 56px | large button | element 56 | container 56 | content 0..96 | value 16..40 | support 61..75
+chromium | split | mx-multiline-text-field long | outlined | 56px | large button | element 56 | container 96 | content 0..96 | value 16..80 | support 101..115
+chromium | built | mx-multiline-text-field long | outlined | 56px | box 72 | element 56 | container 56 | content 0..72 | value 16..40 | support 61..75
+chromium | split | mx-multiline-text-field long | outlined | 56px | box 72 | element 56 | container 72 | content 0..72 | value 16..56 | support 77..91
+chromium | built | mx-multiline-text-field long | outlined | 80px | large button | element 80 | container 60 | content 0..96 | value 16..44 | support 65..79
+chromium | split | mx-multiline-text-field long | outlined | 80px | large button | element 80 | container 96 | content 0..96 | value 16..80 | support 101..115
+chromium | built | mx-multiline-text-field long | outlined | 80px | box 72 | element 80 | container 60 | content 0..72 | value 16..44 | support 65..79
+chromium | split | mx-multiline-text-field long | outlined | 80px | box 72 | element 80 | container 72 | content 0..72 | value 16..56 | support 77..91
+chromium | built | mx-multiline-text-field long | outlined | 100px | large button | element 100 | container 80 | content 0..96 | value 16..64 | support 85..99
+chromium | split | mx-multiline-text-field long | outlined | 100px | large button | element 100 | container 96 | content 0..96 | value 16..80 | support 101..115
+chromium | built | mx-multiline-text-field long | outlined | row 80px | large button | element 80 | container 60 | content 0..96 | value 16..44 | support 65..79
+chromium | split | mx-multiline-text-field long | outlined | row 80px | large button | element 80 | container 96 | content 0..96 | value 16..80 | support 101..115
+chromium | built | mx-multiline-text-field long | outlined | row 80px | box 72 | element 80 | container 60 | content 0..72 | value 16..44 | support 65..79
+chromium | split | mx-multiline-text-field long | outlined | row 80px | box 72 | element 80 | container 72 | content 0..72 | value 16..56 | support 77..91
+chromium | built | mx-select | filled | 40px | large button | element 40 | container 56 | content 0..96 | value 24..48 | support 61..75
+chromium | split | mx-select | filled | 40px | large button | element 40 | container 96 | content 0..96 | value 24..48 | support 101..115
+chromium | built | mx-select | filled | 40px | box 72 | element 40 | container 56 | content 0..72 | value 24..48 | support 61..75
+chromium | split | mx-select | filled | 40px | box 72 | element 40 | container 72 | content 0..72 | value 24..48 | support 77..91
+chromium | built | mx-select | filled | 56px | large button | element 56 | container 56 | content 0..96 | value 24..48 | support 61..75
+chromium | split | mx-select | filled | 56px | large button | element 56 | container 96 | content 0..96 | value 24..48 | support 101..115
+chromium | built | mx-select | filled | 56px | box 72 | element 56 | container 56 | content 0..72 | value 24..48 | support 61..75
+chromium | split | mx-select | filled | 56px | box 72 | element 56 | container 72 | content 0..72 | value 24..48 | support 77..91
+chromium | built | mx-select | filled | 80px | large button | element 80 | container 60 | content 0..96 | value 24..48 | support 65..79
+chromium | split | mx-select | filled | 80px | large button | element 80 | container 96 | content 0..96 | value 24..48 | support 101..115
+chromium | built | mx-select | filled | 80px | box 72 | element 80 | container 60 | content 0..72 | value 24..48 | support 65..79
+chromium | split | mx-select | filled | 80px | box 72 | element 80 | container 72 | content 0..72 | value 24..48 | support 77..91
+chromium | built | mx-select | filled | 100px | large button | element 100 | container 80 | content 0..96 | value 24..48 | support 85..99
+chromium | split | mx-select | filled | 100px | large button | element 100 | container 96 | content 0..96 | value 24..48 | support 101..115
+chromium | built | mx-select | filled | row 80px | large button | element 80 | container 60 | content 0..96 | value 24..48 | support 65..79
+chromium | split | mx-select | filled | row 80px | large button | element 80 | container 96 | content 0..96 | value 24..48 | support 101..115
+chromium | built | mx-select | filled | row 80px | box 72 | element 80 | container 60 | content 0..72 | value 24..48 | support 65..79
+chromium | split | mx-select | filled | row 80px | box 72 | element 80 | container 72 | content 0..72 | value 24..48 | support 77..91
+chromium | built | mx-select | outlined | 40px | large button | element 40 | container 56 | content 0..96 | value 16..40 | support 61..75
+chromium | split | mx-select | outlined | 40px | large button | element 40 | container 96 | content 0..96 | value 16..40 | support 101..115
+chromium | built | mx-select | outlined | 40px | box 72 | element 40 | container 56 | content 0..72 | value 16..40 | support 61..75
+chromium | split | mx-select | outlined | 40px | box 72 | element 40 | container 72 | content 0..72 | value 16..40 | support 77..91
+chromium | built | mx-select | outlined | 56px | large button | element 56 | container 56 | content 0..96 | value 16..40 | support 61..75
+chromium | split | mx-select | outlined | 56px | large button | element 56 | container 96 | content 0..96 | value 16..40 | support 101..115
+chromium | built | mx-select | outlined | 56px | box 72 | element 56 | container 56 | content 0..72 | value 16..40 | support 61..75
+chromium | split | mx-select | outlined | 56px | box 72 | element 56 | container 72 | content 0..72 | value 16..40 | support 77..91
+chromium | built | mx-select | outlined | 80px | large button | element 80 | container 60 | content 0..96 | value 16..40 | support 65..79
+chromium | split | mx-select | outlined | 80px | large button | element 80 | container 96 | content 0..96 | value 16..40 | support 101..115
+chromium | built | mx-select | outlined | 80px | box 72 | element 80 | container 60 | content 0..72 | value 16..40 | support 65..79
+chromium | split | mx-select | outlined | 80px | box 72 | element 80 | container 72 | content 0..72 | value 16..40 | support 77..91
+chromium | built | mx-select | outlined | 100px | large button | element 100 | container 80 | content 0..96 | value 16..40 | support 85..99
+chromium | split | mx-select | outlined | 100px | large button | element 100 | container 96 | content 0..96 | value 16..40 | support 101..115
+chromium | built | mx-select | outlined | row 80px | large button | element 80 | container 60 | content 0..96 | value 16..40 | support 65..79
+chromium | split | mx-select | outlined | row 80px | large button | element 80 | container 96 | content 0..96 | value 16..40 | support 101..115
+chromium | built | mx-select | outlined | row 80px | box 72 | element 80 | container 60 | content 0..72 | value 16..40 | support 65..79
+chromium | split | mx-select | outlined | row 80px | box 72 | element 80 | container 72 | content 0..72 | value 16..40 | support 77..91
