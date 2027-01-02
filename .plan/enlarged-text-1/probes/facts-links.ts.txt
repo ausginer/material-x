@@ -1,0 +1,89 @@
+/**
+ * Where the three links of a component page's facts card end, measured from the
+ * card's padding: the text's right edge and the native button's. Run from
+ * `packages/site`, with the folder of a build and the engine:
+ *
+ *   SITE_ENGINE=chromium node facts-links.ts <dist>
+ */
+import { readdirSync } from 'node:fs';
+import { serveSite } from './tests/support/serve.ts';
+import {
+  ENGINE,
+  launchBrowser,
+  openPage,
+  waitForChrome,
+} from './tests/support/site.ts';
+
+const dist = process.argv[2]!;
+const server = await serveSite(dist);
+const browser = await launchBrowser();
+
+async function read(name: string, width: number, isEnlarged: boolean) {
+  const page = await openPage(browser, {
+    viewport: { width, height: 800 },
+    reducedMotion: 'reduce',
+    ...(isEnlarged && { isMobile: true, hasTouch: true }),
+  });
+  await page.goto(`${server.url}material-x/components/${name}/`);
+  await waitForChrome(page);
+  await page.addStyleTag({
+    content: `${isEnlarged ? 'html { text-size-adjust: 200% !important; }' : ''} .component-section { display: block !important; }`,
+  });
+  await page.waitForFunction(
+    () => !document.querySelector('main :not(:defined)'),
+  );
+  const links = await page.evaluate(() => {
+    const range = document.createRange();
+
+    return [...document.querySelectorAll('.component-links > *')].map(
+      (link) => {
+        const card = link.closest('mx-card')!;
+        const end =
+          card.getBoundingClientRect().right -
+          Number.parseFloat(getComputedStyle(card).paddingInlineEnd);
+        range.selectNodeContents(link.lastChild!);
+        const text = Math.max(
+          ...[...range.getClientRects()].map(({ right }) => right),
+        );
+        const box = link
+          .shadowRoot!.querySelector('[part~=impl]')!
+          .getBoundingClientRect().right;
+
+        return `${link.className}: text ${(text - end).toFixed(1)}, button ${(box - end).toFixed(1)}`;
+      },
+    );
+  });
+  await page.context().close();
+
+  return links.join('; ');
+}
+
+console.log(`${ENGINE}, navigation-bar, px past the start of the padding`);
+console.log(`240px: ${await read('navigation-bar', 240, false)}`);
+
+if (ENGINE === 'chromium') {
+  for (const width of [320, 323, 324, 330, 345, 360]) {
+    console.log(
+      `${width}px, text at 200%: ${await read('navigation-bar', width, true)}`,
+    );
+  }
+
+  const names = readdirSync(`${dist}/material-x/components`, {
+    withFileTypes: true,
+  }).filter((entry) => entry.isDirectory());
+  const readings = new Map<string, number>();
+
+  for (const { name } of names) {
+    const reading = await read(name, 320, true);
+    readings.set(reading, (readings.get(reading) ?? 0) + 1);
+  }
+
+  console.log('320px, text at 200%, every component page:');
+
+  for (const [reading, count] of readings) {
+    console.log(`${count} pages: ${reading || 'no facts card'}`);
+  }
+}
+
+await browser.close();
+await server.close();

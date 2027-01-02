@@ -120,6 +120,8 @@ Of 2027-01-02, on the [proof](../reviews/enlarged-text-1/feature-proof-claude.md
 | proof-6 | Accepted. The first comment goes away with the rule that it explains |
 | PC2, the cross-fade | **The unit causes the failure, and a visitor misses the fade.** It blocks, and this unit repairs it |
 
+**The third link of the facts card, asked by the implementer on the same day.** ET5 reads text now, and found a word that the reading of boxes had missed. It stays as it is, and property 2 of `RD-292` has its new limit and the reason. No style changes, and #1339 r4 doesn't either, because its witness 5 takes the limits from property 2.
+
 **proof-2 and proof-3 have one cause and one repair.** The chart's names have a margin of -4px and a padding that gives it back. Chromium and Firefox take the margin off a column's least width, so two names can touch. WebKit doesn't, so there the names stay apart and the chart moves. Without the margin and the padding, the three engines do what WebKit does now: in every case read, two names are at least 8px apart and none goes into the padding, and the chart moves only from 1200px ([readings](checks/proof-chart-and-table.txt)). It is less code, and the wrong comment goes with it.
 
 **proof-4 is this unit's,** although `main` has it. A visitor can't read three of the four packages' names in the cases that the unit is for, and a unit of its own would prove the same page again. In the trial, a row under 840px wraps, so a badge that doesn't fit beside the name is under it. Each name can then be read and _Source_ is whole in every case read, and nothing in the table moves in windows from 300px with the text at its own size, in the three engines.
