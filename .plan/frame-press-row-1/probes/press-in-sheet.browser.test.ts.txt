@@ -1,0 +1,81 @@
+import { afterEach, it } from 'vitest';
+import { commands } from 'vitest/browser';
+import { centreOf, nextFrame } from '../browser.ts';
+import { createSheet, open } from './side-sheet.fixtures.ts';
+
+const COUNT = Number(import.meta.env.VITE_PROBE_COUNT ?? 40);
+const SPIN = Number(import.meta.env.VITE_PROBE_SPIN ?? 0);
+const EARLY = import.meta.env.VITE_PROBE_EARLY === '1';
+const HTML = '<!doctype html><style>* { margin: 0; box-sizing: border-box; } input { inline-size: 200px; block-size: 60px; }</style><input value="abcdef">';
+
+function createFrame() {
+  const frame = document.createElement('iframe');
+  frame.style.cssText = 'inline-size: 200px; block-size: 60px; border: 0;';
+  frame.srcdoc = HTML;
+  const loaded = new Promise((resolve) => { frame.addEventListener('load', resolve); });
+  return { frame, loaded };
+}
+
+afterEach(async () => { await commands.pointerRelease().catch(() => {}); });
+
+async function read(kind: string) {
+  const { frame, loaded } = createFrame();
+  let remove = () => {};
+  if (kind === 'page') {
+    const button = document.createElement('button');
+    button.textContent = 'Open';
+    document.body.append(button, frame);
+    button.focus();
+    await nextFrame();
+    await loaded;
+    await nextFrame();
+    remove = () => { button.remove(); frame.remove(); };
+  } else {
+    const sheet = await createSheet({ content: [frame] });
+    await loaded;
+    if (EARLY) { if (kind === 'modal') sheet.host.showModal(); else sheet.host.show(); for (const a of sheet.layer.getAnimations({ subtree: true })) a.finish(); } else await open(sheet, kind === 'modal');
+    remove = () => { sheet.row.remove(); };
+  }
+  const inner = frame.contentDocument!;
+  const field = inner.querySelector('input')!;
+  const t0 = performance.now();
+  const log: string[] = [];
+  const note = (name: string) => { log.push(name + '@' + (performance.now() - t0).toFixed(1)); };
+  const stop = new AbortController();
+  for (const [name, target] of [['top', document], ['in', inner]] as const)
+    for (const type of ['pointermove', 'pointerdown', 'mousedown', 'pointerup', 'focusin', 'focusout'])
+      target.addEventListener(type, (e) => { note(name + ':' + type + ':' + (e.target as Element).localName); }, { capture: true, signal: stop.signal });
+  for (const [name, target] of [['topw', window], ['inw', frame.contentWindow!]] as const)
+    for (const type of ['focus', 'blur'])
+      target.addEventListener(type, (e) => { if (e.target === target) note(name + ':' + type); }, { signal: stop.signal });
+  const state = () => [document.activeElement === frame, field.matches(':focus'), inner.activeElement === field, inner.hasFocus(), document.hasFocus()].map(Number).join('');
+  const [x, y] = centreOf(frame);
+  const hit = document.elementFromPoint(x, y) === frame;
+  const pressing = commands.pointerPress(x, y);
+  if (SPIN) { const end = performance.now() + SPIN; while (performance.now() < end); }
+  await pressing;
+  note('pressed ' + state());
+  await commands.pointerRelease();
+  note('released ' + state());
+  await nextFrame();
+  note('frame ' + state());
+  const ok = document.activeElement === frame && field.matches(':focus');
+  let late = -1;
+  if (!ok) {
+    for (let i = 0; i < 120; i += 1) {
+      await nextFrame();
+      if (field.matches(':focus')) { late = performance.now() - t0; break; }
+    }
+    note('end ' + state());
+  }
+  stop.abort();
+  remove();
+  return { ok, hit, late, log };
+}
+
+it.each(['modal', 'standard', 'page'])('probe %s', async (kind) => {
+  const all = [];
+  for (let i = 0; i < COUNT; i += 1) all.push(await read(kind));
+  const bad = all.filter((r) => !r.ok);
+  await commands.writeFile('./zz-' + kind + '-' + Math.random().toString(36).slice(2) + '.txt', 'PROBE spin=' + SPIN + ' early=' + EARLY + ' ' + kind + ' n=' + all.length + ' bad=' + bad.length + ' nohit=' + all.filter((r) => !r.hit).length + '\nGOOD ' + JSON.stringify(all.find((r) => r.ok)) + '\n' + bad.slice(0, 4).map((r) => 'BAD ' + JSON.stringify(r)).join('\n'));
+}, 300_000);

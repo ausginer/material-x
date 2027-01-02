@@ -10,6 +10,7 @@ import {
   getRange,
   getScroller,
   glide,
+  pausePage,
   readMiddle,
   recordEvents,
   REST_MS,
@@ -221,6 +222,37 @@ describe('A zoom that changes during an older scroll', () => {
       expect(log.at(-1)).toBe(`change ${value}`);
       expect(countChanges(log)).toBe(1);
       expect(log).toHaveLength(value - start + 1);
+    },
+  );
+
+  // An engine without `currentCSSZoom` doesn't tell the field of the zoom.
+  it.runIf('currentCSSZoom' in Element.prototype)(
+    'should keep the number that is reached when the page pauses before the scroll goes on',
+    async () => {
+      const box = createBox('');
+      const field = await createField({ value: '40' }, box);
+      const scroller = getScroller(field);
+      const log = recordEvents(field);
+      const scrollByRow = () => {
+        scroller.scrollBy({
+          top: ROW * Number(box.style.zoom || 1),
+          behavior: 'instant',
+        });
+        scroller.dispatchEvent(new Event('scroll'));
+      };
+      await whenFree();
+
+      scrollByRow();
+      box.style.zoom = '1.25';
+      await pausePage(scroller, scrollByRow);
+      await whenRested(field);
+
+      expect(read(field, log)).toStrictEqual({
+        value: '41',
+        text: '41',
+        isInMiddle: true,
+        log: ['input 41', 'change 41'],
+      });
     },
   );
 });

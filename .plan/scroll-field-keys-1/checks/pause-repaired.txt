@@ -1,0 +1,68 @@
+# The repair of a pause of the page at f1aa96092, 2027-01-01, at a load of 30 to 50 on 12 cores, one browser at a time.
+# "One timer" is the source with the two parts of the wait made one again, which is the field before this repair.
+
+## The three rows, in Chromium
+The repaired source: 3 of 3 rows pass in 8 of 8 runs.
+One timer: 3 of 3 rows fail in 10 of 10 runs.
+  wheel: input 41, change 41, input 42, input 43, change 43. Without the fault, there is no "change 41".
+  key: input 42, input 44, input 43, change 43, and then input 47, change 47, input 45, input 43, change 43
+  zoom: input 41, change 41, and then input 42, change 42
+The second part isn't stopped by a new move (its timer isn't kept in `rest`): the row of the wheel fails, in the 1 run
+  that was made. The other two pass. Before the wheel's row got its last steps, no row failed with it.
+
+## The field's files without the visual one, in Chromium
+Test Files 5 passed (5), Tests 385 passed (385)
+
+## The reviewer's real-keys.ts, mode aimed
+firefox arrows: 65/65, paused in 65
+chromium flingUp: 20/20, paused in 16
+chromium flingPage: 20/20, paused in 19
+
+## #1387's pauses.browser.test.ts, in Chromium, as the rows are on main, with a page that is blocked for 260ms in every 600ms
+# VITE_ONLY=small,notches,zoom VITE_HELD=false VITE_BLOCKED=true VITE_N=12 VITE_UP=1, with the wait for a rest made twice,
+# so that each run is read after its `change`. Due: 44, 133 and 42, with one `change`.
+The repaired source:
+  small: 12/12
+  notches: 12/12
+  zoom: 12/12
+One timer:
+  small: 11/12  wrong: 45, 1 change
+  notches: 0/12  wrong: 135, 1 change; 135, 1 change; 135, 1 change; 134, 1 change; 134, 1 change; 135, 1 change; 135, 1 change; 135, 1 change; 134, 1 change; 135, 1 change; 136, 1 change; 134, 1 change
+  zoom: 7/12  wrong: 44, input 41,input 42,input 43,input 44,change 44; 45, input 41,input 42,input 43,input 44,input 45,change 45; 44, input 41,input 42,input 43,input 44,change 44; 44, input 41,input 42,input 43,input 44,change 44; 44, input 41,input 42,input 43,input 44,change 44
+
+## The probes of the keys and of the glide, in Firefox, with 40 runs for 20, on the repaired source
+arrows 40/40, page 40/40, unreported 10/10
+glide-ArrowUp 40/40, glide-PageUp 40/40, long-glide-ArrowUp 40/40, glide-ArrowDown 40/40
+
+## probes/late-pause.browser.test.ts, in Chromium
+# "from n": the pause begins n ms after the last event of the scroll, and lasts 260ms. Due: one change, 42.
+# "real wheel": ms between the two steps as the browser made them, and the events. The page pauses from 160ms to 310ms
+# after the first. Due: one change for a step less than 200ms after the other.
+# "change": ms from the last scroll event to the `change`, without a pause, sorted.
+The repaired source:
+  from 0: 12x input 41 input 42 change 42
+  from 100: 12x input 41 input 42 change 42
+  from 140: 12x input 41 input 42 change 42
+  from 160: 12x input 41 change 41 input 42 change 42
+  from 175: 12x input 41 change 41 input 42 change 42
+  from 190: 11x input 41 change 41 input 42 change 42; 1x late input 41 change 41 input 42 change 42
+  real wheel: 200: input 41 change 41 input 42 change 42; 180: input 41 change 41 input 42 change 42; 200: input 41 change 41 input 42 change 42; 180: input 41 change 41 input 42 change 42; 172: input 41 change 41 input 42 change 42; 192: input 41 change 41 input 42 change 42; 175: input 41 change 41 input 42 change 42; 175: input 41 input 42 change 42; 173: input 41 change 41 input 42 change 42; 173: input 41 change 41 input 42 change 42; 179: input 41 change 41 input 42 change 42; 176: input 41 change 41 input 42 change 42; 181: input 41 change 41 input 42 change 42; 173: input 41 change 41 input 42 change 42; 179: input 41 change 41 input 42 change 42; 187: input 41 change 41 input 42 change 42; 176: input 41 input 42 change 42; 175: input 41 input 42 change 42; 187: input 41 change 41 input 42 change 42; 185: input 41 change 41 input 42 change 42; 186: input 41 change 41 input 42 change 42; 172: input 41 change 41 input 42 change 42; 178: input 41 input 42 change 42; 173: input 41 change 41 input 42 change 42
+  change: 198 198 199 199 200 200 200 200 201 201 202 202 202 202 202 203 203 204 204 204 206 207 208 216
+One timer:
+  from 0: 12x input 41 change 41 input 42 change 42
+  from 100: 12x input 41 change 41 input 42 change 42
+  from 140: 12x input 41 change 41 input 42 change 42
+  from 160: 12x input 41 change 41 input 42 change 42
+  from 175: 12x input 41 change 41 input 42 change 42
+  from 190: 12x input 41 change 41 input 42 change 42
+  real wheel: 183: input 41 change 41 input 42 change 42; 174: input 41 change 41 input 42 change 42; 181: input 41 change 41 input 42 change 42; 176: input 41 change 41 input 42 change 42; 191: input 41 input 42 change 42; 174: input 41 change 41 input 42 change 42; 177: input 41 change 41 input 42 change 42; 171: input 41 change 41 input 42 change 42; 181: input 41 change 41 input 42 change 42; 172: input 41 change 41 input 42 change 42; 177: input 41 change 41 input 42 change 42; 180: input 41 change 41 input 42 change 42; 179: input 41 input 42 change 42; 182: input 41 change 41 input 42 change 42; 178: input 41 change 41 input 42 change 42; 181: input 41 change 41 input 42 change 42; 182: input 41 input 42 change 42; 190: input 41 change 41 input 42 change 42; 171: input 41 change 41 input 42 change 42; 175: input 41 change 41 input 42 change 42; 186: input 41 change 41 input 42 change 42; 177: input 41 change 41 input 42 change 42; 186: input 41 change 41 input 42 change 42; 176: input 41 change 41 input 42 change 42
+  change: 194 194 195 196 196 197 199 199 200 200 200 200 200 200 201 201 202 202 202 202 204 205 206 217
+The trial of probes/late-pause.patch.txt:
+  from 0: 12x input 41 input 42 change 42
+  from 100: 12x input 41 input 42 change 42
+  from 140: 12x input 41 input 42 change 42
+  from 160: 12x input 41 input 42 change 42
+  from 175: 12x input 41 input 42 change 42
+  from 190: 12x input 41 input 42 change 42
+  real wheel: 171: input 41 input 42 change 42; 185: input 41 input 42 change 42; 189: input 41 input 42 change 42; 182: input 41 input 42 change 42; 193: input 41 input 42 change 42; 174: input 41 input 42 change 42; 177: input 41 input 42 change 42; 172: input 41 input 42 change 42; 176: input 41 input 42 change 42; 182: input 41 input 42 change 42; 184: input 41 input 42 change 42; 171: input 41 input 42 change 42; 181: input 41 input 42 change 42; 182: input 41 input 42 change 42; 182: input 41 input 42 change 42; 180: input 41 input 42 change 42; 182: input 41 input 42 change 42; 173: input 41 input 42 change 42; 179: input 41 input 42 change 42; 179: input 41 input 42 change 42; 181: input 41 input 42 change 42; 179: input 41 input 42 change 42; 172: input 41 input 42 change 42; 175: input 41 input 42 change 42
+  change: 191 195 196 197 198 198 198 199 199 199 199 199 199 199 200 201 201 201 202 204 204 208 209 212

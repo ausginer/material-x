@@ -188,12 +188,47 @@ export interface CustomElementStatics {
 }
 
 /**
- * Base element that forwards DOM lifecycle and attribute callbacks to
- * registered `ElementController`s.
+ * The base class of a custom element whose behavior is in controllers. An
+ * `HTMLElement` has one method for each lifecycle callback. This class passes
+ * each callback to every {@link ElementController} that {@link use} registered,
+ * so several independent behaviors can act on the same one.
  *
- * @remarks `ControlledElement` does not implement its own reactivity model.
- * It acts as a lifecycle host that dispatches `connected`, `disconnected`, and
- * `attrChanged` hooks to controllers registered via `use(...)`.
+ * ```ts
+ * class NetworkStatus extends ControlledElement {
+ *   constructor() {
+ *     super();
+ *
+ *     const update = () => {
+ *       this.textContent = navigator.onLine ? 'Online' : 'Offline';
+ *     };
+ *
+ *     use(this, {
+ *       connected() {
+ *         update();
+ *         window.addEventListener('online', update);
+ *         window.addEventListener('offline', update);
+ *       },
+ *       disconnected() {
+ *         window.removeEventListener('online', update);
+ *         window.removeEventListener('offline', update);
+ *       },
+ *     });
+ *   }
+ * }
+ *
+ * customElements.define('network-status', NetworkStatus);
+ * ```
+ *
+ * A subclass makes sure that:
+ *
+ * - Its static `observedAttributes` names each attribute that a controller
+ *   follows, and its static `formAssociated` is `true` when a controller has a
+ *   form callback, as {@link CustomElementStatics} says. The browser runs no
+ *   such callback without them.
+ * - A lifecycle callback that it overrides calls `super`'s. Without that, the
+ *   controllers don't get the callback.
+ *
+ * The class has no reactivity of its own: a change of a property runs nothing.
  */
 export class ControlledElement extends HTMLElement implements CustomElement {
   static {

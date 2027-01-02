@@ -1,0 +1,805 @@
+# probes/quick-keys.ts in Firefox, 2027-01-01. Each line has its time in ms, and places are in rows: 53.97 is 0.97 of a
+# row past the number 53. "sent" is the key event's own time. Frames are left out.
+
+## main at 2992e0828, 20 ArrowDown and 12 ArrowUp, run 0: ends on 50 for 48, 65 events for 64
+   60 ArrowDown (sent 59) at 40.00, value 40
+   61     input 41 in keydown
+   61     scrollTo 41.00 smooth from 40.00 in keydown
+   61     change 41 in keydown
+   76 ArrowDown (sent 76) at 40.00, value 41
+   77     input 42 in keydown
+   77     scrollTo 42.00 smooth from 40.00 in keydown
+   77     change 42 in keydown
+   95 ArrowDown (sent 94) at 40.00, value 42
+   95     input 43 in keydown
+   96     scrollTo 43.00 smooth from 40.00 in keydown
+   96     change 43 in keydown
+   97   scroll 40.06
+  104 ArrowDown (sent 104) at 40.06, value 43
+  104     input 44 in keydown
+  104     scrollTo 44.00 smooth from 40.06 in keydown
+  104     change 44 in keydown
+  109 ArrowDown (sent 109) at 40.06, value 44
+  110     input 45 in keydown
+  110     scrollTo 45.00 smooth from 40.06 in keydown
+  110     change 45 in keydown
+  117 ArrowDown (sent 116) at 40.06, value 45
+  117     input 46 in keydown
+  117     scrollTo 46.00 smooth from 40.06 in keydown
+  117     change 46 in keydown
+  127 ArrowDown (sent 127) at 40.06, value 46
+  128     input 47 in keydown
+  128     scrollTo 47.00 smooth from 40.06 in keydown
+  128     change 47 in keydown
+  128   scroll 40.20
+  135 ArrowDown (sent 135) at 40.20, value 47
+  136     input 48 in keydown
+  136     scrollTo 48.00 smooth from 40.20 in keydown
+  136     change 48 in keydown
+  145 ArrowDown (sent 145) at 40.20, value 48
+  146     input 49 in keydown
+  146     scrollTo 49.00 smooth from 40.20 in keydown
+  146     change 49 in keydown
+  149   scroll 40.44
+  162 ArrowDown (sent 161) at 40.44, value 49
+  162     input 50 in keydown
+  162     scrollTo 50.00 smooth from 40.44 in keydown
+  162     change 50 in keydown
+  163   scroll 40.86
+  176 ArrowDown (sent 176) at 40.86, value 50
+  177     input 51 in keydown
+  177     scrollTo 51.00 smooth from 40.86 in keydown
+  177     change 51 in keydown
+  190 ArrowDown (sent 189) at 40.86, value 51
+  190     input 52 in keydown
+  190     scrollTo 52.00 smooth from 40.86 in keydown
+  190     change 52 in keydown
+  195 ArrowDown (sent 195) at 40.86, value 52
+  195     input 53 in keydown
+  195     scrollTo 53.00 smooth from 40.86 in keydown
+  195     change 53 in keydown
+  201   scroll 42.10
+  216 ArrowDown (sent 215) at 42.10, value 53
+  216     input 54 in keydown
+  216     scrollTo 54.00 smooth from 42.10 in keydown
+  216     change 54 in keydown
+  226   scroll 42.87
+  250   scroll 44.82
+  269 ArrowDown (sent 269) at 44.82, value 54
+  270     input 55 in keydown
+  270     scrollTo 55.00 smooth from 44.82 in keydown
+  270     change 55 in keydown
+  270   scroll 45.70
+  285   scroll 46.81
+  304 ArrowDown (sent 303) at 46.81, value 55
+  304     input 56 in keydown
+  304     scrollTo 56.00 smooth from 46.81 in keydown
+  304     change 56 in keydown
+  311   scroll 47.58
+  324   scroll 48.56
+  331 ArrowDown (sent 331) at 48.56, value 56
+  332     input 57 in keydown
+  332     scrollTo 57.00 smooth from 48.56 in keydown
+  332     change 57 in keydown
+  337 ArrowDown (sent 337) at 48.56, value 57
+  337     input 58 in keydown
+  338     scrollTo 58.00 smooth from 48.56 in keydown
+  338     change 58 in keydown
+  344   scroll 49.50
+  348 ArrowDown (sent 348) at 49.50, value 58
+  348     input 59 in keydown
+  349     scrollTo 59.00 smooth from 49.50 in keydown
+  349     change 59 in keydown
+  356 ArrowDown (sent 355) at 49.50, value 59
+  356     input 60 in keydown
+  356     scrollTo 60.00 smooth from 49.50 in keydown
+  356     change 60 in keydown
+  356   scroll 50.47
+  368 ArrowUp (sent 368) at 50.47, value 60
+  368     input 59 in keydown
+  368     scrollTo 59.00 smooth from 50.47 in keydown
+  368     change 59 in keydown
+  373 ArrowUp (sent 373) at 50.47, value 59
+  374     input 58 in keydown
+  374     scrollTo 58.00 smooth from 50.47 in keydown
+  374     change 58 in keydown
+  380 ArrowUp (sent 380) at 50.47, value 58
+  380     input 57 in keydown
+  380     scrollTo 57.00 smooth from 50.47 in keydown
+  380     change 57 in keydown
+  381   scroll 52.32
+  393 ArrowUp (sent 392) at 52.32, value 57
+  394     input 56 in keydown
+  394     scrollTo 56.00 smooth from 52.32 in keydown
+  394     change 56 in keydown
+  396   scroll 53.06
+  410 ArrowUp (sent 407) at 53.06, value 56
+  410     input 55 in keydown
+  410     scrollTo 55.00 smooth from 53.06 in keydown
+  410     change 55 in keydown
+  425 ArrowUp (sent 422) at 53.06, value 55
+  425     input 54 in keydown
+  425     scrollTo 54.00 smooth from 53.06 in keydown
+  425     change 54 in keydown
+  431   scroll 53.97
+  448 ArrowUp (sent 448) at 53.97, value 54
+  449     input 53 in keydown
+  449     scrollTo 53.00 smooth from 53.97 in keydown
+  449     change 53 in keydown
+  451   scroll 54.53
+  457     input 55 in scroll
+  470 ArrowUp (sent 469) at 54.53, value 55
+  470     input 54 in keydown
+  470     scrollTo 54.00 smooth from 54.53 in keydown
+  470     change 54 in keydown
+  476   scroll 54.62
+  481 ArrowUp (sent 480) at 54.62, value 54
+  481     input 53 in keydown
+  481     scrollTo 53.00 smooth from 54.62 in keydown
+  481     change 53 in keydown
+  484   scroll 54.63
+  490 ArrowUp (sent 490) at 54.63, value 53
+  491     input 52 in keydown
+  491     scrollTo 52.00 smooth from 54.63 in keydown
+  491     change 52 in keydown
+  500 ArrowUp (sent 500) at 54.63, value 52
+  501     input 51 in keydown
+  501     scrollTo 51.00 smooth from 54.63 in keydown
+  501     change 51 in keydown
+  513   scroll 54.56
+  517   scroll 54.48
+  526 ArrowUp (sent 526) at 54.48, value 51
+  528     input 50 in keydown
+  528     scrollTo 50.00 smooth from 54.48 in keydown
+  528     change 50 in keydown
+  553   scroll 54.19
+  567   scroll 53.86
+  607   scroll 53.23
+  615   scroll 52.87
+  638   scroll 52.43
+  659   scroll 52.14
+  672   scroll 51.76
+  704   scroll 51.40
+  728   scroll 51.00
+  735   scroll 50.86
+  754   scroll 50.72
+  778   scroll 50.57
+  797   scroll 50.45
+  811   scroll 50.37
+  845   scroll 50.24
+  865   scroll 50.17
+  894   scroll 50.12
+  945   scroll 50.06
+  949   scroll 50.05
+  973   scroll 50.04
+  995   scroll 50.03
+ 1022   scroll 50.02
+ 1037   scroll 50.02
+ 1084   scroll 50.01
+ 1123   scroll 50.01
+ 1158   scroll 50.00
+ 1165   scroll 50.00
+ 1165   scrollend 50.00
+
+## main at 2992e0828, the same, run 1: right
+   19 ArrowDown (sent 19) at 40.00, value 40
+   20     input 41 in keydown
+   20     scrollTo 41.00 smooth from 40.00 in keydown
+   20     change 41 in keydown
+   31 ArrowDown (sent 31) at 40.00, value 41
+   31     input 42 in keydown
+   31     scrollTo 42.00 smooth from 40.00 in keydown
+   31     change 42 in keydown
+   52 ArrowDown (sent 52) at 40.00, value 42
+   52     input 43 in keydown
+   52     scrollTo 43.00 smooth from 40.00 in keydown
+   52     change 43 in keydown
+   66   scroll 40.01
+   80 ArrowDown (sent 80) at 40.01, value 43
+   81     input 44 in keydown
+   81     scrollTo 44.00 smooth from 40.01 in keydown
+   81     change 44 in keydown
+   84   scroll 40.13
+  102 ArrowDown (sent 101) at 40.13, value 44
+  102     input 45 in keydown
+  102     scrollTo 45.00 smooth from 40.13 in keydown
+  102     change 45 in keydown
+  105   scroll 40.49
+  116 ArrowDown (sent 116) at 40.49, value 45
+  116     input 46 in keydown
+  117     scrollTo 46.00 smooth from 40.49 in keydown
+  117     change 46 in keydown
+  136 ArrowDown (sent 136) at 40.49, value 46
+  136     input 47 in keydown
+  136     scrollTo 47.00 smooth from 40.49 in keydown
+  136     change 47 in keydown
+  138   scroll 40.86
+  151   scroll 41.32
+  160 ArrowDown (sent 160) at 41.32, value 47
+  160     input 48 in keydown
+  160     scrollTo 48.00 smooth from 41.32 in keydown
+  160     change 48 in keydown
+  178 ArrowDown (sent 178) at 41.32, value 48
+  179     input 49 in keydown
+  179     scrollTo 49.00 smooth from 41.32 in keydown
+  179     change 49 in keydown
+  187   scroll 41.69
+  200 ArrowDown (sent 200) at 41.69, value 49
+  200     input 50 in keydown
+  200     scrollTo 50.00 smooth from 41.69 in keydown
+  200     change 50 in keydown
+  210   scroll 42.50
+  226   scroll 43.25
+  247 ArrowDown (sent 247) at 43.25, value 50
+  247     input 51 in keydown
+  247     scrollTo 51.00 smooth from 43.25 in keydown
+  248     change 51 in keydown
+  248   scroll 43.98
+  282   scroll 45.10
+  311 ArrowDown (sent 310) at 45.10, value 51
+  311     input 52 in keydown
+  311     scrollTo 52.00 smooth from 45.10 in keydown
+  311     change 52 in keydown
+  311   scroll 46.47
+  332 ArrowDown (sent 332) at 46.47, value 52
+  332     input 53 in keydown
+  332     scrollTo 53.00 smooth from 46.47 in keydown
+  332     change 53 in keydown
+  341   scroll 47.63
+  360 ArrowDown (sent 360) at 47.63, value 53
+  365     input 54 in keydown
+  365     scrollTo 54.00 smooth from 47.63 in keydown
+  365     change 54 in keydown
+  365   scroll 48.21
+  380 ArrowDown (sent 380) at 48.21, value 54
+  381     input 55 in keydown
+  381     scrollTo 55.00 smooth from 48.21 in keydown
+  381     change 55 in keydown
+  390   scroll 48.80
+  407 ArrowDown (sent 407) at 48.80, value 55
+  407     input 56 in keydown
+  407     scrollTo 56.00 smooth from 48.80 in keydown
+  407     change 56 in keydown
+  408   scroll 49.89
+  421 ArrowDown (sent 420) at 49.89, value 56
+  421     input 57 in keydown
+  421     scrollTo 57.00 smooth from 49.89 in keydown
+  421     change 57 in keydown
+  429 ArrowDown (sent 429) at 49.89, value 57
+  429     input 58 in keydown
+  429     scrollTo 58.00 smooth from 49.89 in keydown
+  429     change 58 in keydown
+  436 ArrowDown (sent 435) at 49.89, value 58
+  436     input 59 in keydown
+  436     scrollTo 59.00 smooth from 49.89 in keydown
+  436     change 59 in keydown
+  441   scroll 50.92
+  448 ArrowDown (sent 448) at 50.92, value 59
+  449     input 60 in keydown
+  449     scrollTo 60.00 smooth from 50.92 in keydown
+  449     change 60 in keydown
+  459 ArrowUp (sent 459) at 50.92, value 60
+  459     input 59 in keydown
+  459     scrollTo 59.00 smooth from 50.92 in keydown
+  459     change 59 in keydown
+  465 ArrowUp (sent 465) at 50.92, value 59
+  465     input 58 in keydown
+  465     scrollTo 58.00 smooth from 50.92 in keydown
+  465     change 58 in keydown
+  469 ArrowUp (sent 469) at 50.92, value 58
+  470     input 57 in keydown
+  470     scrollTo 57.00 smooth from 50.92 in keydown
+  470     change 57 in keydown
+  475 ArrowUp (sent 474) at 50.92, value 57
+  475     input 56 in keydown
+  475     scrollTo 56.00 smooth from 50.92 in keydown
+  475     change 56 in keydown
+  479 ArrowUp (sent 479) at 50.92, value 56
+  480     input 55 in keydown
+  480     scrollTo 55.00 smooth from 50.92 in keydown
+  480     change 55 in keydown
+  488   scroll 52.87
+  537 ArrowUp (sent 537) at 52.87, value 55
+  537     input 54 in keydown
+  537     scrollTo 54.00 smooth from 52.87 in keydown
+  537     change 54 in keydown
+  552   scroll 54.26
+  575   scroll 54.45
+  579 ArrowUp (sent 579) at 54.45, value 54
+  579     input 53 in keydown
+  579     scrollTo 53.00 smooth from 54.45 in keydown
+  579     change 53 in keydown
+  586 ArrowUp (sent 586) at 54.45, value 53
+  586     input 52 in keydown
+  587     scrollTo 52.00 smooth from 54.45 in keydown
+  587     change 52 in keydown
+  607 ArrowUp (sent 607) at 54.45, value 52
+  607     input 51 in keydown
+  607     scrollTo 51.00 smooth from 54.45 in keydown
+  609     change 51 in keydown
+  615   scroll 54.71
+  647   scroll 54.67
+  658 ArrowUp (sent 658) at 54.67, value 51
+  658     input 50 in keydown
+  658     scrollTo 50.00 smooth from 54.67 in keydown
+  658     change 50 in keydown
+  675   scroll 54.32
+  698 ArrowUp (sent 698) at 54.32, value 50
+  699     input 49 in keydown
+  699     scrollTo 49.00 smooth from 54.32 in keydown
+  699     change 49 in keydown
+  714 ArrowUp (sent 713) at 54.32, value 49
+  714     input 48 in keydown
+  714     scrollTo 48.00 smooth from 54.32 in keydown
+  714     change 48 in keydown
+  715   scroll 53.84
+  753   scroll 52.66
+  783   scroll 52.01
+  812   scroll 51.09
+  832   scroll 50.72
+  844   scroll 50.28
+  858   scroll 49.90
+  869   scroll 49.61
+  888   scroll 49.34
+  900   scroll 49.12
+  944   scroll 48.84
+  965   scroll 48.55
+  975   scroll 48.47
+ 1016   scroll 48.26
+ 1059   scroll 48.19
+ 1074   scroll 48.13
+ 1097   scroll 48.10
+ 1108   scroll 48.08
+ 1119   scroll 48.07
+ 1149   scroll 48.05
+ 1173   scroll 48.03
+ 1207   scroll 48.02
+ 1225   scroll 48.02
+ 1244   scroll 48.01
+ 1266   scroll 48.01
+ 1282   scroll 48.01
+ 1302   scroll 48.01
+ 1318   scroll 48.00
+ 1337   scroll 48.00
+ 1366   scroll 48.00
+ 1366   scrollend 48.00
+
+## useScrolling.ts and scroll-field.ts of #1354 at d0c4c0592, the same: ends on 50 for 48, 65 events for 64
+   40 ArrowDown (sent 39) at 40.00, value 40
+   40     input 41 in keydown
+   40     scrollTo 41.00 smooth from 40.00 in keydown
+   40     change 41 in keydown
+   64 ArrowDown (sent 64) at 40.00, value 41
+   64     input 42 in keydown
+   64     scrollTo 42.00 smooth from 40.00 in keydown
+   64     change 42 in keydown
+   82 ArrowDown (sent 81) at 40.00, value 42
+   82     input 43 in keydown
+   82     scrollTo 43.00 smooth from 40.00 in keydown
+   82     change 43 in keydown
+   94   scroll 40.01
+  108 ArrowDown (sent 108) at 40.01, value 43
+  108     input 44 in keydown
+  108     scrollTo 44.00 smooth from 40.01 in keydown
+  108     change 44 in keydown
+  130 ArrowDown (sent 130) at 40.01, value 44
+  130     input 45 in keydown
+  130     scrollTo 45.00 smooth from 40.01 in keydown
+  130     change 45 in keydown
+  151   scroll 40.39
+  167   scroll 40.63
+  182 ArrowDown (sent 182) at 40.63, value 45
+  182     input 46 in keydown
+  182     scrollTo 46.00 smooth from 40.63 in keydown
+  182     change 46 in keydown
+  202   scroll 41.17
+  214 ArrowDown (sent 213) at 41.17, value 46
+  214     input 47 in keydown
+  214     scrollTo 47.00 smooth from 41.17 in keydown
+  214     change 47 in keydown
+  226 ArrowDown (sent 226) at 41.17, value 47
+  226     input 48 in keydown
+  226     scrollTo 48.00 smooth from 41.17 in keydown
+  226     change 48 in keydown
+  238   scroll 41.66
+  252 ArrowDown (sent 252) at 41.66, value 48
+  253     input 49 in keydown
+  253     scrollTo 49.00 smooth from 41.66 in keydown
+  253     change 49 in keydown
+  259   scroll 42.35
+  280 ArrowDown (sent 279) at 42.35, value 49
+  280     input 50 in keydown
+  280     scrollTo 50.00 smooth from 42.35 in keydown
+  280     change 50 in keydown
+  294 ArrowDown (sent 294) at 42.35, value 50
+  294     input 51 in keydown
+  294     scrollTo 51.00 smooth from 42.35 in keydown
+  294     change 51 in keydown
+  305   scroll 43.36
+  316 ArrowDown (sent 315) at 43.36, value 51
+  317     input 52 in keydown
+  317     scrollTo 52.00 smooth from 43.36 in keydown
+  317     change 52 in keydown
+  323 ArrowDown (sent 323) at 43.36, value 52
+  324     input 53 in keydown
+  324     scrollTo 53.00 smooth from 43.36 in keydown
+  324     change 53 in keydown
+  330 ArrowDown (sent 330) at 43.36, value 53
+  331     input 54 in keydown
+  331     scrollTo 54.00 smooth from 43.36 in keydown
+  331     change 54 in keydown
+  336 ArrowDown (sent 336) at 43.36, value 54
+  336     input 55 in keydown
+  336     scrollTo 55.00 smooth from 43.36 in keydown
+  336     change 55 in keydown
+  341 ArrowDown (sent 340) at 43.36, value 55
+  341     input 56 in keydown
+  341     scrollTo 56.00 smooth from 43.36 in keydown
+  341     change 56 in keydown
+  349 ArrowDown (sent 349) at 43.36, value 56
+  350     input 57 in keydown
+  350     scrollTo 57.00 smooth from 43.36 in keydown
+  350     change 57 in keydown
+  351   scroll 45.51
+  365   scroll 45.94
+  370 ArrowDown (sent 370) at 45.94, value 57
+  371     input 58 in keydown
+  371     scrollTo 58.00 smooth from 45.94 in keydown
+  371     change 58 in keydown
+  378 ArrowDown (sent 378) at 45.94, value 58
+  378     input 59 in keydown
+  378     scrollTo 59.00 smooth from 45.94 in keydown
+  378     change 59 in keydown
+  383   scroll 46.51
+  391 ArrowDown (sent 390) at 46.51, value 59
+  391     input 60 in keydown
+  391     scrollTo 60.00 smooth from 46.51 in keydown
+  391     change 60 in keydown
+  398   scroll 47.22
+  403 ArrowUp (sent 402) at 47.22, value 60
+  403     input 59 in keydown
+  403     scrollTo 59.00 smooth from 47.22 in keydown
+  403     change 59 in keydown
+  409 ArrowUp (sent 409) at 47.22, value 59
+  409     input 58 in keydown
+  409     scrollTo 58.00 smooth from 47.22 in keydown
+  409     change 58 in keydown
+  414 ArrowUp (sent 414) at 47.22, value 58
+  414     input 57 in keydown
+  414     scrollTo 57.00 smooth from 47.22 in keydown
+  414     change 57 in keydown
+  418 ArrowUp (sent 418) at 47.22, value 57
+  418     input 56 in keydown
+  418     scrollTo 56.00 smooth from 47.22 in keydown
+  419     change 56 in keydown
+  424 ArrowUp (sent 424) at 47.22, value 56
+  424     input 55 in keydown
+  424     scrollTo 55.00 smooth from 47.22 in keydown
+  424     change 55 in keydown
+  431 ArrowUp (sent 430) at 47.22, value 55
+  431     input 54 in keydown
+  431     scrollTo 54.00 smooth from 47.22 in keydown
+  431     change 54 in keydown
+  433   scroll 49.38
+  443 ArrowUp (sent 443) at 49.38, value 54
+  444     input 53 in keydown
+  444     scrollTo 53.00 smooth from 49.38 in keydown
+  444     change 53 in keydown
+  447   scroll 50.62
+  461   scroll 51.31
+  466 ArrowUp (sent 465) at 51.31, value 53
+  467     input 52 in keydown
+  467     scrollTo 52.00 smooth from 51.31 in keydown
+  467     change 52 in keydown
+  473 ArrowUp (sent 473) at 51.31, value 52
+  473     input 51 in keydown
+  473     scrollTo 51.00 smooth from 51.31 in keydown
+  473     change 51 in keydown
+  478 ArrowUp (sent 478) at 51.31, value 51
+  479     input 50 in keydown
+  479     scrollTo 50.00 smooth from 51.31 in keydown
+  479     change 50 in keydown
+  484   scroll 51.88
+  487     input 52 in scroll
+  492 ArrowUp (sent 492) at 51.88, value 52
+  492     input 51 in keydown
+  492     scrollTo 51.00 smooth from 51.88 in keydown
+  492     change 51 in keydown
+  501 ArrowUp (sent 501) at 51.88, value 51
+  501     input 50 in keydown
+  501     scrollTo 50.00 smooth from 51.88 in keydown
+  501     change 50 in keydown
+  509   scroll 52.18
+  525   scroll 52.33
+  545   scroll 52.36
+  576   scroll 52.00
+  632   scroll 51.47
+  663   scroll 51.15
+  724   scroll 50.49
+  735   scroll 50.42
+  813   scroll 50.20
+  829   scroll 50.14
+  877   scroll 50.08
+  920   scroll 50.05
+  943   scroll 50.03
+ 1018   scroll 50.01
+ 1060   scroll 50.01
+ 1111   scroll 50.00
+ 1127   scroll 50.00
+ 1127   scrollend 50.00
+
+## #1354 at d0c4c0592, 20 ArrowDown and one PageUp: ends on 50 for 50, 52 events for 42
+   25 ArrowDown (sent 24) at 40.00, value 40
+   25     input 41 in keydown
+   25     scrollTo 41.00 smooth from 40.00 in keydown
+   25     change 41 in keydown
+   40 ArrowDown (sent 40) at 40.00, value 41
+   40     input 42 in keydown
+   40     scrollTo 42.00 smooth from 40.00 in keydown
+   40     change 42 in keydown
+   61 ArrowDown (sent 61) at 40.00, value 42
+   61     input 43 in keydown
+   61     scrollTo 43.00 smooth from 40.00 in keydown
+   61     change 43 in keydown
+   70 ArrowDown (sent 70) at 40.00, value 43
+   70     input 44 in keydown
+   70     scrollTo 44.00 smooth from 40.00 in keydown
+   70     change 44 in keydown
+   80 ArrowDown (sent 80) at 40.00, value 44
+   80     input 45 in keydown
+   80     scrollTo 45.00 smooth from 40.00 in keydown
+   80     change 45 in keydown
+   98 ArrowDown (sent 97) at 40.00, value 45
+   98     input 46 in keydown
+   98     scrollTo 46.00 smooth from 40.00 in keydown
+   98     change 46 in keydown
+  109 ArrowDown (sent 108) at 40.00, value 46
+  109     input 47 in keydown
+  109     scrollTo 47.00 smooth from 40.00 in keydown
+  109     change 47 in keydown
+  122 ArrowDown (sent 121) at 40.00, value 47
+  122     input 48 in keydown
+  122     scrollTo 48.00 smooth from 40.00 in keydown
+  122     change 48 in keydown
+  136 ArrowDown (sent 135) at 40.00, value 48
+  136     input 49 in keydown
+  136     scrollTo 49.00 smooth from 40.00 in keydown
+  136     change 49 in keydown
+  136   scroll 40.12
+  151 ArrowDown (sent 151) at 40.12, value 49
+  151     input 50 in keydown
+  151     scrollTo 50.00 smooth from 40.12 in keydown
+  151     change 50 in keydown
+  163 ArrowDown (sent 163) at 40.12, value 50
+  163     input 51 in keydown
+  163     scrollTo 51.00 smooth from 40.12 in keydown
+  163     change 51 in keydown
+  164   scroll 40.84
+  176 ArrowDown (sent 176) at 40.84, value 51
+  176     input 52 in keydown
+  176     scrollTo 52.00 smooth from 40.84 in keydown
+  176     change 52 in keydown
+  187 ArrowDown (sent 187) at 40.84, value 52
+  187     input 53 in keydown
+  187     scrollTo 53.00 smooth from 40.84 in keydown
+  187     change 53 in keydown
+  198 ArrowDown (sent 197) at 40.84, value 53
+  198     input 54 in keydown
+  198     scrollTo 54.00 smooth from 40.84 in keydown
+  198     change 54 in keydown
+  205   scroll 41.62
+  224 ArrowDown (sent 223) at 41.62, value 54
+  224     input 55 in keydown
+  224     scrollTo 55.00 smooth from 41.62 in keydown
+  224     change 55 in keydown
+  232   scroll 43.01
+  250 ArrowDown (sent 250) at 43.01, value 55
+  251     input 56 in keydown
+  251     scrollTo 56.00 smooth from 43.01 in keydown
+  251     change 56 in keydown
+  263   scroll 44.70
+  289 ArrowDown (sent 289) at 44.70, value 56
+  290     input 57 in keydown
+  290     scrollTo 57.00 smooth from 44.70 in keydown
+  290     change 57 in keydown
+  319   scroll 46.79
+  344 ArrowDown (sent 344) at 46.79, value 57
+  344     input 58 in keydown
+  344     scrollTo 58.00 smooth from 46.79 in keydown
+  344     change 58 in keydown
+  367   scroll 51.02
+  405 ArrowDown (sent 401) at 51.02, value 58
+  405     input 59 in keydown
+  406     scrollTo 59.00 smooth from 51.02 in keydown
+  406     change 59 in keydown
+  416   scroll 53.29
+  437 ArrowDown (sent 437) at 53.29, value 59
+  437     input 60 in keydown
+  437     scrollTo 60.00 smooth from 53.29 in keydown
+  437     change 60 in keydown
+  455 PageUp (sent 453) at 53.29, value 60
+  456     input 50 in keydown
+  456     scrollTo 50.00 smooth from 53.29 in keydown
+  456     change 50 in keydown
+  462   scroll 54.12
+  464     input 54 in scroll
+  488   scroll 55.49
+  488     input 55 in scroll
+  511   scroll 55.80
+  512     input 56 in scroll
+  531   scroll 55.62
+  565   scroll 54.62
+  566     input 55 in scroll
+  587   scroll 53.57
+  587     input 54 in scroll
+  606   scroll 53.10
+  607     input 53 in scroll
+  628   scroll 52.63
+  645   scroll 52.12
+  645     input 52 in scroll
+  685   scroll 51.37
+  686     input 51 in scroll
+  699   scroll 51.05
+  725   scroll 50.83
+  737   scroll 50.70
+  761   scroll 50.50
+  777   scroll 50.43
+  777     input 50 in scroll
+  796   scroll 50.29
+  810   scroll 50.24
+  843   scroll 50.18
+  865   scroll 50.12
+  882   scroll 50.09
+  938   scroll 50.08
+  965   scroll 50.04
+  978   scroll 50.02
+ 1074   scroll 50.01
+ 1148   scroll 50.00
+ 1179   scroll 50.00
+ 1179   scrollend 50.00
+ 1379     change 50 in timer
+
+## main at 2992e0828, 20 ArrowDown and one PageUp: ends on 50 for 50, 54 events for 42
+   13 ArrowDown (sent 13) at 40.00, value 40
+   14     input 41 in keydown
+   14     scrollTo 41.00 smooth from 40.00 in keydown
+   14     change 41 in keydown
+   24 ArrowDown (sent 24) at 40.00, value 41
+   24     input 42 in keydown
+   24     scrollTo 42.00 smooth from 40.00 in keydown
+   24     change 42 in keydown
+   32 ArrowDown (sent 32) at 40.00, value 42
+   32     input 43 in keydown
+   32     scrollTo 43.00 smooth from 40.00 in keydown
+   32     change 43 in keydown
+   40 ArrowDown (sent 40) at 40.00, value 43
+   41     input 44 in keydown
+   41     scrollTo 44.00 smooth from 40.00 in keydown
+   41     change 44 in keydown
+   47 ArrowDown (sent 47) at 40.00, value 44
+   48     input 45 in keydown
+   48     scrollTo 45.00 smooth from 40.00 in keydown
+   48     change 45 in keydown
+   50   scroll 40.01
+   57 ArrowDown (sent 57) at 40.01, value 45
+   57     input 46 in keydown
+   57     scrollTo 46.00 smooth from 40.01 in keydown
+   57     change 46 in keydown
+   65 ArrowDown (sent 65) at 40.01, value 46
+   65     input 47 in keydown
+   65     scrollTo 47.00 smooth from 40.01 in keydown
+   65     change 47 in keydown
+   67   scroll 40.09
+   74 ArrowDown (sent 73) at 40.09, value 47
+   74     input 48 in keydown
+   74     scrollTo 48.00 smooth from 40.09 in keydown
+   74     change 48 in keydown
+   81 ArrowDown (sent 81) at 40.09, value 48
+   82     input 49 in keydown
+   82     scrollTo 49.00 smooth from 40.09 in keydown
+   82     change 49 in keydown
+   84   scroll 40.23
+   92 ArrowDown (sent 92) at 40.23, value 49
+   92     input 50 in keydown
+   92     scrollTo 50.00 smooth from 40.23 in keydown
+   92     change 50 in keydown
+  102   scroll 40.55
+  106 ArrowDown (sent 104) at 40.55, value 50
+  106     input 51 in keydown
+  106     scrollTo 51.00 smooth from 40.55 in keydown
+  106     change 51 in keydown
+  112 ArrowDown (sent 111) at 40.55, value 51
+  112     input 52 in keydown
+  112     scrollTo 52.00 smooth from 40.55 in keydown
+  112     change 52 in keydown
+  116   scroll 41.17
+  123 ArrowDown (sent 122) at 41.17, value 52
+  123     input 53 in keydown
+  123     scrollTo 53.00 smooth from 41.17 in keydown
+  123     change 53 in keydown
+  131 ArrowDown (sent 131) at 41.17, value 53
+  132     input 54 in keydown
+  132     scrollTo 54.00 smooth from 41.17 in keydown
+  132     change 54 in keydown
+  134   scroll 41.66
+  146 ArrowDown (sent 146) at 41.66, value 54
+  146     input 55 in keydown
+  146     scrollTo 55.00 smooth from 41.66 in keydown
+  146     change 55 in keydown
+  151   scroll 42.39
+  159 ArrowDown (sent 159) at 42.39, value 55
+  160     input 56 in keydown
+  160     scrollTo 56.00 smooth from 42.39 in keydown
+  160     change 56 in keydown
+  172   scroll 43.27
+  185   scroll 44.39
+  190 ArrowDown (sent 190) at 44.39, value 56
+  190     input 57 in keydown
+  190     scrollTo 57.00 smooth from 44.39 in keydown
+  190     change 57 in keydown
+  197 ArrowDown (sent 197) at 44.39, value 57
+  197     input 58 in keydown
+  197     scrollTo 58.00 smooth from 44.39 in keydown
+  197     change 58 in keydown
+  207   scroll 45.81
+  220 ArrowDown (sent 219) at 45.81, value 58
+  220     input 59 in keydown
+  220     scrollTo 59.00 smooth from 45.81 in keydown
+  220     change 59 in keydown
+  234   scroll 47.38
+  246   scroll 48.32
+  277 ArrowDown (sent 275) at 48.32, value 59
+  277     input 60 in keydown
+  277     scrollTo 60.00 smooth from 48.32 in keydown
+  277     change 60 in keydown
+  279   scroll 50.50
+  304   scroll 52.49
+  317 PageUp (sent 315) at 52.49, value 60
+  318     input 50 in keydown
+  318     scrollTo 50.00 smooth from 52.49 in keydown
+  318     change 50 in keydown
+  351   scroll 54.91
+  364     input 55 in scroll
+  383   scroll 56.52
+  386     input 57 in scroll
+  436   scroll 57.93
+  436     input 58 in scroll
+  455   scroll 57.88
+  487   scroll 57.10
+  487     input 57 in scroll
+  506   scroll 55.76
+  506     input 56 in scroll
+  531   scroll 55.06
+  531     input 55 in scroll
+  543   scroll 54.31
+  544     input 54 in scroll
+  568   scroll 53.46
+  569     input 53 in scroll
+  596   scroll 52.50
+  596     input 52 in scroll
+  613   scroll 52.14
+  628   scroll 51.67
+  664   scroll 51.05
+  664     input 51 in scroll
+  675   scroll 50.95
+  691   scroll 50.77
+  704   scroll 50.63
+  726   scroll 50.49
+  727     input 50 in scroll
+  762   scroll 50.32
+  790   scroll 50.21
+  808   scroll 50.16
+  837   scroll 50.13
+  869   scroll 50.07
+  903   scroll 50.05
+  926   scroll 50.03
+  952   scroll 50.02
+  970   scroll 50.02
+ 1015   scroll 50.01
+ 1033   scroll 50.01
+ 1050   scroll 50.01
+ 1067   scroll 50.00
+ 1086   scroll 50.00
+ 1102   scroll 50.00
+ 1102   scrollend 50.00
+ 1304     change 50 in timer

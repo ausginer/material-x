@@ -1,0 +1,69 @@
+import { expect, it } from 'vitest';
+import { useARIA } from '../src/controllers/useARIA.ts';
+import { ControlledElement } from '../src/element.ts';
+import { AttributeClaimer } from '../src/utils/AttributeClaimer.ts';
+
+const out: string[] = [];
+const task = () =>
+  new Promise((done) => {
+    setTimeout(done, 20);
+  });
+const targets = new WeakMap<Element, HTMLElement>();
+
+class Host extends ControlledElement {
+  constructor() {
+    super();
+    const button = document.createElement('button');
+    this.attachShadow({ mode: 'open' }).append(button);
+    targets.set(this, button);
+    useARIA(this, button);
+  }
+}
+customElements.define('recheck-host', Host);
+
+it('useARIA: an attribute that the host has when the hook is called', async () => {
+  const template = document.createElement('template');
+  template.innerHTML = '<recheck-host aria-label="Save"></recheck-host>';
+  const host = document.importNode(template.content, true).firstElementChild!;
+  const target = targets.get(host)!;
+  await task();
+  out.push(['constructed', host instanceof Host, 'connected', host.isConnected, 'after a task:', target.getAttribute('aria-label')].join(' '));
+  host.setAttribute('aria-description', 'x');
+  await task();
+  out.push(['after a change of another attribute, disconnected:', target.getAttribute('aria-description'), 'label:', target.getAttribute('aria-label')].join(' '));
+  document.body.append(host);
+  out.push(['after the connect:', target.getAttribute('aria-label')].join(' '));
+});
+
+it('useARIA: a value written in another way, and a reconnect with no change of the host', async () => {
+  const host = document.createElement('recheck-host');
+  const target = targets.get(host)!;
+  host.setAttribute('aria-label', 'Save');
+  document.body.append(host);
+  await task();
+  target.setAttribute('aria-label', 'Own');
+  await task();
+  out.push(['written in another way:', target.getAttribute('aria-label')].join(' '));
+  host.remove();
+  document.body.append(host);
+  out.push(['after a reconnect with no change:', target.getAttribute('aria-label')].join(' '));
+});
+
+it('claimer: the repaired text', async () => {
+  const el = document.createElement('span');
+  const claims = new AttributeClaimer(el);
+  claims.set({ role: 'button', tabindex: '0' });
+  el.removeAttribute('role');
+  claims.set({ tabindex: '-1' });
+  out.push(['role left out of the call:', el.getAttribute('role'), 'tabindex', el.getAttribute('tabindex')].join(' '));
+  claims.set({ role: 'button' });
+  out.push(['role in the next call:', el.getAttribute('role')].join(' '));
+  el.setAttribute('role', 'link');
+  claims.set({ role: 'button' });
+  claims.release();
+  out.push(['the owner\'s own role, after set and release:', el.getAttribute('role'), 'tabindex', el.getAttribute('tabindex')].join(' '));
+});
+
+it('print', () => {
+  expect(out).toEqual([]);
+});

@@ -1,0 +1,23 @@
+Testing types with tsc and vue-tsc is an experimental feature.
+Breaking changes might not follow SemVer, please pin Vitest's version when using it.
+
+ RUN  v5.1.0 /workspaces/worktrees/o/packages/core
+
+ ✓ |browser (chromium)| tests/jsdoc-examples.browser.test.ts:39 > useRovingTabindex: Tab enters at the selected tab, and the arrows move 100ms
+ ✓ |browser (chromium)| tests/jsdoc-examples.browser.test.ts:73 > trackSlottedItems: the bar follows an item that is disabled later 42ms
+ ✓ |browser (chromium)| tests/jsdoc-examples.browser.test.ts:96 > useARIA: the host's value is above the own one, and another write is lost 42ms
+ ✓ |browser (chromium)| tests/jsdoc-examples.browser.test.ts:117 > useClickActivation: what the listeners outside the shadow tree get 2ms
+ ✓ |browser (chromium)| tests/jsdoc-examples.browser.test.ts:145 > useFormActivation: the host is the submitter, and canceling the click stops it 4ms
+ ✓ |browser (chromium)| tests/jsdoc-examples.browser.test.ts:170 > useCSSProps: the animation has the timing of the styles 4ms
+ ✓ |browser (chromium)| tests/jsdoc-examples.browser.test.ts:193 > ControlledElement: the controller runs, and an override without super stops it 2ms
+ ✓ |browser (chromium)| tests/jsdoc-examples.browser.test.ts:248 > compose: the component has the members of both traits 1ms
+ ✓ |browser (chromium)| tests/jsdoc-examples.browser.test.ts:258 > useDisableableLinkable: the anchor cannot take focus, and gets its tabindex back 3ms
+ ✓ |browser (chromium)| tests/jsdoc-examples.browser.test.ts:286 > Typeahead: the typed letters move focus, and a first space does not 65ms
+ ✓ |browser (chromium)| tests/jsdoc-examples.browser.test.ts:319 > ActiveDescendant: the field keeps focus, and the option is marked and in view 84ms
+ ✓ |browser (chromium)| tests/jsdoc-examples.browser.test.ts:353 > AttributeClaimer: the consumer's label stays, also after release 1ms
+
+ Test Files  1 passed (1)
+      Tests  12 passed (12)
+Type Errors  no errors
+   Start at  02:42:06
+   Duration  3.04s (worker 62%, setup 17%, tests 17%, import 4%)
