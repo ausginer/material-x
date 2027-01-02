@@ -1,5 +1,5 @@
 // Copy to packages/material-x/tests/scroll-field/ of 723f49a8f. VITE_ONLY, VITE_BLOCKED and VITE_N pick the runs.
-// VITE_BLOCKED=true blocks the page for 260ms in every 600ms. Run one engine at a time, with --silent=false.
+// VITE_BLOCKED=true blocks the page for 260ms in every 600ms. VITE_GAP=true takes the frames from turnBack and turnBackHeld. Run one engine at a time, with --silent=false.
 import { it, onTestFinished, vi } from 'vitest';
 import { commands, server, userEvent } from 'vitest/browser';
 import type ScrollField from '../../src/scroll-field/scroll-field.ts';
@@ -52,10 +52,20 @@ function trace(field: ScrollField): () => void {
   start = performance.now();
   const scroller = getScroller(field);
   const rows = () => (scroller.scrollTop / ROW).toFixed(2);
-  for (const type of ['wheel', 'touchstart', 'touchmove', 'touchend', 'scroll', 'scrollend']) {
+  for (const type of [
+    'wheel',
+    'touchstart',
+    'touchmove',
+    'touchend',
+    'scroll',
+    'scrollend',
+  ]) {
     scroller.addEventListener(
       type,
-      (event) => say(`${type}@${rows()}${type.startsWith('scroll') ? '' : ` waited ${Math.round(performance.now() - event.timeStamp)}`}`),
+      (event) =>
+        say(
+          `${type}@${rows()}${type.startsWith('scroll') ? '' : ` waited ${Math.round(performance.now() - event.timeStamp)}`}`,
+        ),
       { passive: true },
     );
   }
@@ -65,7 +75,9 @@ function trace(field: ScrollField): () => void {
   const go = scroller.scrollTo.bind(scroller);
   const spy = vi.spyOn(scroller, 'scrollTo').mockImplementation((...args) => {
     const options = args[0] as ScrollToOptions;
-    say(`scrollTo ${(options.top! / ROW).toFixed(2)} ${options.behavior} from ${rows()}`);
+    say(
+      `scrollTo ${(options.top! / ROW).toFixed(2)} ${options.behavior} from ${rows()}`,
+    );
     go(...args);
   });
   let isOn = true;
@@ -91,6 +103,45 @@ function trace(field: ScrollField): () => void {
   };
 }
 
+/**
+ * After the last key and one scroll event that still goes the old way, the field gets no scroll event for 300ms, as when
+ * the browser draws no frame.
+ */
+function dropFrames(field: ScrollField): void {
+  const scroller = getScroller(field);
+  let until = 0;
+  let keys = 0;
+  let last = 0;
+  field.addEventListener(
+    'keydown',
+    () => {
+      keys += 1;
+      last = scroller.scrollTop;
+    },
+    { capture: true },
+  );
+  for (const type of ['scroll', 'scrollend'])
+    field.shadowRoot!.addEventListener(
+      type,
+      (event) => {
+        if (performance.now() < until) {
+          event.stopImmediatePropagation();
+          return;
+        }
+        if (
+          keys === 32 &&
+          !until &&
+          type === 'scroll' &&
+          scroller.scrollTop > last
+        ) {
+          until = performance.now() + 300;
+          say('GAP starts');
+        }
+      },
+      { capture: true },
+    );
+}
+
 const ROWS: Record<string, () => Promise<Result>> = {
   async smooth() {
     const field = await createField({ value: '40' });
@@ -111,7 +162,10 @@ const ROWS: Record<string, () => Promise<Result>> = {
     await whenRested(field);
     stop();
     return {
-      ok: field.value === 0 && scroller.scrollTop === 0 && countChanges(log) === 1,
+      ok:
+        field.value === 0 &&
+        scroller.scrollTop === 0 &&
+        countChanges(log) === 1,
       value: field.value,
       changes: countChanges(log),
     };
@@ -127,7 +181,9 @@ const ROWS: Record<string, () => Promise<Result>> = {
     const goings: number[] = [];
     vi.spyOn(scroller, 'scrollTo').mockImplementation((options) => {
       const { top } = options as unknown as ScrollToOptions;
-      say(`GOES to ${(top! / ROW).toFixed(2)} from ${(scroller.scrollTop / ROW).toFixed(2)}`);
+      say(
+        `GOES to ${(top! / ROW).toFixed(2)} from ${(scroller.scrollTop / ROW).toFixed(2)}`,
+      );
       goings.push(top!);
     });
     field.shadowRoot!.addEventListener(
@@ -145,23 +201,58 @@ const ROWS: Record<string, () => Promise<Result>> = {
       scroller.scrollTop += way;
       await scrolled;
     };
-    scroller.dispatchEvent(new WheelEvent('wheel', { deltaY: 120, cancelable: true }));
+    scroller.dispatchEvent(
+      new WheelEvent('wheel', { deltaY: 120, cancelable: true }),
+    );
     await scroll(40);
     await scroll(70);
     const before = [...goings];
     await scroll(10);
     stop();
-    return { ok: before.length === 0 && String(goings) === String(43 * ROW), before, goings };
+    return {
+      ok: before.length === 0 && String(goings) === String(43 * ROW),
+      before,
+      goings,
+    };
   },
   async turnBack() {
     const field = await createField({ value: '40' });
     const log = recordEvents(field);
     getRange(field).focus();
+    if (import.meta.env['VITE_GAP'] === 'true') dropFrames(field);
     const stop = trace(field);
     await userEvent.keyboard('{ArrowDown}'.repeat(20) + '{ArrowUp}'.repeat(12));
     await whenRested(field);
     stop();
-    return { ok: field.value === 48 && log.length === 64, value: field.value, events: log.length };
+    return {
+      ok:
+        field.value === 48 &&
+        log.length === 64 &&
+        readMiddle(field).text === '48',
+      value: field.value,
+      events: log.length,
+      middle: readMiddle(field).text,
+    };
+  },
+  async turnBackHeld() {
+    const field = await createField({ value: '40' });
+    const log = recordEvents(field);
+    await whenFree();
+    const held = holdMovement(field);
+    getRange(field).focus();
+    if (import.meta.env['VITE_GAP'] === 'true') dropFrames(field);
+    const stop = trace(field);
+    await userEvent.keyboard('{ArrowDown}'.repeat(20) + '{ArrowUp}'.repeat(12));
+    await whenStill(getScroller(field));
+    await held.rest();
+    stop();
+    const { value } = field;
+    return {
+      ok: value === 48 && log.length === 64 && readMiddle(field).text === '48',
+      value,
+      events: log.length,
+      middle: readMiddle(field).text,
+    };
   },
   async writeBack() {
     const field = await createField({ value: '40' });
@@ -214,7 +305,10 @@ const ROWS: Record<string, () => Promise<Result>> = {
     await held.rest();
     stop();
     return {
-      ok: field.value === 0 && scroller.scrollTop === 0 && countChanges(log) === 1,
+      ok:
+        field.value === 0 &&
+        scroller.scrollTop === 0 &&
+        countChanges(log) === 1,
       value: field.value,
       changes: countChanges(log),
     };
@@ -262,13 +356,19 @@ const ROWS: Record<string, () => Promise<Result>> = {
     };
     for (let count = 0; count < 40; count += 1) {
       if (count === 20) await new Promise((resolve) => real.set(resolve, 300));
-      scroller.dispatchEvent(new WheelEvent('wheel', { deltaY: 120, cancelable: true }));
+      scroller.dispatchEvent(
+        new WheelEvent('wheel', { deltaY: 120, cancelable: true }),
+      );
       await scroll(100);
     }
     const early = [...goings];
     for (const way of [700, 50, 50]) await scroll(way);
     stop();
-    return { ok: early.length === 0 && String(goings) === '133', early, goings };
+    return {
+      ok: early.length === 0 && String(goings) === '133',
+      early,
+      goings,
+    };
   },
   async notchesHeld() {
     const field = await createField({ max: '1000', value: '40' });
@@ -312,7 +412,9 @@ const ROWS: Record<string, () => Promise<Result>> = {
     const scroller = getScroller(field);
     field.addEventListener('input', () => {
       if (field.value > 42) {
-        say(`PAGE writes 42 for ${field.value} at ${(scroller.scrollTop / ROW).toFixed(2)}`);
+        say(
+          `PAGE writes 42 for ${field.value} at ${(scroller.scrollTop / ROW).toFixed(2)}`,
+        );
         field.value = 42;
       }
     });
@@ -334,7 +436,10 @@ const ROWS: Record<string, () => Promise<Result>> = {
     await whenRested(field);
     stop();
     return {
-      ok: field.value === 34 && readMiddle(field).text === '34' && countChanges(log) === 1,
+      ok:
+        field.value === 34 &&
+        readMiddle(field).text === '34' &&
+        countChanges(log) === 1,
       value: field.value,
       changes: countChanges(log),
     };
@@ -351,15 +456,22 @@ for (const name of ONLY) {
       onTestFinished(() => clearInterval(id));
     }
     let good = 0;
+    let gaps = 0;
     for (let run = 0; run < N; run += 1) {
       const result = await ROWS[name]!();
-      for (const field of document.querySelectorAll('mx-scroll-field')) field.remove();
+      for (const field of document.querySelectorAll('mx-scroll-field'))
+        field.remove();
       vi.useRealTimers();
       if (result.ok) good += 1;
+      if (lines.some((line) => line.includes('GAP starts'))) gaps += 1;
       if (!result.ok || run === 0) {
-        console.log(`READ ${server.browser} ${name} run ${run} ${JSON.stringify(result)}\n  ${lines.join(' | ')}`);
+        console.log(
+          `READ ${server.browser} ${name} run ${run} ${JSON.stringify(result)}\n  ${lines.join(' | ')}`,
+        );
       }
     }
-    console.log(`READ ${server.browser} ${name} blocked=${IS_BLOCKED} good ${good} of ${N}`);
+    console.log(
+      `READ ${server.browser} ${name} blocked=${IS_BLOCKED} good ${good} of ${N}, ${gaps} with the gap`,
+    );
   });
 }

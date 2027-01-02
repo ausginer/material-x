@@ -1,0 +1,26 @@
+# should follow a turn back in the middle of its way (turnBack), in Firefox. Read on 2027-01-02 at bfcb14022, the field of
+# main, with probes/older-rows.browser.test.ts. turnBackHeld is the same row after whenFree and holdMovement, with rest() at
+# its end. A time in a trace is in milliseconds, and "scroll@51.92" is the scroll position in rows.
+# It failed once without a change of its own: 51 for 48, in the recheck of #1403 at d6d0fa38f, on a busy machine.
+
+## Firefox's main process stopped by probes/stall.sh.txt
+300ms, 370ms after the last time:
+    turnBack 29 of 30, the wrong one 52 with 71 events for 48 with 64
+    turnBackHeld 30 of 30
+300ms, 150ms after the last time:
+    turnBack 29 of 30, the wrong one 49 with 66 events
+    turnBackHeld 30 of 30
+
+The wrong run of the first, from the last key on:
+  256 input 48 | 256 scrollTo 48.00 smooth from 51.07 | 257 change 48 | 264 scroll@51.49 | 284 scroll@51.92 | 432 TIMER150 late 1 | 482 TIMER50 late 0 | 482 input 52 | 483 scrollTo 52.00 smooth from 51.92 | 608 scroll@51.80 | 608 FRAMEGAP 311
+The position still goes the old way at the last frame. The next one comes 324ms later. The field's 200ms end before it, so the
+position rests beyond the number of the key, and the field takes it for a scroll of the user's.
+
+## VITE_GAP=true: after the last key and one event that still goes the old way, the field gets no scroll event for 300ms
+## Not each run has such an event, so the runs that had the gap are counted.
+    turnBack 16 of 20. 4 runs had the gap, and those are the 4 that failed: 49 with 67 events
+    turnBackHeld 90 of 90 in two series. 8 runs had the gap
+
+## A field that never waits for the older scroll (olderSign = 0 in travel), nothing stopped
+    turnBack 5 of 10
+    turnBackHeld 4 of 10
