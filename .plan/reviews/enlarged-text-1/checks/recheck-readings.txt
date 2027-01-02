@@ -1,0 +1,117 @@
+Readings of the recheck at 33ce26c31, 2027-01-02. "main" is a build of its merge base, 3d36aef06, with nothing added.
+
+1. The cross-fade, in Chromium: a press from Components to Spec, two rounds of 15 for each build (the implementer's ../../enlarged-text-1/probes/proof-cross-fade.ts.txt)
+main: the shared sheet is in each page. head: the sheet is a file of 4256 bytes, and the rule is in each page.
+mainfile: main with the shared sheet as a file, the rule in it. headfile: the head with the rule in the shared sheet again, 4336 bytes. (probes/recheck-variants.py.txt)
+head-noemu: without Playwright's emulation of the motion preference.
+
+First run. Its mainfile and headfile weren't built right, so their lines are left out.
+main wait 0 load 27 of 12 | lost 0 of 15 | swap had one in 15 
+head wait 0 load 26 of 12 | lost 0 of 15 | swap had one in 15 
+head-noemu wait 0 load 31 of 12 | lost 0 of 15 | swap had one in 15 
+main wait 0 load 38 of 12 | lost 0 of 15 | swap had one in 15 
+head wait 0 load 39 of 12 | lost 0 of 15 | swap had one in 15 
+head-noemu wait 0 load 29 of 12 | lost 0 of 15 | swap had one in 15
+Second run
+mainfile 120 {'shared-2f7444ff.css': 4014, 'shared-38fe47d3.css': 4996, 'shared-655d8ca4.css': 10898, 'shared-4be33332.css': 8801, 'shared-880ac6ff.css': 4382, 'shared-dff4f75a.css': 9049}
+headfile 120 4336
+main wait 0 load 20 of 12 | lost 0 of 15 | swap had one in 15 
+mainfile wait 0 load 21 of 12 | lost 3 of 15 | swap had one in 15 
+head wait 0 load 20 of 12 | lost 0 of 15 | swap had one in 15 
+headfile wait 0 load 23 of 12 | lost 5 of 15 | swap had one in 15 
+main wait 0 load 20 of 12 | lost 0 of 15 | swap had one in 15 
+mainfile wait 0 load 21 of 12 | lost 7 of 15 | swap had one in 15 
+head wait 0 load 18 of 12 | lost 0 of 15 | swap had one in 15 
+headfile wait 0 load 18 of 12 | lost 9 of 15 | swap had one in 15
+
+2. What the page knew at its pagereveal event, with the rule in the shared sheet (headfile; probes/recheck-fade-known.ts.txt), 40 and then 80 presses
+fade, rule in a sheet of the page: 37 and 77
+no fade, rule in a sheet of the page: 3 and 3
+In each of the 120, the file was loaded, and the page had painted nothing.
+
+3. Home against main, at the text's own size, at 320 360 412 599 600 840 1200 1224 1250 1440px (probes/own-size.ts.txt)
+No line of text has other words, and nothing but the size chart differs by more than 0.2px. The most, in px, by window:
+chromium: 1200px 3.23, 1224px 1.67
+firefox: 1200px 3.23, 1224px 1.65
+webkit: 1200px 3.23, 1224px 1.67
+/roadmap/ at 600 840 1200 1440px: no difference in the three engines.
+
+4. The limits of property 2 at each 2px (probes/recheck-limits.ts.txt). Each figure is the most of all widths of the line, in px.
+"names, 7px less the gap" is above 0 where two names are less than 7px apart. "badge over a name" below 0 is the space between them.
+chromium /material-x/ own size 132 widths | page wider: 0.0 at 240 | names, 7px less the gap: -3.7 switch|checkbox at 292 | other text: 0.0 checkbox at 292 | number, past the edge: -38.2 80.6 at 416 | reasons: 3.6 Component values come fr at 240 | a divided word: 0.0 Material at 240 | a part past its row: 0.0 private at 240 | badge over a name: -24.8 @ydinjs/material-x at 294
+chromium /material-x/ root 150% 31 widths | page wider: 0.0 at 320 | names, 7px less the gap: -8.8 switch|checkbox at 320 | other text: -0.1 Material 3 content by Go at 332 | number, past the edge: -71.2 80.6 at 320 | reasons: -0.1 No Lit and no runtime fr at 320 | badge over a name: -49.7 @ydinjs/box-quad at 320 | a divided word: 0.0 Material at 320 | a part past its row: 0.0 pre-release at 320
+chromium /material-x/ root 200% 61 widths | page wider: 0.0 at 320 | names, 7px less the gap: -8.8 switch|checkbox at 320 | other text: -0.0 Every page as Markdown,  at 358 | number, past the edge: -7.0 80.6 at 320 | reasons: -0.0 Controllers compose life at 370 | badge over a name: -49.7 @ydinjs/box-quad at 320 | a divided word: 0.0 Material at 320 | a part past its row: 0.0 pre-release at 320
+chromium /material-x/ text 130% 61 widths | page wider: 0.0 at 320 | names, 7px less the gap: -5.9 switch|checkbox at 356 | other text: 0.0 checkbox at 356 | number, past the edge: -95.4 80.6 at 320 | reasons: 0.0 Visual-contract tests ch at 420 | a divided word: 0.0 Material at 320 | a part past its row: 0.0 pre-release at 320 | badge over a name: -24.5 @ydinjs/box-quad at 358
+chromium /material-x/ text 150% 61 widths | page wider: 0.0 at 320 | names, 7px less the gap: -7.1 switch|checkbox at 398 | other text: 0.0 checkbox at 398 | number, past the edge: -68.7 80.6 at 320 | reasons: 0.0 Component values come fr at 392 | a divided word: 0.0 Material at 320 | a part past its row: 0.0 private at 320 | badge over a name: -24.1 @ydinjs/box-quad at 400
+chromium /material-x/ text 175% 61 widths | page wider: 0.0 at 320 | names, 7px less the gap: -1.0 checkbox|slider at 320 | other text: -0.0 Each element on its own, at 434 | number, past the edge: -35.3 80.6 at 320 | reasons: 0.0 Component values come fr at 356 | a divided word: 0.0 Material at 320 | a part past its row: 0.0 private at 322 | badge over a name: -24.2 @ydinjs/core at 364
+chromium /material-x/ text 200% 61 widths | page wider: 0.0 at 320 | names, 7px less the gap: -1.0 checkbox|slider at 338 | other text: 0.0 Start reading now, befor at 440 | number, past the edge: -1.9 80.6 at 320 | reasons: 6.6 Component values come fr at 320 | a divided word: 0.0 Material at 320 | a part past its row: 0.0 private at 356 | badge over a name: -25.3 @ydinjs/drag at 356
+chromium /material-x/components/buttons/ own size 132 widths | page wider: 0.0 at 240 | other text: -0.3 /material-x/spec/compone at 258 | links: -7.6 Original on m3.material. at 240
+chromium /material-x/components/buttons/ root 150% 31 widths | page wider: 0.0 at 320 | other text: -2.8 /material-x/spec/compone at 376 | links: -15.1 Original on m3.material. at 320
+chromium /material-x/components/buttons/ root 200% 61 widths | page wider: 0.0 at 320 | other text: -0.8 /material-x/spec/compone at 374 | links: -15.1 Original on m3.material. at 320
+chromium /material-x/components/buttons/ text 130% 61 widths | page wider: 0.0 at 320 | other text: -1.3 /material-x/spec/compone at 324 | links: -15.8 Stories in Storybook at 322
+chromium /material-x/components/buttons/ text 150% 61 widths | page wider: 0.0 at 320 | other text: -0.0 /material-x/spec/compone at 356 | links: -16.0 Original on m3.material. at 402
+chromium /material-x/components/buttons/ text 175% 61 widths | page wider: 0.0 at 320 | other text: -0.2 /material-x/spec/compone at 332 | links: -16.8 Stories in Storybook at 380
+chromium /material-x/components/buttons/ text 200% 61 widths | page wider: 0.0 at 320 | other text: -0.1 /material-x/spec/compone at 424 | links: 3.4 Original on m3.material. at 320
+chromium /material-x/components/navigation-bar/ own size 132 widths | page wider: 0.0 at 240 | other text: -0.1 /material-x/spec/compone at 304 | links: -7.6 Original on m3.material. at 240
+chromium /material-x/components/navigation-bar/ root 150% 31 widths | page wider: 0.0 at 320 | other text: -0.7 /material-x/spec/compone at 320 | links: -15.1 Original on m3.material. at 320
+chromium /material-x/components/navigation-bar/ root 200% 61 widths | page wider: 0.0 at 320 | other text: -0.7 /material-x/spec/compone at 320 | links: -15.1 Original on m3.material. at 320
+chromium /material-x/components/navigation-bar/ text 130% 61 widths | page wider: 0.0 at 320 | other text: -0.1 /material-x/spec/compone at 382 | links: -15.8 Stories in Storybook at 322
+chromium /material-x/components/navigation-bar/ text 150% 61 widths | page wider: 0.0 at 320 | other text: -0.0 /material-x/spec/compone at 356 | links: -16.0 Original on m3.material. at 402
+chromium /material-x/components/navigation-bar/ text 175% 61 widths | page wider: 0.0 at 320 | other text: -0.2 /material-x/spec/compone at 332 | links: -16.8 Stories in Storybook at 380
+chromium /material-x/components/navigation-bar/ text 200% 61 widths | page wider: 0.0 at 320 | other text: -0.1 /material-x/spec/compone at 424 | links: 3.4 Original on m3.material. at 320
+firefox /material-x/ own size 132 widths | page wider: 0.0 at 240 | names, 7px less the gap: -3.7 switch|checkbox at 292 | other text: 0.0 checkbox at 292 | number, past the edge: -38.2 80.6 at 416 | reasons: 3.6 Component values come fr at 240 | a divided word: 0.0 Material at 240 | a part past its row: 0.0 Source at 1216 | badge over a name: -24.8 @ydinjs/material-x at 294
+firefox /material-x/ root 150% 31 widths | page wider: 0.0 at 320 | names, 7px less the gap: -8.8 switch|checkbox at 320 | other text: -0.3 Each element on its own, at 340 | number, past the edge: -71.2 80.6 at 320 | reasons: -0.0 Component values come fr at 320 | badge over a name: -49.8 @ydinjs/box-quad at 320 | a divided word: 0.0 Material at 320 | a part past its row: 0.0 private at 336
+firefox /material-x/ root 200% 61 widths | page wider: 0.0 at 320 | names, 7px less the gap: -8.8 switch|checkbox at 320 | other text: -0.0 Material's spec, readabl at 346 | number, past the edge: -7.0 80.6 at 320 | reasons: -0.0 Controllers compose life at 370 | badge over a name: -49.8 @ydinjs/box-quad at 320 | a divided word: 0.0 Material at 320 | a part past its row: 0.0 private at 334
+firefox /material-x/components/buttons/ own size 132 widths | page wider: 0.0 at 240 | other text: -0.4 /material-x/spec/compone at 312 | links: -7.6 Original on m3.material. at 240
+firefox /material-x/components/buttons/ root 150% 31 widths | page wider: 0.0 at 320 | other text: -2.8 /material-x/spec/compone at 376 | links: -15.1 Original on m3.material. at 320
+firefox /material-x/components/buttons/ root 200% 61 widths | page wider: 0.0 at 320 | other text: -0.8 /material-x/spec/compone at 374 | links: -15.1 Original on m3.material. at 320
+firefox /material-x/components/navigation-bar/ own size 132 widths | page wider: 0.0 at 240 | other text: -0.4 /material-x/spec/compone at 312 | links: -7.6 Original on m3.material. at 240
+firefox /material-x/components/navigation-bar/ root 150% 31 widths | page wider: 0.0 at 320 | other text: -0.9 /material-x/spec/compone at 428 | links: -15.1 Original on m3.material. at 320
+firefox /material-x/components/navigation-bar/ root 200% 61 widths | page wider: 0.0 at 320 | other text: -0.9 /material-x/spec/compone at 428 | links: -15.1 Original on m3.material. at 320
+webkit /material-x/ own size 132 widths | page wider: 0.0 at 240 | names, 7px less the gap: -3.7 switch|checkbox at 292 | other text: -0.0 checkbox at 292 | number, past the edge: -38.2 80.6 at 416 | reasons: 3.6 Component values come fr at 240 | a divided word: 0.0 Material at 240 | a part past its row: 0.0 Controllers and trai at 358 | badge over a name: -24.8 @ydinjs/material-x at 294
+webkit /material-x/ root 150% 31 widths | page wider: 0.0 at 320 | names, 7px less the gap: -8.8 switch|checkbox at 320 | other text: -0.1 Material 3 content by Go at 332 | number, past the edge: -71.2 80.6 at 320 | reasons: -0.1 No Lit and no runtime fr at 320 | badge over a name: -49.7 @ydinjs/box-quad at 320 | a divided word: 0.0 Material at 320 | a part past its row: -0.0 pre-release at 320
+webkit /material-x/ root 200% 61 widths | page wider: 0.0 at 320 | names, 7px less the gap: -8.8 switch|checkbox at 320 | other text: -0.0 Every page as Markdown,  at 358 | number, past the edge: -7.0 80.6 at 320 | reasons: -0.0 Controllers compose life at 370 | badge over a name: -49.7 @ydinjs/box-quad at 320 | a divided word: 0.0 Material at 320 | a part past its row: 0.0 Controllers and trai at 358
+webkit /material-x/components/buttons/ own size 132 widths | page wider: 0.0 at 240 | other text: -0.3 /material-x/spec/compone at 258 | links: -7.6 Original on m3.material. at 240
+webkit /material-x/components/buttons/ root 150% 31 widths | page wider: 0.0 at 320 | other text: -2.8 /material-x/spec/compone at 376 | links: -15.1 Original on m3.material. at 320
+webkit /material-x/components/buttons/ root 200% 61 widths | page wider: 0.0 at 320 | other text: -0.8 /material-x/spec/compone at 374 | links: -15.1 Original on m3.material. at 320
+webkit /material-x/components/navigation-bar/ own size 132 widths | page wider: 0.0 at 240 | other text: -0.1 /material-x/spec/compone at 304 | links: -7.6 Original on m3.material. at 240
+webkit /material-x/components/navigation-bar/ root 150% 31 widths | page wider: 0.0 at 320 | other text: -0.7 /material-x/spec/compone at 320 | links: -15.1 Original on m3.material. at 320
+webkit /material-x/components/navigation-bar/ root 200% 61 widths | page wider: 0.0 at 320 | other text: -0.7 /material-x/spec/compone at 320 | links: -15.1 Original on m3.material. at 320
+
+5. The same on Home with the chart's old margin and padding and the table's old grid (probes/recheck-mutant.py.txt)
+mutant chromium /material-x/ own size 132 widths | page wider: 0.0 at 240 | names, 7px less the gap: 4.3 switch|checkbox at 260 | other text: 4.0 checkbox at 260 | number, past the edge: -38.2 80.6 at 416 | reasons: 3.6 Component values come fr at 240 | badge over a name: 20.8 @ydinjs/material-x at 240 | a divided word: 0.0 Material at 240 | a part past its row: 0.0 pre-release at 240
+mutant chromium /material-x/ root 150% 31 widths | page wider: 0.0 at 320 | names, 7px less the gap: -8.8 switch|checkbox at 320 | other text: -0.1 Material 3 content by Go at 332 | number, past the edge: -71.2 80.6 at 320 | reasons: -0.1 No Lit and no runtime fr at 320 | badge over a name: -49.7 @ydinjs/box-quad at 320 | a divided word: 0.0 Material at 320 | a part past its row: 0.0 pre-release at 320
+mutant chromium /material-x/ root 200% 61 widths | page wider: 0.0 at 320 | names, 7px less the gap: -8.8 switch|checkbox at 320 | other text: -0.0 Every page as Markdown,  at 358 | number, past the edge: -7.0 80.6 at 320 | reasons: -0.0 Controllers compose life at 370 | badge over a name: -49.7 @ydinjs/box-quad at 320 | a divided word: 0.0 Material at 320 | a part past its row: 0.0 pre-release at 320
+mutant chromium /material-x/ text 200% 61 widths | page wider: 0.0 at 320 | names, 7px less the gap: 7.0 checkbox|slider at 320 | other text: 2.3 switch at 320 | number, past the edge: -1.9 80.6 at 320 | reasons: 6.6 Component values come fr at 320 | badge over a name: 144.2 @ydinjs/material-x at 320 | a divided word: 1.0 Source at 320 | a part past its row: 0.0 pre-release at 320
+mutant firefox /material-x/ own size 132 widths | page wider: 0.0 at 240 | names, 7px less the gap: 4.3 switch|checkbox at 260 | other text: 4.0 checkbox at 260 | number, past the edge: -38.2 80.6 at 416 | reasons: 3.6 Component values come fr at 240 | badge over a name: -24.8 @ydinjs/material-x at 294 | a divided word: 0.0 Material at 240 | a part past its row: 0.0 private at 334
+mutant firefox /material-x/ root 150% 31 widths | page wider: 0.0 at 320 | names, 7px less the gap: -8.8 switch|checkbox at 320 | other text: -0.3 Each element on its own, at 340 | number, past the edge: -71.2 80.6 at 320 | reasons: -0.0 Component values come fr at 320 | badge over a name: -49.8 @ydinjs/box-quad at 320 | a divided word: 0.0 Material at 320 | a part past its row: 0.0 private at 336
+mutant firefox /material-x/ root 200% 61 widths | page wider: 0.0 at 320 | names, 7px less the gap: -8.8 switch|checkbox at 320 | other text: -0.0 Material's spec, readabl at 346 | number, past the edge: -7.0 80.6 at 320 | reasons: -0.0 Controllers compose life at 370 | badge over a name: -49.8 @ydinjs/box-quad at 320 | a divided word: 0.0 Material at 320 | a part past its row: 0.0 private at 334
+mutant webkit /material-x/ own size 132 widths | page wider: 0.0 at 240 | names, 7px less the gap: -3.7 switch|checkbox at 292 | other text: -0.0 checkbox at 292 | number, past the edge: -38.2 80.6 at 416 | reasons: 3.6 Component values come fr at 240 | badge over a name: 20.8 @ydinjs/material-x at 240 | a divided word: 0.0 Material at 240 | a part past its row: 0.0 Controllers and trai at 358
+mutant webkit /material-x/ root 150% 31 widths | page wider: 0.0 at 320 | names, 7px less the gap: -8.8 switch|checkbox at 320 | other text: -0.1 Material 3 content by Go at 332 | number, past the edge: -71.2 80.6 at 320 | reasons: -0.1 No Lit and no runtime fr at 320 | badge over a name: -49.7 @ydinjs/box-quad at 320 | a divided word: 0.0 Material at 320 | a part past its row: -0.0 pre-release at 320
+mutant webkit /material-x/ root 200% 61 widths | page wider: 0.0 at 320 | names, 7px less the gap: -8.8 switch|checkbox at 320 | other text: -0.0 Every page as Markdown,  at 358 | number, past the edge: -7.0 80.6 at 320 | reasons: -0.0 Controllers compose life at 370 | badge over a name: -49.7 @ydinjs/box-quad at 320 | a divided word: 0.0 Material at 320 | a part past its row: 0.0 Controllers and trai at 358
+
+6. Each page's width, each section and list open (probes/recheck-every-width.ts.txt): at 240px, and at 320px with every text at 200% in Chromium and with the root at 200% in the other two
+chromium 240 readings of 120 pages | wider than the window: none
+webkit 240 readings of 120 pages | wider than the window: none
+firefox 240 readings of 120 pages | wider than the window: none
+
+7. The top bar (probes/recheck-top-bar.ts.txt)
+chromium main 240 logo ends 126.3, first icon starts 124.0
+chromium main 260 logo ends 126.3, first icon starts 144.0
+chromium main 280 logo ends 126.3, first icon starts 164.0
+chromium main 300 logo ends 126.3, first icon starts 184.0
+chromium main 320 logo ends 126.3, first icon starts 204.0
+chromium head 240 logo ends 126.3, first icon starts 124.0
+chromium head 260 logo ends 126.3, first icon starts 144.0
+chromium head 280 logo ends 126.3, first icon starts 164.0
+chromium head 300 logo ends 126.3, first icon starts 184.0
+chromium head 320 logo ends 126.3, first icon starts 204.0
+
+8. The rows, unmutated: enlarged-text, page-change, home, roadmap and chrome, by "just test", one engine at a time
+chromium exit 0
+      Tests  345 passed (345)
+firefox exit 0
+      Tests  311 passed | 11 skipped (322)
+webkit exit 0
+      Tests  306 passed | 16 skipped (322)
+[exited with code 0]

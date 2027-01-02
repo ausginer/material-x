@@ -1,13 +1,22 @@
 /* The previous and the next page, after a component page and a spec page. */
 
+/*
+ * Two cards of one width, or one under the other where a word of a title is
+ * wider than its card's content.
+ */
 .neighbors {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  display: flex;
+  flex-wrap: wrap;
   gap: 12px;
   margin-block-start: 24px;
 
   mx-link-card {
     display: grid;
+    /*
+     * 1px less than half of the row without the gap, so a word that is up to 1px
+     * wider than that half's content leaves the cards side by side.
+     */
+    flex: 1 1 calc(50% - 7px);
     gap: 4px;
     --md-card-container-color: var(--md-sys-color-surface-container);
   }

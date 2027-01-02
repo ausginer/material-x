@@ -1,0 +1,89 @@
+Read by the architect on 2027-01-02 in Chromium, a press on Spec from Components, on a busy machine (probes/proof-cross-fade.ts.txt).
+"lost" is a new page whose pagereveal event had no view transition. The page that was left had one each time.
+
+1. The builds
+d              56a1ad94c, this branch. The shared sheet is a file of 4,336 bytes, Page.*.css
+d-noemu        the same, without Playwright's emulation of the motion preference
+plain, media   d, with the fade's rule also in a <style> in the page's <head>, without and with its media query
+force          d, with a script before the footer that reads a layout
+d-inline       d, with the shared sheet in the page in place of its link
+main           repo/patient-rows-1, whose site styles are main's at 5c538454f. The shared sheet is in each page
+main-external  main, with that sheet as a file
+c, n           material-x/tabs-scroll-2, and repo/spec-drawer-1 (#1396). The shared sheet is in each page
+bare           two small pages whose only style is in the page
+
+2. 20 presses each, at once and 1.5 s after the load
+bare wait 0 load 29 of 12 | lost 0 of 20 | swap had one in 20 
+d wait 0 load 45 of 12 | lost 6 of 20 | swap had one in 20 
+n wait 0 load 43 of 12 | lost 0 of 20 | swap had one in 20 
+bare wait 1500 load 38 of 12 | lost 0 of 20 | swap had one in 20 
+d wait 1500 load 38 of 12 | lost 7 of 20 | swap had one in 20 
+n wait 1500 load 46 of 12 | lost 0 of 20 | swap had one in 20
+
+3. 12 presses each, in two turns. "swap" is the page that was left
+d wait 0 load 42 of 12 | lost 4 of 12 | swap had one in 12 
+    pressToSwap lost: 27 37 52 90 | kept: 47 50 54 57 59 66 70 83
+    swapToReveal lost: 172 224 240 273 | kept: 174 218 263 266 316 330 332 439
+    originToReveal lost: 197 274 310 323 | kept: 219 267 308 347 371 388 391 503
+d-noemu wait 0 load 47 of 12 | lost 1 of 12 | swap had one in 12 
+    pressToSwap lost: 31 | kept: 22 35 37 50 60 63 65 68 69 69 111
+    swapToReveal lost: 192 | kept: 198 215 220 247 282 293 321 323 347 434 545
+    originToReveal lost: 220 | kept: 233 239 247 308 346 356 371 383 405 494 643
+plain wait 0 load 50 of 12 | lost 0 of 12 | swap had one in 12 
+    pressToSwap lost:  | kept: 25 29 30 31 31 35 35 36 38 38 41 50
+    swapToReveal lost:  | kept: 158 168 172 173 181 201 207 209 212 219 257 264
+    originToReveal lost:  | kept: 184 195 202 210 217 229 236 244 245 251 284 312
+media wait 0 load 51 of 12 | lost 0 of 12 | swap had one in 12 
+    pressToSwap lost:  | kept: 31 35 36 38 42 43 44 46 51 54 57 62
+    swapToReveal lost:  | kept: 150 171 173 194 196 207 212 228 234 235 254 259
+    originToReveal lost:  | kept: 199 203 209 229 233 243 248 272 274 287 292 307
+force wait 0 load 48 of 12 | lost 0 of 12 | swap had one in 12 
+    pressToSwap lost:  | kept: 25 32 35 37 40 43 44 46 49 53 59 66
+    swapToReveal lost:  | kept: 172 176 176 222 232 236 241 253 254 270 291 298
+    originToReveal lost:  | kept: 207 207 221 261 270 271 275 293 304 309 333 358
+c wait 0 load 48 of 12 | lost 0 of 12 | swap had one in 12 
+    pressToSwap lost:  | kept: 18 25 26 30 31 35 38 40 41 42 50 68
+    swapToReveal lost:  | kept: 131 140 143 144 153 160 165 179 180 189 191 217
+    originToReveal lost:  | kept: 154 173 176 177 181 182 189 206 226 226 226 279
+n wait 0 load 48 of 12 | lost 0 of 12 | swap had one in 12 
+    pressToSwap lost:  | kept: 27 27 30 33 36 38 41 42 44 52 56 57
+    swapToReveal lost:  | kept: 132 153 155 167 172 176 186 188 195 224 232 276
+    originToReveal lost:  | kept: 170 179 185 207 208 217 220 223 225 266 279 328
+d wait 0 load 40 of 12 | lost 5 of 12 | swap had one in 12 
+    pressToSwap lost: 27 32 34 44 51 | kept: 22 24 28 29 37 40 48
+    swapToReveal lost: 114 127 143 156 259 | kept: 123 159 161 192 201 222 325
+    originToReveal lost: 157 171 176 186 285 | kept: 156 184 207 214 226 242 363
+d-noemu wait 0 load 44 of 12 | lost 5 of 12 | swap had one in 12 
+    pressToSwap lost: 24 26 32 35 35 | kept: 28 31 33 33 36 37 49
+    swapToReveal lost: 141 144 152 163 177 | kept: 180 180 193 197 199 266 304
+    originToReveal lost: 164 174 175 196 207 | kept: 207 208 225 225 228 296 351
+plain wait 0 load 44 of 12 | lost 0 of 12 | swap had one in 12 
+    pressToSwap lost:  | kept: 26 26 27 36 37 39 40 44 47 47 54 58
+    swapToReveal lost:  | kept: 156 180 180 183 192 213 223 225 274 276 296 324
+    originToReveal lost:  | kept: 180 213 221 221 229 251 257 259 315 320 329 375
+media wait 0 load 43 of 12 | lost 0 of 12 | swap had one in 12 
+    pressToSwap lost:  | kept: 25 30 31 35 36 37 39 41 41 42 65 74
+    swapToReveal lost:  | kept: 133 192 193 203 205 221 225 279 284 285 396 427
+    originToReveal lost:  | kept: 166 222 225 233 241 256 261 321 323 339 426 496
+force wait 0 load 45 of 12 | lost 0 of 12 | swap had one in 12 
+    pressToSwap lost:  | kept: 24 31 36 37 41 42 45 46 47 53 61 72
+    swapToReveal lost:  | kept: 160 186 202 206 213 214 217 233 243 246 258 338
+    originToReveal lost:  | kept: 204 208 240 241 254 271 271 275 276 279 299 381
+c wait 0 load 39 of 12 | lost 0 of 12 | swap had one in 12 
+    pressToSwap lost:  | kept: 18 24 24 28 30 31 32 32 33 39 50 51
+    swapToReveal lost:  | kept: 126 126 134 151 153 156 164 178 181 187 209 218
+    originToReveal lost:  | kept: 142 158 173 174 184 190 192 209 215 226 236 245
+n wait 0 load 39 of 12 | lost 0 of 12 | swap had one in 12 
+    pressToSwap lost:  | kept: 14 19 22 25 26 31 33 36 47 49 50 50
+    swapToReveal lost:  | kept: 110 122 123 143 146 149 170 177 192 194 222 246
+    originToReveal lost:  | kept: 123 155 166 167 178 183 194 199 215 239 269 275
+
+4. 15 presses each, in two turns
+main wait 0 load 31 of 12 | lost 0 of 15 | swap had one in 15 
+main-external wait 0 load 31 of 12 | lost 3 of 15 | swap had one in 15 
+d-inline wait 0 load 33 of 12 | lost 0 of 15 | swap had one in 15 
+d wait 0 load 30 of 12 | lost 7 of 15 | swap had one in 15 
+main wait 0 load 27 of 12 | lost 0 of 15 | swap had one in 15 
+main-external wait 0 load 28 of 12 | lost 7 of 15 | swap had one in 15 
+d-inline wait 0 load 24 of 12 | lost 0 of 15 | swap had one in 15 
+d wait 0 load 21 of 12 | lost 4 of 15 | swap had one in 15 

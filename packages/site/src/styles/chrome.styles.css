@@ -34,17 +34,6 @@
   color-scheme: dark;
 }
 
-/*
- * Between two pages, the whole page cross-fades as one image, for the 250ms
- * that the user agent gives a view transition, and changes at once under
- * reduced motion (`repo:RD-193`).
- */
-@media (prefers-reduced-motion: no-preference) {
-  @view-transition {
-    navigation: auto;
-  }
-}
-
 body {
   margin: 0;
   color: var(--md-sys-color-on-surface);
@@ -162,6 +151,16 @@ mx-link-button {
   white-space: nowrap;
 }
 
+/*
+ * In these rows of buttons, a label wraps where it doesn't fit, and its button
+ * grows with it.
+ */
+:is(.home-buttons, .component-links, .spec-toolbar)
+  > :is(mx-button, mx-link-button)::part(impl) {
+  max-block-size: none;
+  white-space: normal;
+}
+
 kbd {
   font-family: inherit;
   font-size: var(--md-sys-typescale-label-large-size);
@@ -203,6 +202,19 @@ main h1 {
   font-weight: var(--site-display-weight);
   line-height: var(--md-sys-typescale-display-large-line-height);
   letter-spacing: var(--site-display-tracking);
+}
+
+/* At the display size, a title's one long word is wider than a small window. */
+@media (width < 600px) {
+  main h1 {
+    font-size: var(--md-sys-typescale-headline-large-size);
+    line-height: var(--md-sys-typescale-headline-large-line-height);
+  }
+}
+
+/* A word is divided only where it is wider than its line. */
+main :is(h1, h2, h3) {
+  overflow-wrap: break-word;
 }
 
 footer {

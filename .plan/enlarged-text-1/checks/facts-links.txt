@@ -1,0 +1,20 @@
+Where the links of a component page's facts card end, 2027-01-02, by ../probes/facts-links.ts.txt.
+Read of the build of 03:40 UTC in slot d: 5afb18da6 with the changes of the third part, before they were
+committed as 8d637b7e9. A negative number ends before the padding, which is 24px wide.
+
+chromium, navigation-bar, px past the start of the padding
+240px: storybook-link: text -25.1, button 1.0; source-link: text -55.6, button -39.6; original-link: text -7.6, button 8.4
+320px, text at 200%: storybook-link: text -33.1, button 1.0; source-link: text -91.7, button -75.7; original-link: text 3.4, button 19.4
+323px, text at 200%: storybook-link: text -34.6, button 1.0; source-link: text -94.7, button -78.7; original-link: text 0.4, button 16.4
+324px, text at 200%: storybook-link: text -35.1, button 1.0; source-link: text -95.7, button -79.7; original-link: text -0.6, button 15.4
+330px, text at 200%: storybook-link: text -38.1, button 1.0; source-link: text -101.7, button -85.7; original-link: text -6.6, button 9.4
+345px, text at 200%: storybook-link: text -45.6, button 1.0; source-link: text -116.7, button -100.7; original-link: text -18.3, button 1.0
+360px, text at 200%: storybook-link: text -53.6, button 0.0; source-link: text -131.7, button -115.7; original-link: text -26.3, button 0.0
+320px, text at 200%, every component page:
+34 pages: storybook-link: text -33.1, button 1.0; source-link: text -91.7, button -75.7; original-link: text 3.4, button 19.4
+
+firefox, navigation-bar, px past the start of the padding
+240px: storybook-link: text -25.1, button 1.0; source-link: text -55.6, button -39.6; original-link: text -7.6, button 8.4
+
+webkit, navigation-bar, px past the start of the padding
+240px: storybook-link: text -25.1, button 1.0; source-link: text -55.6, button -39.6; original-link: text -7.6, button 8.4

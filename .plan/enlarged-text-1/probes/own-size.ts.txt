@@ -1,0 +1,32 @@
+// With the text at its own size, do the rules move a box or a line of text?
+// Run in packages/site after a build of the site, from a copy of this file there: CSS=trial.css PAGES=material-x/ node own-size.ts, or PAGES=all WIDTHS=320
+
+// With the text at its own size: does the page draw the same boxes and pixels with the trial's rules as without them?
+import { readFile } from 'node:fs/promises';
+import { serveSite } from './tests/support/serve.ts';
+import { DIST, ENGINE, listPages, launchBrowser, openPage, waitForFonts } from './tests/support/site.ts';
+const css = await readFile(process.env['CSS']!, 'utf8');
+const server = await serveSite(DIST); const browser = await launchBrowser();
+const all = (await listPages()).map((p) => p.replace(/index\.html$/, ''));
+const boxes = () => { const out: string[] = []; const walk = (r: any, p: string) => { let i = 0; for (const e of r.children) { const n = p + '/' + e.localName + (typeof e.className === 'string' && e.className ? '.' + e.className.split(' ')[0] : '') + i++; if (e.localName === 'style' || e.localName === 'script' || e.localName === 'wbr' || e.localName === 'svg') continue; const b = e.getBoundingClientRect(); const own = e.matches('.spec-view, .controls > mx-connected-button-group'); out.push(n + ' ' + (own ? 'own' : [b.left, b.top, b.width, b.height].map((v) => v.toFixed(2)).join(' '))); if (e.shadowRoot) walk(e.shadowRoot, n + '#'); walk(e, n); } }; walk(document.body, ''); const text = (r: any) => { const t = document.createTreeWalker(r, 5); while (t.nextNode()) { const n = t.currentNode as any; if (n.nodeType === 1) { if (n.shadowRoot) text(n.shadowRoot); continue; } if (!n.data.trim() || n.parentElement?.closest('style, script, svg, .coverage-counts, .spec-view, .controls mx-connected-button-group') || n.getRootNode().host?.closest('.spec-view, .controls mx-connected-button-group')) continue; const g = document.createRange(); const lines: string[] = []; let top = NaN, s = 0; for (let i = 0; i < n.data.length; i++) { g.setStart(n, i); g.setEnd(n, i + 1); const b = g.getClientRects()[0]; if (!b || !b.width) continue; if (Math.abs(b.top - top) > 4 || top !== top) { if (i > s) lines.push(n.data.slice(s, i)); s = i; top = b.top; } } lines.push(n.data.slice(s)); out.push('TEXT ' + lines.join('¦')); } }; text(document.body); return out; };
+for (const path of (process.env['PAGES'] === 'all' ? all : process.env['PAGES']!.split(','))) {
+  const page = await openPage(browser, { viewport: { width: 1440, height: 800 }, reducedMotion: 'reduce' });
+  await page.goto(server.url + path); await waitForFonts(page); await page.waitForTimeout(500);
+  await page.evaluate((c) => { const s = document.createElement('style'); s.id = 't'; s.textContent = c; s.disabled = true; document.head.append(s); (s as any).sheet.disabled = true; const o = document.createElement('style'); o.textContent = '.component-section{display:block !important}*{animation:none !important}'; document.head.append(o); }, css);
+  const res: string[] = [];
+  for (const width of (process.env['WIDTHS'] ?? '320,360,412,599,600,840,1200,1440').split(',').map(Number)) {
+    await page.setViewportSize({ width, height: 800 }); await page.waitForTimeout(350);
+    const set = (on: boolean) => page.evaluate((v) => { (document.querySelector('#t') as any).sheet.disabled = !v; ((on) => { for (const w of document.querySelectorAll('wbr.t')) w.remove(); if (on) for (const s of document.querySelectorAll('.coverage-counts strong')) { const mk = () => { const w = document.createElement('wbr'); w.className = 't'; return w; }; s.after(mk()); const t = s.firstChild; const i = t.data.indexOf('/'); if (i > 0) { const r = document.createRange(); r.setStart(t, i + 1); r.insertNode(mk()); } } })(v); document.body.normalize(); }, on);
+    const shot = process.env['PIXELS'] === '1' && (width === 320 || width === 1200);
+    await set(false); await page.waitForTimeout(250); const a = await page.evaluate(boxes); const pa = shot ? (await page.screenshot({ fullPage: true, animations: 'disabled' })).toString('base64') : '';
+    const pc = shot ? (await page.screenshot({ fullPage: true, animations: 'disabled' })).toString('base64') : '';
+    await set(true); await page.waitForTimeout(250); const b = await page.evaluate(boxes); const pb = shot ? (await page.screenshot({ fullPage: true, animations: 'disabled' })).toString('base64') : '';
+    const d = a.map((l, i) => [l, b[i]!] as const).filter(([x, y]) => x !== y);
+    res.push(width + ':' + (d.length ? d.length + ' differ' : 'same') + (shot ? (pa === pb ? ' px-same' : pa === pc ? ' PX-OTHER' : ' px-unsteady') : ''));
+    const words = d.filter(([x]) => x.startsWith('TEXT ')); for (const [x, y] of words.slice(0, 6)) res.push('\n     ' + x.slice(0, 160) + '\n  -> ' + (y ?? '').slice(0, 160)); const lv = d.filter(([x]) => !x.startsWith('TEXT ')).filter(([x, y]) => { const p = x.split(' '), q = y.split(' '); return p[0] !== q[0] || p[3] !== q[3] || p[4] !== q[4] || p[1] !== q[1]; }); const leaf = lv.filter(([x]) => !lv.some(([z]) => z !== x && (z.split(' ')[0]!.startsWith(x.split(' ')[0] + '/') || z.split(' ')[0]!.startsWith(x.split(' ')[0] + '#')))); for (const [x, y] of leaf.slice(0, 5)) res.push('\n     ' + x.split('/').slice(-3).join('/') + '\n  -> ' + y.split(' ').slice(1).join(' '));
+  }
+  if (process.env['DUMP']) { const { writeFileSync } = await import('node:fs'); await page.setViewportSize({ width: 320, height: 800 }); for (const on of [false, true]) { await page.evaluate((v) => { (document.querySelector('#t') as any).sheet.disabled = !v; }, on); await page.waitForTimeout(300); writeFileSync('<scratch>/d' + (on ? 1 : 0) + '.png', await page.screenshot({ fullPage: true, animations: 'disabled' })); } }
+  console.log(ENGINE, '/' + path, res.join(' '));
+  await page.context().close();
+}
+await browser.close(); await server.close();

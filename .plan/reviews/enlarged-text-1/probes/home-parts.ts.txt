@@ -1,0 +1,27 @@
+// On Home: how near are two names of the size chart, and how far does the text of a band or a coverage card end from its padding edge?
+// Run in packages/site after a build, from a copy of this file there: SITE_ENGINE=<engine> node home-parts.ts
+import { serveSite } from './tests/support/serve.ts';
+import { DIST, ENGINE, launchBrowser, openPage, waitForChrome } from './tests/support/site.ts';
+const server = await serveSite(DIST), browser = await launchBrowser();
+const read = () => {
+  const range = document.createRange();
+  const names = [...document.querySelectorAll('.size-chart code')].flatMap((code) => { range.selectNodeContents(code); return [...range.getClientRects()].map((box) => ({ name: code.textContent!, box })); });
+  let gap = Infinity, pair = '';
+  for (const a of names) for (const b of names) if (a.name !== b.name && a.box.left < b.box.left && Math.min(a.box.bottom, b.box.bottom) - Math.max(a.box.top, b.box.top) > 2) { const d = b.box.left - a.box.right; if (d < gap) { gap = d; pair = a.name + '|' + b.name; } }
+  const out: string[] = [];
+  for (const area of document.querySelectorAll('.home-band, .coverage, .component-header')) {
+    const r = area.getBoundingClientRect(), end = r.right - parseFloat(getComputedStyle(area).paddingRight);
+    const texts = document.createTreeWalker(area, NodeFilter.SHOW_TEXT); let most = 1, what = '';
+    while (texts.nextNode()) { const t = texts.currentNode as Text, p = t.parentElement!; if (!t.data.trim() || !p.checkVisibility() || p.closest('.table-scroll, .glyph-text, mx-icon, style, script, .spec-excerpt, .tile, pre')) continue; range.selectNodeContents(t); for (const b of range.getClientRects()) if (b.right - end > most) { most = b.right - end; what = t.data.trim().slice(0, 24) + ' <' + p.localName + '.' + p.className + '>'; } }
+    if (what) out.push(area.localName + '.' + area.className + ': ' + what + ' ' + most.toFixed(1) + ' past, ' + (end + parseFloat(getComputedStyle(area).paddingRight) - end - most).toFixed(1) + ' from the edge');
+  }
+  return { gap: gap.toFixed(1) + ' ' + pair, out };
+};
+for (const path of ['material-x/', 'roadmap/']) for (const [phone, percent, widths] of [[false, 100, [240, 248, 256, 264, 272, 280, 288, 296, 300, 304, 312, 319, 320, 340, 359, 360, 412, 600, 840]], ...(ENGINE === 'chromium' ? [[true, 130, [320, 340, 359, 360, 390, 412]], [true, 150, [320, 340, 359, 360, 390, 412]], [true, 200, [320, 340, 359, 360, 390, 412, 600, 840]]] : [])] as Array<[boolean, number, number[]]>) {
+  const page = await openPage(browser, { viewport: { width: 320, height: 800 }, reducedMotion: 'reduce', ...(phone && { isMobile: true, hasTouch: true }) });
+  await page.goto(server.url + path); await waitForChrome(page); if (phone) await page.addStyleTag({ content: 'html{text-size-adjust:' + percent + '% !important}' });
+  for (const width of widths) { await page.setViewportSize({ width, height: 800 }); await page.waitForTimeout(150); const r = await page.evaluate(read); console.log(ENGINE, '/' + path, width + 'px', percent + '%', path === 'material-x/' ? 'nearest names ' + r.gap : '', r.out.join(' ; '));
+    const shot = process.env['SHOT']; if (shot && shot.split(',').includes(width + '-' + percent)) { const t = page.locator(path === 'roadmap/' ? '.coverage' : 'main'); await t.screenshot({ path: process.env['OUT'] + '/' + path.replaceAll('/', '_') + width + '-' + percent + '.png' }); } }
+  await page.context().close();
+}
+await browser.close(); await server.close();

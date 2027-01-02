@@ -1,0 +1,37 @@
+
+// How often does Chromium lose the cross-fade on a press from Components to Spec, in several builds in turn?
+// Run in packages/site, from a copy of this file there: S=<scratch directory> TURNS=15 SITES=<name>=<dist>,... node cross-fade.ts
+// A name that ends in -noemu runs without Playwright's emulation of the motion preference.
+import { mkdir, writeFile } from 'node:fs/promises';
+import { serveSite } from './tests/support/serve.ts';
+import { launchBrowser } from './tests/support/site.ts';
+import os from 'node:os';
+const T = Number(process.env['TURNS'] ?? 20), S = process.env['S']!;
+await mkdir(S + '/bare/a', { recursive: true }); await mkdir(S + '/bare/b', { recursive: true });
+const html = (to: string, c: string) => '<!doctype html><html><head><title>x</title><style>@view-transition{navigation:auto}body{background:' + c + '}</style></head><body><a id="go" href="/' + to + '/">' + to + '</a><p>text</p></body></html>';
+await writeFile(S + '/bare/a/index.html', html('b', '#fee')); await writeFile(S + '/bare/b/index.html', html('a', '#eef'));
+const browser = await launchBrowser();
+const sites: Array<[string, string, string, string]> = [['bare', S + '/bare', 'a/', '#go'], ...process.env['SITES']!.split(',').map((s) => { const [n, d] = s.split('='); return [n!, d!, 'material-x/components/', '.frame > mx-navigation-rail > mx-navigation-item[href$="/spec/"]'] as [string, string, string, string]; })];
+for (let round = 0; round < 2; round++) for (const [name, dir, path, sel] of sites.slice(1)) { const wait = 0;
+  const server = await serveSite(dir); const rows: any[] = [];
+  for (let i = 0; i < T; i++) {
+    const context = await browser.newContext({ viewport: { width: 1280, height: 800 }, reducedMotion: name.endsWith('-noemu') ? null : 'no-preference' });
+    await context.addInitScript(() => {
+      const w = window as any; const now = () => performance.timeOrigin + performance.now();
+      w.reveal = new Promise((done) => addEventListener('pagereveal', (e: any) => { const at = now(); const vt = e.viewTransition; if (!vt) done({ vt: false, at }); else vt.finished.then(() => done({ vt: true, at, end: now() }), (x: any) => done({ vt: true, at, failed: String(x) })); vt?.ready.catch((x: any) => { w.readyFailed = String(x); }); }, { once: true }));
+      addEventListener('click', () => sessionStorage.setItem('press', String(now())), true);
+      addEventListener('pageswap', (e: any) => { const vt = e.viewTransition; sessionStorage.setItem('swap', JSON.stringify({ vt: !!vt, at: now(), vis: document.visibilityState })); vt?.finished.catch((x: any) => sessionStorage.setItem('swapFailed', String(x))); });
+    });
+    const page = await context.newPage(); await page.goto(server.url + path); await page.waitForTimeout(wait);
+    await page.locator(sel).click(); await page.waitForURL((u) => !u.pathname.endsWith(path));
+    const r: any = await page.evaluate(() => (window as any).reveal);
+    const o = await page.evaluate(() => ({ press: Number(sessionStorage.getItem('press')), swap: JSON.parse(sessionStorage.getItem('swap') ?? 'null'), swapFailed: sessionStorage.getItem('swapFailed'), origin: performance.timeOrigin, nav: (() => { const n = performance.getEntriesByType('navigation')[0] as any; return { resp: n.responseStart, dcl: n.domContentLoadedEventStart }; })(), readyFailed: (window as any).readyFailed }));
+    rows.push({ vt: r.vt, swapVt: o.swap?.vt, pressToSwap: Math.round(o.swap?.at - o.press), swapToReveal: Math.round(r.at - o.swap?.at), originToReveal: Math.round(r.at - o.origin), failed: r.failed ?? o.swapFailed ?? o.readyFailed ?? '' });
+    await context.close();
+  }
+  const lost = rows.filter((x) => !x.vt), kept = rows.filter((x) => x.vt); const f = (xs: any[], k: string) => xs.map((x) => x[k]).sort((a, b) => a - b).join(' ');
+  console.log(name, 'wait', wait, 'load', os.loadavg()[0]!.toFixed(0), 'of', os.cpus().length, '| lost', lost.length, 'of', T, '| swap had one in', rows.filter((x) => x.swapVt).length, [...new Set(rows.map((x) => x.failed))].join(';'));
+  for (const k of ['pressToSwap', 'swapToReveal', 'originToReveal']) console.log('   ', k, 'lost:', f(lost, k), '| kept:', f(kept, k));
+  await server.close();
+}
+await browser.close(); process.exit(0);

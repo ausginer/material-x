@@ -1,0 +1,18 @@
+// On Home, by how much does a package's badge cover its name, and is a word of a row divided? And is the support text of a list item cut?
+// Run in packages/site, from a copy of this file there: BUILDS=<name>=<dist>,... SITE_ENGINE=<engine> node packages-table.ts
+import { serveSite } from './tests/support/serve.ts';
+import { ENGINE, launchBrowser, openPage, waitForChrome } from './tests/support/site.ts';
+const browser = await launchBrowser();
+for (const [name, dir] of process.env['BUILDS']!.split(',').map((b) => b.split('='))) { const server = await serveSite(dir!);
+  for (const [phone, percent, widths] of [[false, 100, [240, 260, 280, 300, 320, 360]], ...(ENGINE === 'chromium' ? [[true, 130, [320, 360, 390, 412]], [true, 150, [320, 360, 390, 412]], [true, 175, [320, 360, 390, 412]], [true, 200, [320, 340, 360, 375, 390, 412, 600]]] : [])] as Array<[boolean, number, number[]]>) {
+    const page = await openPage(browser, { viewport: { width: 320, height: 800 }, reducedMotion: 'reduce', ...(phone && { isMobile: true, hasTouch: true }) });
+    await page.goto(server.url + 'material-x/'); await waitForChrome(page); if (phone) await page.addStyleTag({ content: 'html{text-size-adjust:' + percent + '% !important}' });
+    for (const width of widths) { await page.setViewportSize({ width, height: 800 }); await page.waitForTimeout(150);
+      console.log(ENGINE, name, width + 'px', percent + '%', await page.evaluate(() => { const r = document.createRange(); const out: string[] = []; const rows = [...document.querySelectorAll('main tr')].filter((t) => t.textContent!.includes('@ydinjs/'));
+        for (const row of rows) { const code = row.querySelector('code')!; const texts = document.createTreeWalker(row, NodeFilter.SHOW_TEXT); let badge: Text | undefined; const divided: string[] = []; while (texts.nextNode()) { const t = texts.currentNode as Text; if (/pre-release|npm/.test(t.data) && !badge) badge = t; if (/^\s*Source/.test(t.data)) { r.selectNodeContents(t); if (new Set([...r.getClientRects()].map((b) => b.top)).size > 1) divided.push('Source divided'); } }
+          r.selectNodeContents(code); const names = [...r.getClientRects()]; const box = badge?.parentElement!.getBoundingClientRect(); const most = box ? Math.max(0, ...names.map((b) => Math.min(Math.min(b.right, box.right) - Math.max(b.left, box.left), Math.min(b.bottom, box.bottom) - Math.max(b.top, box.top) > 4 ? 1e9 : 0))) : -1;
+          if (most > 0.5 || divided.length) out.push(code.textContent + (most > 0.5 ? ' covered by ' + most.toFixed(0) + 'px' : '') + ' ' + divided.join()); }
+        return rows.length + ' rows: ' + (out.join('; ') || 'none covered'); })); }
+    await page.context().close(); }
+  await server.close(); }
+await browser.close();

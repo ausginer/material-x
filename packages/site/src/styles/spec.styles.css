@@ -405,17 +405,10 @@
 }
 
 /* A title's longest word is whole on one line in the window's column. */
-@media (width < 1200px) {
+@media (600px <= width < 1200px) {
   :is(.spec-page, .spec-index) > h1 {
     font-size: var(--md-sys-typescale-display-medium-size);
     line-height: var(--md-sys-typescale-display-medium-line-height);
-  }
-}
-
-@media (width < 600px) {
-  :is(.spec-page, .spec-index) > h1 {
-    font-size: var(--md-sys-typescale-headline-large-size);
-    line-height: var(--md-sys-typescale-headline-large-line-height);
   }
 }
 
@@ -646,9 +639,19 @@
   border-radius: 32px;
 }
 
-/* The free space of the choice's row comes after it, before the actions. */
+/*
+ * The choice stays on one line and scrolls in its own area where it is wider.
+ * The padding keeps its focus indicators and press targets inside the area,
+ * which clips them, and the margin gives its space back. The area also takes the
+ * free space of its row, so the actions are at the row's end.
+ */
 .spec-view {
-  margin-inline-end: auto;
+  flex-grow: 1;
+  max-inline-size: calc(100% + 16px);
+  margin: -8px;
+  padding: 8px;
+  overflow-x: auto;
+  box-sizing: border-box;
 }
 
 .stamps {
@@ -738,13 +741,18 @@
   padding-inline: 8px;
   font-size: var(--md-sys-typescale-body-medium-size);
 
+  /*
+   * A name wraps beside its value. Where the name's longest word and the value
+   * don't fit on one line, the value is on the next line.
+   */
   > div {
     display: flex;
-    justify-content: space-between;
-    gap: 16px;
+    flex-wrap: wrap;
+    column-gap: 16px;
   }
 
   dt {
+    flex: 1 1 min-content;
     color: var(--md-sys-color-on-surface-variant);
   }
 
@@ -752,7 +760,6 @@
     margin: 0;
     font-family: var(--site-code-font);
     font-size: var(--md-sys-typescale-body-small-size);
-    white-space: nowrap;
   }
 }
 

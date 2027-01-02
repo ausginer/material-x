@@ -1,0 +1,64 @@
+Build: main at 0909d162b with #1286, #1302 and #1314 merged. 2026-12-31.
+
+chromium narrow /material-x/ as built 29 with the rules 0
+chromium text /material-x/ as built 167 with the rules 0
+chromium narrow /material-x/components/ as built 45 with the rules 0
+chromium text /material-x/components/ as built 234 with the rules 0
+chromium narrow /material-x/components/navigation-bar/ as built 58 with the rules 0
+chromium text /material-x/components/navigation-bar/ as built 264 with the rules 0
+chromium narrow /material-x/components/buttons/ as built 33 with the rules 0
+chromium text /material-x/components/buttons/ as built 118 with the rules 0
+chromium narrow /material-x/spec/components/buttons/ as built 49 with the rules 0
+chromium text /material-x/spec/components/buttons/ as built 105 with the rules 0
+chromium narrow /material-x/get-started/ as built 28 with the rules 0
+chromium text /material-x/get-started/ as built 184 with the rules 0
+chromium narrow /roadmap/ as built 35 with the rules 0
+chromium text /roadmap/ as built 204 with the rules 0
+WITHOUT main :is(h1, h2, h3) { overflow-wrap: break-word; } 
+       text /material-x/ 132; narrow /material-x/components/ 45; text /material-x/components/ 234; narrow /material-x/components/navigation-bar/ 58; text /material-x/components/navigation-bar/ 264; text /material-x/components/buttons/ 118; narrow /roadmap/ 30; text /roadmap/ 204
+WITHOUT .home > h1 { font-size: min(clamp(2.25rem, 1.5rem + 3.5vw, 4.5rem), (100vw - 32px) / 6); } 
+       none
+WITHOUT .spec-view, .controls mx-connected-button-group { max-inline-size: calc(100% + 16px); margin: -8px; padding: 8 
+       narrow /material-x/ 29; text /material-x/ 127; narrow /material-x/spec/components/buttons/ 49; text /material-x/spec/components/buttons/ 95
+WITHOUT .spec-view { margin-inline-end: auto; } 
+       none
+WITHOUT .recolor .controls { min-inline-size: 0; } 
+       narrow /material-x/ 37; text /material-x/ 135
+WITHOUT .selection { overflow-wrap: break-word; } 
+       none
+WITHOUT .home-hero, .home-closing, .home-spec > div:first-child { grid-template-columns: minmax(0, 1fr); } 
+       none
+WITHOUT .component-header { grid-template-columns: minmax(0, 1fr); } 
+       none
+WITHOUT @media (width < 360px) { .component-header { grid-template-columns: calc(100% + 1px); } } 
+       none
+WITHOUT .component-facts dd, .neighbors { overflow-wrap: anywhere; } 
+       narrow /material-x/components/navigation-bar/ 31; text /material-x/components/navigation-bar/ 160; narrow /material-x/components/buttons/ 8; text /material-x/components/buttons/ 115
+WITHOUT :is(.home-buttons, .component-links, .get-started-banner, .spec-toolbar) > :is(mx-link-button, mx-button)::par 
+       narrow /material-x/ 5; text /material-x/ 45; narrow /material-x/components/navigation-bar/ 33; text /material-x/components/navigation-bar/ 115; narrow /material-x/components/buttons/ 33; text /material-x/components/buttons/ 115; text /material-x/spec/components/buttons/ 20
+WITHOUT .spec-facts dt { flex-shrink: 100000; } 
+       none
+WITHOUT .spec-facts dd { white-space: normal; overflow-wrap: anywhere; } 
+       narrow /material-x/spec/components/buttons/ 3; text /material-x/spec/components/buttons/ 105
+WITHOUT @media (width < 360px) { .coverage-counts > span { margin-inline-end: -24px; } } 
+       none
+WITHOUT .get-started p { overflow-wrap: break-word; } 
+       narrow /material-x/get-started/ 28; text /material-x/get-started/ 184
+WITHOUT mx-icon { -webkit-text-size-adjust: none; text-size-adjust: none; } 
+       none
+WITHOUT .home mx-link-button:has(> mx-icon:not([slot])) { --md-button-icon-size: 24px; } 
+       none
+WITHOUT .home mx-link-button[color='outlined']::part(impl) { padding-block: 15px; } 
+       none
+WITHOUT .seeds { flex-wrap: wrap; } 
+       narrow /material-x/ 19
+WITHOUT .notes { grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr)); } 
+       narrow /material-x/components/navigation-bar/ 4; narrow /material-x/components/buttons/ 4
+WITHOUT .tiles { grid-template-columns: repeat(auto-fill, minmax(min(100%, 200px), 1fr)); } 
+       none
+WITHOUT .home-buttons { align-items: start; } 
+       none
+WITHOUT @media (width < 360px) { .component-page h1 { margin-inline-end: -4px; } } 
+       none
+WITHOUT <wbr> in the count 
+       narrow /material-x/ 27; text /material-x/ 167; narrow /roadmap/ 35; text /roadmap/ 175

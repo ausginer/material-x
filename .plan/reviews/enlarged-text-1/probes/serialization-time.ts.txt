@@ -1,0 +1,8 @@
+// How long does the site's serialization take on two builds without the snapshot, in turn, on the same machine?
+// Run in packages/site, from a copy of this file there: BASE=<site-astro of the base> NEW=<site-astro of the change> TURNS=4 node serialization-time.ts
+import { serializePages } from './src/snapshot/snapshot.ts';
+const { BASE, NEW, TURNS = '4' } = process.env;
+for (let turn = 0; turn < Number(TURNS); turn++) for (const [name, dir] of (turn % 2 ? [['new', NEW], ['base', BASE]] : [['base', BASE], ['new', NEW]]) as Array<[string, string]>) {
+  const start = performance.now(); const pages = await serializePages(dir, '/');
+  console.log(turn, name, ((performance.now() - start) / 1000).toFixed(1) + 's', 'load', (await import('node:os')).loadavg()[0]!.toFixed(0), Array.isArray(pages) ? pages.length : (pages as any).size);
+}

@@ -1,0 +1,57 @@
+// Which drawn boxes and lines of text of two builds differ, with the text at its own size?
+// Run in packages/site, from a copy of this file there: BASE=<dist of the base> NEW=<dist of the change> SITE_ENGINE=<engine> PAGES=all WIDTHS=320 node own-size.ts
+import { serveSite } from './tests/support/serve.ts';
+import { ENGINE, launchBrowser, listPages, openPage, waitForChrome } from './tests/support/site.ts';
+const { BASE, NEW, PAGES, WIDTHS = '320' } = process.env;
+const paths = PAGES === 'all' ? (await listPages()).map((p) => p.replace(/index\.html$/u, '')) : PAGES!.split(',');
+const widths = WIDTHS.split(',').map(Number);
+const servers = await Promise.all([serveSite(BASE!), serveSite(NEW!)]); const browser = await launchBrowser();
+// A box is drawn when it has a background, a border, an outline, a shadow or is replaced, and a line of text always is.
+const read = () => {
+  const out: Array<[string, number[], string]> = []; const range = document.createRange();
+  const walk = (root: any, path: string) => {
+    let index = 0;
+    for (const node of root.childNodes) {
+      if (node.nodeType === 3) {
+        const owner = node.parentElement ?? node.getRootNode().host;
+        if (!node.data.trim() || ['STYLE', 'SCRIPT', 'TEMPLATE'].includes(owner?.tagName)) continue;
+        // A place to break makes two texts of one.
+        if (owner.matches('.coverage-available')) { if (node.previousSibling) continue; range.selectNodeContents(owner); } else range.selectNodeContents(node);
+        const rects = [...range.getClientRects()].filter((r) => r.width > 0.01);
+        const lines: number[][] = [];
+        for (const r of rects) { const last = lines.at(-1); if (last && Math.abs(last[1]! - r.top - scrollY) < 2) { last[2] = Math.max(last[2]!, r.right); last[0] = Math.min(last[0]!, r.left); } else lines.push([r.left, r.top + scrollY, r.right, r.height]); }
+        out.push(['TEXT ' + path + ' "' + (owner.matches('.coverage-available') ? owner.textContent : node.data).trim().replace(/\s+/g, ' ').slice(0, 30) + '"', lines.flat(), lines.length + ' lines']);
+      } else if (node.nodeType === 1 && !['STYLE', 'SCRIPT', 'WBR', 'TEMPLATE'].includes(node.tagName)) {
+        const name = path + '/' + node.localName + (node.classList.length ? '.' + node.classList[0] : '') + index++;
+        const c = getComputedStyle(node), r = node.getBoundingClientRect();
+        const drawn = c.visibility === 'visible' && r.width > 0 && (!/^rgba\(.*, 0\)$|transparent/u.test(c.backgroundColor) || c.backgroundImage !== 'none' || c.borderTopStyle !== 'none' && parseFloat(c.borderTopWidth) > 0 || c.borderLeftStyle !== 'none' && parseFloat(c.borderLeftWidth) > 0 || c.boxShadow !== 'none' || ['img', 'svg', 'canvas', 'input', 'button'].includes(node.localName));
+        if (drawn) out.push(['BOX ' + name, [r.left, r.top + scrollY, r.width, r.height], '']);
+        if (node.localName !== 'svg') { if (node.shadowRoot) walk(node.shadowRoot, name + '#'); walk(node, name); }
+      }
+    }
+  };
+  walk(document.body, '');
+  return { out, height: document.documentElement.scrollHeight };
+};
+let count = 0; const queue = [...paths];
+await Promise.all([1, 2].map(async () => { for (let path = queue.shift(); path !== undefined; path = queue.shift()) {
+  const pages = await Promise.all(servers.map(async ({ url }) => {
+    const page = await openPage(browser, { viewport: { width: widths[0]!, height: 800 }, reducedMotion: 'reduce' });
+    await page.goto(url + path); await waitForChrome(page); await page.waitForFunction(() => !document.querySelector('main :not(:defined)'));
+    await page.addStyleTag({ content: '.component-section{display:block !important}*,::before,::after{animation:none !important;transition:none !important}' });
+    await page.waitForTimeout(400); return page;
+  }));
+  for (const width of widths) {
+    let differ: string[] = [], a: any, b: any;
+    // A page that still settles under load is read again.
+    for (let turn = 0; turn < 4; turn++) {
+      [a, b] = await Promise.all(pages.map(async (page) => { await page.setViewportSize({ width, height: 800 }); await page.waitForTimeout(250 + turn * 500); return page.evaluate(read); }));
+      differ = a.out.length !== b.out.length ? ['OTHER COUNT ' + a.out.length + ' ' + b.out.length] : a.out.flatMap(([name, box, kind]: any, i: number) => { const [otherName, other, otherKind] = b.out[i]; if (name !== otherName) return ['NAME ' + name + ' | ' + otherName]; const most = Math.max(...box.map((v: number, s: number) => Math.abs(v - (other[s] ?? NaN)))); return kind !== otherKind || !(most <= 0.2) ? [name.replace(/^(\w+) .*?((?:\/[^/]*){1,3})$/u, '$1 $2') + ' ' + kind + ' by ' + most.toFixed(2)] : []; });
+      if (!differ.length) break;
+    }
+    if (differ.length) console.log(ENGINE, '/' + path, width + 'px', differ.length, 'of', a.out.length, 'differ, page', a.height, '->', b.height, '\n   ' + differ.slice(0, Number(process.env['CAP'] ?? 4)).join('\n   '));
+  }
+  count++; await Promise.all(pages.map((p) => p.context().close()));
+} }));
+console.log(ENGINE, count, 'pages at', widths.join(' '));
+await browser.close(); await Promise.all(servers.map((s) => s.close()));

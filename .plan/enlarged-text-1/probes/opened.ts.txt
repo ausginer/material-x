@@ -1,0 +1,26 @@
+// Does what a visitor opens fit?
+// Run in packages/site after a build of the site, from a copy of this file there: CSS=trial.css node opened.ts
+
+// What is closed when a page loads, opened: is the page wider than its window, and does the part itself fit?
+import { readFile } from 'node:fs/promises';
+import { serveSite } from './tests/support/serve.ts';
+import { DIST, ENGINE, launchBrowser, openPage, openPicker, waitForFonts } from './tests/support/site.ts';
+const css = process.env['CSS'] ? await readFile(process.env['CSS'], 'utf8') : '';
+const server = await serveSite(DIST); const browser = await launchBrowser();
+const cases = [
+  ['material-x/get-started/', 'the palette popover', '#picker', (p: any) => openPicker(p)],
+  ['material-x/spec/components/buttons/', 'the Markdown view', '.spec-markdown', (p: any) => p.evaluate(() => { (document.querySelector('.spec-view mx-switch-button[value=markdown]') as HTMLElement).click(); })],
+  ['material-x/spec/components/buttons/', 'the list of pages', '.spec-tree', (p: any) => p.evaluate(() => { document.querySelector<HTMLDetailsElement>('.spec-tree')!.open = true; })],
+  ['material-x/components/buttons/', 'the list of components', '.component-tree', (p: any) => p.evaluate(() => { document.querySelector<HTMLDetailsElement>('.component-tree')!.open = true; })],
+] as const;
+for (const [mode, width, opts, extra] of [['narrow', 240, {}, ''], ['text 200%', 320, { isMobile: true, hasTouch: true }, 'html{text-size-adjust:200% !important}']] as const) for (const [path, what, sel, open] of cases) {
+  const page = await openPage(browser, { viewport: { width, height: 800 }, ...opts });
+  await page.goto(server.url + path); await waitForFonts(page); await page.waitForTimeout(700);
+  await page.evaluate((c) => { const s = document.createElement('style'); s.textContent = c; document.head.append(s); }, css + extra);
+  await open(page); await page.waitForTimeout(900);
+  const r = await page.evaluate((s) => { const e = document.querySelector(s)!; const b = e.getBoundingClientRect(); const cw = document.documentElement.clientWidth; const past = [...e.querySelectorAll('*')].filter((x) => x.checkVisibility() && x.getBoundingClientRect().right > b.right + 0.5 && !x.closest('mx-connected-button-group *')).map((x) => x.localName + '.' + String((x as any).className?.baseVal ?? x.className).split(' ')[0]).slice(0, 5); return { over: document.documentElement.scrollWidth - cw, box: [b.left, b.right].map((v) => v.toFixed(1)).join('..'), inner: e.scrollWidth - e.clientWidth, past }; }, sel);
+  console.log(ENGINE, mode, width + 'px', what, JSON.stringify(r));
+  if (what.includes('palette')) await page.screenshot({ path: '<scratch>/pal-' + width + '.png' });
+  await page.context().close();
+}
+await browser.close(); await server.close();

@@ -1,0 +1,31 @@
+// Home's bands, size chart and table of packages, and the facts card of two component pages, at each 2px: what goes into a padding, how near two names are, what a badge covers, and which word is divided.
+// Run in packages/site after a build, from a copy of this file there: SITE_ENGINE=<engine> node limits.ts
+import { serveSite } from './tests/support/serve.ts';
+import { DIST, ENGINE, launchBrowser, openPage, waitForChrome } from './tests/support/site.ts';
+const server = await serveSite(process.env['BUILD'] ?? DIST), browser = await launchBrowser();
+const range = (from: number, to: number, step = 2) => Array.from({ length: Math.floor((to - from) / step) + 1 }, (_, i) => from + i * step);
+const read = () => {
+  const r = document.createRange(); const rects = (n: Node) => { r.selectNodeContents(n); return [...r.getClientRects()].filter((b) => b.width > 0); };
+  const out: Record<string, [number, string]> = {}; const most = (key: string, value: number, what: string) => { if (!out[key] || value > out[key]![0]) out[key] = [value, what]; };
+  most('page wider', document.documentElement.scrollWidth - innerWidth, '');
+  const names = [...document.querySelectorAll('.size-chart code')].flatMap((c) => rects(c).map((box) => ({ c, box })));
+  for (const a of names) for (const b of names) if (a.c !== b.c && a.box.left < b.box.left && Math.min(a.box.bottom, b.box.bottom) - Math.max(a.box.top, b.box.top) > 2) most('names, 7px less the gap', 7 - (b.box.left - a.box.right), a.c.textContent + '|' + b.c.textContent);
+  for (const area of document.querySelectorAll('.home-band, .component-header')) {
+    const pad = parseFloat(getComputedStyle(area).paddingRight), end = area.getBoundingClientRect().right - pad; const t = document.createTreeWalker(area, NodeFilter.SHOW_TEXT);
+    while (t.nextNode()) { const n = t.currentNode as Text, p = n.parentElement!; if (!n.data.trim() || p.closest('.table-scroll, mx-icon, style, script, pre, .spec-excerpt, .tile')) continue;
+      const kind = p.closest('.component-links') ? 'links' : p.closest('.why-reasons') ? 'reasons' : p.closest('.why-size') ? 'number, past the edge' : 'other text';
+      for (const b of rects(n)) most(kind, b.right - end - (kind.startsWith('number') ? pad : 0), n.data.trim().slice(0, 24)); } }
+  for (const row of document.querySelectorAll('.home-packages tbody tr')) { const code = row.querySelector('code')!, badge = row.querySelector('.label')!.getBoundingClientRect();
+    for (const b of rects(code)) if (Math.min(b.bottom, badge.bottom) - Math.max(b.top, badge.top) > 0) most('badge over a name', Math.min(b.right, badge.right) - Math.max(b.left, badge.left), code.textContent!);
+    const t = document.createTreeWalker(row, NodeFilter.SHOW_TEXT); while (t.nextNode()) { const n = t.currentNode as Text; if (code.contains(n)) continue; for (const m of n.data.matchAll(/[\p{L}\p{N}]+/gu)) { r.setStart(n, m.index); r.setEnd(n, m.index + m[0].length); most('a divided word', new Set([...r.getClientRects()].map((b) => Math.round(b.top))).size - 1, m[0]); } }
+    for (const part of row.querySelectorAll('.label, .site-link, td, th')) most('a part past its row', Math.max(...rects(part).map((b) => b.right), 0) - row.getBoundingClientRect().right, part.textContent!.trim().slice(0, 20)); }
+  return out;
+};
+const cases: Array<[string, string, boolean, number[]]> = [['own size', '', false, [...range(240, 440), ...range(1196, 1256)]], ['root 150%', 'html{font-size:150%}', false, range(320, 440, 4)], ['root 200%', 'html{font-size:200%}', false, range(320, 440)], ...(ENGINE === 'chromium' ? [130, 150, 175, 200].map((p) => ['text ' + p + '%', 'html{text-size-adjust:' + p + '% !important}', true, range(320, 440)] as [string, string, boolean, number[]]) : [])];
+for (const path of (process.env['PATHS'] ?? 'material-x/,material-x/components/buttons/,material-x/components/navigation-bar/').split(',')) for (const [name, css, phone, widths] of cases) {
+  const page = await openPage(browser, { viewport: { width: 320, height: 800 }, reducedMotion: 'reduce', ...(phone && { isMobile: true, hasTouch: true }) });
+  await page.goto(server.url + path); await waitForChrome(page); await page.addStyleTag({ content: css + '/**/' }); const all: Record<string, [number, string, number]> = {};
+  for (const width of widths) { await page.setViewportSize({ width, height: 800 }); await page.waitForTimeout(60); for (const [k, [v, w]] of Object.entries(await page.evaluate(read))) if (!all[k] || v > all[k]![0]) all[k] = [v, w, width]; }
+  console.log(ENGINE, '/' + path, name, widths.length + ' widths |', Object.entries(all).map(([k, [v, w, x]]) => k + ': ' + v.toFixed(1) + (w ? ' ' + w : '') + ' at ' + x).join(' | ')); await page.context().close();
+}
+await browser.close(); await server.close();

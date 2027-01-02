@@ -1,0 +1,20 @@
+The rows of enlarged-text.node.test.ts and page-change.node.test.ts in Chromium, with one repair at a time taken out of the site's build of 8d637b7e9 (probes/part-3-mutate.ts.txt). 2027-01-02.
+"ET5" and the like is the filter of the run, so the rows of the other groups were skipped.
+The last mutation takes the rule out of the HTML of each page and adds it to no sheet, because PC3 reads the HTML alone.
+
+CAUGHT the size chart's names do not widen their columns (ET5)
+   Tests  5 failed | 16 passed: .home-band at 240px and at 200%, and the names at 240px, at 320px and at 340px with the text at 200%
+CAUGHT the closing band's column is as wide as its content (ET5)
+   Tests  1 failed | 20 passed: .home-band at 200%
+CAUGHT the spec band's column is as wide as its content (ET5)
+   Tests  1 failed | 20 passed: .home-band at 200%
+CAUGHT the facts card's column is as wide as its content (ET5)
+   Tests  2 failed | 19 passed: .component-header at 240px and at 200%
+CAUGHT main hides what does not fit, in place of the rule that divides a title's word (ET[125])
+   Tests  6 failed | 35 passed: .home-band at 240px and at 200%, and the clipped parts at 200% on Home, Components, Navigation bar and Buttons
+CAUGHT the size chart's names have the margin and the padding of 56a1ad94c (ET5)
+   Tests  3 failed | 18 passed: .home-band at 200%, and the names at 320px and at 340px with the text at 200%
+CAUGHT the table's rows are a grid of two columns, as at 56a1ad94c (ET11)
+   Tests  2 failed: at 240px and at 200%
+CAUGHT the fade's rule is in no page's HTML (PC3)
+   Tests  1 failed

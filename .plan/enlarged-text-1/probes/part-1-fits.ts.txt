@@ -1,0 +1,40 @@
+// How much wider is each page than its window, and which parts end past it or are cut off?
+// Run in packages/site after a build of the site, from a copy of this file there: PAGES=all node part-1-fits.ts. DIST_DIR reads another build. HIDE=<selector> hides parts.
+import { serveSite } from './tests/support/serve.ts';
+import { DIST, ENGINE, launchBrowser, listPages, openPage, waitForFonts } from './tests/support/site.ts';
+const { PAGES, HIDE, QUIET, DIST_DIR = DIST } = process.env;
+const paths = PAGES === 'all' ? (await listPages()).map((path) => path.replace(/index\.html$/u, '')) : PAGES!.split(',');
+const server = await serveSite(DIST_DIR);
+const browser = await launchBrowser();
+const wide: Record<string, string[]> = {};
+for (const [mode, width, isPhone, css] of [['narrow', 240, false, ''], ['text', 320, true, 'html{text-size-adjust:200% !important}']] as const) {
+  if (isPhone && ENGINE !== 'chromium') continue;
+  wide[mode] = [];
+  for (const path of paths) {
+    const page = await openPage(browser, { viewport: { width, height: 800 }, ...(isPhone && { isMobile: true, hasTouch: true }) });
+    await page.goto(server.url + path);
+    await waitForFonts(page);
+    await page.addStyleTag({ content: css + '.component-section{display:block !important}' + (HIDE ? HIDE + '{display:none !important}' : '') });
+    await page.waitForTimeout(400);
+    const { over, past, cut } = await page.evaluate(() => {
+      const edge = document.documentElement.clientWidth;
+      const past: string[] = [];
+      const cut: string[] = [];
+      const name = (e: Element) => e.localName + '.' + e.classList[0] + ' "' + e.textContent.trim().replaceAll(/\s+/gu, ' ').slice(0, 40) + '"';
+      for (const e of document.querySelectorAll('main *')) {
+        if (!e.checkVisibility()) continue;
+        const { overflowX, overflowY } = getComputedStyle(e);
+        if (e.getBoundingClientRect().right > edge + 0.5 && !e.closest('.choices, .table-scroll, .controls mx-connected-button-group, .tile-preview, .playground-instance, .variant-instance')) past.push(name(e) + ' ' + (e.getBoundingClientRect().right - edge).toFixed(1));
+        if ((['hidden', 'clip'].includes(overflowX) && e.scrollWidth > e.clientWidth + 1) || (['hidden', 'clip'].includes(overflowY) && e.scrollHeight > e.clientHeight + 1)) cut.push(name(e));
+      }
+      return { over: document.documentElement.scrollWidth - edge, past: past.slice(0, 8), cut: cut.slice(0, 5) };
+    });
+    if (over > 0) wide[mode].push(path + ' ' + over);
+    if (!QUIET) console.log(ENGINE, mode, '/' + path, 'over', over, past.length ? '\n   past ' + past.join('\n   past ') : '', cut.length ? '\n   cut ' + cut.join('\n   cut ') : '');
+    if (process.env['SHOT']) await page.screenshot({ path: process.env['SHOT'] + mode + path.replaceAll('/', '_') + '.png', fullPage: true });
+    await page.context().close();
+  }
+}
+console.log(ENGINE, paths.length, 'pages read, too wide:', JSON.stringify(wide));
+await browser.close();
+await server.close();

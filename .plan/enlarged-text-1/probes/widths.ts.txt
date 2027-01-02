@@ -1,0 +1,56 @@
+// How much wider is each page than its window, which parts end past it, and which are cut off?
+// Run in packages/site after a build of the site, from a copy of this file there: ALL=1 PAGES=all SIZES=200 WIDTHS=320 node widths.ts. PLAIN=1 SIZES=100 WIDTHS=240 is the narrow window, ROOT=1 the larger root, CSS=<file> adds rules.
+
+// Which parts of a page end past the window, and which are cut off, with every text enlarged.
+// PAGES=a/,b/ WIDTHS=320,360 SIZES=130,200 [CSS=file] [ROOT=1: the root's font size in place of text-size-adjust] node audit.ts
+import { readFile } from 'node:fs/promises';
+import { serveSite } from './tests/support/serve.ts';
+import { DIST, ENGINE, launchBrowser, openPage, waitForFonts, listPages } from './tests/support/site.ts';
+const env = (k: string, d: string) => (process.env[k] ?? d).split(',');
+const css = process.env['CSS'] ? await readFile(process.env['CSS'], 'utf8') : '';
+const root = process.env['ROOT'] === '1';
+const server = await serveSite(DIST); const browser = process.env['FXSCALE'] ? await (await import('node_modules/playwright/index.mjs')).firefox.launch({ firefoxUserPrefs: { 'font.size.systemFontScale': Number(process.env['FXSCALE']) } }) : await launchBrowser();
+const all = (await listPages()).map((p) => p.replace(/index\.html$/, ''));
+const pages = process.env['PAGES'] === 'all' ? all : env('PAGES', 'material-x/');
+const read = (cap: number) => {
+  const process_all = false;
+  const cw = document.documentElement.clientWidth;
+  const up = (n: any): any => n.assignedSlot ?? n.parentElement ?? (n.getRootNode() as any).host ?? null;
+  const label = (e: any) => { let s = e.localName + (e.id && !/\d{3}/.test(e.id) ? '#' + e.id : '') + (typeof e.className === 'string' && e.className ? '.' + e.className.trim().split(/\s+/).slice(0, 2).join('.') : ''); const h = e.getRootNode().host; return h ? s + '@' + h.localName + (h.className ? '.' + String(h.className).split(' ')[0] : '') : s; };
+  const els: any[] = []; const walk = (r: any) => { for (const e of r.children) { els.push(e); if (e.shadowRoot) walk(e.shadowRoot); walk(e); } }; walk(document.body);
+  const past: { x: number; s: string; e: any }[] = []; const cut: string[] = [];
+  for (const e of els) {
+    const cs = getComputedStyle(e); if (cs.display === 'none' || cs.display === 'contents' || cs.visibility === 'hidden' || !e.checkVisibility()) continue;
+    const b = e.getBoundingClientRect(); if (b.width <= 1 || b.height <= 1) continue;
+    let lim = Infinity, fixed = false;
+    for (let p = e; p && p !== document.body; p = up(p)) { const c = getComputedStyle(p); if (c.position === 'fixed') fixed = true; if (p !== e && c.overflowX !== 'visible') lim = Math.min(lim, p.getBoundingClientRect().right); }
+    let x = b.right; let t = '';
+    for (const n of e.childNodes) if (n.nodeType === 3 && n.textContent.trim()) { const g = document.createRange(); g.selectNodeContents(n); const r = g.getBoundingClientRect().right; if (r >= x && cs.overflowX === 'visible') { x = r; } t ||= n.textContent.trim().replace(/\s+/g, ' ').slice(0, 32); }
+    if (Math.min(x, lim) > cw + 0.5) if (!fixed || process_all) past.push({ x: Math.min(x, lim) - cw, s: (fixed ? 'FIXED ' : '') + label(e) + (t ? ' "' + t + '"' : ''), e });
+    const hides = (o: string) => o === 'hidden' || o === 'clip';
+    if ((hides(cs.overflowX) && e.scrollWidth > e.clientWidth + 1) || (hides(cs.overflowY) && e.scrollHeight > e.clientHeight + 1)) if (e.textContent.trim()) cut.push(label(e) + ' ' + e.scrollWidth + '/' + e.clientWidth + ' ' + e.scrollHeight + '/' + e.clientHeight);
+  }
+  const set = new Set(past.map((p) => p.e));
+  const inner = past.filter((p) => ![...p.e.children, ...(p.e.shadowRoot?.children ?? [])].some((c: any) => set.has(c)));
+  const g = new Map<string, [number, number]>(); for (const p of inner) { const k = p.s; const v = g.get(k) ?? [0, 0]; g.set(k, [Math.max(v[0], p.x), v[1] + 1]); }
+  return { over: document.documentElement.scrollWidth - cw, past: [...g].sort((a, b) => b[1][0] - a[1][0]).slice(0, cap).map(([k, [x, n]]) => x.toFixed(0) + 'px ' + k + (n > 1 ? ' x' + n : '')), cut: [...new Set(cut)] };
+};
+for (const path of pages) {
+  const page = await openPage(browser, { viewport: { width: 320, height: 800 }, ...(root || process.env['PLAIN'] ? {} : { isMobile: true, hasTouch: true }) });
+  await page.goto(server.url + path); await waitForFonts(page); await page.waitForTimeout(500);
+  await page.evaluate((c) => { const a = document.createElement('style'); a.textContent = c; const s = document.createElement('style'); s.id = 'probe'; document.head.append(a, s); }, css + '\n.component-section{display:block !important}');
+  if (css) await page.evaluate(() => { ((on) => { for (const w of document.querySelectorAll('wbr.t')) w.remove(); if (on) for (const s of document.querySelectorAll('.coverage-counts strong')) { const mk = () => { const w = document.createElement('wbr'); w.className = 't'; return w; }; s.after(mk()); const t = s.firstChild; const i = t.data.indexOf('/'); if (i > 0) { const r = document.createRange(); r.setStart(t, i + 1); r.insertNode(mk()); } } })(true); });
+  let base: string[] = [];
+  for (const size of new Set([100, ...env('SIZES', '200').map(Number)])) for (const width of env('WIDTHS', '320').map(Number)) {
+    await page.evaluate(([p, r]) => { document.querySelector('#probe')!.textContent = r ? 'html{font-size:' + p + '%}' : 'html{text-size-adjust:' + p + '% !important}'; }, [size, root] as const);
+    await page.setViewportSize({ width, height: 800 }); await page.waitForTimeout(300);
+    const r = await page.evaluate(read, Number(process.env['CAP'] ?? 12));
+    const key = (s: string) => s.split(' ')[0]!;
+    if (size === 100) base.push(...r.cut.map(key));
+    const cut = r.cut.filter((c) => !base.includes(key(c)));
+    if (r.over > 0 || r.past.length || cut.length || process.env['ALL']) { console.log(process.env['FXSCALE'] ? 'firefox text ' + process.env['FXSCALE'] : ENGINE, '/' + path, size + '%', width + 'px', 'over', r.over, 'h1', await page.evaluate(() => { const h = document.querySelector('h1'); return h ? h.getBoundingClientRect().height + ' ' + getComputedStyle(h).fontSize : ''; })); if (size !== 100 || r.over > 0) for (const p of r.past) console.log('    past', p); for (const c of cut) console.log('    cut ', c); }
+    if (process.env['SHOT'] && size === Number(process.env['SHOT'])) await page.screenshot({ path: '<scratch>/shot-' + path.replaceAll('/', '_') + size + '-' + width + '.png', fullPage: true });
+  }
+  await page.context().close();
+}
+await browser.close(); await server.close();

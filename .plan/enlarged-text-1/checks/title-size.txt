@@ -1,0 +1,25 @@
+Build: 42250deaf, the first part of the unit. 2026-12-31. Chromium, with probes/title-size.ts.txt.
+The 32 component pages, Components, Roadmap, API reference and the 404 page, with their titles at 32px under 600px, without the 4px of room that the first part gives a component's title, and without the previous and next cards.
+"no wrap" also takes away the rule that divides a long word. "too wide" is how much wider the page is than its window.
+
+240px: 36 pages, title 32px/40px
+  divided: none
+  too wide: none
+240px, no wrap: 36 pages, title 32px/40px
+  divided: none
+  too wide: none
+320px: 36 pages, title 32px/40px
+  divided: none
+  too wide: none
+320px at 200%: 36 pages, title 64px/80px
+  divided: api reference, checkbox Checkbox, extended-fab Extended, components Components, navigation-bar Navigation, navigation-rail Navigation, progress-indicators indicators, snackbar Snackbar, roadmap Roadmap
+  too wide: none
+320px at 200%, no wrap: 36 pages, title 64px/80px
+  divided: none
+  too wide: components 81, navigation-bar 18, navigation-rail 18
+599px: 36 pages, title 32px/40px
+  divided: none
+  too wide: none
+600px: 36 pages, title 57px/64px
+  divided: none
+  too wide: none

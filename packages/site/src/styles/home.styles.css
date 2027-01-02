@@ -13,7 +13,12 @@
 
   > h1 {
     margin-block: 24px;
-    font-size: clamp(2.25rem, 1.5rem + 3.5vw, 4.5rem);
+    /*
+     * The heading's longest word is a little less than 6em wide, and the second
+     * limit is a sixth of the narrowest layout's column, so a large root font
+     * size doesn't divide the word.
+     */
+    font-size: min(clamp(2.25rem, 1.5rem + 3.5vw, 4.5rem), (100vw - 32px) / 6);
     line-height: 1.06;
 
     > span {
@@ -21,9 +26,17 @@
     }
   }
 
-  /* A trailing arrow, which the button's icon slot would put first. */
-  mx-link-button > mx-icon:not([slot]) {
-    font-size: 24px;
+  /*
+   * A trailing arrow, which the button's icon slot would put first. The button's
+   * padding leaves room for an icon of this size.
+   */
+  mx-link-button:has(> mx-icon:not([slot])) {
+    --md-button-icon-size: 24px;
+
+    > mx-icon {
+      flex: none;
+      font-size: 24px;
+    }
   }
 }
 
@@ -112,7 +125,17 @@
 .home-buttons {
   display: flex;
   flex-wrap: wrap;
+  /*
+   * `chrome.styles.css` takes away the greatest height of these buttons, so the
+   * row would stretch them.
+   */
+  align-items: start;
   gap: 12px;
+
+  /* The button's padding leaves out its border of 1px. */
+  > mx-link-button[color='outlined']::part(impl) {
+    padding-block: 15px;
+  }
 }
 
 .home-note {
@@ -150,6 +173,7 @@
     flex-wrap: wrap;
     align-items: center;
     gap: 12px 24px;
+    min-inline-size: 0;
   }
 }
 
@@ -264,21 +288,22 @@
   line-height: var(--md-sys-typescale-body-small-line-height);
 }
 
+/* Four columns, or fewer where a name's longest word is wider than its column. */
 .size-chart {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  display: flex;
+  flex-wrap: wrap;
   gap: 16px 8px;
 
   li {
     display: grid;
-    grid-template-columns: minmax(0, 1fr);
+    flex: 1 1 calc(25% - 8px);
+    grid-template-columns: minmax(auto, 1fr);
     grid-template-rows: 160px 1fr auto;
     justify-items: center;
     row-gap: 4px;
     text-align: center;
   }
 
-  /* A word that is wider than its column goes past both edges, into the gaps. */
   code {
     font-size: 11px;
     letter-spacing: 0;
@@ -376,6 +401,7 @@
 
   > div:first-child {
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     gap: 24px;
   }
 }
@@ -541,9 +567,14 @@
   letter-spacing: 0;
 }
 
+/*
+ * Under 840px, the name and the badge are on the first line, and the badge goes
+ * under the name where it doesn't fit beside it. The summary has a line of its
+ * own, and the link is under it.
+ */
 .home-packages tbody tr {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
+  display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 8px 24px;
   padding-block: 16px;
@@ -559,9 +590,16 @@
     text-align: start;
   }
 
+  th {
+    flex: auto;
+  }
+
+  :is(th, td:nth-of-type(2)) {
+    order: -1;
+  }
+
   td:nth-of-type(1) {
-    grid-column: 1 / -1;
-    grid-row: 2;
+    flex-basis: 100%;
   }
 
   .site-link {
@@ -574,6 +612,7 @@
 
 .home-closing {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 32px;
   background-color: var(--md-sys-color-primary-container);
   color: var(--md-sys-color-on-primary-container);
@@ -714,11 +753,11 @@
   }
 
   .home-packages tbody tr {
+    display: grid;
     grid-template-columns: minmax(0, 3fr) minmax(0, 6fr) minmax(0, 2fr) auto;
 
-    td:nth-of-type(1) {
-      grid-column: auto;
-      grid-row: auto;
+    :is(th, td:nth-of-type(2)) {
+      order: 0;
     }
   }
 }
@@ -732,7 +771,7 @@
     margin-inline-start: auto;
   }
 
-  .size-chart {
-    grid-template-columns: repeat(8, minmax(0, 1fr));
+  .size-chart li {
+    flex-basis: calc(12.5% - 8px);
   }
 }

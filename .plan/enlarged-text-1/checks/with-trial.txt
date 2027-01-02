@@ -1,0 +1,170 @@
+Build: main at 0909d162b with #1286, #1302 and #1314 merged. 2026-12-31.
+The runs over all pages were made before two last changes of the trial, which the own-size reading asked for: Home's rows of buttons lost "align-content: start", and the title of a component page got 4px more room under 360px. Home and the 32 component pages were read again after them.
+
+All pages at 240px, text at its own size, Chromium: 118 read, too wide: none
+All pages at 320px, every text at 200%, Chromium: 118 read, too wide: none
+The 32 component pages again, at 240px: 32 read, too wide: none
+And at 320px, every text at 200%: 32 read, too wide: none
+
+The seven pages at 320, 360 and 412px, every text at 200%
+chromium /material-x/ 100% 320px over 0 h1 152.625 36px
+chromium /material-x/ 100% 360px over 0 h1 155.125 36.6px
+chromium /material-x/ 100% 412px over 0 h1 122.15625 38.42px
+chromium /material-x/ 200% 320px over 0 h1 534.1875 72px
+    cut  code 224/155 32/32
+    cut  code 298/155 32/32
+    cut  code 194/155 32/32
+    cut  code 253/155 32/32
+chromium /material-x/ 200% 360px over 0 h1 543.15625 73.2px
+    cut  code 224/195 32/32
+    cut  code 298/195 32/32
+    cut  code 253/195 32/32
+chromium /material-x/ 200% 412px over 0 h1 488.71875 76.84px
+    cut  code 298/247 32/32
+    cut  code 253/247 32/32
+chromium /material-x/components/ 100% 320px over 0 h1 52 45px
+chromium /material-x/components/ 100% 360px over 0 h1 52 45px
+chromium /material-x/components/ 100% 412px over 0 h1 52 45px
+chromium /material-x/components/ 200% 320px over 0 h1 312 90px
+    cut  div.tile-preview 256/256 180/136
+    cut  div.tile-preview 256/256 224/136
+    cut  div.tile-preview 256/256 272/136
+    cut  div.tile-preview 256/256 157/136
+    cut  div.tile-preview 256/256 154/136
+    cut  div.tile-preview 256/256 176/136
+    cut  div.tile-preview 256/256 151/136
+chromium /material-x/components/ 200% 360px over 0 h1 208 90px
+    cut  div.tile-preview 296/296 180/136
+    cut  div.tile-preview 296/296 176/136
+    cut  div.tile-preview 296/296 224/136
+    cut  div.tile-preview 296/296 157/136
+    cut  div.tile-preview 296/296 154/136
+    cut  div.tile-preview 296/296 151/136
+chromium /material-x/components/ 200% 412px over 0 h1 208 90px
+    cut  div.tile-preview 348/348 180/136
+    cut  div.tile-preview 348/348 176/136
+    cut  div.tile-preview 348/348 157/136
+    cut  div.tile-preview 348/348 154/136
+    cut  div.tile-preview 348/348 151/136
+chromium /material-x/components/navigation-bar/ 100% 320px over 0 h1 128 57px
+chromium /material-x/components/navigation-bar/ 100% 360px over 0 h1 128 57px
+chromium /material-x/components/navigation-bar/ 100% 412px over 0 h1 128 57px
+chromium /material-x/components/navigation-bar/ 200% 320px over 0 h1 384 114px
+chromium /material-x/components/navigation-bar/ 200% 360px over 0 h1 384 114px
+chromium /material-x/components/navigation-bar/ 200% 412px over 0 h1 384 114px
+chromium /material-x/components/buttons/ 100% 320px over 0 h1 64 57px
+chromium /material-x/components/buttons/ 100% 360px over 0 h1 64 57px
+chromium /material-x/components/buttons/ 100% 412px over 0 h1 64 57px
+chromium /material-x/components/buttons/ 200% 320px over 0 h1 256 114px
+chromium /material-x/components/buttons/ 200% 360px over 0 h1 256 114px
+chromium /material-x/components/buttons/ 200% 412px over 0 h1 256 114px
+chromium /material-x/spec/components/buttons/ 100% 320px over 0 h1 40 32px
+chromium /material-x/spec/components/buttons/ 100% 360px over 0 h1 40 32px
+chromium /material-x/spec/components/buttons/ 100% 412px over 0 h1 40 32px
+chromium /material-x/spec/components/buttons/ 200% 320px over 0 h1 80 64px
+chromium /material-x/spec/components/buttons/ 200% 360px over 0 h1 80 64px
+chromium /material-x/spec/components/buttons/ 200% 412px over 0 h1 80 64px
+chromium /material-x/get-started/ 100% 320px over 0 h1 38.15625 36px
+chromium /material-x/get-started/ 100% 360px over 0 h1 38.78125 36.6px
+chromium /material-x/get-started/ 100% 412px over 0 h1 40.71875 38.42px
+chromium /material-x/get-started/ 200% 320px over 0 h1 152.625 72px
+chromium /material-x/get-started/ 200% 360px over 0 h1 155.1875 73.2px
+chromium /material-x/get-started/ 200% 412px over 0 h1 162.90625 76.84px
+chromium /roadmap/ 100% 320px over 0 h1 64 57px
+chromium /roadmap/ 100% 360px over 0 h1 64 57px
+chromium /roadmap/ 100% 412px over 0 h1 64 57px
+chromium /roadmap/ 200% 320px over 0 h1 256 114px
+chromium /roadmap/ 200% 360px over 0 h1 256 114px
+chromium /roadmap/ 200% 412px over 0 h1 256 114px
+
+Home again
+chromium /material-x/ 100% 320px over 0 h1 152.625 36px
+chromium /material-x/ 200% 320px over 0 h1 534.1875 72px
+    cut  code 224/155 32/32
+    cut  code 298/155 32/32
+    cut  code 194/155 32/32
+    cut  code 253/155 32/32
+chromium /material-x/ 100% 240px over 0 h1 147 34.6667px
+
+The seven pages at 240px
+chromium /material-x/ 100% 240px over 0 h1 147 34.6667px
+chromium /material-x/components/ 100% 240px over 0 h1 104 45px
+chromium /material-x/components/navigation-bar/ 100% 240px over 0 h1 192 57px
+chromium /material-x/components/buttons/ 100% 240px over 0 h1 128 57px
+chromium /material-x/spec/components/buttons/ 100% 240px over 0 h1 40 32px
+chromium /material-x/get-started/ 100% 240px over 0 h1 38.15625 36px
+chromium /roadmap/ 100% 240px over 0 h1 128 57px
+firefox /material-x/ 100% 240px over 0 h1 146.93333435058594 34.65px
+firefox /material-x/components/ 100% 240px over 0 h1 104 45px
+firefox /material-x/components/navigation-bar/ 100% 240px over 0 h1 192 57px
+firefox /material-x/components/buttons/ 100% 240px over 0 h1 128 57px
+firefox /material-x/spec/components/buttons/ 100% 240px over 0 h1 40 32px
+firefox /material-x/get-started/ 100% 240px over 0 h1 38.16667175292969 36px
+firefox /roadmap/ 100% 240px over 0 h1 128 57px
+webkit /material-x/ 100% 240px over 0 h1 146.9375 34.666668px
+webkit /material-x/components/ 100% 240px over 0 h1 104 45px
+webkit /material-x/components/navigation-bar/ 100% 240px over 0 h1 192 57px
+webkit /material-x/components/buttons/ 100% 240px over 0 h1 128 57px
+webkit /material-x/spec/components/buttons/ 100% 240px over 0 h1 40 32px
+webkit /material-x/get-started/ 100% 240px over 0 h1 38.15625 36px
+webkit /roadmap/ 100% 240px over 0 h1 128 57px
+
+Home with the root at 150% and 200%
+chromium /material-x/ 100% 320px over 0 h1 152.625 36px
+chromium /material-x/ 100% 440px over 0 h1 83.53125 39.4px
+chromium /material-x/ 150% 320px over 0 h1 203.5 48px
+chromium /material-x/ 150% 440px over 0 h1 228.9375 54px
+chromium /material-x/ 200% 320px over 0 h1 203.5 48px
+chromium /material-x/ 200% 440px over 0 h1 288.3125 68px
+firefox /material-x/ 100% 320px over 0 h1 152.6666717529297 36px
+firefox /material-x/ 100% 440px over 0 h1 83.53334045410156 39.4px
+firefox /material-x/ 150% 320px over 0 h1 203.46665954589844 47.9833px
+firefox /material-x/ 150% 440px over 0 h1 228.93333435058594 54px
+firefox /material-x/ 200% 320px over 0 h1 203.46665954589844 47.9833px
+firefox /material-x/ 200% 440px over 0 h1 288.26666259765625 67.9833px
+webkit /material-x/ 100% 320px over 0 h1 152.625 36px
+webkit /material-x/ 100% 440px over 0 h1 83.5 39.400002px
+webkit /material-x/ 150% 320px over 0 h1 203.5 48px
+webkit /material-x/ 150% 440px over 0 h1 228.9375 54px
+webkit /material-x/ 200% 320px over 0 h1 203.5 48px
+webkit /material-x/ 200% 440px over 0 h1 288.3125 68px
+
+What a visitor opens, as built
+chromium narrow 240px the palette popover {"over":28,"box":"0.0..240.0","inner":17,"past":["span.shape","mx-connected-button-group."]}
+chromium narrow 240px the Markdown view {"over":49,"box":"24.0..216.0","inner":0,"past":[]}
+chromium narrow 240px the list of pages {"over":49,"box":"24.0..216.0","inner":0,"past":[]}
+chromium narrow 240px the list of components {"over":33,"box":"24.0..216.0","inner":0,"past":[]}
+chromium text 200% 320px the palette popover {"over":184,"box":"0.0..504.0","inner":0,"past":[]}
+chromium text 200% 320px the Markdown view {"over":105,"box":"24.0..296.0","inner":0,"past":[]}
+chromium text 200% 320px the list of pages {"over":105,"box":"24.0..296.0","inner":0,"past":[]}
+chromium text 200% 320px the list of components {"over":115,"box":"24.0..296.0","inner":0,"past":[]}
+
+With the trial
+chromium narrow 240px the palette popover {"over":0,"box":"0.0..240.0","inner":0,"past":[]}
+chromium narrow 240px the Markdown view {"over":0,"box":"24.0..216.0","inner":0,"past":[]}
+chromium narrow 240px the list of pages {"over":0,"box":"24.0..216.0","inner":0,"past":[]}
+chromium narrow 240px the list of components {"over":0,"box":"24.0..216.0","inner":0,"past":[]}
+chromium text 200% 320px the palette popover {"over":0,"box":"0.0..320.0","inner":0,"past":[]}
+chromium text 200% 320px the Markdown view {"over":0,"box":"24.0..296.0","inner":0,"past":[]}
+chromium text 200% 320px the list of pages {"over":0,"box":"24.0..296.0","inner":0,"past":[]}
+chromium text 200% 320px the list of components {"over":0,"box":"24.0..296.0","inner":0,"past":[]}
+
+The seven pages at 180px, before the last change
+chromium /material-x/ 100% 180px over 24 h1 104.5625 24.6667px
+    past 24px p "Component values come from Mater"
+    past 24px p "No Lit and no runtime framework."
+    past 22px p "Visual-contract tests check each"
+    past 19px p "Controllers compose lifecycle an"
+chromium /material-x/components/ 100% 180px over 0 h1 156 45px
+chromium /material-x/components/navigation-bar/ 100% 180px over 20 h1 192 57px
+    past 20px span.press-target@mx-link-button.original-link
+    past 20px div.ripple@mx-link-button.original-link
+chromium /material-x/components/buttons/ 100% 180px over 20 h1 128 57px
+    past 20px span.press-target@mx-link-button.original-link
+    past 20px div.ripple@mx-link-button.original-link
+chromium /material-x/spec/components/buttons/ 100% 180px over 0 h1 40 32px
+chromium /material-x/get-started/ 100% 180px over 32 h1 76.3125 36px
+    past 32px span.press-target@mx-link-button
+    past 32px div.ripple@mx-link-button
+chromium /roadmap/ 100% 180px over 2 h1 128 57px
+    past 2px p "Material's spring tokens drive t"

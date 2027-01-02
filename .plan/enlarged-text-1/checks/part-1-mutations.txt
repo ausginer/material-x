@@ -1,0 +1,105 @@
+The rows of enlarged-text.node.test.ts in Chromium, with one repair at a time taken out of the built site (probes/part-1-mutate.ts.txt). 2026-12-31.
+"ET[12]" and the like is the filter of the run, so the rows of the other groups were skipped.
+The first run missed the arrow that shrinks, because its row compared the icon's width with its height. The row now reads the width against the font size, and the entry is of that row.
+After these runs, the rule for the buttons' labels lost two rows of links that never need it.
+
+CAUGHT a long word of a title is not divided (1 files; ET[12])
+   Tests  8 failed | 5 passed | 41 skipped (54)
+   ET1: the page's width at 240px > should not be wider than the window on /material-x/components/
+   ET1: the page's width at 240px > should not be wider than the window on /material-x/components/navigation-bar/
+   ET1: the page's width at 240px > should not be wider than the window on /roadmap/
+   ET2: the page's width at 320px with every text at 200% > should not be wider than the window on /material-x/
+   ET2: the page's width at 320px with every text at 200% > should not be wider than the window on /material-x/components/
+   ET2: the page's width at 320px with every text at 200% > should not be wider than the window on /material-x/components/navigation-bar/
+   ET2: the page's width at 320px with every text at 200% > should not be wider than the window on /material-x/components/buttons/
+   ET2: the page's width at 320px with every text at 200% > should not be wider than the window on /roadmap/
+CAUGHT Home's title has no limit from the window (1 files; ET7)
+   Tests  3 failed | 1 passed | 50 skipped (54)
+   ET7: Home with the root's font size enlarged > should fit the window, with each word of the title whole, at 320px with the root at 150%
+   ET7: Home with the root's font size enlarged > should fit the window, with each word of the title whole, at 440px with the root at 200%
+   ET7: Home with the root's font size enlarged > should fit the window, with each word of the title whole, at 320px with the root at 200%
+CAUGHT the variants have no scroll area (2 files; ET[1236])
+   Tests  6 failed | 13 passed | 35 skipped (54)
+   ET1: the page's width at 240px > should not be wider than the window on /material-x/
+   ET2: the page's width at 320px with every text at 200% > should not be wider than the window on /material-x/
+   ET3: what a visitor opens > should fit the palette's popover and its content in the window at 240px
+   ET3: what a visitor opens > should fit the palette's popover and its content in the window at 320px with every text at 200%
+   ET6: the variants at 240px > should be one line that shows the last one's focus indicator whole at its end in the palette's popover
+   ET6: the variants at 240px > should be one line that shows the last one's focus indicator whole at its end in Home's bar
+CAUGHT the variants have no room for the focus indicator (2 files; ET6)
+   Tests  2 failed | 52 skipped (54)
+   ET6: the variants at 240px > should be one line that shows the last one's focus indicator whole at its end in the palette's popover
+   ET6: the variants at 240px > should be one line that shows the last one's focus indicator whole at its end in Home's bar
+CAUGHT the bar's controls are as wide as their content (1 files; ET[12])
+   Tests  2 failed | 11 passed | 41 skipped (54)
+   ET1: the page's width at 240px > should not be wider than the window on /material-x/
+   ET2: the page's width at 320px with every text at 200% > should not be wider than the window on /material-x/
+CAUGHT the swatches do not wrap (2 files; ET[123])
+   Tests  2 failed | 15 passed | 37 skipped (54)
+   ET1: the page's width at 240px > should not be wider than the window on /material-x/
+   ET3: what a visitor opens > should fit the palette's popover and its content in the window at 240px
+CAUGHT the facts' addresses do not break (1 files; ET[12])
+   Tests  4 failed | 9 passed | 41 skipped (54)
+   ET1: the page's width at 240px > should not be wider than the window on /material-x/components/navigation-bar/
+   ET1: the page's width at 240px > should not be wider than the window on /material-x/components/buttons/
+   ET2: the page's width at 320px with every text at 200% > should not be wider than the window on /material-x/components/navigation-bar/
+   ET2: the page's width at 320px with every text at 200% > should not be wider than the window on /material-x/components/buttons/
+CAUGHT a button's label does not wrap (1 files; ET[12])
+   Tests  6 failed | 7 passed | 41 skipped (54)
+   ET1: the page's width at 240px > should not be wider than the window on /material-x/
+   ET1: the page's width at 240px > should not be wider than the window on /material-x/components/navigation-bar/
+   ET1: the page's width at 240px > should not be wider than the window on /material-x/components/buttons/
+   ET2: the page's width at 320px with every text at 200% > should not be wider than the window on /material-x/
+   ET2: the page's width at 320px with every text at 200% > should not be wider than the window on /material-x/components/navigation-bar/
+   ET2: the page's width at 320px with every text at 200% > should not be wider than the window on /material-x/components/buttons/
+CAUGHT the cap on a button's height stays (1 files; ET4)
+   Tests  3 failed | 9 passed | 42 skipped (54)
+   ET4: the buttons > should hold their labels and icons and not overlap on /material-x/ at 320px with every text at 200%
+   ET4: the buttons > should hold their labels and icons and not overlap on /material-x/components/navigation-bar/ at 320px with every text at 200%
+   ET4: the buttons > should hold their labels and icons and not overlap on /material-x/components/buttons/ at 320px with every text at 200%
+CAUGHT an arrow in a label shrinks (1 files; ET4)
+   Tests  1 failed | 11 passed | 42 skipped (54)
+   ET4: the buttons > should hold their labels and icons and not overlap on /material-x/ at 240px
+CAUGHT the count has no place to break (34 files; ET[12])
+   Tests  4 failed | 9 passed | 41 skipped (54)
+   ET1: the page's width at 240px > should not be wider than the window on /material-x/
+   ET1: the page's width at 240px > should not be wider than the window on /roadmap/
+   ET2: the page's width at 320px with every text at 200% > should not be wider than the window on /material-x/
+   ET2: the page's width at 320px with every text at 200% > should not be wider than the window on /roadmap/
+CAUGHT a path in a step's text is not divided (1 files; ET[12])
+   Tests  2 failed | 11 passed | 41 skipped (54)
+   ET1: the page's width at 240px > should not be wider than the window on /material-x/get-started/
+   ET2: the page's width at 320px with every text at 200% > should not be wider than the window on /material-x/get-started/
+CAUGHT a note's card is at least 220px wide (1 files; ET1)
+   Tests  2 failed | 4 passed | 48 skipped (54)
+   ET1: the page's width at 240px > should not be wider than the window on /material-x/components/navigation-bar/
+   ET1: the page's width at 240px > should not be wider than the window on /material-x/components/buttons/
+CAUGHT the size chart's names do not widen their columns (1 files; ET5)
+   Tests  2 failed | 16 passed | 36 skipped (54)
+   ET5: nothing is cut off or covered > should keep the names of Home's size chart apart at 240px
+   ET5: nothing is cut off or covered > should keep the names of Home's size chart apart at 320px with every text at 200%
+CAUGHT the closing band's column is as wide as its content (1 files; ET5)
+   Tests  1 failed | 17 passed | 36 skipped (54)
+   ET5: nothing is cut off or covered > should keep the content of .home-band out of its padding on /material-x/ at 320px with every text at 200%
+CAUGHT the spec band's column is as wide as its content (1 files; ET5)
+   Tests  1 failed | 17 passed | 36 skipped (54)
+   ET5: nothing is cut off or covered > should keep the content of .home-band out of its padding on /material-x/ at 320px with every text at 200%
+CAUGHT the facts card's column is as wide as its content (1 files; ET5)
+   Tests  2 failed | 16 passed | 36 skipped (54)
+   ET5: nothing is cut off or covered > should keep the content of .component-header out of its padding on /material-x/components/navigation-bar/ at 240px
+   ET5: nothing is cut off or covered > should keep the content of .component-header out of its padding on /material-x/components/navigation-bar/ at 320px with every text at 200%
+CAUGHT a component's title has no room in the page's padding (1 files; ET8)
+   Tests  1 failed | 53 skipped (54)
+   ET8: a title at its own size > should have each word of Navigation bar's title whole at 320px
+CAUGHT main hides what does not fit, in place of the title, count and variants repairs (1 files; ET[125])
+   Tests  8 failed | 23 passed | 23 skipped (54)
+   ET5: nothing is cut off or covered > should not clip a part of a section or a card on /material-x/components/ at 240px
+   ET5: nothing is cut off or covered > should not clip a part of a section or a card on /material-x/components/ at 320px with every text at 200%
+   ET5: nothing is cut off or covered > should not clip a part of a section or a card on /material-x/components/navigation-bar/ at 240px
+   ET5: nothing is cut off or covered > should not clip a part of a section or a card on /material-x/components/navigation-bar/ at 320px with every text at 200%
+   ET5: nothing is cut off or covered > should not clip a part of a section or a card on /material-x/components/buttons/ at 320px with every text at 200%
+   ET5: nothing is cut off or covered > should not clip a part of a section or a card on /roadmap/ at 240px
+   ET5: nothing is cut off or covered > should not clip a part of a section or a card on /roadmap/ at 320px with every text at 200%
+   ET5: nothing is cut off or covered > should not clip a part of a section or a card on /material-x/ at 320px with every text at 200%
+
+On the base build, 27 of the 54 rows fail: ET1, ET2 and ET3 whole, but for the row of the emulation's own text, the rows of ET5 on paddings and on the chart, ET6, and three of the four rows of ET7. The rows of ET4, ET8 and the clipping rows of ET5 pass there.

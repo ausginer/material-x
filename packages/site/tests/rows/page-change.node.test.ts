@@ -1,13 +1,20 @@
 /*
- * Going from one page of the site to another, PC1 and PC2 (#855,
+ * Going from one page of the site to another, PC1 to PC3 (#855,
  * `repo:RD-193`). PC1: an engine that supports `<link rel="expect">` draws
  * nothing of the new page until its whole `<main>` has been parsed. PC2: the
- * whole page cross-fades for at most 250ms, and not under reduced motion.
+ * whole page cross-fades for at most 250ms, and not under reduced motion. PC3:
+ * each page has the cross-fade's rule in its own HTML (#1339).
  */
 import type { Browser, BrowserContext, Page } from 'playwright';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { serveSite, type SiteServer } from '../support/serve.ts';
-import { DIST, ENGINE, launchBrowser } from '../support/site.ts';
+import {
+  DIST,
+  ENGINE,
+  launchBrowser,
+  listPages,
+  readBuiltFile,
+} from '../support/site.ts';
 
 let browser: Browser;
 
@@ -279,5 +286,19 @@ describe('PC2: the cross-fade', () => {
     } finally {
       await context.close();
     }
+  });
+});
+
+// PC2 alone can pass without this, because Chromium loses the cross-fade of a
+// rule in a file in only some of the changes.
+describe("PC3: the cross-fade's rule", () => {
+  it("should be in each page's own HTML", async () => {
+    const paths = await listPages();
+    const pages = await Promise.all(paths.map(readBuiltFile));
+
+    expect(paths.length).toBeGreaterThan(0);
+    expect(
+      paths.filter((_, index) => !pages[index]!.includes('@view-transition')),
+    ).toEqual([]);
   });
 });

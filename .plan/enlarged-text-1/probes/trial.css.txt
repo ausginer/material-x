@@ -1,0 +1,24 @@
+/* The rules that the readings call the trial: evidence that styles are enough, and not a draft of the code. The probes also put a <wbr> after the count and after its slash. */
+main :is(h1, h2, h3) { overflow-wrap: break-word; }
+.home > h1 { font-size: min(clamp(2.25rem, 1.5rem + 3.5vw, 4.5rem), (100vw - 32px) / 6); }
+.spec-view, .controls mx-connected-button-group { max-inline-size: calc(100% + 16px); margin: -8px; padding: 8px; overflow-x: auto; box-sizing: border-box; }
+.spec-view { margin-inline-end: auto; }
+.recolor .controls { min-inline-size: 0; }
+.selection { overflow-wrap: break-word; }
+.home-hero, .home-closing, .home-spec > div:first-child { grid-template-columns: minmax(0, 1fr); }
+.component-header { grid-template-columns: minmax(0, 1fr); }
+@media (width < 360px) { .component-header { grid-template-columns: calc(100% + 1px); } }
+.component-facts dd, .neighbors { overflow-wrap: anywhere; }
+:is(.home-buttons, .component-links, .get-started-banner, .spec-toolbar) > :is(mx-link-button, mx-button)::part(impl) { white-space: normal; max-block-size: none; }
+.spec-facts dt { flex-shrink: 100000; }
+.spec-facts dd { white-space: normal; overflow-wrap: anywhere; }
+@media (width < 360px) { .coverage-counts > span { margin-inline-end: -24px; } }
+.get-started p { overflow-wrap: break-word; }
+mx-icon { -webkit-text-size-adjust: none; text-size-adjust: none; }
+.home mx-link-button:has(> mx-icon:not([slot])) { --md-button-icon-size: 24px; }
+.home mx-link-button[color='outlined']::part(impl) { padding-block: 15px; }
+.seeds { flex-wrap: wrap; }
+.notes { grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr)); }
+.tiles { grid-template-columns: repeat(auto-fill, minmax(min(100%, 200px), 1fr)); }
+.home-buttons { align-items: start; }
+@media (width < 360px) { .component-page h1 { margin-inline-end: -4px; } }

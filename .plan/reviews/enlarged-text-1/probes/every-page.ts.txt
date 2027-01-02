@@ -1,0 +1,121 @@
+// Does each page fit, with no text cut off, covered or divided without need, in each way to enlarge it?
+// Run in packages/site after a build, from a copy of this file there: SITE_ENGINE=<engine> node every-page.ts. PAGES=a/,b/ and CASES=<names> narrow it.
+import { serveSite } from './tests/support/serve.ts';
+import { DIST, ENGINE, launchBrowser, listPages, openPage, waitForChrome } from './tests/support/site.ts';
+
+type Case = { name: string; width: number; phone?: boolean; css?: string };
+const size = (percent: number) => 'html{-webkit-text-size-adjust:' + percent + '% !important;text-size-adjust:' + percent + '% !important}';
+const all: Case[] = [
+  { name: '320-own', width: 320 },
+  { name: '240', width: 240 }, { name: '241', width: 241 }, { name: '256', width: 256 }, { name: '280', width: 280 }, { name: '300', width: 300 },
+  { name: '320-root200', width: 320, css: 'html{font-size:200%}' }, { name: '440-root200', width: 440, css: 'html{font-size:200%}' },
+  { name: '320-root150', width: 320, css: 'html{font-size:150%}' },
+  ...(ENGINE === 'chromium' ? [[320, 200], [320, 175], [320, 150], [320, 130], [340, 200], [360, 200], [390, 200], [412, 200], [600, 200], [840, 200]].map(([width, percent]) => ({ name: width + '-text' + percent, width: width!, phone: true, css: size(percent!) })) : []),
+];
+const cases = all.filter(({ name }) => name === '320-own' || !process.env['CASES'] || process.env['CASES'].split(',').includes(name));
+const read = () => {
+  const faults: string[] = [];
+  const up = (node: any): any => node.assignedSlot ?? node.parentElement ?? node.getRootNode().host ?? null;
+  const label = (e: any) => e.localName + (typeof e.className === 'string' && e.className ? '.' + e.className.trim().split(/\s+/)[0] : '');
+  const range = document.createRange();
+  const texts: Array<{ text: string; box: DOMRect; owner: Element; lines: number }> = [];
+  const walk = (root: any) => {
+    for (const node of root.childNodes) {
+      if (node.nodeType === 3) {
+        if (!node.data.trim()) continue;
+        const owner = node.parentElement ?? node.getRootNode().host;
+        if (!owner || ['STYLE', 'SCRIPT', 'TEMPLATE', 'NOSCRIPT'].includes(owner.tagName) || owner.closest('mx-icon') || !owner.checkVisibility({ opacityProperty: true, visibilityProperty: true })) continue;
+        const style = getComputedStyle(owner);
+        // Divided words.
+        for (const match of style.whiteSpaceCollapse === 'preserve' || owner.closest('pre, .spec-markdown') ? [] : node.data.matchAll(/\S+/gu)) {
+          range.setStart(node, match.index); range.setEnd(node, match.index + match[0].length);
+          const rects = [...range.getClientRects()].filter((r) => r.width > 0);
+          if (new Set(rects.map((r) => Math.round(r.top))).size > 1) {
+            const width = rects.reduce((sum, r) => sum + r.width, 0);
+            let block = owner; while (block && getComputedStyle(block).display.startsWith('inline') && getComputedStyle(block).display === 'inline') block = up(block);
+            const s = getComputedStyle(block); const line = block.clientWidth - parseFloat(s.paddingLeft) - parseFloat(s.paddingRight);
+            let odd = false, top = NaN; for (let i = match.index; i < match.index + match[0].length; i++) { range.setStart(node, i); range.setEnd(node, i + 1); const r = range.getClientRects()[0]; if (!r?.width) continue; if (Math.abs(r.top - top) > 3 && !/[-–—\/?]/.test(node.data[i - 1])) odd = true; top = r.top; }
+            if (odd && width < line - 0.5) faults.push('DIVIDED ' + label(block) + ' "' + match[0].slice(0, 40) + '" ' + width.toFixed(0) + ' of ' + line.toFixed(0));
+          }
+        }
+        range.selectNodeContents(node);
+        for (const box of range.getClientRects()) {
+          if (box.width < 1 || box.height < 1) continue;
+          // What cuts it.
+          let scrolls = false, fixed = false;
+          for (let p = owner; p; p = up(p)) {
+            const c = getComputedStyle(p);
+            if (c.position === 'fixed' || c.position === 'sticky') fixed = true;
+            if (c.clipPath !== 'none' || p.getBoundingClientRect().width <= 1) { scrolls = true; break; }
+            if (p === document.body || p === document.documentElement) break;
+            if (c.display === 'contents' || c.display === 'inline') continue;
+            if (/auto|scroll/.test(c.overflowX + c.overflowY)) { scrolls = true; break; }
+            const r = p.getBoundingClientRect();
+            const x = c.overflowX !== 'visible' ? Math.max(r.left - box.left, box.right - r.right) : 0;
+            const y = c.overflowY !== 'visible' ? Math.max(r.top - box.top, box.bottom - r.bottom) : 0;
+            if (x > 1 || y > 3) faults.push('CUT ' + label(p) + ' "' + node.data.trim().slice(0, 30) + '" by ' + x.toFixed(0) + ', ' + y.toFixed(0));
+          }
+          if (!scrolls && !fixed) texts.push({ text: node.data.trim().slice(0, 24), box, owner, lines: 0 });
+          if (!scrolls && box.right > document.documentElement.clientWidth + 0.5) faults.push('PAST ' + label(owner) + ' "' + node.data.trim().slice(0, 30) + '" by ' + (box.right - document.documentElement.clientWidth).toFixed(1));
+          if (!scrolls && box.left < -0.5) faults.push('LEFT ' + label(owner) + ' "' + node.data.trim().slice(0, 30) + '"');
+          // Out of the content box of the nearest card, band or button.
+          if (!scrolls) for (let p = owner; p && p !== document.body; p = up(p)) {
+            if (!p.matches('mx-card, mx-link-card, .home-band, .coverage, .recolor, .code-card, .spec-toolbar, .agents-card, .tile, .get-started-banner, .component-header, .playground')) continue;
+            const c = getComputedStyle(p), r = p.getBoundingClientRect();
+            const end = r.right - parseFloat(c.paddingRight), start = r.left + parseFloat(c.paddingLeft);
+            if (box.right > end + 1.5 || box.left < start - 1.5) faults.push('PADDING ' + label(p) + ' "' + node.data.trim().slice(0, 30) + '" by ' + Math.max(box.right - end, start - box.left).toFixed(1));
+          }
+        }
+      } else if (node.nodeType === 1) { if (node.shadowRoot) walk(node.shadowRoot); walk(node); }
+    }
+  };
+  walk(document.body);
+  texts.sort((a, b) => a.box.top - b.box.top);
+  for (let i = 0; i < texts.length; i++) for (let j = i + 1; j < texts.length && texts[j]!.box.top < texts[i]!.box.bottom - 3; j++) {
+    const a = texts[i]!, b = texts[j]!;
+    const x = Math.min(a.box.right, b.box.right) - Math.max(a.box.left, b.box.left), y = Math.min(a.box.bottom, b.box.bottom) - Math.max(a.box.top, b.box.top);
+    if (a.owner !== b.owner && x > 1 && y > Math.min(a.box.height, b.box.height) * 0.35) faults.push('OVER "' + a.text + '" and "' + b.text + '" by ' + x.toFixed(0) + ', ' + y.toFixed(0));
+  }
+  const buttons = [...document.querySelectorAll('main :is(mx-button, mx-link-button, mx-switch-button, mx-icon-button)')].filter((b) => !b.closest('.tile-preview') && b.checkVisibility()).map((b) => ({ b, box: (b.shadowRoot!.querySelector('.host') ?? b).getBoundingClientRect() })).filter(({ box }) => box.width > 0);
+  for (const { b, box } of buttons) for (const node of b.childNodes) { if (node.nodeType === 1 && (node as Element).localName === 'mx-icon') continue; range.selectNode(node); for (const r of range.getClientRects()) if (r.width && (r.left < box.left - 1 || r.right > box.right + 1 || r.top < box.top - 1 || r.bottom > box.bottom + 1)) faults.push('BUTTON "' + b.textContent!.trim().slice(0, 30) + '"'); }
+  for (let i = 0; i < buttons.length; i++) for (let j = i + 1; j < buttons.length; j++) { const a = buttons[i]!.box, c = buttons[j]!.box; if (Math.min(a.right, c.right) - Math.max(a.left, c.left) > 0.5 && Math.min(a.bottom, c.bottom) - Math.max(a.top, c.top) > 0.5) faults.push('BUTTONS MEET "' + buttons[i]!.b.textContent!.trim().slice(0, 20) + '" "' + buttons[j]!.b.textContent!.trim().slice(0, 20) + '"'); }
+  return { over: document.documentElement.scrollWidth - document.documentElement.clientWidth, faults: [...new Set(faults)] };
+};
+const server = await serveSite(DIST); const browser = await launchBrowser();
+const paths = process.env['PAGES'] ? process.env['PAGES'].split(',') : (await listPages()).map((p) => p.replace(/index\.html$/u, ''));
+const seen = new Map<string, { count: number; first: string; of: string }>(); const over: string[] = []; let done = 0;
+const queue = [...paths];
+await Promise.all([1, 2, 3].map(async () => {
+  for (let path = queue.shift(); path !== undefined; path = queue.shift()) {
+    const own = new Set<string>();
+    for (const phone of [false, true]) {
+      const mine = cases.filter((c) => !!c.phone === phone); if (!mine.length) continue;
+      const page = await openPage(browser, { viewport: { width: 320, height: 800 }, reducedMotion: 'reduce', ...(phone && { isMobile: true, hasTouch: true }) });
+      await page.goto(server.url + path); await waitForChrome(page);
+      await page.waitForFunction(() => !document.querySelector('main :not(:defined)'));
+      await page.evaluate(() => { const s = document.createElement('style'); s.id = 'probe'; document.head.append(s); });
+      for (const { name, width, css = '' } of mine) {
+        await page.evaluate((c) => { document.querySelector('#probe')!.textContent = c + '.component-section{display:block !important}'; }, css);
+        await page.setViewportSize({ width, height: 800 }); await page.waitForTimeout(150);
+        for (const isOpen of [false, true]) {
+          await page.evaluate((open) => { for (const d of document.querySelectorAll('details')) d.open = open; }, isOpen); await page.waitForTimeout(50);
+          const r = await page.evaluate(read);
+          if (r.over > 0) over.push(name + (isOpen ? ' opened' : '') + ' /' + path + ' over by ' + r.over);
+          for (const fault of r.faults) {
+            const key = fault.replaceAll(/\d+(\.\d+)?/gu, '#');
+            if (name === '320-own') { own.add(key.replace(/ by .*/u, '')); if (!/^(DIVIDED|OVER|PADDING|BUTTON)/u.test(fault)) continue; }
+            const isOld = own.has(key.replace(/ by .*/u, '')) && name !== '320-own';
+            const k = name + (isOld ? ' (also at its own size) ' : ' ') + fault.replace(/ by .*/u, '');
+            const entry = seen.get(k) ?? { count: 0, first: '/' + path, of: fault }; entry.count++; seen.set(k, entry);
+          }
+        }
+      }
+      await page.context().close();
+    }
+    done++;
+  }
+}));
+console.log(ENGINE, done, 'pages,', cases.map(({ name }) => name).join(' '));
+console.log('WIDER THAN THE WINDOW:', over.length ? '\n  ' + over.join('\n  ') : 'none');
+for (const [key, { count, first, of }] of [...seen].sort()) console.log(key, '|', of.match(/ by .*/u)?.[0] ?? '', '| x' + count, first);
+await browser.close(); await server.close();

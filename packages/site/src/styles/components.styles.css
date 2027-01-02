@@ -21,14 +21,6 @@
   }
 }
 
-/* At the display size, the title's one word is wider than a 360px window. */
-@media (width < 600px) {
-  .components-index > h1 {
-    font-size: var(--md-sys-typescale-display-medium-size);
-    line-height: var(--md-sys-typescale-display-medium-line-height);
-  }
-}
-
 .components-intro {
   max-inline-size: 72ch;
   margin: 0;
@@ -93,10 +85,13 @@
   }
 }
 
-/* As many columns as the content's width holds, each at least 200px wide. */
+/*
+ * As many columns as the content's width holds, each at least 200px wide where
+ * the content is.
+ */
 .tiles {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 200px), 1fr));
   gap: 12px;
   margin: 0;
   padding: 0;
@@ -195,6 +190,7 @@
 
 .component-header {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 16px;
   --md-card-container-color: var(--md-sys-color-surface-container-low);
   --md-card-padding-block: 16px;
@@ -257,6 +253,7 @@
     margin: 0;
     font-family: var(--site-code-font);
     font-size: var(--md-sys-typescale-body-small-size);
+    overflow-wrap: anywhere;
   }
 }
 
@@ -266,6 +263,16 @@
   gap: 8px;
   padding-block-start: 8px;
   border-block-start: 1px solid var(--md-sys-color-outline-variant);
+}
+
+/*
+ * At 320px, the longest label with its icon is less than 1px wider than the
+ * card's content.
+ */
+@media (width < 360px) {
+  .component-links {
+    margin-inline-end: -1px;
+  }
 }
 
 /* The sections */
@@ -485,7 +492,7 @@
 
 .notes {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr));
   gap: 24px;
   margin: 0;
   padding: 0;

@@ -14,8 +14,10 @@
     line-height: var(--md-sys-typescale-headline-medium-line-height);
   }
 
+  /* A path in a step's text is one word, which is divided where it doesn't fit. */
   p {
     margin: 0;
+    overflow-wrap: break-word;
   }
 }
 

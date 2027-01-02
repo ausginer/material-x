@@ -1192,11 +1192,17 @@ function readBarLines(page: Page): Promise<BarLines> {
 
     for (const part of parts
       .map(([name, selector]) => {
-        const { left, right, top, bottom } = document
-          .querySelector(selector)!
-          .getBoundingClientRect();
+        const element = document.querySelector(selector)!;
+        const { left, right, top, bottom } = element.getBoundingClientRect();
+        // The variants' scroll area has a padding, which isn't drawn.
+        const style = getComputedStyle(element);
 
-        return { name, left, right, middle: (top + bottom) / 2 };
+        return {
+          name,
+          left: left + parseFloat(style.paddingLeft),
+          right: right - parseFloat(style.paddingRight),
+          middle: (top + bottom) / 2,
+        };
       })
       .sort((a, b) => a.middle - b.middle)) {
       const line = lines.at(-1);

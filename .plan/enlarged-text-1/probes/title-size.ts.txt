@@ -1,0 +1,53 @@
+// With the titles at 32px under 600px on the pages of repo:RD-292 Q1 and on the 404 page, is each word of a title whole, and does the page fit?
+// The page has part 1's rules, without the room that it gives a component's title at 320px. "no wrap" also takes away the rule that divides a long word.
+// Run in packages/site after a build of the site, from a copy of this file there: node title-size.ts
+import { serveSite } from './tests/support/serve.ts';
+import { DIST, launchBrowser, listPages, openPage, waitForFonts } from './tests/support/site.ts';
+const all = (await listPages()).map((path) => path.replace(/index\.html$/u, ''));
+const paths = all.filter((path) => /^(api\/|roadmap\/|404\.html|material-x\/components\/)/u.test(path));
+const SIZE = '@media (width < 600px){main h1{font-size:var(--md-sys-typescale-headline-large-size) !important;line-height:var(--md-sys-typescale-headline-large-line-height) !important}}.component-page h1{margin-inline-end:0 !important}';
+const server = await serveSite(DIST);
+const browser = await launchBrowser();
+for (const [name, width, isPhone, css] of [
+  ['240px', 240, false, SIZE],
+  ['240px, no wrap', 240, false, SIZE + 'main h1{overflow-wrap:normal !important}'],
+  ['320px', 320, false, SIZE],
+  ['320px at 200%', 320, true, SIZE],
+  ['320px at 200%, no wrap', 320, true, SIZE + 'main h1{overflow-wrap:normal !important}'],
+  ['599px', 599, false, SIZE],
+  ['600px', 600, false, SIZE],
+] as const) {
+  const divided: string[] = [];
+  const wide: string[] = [];
+  const sizes = new Set<string>();
+  for (const path of paths) {
+    const page = await openPage(browser, { viewport: { width, height: 800 }, ...(isPhone && { isMobile: true, hasTouch: true }) });
+    await page.goto(server.url + path);
+    await waitForFonts(page);
+    await page.addStyleTag({ content: css + '.neighbors{display:none}' + (isPhone ? 'html{text-size-adjust:200% !important}' : '') });
+    await page.waitForTimeout(250);
+    const { bad, over, size } = await page.evaluate(() => {
+      const h = document.querySelector('main h1')!;
+      const bad: string[] = [];
+      const texts = document.createTreeWalker(h, 4);
+      while (texts.nextNode()) {
+        const node = texts.currentNode as Text;
+        for (const m of node.data.matchAll(/\S+/gu)) {
+          const range = document.createRange();
+          range.setStart(node, m.index);
+          range.setEnd(node, m.index + m[0].length);
+          if (new Set([...range.getClientRects()].map((b) => Math.round(b.top))).size > 1) bad.push(m[0]);
+        }
+      }
+      const { fontSize, lineHeight } = getComputedStyle(h);
+      return { bad, over: document.documentElement.scrollWidth - document.documentElement.clientWidth, size: fontSize + '/' + lineHeight };
+    });
+    if (bad.length) divided.push(path.split('/').at(-2) + ' ' + bad.join('+'));
+    if (over > 0) wide.push(path.split('/').at(-2) + ' ' + over);
+    sizes.add(size);
+    await page.context().close();
+  }
+  console.log(name + ': ' + paths.length + ' pages, title ' + [...sizes].join(' and ') + '\n  divided: ' + (divided.join(', ') || 'none') + '\n  too wide: ' + (wide.join(', ') || 'none'));
+}
+await browser.close();
+await server.close();

@@ -1,0 +1,53 @@
+mx-list-item with every text enlarged, read by the architect on 2027-01-02 in Chromium's emulation of a phone, 320px, on the site's build of 56a1ad94c (probes/list-item.ts.txt).
+"cut a/b": px of the text below and above its slot's box. The trial takes away the greatest heights of the overline and of the supporting text, and its limit of two lines didn't act.
+
+100% as built mx-list-item true
+   one line of support: item 72px; label box 24 text 19 in 1 lines, cut 0/0; support box 20 text 16 in 1 lines, cut 0/0
+   support that wraps: item 84px; label box 24 text 19 in 1 lines, cut 0/0; support box 40 text 36 in 2 lines, cut 0/0
+   overline and support: item 88px; overline box 16 text 13 in 1 lines, cut 0/0; label box 24 text 19 in 1 lines, cut 0/0; support box 20 text 16 in 1 lines, cut 0/0
+   label alone: item 56px; label box 24 text 19 in 1 lines, cut 0/0
+100% trial mx-list-item true
+   one line of support: item 72px; label box 24 text 19 in 1 lines, cut 0/0; support box 20 text 16 in 1 lines, cut 0/0
+   support that wraps: item 84px; label box 24 text 19 in 1 lines, cut 0/0; support box 40 text 36 in 2 lines, cut 0/0
+   overline and support: item 88px; overline box 16 text 13 in 1 lines, cut 0/0; label box 24 text 19 in 1 lines, cut 0/0; support box 20 text 16 in 1 lines, cut 0/0
+   label alone: item 56px; label box 24 text 19 in 1 lines, cut 0/0
+115% as built mx-list-item true
+   one line of support: item 72px; label box 28 text 21 in 1 lines, cut 0/0; support box 23 text 19 in 1 lines, cut 0/0
+   support that wraps: item 88px; label box 28 text 21 in 1 lines, cut 0/0; support box 40 text 42 in 2 lines, cut 4/0
+   overline and support: item 89px; overline box 18 text 15 in 1 lines, cut 0/0; label box 28 text 21 in 1 lines, cut 0/0; support box 23 text 19 in 1 lines, cut 0/0
+   label alone: item 56px; label box 28 text 21 in 1 lines, cut 0/0
+115% trial mx-list-item true
+   one line of support: item 72px; label box 28 text 21 in 1 lines, cut 0/0; support box 23 text 19 in 1 lines, cut 0/0
+   support that wraps: item 94px; label box 28 text 21 in 1 lines, cut 0/0; support box 46 text 42 in 2 lines, cut 0/0
+   overline and support: item 89px; overline box 18 text 15 in 1 lines, cut 0/0; label box 28 text 21 in 1 lines, cut 0/0; support box 23 text 19 in 1 lines, cut 0/0
+   label alone: item 56px; label box 28 text 21 in 1 lines, cut 0/0
+130% as built mx-list-item true
+   one line of support: item 77px; label box 31 text 24 in 1 lines, cut 0/0; support box 26 text 21 in 1 lines, cut 0/0
+   support that wraps: item 91px; label box 31 text 24 in 1 lines, cut 0/0; support box 40 text 47 in 2 lines, cut 9/0
+   overline and support: item 97px; overline box 20 text 16 in 1 lines, cut 0/0; label box 31 text 24 in 1 lines, cut 0/0; support box 26 text 21 in 1 lines, cut 0/0
+   label alone: item 56px; label box 31 text 24 in 1 lines, cut 0/0
+130% trial mx-list-item true
+   one line of support: item 77px; label box 31 text 24 in 1 lines, cut 0/0; support box 26 text 21 in 1 lines, cut 0/0
+   support that wraps: item 103px; label box 31 text 24 in 1 lines, cut 0/0; support box 52 text 47 in 2 lines, cut 0/0
+   overline and support: item 98px; overline box 21 text 16 in 1 lines, cut 0/0; label box 31 text 24 in 1 lines, cut 0/0; support box 26 text 21 in 1 lines, cut 0/0
+   label alone: item 56px; label box 31 text 24 in 1 lines, cut 0/0
+150% as built mx-list-item true
+   one line of support: item 86px; label box 36 text 28 in 1 lines, cut 0/0; support box 30 text 24 in 1 lines, cut 0/0
+   support that wraps: item 96px; label box 36 text 28 in 1 lines, cut 0/0; support box 40 text 84 in 3 lines, cut 47/0
+   overline and support: item 106px; overline box 20 text 19 in 1 lines, cut 1/0; label box 36 text 28 in 1 lines, cut 0/0; support box 30 text 24 in 1 lines, cut 0/0
+   label alone: item 56px; label box 36 text 28 in 1 lines, cut 0/0
+150% trial mx-list-item true
+   one line of support: item 86px; label box 36 text 28 in 1 lines, cut 0/0; support box 30 text 24 in 1 lines, cut 0/0
+   support that wraps: item 146px; label box 36 text 28 in 1 lines, cut 0/0; support box 90 text 84 in 3 lines, cut 0/0
+   overline and support: item 110px; overline box 24 text 19 in 1 lines, cut 0/0; label box 36 text 28 in 1 lines, cut 0/0; support box 30 text 24 in 1 lines, cut 0/0
+   label alone: item 56px; label box 36 text 28 in 1 lines, cut 0/0
+200% as built mx-list-item true
+   one line of support: item 108px; label box 48 text 38 in 1 lines, cut 0/0; support box 40 text 33 in 1 lines, cut 0/0
+   support that wraps: item 108px; label box 48 text 38 in 1 lines, cut 0/0; support box 40 text 153 in 4 lines, cut 116/0
+   overline and support: item 128px; overline box 20 text 25 in 1 lines, cut 8/0; label box 48 text 38 in 1 lines, cut 0/0; support box 40 text 33 in 1 lines, cut 0/0
+   label alone: item 68px; label box 48 text 38 in 1 lines, cut 0/0
+200% trial mx-list-item true
+   one line of support: item 108px; label box 48 text 38 in 1 lines, cut 0/0; support box 40 text 33 in 1 lines, cut 0/0
+   support that wraps: item 228px; label box 48 text 38 in 1 lines, cut 0/0; support box 160 text 153 in 4 lines, cut 0/0
+   overline and support: item 140px; overline box 32 text 25 in 1 lines, cut 0/0; label box 48 text 38 in 1 lines, cut 0/0; support box 40 text 33 in 1 lines, cut 0/0
+   label alone: item 68px; label box 48 text 38 in 1 lines, cut 0/0

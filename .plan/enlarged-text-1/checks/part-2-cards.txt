@@ -1,0 +1,10 @@
+The previous and next cards with the text at its own size, in Chromium, 2027-01-01 (probes/part-2-cards.ts.txt): this branch against the base of part-2-own-size.txt.
+
+chromium /material-x/spec/components/loading-indicator/ other at 1200-1200px, 1 widths | side by side, unequal by up to 0.0
+chromium /material-x/spec/foundations/interaction/states/ other at 320-350px, 31 widths | side by side, unequal by up to 1.6
+chromium /material-x/spec/foundations/layout/breakpoints/ other at 320-350px, 31 widths | side by side, unequal by up to 1.6
+chromium /material-x/spec/styles/color/choosing-a-scheme/ other at 320-356px, 37 widths | side by side, unequal by up to 1.1
+chromium /material-x/spec/styles/ other at 320-356px, 37 widths | side by side, unequal by up to 1.1
+chromium 113 pages with cards read at 53 widths
+
+Loading indicator at 1200px is a page that had not settled: the machine was under load, and the probe doesn't wait after it changes the window. An earlier reading of all pages, before the merge of #1342, doesn't have it. Three more readings of that page alone, on this build, have no difference at any width.

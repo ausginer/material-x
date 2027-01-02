@@ -1,0 +1,78 @@
+// Does each page of two builds have the same boxes and the same lines of text, with the text at its own size?
+// Run in packages/site, from a copy of this file there: BASE=<dist of the base> NEW=<dist of the change> PAGES=material-x/,roadmap/ node part-1-compare-builds.ts, or PAGES=all WIDTHS=320. SITE_ENGINE chooses the engine.
+import { serveSite } from './tests/support/serve.ts';
+import { ENGINE, launchBrowser, listPages, openPage, waitForFonts } from './tests/support/site.ts';
+
+const { BASE, NEW, PAGES, WIDTHS = '320,360,412,599,600,840,1200,1440' } = process.env;
+const paths = PAGES === 'all' ? (await listPages()).map((path) => path.replace(/index\.html$/u, '')) : PAGES!.split(',');
+const widths = WIDTHS.split(',').map(Number);
+const servers = await Promise.all([serveSite(BASE!), serveSite(NEW!)]);
+const browser = await launchBrowser();
+
+// The boxes of every element, shadow trees included, and the lines of each text. A variants' group and its padding are the change's own, so its box is left out, and its members' boxes are read.
+const read = () => {
+  const out: string[] = [];
+  const range = document.createRange();
+  const walk = (root: Element | ShadowRoot, path: string) => {
+    let index = 0;
+    for (const node of root.childNodes) {
+      if (node instanceof Text) {
+        if (!node.data.trim() || root instanceof HTMLStyleElement || root instanceof HTMLScriptElement) continue;
+        const lines: string[] = [];
+        let top = Number.NaN;
+        for (let i = 0; i < node.data.length; i++) {
+          range.setStart(node, i);
+          range.setEnd(node, i + 1);
+          const box = range.getClientRects()[0];
+          if (!box?.width) continue;
+          if (!(Math.abs(box.top - top) <= 4)) { lines.push(''); top = box.top; }
+          lines[lines.length - 1] += node.data[i];
+        }
+        // The count's figure is two texts where it has a place to break.
+        if (!(root instanceof Element && root.matches('.coverage-available'))) out.push('TEXT ' + path + ' ' + lines.join('¦'));
+        continue;
+      }
+      if (!(node instanceof Element) || ['style', 'script', 'wbr', 'svg'].includes(node.localName)) continue;
+      const name = path + '/' + node.localName + (node.classList.length ? '.' + node.classList[0] : '') + index++;
+      const { left, top, width, height } = node.getBoundingClientRect();
+      if (!node.matches('.controls > mx-connected-button-group')) out.push(name + ' ' + [left, top + scrollY, width, height].map((value) => value.toFixed(2)).join(' '));
+      if (node.shadowRoot) walk(node.shadowRoot, name + '#');
+      walk(node, name);
+    }
+  };
+  walk(document.body, '');
+  return out;
+};
+
+let count = 0;
+for (const path of paths) {
+  const pages = await Promise.all(servers.map(async ({ url }) => {
+    const page = await openPage(browser, { viewport: { width: widths[0]!, height: 800 }, reducedMotion: 'reduce' });
+    await page.goto(url + path);
+    await waitForFonts(page);
+    await page.addStyleTag({ content: '.component-section{display:block !important}*,::before,::after{animation:none !important;transition:none !important}' });
+    await page.waitForTimeout(400);
+    return page;
+  }));
+  const result: string[] = [];
+  for (const width of widths) {
+    const [before, after] = await Promise.all(pages.map(async (page) => {
+      await page.setViewportSize({ width, height: 800 });
+      await page.waitForTimeout(300);
+      return await page.evaluate(read);
+    }));
+    const differ = before!.flatMap((line, i) => (line === after![i] ? [] : [[line, after![i] ?? 'nothing'] as const]));
+    result.push(width + ':' + (before!.length !== after!.length ? ' OTHER COUNT ' + before!.length + ' ' + after!.length : '') + (differ.length ? differ.length + ' of ' + before!.length + ' differ' : 'same'));
+    for (const [line, other] of differ.slice(0, Number(process.env['CAP'] ?? 8))) {
+      const at = line.lastIndexOf('/');
+      result.push('\n     ' + line.slice(Math.max(0, line.startsWith('TEXT') ? 0 : line.slice(0, at).lastIndexOf('/', at - 1)), 400) + '\n  -> ' + (line.startsWith('TEXT') ? other.slice(-200) : other.split(' ').slice(1).join(' ')));
+    }
+    if (differ.length) result.push('\n    ');
+  }
+  console.log(ENGINE, '/' + path, result.join(' '));
+  count++;
+  await Promise.all(pages.map((page) => page.context().close()));
+}
+console.log(ENGINE, count, 'pages read');
+await browser.close();
+await Promise.all(servers.map((server) => server.close()));

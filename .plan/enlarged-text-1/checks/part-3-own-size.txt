@@ -1,0 +1,13 @@
+Home with the text at its own size, 2027-01-02 (probes/part-3-compare-builds.ts.txt): the build of 8d637b7e9 against a build of the same commit with packages/site/src of main at 3d36aef06.
+Each kind of box that differs by more than 0.2px, with the largest difference of its place or size, in px. No line of text differs at any width, in any engine.
+The cell "tr/td" paints nothing: it is the one of the link Source, which is now as wide as the link. The link doesn't move.
+
+Width         Chromium, Firefox and WebKit
+320 to 600px  only tr/td
+840px         none
+1200px        size chart: columns and bars 3.23, values and names at most 1.63
+1224px        size chart: columns and bars at most 1.67, values and names at most 0.85
+1250px        none
+1440px        none
+
+The widths read: 320, 360, 412, 599, 600, 840, 1200, 1224, 1250 and 1440px.

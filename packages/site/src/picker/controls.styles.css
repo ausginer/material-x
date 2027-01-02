@@ -11,7 +11,21 @@
 
 .seeds {
   display: flex;
+  flex-wrap: wrap;
   gap: 8px;
+}
+
+/*
+ * The variants stay on one line and scroll in their own area where they are
+ * wider. The padding keeps their focus indicators and press targets inside the
+ * area, which clips them, and the margin gives its space back.
+ */
+.controls mx-connected-button-group {
+  max-inline-size: calc(100% + 16px);
+  margin: -8px;
+  padding: 8px;
+  overflow-x: auto;
+  box-sizing: border-box;
 }
 
 /*
@@ -39,6 +53,7 @@
   color: var(--md-sys-color-on-surface-variant);
   font-family: var(--site-code-font);
   font-size: var(--md-sys-typescale-body-medium-size);
+  overflow-wrap: break-word;
 }
 
 /* The second line of one text, so the grid's gap doesn't separate them. */

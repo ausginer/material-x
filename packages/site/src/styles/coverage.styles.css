@@ -45,6 +45,16 @@
   }
 }
 
+/*
+ * At 320px, a count and its label are less than 3px wider than the line, and
+ * they take that from the card's padding.
+ */
+@media (width < 360px) {
+  .coverage-counts > span {
+    margin-inline-end: -24px;
+  }
+}
+
 .coverage-legend,
 .glyphs {
   display: flex;
