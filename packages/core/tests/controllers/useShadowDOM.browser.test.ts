@@ -93,6 +93,15 @@ describe('useShadowDOM', () => {
       };
     }
 
+    /** A control of the page, outside every component. */
+    function appendPageButton(): HTMLButtonElement {
+      const button = document.createElement('button');
+      button.id = 'page';
+      document.body.append(button);
+
+      return button;
+    }
+
     it('should focus the element at the focused place in the new tree', async () => {
       const { element, define } = prepare(
         '<span></span><div><a href="#a">a</a><a href="#b" id="old">b</a></div>',
@@ -134,6 +143,21 @@ describe('useShadowDOM', () => {
       expect(element.shadowRoot!.activeElement).toBeNull();
     });
 
+    it('should leave the focus on a control of the page that got it after the definition, in one task', async () => {
+      const { define } = prepare(
+        '<a href="#a" id="old">a</a>',
+        '#old',
+        '<a href="#a" id="new">a</a>',
+      );
+      const button = appendPageButton();
+
+      define();
+      button.focus();
+      await nextFrame();
+
+      expect(document.activeElement).toBe(button);
+    });
+
     describe('with components inside', () => {
       const CONTROLS =
         '<a href="#a" id="first">a</a><a href="#b" id="second">b</a>';
@@ -143,9 +167,10 @@ describe('useShadowDOM', () => {
        * another. The innermost has two controls. Each other one has two
        * elements of the next name, and the second one leads to the focus,
        * which is on the innermost one's second control. `definitions` has the
-       * innermost element's first.
+       * innermost element's first. An element that doesn't delegate the focus
+       * can have it itself.
        */
-      function prepareNested(depth: number) {
+      function prepareNested(depth: number, delegatesFocus = true) {
         let tree = CONTROLS;
         let html = CONTROLS;
         const definitions: Array<() => void> = [];
@@ -159,13 +184,13 @@ describe('useShadowDOM', () => {
               class extends ControlledElement {
                 constructor() {
                   super();
-                  useShadowDOM(this, [template], [], { delegatesFocus: true });
+                  useShadowDOM(this, [template], [], { delegatesFocus });
                 }
               },
             );
           });
-          const prerendered = `<${name}><template shadowrootmode="open" shadowrootdelegatesfocus>${html}</template></${name}>`;
-          tree = `<p></p><div><${name} id="first"></${name}><${name} id="second"></${name}></div>`;
+          const prerendered = `<${name} tabindex="0"><template shadowrootmode="open"${delegatesFocus ? ' shadowrootdelegatesfocus' : ''}>${html}</template></${name}>`;
+          tree = `<p></p><div><${name} tabindex="0" id="first"></${name}><${name} tabindex="0" id="second"></${name}></div>`;
           html = `<p></p><div>${prerendered.replace('>', ' id="first">')}${prerendered.replace('>', ' id="second">')}</div>`;
 
           if (level === depth - 1) {
@@ -175,15 +200,20 @@ describe('useShadowDOM', () => {
           }
         }
 
-        let root = document.querySelector('#outer')!.shadowRoot!;
-
-        for (let level = 1; level < depth; level++) {
-          root = root.querySelector('#second')!.shadowRoot!;
-        }
-
-        root.querySelector<HTMLElement>('a#second')!.focus();
+        focusNested([...Array<string>(depth).fill('second')]);
 
         return definitions;
+      }
+
+      /** Focuses the element at `ids`, one in each root from the outer one's. */
+      function focusNested(ids: readonly string[]): void {
+        let element = document.querySelector<HTMLElement>('#outer')!;
+
+        for (const id of ids) {
+          element = element.shadowRoot!.querySelector<HTMLElement>(`#${id}`)!;
+        }
+
+        element.focus();
       }
 
       /** The ids of the focused elements, from the document down. */
@@ -279,9 +309,7 @@ describe('useShadowDOM', () => {
 
       it('should leave the focus on a control of the page that got it before the outer element is defined', async () => {
         const [defineInner, defineOuter] = prepareNested(2);
-        const button = document.createElement('button');
-        button.id = 'page';
-        document.body.append(button);
+        const button = appendPageButton();
 
         defineInner!();
         await nextFrame();
@@ -290,6 +318,70 @@ describe('useShadowDOM', () => {
         await nextFrame();
 
         expect(focusedPath()).toEqual(['page']);
+      });
+
+      it('should focus nothing when the control lost the focus before the outer element is defined', async () => {
+        const [defineInner, defineOuter] = prepareNested(2);
+
+        defineInner!();
+        await nextFrame();
+        (document.activeElement as HTMLElement).blur();
+        defineOuter!();
+        await nextFrame();
+
+        expect(document.activeElement).toBe(document.body);
+      });
+
+      it('should leave the focus on a control of the page that got it between the definitions, in one task', async () => {
+        const [defineInner, defineOuter] = prepareNested(2);
+        const button = appendPageButton();
+
+        defineInner!();
+        button.focus();
+        defineOuter!();
+        await nextFrame();
+
+        expect(focusedPath()).toEqual(['page']);
+      });
+
+      it('should leave the focus on a control of the page that got it after the definitions, in one task', async () => {
+        const definitions = prepareNested(2);
+        const button = appendPageButton();
+
+        for (const define of definitions) {
+          define();
+        }
+
+        button.focus();
+        await nextFrame();
+
+        expect(focusedPath()).toEqual(['page']);
+      });
+
+      it('should focus the other control when the page focused it between the definitions, in one task', async () => {
+        const [defineInner, defineOuter] = prepareNested(2);
+
+        defineInner!();
+        focusNested(['second', 'first']);
+        defineOuter!();
+        await nextFrame();
+
+        expect(focusedPath()).toEqual(['outer', 'second', 'first']);
+      });
+
+      it('should focus the component around the upgraded one when the page focused it between the definitions, in one task', async () => {
+        const [defineInner, defineMiddle, defineOuter] = prepareNested(
+          3,
+          false,
+        );
+
+        defineInner!();
+        focusNested(['second']);
+        defineOuter!();
+        defineMiddle!();
+        await nextFrame();
+
+        expect(focusedPath()).toEqual(['outer', 'second']);
       });
     });
   });

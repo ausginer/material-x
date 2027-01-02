@@ -22,15 +22,21 @@ let pending: PendingFocus | undefined;
  *
  * On a prerendered page, the HTML has already given the host a root, and the
  * new tree replaces that root's content. The control that had the focus there,
- * or in the root of a component inside, has it again in the new tree, when the
- * new tree has the same elements in the same places.
+ * or in the root of a component inside, has it again in the new tree, on three
+ * conditions. Nothing gets the focus when one of the first two isn't met:
  *
- * @remarks It accepts only `CSSStyleSheet` instances; packages that import
- * styles in a different shape should normalize them outside `@ydinjs/core`.
+ * - The new tree has the same elements in the same places, once the
+ *   constructors have run.
+ * - The components inside are defined before the host or in the same task, as
+ *   they are when the host's module imports theirs.
+ * - The page's script hasn't moved the focus in the meantime. An element that
+ *   the script focused keeps the focus.
  *
  * @param host - Host element that should receive a shadow root.
  * @param templates - Templates whose contents should be cloned into the root.
- * @param styles - Stylesheets to adopt into the shadow root.
+ * @param styles - Stylesheets to adopt into the shadow root, as
+ * `CSSStyleSheet` instances only. A package whose styles have another form
+ * converts them first.
  * @param init - Additional shadow root init options.
  */
 export function useShadowDOM(
@@ -64,6 +70,13 @@ export function useShadowDOM(
       }
 
       pending = undefined;
+
+      // The upgrade left the document with nothing focused, so the page's
+      // script has focused the element that has the focus now.
+      if (document.activeElement !== document.body) {
+        return;
+      }
+
       let target: Element | ShadowRoot | null | undefined = root;
 
       for (const index of place) {
@@ -87,7 +100,9 @@ export function useShadowDOM(
  * the indices from the root down, through the roots of the components inside.
  */
 function placeOf(root: ShadowRoot): readonly number[] | undefined {
-  const isPending = pending?.host.getRootNode() === root;
+  // A focused element comes before the pending focus, here and in the roots
+  // inside, because the page's script has focused it since.
+  const isPending = !root.activeElement && pending?.host.getRootNode() === root;
   const focused = isPending ? pending!.host : root.activeElement;
 
   if (!focused) {
@@ -96,7 +111,7 @@ function placeOf(root: ShadowRoot): readonly number[] | undefined {
 
   const inner = isPending
     ? pending!.place
-    : focused.shadowRoot && placeOf(focused.shadowRoot);
+    : focused.shadowRoot?.activeElement && placeOf(focused.shadowRoot);
   const place = inner ? [INTO_ROOT, ...inner] : [];
 
   // Goes up from the focused element. A child of the root has no parent
