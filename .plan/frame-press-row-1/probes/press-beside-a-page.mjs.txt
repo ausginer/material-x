@@ -1,0 +1,53 @@
+
+import { createRequire } from 'node:module';
+const require = createRequire(process.argv[2] + '/package.json');
+const { webkit } = require('playwright');
+const mode = process.argv[3], N = Number(process.argv[4]);
+const browser = await webkit.launch();
+const context = await browser.newContext({ deviceScaleFactor: 1, viewport: { width: 1280, height: 720 } });
+const A = await context.newPage();
+await A.setContent('<!doctype html><style>body{margin:0}</style><iframe id=t style="border:0;width:1000px;height:600px" srcdoc="<!doctype html><style>body{margin:0}</style><button id=o>Open</button>"></iframe>');
+await A.waitForTimeout(300);
+let stop = false, others = 0;
+const other = (async () => {
+  if (mode === 'alone') return;
+  let B = await context.newPage();
+  while (!stop) {
+    if (mode === 'click') { await B.setContent('<iframe srcdoc="<input>"></iframe><input id=i>'); await B.mouse.click(30, 30); await B.click('#i'); }
+    if (mode === 'open') { await B.close(); B = await context.newPage(); await B.setContent('<input autofocus>'); await B.mouse.click(20, 20); }
+    if (mode === 'front') { await B.bringToFront(); await B.mouse.click(20, 20); }
+    if (mode === 'busy') { await B.setContent('<div id=b></div>'); await B.evaluate(async () => { const b = document.querySelector('#b'); for (let k = 0; k < 40; k += 1) { b.innerHTML = Array.from({ length: 1500 }, (_, i) => '<p style="width:' + ((i * k) % 300) + 'px">x</p>').join(''); b.offsetHeight; b.animate([{ opacity: 0 }, { opacity: 1 }], 200); await new Promise(requestAnimationFrame); } }); }
+    others += 1;
+  }
+})();
+const bad = []; let good = 0, goodLog;
+for (let i = 0; i < N; i += 1) {
+  const at = await A.evaluate(async () => {
+    const w = document.querySelector('#t').contentWindow, d = w.document;
+    d.querySelectorAll('iframe').forEach((f) => f.remove());
+    d.querySelector('#o').focus();
+    const f = d.createElement('iframe');
+    f.style.cssText = 'display:block;border:0;width:200px;height:60px;margin:40px';
+    f.srcdoc = '<!doctype html><style>* { margin: 0; box-sizing: border-box; } input { inline-size: 200px; block-size: 60px; }</style><input value="abcdef">';
+    const l = new Promise((r) => f.addEventListener('load', r));
+    d.body.append(f); await l;
+    await new Promise((r) => w.requestAnimationFrame(r));
+    const inner = f.contentDocument, field = inner.querySelector('input');
+    const log = window.log = []; const t0 = performance.now();
+    window.state = () => [d.activeElement === f, field.matches(':focus'), inner.activeElement === field, inner.hasFocus(), d.hasFocus()].map(Number).join('');
+    const note = window.note = (n) => log.push(n + '@' + (performance.now() - t0).toFixed(0));
+    for (const t of ['pointermove','mousedown','pointerup','focusin','focusout']) inner.addEventListener(t, (e) => note(t + ':' + e.target.localName), true);
+    for (const t of ['focus','blur']) { f.contentWindow.addEventListener(t, (e) => { if (e.target === f.contentWindow) note('inw ' + t); }); w.addEventListener(t, (e) => { if (e.target === w) note('topw ' + t); }); }
+    const b = f.getBoundingClientRect(); return [b.left + 100, b.top + 30];
+  });
+  await A.mouse.move(...at); await A.mouse.down(); await A.mouse.up();
+  const r = await A.evaluate(async () => {
+    await new Promise((r) => requestAnimationFrame(r)); note('frame ' + state()); const s = state();
+    if (!s.startsWith('11')) { for (let i = 0; i < 30; i += 1) await new Promise((r) => requestAnimationFrame(r)); note('later ' + state()); }
+    return [s, log];
+  });
+  if (r[0].startsWith('11')) { good += 1; goodLog = r[1]; } else bad.push([i, ...r]);
+}
+stop = true; await other;
+console.log(mode, 'n=' + N, 'bad=' + bad.length, 'others=' + others, '\n GOOD', goodLog.join(' '), ...bad.slice(0, 4).map((b) => '\n BAD ' + JSON.stringify(b)));
+await browser.close();
