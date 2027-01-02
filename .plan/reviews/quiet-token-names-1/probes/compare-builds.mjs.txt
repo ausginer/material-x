@@ -1,0 +1,11 @@
+// node compare-builds.mjs <the base's build> <the head's build>
+import {readdirSync,readFileSync,existsSync} from 'node:fs';
+const [,,B,H]=process.argv; const diff=[];let same=0,spans=0,pages=0,only=[];
+const files=readdirSync(H,{recursive:true}).filter(f=>/\.(html|txt|css|js|xml|json|svg)$/.test(f)&&!f.startsWith('pagefind'));
+for(const f of files){ if(!existsSync(B+'/'+f)){only.push(f);continue;}
+ const h=readFileSync(H+'/'+f,'utf8'), b=readFileSync(B+'/'+f,'utf8');
+ if(h===b){same++;continue;}
+ let n=0; const s=f.startsWith('material-x/components/')?h.replace(/<span class="token-set-part">((?:(?!<\/span>).)*)<\/span>/gs,(_,x)=>{n++;return x}):h;
+ if(s===b){pages++;spans+=n;} else {let i=0;while(s[i]===b[i])i++;diff.push([f,n,s.slice(i-60,i+80),b.slice(i-60,i+80)]);}
+}
+console.log(JSON.stringify({files:files.length,same,pagesEqualWithoutSpan:pages,spans,only:only.slice(0,10),different:diff.length,diff:diff.slice(0,4)},null,1));

@@ -1,0 +1,8 @@
+node .plan/site-own-elements-1/probes/html.ts <before> <after>
+before: main at e12dc14bc, with the project page of this branch. after: d7fe9756a.
+242 pages
+123 pages, Home too: <div class="seeds" role="radiogroup" aria-label="Seed color">  ->  <site-seeds role="radiogroup" aria-label="Seed color">
+123 pages, Home too: </div>  ->  </site-seeds>
+122 pages, Home too: the hash of <script type="module" src="/_astro/Page.astro_astro_type_script_index_0_lang.#.js">
+1 pages, Home too: the hash of <link rel="stylesheet" href="/_astro/index.#.css">
+1 pages, Home too: the hash of <script type="module" src="/_astro/index.astro_astro_type_script_index_0_lang.#.js">

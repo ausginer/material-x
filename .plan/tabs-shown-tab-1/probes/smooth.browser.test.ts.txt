@@ -1,0 +1,78 @@
+/* Reads a bar that the page makes scroll smoothly (#1328). Each test passes, and its `meta.read` has the case and the reading. */
+import { it } from 'vitest';
+import { nextFrame, nextPaint } from '../browser.ts';
+import { barOf, createTab, createTabs, cutOf, indicatorDrawn, select } from './tabs.fixtures.ts';
+
+const wait = async (time: number) => { await new Promise((resolve) => { setTimeout(resolve, time); }); };
+const settled = async (bar: HTMLElement) => {
+  let same = 0;
+  for (let last = NaN, frame = 0; same < 20 && frame < 400; frame++) {
+    await nextFrame();
+    same = bar.scrollLeft === last ? same + 1 : 0;
+    last = bar.scrollLeft;
+  }
+};
+
+for (const dir of ['ltr', 'rtl'] as const) {
+  const create = async () => {
+    const style = document.createElement('style');
+    style.textContent = '::part(bar) { scroll-behavior: smooth; }';
+    document.body.append(style);
+    const { tabs, items } = await createTabs({
+      labels: Array.from({ length: 20 }, (_, index) => 'Tab ' + index), layout: 'scrollable', width: 400, selected: 0, dir,
+    });
+    await indicatorDrawn(items[0]!);
+    await nextPaint();
+    return { tabs, bar: barOf(tabs), items };
+  };
+  const read = (name: string, run: () => Promise<unknown>) => it(dir + ' ' + name, async ({ task }) => {
+    const value = await run();
+    document.body.replaceChildren();
+    (task.meta as { read?: string }).read = dir + ' ' + name + ' | ' + JSON.stringify(value);
+  }, 60_000);
+
+  read('a new first tab in a scrolled bar', async () => {
+    const { tabs, bar, items } = await create();
+    bar.scrollTo({ left: dir === 'ltr' ? 200 : -200, behavior: 'instant' });
+    await nextPaint();
+    const added = createTab('tabs', 'Added');
+    items[0]!.before(added);
+    select([added, ...items], added);
+    const atOnce = bar.scrollLeft;
+    await settled(bar);
+    return { atOnce, end: bar.scrollLeft, cut: cutOf(tabs, added) };
+  });
+
+  // A scroll that has just begun: how often tab `next` ends out of view.
+  for (const time of [20, 40, 60, 80]) {
+    for (const next of [0, 4]) {
+      read('tab 15, and tab ' + next + ' after ' + time + 'ms, 8 times', async () => {
+        const wrong: unknown[] = [];
+        for (let run = 0; run < 8; run++) {
+          const { tabs, bar, items } = await create();
+          select(items, items[15]!);
+          await wait(time);
+          const during = bar.scrollLeft;
+          select(items, items[next]!);
+          await settled(bar);
+          const cut = cutOf(tabs, items[next]!);
+          if (cut[0] + cut[1] > 0) wrong.push({ during, end: bar.scrollLeft, cut });
+          document.body.replaceChildren();
+        }
+        return wrong;
+      });
+    }
+  }
+
+  for (const next of [0, 4, 12, 19]) {
+    read('tab 15, and tab ' + next + ' during its scroll', async () => {
+      const { tabs, bar, items } = await create();
+      select(items, items[15]!);
+      await wait(120);
+      const during = Math.round(bar.scrollLeft);
+      select(items, items[next]!);
+      await settled(bar);
+      return { during, end: Math.round(bar.scrollLeft), cut: cutOf(tabs, items[next]!) };
+    });
+  }
+}

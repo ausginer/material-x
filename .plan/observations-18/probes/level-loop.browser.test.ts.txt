@@ -1,0 +1,35 @@
+// What the rows on a page's --md-fab-level in navigation-rail.spec.browser.test.ts
+// read, 60 times in one test, and the level once its transition has ended. Copy
+// it to `packages/material-x/tests/navigation/` without `.txt`. The rows fail on
+// purpose, because their failure prints the reading.
+import { expect, it } from 'vitest';
+import { nextFrame } from '../browser.ts';
+import { createRail } from './navigation.fixtures.ts';
+
+const RUNS = 60;
+
+it.each(['mx-fab', 'mx-link-fab'] as const)('%s', { timeout: 120_000 }, async (fabTag) => {
+  const rows: unknown[] = [];
+  for (let run = 0; run < RUNS; run += 1) {
+    const { rail, fab } = await createRail({ fab: true, fabTag });
+    const box = fab!.shadowRoot!.querySelector('.host')!;
+    const level = () => getComputedStyle(box).getPropertyValue('--_level');
+    const read = () => {
+      const shadow = getComputedStyle(box).boxShadow;
+      const moves = box.getAnimations().filter((a) => a instanceof CSSTransition && a.transitionProperty === '--_level');
+      return { at: document.timeline.currentTime, now: performance.now(), level: level(), lengths: [...shadow.matchAll(/(\S+)px/gu)].map(([, l]) => l).join(' '), moves: moves.map((a) => [a.currentTime, a.startTime, a.pending, a.playState, a.effect!.getComputedTiming().duration].join('/')) };
+    };
+    const before = read();
+    fab!.style.setProperty('--md-fab-level', '3');
+    const reads = [];
+    for (let frame = 0; frame < 4; frame += 1) {
+      await nextFrame();
+      reads.push(read());
+    }
+    await Promise.all(box.getAnimations().map((a) => a.finished));
+    const end = read();
+    rows.push({ before, reads, end });
+    rail.remove();
+  }
+  expect('READING ' + JSON.stringify({ fabTag, rows }) + ' END').toBe('');
+});

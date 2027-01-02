@@ -1,6 +1,7 @@
 import { Bool, setAttribute } from '@ydinjs/core/attribute.js';
 import { useARIA } from '@ydinjs/core/controllers/useARIA.js';
 import { useAttributes, via } from '@ydinjs/core/controllers/useAttributes.js';
+import { useConnected } from '@ydinjs/core/controllers/useConnected.js';
 import { internals, type ControlledElement } from '@ydinjs/core/element.js';
 import { toggleState } from '@ydinjs/core/utils/DOM.js';
 import { useRipple } from '../core/animations/ripple/ripple.ts';
@@ -59,12 +60,26 @@ export function useTabBehavior(
   onPanel?: ChildValueHandlers<TabValues>['panel'],
 ): void {
   const innards = internals(host);
+  // An upgrade runs the attributes' callbacks before the first connection, also
+  // for a tab that the page adds selected, which isn't one that it selects.
+  let hasConnected = false;
 
   useARIA(host, target, withoutReferences);
   useARIAReferences(host, [target], [target]);
   useFocusForwarding(host, target);
   useRipple(host, ripple, target);
   useHasSlottedPolyfill(host, slots);
+
+  // A motion starts at an offset from the tab's place, which another slot
+  // changes, also one of the same container. Only a selected tab shows one, and
+  // the read computes the style, so no other tab pays for it.
+  const endMotion = () => {
+    if (host.selected) {
+      for (const animation of indicator.getAnimations()) {
+        animation.cancel();
+      }
+    }
+  };
 
   const notify = useChildContext(
     host,
@@ -121,10 +136,25 @@ export function useTabBehavior(
         indicator.getBoundingClientRect();
       },
     },
+    // A slot that passes the tab on can take it to another container, and the
+    // tab hears of nothing else then.
+    endMotion,
   );
+
+  useConnected(host, () => {
+    hasConnected = true;
+  });
 
   useAttributes(host, {
     selected: via(Bool, (_, selected) => {
+      // The page can have moved the tab, or a slot that passes it on, to another
+      // container in this task, before the `slotchange`. That container holds the
+      // tab from here on. The state doesn't say yet that the tab is selected, so
+      // the container takes the report below for a new selection.
+      if (selected && hasConnected) {
+        host.dispatchEvent(new Event(CHILD_CONNECTED));
+      }
+
       toggleState(innards, 'selected', selected);
       writeSelected(selected);
       notify();
@@ -137,18 +167,7 @@ export function useTabBehavior(
         return;
       }
 
-      // A motion starts at an offset from the tab's place, which another slot
-      // changes, also one of the same container. Only a selected tab shows one,
-      // and the read computes the style, so no other tab pays for it.
-      if (host.selected) {
-        for (const animation of indicator.getAnimations()) {
-          animation.cancel();
-        }
-      }
-
-      // The container that has the tab now holds it before the page's next
-      // change of it, such as its selection. The `slotchange` comes later.
-      host.dispatchEvent(new Event(CHILD_CONNECTED));
+      endMotion();
     },
   });
 }

@@ -73,7 +73,9 @@ export function useBarScroll(
       shift = right;
     }
 
-    bar.scrollBy({ left: shift, behavior });
+    // Not `scrollBy`: after a new first tab has joined, WebKit does nothing for
+    // one that ends exactly at the bar's start (#1328).
+    bar.scrollTo({ left: bar.scrollLeft + shift, behavior });
   };
 
   // Its callback runs after a frame's layout and before the frame is drawn. A

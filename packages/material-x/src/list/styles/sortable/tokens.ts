@@ -27,6 +27,17 @@ const SPECIAL_TOKENS = {
 const LIFTED_ITEM =
   ':host(:not(:state(command))) ::slotted(:state(drag):not(:state(disabled)))';
 
+/**
+ * The lifted item's state layer. Drag captures the pointer, so the item isn't
+ * hovered, and its press wave ends while the press is held. The item therefore
+ * draws its hover layer, for as long as it is lifted. The wave isn't drawn, or
+ * the two would add up.
+ */
+const LIFTED_TOKENS = {
+  'drag-layer.opacity': `${SET_NAME}.list-item.state-layer.opacity`,
+  'press-layer.opacity': '0',
+};
+
 function groupReorderTokens(name: string): GroupResult {
   const tokenName = name.slice('list-item.'.length);
 
@@ -60,6 +71,7 @@ export const reorderTokens: ReadonlySignal<TokenPackage> = computed(() =>
     .group(groupReorderTokens)
     .select(allowedTokensSelector)
     .append('default', SPECIAL_TOKENS)
+    .append(LIFTED, LIFTED_TOKENS)
     .renderDeclarations((path, declarations) => ({
       path,
       declarations,
