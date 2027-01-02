@@ -30,7 +30,7 @@ function stats(a, b, box) {
   }
   return res;
 }
-let any = 0; 
+let any = 0;
 async function shot(name) { await page.screenshot({ path: './zzshots/' + E + '-' + name + '.png' }).catch((e) => say('shot', String(e))); }
 
 /** Tab in and out with real keys */
@@ -40,12 +40,12 @@ async function inOut(name, target) {
   const on = await win(); await shot(name.replaceAll(/\W+/g, '-'));
   await userEvent.keyboard(TAB); const next = deepActiveElement(); await nextFrame();
   const off = await win(); const box = target.getBoundingClientRect();
-  
+
   let back = null; target.blur(); await nextFrame(); const clean = await win(); const first = stats(on, clean, box); let gone = 0; for (let i = 0; i < on.data.length; i += 4) { const d = (a, b) => Math.abs(a.data[i]-b.data[i])+Math.abs(a.data[i+1]-b.data[i+1])+Math.abs(a.data[i+2]-b.data[i+2]) > 12; if (d(on, clean) && !d(on, off)) gone++; } target.focus(); await userEvent.keyboard(TAB); await nextFrame();
   await userEvent.keyboard(SHIFT_TAB);
   if (deepActiveElement() === target) { await nextFrame(); const again = await win(); let d = 0; for (let i = 0; i < on.data.length; i += 4) if (Math.abs(on.data[i]-again.data[i])+Math.abs(on.data[i+1]-again.data[i+1])+Math.abs(on.data[i+2]-again.data[i+2]) > 12) d++; back = d; }
   say('KEYS', name, 'next=' + (next?.className || next?.localName), first, 'stillRingAfterTab=' + gone, 'backDiff=' + back);
-  (target).blur(); await nextFrame(); const blurred = await win(); 
+  (target).blur(); await nextFrame(); const blurred = await win();
   let left = 0; for (let i = 0; i < off.data.length; i += 4) if (Math.abs(off.data[i]-blurred.data[i])+Math.abs(off.data[i+1]-blurred.data[i+1])+Math.abs(off.data[i+2]-blurred.data[i+2]) > 12) left++;
   say('  offVsBlur', left);
 }
