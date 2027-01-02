@@ -1,0 +1,6 @@
+// For #1420. Run it with node and the number of groups of eight bars, which was 12.
+import {serve,open,table} from './h.mjs'; const s=await serve(); const {b,p}=await open('chromium',s.url);
+const C={main:{},ends:{reveal:'ends'},raf:{reveal:'raf'},raf2:{reveal:'raf2'},stopRaf:{reveal:'stopRaf'},twice:{reveal:'layoutFirst'},
+ noMove:{nomove:1},noIndicator:{css:'.indicator{display:none!important}'},noTransitions:{css:'*{transition:none!important}'},noAnchor:{barcss:'overflow-anchor:none'},
+ 'scroll alone':{mode:'scroll'},'scroll+color':{mode:'scroll',also:'color'},'scroll+visibility':{mode:'scroll',also:'vis'},'scroll+motion':{mode:'scroll',also:'motion'}};
+console.log(await table(p,C,+process.argv[2])); await b.close(); await s.close(); process.exit(0);

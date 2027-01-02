@@ -1,0 +1,156 @@
+# A smoothly scrolling tab bar in right-to-left text that stops away from its start, in Chromium (#1420): which change of the selection it takes.
+# By the architect on 2027-01-02, at cd32dbf15 (material-x/tabs-smooth-bar-1), which has #1417's moves to both ends. Playwright's Chromium 158.0.8127.18, headless, Linux, 12 cores.
+# The probes: probes/rtl-harness.mjs.txt as h.mjs, and rtl-1 to rtl-4. Each run has the load at its start.
+# Each line: bars that rest more than 1px from the start (run 4: that cut off more than 1px of the tab selected last), of the bars read, those that
+# had moved by 1 to 30px at the second selection (run 4 doesn't read it, and prints the number of bars), and the largest distance in px.
+# 20 tabs, a bar 400px wide, eight bars at a time. Unless the line says otherwise: mx-tabs, rtl, the last tab and then the first.
+#
+# The bar's call, in place of its smooth scrollTo: "ends" moves to both ends and back, instantly, and then scrolls smoothly. "raf" and "raf2" scroll one and two frames later.
+# "stopRaf" scrolls instantly to the present place and smoothly one frame later. "twice" calls the smooth scroll two times, with a read of the layout between. "jump" scrolls instantly.
+# The selection: "noMove" has no motion of the indicator, "noIndicator" no indicator, "noTransitions" no transition in a tab, "noAnchor" no scroll anchoring.
+# "scroll" selects nothing: a script scrolls the same bar to the same places, and "+color" and the like change that one thing of the two tabs with it. Its "motion" has no overshoot.
+# "ENDED", "old ended" and "old motion ended": the page cancels the motion of each indicator whose tab it has just deselected, in the same task.
+# "noIndicator" says nothing: a tab without its indicator doesn't scroll the bar, which its 0 within 30px shows. Where main's call fails in none, as in run 1, neither do the lines beside it.
+
+=== 1. rtl-1. The second selection from a timer, 20ms after the first or once the bar has moved. main's call doesn't fail at this moment here.
+ 05:46:30 up 1 day,  7:15,  0 users,  load average: 32.58, 32.73, 33.42
+main                      0/96 (within 30px 96) worst 0
+ends                      0/96 (within 30px 96) worst 0
+raf                       96/96 (within 30px 96) worst 102
+raf2                      96/96 (within 30px 96) worst 49
+stopRaf                   0/96 (within 30px 96) worst 0
+twice                     1/96 (within 30px 96) worst 73
+noMove                    0/96 (within 30px 96) worst 0
+noIndicator               0/96 (within 30px 0) worst 0
+noTransitions             0/96 (within 30px 96) worst 0
+noAnchor                  0/96 (within 30px 96) worst 0
+scroll alone              0/96 (within 30px 96) worst 0
+scroll+color              0/96 (within 30px 96) worst 0
+scroll+visibility         0/96 (within 30px 96) worst 0
+scroll+motion             0/96 (within 30px 96) worst 0
+
+real	2m51.841s
+user	0m5.061s
+sys	0m0.937s
+
+=== 2. rtl-2. The first lines are the bar's scrollLeft in each frame after the second selection. "frames N +M" is the second selection M ms after the Nth frame that follows the first, and -1 in that frame itself.
+ 05:49:42 up 1 day,  7:18,  0 users,  load average: 15.49, 24.45, 30.04
+tabs raf rtl at -2 end -73 -10 -10 -4 -1 0 -73 -73 -73 -73 -73 -73 -73 -73 -73 -73 -73 -73 -73 -73 -73 -73 -73 -73 -73 -73 -73 -73 -73 -73 -73 -73 -73 -73 -73 -73 -73 -73 -73 -73 -73 -73 -73 -73 -73 -73 -73 -73 -73 -73 -73 -73 -73 -73 -73 -73 -73 -73 -73 -73 -73
+tabs raf rtl at -2 end -73 -10 -10 -4 -1 0 -73 -73 -73 -73 -73 -73 -73 -73 -73 -73 -73 -73 -73 -73 -73 -73 -73 -73 -73 -73 -73 -73 -73 -73 -73 -73 -73 -73 -73 -73 -73 -73 -73 -73 -73 -73 -73 -73 -73 -73 -73 -73 -73 -73 -73 -73 -73 -73 -73 -73 -73 -73 -73 -73 -73
+scroll alone raf rtl at -2 end 0 -10 -10 -4 -1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+scroll alone raf rtl at -2 end 0 -10 -10 -4 -1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+box raf rtl at -2 end 0 -10 -4 -1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+box raf rtl at -2 end 0 -10 -4 -1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+tabs raf ltr at 2 end 0 10 10 4 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+tabs raf ltr at 2 end 0 10 10 4 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+tabs raf rtl              48/48 (within 30px 48) worst 101
+tabs raf ltr              0/48 (within 30px 48) worst 0
+scroll alone raf rtl      0/48 (within 30px 48) worst 0
+scroll alone raf ltr      0/48 (within 30px 48) worst 0
+box raf rtl               0/48 (within 30px 48) worst 0
+box raf ltr               0/48 (within 30px 48) worst 0
+tabs raf noMove           0/48 (within 30px 48) worst 0
+tabs raf noIndicator      0/48 (within 30px 0) worst 0
+tabs raf noAnchor         48/48 (within 30px 48) worst 102
+main frames 2 +-1ms       0/48 (within 30px 48) worst 0
+main frames 2 +0ms        0/48 (within 30px 48) worst 0
+main frames 2 +4ms        0/48 (within 30px 48) worst 0
+main frames 2 +8ms        1/48 (within 30px 48) worst 102
+main frames 2 +12ms       3/48 (within 30px 48) worst 101
+main frames 3 +-1ms       24/48 (within 30px 48) worst 73
+main frames 3 +0ms        48/48 (within 30px 48) worst 102
+main frames 3 +4ms        48/48 (within 30px 48) worst 101
+main frames 3 +8ms        48/48 (within 30px 48) worst 101
+main frames 3 +12ms       48/48 (within 30px 48) worst 102
+
+real	2m7.534s
+user	0m5.573s
+sys	0m1.117s
+
+=== 3. rtl-3. The second selection 4ms after the third frame. The first lines are, in each frame after it, scrollLeft/scrollWidth/the left edge of the last tab's indicator/that of the first tab's, in px from the bar's left edge.
+ 05:52:16 up 1 day,  7:21,  0 users,  load average: 16.58, 21.00, 27.86
+rtl at -10 end -101   scrollLeft/scrollWidth/left of indicator 19/of 0
+    -10/1346/-583/-313 -10/1346/-792/-313 -4/1346/-938/-257 -1/1419/-1018/-121 -73/1448/-975/107 -101/1444/-943/278 -101/1423/-922/388 -101/1395/-894/462 -101/1369/-868/503 -101/1346/-845/518 -101/1346/-830/516 -101/1346/-822/505 -101/1346/-817/491 -101/1346/-816/477 -101/1346/-818/465 -101/1346/-821/457 -101/1346/-824/452 -101/1346/-827/450 -101/1346/-827/449 -101/1346/-827/450 -101/1346/-827/452 -101/1346/-827/454 -101/1346/-827/455 -101/1346/-827/455 -101/1346/-827/455 -101/1346/-827/455 -101/1346/-827/455 -101/1346/-827/455 -101/1346/-827/455 -101/1346/-827/455 -101/1346/-827/455 -101/1346/-827/455 -101/1346/-827/455 -101/1346/-827/455 -101/1346/-827/455 -101/1346/-827/455 -101/1346/-827/455 -101/1346/-827/455 -101/1346/-827/455 -101/1346/-827/455 -101/1346/-827/455 -101/1346/-827/455 -101/1346/-827/455 -101/1346/-827/455 -101/1346/-827/455
+ltr at 10 end 0   scrollLeft/scrollWidth/left of indicator 19/of 0
+    10/1346/950/385 10/1346/950/385 4/1346/1164/391 1/1346/1306/359 0/1419/1384/284 0/1448/1412/196 0/1444/1408/117 0/1423/1388/55 0/1395/1360/14 0/1369/1334/-9 0/1346/1311/-17 0/1346/1296/-16 0/1346/1288/-10 0/1346/1283/-2 0/1346/1282/6 0/1346/1284/13 0/1346/1287/17 0/1346/1290/20 0/1346/1293/21 0/1346/1293/21 0/1346/1293/21 0/1346/1293/20 0/1346/1293/19 0/1346/1293/18 0/1346/1293/18 0/1346/1293/18 0/1346/1293/18 0/1346/1293/18 0/1346/1293/18 0/1346/1293/18 0/1346/1293/18 0/1346/1293/18 0/1346/1293/18 0/1346/1293/18 0/1346/1293/18 0/1346/1293/18 0/1346/1293/18 0/1346/1293/18 0/1346/1293/18 0/1346/1293/18 0/1346/1293/18 0/1346/1293/18 0/1346/1293/18 0/1346/1293/18 0/1346/1293/18
+rtl endold at -26 end 0   scrollLeft/scrollWidth/left of indicator 19/of 0
+    -26/1346/-902/-296 -26/1346/-902/-296 -21/1346/-907/-301 -6/1346/-922/-255 0/1346/-928/35 0/1346/-928/177 0/1346/-928/287 0/1346/-928/361 0/1346/-928/402 0/1346/-928/417 0/1346/-928/415 0/1346/-928/404 0/1346/-928/390 0/1346/-928/376 0/1346/-928/364 0/1346/-928/356 0/1346/-928/351 0/1346/-928/349 0/1346/-928/348 0/1346/-928/349 0/1346/-928/351 0/1346/-928/353 0/1346/-928/354 0/1346/-928/354 0/1346/-928/354 0/1346/-928/354 0/1346/-928/354 0/1346/-928/354 0/1346/-928/354 0/1346/-928/354 0/1346/-928/354 0/1346/-928/354 0/1346/-928/354 0/1346/-928/354 0/1346/-928/354 0/1346/-928/354 0/1346/-928/354 0/1346/-928/354 0/1346/-928/354 0/1346/-928/354 0/1346/-928/354 0/1346/-928/354 0/1346/-928/354 0/1346/-928/354 0/1346/-928/354
+easing linear(0 0%, 0.0029 0.781%, 0.0111 1.563%, 0.0242 2.344%, 0.0417 3.125%, 0.063 3.906%, 0.0877 4.688%, 0.1154 5.469%, 0.1457 6.25%, 0.2123 7.813%, 0.2847 9.375%, 0.4369 12.5%, 0.5128 14.063%, 0.5864 15.625%, 0.6564 17.188%, 0.7221 18.75%, 0.7827 20.313%, 0.8378 21.875%, 0.8871 23.438%, 0.9305 25%, 0.9681 26.563%, 1.0001 28.125%, 1.0266 29.688%, 1.0482 31.25%, 1.065 32.813%, 1.0776 34.375%, 1.0864 35.938%, 1.0919 37.5%, 1.0945 39.063%, 1.0945 40.625%, 1.089 43.75%, 1.0781 46.875%, 1.0645 50%, 1.0361 56.25%, 1.0131 62.5%, 1.0049 65.625%, 0.9988 68.75%, 0.9922 75%, 0.9911 81.25%, 0.9929 87.5%, 1 100%) 0.348s
+main                      48/48 (within 30px 48) worst 101
+noMove                    0/48 (within 30px 48) worst 0
+old motion ended          0/48 (within 30px 48) worst 0
+easing linear             0/48 (within 30px 48) worst 0
+easing ease-in-out        0/48 (within 30px 48) worst 0
+easing overshoot          8/48 (within 30px 48) worst 56
+tab clips x               0/48 (within 30px 48) worst 0
+contain paint indicator parent0/48 (within 30px 48) worst 0
+ends                      48/48 (within 30px 48) worst 102
+raf                       48/48 (within 30px 48) worst 101
+stopRaf                   0/48 (within 30px 48) worst 0
+jump                      0/48 (within 30px 0) worst 0
+link-tabs                 48/48 (within 30px 48) worst 101
+link-tabs old ended       0/48 (within 30px 48) worst 0
+ltr                       0/48 (within 30px 48) worst 0
+main frames 4             48/48 (within 30px 48) worst 76
+old ended frames 4        0/48 (within 30px 48) worst 0
+main frames 5             0/48 (within 30px 0) worst 0
+old ended frames 5        0/48 (within 30px 0) worst 0
+main frames 6             0/48 (within 30px 0) worst 0
+old ended frames 6        0/48 (within 30px 0) worst 0
+main frames 8             0/48 (within 30px 0) worst 0
+old ended frames 8        0/48 (within 30px 0) worst 0
+main frames 10            0/48 (within 30px 0) worst 0
+old ended frames 10       0/48 (within 30px 0) worst 0
+main frames 14            0/48 (within 30px 0) worst 0
+old ended frames 14       0/48 (within 30px 0) worst 0
+
+real	3m7.181s
+user	0m5.357s
+sys	0m1.061s
+
+=== 4. rtl-4. Other tabs. "19 after 4 then 0" has the second selection after the fourth frame, and "rest" after the sixtieth.
+ 05:55:42 up 1 day,  7:24,  0 users,  load average: 21.03, 21.03, 26.50
+rtl 19 alone              0/40 (within 30px 40) worst 0
+rtl 19 alone ENDED        0/40 (within 30px 40) worst 0
+ltr 19 alone              0/40 (within 30px 40) worst 0
+rtl 19 then 1             0/40 (within 30px 40) worst 0
+rtl 19 then 1 ENDED       0/40 (within 30px 40) worst 0
+ltr 19 then 1             0/40 (within 30px 40) worst 0
+rtl 19 then 2             0/40 (within 30px 40) worst 0
+rtl 19 then 2 ENDED       0/40 (within 30px 40) worst 0
+ltr 19 then 2             0/40 (within 30px 40) worst 0
+rtl 19 then 10            0/40 (within 30px 40) worst 0
+rtl 19 then 10 ENDED      0/40 (within 30px 40) worst 0
+ltr 19 then 10            0/40 (within 30px 40) worst 0
+rtl 19 after 4 then 0     40/40 (within 30px 40) worst 76
+rtl 19 after 4 then 0 ENDED0/40 (within 30px 40) worst 0
+ltr 19 after 4 then 0     0/40 (within 30px 40) worst 0
+rtl 18 then 0             8/40 (within 30px 40) worst 24
+rtl 18 then 0 ENDED       0/40 (within 30px 40) worst 0
+ltr 18 then 0             0/40 (within 30px 40) worst 0
+rtl 17 then 0             0/40 (within 30px 40) worst 0
+rtl 17 then 0 ENDED       0/40 (within 30px 40) worst 0
+ltr 17 then 0             0/40 (within 30px 40) worst 0
+rtl 10 then 0             0/40 (within 30px 40) worst 0
+rtl 10 then 0 ENDED       0/40 (within 30px 40) worst 0
+ltr 10 then 0             0/40 (within 30px 40) worst 0
+rtl 10 then 19            0/40 (within 30px 40) worst 0
+rtl 10 then 19 ENDED      0/40 (within 30px 40) worst 0
+ltr 10 then 19            0/40 (within 30px 40) worst 0
+rtl 19 rest 0 then 19     0/40 (within 30px 40) worst 0
+rtl 19 rest 0 then 19 ENDED0/40 (within 30px 40) worst 0
+ltr 19 rest 0 then 19     0/40 (within 30px 40) worst 0
+rtl 19 rest then 0        0/40 (within 30px 40) worst 0
+rtl 19 rest then 0 ENDED  0/40 (within 30px 40) worst 0
+ltr 19 rest then 0        0/40 (within 30px 40) worst 0
+rtl 19 then 10 then 0     8/40 (within 30px 40) worst 76
+rtl 19 then 10 then 0 ENDED0/40 (within 30px 40) worst 0
+ltr 19 then 10 then 0     0/40 (within 30px 40) worst 0
+tabs timer                0/40 (within 30px 40) worst 0
+tabs timer ENDED          0/40 (within 30px 40) worst 0
+link-tabs timer           0/40 (within 30px 40) worst 0
+link-tabs timer ENDED     0/40 (within 30px 40) worst 0
+
+real	4m11.565s
+user	0m5.392s
+sys	0m1.062s
