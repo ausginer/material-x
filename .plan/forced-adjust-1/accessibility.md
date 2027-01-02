@@ -1,6 +1,6 @@
 # Input for a documentation pull request: what a page's colors do in a selected element
 
-**Written 2027-01-01 by the architect, for [#1401](https://github.com/ausginer/material-x/issues/1401).** This unit doesn't apply it, because a change to project documentation has a pull request of its own. It replaces the two items on a page's colors in [the earlier input](../forced-colors-1/accessibility-forced-colors.md), which never reached `accessibility.md`.
+**Written 2027-01-01 by the architect, for [#1401](https://github.com/ausginer/material-x/issues/1401).** This unit doesn't apply it, because a change to project documentation has a pull request of its own. It replaces the two items on a page's colors in [the earlier input](../forced-colors-1/accessibility-forced-colors.md), which never reached `accessibility.md`. **Amended 2027-01-02:** the item under _Missing requirements_ says `color: inherit`, by [`repo:RD-127`](../decisions/RD-127.md#the-amendment-of-2027-01-02).
 
 ## For `.agents/docs/accessibility.md`
 
@@ -15,7 +15,7 @@ After _Reduced motion (every element)_:
 >
 > ### Missing requirements
 >
-> - **A page that colors content of a selected element gives it system colors under `@media (forced-colors: active)`,** such as `HighlightText`, or `Canvas` when the element is disabled. Otherwise its contrast on the fill isn't guaranteed. `[Docs]`
+> - **A page that colors content of a selected element gives it `color: inherit` under `@media (forced-colors: active)`,** and `background: none` when it is text on a background of the page's. It then takes the color of its place, selected or not. Otherwise its contrast on the fill isn't guaranteed. A system color there needs a condition for the state, because forced colors keep it in an unselected element too. `[Docs]`
 > - Forced colors weren't read in Safari or with a contrast theme of Windows.
 
 ## For `CONTRIBUTING.md`, Part I, CSS

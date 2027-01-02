@@ -40,7 +40,7 @@ No baseline changes, because an element that is built selected is drawn as befor
 
 ## The text for page authors
 
-**On the component pages, with this unit:** under forced colors, a selected element keeps the colors that the page gives its content, and the page gives that content system colors under `@media (forced-colors: active)`, such as `HighlightText`, or `Canvas` when the element is disabled. It goes in _Accessibility_ on the pages of the switch button, the switch icon button, the select, the navigation bar, the navigation rail and the filter chip, each in the words of its element. `list.mdx` has no such section, so it gets one.
+**On the component pages, with this unit:** under forced colors, a selected element keeps the colors that the page gives its content, and the page gives that content `color: inherit` under `@media (forced-colors: active)`, and `background: none` when it is text on a background of the page's. [The rulings](#rulings-on-the-feature-proof-2027-01-02) have the exact sentences and say what this replaced. It goes in _Accessibility_ on the pages of the switch button, the switch icon button, the select, the navigation bar, the navigation rail and the filter chip, each in the words of its element. `list.mdx` has no such section, so it gets one.
 
 **In the project documents, later:** [accessibility.md](accessibility.md) is the input for a documentation pull request. It also has the rule for `CONTRIBUTING.md`.
 
@@ -51,3 +51,43 @@ No baseline changes, because an element that is built selected is drawn as befor
 ## Limits
 
 Chrome and Edge on Windows with a real contrast theme weren't read, and neither was WebKit. A report to Chromium is the owner's to decide, and the repair doesn't wait for it.
+
+## Rulings on the feature proof (2027-01-02)
+
+On the five findings of the [feature proof](../reviews/forced-adjust-1/feature-proof-claude.md) at `9642a2ce5`. All five are accepted, and none changes the repair.
+
+- **`reviewer-1`, `reviewer-2` and `reviewer-3` have one answer:** the page gives its colored content `color: inherit`, and no named system color. The content then takes the color of its place: `HighlightText` on the fill, `Canvas` when disabled, `CanvasText` in an avatar, and the forced color in an element that isn't selected. So the text needs no condition, no exception for the avatar and no name for the option's state. [`RD-127`](../decisions/RD-127.md#the-amendment-of-2027-01-02) has the reason and what was rejected, and the [readings](checks/page-texts.txt) are in Chromium and Firefox.
+- **`mx-option` gets no public name.** `:state(selected)` stays undocumented.
+- **`reviewer-3`:** this plan and [the input](accessibility.md) said to give _"system colors under `@media (forced-colors: active)`, such as `HighlightText`, or `Canvas` when the element is disabled"_, without the condition. The implementer's condition was right for that text. Both say `inherit` now.
+- **`reviewer-4`:** both comments change, as below.
+- **`reviewer-5`:** it doesn't matter for the evidence, and the probe stays as it ran. WebKit can't have the fault, because it doesn't know `forced-color-adjust`, and the reviewer's two runs with 1500 ms have 0 in each column. Whoever runs the probe again waits 1500 ms in place of 250 ms in `settle()`.
+
+### The work, for an implementer
+
+**1. The seven pages,** under `packages/material-x/src/`. In each _Forced colors_ item, the part from _"so under `@media (forced-colors: active)`"_ to the end of the item becomes:
+
+| Page | The new text |
+| --- | --- |
+| `button/switch-button.mdx` | so under `@media (forced-colors: active)`, give such content `color: inherit`, and `background: none` if it is text on a background of yours. It then has the button's color, checked or not. The button colors the other content itself. |
+| `button/switch-icon-button.mdx` | so under `@media (forced-colors: active)`, give such an icon `color: inherit`. It then has the button's color, checked or not. The button colors any other icon itself. |
+| `chip/filter-chip.mdx` | so under `@media (forced-colors: active)`, give such content `color: inherit`, and `background: none` if it is text on a background of yours. It then has the chip's color, selected or not. The chip colors the other content itself. |
+| `list/list.mdx` | so under `@media (forced-colors: active)`, give such content `color: inherit`, and `background: none` if it is text on a background of yours. It then has the color of the item, or of the avatar that it is in, selected or not. The item colors the other content itself. |
+| `navigation/navigation-bar.mdx` and `navigation/navigation-rail.mdx` | so under `@media (forced-colors: active)`, give such content `color: inherit`, and `background: none` if it is text on a background of yours. It then has the item's color, selected or not. The item colors the other content itself. |
+| `select/select.mdx` | so under `@media (forced-colors: active)`, give such content `color: inherit`, and `background: none` if it is text on a background of yours. It then has the option's color, selected or not. The option colors the other content itself. |
+
+**2. Two comments** in `packages/material-x/tests/forced-colors/forced-colors.spec.browser.test.ts`:
+
+- Line 1019: `/** The attribute that selects or checks the element. */`
+- Line 1136: `// The row shows the menu itself, because a press also makes an option active, and an active option has an outline.` It is wrapped at the width of the lines around it.
+
+**3. The records.** In the [report](forced-adjust-report.md), the section _The pages say when a system color applies_ becomes:
+
+> ## The pages say `color: inherit`
+>
+> The pages first named system colors, with the condition _while the element is selected_ or _checked_. The [rulings on the feature proof](forced-adjust-plan.md#rulings-on-the-feature-proof-2027-01-02) replaced them: with `color: inherit`, the content takes the color of its place in each state.
+
+`RD-127`'s amendment of 2027-01-02 gets _"**Implemented** by #1408."_ after its status. In the pull request's description, the item on the pages ends _"and that the page gives that content `color: inherit` under forced colors."_
+
+**4. The checks.** The test file passes in Chromium, and `fmt` and `lint` pass on it. The `.mdx` files have no formatter. No new row, no build and no other engine is owed. `verify` then runs in full, because the pages and the test file aren't records.
+
+The acceptance of #1401 holds for these texts as they are here. A different sentence needs a new one.
