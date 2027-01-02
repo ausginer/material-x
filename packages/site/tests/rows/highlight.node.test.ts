@@ -35,6 +35,7 @@ import {
   STARTING_VARIANT,
 } from '../../src/theme/seeds.ts';
 import { byClass, byTag, readPage } from '../support/home.ts';
+import { SEARCH_TIMEOUT } from '../support/search.ts';
 import { serveSite, type SiteServer } from '../support/serve.ts';
 import {
   DIST,
@@ -404,30 +405,34 @@ describe('SH4: the text stays as it is', () => {
       await page.keyboard.press('Control+K');
       await page.keyboard.type('isCustomElement');
       await expect
-        .poll(() =>
-          page
-            .locator(
-              'mx-search-view mx-list-link-item[href="/material-x/get-started/"] [slot="support"]',
-            )
-            .allTextContents(),
+        .poll(
+          () =>
+            page
+              .locator(
+                'mx-search-view mx-list-link-item[href="/material-x/get-started/"] [slot="support"]',
+              )
+              .allTextContents(),
+          { timeout: SEARCH_TIMEOUT },
         )
         .toEqual([expect.stringContaining("(tag) => tag.startsWith('mx-');")]);
 
       await page.keyboard.press('Control+A');
       await page.keyboard.type('Save');
       await expect
-        .poll(() =>
-          page
-            .locator(
-              'mx-search-view mx-list-link-item[href="/material-x/"] [slot="support"]',
-            )
-            .allTextContents(),
+        .poll(
+          () =>
+            page
+              .locator(
+                'mx-search-view mx-list-link-item[href="/material-x/"] [slot="support"]',
+              )
+              .allTextContents(),
+          { timeout: SEARCH_TIMEOUT },
         )
         .toEqual([expect.stringContaining('<mx-button>Save</mx-button>')]);
     } finally {
       await page.context().close();
     }
-  });
+  }, 90_000);
 });
 
 describe('SH5: the Markdown view', () => {

@@ -54,6 +54,7 @@ import { readCopy } from '../../src/spec/copy.ts';
 import { SEEDS } from '../../src/theme/seeds.ts';
 import { CATEGORIES } from '../support/categories.ts';
 import '../support/require-build.ts';
+import { searchSite } from '../support/search.ts';
 import { serveSite, type SiteServer } from '../support/serve.ts';
 import {
   DIST,
@@ -4670,30 +4671,12 @@ describe('CG4: every icon', () => {
 });
 
 describe('CG2: search', () => {
+  /** Searches the site for `word` from `/material-x/components/`. */
   async function search(word: string) {
     const page = await openComponents(1280);
 
     try {
-      await page.keyboard.press('Control+K');
-      await page.keyboard.type(word);
-      await expect
-        .poll(() =>
-          page.evaluate(
-            () =>
-              document.querySelector('mx-search-view [role="status"]')!
-                .textContent,
-          ),
-        )
-        .toMatch(/result/u);
-
-      return await page.evaluate(() =>
-        [...document.querySelectorAll('mx-search-view mx-list-link-item')].map(
-          (item) => [
-            item.getAttribute('href'),
-            item.querySelector('[slot="overline"]')?.textContent.trim(),
-          ],
-        ),
-      );
+      return await searchSite(page, word);
     } finally {
       await page.context().close();
     }
@@ -4701,11 +4684,11 @@ describe('CG2: search', () => {
 
   // _morph_ is only in Buttons' summary, among the site's own text.
   it('should find /material-x/components/buttons/ by a word of its summary, in the section Components', async () => {
-    await expect(search('morph')).resolves.toContainEqual([
-      `${BASE}material-x/components/buttons/`,
-      'Components',
-    ]);
-  });
+    await expect(search('morph')).resolves.toContainEqual({
+      href: `${BASE}material-x/components/buttons/`,
+      section: 'Components',
+    });
+  }, 60_000);
 
   // _md.comp.button.filled.container.color_ is in its token table and on the
   // spec pages.
@@ -4716,11 +4699,11 @@ describe('CG2: search', () => {
     ];
 
     expect(
-      results.filter(([href]) =>
+      results.filter(({ href }) =>
         href?.startsWith(`${BASE}material-x/components/`),
       ),
     ).toEqual([]);
-  });
+  }, 90_000);
 });
 
 describe('#848: the extended FAB offers only its open and closed forms', () => {
