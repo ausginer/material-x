@@ -1,0 +1,13 @@
+// Chromium: which tab it calls snapped after the selection of a tab in view, by its event and by the page's own scroll-state style.
+import {serve,open} from './harness.mjs';
+const s=await serve();
+for (const engine of ['chromium','firefox','webkit']) for (const snap of ['proximity','mandatory']) for (const align of ['start','center','end']) for (const variant of ['main','pixel','repair']) {
+  const css='::part(bar){scroll-behavior:smooth;scroll-snap-type:x '+snap+'} ::part(impl){scroll-snap-align:'+align+';container-type:scroll-state} @container scroll-state(snapped: inline){ .l{color:rgb(1,2,3)} }';
+  const {b,p}=await open(engine,s.url,{css,variant}); if(engine!=='chromium'){ const sup=await p.evaluate(()=>['onscrollsnapchange' in window, CSS.supports('container-type:scroll-state')].join()); if(sup==='false,false'){ console.log(engine,'supports neither the event nor the style'); await b.close(); break; } }
+  for (const place of ['start','middle','end']) console.log(engine,snap,align,variant.padEnd(6),place.padEnd(6),JSON.stringify(await p.evaluate(async(place)=>{ const {t,items,bar}=await make({label:'Tab ',selected:place==='end'?19:0}); items.forEach((c,i)=>{const l=document.createElement('span'); l.className='l'; l.textContent='Tab '+i; c.replaceChildren(l);}); await rest(bar);
+    const styled=()=>items.map((c,i)=>[i,getComputedStyle(c.firstChild).color]).filter(([,c])=>c==='rgb(1, 2, 3)').map(([i])=>i).join();
+    if(place==='middle') bar.scrollTo({left:500,behavior:'instant'}); await rest(bar); await wait(100); const ev=[]; bar.addEventListener('scrollsnapchange',e=>ev.push(e.snapTargetInline===null?'null':items.indexOf(e.snapTargetInline)));
+    const w=items.map((c,i)=>[i,cut(bar,c)]).filter(([,c])=>c===0).map(([i])=>i); const before=styled(); const cur=items.findIndex(i=>i.hasAttribute('selected')); const pick=w.find(k=>k!==cur); const at=Math.round(bar.scrollLeft); sel(items,pick); const seen=new Set(); for(let i=0;i<20;i++){await frame(); seen.add(styled());} await wait(500); const r={at,then:Math.round(bar.scrollLeft),whole:w[0]+'-'+w.at(-1),styledBefore:before,events:ev,styledFrames:[...seen],styledAfter:styled()}; t.style.width='390px'; await rest(bar); r.afterResize=styled()+' at '+Math.round(bar.scrollLeft)+' events '+ev; t.remove(); return r; },place)));
+  await b.close();
+}
+await s.close(); process.exit(0);

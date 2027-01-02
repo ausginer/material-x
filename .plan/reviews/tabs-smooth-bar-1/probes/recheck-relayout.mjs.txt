@@ -1,0 +1,17 @@
+// A snapping bar at rest: the page selects a tab in view, and then something changes the layout. Does the bar stay with the selected tab?
+import {serve,open} from './harness.mjs';
+const engine=process.argv[2]; const s=await serve();
+for (const snap of ['none','proximity','mandatory']) for (const align of snap==='none'?['-']:['start','center','end']) for (const variant of ['main','pixel','repair']) {
+  const css='::part(bar){scroll-behavior:smooth;'+(snap==='none'?'':'scroll-snap-type:x '+snap)+'} ::part(impl){'+(align==='-'?'':'scroll-snap-align:'+align)+'}';
+  const {b,p}=await open(engine,s.url,{css,variant});
+  await p.evaluate(()=>{ window.one=async({dir,place,change})=>{ const sg=dir==='rtl'?-1:1; const {t,items,bar}=await make({dir,label:'Tab ',selected:place==='end'?19:0});
+    if(place==='middle'){bar.scrollTo({left:sg*500,behavior:'instant'});} await rest(bar); const snaps=[]; bar.addEventListener('scrollsnapchange',e=>snaps.push(items.indexOf(e.snapTargetInline)));
+    const w=items.map((c,i)=>[i,cut(bar,c)]).filter(([,c])=>c===0).map(([i])=>i); const cur=items.findIndex(i=>i.hasAttribute('selected')); const pick=w.find(k=>k!==cur); sel(items,pick); await rest(bar); await wait(100);
+    const at=bar.scrollLeft, before=cut(bar,items[pick]); 
+    if(change==='width') t.style.width='396px'; else if(change==='label') items[pick].textContent+='0'; else if(change==='add'){ const c=document.createElement('mx-tab'); c.textContent='Tab 20'; t.append(c); } else if(change==='panel'){ t.style.setProperty('margin-top','5px'); }
+    await frame(); await frame(); await rest(bar); await wait(100); const r={place,dir,change,pick,at:Math.round(at),then:Math.round(bar.scrollLeft),before:Math.round(before),cut:Math.round(cut(bar,items[pick])),snaps}; t.remove(); return r; }; });
+  let n=0,lost=0; const notes=[]; let wrong=0;
+  for (const dir of ['ltr','rtl']) for (const change of ['width','label','add','panel']) for (const r of await p.evaluate(a=>Promise.all(['start','middle','end'].map(place=>one({...a,place}))),{dir,change})) { n++; if(r.snaps.length&&r.snaps[0]!==-1&&r.snaps[0]!==r.pick) wrong++; if(r.cut>40||Math.abs(r.then-r.at)>100){lost++; notes.push('   '+JSON.stringify(r));} }
+  console.log(engine,snap,align,variant.padEnd(6),'the selected tab left the view, or the bar went 100px or more:',lost,'of',n); for(const x of notes.slice(0,5)) console.log(x); await b.close();
+}
+await s.close(); process.exit(0);

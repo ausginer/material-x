@@ -1,0 +1,15 @@
+// The screen itself: a video of a bar at rest at its middle, whose first and last three tabs are colored. Decoded in Chromium.
+import {serve,open} from './harness.mjs'; import fs from 'node:fs';
+const s=await serve(); const dir='/tmp/claude-1000/s/769425977282/scratchpad/tsb/video'; fs.mkdirSync(dir,{recursive:true});
+const pw=(await import('/workspaces/worktrees/f/node_modules/playwright/index.js')).default;
+for (const engine of ['chromium','firefox','webkit']) for (const snap of ['','scroll-snap-type:x mandatory']) for (const control of [true,false]) {
+  const css='::part(bar){scroll-behavior:smooth;'+snap+'} ::part(impl){scroll-snap-align:start} :nth-child(-n+3)::part(impl){background:#f00 !important;color:#f00} :nth-last-child(-n+3)::part(impl){background:#00f !important;color:#00f}';
+  const {b,c,p}=await open(engine,s.url,{css,variant:'repair',context:{viewport:{width:400,height:120},recordVideo:{dir,size:{width:400,height:120}}}});
+  const n=await p.evaluate(async(control)=>{ const {items,bar}=await make({label:'Tab ',selected:0}); await wait(300); document.body.style.borderTop='2px solid #0f0'; bar.scrollTo({left:500,behavior:'instant'}); await rest(bar); await wait(300); document.body.style.borderTop='2px solid #ff0'; const home=bar.scrollLeft; const w=items.map((c,i)=>[i,cut(bar,c)]).filter(([,c])=>c===0).map(([i])=>i); let n=0;
+    for(let k=0;k<120;k++){ if(control){ if(k%4===0){ bar.scrollTo({left:k%8?0:9999,behavior:'instant'}); await frame(); await frame(); bar.scrollTo({left:home,behavior:'instant'}); n++; } } else { sel(items,w[k%2]); n++; } await wait(60); } return n+' at '+home+' end '+bar.scrollLeft; },control);
+  const v=p.video(); await c.close(); const path=await v.path(); const data=fs.readFileSync(path).toString('base64'); await b.close();
+  const d=await pw.chromium.launch(); const q=await d.newPage();
+  const r=await q.evaluate(async(data)=>{ const v=document.createElement('video'); v.muted=true; v.src='data:video/webm;base64,'+data; await new Promise((r,j)=>{v.onloadeddata=r;v.onerror=()=>j(new Error('video '+v.error?.message));}); if(!isFinite(v.duration)){ v.currentTime=1e6; await new Promise(r=>v.onseeked=r);} const dur=v.duration; const c=document.createElement('canvas'); c.width=400;c.height=120; const g=c.getContext('2d',{willReadFrequently:true}); let frames=0,red=0,blue=0,armed=false,pre=0;
+    for(let t=0;t<dur;t+=0.04){ v.currentTime=t; await new Promise(r=>v.onseeked=r); g.drawImage(v,0,0); const px=g.getImageData(0,0,400,120).data; const top=[px[200*4],px[200*4+1],px[200*4+2]]; if(top[0]>180&&top[1]>180&&top[2]<110) armed=true; let R=0,B=0; for(let i=4*400*6;i<4*400*60;i+=4){ if(px[i]>150&&px[i+1]<110&&px[i+2]<110) R++; if(px[i+2]>150&&px[i]<110&&px[i+1]<110) B++; } if(!armed){ if(R>300) pre++; continue; } frames++; if(R>300) red++; if(B>300) blue++; } return {redBefore:pre,frames,red,blue}; },data); await d.close();
+  console.log(engine,snap||'no snapping',control?'CONTROL, a frame at an end':'selections',n,JSON.stringify(r)); }
+await s.close(); process.exit(0);

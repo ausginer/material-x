@@ -1,0 +1,14 @@
+Videos of a resting bar at its middle, whose first and last three tabs are red and blue (probes/recheck-screen.mjs.txt). "red" and "blue" count the frames of the video that show an end. In the control, the page itself leaves the bar at an end for two frames. Read at 67f5f0230, whose source and rows are those of cd32dbf15, on 2027-01-02.
+
+chromium no snapping CONTROL, a frame at an end 30 at 500 end 500 {"redBefore":10,"frames":213,"red":8,"blue":13}
+chromium no snapping selections 120 at 500 end 500 {"redBefore":11,"frames":211,"red":0,"blue":0}
+chromium scroll-snap-type:x mandatory CONTROL, a frame at an end 30 at 510 end 510 {"redBefore":11,"frames":214,"red":7,"blue":14}
+chromium scroll-snap-type:x mandatory selections 120 at 510 end 510 {"redBefore":11,"frames":212,"red":0,"blue":0}
+firefox no snapping CONTROL, a frame at an end 30 at 500 end 500 {"redBefore":9,"frames":209,"red":6,"blue":10}
+firefox no snapping selections 120 at 500 end 500 {"redBefore":11,"frames":215,"red":0,"blue":0}
+firefox scroll-snap-type:x mandatory CONTROL, a frame at an end 30 at 470.3999938964844 end 470.3999938964844 {"redBefore":10,"frames":208,"red":5,"blue":6}
+firefox scroll-snap-type:x mandatory selections 120 at 470.3999938964844 end 470.3999938964844 {"redBefore":10,"frames":216,"red":0,"blue":0}
+webkit no snapping CONTROL, a frame at an end 30 at 500 end 500 {"redBefore":11,"frames":221,"red":8,"blue":15}
+webkit no snapping selections 120 at 500 end 500 {"redBefore":10,"frames":225,"red":0,"blue":0}
+webkit scroll-snap-type:x mandatory CONTROL, a frame at an end 30 at 470 end 470 {"redBefore":10,"frames":222,"red":14,"blue":8}
+webkit scroll-snap-type:x mandatory selections 120 at 470 end 470 {"redBefore":11,"frames":226,"red":0,"blue":0}

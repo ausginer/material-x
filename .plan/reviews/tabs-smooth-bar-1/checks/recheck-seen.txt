@@ -1,0 +1,40 @@
+What the page reads of the moves (probes/recheck-seen.mjs.txt). "that saw another place" counts the cases in which an event, a frame or an IntersectionObserver read a place other than the bar's own. The three in Chromium and the eleven in Firefox are of main's call, whose first scroll runs on. Read at 67f5f0230, whose source and rows are those of cd32dbf15, on 2027-01-02.
+
+firefox none - main cases 80 frames 2339 that saw another place 0 | events at rest {"-":36}
+firefox none - repair cases 80 frames 2338 that saw another place 0 | events at rest {"scroll+scrollend":36}
+firefox proximity start repair cases 36 frames 1047 that saw another place 0 | events at rest {"scroll+scrollend":18}
+firefox proximity center repair cases 36 frames 1047 that saw another place 0 | events at rest {"scroll+scrollend":18}
+firefox proximity end repair cases 36 frames 1045 that saw another place 0 | events at rest {"scroll+scrollend":18}
+firefox mandatory start main cases 36 frames 1594 that saw another place 11 | events at rest {"-":18}
+firefox mandatory start repair cases 36 frames 1047 that saw another place 0 | events at rest {"scroll+scrollend":18}
+firefox mandatory center repair cases 36 frames 1049 that saw another place 0 | events at rest {"scroll+scrollend":18}
+firefox mandatory end repair cases 36 frames 1047 that saw another place 0 | events at rest {"scroll+scrollend":18}
+TOTAL firefox 412 11
+chromium none - main cases 80 frames 2340 that saw another place 0 | events at rest {"-":36}
+chromium none - repair cases 80 frames 2330 that saw another place 0 | events at rest {"scroll+scrollend":36}
+chromium proximity start repair cases 36 frames 1048 that saw another place 0 | events at rest {"scrollsnapchanging+scroll+scrollsnapchange+scrollend":18}
+chromium proximity center repair cases 38 frames 1117 that saw another place 0 | events at rest {"scrollsnapchanging+scroll+scrollsnapchange+scrollend":18}
+chromium proximity end repair cases 36 frames 1054 that saw another place 0 | events at rest {"scrollsnapchanging+scroll+scrollsnapchange+scrollend":18}
+chromium mandatory start main cases 36 frames 1099 that saw another place 3 | events at rest {"-":18}
+chromium mandatory start repair cases 36 frames 1047 that saw another place 0 | events at rest {"scrollsnapchanging+scroll+scrollsnapchange+scrollend":18}
+chromium mandatory center repair cases 38 frames 1117 that saw another place 0 | events at rest {"scrollsnapchanging+scroll+scrollsnapchange+scrollend":18}
+chromium mandatory end repair cases 36 frames 1057 that saw another place 0 | events at rest {"scrollsnapchanging+scroll+scrollsnapchange+scrollend":18}
+TOTAL chromium 416 3
+webkit none - main cases 80 frames 2335 that saw another place 0 | events at rest {"-":36}
+webkit none - repair cases 80 frames 2339 that saw another place 0 | events at rest {"scroll+scrollend":36}
+webkit proximity start repair cases 36 frames 1049 that saw another place 0 | events at rest {"scroll+scrollend":18}
+webkit proximity center repair cases 36 frames 1050 that saw another place 0 | events at rest {"scroll+scrollend":18}
+webkit proximity end repair cases 36 frames 1044 that saw another place 0 | events at rest {"scroll+scrollend":18}
+webkit mandatory start main cases 36 frames 1065 that saw another place 0 | events at rest {"-":18}
+webkit mandatory start repair cases 36 frames 1050 that saw another place 0 | events at rest {"scroll+scrollend":18}
+webkit mandatory center repair cases 36 frames 1050 that saw another place 0 | events at rest {"scroll+scrollend":18}
+webkit mandatory end repair cases 36 frames 1049 that saw another place 0 | events at rest {"scroll+scrollend":18}
+TOTAL webkit 412 0
+
+chromium mandatory start repair cases 36 frames 1047 that saw another place 0 | events at rest {"scrollsnapchanging+scroll+scrollsnapchange+scrollend":18}
+   {"frames":29,"kind":"tabs","dir":"ltr","mode":"rest","place":"start","phase":"task","at":0,"sync":0,"fin":0,"cut":0,"far":[],"ev":["scrollsnapchanging:0","scroll:0","scrollsnapchange:0","scrollend:0"],"io":[],"ptr":[],"snaps":["scrollsnapchanging:15","scrollsnapchange:15"],"tl":["0.0"],"end":946}
+   {"frames":29,"kind":"tabs","dir":"ltr","mode":"rest","place":"start","phase":"raf","at":0,"sync":0,"fin":0,"cut":0,"far":[],"ev":["scrollsnapchanging:0","scroll:0","scrollsnapchange:0","scrollend:0"],"io":[],"ptr":[],"snaps":["scrollsnapchanging:15","scrollsnapchange:15"],"tl":["0.0"],"end":946}
+   {"frames":29,"kind":"tabs","dir":"ltr","mode":"rest","place":"start","phase":"resize","at":0,"sync":0,"fin":0,"cut":0,"far":[],"ev":["scrollsnapchanging:0","scroll:0","scrollsnapchange:0","scrollend:0"],"io":[],"ptr":[],"snaps":["scrollsnapchanging:15","scrollsnapchange:15"],"tl":["0.0"],"end":946}
+[stderr]
+
+Shell cwd was reset to /workspaces/worktrees/b

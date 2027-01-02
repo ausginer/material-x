@@ -1,0 +1,68 @@
+Which tab Chromium calls snapped (probes/recheck-snapped.mjs.txt). "events" has the tab that each scrollsnapchange names, "styled" the tabs that the page's style for scroll-state(snapped) reaches, and "pixel" is the repair of 66ff01abb. Read at 67f5f0230, whose source and rows are those of cd32dbf15, on 2027-01-02.
+
+chromium proximity start main   start  {"at":0,"then":0,"whole":"0-5","styledBefore":"0","events":[],"styledFrames":["0"],"styledAfter":"0","afterResize":"0 at 0 events "}
+chromium proximity start main   middle {"at":510,"then":510,"whole":"8-12","styledBefore":"8","events":[],"styledFrames":["8"],"styledAfter":"8","afterResize":"8 at 510 events "}
+chromium proximity start main   end    {"at":946,"then":946,"whole":"15-18","styledBefore":"15","events":[],"styledFrames":["15"],"styledAfter":"15","afterResize":"15 at 956 events "}
+chromium proximity start pixel  start  {"at":0,"then":0,"whole":"0-5","styledBefore":"0","events":[],"styledFrames":["0"],"styledAfter":"0","afterResize":"0 at 0 events "}
+chromium proximity start pixel  middle {"at":510,"then":510,"whole":"8-12","styledBefore":"8","events":[],"styledFrames":["8"],"styledAfter":"8","afterResize":"8 at 510 events "}
+chromium proximity start pixel  end    {"at":946,"then":946,"whole":"15-18","styledBefore":"15","events":[],"styledFrames":["15"],"styledAfter":"15","afterResize":"15 at 956 events "}
+chromium proximity start repair start  {"at":0,"then":0,"whole":"0-5","styledBefore":"0","events":["null"],"styledFrames":["0"],"styledAfter":"0","afterResize":"0 at 0 events null"}
+chromium proximity start repair middle {"at":510,"then":510,"whole":"8-12","styledBefore":"8","events":["null"],"styledFrames":["8"],"styledAfter":"8","afterResize":"8 at 510 events null"}
+chromium proximity start repair end    {"at":946,"then":946,"whole":"15-18","styledBefore":"15","events":["null",15],"styledFrames":["15",""],"styledAfter":"","afterResize":"15 at 956 events null,15"}
+chromium proximity center main   start  {"at":0,"then":0,"whole":"0-5","styledBefore":"0","events":[],"styledFrames":["0"],"styledAfter":"0","afterResize":"0 at 0 events "}
+chromium proximity center main   middle {"at":473,"then":473,"whole":"8-12","styledBefore":"10","events":[],"styledFrames":["10"],"styledAfter":"10","afterResize":"10 at 478 events "}
+chromium proximity center main   end    {"at":946,"then":946,"whole":"15-18","styledBefore":"17","events":[],"styledFrames":["17"],"styledAfter":"17","afterResize":"17 at 956 events "}
+chromium proximity center pixel  start  {"at":0,"then":0,"whole":"0-5","styledBefore":"0","events":[],"styledFrames":["0"],"styledAfter":"0","afterResize":"0 at 0 events "}
+chromium proximity center pixel  middle {"at":473,"then":473,"whole":"8-12","styledBefore":"10","events":[],"styledFrames":["10"],"styledAfter":"10","afterResize":"10 at 478 events "}
+chromium proximity center pixel  end    {"at":946,"then":946,"whole":"15-18","styledBefore":"17","events":[],"styledFrames":["17"],"styledAfter":"17","afterResize":"17 at 956 events "}
+chromium proximity center repair start  {"at":0,"then":0,"whole":"0-5","styledBefore":"0","events":["null"],"styledFrames":["0"],"styledAfter":"0","afterResize":"0 at 0 events null"}
+chromium proximity center repair middle {"at":473,"then":473,"whole":"8-12","styledBefore":"10","events":["null"],"styledFrames":["10"],"styledAfter":"10","afterResize":"10 at 478 events null"}
+chromium proximity center repair end    {"at":946,"then":946,"whole":"15-18","styledBefore":"17","events":["null",17],"styledFrames":["17",""],"styledAfter":"","afterResize":"17 at 956 events null,17"}
+chromium proximity end main   start  {"at":0,"then":0,"whole":"0-5","styledBefore":"0","events":[],"styledFrames":["0"],"styledAfter":"0","afterResize":"0 at 0 events "}
+chromium proximity end main   middle {"at":521,"then":521,"whole":"9-12","styledBefore":"13","events":[],"styledFrames":["13"],"styledAfter":"13","afterResize":"13 at 531 events "}
+chromium proximity end main   end    {"at":946,"then":946,"whole":"15-18","styledBefore":"19","events":[],"styledFrames":["19"],"styledAfter":"19","afterResize":"19 at 956 events "}
+chromium proximity end pixel  start  {"at":0,"then":0,"whole":"0-5","styledBefore":"0","events":[],"styledFrames":["0"],"styledAfter":"0","afterResize":"0 at 0 events "}
+chromium proximity end pixel  middle {"at":521,"then":521,"whole":"9-12","styledBefore":"13","events":[],"styledFrames":["13"],"styledAfter":"13","afterResize":"13 at 531 events "}
+chromium proximity end pixel  end    {"at":946,"then":946,"whole":"15-18","styledBefore":"19","events":[],"styledFrames":["19"],"styledAfter":"19","afterResize":"19 at 956 events "}
+chromium proximity end repair start  {"at":0,"then":0,"whole":"0-5","styledBefore":"0","events":["null"],"styledFrames":["0"],"styledAfter":"0","afterResize":"0 at 0 events null"}
+chromium proximity end repair middle {"at":521,"then":521,"whole":"9-12","styledBefore":"13","events":["null"],"styledFrames":["13"],"styledAfter":"13","afterResize":"13 at 531 events null"}
+chromium proximity end repair end    {"at":946,"then":946,"whole":"15-18","styledBefore":"19","events":["null",19],"styledFrames":["19",""],"styledAfter":"","afterResize":"19 at 956 events null,19"}
+chromium mandatory start main   start  {"at":0,"then":0,"whole":"0-5","styledBefore":"0","events":[],"styledFrames":["0"],"styledAfter":"0","afterResize":"0 at 0 events "}
+chromium mandatory start main   middle {"at":510,"then":510,"whole":"8-12","styledBefore":"8","events":[],"styledFrames":["8"],"styledAfter":"8","afterResize":"8 at 510 events "}
+chromium mandatory start main   end    {"at":946,"then":946,"whole":"15-18","styledBefore":"15","events":[],"styledFrames":["15"],"styledAfter":"15","afterResize":"15 at 956 events "}
+chromium mandatory start pixel  start  {"at":0,"then":0,"whole":"0-5","styledBefore":"0","events":[],"styledFrames":["0"],"styledAfter":"0","afterResize":"0 at 0 events "}
+chromium mandatory start pixel  middle {"at":510,"then":510,"whole":"8-12","styledBefore":"8","events":[],"styledFrames":["8"],"styledAfter":"8","afterResize":"8 at 510 events "}
+chromium mandatory start pixel  end    {"at":946,"then":946,"whole":"15-18","styledBefore":"15","events":[],"styledFrames":["15"],"styledAfter":"15","afterResize":"15 at 956 events "}
+chromium mandatory start repair start  {"at":0,"then":0,"whole":"0-5","styledBefore":"0","events":[15],"styledFrames":["0"],"styledAfter":"0","afterResize":"0 at 0 events 15"}
+chromium mandatory start repair middle {"at":510,"then":510,"whole":"8-12","styledBefore":"8","events":[0],"styledFrames":["8"],"styledAfter":"8","afterResize":"8 at 510 events 0"}
+chromium mandatory start repair end    {"at":946,"then":946,"whole":"15-18","styledBefore":"15","events":[0],"styledFrames":["15"],"styledAfter":"15","afterResize":"15 at 956 events 0"}
+chromium mandatory center main   start  {"at":0,"then":0,"whole":"0-5","styledBefore":"0","events":[],"styledFrames":["0"],"styledAfter":"0","afterResize":"0 at 0 events "}
+chromium mandatory center main   middle {"at":473,"then":473,"whole":"8-12","styledBefore":"10","events":[],"styledFrames":["10"],"styledAfter":"10","afterResize":"10 at 478 events "}
+chromium mandatory center main   end    {"at":946,"then":946,"whole":"15-18","styledBefore":"17","events":[],"styledFrames":["17"],"styledAfter":"17","afterResize":"17 at 956 events "}
+chromium mandatory center pixel  start  {"at":0,"then":0,"whole":"0-5","styledBefore":"0","events":[],"styledFrames":["0"],"styledAfter":"0","afterResize":"0 at 0 events "}
+chromium mandatory center pixel  middle {"at":473,"then":473,"whole":"8-12","styledBefore":"10","events":[],"styledFrames":["10"],"styledAfter":"10","afterResize":"10 at 478 events "}
+chromium mandatory center pixel  end    {"at":946,"then":946,"whole":"15-18","styledBefore":"17","events":[],"styledFrames":["17"],"styledAfter":"17","afterResize":"17 at 956 events "}
+chromium mandatory center repair start  {"at":0,"then":0,"whole":"0-5","styledBefore":"0","events":[17],"styledFrames":["0"],"styledAfter":"0","afterResize":"0 at 0 events 17"}
+chromium mandatory center repair middle {"at":473,"then":473,"whole":"8-12","styledBefore":"10","events":[0],"styledFrames":["10"],"styledAfter":"10","afterResize":"10 at 478 events 0"}
+chromium mandatory center repair end    {"at":946,"then":946,"whole":"15-18","styledBefore":"17","events":[0],"styledFrames":["17"],"styledAfter":"17","afterResize":"17 at 956 events 0"}
+chromium mandatory end main   start  {"at":0,"then":0,"whole":"0-5","styledBefore":"0","events":[],"styledFrames":["0"],"styledAfter":"0","afterResize":"0 at 0 events "}
+chromium mandatory end main   middle {"at":521,"then":521,"whole":"9-12","styledBefore":"13","events":[],"styledFrames":["13"],"styledAfter":"13","afterResize":"13 at 531 events "}
+chromium mandatory end main   end    {"at":946,"then":946,"whole":"15-18","styledBefore":"19","events":[],"styledFrames":["19"],"styledAfter":"19","afterResize":"19 at 956 events "}
+chromium mandatory end pixel  start  {"at":0,"then":0,"whole":"0-5","styledBefore":"0","events":[],"styledFrames":["0"],"styledAfter":"0","afterResize":"0 at 0 events "}
+chromium mandatory end pixel  middle {"at":521,"then":521,"whole":"9-12","styledBefore":"13","events":[],"styledFrames":["13"],"styledAfter":"13","afterResize":"13 at 531 events "}
+chromium mandatory end pixel  end    {"at":946,"then":946,"whole":"15-18","styledBefore":"19","events":[],"styledFrames":["19"],"styledAfter":"19","afterResize":"19 at 956 events "}
+chromium mandatory end repair start  {"at":0,"then":0,"whole":"0-5","styledBefore":"0","events":[19],"styledFrames":["0"],"styledAfter":"0","afterResize":"0 at 0 events 19"}
+chromium mandatory end repair middle {"at":521,"then":521,"whole":"9-12","styledBefore":"13","events":[0],"styledFrames":["13"],"styledAfter":"13","afterResize":"13 at 531 events 0"}
+chromium mandatory end repair end    {"at":946,"then":946,"whole":"15-18","styledBefore":"19","events":[0],"styledFrames":["19"],"styledAfter":"19","afterResize":"19 at 956 events 0"}
+firefox supports neither the event nor the style
+firefox supports neither the event nor the style
+firefox supports neither the event nor the style
+firefox supports neither the event nor the style
+firefox supports neither the event nor the style
+firefox supports neither the event nor the style
+webkit supports neither the event nor the style
+webkit supports neither the event nor the style
+webkit supports neither the event nor the style
+webkit supports neither the event nor the style
+webkit supports neither the event nor the style
+webkit supports neither the event nor the style

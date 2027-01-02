@@ -1,0 +1,38 @@
+const F='/workspaces/worktrees/f';
+const {createServer}=await import(F+'/node_modules/vite/dist/node/index.js');
+const pw=(await import(F+'/node_modules/playwright/index.js')).default;
+export const sleep=(ms)=>new Promise(r=>setTimeout(r,ms));
+const COND='Math.abs(shift) <= 1 &&';
+export async function serve(){
+  const seen={n:0};
+  const server=await createServer({root:F+'/packages/material-x',configFile:F+'/packages/material-x/vite.config.ts',cacheDir:'/tmp/claude-1000/s/769425977282/scratchpad/tsb/vite-cache',logLevel:'error',
+    server:{port:0,host:'127.0.0.1',hmr:false,watch:null,fs:{strict:false}},
+    plugins:[{name:'variant',enforce:'pre',transform(code,id){ if(id.includes('useBarScroll.ts')){ if(!code.includes(COND)) throw new Error('no cond'); seen.n++; const rep=(a,b)=>{ if(code.split(a).length!==2) throw new Error('no '+a); code=code.replace(a,()=>b); };
+      // "own" is the source as it is.
+      rep(COND,"globalThis.__variant !== 'main' && "+COND);
+      rep('-bar.scrollWidth,',"globalThis.__variant==='pixel' ? bar.scrollLeft - 1 : -bar.scrollWidth,");
+      rep('        bar.scrollWidth,',"        globalThis.__variant==='pixel' ? bar.scrollLeft + 1 : bar.scrollWidth,");
+      return code;} }},
+     {name:'page',configureServer(s){ s.middlewares.use((q,r,n)=>{ if(!q.url.startsWith('/zz-page')) return n(); r.setHeader('content-type','text/html'); r.end(PAGE);}); }}]});
+  await server.listen(); const port=server.httpServer.address().port; return {url:'http://127.0.0.1:'+port+'/zz-page',close:()=>server.close(),seen};
+}
+const PAGE=`<!doctype html><body style="margin:0"><style id=css></style><div id=root></div><script type=module>
+import '/src/tabs/tabs.ts'; import '/src/tabs/tab.ts'; import '/src/tabs/link-tabs.ts'; import '/src/tabs/link-tab.ts';
+const frame=()=>new Promise(r=>requestAnimationFrame(r)); const wait=ms=>new Promise(r=>setTimeout(r,ms));
+window.frame=frame; window.wait=wait;
+window.make=async({kind='tabs',n=20,label='Tab no. ',width=400,selected=0,dir='ltr',zoom=1,extra=''}={})=>{
+  const t=document.createElement('mx-'+kind); t.setAttribute('layout','scrollable'); t.setAttribute('aria-label','x'); t.dir=dir; t.style.cssText='width:'+width+'px;zoom:'+zoom+';'+extra;
+  const items=[]; for(let i=0;i<n;i++){const c=document.createElement(kind==='tabs'?'mx-tab':'mx-link-tab'); c.textContent=label+i; if(kind!=='tabs') c.setAttribute('href','#'+i); if(i===selected) c.setAttribute('selected',''); t.append(c); items.push(c);}
+  document.getElementById('root').append(t); const bar=t.shadowRoot.querySelector('.bar');
+  for(let i=0;i<8;i++) await frame(); return {t,items,bar}; };
+window.sel=(items,k)=>items.forEach((c,i)=>c.toggleAttribute('selected',i===k));
+window.cut=(bar,item)=>{const v=bar.getBoundingClientRect(),b=item.shadowRoot.querySelector('.host').getBoundingClientRect(); return Math.max(0,v.left-b.left,b.right-v.right);};
+window.rest=async(bar)=>{let p=bar.scrollLeft; for(let s=0;s<20;s++){await frame(); if(bar.scrollLeft!==p){p=bar.scrollLeft;s=0;}}};
+window.pair=async(o)=>{ const {t,items,bar}=await make({...o,selected:o.from}); sel(items,o.far); await (o.frames?(async()=>{for(let i=0;i<o.frames;i++) await frame();})():wait(o.ms)); const at=bar.scrollLeft; const inView=cut(bar,items[o.next])<1; sel(items,o.next); await rest(bar); const c=cut(bar,items[o.next]); t.remove(); return {at:+at.toFixed(1),inView,cut:+c.toFixed(1)}; };
+window.ready=true;
+</script>`;
+export async function open(engine,url,{context={},launch={},css='::part(bar){scroll-behavior:smooth}',variant='repair'}={}){
+  const b=await pw[engine].launch(launch); const c=await b.newContext({viewport:{width:1000,height:700},...context}); await c.addInitScript(v=>{window.__variant=v;},variant);
+  const p=await c.newPage(); p.on('pageerror',e=>console.log('PAGEERROR',e.message)); await p.goto(url); await p.waitForFunction(()=>window.ready,null,{timeout:120000}); await p.evaluate(x=>{document.getElementById('css').textContent=x;},css);
+  return {b,c,p};
+}

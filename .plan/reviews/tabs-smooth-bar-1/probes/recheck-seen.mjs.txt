@@ -1,0 +1,36 @@
+// What the page can see of the moves: events, frames and observers, for a bar at rest and for one on its way, by the phase of the selection.
+import {serve,open} from './harness.mjs';
+const engine=process.argv[2]; const s=await serve(); let bad=0,total=0;
+const SN=[['none','-'],...['proximity','mandatory'].flatMap(k=>['start','center','end'].map(a=>[k,a]))];
+for (const [snap,align] of SN) for (const variant of snap==='none'||(snap+align==='mandatorystart')?['main','repair']:['repair']) {
+  const css='::part(bar){scroll-behavior:smooth;'+(snap==='none'?'':'scroll-snap-type:x '+snap)+'} ::part(impl){'+(align==='-'?'':'scroll-snap-align:'+align)+'}';
+  const {b,p}=await open(engine,s.url,{css,variant}); await p.mouse.move(150,20);
+  await p.evaluate(()=>{ window.watch=async({kind,dir,mode,place,phase})=>{
+    const sg=dir==='rtl'?-1:1; const {t,items,bar}=await make({kind,dir,label:'Tab ',selected:place==='end'?19:0}); const end=bar.scrollWidth-bar.clientWidth;
+    if(place==='middle'){bar.scrollTo({left:sg*500,behavior:'instant'}); await rest(bar);}
+    await wait(60);
+    const log=[]; let on=false; const rec=(n,x=bar.scrollLeft)=>{ if(on) log.push([n,+x.toFixed(1)]); };
+    for (const e of ['scroll','scrollend']) bar.addEventListener(e,()=>rec(e));
+    for (const e of ['scrollsnapchange','scrollsnapchanging']) bar.addEventListener(e,ev=>{ rec(e); if(on) snaps.push(e+':'+items.indexOf(ev.snapTargetInline)); });
+    const snaps=[], ptr=[], io=[]; for (const e of ['pointerover','pointerout','mouseover','mouseout']) t.addEventListener(e,ev=>{ if(on) ptr.push(e+':'+items.indexOf(ev.target)); });
+    const obs=new IntersectionObserver(es=>{ if(on) for(const e of es) if(e.isIntersecting) io.push(items.findIndex(i=>i.shadowRoot.querySelector('.host')===e.target)); },{root:bar}); for (const i of items) obs.observe(i.shadowRoot.querySelector('.host'));
+    let tl=null; try{tl=new ScrollTimeline({source:bar,axis:'x'});}catch{}
+    let run=true; const tls=new Set(); const loop=()=>{ if(!run) return; rec('raf'); if(on&&tl&&tl.currentTime!=null) tls.add(parseFloat(tl.currentTime.value??tl.currentTime).toFixed(1)); requestAnimationFrame(loop); }; requestAnimationFrame(loop); await frame(); await frame();
+    const whole=()=>items.map((c,i)=>[i,cut(bar,c)]).filter(([,c])=>c===0).map(([i])=>i);
+    const cur=()=>items.findIndex(i=>i.hasAttribute('selected'));
+    let at,pick,sync; const act=()=>{ if(at!==undefined) return; const w=whole(); pick=w.find(k=>k!==cur()); if(pick===undefined) return; at=bar.scrollLeft; on=true; sel(items,pick); sync=bar.scrollLeft; };
+    if(mode==='moving'){ sel(items,place==='end'?0:19); const a0=bar.scrollLeft; let n=0; if(phase!=='scroll') while(Math.abs(bar.scrollLeft-a0)<20&&n++<200) await frame(); }
+    if(phase==='task'){ await wait(0); act(); } else if(phase==='raf'){ await new Promise(r=>requestAnimationFrame(()=>{act();r();})); }
+    else if(phase==='scroll'){ bar.addEventListener('scroll',()=>act()); if(mode==='rest') bar.scrollTo({left:bar.scrollLeft+(place==='end'?-sg:sg)*30,behavior:'instant'}); let n=0; while(at===undefined&&n++<200) await frame(); }
+    else if(phase==='resize'){ await new Promise(r=>{const d=document.createElement('div'); document.body.append(d); new ResizeObserver((_,o)=>{act();o.disconnect();d.remove();r();}).observe(d);}); }
+    if(at===undefined){ run=false; t.remove(); return null; }
+    await rest(bar); await wait(150); run=false; on=false; const fin=bar.scrollLeft; const far=log.filter(([,x])=>Math.min(Math.abs(x-fin),Math.abs(x-at))>Math.abs(fin-at)+2);
+    const v=log.map(l=>l[1]); const res={frames:log.filter(l=>l[0]==='raf').length,kind,dir,mode,place,phase,at:+at.toFixed(1),sync:+sync.toFixed(1),fin:+fin.toFixed(1),cut:+cut(bar,items[pick]).toFixed(1),far:far.slice(0,6),ev:log.filter(l=>l[0]!=='raf').map(l=>l.join(':')).slice(0,8),io:io.filter(k=>k<2||k>17),ptr:ptr.slice(0,6),snaps,tl:[...tls].slice(0,6),end}; obs.disconnect(); t.remove(); return res; }; });
+  let n=0,f=0,fr=0; const notes=[]; const evs={};
+  for (const kind of snap==='none'?['tabs','link-tabs']:['tabs']) for (const dir of ['ltr','rtl']) for (const mode of ['rest','moving']) for (const place of mode==='rest'?['start','middle','end']:['start','end']) for (const phase of ['task','raf','scroll','resize']) {
+    const r=await p.evaluate(a=>watch(a),{kind,dir,mode,place,phase}); if(!r) continue; n++; fr+=r.frames;
+    const endSeen=place==='middle'&&r.io.length; if(mode==='rest'&&phase!=='scroll') { const k=r.ev.map(x=>x.split(':')[0]).join('+')||'-'; evs[k]=(evs[k]??0)+1; }
+    if(r.far.length||endSeen||r.snaps.length||(mode==='rest'&&r.ptr.length)||r.cut>40){ if(r.far.length||endSeen) f++; notes.push('   '+JSON.stringify(r)); } }
+  total+=n; bad+=f; console.log(engine,snap,align,variant,'cases',n,'frames',fr,'that saw another place',f,'| events at rest',JSON.stringify(evs)); for(const x of notes.slice(0,10)) console.log(x.slice(0,520)); if(notes.length>10) console.log('   and',notes.length-10,'more'); await b.close();
+}
+console.log('TOTAL',engine,total,bad); await s.close(); process.exit(0);
