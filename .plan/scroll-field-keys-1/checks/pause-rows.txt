@@ -1,0 +1,22 @@
+# probes/pause-rows.browser.test.ts with probes/pause-ways.patch.txt at 62a2fba95, 2027-01-01, 10 runs each.
+# none is the field as it is, split50 waits 150ms and then 50ms. The events, and the number at the end.
+# WebKit doesn't tell a page of a CSS zoom, which is a known limit of RD-225.
+
+chromium none small: 10x input 41 input 42 change 42 input 43 input 44 change 44 | 44
+chromium none key: 10x input 42 input 44 input 43 change 43 input 47 change 47 input 45 input 43 change 43 | 43
+chromium none zoom: 10x input 41 input 42 change 42 input 44 change 44 | 44
+chromium split50 small: 10x input 41 input 42 input 43 input 44 change 44 | 44
+chromium split50 key: 10x input 42 input 44 input 43 change 43 | 43
+chromium split50 zoom: 10x input 41 input 42 change 42 | 42
+firefox none small: 10x input 41 input 42 change 42 input 43 input 44 change 44 | 44
+firefox none key: 10x input 42 input 44 input 43 change 43 input 47 change 47 input 45 input 43 change 43 | 43
+firefox none zoom: 10x input 41 input 42 change 42 input 44 change 44 | 44
+firefox split50 small: 10x input 41 input 42 input 43 input 44 change 44 | 44
+firefox split50 key: 10x input 42 input 44 input 43 change 43 | 43
+firefox split50 zoom: 10x input 41 input 42 change 42 | 42
+webkit none small: 10x input 41 input 42 change 42 input 43 input 44 change 44 | 44
+webkit none key: 10x input 42 input 44 input 43 change 43 input 47 change 47 input 45 input 43 change 43 | 43
+webkit none zoom: 10x input 41 input 42 change 42 input 44 change 44 | 44
+webkit split50 small: 10x input 41 input 42 input 43 input 44 change 44 | 44
+webkit split50 key: 10x input 42 input 44 input 43 change 43 | 43
+webkit split50 zoom: 10x input 41 input 42 input 44 change 44 | 44

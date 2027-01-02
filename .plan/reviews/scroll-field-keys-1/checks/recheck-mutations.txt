@@ -1,0 +1,260 @@
+# Mutations of useScrolling.ts at 9627711f2, 2027-01-02, one engine at a time, and the rows that fail with each.
+# P1 to P7 are of the repair of the pause, and M1 to M11 are the implementer's of the first repair, made again on this source.
+# All but P5 ran with the rows of "Many quick keys" and "A key while the field still scrolls", and the three rows with a pause, in
+# scroll-field-scrolling.browser.test.ts and scroll-field-zoom.browser.test.ts. P5 ran with the whole scrolling file.
+# The runner cuts long titles with "…". The row of the zoom doesn't run in WebKit.
+#
+# P1  one timer of 200ms in place of the two parts
+# P2  the second part's timer isn't kept in `rest`, so nothing stops it
+# P4  the same, and `rest` is undefined during the second part, so `isMoving` doesn't see it
+# P5  the first part is 200ms, so a rest takes 250ms
+# P6  195ms and 5ms
+# P7  199ms and 0ms
+# M1  the older scroll is never waited for              M7   the resting number isn't taken
+# M2  a scroll that rests beyond the number is dropped  M8   the wait goes on after the turn
+# M3  an event without a move counts as a turn          M9   the way out counts in the distance
+# M4  the move before the key counts as one after it    M10  a key at rest waits too
+# M5  a finger that is down is waited for too           M11  only the user's scroll is waited for
+# M6  only the field's own way is waited for
+
+## m-none chromium 26s load 25.29
+{"skipped":222,"passed":14}
+## m-P1 chromium 27s load 26.33
+{"skipped":222,"failed":3,"passed":11}
+  x 1 should count the steps of a wheel before and after a pause of the page as one movement
+  x 1 should keep its number when the page pauses before the older scroll turns back
+  x 1 should keep the number that is reached when the page pauses before the scroll goes on
+## m-P2 chromium 27s load 28.13
+{"skipped":222,"failed":1,"passed":13}
+  x 1 should count the steps of a wheel before and after a pause of the page as one movement
+## m-P4 chromium 27s load 26.22
+{"skipped":222,"failed":1,"passed":13}
+  x 1 should count the steps of a wheel before and after a pause of the page as one movement
+## m-P6 chromium 26s load 25.51
+{"skipped":222,"failed":3,"passed":11}
+  x 1 should count the steps of a wheel before and after a pause of the page as one movement
+  x 1 should keep its number when the page pauses before the older scroll turns back
+  x 1 should keep the number that is reached when the page pauses before the scroll goes on
+## m-P7 chromium 26s load 23.37
+{"skipped":222,"failed":3,"passed":11}
+  x 1 should count the steps of a wheel before and after a pause of the page as one movement
+  x 1 should keep its number when the page pauses before the older scroll turns back
+  x 1 should keep the number that is reached when the page pauses before the scroll goes on
+## m-M1 chromium 24s load 20.21
+{"skipped":222,"passed":8,"failed":6}
+  x 1 should keep its number while the user's scroll goes on before it turns back
+  x 1 should keep its number while the field's own way goes on before it turns back
+  x 1 should keep its number when the page pauses before the older scroll turns back
+  x 1 should end on 50 after a scroll that goes on beyond its number and rests at 50
+  x 1 should end on 50 after a scroll that goes on beyond its number and rests at 50.25
+  x 1 should follow a scroll at once that goes on after the older one turned…
+## m-M2 chromium 27s load 22.82
+{"skipped":222,"passed":12,"failed":2}
+  x 1 should end on 50 after a scroll that goes on beyond its number and rests at 50
+  x 1 should end on 50 after a scroll that goes on beyond its number and rests at 50.25
+## m-M3 chromium 26s load 25.94
+{"skipped":222,"passed":10,"failed":4}
+  x 1 should keep its number while the user's scroll goes on before it turns back
+  x 1 should keep its number while the field's own way goes on before it turns back
+  x 1 should end on 50 after a scroll that goes on beyond its number and rests at 50
+  x 1 should end on 50 after a scroll that goes on beyond its number and rests at 50.25
+## m-M4 chromium 26s load 23.68
+{"skipped":222,"passed":13,"failed":1}
+  x 1 should go to its number when the browser drops the scroll to it
+## m-M5 chromium 25s load 26.23
+{"skipped":222,"passed":13,"failed":1}
+  x 1 should follow a finger that stays down, at once
+## m-M6 chromium 26s load 26.70
+{"skipped":222,"passed":9,"failed":5}
+  x 1 should keep its number while the user's scroll goes on before it turns back
+  x 1 should keep its number when the page pauses before the older scroll turns back
+  x 1 should end on 50 after a scroll that goes on beyond its number and rests at 50
+  x 1 should end on 50 after a scroll that goes on beyond its number and rests at 50.25
+  x 1 should follow a scroll at once that goes on after the older one turned…
+## m-M7 chromium 25s load 24.50
+{"skipped":222,"passed":13,"failed":1}
+  x 1 should end on 50 after a scroll that goes on beyond its number and rests at 50
+## m-M8 chromium 26s load 25.03
+{"skipped":222,"passed":11,"failed":3}
+  x 1 should follow a scroll at once that goes on after the older one turned…
+  x 1 should follow a scroll at once that begins after a key at rest
+  x 1 should follow a finger that stays down, at once
+## m-M9 chromium 26s load 26.93
+{"skipped":222,"passed":8,"failed":6}
+  x 1 should keep its number while the user's scroll goes on before it turns back
+  x 1 should keep its number while the field's own way goes on before it turns back
+  x 1 should keep its number when the page pauses before the older scroll turns back
+  x 1 should end on 50 after a scroll that goes on beyond its number and rests at 50
+  x 1 should end on 50 after a scroll that goes on beyond its number and rests at 50.25
+  x 1 should follow a scroll at once that goes on after the older one turned…
+## m-M10 chromium 31s load 34.08
+{"skipped":222,"passed":13,"failed":1}
+  x 1 should follow a scroll at once that begins after a key at rest
+## m-M11 chromium 32s load 40.04
+{"skipped":222,"passed":13,"failed":1}
+  x 1 should keep its number while the field's own way goes on before it turns back
+## m-none firefox 41s load 39.90
+{"skipped":220,"passed":14}
+## m-P1 firefox 42s load 34.48
+{"skipped":220,"failed":3,"passed":11}
+  x 1 should count the steps of a wheel before and after a pause of the page as one movement
+  x 1 should keep its number when the page pauses before the older scroll turns back
+  x 1 should keep the number that is reached when the page pauses before the scroll goes on
+## m-P2 firefox 41s load 35.35
+{"skipped":220,"failed":1,"passed":13}
+  x 1 should count the steps of a wheel before and after a pause of the page as one movement
+## m-P4 firefox 39s load 36.42
+{"skipped":220,"failed":1,"passed":13}
+  x 1 should count the steps of a wheel before and after a pause of the page as one movement
+## m-P6 firefox 46s load 41.41
+{"skipped":220,"failed":3,"passed":11}
+  x 1 should count the steps of a wheel before and after a pause of the page as one movement
+  x 1 should keep its number when the page pauses before the older scroll turns back
+  x 1 should keep the number that is reached when the page pauses before the scroll goes on
+## m-P7 firefox 48s load 42.75
+{"skipped":220,"failed":3,"passed":11}
+  x 1 should count the steps of a wheel before and after a pause of the page as one movement
+  x 1 should keep its number when the page pauses before the older scroll turns back
+  x 1 should keep the number that is reached when the page pauses before the scroll goes on
+## m-M1 firefox 47s load 42.18
+{"skipped":220,"passed":7,"failed":7}
+  x 1 should end on the number of one key that turns back
+  x 1 should keep its number while the user's scroll goes on before it turns back
+  x 1 should keep its number while the field's own way goes on before it turns back
+  x 1 should keep its number when the page pauses before the older scroll turns back
+  x 1 should end on 50 after a scroll that goes on beyond its number and rests at 50
+  x 1 should end on 50 after a scroll that goes on beyond its number and rests at 50.25
+  x 1 should follow a scroll at once that goes on after the older one turned…
+## m-M2 firefox 38s load 43.29
+{"skipped":220,"passed":12,"failed":2}
+  x 1 should end on 50 after a scroll that goes on beyond its number and rests at 50
+  x 1 should end on 50 after a scroll that goes on beyond its number and rests at 50.25
+## m-M3 firefox 41s load 44.99
+{"skipped":220,"passed":10,"failed":4}
+  x 1 should keep its number while the user's scroll goes on before it turns back
+  x 1 should keep its number while the field's own way goes on before it turns back
+  x 1 should end on 50 after a scroll that goes on beyond its number and rests at 50
+  x 1 should end on 50 after a scroll that goes on beyond its number and rests at 50.25
+## m-M4 firefox 36s load 41.28
+{"skipped":220,"passed":13,"failed":1}
+  x 1 should go to its number when the browser drops the scroll to it
+## m-M5 firefox 42s load 39.82
+{"skipped":220,"passed":13,"failed":1}
+  x 1 should follow a finger that stays down, at once
+## m-M6 firefox 44s load 38.79
+{"skipped":220,"passed":9,"failed":5}
+  x 1 should keep its number while the user's scroll goes on before it turns back
+  x 1 should keep its number when the page pauses before the older scroll turns back
+  x 1 should end on 50 after a scroll that goes on beyond its number and rests at 50
+  x 1 should end on 50 after a scroll that goes on beyond its number and rests at 50.25
+  x 1 should follow a scroll at once that goes on after the older one turned…
+## m-M7 firefox 42s load 41.16
+{"skipped":220,"passed":13,"failed":1}
+  x 1 should end on 50 after a scroll that goes on beyond its number and rests at 50
+## m-M8 firefox 40s load 38.32
+{"skipped":220,"passed":11,"failed":3}
+  x 1 should follow a scroll at once that goes on after the older one turned…
+  x 1 should follow a scroll at once that begins after a key at rest
+  x 1 should follow a finger that stays down, at once
+## m-M9 firefox 51s load 36.44
+{"skipped":220,"passed":6,"failed":8}
+  x 1 should follow a turn back in the middle of its way
+  x 1 should end on the number of one key that turns back
+  x 1 should keep its number while the user's scroll goes on before it turns back
+  x 1 should keep its number while the field's own way goes on before it turns back
+  x 1 should keep its number when the page pauses before the older scroll turns back
+  x 1 should end on 50 after a scroll that goes on beyond its number and rests at 50
+  x 1 should end on 50 after a scroll that goes on beyond its number and rests at 50.25
+  x 1 should follow a scroll at once that goes on after the older one turned…
+## m-M10 firefox 41s load 42.09
+{"skipped":220,"passed":13,"failed":1}
+  x 1 should follow a scroll at once that begins after a key at rest
+## m-M11 firefox 43s load 43.56
+{"skipped":220,"passed":12,"failed":2}
+  x 1 should end on the number of one key that turns back
+  x 1 should keep its number while the field's own way goes on before it turns back
+## m-none webkit 29s load 43.54
+{"skipped":219,"passed":13}
+## m-P1 webkit 30s load 44.83
+{"skipped":219,"failed":2,"passed":11}
+  x 1 should count the steps of a wheel before and after a pause of the page as one movement
+  x 1 should keep its number when the page pauses before the older scroll turns back
+## m-P2 webkit 29s load 44.13
+{"skipped":219,"failed":1,"passed":12}
+  x 1 should count the steps of a wheel before and after a pause of the page as one movement
+## m-P4 webkit 30s load 44.83
+{"skipped":219,"failed":1,"passed":12}
+  x 1 should count the steps of a wheel before and after a pause of the page as one movement
+## m-P6 webkit 28s load 40.13
+{"skipped":219,"failed":2,"passed":11}
+  x 1 should count the steps of a wheel before and after a pause of the page as one movement
+  x 1 should keep its number when the page pauses before the older scroll turns back
+## m-P7 webkit 31s load 45.94
+{"skipped":219,"failed":2,"passed":11}
+  x 1 should count the steps of a wheel before and after a pause of the page as one movement
+  x 1 should keep its number when the page pauses before the older scroll turns back
+## m-M1 webkit 31s load 44.55
+{"skipped":219,"passed":7,"failed":6}
+  x 1 should keep its number while the user's scroll goes on before it turns back
+  x 1 should keep its number while the field's own way goes on before it turns back
+  x 1 should keep its number when the page pauses before the older scroll turns back
+  x 1 should end on 50 after a scroll that goes on beyond its number and rests at 50
+  x 1 should end on 50 after a scroll that goes on beyond its number and rests at 50.25
+  x 1 should follow a scroll at once that goes on after the older one turned…
+## m-M2 webkit 31s load 39.08
+{"skipped":219,"passed":11,"failed":2}
+  x 1 should end on 50 after a scroll that goes on beyond its number and rests at 50
+  x 1 should end on 50 after a scroll that goes on beyond its number and rests at 50.25
+## m-M3 webkit 30s load 38.82
+{"skipped":219,"passed":9,"failed":4}
+  x 1 should keep its number while the user's scroll goes on before it turns back
+  x 1 should keep its number while the field's own way goes on before it turns back
+  x 1 should end on 50 after a scroll that goes on beyond its number and rests at 50
+  x 1 should end on 50 after a scroll that goes on beyond its number and rests at 50.25
+## m-M4 webkit 28s load 36.51
+{"skipped":219,"passed":12,"failed":1}
+  x 1 should go to its number when the browser drops the scroll to it
+## m-M5 webkit 28s load 36.63
+{"skipped":219,"passed":12,"failed":1}
+  x 1 should follow a finger that stays down, at once
+## m-M6 webkit 29s load 36.84
+{"skipped":219,"passed":8,"failed":5}
+  x 1 should keep its number while the user's scroll goes on before it turns back
+  x 1 should keep its number when the page pauses before the older scroll turns back
+  x 1 should end on 50 after a scroll that goes on beyond its number and rests at 50
+  x 1 should end on 50 after a scroll that goes on beyond its number and rests at 50.25
+  x 1 should follow a scroll at once that goes on after the older one turned…
+## m-M7 webkit 26s load 33.93
+{"skipped":219,"passed":12,"failed":1}
+  x 1 should end on 50 after a scroll that goes on beyond its number and rests at 50
+## m-M8 webkit 27s load 36.98
+{"skipped":219,"passed":10,"failed":3}
+  x 1 should follow a scroll at once that goes on after the older one turned…
+  x 1 should follow a scroll at once that begins after a key at rest
+  x 1 should follow a finger that stays down, at once
+## m-M9 webkit 27s load 37.99
+{"skipped":219,"passed":7,"failed":6}
+  x 1 should keep its number while the user's scroll goes on before it turns back
+  x 1 should keep its number while the field's own way goes on before it turns back
+  x 1 should keep its number when the page pauses before the older scroll turns back
+  x 1 should end on 50 after a scroll that goes on beyond its number and rests at 50
+  x 1 should end on 50 after a scroll that goes on beyond its number and rests at 50.25
+  x 1 should follow a scroll at once that goes on after the older one turned…
+## m-M10 webkit 29s load 39.04
+{"skipped":219,"passed":12,"failed":1}
+  x 1 should follow a scroll at once that begins after a key at rest
+## m-M11 webkit 28s load 36.18
+{"skipped":219,"passed":12,"failed":1}
+  x 1 should keep its number while the field's own way goes on before it turns back
+## m-P5 chromium 249s load 65.43
+{"passed":154,"failed":2}
+  x 1 should go as far with a fling as a scroll container without snapping
+  x 1 should reach the first number at once when the page changes it during a movement and right after it
+## m-P5 firefox 244s load 84.68
+{"passed":131,"skipped":22,"failed":1}
+  x 1 should reach the first number at once when the page changes it during a movement and right after it
+## m-P5 webkit 203s load 71.44
+{"passed":126,"skipped":23,"failed":3}
+  x 1 should go 4 after 26 small steps of 8 pixels
+  x 1 should round 40 quick notches once
+  x 1 should reach the first number at once when the page changes it during a movement and right after it

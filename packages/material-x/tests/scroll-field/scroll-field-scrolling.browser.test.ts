@@ -11,6 +11,7 @@ import {
   getScroller,
   glide,
   holdMovement,
+  pausePage,
   readMiddle,
   readShown,
   recordEvents,
@@ -674,6 +675,36 @@ describe("The user's scrolling and the field's own way", () => {
 
     expect(field.value).toBe(22);
     expect(went - ended).toBeLessThan(REST_MS / 2);
+  });
+
+  it('should count the steps of a wheel before and after a pause of the page as one movement', async () => {
+    const field = await createField({ value: '40' });
+    const scroller = getScroller(field);
+    const log = recordEvents(field);
+    await whenFree();
+    // Two steps are one row, so a field that rests in the pause is on a number
+    // and fires its `change` there.
+    const turnByRow = () => {
+      for (let step = 0; step < 2; step += 1) {
+        scroller.dispatchEvent(new WheelEvent('wheel', { deltaY: ROW / 2 }));
+        scroller.scrollBy({ top: ROW / 2, behavior: 'instant' });
+        scroller.dispatchEvent(new Event('scroll'));
+      }
+    };
+
+    turnByRow();
+    await pausePage(scroller, turnByRow);
+    // The steps after the pause have started the whole rest again.
+    await new Promise((resolve) => {
+      setTimeout(resolve, REST_MS / 2);
+    });
+    turnByRow();
+    await whenRested(field);
+
+    expect({ middle: readMiddle(field).text, log }).toStrictEqual({
+      middle: '43',
+      log: ['input 41', 'input 42', 'input 43', 'change 43'],
+    });
   });
 
   it(
@@ -2392,6 +2423,252 @@ describe('Many quick keys', () => {
       middle: readMiddle(field).text,
       events: log.length,
     }).toStrictEqual({ value: 48, middle: '48', events: 64 });
+  });
+
+  it('should end on the number of one key that turns back', async () => {
+    const field = await createField({ value: '40' });
+    getRange(field).focus();
+    await userEvent.keyboard('{ArrowDown}'.repeat(20));
+    const log = recordEvents(field);
+
+    await userEvent.keyboard('{PageUp}');
+    await whenRested(field);
+
+    expect({ middle: readMiddle(field).text, log }).toStrictEqual({
+      middle: '50',
+      log: ['input 50', 'change 50'],
+    });
+  });
+
+  it(
+    "should end on the number of a key that turns a wheel's glide back",
+    { tags: ['playwright'] },
+    async () => {
+      const field = await createField({ value: '40' });
+      const scroller = getScroller(field);
+      const log = recordEvents(field);
+      let number = 0;
+      field.addEventListener(
+        'keydown',
+        () => {
+          log.length = 0;
+          field.addEventListener(
+            'input',
+            () => {
+              number = field.value;
+            },
+            { once: true },
+          );
+        },
+        { capture: true },
+      );
+      getRange(field).focus();
+      const turned = new Promise((resolve) => {
+        scroller.addEventListener('wheel', resolve, { once: true });
+      });
+
+      // One event, so that none is still to come after the key.
+      await commands.wheel(...centreOf(field), 3 * NOTCH);
+      await turned;
+      await expect
+        .poll(() => scroller.scrollTop, { interval: 5, timeout: 5000 })
+        .toBeGreaterThan(41 * ROW);
+      await userEvent.keyboard('{PageUp}');
+      await whenRested(field);
+
+      expect({ middle: readMiddle(field).text, log }).toStrictEqual({
+        middle: String(number),
+        log: [`input ${number}`, `change ${number}`],
+      });
+    },
+  );
+});
+
+describe('A key while the field still scrolls', () => {
+  /**
+   * Stands in for the browser's scrolling around one key. Unless `after` waits,
+   * all of it is in the key's own task, so a pause of the browser can't end the
+   * movement in it.
+   */
+  async function pressInScroll(
+    key: string,
+    before: (scroller: HTMLElement) => void,
+    after: (scroller: HTMLElement) => Promise<void> | void,
+  ) {
+    const field = await createField({ value: '40' });
+    const scroller = getScroller(field);
+    const log = recordEvents(field);
+    await whenFree();
+    field.addEventListener('keydown', () => before(scroller), {
+      capture: true,
+      once: true,
+    });
+    // The field fires it after it has begun to scroll to the key's number.
+    const scrolled = new Promise<void>((resolve) => {
+      field.addEventListener('change', () => resolve(after(scroller)), {
+        once: true,
+      });
+    });
+    getRange(field).focus();
+
+    await userEvent.keyboard(key);
+    await scrolled;
+    await whenRested(field);
+
+    // Without the size, whose animation can outlast the rest on a busy machine.
+    const { text, offset } = readMiddle(field);
+
+    return { middle: { text, offset }, log };
+  }
+
+  /** Moves the scroll position to each of some places, with its event. */
+  function scrollBy(scroller: HTMLElement, ...places: readonly number[]): void {
+    for (const place of places) {
+      scroller.scrollTo({ top: place * ROW, behavior: 'instant' });
+      scroller.dispatchEvent(new Event('scroll'));
+    }
+  }
+
+  it.each([
+    {
+      name: "the user's scroll",
+      before: (scroller: HTMLElement) => scrollBy(scroller, 42, 44),
+    },
+    {
+      name: "the field's own way",
+      before: (scroller: HTMLElement) => {
+        // The last step is a slow one, after which the field goes to 44.
+        scrollBy(scroller, 42, 44 + 15 / ROW, 44 + 16 / ROW);
+        scroller.dispatchEvent(new Event('scrollend'));
+      },
+    },
+  ])(
+    'should keep its number while $name goes on before it turns back',
+    async ({ before }) => {
+      const result = await pressInScroll('{ArrowUp}', before, (scroller) => {
+        // An event without a move comes first.
+        scroller.dispatchEvent(new Event('scroll'));
+        scrollBy(scroller, 45.5, 47, 45, 43);
+      });
+
+      expect(result).toStrictEqual({
+        middle: { text: '43', offset: 0 },
+        log: ['input 42', 'input 44', 'input 43', 'change 43'],
+      });
+    },
+  );
+
+  it('should keep its number when the page pauses before the older scroll turns back', async () => {
+    const result = await pressInScroll(
+      '{ArrowUp}',
+      (scroller) => scrollBy(scroller, 42, 44),
+      async (scroller) => {
+        scrollBy(scroller, 45.5, 47);
+        await pausePage(scroller, () => scrollBy(scroller, 45, 43));
+      },
+    );
+
+    expect(result).toStrictEqual({
+      middle: { text: '43', offset: 0 },
+      log: ['input 42', 'input 44', 'input 43', 'change 43'],
+    });
+  });
+
+  it.each([50, 50.25])(
+    'should end on 50 after a scroll that goes on beyond its number and rests at %d',
+    async (end) => {
+      const result = await pressInScroll(
+        '{ArrowDown}',
+        (scroller) => scrollBy(scroller, 42, 44),
+        (scroller) => scrollBy(scroller, 46.5, end),
+      );
+
+      expect(result).toStrictEqual({
+        middle: { text: '50', offset: 0 },
+        log: [
+          'input 42',
+          'input 44',
+          'input 45',
+          'change 45',
+          'input 50',
+          'change 50',
+        ],
+      });
+    },
+  );
+
+  it.each([
+    {
+      name: 'that goes on after the older one turned round',
+      before: [42, 44],
+      key: '{ArrowUp}',
+      after: [45.5, 47, 44, 41, 39],
+      log: ['input 42', 'input 44', 'input 43', 'change 43'],
+      numbers: [41, 39],
+    },
+    {
+      name: 'that begins after a key at rest',
+      before: [],
+      key: '{ArrowDown}',
+      after: [42, 44, 46],
+      log: ['input 41', 'change 41'],
+      numbers: [44, 46],
+    },
+  ])(
+    'should follow a scroll at once $name',
+    async ({ before, key, after, log, numbers }) => {
+      const result = await pressInScroll(
+        key,
+        (scroller) => scrollBy(scroller, ...before),
+        (scroller) => scrollBy(scroller, ...after),
+      );
+
+      expect(result.log).toStrictEqual([
+        ...log,
+        ...numbers.map((number) => `input ${number}`),
+        `change ${numbers.at(-1)}`,
+      ]);
+    },
+  );
+
+  it('should go to its number when the browser drops the scroll to it', async () => {
+    const result = await pressInScroll(
+      '{ArrowUp}',
+      (scroller) => {
+        scrollBy(scroller, 42, 44);
+        // The event of this move comes only after the key.
+        scroller.scrollTo({ top: 44 * ROW + 20, behavior: 'instant' });
+        vi.spyOn(scroller, 'scrollTo').mockImplementationOnce(() => {});
+      },
+      (scroller) => {
+        scroller.dispatchEvent(new Event('scroll'));
+      },
+    );
+
+    expect(result).toStrictEqual({
+      middle: { text: '43', offset: 0 },
+      log: ['input 42', 'input 44', 'input 43', 'change 43'],
+    });
+  });
+
+  it('should follow a finger that stays down, at once', async () => {
+    const result = await pressInScroll(
+      '{ArrowDown}',
+      (scroller) => {
+        // The finger isn't lifted in this test.
+        scroller.dispatchEvent(new Event('touchstart'));
+        scrollBy(scroller, 42, 44);
+      },
+      (scroller) => scrollBy(scroller, 46, 48),
+    );
+
+    expect(result.log).toStrictEqual([
+      'input 42',
+      'input 44',
+      'input 45',
+      'change 45',
+      'input 48',
+    ]);
   });
 });
 
