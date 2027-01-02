@@ -1,0 +1,22 @@
+// Does a page lose the cross-fade when it is left before its first frame, in two builds?
+// Run in packages/site, from a copy of this file there: BASE=<dist> NEW=<dist> node cross-fade-first-frame.ts
+import { serveSite } from './tests/support/serve.ts';
+import { launchBrowser } from './tests/support/site.ts';
+const { BASE, NEW, TURNS = '25' } = process.env; const browser = await launchBrowser();
+for (const waits of [false, true]) for (const [name, dir] of [['base', BASE!], ['new', NEW!]] as const) {
+  const server = await serveSite(dir); const lost: string[] = []; let early = 0, lostEarly = 0, lostLate = 0;
+  for (let turn = 0; turn < Number(TURNS); turn++) {
+    const context = await browser.newContext({ viewport: { width: 1280, height: 800 }, reducedMotion: 'no-preference' });
+    await context.addInitScript(() => { (window as any).reveal = new Promise((done) => addEventListener('pagereveal', (event: any) => { (window as any).isRevealed = true; done(!!event.viewTransition); }, { once: true })); 
+      addEventListener('pageswap', (event: any) => sessionStorage.setItem('left', JSON.stringify({ transition: !!event.viewTransition, painted: performance.getEntriesByName('first-contentful-paint').length, revealed: !!(window as any).isRevealed }))); });
+    const page = await context.newPage(); await page.goto(server.url + 'material-x/components/');
+    if (waits) await page.waitForFunction(() => performance.getEntriesByName('first-contentful-paint').length > 0);
+    await page.locator('.frame > mx-navigation-rail > mx-navigation-item[href$="/spec/"]').click(); await page.waitForURL(/\/spec\/$/u);
+    const press = await page.evaluate(() => (window as any).reveal); const left = await page.evaluate(() => sessionStorage.getItem('left'));
+    const isEarly = !JSON.parse(left ?? '{}').painted; if (isEarly) early++;
+    if (!press) { lost.push(left!); if (isEarly) lostEarly++; else lostLate++; }
+    await context.close();
+  }
+  console.log(name, waits ? 'pressed after the first contentful paint' : 'pressed once the page has loaded', '|', TURNS, 'presses,', early, 'left with no paint recorded | no transition:', lost.length, '(with no paint', lostEarly + ', painted', lostLate + ')', [...new Set(lost)].join(' ')); await server.close();
+}
+await browser.close();

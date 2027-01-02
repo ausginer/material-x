@@ -1,0 +1,3 @@
+import { ENGINE, launchBrowser } from './tests/support/site.ts';
+const browser = await launchBrowser(); const page = await browser.newPage(); await page.setContent('<p style="width:100px;font:16px monospace">m3.material.io/components/buttons/specs</p>');
+console.log(ENGINE, browser.version(), 'an address in a 100px box, with no rule that divides a word:', await page.evaluate(() => { const t = document.querySelector('p')!.firstChild as Text, r = document.createRange(); let top = NaN, out = ''; for (let i = 0; i < t.length; i++) { r.setStart(t, i); r.setEnd(t, i + 1); const b = r.getBoundingClientRect(); if (Math.abs(b.top - top) > 3) out += ' | '; out += t.data[i]; top = b.top; } return out; })); await browser.close();

@@ -1,0 +1,9 @@
+// Where does WebKit draw the bars of Home's size chart in two builds? Each page in a browser of its own.
+import { serveSite } from './tests/support/serve.ts';
+import { ENGINE, launchBrowser, openPage, waitForChrome } from './tests/support/site.ts';
+const servers = await Promise.all([serveSite(process.env['BASE']!), serveSite(process.env['NEW']!)]);
+for (const width of process.env['WIDTHS']!.split(',').map(Number)) { const read: number[][] = [];
+  for (const { url } of servers) { const browser = await launchBrowser(); const page = await openPage(browser, { viewport: { width, height: 800 }, reducedMotion: 'reduce' }); page.setDefaultTimeout(30000); await page.goto(url + 'material-x/'); await waitForChrome(page); await page.waitForTimeout(600);
+    read.push(await page.evaluate(() => [...document.querySelectorAll('.size-chart li, .size-bar, .size-chart code')].flatMap((e) => { const b = e.getBoundingClientRect(); return e.localName === 'code' ? [b.left + b.width / 2] : [b.left, b.width]; }))); await browser.close(); }
+  const d = read[0]!.map((v, i) => v - read[1]![i]!); console.log(ENGINE, width, 'the most', Math.max(...d.map(Math.abs)).toFixed(2), 'of', d.length, '| base first items', read[0]!.slice(0, 5).map((v) => v.toFixed(2)).join(' '), '| new', read[1]!.slice(0, 5).map((v) => v.toFixed(2)).join(' ')); }
+process.exit(0);

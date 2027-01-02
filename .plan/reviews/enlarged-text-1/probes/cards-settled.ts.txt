@@ -1,0 +1,15 @@
+// Do the previous and next cards have the same boxes in two builds, in the row that holds them, once two readings in a row agree?
+// Run in packages/site, from a copy of this file there: BASE=<dist> NEW=<dist> PAGES=a/,b/ SITE_ENGINE=<engine> node cards-settled.ts
+import { serveSite } from './tests/support/serve.ts';
+import { ENGINE, launchBrowser, openPage, waitForFonts } from './tests/support/site.ts';
+const servers = await Promise.all([serveSite(process.env['BASE']!), serveSite(process.env['NEW']!)]);
+const widths = [...Array.from({ length: 45 }, (_, i) => 320 + i), 390, 412, 599, 600, 700, 840, 1200, 1440];
+const read = () => { const row = document.querySelector('.neighbors')!.getBoundingClientRect(); const r = document.createRange(); return JSON.stringify([...document.querySelectorAll('.neighbors mx-link-card')].map((card) => { const b = card.shadowRoot!.querySelector('.host')!.getBoundingClientRect(); r.selectNodeContents(card.querySelector('.neighbor-title')!); return [b.left - row.left, b.top - row.top, b.width, b.height, new Set([...r.getClientRects()].map((x) => x.top)).size].map((v) => Math.round(v * 10) / 10); })); };
+const late = (ms: number) => new Promise<never>((_, reject) => setTimeout(() => reject(new Error('no answer in ' + ms + 'ms')), ms));
+let same = 0;
+for (const path of process.env['PAGES']!.split(',')) { const browser = await launchBrowser(); try { await Promise.race([late(120000), (async () => {
+  const pages = await Promise.all(servers.map(async ({ url }) => { const page = await openPage(browser, { viewport: { width: 320, height: 800 }, reducedMotion: 'reduce' }); await page.goto(url + path); await waitForFonts(page); return page; }));
+  const other: string[] = [];
+  for (const width of widths) { const [a, b] = await Promise.all(pages.map(async (page) => { await page.setViewportSize({ width, height: 800 }); let last = '', next = await page.evaluate(read); while (next !== last) { await page.waitForTimeout(60); last = next; next = await page.evaluate(read); } return next; })); const x = JSON.parse(a!).flat(), y = JSON.parse(b!).flat(); if (x.some((v: number, i: number) => Math.abs(v - y[i]) > 0.25)) other.push(String(width)); }
+  if (other.length) console.log(ENGINE, '/' + path, 'other at', other[0] + '-' + other.at(-1), other.length, 'widths'); else same++; })()]); } catch (error) { console.log(ENGINE, '/' + path, String(error).split('\n')[0]); } await browser.close().catch(() => {}); }
+console.log(ENGINE, same, 'of', process.env['PAGES']!.split(',').length, 'pages the same at each of', widths.length, 'widths'); process.exit(0);

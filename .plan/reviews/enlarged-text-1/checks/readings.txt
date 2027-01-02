@@ -1,0 +1,463 @@
+Readings for the feature proof of #1349 at 56a1ad94c, 2027-01-01 and 2027-01-02, on a machine that other sessions used (load 25 to 60).
+"main" and "base" are a build of 5c538454f whose titles have the size of RD-292 property 5. "branch", "head" and "new" are a build of 56a1ad94c.
+
+1. Home's bands and the coverage cards: how far a line of text ends past the content's edge (probes/home-parts.ts.txt)
+"nearest names" is the space between two names of the size chart in one line. 0.0 is two names that touch.
+
+The branch
+chromium /material-x/ 240px 100% nearest names 9.8 checkbox|slider section.home-band home-why: Component values come fr <p.> 3.6 past, 20.4 from the edge
+chromium /material-x/ 248px 100% nearest names 12.5 checkbox|slider 
+chromium /material-x/ 256px 100% nearest names 15.1 checkbox|slider 
+chromium /material-x/ 264px 100% nearest names 3.4 switch|checkbox section.home-band home-why: checkbox <code.> 4.0 past, 20.0 from the edge
+chromium /material-x/ 272px 100% nearest names 4.7 switch|checkbox section.home-band home-why: checkbox <code.> 4.0 past, 20.0 from the edge
+chromium /material-x/ 280px 100% nearest names 6.1 switch|checkbox section.home-band home-why: checkbox <code.> 4.0 past, 20.0 from the edge
+chromium /material-x/ 288px 100% nearest names 7.8 switch|checkbox section.home-band home-why: checkbox <code.> 3.4 past, 20.6 from the edge ; div.coverage: available <span.> 18.9 past, 5.1 from the edge
+chromium /material-x/ 296px 100% nearest names 9.8 switch|checkbox section.home-band home-why: checkbox <code.> 2.4 past, 21.6 from the edge ; div.coverage: available <span.> 10.9 past, 13.1 from the edge
+chromium /material-x/ 300px 100% nearest names 10.8 switch|checkbox section.home-band home-why: checkbox <code.> 1.9 past, 22.1 from the edge ; div.coverage: available <span.> 6.9 past, 17.1 from the edge
+chromium /material-x/ 304px 100% nearest names 11.8 switch|checkbox section.home-band home-why: checkbox <code.> 1.4 past, 22.6 from the edge ; div.coverage: available <span.> 2.9 past, 21.1 from the edge
+chromium /material-x/ 312px 100% nearest names 13.8 switch|checkbox 
+chromium /material-x/ 319px 100% nearest names 15.5 switch|checkbox 
+chromium /material-x/ 320px 100% nearest names 15.8 switch|checkbox 
+chromium /material-x/ 340px 100% nearest names 20.8 switch|checkbox 
+chromium /material-x/ 359px 100% nearest names 25.5 switch|checkbox 
+chromium /material-x/ 360px 100% nearest names 25.8 switch|checkbox 
+chromium /material-x/ 412px 100% nearest names 28.9 icon-button|switch 
+chromium /material-x/ 600px 100% nearest names 47.9 icon-button|switch 
+chromium /material-x/ 840px 100% nearest names 21.8 switch|checkbox 
+chromium /material-x/ 320px 130% nearest names 22.7 checkbox|slider 
+chromium /material-x/ 340px 130% nearest names 7.5 switch|checkbox section.home-band home-why: checkbox <code.> 4.0 past, 20.0 from the edge
+chromium /material-x/ 359px 130% nearest names 11.8 switch|checkbox section.home-band home-why: checkbox <code.> 2.4 past, 21.6 from the edge ; div.coverage: available <span.> 13.9 past, 10.1 from the edge
+chromium /material-x/ 360px 130% nearest names 12.0 switch|checkbox section.home-band home-why: checkbox <code.> 2.3 past, 21.7 from the edge
+chromium /material-x/ 390px 130% nearest names 19.5 switch|checkbox 
+chromium /material-x/ 412px 130% nearest names 25.0 switch|checkbox 
+chromium /material-x/ 320px 150% nearest names 13.3 checkbox|slider 
+chromium /material-x/ 340px 150% nearest names 20.0 checkbox|slider 
+chromium /material-x/ 359px 150% nearest names 26.3 checkbox|slider 
+chromium /material-x/ 360px 150% nearest names 26.7 checkbox|slider 
+chromium /material-x/ 390px 150% nearest names 10.2 switch|checkbox section.home-band home-why: checkbox <code.> 3.9 past, 20.1 from the edge
+chromium /material-x/ 412px 150% nearest names 15.7 switch|checkbox section.home-band home-why: checkbox <code.> 1.1 past, 22.9 from the edge
+chromium /material-x/ 320px 200% nearest names 0.0 checkbox|slider section.home-band home-why: 80.5 <strong.why-size> 22.1 past, 1.9 from the edge
+chromium /material-x/ 340px 200% nearest names 1.0 checkbox|slider section.home-band home-why: 80.5 <strong.why-size> 2.1 past, 21.9 from the edge ; div.coverage: available <span.> 12.3 past, 11.8 from the edge
+chromium /material-x/ 359px 200% nearest names 5.7 checkbox|slider 
+chromium /material-x/ 360px 200% nearest names 6.0 checkbox|slider 
+chromium /material-x/ 390px 200% nearest names 13.6 checkbox|slider 
+chromium /material-x/ 412px 200% nearest names 20.9 checkbox|slider 
+chromium /material-x/ 600px 200% nearest names 12.1 switch|checkbox section.home-band home-why: checkbox <code.> 4.0 past, 20.0 from the edge
+chromium /material-x/ 840px 200% nearest names 2.0 checkbox|slider section.home-band home-why: Component values come fr <p.> 6.6 past, 57.4 from the edge
+chromium /roadmap/ 240px 100%  section.coverage: 35 <strong.coverage-available> 7.6 past, 16.4 from the edge
+chromium /roadmap/ 248px 100%  
+chromium /roadmap/ 256px 100%  
+chromium /roadmap/ 264px 100%  
+chromium /roadmap/ 272px 100%  
+chromium /roadmap/ 280px 100%  
+chromium /roadmap/ 288px 100%  
+chromium /roadmap/ 296px 100%  
+chromium /roadmap/ 300px 100%  section.coverage: available <span.> 22.9 past, 1.1 from the edge
+chromium /roadmap/ 304px 100%  section.coverage: available <span.> 18.9 past, 5.1 from the edge
+chromium /roadmap/ 312px 100%  section.coverage: available <span.> 10.9 past, 13.1 from the edge
+chromium /roadmap/ 319px 100%  section.coverage: available <span.> 3.9 past, 20.1 from the edge
+chromium /roadmap/ 320px 100%  section.coverage: available <span.> 2.9 past, 21.1 from the edge
+chromium /roadmap/ 340px 100%  
+chromium /roadmap/ 359px 100%  
+chromium /roadmap/ 360px 100%  
+chromium /roadmap/ 412px 100%  
+chromium /roadmap/ 600px 100%  
+chromium /roadmap/ 840px 100%  
+chromium /roadmap/ 320px 130%  
+chromium /roadmap/ 340px 130%  
+chromium /roadmap/ 359px 130%  
+chromium /roadmap/ 360px 130%  
+chromium /roadmap/ 390px 130%  
+chromium /roadmap/ 412px 130%  
+chromium /roadmap/ 320px 150%  section.coverage: 35 <strong.coverage-available> 6.2 past, 17.8 from the edge
+chromium /roadmap/ 340px 150%  
+chromium /roadmap/ 359px 150%  
+chromium /roadmap/ 360px 150%  
+chromium /roadmap/ 390px 150%  
+chromium /roadmap/ 412px 150%  
+chromium /roadmap/ 320px 200%  section.coverage: in progress <span.> 15.3 past, 8.7 from the edge
+chromium /roadmap/ 340px 200%  
+chromium /roadmap/ 359px 200%  section.coverage: available <span.> 9.3 past, 14.8 from the edge
+chromium /roadmap/ 360px 200%  
+chromium /roadmap/ 390px 200%  
+chromium /roadmap/ 412px 200%  
+chromium /roadmap/ 600px 200%  
+chromium /roadmap/ 840px 200%
+
+main
+chromium /material-x/ 240px 100% nearest names -4.2 switch|checkbox section.home-band home-why: Generated from the spec, <h3.> 22.1 past, 1.9 from the edge ; div.coverage: available <span.> 66.9 past, -42.9 from the edge ; section.home-band home-spec: Material 3 content by Go <p.home-attribution> 35.4 past, -11.4 from the edge ; section.home-band home-closing: Start reading now, befor <h2.> 18.1 past, 5.9 from the edge
+chromium /material-x/ 248px 100% nearest names -2.2 switch|checkbox section.home-band home-why: Generated from the spec, <h3.> 14.1 past, 9.9 from the edge ; div.coverage: available <span.> 58.9 past, -34.9 from the edge ; section.home-band home-spec: Material 3 content by Go <p.home-attribution> 27.4 past, -3.4 from the edge ; section.home-band home-closing: Start reading now, befor <h2.> 10.1 past, 13.9 from the edge
+chromium /material-x/ 256px 100% nearest names -0.2 switch|checkbox section.home-band home-why: checkbox <code.> 7.4 past, 16.6 from the edge ; div.coverage: available <span.> 50.9 past, -26.9 from the edge ; section.home-band home-spec: Material 3 content by Go <p.home-attribution> 19.4 past, 4.6 from the edge ; section.home-band home-closing: Start reading now, befor <h2.> 2.1 past, 21.9 from the edge
+chromium /material-x/ 264px 100% nearest names 1.8 switch|checkbox section.home-band home-why: checkbox <code.> 6.4 past, 17.6 from the edge ; div.coverage: available <span.> 42.9 past, -18.9 from the edge ; section.home-band home-spec: Material 3 content by Go <p.home-attribution> 11.4 past, 12.6 from the edge
+chromium /material-x/ 272px 100% nearest names 3.8 switch|checkbox section.home-band home-why: checkbox <code.> 5.4 past, 18.6 from the edge ; div.coverage: available <span.> 34.9 past, -10.9 from the edge ; section.home-band home-spec: Material 3 content by Go <p.home-attribution> 3.4 past, 20.6 from the edge
+chromium /material-x/ 280px 100% nearest names 5.8 switch|checkbox section.home-band home-why: checkbox <code.> 4.4 past, 19.6 from the edge ; div.coverage: available <span.> 26.9 past, -2.9 from the edge
+chromium /material-x/ 288px 100% nearest names 7.8 switch|checkbox section.home-band home-why: checkbox <code.> 3.4 past, 20.6 from the edge ; div.coverage: available <span.> 18.9 past, 5.1 from the edge
+chromium /material-x/ 296px 100% nearest names 9.8 switch|checkbox section.home-band home-why: checkbox <code.> 2.4 past, 21.6 from the edge ; div.coverage: available <span.> 10.9 past, 13.1 from the edge
+chromium /material-x/ 300px 100% nearest names 10.8 switch|checkbox section.home-band home-why: checkbox <code.> 1.9 past, 22.1 from the edge ; div.coverage: available <span.> 6.9 past, 17.1 from the edge
+chromium /material-x/ 304px 100% nearest names 11.8 switch|checkbox section.home-band home-why: checkbox <code.> 1.4 past, 22.6 from the edge ; div.coverage: available <span.> 2.9 past, 21.1 from the edge
+chromium /material-x/ 312px 100% nearest names 13.8 switch|checkbox 
+chromium /material-x/ 319px 100% nearest names 15.5 switch|checkbox 
+chromium /material-x/ 320px 100% nearest names 15.8 switch|checkbox 
+chromium /material-x/ 340px 100% nearest names 20.8 switch|checkbox 
+chromium /material-x/ 359px 100% nearest names 25.5 switch|checkbox 
+chromium /material-x/ 360px 100% nearest names 25.8 switch|checkbox 
+chromium /material-x/ 412px 100% nearest names 28.9 icon-button|switch 
+chromium /material-x/ 600px 100% nearest names 47.9 icon-button|switch 
+chromium /material-x/ 840px 100% nearest names 21.8 switch|checkbox 
+chromium /material-x/ 320px 130% nearest names 2.0 switch|checkbox section.home-band home-why: checkbox <code.> 7.3 past, 16.7 from the edge ; div.coverage: available <span.> 52.8 past, -28.8 from the edge
+chromium /material-x/ 340px 130% nearest names 7.0 switch|checkbox section.home-band home-why: checkbox <code.> 4.8 past, 19.2 from the edge ; div.coverage: available <span.> 32.8 past, -8.8 from the edge
+chromium /material-x/ 359px 130% nearest names 11.8 switch|checkbox section.home-band home-why: checkbox <code.> 2.4 past, 21.6 from the edge ; div.coverage: available <span.> 13.8 past, 10.2 from the edge
+chromium /material-x/ 360px 130% nearest names 12.0 switch|checkbox section.home-band home-why: checkbox <code.> 2.3 past, 21.7 from the edge ; div.coverage: available <span.> 12.8 past, 11.2 from the edge
+chromium /material-x/ 390px 130% nearest names 19.5 switch|checkbox 
+chromium /material-x/ 412px 130% nearest names 25.0 switch|checkbox 
+chromium /material-x/ 320px 150% nearest names -7.3 switch|checkbox section.home-band home-why: checkbox <code.> 12.6 past, 11.4 from the edge ; div.coverage: available <span.> 96.9 past, -72.9 from the edge ; section.home-band home-spec: The release of each page <li.> 14.6 past, 9.4 from the edge ; section.home-band home-closing: Start reading now, befor <h2.> 4.3 past, 19.7 from the edge
+chromium /material-x/ 340px 150% nearest names -2.3 switch|checkbox section.home-band home-why: checkbox <code.> 10.1 past, 13.9 from the edge ; div.coverage: available <span.> 76.9 past, -52.9 from the edge
+chromium /material-x/ 359px 150% nearest names 2.4 switch|checkbox section.home-band home-why: checkbox <code.> 7.7 past, 16.3 from the edge ; div.coverage: available <span.> 57.9 past, -33.9 from the edge
+chromium /material-x/ 360px 150% nearest names 2.7 switch|checkbox section.home-band home-why: checkbox <code.> 7.6 past, 16.4 from the edge ; div.coverage: available <span.> 56.9 past, -32.9 from the edge
+chromium /material-x/ 390px 150% nearest names 10.2 switch|checkbox section.home-band home-why: checkbox <code.> 3.9 past, 20.1 from the edge ; div.coverage: available <span.> 26.9 past, -2.9 from the edge
+chromium /material-x/ 412px 150% nearest names 15.7 switch|checkbox section.home-band home-why: checkbox <code.> 1.1 past, 22.9 from the edge ; div.coverage: available <span.> 4.9 past, 19.1 from the edge
+chromium /material-x/ 320px 200% nearest names -30.4 switch|checkbox section.home-band home-why: Generated from the spec, <h3.> 43.6 past, -19.6 from the edge ; div.coverage: available <span.> 206.9 past, -182.9 from the edge ; section.home-band home-spec: Every page as Markdown,  <li.> 53.6 past, -29.6 from the edge ; section.home-band home-closing: Start reading now, befor <h2.> 22.3 past, 1.7 from the edge
+chromium /material-x/ 340px 200% nearest names -25.4 switch|checkbox section.home-band home-why: Generated from the spec, <h3.> 23.6 past, 0.4 from the edge ; div.coverage: available <span.> 186.9 past, -162.9 from the edge ; section.home-band home-spec: Every page as Markdown,  <li.> 33.6 past, -9.6 from the edge ; section.home-band home-closing: Start reading now, befor <h2.> 2.3 past, 21.7 from the edge
+chromium /material-x/ 359px 200% nearest names -20.7 switch|checkbox section.home-band home-why: checkbox <code.> 20.9 past, 3.1 from the edge ; div.coverage: available <span.> 167.9 past, -143.9 from the edge ; section.home-band home-spec: Every page as Markdown,  <li.> 14.6 past, 9.4 from the edge
+chromium /material-x/ 360px 200% nearest names -20.4 switch|checkbox section.home-band home-why: checkbox <code.> 20.8 past, 3.2 from the edge ; div.coverage: available <span.> 166.9 past, -142.9 from the edge ; section.home-band home-spec: Every page as Markdown,  <li.> 13.6 past, 10.4 from the edge
+chromium /material-x/ 390px 200% nearest names -12.9 switch|checkbox section.home-band home-why: checkbox <code.> 17.1 past, 6.9 from the edge ; div.coverage: available <span.> 136.9 past, -112.9 from the edge
+chromium /material-x/ 412px 200% nearest names -7.4 switch|checkbox section.home-band home-why: checkbox <code.> 14.3 past, 9.7 from the edge ; div.coverage: available <span.> 114.9 past, -90.9 from the edge
+chromium /material-x/ 600px 200% nearest names 11.6 switch|checkbox section.home-band home-why: checkbox <code.> 4.8 past, 19.2 from the edge ; div.coverage: available <span.> 38.9 past, -14.9 from the edge
+chromium /material-x/ 840px 200% nearest names -24.4 switch|checkbox section.home-band home-why: Generated from the spec, <h3.> 43.6 past, 20.4 from the edge
+chromium /roadmap/ 240px 100%  section.coverage: available <span.> 82.9 past, -58.9 from the edge
+chromium /roadmap/ 248px 100%  section.coverage: available <span.> 74.9 past, -50.9 from the edge
+chromium /roadmap/ 256px 100%  section.coverage: available <span.> 66.9 past, -42.9 from the edge
+chromium /roadmap/ 264px 100%  section.coverage: available <span.> 58.9 past, -34.9 from the edge
+chromium /roadmap/ 272px 100%  section.coverage: available <span.> 50.9 past, -26.9 from the edge
+chromium /roadmap/ 280px 100%  section.coverage: available <span.> 42.9 past, -18.9 from the edge
+chromium /roadmap/ 288px 100%  section.coverage: available <span.> 34.9 past, -10.9 from the edge
+chromium /roadmap/ 296px 100%  section.coverage: available <span.> 26.9 past, -2.9 from the edge
+chromium /roadmap/ 300px 100%  section.coverage: available <span.> 22.9 past, 1.1 from the edge
+chromium /roadmap/ 304px 100%  section.coverage: available <span.> 18.9 past, 5.1 from the edge
+chromium /roadmap/ 312px 100%  section.coverage: available <span.> 10.9 past, 13.1 from the edge
+chromium /roadmap/ 319px 100%  section.coverage: available <span.> 3.9 past, 20.1 from the edge
+chromium /roadmap/ 320px 100%  section.coverage: available <span.> 2.9 past, 21.1 from the edge
+chromium /roadmap/ 340px 100%  
+chromium /roadmap/ 359px 100%  
+chromium /roadmap/ 360px 100%  
+chromium /roadmap/ 412px 100%  
+chromium /roadmap/ 600px 100%  
+chromium /roadmap/ 840px 100%  
+chromium /roadmap/ 320px 130%  section.coverage: available <span.> 68.8 past, -44.8 from the edge
+chromium /roadmap/ 340px 130%  section.coverage: available <span.> 48.8 past, -24.8 from the edge
+chromium /roadmap/ 359px 130%  section.coverage: available <span.> 29.8 past, -5.8 from the edge
+chromium /roadmap/ 360px 130%  section.coverage: available <span.> 28.8 past, -4.8 from the edge
+chromium /roadmap/ 390px 130%  
+chromium /roadmap/ 412px 130%  
+chromium /roadmap/ 320px 150%  section.coverage: available <span.> 112.9 past, -88.9 from the edge
+chromium /roadmap/ 340px 150%  section.coverage: available <span.> 92.9 past, -68.9 from the edge
+chromium /roadmap/ 359px 150%  section.coverage: available <span.> 73.9 past, -49.9 from the edge
+chromium /roadmap/ 360px 150%  section.coverage: available <span.> 72.9 past, -48.9 from the edge
+chromium /roadmap/ 390px 150%  section.coverage: available <span.> 42.9 past, -18.9 from the edge
+chromium /roadmap/ 412px 150%  section.coverage: available <span.> 20.9 past, 3.1 from the edge
+chromium /roadmap/ 320px 200%  section.coverage: available <span.> 222.9 past, -198.9 from the edge
+chromium /roadmap/ 340px 200%  section.coverage: available <span.> 202.9 past, -178.9 from the edge
+chromium /roadmap/ 359px 200%  section.coverage: available <span.> 183.9 past, -159.9 from the edge
+chromium /roadmap/ 360px 200%  section.coverage: available <span.> 182.9 past, -158.9 from the edge
+chromium /roadmap/ 390px 200%  section.coverage: available <span.> 152.9 past, -128.9 from the edge
+chromium /roadmap/ 412px 200%  section.coverage: available <span.> 130.9 past, -106.9 from the edge
+chromium /roadmap/ 600px 200%  section.coverage: available <span.> 38.9 past, -14.9 from the edge
+chromium /roadmap/ 840px 200%
+
+2. Home's table of packages: by how much a badge covers a package's name, and where a button's label is divided (probes/packages-table.ts.txt)
+
+chromium main 240px 100% 4 rows: @ydinjs/material-x covered by 21px 
+chromium main 260px 100% 4 rows: @ydinjs/material-x covered by 1px 
+chromium main 280px 100% 4 rows: none covered
+chromium main 300px 100% 4 rows: none covered
+chromium main 320px 100% 4 rows: none covered
+chromium main 360px 100% 4 rows: none covered
+chromium main 320px 130% 4 rows: @ydinjs/material-x covered by 2px 
+chromium main 360px 130% 4 rows: none covered
+chromium main 390px 130% 4 rows: none covered
+chromium main 412px 130% 4 rows: none covered
+chromium main 320px 150% 4 rows: @ydinjs/material-x covered by 43px ; @ydinjs/box-quad covered by 6px 
+chromium main 360px 150% 4 rows: @ydinjs/material-x covered by 3px 
+chromium main 390px 150% 4 rows: none covered
+chromium main 412px 150% 4 rows: none covered
+chromium main 320px 175% 4 rows: @ydinjs/material-x covered by 93px ; @ydinjs/core covered by 20px ; @ydinjs/box-quad covered by 50px Source divided
+chromium main 360px 175% 4 rows: @ydinjs/material-x covered by 53px ; @ydinjs/box-quad covered by 10px 
+chromium main 390px 175% 4 rows: @ydinjs/material-x covered by 23px 
+chromium main 412px 175% 4 rows: @ydinjs/material-x covered by 1px 
+chromium main 320px 200% 4 rows: @ydinjs/material-x covered by 144px ; @ydinjs/core covered by 60px ; @ydinjs/box-quad covered by 94px Source divided
+chromium main 340px 200% 4 rows: @ydinjs/material-x covered by 124px ; @ydinjs/core covered by 40px ; @ydinjs/box-quad covered by 74px Source divided
+chromium main 360px 200% 4 rows: @ydinjs/material-x covered by 104px ; @ydinjs/core covered by 20px ; @ydinjs/box-quad covered by 54px 
+chromium main 375px 200% 4 rows: @ydinjs/material-x covered by 89px ; @ydinjs/core covered by 5px ; @ydinjs/box-quad covered by 39px 
+chromium main 390px 200% 4 rows: @ydinjs/material-x covered by 74px ; @ydinjs/box-quad covered by 24px 
+chromium main 412px 200% 4 rows: @ydinjs/material-x covered by 52px ; @ydinjs/box-quad covered by 2px 
+chromium main 600px 200% 4 rows: none covered
+chromium branch 240px 100% 4 rows: @ydinjs/material-x covered by 21px 
+chromium branch 260px 100% 4 rows: @ydinjs/material-x covered by 1px 
+chromium branch 280px 100% 4 rows: none covered
+chromium branch 300px 100% 4 rows: none covered
+chromium branch 320px 100% 4 rows: none covered
+chromium branch 360px 100% 4 rows: none covered
+chromium branch 320px 130% 4 rows: @ydinjs/material-x covered by 2px 
+chromium branch 360px 130% 4 rows: none covered
+chromium branch 390px 130% 4 rows: none covered
+chromium branch 412px 130% 4 rows: none covered
+chromium branch 320px 150% 4 rows: @ydinjs/material-x covered by 43px ; @ydinjs/box-quad covered by 6px 
+chromium branch 360px 150% 4 rows: @ydinjs/material-x covered by 3px 
+chromium branch 390px 150% 4 rows: none covered
+chromium branch 412px 150% 4 rows: none covered
+chromium branch 320px 175% 4 rows: @ydinjs/material-x covered by 93px ; @ydinjs/core covered by 20px ; @ydinjs/box-quad covered by 50px Source divided
+chromium branch 360px 175% 4 rows: @ydinjs/material-x covered by 53px ; @ydinjs/box-quad covered by 10px 
+chromium branch 390px 175% 4 rows: @ydinjs/material-x covered by 23px 
+chromium branch 412px 175% 4 rows: @ydinjs/material-x covered by 1px 
+chromium branch 320px 200% 4 rows: @ydinjs/material-x covered by 144px ; @ydinjs/core covered by 60px ; @ydinjs/box-quad covered by 94px Source divided
+chromium branch 340px 200% 4 rows: @ydinjs/material-x covered by 124px ; @ydinjs/core covered by 40px ; @ydinjs/box-quad covered by 74px Source divided
+chromium branch 360px 200% 4 rows: @ydinjs/material-x covered by 104px ; @ydinjs/core covered by 20px ; @ydinjs/box-quad covered by 54px 
+chromium branch 375px 200% 4 rows: @ydinjs/material-x covered by 89px ; @ydinjs/core covered by 5px ; @ydinjs/box-quad covered by 39px 
+chromium branch 390px 200% 4 rows: @ydinjs/material-x covered by 74px ; @ydinjs/box-quad covered by 24px 
+chromium branch 412px 200% 4 rows: @ydinjs/material-x covered by 52px ; @ydinjs/box-quad covered by 2px 
+chromium branch 600px 200% 4 rows: none covered
+
+3. Home's size chart in two builds: the largest difference of a bar, a column or the middle of a name, in px (probes/chart.ts.txt)
+
+webkit 1200: 3.23, 1204: 2.97, 1208: 2.72, 1212: 2.45, 1216: 2.19, 1220: 1.94, 1224: 1.67, 1228: 1.41, 1232: 1.14, 1236: 0.89, 1240: 0.63, 1244: 0.36, 1248: 0.09, 1252: 0.02, 1280: 0.02, 1366: 0.02, 1440: 0.02, 1920: 0.02
+webkit 1200, the first column: 49.56px wide on main and 49.11px on the branch
+chromium 1200 to 1264, each 4px: at most 0.02
+firefox: this probe didn't end in its time. The comparison in 5 has no difference at 1200px there.
+
+4. Every page (probes/every-page.ts.txt), without the tags of the tiles, whose ellipsis RD-292 allows
+"(also at its own size)" is a fault that the page has at 320px with no enlargement. A word that DIVIDED names can be a part of a longer one that other elements hold.
+
+chromium 120 pages, 320-own 240 280 300 320-root200 320-text200 320-text150 360-text200 412-text200
+WIDER THAN THE WINDOW: none
+240 DIVIDED li ".display-large" 101 of 152 |  | x2 /material-x/spec/styles/typography/
+240 DIVIDED p ".[...]" 28 of 112 |  | x2 /material-x/spec/components/sliders/
+240 DIVIDED p "architecture—the" 128 of 192 |  | x2 /material-x/spec/foundations/designing/
+240 DIVIDED p "size—such" 80 of 192 |  | x2 /material-x/spec/styles/typography/
+240 PADDING section.coverage "35" |  by 7.6 | x2 /roadmap/
+240 PADDING section.home-band "Component values come from Mat" |  by 3.6 | x2 /material-x/
+240 PADDING section.home-band "No Lit and no runtime framewor" |  by 1.8 | x4 /material-x/
+240 PADDING section.home-band "Visual-contract tests check ea" |  by 1.5 | x2 /material-x/
+240 PADDING section.home-band "checkbox" |  by 2.4 | x2 /material-x/
+280 DIVIDED li ".display-large" 101 of 192 |  | x2 /material-x/spec/styles/typography/
+280 DIVIDED p "limitations—whether" 154 of 232 |  | x2 /material-x/spec/styles/color/system/
+280 DIVIDED p "resizes—or" 83 of 232 |  | x2 /material-x/spec/foundations/layout/layout-overview/
+280 PADDING section.home-band "checkbox" |  by 4.0 | x2 /material-x/
+300 (also at its own size) PADDING section.coverage "available" |  by 22.9 | x2 /roadmap/
+300 PADDING div.coverage "available" |  by 6.9 | x2 /material-x/
+300 PADDING section.home-band "checkbox" |  by 1.9 | x2 /material-x/
+320-own PADDING section.coverage "available" |  by 2.9 | x2 /roadmap/
+320-root200 (also at its own size) PADDING section.coverage "available" |  by 2.9 | x2 /roadmap/
+320-root200 OVER "0" and "third-party runtime depe" |  by 74, 9 | x2 /material-x/
+320-root200 OVER "80.5" and "kB, every element, Brotl" |  by 181, 9 | x2 /material-x/
+320-root200 PADDING section.home-band "80.5" |  by 17.0 | x2 /material-x/
+320-text150 CUT slot.support "24 new messages" |  by 0, 17 | x2 /material-x/components/lists/
+320-text150 DIVIDED li ".display-large" 148 of 232 |  | x2 /material-x/spec/styles/typography/
+320-text150 DIVIDED p "architecture—the" 188 of 272 |  | x2 /material-x/spec/foundations/designing/
+320-text150 DIVIDED p "md.comp.fab.medium" 268 of 272 |  | x2 /material-x/spec/components/floating-action-button/
+320-text150 DIVIDED p "md.comp.sheet.side" 268 of 272 |  | x2 /material-x/spec/components/side-sheets/
+320-text150 DIVIDED p "size—such" 117 of 272 |  | x2 /material-x/spec/styles/typography/
+320-text150 PADDING section.coverage "35" |  by 6.2 | x2 /roadmap/
+320-text150 PADDING section.home-band "checkbox" |  by 2.3 | x2 /material-x/
+320-text200 CUT slot.support "24 new messages" |  by 0, 36 | x2 /material-x/components/lists/
+320-text200 DIVIDED li "emphasized" 179 of 232 |  | x2 /material-x/spec/styles/typography/
+320-text200 DIVIDED li "positioning" 164 of 232 |  | x2 /material-x/spec/components/dialogs/
+320-text200 DIVIDED p "keyboard—since" 238 of 272 |  | x2 /material-x/spec/foundations/layout/layout-overview/
+320-text200 DIVIDED p "large—enabling" 224 of 272 |  | x2 /material-x/spec/styles/typography/
+320-text200 DIVIDED p "xsmall" 98 of 192 |  | x2 /material-x/spec/components/sliders/
+320-text200 OVER "@ydinjs/core" and "pre-release" |  by 50, 28 | x2 /material-x/
+320-text200 PADDING mx-link-card "@ydinjs/material-x" |  by 10.3 | x2 /api/
+320-text200 PADDING section.coverage "in progress" |  by 15.3 | x2 /roadmap/
+320-text200 PADDING section.home-band "80.5" |  by 22.1 | x2 /material-x/
+320-text200 PADDING section.home-band "Component values come from Mat" |  by 6.6 | x2 /material-x/
+320-text200 PADDING section.home-band "No Lit and no runtime framewor" |  by 2.6 | x4 /material-x/
+320-text200 PADDING section.home-band "Visual-contract tests check ea" |  by 2.6 | x2 /material-x/
+320-text200 PADDING section.home-band "button" |  by 2.3 | x2 /material-x/
+320-text200 PADDING section.home-band "checkbox" |  by 4.0 | x2 /material-x/
+320-text200 PADDING section.home-band "switch" |  by 2.3 | x2 /material-x/
+360-text200 CUT slot.support "24 new messages" |  by 0, 36 | x2 /material-x/components/lists/
+360-text200 DIVIDED li "devices—protect" 242 of 272 |  | x2 /material-x/spec/foundations/layout/scaffold/
+360-text200 DIVIDED li "emphasized" 179 of 272 |  | x2 /material-x/spec/styles/typography/
+360-text200 DIVIDED li "region—at" 147 of 272 |  | x2 /material-x/spec/foundations/layout/scaffold/
+360-text200 DIVIDED p ".[...]" 54 of 232 |  | x2 /material-x/spec/components/sliders/
+360-text200 DIVIDED p "product—panes" 228 of 312 |  | x2 /material-x/spec/foundations/layout/layout-overview/
+360-text200 OVER "@ydinjs/core" and "pre-release" |  by 10, 28 | x2 /material-x/
+360-text200 PADDING section.home-band "checkbox" |  by 4.0 | x2 /material-x/
+412-text200 DIVIDED li ".display-large" 195 of 324 |  | x2 /material-x/spec/styles/typography/
+412-text200 DIVIDED p "architecture—the" 248 of 364 |  | x2 /material-x/spec/foundations/designing/
+412-text200 DIVIDED p "md.comp.fab.medium" 355 of 364 |  | x2 /material-x/spec/components/floating-action-button/
+412-text200 DIVIDED p "md.comp.sheet.side" 355 of 364 |  | x2 /material-x/spec/components/side-sheets/
+412-text200 DIVIDED p "size—such" 155 of 364 |  | x2 /material-x/spec/styles/typography/
+
+firefox 120 pages, 320-own 240 280 300 320-root200
+WIDER THAN THE WINDOW: none
+240 DIVIDED li ".display-large" 101 of 152 |  | x2 /material-x/spec/styles/typography/
+240 DIVIDED p ".[...]" 28 of 112 |  | x2 /material-x/spec/components/sliders/
+240 DIVIDED p "architecture—the" 128 of 192 |  | x2 /material-x/spec/foundations/designing/
+240 DIVIDED p "size—such" 80 of 192 |  | x2 /material-x/spec/styles/typography/
+240 PADDING section.coverage "35" |  by 7.6 | x2 /roadmap/
+240 PADDING section.home-band "Component values come from Mat" |  by 3.6 | x2 /material-x/
+240 PADDING section.home-band "No Lit and no runtime framewor" |  by 1.8 | x4 /material-x/
+240 PADDING section.home-band "Visual-contract tests check ea" |  by 1.6 | x2 /material-x/
+240 PADDING section.home-band "checkbox" |  by 2.4 | x2 /material-x/
+280 DIVIDED li ".display-large" 101 of 192 |  | x2 /material-x/spec/styles/typography/
+280 DIVIDED p "limitations—whether" 154 of 232 |  | x2 /material-x/spec/styles/color/system/
+280 DIVIDED p "resizes—or" 82 of 232 |  | x2 /material-x/spec/foundations/layout/layout-overview/
+280 PADDING section.home-band "checkbox" |  by 4.0 | x2 /material-x/
+300 (also at its own size) PADDING section.coverage "available" |  by 22.8 | x2 /roadmap/
+300 PADDING div.coverage "available" |  by 6.8 | x2 /material-x/
+300 PADDING section.home-band "checkbox" |  by 1.9 | x2 /material-x/
+320-own PADDING section.coverage "available" |  by 2.8 | x2 /roadmap/
+320-root200 (also at its own size) PADDING section.coverage "available" |  by 2.8 | x2 /roadmap/
+320-root200 OVER "0" and "third-party runtime depe" |  by 74, 9 | x2 /material-x/
+320-root200 OVER "80.5" and "kB, every element, Brotl" |  by 181, 9 | x2 /material-x/
+320-root200 PADDING section.home-band "80.5" |  by 17.0 | x2 /material-x/
+
+webkit 120 pages, 320-own 240 280 300 320-root200
+WIDER THAN THE WINDOW: none
+240 DIVIDED li ".display-large" 101 of 152 |  | x2 /material-x/spec/styles/typography/
+240 DIVIDED p ".[...]" 29 of 112 |  | x2 /material-x/spec/components/sliders/
+240 DIVIDED p "architecture—the" 130 of 192 |  | x2 /material-x/spec/foundations/designing/
+240 DIVIDED p "size—such" 81 of 192 |  | x2 /material-x/spec/styles/typography/
+240 PADDING section.coverage "35" |  by 7.6 | x2 /roadmap/
+240 PADDING section.home-band "Component values come from Mat" |  by 3.6 | x2 /material-x/
+240 PADDING section.home-band "No Lit and no runtime framewor" |  by 1.8 | x4 /material-x/
+240 PADDING section.home-band "Visual-contract tests check ea" |  by 1.5 | x2 /material-x/
+280 DIVIDED li ".display-large" 101 of 192 |  | x2 /material-x/spec/styles/typography/
+280 DIVIDED p "limitations—whether" 155 of 232 |  | x2 /material-x/spec/styles/color/system/
+280 DIVIDED p "resizes—or" 84 of 232 |  | x2 /material-x/spec/foundations/layout/layout-overview/
+300 (also at its own size) PADDING section.coverage "available" |  by 22.8 | x2 /roadmap/
+300 PADDING div.coverage "available" |  by 6.8 | x2 /material-x/
+320-own PADDING section.coverage "available" |  by 2.8 | x2 /roadmap/
+320-root200 (also at its own size) PADDING section.coverage "available" |  by 2.8 | x2 /roadmap/
+320-root200 OVER "0" and "third-party runtime depe" |  by 74, 9 | x2 /material-x/
+320-root200 OVER "80.5" and "kB, every element, Brotl" |  by 181, 9 | x2 /material-x/
+320-root200 PADDING section.home-band "80.5" |  by 17.0 | x2 /material-x/
+
+5. The text at its own size, main against the branch (probes/own-size.ts.txt): each drawn box and each line of text that differs by more than 0.2px
+Ten pages at eight widths, then every page at 320px
+
+chromium 10 pages at 320 360 412 599 600 840 1200 1440
+chromium /material-x/spec/foundations/interaction/states/ 320px 34 of 579 differ, page 23862 -> 23930 
+   BOX /nav.neighbors8/mx-link-card.previous0#/a.host0  by 142.00
+   BOX /nav.neighbors8/mx-link-card.next1#/a.host0  by 142.00
+   TEXT /nav.neighbors8/mx-link-card.next1/span.neighbor-label0 "Next" 1 lines by 92.00
+   TEXT /nav.neighbors8/mx-link-card.next1/span.neighbor-title1 "Bidirectionality & RTL" 2 lines by NaN
+chromium /material-x/spec/foundations/layout/breakpoints/ 320px 33 of 616 differ, page 29271 -> 29315 
+   BOX /nav.neighbors8/mx-link-card.previous0#/a.host0  by 126.72
+   TEXT /nav.neighbors8/mx-link-card.previous0/span.neighbor-title1 "Bidirectionality & RTL" 2 lines by NaN
+   BOX /nav.neighbors8/mx-link-card.next1#/a.host0  by 142.00
+   TEXT /nav.neighbors8/mx-link-card.next1/span.neighbor-label0 "Next" 1 lines by 92.00
+chromium /material-x/spec/styles/color/choosing-a-scheme/ 320px 33 of 251 differ, page 6269 -> 6313 
+   BOX /nav.neighbors8/mx-link-card.previous0#/a.host0  by 123.44
+   TEXT /nav.neighbors8/mx-link-card.previous0/span.neighbor-title1 "Advanced customizations" 2 lines by NaN
+   BOX /nav.neighbors8/mx-link-card.next1#/a.host0  by 142.00
+   TEXT /nav.neighbors8/mx-link-card.next1/span.neighbor-label0 "Next" 1 lines by 92.00
+chromium /material-x/spec/styles/ 320px 33 of 213 differ, page 4814 -> 4858 
+   BOX /nav.neighbors8/mx-link-card.previous0#/a.host0  by 142.00
+   TEXT /nav.neighbors8/mx-link-card.previous0/span.neighbor-title1 "Design for immersive XR" 3 lines by NaN
+   BOX /nav.neighbors8/mx-link-card.next1#/a.host0  by 142.00
+   TEXT /nav.neighbors8/mx-link-card.next1/span.neighbor-label0 "Next" 1 lines by 92.00
+chromium 120 pages at 320
+firefox 10 pages at 320 360 412 599 600 840 1200 1440
+firefox /material-x/components/progress-indicators/ 320px 1 of 303 differ, page 4903 -> 4903 
+   BOX /div.playground-instance0/mx-circular-progress-indicator1#/svg.indicator0  by 7.62
+firefox /material-x/spec/foundations/interaction/states/ 320px 34 of 579 differ, page 23891 -> 23959 
+   BOX /nav.neighbors8/mx-link-card.previous0#/a.host0  by 142.00
+   BOX /nav.neighbors8/mx-link-card.next1#/a.host0  by 142.00
+   TEXT /nav.neighbors8/mx-link-card.next1/span.neighbor-label0 "Next" 1 lines by 92.00
+   TEXT /nav.neighbors8/mx-link-card.next1/span.neighbor-title1 "Bidirectionality & RTL" 2 lines by NaN
+firefox /material-x/spec/foundations/layout/breakpoints/ 320px 33 of 616 differ, page 29220 -> 29264 
+   BOX /nav.neighbors8/mx-link-card.previous0#/a.host0  by 126.77
+   TEXT /nav.neighbors8/mx-link-card.previous0/span.neighbor-title1 "Bidirectionality & RTL" 2 lines by NaN
+   BOX /nav.neighbors8/mx-link-card.next1#/a.host0  by 142.00
+   TEXT /nav.neighbors8/mx-link-card.next1/span.neighbor-label0 "Next" 1 lines by 92.00
+firefox /material-x/spec/styles/color/choosing-a-scheme/ 320px 33 of 251 differ, page 6283 -> 6327 
+   BOX /nav.neighbors8/mx-link-card.previous0#/a.host0  by 123.45
+   TEXT /nav.neighbors8/mx-link-card.previous0/span.neighbor-title1 "Advanced customizations" 2 lines by NaN
+   BOX /nav.neighbors8/mx-link-card.next1#/a.host0  by 142.00
+   TEXT /nav.neighbors8/mx-link-card.next1/span.neighbor-label0 "Next" 1 lines by 92.00
+firefox /material-x/spec/styles/ 320px 33 of 213 differ, page 4823 -> 4867 
+   BOX /nav.neighbors8/mx-link-card.previous0#/a.host0  by 142.00
+   TEXT /nav.neighbors8/mx-link-card.previous0/span.neighbor-title1 "Design for immersive XR" 3 lines by NaN
+   BOX /nav.neighbors8/mx-link-card.next1#/a.host0  by 142.00
+   TEXT /nav.neighbors8/mx-link-card.next1/span.neighbor-label0 "Next" 1 lines by 92.00
+firefox 120 pages at 320
+webkit /material-x/ 1200px 24 of 496 differ, page 5150 -> 5150 
+   BOX /ul.size-chart0/li0/span.size-bar0  by 0.45
+   TEXT /ul.size-chart0/li0/code1 "button" 1 lines by 0.22
+   TEXT /ul.size-chart0/li0/span.size-value2 "8.3 kB" 1 lines by 0.22
+   BOX /ul.size-chart0/li1/span.size-bar0  by 0.47
+webkit 10 pages at 320 360 412 599 600 840 1200 1440
+webkit /material-x/components/progress-indicators/ 320px 1 of 303 differ, page 4896 -> 4896 
+   BOX /div.playground-instance0/mx-circular-progress-indicator1#/svg.indicator0  by 1.24
+webkit /material-x/spec/foundations/interaction/states/ 320px 34 of 579 differ, page 23862 -> 23930 
+   BOX /nav.neighbors8/mx-link-card.previous0#/a.host0  by 142.00
+   BOX /nav.neighbors8/mx-link-card.next1#/a.host0  by 142.00
+   TEXT /nav.neighbors8/mx-link-card.next1/span.neighbor-label0 "Next" 1 lines by 92.00
+   TEXT /nav.neighbors8/mx-link-card.next1/span.neighbor-title1 "Bidirectionality & RTL" 2 lines by NaN
+webkit /material-x/spec/foundations/layout/breakpoints/ 320px 33 of 616 differ, page 29271 -> 29315 
+   BOX /nav.neighbors8/mx-link-card.previous0#/a.host0  by 126.72
+   TEXT /nav.neighbors8/mx-link-card.previous0/span.neighbor-title1 "Bidirectionality & RTL" 2 lines by NaN
+   BOX /nav.neighbors8/mx-link-card.next1#/a.host0  by 142.00
+   TEXT /nav.neighbors8/mx-link-card.next1/span.neighbor-label0 "Next" 1 lines by 92.00
+webkit /material-x/spec/styles/color/choosing-a-scheme/ 320px 33 of 251 differ, page 6270 -> 6314 
+   BOX /nav.neighbors8/mx-link-card.previous0#/a.host0  by 123.44
+   TEXT /nav.neighbors8/mx-link-card.previous0/span.neighbor-title1 "Advanced customizations" 2 lines by NaN
+   BOX /nav.neighbors8/mx-link-card.next1#/a.host0  by 142.00
+   TEXT /nav.neighbors8/mx-link-card.next1/span.neighbor-label0 "Next" 1 lines by 92.00
+webkit /material-x/spec/styles/ 320px 33 of 213 differ, page 4814 -> 4858 
+   BOX /nav.neighbors8/mx-link-card.previous0#/a.host0  by 142.00
+   TEXT /nav.neighbors8/mx-link-card.previous0/span.neighbor-title1 "Design for immersive XR" 3 lines by NaN
+   BOX /nav.neighbors8/mx-link-card.next1#/a.host0  by 142.00
+   TEXT /nav.neighbors8/mx-link-card.next1/span.neighbor-label0 "Next" 1 lines by 92.00
+webkit 120 pages at 320
+
+The circular progress indicator turns, so its box differs between two readings.
+
+6. The previous and next cards of the 113 pages at 53 widths
+Firefox, with the implementer's probe:
+firefox /material-x/spec/foundations/interaction/states/ other at 320-350px, 31 widths | side by side, unequal by up to 1.5
+firefox /material-x/spec/foundations/layout/breakpoints/ other at 320-350px, 31 widths | side by side, unequal by up to 1.5
+firefox /material-x/spec/styles/color/choosing-a-scheme/ other at 320-356px, 37 widths | side by side, unequal by up to 1.1
+firefox /material-x/spec/styles/ other at 320-356px, 37 widths | side by side, unequal by up to 1.1
+firefox 113 pages with cards read at 53 widths
+WebKit: the implementer's probe doesn't wait after it changes the window, and under load it named 35 pages. Those 35 again, once two readings in a row agree (probes/cards-settled.ts.txt):
+webkit /material-x/spec/foundations/interaction/states/ other at 320-350 31 widths
+webkit /material-x/spec/foundations/layout/breakpoints/ other at 320-350 31 widths
+webkit /material-x/spec/styles/color/choosing-a-scheme/ other at 320-356 37 widths
+webkit /material-x/spec/styles/ other at 320-356 37 widths
+webkit 31 of 35 pages the same at each of 53 widths
+
+7. PL-7: the time of one serialization of the site, in turn on the two builds (probes/serialization-time.ts.txt)
+
+0 base 115.0s load 23 120
+0 new 117.8s load 28 120
+1 new 136.3s load 41 120
+1 base 141.3s load 40 120
+
+The row in verify's site-chromium job, and the whole job's tests:
+#1349 at 56a1ad94c (run 53209590047): 87.5 s of 1202 s, 7.3%
+run 53209813710, another branch: 63.2 s of 860 s, 7.4%
+run 53206198061, another branch: 83.8 s of 1145 s, 7.3%
+run 53206086619, the merge queue: 72.0 s of 975 s, 7.4%
+
+8. PC2: a press on Spec from Components, in Chromium, 25 times for each line (probes/cross-fade.ts.txt)
+"left" is what the page that was left knew at its pageswap event.
+
+base pressed once the page has loaded | 25 presses, 0 left with no paint recorded | no transition: 11 (with no paint 0, painted 11) {"transition":true,"painted":1,"revealed":true}
+new pressed once the page has loaded | 25 presses, 0 left with no paint recorded | no transition: 7 (with no paint 0, painted 7) {"transition":true,"painted":1,"revealed":true}
+base pressed after the first contentful paint | 25 presses, 0 left with no paint recorded | no transition: 8 (with no paint 0, painted 8) {"transition":true,"painted":1,"revealed":true}
+new pressed after the first contentful paint | 25 presses, 0 left with no paint recorded | no transition: 4 (with no paint 0, painted 4) {"transition":true,"painted":1,"revealed":true}
+
+The built sheets have 45946 bytes on main and 46631 on the branch. The HTML of both pages has the same length in the two builds.
+
+9. CC4, the rows whose page arrives in parts, with each build in the place of dist, two turns
+
+base firefox       Tests  1 failed | 11 passed | 262 skipped (274)
+base webkit       Tests  12 passed | 262 skipped (274)
+head firefox       Tests  3 failed | 9 passed | 262 skipped (274)
+head webkit       Tests  12 passed | 262 skipped (274)
+base firefox       Tests  3 failed | 9 passed | 262 skipped (274)
+base webkit       Tests  12 passed | 262 skipped (274)
+head firefox       Tests  1 failed | 11 passed | 262 skipped (274)
+head webkit       Tests  12 passed | 262 skipped (274)
