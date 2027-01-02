@@ -26,8 +26,14 @@ const RUNS = [
   [
     'the bar that waits for its container is not put back',
     UTILS,
-    'if (scrollLeft !== 0)',
-    'if (!bar)',
+    'if (scrollLeft !== 0 && ',
+    'if (!bar && ',
+  ],
+  [
+    'a bar that has not moved is written to as well',
+    UTILS,
+    ' && bar.scrollLeft !== scrollLeft',
+    '',
   ],
   [
     'the kept position outlives its task',

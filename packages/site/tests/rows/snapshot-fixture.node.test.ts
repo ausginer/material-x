@@ -984,6 +984,79 @@ describe('#1173: the scroll position of tabs and of a rail before the upgrade, o
         await page.context().close();
       }
     });
+
+    it(`should let the visitor's scroll of ${name} reach its end when the items are defined during it`, async () => {
+      /**
+       * Turns the wheel over the bar, and defines `defined` in the first frame
+       * that reads a scrolled bar. `from` is the bar's distance from its start
+       * in that frame, and `to` the one at which it stops.
+       */
+      const scroll = async (defined?: string) => {
+        const page = await open('scroll/', 'held');
+
+        try {
+          const host = page.locator(selector);
+          await host.hover();
+          const [distances] = await Promise.all([
+            host.evaluate(async (element, itemName) => {
+              const bar = element.shadowRoot!.querySelector('.bar')!;
+              const readInFrame = () =>
+                new Promise<number>((resolve) => {
+                  requestAnimationFrame(() => {
+                    resolve(Math.abs(bar.scrollLeft));
+                  });
+                });
+              let from = 0;
+
+              while (from === 0) {
+                // oxlint-disable-next-line no-await-in-loop -- one frame a turn
+                from = await readInFrame();
+              }
+
+              if (itemName) {
+                window.__defineHeld!(itemName);
+              }
+
+              let to = from;
+
+              // The scroll has ended once 20 frames read one position.
+              for (let still = 0; still < 20; still += 1) {
+                // oxlint-disable-next-line no-await-in-loop -- one frame a turn
+                const distance = await readInFrame();
+
+                if (distance !== to) {
+                  still = 0;
+                  to = distance;
+                }
+              }
+
+              return { from, to };
+            }, defined),
+            page.mouse.wheel(wheel[0], wheel[1]),
+          ]);
+
+          return distances;
+        } finally {
+          await page.context().close();
+        }
+      };
+
+      const { to: end } = await scroll();
+      let { from, to } = await scroll(item);
+
+      // Playwright's wheel scrolls in one step in Chromium and Firefox, so only
+      // WebKit has a scroll under way when the items are defined. On a busy
+      // machine, the first frame that reads it can come at its end.
+      if (ENGINE === 'webkit') {
+        for (let turn = 0; turn < 4 && from >= end - 1; turn += 1) {
+          // oxlint-disable-next-line no-await-in-loop -- one scroll at a time
+          ({ from, to } = await scroll(item));
+        }
+      }
+
+      expect(from).toBeLessThan(ENGINE === 'webkit' ? end - 1 : Infinity);
+      expect(Math.abs(to - end)).toBeLessThanOrEqual(1);
+    });
   }
 });
 

@@ -63,9 +63,12 @@ const keptPositions = new WeakMap<Element, number>();
  * the item upgrades before its container. The item calls it before its own root
  * replaces the declarative one.
  *
- * In a size container, WebKit lays the bar out once without the upgraded items'
- * boxes, which moves it to its start. It does so when the document has a
- * listener for a pointer event, and the ripple adds some.
+ * This works around a bug of WebKit
+ * (https://bugs.webkit.org/show_bug.cgi?id=328099). In a size container, WebKit
+ * lays the bar out once without the upgraded items' boxes, which moves it to
+ * its start. It does so when the page's style also changes in the task of the
+ * upgrade. A pointer listener that is added in that task is such a change, and
+ * each item's ripple adds some.
  *
  * The first item reads the position for all of them. An item outside a
  * scrollable declarative bar reads no layout.
@@ -103,7 +106,8 @@ export function keepPrerenderedBar(item: HTMLElement): void {
   queueMicrotask(() => {
     keptPositions.delete(container);
 
-    if (scrollLeft !== 0) {
+    // A write ends a scroll that is under way, even at the bar's own position.
+    if (scrollLeft !== 0 && bar.scrollLeft !== scrollLeft) {
       bar.scrollTo({ left: scrollLeft, behavior: 'instant' });
     }
   });
