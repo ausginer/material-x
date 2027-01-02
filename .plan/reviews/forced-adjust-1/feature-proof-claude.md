@@ -1,5 +1,7 @@
 # Feature proof of the colors that Chromium paints again in an element that becomes selected (#1401)
 
+**Verdict at `2fc69bf1e`, after the [recheck of the texts](#recheck-of-the-texts-at-2fc69bf1e): accepted. No finding blocks.**
+
 **Verdict at `9642a2ce5`: accepted. No finding blocks.** The repair holds: `repo:RD-299` properties 1 to 4 and `repo:RD-127` property 3 are met in the seven elements. Five findings don't block: two are on the texts for page authors, one is on the plan and two are on comments and a probe. `verify` passes on this head (run 53222637418), with its tests in Chromium; Firefox and WebKit are from my runs.
 
 **Contract:** #1401 r1, `repo:RD-299`, `repo:RD-127` property 3 and [the plan](../../forced-adjust-1/forced-adjust-plan.md). **Scope:** the six declarations, the 20 rows, the seven pages and the [report](../../forced-adjust-1/forced-adjust-report.md). **Readings:** [`readings.txt`](checks/readings.txt), with my probes [`page-texts`](probes/page-texts.browser.test.ts.txt) and [`avatar`](probes/avatar.browser.test.ts.txt).
@@ -80,3 +82,32 @@ In WebKit, four of my five runs of the probe as it is gave `mx-option` 379 or mo
 
 - Chrome and Edge on Windows with a real contrast theme, and Safari.
 - An element in the content that sets `color-interpolation` itself.
+
+## Recheck of the texts at `2fc69bf1e`
+
+**Accepted. No finding blocks.** `reviewer-1` to `reviewer-4` are repaired, and `reviewer-5` is answered. One new finding, `reviewer-6`, doesn't block. **Scope:** the seven pages' sentences and the two comments, against the plan's [rulings](../../forced-adjust-1/forced-adjust-plan.md#rulings-on-the-feature-proof-2027-01-02) and [work](../../forced-adjust-1/forced-adjust-plan.md#the-work-for-an-implementer), and whether they are true. `verify` passes on this head, with its tests in Chromium.
+
+| Finding | Result |
+| --- | --- |
+| `reviewer-1` | Repaired. In an avatar of a selected item, the content is drawn in `CanvasText` on `Canvas` |
+| `reviewer-2` | Repaired. No page needs a selector for the state |
+| `reviewer-3` | Repaired. With the media query alone, an unselected element's content has the forced color, and the input and `RD-127` say so |
+| `reviewer-4` | Repaired. Both comments are the plan's, and true |
+| `reviewer-5` | The answer holds: my two runs with 1500 ms are its evidence, and the plan tells the next reader to wait that long |
+
+- **The seven sentences are the plan's, word for word,** and no page names `HighlightText` any more.
+- **They are true in Chromium and Firefox.** The architect read computed colors of an `mx-icon` and of text. I read the drawn pixel of an `<svg>` and of a block with a background of the page, in the list items, the avatar, the switch buttons, the filter chip, and the navigation item in the bar and the rail: unselected, selected, disabled, both, and after it became selected ([readings](checks/readings.txt), section 7; [probe](probes/inherit-svg.browser.test.ts.txt)). An `<svg>` that takes its color from `color` has the element's color in each, and `background: none` shows the fill. The option is from the architect's reading alone.
+- **The comments:** the `comments` pass has no findings. I confirmed that `open()` in `useListbox.ts` makes an option active, and that no entry of `CHANGED` is a select. It read the changed blocks of `forced-colors.spec.browser.test.ts`, `useListbox.ts`, `useSelectKeyboard.ts`, and parts of `select.ts` and the option's sheet. Its growth report: _"No JSDoc of an exported declaration or its member changed."_
+- **The affected file** passes in Firefox, 257 rows. Only comments changed in it, so no mutation is owed, and WebKit skips the file.
+
+### `reviewer-6`, tier B, doesn't block, for the architect: `color: inherit` does nothing for an `<svg>` that the page colors with `fill`
+
+**Current behavior.** The pages say that an icon or other content that the page colors _"then has the button's color"_, or the element's, with `color: inherit`. An `<svg>` whose color the page sets with `fill` stays orange on the fill in each element that I read, in both engines. Its computed `color` is right and isn't used.
+
+**Why it is a problem.** `fill` is a usual way to color an `<svg>`, and the sentence promises a result that this author doesn't get. Nothing is worse than without the sentence: the icon keeps the color that the page gave it.
+
+**Required property.** The sentence is true of each icon that it names, or says which it means. `RD-127`'s _Limit_ names a mark drawn by a background alone, and not this one.
+
+### Not covered by the recheck
+
+- **The `actions` slot of a list item.** Content that is put there directly is `CanvasText` on the fill, with a color of the page or without, as before this unit. The slot is for controls, which draw themselves, and I didn't read those.
