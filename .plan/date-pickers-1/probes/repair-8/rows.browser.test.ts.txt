@@ -1,0 +1,56 @@
+import { afterEach, describe, expect, it } from 'vitest';
+import { commands, server, userEvent } from 'vitest/browser';
+import { nextFrame } from '../browser.ts';
+import { createPicker, frames, monthName, nativeButton, offsetOfMonth, open, part, shownDays, shownMonth, type Picker } from './modal-date-picker.fixtures.ts';
+const wait = async (ms: number) => { await new Promise((r) => { setTimeout(r, ms); }); };
+const [J, A, S, O] = ['July 2025', 'August 2025', 'September 2025', 'October 2025'] as const;
+void J;
+let main: HTMLElement;
+afterEach(async () => { await commands.touch('touchCancel').catch(() => {}); document.documentElement.removeAttribute('dir'); document.body.replaceChildren(); });
+const mount = async (dir: string, zoom = '') => { main = document.createElement('main'); main.dir = dir; main.style.zoom = zoom; document.body.append(main);
+  const p = await createPicker({ attributes: { value: '2025-08-17' }, parent: main }); await open(p); await wait(500); expect(monthName(p)).toBe(A); return p; };
+const read = (p: Picker) => [monthName(p), Math.abs(offsetOfMonth(p)) < 1 ? 'in place' : 'off by ' + offsetOfMonth(p), part(p, '.months').classList.contains('free') ? 'free' : 'at rest'];
+const at = (month: string) => [month, 'in place', 'at rest'];
+const next = (p: Picker) => { nativeButton(p, '.next').click(); };
+const other = (dir: string) => (dir === 'rtl' ? 'ltr' : 'rtl');
+const sign = (dir: string) => (dir === 'rtl' ? -1 : 1);
+const hold = () => { void document.body.offsetHeight; };
+const BOXES: Array<[string, (p: Picker) => Promise<void> | void]> = [
+  ['block to grid', () => { main.style.display = 'grid'; }],
+  ['block to contents', () => { main.style.display = 'contents'; }],
+  ['to flex and back', async () => { main.style.display = 'flex'; await frames(2); main.style.display = ''; }],
+  ['the host to block', (p) => { p.host.style.display = 'block'; }],
+  ['hidden and shown in one task', (p) => { p.host.style.display = 'none'; hold(); p.host.style.display = ''; }],
+];
+const TURNS: Array<[string, (p: Picker, dir: string) => void]> = [
+  ['ancestor', (_, dir) => { main.dir = other(dir); }],
+  ['host', (p, dir) => { p.host.dir = other(dir); }],
+];
+describe.each(['ltr', 'rtl'])('%s', (dir) => {
+  it.each(BOXES)('A box at rest: %s', async (_, act) => { const p = await mount(dir); await act(p); await wait(800); expect(read(p)).toEqual(at(A)); });
+  it.each(BOXES)('A box, then next: %s', async (_, act) => { const p = await mount(dir); await act(p); await wait(400); next(p); await wait(1200); expect(read(p)).toEqual(at(S)); });
+  it.each(TURNS)('B dir at rest: %s', async (_, act) => { const p = await mount(dir); act(p, dir); await wait(800); expect(read(p)).toEqual(at(A)); });
+  it.each(TURNS)('B dir at rest, then a wheel of 0.8: %s', async (_, act) => { const p = await mount(dir); act(p, dir); await wait(800); await userEvent.wheel(part(p, '.months'), { delta: { x: sign(other(dir)) * 288 } }); await wait(1500); expect(read(p)).toEqual(at(S)); });
+  it.each(TURNS)('B dir at rest, then next: %s', async (_, act) => { const p = await mount(dir); act(p, dir); await wait(800); const s = part(p, '.months'); const before = s.scrollLeft; next(p); await frames(4); const moved = Math.abs(s.scrollLeft - before); await wait(1500); expect([...read(p), moved < 359 ? 'smooth' : 'jump ' + moved]).toEqual([...at(S), 'smooth']); });
+  it.each(TURNS)('B dir during next: %s', async (_, act) => { const p = await mount(dir); next(p); await frames(4); act(p, dir); await wait(1500); expect(read(p)).toEqual(at(S)); });
+  it.each(TURNS)('B dir twice, 300ms apart: %s', async (_, act) => { const p = await mount(dir); act(p, dir); await wait(300); act(p, other(dir)); await wait(1000); expect(read(p)).toEqual(at(A)); });
+  it.each(TURNS)('B dir during a wheel of 0.4: %s', async (_, act) => { const p = await mount(dir); await userEvent.wheel(part(p, '.months'), { delta: { x: sign(dir) * 144 } }); await frames(1); act(p, dir); await wait(1500); expect([at(A), at(S)]).toContainEqual(read(p)); });
+  it.each(TURNS)('B dir behind the years: %s', async (_, act) => { const p = await mount(dir); part(p, '.year-button').click(); await wait(300); act(p, dir); await wait(300); part(p, '.year-button').click(); await wait(1000); expect(read(p)).toEqual(at(A)); });
+  it('B dir of html', async () => { main?.remove(); const p = await mount(dir); main.removeAttribute('dir'); document.documentElement.dir = dir; await wait(500); document.documentElement.dir = other(dir); await wait(1000); expect(read(p)).toEqual(at(A)); });
+  it.runIf(server.browser === 'chromium')('B dir at rest, then a finger of 0.6', async () => { const p = await mount(dir); main.dir = other(dir); await wait(800); const b = part(p, '.months').getBoundingClientRect(); const sg = -sign(other(dir)); const x = sg < 0 ? b.right - 20 : b.left + 20; const y = b.top + 150;
+    await commands.touch('touchStart', [x, y]); for (let k = 1; k <= 12; k += 1) { await commands.touch('touchMove', [x + sg * k * 18, y]); await nextFrame(); } await wait(100); await commands.touch('touchEnd'); await wait(1500); expect(read(p)).toEqual(at(S)); });
+  it.runIf(server.browser === 'chromium')('C a second finger elsewhere', async () => { const p = await mount(dir); const b = part(p, '.months').getBoundingClientRect(); const h = part(p, '.headline').getBoundingClientRect(); const sg = -sign(dir); const x = sg < 0 ? b.right - 30 : b.left + 30; const y = b.top + 150;
+    next(p); await frames(3); await commands.touch('touchStart', [x, y, 1]); for (let k = 1; k <= 8; k += 1) { await commands.touch('touchMove', [x + sg * k * 10, y, 1]); await nextFrame(); }
+    const held = read(p); await commands.touch('touchStart', [x + sg * 80, y, 1], [h.left + 80, h.top + 20, 2]); await wait(400); const both = offsetOfMonth(p); await commands.touch('touchEnd', [x + sg * 80, y, 1]); await wait(1500);
+    const first = read(p); await commands.touch('touchEnd'); await wait(1500);
+    expect(Math.abs(both), JSON.stringify(held)).toBeGreaterThan(1); expect([at(A), at(S)]).toContainEqual(first); expect(read(p)).toEqual(first); });
+  it.runIf(server.browser === 'chromium')('C a second finger first on the header', async () => { const p = await mount(dir); const b = part(p, '.months').getBoundingClientRect(); const h = part(p, '.headline').getBoundingClientRect(); const sg = -sign(dir); const x = sg < 0 ? b.right - 30 : b.left + 30; const y = b.top + 150;
+    next(p); await frames(3); await commands.touch('touchStart', [h.left + 80, h.top + 20, 2]); await commands.touch('touchStart', [h.left + 80, h.top + 20, 2], [x, y, 1]); await wait(600); await commands.touch('touchEnd', [h.left + 80, h.top + 20, 2]); await wait(1500);
+    const first = offsetOfMonth(p); await commands.touch('touchEnd'); await wait(1500); void first; expect([at(A), at(S)]).toContainEqual(read(p)); });
+  it.each([300, 1500])('D content-visibility during next, %dms', async (time) => { const p = await mount(dir); next(p); await frames(3); main.style.contentVisibility = 'hidden'; await wait(time); main.style.contentVisibility = ''; await wait(1500); expect(read(p)).toEqual(at(S)); });
+  it('D content-visibility at rest, and a date written meanwhile', async () => { const p = await mount(dir); main.style.contentVisibility = 'hidden'; await wait(400); p.host.value = '2027-03-05'; await wait(400); main.style.contentVisibility = ''; await wait(1500); expect(read(p)).toEqual(at('March 2027')); });
+  it('D content-visibility during a wheel of 0.4', async () => { const p = await mount(dir); await userEvent.wheel(part(p, '.months'), { delta: { x: sign(dir) * 144 } }); main.style.contentVisibility = 'hidden'; await wait(400); main.style.contentVisibility = ''; await wait(1500); expect([at(A), at(S)]).toContainEqual(read(p)); });
+  it.each(['1.25', '0.8'])('E zoom %s', async (zoom) => { const p = await mount(dir, zoom); next(p); await wait(1500); const c = part(p, '.months').getBoundingClientRect(); const m = shownMonth(p).getBoundingClientRect(); const out = shownDays(p).filter((d) => { const b = d.getBoundingClientRect(); return b.left < c.left - 0.5 || b.right > c.right + 0.5; }).length;
+    expect([...read(p), Math.abs(m.width - c.width) < 0.5, out]).toEqual([...at(S), true, 0]); });
+});
+void O;

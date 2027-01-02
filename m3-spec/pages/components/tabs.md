@@ -7,7 +7,7 @@ This is a copy. The official page wins wherever this copy differs. Official page
 - Guidelines: <https://m3.material.io/components/tabs/guidelines>
 - Accessibility: <https://m3.material.io/components/tabs/accessibility>
 
-Material Design 3 content by Google LLC, from the official pages above, under CC BY 4.0 (<https://creativecommons.org/licenses/by/4.0/>). Modified: converted to Markdown, without the site's chrome, images and baseline content, and with token values from tproc's store at its release ⟨2026-12-01_23-50-07⟩. This project isn't affiliated with, sponsored by or endorsed by Google. Page release 2026-12-17_12-20-16, pulled on 2026-12-30.
+Material Design 3 content by Google LLC, from the official pages above, under CC BY 4.0 (<https://creativecommons.org/licenses/by/4.0/>). Modified: converted to Markdown, without the site's chrome, images and baseline content, and with token values from tproc's store at its release ⟨2026-12-17_12-20-16⟩. This project isn't affiliated with, sponsored by or endorsed by Google. Page release 2026-12-17_12-20-16, pulled on 2026-12-30.
 
 ## Overview
 
@@ -49,7 +49,7 @@ Tab icons and labels are positioned in the vertical center of the container
 Select a component variant below to see its elements, attributes, tokens, and their values.
 
 <!-- m3-spec:tokens {"type":"TOKEN_TABLE","componentId":"6039f0080a95df1e","sets":["Tabs - Primary navigation","Tabs - Secondary navigation"]} -->
-Token values from tproc's store at release 2026-12-01_23-50-07, in the rendered context.
+Token values from tproc's store at release 2026-12-17_12-20-16, in the rendered context.
 
 **Tabs - Primary navigation** (`md.comp.primary-navigation-tab`)
 

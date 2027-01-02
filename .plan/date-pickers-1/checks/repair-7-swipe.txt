@@ -1,0 +1,108 @@
+A month without a scroll container: three boxes that `draggable` of @ydinjs/drag moves by `translate`, 2026-12-28. Plain elements, not the picker. Each line has the row that is shown (1507 at the start), the boxes in view with their place and their share of the width, what the gesture reported, and the scroll of the page. Probe ../probes/repair-7/swipe.mjs.txt.
+"touch" is Chromium's protocol.
+## chromium 158.0.8127.18
+ltr at rest | nothing | 1507 [["1507",0,1]]  page 0
+ltr at rest | an ancestor from block to grid | 1507 [["1507",0,1]]  page 0
+ltr at rest | hidden and shown in one task, with a read of the layout | 1507 [["1507",0,1]]  page 0
+ltr at rest | content-visibility: hidden for 300ms | 1507 [["1507",0,1]]  page 0
+ltr at rest | dir turned on an ancestor | 1507 [["1507",0,1]]  page 0
+ltr at rest | CSS zoom 1.25 | 1507 [["1507",0,1]]  page 0
+ltr during a swipe of 100px, which then ends | nothing | 1508 [["1508",0,1]]  page 0
+ltr during a swipe of 100px, which then ends | an ancestor from block to grid | 1508 [["1508",0,1]]  page 0
+ltr during a swipe of 100px, which then ends | hidden and shown in one task, with a read of the layout | 1508 [["1508",0,1]]  page 0
+ltr during a swipe of 100px, which then ends | content-visibility: hidden for 300ms | 1508 [["1508",0,1]]  page 0
+ltr during a swipe of 100px, which then ends | dir turned on an ancestor | 1506 [["1506",0,1]]  page 0
+ltr during a swipe of 100px, which then ends | CSS zoom 1.25 | 1508 [["1508",0,1]]  page 0
+ltr mouse, slow, past half: 1508 [["1508",0,1]]  page 0
+ltr mouse, slow, less than half: 1508 [["1508",0,1]]  page 0
+ltr mouse, fast and short: 1509 [["1509",0,1]]  page 0
+ltr press alone: 1509 [["1509",0,1]] click page 0
+rtl at rest | nothing | 1507 [["1507",0,1]]  page 0
+rtl at rest | an ancestor from block to grid | 1507 [["1507",0,1]]  page 0
+rtl at rest | hidden and shown in one task, with a read of the layout | 1507 [["1507",0,1]]  page 0
+rtl at rest | content-visibility: hidden for 300ms | 1507 [["1507",0,1]]  page 0
+rtl at rest | dir turned on an ancestor | 1507 [["1507",0,1]]  page 0
+rtl at rest | CSS zoom 1.25 | 1507 [["1507",0,1]]  page 0
+rtl during a swipe of 100px, which then ends | nothing | 1506 [["1506",0,1]]  page 0
+rtl during a swipe of 100px, which then ends | an ancestor from block to grid | 1506 [["1506",0,1]]  page 0
+rtl during a swipe of 100px, which then ends | hidden and shown in one task, with a read of the layout | 1506 [["1506",0,1]]  page 0
+rtl during a swipe of 100px, which then ends | content-visibility: hidden for 300ms | 1506 [["1506",0,1]]  page 0
+rtl during a swipe of 100px, which then ends | dir turned on an ancestor | 1508 [["1508",0,1]]  page 0
+rtl during a swipe of 100px, which then ends | CSS zoom 1.25 | 1506 [["1506",0,1]]  page 0
+rtl mouse, slow, past half: 1506 [["1506",0,1]]  page 0
+rtl mouse, slow, less than half: 1506 [["1506",0,1]]  page 0
+rtl mouse, fast and short: 1505 [["1505",0,1]]  page 0
+rtl press alone: 1505 [["1505",0,1]] click page 0
+touch, a swipe across: 1508 [["1508",0,1]]  page 0
+touch, a pan down over the months: 1508 [["1508",0,1]] canceled interrupted page 727
+touch, a second finger elsewhere, the first leaves and then the second: 1509 [["1509",0,1]]  page 8
+## firefox 159.0
+ltr at rest | nothing | 1507 [["1507",0,1]]  page 0
+ltr at rest | an ancestor from block to grid | 1507 [["1507",0,1]]  page 0
+ltr at rest | hidden and shown in one task, with a read of the layout | 1507 [["1507",0,1]]  page 0
+ltr at rest | content-visibility: hidden for 300ms | 1507 [["1507",0,1]]  page 0
+ltr at rest | dir turned on an ancestor | 1507 [["1507",0,1]]  page 0
+ltr at rest | CSS zoom 1.25 | 1507 [["1507",0,1]]  page 0
+ltr during a swipe of 100px, which then ends | nothing | 1508 [["1508",0,1]]  page 0
+ltr during a swipe of 100px, which then ends | an ancestor from block to grid | 1508 [["1508",0,1]]  page 0
+ltr during a swipe of 100px, which then ends | hidden and shown in one task, with a read of the layout | 1508 [["1508",0,1]]  page 0
+ltr during a swipe of 100px, which then ends | content-visibility: hidden for 300ms | 1508 [["1508",0,1]]  page 0
+ltr during a swipe of 100px, which then ends | dir turned on an ancestor | 1506 [["1506",0,1]]  page 0
+ltr during a swipe of 100px, which then ends | CSS zoom 1.25 | 1508 [["1508",0,1]]  page 0
+ltr mouse, slow, past half: 1508 [["1508",0,1]]  page 0
+ltr mouse, slow, less than half: 1508 [["1508",0,1]]  page 0
+ltr mouse, fast and short: 1509 [["1509",0,1]]  page 0
+ltr press alone: 1509 [["1509",0,1]] click page 0
+rtl at rest | nothing | 1507 [["1507",0,1]]  page 0
+rtl at rest | an ancestor from block to grid | 1507 [["1507",0,1]]  page 0
+rtl at rest | hidden and shown in one task, with a read of the layout | 1507 [["1507",0,1]]  page 0
+rtl at rest | content-visibility: hidden for 300ms | 1507 [["1507",0,1]]  page 0
+rtl at rest | dir turned on an ancestor | 1507 [["1507",0,1]]  page 0
+rtl at rest | CSS zoom 1.25 | 1507 [["1507",0,1]]  page 0
+rtl during a swipe of 100px, which then ends | nothing | 1506 [["1506",0,1]]  page 0
+rtl during a swipe of 100px, which then ends | an ancestor from block to grid | 1506 [["1506",0,1]]  page 0
+rtl during a swipe of 100px, which then ends | hidden and shown in one task, with a read of the layout | 1506 [["1506",0,1]]  page 0
+rtl during a swipe of 100px, which then ends | content-visibility: hidden for 300ms | 1506 [["1506",0,1]]  page 0
+rtl during a swipe of 100px, which then ends | dir turned on an ancestor | 1508 [["1508",0,1]]  page 0
+rtl during a swipe of 100px, which then ends | CSS zoom 1.25 | 1506 [["1506",0,1]]  page 0
+rtl mouse, slow, past half: 1506 [["1506",0,1]]  page 0
+rtl mouse, slow, less than half: 1506 [["1506",0,1]]  page 0
+rtl mouse, fast and short: 1505 [["1505",0,1]]  page 0
+rtl press alone: 1505 [["1505",0,1]] click page 0
+## webkit 27.2
+ltr at rest | nothing | 1507 [["1507",0,1]]  page 0
+ltr at rest | an ancestor from block to grid | 1507 [["1507",0,1]]  page 0
+ltr at rest | hidden and shown in one task, with a read of the layout | 1507 [["1507",0,1]]  page 0
+ltr at rest | content-visibility: hidden for 300ms | 1507 [["1507",0,1]]  page 0
+ltr at rest | dir turned on an ancestor | 1507 [["1507",0,1]]  page 0
+ltr at rest | CSS zoom 1.25 | 1507 [["1507",0,1]]  page 0
+ltr at rest | page zoom 1.25 | 1507 [["1507",0,1]]  page 0
+ltr during a swipe of 100px, which then ends | nothing | 1508 [["1508",0,1]]  page 0
+ltr during a swipe of 100px, which then ends | an ancestor from block to grid | 1508 [["1508",0,1]]  page 0
+ltr during a swipe of 100px, which then ends | hidden and shown in one task, with a read of the layout | 1508 [["1508",0,1]]  page 0
+ltr during a swipe of 100px, which then ends | content-visibility: hidden for 300ms | 1508 [["1508",0,1]]  page 0
+ltr during a swipe of 100px, which then ends | dir turned on an ancestor | 1506 [["1506",0,1]]  page 0
+ltr during a swipe of 100px, which then ends | CSS zoom 1.25 | 1508 [["1508",0,1]]  page 0
+ltr during a swipe of 100px, which then ends | page zoom 1.25 | 1508 [["1508",0,1]]  page 0
+ltr mouse, slow, past half: 1508 [["1508",0,1]]  page 0
+ltr mouse, slow, less than half: 1508 [["1508",0,1]]  page 0
+ltr mouse, fast and short: 1509 [["1509",0,1]]  page 0
+ltr press alone: 1509 [["1509",0,1]] click page 0
+rtl at rest | nothing | 1507 [["1507",0,1]]  page 0
+rtl at rest | an ancestor from block to grid | 1507 [["1507",0,1]]  page 0
+rtl at rest | hidden and shown in one task, with a read of the layout | 1507 [["1507",0,1]]  page 0
+rtl at rest | content-visibility: hidden for 300ms | 1507 [["1507",0,1]]  page 0
+rtl at rest | dir turned on an ancestor | 1507 [["1507",0,1]]  page 0
+rtl at rest | CSS zoom 1.25 | 1507 [["1507",0,1]]  page 0
+rtl at rest | page zoom 1.25 | 1507 [["1507",0,1]]  page 0
+rtl during a swipe of 100px, which then ends | nothing | 1506 [["1506",0,1]]  page 0
+rtl during a swipe of 100px, which then ends | an ancestor from block to grid | 1506 [["1506",0,1]]  page 0
+rtl during a swipe of 100px, which then ends | hidden and shown in one task, with a read of the layout | 1506 [["1506",0,1]]  page 0
+rtl during a swipe of 100px, which then ends | content-visibility: hidden for 300ms | 1506 [["1506",0,1]]  page 0
+rtl during a swipe of 100px, which then ends | dir turned on an ancestor | 1508 [["1508",0,1]]  page 0
+rtl during a swipe of 100px, which then ends | CSS zoom 1.25 | 1506 [["1506",0,1]]  page 0
+rtl during a swipe of 100px, which then ends | page zoom 1.25 | 1506 [["1506",0,1]]  page 0
+rtl mouse, slow, past half: 1506 [["1506",0,1]]  page 0
+rtl mouse, slow, less than half: 1506 [["1506",0,1]]  page 0
+rtl mouse, fast and short: 1505 [["1505",0,1]]  page 0
+rtl press alone: 1505 [["1505",0,1]] click page 0

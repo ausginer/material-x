@@ -1,0 +1,191 @@
+Mutations of the built site at e352382df, 2026-12-31 (probes/mutate.ts), each read by the rows that its filter names.
+
+## box-at-upgrade (snapshot, PL-1 to PL-4)
+chromium: 56 pass, 3 fail
+  - PL-3: no jump and no flash should draw /material-x/ at 412px, off, as upgraded
+  - PL-3: no jump and no flash should draw /material-x/ at 800px, off, as upgraded
+  - PL-3: no jump and no flash should draw /material-x/ at 1280px, off, as upgraded
+firefox: 56 pass, 3 fail
+  - PL-3: no jump and no flash should draw /material-x/ at 412px, off, as upgraded
+  - PL-3: no jump and no flash should draw /material-x/ at 800px, off, as upgraded
+  - PL-3: no jump and no flash should draw /material-x/ at 1280px, off, as upgraded
+webkit: 56 pass, 3 fail
+  - PL-3: no jump and no flash should draw /material-x/ at 412px, off, as upgraded
+  - PL-3: no jump and no flash should draw /material-x/ at 800px, off, as upgraded
+  - PL-3: no jump and no flash should draw /material-x/ at 1280px, off, as upgraded
+
+## content-anew (picker, PK12)
+chromium: 8 pass, 6 fail
+  - PK12: Home's bar should show a stored theme's selection and the dark scheme before its elements are defined, as it draws them once defined
+  - PK12: Home's bar should show them in each frame that draws a control, with no transition, while its elements upgrade
+  - PK12: Home's bar should take a seed pressed before its elements upgrade as a pick, and mark no other from the press on
+  - PK12: Home's bar should mark the page's seed alone after a step back when another seed was picked elsewhere, and pick the earlier one with one press
+  - PK12: Home's bar should mark the page's seed alone after a reload when another seed was picked elsewhere, and pick the earlier one with one press
+  - PK12: Home's bar should show the page's selection and scheme when another tab stores its own while Home loads with a stored theme, keep the theme on a press on Dark, and pick that tab's seed with one 
+firefox: 8 pass, 6 fail
+  - PK12: Home's bar should show a stored theme's selection and the dark scheme before its elements are defined, as it draws them once defined
+  - PK12: Home's bar should show them in each frame that draws a control, with no transition, while its elements upgrade
+  - PK12: Home's bar should take a seed pressed before its elements upgrade as a pick, and mark no other from the press on
+  - PK12: Home's bar should mark the page's seed alone after a step back when another seed was picked elsewhere, and pick the earlier one with one press
+  - PK12: Home's bar should mark the page's seed alone after a reload when another seed was picked elsewhere, and pick the earlier one with one press
+  - PK12: Home's bar should show the page's selection and scheme when another tab stores its own while Home loads with a stored theme, keep the theme on a press on Dark, and pick that tab's seed with one 
+webkit: 8 pass, 6 fail
+  - PK12: Home's bar should show a stored theme's selection and the dark scheme before its elements are defined, as it draws them once defined
+  - PK12: Home's bar should show them in each frame that draws a control, with no transition, while its elements upgrade
+  - PK12: Home's bar should take a seed pressed before its elements upgrade as a pick, and mark no other from the press on
+  - PK12: Home's bar should mark the page's seed alone after a step back when another seed was picked elsewhere, and pick the earlier one with one press
+  - PK12: Home's bar should mark the page's seed alone after a reload when another seed was picked elsewhere, and pick the earlier one with one press
+  - PK12: Home's bar should show the page's selection and scheme when another tab stores its own while Home loads with a stored theme, keep the theme on a press on Dark, and pick that tab's seed with one 
+
+## defined-by-chrome (picker, PK2)
+chromium: 4 pass, 1 fail
+  - PK2: nothing before use should leave the picker's elements undefined before a press on a page that draws none
+firefox: 4 pass, 1 fail
+  - PK2: nothing before use should leave the picker's elements undefined before a press on a page that draws none
+webkit: 4 pass, 1 fail
+  - PK2: nothing before use should leave the picker's elements undefined before a press on a page that draws none
+
+## early-pick-not-read (picker, PK12)
+chromium: 13 pass, 1 fail
+  - PK12: Home's bar should take a seed pressed before its elements upgrade as a pick, and mark no other from the press on
+firefox: 13 pass, 1 fail
+  - PK12: Home's bar should take a seed pressed before its elements upgrade as a pick, and mark no other from the press on
+webkit: 13 pass, 1 fail
+  - PK12: Home's bar should take a seed pressed before its elements upgrade as a pick, and mark no other from the press on
+
+## no-change (picker, all)
+chromium: 43 pass, 13 fail
+  - PK5: recolor should recolor the page, store the entry and show the selection
+  - PK5: recolor should keep the theme on the next page
+  - PK6: reset should remove the entry and give each role the export's value
+  - PK8: the entry is checked should recolor the page for the visit when storage throws
+  - PK10: swatches should select the next swatch with an arrow key and recolor the page
+  - PK12: Home's bar should show a change in the bar in the popover and in the page's colors
+  - PK12: Home's bar should show a change in the popover in the bar
+  - PK12: Home's bar should mark the page's seed alone after a step back when another seed was picked elsewhere, and pick the earlier one with one press
+  - PK12: Home's bar should mark the page's seed alone after a step back when the starting seed was picked elsewhere, and pick the earlier one with one press
+  - PK12: Home's bar should mark the page's seed alone after a reload when another seed was picked elsewhere, and pick the earlier one with one press
+  - PK12: Home's bar should mark the page's seed alone after a reload when the starting seed was picked elsewhere, and pick the earlier one with one press
+  - PK12: Home's bar should show the page's selection and scheme when another tab stores its own while Home loads with a stored theme, keep the theme on a press on Dark, and pick that tab's seed with one 
+  - PK12: Home's bar should show the page's selection and scheme when another tab stores its own while Home loads with no stored theme, keep the theme on a press on Dark, and pick that tab's seed with one
+
+## no-focus (picker, all)
+chromium: 50 pass, 6 fail
+  - PK3: the popover should open in the top layer, set aria-expanded and focus the selected swatch
+  - PK3: the popover should return focus to the palette icon on Escape when the icon had no focus at the opening
+  - PK10: swatches should select the next swatch with an arrow key and recolor the page
+  - PK10: swatches should draw a focus ring on an element that is not clipped
+  - PK10: swatches should keep the ring of an arrow key that comes before the opening's toggle
+  - PK10: swatches should draw a ring on a swatch that a reopening after a press focuses only where it matches :focus-visible
+
+## no-note (picker, PK10)
+chromium: 5 pass, 1 fail
+  - PK10: swatches should keep the ring of an arrow key that comes before the opening's toggle
+firefox: 5 pass, 1 fail
+  - PK10: swatches should keep the ring of an arrow key that comes before the opening's toggle
+webkit: 4 pass, 2 fail
+  - PK10: swatches should draw a focus ring on an element that is not clipped
+  - PK10: swatches should keep the ring of an arrow key that comes before the opening's toggle
+
+## note-kept-at-focus (picker, PK10)
+chromium: 5 pass, 1 fail
+  - PK10: swatches should draw a ring on a swatch that a reopening after a press focuses only where it matches :focus-visible
+firefox: 5 pass, 1 fail
+  - PK10: swatches should draw a ring on a swatch that a reopening after a press focuses only where it matches :focus-visible
+webkit: 5 pass, 1 fail
+  - PK10: swatches should draw a ring on a swatch that a reopening after a press focuses only where it matches :focus-visible
+
+## note-kept-at-press (picker, PK10)
+chromium: 5 pass, 1 fail
+  - PK10: swatches should draw no focus ring on a swatch that a pointer chooses after an arrow key
+firefox: 5 pass, 1 fail
+  - PK10: swatches should draw no focus ring on a swatch that a pointer chooses after an arrow key
+webkit: 5 pass, 1 fail
+  - PK10: swatches should draw no focus ring on a swatch that a pointer chooses after an arrow key
+
+## note-removed-after-focus (picker, PK10)
+chromium: 5 pass, 1 fail
+  - PK10: swatches should keep the ring of an arrow key that comes before the opening's toggle
+firefox: 5 pass, 1 fail
+  - PK10: swatches should keep the ring of an arrow key that comes before the opening's toggle
+webkit: 5 pass, 1 fail
+  - PK10: swatches should keep the ring of an arrow key that comes before the opening's toggle
+
+## one-radio-name (picker, PK12)
+chromium: 11 pass, 3 fail
+  - PK12: Home's bar should show a change in the bar in the popover and in the page's colors
+  - PK12: Home's bar should show a change in the popover in the bar
+  - PK12: Home's bar should take a seed pressed before its elements upgrade as a pick, and mark no other from the press on
+firefox: 11 pass, 3 fail
+  - PK12: Home's bar should show a change in the bar in the popover and in the page's colors
+  - PK12: Home's bar should show a change in the popover in the bar
+  - PK12: Home's bar should take a seed pressed before its elements upgrade as a pick, and mark no other from the press on
+webkit: 11 pass, 3 fail
+  - PK12: Home's bar should show a change in the bar in the popover and in the page's colors
+  - PK12: Home's bar should show a change in the popover in the bar
+  - PK12: Home's bar should take a seed pressed before its elements upgrade as a pick, and mark no other from the press on
+
+## rule-with-class (home, #1278)
+chromium: 15 pass, 1 fail
+  - #1278: the recolor bar's lines should never have more lines in a wider window
+firefox: 15 pass, 1 fail
+  - #1278: the recolor bar's lines should never have more lines in a wider window
+webkit: 15 pass, 1 fail
+  - #1278: the recolor bar's lines should never have more lines in a wider window
+
+## shape-circle (project-colors, #1279)
+chromium: 3 pass, 1 fail
+  - #1279: the shapes that the picker brings should draw the swatches of core in the project's shape on a page that has none of the shapes itself
+firefox: 3 pass, 1 fail
+  - #1279: the shapes that the picker brings should draw the swatches of core in the project's shape on a page that has none of the shapes itself
+webkit: 3 pass, 1 fail
+  - #1279: the shapes that the picker brings should draw the swatches of core in the project's shape on a page that has none of the shapes itself
+
+## shape-cookie-4-sided (project-colors, #1279)
+chromium: 3 pass, 1 fail
+  - #1279: the shapes that the picker brings should draw the swatches of drag in the project's shape on a page that has none of the shapes itself
+firefox: 3 pass, 1 fail
+  - #1279: the shapes that the picker brings should draw the swatches of drag in the project's shape on a page that has none of the shapes itself
+webkit: 3 pass, 1 fail
+  - #1279: the shapes that the picker brings should draw the swatches of drag in the project's shape on a page that has none of the shapes itself
+
+## shape-cookie-9-sided (project-colors, #1279)
+chromium: 3 pass, 1 fail
+  - #1279: the shapes that the picker brings should draw the swatches of material-x in the project's shape on a page that has none of the shapes itself
+firefox: 3 pass, 1 fail
+  - #1279: the shapes that the picker brings should draw the swatches of material-x in the project's shape on a page that has none of the shapes itself
+webkit: 3 pass, 1 fail
+  - #1279: the shapes that the picker brings should draw the swatches of material-x in the project's shape on a page that has none of the shapes itself
+
+## shape-square (project-colors, #1279)
+chromium: 3 pass, 1 fail
+  - #1279: the shapes that the picker brings should draw the swatches of box-quad in the project's shape on a page that has none of the shapes itself
+firefox: 3 pass, 1 fail
+  - #1279: the shapes that the picker brings should draw the swatches of box-quad in the project's shape on a page that has none of the shapes itself
+webkit: 3 pass, 1 fail
+  - #1279: the shapes that the picker brings should draw the swatches of box-quad in the project's shape on a page that has none of the shapes itself
+
+## source-not-shown (project-colors, B-1 to B-7)
+chromium: 58 pass, 1 fail
+  - B-4: one pick should recolor drag's page, store the pick once and be chosen on box-quad's page
+
+## value-not-set (picker, all)
+chromium: 49 pass, 7 fail
+  - PK4: the controls show the state should show a stored theme's seed and variant
+  - PK6: reset should remove the entry and give each role the export's value
+  - PK12: Home's bar should show a change in the bar in the popover and in the page's colors
+  - PK12: Home's bar should show a change in the popover in the bar
+  - PK12: Home's bar should take a seed pressed before its elements upgrade as a pick, and mark no other from the press on
+  - PK12: Home's bar should mark the page's seed alone after a step back when the starting seed was picked elsewhere, and pick the earlier one with one press
+  - PK12: Home's bar should mark the page's seed alone after a reload when the starting seed was picked elsewhere, and pick the earlier one with one press
+
+## marker-at-upgrade (snapshot, PL-6)
+chromium: 2 pass, 2 fail
+  - PL-6: the site should write no element's state on /material-x/ at 412px before the elements upgrade
+  - PL-6: the site should write no element's state on /material-x/ at 1280px before the elements upgrade
+firefox: 2 pass, 2 fail
+  - PL-6: the site should write no element's state on /material-x/ at 412px before the elements upgrade
+  - PL-6: the site should write no element's state on /material-x/ at 1280px before the elements upgrade
+webkit: 2 pass, 2 fail
+  - PL-6: the site should write no element's state on /material-x/ at 412px before the elements upgrade
+  - PL-6: the site should write no element's state on /material-x/ at 1280px before the elements upgrade

@@ -1,0 +1,36 @@
+The architect's probes of DP-15's failure in repair-13, 2026-12-30, over f08bcdcf4, in Chromium. Each line is one kind of try and its 8 tries.
+
+## 1. probes/repair-14/snap-busy: a wheel by one month from rest, with the page busy for a time in the first wheel or scroll event
+Part A is the picker, opened on 2025-08-17 and at rest: the month at the end, how far the months moved, the picker's own calls of scrollTo() if any, and the distances that its scroll events saw. Part B is a plain page that snaps, with three elements, which are moved as the picker's pool moves them when "recycle" is true. Load at the end: 25.57 30.69 37.48 on 12 cores.
+
+READ A wheel 0ms: September 2025 360px seen [360] | September 2025 360px seen [360] | September 2025 360px seen [360] | September 2025 360px seen [360] | September 2025 360px seen [360] | September 2025 360px seen [360] | September 2025 360px seen [360] | September 2025 360px seen [360]
+READ A wheel 60ms: September 2025 360px seen [360] | September 2025 360px seen [360] | September 2025 360px seen [360] | September 2025 360px seen [360] | September 2025 360px seen [360] | September 2025 360px seen [360] | September 2025 360px seen [360] | September 2025 360px seen [360]
+READ A wheel 120ms: September 2025 360px seen [360] | September 2025 360px seen [360] | September 2025 360px seen [360] | September 2025 360px seen [360] | September 2025 360px seen [360] | September 2025 360px seen [360] | September 2025 360px seen [360] | September 2025 360px seen [360]
+READ A scroll 0ms: September 2025 360px seen [360] | September 2025 360px seen [360] | September 2025 360px seen [360] | September 2025 360px seen [360] | September 2025 360px seen [360] | September 2025 360px seen [360] | September 2025 360px seen [360] | September 2025 360px seen [360]
+READ A scroll 60ms: September 2025 360px seen [360] | September 2025 360px seen [360] | September 2025 360px seen [360] | September 2025 360px seen [360] | September 2025 360px seen [360] | September 2025 360px seen [360] | September 2025 360px seen [360] | September 2025 360px seen [360]
+READ A scroll 120ms: September 2025 360px seen [360] | September 2025 360px seen [360] | September 2025 360px seen [360] | September 2025 360px seen [360] | September 2025 360px seen [360] | September 2025 360px seen [360] | September 2025 360px seen [360] | September 2025 360px seen [360]
+READ B recycle=false wheel 0ms: 360 360 360 360 360 360 360 360
+READ B recycle=false wheel 60ms: 360 360 360 360 360 360 360 360
+READ B recycle=false wheel 120ms: 360 360 360 360 360 360 360 360
+READ B recycle=false scroll 0ms: 360 360 360 360 360 360 360 360
+READ B recycle=false scroll 60ms: 360 360 360 360 360 360 360 360
+READ B recycle=false scroll 120ms: 360 360 360 360 360 360 360 360
+READ B recycle=true wheel 0ms: 360 360 360 360 360 360 360 360
+READ B recycle=true wheel 60ms: 360 360 360 360 360 360 360 360
+READ B recycle=true wheel 120ms: 360 360 360 360 360 360 360 360
+READ B recycle=true scroll 0ms: 360 360 360 360 360 360 360 360
+READ B recycle=true scroll 60ms: 360 360 360 360 360 360 360 360
+READ B recycle=true scroll 120ms: 360 360 360 360 360 360 360 360
+      Tests  18 passed (18)
+
+## 2. probes/repair-14/snap-on: the page busy for 300ms while the wheel arrives, and snapping turned on at the end of that time, or not
+Part B is the plain page, with scroll-snap-type none, then turned back on. Part A is the picker, with the class free added at rest, then removed. Each try: the distance that the page read at the end of the busy time, then the distance at the end. Load at the end: 13.52 23.68 33.77 on 12 cores.
+
+READ B snapping at the end of the busy time: 0->360 0->360 0->360 0->360 0->360 0->360 0->360 0->360
+READ B snapping never: 0->360 0->360 0->360 0->360 0->360 0->360 0->360 0->360
+READ B snapping throughout: 0->360 0->360 0->360 0->360 0->360 0->360 0->360 0->360
+READ A free removed at the end of the busy time: 0->360 September 2025 | 0->360 September 2025 | 0->360 September 2025 | 0->360 September 2025 | 0->360 September 2025 | 0->360 September 2025 | 0->360 September 2025 | 0->360 September 2025
+READ A free removed never: 0->360 September 2025 | 0->360 September 2025 | 0->360 September 2025 | 0->360 September 2025 | 0->360 September 2025 | 0->360 September 2025 | 0->360 September 2025 | 0->360 September 2025
+      Tests  5 passed (5)
+
+No try went back to the month before. The page read no distance during its busy time in part 2, so whether the browser applied the wheel before the busy time ended isn't known.

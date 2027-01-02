@@ -186,6 +186,41 @@ describe('useChildContext', () => {
     ]);
   });
 
+  it('should run the release callback once per release, after the values are withdrawn and before the next parent gives its own', async () => {
+    const calls: unknown[] = [];
+    const child = new TestParent();
+    useChildContext(
+      child,
+      context,
+      {
+        size: (value) => {
+          calls.push(value);
+        },
+      },
+      { label: () => '' },
+      () => {
+        calls.push('release');
+      },
+    );
+    const first = createParent(child);
+    const second = createParent();
+    first.link.give({ size: 'small' });
+    second.link.give({ size: 'large' });
+
+    second.append(child);
+    child.remove();
+    await slotChanged();
+
+    expect(calls).toEqual([
+      'small',
+      undefined,
+      'release',
+      'large',
+      undefined,
+      'release',
+    ]);
+  });
+
   it('should report a change to the parent that holds the child, and to no other', async () => {
     const child = new TestChild();
     const first = createParent(child);

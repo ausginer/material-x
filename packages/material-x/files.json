@@ -22,6 +22,7 @@
     "chip/chip-set",
     "chip/filter-chip",
     "chip/input-chip",
+    "date-picker/modal-date-picker",
     "dialog/dialog",
     "divider/divider",
     "fab/fab",

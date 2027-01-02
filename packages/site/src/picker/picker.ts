@@ -26,6 +26,7 @@ import {
   type Selection,
 } from './controls.ts';
 import pickerCSS from './picker.styles.css?inline';
+import swatchCSS from './swatch.styles.css?inline';
 
 /** The CSS that `motion.ts` renders, which `astro.config.ts` puts here. */
 declare const PICKER_MOTION_CSS: string;
@@ -100,6 +101,7 @@ export function mountPicker(popover: HTMLElement, data: Schemes): void {
       squareCSS +
       cookie4CSS +
       circleCSS +
+      swatchCSS +
       controlsCSS +
       PICKER_MOTION_CSS +
       pickerCSS,

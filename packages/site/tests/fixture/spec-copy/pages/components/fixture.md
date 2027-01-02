@@ -45,6 +45,10 @@ Video: A script — 1352×600, <javascript:alert(3)>
 
 **A custom name**
 
+### Specs
+
+A heading with a tab's name before the tab's own.
+
 ## Specs
 
 <!-- m3-spec:tokens {"type":"TOKEN_TABLE"} -->

@@ -1,0 +1,28 @@
+The reviewer's probes on the built site of 3a951cbec, 2026-12-31.
+
+1. The button pressed twice (390x844, Buttons): scroll to 3000, press, scroll to 5000, press, Back.
+                 after press 1            after press 2            after Back
+   chromium      scrollY 0, history 3     scrollY 0, history 3     scrollY 3000
+   firefox       scrollY 0, history 2     scrollY 0, history 2     scrollY 3000
+   webkit        scrollY 0, history 3     scrollY 0, history 3     scrollY 3000
+
+2. The next Tab after a press, by where the button leads:
+   chromium      #page-start: Pages       the tree itself: Pages
+   firefox       #page-start: Pages       the tree itself: a link, Spec
+   webkit        #page-start: Pages       the tree itself: a link, Spec
+
+3. The filter field at the page's end, Buttons, Chromium. The top app bar ends at 64.
+   1440x900  -17 to 39     1280x800  -17 to 39     1024x600  -33 to 23     844x390  -49 to 7
+   The tree's shift there is 105, 121 and 137px at 1440x900, 1024x600 and 844x390: the footer's height and 24px, in the three engines.
+
+4. Each section's link, and the page's end, on every page with sections, Chromium, at 390x844, 1440x900, 1920x1080, 844x390:
+   928 presses, 0 wrong marks, 0 marks at the top, 0 wrong marks at the end.
+
+5. The button at the page's end, 79 pages, rendered and Markdown, at 320, 390, 600 and 839px, Chromium:
+   shown in 632 of 632, over a link or a control in 0, outside the window in 0.
+
+6. The cards in the Markdown view: 24px under the source at 390, 1024 and 1920px in the three engines, with the sections hidden.
+
+7. Heights in the list: a page's link 36, a section's link 32, a group's summary 40, a file's link 37.
+
+8. At 1920px, Chromium: Color resources' article ends at 1163, its side column at 1045.

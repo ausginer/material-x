@@ -1,0 +1,157 @@
+The rows of a swipe on a day, of a turn after a finger, of a wheel during the button's scroll and of a direction during a wheel, 2026-12-30, over f6a9d0f95, in Chromium.
+
+## 1. DP-68's row as it was, 60 tries, load 34 to 29
+Probe: probes/repair-13/swipe-before. Each try: its number, the time from the touch's pointerdown to its pointercancel by the events' times and by the clock when the window heard of them, in ms, and "wave" where one grew, which fails the row.
+0: 199 156
+1: 168 162
+2: 147 136
+3: 150 142
+4: 146 137
+5: 142 132
+6: 148 145
+7: 200 169
+8: 145 141
+9: 197 178
+10: 141 136
+11: 195 168 wave
+12: 152 131
+13: 190 167
+14: 164 146
+15: 170 146
+16: 175 150
+17: 165 157
+18: 177 148
+19: 155 145
+20: 178 146
+21: 150 134
+22: 138 135
+23: 137 133
+24: 171 146
+25: 139 131
+26: 167 164
+27: 140 139
+28: 202 168
+29: 171 161
+30: 146 135
+31: 135 133
+32: 161 138
+33: 175 175 wave
+34: 149 144
+35: 175 165
+36: 131 127
+37: 141 131
+38: 194 171
+39: 134 133
+40: 151 138
+41: 149 141
+42: 147 132
+43: 157 150
+44: 214 192 wave
+45: 142 138
+46: 156 147
+47: 164 143
+48: 140 130
+49: 175 149
+50: 149 129
+51: 166 149
+52: 175 169
+53: 135 133
+54: 141 134
+55: 137 133
+56: 152 134
+57: 144 135
+58: 199 169
+59: 140 135
+
+## 2. The amended row's swipe, 60 tries, load 27
+Probe: probes/repair-13/swipe-after. The time by the clock, in ms. No wave grew.
+4 47 6 7 4 2 3 5 47 3 3 4 4 7 6 29 28 8 4 3 5 4 44 3 3 9 14 7 5 17 16 10 8 17 8 22 4 8 35 2 1 2 2 33 3 2 1 1 8 2 46 1 3 2 4 7 27 6 8 4
+
+## 3. DP-64, a wheel that turns the button's scroll back, 10 runs of the picker's eight files, load 26 to 51
+Probe: probes/repair-13/scroll. It has the form of runs 5 to 10. Runs 1 to 4 didn't record the picker's own calls of scrollTo().
+Each try: the run, the direction, how far the button's scroll had come at its last scroll event before the wheel's event, of 360px, the time from that scroll event until the page heard of the wheel, the month at the end, and the months that were in view after the wheel.
+1 ltr: 88px, 82ms, July 2025, [July 2025, August 2025]
+1 rtl: 35px, 150ms, July 2025, [August 2025, July 2025]
+2 ltr: 303px, 114ms, August 2025, [July 2025, August 2025]
+2 rtl: 303px, 158ms, August 2025, [August 2025, July 2025]
+3 ltr: 221px, 183ms, August 2025, [July 2025, August 2025]
+3 rtl: 303px, 148ms, August 2025, [August 2025, July 2025]
+4 ltr: 221px, 183ms, August 2025, [July 2025, August 2025]
+4 rtl: 303px, 214ms, September 2025, [August 2025, July 2025, September 2025]  FAILED
+5 ltr: 317px, 188ms, August 2025, [July 2025, August 2025]
+5 rtl: 165px, 165ms, August 2025, [August 2025, July 2025]
+6 ltr: 357px, 234ms, September 2025, [September 2025]  FAILED
+6 rtl: 328px, 185ms, August 2025, [September 2025, August 2025]
+7 ltr: 357px, 115ms, August 2025, [August 2025, September 2025]
+7 rtl: 328px, 149ms, August 2025, [September 2025, August 2025]
+8 ltr: 35px, 106ms, July 2025, [July 2025, August 2025]
+8 rtl: 165px, 97ms, August 2025, [August 2025, July 2025]
+9 ltr: 221px, 150ms, August 2025, [July 2025, August 2025]
+9 rtl: 258px, 128ms, August 2025, [August 2025, July 2025]
+10 ltr: 166px, 170ms, August 2025, [July 2025, August 2025]
+10 rtl: 221px, 134ms, August 2025, [August 2025, July 2025]
+
+The events of the two failing tries. "s" is a scroll event, "end" a scrollend, "scrollTo" the picker's own call, each with its time in ms and the scroll position. A wheel has its deltaX and the event's own time too.
+run 4 rtl: [["s",111.7,-542522,true],["s",124.7,-542608,true],["s",142.3,-542685,true],["s",159.5,-542741,true],["s",186.8,-542778,true],["s",212.2,-542823,true],["wheel",426.4,-542499,true,324,374.4,"September 2025"],["s",426.8,-542499,true],["end",535.4,-542499],["s",589.5,-542511,true],["s",602.6,-542533,true],["s",617.3,-542583,true],["s",658.2,-542663,true],["s",676.9,-542765,true],["s",763.7,-542794,true],["s",783.4,-542861,true],["s",796.2,-542867,true],["s",809.6,-542872,true],["s",827.1,-542875,true],["s",839.3,-542878,true],["s",856.8,-542879,true],["s",876.6,-542880,true],["end",918.3,-542880]]
+run 6 ltr: [["scrollTo",0.4,542520,542880,"smooth"],["s",188.6,542522,true],["s",231,542778,true],["s",277.4,542804,true],["s",308.1,542857,true],["s",320.5,542870,true],["s",341.3,542874,true],["s",361.3,542877,true],["scrollTo",563.5,542877,542880,"smooth"],["wheel",595.7,542553,true,-324,569.5,"September 2025"],["s",596.1,542553,true],["end",631.7,542553],["s",661.6,542880,true],["end",830.3,542880]]
+
+The other rows that failed in the 10 runs, with the rows as they were:
+run 1: mx-modal-date-picker months > should give the shown month its name and the tab stop after a scroll by the wheel (DP-15)
+run 2: none
+run 3: mx-modal-date-picker window that changes during a scroll > rtl > upright > should end at a month beside the scroll after a turn 5 frames after a finger has left (DP-63)
+run 4: mx-modal-date-picker scroll that something stops on its way (DP-64) > rtl > should leave the button’s scroll for a wheel that turns the months back; mx-modal-date-picker ripple (DP-68) > with a finger > should draw no wave for a swipe that starts on a day
+run 5: mx-modal-date-picker ripple (DP-68) > with a finger > should draw no wave for a swipe that starts on a day
+run 6: mx-modal-date-picker ripple (DP-68) > with a finger > should draw no wave for a swipe that starts on a day; mx-modal-date-picker scroll that something stops on its way (DP-64) > ltr > should leave the button’s scroll for a wheel that turns the months back
+run 7: none
+run 8: mx-modal-date-picker months > should give the shown month its name and the tab stop after a scroll by the wheel (DP-15)
+run 9: none
+run 10: none
+
+## 4. DP-15, a wheel by one month at rest, in runs 5 to 10
+Probe: probes/repair-13/calendar. The month at the end, and the events. No call of scrollTo() by the picker is among them.
+run 5: September 2025 [["wheel",295.5,542880,false,360,280.7,"August 2025"],["s",296.1,542880,false],["end",358.1,542880]]
+run 6: September 2025 [["wheel",304.8,542880,false,360,279.9,"August 2025"],["s",305.3,542880,false],["end",391.4,542880]]
+run 7: September 2025 [["wheel",205.1,542880,false,360,173,"August 2025"],["s",207.3,542880,false],["end",227.3,542880]]
+run 8: August 2025 [["wheel",235.9,542880,false,360,203.5,"August 2025"],["s",236.9,542880,false],["end",281.2,542520],["s",304.4,542520,false],["end",339.7,542520]]
+run 9: September 2025 [["wheel",173.8,542880,true,360,153.1,"August 2025"],["s",174.3,542880,true],["end",188.7,542880]]
+run 10: September 2025 [["wheel",143.4,542880,true,360,120.9,"August 2025"],["s",144,542880,true],["end",164.2,542880]]
+
+## 5. The witnesses, each made alone and restored
+m-N3: Test Files  1 failed (1)       Tests  4 failed | 20 passed | 32 skipped (56)
+  mx-modal-date-picker whose direction changes (DP-72) > from ltr to rtl > should end a wheel’s scroll at a month beside it when the direction changes
+  mx-modal-date-picker whose direction changes (DP-72) > from ltr to rtl > should end a wheel’s scroll of most of a month at a month beside it when the direction changes
+  mx-modal-date-picker whose direction changes (DP-72) > from rtl to ltr > should end a wheel’s scroll at a month beside it when the direction changes
+  mx-modal-date-picker whose direction changes (DP-72) > from rtl to ltr > should end a wheel’s scroll of most of a month at a month beside it when the direction changes
+m-68: Test Files  1 failed (1)       Tests  1 failed | 8 skipped (9)
+  mx-modal-date-picker ripple (DP-68) > with a finger > should draw no wave for a swipe that starts on a day
+m-M8: Test Files  1 failed (1)       Tests  8 failed | 91 skipped (99)
+  mx-modal-date-picker window that changes during a scroll > ltr > on its side > should end at a month beside the scroll after a turn 1 frames after a finger has left (DP-63)
+  mx-modal-date-picker window that changes during a scroll > ltr > on its side > should end at a month beside the scroll after a turn 5 frames after a finger has left (DP-63)
+  mx-modal-date-picker window that changes during a scroll > ltr > upright > should end at a month beside the scroll after a turn 1 frames after a finger has left (DP-63)
+  mx-modal-date-picker window that changes during a scroll > ltr > upright > should end at a month beside the scroll after a turn 5 frames after a finger has left (DP-63)
+  mx-modal-date-picker window that changes during a scroll > rtl > on its side > should end at a month beside the scroll after a turn 1 frames after a finger has left (DP-63)
+  mx-modal-date-picker window that changes during a scroll > rtl > on its side > should end at a month beside the scroll after a turn 5 frames after a finger has left (DP-63)
+  mx-modal-date-picker window that changes during a scroll > rtl > upright > should end at a month beside the scroll after a turn 1 frames after a finger has left (DP-63)
+  mx-modal-date-picker window that changes during a scroll > rtl > upright > should end at a month beside the scroll after a turn 5 frames after a finger has left (DP-63)
+m-M9: Test Files  1 passed (1)       Tests  8 passed | 91 skipped (99)
+
+m-N3 compares no directions during a scroll. m-68 starts a touch's wave at the pointerdown. m-M8 gives a month a place by the calendar's width. m-M9 places the month at each new size.
+M9 again over DP-63, load 28 to 39:
+  the finger that moves until it leaves: 2, 0 and 1 rows failed in three runs, all of a finger; October passed in the two of them that the output gives
+  the finger that stands still for 100ms: 0, 0 and 0 rows failed
+  DP-37 under it: 4 rows failed, those of the swipe
+M9 as an instant scroll by the picker's own scrollTo(), over DP-37 and DP-63:
+  the finger that stands still: 4 and 5 rows failed in two runs, DP-37's four of the swipe, and once DP-63's of a turn one frame after a wheel, where October passed
+  the finger that moves until it leaves: 8 rows failed, DP-37's four, three of DP-63's of a finger and one of a wheel
+
+## 6. Each amended row alone, one run after another. The load at the start and the end of each run, on 12 cores
+DP-63, 8 tries in a run: 37 runs, 0 failed, 20 with a load of 36 or more at both ends
+  26.53/27.22 28.49/34.11 37.69/37.38 35.47/35.04 34.79/28.28 27.89/25.11 25.57/22.47 19.50/21.58 22.15/22.31 21.62/18.64 17.84/16.16 48.27/61.89 61.33/64.75 69.30/71.09 70.19/66.98 67.54/63.23 49.57/40.33 35.52/34.65 32.74/31.72 34.61/30.03 30.45/30.01 30.66/26.80 23.83/21.43 31.81/42.88 54.52/58.09 52.85/50.92 55.77/54.53 51.74/55.01 54.64/51.43 40.71/47.94 53.75/55.98 42.69/42.26 52.19/62.63 63.79/62.08 52.21/53.10 53.83/52.93 47.78/42.11
+DP-68, 1 try in a run: 36 runs, 0 failed, 20 with a load of 36 or more at both ends
+  27.22/26.60 34.11/36.68 37.38/38.23 35.04/33.58 28.28/26.78 25.11/24.78 22.47/21.85 21.58/21.19 24.44/23.77 18.64/19.34 16.16/20.45 61.89/61.81 64.75/64.13 70.81/70.68 66.98/66.33 60.89/54.17 40.33/38.12 34.65/32.96 31.42/32.92 30.03/28.92 29.53/31.70 26.80/26.01 21.43/25.64 42.88/43.96 57.20/57.59 49.59/51.49 54.53/51.13 55.01/53.18 51.43/49.56 47.94/52.49 55.98/51.94 41.52/47.00 61.19/63.21 54.05/56.46 52.93/49.98 40.58/42.23
+DP-72, 2 tries in a run: 36 runs, 0 failed, 20 with a load of 36 or more at both ends
+  26.60/28.49 36.68/37.69 38.23/36.73 33.58/34.79 26.78/27.89 24.78/25.57 21.85/19.50 21.19/22.15 23.77/21.62 19.34/17.84 20.45/20.80 62.23/60.23 65.57/69.30 70.68/70.19 66.33/69.61 54.79/49.57 38.12/35.52 32.25/32.74 32.92/34.61 28.92/30.45 31.70/30.66 26.01/23.83 26.23/31.81 43.96/47.58 56.43/52.85 51.49/55.77 51.13/52.33 53.18/54.64 49.56/44.54 52.49/53.06 51.94/46.85 57.46/59.95 61.75/57.29 56.46/57.96 49.98/47.78 43.09/45.31
+
+## 7. The picker's eight behavior and spec files, once, over the final rows
+Test Files  8 passed (8)
+Tests  366 passed (366)

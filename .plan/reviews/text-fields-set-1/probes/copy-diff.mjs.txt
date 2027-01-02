@@ -1,0 +1,44 @@
+// Every changed line of the copy, explained by a rule or listed.
+// usage: node copy-diff.mjs <repo> <base> <head>
+import { execFileSync } from 'node:child_process';
+import { createHash } from 'node:crypto';
+const [repo, base, head] = process.argv.slice(2);
+const git = (...a) => execFileSync('git', ['-C', repo, ...a], { encoding: 'utf8', maxBuffer: 1 << 28 });
+const show = (r, p) => git('show', r + ':' + p);
+const OLD = '2026-12-01_23-50-07', NEW = '2026-12-17_12-20-16';
+const files = git('diff', '--name-status', base, head, '--', 'm3-spec').trim().split('\n').map((l) => l.split('\t'));
+console.log('changed files', files.length, 'statuses', [...new Set(files.map((f) => f[0]))].join());
+const all = git('ls-tree', '-r', '--name-only', head, 'm3-spec').trim().split('\n');
+console.log('files of the copy', all.length, 'unchanged:', all.filter((f) => !files.some((x) => x[1] === f)).join(', ') || 'none');
+let same = 0;
+const contexts = new Map();
+for (const [, path] of files) {
+  const a = show(base, path), b = show(head, path);
+  // Where the old release stands, by the text around it.
+  for (const m of a.matchAll(new RegExp('(.{0,24})' + OLD + '(.{0,2})', 'g'))) {
+    const k = m[1].replace(/.*(at its release ⟨|store at release |⟨store |"release": ")$/u, '…$1') ;
+    contexts.set(k, (contexts.get(k) ?? 0) + 1);
+  }
+  const expected = a.replaceAll(OLD, NEW);
+  if (expected === b) { same++; continue; }
+  const A = expected.split('\n'), B = b.split('\n');
+  let s = 0; while (A[s] === B[s]) s++;
+  let e = 0; while (e < Math.min(A.length, B.length) - s && A.at(-1 - e) === B.at(-1 - e)) e++;
+  if (path === 'm3-spec/manifest.json') {
+    const ja = JSON.parse(expected), jb = JSON.parse(b); let hashes = 0, other = 0;
+    const jo = JSON.parse(a);
+    jb.pages.forEach((p, i) => {
+      const q = jo.pages[i];
+      for (const k of new Set([...Object.keys(p), ...Object.keys(q)])) if (JSON.stringify(p[k]) !== JSON.stringify(q[k])) k === 'sha256' ? hashes++ : (other++, console.log('manifest', p.address, k));
+    });
+    console.log('manifest: pages', jo.pages.length, jb.pages.length, 'hashes changed', hashes, 'other page fields changed', other, 'store', JSON.stringify(jo.store), '->', JSON.stringify(jb.store), 'page releases', JSON.stringify(Object.entries(Object.groupBy(jb.pages, (p) => p.release)).map(([k, v]) => [k, v.length])));
+    let bad = 0, n = 0;
+    for (const p of jb.pages) if (p.sha256) { n++; const t = show(head, 'm3-spec/pages/' + p.address + '.md'); if (createHash('sha256').update(t).digest('hex') !== p.sha256) { bad++; console.log('hash differs', p.address); } }
+    console.log('manifest hashes recomputed', n, 'wrong', bad);
+    continue;
+  }
+  console.log('not only the release:', path, '\n  base lines ' + (s + 1) + '-' + (A.length - e), JSON.stringify(A.slice(s, A.length - e)), '\n  head lines ' + (s + 1) + '-' + (B.length - e), B.length - e - s, 'lines:', JSON.stringify(B.slice(s, s + 5)), '…', JSON.stringify(B.at(-1 - e)));
+}
+console.log('equal to the base with the release replaced:', same, 'of', files.length);
+console.log('the old release in the base, by context', [...contexts]);
+console.log('the old release left in the head:', all.filter((f) => show(head, f).includes(OLD)).join() || 'none');

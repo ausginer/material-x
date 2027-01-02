@@ -1,0 +1,16 @@
+Each mutation of the swatch's rows, in Chromium. The rows ran on a build with the project pages.
+
+SW-1, #1279: the rule of one shape renamed in the built picker, project-colors.node.test.ts -t "#1279"
+  cookie-9-sided  fails for material-x alone, 3 pass
+  square          fails for box-quad alone, 3 pass
+  cookie-4-sided  fails for drag alone, 3 pass
+  circle          fails for core alone, 3 pass
+
+SW-2: Swatch.astro imports swatch.styles.css, picker.node.test.ts -t "PK2"
+  The row on the swatch's rules fails, and names every page beside Home. The build was made without the snapshot.
+
+SW-3: home-entry.ts replaces the bar's radios by copies, with the chosen one carried over, picker.node.test.ts -t "PK2|PK12"
+  The row on a press that ends after the upgrade fails alone, 20 pass. Expected blue, got violet.
+  Without the mutation: 21 pass.
+
+SW-3 needs a build with the snapshot, as the suite's is. In the suite's build without it, site-astro, the row fails on the code as it is.

@@ -1,0 +1,26 @@
+import { it } from 'vitest';
+import { commands, server } from 'vitest/browser';
+import { nextFrame } from '../browser.ts';
+import { frames, LOW, monthName, offsetOfMonth, createPicker, open, part, nativeButton, selectedDays, PHONE, valueOf } from './modal-date-picker.fixtures.ts';
+const wait=(t:number)=>new Promise((r)=>{setTimeout(r,t)});
+const resize=([w,h]:readonly [number,number])=>{Object.assign((window.frameElement as HTMLElement).style,{width:w+'px',height:h+'px'});};
+type P=Awaited<ReturnType<typeof createPicker>>;
+const read=(p:P)=>[monthName(p),Math.round(offsetOfMonth(p)*10)/10,part(p,'.months').classList.contains('free')?'free':'at rest','headline '+part(p,'.date').textContent,'selected in view '+selectedDays(p).join()];
+async function run(task:any,css:string,dir:string,act:(p:P,m:HTMLElement,rec:unknown[])=>Promise<void>,reps=3){const ends:unknown[]=[];
+ for(let i=0;i<reps;i+=1){const style=document.createElement('style');style.textContent=css;document.head.append(style);
+ const m=document.createElement('main');m.dir=dir;document.body.append(m);
+ const p=await createPicker({attributes:{value:'2025-08-17'},parent:m,window:[871,780]});const c=(window.frameElement as HTMLElement).style.cssText;
+ resize(PHONE);await nextFrame();await open(p);await wait(500);const rec:unknown[]=[read(p)];await act(p,m,rec);ends.push(rec);
+ (window.frameElement as HTMLElement).style.cssText=c;m.remove();p.opener.remove();style.remove();await commands.touch('touchCancel').catch(()=>{});}
+ task.meta.probe={bad:0,ends};}
+const GRID='@media (min-width: 600px) { main { display: grid; } }';
+for(const dir of ['ltr','rtl']){
+it('1 a phone turns and turns back, main is a grid from 600px, then next and OK | '+dir,async({task})=>{await run(task,GRID,dir,async(p,_,rec)=>{resize(LOW);await wait(1200);rec.push(read(p));resize(PHONE);await wait(1200);rec.push(read(p));nativeButton(p,'.next').click();await wait(1200);rec.push(read(p));nativeButton(p,'.confirm').click();await nextFrame();rec.push('OK: '+valueOf(p));await wait(400);});},60000);
+it('2 the same turn with the list of years open | '+dir,async({task})=>{await run(task,GRID,dir,async(p,_,rec)=>{part(p,'.year-button').click();await wait(400);const y=part(p,'.years');const f=()=>{const t=y.getBoundingClientRect().top;return 'first year '+[...y.querySelectorAll<HTMLElement>('.year')].filter((e)=>e.getBoundingClientRect().bottom>t+8).toSorted((a,b)=>Number(a.textContent)-Number(b.textContent))[0]?.textContent;};rec.push(f());resize(LOW);await wait(1000);rec.push(f());part(p,'.year-button').click();await wait(800);rec.push(read(p));},2);},60000);
+it('3 zoom 1.25 on main before the opening | '+dir,async({task})=>{await run(task,'main { zoom: 1.25; }',dir,async(p,_,rec)=>{nativeButton(p,'.next').click();await wait(1500);rec.push(read(p));},2);},60000);
+it('4 html dir turned at rest | '+dir,async({task})=>{await run(task,'',dir,async(p,m,rec)=>{m.removeAttribute('dir');document.documentElement.dir=dir;await wait(600);rec.push(read(p));document.documentElement.dir=dir==='rtl'?'ltr':'rtl';await wait(1200);rec.push(read(p));document.documentElement.removeAttribute('dir');},3);},60000);
+it('5 content-visibility hidden during next, 5s later, then next | '+dir,async({task})=>{await run(task,'',dir,async(p,m,rec)=>{nativeButton(p,'.next').click();await frames(3);m.style.contentVisibility='hidden';await wait(300);rec.push('height while hidden '+part(p,'.months').clientHeight);m.style.contentVisibility='';await wait(5000);rec.push(read(p));nativeButton(p,'.next').click();await wait(1500);rec.push(read(p));},2);},60000);
+if(server.browser==='chromium')it('6 two fingers: one holds the months in the scroll of next, one rests on the header; the first leaves, then the second | '+dir,async({task})=>{await run(task,'',dir,async(p,_,rec)=>{const b=part(p,'.months').getBoundingClientRect(),h=part(p,'.headline').getBoundingClientRect();const sg=dir==='rtl'?1:-1,x=dir==='rtl'?b.left+30:b.right-30,y=b.top+150;nativeButton(p,'.next').click();await frames(3);
+ await commands.touch('touchStart',[x,y,1]);for(let k=1;k<=8;k+=1){await commands.touch('touchMove',[x+sg*k*10,y,1]);await nextFrame();}
+ rec.push('held',read(p));await commands.touch('touchStart',[x+sg*80,y,1],[h.left+80,h.top+20,2]);await wait(50);await commands.touch('touchEnd',[x+sg*80,y,1]);await wait(1500);rec.push('first left',read(p));await commands.touch('touchEnd');await wait(3000);rec.push('both left',read(p));},3);},60000);
+}

@@ -1,0 +1,26 @@
+// With every text enlarged, does a select's open menu overlap, cut or leave the window?
+
+import { chromium } from '<repository>/node_modules/playwright/index.mjs';
+import { readFile } from 'node:fs/promises';
+const S='<scratch>';
+const font=(await readFile('<repository>/packages/material-x/tests/support/fonts/material-symbols-subset.ttf')).toString('base64');
+const rob=(await readFile('<repository>/node_modules/@fontsource/roboto/files/roboto-latin-400-normal.woff2')).toString('base64');
+const opt=(v:string,x='')=>'<mx-option value="'+v+'"><mx-icon slot="lead">archive</mx-icon>'+v+x+'</mx-option>';
+const mk=(o:string,n:number,sel:string)=>'<mx-select '+o+' value="'+sel+'" style="inline-size:260px"><span slot="label">Name</span><span slot="support">Support</span>'+['Apple','Banana','A long name of a fruit that has no room','Date','Elder','Fig','Grape','Hazel','Iris','Juniper'].slice(0,n).map((v,i)=>opt(v,i===1?'<span slot="trail">Ctrl+B</span>':'')).join('')+'</mx-select>';
+const b=await chromium.launch();
+for(const build of ['before','after'])for(const [name,html,top] of [['filled 4, top',mk('',4,'Banana'),40],['outlined 4, top',mk('outlined',4,'Banana'),40],['filled 10, middle',mk('',10,'Grape'),400],['outlined 4, bottom',mk('outlined',4,'Banana'),760]] as const){
+ const ctx=await b.newContext({viewport:{width:412,height:900},isMobile:true,hasTouch:true,reducedMotion:'reduce'});const p=await ctx.newPage();p.on('pageerror',e=>console.log('ERR',e.message));
+ await p.setContent('<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width"><style>@font-face{font-family:"Material Symbols Outlined";src:url(data:font/ttf;base64,'+font+')}@font-face{font-family:Roboto;src:url(data:font/woff2;base64,'+rob+')}:root{--md-ref-typeface-plain:Roboto;--md-ref-typeface-brand:Roboto}body{font-family:Roboto;margin:0;background:#fff}mx-select{position:absolute;left:16px;top:'+top+'px}</style><style id=z></style><body>'+html);
+ await p.addScriptTag({type:'module',content:await readFile(S+'/'+build+'.js','utf8')});
+ await p.evaluate(async()=>{await document.fonts.load('24px "Material Symbols Outlined"');await document.fonts.load('16px Roboto')});await p.waitForTimeout(300);
+ for(const k of [100,130,200]){
+  await p.evaluate(k=>{document.querySelector('#z')!.textContent='html{-webkit-text-size-adjust:'+k+'%;text-size-adjust:'+k+'%}'},k);await p.waitForTimeout(300);
+  await p.locator('mx-select').click({position:{x:120,y:20}});await p.waitForTimeout(500);
+  const r=await p.evaluate(()=>{const h=document.querySelector('mx-select') as any,sr=h.shadowRoot,m=sr.querySelector('.menu'),q=(e:any)=>{const c=e.getBoundingClientRect();return [c.left,c.top,c.right,c.bottom].map((v:number)=>Math.round(v*10)/10)};const s=m.querySelector('slot');
+   return {open:m.matches(':popover-open'),field:q(sr.querySelector('.notched-outline')),menu:q(m),scroll:[s.scrollHeight,s.clientHeight],items:[...h.querySelectorAll('mx-option')].map((o:any)=>{const l=o.shadowRoot.querySelector('.label');const g=document.createRange();g.selectNodeContents(o);const i=o.querySelector('mx-icon'),t=o.querySelector('[slot=trail]');return {h:Math.round(o.offsetHeight*10)/10,label:q(l).join(','),cut:l.scrollWidth>l.clientWidth+1?l.scrollWidth+'/'+l.clientWidth:'',cutY:l.scrollHeight>l.clientHeight+1?l.scrollHeight+'/'+l.clientHeight:'',icon:q(i).join(','),trail:t?q(t).join(','):'',selected:o.matches(':state(selected)')}})}});
+  console.log('\n## '+build+' '+name+' '+k+'%',JSON.stringify({open:r.open,field:r.field,menu:r.menu,scroll:r.scroll}));for(const i of r.items.slice(0,4))console.log('   ',JSON.stringify(i));
+  await p.screenshot({path:S+'/menu-'+build+'-'+name.replaceAll(/[ ,]+/g,'_')+'-'+k+'.png'});
+  await p.keyboard.press('Escape');await p.waitForTimeout(300);
+ }
+ await ctx.close();}
+await b.close();

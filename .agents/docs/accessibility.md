@@ -139,13 +139,13 @@ Note: `[Docs]` tag is for those requirements that cannot be fixed and considered
 
 ### Fulfilled requirements
 
-- `mx-assist-chip`, `mx-suggestion-chip` and `mx-filter-chip` render a native `<button>` as `.host`, named by the label in the default slot (`src/chip/ChipCore.ts`, `src/chip/chip.tpl.html`, `src/chip/filter-chip.tpl.html`, [`repo:RD-154`](../../.plan/decisions/RD-154.md); `tests/chip/chip.browser.test.ts`).
+- `mx-filter-chip` renders a native `<button>` as `.host`, named by the label in the default slot (`src/chip/filter-chip.ts`, `src/chip/filter-chip.tpl.html`, [`repo:RD-154`](../../.plan/decisions/RD-154.md); `tests/chip/chip.browser.test.ts`).
 - `mx-filter-chip` is a toggle button: `aria-pressed` follows `selected`. It is controlled: activation fires `click`, then `input`, then `change`, and changes no state. Its checkmark isn't exposed (`src/chip/filter-chip.ts`).
 - `mx-input-chip` has two native `<button>`s: the primary button, named by the label, and the remove button, named by `removelabel`. Each draws its own focus indicator. A press on the remove button, or `Backspace` or `Delete` on either button, fires `remove`. With `removeonly`, the remove button is the only one that is exposed and takes focus (`src/chip/input-chip.ts`, `src/chip/input-chip.tpl.html`).
-- `mx-chip-set` has the `toolbar` role through its internals and is one tab stop. `ArrowLeft` and `ArrowRight` move through its chips' buttons, mirrored in right-to-left text, and wrap, and `Home` and `End` reach the first and the last chip. A disabled or hidden chip is skipped. Moving focus selects nothing (`src/chip/chip-set.ts`; `tests/chip/chip-set.browser.test.ts`).
+- `mx-chip-set` has the `toolbar` role through its internals and is one tab stop. `ArrowLeft` and `ArrowRight` move through its chips' buttons, mirrored in right-to-left text, and wrap, and `Home` and `End` reach the first and the last chip. A disabled or hidden chip is skipped. Moving focus selects nothing. Another element in the set, such as an `mx-button`, is no item of it: a button is a tab stop of its own, which the arrow keys pass by (`src/chip/chip-set.ts`, [`repo:RD-287`](../../.plan/decisions/RD-287.md) property 2; `tests/chip/chip-set.browser.test.ts`).
 - When the page answers `remove` by removing the chip that has focus, the set focuses the next chip that can take focus, or the previous one after the last (`src/chip/hooks/useRemovedFocus.ts`).
 - `disabled` sets the native `disabled` of the chip's buttons.
-- A name or a description that the page gives a chip, by `aria-label`, `aria-labelledby` or `aria-describedby` or by the two element properties, reaches the chip's button, as in the Button section. So does the text of a tooltip around it. In an input chip, that is the primary button, and the remove button has none of them. With `removeonly`, the description is the remove button's, and `removelabel` alone names it (`src/chip/ChipCore.ts`, `src/chip/hooks/useButtonARIA.ts`, `src/core/utils/useARIAReferences.ts`; `tests/core/utils/useARIAReferences.browser.test.ts`, `tests/chip/chip.browser.test.ts`).
+- A name or a description that the page gives a chip, by `aria-label`, `aria-labelledby` or `aria-describedby` or by the two element properties, reaches the chip's button, as in the Button section. So does the text of a tooltip around it. In an input chip, that is the primary button, and the remove button has none of them. With `removeonly`, the description is the remove button's, and `removelabel` alone names it (`src/chip/filter-chip.ts`, `src/chip/hooks/useButtonARIA.ts`, `src/core/utils/useARIAReferences.ts`; `tests/core/utils/useARIAReferences.browser.test.ts`, `tests/chip/chip.browser.test.ts`).
 
 ### Missing requirements
 
@@ -153,6 +153,32 @@ Note: `[Docs]` tag is for those requirements that cannot be fixed and considered
 - **An input chip needs `removelabel`.** Without it, the remove button has no name. `[Docs]`
 - **The page removes a chip and announces the removal.** The chip only fires `remove`. `[Docs]`
 - A leading icon other than an `mx-icon` and an avatar are part of the chip's name, unless the page gives them `aria-hidden="true"` or `alt=""`. `[Docs]`
+
+## Date Pickers
+
+### Fulfilled requirements
+
+- `mx-modal-date-picker` renders a native modal `<dialog>`, named by the text in its `label` slot, so the page outside it is inert (`src/date-picker/modal-date-picker.ts`, `src/date-picker/modal-date-picker.tpl.html`, [`repo:RD-218`](../../.plan/decisions/RD-218.md); `tests/date-picker/modal-date-picker.browser.test.ts`).
+- Opening focuses the selected day, else today, else the nearest day that the calendar has. With `mode="input"`, it focuses the text field. Closing returns focus to the element that had it.
+- Escape requests the close. The host fires `cancel`, which the page can prevent, then `close`. From the close on, nothing in the dialog takes focus or a press, also while the dialog fades out (`src/core/utils/useDialogLayer.ts`).
+- The shown month is a `grid` named by its month and year, and the months beside it are inert. Each weekday is a column header with its full name, and each day's name is its full date. The selected day has `aria-selected`, and today has `aria-current="date"`. A day that can't be chosen is `aria-disabled` and still takes focus, so that a screen reader finds it (`src/date-picker/hooks/useMonthGrid.ts`; `tests/date-picker/modal-date-picker-calendar.browser.test.ts`).
+- The days are one tab stop. The arrow keys move by a day and by a week, mirrored in right-to-left text, `Home` and `End` go to the ends of the week, and `PageUp` and `PageDown` move by a month, and with `Shift` by a year. `Enter` and `Space` select a day, and `Enter` on the selected day confirms it.
+- `Shift+Y` or the button with the month's name opens the years, a `listbox` with one tab stop (`src/date-picker/hooks/useYearList.ts`).
+- The buttons for the previous and the next month are named by the month that they go to.
+- The text field is a way to give the date without the calendar. The dialog's label names it, and the format of a typed date, such as `MM/DD/YYYY`, describes it. `Enter` in it confirms. A text that gives no date that can be chosen keeps the dialog open and focuses the field, which is then invalid, and the text in the `error` slot is an `alert` (`src/date-picker/hooks/useDateInput.ts`).
+- The names, the digits, the format and the calendar are those of the closest `lang` attribute (`src/date-picker/getLanguage.ts`, `src/date-picker/getDateLocale.ts`).
+- Under reduced motion, the month changes at once, and the dialog's fade keeps its time (`src/date-picker/hooks/useScrollPool.ts`).
+- In forced colors, the dialog has an edge, which gives way to the browser's focus ring while the dialog has the keyboard's focus. The selected day is filled with `Highlight`, and a disabled day is drawn in `GrayText` (`src/date-picker/styles/main.styles.css`, `src/date-picker/styles/month.styles.css`; `tests/date-picker/modal-date-picker.spec.browser.test.ts`).
+
+### Missing requirements
+
+- **The page gives every text.** The `label` slot names the dialog, and `inputlabel` and `pickerlabel` name the button that switches between the calendar and the text field. Without them, the dialog and the button have no name. The `empty`, `confirm`, `cancel` and `error` slots have no text of their own either. `[Docs]`
+- **`aria-label`, `aria-labelledby` and `aria-describedby` on the host don't reach the dialog.** `[Docs]`
+- **The page says which dates can be chosen.** A disabled day is drawn at 38% of its color, so its contrast is low. `[Docs]`
+- **A page that removes the open picker calls `close()` first,** so that focus returns. A picker that `moveBefore()` moves stays open where the browser keeps it modal, as Chrome does. `[Docs]`
+- **The browser can close the dialog on an Escape whose `cancel` the page can't prevent.** `[Docs]`
+- An assistive technology that scrolls the months by more than half a month in one step doesn't change the month. The two buttons, `PageUp` and `PageDown` do (`repo:RD-218`, _Known limits_).
+- The picker wasn't read in Safari or with a screen reader.
 
 ## Dialog
 

@@ -1,0 +1,20 @@
+import { it } from 'vitest';
+import { userEvent } from 'vitest/browser';
+import { frames, monthName, monthsInView, nativeButton, offsetOfMonth, openPicker, part, turnAcross, valueOf, wait } from './modal-date-picker.fixtures.ts';
+// The row's own way (DP-65): the container's snapping is off, so that only the picker's rule ends the scroll. A wheel across by 0.4 of a month, and the picker's scroll to a month is then stopped before its first step: by a wheel downward 190ms after the first, or by a script's instant scroll to the same place.
+for (const way of ['nothing stops it', 'a wheel downward', 'a script']) for (const dir of ['ltr', 'rtl']) it(way + ' | ' + dir, async ({ task }) => {
+  const ends: unknown[] = []; let bad = 0;
+  for (let n = 0; n < 8; n += 1) {
+    const picker = await openPicker({ attributes: { value: '2025-08-17', dir } }); const sc = part(picker, '.months'); await wait(500); sc.style.scrollSnapType = 'none';
+    const log: unknown[] = []; const z = performance.now(); const at = () => Math.round(performance.now() - z); const own = sc.scrollTo.bind(sc); let isArmed = way === 'a script';
+    (sc as any).scrollTo = (o: any) => { const x = sc.scrollLeft; log.push([at(), 'picker scrollTo ' + Math.round(o.left) + ' ' + o.behavior + ' from ' + Math.round(x)]); own(o); if (isArmed) { isArmed = false; own({ left: x, behavior: 'instant' }); } };
+    let done: Promise<unknown> = Promise.resolve(); let isFirst = true;
+    sc.addEventListener('wheel', (e) => { log.push([at(), 'wheel ' + Math.round(e.deltaX) + '/' + Math.round(e.deltaY)]); if (isFirst && way === 'a wheel downward') { isFirst = false; done = wait(190).then(async () => { await userEvent.wheel(sc, { delta: { y: 60 } }); }); } }, { passive: true, capture: true });
+    for (const t of ['scroll', 'scrollend']) sc.addEventListener(t, () => { log.push([at(), t + ' ' + Math.round(sc.scrollLeft)]); });
+    await turnAcross(picker, dir, 0.4); await done; await wait(1800);
+    const state = () => [monthName(picker), Math.round(offsetOfMonth(picker) * 10) / 10, monthsInView(picker).join('+')];
+    if (Math.abs(offsetOfMonth(picker)) >= 1) { bad += 1; const trace = log.slice(0, 24); const early = state(); await wait(5000); const late = state(); nativeButton(picker, '.next').click(); await wait(1500); const next = state(); nativeButton(picker, '.confirm').click(); await frames(2); ends.push(['BAD', ...early, { after6800: late, thenNext: next, thenOK: valueOf(picker), trace }]); } else ends.push(['ok', monthName(picker)]);
+    picker.host.remove(); picker.opener.remove();
+  }
+  (task.meta as any).probe = { bad, ends };
+}, 150000);

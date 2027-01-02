@@ -1,0 +1,10 @@
+// The built site's page against the store: usage node site-table.mjs <dist html> <head worktree>
+import { readFile } from 'node:fs/promises';
+const [html, root] = process.argv.slice(2);
+const t = await readFile(html, 'utf8');
+const names = JSON.parse(await readFile(root + '/packages/tproc/tokens/sets/md.comp.text-fields.json', 'utf8')).tokens.map((x) => x.tokenName);
+const text = t.replace(/<(script|style)[\s\S]*?<\/\1>/g, '');
+const rows = [...text.matchAll(/<tr[\s\S]*?<\/tr>/g)].map((m) => m[0].replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim()).filter((r) => r.includes('md.comp.text-fields'));
+const got = rows.map((r) => /md\.comp\.text-fields[\w.-]*/.exec(r)[0]);
+console.log('rows', rows.length, 'names and order equal', JSON.stringify(got) === JSON.stringify(names), 'gap text', /matches 0 sets/.test(text));
+console.log(rows.slice(0, 3).join('\n'));

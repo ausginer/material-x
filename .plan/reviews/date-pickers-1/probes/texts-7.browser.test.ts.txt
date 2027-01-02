@@ -1,0 +1,38 @@
+import { expect, it } from 'vitest';
+import { nativeButton, openPicker, part } from './modal-date-picker.fixtures.ts';
+
+/** A selected date that the page excludes, in each view, at the opening and while open. */
+it.each(
+  ['calendar', 'years', 'input'].flatMap((view) =>
+    ['opening', 'open'].map((when) => [view, when] as const),
+  ),
+)('confirm action in the view %s, excluded at %s', async (view, when) => {
+  const attributes: Record<string, string> = { value: '2025-08-17', mode: view === 'input' ? 'input' : 'calendar' };
+  if (when === 'opening') {
+    attributes['max'] = '2025-08-10';
+  }
+  const picker = await openPicker({ attributes });
+  const { host } = picker as unknown as { host: HTMLElementTagNameMap['mx-modal-date-picker'] };
+  const wait = async () => { await new Promise((resolve) => { setTimeout(resolve, 400); }); };
+  if (view === 'years') {
+    host.shadowRoot!.querySelector<HTMLElement>('[aria-expanded]')!.click();
+    await wait();
+  }
+  if (when === 'open') {
+    host.setAttribute('max', '2025-08-10');
+  }
+  const confirm = nativeButton(picker, '.confirm');
+  const disabled = confirm.disabled;
+  let changes = 0;
+  host.addEventListener('change', () => { changes += 1; });
+  confirm.click();
+  await wait();
+  const openAfter = host.open;
+  host.removeAttribute('max');
+  const again = confirm.disabled;
+  confirm.click();
+  await wait();
+  const result = { view, when, disabled, openAfter, again, openEnd: host.open, value: String(host.value), changes };
+  console.log('PROBE', JSON.stringify(result), part(picker, '.host').className);
+  expect(result).toEqual({ view, when, disabled: view !== 'input', openAfter: true, again: false, openEnd: false, value: '2025-08-17', changes: 0 });
+});

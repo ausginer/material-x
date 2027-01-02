@@ -1,0 +1,38 @@
+probes/tables.ts.txt, over `m3-spec/` at `5d4b3e77d`. `equal`, `longer` and `shorter` compare the longest part that all names of a table share with the set's name above it. The last list names each page with one tab.
+
+{
+  tables: 134,
+  noHead: 0,
+  dep: 47,
+  depNames: 326,
+  one: 0,
+  equal: 129,
+  longer: 5,
+  shorter: 0,
+  tokOutside: 0,
+  depOutside: 0,
+  depNoTable: 0
+}
+
+components/fab-menu md.comp.fab-menu.primary-container md.comp.fab-menu.primary-container.list-item 19
+components/fab-menu md.comp.fab-menu.secondary-container md.comp.fab-menu.secondary-container.list-item 19
+components/fab-menu md.comp.fab-menu.tertiary-container md.comp.fab-menu.tertiary-container.list-item 19
+components/navigation-rail md.comp.nav-rail md.comp.nav-rail.item 14
+components/toolbars md.comp.toolbar.docked md.comp.toolbar.docked.container 6
+{ '1': 16, '2': 8, '3': 9, '4': 42, '5': 3, '6': 1 }
+components 1 h2=0 match=0  Tab 1
+components/all-buttons 1 h2=0 match=0  Tab 1
+foundations 1 h2=0 match=0  Tab 1
+foundations/content-design/alt-text 1 h2=0 match=0  Tab 1
+foundations/content-design/notifications 1 h2=0 match=0  Tab 1
+foundations/content-design/overview 1 h2=1 match=1  
+foundations/customization 1 h2=0 match=0  Tab 1
+foundations/glossary 1 h2=0 match=0  Tab 1
+foundations/interaction/gestures 1 h2=0 match=0  Tab 1
+foundations/interaction/inputs 1 h2=0 match=0  Tab 1
+foundations/interaction/selection 1 h2=0 match=0  Tab 1
+foundations/layout/bidirectionality-rtl 1 h2=0 match=0  Tab 1
+styles 1 h2=0 match=0  Tab 1
+styles/color/choosing-a-scheme 1 h2=0 match=0  Tab 1
+styles/color/resources 1 h2=0 match=0  Tab 1
+styles/color/roles 1 h2=0 match=0  Tab 1

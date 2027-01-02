@@ -1,0 +1,33 @@
+The readings after the texts of proof-29 to proof-32 and the merge of main, 2027-01-01, Chromium, on 12 cores, with other sessions at work. "load" is the load of one minute at the end of a run.
+
+# 1. Over the merge through #1329 (8871b4813)
+  the picker's eight files and ten shared files: 1,492 of 1,493 rows pass, load 73
+    fails: package-entries, "should pack every shape file", timed out in 5000ms
+  package-entries alone: 105 of 106, the same timeout, load 61
+  package-entries alone, --testTimeout=120000: 106 of 106, load 56
+  the visual file: 20 of 22 match, load 62
+    calendar-forced-colors: 772 pixels differ
+    years-forced-colors: 658 pixels differ
+
+# 2. Over the merge through #1343 (c8f84948b)
+  the root typecheck with the JSDoc examples: passes
+  lint and fmt-check of core, material-x and the site: pass
+  legacy-scan of the unit's sources: 0 findings
+
+# 3. Over the merge through #1360, which has #1355 (aed1d0890)
+  the visual file: 20 of 22 match, load 31
+    calendar-forced-colors: 772 pixels differ
+    years-forced-colors: 658 pixels differ
+  the picker's eight files and ten shared files: 1,492 of 1,493 rows pass, load 68
+    fails: package-entries, the same timeout
+  npm pack --dry-run --json --ignore-scripts, by hand: 7.9s, 7.6s and 9.9s, load 72 to 82
+  package-entries alone, as it is: 106 of 106, load 15 to 20
+  docs-build: passes
+  docs-smoke: 457 of 457 pages pass
+  the site's rows of the components, the home page, the fonts and the roadmap: 491 of 491 pass
+
+# 4. The snapshot traits-baseline.json after its recipe, against main's and the branch's before the merge
+  65 elements: main's 64 and mx-modal-date-picker
+  main's 64 entries: the same as on main, and each has DatePickerLike: false beside them
+  mx-modal-date-picker: as before the merge, but with main's trait FilterChipLike in place of ChipLike
+  gone from the branch's: mx-assist-chip and mx-suggestion-chip

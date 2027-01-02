@@ -1,0 +1,161 @@
+# The readings of #1384, made on 2027-01-01 with probes/rows.config.mts.txt and one build of the site. The site's
+# sources are those of 6f0d77d17. For 4 and 5, `scroll-padding-block:40px` was removed from the built
+# _astro/spec.*.css, and put back after them. The load average was 37 to 39 in 1 and 2, and 23 to 27 in 3 to
+# 7. The probe got STAY after 1 and 2.
+
+## 1. WebKit, the row at 6f0d77d17, 50 runs
+
+50 runs of the row of the file at 6f0d77d17
+ ✓ |rows/webkit| run 1 7249ms
+ ✓ |rows/webkit| run 2 5924ms
+ ✓ |rows/webkit| run 3 6995ms
+ ✓ |rows/webkit| run 4 5849ms
+ ✓ |rows/webkit| run 5 5594ms
+ ✓ |rows/webkit| run 6 4468ms
+ ✓ |rows/webkit| run 7 3693ms
+ ✓ |rows/webkit| run 8 3705ms
+ ✓ |rows/webkit| run 9 3038ms
+ ✓ |rows/webkit| run 10 2593ms
+ × |rows/webkit| run 11 4657ms
+ ✓ |rows/webkit| run 12 4133ms
+ ✓ |rows/webkit| run 13 2613ms
+ ✓ |rows/webkit| run 14 2539ms
+ ✓ |rows/webkit| run 15 2408ms
+ ✓ |rows/webkit| run 16 2473ms
+ ✓ |rows/webkit| run 17 2524ms
+ × |rows/webkit| run 18 2960ms
+ × |rows/webkit| run 19 2996ms
+ × |rows/webkit| run 20 3551ms
+ ✓ |rows/webkit| run 21 4042ms
+ ✓ |rows/webkit| run 22 4606ms
+ ✓ |rows/webkit| run 23 3069ms
+ ✓ |rows/webkit| run 24 1980ms
+ ✓ |rows/webkit| run 25 2157ms
+ ✓ |rows/webkit| run 26 2558ms
+ × |rows/webkit| run 27 2674ms
+ × |rows/webkit| run 28 4668ms
+ ✓ |rows/webkit| run 29 4067ms
+ ✓ |rows/webkit| run 30 3115ms
+ ✓ |rows/webkit| run 31 2937ms
+ ✓ |rows/webkit| run 32 3344ms
+ ✓ |rows/webkit| run 33 2990ms
+ ✓ |rows/webkit| run 34 3721ms
+ ✓ |rows/webkit| run 35 4741ms
+ ✓ |rows/webkit| run 36 3060ms
+ ✓ |rows/webkit| run 37 2307ms
+ ✓ |rows/webkit| run 38 2234ms
+ ✓ |rows/webkit| run 39 3050ms
+ ✓ |rows/webkit| run 40 2934ms
+ ✓ |rows/webkit| run 41 3271ms
+ ✓ |rows/webkit| run 42 3722ms
+ ✓ |rows/webkit| run 43 3614ms
+ ✓ |rows/webkit| run 44 2903ms
+ ✓ |rows/webkit| run 45 2827ms
+ × |rows/webkit| run 46 3171ms
+ ✓ |rows/webkit| run 47 3686ms
+ ✓ |rows/webkit| run 48 4187ms
+ ✓ |rows/webkit| run 49 4004ms
+ ✓ |rows/webkit| run 50 3527ms
+AssertionError: expected [ { name: 'a', isInside: false } ] to deeply equal []
++ Received
+      Tests  7 failed | 43 passed | 132 skipped (182)
+
+## 2. WebKit, the changed row, 50 runs
+
+50 runs of the row of the working tree
+ ✓ |rows/webkit| run 1 4385ms
+ ✓ |rows/webkit| run 2 3582ms
+ ✓ |rows/webkit| run 3 2780ms
+ ✓ |rows/webkit| run 4 3369ms
+ ✓ |rows/webkit| run 5 4680ms
+ ✓ |rows/webkit| run 6 3829ms
+ ✓ |rows/webkit| run 7 4541ms
+ ✓ |rows/webkit| run 8 5342ms
+ ✓ |rows/webkit| run 9 4231ms
+ ✓ |rows/webkit| run 10 4357ms
+ ✓ |rows/webkit| run 11 4394ms
+ ✓ |rows/webkit| run 12 4306ms
+ ✓ |rows/webkit| run 13 2416ms
+ ✓ |rows/webkit| run 14 3689ms
+ ✓ |rows/webkit| run 15 3916ms
+ ✓ |rows/webkit| run 16 3243ms
+ ✓ |rows/webkit| run 17 2839ms
+ ✓ |rows/webkit| run 18 2780ms
+ ✓ |rows/webkit| run 19 3683ms
+ ✓ |rows/webkit| run 20 3488ms
+ ✓ |rows/webkit| run 21 2190ms
+ ✓ |rows/webkit| run 22 3020ms
+ ✓ |rows/webkit| run 23 3482ms
+ ✓ |rows/webkit| run 24 3487ms
+ ✓ |rows/webkit| run 25 3850ms
+ ✓ |rows/webkit| run 26 2805ms
+ ✓ |rows/webkit| run 27 3821ms
+ ✓ |rows/webkit| run 28 5227ms
+ ✓ |rows/webkit| run 29 4235ms
+ ✓ |rows/webkit| run 30 4321ms
+ ✓ |rows/webkit| run 31 3704ms
+ ✓ |rows/webkit| run 32 3395ms
+ ✓ |rows/webkit| run 33 3844ms
+ ✓ |rows/webkit| run 34 4166ms
+ ✓ |rows/webkit| run 35 4175ms
+ ✓ |rows/webkit| run 36 3435ms
+ ✓ |rows/webkit| run 37 3290ms
+ ✓ |rows/webkit| run 38 2577ms
+ ✓ |rows/webkit| run 39 2711ms
+ ✓ |rows/webkit| run 40 4147ms
+ ✓ |rows/webkit| run 41 2957ms
+ ✓ |rows/webkit| run 42 3768ms
+ ✓ |rows/webkit| run 43 3595ms
+ ✓ |rows/webkit| run 44 3410ms
+ ✓ |rows/webkit| run 45 3401ms
+ ✓ |rows/webkit| run 46 3679ms
+ ✓ |rows/webkit| run 47 3315ms
+ ✓ |rows/webkit| run 48 2727ms
+ ✓ |rows/webkit| run 49 2586ms
+ ✓ |rows/webkit| run 50 2338ms
+      Tests  50 passed | 132 skipped (182)
+
+## 3. Firefox, the changed row
+
+1 runs of the row of the working tree
+ ✓ |rows/firefox| run 1 7022ms
+      Tests  1 passed | 132 skipped (133)
+
+## 4. Firefox, the changed row, the list without its scroll-padding-block in the built sheet
+
+1 runs of the row of the working tree
+ × |rows/firefox| run 1 6826ms
+AssertionError: expected 'Navigation rail' to be null
++ Received:
+"Navigation rail"
+      Tests  1 failed | 132 skipped (133)
+
+## 5. Firefox, the row at 6f0d77d17, the same sheet
+
+1 runs of the row of the file at 6f0d77d17
+ × |rows/firefox| run 1 5975ms
+AssertionError: expected [ Array(4) ] to deeply equal []
++ Received
+      Tests  1 failed | 132 skipped (133)
+
+## 6. Chromium, the changed row, STAY=1
+
+1 runs of the row of the working tree
+ × |rows| run 1 1965ms
+AssertionError: expected 'manifest.json' to be null
++ Received:
+"manifest.json"
+      Tests  1 failed | 132 skipped (133)
+
+## 7. WebKit, the changed row, STAY=1
+
+1 runs of the row of the working tree
+ × |rows/webkit| run 1 3864ms
+AssertionError: expected 'manifest.json' to be null
++ Received:
+"manifest.json"
+      Tests  1 failed | 132 skipped (133)
+
+## 8. Chromium, the whole file with the tests' own builds (`just test`), the changed row
+
+      Tests  133 passed (133)

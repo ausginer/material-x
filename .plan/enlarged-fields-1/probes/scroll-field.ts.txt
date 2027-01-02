@@ -1,0 +1,56 @@
+// With every text enlarged, does the scroll field cut its number, and what do two repairs do?
+// Run in packages/site after a build of the site, from a copy of this file there: SHOTS=<directory> node scroll-field.ts
+import { serveSite } from './tests/support/serve.ts';
+import { DIST, launchBrowser, openPage, waitForFonts } from './tests/support/site.ts';
+
+const F: [string, string][] = [
+  ['2 digits', '<mx-scroll-field aria-label="Minutes" min="0" max="59" value="30"></mx-scroll-field>'],
+  ['3 digits', '<mx-scroll-field aria-label="Height" min="100" max="230" value="180"></mx-scroll-field>'],
+  ['4 digits', '<mx-scroll-field aria-label="Year" min="1990" max="2030" value="2010"></mx-scroll-field>'],
+  ['200px high', '<mx-scroll-field aria-label="Minutes" min="0" max="59" value="30" style="block-size:200px"></mx-scroll-field>'],
+  ['typed', '<mx-scroll-field aria-label="Minutes" mode="input" min="0" max="59" value="30"></mx-scroll-field>'],
+];
+const server = await serveSite(DIST);
+const browser = await launchBrowser();
+const page = await openPage(browser, { viewport: { width: 412, height: 900 }, isMobile: true, hasTouch: true, reducedMotion: 'reduce' });
+await page.goto(server.url + 'material-x/components/');
+await waitForFonts(page);
+await page.waitForTimeout(500);
+const row = await page.evaluate((list) => {
+  const style = document.createElement('style'); style.id = 'probe'; document.head.append(style);
+  const root = document.createElement('div'); root.id = 'probe-root';
+  root.style.cssText = 'position:absolute;inset:0 0 auto 0;z-index:99999;background:#fff;padding:16px';
+  for (const [name, html] of list) { const box = document.createElement('div'); box.dataset['name'] = name; box.style.marginBlockEnd = '16px'; box.innerHTML = html; root.append(box); }
+  document.body.append(root); scrollTo(0, 0);
+  // The build renames the private property of the row's height.
+  const rules = [...root.querySelector('mx-scroll-field')!.shadowRoot!.adoptedStyleSheets].flatMap((s) => [...s.cssRules].map((r) => r.cssText));
+  return rules.join(' ').match(/(--[\w-]+): calc\([^;]*36px\)/)?.[1] ?? '';
+}, F);
+console.log('the property of the row height:', row || 'NOT FOUND');
+
+const read = () => [...document.querySelectorAll<HTMLElement>('#probe-root > div')].map((box) => {
+  const host = box.firstElementChild as HTMLElement; const sr = host.shadowRoot!; const typed = host.getAttribute('mode') === 'input';
+  const f = host.getBoundingClientRect(); const c = document.createElement('canvas').getContext('2d')!; const n = (v: number) => +v.toFixed(1);
+  const digits = (e: Element, t: string, pseudo?: string) => { const s = getComputedStyle(e, pseudo); c.font = `${s.fontWeight} ${s.fontSize} ${s.fontFamily}`; const m = c.measureText(t); return { size: s.fontSize, w: m.width, h: m.actualBoundingBoxAscent + m.actualBoundingBoxDescent }; };
+  if (typed) { const e = sr.querySelector<HTMLInputElement>('.text')!; const d = digits(e, e.value); return `${box.dataset['name']}: field ${n(f.width)}x${n(f.height)}, number ${e.value} at ${d.size}, digits ${n(d.h)} high`; }
+  const cell = sr.querySelector<HTMLElement>('.scroller .chosen')!; const b = cell.getBoundingClientRect(); const t = cell.dataset['text']!; const d = digits(cell, t, '::before');
+  const next = [...sr.querySelectorAll<HTMLElement>('.scroller div:not([hidden])')].map((e) => [e, e.getBoundingClientRect()] as const).filter(([, r]) => r.top > b.top + 1).sort((x, y) => x[1].top - y[1].top)[0]!; const u = digits(next[0], next[0].dataset['text']!, '::before');
+  const middle = b.top + b.height / 2 - f.top - f.height / 2;
+  return `${box.dataset['name']}: field ${n(f.width)}x${n(f.height)}, row ${n(b.height)}, number ${t} at ${d.size}, ${n(d.w)} wide, digits ${n(d.h)} high${d.h > b.height ? ' CUT' : ''}, ${n(middle)} from the middle; the next ${next[0].dataset['text']} at ${u.size}, digits ${n(u.h)} high${u.h > b.height ? ' CUT' : ''}, ${n(Math.max(0, Math.min(f.bottom - (next[1].top + (next[1].height - u.h) / 2), u.h)))} of them in the field`;
+});
+for (const way of ['as built', 'the numbers keep their size', 'the rows and the field grow']) for (const size of [100, 130, 200]) {
+  await page.evaluate(([w, s, name]) => {
+    document.querySelector('#probe')!.textContent = `html{-webkit-text-size-adjust:${s}% !important;text-size-adjust:${s}% !important}` + (w === 'the numbers keep their size' ? 'mx-scroll-field{-webkit-text-size-adjust:none;text-size-adjust:none}' : '');
+    const grows = w === 'the rows and the field grow' && s !== 100;
+    // The gap of 16px stays, and the 36px of a number's line grow. The room above and below the row grows as the row does.
+    const height = 16 + (36 * s) / 100;
+    for (const f of document.querySelectorAll<HTMLElement>('#probe-root mx-scroll-field')) {
+      if (grows) f.style.setProperty(name, Math.round(height) + 'px'); else f.style.removeProperty(name);
+      if (f.style.blockSize !== '200px') f.style.minBlockSize = grows ? Math.round((120 * height) / 52) + 'px' : '';
+    }
+  }, [way, size, row] as const);
+  await page.waitForTimeout(700);
+  console.log(`\n[${way}, text at ${size}%]\n  ` + (await page.evaluate(read)).join('\n  '));
+  if (process.env['SHOTS']) await page.locator('#probe-root').screenshot({ path: `${process.env['SHOTS']}/${way.replaceAll(' ', '-')}-${size}.png` });
+}
+await browser.close(); await server.close();

@@ -1,0 +1,138 @@
+The cases of ../probes/repair-12/more.browser.test.ts.txt over the code of ded2daaee, 2026-12-29, 3 tries each. The probe is repair-10's "more" with four cases more, whose names start with X. "mine" is the code of ded2daaee.
+The chromium run was made over b8a7bb49e, with the same source.
+
+## chromium
+chromium | X flip, 50ms, flip | ltr | mine: Aug 3
+chromium | X flip, 50ms, flip | rtl | mine: Aug 3
+chromium | X dir once, 50ms, back | ltr | mine: Aug 3
+chromium | X dir once, 50ms, back | rtl | mine: Aug 3
+chromium | X dir once, 50ms, wheel of 0.8 | ltr | mine: Sep 3
+chromium | X dir once, 50ms, wheel of 0.8 | rtl | mine: Sep 3
+chromium | X dir once under content-visibility, then a wheel of 0.8 | ltr | mine: Sep 3
+chromium | X dir once under content-visibility, then a wheel of 0.8 | rtl | mine: Sep 3
+chromium | flip | ltr | mine: Aug 3 (frames with another month in 0 tries)
+chromium | flip | rtl | mine: Aug 3 (frames with another month in 0 tries)
+chromium | flip with the first month at rest, then next | ltr | mine: Sep 3
+chromium | flip with the first month at rest, then next | rtl | mine: Sep 3
+chromium | dir once with the first month at rest, then a wheel of 0.8 | ltr | mine: Sep 3
+chromium | dir once with the first month at rest, then a wheel of 0.8 | rtl | mine: Sep 3
+chromium | flip after a pressed day | ltr | mine: Aug 3
+chromium | flip after a pressed day | rtl | mine: Aug 3
+chromium | flip behind the years | ltr | mine: Aug 3
+chromium | flip behind the years | rtl | mine: Aug 3
+failed flip, and next in the same task ltrTypeError: Cannot read properties of null (reading 'getBoundingClientRect')
+    at offsetOfMonth (http://127.0.0.1:23319/tests/date-picker/modal-date-picker.fixtures.ts:144:27)
+    at http://127.0.0.1
+failed flip, and next in the same task rtlTypeError: Cannot read properties of null (reading 'getBoundingClientRect')
+    at offsetOfMonth (http://127.0.0.1:23319/tests/date-picker/modal-date-picker.fixtures.ts:144:27)
+    at http://127.0.0.1
+chromium | flip 40ms after a wheel of 0.8 | ltr | mine: Mar 1900 3
+chromium | flip 40ms after a wheel of 0.8 | rtl | mine: Mar 1900 3
+chromium | flip 700ms after a wheel of 0.8 | ltr | mine: Sep 3
+chromium | flip 700ms after a wheel of 0.8 | rtl | mine: Sep 3
+chromium | dir once 20ms after a wheel of 0.8 | ltr | mine: Sep 3
+chromium | dir once 20ms after a wheel of 0.8 | rtl | mine: Sep 3
+chromium | dir once during next | ltr | mine: Sep 3
+chromium | dir once during next | rtl | mine: Sep 3
+chromium | wheel of 0.8, page busy for 400ms from before it | ltr | mine: Sep 3
+chromium | wheel of 0.8, page busy for 400ms from before it | rtl | mine: Sep 3
+chromium | wheel of 0.8, page busy for 400ms at its event | ltr | mine: Sep 3
+chromium | wheel of 0.8, page busy for 400ms at its event | rtl | mine: Sep 3
+chromium | scrollBy 360px, smooth, page busy for 150ms | ltr | mine: Sep 3
+chromium | scrollBy 360px, smooth, page busy for 150ms | rtl | mine: Sep 3
+chromium | scrollBy 360px, smooth, page busy for 400ms | ltr | mine: Sep 3
+chromium | scrollBy 360px, smooth, page busy for 400ms | rtl | mine: Sep 3
+chromium | next, then flip after 1s, then a wheel of 0.8 | ltr | mine: Oct 3
+chromium | next, then flip after 1s, then a wheel of 0.8 | rtl | mine: Oct 3
+chromium | a wheel downward, then scrollBy 360px, smooth | ltr | mine: Sep 3
+chromium | a wheel downward, then scrollBy 360px, smooth | rtl | mine: Sep 3
+chromium | a finger by 0.6, held, page busy for 400ms from its start | ltr | mine: Sep 3
+chromium | a finger by 0.6, held, page busy for 400ms from its start | rtl | mine: Sep 3
+chromium | a finger by 0.6 not held, page busy for 400ms from its end | ltr | mine: Sep 3
+chromium | a finger by 0.6 not held, page busy for 400ms from its end | rtl | mine: Sep 3
+chromium | a pressed day by a finger, then flip | ltr | mine: Aug 3
+chromium | a pressed day by a finger, then flip | rtl | mine: Aug 3
+
+## webkit
+webkit | X flip, 50ms, flip | ltr | mine: Aug 3
+webkit | X flip, 50ms, flip | rtl | mine: Aug 3
+webkit | X dir once, 50ms, back | ltr | mine: Aug 3
+webkit | X dir once, 50ms, back | rtl | mine: Aug 3
+webkit | X dir once, 50ms, wheel of 0.8 | ltr | mine: Sep 3
+webkit | X dir once, 50ms, wheel of 0.8 | rtl | mine: Sep 3
+webkit | X dir once under content-visibility, then a wheel of 0.8 | ltr | mine: Sep 3
+webkit | X dir once under content-visibility, then a wheel of 0.8 | rtl | mine: Sep 3
+webkit | flip | ltr | mine: Aug 3 (frames with another month in 0 tries)
+webkit | flip | rtl | mine: Aug 3 (frames with another month in 0 tries)
+webkit | flip with the first month at rest, then next | ltr | mine: Sep 3
+webkit | flip with the first month at rest, then next | rtl | mine: Sep 3
+webkit | dir once with the first month at rest, then a wheel of 0.8 | ltr | mine: Sep 3
+webkit | dir once with the first month at rest, then a wheel of 0.8 | rtl | mine: Sep 3
+webkit | flip after a pressed day | ltr | mine: Aug 3
+webkit | flip after a pressed day | rtl | mine: Aug 3
+webkit | flip behind the years | ltr | mine: Aug 3
+webkit | flip behind the years | rtl | mine: Aug 3
+webkit | flip, and next in the same task | ltr | mine: Sep 3
+webkit | flip, and next in the same task | rtl | mine: Sep 3
+webkit | flip 40ms after a wheel of 0.8 | ltr | mine: Sep 1, Jul 2
+webkit | flip 40ms after a wheel of 0.8 | rtl | mine: Jul 3
+webkit | flip 700ms after a wheel of 0.8 | ltr | mine: Sep 3
+webkit | flip 700ms after a wheel of 0.8 | rtl | mine: Sep 3
+webkit | dir once 20ms after a wheel of 0.8 | ltr | mine: Aug 3
+webkit | dir once 20ms after a wheel of 0.8 | rtl | mine: Aug 3
+webkit | dir once during next | ltr | mine: Sep 3
+webkit | dir once during next | rtl | mine: Sep 3
+webkit | wheel of 0.8, page busy for 400ms from before it | ltr | mine: Sep 3
+webkit | wheel of 0.8, page busy for 400ms from before it | rtl | mine: Sep 3
+webkit | wheel of 0.8, page busy for 400ms at its event | ltr | mine: Sep 3
+webkit | wheel of 0.8, page busy for 400ms at its event | rtl | mine: Sep 3
+webkit | scrollBy 360px, smooth, page busy for 150ms | ltr | mine: Aug 3
+webkit | scrollBy 360px, smooth, page busy for 150ms | rtl | mine: Aug 3
+webkit | scrollBy 360px, smooth, page busy for 400ms | ltr | mine: Aug 3
+webkit | scrollBy 360px, smooth, page busy for 400ms | rtl | mine: Aug 3
+webkit | next, then flip after 1s, then a wheel of 0.8 | ltr | mine: Oct 3
+webkit | next, then flip after 1s, then a wheel of 0.8 | rtl | mine: Oct 3
+webkit | a wheel downward, then scrollBy 360px, smooth | ltr | mine: Sep 3
+webkit | a wheel downward, then scrollBy 360px, smooth | rtl | mine: Sep 3
+
+## firefox
+firefox | X flip, 50ms, flip | ltr | mine: Aug 3
+firefox | X flip, 50ms, flip | rtl | mine: Aug 3
+firefox | X dir once, 50ms, back | ltr | mine: Aug 3
+firefox | X dir once, 50ms, back | rtl | mine: Aug 3
+firefox | X dir once, 50ms, wheel of 0.8 | ltr | mine: Sep 3
+firefox | X dir once, 50ms, wheel of 0.8 | rtl | mine: Sep 3
+firefox | X dir once under content-visibility, then a wheel of 0.8 | ltr | mine: Sep 3
+firefox | X dir once under content-visibility, then a wheel of 0.8 | rtl | mine: Sep 3
+firefox | flip | ltr | mine: Aug 3 (frames with another month in 0 tries)
+firefox | flip | rtl | mine: Aug 3 (frames with another month in 0 tries)
+firefox | flip with the first month at rest, then next | ltr | mine: Sep 3
+firefox | flip with the first month at rest, then next | rtl | mine: Sep 3
+firefox | dir once with the first month at rest, then a wheel of 0.8 | ltr | mine: Sep 3
+firefox | dir once with the first month at rest, then a wheel of 0.8 | rtl | mine: Sep 3
+firefox | flip after a pressed day | ltr | mine: Aug 3
+firefox | flip after a pressed day | rtl | mine: Aug 3
+firefox | flip behind the years | ltr | mine: Aug 3
+firefox | flip behind the years | rtl | mine: Aug 3
+firefox | flip, and next in the same task | ltr | mine: Sep 2, Sep free 1
+firefox | flip, and next in the same task | rtl | mine: Sep 1, Sep free 2
+firefox | flip 40ms after a wheel of 0.8 | ltr | mine: Aug 3
+firefox | flip 40ms after a wheel of 0.8 | rtl | mine: Aug 3
+firefox | flip 700ms after a wheel of 0.8 | ltr | mine: Sep 3
+firefox | flip 700ms after a wheel of 0.8 | rtl | mine: Sep 3
+firefox | dir once 20ms after a wheel of 0.8 | ltr | mine: Sep 3
+firefox | dir once 20ms after a wheel of 0.8 | rtl | mine: Sep 3
+firefox | dir once during next | ltr | mine: Sep 3
+firefox | dir once during next | rtl | mine: Sep 3
+firefox | wheel of 0.8, page busy for 400ms from before it | ltr | mine: Sep 3
+firefox | wheel of 0.8, page busy for 400ms from before it | rtl | mine: Sep 3
+firefox | wheel of 0.8, page busy for 400ms at its event | ltr | mine: Sep 3
+firefox | wheel of 0.8, page busy for 400ms at its event | rtl | mine: Sep 3
+firefox | scrollBy 360px, smooth, page busy for 150ms | ltr | mine: Aug 3
+firefox | scrollBy 360px, smooth, page busy for 150ms | rtl | mine: Aug 3
+firefox | scrollBy 360px, smooth, page busy for 400ms | ltr | mine: Aug 3
+firefox | scrollBy 360px, smooth, page busy for 400ms | rtl | mine: Aug 3
+firefox | next, then flip after 1s, then a wheel of 0.8 | ltr | mine: Oct 3
+firefox | next, then flip after 1s, then a wheel of 0.8 | rtl | mine: Oct 3
+firefox | a wheel downward, then scrollBy 360px, smooth | ltr | mine: Sep 3
+firefox | a wheel downward, then scrollBy 360px, smooth | rtl | mine: Sep 3

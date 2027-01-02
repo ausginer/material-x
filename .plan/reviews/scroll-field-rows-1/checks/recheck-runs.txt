@@ -1,0 +1,407 @@
+# The runs of the recheck at 8af10b725, 2026-12-31, on 12 cores. "load" is the 1-minute average after the run.
+# Other sessions made the load, partly with busy loops of their own. This recheck loaded nothing on purpose.
+# NEW is the row of 8af10b725, PREV the row of 48f6f384d, OLD the row of 99a70c674. recheck-changes.txt has the additions.
+# "rate" is by Emulation.setCPUThrottlingRate, and 1 is no throttling.
+# NEW, a fling: where the first `scrollend` found the field, the field's number at rest, whether the row calls it cut short,
+#   the longest time between two scroll events (the field's own way included), where each `scrollend` came, and the `change` events.
+# NEW and PREV, in brackets: each `scrollTo` of the field and each `scrollend`, with the place and the ms since the last `scroll`.
+# OLD, a fling: how far the plain container went, and the field's number at rest.
+# One run was stopped and isn't here: an unquoted title made it start the whole suite, for 9 minutes between the first two runs of 20 flings.
+
+whole, unmutated | chromium | load 5.10 | Tests  87 passed (87)
+
+whole, unmutated | firefox | load 9.16 | Tests  72 passed | 13 skipped (85)
+
+whole, unmutated | webkit | load 54.01 | Tests  69 passed | 14 skipped (83)
+
+NEW x20 rate 1, without a trace | chromium | load 56.97 | Tests  20 passed | 86 skipped (106)
+
+NEW x20 rate 1 | chromium | load 44.45 | Tests  20 passed | 86 skipped (106)
+   1045.58 1046 false gap 184 ends 1045.58/1046.00 changes 1
+   1045.58 1046 false gap 234 ends 1045.58/1046.00 changes 1
+   1045.58 1046 false gap 210 ends 1045.58/1046.00 changes 1
+   1045.58 1046 false gap 182 ends 1045.58/1046.00 changes 1
+   1045.58 1046 false gap 201 ends 1045.58/1046.00 changes 1
+   1045.58 1046 false gap 200 ends 1045.58/1046.00 changes 1
+   1045.58 1046 false gap 224 ends 1045.58/1046.00 changes 1
+   1045.58 1046 false gap 312 ends 1045.58/1046.00 changes 1
+   1045.58 1046 false gap 212 ends 1045.58/1046.00 changes 1
+   1045.58 1046 false gap 203 ends 1045.58/1046.00 changes 1
+   1045.58 1046 false gap 247 ends 1045.58/1046.00 changes 1
+   1045.58 1046 false gap 216 ends 1045.58/1046.00 changes 1
+   1045.58 1046 false gap 216 ends 1045.58/1046.00 changes 1
+   1045.58 1046 false gap 216 ends 1045.58/1046.00 changes 1
+   1045.58 1046 false gap 216 ends 1045.58/1046.00 changes 1
+   1045.58 1046 false gap 200 ends 1045.58/1046.00 changes 1
+   1045.58 1046 false gap 216 ends 1045.58/1046.00 changes 1
+   1045.58 1046 false gap 200 ends 1045.58/1046.00 changes 1
+   1045.58 1046 false gap 199 ends 1045.58/1046.00 changes 1
+   1045.58 1046 false gap 216 ends 1045.58/1046.00 changes 1
+
+OLD x20 rate 1 | chromium | load 61.95 | Tests  2 failed | 18 passed | 86 skipped (106)
+   [45.57692307692308] 1046
+   [46.05769230769231] 1046
+   [45.57692307692308] 1046
+   [45.57692307692308] 1046
+   [45.57692307692308] 1046
+   [45.57692307692308] 1046
+   [45.57692307692308] 1046
+   [45.57692307692308] 1046
+   [45.57692307692308] 1046
+   [45.09615384615385] 1046
+   [45.57692307692308] 1046
+   [45.57692307692308] 1046
+   [46.05769230769231] 1045
+   [45.57692307692308] 1046
+   [45.57692307692308] 1046
+   [45.57692307692308] 1046
+   [45.57692307692308] 1046
+   [45.57692307692308] 1046
+   [45.57692307692308] 1046
+   [45.57692307692308] 1046
+   Error: expected 1046 to be 1045 // Object.is equality
+   Error: expected 1045 to be 1046 // Object.is equality
+
+NEW x20 rate 1 | chromium | load 50.72 | Tests  1 failed | 19 passed | 86 skipped (106)
+   1045.58 1046 false gap 172 ends 1045.58/1046.00 changes 1
+   1045.58 1046 false gap 210 ends 1045.58/1046.00 changes 1
+   1045.58 1046 false gap 215 ends 1045.58/1046.00 changes 1
+   1045.58 1046 false gap 199 ends 1045.58/1046.00 changes 1
+   1045.58 1046 false gap 199 ends 1045.58/1046.00 changes 1
+   1045.58 1046 false gap 216 ends 1045.58/1046.00 changes 1
+   1045.58 1046 false gap 216 ends 1045.58/1046.00 changes 1
+   1045.58 1046 false gap 232 ends 1045.58/1046.00 changes 1
+   1045.58 1046 false gap 253 ends 1045.58/1046.00 changes 1
+   1045.58 1046 false gap 315 ends 1045.58/1046.00 changes 1
+   1045.58 1046 false gap 210 ends 1045.58/1046.00 changes 1
+   1045.58 1046 false gap 202 ends 1045.58/1046.00 changes 1
+   1045.58 1046 false gap 195 ends 1045.58/1046.00 changes 1
+   1044.62 1045 false gap 195 ends 1044.62/1045.00 changes 1
+   1045.58 1046 false gap 206 ends 1045.58/1046.00 changes 1
+   1045.58 1046 false gap 212 ends 1045.58/1046.00 changes 1
+   1045.58 1046 true gap 302 ends 1045.58/1046.00 changes 1
+   1045.58 1046 false gap 201 ends 1045.58/1046.00 changes 1
+   1045.58 1046 false gap 259 ends 1045.58/1046.00 changes 1
+   1045.58 1046 false gap 205 ends 1045.58/1046.00 changes 1
+   Error: expected true to be false // Object.is equality
+
+NEW x20 rate 20 | chromium | load 71.60 | Tests  14 failed | 6 passed | 86 skipped (106)
+   1045.58 1046 true gap 932 ends 1045.58/1046.00 changes 1
+   1045.58 1046 true gap 1292 ends 1045.58/1046.00 changes 1
+   1041.17 1041 true gap 609 ends 1041.17/1041.00 changes 1
+   1045.58 1046 true gap 790 ends 1045.58/1046.00 changes 1
+   1045.58 1045 true gap 1138 ends 1045.58/1045.00 changes 1
+   1044.90 1045 true gap 591 ends 1044.90/1045.00 changes 1
+   1037.37 1038 true gap 483 ends 1037.37/1037.54/1038.00 changes 1
+   1039.21 1039 true gap 757 ends 1039.21/1039.31/1039.00 changes 1
+   1018.00 1018 true gap 767 ends 1018.00 changes 1
+   1011.04 1011 true gap 931 ends 1011.04/1011.04/1011.00 changes 1
+   1045.58 1046 false gap 508 ends 1045.58/1046.00 changes 1
+   1045.58 1046 false gap 458 ends 1045.58/1046.00 changes 1
+   1032.58 1033 true gap 1105 ends 1032.58/1033.00 changes 1
+   1045.58 1046 false gap 398 ends 1045.58/1046.00 changes 1
+   1019.17 1019 true gap 651 ends 1019.17/1019.17/1019.00 changes 1
+   1045.58 1046 false gap 639 ends 1045.58/1046.00 changes 1
+   1044.08 1044 true gap 551 ends 1044.08/1044.10/1044.00 changes 1
+   1033.10 1033 true gap 582 ends 1033.10/1033.10/1033.00 changes 1
+   1045.58 1046 false gap 1223 ends 1045.58/1046.00 changes 1
+   1045.58 1046 false gap 502 ends 1045.58/1046.00 changes 1
+   Error: expected true to be false // Object.is equality
+
+OLD x20 rate 20 | chromium | load 41.30 | Tests  6 failed | 14 passed | 86 skipped (106)
+   [45.57692307692308] 1038
+   [45.57692307692308] 1045
+   [44.61538461538461] 1045
+   [45.57692307692308] 1017
+   [45.09615384615385] 1046
+   [45.57692307692308] 1046
+   [45.57692307692308] 1046
+   [45.57692307692308] 1046
+   [45.57692307692308] 1046
+   [45.57692307692308] 1046
+   [44.61538461538461] 1046
+   [45.57692307692308] 1046
+   [45.57692307692308] 1046
+   [45.57692307692308] 1046
+   [45.57692307692308] 1029
+   [45.57692307692308] 1046
+   [45.57692307692308] 1046
+   [45.57692307692308] 1046
+   [45.57692307692308] 1046
+   [45.57692307692308] 1046
+   Error: expected 1038 to be 1046 // Object.is equality
+   Error: expected 1045 to be 1046 // Object.is equality
+   Error: expected 1017 to be 1046 // Object.is equality
+   Error: expected 1046 to be 1045 // Object.is equality
+   Error: expected 1029 to be 1046 // Object.is equality
+
+NEW x20 rate 20 | chromium | load 50.94 | Tests  18 failed | 2 passed | 86 skipped (106)
+   1045.58 1045 true gap 544 ends 1045.58/1045.00 changes 1
+   1045.58 1046 false gap 957 ends 1045.58/1046.00 changes 1
+   1025.21 1025 true gap 635 ends 1025.21/1025.46/1025.00 changes 1
+   1045.58 1046 false gap 470 ends 1045.58/1046.00 changes 1
+   1042.15 1042 true gap 851 ends 1042.15/1042.00 changes 1
+   1045.58 1046 false gap 864 ends 1045.58 changes 0
+   1044.92 1044 true gap 1005 ends 1044.92/1044.00 changes 1
+   1043.00 1043 true gap 838 ends 1043.00 changes 1
+   1045.58 1046 false gap 734 ends 1045.58 changes 0
+   1034.50 1035 true gap 641 ends 1034.50/1035.00 changes 1
+   1045.58 1046 true gap 792 ends 1045.58/1046.00 changes 1
+   1045.58 1045 true gap 1385 ends 1045.58/1045.00 changes 1
+   1045.58 1045 true gap 1207 ends 1045.58/1045.00 changes 1
+   1043.81 1039 true gap 780 ends 1043.81/1039.00 changes 1
+   1024.69 1024 true gap 1150 ends 1024.69/1024.00 changes 1
+   1045.25 1045 true gap 845 ends 1045.25/1045.00 changes 1
+   1039.13 1039 true gap 737 ends 1039.13/1039.00 changes 1
+   1045.00 1045 true gap 2510 ends 1045.00 changes 1
+   0.00 1044 false gap 658 ends  changes 0
+   1040.00 1040 true gap 1102 ends 1040.00 changes 1
+   Error: expected true to be false // Object.is equality
+   Error: expected 22 to be +0 // Object.is equality
+   Error: expected 0 to be greater than 1030
+
+NEW x20 rate 1 | chromium | load 24.98 | Tests  20 passed | 86 skipped (106)
+   1045.58 1046 false gap 200 ends 1045.58/1046.00 changes 1
+   1045.58 1046 false gap 198 ends 1045.58/1046.00 changes 1
+   1045.58 1046 false gap 200 ends 1045.58/1046.00 changes 1
+   1045.58 1046 false gap 200 ends 1045.58/1046.00 changes 1
+   1045.58 1046 false gap 199 ends 1045.58/1046.00 changes 1
+   1045.58 1046 false gap 214 ends 1045.58/1046.00 changes 1
+   1045.58 1046 false gap 199 ends 1045.58/1046.00 changes 1
+   1045.58 1046 false gap 199 ends 1045.58/1046.00 changes 1
+   1045.58 1046 false gap 216 ends 1045.58/1046.00 changes 1
+   1045.58 1046 false gap 216 ends 1045.58/1046.00 changes 1
+   1045.58 1046 false gap 215 ends 1045.58/1046.00 changes 1
+   1045.58 1046 false gap 214 ends 1045.58/1046.00 changes 1
+   1045.58 1046 false gap 213 ends 1045.58/1046.00 changes 1
+   1045.58 1046 false gap 215 ends 1045.58/1046.00 changes 1
+   1045.58 1046 false gap 216 ends 1045.58/1046.00 changes 1
+   1045.58 1046 false gap 215 ends 1045.58/1046.00 changes 1
+   1045.58 1046 false gap 200 ends 1045.58/1046.00 changes 1
+   1045.58 1046 false gap 216 ends 1045.58/1046.00 changes 1
+   1045.58 1046 false gap 218 ends 1045.58/1046.00 changes 1
+   1045.58 1046 false gap 216 ends 1045.58/1046.00 changes 1
+
+NEW x5, a task of 100ms, 100ms after the last scroll event | chromium | load 15.73 | Tests  1 failed | 4 passed | 86 skipped (91)
+   1045.58 1046 false gap 249 ends 1045.58/1046.00 changes 1 [scrollend 1045.58 +204, scrollTo 1045.58 +204, scrollend 1046.00 +17]
+   1045.58 1046 false gap 249 ends 1045.58/1046.00 changes 1 [scrollend 1045.58 +204, scrollTo 1045.58 +205, scrollend 1046.00 +19]
+   1045.58 1046 true gap 249 ends 1045.58/1046.00 changes 1 [scrollTo 1045.58 +205, scrollend 1045.58 +206, scrollend 1046.00 +18]
+   1045.58 1046 false gap 250 ends 1045.58/1046.00 changes 1 [scrollend 1045.58 +203, scrollTo 1045.58 +204, scrollend 1046.00 +17]
+   1045.58 1046 false gap 249 ends 1045.58/1046.00 changes 1 [scrollend 1045.58 +202, scrollTo 1045.58 +203, scrollend 1046.00 +17]
+   Error: expected true to be false // Object.is equality
+
+NEW x5, a task of 200ms, 100ms after the last scroll event | chromium | load 14.01 | Tests  5 failed | 86 skipped (91)
+   1045.58 1046 true gap 349 ends 1045.58/1046.00 changes 1 [scrollTo 1045.58 +302, scrollend 1045.58 +303, scrollend 1046.00 +18]
+   1045.58 1046 true gap 349 ends 1045.58/1046.00 changes 1 [scrollTo 1045.58 +302, scrollend 1045.58 +303, scrollend 1046.00 +17]
+   1045.58 1046 true gap 349 ends 1045.58/1046.00 changes 1 [scrollTo 1045.58 +304, scrollend 1045.58 +305, scrollend 1046.00 +17]
+   1045.58 1046 true gap 349 ends 1045.58/1046.00 changes 1 [scrollTo 1045.58 +302, scrollend 1045.58 +304, scrollend 1046.00 +17]
+   1045.58 1046 true gap 348 ends 1045.58/1046.00 changes 1 [scrollTo 1045.58 +312, scrollend 1045.58 +316, scrollend 1046.00 +16]
+   Error: expected true to be false // Object.is equality
+
+NEW x5, a task of 100ms, 140ms after the last scroll event | chromium | load 14.04 | Tests  5 passed | 86 skipped (91)
+   1045.58 1046 false gap 266 ends 1045.58/1046.00 changes 1 [scrollend 1045.58 +242, scrollTo 1045.58 +242, scrollend 1046.00 +17]
+   1045.58 1046 false gap 267 ends 1045.58/1046.00 changes 1 [scrollend 1045.58 +242, scrollTo 1045.58 +242, scrollend 1046.00 +16]
+   1045.58 1046 false gap 264 ends 1045.58/1046.00 changes 1 [scrollend 1045.58 +243, scrollTo 1045.58 +243, scrollend 1046.00 +16]
+   1045.58 1046 false gap 267 ends 1045.58/1046.00 changes 1 [scrollend 1045.58 +242, scrollTo 1045.58 +242, scrollend 1046.00 +17]
+   1045.58 1046 false gap 266 ends 1045.58/1046.00 changes 1 [scrollend 1045.58 +244, scrollTo 1045.58 +244, scrollend 1046.00 +17]
+
+PREV x5, a task of 200ms, 100ms after the last scroll event | chromium | load 12.87 | Tests  5 passed | 86 skipped (91)
+   1045.58 1046 [scrollTo 1045.58 +304, scrollend 1045.58 +305, scrollend 1046.00 +18]
+   1045.58 1046 [scrollTo 1045.58 +303, scrollend 1045.58 +304, scrollend 1046.00 +17]
+   1045.58 1046 [scrollTo 1045.58 +302, scrollend 1045.58 +303, scrollend 1046.00 +17]
+   1045.58 1046 [scrollTo 1045.58 +302, scrollend 1045.58 +303, scrollend 1046.00 +17]
+   1045.58 1046 [scrollTo 1045.58 +303, scrollend 1045.58 +304, scrollend 1046.00 +17]
+
+OLD x5, a task of 200ms in the field's fling, 100ms after its last scroll event | chromium | load 22.04 | Tests  5 passed | 86 skipped (91)
+   [45.57692307692308] 1046
+   [45.57692307692308] 1046
+   [45.57692307692308] 1046
+   [45.57692307692308] 1046
+   [45.57692307692308] 1046
+
+NEW unmutated | chromium | load 83.05 | Tests  1 passed | 86 skipped (87)
+   1045.58 1046 false gap 288 ends 1045.58/1046.00 changes 1 [scrollend 1045.58 +187, scrollTo 1045.58 +187, scrollend 1046.00 +16]
+
+property 2, the browser snaps | NEW | chromium | load 91.55 | Tests  1 failed | 86 skipped (87)
+   1007.00 1007 false gap 92 ends 1007.00 changes 1 [scrollend 1007.00 +30]
+   Error: expected 1007 to be greater than 1030
+
+property 3, one number farther | NEW | chromium | load 95.94 | Tests  1 failed | 86 skipped (87)
+   1045.58 1047 false gap 219 ends 1045.58/1047.00 changes 1 [scrollend 1045.58 +164, scrollTo 1045.58 +165, scrollend 1047.00 +30]
+   Error: expected 1047 to be 1046 // Object.is equality
+
+property 4, CUT<2 | NEW | chromium | load 102.28 | Tests  1 failed | 86 skipped (87)
+   1038.25 1043 true gap 289 ends 1038.25/1043.19/1043.00 changes 1 [scrollTo 1037.69 +29, scrollend 1038.25 +53, scrollend 1043.19 +207, scrollTo 1043.19 +207, scrollend 1043.00 +11]
+   Error: expected true to be false // Object.is equality
+
+property 4, CUT<1 | NEW | chromium | load 97.66 | Tests  1 failed | 86 skipped (87)
+   1041.17 1044 true gap 270 ends 1041.17/1044.29/1044.00 changes 1 [scrollTo 1040.63 +28, scrollend 1041.17 +19, scrollend 1044.29 +211, scrollTo 1044.29 +211, scrollend 1044.00 +12]
+   Error: expected true to be false // Object.is equality
+
+property 4, EARLY<2 | NEW | chromium | load 87.50 | Tests  1 failed | 86 skipped (87)
+   1033.79 1039 true gap 241 ends 1033.79/1035.25/1035.21/1037.13/1038.06/1039.04/1039.23/1039.00 changes 1 [scrollTo 1032.33 +11, scrollTo 1032.83 +5, scrollend 1033.79 +13, scrollTo 1034.54 +9, scrollend 1035.25 +5, scrollTo 1035.25 +5, scrollend 1035.21 +1, scrollTo 1036.00 +1, scrollTo 1036.67 +1, scrollend 1037.13 +1, scrollTo 1037.92 +1, scrollend 1038.06 +1, scrollTo 1038.54 +6, scrollend 1039.04 +1, scrollend 1039.23 +153, scrollTo 1039.23 +238, scrollTo 1039.00 +0, scrollend 1039.00 +0]
+   Error: expected true to be false // Object.is equality
+
+OLD x20 rate 20 | chromium | load 35.25 | Tests  7 failed | 13 passed | 86 skipped (106)
+   [42.21153846153846] 1033
+   [43.17307692307692] 1031
+   [45.57692307692308] 1045
+   [45.57692307692308] 1046
+   [45.57692307692308] 1033
+   [45.09615384615385] 1042
+   [45.57692307692308] 1042
+   [45.57692307692308] 1046
+   [45.57692307692308] 1046
+   [45.57692307692308] 1046
+   [44.61538461538461] 1046
+   [46.05769230769231] 1046
+   [45.57692307692308] 1046
+   [45.57692307692308] 1046
+   [45.57692307692308] 1046
+   [46.05769230769231] 1046
+   [45.57692307692308] 1046
+   [45.57692307692308] 1046
+   [45.57692307692308] 1046
+   [45.57692307692308] 1046
+   Error: expected 1033 to be 1042 // Object.is equality
+   Error: expected 1031 to be 1043 // Object.is equality
+   Error: expected 1045 to be 1046 // Object.is equality
+   Error: expected 1033 to be 1046 // Object.is equality
+   Error: expected 1042 to be 1045 // Object.is equality
+   Error: expected 1042 to be 1046 // Object.is equality
+   Error: expected 1046 to be 1045 // Object.is equality
+
+NEW x20 rate 20 | chromium | load 21.05 | Tests  20 passed | 86 skipped (106)
+   1045.58 1046 false gap 368 ends 1045.58/1046.00 changes 1 [scrollend 1045.58 +280, scrollTo 1045.58 +312, scrollend 1046.00 +0]
+   1045.58 1046 false gap 257 ends 1045.58/1046.00 changes 1 [scrollend 1045.58 +167, scrollTo 1045.58 +174, scrollend 1046.00 +2]
+   1045.58 1046 false gap 234 ends 1045.58/1046.00 changes 1 [scrollend 1045.58 +174, scrollTo 1045.58 +194, scrollend 1046.00 +21]
+   1045.58 1046 false gap 213 ends 1045.58/1046.00 changes 1 [scrollend 1045.58 +43, scrollTo 1045.58 +44, scrollend 1046.00 +18]
+   1045.58 1046 false gap 343 ends 1045.58/1046.00 changes 1 [scrollend 1045.58 +160, scrollTo 1045.58 +161, scrollend 1046.00 +49]
+   1045.58 1046 false gap 446 ends 1045.58/1046.00 changes 1 [scrollend 1045.58 +250, scrollTo 1045.58 +260, scrollend 1046.00 +31]
+   1045.58 1046 false gap 203 ends 1045.58/1046.00 changes 1 [scrollend 1045.58 +159, scrollTo 1045.58 +159, scrollend 1046.00 +21]
+   1045.58 1046 false gap 220 ends 1045.58/1046.00 changes 1 [scrollend 1045.58 +173, scrollTo 1045.58 +180, scrollend 1046.00 +25]
+   1045.58 1046 false gap 258 ends 1045.58/1046.00 changes 1 [scrollend 1045.58 +188, scrollTo 1045.58 +190, scrollend 1046.00 +22]
+   1045.58 1046 false gap 314 ends 1045.58/1046.00 changes 1 [scrollend 1045.58 +208, scrollTo 1045.58 +216, scrollend 1046.00 +0]
+   1045.58 1046 false gap 249 ends 1045.58/1046.00 changes 1 [scrollend 1045.58 +198, scrollTo 1045.58 +198, scrollend 1046.00 +6]
+   1045.58 1046 false gap 285 ends 1045.58/1046.00 changes 1 [scrollend 1045.58 +188, scrollTo 1045.58 +197, scrollend 1046.00 +50]
+   1045.58 1046 false gap 271 ends 1045.58/1046.00 changes 1 [scrollend 1045.58 +140, scrollTo 1045.58 +145, scrollend 1046.00 +0]
+   1045.58 1046 false gap 257 ends 1045.58/1046.00 changes 1 [scrollend 1045.58 +189, scrollTo 1045.58 +194, scrollend 1046.00 +15]
+   1045.58 1046 false gap 204 ends 1045.58/1046.00 changes 1 [scrollend 1045.58 +149, scrollTo 1045.58 +150, scrollend 1046.00 +14]
+   1045.58 1046 false gap 211 ends 1045.58/1046.00 changes 1 [scrollend 1045.58 +140, scrollTo 1045.58 +141, scrollend 1046.00 +39]
+   1045.58 1046 false gap 200 ends 1045.58/1046.00 changes 1 [scrollend 1045.58 +174, scrollTo 1045.58 +174, scrollend 1046.00 +22]
+   1045.58 1046 false gap 228 ends 1045.58/1046.00 changes 1 [scrollend 1045.58 +130, scrollTo 1045.58 +134, scrollend 1046.00 +53]
+   1045.58 1046 false gap 214 ends 1045.58/1046.00 changes 1 [scrollend 1045.58 +190, scrollTo 1045.58 +190, scrollend 1046.00 +20]
+   1045.58 1046 false gap 254 ends 1045.58/1046.00 changes 1 [scrollend 1045.58 +147, scrollTo 1045.58 +155, scrollend 1046.00 +28]
+
+NEW x20 rate 20 | chromium | load 64.58 | Tests  13 failed | 7 passed | 86 skipped (106)
+   1045.58 1046 false gap 225 ends 1045.58/1046.00 changes 1 [scrollend 1045.58 +189, scrollTo 1045.58 +207, scrollend 1046.00 +20]
+   1045.58 1046 false gap 439 ends 1045.58/1046.00 changes 1 [scrollend 1045.58 +194, scrollTo 1045.58 +212, scrollend 1046.00 +0]
+   1045.58 1046 false gap 1007 ends 1045.58/1046.00 changes 1 [scrollend 1045.58 +61, scrollTo 1045.58 +79, scrollend 1046.00 +20]
+   1045.58 1046 false gap 792 ends 1045.58/1046.00 changes 1 [scrollend 1045.58 +231, scrollTo 1045.58 +286, scrollTo 1045.58 +880, scrollend 1046.00 +0]
+   1045.58 1046 false gap 522 ends 1045.58/1046.00 changes 1 [scrollend 1045.58 +221, scrollTo 1045.58 +221, scrollend 1046.00 +0]
+   1045.58 1046 false gap 622 ends 1045.58/1046.00 changes 1 [scrollend 1045.58 +170, scrollTo 1045.58 +174, scrollend 1046.00 +28]
+   1044.67 1043 true gap 668 ends 1044.67/1043.00 changes 1 [scrollTo 1043.23 +226, scrollend 1044.67 +2, scrollend 1043.00 +64]
+   1045.58 1046 false gap 978 ends 1045.58 changes 0 [scrollend 1045.58 +374, scrollTo 1045.58 +840]
+   0.00 1039 false gap 626 ends  changes 0 [scrollTo 1021.25 +421, scrollTo 1038.85 +497]
+   1039.15 1039 true gap 429 ends 1039.15/1039.15/1039.00 changes 1 [scrollTo 1016.06 +299, scrollTo 1031.71 +234, scrollTo 1039.29 +271, scrollend 1039.15 +79, scrollTo 1039.15 +80, scrollend 1039.15 +18, scrollend 1039.00 +0]
+   1042.40 1041 true gap 1021 ends 1042.40/1041.00 changes 0 [scrollTo 1020.37 +551, scrollTo 1040.56 +457, scrollend 1042.40 +45, scrollend 1041.00 +37]
+   1024.17 1024 true gap 733 ends 1024.17/1024.23/1024.00 changes 1 [scrollTo 1024.27 +500, scrollend 1024.17 +658, scrollend 1024.23 +33, scrollTo 1024.23 +33, scrollend 1024.00 +6]
+   1038.04 1038 true gap 758 ends 1038.04/1038.00 changes 1 [scrollTo 1022.35 +348, scrollTo 1037.90 +445, scrollend 1038.04 +405, scrollTo 1038.04 +622, scrollend 1038.00 +11]
+   1037.08 1037 true gap 668 ends 1037.08/1037.00 changes 1 [scrollTo 1036.50 +406, scrollend 1037.08 +9, scrollTo 1037.08 +9, scrollend 1037.00 +166]
+   1045.58 1044 true gap 926 ends 1045.58/1044.00 changes 1 [scrollTo 1040.81 +333, scrollTo 1044.02 +695, scrollend 1045.58 +424, scrollTo 1044.00 +649, scrollend 1044.00 +142]
+   1045.58 1046 false gap 661 ends 1045.58/1046.00 changes 1 [scrollend 1045.58 +306, scrollTo 1045.58 +306, scrollend 1046.00 +0]
+   1036.38 1036 true gap 1149 ends 1036.38/1036.38/1036.00 changes 1 [scrollTo 1035.73 +238, scrollTo 1036.00 +466, scrollend 1036.38 +2, scrollend 1036.38 +171, scrollTo 1036.38 +970, scrollend 1036.00 +202]
+   1038.12 1038 true gap 574 ends 1038.12/1038.19/1038.00 changes 1 [scrollTo 1038.37 +297, scrollend 1038.12 +1, scrollend 1038.19 +113, scrollTo 1038.19 +119, scrollend 1038.00 +29]
+   1045.58 1046 true gap 1822 ends 1045.58 changes 0 [scrollTo 1024.23 +1062, scrollend 1045.58 +346]
+   1045.35 1045 true gap 914 ends 1045.35/1045.00 changes 1 [scrollTo 1044.33 +321, scrollTo 1045.33 +355, scrollend 1045.35 +284, scrollTo 1045.35 +1131, scrollend 1045.00 +41]
+   Error: expected true to be false // Object.is equality
+   Error: expected 22 to be +0 // Object.is equality
+   Error: expected 0 to be greater than 1030
+
+NEW x20 rate 1 | chromium | load 64.45 | Tests  20 passed | 86 skipped (106)
+   1045.58 1046 false gap 198 ends 1045.58/1046.00 changes 1
+   1045.58 1046 false gap 200 ends 1045.58/1046.00 changes 1
+   1045.58 1046 false gap 211 ends 1045.58/1046.00 changes 1
+   1045.58 1046 false gap 199 ends 1045.58/1046.00 changes 1
+   1045.58 1046 false gap 188 ends 1045.58/1046.00 changes 1
+   1045.58 1046 false gap 203 ends 1045.58/1046.00 changes 1
+   1045.58 1046 false gap 204 ends 1045.58/1046.00 changes 1
+   1045.58 1046 false gap 250 ends 1045.58/1046.00 changes 1
+   1045.58 1046 false gap 214 ends 1045.58/1046.00 changes 1
+   1045.58 1046 false gap 241 ends 1045.58/1046.00 changes 1
+   1045.58 1046 false gap 222 ends 1045.58/1046.00 changes 1
+   1045.58 1046 false gap 251 ends 1045.58/1046.00 changes 1
+   1045.58 1046 false gap 213 ends 1045.58/1046.00 changes 1
+   1045.58 1046 false gap 198 ends 1045.58/1046.00 changes 1
+   1045.58 1046 false gap 238 ends 1045.58/1046.00 changes 1
+   1045.58 1046 false gap 201 ends 1045.58/1046.00 changes 1
+   1045.58 1046 false gap 226 ends 1045.58/1046.00 changes 1
+   1045.58 1046 false gap 201 ends 1045.58/1046.00 changes 1
+   1045.58 1046 false gap 251 ends 1045.58/1046.00 changes 1
+   1045.58 1046 false gap 189 ends 1045.58/1046.00 changes 1
+
+PREV x20 rate 1 | chromium | load 67.24 | Tests  20 passed | 86 skipped (106)
+   1045.58 1046 [scrollend 1045.58 +167, scrollTo 1045.58 +167, scrollend 1046.00 +19]
+   1045.58 1046 [scrollend 1045.58 +157, scrollTo 1045.58 +157, scrollend 1046.00 +19]
+   1044.62 1045 [scrollend 1044.62 +139, scrollTo 1044.62 +140, scrollend 1045.00 +4]
+   1045.58 1046 [scrollend 1045.58 +172, scrollTo 1045.58 +174, scrollend 1046.00 +14]
+   1045.58 1046 [scrollend 1045.58 +148, scrollTo 1045.58 +149, scrollend 1046.00 +14]
+   1045.58 1046 [scrollend 1045.58 +172, scrollTo 1045.58 +172, scrollend 1046.00 +7]
+   1045.58 1046 [scrollend 1045.58 +152, scrollTo 1045.58 +152, scrollend 1046.00 +12]
+   1045.58 1046 [scrollend 1045.58 +175, scrollTo 1045.58 +175, scrollend 1046.00 +0]
+   1045.58 1046 [scrollend 1045.58 +166, scrollTo 1045.58 +168, scrollend 1046.00 +10]
+   1045.58 1046 [scrollend 1045.58 +195, scrollTo 1045.58 +195, scrollend 1046.00 +30]
+   1045.58 1046 [scrollend 1045.58 +166, scrollTo 1045.58 +167, scrollend 1046.00 +12]
+   1045.58 1046 [scrollend 1045.58 +215, scrollTo 1045.58 +215, scrollend 1046.00 +19]
+   1045.58 1046 [scrollend 1045.58 +143, scrollTo 1045.58 +144, scrollend 1046.00 +17]
+   1045.58 1046 [scrollend 1045.58 +212, scrollTo 1045.58 +212, scrollend 1046.00 +0]
+   1045.58 1046 [scrollend 1045.58 +184, scrollTo 1045.58 +184, scrollend 1046.00 +0]
+   1045.58 1046 [scrollend 1045.58 +176, scrollTo 1045.58 +176, scrollend 1046.00 +4]
+   1045.58 1046 [scrollend 1045.58 +147, scrollTo 1045.58 +147, scrollend 1046.00 +22]
+   1045.58 1046 [scrollend 1045.58 +151, scrollTo 1045.58 +151, scrollend 1046.00 +32]
+   1045.58 1046 [scrollend 1045.58 +149, scrollTo 1045.58 +149, scrollend 1046.00 +14]
+   1045.58 1046 [scrollTo 1045.58 +219, scrollend 1045.58 +220, scrollend 1046.00 +16]
+
+NEW x20 rate 1 | chromium | load 63.49 | Tests  20 passed | 86 skipped (106)
+   1044.62 1045 false gap 182 ends 1044.62/1045.00 changes 1
+   1045.58 1046 false gap 201 ends 1045.58/1046.00 changes 1
+   1043.17 1043 false gap 200 ends 1043.17/1043.00 changes 1
+   1045.58 1046 false gap 211 ends 1045.58/1046.00 changes 1
+   1045.58 1046 false gap 210 ends 1045.58/1046.00 changes 1
+   1045.58 1046 false gap 195 ends 1045.58/1046.00 changes 1
+   1045.58 1046 false gap 220 ends 1045.58/1046.00 changes 1
+   1045.58 1046 false gap 214 ends 1045.58/1046.00 changes 1
+   1045.58 1046 false gap 202 ends 1045.58/1046.00 changes 1
+   1045.58 1046 false gap 184 ends 1045.58/1046.00 changes 1
+   1045.58 1046 false gap 186 ends 1045.58/1046.00 changes 1
+   1045.58 1046 false gap 185 ends 1045.58/1046.00 changes 1
+   1045.58 1046 false gap 205 ends 1045.58/1046.00 changes 1
+   1045.58 1046 false gap 217 ends 1045.58/1046.00 changes 1
+   1045.58 1046 false gap 216 ends 1045.58/1046.00 changes 1
+   1045.58 1046 false gap 214 ends 1045.58/1046.00 changes 1
+   1045.58 1046 false gap 215 ends 1045.58/1046.00 changes 1
+   1045.58 1046 false gap 249 ends 1045.58/1046.00 changes 1
+   1045.58 1046 false gap 207 ends 1045.58/1046.00 changes 1
+   1045.58 1046 false gap 208 ends 1045.58/1046.00 changes 1
+
+PREV x20 rate 1 | chromium | load 91.49 | Tests  20 passed | 86 skipped (106)
+   1045.58 1046 [scrollTo 1045.58 +210, scrollend 1045.58 +243, scrollend 1046.00 +22]
+   1045.58 1046 [scrollend 1045.58 +158, scrollTo 1045.58 +158, scrollend 1046.00 +21]
+   1045.58 1046 [scrollend 1045.58 +146, scrollTo 1045.58 +147, scrollend 1046.00 +8]
+   1044.62 1045 [scrollend 1044.62 +153, scrollTo 1044.62 +153, scrollend 1045.00 +16]
+   1045.58 1046 [scrollend 1045.58 +154, scrollTo 1045.58 +154, scrollend 1046.00 +14]
+   1045.58 1046 [scrollend 1045.58 +163, scrollTo 1045.58 +163, scrollend 1046.00 +14]
+   1045.58 1046 [scrollend 1045.58 +137, scrollTo 1045.58 +137, scrollend 1046.00 +19]
+   1045.58 1046 [scrollend 1045.58 +200, scrollTo 1045.58 +201, scrollend 1046.00 +16]
+   1045.58 1046 [scrollend 1045.58 +146, scrollTo 1045.58 +146, scrollend 1046.00 +17]
+   1045.58 1046 [scrollend 1045.58 +167, scrollTo 1045.58 +167, scrollend 1046.00 +21]
+   1045.58 1046 [scrollend 1045.58 +179, scrollTo 1045.58 +181, scrollend 1046.00 +46]
+   1045.58 1046 [scrollend 1045.58 +155, scrollTo 1045.58 +155, scrollend 1046.00 +10]
+   1045.58 1046 [scrollend 1045.58 +168, scrollTo 1045.58 +168, scrollend 1046.00 +8]
+   1045.58 1046 [scrollend 1045.58 +222, scrollTo 1045.58 +222, scrollend 1046.00 +19]
+   1045.58 1046 [scrollend 1045.58 +142, scrollTo 1045.58 +142, scrollend 1046.00 +12]
+   1045.58 1046 [scrollend 1045.58 +192, scrollTo 1045.58 +193, scrollend 1046.00 +0]
+   1045.58 1046 [scrollend 1045.58 +150, scrollTo 1045.58 +150, scrollend 1046.00 +17]
+   1045.58 1046 [scrollend 1045.58 +151, scrollTo 1045.58 +151, scrollend 1046.00 +16]
+   1045.58 1046 [scrollend 1045.58 +175, scrollTo 1045.58 +176, scrollend 1046.00 +18]
+   1045.58 1046 [scrollend 1045.58 +121, scrollTo 1045.58 +121, scrollend 1046.00 +7]

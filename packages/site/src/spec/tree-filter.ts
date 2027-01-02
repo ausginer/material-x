@@ -42,10 +42,18 @@ export function setUpTreeFilter(document: Document): void {
     details,
     count: details.querySelector<HTMLElement>('.tree-count')!,
     open: details.open,
-    items: [...details.querySelectorAll<HTMLElement>('li')].map((item) => ({
-      item,
-      title: item.textContent.trim().toLocaleLowerCase('en'),
-    })),
+    // A page's own item, whose first link is the page's: the sections under it
+    // are items too.
+    items: Array.from(
+      details.querySelectorAll<HTMLElement>(':scope > ul > li'),
+      (item) => ({
+        item,
+        title: item
+          .querySelector('a')!
+          .textContent.trim()
+          .toLocaleLowerCase('en'),
+      }),
+    ),
   }));
   // A reader may have typed in the prerendered field before this script ran,
   // which fires no `input` (#778).

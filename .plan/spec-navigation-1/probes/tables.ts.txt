@@ -1,0 +1,35 @@
+/** The copy's token tables and lists of deprecated tokens, by the set's name above each, and each page's tabs. Run: node tables.ts <repository root> */
+import { readFileSync } from 'node:fs';
+const root=process.argv[2]!;
+const m=JSON.parse(readFileSync(root+'/m3-spec/manifest.json','utf8'));
+m.pages=m.pages.filter((p:any)=>p.sha256);let tables=0,noHead=0,dep=0,depNames=0; const odd:string[]=[]; const longest:any[]=[]; let one=0; let equal=0,longer=0,shorter=0;
+let depOutside=0, tokOutside=0, depNoTable=0;
+for(const p of m.pages){
+ const lines=readFileSync(root+'/m3-spec/pages/'+p.address+'.md','utf8').split('\n');
+ let set:string|null=null, toks:string[]=[], headKind='';
+ const flush=(d:string[]|null)=>{};
+ for(let i=0;i<lines.length;i++){const l=lines[i]!;
+  const h=/^\*\*(.*)\*\* \(`(md\.[^`]+)`\)/.exec(l); if(h){set=h[2]!;}
+  if(/^\| .*\|$/.test(l) && /^\| ---/.test(lines[i+1]??'')){
+   const t:string[]=[];let j=i+2;for(;j<lines.length&&lines[j]!.startsWith('|');j++){const c=/^\| `(md\.[^`]+)`/.exec(lines[j]!);if(c)t.push(c[1]!);}
+   if(t.length){tables++; toks=t;
+    let k=i-1;while(k>=0&&lines[k]!.trim()==='')k--; const hh=/\(`(md\.[^`]+)`\)/.exec(lines[k]!);
+    if(!hh){noHead++;odd.push(p.address+':'+(i+1)+' before: '+lines[k]!.slice(0,90)+' | '+l.slice(0,60)+' first '+t[0]+' n='+t.length);set=null}
+    else{set=hh[1]!; const out=t.filter(x=>!x.startsWith(set+'.')); tokOutside+=out.length; if(out.length)odd.push('OUT '+p.address+':'+(i+1)+' set '+set+' '+out.slice(0,3)+' '+out.length+'/'+t.length);}
+    const parts=t.map(x=>x.split('.')); let n=0; while(parts.every(q=>q.length>n+1&&q[n]===parts[0]![n]))n++; const lcp=parts[0]!.slice(0,n).join('.');
+    if(t.length===1)one++; else if(set){ if(lcp===set)equal++; else if(lcp.startsWith(set))longer++,longest.push([p.address,set,lcp,t.length]); else shorter++;}
+   }
+   i=j-1; continue;}
+  if(l.startsWith('Left out of this table, deprecated:')){dep++;const names=[...l.matchAll(/`([^`]+)`/g)].map(x=>x[1]!);depNames+=names.length;
+   let k=i-1;while(lines[k]!.trim()==='')k--; const prev=lines[k]!; if(!prev.startsWith('|'))depNoTable++,odd.push('DEPNOTABLE '+p.address+':'+(i+1)+' '+prev.slice(0,120)+' names '+names.length+' '+names[0]);
+   const out=names.filter(x=>!(set&&x.startsWith(set+'.')));depOutside+=out.length; if(out.length)odd.push('DEPOUT '+p.address+':'+(i+1)+' set '+set+' '+out[0]);
+   const rest=l.replace(/`[^`]+`/g,'T'); if(!/^Left out of this table, deprecated: T(, T)*\.$/.test(rest))odd.push('DEPFORM '+rest);}
+ }}
+console.log({tables,noHead,dep,depNames,one,equal,longer,shorter,tokOutside,depOutside,depNoTable});console.log(odd.join('\n'));console.log(longest.map(x=>x.join(' ')).join('\n'));
+// tabs
+const c:any={};const pages=[];
+for(const p of m.pages){const md=readFileSync(root+'/m3-spec/pages/'+p.address+'.md','utf8');const h2=[...md.matchAll(/^## (.*)$/gm)].map(x=>x[1]!);const names=p.tabs.map((t:any)=>t.name);
+ const k=names.length;c[k]=(c[k]??0)+1;const match=h2.filter(h=>names.includes(h));
+ const dups=match.length!==new Set(match).size; const missing=names.filter((n:string)=>!h2.includes(n));
+ pages.push([p.address,k,'h2='+h2.length,'match='+match.length,dups?'DUP':'',missing.join('/')].join(' '));}
+console.log(c);console.log(pages.filter(x=>!/ [2-9] h2.* match=(\d) *$/.test(x)||/DUP/.test(x)).join('\n'));

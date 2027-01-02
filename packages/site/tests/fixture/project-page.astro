@@ -5,12 +5,16 @@
  * project's colors, and a part of each project with that project's (`repo:RD-277`
  * property 2). The rows of the projects' colors read it, and the `projects`
  * recipe serves it.
+ *
+ * It writes each part's outline into the part, and has none of the shape
+ * library's rules, so the picker's swatches have a shape here only when the
+ * picker brings it (#1279).
  */
 import type { GetStaticPaths } from 'astro';
-import '@ydinjs/material-x/shape/circle.css';
-import '@ydinjs/material-x/shape/cookie-4-sided.css';
-import '@ydinjs/material-x/shape/cookie-9-sided.css';
-import '@ydinjs/material-x/shape/square.css';
+import circleCSS from '@ydinjs/material-x/shape/circle.css?inline';
+import cookie4CSS from '@ydinjs/material-x/shape/cookie-4-sided.css?inline';
+import cookie9CSS from '@ydinjs/material-x/shape/cookie-9-sided.css?inline';
+import squareCSS from '@ydinjs/material-x/shape/square.css?inline';
 import Page from '../../src/layouts/Page.astro';
 import { PROJECTS, type Project } from '../../src/projects/projects.ts';
 import { url } from '../../src/site.ts';
@@ -24,6 +28,19 @@ export const getStaticPaths: GetStaticPaths = () =>
 type Props = { project: Project };
 
 const { project } = Astro.props;
+/** Each shape's rule in material-x's shape library, by the shape's name. */
+const shapes: Readonly<Record<string, string>> = {
+  circle: circleCSS,
+  'cookie-4-sided': cookie4CSS,
+  'cookie-9-sided': cookie9CSS,
+  square: squareCSS,
+};
+
+/** The `polygon()` of a shape. */
+function outlineOf(shape: string): string {
+  return /polygon\([^)]*\)/u.exec(shapes[shape]!)![0];
+}
+
 /* The switch writes this `tabindex` itself, and the snapshot refuses a page
  * whose script adds an attribute. */
 ---
@@ -44,7 +61,7 @@ const { project } = Astro.props;
       <section class="part" data-project={id} aria-label={name}>
         <span
           class="part-shape"
-          style={`clip-path: var(--md-shape-${shape})`}
+          style={`clip-path: ${outlineOf(shape)}`}
         ></span>
         <h2>{name}</h2>
         <mx-button>Filled</mx-button>

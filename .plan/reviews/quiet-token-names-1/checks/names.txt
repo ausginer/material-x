@@ -1,0 +1,39 @@
+probes/names.ts.txt on the build of 88ff3abef, and on a build with the three source files of 10490b1bb.
+"bad" counts the names whose color isn't outline or is that of the rest, or that a selection, the copy button
+or the browser's search (window.find) doesn't give whole. "colors" is quiet part | rest | surface.
+
+== probe chromium
+chromium light {"pages":33,"names":1380,"hidden":0,"outside":0,"bad":0,"first":[],"colors":["rgb(117, 121, 108) | rgb(26, 28, 22) | rgb(249, 250, 239)"],"contrast":["4.24","4.24"]}
+chromium dark {"pages":33,"names":1380,"hidden":0,"outside":0,"bad":0,"first":[],"colors":["rgb(143, 146, 133) | rgb(226, 227, 216) | rgb(18, 20, 14)"],"contrast":["5.85","5.85"]}
+chromium 360 pages whose token cells differ in size from the base: 0 of 33
+chromium 700 pages whose token cells differ in size from the base: 0 of 33
+chromium 1280 pages whose token cells differ in size from the base: 0 of 33
+chromium base double, double, triple click ["container","elevation","md.comp.button.filled.hovered.container.elevation"] "- row \"md.comp.button.filled.hovered.container.elevation Copy md.comp.button.filled.hovered.container.elevation deprecated, md.sys.elevation.level1 1\":\n  - cell \"md.comp.button.filled.hovered.container.elevation Copy md.comp.button.filled.hovered.container.elevation\":\n    - code:\n      - text: md.comp.button.filled.hovered.container.elevation\n      - button \"Copy md.comp.button.filled.hovered.container.elevation\": content_copy\n  - cell \"deprecated, md.sys.elevation.level1\":\n    - code: deprecated, md.sys.elevation.level1\n  - cell \"1\":\n    - code: \"1\""
+chromium head double, double, triple click ["container","elevation","md.comp.button.filled.hovered.container.elevation"] "- row \"md.comp.button.filled.hovered.container.elevation Copy md.comp.button.filled.hovered.container.elevation deprecated, md.sys.elevation.level1 1\":\n  - cell \"md.comp.button.filled.hovered.container.elevation Copy md.comp.button.filled.hovered.container.elevation\":\n    - code:\n      - text: md.comp.button.filled.hovered.container.elevation\n      - button \"Copy md.comp.button.filled.hovered.container.elevation\": content_copy\n  - cell \"deprecated, md.sys.elevation.level1\":\n    - code: deprecated, md.sys.elevation.level1\n  - cell \"1\":\n    - code: \"1\""
+== probe firefox
+firefox light {"pages":33,"names":1380,"hidden":0,"outside":0,"bad":0,"first":[],"colors":["rgb(117, 121, 108) | rgb(26, 28, 22) | rgb(249, 250, 239)"],"contrast":["4.24","4.24"]}
+firefox dark {"pages":33,"names":1380,"hidden":0,"outside":0,"bad":0,"first":[],"colors":["rgb(143, 146, 133) | rgb(226, 227, 216) | rgb(18, 20, 14)"],"contrast":["5.85","5.85"]}
+firefox 360 pages whose token cells differ in size from the base: 0 of 33
+firefox 700 pages whose token cells differ in size from the base: 0 of 33
+firefox 1280 pages whose token cells differ in size from the base: 0 of 33
+firefox base double, double, triple click ["container","elevation","md.comp.button.filled.hovered.container.elevation"] "- row \"md.comp.button.filled.hovered.container.elevation Copy md.comp.button.filled.hovered.container.elevation deprecated, md.sys.elevation.level1 1\":\n  - cell \"md.comp.button.filled.hovered.container.elevation Copy md.comp.button.filled.hovered.container.elevation\":\n    - code:\n      - text: md.comp.button.filled.hovered.container.elevation\n      - button \"Copy md.comp.button.filled.hovered.container.elevation\": content_copy\n  - cell \"deprecated, md.sys.elevation.level1\":\n    - code: deprecated, md.sys.elevation.level1\n  - cell \"1\":\n    - code: \"1\""
+firefox head double, double, triple click ["container","elevation","md.comp.button.filled.hovered.container.elevation"] "- row \"md.comp.button.filled.hovered.container.elevation Copy md.comp.button.filled.hovered.container.elevation deprecated, md.sys.elevation.level1 1\":\n  - cell \"md.comp.button.filled.hovered.container.elevation Copy md.comp.button.filled.hovered.container.elevation\":\n    - code:\n      - text: md.comp.button.filled.hovered.container.elevation\n      - button \"Copy md.comp.button.filled.hovered.container.elevation\": content_copy\n  - cell \"deprecated, md.sys.elevation.level1\":\n    - code: deprecated, md.sys.elevation.level1\n  - cell \"1\":\n    - code: \"1\""
+== probe webkit
+webkit light {"pages":33,"names":1380,"hidden":0,"outside":0,"bad":0,"first":[],"colors":["rgb(117, 121, 108) | rgb(26, 28, 22) | rgb(249, 250, 239)"],"contrast":["4.24","4.24"]}
+webkit dark {"pages":33,"names":1380,"hidden":0,"outside":0,"bad":0,"first":[],"colors":["rgb(143, 146, 133) | rgb(226, 227, 216) | rgb(18, 20, 14)"],"contrast":["5.85","5.85"]}
+webkit 360 pages whose token cells differ in size from the base: 0 of 33
+webkit 700 pages whose token cells differ in size from the base: 0 of 33
+webkit 1280 pages whose token cells differ in size from the base: 0 of 33
+webkit base double, double, triple click ["md.comp.button.filled.hovered.container.elevation","\t","md.comp.button.filled.hovered.container.elevation"] "- row \"md.comp.button.filled.hovered.container.elevation Copy md.comp.button.filled.hovered.container.elevation deprecated, md.sys.elevation.level1 1\":\n  - cell \"md.comp.button.filled.hovered.container.elevation Copy md.comp.button.filled.hovered.container.elevation\":\n    - code:\n      - text: md.comp.button.filled.hovered.container.elevation\n      - button \"Copy md.comp.button.filled.hovered.container.elevation\": content_copy\n  - cell \"deprecated, md.sys.elevation.level1\":\n    - code: deprecated, md.sys.elevation.level1\n  - cell \"1\":\n    - code: \"1\""
+webkit head double, double, triple click ["md.comp.button.filled.hovered.container.elevation","\t","md.comp.button.filled.hovered.container.elevation"] "- row \"md.comp.button.filled.hovered.container.elevation Copy md.comp.button.filled.hovered.container.elevation deprecated, md.sys.elevation.level1 1\":\n  - cell \"md.comp.button.filled.hovered.container.elevation Copy md.comp.button.filled.hovered.container.elevation\":\n    - code:\n      - text: md.comp.button.filled.hovered.container.elevation\n      - button \"Copy md.comp.button.filled.hovered.container.elevation\": content_copy\n  - cell \"deprecated, md.sys.elevation.level1\":\n    - code: deprecated, md.sys.elevation.level1\n  - cell \"1\":\n    - code: \"1\""
+
+The two builds, file by file (pagefind's index aside), with the quiet spans taken out of the component pages:
+{
+ "files": 364,
+ "same": 331,
+ "pagesEqualWithoutSpan": 33,
+ "spans": 1380,
+ "only": [],
+ "different": 0,
+ "diff": []
+}

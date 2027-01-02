@@ -1,0 +1,15 @@
+The picker's rows and the review's probes over the form of ../probes/repair-7/form.patch.txt, on d0b64e3ec's source, 2026-12-28. The form was then taken out again.
+
+# 1. tests/date-picker/modal-*, the seven behavior and spec files, no row changed
+chromium: 310 passed
+firefox: 282 passed, 28 skipped
+webkit: 278 passed, 32 skipped
+
+# 2. The review's probes, ../../reviews/date-pickers-1/probes/, as they are
+place-4 (56 cases, 2 tries each): 0 bad in chromium, firefox and webkit. Without the form it has bad cases in each (the review's checks/place-4.txt, parts 1 and 2)
+more-4 (12 cases in chromium, 10 in firefox and in webkit): 0 bad. In chromium, after the first of two fingers has left, September is in its place; and after content-visibility: hidden during next too
+turn-2 (56 cases in chromium, 24 in firefox and in webkit): 0 bad
+size-2, in chromium alone (109 readings, which the probe gives as failures by design): read by eye, no month off its place in the readings at widths of 300.75, 320, 320.4 and 341.5px, at three widths of a zoomed page and in the turns
+ends-3-wide, in chromium alone (220 cases, 4 tries each): 1 try of 880 is outside what the probe allows:
+  "fling 0.35, wheel down after 1 | rtl": December 2025, 0px off its place, named by the header. It is the user's own fast swipe, which went on over three more months
+The visual rows didn't run.

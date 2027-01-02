@@ -1,0 +1,20 @@
+
+import { expect, it } from 'vitest';
+import { commands, server } from 'vitest/browser';
+import '../../src/bottom-sheet/bottom-sheet.ts';
+import { nextFrame } from '../browser.ts';
+import { openPicker, hasBox } from './modal-date-picker.fixtures.ts';
+const out=(n:string,v:unknown)=>{ expect.soft(0,'PROBE '+n+' '+JSON.stringify(v)).toBe(1); };
+const place=()=>{const d=document.createElement('div');document.body.append(d);d.getBoundingClientRect();return d as any;};
+it('move',async()=>{
+ if(!('moveBefore' in Element.prototype)){out('no moveBefore',null);return;}
+ const pop=()=>{const p=document.createElement('div');p.popover='manual';p.textContent='x';return p;};
+ const a=pop();document.body.append(a);a.showPopover();place().moveBefore(a,null);out('popover itself',a.matches(':popover-open'));
+ const w=document.createElement('div');const b=pop();w.append(b);document.body.append(w);b.showPopover();place().moveBefore(w,null);out('popover in a wrapper',b.matches(':popover-open'));
+ const h=document.createElement('div');const s=h.attachShadow({mode:'open'});const c=pop();s.append(c);document.body.append(h);c.showPopover();place().moveBefore(h,null);out('popover in a shadow root',c.matches(':popover-open'));
+ const h2=document.createElement('div');const s2=h2.attachShadow({mode:'open'});const c2=pop();const d2=document.createElement('dialog');c2.append(d2);s2.append(c2);document.body.append(h2);c2.showPopover();d2.showModal();place().moveBefore(h2,null);out('modal dialog in a popover in a shadow root',[c2.matches(':popover-open'),d2.open,d2.matches(':modal')]);d2.close();
+ class X extends HTMLElement{connectedCallback(){log.push('c')}disconnectedCallback(){log.push('d:'+this.shadowRoot!.querySelector('div')!.matches(':popover-open'))}} const log:string[]=[];customElements.define('x-move',X);
+ const x=document.createElement('x-move');const sx=x.attachShadow({mode:'open'});const cx=pop();sx.append(cx);document.body.append(x);cx.showPopover();place().moveBefore(x,null);out('custom element, no connectedMoveCallback',[log,cx.matches(':popover-open')]);
+ const p=await openPicker({attributes:{value:'2025-08-17'}});place().moveBefore(p.host,null);await nextFrame();await nextFrame();out('picker',[p.host.open,p.layer.matches(':popover-open'),p.dialog.matches(':modal'),hasBox(p),p.events]);
+ const sheet=document.createElement('mx-bottom-sheet') as any;sheet.textContent='s';document.body.append(sheet);sheet.showModal();await nextFrame();place().moveBefore(sheet,null);await nextFrame();await nextFrame();out('bottom sheet',[sheet.open]);
+});

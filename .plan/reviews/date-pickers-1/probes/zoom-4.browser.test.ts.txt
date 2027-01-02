@@ -1,0 +1,7 @@
+import { it } from 'vitest';
+import { page, server } from 'vitest/browser';
+import { createPicker, open, part, shownMonth, dayOf, shownDays } from './modal-date-picker.fixtures.ts';
+for(const zoom of ['1','1.25','0.8']) for(const dir of ['ltr','rtl']) it('zoom '+zoom+' '+dir,async({task})=>{const m=document.createElement('main');m.dir=dir;m.style.zoom=zoom;document.body.append(m);const p=await createPicker({attributes:{value:'2025-08-17'},parent:m,window:[520,980]});await open(p);await new Promise(r=>{setTimeout(r,800)});
+const s=part(p,'.months');const b=s.getBoundingClientRect(),c=shownMonth(p).getBoundingClientRect();const out=shownDays(p).filter(d=>{const r=d.getBoundingClientRect();return r.left<b.left-1||r.right>b.right+1;}).map(d=>d.textContent);
+let image='';try{image=await page.screenshot({save:false} as any) as any;}catch(e){image='ERR '+String((e as Error).message).slice(0,200);}
+(task.meta as any).probe={bad:0,ends:[{calendar:[b.left,b.right],month:[c.left,c.right],daysOutside:out.join(' ')}],image};p.host.remove();p.opener.remove();m.remove();});
