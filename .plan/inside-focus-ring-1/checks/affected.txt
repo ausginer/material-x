@@ -1,0 +1,11 @@
+The affected files on fa3d43701, one engine after another, 2027-01-02: behavior and spec rows of tests/dialog/, tests/search/, tests/side-sheet/,
+tests/date-picker/, tests/bottom-sheet/, tests/dialog-focus-ring, tests/axe.browser, tests/first-paint, tests/reduced-motion, tests/forwarded-slots,
+tests/core/utils/useDialogLayer and tests/core/hidden, with --hookTimeout=180000. The machine had a load of 33 to 42.
+
+chromium files=33 passed=2386 failed=0 skipped=7 exit=0
+firefox files=33 passed=2134 failed=0 skipped=259 exit=0
+webkit files=33 passed=2072 failed=1 skipped=320 exit=1
+  - bottom-sheet/bottom-sheet-drag.browser.test.ts: should keep the height that the drag drew, and end the drag, on close()
+
+tests/bottom-sheet/bottom-sheet-drag.browser.test.ts alone, on the same commit:
+webkit 51 passed, 2 skipped
