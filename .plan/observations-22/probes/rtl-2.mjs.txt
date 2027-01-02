@@ -1,0 +1,6 @@
+// For #1420. Run it with node and the number of groups of eight bars, which was 6.
+import {serve,open,table} from './h.mjs'; const s=await serve(); const {b,p}=await open(process.argv[3]??'chromium',s.url);
+for(const [n,o] of Object.entries({'tabs raf rtl':{reveal:'raf'},'scroll alone raf rtl':{mode:'scroll',reveal:'raf'},'box raf rtl':{kind:'box',mode:'scroll',reveal:'raf'},'tabs raf ltr':{dir:'ltr',reveal:'raf'}})){ const r=await p.evaluate(x=>batch(x),{...o,trace:1}); for(const q of r.slice(0,2)) console.log(n,'at',q.at,'end',q.end,q.trace.join(' ')); }
+const C={'tabs raf rtl':{reveal:'raf'},'tabs raf ltr':{dir:'ltr',reveal:'raf'},'scroll alone raf rtl':{mode:'scroll',reveal:'raf'},'scroll alone raf ltr':{dir:'ltr',mode:'scroll',reveal:'raf'},'box raf rtl':{kind:'box',mode:'scroll',reveal:'raf'},'box raf ltr':{kind:'box',dir:'ltr',mode:'scroll',reveal:'raf'},'tabs raf noMove':{reveal:'raf',nomove:1},'tabs raf noIndicator':{reveal:'raf',css:'.indicator{display:none!important}'},'tabs raf noAnchor':{reveal:'raf',barcss:'overflow-anchor:none'}};
+for(const f of [2,3]) for(const ph of [-1,0,4,8,12]) C['main frames '+f+' +'+ph+'ms']={frames:f,phase:ph};
+console.log(await table(p,C,+process.argv[2])); await b.close(); await s.close(); process.exit(0);

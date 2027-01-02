@@ -1,0 +1,42 @@
+// For #1420. Save it as h.mjs beside the other rtl- probes, and set W to a worktree at cd32dbf15 with its builds (`just _test-builds`). Runs 1 to 3 ran with it before the later runs added to it.
+const W='<the worktree>'; const {createServer}=await import(W+'/node_modules/vite/dist/node/index.js');
+const pw=(await import(W+'/node_modules/playwright/index.js')).default;
+export async function serve(){ const server=await createServer({root:W+'/packages/material-x',configFile:W+'/packages/material-x/vite.config.ts',cacheDir:'/tmp/rtl-vite-cache',logLevel:'error',server:{port:0,host:'127.0.0.1',hmr:false,watch:null,fs:{strict:false}},
+ plugins:[{name:'v',enforce:'pre',transform(code,id){ const rep=(a,b)=>{ if(code.split(a).length!==2) throw new Error('no '+a); code=code.replace(a,()=>b); };
+  if(id.includes('useBarScroll.ts')){ rep('bar.scrollTo({ left: bar.scrollLeft + shift, behavior });','(behavior ? 0 : globalThis.REVEAL) ? globalThis.REVEAL(bar, bar.scrollLeft + shift) : bar.scrollTo({ left: bar.scrollLeft + shift, behavior });'); return code; }
+  if(id.includes('TabCore.ts')){ rep('moveIndicatorFrom(from) {','moveIndicatorFrom(from) { if (globalThis.NOMOVE) return;'); return code; } }},
+ {name:'page',configureServer(s){ s.middlewares.use((q,r,n)=>{ if(!q.url.startsWith('/zz-page')) return n(); r.setHeader('content-type','text/html'); r.end(PAGE);}); }}]});
+ await server.listen(); return {url:'http://127.0.0.1:'+server.httpServer.address().port+'/zz-page',close:()=>server.close()}; }
+const PAGE=`<!doctype html><body style="margin:0"><style>::part(bar){scroll-behavior:smooth}</style><div id=root></div><script type=module>
+import '/src/tabs/tabs.ts'; import '/src/tabs/tab.ts'; import '/src/tabs/link-tabs.ts'; import '/src/tabs/link-tab.ts';
+window.frame=()=>new Promise(r=>requestAnimationFrame(r)); window.wait=ms=>new Promise(r=>setTimeout(r,ms));
+window.make=async({kind='tabs',n=20,dir='rtl',css='',barcss=''}={})=>{ if(kind==='box'){ const bar=document.createElement('div'); bar.style.cssText='width:400px;overflow-x:auto;scroll-behavior:smooth;scrollbar-width:none;direction:'+dir; bar.innerHTML='<div style="width:1420px;height:48px;background:linear-gradient(90deg,red,blue)"></div>'; document.getElementById('root').append(bar); for(let i=0;i<8;i++) await frame(); return {t:bar,items:[],bar}; } const t=document.createElement('mx-'+kind); t.setAttribute('layout','scrollable'); t.setAttribute('aria-label','x'); t.dir=dir; t.style.width='400px';
+ const items=[]; for(let i=0;i<n;i++){const c=document.createElement(kind==='tabs'?'mx-tab':'mx-link-tab'); c.textContent='Tab '+i; if(kind!=='tabs') c.setAttribute('href','#'+i); if(i===0) c.setAttribute('selected',''); t.append(c); items.push(c);}
+ document.getElementById('root').append(t); const bar=t.shadowRoot.querySelector('.bar'); bar.style.cssText=barcss;
+ if(css) for(const c of items){const s=new CSSStyleSheet(); s.replaceSync(css); c.shadowRoot.adoptedStyleSheets=[...c.shadowRoot.adoptedStyleSheets,s];}
+ for(let i=0;i<8;i++) await frame(); window.ease=getComputedStyle(items[0].shadowRoot.querySelector('.indicator')); window.EASE=ease.transitionTimingFunction+' '+ease.transitionDuration; return {t,items,bar}; };
+window.sel=(items,k)=>items.forEach((c,i)=>c.toggleAttribute('selected',i===k));
+window.rest=async(bar)=>{let p=bar.scrollLeft; for(let s=0;s<20;s++){await frame(); if(bar.scrollLeft!==p){p=bar.scrollLeft;s=0;}}};
+window.until=async bar=>{const t=performance.now(); await wait(20); while(bar.scrollLeft===0&&performance.now()-t<1000) await wait(1);};
+window.scroll=(bar,left,behavior)=>bar.scrollTo({left,behavior});
+window.REVEALS={ main:null,
+ ends:(b,to)=>{const at=b.scrollLeft; for(const p of [-b.scrollWidth,b.scrollWidth,at]) scroll(b,p,'instant'); scroll(b,to);},
+ raf:(b,to)=>{requestAnimationFrame(()=>scroll(b,to));},
+ raf2:(b,to)=>{requestAnimationFrame(()=>requestAnimationFrame(()=>scroll(b,to)));},
+ stopRaf:(b,to)=>{scroll(b,b.scrollLeft,'instant'); requestAnimationFrame(()=>scroll(b,to));},
+ layoutFirst:(b,to)=>{scroll(b,to); void b.scrollWidth; scroll(b,to);},
+ jump:(b,to)=>scroll(b,to,'instant') };
+window.cut=(bar,item)=>{const v=bar.getBoundingClientRect(),b=item.shadowRoot.querySelector('.host').getBoundingClientRect(); return Math.max(0,v.left-b.left,b.right-v.right);};
+window.pick=async o=>{ const {t,items,bar}=await make(o); await frame(); let last; for(const [k,n] of o.picks){ last=k; sel(items,k); if(window.ENDOLD) items.forEach((c,i)=>{ if(i!==k) c.shadowRoot.querySelector('.indicator').getAnimations().forEach(a=>a.cancel()); }); for(let i=0;i<n;i++) await frame(); await wait(4);} await rest(bar); await frame(); await rest(bar); const c=cut(bar,items[last]); t.remove(); return {at:1,end:c}; };
+window.one=async o=>{ if(o.picks) return pick(o); const {t,items,bar}=await make(o); const trace=[];
+ const go=(k)=>{ if(o.mode==='scroll') { const s=(o.dir==='ltr'?1:-1), to=k?s*(bar.scrollWidth-bar.clientWidth):0; if(window.REVEAL) REVEAL(bar,to); else scroll(bar,to); if(o.also) o.alsoFn(items,k); } else { sel(items,k); if(window.ENDOLD) items.forEach((c,i)=>{ if(i!==k) c.shadowRoot.querySelector('.indicator').getAnimations().forEach(a=>a.cancel()); }); } };
+ if(o.phase!==undefined){ await frame(); go(19); for(let i=0;i<(o.frames??3);i++) await frame(); if(o.phase>=0) await wait(o.phase); } else { go(19); await until(bar); } const at=bar.scrollLeft; go(0); if(o.trace){ const t0=performance.now(); for(let i=0;i<60;i++){await frame(); const ib=i=>items[i]?items[i].shadowRoot.querySelector('.indicator').getBoundingClientRect().left-bar.getBoundingClientRect().left:0; trace.push([Math.round(bar.scrollLeft),bar.scrollWidth,Math.round(ib(19)),Math.round(ib(0))].join('/'));} }
+ await rest(bar); await frame(); await rest(bar); const end=bar.scrollLeft; t.remove(); return {at,end,trace}; };
+window.batch=async o=>{ window.REVEAL=REVEALS[o.reveal??'main']; window.NOMOVE=!!o.nomove; window.ENDOLD=!!o.endold;
+ const ALSO={color:(it,k)=>it.forEach((c,i)=>c.shadowRoot.querySelector('.label').style.color=i===k?'red':''),
+  motion:(it,k)=>{const ind=c=>c.shadowRoot.querySelector('.indicator'); const from=ind(it[k?0:19]).getBoundingClientRect(),e=ind(it[k]),to=e.getBoundingClientRect(); it.forEach((c,i)=>ind(c).style.visibility=i===k?'visible':'hidden'); e.animate([{transform:'translateX('+(from.left-to.left)+'px)'},{transform:'none'}],{duration:500});},
+  vis:(it,k)=>it.forEach((c,i)=>c.shadowRoot.querySelector('.indicator').style.visibility=i===k?'visible':'hidden')};
+ o.alsoFn=ALSO[o.also]; return Promise.all(Array.from({length:8},()=>one(o))); };
+window.ready=true;</script>`;
+export async function open(engine,url){ const b=await pw[engine].launch(); const p=await b.newPage({viewport:{width:1000,height:700}}); p.on('pageerror',e=>console.log('PAGEERROR',e.message)); await p.goto(url); await p.waitForFunction(()=>window.ready,null,{timeout:120000}); return {b,p}; }
+export async function table(p,cases,groups){ const tot={}; for(let g=0;g<groups;g++) for(const [name,o] of Object.entries(cases)){ const s=tot[name]??={bars:0,moved:0,near:0,bad:0,worst:0}; for(const r of await p.evaluate(x=>batch(x),o)){ s.bars++; if(r.at!==0) s.moved++; if(Math.abs(r.at)<=30&&r.at!==0) s.near++; if(Math.abs(r.end)>1){s.bad++; s.worst=Math.max(s.worst,Math.abs(r.end));} } } return Object.entries(tot).map(([k,s])=>k.padEnd(26)+s.bad+'/'+s.bars+' (within 30px '+s.near+') worst '+Math.round(s.worst)).join('\n'); }

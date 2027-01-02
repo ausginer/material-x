@@ -1,0 +1,6 @@
+// For #1420. Run it with node and the number of groups of eight bars, which was 5.
+import {serve,open,table} from './h.mjs'; const s=await serve(); const {b,p}=await open('chromium',s.url);
+const C={}; const P={'19 alone':[[19,3]],'19 then 1':[[19,3],[1,0]],'19 then 2':[[19,3],[2,0]],'19 then 10':[[19,3],[10,0]],'19 after 4 then 0':[[19,4],[0,0]],'18 then 0':[[18,3],[0,0]],'17 then 0':[[17,3],[0,0]],'10 then 0':[[10,3],[0,0]],'10 then 19':[[10,3],[19,0]],'19 rest 0 then 19':[[19,60],[0,3],[19,0]],'19 rest then 0':[[19,60],[0,0]],'19 then 10 then 0':[[19,3],[10,3],[0,0]]};
+for(const [n,picks] of Object.entries(P)) for(const dir of ['rtl','ltr']) for(const endold of [0,1]) { if(dir==='ltr'&&endold) continue; C[dir+' '+n+(endold?' ENDED':'')]={picks,dir,endold}; }
+for(const kind of ['tabs','link-tabs']) for(const endold of [0,1]) C[kind+' timer'+(endold?' ENDED':'')]={kind,endold};
+console.log(await table(p,C,+process.argv[2])); await b.close(); await s.close(); process.exit(0);
