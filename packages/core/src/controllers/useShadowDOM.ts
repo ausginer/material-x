@@ -23,7 +23,7 @@ let pending: PendingFocus | undefined;
  * On a prerendered page, the HTML has already given the host a root, and the
  * new tree replaces that root's content. The control that had the focus there,
  * or in the root of a component inside, has it again in the new tree, on three
- * conditions. Nothing gets the focus when one of the first two isn't met:
+ * conditions:
  *
  * - The new tree has the same elements in the same places, once the
  *   constructors have run.
@@ -31,6 +31,9 @@ let pending: PendingFocus | undefined;
  *   they are when the host's module imports theirs.
  * - The page's script hasn't moved the focus in the meantime. An element that
  *   the script focused keeps the focus.
+ *
+ * Without the first one, nothing gets the focus, or another control at that
+ * place does. Without the second one, nothing gets it.
  *
  * @param host - Host element that should receive a shadow root.
  * @param templates - Templates whose contents should be cloned into the root.

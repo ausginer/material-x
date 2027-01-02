@@ -1,6 +1,6 @@
 # The focus of a control inside a component of a prerendered element
 
-Implements [#1398](https://github.com/ausginer/material-x/issues/1398), revision 1, in `packages/core/src/controllers/useShadowDOM.ts` alone. `@ydinjs/core` has no new export, and no component has code for this.
+Implements [#1398](https://github.com/ausginer/material-x/issues/1398), revision 2, in `packages/core/src/controllers/useShadowDOM.ts` alone. `@ydinjs/core` has no new export, and no component has code for this.
 
 ## The repair
 
@@ -51,7 +51,7 @@ The rows pass in Chromium, Firefox and WebKit, and fail on `main`'s source in ea
 
 - **An outer element defined in an earlier task than the components inside still loses the focus,** as property 4 says. A module of the package can't do that.
 - **When the component's new tree has no element at the control's place, nothing gets the focus.** On `main`, the component itself got `focus()` when it was defined first in its own task. The JSDoc states the condition.
-- **When the new tree has another control at that place, that control gets the focus,** as on `main`. The JSDoc says that nothing gets the focus then, because property 4 dictates that sentence. The question went to the architect on 2027-01-02, with a wording that holds: _"Without the first one, nothing gets the focus, or another control at that place does. Without the second one, nothing gets it."_
+- **When the new tree has another control at that place, that control gets the focus,** as on `main`. The JSDoc says so.
 - **A script that focuses an element and then calls `blur()` in the task of the definitions** leaves the same state as the upgrade does, so the control gets the focus back. Property 3 leaves that case out.
 - The built site, Safari and a screen reader weren't read.
 
