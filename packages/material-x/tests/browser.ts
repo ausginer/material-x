@@ -81,7 +81,10 @@ export async function nextPaint(): Promise<void> {
   await nextFrame();
 }
 
-/** Resolves when the scroll position of `scroller` has been the same for twenty frames. */
+/**
+ * Resolves when the `scrollLeft` of `scroller` has been the same for twenty
+ * frames. It doesn't wait for a vertical scroll.
+ */
 export async function scrollRested(scroller: Element): Promise<void> {
   let position = scroller.scrollLeft;
 
