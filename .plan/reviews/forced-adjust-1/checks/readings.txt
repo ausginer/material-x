@@ -1,0 +1,266 @@
+Read 2027-01-02 by the reviewer, at 9642a2ce5, after `just build` in packages/material-x for sections 2 to 4.
+
+##### 1. tests/forced-colors/forced-colors.spec.browser.test.ts, unmutated and with a declaration removed #####
+The runs with a declaration removed have the rows of #1401 alone.
+
+head whole file | chromium | Tests  257 passed (257)
+head whole file | firefox | Tests  257 passed (257)
+head whole file | webkit | Tests  257 skipped (257)
+list/styles/item/interactive-box declaration 1 removed | chromium | Tests  6 failed | 14 passed | 237 skipped (257)
+    × should draw a colored element inside an assigned one in mx-list-button-item as in one that is built so
+    × should draw a colored element inside an assigned one in mx-list-link-item as in one that is built so
+    × should draw an element with a background of the page in mx-list-button-item as in one that is built so
+    × should draw an element with a background of the page in mx-list-link-item as in one that is built so
+    × should draw an mx-icon in a color of the page in mx-list-button-item as in one that is built so
+    × should draw an mx-icon in a color of the page in mx-list-link-item as in one that is built so
+select/styles/option/main declaration 1 removed | chromium | Tests  3 failed | 17 passed | 237 skipped (257)
+    × should draw a colored element inside an assigned one in an mx-option of an open menu as in one that is built so
+    × should draw an element with a background of the page in an mx-option of an open menu as in one that is built so
+    × should draw an mx-icon in a color of the page in an mx-option of an open menu as in one that is built so
+button/styles/default/main declaration 1 removed | chromium | Tests  6 failed | 14 passed | 237 skipped (257)
+    × should draw a colored element inside an assigned one in mx-switch-button as in one that is built so
+    × should draw a colored element inside an assigned one in mx-switch-icon-button as in one that is built so
+    × should draw an element with a background of the page in mx-switch-button as in one that is built so
+    × should draw an element with a background of the page in mx-switch-icon-button as in one that is built so
+    × should draw an mx-icon in a color of the page in mx-switch-button as in one that is built so
+    × should draw an mx-icon in a color of the page in mx-switch-icon-button as in one that is built so
+chip/styles/filter/main declaration 1 removed | chromium | Tests  3 failed | 17 passed | 237 skipped (257)
+    × should draw a colored element inside an assigned one in mx-filter-chip with an icon as in one that is built so
+    × should draw an element with a background of the page in mx-filter-chip with an icon as in one that is built so
+    × should draw an mx-icon in a color of the page in mx-filter-chip with an icon as in one that is built so
+navigation/styles/item/main declaration 1 removed | chromium | Tests  1 failed | 19 passed | 237 skipped (257)
+    × should draw an mx-icon with a color and a FILL of t… in mx-navigation-item's icon as in one that is built so
+navigation/styles/item/main declaration 2 removed | chromium | Tests  1 failed | 19 passed | 237 skipped (257)
+    × should draw an mx-icon in a color of the page in horizontal mx-navigation-item's label as in one that is built so
+all six removed | firefox | Tests  20 passed | 237 skipped (257)
+all six removed | chromium | Tests  20 failed | 237 skipped (257)
+
+##### 2. .plan/forced-adjust-1/probes/forced-adjust-built.ts.txt, as it is #####
+
+## probe built
+##### chromium 158.0.8127.18
+forced-colors matches: true | supports forced-color-adjust: none: true | supports color-interpolation: auto: true
+rules with the declaration in the built sheets: 6
+columns: the part's two computed values | pixels, becoming against built | the same without the declaration | built with it against built without it
+none, auto             0   571     0  mx-list-button-item
+none, auto             0   628     0  mx-list-link-item
+none, auto             0   450     0  mx-option
+none, auto             0   449     0  mx-switch-button
+none, auto             0     0     0  mx-switch-icon-button
+none, auto             0   450     0  mx-filter-chip with an icon
+none, auto             0   164     0  mx-navigation-item, icon
+none, auto             0    64     0  mx-navigation-item, horizontal label
+## probe built
+##### firefox 159.0
+forced-colors matches: true | supports forced-color-adjust: none: true | supports color-interpolation: auto: true
+rules with the declaration in the built sheets: 6
+columns: the part's two computed values | pixels, becoming against built | the same without the declaration | built with it against built without it
+none, auto             0     0     0  mx-list-button-item
+none, auto             0     0     0  mx-list-link-item
+none, auto             0     0     0  mx-option
+none, auto             0     0     0  mx-switch-button
+none, auto             0     0     0  mx-switch-icon-button
+none, auto             0     0     0  mx-filter-chip with an icon
+none, auto             0     0     0  mx-navigation-item, icon
+none, auto             0     0     0  mx-navigation-item, horizontal label
+## probe built
+##### webkit 27.2
+forced-colors matches: false | supports forced-color-adjust: none: false | supports color-interpolation: auto: true
+rules with the declaration in the built sheets: 6
+columns: the part's two computed values | pixels, becoming against built | the same without the declaration | built with it against built without it
+undefined, auto        0     0     0  mx-list-button-item
+undefined, auto        0     0     0  mx-list-link-item
+undefined, auto      379   379     0  mx-option
+undefined, auto        0     0     0  mx-switch-button
+undefined, auto        0     0     0  mx-switch-icon-button
+undefined, auto        0     0     0  mx-filter-chip with an icon
+undefined, auto        0     0     0  mx-navigation-item, icon
+undefined, auto        0     0     0  mx-navigation-item, horizontal label
+
+##### 3. WebKit again: four runs as it is, and two that wait 1500 ms in place of 250 ms before each picture #####
+
+## built, webkit, run 1
+undefined, auto        0     0     0  mx-list-button-item
+undefined, auto        0     0     0  mx-list-link-item
+undefined, auto      379 18879 19145  mx-option
+undefined, auto        0     0     0  mx-switch-button
+undefined, auto        0     0     0  mx-switch-icon-button
+undefined, auto        0     0     0  mx-filter-chip with an icon
+undefined, auto        0     0     0  mx-navigation-item, icon
+undefined, auto        0     0     0  mx-navigation-item, horizontal label
+## built, webkit, run 2
+undefined, auto        0     0     0  mx-list-button-item
+undefined, auto        0     0     0  mx-list-link-item
+undefined, auto      379 18840 19120  mx-option
+undefined, auto        0     0     0  mx-switch-button
+undefined, auto        0     0     0  mx-switch-icon-button
+undefined, auto        0     0     0  mx-filter-chip with an icon
+undefined, auto        0     0     0  mx-navigation-item, icon
+undefined, auto        0     0     0  mx-navigation-item, horizontal label
+## built, webkit, run 3
+undefined, auto        0     0     0  mx-list-button-item
+undefined, auto        0     0     0  mx-list-link-item
+undefined, auto      379 32416 32692  mx-option
+undefined, auto        0     0     0  mx-switch-button
+undefined, auto        0     0     0  mx-switch-icon-button
+undefined, auto        0     0     0  mx-filter-chip with an icon
+undefined, auto        0     0     0  mx-navigation-item, icon
+undefined, auto        0     0     0  mx-navigation-item, horizontal label
+## built, webkit, run 4
+undefined, auto        0     0     0  mx-list-button-item
+undefined, auto        0     0     0  mx-list-link-item
+undefined, auto        0     0     0  mx-option
+undefined, auto        0     0     0  mx-switch-button
+undefined, auto        0     0     0  mx-switch-icon-button
+undefined, auto        0     0     0  mx-filter-chip with an icon
+undefined, auto        0     0     0  mx-navigation-item, icon
+undefined, auto        0     0     0  mx-navigation-item, horizontal label
+## 1500 ms, webkit, run 1
+undefined, auto        0     0     0  mx-list-button-item
+undefined, auto        0     0     0  mx-list-link-item
+undefined, auto        0     0     0  mx-option
+undefined, auto        0     0     0  mx-switch-button
+undefined, auto        0     0     0  mx-switch-icon-button
+undefined, auto        0     0     0  mx-filter-chip with an icon
+undefined, auto        0     0     0  mx-navigation-item, icon
+undefined, auto        0     0     0  mx-navigation-item, horizontal label
+## 1500 ms, webkit, run 2
+undefined, auto        0     0     0  mx-list-button-item
+undefined, auto        0     0     0  mx-list-link-item
+undefined, auto        0     0     0  mx-option
+undefined, auto        0     0     0  mx-switch-button
+undefined, auto        0     0     0  mx-switch-icon-button
+undefined, auto        0     0     0  mx-filter-chip with an icon
+undefined, auto        0     0     0  mx-navigation-item, icon
+undefined, auto        0     0     0  mx-navigation-item, horizontal label
+
+##### 4. The other direction: an element that stops being selected, against one built unselected #####
+The same probe, with change() from the selected state to the other, and build() without the state.
+In WebKit, the option's numbers are the menu's opening again: it has the wait of 250 ms.
+
+## probe reverse
+##### chromium 158.0.8127.18
+forced-colors matches: true | supports forced-color-adjust: none: true | supports color-interpolation: auto: true
+rules with the declaration in the built sheets: 6
+columns: the part's two computed values | pixels, becoming against built | the same without the declaration | built with it against built without it
+auto, srgb             0   571     0  mx-list-button-item
+auto, srgb             0   628     0  mx-list-link-item
+auto, srgb             0   450     0  mx-option
+auto, srgb             0   449     0  mx-switch-button
+auto, srgb             0     0     0  mx-switch-icon-button
+auto, srgb             0   450     0  mx-filter-chip with an icon
+auto, srgb             0   164     0  mx-navigation-item, icon
+auto, srgb             0    64     0  mx-navigation-item, horizontal label
+## probe reverse
+##### firefox 159.0
+forced-colors matches: true | supports forced-color-adjust: none: true | supports color-interpolation: auto: true
+rules with the declaration in the built sheets: 6
+columns: the part's two computed values | pixels, becoming against built | the same without the declaration | built with it against built without it
+auto, srgb             0     0     0  mx-list-button-item
+auto, srgb             0     0     0  mx-list-link-item
+auto, srgb             0     0     0  mx-option
+auto, srgb             0     0     0  mx-switch-button
+auto, srgb             0     0     0  mx-switch-icon-button
+auto, srgb             0     0     0  mx-filter-chip with an icon
+auto, srgb             0     0     0  mx-navigation-item, icon
+auto, srgb             0     0     0  mx-navigation-item, horizontal label
+## probe reverse
+##### webkit 27.2
+forced-colors matches: false | supports forced-color-adjust: none: false | supports color-interpolation: auto: true
+rules with the declaration in the built sheets: 6
+columns: the part's two computed values | pixels, becoming against built | the same without the declaration | built with it against built without it
+undefined, srgb        0     0     0  mx-list-button-item
+undefined, srgb        0     0     0  mx-list-link-item
+undefined, srgb    32412 32415 17346  mx-option
+undefined, srgb        0     0     0  mx-switch-button
+undefined, srgb        0     0     0  mx-switch-icon-button
+undefined, srgb        0     0     0  mx-filter-chip with an icon
+undefined, srgb        0     0     0  mx-navigation-item, icon
+undefined, srgb        0     0     0  mx-navigation-item, horizontal label
+
+##### 5. What a page author gets by following the texts: ../probes/page-texts.browser.test.ts.txt #####
+The computed color of the page's mx-icon, and the element's fill. The emulated themes give several system colors one value.
+
+## docs probe | chromium
+      Tests  1 passed (1)
+system: {"Canvas":"rgb(255, 255, 255)","CanvasText":"rgb(0, 0, 0)","Highlight":"rgba(5, 0, 73, 0.8)","HighlightText":"rgb(255, 255, 255)","GrayText":"rgb(96, 0, 0)","LinkText":"rgb(0, 0, 159)","ButtonText":"rgb(0, 0, 0)","ButtonFace":"rgb(255, 255, 255)"}
+no system colors | mx-list-button-item | rest: CanvasText/ButtonText on no fill | selected: rgb(255, 153, 0) on Highlight | selected disabled: rgb(255, 153, 0) on GrayText
+no system colors | mx-list-link-item | rest: LinkText on no fill | selected: rgb(255, 153, 0) on Highlight | selected disabled: rgb(255, 153, 0) on GrayText
+no system colors | mx-switch-button | rest: CanvasText/ButtonText on no fill | checked: rgb(255, 153, 0) on Highlight | checked disabled: rgb(255, 153, 0) on GrayText
+no system colors | mx-switch-icon-button | rest: CanvasText/ButtonText on no fill | checked: rgb(255, 153, 0) on Highlight | checked disabled: rgb(255, 153, 0) on GrayText
+no system colors | mx-filter-chip | rest: CanvasText/ButtonText on no fill | selected: rgb(255, 153, 0) on Highlight | selected disabled: rgb(255, 153, 0) on GrayText
+no system colors | mx-navigation-item | rest: LinkText on no fill | selected: rgb(255, 153, 0) on Highlight | selected disabled: rgb(255, 153, 0) on Highlight
+no system colors | mx-option | rest: CanvasText/ButtonText on no fill | selected: rgb(255, 153, 0) on Highlight | selected disabled: rgb(255, 153, 0) on GrayText
+media query alone | mx-list-button-item | rest: Canvas/HighlightText/ButtonFace on no fill | selected: Canvas/HighlightText/ButtonFace on Highlight | selected disabled: Canvas/HighlightText/ButtonFace on GrayText
+media query alone | mx-list-link-item | rest: Canvas/HighlightText/ButtonFace on no fill | selected: Canvas/HighlightText/ButtonFace on Highlight | selected disabled: Canvas/HighlightText/ButtonFace on GrayText
+media query alone | mx-switch-button | rest: Canvas/HighlightText/ButtonFace on no fill | checked: Canvas/HighlightText/ButtonFace on Highlight | checked disabled: Canvas/HighlightText/ButtonFace on GrayText
+media query alone | mx-switch-icon-button | rest: Canvas/HighlightText/ButtonFace on no fill | checked: Canvas/HighlightText/ButtonFace on Highlight | checked disabled: Canvas/HighlightText/ButtonFace on GrayText
+media query alone | mx-filter-chip | rest: Canvas/HighlightText/ButtonFace on no fill | selected: Canvas/HighlightText/ButtonFace on Highlight | selected disabled: Canvas/HighlightText/ButtonFace on GrayText
+media query alone | mx-navigation-item | rest: Canvas/HighlightText/ButtonFace on no fill | selected: Canvas/HighlightText/ButtonFace on Highlight | selected disabled: Canvas/HighlightText/ButtonFace on Highlight
+media query alone | mx-option | rest: Canvas/HighlightText/ButtonFace on no fill | selected: Canvas/HighlightText/ButtonFace on Highlight | selected disabled: Canvas/HighlightText/ButtonFace on GrayText
+by the attribute | mx-list-button-item | rest: CanvasText/ButtonText on no fill | selected: Canvas/HighlightText/ButtonFace on Highlight | selected disabled: Canvas/HighlightText/ButtonFace on GrayText
+by the attribute | mx-list-link-item | rest: LinkText on no fill | selected: Canvas/HighlightText/ButtonFace on Highlight | selected disabled: Canvas/HighlightText/ButtonFace on GrayText
+by the attribute | mx-switch-button | rest: CanvasText/ButtonText on no fill | checked: Canvas/HighlightText/ButtonFace on Highlight | checked disabled: Canvas/HighlightText/ButtonFace on GrayText
+by the attribute | mx-switch-icon-button | rest: CanvasText/ButtonText on no fill | checked: Canvas/HighlightText/ButtonFace on Highlight | checked disabled: Canvas/HighlightText/ButtonFace on GrayText
+by the attribute | mx-filter-chip | rest: CanvasText/ButtonText on no fill | selected: Canvas/HighlightText/ButtonFace on Highlight | selected disabled: Canvas/HighlightText/ButtonFace on GrayText
+by the attribute | mx-navigation-item | rest: LinkText on no fill | selected: Canvas/HighlightText/ButtonFace on Highlight | selected disabled: Canvas/HighlightText/ButtonFace on Highlight
+by the attribute | mx-option | rest: CanvasText/ButtonText on no fill | selected: rgb(255, 153, 0) on Highlight | selected disabled: rgb(255, 153, 0) on GrayText
+by :state() | mx-list-button-item | rest: CanvasText/ButtonText on no fill | selected: Canvas/HighlightText/ButtonFace on Highlight | selected disabled: Canvas/HighlightText/ButtonFace on GrayText
+by :state() | mx-list-link-item | rest: LinkText on no fill | selected: Canvas/HighlightText/ButtonFace on Highlight | selected disabled: Canvas/HighlightText/ButtonFace on GrayText
+by :state() | mx-switch-button | rest: CanvasText/ButtonText on no fill | checked: Canvas/HighlightText/ButtonFace on Highlight | checked disabled: Canvas/HighlightText/ButtonFace on GrayText
+by :state() | mx-switch-icon-button | rest: CanvasText/ButtonText on no fill | checked: Canvas/HighlightText/ButtonFace on Highlight | checked disabled: Canvas/HighlightText/ButtonFace on GrayText
+by :state() | mx-filter-chip | rest: CanvasText/ButtonText on no fill | selected: Canvas/HighlightText/ButtonFace on Highlight | selected disabled: Canvas/HighlightText/ButtonFace on GrayText
+by :state() | mx-navigation-item | rest: LinkText on no fill | selected: Canvas/HighlightText/ButtonFace on Highlight | selected disabled: Canvas/HighlightText/ButtonFace on Highlight
+by :state() | mx-option | rest: CanvasText/ButtonText on no fill | selected: Canvas/HighlightText/ButtonFace on Highlight | selected disabled: Canvas/HighlightText/ButtonFace on GrayText
+## docs probe | firefox
+      Tests  1 passed (1)
+system: {"Canvas":"rgb(255, 255, 255)","CanvasText":"rgb(0, 0, 0)","Highlight":"rgb(51, 153, 255)","HighlightText":"rgb(255, 255, 255)","GrayText":"rgb(109, 109, 109)","LinkText":"rgb(0, 0, 238)","ButtonText":"rgb(0, 0, 0)","ButtonFace":"rgb(233, 233, 237)"}
+no system colors | mx-list-button-item | rest: CanvasText/ButtonText on no fill | selected: rgb(255, 153, 0) on Highlight | selected disabled: rgb(255, 153, 0) on GrayText
+no system colors | mx-list-link-item | rest: LinkText on no fill | selected: rgb(255, 153, 0) on Highlight | selected disabled: rgb(255, 153, 0) on GrayText
+no system colors | mx-switch-button | rest: CanvasText/ButtonText on no fill | checked: rgb(255, 153, 0) on Highlight | checked disabled: rgb(255, 153, 0) on GrayText
+no system colors | mx-switch-icon-button | rest: CanvasText/ButtonText on no fill | checked: rgb(255, 153, 0) on Highlight | checked disabled: rgb(255, 153, 0) on GrayText
+no system colors | mx-filter-chip | rest: CanvasText/ButtonText on no fill | selected: rgb(255, 153, 0) on Highlight | selected disabled: rgb(255, 153, 0) on GrayText
+no system colors | mx-navigation-item | rest: CanvasText/ButtonText on no fill | selected: rgb(255, 153, 0) on Highlight | selected disabled: rgb(255, 153, 0) on Highlight
+no system colors | mx-option | rest: CanvasText/ButtonText on no fill | selected: rgb(255, 153, 0) on Highlight | selected disabled: rgb(255, 153, 0) on GrayText
+media query alone | mx-list-button-item | rest: Canvas/HighlightText on no fill | selected: Canvas/HighlightText on Highlight | selected disabled: Canvas/HighlightText on GrayText
+media query alone | mx-list-link-item | rest: Canvas/HighlightText on no fill | selected: Canvas/HighlightText on Highlight | selected disabled: Canvas/HighlightText on GrayText
+media query alone | mx-switch-button | rest: Canvas/HighlightText on no fill | checked: Canvas/HighlightText on Highlight | checked disabled: Canvas/HighlightText on GrayText
+media query alone | mx-switch-icon-button | rest: Canvas/HighlightText on no fill | checked: Canvas/HighlightText on Highlight | checked disabled: Canvas/HighlightText on GrayText
+media query alone | mx-filter-chip | rest: Canvas/HighlightText on no fill | selected: Canvas/HighlightText on Highlight | selected disabled: Canvas/HighlightText on GrayText
+media query alone | mx-navigation-item | rest: Canvas/HighlightText on no fill | selected: Canvas/HighlightText on Highlight | selected disabled: Canvas/HighlightText on Highlight
+media query alone | mx-option | rest: Canvas/HighlightText on no fill | selected: Canvas/HighlightText on Highlight | selected disabled: Canvas/HighlightText on GrayText
+by the attribute | mx-list-button-item | rest: CanvasText/ButtonText on no fill | selected: Canvas/HighlightText on Highlight | selected disabled: Canvas/HighlightText on GrayText
+by the attribute | mx-list-link-item | rest: LinkText on no fill | selected: Canvas/HighlightText on Highlight | selected disabled: Canvas/HighlightText on GrayText
+by the attribute | mx-switch-button | rest: CanvasText/ButtonText on no fill | checked: Canvas/HighlightText on Highlight | checked disabled: Canvas/HighlightText on GrayText
+by the attribute | mx-switch-icon-button | rest: CanvasText/ButtonText on no fill | checked: Canvas/HighlightText on Highlight | checked disabled: Canvas/HighlightText on GrayText
+by the attribute | mx-filter-chip | rest: CanvasText/ButtonText on no fill | selected: Canvas/HighlightText on Highlight | selected disabled: Canvas/HighlightText on GrayText
+by the attribute | mx-navigation-item | rest: CanvasText/ButtonText on no fill | selected: Canvas/HighlightText on Highlight | selected disabled: Canvas/HighlightText on Highlight
+by the attribute | mx-option | rest: CanvasText/ButtonText on no fill | selected: rgb(255, 153, 0) on Highlight | selected disabled: rgb(255, 153, 0) on GrayText
+by :state() | mx-list-button-item | rest: CanvasText/ButtonText on no fill | selected: Canvas/HighlightText on Highlight | selected disabled: Canvas/HighlightText on GrayText
+by :state() | mx-list-link-item | rest: LinkText on no fill | selected: Canvas/HighlightText on Highlight | selected disabled: Canvas/HighlightText on GrayText
+by :state() | mx-switch-button | rest: CanvasText/ButtonText on no fill | checked: Canvas/HighlightText on Highlight | checked disabled: Canvas/HighlightText on GrayText
+by :state() | mx-switch-icon-button | rest: CanvasText/ButtonText on no fill | checked: Canvas/HighlightText on Highlight | checked disabled: Canvas/HighlightText on GrayText
+by :state() | mx-filter-chip | rest: CanvasText/ButtonText on no fill | selected: Canvas/HighlightText on Highlight | selected disabled: Canvas/HighlightText on GrayText
+by :state() | mx-navigation-item | rest: CanvasText/ButtonText on no fill | selected: Canvas/HighlightText on Highlight | selected disabled: Canvas/HighlightText on Highlight
+by :state() | mx-option | rest: CanvasText/ButtonText on no fill | selected: Canvas/HighlightText on Highlight | selected disabled: Canvas/HighlightText on GrayText
+
+##### 6. Content of a selected list item's avatar, by the text of list.mdx: ../probes/avatar.browser.test.ts.txt #####
+
+chromium
+Tests  1 passed (1)
+Canvas=rgb(255, 255, 255) CanvasText=rgb(0, 0, 0) Highlight=rgba(5, 0, 73, 0.8) HighlightText=rgb(255, 255, 255)
+rest | <mx-icon class="c" aria-hidden="true">M</mx-icon> | content rgb(0, 0, 0) | avatar fill rgb(255, 255, 255)
+selected | <mx-icon class="c" aria-hidden="true">M</mx-icon> | content rgb(255, 255, 255) | avatar fill rgb(255, 255, 255)
+rest | <span class="c">A</span> | content rgb(0, 0, 0) | avatar fill rgb(255, 255, 255)
+selected | <span class="c">A</span> | content rgb(255, 255, 255) | avatar fill rgb(255, 255, 255)
+rest | <span>A</span> | content rgb(0, 0, 0) | avatar fill rgb(255, 255, 255)
+selected | <span>A</span> | content rgb(0, 0, 0) | avatar fill rgb(255, 255, 255)
+firefox
+Tests  1 passed (1)
+Canvas=rgb(255, 255, 255) CanvasText=rgb(0, 0, 0) Highlight=rgb(51, 153, 255) HighlightText=rgb(255, 255, 255)
+rest | <mx-icon class="c" aria-hidden="true">M</mx-icon> | content rgb(0, 0, 0) | avatar fill rgb(255, 255, 255)
+selected | <mx-icon class="c" aria-hidden="true">M</mx-icon> | content rgb(255, 255, 255) | avatar fill rgb(255, 255, 255)
+rest | <span class="c">A</span> | content rgb(0, 0, 0) | avatar fill rgb(255, 255, 255)
+selected | <span class="c">A</span> | content rgb(255, 255, 255) | avatar fill rgb(255, 255, 255)
+rest | <span>A</span> | content rgb(0, 0, 0) | avatar fill rgb(255, 255, 255)
+selected | <span>A</span> | content rgb(0, 0, 0) | avatar fill rgb(255, 255, 255)
