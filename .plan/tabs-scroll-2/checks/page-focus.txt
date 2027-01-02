@@ -1,0 +1,154 @@
+node .plan/tabs-scroll-2/probes/page-focus.ts packages/site/tests/fixture/dist <scratch directory> <engine>, at 116383151, one engine at a time
+
+## chromium 158.0.8127.18
+variant ; container ; focus ; definition of mx-link-tabs ; bar before | after the task | 30 frames later | at the end ; px of the focused tab out of view ; focused
+as on main ; no size container ; none ; 30 frames later ; 60 | 60 | 60 | 60 ; - ; false
+as on main ; no size container ; none ; in the task ; 60 | 0 | 60 | 60 ; - ; false
+as on main ; no size container ; the visitor, on the first tab, before the scroll ; 30 frames later ; 60 | 60 | 60 | 60 ; 60 ; true
+as on main ; no size container ; the visitor, on the first tab, before the scroll ; in the task ; 60 | 0 | 60 | 60 ; 60 ; true
+as on main ; no size container ; the page, on the last tab ; 30 frames later ; 60 | 150 | 150 | 150 ; 0 ; true
+as on main ; no size container ; the page, on the last tab ; in the task ; 60 | 0 | 150 | 150 ; 0 ; true
+as on main ; no size container ; the page, on the first tab ; 30 frames later ; 60 | 60 | 60 | 60 ; 60 ; true
+as on main ; no size container ; the page, on the first tab ; in the task ; 60 | 0 | 60 | 60 ; 60 ; true
+as on main ; size container ; none ; 30 frames later ; 60 | 60 | 60 | 60 ; - ; false
+as on main ; size container ; none ; in the task ; 60 | 0 | 60 | 60 ; - ; false
+as on main ; size container ; the visitor, on the first tab, before the scroll ; 30 frames later ; 60 | 60 | 60 | 60 ; 60 ; true
+as on main ; size container ; the visitor, on the first tab, before the scroll ; in the task ; 60 | 0 | 60 | 60 ; 60 ; true
+as on main ; size container ; the page, on the last tab ; 30 frames later ; 60 | 150 | 150 | 150 ; 0 ; true
+as on main ; size container ; the page, on the last tab ; in the task ; 60 | 0 | 150 | 150 ; 0 ; true
+as on main ; size container ; the page, on the first tab ; 30 frames later ; 60 | 60 | 60 | 60 ; 60 ; true
+as on main ; size container ; the page, on the first tab ; in the task ; 60 | 0 | 60 | 60 ; 60 ; true
+#1410 at c82741907 ; no size container ; none ; 30 frames later ; 60 | 60 | 60 | 60 ; - ; false
+#1410 at c82741907 ; no size container ; none ; in the task ; 60 | 0 | 60 | 60 ; - ; false
+#1410 at c82741907 ; no size container ; the visitor, on the first tab, before the scroll ; 30 frames later ; 60 | 60 | 60 | 60 ; 60 ; true
+#1410 at c82741907 ; no size container ; the visitor, on the first tab, before the scroll ; in the task ; 60 | 0 | 60 | 60 ; 60 ; true
+#1410 at c82741907 ; no size container ; the page, on the last tab ; 30 frames later ; 60 | 60 | 60 | 60 ; 90 ; true
+#1410 at c82741907 ; no size container ; the page, on the last tab ; in the task ; 60 | 0 | 60 | 60 ; 90 ; true
+#1410 at c82741907 ; no size container ; the page, on the first tab ; 30 frames later ; 60 | 60 | 60 | 60 ; 60 ; true
+#1410 at c82741907 ; no size container ; the page, on the first tab ; in the task ; 60 | 0 | 60 | 60 ; 60 ; true
+#1410 at c82741907 ; size container ; none ; 30 frames later ; 60 | 60 | 60 | 60 ; - ; false
+#1410 at c82741907 ; size container ; none ; in the task ; 60 | 0 | 60 | 60 ; - ; false
+#1410 at c82741907 ; size container ; the visitor, on the first tab, before the scroll ; 30 frames later ; 60 | 60 | 60 | 60 ; 60 ; true
+#1410 at c82741907 ; size container ; the visitor, on the first tab, before the scroll ; in the task ; 60 | 0 | 60 | 60 ; 60 ; true
+#1410 at c82741907 ; size container ; the page, on the last tab ; 30 frames later ; 60 | 60 | 60 | 60 ; 90 ; true
+#1410 at c82741907 ; size container ; the page, on the last tab ; in the task ; 60 | 0 | 60 | 60 ; 90 ; true
+#1410 at c82741907 ; size container ; the page, on the first tab ; 30 frames later ; 60 | 60 | 60 | 60 ; 60 ; true
+#1410 at c82741907 ; size container ; the page, on the first tab ; in the task ; 60 | 0 | 60 | 60 ; 60 ; true
+with the check ; no size container ; none ; 30 frames later ; 60 | 60 | 60 | 60 ; - ; false
+with the check ; no size container ; none ; in the task ; 60 | 0 | 60 | 60 ; - ; false
+with the check ; no size container ; the visitor, on the first tab, before the scroll ; 30 frames later ; 60 | 60 | 60 | 60 ; 60 ; true
+with the check ; no size container ; the visitor, on the first tab, before the scroll ; in the task ; 60 | 0 | 60 | 60 ; 60 ; true
+with the check ; no size container ; the page, on the last tab ; 30 frames later ; 60 | 150 | 150 | 150 ; 0 ; true
+with the check ; no size container ; the page, on the last tab ; in the task ; 60 | 0 | 150 | 150 ; 0 ; true
+with the check ; no size container ; the page, on the first tab ; 30 frames later ; 60 | 60 | 60 | 60 ; 60 ; true
+with the check ; no size container ; the page, on the first tab ; in the task ; 60 | 0 | 60 | 60 ; 60 ; true
+with the check ; size container ; none ; 30 frames later ; 60 | 60 | 60 | 60 ; - ; false
+with the check ; size container ; none ; in the task ; 60 | 0 | 60 | 60 ; - ; false
+with the check ; size container ; the visitor, on the first tab, before the scroll ; 30 frames later ; 60 | 60 | 60 | 60 ; 60 ; true
+with the check ; size container ; the visitor, on the first tab, before the scroll ; in the task ; 60 | 0 | 60 | 60 ; 60 ; true
+with the check ; size container ; the page, on the last tab ; 30 frames later ; 60 | 150 | 150 | 150 ; 0 ; true
+with the check ; size container ; the page, on the last tab ; in the task ; 60 | 0 | 150 | 150 ; 0 ; true
+with the check ; size container ; the page, on the first tab ; 30 frames later ; 60 | 60 | 60 | 60 ; 60 ; true
+with the check ; size container ; the page, on the first tab ; in the task ; 60 | 0 | 60 | 60 ; 60 ; true
+
+## firefox 159.0
+variant ; container ; focus ; definition of mx-link-tabs ; bar before | after the task | 30 frames later | at the end ; px of the focused tab out of view ; focused
+as on main ; no size container ; none ; 30 frames later ; 60 | 60 | 60 | 60 ; - ; false
+as on main ; no size container ; none ; in the task ; 60 | 0 | 60 | 60 ; - ; false
+as on main ; no size container ; the visitor, on the first tab, before the scroll ; 30 frames later ; 60 | 60 | 60 | 60 ; 60 ; true
+as on main ; no size container ; the visitor, on the first tab, before the scroll ; in the task ; 60 | 0 | 60 | 60 ; 60 ; true
+as on main ; no size container ; the page, on the last tab ; 30 frames later ; 60 | 164.5 | 164.5 | 164.5 ; 0 ; true
+as on main ; no size container ; the page, on the last tab ; in the task ; 60 | 0 | 164.5 | 164.5 ; 0 ; true
+as on main ; no size container ; the page, on the first tab ; 30 frames later ; 60 | 60 | 60 | 60 ; 60 ; true
+as on main ; no size container ; the page, on the first tab ; in the task ; 60 | 0 | 60 | 60 ; 60 ; true
+as on main ; size container ; none ; 30 frames later ; 60 | 60 | 60 | 60 ; - ; false
+as on main ; size container ; none ; in the task ; 60 | 0 | 60 | 60 ; - ; false
+as on main ; size container ; the visitor, on the first tab, before the scroll ; 30 frames later ; 60 | 60 | 60 | 60 ; 60 ; true
+as on main ; size container ; the visitor, on the first tab, before the scroll ; in the task ; 60 | 0 | 60 | 60 ; 60 ; true
+as on main ; size container ; the page, on the last tab ; 30 frames later ; 60 | 164.5 | 164.5 | 164.5 ; 0 ; true
+as on main ; size container ; the page, on the last tab ; in the task ; 60 | 0 | 164.5 | 164.5 ; 0 ; true
+as on main ; size container ; the page, on the first tab ; 30 frames later ; 60 | 60 | 60 | 60 ; 60 ; true
+as on main ; size container ; the page, on the first tab ; in the task ; 60 | 0 | 60 | 60 ; 60 ; true
+#1410 at c82741907 ; no size container ; none ; 30 frames later ; 60 | 60 | 60 | 60 ; - ; false
+#1410 at c82741907 ; no size container ; none ; in the task ; 60 | 0 | 60 | 60 ; - ; false
+#1410 at c82741907 ; no size container ; the visitor, on the first tab, before the scroll ; 30 frames later ; 60 | 60 | 60 | 60 ; 60 ; true
+#1410 at c82741907 ; no size container ; the visitor, on the first tab, before the scroll ; in the task ; 60 | 0 | 60 | 60 ; 60 ; true
+#1410 at c82741907 ; no size container ; the page, on the last tab ; 30 frames later ; 60 | 60 | 60 | 60 ; 105 ; true
+#1410 at c82741907 ; no size container ; the page, on the last tab ; in the task ; 60 | 0 | 60 | 60 ; 105 ; true
+#1410 at c82741907 ; no size container ; the page, on the first tab ; 30 frames later ; 60 | 60 | 60 | 60 ; 60 ; true
+#1410 at c82741907 ; no size container ; the page, on the first tab ; in the task ; 60 | 0 | 60 | 60 ; 60 ; true
+#1410 at c82741907 ; size container ; none ; 30 frames later ; 60 | 60 | 60 | 60 ; - ; false
+#1410 at c82741907 ; size container ; none ; in the task ; 60 | 0 | 60 | 60 ; - ; false
+#1410 at c82741907 ; size container ; the visitor, on the first tab, before the scroll ; 30 frames later ; 60 | 60 | 60 | 60 ; 60 ; true
+#1410 at c82741907 ; size container ; the visitor, on the first tab, before the scroll ; in the task ; 60 | 0 | 60 | 60 ; 60 ; true
+#1410 at c82741907 ; size container ; the page, on the last tab ; 30 frames later ; 60 | 60 | 60 | 60 ; 105 ; true
+#1410 at c82741907 ; size container ; the page, on the last tab ; in the task ; 60 | 0 | 60 | 60 ; 105 ; true
+#1410 at c82741907 ; size container ; the page, on the first tab ; 30 frames later ; 60 | 60 | 60 | 60 ; 60 ; true
+#1410 at c82741907 ; size container ; the page, on the first tab ; in the task ; 60 | 0 | 60 | 60 ; 60 ; true
+with the check ; no size container ; none ; 30 frames later ; 60 | 60 | 60 | 60 ; - ; false
+with the check ; no size container ; none ; in the task ; 60 | 0 | 60 | 60 ; - ; false
+with the check ; no size container ; the visitor, on the first tab, before the scroll ; 30 frames later ; 60 | 60 | 60 | 60 ; 60 ; true
+with the check ; no size container ; the visitor, on the first tab, before the scroll ; in the task ; 60 | 0 | 60 | 60 ; 60 ; true
+with the check ; no size container ; the page, on the last tab ; 30 frames later ; 60 | 164.5 | 164.5 | 164.5 ; 0 ; true
+with the check ; no size container ; the page, on the last tab ; in the task ; 60 | 0 | 164.5 | 164.5 ; 0 ; true
+with the check ; no size container ; the page, on the first tab ; 30 frames later ; 60 | 60 | 60 | 60 ; 60 ; true
+with the check ; no size container ; the page, on the first tab ; in the task ; 60 | 0 | 60 | 60 ; 60 ; true
+with the check ; size container ; none ; 30 frames later ; 60 | 60 | 60 | 60 ; - ; false
+with the check ; size container ; none ; in the task ; 60 | 0 | 60 | 60 ; - ; false
+with the check ; size container ; the visitor, on the first tab, before the scroll ; 30 frames later ; 60 | 60 | 60 | 60 ; 60 ; true
+with the check ; size container ; the visitor, on the first tab, before the scroll ; in the task ; 60 | 0 | 60 | 60 ; 60 ; true
+with the check ; size container ; the page, on the last tab ; 30 frames later ; 60 | 164.5 | 164.5 | 164.5 ; 0 ; true
+with the check ; size container ; the page, on the last tab ; in the task ; 60 | 0 | 164.5 | 164.5 ; 0 ; true
+with the check ; size container ; the page, on the first tab ; 30 frames later ; 60 | 60 | 60 | 60 ; 60 ; true
+with the check ; size container ; the page, on the first tab ; in the task ; 60 | 0 | 60 | 60 ; 60 ; true
+
+## webkit 27.2
+variant ; container ; focus ; definition of mx-link-tabs ; bar before | after the task | 30 frames later | at the end ; px of the focused tab out of view ; focused
+as on main ; no size container ; none ; 30 frames later ; 60 | 60 | 60 | 60 ; - ; false
+as on main ; no size container ; none ; in the task ; 60 | 0 | 60 | 60 ; - ; false
+as on main ; no size container ; the visitor, on the first tab, before the scroll ; 30 frames later ; 60 | 60 | 60 | 60 ; 60 ; true
+as on main ; no size container ; the visitor, on the first tab, before the scroll ; in the task ; 60 | 0 | 60 | 60 ; 60 ; true
+as on main ; no size container ; the page, on the last tab ; 30 frames later ; 60 | 60 | 165 | 165 ; 0 ; true
+as on main ; no size container ; the page, on the last tab ; in the task ; 60 | 0 | 60 | 60 ; 105 ; true
+as on main ; no size container ; the page, on the first tab ; 30 frames later ; 60 | 60 | 0 | 0 ; 0 ; true
+as on main ; no size container ; the page, on the first tab ; in the task ; 60 | 0 | 60 | 60 ; 60 ; true
+as on main ; size container ; none ; 30 frames later ; 60 | 0 | 0 | 0 ; - ; false
+as on main ; size container ; none ; in the task ; 60 | 0 | 0 | 0 ; - ; false
+as on main ; size container ; the visitor, on the first tab, before the scroll ; 30 frames later ; 60 | 0 | 0 | 0 ; 0 ; true
+as on main ; size container ; the visitor, on the first tab, before the scroll ; in the task ; 60 | 0 | 0 | 0 ; 0 ; true
+as on main ; size container ; the page, on the last tab ; 30 frames later ; 60 | 0 | 165 | 165 ; 0 ; true
+as on main ; size container ; the page, on the last tab ; in the task ; 60 | 0 | 0 | 0 ; 165 ; true
+as on main ; size container ; the page, on the first tab ; 30 frames later ; 60 | 0 | 0 | 0 ; 0 ; true
+as on main ; size container ; the page, on the first tab ; in the task ; 60 | 0 | 0 | 0 ; 0 ; true
+#1410 at c82741907 ; no size container ; none ; 30 frames later ; 60 | 60 | 60 | 60 ; - ; false
+#1410 at c82741907 ; no size container ; none ; in the task ; 60 | 0 | 60 | 60 ; - ; false
+#1410 at c82741907 ; no size container ; the visitor, on the first tab, before the scroll ; 30 frames later ; 60 | 60 | 60 | 60 ; 60 ; true
+#1410 at c82741907 ; no size container ; the visitor, on the first tab, before the scroll ; in the task ; 60 | 0 | 60 | 60 ; 60 ; true
+#1410 at c82741907 ; no size container ; the page, on the last tab ; 30 frames later ; 60 | 60 | 165 | 165 ; 0 ; true
+#1410 at c82741907 ; no size container ; the page, on the last tab ; in the task ; 60 | 0 | 60 | 60 ; 105 ; true
+#1410 at c82741907 ; no size container ; the page, on the first tab ; 30 frames later ; 60 | 60 | 0 | 0 ; 0 ; true
+#1410 at c82741907 ; no size container ; the page, on the first tab ; in the task ; 60 | 0 | 60 | 60 ; 60 ; true
+#1410 at c82741907 ; size container ; none ; 30 frames later ; 60 | 60 | 60 | 60 ; - ; false
+#1410 at c82741907 ; size container ; none ; in the task ; 60 | 0 | 60 | 60 ; - ; false
+#1410 at c82741907 ; size container ; the visitor, on the first tab, before the scroll ; 30 frames later ; 60 | 60 | 60 | 60 ; 60 ; true
+#1410 at c82741907 ; size container ; the visitor, on the first tab, before the scroll ; in the task ; 60 | 0 | 60 | 60 ; 60 ; true
+#1410 at c82741907 ; size container ; the page, on the last tab ; 30 frames later ; 60 | 60 | 60 | 60 ; 105 ; true
+#1410 at c82741907 ; size container ; the page, on the last tab ; in the task ; 60 | 0 | 60 | 60 ; 105 ; true
+#1410 at c82741907 ; size container ; the page, on the first tab ; 30 frames later ; 60 | 60 | 60 | 60 ; 60 ; true
+#1410 at c82741907 ; size container ; the page, on the first tab ; in the task ; 60 | 0 | 60 | 60 ; 60 ; true
+with the check ; no size container ; none ; 30 frames later ; 60 | 60 | 60 | 60 ; - ; false
+with the check ; no size container ; none ; in the task ; 60 | 0 | 60 | 60 ; - ; false
+with the check ; no size container ; the visitor, on the first tab, before the scroll ; 30 frames later ; 60 | 60 | 60 | 60 ; 60 ; true
+with the check ; no size container ; the visitor, on the first tab, before the scroll ; in the task ; 60 | 0 | 60 | 60 ; 60 ; true
+with the check ; no size container ; the page, on the last tab ; 30 frames later ; 60 | 60 | 165 | 165 ; 0 ; true
+with the check ; no size container ; the page, on the last tab ; in the task ; 60 | 0 | 60 | 60 ; 105 ; true
+with the check ; no size container ; the page, on the first tab ; 30 frames later ; 60 | 60 | 0 | 0 ; 0 ; true
+with the check ; no size container ; the page, on the first tab ; in the task ; 60 | 0 | 60 | 60 ; 60 ; true
+with the check ; size container ; none ; 30 frames later ; 60 | 60 | 60 | 60 ; - ; false
+with the check ; size container ; none ; in the task ; 60 | 0 | 60 | 60 ; - ; false
+with the check ; size container ; the visitor, on the first tab, before the scroll ; 30 frames later ; 60 | 60 | 60 | 60 ; 60 ; true
+with the check ; size container ; the visitor, on the first tab, before the scroll ; in the task ; 60 | 0 | 60 | 60 ; 60 ; true
+with the check ; size container ; the page, on the last tab ; 30 frames later ; 60 | 0 | 165 | 165 ; 0 ; true
+with the check ; size container ; the page, on the last tab ; in the task ; 60 | 0 | 165 | 165 ; 0 ; true
+with the check ; size container ; the page, on the first tab ; 30 frames later ; 60 | 0 | 0 | 0 ; 0 ; true
+with the check ; size container ; the page, on the first tab ; in the task ; 60 | 0 | 0 | 0 ; 0 ; true

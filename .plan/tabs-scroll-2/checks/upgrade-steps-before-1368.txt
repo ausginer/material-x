@@ -1,0 +1,17 @@
+node .plan/tabs-scroll-2/probes/upgrade-steps.ts <dist>, 2027-01-01, on the site's build of slot n at da5d56527, which doesn't have #1368.
+
+chromium 158.0.8127.18
+  container-type inline-size: before mx-tab 40, before mx-tabs 40, end 40
+  container-type inline-size: before mx-tab 40, before mx-tabs 40, end 40
+  container-type normal: before mx-tab 40, before mx-tabs 40, end 40
+  container-type normal: before mx-tab 40, before mx-tabs 40, end 40
+firefox 159.0
+  container-type inline-size: before mx-tab 40, before mx-tabs 40, end 40
+  container-type inline-size: before mx-tab 40, before mx-tabs 40, end 40
+  container-type normal: before mx-tab 40, before mx-tabs 40, end 40
+  container-type normal: before mx-tab 40, before mx-tabs 40, end 40
+webkit 27.2
+  container-type inline-size: before mx-tab 40, before mx-tabs 0, end 0
+  container-type inline-size: before mx-tab 40, before mx-tabs 0, end 0
+  container-type normal: before mx-tab 40, before mx-tabs 40, end 40
+  container-type normal: before mx-tab 40, before mx-tabs 40, end 40

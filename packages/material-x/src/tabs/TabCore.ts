@@ -21,7 +21,11 @@ import {
 import { CHILD_CONNECTED } from '../core/utils/useConnectionAnnouncement.ts';
 import { useCore } from '../core/utils/useCore.ts';
 import tabStyles from './styles/tab/main.css.ts' with { type: 'css' };
-import type { TabContext, TabValues } from './utils.ts';
+import {
+  keepPrerenderedBar,
+  type TabContext,
+  type TabValues,
+} from './utils.ts';
 
 /** An `mx-tab` or an `mx-link-tab`. */
 export type TabHost = ControlledElement &
@@ -31,12 +35,15 @@ export type TabHost = ControlledElement &
 /**
  * Gives a tab its shadow root, from `template`, whose root element is the
  * tab's native element: a `<button>` or an `<a>` of class `host`. The root
- * delegates focus to it.
+ * delegates focus to it. A tab that upgrades before its container first keeps
+ * the place to which the visitor scrolled the container's bar.
  */
 export function useTabCore(
   host: TabHost,
   template: HTMLTemplateElement,
 ): ShadowRoot {
+  keepPrerenderedBar(host);
+
   return useCore(host, [template], {}, [tabStyles], { delegatesFocus: true });
 }
 

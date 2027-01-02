@@ -1,0 +1,162 @@
+probes/under-way-and-page-moves.ts <builds> <engine> page, 2027-01-02. The columns: the bar before the definition | after the page's move | 30 frames later | at the end | unused | whether the tab has focus.
+scrollIntoView on the element does nothing, because the element has no box of its own.
+
+## page chromium 158.0.8127.18
+without the read ; no size container ; none ; the container 30 frames later ; 60 | 60 | 60 | 60 | 0 | false
+without the read ; no size container ; none ; the container in the task, after the page moves the bar ; 60 | 60 | 60 | 60 | 0 | false
+without the read ; no size container ; none ; the container in the task, before the page moves the bar ; 60 | 0 | 60 | 60 | 0 | false
+without the read ; no size container ; focus ; the container 30 frames later ; 60 | 150 | 150 | 150 | 0 | true
+without the read ; no size container ; focus ; the container in the task, after the page moves the bar ; 60 | 150 | 150 | 150 | 0 | true
+without the read ; no size container ; focus ; the container in the task, before the page moves the bar ; 60 | 150 | 60 | 60 | 0 | true
+without the read ; no size container ; scrollIntoView ; the container 30 frames later ; 60 | 60 | 60 | 60 | 0 | false
+without the read ; no size container ; scrollIntoView ; the container in the task, after the page moves the bar ; 60 | 60 | 60 | 60 | 0 | false
+without the read ; no size container ; scrollIntoView ; the container in the task, before the page moves the bar ; 60 | 0 | 60 | 60 | 0 | false
+without the read ; no size container ; scrollTo ; the container 30 frames later ; 60 | 150 | 150 | 150 | 0 | false
+without the read ; no size container ; scrollTo ; the container in the task, after the page moves the bar ; 60 | 150 | 150 | 150 | 0 | false
+without the read ; no size container ; scrollTo ; the container in the task, before the page moves the bar ; 60 | 150 | 60 | 60 | 0 | false
+without the read ; size container ; none ; the container 30 frames later ; 60 | 60 | 60 | 60 | 0 | false
+without the read ; size container ; none ; the container in the task, after the page moves the bar ; 60 | 60 | 60 | 60 | 0 | false
+without the read ; size container ; none ; the container in the task, before the page moves the bar ; 60 | 0 | 60 | 60 | 0 | false
+without the read ; size container ; focus ; the container 30 frames later ; 60 | 150 | 150 | 150 | 0 | true
+without the read ; size container ; focus ; the container in the task, after the page moves the bar ; 60 | 150 | 150 | 150 | 0 | true
+without the read ; size container ; focus ; the container in the task, before the page moves the bar ; 60 | 150 | 60 | 60 | 0 | true
+without the read ; size container ; scrollIntoView ; the container 30 frames later ; 60 | 60 | 60 | 60 | 0 | false
+without the read ; size container ; scrollIntoView ; the container in the task, after the page moves the bar ; 60 | 60 | 60 | 60 | 0 | false
+without the read ; size container ; scrollIntoView ; the container in the task, before the page moves the bar ; 60 | 0 | 60 | 60 | 0 | false
+without the read ; size container ; scrollTo ; the container 30 frames later ; 60 | 150 | 150 | 150 | 0 | false
+without the read ; size container ; scrollTo ; the container in the task, after the page moves the bar ; 60 | 150 | 150 | 150 | 0 | false
+without the read ; size container ; scrollTo ; the container in the task, before the page moves the bar ; 60 | 150 | 60 | 60 | 0 | false
+the unit ; no size container ; none ; the container 30 frames later ; 60 | 60 | 60 | 60 | 0 | false
+the unit ; no size container ; none ; the container in the task, after the page moves the bar ; 60 | 60 | 60 | 60 | 0 | false
+the unit ; no size container ; none ; the container in the task, before the page moves the bar ; 60 | 0 | 60 | 60 | 0 | false
+the unit ; no size container ; focus ; the container 30 frames later ; 60 | 150 | 60 | 60 | 0 | true
+the unit ; no size container ; focus ; the container in the task, after the page moves the bar ; 60 | 150 | 60 | 60 | 0 | true
+the unit ; no size container ; focus ; the container in the task, before the page moves the bar ; 60 | 150 | 60 | 60 | 0 | true
+the unit ; no size container ; scrollIntoView ; the container 30 frames later ; 60 | 60 | 60 | 60 | 0 | false
+the unit ; no size container ; scrollIntoView ; the container in the task, after the page moves the bar ; 60 | 60 | 60 | 60 | 0 | false
+the unit ; no size container ; scrollIntoView ; the container in the task, before the page moves the bar ; 60 | 0 | 60 | 60 | 0 | false
+the unit ; no size container ; scrollTo ; the container 30 frames later ; 60 | 150 | 60 | 60 | 0 | false
+the unit ; no size container ; scrollTo ; the container in the task, after the page moves the bar ; 60 | 150 | 60 | 60 | 0 | false
+the unit ; no size container ; scrollTo ; the container in the task, before the page moves the bar ; 60 | 150 | 60 | 60 | 0 | false
+the unit ; size container ; none ; the container 30 frames later ; 60 | 60 | 60 | 60 | 0 | false
+the unit ; size container ; none ; the container in the task, after the page moves the bar ; 60 | 60 | 60 | 60 | 0 | false
+the unit ; size container ; none ; the container in the task, before the page moves the bar ; 60 | 0 | 60 | 60 | 0 | false
+the unit ; size container ; focus ; the container 30 frames later ; 60 | 150 | 60 | 60 | 0 | true
+the unit ; size container ; focus ; the container in the task, after the page moves the bar ; 60 | 150 | 60 | 60 | 0 | true
+the unit ; size container ; focus ; the container in the task, before the page moves the bar ; 60 | 150 | 60 | 60 | 0 | true
+the unit ; size container ; scrollIntoView ; the container 30 frames later ; 60 | 60 | 60 | 60 | 0 | false
+the unit ; size container ; scrollIntoView ; the container in the task, after the page moves the bar ; 60 | 60 | 60 | 60 | 0 | false
+the unit ; size container ; scrollIntoView ; the container in the task, before the page moves the bar ; 60 | 0 | 60 | 60 | 0 | false
+the unit ; size container ; scrollTo ; the container 30 frames later ; 60 | 150 | 60 | 60 | 0 | false
+the unit ; size container ; scrollTo ; the container in the task, after the page moves the bar ; 60 | 150 | 60 | 60 | 0 | false
+the unit ; size container ; scrollTo ; the container in the task, before the page moves the bar ; 60 | 150 | 60 | 60 | 0 | false
+## page firefox 159.0
+without the read ; no size container ; none ; the container 30 frames later ; 60 | 60 | 60 | 60 | 0 | false
+without the read ; no size container ; none ; the container in the task, after the page moves the bar ; 60 | 60 | 60 | 60 | 0 | false
+without the read ; no size container ; none ; the container in the task, before the page moves the bar ; 60 | 0 | 60 | 60 | 0 | false
+without the read ; no size container ; focus ; the container 30 frames later ; 60 | 164.5 | 164.5 | 164.5 | 0 | true
+without the read ; no size container ; focus ; the container in the task, after the page moves the bar ; 60 | 164.5 | 164.5 | 164.5 | 0 | true
+without the read ; no size container ; focus ; the container in the task, before the page moves the bar ; 60 | 164.5 | 60 | 60 | 0 | true
+without the read ; no size container ; scrollIntoView ; the container 30 frames later ; 60 | 60 | 60 | 60 | 0 | false
+without the read ; no size container ; scrollIntoView ; the container in the task, after the page moves the bar ; 60 | 60 | 60 | 60 | 0 | false
+without the read ; no size container ; scrollIntoView ; the container in the task, before the page moves the bar ; 60 | 0 | 60 | 60 | 0 | false
+without the read ; no size container ; scrollTo ; the container 30 frames later ; 60 | 164.5 | 164.5 | 164.5 | 0 | false
+without the read ; no size container ; scrollTo ; the container in the task, after the page moves the bar ; 60 | 164.5 | 164.5 | 164.5 | 0 | false
+without the read ; no size container ; scrollTo ; the container in the task, before the page moves the bar ; 60 | 164.5 | 60 | 60 | 0 | false
+without the read ; size container ; none ; the container 30 frames later ; 60 | 60 | 60 | 60 | 0 | false
+without the read ; size container ; none ; the container in the task, after the page moves the bar ; 60 | 60 | 60 | 60 | 0 | false
+without the read ; size container ; none ; the container in the task, before the page moves the bar ; 60 | 0 | 60 | 60 | 0 | false
+without the read ; size container ; focus ; the container 30 frames later ; 60 | 164.5 | 164.5 | 164.5 | 0 | true
+without the read ; size container ; focus ; the container in the task, after the page moves the bar ; 60 | 164.5 | 164.5 | 164.5 | 0 | true
+without the read ; size container ; focus ; the container in the task, before the page moves the bar ; 60 | 164.5 | 60 | 60 | 0 | true
+without the read ; size container ; scrollIntoView ; the container 30 frames later ; 60 | 60 | 60 | 60 | 0 | false
+without the read ; size container ; scrollIntoView ; the container in the task, after the page moves the bar ; 60 | 60 | 60 | 60 | 0 | false
+without the read ; size container ; scrollIntoView ; the container in the task, before the page moves the bar ; 60 | 0 | 60 | 60 | 0 | false
+without the read ; size container ; scrollTo ; the container 30 frames later ; 60 | 164.5 | 164.5 | 164.5 | 0 | false
+without the read ; size container ; scrollTo ; the container in the task, after the page moves the bar ; 60 | 164.5 | 164.5 | 164.5 | 0 | false
+without the read ; size container ; scrollTo ; the container in the task, before the page moves the bar ; 60 | 164.5 | 60 | 60 | 0 | false
+the unit ; no size container ; none ; the container 30 frames later ; 60 | 60 | 60 | 60 | 0 | false
+the unit ; no size container ; none ; the container in the task, after the page moves the bar ; 60 | 60 | 60 | 60 | 0 | false
+the unit ; no size container ; none ; the container in the task, before the page moves the bar ; 60 | 0 | 60 | 60 | 0 | false
+the unit ; no size container ; focus ; the container 30 frames later ; 60 | 164.5 | 60 | 60 | 0 | true
+the unit ; no size container ; focus ; the container in the task, after the page moves the bar ; 60 | 164.5 | 60 | 60 | 0 | true
+the unit ; no size container ; focus ; the container in the task, before the page moves the bar ; 60 | 164.5 | 60 | 60 | 0 | true
+the unit ; no size container ; scrollIntoView ; the container 30 frames later ; 60 | 60 | 60 | 60 | 0 | false
+the unit ; no size container ; scrollIntoView ; the container in the task, after the page moves the bar ; 60 | 60 | 60 | 60 | 0 | false
+the unit ; no size container ; scrollIntoView ; the container in the task, before the page moves the bar ; 60 | 0 | 60 | 60 | 0 | false
+the unit ; no size container ; scrollTo ; the container 30 frames later ; 60 | 164.5 | 60 | 60 | 0 | false
+the unit ; no size container ; scrollTo ; the container in the task, after the page moves the bar ; 60 | 164.5 | 60 | 60 | 0 | false
+the unit ; no size container ; scrollTo ; the container in the task, before the page moves the bar ; 60 | 164.5 | 60 | 60 | 0 | false
+the unit ; size container ; none ; the container 30 frames later ; 60 | 60 | 60 | 60 | 0 | false
+the unit ; size container ; none ; the container in the task, after the page moves the bar ; 60 | 60 | 60 | 60 | 0 | false
+the unit ; size container ; none ; the container in the task, before the page moves the bar ; 60 | 0 | 60 | 60 | 0 | false
+the unit ; size container ; focus ; the container 30 frames later ; 60 | 164.5 | 60 | 60 | 0 | true
+the unit ; size container ; focus ; the container in the task, after the page moves the bar ; 60 | 164.5 | 60 | 60 | 0 | true
+the unit ; size container ; focus ; the container in the task, before the page moves the bar ; 60 | 164.5 | 60 | 60 | 0 | true
+the unit ; size container ; scrollIntoView ; the container 30 frames later ; 60 | 60 | 60 | 60 | 0 | false
+the unit ; size container ; scrollIntoView ; the container in the task, after the page moves the bar ; 60 | 60 | 60 | 60 | 0 | false
+the unit ; size container ; scrollIntoView ; the container in the task, before the page moves the bar ; 60 | 0 | 60 | 60 | 0 | false
+the unit ; size container ; scrollTo ; the container 30 frames later ; 60 | 164.5 | 60 | 60 | 0 | false
+the unit ; size container ; scrollTo ; the container in the task, after the page moves the bar ; 60 | 164.5 | 60 | 60 | 0 | false
+the unit ; size container ; scrollTo ; the container in the task, before the page moves the bar ; 60 | 164.5 | 60 | 60 | 0 | false
+## page webkit 27.2
+without the read ; no size container ; none ; the container 30 frames later ; 60 | 60 | 60 | 60 | 0 | false
+without the read ; no size container ; none ; the container in the task, after the page moves the bar ; 60 | 60 | 60 | 60 | 0 | false
+without the read ; no size container ; none ; the container in the task, before the page moves the bar ; 60 | 0 | 60 | 60 | 0 | false
+without the read ; no size container ; focus ; the container 30 frames later ; 60 | 60 | 165 | 165 | 0 | true
+without the read ; no size container ; focus ; the container in the task, after the page moves the bar ; 60 | 60 | 60 | 60 | 0 | true
+without the read ; no size container ; focus ; the container in the task, before the page moves the bar ; 60 | 0 | 60 | 60 | 0 | true
+without the read ; no size container ; scrollIntoView ; the container 30 frames later ; 60 | 60 | 60 | 60 | 0 | false
+without the read ; no size container ; scrollIntoView ; the container in the task, after the page moves the bar ; 60 | 60 | 60 | 60 | 0 | false
+without the read ; no size container ; scrollIntoView ; the container in the task, before the page moves the bar ; 60 | 0 | 60 | 60 | 0 | false
+without the read ; no size container ; scrollTo ; the container 30 frames later ; 60 | 165 | 165 | 165 | 0 | false
+without the read ; no size container ; scrollTo ; the container in the task, after the page moves the bar ; 60 | 165 | 165 | 165 | 0 | false
+without the read ; no size container ; scrollTo ; the container in the task, before the page moves the bar ; 60 | 165 | 60 | 60 | 0 | false
+without the read ; size container ; none ; the container 30 frames later ; 60 | 0 | 0 | 0 | 0 | false
+without the read ; size container ; none ; the container in the task, after the page moves the bar ; 60 | 0 | 0 | 0 | 0 | false
+without the read ; size container ; none ; the container in the task, before the page moves the bar ; 60 | 0 | 0 | 0 | 0 | false
+without the read ; size container ; focus ; the container 30 frames later ; 60 | 0 | 165 | 165 | 0 | true
+without the read ; size container ; focus ; the container in the task, after the page moves the bar ; 60 | 0 | 0 | 0 | 0 | true
+without the read ; size container ; focus ; the container in the task, before the page moves the bar ; 60 | 0 | 0 | 0 | 0 | true
+without the read ; size container ; scrollIntoView ; the container 30 frames later ; 60 | 0 | 0 | 0 | 0 | false
+without the read ; size container ; scrollIntoView ; the container in the task, after the page moves the bar ; 60 | 0 | 0 | 0 | 0 | false
+without the read ; size container ; scrollIntoView ; the container in the task, before the page moves the bar ; 60 | 0 | 0 | 0 | 0 | false
+without the read ; size container ; scrollTo ; the container 30 frames later ; 60 | 165 | 165 | 165 | 0 | false
+without the read ; size container ; scrollTo ; the container in the task, after the page moves the bar ; 60 | 165 | 165 | 165 | 0 | false
+without the read ; size container ; scrollTo ; the container in the task, before the page moves the bar ; 60 | 165 | 165 | 165 | 0 | false
+the unit ; no size container ; none ; the container 30 frames later ; 60 | 60 | 60 | 60 | 0 | false
+the unit ; no size container ; none ; the container in the task, after the page moves the bar ; 60 | 60 | 60 | 60 | 0 | false
+the unit ; no size container ; none ; the container in the task, before the page moves the bar ; 60 | 0 | 60 | 60 | 0 | false
+the unit ; no size container ; focus ; the container 30 frames later ; 60 | 60 | 165 | 165 | 0 | true
+the unit ; no size container ; focus ; the container in the task, after the page moves the bar ; 60 | 60 | 60 | 60 | 0 | true
+the unit ; no size container ; focus ; the container in the task, before the page moves the bar ; 60 | 0 | 60 | 60 | 0 | true
+the unit ; no size container ; scrollIntoView ; the container 30 frames later ; 60 | 60 | 60 | 60 | 0 | false
+the unit ; no size container ; scrollIntoView ; the container in the task, after the page moves the bar ; 60 | 60 | 60 | 60 | 0 | false
+the unit ; no size container ; scrollIntoView ; the container in the task, before the page moves the bar ; 60 | 0 | 60 | 60 | 0 | false
+the unit ; no size container ; scrollTo ; the container 30 frames later ; 60 | 165 | 60 | 60 | 0 | false
+the unit ; no size container ; scrollTo ; the container in the task, after the page moves the bar ; 60 | 165 | 60 | 60 | 0 | false
+the unit ; no size container ; scrollTo ; the container in the task, before the page moves the bar ; 60 | 165 | 60 | 60 | 0 | false
+the unit ; size container ; none ; the container 30 frames later ; 60 | 0 | 60 | 60 | 0 | false
+the unit ; size container ; none ; the container in the task, after the page moves the bar ; 60 | 0 | 60 | 60 | 0 | false
+the unit ; size container ; none ; the container in the task, before the page moves the bar ; 60 | 0 | 60 | 60 | 0 | false
+the unit ; size container ; focus ; the container 30 frames later ; 60 | 0 | 60 | 60 | 0 | true
+the unit ; size container ; focus ; the container in the task, after the page moves the bar ; 60 | 0 | 60 | 60 | 0 | true
+the unit ; size container ; focus ; the container in the task, before the page moves the bar ; 60 | 0 | 60 | 60 | 0 | true
+the unit ; size container ; scrollIntoView ; the container 30 frames later ; 60 | 0 | 60 | 60 | 0 | false
+the unit ; size container ; scrollIntoView ; the container in the task, after the page moves the bar ; 60 | 0 | 60 | 60 | 0 | false
+the unit ; size container ; scrollIntoView ; the container in the task, before the page moves the bar ; 60 | 0 | 60 | 60 | 0 | false
+the unit ; size container ; scrollTo ; the container 30 frames later ; 60 | 165 | 60 | 60 | 0 | false
+the unit ; size container ; scrollTo ; the container in the task, after the page moves the bar ; 60 | 165 | 60 | 60 | 0 | false
+the unit ; size container ; scrollTo ; the container in the task, before the page moves the bar ; 60 | 165 | 60 | 60 | 0 | false
+
+probes/focus-cut.ts, without a size container
+
+## focus chromium 158.0.8127.18
+without the read bar at 150, the focused tab is 65px wide, 0px past the edge of the bar, focused: true
+the unit bar at 60, the focused tab is 65px wide, 90px past the edge of the bar, focused: true
+## focus firefox 159.0
+without the read bar at 164.5, the focused tab is 69px wide, 0px past the edge of the bar, focused: true
+the unit bar at 60, the focused tab is 69px wide, 105px past the edge of the bar, focused: true
+## focus webkit 27.2
+without the read bar at 165, the focused tab is 69px wide, 0px past the edge of the bar, focused: true
+the unit bar at 165, the focused tab is 69px wide, 0px past the edge of the bar, focused: true

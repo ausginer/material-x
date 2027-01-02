@@ -37,6 +37,8 @@ declare global {
   interface Window {
     /** Defines the held elements in one task. Returns their names. */
     __release?: (order: Order) => string[];
+    /** Defines one held element, before `__release` defines the others. */
+    __defineHeld?: (name: string) => void;
     __readBoxes?: () => Boxes;
     __readAnimations?: typeof readAnimations;
     /** What `recordAnimations` has found so far. */
@@ -44,7 +46,10 @@ declare global {
   }
 }
 
-/** Holds every definition until `__release`, as an init script. */
+/**
+ * Holds every definition until `__defineHeld` or `__release`, as an init
+ * script.
+ */
 function holdDefinitions(): void {
   const held: Array<
     [string, CustomElementConstructor, ElementDefinitionOptions | undefined]
@@ -53,6 +58,11 @@ function holdDefinitions(): void {
 
   customElements.define = (name, constructor, options) => {
     held.push([name, constructor, options]);
+  };
+
+  window.__defineHeld = (name) => {
+    const index = held.findIndex(([heldName]) => heldName === name);
+    define(...held.splice(index, 1)[0]!);
   };
 
   window.__release = (order) => {

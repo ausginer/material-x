@@ -1,0 +1,62 @@
+probes/mutants.mjs and probes/rows.config.mjs, 2027-01-02, on the build of c82741907, -t '#1173', one engine at a time. "served 1": the run read the mutated copy.
+
+M0: the unit as it is
+M1: no item reads the bar
+M2: the container reads only its own bar
+M3: the bar that waits is not put back
+M4: a bar that has not moved is written to
+M5: the position outlives its task
+M6: another slot is not followed
+R1: each item reads the bar
+R2: a container that has upgraded is read too
+
+M4 webkit 1 served 1       Tests  2 failed | 16 passed | 73 skipped (91)
+should let the visitor's scroll of mx-link-tabs reach its end when the items are defined during it
+should let the visitor's scroll of mx-tabs in right-to-left text reach its end when the items are defined during it
+M1 webkit 1 served 1       Tests  6 failed | 12 passed | 73 skipped (91)
+should keep the position of mx-link-tabs and of the page in a size container with the items defined 30 frames before
+should keep the position of mx-link-tabs and of the page in a size container with the items defined first
+should keep the position of mx-link-tabs and of the page in a size container with the items defined first and passed on by another element's slot
+should keep the position of mx-tabs in right-to-left text and of the page in a size container with the items defined 30 frames before
+should keep the position of mx-tabs in right-to-left text and of the page in a size container with the items defined first
+should keep the position of mx-tabs in right-to-left text and of the page in a size container with the items defined first and passed on by another element's slot
+M1 chromium 0 served 1       Tests  18 passed | 73 skipped (91)
+M1 firefox 0 served 1       Tests  18 passed | 73 skipped (91)
+M2 chromium 0 served 1       Tests  18 passed | 73 skipped (91)
+M2 firefox 0 served 1       Tests  18 passed | 73 skipped (91)
+M2 webkit 1 served 1       Tests  4 failed | 14 passed | 73 skipped (91)
+should keep the position of mx-link-tabs and of the page in a size container with the items defined first
+should keep the position of mx-link-tabs and of the page in a size container with the items defined first and passed on by another element's slot
+should keep the position of mx-tabs in right-to-left text and of the page in a size container with the items defined first
+should keep the position of mx-tabs in right-to-left text and of the page in a size container with the items defined first and passed on by another element's slot
+M3 chromium 0 served 1       Tests  18 passed | 73 skipped (91)
+M3 firefox 0 served 1       Tests  18 passed | 73 skipped (91)
+M3 webkit 1 served 1       Tests  2 failed | 16 passed | 73 skipped (91)
+should keep the position of mx-link-tabs and of the page in a size container with the items defined 30 frames before
+should keep the position of mx-tabs in right-to-left text and of the page in a size container with the items defined 30 frames before
+M4 chromium 0 served 1       Tests  18 passed | 73 skipped (91)
+M4 firefox 0 served 1       Tests  18 passed | 73 skipped (91)
+M5 chromium 1 served 1       Tests  2 failed | 16 passed | 73 skipped (91)
+should leave mx-link-tabs at the start when the visitor scrolls back between the items' definition and the container's
+should leave mx-tabs in right-to-left text at the start when the visitor scrolls back between the items' definition and the container's
+M5 firefox 1 served 1       Tests  2 failed | 16 passed | 73 skipped (91)
+should leave mx-link-tabs at the start when the visitor scrolls back between the items' definition and the container's
+should leave mx-tabs in right-to-left text at the start when the visitor scrolls back between the items' definition and the container's
+M5 webkit 1 served 1       Tests  2 failed | 16 passed | 73 skipped (91)
+should leave mx-link-tabs at the start when the visitor scrolls back between the items' definition and the container's
+should leave mx-tabs in right-to-left text at the start when the visitor scrolls back between the items' definition and the container's
+M6 chromium 0 served 1       Tests  18 passed | 73 skipped (91)
+M6 firefox 0 served 1       Tests  18 passed | 73 skipped (91)
+M6 webkit 1 served 1       Tests  2 failed | 16 passed | 73 skipped (91)
+should keep the position of mx-link-tabs and of the page in a size container with the items defined first and passed on by another element's slot
+should keep the position of mx-tabs in right-to-left text and of the page in a size container with the items defined first and passed on by another element's slot
+R1 webkit 1 served 1       Tests  6 failed | 12 passed | 73 skipped (91)
+should keep the position of mx-link-tabs and of the page in a size container with the items defined 30 frames before
+should keep the position of mx-link-tabs and of the page in a size container with the items defined first
+should keep the position of mx-link-tabs and of the page in a size container with the items defined first and passed on by another element's slot
+should keep the position of mx-tabs in right-to-left text and of the page in a size container with the items defined 30 frames before
+should keep the position of mx-tabs in right-to-left text and of the page in a size container with the items defined first
+should keep the position of mx-tabs in right-to-left text and of the page in a size container with the items defined first and passed on by another element's slot
+R2 webkit 0 served 1       Tests  18 passed | 73 skipped (91)
+R2 chromium 0 served 1       Tests  18 passed | 73 skipped (91)
+M0 webkit 0 served 1       Tests  18 passed | 73 skipped (91)

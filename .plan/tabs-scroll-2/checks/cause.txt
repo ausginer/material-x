@@ -1,0 +1,15 @@
+node .plan/tabs-scroll-2/probes/cause.ts <dist>, 2027-01-02, on the fixture's build of slot c, whose base is 2a9fae9a7.
+
+webkit 27.2
+  container-type inline-size, no listener: 40 -> 40
+  container-type inline-size, a click listener: 40 -> 40
+  container-type inline-size, a slotchange listener: 40 -> 40
+  container-type inline-size, a pointerdown listener: 40 -> 0
+  container-type inline-size, a pointerup listener: 40 -> 0
+  container-type inline-size, a pointerdown listener, a wide box in the bar: 40 -> 40
+  container-type normal, no listener: 40 -> 40
+  container-type normal, a click listener: 40 -> 40
+  container-type normal, a slotchange listener: 40 -> 40
+  container-type normal, a pointerdown listener: 40 -> 40
+  container-type normal, a pointerup listener: 40 -> 40
+  container-type normal, a pointerdown listener, a wide box in the bar: 40 -> 40

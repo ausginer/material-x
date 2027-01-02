@@ -1,0 +1,145 @@
+probes/under-way-and-page-moves.ts <builds> <engine> smooth, then probes/long-task.ts, 2027-01-02. "a -> b": the bar at the definition, and where it stops.
+
+## smooth chromium 158.0.8127.18
+without the read ; no size container ; smooth ; nothing defined ; 16 -> 150
+without the read ; no size container ; smooth ; nothing defined ; 16 -> 150
+without the read ; no size container ; smooth ; tab defined ; 16 -> 150
+without the read ; no size container ; smooth ; tab defined ; 16 -> 150
+without the read ; no size container ; gesture ; nothing defined ; 9 -> 150
+without the read ; no size container ; gesture ; nothing defined ; 4 -> 150
+without the read ; no size container ; gesture ; tab defined ; 9 -> 150
+without the read ; no size container ; gesture ; tab defined ; 9 -> 150
+without the read ; size container ; smooth ; nothing defined ; 16 -> 150
+without the read ; size container ; smooth ; nothing defined ; 16 -> 150
+without the read ; size container ; smooth ; tab defined ; 16 -> 150
+without the read ; size container ; smooth ; tab defined ; 16 -> 150
+without the read ; size container ; gesture ; nothing defined ; 12 -> 150
+without the read ; size container ; gesture ; nothing defined ; 9 -> 150
+without the read ; size container ; gesture ; tab defined ; 6 -> 150
+without the read ; size container ; gesture ; tab defined ; 12 -> 150
+the unit ; no size container ; smooth ; nothing defined ; 16 -> 150
+the unit ; no size container ; smooth ; nothing defined ; 16 -> 150
+the unit ; no size container ; smooth ; tab defined ; 16 -> 150
+the unit ; no size container ; smooth ; tab defined ; 16 -> 150
+the unit ; no size container ; gesture ; nothing defined ; 6 -> 150
+the unit ; no size container ; gesture ; nothing defined ; 7 -> 150
+the unit ; no size container ; gesture ; tab defined ; 12 -> 150
+the unit ; no size container ; gesture ; tab defined ; 10 -> 150
+the unit ; size container ; smooth ; nothing defined ; 16 -> 150
+the unit ; size container ; smooth ; nothing defined ; 16 -> 150
+the unit ; size container ; smooth ; tab defined ; 16 -> 150
+the unit ; size container ; smooth ; tab defined ; 16 -> 150
+the unit ; size container ; gesture ; nothing defined ; 9 -> 150
+the unit ; size container ; gesture ; nothing defined ; 7 -> 150
+the unit ; size container ; gesture ; tab defined ; 5 -> 150
+the unit ; size container ; gesture ; tab defined ; 9 -> 150
+always writes ; no size container ; smooth ; nothing defined ; 16 -> 150
+always writes ; no size container ; smooth ; nothing defined ; 16 -> 150
+always writes ; no size container ; smooth ; tab defined ; 16 -> 16
+always writes ; no size container ; smooth ; tab defined ; 16 -> 16
+always writes ; no size container ; gesture ; nothing defined ; 7 -> 150
+always writes ; no size container ; gesture ; nothing defined ; 7 -> 150
+always writes ; no size container ; gesture ; tab defined ; 6 -> 150
+always writes ; no size container ; gesture ; tab defined ; 9 -> 150
+always writes ; size container ; smooth ; nothing defined ; 16 -> 150
+always writes ; size container ; smooth ; nothing defined ; 16 -> 150
+always writes ; size container ; smooth ; tab defined ; 16 -> 16
+always writes ; size container ; smooth ; tab defined ; 16 -> 16
+always writes ; size container ; gesture ; nothing defined ; 12 -> 150
+always writes ; size container ; gesture ; nothing defined ; 8 -> 150
+always writes ; size container ; gesture ; tab defined ; 12 -> 150
+always writes ; size container ; gesture ; tab defined ; 9 -> 150
+## smooth firefox 159.0
+without the read ; no size container ; smooth ; nothing defined ; 7 -> 165
+without the read ; no size container ; smooth ; nothing defined ; 21 -> 165
+without the read ; no size container ; smooth ; tab defined ; 8 -> 165
+without the read ; no size container ; smooth ; tab defined ; 15 -> 165
+without the read ; size container ; smooth ; nothing defined ; 2 -> 165
+without the read ; size container ; smooth ; nothing defined ; 8 -> 165
+without the read ; size container ; smooth ; tab defined ; 11 -> 165
+without the read ; size container ; smooth ; tab defined ; 31 -> 165
+the unit ; no size container ; smooth ; nothing defined ; 9 -> 165
+the unit ; no size container ; smooth ; nothing defined ; 23 -> 165
+the unit ; no size container ; smooth ; tab defined ; 3 -> 165
+the unit ; no size container ; smooth ; tab defined ; 14 -> 165
+the unit ; size container ; smooth ; nothing defined ; 4 -> 165
+the unit ; size container ; smooth ; nothing defined ; 12 -> 165
+the unit ; size container ; smooth ; tab defined ; 18 -> 165
+the unit ; size container ; smooth ; tab defined ; 11 -> 165
+always writes ; no size container ; smooth ; nothing defined ; 12 -> 165
+always writes ; no size container ; smooth ; nothing defined ; 25 -> 165
+always writes ; no size container ; smooth ; tab defined ; 7 -> 165
+always writes ; no size container ; smooth ; tab defined ; 16 -> 165
+always writes ; size container ; smooth ; nothing defined ; 8 -> 165
+always writes ; size container ; smooth ; nothing defined ; 9 -> 165
+always writes ; size container ; smooth ; tab defined ; 11 -> 165
+always writes ; size container ; smooth ; tab defined ; 17 -> 165
+## smooth webkit 27.2
+without the read ; no size container ; smooth ; nothing defined ; 46 -> 165
+without the read ; no size container ; smooth ; nothing defined ; 25 -> 165
+without the read ; no size container ; smooth ; tab defined ; 105 -> 165
+without the read ; no size container ; smooth ; tab defined ; 20 -> 165
+without the read ; size container ; smooth ; nothing defined ; 42 -> 165
+without the read ; size container ; smooth ; nothing defined ; 22 -> 165
+without the read ; size container ; smooth ; tab defined ; 45 -> 0
+without the read ; size container ; smooth ; tab defined ; 27 -> 0
+the unit ; no size container ; smooth ; nothing defined ; 36 -> 165
+the unit ; no size container ; smooth ; nothing defined ; 45 -> 165
+the unit ; no size container ; smooth ; tab defined ; 31 -> 165
+the unit ; no size container ; smooth ; tab defined ; 46 -> 165
+the unit ; size container ; smooth ; nothing defined ; 48 -> 165
+the unit ; size container ; smooth ; nothing defined ; 39 -> 165
+the unit ; size container ; smooth ; tab defined ; 40 -> 40
+the unit ; size container ; smooth ; tab defined ; 39 -> 39
+always writes ; no size container ; smooth ; nothing defined ; 40 -> 165
+always writes ; no size container ; smooth ; nothing defined ; 42 -> 165
+always writes ; no size container ; smooth ; tab defined ; 26 -> 26
+always writes ; no size container ; smooth ; tab defined ; 44 -> 44
+always writes ; size container ; smooth ; nothing defined ; 47 -> 165
+always writes ; size container ; smooth ; nothing defined ; 41 -> 165
+always writes ; size container ; smooth ; tab defined ; 28 -> 28
+always writes ; size container ; smooth ; tab defined ; 21 -> 21
+
+## long task chromium 158.0.8127.18
+gesture ; nothing defined ; in the task 4 ; after it 4 ; writes 0 ; ends at 150
+gesture ; nothing defined ; in the task 4 ; after it 4 ; writes 0 ; ends at 150
+gesture ; nothing defined ; in the task 5 ; after it 5 ; writes 0 ; ends at 150
+gesture ; nothing defined ; in the task 5 ; after it 5 ; writes 0 ; ends at 150
+gesture ; tab defined ; in the task 2 ; after it 2 ; writes 0 ; ends at 150
+gesture ; tab defined ; in the task 7 ; after it 7 ; writes 0 ; ends at 150
+gesture ; tab defined ; in the task 4 ; after it 4 ; writes 0 ; ends at 150
+gesture ; tab defined ; in the task 5 ; after it 5 ; writes 0 ; ends at 150
+smooth ; nothing defined ; in the task 3 ; after it 3 ; writes 0 ; ends at 150
+smooth ; nothing defined ; in the task 3 ; after it 3 ; writes 0 ; ends at 150
+smooth ; nothing defined ; in the task 3 ; after it 3 ; writes 0 ; ends at 150
+smooth ; nothing defined ; in the task 3 ; after it 3 ; writes 0 ; ends at 150
+smooth ; tab defined ; in the task 3 ; after it 3 ; writes 0 ; ends at 150
+smooth ; tab defined ; in the task 3 ; after it 3 ; writes 0 ; ends at 150
+smooth ; tab defined ; in the task 3 ; after it 3 ; writes 0 ; ends at 150
+smooth ; tab defined ; in the task 3 ; after it 3 ; writes 0 ; ends at 150
+## long task firefox 159.0
+smooth ; nothing defined ; in the task 15 ; after it 15 ; writes 0 ; ends at 165
+smooth ; nothing defined ; in the task 1 ; after it 1 ; writes 0 ; ends at 165
+smooth ; nothing defined ; in the task 4 ; after it 4 ; writes 0 ; ends at 165
+smooth ; nothing defined ; in the task 12 ; after it 12 ; writes 0 ; ends at 165
+smooth ; tab defined ; in the task 0 ; after it 0 ; writes 0 ; ends at 165
+smooth ; tab defined ; in the task 0 ; after it 0 ; writes 0 ; ends at 165
+smooth ; tab defined ; in the task 1 ; after it 1 ; writes 0 ; ends at 165
+smooth ; tab defined ; in the task 1 ; after it 1 ; writes 0 ; ends at 165
+## long task webkit 27.2
+wheel ; nothing defined ; in the task 14 ; after it 14 ; writes 0 ; ends at 150
+wheel ; nothing defined ; in the task 10 ; after it 10 ; writes 0 ; ends at 150
+wheel ; nothing defined ; in the task 15 ; after it 15 ; writes 0 ; ends at 150
+wheel ; nothing defined ; in the task 11 ; after it 11 ; writes 0 ; ends at 150
+wheel ; tab defined ; in the task 14 ; after it 14 ; writes 0 ; ends at 150
+wheel ; tab defined ; in the task 14 ; after it 14 ; writes 0 ; ends at 150
+wheel ; tab defined ; in the task 14 ; after it 14 ; writes 0 ; ends at 150
+wheel ; tab defined ; in the task 10 ; after it 10 ; writes 0 ; ends at 150
+smooth ; nothing defined ; in the task 14 ; after it 14 ; writes 0 ; ends at 165
+smooth ; nothing defined ; in the task 13 ; after it 13 ; writes 0 ; ends at 165
+smooth ; nothing defined ; in the task 5 ; after it 5 ; writes 0 ; ends at 165
+smooth ; nothing defined ; in the task 11 ; after it 11 ; writes 0 ; ends at 165
+smooth ; tab defined ; in the task 13 ; after it 13 ; writes 0 ; ends at 165
+smooth ; tab defined ; in the task 6 ; after it 6 ; writes 0 ; ends at 165
+smooth ; tab defined ; in the task 1 ; after it 1 ; writes 0 ; ends at 165
+smooth ; tab defined ; in the task 4 ; after it 4 ; writes 0 ; ends at 165

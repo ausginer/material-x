@@ -1,0 +1,29 @@
+node .plan/tabs-scroll-2/probes/size-container.ts <dist>, 2027-01-02, on the fixture's build of slot c, whose base is 2a9fae9a7, with the repair.
+
+chromium 158.0.8127.18
+  mx-link-tabs, container-type normal, containers first: 40 -> 40
+  mx-link-tabs, container-type normal, items first: 40 -> 40
+  mx-link-tabs, container-type inline-size, containers first: 40 -> 40
+  mx-link-tabs, container-type inline-size, items first: 40 -> 40
+  mx-tabs, container-type normal, containers first: -40 -> -40
+  mx-tabs, container-type normal, items first: -40 -> -40
+  mx-tabs, container-type inline-size, containers first: -40 -> -40
+  mx-tabs, container-type inline-size, items first: -40 -> -40
+firefox 159.0
+  mx-link-tabs, container-type normal, containers first: 40 -> 40
+  mx-link-tabs, container-type normal, items first: 40 -> 40
+  mx-link-tabs, container-type inline-size, containers first: 40 -> 40
+  mx-link-tabs, container-type inline-size, items first: 40 -> 40
+  mx-tabs, container-type normal, containers first: -40 -> -40
+  mx-tabs, container-type normal, items first: -40 -> -40
+  mx-tabs, container-type inline-size, containers first: -40 -> -40
+  mx-tabs, container-type inline-size, items first: -40 -> -40
+webkit 27.2
+  mx-link-tabs, container-type normal, containers first: 40 -> 40
+  mx-link-tabs, container-type normal, items first: 40 -> 40
+  mx-link-tabs, container-type inline-size, containers first: 40 -> 40
+  mx-link-tabs, container-type inline-size, items first: 40 -> 40
+  mx-tabs, container-type normal, containers first: -40 -> -40
+  mx-tabs, container-type normal, items first: -40 -> -40
+  mx-tabs, container-type inline-size, containers first: -40 -> -40
+  mx-tabs, container-type inline-size, items first: -40 -> -40

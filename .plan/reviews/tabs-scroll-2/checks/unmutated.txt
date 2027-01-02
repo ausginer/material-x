@@ -1,0 +1,26 @@
+The affected files at c82741907, 2027-01-02, one engine at a time.
+
+site-chromium: exit 0
+      Tests  91 passed (91)
+   Duration  1085.16s (tests 99%, import 1%)
+ Test Files  1 passed (1)
+tabs-chromium: exit 0
+      Tests  380 passed (380)
+   Duration  77.90s (tests 89%, worker 5%, import 5%, setup 1%)
+ Test Files  5 passed (5)
+site-firefox: exit 0
+      Tests  89 passed | 2 skipped (91)
+   Duration  764.84s (tests 100%)
+ Test Files  1 passed (1)
+tabs-firefox: exit 0
+      Tests  373 passed | 7 skipped (380)
+   Duration  111.01s (tests 92%, worker 4%, import 3%, setup 1%)
+ Test Files  5 passed (5)
+site-webkit: exit 0
+      Tests  89 passed | 2 skipped (91)
+   Duration  649.26s (tests 99%, import 1%)
+ Test Files  1 passed (1)
+tabs-webkit: exit 0
+      Tests  334 passed | 46 skipped (380)
+   Duration  63.83s (tests 86%, worker 7%, import 6%, setup 2%)
+ Test Files  5 passed (5)

@@ -1,0 +1,24 @@
+node .plan/tabs-scroll-2/probes/scroll-under-way.ts <dist>, 2027-01-02, on the fixture's build of slot c, whose code is that of c164c0f07.
+In Chromium and Firefox the wheel scrolls the bar in one step, so no scroll is under way there.
+
+chromium 158.0.8127.18
+  container-type normal, as it is: defined at -> ends at (writes): 150 -> 150 (1), 150 -> 150 (1), 150 -> 150 (1)
+  container-type normal, no write: defined at -> ends at (writes): 150 -> 150 (0), 150 -> 150 (0), 150 -> 150 (0)
+  container-type normal, only a moved bar: defined at -> ends at (writes): 150 -> 150 (0), 150 -> 150 (0), 150 -> 150 (0)
+  container-type inline-size, as it is: defined at -> ends at (writes): 150 -> 150 (1), 150 -> 150 (1), 150 -> 150 (1)
+  container-type inline-size, no write: defined at -> ends at (writes): 150 -> 150 (0), 150 -> 150 (0), 150 -> 150 (0)
+  container-type inline-size, only a moved bar: defined at -> ends at (writes): 150 -> 150 (0), 150 -> 150 (0), 150 -> 150 (0)
+firefox 159.0
+  container-type normal, as it is: defined at -> ends at (writes): 150 -> 150 (1), 150 -> 150 (1), 150 -> 150 (1)
+  container-type normal, no write: defined at -> ends at (writes): 150 -> 150 (0), 150 -> 150 (0), 150 -> 150 (0)
+  container-type normal, only a moved bar: defined at -> ends at (writes): 150 -> 150 (0), 150 -> 150 (0), 150 -> 150 (0)
+  container-type inline-size, as it is: defined at -> ends at (writes): 150 -> 150 (1), 150 -> 150 (1), 150 -> 150 (1)
+  container-type inline-size, no write: defined at -> ends at (writes): 150 -> 150 (0), 150 -> 150 (0), 150 -> 150 (0)
+  container-type inline-size, only a moved bar: defined at -> ends at (writes): 150 -> 150 (0), 150 -> 150 (0), 150 -> 150 (0)
+webkit 27.2
+  container-type normal, as it is: defined at -> ends at (writes): 14 -> 14 (1), 43 -> 43 (1), 32 -> 32 (1)
+  container-type normal, no write: defined at -> ends at (writes): 46 -> 150 (0), 22 -> 150 (0), 11 -> 150 (0)
+  container-type normal, only a moved bar: defined at -> ends at (writes): 14 -> 150 (0), 58 -> 150 (0), 23 -> 150 (0)
+  container-type inline-size, as it is: defined at -> ends at (writes): 3 -> 3 (1), 13 -> 13 (1), 15 -> 15 (1)
+  container-type inline-size, no write: defined at -> ends at (writes): 24 -> 0 (0), 7 -> 0 (0), 6 -> 0 (0)
+  container-type inline-size, only a moved bar: defined at -> ends at (writes): 11 -> 11 (1), 10 -> 10 (1), 44 -> 44 (1)
