@@ -1,0 +1,134 @@
+The recheck of pull request #1371 at e171d4d44, on 2027-01-02. The source and the tests are those of 337501395.
+One engine at a time, while other sessions used the machine.
+
+=== The affected files, unmutated ===
+The same 24 files as in runs.txt.
+affected | chromium | 24 passed (24) | 2190 passed | 11 skipped (2201)
+affected | firefox | 24 passed (24) | 2162 passed | 39 skipped (2201)
+affected | webkit | 24 passed (24) | 2158 passed | 43 skipped (2201)
+
+=== Mutations of ripple.ts ===
+tests/core/animations/ripple.browser.test.ts and tests/list/sortable-list.browser.test.ts, -t 'useRipple|touch|tapped'.
+the source as it is | chromium | 2 passed (2) | 53 passed | 228 skipped (281)
+lostpointercapture, 1407736ba | chromium | 1 failed | 1 passed (2) | 4 failed | 49 passed | 228 skipped (281)
+    useRipple when the page moves or releases the capture of a touch > should draw no wave for a touch that another element captures in pointerdown and that moves after the delay of its wave (#1372)
+    useRipple when the page moves or releases the capture of a touch > should draw no wave for a touch that another element captures in pointerdown and that moves during the delay of its wave (#1372)
+    useRipple when the page moves or releases the capture of a touch > should show one wave until the release of a touch at whose move the page gives the button the capture (#1372)
+    useRipple when the page moves or releases the capture of a touch > should show one wave until the release of a touch at whose move the page releases the capture (#1372)
+    > AssertionError: expected 2 to be +0 // Object.is equality
+    > Caused by: Error: Matcher did not succeed in time.
+    > AssertionError: expected [ 1, 3, true ] to deeply equal [ 1, 2, false ]
+no leave of a touch | chromium | 2 failed (2) | 6 failed | 47 passed | 228 skipped (281)
+    mx-sortable-list touch > should end the press wave of a button item after a touch with which the page scrolls (#1366)
+    mx-sortable-list touch > should end the press wave of a button item after a touch with which the item moves (#1366)
+    mx-sortable-list touch > should draw no press wave on an icon button whose touch drags the item after the delay of its wave (#1372)
+    mx-sortable-list touch > should draw no press wave on an icon button whose touch drags the item during the delay of its wave (#1372)
+    useRipple when the page moves or releases the capture of a touch > should draw no wave for a touch that another element captures in pointerdown and that moves after the delay of its wave (#1372)
+    useRipple when the page moves or releases the capture of a touch > should draw no wave for a touch that another element captures in pointerdown and that moves during the delay of its wave (#1372)
+    > AssertionError: expected 2 to be +0 // Object.is equality
+    > Caused by: Error: Matcher did not succeed in time.
+the leave after a release ends the press too | chromium | 2 failed (2) | 3 failed | 50 passed | 228 skipped (281)
+    mx-sortable-list touch > should start one press wave on an icon button that is tapped (#1372)
+    useRipple when the page moves or releases the capture of a touch > should show one wave until the release of a touch at whose move the page gives the button the capture (#1372)
+    useRipple when the page moves or releases the capture of a touch > should show one wave until the release of a touch at whose move the page releases the capture (#1372)
+    > AssertionError: expected [ [ [ …(2) ], { …(4) } ], …(1) ] to have a length of 1 but got 2
+the leave during the delay ends nothing | chromium | 2 failed (2) | 2 failed | 51 passed | 228 skipped (281)
+    mx-sortable-list touch > should draw no press wave on an icon button whose touch drags the item during the delay of its wave (#1372)
+    useRipple when the page moves or releases the capture of a touch > should draw no wave for a touch that another element captures in pointerdown and that moves during the delay of its wave (#1372)
+    > AssertionError: expected 2 to be +0 // Object.is equality
+    > Caused by: Error: Matcher did not succeed in time.
+another pointer's leave ends the press too | chromium | 1 failed | 1 passed (2) | 1 failed | 52 passed | 228 skipped (281)
+    useRipple when the page moves or releases the capture of a touch > should keep the wave of a finger that holds while a second finger taps (#1372)
+    > AssertionError: expected [ [ false ], 3, true ] to deeply equal [ [ false ], 2, false ]
+
+=== The press matrix (probes/press-matrix.browser.test.ts.txt) ===
+<kind of press> :: <waves that started>, <animations of the ripple left about 0.5 s after the press> :: <elements>
+=== no leave of a touch | firefox
+dispatched touch: hold :: 1 waves, 0 left :: 18 mx-button mx-button-card mx-carousel-button-item mx-checkbox mx-fab mx-fab-menu-item mx-filter-chip mx-icon-button mx-input-chip mx-link-button mx-list-button-item mx-list-link-item mx-navigation-item mx-radio mx-search-bar mx-switch mx-switch-button mx-tab
+dispatched touch: taken in the delay :: 0 waves, 0 left :: 1 mx-input-chip
+dispatched touch: taken in the delay :: 1 waves, 2 left :: 17 mx-button mx-button-card mx-carousel-button-item mx-checkbox mx-fab mx-fab-menu-item mx-filter-chip mx-icon-button mx-link-button mx-list-button-item mx-list-link-item mx-navigation-item mx-radio mx-search-bar mx-switch mx-switch-button mx-tab
+dispatched touch: taken in the hold :: 0 waves, 0 left :: 1 mx-input-chip
+dispatched touch: taken in the hold :: 1 waves, 2 left :: 17 mx-button mx-button-card mx-carousel-button-item mx-checkbox mx-fab mx-fab-menu-item mx-filter-chip mx-icon-button mx-link-button mx-list-button-item mx-list-link-item mx-navigation-item mx-radio mx-search-bar mx-switch mx-switch-button mx-tab
+dispatched touch: tap :: 1 waves, 0 left :: 18 mx-button mx-button-card mx-carousel-button-item mx-checkbox mx-fab mx-fab-menu-item mx-filter-chip mx-icon-button mx-input-chip mx-link-button mx-list-button-item mx-list-link-item mx-navigation-item mx-radio mx-search-bar mx-switch mx-switch-button mx-tab
+=== no leave of a touch | webkit
+dispatched touch: hold :: 1 waves, 0 left :: 18 mx-button mx-button-card mx-carousel-button-item mx-checkbox mx-fab mx-fab-menu-item mx-filter-chip mx-icon-button mx-input-chip mx-link-button mx-list-button-item mx-list-link-item mx-navigation-item mx-radio mx-search-bar mx-switch mx-switch-button mx-tab
+dispatched touch: taken in the delay :: 0 waves, 0 left :: 1 mx-input-chip
+dispatched touch: taken in the delay :: 1 waves, 2 left :: 17 mx-button mx-button-card mx-carousel-button-item mx-checkbox mx-fab mx-fab-menu-item mx-filter-chip mx-icon-button mx-link-button mx-list-button-item mx-list-link-item mx-navigation-item mx-radio mx-search-bar mx-switch mx-switch-button mx-tab
+dispatched touch: taken in the hold :: 0 waves, 0 left :: 1 mx-input-chip
+dispatched touch: taken in the hold :: 1 waves, 2 left :: 17 mx-button mx-button-card mx-carousel-button-item mx-checkbox mx-fab mx-fab-menu-item mx-filter-chip mx-icon-button mx-link-button mx-list-button-item mx-list-link-item mx-navigation-item mx-radio mx-search-bar mx-switch mx-switch-button mx-tab
+dispatched touch: tap :: 1 waves, 0 left :: 18 mx-button mx-button-card mx-carousel-button-item mx-checkbox mx-fab mx-fab-menu-item mx-filter-chip mx-icon-button mx-input-chip mx-link-button mx-list-button-item mx-list-link-item mx-navigation-item mx-radio mx-search-bar mx-switch mx-switch-button mx-tab
+=== e171d4d44 | chromium
+dispatched touch: hold :: 1 waves, 0 left :: 18 mx-button mx-button-card mx-carousel-button-item mx-checkbox mx-fab mx-fab-menu-item mx-filter-chip mx-icon-button mx-input-chip mx-link-button mx-list-button-item mx-list-link-item mx-navigation-item mx-radio mx-search-bar mx-switch mx-switch-button mx-tab
+dispatched touch: taken in the delay :: 0 waves, 0 left :: 18 mx-button mx-button-card mx-carousel-button-item mx-checkbox mx-fab mx-fab-menu-item mx-filter-chip mx-icon-button mx-input-chip mx-link-button mx-list-button-item mx-list-link-item mx-navigation-item mx-radio mx-search-bar mx-switch mx-switch-button mx-tab
+dispatched touch: taken in the hold :: 0 waves, 0 left :: 1 mx-input-chip
+dispatched touch: taken in the hold :: 1 waves, 0 left :: 17 mx-button mx-button-card mx-carousel-button-item mx-checkbox mx-fab mx-fab-menu-item mx-filter-chip mx-icon-button mx-link-button mx-list-button-item mx-list-link-item mx-navigation-item mx-radio mx-search-bar mx-switch mx-switch-button mx-tab
+dispatched touch: tap :: 1 waves, 0 left :: 18 mx-button mx-button-card mx-carousel-button-item mx-checkbox mx-fab mx-fab-menu-item mx-filter-chip mx-icon-button mx-input-chip mx-link-button mx-list-button-item mx-list-link-item mx-navigation-item mx-radio mx-search-bar mx-switch mx-switch-button mx-tab
+key Enter :: 0 waves, 0 left :: 2 mx-checkbox mx-radio
+key Enter :: 1 waves, 0 left :: 16 mx-button mx-button-card mx-carousel-button-item mx-fab mx-fab-menu-item mx-filter-chip mx-icon-button mx-input-chip mx-link-button mx-list-button-item mx-list-link-item mx-navigation-item mx-search-bar mx-switch mx-switch-button mx-tab
+key Space :: 0 waves, 0 left :: 3 mx-link-button mx-list-link-item mx-navigation-item
+key Space :: 1 waves, 0 left :: 15 mx-button mx-button-card mx-carousel-button-item mx-checkbox mx-fab mx-fab-menu-item mx-filter-chip mx-icon-button mx-input-chip mx-list-button-item mx-radio mx-search-bar mx-switch mx-switch-button mx-tab
+mouse click :: 1 waves, 0 left :: 18 mx-button mx-button-card mx-carousel-button-item mx-checkbox mx-fab mx-fab-menu-item mx-filter-chip mx-icon-button mx-input-chip mx-link-button mx-list-button-item mx-list-link-item mx-navigation-item mx-radio mx-search-bar mx-switch mx-switch-button mx-tab
+mouse, captured by another at the first move :: 1 waves, 0 left :: 18 mx-button mx-button-card mx-carousel-button-item mx-checkbox mx-fab mx-fab-menu-item mx-filter-chip mx-icon-button mx-input-chip mx-link-button mx-list-button-item mx-list-link-item mx-navigation-item mx-radio mx-search-bar mx-switch mx-switch-button mx-tab
+mouse, captured by the host itself :: 1 waves, 0 left :: 17 mx-button mx-button-card mx-carousel-button-item mx-checkbox mx-fab mx-fab-menu-item mx-filter-chip mx-icon-button mx-link-button mx-list-button-item mx-list-link-item mx-navigation-item mx-radio mx-search-bar mx-switch mx-switch-button mx-tab
+mouse, captured by the host itself :: 2 waves, 0 left :: 1 mx-input-chip
+pen click :: 1 waves, 0 left :: 18 mx-button mx-button-card mx-carousel-button-item mx-checkbox mx-fab mx-fab-menu-item mx-filter-chip mx-icon-button mx-input-chip mx-link-button mx-list-button-item mx-list-link-item mx-navigation-item mx-radio mx-search-bar mx-switch mx-switch-button mx-tab
+script click :: 0 waves, 0 left :: 2 mx-list-button-item mx-list-link-item
+script click :: 1 waves, 0 left :: 16 mx-button mx-button-card mx-carousel-button-item mx-checkbox mx-fab mx-fab-menu-item mx-filter-chip mx-icon-button mx-input-chip mx-link-button mx-navigation-item mx-radio mx-search-bar mx-switch mx-switch-button mx-tab
+touch hold :: 1 waves, 0 left :: 18 mx-button mx-button-card mx-carousel-button-item mx-checkbox mx-fab mx-fab-menu-item mx-filter-chip mx-icon-button mx-input-chip mx-link-button mx-list-button-item mx-list-link-item mx-navigation-item mx-radio mx-search-bar mx-switch mx-switch-button mx-tab
+touch hold, captured by another at pointerdown :: 2 waves, 0 left :: 18 mx-button mx-button-card mx-carousel-button-item mx-checkbox mx-fab mx-fab-menu-item mx-filter-chip mx-icon-button mx-input-chip mx-link-button mx-list-button-item mx-list-link-item mx-navigation-item mx-radio mx-search-bar mx-switch mx-switch-button mx-tab
+touch hold, captured by another at the first move :: 2 waves, 0 left :: 18 mx-button mx-button-card mx-carousel-button-item mx-checkbox mx-fab mx-fab-menu-item mx-filter-chip mx-icon-button mx-input-chip mx-link-button mx-list-button-item mx-list-link-item mx-navigation-item mx-radio mx-search-bar mx-switch mx-switch-button mx-tab
+touch hold, captured by the host itself :: 1 waves, 0 left :: 15 mx-button mx-button-card mx-carousel-button-item mx-checkbox mx-fab mx-fab-menu-item mx-filter-chip mx-icon-button mx-link-button mx-navigation-item mx-radio mx-search-bar mx-switch mx-switch-button mx-tab
+touch hold, captured by the host itself :: 2 waves, 0 left :: 3 mx-input-chip mx-list-button-item mx-list-link-item
+touch hold, captured by the host itself at the first move :: 1 waves, 0 left :: 15 mx-button mx-button-card mx-carousel-button-item mx-checkbox mx-fab mx-fab-menu-item mx-filter-chip mx-icon-button mx-link-button mx-navigation-item mx-radio mx-search-bar mx-switch mx-switch-button mx-tab
+touch hold, captured by the host itself at the first move :: 2 waves, 0 left :: 3 mx-input-chip mx-list-button-item mx-list-link-item
+touch hold, its capture released by the page :: 1 waves, 0 left :: 18 mx-button mx-button-card mx-carousel-button-item mx-checkbox mx-fab mx-fab-menu-item mx-filter-chip mx-icon-button mx-input-chip mx-link-button mx-list-button-item mx-list-link-item mx-navigation-item mx-radio mx-search-bar mx-switch mx-switch-button mx-tab
+touch hold, its capture released by the page at the first move :: 1 waves, 0 left :: 17 mx-button mx-button-card mx-carousel-button-item mx-checkbox mx-fab mx-fab-menu-item mx-filter-chip mx-icon-button mx-link-button mx-list-button-item mx-list-link-item mx-navigation-item mx-radio mx-search-bar mx-switch mx-switch-button mx-tab
+touch hold, its capture released by the page at the first move :: 2 waves, 0 left :: 1 mx-input-chip
+touch swipe that scrolls the page :: 1 waves, 0 left :: 18 mx-button mx-button-card mx-carousel-button-item mx-checkbox mx-fab mx-fab-menu-item mx-filter-chip mx-icon-button mx-input-chip mx-link-button mx-list-button-item mx-list-link-item mx-navigation-item mx-radio mx-search-bar mx-switch mx-switch-button mx-tab
+touch tap :: 1 waves, 0 left :: 18 mx-button mx-button-card mx-carousel-button-item mx-checkbox mx-fab mx-fab-menu-item mx-filter-chip mx-icon-button mx-input-chip mx-link-button mx-list-button-item mx-list-link-item mx-navigation-item mx-radio mx-search-bar mx-switch mx-switch-button mx-tab
+touch tap, captured by another at pointerdown :: 1 waves, 0 left :: 18 mx-button mx-button-card mx-carousel-button-item mx-checkbox mx-fab mx-fab-menu-item mx-filter-chip mx-icon-button mx-input-chip mx-link-button mx-list-button-item mx-list-link-item mx-navigation-item mx-radio mx-search-bar mx-switch mx-switch-button mx-tab
+touch tap, captured by the host itself :: 1 waves, 0 left :: 18 mx-button mx-button-card mx-carousel-button-item mx-checkbox mx-fab mx-fab-menu-item mx-filter-chip mx-icon-button mx-input-chip mx-link-button mx-list-button-item mx-list-link-item mx-navigation-item mx-radio mx-search-bar mx-switch mx-switch-button mx-tab
+touch tap, disabled at pointerdown :: 0 waves, 0 left :: 18 mx-button mx-button-card mx-carousel-button-item mx-checkbox mx-fab mx-fab-menu-item mx-filter-chip mx-icon-button mx-input-chip mx-link-button mx-list-button-item mx-list-link-item mx-navigation-item mx-radio mx-search-bar mx-switch mx-switch-button mx-tab
+touch tap, its capture released by the page :: 1 waves, 0 left :: 18 mx-button mx-button-card mx-carousel-button-item mx-checkbox mx-fab mx-fab-menu-item mx-filter-chip mx-icon-button mx-input-chip mx-link-button mx-list-button-item mx-list-link-item mx-navigation-item mx-radio mx-search-bar mx-switch mx-switch-button mx-tab
+=== e171d4d44 | firefox
+dispatched touch: hold :: 1 waves, 0 left :: 18 mx-button mx-button-card mx-carousel-button-item mx-checkbox mx-fab mx-fab-menu-item mx-filter-chip mx-icon-button mx-input-chip mx-link-button mx-list-button-item mx-list-link-item mx-navigation-item mx-radio mx-search-bar mx-switch mx-switch-button mx-tab
+dispatched touch: taken in the delay :: 0 waves, 0 left :: 18 mx-button mx-button-card mx-carousel-button-item mx-checkbox mx-fab mx-fab-menu-item mx-filter-chip mx-icon-button mx-input-chip mx-link-button mx-list-button-item mx-list-link-item mx-navigation-item mx-radio mx-search-bar mx-switch mx-switch-button mx-tab
+dispatched touch: taken in the hold :: 0 waves, 0 left :: 1 mx-input-chip
+dispatched touch: taken in the hold :: 1 waves, 0 left :: 17 mx-button mx-button-card mx-carousel-button-item mx-checkbox mx-fab mx-fab-menu-item mx-filter-chip mx-icon-button mx-link-button mx-list-button-item mx-list-link-item mx-navigation-item mx-radio mx-search-bar mx-switch mx-switch-button mx-tab
+dispatched touch: tap :: 1 waves, 0 left :: 18 mx-button mx-button-card mx-carousel-button-item mx-checkbox mx-fab mx-fab-menu-item mx-filter-chip mx-icon-button mx-input-chip mx-link-button mx-list-button-item mx-list-link-item mx-navigation-item mx-radio mx-search-bar mx-switch mx-switch-button mx-tab
+key Enter :: 0 waves, 0 left :: 2 mx-checkbox mx-radio
+key Enter :: 1 waves, 0 left :: 16 mx-button mx-button-card mx-carousel-button-item mx-fab mx-fab-menu-item mx-filter-chip mx-icon-button mx-input-chip mx-link-button mx-list-button-item mx-list-link-item mx-navigation-item mx-search-bar mx-switch mx-switch-button mx-tab
+key Space :: 0 waves, 0 left :: 3 mx-link-button mx-list-link-item mx-navigation-item
+key Space :: 1 waves, 0 left :: 15 mx-button mx-button-card mx-carousel-button-item mx-checkbox mx-fab mx-fab-menu-item mx-filter-chip mx-icon-button mx-input-chip mx-list-button-item mx-radio mx-search-bar mx-switch mx-switch-button mx-tab
+mouse click :: 1 waves, 0 left :: 18 mx-button mx-button-card mx-carousel-button-item mx-checkbox mx-fab mx-fab-menu-item mx-filter-chip mx-icon-button mx-input-chip mx-link-button mx-list-button-item mx-list-link-item mx-navigation-item mx-radio mx-search-bar mx-switch mx-switch-button mx-tab
+mouse, captured by another at the first move :: 1 waves, 0 left :: 18 mx-button mx-button-card mx-carousel-button-item mx-checkbox mx-fab mx-fab-menu-item mx-filter-chip mx-icon-button mx-input-chip mx-link-button mx-list-button-item mx-list-link-item mx-navigation-item mx-radio mx-search-bar mx-switch mx-switch-button mx-tab
+mouse, captured by the host itself :: 1 waves, 0 left :: 17 mx-button mx-button-card mx-carousel-button-item mx-checkbox mx-fab mx-fab-menu-item mx-filter-chip mx-icon-button mx-link-button mx-list-button-item mx-list-link-item mx-navigation-item mx-radio mx-search-bar mx-switch mx-switch-button mx-tab
+mouse, captured by the host itself :: 2 waves, 0 left :: 1 mx-input-chip
+script click :: 0 waves, 0 left :: 2 mx-list-button-item mx-list-link-item
+script click :: 1 waves, 0 left :: 16 mx-button mx-button-card mx-carousel-button-item mx-checkbox mx-fab mx-fab-menu-item mx-filter-chip mx-icon-button mx-input-chip mx-link-button mx-navigation-item mx-radio mx-search-bar mx-switch mx-switch-button mx-tab
+=== e171d4d44 | webkit
+dispatched touch: hold :: 1 waves, 0 left :: 18 mx-button mx-button-card mx-carousel-button-item mx-checkbox mx-fab mx-fab-menu-item mx-filter-chip mx-icon-button mx-input-chip mx-link-button mx-list-button-item mx-list-link-item mx-navigation-item mx-radio mx-search-bar mx-switch mx-switch-button mx-tab
+dispatched touch: taken in the delay :: 0 waves, 0 left :: 18 mx-button mx-button-card mx-carousel-button-item mx-checkbox mx-fab mx-fab-menu-item mx-filter-chip mx-icon-button mx-input-chip mx-link-button mx-list-button-item mx-list-link-item mx-navigation-item mx-radio mx-search-bar mx-switch mx-switch-button mx-tab
+dispatched touch: taken in the hold :: 0 waves, 0 left :: 1 mx-input-chip
+dispatched touch: taken in the hold :: 1 waves, 0 left :: 17 mx-button mx-button-card mx-carousel-button-item mx-checkbox mx-fab mx-fab-menu-item mx-filter-chip mx-icon-button mx-link-button mx-list-button-item mx-list-link-item mx-navigation-item mx-radio mx-search-bar mx-switch mx-switch-button mx-tab
+dispatched touch: tap :: 1 waves, 0 left :: 18 mx-button mx-button-card mx-carousel-button-item mx-checkbox mx-fab mx-fab-menu-item mx-filter-chip mx-icon-button mx-input-chip mx-link-button mx-list-button-item mx-list-link-item mx-navigation-item mx-radio mx-search-bar mx-switch mx-switch-button mx-tab
+key Enter :: 0 waves, 0 left :: 2 mx-checkbox mx-radio
+key Enter :: 1 waves, 0 left :: 16 mx-button mx-button-card mx-carousel-button-item mx-fab mx-fab-menu-item mx-filter-chip mx-icon-button mx-input-chip mx-link-button mx-list-button-item mx-list-link-item mx-navigation-item mx-search-bar mx-switch mx-switch-button mx-tab
+key Space :: 0 waves, 0 left :: 3 mx-link-button mx-list-link-item mx-navigation-item
+key Space :: 1 waves, 0 left :: 15 mx-button mx-button-card mx-carousel-button-item mx-checkbox mx-fab mx-fab-menu-item mx-filter-chip mx-icon-button mx-input-chip mx-list-button-item mx-radio mx-search-bar mx-switch mx-switch-button mx-tab
+mouse click :: 1 waves, 0 left :: 18 mx-button mx-button-card mx-carousel-button-item mx-checkbox mx-fab mx-fab-menu-item mx-filter-chip mx-icon-button mx-input-chip mx-link-button mx-list-button-item mx-list-link-item mx-navigation-item mx-radio mx-search-bar mx-switch mx-switch-button mx-tab
+mouse, captured by another at the first move :: 1 waves, 0 left :: 18 mx-button mx-button-card mx-carousel-button-item mx-checkbox mx-fab mx-fab-menu-item mx-filter-chip mx-icon-button mx-input-chip mx-link-button mx-list-button-item mx-list-link-item mx-navigation-item mx-radio mx-search-bar mx-switch mx-switch-button mx-tab
+mouse, captured by the host itself :: 1 waves, 0 left :: 17 mx-button mx-button-card mx-carousel-button-item mx-checkbox mx-fab mx-fab-menu-item mx-filter-chip mx-icon-button mx-link-button mx-list-button-item mx-list-link-item mx-navigation-item mx-radio mx-search-bar mx-switch mx-switch-button mx-tab
+mouse, captured by the host itself :: 2 waves, 0 left :: 1 mx-input-chip
+script click :: 0 waves, 0 left :: 2 mx-list-button-item mx-list-link-item
+script click :: 1 waves, 0 left :: 16 mx-button mx-button-card mx-carousel-button-item mx-checkbox mx-fab mx-fab-menu-item mx-filter-chip mx-icon-button mx-input-chip mx-link-button mx-navigation-item mx-radio mx-search-bar mx-switch mx-switch-button mx-tab
+
+=== The matrix against the ripple of b45776b88, in Chromium (press-matrix.txt) ===
+<waves>/<animations left>, at b45776b88 -> at e171d4d44. Every press that isn't here is the same.
+dispatched touch: taken in the delay 1/2 -> 0/0 (17) mx-button mx-icon-button mx-link-button mx-switch-button mx-button-card mx-carousel-button-item mx-checkbox mx-filter-chip mx-fab mx-fab-menu-item mx-list-button-item mx-list-link-item mx-navigation-item mx-radio mx-search-bar mx-switch mx-tab
+dispatched touch: taken in the hold 1/2 -> 1/0 (17) mx-button mx-icon-button mx-link-button mx-switch-button mx-button-card mx-carousel-button-item mx-checkbox mx-filter-chip mx-fab mx-fab-menu-item mx-list-button-item mx-list-link-item mx-navigation-item mx-radio mx-search-bar mx-switch mx-tab
+touch hold, captured by another at pointerdown 1/2 -> 2/0 (18) all
+touch hold, captured by another at the first move 1/2 -> 2/0 (18) all
+touch tap, captured by another at pointerdown 1/2 -> 1/0 (18) all
+touch tap, disabled at pointerdown 1/0 -> 0/0 (18) all
+In Firefox and WebKit, no count differs from that of ad6b34b38.
