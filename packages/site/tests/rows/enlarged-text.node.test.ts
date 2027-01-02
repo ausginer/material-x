@@ -1,6 +1,6 @@
 /**
- * The rows of the pages on a small phone that enlarges them, ET1 to ET8 and
- * ET10 (`repo:RD-292`, #1339), read from the built pages in the engine of the
+ * The rows of the pages on a small phone that enlarges them, ET1 to ET8, ET10
+ * and ET11 (`repo:RD-292`, #1339), read from the built pages in the engine of the
  * project. Every text is enlarged with `text-size-adjust`, which acts only in
  * Chromium's emulation of a phone, so those rows run in Chromium alone.
  */
@@ -54,6 +54,12 @@ const ENLARGED: Case = {
   style: 'html { text-size-adjust: 200% !important; }',
 };
 const CASES = ENGINE === 'chromium' ? [NARROW, ENLARGED] : [NARROW];
+/** Here, columns of Home's size chart are only as wide as their longest word. */
+const WIDER: Case = {
+  ...ENLARGED,
+  name: 'at 340px with every text at 200%',
+  width: 340,
+};
 
 let browser: Browser;
 let server: SiteServer;
@@ -368,62 +374,100 @@ describe('ET5: nothing is cut off or covered', () => {
 
         try {
           await expect(
-            page.locator(selector).evaluateAll((cards) =>
-              cards.flatMap((card) => {
-                const end =
-                  card.getBoundingClientRect().right -
-                  Number.parseFloat(getComputedStyle(card).paddingInlineEnd);
+            page.locator(selector).evaluateAll((cards) => {
+              const range = document.createRange();
 
-                // The link buttons' row takes 1px of the padding.
-                return [
+              return cards.flatMap((card) => {
+                const padding = Number.parseFloat(
+                  getComputedStyle(card).paddingInlineEnd,
+                );
+                const end = card.getBoundingClientRect().right - padding;
+                const texts = document.createTreeWalker(
+                  card,
+                  NodeFilter.SHOW_TEXT,
+                );
+                const parts: Array<
+                  Readonly<{ name: string; element: Element; right: number }>
+                > = [
                   ...card.querySelectorAll(':scope > *, :scope > div > *'),
-                ]
-                  .filter((part) => !part.closest('.table-scroll'))
-                  .filter(
-                    (part) => part.getBoundingClientRect().right > end + 1.5,
-                  )
-                  .map(
-                    ({ localName, classList }) =>
-                      `${localName}.${classList.value}`,
-                  );
-              }),
-            ),
+                ].map((element) => ({
+                  name: `${element.localName}.${element.classList.value}`,
+                  element,
+                  right: element.getBoundingClientRect().right,
+                }));
+
+                while (texts.nextNode()) {
+                  const text = texts.currentNode as Text;
+                  range.selectNodeContents(text);
+
+                  for (const { right } of range.getClientRects()) {
+                    parts.push({
+                      name: text.data.trim(),
+                      element: text.parentElement!,
+                      right,
+                    });
+                  }
+                }
+
+                return parts
+                  .filter(({ element }) => !element.closest('.table-scroll'))
+                  .map(({ name, element, right }) => {
+                    // The parts that may go into the padding, and how far.
+                    let limit = 0;
+
+                    if (element.closest('.component-links')) {
+                      limit = 4;
+                    } else if (element.matches('.why-reasons *')) {
+                      limit = 8;
+                    } else if (element.matches('.why-size')) {
+                      limit = padding;
+                    }
+
+                    return { name, past: right - end, limit };
+                  })
+                  .filter(({ past, limit }) => past > limit + 0.1)
+                  .map(({ name, past }) => `${name}: ${past}px`);
+              });
+            }),
           ).resolves.toEqual([]);
         } finally {
           await page.context().close();
         }
       });
     }
+  }
 
-    it(`should keep the names of Home's size chart apart ${current.name}`, async () => {
+  for (const current of ENGINE === 'chromium' ? [...CASES, WIDER] : CASES) {
+    it(`should keep two names of Home's size chart at least 7px apart ${current.name}`, async () => {
       const page = await open(HOME, current);
 
       try {
         await expect(
           page.locator('.size-chart code').evaluateAll((names) => {
-            const words = names.map((name) => {
+            const lines = names.flatMap((name) => {
               const range = document.createRange();
               range.selectNodeContents(name);
 
-              return {
-                name: name.textContent,
-                box: range.getBoundingClientRect(),
-              };
+              return [...range.getClientRects()].map((box) => ({ name, box }));
             });
 
-            return words.flatMap(({ name, box }, index) =>
-              words
+            return lines.flatMap(({ name, box }, index) =>
+              lines
                 .slice(index + 1)
                 .filter(
-                  ({ box: other }) =>
-                    Math.min(box.right, other.right) -
-                      Math.max(box.left, other.left) >
-                      0 &&
+                  ({ name: otherName, box: other }) =>
+                    otherName !== name &&
+                    Math.max(box.left, other.left) -
+                      Math.min(box.right, other.right) <
+                      7 &&
                     Math.min(box.bottom, other.bottom) -
                       Math.max(box.top, other.top) >
                       0,
                 )
-                .map((other) => `${name} meets ${other.name}`),
+                .map(
+                  (other) =>
+                    `${name.textContent} meets ${other.name.textContent}`,
+                ),
             );
           }),
         ).resolves.toEqual([]);
@@ -639,6 +683,49 @@ describe('ET10: the previous and next cards at their own size', () => {
         if (tops === 1) {
           expect(Math.abs(widths[0]! - widths[1]!)).toBeLessThanOrEqual(2);
         }
+      } finally {
+        await page.context().close();
+      }
+    });
+  }
+});
+
+describe("ET11: Home's table of packages", () => {
+  for (const current of CASES) {
+    it(`should have no badge over a package's name, and each link on one line, ${current.name}`, async () => {
+      const page = await open(HOME, current);
+
+      try {
+        const rows = await page
+          .locator('.home-packages tbody tr')
+          .evaluateAll((packages) => {
+            const range = document.createRange();
+
+            return packages.map((row) => {
+              const badge = row
+                .querySelector('.label')!
+                .getBoundingClientRect();
+              range.selectNodeContents(row.querySelector('code')!);
+              const isCovered = [...range.getClientRects()].some(
+                ({ left, top, right, bottom }) =>
+                  Math.min(right, badge.right) > Math.max(left, badge.left) &&
+                  Math.min(bottom, badge.bottom) > Math.max(top, badge.top),
+              );
+              range.selectNodeContents(row.querySelector('.site-link')!);
+
+              return {
+                isCovered,
+                linkLines: new Set(
+                  [...range.getClientRects()].map(({ top }) => top),
+                ).size,
+              };
+            });
+          });
+
+        expect(rows.length).toBeGreaterThan(0);
+        expect(rows).toEqual(
+          rows.map(() => ({ isCovered: false, linkLines: 1 })),
+        );
       } finally {
         await page.context().close();
       }

@@ -141,6 +141,19 @@ const githubLabel =
     <style is:inline set:html={ICON_FONT_RULES}></style>
     {/* The head's script and the picker write the picked theme's colors here. */}
     <style is:inline id={PICKED_THEME_ID}></style>
+    {/* Between two pages, the whole page cross-fades as one image, for the
+    250ms that the user agent gives a view transition, and changes at once
+    under reduced motion (`repo:RD-193`). The rule is in the page and not in a
+    style sheet, because the build can write a sheet as a file, and Chromium can
+    reach the new page's first frame before it has read the rule there. That
+    page then has no fade. */}
+    <style is:inline>
+      @media (prefers-reduced-motion: no-preference) {
+        @view-transition {
+          navigation: auto;
+        }
+      }
+    </style>
     <script is:inline set:html={headScript} />
     <link rel="stylesheet" href={url('theme.css')} />
     <slot name="head" />

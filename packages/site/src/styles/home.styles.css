@@ -125,7 +125,10 @@
 .home-buttons {
   display: flex;
   flex-wrap: wrap;
-  /* A button has no greatest height, so the row would stretch it. */
+  /*
+   * `chrome.styles.css` takes away the greatest height of these buttons, so the
+   * row would stretch them.
+   */
   align-items: start;
   gap: 12px;
 
@@ -285,10 +288,7 @@
   line-height: var(--md-sys-typescale-body-small-line-height);
 }
 
-/*
- * Four columns, or fewer where a name's longest word is wider than its column
- * and half of the gap on each side.
- */
+/* Four columns, or fewer where a name's longest word is wider than its column. */
 .size-chart {
   display: flex;
   flex-wrap: wrap;
@@ -304,15 +304,7 @@
     text-align: center;
   }
 
-  /*
-   * A word that is wider than its column goes past both edges, into the gaps.
-   * The margin lets the column be a gap narrower than the word, so two words
-   * don't meet. The padding gives the text's lines the column's own width: its
-   * percentage makes it zero where the engine computes the column's least width.
-   */
   code {
-    margin-inline: -4px;
-    padding-inline: min(4px, 100%);
     font-size: 11px;
     letter-spacing: 0;
   }
@@ -575,9 +567,14 @@
   letter-spacing: 0;
 }
 
+/*
+ * Under 840px, the name and the badge are on the first line, and the badge goes
+ * under the name where it doesn't fit beside it. The summary has a line of its
+ * own, and the link is under it.
+ */
 .home-packages tbody tr {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
+  display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 8px 24px;
   padding-block: 16px;
@@ -593,9 +590,16 @@
     text-align: start;
   }
 
+  th {
+    flex: auto;
+  }
+
+  :is(th, td:nth-of-type(2)) {
+    order: -1;
+  }
+
   td:nth-of-type(1) {
-    grid-column: 1 / -1;
-    grid-row: 2;
+    flex-basis: 100%;
   }
 
   .site-link {
@@ -749,11 +753,11 @@
   }
 
   .home-packages tbody tr {
+    display: grid;
     grid-template-columns: minmax(0, 3fr) minmax(0, 6fr) minmax(0, 2fr) auto;
 
-    td:nth-of-type(1) {
-      grid-column: auto;
-      grid-row: auto;
+    :is(th, td:nth-of-type(2)) {
+      order: 0;
     }
   }
 }
