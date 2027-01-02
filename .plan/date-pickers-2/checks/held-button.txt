@@ -1,0 +1,15 @@
+A key that is held on a native button in a shadow tree: one keydown and five repeats, and then one more press. 2027-01-02. Probe: ../probes/held-button.ts.
+"repeats without their default": a listener on the button's host prevents the default of each keydown that is a repeat.
+
+chromium | Enter | plain | {"clicks":6,"keydowns":6,"repeats":5} | clicks after one more press: 7
+chromium | Space | plain | {"clicks":1,"keydowns":6,"repeats":5} | clicks after one more press: 2
+chromium | Enter | repeats without their default | {"clicks":1,"keydowns":6,"repeats":5} | clicks after one more press: 2
+chromium | Space | repeats without their default | {"clicks":1,"keydowns":6,"repeats":5} | clicks after one more press: 2
+firefox | Enter | plain | {"clicks":6,"keydowns":6,"repeats":5} | clicks after one more press: 7
+firefox | Space | plain | {"clicks":1,"keydowns":6,"repeats":5} | clicks after one more press: 2
+firefox | Enter | repeats without their default | {"clicks":1,"keydowns":6,"repeats":5} | clicks after one more press: 2
+firefox | Space | repeats without their default | {"clicks":1,"keydowns":6,"repeats":5} | clicks after one more press: 2
+webkit | Enter | plain | {"clicks":6,"keydowns":6,"repeats":5} | clicks after one more press: 7
+webkit | Space | plain | {"clicks":1,"keydowns":6,"repeats":5} | clicks after one more press: 2
+webkit | Enter | repeats without their default | {"clicks":1,"keydowns":6,"repeats":5} | clicks after one more press: 2
+webkit | Space | repeats without their default | {"clicks":1,"keydowns":6,"repeats":5} | clicks after one more press: 2

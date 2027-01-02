@@ -1,0 +1,23 @@
+The figures of Material's date pickers page with the range selector, read 2027-01-02 in the spec copy's images. Probe: ../probes/figures.ts.
+Both are drawn at 2px for each dp: the phone's screen is 824px wide, for 412. In specs-16 it starts at 622, and in specs-17 at 1056.
+
+specs-16, in dp from the screen's start edge, or from the lower edge of the status bar:
+- A month's title starts at 36: its text is drawn from 694, and September's from 695. In specs-17 it is the same: 1128 and 1129.
+- The header: a space of 12 over the close button's 48, so the bar is 60 high. Under it, the small text has 20 (1 and 19), a space of 8, the headline 28, and a space of 16, which is 72. The divider follows at 132 and is 1 high. The token md.comp.date-picker.modal.range-selection.header.container.height is 128.
+- The line between the months and the actions is 1 high and goes from edge to edge, also under the spaces at the sides. Its color, 202 196 208, is the header divider's.
+
+Finished in 14ms on 2 files using 12 threads.
+specs-16
+  size: [2048,2024]
+  rows 632 to 668, drawn from and to: [[622,645],[694,854],[1422,1445]]
+  rows 1305 to 1342, drawn from and to: [[541,552],[622,645],[695,902],[1422,1445]]
+  column 640, each color from and to: [[230,235,"236,230,240"],[236,259,"236,195,215"],[260,260,"230,196,203"],[261,261,"233,213,222"],[262,353,"236,230,240"],[354,354,"230,196,203"],[355,355,"233,213,222"],[356,357,"236,195,215"],[358,475,"236,230,240"],[476,479,"236,195,215"]]
+  column 800, each color from and to: [[230,235,"236,230,240"],[236,267,"236,195,215"],[268,355,"236,230,240"],[356,357,"236,195,215"],[358,382,"236,230,240"],[383,384,"216,210,220"],[385,395,"236,230,240"],[396,411,"236,195,215"],[412,467,"236,230,240"],[468,499,"236,195,215"],[500,501,"202,196,208"],[502,509,"236,230,240"]]
+  column 1400, each color from and to: [[230,235,"236,230,240"],[236,267,"236,195,215"],[268,271,"236,230,240"],[272,273,"216,113,112"],[274,349,"236,230,240"],[350,351,"216,113,112"],[352,355,"236,230,240"],[356,357,"236,195,215"],[358,379,"236,230,240"],[380,380,"215,104,102"],[381,381,"213,96,93"],[382,473,"236,230,240"],[474,474,"215,104,102"],[475,475,"213,96,93"],[476,499,"236,195,215"],[500,501,"202,196,208"],[502,509,"236,230,240"]]
+  column 640, each color from and to: [[1680,1741,"236,195,215"],[1742,1743,"202,166,186"],[1744,1839,"236,195,215"]]
+  column 800, each color from and to: [[1680,1689,"236,230,240"],[1690,1690,"184,179,188"],[1691,1692,"29,27,32"],[1693,1693,"145,141,149"],[1694,1741,"236,230,240"],[1742,1743,"202,196,208"],[1744,1839,"236,230,240"]]
+specs-17
+  size: [2048,2706]
+  rows 732 to 768, drawn from and to: [[819,884],[1040,1055],[1128,1288],[1880,1895]]
+  rows 1308 to 1345, drawn from and to: [[1040,1055],[1129,1336],[1880,1895]]
+  column 1100, each color from and to: [[1780,1841,"43,41,48"],[1842,1843,"73,69,79"],[1844,1899,"43,41,48"]]

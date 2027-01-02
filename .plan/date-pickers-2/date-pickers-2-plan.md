@@ -51,7 +51,7 @@
 </mx-date-picker>
 ```
 
-**A range dialog.** The page opens it with `showModal()`. The user presses the first and the last day in months that scroll downward, or types both dates. It fills the window, or is as large as the one-date dialog with `layout="basic"`. `start` and `end` are the dates, and one `change` tells of both.
+**A range dialog.** The page opens it with `showModal()`. The user presses the first and the last day in months that scroll downward, or types both dates. It fills the window, or is as wide as the one-date dialog with `layout="basic"`. `start` and `end` are the dates, and one `change` tells of both.
 
 ```html
 <mx-modal-date-range-picker
@@ -124,7 +124,7 @@ Each is new for this element, and fails under its witness.
 | --- | --- | --- | --- |
 | DP-23 | `RD-218` 13 | The range's presses: forward, backward, the same day, and a third press | Swap the ends of a backward press |
 | DP-24 | `RD-218` 13 | The range's indicator joins the days between the ends, and is cut at the row's edges, in both directions (visual contract) | Remove the cut |
-| DP-79 | `RD-218` 10 | The user turns the wheel by a part of a month and stops: half a second later the months are where the wheel left them. The days of each month in view take a press and are in the accessibility tree. When the month with the tab stop is no longer drawn, a day in view has the tab stop, and the focus if that day had it | Use the rule or the snapping of the one-date dialog's months; hide each month but one |
+| DP-79 | `RD-218` 10 | The user turns the wheel by a part of a month and stops: half a second later the months are where the wheel left them. The days of each month in view take a press and are in the accessibility tree. At the `scroll` event at which no element draws the tab stop's day any more, a day that is in view then has the tab stop, and the focus if that day had it. Any other scroll moves neither. However many `scroll` events a turn of the wheel sends, the row passes _(amended 2027-01-02, on proof-1: the row asked for a day in view once the scroll has ended)_ | Use the rule or the snapping of the one-date dialog's months; hide each month but one; take the same day of the month at the top also when it is above the view; move the focus at each scroll |
 | DP-80 | `RD-218` 10 | In a full-screen window of 412 by 2200, the months reach the end of the calendar, at the opening and after a scroll by ten years | Draw six months |
 | DP-81 | `RD-218` 13 | In the input view, a last date before the first one keeps the dialog open at the confirm action, shows the last date's field in error and focuses it. Corrected, both dates are the value | Read each field alone, or swap the two |
 | DP-82 | `RD-218` 13 | `full-screen`, also without the attribute: the close icon, named by `closelabel`, and the confirm action are in the header, and there is no cancel action. `basic`: both actions are at the bottom, and there is no close icon (spec row). The close icon asks to close as Escape does | Draw the second pair of actions, or close without `cancel` |
@@ -139,6 +139,54 @@ Each is new for this element, and fails under its witness.
 - **DP-67:** after the page hid the picker and showed it again, the months that were in view are in view, and not the first ones. No month has a place of its own to return to.
 
 **Visual rows:** both layouts with a range over two months, the same in right-to-left, one day as a range, the input view and its error, and forced colors, in which the two ends, the days between them and today each differ.
+
+### The repair after the feature proof
+
+**Written 2027-01-02 by the architect,** on the [feature proof](../reviews/date-pickers-2/feature-proof-claude.md) of #1393 at `514b9ad00` and on the owner's answers of 2027-01-01 on the images of #1394. [`RD-218`](../decisions/RD-218.md)'s twenty-first amendment has the properties. **One implementer's session does all of it, on this branch and in #1393.**
+
+**The rulings:**
+
+| Finding | Ruling |
+| --- | --- |
+| proof-1, the row | It blocks. The picker is right, and the row asks for more than its property. DP-79 has the new text |
+| proof-1, the question | **Meant.** A scroll leaves the focus on its day while an element draws it, and the next arrow key goes back to that day (`RD-218` property 10). Nothing changes in the picker |
+| proof-2 | **It blocks, and the unit repairs it in both dialogs,** with the button for the years of `mx-modal-date-picker`. The property's first sentence holds, and the second one was an incomplete list. #1393 says that it implements property 21 for both dialogs, so it isn't a finding of its own |
+| proof-3 | The unit adds both rows, DP-96 and DP-97. A row can show the scrollbar: `tabs.spec.browser.test.ts` has one for the tabs' bar |
+| proof-4 | The unit repairs the row and the report. The value stays 56px |
+| proof-5 | The unit repairs the three comments, and each other text that says the same |
+| proof-6 | The contract was wrong and the picker is right. Property 9 now names the switch |
+
+**The owner's answers, with the values** ([reading of the figures](checks/figures.txt), which are drawn at 2px for each dp):
+
+1. **The texts of the full-screen header stay at 64px.** The spec row for the header's height reads it already. In a window of 360px, a range over two years ends with an ellipsis, as property 22 allows.
+2. **A month's title starts at 36px** from the calendar's start edge, and not at 24px. Both figures that show the range selector have it there, and neither states the number. The figures show the full-screen layout's header and the basic layout's actions in one drawing, so the value holds in both layouts.
+3. **The full-screen years go down to the window's end,** in each window in which the months do, which is up to about 2360px. By the rule of `useScrollPool`, a list of that height needs 45 rows, 135 options, and has 8 rows now. The count in the template is yours, and so is another way that draws each row down to the end.
+4. **The line over the basic dialog's actions** is the one that the list of years draws there today, in `divider.color`. Its thickness is the token `md.comp.divider.thickness`, as `mx-side-sheet` takes it. The header's line and the years' line have a literal `1px`: they take the token too, so that the three are one. The line is inside the calendar's height, so the dialog stays 572px high and keeps its top edge.
+
+**The rows.** Each fails under its witness.
+
+| Id | Property | Row | Witness |
+| --- | --- | --- | --- |
+| DP-92 | `RD-218` 21 | _In both dialogs, from the calendar and from the input view:_ Enter is pressed on the switch and held for six key events: the view changes once. After the release, a press changes it back. _In the one-date dialog:_ the same on the button with the month's name opens the years once, and on the next button goes on by six months | Leave the repeats their default; take it from every button of the dialog |
+| DP-93 | `RD-218` 13 | In both layouts and both directions, a title's text starts 36px from the calendar's start edge (spec row) | The title's place of before, 24px |
+| DP-94 | `RD-218` 13 | Full-screen, in windows of 412 by 780 and 412 by 2200: the list of years ends at the window's end with no line, and the drawn rows reach that end at the opening, after a scroll by ten rows, and after one by a part of a row. At the end of the list, the last year is in view. In `basic`, the list ends over the actions at its line | The height of before, 384px; the 24 options of before |
+| DP-95 | `RD-218` 13 | In `basic`, a line of the tokens' color and thickness is between the months and the actions, as wide as the dialog, also in a low window, and the dialog is as high as without it. `full-screen` and the input view have none (spec row) | Leave the line out; add its thickness to the dialog's height |
+| DP-96 | `RD-218` 10 | After scrolls by one month and by ten years, each drawn title has the text of its own grid's name | Draw each title once |
+| DP-97 | `RD-218` 10 | With a sheet that gives the list a scrollbar that takes room, the list's `clientWidth` is its whole width. It needs WebKit, the only engine of the gate that draws such a scrollbar in a shadow tree, as the row of the tabs' bar says. That bar scrolls sideways: if WebKit draws none in this list, the report says that no row can show it | Leave out `scrollbar-width: none` |
+
+**The work, in this order:**
+
+1. **proof-2,** in `usePickerDialog` and `useDateDialog`, with DP-92. The repeats of a held key lose their default on the two buttons that change the view. A [probe](checks/held-button.txt) shows that the button is then pressed once, and again at the next press.
+2. **proof-1:** change the row of DP-79 to its new text. Read the picker at the `scroll` event that takes the day's element, or scroll in a way that sends one event. Don't wait longer, and don't repeat the act until it passes. Run the row in WebKit at least 20 times, because it failed there in 7 of 19 tries, and say in the report how many passed.
+3. **The owner's answers 2, 3 and 4,** with DP-93 to DP-95. The row _"in a list that ends at a divider"_ opens the full-screen dialog and reads the line that goes away, so it changes with them.
+4. **proof-3:** DP-96 and DP-97.
+5. **proof-4:** the spec row's `bar` and the report. The 56px are the token's 128 for the header without the 72 that the figure has under the bar: the small text's 20, a space of 8, the headline's 28 and a space of 16. The figure's own bar is 60, a space of 12 over the close button's 48, and its header is 132. The token applies (`repo:RD-90` property 1), so the bar is 4px lower, and the close button's target, in its middle, is 4px under the edge and not 12.
+6. **proof-5:** the JSDoc of `layout`, `range.styles.css`, the documentation page and the description of #1393 say that the basic dialog is as large as the one-date dialog. It is as wide. `DateInputOptions.select` says what the texts of one field and of two give. `PickerDialogElements.calendar` says again what its element must be for each dialog.
+7. **The report:** what changed, the witnesses, the sizes, and the status of the amendment in `RD-218`, as `documentation.md` §6 says.
+
+**The images are recorded after this work.** #1394 shows the state before it and isn't merged. Every image of the range dialog with its months or its years changes. An image of `mx-modal-date-picker` that changes beyond what #1394 already shows is a defect.
+
+**Where it ends:** the seven points, pushed on this branch, with the affected files passing in Chromium and DP-79 and DP-97 in WebKit. The recheck is the reviewer's. Nothing changes in how the months of either dialog scroll.
 
 ## Unit 2: the field
 
