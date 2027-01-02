@@ -27,6 +27,13 @@
   background-color: var(--_container-color);
   color: var(--_item-selected-color);
   text-align: center;
+  /*
+   * A phone's browser that enlarges every text leaves the rows as high as they
+   * are, so they would cut the enlarged numbers. The numbers are large already,
+   * and keep their size (repo:RD-293).
+   */
+  -webkit-text-size-adjust: none;
+  text-size-adjust: none;
 }
 
 .text,

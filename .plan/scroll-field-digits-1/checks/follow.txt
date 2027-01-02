@@ -1,0 +1,9 @@
+# probes/follow.browser.test.ts, in Chromium, at 4125795cb with the repair.
+# The rows are 16px and one line of the host, whose line height is 36px.
+
+100%, enlarged before the field is drawn: row 52px, digits at 57px, the nearest number to the middle is 30, 0px from it, and the chosen one is 30
+130%, enlarged before the field is drawn: row 62.796875px, digits at 74.1px, the nearest number to the middle is 30, -6px from it, and the chosen one is 30
+200%, enlarged before the field is drawn: row 88px, digits at 114px, the nearest number to the middle is 30, 0px from it, and the chosen one is 30
+100%, enlarged while it is drawn: row 52px, digits at 57px, the nearest number to the middle is 30, 0px from it, and the chosen one is 30
+130%, enlarged while it is drawn: row 62.796875px, digits at 74.1px, the nearest number to the middle is 25, -5px from it, and the chosen one is 25
+200%, enlarged while it is drawn: row 88px, digits at 114px, the nearest number to the middle is 18, 0px from it, and the chosen one is 18
