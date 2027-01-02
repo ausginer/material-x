@@ -10,6 +10,7 @@ import {
   openWithImages,
   type OpenOptions,
   scrollPage,
+  settlePage,
 } from '../support/open-with-images.ts';
 import '../support/require-build.ts';
 import { serveSite, type SiteServer } from '../support/serve.ts';
@@ -115,25 +116,6 @@ async function openSheet(
 }
 
 /**
- * Waits until the page has stayed in its place for ten frames, so that no
- * movement goes on.
- */
-const settle = (page: Page) =>
-  page.evaluate(async () => {
-    let still = 0;
-    let place = scrollY;
-
-    while (still < 10) {
-      // oxlint-disable-next-line no-await-in-loop -- one frame at a time
-      await new Promise((resolve) => {
-        requestAnimationFrame(resolve);
-      });
-      still = scrollY === place ? still + 1 : 0;
-      place = scrollY;
-    }
-  });
-
-/**
  * Follows a link of the open sheet, and waits until the sheet is closed and the
  * page has moved.
  */
@@ -144,7 +126,7 @@ async function follow(
 ): Promise<void> {
   await pressLink(page, selector, press);
   await expect.poll(() => isOpen(page)).toBe(false);
-  await settle(page);
+  await settlePage(page);
 }
 
 /** The boxes of the open sheet's parts and of its displayed links. */
@@ -1094,7 +1076,7 @@ describe('The movement to a place on the page (repo:RD-294)', () => {
     await expect
       .poll(async () => (await readTops(page)).length)
       .toBeGreaterThan(1);
-    await settle(page);
+    await settlePage(page);
 
     return await readTops(page);
   }
@@ -1234,7 +1216,7 @@ describe('The movement to a place on the page (repo:RD-294)', () => {
             await scrollPage(page, place);
             await page.locator(inColumn(id)).click();
             await page.waitForTimeout(1500);
-            await settle(page);
+            await settlePage(page);
             expect(
               Math.abs(
                 (await page
@@ -1363,7 +1345,7 @@ describe('The movement to a place on the page (repo:RD-294)', () => {
           await follow(page, link);
         } else {
           await page.locator(link).click();
-          await settle(page);
+          await settlePage(page);
         }
 
         const tops = await readMovement(page, id, async () => {
@@ -1422,7 +1404,7 @@ describe('The movement to a place on the page (repo:RD-294)', () => {
       await expect(readY(page)).resolves.toBe(opened);
       await page.keyboard.press('Escape');
       await expect.poll(() => isOpen(page)).toBe(false);
-      await settle(page);
+      await settlePage(page);
       await expect(readY(page)).resolves.toBe(opened);
     } finally {
       await page.context().close();

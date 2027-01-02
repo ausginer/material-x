@@ -48,6 +48,7 @@ Both engines scroll to the address's fragment after the page's script has run ([
 ## The rows of before that changed
 
 - **`spec-page.node.test.ts`:** the rows of the button to the top are gone. What they read of Back, of the page's end and of the messages is in the new file, for both kinds of page. The row of the section mark opens the sheet before each press under 840px. SP16 leaves out the round button.
+- **The row of the section mark** also waits until the page is still after the last press. It scrolls by script, which doesn't stop the movement.
 - **`components.node.test.ts`:** the page without scripts beside the upgraded one (CG1) leaves out the round button.
 
 ## What ran

@@ -19,6 +19,7 @@ import {
   openWithImages,
   type OpenOptions,
   scrollPage,
+  settlePage,
 } from '../support/open-with-images.ts';
 import { searchSite } from '../support/search.ts';
 import { serveSite, type SiteServer } from '../support/serve.ts';
@@ -2145,6 +2146,9 @@ describe('Navigation (repo:RD-288)', () => {
             // oxlint-disable-next-line no-await-in-loop -- after its press
             await expect.poll(() => readMarks(page)).toEqual([name]);
           }
+
+          // The mark is right before the movement to the section ends.
+          await settlePage(page);
 
           // A closed sheet's list has no place once its motion has ended.
           if (width < 840) {

@@ -98,3 +98,23 @@ export async function scrollPage(page: Page, top: number): Promise<void> {
     });
   }, top);
 }
+
+/**
+ * Waits until the page has stayed in its place for ten frames, so that no
+ * movement to a place on it goes on (`repo:RD-294`).
+ */
+export async function settlePage(page: Page): Promise<void> {
+  await page.evaluate(async () => {
+    let still = 0;
+    let place = scrollY;
+
+    while (still < 10) {
+      // oxlint-disable-next-line no-await-in-loop -- one frame at a time
+      await new Promise((resolve) => {
+        requestAnimationFrame(resolve);
+      });
+      still = scrollY === place ? still + 1 : 0;
+      place = scrollY;
+    }
+  });
+}
