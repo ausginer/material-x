@@ -1,0 +1,91 @@
+chromium 158.0.8127.18, a phone emulated, 412x915
+
+57px, line-height: 52px, the text of its parent: at 100% -> at 200%
+  1em: 57 -> 57
+  1ex: 29 -> 59.9  FOLLOWS
+  1cap: 41 -> 84  FOLLOWS
+  1ch: 28.5 -> 57  FOLLOWS
+  1ic: 57 -> 114  FOLLOWS
+  1lh: 52 -> 104  FOLLOWS
+  1rem: 16 -> 16
+  1rex: 7.3 -> 14.7  FOLLOWS
+  1rcap: 10.5 -> 21  FOLLOWS
+  1rch: 8 -> 16  FOLLOWS
+  1ric: 16 -> 16
+  1rlh: 18 -> 37  FOLLOWS
+  the height of a line: 52 -> 104  FOLLOWS
+
+57px, line-height: 1.25, the text of its parent: at 100% -> at 200%
+  1em: 57 -> 57
+  1ex: 29 -> 59.9  FOLLOWS
+  1cap: 41 -> 84  FOLLOWS
+  1ch: 28.5 -> 57  FOLLOWS
+  1ic: 57 -> 114  FOLLOWS
+  1lh: 71.3 -> 142.5  FOLLOWS
+  1rem: 16 -> 16
+  1rex: 7.3 -> 14.7  FOLLOWS
+  1rcap: 10.5 -> 21  FOLLOWS
+  1rch: 8 -> 16  FOLLOWS
+  1ric: 16 -> 16
+  1rlh: 18 -> 37  FOLLOWS
+  the height of a line: 71.3 -> 142.5  FOLLOWS
+
+57px, line-height: normal, the text of its parent: at 100% -> at 200%
+  1em: 57 -> 57
+  1ex: 29 -> 59.9  FOLLOWS
+  1cap: 41 -> 84  FOLLOWS
+  1ch: 28.5 -> 57  FOLLOWS
+  1ic: 57 -> 114  FOLLOWS
+  1lh: 77 -> 154  FOLLOWS
+  1rem: 16 -> 16
+  1rex: 7.3 -> 14.7  FOLLOWS
+  1rcap: 10.5 -> 21  FOLLOWS
+  1rch: 8 -> 16  FOLLOWS
+  1ric: 16 -> 16
+  1rlh: 18 -> 37  FOLLOWS
+  the height of a line: 77 -> 154  FOLLOWS
+
+57px, line-height: 52px, text-size-adjust: none: at 100% -> at 200%
+  1em: 57 -> 57
+  1ex: 29 -> 29
+  1cap: 41 -> 41
+  1ch: 28.5 -> 28.5
+  1ic: 57 -> 57
+  1lh: 52 -> 52
+  1rem: 16 -> 16
+  1rex: 7.3 -> 14.7  FOLLOWS
+  1rcap: 10.5 -> 21  FOLLOWS
+  1rch: 8 -> 16  FOLLOWS
+  1ric: 16 -> 16
+  1rlh: 18 -> 37  FOLLOWS
+  the height of a line: 52 -> 52
+
+57px, line-height: 1.25, text-size-adjust: none: at 100% -> at 200%
+  1em: 57 -> 57
+  1ex: 29 -> 29
+  1cap: 41 -> 41
+  1ch: 28.5 -> 28.5
+  1ic: 57 -> 57
+  1lh: 71.3 -> 71.3
+  1rem: 16 -> 16
+  1rex: 7.3 -> 14.7  FOLLOWS
+  1rcap: 10.5 -> 21  FOLLOWS
+  1rch: 8 -> 16  FOLLOWS
+  1ric: 16 -> 16
+  1rlh: 18 -> 37  FOLLOWS
+  the height of a line: 71.3 -> 71.3
+
+57px, line-height: normal, text-size-adjust: none: at 100% -> at 200%
+  1em: 57 -> 57
+  1ex: 29 -> 29
+  1cap: 41 -> 41
+  1ch: 28.5 -> 28.5
+  1ic: 57 -> 57
+  1lh: 77 -> 77
+  1rem: 16 -> 16
+  1rex: 7.3 -> 14.7  FOLLOWS
+  1rcap: 10.5 -> 21  FOLLOWS
+  1rch: 8 -> 16  FOLLOWS
+  1ric: 16 -> 16
+  1rlh: 18 -> 37  FOLLOWS
+  the height of a line: 77 -> 77
