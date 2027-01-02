@@ -1,0 +1,61 @@
+Chromium, at e30c0587f, by probes/mutations.mjs: the rows of ripple.browser.test.ts
+and the touch rows of sortable-list.browser.test.ts.
+the source as it is
+  62 passed | 228 skipped (290)
+
+the source before the repair
+  5 failed | 57 passed | 228 skipped (290)
+    useRipple when a press ends > should show a wave of its own for a click of the page after a touch that gave none (#1392)
+    useRipple on a touch of the driver > should end the wave of a finger that slides off and is lifted (#1392)
+    useRipple on a touch of the driver > should end the wave of a finger that is lifted after a second finger tapped (#1392)
+    useRipple on a touch of the driver > should show the wave of Enter after a finger slid off and was lifted (#1392)
+    useRipple on a touch of the driver > should show the wave of a tap on the label of a checkbox that a finger slid off (#1392)
+
+the touch's own click starts a wave
+  6 failed | 56 passed | 228 skipped (290)
+    mx-sortable-list touch > should start one press wave on an icon button that is tapped (#1372)
+    useRipple when a press ends > should show one wave, which ends, for a touch that is released during the delay and gives a click (#1392)
+    useRipple when a press ends > should show one wave, which ends, for a touch that is released after the delay and gives a click (#1392)
+    useRipple when a press ends > should take one click alone as that of a released touch (#1392)
+    useRipple on a touch of the driver > should show one wave until the release of a touch at whose move the page gives the button the capture (#1372)
+    useRipple on a touch of the driver > should show one wave until the release of a touch at whose move the page releases the capture (#1372)
+
+a key's or a script's click counts as the touch's
+  3 failed | 59 passed | 228 skipped (290)
+    useRipple when a press ends > should show a wave of its own for a click of the page after a touch that gave none (#1392)
+    useRipple on a touch of the driver > should show the wave of Enter after a finger slid off and was lifted (#1392)
+    useRipple on a touch of the driver > should show the wave of a tap on the label of a checkbox that a finger slid off (#1392)
+
+the pointer's type tells the touch's click
+  3 failed | 59 passed | 228 skipped (290)
+    useRipple when a press ends > should show one wave, which ends, for a touch that is released during the delay and gives a click (#1392)
+    useRipple when a press ends > should show one wave, which ends, for a touch that is released after the delay and gives a click (#1392)
+    useRipple when a press ends > should take one click alone as that of a released touch (#1392)
+
+every click with a detail counts as the touch's
+  1 failed | 61 passed | 228 skipped (290)
+    useRipple when a press ends > should take one click alone as that of a released touch (#1392)
+
+a tap shorter than the delay starts no wave
+  4 failed | 58 passed | 228 skipped (290)
+    mx-sortable-list touch > should start one press wave on an icon button that is tapped (#1372)
+    useRipple when a press ends > should show one wave, which ends, for a touch that is released during the delay and gives a click (#1392)
+    useRipple when a press ends > should show a wave of its own for a click of the page after a touch that gave none (#1392)
+    useRipple when a press ends > should take one click alone as that of a released touch (#1392)
+
+the press ends at no pointerleave
+  7 failed | 55 passed | 228 skipped (290)
+    mx-sortable-list touch > should end the press wave of a button item after a touch with which the page scrolls (#1366)
+    mx-sortable-list touch > should end the press wave of a button item after a touch with which the item moves (#1366)
+    mx-sortable-list touch > should draw no press wave on an icon button whose touch drags the item after the delay of its wave (#1372)
+    mx-sortable-list touch > should draw no press wave on an icon button whose touch drags the item during the delay of its wave (#1372)
+    useRipple when a press ends > should end the wave of a mouse that moves off the button while it presses
+    useRipple on a touch of the driver > should draw no wave for a touch that another element captures in pointerdown and that moves after the delay of its wave (#1372)
+    useRipple on a touch of the driver > should draw no wave for a touch that another element captures in pointerdown and that moves during the delay of its wave (#1372)
+
+another pointer's leave ends the press too
+  4 failed | 58 passed | 228 skipped (290)
+    mx-sortable-list touch > should start one press wave on an icon button that is tapped (#1372)
+    useRipple on a touch of the driver > should show one wave until the release of a touch at whose move the page gives the button the capture (#1372)
+    useRipple on a touch of the driver > should show one wave until the release of a touch at whose move the page releases the capture (#1372)
+    useRipple on a touch of the driver > should keep the wave of a finger that holds while a second finger taps (#1372)

@@ -186,6 +186,45 @@ function isFade(animation: Animation): boolean {
     .some((keyframe) => 'opacity' in keyframe);
 }
 
+/** Counts the waves that start from now on. Each has one animation of its scale. */
+function countWaves(element: HTMLElement): () => number {
+  const animate = vi.spyOn(
+    element.shadowRoot!.querySelector('.ripple')!,
+    'animate',
+  );
+  return () =>
+    animate.mock.calls.filter(
+      ([keyframes]) =>
+        Array.isArray(keyframes) &&
+        keyframes.some((keyframe) => 'scale' in keyframe),
+    ).length;
+}
+
+/** Reads the width of the circle, which is 0 px while no wave is drawn. */
+function waveWidth(element: HTMLElement): string {
+  return getComputedStyle(
+    element.shadowRoot!.querySelector('.ripple')!,
+    '::after',
+  ).width;
+}
+
+/**
+ * Dispatches the `click` of a touch. As in WebKit, its pointer isn't the
+ * touch's, and its `detail` alone tells it from the `click` of a key.
+ */
+function clickOfTouch(element: HTMLElement): void {
+  controlOf(element).dispatchEvent(
+    new PointerEvent('click', {
+      bubbles: true,
+      cancelable: true,
+      composed: true,
+      detail: 1,
+      pointerId: 1,
+      pointerType: 'mouse',
+    }),
+  );
+}
+
 /** Clicks `element`, and returns once its press fades. */
 async function clickUntilFade(element: HTMLElement): Promise<void> {
   controlOf(element).click();
@@ -341,7 +380,7 @@ describe('useRipple when a touch follows another within its delay', () => {
       name: 'a tap',
       end: (element: HTMLElement) => {
         touch(element, 7, 'pointerup');
-        controlOf(element).click();
+        clickOfTouch(element);
       },
     },
   ])(
@@ -370,9 +409,76 @@ describe('useRipple when a touch follows another within its delay', () => {
   );
 });
 
+describe('useRipple when a press ends', () => {
+  afterEach(async () => {
+    vi.useRealTimers();
+    await commands.pointerRelease().catch(() => {});
+  });
+
+  it.each([
+    ['during the delay', 0],
+    ['after the delay', TOUCH_DELAY_MS],
+  ])(
+    'should show one wave, which ends, for a touch that is released %s and gives a click (#1392)',
+    async (_, ms) => {
+      const element = await create();
+      const waves = countWaves(element);
+      vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] });
+
+      touch(element, 7);
+      vi.advanceTimersByTime(ms);
+      touch(element, 7, 'pointerup');
+      clickOfTouch(element);
+      await vi.advanceTimersByTimeAsync(1000);
+      await expect.poll(() => rippleAnimations(element).length).toBe(0);
+
+      expect([waves(), waveWidth(element)]).toEqual([1, '0px']);
+    },
+  );
+
+  it('should show a wave of its own for a click of the page after a touch that gave none (#1392)', async () => {
+    const element = await create();
+    const waves = countWaves(element);
+
+    touch(element, 7);
+    touch(element, 7, 'pointerup');
+    await expect.poll(() => rippleAnimations(element).length).toBe(0);
+    const released = waves();
+    controlOf(element).click();
+
+    expect([released, waves()]).toEqual([1, 2]);
+    await expect.poll(() => rippleAnimations(element).length).toBe(0);
+  });
+
+  it('should take one click alone as that of a released touch (#1392)', async () => {
+    const element = await create();
+    const waves = countWaves(element);
+
+    touch(element, 7);
+    touch(element, 7, 'pointerup');
+    clickOfTouch(element);
+    const released = waves();
+    clickOfTouch(element);
+
+    expect([released, waves()]).toEqual([1, 2]);
+  });
+
+  it('should end the wave of a mouse that moves off the button while it presses', async () => {
+    const element = await create();
+
+    await press(element);
+    await expect.poll(() => rippleAnimations(element).length).toBe(2);
+    const { bottom, left } = controlOf(element).getBoundingClientRect();
+    await commands.pointerMove(left, bottom + 100, 3);
+
+    await expect.poll(() => rippleAnimations(element).length).toBe(0);
+    expect(waveWidth(element)).toBe('0px');
+  });
+});
+
 // A real touch, which only Chromium's driver has.
 describe.runIf(server.browser === 'chromium')(
-  'useRipple when the page moves or releases the capture of a touch',
+  'useRipple on a touch of the driver',
   () => {
     afterEach(async () => {
       vi.useRealTimers();
@@ -385,7 +491,12 @@ describe.runIf(server.browser === 'chromium')(
       readonly [element: HTMLElement, x: number, y: number]
     > {
       const element = await create();
-      element.style.touchAction = 'none';
+      // The host of a button has no box, so `touch-action` does nothing on it.
+      const area = document.createElement('div');
+      area.style.touchAction = 'none';
+      document.body.append(area);
+      area.append(element);
+      await nextFrame();
       const { left, top, width, height } =
         controlOf(element).getBoundingClientRect();
       return [element, left + width / 2, top + height / 2];
@@ -438,12 +549,7 @@ describe.runIf(server.browser === 'chromium')(
         expect(held).toBe(started);
         // The finger is still down.
         await expect.poll(() => rippleAnimations(element).length).toBe(0);
-        expect(
-          getComputedStyle(
-            element.shadowRoot!.querySelector('.ripple')!,
-            '::after',
-          ).width,
-        ).toBe('0px');
+        expect(waveWidth(element)).toBe('0px');
       },
     );
 
@@ -467,10 +573,7 @@ describe.runIf(server.browser === 'chromium')(
       'should show one wave until the release of a touch at whose move %s (#1372)',
       async (_, act) => {
         const [element, x, y] = await createTouchTarget();
-        const animate = vi.spyOn(
-          element.shadowRoot!.querySelector('.ripple')!,
-          'animate',
-        );
+        const waves = countWaves(element);
         const lost = vi.fn<() => void>();
         const clicked = vi.fn<() => void>();
         element.addEventListener('lostpointercapture', lost);
@@ -498,14 +601,7 @@ describe.runIf(server.browser === 'chromium')(
         await commands.touch('touchEnd');
         await expect.poll(() => clicked.mock.calls.length).toBe(1);
 
-        // Each wave has one animation of its scale.
-        expect(
-          animate.mock.calls.filter(
-            ([keyframes]) =>
-              Array.isArray(keyframes) &&
-              keyframes.some((keyframe) => 'scale' in keyframe),
-          ),
-        ).toHaveLength(1);
+        expect(waves()).toBe(1);
       },
     );
 
@@ -524,6 +620,101 @@ describe.runIf(server.browser === 'chromium')(
 
       // The second finger alone left the button.
       expect([left, ...readWave(element)]).toEqual([[false], 2, false]);
+    });
+
+    /**
+     * Holds a finger past the delay, slides it off the element and lifts it.
+     * Gives the wave as it is before the finger is lifted.
+     */
+    async function slideOff(
+      element: HTMLElement,
+      x: number,
+      y: number,
+    ): Promise<ReturnType<typeof readWave>> {
+      await hold(x, y, TOUCH_DELAY_MS);
+      await commands.touch('touchMove', [x, y + 150]);
+      await passWaveTimers();
+      const held = readWave(element);
+      await commands.touch('touchEnd');
+      await passWaveTimers();
+      return held;
+    }
+
+    it('should end the wave of a finger that slides off and is lifted (#1392)', async () => {
+      const [element, x, y] = await createTouchTarget();
+      const waves = countWaves(element);
+      const clicked = vi.fn<() => void>();
+      element.addEventListener('click', clicked);
+
+      expect(await slideOff(element, x, y)).toEqual([2, false]);
+
+      await expect.poll(() => rippleAnimations(element).length).toBe(0);
+      expect([waves(), clicked.mock.calls.length, waveWidth(element)]).toEqual([
+        1,
+        0,
+        '0px',
+      ]);
+    });
+
+    it('should end the wave of a finger that is lifted after a second finger tapped (#1392)', async () => {
+      const [element, x, y] = await createTouchTarget();
+      const waves = countWaves(element);
+      const clicked = vi.fn<() => void>();
+      element.addEventListener('click', clicked);
+
+      await hold(x, y, TOUCH_DELAY_MS);
+      await commands.touch('touchStart', [x, y, 0], [x + 8, y, 1]);
+      await nextFrame();
+      await commands.touch('touchEnd', [x + 8, y, 1]);
+      await nextFrame();
+      await commands.touch('touchEnd');
+      await passWaveTimers();
+
+      await expect.poll(() => rippleAnimations(element).length).toBe(0);
+      expect([waves(), clicked.mock.calls.length, waveWidth(element)]).toEqual([
+        1,
+        0,
+        '0px',
+      ]);
+    });
+
+    it('should show the wave of Enter after a finger slid off and was lifted (#1392)', async () => {
+      const [element, x, y] = await createTouchTarget();
+      const waves = countWaves(element);
+
+      expect(await slideOff(element, x, y)).toEqual([2, false]);
+      const released = waves();
+      vi.useRealTimers();
+      controlOf(element).focus();
+      await userEvent.keyboard('{Enter}');
+
+      expect([released, waves()]).toEqual([1, 2]);
+      await expect.poll(() => rippleAnimations(element).length).toBe(0);
+      expect(waveWidth(element)).toBe('0px');
+    });
+
+    it('should show the wave of a tap on the label of a checkbox that a finger slid off (#1392)', async () => {
+      const label = document.createElement('label');
+      const checkbox = document.createElement('mx-checkbox');
+      checkbox.style.touchAction = 'none';
+      label.append(checkbox, 'Label text');
+      document.body.append(label);
+      await nextFrame();
+      const waves = countWaves(checkbox);
+      const box = checkbox.getBoundingClientRect();
+      const { right } = label.getBoundingClientRect();
+      const y = box.top + box.height / 2;
+
+      expect(await slideOff(checkbox, box.left + box.width / 2, y)).toEqual([
+        2,
+        false,
+      ]);
+      const released = waves();
+      vi.useRealTimers();
+      await commands.touch('touchStart', [right - 4, y]);
+      await commands.touch('touchEnd');
+
+      await expect.poll(() => [released, waves()]).toEqual([1, 2]);
     });
   },
 );

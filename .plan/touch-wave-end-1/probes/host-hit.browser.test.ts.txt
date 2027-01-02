@@ -1,0 +1,68 @@
+// Where a touch can hit the host's own box, whose `click` a component replaces
+// with one of `detail` 0. Copy it to `packages/material-x/tests/list/` without
+// `.txt`. Each row fails on purpose, because its failure prints the reading.
+import { expect, it } from 'vitest';
+import { commands } from 'vitest/browser';
+import '../../src/button/button.ts';
+import '../../src/button/icon-button.ts';
+import '../../src/button/link-button.ts';
+import '../../src/button/switch-button.ts';
+import '../../src/button/switch-icon-button.ts';
+import '../../src/card/button-card.ts';
+import '../../src/carousel/carousel-button-item.ts';
+import '../../src/checkbox/checkbox.ts';
+import '../../src/chip/filter-chip.ts';
+import '../../src/chip/input-chip.ts';
+import '../../src/fab/fab.ts';
+import '../../src/fab-menu/fab-menu-item.ts';
+import '../../src/list/list-button-item.ts';
+import '../../src/list/list-link-item.ts';
+import '../../src/navigation/navigation-item.ts';
+import '../../src/radio/radio.ts';
+import '../../src/search/search-bar.ts';
+import '../../src/switch/switch.ts';
+import '../../src/tabs/tab.ts';
+import { nextFrame } from '../browser.ts';
+
+const TAGS = ['mx-button', 'mx-icon-button', 'mx-link-button', 'mx-switch-button', 'mx-switch-icon-button', 'mx-button-card', 'mx-carousel-button-item', 'mx-checkbox', 'mx-filter-chip', 'mx-input-chip', 'mx-fab', 'mx-fab-menu-item', 'mx-list-button-item', 'mx-list-link-item', 'mx-navigation-item', 'mx-radio', 'mx-search-bar', 'mx-switch', 'mx-tab'];
+const SLOP = 16;
+
+it.each(TAGS)('%s', { timeout: 60_000 }, async (tag) => {
+  const page = document.createElement('div');
+  page.style.cssText = 'padding: 60px; touch-action: none';
+  const element = document.createElement(tag);
+  element.textContent = 'AAA';
+  if (tag === 'mx-carousel-button-item') element.style.cssText = 'block-size: 56px; inline-size: 200px';
+  page.append(element);
+  document.body.append(page);
+  await nextFrame();
+  await nextFrame();
+  const inner = element.shadowRoot!.querySelector('.host') ?? element;
+  const own = element.getBoundingClientRect();
+  const box = own.width ? own : inner.getBoundingClientRect();
+  const points: Array<readonly [number, number]> = [];
+  let hits = 0;
+  for (let y = box.top - SLOP; y <= box.bottom + SLOP; y += 1) {
+    for (let x = box.left - SLOP; x <= box.right + SLOP; x += 1) {
+      if (document.elementFromPoint(x, y) !== element) continue;
+      hits += 1;
+      const deep = element.shadowRoot!.elementFromPoint(x, y);
+      if (!deep || deep === element) points.push([x, y]);
+    }
+  }
+  const log: string[] = [];
+  for (const type of ['pointerdown', 'pointerup', 'click'])
+    window.addEventListener(type, (e) => { const [t] = e.composedPath(); log.push(type + '@' + (t === element ? 'HOST' : (t as Element).className || (t as Element).localName) + ' detail ' + (e as MouseEvent).detail); }, { capture: true });
+  const ripple = element.shadowRoot!.querySelector<HTMLElement>('.ripple')!;
+  const animate = ripple.animate.bind(ripple);
+  ripple.animate = (frames, options) => {
+    if (Array.isArray(frames) && frames.some((f) => 'scale' in f)) log.push('START');
+    return animate(frames, options);
+  };
+  if (points.length) {
+    await commands.touch('touchStart', [...points[Math.floor(points.length / 2)]!]);
+    await commands.touch('touchEnd');
+    await new Promise((resolve) => { setTimeout(resolve, 500); });
+  }
+  expect('READING ' + JSON.stringify({ tag, hits, onHost: points.length, log: log.join(' ') }) + ' END').toBe('');
+});

@@ -1,0 +1,9 @@
+Chromium, by disabled-touch.browser.test.ts.txt.
+
+ripple.ts of e171d4d44
+{"name":"a tap","log":"pointerdown [held: 0] pointerup FADE pointerleave","leftWhenEnabled":0,"width":"0px"}
+{"name":"a hold","log":"pointerdown START, drawn false [held: 0] pointerup FADE pointerleave","leftWhenEnabled":0,"width":"0px"}
+
+ripple.ts of b45776b88
+{"name":"a tap","log":"pointerdown [held: 0] START, drawn false pointerup pointerleave","leftWhenEnabled":0,"width":"0px"}
+{"name":"a hold","log":"pointerdown START, drawn false [held: 0] pointerup pointerleave","leftWhenEnabled":0,"width":"0px"}
