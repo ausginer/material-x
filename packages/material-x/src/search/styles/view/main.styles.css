@@ -147,10 +147,7 @@
 /* Full-screen */
 
 :host(:not([layout='docked'])) {
-  /* The box is the window, so the browser's focus ring is inside it, and the
-   * results are in the layer under it. */
   .host {
-    outline-offset: -3px;
     border-radius: var(--_full-screen-container-shape-top-left)
       var(--_full-screen-container-shape-top-right)
       var(--_full-screen-container-shape-bottom-right)
@@ -174,8 +171,32 @@
     }
   }
 
-  .results {
-    z-index: -1;
+  /* The place of the focus ring, above every slotted element, whatever the
+   * element's `z-index`. It is there without a ring too: when a focused dialog
+   * gets a new box, Firefox loses the place that Tab goes on from. */
+  .host::after {
+    content: '';
+    position: absolute;
+    z-index: 2147483647;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+  }
+
+  .host:focus-visible {
+    outline: none;
+  }
+
+  /* The browser's focus ring. The box is the window, so the ring is inside it. */
+  .host:focus-visible::after {
+    outline: auto;
+    outline-color: -webkit-focus-ring-color;
+    outline-offset: -3px;
+
+    /* The color that the browser's ring has in forced colors. */
+    @media (forced-colors: active) {
+      outline-color: Highlight;
+    }
   }
 
   .header {

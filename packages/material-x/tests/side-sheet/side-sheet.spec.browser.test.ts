@@ -713,7 +713,9 @@ describe.skipIf(server.browser === 'webkit')(
       expect([
         deepActiveElement(),
         getComputedStyle(dialog).outlineStyle,
-      ]).toEqual([dialog, 'auto']);
+        // The sheet draws the ring over its content.
+        getComputedStyle(dialog, '::after').outlineStyle,
+      ]).toEqual([dialog, 'none', 'auto']);
     });
   },
 );

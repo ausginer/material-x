@@ -755,11 +755,12 @@ describe.skipIf(server.browser === 'webkit')(
     });
 
     it.each([
-      ['basic', undefined, 'solid'],
-      ['full-screen', 'full-screen', 'none'],
+      ['basic', undefined, undefined, 'solid'],
+      // The full-screen dialog draws the ring over its content.
+      ['full-screen', 'full-screen', '::after', 'none'],
     ] as const)(
       'should draw the browser’s ring on the %s dialog that the keyboard opened and focused, and not without the focus (#1052)',
-      async (_, layout, unfocused) => {
+      async (_, layout, pseudoElement, unfocused) => {
         await commands.emulateForcedColors(true);
         const { host, dialog, opener } = await createDialog({
           layout,
@@ -770,13 +771,13 @@ describe.skipIf(server.browser === 'webkit')(
         });
         await userEvent.keyboard('{Enter}');
         const focused = deepActiveElement();
-        const { outlineStyle } = getComputedStyle(dialog);
+        const { outlineStyle } = getComputedStyle(dialog, pseudoElement);
         dialog.blur();
 
         expect([
           focused,
           outlineStyle,
-          getComputedStyle(dialog).outlineStyle,
+          getComputedStyle(dialog, pseudoElement).outlineStyle,
         ]).toEqual([dialog, 'auto', unfocused]);
       },
     );
