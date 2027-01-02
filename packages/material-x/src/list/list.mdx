@@ -98,6 +98,10 @@ Use the live example below to inspect selected state, disabled state, and slotte
   Playground
 </LinkTo>
 
+## Accessibility
+
+- **Forced colors:** in a high-contrast theme, a selected `mx-list-button-item` or `mx-list-link-item` is filled with `Highlight`, and the content that you color in it, such as an icon, keeps your colors on that fill. Their contrast with the fill isn't guaranteed, so under `@media (forced-colors: active)`, give such content `HighlightText` while the item is selected, or `Canvas` when it is disabled too. The item colors the other content itself.
+
 ## Anatomy
 
 - `mx-list`: container for list items.

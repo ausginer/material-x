@@ -171,6 +171,7 @@ The items take badges and selection as on the <LinkTo kind="Navigation/Navigatio
 - **Menu button:** the page keeps its `aria-expanded` in step with the rail's `expanded`.
 - **Items:** each item is a link, named by its label and its badge. A selected item's link has `aria-current="page"`.
 - **Keyboard:** Tab moves to the menu button, the FAB, then each item in order. Enter follows an item's link. Space doesn't, as on the navigation bar. The rail adds no arrow keys.
+- **Forced colors:** in a high-contrast theme, a selected item's indicator is filled with `Highlight`, and an icon that you color keeps your color on that fill. So does content that you color in the label of an item of the expanded rail, which is on the fill too. The contrast with the fill isn't guaranteed, so under `@media (forced-colors: active)`, give such content `HighlightText` while the item is selected. The item colors the other content itself.
 
 ## Content guidelines
 

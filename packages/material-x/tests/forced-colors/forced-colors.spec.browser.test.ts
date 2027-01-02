@@ -980,6 +980,183 @@ describe.skipIf(server.browser === 'webkit')(
       );
     });
 
+    describe('content that the page colors, in an element that becomes selected (#1401)', () => {
+      const ICON_STYLE = 'color: rgb(255, 153, 0)';
+
+      type Content = Readonly<{ name: string; html(slot?: string): string }>;
+
+      const ICON_CONTENT: Content = {
+        name: 'an mx-icon in a color of the page',
+        html: (slot = '') =>
+          `<mx-icon ${slot} aria-hidden="true" style="${ICON_STYLE}">M</mx-icon>`,
+      };
+
+      const CONTENTS: readonly Content[] = [
+        ICON_CONTENT,
+        {
+          name: 'an element with a background of the page',
+          html: () =>
+            '<span style="display: inline-block; background: rgb(204, 0, 0)">MM</span>',
+        },
+        {
+          name: 'a colored element inside an assigned one',
+          html: () =>
+            '<span><b style="color: rgb(255, 255, 0); background: rgb(204, 0, 0)">MM</b></span>',
+        },
+      ];
+
+      /** An icon whose own `FILL` keeps the item's change of it from painting the icon. */
+      const FILLED_ICON: Content = {
+        name: 'an mx-icon with a color and a FILL of the page',
+        html: (slot = '') =>
+          `<mx-icon ${slot} aria-hidden="true" style="${ICON_STYLE}; font-variation-settings: 'FILL' 1">M</mx-icon>`,
+      };
+
+      type Changed = Readonly<{
+        name: string;
+        contents: readonly Content[];
+        html(content: Content, state: string): string;
+        /** The attribute that selects the element, or the select's value. */
+        state: string;
+      }>;
+
+      const CHANGED: readonly Changed[] = [
+        {
+          name: 'mx-list-button-item',
+          contents: CONTENTS,
+          html: ({ html }, state) =>
+            `<mx-list><mx-list-button-item data-changed ${state}>${html()}</mx-list-button-item></mx-list>`,
+          state: 'selected',
+        },
+        {
+          name: 'mx-list-link-item',
+          contents: CONTENTS,
+          html: ({ html }, state) =>
+            `<mx-list><mx-list-link-item href="#x" data-changed ${state}>${html()}</mx-list-link-item></mx-list>`,
+          state: 'selected',
+        },
+        {
+          name: 'mx-switch-button',
+          contents: CONTENTS,
+          html: ({ html }, state) =>
+            `<mx-switch-button data-changed ${state}>${html()}</mx-switch-button>`,
+          state: 'checked',
+        },
+        {
+          name: 'mx-switch-icon-button',
+          contents: CONTENTS,
+          html: ({ html }, state) =>
+            `<mx-switch-icon-button aria-label="Check" data-changed ${state}>${html()}</mx-switch-icon-button>`,
+          state: 'checked',
+        },
+        {
+          // Without an icon, the checkmark moves the label, which paints it.
+          name: 'mx-filter-chip with an icon',
+          contents: CONTENTS,
+          html: ({ html }, state) =>
+            `<mx-filter-chip data-changed ${state}><mx-icon slot="icon" aria-hidden="true">M</mx-icon>${html()}</mx-filter-chip>`,
+          state: 'selected',
+        },
+        {
+          name: "mx-navigation-item's icon",
+          contents: [FILLED_ICON],
+          html: ({ html }, state) =>
+            `<mx-navigation-bar aria-label="Main"><mx-navigation-item href="#a" data-changed ${state}>${html('slot="icon"')}Home</mx-navigation-item></mx-navigation-bar>`,
+          state: 'selected',
+        },
+        {
+          name: "horizontal mx-navigation-item's label",
+          contents: [ICON_CONTENT],
+          html: ({ html }, state) =>
+            `<mx-navigation-bar layout="horizontal" aria-label="Main"><mx-navigation-item href="#a" data-changed ${state}><mx-icon slot="icon" aria-hidden="true">M</mx-icon>${html()}</mx-navigation-item></mx-navigation-bar>`,
+          state: 'selected',
+        },
+      ];
+
+      /** The picture of the settled `element`, as its pixels. */
+      async function draw(element: HTMLElement): Promise<Uint8ClampedArray> {
+        // `capture` contains the element only for the picture, unless it is
+        // contained already. That change would paint the content again.
+        element.style.contain = 'paint';
+        await settleAnimations(element);
+
+        return (await capture(element)).data;
+      }
+
+      function countDifferent(
+        actual: Uint8ClampedArray,
+        expected: Uint8ClampedArray,
+      ): number {
+        expect(actual).toHaveLength(expected.length);
+
+        return actual.reduce(
+          (count, value, index) => count + Number(value !== expected[index]),
+          0,
+        );
+      }
+
+      it.each(
+        CHANGED.flatMap(({ contents, ...changed }) =>
+          contents.map((content) => ({
+            ...changed,
+            content,
+            contentName: content.name,
+          })),
+        ),
+      )(
+        'should draw $contentName in $name as in one that is built so',
+        async ({ html, content, state }) => {
+          await commands.emulateForcedColors(true);
+          const built = await mount(html(content, state));
+          const expected = await draw(built.parentElement!);
+          built.parentElement!.remove();
+
+          const element = await mount(html(content, ''));
+          // The browser has to paint the state before the change too.
+          const before = await draw(element.parentElement!);
+          element
+            .closest('div')!
+            .querySelector('[data-changed]')!
+            .toggleAttribute(state, true);
+          const after = await draw(element.parentElement!);
+
+          expect(countDifferent(before, expected)).toBeGreaterThan(0);
+          expect(countDifferent(after, expected)).toBe(0);
+        },
+      );
+
+      it.each(CONTENTS)(
+        'should draw $name in an mx-option of an open menu as in one that is built so',
+        async ({ html }) => {
+          await commands.emulateForcedColors(true);
+          const open = async (value: string) => {
+            const select = (await mount(
+              `<mx-select value="${value}"><mx-option value="a">A</mx-option><mx-option value="b">${html()}</mx-option></mx-select>`,
+            )) as HTMLElementTagNameMap['mx-select'];
+            // The menu opens without the keyboard, so no option is active.
+            select.shadowRoot!.querySelector('mx-menu')!.showPopover();
+            // The menu's entry animation isn't in the option's tree, which `draw`
+            // settles.
+            await settleAnimations(select);
+
+            return select;
+          };
+          const built = await open('b');
+          const expected = await draw(built.lastElementChild as HTMLElement);
+          built.parentElement!.remove();
+
+          const select = await open('a');
+          const option = select.lastElementChild as HTMLElement;
+          const before = await draw(option);
+          select.value = 'b';
+          const after = await draw(option);
+
+          expect(countDifferent(before, expected)).toBeGreaterThan(0);
+          expect(countDifferent(after, expected)).toBe(0);
+        },
+      );
+    });
+
     describe('a disabled item of a menu or a select (RD-123 property 5)', () => {
       it('should draw a disabled mx-menu-item in GrayText', async () => {
         const menu = await mount(
