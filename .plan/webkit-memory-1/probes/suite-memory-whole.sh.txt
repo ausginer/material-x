@@ -1,0 +1,40 @@
+#!/bin/bash
+# #671 property 6. The memory of WebKit's web processes in a whole run of material-x's WebKit rows, with the repair (on)
+# or without it (off: the variable is taken out of .scripts/vitest/vitest-config.ts for the run). Copy to <name>.sh and run
+# it from the repository's root: bash <name>.sh <directory for the output> on|off. It waits until the container's
+# anonymous memory is under 12000 MB, samples every 3 s, and stops the run when a web process holds more than 4096 MB.
+# The readings are in ../checks/suite-memory.txt.
+out=${1:?}; mode=${2:?}; mkdir -p "$out"; out=$(cd "$out" && pwd); root=$PWD
+config=$root/.scripts/vitest/vitest-config.ts
+anon() { awk '/^anon /{printf "%d", $2/1048576}' /sys/fs/cgroup/memory.stat; }
+until [ "$(anon)" -lt 12000 ]; do sleep 15; done
+if [ "$mode" = off ]; then
+  cp "$config" "$out/config.keep"; trap 'cp "$out/config.keep" "$config"' EXIT
+  sed -i "s/, WEBKIT_DISABLE_MEMORY_PRESSURE_MONITOR: '1'//" "$config"
+fi
+grep -c "WEBKIT_DISABLE_MEMORY_PRESSURE_MONITOR: '1'" "$config" > "$out/variable-lines.txt"
+cd packages/material-x || exit 1
+: > "$out/memory.txt"; echo "anon before: $(anon) MB; $(uptime)" > "$out/state.txt"
+start=$(date +%s)
+CI=true MX_TEST_ENGINES=webkit ../../node_modules/.bin/vitest run --project '*webkit*' > "$out/suite.txt" 2>&1 &
+v=$!
+while kill -0 "$v" 2>/dev/null; do
+  now=$(( $(date +%s) - start ))
+  echo "$now anon=$(anon)" >> "$out/anon.txt"
+  for p in $(pgrep -f 'W[PK]EWebProcess|WebKitWebProcess'); do
+    q=$p; ours=0
+    for _ in 1 2 3 4 5 6 7 8 9 10; do
+      q=$(awk '/^PPid/{print $2}' "/proc/$q/status" 2>/dev/null)
+      [ -z "$q" ] && break
+      [ "$q" = "$v" ] && { ours=1; break; }
+      [ "$q" = 1 ] && break
+    done
+    [ $ours = 1 ] || continue
+    line=$(awk -v t=$now -v p=$p '/^Rss/{r=$2}/^Private/{s+=$2}/^Swap:/{w=$2}END{printf "%s %s rss=%d private=%d swap=%d",t,p,r/1024,s/1024,w/1024}' "/proc/$p/smaps_rollup" 2>/dev/null)
+    echo "$line" >> "$out/memory.txt"
+    rss=${line#*rss=}; rss=${rss%% *}
+    if [ "${rss:-0}" -gt 4096 ]; then echo "stopped: $line" >> "$out/state.txt"; kill "$v"; fi
+  done
+  sleep 3
+done
+wait "$v"; echo "exit $?; $(( $(date +%s) - start )) s; anon after: $(anon) MB" >> "$out/state.txt"

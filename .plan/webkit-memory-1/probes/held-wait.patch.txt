@@ -1,0 +1,14 @@
+The wait of the first witness, for a tree with the repair. Apply it by hand to
+packages/material-x/tests/support/playwright-commands.ts. Copy ../../observations-20/probes/command-in-flight.browser.test.ts.txt
+with __MODE__ = held and without its last describe, "timing", to packages/material-x/tests/zz-671.browser.test.ts, and run it
+with the command of its header. "Off" takes the variable out of .scripts/vitest/vitest-config.ts and keeps `process.env`.
+
+@@ commands.emulateReducedMotion
++  const probe = (globalThis as any).probe671;
++  if (probe?.armed) {
++    probe.armed = false;
++    getComputedStyle(document.documentElement).color;
++    await new Promise((resolve) => { setTimeout(resolve, probe.delay); });
++  }
+   await playwright.emulateReducedMotion(reduced);
+ };

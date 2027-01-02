@@ -1,0 +1,148 @@
+#671 r7 property 6, its first two witnesses, on 2027-01-02, in Playwright's WebKit in the development container, on the tree of 561ba0b7a.
+Other sessions worked at the same time. held: ../probes/held-wait.patch.txt. media: tests/reduced-motion-document.browser.test.ts, with
+"@container style(--_motion: 0) {" of src/progress-indicator/styles/circular/main.styles.css replaced by "@media (prefers-reduced-motion: reduce) {".
+
+## held, without the variable
+anon 13282 MB before; exit 1
+
+ RUN  v5.1.0 <worktree>/packages/material-x
+
+ ❯ |browser/webkit (webkit)| tests/zz-671.browser.test.ts (4 tests | 2 failed) 76523ms
+   ❯ #671 an element connected at a change of reduced motion (2)
+     ❯ mx-linear-progress-indicator wavy (2)
+       × should follow reduce for a new element in a microtask that the p… 34507ms
+       × should follow no preference for a new element in a microtask that the p… 33970ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |browser/webkit (webkit)| tests/zz-671.browser.test.ts:313 > #671 an element connected at a change of reduced motion > mx-linear-progress-indicator wavy > should follow reduce for a new element in a microtask that the p…
+AssertionError: at the reading {"matches of the page’s query":true,"matches of a new query":true,"--_motion on the root":"","--_motion on the element":""}, a frame later {"matches of the page’s query":true,"matches of a new query":true,"--_motion on the root":"","--_motion on the element":""}: expected 'head1, tail1, head2, tail2, phase' to be 'head1, tail1, head2, tail2' // Object.is equality
+
+Expected: "head1, tail1, head2, tail2"
+Received: "head1, tail1, head2, tail2, phase"
+
+ ❯ tests/zz-671.browser.test.ts:321:34
+    319|         );
+    320|
+    321|         expect(reading, message).toBe(kind.reduced);
+       |                                  ^
+    322|       });
+    323|
+
+
+Trace:
+  step   locator         start  duration  location
+  hover  locator('div')   +8ms     255ms  tests/support/browser-setup.ts:77:19
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  |browser/webkit (webkit)| tests/zz-671.browser.test.ts:325 > #671 an element connected at a change of reduced motion > mx-linear-progress-indicator wavy > should follow no preference for a new element in a microtask that the p…
+AssertionError: at the reading {"matches of the page’s query":false,"matches of a new query":false,"--_motion on the root":"0","--_motion on the element":"0"}, a frame later {"matches of the page’s query":false,"matches of a new query":false,"--_motion on the root":"0","--_motion on the element":"0"}: expected 'head1, tail1, head2, tail2' to be 'head1, tail1, head2, tail2, phase' // Object.is equality
+
+Expected: "head1, tail1, head2, tail2, phase"
+Received: "head1, tail1, head2, tail2"
+
+ ❯ tests/zz-671.browser.test.ts:334:36
+    332|           );
+    333|
+    334|           expect(reading, message).toBe(kind.plain);
+       |                                    ^
+    335|         },
+    336|       );
+
+
+Trace:
+  step   locator         start  duration  location
+  hover  locator('div')  +82ms     271ms  tests/support/browser-setup.ts:77:19
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 2 passed (4)
+   Start at  04:02:36
+   Duration  83.67s (tests 94%, import 3%, worker 3%)
+## held, with the variable
+anon 12447 MB before; exit 0
+ RUN  v5.1.0 <worktree>/packages/material-x
+
+
+ Test Files  1 passed (1)
+      Tests  4 passed (4)
+   Start at  04:04:14
+   Duration  82.19s (tests 94%, worker 3%, import 3%)
+## media, with the variable
+anon 11892 MB before; exit 1
+
+ RUN  v5.1.0 <worktree>/packages/material-x
+
+ ❯ |browser/webkit (webkit)| tests/reduced-motion-document.browser.test.ts (42 tests | 5 failed) 25886ms
+   ❯ #671 an element connected at a change of reduced motion (40)
+     ❯ mx-circular-progress-indicator (10)
+       × should follow reduce for a new element in the page’s listener 1019ms
+       × should follow reduce for the element drawn before, connected aga… 460ms
+       × should follow reduce for a new element in a microtask that the p… 517ms
+       × should follow reduce for a new element after the change 526ms
+       × should follow reduce for the element drawn before, connected aga… 516ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 5 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |browser/webkit (webkit)| tests/reduced-motion-document.browser.test.ts:277 > #671 an element connected at a change of reduced motion > mx-circular-progress-indicator > should follow reduce for a new element in the page’s listener
+ FAIL  |browser/webkit (webkit)| tests/reduced-motion-document.browser.test.ts:277 > #671 an element connected at a change of reduced motion > mx-circular-progress-indicator > should follow reduce for the element drawn before, connected aga…
+ FAIL  |browser/webkit (webkit)| tests/reduced-motion-document.browser.test.ts:277 > #671 an element connected at a change of reduced motion > mx-circular-progress-indicator > should follow reduce for a new element in a microtask that the p…
+ FAIL  |browser/webkit (webkit)| tests/reduced-motion-document.browser.test.ts:277 > #671 an element connected at a change of reduced motion > mx-circular-progress-indicator > should follow reduce for a new element after the change
+ FAIL  |browser/webkit (webkit)| tests/reduced-motion-document.browser.test.ts:277 > #671 an element connected at a change of reduced motion > mx-circular-progress-indicator > should follow reduce for the element drawn before, connected aga…
+AssertionError: at the reading {"matches of the page’s query":true,"matches of a new query":true,"--_motion on the root":"0","--_motion on the element":"0"}, a frame later {"matches of the page’s query":true,"matches of a new query":true,"--_motion on the root":"0","--_motion on the element":"0"}: expected 'spins' to be 'none' // Object.is equality
+
+Expected: "none"
+Received: "spins"
+
+ ❯ tests/reduced-motion-document.browser.test.ts:285:34
+    283|         );
+    284|
+    285|         expect(reading, message).toBe(kind.reduced);
+       |                                  ^
+    286|       });
+    287|
+
+
+Trace:
+  step   locator         start  duration  location
+  hover  locator('div')  +14ms     232ms  tests/support/browser-setup.ts:77:19
+
+
+Trace:
+  step   locator         start  duration  location
+  hover  locator('div')  +15ms     192ms  tests/support/browser-setup.ts:77:19
+
+
+Trace:
+  step   locator         start  duration  location
+  hover  locator('div')   +2ms     218ms  tests/support/browser-setup.ts:77:19
+
+
+Trace:
+  step   locator         start  duration  location
+  hover  locator('div')   +3ms     165ms  tests/support/browser-setup.ts:77:19
+
+
+Trace:
+  step   locator         start  duration  location
+  hover  locator('div')   +1ms     143ms  tests/support/browser-setup.ts:77:19
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/5]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  5 failed | 37 passed (42)
+   Start at  04:05:54
+   Duration  32.29s (tests 87%, worker 11%, setup 1%, import 1%)
+## the file unmutated, with the variable
+anon 12556 MB before; exit 0
+ RUN  v5.1.0 <worktree>/packages/material-x
+
+
+ Test Files  1 passed (1)
+      Tests  42 passed (42)
+   Start at  04:06:38
+   Duration  30.73s (tests 88%, worker 11%, setup 1%)
