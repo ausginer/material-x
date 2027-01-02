@@ -1,6 +1,28 @@
 /**
- * Finds the item that the user's typing names, as the ARIA Authoring
- * Practices' typeahead for a listbox, a menu or a tree.
+ * Finds the item that the user's typing names, as the ARIA Authoring Practices'
+ * typeahead for a listbox, a menu or a tree. Use it in the widget's `keydown`
+ * listener, so that a user gets to an item by the first letters of its label.
+ *
+ * In this example, a menu moves focus to the item. `getItems` returns the items
+ * that can take focus:
+ *
+ * ```ts given menu: HTMLElement, getItems: () => readonly HTMLElement[]
+ * const typeahead = new Typeahead<HTMLElement>((item) => item.textContent);
+ *
+ * menu.addEventListener('keydown', (event) => {
+ *   const { key, timeStamp, altKey, ctrlKey, metaKey } = event;
+ *   const isActivation = key === ' ' && !typeahead.isTyping(timeStamp);
+ *
+ *   if (key.length > 1 || altKey || ctrlKey || metaKey || isActivation) {
+ *     return;
+ *   }
+ *
+ *   const items = getItems();
+ *   const active = items.find((item) => item === event.target);
+ *   event.preventDefault();
+ *   typeahead.find(key, timeStamp, items, active)?.focus();
+ * });
+ * ```
  *
  * - **A string** is the characters typed less than `delay` milliseconds apart.
  *   A longer pause starts a new one.

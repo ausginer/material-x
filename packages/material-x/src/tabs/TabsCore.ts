@@ -91,8 +91,11 @@ export function useTabsBehavior(
     },
   );
 
+  // Reads the state and not the property: an item that joins as the page selects
+  // it has the property already and gets the state after the join. Its report
+  // then counts as a new selection.
   const look = (item: TabItem) => {
-    if (item.selected) {
+    if (item.matches(':state(selected)')) {
       selected.add(item);
     } else {
       selected.delete(item);

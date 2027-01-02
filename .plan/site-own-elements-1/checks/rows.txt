@@ -1,0 +1,19 @@
+The rows of the picker, the projects' colors and the back/forward cache, and the snapshot's PL-1 to PL-6, on the site as built at 8c390c704.
+chromium: 164 pass, 0 fail, 0 skipped
+  PL-1 to PL-6, chromium: 63 pass, 0 fail, 15 skipped
+firefox: 155 pass, 0 fail, 9 skipped
+  PL-1 to PL-6, firefox: 63 pass, 0 fail, 15 skipped
+webkit: 137 pass, 0 fail, 23 skipped
+  PL-1 to PL-6, webkit: 63 pass, 0 fail, 15 skipped
+
+WebKit has four rows fewer, because each row of #1057 runs there without forced colors alone. The skipped ones are #1042's in WebKit, and the rows of a closing's motion and of the cache, which only Chromium can show.
+
+The site's whole suite, `MX_TEST_ENGINES=chromium aube exec just test`, at 4c298a8fb, before main's merge: 1291 pass, 5 fail.
+  - PL-6 on Home at 412px and at 1280px: repaired in tests/support/snapshot.ts, and passes above.
+  - FN3 with scripts disabled, on three pages: a first paint within 1 s, under a load average of 32. The three pass when the file runs again, on this build and on the one before the element.
+
+Home's rows, with those of #1278, on the site as built at d7fe9756a, after main at e12dc14bc:
+chromium: 122 pass, 0 skipped, 3 not read
+firefox: 122 pass, 0 skipped, 3 not read
+webkit: 120 pass, 2 skipped, 3 not read
+The three that weren't read, HM4's, HM7's and HM8's, read the output of builds that have to fail, which this run didn't make. They pass in the whole suite above.
