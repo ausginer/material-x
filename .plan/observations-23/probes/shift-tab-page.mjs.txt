@@ -1,0 +1,30 @@
+// The stops of Shift+Tab in an open search view, for a finding. node stab.mjs <worktree> <engine...>
+const W=process.argv[2], engines=process.argv.slice(3);
+const {createServer}=await import(W+'/node_modules/vite/dist/node/index.js');
+const pw=(await import(W+'/node_modules/playwright/index.js')).default;
+const PAGE=`<!doctype html><title>t</title><body style="margin:0"><button id=opener>Opener</button><div id=root></div><script type=module>
+import '/src/search/search-view.ts'; import '/src/list/list.ts'; import '/src/list/list-button-item.ts'; import '/src/dialog/dialog.ts';
+const B=(id,slot)=>'<button id='+id+(slot?' slot='+slot:'')+'>'+id+'</button>';
+const PAGEKIDS=B('Back','lead')+B('Clear','trail')+B('r1')+B('r2')+B('r3');
+window.make=(kind)=>{ const root=document.getElementById('root'); root.replaceChildren(); let h;
+ if(kind.startsWith('view')){ h=document.createElement('mx-search-view'); h.setAttribute('placeholder','Search'); if(kind.includes('docked')) h.setAttribute('layout','docked');
+  h.innerHTML=kind.includes('list')?B('Back','lead')+B('Clear','trail')+'<mx-list><mx-list-button-item id=i1>One</mx-list-button-item><mx-list-button-item id=i2>Two</mx-list-button-item></mx-list>':kind.includes('bare')?B('r1')+B('r2')+B('r3'):PAGEKIDS; root.append(h); h.showModal(); return; }
+ h=document.createElement('div'); h.id='host'; const o=Object.fromEntries(kind.split(',').slice(1).map(k=>[k,true]));
+ const s=h.attachShadow({mode:'open',delegatesFocus:!!o.delegates}); const tag=o.nodialog?'div':'dialog';
+ s.innerHTML='<'+tag+' id=dialog style="'+(o.visible?'overflow:visible':'')+'"><slot name=lead></slot>'+(o.noinput?'':'<input id=Field '+(o.noautofocus?'':'autofocus')+'>')+'<slot name=trail></slot><div><slot></slot></div></'+tag+'>';
+ if(o.contents) h.style.display='contents';
+ h.innerHTML=PAGEKIDS; root.append(h); const d=s.querySelector('#dialog'); if(!o.nodialog){ if(o.nonmodal) d.show(); else d.showModal(); } s.querySelector('#Field')?.focus(); };
+window.at=()=>{ let e=document.activeElement; while(e?.shadowRoot?.activeElement) e=e.shadowRoot.activeElement; if(!e) return 'none'; if(e===document.body) return 'body'; if(e.classList.contains('field')) return 'Field'; const r=e.getRootNode(); if(r instanceof ShadowRoot&&r.host.id&&r.host.id!=='host') return r.host.id; return e.id||e.className||e.localName; };
+window.foc=(q)=>document.querySelector(q).focus();
+window.ready=true;</script>`;
+const server=await createServer({root:W+'/packages/material-x',configFile:W+'/packages/material-x/vite.config.ts',cacheDir:'/tmp/stab-vite-cache',logLevel:'error',server:{port:0,host:'127.0.0.1',hmr:false,watch:null,fs:{strict:false}},
+ plugins:[{name:'page',configureServer(s){ s.middlewares.use((q,r,n)=>{ if(q.url.startsWith('/zz-frame')){ r.setHeader('content-type','text/html'); return r.end('<!doctype html><body><iframe src="/zz-page" style="width:900px;height:600px"></iframe>'); } if(!q.url.startsWith('/zz-page')) return n(); r.setHeader('content-type','text/html'); r.end(PAGE);}); }}]});
+await server.listen(); const base='http://127.0.0.1:'+server.httpServer.address().port;
+const KINDS=['view','view docked','view list','view bare','raw,delegates','raw','raw,delegates,noautofocus','raw,delegates,nonmodal','raw,delegates,nodialog','raw,nodialog','raw,delegates,contents','raw,delegates,noinput','raw,delegates,visible'];
+try { for(const e of engines) { const b=await pw[e].launch(); console.log('#### '+e+' '+b.version());
+ for(const where of ['page','frame']) { const p=await b.newPage({viewport:{width:1000,height:700}}); p.on('pageerror',x=>console.log('PAGEERROR',x.message)); await p.goto(base+'/zz-'+where);
+  const f=where==='page'?p.mainFrame():await (await p.waitForSelector('iframe')).contentFrame(); await f.waitForFunction(()=>window.ready,null,{timeout:120000});
+  for(const kind of KINDS) { if(where==='frame'&&!kind.startsWith('view')&&kind!=='raw,delegates') continue; for(const key of ['Shift+Tab','Tab']) { await f.evaluate(k=>make(k),kind); await f.waitForTimeout(150); const out=[await f.evaluate(()=>at())]; for(let i=0;i<9;i++){ await p.keyboard.press(key); out.push(await f.evaluate(()=>at())); } console.log(where+' | '+kind+' | '+key+' | '+out.join(' > ')); }
+   if(kind==='view'||kind==='view list') { await f.evaluate(k=>make(k),kind); await f.evaluate(q=>foc(q),kind==='view'?'#r2':'#i1'); const out=[await f.evaluate(()=>at())]; for(let i=0;i<5;i++){ await p.keyboard.press('Shift+Tab'); out.push(await f.evaluate(()=>at())); } console.log(where+' | '+kind+' | from a result, Shift+Tab | '+out.join(' > ')); } }
+  await p.close(); } await b.close(); } } finally { await server.close(); }
+process.exit(0);

@@ -1,0 +1,27 @@
+// Shift+Tab into an element whose own control comes before slotted controls, for a finding. node stab2.mjs <worktree> <engine...>
+const W=process.argv[2], engines=process.argv.slice(3);
+const {createServer}=await import(W+'/node_modules/vite/dist/node/index.js');
+const pw=(await import(W+'/node_modules/playwright/index.js')).default;
+const PAGE=`<!doctype html><title>t</title><body style="margin:0"><button id=before>before</button><div id=root></div><button id=after>after</button><script type=module>
+import '/src/list/list.ts'; import '/src/list/list-button-item.ts'; import '/src/list/list-link-item.ts'; import '/src/bottom-sheet/bottom-sheet.ts'; import '/src/button/icon-button.ts';
+const B=(id,slot)=>'<button id='+id+(slot?' slot='+slot:'')+'>'+id+'</button>';
+const M=(id,slot)=>'<mx-icon-button id='+id+' slot='+slot+' aria-label='+id+'></mx-icon-button>';
+customElements.define('x-box',class extends HTMLElement{constructor(){super();this.attachShadow({mode:'open'}).innerHTML='<slot></slot>';}});
+customElements.define('x-field',class extends HTMLElement{constructor(){super();this.attachShadow({mode:'open'}).innerHTML='<input id=Field>';}});
+const RAW={'own, slot':'<input id=Field><slot></slot>','slot alone':'<slot></slot>','slot, own':'<slot></slot><input id=Field>','own, slot, own':'<input id=Field><slot></slot><input id=Field2>','own tabindex 0, slot':'<div id=Field tabindex=0>x</div><slot></slot>','own with no focus, slot':'<input id=Field disabled><slot></slot>','own in its own shadow tree, slot':'<x-field></x-field><slot></slot>','own, slot in a nested element':'<input id=Field><x-box><slot></slot></x-box>','own, slot in a scroller':'<input id=Field><div id=scroller style="height:20px;overflow:auto"><slot></slot></div>'};
+window.kinds=Object.keys(RAW);
+window.make=(kind)=>{ const root=document.getElementById('root'); root.replaceChildren();
+ if(RAW[kind]){ const h=document.createElement('div'); h.id='host'; h.attachShadow({mode:'open'}).innerHTML=RAW[kind]; h.innerHTML=B('s1')+B('s2'); root.append(h); return; }
+ if(kind==='list items with actions'||kind==='list link items with actions'){ const t=kind.includes('link')?'mx-list-link-item':'mx-list-button-item'; root.innerHTML='<mx-list>'+[1,2].map(n=>'<'+t+' id=item'+n+(t.includes('link')?' href="#x"':'')+'>Item'+M('act'+n+'a','actions')+M('act'+n+'b','actions')+'</'+t+'>').join('')+'</mx-list>'; return; }
+ if(kind.startsWith('bottom sheet')){ const h=document.createElement('mx-bottom-sheet'); h.id='sheet'; if(kind.includes('no handle')) h.setAttribute('handle','none'); h.setAttribute('aria-label','x'); h.innerHTML=B('s1')+B('s2'); root.append(h); kind.includes('standard')?h.show():h.showModal(); return; } };
+window.at=()=>{ let e=document.activeElement; while(e?.shadowRoot?.activeElement) e=e.shadowRoot.activeElement; if(!e) return 'none'; if(e===document.body) return 'body'; const r=e.getRootNode(); if(r instanceof ShadowRoot&&r.host.id&&r.host.id!=='host') return r.host.id+(r.host.id==='sheet'?'.'+(e.className||e.localName):''); return e.id||e.className||e.localName; };
+window.ready=true;</script>`;
+const server=await createServer({root:W+'/packages/material-x',configFile:W+'/packages/material-x/vite.config.ts',cacheDir:'/tmp/stab-vite-cache',logLevel:'silent',server:{port:0,host:'127.0.0.1',hmr:false,watch:null,fs:{strict:false}},
+ plugins:[{name:'page',configureServer(s){ s.middlewares.use((q,r,n)=>{ if(!q.url.startsWith('/zz-page')) return n(); r.setHeader('content-type','text/html'); r.end(PAGE);}); }}]});
+await server.listen(); const base='http://127.0.0.1:'+server.httpServer.address().port;
+try { for(const e of engines) { const b=await pw[e].launch(); console.log('#### '+e+' '+b.version()); const p=await b.newPage({viewport:{width:1000,height:700}}); p.on('pageerror',x=>console.log('PAGEERROR',x.message)); await p.goto(base+'/zz-page'); await p.waitForFunction(()=>window.ready,null,{timeout:120000});
+  const walk=async(key,n)=>{ const out=[await p.evaluate(()=>at())]; for(let i=0;i<n;i++){ await p.keyboard.press(key); out.push(await p.evaluate(()=>at())); } return key+': '+out.join(' > '); };
+  for(const kind of [...await p.evaluate(()=>kinds),'list items with actions','list link items with actions']) { await p.evaluate(k=>make(k),kind); await p.waitForTimeout(100); await p.evaluate(()=>document.getElementById('after').focus()); const a=await walk('Shift+Tab',7); await p.evaluate(()=>document.getElementById('before').focus()); console.log(kind+' | '+a+' | '+await walk('Tab',7)); }
+  for(const kind of ['bottom sheet modal','bottom sheet standard']) { await p.evaluate(k=>make(k),kind); await p.waitForTimeout(700); if(kind.includes('standard')) await p.evaluate(()=>document.getElementById('after').focus()); const a=await walk('Shift+Tab',8); await p.evaluate(k=>make(k),kind); await p.waitForTimeout(700); console.log(kind+' | '+a+' | '+await walk('Tab',8)); }
+  await b.close(); } } finally { await server.close(); }
+process.exit(0);

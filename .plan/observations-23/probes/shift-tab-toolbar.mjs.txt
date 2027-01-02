@@ -1,0 +1,40 @@
+// Real key path: Tab keys sent to Firefox's browser window (not to the page), with its toolbar, over Marionette. node real.mjs <worktree> <firefox binary>
+import net from 'node:net'; import {spawn} from 'node:child_process'; import {mkdtempSync,writeFileSync,rmSync} from 'node:fs';
+const W=process.argv[2], BIN=process.argv[3], S='/tmp';
+const {createServer}=await import(W+'/node_modules/vite/dist/node/index.js');
+const PAGE=`<!doctype html><title>t</title><body style="margin:0"><button id=opener>Opener</button><div id=root></div><script type=module>
+import '/src/search/search-view.ts'; import '/src/list/list.ts'; import '/src/list/list-button-item.ts'; import '/src/dialog/dialog.ts';
+const B=(id,slot)=>'<button id='+id+(slot?' slot='+slot:'')+'>'+id+'</button>';
+const PAGEKIDS=B('Back','lead')+B('Clear','trail')+B('r1')+B('r2')+B('r3');
+window.make=(kind)=>{ const root=document.getElementById('root'); root.replaceChildren(); let h;
+ if(kind.startsWith('view')){ h=document.createElement('mx-search-view'); h.setAttribute('placeholder','Search'); if(kind.includes('docked')) h.setAttribute('layout','docked');
+  h.innerHTML=kind.includes('list')?B('Back','lead')+B('Clear','trail')+'<mx-list><mx-list-button-item id=i1>One</mx-list-button-item><mx-list-button-item id=i2>Two</mx-list-button-item></mx-list>':kind.includes('bare')?B('r1')+B('r2')+B('r3'):PAGEKIDS; root.append(h); h.showModal(); return; }
+ h=document.createElement('div'); h.id='host'; const o=Object.fromEntries(kind.split(',').slice(1).map(k=>[k,true]));
+ const s=h.attachShadow({mode:'open',delegatesFocus:!!o.delegates}); const tag=o.nodialog?'div':'dialog';
+ s.innerHTML='<'+tag+' id=dialog style="'+(o.visible?'overflow:visible':'')+'"><slot name=lead></slot>'+(o.noinput?'':'<input id=Field '+(o.noautofocus?'':'autofocus')+'>')+'<slot name=trail></slot><div><slot></slot></div></'+tag+'>';
+ if(o.contents) h.style.display='contents';
+ h.innerHTML=PAGEKIDS; root.append(h); const d=s.querySelector('#dialog'); if(!o.nodialog){ if(o.nonmodal) d.show(); else d.showModal(); } s.querySelector('#Field')?.focus(); };
+window.at=()=>{ let e=document.activeElement; while(e?.shadowRoot?.activeElement) e=e.shadowRoot.activeElement; if(!e) return 'none'; if(e===document.body) return 'body'; if(e.classList.contains('field')) return 'Field'; const r=e.getRootNode(); if(r instanceof ShadowRoot&&r.host.id&&r.host.id!=='host') return r.host.id; return e.id||e.className||e.localName; };
+window.foc=(q)=>document.querySelector(q).focus();
+window.ready=true;</script>`;
+const server=await createServer({root:W+'/packages/material-x',configFile:W+'/packages/material-x/vite.config.ts',cacheDir:'/tmp/stab-vite-cache',logLevel:'error',server:{port:0,host:'127.0.0.1',hmr:false,watch:null,fs:{strict:false}},
+ plugins:[{name:'page',configureServer(s){ s.middlewares.use((q,r,n)=>{ if(q.url.startsWith('/zz-frame')){ r.setHeader('content-type','text/html'); return r.end('<!doctype html><body><iframe src="/zz-page" style="width:900px;height:600px"></iframe>'); } if(!q.url.startsWith('/zz-page')) return n(); r.setHeader('content-type','text/html'); r.end(PAGE);}); }}]});
+await server.listen(); const base='http://127.0.0.1:'+server.httpServer.address().port;
+
+const prof=mkdtempSync(S+'/prof-'); writeFileSync(prof+'/user.js','user_pref("marionette.port",28281);user_pref("browser.shell.checkDefaultBrowser",false);user_pref("datareporting.policy.dataSubmissionEnabled",false);user_pref("browser.aboutwelcome.enabled",false);user_pref("browser.startup.page",0);user_pref("browser.toolbars.keyboard_navigation",false);user_pref("toolkit.telemetry.enabled",false);user_pref("app.update.enabled",false);');
+const ff=spawn(BIN,['-marionette','-remote-allow-system-access','-headless','-no-remote','-profile',prof,'about:blank'],{stdio:['ignore','pipe','pipe'],env:{...process.env,MOZ_HEADLESS:'1',MOZ_REMOTE_ALLOW_SYSTEM_ACCESS:'1',MOZ_HEADLESS_WIDTH:'1100',MOZ_HEADLESS_HEIGHT:'800'}}); let err=''; ff.stderr.on('data',d=>err+=d); ff.stdout.on('data',d=>err+=d);
+const sleep=ms=>new Promise(r=>setTimeout(r,ms)); let sock;
+for(let i=0;i<60&&!sock;i++){ await sleep(500); sock=await new Promise(r=>{const s=net.connect(28281,'127.0.0.1',()=>r(s)); s.on('error',()=>r(null));}); }
+if(!sock){ console.log('NO MARIONETTE',err.slice(-1500)); ff.kill(); rmSync(prof,{recursive:true,force:true}); await server.close(); process.exit(1); }
+let buf=Buffer.alloc(0), id=0; const wait=new Map(); sock.on('data',d=>{ buf=Buffer.concat([buf,d]); for(;;){ const c=buf.indexOf(58); if(c<0) return; const n=+buf.subarray(0,c).toString(); if(buf.length<c+1+n) return; const m=JSON.parse(buf.subarray(c+1,c+1+n).toString()); buf=buf.subarray(c+1+n); if(Array.isArray(m)){ const w=wait.get(m[1]); wait.delete(m[1]); m[2]?w.rej(new Error(JSON.stringify(m[2]).slice(0,600))):w.res(m[3]); } } });
+const cmd=(name,params={})=>new Promise((res,rej)=>{ const i=++id; wait.set(i,{res,rej}); const s=JSON.stringify([0,i,name,params]); sock.write(Buffer.byteLength(s)+':'+s); });
+try { await cmd('WebDriver:NewSession',{});
+ const ctx=v=>cmd('Marionette:SetContext',{value:v}); const js=async(script,args=[])=>(await cmd('WebDriver:ExecuteScript',{script,args,newSandbox:false})).value;
+ console.log('#### firefox '+await (await ctx('chrome'),js('return Services.appinfo.version+" "+Services.appinfo.name')));
+ await js('Services.focus.activeWindow??window.focus(); window.focus();');
+ await ctx('content'); await cmd('WebDriver:Navigate',{url:base+'/zz-page'}); for(let i=0;i<100&&!await js('return !!(window.wrappedJSObject??window).ready');i++) await sleep(200);
+ const press=async shift=>{ await ctx('chrome'); await js(`const t=window.__tip??=Cc['@mozilla.org/text-input-processor;1'].createInstance(Ci.nsITextInputProcessor); if(!t.beginInputTransactionForTests(window)) throw new Error('no tip'); const sh=new window.KeyboardEvent('',{key:'Shift',code:'ShiftLeft',keyCode:16}); const k=new window.KeyboardEvent('',{key:'Tab',code:'Tab',keyCode:9}); if(arguments[0]) t.keydown(sh); t.keydown(k); t.keyup(k); if(arguments[0]) t.keyup(sh);`,[shift]); await sleep(120); const c=await js('const e=document.activeElement; return e===gBrowser.selectedBrowser?"":"["+(e?.id||e?.localName)+"]"'); await ctx('content'); return c||await js('return (window.wrappedJSObject??window).at()'); };
+ const enter=async back=>{ await ctx('chrome'); await js('gBrowser.selectedBrowser.focus()'); await ctx('content'); await cmd('WebDriver:ExecuteScript',{script:'const f=Services.focus; f.clearFocus(window); f.moveFocus(window,null,arguments[0]?f.MOVEFOCUS_LAST:f.MOVEFOCUS_ROOT,f.FLAG_BYKEY);',args:[back],sandbox:'system',newSandbox:false}); await sleep(150); return (back?'(from the toolbar, backward) ':'(from the toolbar, forward) ')+await js('return (window.wrappedJSObject??window).at()'); };
+ for(const kind of ['view','view docked','view list','view bare','raw,delegates','raw','raw,nodialog']) for(const shift of [true,false]) { await ctx('chrome'); await js('gBrowser.selectedBrowser.focus()'); await ctx('content'); await js('(window.wrappedJSObject??window).make(arguments[0])',[kind]); await sleep(300); const out=[await js('return (window.wrappedJSObject??window).at()')]; let c; for(let i=0;i<9;i++){ c=await press(shift); out.push(c); if(c[0]==='[') break; } out.push(await enter(shift)); for(let i=0;i<9;i++){ c=await press(shift); out.push(c); if(c[0]==='[') break; } console.log(kind+' | '+(shift?'Shift+Tab':'Tab')+' | '+out.join(' > ')); }
+} catch(e) { console.log('ERR',e.message,err.slice(-800)); }
+sock.destroy(); const gone=new Promise(r=>ff.on('exit',r)); ff.kill(); await Promise.race([gone,sleep(8000)]); rmSync(prof,{recursive:true,force:true,maxRetries:5,retryDelay:300}); await server.close(); process.exit(0);
