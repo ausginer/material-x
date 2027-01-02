@@ -29,6 +29,7 @@ import '../src/tabs/link-tab.ts';
 import '../src/tabs/link-tabs.ts';
 import '../src/tabs/tab.ts';
 import '../src/tabs/tabs.ts';
+import '../src/time-picker/time-picker.ts';
 import '../src/toolbar/docked-toolbar.ts';
 import '../src/toolbar/floating-toolbar.ts';
 import { nextFrame, settleAnimations, slotChanged } from './browser.ts';
@@ -571,6 +572,31 @@ const CASES: readonly Case[] = [
         part(element, '.range').hidden,
         part(element, '.text').hidden,
       ]);
+    },
+  },
+  {
+    elements: ['mx-time-picker'],
+    attr: 'mode',
+    keyword: 'scroll',
+    reads: "the mode of the hour and of the minute, and the button's name",
+    attributes: { inputlabel: 'Type', pickerlabel: 'Scroll' },
+    async read(element) {
+      return await Promise.resolve([
+        ...['.hour', '.minute'].map(
+          (field) => part(part(element, field), '.range').hidden,
+        ),
+        part(element, '.switch').ariaLabel,
+      ]);
+    },
+  },
+  {
+    elements: ['mx-time-picker'],
+    attr: 'hourcycle',
+    keyword: 'auto',
+    reads: 'whether the period selector is drawn, in a language of 12 hours',
+    attributes: { lang: 'en-US' },
+    async read(element) {
+      return await Promise.resolve(part(element, '.period').checkVisibility());
     },
   },
   {

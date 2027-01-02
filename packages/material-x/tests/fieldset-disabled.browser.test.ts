@@ -16,6 +16,7 @@ import '../src/fab/fab.ts';
 import '../src/scroll-field/scroll-field.ts';
 import '../src/text-field/multiline-text-field.ts';
 import '../src/text-field/text-field.ts';
+import '../src/time-picker/time-picker.ts';
 import { nextFrame } from './browser.ts';
 
 type Case = Readonly<{
@@ -49,6 +50,13 @@ const CASES: readonly Case[] = [
     pressTargets: (element) => [
       element.shadowRoot!.querySelector<HTMLElement>('.scroller')!,
     ],
+  },
+  {
+    tag: 'mx-time-picker',
+    pressTargets: (element) =>
+      [...element.shadowRoot!.querySelectorAll('mx-scroll-field')].map(
+        (field) => field.shadowRoot!.querySelector<HTMLElement>('.scroller')!,
+      ),
   },
   { tag: 'mx-text-field', pressTargets: own, isTextField: true },
   { tag: 'mx-multiline-text-field', pressTargets: own, isTextField: true },

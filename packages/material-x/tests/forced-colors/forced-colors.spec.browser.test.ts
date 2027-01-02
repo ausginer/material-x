@@ -32,6 +32,7 @@ import '../../src/select/option.ts';
 import '../../src/select/select.ts';
 import '../../src/text-field/multiline-text-field.ts';
 import '../../src/text-field/text-field.ts';
+import '../../src/time-picker/time-picker.ts';
 import '../../src/toolbar/docked-toolbar.ts';
 import '../../src/toolbar/floating-toolbar.ts';
 import {
@@ -1146,6 +1147,81 @@ describe.skipIf(server.browser === 'webkit')(
         expect(
           new Set(numbers.map((number) => getComputedStyle(number).color)),
         ).toEqual(new Set([grayText]));
+      });
+    });
+
+    describe('a time picker', () => {
+      const TIME_PICKER = (attributes = '') =>
+        `<mx-time-picker lang="en-US" value="07:30" aria-label="Alarm" ${attributes}><span slot="support">Every weekday</span></mx-time-picker>`;
+      const partOf = (picker: HTMLElement, selector: string) =>
+        picker.shadowRoot!.querySelector<HTMLElement>(selector)!;
+      const chosen = '.choice:has(:checked)';
+      const other = '.choice:not(:has(:checked))';
+
+      it.each([
+        ['', 'CanvasText'],
+        ['disabled', 'GrayText'],
+      ])(
+        'should have, %s, a 1px %s edge on the hour and the minute',
+        async (attributes, color) => {
+          const picker = await mount(TIME_PICKER(attributes));
+          const fields = ['.hour', '.minute'].map((field) =>
+            partOf(picker, field),
+          );
+          await force(fields[0]!);
+
+          expect(fields.map(readEdge)).toEqual([edge(color), edge(color)]);
+        },
+      );
+
+      it('should fill the chosen period with Highlight, and give the other one an edge', async () => {
+        const picker = await mount(TIME_PICKER());
+        const period = partOf(picker, chosen);
+        await force(period);
+        const { backgroundColor, color } = getComputedStyle(period);
+
+        expect([backgroundColor, color]).toEqual([
+          resolveComputed('background-color', 'Highlight'),
+          resolveComputed('color', 'HighlightText'),
+        ]);
+        expect(readEdge(partOf(picker, other))).toEqual(edge('ButtonBorder'));
+      });
+
+      it('should draw the keyboard focus on the chosen period in CanvasText', async () => {
+        const picker = await mount(TIME_PICKER());
+        const period = partOf(picker, chosen);
+        period.querySelector('input')!.focus();
+        await userEvent.keyboard('{Shift}');
+        await force(period);
+
+        expect(readEdge(period)).toEqual([
+          'solid',
+          '3px',
+          resolveComputed('color', 'CanvasText'),
+        ]);
+      });
+
+      it('should draw its disabled texts and periods in opaque GrayText', async () => {
+        const picker = await mount(TIME_PICKER('disabled'));
+        const parts = ['.separator', '.support', other].map((selector) =>
+          partOf(picker, selector),
+        );
+        const period = partOf(picker, chosen);
+        await force(period);
+        const grayText = resolveComputed('color', 'GrayText');
+
+        expect(parts.map((part) => getComputedStyle(part).color)).toEqual([
+          grayText,
+          grayText,
+          grayText,
+        ]);
+        expect(
+          ['.separator', '.support', '.period'].map(
+            (selector) => getComputedStyle(partOf(picker, selector)).opacity,
+          ),
+        ).toEqual(['1', '1', '1']);
+        expect(getComputedStyle(period).backgroundColor).toBe(grayText);
+        expect(readEdge(partOf(picker, other))).toEqual(edge('GrayText'));
       });
     });
 

@@ -15,53 +15,13 @@ import '../src/text-field/text-field.ts';
 import {
   control,
   keysToEndOf,
-  openFrame,
+  navigateAndBack,
   serializePrerendered,
-  whenAt,
-  type FramePage,
   type FrameWindow,
+  type Restored,
 } from './support/frame-page.ts';
 
 const CHECKBOX = new URL('../src/checkbox/checkbox.ts', import.meta.url).href;
-
-type Restored = Readonly<{
-  document: Document;
-  data: FormData;
-  events: readonly string[];
-}>;
-
-/**
- * Opens `page`, types into its native field, runs `act`, navigates away and
- * back, and returns the restored document, its form's data and the events
- * that reached it.
- */
-async function navigateAndBack(
-  page: FramePage,
-  act: (document: Document) => Promise<void> | void,
-): Promise<Restored> {
-  const { frame, url } = await openFrame(page);
-  const otherURL = URL.createObjectURL(
-    new Blob(['other'], { type: 'text/html' }),
-  );
-
-  const before = frame.contentDocument!;
-  before.querySelector<HTMLInputElement>('[name=native]')!.focus();
-  await userEvent.keyboard('native');
-  await act(before);
-
-  frame.contentWindow!.location.href = otherURL;
-  await whenAt(frame, otherURL, false);
-  frame.contentWindow!.history.back();
-  await whenAt(frame, url);
-
-  const restored = frame.contentDocument!;
-
-  return {
-    document: restored,
-    data: new FormData(restored.querySelector('form')!),
-    events: [...(frame.contentWindow as FrameWindow).events],
-  };
-}
 
 type ValueCase = Readonly<{
   tag: string;

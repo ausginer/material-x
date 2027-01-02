@@ -60,6 +60,7 @@
     "tabs/link-tab",
     "text-field/multiline-text-field",
     "text-field/text-field",
+    "time-picker/time-picker",
     "toolbar/docked-toolbar",
     "toolbar/floating-toolbar",
     "tooltip/rich-tooltip",

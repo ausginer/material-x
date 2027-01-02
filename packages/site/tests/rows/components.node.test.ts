@@ -76,6 +76,7 @@ import {
   type Element as Element5,
   find,
   findAll,
+  FIXTURE_DIST as SPEC_FIXTURE_DIST,
   hasClass,
   textOf,
 } from '../support/spec.ts';
@@ -881,7 +882,7 @@ describe('CC1: routes', () => {
     expect(built).toEqual(
       ['components', ...withPage.map(({ address }) => address)].sort(),
     );
-    expect(withPage).toHaveLength(34);
+    expect(withPage).toHaveLength(35);
   });
 
   it('should give no page to a component that a fixture mapping gives no element, and lead its tile to its spec page', () => {
@@ -3186,21 +3187,12 @@ describe('CC11: the build refuses a mismatch', () => {
 
   it('should refuse an entry of a component without a page', () => {
     expect(() => {
-      checkContent(
-        new Map([
-          ...entries,
-          [
-            'time-pickers',
-            {
-              ...entries.get('buttons')!,
-              file: 'src/components/content/time-pickers.ts',
-            },
-          ],
-        ]),
-        facts,
-      );
+      checkContent(entries, {
+        ...facts,
+        pages: withPage.filter(({ address }) => address !== BUTTONS),
+      });
     }).toThrow(
-      'components/time-pickers has no page, and packages/site/src/components/content/time-pickers.ts is its content entry: remove it',
+      'components/buttons has no page, and packages/site/src/components/content/buttons.ts is its content entry: remove it',
     );
   });
 
@@ -3849,6 +3841,24 @@ const INSTANCE_PRESSES: Readonly<Record<string, readonly InstancePress[]>> = {
       changes: [],
     },
   ],
+  // The time is the picker's own too, and so is the mode that its button chose.
+  'time-pickers': [
+    {
+      press: async (page) => {
+        const picker = page.locator('.playground-instance mx-time-picker');
+        const read = () =>
+          picker.evaluate((element: Element & { value?: unknown }) =>
+            String(element.value),
+          );
+        await picker.getByRole('radio', { name: 'PM' }).click();
+        await expect.poll(read).toBe('19:30:00');
+        await picker.getByRole('button').click();
+        await expect.poll(() => picker.getByRole('textbox').count()).toBe(2);
+        await expect(read()).resolves.toBe('19:30:00');
+      },
+      changes: [],
+    },
+  ],
   'navigation-bar': navigation,
   'navigation-rail': navigation,
 };
@@ -4192,8 +4202,8 @@ describe("#824: the playground's text field", () => {
 
 describe('CS1: the status fact', () => {
   /** The spec page's _Material X_ fact: its text and its link. */
-  async function readFact(address: string) {
-    const document = await readPage(`material-x/spec/${address}`);
+  async function readFact(address: string, dist?: string) {
+    const document = await readPage(`material-x/spec/${address}`, dist);
     const fact = byClass(document, 'fact-status')[0]!;
     const link = find(fact, ({ tagName }) => tagName === 'a');
 
@@ -4223,16 +4233,11 @@ describe('CS1: the status fact', () => {
     ).toEqual([]);
   });
 
-  it("should give Time pickers' status as text with no link", async () => {
-    const timePickers = states.find(
-      ({ address }) => address === 'components/time-pickers',
-    )!;
-
-    expect(timePickers.status).not.toBe('available');
-    await expect(readFact('components/time-pickers')).resolves.toEqual([
-      STATUS_TITLES[timePickers.status],
-      null,
-    ]);
+  // The fixture copy's component has no elements.
+  it("should give a component's status as text with no link when it isn't available", async () => {
+    await expect(
+      readFact('components/fixture', SPEC_FIXTURE_DIST),
+    ).resolves.toEqual([STATUS_TITLES['not-started'], null]);
   });
 });
 

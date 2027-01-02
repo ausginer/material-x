@@ -1,0 +1,154 @@
+The recheck's readings at d6d0fa38f, 2027-01-02. Every distance is in CSS pixels.
+
+1. THE COLON in the images of #1405 at 32bcad0cb, by probes/recheck-colon.py.txt.
+   First and last drawn row and their middle, for the hour, the minute and the colon.
+
+scroll top 16 hour (64, 104, 84.5) minute (64, 104, 84.5) colon (70, 99, 85.0) field middle 86.0
+scroll top 172 hour (210, 250, 230.5) minute (210, 250, 230.5) colon (216, 245, 231.0) field middle 232.0
+input top 16 hour (65, 105, 85.5) minute (65, 105, 85.5) colon (70, 99, 85.0) field middle 86.0
+input top 172 hour (211, 251, 231.5) minute (211, 251, 231.5) colon (216, 245, 231.0) field middle 232.0
+error top 16 hour (65, 105, 85.5) minute (65, 105, 85.5) colon (70, 99, 85.0) field middle 86.0
+disabled top 16 hour (64, 104, 84.5) minute (64, 104, 84.5) colon (70, 99, 85.0) field middle 86.0
+focused-hour top 16 hour (64, 104, 84.5) minute (64, 104, 84.5) colon (70, 99, 85.0) field middle 86.0
+forced-colors top 16 hour (64, 104, 84.5) minute (64, 104, 84.5) colon (70, 99, 85.0) field middle 86.0
+forced-colors top 172 hour (221, 261, 241.5) minute (221, 261, 241.5) colon (226, 255, 241.0) field middle 242.0
+forced-colors top 346 hour (394, 434, 414.5) minute (394, 434, 414.5) colon (400, 429, 415.0) field middle 416.0
+focused-hour row 97, x 150..172 [232, 232, 232, 232, 230, 230, 86, 86, 86, 25, 25, 25, 25, 25, 25, 79, 230, 230, 230, 230, 255, 255, 255]
+focused-hour row 85, x 150..172 [232, 232, 232, 232, 230, 230, 86, 86, 86, 230, 230, 230, 230, 230, 230, 230, 230, 230, 230, 230, 255, 255, 255]
+scroll row 97, x 150..172 [255, 255, 255, 255, 230, 230, 230, 230, 63, 25, 25, 25, 25, 25, 25, 79, 230, 230, 230, 230, 255, 255, 255]
+scroll row 85, x 150..172 [255, 255, 255, 255, 230, 230, 230, 230, 230, 230, 230, 230, 230, 230, 230, 230, 230, 230, 230, 230, 255, 255, 255]
+specs-14 colon x at dot rows
+(337, 397, 367.0)
+[(930, 255), (933, 255), (936, 255), (939, 255), (942, 255), (945, 255), (948, 255), (951, 255), (954, 255), (957, 255), (960, 230), (963, 230), (966, 230), (969, 27), (972, 27), (975, 27), (978, 27), (981, 27), (984, 230), (987, 230), (990, 230), (993, 255), (996, 255), (999, 255), (1002, 255), (1005, 255), (1008, 255), (1011, 255), (1014, 255), (1017, 255)]
+
+2. OTHER FONTS, ENLARGED TEXT, EQUAL WRITES AND THE ERROR, by probes/recheck.browser.test.ts.txt.
+   colonMinusDigit: the middle of the dots less the middle of the digits of 11:11, so a negative number is too high.
+   without: the same with no padding below the colon, as before the repair.
+   Liberation Mono gives no reading: its colon is wider than the column, and the minute covers half of it.
+
+READ chromium font Roboto {"family":"Roboto","pad":"10.4092px","colonMinusDigit":-0.5,"without":5.5}
+READ chromium font inter {"family":"inter","pad":"10.3535px","colonMinusDigit":0,"without":6}
+READ chromium font open-sans {"family":"open-sans","pad":"10.1865px","colonMinusDigit":-0.5,"without":5.5}
+READ chromium font poppins {"family":"poppins","pad":"8.55px","colonMinusDigit":0.5,"without":5.5}
+READ chromium font montserrat {"family":"montserrat","pad":"9.975px","colonMinusDigit":0,"without":5}
+READ chromium font lato {"family":"lato","pad":"11.97px","colonMinusDigit":0,"without":6}
+READ chromium font playfair-display {"family":"playfair-display","pad":"11.058px","colonMinusDigit":-5,"without":1}
+READ chromium font merriweather {"family":"merriweather","pad":"10.6875px","colonMinusDigit":0,"without":6}
+READ chromium font noto-sans {"family":"noto-sans","pad":"10.146px","colonMinusDigit":-0.5,"without":5.5}
+READ chromium font raleway {"family":"raleway","pad":"10.887px","colonMinusDigit":-5,"without":1}
+READ chromium font nunito {"family":"nunito","pad":"12.597px","colonMinusDigit":-0.5,"without":6.5}
+READ chromium font Liberation Sans {"family":"\"Liberation Sans\"","pad":"9.10107px","colonMinusDigit":0,"without":5}
+READ chromium font Liberation Serif {"family":"\"Liberation Serif\"","pad":"11.1606px","colonMinusDigit":0,"without":6}
+READ chromium font Liberation Mono {"family":"\"Liberation Mono\"","pad":"7.43115px","colonMinusDigit":-36.5,"without":-36.5}
+READ chromium font FreeSans {"family":"FreeSans","pad":"11.685px","colonMinusDigit":-0.5,"without":5.5}
+READ chromium font FreeSerif {"family":"FreeSerif","pad":"12.084px","colonMinusDigit":-0.5,"without":6.5}
+READ chromium font Bitstream Charter {"family":"\"Bitstream Charter\"","pad":"11.1606px","colonMinusDigit":0,"without":6}
+READ chromium font IPAGothic {"family":"IPAGothic","pad":"12.8306px","colonMinusDigit":-0.5,"without":6.5}
+READ chromium font WenQuanYi Zen Hei {"family":"\"WenQuanYi Zen Hei\"","pad":"10.125px","colonMinusDigit":-1,"without":5}
+READ chromium enlarged Roboto input 100 {"colonMinusHour":-0.5,"colonMinusMinute":-0.5,"colonSize":"57px"}
+READ chromium enlarged Roboto input 130 {"colonMinusHour":-0.5,"colonMinusMinute":-0.5,"colonSize":"57px"}
+READ chromium enlarged Roboto input 200 {"colonMinusHour":0.5,"colonMinusMinute":0.5,"colonSize":"57px"}
+READ chromium enlarged Roboto scroll 100 {"colonMinusHour":0.5,"colonMinusMinute":0.5,"colonSize":"57px"}
+READ chromium enlarged Roboto scroll 130 {"colonMinusHour":-5.5,"colonMinusMinute":-5.5,"colonSize":"57px"}
+READ chromium enlarged Roboto scroll 200 {"colonMinusHour":-9,"colonMinusMinute":-9,"colonSize":"57px"}
+READ chromium enlarged inter input 100 {"colonMinusHour":0,"colonMinusMinute":0,"colonSize":"57px"}
+READ chromium enlarged inter input 130 {"colonMinusHour":0,"colonMinusMinute":0,"colonSize":"57px"}
+READ chromium enlarged inter input 200 {"colonMinusHour":-0.5,"colonMinusMinute":-0.5,"colonSize":"57px"}
+READ chromium enlarged inter scroll 100 {"colonMinusHour":1,"colonMinusMinute":1,"colonSize":"57px"}
+READ chromium enlarged inter scroll 130 {"colonMinusHour":-5,"colonMinusMinute":-5,"colonSize":"57px"}
+READ chromium enlarged inter scroll 200 {"colonMinusHour":-8,"colonMinusMinute":-8,"colonSize":"57px"}
+READ chromium enlarged merriweather input 100 {"colonMinusHour":0,"colonMinusMinute":0,"colonSize":"57px"}
+READ chromium enlarged merriweather input 130 {"colonMinusHour":-1,"colonMinusMinute":-1,"colonSize":"57px"}
+READ chromium enlarged merriweather input 200 {"colonMinusHour":0.5,"colonMinusMinute":0.5,"colonSize":"57px"}
+READ chromium enlarged merriweather scroll 100 {"colonMinusHour":0,"colonMinusMinute":0,"colonSize":"57px"}
+READ chromium enlarged merriweather scroll 130 {"colonMinusHour":-5.5,"colonMinusMinute":-5.5,"colonSize":"57px"}
+READ chromium enlarged merriweather scroll 200 {"colonMinusHour":-7.5,"colonMinusMinute":-7.5,"colonSize":"57px"}
+READ chromium enlarged poppins input 100 {"colonMinusHour":0.5,"colonMinusMinute":0.5,"colonSize":"57px"}
+READ chromium enlarged poppins input 130 {"colonMinusHour":0,"colonMinusMinute":0,"colonSize":"57px"}
+READ chromium enlarged poppins input 200 {"colonMinusHour":1.5,"colonMinusMinute":1.5,"colonSize":"57px"}
+READ chromium enlarged poppins scroll 100 {"colonMinusHour":0.5,"colonMinusMinute":0.5,"colonSize":"57px"}
+READ chromium enlarged poppins scroll 130 {"colonMinusHour":-5.5,"colonMinusMinute":-5.5,"colonSize":"57px"}
+READ chromium enlarged poppins scroll 200 {"colonMinusHour":-8,"colonMinusMinute":-8,"colonSize":"57px"}
+READ chromium enlarged Liberation Serif input 100 {"colonMinusHour":0,"colonMinusMinute":0,"colonSize":"57px"}
+READ chromium enlarged Liberation Serif input 130 {"colonMinusHour":0.5,"colonMinusMinute":0.5,"colonSize":"57px"}
+READ chromium enlarged Liberation Serif input 200 {"colonMinusHour":0.5,"colonMinusMinute":0.5,"colonSize":"57px"}
+READ chromium enlarged Liberation Serif scroll 100 {"colonMinusHour":1,"colonMinusMinute":1,"colonSize":"57px"}
+READ chromium enlarged Liberation Serif scroll 130 {"colonMinusHour":-5.5,"colonMinusMinute":-5.5,"colonSize":"57px"}
+READ chromium enlarged Liberation Serif scroll 200 {"colonMinusHour":-9.5,"colonMinusMinute":-9.5,"colonSize":"57px"}
+READ chromium half typed, equal input {"before":["1:30","hour"],"after":["1:30","hour"],"end":["12:30","12:30","minute"],"log":"input 01:30|input 12:30|change 12:30"}
+READ chromium opened typing, equal scroll {"b2":["hour",false,"1"],"a2":["hour",false,"1"],"end":"07:30"}
+READ chromium typed after switch, write scroll {"b":["07:4","minute","input"],"a":["07:04","07:04","minute","scroll"]}
+READ chromium error {"typed":{"host":["rgb(26, 28, 22)","rgb(255, 255, 255)","rgb(26, 28, 22)","rgb(26, 28, 22)","none"],"text":["rgb(147, 0, 10)","rgb(255, 218, 214)","rgb(147, 0, 10)","rgb(147, 0, 10)","rgb(186, 26, 26) 0px 0px 0px 2px inset"],"invalid":"true"},"scrolled":{"host":["rgb(26, 28, 22)","rgb(255, 255, 255)","rgb(26, 28, 22)","rgb(26, 28, 22)","none"],"text":["rgb(147, 0, 10)","rgb(255, 218, 214)","rgb(147, 0, 10)","rgb(147, 0, 10)","rgb(186, 26, 26) 0px 0px 0px 2px inset"],"invalid":"true"},"opened":[{"host":["rgb(26, 28, 22)","rgb(255, 255, 255)","rgb(88, 98, 73)","rgb(26, 28, 22)","none"],"text":["rgb(147, 0, 10)","rgb(255, 218, 214)","rgb(147, 0, 10)","rgb(147, 0, 10)","rgb(186, 26, 26) 0px 0px 0px 2px inset"],"invalid":"true"},false],"noErrorOpened":{"host":["rgb(26, 28, 22)","rgb(255, 255, 255)","rgb(88, 98, 73)","rgb(26, 28, 22)","none"],"text":["rgb(76, 102, 43)","rgba(0, 0, 0, 0)","rgb(76, 102, 43)","rgb(76, 102, 43)","rgb(76, 102, 43) 0px 0px 0px 2px inset"],"invalid":null}}
+
+READ firefox font Roboto {"family":"Roboto","pad":"10.4px","colonMinusDigit":-0.5,"without":5.5}
+READ firefox font inter {"family":"inter","pad":"10.35px","colonMinusDigit":0,"without":6}
+READ firefox font open-sans {"family":"open-sans","pad":"10.1833px","colonMinusDigit":0.5,"without":5.5}
+READ firefox font poppins {"family":"poppins","pad":"8.55px","colonMinusDigit":1.5,"without":5.5}
+READ firefox font montserrat {"family":"montserrat","pad":"9.98334px","colonMinusDigit":0,"without":5}
+READ firefox font lato {"family":"lato","pad":"11.9667px","colonMinusDigit":0,"without":6}
+READ firefox font playfair-display {"family":"playfair-display","pad":"11.05px","colonMinusDigit":-5.5,"without":0.5}
+READ firefox font merriweather {"family":"merriweather","pad":"10.6833px","colonMinusDigit":1.5,"without":6.5}
+READ firefox font noto-sans {"family":"noto-sans","pad":"10.15px","colonMinusDigit":0.5,"without":5.5}
+READ firefox font raleway {"family":"raleway","pad":"10.8833px","colonMinusDigit":-5,"without":1}
+READ firefox font nunito {"family":"nunito","pad":"12.6px","colonMinusDigit":0.5,"without":6.5}
+READ firefox font Liberation Sans {"family":"Liberation Sans","pad":"9.1px","colonMinusDigit":0,"without":5}
+READ firefox font Liberation Serif {"family":"Liberation Serif","pad":"11.15px","colonMinusDigit":0,"without":6}
+READ firefox font Liberation Mono {"family":"Liberation Mono","pad":"7.43333px","colonMinusDigit":-36.5,"without":-36.5}
+READ firefox font FreeSans {"family":"FreeSans","pad":"11.6833px","colonMinusDigit":-0.5,"without":5.5}
+READ firefox font FreeSerif {"family":"FreeSerif","pad":"12.0833px","colonMinusDigit":-0.5,"without":6.5}
+READ firefox font Bitstream Charter {"family":"Bitstream Charter","pad":"11px","colonMinusDigit":0.5,"without":6.5}
+READ firefox font IPAGothic {"family":"IPAGothic","pad":"12.8167px","colonMinusDigit":0.5,"without":6.5}
+READ firefox font WenQuanYi Zen Hei {"family":"WenQuanYi Zen Hei","pad":"11px","colonMinusDigit":0,"without":5}
+READ firefox half typed, equal input {"before":["1:30","hour"],"after":["1:30","hour"],"end":["12:30","12:30","minute"],"log":"input 01:30|input 12:30|change 12:30"}
+READ firefox opened typing, equal scroll {"b2":["hour",false,"1"],"a2":["hour",false,"1"],"end":"07:30"}
+READ firefox typed after switch, write scroll {"b":["07:4","minute","input"],"a":["07:04","07:04","minute","scroll"]}
+READ firefox error {"typed":{"host":["rgb(26, 28, 22)","rgb(255, 255, 255)","rgb(26, 28, 22)","rgb(26, 28, 22)","none"],"text":["rgb(147, 0, 10)","rgb(255, 218, 214)","rgb(147, 0, 10)","rgb(147, 0, 10)","rgb(186, 26, 26) 0px 0px 0px 2px inset"],"invalid":"true"},"scrolled":{"host":["rgb(26, 28, 22)","rgb(255, 255, 255)","rgb(26, 28, 22)","rgb(26, 28, 22)","none"],"text":["rgb(147, 0, 10)","rgb(255, 218, 214)","rgb(147, 0, 10)","rgb(147, 0, 10)","rgb(186, 26, 26) 0px 0px 0px 2px inset"],"invalid":"true"},"opened":[{"host":["rgb(26, 28, 22)","rgb(255, 255, 255)","rgb(88, 98, 73)","rgb(26, 28, 22)","none"],"text":["rgb(147, 0, 10)","rgb(255, 218, 214)","rgb(147, 0, 10)","rgb(147, 0, 10)","rgb(186, 26, 26) 0px 0px 0px 2px inset"],"invalid":"true"},false],"noErrorOpened":{"host":["rgb(26, 28, 22)","rgb(255, 255, 255)","rgb(88, 98, 73)","rgb(26, 28, 22)","none"],"text":["rgb(76, 102, 43)","rgba(0, 0, 0, 0)","rgb(76, 102, 43)","rgb(76, 102, 43)","rgb(76, 102, 43) 0px 0px 0px 2px inset"],"invalid":null}}
+
+READ webkit font Roboto {"family":"Roboto","pad":"10.40918px","colonMinusDigit":-0.5,"without":5.5}
+READ webkit font inter {"family":"inter","pad":"10.353516px","colonMinusDigit":0,"without":6}
+READ webkit font open-sans {"family":"open-sans","pad":"10.186523px","colonMinusDigit":0.5,"without":5.5}
+READ webkit font poppins {"family":"poppins","pad":"8.550001px","colonMinusDigit":1.5,"without":5.5}
+READ webkit font montserrat {"family":"montserrat","pad":"9.974998px","colonMinusDigit":0,"without":5}
+READ webkit font lato {"family":"lato","pad":"11.969999px","colonMinusDigit":0,"without":6}
+READ webkit font playfair-display {"family":"playfair-display","pad":"11.057999px","colonMinusDigit":-5.5,"without":0.5}
+READ webkit font merriweather {"family":"merriweather","pad":"10.6875px","colonMinusDigit":1.5,"without":6.5}
+READ webkit font noto-sans {"family":"noto-sans","pad":"10.145998px","colonMinusDigit":0.5,"without":5.5}
+READ webkit font raleway {"family":"raleway","pad":"10.886997px","colonMinusDigit":-5,"without":1}
+READ webkit font nunito {"family":"nunito","pad":"12.596998px","colonMinusDigit":0.5,"without":6.5}
+READ webkit font Liberation Sans {"family":"Liberation Sans","pad":"9.101074px","colonMinusDigit":0,"without":5}
+READ webkit font Liberation Serif {"family":"Liberation Serif","pad":"11.160645px","colonMinusDigit":0,"without":6}
+READ webkit font Liberation Mono {"family":"Liberation Mono","pad":"7.431152px","colonMinusDigit":-36.5,"without":-36.5}
+READ webkit font FreeSans {"family":"FreeSans","pad":"11.684998px","colonMinusDigit":-0.5,"without":5.5}
+READ webkit font FreeSerif {"family":"FreeSerif","pad":"12.084002px","colonMinusDigit":-0.5,"without":6.5}
+READ webkit font Bitstream Charter {"family":"Bitstream Charter","pad":"11px","colonMinusDigit":2,"without":7}
+READ webkit font IPAGothic {"family":"IPAGothic","pad":"12.830566px","colonMinusDigit":-0.5,"without":6.5}
+READ webkit font WenQuanYi Zen Hei {"family":"WenQuanYi Zen Hei","pad":"9.78125px","colonMinusDigit":0,"without":5}
+READ webkit half typed, equal input {"before":["1:30","hour"],"after":["1:30","hour"],"end":["12:30","12:30","minute"],"log":"input 01:30|input 12:30|change 12:30"}
+READ webkit opened typing, equal scroll {"b2":["hour",false,"1"],"a2":["hour",false,"1"],"end":"07:30"}
+READ webkit typed after switch, write scroll {"b":["07:4","minute","input"],"a":["07:04","07:04","minute","scroll"]}
+READ webkit error {"typed":{"host":["rgb(26, 28, 22)","rgb(255, 255, 255)","rgb(26, 28, 22)","rgb(26, 28, 22)","none"],"text":["rgb(147, 0, 10)","rgb(255, 218, 214)","rgb(147, 0, 10)","rgb(147, 0, 10)","rgb(186, 26, 26) 0px 0px 0px 2px inset"],"invalid":"true"},"scrolled":{"host":["rgb(26, 28, 22)","rgb(255, 255, 255)","rgb(26, 28, 22)","rgb(26, 28, 22)","none"],"text":["rgb(147, 0, 10)","rgb(255, 218, 214)","rgb(147, 0, 10)","rgb(147, 0, 10)","rgb(186, 26, 26) 0px 0px 0px 2px inset"],"invalid":"true"},"opened":[{"host":["rgb(26, 28, 22)","rgb(255, 255, 255)","rgb(88, 98, 73)","rgb(26, 28, 22)","none"],"text":["rgb(147, 0, 10)","rgb(255, 218, 214)","rgb(147, 0, 10)","rgb(147, 0, 10)","rgb(186, 26, 26) 0px 0px 0px 2px inset"],"invalid":"true"},false],"noErrorOpened":{"host":["rgb(26, 28, 22)","rgb(255, 255, 255)","rgb(88, 98, 73)","rgb(26, 28, 22)","none"],"text":["rgb(76, 102, 43)","rgba(0, 0, 0, 0)","rgb(76, 102, 43)","rgb(76, 102, 43)","rgb(76, 102, 43) 0px 0px 0px 2px inset"],"invalid":null}}
+
+3. THE MODAL PICKER in Chromium, by probes/recheck-modal.browser.test.ts.txt, on a scratch merge of d6d0fa38f into
+   material-x/time-pickers-2 at 27e27c138. Each list: the time, the pressed toggle, the hand's degrees, whether a drag is on.
+
+READ chromium drag minute alone {"during":["07:10","minute-toggle",60,true],"atWrite":["07:10","minute-toggle",60,true],"moved":["07:20","minute-toggle",120,true],"released":["07:20","minute-toggle",120,false],"open":true,"events":[]}
+READ chromium drag minute with an equal write {"during":["07:10","minute-toggle",60,true],"atWrite":["07:10","minute-toggle",60,false],"moved":["07:10","minute-toggle",60,false],"released":["07:10","minute-toggle",60,false],"open":true,"events":[]}
+READ chromium drag hour alone {"during":["02:30","hour-toggle",60,true],"atWrite":["02:30","hour-toggle",60,true],"moved":["04:30","hour-toggle",120,true],"released":["04:30","minute-toggle",138,false],"open":true,"events":[]}
+READ chromium drag hour with an equal write {"during":["02:30","hour-toggle",60,true],"atWrite":["02:30","hour-toggle",60,false],"moved":["02:30","hour-toggle",60,false],"released":["02:30","hour-toggle",60,false],"open":true,"events":[]}
+READ chromium at rest dial {"before":["dial","hour-toggle","07:30 AM",304,472,0,""],"same":true,"changedAttributes":0}
+READ chromium at rest scroll {"before":["scroll","hour","07:30 AM",304,200,0,""],"same":true,"changedAttributes":0}
+READ chromium at rest input {"before":["input","hour","07:30 AM",304,200,0,""],"same":true,"changedAttributes":0}
+READ chromium modal: switched, equal write ["dial","dial"]
+
+   The control: the same merge, with useMode skipping a write of the value that the attribute has.
+
+READ chromium drag minute alone {"during":["07:10","minute-toggle",60,true],"atWrite":["07:10","minute-toggle",60,true],"moved":["07:20","minute-toggle",120,true],"released":["07:20","minute-toggle",120,false],"open":true,"events":[]}
+READ chromium drag minute with an equal write {"during":["07:10","minute-toggle",60,true],"atWrite":["07:10","minute-toggle",60,true],"moved":["07:20","minute-toggle",120,true],"released":["07:20","minute-toggle",120,false],"open":true,"events":[]}
+READ chromium drag hour alone {"during":["02:30","hour-toggle",60,true],"atWrite":["02:30","hour-toggle",60,true],"moved":["04:30","hour-toggle",120,true],"released":["04:30","minute-toggle",138,false],"open":true,"events":[]}
+READ chromium drag hour with an equal write {"during":["02:30","hour-toggle",60,true],"atWrite":["02:30","hour-toggle",60,true],"moved":["04:30","hour-toggle",120,true],"released":["04:30","minute-toggle",138,false],"open":true,"events":[]}
+READ chromium at rest dial {"before":["dial","hour-toggle","07:30 AM",304,472,0,""],"same":true,"changedAttributes":0}
+READ chromium at rest scroll {"before":["scroll","hour","07:30 AM",304,200,0,""],"same":true,"changedAttributes":0}
+READ chromium at rest input {"before":["input","hour","07:30 AM",304,200,0,""],"same":true,"changedAttributes":0}
+READ chromium modal: switched, equal write ["dial","dial"]
+
+   The modal picker's own files on that merge: 8 files, 170 rows, all passed.

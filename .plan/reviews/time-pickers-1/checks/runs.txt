@@ -1,0 +1,15 @@
+The reviewer's runs at d57aad95c, 2027-01-02, one engine at a time, on a machine with a load of 30 to 80.
+
+CHROMIUM, 65 files: 4873 passed, 17 skipped, 1 failed.
+  The failure: tests/package-entries.node.test.ts, "should pack every shape file", timed out at 5000ms.
+  Alone: 107 passed.
+  Files: tests/time-picker/time-picker tests/axe tests/default-keywords tests/fieldset-disabled tests/entered-value tests/forced-colors/forced-colors.spec tests/form-state-restore tests/reduced-motion tests/traits-baseline tests/validatable tests/press-target tests/private-properties tests/preflight-restore tests/scroll-field tests/date-picker tests/slider tests/text-field tests/tooltip tests/tabs tests/core/utils/useFocusVisible tests/registered-lengths tests/package-entries tests/manifest-exports tests/support/visual-contracts tests/css-properties tests/first-paint tests/custom-states
+
+FIREFOX, 28 files: 1848 passed, 223 skipped, none failed.
+WEBKIT, 28 files: 1599 passed, 2 expected failures, 469 skipped, 1 failed.
+  The failure: tests/scroll-field/scroll-field.browser.test.ts, "should leave the scrolling alone when a page
+  writes the value back", 2 scroll events for more than 2. It is the third row of #1404. The file alone: 90 passed, 2 skipped.
+  Files of both: tests/time-picker/time-picker tests/default-keywords tests/fieldset-disabled tests/entered-value tests/forced-colors/forced-colors.spec tests/form-state-restore tests/reduced-motion tests/traits-baseline tests/validatable tests/press-target tests/preflight-restore.browser tests/scroll-field/scroll-field.browser tests/scroll-field/scroll-field-typing tests/scroll-field/scroll-field.spec tests/date-picker/modal-date-picker.browser tests/date-picker/modal-date-picker.spec tests/date-picker/modal-date-picker-no-temporal tests/core/utils/useFocusVisible tests/tooltip/tooltip.browser tests/tooltip/rich-tooltip.browser tests/axe
+
+CI, verify run 53217429385 at d57aad95c: site-chromium, docs, static, windows and measurements pass.
+  chromium: 460 files pass and 1 fails, time-picker.visual.browser.test.ts, whose 6 rows have no reference image yet.

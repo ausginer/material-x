@@ -1,0 +1,55 @@
+
+import zlib,struct,sys
+def load(p):
+    d=open(p,'rb').read(); i=8; idat=b''
+    while i<len(d):
+        n,=struct.unpack('>I',d[i:i+4]); t=d[i+4:i+8]; c=d[i+8:i+8+n]; i+=12+n
+        if t==b'IHDR': w,h,bd,ct,_,_,il=struct.unpack('>IIBBBBB',c)
+        if t==b'PLTE': pal=c
+        if t==b'IDAT': idat+=c
+    assert bd==8 and il==0,(bd,ct,il)
+    ch={0:1,2:3,3:1,4:2,6:4}[ct]; r=zlib.decompress(idat); s=w*ch; prev=bytearray(s); rows=[]; o=0
+    for y in range(h):
+        f=r[o]; l=bytearray(r[o+1:o+1+s]); o+=1+s
+        for x in range(s):
+            a=l[x-ch] if x>=ch else 0; b=prev[x]; e=prev[x-ch] if x>=ch else 0
+            if f==1: l[x]=(l[x]+a)&255
+            elif f==2: l[x]=(l[x]+b)&255
+            elif f==3: l[x]=(l[x]+(a+b)//2)&255
+            elif f==4:
+                q=a+b-e; pa,pb,pc=abs(q-a),abs(q-b),abs(q-e)
+                l[x]=(l[x]+(a if pa<=pb and pa<=pc else b if pb<=pc else e))&255
+        rows.append(l); prev=l
+    def px(x,y):
+        v=rows[y][x*ch:x*ch+ch]
+        if ct==3: v=pal[v[0]*3:v[0]*3+3]
+        return sum(v[:3])/3 if len(v)>=3 else v[0]
+    return w,h,px
+def extent(px,x0,x1,y0,y1,thr):
+    ys=[y for y in range(y0,y1) if any(px(x,y)<thr for x in range(x0,x1))]
+    return (ys[0],ys[-1],(ys[0]+ys[-1])/2) if ys else None
+
+import os
+I=sys.argv[1]; M=sys.argv[2]
+def ext(px,x0,x1,y0,y1):
+    bg=px(x0,y0)
+    st=[max(abs(px(x,y)-bg) for x in range(x0,x1)) for y in range(y0,y1)]
+    h=max(st)/2; ys=[y0+i for i,s in enumerate(st) if s>h]
+    return ys[0],ys[-1],(ys[0]+ys[-1]+1)/2
+def show(n,tops):
+    w,h,px=load(I+'/'+n+'.png')
+    for t,hh in tops:
+        c=t+hh//2
+        d=ext(px,50,120,c-29,c+29); m=ext(px,205,275,c-29,c+29); s=ext(px,160,165,c-29,c+29)
+        print(n,'top',t,'hour',d,'minute',m,'colon',s,'field middle',t+hh/2)
+show('scroll',[(16,140),(172,120)])
+show('input',[(16,140),(172,120)])
+show('error',[(16,140)]); show('disabled',[(16,140)]); show('focused-hour',[(16,140)])
+show('forced-colors',[(16,140),(172,140),(346,140)])
+for n in ('focused-hour','scroll'):
+    w,h,px=load(I+'/'+n+'.png')
+    print(n,'row 97, x 150..172',[round(px(x,97)) for x in range(150,173)])
+    print(n,'row 85, x 150..172',[round(px(x,85)) for x in range(150,173)])
+w,h,px=load(M+'/specs-14.png'); print('specs-14 colon x at dot rows')
+ys=extent(px,966,986,240,500,90); print(ys)
+y=ys[0]+6; print([ (x,round(px(x,y))) for x in range(930,1020,3)])

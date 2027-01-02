@@ -30,6 +30,7 @@ const UNNAMED_ICONS = [
   'keyboard_arrow_down',
   'radio_button_checked',
   'radio_button_unchecked',
+  'swipe_vertical',
 ];
 
 /** What the built pages and the roadmap's entries name in the icon font. */

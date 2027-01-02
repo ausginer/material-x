@@ -1,0 +1,37 @@
+
+import zlib,struct,sys
+def load(p):
+    d=open(p,'rb').read(); i=8; idat=b''
+    while i<len(d):
+        n,=struct.unpack('>I',d[i:i+4]); t=d[i+4:i+8]; c=d[i+8:i+8+n]; i+=12+n
+        if t==b'IHDR': w,h,bd,ct,_,_,il=struct.unpack('>IIBBBBB',c)
+        if t==b'PLTE': pal=c
+        if t==b'IDAT': idat+=c
+    assert bd==8 and il==0,(bd,ct,il)
+    ch={0:1,2:3,3:1,4:2,6:4}[ct]; r=zlib.decompress(idat); s=w*ch; prev=bytearray(s); rows=[]; o=0
+    for y in range(h):
+        f=r[o]; l=bytearray(r[o+1:o+1+s]); o+=1+s
+        for x in range(s):
+            a=l[x-ch] if x>=ch else 0; b=prev[x]; e=prev[x-ch] if x>=ch else 0
+            if f==1: l[x]=(l[x]+a)&255
+            elif f==2: l[x]=(l[x]+b)&255
+            elif f==3: l[x]=(l[x]+(a+b)//2)&255
+            elif f==4:
+                q=a+b-e; pa,pb,pc=abs(q-a),abs(q-b),abs(q-e)
+                l[x]=(l[x]+(a if pa<=pb and pa<=pc else b if pb<=pc else e))&255
+        rows.append(l); prev=l
+    def px(x,y):
+        v=rows[y][x*ch:x*ch+ch]
+        if ct==3: v=pal[v[0]*3:v[0]*3+3]
+        return sum(v[:3])/3 if len(v)>=3 else v[0]
+    return w,h,px
+def extent(px,x0,x1,y0,y1,thr):
+    ys=[y for y in range(y0,y1) if any(px(x,y)<thr for x in range(x0,x1))]
+    return (ys[0],ys[-1],(ys[0]+ys[-1])/2) if ys else None
+for p,regs in [('img/input.png',[('12h digits',(30,140),(40,130)),('12h colon',(156,168),(20,150)),('24h digits',(30,140),(190,275)),('24h colon',(156,168),(176,288))]),('img/scroll.png',[('12h digits',(45,125),(60,112)),('12h colon',(156,168),(20,150))])]:
+    w,h,px=load(''+p)
+    for n,(x0,x1),(y0,y1) in regs: print(p,w,h,n,extent(px,x0,x1,y0,y1,110))
+w,h,px=load('.m3-spec-cache/images/components/time-pickers/specs-14.png')
+print('specs-14 (2x)',w,h,'digits',extent(px,800,920,310,430,90),'colon',extent(px,966,986,240,500,90))
+w,h,px=load('.m3-spec-cache/images/components/time-pickers/specs-10.png')
+print('specs-10 (2x)','digits',extent(px,205,325,470,565,90),'colon',extent(px,368,388,470,565,90))

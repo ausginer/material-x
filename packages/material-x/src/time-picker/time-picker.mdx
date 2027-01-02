@@ -1,0 +1,298 @@
+import { Canvas, Meta } from '@storybook/addon-docs/blocks';
+import LinkTo from '@storybook/addon-links/react';
+import { ApiTables } from '../../../../.storybook/docs/ApiTables.tsx';
+import {
+  BREAKING_CHANGES_NOTE,
+  EARLY_STAGE_STATUS,
+  THEME_TOGGLE_LABEL,
+} from '../../../../.storybook/docs/DocCopy.ts';
+import { Source } from '../../../../.storybook/docs/Source.tsx';
+import { SummaryOrWarning } from '../../../../.storybook/docs/SummaryOrWarning.tsx';
+import { ThemeToggleLink } from '../../../../.storybook/docs/ThemeToggleLink.tsx';
+import { getDeclarationByTag } from '../../../../.storybook/docs/cem.ts';
+import * as Stories from './time-picker.stories';
+
+export const TAG = 'mx-time-picker';
+
+export const declaration = getDeclarationByTag(TAG);
+export const summary = declaration?.summary?.trim();
+
+export const importSnippet = `import '@ydinjs/material-x/time-picker/time-picker.js';`;
+export const tsconfigSnippet = `{
+  "compilerOptions": {
+    "lib": ["ESNext", "ESNext.Temporal", "DOM", "DOM.Iterable"]
+  }
+}`;
+export const usageSnippet = `<h2 id="alarm">Alarm</h2>
+<mx-time-picker
+  aria-labelledby="alarm"
+  name="alarm"
+  value="07:30"
+  inputlabel="Type the time"
+  pickerlabel="Choose the time"
+></mx-time-picker>`;
+export const readSnippet = `picker.addEventListener('change', () => {
+  // A Temporal.PlainTime, such as 07:30.
+  const time = picker.value;
+  output.textContent = time.toLocaleString('en-US', { timeStyle: 'short' });
+});`;
+export const equalsSnippet = `const noon = Temporal.PlainTime.from('12:00');
+
+picker.value.equals(noon); // true at noon
+picker.value === noon; // always false
+
+// Negative when the chosen time is earlier.
+Temporal.PlainTime.compare(picker.value, noon);`;
+export const dateTimeSnippet = `// A day and a time of day, in no time zone.
+const meeting = date.toPlainDateTime(picker.value);
+
+// The moment, which a server can store.
+const moment = meeting.toZonedDateTime('America/New_York').toInstant();`;
+export const optionalSnippet = `<label><input type="checkbox" id="has-alarm" /> Wake me up</label>
+<mx-time-picker id="alarm" name="alarm" aria-label="Alarm" disabled …></mx-time-picker>
+
+<script type="module">
+  const hasAlarm = document.getElementById('has-alarm');
+  const alarm = document.getElementById('alarm');
+  // A disabled picker is not in the form's data.
+  hasAlarm.addEventListener('change', () => {
+    alarm.disabled = !hasAlarm.checked;
+  });
+</script>`;
+export const langSnippet = `<!-- The names and the clock of Germany, which has 24 hours. -->
+<mx-time-picker lang="de" …></mx-time-picker>
+
+<!-- American English, with 24 hours. -->
+<mx-time-picker lang="en-US" hourcycle="h23" …></mx-time-picker>`;
+export const ruleSnippet = `<mx-time-picker id="pickup" name="pickup" aria-label="Pickup" value="09:00" …>
+  <span slot="support" id="pickup-text">From 08:00 to 18:00</span>
+</mx-time-picker>
+
+<script type="module">
+  const pickup = document.getElementById('pickup');
+  const text = document.getElementById('pickup-text');
+  const { compare } = Temporal.PlainTime;
+
+  pickup.addEventListener('change', () => {
+    const isOpen =
+      compare(pickup.value, '08:00') >= 0 &&
+      compare(pickup.value, '18:00') <= 0;
+    // The form isn't submitted while the picker has a message.
+    pickup.setCustomValidity(isOpen ? '' : 'We are closed at this time');
+    pickup.error = !isOpen;
+    text.textContent = isOpen
+      ? 'From 08:00 to 18:00'
+      : 'We are closed then. Choose a time from 08:00 to 18:00';
+  });
+</script>`;
+export const popoverSnippet = `<button type="button" popovertarget="alarm-popover">Change the alarm</button>
+<div id="alarm-popover" popover>
+  <mx-time-picker aria-label="Alarm" value="07:30" …></mx-time-picker>
+</div>`;
+export const reactStateSnippet = `// The page keeps the time that the user chose.
+const [time, setTime] = useState(() => Temporal.PlainTime.from('07:30'));
+
+<mx-time-picker
+  value={time}
+  onChange={({ currentTarget }) => setTime(currentTarget.value)}
+  …
+/>;`;
+
+<Meta of={Stories} />
+
+# Time picker
+
+## Summary
+
+<SummaryOrWarning summary={summary} tag={TAG} />
+
+`mx-time-picker` is Material's time picker in the page. The user scrolls or types the hour and the minute, and each change is the value at once. It is a form control.
+
+## When to use
+
+- Use for any time of the day, to the minute, such as an alarm or the start of a meeting.
+- Put it in the page, in a form, in a side sheet or in a popover. People see the time and change it without opening anything first.
+
+## When not to use
+
+- **Where only some times can be chosen,** such as every half an hour or the free appointments of a day. The picker has no list of allowed times, no `min`, no `max` and no `step`. Use a select, a menu or a button group with the times.
+- **For a duration,** such as a timer. Use scroll fields, which also have seconds.
+
+## Quick start
+
+### Browsers
+
+The picker works from Chrome 144, Edge 144, Firefox 139 and Safari 27.3, which have `Temporal`. In an earlier browser, the picker works only with a polyfill of `Temporal` that the page brings. The rest of the package doesn't need it.
+
+### Import
+
+<Source code={importSnippet} language="ts" />
+
+TypeScript reads the types of `Temporal` from its library `ESNext.Temporal`, so a page's `tsconfig.json` needs it:
+
+<Source code={tsconfigSnippet} language="json" />
+
+### Basic usage
+
+<Source code={usageSnippet} language="html" />
+
+The page reads the time at `change`:
+
+<Source code={readSnippet} language="js" />
+
+## Variants
+
+### Scrolled or typed
+
+The time is scrolled by default. With `mode="input"` it is typed. The picker's own button switches between the two, and the time stays. The switch doesn't write `mode`, fires no event and holds until the page writes `mode`, also with the value that the attribute has. Where there is no attribute, write `scroll` to end the switch.
+
+<Canvas of={Stories.Events} />
+
+<Canvas of={Stories.Typed} />
+
+A typed hour of two digits moves the focus to the minute. The user can't type a time that doesn't exist.
+
+### 12 and 24 hours
+
+The clock is that of the picker's language. `hourcycle` sets another one: `h12` has the two periods of the day, and `h23` has 24 hours.
+
+<Canvas of={Stories.Clock24Hours} />
+
+### Width and height
+
+The picker is as wide as its container, and the hour and the minute share that width evenly. Set `inline-size` for another width, and `block-size` for a higher picker, which shows more numbers.
+
+<Canvas of={Stories.PageSize} />
+
+### In a popover
+
+The scroll picker works in a popover or in another surface of yours. Each change is the value at once, so the surface needs no button to confirm it. Give the surface a color, because the fields are as light as Material's lowest surface.
+
+<Source code={popoverSnippet} language="html" />
+
+## States
+
+<Canvas of={Stories.Disabled} />
+
+<LinkTo kind="Selection/Time picker/In the page" story="Playground">
+  Playground
+</LinkTo>
+
+## Times
+
+`value` gives a `Temporal.PlainTime`, a time of day with no date and no time zone. The page writes such a time or its ISO text, such as `07:30`. The attribute has the same text, always in 24 hours and with two digits for the hour.
+
+- **The value is the user's.** The attribute `value` gives the initial time. The picker follows it until the user or a script changes the time, and takes it again on a form reset.
+- **Seconds are dropped.** After a write of `07:30:59`, `value` is 07:30.
+- **Compare two times with `equals()`,** because each read of `value` gives a new object:
+
+<Source code={equalsSnippet} language="js" />
+
+- **A date and a time together** are a `Temporal.PlainDateTime`:
+
+<Source code={dateTimeSnippet} language="js" />
+
+### There is always a time
+
+The picker has no empty state. Without a `value`, or with a text that isn't a time, such as `7:30`, it shows 00:00, and a form submits `00:00`. So `required` has no meaning. Where a time is optional, give the page a control of its own for no time:
+
+<Source code={optionalSnippet} language="html" />
+
+## Events
+
+- **`input`** fires at each change of the time by the user, and **`change`** once the change has come to rest. Read `value` from the element at both.
+- A write by the page fires neither.
+
+## Texts and languages
+
+The browser gives the names of the hour, the minute and the two periods. They follow the language of the closest `lang` attribute, the picker's own first, and so does the clock:
+
+<Source code={langSnippet} language="html" />
+
+The picker follows a later change of its own `lang`. **It never follows a later change of an ancestor's.** Write `lang` on the picker too when the page changes its language without a reload.
+
+The page gives the names of the button that shows only an icon. Both are required:
+
+- `inputlabel` names it while the time is scrolled, for example _Type the time_.
+- `pickerlabel` names it while the time is typed, for example _Choose the time_.
+
+AM and PM get as wide as the longer text needs:
+
+<Canvas of={Stories.LongPeriods} />
+
+In right-to-left text, the hour still stands before the minute, and the periods and the button are on the other side:
+
+<Canvas of={Stories.RightToLeft} />
+
+## In a form
+
+The form has the time as `HH:mm` in 24 hours, whatever clock the picker shows.
+
+- **Enter in a typed hour or minute submits the form,** after `change`, as in a native text field.
+- **Enter in a scrolled hour or minute submits nothing.** It opens that field for typing, and the next Enter ends the typing.
+- **In a form without a submit button, the picker counts as one text field,** whether the time is typed or scrolled. So beside another text field, Enter submits nothing in either. Give such a form a submit button.
+
+<Canvas of={Stories.InForm} />
+
+## Validation
+
+The picker has no rules of its own. A page with a rule sets `setCustomValidity()`, which keeps the form from being submitted, and `error`, which announces the hour and the minute as invalid. The text of the slot `support` describes both, so it says what to do:
+
+<Source code={ruleSnippet} language="html" />
+
+While the time is scrolled, `error` changes the color of the support text alone. Typed fields also have the error's colors.
+
+<Canvas of={Stories.Error} />
+
+## In React
+
+React writes a prop to the picker when the prop isn't the same object as at the render before. A page that makes a new time at each render, also an equal one, therefore writes over the time that the user chose. Keep the time in the page's state:
+
+<Source code={reactStateSnippet} language="tsx" />
+
+A text, such as `value="07:30"`, is equal at each render, so React doesn't write it again. A page that is rendered on the server writes `value` as text.
+
+## Accessibility
+
+- **Role and name:** the picker is a `group`, and needs an `aria-label` or an `aria-labelledby`. The hour, the minute and the two periods have their own names.
+- **Hour and minute:** a scrolled one is a slider, and a typed one is a text field. Each is one tab stop.
+- **Periods:** AM and PM are one group of radio buttons, so they are one tab stop, and the arrow keys choose.
+- **Keyboard:** `ArrowDown` goes to the next hour or minute and `ArrowUp` to the previous one, because the number below is the later one. `Page Up`, `Page Down`, `Home` and `End` go farther. `Enter` or `Space` opens a typing in a scrolled field, and `Escape` takes it back.
+- **Press targets:** AM, PM and the button have targets of 48 px.
+- **Enlarged text:** the periods and the support text follow the user's text size. The colon keeps its size.
+- **Reduced motion:** the numbers and the corners of the periods change at once.
+
+## Known limits
+
+- A wheel or a finger that starts on the hour or the minute moves the time and not the page.
+- The digits are 0 to 9 in every language.
+- A `capture` listener above the picker also gets the `input` of the hour's or the minute's own field, before the picker stops it. Listen on the picker.
+- A time that the user enters in a prerendered picker before its script runs is kept, and no event fires for it. Read `value` when the page's own script starts.
+
+## Anatomy
+
+- The hour and the minute, two scroll fields, with a colon between them.
+- The period selector, in a clock of 12 hours.
+- The button that switches between scrolling and typing.
+- The slot `support`, below them.
+
+## Theming
+
+- Uses Material 3 Expressive time picker tokens, and works with the global Storybook light/dark theme toggle. <ThemeToggleLink>{THEME_TOGGLE_LABEL}</ThemeToggleLink>
+- The fields and the period that isn't chosen are as light as Material's lowest surface, so put the picker on a surface that is darker, or that has another color.
+
+## API reference
+
+<ApiTables tag={TAG} />
+
+## Material 3 reference and deltas
+
+- Material 3 overview: [https://m3.material.io/components/time-pickers/overview](https://m3.material.io/components/time-pickers/overview)
+- Material 3 guidelines: [https://m3.material.io/components/time-pickers/guidelines](https://m3.material.io/components/time-pickers/guidelines)
+- The support text and its error are this package's, because Material 3 gives the time picker neither.
+- Not built yet: the modal time picker, with the dial.
+
+## Changelog / stability
+
+- {EARLY_STAGE_STATUS}
+- {BREAKING_CHANGES_NOTE}

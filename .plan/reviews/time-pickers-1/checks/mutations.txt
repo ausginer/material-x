@@ -1,0 +1,240 @@
+The reviewer's mutations of packages/material-x/src/time-picker at d57aad95c, one engine at a time,
+2027-01-02. Each was put in the source, run on the named test file and taken out.
+"caught" gives the failed rows and the first of them.
+
+T1-form-seconds (time-picker.ts; time-picker/time-picker-form)
+  chromium: caught, 9 failed: The form value (T1) > should be HH:mm in 24 hours with the clock h12
+  firefox: caught, 9 failed: The form value (T1) > should be HH:mm in 24 hours with the clock h12
+  webkit: caught, 9 failed: The form value (T1) > should be HH:mm in 24 hours with the clock h12
+
+T1-round (utils.ts; time-picker/time-picker.browser)
+  chromium: caught, 3 failed: The value (T1) > should equal 07:30 with the attribute 07:30:59
+  firefox: caught, 3 failed: The value (T1) > should equal 07:30 with the attribute 07:30:59
+  webkit: caught, 3 failed: The value (T1) > should equal 07:30 with the attribute 07:30:59
+
+T1-equal-write (createTimeFields.ts; time-picker/time-picker.browser)
+  chromium: caught, 1 failed: The keyboard (T8) > should take back a typing that Enter opened in scroll with Escape
+  firefox: caught, 1 failed: The keyboard (T8) > should take back a typing that Enter opened in scroll with Escape
+  webkit: caught, 1 failed: The keyboard (T8) > should take back a typing that Enter opened in scroll with Escape
+
+T1-reset (time-picker.ts; time-picker/time-picker-form)
+  chromium: caught, 1 failed: The form value (T1) > should follow the attribute again after a reset
+  firefox: caught, 1 failed: The form value (T1) > should follow the attribute again after a reset
+  webkit: caught, 1 failed: The form value (T1) > should follow the attribute again after a reset
+
+T2-fields-events (createTimeFields.ts; time-picker/time-picker.browser)
+  chromium: caught, 4 failed: The events (T2) > should be input at each number and change at the rest of a wheel
+  firefox: caught, 4 failed: The events (T2) > should be input at each number and change at the rest of a wheel
+  webkit: caught, 4 failed: The events (T2) > should be input at each number and change at the rest of a wheel
+
+T2-period-input (hooks/usePeriod.ts; time-picker/time-picker.browser)
+  chromium: caught, 2 failed: The events (T2) > should be input and then change at a press on the other period
+  firefox: caught, 2 failed: The events (T2) > should be input and then change at a press on the other period
+  webkit: caught, 2 failed: The events (T2) > should be input and then change at a press on the other period
+
+T4-period-kept (createTimeFields.ts; time-picker/time-picker.browser)
+  chromium: caught, 2 failed: The ends of the lists (T4) > should be 01 after 12, and keep the afternoon
+  firefox: caught, 2 failed: The ends of the lists (T4) > should be 01 after 12, and keep the afternoon
+  webkit: caught, 2 failed: The ends of the lists (T4) > should be 01 after 12, and keep the afternoon
+
+T5-typed-complete (createTimeFields.ts; time-picker/time-picker.browser)
+  chromium: caught, 3 failed: Typing (T5) > should focus the minute after two digits in the hour, with 12
+  firefox: caught, 3 failed: Typing (T5) > should focus the minute after two digits in the hour, with 12
+  webkit: caught, 3 failed: Typing (T5) > should focus the minute after two digits in the hour, with 12
+
+T6-writes-mode (hooks/useMode.ts; time-picker/time-picker.browser)
+  chromium: caught, 2 failed: The mode (T6) > should be switched by the button and back, and keep the time and the attribute
+  firefox: caught, 2 failed: The mode (T6) > should be switched by the button and back, and keep the time and the attribute
+  webkit: caught, 2 failed: The mode (T6) > should be switched by the button and back, and keep the time and the attribute
+
+T7-lang (hooks/useClock.ts; time-picker/time-picker.browser)
+  chromium: caught, 28 failed: The value (T1) > should equal 07:30 after a time is written
+  firefox: caught, 28 failed: The value (T1) > should equal 07:30 after a time is written
+  webkit: caught, 28 failed: The value (T1) > should equal 07:30 after a time is written
+
+T7-lang-change (hooks/useClock.ts; time-picker/time-picker.browser)
+  chromium: caught, 1 failed: The clock and the names (T7) > should follow a change of the picker's own lang
+  firefox: caught, 1 failed: The clock and the names (T7) > should follow a change of the picker's own lang
+  webkit: caught, 1 failed: The clock and the names (T7) > should follow a change of the picker's own lang
+
+T11-delegates (time-picker.ts; time-picker/time-picker.browser)
+  chromium: caught, 12 failed: The value (T1) > should not follow the attribute after a change by the user
+  firefox: caught, 11 failed: The value (T1) > should not follow the attribute after a change by the user
+  webkit: caught, 11 failed: The value (T1) > should not follow the attribute after a change by the user
+
+T14-disabled-period (time-picker.ts; time-picker/time-picker.browser)
+  chromium: caught, 2 failed: The error, the support text and the disabled state (T14) > should take no input while it is disabled in scroll
+  firefox: caught, 2 failed: The error, the support text and the disabled state (T14) > should take no input while it is disabled in scroll
+  webkit: SURVIVED, Tests  69 passed | 2 skipped (71)
+
+T14-error-minute (time-picker.ts; time-picker/time-picker.browser)
+  chromium: caught, 1 failed: The error, the support text and the disabled state (T14) > should be announced and drawn by both fields
+  firefox: caught, 1 failed: The error, the support text and the disabled state (T14) > should be announced and drawn by both fields
+  webkit: caught, 1 failed: The error, the support text and the disabled state (T14) > should be announced and drawn by both fields
+
+T14-describedby (time-picker.ts; time-picker/time-picker.browser)
+  chromium: caught, 3 failed: Chromium's accessibility tree (T8, T14) > should have the roles and the names of the controls in scroll
+  firefox: caught, 1 failed: The error, the support text and the disabled state (T14) > should describe both fields by the support text
+  webkit: caught, 1 failed: The error, the support text and the disabled state (T14) > should describe both fields by the support text
+
+T17-temporal (utils.ts; time-picker/time-picker-no-temporal)
+  chromium: caught, 1 failed: should define the element in a browser without Temporal (T17)
+  firefox: caught, 1 failed: should define the element in a browser without Temporal (T17)
+  webkit: caught, 1 failed: should define the element in a browser without Temporal (T17)
+
+T20-no-hook (time-picker.ts; time-picker/time-picker-form)
+  chromium: caught, 5 failed: Enter in the typed fields (T20) > should submit the typed minute by the button after its change, and again without one
+  firefox: caught, 5 failed: Enter in the typed fields (T20) > should submit the typed minute by the button after its change, and again without one
+  webkit: caught, 5 failed: Enter in the typed fields (T20) > should submit the typed minute by the button after its change, and again without one
+
+T26-two-fields (time-picker.ts; time-picker/time-picker-form)
+  chromium: SURVIVED, Tests  14 passed (14)
+  firefox: SURVIVED, Tests  14 passed (14)
+  webkit: SURVIVED, Tests  14 passed (14)
+
+prerender-edit (time-picker.ts; time-picker/time-picker-prerendered)
+  chromium: caught, 6 failed: A time entered in a prerendered picker > should stay the value after the upgrade, with no event, from the scrolled hour
+  firefox: caught, 6 failed: A time entered in a prerendered picker > should stay the value after the upgrade, with no event, from the scrolled hour
+  webkit: caught, 6 failed: A time entered in a prerendered picker > should stay the value after the upgrade, with no event, from the scrolled hour
+
+restore (time-picker.ts; time-picker/time-picker-form)
+  chromium: caught, 1 failed: A restore after a navigation > should give the picker back the time that the user gave it, with no event
+  firefox: caught, 1 failed: A restore after a navigation > should give the picker back the time that the user gave it, with no event
+  webkit: caught, 1 failed: A restore after a navigation > should give the picker back the time that the user gave it, with no event
+
+upgrade (time-picker.ts; time-picker/time-picker.browser)
+  chromium: caught, 25 failed: The value (T1) > should equal 07:30 after a time is written
+  firefox: caught, 24 failed: The value (T1) > should equal 07:30 after a time is written
+  webkit: caught, 24 failed: The value (T1) > should equal 07:30 after a time is written
+
+T13-press-target (styles/fields.styles.css; time-picker/time-picker.spec)
+  chromium: caught, 4 failed: mx-time-picker sizes (T13) > a press near the edge below > should choose AM
+  firefox: caught, 4 failed: mx-time-picker sizes (T13) > a press near the edge below > should choose AM
+  webkit: caught, 4 failed: mx-time-picker sizes (T13) > a press near the edge below > should choose AM
+
+T13-has-slotted (time-picker.ts; time-picker/time-picker.spec)
+  chromium: caught, 1 failed: mx-time-picker texts (T13) > should draw the support text as a text field does, below the fields
+  firefox: caught, 1 failed: mx-time-picker texts (T13) > should draw the support text as a text field does, below the fields
+  webkit: caught, 1 failed: mx-time-picker texts (T13) > should draw the support text as a text field does, below the fields
+
+T13-items-gap (styles/main.styles.css; time-picker/time-picker.spec)
+  chromium: caught, 1 failed: mx-time-picker sizes (T13) > should set the distance between two numbers of a field
+  firefox: caught, 1 failed: mx-time-picker sizes (T13) > should set the distance between two numbers of a field
+  webkit: caught, 1 failed: mx-time-picker sizes (T13) > should set the distance between two numbers of a field
+
+T13-switch-end (styles/main.styles.css; time-picker/time-picker.spec)
+  chromium: caught, 1 failed: mx-time-picker sizes (T13) > should be as high in 24 hours as the token, with the switch at the bottom
+  firefox: caught, 1 failed: mx-time-picker sizes (T13) > should be as high in 24 hours as the token, with the switch at the bottom
+  webkit: caught, 1 failed: mx-time-picker sizes (T13) > should be as high in 24 hours as the token, with the switch at the bottom
+
+P6-ltr (styles/fields.styles.css; time-picker/time-picker.browser, time-picker/time-picker-form, time-picker/time-picker.spec, time-picker/time-picker-enlarged)
+  chromium: SURVIVED, Tests  118 passed (118)
+  firefox: SURVIVED, Tests  114 passed | 4 skipped (118)
+  webkit: SURVIVED, Tests  114 passed | 4 skipped (118)
+
+T15-forced (styles/fields.styles.css; forced-colors/forced-colors.spec)
+  chromium: SURVIVED, Tests  242 passed (242)
+  firefox: SURVIVED, Tests  242 passed (242)
+  webkit: not read, Tests  242 skipped (242)
+
+T15-fill (styles/fields.styles.css; forced-colors/forced-colors.spec)
+  chromium: caught, 1 failed: should fill the chosen period with Highlight, and give the other one an edge
+  firefox: caught, 1 failed: the same row
+
+What each mutation puts in place of what:
+
+T1-form-seconds:
+  - formatTime(time),
+            this
+  + `${formatTime(time)}:00`,
+            this
+T1-round:
+  - const { hour, minute } = Temporal.PlainTime.from(value);
+    
+        return hour * 60 + minute;
+  + const { hour, minute, second } = Temporal.PlainTime.from(value);
+    
+        return hour * 60 + minute + (second >= 30 ? 1 : 0);
+T1-equal-write:
+  - if (field.value !== value) {
+  + if (field.value !== value || true) {
+T1-reset:
+  - this.#time.reset();
+  + (removed)
+T2-fields-events:
+  - /event\.stopPropagation\(\);\n/g
+  + (removed)
+T2-period-input:
+  - event.stopPropagation()
+  + event
+T4-period-kept:
+  - (get() < NOON ? 0 : NOON)
+  + 0
+T5-typed-complete:
+  - minute.focus();
+  + (removed)
+T6-writes-mode:
+  - apply(isInput ? other : 'input');
+  + host.setAttribute('mode', isInput ? other : 'input');
+T7-lang:
+  - language = getLanguage(host);
+  + language = undefined;
+T7-lang-change:
+  - if (isRead) {
+            read();
+          }
+  + (removed)
+T11-delegates:
+  - { delegatesFocus: true }
+  + { delegatesFocus: false }
+T14-disabled-period:
+  - [hour, minute, am!.radio, pm!.radio, switcher]
+  + [hour, minute, switcher]
+T14-error-minute:
+  - minute.error = value;
+  + (removed)
+T14-describedby:
+  - field.setAttribute('aria-describedby', 'support');
+  + field.toString();
+T17-temporal:
+  - export const NOON: Minutes = 720;
+  + export const NOON: Minutes = new Temporal.PlainTime(12).hour * 60;
+T20-no-hook:
+  - useImplicitSubmission(this, fields);
+  + (removed)
+T26-two-fields:
+  - useImplicitSubmission(this, fields);
+  + useImplicitSubmission(this, hour);
+        useImplicitSubmission(this, minute);
+prerender-edit:
+  - const edit = readTimeEdit(this.shadowRoot);
+  + const edit = readTimeEdit(null);
+restore:
+  - (value) => this.#time.set(readTime(value)),
+  + () => {},
+upgrade:
+  - customElements.upgrade(root);
+  + (removed)
+T13-press-target:
+  - inline-size: max(100%, 48px);
+      block-size: max(100%, 48px);
+  + inline-size: 100%;
+      block-size: 100%;
+T13-has-slotted:
+  - useHasSlottedPolyfill(this, root.querySelectorAll('slot'));
+  + (removed)
+T13-items-gap:
+  - --_items-gap: var(--_inline-scroll-field-items-gap);
+  + (removed)
+T13-switch-end:
+  - justify-content: end;
+  + (removed)
+P6-ltr:
+  - direction: ltr;
+  + (removed)
+T15-forced:
+  - forced-color-adjust: none;
+  + (removed)
+T15-fill:
+  - background: Highlight;
+  + (removed)

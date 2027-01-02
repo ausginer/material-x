@@ -9,11 +9,12 @@ import '../src/scroll-field/scroll-field.ts';
 import '../src/switch/switch.ts';
 import '../src/text-field/multiline-text-field.ts';
 import '../src/text-field/text-field.ts';
+import '../src/time-picker/time-picker.ts';
 import { nextFrame } from './browser.ts';
 import type { AccessibilityNode } from './support/accessibility-commands.node.ts';
 
 /**
- * The validation contract that `Validatable` gives the eight form controls:
+ * The validation contract that `Validatable` gives the nine form controls:
  * validity follows `setCustomValidity` only, and the error display follows
  * `error` only.
  */
@@ -25,7 +26,8 @@ type ValidatableTag =
   | 'mx-scroll-field'
   | 'mx-switch-button'
   | 'mx-switch-icon-button'
-  | 'mx-switch';
+  | 'mx-switch'
+  | 'mx-time-picker';
 
 type ValidatableCase<T extends ValidatableTag = ValidatableTag> = Readonly<{
   tag: T;
@@ -53,6 +55,7 @@ const CASES: readonly ValidatableCase[] = [
   { tag: 'mx-switch-button', control: '.host', role: 'switch' },
   { tag: 'mx-switch-icon-button', control: '.host', role: 'switch' },
   { tag: 'mx-switch', control: null, role: 'switch' },
+  { tag: 'mx-time-picker', control: '.hour', role: 'slider' },
 ];
 
 type Fixture<T extends ValidatableTag = ValidatableTag> = Readonly<{

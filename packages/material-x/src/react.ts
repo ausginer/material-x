@@ -328,6 +328,11 @@ import type {
   TextFieldEvents,
   TextFieldProperties,
 } from './text-field/TextFieldCore.ts';
+import type {
+  TimePickerEvents,
+  TimePickerProperties,
+} from './time-picker/time-picker.ts';
+import type TimePicker from './time-picker/time-picker.ts';
 import type DockedToolbar from './toolbar/docked-toolbar.ts';
 import type {
   DockedToolbarCSSProperties,
@@ -586,6 +591,12 @@ type LinkTabsJSX = JSXWrapper<LinkTabs, LinkTabsProperties, LinkTabsEvents>;
 
 type LinkTabJSX = JSXWrapper<LinkTab, LinkTabProperties, LinkTabEvents>;
 
+type TimePickerJSX = JSXWrapper<
+  TimePicker,
+  TimePickerProperties,
+  TimePickerEvents
+>;
+
 type DockedToolbarJSX = JSXWrapper<
   DockedToolbar,
   DockedToolbarProperties,
@@ -670,6 +681,7 @@ declare module 'react' {
       'mx-link-tab': LinkTabJSX;
       'mx-text-field': TextFieldJSX;
       'mx-multiline-text-field': MultilineTextFieldJSX;
+      'mx-time-picker': TimePickerJSX;
       'mx-docked-toolbar': DockedToolbarJSX;
       'mx-floating-toolbar': FloatingToolbarJSX;
       'mx-tooltip': TooltipJSX;

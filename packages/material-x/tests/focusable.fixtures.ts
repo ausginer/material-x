@@ -35,6 +35,7 @@ import '../src/tabs/link-tab.ts';
 import '../src/tabs/tab.ts';
 import '../src/text-field/multiline-text-field.ts';
 import '../src/text-field/text-field.ts';
+import '../src/time-picker/time-picker.ts';
 
 export type Focusable = readonly [tag: string, markup: string];
 
@@ -51,12 +52,15 @@ export const TEXT_FIELDS: readonly Focusable[] = [
 ];
 
 /**
- * The element that a row clicks to focus `component`: itself, or the split
- * button's leading button, because a split button's box reaches past its two
- * buttons.
+ * The element that a row clicks to focus `component`: itself, the split button's
+ * leading button, because a split button's box reaches past its two buttons, or
+ * the time picker's hour, because the separator is in the middle of its box.
  */
 export function clickTargetOf(component: Element): Element {
-  return component.shadowRoot?.querySelector('mx-button') ?? component;
+  return (
+    component.shadowRoot?.querySelector('mx-button, mx-scroll-field') ??
+    component
+  );
 }
 
 /**
@@ -139,6 +143,10 @@ export const PRESSABLE: readonly Focusable[] = [
     '<mx-scroll-field aria-label="Weight"></mx-scroll-field>',
   ],
   ['mx-slider', '<mx-slider aria-label="Volume"></mx-slider>'],
+  [
+    'mx-time-picker',
+    '<mx-time-picker aria-label="Alarm" lang="de"></mx-time-picker>',
+  ],
   ['mx-tab', '<mx-tab>Label</mx-tab>'],
   ['mx-link-tab', '<mx-link-tab href="#">Label</mx-link-tab>'],
 ];

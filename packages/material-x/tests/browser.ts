@@ -265,7 +265,7 @@ export async function slotChanged(): Promise<void> {
  */
 export async function capture(frame: HTMLElement): Promise<ImageData> {
   const { contain } = frame.style;
-  const image = new Image();
+  let screenshot: string;
 
   // safaridriver's picture of an element is as large as what overflows it.
   frame.style.contain = 'paint';
@@ -273,11 +273,18 @@ export async function capture(frame: HTMLElement): Promise<ImageData> {
   try {
     await nextFrame();
     await nextFrame();
-    image.src = `data:image/png;base64,${await page.screenshot({ element: frame, save: false })}`;
+    screenshot = await page.screenshot({ element: frame, save: false });
   } finally {
     frame.style.contain = contain;
   }
 
+  return await readPng(screenshot);
+}
+
+/** The pixels of a PNG file that is given in Base64. */
+export async function readPng(base64: string): Promise<ImageData> {
+  const image = new Image();
+  image.src = `data:image/png;base64,${base64}`;
   await image.decode();
   const canvas = document.createElement('canvas');
   canvas.width = image.width;

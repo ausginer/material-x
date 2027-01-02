@@ -53,6 +53,10 @@ const { KeepOpen } = await import('../src/core/traits/keep-open.ts');
 const { SelectLike } = await import('../src/select/select-like.ts');
 const { ScrollFieldLike } =
   await import('../src/scroll-field/scroll-field-like.ts');
+const { TimePickerLike } =
+  await import('../src/time-picker/time-picker-like.ts');
+const { TimePickerModeLike } =
+  await import('../src/time-picker/time-picker.ts');
 const { SliderLike } = await import('../src/slider/slider-like.ts');
 const { SplitButtonLike } = await import('../src/button/split-button-like.ts');
 const { ButtonGroupLike } =
@@ -101,6 +105,8 @@ const TRAITS: Readonly<Record<string, unknown>> = {
   KeepOpen,
   SelectLike,
   ScrollFieldLike,
+  TimePickerLike,
+  TimePickerModeLike,
   SliderLike,
   SplitButtonLike,
   ButtonGroupLike,

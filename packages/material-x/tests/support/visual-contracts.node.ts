@@ -125,6 +125,7 @@ async function loadRegistry(): Promise<ContractRegistry> {
     datePicker,
     fabMenu,
     sideSheet,
+    timePicker,
   ] = await Promise.all([
     import('../../src/button/styles/size/tokens.ts'),
     import('../../src/button/styles/default/tokens.ts'),
@@ -182,6 +183,7 @@ async function loadRegistry(): Promise<ContractRegistry> {
     import('../../src/date-picker/styles/tokens.ts'),
     import('../../src/fab-menu/styles/default/tokens.ts'),
     import('../../src/side-sheet/styles/tokens.ts'),
+    import('../../src/time-picker/styles/tokens.ts'),
   ]);
 
   // Both group token arrays are indexed by `BUTTON_GROUP_SIZES`:
@@ -287,6 +289,8 @@ async function loadRegistry(): Promise<ContractRegistry> {
     'bottom-sheet': bottomSheet.bottomSheetTokens,
     'date-picker.modal': datePicker.modalTokens,
     'date-picker.modal.input': datePicker.inputTokens,
+    'time-picker.inline': timePicker.inlineTokens,
+    'time-picker.support': timePicker.supportTokens,
     'fab-menu': fabMenu.commonTokens,
     // The items' array is in this order of colors.
     ...Object.fromEntries(

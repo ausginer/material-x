@@ -1,0 +1,17 @@
+chromium 158.0.8127.18
+mx-modal-time-picker in dial: open close open close open; open at the end: true
+mx-modal-time-picker in input: open open close open close open close open close open close open close open close open close open close open close open close open close open close open close open close; open at the end: true
+mx-modal-date-picker in calendar: open; open at the end: true
+mx-modal-date-picker in input: open close open close open close open close open close open close open close open close; open at the end: false
+
+firefox 159.0
+mx-modal-time-picker in dial: open close open close open; open at the end: true
+mx-modal-time-picker in input: open open close open close open close open close open close open close open close open close open close open close open close open close open close open close open close; open at the end: true
+mx-modal-date-picker in calendar: open; open at the end: true
+mx-modal-date-picker in input: open close open close open close open close open close open close open close open close; open at the end: false
+
+webkit 27.2
+mx-modal-time-picker in dial: open close open close open; open at the end: true
+mx-modal-time-picker in input: open open close open close open close open close open close open close open close open close open close open close open close open close open close open close open close; open at the end: true
+mx-modal-date-picker in calendar: open; open at the end: true
+mx-modal-date-picker in input: open close open close open close open close open close open close open close open close; open at the end: false

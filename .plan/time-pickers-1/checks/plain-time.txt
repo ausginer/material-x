@@ -1,0 +1,56 @@
+# node .plan/time-pickers-1/probes/plain-time.ts <engine>, 2026-12-22, Playwright 1.65.0
+
+chromium String(07:30) = 07:30:00
+chromium toString({ smallestUnit: 'minute' }) of 07:30:59.9 = 07:30
+chromium 07:30:59.9 cut to the minute = 07:30:00, equals 07:30: true, equals 07:30:59.9: false
+chromium 23:59:59 cut to the minute = 23:59:00
+chromium new PlainTime() = 00:00:00
+chromium toPlainDateTime(07:30) = 2026-12-22T07:30:00
+chromium two of 07:30: === false, equals true
+chromium PlainTime.from("07:30") = 07:30:00
+chromium PlainTime.from("07:30:15") = 07:30:15
+chromium PlainTime.from("7:30") = throws RangeError
+chromium PlainTime.from("24:00") = throws RangeError
+chromium PlainTime.from("07:60") = throws RangeError
+chromium PlainTime.from("7:30 PM") = throws RangeError
+chromium PlainTime.from("noon") = throws RangeError
+chromium PlainTime.from("") = throws RangeError
+chromium PlainTime.from(" 07:30") = throws RangeError
+chromium PlainTime.from("2026-12-22T07:30") = 07:30:00
+chromium PlainTime.from(null) = throws TypeError
+firefox String(07:30) = 07:30:00
+firefox toString({ smallestUnit: 'minute' }) of 07:30:59.9 = 07:30
+firefox 07:30:59.9 cut to the minute = 07:30:00, equals 07:30: true, equals 07:30:59.9: false
+firefox 23:59:59 cut to the minute = 23:59:00
+firefox new PlainTime() = 00:00:00
+firefox toPlainDateTime(07:30) = 2026-12-22T07:30:00
+firefox two of 07:30: === false, equals true
+firefox PlainTime.from("07:30") = 07:30:00
+firefox PlainTime.from("07:30:15") = 07:30:15
+firefox PlainTime.from("7:30") = throws RangeError
+firefox PlainTime.from("24:00") = throws RangeError
+firefox PlainTime.from("07:60") = throws RangeError
+firefox PlainTime.from("7:30 PM") = throws RangeError
+firefox PlainTime.from("noon") = throws RangeError
+firefox PlainTime.from("") = throws RangeError
+firefox PlainTime.from(" 07:30") = throws RangeError
+firefox PlainTime.from("2026-12-22T07:30") = 07:30:00
+firefox PlainTime.from(null) = throws TypeError
+webkit String(07:30) = 07:30:00
+webkit toString({ smallestUnit: 'minute' }) of 07:30:59.9 = 07:30
+webkit 07:30:59.9 cut to the minute = 07:30:00, equals 07:30: true, equals 07:30:59.9: false
+webkit 23:59:59 cut to the minute = 23:59:00
+webkit new PlainTime() = 00:00:00
+webkit toPlainDateTime(07:30) = 2026-12-22T07:30:00
+webkit two of 07:30: === false, equals true
+webkit PlainTime.from("07:30") = 07:30:00
+webkit PlainTime.from("07:30:15") = 07:30:15
+webkit PlainTime.from("7:30") = throws RangeError
+webkit PlainTime.from("24:00") = throws RangeError
+webkit PlainTime.from("07:60") = throws RangeError
+webkit PlainTime.from("7:30 PM") = throws RangeError
+webkit PlainTime.from("noon") = throws RangeError
+webkit PlainTime.from("") = throws RangeError
+webkit PlainTime.from(" 07:30") = throws RangeError
+webkit PlainTime.from("2026-12-22T07:30") = 07:30:00
+webkit PlainTime.from(null) = throws TypeError

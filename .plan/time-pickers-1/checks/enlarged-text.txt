@@ -1,0 +1,109 @@
+chromium 158.0.8127.18
+
+[everything grows]
+in-dialog-12-hours 412x915 at 100%: dialog 304x472, content 304x472; dial; 07 63.5x67 in 100x120; 00 63.5x67 in 100x120; AM 25.3x19 in 56x56; PM 24.3x19 in 56x56; number 12 18x19; boxes that overlap: none; boxes past the face: none; buttons 76.6x40, 51.2x40
+in-dialog-12-hours 320x640 at 100%: dialog 304x472, content 304x472; dial; 07 63.5x67 in 100x120; 00 63.5x67 in 100x120; AM 25.3x19 in 56x56; PM 24.3x19 in 56x56; number 12 18x19; boxes that overlap: none; boxes past the face: none; buttons 76.6x40, 51.2x40
+in-dialog-12-hours 915x500 at 100%: dialog 572x376, content 572x376; dial; 07 63.5x67 in 100x120; 00 63.5x67 in 100x120; AM 25.3x19 in 100x40; PM 24.3x19 in 100x40; number 12 18x19; boxes that overlap: none; boxes past the face: none; buttons 76.6x40, 51.2x40
+in-dialog-24-hours 412x915 at 100%: dialog 304x472, content 304x472; dial; 20 63.5x67 in 132x120; 00 63.5x67 in 132x120; number 00 18x19; boxes that overlap: none; boxes past the face: none; buttons 76.6x40, 51.2x40
+in-dialog-24-hours 320x640 at 100%: dialog 304x472, content 304x472; dial; 20 63.5x67 in 132x120; 00 63.5x67 in 132x120; number 00 18x19; boxes that overlap: none; boxes past the face: none; buttons 76.6x40, 51.2x40
+in-dialog-24-hours 915x500 at 100%: dialog 572x376, content 572x376; dial; 20 63.5x67 in 100x120; 00 63.5x67 in 100x120; number 00 18x19; boxes that overlap: none; boxes past the face: none; buttons 76.6x40, 51.2x40
+in-page-12-hours 412x915 at 100%: picker 264x140, content 268; AM 25.3x19 in 40x40; PM 24.3x19 in 40x40
+in-page-12-hours 320x640 at 100%: picker 264x140, content 268; AM 25.3x19 in 40x40; PM 24.3x19 in 40x40
+in-page-24-hours 412x915 at 100%: picker 264x120, content 268
+in-page-24-hours 320x640 at 100%: picker 264x120, content 268
+
+[everything grows]
+in-dialog-12-hours 412x915 at 130%: dialog 304x472, content 304x472; dial; 07 83.5x87 in 100x120; 00 83.5x87 in 100x120; AM 32.3x24 in 56x56; PM 31.3x24 in 56x56; number 12 24x24; boxes that overlap: none; boxes past the face: none; buttons 88.6x40, 55.2x40
+in-dialog-12-hours 320x640 at 130%: dialog 304x472, content 304x472; dial; 07 83.5x87 in 100x120; 00 83.5x87 in 100x120; AM 32.3x24 in 56x56; PM 31.3x24 in 56x56; number 12 24x24; boxes that overlap: none; boxes past the face: none; buttons 88.6x40, 55.2x40
+in-dialog-12-hours 915x500 at 130%: dialog 572x376, content 572x376; dial; 07 83.5x87 in 100x120; 00 83.5x87 in 100x120; AM 32.3x24 in 100x40; PM 31.3x24 in 100x40; number 12 24x24; boxes that overlap: none; boxes past the face: none; buttons 88.6x40, 55.2x40
+in-dialog-24-hours 412x915 at 130%: dialog 304x472, content 304x472; dial; 20 83.5x87 in 132x120; 00 83.5x87 in 132x120; number 00 24x24; boxes that overlap: none; boxes past the face: none; buttons 88.6x40, 55.2x40
+in-dialog-24-hours 320x640 at 130%: dialog 304x472, content 304x472; dial; 20 83.5x87 in 132x120; 00 83.5x87 in 132x120; number 00 24x24; boxes that overlap: none; boxes past the face: none; buttons 88.6x40, 55.2x40
+in-dialog-24-hours 915x500 at 130%: dialog 572x376, content 572x376; dial; 20 83.5x87 in 100x120; 00 83.5x87 in 100x120; number 00 24x24; boxes that overlap: none; boxes past the face: none; buttons 88.6x40, 55.2x40
+in-page-12-hours 412x915 at 130%: picker 264x140, content 268; AM 32.3x24 in 40x40; PM 31.3x24 in 40x40
+in-page-12-hours 320x640 at 130%: picker 264x140, content 268; AM 32.3x24 in 40x40; PM 31.3x24 in 40x40
+in-page-24-hours 412x915 at 130%: picker 264x120, content 268
+in-page-24-hours 320x640 at 130%: picker 264x120, content 268
+
+[everything grows]
+in-dialog-12-hours 412x915 at 200%: dialog 363x472, content 363x472; dial; 07 129.5x134 in 129.5x120; 00 129.5x134 in 129.5x120; AM 50.3x38 in 56x56; PM 48.3x38 in 56x56; number 12 36x38; boxes that overlap: none; boxes past the face: none; buttons 118.6x40, 69.2x40
+in-dialog-12-hours 320x640 at 200%: dialog 320x472, content 363x472 SCROLLS; dial; 07 129.5x134 in 129.5x120; 00 129.5x134 in 129.5x120; AM 50.3x38 in 56x56; PM 48.3x38 in 56x56; number 12 36x38; boxes that overlap: none; boxes past the face: none; buttons 118.6x40, 69.2x40
+in-dialog-12-hours 915x500 at 200%: dialog 631x376, content 631x376; dial; 07 129.5x134 in 129.5x120; 00 129.5x134 in 129.5x120; AM 50.3x38 in 100x40; PM 48.3x38 in 100x40; number 12 36x38; boxes that overlap: none; boxes past the face: none; buttons 118.6x40, 69.2x40
+in-dialog-24-hours 412x915 at 200%: dialog 304x472, content 304x472; dial; 20 129.5x134 in 132x120; 00 129.5x134 in 132x120; number 20 36x38; boxes that overlap: 00/12 36x10, 1/13 15x13.8, 2/14 4.8x24, 3/15 1x38, 4/16 4.8x24, 5/17 15x13.8, 6/18 18x10, 7/19 11x13.8, 8/20 0.8x24, 10/22 11.8x24, 11/23 22x13.8, 13/14 9.3x11.3, 14/15 26.2x1.5, 15/16 26.2x1.5, 16/17 9.3x11.3, 19/20 9.3x11.3, 20/21 26.2x1.5, 21/22 26.2x1.5, 22/23 9.3x11.3; boxes past the face: none; buttons 118.6x40, 69.2x40
+in-dialog-24-hours 320x640 at 200%: dialog 304x472, content 304x472; dial; 20 129.5x134 in 132x120; 00 129.5x134 in 132x120; number 00 36x38; boxes that overlap: 00/12 36x10, 1/13 15x13.8, 2/14 4.8x24, 3/15 1x38, 4/16 4.8x24, 5/17 15x13.8, 6/18 18x10, 7/19 11x13.8, 8/20 0.8x24, 10/22 11.8x24, 11/23 22x13.8, 13/14 9.3x11.3, 14/15 26.2x1.5, 15/16 26.2x1.5, 16/17 9.3x11.3, 19/20 9.3x11.3, 20/21 26.2x1.5, 21/22 26.2x1.5, 22/23 9.3x11.3; boxes past the face: none; buttons 118.6x40, 69.2x40
+in-dialog-24-hours 915x500 at 200%: dialog 631x376, content 631x376; dial; 20 129.5x134 in 129.5x120; 00 129.5x134 in 129.5x120; number 00 36x38; boxes that overlap: 00/12 36x10, 1/13 15x13.8, 2/14 4.8x24, 3/15 1x38, 4/16 4.8x24, 5/17 15x13.8, 6/18 18x10, 7/19 11x13.8, 8/20 0.8x24, 10/22 11.8x24, 11/23 22x13.8, 13/14 9.3x11.3, 14/15 26.2x1.5, 15/16 26.2x1.5, 16/17 9.3x11.3, 19/20 9.3x11.3, 20/21 26.2x1.5, 21/22 26.2x1.5, 22/23 9.3x11.3; boxes past the face: none; buttons 118.6x40, 69.2x40
+in-page-12-hours 412x915 at 200%: picker 323x140, content 333; AM 50.3x38 in 40x40; PM 48.3x38 in 40x40
+in-page-12-hours 320x640 at 200%: picker 323x140, content 333; AM 50.3x38 in 40x40; PM 48.3x38 in 40x40
+in-page-24-hours 412x915 at 200%: picker 323x120, content 327
+in-page-24-hours 320x640 at 200%: picker 323x120, content 327
+
+[the scroll fields keep their size]
+in-dialog-12-hours 412x915 at 130%: dialog 304x472, content 304x472; dial; 07 83.5x87 in 100x120; 00 83.5x87 in 100x120; AM 32.3x24 in 56x56; PM 31.3x24 in 56x56; number 12 24x24; boxes that overlap: none; boxes past the face: none; buttons 88.6x40, 55.2x40
+in-dialog-12-hours 320x640 at 130%: dialog 304x472, content 304x472; dial; 07 83.5x87 in 100x120; 00 83.5x87 in 100x120; AM 32.3x24 in 56x56; PM 31.3x24 in 56x56; number 12 24x24; boxes that overlap: none; boxes past the face: none; buttons 88.6x40, 55.2x40
+in-dialog-12-hours 915x500 at 130%: dialog 572x376, content 572x376; dial; 07 83.5x87 in 100x120; 00 83.5x87 in 100x120; AM 32.3x24 in 100x40; PM 31.3x24 in 100x40; number 12 24x24; boxes that overlap: none; boxes past the face: none; buttons 88.6x40, 55.2x40
+in-dialog-24-hours 412x915 at 130%: dialog 304x472, content 304x472; dial; 20 83.5x87 in 132x120; 00 83.5x87 in 132x120; number 00 24x24; boxes that overlap: none; boxes past the face: none; buttons 88.6x40, 55.2x40
+in-dialog-24-hours 320x640 at 130%: dialog 304x472, content 304x472; dial; 20 83.5x87 in 132x120; 00 83.5x87 in 132x120; number 00 24x24; boxes that overlap: none; boxes past the face: none; buttons 88.6x40, 55.2x40
+in-dialog-24-hours 915x500 at 130%: dialog 572x376, content 572x376; dial; 20 83.5x87 in 100x120; 00 83.5x87 in 100x120; number 00 24x24; boxes that overlap: none; boxes past the face: none; buttons 88.6x40, 55.2x40
+in-page-12-hours 412x915 at 130%: picker 264x140, content 268; AM 32.3x24 in 40x40; PM 31.3x24 in 40x40
+in-page-12-hours 320x640 at 130%: picker 264x140, content 268; AM 32.3x24 in 40x40; PM 31.3x24 in 40x40
+in-page-24-hours 412x915 at 130%: picker 264x120, content 268
+in-page-24-hours 320x640 at 130%: picker 264x120, content 268
+
+[the scroll fields keep their size]
+in-dialog-12-hours 412x915 at 200%: dialog 363x472, content 363x472; dial; 07 129.5x134 in 129.5x120; 00 129.5x134 in 129.5x120; AM 50.3x38 in 56x56; PM 48.3x38 in 56x56; number 12 36x38; boxes that overlap: none; boxes past the face: none; buttons 118.6x40, 69.2x40
+in-dialog-12-hours 320x640 at 200%: dialog 320x472, content 363x472 SCROLLS; dial; 07 129.5x134 in 129.5x120; 00 129.5x134 in 129.5x120; AM 50.3x38 in 56x56; PM 48.3x38 in 56x56; number 12 36x38; boxes that overlap: none; boxes past the face: none; buttons 118.6x40, 69.2x40
+in-dialog-12-hours 915x500 at 200%: dialog 631x376, content 631x376; dial; 07 129.5x134 in 129.5x120; 00 129.5x134 in 129.5x120; AM 50.3x38 in 100x40; PM 48.3x38 in 100x40; number 12 36x38; boxes that overlap: none; boxes past the face: none; buttons 118.6x40, 69.2x40
+in-dialog-24-hours 412x915 at 200%: dialog 304x472, content 304x472; dial; 20 129.5x134 in 132x120; 00 129.5x134 in 132x120; number 20 36x38; boxes that overlap: 00/12 36x10, 1/13 15x13.8, 2/14 4.8x24, 3/15 1x38, 4/16 4.8x24, 5/17 15x13.8, 6/18 18x10, 7/19 11x13.8, 8/20 0.8x24, 10/22 11.8x24, 11/23 22x13.8, 13/14 9.3x11.3, 14/15 26.2x1.5, 15/16 26.2x1.5, 16/17 9.3x11.3, 19/20 9.3x11.3, 20/21 26.2x1.5, 21/22 26.2x1.5, 22/23 9.3x11.3; boxes past the face: none; buttons 118.6x40, 69.2x40
+in-dialog-24-hours 320x640 at 200%: dialog 304x472, content 304x472; dial; 20 129.5x134 in 132x120; 00 129.5x134 in 132x120; number 00 36x38; boxes that overlap: 00/12 36x10, 1/13 15x13.8, 2/14 4.8x24, 3/15 1x38, 4/16 4.8x24, 5/17 15x13.8, 6/18 18x10, 7/19 11x13.8, 8/20 0.8x24, 10/22 11.8x24, 11/23 22x13.8, 13/14 9.3x11.3, 14/15 26.2x1.5, 15/16 26.2x1.5, 16/17 9.3x11.3, 19/20 9.3x11.3, 20/21 26.2x1.5, 21/22 26.2x1.5, 22/23 9.3x11.3; boxes past the face: none; buttons 118.6x40, 69.2x40
+in-dialog-24-hours 915x500 at 200%: dialog 631x376, content 631x376; dial; 20 129.5x134 in 129.5x120; 00 129.5x134 in 129.5x120; number 00 36x38; boxes that overlap: 00/12 36x10, 1/13 15x13.8, 2/14 4.8x24, 3/15 1x38, 4/16 4.8x24, 5/17 15x13.8, 6/18 18x10, 7/19 11x13.8, 8/20 0.8x24, 10/22 11.8x24, 11/23 22x13.8, 13/14 9.3x11.3, 14/15 26.2x1.5, 15/16 26.2x1.5, 16/17 9.3x11.3, 19/20 9.3x11.3, 20/21 26.2x1.5, 21/22 26.2x1.5, 22/23 9.3x11.3; boxes past the face: none; buttons 118.6x40, 69.2x40
+in-page-12-hours 412x915 at 200%: picker 264x140, content 274; AM 50.3x38 in 40x40; PM 48.3x38 in 40x40
+in-page-12-hours 320x640 at 200%: picker 264x140, content 274; AM 50.3x38 in 40x40; PM 48.3x38 in 40x40
+in-page-24-hours 412x915 at 200%: picker 264x120, content 268
+in-page-24-hours 320x640 at 200%: picker 264x120, content 268
+
+[the hour and the minute of the dial too]
+in-dialog-12-hours 412x915 at 130%: dialog 304x472, content 304x472; dial; 07 63.5x67 in 100x120; 00 63.5x67 in 100x120; AM 32.3x24 in 56x56; PM 31.3x24 in 56x56; number 12 24x24; boxes that overlap: none; boxes past the face: none; buttons 88.6x40, 55.2x40
+in-dialog-12-hours 320x640 at 130%: dialog 304x472, content 304x472; dial; 07 63.5x67 in 100x120; 00 63.5x67 in 100x120; AM 32.3x24 in 56x56; PM 31.3x24 in 56x56; number 12 24x24; boxes that overlap: none; boxes past the face: none; buttons 88.6x40, 55.2x40
+in-dialog-12-hours 915x500 at 130%: dialog 572x376, content 572x376; dial; 07 63.5x67 in 100x120; 00 63.5x67 in 100x120; AM 32.3x24 in 100x40; PM 31.3x24 in 100x40; number 12 24x24; boxes that overlap: none; boxes past the face: none; buttons 88.6x40, 55.2x40
+in-dialog-24-hours 412x915 at 130%: dialog 304x472, content 304x472; dial; 20 63.5x67 in 132x120; 00 63.5x67 in 132x120; number 00 24x24; boxes that overlap: none; boxes past the face: none; buttons 88.6x40, 55.2x40
+in-dialog-24-hours 320x640 at 130%: dialog 304x472, content 304x472; dial; 20 63.5x67 in 132x120; 00 63.5x67 in 132x120; number 00 24x24; boxes that overlap: none; boxes past the face: none; buttons 88.6x40, 55.2x40
+in-dialog-24-hours 915x500 at 130%: dialog 572x376, content 572x376; dial; 20 63.5x67 in 100x120; 00 63.5x67 in 100x120; number 00 24x24; boxes that overlap: none; boxes past the face: none; buttons 88.6x40, 55.2x40
+in-page-12-hours 412x915 at 130%: picker 264x140, content 268; AM 32.3x24 in 40x40; PM 31.3x24 in 40x40
+in-page-12-hours 320x640 at 130%: picker 264x140, content 268; AM 32.3x24 in 40x40; PM 31.3x24 in 40x40
+in-page-24-hours 412x915 at 130%: picker 264x120, content 268
+in-page-24-hours 320x640 at 130%: picker 264x120, content 268
+
+[the hour and the minute of the dial too]
+in-dialog-12-hours 412x915 at 200%: dialog 304x472, content 304x472; dial; 07 63.5x67 in 100x120; 00 63.5x67 in 100x120; AM 50.3x38 in 56x56; PM 48.3x38 in 56x56; number 12 36x38; boxes that overlap: none; boxes past the face: none; buttons 118.6x40, 69.2x40
+in-dialog-12-hours 320x640 at 200%: dialog 304x472, content 304x472; dial; 07 63.5x67 in 100x120; 00 63.5x67 in 100x120; AM 50.3x38 in 56x56; PM 48.3x38 in 56x56; number 12 36x38; boxes that overlap: none; boxes past the face: none; buttons 118.6x40, 69.2x40
+in-dialog-12-hours 915x500 at 200%: dialog 572x376, content 572x376; dial; 07 63.5x67 in 100x120; 00 63.5x67 in 100x120; AM 50.3x38 in 100x40; PM 48.3x38 in 100x40; number 12 36x38; boxes that overlap: none; boxes past the face: none; buttons 118.6x40, 69.2x40
+in-dialog-24-hours 412x915 at 200%: dialog 304x472, content 304x472; dial; 20 63.5x67 in 132x120; 00 63.5x67 in 132x120; number 20 36x38; boxes that overlap: 00/12 36x10, 1/13 15x13.8, 2/14 4.8x24, 3/15 1x38, 4/16 4.8x24, 5/17 15x13.8, 6/18 18x10, 7/19 11x13.8, 8/20 0.8x24, 10/22 11.8x24, 11/23 22x13.8, 13/14 9.3x11.3, 14/15 26.2x1.5, 15/16 26.2x1.5, 16/17 9.3x11.3, 19/20 9.3x11.3, 20/21 26.2x1.5, 21/22 26.2x1.5, 22/23 9.3x11.3; boxes past the face: none; buttons 118.6x40, 69.2x40
+in-dialog-24-hours 320x640 at 200%: dialog 304x472, content 304x472; dial; 20 63.5x67 in 132x120; 00 63.5x67 in 132x120; number 00 36x38; boxes that overlap: 00/12 36x10, 1/13 15x13.8, 2/14 4.8x24, 3/15 1x38, 4/16 4.8x24, 5/17 15x13.8, 6/18 18x10, 7/19 11x13.8, 8/20 0.8x24, 10/22 11.8x24, 11/23 22x13.8, 13/14 9.3x11.3, 14/15 26.2x1.5, 15/16 26.2x1.5, 16/17 9.3x11.3, 19/20 9.3x11.3, 20/21 26.2x1.5, 21/22 26.2x1.5, 22/23 9.3x11.3; boxes past the face: none; buttons 118.6x40, 69.2x40
+in-dialog-24-hours 915x500 at 200%: dialog 572x376, content 572x376; dial; 20 63.5x67 in 100x120; 00 63.5x67 in 100x120; number 00 36x38; boxes that overlap: 00/12 36x10, 1/13 15x13.8, 2/14 4.8x24, 3/15 1x38, 4/16 4.8x24, 5/17 15x13.8, 6/18 18x10, 7/19 11x13.8, 8/20 0.8x24, 10/22 11.8x24, 11/23 22x13.8, 13/14 9.3x11.3, 14/15 26.2x1.5, 15/16 26.2x1.5, 16/17 9.3x11.3, 19/20 9.3x11.3, 20/21 26.2x1.5, 21/22 26.2x1.5, 22/23 9.3x11.3; boxes past the face: none; buttons 118.6x40, 69.2x40
+in-page-12-hours 412x915 at 200%: picker 264x140, content 274; AM 50.3x38 in 40x40; PM 48.3x38 in 40x40
+in-page-12-hours 320x640 at 200%: picker 264x140, content 274; AM 50.3x38 in 40x40; PM 48.3x38 in 40x40
+in-page-24-hours 412x915 at 200%: picker 264x120, content 268
+in-page-24-hours 320x640 at 200%: picker 264x120, content 268
+
+[and the numbers of the dial]
+in-dialog-12-hours 412x915 at 130%: dialog 304x472, content 304x472; dial; 07 63.5x67 in 100x120; 00 63.5x67 in 100x120; AM 32.3x24 in 56x56; PM 31.3x24 in 56x56; number 12 18x19; boxes that overlap: none; boxes past the face: none; buttons 88.6x40, 55.2x40
+in-dialog-12-hours 320x640 at 130%: dialog 304x472, content 304x472; dial; 07 63.5x67 in 100x120; 00 63.5x67 in 100x120; AM 32.3x24 in 56x56; PM 31.3x24 in 56x56; number 12 18x19; boxes that overlap: none; boxes past the face: none; buttons 88.6x40, 55.2x40
+in-dialog-12-hours 915x500 at 130%: dialog 572x376, content 572x376; dial; 07 63.5x67 in 100x120; 00 63.5x67 in 100x120; AM 32.3x24 in 100x40; PM 31.3x24 in 100x40; number 12 18x19; boxes that overlap: none; boxes past the face: none; buttons 88.6x40, 55.2x40
+in-dialog-24-hours 412x915 at 130%: dialog 304x472, content 304x472; dial; 20 63.5x67 in 132x120; 00 63.5x67 in 132x120; number 00 18x19; boxes that overlap: none; boxes past the face: none; buttons 88.6x40, 55.2x40
+in-dialog-24-hours 320x640 at 130%: dialog 304x472, content 304x472; dial; 20 63.5x67 in 132x120; 00 63.5x67 in 132x120; number 00 18x19; boxes that overlap: none; boxes past the face: none; buttons 88.6x40, 55.2x40
+in-dialog-24-hours 915x500 at 130%: dialog 572x376, content 572x376; dial; 20 63.5x67 in 100x120; 00 63.5x67 in 100x120; number 00 18x19; boxes that overlap: none; boxes past the face: none; buttons 88.6x40, 55.2x40
+in-page-12-hours 412x915 at 130%: picker 264x140, content 268; AM 32.3x24 in 40x40; PM 31.3x24 in 40x40
+in-page-12-hours 320x640 at 130%: picker 264x140, content 268; AM 32.3x24 in 40x40; PM 31.3x24 in 40x40
+in-page-24-hours 412x915 at 130%: picker 264x120, content 268
+in-page-24-hours 320x640 at 130%: picker 264x120, content 268
+
+[and the numbers of the dial]
+in-dialog-12-hours 412x915 at 200%: dialog 304x472, content 304x472; dial; 07 63.5x67 in 100x120; 00 63.5x67 in 100x120; AM 50.3x38 in 56x56; PM 48.3x38 in 56x56; number 12 18x19; boxes that overlap: none; boxes past the face: none; buttons 118.6x40, 69.2x40
+in-dialog-12-hours 320x640 at 200%: dialog 304x472, content 304x472; dial; 07 63.5x67 in 100x120; 00 63.5x67 in 100x120; AM 50.3x38 in 56x56; PM 48.3x38 in 56x56; number 12 18x19; boxes that overlap: none; boxes past the face: none; buttons 118.6x40, 69.2x40
+in-dialog-12-hours 915x500 at 200%: dialog 572x376, content 572x376; dial; 07 63.5x67 in 100x120; 00 63.5x67 in 100x120; AM 50.3x38 in 100x40; PM 48.3x38 in 100x40; number 12 18x19; boxes that overlap: none; boxes past the face: none; buttons 118.6x40, 69.2x40
+in-dialog-24-hours 412x915 at 200%: dialog 304x472, content 304x472; dial; 20 63.5x67 in 132x120; 00 63.5x67 in 132x120; number 00 18x19; boxes that overlap: none; boxes past the face: none; buttons 118.6x40, 69.2x40
+in-dialog-24-hours 320x640 at 200%: dialog 304x472, content 304x472; dial; 20 63.5x67 in 132x120; 00 63.5x67 in 132x120; number 00 18x19; boxes that overlap: none; boxes past the face: none; buttons 118.6x40, 69.2x40
+in-dialog-24-hours 915x500 at 200%: dialog 572x376, content 572x376; dial; 20 63.5x67 in 100x120; 00 63.5x67 in 100x120; number 00 18x19; boxes that overlap: none; boxes past the face: none; buttons 118.6x40, 69.2x40
+in-page-12-hours 412x915 at 200%: picker 264x140, content 274; AM 50.3x38 in 40x40; PM 48.3x38 in 40x40
+in-page-12-hours 320x640 at 200%: picker 264x140, content 274; AM 50.3x38 in 40x40; PM 48.3x38 in 40x40
+in-page-24-hours 412x915 at 200%: picker 264x120, content 268
+in-page-24-hours 320x640 at 200%: picker 264x120, content 268

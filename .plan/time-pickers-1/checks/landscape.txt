@@ -1,0 +1,54 @@
+# The page's window of phones in landscape, from the device table of Playwright 1.65.0, 2026-12-22.
+# It is that table's data and not a reading of a phone. "screen" is the whole screen in portrait.
+# node -e over require('playwright').devices, the names with "landscape" of the iPhones from 13 and SE,
+# the Pixels and the Galaxy S phones.
+
+Galaxy S III: 640x360
+Galaxy S5: 640x360
+Galaxy S8: 740x360
+Galaxy S9+: 658x320
+Galaxy S24: 780x360
+iPhone SE: 568x320
+iPhone SE (3rd gen): 667x375
+iPhone 13: 750x342, screen 390x844
+iPhone 13 Pro: 750x342, screen 390x844
+iPhone 13 Pro Max: 832x380, screen 428x926
+iPhone 13 Mini: 712x327, screen 375x812
+iPhone 14: 750x340, screen 390x844
+iPhone 14 Plus: 832x378, screen 428x926
+iPhone 14 Pro: 734x343, screen 393x852
+iPhone 14 Pro Max: 814x380, screen 430x932
+iPhone 15: 734x343, screen 393x852
+iPhone 15 Plus: 814x380, screen 430x932
+iPhone 15 Pro: 734x343, screen 393x852
+iPhone 15 Pro Max: 814x380, screen 430x932
+iPhone 16: 734x343, screen 393x852
+iPhone 16 Plus: 814x380, screen 430x932
+iPhone 16 Pro: 756x352, screen 402x874
+iPhone 16 Pro Max: 838x390, screen 440x956
+iPhone 16e: 726x340, screen 390x844
+iPhone 17: 756x352, screen 402x874
+iPhone 17 Pro: 756x352, screen 402x874
+iPhone 17 Pro Max: 838x390, screen 440x956
+iPhone 17e: 726x340, screen 390x844
+Pixel 2: 731x411
+Pixel 2 XL: 823x411
+Pixel 3: 786x393
+Pixel 4: 745x353
+Pixel 4a (5G): 840x312, screen 412x892
+Pixel 5: 802x293, screen 851x393
+Pixel 6: 863x360, screen 915x412
+Pixel 6 Pro: 840x360, screen 892x412
+Pixel 6a: 863x360, screen 915x412
+Pixel 7: 863x360, screen 915x412
+Pixel 7 Pro: 840x360, screen 892x412
+Pixel 7a: 863x360, screen 915x412
+Pixel 8: 863x360, screen 915x412
+Pixel 8 Pro: 945x396, screen 997x448
+Pixel 8a: 863x360, screen 915x412
+Pixel 9: 756x308, screen 808x360
+Pixel 9 Pro: 900x375, screen 952x427
+Pixel 9 Pro XL: 945x396, screen 997x448
+Pixel 10: 756x308, screen 808x360
+Pixel 10 Pro: 900x375, screen 952x427
+Pixel 10 Pro XL: 945x396, screen 997x448

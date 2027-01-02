@@ -46,6 +46,7 @@ import '../src/switch/switch.ts';
 import '../src/tabs/tab.ts';
 import '../src/tabs/tabs.ts';
 import '../src/text-field/text-field.ts';
+import '../src/time-picker/time-picker.ts';
 import '../src/tooltip/rich-tooltip.ts';
 import '../src/tooltip/tooltip.ts';
 import '../src/top-app-bar/top-app-bar.ts';
@@ -449,6 +450,13 @@ const CASES: readonly Case[] = [
       expects: '@header-narrow',
     },
   ]),
+  {
+    // The corners of a period move, and so does a chosen number.
+    name: 'mx-time-picker',
+    mount: () =>
+      mount('<mx-time-picker lang="en-US" value="07:30"></mx-time-picker>'),
+    expects: 'border-radius',
+  },
   {
     name: 'mx-navigation-item, selected',
     mount: () =>

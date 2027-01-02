@@ -1,5 +1,5 @@
+import { getLanguage } from '../core/utils/getLanguage.ts';
 import { getDateLocale, type DateLocale } from './getDateLocale.ts';
-import { getLanguage } from './getLanguage.ts';
 
 /** Whether a page's rule disables a date. */
 export type DateRule = (date: Temporal.PlainDate) => boolean;

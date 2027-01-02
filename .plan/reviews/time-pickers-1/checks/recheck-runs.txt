@@ -1,0 +1,106 @@
+The recheck's runs at d6d0fa38f, 2027-01-02, one engine at a time, on a machine with a load of 30 to 50.
+
+Files: tests/time-picker/time-picker tests/icon/icon.browser tests/fab/fab-label tests/list/list-item-press tests/loading-indicator/loading-indicator.spec tests/snackbar/snackbar-motion tests/text-field/field-enlarged tests/core/utils/useDialogLayer tests/forced-colors/forced-colors.spec tests/reduced-motion tests/form-state-restore tests/default-keywords tests/fieldset-disabled tests/entered-value tests/validatable tests/press-target tests/scroll-field/scroll-field.browser tests/scroll-field/scroll-field-typing tests/scroll-field/scroll-field-scrolling
+
+chromium: 27 files, 2033 passed, 14 skipped.
+firefox: 25 files passed, 1 skipped, 1 failed. 1846 passed, 198 skipped, 1 failed:
+  tests/scroll-field/scroll-field-scrolling.browser.test.ts, "Many quick keys > should follow a turn back in the middle
+  of its way", 51 for 48. The file alone: 120 passed, 22 skipped.
+webkit: 25 files passed, 2 skipped. 1627 passed, 416 skipped.
+
+verify, run 53241854855 at d6d0fa38f: static, windows, docs, site-chromium and measurements pass. chromium: 460 files pass
+  and 1 fails, time-picker.visual.browser.test.ts, 6 rows, each with "No existing reference screenshot found."
+
+MUTATIONS. Each was put in src/, run on whole files and taken out.
+
+colon-no-padding chromium: Tests  5 failed | 33 passed (38)
+  mx-time-picker with every text enlarged (T27) > should keep the dots of the separator in the middle of the digits
+  mx-time-picker texts (T13) > should draw the dots of the separator in the middle of the digits in 12 hours in scroll
+  mx-time-picker texts (T13) > should draw the dots of the separator in the middle of the digits in 24 hours in scroll
+  mx-time-picker texts (T13) > should draw the dots of the separator in the middle of the digits in 12 hours in input
+  mx-time-picker texts (T13) > should draw the dots of the separator in the middle of the digits in 24 hours in input
+
+colon-half-padding chromium: Tests  5 failed | 33 passed (38)
+  mx-time-picker with every text enlarged (T27) > should keep the dots of the separator in the middle of the digits
+  mx-time-picker texts (T13) > should draw the dots of the separator in the middle of the digits in 12 hours in scroll
+  mx-time-picker texts (T13) > should draw the dots of the separator in the middle of the digits in 24 hours in scroll
+  mx-time-picker texts (T13) > should draw the dots of the separator in the middle of the digits in 12 hours in input
+  mx-time-picker texts (T13) > should draw the dots of the separator in the middle of the digits in 24 hours in input
+
+mode-same-value-skipped chromium: Tests  4 failed | 73 passed (77)
+  The mode (T6) > should start again from an attribute of scroll when the page writes scroll to the property
+  The mode (T6) > should start again from an attribute of scroll when the page writes scroll to the attribute
+  The mode (T6) > should start again from an attribute of input when the page writes input to the property
+  The mode (T6) > should start again from an attribute of input when the page writes input to the attribute
+
+disabled-period-enabled chromium: Tests  2 failed | 75 passed (77)
+  The error, the support text and the disabled state (T14) > should take no input while it is disabled in scroll
+  The error, the support text and the disabled state (T14) > should take no input while it is disabled in input
+
+fields-follow-direction chromium: Tests  2 failed | 75 passed (77)
+  Right-to-left text (RD-219 property 6) > should have the hour left of the minute, and the periods and the switch left of both, in scroll
+  Right-to-left text (RD-219 property 6) > should have the hour left of the minute, and the periods and the switch left of both, in input
+
+host-left-to-right chromium: Tests  2 failed | 75 passed (77)
+  Right-to-left text (RD-219 property 6) > should have the hour left of the minute, and the periods and the switch left of both, in scroll
+  Right-to-left text (RD-219 property 6) > should have the hour left of the minute, and the periods and the switch left of both, in input
+
+colon-no-padding firefox: Tests  4 failed | 31 passed | 3 skipped (38)
+  mx-time-picker texts (T13) > should draw the dots of the separator in the middle of the digits in 12 hours in scroll
+  mx-time-picker texts (T13) > should draw the dots of the separator in the middle of the digits in 12 hours in input
+  mx-time-picker texts (T13) > should draw the dots of the separator in the middle of the digits in 24 hours in scroll
+  mx-time-picker texts (T13) > should draw the dots of the separator in the middle of the digits in 24 hours in input
+
+colon-half-padding firefox: Tests  4 failed | 31 passed | 3 skipped (38)
+  mx-time-picker texts (T13) > should draw the dots of the separator in the middle of the digits in 12 hours in scroll
+  mx-time-picker texts (T13) > should draw the dots of the separator in the middle of the digits in 12 hours in input
+  mx-time-picker texts (T13) > should draw the dots of the separator in the middle of the digits in 24 hours in scroll
+  mx-time-picker texts (T13) > should draw the dots of the separator in the middle of the digits in 24 hours in input
+
+mode-same-value-skipped firefox: Tests  4 failed | 71 passed | 2 skipped (77)
+  The mode (T6) > should start again from an attribute of scroll when the page writes scroll to the property
+  The mode (T6) > should start again from an attribute of scroll when the page writes scroll to the attribute
+  The mode (T6) > should start again from an attribute of input when the page writes input to the property
+  The mode (T6) > should start again from an attribute of input when the page writes input to the attribute
+
+disabled-period-enabled firefox: Tests  2 failed | 73 passed | 2 skipped (77)
+  The error, the support text and the disabled state (T14) > should take no input while it is disabled in scroll
+  The error, the support text and the disabled state (T14) > should take no input while it is disabled in input
+
+fields-follow-direction firefox: Tests  2 failed | 73 passed | 2 skipped (77)
+  Right-to-left text (RD-219 property 6) > should have the hour left of the minute, and the periods and the switch left of both, in scroll
+  Right-to-left text (RD-219 property 6) > should have the hour left of the minute, and the periods and the switch left of both, in input
+
+host-left-to-right firefox: Tests  2 failed | 73 passed | 2 skipped (77)
+  Right-to-left text (RD-219 property 6) > should have the hour left of the minute, and the periods and the switch left of both, in scroll
+  Right-to-left text (RD-219 property 6) > should have the hour left of the minute, and the periods and the switch left of both, in input
+
+colon-no-padding webkit: Tests  4 failed | 31 passed | 3 skipped (38)
+  mx-time-picker texts (T13) > should draw the dots of the separator in the middle of the digits in 12 hours in scroll
+  mx-time-picker texts (T13) > should draw the dots of the separator in the middle of the digits in 12 hours in input
+  mx-time-picker texts (T13) > should draw the dots of the separator in the middle of the digits in 24 hours in scroll
+  mx-time-picker texts (T13) > should draw the dots of the separator in the middle of the digits in 24 hours in input
+
+colon-half-padding webkit: Tests  4 failed | 31 passed | 3 skipped (38)
+  mx-time-picker texts (T13) > should draw the dots of the separator in the middle of the digits in 12 hours in scroll
+  mx-time-picker texts (T13) > should draw the dots of the separator in the middle of the digits in 12 hours in input
+  mx-time-picker texts (T13) > should draw the dots of the separator in the middle of the digits in 24 hours in scroll
+  mx-time-picker texts (T13) > should draw the dots of the separator in the middle of the digits in 24 hours in input
+
+mode-same-value-skipped webkit: Tests  4 failed | 71 passed | 2 skipped (77)
+  The mode (T6) > should start again from an attribute of scroll when the page writes scroll to the property
+  The mode (T6) > should start again from an attribute of scroll when the page writes scroll to the attribute
+  The mode (T6) > should start again from an attribute of input when the page writes input to the property
+  The mode (T6) > should start again from an attribute of input when the page writes input to the attribute
+
+disabled-period-enabled webkit: Tests  2 failed | 73 passed | 2 skipped (77)
+  The error, the support text and the disabled state (T14) > should take no input while it is disabled in scroll
+  The error, the support text and the disabled state (T14) > should take no input while it is disabled in input
+
+fields-follow-direction webkit: Tests  2 failed | 73 passed | 2 skipped (77)
+  Right-to-left text (RD-219 property 6) > should have the hour left of the minute, and the periods and the switch left of both, in scroll
+  Right-to-left text (RD-219 property 6) > should have the hour left of the minute, and the periods and the switch left of both, in input
+
+host-left-to-right webkit: Tests  2 failed | 73 passed | 2 skipped (77)
+  Right-to-left text (RD-219 property 6) > should have the hour left of the minute, and the periods and the switch left of both, in scroll
+  Right-to-left text (RD-219 property 6) > should have the hour left of the minute, and the periods and the switch left of both, in input
