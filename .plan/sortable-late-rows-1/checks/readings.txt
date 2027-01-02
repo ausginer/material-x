@@ -1,0 +1,168 @@
+The sortable list's rows that depend on time (#1423), read by the architect on 2027-01-02.
+
+At 2166f0616, on 12 cores that other sessions used too. The probe is
+probes/late-rows.browser.test.ts.txt, run as
+packages/material-x/tests/list/late-rows.browser.test.ts, one engine at a time.
+
+"late" is how long, in ms, the page does nothing else between the press and the
+reading. "after" is the time from the move to the reading.
+neighbor: the duration of the list's animations of the item that makes room, for
+  each value of --_layout-animation-duration. "" is the list's own, from the tokens.
+wait: a move that the page makes 50ms after the proposal, in the task that also
+  removes another item. early is what the row expects to be true.
+stopped: the same after a key, with a stopped setTimeout that the probe moves on
+  by 499ms and then by 1ms. Each value is whether the item is still held.
+pointer: the same after a release, with the move one task later.
+"the commit ends no wait" is the source without proposal?.commit() in
+  packages/material-x/src/list/hooks/useSortable.ts.
+
+=== webkit, the source unchanged, load 34.77 ===
+neighbor "" late=0 after=188 durations=[412]
+neighbor "" late=300 after=372 durations=[412]
+neighbor "" late=600 after=685 durations=[]
+neighbor "250ms" late=0 after=117 durations=[250]
+neighbor "250ms" late=300 after=402 durations=[]
+neighbor "250ms" late=600 after=691 durations=[]
+neighbor "3600000ms" late=0 after=135 durations=[3600000]
+neighbor "3600000ms" late=300 after=383 durations=[3600000]
+neighbor "3600000ms" late=600 after=717 durations=[3600000]
+pointer late=0 held=true at499=false at500=false order=BACD
+pointer late=300 held=true at499=false at500=false order=BACD
+pointer late=600 held=true at499=false at500=false order=BACD
+stopped commit=false late=0 held=true at499=true at500=false
+stopped commit=false late=300 held=true at499=true at500=false
+stopped commit=false late=600 held=true at499=true at500=false
+stopped commit=true late=0 held=true at499=false at500=false
+stopped commit=true late=300 held=true at499=false at500=false
+stopped commit=true late=600 held=true at499=false at500=false
+wait late=0 after=71 early=true committed=true
+wait late=300 after=329 early=true committed=true
+wait late=600 after=634 early=false committed=true
+
+=== chromium, the source unchanged, load 34.00 ===
+neighbor "" late=0 after=50 durations=[412]
+neighbor "" late=300 after=351 durations=[412]
+neighbor "" late=600 after=631 durations=[]
+neighbor "250ms" late=0 after=56 durations=[250]
+neighbor "250ms" late=300 after=341 durations=[]
+neighbor "250ms" late=600 after=632 durations=[]
+neighbor "3600000ms" late=0 after=46 durations=[3600000]
+neighbor "3600000ms" late=300 after=359 durations=[3600000]
+neighbor "3600000ms" late=600 after=639 durations=[3600000]
+pointer late=0 held=true at499=false at500=false order=BACD
+pointer late=300 held=true at499=false at500=false order=BACD
+pointer late=600 held=true at499=false at500=false order=BACD
+stopped commit=false late=0 held=true at499=true at500=false
+stopped commit=false late=300 held=true at499=true at500=false
+stopped commit=false late=600 held=true at499=true at500=false
+stopped commit=true late=0 held=true at499=false at500=false
+stopped commit=true late=300 held=true at499=false at500=false
+stopped commit=true late=600 held=true at499=false at500=false
+wait late=0 after=66 early=true committed=true
+wait late=300 after=325 early=true committed=true
+wait late=600 after=630 early=false committed=true
+
+=== firefox, the source unchanged, load 34.27 ===
+neighbor "" late=0 after=52 durations=[412]
+neighbor "" late=300 after=356 durations=[412]
+neighbor "" late=600 after=637 durations=[]
+neighbor "250ms" late=0 after=47 durations=[250]
+neighbor "250ms" late=300 after=336 durations=[]
+neighbor "250ms" late=600 after=649 durations=[]
+neighbor "3600000ms" late=0 after=52 durations=[3600000]
+neighbor "3600000ms" late=300 after=345 durations=[3600000]
+neighbor "3600000ms" late=600 after=629 durations=[3600000]
+pointer late=0 held=true at499=false at500=false order=BACD
+pointer late=300 held=true at499=false at500=false order=BACD
+pointer late=600 held=true at499=false at500=false order=BACD
+stopped commit=false late=0 held=true at499=true at500=false
+stopped commit=false late=300 held=true at499=true at500=false
+stopped commit=false late=600 held=true at499=true at500=false
+stopped commit=true late=0 held=true at499=false at500=false
+stopped commit=true late=300 held=true at499=false at500=false
+stopped commit=true late=600 held=true at499=false at500=false
+wait late=0 after=65 early=true committed=true
+wait late=300 after=333 early=true committed=true
+wait late=600 after=624 early=false committed=true
+
+=== webkit, the commit ends no wait, load 36.88 ===
+neighbor "" late=0 after=94 durations=[412]
+neighbor "" late=300 after=460 durations=[]
+neighbor "" late=600 after=742 durations=[]
+neighbor "250ms" late=0 after=88 durations=[250]
+neighbor "250ms" late=300 after=456 durations=[]
+neighbor "250ms" late=600 after=688 durations=[]
+neighbor "3600000ms" late=0 after=170 durations=[3600000]
+neighbor "3600000ms" late=300 after=432 durations=[3600000]
+neighbor "3600000ms" late=600 after=777 durations=[3600000]
+pointer late=0 held=true at499=true at500=false order=BACD
+pointer late=300 held=true at499=true at500=false order=BACD
+pointer late=600 held=true at499=true at500=false order=BACD
+stopped commit=false late=0 held=true at499=true at500=false
+stopped commit=false late=300 held=true at499=true at500=false
+stopped commit=false late=600 held=true at499=true at500=false
+stopped commit=true late=0 held=true at499=true at500=false
+stopped commit=true late=300 held=true at499=true at500=false
+stopped commit=true late=600 held=true at499=true at500=false
+wait late=0 after=511 early=false committed=true
+wait late=300 after=508 early=false committed=true
+wait late=600 after=629 early=false committed=true
+
+=== chromium, the commit ends no wait, load 35.29 ===
+neighbor "" late=0 after=55 durations=[412]
+neighbor "" late=300 after=345 durations=[412]
+neighbor "" late=600 after=630 durations=[]
+neighbor "250ms" late=0 after=58 durations=[250]
+neighbor "250ms" late=300 after=343 durations=[]
+neighbor "250ms" late=600 after=630 durations=[]
+neighbor "3600000ms" late=0 after=39 durations=[3600000]
+neighbor "3600000ms" late=300 after=345 durations=[3600000]
+neighbor "3600000ms" late=600 after=648 durations=[3600000]
+pointer late=0 held=true at499=true at500=false order=BACD
+pointer late=300 held=true at499=true at500=false order=BACD
+pointer late=600 held=true at499=true at500=false order=BACD
+stopped commit=false late=0 held=true at499=true at500=false
+stopped commit=false late=300 held=true at499=true at500=false
+stopped commit=false late=600 held=true at499=true at500=false
+stopped commit=true late=0 held=true at499=true at500=false
+stopped commit=true late=300 held=true at499=true at500=false
+stopped commit=true late=600 held=true at499=true at500=false
+wait late=0 after=511 early=false committed=true
+wait late=300 after=511 early=false committed=true
+wait late=600 after=652 early=false committed=true
+
+=== firefox, the commit ends no wait, load 37.52 ===
+neighbor "" late=0 after=30 durations=[412]
+neighbor "" late=300 after=334 durations=[412]
+neighbor "" late=600 after=625 durations=[]
+neighbor "250ms" late=0 after=41 durations=[250]
+neighbor "250ms" late=300 after=330 durations=[]
+neighbor "250ms" late=600 after=639 durations=[]
+neighbor "3600000ms" late=0 after=43 durations=[3600000]
+neighbor "3600000ms" late=300 after=357 durations=[3600000]
+neighbor "3600000ms" late=600 after=642 durations=[3600000]
+pointer late=0 held=true at499=true at500=false order=BACD
+pointer late=300 held=true at499=true at500=false order=BACD
+pointer late=600 held=true at499=true at500=false order=BACD
+stopped commit=false late=0 held=true at499=true at500=false
+stopped commit=false late=300 held=true at499=true at500=false
+stopped commit=false late=600 held=true at499=true at500=false
+stopped commit=true late=0 held=true at499=true at500=false
+stopped commit=true late=300 held=true at499=true at500=false
+stopped commit=true late=600 held=true at499=true at500=false
+wait late=0 after=512 early=false committed=true
+wait late=300 after=529 early=false committed=true
+wait late=600 after=622 early=false committed=true
+
+=== The failure of a row on the wait, in WebKit on two processors ===
+The end of the log of another architect's run, of 2027-01-02 01:47 UTC. It has
+neither the commit nor the message of the failure.
+
+ ❯ |browser/material-x/webkit (webkit)| tests/list/sortable-list.browser.test.ts (241 tests | 1 failed | 14 skipped) 119252ms
+   ❯ mx-sortable-list when other items change during the commit wait (14)
+     × should end the wait only for the order of the proposed slot when another item is removed in the task tha… 1305ms
+
+=== CI ===
+.scripts/coordinator.sh failures, on the last 120 failed runs of verify.yml since
+2026-12-20, the last attempt of each: 110 were read, and none failed in
+sortable-list.browser.test.ts. The call for the other 10 ended with HTTP 404.

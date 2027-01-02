@@ -1,0 +1,151 @@
+import { afterEach, describe, expect, it, vi } from 'vitest';
+import { commands, userEvent } from 'vitest/browser';
+import '../../src/list/list-item.ts';
+import { ReorderEvent } from '../../src/list/sortable-list.ts';
+import { nextFrame } from '../browser.ts';
+
+// #1423. What the rows of sortable-list.browser.test.ts read when
+// the page or the driver is late. `late` is a stand-in for a busy machine: the
+// page does nothing else for that long, between the press and the reading.
+
+async function createList(duration: string): Promise<readonly [HTMLElement, readonly HTMLElement[]]> {
+  const list = document.createElement('mx-sortable-list');
+  list.style.setProperty('--_drag-duration', '0s');
+  if (duration) {
+    list.style.setProperty('--_layout-animation-duration', duration);
+    list.style.setProperty('--_layout-animation-easing', 'linear');
+  }
+  const items = ['A', 'B', 'C', 'D'].map((label) => {
+    const item = document.createElement('mx-list-item');
+    item.append(label);
+    return item;
+  });
+  list.append(...items);
+  document.body.append(list);
+  await nextFrame();
+  return [list, items];
+}
+
+const isDragged = (item: HTMLElement) => item.matches(':state(drag)');
+
+function animationsOf(row: HTMLElement): readonly unknown[] {
+  return row
+    .getAnimations()
+    .filter((a) => !(a instanceof CSSTransition) && !(a instanceof CSSAnimation))
+    .map((a) => a.effect!.getTiming().duration);
+}
+
+function block(ms: number): void {
+  const end = performance.now() + ms;
+  while (performance.now() < end) {
+    // A busy page.
+  }
+}
+
+afterEach(() => {
+  vi.useRealTimers();
+  document.body.replaceChildren();
+});
+
+describe('late rows', () => {
+  for (const late of [0, 300, 600]) {
+    for (const duration of ['250ms', '', '3600000ms']) {
+      it(`reads the neighbor's animation of "${duration}", ${late}ms late`, async ({ task }) => {
+        const [list, [a, b]] = await createList(duration);
+        let at = 0;
+        list.addEventListener('reorder', (event) => {
+          const { item, next } = event as ReorderEvent;
+          list.insertBefore(item, next);
+          at = performance.now();
+        });
+        a!.focus();
+        await userEvent.keyboard('{ArrowDown}');
+        await nextFrame();
+        block(late);
+        await nextFrame();
+        (task.meta as { read?: string }).read = `neighbor "${duration}" late=${late} after=${Math.round(performance.now() - at)} durations=${JSON.stringify(animationsOf(b!))}`;
+      });
+    }
+
+    it(`reads the end of the wait, ${late}ms late`, async ({ task }) => {
+      const [list, [a, , c]] = await createList('0s');
+      let proposed = 0;
+      let committed = false;
+      list.addEventListener('reorder', (event) => {
+        const { item, next } = event as ReorderEvent;
+        proposed = performance.now();
+        setTimeout(() => {
+          list.insertBefore(item, next);
+          a!.remove();
+          committed = true;
+        }, 50);
+      });
+      c!.focus();
+      await userEvent.keyboard('{ArrowDown}');
+      block(late);
+      await expect.poll(() => isDragged(c!), { interval: 10, timeout: 2000 }).toBe(false);
+      const ms = performance.now() - proposed;
+      (task.meta as { read?: string }).read = `wait late=${late} after=${Math.round(ms)} early=${ms < 400} committed=${committed}`;
+    });
+
+    it(`reads the end of a pointer's move with a stopped clock, ${late}ms late`, async ({ task }) => {
+      const [list, [a, b]] = await createList('0s');
+      const center = (item: HTMLElement) => {
+        const { left, top, width, height } = item.getBoundingClientRect();
+        return [left + width / 2, top + height / 2] as const;
+      };
+      const [x, y] = center(a!);
+      const [, to] = center(b!);
+      vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] });
+      list.addEventListener('reorder', (event) => {
+        const { item, next } = event as ReorderEvent;
+        setTimeout(() => {
+          list.insertBefore(item, next);
+        });
+      });
+      await commands.pointerPress(x, y);
+      await commands.pointerMove(x, y + 12, 3);
+      await commands.pointerMove(x, to + 10, 8);
+      await commands.pointerRelease();
+      block(late);
+      const held = isDragged(a!);
+      await vi.advanceTimersByTimeAsync(499);
+      await nextFrame();
+      await nextFrame();
+      const before = isDragged(a!);
+      await vi.advanceTimersByTimeAsync(1);
+      await nextFrame();
+      await nextFrame();
+      (task.meta as { read?: string }).read = `pointer late=${late} held=${held} at499=${before} at500=${isDragged(a!)} order=${[...list.children].map((c) => c.textContent).join('')}`;
+    });
+
+    for (const commit of [true, false]) {
+      it(`reads the end of the wait with a stopped clock, commit=${commit}, ${late}ms late`, async ({ task }) => {
+        const [list, [a, , c]] = await createList('0s');
+        vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] });
+        list.addEventListener('reorder', (event) => {
+          const { item, next } = event as ReorderEvent;
+          if (commit) {
+            setTimeout(() => {
+              list.insertBefore(item, next);
+              a!.remove();
+            }, 50);
+          }
+        });
+        c!.focus();
+        await userEvent.keyboard('{ArrowDown}');
+        block(late);
+        await vi.advanceTimersByTimeAsync(0);
+        const held = isDragged(c!);
+        await vi.advanceTimersByTimeAsync(499);
+        await nextFrame();
+        await nextFrame();
+        const before = isDragged(c!);
+        await vi.advanceTimersByTimeAsync(1);
+        await nextFrame();
+        await nextFrame();
+        (task.meta as { read?: string }).read = `stopped commit=${commit} late=${late} held=${held} at499=${before} at500=${isDragged(c!)}`;
+      });
+    }
+  }
+});
