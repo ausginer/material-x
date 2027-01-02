@@ -1,0 +1,35 @@
+// Where does the focus go after a press on the bar of an open mx-search-view, beside its field, what does the next key do, and does a press handler repair it?
+// <scratch>/head.js is a bundle of the built entries text-field, multiline-text-field, search-view and icon at 4e7a991a6, whose sources are main's at 55b8f56d5. Run: ENG=<engine> node <this file>.
+import { createRequire } from 'node:module';
+import { readFile } from 'node:fs/promises';
+const ROOT='<repository>',S='<scratch>';
+const pw=createRequire(ROOT+'/packages/material-x/package.json')('playwright');
+const engine=process.env.ENG??'chromium';
+const V='12345',IN='<mx-icon slot="lead" id="icon">s</mx-icon><button slot="trail" id="button">x</button><p style="margin:0;block-size:120px">Results</p>';
+const cases={
+ 'mx-search-view':'<mx-search-view aria-label="S">'+IN+'</mx-search-view>',
+ 'mx-search-view docked':'<div style="anchor-name:--a;inline-size:400px;block-size:56px"></div><style>mx-search-view::part(impl){position-anchor:--a}</style><mx-search-view layout="docked" aria-label="S">'+IN+'</mx-search-view>',
+ 'a native dialog of the same structure':'<dialog style="inset:0;inline-size:100%;box-sizing:border-box"><div class="header" style="display:flex;align-items:center;block-size:56px;padding-inline:16px;background:#eee"><span id="icon">s</span><input style="all:unset;flex:1" autofocus><button id="button">x</button></div><p style="margin:0;block-size:120px">Results</p></dialog>',
+};
+const HANDLER=()=>{for(const h of document.querySelectorAll('mx-search-view')){const r=h.shadowRoot,i=r.querySelector('input');r.querySelector('.header').addEventListener('mousedown',e=>{const t=e.composedPath()[0];if(t===i||t.closest?.('button'))return;e.preventDefault();const q=i.getBoundingClientRect();const n=e.clientY>q.bottom||(e.clientY>=q.top&&e.clientX>q.right)?i.value.length:0;i.focus();i.setSelectionRange(n,n)})}};
+const b=await pw[engine].launch();
+for(const trial of ['as built','a press handler'])for(const touch of [false,true]){
+ console.log('\n## '+engine+', '+(touch?'a tap':'a mouse')+', '+trial+': the field "'+V+'" has the focus and the caret at 2; where the focus is after the press, then the value after the key 9');
+ for(const [name,html] of Object.entries(cases)){if(trial!=='as built'&&!name.startsWith('mx'))continue;
+  const out=[];
+  for(const where of ['on the value','above it','below it','before it','on the leading icon','on the button in trail','on the results']){
+   const ctx=await b.newContext({viewport:{width:700,height:600},reducedMotion:'reduce',hasTouch:touch});const p=await ctx.newPage();p.on('pageerror',e=>console.log('ERR',e.message));
+   await p.setContent('<!doctype html><body>'+html);await p.addScriptTag({type:'module',content:await readFile(S+'/head.js','utf8')});await p.waitForTimeout(100);
+   if(trial!=='as built')await p.evaluate(HANDLER);
+   const g=await p.evaluate(async V=>{const h=document.querySelector('mx-search-view,dialog');h.showModal();await new Promise(r=>setTimeout(r,500));const r=h.shadowRoot??h,i=r.querySelector('input');globalThis.I=i;globalThis.H=h;globalThis.clicks=0;document.querySelector('#button').addEventListener('click',()=>{clicks++});i.value=V;i.focus();i.setSelectionRange(2,2);
+    const q=i.getBoundingClientRect(),H=r.querySelector('.header').getBoundingClientRect(),c=document.querySelector('#icon').getBoundingClientRect(),t=document.querySelector('#button').getBoundingClientRect();
+    return {x:q.left,top:q.top,bottom:q.bottom,hl:H.left,ht:H.top,hb:H.bottom,cx:(c.left+c.right)/2,cy:(c.top+c.bottom)/2,tx:(t.left+t.right)/2,ty:(t.top+t.bottom)/2}},V);
+   const [x,y]={'on the value':[g.x+12,(g.top+g.bottom)/2],'above it':[g.x+30,g.ht+3],'below it':[g.x+30,g.hb-3],'before it':[g.hl+4,(g.top+g.bottom)/2],'on the leading icon':[g.cx,g.cy],'on the button in trail':[g.tx,g.ty],'on the results':[g.x+30,g.hb+60]}[where];
+   if(touch)await p.touchscreen.tap(x,y);else await p.mouse.click(x,y);await p.waitForTimeout(touch?150:30);
+   const f=await p.evaluate(()=>{const a=document.activeElement,s=a?.shadowRoot?.activeElement;const d=(s??a);return (d===I?'the field, caret '+I.selectionStart+(I.selectionEnd!==I.selectionStart?'-'+I.selectionEnd:''):d.localName+(d.id?'#'+d.id:''))+(clicks?', '+clicks+' click':'')});
+   await p.keyboard.press('9');
+   const v=await p.evaluate(()=>I.value+((H.shadowRoot?.querySelector('dialog')??H).open?'':', closed'));
+   out.push(where+': '+f+' | '+v+' | control '+Math.round(g.top-g.ht)+' to '+Math.round(g.bottom-g.ht)+' of '+Math.round(g.hb-g.ht));await ctx.close();}
+  console.log(name+'\n    '+out.join('\n    '));
+ }}
+await b.close();

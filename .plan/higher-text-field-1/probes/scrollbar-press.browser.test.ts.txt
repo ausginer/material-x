@@ -1,0 +1,9 @@
+import { afterAll, it } from 'vitest'; import { commands, server } from 'vitest/browser';
+import './trial-hook.ts'; import '../../src/icon/icon.ts'; import '../../src/text-field/multiline-text-field.ts'; import { nextPaint, settleAnimations } from '../browser.ts';
+const rows: string[] = []; afterAll(() => { throw new Error('\n## ' + server.browser + '\n' + rows.join('\n')); });
+it('r', async () => { for (const gutter of ['', 'scrollbar-gutter:stable']) for (const dir of ['ltr','rtl']) for (const noTrial of [true,false]) { (globalThis as any).noTrial = noTrial;
+ const f: any = document.createElement('mx-multiline-text-field'); f.dir=dir; f.style.cssText='margin:40px;inline-size:300px;block-size:110px'; f.innerHTML='<mx-icon slot="lead">sell</mx-icon><mx-icon slot="trail">close</mx-icon>';
+ const s=new CSSStyleSheet(); s.replaceSync('.input::-webkit-scrollbar{inline-size:15px;background:#ccc} .input{'+gutter+'}'); f.shadowRoot.adoptedStyleSheets=[...f.shadowRoot.adoptedStyleSheets,s]; document.body.replaceChildren(f); f.value=Array.from({length:12},(_, i)=>'l'+i).join('\n'); await nextPaint(); await settleAnimations(f);
+ const c=f.shadowRoot.querySelector('.input'), b=f.shadowRoot.querySelector('.notched-outline').getBoundingClientRect(); const out=[];
+ for (const side of ['L','R']) { c.scrollTop=24; const r=c.getBoundingClientRect(); await commands.pointerPress(side==='L'?b.left+3:b.right-3, r.top+12); await commands.pointerRelease(); out.push(side+c.selectionStart); }
+ rows.push([gutter||'no gutter',dir,noTrial?'built hook':'trial','bar',c.offsetWidth-c.clientWidth,out.join(' '),'(want start 3, end 5)'].join(' ')); } });

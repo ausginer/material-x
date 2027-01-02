@@ -1,0 +1,294 @@
+The readings of probes/places.browser.test.ts.txt: the sources of 6f0d77d17 -> 37d4968cd. The probe runs from packages/material-x/tests/text-field/.
+
+A drag across the supporting text, selection
+   chromium: "12345" -> ""
+   firefox: "" -> ""
+   webkit: "" -> ""
+A2 double click on the supporting text, selection
+   chromium: "12345" -> ""
+   firefox: "whole" -> ""
+   webkit: "12345" -> ""
+B drag from before the value to after it
+   chromium: [0,5] -> [0,0]
+   firefox: [5,5] -> [0,0]
+   webkit: [0,5] -> [0,0]
+B native input
+   chromium: [0,5] -> [0,5]
+   firefox: [0,5] -> [0,5]
+   webkit: [0,5] -> [0,5]
+C press left edge, below last of 1 lines in a 220px multiline; control h=188
+   chromium: ["aaaa9","native aaaa9"] -> ["aaaa9","native aaaa9"]
+   firefox: ["aaaa9","native aaaa9"] -> ["a9aaa","native aaaa9"]
+   webkit: ["9aaaa","native aaaa9"] -> ["aaaa9","native aaaa9"]
+C press left edge, below last of 2 lines in a 220px multiline; control h=188
+   chromium: ["aaaa\nbbbb9","native aaaa\nbbbb9"] -> ["aaaa\nbbbb9","native aaaa\nbbbb9"]
+   firefox: ["aaaa\nbbbb9","native aaaa\nbbbb9"] -> ["a9aaa\nbbbb","native aaaa\nbbbb9"]
+   webkit: ["9aaaa\nbbbb","native aaaa\nbbbb9"] -> ["aaaa\nbbbb9","native aaaa\nbbbb9"]
+C press right edge, below last of 1 lines in a 220px multiline; control h=188
+   chromium: ["aaaa9","native aaaa9"] -> ["aaaa9","native aaaa9"]
+   firefox: ["aaaa9","native aaaa9"] -> ["a9aaa","native aaaa9"]
+   webkit: ["9aaaa","native aaaa9"] -> ["aaaa9","native aaaa9"]
+C press right edge, below last of 2 lines in a 220px multiline; control h=188
+   chromium: ["aaaa\nbbbb9","native aaaa\nbbbb9"] -> ["aaaa\nbbbb9","native aaaa\nbbbb9"]
+   firefox: ["aaaa\nbbbb9","native aaaa\nbbbb9"] -> ["a9aaa\nbbbb","native aaaa\nbbbb9"]
+   webkit: ["9aaaa\nbbbb","native aaaa\nbbbb9"] -> ["aaaa\nbbbb9","native aaaa\nbbbb9"]
+E email in a page shadow: never focused / after Tab
+   chromium: ["9","9",false] -> ["123459","123459",false]
+   firefox: ["123459","123459",false] -> ["123459","123459",false]
+   webkit: ["9","9",true] -> ["123459","123459",true]
+E number in a page shadow: never focused / after Tab
+   chromium: ["9","9",false] -> ["123459","123459",false]
+   firefox: ["123459","123459",false] -> ["123459","123459",false]
+   webkit: ["9","9",true] -> ["123459","123459",true]
+E password in a page shadow: never focused / after Tab
+   chromium: ["9","9",false] -> ["123459","123459",false]
+   firefox: ["123459","123459",false] -> ["123459","123459",false]
+   webkit: ["9","9",true] -> ["123459","123459",true]
+E text in a page shadow: never focused / after Tab
+   chromium: ["9","9",false] -> ["123459","123459",false]
+   firefox: ["123459","123459",false] -> ["123459","123459",false]
+   webkit: ["9","9",true] -> ["123459","123459",true]
+F bigbutton container96 filled
+   chromium: {"h":168,"mid":72} -> {"h":168,"mid":36}
+   firefox: {"h":168,"mid":72} -> {"h":168,"mid":36}
+   webkit: {"h":168,"mid":72} -> {"h":168,"mid":36}
+F bigbutton container96 outlined
+   chromium: {"h":168,"mid":84} -> {"h":168,"mid":48}
+   firefox: {"h":168,"mid":84} -> {"h":168,"mid":48}
+   webkit: {"h":168,"mid":84} -> {"h":168,"mid":48}
+F bigbutton lh40 filled
+   chromium: {"h":128,"mid":72} -> {"h":128,"mid":36}
+   firefox: {"h":128,"mid":72} -> {"h":128,"mid":36}
+   webkit: {"h":128,"mid":72} -> {"h":128,"mid":36}
+F bigbutton lh40 outlined
+   chromium: {"h":128,"mid":64} -> {"h":128,"mid":28}
+   firefox: {"h":128,"mid":64} -> {"h":128,"mid":28}
+   webkit: {"h":128,"mid":64} -> {"h":128,"mid":28}
+F bigbutton none filled
+   chromium: {"h":128,"mid":72} -> {"h":128,"mid":36}
+   firefox: {"h":128,"mid":72} -> {"h":128,"mid":36}
+   webkit: {"h":128,"mid":72} -> {"h":128,"mid":36}
+F bigbutton none outlined
+   chromium: {"h":128,"mid":64} -> {"h":128,"mid":28}
+   firefox: {"h":128,"mid":64} -> {"h":128,"mid":28}
+   webkit: {"h":128,"mid":64} -> {"h":128,"mid":28}
+F biglead container96 filled
+   chromium: {"h":144,"mid":60,"prefix":35.5} -> {"h":144,"mid":36,"prefix":35.5}
+   firefox: {"h":144,"mid":60,"prefix":36} -> {"h":144,"mid":36,"prefix":36}
+   webkit: {"h":144,"mid":60,"prefix":36} -> {"h":144,"mid":36,"prefix":36}
+F biglead container96 outlined
+   chromium: {"h":144,"mid":72,"prefix":47.5} -> {"h":144,"mid":48,"prefix":47.5}
+   firefox: {"h":144,"mid":72,"prefix":48} -> {"h":144,"mid":48,"prefix":48}
+   webkit: {"h":144,"mid":72,"prefix":48} -> {"h":144,"mid":48,"prefix":48}
+F biglead lh40 filled
+   chromium: {"h":104,"mid":60,"prefix":35.5} -> {"h":104,"mid":36,"prefix":35.5}
+   firefox: {"h":104,"mid":60,"prefix":36} -> {"h":104,"mid":36,"prefix":36}
+   webkit: {"h":104,"mid":60,"prefix":36} -> {"h":104,"mid":36,"prefix":36}
+F biglead lh40 outlined
+   chromium: {"h":104,"mid":52,"prefix":27.5} -> {"h":104,"mid":28,"prefix":27.5}
+   firefox: {"h":104,"mid":52,"prefix":28} -> {"h":104,"mid":28,"prefix":28}
+   webkit: {"h":104,"mid":52,"prefix":28} -> {"h":104,"mid":28,"prefix":28}
+F biglead none filled
+   chromium: {"h":104,"mid":60,"prefix":35.5} -> {"h":104,"mid":36,"prefix":35.5}
+   firefox: {"h":104,"mid":60,"prefix":36} -> {"h":104,"mid":36,"prefix":36}
+   webkit: {"h":104,"mid":60,"prefix":36} -> {"h":104,"mid":36,"prefix":36}
+F biglead none outlined
+   chromium: {"h":104,"mid":52,"prefix":27.5} -> {"h":104,"mid":28,"prefix":27.5}
+   firefox: {"h":104,"mid":52,"prefix":28} -> {"h":104,"mid":28,"prefix":28}
+   webkit: {"h":104,"mid":52,"prefix":28} -> {"h":104,"mid":28,"prefix":28}
+F bigprefix container96 filled
+   chromium: {"h":112,"mid":44,"prefix":43.5} -> {"h":112,"mid":36,"prefix":43.5}
+   firefox: {"h":112,"mid":44,"prefix":44} -> {"h":112,"mid":36,"prefix":44}
+   webkit: {"h":112,"mid":44,"prefix":44} -> {"h":112,"mid":36,"prefix":44}
+F bigprefix container96 outlined
+   chromium: {"h":112,"mid":56,"prefix":55.5} -> {"h":112,"mid":48,"prefix":55.5}
+   firefox: {"h":112,"mid":56,"prefix":56} -> {"h":112,"mid":48,"prefix":56}
+   webkit: {"h":112,"mid":56,"prefix":56} -> {"h":112,"mid":48,"prefix":56}
+F bigprefix lh40 filled
+   chromium: {"h":61,"mid":38.5,"prefix":35.5} -> {"h":61,"mid":36,"prefix":35.5}
+   firefox: {"h":60.5,"mid":38.25,"prefix":36} -> {"h":60.5,"mid":36,"prefix":36}
+   webkit: {"h":61,"mid":38.5,"prefix":36} -> {"h":61,"mid":36,"prefix":36}
+F bigprefix lh40 outlined
+   chromium: {"h":61,"mid":30.5,"prefix":27.5} -> {"h":61,"mid":28,"prefix":27.5}
+   firefox: {"h":60.5,"mid":30.25,"prefix":28} -> {"h":60.5,"mid":28,"prefix":28}
+   webkit: {"h":61,"mid":30.5,"prefix":28} -> {"h":61,"mid":28,"prefix":28}
+F bigprefix none filled
+   chromium: {"h":72,"mid":44,"prefix":43.5} -> {"h":72,"mid":36,"prefix":43.5}
+   firefox: {"h":72,"mid":44,"prefix":44} -> {"h":72,"mid":36,"prefix":44}
+   webkit: {"h":72,"mid":44,"prefix":44} -> {"h":72,"mid":36,"prefix":44}
+F bigprefix none outlined
+   chromium: {"h":72,"mid":36,"prefix":35.5} -> {"h":72,"mid":28,"prefix":35.5}
+   firefox: {"h":72,"mid":36,"prefix":36} -> {"h":72,"mid":28,"prefix":36}
+   webkit: {"h":72,"mid":36,"prefix":36} -> {"h":72,"mid":28,"prefix":36}
+F button container96 filled
+   chromium: {"h":112,"mid":44} -> {"h":112,"mid":36}
+   firefox: {"h":112,"mid":44} -> {"h":112,"mid":36}
+   webkit: {"h":112,"mid":44} -> {"h":112,"mid":36}
+F button container96 outlined
+   chromium: {"h":112,"mid":56} -> {"h":112,"mid":48}
+   firefox: {"h":112,"mid":56} -> {"h":112,"mid":48}
+   webkit: {"h":112,"mid":56} -> {"h":112,"mid":48}
+F button lh40 filled
+   chromium: {"h":72,"mid":44} -> {"h":72,"mid":36}
+   firefox: {"h":72,"mid":44} -> {"h":72,"mid":36}
+   webkit: {"h":72,"mid":44} -> {"h":72,"mid":36}
+F button lh40 outlined
+   chromium: {"h":72,"mid":36} -> {"h":72,"mid":28}
+   firefox: {"h":72,"mid":36} -> {"h":72,"mid":28}
+   webkit: {"h":72,"mid":36} -> {"h":72,"mid":28}
+F button none filled
+   chromium: {"h":72,"mid":44} -> {"h":72,"mid":36}
+   firefox: {"h":72,"mid":44} -> {"h":72,"mid":36}
+   webkit: {"h":72,"mid":44} -> {"h":72,"mid":36}
+F button none outlined
+   chromium: {"h":72,"mid":36} -> {"h":72,"mid":28}
+   firefox: {"h":72,"mid":36} -> {"h":72,"mid":28}
+   webkit: {"h":72,"mid":36} -> {"h":72,"mid":28}
+F iconprefix container96 filled
+   chromium: {"h":96,"mid":36,"prefix":36.765625} -> {"h":96,"mid":36,"prefix":36.765625}
+   firefox: {"h":96,"mid":36,"prefix":37.28334045410156} -> {"h":96,"mid":36,"prefix":37.28334045410156}
+   webkit: {"h":96,"mid":36,"prefix":37.265625} -> {"h":96,"mid":36,"prefix":37.265625}
+F iconprefix container96 outlined
+   chromium: {"h":96,"mid":48,"prefix":48.765625} -> {"h":96,"mid":48,"prefix":48.765625}
+   firefox: {"h":96,"mid":48,"prefix":49.28334045410156} -> {"h":96,"mid":48,"prefix":49.28334045410156}
+   webkit: {"h":96,"mid":48,"prefix":49.265625} -> {"h":96,"mid":48,"prefix":49.265625}
+F iconprefix lh40 filled
+   chromium: {"h":56,"mid":36,"prefix":36.765625} -> {"h":56,"mid":36,"prefix":36.765625}
+   firefox: {"h":56,"mid":36,"prefix":37.28334045410156} -> {"h":56,"mid":36,"prefix":37.28334045410156}
+   webkit: {"h":56,"mid":36,"prefix":37.265625} -> {"h":56,"mid":36,"prefix":37.265625}
+F iconprefix lh40 outlined
+   chromium: {"h":56,"mid":28,"prefix":28.765625} -> {"h":56,"mid":28,"prefix":28.765625}
+   firefox: {"h":56,"mid":28,"prefix":29.283340454101562} -> {"h":56,"mid":28,"prefix":29.283340454101562}
+   webkit: {"h":56,"mid":28,"prefix":29.265625} -> {"h":56,"mid":28,"prefix":29.265625}
+F iconprefix none filled
+   chromium: {"h":56,"mid":36,"prefix":36.765625} -> {"h":56,"mid":36,"prefix":36.765625}
+   firefox: {"h":56,"mid":36,"prefix":37.28334045410156} -> {"h":56,"mid":36,"prefix":37.28334045410156}
+   webkit: {"h":56,"mid":36,"prefix":37.265625} -> {"h":56,"mid":36,"prefix":37.265625}
+F iconprefix none outlined
+   chromium: {"h":56,"mid":28,"prefix":28.765625} -> {"h":56,"mid":28,"prefix":28.765625}
+   firefox: {"h":56,"mid":28,"prefix":29.283340454101562} -> {"h":56,"mid":28,"prefix":29.283340454101562}
+   webkit: {"h":56,"mid":28,"prefix":29.265625} -> {"h":56,"mid":28,"prefix":29.265625}
+F nolabel container96 filled
+   chromium: {"h":96,"mid":48} -> {"h":96,"mid":48}
+   firefox: {"h":96,"mid":48} -> {"h":96,"mid":48}
+   webkit: {"h":96,"mid":48} -> {"h":96,"mid":48}
+F nolabel container96 outlined
+   chromium: {"h":96,"mid":48} -> {"h":96,"mid":48}
+   firefox: {"h":96,"mid":48} -> {"h":96,"mid":48}
+   webkit: {"h":96,"mid":48} -> {"h":96,"mid":48}
+F nolabel lh40 filled
+   chromium: {"h":56,"mid":28} -> {"h":56,"mid":28}
+   firefox: {"h":56,"mid":28} -> {"h":56,"mid":28}
+   webkit: {"h":56,"mid":28} -> {"h":56,"mid":28}
+F nolabel lh40 outlined
+   chromium: {"h":56,"mid":28} -> {"h":56,"mid":28}
+   firefox: {"h":56,"mid":28} -> {"h":56,"mid":28}
+   webkit: {"h":56,"mid":28} -> {"h":56,"mid":28}
+F nolabel none filled
+   chromium: {"h":56,"mid":28} -> {"h":56,"mid":28}
+   firefox: {"h":56,"mid":28} -> {"h":56,"mid":28}
+   webkit: {"h":56,"mid":28} -> {"h":56,"mid":28}
+F nolabel none outlined
+   chromium: {"h":56,"mid":28} -> {"h":56,"mid":28}
+   firefox: {"h":56,"mid":28} -> {"h":56,"mid":28}
+   webkit: {"h":56,"mid":28} -> {"h":56,"mid":28}
+F parts container96 filled
+   chromium: {"h":96,"mid":36,"prefix":35.5} -> {"h":96,"mid":36,"prefix":35.5}
+   firefox: {"h":96,"mid":36,"prefix":36} -> {"h":96,"mid":36,"prefix":36}
+   webkit: {"h":96,"mid":36,"prefix":36} -> {"h":96,"mid":36,"prefix":36}
+F parts container96 outlined
+   chromium: {"h":96,"mid":48,"prefix":47.5} -> {"h":96,"mid":48,"prefix":47.5}
+   firefox: {"h":96,"mid":48,"prefix":48} -> {"h":96,"mid":48,"prefix":48}
+   webkit: {"h":96,"mid":48,"prefix":48} -> {"h":96,"mid":48,"prefix":48}
+F parts lh40 filled
+   chromium: {"h":56,"mid":36,"prefix":35.5} -> {"h":56,"mid":36,"prefix":35.5}
+   firefox: {"h":56,"mid":36,"prefix":36} -> {"h":56,"mid":36,"prefix":36}
+   webkit: {"h":56,"mid":36,"prefix":36} -> {"h":56,"mid":36,"prefix":36}
+F parts lh40 outlined
+   chromium: {"h":56,"mid":28,"prefix":27.5} -> {"h":56,"mid":28,"prefix":27.5}
+   firefox: {"h":56,"mid":28,"prefix":28} -> {"h":56,"mid":28,"prefix":28}
+   webkit: {"h":56,"mid":28,"prefix":28} -> {"h":56,"mid":28,"prefix":28}
+F parts none filled
+   chromium: {"h":56,"mid":36,"prefix":35.5} -> {"h":56,"mid":36,"prefix":35.5}
+   firefox: {"h":56,"mid":36,"prefix":36} -> {"h":56,"mid":36,"prefix":36}
+   webkit: {"h":56,"mid":36,"prefix":36} -> {"h":56,"mid":36,"prefix":36}
+F parts none outlined
+   chromium: {"h":56,"mid":28,"prefix":27.5} -> {"h":56,"mid":28,"prefix":27.5}
+   firefox: {"h":56,"mid":28,"prefix":28} -> {"h":56,"mid":28,"prefix":28}
+   webkit: {"h":56,"mid":28,"prefix":28} -> {"h":56,"mid":28,"prefix":28}
+F plain container96 filled
+   chromium: {"h":96,"mid":36} -> {"h":96,"mid":36}
+   firefox: {"h":96,"mid":36} -> {"h":96,"mid":36}
+   webkit: {"h":96,"mid":36} -> {"h":96,"mid":36}
+F plain container96 outlined
+   chromium: {"h":96,"mid":48} -> {"h":96,"mid":48}
+   firefox: {"h":96,"mid":48} -> {"h":96,"mid":48}
+   webkit: {"h":96,"mid":48} -> {"h":96,"mid":48}
+F plain lh40 filled
+   chromium: {"h":56,"mid":36} -> {"h":56,"mid":36}
+   firefox: {"h":56,"mid":36} -> {"h":56,"mid":36}
+   webkit: {"h":56,"mid":36} -> {"h":56,"mid":36}
+F plain lh40 outlined
+   chromium: {"h":56,"mid":28} -> {"h":56,"mid":28}
+   firefox: {"h":56,"mid":28} -> {"h":56,"mid":28}
+   webkit: {"h":56,"mid":28} -> {"h":56,"mid":28}
+F plain none filled
+   chromium: {"h":56,"mid":36} -> {"h":56,"mid":36}
+   firefox: {"h":56,"mid":36} -> {"h":56,"mid":36}
+   webkit: {"h":56,"mid":36} -> {"h":56,"mid":36}
+F plain none outlined
+   chromium: {"h":56,"mid":28} -> {"h":56,"mid":28}
+   firefox: {"h":56,"mid":28} -> {"h":56,"mid":28}
+   webkit: {"h":56,"mid":28} -> {"h":56,"mid":28}
+G docked focus on mx-list-link-item, press after the text, no trail
+   chromium: "12345" -> "123459"
+   firefox: "12345" -> "123459"
+   webkit: "12345" -> "123459"
+G docked long text, press after
+   chromium: -1 -> 53
+   firefox: -1 -> 53
+   webkit: -1 -> 53
+G docked press on the results
+   chromium: ["12345","host"] -> ["12345","host"]
+   firefox: ["12345","host"] -> ["12345","host"]
+   webkit: ["12345","host"] -> ["12345","host"]
+G undefined focus on mx-list-link-item, press after the text, no trail
+   chromium: "12345" -> "123459"
+   firefox: "12345" -> "123459"
+   webkit: "12345" -> "123459"
+G undefined long text, press after
+   chromium: -1 -> 133
+   firefox: -1 -> 133
+   webkit: -1 -> 133
+G undefined press on the results
+   chromium: ["12345","host"] -> ["12345","host"]
+   firefox: ["12345","host"] -> ["12345","host"]
+   webkit: ["12345","host"] -> ["12345","host"]
+I press on a disabled button in trail
+   chromium: ["12345",false] -> ["12345",false]
+   firefox: ["12345",false] -> ["12345",false]
+   webkit: ["12345",false] -> ["12345",false]
+O number page text selected, press beside: selection / value; press on the value: selection
+   chromium: ["12345","9",""] -> ["","123459",""]
+   firefox: ["","123459",""] -> ["","123459",""]
+   webkit: ["12345","9",""] -> ["","123459",""]
+O text page text selected, press beside: selection / value; press on the value: selection
+   chromium: ["12345","9",""] -> ["","912345",""]
+   firefox: ["","123459",""] -> ["","912345",""]
+   webkit: ["12345","9",""] -> ["","912345",""]
+R disabled focused
+   chromium: false -> false
+   firefox: false -> false
+   webkit: false -> false
+R fieldset focused
+   chromium: false -> false
+   firefox: false -> false
+   webkit: false -> false
+R readonly focused
+   chromium: true -> true
+   firefox: true -> true
+   webkit: true -> true
+Z zoom after/before
+   chromium: ["9","123458"] -> ["123459","812345"]
+   firefox: ["123459","123458"] -> ["123459","812345"]
+   webkit: ["9","8"] -> ["123459","812345"]

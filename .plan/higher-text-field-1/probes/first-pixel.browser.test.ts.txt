@@ -1,0 +1,8 @@
+import { afterAll, it } from 'vitest'; import { commands, server } from 'vitest/browser';
+import './trial-hook.ts'; import '../../src/icon/icon.ts'; import '../../src/text-field/multiline-text-field.ts'; import { nextPaint, settleAnimations } from '../browser.ts';
+const rows: string[] = []; afterAll(() => { throw new Error('\n## ' + server.browser + '\n' + rows.join('\n')); });
+it('r', async () => { for (const [name, value, lh, line, dy, want] of [['first pixel of an empty last line', 'aaaa\nbbbb\n', 16, 2, 0.5, '10 10'], ['hyphen and 60 letters', '-' + 'x'.repeat(60), 24, 1, 12, '1 32 or so']] as const) for (const noTrial of [true, false]) for (const width of [300, 101]) { (globalThis as any).noTrial = noTrial;
+ const f: any = document.createElement('mx-multiline-text-field'); f.style.cssText='margin:40px;inline-size:' + width + 'px;--md-text-field-input-line-height:' + lh + 'px'; f.innerHTML='<mx-icon slot="lead">sell</mx-icon><mx-icon slot="trail">close</mx-icon>'; document.body.replaceChildren(f); f.value=value; await nextPaint(); await settleAnimations(f);
+ const c=f.shadowRoot.querySelector('.input'), b=f.shadowRoot.querySelector('.notched-outline').getBoundingClientRect(); const out=[];
+ for (const side of ['L','R']) { c.setSelectionRange(0,0); const r=c.getBoundingClientRect(); await commands.pointerPress(side==='L'?b.left+3:b.right-3, r.top+line*lh+dy); await commands.pointerRelease(); out.push(c.selectionStart); }
+ rows.push(['case', name, 'field ' + width + 'px, text ' + c.clientWidth + 'px', noTrial?'built hook':'trial', out.join(' '), '(want ' + want + ')'].join(' | ')); } });

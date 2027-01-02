@@ -1,0 +1,66 @@
+// Where does a press on the padding of a text field put the caret, beside a native control with a padding of its own, and what do a drag and a second click from there do?
+// Two trials say what a repair in the style sheet reaches: the control's margins as its padding, alone and with the trial of #1357.
+// <scratch>/head.js is a bundle of the built entries text-field, multiline-text-field, search-view and icon at 55b8f56d5. Run: ENG=<engine> node <this file>.
+import { createRequire } from 'node:module';
+import { readFile } from 'node:fs/promises';
+const ROOT='<repository>',S='<scratch>';
+const MX=ROOT+'/packages/material-x';
+const pw=createRequire(MX+'/package.json')('playwright');
+const font=(await readFile(MX+'/tests/support/fonts/material-symbols-subset.ttf')).toString('base64');
+const rob=(await readFile(ROOT+'/node_modules/@fontsource/roboto/files/roboto-latin-400-normal.woff2')).toString('base64');
+const engine=process.env.ENG??'chromium';
+const V='1234567890',LB='<span slot="label">Name</span>',IC='<mx-icon slot="lead">archive</mx-icon>',PX='<span slot="prefix">$</span>',SX='<span slot="suffix">kg</span>';
+const f=(t,o,i)=>'<'+t+' '+o+' value="'+V+'" style="inline-size:260px">'+i+'</'+t+'>';
+const N='box-sizing:border-box;inline-size:260px;block-size:56px;border:0;font:16px/24px Roboto;background:#eee;resize:none;';
+const cases={
+ 'native input, its padding 24 16 8':'<input style="'+N+'padding:24px 16px 8px" value="'+V+'">',
+ 'native textarea, its padding 24 16 8':'<textarea style="'+N+'padding:24px 16px 8px">'+V+'</textarea>',
+ 'native input without padding in a <label> with it':'<label style="display:block;'+N+'padding:24px 16px 8px"><input style="all:unset;inline-size:100%;block-size:24px" value="'+V+'"></label>',
+ 'text-field filled label':f('mx-text-field','',LB),
+ 'text-field filled no label':f('mx-text-field','',''),
+ 'text-field outlined label':f('mx-text-field','outlined',LB),
+ 'text-field filled label, icon and affixes':f('mx-text-field','',LB+IC+PX+SX),
+ 'multiline-text-field filled label':f('mx-multiline-text-field','',LB),
+ 'text-field filled label, 100px high':'<mx-text-field value="'+V+'" style="inline-size:260px;block-size:100px">'+LB+'</mx-text-field>',
+ 'multiline-text-field outlined label':f('mx-multiline-text-field','outlined',LB),
+};
+const TRIALS={'as built':'','the margins as padding':'padding','the margins as padding, with the trial of #1357':'padding start'};
+const b=await pw[engine].launch();
+const page=async(css,touch)=>{
+ const ctx=await b.newContext({viewport:{width:600,height:900},reducedMotion:'reduce',hasTouch:touch});const p=await ctx.newPage();p.on('pageerror',e=>console.log('ERR',e.message));
+ await p.setContent('<!doctype html><meta name=viewport content="width=device-width"><style>@font-face{font-family:"Material Symbols Outlined";src:url(data:font/ttf;base64,'+font+')}@font-face{font-family:Roboto;src:url(data:font/woff2;base64,'+rob+')}:root{--md-ref-typeface-plain:Roboto;--md-ref-typeface-brand:Roboto}body{font-family:Roboto;margin:16px}.c{margin-block-end:16px}</style><body>'+Object.values(cases).map(c=>'<div class=c>'+c+'</div>').join(''));
+ await p.addScriptTag({type:'module',content:await readFile(S+'/head.js','utf8')});
+ await p.evaluate(async()=>{await document.fonts.load('24px "Material Symbols Outlined"');await document.fonts.load('16px Roboto')});await p.waitForTimeout(400);
+ if(css)await p.evaluate(css=>{for(const h of document.querySelectorAll('mx-text-field,mx-multiline-text-field')){const m=getComputedStyle(h.shadowRoot.querySelector('.input'));const s=new CSSStyleSheet();s.replaceSync('.input{margin-block:0 !important;padding-block:'+m.marginTop+' '+m.marginBottom+'}'+(css.includes('start')?'input.input{align-self:start}':''));h.shadowRoot.adoptedStyleSheets=[...h.shadowRoot.adoptedStyleSheets,s]}},css);
+ return {ctx,p};
+};
+const sel=(h)=>h.evaluate(e=>{const i=e.shadowRoot?e.shadowRoot.querySelector('.input'):e.matches('label')?e.firstElementChild:e;const a=e.getRootNode().activeElement;return (a===e||a===i?'':'NO FOCUS ')+(i.selectionStart===i.selectionEnd?String(i.selectionStart):i.selectionStart+'-'+i.selectionEnd)});
+const prep=async(p,h,had)=>{await p.evaluate(()=>document.activeElement?.blur?.());await p.waitForTimeout(30);
+ await h.evaluate((e,had)=>{const i=e.shadowRoot?e.shadowRoot.querySelector('.input'):e.matches('label')?e.firstElementChild:e;if(had){i.focus();i.setSelectionRange(2,2)}},had)};
+for(const [trial,css0] of Object.entries(TRIALS))for(const touch of [false,true]){
+ const css=css0;
+ if(touch&&trial!=='as built')continue;
+ const {ctx,p}=await page(css,touch);
+ console.log('\n## '+engine+', '+(touch?'a tap':'a mouse')+', '+trial+': the caret after a press; "a / b" is without the focus, then with the focus and the caret at 2');
+ for(const [i,name] of Object.keys(cases).entries()){if(css&&name.startsWith('native'))continue;
+  const h=p.locator('.c').nth(i).locator('> *').first();await h.scrollIntoViewIfNeeded();
+  const g=await h.evaluate(e=>{const i=e.shadowRoot?e.shadowRoot.querySelector('.input'):e.matches('label')?e.firstElementChild:e;const H=e.getBoundingClientRect(),I=i.getBoundingClientRect(),cs=getComputedStyle(i),pl=e.matches('input,textarea')||i.matches('textarea,input')?parseFloat(cs.paddingLeft):0,pt=parseFloat(cs.paddingTop);return {x:I.left+pl,line:I.top+pt+12-H.top,H:[H.left,H.top,H.right,H.bottom],affix:e.querySelector?.('[slot=prefix]')?.getBoundingClientRect().left??null,suffix:e.querySelector?.('[slot=suffix]')?.getBoundingClientRect().left??null,icon:e.querySelector?.('[slot=lead]')?.getBoundingClientRect().left??null}});
+  const pts={'on the value':[g.x+40,g.line],'above it, 3px from the top':[g.x+40,3],'below it, 3px from the foot':[g.x+40,g.H[3]-g.H[1]-3],'before it, in the padding':[g.H[0]+5,g.line],'after it, in the padding':[g.H[2]-5,g.line]};
+  if(g.affix!==null){pts['on the prefix']=[g.affix+4,g.line];pts['on the suffix']=[g.suffix+6,g.line];pts['on the icon']=[g.icon+12,28]}
+  const out=[],got={};
+  for(const had of [false,true])for(const [k,[x,y]] of Object.entries(pts)){await prep(p,h,had);await h.evaluate(e=>{e.N=0;if(!e.L){e.L=1;e.addEventListener('focusout',()=>{e.N++})}});const Y=(await h.boundingBox()).y+y;if(touch)await p.touchscreen.tap(x,Y);else await p.mouse.click(x,Y);await p.waitForTimeout(touch?150:30);(got[k]??=[]).push(await sel(h)+(await h.evaluate(e=>e.N)?' (the field lost the focus on the way)':''))}
+  for(const [k,r] of Object.entries(got))out.push(k+': '+r.join(' / '));
+  if(!touch){await prep(p,h,true);const Y=(await h.boundingBox()).y;await p.mouse.move(g.x+22,Y+g.H[3]-g.H[1]-3);await p.mouse.down();await p.mouse.move(g.x+50,Y+g.H[3]-g.H[1]-3,{steps:4});await p.mouse.move(g.x+66,Y+g.H[3]-g.H[1]-3,{steps:4});await p.mouse.up();out.push('a drag of 44px below it selects '+await sel(h));
+   await prep(p,h,true);await p.waitForTimeout(600);await p.mouse.dblclick(g.x+40,Y+g.H[3]-g.H[1]-3);out.push('a double click below it selects '+await sel(h))}
+  const box=await h.evaluate(e=>{const i=e.shadowRoot?.querySelector('.input');if(!i)return '';const q=i.getBoundingClientRect(),H=e.getBoundingClientRect();return ' | host '+H.height+', control '+(q.top-H.top)+' to '+(q.bottom-H.top)});
+  console.log(name+box+'\n    '+out.join('\n    '));
+ }
+ if(trial==='as built'&&!touch){
+  await p.evaluate(V=>{document.body.innerHTML='<mx-search-view aria-label="S"></mx-search-view>'},V);await p.waitForTimeout(100);
+  const h=p.locator('mx-search-view');await h.evaluate((e,V)=>{e.showModal();e.shadowRoot.querySelector('input').value=V},V);await p.waitForTimeout(700);
+  const g=await h.evaluate(e=>{const H=e.shadowRoot.querySelector('.header').getBoundingClientRect(),I=e.shadowRoot.querySelector('input').getBoundingClientRect();return {x:I.left,line:(I.top+I.bottom)/2,top:H.top,bottom:H.bottom,left:H.left}});
+  const out=[];for(const [k,x,y] of [['on the value',g.x+40,g.line],['above it, 3px from the top of the bar',g.x+40,g.top+3],['below it, 3px from its foot',g.x+40,g.bottom-3],['before it, in the padding',g.left+5,g.line]]){await h.evaluate(e=>{const i=e.shadowRoot.querySelector('input');i.focus();i.setSelectionRange(2,2)});await p.waitForTimeout(550);await p.mouse.click(x,y);out.push(k+' '+await h.evaluate(e=>{const i=e.shadowRoot.querySelector('input');return (e.shadowRoot.activeElement===i?'':'NO FOCUS ')+i.selectionStart}))}
+  console.log('search-view, open, with the focus and the caret at 2 | bar '+(g.bottom-g.top)+' high\n    '+out.join('\n    '));}
+ await ctx.close();
+}
+await b.close();

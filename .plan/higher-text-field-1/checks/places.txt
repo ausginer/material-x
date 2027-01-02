@@ -1,0 +1,505 @@
+The readings of probes/places.mts.txt at 4e7a991a6, whose package sources are those of main at 55b8f56d5.
+Two numbers are a selection. Where a tap beside the value says NO FOCUS, the browser took it for one on the button in the trail slot, which is close to it. In WebKit, Tab is Alt+Tab.
+The trial is the handler of probes/keys.mts.txt, which leaves out a press on a link or a button of the page.
+
+## chromium, a mouse, as built: the caret or the selection, without the focus / with the focus and the caret at 2, and the scroll of the control in brackets
+native textarea, 3 lines
+    before line 2: 5 [0] / 5 [0]
+    after line 2, in the padding: 9 [0] / 9 [0]
+    after line 3, in the padding: 14 [0] / 14 [0]
+native input, a long value
+    before the value: 0 [0] / 0 [0]
+    after the value, in the padding: 27 [0] / 27 [0]
+text-field filled | control 42 to 66
+    on the label: 0-5 [0] / 0 [0]
+    before the value: 0-5 [0] / 0 [0]
+    after the value, in the padding: 0-5 [0] / 0 [0]
+    focus(): 0-5 [0]
+    Tab: 0-5 [0]
+    a drag over the supporting text selects "12345", the field 0-5 [0]
+    a press on the link in support: the focus on a, click at a
+    a press on the button in trail: the focus on button, click at button
+text-field outlined | control 34 to 58
+    on the label: 0-5 [0] / 0 [0]
+    before the value: 0-5 [0] / 0 [0]
+    after the value, in the padding: 0-5 [0] / 0 [0]
+    focus(): 0-5 [0]
+    Tab: 0-5 [0]
+    a drag over the supporting text selects "12345", the field 0-5 [0]
+    a press on the link in support: the focus on a, click at a
+    a press on the button in trail: the focus on button, click at button
+text-field filled, empty | control 42 to 66
+    on the label: 0 [0] / 0 [0]
+    before the value: 0 [0] / 0 [0]
+    after the value, in the padding: 0 [0] / 0 [0]
+    focus(): 0 [0]
+    Tab: 0 [0]
+    a drag over the supporting text selects "", the field 0 [0]
+    a press on the link in support: the focus on a, click at a
+    a press on the button in trail: the focus on button, click at button
+text-field filled, a long value | control 42 to 66
+    on the label: 0-80 [0] / 0 [0]
+    before the value: 0-80 [0] / 0 [0]
+    after the value, in the padding: 0-80 [0] / 0 [0]
+    focus(): 0-80 [0]
+    Tab: 0-80 [0]
+    a drag over the supporting text selects "01234567890123456789012345678901234567890123456789012345678901234567890123456789", the field 0-80 [0]
+    a press on the link in support: the focus on a, click at a
+multiline-text-field filled, 3 lines | control 42 to 114
+    on the label: 0 [0] / 0 [0]
+    before line 2: 0 [0] / 0 [0]
+    after line 2, in the padding: 0 [0] / 0 [0]
+    after line 3, in the padding: 0 [0] / 0 [0]
+    focus(): 2 [0]
+    Tab: 2 [0]
+    a drag over the supporting text selects "", the field 2 [0]
+    a press on the link in support: the focus on a, click at a
+multiline-text-field outlined, 3 lines | control 34 to 106
+    on the label: 0 [0] / 0 [0]
+    before line 2: 0 [0] / 0 [0]
+    after line 2, in the padding: 0 [0] / 0 [0]
+    after line 3, in the padding: 0 [0] / 0 [0]
+    focus(): 2 [0]
+    Tab: 2 [0]
+    a drag over the supporting text selects "", the field 2 [0]
+    a press on the link in support: the focus on a, click at a
+
+## chromium, a tap, as built: the caret or the selection, without the focus / with the focus and the caret at 2, and the scroll of the control in brackets
+native textarea, 3 lines
+    before line 2: 5 [0] / 5 [0]
+    after line 2, in the padding: 9 [0] / 9 [0]
+    after line 3, in the padding: 14 [0] / 14 [0]
+native input, a long value
+    before the value: 0 [0] / 0 [0]
+    after the value, in the padding: 27 [0] / 27 [0]
+text-field filled | control 42 to 66
+    on the label: 0-5 [0] / 0 [0]
+    before the value: 0-5 [0] / 0 [0]
+    after the value, in the padding: NO FOCUS 0 [0] / NO FOCUS 2 [0]
+text-field outlined | control 34 to 58
+    on the label: 0-5 [0] / 0 [0]
+    before the value: 0-5 [0] / 0 [0]
+    after the value, in the padding: NO FOCUS 0 [0] / NO FOCUS 2 [0]
+text-field filled, empty | control 42 to 66
+    on the label: 0 [0] / 0 [0]
+    before the value: 0 [0] / 0 [0]
+    after the value, in the padding: NO FOCUS 0 [0] / NO FOCUS 0 [0]
+text-field filled, a long value | control 42 to 66
+    on the label: 0-80 [0] / 0 [0]
+    before the value: 0-80 [0] / 0 [0]
+    after the value, in the padding: 0-80 [0] / 0 [0]
+multiline-text-field filled, 3 lines | control 42 to 114
+    on the label: 4 [0] / 4 [0]
+    before line 2: 0 [0] / 0 [0]
+    after line 2, in the padding: 0 [0] / 0 [0]
+    after line 3, in the padding: 0 [0] / 0 [0]
+multiline-text-field outlined, 3 lines | control 34 to 106
+    on the label: 0 [0] / 0 [0]
+    before line 2: 0 [0] / 0 [0]
+    after line 2, in the padding: 0 [0] / 0 [0]
+    after line 3, in the padding: 0 [0] / 0 [0]
+
+## chromium, a mouse, a press handler: the caret or the selection, without the focus / with the focus and the caret at 2, and the scroll of the control in brackets
+text-field filled | control 42 to 66
+    on the label: 0 [0] / 0 [0]
+    before the value: 0 [0] / 0 [0]
+    after the value, in the padding: 5 [0] / 5 [0]
+    a drag over the supporting text selects "", the field 5 [0]
+    a press on the link in support: the focus on a, click at a
+    a press on the button in trail: the focus on button, click at button
+text-field outlined | control 34 to 58
+    on the label: 0 [0] / 0 [0]
+    before the value: 0 [0] / 0 [0]
+    after the value, in the padding: 5 [0] / 5 [0]
+    a drag over the supporting text selects "", the field 5 [0]
+    a press on the link in support: the focus on a, click at a
+    a press on the button in trail: the focus on button, click at button
+text-field filled, empty | control 42 to 66
+    on the label: 0 [0] / 0 [0]
+    before the value: 0 [0] / 0 [0]
+    after the value, in the padding: 0 [0] / 0 [0]
+    a drag over the supporting text selects "", the field 0 [0]
+    a press on the link in support: the focus on a, click at a
+    a press on the button in trail: the focus on button, click at button
+text-field filled, a long value | control 42 to 66
+    on the label: 0 [0] / 0 [0]
+    before the value: 0 [0] / 0 [0]
+    after the value, in the padding: 80 [0] / 80 [0]
+    a drag over the supporting text selects "", the field 80 [452]
+    a press on the link in support: the focus on a, click at a
+multiline-text-field filled, 3 lines | control 42 to 114
+    on the label: 0 [0] / 0 [0]
+    before line 2: 0 [0] / 0 [0]
+    after line 2, in the padding: 14 [0] / 14 [0]
+    after line 3, in the padding: 14 [0] / 14 [0]
+    a drag over the supporting text selects "", the field 14 [0]
+    a press on the link in support: the focus on a, click at a
+multiline-text-field outlined, 3 lines | control 34 to 106
+    on the label: 0 [0] / 0 [0]
+    before line 2: 0 [0] / 0 [0]
+    after line 2, in the padding: 14 [0] / 14 [0]
+    after line 3, in the padding: 14 [0] / 14 [0]
+    a drag over the supporting text selects "", the field 14 [0]
+    a press on the link in support: the focus on a, click at a
+
+## chromium, a tap, a press handler: the caret or the selection, without the focus / with the focus and the caret at 2, and the scroll of the control in brackets
+text-field filled | control 42 to 66
+    on the label: 0 [0] / 0 [0]
+    before the value: 0 [0] / 0 [0]
+    after the value, in the padding: NO FOCUS 0 [0] / NO FOCUS 2 [0]
+text-field outlined | control 34 to 58
+    on the label: 0 [0] / 0 [0]
+    before the value: 0 [0] / 0 [0]
+    after the value, in the padding: NO FOCUS 0 [0] / NO FOCUS 2 [0]
+text-field filled, empty | control 42 to 66
+    on the label: 0 [0] / 0 [0]
+    before the value: 0 [0] / 0 [0]
+    after the value, in the padding: NO FOCUS 0 [0] / NO FOCUS 0 [0]
+text-field filled, a long value | control 42 to 66
+    on the label: 0 [0] / 0 [0]
+    before the value: 0 [0] / 0 [0]
+    after the value, in the padding: 80 [0] / 80 [0]
+multiline-text-field filled, 3 lines | control 42 to 114
+    on the label: 4 [0] / 4 [0]
+    before line 2: 0 [0] / 0 [0]
+    after line 2, in the padding: 14 [0] / 14 [0]
+    after line 3, in the padding: 14 [0] / 14 [0]
+multiline-text-field outlined, 3 lines | control 34 to 106
+    on the label: 0 [0] / 0 [0]
+    before line 2: 0 [0] / 0 [0]
+    after line 2, in the padding: 14 [0] / 14 [0]
+    after line 3, in the padding: 14 [0] / 14 [0]
+## firefox, a mouse, as built: the caret or the selection, without the focus / with the focus and the caret at 2, and the scroll of the control in brackets
+native textarea, 3 lines
+    before line 2: 5 [0] / 5 [0]
+    after line 2, in the padding: 9 [0] / 9 [0]
+    after line 3, in the padding: 14 [0] / 14 [0]
+native input, a long value
+    before the value: 0 [0] / 0 [0]
+    after the value, in the padding: 25 [0] / 25 [0]
+text-field filled | control 45 to 69
+    on the label: 0 [0] / 2 [0]
+    before the value: 0 [0] / 2 [0]
+    after the value, in the padding: 0 [0] / 2 [0]
+    focus(): 2 [0]
+    Tab: 0-5 [0]
+    a drag over the supporting text selects "12345", the field 0-5 [0]
+    a press on the link in support: the focus on a, click at a
+    a press on the button in trail: the focus on button, click at button
+text-field outlined | control 37 to 61
+    on the label: 0 [0] / 2 [0]
+    before the value: 0 [0] / 2 [0]
+    after the value, in the padding: 0 [0] / 2 [0]
+    focus(): 2 [0]
+    Tab: 0-5 [0]
+    a drag over the supporting text selects "12345", the field 0-5 [0]
+    a press on the link in support: the focus on a, click at a
+    a press on the button in trail: the focus on button, click at button
+text-field filled, empty | control 45 to 69
+    on the label: 0 [0] / 0 [0]
+    before the value: 0 [0] / 0 [0]
+    after the value, in the padding: 0 [0] / 0 [0]
+    focus(): 0 [0]
+    Tab: 0 [0]
+    a drag over the supporting text selects "", the field 0 [0]
+    a press on the link in support: the focus on a, click at a
+    a press on the button in trail: the focus on button, click at button
+text-field filled, a long value | control 45 to 69
+    on the label: 0 [0] / 2 [0]
+    before the value: 0 [0] / 2 [0]
+    after the value, in the padding: 0 [0] / 2 [0]
+    focus(): 2 [0]
+    Tab: 0-80 [580]
+    a drag over the supporting text selects "01234567890123456789012345678901234567890123456789012345678901234567890123456789", the field 0-80 [580]
+    a press on the link in support: the focus on a, click at a
+multiline-text-field filled, 3 lines | control 45 to 117
+    on the label: 0 [0] / 2 [0]
+    before line 2: 0 [0] / 2 [0]
+    after line 2, in the padding: 0 [0] / 2 [0]
+    after line 3, in the padding: 0 [0] / 2 [0]
+    focus(): 2 [0]
+    Tab: 2 [0]
+    a drag over the supporting text selects "", the field 2 [0]
+    a press on the link in support: the focus on a, click at a
+multiline-text-field outlined, 3 lines | control 37 to 109
+    on the label: 0 [0] / 2 [0]
+    before line 2: 0 [0] / 2 [0]
+    after line 2, in the padding: 0 [0] / 2 [0]
+    after line 3, in the padding: 0 [0] / 2 [0]
+    focus(): 2 [0]
+    Tab: 2 [0]
+    a drag over the supporting text selects "", the field 2 [0]
+    a press on the link in support: the focus on a, click at a
+
+## firefox, a tap, as built: the caret or the selection, without the focus / with the focus and the caret at 2, and the scroll of the control in brackets
+native textarea, 3 lines
+    before line 2: 5 [0] / 5 [0]
+    after line 2, in the padding: 9 [0] / 9 [0]
+    after line 3, in the padding: 14 [0] / 14 [0]
+native input, a long value
+    before the value: 0 [0] / 0 [0]
+    after the value, in the padding: 25 [0] / 25 [0]
+text-field filled | control 45 to 69
+    on the label: 0 [0] / 2 [0]
+    before the value: 0 [0] / 2 [0]
+    after the value, in the padding: 0 [0] / 2 [0]
+text-field outlined | control 37 to 61
+    on the label: 0 [0] / 2 [0]
+    before the value: 0 [0] / 2 [0]
+    after the value, in the padding: 0 [0] / 2 [0]
+text-field filled, empty | control 45 to 69
+    on the label: 0 [0] / 0 [0]
+    before the value: 0 [0] / 0 [0]
+    after the value, in the padding: 0 [0] / 0 [0]
+text-field filled, a long value | control 45 to 69
+    on the label: 0 [0] / 2 [0]
+    before the value: 0 [0] / 2 [0]
+    after the value, in the padding: 0 [0] / 2 [0]
+multiline-text-field filled, 3 lines | control 45 to 117
+    on the label: 0 [0] / 2 [0]
+    before line 2: 0 [0] / 2 [0]
+    after line 2, in the padding: 0 [0] / 2 [0]
+    after line 3, in the padding: 0 [0] / 2 [0]
+multiline-text-field outlined, 3 lines | control 37 to 109
+    on the label: 0 [0] / 2 [0]
+    before line 2: 0 [0] / 2 [0]
+    after line 2, in the padding: 0 [0] / 2 [0]
+    after line 3, in the padding: 0 [0] / 2 [0]
+
+## firefox, a mouse, a press handler: the caret or the selection, without the focus / with the focus and the caret at 2, and the scroll of the control in brackets
+text-field filled | control 45 to 69
+    on the label: 0 [0] / 0 [0]
+    before the value: 0 [0] / 0 [0]
+    after the value, in the padding: 5 [0] / 5 [0]
+    a drag over the supporting text selects "", the field 5 [0]
+    a press on the link in support: the focus on a, click at a
+    a press on the button in trail: the focus on button, click at button
+text-field outlined | control 37 to 61
+    on the label: 0 [0] / 0 [0]
+    before the value: 0 [0] / 0 [0]
+    after the value, in the padding: 5 [0] / 5 [0]
+    a drag over the supporting text selects "", the field 5 [0]
+    a press on the link in support: the focus on a, click at a
+    a press on the button in trail: the focus on button, click at button
+text-field filled, empty | control 45 to 69
+    on the label: 0 [0] / 0 [0]
+    before the value: 0 [0] / 0 [0]
+    after the value, in the padding: 0 [0] / 0 [0]
+    a drag over the supporting text selects "", the field 0 [0]
+    a press on the link in support: the focus on a, click at a
+    a press on the button in trail: the focus on button, click at button
+text-field filled, a long value | control 45 to 69
+    on the label: 0 [0] / 0 [0]
+    before the value: 0 [0] / 0 [0]
+    after the value, in the padding: 80 [580] / 80 [580]
+    a drag over the supporting text selects "", the field 80 [580]
+    a press on the link in support: the focus on a, click at a
+multiline-text-field filled, 3 lines | control 45 to 117
+    on the label: 0 [0] / 0 [0]
+    before line 2: 0 [0] / 0 [0]
+    after line 2, in the padding: 14 [0] / 14 [0]
+    after line 3, in the padding: 14 [0] / 14 [0]
+    a drag over the supporting text selects "", the field 14 [0]
+    a press on the link in support: the focus on a, click at a
+multiline-text-field outlined, 3 lines | control 37 to 109
+    on the label: 0 [0] / 0 [0]
+    before line 2: 0 [0] / 0 [0]
+    after line 2, in the padding: 14 [0] / 14 [0]
+    after line 3, in the padding: 14 [0] / 14 [0]
+    a drag over the supporting text selects "", the field 14 [0]
+    a press on the link in support: the focus on a, click at a
+
+## firefox, a tap, a press handler: the caret or the selection, without the focus / with the focus and the caret at 2, and the scroll of the control in brackets
+text-field filled | control 45 to 69
+    on the label: 0 [0] / 0 [0]
+    before the value: 0 [0] / 0 [0]
+    after the value, in the padding: 5 [0] / 5 [0]
+text-field outlined | control 37 to 61
+    on the label: 0 [0] / 0 [0]
+    before the value: 0 [0] / 0 [0]
+    after the value, in the padding: 5 [0] / 5 [0]
+text-field filled, empty | control 45 to 69
+    on the label: 0 [0] / 0 [0]
+    before the value: 0 [0] / 0 [0]
+    after the value, in the padding: 0 [0] / 0 [0]
+text-field filled, a long value | control 45 to 69
+    on the label: 0 [0] / 0 [0]
+    before the value: 0 [0] / 0 [0]
+    after the value, in the padding: 80 [580] / 80 [580]
+multiline-text-field filled, 3 lines | control 45 to 117
+    on the label: 0 [0] / 0 [0]
+    before line 2: 0 [0] / 0 [0]
+    after line 2, in the padding: 14 [0] / 14 [0]
+    after line 3, in the padding: 14 [0] / 14 [0]
+multiline-text-field outlined, 3 lines | control 37 to 109
+    on the label: 0 [0] / 0 [0]
+    before line 2: 0 [0] / 0 [0]
+    after line 2, in the padding: 14 [0] / 14 [0]
+    after line 3, in the padding: 14 [0] / 14 [0]
+## webkit, a mouse, as built: the caret or the selection, without the focus / with the focus and the caret at 2, and the scroll of the control in brackets
+native textarea, 3 lines
+    before line 2: 5 [0] / 5 [0]
+    after line 2, in the padding: 9 [0] / 9 [0]
+    after line 3, in the padding: 14 [0] / 14 [0]
+native input, a long value
+    before the value: 0 [0] / 0 [0]
+    after the value, in the padding: 25 [0] / 25 [0]
+text-field filled | control 45 to 75
+    on the label: 0-5 [0] / 0-5 [0]
+    before the value: 0-5 [0] / 0-5 [0]
+    after the value, in the padding: 0-5 [0] / 0-5 [0]
+    focus(): 2 [0]
+    Tab: 0-5 [0]
+    a drag over the supporting text selects "", the field 5 [0]
+    a press on the link in support: the focus on a, click at a
+    a press on the button in trail: the focus on button, click at button
+text-field outlined | control 37 to 67
+    on the label: 0-5 [0] / 0-5 [0]
+    before the value: 0-5 [0] / 0-5 [0]
+    after the value, in the padding: 0-5 [0] / 0-5 [0]
+    focus(): 2 [0]
+    Tab: 0-5 [0]
+    a drag over the supporting text selects "", the field 5 [0]
+    a press on the link in support: the focus on a, click at a
+    a press on the button in trail: the focus on button, click at button
+text-field filled, empty | control 45 to 75
+    on the label: 0 [0] / 0 [0]
+    before the value: 0 [0] / 0 [0]
+    after the value, in the padding: 0 [0] / 0 [0]
+    focus(): 0 [0]
+    Tab: 0 [0]
+    a drag over the supporting text selects "", the field 0 [0]
+    a press on the link in support: the focus on a, click at a
+    a press on the button in trail: the focus on button, click at button
+text-field filled, a long value | control 45 to 69
+    on the label: 0-80 [579] / 0-80 [579]
+    before the value: 0-80 [579] / 0-80 [579]
+    after the value, in the padding: 0-80 [579] / 0-80 [579]
+    focus(): 2 [0]
+    Tab: 0-80 [0]
+    a drag over the supporting text selects "", the field 80 [0]
+    a press on the link in support: the focus on a, click at a
+multiline-text-field filled, 3 lines | control 45 to 117
+    on the label: 0 [0] / 0 [0]
+    before line 2: 0 [0] / 0 [0]
+    after line 2, in the padding: 0 [0] / 0 [0]
+    after line 3, in the padding: 0 [0] / 0 [0]
+    focus(): 2 [0]
+    Tab: 0 [0]
+    a drag over the supporting text selects "", the field 14 [0]
+    a press on the link in support: the focus on a, click at a
+multiline-text-field outlined, 3 lines | control 37 to 109
+    on the label: 0 [0] / 0 [0]
+    before line 2: 0 [0] / 0 [0]
+    after line 2, in the padding: 0 [0] / 0 [0]
+    after line 3, in the padding: 0 [0] / 0 [0]
+    focus(): 2 [0]
+    Tab: 0 [0]
+    a drag over the supporting text selects "", the field 14 [0]
+    a press on the link in support: the focus on a, click at a
+
+## webkit, a tap, as built: the caret or the selection, without the focus / with the focus and the caret at 2, and the scroll of the control in brackets
+native textarea, 3 lines
+    before line 2: 5 [0] / 5 [0]
+    after line 2, in the padding: 9 [0] / 9 [0]
+    after line 3, in the padding: 14 [0] / 14 [0]
+native input, a long value
+    before the value: 0 [0] / 0 [0]
+    after the value, in the padding: 80 [0] / 80 [0]
+text-field filled | control 45 to 75
+    on the label: 0-5 [0] / 0-5 [0]
+    before the value: 0-5 [0] / 0-5 [0]
+    after the value, in the padding: NO FOCUS 0 [0] / NO FOCUS 2 [0]
+text-field outlined | control 37 to 67
+    on the label: 0-5 [0] / 0-5 [0]
+    before the value: 0-5 [0] / 0-5 [0]
+    after the value, in the padding: NO FOCUS 0 [0] / NO FOCUS 2 [0]
+text-field filled, empty | control 45 to 75
+    on the label: 0 [0] / 0 [0]
+    before the value: 0 [0] / 0 [0]
+    after the value, in the padding: NO FOCUS 0 [0] / NO FOCUS 0 [0]
+text-field filled, a long value | control 45 to 69
+    on the label: 0-80 [579] / 0-80 [579]
+    before the value: 0-80 [579] / 0-80 [579]
+    after the value, in the padding: 0-80 [579] / 0-80 [579]
+multiline-text-field filled, 3 lines | control 45 to 117
+    on the label: 0 [0] / 0 [0]
+    before line 2: 0 [0] / 0 [0]
+    after line 2, in the padding: 0 [0] / 0 [0]
+    after line 3, in the padding: 0 [0] / 0 [0]
+multiline-text-field outlined, 3 lines | control 37 to 109
+    on the label: 0 [0] / 0 [0]
+    before line 2: 0 [0] / 0 [0]
+    after line 2, in the padding: 0 [0] / 0 [0]
+    after line 3, in the padding: 0 [0] / 0 [0]
+
+## webkit, a mouse, a press handler: the caret or the selection, without the focus / with the focus and the caret at 2, and the scroll of the control in brackets
+text-field filled | control 45 to 75
+    on the label: 0 [0] / 0 [0]
+    before the value: 0 [0] / 0 [0]
+    after the value, in the padding: 5 [0] / 5 [0]
+    a drag over the supporting text selects "", the field 5 [0]
+    a press on the link in support: the focus on a, click at a
+    a press on the button in trail: the focus on button, click at button
+text-field outlined | control 37 to 67
+    on the label: 0 [0] / 0 [0]
+    before the value: 0 [0] / 0 [0]
+    after the value, in the padding: 5 [0] / 5 [0]
+    a drag over the supporting text selects "", the field 5 [0]
+    a press on the link in support: the focus on a, click at a
+    a press on the button in trail: the focus on button, click at button
+text-field filled, empty | control 45 to 75
+    on the label: 0 [0] / 0 [0]
+    before the value: 0 [0] / 0 [0]
+    after the value, in the padding: 0 [0] / 0 [0]
+    a drag over the supporting text selects "", the field 0 [0]
+    a press on the link in support: the focus on a, click at a
+    a press on the button in trail: the focus on button, click at button
+text-field filled, a long value | control 45 to 69
+    on the label: 0 [0] / 0 [0]
+    before the value: 0 [0] / 0 [0]
+    after the value, in the padding: 80 [0] / 80 [0]
+    a drag over the supporting text selects "", the field 80 [579]
+    a press on the link in support: the focus on a, click at a
+multiline-text-field filled, 3 lines | control 45 to 117
+    on the label: 0 [0] / 0 [0]
+    before line 2: 0 [0] / 0 [0]
+    after line 2, in the padding: 14 [0] / 14 [0]
+    after line 3, in the padding: 14 [0] / 14 [0]
+    a drag over the supporting text selects "", the field 14 [0]
+    a press on the link in support: the focus on a, click at a
+multiline-text-field outlined, 3 lines | control 37 to 109
+    on the label: 0 [0] / 0 [0]
+    before line 2: 0 [0] / 0 [0]
+    after line 2, in the padding: 14 [0] / 14 [0]
+    after line 3, in the padding: 14 [0] / 14 [0]
+    a drag over the supporting text selects "", the field 14 [0]
+    a press on the link in support: the focus on a, click at a
+
+## webkit, a tap, a press handler: the caret or the selection, without the focus / with the focus and the caret at 2, and the scroll of the control in brackets
+text-field filled | control 45 to 75
+    on the label: 0 [0] / 0 [0]
+    before the value: 0 [0] / 0 [0]
+    after the value, in the padding: NO FOCUS 0 [0] / NO FOCUS 2 [0]
+text-field outlined | control 37 to 67
+    on the label: 0 [0] / 0 [0]
+    before the value: 0 [0] / 0 [0]
+    after the value, in the padding: NO FOCUS 0 [0] / NO FOCUS 2 [0]
+text-field filled, empty | control 45 to 75
+    on the label: 0 [0] / 0 [0]
+    before the value: 0 [0] / 0 [0]
+    after the value, in the padding: NO FOCUS 0 [0] / NO FOCUS 0 [0]
+text-field filled, a long value | control 45 to 69
+    on the label: 0 [0] / 0 [0]
+    before the value: 0 [0] / 0 [0]
+    after the value, in the padding: 80 [0] / 80 [0]
+multiline-text-field filled, 3 lines | control 45 to 117
+    on the label: 0 [0] / 0 [0]
+    before line 2: 0 [0] / 0 [0]
+    after line 2, in the padding: 14 [0] / 14 [0]
+    after line 3, in the padding: 14 [0] / 14 [0]
+multiline-text-field outlined, 3 lines | control 37 to 109
+    on the label: 0 [0] / 0 [0]
+    before line 2: 0 [0] / 0 [0]
+    after line 2, in the padding: 14 [0] / 14 [0]
+    after line 3, in the padding: 14 [0] / 14 [0]

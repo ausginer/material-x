@@ -8,6 +8,13 @@
   caret-color: var(--_caret-color);
 }
 
+/* The browser draws a one-line text in the middle of its box. So the box stays
+ * at its line in a field that the page, or content of its own such as a button,
+ * makes higher. */
+input.input {
+  align-self: start;
+}
+
 /* `all: unset` drops the textarea's UA `white-space: pre-wrap`, and WebKit
  * then collapses the line breaks of a value set from script. It also drops
  * `overflow-wrap: break-word`, without which a line with no break opportunity

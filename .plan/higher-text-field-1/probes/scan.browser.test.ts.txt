@@ -1,0 +1,46 @@
+import { afterAll, afterEach, describe, it } from 'vitest';
+import { server } from 'vitest/browser';
+import '../../src/icon/icon.ts';
+import '../../src/text-field/multiline-text-field.ts';
+import '../../src/text-field/text-field.ts';
+import { nextPaint, settleAnimations } from '../browser.ts';
+import { enlargeText, restoreText } from '../enlarged-text.fixtures.ts';
+const rows: string[] = [];
+afterAll(() => { throw new Error('\n## ' + rows.join('\n')); });
+afterEach(async () => { if (server.browser === 'chromium') await restoreText(); });
+const long = Array.from({ length: 12 }, (_, i) => 'l' + i).join('\n');
+const V: Record<string, string> = { one: '12345', empty: '', 'last empty': 'aaaa\nbbbb\n', 'a+nl': 'a\n', nl: '\n', nls: '\n\n\n', 'first empty': '\nbbbb', 'two empty first': '\n\nbbbb\n\n', long, 'long nl': long + '\n', rtl: 'אבג\nדהו\n' };
+const S: Record<string, [string, number]> = { own: ['', 0], high: ['block-size:260px', 0], 'scroll 0': ['block-size:110px', 0], 'scroll 60': ['block-size:110px', 60], 'scroll 70': ['block-size:110px', 70], 'scroll end': ['block-size:110px', 9999], lh30: ['--md-text-field-input-line-height:30px', 0], lh40: ['--md-text-field-input-line-height:40px', 0], 'lh40 high': ['--md-text-field-input-line-height:40px;block-size:260px', 0], 'lh40 scrolled': ['--md-text-field-input-line-height:40px;block-size:130px', 50], lh20: ['--md-text-field-input-line-height:20px;', 0], ch: ['--md-text-field-container-height:80px', 0], zoom: ['zoom:1.5;block-size:150px', 0], 'zoom scrolled': ['zoom:1.5;block-size:110px', 30], scale: ['transform:scale(1.25);transform-origin:0 0;block-size:150px', 0] };
+describe('scan', () => {
+  const pcs = server.browser === 'chromium' ? [100, 150, 200] : [100];
+  for (const pc of pcs) for (const outlined of [false, true]) for (const [sn, [style, scroll]] of Object.entries(S)) it([pc, outlined, sn].join(), async () => {
+    if (pc !== 100) await enlargeText(pc);
+    for (const tag of ['mx-multiline-text-field', 'mx-text-field']) for (const [vn, value] of Object.entries(V)) {
+      if (tag === 'mx-text-field' && value.includes('\n')) continue;
+      const f: any = document.createElement(tag); f.toggleAttribute('outlined', outlined); f.dir = vn === 'rtl' ? 'rtl' : 'ltr';
+      f.style.cssText = 'inline-size:300px;margin:10px;' + style; f.innerHTML = '<span slot="label">Name</span><mx-icon slot="lead">sell</mx-icon><mx-icon slot="trail">close</mx-icon>';
+      document.body.replaceChildren(f); f.value = value; await nextPaint(); await settleAnimations(f);
+      const c = f.shadowRoot.querySelector('.input'); const box = f.shadowRoot.querySelector('.notched-outline'); const multi = tag !== 'mx-text-field';
+      c.scrollTop = scroll; const st = c.scrollTop;
+      const r = c.getBoundingClientRect(), b = box.getBoundingClientRect(); const k = r.height / c.offsetHeight;
+      const lh = multi ? parseFloat(getComputedStyle(c).lineHeight) * k : r.height;
+      const lines = value.split('\n'); const bad: Record<string, string> = {};
+      const fire = (x: number, y: number, target: Element, want: number, label: string) => {
+        c.setSelectionRange(0, 0); c.scrollTop = st; if (c.scrollTop !== st) bad.scroll = String(c.scrollTop);
+        c.setSelectionRange(value.length > 2 ? 2 : 0, value.length > 2 ? 2 : 0); c.scrollTop = st;
+        target.dispatchEvent(new MouseEvent('mousedown', { bubbles: true, composed: true, cancelable: true, clientX: x, clientY: y, button: 0 }));
+        if (c.selectionStart !== want || c.selectionEnd !== want) bad[label] = (bad[label] ?? '') + ' ' + Math.round((y - r.top) * 10) / 10 + ':' + c.selectionStart + '/' + want;
+      };
+      const want = (y: number, side: 'start' | 'end', beside: boolean) => {
+        if (!beside && y < r.top) return 0; if (!beside && y >= r.bottom) return value.length;
+        const at = Math.min(Math.max(y, r.top + 1), r.bottom - 1); const i = Math.floor((at - r.top + st * k) / lh); if (i >= lines.length) return value.length;
+        const s = lines.slice(0, i).reduce((n, l) => n + l.length + 1, 0); return side === 'start' ? s : s + lines[i].length;
+      };
+      const rtl = f.dir === 'rtl';
+      for (let y = Math.ceil(b.top) + 0.5; y < b.bottom; y += 1) { fire(b.left + 3, y, box, want(y, rtl ? 'end' : 'start', false), 'L'); fire(b.right - 3, y, box, want(y, rtl ? 'start' : 'end', false), 'R'); }
+      for (const [slot, side] of [['lead', 'start'], ['trail', 'end']] as const) { const e = f.querySelector('[slot=' + slot + ']'); const q = e.getBoundingClientRect(); for (let y = Math.ceil(q.top) + 0.5; y < q.bottom; y += 1) fire((q.left + q.right) / 2, y, e, want(y, side, true), slot); }
+      if (Object.keys(bad).length) rows.push([server.browser, pc, outlined ? 'outlined' : 'filled', tag, sn, vn, 'lh ' + lh, 'h ' + r.height, JSON.stringify(bad).slice(0, 330)].join(' | '));
+    }
+    rows.push('done ' + [pc, outlined, sn].join());
+  }, 120000);
+});

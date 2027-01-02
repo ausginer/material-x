@@ -1,0 +1,20 @@
+
+import { afterAll, it } from 'vitest';
+import { server, commands } from 'vitest/browser';
+import '../../src/text-field/multiline-text-field.ts';
+import { nextPaint, settleAnimations } from '../browser.ts';
+const rows: string[] = [];
+afterAll(() => { throw new Error('\n## ' + server.browser + '\n' + rows.join('\n')); });
+const mk = async (v: string, dir: string, css: string, wrap = '', styled = false) => { const f:any=document.createElement('mx-multiline-text-field'); f.dir=dir; f.style.cssText='margin:10px;inline-size:300px;'+css; if (styled) { const e=document.createElement('style');e.textContent='.input::-webkit-scrollbar{inline-size:15px;background:#ccc}';f.shadowRoot.append(e);} const w=document.createElement('div'); w.style.cssText=wrap; w.append(f); document.body.replaceChildren(w); f.value=v; await nextPaint(); await settleAnimations(f); return [f, f.shadowRoot.querySelector('.input')]; };
+const ask = (f: any, c: any, x: number, y: number) => { const p:any=(document as any).caretPositionFromPoint(x,y,{shadowRoots:[f.shadowRoot]}); return p?.offsetNode===c?p.offset:p?.offsetNode?.nodeName; };
+it('bars', async () => {
+  for (const dir of ['ltr','rtl']) for (const styled of [false,true]) for (const wrap of ['', 'zoom:1.3', 'padding-left:.4px']) { const [f,c]=await mk('line\n'.repeat(14),dir,'block-size:120px',wrap,styled); const r=c.getBoundingClientRect(); const k=r.height/c.offsetHeight; const out=[]; for (const x of [0,.1,.5,1,14,15,16,17,19.4,20.5]) for (const s of ['L','R']) out.push(s+x+':'+ask(f,c,s==='L'?r.left+x:r.right-x,r.top+36*k)); rows.push([dir,styled?'styled':'own',wrap,'clientLeft',c.clientLeft,'clientWidth',c.clientWidth,'offsetWidth',c.offsetWidth,'left',r.left,'width',r.width,out.join(' ')].join(' ')); }
+});
+it('insets', async () => {
+  for (const [n,v] of [['tab','ab\n\tcd'],['tab wide','ab\n\t\tcd'],['W','ab\nWcd'],['i','ab\niil'],['full','ab\n'+'i'.repeat(200)]]) for (const dir of ['ltr','rtl']) for (const wrap of ['','zoom:1.3','padding-left:.4px;padding-right:.3px','transform:scale(.6);transform-origin:0 0']) { const [f,c]=await mk(v,dir,'',wrap); const r=c.getBoundingClientRect(); const k=r.height/c.offsetHeight; const out=[]; for (const x of [-.1,0,.05,.1,.25,.5,1]) for (const s of ['L','R']) out.push(s+x+':'+ask(f,c,s==='L'?r.left+x:r.right-x,r.top+36*k)); rows.push([n,dir,wrap,out.join(' ')].join(' | ')); }
+});
+it('stretch at pointerdown', async () => {
+  const host=document.createElement('div'); host.style.cssText='position:relative;width:300px;height:100px;background:#eee;margin:10px'; const t=document.createElement('textarea'); t.style.cssText='all:unset;white-space:pre-wrap;position:absolute;left:50px;top:30px;width:200px;height:40px;line-height:20px'; t.value='aaaa\nbbbb'; host.append(t); document.body.replaceChildren(host); let target=''; 
+  addEventListener('pointerdown',()=>{ t.style.cssText+='box-sizing:border-box;padding:30px 50px;left:0;top:0;width:300px;height:100px'; },{capture:true,once:true}); addEventListener('mousedown',(e)=>{ target=(e.target as Element).tagName; },{capture:true,once:true});
+  const r=host.getBoundingClientRect(); await commands.pointerPress(r.left+5,r.top+60); await commands.pointerRelease(); rows.push('stretch: mousedown target '+target+' focus '+document.activeElement?.tagName+' caret '+t.selectionStart+' (native 5)');
+});

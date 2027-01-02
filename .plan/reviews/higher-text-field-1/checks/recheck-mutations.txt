@@ -1,0 +1,364 @@
+The rows that fail with each mutation, at dfb7b9486, in tests/text-field/field-press, tests/text-field/field-higher and tests/search/search-view-press.
+
+## align, chromium: Tests  10 failed | 234 passed (244)
+
+tests/text-field/field-higher.browser.test.ts:87 > filled mx-text-field higher than it is by itself (#1357) > should have its parts in their places at a height of 100px
+tests/text-field/field-higher.browser.test.ts:87 > outlined mx-text-field higher than it is by itself (#1357) > should have its parts in their places at a height of 100px
+tests/text-field/field-higher.browser.test.ts:93 > filled mx-text-field higher than it is by itself (#1357) > should have its parts in their places where its row stretches it
+tests/text-field/field-higher.browser.test.ts:93 > outlined mx-text-field higher than it is by itself (#1357) > should have its parts in their places where its row stretches it
+tests/text-field/field-higher.browser.test.ts:99 > filled mx-text-field higher than it is by itself (#1357) > should have its parts in their places beside a box 72px high in trail
+tests/text-field/field-higher.browser.test.ts:99 > outlined mx-text-field higher than it is by itself (#1357) > should have its parts in their places beside a box 72px high in trail
+tests/text-field/field-higher.browser.test.ts:112 > filled mx-text-field higher than it is by itself (#1357) > should have its value in its place beside a prefix with a line of 40px
+tests/text-field/field-higher.browser.test.ts:131 > filled mx-text-field higher than it is by itself (#1357) > with enlarged text > should have its parts in their places at 200% where its row stretches it
+tests/text-field/field-higher.browser.test.ts:131 > outlined mx-text-field higher than it is by itself (#1357) > with enlarged text > should have its parts in their places at 200% where its row stretches it
+tests/text-field/field-higher.browser.test.ts:112 > outlined mx-text-field higher than it is by itself (#1357) > should have its value in its place beside a prefix with a line of 40px
+
+## align, firefox: Tests  8 failed | 198 passed | 38 skipped (244)
+
+tests/text-field/field-higher.browser.test.ts:87 > filled mx-text-field higher than it is by itself (#1357) > should have its parts in their places at a height of 100px
+tests/text-field/field-higher.browser.test.ts:87 > outlined mx-text-field higher than it is by itself (#1357) > should have its parts in their places at a height of 100px
+tests/text-field/field-higher.browser.test.ts:93 > filled mx-text-field higher than it is by itself (#1357) > should have its parts in their places where its row stretches it
+tests/text-field/field-higher.browser.test.ts:93 > outlined mx-text-field higher than it is by itself (#1357) > should have its parts in their places where its row stretches it
+tests/text-field/field-higher.browser.test.ts:99 > filled mx-text-field higher than it is by itself (#1357) > should have its parts in their places beside a box 72px high in trail
+tests/text-field/field-higher.browser.test.ts:99 > outlined mx-text-field higher than it is by itself (#1357) > should have its parts in their places beside a box 72px high in trail
+tests/text-field/field-higher.browser.test.ts:112 > filled mx-text-field higher than it is by itself (#1357) > should have its value in its place beside a prefix with a line of 40px
+tests/text-field/field-higher.browser.test.ts:112 > outlined mx-text-field higher than it is by itself (#1357) > should have its value in its place beside a prefix with a line of 40px
+
+## align, webkit: Tests  8 failed | 200 passed | 36 skipped (244)
+
+tests/text-field/field-higher.browser.test.ts:87 > filled mx-text-field higher than it is by itself (#1357) > should have its parts in their places at a height of 100px
+tests/text-field/field-higher.browser.test.ts:93 > filled mx-text-field higher than it is by itself (#1357) > should have its parts in their places where its row stretches it
+tests/text-field/field-higher.browser.test.ts:93 > outlined mx-text-field higher than it is by itself (#1357) > should have its parts in their places where its row stretches it
+tests/text-field/field-higher.browser.test.ts:99 > filled mx-text-field higher than it is by itself (#1357) > should have its parts in their places beside a box 72px high in trail
+tests/text-field/field-higher.browser.test.ts:99 > outlined mx-text-field higher than it is by itself (#1357) > should have its parts in their places beside a box 72px high in trail
+tests/text-field/field-higher.browser.test.ts:112 > filled mx-text-field higher than it is by itself (#1357) > should have its value in its place beside a prefix with a line of 40px
+tests/text-field/field-higher.browser.test.ts:87 > outlined mx-text-field higher than it is by itself (#1357) > should have its parts in their places at a height of 100px
+tests/text-field/field-higher.browser.test.ts:112 > outlined mx-text-field higher than it is by itself (#1357) > should have its value in its place beside a prefix with a line of 40px
+
+## check, chromium: Tests  244 passed (244)
+
+
+
+## check, firefox: Tests  23 failed | 183 passed | 38 skipped (244)
+
+tests/text-field/field-press.browser.test.ts:376 > mx-multiline-text-field pressed beside an empty, free or scrolled line (#1370) > at its left edge > should put the caret on the empty last line
+tests/text-field/field-press.browser.test.ts:376 > mx-multiline-text-field pressed beside an empty, free or scrolled line (#1370) > at its right edge > should put the caret on the empty last line
+tests/text-field/field-press.browser.test.ts:376 > mx-multiline-text-field pressed beside an empty, free or scrolled line (#1370) > at its left edge > should put the caret on the empty second line, which is the last
+tests/text-field/field-press.browser.test.ts:376 > mx-multiline-text-field pressed beside an empty, free or scrolled line (#1370) > at its right edge > should put the caret on the empty second line, which is the last
+tests/text-field/field-press.browser.test.ts:376 > mx-multiline-text-field pressed beside an empty, free or scrolled line (#1370) > at its left edge > should put the caret on the last of empty lines
+tests/text-field/field-press.browser.test.ts:376 > mx-multiline-text-field pressed beside an empty, free or scrolled line (#1370) > at its right edge > should put the caret on the last of empty lines
+tests/text-field/field-press.browser.test.ts:392 > mx-multiline-text-field pressed beside an empty, free or scrolled line (#1370) > at its left edge > below a text > should put the caret at the end by a press just below it
+tests/text-field/field-press.browser.test.ts:392 > mx-multiline-text-field pressed beside an empty, free or scrolled line (#1370) > at its left edge > below a text > should put the caret at the end by a press at the control's foot
+tests/text-field/field-press.browser.test.ts:392 > mx-multiline-text-field pressed beside an empty, free or scrolled line (#1370) > at its right edge > below a text > should put the caret at the end by a press just below it
+tests/text-field/field-press.browser.test.ts:392 > mx-multiline-text-field pressed beside an empty, free or scrolled line (#1370) > at its right edge > below a text > should put the caret at the end by a press at the control's foot
+tests/text-field/field-press.browser.test.ts:392 > mx-multiline-text-field pressed beside an empty, free or scrolled line (#1370) > at its left edge > below a text of two lines > should put the caret at the end by a press just below it
+tests/text-field/field-press.browser.test.ts:392 > mx-multiline-text-field pressed beside an empty, free or scrolled line (#1370) > at its left edge > below a text of two lines > should put the caret at the end by a press at the control's foot
+tests/text-field/field-press.browser.test.ts:392 > mx-multiline-text-field pressed beside an empty, free or scrolled line (#1370) > at its right edge > below a text of two lines > should put the caret at the end by a press just below it
+tests/text-field/field-press.browser.test.ts:392 > mx-multiline-text-field pressed beside an empty, free or scrolled line (#1370) > at its right edge > below a text of two lines > should put the caret at the end by a press at the control's foot
+tests/text-field/field-press.browser.test.ts:392 > mx-multiline-text-field pressed beside an empty, free or scrolled line (#1370) > at its left edge > below a text with an empty last line > should put the caret at the end by a press just below it
+tests/text-field/field-press.browser.test.ts:392 > mx-multiline-text-field pressed beside an empty, free or scrolled line (#1370) > at its left edge > below a text with an empty last line > should put the caret at the end by a press at the control's foot
+tests/text-field/field-press.browser.test.ts:392 > mx-multiline-text-field pressed beside an empty, free or scrolled line (#1370) > at its right edge > below a text with an empty last line > should put the caret at the end by a press just below it
+tests/text-field/field-press.browser.test.ts:392 > mx-multiline-text-field pressed beside an empty, free or scrolled line (#1370) > at its right edge > below a text with an empty last line > should put the caret at the end by a press at the control's foot
+tests/text-field/field-press.browser.test.ts:392 > mx-multiline-text-field pressed beside an empty, free or scrolled line (#1370) > at its left edge > below a right-to-left text > should put the caret at the end by a press just below it
+tests/text-field/field-press.browser.test.ts:392 > mx-multiline-text-field pressed beside an empty, free or scrolled line (#1370) > at its left edge > below a right-to-left text > should put the caret at the end by a press at the control's foot
+tests/text-field/field-press.browser.test.ts:392 > mx-multiline-text-field pressed beside an empty, free or scrolled line (#1370) > at its right edge > below a right-to-left text > should put the caret at the end by a press just below it
+tests/text-field/field-press.browser.test.ts:392 > mx-multiline-text-field pressed beside an empty, free or scrolled line (#1370) > at its right edge > below a right-to-left text > should put the caret at the end by a press at the control's foot
+tests/text-field/field-press.browser.test.ts:408 > mx-multiline-text-field pressed beside an empty, free or scrolled line (#1370) > should put the caret at the end by a press in the column of the leading icon, below it
+
+## check, webkit: Tests  10 failed | 198 passed | 36 skipped (244)
+
+tests/text-field/field-press.browser.test.ts:376 > mx-multiline-text-field pressed beside an empty, free or scrolled line (#1370) > at its left edge > should put the caret on the empty last line
+tests/text-field/field-press.browser.test.ts:376 > mx-multiline-text-field pressed beside an empty, free or scrolled line (#1370) > at its right edge > should put the caret on the empty last line
+tests/text-field/field-press.browser.test.ts:376 > mx-multiline-text-field pressed beside an empty, free or scrolled line (#1370) > at its left edge > should put the caret on the empty second line, which is the last
+tests/text-field/field-press.browser.test.ts:376 > mx-multiline-text-field pressed beside an empty, free or scrolled line (#1370) > at its right edge > should put the caret on the empty second line, which is the last
+tests/text-field/field-press.browser.test.ts:376 > mx-multiline-text-field pressed beside an empty, free or scrolled line (#1370) > at its left edge > should put the caret on the last of empty lines
+tests/text-field/field-press.browser.test.ts:376 > mx-multiline-text-field pressed beside an empty, free or scrolled line (#1370) > at its right edge > should put the caret on the last of empty lines
+tests/text-field/field-press.browser.test.ts:392 > mx-multiline-text-field pressed beside an empty, free or scrolled line (#1370) > at its left edge > below a text with an empty last line > should put the caret at the end by a press just below it
+tests/text-field/field-press.browser.test.ts:392 > mx-multiline-text-field pressed beside an empty, free or scrolled line (#1370) > at its left edge > below a text with an empty last line > should put the caret at the end by a press at the control's foot
+tests/text-field/field-press.browser.test.ts:392 > mx-multiline-text-field pressed beside an empty, free or scrolled line (#1370) > at its right edge > below a text with an empty last line > should put the caret at the end by a press just below it
+tests/text-field/field-press.browser.test.ts:392 > mx-multiline-text-field pressed beside an empty, free or scrolled line (#1370) > at its right edge > below a text with an empty last line > should put the caret at the end by a press at the control's foot
+
+## empties, chromium: Tests  75 failed | 169 passed (244)
+
+tests/search/search-view-press.browser.test.ts:94 > full-screen mx-search-view pressed beside its field (#1374) > should put the caret by a press before the text at the start
+tests/search/search-view-press.browser.test.ts:94 > full-screen mx-search-view pressed beside its field (#1374) > should put the caret by a press on the leading icon at the start
+tests/search/search-view-press.browser.test.ts:94 > docked mx-search-view pressed beside its field (#1374) > should put the caret by a press before the text at the start
+tests/search/search-view-press.browser.test.ts:94 > docked mx-search-view pressed beside its field (#1374) > should put the caret by a press on the leading icon at the start
+tests/search/search-view-press.browser.test.ts:106 > full-screen mx-search-view pressed beside its field (#1374) > should put the caret by a tap before the text at the start
+tests/search/search-view-press.browser.test.ts:106 > full-screen mx-search-view pressed beside its field (#1374) > should put the caret by a tap on the leading icon at the start
+tests/search/search-view-press.browser.test.ts:106 > docked mx-search-view pressed beside its field (#1374) > should put the caret by a tap before the text at the start
+tests/search/search-view-press.browser.test.ts:106 > docked mx-search-view pressed beside its field (#1374) > should put the caret by a tap on the leading icon at the start
+tests/search/search-view-press.browser.test.ts:121 > full-screen mx-search-view pressed beside its field (#1374) > should put the caret by a press before a right-to-left text at its start
+tests/search/search-view-press.browser.test.ts:121 > docked mx-search-view pressed beside its field (#1374) > should put the caret by a press before a right-to-left text at its start
+tests/text-field/field-press.browser.test.ts:193 > filled mx-text-field pressed beside its value (#1370) > should put the caret of a field without the focus by a press before the value at the start
+tests/text-field/field-press.browser.test.ts:193 > filled mx-text-field pressed beside its value (#1370) > should put the caret of a field without the focus by a press on the leading icon at the start
+tests/text-field/field-press.browser.test.ts:193 > filled mx-text-field pressed beside its value (#1370) > should put the caret of a field without the focus by a press on the prefix at the start
+tests/text-field/field-press.browser.test.ts:193 > outlined mx-text-field pressed beside its value (#1370) > should put the caret of a field without the focus by a press before the value at the start
+tests/text-field/field-press.browser.test.ts:193 > outlined mx-text-field pressed beside its value (#1370) > should put the caret of a field without the focus by a press on the leading icon at the start
+tests/text-field/field-press.browser.test.ts:193 > outlined mx-text-field pressed beside its value (#1370) > should put the caret of a field without the focus by a press on the prefix at the start
+tests/text-field/field-press.browser.test.ts:193 > filled mx-multiline-text-field pressed beside its value (#1370) > should put the caret of a field without the focus by a press before the value at the start
+tests/text-field/field-press.browser.test.ts:193 > filled mx-multiline-text-field pressed beside its value (#1370) > should put the caret of a field without the focus by a press on the leading icon at the start
+tests/text-field/field-press.browser.test.ts:193 > filled mx-multiline-text-field pressed beside its value (#1370) > should put the caret of a field without the focus by a press on the prefix at the start
+tests/text-field/field-press.browser.test.ts:193 > outlined mx-multiline-text-field pressed beside its value (#1370) > should put the caret of a field without the focus by a press before the value at the start
+tests/text-field/field-press.browser.test.ts:193 > outlined mx-multiline-text-field pressed beside its value (#1370) > should put the caret of a field without the focus by a press on the leading icon at the start
+tests/text-field/field-press.browser.test.ts:193 > outlined mx-multiline-text-field pressed beside its value (#1370) > should put the caret of a field without the focus by a press on the prefix at the start
+tests/text-field/field-press.browser.test.ts:203 > filled mx-text-field pressed beside its value (#1370) > should move the caret of a focused field by a press before the value to the start
+tests/text-field/field-press.browser.test.ts:203 > filled mx-text-field pressed beside its value (#1370) > should move the caret of a focused field by a press on the leading icon to the start
+tests/text-field/field-press.browser.test.ts:203 > filled mx-text-field pressed beside its value (#1370) > should move the caret of a focused field by a press on the prefix to the start
+tests/text-field/field-press.browser.test.ts:203 > outlined mx-text-field pressed beside its value (#1370) > should move the caret of a focused field by a press before the value to the start
+tests/text-field/field-press.browser.test.ts:203 > outlined mx-text-field pressed beside its value (#1370) > should move the caret of a focused field by a press on the leading icon to the start
+tests/text-field/field-press.browser.test.ts:203 > outlined mx-text-field pressed beside its value (#1370) > should move the caret of a focused field by a press on the prefix to the start
+tests/text-field/field-press.browser.test.ts:203 > filled mx-multiline-text-field pressed beside its value (#1370) > should move the caret of a focused field by a press before the value to the start
+tests/text-field/field-press.browser.test.ts:203 > filled mx-multiline-text-field pressed beside its value (#1370) > should move the caret of a focused field by a press on the leading icon to the start
+tests/text-field/field-press.browser.test.ts:203 > filled mx-multiline-text-field pressed beside its value (#1370) > should move the caret of a focused field by a press on the prefix to the start
+tests/text-field/field-press.browser.test.ts:203 > outlined mx-multiline-text-field pressed beside its value (#1370) > should move the caret of a focused field by a press before the value to the start
+tests/text-field/field-press.browser.test.ts:203 > outlined mx-multiline-text-field pressed beside its value (#1370) > should move the caret of a focused field by a press on the leading icon to the start
+tests/text-field/field-press.browser.test.ts:203 > outlined mx-multiline-text-field pressed beside its value (#1370) > should move the caret of a focused field by a press on the prefix to the start
+tests/text-field/field-press.browser.test.ts:217 > filled mx-text-field pressed beside its value (#1370) > should put the caret by a press before a right-to-left value at its start
+tests/text-field/field-press.browser.test.ts:217 > outlined mx-text-field pressed beside its value (#1370) > should put the caret by a press before a right-to-left value at its start
+tests/text-field/field-press.browser.test.ts:217 > filled mx-multiline-text-field pressed beside its value (#1370) > should put the caret by a press before a right-to-left value at its start
+tests/text-field/field-press.browser.test.ts:217 > outlined mx-multiline-text-field pressed beside its value (#1370) > should put the caret by a press before a right-to-left value at its start
+tests/text-field/field-press.browser.test.ts:234 > filled mx-text-field pressed beside its value (#1370) > should put the caret by a tap before the value at the start
+tests/text-field/field-press.browser.test.ts:234 > outlined mx-text-field pressed beside its value (#1370) > should put the caret by a tap before the value at the start
+tests/text-field/field-press.browser.test.ts:234 > filled mx-multiline-text-field pressed beside its value (#1370) > should put the caret by a tap before the value at the start
+tests/text-field/field-press.browser.test.ts:234 > outlined mx-multiline-text-field pressed beside its value (#1370) > should put the caret by a tap before the value at the start
+tests/text-field/field-press.browser.test.ts:251 > filled mx-text-field pressed beside its value (#1370) > with a line of 30px > should put the caret at the start by a press on the leading icon's top
+tests/text-field/field-press.browser.test.ts:251 > filled mx-text-field pressed beside its value (#1370) > with a line of 40px > should put the caret at the start by a press on the leading icon's top
+tests/text-field/field-press.browser.test.ts:251 > outlined mx-text-field pressed beside its value (#1370) > with a line of 30px > should put the caret at the start by a press on the leading icon's top
+tests/text-field/field-press.browser.test.ts:251 > outlined mx-text-field pressed beside its value (#1370) > with a line of 40px > should put the caret at the start by a press on the leading icon's top
+tests/text-field/field-press.browser.test.ts:251 > filled mx-multiline-text-field pressed beside its value (#1370) > with a line of 30px > should put the caret at the start by a press on the leading icon's top
+tests/text-field/field-press.browser.test.ts:251 > filled mx-multiline-text-field pressed beside its value (#1370) > with a line of 40px > should put the caret at the start by a press on the leading icon's top
+tests/text-field/field-press.browser.test.ts:251 > outlined mx-multiline-text-field pressed beside its value (#1370) > with a line of 30px > should put the caret at the start by a press on the leading icon's top
+tests/text-field/field-press.browser.test.ts:251 > outlined mx-multiline-text-field pressed beside its value (#1370) > with a line of 40px > should put the caret at the start by a press on the leading icon's top
+tests/text-field/field-press.browser.test.ts:259 > filled mx-text-field pressed beside its value (#1370) > with a line of 30px > should put the caret at the start by a press before the line's top
+tests/text-field/field-press.browser.test.ts:259 > filled mx-text-field pressed beside its value (#1370) > with a line of 40px > should put the caret at the start by a press before the line's top
+tests/text-field/field-press.browser.test.ts:259 > outlined mx-text-field pressed beside its value (#1370) > with a line of 30px > should put the caret at the start by a press before the line's top
+tests/text-field/field-press.browser.test.ts:259 > outlined mx-text-field pressed beside its value (#1370) > with a line of 40px > should put the caret at the start by a press before the line's top
+tests/text-field/field-press.browser.test.ts:259 > filled mx-multiline-text-field pressed beside its value (#1370) > with a line of 30px > should put the caret at the start by a press before the line's top
+tests/text-field/field-press.browser.test.ts:259 > filled mx-multiline-text-field pressed beside its value (#1370) > with a line of 40px > should put the caret at the start by a press before the line's top
+tests/text-field/field-press.browser.test.ts:259 > outlined mx-multiline-text-field pressed beside its value (#1370) > with a line of 30px > should put the caret at the start by a press before the line's top
+tests/text-field/field-press.browser.test.ts:259 > outlined mx-multiline-text-field pressed beside its value (#1370) > with a line of 40px > should put the caret at the start by a press before the line's top
+tests/text-field/field-press.browser.test.ts:274 > filled mx-text-field pressed beside its value (#1370) > with the text at 150% > should put the caret at the start by a press on the leading icon's top
+tests/text-field/field-press.browser.test.ts:274 > filled mx-text-field pressed beside its value (#1370) > with the text at 200% > should put the caret at the start by a press on the leading icon's top
+tests/text-field/field-press.browser.test.ts:274 > outlined mx-text-field pressed beside its value (#1370) > with the text at 150% > should put the caret at the start by a press on the leading icon's top
+tests/text-field/field-press.browser.test.ts:274 > outlined mx-text-field pressed beside its value (#1370) > with the text at 200% > should put the caret at the start by a press on the leading icon's top
+tests/text-field/field-press.browser.test.ts:274 > filled mx-multiline-text-field pressed beside its value (#1370) > with the text at 150% > should put the caret at the start by a press on the leading icon's top
+tests/text-field/field-press.browser.test.ts:274 > filled mx-multiline-text-field pressed beside its value (#1370) > with the text at 200% > should put the caret at the start by a press on the leading icon's top
+tests/text-field/field-press.browser.test.ts:274 > outlined mx-multiline-text-field pressed beside its value (#1370) > with the text at 150% > should put the caret at the start by a press on the leading icon's top
+tests/text-field/field-press.browser.test.ts:274 > outlined mx-multiline-text-field pressed beside its value (#1370) > with the text at 200% > should put the caret at the start by a press on the leading icon's top
+tests/text-field/field-press.browser.test.ts:288 > filled mx-text-field pressed beside its value (#1370) > should put the caret at the start by a press on the leading icon where an element of the page covers the middle of the line
+tests/text-field/field-press.browser.test.ts:288 > outlined mx-text-field pressed beside its value (#1370) > should put the caret at the start by a press on the leading icon where an element of the page covers the middle of the line
+tests/text-field/field-press.browser.test.ts:288 > filled mx-multiline-text-field pressed beside its value (#1370) > should put the caret at the start by a press on the leading icon where an element of the page covers the middle of the line
+tests/text-field/field-press.browser.test.ts:288 > outlined mx-multiline-text-field pressed beside its value (#1370) > should put the caret at the start by a press on the leading icon where an element of the page covers the middle of the line
+tests/text-field/field-press.browser.test.ts:376 > mx-multiline-text-field pressed beside an empty, free or scrolled line (#1370) > at its left edge > should put the caret on the second of empty lines
+tests/text-field/field-press.browser.test.ts:376 > mx-multiline-text-field pressed beside an empty, free or scrolled line (#1370) > at its right edge > should put the caret on the second of empty lines
+tests/text-field/field-press.browser.test.ts:376 > mx-multiline-text-field pressed beside an empty, free or scrolled line (#1370) > at its left edge > should put the caret on the empty first line
+tests/text-field/field-press.browser.test.ts:376 > mx-multiline-text-field pressed beside an empty, free or scrolled line (#1370) > at its right edge > should put the caret on the empty first line
+tests/text-field/field-press.browser.test.ts:490 > mx-text-field pressed beside its value (#1370) > should put the caret at the start by a press before it, in a shadow tree of the page
+
+## empties, firefox: Tests  59 failed | 147 passed | 38 skipped (244)
+
+tests/search/search-view-press.browser.test.ts:94 > full-screen mx-search-view pressed beside its field (#1374) > should put the caret by a press before the text at the start
+tests/search/search-view-press.browser.test.ts:94 > full-screen mx-search-view pressed beside its field (#1374) > should put the caret by a press on the leading icon at the start
+tests/search/search-view-press.browser.test.ts:94 > docked mx-search-view pressed beside its field (#1374) > should put the caret by a press before the text at the start
+tests/search/search-view-press.browser.test.ts:94 > docked mx-search-view pressed beside its field (#1374) > should put the caret by a press on the leading icon at the start
+tests/search/search-view-press.browser.test.ts:121 > full-screen mx-search-view pressed beside its field (#1374) > should put the caret by a press before a right-to-left text at its start
+tests/search/search-view-press.browser.test.ts:121 > docked mx-search-view pressed beside its field (#1374) > should put the caret by a press before a right-to-left text at its start
+tests/text-field/field-press.browser.test.ts:193 > filled mx-text-field pressed beside its value (#1370) > should put the caret of a field without the focus by a press before the value at the start
+tests/text-field/field-press.browser.test.ts:193 > filled mx-text-field pressed beside its value (#1370) > should put the caret of a field without the focus by a press on the prefix at the start
+tests/text-field/field-press.browser.test.ts:193 > outlined mx-text-field pressed beside its value (#1370) > should put the caret of a field without the focus by a press before the value at the start
+tests/text-field/field-press.browser.test.ts:193 > outlined mx-text-field pressed beside its value (#1370) > should put the caret of a field without the focus by a press on the leading icon at the start
+tests/text-field/field-press.browser.test.ts:193 > outlined mx-text-field pressed beside its value (#1370) > should put the caret of a field without the focus by a press on the prefix at the start
+tests/text-field/field-press.browser.test.ts:193 > filled mx-multiline-text-field pressed beside its value (#1370) > should put the caret of a field without the focus by a press before the value at the start
+tests/text-field/field-press.browser.test.ts:193 > filled mx-multiline-text-field pressed beside its value (#1370) > should put the caret of a field without the focus by a press on the leading icon at the start
+tests/text-field/field-press.browser.test.ts:193 > filled mx-multiline-text-field pressed beside its value (#1370) > should put the caret of a field without the focus by a press on the prefix at the start
+tests/text-field/field-press.browser.test.ts:193 > outlined mx-multiline-text-field pressed beside its value (#1370) > should put the caret of a field without the focus by a press before the value at the start
+tests/text-field/field-press.browser.test.ts:193 > outlined mx-multiline-text-field pressed beside its value (#1370) > should put the caret of a field without the focus by a press on the leading icon at the start
+tests/text-field/field-press.browser.test.ts:193 > outlined mx-multiline-text-field pressed beside its value (#1370) > should put the caret of a field without the focus by a press on the prefix at the start
+tests/text-field/field-press.browser.test.ts:193 > filled mx-text-field pressed beside its value (#1370) > should put the caret of a field without the focus by a press on the leading icon at the start
+tests/text-field/field-press.browser.test.ts:203 > filled mx-text-field pressed beside its value (#1370) > should move the caret of a focused field by a press before the value to the start
+tests/text-field/field-press.browser.test.ts:203 > filled mx-text-field pressed beside its value (#1370) > should move the caret of a focused field by a press on the leading icon to the start
+tests/text-field/field-press.browser.test.ts:203 > filled mx-text-field pressed beside its value (#1370) > should move the caret of a focused field by a press on the prefix to the start
+tests/text-field/field-press.browser.test.ts:203 > outlined mx-text-field pressed beside its value (#1370) > should move the caret of a focused field by a press before the value to the start
+tests/text-field/field-press.browser.test.ts:203 > outlined mx-text-field pressed beside its value (#1370) > should move the caret of a focused field by a press on the leading icon to the start
+tests/text-field/field-press.browser.test.ts:203 > outlined mx-text-field pressed beside its value (#1370) > should move the caret of a focused field by a press on the prefix to the start
+tests/text-field/field-press.browser.test.ts:203 > filled mx-multiline-text-field pressed beside its value (#1370) > should move the caret of a focused field by a press before the value to the start
+tests/text-field/field-press.browser.test.ts:203 > filled mx-multiline-text-field pressed beside its value (#1370) > should move the caret of a focused field by a press on the leading icon to the start
+tests/text-field/field-press.browser.test.ts:203 > filled mx-multiline-text-field pressed beside its value (#1370) > should move the caret of a focused field by a press on the prefix to the start
+tests/text-field/field-press.browser.test.ts:203 > outlined mx-multiline-text-field pressed beside its value (#1370) > should move the caret of a focused field by a press before the value to the start
+tests/text-field/field-press.browser.test.ts:203 > outlined mx-multiline-text-field pressed beside its value (#1370) > should move the caret of a focused field by a press on the leading icon to the start
+tests/text-field/field-press.browser.test.ts:203 > outlined mx-multiline-text-field pressed beside its value (#1370) > should move the caret of a focused field by a press on the prefix to the start
+tests/text-field/field-press.browser.test.ts:217 > filled mx-text-field pressed beside its value (#1370) > should put the caret by a press before a right-to-left value at its start
+tests/text-field/field-press.browser.test.ts:217 > outlined mx-text-field pressed beside its value (#1370) > should put the caret by a press before a right-to-left value at its start
+tests/text-field/field-press.browser.test.ts:217 > filled mx-multiline-text-field pressed beside its value (#1370) > should put the caret by a press before a right-to-left value at its start
+tests/text-field/field-press.browser.test.ts:217 > outlined mx-multiline-text-field pressed beside its value (#1370) > should put the caret by a press before a right-to-left value at its start
+tests/text-field/field-press.browser.test.ts:251 > filled mx-text-field pressed beside its value (#1370) > with a line of 30px > should put the caret at the start by a press on the leading icon's top
+tests/text-field/field-press.browser.test.ts:251 > filled mx-text-field pressed beside its value (#1370) > with a line of 40px > should put the caret at the start by a press on the leading icon's top
+tests/text-field/field-press.browser.test.ts:251 > outlined mx-text-field pressed beside its value (#1370) > with a line of 30px > should put the caret at the start by a press on the leading icon's top
+tests/text-field/field-press.browser.test.ts:251 > outlined mx-text-field pressed beside its value (#1370) > with a line of 40px > should put the caret at the start by a press on the leading icon's top
+tests/text-field/field-press.browser.test.ts:251 > filled mx-multiline-text-field pressed beside its value (#1370) > with a line of 30px > should put the caret at the start by a press on the leading icon's top
+tests/text-field/field-press.browser.test.ts:251 > filled mx-multiline-text-field pressed beside its value (#1370) > with a line of 40px > should put the caret at the start by a press on the leading icon's top
+tests/text-field/field-press.browser.test.ts:251 > outlined mx-multiline-text-field pressed beside its value (#1370) > with a line of 30px > should put the caret at the start by a press on the leading icon's top
+tests/text-field/field-press.browser.test.ts:251 > outlined mx-multiline-text-field pressed beside its value (#1370) > with a line of 40px > should put the caret at the start by a press on the leading icon's top
+tests/text-field/field-press.browser.test.ts:259 > filled mx-text-field pressed beside its value (#1370) > with a line of 30px > should put the caret at the start by a press before the line's top
+tests/text-field/field-press.browser.test.ts:259 > filled mx-text-field pressed beside its value (#1370) > with a line of 40px > should put the caret at the start by a press before the line's top
+tests/text-field/field-press.browser.test.ts:259 > outlined mx-text-field pressed beside its value (#1370) > with a line of 30px > should put the caret at the start by a press before the line's top
+tests/text-field/field-press.browser.test.ts:259 > outlined mx-text-field pressed beside its value (#1370) > with a line of 40px > should put the caret at the start by a press before the line's top
+tests/text-field/field-press.browser.test.ts:259 > filled mx-multiline-text-field pressed beside its value (#1370) > with a line of 30px > should put the caret at the start by a press before the line's top
+tests/text-field/field-press.browser.test.ts:259 > filled mx-multiline-text-field pressed beside its value (#1370) > with a line of 40px > should put the caret at the start by a press before the line's top
+tests/text-field/field-press.browser.test.ts:259 > outlined mx-multiline-text-field pressed beside its value (#1370) > with a line of 30px > should put the caret at the start by a press before the line's top
+tests/text-field/field-press.browser.test.ts:259 > outlined mx-multiline-text-field pressed beside its value (#1370) > with a line of 40px > should put the caret at the start by a press before the line's top
+tests/text-field/field-press.browser.test.ts:288 > filled mx-text-field pressed beside its value (#1370) > should put the caret at the start by a press on the leading icon where an element of the page covers the middle of the line
+tests/text-field/field-press.browser.test.ts:288 > outlined mx-text-field pressed beside its value (#1370) > should put the caret at the start by a press on the leading icon where an element of the page covers the middle of the line
+tests/text-field/field-press.browser.test.ts:288 > filled mx-multiline-text-field pressed beside its value (#1370) > should put the caret at the start by a press on the leading icon where an element of the page covers the middle of the line
+tests/text-field/field-press.browser.test.ts:288 > outlined mx-multiline-text-field pressed beside its value (#1370) > should put the caret at the start by a press on the leading icon where an element of the page covers the middle of the line
+tests/text-field/field-press.browser.test.ts:376 > mx-multiline-text-field pressed beside an empty, free or scrolled line (#1370) > at its left edge > should put the caret on the second of empty lines
+tests/text-field/field-press.browser.test.ts:376 > mx-multiline-text-field pressed beside an empty, free or scrolled line (#1370) > at its right edge > should put the caret on the second of empty lines
+tests/text-field/field-press.browser.test.ts:376 > mx-multiline-text-field pressed beside an empty, free or scrolled line (#1370) > at its left edge > should put the caret on the empty first line
+tests/text-field/field-press.browser.test.ts:376 > mx-multiline-text-field pressed beside an empty, free or scrolled line (#1370) > at its right edge > should put the caret on the empty first line
+tests/text-field/field-press.browser.test.ts:490 > mx-text-field pressed beside its value (#1370) > should put the caret at the start by a press before it, in a shadow tree of the page
+
+## empties, webkit: Tests  59 failed | 149 passed | 36 skipped (244)
+
+tests/search/search-view-press.browser.test.ts:94 > full-screen mx-search-view pressed beside its field (#1374) > should put the caret by a press before the text at the start
+tests/search/search-view-press.browser.test.ts:94 > full-screen mx-search-view pressed beside its field (#1374) > should put the caret by a press on the leading icon at the start
+tests/search/search-view-press.browser.test.ts:94 > docked mx-search-view pressed beside its field (#1374) > should put the caret by a press before the text at the start
+tests/search/search-view-press.browser.test.ts:94 > docked mx-search-view pressed beside its field (#1374) > should put the caret by a press on the leading icon at the start
+tests/search/search-view-press.browser.test.ts:121 > full-screen mx-search-view pressed beside its field (#1374) > should put the caret by a press before a right-to-left text at its start
+tests/search/search-view-press.browser.test.ts:121 > docked mx-search-view pressed beside its field (#1374) > should put the caret by a press before a right-to-left text at its start
+tests/text-field/field-press.browser.test.ts:193 > filled mx-text-field pressed beside its value (#1370) > should put the caret of a field without the focus by a press before the value at the start
+tests/text-field/field-press.browser.test.ts:193 > filled mx-text-field pressed beside its value (#1370) > should put the caret of a field without the focus by a press on the leading icon at the start
+tests/text-field/field-press.browser.test.ts:193 > filled mx-text-field pressed beside its value (#1370) > should put the caret of a field without the focus by a press on the prefix at the start
+tests/text-field/field-press.browser.test.ts:193 > outlined mx-text-field pressed beside its value (#1370) > should put the caret of a field without the focus by a press before the value at the start
+tests/text-field/field-press.browser.test.ts:193 > outlined mx-text-field pressed beside its value (#1370) > should put the caret of a field without the focus by a press on the leading icon at the start
+tests/text-field/field-press.browser.test.ts:193 > outlined mx-text-field pressed beside its value (#1370) > should put the caret of a field without the focus by a press on the prefix at the start
+tests/text-field/field-press.browser.test.ts:193 > filled mx-multiline-text-field pressed beside its value (#1370) > should put the caret of a field without the focus by a press before the value at the start
+tests/text-field/field-press.browser.test.ts:193 > filled mx-multiline-text-field pressed beside its value (#1370) > should put the caret of a field without the focus by a press on the leading icon at the start
+tests/text-field/field-press.browser.test.ts:193 > filled mx-multiline-text-field pressed beside its value (#1370) > should put the caret of a field without the focus by a press on the prefix at the start
+tests/text-field/field-press.browser.test.ts:193 > outlined mx-multiline-text-field pressed beside its value (#1370) > should put the caret of a field without the focus by a press before the value at the start
+tests/text-field/field-press.browser.test.ts:193 > outlined mx-multiline-text-field pressed beside its value (#1370) > should put the caret of a field without the focus by a press on the leading icon at the start
+tests/text-field/field-press.browser.test.ts:193 > outlined mx-multiline-text-field pressed beside its value (#1370) > should put the caret of a field without the focus by a press on the prefix at the start
+tests/text-field/field-press.browser.test.ts:203 > filled mx-text-field pressed beside its value (#1370) > should move the caret of a focused field by a press before the value to the start
+tests/text-field/field-press.browser.test.ts:203 > filled mx-text-field pressed beside its value (#1370) > should move the caret of a focused field by a press on the leading icon to the start
+tests/text-field/field-press.browser.test.ts:203 > filled mx-text-field pressed beside its value (#1370) > should move the caret of a focused field by a press on the prefix to the start
+tests/text-field/field-press.browser.test.ts:203 > outlined mx-text-field pressed beside its value (#1370) > should move the caret of a focused field by a press before the value to the start
+tests/text-field/field-press.browser.test.ts:203 > outlined mx-text-field pressed beside its value (#1370) > should move the caret of a focused field by a press on the leading icon to the start
+tests/text-field/field-press.browser.test.ts:203 > outlined mx-text-field pressed beside its value (#1370) > should move the caret of a focused field by a press on the prefix to the start
+tests/text-field/field-press.browser.test.ts:203 > filled mx-multiline-text-field pressed beside its value (#1370) > should move the caret of a focused field by a press before the value to the start
+tests/text-field/field-press.browser.test.ts:203 > filled mx-multiline-text-field pressed beside its value (#1370) > should move the caret of a focused field by a press on the leading icon to the start
+tests/text-field/field-press.browser.test.ts:203 > filled mx-multiline-text-field pressed beside its value (#1370) > should move the caret of a focused field by a press on the prefix to the start
+tests/text-field/field-press.browser.test.ts:203 > outlined mx-multiline-text-field pressed beside its value (#1370) > should move the caret of a focused field by a press before the value to the start
+tests/text-field/field-press.browser.test.ts:203 > outlined mx-multiline-text-field pressed beside its value (#1370) > should move the caret of a focused field by a press on the leading icon to the start
+tests/text-field/field-press.browser.test.ts:203 > outlined mx-multiline-text-field pressed beside its value (#1370) > should move the caret of a focused field by a press on the prefix to the start
+tests/text-field/field-press.browser.test.ts:217 > filled mx-text-field pressed beside its value (#1370) > should put the caret by a press before a right-to-left value at its start
+tests/text-field/field-press.browser.test.ts:217 > outlined mx-text-field pressed beside its value (#1370) > should put the caret by a press before a right-to-left value at its start
+tests/text-field/field-press.browser.test.ts:217 > filled mx-multiline-text-field pressed beside its value (#1370) > should put the caret by a press before a right-to-left value at its start
+tests/text-field/field-press.browser.test.ts:217 > outlined mx-multiline-text-field pressed beside its value (#1370) > should put the caret by a press before a right-to-left value at its start
+tests/text-field/field-press.browser.test.ts:251 > filled mx-text-field pressed beside its value (#1370) > with a line of 30px > should put the caret at the start by a press on the leading icon's top
+tests/text-field/field-press.browser.test.ts:251 > filled mx-text-field pressed beside its value (#1370) > with a line of 40px > should put the caret at the start by a press on the leading icon's top
+tests/text-field/field-press.browser.test.ts:251 > outlined mx-text-field pressed beside its value (#1370) > with a line of 30px > should put the caret at the start by a press on the leading icon's top
+tests/text-field/field-press.browser.test.ts:251 > outlined mx-text-field pressed beside its value (#1370) > with a line of 40px > should put the caret at the start by a press on the leading icon's top
+tests/text-field/field-press.browser.test.ts:251 > filled mx-multiline-text-field pressed beside its value (#1370) > with a line of 30px > should put the caret at the start by a press on the leading icon's top
+tests/text-field/field-press.browser.test.ts:251 > filled mx-multiline-text-field pressed beside its value (#1370) > with a line of 40px > should put the caret at the start by a press on the leading icon's top
+tests/text-field/field-press.browser.test.ts:251 > outlined mx-multiline-text-field pressed beside its value (#1370) > with a line of 30px > should put the caret at the start by a press on the leading icon's top
+tests/text-field/field-press.browser.test.ts:251 > outlined mx-multiline-text-field pressed beside its value (#1370) > with a line of 40px > should put the caret at the start by a press on the leading icon's top
+tests/text-field/field-press.browser.test.ts:259 > filled mx-text-field pressed beside its value (#1370) > with a line of 30px > should put the caret at the start by a press before the line's top
+tests/text-field/field-press.browser.test.ts:259 > filled mx-text-field pressed beside its value (#1370) > with a line of 40px > should put the caret at the start by a press before the line's top
+tests/text-field/field-press.browser.test.ts:259 > outlined mx-text-field pressed beside its value (#1370) > with a line of 30px > should put the caret at the start by a press before the line's top
+tests/text-field/field-press.browser.test.ts:259 > outlined mx-text-field pressed beside its value (#1370) > with a line of 40px > should put the caret at the start by a press before the line's top
+tests/text-field/field-press.browser.test.ts:259 > filled mx-multiline-text-field pressed beside its value (#1370) > with a line of 30px > should put the caret at the start by a press before the line's top
+tests/text-field/field-press.browser.test.ts:259 > filled mx-multiline-text-field pressed beside its value (#1370) > with a line of 40px > should put the caret at the start by a press before the line's top
+tests/text-field/field-press.browser.test.ts:259 > outlined mx-multiline-text-field pressed beside its value (#1370) > with a line of 30px > should put the caret at the start by a press before the line's top
+tests/text-field/field-press.browser.test.ts:259 > outlined mx-multiline-text-field pressed beside its value (#1370) > with a line of 40px > should put the caret at the start by a press before the line's top
+tests/text-field/field-press.browser.test.ts:288 > filled mx-text-field pressed beside its value (#1370) > should put the caret at the start by a press on the leading icon where an element of the page covers the middle of the line
+tests/text-field/field-press.browser.test.ts:288 > outlined mx-text-field pressed beside its value (#1370) > should put the caret at the start by a press on the leading icon where an element of the page covers the middle of the line
+tests/text-field/field-press.browser.test.ts:288 > filled mx-multiline-text-field pressed beside its value (#1370) > should put the caret at the start by a press on the leading icon where an element of the page covers the middle of the line
+tests/text-field/field-press.browser.test.ts:288 > outlined mx-multiline-text-field pressed beside its value (#1370) > should put the caret at the start by a press on the leading icon where an element of the page covers the middle of the line
+tests/text-field/field-press.browser.test.ts:376 > mx-multiline-text-field pressed beside an empty, free or scrolled line (#1370) > at its left edge > should put the caret on the second of empty lines
+tests/text-field/field-press.browser.test.ts:376 > mx-multiline-text-field pressed beside an empty, free or scrolled line (#1370) > at its right edge > should put the caret on the second of empty lines
+tests/text-field/field-press.browser.test.ts:376 > mx-multiline-text-field pressed beside an empty, free or scrolled line (#1370) > at its left edge > should put the caret on the empty first line
+tests/text-field/field-press.browser.test.ts:376 > mx-multiline-text-field pressed beside an empty, free or scrolled line (#1370) > at its right edge > should put the caret on the empty first line
+tests/text-field/field-press.browser.test.ts:490 > mx-text-field pressed beside its value (#1370) > should put the caret at the start by a press before it, in a shadow tree of the page
+
+## middle, chromium: Tests  12 failed | 232 passed (244)
+
+tests/text-field/field-press.browser.test.ts:251 > filled mx-text-field pressed beside its value (#1370) > with a line of 30px > should put the caret at the start by a press on the leading icon's top
+tests/text-field/field-press.browser.test.ts:251 > filled mx-text-field pressed beside its value (#1370) > with a line of 40px > should put the caret at the start by a press on the leading icon's top
+tests/text-field/field-press.browser.test.ts:251 > filled mx-multiline-text-field pressed beside its value (#1370) > with a line of 30px > should put the caret at the start by a press on the leading icon's top
+tests/text-field/field-press.browser.test.ts:251 > filled mx-multiline-text-field pressed beside its value (#1370) > with a line of 40px > should put the caret at the start by a press on the leading icon's top
+tests/text-field/field-press.browser.test.ts:259 > filled mx-text-field pressed beside its value (#1370) > with a line of 30px > should put the caret at the start by a press before the line's top
+tests/text-field/field-press.browser.test.ts:259 > filled mx-text-field pressed beside its value (#1370) > with a line of 40px > should put the caret at the start by a press before the line's top
+tests/text-field/field-press.browser.test.ts:259 > filled mx-multiline-text-field pressed beside its value (#1370) > with a line of 30px > should put the caret at the start by a press before the line's top
+tests/text-field/field-press.browser.test.ts:259 > filled mx-multiline-text-field pressed beside its value (#1370) > with a line of 40px > should put the caret at the start by a press before the line's top
+tests/text-field/field-press.browser.test.ts:274 > filled mx-text-field pressed beside its value (#1370) > with the text at 150% > should put the caret at the start by a press on the leading icon's top
+tests/text-field/field-press.browser.test.ts:274 > filled mx-text-field pressed beside its value (#1370) > with the text at 200% > should put the caret at the start by a press on the leading icon's top
+tests/text-field/field-press.browser.test.ts:274 > filled mx-multiline-text-field pressed beside its value (#1370) > with the text at 150% > should put the caret at the start by a press on the leading icon's top
+tests/text-field/field-press.browser.test.ts:274 > filled mx-multiline-text-field pressed beside its value (#1370) > with the text at 200% > should put the caret at the start by a press on the leading icon's top
+
+## middle, firefox: Tests  8 failed | 198 passed | 38 skipped (244)
+
+tests/text-field/field-press.browser.test.ts:251 > filled mx-text-field pressed beside its value (#1370) > with a line of 30px > should put the caret at the start by a press on the leading icon's top
+tests/text-field/field-press.browser.test.ts:251 > filled mx-text-field pressed beside its value (#1370) > with a line of 40px > should put the caret at the start by a press on the leading icon's top
+tests/text-field/field-press.browser.test.ts:251 > filled mx-multiline-text-field pressed beside its value (#1370) > with a line of 30px > should put the caret at the start by a press on the leading icon's top
+tests/text-field/field-press.browser.test.ts:251 > filled mx-multiline-text-field pressed beside its value (#1370) > with a line of 40px > should put the caret at the start by a press on the leading icon's top
+tests/text-field/field-press.browser.test.ts:259 > filled mx-text-field pressed beside its value (#1370) > with a line of 30px > should put the caret at the start by a press before the line's top
+tests/text-field/field-press.browser.test.ts:259 > filled mx-text-field pressed beside its value (#1370) > with a line of 40px > should put the caret at the start by a press before the line's top
+tests/text-field/field-press.browser.test.ts:259 > filled mx-multiline-text-field pressed beside its value (#1370) > with a line of 30px > should put the caret at the start by a press before the line's top
+tests/text-field/field-press.browser.test.ts:259 > filled mx-multiline-text-field pressed beside its value (#1370) > with a line of 40px > should put the caret at the start by a press before the line's top
+
+## middle, webkit: Tests  9 failed | 199 passed | 36 skipped (244)
+
+tests/text-field/field-press.browser.test.ts:251 > filled mx-text-field pressed beside its value (#1370) > with a line of 30px > should put the caret at the start by a press on the leading icon's top
+tests/text-field/field-press.browser.test.ts:251 > filled mx-text-field pressed beside its value (#1370) > with a line of 40px > should put the caret at the start by a press on the leading icon's top
+tests/text-field/field-press.browser.test.ts:251 > filled mx-multiline-text-field pressed beside its value (#1370) > with a line of 30px > should put the caret at the start by a press on the leading icon's top
+tests/text-field/field-press.browser.test.ts:251 > filled mx-multiline-text-field pressed beside its value (#1370) > with a line of 40px > should put the caret at the start by a press on the leading icon's top
+tests/text-field/field-press.browser.test.ts:259 > filled mx-text-field pressed beside its value (#1370) > with a line of 30px > should put the caret at the start by a press before the line's top
+tests/text-field/field-press.browser.test.ts:259 > filled mx-text-field pressed beside its value (#1370) > with a line of 40px > should put the caret at the start by a press before the line's top
+tests/text-field/field-press.browser.test.ts:259 > filled mx-multiline-text-field pressed beside its value (#1370) > with a line of 30px > should put the caret at the start by a press before the line's top
+tests/text-field/field-press.browser.test.ts:259 > filled mx-multiline-text-field pressed beside its value (#1370) > with a line of 40px > should put the caret at the start by a press before the line's top
+tests/text-field/field-press.browser.test.ts:422 > mx-multiline-text-field pressed beside an empty, free or scrolled line (#1370) > should put the caret at a line's end by a press after the line's last pixels
+
+## second, chromium: Tests  4 failed | 240 passed (244)
+
+tests/text-field/field-press.browser.test.ts:288 > filled mx-text-field pressed beside its value (#1370) > should put the caret at the start by a press on the leading icon where an element of the page covers the middle of the line
+tests/text-field/field-press.browser.test.ts:288 > outlined mx-text-field pressed beside its value (#1370) > should put the caret at the start by a press on the leading icon where an element of the page covers the middle of the line
+tests/text-field/field-press.browser.test.ts:288 > filled mx-multiline-text-field pressed beside its value (#1370) > should put the caret at the start by a press on the leading icon where an element of the page covers the middle of the line
+tests/text-field/field-press.browser.test.ts:288 > outlined mx-multiline-text-field pressed beside its value (#1370) > should put the caret at the start by a press on the leading icon where an element of the page covers the middle of the line
+
+## second, firefox: Tests  4 failed | 202 passed | 38 skipped (244)
+
+tests/text-field/field-press.browser.test.ts:288 > filled mx-text-field pressed beside its value (#1370) > should put the caret at the start by a press on the leading icon where an element of the page covers the middle of the line
+tests/text-field/field-press.browser.test.ts:288 > outlined mx-text-field pressed beside its value (#1370) > should put the caret at the start by a press on the leading icon where an element of the page covers the middle of the line
+tests/text-field/field-press.browser.test.ts:288 > filled mx-multiline-text-field pressed beside its value (#1370) > should put the caret at the start by a press on the leading icon where an element of the page covers the middle of the line
+tests/text-field/field-press.browser.test.ts:288 > outlined mx-multiline-text-field pressed beside its value (#1370) > should put the caret at the start by a press on the leading icon where an element of the page covers the middle of the line
+
+## second, webkit: Tests  4 failed | 204 passed | 36 skipped (244)
+
+tests/text-field/field-press.browser.test.ts:288 > filled mx-text-field pressed beside its value (#1370) > should put the caret at the start by a press on the leading icon where an element of the page covers the middle of the line
+tests/text-field/field-press.browser.test.ts:288 > outlined mx-text-field pressed beside its value (#1370) > should put the caret at the start by a press on the leading icon where an element of the page covers the middle of the line
+tests/text-field/field-press.browser.test.ts:288 > filled mx-multiline-text-field pressed beside its value (#1370) > should put the caret at the start by a press on the leading icon where an element of the page covers the middle of the line
+tests/text-field/field-press.browser.test.ts:288 > outlined mx-multiline-text-field pressed beside its value (#1370) > should put the caret at the start by a press on the leading icon where an element of the page covers the middle of the line
+
+## scroll, chromium: Tests  1 failed | 243 passed (244)
+
+tests/text-field/field-press.browser.test.ts:468 > mx-multiline-text-field pressed beside an empty, free or scrolled line (#1370) > scrolled, with a zoom of 2 > should put the caret at the start of a line that the control's top cuts by a press on the leading icon's top
+
+## scroll, firefox: Tests  1 failed | 205 passed | 38 skipped (244)
+
+tests/text-field/field-press.browser.test.ts:468 > mx-multiline-text-field pressed beside an empty, free or scrolled line (#1370) > scrolled, with a zoom of 2 > should put the caret at the start of a line that the control's top cuts by a press on the leading icon's top
+
+## scroll, webkit: Tests  1 failed | 207 passed | 36 skipped (244)
+
+tests/text-field/field-press.browser.test.ts:468 > mx-multiline-text-field pressed beside an empty, free or scrolled line (#1370) > scrolled, with a zoom of 2 > should put the caret at the start of a line that the control's top cuts by a press on the leading icon's top
+
+## zoom, chromium: Tests  1 failed | 243 passed (244)
+
+tests/text-field/field-press.browser.test.ts:429 > mx-multiline-text-field pressed beside an empty, free or scrolled line (#1370) > should put the caret at the start of a short line by a press before it, with a zoom of 2
+
+## zoom, firefox: Tests  1 failed | 205 passed | 38 skipped (244)
+
+tests/text-field/field-press.browser.test.ts:429 > mx-multiline-text-field pressed beside an empty, free or scrolled line (#1370) > should put the caret at the start of a short line by a press before it, with a zoom of 2
+
+## zoom, webkit: Tests  1 failed | 207 passed | 36 skipped (244)
+
+tests/text-field/field-press.browser.test.ts:429 > mx-multiline-text-field pressed beside an empty, free or scrolled line (#1370) > should put the caret at the start of a short line by a press before it, with a zoom of 2

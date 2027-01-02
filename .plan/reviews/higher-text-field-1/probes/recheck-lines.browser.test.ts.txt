@@ -1,0 +1,38 @@
+import { afterAll, describe, it } from 'vitest';
+import { commands, server, userEvent } from 'vitest/browser';
+import '../../src/icon/icon.ts';
+import '../../src/text-field/multiline-text-field.ts';
+import { nextPaint, settleAnimations } from '../browser.ts';
+const rows: string[] = [];
+afterAll(() => { throw new Error('\n## ' + rows.join('\n')); });
+const press = async (x: number, y: number) => { await commands.pointerPress(x, y); await commands.pointerRelease(); await nextPaint(); };
+const V: [string, string][] = [
+  ['han + 60x', '漢' + 'x'.repeat(60)], ['han nl han + 60x', '漢\n漢' + 'x'.repeat(60)], ['hyphen + 60x', '-' + 'x'.repeat(60)], ['han + url', '见https://example.com/' + 'abcdefghij'.repeat(5)], ['han + 30w', '漢' + 'W'.repeat(18) + ' b'],
+  ['tab line', 'ab\n\tcd\n\tef'], ['tab only', '\tab'], ['spaces', 'ab\n  cd'], ['scrolled styled bar', Array.from({ length: 14 }, (_, i) => 'line ' + i).join('\n')], ['scrolled', Array.from({ length: 14 }, (_, i) => 'line ' + i).join('\n')],
+];
+describe('p4', () => {
+  for (const width of [300, 210]) for (const dir of ['ltr', 'rtl']) it(width + dir, async () => {
+    for (const [name, value] of V) {
+      const f: any = document.createElement('mx-multiline-text-field'); f.dir = dir; f.style.cssText = 'margin:10px;inline-size:' + width + 'px;' + (name.startsWith('scrolled') ? 'block-size:120px' : '');
+      f.innerHTML = '<span slot="label">Name</span><mx-icon slot="lead">sell</mx-icon><mx-icon slot="trail">close</mx-icon>';
+      document.body.replaceChildren(f); f.value = value; await nextPaint(); await settleAnimations(f);
+      const c = f.shadowRoot.querySelector('.input'), b = f.shadowRoot.querySelector('.notched-outline').getBoundingClientRect();
+      if (name === 'scrolled styled bar') { const e = document.createElement('style'); e.textContent = '.input::-webkit-scrollbar{inline-size:15px;background:#ccc}'; f.shadowRoot.append(e); await nextPaint(); }
+      if (name.startsWith('scrolled')) c.scrollTop = 48;
+      const r = c.getBoundingClientRect(), cs = getComputedStyle(c);
+      const t = document.createElement('textarea');
+      for (const p of ['fontFamily', 'fontSize', 'fontWeight', 'letterSpacing', 'lineHeight', 'direction', 'whiteSpace', 'overflowWrap', 'tabSize'] as const) t.style[p as any] = cs[p as any];
+      t.style.cssText += ';position:absolute;left:10px;top:300px;margin:0;border:0;padding:0 20px;box-sizing:content-box;resize:none;overflow:hidden;width:' + c.clientWidth + 'px;height:' + r.height + 'px';
+      t.value = value; document.body.append(t); const q = t.getBoundingClientRect(); const out: string[] = [];
+      for (let i = 0; i < Math.min(4, Math.round(r.height / 24)); i++) {
+        const y = (i + .5) * 24; const s = name.startsWith('scrolled') ? 48 : 0;
+        for (const side of ['L', 'R']) {
+          t.scrollTop = s; await press(side === 'L' ? q.left + 3 : q.right - 3, q.top + y); const n = t.selectionStart;
+          if (name.startsWith('scrolled')) c.scrollTop = s; await press(side === 'L' ? b.left + 3 : b.right - 3, r.top + y); const m = c.selectionStart; await userEvent.keyboard('9');
+          const typed = f.value; f.value = value; await nextPaint(); if (m !== n) out.push(i + side + ' field ' + m + ' native ' + n + ' typed ' + JSON.stringify(typed).slice(0, 30));
+        }
+      }
+      rows.push([server.browser, width, dir, name, 'bar ' + (c.offsetWidth - c.clientWidth), 'lines ' + r.height / 24, out.length ? out.join('; ') : 'same as native'].join(' | '));
+    }
+  }, 120000);
+});

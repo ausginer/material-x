@@ -1,0 +1,264 @@
+The readings of probes/bar.mts.txt at 4e7a991a6, whose package sources are those of main at 55b8f56d5. "dialog" is the view's own dialog: the field has lost the focus, and the key 9 changes nothing.
+The trial is the handler in the probe.
+
+## chromium, a mouse, as built: the field "12345" has the focus and the caret at 2; where the focus is after the press, then the value after the key 9
+mx-search-view
+    on the value: the field, caret 1 | 192345 | control 16 to 40 of 56
+    above it: dialog | 12345 | control 16 to 40 of 56
+    below it: dialog | 12345 | control 16 to 40 of 56
+    before it: dialog | 12345 | control 16 to 40 of 56
+    on the leading icon: dialog | 12345 | control 16 to 40 of 56
+    on the button in trail: button#button, 1 click | 12345 | control 16 to 40 of 56
+    on the results: dialog | 12345 | control 16 to 40 of 56
+mx-search-view docked
+    on the value: the field, caret 1 | 192345 | control 16 to 40 of 56
+    above it: dialog | 12345 | control 16 to 40 of 56
+    below it: dialog | 12345 | control 16 to 40 of 56
+    before it: dialog | 12345 | control 16 to 40 of 56
+    on the leading icon: dialog | 12345 | control 16 to 40 of 56
+    on the button in trail: button#button, 1 click | 12345 | control 16 to 40 of 56
+    on the results: dialog | 12345 | control 16 to 40 of 56
+a native dialog of the same structure
+    on the value: the field, caret 1 | 192345 | control 19 to 37 of 56
+    above it: dialog | 12345 | control 19 to 37 of 56
+    below it: dialog | 12345 | control 19 to 37 of 56
+    before it: dialog | 12345 | control 19 to 37 of 56
+    on the leading icon: dialog | 12345 | control 19 to 37 of 56
+    on the button in trail: button#button, 1 click | 12345 | control 19 to 37 of 56
+    on the results: dialog | 12345 | control 19 to 37 of 56
+
+## chromium, a tap, as built: the field "12345" has the focus and the caret at 2; where the focus is after the press, then the value after the key 9
+mx-search-view
+    on the value: the field, caret 1 | 192345 | control 16 to 40 of 56
+    above it: dialog | 12345 | control 16 to 40 of 56
+    below it: dialog | 12345 | control 16 to 40 of 56
+    before it: dialog | 12345 | control 16 to 40 of 56
+    on the leading icon: dialog | 12345 | control 16 to 40 of 56
+    on the button in trail: button#button, 1 click | 12345 | control 16 to 40 of 56
+    on the results: dialog | 12345 | control 16 to 40 of 56
+mx-search-view docked
+    on the value: the field, caret 1 | 192345 | control 16 to 40 of 56
+    above it: dialog | 12345 | control 16 to 40 of 56
+    below it: dialog | 12345 | control 16 to 40 of 56
+    before it: dialog | 12345 | control 16 to 40 of 56
+    on the leading icon: dialog | 12345 | control 16 to 40 of 56
+    on the button in trail: button#button, 1 click | 12345 | control 16 to 40 of 56
+    on the results: dialog | 12345 | control 16 to 40 of 56
+a native dialog of the same structure
+    on the value: the field, caret 1 | 192345 | control 19 to 37 of 56
+    above it: dialog | 12345 | control 19 to 37 of 56
+    below it: dialog | 12345 | control 19 to 37 of 56
+    before it: dialog | 12345 | control 19 to 37 of 56
+    on the leading icon: the field, caret 0 | 912345 | control 19 to 37 of 56
+    on the button in trail: button#button, 1 click | 12345 | control 19 to 37 of 56
+    on the results: dialog | 12345 | control 19 to 37 of 56
+
+## chromium, a mouse, a press handler: the field "12345" has the focus and the caret at 2; where the focus is after the press, then the value after the key 9
+mx-search-view
+    on the value: the field, caret 1 | 192345 | control 16 to 40 of 56
+    above it: the field, caret 0 | 912345 | control 16 to 40 of 56
+    below it: the field, caret 5 | 123459 | control 16 to 40 of 56
+    before it: the field, caret 0 | 912345 | control 16 to 40 of 56
+    on the leading icon: the field, caret 0 | 912345 | control 16 to 40 of 56
+    on the button in trail: button#button, 1 click | 12345 | control 16 to 40 of 56
+    on the results: dialog | 12345 | control 16 to 40 of 56
+mx-search-view docked
+    on the value: the field, caret 1 | 192345 | control 16 to 40 of 56
+    above it: the field, caret 0 | 912345 | control 16 to 40 of 56
+    below it: the field, caret 5 | 123459 | control 16 to 40 of 56
+    before it: the field, caret 0 | 912345 | control 16 to 40 of 56
+    on the leading icon: the field, caret 0 | 912345 | control 16 to 40 of 56
+    on the button in trail: button#button, 1 click | 12345 | control 16 to 40 of 56
+    on the results: dialog | 12345 | control 16 to 40 of 56
+
+## chromium, a tap, a press handler: the field "12345" has the focus and the caret at 2; where the focus is after the press, then the value after the key 9
+mx-search-view
+    on the value: the field, caret 1 | 192345 | control 16 to 40 of 56
+    above it: the field, caret 0 | 912345 | control 16 to 40 of 56
+    below it: the field, caret 5 | 123459 | control 16 to 40 of 56
+    before it: the field, caret 0 | 912345 | control 16 to 40 of 56
+    on the leading icon: the field, caret 0 | 912345 | control 16 to 40 of 56
+    on the button in trail: button#button, 1 click | 12345 | control 16 to 40 of 56
+    on the results: dialog | 12345 | control 16 to 40 of 56
+mx-search-view docked
+    on the value: the field, caret 1 | 192345 | control 16 to 40 of 56
+    above it: the field, caret 0 | 912345 | control 16 to 40 of 56
+    below it: the field, caret 5 | 123459 | control 16 to 40 of 56
+    before it: the field, caret 0 | 912345 | control 16 to 40 of 56
+    on the leading icon: the field, caret 0 | 912345 | control 16 to 40 of 56
+    on the button in trail: button#button, 1 click | 12345 | control 16 to 40 of 56
+    on the results: dialog | 12345 | control 16 to 40 of 56
+## firefox, a mouse, as built: the field "12345" has the focus and the caret at 2; where the focus is after the press, then the value after the key 9
+mx-search-view
+    on the value: the field, caret 1 | 192345 | control 16 to 40 of 56
+    above it: dialog | 12345 | control 16 to 40 of 56
+    below it: dialog | 12345 | control 16 to 40 of 56
+    before it: dialog | 12345 | control 16 to 40 of 56
+    on the leading icon: dialog | 12345 | control 16 to 40 of 56
+    on the button in trail: button#button, 1 click | 12345 | control 16 to 40 of 56
+    on the results: dialog | 12345 | control 16 to 40 of 56
+mx-search-view docked
+    on the value: the field, caret 1 | 192345 | control 16 to 40 of 56
+    above it: dialog | 12345 | control 16 to 40 of 56
+    below it: dialog | 12345 | control 16 to 40 of 56
+    before it: dialog | 12345 | control 16 to 40 of 56
+    on the leading icon: dialog | 12345 | control 16 to 40 of 56
+    on the button in trail: button#button, 1 click | 12345 | control 16 to 40 of 56
+    on the results: dialog | 12345 | control 16 to 40 of 56
+a native dialog of the same structure
+    on the value: the field, caret 1 | 192345 | control 18 to 39 of 56
+    above it: dialog | 12345 | control 18 to 39 of 56
+    below it: dialog | 12345 | control 18 to 39 of 56
+    before it: dialog | 12345 | control 18 to 39 of 56
+    on the leading icon: dialog | 12345 | control 18 to 39 of 56
+    on the button in trail: button#button, 1 click | 12345 | control 18 to 39 of 56
+    on the results: dialog | 12345 | control 18 to 39 of 56
+
+## firefox, a tap, as built: the field "12345" has the focus and the caret at 2; where the focus is after the press, then the value after the key 9
+mx-search-view
+    on the value: the field, caret 1 | 192345 | control 16 to 40 of 56
+    above it: dialog | 12345 | control 16 to 40 of 56
+    below it: dialog | 12345 | control 16 to 40 of 56
+    before it: dialog | 12345 | control 16 to 40 of 56
+    on the leading icon: dialog | 12345 | control 16 to 40 of 56
+    on the button in trail: button#button, 1 click | 12345 | control 16 to 40 of 56
+    on the results: dialog | 12345 | control 16 to 40 of 56
+mx-search-view docked
+    on the value: the field, caret 1 | 192345 | control 16 to 40 of 56
+    above it: dialog | 12345 | control 16 to 40 of 56
+    below it: dialog | 12345 | control 16 to 40 of 56
+    before it: dialog | 12345 | control 16 to 40 of 56
+    on the leading icon: dialog | 12345 | control 16 to 40 of 56
+    on the button in trail: button#button, 1 click | 12345 | control 16 to 40 of 56
+    on the results: dialog | 12345 | control 16 to 40 of 56
+a native dialog of the same structure
+    on the value: the field, caret 1 | 192345 | control 18 to 39 of 56
+    above it: dialog | 12345 | control 18 to 39 of 56
+    below it: dialog | 12345 | control 18 to 39 of 56
+    before it: dialog | 12345 | control 18 to 39 of 56
+    on the leading icon: dialog | 12345 | control 18 to 39 of 56
+    on the button in trail: button#button, 1 click | 12345 | control 18 to 39 of 56
+    on the results: dialog | 12345 | control 18 to 39 of 56
+
+## firefox, a mouse, a press handler: the field "12345" has the focus and the caret at 2; where the focus is after the press, then the value after the key 9
+mx-search-view
+    on the value: the field, caret 1 | 192345 | control 16 to 40 of 56
+    above it: the field, caret 0 | 912345 | control 16 to 40 of 56
+    below it: the field, caret 5 | 123459 | control 16 to 40 of 56
+    before it: the field, caret 0 | 912345 | control 16 to 40 of 56
+    on the leading icon: the field, caret 0 | 912345 | control 16 to 40 of 56
+    on the button in trail: button#button, 1 click | 12345 | control 16 to 40 of 56
+    on the results: dialog | 12345 | control 16 to 40 of 56
+mx-search-view docked
+    on the value: the field, caret 1 | 192345 | control 16 to 40 of 56
+    above it: the field, caret 0 | 912345 | control 16 to 40 of 56
+    below it: the field, caret 5 | 123459 | control 16 to 40 of 56
+    before it: the field, caret 0 | 912345 | control 16 to 40 of 56
+    on the leading icon: the field, caret 0 | 912345 | control 16 to 40 of 56
+    on the button in trail: button#button, 1 click | 12345 | control 16 to 40 of 56
+    on the results: dialog | 12345 | control 16 to 40 of 56
+
+## firefox, a tap, a press handler: the field "12345" has the focus and the caret at 2; where the focus is after the press, then the value after the key 9
+mx-search-view
+    on the value: the field, caret 1 | 192345 | control 16 to 40 of 56
+    above it: the field, caret 0 | 912345 | control 16 to 40 of 56
+    below it: the field, caret 5 | 123459 | control 16 to 40 of 56
+    before it: the field, caret 0 | 912345 | control 16 to 40 of 56
+    on the leading icon: the field, caret 0 | 912345 | control 16 to 40 of 56
+    on the button in trail: button#button, 1 click | 12345 | control 16 to 40 of 56
+    on the results: dialog | 12345 | control 16 to 40 of 56
+mx-search-view docked
+    on the value: the field, caret 1 | 192345 | control 16 to 40 of 56
+    above it: the field, caret 0 | 912345 | control 16 to 40 of 56
+    below it: the field, caret 5 | 123459 | control 16 to 40 of 56
+    before it: the field, caret 0 | 912345 | control 16 to 40 of 56
+    on the leading icon: the field, caret 0 | 912345 | control 16 to 40 of 56
+    on the button in trail: button#button, 1 click | 12345 | control 16 to 40 of 56
+    on the results: dialog | 12345 | control 16 to 40 of 56
+## webkit, a mouse, as built: the field "12345" has the focus and the caret at 2; where the focus is after the press, then the value after the key 9
+mx-search-view
+    on the value: the field, caret 1 | 192345 | control 16 to 40 of 56
+    above it: dialog | 12345 | control 16 to 40 of 56
+    below it: dialog | 12345 | control 16 to 40 of 56
+    before it: dialog | 12345 | control 16 to 40 of 56
+    on the leading icon: dialog | 12345 | control 16 to 40 of 56
+    on the button in trail: button#button, 1 click | 12345 | control 16 to 40 of 56
+    on the results: dialog | 12345 | control 16 to 40 of 56
+mx-search-view docked
+    on the value: the field, caret 1 | 192345 | control 16 to 40 of 56
+    above it: dialog | 12345 | control 16 to 40 of 56
+    below it: dialog | 12345 | control 16 to 40 of 56
+    before it: dialog | 12345 | control 16 to 40 of 56
+    on the leading icon: dialog | 12345 | control 16 to 40 of 56
+    on the button in trail: button#button, 1 click | 12345 | control 16 to 40 of 56
+    on the results: dialog | 12345 | control 16 to 40 of 56
+a native dialog of the same structure
+    on the value: the field, caret 1 | 192345 | control 18 to 39 of 56
+    above it: dialog | 12345 | control 18 to 39 of 56
+    below it: dialog | 12345 | control 18 to 39 of 56
+    before it: dialog | 12345 | control 18 to 39 of 56
+    on the leading icon: dialog | 12345 | control 18 to 39 of 56
+    on the button in trail: button#button, 1 click | 12345 | control 18 to 39 of 56
+    on the results: dialog | 12345 | control 18 to 39 of 56
+
+## webkit, a tap, as built: the field "12345" has the focus and the caret at 2; where the focus is after the press, then the value after the key 9
+mx-search-view
+    on the value: the field, caret 0 | 912345 | control 16 to 40 of 56
+    above it: dialog | 12345 | control 16 to 40 of 56
+    below it: dialog | 12345 | control 16 to 40 of 56
+    before it: dialog | 12345 | control 16 to 40 of 56
+    on the leading icon: dialog | 12345 | control 16 to 40 of 56
+    on the button in trail: button#button, 1 click | 12345 | control 16 to 40 of 56
+    on the results: dialog | 12345 | control 16 to 40 of 56
+mx-search-view docked
+    on the value: the field, caret 0 | 912345 | control 16 to 40 of 56
+    above it: dialog | 12345 | control 16 to 40 of 56
+    below it: dialog | 12345 | control 16 to 40 of 56
+    before it: dialog | 12345 | control 16 to 40 of 56
+    on the leading icon: dialog | 12345 | control 16 to 40 of 56
+    on the button in trail: button#button, 1 click | 12345 | control 16 to 40 of 56
+    on the results: dialog | 12345 | control 16 to 40 of 56
+a native dialog of the same structure
+    on the value: the field, caret 0 | 912345 | control 18 to 39 of 56
+    above it: dialog | 12345 | control 18 to 39 of 56
+    below it: dialog | 12345 | control 18 to 39 of 56
+    before it: dialog | 12345 | control 18 to 39 of 56
+    on the leading icon: the field, caret 0 | 912345 | control 18 to 39 of 56
+    on the button in trail: button#button, 1 click | 12345 | control 18 to 39 of 56
+    on the results: dialog | 12345 | control 18 to 39 of 56
+
+## webkit, a mouse, a press handler: the field "12345" has the focus and the caret at 2; where the focus is after the press, then the value after the key 9
+mx-search-view
+    on the value: the field, caret 1 | 192345 | control 16 to 40 of 56
+    above it: the field, caret 0 | 912345 | control 16 to 40 of 56
+    below it: the field, caret 5 | 123459 | control 16 to 40 of 56
+    before it: the field, caret 0 | 912345 | control 16 to 40 of 56
+    on the leading icon: the field, caret 0 | 912345 | control 16 to 40 of 56
+    on the button in trail: button#button, 1 click | 12345 | control 16 to 40 of 56
+    on the results: dialog | 12345 | control 16 to 40 of 56
+mx-search-view docked
+    on the value: the field, caret 1 | 192345 | control 16 to 40 of 56
+    above it: the field, caret 0 | 912345 | control 16 to 40 of 56
+    below it: the field, caret 5 | 123459 | control 16 to 40 of 56
+    before it: the field, caret 0 | 912345 | control 16 to 40 of 56
+    on the leading icon: the field, caret 0 | 912345 | control 16 to 40 of 56
+    on the button in trail: button#button, 1 click | 12345 | control 16 to 40 of 56
+    on the results: dialog | 12345 | control 16 to 40 of 56
+
+## webkit, a tap, a press handler: the field "12345" has the focus and the caret at 2; where the focus is after the press, then the value after the key 9
+mx-search-view
+    on the value: the field, caret 0 | 912345 | control 16 to 40 of 56
+    above it: the field, caret 0 | 912345 | control 16 to 40 of 56
+    below it: the field, caret 5 | 123459 | control 16 to 40 of 56
+    before it: the field, caret 0 | 912345 | control 16 to 40 of 56
+    on the leading icon: the field, caret 0 | 912345 | control 16 to 40 of 56
+    on the button in trail: button#button, 1 click | 12345 | control 16 to 40 of 56
+    on the results: dialog | 12345 | control 16 to 40 of 56
+mx-search-view docked
+    on the value: the field, caret 0 | 912345 | control 16 to 40 of 56
+    above it: the field, caret 0 | 912345 | control 16 to 40 of 56
+    below it: the field, caret 5 | 123459 | control 16 to 40 of 56
+    before it: the field, caret 0 | 912345 | control 16 to 40 of 56
+    on the leading icon: the field, caret 0 | 912345 | control 16 to 40 of 56
+    on the button in trail: button#button, 1 click | 12345 | control 16 to 40 of 56
+    on the results: dialog | 12345 | control 16 to 40 of 56

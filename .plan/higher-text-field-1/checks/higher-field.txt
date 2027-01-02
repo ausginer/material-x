@@ -1,0 +1,851 @@
+The readings of #1357 at f2890e072, by probes/higher-field.mts.txt.
+The trial is `input.input{align-self:start}`. A middle is in px from the top of the field.
+## chromium, 100%: as built, then with the trial where it differs
+text-field filled label of the usual height
+    container 56 high, middles: value 36 prefix 35.5 suffix 35.5 icon 28
+text-field filled label [block-size:100px]
+    container 80 high, middles: value 48 prefix 35.5 suffix 35.5 icon 28
+    container 80 high, middles: value 36 prefix 35.5 suffix 35.5 icon 28
+text-field filled label stretched beside a higher field
+    container 124 high, middles: value 70 prefix 35.5 suffix 35.5 icon 28
+    container 124 high, middles: value 36 prefix 35.5 suffix 35.5 icon 28
+text-field filled label [min-block-size:100px]
+    container 80 high, middles: value 48 prefix 35.5 suffix 35.5 icon 28
+    container 80 high, middles: value 36 prefix 35.5 suffix 35.5 icon 28
+text-field filled label [block-size:40px]
+    container 56 high, middles: value 36 prefix 35.5 suffix 35.5 icon 28
+text-field filled label [--md-text-field-container-height:72px]
+    container 72 high, middles: value 36 prefix 35.5 suffix 35.5 icon 36
+text-field filled label [--md-text-field-container-height:72px;block-size:120px]
+    container 100 high, middles: value 50 prefix 35.5 suffix 35.5 icon 36
+    container 100 high, middles: value 36 prefix 35.5 suffix 35.5 icon 36
+text-field filled label [--md-text-field-input-line-height:30px]
+    container 56 high, middles: value 36 prefix 35.5 suffix 35.5 icon 28
+text-field filled label [--md-text-field-input-line-height:30px;block-size:100px]
+    container 80 high, middles: value 48 prefix 35.5 suffix 35.5 icon 28
+    container 80 high, middles: value 36 prefix 35.5 suffix 35.5 icon 28
+text-field filled label disabled [block-size:100px]
+    container 80 high, middles: value 48 prefix 35.5 suffix 35.5 icon 28
+    container 80 high, middles: value 36 prefix 35.5 suffix 35.5 icon 28
+text-field filled label number [block-size:100px]
+    container 80 high, middles: value 48 prefix 35.5 suffix 35.5 icon 28
+    container 80 high, middles: value 36 prefix 35.5 suffix 35.5 icon 28
+text-field filled label password [block-size:100px]
+    container 80 high, middles: value 48 prefix 35.5 suffix 35.5 icon 28
+    container 80 high, middles: value 36 prefix 35.5 suffix 35.5 icon 28
+text-field filled label search [block-size:100px]
+    container 80 high, middles: value 48 prefix 35.5 suffix 35.5 icon 28
+    container 80 high, middles: value 36 prefix 35.5 suffix 35.5 icon 28
+text-field filled label email [block-size:100px]
+    container 80 high, middles: value 48 prefix 35.5 suffix 35.5 icon 28
+    container 80 high, middles: value 36 prefix 35.5 suffix 35.5 icon 28
+text-field filled no label of the usual height
+    container 56 high, middles: value 28 prefix 27.5 suffix 27.5 icon 28
+text-field filled no label [block-size:100px]
+    container 80 high, middles: value 40 prefix 27.5 suffix 27.5 icon 28
+    container 80 high, middles: value 28 prefix 27.5 suffix 27.5 icon 28
+text-field filled no label stretched beside a higher field
+    container 124 high, middles: value 62 prefix 27.5 suffix 27.5 icon 28
+    container 124 high, middles: value 28 prefix 27.5 suffix 27.5 icon 28
+text-field filled no label [min-block-size:100px]
+    container 80 high, middles: value 40 prefix 27.5 suffix 27.5 icon 28
+    container 80 high, middles: value 28 prefix 27.5 suffix 27.5 icon 28
+text-field filled no label [block-size:40px]
+    container 56 high, middles: value 28 prefix 27.5 suffix 27.5 icon 28
+text-field filled no label [--md-text-field-container-height:72px]
+    container 72 high, middles: value 36 prefix 35.5 suffix 35.5 icon 36
+text-field filled no label [--md-text-field-container-height:72px;block-size:120px]
+    container 100 high, middles: value 50 prefix 35.5 suffix 35.5 icon 36
+    container 100 high, middles: value 36 prefix 35.5 suffix 35.5 icon 36
+text-field filled no label [--md-text-field-input-line-height:30px]
+    container 56 high, middles: value 28 prefix 27.5 suffix 27.5 icon 28
+text-field filled no label [--md-text-field-input-line-height:30px;block-size:100px]
+    container 80 high, middles: value 40 prefix 27.5 suffix 27.5 icon 28
+    container 80 high, middles: value 28 prefix 27.5 suffix 27.5 icon 28
+text-field filled no label disabled [block-size:100px]
+    container 80 high, middles: value 40 prefix 27.5 suffix 27.5 icon 28
+    container 80 high, middles: value 28 prefix 27.5 suffix 27.5 icon 28
+text-field filled no label number [block-size:100px]
+    container 80 high, middles: value 40 prefix 27.5 suffix 27.5 icon 28
+    container 80 high, middles: value 28 prefix 27.5 suffix 27.5 icon 28
+text-field filled no label password [block-size:100px]
+    container 80 high, middles: value 40 prefix 27.5 suffix 27.5 icon 28
+    container 80 high, middles: value 28 prefix 27.5 suffix 27.5 icon 28
+text-field filled no label search [block-size:100px]
+    container 80 high, middles: value 40 prefix 27.5 suffix 27.5 icon 28
+    container 80 high, middles: value 28 prefix 27.5 suffix 27.5 icon 28
+text-field filled no label email [block-size:100px]
+    container 80 high, middles: value 40 prefix 27.5 suffix 27.5 icon 28
+    container 80 high, middles: value 28 prefix 27.5 suffix 27.5 icon 28
+text-field outlined label of the usual height
+    container 56 high, middles: value 28 prefix 27.5 suffix 27.5 icon 28
+text-field outlined label [block-size:100px]
+    container 80 high, middles: value 40 prefix 27.5 suffix 27.5 icon 28
+    container 80 high, middles: value 28 prefix 27.5 suffix 27.5 icon 28
+text-field outlined label stretched beside a higher field
+    container 124 high, middles: value 62 prefix 27.5 suffix 27.5 icon 28
+    container 124 high, middles: value 28 prefix 27.5 suffix 27.5 icon 28
+text-field outlined label [min-block-size:100px]
+    container 80 high, middles: value 40 prefix 27.5 suffix 27.5 icon 28
+    container 80 high, middles: value 28 prefix 27.5 suffix 27.5 icon 28
+text-field outlined label [block-size:40px]
+    container 56 high, middles: value 28 prefix 27.5 suffix 27.5 icon 28
+text-field outlined label [--md-text-field-container-height:72px]
+    container 72 high, middles: value 36 prefix 35.5 suffix 35.5 icon 36
+text-field outlined label [--md-text-field-container-height:72px;block-size:120px]
+    container 100 high, middles: value 50 prefix 35.5 suffix 35.5 icon 36
+    container 100 high, middles: value 36 prefix 35.5 suffix 35.5 icon 36
+text-field outlined label [--md-text-field-input-line-height:30px]
+    container 56 high, middles: value 28 prefix 27.5 suffix 27.5 icon 28
+text-field outlined label [--md-text-field-input-line-height:30px;block-size:100px]
+    container 80 high, middles: value 40 prefix 27.5 suffix 27.5 icon 28
+    container 80 high, middles: value 28 prefix 27.5 suffix 27.5 icon 28
+text-field outlined label disabled [block-size:100px]
+    container 80 high, middles: value 40 prefix 27.5 suffix 27.5 icon 28
+    container 80 high, middles: value 28 prefix 27.5 suffix 27.5 icon 28
+text-field outlined label number [block-size:100px]
+    container 80 high, middles: value 40 prefix 27.5 suffix 27.5 icon 28
+    container 80 high, middles: value 28 prefix 27.5 suffix 27.5 icon 28
+text-field outlined label password [block-size:100px]
+    container 80 high, middles: value 40 prefix 27.5 suffix 27.5 icon 28
+    container 80 high, middles: value 28 prefix 27.5 suffix 27.5 icon 28
+text-field outlined label search [block-size:100px]
+    container 80 high, middles: value 40 prefix 27.5 suffix 27.5 icon 28
+    container 80 high, middles: value 28 prefix 27.5 suffix 27.5 icon 28
+text-field outlined label email [block-size:100px]
+    container 80 high, middles: value 40 prefix 27.5 suffix 27.5 icon 28
+    container 80 high, middles: value 28 prefix 27.5 suffix 27.5 icon 28
+text-field outlined no label of the usual height
+    container 56 high, middles: value 28 prefix 27.5 suffix 27.5 icon 28
+text-field outlined no label [block-size:100px]
+    container 80 high, middles: value 40 prefix 27.5 suffix 27.5 icon 28
+    container 80 high, middles: value 28 prefix 27.5 suffix 27.5 icon 28
+text-field outlined no label stretched beside a higher field
+    container 124 high, middles: value 62 prefix 27.5 suffix 27.5 icon 28
+    container 124 high, middles: value 28 prefix 27.5 suffix 27.5 icon 28
+text-field outlined no label [min-block-size:100px]
+    container 80 high, middles: value 40 prefix 27.5 suffix 27.5 icon 28
+    container 80 high, middles: value 28 prefix 27.5 suffix 27.5 icon 28
+text-field outlined no label [block-size:40px]
+    container 56 high, middles: value 28 prefix 27.5 suffix 27.5 icon 28
+text-field outlined no label [--md-text-field-container-height:72px]
+    container 72 high, middles: value 36 prefix 35.5 suffix 35.5 icon 36
+text-field outlined no label [--md-text-field-container-height:72px;block-size:120px]
+    container 100 high, middles: value 50 prefix 35.5 suffix 35.5 icon 36
+    container 100 high, middles: value 36 prefix 35.5 suffix 35.5 icon 36
+text-field outlined no label [--md-text-field-input-line-height:30px]
+    container 56 high, middles: value 28 prefix 27.5 suffix 27.5 icon 28
+text-field outlined no label [--md-text-field-input-line-height:30px;block-size:100px]
+    container 80 high, middles: value 40 prefix 27.5 suffix 27.5 icon 28
+    container 80 high, middles: value 28 prefix 27.5 suffix 27.5 icon 28
+text-field outlined no label disabled [block-size:100px]
+    container 80 high, middles: value 40 prefix 27.5 suffix 27.5 icon 28
+    container 80 high, middles: value 28 prefix 27.5 suffix 27.5 icon 28
+text-field outlined no label number [block-size:100px]
+    container 80 high, middles: value 40 prefix 27.5 suffix 27.5 icon 28
+    container 80 high, middles: value 28 prefix 27.5 suffix 27.5 icon 28
+text-field outlined no label password [block-size:100px]
+    container 80 high, middles: value 40 prefix 27.5 suffix 27.5 icon 28
+    container 80 high, middles: value 28 prefix 27.5 suffix 27.5 icon 28
+text-field outlined no label search [block-size:100px]
+    container 80 high, middles: value 40 prefix 27.5 suffix 27.5 icon 28
+    container 80 high, middles: value 28 prefix 27.5 suffix 27.5 icon 28
+text-field outlined no label email [block-size:100px]
+    container 80 high, middles: value 40 prefix 27.5 suffix 27.5 icon 28
+    container 80 high, middles: value 28 prefix 27.5 suffix 27.5 icon 28
+multiline-text-field filled label of the usual height
+    container 56 high, middles: value 36 prefix 35.5 suffix 35.5 icon 28
+multiline-text-field filled label [block-size:100px]
+    container 80 high, middles: value 36 prefix 35.5 suffix 35.5 icon 28
+multiline-text-field filled label stretched beside a higher field
+    container 124 high, middles: value 36 prefix 35.5 suffix 35.5 icon 28
+multiline-text-field filled no label of the usual height
+    container 56 high, middles: value 28 prefix 27.5 suffix 27.5 icon 28
+multiline-text-field filled no label [block-size:100px]
+    container 80 high, middles: value 28 prefix 27.5 suffix 27.5 icon 28
+multiline-text-field filled no label stretched beside a higher field
+    container 124 high, middles: value 28 prefix 27.5 suffix 27.5 icon 28
+multiline-text-field outlined label of the usual height
+    container 56 high, middles: value 28 prefix 27.5 suffix 27.5 icon 28
+multiline-text-field outlined label [block-size:100px]
+    container 80 high, middles: value 28 prefix 27.5 suffix 27.5 icon 28
+multiline-text-field outlined label stretched beside a higher field
+    container 124 high, middles: value 28 prefix 27.5 suffix 27.5 icon 28
+multiline-text-field outlined no label of the usual height
+    container 56 high, middles: value 28 prefix 27.5 suffix 27.5 icon 28
+multiline-text-field outlined no label [block-size:100px]
+    container 80 high, middles: value 28 prefix 27.5 suffix 27.5 icon 28
+multiline-text-field outlined no label stretched beside a higher field
+    container 124 high, middles: value 28 prefix 27.5 suffix 27.5 icon 28
+select filled label of the usual height
+    container 56 high, middles: value 35.5 prefix - suffix - icon 28
+select filled label [block-size:100px]
+    container 80 high, middles: value 35.5 prefix - suffix - icon 28
+select filled label stretched beside a higher field
+    container 124 high, middles: value 35.5 prefix - suffix - icon 28
+select filled no label of the usual height
+    container 56 high, middles: value 27.5 prefix - suffix - icon 28
+select filled no label [block-size:100px]
+    container 80 high, middles: value 27.5 prefix - suffix - icon 28
+select filled no label stretched beside a higher field
+    container 124 high, middles: value 27.5 prefix - suffix - icon 28
+select outlined label of the usual height
+    container 56 high, middles: value 27.5 prefix - suffix - icon 28
+select outlined label [block-size:100px]
+    container 80 high, middles: value 27.5 prefix - suffix - icon 28
+select outlined label stretched beside a higher field
+    container 124 high, middles: value 27.5 prefix - suffix - icon 28
+select outlined no label of the usual height
+    container 56 high, middles: value 27.5 prefix - suffix - icon 28
+select outlined no label [block-size:100px]
+    container 80 high, middles: value 27.5 prefix - suffix - icon 28
+select outlined no label stretched beside a higher field
+    container 124 high, middles: value 27.5 prefix - suffix - icon 28
+
+### chromium: a press 40px after the start of a value of 10 digits, as built, then with the trial where it differs
+text-field filled label of the usual height, at 36px, without the focus: focus, caret at 4
+text-field filled label of the usual height, at 36px, with the focus and the caret at 2: focus, caret at 4
+text-field filled label of the usual height, at 52px, without the focus: focus, caret at 0
+text-field filled label of the usual height, at 52px, with the focus and the caret at 2: focus, caret at 0
+text-field filled label [block-size:100px], at 4px, without the focus: focus, caret at 0
+text-field filled label [block-size:100px], at 4px, with the focus and the caret at 2: focus, caret at 0
+text-field filled label [block-size:100px], at 36px, without the focus: focus, caret at 4
+text-field filled label [block-size:100px], at 36px, with the focus and the caret at 2: focus, caret at 4
+text-field filled label [block-size:100px], at 62px, without the focus: focus, caret at 10
+    text-field filled label [block-size:100px], at 62px, without the focus: focus, caret at 0
+text-field filled label [block-size:100px], at 62px, with the focus and the caret at 2: focus, caret at 10
+    text-field filled label [block-size:100px], at 62px, with the focus and the caret at 2: focus, caret at 0
+text-field filled label [block-size:100px], at 76px, without the focus: focus, caret at 0
+text-field filled label [block-size:100px], at 76px, with the focus and the caret at 2: focus, caret at 0
+text-field outlined label [block-size:100px], at 4px, without the focus: focus, caret at 0
+text-field outlined label [block-size:100px], at 4px, with the focus and the caret at 2: focus, caret at 0
+text-field outlined label [block-size:100px], at 28px, without the focus: focus, caret at 4
+text-field outlined label [block-size:100px], at 28px, with the focus and the caret at 2: focus, caret at 4
+text-field outlined label [block-size:100px], at 58px, without the focus: focus, caret at 10
+    text-field outlined label [block-size:100px], at 58px, without the focus: focus, caret at 0
+text-field outlined label [block-size:100px], at 58px, with the focus and the caret at 2: focus, caret at 10
+    text-field outlined label [block-size:100px], at 58px, with the focus and the caret at 2: focus, caret at 0
+text-field outlined label [block-size:100px], at 76px, without the focus: focus, caret at 0
+text-field outlined label [block-size:100px], at 76px, with the focus and the caret at 2: focus, caret at 0
+
+## chromium, 200%: as built, then with the trial where it differs
+text-field filled label of the usual height
+    container 96 high, middles: value 64 prefix 64 suffix 64 icon 48
+text-field filled label [block-size:100px]
+    container 96 high, middles: value 64 prefix 64 suffix 64 icon 48
+text-field filled label stretched beside a higher field
+    container 292 high, middles: value 162 prefix 64 suffix 64 icon 48
+    container 292 high, middles: value 64 prefix 64 suffix 64 icon 48
+text-field filled label [min-block-size:100px]
+    container 96 high, middles: value 64 prefix 64 suffix 64 icon 48
+text-field filled label [block-size:40px]
+    container 96 high, middles: value 64 prefix 64 suffix 64 icon 48
+text-field filled label [--md-text-field-container-height:72px]
+    container 112 high, middles: value 64 prefix 64 suffix 64 icon 56
+text-field filled label [--md-text-field-container-height:72px;block-size:120px]
+    container 112 high, middles: value 64 prefix 64 suffix 64 icon 56
+text-field filled label [--md-text-field-input-line-height:30px]
+    container 102 high, middles: value 67 prefix 67 suffix 67 icon 51
+text-field filled label [--md-text-field-input-line-height:30px;block-size:100px]
+    container 102 high, middles: value 67 prefix 67 suffix 67 icon 51
+text-field filled label disabled [block-size:100px]
+    container 96 high, middles: value 64 prefix 64 suffix 64 icon 48
+text-field filled label number [block-size:100px]
+    container 96 high, middles: value 64 prefix 64 suffix 64 icon 48
+text-field filled label password [block-size:100px]
+    container 96 high, middles: value 64 prefix 64 suffix 64 icon 48
+text-field filled label search [block-size:100px]
+    container 96 high, middles: value 64 prefix 64 suffix 64 icon 48
+text-field filled label email [block-size:100px]
+    container 96 high, middles: value 64 prefix 64 suffix 64 icon 48
+text-field filled no label of the usual height
+    container 80 high, middles: value 40 prefix 40 suffix 40 icon 40
+text-field filled no label [block-size:100px]
+    container 80 high, middles: value 40 prefix 40 suffix 40 icon 40
+text-field filled no label stretched beside a higher field
+    container 292 high, middles: value 146 prefix 40 suffix 40 icon 40
+    container 292 high, middles: value 40 prefix 40 suffix 40 icon 40
+text-field filled no label [min-block-size:100px]
+    container 80 high, middles: value 40 prefix 40 suffix 40 icon 40
+text-field filled no label [block-size:40px]
+    container 80 high, middles: value 40 prefix 40 suffix 40 icon 40
+text-field filled no label [--md-text-field-container-height:72px]
+    container 96 high, middles: value 48 prefix 48 suffix 48 icon 48
+text-field filled no label [--md-text-field-container-height:72px;block-size:120px]
+    container 96 high, middles: value 48 prefix 48 suffix 48 icon 48
+text-field filled no label [--md-text-field-input-line-height:30px]
+    container 86 high, middles: value 43 prefix 43 suffix 43 icon 43
+text-field filled no label [--md-text-field-input-line-height:30px;block-size:100px]
+    container 86 high, middles: value 43 prefix 43 suffix 43 icon 43
+text-field filled no label disabled [block-size:100px]
+    container 80 high, middles: value 40 prefix 40 suffix 40 icon 40
+text-field filled no label number [block-size:100px]
+    container 80 high, middles: value 40 prefix 40 suffix 40 icon 40
+text-field filled no label password [block-size:100px]
+    container 80 high, middles: value 40 prefix 40 suffix 40 icon 40
+text-field filled no label search [block-size:100px]
+    container 80 high, middles: value 40 prefix 40 suffix 40 icon 40
+text-field filled no label email [block-size:100px]
+    container 80 high, middles: value 40 prefix 40 suffix 40 icon 40
+text-field outlined label of the usual height
+    container 80 high, middles: value 40 prefix 40 suffix 40 icon 40
+text-field outlined label [block-size:100px]
+    container 80 high, middles: value 40 prefix 40 suffix 40 icon 40
+text-field outlined label stretched beside a higher field
+    container 292 high, middles: value 146 prefix 40 suffix 40 icon 40
+    container 292 high, middles: value 40 prefix 40 suffix 40 icon 40
+text-field outlined label [min-block-size:100px]
+    container 80 high, middles: value 40 prefix 40 suffix 40 icon 40
+text-field outlined label [block-size:40px]
+    container 80 high, middles: value 40 prefix 40 suffix 40 icon 40
+text-field outlined label [--md-text-field-container-height:72px]
+    container 96 high, middles: value 48 prefix 48 suffix 48 icon 48
+text-field outlined label [--md-text-field-container-height:72px;block-size:120px]
+    container 96 high, middles: value 48 prefix 48 suffix 48 icon 48
+text-field outlined label [--md-text-field-input-line-height:30px]
+    container 86 high, middles: value 43 prefix 43 suffix 43 icon 43
+text-field outlined label [--md-text-field-input-line-height:30px;block-size:100px]
+    container 86 high, middles: value 43 prefix 43 suffix 43 icon 43
+text-field outlined label disabled [block-size:100px]
+    container 80 high, middles: value 40 prefix 40 suffix 40 icon 40
+text-field outlined label number [block-size:100px]
+    container 80 high, middles: value 40 prefix 40 suffix 40 icon 40
+text-field outlined label password [block-size:100px]
+    container 80 high, middles: value 40 prefix 40 suffix 40 icon 40
+text-field outlined label search [block-size:100px]
+    container 80 high, middles: value 40 prefix 40 suffix 40 icon 40
+text-field outlined label email [block-size:100px]
+    container 80 high, middles: value 40 prefix 40 suffix 40 icon 40
+text-field outlined no label of the usual height
+    container 80 high, middles: value 40 prefix 40 suffix 40 icon 40
+text-field outlined no label [block-size:100px]
+    container 80 high, middles: value 40 prefix 40 suffix 40 icon 40
+text-field outlined no label stretched beside a higher field
+    container 292 high, middles: value 146 prefix 40 suffix 40 icon 40
+    container 292 high, middles: value 40 prefix 40 suffix 40 icon 40
+text-field outlined no label [min-block-size:100px]
+    container 80 high, middles: value 40 prefix 40 suffix 40 icon 40
+text-field outlined no label [block-size:40px]
+    container 80 high, middles: value 40 prefix 40 suffix 40 icon 40
+text-field outlined no label [--md-text-field-container-height:72px]
+    container 96 high, middles: value 48 prefix 48 suffix 48 icon 48
+text-field outlined no label [--md-text-field-container-height:72px;block-size:120px]
+    container 96 high, middles: value 48 prefix 48 suffix 48 icon 48
+text-field outlined no label [--md-text-field-input-line-height:30px]
+    container 86 high, middles: value 43 prefix 43 suffix 43 icon 43
+text-field outlined no label [--md-text-field-input-line-height:30px;block-size:100px]
+    container 86 high, middles: value 43 prefix 43 suffix 43 icon 43
+text-field outlined no label disabled [block-size:100px]
+    container 80 high, middles: value 40 prefix 40 suffix 40 icon 40
+text-field outlined no label number [block-size:100px]
+    container 80 high, middles: value 40 prefix 40 suffix 40 icon 40
+text-field outlined no label password [block-size:100px]
+    container 80 high, middles: value 40 prefix 40 suffix 40 icon 40
+text-field outlined no label search [block-size:100px]
+    container 80 high, middles: value 40 prefix 40 suffix 40 icon 40
+text-field outlined no label email [block-size:100px]
+    container 80 high, middles: value 40 prefix 40 suffix 40 icon 40
+multiline-text-field filled label of the usual height
+    container 144 high, middles: value 64 prefix 64 suffix 64 icon 48
+multiline-text-field filled label [block-size:100px]
+    container 96 high, middles: value 64 prefix 64 suffix 64 icon 48
+multiline-text-field filled label stretched beside a higher field
+    container 292 high, middles: value 64 prefix 64 suffix 64 icon 48
+multiline-text-field filled no label of the usual height
+    container 128 high, middles: value 40 prefix 40 suffix 40 icon 40
+multiline-text-field filled no label [block-size:100px]
+    container 80 high, middles: value 40 prefix 40 suffix 40 icon 40
+multiline-text-field filled no label stretched beside a higher field
+    container 292 high, middles: value 40 prefix 40 suffix 40 icon 40
+multiline-text-field outlined label of the usual height
+    container 128 high, middles: value 40 prefix 40 suffix 40 icon 40
+multiline-text-field outlined label [block-size:100px]
+    container 80 high, middles: value 40 prefix 40 suffix 40 icon 40
+multiline-text-field outlined label stretched beside a higher field
+    container 292 high, middles: value 40 prefix 40 suffix 40 icon 40
+multiline-text-field outlined no label of the usual height
+    container 128 high, middles: value 40 prefix 40 suffix 40 icon 40
+multiline-text-field outlined no label [block-size:100px]
+    container 80 high, middles: value 40 prefix 40 suffix 40 icon 40
+multiline-text-field outlined no label stretched beside a higher field
+    container 292 high, middles: value 40 prefix 40 suffix 40 icon 40
+select filled label of the usual height
+    container 96 high, middles: value 64 prefix - suffix - icon 48
+select filled label [block-size:100px]
+    container 96 high, middles: value 64 prefix - suffix - icon 48
+select filled label stretched beside a higher field
+    container 292 high, middles: value 64 prefix - suffix - icon 48
+select filled no label of the usual height
+    container 80 high, middles: value 40 prefix - suffix - icon 40
+select filled no label [block-size:100px]
+    container 80 high, middles: value 40 prefix - suffix - icon 40
+select filled no label stretched beside a higher field
+    container 292 high, middles: value 40 prefix - suffix - icon 40
+select outlined label of the usual height
+    container 80 high, middles: value 40 prefix - suffix - icon 40
+select outlined label [block-size:100px]
+    container 80 high, middles: value 40 prefix - suffix - icon 40
+select outlined label stretched beside a higher field
+    container 292 high, middles: value 40 prefix - suffix - icon 40
+select outlined no label of the usual height
+    container 80 high, middles: value 40 prefix - suffix - icon 40
+select outlined no label [block-size:100px]
+    container 80 high, middles: value 40 prefix - suffix - icon 40
+select outlined no label stretched beside a higher field
+    container 292 high, middles: value 40 prefix - suffix - icon 40
+## firefox, 100%: as built, then with the trial where it differs
+text-field filled label of the usual height
+    container 56 high, middles: value 36 prefix 36 suffix 36 icon 28
+text-field filled label [block-size:100px]
+    container 80 high, middles: value 48 prefix 36 suffix 36 icon 28
+    container 80 high, middles: value 36 prefix 36 suffix 36 icon 28
+text-field filled label stretched beside a higher field
+    container 124 high, middles: value 70 prefix 36 suffix 36 icon 28
+    container 124 high, middles: value 36 prefix 36 suffix 36 icon 28
+text-field filled label [min-block-size:100px]
+    container 80 high, middles: value 48 prefix 36 suffix 36 icon 28
+    container 80 high, middles: value 36 prefix 36 suffix 36 icon 28
+text-field filled label [block-size:40px]
+    container 56 high, middles: value 36 prefix 36 suffix 36 icon 28
+text-field filled label [--md-text-field-container-height:72px]
+    container 72 high, middles: value 36 prefix 36 suffix 36 icon 36
+text-field filled label [--md-text-field-container-height:72px;block-size:120px]
+    container 100 high, middles: value 50 prefix 36 suffix 36 icon 36
+    container 100 high, middles: value 36 prefix 36 suffix 36 icon 36
+text-field filled label [--md-text-field-input-line-height:30px]
+    container 56 high, middles: value 36 prefix 36 suffix 36 icon 28
+text-field filled label [--md-text-field-input-line-height:30px;block-size:100px]
+    container 80 high, middles: value 48 prefix 36 suffix 36 icon 28
+    container 80 high, middles: value 36 prefix 36 suffix 36 icon 28
+text-field filled label disabled [block-size:100px]
+    container 80 high, middles: value 48 prefix 36 suffix 36 icon 28
+    container 80 high, middles: value 36 prefix 36 suffix 36 icon 28
+text-field filled label number [block-size:100px]
+    container 80 high, middles: value 48 prefix 36 suffix 36 icon 28
+    container 80 high, middles: value 36 prefix 36 suffix 36 icon 28
+text-field filled label password [block-size:100px]
+    container 80 high, middles: value 48 prefix 36 suffix 36 icon 28
+    container 80 high, middles: value 36 prefix 36 suffix 36 icon 28
+text-field filled label search [block-size:100px]
+    container 80 high, middles: value 48 prefix 36 suffix 36 icon 28
+    container 80 high, middles: value 36 prefix 36 suffix 36 icon 28
+text-field filled label email [block-size:100px]
+    container 80 high, middles: value 48 prefix 36 suffix 36 icon 28
+    container 80 high, middles: value 36 prefix 36 suffix 36 icon 28
+text-field filled no label of the usual height
+    container 56 high, middles: value 28 prefix 28 suffix 28 icon 28
+text-field filled no label [block-size:100px]
+    container 80 high, middles: value 40 prefix 28 suffix 28 icon 28
+    container 80 high, middles: value 28 prefix 28 suffix 28 icon 28
+text-field filled no label stretched beside a higher field
+    container 124 high, middles: value 62 prefix 28 suffix 28 icon 28
+    container 124 high, middles: value 28 prefix 28 suffix 28 icon 28
+text-field filled no label [min-block-size:100px]
+    container 80 high, middles: value 40 prefix 28 suffix 28 icon 28
+    container 80 high, middles: value 28 prefix 28 suffix 28 icon 28
+text-field filled no label [block-size:40px]
+    container 56 high, middles: value 28 prefix 28 suffix 28 icon 28
+text-field filled no label [--md-text-field-container-height:72px]
+    container 72 high, middles: value 36 prefix 36 suffix 36 icon 36
+text-field filled no label [--md-text-field-container-height:72px;block-size:120px]
+    container 100 high, middles: value 50 prefix 36 suffix 36 icon 36
+    container 100 high, middles: value 36 prefix 36 suffix 36 icon 36
+text-field filled no label [--md-text-field-input-line-height:30px]
+    container 56 high, middles: value 28 prefix 28 suffix 28 icon 28
+text-field filled no label [--md-text-field-input-line-height:30px;block-size:100px]
+    container 80 high, middles: value 40 prefix 28 suffix 28 icon 28
+    container 80 high, middles: value 28 prefix 28 suffix 28 icon 28
+text-field filled no label disabled [block-size:100px]
+    container 80 high, middles: value 40 prefix 28 suffix 28 icon 28
+    container 80 high, middles: value 28 prefix 28 suffix 28 icon 28
+text-field filled no label number [block-size:100px]
+    container 80 high, middles: value 40 prefix 28 suffix 28 icon 28
+    container 80 high, middles: value 28 prefix 28 suffix 28 icon 28
+text-field filled no label password [block-size:100px]
+    container 80 high, middles: value 40 prefix 28 suffix 28 icon 28
+    container 80 high, middles: value 28 prefix 28 suffix 28 icon 28
+text-field filled no label search [block-size:100px]
+    container 80 high, middles: value 40 prefix 28 suffix 28 icon 28
+    container 80 high, middles: value 28 prefix 28 suffix 28 icon 28
+text-field filled no label email [block-size:100px]
+    container 80 high, middles: value 40 prefix 28 suffix 28 icon 28
+    container 80 high, middles: value 28 prefix 28 suffix 28 icon 28
+text-field outlined label of the usual height
+    container 56 high, middles: value 28 prefix 28 suffix 28 icon 28
+text-field outlined label [block-size:100px]
+    container 80 high, middles: value 40 prefix 28 suffix 28 icon 28
+    container 80 high, middles: value 28 prefix 28 suffix 28 icon 28
+text-field outlined label stretched beside a higher field
+    container 124 high, middles: value 62 prefix 28 suffix 28 icon 28
+    container 124 high, middles: value 28 prefix 28 suffix 28 icon 28
+text-field outlined label [min-block-size:100px]
+    container 80 high, middles: value 40 prefix 28 suffix 28 icon 28
+    container 80 high, middles: value 28 prefix 28 suffix 28 icon 28
+text-field outlined label [block-size:40px]
+    container 56 high, middles: value 28 prefix 28 suffix 28 icon 28
+text-field outlined label [--md-text-field-container-height:72px]
+    container 72 high, middles: value 36 prefix 36 suffix 36 icon 36
+text-field outlined label [--md-text-field-container-height:72px;block-size:120px]
+    container 100 high, middles: value 50 prefix 36 suffix 36 icon 36
+    container 100 high, middles: value 36 prefix 36 suffix 36 icon 36
+text-field outlined label [--md-text-field-input-line-height:30px]
+    container 56 high, middles: value 28 prefix 28 suffix 28 icon 28
+text-field outlined label [--md-text-field-input-line-height:30px;block-size:100px]
+    container 80 high, middles: value 40 prefix 28 suffix 28 icon 28
+    container 80 high, middles: value 28 prefix 28 suffix 28 icon 28
+text-field outlined label disabled [block-size:100px]
+    container 80 high, middles: value 40 prefix 28 suffix 28 icon 28
+    container 80 high, middles: value 28 prefix 28 suffix 28 icon 28
+text-field outlined label number [block-size:100px]
+    container 80 high, middles: value 40 prefix 28 suffix 28 icon 28
+    container 80 high, middles: value 28 prefix 28 suffix 28 icon 28
+text-field outlined label password [block-size:100px]
+    container 80 high, middles: value 40 prefix 28 suffix 28 icon 28
+    container 80 high, middles: value 28 prefix 28 suffix 28 icon 28
+text-field outlined label search [block-size:100px]
+    container 80 high, middles: value 40 prefix 28 suffix 28 icon 28
+    container 80 high, middles: value 28 prefix 28 suffix 28 icon 28
+text-field outlined label email [block-size:100px]
+    container 80 high, middles: value 40 prefix 28 suffix 28 icon 28
+    container 80 high, middles: value 28 prefix 28 suffix 28 icon 28
+text-field outlined no label of the usual height
+    container 56 high, middles: value 28 prefix 28 suffix 28 icon 28
+text-field outlined no label [block-size:100px]
+    container 80 high, middles: value 40 prefix 28 suffix 28 icon 28
+    container 80 high, middles: value 28 prefix 28 suffix 28 icon 28
+text-field outlined no label stretched beside a higher field
+    container 124 high, middles: value 62 prefix 28 suffix 28 icon 28
+    container 124 high, middles: value 28 prefix 28 suffix 28 icon 28
+text-field outlined no label [min-block-size:100px]
+    container 80 high, middles: value 40 prefix 28 suffix 28 icon 28
+    container 80 high, middles: value 28 prefix 28 suffix 28 icon 28
+text-field outlined no label [block-size:40px]
+    container 56 high, middles: value 28 prefix 28 suffix 28 icon 28
+text-field outlined no label [--md-text-field-container-height:72px]
+    container 72 high, middles: value 36 prefix 36 suffix 36 icon 36
+text-field outlined no label [--md-text-field-container-height:72px;block-size:120px]
+    container 100 high, middles: value 50 prefix 36 suffix 36 icon 36
+    container 100 high, middles: value 36 prefix 36 suffix 36 icon 36
+text-field outlined no label [--md-text-field-input-line-height:30px]
+    container 56 high, middles: value 28 prefix 28 suffix 28 icon 28
+text-field outlined no label [--md-text-field-input-line-height:30px;block-size:100px]
+    container 80 high, middles: value 40 prefix 28 suffix 28 icon 28
+    container 80 high, middles: value 28 prefix 28 suffix 28 icon 28
+text-field outlined no label disabled [block-size:100px]
+    container 80 high, middles: value 40 prefix 28 suffix 28 icon 28
+    container 80 high, middles: value 28 prefix 28 suffix 28 icon 28
+text-field outlined no label number [block-size:100px]
+    container 80 high, middles: value 40 prefix 28 suffix 28 icon 28
+    container 80 high, middles: value 28 prefix 28 suffix 28 icon 28
+text-field outlined no label password [block-size:100px]
+    container 80 high, middles: value 40 prefix 28 suffix 28 icon 28
+    container 80 high, middles: value 28 prefix 28 suffix 28 icon 28
+text-field outlined no label search [block-size:100px]
+    container 80 high, middles: value 40 prefix 28 suffix 28 icon 28
+    container 80 high, middles: value 28 prefix 28 suffix 28 icon 28
+text-field outlined no label email [block-size:100px]
+    container 80 high, middles: value 40 prefix 28 suffix 28 icon 28
+    container 80 high, middles: value 28 prefix 28 suffix 28 icon 28
+multiline-text-field filled label of the usual height
+    container 56 high, middles: value 36 prefix 36 suffix 36 icon 28
+multiline-text-field filled label [block-size:100px]
+    container 80 high, middles: value 36 prefix 36 suffix 36 icon 28
+multiline-text-field filled label stretched beside a higher field
+    container 124 high, middles: value 36 prefix 36 suffix 36 icon 28
+multiline-text-field filled no label of the usual height
+    container 56 high, middles: value 28 prefix 28 suffix 28 icon 28
+multiline-text-field filled no label [block-size:100px]
+    container 80 high, middles: value 28 prefix 28 suffix 28 icon 28
+multiline-text-field filled no label stretched beside a higher field
+    container 124 high, middles: value 28 prefix 28 suffix 28 icon 28
+multiline-text-field outlined label of the usual height
+    container 56 high, middles: value 28 prefix 28 suffix 28 icon 28
+multiline-text-field outlined label [block-size:100px]
+    container 80 high, middles: value 28 prefix 28 suffix 28 icon 28
+multiline-text-field outlined label stretched beside a higher field
+    container 124 high, middles: value 28 prefix 28 suffix 28 icon 28
+multiline-text-field outlined no label of the usual height
+    container 56 high, middles: value 28 prefix 28 suffix 28 icon 28
+multiline-text-field outlined no label [block-size:100px]
+    container 80 high, middles: value 28 prefix 28 suffix 28 icon 28
+multiline-text-field outlined no label stretched beside a higher field
+    container 124 high, middles: value 28 prefix 28 suffix 28 icon 28
+select filled label of the usual height
+    container 56 high, middles: value 36 prefix - suffix - icon 28
+select filled label [block-size:100px]
+    container 80 high, middles: value 36 prefix - suffix - icon 28
+select filled label stretched beside a higher field
+    container 124 high, middles: value 36 prefix - suffix - icon 28
+select filled no label of the usual height
+    container 56 high, middles: value 28 prefix - suffix - icon 28
+select filled no label [block-size:100px]
+    container 80 high, middles: value 28 prefix - suffix - icon 28
+select filled no label stretched beside a higher field
+    container 124 high, middles: value 28 prefix - suffix - icon 28
+select outlined label of the usual height
+    container 56 high, middles: value 28 prefix - suffix - icon 28
+select outlined label [block-size:100px]
+    container 80 high, middles: value 28 prefix - suffix - icon 28
+select outlined label stretched beside a higher field
+    container 124 high, middles: value 28 prefix - suffix - icon 28
+select outlined no label of the usual height
+    container 56 high, middles: value 28 prefix - suffix - icon 28
+select outlined no label [block-size:100px]
+    container 80 high, middles: value 28 prefix - suffix - icon 28
+select outlined no label stretched beside a higher field
+    container 124 high, middles: value 28 prefix - suffix - icon 28
+
+### firefox: a press 40px after the start of a value of 10 digits, as built, then with the trial where it differs
+text-field filled label of the usual height, at 36px, without the focus: focus, caret at 4
+text-field filled label of the usual height, at 36px, with the focus and the caret at 2: focus, caret at 4
+text-field filled label of the usual height, at 52px, without the focus: focus, caret at 4
+text-field filled label of the usual height, at 52px, with the focus and the caret at 2: focus, caret at 2
+text-field filled label [block-size:100px], at 4px, without the focus: focus, caret at 10
+text-field filled label [block-size:100px], at 4px, with the focus and the caret at 2: focus, caret at 2
+text-field filled label [block-size:100px], at 36px, without the focus: focus, caret at 4
+text-field filled label [block-size:100px], at 36px, with the focus and the caret at 2: focus, caret at 4
+text-field filled label [block-size:100px], at 62px, without the focus: focus, caret at 10
+    text-field filled label [block-size:100px], at 62px, without the focus: focus, caret at 4
+text-field filled label [block-size:100px], at 62px, with the focus and the caret at 2: focus, caret at 10
+    text-field filled label [block-size:100px], at 62px, with the focus and the caret at 2: focus, caret at 2
+text-field filled label [block-size:100px], at 76px, without the focus: focus, caret at 10
+    text-field filled label [block-size:100px], at 76px, without the focus: focus, caret at 2
+text-field filled label [block-size:100px], at 76px, with the focus and the caret at 2: focus, caret at 2
+text-field outlined label [block-size:100px], at 4px, without the focus: focus, caret at 10
+text-field outlined label [block-size:100px], at 4px, with the focus and the caret at 2: focus, caret at 2
+text-field outlined label [block-size:100px], at 28px, without the focus: focus, caret at 4
+text-field outlined label [block-size:100px], at 28px, with the focus and the caret at 2: focus, caret at 4
+text-field outlined label [block-size:100px], at 58px, without the focus: focus, caret at 10
+    text-field outlined label [block-size:100px], at 58px, without the focus: focus, caret at 4
+text-field outlined label [block-size:100px], at 58px, with the focus and the caret at 2: focus, caret at 10
+    text-field outlined label [block-size:100px], at 58px, with the focus and the caret at 2: focus, caret at 2
+text-field outlined label [block-size:100px], at 76px, without the focus: focus, caret at 10
+    text-field outlined label [block-size:100px], at 76px, without the focus: focus, caret at 2
+text-field outlined label [block-size:100px], at 76px, with the focus and the caret at 2: focus, caret at 2
+## webkit, 100%: as built, then with the trial where it differs
+text-field filled label of the usual height
+    container 56 high, middles: value 36 prefix 36 suffix 36 icon 28
+text-field filled label [block-size:100px]
+    container 80 high, middles: value 48 prefix 36 suffix 36 icon 28
+    container 80 high, middles: value 36 prefix 36 suffix 36 icon 28
+text-field filled label stretched beside a higher field
+    container 124 high, middles: value 70 prefix 36 suffix 36 icon 28
+    container 124 high, middles: value 36 prefix 36 suffix 36 icon 28
+text-field filled label [min-block-size:100px]
+    container 80 high, middles: value 48 prefix 36 suffix 36 icon 28
+    container 80 high, middles: value 36 prefix 36 suffix 36 icon 28
+text-field filled label [block-size:40px]
+    container 56 high, middles: value 36 prefix 36 suffix 36 icon 28
+text-field filled label [--md-text-field-container-height:72px]
+    container 72 high, middles: value 36 prefix 36 suffix 36 icon 36
+text-field filled label [--md-text-field-container-height:72px;block-size:120px]
+    container 100 high, middles: value 50 prefix 36 suffix 36 icon 36
+    container 100 high, middles: value 36 prefix 36 suffix 36 icon 36
+text-field filled label [--md-text-field-input-line-height:30px]
+    container 56 high, middles: value 36 prefix 36 suffix 36 icon 28
+text-field filled label [--md-text-field-input-line-height:30px;block-size:100px]
+    container 80 high, middles: value 48 prefix 36 suffix 36 icon 28
+    container 80 high, middles: value 36 prefix 36 suffix 36 icon 28
+text-field filled label disabled [block-size:100px]
+    container 80 high, middles: value 48 prefix 36 suffix 36 icon 28
+    container 80 high, middles: value 36 prefix 36 suffix 36 icon 28
+text-field filled label number [block-size:100px]
+    container 80 high, middles: value 48 prefix 36 suffix 36 icon 28
+    container 80 high, middles: value 36 prefix 36 suffix 36 icon 28
+text-field filled label password [block-size:100px]
+    container 80 high, middles: value 48 prefix 36 suffix 36 icon 28
+    container 80 high, middles: value 36 prefix 36 suffix 36 icon 28
+text-field filled label search [block-size:100px]
+    container 80 high, middles: value 48 prefix 36 suffix 36 icon 28
+    container 80 high, middles: value 36 prefix 36 suffix 36 icon 28
+text-field filled label email [block-size:100px]
+    container 80 high, middles: value 48 prefix 36 suffix 36 icon 28
+    container 80 high, middles: value 36 prefix 36 suffix 36 icon 28
+text-field filled no label of the usual height
+    container 56 high, middles: value 28 prefix 28 suffix 28 icon 28
+text-field filled no label [block-size:100px]
+    container 80 high, middles: value 40 prefix 28 suffix 28 icon 28
+    container 80 high, middles: value 28 prefix 28 suffix 28 icon 28
+text-field filled no label stretched beside a higher field
+    container 124 high, middles: value 62 prefix 28 suffix 28 icon 28
+    container 124 high, middles: value 28 prefix 28 suffix 28 icon 28
+text-field filled no label [min-block-size:100px]
+    container 80 high, middles: value 40 prefix 28 suffix 28 icon 28
+    container 80 high, middles: value 28 prefix 28 suffix 28 icon 28
+text-field filled no label [block-size:40px]
+    container 56 high, middles: value 28 prefix 28 suffix 28 icon 28
+text-field filled no label [--md-text-field-container-height:72px]
+    container 72 high, middles: value 36 prefix 36 suffix 36 icon 36
+text-field filled no label [--md-text-field-container-height:72px;block-size:120px]
+    container 100 high, middles: value 50 prefix 36 suffix 36 icon 36
+    container 100 high, middles: value 36 prefix 36 suffix 36 icon 36
+text-field filled no label [--md-text-field-input-line-height:30px]
+    container 56 high, middles: value 28 prefix 28 suffix 28 icon 28
+text-field filled no label [--md-text-field-input-line-height:30px;block-size:100px]
+    container 80 high, middles: value 40 prefix 28 suffix 28 icon 28
+    container 80 high, middles: value 28 prefix 28 suffix 28 icon 28
+text-field filled no label disabled [block-size:100px]
+    container 80 high, middles: value 40 prefix 28 suffix 28 icon 28
+    container 80 high, middles: value 28 prefix 28 suffix 28 icon 28
+text-field filled no label number [block-size:100px]
+    container 80 high, middles: value 40 prefix 28 suffix 28 icon 28
+    container 80 high, middles: value 28 prefix 28 suffix 28 icon 28
+text-field filled no label password [block-size:100px]
+    container 80 high, middles: value 40 prefix 28 suffix 28 icon 28
+    container 80 high, middles: value 28 prefix 28 suffix 28 icon 28
+text-field filled no label search [block-size:100px]
+    container 80 high, middles: value 40 prefix 28 suffix 28 icon 28
+    container 80 high, middles: value 28 prefix 28 suffix 28 icon 28
+text-field filled no label email [block-size:100px]
+    container 80 high, middles: value 40 prefix 28 suffix 28 icon 28
+    container 80 high, middles: value 28 prefix 28 suffix 28 icon 28
+text-field outlined label of the usual height
+    container 56 high, middles: value 28 prefix 28 suffix 28 icon 28
+text-field outlined label [block-size:100px]
+    container 80 high, middles: value 40 prefix 28 suffix 28 icon 28
+    container 80 high, middles: value 28 prefix 28 suffix 28 icon 28
+text-field outlined label stretched beside a higher field
+    container 124 high, middles: value 62 prefix 28 suffix 28 icon 28
+    container 124 high, middles: value 28 prefix 28 suffix 28 icon 28
+text-field outlined label [min-block-size:100px]
+    container 80 high, middles: value 40 prefix 28 suffix 28 icon 28
+    container 80 high, middles: value 28 prefix 28 suffix 28 icon 28
+text-field outlined label [block-size:40px]
+    container 56 high, middles: value 28 prefix 28 suffix 28 icon 28
+text-field outlined label [--md-text-field-container-height:72px]
+    container 72 high, middles: value 36 prefix 36 suffix 36 icon 36
+text-field outlined label [--md-text-field-container-height:72px;block-size:120px]
+    container 100 high, middles: value 50 prefix 36 suffix 36 icon 36
+    container 100 high, middles: value 36 prefix 36 suffix 36 icon 36
+text-field outlined label [--md-text-field-input-line-height:30px]
+    container 56 high, middles: value 28 prefix 28 suffix 28 icon 28
+text-field outlined label [--md-text-field-input-line-height:30px;block-size:100px]
+    container 80 high, middles: value 40 prefix 28 suffix 28 icon 28
+    container 80 high, middles: value 28 prefix 28 suffix 28 icon 28
+text-field outlined label disabled [block-size:100px]
+    container 80 high, middles: value 40 prefix 28 suffix 28 icon 28
+    container 80 high, middles: value 28 prefix 28 suffix 28 icon 28
+text-field outlined label number [block-size:100px]
+    container 80 high, middles: value 40 prefix 28 suffix 28 icon 28
+    container 80 high, middles: value 28 prefix 28 suffix 28 icon 28
+text-field outlined label password [block-size:100px]
+    container 80 high, middles: value 40 prefix 28 suffix 28 icon 28
+    container 80 high, middles: value 28 prefix 28 suffix 28 icon 28
+text-field outlined label search [block-size:100px]
+    container 80 high, middles: value 40 prefix 28 suffix 28 icon 28
+    container 80 high, middles: value 28 prefix 28 suffix 28 icon 28
+text-field outlined label email [block-size:100px]
+    container 80 high, middles: value 40 prefix 28 suffix 28 icon 28
+    container 80 high, middles: value 28 prefix 28 suffix 28 icon 28
+text-field outlined no label of the usual height
+    container 56 high, middles: value 28 prefix 28 suffix 28 icon 28
+text-field outlined no label [block-size:100px]
+    container 80 high, middles: value 40 prefix 28 suffix 28 icon 28
+    container 80 high, middles: value 28 prefix 28 suffix 28 icon 28
+text-field outlined no label stretched beside a higher field
+    container 124 high, middles: value 62 prefix 28 suffix 28 icon 28
+    container 124 high, middles: value 28 prefix 28 suffix 28 icon 28
+text-field outlined no label [min-block-size:100px]
+    container 80 high, middles: value 40 prefix 28 suffix 28 icon 28
+    container 80 high, middles: value 28 prefix 28 suffix 28 icon 28
+text-field outlined no label [block-size:40px]
+    container 56 high, middles: value 28 prefix 28 suffix 28 icon 28
+text-field outlined no label [--md-text-field-container-height:72px]
+    container 72 high, middles: value 36 prefix 36 suffix 36 icon 36
+text-field outlined no label [--md-text-field-container-height:72px;block-size:120px]
+    container 100 high, middles: value 50 prefix 36 suffix 36 icon 36
+    container 100 high, middles: value 36 prefix 36 suffix 36 icon 36
+text-field outlined no label [--md-text-field-input-line-height:30px]
+    container 56 high, middles: value 28 prefix 28 suffix 28 icon 28
+text-field outlined no label [--md-text-field-input-line-height:30px;block-size:100px]
+    container 80 high, middles: value 40 prefix 28 suffix 28 icon 28
+    container 80 high, middles: value 28 prefix 28 suffix 28 icon 28
+text-field outlined no label disabled [block-size:100px]
+    container 80 high, middles: value 40 prefix 28 suffix 28 icon 28
+    container 80 high, middles: value 28 prefix 28 suffix 28 icon 28
+text-field outlined no label number [block-size:100px]
+    container 80 high, middles: value 40 prefix 28 suffix 28 icon 28
+    container 80 high, middles: value 28 prefix 28 suffix 28 icon 28
+text-field outlined no label password [block-size:100px]
+    container 80 high, middles: value 40 prefix 28 suffix 28 icon 28
+    container 80 high, middles: value 28 prefix 28 suffix 28 icon 28
+text-field outlined no label search [block-size:100px]
+    container 80 high, middles: value 40 prefix 28 suffix 28 icon 28
+    container 80 high, middles: value 28 prefix 28 suffix 28 icon 28
+text-field outlined no label email [block-size:100px]
+    container 80 high, middles: value 40 prefix 28 suffix 28 icon 28
+    container 80 high, middles: value 28 prefix 28 suffix 28 icon 28
+multiline-text-field filled label of the usual height
+    container 56 high, middles: value 36 prefix 36 suffix 36 icon 28
+multiline-text-field filled label [block-size:100px]
+    container 80 high, middles: value 36 prefix 36 suffix 36 icon 28
+multiline-text-field filled label stretched beside a higher field
+    container 124 high, middles: value 36 prefix 36 suffix 36 icon 28
+multiline-text-field filled no label of the usual height
+    container 56 high, middles: value 28 prefix 28 suffix 28 icon 28
+multiline-text-field filled no label [block-size:100px]
+    container 80 high, middles: value 28 prefix 28 suffix 28 icon 28
+multiline-text-field filled no label stretched beside a higher field
+    container 124 high, middles: value 28 prefix 28 suffix 28 icon 28
+multiline-text-field outlined label of the usual height
+    container 56 high, middles: value 28 prefix 28 suffix 28 icon 28
+multiline-text-field outlined label [block-size:100px]
+    container 80 high, middles: value 28 prefix 28 suffix 28 icon 28
+multiline-text-field outlined label stretched beside a higher field
+    container 124 high, middles: value 28 prefix 28 suffix 28 icon 28
+multiline-text-field outlined no label of the usual height
+    container 56 high, middles: value 28 prefix 28 suffix 28 icon 28
+multiline-text-field outlined no label [block-size:100px]
+    container 80 high, middles: value 28 prefix 28 suffix 28 icon 28
+multiline-text-field outlined no label stretched beside a higher field
+    container 124 high, middles: value 28 prefix 28 suffix 28 icon 28
+select filled label of the usual height
+    container 56 high, middles: value 36 prefix - suffix - icon 28
+select filled label [block-size:100px]
+    container 80 high, middles: value 36 prefix - suffix - icon 28
+select filled label stretched beside a higher field
+    container 124 high, middles: value 36 prefix - suffix - icon 28
+select filled no label of the usual height
+    container 56 high, middles: value 28 prefix - suffix - icon 28
+select filled no label [block-size:100px]
+    container 80 high, middles: value 28 prefix - suffix - icon 28
+select filled no label stretched beside a higher field
+    container 124 high, middles: value 28 prefix - suffix - icon 28
+select outlined label of the usual height
+    container 56 high, middles: value 28 prefix - suffix - icon 28
+select outlined label [block-size:100px]
+    container 80 high, middles: value 28 prefix - suffix - icon 28
+select outlined label stretched beside a higher field
+    container 124 high, middles: value 28 prefix - suffix - icon 28
+select outlined no label of the usual height
+    container 56 high, middles: value 28 prefix - suffix - icon 28
+select outlined no label [block-size:100px]
+    container 80 high, middles: value 28 prefix - suffix - icon 28
+select outlined no label stretched beside a higher field
+    container 124 high, middles: value 28 prefix - suffix - icon 28
+
+### webkit: a press 40px after the start of a value of 10 digits, as built, then with the trial where it differs
+text-field filled label of the usual height, at 36px, without the focus: focus, caret at 4
+text-field filled label of the usual height, at 36px, with the focus and the caret at 2: focus, caret at 4
+text-field filled label of the usual height, at 52px, without the focus: focus, caret at 0
+text-field filled label of the usual height, at 52px, with the focus and the caret at 2: focus, caret at 0
+text-field filled label [block-size:100px], at 4px, without the focus: focus, caret at 0
+text-field filled label [block-size:100px], at 4px, with the focus and the caret at 2: focus, caret at 0
+text-field filled label [block-size:100px], at 36px, without the focus: focus, caret at 4
+text-field filled label [block-size:100px], at 36px, with the focus and the caret at 2: focus, caret at 4
+text-field filled label [block-size:100px], at 62px, without the focus: focus, caret at 10
+    text-field filled label [block-size:100px], at 62px, without the focus: focus, caret at 0
+text-field filled label [block-size:100px], at 62px, with the focus and the caret at 2: focus, caret at 10
+    text-field filled label [block-size:100px], at 62px, with the focus and the caret at 2: focus, caret at 0
+text-field filled label [block-size:100px], at 76px, without the focus: focus, caret at 0
+text-field filled label [block-size:100px], at 76px, with the focus and the caret at 2: focus, caret at 0
+text-field outlined label [block-size:100px], at 4px, without the focus: focus, caret at 0
+text-field outlined label [block-size:100px], at 4px, with the focus and the caret at 2: focus, caret at 0
+text-field outlined label [block-size:100px], at 28px, without the focus: focus, caret at 4
+text-field outlined label [block-size:100px], at 28px, with the focus and the caret at 2: focus, caret at 4
+text-field outlined label [block-size:100px], at 58px, without the focus: focus, caret at 10
+    text-field outlined label [block-size:100px], at 58px, without the focus: focus, caret at 0
+text-field outlined label [block-size:100px], at 58px, with the focus and the caret at 2: focus, caret at 10
+    text-field outlined label [block-size:100px], at 58px, with the focus and the caret at 2: focus, caret at 0
+text-field outlined label [block-size:100px], at 76px, without the focus: focus, caret at 0
+text-field outlined label [block-size:100px], at 76px, with the focus and the caret at 2: focus, caret at 0

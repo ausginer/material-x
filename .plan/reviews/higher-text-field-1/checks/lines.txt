@@ -1,0 +1,98 @@
+The readings of probes/lines.browser.test.ts.txt: the sources of 6f0d77d17 -> 37d4968cd. In V, the button is the host, whose box is not the button's, so its number says nothing. In U, a "2" at 60px is a press outside the field.
+
+S empty second of three, left
+   chromium: "field 10, native 5, of 10" -> "field 5, native 5, of 10"
+   firefox: "field 10, native 5, of 10" -> "field 5, native 5, of 10"
+   webkit: "field 0, native 5, of 10" -> "field 5, native 5, of 10"
+S empty second of three, right
+   chromium: "field 10, native 5, of 10" -> "field 5, native 5, of 10"
+   firefox: "field 10, native 5, of 10" -> "field 5, native 5, of 10"
+   webkit: "field 0, native 5, of 10" -> "field 5, native 5, of 10"
+S empty last line, left
+   chromium: "field 10, native 10, of 10" -> "field 10, native 10, of 10"
+   firefox: "field 10, native 10, of 10" -> "field 1, native 10, of 10"
+   webkit: "field 0, native 10, of 10" -> "field 0, native 10, of 10"
+S empty last line, right
+   chromium: "field 10, native 10, of 10" -> "field 10, native 10, of 10"
+   firefox: "field 10, native 10, of 10" -> "field 1, native 10, of 10"
+   webkit: "field 0, native 10, of 10" -> "field 0, native 10, of 10"
+S empty first line, left
+   chromium: "field 5, native 0, of 5" -> "field 0, native 0, of 5"
+   firefox: "field 5, native 0, of 5" -> "field 0, native 0, of 5"
+   webkit: "field 0, native 0, of 5" -> "field 0, native 0, of 5"
+S empty first line, right
+   chromium: "field 5, native 0, of 5" -> "field 0, native 0, of 5"
+   firefox: "field 5, native 0, of 5" -> "field 0, native 0, of 5"
+   webkit: "field 0, native 0, of 5" -> "field 0, native 0, of 5"
+S second of three, left
+   chromium: "field 14, native 5, of 14" -> "field 5, native 5, of 14"
+   firefox: "field 14, native 5, of 14" -> "field 5, native 5, of 14"
+   webkit: "field 0, native 5, of 14" -> "field 5, native 5, of 14"
+S second of three, right
+   chromium: "field 14, native 9, of 14" -> "field 9, native 9, of 14"
+   firefox: "field 14, native 9, of 14" -> "field 9, native 9, of 14"
+   webkit: "field 0, native 9, of 14" -> "field 9, native 9, of 14"
+S last of three, left
+   chromium: "field 14, native 10, of 14" -> "field 10, native 10, of 14"
+   firefox: "field 14, native 10, of 14" -> "field 10, native 10, of 14"
+   webkit: "field 0, native 10, of 14" -> "field 10, native 10, of 14"
+S last of three, right
+   chromium: "field 14, native 14, of 14" -> "field 14, native 14, of 14"
+   firefox: "field 14, native 14, of 14" -> "field 14, native 14, of 14"
+   webkit: "field 0, native 14, of 14" -> "field 14, native 14, of 14"
+T block-size:200px; lead column
+   chromium: [0,"of 11","control",168] -> [11,"of 11","control",168]
+   firefox: [11,"of 11","control",168] -> [1,"of 11","control",168]
+   webkit: [0,"of 11","control",168] -> [11,"of 11","control",168]
+T block-size:200px; trail column
+   chromium: [0,"of 11","control",168] -> [11,"of 11","control",168]
+   firefox: [11,"of 11","control",168] -> [1,"of 11","control",168]
+   webkit: [0,"of 11","control",168] -> [11,"of 11","control",168]
+T block-size:200px; left
+   chromium: [0,"of 11","control",168] -> [11,"of 11","control",168]
+   firefox: [11,"of 11","control",168] -> [1,"of 11","control",168]
+   webkit: [0,"of 11","control",168] -> [11,"of 11","control",168]
+T block-size:200px; right
+   chromium: [0,"of 11","control",168] -> [11,"of 11","control",168]
+   firefox: [11,"of 11","control",168] -> [1,"of 11","control",168]
+   webkit: [0,"of 11","control",168] -> [11,"of 11","control",168]
+T block-size:200px; just under text
+   chromium: [0,"of 11","control",168] -> [11,"of 11","control",168]
+   firefox: [11,"of 11","control",168] -> [1,"of 11","control",168]
+   webkit: [0,"of 11","control",168] -> [11,"of 11","control",168]
+T block-size:120px; lead column
+   chromium: [0,"of 11","control",88] -> [11,"of 11","control",88]
+   firefox: [11,"of 11","control",88] -> [1,"of 11","control",88]
+   webkit: [0,"of 11","control",88] -> [11,"of 11","control",88]
+T block-size:120px; trail column
+   chromium: [0,"of 11","control",88] -> [11,"of 11","control",88]
+   firefox: [11,"of 11","control",88] -> [1,"of 11","control",88]
+   webkit: [0,"of 11","control",88] -> [11,"of 11","control",88]
+T block-size:120px; left
+   chromium: [0,"of 11","control",88] -> [11,"of 11","control",88]
+   firefox: [11,"of 11","control",88] -> [1,"of 11","control",88]
+   webkit: [0,"of 11","control",88] -> [11,"of 11","control",88]
+T block-size:120px; right
+   chromium: [0,"of 11","control",88] -> [11,"of 11","control",88]
+   firefox: [11,"of 11","control",88] -> [1,"of 11","control",88]
+   webkit: [0,"of 11","control",88] -> [11,"of 11","control",88]
+T block-size:120px; just under text
+   chromium: [0,"of 11","control",88] -> [11,"of 11","control",88]
+   firefox: [11,"of 11","control",88] -> [1,"of 11","control",88]
+   webkit: [0,"of 11","control",88] -> [11,"of 11","control",88]
+U wrong places beside a line of 24, 40 and 60px
+   chromium: {"mx-text-field,24px,top,right":0,"mx-text-field,24px,mid,right":0,"mx-text-field,24px,bottom,right":0,"mx-multiline-text-field,24px,top,left":2,"mx-multiline-text-field,24px,top,right":2,"mx-multiline-text-field,24px,mid,left":2,"mx-multiline-text-field,24px,mid,right":2,"mx-multiline-text-field,24px,bottom,left":2,"mx-multiline-text-field,24px,bottom,right":2,"mx-text-field,40px,top,right":0,"mx-text-field,40px,mid,right":0,"mx-text-field,40px,bottom,right":0,"mx-multiline-text-field,40px,top,left":2,"mx-multiline-text-field,40px,top,right":2,"mx-multiline-text-field,40px,mid,left":2,"mx-multiline-text-field,40px,mid,right":2,"mx-multiline-text-field,40px,bottom,left":2,"mx-multiline-text-field,40px,bottom,right":2,"mx-text-field,60px,top,right":0,"mx-text-field,60px,mid,right":0,"mx-text-field,60px,bottom,left":2,"mx-text-field,60px,bottom,right":2,"mx-multiline-text-field,60px,top,left":2,"mx-multiline-text-field,60px,top,right":2,"mx-multiline-text-field,60px,mid,left":2,"mx-multiline-text-field,60px,mid,right":2,"mx-multiline-text-field,60px,bottom,left":2,"mx-multiline-text-field,60px,bottom,right":2} -> {"mx-text-field,40px,top,left":5,"mx-multiline-text-field,40px,top,left":5,"mx-text-field,60px,top,left":5,"mx-text-field,60px,bottom,left":2,"mx-text-field,60px,bottom,right":2,"mx-multiline-text-field,60px,top,left":5,"mx-multiline-text-field,60px,bottom,left":2,"mx-multiline-text-field,60px,bottom,right":2}
+   firefox: {"mx-text-field,24px,top,left":2,"mx-text-field,24px,top,right":2,"mx-text-field,24px,mid,left":2,"mx-text-field,24px,mid,right":2,"mx-text-field,24px,bottom,left":2,"mx-text-field,24px,bottom,right":2,"mx-multiline-text-field,24px,top,left":2,"mx-multiline-text-field,24px,top,right":2,"mx-multiline-text-field,24px,mid,left":2,"mx-multiline-text-field,24px,mid,right":2,"mx-multiline-text-field,24px,bottom,left":2,"mx-multiline-text-field,24px,bottom,right":2,"mx-text-field,40px,top,left":2,"mx-text-field,40px,top,right":2,"mx-text-field,40px,mid,left":2,"mx-text-field,40px,mid,right":2,"mx-text-field,40px,bottom,left":2,"mx-text-field,40px,bottom,right":2,"mx-multiline-text-field,40px,top,left":2,"mx-multiline-text-field,40px,top,right":2,"mx-multiline-text-field,40px,mid,left":2,"mx-multiline-text-field,40px,mid,right":2,"mx-multiline-text-field,40px,bottom,left":2,"mx-multiline-text-field,40px,bottom,right":2,"mx-text-field,60px,top,left":2,"mx-text-field,60px,top,right":2,"mx-text-field,60px,mid,left":2,"mx-text-field,60px,mid,right":2,"mx-text-field,60px,bottom,left":2,"mx-text-field,60px,bottom,right":2,"mx-multiline-text-field,60px,top,left":2,"mx-multiline-text-field,60px,top,right":2,"mx-multiline-text-field,60px,mid,left":2,"mx-multiline-text-field,60px,mid,right":2,"mx-multiline-text-field,60px,bottom,left":2,"mx-multiline-text-field,60px,bottom,right":2} -> {"mx-text-field,40px,top,left":5,"mx-multiline-text-field,40px,top,left":5,"mx-text-field,60px,top,left":5,"mx-text-field,60px,bottom,left":2,"mx-text-field,60px,bottom,right":2,"mx-multiline-text-field,60px,top,left":5,"mx-multiline-text-field,60px,bottom,left":2,"mx-multiline-text-field,60px,bottom,right":2}
+   webkit: {"mx-text-field,24px,top,right":0,"mx-text-field,24px,mid,right":0,"mx-text-field,24px,bottom,right":0,"mx-multiline-text-field,24px,top,right":0,"mx-multiline-text-field,24px,mid,right":0,"mx-multiline-text-field,24px,bottom,right":0,"mx-text-field,40px,top,right":0,"mx-text-field,40px,mid,right":0,"mx-text-field,40px,bottom,right":0,"mx-multiline-text-field,40px,top,right":0,"mx-multiline-text-field,40px,mid,right":0,"mx-multiline-text-field,40px,bottom,right":0,"mx-text-field,60px,top,right":0,"mx-text-field,60px,mid,right":0,"mx-text-field,60px,bottom,left":2,"mx-text-field,60px,bottom,right":2,"mx-multiline-text-field,60px,top,right":0,"mx-multiline-text-field,60px,mid,right":0,"mx-multiline-text-field,60px,bottom,left":2,"mx-multiline-text-field,60px,bottom,right":2} -> {"mx-text-field,24px,bottom,left":5,"mx-multiline-text-field,24px,bottom,left":5,"mx-text-field,40px,top,left":5,"mx-text-field,40px,bottom,left":5,"mx-multiline-text-field,40px,top,left":5,"mx-multiline-text-field,40px,bottom,left":5,"mx-text-field,60px,top,left":5,"mx-text-field,60px,bottom,left":2,"mx-text-field,60px,bottom,right":2,"mx-multiline-text-field,60px,top,left":5,"mx-multiline-text-field,60px,bottom,left":2,"mx-multiline-text-field,60px,bottom,right":2}
+V filled field at its own height, button in trail
+   chromium: {"h":72,"value":44,"prefix":35.5,"lead":28,"button":-64} -> {"h":72,"value":36,"prefix":35.5,"lead":28,"button":-64}
+   firefox: {"h":72,"value":44,"prefix":36,"lead":28,"button":-64} -> {"h":72,"value":36,"prefix":36,"lead":28,"button":-64}
+   webkit: {"h":72,"value":44,"prefix":36,"lead":28,"button":-64} -> {"h":72,"value":36,"prefix":36,"lead":28,"button":-64}
+V outlined field at its own height, button in trail
+   chromium: {"h":72,"value":36,"prefix":27.5,"lead":28,"button":-176} -> {"h":72,"value":28,"prefix":27.5,"lead":28,"button":-176}
+   firefox: {"h":72,"value":36,"prefix":28,"lead":28,"button":-176} -> {"h":72,"value":28,"prefix":28,"lead":28,"button":-176}
+   webkit: {"h":72,"value":36,"prefix":28,"lead":28,"button":-176} -> {"h":72,"value":28,"prefix":28,"lead":28,"button":-176}
+W rtl second line before/after (4/7)
+   chromium: [11,0] -> [4,7]
+   firefox: [11,11] -> [4,7]
+   webkit: [0,0] -> [4,7]

@@ -1,0 +1,177 @@
+The caret after a real press beside each of the first four lines, beside a native textarea with the same font, width and scroll position.
+By probes/recheck-lines.browser.test.ts.txt, which runs as a file in packages/material-x/tests/text-field/, at dfb7b9486.
+For Chromium's own scrollbar, `ignoreDefaultArgs: ['--hide-scrollbars']` was added to the launch options in .scripts/vitest/vitest-config.ts for these runs alone.
+Columns: engine, width of the field, direction, value, width of the scrollbar, lines that the control shows, and each place that differs: line from 0 and edge (L, R), the place in the field, the place in the native field, and the text after the key 9.
+Firefox and WebKit showed no scrollbar with a width here, so their lines "scrolled" don't read one.
+
+## chromium, at dfb7b9486
+
+chromium | 300 | ltr | han + 60x | bar 0 | lines 4 | 1L field 61 native 1 typed "漢xxxxxxxxxxxxxxxxxxxxxxxxxxxx
+chromium | 300 | ltr | han nl han + 60x | bar 0 | lines 5 | same as native
+chromium | 300 | ltr | hyphen + 60x | bar 0 | lines 4 | 1L field 61 native 1 typed "-xxxxxxxxxxxxxxxxxxxxxxxxxxxx
+chromium | 300 | ltr | han + url | bar 0 | lines 4 | 1L field 71 native 1 typed "见https://example.com/abcdefgh
+chromium | 300 | ltr | han + 30w | bar 0 | lines 3 | 1L field 21 native 1 typed "漢WWWWWWWWWWWWWWWWWW b9"
+chromium | 300 | ltr | tab line | bar 0 | lines 3 | same as native
+chromium | 300 | ltr | tab only | bar 0 | lines 1 | same as native
+chromium | 300 | ltr | spaces | bar 0 | lines 2 | same as native
+chromium | 300 | ltr | scrolled styled bar | bar 15 | lines 3.6666666666666665 | 0R field 101 native 20 typed "line 0\nline 1\nline 2\nline ; 1R field 101 native 27 typed "line 0\nline 1\nline 2\nline ; 2R field 101 native 34 typed "line 0\nline 1\nline 2\nline ; 3R field 101 native 41 typed "line 0\nline 1\nline 2\nline 
+chromium | 300 | ltr | scrolled | bar 15 | lines 3.6666666666666665 | 0R field 101 native 20 typed "line 0\nline 1\nline 2\nline ; 1R field 101 native 27 typed "line 0\nline 1\nline 2\nline ; 2R field 101 native 34 typed "line 0\nline 1\nline 2\nline ; 3R field 101 native 41 typed "line 0\nline 1\nline 2\nline 
+chromium | 300 | rtl | han + 60x | bar 0 | lines 4 | 1R field 61 native 1 typed "漢xxxxxxxxxxxxxxxxxxxxxxxxxxxx
+chromium | 300 | rtl | han nl han + 60x | bar 0 | lines 5 | same as native
+chromium | 300 | rtl | hyphen + 60x | bar 0 | lines 4 | 1R field 61 native 1 typed "-xxxxxxxxxxxxxxxxxxxxxxxxxxxx
+chromium | 300 | rtl | han + url | bar 0 | lines 4 | 1R field 71 native 1 typed "见https://example.com/abcdefgh
+chromium | 300 | rtl | han + 30w | bar 0 | lines 3 | 1R field 21 native 1 typed "漢WWWWWWWWWWWWWWWWWW b9"
+chromium | 300 | rtl | tab line | bar 0 | lines 3 | same as native
+chromium | 300 | rtl | tab only | bar 0 | lines 1 | same as native
+chromium | 300 | rtl | spaces | bar 0 | lines 2 | same as native
+chromium | 300 | rtl | scrolled styled bar | bar 15 | lines 3.6666666666666665 | 0L field 101 native 20 typed "line 0\nline 1\nline 2\nline ; 1L field 101 native 27 typed "line 0\nline 1\nline 2\nline ; 2L field 101 native 34 typed "line 0\nline 1\nline 2\nline ; 3L field 101 native 41 typed "line 0\nline 1\nline 2\nline 
+chromium | 300 | rtl | scrolled | bar 15 | lines 3.6666666666666665 | 0L field 101 native 20 typed "line 0\nline 1\nline 2\nline ; 1L field 101 native 27 typed "line 0\nline 1\nline 2\nline ; 2L field 101 native 34 typed "line 0\nline 1\nline 2\nline ; 3L field 101 native 41 typed "line 0\nline 1\nline 2\nline 
+chromium | 210 | ltr | han + 60x | bar 0 | lines 6 | 1L field 61 native 1 typed "漢xxxxxxxxxxxxxxxxxxxxxxxxxxxx
+chromium | 210 | ltr | han nl han + 60x | bar 0 | lines 7 | same as native
+chromium | 210 | ltr | hyphen + 60x | bar 0 | lines 6 | 1L field 61 native 1 typed "-xxxxxxxxxxxxxxxxxxxxxxxxxxxx
+chromium | 210 | ltr | han + url | bar 0 | lines 7 | 1L field 71 native 1 typed "见https://example.com/abcdefgh
+chromium | 210 | ltr | han + 30w | bar 0 | lines 4 | 1L field 21 native 1 typed "漢WWWWWWWWWWWWWWWWWW b9"
+chromium | 210 | ltr | tab line | bar 0 | lines 3 | same as native
+chromium | 210 | ltr | tab only | bar 0 | lines 1 | same as native
+chromium | 210 | ltr | spaces | bar 0 | lines 2 | same as native
+chromium | 210 | ltr | scrolled styled bar | bar 15 | lines 3.6666666666666665 | 0R field 101 native 20 typed "line 0\nline 1\nline 2\nline ; 1R field 101 native 27 typed "line 0\nline 1\nline 2\nline ; 2R field 101 native 34 typed "line 0\nline 1\nline 2\nline ; 3R field 101 native 41 typed "line 0\nline 1\nline 2\nline 
+chromium | 210 | ltr | scrolled | bar 15 | lines 3.6666666666666665 | 0R field 101 native 20 typed "line 0\nline 1\nline 2\nline ; 1R field 101 native 27 typed "line 0\nline 1\nline 2\nline ; 2R field 101 native 34 typed "line 0\nline 1\nline 2\nline ; 3R field 101 native 41 typed "line 0\nline 1\nline 2\nline 
+chromium | 210 | rtl | han + 60x | bar 0 | lines 6 | 1R field 61 native 1 typed "漢xxxxxxxxxxxxxxxxxxxxxxxxxxxx
+chromium | 210 | rtl | han nl han + 60x | bar 0 | lines 7 | same as native
+chromium | 210 | rtl | hyphen + 60x | bar 0 | lines 6 | 1R field 61 native 1 typed "-xxxxxxxxxxxxxxxxxxxxxxxxxxxx
+chromium | 210 | rtl | han + url | bar 0 | lines 7 | 1R field 71 native 1 typed "见https://example.com/abcdefgh
+chromium | 210 | rtl | han + 30w | bar 0 | lines 4 | 1R field 21 native 1 typed "漢WWWWWWWWWWWWWWWWWW b9"
+chromium | 210 | rtl | tab line | bar 0 | lines 3 | same as native
+chromium | 210 | rtl | tab only | bar 0 | lines 1 | same as native
+chromium | 210 | rtl | spaces | bar 0 | lines 2 | same as native
+chromium | 210 | rtl | scrolled styled bar | bar 15 | lines 3.6666666666666665 | 0L field 101 native 20 typed "line 0\nline 1\nline 2\nline ; 1L field 101 native 27 typed "line 0\nline 1\nline 2\nline ; 2L field 101 native 34 typed "line 0\nline 1\nline 2\nline ; 3L field 101 native 41 typed "line 0\nline 1\nline 2\nline 
+chromium | 210 | rtl | scrolled | bar 15 | lines 3.6666666666666665 | 0L field 101 native 20 typed "line 0\nline 1\nline 2\nline ; 1L field 101 native 27 typed "line 0\nline 1\nline 2\nline ; 2L field 101 native 34 typed "line 0\nline 1\nline 2\nline ; 3L field 101 native 41 typed "line 0\nline 1\nline 2\nline 
+
+## firefox, at dfb7b9486
+
+firefox | 300 | ltr | han + 60x | bar 0 | lines 4 | 1L field 61 native 1 typed "漢xxxxxxxxxxxxxxxxxxxxxxxxxxxx
+firefox | 300 | ltr | han nl han + 60x | bar 0 | lines 5 | same as native
+firefox | 300 | ltr | hyphen + 60x | bar 0 | lines 4 | 1L field 61 native 1 typed "-xxxxxxxxxxxxxxxxxxxxxxxxxxxx
+firefox | 300 | ltr | han + url | bar 0 | lines 4 | same as native
+firefox | 300 | ltr | han + 30w | bar 0 | lines 3 | 1L field 21 native 1 typed "漢WWWWWWWWWWWWWWWWWW b9"
+firefox | 300 | ltr | tab line | bar 0 | lines 3 | 1L field 4 native 3 typed "ab\n\t9cd\n\tef"; 2L field 8 native 7 typed "ab\n\tcd\n\t9ef"
+firefox | 300 | ltr | tab only | bar 0 | lines 1 | 0L field 1 native 0 typed "\t9ab"
+firefox | 300 | ltr | spaces | bar 0 | lines 2 | same as native
+firefox | 300 | ltr | scrolled styled bar | bar 0 | lines 3.6666666666666665 | same as native
+firefox | 300 | ltr | scrolled | bar 0 | lines 3.6666666666666665 | same as native
+firefox | 300 | rtl | han + 60x | bar 0 | lines 4 | 1L field 61 native 1 typed "漢xxxxxxxxxxxxxxxxxxxxxxxxxxxx
+firefox | 300 | rtl | han nl han + 60x | bar 0 | lines 5 | same as native
+firefox | 300 | rtl | hyphen + 60x | bar 0 | lines 4 | 1L field 61 native 1 typed "-xxxxxxxxxxxxxxxxxxxxxxxxxxxx
+firefox | 300 | rtl | han + url | bar 0 | lines 4 | same as native
+firefox | 300 | rtl | han + 30w | bar 0 | lines 3 | 1L field 21 native 1 typed "漢WWWWWWWWWWWWWWWWWW b9"
+firefox | 300 | rtl | tab line | bar 0 | lines 3 | 1R field 4 native 3 typed "ab\n\t9cd\n\tef"; 2R field 8 native 7 typed "ab\n\tcd\n\t9ef"
+firefox | 300 | rtl | tab only | bar 0 | lines 1 | 0R field 1 native 0 typed "\t9ab"
+firefox | 300 | rtl | spaces | bar 0 | lines 2 | same as native
+firefox | 300 | rtl | scrolled styled bar | bar 0 | lines 3.6666666666666665 | same as native
+firefox | 300 | rtl | scrolled | bar 0 | lines 3.6666666666666665 | same as native
+firefox | 210 | ltr | han + 60x | bar 0 | lines 6 | 1L field 61 native 1 typed "漢xxxxxxxxxxxxxxxxxxxxxxxxxxxx
+firefox | 210 | ltr | han nl han + 60x | bar 0 | lines 7 | same as native
+firefox | 210 | ltr | hyphen + 60x | bar 0 | lines 6 | 1L field 61 native 1 typed "-xxxxxxxxxxxxxxxxxxxxxxxxxxxx
+firefox | 210 | ltr | han + url | bar 0 | lines 7 | same as native
+firefox | 210 | ltr | han + 30w | bar 0 | lines 4 | 1L field 21 native 1 typed "漢WWWWWWWWWWWWWWWWWW b9"
+firefox | 210 | ltr | tab line | bar 0 | lines 3 | 1L field 4 native 3 typed "ab\n\t9cd\n\tef"; 2L field 8 native 7 typed "ab\n\tcd\n\t9ef"
+firefox | 210 | ltr | tab only | bar 0 | lines 1 | 0L field 1 native 0 typed "\t9ab"
+firefox | 210 | ltr | spaces | bar 0 | lines 2 | same as native
+firefox | 210 | ltr | scrolled styled bar | bar 0 | lines 3.6666666666666665 | same as native
+firefox | 210 | ltr | scrolled | bar 0 | lines 3.6666666666666665 | same as native
+firefox | 210 | rtl | han + 60x | bar 0 | lines 6 | 1L field 61 native 1 typed "漢xxxxxxxxxxxxxxxxxxxxxxxxxxxx
+firefox | 210 | rtl | han nl han + 60x | bar 0 | lines 7 | same as native
+firefox | 210 | rtl | hyphen + 60x | bar 0 | lines 6 | 1L field 61 native 1 typed "-xxxxxxxxxxxxxxxxxxxxxxxxxxxx
+firefox | 210 | rtl | han + url | bar 0 | lines 7 | same as native
+firefox | 210 | rtl | han + 30w | bar 0 | lines 4 | 1L field 21 native 1 typed "漢WWWWWWWWWWWWWWWWWW b9"
+firefox | 210 | rtl | tab line | bar 0 | lines 3 | 1R field 4 native 3 typed "ab\n\t9cd\n\tef"; 2R field 8 native 7 typed "ab\n\tcd\n\t9ef"
+firefox | 210 | rtl | tab only | bar 0 | lines 1 | 0R field 1 native 0 typed "\t9ab"
+firefox | 210 | rtl | spaces | bar 0 | lines 2 | same as native
+firefox | 210 | rtl | scrolled styled bar | bar 0 | lines 3.6666666666666665 | same as native
+firefox | 210 | rtl | scrolled | bar 0 | lines 3.6666666666666665 | same as native
+
+## webkit, at dfb7b9486
+
+webkit | 300 | ltr | han + 60x | bar 0 | lines 4 | 1L field 61 native 1 typed "漢xxxxxxxxxxxxxxxxxxxxxxxxxxxx
+webkit | 300 | ltr | han nl han + 60x | bar 0 | lines 5 | same as native
+webkit | 300 | ltr | hyphen + 60x | bar 0 | lines 4 | 1L field 61 native 1 typed "-xxxxxxxxxxxxxxxxxxxxxxxxxxxx
+webkit | 300 | ltr | han + url | bar 0 | lines 4 | 1L field 71 native 1 typed "见https://example.com/abcdefgh
+webkit | 300 | ltr | han + 30w | bar 0 | lines 3 | 1L field 21 native 1 typed "漢WWWWWWWWWWWWWWWWWW b9"
+webkit | 300 | ltr | tab line | bar 0 | lines 3 | same as native
+webkit | 300 | ltr | tab only | bar 0 | lines 1 | same as native
+webkit | 300 | ltr | spaces | bar 0 | lines 2 | same as native
+webkit | 300 | ltr | scrolled styled bar | bar 0 | lines 3.6666666666666665 | same as native
+webkit | 300 | ltr | scrolled | bar 0 | lines 3.6666666666666665 | same as native
+webkit | 300 | rtl | han + 60x | bar 0 | lines 4 | 1R field 61 native 1 typed "漢xxxxxxxxxxxxxxxxxxxxxxxxxxxx
+webkit | 300 | rtl | han nl han + 60x | bar 0 | lines 5 | same as native
+webkit | 300 | rtl | hyphen + 60x | bar 0 | lines 4 | 1R field 61 native 1 typed "-xxxxxxxxxxxxxxxxxxxxxxxxxxxx
+webkit | 300 | rtl | han + url | bar 0 | lines 4 | 1R field 71 native 1 typed "见https://example.com/abcdefgh
+webkit | 300 | rtl | han + 30w | bar 0 | lines 3 | 1R field 21 native 1 typed "漢WWWWWWWWWWWWWWWWWW b9"
+webkit | 300 | rtl | tab line | bar 0 | lines 3 | same as native
+webkit | 300 | rtl | tab only | bar 0 | lines 1 | same as native
+webkit | 300 | rtl | spaces | bar 0 | lines 2 | same as native
+webkit | 300 | rtl | scrolled styled bar | bar 0 | lines 3.6666666666666665 | same as native
+webkit | 300 | rtl | scrolled | bar 0 | lines 3.6666666666666665 | same as native
+webkit | 210 | ltr | han + 60x | bar 0 | lines 6 | 1L field 61 native 1 typed "漢xxxxxxxxxxxxxxxxxxxxxxxxxxxx
+webkit | 210 | ltr | han nl han + 60x | bar 0 | lines 7 | same as native
+webkit | 210 | ltr | hyphen + 60x | bar 0 | lines 6 | 1L field 61 native 1 typed "-xxxxxxxxxxxxxxxxxxxxxxxxxxxx
+webkit | 210 | ltr | han + url | bar 0 | lines 7 | 1L field 71 native 1 typed "见https://example.com/abcdefgh
+webkit | 210 | ltr | han + 30w | bar 0 | lines 4 | 1L field 21 native 1 typed "漢WWWWWWWWWWWWWWWWWW b9"
+webkit | 210 | ltr | tab line | bar 0 | lines 3 | same as native
+webkit | 210 | ltr | tab only | bar 0 | lines 1 | same as native
+webkit | 210 | ltr | spaces | bar 0 | lines 2 | same as native
+webkit | 210 | ltr | scrolled styled bar | bar 0 | lines 3.6666666666666665 | same as native
+webkit | 210 | ltr | scrolled | bar 0 | lines 3.6666666666666665 | same as native
+webkit | 210 | rtl | han + 60x | bar 0 | lines 6 | 1R field 61 native 1 typed "漢xxxxxxxxxxxxxxxxxxxxxxxxxxxx
+webkit | 210 | rtl | han nl han + 60x | bar 0 | lines 7 | same as native
+webkit | 210 | rtl | hyphen + 60x | bar 0 | lines 6 | 1R field 61 native 1 typed "-xxxxxxxxxxxxxxxxxxxxxxxxxxxx
+webkit | 210 | rtl | han + url | bar 0 | lines 7 | 1R field 71 native 1 typed "见https://example.com/abcdefgh
+webkit | 210 | rtl | han + 30w | bar 0 | lines 4 | 1R field 21 native 1 typed "漢WWWWWWWWWWWWWWWWWW b9"
+webkit | 210 | rtl | tab line | bar 0 | lines 3 | same as native
+webkit | 210 | rtl | tab only | bar 0 | lines 1 | same as native
+webkit | 210 | rtl | spaces | bar 0 | lines 2 | same as native
+webkit | 210 | rtl | scrolled styled bar | bar 0 | lines 3.6666666666666665 | same as native
+webkit | 210 | rtl | scrolled | bar 0 | lines 3.6666666666666665 | same as native
+
+## chromium, with the hook of 37d4968cd
+
+chromium | 300 | ltr | han + 60x | bar 0 | lines 4 | same as native
+chromium | 300 | ltr | han nl han + 60x | bar 0 | lines 5 | same as native
+chromium | 300 | ltr | hyphen + 60x | bar 0 | lines 4 | same as native
+chromium | 300 | ltr | han + url | bar 0 | lines 4 | same as native
+chromium | 300 | ltr | han + 30w | bar 0 | lines 3 | same as native
+chromium | 300 | ltr | tab line | bar 0 | lines 3 | same as native
+chromium | 300 | ltr | tab only | bar 0 | lines 1 | same as native
+chromium | 300 | ltr | spaces | bar 0 | lines 2 | same as native
+chromium | 300 | ltr | scrolled styled bar | bar 15 | lines 3.6666666666666665 | 0R field 0 native 20 typed "9line 0\nline 1\nline 2\nline; 1R field 0 native 27 typed "9line 0\nline 1\nline 2\nline; 2R field 0 native 34 typed "9line 0\nline 1\nline 2\nline; 3R field 0 native 41 typed "9line 0\nline 1\nline 2\nline
+chromium | 300 | ltr | scrolled | bar 15 | lines 3.6666666666666665 | 0R field 0 native 20 typed "9line 0\nline 1\nline 2\nline; 1R field 0 native 27 typed "9line 0\nline 1\nline 2\nline; 2R field 0 native 34 typed "9line 0\nline 1\nline 2\nline; 3R field 0 native 41 typed "9line 0\nline 1\nline 2\nline
+chromium | 300 | rtl | han + 60x | bar 0 | lines 4 | same as native
+chromium | 300 | rtl | han nl han + 60x | bar 0 | lines 5 | same as native
+chromium | 300 | rtl | hyphen + 60x | bar 0 | lines 4 | same as native
+chromium | 300 | rtl | han + url | bar 0 | lines 4 | same as native
+chromium | 300 | rtl | han + 30w | bar 0 | lines 3 | same as native
+chromium | 300 | rtl | tab line | bar 0 | lines 3 | same as native
+chromium | 300 | rtl | tab only | bar 0 | lines 1 | same as native
+chromium | 300 | rtl | spaces | bar 0 | lines 2 | same as native
+chromium | 300 | rtl | scrolled styled bar | bar 15 | lines 3.6666666666666665 | 0L field 0 native 20 typed "9line 0\nline 1\nline 2\nline; 1L field 0 native 27 typed "9line 0\nline 1\nline 2\nline; 2L field 0 native 34 typed "9line 0\nline 1\nline 2\nline; 3L field 0 native 41 typed "9line 0\nline 1\nline 2\nline
+chromium | 300 | rtl | scrolled | bar 15 | lines 3.6666666666666665 | 0L field 0 native 20 typed "9line 0\nline 1\nline 2\nline; 1L field 0 native 27 typed "9line 0\nline 1\nline 2\nline; 2L field 0 native 34 typed "9line 0\nline 1\nline 2\nline; 3L field 0 native 41 typed "9line 0\nline 1\nline 2\nline
+chromium | 210 | ltr | han + 60x | bar 0 | lines 6 | same as native
+chromium | 210 | ltr | han nl han + 60x | bar 0 | lines 7 | same as native
+chromium | 210 | ltr | hyphen + 60x | bar 0 | lines 6 | same as native
+chromium | 210 | ltr | han + url | bar 0 | lines 7 | same as native
+chromium | 210 | ltr | han + 30w | bar 0 | lines 4 | same as native
+chromium | 210 | ltr | tab line | bar 0 | lines 3 | same as native
+chromium | 210 | ltr | tab only | bar 0 | lines 1 | same as native
+chromium | 210 | ltr | spaces | bar 0 | lines 2 | same as native
+chromium | 210 | ltr | scrolled styled bar | bar 15 | lines 3.6666666666666665 | 0R field 0 native 20 typed "9line 0\nline 1\nline 2\nline; 1R field 0 native 27 typed "9line 0\nline 1\nline 2\nline; 2R field 0 native 34 typed "9line 0\nline 1\nline 2\nline; 3R field 0 native 41 typed "9line 0\nline 1\nline 2\nline
+chromium | 210 | ltr | scrolled | bar 15 | lines 3.6666666666666665 | 0R field 0 native 20 typed "9line 0\nline 1\nline 2\nline; 1R field 0 native 27 typed "9line 0\nline 1\nline 2\nline; 2R field 0 native 34 typed "9line 0\nline 1\nline 2\nline; 3R field 0 native 41 typed "9line 0\nline 1\nline 2\nline
+chromium | 210 | rtl | han + 60x | bar 0 | lines 6 | same as native
+chromium | 210 | rtl | han nl han + 60x | bar 0 | lines 7 | same as native
+chromium | 210 | rtl | hyphen + 60x | bar 0 | lines 6 | same as native
+chromium | 210 | rtl | han + url | bar 0 | lines 7 | same as native
+chromium | 210 | rtl | han + 30w | bar 0 | lines 4 | same as native
+chromium | 210 | rtl | tab line | bar 0 | lines 3 | same as native
+chromium | 210 | rtl | tab only | bar 0 | lines 1 | same as native
+chromium | 210 | rtl | spaces | bar 0 | lines 2 | same as native
+chromium | 210 | rtl | scrolled styled bar | bar 15 | lines 3.6666666666666665 | 0L field 0 native 20 typed "9line 0\nline 1\nline 2\nline; 1L field 0 native 27 typed "9line 0\nline 1\nline 2\nline; 2L field 0 native 34 typed "9line 0\nline 1\nline 2\nline; 3L field 0 native 41 typed "9line 0\nline 1\nline 2\nline
+chromium | 210 | rtl | scrolled | bar 15 | lines 3.6666666666666665 | 0L field 0 native 20 typed "9line 0\nline 1\nline 2\nline; 1L field 0 native 27 typed "9line 0\nline 1\nline 2\nline; 2L field 0 native 34 typed "9line 0\nline 1\nline 2\nline; 3L field 0 native 41 typed "9line 0\nline 1\nline 2\nline

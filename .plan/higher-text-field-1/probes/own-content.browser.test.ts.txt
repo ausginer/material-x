@@ -1,0 +1,105 @@
+import { afterAll, describe, expect, it } from 'vitest';
+import { server } from 'vitest/browser';
+import '../../src/button/icon-button.ts';
+import '../../src/icon/icon.ts';
+import '../../src/text-field/multiline-text-field.ts';
+import '../../src/text-field/text-field.ts';
+import '../../src/select/select.ts';
+import { nextPaint, settleAnimations } from '../browser.ts';
+const rows: string[] = [];
+afterAll(() => {
+  throw new Error('\n' + rows.join('\n'));
+});
+const L = '<span slot="label">Name</span>';
+const ICON = '<mx-icon slot="lead">search</mx-icon>';
+const P = '<span slot="prefix">$</span>';
+const BTN =
+  '<mx-icon-button slot="trail" aria-label="x"><mx-icon>close</mx-icon></mx-icon-button>';
+const BIG =
+  '<span slot="prefix" style="font-size:30px;line-height:40px">$</span>';
+const cases: Record<string, string> = {
+  button: BTN,
+  'label+button': L + BTN,
+  'label+icon+prefix+button': L + ICON + P + BTN,
+  'icon in trail': '<mx-icon slot="trail">close</mx-icon>',
+  'label+button in lead': L + BTN.replace('trail', 'lead'),
+  'large prefix, no line height of its own':
+    L + '<span slot="prefix" style="font-size:30px">$</span>',
+  'higher prefix': BIG,
+  'label+higher prefix': L + BIG,
+  'label+icon+higher prefix': L + ICON + BIG,
+};
+describe('probe', () => {
+  it('reads', async () => {
+    for (const state of ['before', 'now', 'trial'])
+      for (const tag of [
+        'mx-text-field',
+        'mx-multiline-text-field',
+        'mx-select',
+      ]) {
+        const old = state === 'before';
+        if (old && tag !== 'mx-text-field') continue;
+        if (state === 'trial' && tag === 'mx-select') continue;
+        for (const [n, html] of Object.entries(cases)) {
+          if (tag === 'mx-select' && !/lead/.test(n)) continue;
+          for (const o of [false, true]) {
+            const f: any = document.createElement(tag);
+            f.toggleAttribute('outlined', o);
+            f.style.cssText = 'inline-size:300px;margin:40px';
+            f.innerHTML = html;
+            document.body.append(f);
+            const c = f.shadowRoot.querySelector('.input');
+            if (old) c.style.alignSelf = 'stretch';
+            if (state === 'trial')
+              for (const s of f.shadowRoot.querySelectorAll('.lead, .trail'))
+                if (f.querySelector('mx-icon-button')?.slot === s.name)
+                  s.style.marginBlock =
+                    'calc((var(--_placement-height) - var(--_band-line-height) - var(--_field-line-height) - 40px) / 2) calc(var(--_field-height) - (var(--_placement-height) + 40px) / 2)';
+            const top = f.getBoundingClientRect().top;
+            const line = (e: any) =>
+              Math.round(
+                e.getBoundingClientRect().top +
+                  Number.parseFloat(getComputedStyle(e).paddingTop) +
+                  12 -
+                  top,
+              );
+            const mid = (e: any) => {
+              if (!e) return null;
+              const r = e.getBoundingClientRect();
+              return Math.round((r.top + r.bottom) / 2 - top);
+            };
+            await nextPaint();
+            await settleAnimations(f);
+            const rest = mid(f.querySelector('[slot=label]'));
+            if (tag !== 'mx-select') f.value = '12345';
+            await nextPaint();
+            await settleAnimations(f);
+            rows.push(
+              '@@' +
+                [
+                  server.browser,
+                  state,
+                  tag,
+                  n,
+                  o ? 'outlined' : 'filled',
+                  Object.entries({
+                    height: Math.round(f.getBoundingClientRect().height),
+                    value: c ? (old ? mid(c) : line(c)) : null,
+                    prefix: mid(f.querySelector('[slot=prefix]')),
+                    'lead icon': mid(f.querySelector('mx-icon[slot=lead]')),
+                    button: mid(f.querySelector('mx-icon-button mx-icon')),
+                    'trail icon': mid(f.querySelector('mx-icon[slot=trail]')),
+                    'label at rest': rest,
+                  })
+                    .filter(([, v]) => v != null && v !== -64)
+                    .map(([k, v]) => `${k} ${v}`)
+                    .join(', '),
+                ].join(' | '),
+            );
+            f.remove();
+          }
+        }
+      }
+    expect(1).toBe(1);
+  });
+});

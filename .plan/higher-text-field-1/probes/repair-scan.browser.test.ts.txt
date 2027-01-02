@@ -1,0 +1,68 @@
+import { afterAll, describe, it } from 'vitest';
+import { commands, server } from 'vitest/browser';
+import '../../src/icon/icon.ts';
+import '../../src/text-field/multiline-text-field.ts';
+import '../../src/text-field/text-field.ts';
+import { nextPaint, settleAnimations } from '../browser.ts';
+const rows: string[] = [];
+afterAll(() => { throw new Error('\n## ' + rows.join('\n')); });
+const words = 'the quick brown fox jumps over the lazy dog and runs away from the very big bear';
+const V: Record<string, string> = {
+  wrapped: words, 'wrapped+lines': 'ab\n' + words + '\n\nend\n', 'long word': 'x'.repeat(90), cjk: '漢字仮名交じり文'.repeat(8), emoji: '😀 a\n👩‍👩‍👧‍👦\n😀😀\n', thai: 'ภาษาไทย\nabc\nที่นี่', arabic: 'مرحبا بالعالم\nabc\nمرحبا',
+  mixed: 'abc אבג\nאבג abc\n12 אב', 'rtl wrap': 'שלום עולם זה טקסט ארוך מאוד שנשבר על כמה שורות בשדה הזה', tabs: 'a\tb\n\tc\n\t', spaces: 'aaa   \n   b\n      ', long: Array.from({ length: 14 }, (_, i) => 'l' + i).join('\n'), 'long empty': '\n'.repeat(13), singles: 'a\nb\nc\nd\n', 'empty then': '\n\n\n\nq',
+};
+const AFFIX = '<span slot="prefix">$</span><span slot="suffix">kg</span>';
+type St = { style?: string; scroll?: number; dir?: string; wrap?: string; content?: string; css?: string };
+const S: Record<string, St> = {
+  own: {}, rtl: { dir: 'rtl' }, 'rtl scrolled': { dir: 'rtl', style: 'block-size:110px', scroll: 31 }, affix: { content: AFFIX }, 'affix rtl': { content: AFFIX, dir: 'rtl' },
+  'size container': { wrap: 'container-type:size;block-size:420px;inline-size:330px' }, 'inline container': { wrap: 'container-type:inline-size;inline-size:330px' }, 'host is container': { style: 'container-type:size;block-size:200px' },
+  centre: { style: 'text-align:center' }, 'end align': { style: 'text-align:end' }, indent: { style: 'text-indent:20px' }, 'lh 25.5': { style: '--md-text-field-input-line-height:25.5px;block-size:133.4px', scroll: 40 }, 'lh 1.7': { style: '--md-text-field-input-line-height:1.7em' }, 'lh 16': { style: '--md-text-field-input-line-height:16px' },
+  'zoom .7': { style: 'zoom:.7;block-size:150px', scroll: 33 }, 'outer zoom 1.3': { wrap: 'zoom:1.3', style: 'block-size:120px', scroll: 50 }, 'scale .6': { wrap: 'transform:scale(.6);transform-origin:0 0', style: 'block-size:120px', scroll: 50 },
+  'box in lead': { content: '', style: '', css: 'LEADBOX' }, 'scrollbar': { style: 'block-size:110px', scroll: 31, css: '.input::-webkit-scrollbar{inline-size:15px;background:#ccc}' }, 'scrollbar rtl': { dir: 'rtl', style: 'block-size:110px', scroll: 31, css: '.input::-webkit-scrollbar{inline-size:15px;background:#ccc}' },
+  'zoom .7 rtl': { dir: 'rtl', style: 'zoom:.7;block-size:150px', scroll: 33 }, 'outer zoom 1.3 rtl': { dir: 'rtl', wrap: 'zoom:1.3', style: 'block-size:120px', scroll: 50 }, 'scale .6 rtl': { dir: 'rtl', wrap: 'transform:scale(.6);transform-origin:0 0', style: 'block-size:120px', scroll: 50 },
+  'styled zoom .7': { style: 'zoom:.7;block-size:150px', scroll: 33, css: '.input::-webkit-scrollbar{inline-size:15px;background:#ccc}' }, 'styled zoom .7 rtl': { dir: 'rtl', style: 'zoom:.7;block-size:150px', scroll: 33, css: '.input::-webkit-scrollbar{inline-size:15px;background:#ccc}' }, 'styled zoom 1.3': { wrap: 'zoom:1.3', style: 'block-size:120px', scroll: 50, css: '.input::-webkit-scrollbar{inline-size:15px;background:#ccc}' }, 'styled zoom 1.3 rtl': { dir: 'rtl', wrap: 'zoom:1.3', style: 'block-size:120px', scroll: 50, css: '.input::-webkit-scrollbar{inline-size:15px;background:#ccc}' },
+  'width 271.4': { style: 'inline-size:271.4px;block-size:110px', scroll: 31 }, 'width 271.4 rtl': { dir: 'rtl', style: 'inline-size:271.4px;block-size:110px', scroll: 31 },
+  low: { style: 'block-size:72px', scroll: 17 },
+};
+async function table(c: HTMLElement & { value: string }, k: number): Promise<number[][]> {
+  const cs = getComputedStyle(c);
+  const t = document.createElement('textarea');
+  for (const p of ['fontFamily', 'fontSize', 'fontWeight', 'letterSpacing', 'lineHeight', 'direction', 'textAlign', 'textIndent', 'whiteSpace', 'overflowWrap', 'tabSize', 'wordSpacing'] as const) t.style[p as any] = cs[p as any];
+  t.style.cssText += ';position:fixed;z-index:9;top:0;left:0;margin:0;border:0;padding:0 20px;box-sizing:content-box;resize:none;overflow:hidden;height:0;width:' + (parseFloat(cs.width) - (parseFloat(cs.width) > c.clientWidth + .6 ? c.offsetWidth - c.clientWidth : 0)) + 'px';
+  const zoomed = k; t.style.zoom = String(zoomed); t.value = c.value; document.body.append(t);
+  const lh = parseFloat(cs.lineHeight); const n = Math.round(t.scrollHeight / lh); t.style.height = n * lh + 'px';
+  const out: number[][] = []; const b = t.getBoundingClientRect();
+  for (let i = 0; i < n; i++) { const one: number[] = []; if ((i + .5) * lh * zoomed > innerHeight - 4) break; for (const x of [b.left + 3, b.right - 3]) { t.setSelectionRange(1, 1); await commands.pointerPress(x, (i + .5) * lh * zoomed); await commands.pointerRelease(); one.push(t.selectionStart!); } out.push(one); }
+  t.remove(); return out;
+}
+describe('scan2', () => {
+  for (const outlined of [false]) for (const [sn, s] of Object.entries(S)) for (const round of [1]) it([outlined, sn, round].join(), async () => {
+    let n = 0, badN = 0, other = 0, border = 0; let info = '';
+    for (const [vn, value] of Object.entries(V)) {
+      const f: any = document.createElement('mx-multiline-text-field'); f.toggleAttribute('outlined', outlined); f.dir = s.dir ?? 'ltr';
+      f.style.cssText = 'inline-size:300px;margin:10px;' + (s.style ?? '');
+      f.innerHTML = '<span slot="label">Name</span>' + (s.css === 'LEADBOX' ? '<div slot="lead" style="inline-size:24px;block-size:96px"></div>' : '<mx-icon slot="lead">sell</mx-icon>') + (s.content ?? '') + '<mx-icon slot="trail">close</mx-icon>';
+      const w = document.createElement('div'); w.style.cssText = s.wrap ?? ''; w.append(f); document.body.replaceChildren(w); f.value = value;
+      if (s.css && s.css !== 'LEADBOX') { const e = document.createElement('style'); e.textContent = s.css; f.shadowRoot.append(e); }
+      await nextPaint(); await settleAnimations(f);
+      const c = f.shadowRoot.querySelector('.input'), box = f.shadowRoot.querySelector('.notched-outline');
+      c.scrollTop = s.scroll ?? 0; const st = c.scrollTop;
+      const r = c.getBoundingClientRect(), b = box.getBoundingClientRect(), k = s.wrap?.includes('scale') ? .6 : s.style?.includes('zoom:.7') ? .7 : s.wrap?.includes('zoom:1.3') ? 1.3 : 1;
+      const lh = parseFloat(getComputedStyle(c).lineHeight) * k; info = 'lh ' + lh + ' h ' + r.height + ' bar ' + (c.offsetWidth - c.clientWidth) + ' k ' + k;
+      const T = await table(c, s.wrap?.includes('scale') ? 1 : k); const bad: Record<string, string> = {};
+      const fire = (x: number, y: number, target: Element, side: 0 | 1, beside: boolean, label: string) => {
+        if (y > innerHeight - 1 || y < 0) return;
+        let want: number, lo = 0, hi = 0, edge = false;
+        if (!beside && y < r.top) want = lo = hi = 0; else if (!beside && y >= r.bottom) want = lo = hi = value.length; else { const i = Math.floor((Math.min(Math.max(y, r.top + 1), r.bottom - 1) - r.top + st * k) / lh); const ty = Math.min(Math.max(y, r.top + 1), r.bottom - 1) - r.top + st * k; edge = Math.abs(ty / lh - Math.round(ty / lh)) * lh < 1; if (i < T.length) { want = T[i][side]; lo = Math.min(...T[i]); hi = Math.max(...T[i]); if (T[i][0] === T[i][1]) { lo = i ? Math.max(...T[i - 1]) : 0; hi = i + 1 < T.length ? Math.min(...T[i + 1]) : value.length; } } else if (i >= Math.round(c.scrollHeight * k / lh)) want = lo = hi = value.length; else return; }
+        c.setSelectionRange(1, 1); c.scrollTop = st;
+        target.dispatchEvent(new MouseEvent('mousedown', { bubbles: true, composed: true, cancelable: true, clientX: x, clientY: y, button: 0 })); n++;
+        if (c.selectionStart !== want || c.selectionEnd !== want) { badN++; const off = c.selectionStart !== c.selectionEnd || c.selectionStart < lo || c.selectionStart > hi; if (off && edge) border++; else if (off) other++; bad[label] = (bad[label] ?? '') + ' ' + (off ? edge ? 'border ' : 'OTHER LINE ' : '') + Math.round((y - r.top) * 10) / 10 + ':' + c.selectionStart + (c.selectionEnd !== c.selectionStart ? '-' + c.selectionEnd : '') + '/' + want; }
+      };
+      const rtl = f.dir === 'rtl';
+      for (let y = Math.ceil(b.top) + 1; y < b.bottom; y += 2) { fire(Math.ceil(b.left) + 2, y, box, 0, false, 'L'); fire(Math.floor(b.right) - 2, y, box, 1, false, 'R'); }
+      for (const slot of ['lead', 'prefix', 'suffix', 'trail']) { const e = f.querySelector('[slot=' + slot + ']'); if (!e) continue; const q = e.getBoundingClientRect(); const before = slot === 'lead' || slot === 'prefix'; for (let y = Math.ceil(q.top); y < q.bottom; y += 2) fire((q.left + q.right) / 2, y, e, before !== rtl ? 0 : 1, true, slot); }
+      if (Object.keys(bad).length) rows.push([server.browser, outlined ? 'out' : 'fill', sn, vn, info, 'T ' + JSON.stringify(T), JSON.stringify(bad).slice(0, 420)].join(' | '));
+    }
+    rows.push('done ' + [outlined, sn, info, 'presses', n, 'differ', badN, 'of them on another line', other, 'at a border', border].join());
+  }, 240000);
+});

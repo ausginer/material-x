@@ -1,0 +1,833 @@
+The readings of probes/caret.mts.txt at 55b8f56d5. One number is the caret, and two are a selection, so 0-10 is the whole value.
+higher-field.txt reads the start of the selection alone. Its "caret at 0" can be a selected value: without the focus in Chromium, and always in WebKit.
+
+## chromium, a mouse, as built: the caret after a press; "a / b" is without the focus, then with the focus and the caret at 2
+native input, its padding 24 16 8
+    on the value: 4 / 4
+    above it, 3px from the top: 0 / 0
+    below it, 3px from the foot: 10 / 10
+    before it, in the padding: 0 / 0
+    after it, in the padding: 10 / 10
+    a drag of 44px below it selects 10
+    a double click below it selects 0-10
+native textarea, its padding 24 16 8
+    on the value: 4 / 4
+    above it, 3px from the top: 0 / 0
+    below it, 3px from the foot: 10 / 10
+    before it, in the padding: 0 / 0
+    after it, in the padding: 10 / 10
+    a drag of 44px below it selects 10
+    a double click below it selects 0-10
+native input without padding in a <label> with it
+    on the value: 4 / 4
+    above it, 3px from the top: 4 / 2 (the field lost the focus on the way)
+    below it, 3px from the foot: 4 / 2 (the field lost the focus on the way)
+    before it, in the padding: 4 / 2 (the field lost the focus on the way)
+    after it, in the padding: 4 / 2 (the field lost the focus on the way)
+    a drag of 44px below it selects 2
+    a double click below it selects 2
+text-field filled label | host 56, control 24 to 48
+    on the value: 4 / 4
+    above it, 3px from the top: 0-10 / 0
+    below it, 3px from the foot: 0-10 / 0
+    before it, in the padding: 0-10 / 0
+    after it, in the padding: 0-10 / 0
+    a drag of 44px below it selects 0
+    a double click below it selects 0
+text-field filled no label | host 56, control 16 to 40
+    on the value: 4 / 4
+    above it, 3px from the top: 0-10 / 2
+    below it, 3px from the foot: 0-10 / 2
+    before it, in the padding: 0-10 / 2
+    after it, in the padding: 0-10 / 2
+    a drag of 44px below it selects 10
+    a double click below it selects 2
+text-field outlined label | host 56, control 16 to 40
+    on the value: 4 / 4
+    above it, 3px from the top: 0-10 / 0
+    below it, 3px from the foot: 0-10 / 0
+    before it, in the padding: 0-10 / 0
+    after it, in the padding: 0-10 / 0
+    a drag of 44px below it selects 0
+    a double click below it selects 0
+text-field filled label, icon and affixes | host 56, control 24 to 48
+    on the value: 4 / 4
+    above it, 3px from the top: 0-10 / 0
+    below it, 3px from the foot: 0-10 / 0
+    before it, in the padding: 0-10 / 0
+    after it, in the padding: 0-10 / 0
+    on the prefix: 0-10 / 0
+    on the suffix: 0-10 / 0
+    on the icon: 0-10 / 2
+    a drag of 44px below it selects 0
+    a double click below it selects 0
+multiline-text-field filled label | host 56, control 24 to 48
+    on the value: 4 / 4
+    above it, 3px from the top: 4 / 0
+    below it, 3px from the foot: 4 / 0
+    before it, in the padding: 4 / 0
+    after it, in the padding: 4 / 0
+    a drag of 44px below it selects 0
+    a double click below it selects 0
+text-field filled label, 100px high | host 100, control 24 to 92
+    on the value: 0 / 0
+    above it, 3px from the top: 0-10 / 0
+    below it, 3px from the foot: 0-10 / 0
+    before it, in the padding: 0-10 / 0
+    after it, in the padding: 0-10 / 0
+    a drag of 44px below it selects 0
+    a double click below it selects 0
+multiline-text-field outlined label | host 56, control 16 to 40
+    on the value: 4 / 4
+    above it, 3px from the top: 4 / 0
+    below it, 3px from the foot: 4 / 0
+    before it, in the padding: 4 / 0
+    after it, in the padding: 4 / 0
+    a drag of 44px below it selects 0
+    a double click below it selects 0
+search-view, open, with the focus and the caret at 2 | bar 56 high
+    on the value 4
+    above it, 3px from the top of the bar NO FOCUS 2
+    below it, 3px from its foot NO FOCUS 2
+    before it, in the padding NO FOCUS 2
+
+## chromium, a tap, as built: the caret after a press; "a / b" is without the focus, then with the focus and the caret at 2
+native input, its padding 24 16 8
+    on the value: 4 / 4
+    above it, 3px from the top: 0 / 0
+    below it, 3px from the foot: 4 / 4
+    before it, in the padding: 0 / 0
+    after it, in the padding: 10 / 10
+native textarea, its padding 24 16 8
+    on the value: 4 / 4
+    above it, 3px from the top: 0 / 0
+    below it, 3px from the foot: 4 / 4
+    before it, in the padding: 0 / 0
+    after it, in the padding: 10 / 10
+native input without padding in a <label> with it
+    on the value: 4 / 4
+    above it, 3px from the top: 4 / 2 (the field lost the focus on the way)
+    below it, 3px from the foot: 4 / 4
+    before it, in the padding: 4 / 2 (the field lost the focus on the way)
+    after it, in the padding: 4 / 2 (the field lost the focus on the way)
+text-field filled label | host 56, control 24 to 48
+    on the value: 4 / 4
+    above it, 3px from the top: 0-10 / 0
+    below it, 3px from the foot: 0-10 / 4
+    before it, in the padding: 0-10 / 0
+    after it, in the padding: 0-10 / 0
+text-field filled no label | host 56, control 16 to 40
+    on the value: 4 / 4
+    above it, 3px from the top: 0-10 / 0
+    below it, 3px from the foot: 0-10 / 0
+    before it, in the padding: 0-10 / 0
+    after it, in the padding: 0-10 / 0
+text-field outlined label | host 56, control 16 to 40
+    on the value: 4 / 4
+    above it, 3px from the top: 0-10 / 0
+    below it, 3px from the foot: 0-10 / 0
+    before it, in the padding: 0-10 / 0
+    after it, in the padding: 0-10 / 0
+text-field filled label, icon and affixes | host 56, control 24 to 48
+    on the value: 4 / 4
+    above it, 3px from the top: 0-10 / 0
+    below it, 3px from the foot: 0-10 / 4
+    before it, in the padding: 0-10 / 0
+    after it, in the padding: 0-10 / 0
+    on the prefix: 0-10 / 0
+    on the suffix: 10 / 10
+    on the icon: 0-10 / 2
+multiline-text-field filled label | host 56, control 24 to 48
+    on the value: 4 / 4
+    above it, 3px from the top: 4 / 0
+    below it, 3px from the foot: 4 / 4
+    before it, in the padding: 4 / 0
+    after it, in the padding: 4 / 0
+text-field filled label, 100px high | host 100, control 24 to 92
+    on the value: 0 / 0
+    above it, 3px from the top: 0-10 / 0
+    below it, 3px from the foot: 0-10 / 10
+    before it, in the padding: 0-10 / 0
+    after it, in the padding: 0-10 / 0
+multiline-text-field outlined label | host 56, control 16 to 40
+    on the value: 4 / 4
+    above it, 3px from the top: 4 / 0
+    below it, 3px from the foot: 4 / 0
+    before it, in the padding: 4 / 0
+    after it, in the padding: 4 / 0
+
+## chromium, a mouse, the margins as padding: the caret after a press; "a / b" is without the focus, then with the focus and the caret at 2
+text-field filled label | host 56, control 16 to 56
+    on the value: 4 / 4
+    above it, 3px from the top: 0-10 / 0
+    below it, 3px from the foot: 10 / 10
+    before it, in the padding: 0-10 / 0
+    after it, in the padding: 0-10 / 0
+    a drag of 44px below it selects 10
+    a double click below it selects 0-10
+text-field filled no label | host 56, control 0 to 56
+    on the value: 4 / 4
+    above it, 3px from the top: 0 / 0
+    below it, 3px from the foot: 10 / 10
+    before it, in the padding: 0-10 / 2
+    after it, in the padding: 0-10 / 2
+    a drag of 44px below it selects 10
+    a double click below it selects 0-10
+text-field outlined label | host 56, control 0 to 56
+    on the value: 4 / 4
+    above it, 3px from the top: 0 / 0
+    below it, 3px from the foot: 10 / 10
+    before it, in the padding: 0-10 / 0
+    after it, in the padding: 0-10 / 0
+    a drag of 44px below it selects 10
+    a double click below it selects 0-10
+text-field filled label, icon and affixes | host 56, control 16 to 56
+    on the value: 4 / 4
+    above it, 3px from the top: 0-10 / 0
+    below it, 3px from the foot: 10 / 10
+    before it, in the padding: 0-10 / 0
+    after it, in the padding: 0-10 / 0
+    on the prefix: 0-10 / 0
+    on the suffix: 0-10 / 0
+    on the icon: 0-10 / 2
+    a drag of 44px below it selects 10
+    a double click below it selects 0-10
+multiline-text-field filled label | host 56, control 16 to 56
+    on the value: 4 / 4
+    above it, 3px from the top: 4 / 0
+    below it, 3px from the foot: 10 / 10
+    before it, in the padding: 10 / 0
+    after it, in the padding: 10 / 0
+    a drag of 44px below it selects 10
+    a double click below it selects 0-10
+text-field filled label, 100px high | host 100, control 16 to 100
+    on the value: 0 / 0
+    above it, 3px from the top: 0-10 / 0
+    below it, 3px from the foot: 10 / 10
+    before it, in the padding: 0-10 / 0
+    after it, in the padding: 0-10 / 0
+    a drag of 44px below it selects 10
+    a double click below it selects 0-10
+multiline-text-field outlined label | host 56, control 0 to 56
+    on the value: 4 / 4
+    above it, 3px from the top: 0 / 0
+    below it, 3px from the foot: 10 / 10
+    before it, in the padding: 10 / 0
+    after it, in the padding: 10 / 0
+    a drag of 44px below it selects 10
+    a double click below it selects 0-10
+
+## chromium, a mouse, the margins as padding, with the trial of #1357: the caret after a press; "a / b" is without the focus, then with the focus and the caret at 2
+text-field filled label | host 56, control 16 to 56
+    on the value: 4 / 4
+    above it, 3px from the top: 0-10 / 0
+    below it, 3px from the foot: 10 / 10
+    before it, in the padding: 0-10 / 0
+    after it, in the padding: 0-10 / 0
+    a drag of 44px below it selects 10
+    a double click below it selects 0-10
+text-field filled no label | host 56, control 0 to 56
+    on the value: 4 / 4
+    above it, 3px from the top: 0 / 0
+    below it, 3px from the foot: 10 / 10
+    before it, in the padding: 0-10 / 2
+    after it, in the padding: 0-10 / 2
+    a drag of 44px below it selects 10
+    a double click below it selects 0-10
+text-field outlined label | host 56, control 0 to 56
+    on the value: 4 / 4
+    above it, 3px from the top: 0 / 0
+    below it, 3px from the foot: 10 / 10
+    before it, in the padding: 0-10 / 0
+    after it, in the padding: 0-10 / 0
+    a drag of 44px below it selects 10
+    a double click below it selects 0-10
+text-field filled label, icon and affixes | host 56, control 16 to 56
+    on the value: 4 / 4
+    above it, 3px from the top: 0-10 / 0
+    below it, 3px from the foot: 10 / 10
+    before it, in the padding: 0-10 / 0
+    after it, in the padding: 0-10 / 0
+    on the prefix: 0-10 / 0
+    on the suffix: 0-10 / 0
+    on the icon: 0-10 / 2
+    a drag of 44px below it selects 10
+    a double click below it selects 0-10
+multiline-text-field filled label | host 56, control 16 to 56
+    on the value: 4 / 4
+    above it, 3px from the top: 4 / 0
+    below it, 3px from the foot: 10 / 10
+    before it, in the padding: 10 / 0
+    after it, in the padding: 10 / 0
+    a drag of 44px below it selects 10
+    a double click below it selects 0-10
+text-field filled label, 100px high | host 100, control 16 to 56
+    on the value: 4 / 4
+    above it, 3px from the top: 0-10 / 0
+    below it, 3px from the foot: 0-10 / 0
+    before it, in the padding: 0-10 / 0
+    after it, in the padding: 0-10 / 0
+    a drag of 44px below it selects 0
+    a double click below it selects 0
+multiline-text-field outlined label | host 56, control 0 to 56
+    on the value: 4 / 4
+    above it, 3px from the top: 0 / 0
+    below it, 3px from the foot: 10 / 10
+    before it, in the padding: 10 / 0
+    after it, in the padding: 10 / 0
+    a drag of 44px below it selects 10
+    a double click below it selects 0-10
+
+## firefox, a mouse, as built: the caret after a press; "a / b" is without the focus, then with the focus and the caret at 2
+native input, its padding 24 16 8
+    on the value: 4 / 4
+    above it, 3px from the top: 0 / 0
+    below it, 3px from the foot: 10 / 10
+    before it, in the padding: 0 / 0
+    after it, in the padding: 10 / 10
+    a drag of 44px below it selects 10
+    a double click below it selects 10
+native textarea, its padding 24 16 8
+    on the value: 4 / 4
+    above it, 3px from the top: 0 / 0
+    below it, 3px from the foot: 10 / 10
+    before it, in the padding: 0 / 0
+    after it, in the padding: 10 / 10
+    a drag of 44px below it selects 10
+    a double click below it selects 10
+native input without padding in a <label> with it
+    on the value: 4 / 4
+    above it, 3px from the top: 0-10 / 0-10 (the field lost the focus on the way)
+    below it, 3px from the foot: 0-10 / 0-10 (the field lost the focus on the way)
+    before it, in the padding: 0-10 / 0-10 (the field lost the focus on the way)
+    after it, in the padding: 0-10 / 0-10 (the field lost the focus on the way)
+    a drag of 44px below it selects NO FOCUS 2
+    a double click below it selects NO FOCUS 0-10
+text-field filled label | host 56, control 24 to 48
+    on the value: 4 / 4
+    above it, 3px from the top: 4 / 2
+    below it, 3px from the foot: 4 / 2
+    before it, in the padding: 4 / 2
+    after it, in the padding: 4 / 2
+    a drag of 44px below it selects 2
+    a double click below it selects 2
+text-field filled no label | host 56, control 16 to 40
+    on the value: 4 / 4
+    above it, 3px from the top: 4 / 2
+    below it, 3px from the foot: 4 / 2
+    before it, in the padding: 4 / 2
+    after it, in the padding: 4 / 2
+    a drag of 44px below it selects 2
+    a double click below it selects 2
+text-field outlined label | host 56, control 16 to 40
+    on the value: 4 / 4
+    above it, 3px from the top: 4 / 2
+    below it, 3px from the foot: 4 / 2
+    before it, in the padding: 4 / 2
+    after it, in the padding: 4 / 2
+    a drag of 44px below it selects 2
+    a double click below it selects 2
+text-field filled label, icon and affixes | host 56, control 24 to 48
+    on the value: 4 / 4
+    above it, 3px from the top: 4 / 2
+    below it, 3px from the foot: 4 / 2
+    before it, in the padding: 4 / 2
+    after it, in the padding: 4 / 2
+    on the prefix: 4 / 2
+    on the suffix: 4 / 2
+    on the icon: 4 / 2
+    a drag of 44px below it selects 2
+    a double click below it selects 2
+multiline-text-field filled label | host 56, control 24 to 48
+    on the value: 4 / 4
+    above it, 3px from the top: 4 / 2
+    below it, 3px from the foot: 4 / 2
+    before it, in the padding: 4 / 2
+    after it, in the padding: 4 / 2
+    a drag of 44px below it selects 2
+    a double click below it selects 2
+text-field filled label, 100px high | host 100, control 24 to 92
+    on the value: 0 / 0
+    above it, 3px from the top: 0 / 2
+    below it, 3px from the foot: 0 / 2
+    before it, in the padding: 0 / 2
+    after it, in the padding: 0 / 2
+    a drag of 44px below it selects 2
+    a double click below it selects 2
+multiline-text-field outlined label | host 56, control 16 to 40
+    on the value: 4 / 4
+    above it, 3px from the top: 4 / 2
+    below it, 3px from the foot: 4 / 2
+    before it, in the padding: 4 / 2
+    after it, in the padding: 4 / 2
+    a drag of 44px below it selects 2
+    a double click below it selects 2
+search-view, open, with the focus and the caret at 2 | bar 56 high
+    on the value 4
+    above it, 3px from the top of the bar NO FOCUS 2
+    below it, 3px from its foot NO FOCUS 2
+    before it, in the padding NO FOCUS 2
+
+## firefox, a tap, as built: the caret after a press; "a / b" is without the focus, then with the focus and the caret at 2
+native input, its padding 24 16 8
+    on the value: 4 / 4
+    above it, 3px from the top: 0 / 0
+    below it, 3px from the foot: 10 / 10
+    before it, in the padding: 0 / 0
+    after it, in the padding: 10 / 10
+native textarea, its padding 24 16 8
+    on the value: 4 / 4
+    above it, 3px from the top: 0 / 0
+    below it, 3px from the foot: 10 / 10
+    before it, in the padding: 0 / 0
+    after it, in the padding: 10 / 10
+native input without padding in a <label> with it
+    on the value: 4 / 4
+    above it, 3px from the top: 0-10 / 0-10 (the field lost the focus on the way)
+    below it, 3px from the foot: 0-10 / 0-10 (the field lost the focus on the way)
+    before it, in the padding: 0-10 / 0-10 (the field lost the focus on the way)
+    after it, in the padding: 0-10 / 0-10 (the field lost the focus on the way)
+text-field filled label | host 56, control 24 to 48
+    on the value: 4 / 4
+    above it, 3px from the top: 4 / 2
+    below it, 3px from the foot: 4 / 2
+    before it, in the padding: 4 / 2
+    after it, in the padding: 4 / 2
+text-field filled no label | host 56, control 16 to 40
+    on the value: 4 / 4
+    above it, 3px from the top: 4 / 2
+    below it, 3px from the foot: 4 / 2
+    before it, in the padding: 4 / 2
+    after it, in the padding: 4 / 2
+text-field outlined label | host 56, control 16 to 40
+    on the value: 4 / 4
+    above it, 3px from the top: 4 / 2
+    below it, 3px from the foot: 4 / 2
+    before it, in the padding: 4 / 2
+    after it, in the padding: 4 / 2
+text-field filled label, icon and affixes | host 56, control 24 to 48
+    on the value: 4 / 4
+    above it, 3px from the top: 4 / 2
+    below it, 3px from the foot: 4 / 2
+    before it, in the padding: 4 / 2
+    after it, in the padding: 4 / 2
+    on the prefix: 4 / 2
+    on the suffix: 4 / 2
+    on the icon: 4 / 2
+multiline-text-field filled label | host 56, control 24 to 48
+    on the value: 4 / 4
+    above it, 3px from the top: 4 / 2
+    below it, 3px from the foot: 4 / 2
+    before it, in the padding: 4 / 2
+    after it, in the padding: 4 / 2
+text-field filled label, 100px high | host 100, control 24 to 92
+    on the value: 0 / 0
+    above it, 3px from the top: 0 / 2
+    below it, 3px from the foot: 0 / 2
+    before it, in the padding: 0 / 2
+    after it, in the padding: 0 / 2
+multiline-text-field outlined label | host 56, control 16 to 40
+    on the value: 4 / 4
+    above it, 3px from the top: 4 / 2
+    below it, 3px from the foot: 4 / 2
+    before it, in the padding: 4 / 2
+    after it, in the padding: 4 / 2
+
+## firefox, a mouse, the margins as padding: the caret after a press; "a / b" is without the focus, then with the focus and the caret at 2
+text-field filled label | host 56, control 16 to 56
+    on the value: 4 / 4
+    above it, 3px from the top: 4 / 2
+    below it, 3px from the foot: 10 / 10
+    before it, in the padding: 10 / 2
+    after it, in the padding: 10 / 2
+    a drag of 44px below it selects 10
+    a double click below it selects 10
+text-field filled no label | host 56, control 0 to 56
+    on the value: 4 / 4
+    above it, 3px from the top: 0 / 0
+    below it, 3px from the foot: 10 / 10
+    before it, in the padding: 10 / 2
+    after it, in the padding: 10 / 2
+    a drag of 44px below it selects 10
+    a double click below it selects 10
+text-field outlined label | host 56, control 0 to 56
+    on the value: 4 / 4
+    above it, 3px from the top: 0 / 0
+    below it, 3px from the foot: 10 / 10
+    before it, in the padding: 10 / 2
+    after it, in the padding: 10 / 2
+    a drag of 44px below it selects 10
+    a double click below it selects 10
+text-field filled label, icon and affixes | host 56, control 16 to 56
+    on the value: 4 / 4
+    above it, 3px from the top: 4 / 2
+    below it, 3px from the foot: 10 / 10
+    before it, in the padding: 10 / 2
+    after it, in the padding: 10 / 2
+    on the prefix: 10 / 2
+    on the suffix: 10 / 2
+    on the icon: 10 / 2
+    a drag of 44px below it selects 10
+    a double click below it selects 10
+multiline-text-field filled label | host 56, control 16 to 56
+    on the value: 4 / 4
+    above it, 3px from the top: 4 / 2
+    below it, 3px from the foot: 10 / 10
+    before it, in the padding: 10 / 2
+    after it, in the padding: 10 / 2
+    a drag of 44px below it selects 10
+    a double click below it selects 10
+text-field filled label, 100px high | host 100, control 16 to 100
+    on the value: 0 / 0
+    above it, 3px from the top: 0 / 2
+    below it, 3px from the foot: 10 / 10
+    before it, in the padding: 10 / 2
+    after it, in the padding: 10 / 2
+    a drag of 44px below it selects 10
+    a double click below it selects 10
+multiline-text-field outlined label | host 56, control 0 to 56
+    on the value: 4 / 4
+    above it, 3px from the top: 0 / 0
+    below it, 3px from the foot: 10 / 10
+    before it, in the padding: 10 / 2
+    after it, in the padding: 10 / 2
+    a drag of 44px below it selects 10
+    a double click below it selects 10
+
+## firefox, a mouse, the margins as padding, with the trial of #1357: the caret after a press; "a / b" is without the focus, then with the focus and the caret at 2
+text-field filled label | host 56, control 16 to 56
+    on the value: 4 / 4
+    above it, 3px from the top: 4 / 2
+    below it, 3px from the foot: 10 / 10
+    before it, in the padding: 10 / 2
+    after it, in the padding: 10 / 2
+    a drag of 44px below it selects 10
+    a double click below it selects 10
+text-field filled no label | host 56, control 0 to 56
+    on the value: 4 / 4
+    above it, 3px from the top: 0 / 0
+    below it, 3px from the foot: 10 / 10
+    before it, in the padding: 10 / 2
+    after it, in the padding: 10 / 2
+    a drag of 44px below it selects 10
+    a double click below it selects 10
+text-field outlined label | host 56, control 0 to 56
+    on the value: 4 / 4
+    above it, 3px from the top: 0 / 0
+    below it, 3px from the foot: 10 / 10
+    before it, in the padding: 10 / 2
+    after it, in the padding: 10 / 2
+    a drag of 44px below it selects 10
+    a double click below it selects 10
+text-field filled label, icon and affixes | host 56, control 16 to 56
+    on the value: 4 / 4
+    above it, 3px from the top: 4 / 2
+    below it, 3px from the foot: 10 / 10
+    before it, in the padding: 10 / 2
+    after it, in the padding: 10 / 2
+    on the prefix: 10 / 2
+    on the suffix: 10 / 2
+    on the icon: 10 / 2
+    a drag of 44px below it selects 10
+    a double click below it selects 10
+multiline-text-field filled label | host 56, control 16 to 56
+    on the value: 4 / 4
+    above it, 3px from the top: 4 / 2
+    below it, 3px from the foot: 10 / 10
+    before it, in the padding: 10 / 2
+    after it, in the padding: 10 / 2
+    a drag of 44px below it selects 10
+    a double click below it selects 10
+text-field filled label, 100px high | host 100, control 16 to 56
+    on the value: 4 / 4
+    above it, 3px from the top: 4 / 2
+    below it, 3px from the foot: 4 / 2
+    before it, in the padding: 4 / 2
+    after it, in the padding: 4 / 2
+    a drag of 44px below it selects 2
+    a double click below it selects 2
+multiline-text-field outlined label | host 56, control 0 to 56
+    on the value: 4 / 4
+    above it, 3px from the top: 0 / 0
+    below it, 3px from the foot: 10 / 10
+    before it, in the padding: 10 / 2
+    after it, in the padding: 10 / 2
+    a drag of 44px below it selects 10
+    a double click below it selects 10
+
+## webkit, a mouse, as built: the caret after a press; "a / b" is without the focus, then with the focus and the caret at 2
+native input, its padding 24 16 8
+    on the value: 4 / 4
+    above it, 3px from the top: 0 / 0
+    below it, 3px from the foot: 10 / 10
+    before it, in the padding: 0 / 0
+    after it, in the padding: 10 / 10
+    a drag of 44px below it selects 10
+    a double click below it selects 0-10
+native textarea, its padding 24 16 8
+    on the value: 4 / 4
+    above it, 3px from the top: 0 / 0
+    below it, 3px from the foot: 10 / 10
+    before it, in the padding: 0 / 0
+    after it, in the padding: 10 / 10
+    a drag of 44px below it selects 10
+    a double click below it selects 0-10
+native input without padding in a <label> with it
+    on the value: 4 / 4
+    above it, 3px from the top: 4 / 2 (the field lost the focus on the way)
+    below it, 3px from the foot: 4 / 2 (the field lost the focus on the way)
+    before it, in the padding: 4 / 2 (the field lost the focus on the way)
+    after it, in the padding: 4 / 2 (the field lost the focus on the way)
+    a drag of 44px below it selects 2
+    a double click below it selects 2
+text-field filled label | host 56, control 24 to 48
+    on the value: 4 / 4
+    above it, 3px from the top: 0-10 / 0-10
+    below it, 3px from the foot: 0-10 / 0-10
+    before it, in the padding: 0-10 / 0-10
+    after it, in the padding: 0-10 / 0-10
+    a drag of 44px below it selects 10
+    a double click below it selects 0-10
+text-field filled no label | host 56, control 16 to 40
+    on the value: 4 / 4
+    above it, 3px from the top: 0-10 / 0-10
+    below it, 3px from the foot: 0-10 / 0-10
+    before it, in the padding: 0-10 / 0-10
+    after it, in the padding: 0-10 / 0-10
+    a drag of 44px below it selects 10
+    a double click below it selects 0-10
+text-field outlined label | host 56, control 16 to 40
+    on the value: 4 / 4
+    above it, 3px from the top: 0-10 / 0-10
+    below it, 3px from the foot: 0-10 / 0-10
+    before it, in the padding: 0-10 / 0-10
+    after it, in the padding: 0-10 / 0-10
+    a drag of 44px below it selects 10
+    a double click below it selects 0-10
+text-field filled label, icon and affixes | host 56, control 24 to 48
+    on the value: 4 / 4
+    above it, 3px from the top: 0-10 / 0-10
+    below it, 3px from the foot: 0-10 / 0-10
+    before it, in the padding: 0-10 / 0-10
+    after it, in the padding: 0-10 / 0-10
+    on the prefix: 0-10 / 0-10
+    on the suffix: 0-10 / 0-10
+    on the icon: 0-10 / 0-10
+    a drag of 44px below it selects 10
+    a double click below it selects 0-10
+multiline-text-field filled label | host 56, control 24 to 48
+    on the value: 4 / 4
+    above it, 3px from the top: 0 / 0
+    below it, 3px from the foot: 0 / 0
+    before it, in the padding: 0 / 0
+    after it, in the padding: 0 / 0
+    a drag of 44px below it selects 10
+    a double click below it selects 0
+text-field filled label, 100px high | host 100, control 24 to 92
+    on the value: 0 / 0
+    above it, 3px from the top: 0-10 / 0-10
+    below it, 3px from the foot: 0-10 / 0-10
+    before it, in the padding: 0-10 / 0-10
+    after it, in the padding: 0-10 / 0-10
+    a drag of 44px below it selects 10
+    a double click below it selects 0-10
+multiline-text-field outlined label | host 56, control 16 to 40
+    on the value: 4 / 4
+    above it, 3px from the top: 0 / 0
+    below it, 3px from the foot: 0 / 0
+    before it, in the padding: 0 / 0
+    after it, in the padding: 0 / 0
+    a drag of 44px below it selects 10
+    a double click below it selects 0
+search-view, open, with the focus and the caret at 2 | bar 56 high
+    on the value 4
+    above it, 3px from the top of the bar NO FOCUS 2
+    below it, 3px from its foot NO FOCUS 2
+    before it, in the padding NO FOCUS 2
+
+## webkit, a tap, as built: the caret after a press; "a / b" is without the focus, then with the focus and the caret at 2
+native input, its padding 24 16 8
+    on the value: 10 / 10
+    above it, 3px from the top: 0 / 0
+    below it, 3px from the foot: 10 / 10
+    before it, in the padding: 0 / 0
+    after it, in the padding: 10 / 10
+native textarea, its padding 24 16 8
+    on the value: 10 / 10
+    above it, 3px from the top: 0 / 0
+    below it, 3px from the foot: 10 / 10
+    before it, in the padding: 0 / 0
+    after it, in the padding: 10 / 10
+native input without padding in a <label> with it
+    on the value: 10 / 10
+    above it, 3px from the top: 10 / 2 (the field lost the focus on the way)
+    below it, 3px from the foot: 10 / 10
+    before it, in the padding: 10 / 2 (the field lost the focus on the way)
+    after it, in the padding: 10 / 2 (the field lost the focus on the way)
+text-field filled label | host 56, control 24 to 48
+    on the value: 10 / 10
+    above it, 3px from the top: 0-10 / 0-10
+    below it, 3px from the foot: 0-10 / 0-10
+    before it, in the padding: 0-10 / 0-10
+    after it, in the padding: 0-10 / 0-10
+text-field filled no label | host 56, control 16 to 40
+    on the value: 10 / 10
+    above it, 3px from the top: 0-10 / 0-10
+    below it, 3px from the foot: 0-10 / 0-10
+    before it, in the padding: 0-10 / 0-10
+    after it, in the padding: 0-10 / 0-10
+text-field outlined label | host 56, control 16 to 40
+    on the value: 10 / 10
+    above it, 3px from the top: 0-10 / 0-10
+    below it, 3px from the foot: 0-10 / 0-10
+    before it, in the padding: 0-10 / 0-10
+    after it, in the padding: 0-10 / 0-10
+text-field filled label, icon and affixes | host 56, control 24 to 48
+    on the value: 10 / 10
+    above it, 3px from the top: 0-10 / 0-10
+    below it, 3px from the foot: 0-10 / 0-10
+    before it, in the padding: 0-10 / 0-10
+    after it, in the padding: 0-10 / 0-10
+    on the prefix: 0-10 / 0-10
+    on the suffix: 0-10 / 0-10
+    on the icon: 0-10 / 0-10
+multiline-text-field filled label | host 56, control 24 to 48
+    on the value: 10 / 10
+    above it, 3px from the top: 0 / 0
+    below it, 3px from the foot: 0 / 0
+    before it, in the padding: 0 / 0
+    after it, in the padding: 0 / 0
+text-field filled label, 100px high | host 100, control 24 to 92
+    on the value: 0 / 0
+    above it, 3px from the top: 0-10 / 0-10
+    below it, 3px from the foot: 0-10 / 0-10
+    before it, in the padding: 0-10 / 0-10
+    after it, in the padding: 0-10 / 0-10
+multiline-text-field outlined label | host 56, control 16 to 40
+    on the value: 10 / 10
+    above it, 3px from the top: 0 / 0
+    below it, 3px from the foot: 0 / 0
+    before it, in the padding: 0 / 0
+    after it, in the padding: 0 / 0
+
+## webkit, a mouse, the margins as padding: the caret after a press; "a / b" is without the focus, then with the focus and the caret at 2
+text-field filled label | host 56, control 16 to 56
+    on the value: 4 / 4
+    above it, 3px from the top: 0-10 / 0-10
+    below it, 3px from the foot: 10 / 10
+    before it, in the padding: 0-10 / 0-10
+    after it, in the padding: 0-10 / 0-10
+    a drag of 44px below it selects 10
+    a double click below it selects 0-10
+text-field filled no label | host 56, control 0 to 56
+    on the value: 4 / 4
+    above it, 3px from the top: 0 / 0
+    below it, 3px from the foot: 10 / 10
+    before it, in the padding: 0-10 / 0-10
+    after it, in the padding: 0-10 / 0-10
+    a drag of 44px below it selects 10
+    a double click below it selects 0-10
+text-field outlined label | host 56, control 0 to 56
+    on the value: 4 / 4
+    above it, 3px from the top: 0 / 0
+    below it, 3px from the foot: 10 / 10
+    before it, in the padding: 0-10 / 0-10
+    after it, in the padding: 0-10 / 0-10
+    a drag of 44px below it selects 10
+    a double click below it selects 0-10
+text-field filled label, icon and affixes | host 56, control 16 to 56
+    on the value: 4 / 4
+    above it, 3px from the top: 0-10 / 0-10
+    below it, 3px from the foot: 10 / 10
+    before it, in the padding: 0-10 / 0-10
+    after it, in the padding: 0-10 / 0-10
+    on the prefix: 0-10 / 0-10
+    on the suffix: 0-10 / 0-10
+    on the icon: 0-10 / 0-10
+    a drag of 44px below it selects 10
+    a double click below it selects 0-10
+multiline-text-field filled label | host 56, control 16 to 56
+    on the value: 4 / 4
+    above it, 3px from the top: 0 / 0
+    below it, 3px from the foot: 10 / 10
+    before it, in the padding: 0 / 0
+    after it, in the padding: 0 / 0
+    a drag of 44px below it selects 10
+    a double click below it selects 0-10
+text-field filled label, 100px high | host 100, control 16 to 100
+    on the value: 0 / 0
+    above it, 3px from the top: 0-10 / 0-10
+    below it, 3px from the foot: 10 / 10
+    before it, in the padding: 0-10 / 0-10
+    after it, in the padding: 0-10 / 0-10
+    a drag of 44px below it selects 10
+    a double click below it selects 0-10
+multiline-text-field outlined label | host 56, control 0 to 56
+    on the value: 4 / 4
+    above it, 3px from the top: 0 / 0
+    below it, 3px from the foot: 10 / 10
+    before it, in the padding: 0 / 0
+    after it, in the padding: 0 / 0
+    a drag of 44px below it selects 10
+    a double click below it selects 0-10
+
+## webkit, a mouse, the margins as padding, with the trial of #1357: the caret after a press; "a / b" is without the focus, then with the focus and the caret at 2
+text-field filled label | host 56, control 16 to 56
+    on the value: 4 / 4
+    above it, 3px from the top: 0-10 / 0-10
+    below it, 3px from the foot: 10 / 10
+    before it, in the padding: 0-10 / 0-10
+    after it, in the padding: 0-10 / 0-10
+    a drag of 44px below it selects 10
+    a double click below it selects 0-10
+text-field filled no label | host 56, control 0 to 56
+    on the value: 4 / 4
+    above it, 3px from the top: 0 / 0
+    below it, 3px from the foot: 10 / 10
+    before it, in the padding: 0-10 / 0-10
+    after it, in the padding: 0-10 / 0-10
+    a drag of 44px below it selects 10
+    a double click below it selects 0-10
+text-field outlined label | host 56, control 0 to 56
+    on the value: 4 / 4
+    above it, 3px from the top: 0 / 0
+    below it, 3px from the foot: 10 / 10
+    before it, in the padding: 0-10 / 0-10
+    after it, in the padding: 0-10 / 0-10
+    a drag of 44px below it selects 10
+    a double click below it selects 0-10
+text-field filled label, icon and affixes | host 56, control 16 to 56
+    on the value: 4 / 4
+    above it, 3px from the top: 0-10 / 0-10
+    below it, 3px from the foot: 10 / 10
+    before it, in the padding: 0-10 / 0-10
+    after it, in the padding: 0-10 / 0-10
+    on the prefix: 0-10 / 0-10
+    on the suffix: 0-10 / 0-10
+    on the icon: 0-10 / 0-10
+    a drag of 44px below it selects 10
+    a double click below it selects 0-10
+multiline-text-field filled label | host 56, control 16 to 56
+    on the value: 4 / 4
+    above it, 3px from the top: 0 / 0
+    below it, 3px from the foot: 10 / 10
+    before it, in the padding: 0 / 0
+    after it, in the padding: 0 / 0
+    a drag of 44px below it selects 10
+    a double click below it selects 0-10
+text-field filled label, 100px high | host 100, control 16 to 56
+    on the value: 4 / 4
+    above it, 3px from the top: 0-10 / 0-10
+    below it, 3px from the foot: 0-10 / 0-10
+    before it, in the padding: 0-10 / 0-10
+    after it, in the padding: 0-10 / 0-10
+    a drag of 44px below it selects 10
+    a double click below it selects 0-10
+multiline-text-field outlined label | host 56, control 0 to 56
+    on the value: 4 / 4
+    above it, 3px from the top: 0 / 0
+    below it, 3px from the foot: 10 / 10
+    before it, in the padding: 0 / 0
+    after it, in the padding: 0 / 0
+    a drag of 44px below it selects 10
+    a double click below it selects 0-10

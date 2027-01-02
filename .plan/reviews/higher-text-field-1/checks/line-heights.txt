@@ -1,0 +1,67 @@
+The readings of probes/line-heights.browser.test.ts.txt at 37d4968cd: the caret after a press at each px, from the top, on the value 12345. 0 is the start, 5 the end.
+
+Y mx-text-field line 24px: each px of the line, press before it
+   chromium: {"field":"000000000000000000000000","native":"000000000000000000000000"}
+   firefox: {"field":"000000000000000000000000","native":"000000000000000000000000"}
+   webkit: {"field":"000000000000000000000055","native":"000000000000000000000055"}
+Y mx-text-field line 24px: each px of the leading icon
+   chromium: {"icon":[-8,16],"line":24,"field":"000000000000000000000000"}
+   firefox: {"icon":[-8,16],"line":24,"field":"000000000000000000000000"}
+   webkit: {"icon":[-8,16],"line":24,"field":"000000000000000000000000"}
+Y mx-multiline-text-field line 24px: each px of the line, press before it
+   chromium: {"field":"000000000000000000000000","native":"000000000000000000000000"}
+   firefox: {"field":"000000000000000000000000","native":"000000000000000000000000"}
+   webkit: {"field":"000000000000000000000055","native":"000000000000000000000055"}
+Y mx-multiline-text-field line 24px: each px of the leading icon
+   chromium: {"icon":[-8,16],"line":24,"field":"000000000000000000000000"}
+   firefox: {"icon":[-8,16],"line":24,"field":"000000000000000000000000"}
+   webkit: {"icon":[-8,16],"line":24,"field":"000000000000000000000000"}
+Y mx-text-field line 30px: each px of the line, press before it
+   chromium: {"field":"555500000000000000000000000000","native":"000000000000000000000000000000"}
+   firefox: {"field":"555500000000000000000000000000","native":"000000000000000000000000000000"}
+   webkit: {"field":"555500000000000000000000055555","native":"000000000000000000000000055555"}
+Y mx-text-field line 30px: each px of the leading icon
+   chromium: {"icon":[-5,19],"line":30,"field":"555555555000000000000000"}
+   firefox: {"icon":[-5,19],"line":30,"field":"555555555000000000000000"}
+   webkit: {"icon":[-5,19],"line":30,"field":"555555555000000000000000"}
+Y mx-multiline-text-field line 30px: each px of the line, press before it
+   chromium: {"field":"555500000000000000000000000000","native":"000000000000000000000000000000"}
+   firefox: {"field":"555500000000000000000000000000","native":"000000000000000000000000000000"}
+   webkit: {"field":"555500000000000000000000055555","native":"000000000000000000000000055555"}
+Y mx-multiline-text-field line 30px: each px of the leading icon
+   chromium: {"icon":[-5,19],"line":30,"field":"555555555000000000000000"}
+   firefox: {"icon":[-5,19],"line":30,"field":"555555555000000000000000"}
+   webkit: {"icon":[-5,19],"line":30,"field":"555555555000000000000000"}
+Y mx-text-field line 40px: each px of the line, press before it
+   chromium: {"field":"5555555000000000000000000000000000000000","native":"0000000000000000000000000000000000000000"}
+   firefox: {"field":"5555555000000000000000000000000000000000","native":"0000000000000000000000000000000000000000"}
+   webkit: {"field":"5555555000000000000000000000005555555555","native":"0000000000000000000000000000005555555555"}
+Y mx-text-field line 40px: each px of the leading icon
+   chromium: {"icon":[0,24],"line":40,"field":"555555500000000000000000"}
+   firefox: {"icon":[0,24],"line":40,"field":"555555500000000000000000"}
+   webkit: {"icon":[0,24],"line":40,"field":"555555500000000000000000"}
+Y mx-multiline-text-field line 40px: each px of the line, press before it
+   chromium: {"field":"5555555000000000000000000000000000000000","native":"0000000000000000000000000000000000000000"}
+   firefox: {"field":"5555555000000000000000000000000000000000","native":"0000000000000000000000000000000000000000"}
+   webkit: {"field":"5555555000000000000000000000005555555555","native":"0000000000000000000000000000005555555555"}
+Y mx-multiline-text-field line 40px: each px of the leading icon
+   chromium: {"icon":[0,24],"line":40,"field":"555555500000000000000000"}
+   firefox: {"icon":[0,24],"line":40,"field":"555555500000000000000000"}
+   webkit: {"icon":[0,24],"line":40,"field":"555555500000000000000000"}
+
+The readings of probes/enlarged.browser.test.ts.txt at 37d4968cd, Chromium:
+
+E mx-multiline-text-field filled 100% | {"line":24,"font":"16px","before":"000000000000000000000000","icon":"000000000000000000000000"}
+E mx-multiline-text-field filled 150% | {"line":36,"font":"24px","before":"550000000000000000000000000000000000","icon":"555555550000000000000000"}
+E mx-multiline-text-field filled 200% | {"line":48,"font":"32px","before":"550000000000000000000000000000000000000000000000","icon":"555555000000000000000000"}
+E mx-multiline-text-field outlined 100% | {"line":24,"font":"16px","before":"000000000000000000000000","icon":"000000000000000000000000"}
+E mx-multiline-text-field outlined 150% | {"line":36,"font":"24px","before":"000000000000000000000000000000000000","icon":"000000000000000000000000"}
+E mx-multiline-text-field outlined 200% | {"line":48,"font":"32px","before":"550000000000000000000000000000000000000000000000","icon":"000000000000000000000000"}
+E mx-text-field filled 100% | {"line":24,"font":"16px","before":"000000000000000000000000","icon":"000000000000000000000000"}
+E mx-text-field filled 150% | {"line":36,"font":"24px","before":"550000000000000000000000000000000000","icon":"555555550000000000000000"}
+E mx-text-field filled 200% | {"line":48,"font":"32px","before":"550000000000000000000000000000000000000000000000","icon":"555555000000000000000000"}
+E mx-text-field outlined 100% | {"line":24,"font":"16px","before":"000000000000000000000000","icon":"000000000000000000000000"}
+E mx-text-field outlined 150% | {"line":36,"font":"24px","before":"000000000000000000000000000000000000","icon":"000000000000000000000000"}
+E mx-text-field outlined 200% | {"line":48,"font":"32px","before":"550000000000000000000000000000000000000000000000","icon":"000000000000000000000000"}
+search view 100% leading icon | {"line":24,"icon":"000000000000000000000000"}
+search view 200% leading icon | {"line":48,"icon":"000000000000000000000000"}

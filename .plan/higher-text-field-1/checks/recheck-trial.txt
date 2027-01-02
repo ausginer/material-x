@@ -1,0 +1,435 @@
+The readings behind the rulings on the recheck of #1381 (#1370), at 95aa03a7f, whose package sources are those of dfb7b9486.
+Each probe is in ../probes and runs as a file in packages/material-x/tests/text-field/, except the two that say otherwise. The trial's hook is probes/caret-trial-hook.ts.txt. It takes each press before the built hook.
+"Real scrollbars" means the configuration probes/vitest.trial.config.ts.txt, in packages/material-x/. It starts Chromium without --hide-scrollbars.
+
+# 1. What the browser answers, and the rectangle of its answer (probes/caret-answers.browser.test.ts.txt)
+For each line from 0: the place, then the rectangle's left and top from the control, and its height. Asked at the control's left edge, 1px inside it, and 1px inside the right edge. The values are 1 to 3 lines in a control 4 lines high or more.
+
+## chromium getClientRect function
+han | 0:0@0,2h19 0:0@0,2h19 0:1@17,2h19 1:1@17,2h19 1:1@17,2h19 1:32@262,26h19 2:32@262,26h19 2:32@262,26h19 2:61@245,50h19 3:61@245,50h19 3:61@245,50h19 3:61@245,50h19
+a | 0:0@0,2h19 0:0@0,2h19 0:1@9,2h19 1:1@9,2h19 1:1@9,2h19 1:1@9,2h19 2:1@9,2h19 2:1@9,2h19 2:1@9,2h19 3:1@9,2h19 3:1@9,2h19 3:1@9,2h19
+hello | 0:0@0,2h19 0:0@0,2h19 0:5@37,2h19 1:5@37,2h19 1:5@37,2h19 1:5@37,2h19 2:5@37,2h19 2:5@37,2h19 2:5@37,2h19 3:5@37,2h19 3:5@37,2h19 3:5@37,2h19
+hello nl | 0:0@0,2h19 0:0@0,2h19 0:5@37,2h19 1:6@-50,-58h0 1:6@-50,-58h0 1:6@-50,-58h0 2:6@-50,-58h0 2:6@-50,-58h0 2:6@-50,-58h0 3:6@-50,-58h0 3:6@-50,-58h0 3:6@-50,-58h0
+a nl | 0:0@0,2h19 0:0@0,2h19 0:1@9,2h19 1:2@-50,-58h0 1:2@-50,-58h0 1:2@-50,-58h0 2:2@-50,-58h0 2:2@-50,-58h0 2:2@-50,-58h0 3:2@-50,-58h0 3:2@-50,-58h0 3:2@-50,-58h0
+bb nl bb nl | 0:0@0,2h19 0:0@0,2h19 0:4@37,2h19 1:5@0,26h19 1:5@0,26h19 1:9@38,26h19 2:10@-50,-58h0 2:10@-50,-58h0 2:10@-50,-58h0 3:10@-50,-58h0 3:10@-50,-58h0 3:10@-50,-58h0
+tab | 0:0@0,2h19 0:0@0,2h19 0:2@19,2h19 1:3@0,26h19 1:3@0,26h19 1:6@54,26h19 2:6@54,26h19 2:6@54,26h19 2:6@54,26h19 3:6@54,26h19 3:6@54,26h19 3:6@54,26h19
+empty mid | 0:0@0,2h19 0:0@0,2h19 0:4@37,2h19 1:5@-50,-58h0 1:5@-50,-58h0 1:5@-50,-58h0 2:6@0,50h19 2:6@0,50h19 2:8@18,50h19 3:8@18,50h19 3:8@18,50h19 3:8@18,50h19
+## firefox getClientRect function
+han | 0:0@0,2h21 0:0@0,2h21 0:1@17,2h21 1:1@17,2h21 1:1@17,2h21 1:32@261,27h19 2:32@261,27h19 2:32@261,27h19 2:61@245,51h19 3:1@17,2h21 3:1@17,2h21 3:1@17,2h21
+a | 0:0@0,3h19 0:0@0,3h19 0:1@9,3h19 1:1@9,3h19 1:1@9,3h19 1:1@9,3h19 2:1@9,3h19 2:1@9,3h19 2:1@9,3h19 3:1@9,3h19 3:1@9,3h19 3:1@9,3h19
+hello | 0:0@0,3h19 0:0@0,3h19 0:5@37,3h19 1:1@9,3h19 1:1@9,3h19 1:1@9,3h19 2:1@9,3h19 2:1@9,3h19 2:1@9,3h19 3:1@9,3h19 3:1@9,3h19 3:1@9,3h19
+hello nl | 0:0@0,3h19 0:0@0,3h19 0:5@37,3h19 1:1@9,3h19 1:1@9,3h19 1:1@9,3h19 2:1@9,3h19 2:1@9,3h19 2:1@9,3h19 3:1@9,3h19 3:1@9,3h19 3:1@9,3h19
+a nl | 0:0@0,3h19 0:0@0,3h19 0:1@9,3h19 1:1@9,3h19 1:1@9,3h19 1:1@9,3h19 2:1@9,3h19 2:1@9,3h19 2:1@9,3h19 3:1@9,3h19 3:1@9,3h19 3:1@9,3h19
+bb nl bb nl | 0:0@0,3h19 0:0@0,3h19 0:4@37,3h19 1:5@37,3h19 1:5@37,3h19 1:9@38,27h19 2:1@9,3h19 2:1@9,3h19 2:1@9,3h19 3:1@9,3h19 3:1@9,3h19 3:1@9,3h19
+tab | 0:0@0,3h19 0:0@0,3h19 0:2@19,3h19 1:3@19,3h19 1:4@36,27h19 1:6@54,27h19 2:1@9,3h19 2:1@9,3h19 2:1@9,3h19 3:1@9,3h19 3:1@9,3h19 3:1@9,3h19
+empty mid | 0:0@0,3h19 0:0@0,3h19 0:4@37,3h19 1:5@37,3h19 1:5@37,3h19 1:5@37,3h19 2:6@0,27h19 2:6@0,27h19 2:8@18,51h19 3:1@9,3h19 3:1@9,3h19 3:1@9,3h19
+## webkit getClientRect function
+han | 0:0@-50,-58h0 0:0@-50,-58h0 0:1@-50,-58h0 1:1@-50,-58h0 1:1@-50,-58h0 1:32@-50,-58h0 2:32@-50,-58h0 2:32@-50,-58h0 2:61@-50,-58h0 3:61@-50,-58h0 3:61@-50,-58h0 3:61@-50,-58h0
+a | 0:0@-50,-58h0 0:0@-50,-58h0 0:1@-50,-58h0 1:1@-50,-58h0 1:1@-50,-58h0 1:1@-50,-58h0 2:1@-50,-58h0 2:1@-50,-58h0 2:1@-50,-58h0 3:1@-50,-58h0 3:1@-50,-58h0 3:1@-50,-58h0
+hello | 0:0@-50,-58h0 0:0@-50,-58h0 0:5@-50,-58h0 1:5@-50,-58h0 1:5@-50,-58h0 1:5@-50,-58h0 2:5@-50,-58h0 2:5@-50,-58h0 2:5@-50,-58h0 3:5@-50,-58h0 3:5@-50,-58h0 3:5@-50,-58h0
+hello nl | 0:0@-50,-58h0 0:0@-50,-58h0 0:5@-50,-58h0 1:0@-50,-58h0 1:0@-50,-58h0 1:0@-50,-58h0 2:1@-50,-58h0 2:1@-50,-58h0 2:1@-50,-58h0 3:1@-50,-58h0 3:1@-50,-58h0 3:1@-50,-58h0
+a nl | 0:0@-50,-58h0 0:0@-50,-58h0 0:1@-50,-58h0 1:0@-50,-58h0 1:0@-50,-58h0 1:0@-50,-58h0 2:1@-50,-58h0 2:1@-50,-58h0 2:1@-50,-58h0 3:1@-50,-58h0 3:1@-50,-58h0 3:1@-50,-58h0
+bb nl bb nl | 0:0@-50,-58h0 0:0@-50,-58h0 0:4@-50,-58h0 1:5@-50,-58h0 1:5@-50,-58h0 1:9@-50,-58h0 2:0@-50,-58h0 2:0@-50,-58h0 2:0@-50,-58h0 3:1@-50,-58h0 3:1@-50,-58h0 3:1@-50,-58h0
+tab | 0:0@-50,-58h0 0:0@-50,-58h0 0:2@-50,-58h0 1:3@-50,-58h0 1:3@-50,-58h0 1:6@-50,-58h0 2:6@-50,-58h0 2:6@-50,-58h0 2:6@-50,-58h0 3:6@-50,-58h0 3:6@-50,-58h0 3:6@-50,-58h0
+empty mid | 0:0@-50,-58h0 0:0@-50,-58h0 0:4@-50,-58h0 1:5@-50,-58h0 1:5@-50,-58h0 1:5@-50,-58h0 2:6@-50,-58h0 2:6@-50,-58h0 2:8@-50,-58h0 3:8@-50,-58h0 3:8@-50,-58h0 3:8@-50,-58h0
+
+# 2. Scrollbars, the distance from the control's edge, and a control that covers the field (probes/scrollbar-edge.browser.test.ts.txt), real scrollbars
+L1 is the answer 1px inside the left edge, R1 the one inside the right edge. In "stretch", the control covers the whole field from the pointerdown on.
+
+## firefox
+ltr own  clientLeft 0 clientWidth 268 offsetWidth 268 left 50 width 268 L0:5 R0:#document-fragment L0.1:5 R0.1:9 L0.5:5 R0.5:9 L1:5 R1:9 L14:8 R14:9 L15:8 R15:9 L16:8 R16:9 L17:8 R17:9 L19.4:8 R19.4:9 L20.5:8 R20.5:9
+ltr own zoom:1.3 clientLeft 0 clientWidth 268 offsetWidth 268 left 57.80000305175781 width 348.3999938964844 L0:5 R0:#document-fragment L0.1:5 R0.1:9 L0.5:5 R0.5:9 L1:5 R1:9 L14:7 R14:9 L15:7 R15:9 L16:7 R16:9 L17:7 R17:9 L19.4:8 R19.4:9 L20.5:8 R20.5:9
+ltr own padding-left:.4px clientLeft 0 clientWidth 268 offsetWidth 268 left 50.399993896484375 width 268 L0:5 R0:#document-fragment L0.1:5 R0.1:9 L0.5:5 R0.5:9 L1:5 R1:9 L14:8 R14:9 L15:8 R15:9 L16:8 R16:9 L17:8 R17:9 L19.4:8 R19.4:9 L20.5:8 R20.5:9
+ltr styled  clientLeft 0 clientWidth 268 offsetWidth 268 left 50 width 268 L0:5 R0:#document-fragment L0.1:5 R0.1:9 L0.5:5 R0.5:9 L1:5 R1:9 L14:8 R14:9 L15:8 R15:9 L16:8 R16:9 L17:8 R17:9 L19.4:8 R19.4:9 L20.5:8 R20.5:9
+ltr styled zoom:1.3 clientLeft 0 clientWidth 268 offsetWidth 268 left 57.80000305175781 width 348.3999938964844 L0:5 R0:#document-fragment L0.1:5 R0.1:9 L0.5:5 R0.5:9 L1:5 R1:9 L14:7 R14:9 L15:7 R15:9 L16:7 R16:9 L17:7 R17:9 L19.4:8 R19.4:9 L20.5:8 R20.5:9
+ltr styled padding-left:.4px clientLeft 0 clientWidth 268 offsetWidth 268 left 50.399993896484375 width 268 L0:5 R0:#document-fragment L0.1:5 R0.1:9 L0.5:5 R0.5:9 L1:5 R1:9 L14:8 R14:9 L15:8 R15:9 L16:8 R16:9 L17:8 R17:9 L19.4:8 R19.4:9 L20.5:8 R20.5:9
+rtl own  clientLeft 0 clientWidth 268 offsetWidth 268 left 50 width 268 L0:9 R0:#document-fragment L0.1:9 R0.1:9 L0.5:9 R0.5:9 L1:9 R1:9 L14:9 R14:7 L15:9 R15:7 L16:9 R16:7 L17:9 R17:7 L19.4:9 R19.4:7 L20.5:9 R20.5:7
+rtl own zoom:1.3 clientLeft 0 clientWidth 268 offsetWidth 268 left 57.80000305175781 width 348.3999938964844 L0:9 R0:#document-fragment L0.1:9 R0.1:9 L0.5:9 R0.5:9 L1:9 R1:9 L14:9 R14:8 L15:9 R15:8 L16:9 R16:8 L17:9 R17:8 L19.4:9 R19.4:7 L20.5:9 R20.5:7
+rtl own padding-left:.4px clientLeft 0 clientWidth 268 offsetWidth 268 left 50.399993896484375 width 268 L0:9 R0:#document-fragment L0.1:9 R0.1:9 L0.5:9 R0.5:9 L1:9 R1:9 L14:9 R14:7 L15:9 R15:7 L16:9 R16:7 L17:9 R17:7 L19.4:9 R19.4:7 L20.5:9 R20.5:7
+rtl styled  clientLeft 0 clientWidth 268 offsetWidth 268 left 50 width 268 L0:9 R0:#document-fragment L0.1:9 R0.1:9 L0.5:9 R0.5:9 L1:9 R1:9 L14:9 R14:7 L15:9 R15:7 L16:9 R16:7 L17:9 R17:7 L19.4:9 R19.4:7 L20.5:9 R20.5:7
+rtl styled zoom:1.3 clientLeft 0 clientWidth 268 offsetWidth 268 left 57.80000305175781 width 348.3999938964844 L0:9 R0:#document-fragment L0.1:9 R0.1:9 L0.5:9 R0.5:9 L1:9 R1:9 L14:9 R14:8 L15:9 R15:8 L16:9 R16:8 L17:9 R17:8 L19.4:9 R19.4:7 L20.5:9 R20.5:7
+rtl styled padding-left:.4px clientLeft 0 clientWidth 268 offsetWidth 268 left 50.399993896484375 width 268 L0:9 R0:#document-fragment L0.1:9 R0.1:9 L0.5:9 R0.5:9 L1:9 R1:9 L14:9 R14:7 L15:9 R15:7 L16:9 R16:7 L17:9 R17:7 L19.4:9 R19.4:7 L20.5:9 R20.5:7
+tab | ltr |  | L-0.1:#document-fragment R-0.1:#document-fragment L0:3 R0:#document-fragment L0.05:4 R0.05:6 L0.1:4 R0.1:6 L0.25:4 R0.25:6 L0.5:4 R0.5:6 L1:4 R1:6
+tab | ltr | zoom:1.3 | L-0.1:#document-fragment R-0.1:#document-fragment L0:3 R0:#document-fragment L0.05:4 R0.05:6 L0.1:4 R0.1:6 L0.25:4 R0.25:6 L0.5:4 R0.5:6 L1:4 R1:6
+tab | ltr | padding-left:.4px;padding-right:.3px | L-0.1:#document-fragment R-0.1:#document-fragment L0:3 R0:#document-fragment L0.05:4 R0.05:6 L0.1:4 R0.1:6 L0.25:4 R0.25:6 L0.5:4 R0.5:6 L1:4 R1:6
+tab | ltr | transform:scale(.6);transform-origin:0 0 | L-0.1:#document-fragment R-0.1:#document-fragment L0:3 R0:#document-fragment L0.05:4 R0.05:6 L0.1:4 R0.1:6 L0.25:4 R0.25:6 L0.5:4 R0.5:6 L1:4 R1:6
+tab | rtl |  | L-0.1:#document-fragment R-0.1:#document-fragment L0:4 R0:#document-fragment L0.05:4 R0.05:4 L0.1:4 R0.1:4 L0.25:4 R0.25:4 L0.5:4 R0.5:4 L1:4 R1:4
+tab | rtl | zoom:1.3 | L-0.1:#document-fragment R-0.1:#document-fragment L0:4 R0:#document-fragment L0.05:4 R0.05:4 L0.1:4 R0.1:4 L0.25:4 R0.25:4 L0.5:4 R0.5:4 L1:4 R1:4
+tab | rtl | padding-left:.4px;padding-right:.3px | L-0.1:#document-fragment R-0.1:#document-fragment L0:4 R0:#document-fragment L0.05:4 R0.05:4 L0.1:4 R0.1:4 L0.25:4 R0.25:4 L0.5:4 R0.5:4 L1:4 R1:4
+tab | rtl | transform:scale(.6);transform-origin:0 0 | L-0.1:#document-fragment R-0.1:#document-fragment L0:4 R0:#document-fragment L0.05:4 R0.05:4 L0.1:4 R0.1:4 L0.25:4 R0.25:4 L0.5:4 R0.5:4 L1:4 R1:4
+full | ltr |  | L-0.1:#document-fragment R-0.1:#document-fragment L0:3 R0:#document-fragment L0.05:3 R0.05:64 L0.1:3 R0.1:64 L0.25:3 R0.25:64 L0.5:3 R0.5:64 L1:3 R1:64
+full | ltr | zoom:1.3 | L-0.1:#document-fragment R-0.1:#document-fragment L0:3 R0:#document-fragment L0.05:3 R0.05:64 L0.1:3 R0.1:64 L0.25:3 R0.25:64 L0.5:3 R0.5:64 L1:3 R1:64
+full | ltr | padding-left:.4px;padding-right:.3px | L-0.1:#document-fragment R-0.1:#document-fragment L0:3 R0:#document-fragment L0.05:3 R0.05:64 L0.1:3 R0.1:64 L0.25:3 R0.25:64 L0.5:3 R0.5:64 L1:3 R1:64
+full | ltr | transform:scale(.6);transform-origin:0 0 | L-0.1:#document-fragment R-0.1:#document-fragment L0:3 R0:#document-fragment L0.05:3 R0.05:64 L0.1:3 R0.1:64 L0.25:3 R0.25:64 L0.5:3 R0.5:64 L1:3 R1:64
+full | rtl |  | L-0.1:#document-fragment R-0.1:#document-fragment L0:3 R0:#document-fragment L0.05:3 R0.05:64 L0.1:3 R0.1:64 L0.25:3 R0.25:64 L0.5:3 R0.5:64 L1:3 R1:64
+full | rtl | zoom:1.3 | L-0.1:#document-fragment R-0.1:#document-fragment L0:3 R0:#document-fragment L0.05:3 R0.05:64 L0.1:3 R0.1:64 L0.25:3 R0.25:64 L0.5:3 R0.5:64 L1:3 R1:64
+full | rtl | padding-left:.4px;padding-right:.3px | L-0.1:#document-fragment R-0.1:#document-fragment L0:3 R0:#document-fragment L0.05:3 R0.05:64 L0.1:3 R0.1:64 L0.25:3 R0.25:64 L0.5:3 R0.5:64 L1:3 R1:64
+full | rtl | transform:scale(.6);transform-origin:0 0 | L-0.1:#document-fragment R-0.1:#document-fragment L0:3 R0:#document-fragment L0.05:3 R0.05:64 L0.1:3 R0.1:64 L0.25:3 R0.25:64 L0.5:3 R0.5:64 L1:3 R1:64
+stretch: mousedown target DIV focus BODY caret 9 (native 5)
+## webkit
+ltr own  clientLeft 0 clientWidth 268 offsetWidth 268 left 50 width 267.984375 L0:5 R0:#document-fragment L0.1:5 R0.1:9 L0.5:5 R0.5:9 L1:5 R1:9 L14:8 R14:9 L15:8 R15:9 L16:8 R16:9 L17:8 R17:9 L19.4:8 R19.4:9 L20.5:8 R20.5:9
+ltr own zoom:1.3 clientLeft 0 clientWidth 268 offsetWidth 268 left 57.796875 width 348.390625 L0:5 R0:#document-fragment L0.1:5 R0.1:9 L0.5:5 R0.5:9 L1:5 R1:9 L14:7 R14:9 L15:7 R15:9 L16:7 R16:9 L17:7 R17:9 L19.4:8 R19.4:9 L20.5:8 R20.5:9
+ltr own padding-left:.4px clientLeft 0 clientWidth 268 offsetWidth 268 left 50.390625 width 267.984375 L0:5 R0:#document-fragment L0.1:5 R0.1:9 L0.5:5 R0.5:9 L1:5 R1:9 L14:8 R14:9 L15:8 R15:9 L16:8 R16:9 L17:8 R17:9 L19.4:8 R19.4:9 L20.5:8 R20.5:9
+ltr styled  clientLeft 0 clientWidth 253 offsetWidth 268 left 50 width 267.984375 L0:5 R0:DIV L0.1:5 R0.1:9 L0.5:5 R0.5:#document-fragment L1:5 R1:#document-fragment L14:8 R14:#document-fragment L15:8 R15:#document-fragment L16:8 R16:9 L17:8 R17:9 L19.4:8 R19.4:9 L20.5:8 R20.5:9
+ltr styled zoom:1.3 clientLeft 0 clientWidth 253 offsetWidth 268 left 57.796875 width 348.390625 L0:5 R0:DIV L0.1:5 R0.1:9 L0.5:5 R0.5:9 L1:5 R1:#document-fragment L14:7 R14:#document-fragment L15:7 R15:#document-fragment L16:7 R16:#document-fragment L17:7 R17:#document-fragment L19.4:8 R19.4:9 L20.5:8 R20.5:9
+ltr styled padding-left:.4px clientLeft 0 clientWidth 253 offsetWidth 268 left 50.390625 width 267.984375 L0:5 R0:DIV L0.1:5 R0.1:9 L0.5:5 R0.5:#document-fragment L1:5 R1:#document-fragment L14:8 R14:#document-fragment L15:8 R15:#document-fragment L16:8 R16:9 L17:8 R17:9 L19.4:8 R19.4:9 L20.5:8 R20.5:9
+rtl own  clientLeft 0 clientWidth 268 offsetWidth 268 left 50.015625 width 267.984375 L0:9 R0:#document-fragment L0.1:9 R0.1:5 L0.5:9 R0.5:5 L1:9 R1:5 L14:9 R14:7 L15:9 R15:7 L16:9 R16:7 L17:9 R17:7 L19.4:9 R19.4:7 L20.5:9 R20.5:7
+rtl own zoom:1.3 clientLeft 0 clientWidth 268 offsetWidth 268 left 57.8125 width 348.390625 L0:9 R0:#document-fragment L0.1:9 R0.1:5 L0.5:9 R0.5:5 L1:9 R1:5 L14:9 R14:8 L15:9 R15:8 L16:9 R16:8 L17:9 R17:8 L19.4:9 R19.4:7 L20.5:9 R20.5:7
+rtl own padding-left:.4px clientLeft 0 clientWidth 268 offsetWidth 268 left 50.40625 width 267.984375 L0:9 R0:#document-fragment L0.1:9 R0.1:5 L0.5:9 R0.5:5 L1:9 R1:5 L14:9 R14:7 L15:9 R15:7 L16:9 R16:7 L17:9 R17:7 L19.4:9 R19.4:7 L20.5:9 R20.5:7
+rtl styled  clientLeft 0 clientWidth 253 offsetWidth 268 left 50.015625 width 267.984375 L0:#document-fragment R0:DIV L0.1:#document-fragment R0.1:5 L0.5:#document-fragment R0.5:5 L1:#document-fragment R1:5 L14:#document-fragment R14:7 L15:9 R15:7 L16:9 R16:7 L17:9 R17:7 L19.4:9 R19.4:7 L20.5:9 R20.5:7
+rtl styled zoom:1.3 clientLeft 0 clientWidth 253 offsetWidth 268 left 57.8125 width 348.390625 L0:#document-fragment R0:DIV L0.1:#document-fragment R0.1:5 L0.5:#document-fragment R0.5:5 L1:#document-fragment R1:5 L14:#document-fragment R14:8 L15:#document-fragment R15:8 L16:#document-fragment R16:8 L17:#document-fragment R17:8 L19.4:9 R19.4:7 L20.5:9 R20.5:7
+rtl styled padding-left:.4px clientLeft 0 clientWidth 253 offsetWidth 268 left 50.40625 width 267.984375 L0:#document-fragment R0:DIV L0.1:#document-fragment R0.1:5 L0.5:#document-fragment R0.5:5 L1:#document-fragment R1:5 L14:#document-fragment R14:7 L15:9 R15:7 L16:9 R16:7 L17:9 R17:7 L19.4:9 R19.4:7 L20.5:9 R20.5:7
+tab | ltr |  | L-0.1:3 R-0.1:DIV L0:3 R0:#document-fragment L0.05:3 R0.05:6 L0.1:3 R0.1:6 L0.25:3 R0.25:6 L0.5:3 R0.5:6 L1:3 R1:6
+tab | ltr | zoom:1.3 | L-0.1:3 R-0.1:DIV L0:3 R0:#document-fragment L0.05:3 R0.05:6 L0.1:3 R0.1:6 L0.25:3 R0.25:6 L0.5:3 R0.5:6 L1:3 R1:6
+tab | ltr | padding-left:.4px;padding-right:.3px | L-0.1:3 R-0.1:DIV L0:3 R0:#document-fragment L0.05:3 R0.05:6 L0.1:3 R0.1:6 L0.25:3 R0.25:6 L0.5:3 R0.5:6 L1:3 R1:6
+tab | ltr | transform:scale(.6);transform-origin:0 0 | L-0.1:3 R-0.1:DIV L0:3 R0:6 L0.05:3 R0.05:6 L0.1:3 R0.1:6 L0.25:3 R0.25:6 L0.5:3 R0.5:6 L1:3 R1:6
+tab | rtl |  | L-0.1:6 R-0.1:DIV L0:6 R0:#document-fragment L0.05:6 R0.05:3 L0.1:6 R0.1:3 L0.25:6 R0.25:3 L0.5:6 R0.5:3 L1:6 R1:3
+tab | rtl | zoom:1.3 | L-0.1:6 R-0.1:DIV L0:6 R0:#document-fragment L0.05:6 R0.05:3 L0.1:6 R0.1:3 L0.25:6 R0.25:3 L0.5:6 R0.5:3 L1:6 R1:3
+tab | rtl | padding-left:.4px;padding-right:.3px | L-0.1:6 R-0.1:DIV L0:6 R0:#document-fragment L0.05:6 R0.05:3 L0.1:6 R0.1:3 L0.25:6 R0.25:3 L0.5:6 R0.5:3 L1:6 R1:3
+tab | rtl | transform:scale(.6);transform-origin:0 0 | L-0.1:6 R-0.1:DIV L0:6 R0:3 L0.05:6 R0.05:3 L0.1:6 R0.1:3 L0.25:6 R0.25:3 L0.5:6 R0.5:3 L1:6 R1:3
+full | ltr |  | L-0.1:3 R-0.1:DIV L0:3 R0:#document-fragment L0.05:3 R0.05:64 L0.1:3 R0.1:64 L0.25:3 R0.25:64 L0.5:3 R0.5:64 L1:3 R1:64
+full | ltr | zoom:1.3 | L-0.1:3 R-0.1:DIV L0:3 R0:#document-fragment L0.05:3 R0.05:64 L0.1:3 R0.1:64 L0.25:3 R0.25:64 L0.5:3 R0.5:64 L1:3 R1:64
+full | ltr | padding-left:.4px;padding-right:.3px | L-0.1:3 R-0.1:DIV L0:3 R0:#document-fragment L0.05:3 R0.05:64 L0.1:3 R0.1:64 L0.25:3 R0.25:64 L0.5:3 R0.5:64 L1:3 R1:64
+full | ltr | transform:scale(.6);transform-origin:0 0 | L-0.1:3 R-0.1:DIV L0:3 R0:64 L0.05:3 R0.05:64 L0.1:3 R0.1:64 L0.25:3 R0.25:64 L0.5:3 R0.5:64 L1:3 R1:64
+full | rtl |  | L-0.1:64 R-0.1:DIV L0:64 R0:#document-fragment L0.05:64 R0.05:3 L0.1:64 R0.1:3 L0.25:64 R0.25:3 L0.5:64 R0.5:3 L1:64 R1:3
+full | rtl | zoom:1.3 | L-0.1:64 R-0.1:DIV L0:64 R0:#document-fragment L0.05:64 R0.05:3 L0.1:64 R0.1:3 L0.25:64 R0.25:3 L0.5:64 R0.5:3 L1:64 R1:3
+full | rtl | padding-left:.4px;padding-right:.3px | L-0.1:64 R-0.1:DIV L0:64 R0:#document-fragment L0.05:64 R0.05:3 L0.1:64 R0.1:3 L0.25:64 R0.25:3 L0.5:64 R0.5:3 L1:64 R1:3
+full | rtl | transform:scale(.6);transform-origin:0 0 | L-0.1:64 R-0.1:DIV L0:64 R0:3 L0.05:64 R0.05:3 L0.1:64 R0.1:3 L0.25:64 R0.25:3 L0.5:64 R0.5:3 L1:64 R1:3
+stretch: mousedown target DIV focus BODY caret 9 (native 5)
+## chromium
+ltr own  clientLeft 0 clientWidth 253 offsetWidth 268 left 50 width 268 L0:5 R0:DIV L0.1:5 R0.1:9 L0.5:5 R0.5:9 L1:5 R1:0 L14:8 R14:0 L15:8 R15:0 L16:8 R16:9 L17:8 R17:9 L19.4:8 R19.4:9 L20.5:8 R20.5:9
+ltr own zoom:1.3 clientLeft 0 clientWidth 256 offsetWidth 268 left 57.796875 width 348.40625 L0:5 R0:DIV L0.1:5 R0.1:9 L0.5:5 R0.5:9 L1:5 R1:0 L14:7 R14:0 L15:7 R15:0 L16:7 R16:9 L17:7 R17:9 L19.4:8 R19.4:9 L20.5:8 R20.5:9
+ltr own padding-left:.4px clientLeft 0 clientWidth 253 offsetWidth 268 left 50.390625 width 268 L0:5 R0:DIV L0.1:5 R0.1:9 L0.5:5 R0.5:9 L1:5 R1:0 L14:8 R14:0 L15:8 R15:0 L16:8 R16:9 L17:8 R17:9 L19.4:8 R19.4:9 L20.5:8 R20.5:9
+ltr styled  clientLeft 0 clientWidth 253 offsetWidth 268 left 50 width 268 L0:5 R0:DIV L0.1:5 R0.1:9 L0.5:5 R0.5:9 L1:5 R1:0 L14:8 R14:0 L15:8 R15:0 L16:8 R16:9 L17:8 R17:9 L19.4:8 R19.4:9 L20.5:8 R20.5:9
+ltr styled zoom:1.3 clientLeft 0 clientWidth 253 offsetWidth 268 left 57.796875 width 348.40625 L0:5 R0:DIV L0.1:5 R0.1:9 L0.5:5 R0.5:9 L1:5 R1:0 L14:7 R14:0 L15:7 R15:0 L16:7 R16:0 L17:7 R17:0 L19.4:8 R19.4:0 L20.5:8 R20.5:9
+ltr styled padding-left:.4px clientLeft 0 clientWidth 253 offsetWidth 268 left 50.390625 width 268 L0:5 R0:DIV L0.1:5 R0.1:9 L0.5:5 R0.5:9 L1:5 R1:0 L14:8 R14:0 L15:8 R15:0 L16:8 R16:9 L17:8 R17:9 L19.4:8 R19.4:9 L20.5:8 R20.5:9
+rtl own  clientLeft 15 clientWidth 253 offsetWidth 268 left 50 width 268 L0:0 R0:DIV L0.1:0 R0.1:5 L0.5:0 R0.5:5 L1:0 R1:5 L14:0 R14:7 L15:9 R15:7 L16:9 R16:7 L17:9 R17:7 L19.4:9 R19.4:7 L20.5:9 R20.5:7
+rtl own zoom:1.3 clientLeft 12 clientWidth 256 offsetWidth 268 left 57.796875 width 348.40625 L0:0 R0:DIV L0.1:0 R0.1:5 L0.5:0 R0.5:5 L1:0 R1:5 L14:0 R14:8 L15:9 R15:8 L16:9 R16:8 L17:9 R17:8 L19.4:9 R19.4:7 L20.5:9 R20.5:7
+rtl own padding-left:.4px clientLeft 15 clientWidth 253 offsetWidth 268 left 50.390625 width 268 L0:0 R0:DIV L0.1:0 R0.1:5 L0.5:0 R0.5:5 L1:0 R1:5 L14:0 R14:7 L15:9 R15:7 L16:9 R16:7 L17:9 R17:7 L19.4:9 R19.4:7 L20.5:9 R20.5:7
+rtl styled  clientLeft 15 clientWidth 253 offsetWidth 268 left 50 width 268 L0:0 R0:DIV L0.1:0 R0.1:5 L0.5:0 R0.5:5 L1:0 R1:5 L14:0 R14:7 L15:9 R15:7 L16:9 R16:7 L17:9 R17:7 L19.4:9 R19.4:7 L20.5:9 R20.5:7
+rtl styled zoom:1.3 clientLeft 15 clientWidth 253 offsetWidth 268 left 57.796875 width 348.40625 L0:0 R0:DIV L0.1:0 R0.1:5 L0.5:0 R0.5:5 L1:0 R1:5 L14:0 R14:8 L15:0 R15:8 L16:0 R16:8 L17:0 R17:8 L19.4:9 R19.4:7 L20.5:9 R20.5:7
+rtl styled padding-left:.4px clientLeft 15 clientWidth 253 offsetWidth 268 left 50.390625 width 268 L0:0 R0:DIV L0.1:0 R0.1:5 L0.5:0 R0.5:5 L1:0 R1:5 L14:0 R14:7 L15:9 R15:7 L16:9 R16:7 L17:9 R17:7 L19.4:9 R19.4:7 L20.5:9 R20.5:7
+tab | ltr |  | L-0.1:3 R-0.1:DIV L0:3 R0:DIV L0.05:3 R0.05:6 L0.1:3 R0.1:6 L0.25:3 R0.25:6 L0.5:3 R0.5:6 L1:3 R1:6
+tab | ltr | zoom:1.3 | L-0.1:3 R-0.1:DIV L0:3 R0:DIV L0.05:3 R0.05:6 L0.1:3 R0.1:6 L0.25:3 R0.25:6 L0.5:3 R0.5:6 L1:3 R1:6
+tab | ltr | padding-left:.4px;padding-right:.3px | L-0.1:3 R-0.1:DIV L0:3 R0:DIV L0.05:3 R0.05:6 L0.1:3 R0.1:6 L0.25:3 R0.25:6 L0.5:3 R0.5:6 L1:3 R1:6
+tab | ltr | transform:scale(.6);transform-origin:0 0 | L-0.1:3 R-0.1:DIV L0:3 R0:6 L0.05:3 R0.05:6 L0.1:3 R0.1:6 L0.25:3 R0.25:6 L0.5:3 R0.5:6 L1:3 R1:6
+tab | rtl |  | L-0.1:6 R-0.1:DIV L0:6 R0:DIV L0.05:6 R0.05:3 L0.1:6 R0.1:3 L0.25:6 R0.25:3 L0.5:6 R0.5:3 L1:6 R1:3
+tab | rtl | zoom:1.3 | L-0.1:6 R-0.1:DIV L0:6 R0:DIV L0.05:6 R0.05:3 L0.1:6 R0.1:3 L0.25:6 R0.25:3 L0.5:6 R0.5:3 L1:6 R1:3
+tab | rtl | padding-left:.4px;padding-right:.3px | L-0.1:6 R-0.1:DIV L0:6 R0:DIV L0.05:6 R0.05:3 L0.1:6 R0.1:3 L0.25:6 R0.25:3 L0.5:6 R0.5:3 L1:6 R1:3
+tab | rtl | transform:scale(.6);transform-origin:0 0 | L-0.1:6 R-0.1:DIV L0:6 R0:3 L0.05:6 R0.05:3 L0.1:6 R0.1:3 L0.25:6 R0.25:3 L0.5:6 R0.5:3 L1:6 R1:3
+full | ltr |  | L-0.1:3 R-0.1:DIV L0:3 R0:DIV L0.05:3 R0.05:64 L0.1:3 R0.1:64 L0.25:3 R0.25:64 L0.5:3 R0.5:64 L1:3 R1:64
+full | ltr | zoom:1.3 | L-0.1:3 R-0.1:DIV L0:3 R0:DIV L0.05:3 R0.05:64 L0.1:3 R0.1:64 L0.25:3 R0.25:64 L0.5:3 R0.5:64 L1:3 R1:64
+full | ltr | padding-left:.4px;padding-right:.3px | L-0.1:3 R-0.1:DIV L0:3 R0:DIV L0.05:3 R0.05:64 L0.1:3 R0.1:64 L0.25:3 R0.25:64 L0.5:3 R0.5:64 L1:3 R1:64
+full | ltr | transform:scale(.6);transform-origin:0 0 | L-0.1:3 R-0.1:DIV L0:3 R0:64 L0.05:3 R0.05:64 L0.1:3 R0.1:64 L0.25:3 R0.25:64 L0.5:3 R0.5:64 L1:3 R1:64
+full | rtl |  | L-0.1:64 R-0.1:DIV L0:64 R0:DIV L0.05:64 R0.05:3 L0.1:64 R0.1:3 L0.25:64 R0.25:3 L0.5:64 R0.5:3 L1:64 R1:3
+full | rtl | zoom:1.3 | L-0.1:64 R-0.1:DIV L0:64 R0:DIV L0.05:64 R0.05:3 L0.1:64 R0.1:3 L0.25:64 R0.25:3 L0.5:64 R0.5:3 L1:64 R1:3
+full | rtl | padding-left:.4px;padding-right:.3px | L-0.1:64 R-0.1:DIV L0:64 R0:DIV L0.05:64 R0.05:3 L0.1:64 R0.1:3 L0.25:64 R0.25:3 L0.5:64 R0.5:3 L1:64 R1:3
+full | rtl | transform:scale(.6);transform-origin:0 0 | L-0.1:64 R-0.1:DIV L0:64 R0:3 L0.05:64 R0.05:3 L0.1:64 R0.1:3 L0.25:64 R0.25:3 L0.5:64 R0.5:3 L1:64 R1:3
+stretch: mousedown target DIV focus BODY caret 9 (native 5)
+
+# 3. Firefox with a window and its own scrollbar (probes/firefox-scrollbar.mts.txt, a script for Node)
+
+firefox ltr bar 12 clientLeft 0 L1:5 R1:0 L1+bar:8 R1+bar:9
+rtl bar 12 clientLeft 12 L1:0 R1:9 L1+bar:9 R1+bar:7
+
+# 4. A real press beside the second line of a scrolled field whose scrollbar the probe styles (probes/scrollbar-press.browser.test.ts.txt), the repository's own configuration
+The edge at the line's start wants 3, the other one 5. In Firefox, the right-to-left field gives 5 at both edges with each hook, for this left-to-right text.
+
+## chromium
+no gutter ltr built hook bar 0 L3 R5 (want start 3, end 5)
+no gutter ltr trial bar 0 L3 R5 (want start 3, end 5)
+no gutter rtl built hook bar 0 L5 R3 (want start 3, end 5)
+no gutter rtl trial bar 0 L5 R3 (want start 3, end 5)
+scrollbar-gutter:stable ltr built hook bar 15 L3 R5 (want start 3, end 5)
+scrollbar-gutter:stable ltr trial bar 15 L3 R5 (want start 3, end 5)
+scrollbar-gutter:stable rtl built hook bar 15 L5 R3 (want start 3, end 5)
+scrollbar-gutter:stable rtl trial bar 15 L5 R3 (want start 3, end 5)
+## webkit
+no gutter ltr built hook bar 15 L3 R37 (want start 3, end 5)
+no gutter ltr trial bar 15 L3 R5 (want start 3, end 5)
+no gutter rtl built hook bar 15 L37 R3 (want start 3, end 5)
+no gutter rtl trial bar 15 L5 R3 (want start 3, end 5)
+scrollbar-gutter:stable ltr built hook bar 15 L3 R37 (want start 3, end 5)
+scrollbar-gutter:stable ltr trial bar 15 L3 R5 (want start 3, end 5)
+scrollbar-gutter:stable rtl built hook bar 15 L37 R3 (want start 3, end 5)
+scrollbar-gutter:stable rtl trial bar 15 L5 R3 (want start 3, end 5)
+## firefox
+no gutter ltr built hook bar 0 L3 R5 (want start 3, end 5)
+no gutter ltr trial bar 0 L3 R5 (want start 3, end 5)
+no gutter rtl built hook bar 0 L5 R5 (want start 3, end 5)
+no gutter rtl trial bar 0 L5 R5 (want start 3, end 5)
+scrollbar-gutter:stable ltr built hook bar 0 L3 R5 (want start 3, end 5)
+scrollbar-gutter:stable ltr trial bar 0 L3 R5 (want start 3, end 5)
+scrollbar-gutter:stable rtl built hook bar 0 L5 R5 (want start 3, end 5)
+scrollbar-gutter:stable rtl trial bar 0 L5 R5 (want start 3, end 5)
+
+# 4b. A real press on the first pixel of an empty last line, with a line of 16px, and one before and after the second line of "-" and 60 letters (probes/first-pixel.browser.test.ts.txt), the repository's own configuration
+Each case has the place after a press at the left edge and at the right edge. A field of 101px with two icons has no room for its text.
+
+## chromium
+case | first pixel of an empty last line | field 300px, text 196px | built hook | 10 10 | (want 10 10)
+case | first pixel of an empty last line | field 101px, text 0px | built hook | 10 0 | (want 10 10)
+case | first pixel of an empty last line | field 300px, text 196px | trial | 10 10 | (want 10 10)
+case | first pixel of an empty last line | field 101px, text 0px | trial | 10 0 | (want 10 10)
+case | hyphen and 60 letters | field 300px, text 196px | built hook | 61 24 | (want 1 32 or so)
+case | hyphen and 60 letters | field 101px, text 0px | built hook | 61 0 | (want 1 32 or so)
+case | hyphen and 60 letters | field 300px, text 196px | trial | 1 24 | (want 1 32 or so)
+case | hyphen and 60 letters | field 101px, text 0px | trial | 61 0 | (want 1 32 or so)
+## webkit
+case | first pixel of an empty last line | field 300px, text 196px | built hook | 10 9 | (want 10 10)
+case | first pixel of an empty last line | field 101px, text 0px | built hook | 10 0 | (want 10 10)
+case | first pixel of an empty last line | field 300px, text 196px | trial | 10 10 | (want 10 10)
+case | first pixel of an empty last line | field 101px, text 0px | trial | 10 0 | (want 10 10)
+case | hyphen and 60 letters | field 300px, text 196px | built hook | 61 24 | (want 1 32 or so)
+case | hyphen and 60 letters | field 101px, text 0px | built hook | 61 0 | (want 1 32 or so)
+case | hyphen and 60 letters | field 300px, text 196px | trial | 1 24 | (want 1 32 or so)
+case | hyphen and 60 letters | field 101px, text 0px | trial | 61 0 | (want 1 32 or so)
+## firefox
+case | first pixel of an empty last line | field 300px, text 196px | built hook | 5 10 | (want 10 10)
+case | first pixel of an empty last line | field 101px, text 0px | built hook | 10 0 | (want 10 10)
+case | first pixel of an empty last line | field 300px, text 196px | trial | 10 10 | (want 10 10)
+case | first pixel of an empty last line | field 101px, text 0px | trial | 10 0 | (want 10 10)
+case | hyphen and 60 letters | field 300px, text 196px | built hook | 61 24 | (want 1 32 or so)
+case | hyphen and 60 letters | field 101px, text 0px | built hook | 61 0 | (want 1 32 or so)
+case | hyphen and 60 letters | field 300px, text 196px | trial | 1 24 | (want 1 32 or so)
+case | hyphen and 60 letters | field 101px, text 0px | trial | 61 0 | (want 1 32 or so)
+
+# 5. The reviewer's lines (reviews/higher-text-field-1/probes/recheck-lines.browser.test.ts.txt) with the trial's hook, real scrollbars
+The probe has one more value, "ab cd", and a field of 101px, which has no room for its text. Its lines are left out.
+
+## chromium: 44 cases, 44 as the native textarea, 8 with a scrollbar of 15px
+chromium | 300 | ltr | scrolled styled bar | bar 15 | lines 3.6666666666666665 | same as native
+chromium | 300 | ltr | scrolled | bar 15 | lines 3.6666666666666665 | same as native
+chromium | 300 | rtl | scrolled styled bar | bar 15 | lines 3.6666666666666665 | same as native
+chromium | 300 | rtl | scrolled | bar 15 | lines 3.6666666666666665 | same as native
+chromium | 210 | ltr | scrolled styled bar | bar 15 | lines 3.6666666666666665 | same as native
+chromium | 210 | ltr | scrolled | bar 15 | lines 3.6666666666666665 | same as native
+chromium | 210 | rtl | scrolled styled bar | bar 15 | lines 3.6666666666666665 | same as native
+chromium | 210 | rtl | scrolled | bar 15 | lines 3.6666666666666665 | same as native
+## firefox: 44 cases, 36 as the native textarea, 0 with a scrollbar of 15px
+firefox | 300 | ltr | tab line | bar 0 | lines 3 | 1L field 4 native 3 typed "ab\n\t9cd\n\tef"; 2L field 8 native 7 typed "ab\n\tcd\n\t9ef"
+firefox | 300 | ltr | tab only | bar 0 | lines 1 | 0L field 1 native 0 typed "\t9ab"
+firefox | 300 | rtl | tab line | bar 0 | lines 3 | 1R field 4 native 3 typed "ab\n\t9cd\n\tef"; 2R field 8 native 7 typed "ab\n\tcd\n\t9ef"
+firefox | 300 | rtl | tab only | bar 0 | lines 1 | 0R field 1 native 0 typed "\t9ab"
+firefox | 210 | ltr | tab line | bar 0 | lines 3 | 1L field 4 native 3 typed "ab\n\t9cd\n\tef"; 2L field 8 native 7 typed "ab\n\tcd\n\t9ef"
+firefox | 210 | ltr | tab only | bar 0 | lines 1 | 0L field 1 native 0 typed "\t9ab"
+firefox | 210 | rtl | tab line | bar 0 | lines 3 | 1R field 4 native 3 typed "ab\n\t9cd\n\tef"; 2R field 8 native 7 typed "ab\n\tcd\n\t9ef"
+firefox | 210 | rtl | tab only | bar 0 | lines 1 | 0R field 1 native 0 typed "\t9ab"
+## webkit: 44 cases, 44 as the native textarea, 0 with a scrollbar of 15px
+
+# 6. Narrow fields with the trial's hook: 50 cases in each engine (the probe is narrow.browser.test.ts.txt of .plan/field-icon-button-1 on material-x/field-icon-button-1)
+The cases that differ from the native textarea. Each has a text area of 10px, which is narrower than the character. The Chromium and WebKit lines are from before the trial's last change, which is in section 8.
+
+webkit | words | no icon | field 42px | text 10px | lines 4 | 0 before 0, 0 after 1 (native 2-2), 1 before 2, 1 after 3 (native 4-4), 2 before 4, 2 after 5 (native 6-6), 3 before 6, 3 after 7
+webkit | words | both icons | field 114px | text 10px | lines 4 | 0 before 0, 0 after 1 (native 2-2), 1 before 2, 1 after 3 (native 4-4), 2 before 4, 2 after 5 (native 6-6), 3 before 6, 3 after 7
+webkit | emoji | no icon | field 42px | text 10px | lines 3 | 0 before 0, 0 after 0 (native 2-2), 1 before 2, 1 after 2 (native 4-4), 2 before 4, 2 after 4 (native 6-6)
+webkit | emoji | both icons | field 114px | text 10px | lines 3 | 0 before 0, 0 after 0 (native 2-2), 1 before 2, 1 after 2 (native 4-4), 2 before 4, 2 after 4 (native 6-6)
+chromium | words | no icon | field 42px | text 10px | lines 4 | 0 before 0, 0 after 1 (native 2-2), 1 before 2, 1 after 3 (native 4-4), 2 before 4, 2 after 5 (native 6-6), 3 before 6, 3 after 7
+chromium | words | both icons | field 114px | text 10px | lines 4 | 0 before 0, 0 after 1 (native 2-2), 1 before 2, 1 after 3 (native 4-4), 2 before 4, 2 after 5 (native 6-6), 3 before 6, 3 after 7
+chromium | emoji | no icon | field 42px | text 10px | lines 3 | 0 before 0, 0 after 0 (native 2-2), 1 before 2, 1 after 2 (native 4-4), 2 before 4, 2 after 4 (native 6-6)
+chromium | emoji | both icons | field 114px | text 10px | lines 3 | 0 before 0, 0 after 0 (native 2-2), 1 before 2, 1 after 2 (native 4-4), 2 before 4, 2 after 4 (native 6-6)
+firefox | words | no icon | field 42px | text 10px | lines 4 | 0 before 0, 0 after 1 (native 2-2), 1 before 2, 1 after 3 (native 4-4), 2 before 4, 2 after 5 (native 6-6), 3 before 6, 3 after 7
+firefox | words | both icons | field 114px | text 10px | lines 4 | 0 before 0, 0 after 1 (native 2-2), 1 before 2, 1 after 3 (native 4-4), 2 before 4, 2 after 5 (native 6-6), 3 before 6, 3 after 7
+firefox | emoji | no icon | field 42px | text 10px | lines 3 | 0 before 0, 0 after 0 (native 2-2), 1 before 2, 1 after 2 (native 4-4), 2 before 4, 2 after 4 (native 6-6)
+firefox | emoji | both icons | field 114px | text 10px | lines 3 | 0 before 0, 0 after 0 (native 2-2), 1 before 2, 1 after 2 (native 4-4), 2 before 4, 2 after 4 (native 6-6)
+
+# 7. The unit's rows of field-press.browser.test.ts with the trial's hook, real scrollbars
+
+chromium: Tests 210 passed (210)
+firefox: Tests 184 passed | 26 skipped (210)
+webkit: Tests 186 passed | 24 skipped (210)
+
+# 8. The two scans with the trial's hook, real scrollbars
+"rscan" is the reviewer's recheck-scan, with its 20 states once, and the native textarea has the control's clientWidth where there is a scrollbar. "scan" is the implementer's. A difference is: height of the press in the control, place in the field / place wanted. Lines are cut at 300 characters.
+The Chromium scans are from before the trial's last change: it then asked at the height of the press also when it had refused the first answer. In Firefox, with a line of 16px, that gave 1 on the first pixel of an empty last line. The Firefox and WebKit scans are from after it.
+In "scan", each difference is either a point below the window or a pixel on the border of two lines. The implementer's checks/scan.txt has the same ones.
+
+== rscan chromium
+chromium | fill | rtl scrolled | wrapped | lh 24 h 78 bar 15 k 1 | T [[19,19],[43,43],[66,66],[80,67]] | {"L":" 7:44/43 9:44/43 11:44/43 13:44/43 15:44/43 17:44/43 19:44/43 21:44/43 23:44/43 25:44/43 27:44/43 29:44/43 31:67/66 33:67/66 35:67/66 37:67/66 39:67/66 41:67/66 43:67/66 45:67/66 47:67/66 4
+chromium | fill | rtl scrolled | wrapped+lines | lh 24 h 78 bar 15 k 1 | T [[2,0],[22,22],[46,46],[69,69],[83,70],[84,84],[88,85],[89,89]] | {"L":" 17:47/46 19:47/46 21:47/46 23:47/46 25:47/46 27:47/46 29:47/46 31:47/46 33:47/46 35:47/46 37:47/46 39:47/46 41:70/69 43:70/69 45:70/69 47:70/69 49:70/69
+done false,rtl scrolled,lh 24 h 78 bar 15 k 1,presses,2010,bad,53
+chromium | fill | host is container | wrapped+lines | lh 24 h 168 bar 15 k 1 | T [[0,2],[3,23],[23,47],[47,70],[70,83],[84,84],[85,88],[89,89]] | {"R":" 49:46/47 51:46/47 53:46/47 55:46/47 57:46/47 59:46/47 61:46/47 63:46/47 65:46/47 67:46/47 69:46/47 71:46/47 73:69/70 75:69/70 77:69/70 79:69/70 81:
+done false,host is container,lh 24 h 168 bar 0 k 1,presses,2448,bad,24
+chromium | fill | end align | wrapped | lh 24 h 96 bar 0 k 1 | T [[0,20],[20,44],[44,67],[67,80]] | {"R":" 1:19/20 3:19/20 5:19/20 7:19/20 9:19/20 11:19/20 13:19/20 15:19/20 17:19/20 19:19/20 21:19/20 23:19/20 25:43/44 27:43/44 29:43/44 31:43/44 33:43/44 35:43/44 37:43/44 39:43/44 41:43/44 43:43/44 
+chromium | fill | end align | wrapped+lines | lh 24 h 192 bar 0 k 1 | T [[0,2],[3,23],[23,47],[47,70],[70,83],[84,84],[85,88],[89,89]] | {"R":" 25:22/23 27:22/23 29:22/23 31:22/23 33:22/23 35:22/23 37:22/23 39:22/23 41:22/23 43:22/23 45:22/23 47:22/23 49:46/47 51:46/47 53:46/47 55:46/47 57:46/47 59:
+chromium | fill | end align | rtl wrap | lh 24 h 72 bar 0 k 1 | T [[22,22],[46,46],[47,55]] | {"R":" 1:0/22 3:0/22 5:0/22 7:0/22 9:0/22 11:0/22 13:0/22 15:0/22 17:0/22 19:0/22 21:0/22 23:0/22 25:23/46 27:23/46 29:23/46 31:23/46 33:23/46 35:23/46 37:23/46 39:23/46 41:23/46 43:23/46 45:23/46 47:23/46"
+done false,end align,lh 24 h 120 bar 0 k 1,presses,2808,bad,120
+chromium | fill | indent | rtl wrap | lh 24 h 72 bar 0 k 1 | T [[17,17],[36,36],[37,55]] | {"R":" 1:18/17 3:18/17 5:18/17 7:18/17 9:18/17 11:18/17 13:18/17 15:18/17 17:18/17 19:18/17 21:18/17 23:18/17","trail":" -8:18/17 -6:18/17 -4:18/17 -2:18/17 0:18/17 2:18/17 4:18/17 6:18/17 8:18/17 10:18/17 12:
+done false,indent,lh 24 h 120 bar 0 k 1,presses,2952,bad,24
+chromium | fill | lh 25.5 | wrapped+lines | lh 25.5 h 102.890625 bar 15 k 1 | T [[0,2],[3,23],[23,47],[47,70],[70,83],[84,84],[85,88],[89,89]] | {"R":" 11.8:46/47 13.8:46/47 15.8:46/47 17.8:46/47 19.8:46/47 21.8:46/47 23.8:46/47 25.8:46/47 27.8:46/47 29.8:46/47 31.8:46/47 33.8:46/47 35.8:46/47 37.8:
+done false,lh 25.5,lh 25.5 h 102.890625 bar 15 k 1,presses,2214,bad,28
+chromium | fill | lh 16 | wrapped | lh 16 h 64 bar 15 k 1 | T [[0,20],[20,44],[44,67],[67,80]] | {"R":" 17:43/44 19:43/44 21:43/44 23:43/44 25:43/44 27:43/44 29:43/44 31:43/44 33:66/67 35:66/67 37:66/67 39:66/67 41:66/67 43:66/67 45:66/67 47:66/67"}
+done false,lh 16,lh 16 h 80 bar 15 k 1,presses,2304,bad,16
+chromium | fill | zoom .7 | wrapped+lines | lh 16.799999999999997 h 82.609375 bar 21 k 0.7 | T [[0,2],[3,23],[23,43],[43,61],[61,83],[84,84],[85,88],[89,89]] | {"L":" 44.2:43/61","R":" 44.2:61/83"}
+chromium | fill | zoom .7 | cjk | lh 16.799999999999997 h 82.609375 bar 21 k 0.7 | T [[0,10],[10,20],[20,30],[30,40],[40,50],[50,60],[60,64]] | {"L":" 44.2:30/40","R":" 44.2:40/50"}
+chromium | fill | zoom .7 | long | lh 16.799999999999997 h 82.609375 bar 21 k 0.7 | T [[0,2],[3,5],[6,8],[9,11],[12,14],[15,17],[18,20],[21,23],[24,26],[27,29],[30,33],[34,37],[38,41],[42,45]] | {"L":" 44.2:9/12","R":" 44.2:11/14"}
+chromium | fill | zoom .7 | long empty | lh 16.799999999999997 h 82.609375 bar 21 k 0.7 | T [[0,0],[1,1],[2,2],[3,3],[4,4],[5,5],[6,6],[7,7],[8,8],[9,9],[10,10],[11,11],[12,12],[13,13]] | {"L":" 44.2:3/4","R":" 44.2:3/4"}
+chromium | fill | zoom .7 | singles | lh 16.799999999999997 h 82.609375 bar 21 k 0.7 | T [[0,1],[2,3],[4,5],[6,7],[8,8]] | {"L":" 66.2:6/8","R":" 66.2:7/8"}
+chromium | fill | zoom .7 | empty then | lh 16.799999999999997 h 82.609375 bar 21 k 0.7 | T [[0,0],[1,1],[2,2],[3,3],[4,5]] | {"L":" 66.2:3/4","R":" 66.2:3/5"}
+done false,zoom .7,lh 16.799999999999997 h 82.609375 bar 21 k 0.7,presses,1560,bad,12
+chromium | fill | scale .6 | wrapped | lh 14.399999999999999 h 52.80000305175781 bar 15 k 0.6 | T [[0,20],[20,44],[44,67],[67,80]] | {"R":" 10.6:43/44 12.6:43/44 14.6:43/44 16.6:43/44 18.6:43/44 20.6:43/44 22.6:43/44 24.6:66/67 26.6:66/67 28.6:66/67 30.6:66/67 32.6:66/67 34.6:66/67 36.6:66/67"}
+chromium | fill | scale .6 | wrapped+lines | lh 14.399999999999999 h 52.80000305175781 bar 15 k 0.6 | T [[0,2],[3,23],[23,47],[47,70],[70,83],[84,84],[85,88],[89,89]] | {"R":" 0.6:46/47 2.6:46/47 4.6:46/47 6.6:46/47 8.6:46/47 10.6:46/47 12.6:46/47 14.6:69/70 16.6:69/70 18.6:69/70 20.6:69/70 22.6:69/
+done false,scale .6,lh 14.399999999999999 h 52.80000305175781 bar 15 k 0.6,presses,1230,bad,35
+chromium | fill | scrollbar | wrapped | lh 24 h 78 bar 15 k 1 | T [[0,20],[20,44],[44,67],[67,80]] | {"R":" 7:43/44 9:43/44 11:43/44 13:43/44 15:43/44 17:43/44 19:43/44 21:43/44 23:43/44 25:43/44 27:43/44 29:43/44 31:66/67 33:66/67 35:66/67 37:66/67 39:66/67 41:66/67 43:66/67 45:66/67 47:66/67 49:66
+chromium | fill | scrollbar | wrapped+lines | lh 24 h 78 bar 15 k 1 | T [[0,2],[3,23],[23,47],[47,70],[70,83],[84,84],[85,88],[89,89]] | {"R":" 17:46/47 19:46/47 21:46/47 23:46/47 25:46/47 27:46/47 29:46/47 31:46/47 33:46/47 35:46/47 37:46/47 39:46/47 41:69/70 43:69/70 45:69/70 47:69/70 49:69/70 51:
+done false,scrollbar,lh 24 h 78 bar 15 k 1,presses,2010,bad,53
+chromium | fill | scrollbar rtl | wrapped | lh 24 h 78 bar 15 k 1 | T [[19,19],[43,43],[66,66],[80,67]] | {"L":" 7:44/43 9:44/43 11:44/43 13:44/43 15:44/43 17:44/43 19:44/43 21:44/43 23:44/43 25:44/43 27:44/43 29:44/43 31:67/66 33:67/66 35:67/66 37:67/66 39:67/66 41:67/66 43:67/66 45:67/66 47:67/66 
+chromium | fill | scrollbar rtl | wrapped+lines | lh 24 h 78 bar 15 k 1 | T [[2,0],[22,22],[46,46],[69,69],[83,70],[84,84],[88,85],[89,89]] | {"L":" 17:47/46 19:47/46 21:47/46 23:47/46 25:47/46 27:47/46 29:47/46 31:47/46 33:47/46 35:47/46 37:47/46 39:47/46 41:70/69 43:70/69 45:70/69 47:70/69 49:70/6
+done false,scrollbar rtl,lh 24 h 78 bar 15 k 1,presses,2010,bad,53
+chromium | fill | low | wrapped | lh 24 h 40 bar 15 k 1 | T [[0,20],[20,44],[44,67],[67,80]] | {"R":" 7:43/44 9:43/44 11:43/44 13:43/44 15:43/44 17:43/44 19:43/44 21:43/44 23:43/44 25:43/44 27:43/44 29:43/44 31:66/67 33:66/67 35:66/67 37:66/67 39:66/67","trail":" 8:43/44 10:43/44 12:43/44 14:43/44"}
+chromium | fill | low | wrapped+lines | lh 24 h 40 bar 15 k 1 | T [[0,2],[3,23],[23,47],[47,70],[70,83],[84,84],[85,88],[89,89]] | {"R":" 31:46/47 33:46/47 35:46/47 37:46/47 39:46/47"}
+done false,low,lh 24 h 40 bar 15 k 1,presses,1440,bad,26
+done 20 Tests  21 passed (21)
+
+== rscan firefox-2
+firefox | fill | own | tabs | lh 24 h 72 bar 0 k 1 | T [[0,3],[4,6],[7,8]] | {"L":" 25:5/4 27:5/4 29:5/4 31:5/4 33:5/4 35:5/4 37:5/4 39:5/4 41:5/4 43:5/4 45:5/4 47:5/4 49:8/7 51:8/7 53:8/7 55:8/7 57:8/7 59:8/7 61:8/7 63:8/7 65:8/7 67:8/7 69:8/7 71:8/7"}
+done false,own,lh 24 h 120 bar 0 k 1,presses,2808,bad,60
+firefox | fill | rtl | wrapped | lh 24 h 96 bar 0 k 1 | T [[0,20],[20,44],[44,67],[67,80]] | {"R":" 1:19/20 3:19/20 5:19/20 7:19/20 9:19/20 11:19/20 13:19/20 15:19/20 17:19/20 19:19/20 21:19/20 23:19/20 25:43/44 27:43/44 29:43/44 31:43/44 33:43/44 35:43/44 37:43/44 39:43/44 41:43/44 43:43/44 45:43/4
+firefox | fill | rtl | wrapped+lines | lh 24 h 192 bar 0 k 1 | T [[2,2],[3,23],[23,47],[47,70],[83,83],[84,84],[88,88],[89,89]] | {"R":" 25:22/23 27:22/23 29:22/23 31:22/23 33:22/23 35:22/23 37:22/23 39:22/23 41:22/23 43:22/23 45:22/23 47:22/23 49:46/47 51:46/47 53:46/47 55:46/47 57:46/47 59:46/47 6
+firefox | fill | rtl | tabs | lh 24 h 72 bar 0 k 1 | T [[3,3],[6,4],[8,7]] | {"R":" 25:5/4 27:5/4 29:5/4 31:5/4 33:5/4 35:5/4 37:5/4 39:5/4 41:5/4 43:5/4 45:5/4 47:5/4 49:8/7 51:8/7 53:8/7 55:8/7 57:8/7 59:8/7 61:8/7 63:8/7 65:8/7 67:8/7 69:8/7 71:8/7"}
+done false,rtl,lh 24 h 120 bar 0 k 1,presses,2808,bad,108
+firefox | fill | rtl scrolled | wrapped | lh 24 h 78 bar 0 k 1 | T [[0,20],[20,44],[44,67],[67,80]] | {"R":" 1:19/20 3:19/20 5:19/20 7:43/44 9:43/44 11:43/44 13:43/44 15:43/44 17:43/44 19:43/44 21:43/44 23:43/44 25:43/44 27:43/44 29:43/44 31:66/67 33:66/67 35:66/67 37:66/67 39:66/67 41:66/67 43:66/6
+firefox | fill | rtl scrolled | wrapped+lines | lh 24 h 78 bar 0 k 1 | T [[2,2],[3,23],[23,47],[47,70],[83,83],[84,84],[88,88],[89,89]] | {"R":" 1:22/23 3:22/23 5:22/23 7:22/23 9:22/23 11:22/23 13:22/23 15:22/23 17:46/47 19:46/47 21:46/47 23:46/47 25:46/47 27:46/47 29:46/47 31:46/47 33:46/47 35:46/4
+firefox | fill | rtl scrolled | tabs | lh 24 h 78 bar 0 k 1 | T [[3,3],[6,4],[8,7]] | {"R":" 25:5/4 27:5/4 29:5/4 31:5/4 33:5/4 35:5/4 37:5/4 39:5/4 41:5/4 43:5/4 45:5/4 47:5/4 49:8/7 51:8/7 53:8/7 55:8/7 57:8/7 59:8/7 61:8/7 63:8/7 65:8/7 67:8/7 69:8/7 71:8/7"}
+done false,rtl scrolled,lh 24 h 78 bar 0 k 1,presses,2010,bad,107
+firefox | fill | affix | rtl wrap | lh 24 h 72 bar 0 k 1 | T [[18,0],[37,18],[55,37]] | {"L":" 1:17/18 3:17/18 5:17/18 7:17/18 9:17/18 11:17/18 13:17/18 15:17/18 17:17/18 19:17/18 21:17/18 23:17/18 25:36/37 27:36/37 29:36/37 31:36/37 33:36/37 35:36/37 37:36/37 39:36/37 41:36/37 43:36/37 45:36/37 47:
+firefox | fill | affix | tabs | lh 24 h 72 bar 0 k 1 | T [[0,3],[4,6],[7,8]] | {"L":" 25:5/4 27:5/4 29:5/4 31:5/4 33:5/4 35:5/4 37:5/4 39:5/4 41:5/4 43:5/4 45:5/4 47:5/4 49:8/7 51:8/7 53:8/7 55:8/7 57:8/7 59:8/7 61:8/7 63:8/7 65:8/7 67:8/7 69:8/7 71:8/7"}
+done false,affix,lh 24 h 120 bar 0 k 1,presses,3228,bad,70
+firefox | fill | affix rtl | wrapped | lh 24 h 120 bar 0 k 1 | T [[0,20],[20,40],[40,58],[58,76],[76,80]] | {"R":" 1:19/20 3:19/20 5:19/20 7:19/20 9:19/20 11:19/20 13:19/20 15:19/20 17:19/20 19:19/20 21:19/20 23:19/20 25:39/40 27:39/40 29:39/40 31:39/40 33:39/40 35:39/40 37:39/40 39:39/40 41:39/40 4
+firefox | fill | affix rtl | wrapped+lines | lh 24 h 216 bar 0 k 1 | T [[2,2],[3,23],[23,43],[43,61],[61,79],[83,83],[84,84],[88,88],[89,89]] | {"R":" 25:22/23 27:22/23 29:22/23 31:22/23 33:22/23 35:22/23 37:22/23 39:22/23 41:22/23 43:22/23 45:22/23 47:22/23 49:42/43 51:42/43 53:42/43 55:42/43 57:42
+firefox | fill | affix rtl | tabs | lh 24 h 72 bar 0 k 1 | T [[3,3],[6,4],[8,7]] | {"R":" 25:5/4 27:5/4 29:5/4 31:5/4 33:5/4 35:5/4 37:5/4 39:5/4 41:5/4 43:5/4 45:5/4 47:5/4 49:8/7 51:8/7 53:8/7 55:8/7 57:8/7 59:8/7 61:8/7 63:8/7 65:8/7 67:8/7 69:8/7 71:8/7"}
+done false,affix rtl,lh 24 h 120 bar 0 k 1,presses,3228,bad,142
+firefox | fill | size container | rtl wrap | lh 24 h 72 bar 0 k 1 | T [[23,0],[47,23],[55,47]] | {"L":" 1:22/23 3:22/23 5:22/23 7:22/23 9:22/23 11:22/23 13:22/23 15:22/23 17:22/23 19:22/23 21:22/23 23:22/23 25:46/47 27:46/47 29:46/47 31:46/47 33:46/47 35:46/47 37:46/47 39:46/47 41:46/47 43:46/47 45:
+firefox | fill | size container | tabs | lh 24 h 72 bar 0 k 1 | T [[0,3],[4,6],[7,8]] | {"L":" 25:5/4 27:5/4 29:5/4 31:5/4 33:5/4 35:5/4 37:5/4 39:5/4 41:5/4 43:5/4 45:5/4 47:5/4 49:8/7 51:8/7 53:8/7 55:8/7 57:8/7 59:8/7 61:8/7 63:8/7 65:8/7 67:8/7 69:8/7 71:8/7"}
+done false,size container,lh 24 h 120 bar 0 k 1,presses,2808,bad,60
+firefox | fill | inline container | rtl wrap | lh 24 h 72 bar 0 k 1 | T [[23,0],[47,23],[55,47]] | {"L":" 1:22/23 3:22/23 5:22/23 7:22/23 9:22/23 11:22/23 13:22/23 15:22/23 17:22/23 19:22/23 21:22/23 23:22/23 25:46/47 27:46/47 29:46/47 31:46/47 33:46/47 35:46/47 37:46/47 39:46/47 41:46/47 43:46/47 4
+firefox | fill | inline container | tabs | lh 24 h 72 bar 0 k 1 | T [[0,3],[4,6],[7,8]] | {"L":" 25:5/4 27:5/4 29:5/4 31:5/4 33:5/4 35:5/4 37:5/4 39:5/4 41:5/4 43:5/4 45:5/4 47:5/4 49:8/7 51:8/7 53:8/7 55:8/7 57:8/7 59:8/7 61:8/7 63:8/7 65:8/7 67:8/7 69:8/7 71:8/7"}
+done false,inline container,lh 24 h 120 bar 0 k 1,presses,2808,bad,60
+firefox | fill | host is container | rtl wrap | lh 24 h 168 bar 0 k 1 | T [[23,0],[47,23],[55,47]] | {"L":" 1:22/23 3:22/23 5:22/23 7:22/23 9:22/23 11:22/23 13:22/23 15:22/23 17:22/23 19:22/23 21:22/23 23:22/23 25:46/47 27:46/47 29:46/47 31:46/47 33:46/47 35:46/47 37:46/47 39:46/47 41:46/47 43:46/47
+firefox | fill | host is container | tabs | lh 24 h 168 bar 0 k 1 | T [[0,3],[4,6],[7,8]] | {"L":" 25:5/4 27:5/4 29:5/4 31:5/4 33:5/4 35:5/4 37:5/4 39:5/4 41:5/4 43:5/4 45:5/4 47:5/4 49:8/7 51:8/7 53:8/7 55:8/7 57:8/7 59:8/7 61:8/7 63:8/7 65:8/7 67:8/7 69:8/7 71:8/7"}
+done false,host is container,lh 24 h 168 bar 0 k 1,presses,2448,bad,60
+firefox | fill | end align | wrapped | lh 24 h 96 bar 0 k 1 | T [[0,20],[20,44],[44,67],[67,80]] | {"R":" 1:19/20 3:19/20 5:19/20 7:19/20 9:19/20 11:19/20 13:19/20 15:19/20 17:19/20 19:19/20 21:19/20 23:19/20 25:43/44 27:43/44 29:43/44 31:43/44 33:43/44 35:43/44 37:43/44 39:43/44 41:43/44 43:43/44 4
+firefox | fill | end align | wrapped+lines | lh 24 h 192 bar 0 k 1 | T [[0,2],[3,23],[23,47],[47,70],[70,83],[84,84],[85,88],[89,89]] | {"R":" 25:22/23 27:22/23 29:22/23 31:22/23 33:22/23 35:22/23 37:22/23 39:22/23 41:22/23 43:22/23 45:22/23 47:22/23 49:46/47 51:46/47 53:46/47 55:46/47 57:46/47 59:4
+firefox | fill | end align | arabic | lh 24 h 72 bar 0 k 1 | T [[13,13],[14,17],[23,18]] | {"R":" 1:0/13 3:0/13 5:0/13 7:0/13 9:0/13 11:0/13 13:0/13 15:0/13 17:0/13 19:0/13 21:0/13 23:0/13","trail":" -8:0/13 -6:0/13 -4:0/13 -2:0/13 0:0/13 2:0/13 4:0/13 6:0/13 8:0/13 10:0/13 12:0/13 14:0/13"}
+firefox | fill | end align | mixed | lh 24 h 72 bar 0 k 1 | T [[0,7],[11,15],[16,19]] | {"R":" 1:4/7 3:4/7 5:4/7 7:4/7 9:4/7 11:4/7 13:4/7 15:4/7 17:4/7 19:4/7 21:4/7 23:4/7","trail":" -8:4/7 -6:4/7 -4:4/7 -2:4/7 0:4/7 2:4/7 4:4/7 6:4/7 8:4/7 10:4/7 12:4/7 14:4/7"}
+done false,end align,lh 24 h 120 bar 0 k 1,presses,2808,bad,132
+firefox | fill | indent | rtl wrap | lh 24 h 72 bar 0 k 1 | T [[18,0],[37,18],[55,37]] | {"L":" 25:36/37 27:36/37 29:36/37 31:36/37 33:36/37 35:36/37 37:36/37 39:36/37 41:36/37 43:36/37 45:36/37 47:36/37"}
+firefox | fill | indent | tabs | lh 24 h 72 bar 0 k 1 | T [[0,3],[4,6],[7,8]] | {"L":" 25:5/4 27:5/4 29:5/4 31:5/4 33:5/4 35:5/4 37:5/4 39:5/4 41:5/4 43:5/4 45:5/4 47:5/4 49:8/7 51:8/7 53:8/7 55:8/7 57:8/7 59:8/7 61:8/7 63:8/7 65:8/7 67:8/7 69:8/7 71:8/7"}
+done false,indent,lh 24 h 120 bar 0 k 1,presses,2952,bad,36
+firefox | fill | lh 25.5 | rtl wrap | lh 25.5 h 102.89999389648438 bar 0 k 1 | T [[23,0],[47,23],[55,47]] | {"L":" 1.8:22/23 3.8:22/23 5.8:22/23 7.8:22/23 9.8:22/23 11.8:22/23 13.8:22/23 15.8:22/23 17.8:22/23 19.8:22/23 21.8:22/23 23.8:22/23 25.8:46/47 27.8:46/47 29.8:46/47 31.8:46/47 33.8:46/47 35.
+firefox | fill | lh 25.5 | tabs | lh 25.5 h 102.89999389648438 bar 0 k 1 | T [[0,3],[4,6],[7,8]] | {"L":" 25.8:5/4 27.8:5/4 29.8:5/4 31.8:5/4 33.8:5/4 35.8:5/4 37.8:5/4 39.8:5/4 41.8:5/4 43.8:5/4 45.8:5/4 47.8:5/4 49.8:5/4 51.8:8/7 53.8:8/7 55.8:8/7 57.8:8/7 59.8:8/7 61.8:8/7 63.8:8/7 65.8:8/7 67.8:
+done false,lh 25.5,lh 25.5 h 102.89999389648438 bar 0 k 1,presses,2214,bad,63
+firefox | fill | lh 1.7 | rtl wrap | lh 27.2 h 81.60000610351562 bar 0 k 1 | T [[23,0],[47,23],[55,47]] | {"L":" 0.6:22/23 2.6:22/23 4.6:22/23 6.6:22/23 8.6:22/23 10.6:22/23 12.6:22/23 14.6:22/23 16.6:22/23 18.6:22/23 20.6:22/23 22.6:22/23 24.6:22/23 26.6:22/23 28.6:46/47 30.6:46/47 32.6:46/47 34.6:
+firefox | fill | lh 1.7 | tabs | lh 27.2 h 81.60000610351562 bar 0 k 1 | T [[0,3],[4,6],[7,8]] | {"L":" 28.6:5/4 30.6:5/4 32.6:5/4 34.6:5/4 36.6:5/4 38.6:5/4 40.6:5/4 42.6:5/4 44.6:5/4 46.6:5/4 48.6:5/4 50.6:5/4 52.6:5/4 54.6:8/7 56.6:8/7 58.6:8/7 60.6:8/7 62.6:8/7 64.6:8/7 66.6:8/7 68.6:8/7 70.6:8/
+done false,lh 1.7,lh 27.2 h 136 bar 0 k 1,presses,3020,bad,66
+firefox | fill | lh 16 | rtl wrap | lh 16 h 48 bar 0 k 1 | T [[23,0],[47,23],[55,47]] | {"L":" 1:22/23 3:22/23 5:22/23 7:22/23 9:22/23 11:22/23 13:22/23 15:22/23 17:46/47 19:46/47 21:46/47 23:46/47 25:46/47 27:46/47 29:46/47 31:46/47","lead":" -8:22/23 -6:22/23 -4:22/23 -2:22/23 0:22/23 2:22/23 4:22
+firefox | fill | lh 16 | tabs | lh 16 h 48 bar 0 k 1 | T [[0,3],[4,6],[7,8]] | {"L":" 17:5/4 19:5/4 21:5/4 23:5/4 25:5/4 27:5/4 29:5/4 31:5/4 33:8/7 35:8/7 37:8/7 39:8/7 41:8/7 43:8/7 45:8/7 47:8/7"}
+done false,lh 16,lh 16 h 80 bar 0 k 1,presses,2272,bad,44
+firefox | fill | zoom .7 | cjk | lh 16.799999999999997 h 82.59999084472656 bar 0 k 0.7 | T [[0,11],[11,22],[22,33],[33,44],[44,55],[55,64]] | {"L":" 32.2:33/22","R":" 32.2:44/33"}
+firefox | fill | zoom .7 | rtl wrap | lh 16.799999999999997 h 82.59999084472656 bar 0 k 0.7 | T [[23,0],[47,23],[55,47]] | {"L":" 0.2:22/23 2.2:22/23 4.2:22/23 6.2:22/23 8.2:22/23 10.2:22/23 12.2:22/23 14.2:22/23 16.2:22/23 18.2:46/47 20.2:46/47 22.2:46/47 24.2:46/47 26.2:46/47 28.2:46/47 30.2:46/47
+firefox | fill | zoom .7 | tabs | lh 16.799999999999997 h 82.59999084472656 bar 0 k 0.7 | T [[0,3],[4,6],[7,8]] | {"L":" 18.2:5/4 20.2:5/4 22.2:5/4 24.2:5/4 26.2:5/4 28.2:5/4 30.2:5/4 32.2:5/4 34.2:8/7 36.2:8/7 38.2:8/7 40.2:8/7 42.2:8/7 44.2:8/7 46.2:8/7 48.2:8/7 50.2:8/7"}
+firefox | fill | zoom .7 | singles | lh 16.799999999999997 h 82.59999084472656 bar 0 k 0.7 | T [[0,1],[2,3],[4,5],[6,7],[8,8]] | {"L":" 32.2:4/2","R":" 32.2:5/3"}
+firefox | fill | zoom .7 | empty then | lh 16.799999999999997 h 82.59999084472656 bar 0 k 0.7 | T [[0,0],[1,1],[2,2],[3,3],[4,5]] | {"L":" 32.2:2/1","R":" 32.2:2/1"}
+done false,zoom .7,lh 16.799999999999997 h 82.59999084472656 bar 0 k 0.7,presses,1560,bad,48
+firefox | fill | outer zoom 1.3 | wrapped+lines | lh 31.200000000000003 h 114.40000915527344 bar 0 k 1.3 | T [[0,2],[3,23],[23,47],[47,70],[70,83],[84,84],[85,88],[89,89]] | {"L":" 59.8:47/70","R":" 59.8:70/83"}
+firefox | fill | outer zoom 1.3 | cjk | lh 31.200000000000003 h 114.40000915527344 bar 0 k 1.3 | T [[0,11],[11,22],[22,33],[33,44],[44,55],[55,64]] | {"L":" 59.8:33/44","R":" 59.8:44/55"}
+firefox | fill | outer zoom 1.3 | rtl wrap | lh 31.200000000000003 h 114.40000915527344 bar 0 k 1.3 | T [[23,0],[47,23],[55,47]] | {"L":" 1.8:22/23 3.8:22/23 5.8:22/23 7.8:22/23 9.8:22/23 11.8:22/23 13.8:22/23 15.8:22/23 17.8:22/23 19.8:22/23 21.8:22/23 23.8:22/23 25.8:22/23 27.8:22/23 29.8:22/23 31
+firefox | fill | outer zoom 1.3 | tabs | lh 31.200000000000003 h 114.40000915527344 bar 0 k 1.3 | T [[0,3],[4,6],[7,8]] | {"L":" 31.8:5/4 33.8:5/4 35.8:5/4 37.8:5/4 39.8:5/4 41.8:5/4 43.8:5/4 45.8:5/4 47.8:5/4 49.8:5/4 51.8:5/4 53.8:5/4 55.8:5/4 57.8:5/4 59.8:5/4 61.8:5/4 63.8:8/7 65.8:8/7 67.8:8/7 
+firefox | fill | outer zoom 1.3 | long | lh 31.200000000000003 h 114.40000915527344 bar 0 k 1.3 | T [[0,2],[3,5],[6,8],[9,11],[12,14],[15,17],[18,20],[21,23],[24,26],[27,29],[30,33],[34,37],[38,41],[42,45]] | {"L":" 59.8:9/12","R":" 59.8:11/14"}
+firefox | fill | outer zoom 1.3 | long empty | lh 31.200000000000003 h 114.40000915527344 bar 0 k 1.3 | T [[0,0],[1,1],[2,2],[3,3],[4,4],[5,5],[6,6],[7,7],[8,8],[9,9],[10,10],[11,11],[12,12],[13,13]] | {"L":" 59.8:3/4","R":" 59.8:3/4"}
+done false,outer zoom 1.3,lh 31.200000000000003 h 114.40000915527344 bar 0 k 1.3,presses,2688,bad,86
+firefox | fill | scale .6 | rtl wrap | lh 14.399999999999999 h 52.80000305175781 bar 0 k 0.6 | T [[23,0],[47,23],[55,47]] | {"L":" 0.6:22/23 2.6:22/23 4.6:22/23 6.6:22/23 8.6:22/23 10.6:22/23 12.6:22/23 14.6:46/47 16.6:46/47 18.6:46/47 20.6:46/47 22.6:46/47 24.6:46/47 26.6:46/47 28.6:46/47","lead":"
+firefox | fill | scale .6 | tabs | lh 14.399999999999999 h 52.80000305175781 bar 0 k 0.6 | T [[0,3],[4,6],[7,8]] | {"L":" 14.6:5/4 16.6:5/4 18.6:5/4 20.6:5/4 22.6:5/4 24.6:5/4 26.6:5/4 28.6:5/4 30.6:8/7 32.6:8/7 34.6:8/7 36.6:8/7 38.6:8/7 40.6:8/7 42.6:8/7"}
+done false,scale .6,lh 14.399999999999999 h 52.80000305175781 bar 0 k 0.6,presses,1230,bad,37
+firefox | fill | box in lead | rtl wrap | lh 24 h 96 bar 0 k 1 | T [[23,0],[47,23],[55,47]] | {"L":" 1:22/23 3:22/23 5:22/23 7:22/23 9:22/23 11:22/23 13:22/23 15:22/23 17:22/23 19:22/23 21:22/23 23:22/23 25:46/47 27:46/47 29:46/47 31:46/47 33:46/47 35:46/47 37:46/47 39:46/47 41:46/47 43:46/47 45:46/
+firefox | fill | box in lead | tabs | lh 24 h 96 bar 0 k 1 | T [[0,3],[4,6],[7,8]] | {"L":" 25:5/4 27:5/4 29:5/4 31:5/4 33:5/4 35:5/4 37:5/4 39:5/4 41:5/4 43:5/4 45:5/4 47:5/4 49:8/7 51:8/7 53:8/7 55:8/7 57:8/7 59:8/7 61:8/7 63:8/7 65:8/7 67:8/7 69:8/7 71:8/7","lead":" 24:5/4 26:5/4 28:5/4 30:5/4 32
+done false,box in lead,lh 24 h 120 bar 0 k 1,presses,3300,bad,100
+firefox | fill | scrollbar | rtl wrap | lh 24 h 78 bar 0 k 1 | T [[23,0],[47,23],[55,47]] | {"L":" 1:22/23 3:22/23 5:22/23 7:22/23 9:22/23 11:22/23 13:22/23 15:22/23 17:22/23 19:22/23 21:22/23 23:22/23 25:46/47 27:46/47 29:46/47 31:46/47 33:46/47 35:46/47 37:46/47 39:46/47 41:46/47 43:46/47 45:46/47
+firefox | fill | scrollbar | tabs | lh 24 h 78 bar 0 k 1 | T [[0,3],[4,6],[7,8]] | {"L":" 25:5/4 27:5/4 29:5/4 31:5/4 33:5/4 35:5/4 37:5/4 39:5/4 41:5/4 43:5/4 45:5/4 47:5/4 49:8/7 51:8/7 53:8/7 55:8/7 57:8/7 59:8/7 61:8/7 63:8/7 65:8/7 67:8/7 69:8/7 71:8/7"}
+done false,scrollbar,lh 24 h 78 bar 0 k 1,presses,2010,bad,60
+firefox | fill | scrollbar rtl | wrapped | lh 24 h 78 bar 0 k 1 | T [[0,20],[20,44],[44,67],[67,80]] | {"R":" 1:19/20 3:19/20 5:19/20 7:43/44 9:43/44 11:43/44 13:43/44 15:43/44 17:43/44 19:43/44 21:43/44 23:43/44 25:43/44 27:43/44 29:43/44 31:66/67 33:66/67 35:66/67 37:66/67 39:66/67 41:66/67 43:66/
+firefox | fill | scrollbar rtl | wrapped+lines | lh 24 h 78 bar 0 k 1 | T [[2,2],[3,23],[23,47],[47,70],[83,83],[84,84],[88,88],[89,89]] | {"R":" 1:22/23 3:22/23 5:22/23 7:22/23 9:22/23 11:22/23 13:22/23 15:22/23 17:46/47 19:46/47 21:46/47 23:46/47 25:46/47 27:46/47 29:46/47 31:46/47 33:46/47 35:46/
+firefox | fill | scrollbar rtl | tabs | lh 24 h 78 bar 0 k 1 | T [[3,3],[6,4],[8,7]] | {"R":" 25:5/4 27:5/4 29:5/4 31:5/4 33:5/4 35:5/4 37:5/4 39:5/4 41:5/4 43:5/4 45:5/4 47:5/4 49:8/7 51:8/7 53:8/7 55:8/7 57:8/7 59:8/7 61:8/7 63:8/7 65:8/7 67:8/7 69:8/7 71:8/7"}
+done false,scrollbar rtl,lh 24 h 78 bar 0 k 1,presses,2010,bad,107
+firefox | fill | low | rtl wrap | lh 24 h 40 bar 0 k 1 | T [[23,0],[47,23],[55,47]] | {"L":" 1:22/23 3:22/23 5:22/23 7:46/47 9:46/47 11:46/47 13:46/47 15:46/47 17:46/47 19:46/47 21:46/47 23:46/47 25:46/47 27:46/47 29:46/47","lead":" -8:22/23 -6:22/23 -4:22/23 -2:22/23 0:22/23 2:22/23 4:22/23 6:22/23
+firefox | fill | low | tabs | lh 24 h 40 bar 0 k 1 | T [[0,3],[4,6],[7,8]] | {"L":" 7:5/4 9:5/4 11:5/4 13:5/4 15:5/4 17:5/4 19:5/4 21:5/4 23:5/4 25:5/4 27:5/4 29:5/4 31:8/7 33:8/7 35:8/7 37:8/7 39:8/7","lead":" 8:5/4 10:5/4 12:5/4 14:5/4"}
+done false,low,lh 24 h 40 bar 0 k 1,presses,1440,bad,48
+done 21 Tests  21 passed (21)
+
+== rscan webkit-2
+webkit | fill | end align | wrapped | lh 24 h 96 bar 0 k 1 | T [[0,20],[20,44],[44,67],[67,80]] | {"R":" 1:19/20 3:19/20 5:19/20 7:19/20 9:19/20 11:19/20 13:19/20 15:19/20 17:19/20 19:19/20 21:19/20 23:19/20 25:43/44 27:43/44 29:43/44 31:43/44 33:43/44 35:43/44 37:43/44 39:43/44 41:43/44 43:43/44 45
+webkit | fill | end align | wrapped+lines | lh 24 h 192 bar 0 k 1 | T [[0,2],[3,23],[23,47],[47,70],[70,83],[84,84],[85,88],[89,89]] | {"R":" 25:22/23 27:22/23 29:22/23 31:22/23 33:22/23 35:22/23 37:22/23 39:22/23 41:22/23 43:22/23 45:22/23 47:22/23 49:46/47 51:46/47 53:46/47 55:46/47 57:46/47 59:46
+webkit | fill | end align | rtl wrap | lh 24 h 72 bar 0 k 1 | T [[0,23],[23,41],[41,55]] | {"R":" 1:22/23 3:22/23 5:22/23 7:22/23 9:22/23 11:22/23 13:22/23 15:22/23 17:22/23 19:22/23 21:22/23 23:22/23 25:40/41 27:40/41 29:40/41 31:40/41 33:40/41 35:40/41 37:40/41 39:40/41 41:40/41 43:40/41 45:40/41 
+done false,end align,lh 24 h 120 bar 0 k 1,presses,2808,bad,120
+webkit | fill | lh 1.7 | wrapped+lines | lh 27.200001 h 217.59375 bar 0 k 1 | T [[0,2],[3,23],[23,47],[47,70],[70,83],[84,84],[85,88],[89,89]] | {"L":" 108.6:70/47","R":" 108.6:83/70"}
+done false,lh 1.7,lh 27.200001 h 136 bar 0 k 1,presses,3020,bad,2
+webkit | fill | zoom .7 | wrapped | lh 16.799999999999997 h 82.625 bar 0 k 0.7 | T [[0,20],[20,44],[44,67],[67,80]] | {"L":" 50.2:67/44","R":" 50.2:80/67"}
+webkit | fill | zoom .7 | wrapped+lines | lh 16.799999999999997 h 82.625 bar 0 k 0.7 | T [[0,2],[3,23],[23,47],[47,70],[70,83],[84,84],[85,88],[89,89]] | {"L":" 28.2:23/47","R":" 28.2:47/70"}
+webkit | fill | zoom .7 | long word | lh 16.799999999999997 h 82.625 bar 0 k 0.7 | T [[0,23],[23,46],[46,69],[69,90]] | {"L":" 50.2:69/46","R":" 50.2:90/69"}
+webkit | fill | zoom .7 | cjk | lh 16.799999999999997 h 82.625 bar 0 k 0.7 | T [[0,11],[11,22],[22,33],[33,44],[44,55],[55,64]] | {"L":" 16.2:11/22","R":" 16.2:22/33"}
+webkit | fill | zoom .7 | emoji | lh 16.799999999999997 h 82.625 bar 0 k 0.7 | T [[0,4],[5,16],[17,21],[22,22]] | {"L":" 50.2:22/17","R":" 50.2:22/21"}
+webkit | fill | zoom .7 | thai | lh 16.799999999999997 h 82.625 bar 0 k 0.7 | T [[0,7],[8,11],[12,18]] | {"L":" 50.2:18/12"}
+webkit | fill | zoom .7 | arabic | lh 16.799999999999997 h 82.625 bar 0 k 0.7 | T [[0,13],[14,17],[18,23]] | {"L":" 50.2:23/18"}
+webkit | fill | zoom .7 | mixed | lh 16.799999999999997 h 82.625 bar 0 k 0.7 | T [[0,7],[8,15],[16,21]] | {"L":" 50.2:21/16"}
+webkit | fill | zoom .7 | rtl wrap | lh 16.799999999999997 h 82.625 bar 0 k 0.7 | T [[0,23],[23,41],[41,55]] | {"R":" 18.2:46/41 20.2:46/41 22.2:46/41 24.2:46/41 26.2:46/41 28.2:46/41 30.2:46/41 32.2:46/41","L":" 34.2:47/41 36.2:47/41 38.2:47/41 40.2:47/41 42.2:47/41 44.2:47/41 46.2:47/41 48.2:47/41
+webkit | fill | zoom .7 | tabs | lh 16.799999999999997 h 82.625 bar 0 k 0.7 | T [[0,3],[4,6],[7,8]] | {"L":" 50.2:8/7"}
+webkit | fill | zoom .7 | spaces | lh 16.799999999999997 h 82.625 bar 0 k 0.7 | T [[0,6],[7,11],[12,18]] | {"L":" 50.2:18/12"}
+webkit | fill | zoom .7 | long | lh 16.799999999999997 h 82.625 bar 0 k 0.7 | T [[0,2],[3,5],[6,8],[9,11],[12,14],[15,17],[18,20],[21,23],[24,26],[27,29],[30,33],[34,37],[38,41],[42,45]] | {"L":" 28.2:6/9","R":" 28.2:8/11"}
+webkit | fill | zoom .7 | long empty | lh 16.799999999999997 h 82.625 bar 0 k 0.7 | T [[0,0],[1,1],[2,2],[3,3],[4,4],[5,5],[6,6],[7,7],[8,8],[9,9],[10,10],[11,11],[12,12],[13,13]] | {"L":" 28.2:2/3","R":" 28.2:2/3"}
+webkit | fill | zoom .7 | singles | lh 16.799999999999997 h 82.625 bar 0 k 0.7 | T [[0,1],[2,3],[4,5],[6,7],[8,8]] | {"L":" 16.2:0/2","R":" 16.2:1/3"}
+webkit | fill | zoom .7 | empty then | lh 16.799999999999997 h 82.625 bar 0 k 0.7 | T [[0,0],[1,1],[2,2],[3,3],[4,5]] | {"L":" 16.2:0/1","R":" 16.2:0/1"}
+done false,zoom .7,lh 16.799999999999997 h 82.625 bar 0 k 0.7,presses,1560,bad,40
+webkit | fill | scrollbar | wrapped | lh 24 h 78 bar 15 k 1 | T [[0,20],[20,44],[44,67],[67,80]] | {"R":" 7:43/44 9:43/44 11:43/44 13:43/44 15:43/44 17:43/44 19:43/44 21:43/44 23:43/44 25:43/44 27:43/44 29:43/44 31:66/67 33:66/67 35:66/67 37:66/67 39:66/67 41:66/67 43:66/67 45:66/67 47:66/67 49:66/6
+webkit | fill | scrollbar | wrapped+lines | lh 24 h 78 bar 15 k 1 | T [[0,2],[3,23],[23,47],[47,70],[70,83],[84,84],[85,88],[89,89]] | {"R":" 17:46/47 19:46/47 21:46/47 23:46/47 25:46/47 27:46/47 29:46/47 31:46/47 33:46/47 35:46/47 37:46/47 39:46/47 41:69/70 43:69/70 45:69/70 47:69/70 49:69/70 51:69
+done false,scrollbar,lh 24 h 78 bar 15 k 1,presses,2010,bad,53
+webkit | fill | scrollbar rtl | wrapped | lh 24 h 78 bar 15 k 1 | T [[20,0],[44,20],[67,44],[80,67]] | {"L":" 7:43/44 9:43/44 11:43/44 13:43/44 15:43/44 17:43/44 19:43/44 21:43/44 23:43/44 25:43/44 27:43/44 29:43/44 31:66/67 33:66/67 35:66/67 37:66/67 39:66/67 41:66/67 43:66/67 45:66/67 47:66/67 49:
+webkit | fill | scrollbar rtl | wrapped+lines | lh 24 h 78 bar 15 k 1 | T [[2,0],[23,3],[47,23],[70,47],[83,70],[84,84],[88,85],[89,89]] | {"L":" 17:46/47 19:46/47 21:46/47 23:46/47 25:46/47 27:46/47 29:46/47 31:46/47 33:46/47 35:46/47 37:46/47 39:46/47 41:69/70 43:69/70 45:69/70 47:69/70 49:69/70 5
+done false,scrollbar rtl,lh 24 h 78 bar 15 k 1,presses,2010,bad,53
+done 20 Tests  21 passed (21)
+
+== scan chromium
+chromium | 100 | filled | mx-multiline-text-field | scale | long | lh 30 | h 147.5 | {"L":" 147.5:12/37","R":" 147.5:14/37"}
+chromium | 100 | filled | mx-multiline-text-field | scale | long nl | lh 30 | h 147.5 | {"L":" 147.5:12/38","R":" 147.5:14/38"}
+chromium | 100 | outlined | mx-multiline-text-field | scale | long | lh 30 | h 147.5 | {"L":" 147.5:12/37","R":" 147.5:14/37"}
+chromium | 100 | outlined | mx-multiline-text-field | scale | long nl | lh 30 | h 147.5 | {"L":" 147.5:12/38","R":" 147.5:14/38"}
+chromium | 150 | filled | mx-multiline-text-field | lh40 | long | lh 60 | h 720 | {"L":" 662.5:37/34 663.5:37/34 664.5:37/34 665.5:37/34 666.5:37/34 667.5:37/34 668.5:37/34 669.5:37/34 670.5:37/34 671.5:37/34 672.5:37/34 673.5:37/34 674.5:37/34 675.5:37/34 676.5:37/34 677.5:37/34 678.5:37/34 679.5:3
+chromium | 150 | filled | mx-multiline-text-field | lh40 | long nl | lh 60 | h 780 | {"L":" 662.5:38/34 663.5:38/34 664.5:38/34 665.5:38/34 666.5:38/34 667.5:38/34 668.5:38/34 669.5:38/34 670.5:38/34 671.5:38/34 672.5:38/34 673.5:38/34 674.5:38/34 675.5:38/34 676.5:38/34 677.5:38/34 678.5:38/34 679.
+chromium | 150 | filled | mx-multiline-text-field | scale | two empty first | lh 45 | h 137.5 | {"L":" 137.5:7/8","R":" 137.5:7/8"}
+chromium | 150 | filled | mx-multiline-text-field | scale | long | lh 45 | h 137.5 | {"L":" 137.5:9/37","R":" 137.5:11/37"}
+chromium | 150 | filled | mx-multiline-text-field | scale | long nl | lh 45 | h 137.5 | {"L":" 137.5:9/38","R":" 137.5:11/38"}
+chromium | 150 | outlined | mx-multiline-text-field | lh40 | long | lh 60 | h 720 | {"L":" 678.5:37/34 679.5:37/34 680.5:37/34 681.5:37/34 682.5:37/34 683.5:37/34 684.5:37/34 685.5:37/34 686.5:37/34 687.5:37/34 688.5:37/34 689.5:37/34 690.5:37/34 691.5:37/34 692.5:37/34 693.5:37/34 694.5:37/34 695.5
+chromium | 150 | outlined | mx-multiline-text-field | lh40 | long nl | lh 60 | h 780 | {"L":" 678.5:38/34 679.5:38/34 680.5:38/34 681.5:38/34 682.5:38/34 683.5:38/34 684.5:38/34 685.5:38/34 686.5:38/34 687.5:38/34 688.5:38/34 689.5:38/34 690.5:38/34 691.5:38/34 692.5:38/34 693.5:38/34 694.5:38/34 69
+chromium | 150 | outlined | mx-multiline-text-field | scale | two empty first | lh 45 | h 147.5 | {"L":" 147.5:7/8","R":" 147.5:7/8"}
+chromium | 150 | outlined | mx-multiline-text-field | scale | long | lh 45 | h 147.5 | {"L":" 147.5:9/37","R":" 147.5:11/37"}
+chromium | 150 | outlined | mx-multiline-text-field | scale | long nl | lh 45 | h 147.5 | {"L":" 147.5:9/38","R":" 147.5:11/38"}
+chromium | 200 | filled | mx-multiline-text-field | lh30 | long | lh 60 | h 720 | {"L":" 660.5:37/34 661.5:37/34 662.5:37/34 663.5:37/34 664.5:37/34 665.5:37/34 666.5:37/34 667.5:37/34 668.5:37/34 669.5:37/34 670.5:37/34 671.5:37/34 672.5:37/34 673.5:37/34 674.5:37/34 675.5:37/34 676.5:37/34 677.5:3
+chromium | 200 | filled | mx-multiline-text-field | lh30 | long nl | lh 60 | h 780 | {"L":" 660.5:38/34 661.5:38/34 662.5:38/34 663.5:38/34 664.5:38/34 665.5:38/34 666.5:38/34 667.5:38/34 668.5:38/34 669.5:38/34 670.5:38/34 671.5:38/34 672.5:38/34 673.5:38/34 674.5:38/34 675.5:38/34 676.5:38/34 677.
+chromium | 200 | filled | mx-multiline-text-field | lh40 | long | lh 80 | h 960 | {"L":" 654.5:37/24 655.5:37/24 656.5:37/24 657.5:37/24 658.5:37/24 659.5:37/24 660.5:37/24 661.5:37/24 662.5:37/24 663.5:37/24 664.5:37/24 665.5:37/24 666.5:37/24 667.5:37/24 668.5:37/24 669.5:37/24 670.5:37/24 671.5:3
+chromium | 200 | filled | mx-multiline-text-field | lh40 | long nl | lh 80 | h 1040 | {"L":" 654.5:38/24 655.5:38/24 656.5:38/24 657.5:38/24 658.5:38/24 659.5:38/24 660.5:38/24 661.5:38/24 662.5:38/24 663.5:38/24 664.5:38/24 665.5:38/24 666.5:38/24 667.5:38/24 668.5:38/24 669.5:38/24 670.5:38/24 671
+chromium | 200 | filled | mx-multiline-text-field | scale | nls | lh 60 | h 127.5 | {"L":" 127.5:2/3","R":" 127.5:2/3"}
+chromium | 200 | filled | mx-multiline-text-field | scale | two empty first | lh 60 | h 127.5 | {"L":" 127.5:2/8","R":" 127.5:6/8"}
+chromium | 200 | filled | mx-multiline-text-field | scale | long | lh 60 | h 127.5 | {"L":" 127.5:6/37","R":" 127.5:8/37"}
+chromium | 200 | filled | mx-multiline-text-field | scale | long nl | lh 60 | h 127.5 | {"L":" 127.5:6/38","R":" 127.5:8/38"}
+chromium | 200 | outlined | mx-multiline-text-field | lh30 | long | lh 60 | h 720 | {"L":" 673.5:37/34 674.5:37/34 675.5:37/34 676.5:37/34 677.5:37/34 678.5:37/34 679.5:37/34 680.5:37/34 681.5:37/34 682.5:37/34 683.5:37/34 684.5:37/34 685.5:37/34 686.5:37/34 687.5:37/34 688.5:37/34 689.5:37/34 690.5
+chromium | 200 | outlined | mx-multiline-text-field | lh30 | long nl | lh 60 | h 780 | {"L":" 673.5:38/34 674.5:38/34 675.5:38/34 676.5:38/34 677.5:38/34 678.5:38/34 679.5:38/34 680.5:38/34 681.5:38/34 682.5:38/34 683.5:38/34 684.5:38/34 685.5:38/34 686.5:38/34 687.5:38/34 688.5:38/34 689.5:38/34 69
+chromium | 200 | outlined | mx-multiline-text-field | lh40 | long | lh 80 | h 960 | {"L":" 678.5:37/24 679.5:37/24 680.5:37/24 681.5:37/24 682.5:37/24 683.5:37/24 684.5:37/24 685.5:37/24 686.5:37/24 687.5:37/24 688.5:37/24 689.5:37/24 690.5:37/24 691.5:37/24 692.5:37/24 693.5:37/24 694.5:37/24 695.5
+chromium | 200 | outlined | mx-multiline-text-field | lh40 | long nl | lh 80 | h 1040 | {"L":" 678.5:38/24 679.5:38/24 680.5:38/24 681.5:38/24 682.5:38/24 683.5:38/24 684.5:38/24 685.5:38/24 686.5:38/24 687.5:38/24 688.5:38/24 689.5:38/24 690.5:38/24 691.5:38/24 692.5:38/24 693.5:38/24 694.5:38/24 6
+chromium | 200 | outlined | mx-multiline-text-field | scale | nls | lh 60 | h 147.5 | {"L":" 147.5:2/3","R":" 147.5:2/3"}
+chromium | 200 | outlined | mx-multiline-text-field | scale | two empty first | lh 60 | h 147.5 | {"L":" 147.5:2/8","R":" 147.5:6/8"}
+chromium | 200 | outlined | mx-multiline-text-field | scale | long | lh 60 | h 147.5 | {"L":" 147.5:6/37","R":" 147.5:8/37"}
+chromium | 200 | outlined | mx-multiline-text-field | scale | long nl | lh 60 | h 147.5 | {"L":" 147.5:6/38","R":" 147.5:8/38"}
+done 89 Tests  90 passed (90)
+
+== scan firefox-2
+firefox | 100 | filled | mx-multiline-text-field | scale | long | lh 30 | h 147.5 | {"L":" 147.5:12/37","R":" 147.5:14/37"}
+firefox | 100 | filled | mx-multiline-text-field | scale | long nl | lh 30 | h 147.5 | {"L":" 147.5:12/38","R":" 147.5:14/38"}
+firefox | 100 | outlined | mx-multiline-text-field | scale | long | lh 30 | h 147.5 | {"L":" 147.5:12/37","R":" 147.5:14/37"}
+firefox | 100 | outlined | mx-multiline-text-field | scale | long nl | lh 30 | h 147.5 | {"L":" 147.5:12/38","R":" 147.5:14/38"}
+done 29 Tests  30 passed (30)
+
+== scan webkit-2
+webkit | 100 | filled | mx-multiline-text-field | scale | long | lh 30 | h 147.5 | {"L":" 147.5:12/37","R":" 147.5:14/37"}
+webkit | 100 | filled | mx-multiline-text-field | scale | long nl | lh 30 | h 147.5 | {"L":" 147.5:12/38","R":" 147.5:14/38"}
+webkit | 100 | outlined | mx-multiline-text-field | scale | long | lh 30 | h 147.5 | {"L":" 147.5:12/37","R":" 147.5:14/37"}
+webkit | 100 | outlined | mx-multiline-text-field | scale | long nl | lh 30 | h 147.5 | {"L":" 147.5:12/38","R":" 147.5:14/38"}
+done 29 Tests  30 passed (30)
