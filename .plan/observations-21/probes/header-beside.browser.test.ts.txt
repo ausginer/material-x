@@ -1,0 +1,41 @@
+// The headline, the switch and the actions of the one-date dialog with its header beside the calendar. Copy it to
+// packages/material-x/tests/date-picker/<name>.browser.test.ts and run it there in Chromium. In Firefox and WebKit, take the
+// calls of enlargeText and restoreText out and read 100 alone. It writes zz-header.txt.
+import { afterEach, it } from 'vitest';
+import { commands, page } from 'vitest/browser';
+import { nextPaint } from '../browser.ts';
+import { enlargeText, restoreText } from '../enlarged-text.fixtures.ts';
+import { openPicker, part } from './modal-date-picker.fixtures.ts';
+afterEach(async () => { await restoreText(); });
+const trial = new CSSStyleSheet();
+trial.replaceSync('.low { grid-template-rows: 48px min-content auto minmax(0, 1fr) auto; }');
+it('header beside', { timeout: 500_000, tags: ['playwright'] }, async () => {
+  const out: string[] = [];
+  for (const isTrial of [false, true]) for (const mode of ['calendar', 'input']) for (const lang of ['en', 'pt', 'vi']) for (const percent of [100, 130, 200])
+  for (const [w, h] of [[871, 361], [600, 400], [560, 280], [568, 232], [568, 160]] as [number, number][]) {
+    await page.viewport(w, h);
+    await enlargeText(percent);
+    const p = await openPicker({ window: [w, h], attributes: { value: '2025-08-17', mode, lang } });
+    if (isTrial) p.host.shadowRoot!.adoptedStyleSheets.push(trial);
+    await nextPaint();
+    await nextPaint();
+    const range = document.createRange();
+    range.selectNodeContents(part(p, '.date'));
+    const lines = [...range.getClientRects()];
+    const button = part(p, '.switch').shadowRoot!.querySelector('button')!;
+    const d = p.dialog.getBoundingClientRect().top - p.dialog.scrollTop;
+    const s = button.getBoundingClientRect(), a = part(p, '.actions').getBoundingClientRect();
+    const bottom = Math.max(...lines.map((line) => line.bottom));
+    const covered = lines.filter((line) => line.bottom > s.top + 0.5 && line.top < s.bottom - 0.5).length;
+    const overActions = lines.filter((line) => line.bottom > a.top + 0.5).length;
+    const rest = p.dialog.scrollHeight - p.dialog.clientHeight;
+    // At the end of the scroll, whether the actions are in the window.
+    p.dialog.scrollTop = 1e6;
+    const e = part(p, '.confirm').getBoundingClientRect();
+    out.push([isTrial ? 'trial' : 'built', mode, lang, percent, w + 'x' + h, part(p, '.date').textContent, lines.length + ' lines to ' + Math.round(bottom - d), 'switch ' + Math.round(s.top - d) + '-' + Math.round(s.bottom - d), 'actions ' + Math.round(a.top - d), 'lines under the switch ' + covered, 'lines under the actions ' + overActions, s.bottom > a.top + 0.5 ? 'SWITCH ON ACTIONS' : '', 'scrolls ' + rest, 'rows ' + getComputedStyle(p.dialog).gridTemplateRows, e.bottom <= innerHeight + 0.5 ? '' : 'CONFIRM OUT'].filter(Boolean).join(' | '));
+    p.dialog.scrollTop = 0;
+    document.body.replaceChildren();
+    await restoreText();
+  }
+  await commands.writeFile('./zz-header.txt', out.join('\n') + '\n');
+});
