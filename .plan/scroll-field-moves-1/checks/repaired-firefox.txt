@@ -1,0 +1,182 @@
+Outputs of the feature proof's probe and of probes/kept-places.ts, both with the variant head, on 2027-01-01, with material-x built from the
+sources of 35d276881. Other sessions worked at the same time. The load was 75 before the
+probes and 24 after them, and wasn't read between. The first line of each part has the engine, the variant and the part.
+The part start needs a dispatched touch, which this engine does not take, so it ends with an error.
+
+# firefox 159.0, a real wheel, head, each
+1 notch: no act
+    x5 43, change 43
+1 notch: another min
+    x5 43, change 43
+1 notch: loop, set and removed
+    x5 43, change 43
+3 quick notches: no act
+    x5 48, change 48
+3 quick notches: another min
+    x5 48, change 48
+3 quick notches: loop, set and removed
+    x5 48, change 48
+5 notches, 120ms apart: no act
+    x5 53, change 53
+5 notches, 120ms apart: another min
+    x5 53, change 53
+5 notches, 120ms apart: loop, set and removed
+    x5 53, change 53
+# firefox 159.0, a real wheel, head, far
+5 notches, 120ms apart, min -1000 and 0 in turn, in each input
+    x5 53, change 53
+5 notches, 120ms apart, min -1000, at the 2nd input
+    x5 53, change 53
+5 notches, 120ms apart, min 100 less in each input
+    x5 53, change 53
+# firefox 159.0, a real wheel, head, loop
+5 notches, 120ms apart, loop set and removed in each input
+    x5 53, change 53
+5 notches, 120ms apart, loop set at the 2nd input
+    x5 53, change 53
+5 notches, 120ms apart, loop removed at the 2nd input
+    x5 53, change 53
+# firefox 159.0, a real wheel, head, start
+file:///workspaces/worktrees/q/.plan/reviews/scroll-field-moves-1/probes/feature-proof.ts:676
+        await cdp.send('Input.dispatchTouchEvent', {
+                  ^
+
+TypeError: cdp.send is not a function
+    at file:///workspaces/worktrees/q/.plan/reviews/scroll-field-moves-1/probes/feature-proof.ts:676:19
+
+Node.js v26.13.1
+EXIT 1 start
+# firefox 159.0, a real wheel, head, after-rest
+a notch down 20ms after min 5 became 5
+    x5 43, change 43
+a notch down 60ms after min 5 became 5
+    x5 43, change 43
+a notch down 120ms after min 5 became 5
+    x5 43, change 43
+a notch down 20ms after min 5 became 4
+    x5 43, change 43
+a notch down 60ms after min 5 became 4
+    x5 43, change 43
+a notch down 120ms after min 5 became 4
+    x5 43, change 43
+a notch down 20ms after min 5 became 3
+    x5 43, change 43
+a notch down 60ms after min 5 became 3
+    x5 43, change 43
+a notch down 120ms after min 5 became 3
+    x5 43, change 43
+a notch down 20ms after min 5 became 6
+    x5 43, change 43
+a notch down 60ms after min 5 became 6
+    x5 43, change 43
+a notch down 120ms after min 5 became 6
+    x5 43, change 43
+a notch down 20ms after min 5 became 7
+    x5 43, change 43
+a notch down 60ms after min 5 became 7
+    x5 43, change 43
+a notch down 120ms after min 5 became 7
+    x5 43, change 43
+a notch up 20ms after min 5 became 5
+    x5 37, change 37, back 39 to 38,38 to 37
+a notch up 60ms after min 5 became 5
+    x5 37, change 37, back 39 to 38,38 to 37
+a notch up 120ms after min 5 became 5
+    x5 37, change 37, back 39 to 38,38 to 37
+a notch up 20ms after min 5 became 4
+    x5 37, change 37, back 39 to 38,38 to 37
+a notch up 60ms after min 5 became 4
+    x5 37, change 37, back 39 to 38,38 to 37
+a notch up 120ms after min 5 became 4
+    x5 37, change 37, back 39 to 38,38 to 37
+a notch up 20ms after min 5 became 3
+    x5 37, change 37, back 39 to 38,38 to 37
+a notch up 60ms after min 5 became 3
+    x5 37, change 37, back 39 to 38,38 to 37
+a notch up 120ms after min 5 became 3
+    x5 37, change 37, back 39 to 38,38 to 37
+a notch up 20ms after min 5 became 6
+    x5 37, change 37, back 39 to 38,38 to 37
+a notch up 60ms after min 5 became 6
+    x5 37, change 37, back 39 to 38,38 to 37
+a notch up 120ms after min 5 became 6
+    x5 37, change 37, back 39 to 38,38 to 37
+a notch up 20ms after min 5 became 7
+    x5 37, change 37, back 39 to 38,38 to 37
+a notch up 60ms after min 5 became 7
+    x5 37, change 37, back 39 to 38,38 to 37
+a notch up 120ms after min 5 became 7
+    x5 37, change 37, back 39 to 38,38 to 37
+# firefox 159.0, a real wheel, head, at-change
+a notch, min 5 for 5 in its change, and a notch 20ms after that
+    x5 46, change 43 + change 46
+a notch, min 5 for 5 in its change, and a notch 60ms after that
+    x5 46, change 43 + change 46
+a notch, min 5 for 5 in its change, and a notch 120ms after that
+    x5 46, change 43 + change 46
+a notch, min 4 for 5 in its change, and a notch 20ms after that
+    x5 46, change 43 + change 46
+a notch, min 4 for 5 in its change, and a notch 60ms after that
+    x5 46, change 43 + change 46
+a notch, min 4 for 5 in its change, and a notch 120ms after that
+    x5 46, change 43 + change 46
+a notch, min 3 for 5 in its change, and a notch 20ms after that
+    x5 46, change 43 + change 46
+a notch, min 3 for 5 in its change, and a notch 60ms after that
+    x5 46, change 43 + change 46
+a notch, min 3 for 5 in its change, and a notch 120ms after that
+    x5 46, change 43 + change 46
+# firefox 159.0, a real wheel, head, edges
+5 notches up, 120ms apart: min 38
+    x5 38, change 38
+5 notches up, 1s, and one more: min 38
+    x5 38, change 38
+5 quick ArrowUp: min 38
+    x5 38, change 39 + change 38
+5 notches up, 120ms apart: min 38 for 0 at the 1st input
+    x5 38, change 38
+5 notches up, 1s, and one more: min 38 for 0 at the 1st input
+    x5 38, change 38
+5 quick ArrowUp: min 38 for 0 at the 1st input
+    x5 38, change 39 + change 38
+5 notches up, 120ms apart: min 0
+    x5 27, change 27
+5 notches up, 1s, and one more: min 0
+    x5 24, change 27 + change 24
+5 quick ArrowUp: min 0
+    x5 35, change 39 + change 38 + change 37 + change 36 + change 35
+5 notches up, 120ms apart: min 0 for 37 at the 1st input
+    x5 37, change 37
+5 notches up, 1s, and one more: min 0 for 37 at the 1st input
+    x5 34, change 37 + change 34
+5 quick ArrowUp: min 0 for 37 at the 1st input
+    x5 35, change 39 + change 38 + change 37 + change 36 + change 35
+5 notches up, 120ms apart: no loop, from 3
+    x5 0, change 0
+5 notches up, 1s, and one more: no loop, from 3
+    x5 0, change 0
+5 quick ArrowUp: no loop, from 3
+    x5 0, change 2 + change 1 + change 0
+5 notches up, 120ms apart: loop removed at the 1st input, from 3
+    x5 0, change 0
+5 notches up, 1s, and one more: loop removed at the 1st input, from 3
+    x5 0, change 0
+5 quick ArrowUp: loop removed at the 1st input, from 3
+    x5 0, change 2 + change 1 + change 0
+5 notches up, 120ms apart: loop, from 3
+    x5 991, change 991
+5 notches up, 1s, and one more: loop, from 3
+    x5 988, change 991 + change 988
+5 quick ArrowUp: loop, from 3
+    x5 999, change 2 + change 1 + change 0 + change 1000 + change 999
+5 notches up, 120ms apart: loop set at the 1st input, from 3
+    x5 0, change 0
+5 notches up, 1s, and one more: loop set at the 1st input, from 3
+    x5 998, change 0 + change 998
+5 quick ArrowUp: loop set at the 1st input, from 3
+    x5 999, change 2 + change 1 + change 0 + change 1000 + change 999
+# firefox 159.0, a real wheel, head, pair
+5 notches, 120ms apart, no act
+    x5 53, change 53
+5 notches, 120ms apart, min one more every 60ms
+    x5 53, change 53

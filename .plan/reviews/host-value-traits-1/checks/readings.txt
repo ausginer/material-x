@@ -1,0 +1,37 @@
+repo:RD-297, feature proof: the reviewer's readings. Slot e, head b3bfaf969, base 55b8f56d5, 2027-01-01.
+
+1. The two names, outside every .plan/ (git grep -n -w -E 'useCheckable|useValuable')
+base: packages/core/src/traits/checkable.ts:27, packages/core/src/traits/valuable.ts:24 (the declarations)
+head: none
+
+2. Core's build (just clean-build, just build), at the head, with the base's src, and at the head again
+head against head again: equal
+files listed by files.json: 102 and 102 (34 modules, each .js, .d.ts and .js.map)
+base against head, files that differ: the .js, .d.ts and .js.map of traits/checkable and traits/valuable
+the changed lines are the same as those in .plan/host-value-traits-1/checks/build.txt
+
+exports at the head:
+checkable.d.ts: Checkable, CheckableProps
+checkable.js:   $checkable, Checkable, __mxflat_Checkable_observedAttributes_cad06aa5, __mxflat_converters_Checkable__6a106753
+valuable.d.ts:  Valuable, ValuableProps
+valuable.js:    $valuable, Valuable, __mxflat_Valuable_observedAttributes_624f2c17, __mxflat_converters_Valuable__58ca06bd
+
+3. Core's API reference (typedoc --options typedoc.json, into a scratch directory)
+0 errors, 10 warnings. Files that name useCheckable or useValuable: 0
+
+4. Affected tests, one engine at a time (MX_TEST_ENGINES=<engine> aube exec just test <files>)
+core: tests/controllers/useRovingTabindex.browser.test.ts, tests/traits/overrides.declaration.test.ts
+material-x: tests/traits-baseline.browser.test.ts, tests/core/elements/CheckableCore.browser.test.ts, tests/core/elements/CheckableCore-a11y.browser.test.ts
+            core                      material-x
+chromium    226 passed                151 passed
+firefox     226 passed                132 passed, 19 skipped
+webkit      226 passed                132 passed, 19 skipped
+CheckableCore-a11y.browser.test.ts has two groups under describe.runIf(isChromium), lines 74 and 141.
+
+5. Static checks at the head
+core's just typecheck, just jsdoc-examples, oxfmt --check on the five changed source and Markdown files, git diff --check: pass
+just jsdoc-growth: "No JSDoc of an exported declaration or its member changed."
+
+6. Other branches
+git merge-tree with origin/core/jsdoc-1 (#1362) and with origin/main: no conflict
+no branch of an open pull request uses either function outside its declaration

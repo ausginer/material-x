@@ -1,0 +1,560 @@
+At be4333b19, with ../probes/recheck.ts, on 2027-01-01. Other sessions worked at the same time until about 05:30, with a load of 20 to 115. Lines over 700 characters are cut.
+
+== one notch whose page does nothing, head (beside the next one)
+# chromium 158.0.8127.18, a real wheel, head, single
+one notch, no act
+    x240 43, change 43
+
+== the same on main
+# chromium 158.0.8127.18, a real wheel, main, single
+42, change 42: 4ms wheel 35.00 | 510ms scroll 37.31 | 524ms scrollend 37.31 | 712ms field smooth to 37.00 from 37.31 | 774ms scroll 37.17 | 791ms scroll 37.04 | 807ms scroll 37.00 | 841ms scrollend 37.00
+42, change 42: 9ms wheel 35.00 | 513ms scroll 37.31 | 523ms scrollend 37.31 | 717ms field smooth to 37.00 from 37.31 | 796ms scroll 37.17 | 811ms scroll 37.04 | 830ms scroll 37.00 | 843ms scrollend 37.00
+one notch, no act
+    x238 43, change 43
+    x2 42, change 42
+
+== 3 quick notches, head
+# chromium 158.0.8127.18, a real wheel, head, quick
+no act, 45, change 45: 6ms wheel 120 40.00 | 49ms wheel 120 40.00 | 60ms scroll 40.04 | 79ms wheel 120 40.15 | 79ms scroll 40.15 | 98ms scroll 40.42 | 120ms scroll 40.87 | 134ms scroll 41.46 | 157ms scroll 42.15 | 169ms scroll 42.88 | 188ms scroll 43.56 | 227ms scroll 44.08 | 238ms scroll 44.60 | 252ms scroll 44.62 | 458ms field smooth to 45.00 from 44.62 | 517ms scroll 44.73 | 535ms scroll 44.92 | 550ms scroll 44.98 | 567ms scroll 45.00 | 582ms scrollend 45.00
+no act, 45, change 45: 4ms wheel 120 40.00 | 44ms wheel 120 40.04 | 44ms scroll 40.04 | 63ms wheel 120 40.17 | 63ms scroll 40.17 | 83ms scroll 40.44 | 98ms scroll 40.88 | 123ms scroll 41.48 | 140ms scroll 42.19 | 151ms scroll 42.92 | 168ms scroll 43.60 | 187ms scroll 44.12 | 200ms scroll 44.44 | 220ms scroll 44.60 | 240ms scroll 44.62 | 442ms field smooth to 45.00 from 44.62 | 501ms scroll 44.73 | 516ms scroll 44.92 | 538ms scroll 44.98 | 560ms scroll 45.00 | 563ms scrollend 45.00
+no act, 43, change 43: 19ms wheel 120 40.00 | 76ms wheel 240 40.04 | 76ms scroll 40.04 | 94ms scroll 40.15 | 109ms scroll 40.35 | 129ms scroll 40.62 | 145ms scroll 40.92 | 161ms scroll 41.29 | 178ms scroll 41.62 | 198ms scroll 41.90 | 211ms scroll 42.12 | 246ms scroll 42.25 | 249ms scroll 42.31 | 452ms field smooth to 43.00 from 42.31 | 510ms scroll 42.38 | 527ms scroll 42.75 | 547ms scroll 42.90 | 559ms scroll 42.96 | 574ms scroll 43.00 | 575ms scrollend 43.00 | 609ms scrollend 43.00
+3 quick notches, no act
+    x117 47, change 47
+    x2 45, change 45
+    x1 43, change 43
+another min, 45, change 45: 19ms wheel 120 40.00 | 52ms wheel 120 40.04 | 52ms scroll 40.04 | 78ms wheel 120 40.15 | 78ms scroll 40.15 | 104ms scroll 40.44 | 122ms scroll 40.88 | 148ms scroll 42.19 | 168ms scroll 42.94 | 173ms scroll 43.60 | 194ms scroll 44.12 | 207ms scroll 44.44 | 225ms scroll 44.60 | 243ms scroll 44.62 | 444ms field smooth to 45.00 from 44.62 | 507ms scroll 44.73 | 527ms scroll 44.92 | 544ms scroll 44.98 | 560ms scroll 45.00 | 574ms scrollend 45.00 | 776ms field instant to 38.00 from 45.00 | 777ms scroll 38.00 | 777ms scrollend 38.00
+another min, 45, change 45: 26ms wheel 120 40.00 | 40ms wheel 120 40.04 | 40ms scroll 40.04 | 52ms scroll 40.13 | 64ms wheel 120 40.33 | 64ms scroll 40.33 | 91ms scroll 40.63 | 113ms scroll 41.08 | 132ms scroll 41.65 | 218ms scroll 44.10 | 278ms scroll 44.62 | 498ms field smooth to 45.00 from 44.62 | 560ms scroll 44.92 | 573ms scroll 44.98 | 573ms scrollend 44.98 | 582ms scroll 45.00 | 598ms scrollend 45.00
+another min, 45, change 45: 32ms wheel 120 40.00 | 43ms wheel 120 40.04 | 43ms scroll 40.04 | 62ms wheel 120 40.15 | 62ms scroll 40.15 | 81ms scroll 40.40 | 99ms scroll 40.81 | 117ms scroll 41.37 | 138ms scroll 42.06 | 168ms scroll 43.44 | 203ms scroll 44.00 | 230ms scroll 44.58 | 253ms scroll 44.62 | 474ms field smooth to 45.00 from 44.62 | 528ms scroll 44.73 | 546ms scroll 44.92 | 562ms scroll 44.98 | 575ms scroll 45.00 | 576ms scrollend 45.00 | 589ms scrollend 45.00 | 1019ms field instant to 38.00 from 45.00 | 1020ms scroll 38.00 | 1020ms scrollend 38.00
+another min, 45, change 45: 4ms wheel 120 40.00 | 47ms wheel 120 40.04 | 47ms scroll 40.04 | 66ms wheel 120 40.17 | 67ms scroll 40.17 | 85ms scroll 40.46 | 101ms scroll 40.92 | 120ms scroll 41.54 | 154ms scroll 42.27 | 167ms scroll 43.00 | 188ms scroll 44.15 | 234ms scroll 44.46 | 254ms scroll 44.62 | 477ms field smooth to 45.00 from 44.62 | 536ms scroll 44.73 | 552ms scroll 44.92 | 563ms scroll 44.98 | 563ms scrollend 44.98 | 580ms scroll 45.00 | 598ms scrollend 45.00 | 802ms field instant to 38.00 from 45.00 | 806ms scroll 38.00 | 806ms scrollend 38.00
+another min, 45, change 45: 8ms wheel 120 40.00 | 48ms wheel 120 40.04 | 48ms scroll 40.04 | 66ms wheel 120 40.15 | 66ms scroll 40.15 | 88ms scroll 40.40 | 109ms scroll 40.81 | 129ms scroll 41.37 | 142ms scroll 42.06 | 164ms scroll 42.79 | 195ms scroll 44.00 | 229ms scroll 44.58 | 248ms scroll 44.62 | 451ms field smooth to 45.00 from 44.62 | 513ms scroll 44.73 | 522ms scroll 44.92 | 541ms scroll 44.98 | 556ms scroll 45.00 | 575ms scrollend 45.00 | 811ms field instant to 38.00 from 45.00 | 826ms scroll 38.00 | 826ms scrollend 38.00
+another min, 45, change 45: 10ms wheel 120 40.00 | 44ms wheel 120 40.04 | 44ms scroll 40.04 | 69ms scroll 40.13 | 84ms wheel 120 40.35 | 84ms scroll 40.35 | 103ms scroll 40.69 | 136ms scroll 41.17 | 161ms scroll 42.48 | 199ms scroll 43.77 | 221ms scroll 44.50 | 259ms scroll 44.62 | 459ms field smooth to 45.00 from 44.62 | 516ms scroll 44.73 | 535ms scroll 44.92 | 550ms scroll 44.98 | 567ms scroll 45.00 | 579ms scrollend 45.00
+3 quick notches, another min
+    x114 47, change 47
+    x6 45, change 45
+loop, set and removed, 45, change 45: 13ms wheel 120 40.00 | 42ms wheel 120 40.00 | 51ms scroll 40.04 | 67ms wheel 120 40.15 | 67ms scroll 40.15 | 91ms scroll 40.40 | 105ms scroll 40.81 | 214ms scroll 43.44 | 263ms scroll 44.62 | 504ms field smooth to 45.00 from 44.62 | 558ms scroll 44.73 | 567ms scroll 44.92 | 568ms scrollend 44.92 | 587ms scroll 44.98 | 600ms scroll 45.00 | 625ms scrollend 45.00 | 830ms field instant to 10000.00 from 45.00 | 831ms scroll 10000.00 | 831ms scrollend 10000.00
+loop, set and removed, 45, change 45: 21ms wheel 120 40.00 | 57ms wheel 120 40.04 | 57ms scroll 40.04 | 91ms scroll 40.13 | 109ms wheel 120 40.33 | 109ms scroll 40.33 | 125ms scroll 40.75 | 179ms scroll 42.67 | 249ms scroll 44.56 | 287ms scroll 44.62 | 502ms field smooth to 45.00 from 44.62 | 566ms scroll 44.73 | 581ms scroll 44.92 | 596ms scroll 44.98 | 596ms scrollend 44.98 | 611ms scroll 45.00 | 627ms scrollend 45.00 | 853ms field instant to 10000.00 from 45.00 | 863ms scroll 10000.00 | 863ms scrollend 10000.00
+loop, set and removed, 45, change 45: 30ms wheel 120 40.00 | 65ms wheel 120 40.00 | 72ms wheel 120 40.04 | 72ms scroll 40.04 | 106ms scroll 40.15 | 117ms scroll 40.77 | 252ms scroll 44.56 | 360ms scroll 44.62 | 563ms field smooth to 45.00 from 44.62 | 589ms scrollend 44.62 | 626ms scroll 44.73 | 637ms scroll 44.92 | 669ms scroll 44.98 | 672ms scroll 45.00 | 687ms scrollend 45.00
+3 quick notches, loop, set and removed
+    x117 47, change 47
+    x3 45, change 45
+
+== the same on main, no act
+# chromium 158.0.8127.18, a real wheel, main, quick
+no act, 45, change 45: 6ms wheel 120 40.00 | 47ms wheel 120 40.04 | 48ms scroll 40.04 | 76ms scroll 40.15 | 93ms wheel 120 40.37 | 93ms scroll 40.37 | 107ms scroll 40.69 | 128ms scroll 41.17 | 160ms scroll 41.77 | 184ms scroll 43.12 | 209ms scroll 44.17 | 255ms scroll 44.46 | 261ms scroll 44.62 | 508ms field smooth to 45.00 from 44.62 | 554ms scroll 44.73 | 579ms scroll 44.92 | 607ms scroll 44.98 | 607ms scrollend 44.98 | 628ms scroll 45.00 | 632ms scrollend 45.00
+no act, 45, change 45: 29ms wheel 120 40.00 | 51ms wheel 120 40.04 | 51ms scroll 40.04 | 68ms scroll 40.13 | 79ms scroll 40.31 | 91ms wheel 120 40.58 | 92ms scroll 40.58 | 119ms scroll 40.90 | 155ms scroll 41.37 | 159ms scroll 41.88 | 208ms scroll 43.10 | 246ms scroll 44.38 | 269ms scroll 44.62 | 483ms field smooth to 45.00 from 44.62 | 535ms scroll 44.73 | 548ms scroll 44.92 | 568ms scroll 44.98 | 580ms scroll 45.00 | 595ms scrollend 45.00
+no act, 45, change 45: 14ms wheel 120 40.00 | 64ms wheel 120 40.00 | 72ms scroll 40.04 | 106ms wheel 120 40.13 | 106ms scroll 40.13 | 115ms scroll 40.46 | 148ms scroll 40.94 | 191ms scroll 42.31 | 281ms scroll 44.48 | 370ms scroll 44.62 | 572ms field smooth to 45.00 from 44.62 | 615ms scrollend 44.62 | 655ms scroll 44.73 | 674ms scroll 44.92 | 689ms scroll 45.00 | 692ms scrollend 45.00
+no act, 45, change 45: 16ms wheel 120 40.00 | 71ms wheel 120 40.00 | 83ms scroll 40.04 | 121ms wheel 120 40.15 | 122ms scroll 40.15 | 128ms scroll 40.35 | 136ms scroll 40.63 | 185ms scroll 41.52 | 196ms scroll 42.10 | 226ms scroll 42.73 | 272ms scroll 44.25 | 290ms scroll 44.50 | 312ms scroll 44.62 | 516ms field smooth to 45.00 from 44.62 | 592ms scroll 44.92 | 617ms scroll 44.98 | 644ms scroll 45.00 | 644ms scrollend 45.00 | 657ms scrollend 45.00
+no act, 45, change 45: 8ms wheel 120 40.00 | 43ms wheel 120 40.04 | 43ms scroll 40.04 | 66ms scroll 40.13 | 79ms wheel 120 40.35 | 80ms scroll 40.35 | 103ms scroll 40.69 | 132ms scroll 41.17 | 165ms scroll 42.48 | 198ms scroll 43.77 | 247ms scroll 44.21 | 271ms scroll 44.62 | 502ms field smooth to 45.00 from 44.62 | 555ms scroll 44.92 | 570ms scroll 44.98 | 589ms scroll 45.00 | 589ms scrollend 45.00 | 608ms scrollend 45.00
+no act, 45, change 45: 6ms wheel 120 40.00 | 43ms wheel 120 40.04 | 43ms scroll 40.04 | 60ms wheel 120 40.15 | 60ms scroll 40.15 | 84ms scroll 40.42 | 100ms scroll 40.83 | 117ms scroll 41.38 | 140ms scroll 42.06 | 153ms scroll 42.79 | 173ms scroll 43.46 | 189ms scroll 44.00 | 226ms scroll 44.58 | 240ms scroll 44.62 | 445ms field smooth to 45.00 from 44.62 | 503ms scroll 44.73 | 520ms scroll 44.92 | 533ms scroll 44.98 | 550ms scroll 45.00 | 561ms scrollend 45.00
+no act, 43, change 43: 12ms wheel 120 40.00 | 72ms wheel 240 40.00 | 82ms scroll 40.04 | 108ms scroll 40.15 | 119ms scroll 40.35 | 138ms scroll 40.63 | 152ms scroll 40.96 | 182ms scroll 41.31 | 194ms scroll 41.65 | 219ms scroll 41.94 | 221ms scroll 42.13 | 238ms scroll 42.27 | 256ms scroll 42.31 | 464ms field smooth to 43.00 from 42.31 | 524ms scroll 42.38 | 542ms scroll 42.75 | 564ms scroll 42.90 | 576ms scroll 42.96 | 595ms scroll 43.00 | 595ms scrollend 43.00 | 617ms scrollend 43.00
+no act, 45, change 45: 8ms wheel 120 40.00 | 40ms wheel 120 40.04 | 40ms scroll 40.04 | 63ms wheel 120 40.15 | 64ms scroll 40.15 | 77ms scroll 40.38 | 99ms scroll 40.79 | 145ms scroll 41.98 | 194ms scroll 43.38 | 246ms scroll 44.56 | 278ms scroll 44.62 | 486ms field smooth to 45.00 from 44.62 | 549ms scroll 44.73 | 568ms scroll 44.92 | 577ms scroll 44.98 | 578ms scrollend 44.98 | 598ms scroll 45.00 | 606ms scrollend 45.00
+no act, 45, change 45: 16ms wheel 120 40.00 | 63ms wheel 120 40.04 | 63ms scroll 40.04 | 82ms wheel 120 40.17 | 83ms scroll 40.17 | 104ms scroll 40.44 | 111ms scroll 40.87 | 132ms scroll 41.42 | 149ms scroll 42.10 | 181ms scroll 43.48 | 232ms scroll 44.38 | 263ms scroll 44.62 | 482ms field smooth to 45.00 from 44.62 | 542ms scroll 44.73 | 559ms scroll 44.92 | 582ms scroll 44.98 | 591ms scroll 45.00 | 591ms scrollend 45.00 | 604ms scrollend 45.00
+no act, 45, change 45: 3ms wheel 120 40.00 | 50ms wheel 120 40.00 | 62ms scroll 40.04 | 75ms wheel 120 40.17 | 76ms scroll 40.17 | 97ms scroll 40.46 | 114ms scroll 40.90 | 133ms scroll 41.50 | 156ms scroll 42.21 | 177ms scroll 42.92 | 196ms scroll 43.58 | 233ms scroll 44.44 | 239ms scroll 44.60 | 271ms scroll 44.62 | 484ms field smooth to 45.00 from 44.62 | 536ms scroll 44.73 | 548ms scroll 44.92 | 566ms scroll 44.98 | 582ms scroll 45.00 | 582ms scrollend 45.00 | 595ms scrollend 45.00
+no act, 45, change 45: 19ms wheel 120 40.00 | 38ms wheel 120 40.00 | 51ms scroll 40.04 | 68ms wheel 120 40.15 | 68ms scroll 40.15 | 74ms scroll 40.38 | 100ms scroll 40.73 | 126ms scroll 41.19 | 137ms scroll 41.79 | 169ms scroll 43.13 | 192ms scroll 43.73 | 231ms scroll 44.46 | 236ms scroll 44.60 | 258ms scroll 44.62 | 461ms field smooth to 45.00 from 44.62 | 526ms scroll 44.73 | 537ms scroll 44.92 | 546ms scroll 44.98 | 569ms scroll 45.00 | 606ms scrollend 45.00
+no act, 45, change 45: 44ms wheel 120 40.00 | 51ms wheel 120 40.04 | 52ms scroll 40.04 | 67ms scroll 40.13 | 85ms wheel 120 40.33 | 85ms scroll 40.33 | 101ms scroll 40.63 | 122ms scroll 41.10 | 148ms scroll 41.69 | 165ms scroll 42.37 | 188ms scroll 43.65 | 230ms scroll 44.13 | 244ms scroll 44.60 | 282ms scroll 44.62 | 490ms field smooth to 45.00 from 44.62 | 538ms scroll 44.73 | 554ms scroll 44.92 | 569ms scroll 44.98 | 596ms scroll 45.00 | 596ms scrollend 45.00 | 605ms scrollend 45.00
+no act, 45, change 45: 8ms wheel 120 40.00 | 45ms wheel 120 40.04 | 45ms scroll 40.04 | 65ms wheel 120 40.13 | 65ms scroll 40.13 | 78ms scroll 40.33 | 99ms scroll 40.67 | 124ms scroll 41.15 | 144ms scroll 41.77 | 164ms scroll 42.48 | 184ms scroll 43.77 | 237ms scroll 44.21 | 245ms scroll 44.62 | 449ms field smooth to 45.00 from 44.62 | 513ms scroll 44.73 | 545ms scroll 44.92 | 556ms scroll 44.98 | 583ms scroll 45.00 | 583ms scrollend 45.00 | 598ms scrollend 45.00
+no act, 45, change 45: 19ms wheel 120 40.00 | 38ms wheel 120 40.04 | 38ms scroll 40.04 | 58ms scroll 40.13 | 81ms scroll 40.33 | 87ms wheel 120 40.60 | 87ms scroll 40.60 | 108ms scroll 40.94 | 130ms scroll 41.37 | 154ms scroll 41.88 | 179ms scroll 43.06 | 192ms scroll 43.60 | 230ms scroll 44.04 | 247ms scroll 44.54 | 270ms scroll 44.62 | 481ms field smooth to 45.00 from 44.62 | 544ms scroll 44.73 | 561ms scroll 44.92 | 577ms scroll 44.98 | 591ms scroll 45.00 | 591ms scrollend 45.00 | 610ms scrollend 45.00
+3 quick notches, no act
+    x226 47, change 47
+    x13 45, change 45
+    x1 43, change 43
+
+== a notch 20ms after a change at rest, head (beside the next one)
+# chromium 158.0.8127.18, a real wheel, head, after
+min 7 for 5, 42, change 42: min 7 | 53ms field instant to 33.00 from 35.00 | 61ms scroll 33.00 | 61ms scrollend 33.00 | 82ms wheel 120 33.00 | 589ms scroll 35.31 | 603ms scrollend 35.31 | 805ms field smooth to 35.00 from 35.31 | 872ms scroll 35.17 | 888ms scroll 35.04 | 902ms scroll 35.00 | 938ms scrollend 35.00
+min 7 for 5, 42, change 42: min 7 | 62ms field instant to 33.00 from 35.00 | 82ms scroll 33.00 | 82ms scrollend 33.00 | 102ms wheel 120 33.00 | 607ms scroll 35.31 | 635ms scrollend 35.31 | 814ms field smooth to 35.00 from 35.31 | 863ms scroll 35.17 | 881ms scroll 35.04 | 896ms scroll 35.00 | 946ms scrollend 35.00
+min 7 for 5, 42, change 42: min 7 | 63ms field instant to 33.00 from 35.00 | 68ms scroll 33.00 | 68ms scrollend 33.00 | 119ms wheel 120 33.00 | 626ms scroll 35.31 | 689ms scrollend 35.31 | 827ms field smooth to 35.00 from 35.31 | 900ms scroll 35.17 | 952ms scroll 35.04 | 971ms scroll 35.00 | 1009ms scrollend 35.00
+a notch down 20ms after min 5 became 7
+    x147 43, change 43
+    x3 42, change 42
+min 3 for 5, 42, change 42: min 3 | 25ms field instant to 37.00 from 35.00 | 27ms scroll 37.00 | 27ms scrollend 37.00 | 54ms wheel 120 37.00 | 557ms scroll 39.31 | 581ms scrollend 39.31 | 761ms field smooth to 39.00 from 39.31 | 825ms scroll 39.17 | 844ms scroll 39.04 | 863ms scroll 39.00 | 900ms scrollend 39.00
+min 3 for 5, 41, change 41: min 3 | 74ms field instant to 37.00 from 35.00 | 75ms scroll 37.00 | 76ms scrollend 37.00 | 117ms wheel 120 37.00 | 145ms scroll 35.15 | 189ms scroll 35.94 | 226ms scroll 36.29 | 236ms scroll 36.90 | 272ms scroll 37.12 | 294ms scroll 37.31 | 498ms field smooth to 38.00 from 37.31 | 557ms scroll 37.38 | 588ms scroll 37.75 | 629ms scroll 37.96 | 630ms scrollend 37.96 | 649ms scroll 38.00 | 679ms scrollend 38.00
+min 3 for 5, 42, change 42: min 3 | 132ms field instant to 37.00 from 35.00 | 161ms scroll 37.00 | 161ms scrollend 37.00 | 193ms wheel 120 37.00 | 712ms scroll 39.31 | 771ms scrollend 39.31 | 925ms field smooth to 39.00 from 39.31 | 1015ms scroll 39.17 | 1038ms scroll 39.00 | 1068ms scrollend 39.00
+a notch down 20ms after min 5 became 3
+    x147 43, change 43
+    x2 42, change 42
+    x1 41, change 41
+
+== the same on main
+# chromium 158.0.8127.18, a real wheel, main, after
+min 7 for 5, 42, change 42: min 7 | 38ms field instant to 33.00 from 35.00 | 40ms scroll 33.00 | 40ms scrollend 33.00 | 80ms wheel 120 33.00 | 583ms scroll 35.31 | 601ms scrollend 35.31 | 788ms field smooth to 35.00 from 35.31 | 848ms scroll 35.17 | 863ms scroll 35.04 | 884ms scroll 35.00 | 914ms scrollend 35.00
+min 7 for 5, 42, change 42: min 7 | 35ms field instant to 33.00 from 35.00 | 38ms scroll 33.00 | 38ms scrollend 33.00 | 69ms wheel 120 33.00 | 579ms scroll 35.31 | 636ms scrollend 35.31 | 814ms field smooth to 35.00 from 35.31 | 867ms scroll 35.04 | 879ms scroll 35.00 | 912ms scrollend 35.00
+min 7 for 5, 42, change 42: min 7 | 22ms field instant to 33.00 from 35.00 | 26ms scroll 33.00 | 26ms scrollend 33.00 | 51ms wheel 120 33.00 | 564ms scroll 35.31 | 584ms scrollend 35.31 | 775ms field smooth to 35.00 from 35.31 | 854ms scroll 35.17 | 866ms scroll 35.04 | 875ms scroll 35.00 | 927ms scrollend 35.00
+min 7 for 5, 42, change 42: min 7 | 33ms field instant to 33.00 from 35.00 | 38ms scroll 33.00 | 38ms scrollend 33.00 | 72ms wheel 120 33.00 | 582ms scroll 35.31 | 599ms scrollend 35.31 | 787ms field smooth to 35.00 from 35.31 | 854ms scroll 35.17 | 861ms scroll 35.04 | 890ms scroll 35.00 | 913ms scrollend 35.00
+a notch down 20ms after min 5 became 7
+    x146 43, change 43
+    x4 42, change 42
+min 3 for 5, 42, change 42: min 3 | 41ms field instant to 37.00 from 35.00 | 48ms scroll 37.00 | 48ms scrollend 37.00 | 68ms wheel 120 37.00 | 577ms scroll 39.31 | 609ms scrollend 39.31 | 828ms field smooth to 39.00 from 39.31 | 874ms scroll 39.17 | 900ms scroll 39.04 | 921ms scroll 39.00 | 942ms scrollend 39.00
+a notch down 20ms after min 5 became 3
+    x149 43, change 43
+    x1 42, change 42
+
+== past
+# chromium 158.0.8127.18, a real wheel, head, past
+8 notches up, 30ms apart: min 495 from the start
+    x1 495, change 495, back 499 to 498,498 to 497,497 to 496,496 to 495, frames more than 2px away: 0, the farthest 0px, change after 204ms
+    x1 495, change 495, back 499 to 498,498 to 497,497 to 496,496 to 495, frames more than 2px away: 0, the farthest 0px, change after 238ms
+    x1 495, change 495, back 499 to 498,498 to 497,497 to 496,496 to 495, frames more than 2px away: 0, the farthest 0px, change after 221ms
+    x1 495, change 495, back 499 to 497,497 to 496,496 to 495, frames more than 2px away: 0, the farthest 0px, change after 220ms
+    x2 495, change 495, back 499 to 498,498 to 497,497 to 496,496 to 495, frames more than 2px away: 0, the farthest 0px, change after 200ms
+    x1 495, change 495, back 499 to 498,498 to 497,497 to 496,496 to 495, frames more than 2px away: 0, the farthest 2px, change after 213ms
+    x1 495, change 495, back 499 to 498,498 to 497,497 to 496,496 to 495, frames more than 2px away: 0, the farthest 1px, change after 251ms
+    x1 495, change 495, back 499 to 498,498 to 497,497 to 496,496 to 495, frames more than 2px away: 0, the farthest 1px, change after 213ms
+    x1 495, change 495, back 499 to 498,498 to 497,497 to 496,496 to 495, frames more than 2px away: 0, the farthest 0px, change after 203ms
+8 notches up, 30ms apart: min 495 for 0 at the 1st input
+    x1 495, change 495, back 499 to 498,498 to 497,497 to 496,496 to 495, frames more than 2px away: 0, the farthest 0px, change after 280ms
+    x1 495, change 495, back 499 to 498,498 to 497,497 to 496,496 to 495, frames more than 2px away: 0, the farthest 0px, change after 279ms
+    x1 495, change 495, back 499 to 498,498 to 497,497 to 495, frames more than 2px away: 0, the farthest 0px, change after 265ms
+    x1 495, change 495, back 499 to 498,498 to 497,497 to 496,496 to 495, frames more than 2px away: 0, the farthest 0px, change after 275ms
+    x1 495, change 495, back 499 to 498,498 to 497,497 to 496,496 to 495, frames more than 2px away: 0, the farthest 0px, change after 261ms
+    x1 495, change 495, back 499 to 498,498 to 497,497 to 496,496 to 495, frames more than 2px away: 0, the farthest 0px, change after 273ms
+    x1 495, change 495, back 499 to 498,498 to 497,497 to 496,496 to 495, frames more than 2px away: 0, the farthest 0px, change after 262ms
+    x1 495, change 495, back 499 to 498,498 to 497,497 to 496,496 to 495, frames more than 2px away: 0, the farthest 0px, change after 286ms
+    x1 495, change 495, back 499 to 498,498 to 497,497 to 495, frames more than 2px away: 0, the farthest 0px, change after 290ms
+    x1 495, change 495, back 499 to 498,498 to 497,497 to 496,496 to 495, frames more than 2px away: 0, the farthest 0px, change after 283ms
+a fling: min 495 from the start
+    x5 495, change 495, back 499 to 498,498 to 497,497 to 496,496 to 495, frames more than 2px away: 0, the farthest 0px, change after 200ms
+    x1 495, change 495, back 499 to 498,498 to 497,497 to 496,496 to 495, frames more than 2px away: 0, the farthest 0px, change after 199ms
+    x2 495, change 495, back 499 to 498,498 to 497,497 to 496,496 to 495, frames more than 2px away: 0, the farthest 0px, change after 201ms
+    x1 495, change 495, back 499 to 498,498 to 497,497 to 496,496 to 495, frames more than 2px away: 0, the farthest 0px, change after 197ms
+    x1 495, change 495, back 499 to 498,498 to 497,497 to 496,496 to 495, frames more than 2px away: 0, the farthest 0px, change after 202ms
+a fling: min 495 for 0 at the 1st input
+    x2 495, change 495, back 499 to 498,498 to 497,497 to 496,496 to 495, frames more than 2px away: 0, the farthest 0px, change after 204ms
+    x1 495, change 495, back 499 to 498,498 to 497,497 to 496,496 to 495, frames more than 2px away: 0, the farthest 0px, change after 207ms
+    x4 495, change 495, back 499 to 498,498 to 497,497 to 496,496 to 495, frames more than 2px away: 0, the farthest 0px, change after 205ms
+    x1 495, change 495, back 499 to 498,498 to 497,497 to 496,496 to 495, frames more than 2px away: 0, the farthest 0px, change after 202ms
+    x1 495, change 495, back 499 to 498,498 to 497,497 to 496,496 to 495, frames more than 2px away: 0, the farthest 0px, change after 211ms
+    x1 495, change 495, back 499 to 498,498 to 497,497 to 496,496 to 495, frames more than 2px away: 0, the farthest 0px, change after 209ms
+
+== finger (its part past was read again above, after a repair of the probe)
+# chromium 158.0.8127.18, a real wheel, head, finger
+a finger, 6 rows up, 0ms, 3 rows down: min 38 from the start
+    x8 at the far end 38, back 41, then 41, change 41
+a finger, 6 rows up, 0ms, 3 rows down: min 38 for 0 at the 1st input
+    x8 at the far end 38, back 41, then 41, change 41
+a finger, 6 rows up, 0ms, 3 rows down: min 0 for 37 at the 1st input
+    x8 at the far end 37, back 40, then 40, change 40
+a finger, 6 rows up, 400ms, 3 rows down: min 38 from the start
+    x8 at the far end 38, back 41, then 41, change 41
+a finger, 6 rows up, 400ms, 3 rows down: min 38 for 0 at the 1st input
+    x8 at the far end 38, back 41, then 41, change 41
+a finger, 6 rows up, 400ms, 3 rows down: min 0 for 37 at the 1st input
+    x8 at the far end 37, back 40, then 40, change 40
+
+== the parts of the ruling
+# chromium 158.0.8127.18, a real wheel, head, edges
+5 notches up, 120ms apart: min 38
+    x8 38, change 38
+5 notches up, 1s, and one more: min 38
+    x8 38, change 38
+5 quick ArrowUp: min 38
+    x8 38, change 39 + change 38
+5 notches up, 120ms apart: min 38 for 0 at the 1st input
+    x8 38, change 38
+5 notches up, 1s, and one more: min 38 for 0 at the 1st input
+    x8 38, change 38
+5 quick ArrowUp: min 38 for 0 at the 1st input
+    x8 38, change 39 + change 38
+5 notches up, 120ms apart: min 0
+    x8 28, change 28
+5 notches up, 1s, and one more: min 0
+    x8 25, change 28 + change 25
+5 quick ArrowUp: min 0
+    x8 35, change 39 + change 38 + change 37 + change 36 + change 35
+5 notches up, 120ms apart: min 0 for 37 at the 1st input
+    x8 37, change 37
+5 notches up, 1s, and one more: min 0 for 37 at the 1st input
+    x8 34, change 37 + change 34
+5 quick ArrowUp: min 0 for 37 at the 1st input
+    x8 35, change 39 + change 38 + change 37 + change 36 + change 35
+5 notches up, 120ms apart: no loop, from 3
+    x8 0, change 0
+5 notches up, 1s, and one more: no loop, from 3
+    x8 0, change 0
+5 quick ArrowUp: no loop, from 3
+    x8 0, change 2 + change 1 + change 0
+5 notches up, 120ms apart: loop removed at the 1st input, from 3
+    x8 0, change 0
+5 notches up, 1s, and one more: loop removed at the 1st input, from 3
+    x8 0, change 0
+5 quick ArrowUp: loop removed at the 1st input, from 3
+    x8 0, change 2 + change 1 + change 0
+5 notches up, 120ms apart: loop, from 3
+    x8 992, change 992
+5 notches up, 1s, and one more: loop, from 3
+    x8 989, change 992 + change 989
+5 quick ArrowUp: loop, from 3
+    x8 999, change 2 + change 1 + change 0 + change 1000 + change 999
+5 notches up, 120ms apart: loop set at the 1st input, from 3
+    x8 0, change 0
+5 notches up, 1s, and one more: loop set at the 1st input, from 3
+    x1 999, change 0 + change 999
+    x7 998, change 0 + change 998
+5 quick ArrowUp: loop set at the 1st input, from 3
+    x8 999, change 2 + change 1 + change 0 + change 1000 + change 999
+# chromium 158.0.8127.18, a real wheel, head, pair
+5 notches, 120ms apart, no act
+    x8 52, change 52
+5 notches, 120ms apart, min one more every 60ms
+    x8 52, change 52
+# chromium 158.0.8127.18, a real wheel, head, fling
+a fling: no act
+    x6 50, change 50, the glide ended at 50 and 0.85, left at 42 and 0.67
+    x1 50, change 50, the glide ended at 50 and 0.73, left at 42 and 0.56
+    x1 50, change 50, the glide ended at 50 and 0.96, left at 42 and 0.79
+a fling: another max
+    x3 50, change 50, the glide ended at 50 and 0.73, left at 42 and 0.56
+    x5 50, change 50, the glide ended at 50 and 0.85, left at 42 and 0.67
+a fling: another min
+    x6 50, change 50, the glide ended at 50 and 0.85, left at 42 and 0.67
+    x2 50, change 50, the glide ended at 50 and 0.73, left at 42 and 0.56
+a fling: loop, set and removed
+    x8 50, change 50, the glide ended at 50 and 0.85, left at 42 and 0.67
+# chromium 158.0.8127.18, a real wheel, head, each
+1 notch: no act
+    x8 43, change 43
+1 notch: another min
+    x8 43, change 43
+1 notch: loop, set and removed
+    x8 43, change 43
+3 quick notches: no act
+    x8 47, change 47
+3 quick notches: another min
+    x7 47, change 47
+    x1 45, change 45
+3 quick notches: loop, set and removed
+    x8 47, change 47
+5 notches, 120ms apart: no act
+    x8 52, change 52
+5 notches, 120ms apart: another min
+    x8 52, change 52
+5 notches, 120ms apart: loop, set and removed
+    x8 52, change 52
+a fling: no act
+    x8 50, change 50
+a fling: another min
+    x8 50, change 50
+a fling: loop, set and removed
+    x8 50, change 50
+# chromium 158.0.8127.18, a real wheel, head, far
+5 notches, 120ms apart, min -1000 and 0 in turn, in each input
+    x8 52, change 52
+5 notches, 120ms apart, min -1000, at the 2nd input
+    x8 52, change 52
+5 notches, 120ms apart, min 100 less in each input
+    x8 52, change 52
+# chromium 158.0.8127.18, a real wheel, head, loop
+5 notches, 120ms apart, loop set and removed in each input
+    x8 52, change 52
+5 notches, 120ms apart, loop set at the 2nd input
+    x8 52, change 52
+5 notches, 120ms apart, loop removed at the 2nd input
+    x8 52, change 52
+# chromium 158.0.8127.18, a real wheel, head, start
+a fling towards the start: the list begins at 0
+    x8 30, change 30
+a fling towards the start: the list begins at 20, and at 0 from 37 on
+    x8 30, change 30
+a fling towards the start: the list begins at 20, and at 0 from 35 on
+    x8 30, change 30
+a fling towards the start: the list begins at 20, and at 0 from 33 on
+    x8 30, change 30
+a fling towards the start: the list begins at 20, and at 0 from 32 on
+    x8 30, change 30
+# chromium 158.0.8127.18, a real wheel, head, after-rest
+a notch down 20ms after min 5 became 5
+    x4 43, change 43
+a notch down 60ms after min 5 became 5
+    x4 43, change 43
+a notch down 120ms after min 5 became 5
+    x4 43, change 43
+a notch down 20ms after min 5 became 4
+    x4 43, change 43
+a notch down 60ms after min 5 became 4
+    x3 43, change 43
+    x1 42, change 42
+a notch down 120ms after min 5 became 4
+    x4 43, change 43
+a notch down 20ms after min 5 became 3
+    x4 43, change 43
+a notch down 60ms after min 5 became 3
+    x4 43, change 43
+a notch down 120ms after min 5 became 3
+    x4 43, change 43
+a notch down 20ms after min 5 became 6
+    x4 43, change 43
+a notch down 60ms after min 5 became 6
+    x4 43, change 43
+a notch down 120ms after min 5 became 6
+    x4 43, change 43
+a notch down 20ms after min 5 became 7
+    x3 43, change 43
+    x1 41, change 41, back 42 to 41
+a notch down 60ms after min 5 became 7
+    x4 43, change 43
+a notch down 120ms after min 5 became 7
+    x4 43, change 43
+a notch up 20ms after min 5 became 5
+    x4 37, change 37, back 39 to 38,38 to 37
+a notch up 60ms after min 5 became 5
+    x4 37, change 37, back 39 to 38,38 to 37
+a notch up 120ms after min 5 became 5
+    x4 37, change 37, back 39 to 38,38 to 37
+a notch up 20ms after min 5 became 4
+    x4 37, change 37, back 39 to 38,38 to 37
+a notch up 60ms after min 5 became 4
+    x4 37, change 37, back 39 to 38,38 to 37
+a notch up 120ms after min 5 became 4
+    x4 37, change 37, back 39 to 38,38 to 37
+a notch up 20ms after min 5 became 3
+    x3 37, change 37, back 39 to 38,38 to 37
+    x1 38, change 38
+a notch up 60ms after min 5 became 3
+    x3 37, change 37, back 39 to 38,38 to 37
+    x1 38, change 38
+a notch up 120ms after min 5 became 3
+    x4 37, change 37, back 39 to 38,38 to 37
+a notch up 20ms after min 5 became 6
+    x4 37, change 37, back 39 to 38,38 to 37
+a notch up 60ms after min 5 became 6
+    x4 37, change 37, back 39 to 38,38 to 37
+a notch up 120ms after min 5 became 6
+    x4 37, change 37, back 39 to 38,38 to 37
+a notch up 20ms after min 5 became 7
+    x4 37, change 37, back 39 to 38,38 to 37
+a notch up 60ms after min 5 became 7
+    x4 37, change 37, back 39 to 38,38 to 37
+a notch up 120ms after min 5 became 7
+    x4 37, change 37, back 39 to 38,38 to 37
+
+== the parts of the ruling, and more
+# chromium 158.0.8127.18, a real wheel, head, more
+6 notches, 500ms apart, no act
+    x1 58, change 46 + change 52 + change 55 + change 58
+    x1 58, change 46 + change 55 + change 58
+    x1 58, change 43 + change 49 + change 52 + change 58
+    x1 58, change 43 + change 46 + change 58
+    x1 58, change 52 + change 55 + change 58
+    x1 58, change 46 + change 49 + change 52 + change 55 + change 58
+    x1 58, change 46 + change 58
+    x1 57, change 54 + change 57
+6 notches, 500ms apart, min -1000 and 0 in turn in each input
+    x4 58, change 58
+    x2 58, change 49 + change 58
+    x1 58, change 55 + change 58
+    x1 58, change 46 + change 49 + change 58
+6 notches, 250ms apart, no act
+    x1 55, change 55
+    x1 56, change 56, back 46 to 45
+    x1 57, change 57, back 51 to 50,52 to 51,54 to 52
+    x1 56, change 56, back 43 to 42,46 to 45,47 to 46
+    x1 58, change 58, back 56 to 55
+    x1 58, change 58
+    x1 57, change 57, back 47 to 46
+    x1 57, change 57, back 46 to 45,49 to 48,50 to 49,54 to 53,55 to 54
+6 notches, 250ms apart, min -1000 and 0 in turn in each input
+    x1 56, change 56, back 46 to 45,47 to 46
+    x2 56, change 56
+    x1 56, change 56, back 43 to 42,44 to 43,48 to 47
+    x1 56, change 56, back 49 to 48,50 to 49
+    x1 55, change 55, back 43 to 42
+    x1 57, change 57, back 44 to 43,54 to 53,55 to 54
+    x1 56, change 56, back 46 to 45,47 to 46,49 to 48,50 to 49
+5 notches, 120ms apart, step 0.5 at the 1st input
+    x7 46.5, change 46.5
+    x1 45.5, change 45.5
+5 notches, 120ms apart, step 0.5 from the start
+    x8 46 DRAWN 46.0 off 0.0, change 46
+5 notches, 120ms apart, step 0.5 and 1 in turn at each whole number
+    x5 48.5, change 48.5
+    x1 49 DRAWN 49.0 off 0.0, change 49
+    x1 48, change 48
+    x1 49, change 49
+loop removed at the 1st input in 0 to 30000, 5 notches up, 1s, 12 notches up
+    x7 0, change 28 + change 0, back 39 to 38,38 to 37,37 to 36,36 to 35,35 to 34,34 to 33,33 to 32,32 to 31,31 to 30,30 to 29,29 to 28,28 to 27,27 to 26,26 to 25,25 to 24,24 to 23,23 to 22,22 to 21,21 to 20,20 to 19,19 to 18,18 to 17,17 to 16,16 to 15,15 to 14,14 to 13,13 to 12,12 to 11,11 to 10,10 to 9,9 to 8,8 to 7,7 to 6,6 to 5,5 to 4,4 to 3,3 to 2,2 to 1,1 to 0
+    x1 2, change 28 + change 2, back 39 to 38,38 to 37,37 to 36,36 to 35,35 to 34,34 to 33,33 to 32,32 to 31,31 to 30,30 to 29,29 to 28,28 to 27,27 to 26,26 to 25,25 to 24,24 to 23,23 to 22,22 to 21,21 to 20,20 to 19,19 to 18,18 to 17,17 to 16,16 to 15,15 to 14,14 to 13,13 to 12,12 to 11,11 to 10,10 to 9,9 to 8,8 to 7,7 to 6,6 to 5,5 to 4,4 to 3,3 to 2
+0 to 30000, 5 notches up, 1s, 12 notches up
+    x8 0, change 28 + change 0, back 39 to 38,38 to 37,37 to 36,36 to 35,35 to 34,34 to 33,33 to 32,32 to 31,31 to 30,30 to 29,29 to 28,28 to 27,27 to 26,26 to 25,25 to 24,24 to 23,23 to 22,22 to 21,21 to 20,20 to 19,19 to 18,18 to 17,17 to 16,16 to 15,15 to 14,14 to 13,13 to 12,12 to 11,11 to 10,10 to 9,9 to 8,8 to 7,7 to 6,6 to 5,5 to 4,4 to 3,3 to 2,2 to 1,1 to 0
+# chromium 158.0.8127.18, a real wheel, head, at-change
+a notch, min 5 for 5 in its change, and a notch 20ms after that
+    x5 46, change 43 + change 46
+a notch, min 5 for 5 in its change, and a notch 60ms after that
+    x5 46, change 43 + change 46
+a notch, min 5 for 5 in its change, and a notch 120ms after that
+    x5 46, change 43 + change 46
+a notch, min 4 for 5 in its change, and a notch 20ms after that
+    x5 46, change 43 + change 46
+a notch, min 4 for 5 in its change, and a notch 60ms after that
+    x5 46, change 43 + change 46
+a notch, min 4 for 5 in its change, and a notch 120ms after that
+    x5 46, change 43 + change 46
+a notch, min 3 for 5 in its change, and a notch 20ms after that
+    x5 46, change 43 + change 46
+a notch, min 3 for 5 in its change, and a notch 60ms after that
+    x5 46, change 43 + change 46
+a notch, min 3 for 5 in its change, and a notch 120ms after that
+    x5 46, change 43 + change 46
+# chromium 158.0.8127.18, a real wheel, head, drag
+a finger drags by 5 rows: no act
+    x5 45, change 45
+a finger drags by 5 rows: another max
+    x5 45, change 45
+a finger drags by 5 rows: another min
+    x5 45, change 45
+a finger drags by 5 rows: loop, set and removed
+    x5 45, change 45
+a finger drags by 5 rows: another max, and the value one farther
+    x5 56, no change
+# chromium 158.0.8127.18, a real wheel, head, rest
+a finger rests, and the page sets max 900
+    x5 in the row 0.40 then 0.40, 43, change 43
+a finger rests, and the page sets min 7
+    x5 in the row 0.40 then 0.40, 43, change 43
+a finger rests, and the page sets loop
+    x5 in the row 0.40 then 0.40, 43, change 43
+
+== stall, load under 10
+# chromium 158.0.8127.18, a real wheel, head, stall
+no act, no pause
+    x4 44, change 44
+no act, a pause after step 3
+    x4 44, change 44
+no act, a pause after step 6
+    x4 45, change 45
+no act, a pause after step 9
+    x4 44, change 42 + change 44
+no act, a pause after step 13
+    x4 44, change 43 + change 44
+no act, a pause after step 14
+    x4 45, change 45
+no act, a pause after step 15
+    x4 44, change 44
+another min, no pause
+    x4 44, change 44
+another min, a pause after step 3
+    x4 44, change 44
+another min, a pause after step 6
+    x4 45, change 45
+another min, a pause after step 9
+    x4 44, change 42 + change 44
+another min, a pause after step 13
+    x4 44, change 43 + change 44
+another min, a pause after step 14
+    x4 45, change 45
+another min, a pause after step 15
+    x4 44, change 44
+another step after a scroll, a pause: none
+    x4 the position at the change is the same, and the field scrolled 0 times
+another step after a scroll, a pause: before
+    x4 the position at the change is the same, and the field scrolled 1 times
+another step after a scroll, a pause: after
+    x4 the position at the change is the same, and the field scrolled 1 times
+
+== after-stall, load under 10
+# chromium 158.0.8127.18, a real wheel, head, after-stall
+3ms scroll 40.25 | 3ms scrollend 40.25 | 3ms field smooth to 40.00 from 40.25 | 13ms scroll 40.50 | 15ms scrollend 40.50 | 30ms scroll 40.75 | 36ms scrollend 40.75 | 36ms field smooth to 41.00 from 40.75 | 46ms scroll 41.00 | 51ms scrollend 41.00 | 64ms scroll 41.25 | 68ms scrollend 41.25 | SCROLLED value 41 at 41.25 | BLOCKED value 41 at 41.25 | BEFORE THE STEP value 41 at 41.25 | AFTER THE STEP value 41 at 41.25 | 294ms field instant to 82.00 from 41.25 | 294ms scroll 82.00 | 294ms scrollend 82.00 | AT THE END value 41 at 82.00
+3ms scroll 40.25 | 4ms scrollend 40.25 | 4ms field smooth to 40.00 from 40.25 | 12ms scroll 40.50 | 13ms scrollend 40.50 | 28ms scroll 40.75 | 32ms scrollend 40.75 | 32ms field smooth to 41.00 from 40.75 | 44ms scroll 41.00 | 45ms scrollend 41.00 | 61ms scroll 41.25 | 63ms scrollend 41.25 | SCROLLED value 41 at 41.25 | BLOCKED value 41 at 41.25 | BEFORE THE STEP value 41 at 41.25 | AFTER THE STEP value 41 at 41.25 | 287ms field instant to 82.00 from 41.25 | 287ms scroll 82.00 | 287ms scrollend 82.00 | AT THE END value 41 at 82.00
+
+== past, with the mutation R7
+# chromium 158.0.8127.18, a real wheel, head, past
+8 notches up, 30ms apart: min 495 from the start
+    x1 495, change 495, back 499 to 498,498 to 495, frames more than 2px away: 0, the farthest 0px, change after 212ms
+    x1 495, change 495, back 499 to 498,498 to 496,496 to 495, frames more than 2px away: 0, the farthest 0px, change after 201ms
+    x1 495, change 495, back 499 to 498,498 to 496,496 to 495, frames more than 2px away: 0, the farthest 1px, change after 247ms
+    x1 495, change 495, back 499 to 498,498 to 497,497 to 496,496 to 495, frames more than 2px away: 0, the farthest 0px, change after 256ms
+    x2 495, change 495, back 499 to 498,498 to 497,497 to 496,496 to 495, frames more than 2px away: 0, the farthest 0px, change after 229ms
+    x1 495, change 495, back 499 to 498,498 to 497,497 to 496,496 to 495, frames more than 2px away: 0, the farthest 0px, change after 211ms
+    x1 495, change 495, back 499 to 498,498 to 497,497 to 496,496 to 495, frames more than 2px away: 0, the farthest 2px, change after 262ms
+    x1 495, change 495, back 499 to 498,498 to 497,497 to 496,496 to 495, frames more than 2px away: 0, the farthest 0px, change after 204ms
+    x1 495, change 495, back 499 to 498,498 to 497,497 to 496,496 to 495, frames more than 2px away: 0, the farthest 0px, change after 230ms
+    x1 495, change 495, back 499 to 498,498 to 497,497 to 496,496 to 495, frames more than 2px away: 0, the farthest 0px, change after 227ms
+    x1 495, change 495, back 499 to 498,498 to 497,497 to 496,496 to 495, frames more than 2px away: 0, the farthest 1px, change after 253ms
+    x1 495, change 495, back 499 to 498,498 to 497,497 to 496,496 to 495, frames more than 2px away: 0, the farthest 0px, change after 250ms
+    x1 495, change 495, back 499 to 498,498 to 497,497 to 496,496 to 495, frames more than 2px away: 0, the farthest 0px, change after 248ms
+    x1 495, change 495, back 499 to 498,498 to 497,497 to 496,496 to 495, frames more than 2px away: 0, the farthest 2px, change after 307ms
+8 notches up, 30ms apart: min 495 for 0 at the 1st input
+    x1 495, change 495, back 499 to 498,498 to 495, frames more than 2px away: 0, the farthest 0px, change after 213ms
+    x1 495, change 495, back 499 to 498,498 to 497,497 to 495, frames more than 2px away: 2, the farthest 4px, change after 322ms
+    x4 495, no change, back 499 to 498,498 to 497,497 to 496,496 to 495, frames more than 2px away: 0, the farthest 0px, change after undefinedms
+    x1 495, change 495, back 499 to 498,498 to 496,496 to 495, frames more than 2px away: 0, the farthest 0px, change after 238ms
+    x1 495, no change, back 499 to 497,497 to 496,496 to 495, frames more than 2px away: 0, the farthest 0px, change after undefinedms
+    x1 495, change 495, back 499 to 498,498 to 497,497 to 496,496 to 495, frames more than 2px away: 0, the farthest 0px, change after 279ms
+    x1 495, change 495, back 499 to 498,498 to 496,496 to 495, frames more than 2px away: 0, the farthest 0px, change after 293ms
+    x1 495, change 495, back 499 to 498,498 to 497,497 to 496,496 to 495, frames more than 2px away: 0, the farthest 0px, change after 290ms
+    x1 495, change 495, back 499 to 498,498 to 497,497 to 495, frames more than 2px away: 0, the farthest 0px, change after 213ms
+    x1 495, change 495, back 499 to 498,498 to 497,497 to 496,496 to 495, frames more than 2px away: 1, the farthest 8px, change after 373ms
+    x1 495, change 495, back 498 to 495, frames more than 2px away: 0, the farthest 0px, change after 293ms
+    x1 495, no change, back 499 to 497,497 to 495, frames more than 2px away: 0, the farthest 0px, change after undefinedms
+a fling: min 495 from the start
+    x1 495, change 495, back 499 to 498,498 to 497,497 to 496,496 to 495, frames more than 2px away: 0, the farthest 0px, change after 205ms
+    x1 495, change 495, back 499 to 498,498 to 497,497 to 496,496 to 495, frames more than 2px away: 0, the farthest 0px, change after 203ms
+    x3 495, change 495, back 499 to 498,498 to 497,497 to 496,496 to 495, frames more than 2px away: 0, the farthest 0px, change after 202ms
+    x1 495, change 495, back 499 to 498,498 to 497,497 to 496,496 to 495, frames more than 2px away: 0, the farthest 0px, change after 217ms
+    x1 495, change 495, back 499 to 498,498 to 497,497 to 496,496 to 495, frames more than 2px away: 0, the farthest 0px, change after 207ms
+    x1 495, change 495, back 499 to 498,498 to 497,497 to 496,496 to 495, frames more than 2px away: 0, the farthest 0px, change after 221ms
+    x1 495, change 495, back 499 to 498,498 to 497,497 to 495, frames more than 2px away: 0, the farthest 0px, change after 201ms
+    x1 495, change 495, back 499 to 498,498 to 497,497 to 495, frames more than 2px away: 0, the farthest 0px, change after 203ms
+    x2 495, change 495, back 499 to 498,498 to 497,497 to 496,496 to 495, frames more than 2px away: 0, the farthest 0px, change after 204ms
+    x1 495, change 495, back 499 to 498,498 to 497,497 to 496,496 to 495, frames more than 2px away: 0, the farthest 0px, change after 234ms
+    x1 495, change 495, back 499 to 498,498 to 497,497 to 496,496 to 495, frames more than 2px away: 0, the farthest 1px, change after 230ms
+    x1 495, change 495, back 499 to 498,498 to 497,497 to 496,496 to 495, frames more than 2px away: 0, the farthest 0px, change after 194ms
+a fling: min 495 for 0 at the 1st input
+    x1 495, change 495, back 499 to 498,498 to 497,497 to 496,496 to 495, frames more than 2px away: 3, the farthest 24px, change after 578ms
+    x1 495, change 495, back 499 to 498,498 to 497,497 to 496,496 to 495, frames more than 2px away: 0, the farthest 0px, change after 218ms
+    x1 495, change 495, back 499 to 498,498 to 497,497 to 496,496 to 495, frames more than 2px away: 0, the farthest 0px, change after 221ms
+    x3 495, change 495, back 499 to 498,498 to 497,497 to 496,496 to 495, frames more than 2px away: 0, the farthest 0px, change after 208ms
+    x3 495, change 495, back 499 to 498,498 to 497,497 to 496,496 to 495, frames more than 2px away: 0, the farthest 0px, change after 202ms
+    x3 495, change 495, back 499 to 498,498 to 497,497 to 496,496 to 495, frames more than 2px away: 0, the farthest 0px, change after 206ms
+    x1 495, change 495, back 499 to 498,498 to 497,497 to 496,496 to 495, frames more than 2px away: 0, the farthest 0px, change after 205ms
+    x1 495, change 495, back 499 to 498,498 to 497,497 to 496,496 to 495, frames more than 2px away: 0, the farthest 0px, change after 210ms
+    x1 495, change 495, back 499 to 498,498 to 497,497 to 496,496 to 495, frames more than 2px away: 0, the farthest 0px, change after 209ms
+
+== written and press in the three engines, with the mutations R6 and R9
+## chromium, as it is
+# chromium 158.0.8127.18, head, written
+ArrowDown, and 60 written in its input
+    x5 60, no change, at most 0px away
+## chromium, travel always goes on
+# chromium 158.0.8127.18, head, written
+ArrowDown, and 60 written in its input
+    x5 60, no change, at most 2px away
+## firefox, as it is
+# firefox 159.0, head, written
+ArrowDown, and 60 written in its input
+    x5 60, no change, at most 0px away
+## firefox, travel always goes on
+# firefox 159.0, head, written
+ArrowDown, and 60 written in its input
+    x5 60, no change, at most 0px away
+## webkit, as it is
+# webkit 27.2, head, written
+ArrowDown, and 60 written in its input
+    x5 60, no change, at most 0px away
+## webkit, travel always goes on
+# webkit 27.2, head, written
+ArrowDown, and 60 written in its input
+    x5 60, no change, at most 0px away
+## chromium, as it is
+# chromium 158.0.8127.18, head, press
+a press outside at 0
+    x3 0, no change, 
+a press outside at 1000
+    x3 1000, no change, 
+## firefox, as it is
+# firefox 159.0, head, press
+a press outside at 0
+    x3 0, no change, 
+a press outside at 1000
+    x3 1000, no change, 
+## webkit, as it is
+# webkit 27.2, head, press
+a press outside at 0
+    x3 0, no change, 
+a press outside at 1000
+    x3 1000, no change, 
+## chromium, without the end of the list
+# chromium 158.0.8127.18, head, press
+a press outside at 0
+    x3 0, change 0, input 0 change 0
+a press outside at 1000
+    x3 1000, change 1000, input 1000 change 1000

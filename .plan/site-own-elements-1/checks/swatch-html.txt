@@ -1,0 +1,23 @@
+node .plan/site-own-elements-1/probes/html.ts <before> <after>
+before: the sources at 5b85abe75, which are main's at 123f97c75 with this branch's project page. after: the unit, with Swatch.astro. Both builds have the project pages.
+243 pages
+121 pages, Home too: <label class="swatch" style="--seed: #63A002">  ->  <label class="swatch" style="--swatch-color: #63A002">
+121 pages, Home too: <label class="swatch" style="--seed: #2F6BFF">  ->  <label class="swatch" style="--swatch-color: #2F6BFF">
+121 pages, Home too: <label class="swatch" style="--seed: #F0553C">  ->  <label class="swatch" style="--swatch-color: #F0553C">
+121 pages, Home too: <label class="swatch" style="--seed: #8A4DFF">  ->  <label class="swatch" style="--swatch-color: #8A4DFF">
+123 pages, Home too: the hash of <script type="module" src="/_astro/Page.astro_astro_type_script_index_0_lang.#.js">
+1 pages, Home too: the hash of <link rel="stylesheet" href="/_astro/index.#.css">
+1 pages, Home too: the hash of <script type="module" src="/_astro/index.astro_astro_type_script_index_0_lang.#.js">
+1 pages: <label class="swatch" style="--seed: #0095F0">  ->  <label class="swatch" style="--swatch-color: #0095F0">
+1 pages: <label class="swatch" style="--seed: #D24721">  ->  <label class="swatch" style="--swatch-color: #D24721">
+1 pages: <label class="swatch" style="--seed: #00A03E">  ->  <label class="swatch" style="--swatch-color: #00A03E">
+1 pages: <label class="swatch" style="--seed: #AF6300">  ->  <label class="swatch" style="--swatch-color: #AF6300">
+1 pages: <label class="swatch" style="--seed: #E37000">  ->  <label class="swatch" style="--swatch-color: #E37000">
+1 pages: <label class="swatch" style="--seed: #008581">  ->  <label class="swatch" style="--swatch-color: #008581">
+1 pages: <label class="swatch" style="--seed: #AE64FF">  ->  <label class="swatch" style="--swatch-color: #AE64FF">
+1 pages: <label class="swatch" style="--seed: #00809B">  ->  <label class="swatch" style="--swatch-color: #00809B">
+1 pages: <label class="swatch" style="--seed: #D463D5">  ->  <label class="swatch" style="--swatch-color: #D463D5">
+1 pages: <label class="swatch" style="--seed: #787C00">  ->  <label class="swatch" style="--swatch-color: #787C00">
+1 pages: <label class="swatch" style="--seed: #0095BF">  ->  <label class="swatch" style="--swatch-color: #0095BF">
+1 pages: <label class="swatch" style="--seed: #198800">  ->  <label class="swatch" style="--swatch-color: #198800">
+The swatch's rules are in two files of each build: Home's style sheet and the picker's module.

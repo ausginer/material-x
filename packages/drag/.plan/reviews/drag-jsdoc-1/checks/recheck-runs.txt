@@ -1,0 +1,38 @@
+== chromium
+vitest run -c vitest.config.ts --project 'browser*' --project 'shipped*' tests/zz-recheck-jsdoc.browser.test.ts
+Testing types with tsc and vue-tsc is an experimental feature.
+Breaking changes might not follow SemVer, please pin Vitest's version when using it.
+
+ RUN  v5.1.0 /workspaces/worktrees/f/packages/drag
+
+
+ Test Files  1 passed (1)
+      Tests  32 passed (32)
+   Start at  18:39:21
+   Duration  24.26s (tests 66%, worker 27%, setup 6%, import 1%)
+
+== firefox
+vitest run -c vitest.config.ts --project 'browser*' --project 'shipped*' tests/zz-recheck-jsdoc.browser.test.ts
+Testing types with tsc and vue-tsc is an experimental feature.
+Breaking changes might not follow SemVer, please pin Vitest's version when using it.
+
+ RUN  v5.1.0 /workspaces/worktrees/f/packages/drag
+
+
+ Test Files  1 passed (1)
+      Tests  32 passed (32)
+   Start at  18:40:01
+   Duration  28.20s (tests 68%, worker 23%, import 5%, setup 4%)
+
+== webkit
+vitest run -c vitest.config.ts --project 'browser*' --project 'shipped*' tests/zz-recheck-jsdoc.browser.test.ts
+Testing types with tsc and vue-tsc is an experimental feature.
+Breaking changes might not follow SemVer, please pin Vitest's version when using it.
+
+ RUN  v5.1.0 /workspaces/worktrees/f/packages/drag
+
+
+ Test Files  1 passed (1)
+      Tests  32 passed (32)
+   Start at  18:40:40
+   Duration  19.78s (tests 60%, worker 37%, setup 2%, import 1%)
