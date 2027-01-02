@@ -1,0 +1,64 @@
+/** Run: SITE_ENGINE=<engine> node column-back.ts <packages/site>. Its question and its output are in ../checks/column-back.txt. */
+import { createRequire } from 'node:module';
+import { pathToFileURL } from 'node:url';
+const root = process.argv[2]!;
+const pw = createRequire(root + '/package.json')('playwright');
+const { serveSite } = await import(pathToFileURL(root + '/tests/support/serve.ts').href);
+const { openWithImages } = await import(pathToFileURL(root + '/tests/support/open-with-images.ts').href);
+const s = await serveSite(root + '/dist');
+const SPEC = 'material-x/spec/components/buttons/';
+// What a listener before the page's own does to the step that the reader leaves.
+const WAYS = ['as built', 'same address', 'fragment taken'];
+const CASES = [
+  { name: 'opened at #specs, to Accessibility', hash: '#specs', links: ['accessibility'] },
+  { name: 'Specs pressed, to Accessibility', hash: '', links: ['specs', 'accessibility'] },
+  { name: 'Specs pressed, to Specs again', hash: '', links: ['specs', 'specs'] },
+];
+for (const name of [process.env['SITE_ENGINE'] ?? 'chromium']) {
+  const b = await pw[name].launch(name === 'chromium' ? { channel: 'chromium' } : {});
+  console.log(name, b.version());
+  for (const [where, width, height] of [['column', 1280, 900], ['sheet', 390, 844]] as const)
+    for (const { name: title, hash, links } of CASES) for (const way of where === 'column' ? WAYS : ['as built']) for (const after of ['Back again', 'reload', 'return', 'Back on the way']) {
+      if ((where === 'sheet' || way === 'same address') && after !== 'Back again') continue;
+      // Each image is answered with one of its size.
+      const p = await openWithImages(b, s, SPEC.replace('material-x/', '').replace(/\/$/, '') + hash, width, height);
+      const c = p.context();
+      const out: string[] = [];
+      try {
+        const ready = () => p.waitForFunction(() => customElements.get('mx-link-card') && !document.documentElement.hasAttribute('data-fonts'));
+        const at = () => p.evaluate(() => Math.round(scrollY) + location.hash);
+        await ready();
+        await p.evaluate((way: string) => addEventListener('click', (ev) => {
+          if (!(ev.target as Element).closest?.('.tree-sections a')) return;
+          if (way === 'same address') history.replaceState(history.state, '');
+          if (way === 'fragment taken' && location.hash) history.replaceState(history.state, '', location.pathname + location.search);
+        }, { capture: true }), way);
+        await p.waitForTimeout(600);
+        for (const [i, id] of links.entries()) {
+          // The reader reads on with the wheel.
+          await p.mouse.move(700, 400);
+          if (where === 'sheet') await p.mouse.move(150, 400);
+          await p.mouse.wheel(0, 1500);
+          await p.waitForTimeout(700);
+          out.push('read on to ' + await at());
+          if (where === 'sheet') { await p.locator('.tree-button a').click(); await p.waitForTimeout(900); }
+          await p.locator((where === 'sheet' ? '.tree-sheet ' : '.spec-tree ') + '.tree-sections a[href="#' + id + '"]').click();
+          const isLast = i === links.length - 1;
+          await p.waitForTimeout(isLast && after === 'Back on the way' ? 150 : 1200);
+          out.push('press ' + await at());
+        }
+        const before = p.url();
+        await p.goBack({ waitUntil: 'commit' });
+        await p.waitForTimeout(1000);
+        out.push('Back ' + (p.url().includes(SPEC) ? await at() : 'left the page'));
+        if (after === 'Back again' && links.length > 1) { await p.goBack({ waitUntil: 'commit' }); await p.waitForTimeout(800); out.push('Back ' + (p.url().includes(SPEC) ? await at() : 'left the page')); }
+        if (after === 'reload') { await p.reload({ waitUntil: 'load' }); await ready(); await p.waitForTimeout(1000); out.push('reload ' + await at()); }
+        if (after === 'return') { await p.goto(s.url + 'material-x/'); await p.goBack(); await ready(); await p.waitForTimeout(1000); out.push('return ' + await at()); }
+      } catch (e) { out.push('FAILED ' + String(e).slice(0, 160).replaceAll('\n', ' ')); }
+      console.log(' ', where, title.padEnd(35), way.padEnd(15), after.padEnd(16), out.join(' | '));
+      await c.close();
+    }
+  await b.close();
+}
+await s.close();
+process.exit(0);

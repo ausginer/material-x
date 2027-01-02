@@ -8,6 +8,8 @@
 
 **Changed 2027-01-02 by the architect,** on the owner's look at the built pages. He accepted them and asked for a movement at a press on a section's link. `RD-294`'s third amendment has it as property 9. New are witnesses 13 to 19, the part of the approach on [the movement](#the-movement), step 7 of the work list and [what the rows say in Firefox and WebKit](#two-faults-that-the-rows-show).
 
+**Changed again 2027-01-02 by the architect,** on the implementer's question about Back in the column. `RD-294`'s fourth amendment answers it: Back returns to the place there too. New are witness 20, a part of the approach on [Back](#back) and step 8 of the work list.
+
 **It goes to an implementer,** and not into an architect's session. The movement is a mechanism that the project doesn't have, and [one session for a whole unit](../../.agents/docs/agent-workflow.md#one-architect-session-for-a-whole-unit) needs a solution that it has. The architect began with one line of CSS, which would have been such a solution, and the readings refused it.
 
 ## What a reader sees
@@ -49,6 +51,7 @@ In `packages/site/tests/rows/`: `spec-page.node.test.ts` for the spec pages and 
 | 17 | Property 9, the reader's own scroll and the sheet | 100ms after a press: a turn of the wheel, and a key that scrolls, each move the page from where it is, and it doesn't go on to the heading. The sheet opened at that time: the page's place doesn't change while it is open | The movement not stopped by each |
 | 18 | Property 9, what doesn't move | A load at `#specs`, a reload, a return from another page and a link from another page to a section: the frames have no place on the way | `scroll-behavior: smooth` on the root |
 | 19 | Property 9, the rest stays | Witnesses 6, 11 and 12 pass as they are, with the movement on | — |
+| 20 | Property 9, Back after each link that moves the page | On Buttons under `/material-x/spec/`, in the column at 1280×900, after reading on before each press: opened at `#specs`, then _Accessibility_; _Specs_ and then _Accessibility_; _Specs_ twice. Each Back returns to the place of its press. So does a reload after it, a Back during the movement, and a Back with reduced motion. At 390×844 with the sheet's module failing, on a page opened at `#specs`: the same for the round button, and for a section's link of the tree that is open in place | The step's address left alone outside the sheet. _Specs_ twice fails in each engine, and the other two cases at least after the reload |
 
 Witnesses 13 and 16 to 18 read frames, and WebKit draws few of them on a busy machine: one place on the way is enough there. No row reads the movement's time, which a busy machine changes.
 
@@ -77,6 +80,8 @@ Witnesses 13 and 16 to 18 read frames, and WebKit draws few of them on a busy ma
 - **The page's start** needs an element with an id on a component page too, where the HTML has none yet. It is in no section, so the section bar shows the first one for it, as property 4 asks.
 
 One way for both kinds of page would be simpler than two, if the kept place also passes row 11. The implementer may choose that.
+
+**In the column, and wherever else a link moves the page, the same rule holds** ([readings](checks/column-back.txt)). The sheet has the repair for both kinds of page already, and the other callers of the movement don't. The repair belongs to following a link on the page and not to the sheet, so one place for all the callers is enough, and it needs no new mechanism. It reads the place before the link is followed, and in the sheet it still runs after the sheet has closed.
 
 ### The movement
 
@@ -109,6 +114,7 @@ One way for both kinds of page would be simpler than two, if the kept place also
 5. The move to the column at 840px, and the loading at the first opening: property 8, with witness 10.
 6. `RD-294`'s status sentences, once the pull request has its number, and the implementation report.
 7. The movement: property 9, with witnesses 13 to 19, and the two faults below. Then the third amendment's status sentence, the report, #1396's description and a new build for the owner's second look.
+8. Back in the column: property 9 after the fourth amendment, with witness 20. Then that amendment's status sentence, the report, whose question in _To know_ is answered, and the open point in #1396's description. The owner's build changes only after his second look, or when he agrees.
 
 The pull request says `Closes #1358`. The unit has a feature proof, because the focus, the scrolling and the history are the engines' own.
 
@@ -155,7 +161,7 @@ aube exec just preview --host 0.0.0.0 --port 6006
 1. In the list, press a section that is near, and one that is far. Is the movement what he expects, and is half a second right?
 2. On the computer, press the sections in the column.
 3. Press a section and scroll at once with a finger. The page is his, and doesn't go on.
-4. Press Back. The page is at once where he was.
+4. Press Back. The page is at once where he was. A build from before step 8 of the work list doesn't do that in the column, when he presses one section, reads on and presses another.
 
 **What the phone can't show:**
 
