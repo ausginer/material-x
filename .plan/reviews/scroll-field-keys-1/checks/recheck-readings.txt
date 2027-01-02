@@ -1,0 +1,91 @@
+# Readings at 9627711f2, 2027-01-02, one browser at a time, on 12 cores that other sessions used too. "load" is the machine's.
+
+## The field's files without the visual one, not mutated
+## files chromium 249s load 64.84
+{"passed":385}
+## files firefox 393s load 56.32
+{"passed":360,"skipped":23}
+## files webkit 197s load 62.27
+{"passed":343,"skipped":38}
+
+## The three new rows, 20 runs each (rows20), on a page that is blocked for 260ms in every 600ms (rows20busy), and in Firefox with
+## its main process stopped for 300ms, 370ms after the last time (rows20stall). probes/repeat-rows.mjs.txt makes the files.
+## The stopping is stall.sh.txt of .plan/scroll-field-pause-1/probes/ on material-x/scroll-field-pause-1.
+## rows20 chromium 72s load 54.45
+{"skipped":233,"passed":60}
+## rows20 firefox 102s load 42.12
+{"skipped":231,"passed":60}
+## rows20 webkit 69s load 40.59
+{"skipped":249,"passed":40}
+## rows20busy chromium 81s load 44.73
+{"skipped":233,"passed":60}
+## rows20busy firefox 121s load 35.07
+{"skipped":231,"passed":60}
+## rows20busy webkit 76s load 28.14
+{"skipped":249,"passed":40}
+## rows20stall firefox stalls 190
+{"skipped":231,"failed":25,"passed":35}
+  x 14 ZZ should count the steps of a wheel before and after a pause of the page as one movement
+  x 1 ZZ should keep its number when the page pauses before the older scroll turns back
+  x 10 ZZ should keep the number that is reached when the page pauses before the scroll goes on
+
+## The same rows, with Firefox's process stopped again, and the time in ms that the two frames at the start of `pausePage` took,
+## with the run's result, sorted
+{"skipped":231,"passed":54,"failed":6}
+  x 1 ZZ 5 should count the steps of a wheel before and after a pause of the page as one movement
+  x 1 ZZ 13 should count the steps of a wheel before and after a pause of the page as one movement
+  x 1 ZZ 9 should keep its number when the page pauses before the older scroll turns back
+  x 1 ZZ 3 should keep the number that is reached when the page pauses before the scroll goes on
+  x 1 ZZ 10 should keep the number that is reached when the page pauses before the scroll goes on
+  x 1 ZZ 14 should keep the number that is reached when the page pauses before the scroll goes on
+count the steps 1:passed 3:passed 5:passed 5:passed 8:passed 58:passed 67:passed 71:passed 83:passed 85:passed 110:passed 114:passed 127:passed 139:passed 146:passed 151:passed 160:passed 196:passed 242:failed 251:failed
+older scroll turns 3:passed 3:passed 4:passed 4:passed 5:passed 5:passed 6:passed 6:passed 7:passed 8:passed 10:passed 11:passed 11:passed 12:passed 13:passed 15:passed 15:passed 16:passed 20:passed 302:failed
+number that is reached 56:passed 60:passed 64:passed 79:passed 92:passed 117:passed 128:passed 135:passed 142:passed 160:passed 173:passed 176:passed 229:passed 235:passed 242:passed 247:passed 257:passed 270:failed 281:failed 322:failed
+
+## real-keys.ts with its aimed pause (the first number is the runs), #1387's pauses.browser.test.ts on the blocked page with 12 runs,
+## and late-pause.browser.test.ts. "change" is ms from the last scroll event to the `change` without a pause, sorted.
+## The probe of #1387 looks for timers of 200ms, which this source doesn't have, so its "between" says nothing here.
+## real-aimed-arrows firefox 225s load 54.44
+{"passed":1}
+## real-aimed-flingUp_flingPage chromium 97s load 56.80
+{"passed":2}
+## real-aimed-arrows_page webkit 104s load 60.04
+{"passed":2}
+## real-aimed-page_press_glidePage firefox 168s load 60.94
+{"passed":3}
+20-zz-rk-aimed-arrows-webkit.json 20/20 paused in 20
+20-zz-rk-aimed-flingPage-chromium.json 20/20 paused in 18
+20-zz-rk-aimed-flingUp-chromium.json 20/20 paused in 19
+20-zz-rk-aimed-glidePage-firefox.json 20/20 paused in 4
+20-zz-rk-aimed-page-firefox.json 20/20 paused in 20
+20-zz-rk-aimed-page-webkit.json 20/20 paused in 19
+20-zz-rk-aimed-press-firefox.json 20/20 paused in 0
+65-zz-rk-aimed-arrows-firefox.json 65/65 paused in 65
+## pauses chromium 225s load 54.03
+{"passed":3}
+chromium small 12/12 
+chromium notches 12/12 
+chromium zoom 12/12 
+## pauses firefox 179s load 56.16
+{"passed":2}
+firefox small 12/12 
+firefox notches 12/12 
+## pauses webkit 159s load 46.24
+{"passed":2}
+webkit small 12/12 
+webkit notches 10/12 134/1 between []; 134/1 between []
+## late chromium 67s load 49.64
+{"passed":3,"skipped":5}
+READ {"browser":"chromium","name":"from 0","seen":{"input 41 input 42 change 42":12}}
+READ {"browser":"chromium","name":"from 140","seen":{"input 41 input 42 change 42":12}}
+READ {"browser":"chromium","name":"change","seen":[188,192,192,195,199,199,200,200,200,200,201,201,202,203,203,203,204,204,205,205,205,206,207,210]}
+## late firefox 73s load 48.95
+{"passed":3,"skipped":5}
+READ {"browser":"firefox","name":"from 0","seen":{"input 41 input 42 change 42":12}}
+READ {"browser":"firefox","name":"from 140","seen":{"input 41 input 42 change 42":12}}
+READ {"browser":"firefox","name":"change","seen":[180,193,197,197,198,198,199,199,199,199,200,201,201,202,202,204,204,206,207,208,213,215,217,234]}
+## late webkit 67s load 49.72
+{"passed":3,"skipped":5}
+READ {"browser":"webkit","name":"from 0","seen":{"input 41 input 42 change 42":12}}
+READ {"browser":"webkit","name":"from 140","seen":{"input 41 input 42 change 42":12}}
+READ {"browser":"webkit","name":"change","seen":[181,192,192,193,194,194,197,197,198,198,198,198,199,201,201,201,202,203,204,205,207,208,210,210]}
