@@ -1,0 +1,89 @@
+import { afterEach, expect, it } from 'vitest';
+import { commands, page, server, userEvent } from 'vitest/browser';
+import { nextFrame, nextPaint } from '../browser.ts';
+import { enlargeText, restoreText } from '../enlarged-text.fixtures.ts';
+import { part, nativeButton, openPicker, deepActiveElement, open, createPicker, holdKey, finish } from './modal-date-picker.fixtures.ts';
+import { openRange, createRange, headline, pressButton, nativeField, datesOf, dayAt, pressDay, typeRange, stopped, monthsInView, isInView, ends, selectedCount, tabStops } from './modal-date-range-picker.fixtures.ts';
+const out: unknown[] = [];
+const say = (...a: unknown[]) => { out.push('PROBE ' + server.browser + ' ' + JSON.stringify(a)); };
+const viewOf = (p: any) => part(p,'.inputs').hidden ? (part(p,'.years').hidden ? 'calendar' : 'years') : 'input';
+/** Records the view at each change. */
+function record(p: any) { const seen: string[] = [viewOf(p)]; const o = new MutationObserver(() => { const v = viewOf(p); if (v !== seen.at(-1)) seen.push(v); }); o.observe(p.host.shadowRoot!, { subtree: true, attributes: true, attributeFilter: ['hidden'] }); return seen; }
+
+it('held keys', async () => {
+  for (const [name, make] of [['one', openPicker], ['range', openRange]] as const) for (const mode of ['calendar','input']) {
+    const p = await make({ attributes: { mode } }) as any;
+    nativeButton(p, '.switch').focus();
+    const seen = record(p);
+    await holdKey('Enter', 6); await nextFrame(); await nextFrame();
+    say('Enter held on the switch', name, mode, seen, p.events, p.host.open);
+    p.host.remove();
+  }
+  const q = await openPicker({ attributes: { value: '2025-08-17' } });
+  part(q, '.year-button').focus(); const seen = record(q);
+  await holdKey('Enter', 6); await nextFrame(); await nextFrame();
+  say('Enter held on the year button', seen, q.events);
+  q.host.remove();
+  const r = await openRange({ attributes: { start: '2025-08-17', end: '2025-08-23', mode: 'input' } });
+  r.opener.addEventListener('click', () => r.host.showModal());
+  nativeField(r, 'end').focus();
+  await holdKey('Enter', 6); await finish(r);
+  say('Enter held in the last field', r.events, r.host.open);
+  r.host.remove();
+  const s = await openRange({ attributes: { mode: 'input' } });
+  nativeButton(s, '.confirm').focus();
+  await holdKey('Enter', 6); await nextFrame();
+  say('Enter held on the confirm action with no dates', s.events, s.host.open, deepActiveElement() === nativeField(s, 'start'));
+  s.host.remove();
+  const t = await openRange({ attributes: { start: '2025-08-17' } });
+  await holdKey('Enter', 6); await nextFrame();
+  say('Enter held on a day', headline(t), ends(t), nativeButton(t,'.confirm').disabled, t.events);
+  t.host.remove();
+});
+it('order', async () => {
+  for (const layout of ['full-screen','basic']) {
+    const p = await openRange({ attributes: { start: '2025-08-17', end: '2025-08-23', layout } });
+    const names: unknown[] = [];
+    for (let i=0;i<7;i++) { const a = deepActiveElement() as HTMLElement; names.push((a.ariaLabel || a.textContent!.trim() || (a.getRootNode() as ShadowRoot).host?.className || a.tagName)); await userEvent.tab(); }
+    say('tab order', layout, names);
+    p.host.remove();
+  }
+});
+it('layout change keeps the months', async () => {
+  const p = await openRange({ attributes: { start: '2025-08-17', end: '2025-08-23' } });
+  part(p,'.months').scrollTop += 130; await stopped(p);
+  const a = [part(p,'.months').scrollTop, monthsInView(p)[0]];
+  p.host.layout = 'basic'; await stopped(p);
+  say('layout change', a, [part(p,'.months').scrollTop, monthsInView(p)[0], ends(p).length]);
+  p.host.remove();
+});
+it('cost of a key', async () => {
+  const time = (p: any) => { const t: number[] = []; for (let i=0;i<20;i++) { const a = performance.now(); deepActiveElement()!.dispatchEvent(new KeyboardEvent('keydown',{key:'ArrowRight',bubbles:true,composed:true,cancelable:true})); t.push(performance.now()-a); } return t.sort((a,b)=>a-b)[10]; };
+  const p = await openPicker({ attributes: { value: '2025-08-05' } }); say('ms of a key, one date', time(p)); p.host.remove();
+  const r = await openRange({ attributes: { start: '2025-08-05' } }); say('ms of a key, range', time(r)); r.host.remove();
+});
+it('headline', async () => {
+  for (const [w] of [[360],[412]] as const) for (const [lang,start,end] of [['en-US','2025-12-28','2026-01-03'],['en-US','2025-08-17','2025-08-23'],['de','2025-12-28','2026-01-03']] as const) {
+    const p = await openRange({ attributes: { start, end, lang }, window: [w,740] }); const el = part(p,'.headline');
+    say('headline', w, lang, headline(p), { client: el.clientWidth, scroll: el.scrollWidth, cut: el.scrollWidth > el.clientWidth }); p.host.remove();
+  }
+});
+it('small full-screen', async () => {
+  for (const w of [[320,180],[568,320],[280,653]] as const) {
+    const p = await openRange({ attributes: { start: '2025-08-17', end: '2025-08-23' }, window: w });
+    const d = p.dialog, l = part(p,'.months').getBoundingClientRect(); const c = nativeButton(p,'.confirm').getBoundingClientRect(); const lab = part(p,'.label').getBoundingClientRect();
+    say('small', w, { list: [l.top,l.bottom], scrolls: d.scrollHeight > d.clientHeight, wide: d.scrollWidth > d.clientWidth, confirm: [c.left,c.right], day: isInView(p, deepActiveElement()!) });
+    p.host.remove();
+  }
+});
+it.runIf(server.browser === 'chromium')('enlarged', async () => {
+  for (const layout of ['full-screen','basic']) for (const mode of ['calendar','input']) {
+    await page.viewport(412,780); await enlargeText(200);
+    const p = await openRange({ attributes: { start: '2025-08-17', end: '2025-08-23', layout, mode }, window: [412,780] }); await nextPaint();
+    const box = (e: Element) => { const r = e.getBoundingClientRect(); return [r.left,r.top,r.right,r.bottom].map(Math.round); };
+    const text = (e: Element) => { const r = document.createRange(); r.selectNodeContents(e); const b = r.getBoundingClientRect(); return [b.left,b.top,b.right,b.bottom].map(Math.round); };
+    say('enlarged', layout, mode, { dialog: box(p.dialog), close: box(nativeButton(p,'.close')), confirm: box(nativeButton(p,'.confirm')), cancel: box(nativeButton(p,'.cancel')), label: text(p.host.querySelector('[slot=label]')!), head: text(part(p,'.date')), sw: box(nativeButton(p,'.switch')), title: mode==='calendar' ? [...p.host.shadowRoot!.querySelectorAll('.section:not([hidden]) .title')].map(e=>[box(e),text(e)]).slice(0,3) : null, fields: mode==='input' ? ['start','end'].map(n=>box(part(p,'mx-text-field.'+n))) : null, names: mode==='calendar' ? [box(part(p,'.names')), text(part(p,'.names .weekday'))] : null });
+    p.host.remove(); await restoreText();
+  }
+});
+it('dump', () => { throw new Error('\n' + out.join('\n')); });

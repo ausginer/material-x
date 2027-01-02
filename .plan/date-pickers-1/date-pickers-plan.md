@@ -40,6 +40,8 @@
 
 **Amended a nineteenth time 2027-01-01 by the architect,** on the coordinator's task, on the owner's answer to proof-26 of the [fifth feature proof](../reviews/date-pickers-1/feature-proof-5-claude.md) and on the implementer's repair of proof-27 at `1a3b07136`, with `RD-218`'s nineteenth amendment. [_A calendar that stays between two months_](#a-calendar-that-stays-between-two-months) has the rulings, what the implementer owes with the merge of `main`, and what the recheck reads. DP-64 and DP-65 change. No question is open.
 
+**Amended a twentieth time 2027-01-01 by the architect,** on the coordinator's task, with `RD-218`'s twentieth amendment. Unit 1 is on `main` (#1178), so **this file is its record. Units 2 and 3 have [a plan of their own](../date-pickers-2/date-pickers-2-plan.md),** which replaces what this file says of them: their order and what they wait for, their rows DP-6, DP-8, DP-13, DP-18, DP-19, DP-23, DP-24, DP-26 to DP-30, DP-33, DP-34, DP-42 to DP-45 and DP-52 to DP-55, the traps, the prototype's code, the lists, the site's page and the texts for the project's documents. The field no longer draws `md.comp.outlined-text-field` with an outline that opens a gap. Nothing below is changed.
+
 ## What a page and its users see
 
 - **A date field,** `mx-date-picker`. It works in a form as a text field does.

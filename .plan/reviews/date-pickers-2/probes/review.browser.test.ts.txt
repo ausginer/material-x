@@ -1,0 +1,73 @@
+import { afterEach, expect, it } from 'vitest';
+import { commands, page, server, userEvent } from 'vitest/browser';
+import { nextFrame, nextPaint } from '../browser.ts';
+import { enlargeText, restoreText } from '../enlarged-text.fixtures.ts';
+import { part, nativeButton, openPicker, deepActiveElement, open, createPicker, holdKey, finish } from './modal-date-picker.fixtures.ts';
+import { openRange, createRange, headline, pressButton, nativeField, datesOf, dayAt, pressDay, typeRange, stopped, monthsInView, isInView, ends, selectedCount, tabStops } from './modal-date-range-picker.fixtures.ts';
+const out: unknown[] = [];
+const say = (...a: unknown[]) => { out.push('PROBE ' + server.browser + ' ' + JSON.stringify(a)); };
+const viewOf = (p: any) => part(p,'.inputs').hidden ? (part(p,'.years').hidden ? 'calendar' : 'years') : 'input';
+/** Records the view at each change. */
+function record(p: any) { const seen: string[] = [viewOf(p)]; const o = new MutationObserver(() => { const v = viewOf(p); if (v !== seen.at(-1)) seen.push(v); }); o.observe(p.host.shadowRoot!, { subtree: true, attributes: true, attributeFilter: ['hidden'] }); return seen; }
+
+it('held keys', { tags: ['playwright'] }, async () => {
+  for (const [name, make] of [['one', openPicker], ['range', openRange]] as const) for (const mode of ['calendar','input']) {
+    const p = await make({ attributes: { mode } }) as any;
+    nativeButton(p, '.switch').focus();
+    const seen = record(p);
+    await holdKey('Enter', 6); await nextFrame(); await nextFrame();
+    say('Enter held on the switch', name, mode, seen, p.events, p.host.open);
+    p.host.remove();
+  }
+  const q = await openPicker({ attributes: { value: '2025-08-17' } });
+  part(q, '.year-button').focus(); const seen = record(q);
+  await holdKey('Enter', 6); await nextFrame(); await nextFrame();
+  say('Enter held on the year button', seen, q.events);
+  q.host.remove();
+  const r = await openRange({ attributes: { start: '2025-08-17', end: '2025-08-23', mode: 'input' } });
+  r.opener.addEventListener('click', () => r.host.showModal());
+  nativeField(r, 'end').focus();
+  await holdKey('Enter', 6); await finish(r);
+  say('Enter held in the last field', r.events, r.host.open);
+  r.host.remove();
+  const s = await openRange({ attributes: { mode: 'input' } });
+  nativeButton(s, '.confirm').focus();
+  await holdKey('Enter', 6); await nextFrame();
+  say('Enter held on the confirm action with no dates', s.events, s.host.open, deepActiveElement() === nativeField(s, 'start'));
+  s.host.remove();
+  const t = await openRange({ attributes: { start: '2025-08-17' } });
+  await holdKey('Enter', 6); await nextFrame();
+  say('Enter held on a day', headline(t), ends(t), nativeButton(t,'.confirm').disabled, t.events);
+  t.host.remove();
+});
+
+
+for (let batch = 0; batch < 10; batch += 1) it('the row of DP-79, batch ' + batch, async () => {
+  for (let i = 0; i < 2; i += 1) {
+    const p = await openRange({ attributes: { start: '2025-08-17', end: '2025-08-23' }, window: [412, 780] });
+    const s = part(p, '.months'); const start = s.scrollTop; const pos: number[] = [];
+    s.addEventListener('scroll', () => pos.push(Math.round(s.scrollTop - start)));
+    await userEvent.wheel(s, { delta: { y: 14 * 336 + 250 } });
+    await expect.poll(() => Math.round(s.scrollTop - start)).toBe(14 * 336 + 250);
+    await stopped(p);
+    say('wheel', batch * 2 + i, 'scroll events at', pos, 'focus in view', isInView(p, deepActiveElement()!), deepActiveElement()!.ariaLabel);
+    p.host.remove();
+  }
+});
+for (const months of [3, 5, 14, -3, -5, -7]) it('a scroll in steps, ' + months, async () => {
+  const sign = Math.sign(months);
+  const p = await openRange({ attributes: { start: '2025-08-17', end: '2025-08-23' }, window: [412, 780] });
+  const s = part(p, '.months'); let left = Math.abs(months) * 336 + 100;
+  while (left > 0) { const d = Math.min(120, left); s.scrollTop += sign * d; left -= d; await nextFrame(); }
+  await stopped(p);
+  const before = monthsInView(p); const day = deepActiveElement()!.ariaLabel; const seen = isInView(p, deepActiveElement()!);
+  await userEvent.keyboard('{ArrowRight}'); await stopped(p);
+  say('steps of 120px', months, 'view', before, 'focused', day, 'in view', seen, 'after ArrowRight', monthsInView(p));
+  p.host.remove();
+});
+it('tab stops of the scroll containers', async () => {
+  const names = async (p: any) => { const n: unknown[] = []; for (let i = 0; i < 13; i += 1) { const a = deepActiveElement() as HTMLElement; n.push(a.tagName === 'BUTTON' ? 'button ' + ((a.getRootNode() as any).host?.className ?? a.className) : a.className || a.tagName); await userEvent.tab(); } return n; };
+  const p = await openPicker({ attributes: { value: '2025-08-17' } }); say('one date, Tab', await names(p)); p.host.remove();
+  const r = await openRange({ attributes: { start: '2025-08-17', end: '2025-08-23' } }); say('range, Tab', await names(r)); r.host.remove();
+});
+it('dump', () => { throw new Error('\n' + out.join('\n')); });

@@ -148,7 +148,7 @@ describe('mx-modal-date-picker closing (DP-48)', () => {
     snackbar.textContent = 'Saved';
     document.body.append(snackbar);
     snackbar.show();
-    const container = part({ host: snackbar as never }, '.host');
+    const container = part({ host: snackbar }, '.host');
 
     for (const animation of snackbar.shadowRoot!.getAnimations()) {
       animation.finish();

@@ -27,6 +27,7 @@ import {
   openPicker,
   part,
   PHONE,
+  selectedDays,
   shownDays,
   type Picker,
 } from './modal-date-picker.fixtures.ts';
@@ -242,6 +243,20 @@ describe('mx-modal-date-picker container', () => {
   });
 });
 
+/** The line of an inline element's one line of text, as high as the type says. */
+function lineOf(element: Element) {
+  const { top, bottom, left } = boxOf(element);
+  const height = pixels(getComputedStyle(element).lineHeight);
+  const middle = (top + bottom) / 2;
+
+  return {
+    left,
+    top: middle - height / 2,
+    bottom: middle + height / 2,
+    height,
+  };
+}
+
 describe('mx-modal-date-picker measurements', () => {
   it('should place the header’s texts and the switch (Modal header)', async () => {
     const values = await resolve([
@@ -250,22 +265,17 @@ describe('mx-modal-date-picker measurements', () => {
     ]);
     const picker = await openPicker({ attributes: VALUE, window: DESKTOP });
     const dialog = boxOf(picker.dialog);
-    const label = boxOf(part(picker, '.label'));
-    const headline = boxOf(part(picker, '.headline'));
-    const { paddingBottom } = getComputedStyle(part(picker, '.headline'));
+    const label = lineOf(picker.host.querySelector('[slot=label]')!);
+    const headline = lineOf(part(picker, '.date'));
     const target = boxOf(targetOf(picker, '.switch'));
 
     expect({
-      labelStart:
-        boxOf(picker.host.querySelector('[slot=label]')!).left - dialog.left,
+      labelStart: label.left - dialog.left,
       aboveLabel: label.top - dialog.top,
       labelHeight: label.height,
-      headlineStart: boxOf(part(picker, '.date')).left - dialog.left,
-      headlineHeight: headline.height - pixels(paddingBottom),
-      belowHeadline:
-        boxOf(part(picker, '.toolbar')).top -
-        headline.bottom +
-        pixels(paddingBottom),
+      headlineStart: headline.left - dialog.left,
+      headlineHeight: headline.height,
+      belowHeadline: boxOf(part(picker, '.toolbar')).top - headline.bottom,
       targetWidth: target.width,
       targetEnd: dialog.right - target.right,
     }).toEqual({
@@ -670,6 +680,59 @@ describe('mx-modal-date-picker in its window (DP-31)', () => {
       ]);
     },
   );
+
+  it.each([
+    [360, 450],
+    [360, 400],
+    [360, 300],
+    [320, 180],
+  ])(
+    'should scroll in a window of %d by %d, with the actions below the days, and take a press on each day (#1415)',
+    async (width, height) => {
+      const picker = await openPicker({
+        attributes: SIX_WEEKS,
+        window: [width, height],
+      });
+      const days = shownDays(picker);
+      const isBelow =
+        boxOf(part(picker, '.actions')).top >= boxOf(days.at(-1)!).bottom;
+      const pressed: unknown[] = [];
+
+      for (const day of days) {
+        day.scrollIntoView({ block: 'nearest' });
+        // oxlint-disable-next-line no-await-in-loop -- one press at a time
+        await clickCentre(day);
+        pressed.push(...selectedDays(picker));
+      }
+
+      expect([isBelow, scrolls(picker), picker.events]).toEqual([
+        true,
+        true,
+        [],
+      ]);
+      expect(pressed).toEqual(days.map(({ ariaLabel }) => ariaLabel));
+    },
+  );
+
+  it('should keep the actions below the years in a window of 360 by 300 (#1415)', async () => {
+    const picker = await openPicker({ window: [360, 300] });
+    await clickCentre(part(picker, '.year-button'));
+
+    expect(boxOf(part(picker, '.actions')).top).toBeGreaterThanOrEqual(
+      boxOf(part(picker, '.years')).bottom,
+    );
+  });
+
+  it('should keep the actions below the text field in a window of 360 by 200 (#1415)', async () => {
+    const picker = await openPicker({
+      attributes: { mode: 'input' },
+      window: [360, 200],
+    });
+
+    expect(boxOf(part(picker, '.actions')).top).toBeGreaterThanOrEqual(
+      boxOf(part(picker, 'mx-text-field')).bottom,
+    );
+  });
 
   it('should draw a day of 48px and the header above in a window with room', async () => {
     const picker = await openPicker({

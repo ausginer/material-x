@@ -129,6 +129,11 @@ import type {
   ModalDatePickerEvents,
   ModalDatePickerProperties,
 } from './date-picker/modal-date-picker.ts';
+import type ModalDateRangePicker from './date-picker/modal-date-range-picker.ts';
+import type {
+  ModalDateRangePickerEvents,
+  ModalDateRangePickerProperties,
+} from './date-picker/modal-date-range-picker.ts';
 import type Dialog from './dialog/dialog.ts';
 import type { DialogEvents, DialogProperties } from './dialog/dialog.ts';
 import type Divider from './divider/divider.ts';
@@ -497,6 +502,12 @@ type ModalDatePickerJSX = JSXWrapper<
   ModalDatePickerEvents
 >;
 
+type ModalDateRangePickerJSX = JSXWrapper<
+  ModalDateRangePicker,
+  ModalDateRangePickerProperties,
+  ModalDateRangePickerEvents
+>;
+
 type DialogJSX = JSXWrapper<Dialog, DialogProperties, DialogEvents>;
 
 type DividerJSX = JSXWrapper<Divider, DividerProperties, DividerEvents>;
@@ -633,6 +644,7 @@ declare module 'react' {
       'mx-filter-chip': FilterChipJSX;
       'mx-input-chip': InputChipJSX;
       'mx-modal-date-picker': ModalDatePickerJSX;
+      'mx-modal-date-range-picker': ModalDateRangePickerJSX;
       'mx-dialog': DialogJSX;
       'mx-divider': DividerJSX;
       'mx-fab': FABJSX;

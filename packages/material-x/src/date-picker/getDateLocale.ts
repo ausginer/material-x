@@ -20,6 +20,8 @@ export type DateLocale = Readonly<{
   formatNumber(value: number): string;
   formatFullDate(date: Temporal.PlainDate): string;
   formatHeadline(date: Temporal.PlainDate): string;
+  /** Both dates, or the one date where they are the same. */
+  formatRange(start: Temporal.PlainDate, end: Temporal.PlainDate): string;
   formatMonthYear(date: Temporal.PlainDate): string;
 }>;
 
@@ -112,6 +114,7 @@ function createDateLocale(language?: string): DateLocale {
   const { locale, calendar, numberingSystem } = field.resolvedOptions();
   const full = create({ dateStyle: 'full' });
   const headline = create({ weekday: 'short', month: 'short', day: 'numeric' });
+  const range = create({ month: 'short', day: 'numeric' });
   const monthYear = create({ month: 'long', year: 'numeric' });
   const number = new Intl.NumberFormat(locale, {
     numberingSystem,
@@ -202,6 +205,7 @@ function createDateLocale(language?: string): DateLocale {
     formatNumber: (value) => number.format(value),
     formatFullDate: (date) => full.format(toISO(date)),
     formatHeadline: (date) => headline.format(toISO(date)),
+    formatRange: (start, end) => range.formatRange(toISO(start), toISO(end)),
     formatMonthYear: (date) => monthYear.format(toISO(date)),
   };
 }

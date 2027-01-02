@@ -1,0 +1,306 @@
+import { Canvas, Meta } from '@storybook/addon-docs/blocks';
+import LinkTo from '@storybook/addon-links/react';
+import { ApiTables } from '../../../../.storybook/docs/ApiTables.tsx';
+import {
+  BREAKING_CHANGES_NOTE,
+  EARLY_STAGE_STATUS,
+  THEME_TOGGLE_LABEL,
+} from '../../../../.storybook/docs/DocCopy.ts';
+import { Source } from '../../../../.storybook/docs/Source.tsx';
+import { SummaryOrWarning } from '../../../../.storybook/docs/SummaryOrWarning.tsx';
+import { ThemeToggleLink } from '../../../../.storybook/docs/ThemeToggleLink.tsx';
+import { getDeclarationByTag } from '../../../../.storybook/docs/cem.ts';
+import * as Stories from './modal-date-range-picker.stories';
+
+export const TAG = 'mx-modal-date-range-picker';
+
+export const declaration = getDeclarationByTag(TAG);
+export const summary = declaration?.summary?.trim();
+
+export const importSnippet = `import '@ydinjs/material-x/date-picker/modal-date-range-picker.js';`;
+export const tsconfigSnippet = `{
+  "compilerOptions": {
+    "lib": ["ESNext", "ESNext.Temporal", "DOM", "DOM.Iterable"]
+  }
+}`;
+export const usageSnippet = `<mx-button id="choose">Choose the dates</mx-button>
+<output id="chosen"></output>
+<mx-modal-date-range-picker
+  id="picker"
+  start="2025-08-17"
+  end="2025-08-23"
+  pickerlabel="Show the calendar"
+  inputlabel="Type the dates"
+  closelabel="Close"
+>
+  <span slot="label">Select your stay</span>
+  <span slot="empty">No dates</span>
+  <span slot="start">Arrival</span>
+  <span slot="end">Departure</span>
+  <span slot="error">Enter a date that you can choose</span>
+  <span slot="cancel">Cancel</span>
+  <span slot="confirm">Save</span>
+</mx-modal-date-range-picker>`;
+export const openSnippet = `const picker = document.getElementById('picker');
+const chosen = document.getElementById('chosen');
+document.getElementById('choose').addEventListener('click', () => {
+  picker.showModal();
+});
+picker.addEventListener('change', () => {
+  // Two Temporal.PlainDates, such as 2025-08-17 and 2025-08-23.
+  const nights = picker.start.until(picker.end).days;
+  chosen.textContent = \`\${nights} nights from \${picker.start.toLocaleString()}\`;
+});`;
+export const layoutSnippet = `const small = matchMedia('(width < 600px)');
+const follow = () => {
+  picker.layout = small.matches ? 'full-screen' : 'basic';
+};
+small.addEventListener('change', follow);
+follow();`;
+export const convertSnippet = `// From a Date, on the day that it is in this time zone.
+picker.start = date
+  .toTemporalInstant()
+  .toZonedDateTimeISO('America/New_York')
+  .toPlainDate();
+
+// The user's own time zone.
+const timeZone = Temporal.Now.timeZoneId();
+
+// To a Date, at the start of the day in this time zone.
+const start = new Date(
+  picker.start.toZonedDateTime(timeZone).epochMilliseconds,
+);
+
+// To the ISO text, for a server.
+const text = String(picker.start);`;
+export const boundsSnippet = `const today = Temporal.Now.plainDateISO();
+picker.min = today;
+picker.max = today.add({ months: 6 });
+// No stay starts or ends on a Sunday.
+picker.isDateDisabled = ({ dayOfWeek }) => dayOfWeek === 7;`;
+export const langSnippet = `<!-- German, with the Gregorian calendar. -->
+<mx-modal-date-range-picker lang="de">…</mx-modal-date-range-picker>
+
+<!-- Persian, with the Persian calendar. -->
+<mx-modal-date-range-picker lang="fa" dir="rtl">…</mx-modal-date-range-picker>
+
+<!-- American English, with weeks that start on Monday. -->
+<mx-modal-date-range-picker lang="en-US-u-fw-mon">…</mx-modal-date-range-picker>`;
+export const reactStateSnippet = `// The page keeps the dates that the user chose.
+const [{ start, end }, setDates] = useState({ start: null, end: null });
+
+<mx-modal-date-range-picker
+  start={start}
+  end={end}
+  onChange={({ currentTarget }) =>
+    setDates({ start: currentTarget.start, end: currentTarget.end })
+  }
+>
+  …
+</mx-modal-date-range-picker>;`;
+export const reactOnceSnippet = `// The page makes the initial dates once.
+const [initial] = useState(() => Temporal.Now.plainDateISO());
+
+<mx-modal-date-range-picker start={initial}>…</mx-modal-date-range-picker>;`;
+export const scrimSnippet = `#picker {
+  --md-sys-color-scrim: #1a237e;
+}`;
+
+<Meta of={Stories} />
+
+# Modal date range picker
+
+## Summary
+
+<SummaryOrWarning summary={summary} tag={TAG} />
+
+`mx-modal-date-range-picker` is Material's modal date picker for a first and a last date, such as a stay in a hotel. The months scroll downward, and the user can switch to two text fields. The page opens it, and shows the dates itself. For one date, use `mx-modal-date-picker`.
+
+## Quick start
+
+### Browsers
+
+The picker works from Chrome 144, Edge 144, Firefox 153 and Safari 27.3. Its dates are `Temporal.PlainDate`, and it reads the first day of the week from `Intl.Locale`'s `getWeekInfo()`, which Firefox has later than `Temporal`, from 153. In an earlier browser, the picker works only with polyfills that the page brings of what the browser lacks. The rest of the package doesn't need it.
+
+### Import
+
+<Source code={importSnippet} language="ts" />
+
+TypeScript reads the types of `Temporal` from its library `ESNext.Temporal`, so a page's `tsconfig.json` needs it:
+
+<Source code={tsconfigSnippet} language="json" />
+
+### Basic usage
+
+<Source code={usageSnippet} language="html" />
+
+The page opens the dialog, and reads both dates at `change`:
+
+<Source code={openSnippet} language="js" />
+
+## Examples
+
+### A stay
+
+<Canvas of={Stories.FullScreen} />
+
+### In a larger window
+
+<Canvas of={Stories.Basic} />
+
+### Dates that are typed
+
+`mode="input"` opens the dialog with the two text fields.
+
+<Canvas of={Stories.TextEntry} />
+
+### Dates that can be chosen
+
+<Canvas of={Stories.Bounds} />
+
+## Playground
+
+<LinkTo kind="Selection/Date picker/Modal range" story="Playground">
+  Playground
+</LinkTo>
+
+## Layout
+
+**The dialog fills the window by default.** Its header has a close button, named by `closelabel`, and the confirm action. That is Material's range picker for a phone.
+
+**Set `layout="basic"` in a larger window,** such as a tablet's or a desktop's. The dialog is then as wide as the one for one date, in the middle of the window, with the cancel and the confirm action at the bottom. The picker doesn't choose by the window itself, so a page for both does it:
+
+<Source code={layoutSnippet} language="js" />
+
+An open dialog follows a change of `layout`, and keeps its months and its selection.
+
+## Selection
+
+- The first press selects the first date, and the next one the last date. The same day pressed twice is a range of one day.
+- A press on an earlier day than the first date starts again from that day. So does a press after both dates are selected.
+- **Only both dates together can be confirmed.** The confirm action is disabled while the last one is missing.
+- The confirm action makes the two dates `start` and `end` and fires one `change`, also when only one of them changed. Each other way of closing drops the selection.
+
+## Dates
+
+`start`, `end`, `min` and `max` give a `Temporal.PlainDate`, a day with no time and no time zone, or `null`. The page writes such a date, its ISO text, such as `2025-08-17`, or `null`. A text that isn't a date reads as `null`. The attributes have the same text.
+
+A `Date` isn't accepted, because it is a moment, which is one day in New York and another in Tokyo. The page knows the time zone, so the page converts it:
+
+<Source code={convertSnippet} language="js" />
+
+### The dates are the user's
+
+The attributes `start` and `end` give the initial dates. The picker follows them until the user or a script changes the dates.
+
+- A write of the date that the picker already has changes nothing. A write of another date to an open picker replaces what the user selected or typed.
+- Keep `start` no later than `end`. The picker doesn't put them in order.
+
+### Which dates can be chosen
+
+`min` and `max` bound the dates, and `isDateDisabled` is a function that says for each date between them whether it can't be chosen:
+
+<Source code={boundsSnippet} language="js" />
+
+Such a day takes focus, is announced as disabled, and can't be the first or the last date. **It can be between the two.** A page that wants no such range, for example over nights that are booked, checks the dates at `change`.
+
+Without `min`, the calendar starts at 1900, and without `max` it ends with 2100. A date of the page or a typed one outside these years extends them.
+
+**A selected date that the page excludes can't be confirmed.** A write of `min`, `max` or `isDateDisabled` can exclude a selected date of an open picker, and a picker can open with such a date. That doesn't clear it, and what the confirm action does depends on the view:
+
+- **With the calendar or the years in view,** it is disabled.
+- **With the text fields in view,** it is enabled. It keeps the dialog open and shows the text of the slot `error` under the wrong field.
+
+## Texts and languages
+
+The picker has no text of its own.
+
+- **The page gives** the texts of the slots `label`, `empty`, `error`, `cancel` and `confirm`, the labels of the two text fields in the slots `start` and `end`, and the names of the three buttons that show only an icon: `inputlabel`, which shows the text fields, `pickerlabel`, which shows the calendar, and `closelabel`, which closes the dialog that fills the window.
+- **The browser gives** the names of the months and the days, the digits, the order of a typed date and its hint, such as `MM/DD/YYYY`, the form of a range, such as _Aug 17 – 23_, the first day of the week and the calendar. They follow the language of the closest `lang` attribute, the picker's own first. A language tag can name another calendar, and another first day of the week:
+
+<Source code={langSnippet} language="html" />
+
+In Chrome, a tag with the calendar `islamic` or `islamic-rgsa` gives the tabular Islamic calendar, `islamic-tbla`, because `Temporal` has neither. For `islamic`, the other browsers give the same one.
+
+A change of the picker's own `lang` shows at once, also while it is open. A change of an ancestor's shows at the next opening.
+
+<Canvas of={Stories.German} />
+
+<Canvas of={Stories.Persian} />
+
+### Typed dates
+
+Each text field takes its date in the language's order, with any separator, with or without leading zeros, in the language's digits or in `0` to `9`. It also takes eight digits with no separator, and the ISO form in every language. The year has four digits.
+
+If a text gives no date that can be chosen, or the last date is before the first one, the confirm action keeps the dialog open, shows the text of the slot `error` under that field and focuses it. Write the text for both cases.
+
+## Opening and closing
+
+- `showModal()` opens the dialog with the month of `start`, or of today, and focuses its day. With `mode="input"`, it opens with the first text field in focus. Each opening starts in the view of `mode`, whatever the user switched to before.
+- Escape, a press on the scrim, the close button, the cancel action and `requestClose()` request the close. The picker fires `cancel`, which the page may prevent, and then closes. The browser can close the dialog on an Escape whatever the page does, and the event's `cancelable` is then `false`.
+- `close()` closes the dialog at once, without `cancel`.
+- Each time the dialog closes, focus returns to the element that had it at the opening, and the picker fires `close`. `change` comes before it, when the confirm action changed a date.
+- The closed dialog then fades out. It takes no press and no focus meanwhile, and what was opened over it, such as a snackbar, stays over it.
+- `open` reads whether the dialog is open.
+- The picker is no form control. The page puts the dates in its form, such as in two hidden fields, and Enter in the dialog submits no form.
+
+### Limits
+
+- `showModal()` throws an `InvalidStateError` while another popover, such as a menu, is opening or closing, for example in that popover's `beforetoggle` listener. Call it from that popover's `toggle` listener instead.
+- **The scrim's color** is `--md-sys-color-scrim`. On the picker, it changes the picker's own scrim, and on the page, every scrim. `::part(impl)::backdrop` doesn't reach the scrim.
+
+<Source code={scrimSnippet} language="css" />
+
+- **Removing an open picker** from the document closes it and fires `close`, and doesn't return focus. Call `close()` first. A picker that `moveBefore()` moves stays open where the browser keeps it above the page, as Chrome does.
+- **A date thousands of years away isn't shown in the calendar,** because a browser limits how high the content of a scroll container can be. The headline still names such a date, and the user can confirm it. A page that wants no such date sets `max`.
+- **The list of months is at most 2184px high,** and the list of years ends where it does. In a window higher than about 2360px, the dialog that fills it has empty space under both.
+
+## In React
+
+React writes a prop to the picker when the prop isn't the same object as at the render before. A page that makes a new date at each render, also an equal one, therefore writes over the dates that the user chose. Two forms keep them:
+
+<Source code={reactStateSnippet} language="tsx" />
+
+<Source code={reactOnceSnippet} language="tsx" />
+
+`useMemo` isn't one of them, because React may drop what it kept. A text, such as `start="2025-08-17"`, is equal at each render, so React doesn't write it again.
+
+**A page that is rendered on the server** writes `start`, `end`, `min` and `max` as text. React writes no attribute for an object, and doesn't set the property when it hydrates the page either. The other way is to set the properties in an effect.
+
+## Accessibility
+
+- **Role and name:** the dialog's role is `dialog`, and the slot `label` names it. It makes the page outside it inert.
+- **Calendar:** each month is a `grid` with its name. Each day's name is its full date. The first and the last day and every day between them are announced as selected, and today and the disabled days as such.
+- **Keyboard in the calendar:** the arrow keys move by a day and by a week, Home and End to the ends of the week, PageUp and PageDown by a month, and with Shift by a year. Enter and Space select, and never confirm. Shift+Y shows the years. The months scroll to the focused day.
+- **Text fields:** they are a way to give the dates without the calendar. Enter in either is the confirm action. The text of the slot `error` is announced when it shows.
+- **Disabled days** are drawn at 38% of their color, so their contrast is low on purpose. Say in the page which dates can be chosen.
+- **Reduced motion:** the months move at once, and the dialog still fades.
+
+## Anatomy
+
+- The header: the slot `label`, the selected dates or the slot `empty`, and the button that switches between the calendar and the text fields. The dialog that fills the window also has the close button and the confirm action there.
+- The calendar: one row of weekdays over the months, each with its name.
+- The text fields, each with its label, and its hint or the slot `error`.
+- The actions of the `basic` dialog, with the slots `cancel` and `confirm`.
+
+## Theming
+
+Uses Material 3 Expressive modal date picker and date input tokens, and works with the global Storybook light/dark theme toggle.
+
+<ThemeToggleLink>{THEME_TOGGLE_LABEL}</ThemeToggleLink>
+
+## API reference
+
+<ApiTables tag={TAG} />
+
+## Material 3 reference and deltas
+
+- Material 3 overview: [https://m3.material.io/components/date-pickers/overview](https://m3.material.io/components/date-pickers/overview)
+- The dialog fades, as Material's dialogs do.
+- Every month has the height of six weeks, so a shorter one has space under it. Material's figures draw each month as high as its weeks.
+- The list of years opens by Shift+Y only, because Material's range picker has no button for it.
+
+## Changelog / stability
+
+- {EARLY_STAGE_STATUS}
+- {BREAKING_CHANGES_NOTE}

@@ -101,7 +101,7 @@ export const scrimSnippet = `#picker {
 
 <SummaryOrWarning summary={summary} tag={TAG} />
 
-`mx-modal-date-picker` is Material's modal date picker for one date, with the calendar and the text field between which the user switches. The page opens it, and shows the date itself.
+`mx-modal-date-picker` is Material's modal date picker for one date, with the calendar and the text field between which the user switches. The page opens it, and shows the date itself. For a first and a last date, use `mx-modal-date-range-picker`.
 
 ## Quick start
 
@@ -213,7 +213,7 @@ If the text gives no date that can be chosen, the confirm action keeps the dialo
 
 ### In a low window
 
-In a window at least 560px wide and lower than 564px, such as a phone on its side, the header stands beside the calendar. An open dialog follows its window, and keeps its month and its selection.
+In a window at least 560px wide and lower than 564px, such as a phone on its side, the header stands beside the calendar. An open dialog follows its window, and keeps its month and its selection. In a window that is lower than the dialog, the dialog scrolls, and the actions stay below the days.
 
 ### Limits
 
@@ -268,7 +268,7 @@ Uses Material 3 Expressive modal date picker and date input tokens, and works wi
 
 - Material 3 overview: [https://m3.material.io/components/date-pickers/overview](https://m3.material.io/components/date-pickers/overview)
 - The dialog fades, as Material's dialogs do. A window that is low has the header beside the calendar.
-- Not built yet: the docked date picker with its field, and the picker for a range of dates.
+- Not built yet: the docked date picker with its field.
 
 ## Changelog / stability
 

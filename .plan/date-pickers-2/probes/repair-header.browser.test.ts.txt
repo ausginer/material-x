@@ -1,0 +1,30 @@
+// The header's lines with every text enlarged. Copy it to packages/material-x/tests/date-picker/<name>.browser.test.ts and run it there in Chromium.
+import { afterEach, it } from 'vitest';
+import { commands, page } from 'vitest/browser';
+import { nextPaint } from '../browser.ts';
+import { enlargeText, restoreText } from '../enlarged-text.fixtures.ts';
+import { openPicker, part } from './modal-date-picker.fixtures.ts';
+import { openRange } from './modal-date-range-picker.fixtures.ts';
+afterEach(async () => { await restoreText(); });
+it('header lines', { timeout: 300_000, tags: ['playwright'] }, async () => {
+  const out: string[] = [];
+  const text = (e: Element) => { const r = document.createRange(); r.selectNodeContents(e); return r.getBoundingClientRect(); };
+  for (const kind of ['one', 'basic', 'full-screen']) for (const mode of ['calendar', 'input']) for (const percent of [100, 130, 200])
+  for (const [w, h] of (kind === 'one' ? [[412,780],[412,570],[412,520],[412,460],[412,400],[412,300],[320,180],[871,361],[600,400],[560,280],[568,232],[568,160]] : [[412,780],[412,590],[412,400],[412,300],[412,260],[320,180],[871,361],[568,232]]) as [number, number][]) {
+    await page.viewport(w, h);
+    await enlargeText(percent);
+    const p = kind === 'one' ? await openPicker({ window: [w, h], attributes: { value: '2025-08-17', mode } }) : await openRange({ window: [w, h], attributes: { start: '2025-08-17', end: '2025-08-23', layout: kind, mode } });
+    await nextPaint();
+    const d = p.dialog.getBoundingClientRect().top - p.dialog.scrollTop;
+    const label = text(p.host.querySelector('[slot=label]')!), date = text(part(p, '.date')), box = part(p, '.headline').getBoundingClientRect();
+    const sw = part(p, '.switch').shadowRoot!.querySelector('button')!.getBoundingClientRect();
+    const beside = p.dialog.classList.contains('low');
+    const view = part(p, mode === 'input' ? '.inputs' : kind === 'one' ? '.months' : '.calendar').getBoundingClientRect();
+    const act = part(p, '.actions').getBoundingClientRect();
+    const faults = [label.top < d - 0.5 && 'label above', date.top < label.bottom - 0.5 && 'texts collide', box.bottom < date.bottom - 0.5 && 'headline clipped', beside && sw.top < box.bottom - 0.5 && 'switch on headline', kind !== 'full-screen' && !beside && act.top < view.bottom - 0.5 && 'actions on view', beside && act.top < sw.bottom - 0.5 && 'actions on switch'].filter(Boolean);
+    out.push([kind, mode, percent, w + 'x' + h, beside ? 'beside' : '', faults.join(',') || 'ok', 'label ' + [label.top - d, label.bottom - d].map(Math.round).join('-'), 'headline ' + [date.top - d, date.bottom - d].map(Math.round).join('-'), 'view ' + [view.top - d, view.bottom - d].map(Math.round).join('-'), 'actions ' + Math.round(act.top - d), 'scrolls ' + (p.dialog.scrollHeight - p.dialog.clientHeight)].join(' | '));
+    document.body.replaceChildren();
+    await restoreText();
+  }
+  await commands.writeFile('./zz-header.txt', out.join('\n') + '\n');
+});

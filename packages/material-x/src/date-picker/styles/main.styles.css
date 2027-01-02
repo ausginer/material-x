@@ -1,25 +1,12 @@
 /*
- * The dialog is the element's box, in the middle of the window: a grid of the
- * header, the toolbar, the view and the actions. The header is the label, the
- * headline and the switch between the calendar and the text field. The three
- * views, which are the months, the years and the field, share one place, and
- * one is drawn. It is in the layer of `core/styles/dialog-layer`, which keeps it
- * above the page until its closing has been drawn, draws the scrim, and hides
- * the closed dialog.
+ * What the dialog for one date adds to `dialog.styles.css`: the toolbar with the
+ * month's name and the two buttons, and a calendar that shows one month.
  *
  * The days are lower where the window is, so the whole month and the actions
  * are in view, and the years take the month's height. In a low window that is
  * wide enough, where `useLowLayout` sets the class `low`, the header stands
  * beside them.
- *
- * The elevation's layers are computed on the host, where the level is set.
  */
-:host {
-  --_level: var(--_container-elevation);
-
-  display: contents;
-}
-
 .host {
   --_day-size: clamp(32px, (100dvh - 228px) / 7, 48px);
   /* The weekdays and six weeks. */
@@ -27,110 +14,29 @@
   /* The height with the calendar: the header, the toolbar and the actions are
    * 228px high. */
   --_dialog-size: calc(var(--_month-size) + 228px);
+  --_years-size: var(--_month-size);
+  /* The actions stay below the month in a window that is lower than both. */
+  --_view-size: var(--_month-size);
 
-  position: fixed;
-  inset: 0;
-  box-sizing: border-box;
-  margin: auto;
-  border: 0;
-  padding: 0;
-  inline-size: var(--_container-width);
-  max-inline-size: 100%;
-  block-size: fit-content;
-  max-block-size: 100%;
-  overflow: hidden auto;
-  border-radius: var(--_container-shape);
-  background-color: var(--_container-color);
-  color: inherit;
-  box-shadow:
-    var(--_elevation-umbra), var(--_elevation-penumbra),
-    var(--_elevation-ambient);
-  opacity: 0;
-  transition: opacity var(--_exit-duration) var(--_exit-easing);
-  display: grid;
   grid-template:
-    'label label' 36px
-    'headline switch' calc(var(--_header-container-height) - 36px)
+    'label label' min-content
+    'headline switch' min-content
     'toolbar toolbar' auto
-    'view view' minmax(0, 1fr)
+    'view view' minmax(var(--_view-size), 1fr)
     'actions actions' auto / minmax(0, 1fr) auto;
 
-  /* The top edge is the one with the calendar, so the header stays in its
-   * place at the switch, and the field is above an on-screen keyboard. */
   &.input {
-    margin-block-start: max(0px, (100dvh - var(--_dialog-size)) / 2);
-    inline-size: var(--_input-container-width);
+    --_view-size: auto;
   }
 
-  &[open] {
-    opacity: 1;
-    transition: opacity var(--_enter-duration) var(--_enter-easing);
-  }
-
-  /* The header's lower edge. */
   &::before {
-    content: '';
     grid-area: 2 / 1 / 3 / -1;
-    align-self: end;
-    block-size: 1px;
-    background-color: var(--_divider-color);
   }
 }
 
-@starting-style {
-  .host[open] {
-    opacity: 0;
-  }
-}
-
-.label,
-.year-button {
-  color: var(--_header-supporting-text-color);
-  font-family: var(--_header-supporting-text-font);
-  font-size: var(--_header-supporting-text-size);
-  font-weight: var(--_header-supporting-text-weight);
-  line-height: var(--_header-supporting-text-line-height);
-  letter-spacing: var(--_header-supporting-text-tracking);
-}
-
-.label {
-  grid-area: label;
-  align-self: end;
-  padding-inline: 24px;
-
-  ::slotted(*) {
-    margin: 0;
-    font: inherit;
-  }
-}
-
+/* The label's row has the rest of the header's height. */
 .headline {
-  grid-area: headline;
-  align-self: end;
-  overflow: hidden;
-  padding-block-end: 12px;
-  padding-inline-start: 24px;
-  color: var(--_header-headline-color);
-  font-family: var(--_header-headline-font);
-  font-size: var(--_header-headline-size);
-  font-weight: var(--_header-headline-weight);
-  line-height: var(--_header-headline-line-height);
-  letter-spacing: var(--_header-headline-tracking);
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-/* The host of a button has no box, so its native button takes the place. */
-.switch::part(impl) {
-  grid-area: switch;
-  place-self: end;
-  margin-block-end: 12px;
-  margin-inline-end: 16px;
-}
-
-.host:not(.input) .today,
-.input .edit {
-  display: none;
+  min-block-size: calc(var(--_header-container-height) - 36px);
 }
 
 /* The buttons of 40px stand in the middle of the last two columns of days, and
@@ -190,10 +96,6 @@
   scale: -1 1;
 }
 
-.view {
-  grid-area: view;
-}
-
 /* One month at a time, and the scroll stops at each. An element stands at the
  * place of the month that it shows. Two months start at the same distance in
  * every window, so a new width of the calendar moves none of them. Where the
@@ -235,143 +137,6 @@
   scroll-snap-align: start;
 }
 
-/* It clips a ripple that stays where the last press was, which would scroll the
- * view past a new, earlier end. */
-.track {
-  position: relative;
-  overflow: clip;
-}
-
-.years {
-  /* `ROW_SIZE` of `useYearList`. */
-  --_row-size: 52px;
-
-  box-sizing: border-box;
-  block-size: var(--_month-size);
-  overflow: hidden auto;
-  overscroll-behavior: contain;
-  padding-inline: 12px;
-  border-block-end: 1px solid var(--_divider-color);
-
-  .track {
-    block-size: calc(var(--_rows) * var(--_row-size));
-  }
-}
-
-.year {
-  --_state-color: var(
-    --_year-selection-year-unselected-hover-state-layer-color
-  );
-  --_year-state-layer: color-mix(
-    in srgb,
-    var(--_state-color) calc(var(--_year-state-opacity, 0) * 100%),
-    transparent
-  );
-
-  position: absolute;
-  inset-block-start: calc(var(--_row) * var(--_row-size) + 8px);
-  inset-inline-start: calc(
-    (var(--_column) + 0.5) * 100% / 3 -
-      var(--_year-selection-year-container-width) / 2
-  );
-  inline-size: var(--_year-selection-year-container-width);
-  block-size: var(--_year-selection-year-container-height);
-  border-radius: calc(var(--_year-selection-year-container-height) / 2);
-  outline: none;
-  color: var(--_year-selection-year-unselected-label-text-color);
-  font-family: var(--_year-selection-year-label-text-font);
-  font-size: var(--_year-selection-year-label-text-size);
-  font-weight: var(--_year-selection-year-label-text-weight);
-  line-height: var(--_year-selection-year-container-height);
-  letter-spacing: var(--_year-selection-year-label-text-tracking);
-  text-align: center;
-  background-image: linear-gradient(
-    var(--_year-state-layer),
-    var(--_year-state-layer)
-  );
-  cursor: pointer;
-  user-select: none;
-
-  &[aria-selected='true'] {
-    --_state-color: var(
-      --_year-selection-year-selected-hover-state-layer-color
-    );
-
-    color: var(--_year-selection-year-selected-label-text-color);
-    background-color: var(--_year-selection-year-selected-container-color);
-  }
-
-  &:hover {
-    --_year-state-opacity: var(
-      --_year-selection-year-hover-state-layer-opacity
-    );
-  }
-
-  &:focus-visible {
-    --_year-state-opacity: var(
-      --_year-selection-year-focus-state-layer-opacity
-    );
-
-    outline: var(--_focus-indicator-thickness) solid
-      var(--_focus-indicator-color);
-    outline-offset: 1px;
-  }
-}
-
-/*
- * The ripples draw a press alone, and the button, the days and the years draw
- * their own hover, which isn't the host's. The one of the days and the one of
- * the years stand over the pressed item, where `useItemRipple` puts them.
- */
-.host {
-  .ripple {
-    --_ripple-color: currentColor;
-    --_ripple-opacity: var(--_year-button-pressed-state-layer-opacity);
-
-    &::before {
-      content: none;
-    }
-  }
-
-  .view .ripple {
-    inset: auto;
-    top: var(--_y);
-    left: var(--_x);
-    translate: -50% -50%;
-  }
-
-  .months .ripple {
-    --_ripple-opacity: var(--_date-pressed-state-layer-opacity);
-
-    inline-size: min(var(--_date-state-layer-height), var(--_day-size));
-    aspect-ratio: 1;
-    border-radius: 50%;
-  }
-
-  .years .ripple {
-    --_ripple-opacity: var(--_year-selection-year-pressed-state-layer-opacity);
-
-    inline-size: var(--_year-selection-year-container-width);
-    block-size: var(--_year-selection-year-container-height);
-    border-radius: calc(var(--_year-selection-year-container-height) / 2);
-  }
-}
-
-.inputs {
-  padding: 24px 24px 16px;
-}
-
-/* Two texts that don't fit side by side stand one above the other, with the
- * confirm action above. */
-.actions {
-  grid-area: actions;
-  display: flex;
-  flex-wrap: wrap-reverse;
-  justify-content: flex-end;
-  column-gap: 8px;
-  padding: 8px 12px 12px;
-}
-
 .toolbar[hidden] {
   display: none;
 }
@@ -397,11 +162,12 @@
     grid-area: 1 / 1 / -1 / 2;
     place-self: stretch end;
     block-size: auto;
-    inline-size: 1px;
+    inline-size: var(--_divider-thickness);
   }
 
   .headline {
     align-self: start;
+    min-block-size: 0;
     padding-block: 0 4px;
     white-space: normal;
   }
@@ -426,49 +192,12 @@
   }
 }
 
-/* The scrim is transparent in forced colors, so the dialog has an edge. It would
- * hide the browser's focus ring, so it gives way to it. The marked year is drawn
- * in system colors only, as the selected day is. */
-@media (forced-colors: active) {
-  .host {
-    &:not(:focus-visible) {
-      outline: 1px solid CanvasText;
-      outline-offset: -1px;
-    }
-
-    &::before {
-      background-color: CanvasText;
-    }
-  }
-
-  .year[aria-selected='true'] {
-    forced-color-adjust: none;
-    color: HighlightText;
-    background: Highlight;
-    outline-color: CanvasText;
-  }
-}
-
 /* The private properties that this sheet reads and that the host doesn't
- * always declare, unset so that no ancestor's value reaches them. Every other
- * declaration of the element stands above the layer (#217). */
+ * always declare, unset so that no ancestor's value reaches them. */
 @layer {
   :host {
-    --_column: initial;
-    --_day-size: initial;
-    --_dialog-size: initial;
     --_month-distance: initial;
     --_month-size: initial;
-    --_ripple-color: initial;
-    --_ripple-opacity: initial;
-    --_row: initial;
-    --_row-size: initial;
-    --_rows: initial;
-    --_shadow-color: initial;
-    --_state-color: initial;
-    --_x: initial;
-    --_y: initial;
-    --_year-state-layer: initial;
-    --_year-state-opacity: initial;
+    --_view-size: initial;
   }
 }

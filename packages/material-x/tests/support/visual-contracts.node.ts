@@ -287,6 +287,7 @@ async function loadRegistry(): Promise<ContractRegistry> {
     'bottom-sheet': bottomSheet.bottomSheetTokens,
     'date-picker.modal': datePicker.modalTokens,
     'date-picker.modal.input': datePicker.inputTokens,
+    'date-picker.modal.range': datePicker.rangeTokens,
     'fab-menu': fabMenu.commonTokens,
     // The items' array is in this order of colors.
     ...Object.fromEntries(

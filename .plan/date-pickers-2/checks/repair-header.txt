@@ -1,0 +1,171 @@
+The header's lines with every text enlarged, after the repair, in Chromium. Distances are in px from the dialog's top edge. Probe: ../probes/repair-header.browser.test.ts.txt. 2027-01-02.
+The header beside the calendar was read with the sheets of 34fe9658f too, in windows of 871 by 361, 600 by 400, 560 by 280 and 568 by 160, at 100% and 200%: each line is the same.
+
+one | calendar | 100 | 412x780 |  | ok | label 18-34 | headline 69-107 | view 168-504 | actions 504 | scrolls 0
+one | calendar | 100 | 412x570 |  | ok | label 18-34 | headline 69-107 | view 168-504 | actions 504 | scrolls 0
+one | calendar | 100 | 412x520 |  | ok | label 18-34 | headline 69-107 | view 168-460 | actions 460 | scrolls 0
+one | calendar | 100 | 412x460 |  | ok | label 18-34 | headline 69-107 | view 168-400 | actions 400 | scrolls 0
+one | calendar | 100 | 412x400 |  | ok | label 18-34 | headline 69-107 | view 168-392 | actions 392 | scrolls 52
+one | calendar | 100 | 412x300 |  | ok | label 18-34 | headline 69-107 | view 168-392 | actions 392 | scrolls 152
+one | calendar | 100 | 320x180 |  | ok | label 18-34 | headline 69-107 | view 168-392 | actions 392 | scrolls 272
+one | calendar | 100 | 871x361 | beside | ok | label 30-46 | headline 49-87 | view 48-353 | actions 293 | scrolls 0
+one | calendar | 100 | 600x400 | beside | ok | label 30-46 | headline 49-87 | view 48-384 | actions 324 | scrolls 0
+one | calendar | 100 | 560x280 | beside | ok | label 30-46 | headline 49-87 | view 48-272 | actions 212 | scrolls 0
+one | calendar | 100 | 568x232 | beside | ok | label 30-46 | headline 49-87 | view 48-272 | actions 172 | scrolls 40
+one | calendar | 100 | 568x160 | beside | switch on headline | label 30-46 | headline 49-87 | view 48-272 | actions 100 | scrolls 112
+one | calendar | 130 | 412x780 |  | ok | label 12-33 | headline 57-106 | view 168-504 | actions 504 | scrolls 0
+one | calendar | 130 | 412x570 |  | ok | label 12-33 | headline 57-106 | view 168-504 | actions 504 | scrolls 0
+one | calendar | 130 | 412x520 |  | ok | label 12-33 | headline 57-106 | view 168-460 | actions 460 | scrolls 0
+one | calendar | 130 | 412x460 |  | ok | label 12-33 | headline 57-106 | view 168-400 | actions 400 | scrolls 0
+one | calendar | 130 | 412x400 |  | ok | label 12-33 | headline 57-106 | view 168-392 | actions 392 | scrolls 52
+one | calendar | 130 | 412x300 |  | ok | label 12-33 | headline 57-106 | view 168-392 | actions 392 | scrolls 152
+one | calendar | 130 | 320x180 |  | ok | label 12-33 | headline 57-106 | view 168-392 | actions 392 | scrolls 272
+one | calendar | 130 | 871x361 | beside | ok | label 24-45 | headline 49-150 | view 48-353 | actions 293 | scrolls 0
+one | calendar | 130 | 600x400 | beside | ok | label 24-45 | headline 49-150 | view 48-384 | actions 324 | scrolls 0
+one | calendar | 130 | 560x280 | beside | ok | label 24-45 | headline 49-150 | view 48-272 | actions 212 | scrolls 0
+one | calendar | 130 | 568x232 | beside | switch on headline | label 24-45 | headline 49-150 | view 48-272 | actions 172 | scrolls 40
+one | calendar | 130 | 568x160 | beside | switch on headline | label 24-45 | headline 49-150 | view 48-272 | actions 100 | scrolls 112
+one | calendar | 200 | 412x780 |  | ok | label 3-36 | headline 42-117 | view 180-516 | actions 516 | scrolls 0
+one | calendar | 200 | 412x570 |  | ok | label 3-36 | headline 42-117 | view 180-516 | actions 516 | scrolls 6
+one | calendar | 200 | 412x520 |  | ok | label 3-36 | headline 42-117 | view 180-472 | actions 472 | scrolls 12
+one | calendar | 200 | 412x460 |  | ok | label 3-36 | headline 42-117 | view 180-412 | actions 412 | scrolls 12
+one | calendar | 200 | 412x400 |  | ok | label 3-36 | headline 42-117 | view 180-404 | actions 404 | scrolls 64
+one | calendar | 200 | 412x300 |  | ok | label 3-36 | headline 42-117 | view 180-404 | actions 404 | scrolls 164
+one | calendar | 200 | 320x180 |  | ok | label 3-36 | headline 42-117 | view 180-404 | actions 404 | scrolls 284
+one | calendar | 200 | 871x361 | beside | switch on headline | label 11-44 | headline 50-285 | view 48-353 | actions 301 | scrolls 0
+one | calendar | 200 | 600x400 | beside | ok | label 11-44 | headline 50-285 | view 48-384 | actions 332 | scrolls 0
+one | calendar | 200 | 560x280 | beside | switch on headline | label 11-44 | headline 50-285 | view 48-272 | actions 220 | scrolls 12
+one | calendar | 200 | 568x232 | beside | switch on headline | label 11-44 | headline 50-285 | view 48-272 | actions 172 | scrolls 60
+one | calendar | 200 | 568x160 | beside | switch on headline | label 11-44 | headline 50-285 | view 48-272 | actions 100 | scrolls 132
+one | input | 100 | 412x780 |  | ok | label 18-34 | headline 69-107 | view 120-236 | actions 236 | scrolls 0
+one | input | 100 | 412x570 |  | ok | label 18-34 | headline 69-107 | view 120-236 | actions 236 | scrolls 0
+one | input | 100 | 412x520 |  | ok | label 18-34 | headline 69-107 | view 120-236 | actions 236 | scrolls 0
+one | input | 100 | 412x460 |  | ok | label 18-34 | headline 69-107 | view 120-236 | actions 236 | scrolls 0
+one | input | 100 | 412x400 |  | ok | label 18-34 | headline 69-107 | view 120-236 | actions 236 | scrolls 0
+one | input | 100 | 412x300 |  | ok | label 18-34 | headline 69-107 | view 120-236 | actions 236 | scrolls 0
+one | input | 100 | 320x180 |  | ok | label 18-34 | headline 69-107 | view 120-236 | actions 236 | scrolls 116
+one | input | 100 | 871x361 | beside | ok | label 30-46 | headline 49-87 | view 0-192 | actions 132 | scrolls 0
+one | input | 100 | 600x400 | beside | ok | label 30-46 | headline 49-87 | view 0-192 | actions 132 | scrolls 0
+one | input | 100 | 560x280 | beside | ok | label 30-46 | headline 49-87 | view 0-192 | actions 132 | scrolls 0
+one | input | 100 | 568x232 | beside | ok | label 30-46 | headline 49-87 | view 0-192 | actions 132 | scrolls 0
+one | input | 100 | 568x160 | beside | switch on headline | label 30-46 | headline 49-87 | view 0-160 | actions 100 | scrolls 0
+one | input | 130 | 412x780 |  | ok | label 12-33 | headline 57-106 | view 120-248 | actions 248 | scrolls 0
+one | input | 130 | 412x570 |  | ok | label 12-33 | headline 57-106 | view 120-248 | actions 248 | scrolls 0
+one | input | 130 | 412x520 |  | ok | label 12-33 | headline 57-106 | view 120-248 | actions 248 | scrolls 0
+one | input | 130 | 412x460 |  | ok | label 12-33 | headline 57-106 | view 120-248 | actions 248 | scrolls 0
+one | input | 130 | 412x400 |  | ok | label 12-33 | headline 57-106 | view 120-248 | actions 248 | scrolls 0
+one | input | 130 | 412x300 |  | ok | label 12-33 | headline 57-106 | view 120-248 | actions 248 | scrolls 8
+one | input | 130 | 320x180 |  | ok | label 12-33 | headline 57-106 | view 120-248 | actions 248 | scrolls 128
+one | input | 130 | 871x361 | beside | ok | label 24-45 | headline 49-150 | view 0-256 | actions 196 | scrolls 0
+one | input | 130 | 600x400 | beside | ok | label 24-45 | headline 49-150 | view 0-256 | actions 196 | scrolls 0
+one | input | 130 | 560x280 | beside | ok | label 24-45 | headline 49-150 | view 0-256 | actions 196 | scrolls 0
+one | input | 130 | 568x232 | beside | switch on headline | label 24-45 | headline 49-150 | view 0-232 | actions 172 | scrolls 0
+one | input | 130 | 568x160 | beside | switch on headline | label 24-45 | headline 49-150 | view 0-160 | actions 100 | scrolls 0
+one | input | 200 | 412x780 |  | ok | label 3-36 | headline 42-117 | view 132-288 | actions 288 | scrolls 0
+one | input | 200 | 412x570 |  | ok | label 3-36 | headline 42-117 | view 132-288 | actions 288 | scrolls 0
+one | input | 200 | 412x520 |  | ok | label 3-36 | headline 42-117 | view 132-288 | actions 288 | scrolls 0
+one | input | 200 | 412x460 |  | ok | label 3-36 | headline 42-117 | view 132-288 | actions 288 | scrolls 0
+one | input | 200 | 412x400 |  | ok | label 3-36 | headline 42-117 | view 132-288 | actions 288 | scrolls 0
+one | input | 200 | 412x300 |  | ok | label 3-36 | headline 42-117 | view 132-288 | actions 288 | scrolls 48
+one | input | 200 | 320x180 |  | ok | label 3-36 | headline 42-117 | view 132-288 | actions 288 | scrolls 168
+one | input | 200 | 871x361 | beside | switch on headline | label 11-44 | headline 50-285 | view 0-361 | actions 301 | scrolls 0
+one | input | 200 | 600x400 | beside | ok | label 11-44 | headline 50-285 | view 0-392 | actions 332 | scrolls 0
+one | input | 200 | 560x280 | beside | switch on headline | label 11-44 | headline 50-285 | view 0-280 | actions 220 | scrolls 12
+one | input | 200 | 568x232 | beside | switch on headline | label 11-44 | headline 50-285 | view 0-232 | actions 172 | scrolls 60
+one | input | 200 | 568x160 | beside | switch on headline | label 11-44 | headline 50-285 | view 0-160 | actions 100 | scrolls 132
+basic | calendar | 100 | 412x780 |  | ok | label 18-34 | headline 79-104 | view 128-512 | actions 512 | scrolls 0
+basic | calendar | 100 | 412x590 |  | ok | label 18-34 | headline 79-104 | view 128-512 | actions 512 | scrolls 0
+basic | calendar | 100 | 412x400 |  | ok | label 18-34 | headline 79-104 | view 128-340 | actions 340 | scrolls 0
+basic | calendar | 100 | 412x300 |  | ok | label 18-34 | headline 79-104 | view 128-272 | actions 272 | scrolls 32
+basic | calendar | 100 | 412x260 |  | ok | label 18-34 | headline 79-104 | view 128-272 | actions 272 | scrolls 72
+basic | calendar | 100 | 320x180 |  | ok | label 18-34 | headline 79-104 | view 128-272 | actions 272 | scrolls 152
+basic | calendar | 100 | 871x361 |  | ok | label 18-34 | headline 79-104 | view 128-301 | actions 301 | scrolls 0
+basic | calendar | 100 | 568x232 |  | ok | label 18-34 | headline 79-104 | view 128-272 | actions 272 | scrolls 100
+basic | calendar | 130 | 412x780 |  | ok | label 12-33 | headline 71-105 | view 128-512 | actions 512 | scrolls 0
+basic | calendar | 130 | 412x590 |  | ok | label 12-33 | headline 71-105 | view 128-512 | actions 512 | scrolls 0
+basic | calendar | 130 | 412x400 |  | ok | label 12-33 | headline 71-105 | view 128-340 | actions 340 | scrolls 0
+basic | calendar | 130 | 412x300 |  | ok | label 12-33 | headline 71-105 | view 128-272 | actions 272 | scrolls 32
+basic | calendar | 130 | 412x260 |  | ok | label 12-33 | headline 71-105 | view 128-272 | actions 272 | scrolls 72
+basic | calendar | 130 | 320x180 |  | ok | label 12-33 | headline 71-105 | view 128-272 | actions 272 | scrolls 152
+basic | calendar | 130 | 871x361 |  | ok | label 12-33 | headline 71-105 | view 128-301 | actions 301 | scrolls 0
+basic | calendar | 130 | 568x232 |  | ok | label 12-33 | headline 71-105 | view 128-272 | actions 272 | scrolls 100
+basic | calendar | 200 | 412x780 |  | ok | label 3-36 | headline 56-108 | view 132-512 | actions 512 | scrolls 0
+basic | calendar | 200 | 412x590 |  | ok | label 3-36 | headline 56-108 | view 132-512 | actions 512 | scrolls 0
+basic | calendar | 200 | 412x400 |  | ok | label 3-36 | headline 56-108 | view 132-340 | actions 340 | scrolls 0
+basic | calendar | 200 | 412x300 |  | ok | label 3-36 | headline 56-108 | view 132-276 | actions 276 | scrolls 36
+basic | calendar | 200 | 412x260 |  | ok | label 3-36 | headline 56-108 | view 132-276 | actions 276 | scrolls 76
+basic | calendar | 200 | 320x180 |  | ok | label 3-36 | headline 56-108 | view 132-276 | actions 276 | scrolls 156
+basic | calendar | 200 | 871x361 |  | ok | label 3-36 | headline 56-108 | view 132-301 | actions 301 | scrolls 0
+basic | calendar | 200 | 568x232 |  | ok | label 3-36 | headline 56-108 | view 132-276 | actions 276 | scrolls 104
+basic | input | 100 | 412x780 |  | ok | label 18-34 | headline 79-104 | view 128-244 | actions 244 | scrolls 0
+basic | input | 100 | 412x590 |  | ok | label 18-34 | headline 79-104 | view 128-244 | actions 244 | scrolls 0
+basic | input | 100 | 412x400 |  | ok | label 18-34 | headline 79-104 | view 128-244 | actions 244 | scrolls 0
+basic | input | 100 | 412x300 |  | ok | label 18-34 | headline 79-104 | view 128-244 | actions 244 | scrolls 4
+basic | input | 100 | 412x260 |  | ok | label 18-34 | headline 79-104 | view 128-244 | actions 244 | scrolls 44
+basic | input | 100 | 320x180 |  | ok | label 18-34 | headline 79-104 | view 128-244 | actions 244 | scrolls 124
+basic | input | 100 | 871x361 |  | ok | label 18-34 | headline 79-104 | view 128-244 | actions 244 | scrolls 0
+basic | input | 100 | 568x232 |  | ok | label 18-34 | headline 79-104 | view 128-244 | actions 244 | scrolls 72
+basic | input | 130 | 412x780 |  | ok | label 12-33 | headline 71-105 | view 128-256 | actions 256 | scrolls 0
+basic | input | 130 | 412x590 |  | ok | label 12-33 | headline 71-105 | view 128-256 | actions 256 | scrolls 0
+basic | input | 130 | 412x400 |  | ok | label 12-33 | headline 71-105 | view 128-256 | actions 256 | scrolls 0
+basic | input | 130 | 412x300 |  | ok | label 12-33 | headline 71-105 | view 128-256 | actions 256 | scrolls 16
+basic | input | 130 | 412x260 |  | ok | label 12-33 | headline 71-105 | view 128-256 | actions 256 | scrolls 56
+basic | input | 130 | 320x180 |  | ok | label 12-33 | headline 71-105 | view 128-256 | actions 256 | scrolls 136
+basic | input | 130 | 871x361 |  | ok | label 12-33 | headline 71-105 | view 128-256 | actions 256 | scrolls 0
+basic | input | 130 | 568x232 |  | ok | label 12-33 | headline 71-105 | view 128-256 | actions 256 | scrolls 84
+basic | input | 200 | 412x780 |  | ok | label 3-36 | headline 56-108 | view 132-288 | actions 288 | scrolls 0
+basic | input | 200 | 412x590 |  | ok | label 3-36 | headline 56-108 | view 132-288 | actions 288 | scrolls 0
+basic | input | 200 | 412x400 |  | ok | label 3-36 | headline 56-108 | view 132-288 | actions 288 | scrolls 0
+basic | input | 200 | 412x300 |  | ok | label 3-36 | headline 56-108 | view 132-288 | actions 288 | scrolls 48
+basic | input | 200 | 412x260 |  | ok | label 3-36 | headline 56-108 | view 132-288 | actions 288 | scrolls 88
+basic | input | 200 | 320x180 |  | ok | label 3-36 | headline 56-108 | view 132-288 | actions 288 | scrolls 168
+basic | input | 200 | 871x361 |  | ok | label 3-36 | headline 56-108 | view 132-288 | actions 288 | scrolls 0
+basic | input | 200 | 568x232 |  | ok | label 3-36 | headline 56-108 | view 132-288 | actions 288 | scrolls 116
+full-screen | calendar | 100 | 412x780 |  | ok | label 58-74 | headline 85-110 | view 128-780 | actions 8 | scrolls 0
+full-screen | calendar | 100 | 412x590 |  | ok | label 58-74 | headline 85-110 | view 128-590 | actions 8 | scrolls 0
+full-screen | calendar | 100 | 412x400 |  | ok | label 58-74 | headline 85-110 | view 128-400 | actions 8 | scrolls 0
+full-screen | calendar | 100 | 412x300 |  | ok | label 58-74 | headline 85-110 | view 128-300 | actions 8 | scrolls 0
+full-screen | calendar | 100 | 412x260 |  | ok | label 58-74 | headline 85-110 | view 128-272 | actions 8 | scrolls 12
+full-screen | calendar | 100 | 320x180 |  | ok | label 58-74 | headline 85-110 | view 128-272 | actions 8 | scrolls 92
+full-screen | calendar | 100 | 871x361 |  | ok | label 58-74 | headline 85-110 | view 128-361 | actions 8 | scrolls 0
+full-screen | calendar | 100 | 568x232 |  | ok | label 58-74 | headline 85-110 | view 128-272 | actions 8 | scrolls 40
+full-screen | calendar | 130 | 412x780 |  | ok | label 58-79 | headline 83-117 | view 134-780 | actions 8 | scrolls 0
+full-screen | calendar | 130 | 412x590 |  | ok | label 58-79 | headline 83-117 | view 134-590 | actions 8 | scrolls 0
+full-screen | calendar | 130 | 412x400 |  | ok | label 58-79 | headline 83-117 | view 134-400 | actions 8 | scrolls 0
+full-screen | calendar | 130 | 412x300 |  | ok | label 58-79 | headline 83-117 | view 134-300 | actions 8 | scrolls 0
+full-screen | calendar | 130 | 412x260 |  | ok | label 58-79 | headline 83-117 | view 134-278 | actions 8 | scrolls 18
+full-screen | calendar | 130 | 320x180 |  | ok | label 58-79 | headline 83-117 | view 134-278 | actions 8 | scrolls 98
+full-screen | calendar | 130 | 871x361 |  | ok | label 58-79 | headline 83-117 | view 134-361 | actions 8 | scrolls 0
+full-screen | calendar | 130 | 568x232 |  | ok | label 58-79 | headline 83-117 | view 134-278 | actions 8 | scrolls 46
+full-screen | calendar | 200 | 412x780 |  | ok | label 59-92 | headline 98-150 | view 168-780 | actions 8 | scrolls 0
+full-screen | calendar | 200 | 412x590 |  | ok | label 59-92 | headline 98-150 | view 168-590 | actions 8 | scrolls 0
+full-screen | calendar | 200 | 412x400 |  | ok | label 59-92 | headline 98-150 | view 168-400 | actions 8 | scrolls 0
+full-screen | calendar | 200 | 412x300 |  | ok | label 59-92 | headline 98-150 | view 168-312 | actions 8 | scrolls 12
+full-screen | calendar | 200 | 412x260 |  | ok | label 59-92 | headline 98-150 | view 168-312 | actions 8 | scrolls 52
+full-screen | calendar | 200 | 320x180 |  | ok | label 59-132 | headline 138-190 | view 208-352 | actions 8 | scrolls 172
+full-screen | calendar | 200 | 871x361 |  | ok | label 59-92 | headline 98-150 | view 168-361 | actions 8 | scrolls 0
+full-screen | calendar | 200 | 568x232 |  | ok | label 59-92 | headline 98-150 | view 168-312 | actions 8 | scrolls 80
+full-screen | input | 100 | 412x780 |  | ok | label 58-74 | headline 85-110 | view 128-780 | actions 8 | scrolls 0
+full-screen | input | 100 | 412x590 |  | ok | label 58-74 | headline 85-110 | view 128-590 | actions 8 | scrolls 0
+full-screen | input | 100 | 412x400 |  | ok | label 58-74 | headline 85-110 | view 128-400 | actions 8 | scrolls 0
+full-screen | input | 100 | 412x300 |  | ok | label 58-74 | headline 85-110 | view 128-300 | actions 8 | scrolls 0
+full-screen | input | 100 | 412x260 |  | ok | label 58-74 | headline 85-110 | view 128-260 | actions 8 | scrolls 0
+full-screen | input | 100 | 320x180 |  | ok | label 58-74 | headline 85-110 | view 128-244 | actions 8 | scrolls 64
+full-screen | input | 100 | 871x361 |  | ok | label 58-74 | headline 85-110 | view 128-361 | actions 8 | scrolls 0
+full-screen | input | 100 | 568x232 |  | ok | label 58-74 | headline 85-110 | view 128-244 | actions 8 | scrolls 12
+full-screen | input | 130 | 412x780 |  | ok | label 58-79 | headline 83-117 | view 134-780 | actions 8 | scrolls 0
+full-screen | input | 130 | 412x590 |  | ok | label 58-79 | headline 83-117 | view 134-590 | actions 8 | scrolls 0
+full-screen | input | 130 | 412x400 |  | ok | label 58-79 | headline 83-117 | view 134-400 | actions 8 | scrolls 0
+full-screen | input | 130 | 412x300 |  | ok | label 58-79 | headline 83-117 | view 134-300 | actions 8 | scrolls 0
+full-screen | input | 130 | 412x260 |  | ok | label 58-79 | headline 83-117 | view 134-262 | actions 8 | scrolls 2
+full-screen | input | 130 | 320x180 |  | ok | label 58-79 | headline 83-117 | view 134-262 | actions 8 | scrolls 82
+full-screen | input | 130 | 871x361 |  | ok | label 58-79 | headline 83-117 | view 134-361 | actions 8 | scrolls 0
+full-screen | input | 130 | 568x232 |  | ok | label 58-79 | headline 83-117 | view 134-262 | actions 8 | scrolls 30
+full-screen | input | 200 | 412x780 |  | ok | label 59-92 | headline 98-150 | view 168-780 | actions 8 | scrolls 0
+full-screen | input | 200 | 412x590 |  | ok | label 59-92 | headline 98-150 | view 168-590 | actions 8 | scrolls 0
+full-screen | input | 200 | 412x400 |  | ok | label 59-92 | headline 98-150 | view 168-400 | actions 8 | scrolls 0
+full-screen | input | 200 | 412x300 |  | ok | label 59-92 | headline 98-150 | view 168-324 | actions 8 | scrolls 24
+full-screen | input | 200 | 412x260 |  | ok | label 59-92 | headline 98-150 | view 168-324 | actions 8 | scrolls 64
+full-screen | input | 200 | 320x180 |  | ok | label 59-132 | headline 138-190 | view 208-364 | actions 8 | scrolls 184
+full-screen | input | 200 | 871x361 |  | ok | label 59-92 | headline 98-150 | view 168-361 | actions 8 | scrolls 0
+full-screen | input | 200 | 568x232 |  | ok | label 59-92 | headline 98-150 | view 168-324 | actions 8 | scrolls 92

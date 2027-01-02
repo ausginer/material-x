@@ -9,6 +9,7 @@ import '../src/card/link-card.ts';
 import '../src/carousel/carousel-item.ts';
 import '../src/carousel/carousel.ts';
 import '../src/date-picker/modal-date-picker.ts';
+import '../src/date-picker/modal-date-range-picker.ts';
 import '../src/dialog/dialog.ts';
 import '../src/divider/divider.ts';
 import '../src/fab/fab.ts';
@@ -261,9 +262,11 @@ async function readDialog(element: HTMLElement): Promise<unknown> {
   return look;
 }
 
-/** Whether the open date dialog draws its calendar and its text field. */
+/** Whether the open date dialog draws its calendar and its text fields. */
 async function readDatePicker(element: HTMLElement): Promise<unknown> {
-  const host = element as HTMLElementTagNameMap['mx-modal-date-picker'];
+  const host = element as HTMLElementTagNameMap[
+    | 'mx-modal-date-picker'
+    | 'mx-modal-date-range-picker'];
   host.showModal();
   await nextFrame();
   const look = ['.months', '.inputs'].map((view) =>
@@ -524,11 +527,18 @@ const CASES: readonly Case[] = [
     },
   },
   {
-    elements: ['mx-modal-date-picker'],
+    elements: ['mx-modal-date-picker', 'mx-modal-date-range-picker'],
     attr: 'mode',
     keyword: 'calendar',
-    reads: 'whether the open dialog draws its calendar and its text field',
+    reads: 'whether the open dialog draws its calendar and its text fields',
     read: readDatePicker,
+  },
+  {
+    elements: ['mx-modal-date-range-picker'],
+    attr: 'layout',
+    keyword: 'full-screen',
+    reads: "the open dialog's box in the window and its corner radius",
+    read: readDialog,
   },
   {
     elements: ['mx-dialog'],

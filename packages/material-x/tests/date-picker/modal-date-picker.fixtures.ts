@@ -1,6 +1,6 @@
 import '../../src/date-picker/modal-date-picker.ts';
 import { expect, onTestFinished, vi } from 'vitest';
-import { page, userEvent } from 'vitest/browser';
+import { commands, page, userEvent } from 'vitest/browser';
 import { nextFrame } from '../browser.ts';
 
 export type PickerElement = HTMLElementTagNameMap['mx-modal-date-picker'];
@@ -17,9 +17,10 @@ export type PickerOptions = Readonly<{
   parent?: Node;
 }>;
 
-export type Picker = Readonly<{
+/** A picker of the page, for one date or for a range. */
+export type Mounted<T extends HTMLElement> = Readonly<{
   /** The host. */
-  host: PickerElement;
+  host: T;
   /** The popover of the shadow tree around the dialog. */
   layer: HTMLElement;
   /** The native dialog. */
@@ -29,6 +30,11 @@ export type Picker = Readonly<{
   /** The host's `cancel`, `change` and `close`, in the order they fire. */
   events: string[];
 }>;
+
+export type Picker = Mounted<PickerElement>;
+
+/** What a helper needs of a picker to read its shadow tree. */
+type Hosted = Readonly<{ host: HTMLElement }>;
 
 /** An upright phone, with the header above the calendar. */
 export const PHONE = [412, 780] as const;
@@ -53,20 +59,21 @@ export function setToday(day: string): void {
   });
 }
 
-/** A closed picker after a focused button. */
-export async function createPicker({
-  attributes,
-  texts,
-  today = '2025-08-20',
-  window: [width, height] = PHONE,
-  parent = document.body,
-}: PickerOptions = {}): Promise<Picker> {
+/** Puts `host`, a closed picker, into the page after a focused button. */
+export async function mountPicker<T extends HTMLElement>(
+  host: T,
+  {
+    attributes,
+    texts,
+    today = '2025-08-20',
+    window: [width, height] = PHONE,
+    parent = document.body,
+  }: PickerOptions,
+): Promise<Mounted<T>> {
   setToday(today);
   await page.viewport(width, height);
   const opener = document.createElement('button');
   opener.textContent = 'Open';
-
-  const host = document.createElement('mx-modal-date-picker');
 
   for (const [name, value] of Object.entries({
     lang: 'en-US',
@@ -106,13 +113,27 @@ export async function createPicker({
   };
 }
 
+/** A closed picker after a focused button. */
+export async function createPicker(
+  options: PickerOptions = {},
+): Promise<Picker> {
+  return await mountPicker(
+    document.createElement('mx-modal-date-picker'),
+    options,
+  );
+}
+
 /** The picker's running animations, its scrim's included. */
-export function animations({ layer }: Picker): Animation[] {
+export function animations({
+  layer,
+}: Readonly<{ layer: HTMLElement }>): Animation[] {
   return layer.getAnimations({ subtree: true });
 }
 
 /** Ends the picker's running motion, and lets a closing end. */
-export async function finish(picker: Picker): Promise<void> {
+export async function finish(
+  picker: Readonly<{ layer: HTMLElement }>,
+): Promise<void> {
   for (const animation of animations(picker)) {
     animation.finish();
   }
@@ -121,7 +142,12 @@ export async function finish(picker: Picker): Promise<void> {
 }
 
 /** Opens the dialog, and ends its opening's motion. */
-export async function open(picker: Picker): Promise<void> {
+export async function open(
+  picker: Readonly<{
+    host: Readonly<{ showModal: () => void }>;
+    layer: HTMLElement;
+  }>,
+): Promise<void> {
   picker.host.showModal();
   await finish(picker);
 }
@@ -135,23 +161,20 @@ export async function openPicker(options?: PickerOptions): Promise<Picker> {
 }
 
 /** An element of the picker's shadow tree. */
-export function part(
-  { host }: Pick<Picker, 'host'>,
-  selector: string,
-): HTMLElement {
+export function part({ host }: Hosted, selector: string): HTMLElement {
   return host.shadowRoot!.querySelector<HTMLElement>(selector)!;
 }
 
 /** The native button of a button of the shadow tree. */
 export function nativeButton(
-  picker: Pick<Picker, 'host'>,
+  picker: Hosted,
   selector: string,
 ): HTMLButtonElement {
   return part(picker, selector).shadowRoot!.querySelector('button')!;
 }
 
-/** The native text field of the input view. */
-export function nativeInput(picker: Pick<Picker, 'host'>): HTMLInputElement {
+/** The first native text field of the input view. */
+export function nativeInput(picker: Hosted): HTMLInputElement {
   return part(picker, 'mx-text-field').shadowRoot!.querySelector('input')!;
 }
 
@@ -205,6 +228,19 @@ export function deepActiveElement(): Element | null {
   return active;
 }
 
+/** Holds `key` for `count` `keydown` events, and releases it. */
+export async function holdKey(key: string, count: number): Promise<void> {
+  for (let press = 0; press < count; press += 1) {
+    // oxlint-disable-next-line no-await-in-loop -- one repeat after another
+    await commands.keyPress(key);
+    // oxlint-disable-next-line no-await-in-loop -- the same
+    await frames(2);
+  }
+
+  await commands.keyRelease(key);
+  await frames(2);
+}
+
 /** Resolves after `count` frames. */
 export async function frames(count: number): Promise<void> {
   for (let frame = 0; frame < count; frame += 1) {
@@ -234,12 +270,15 @@ export async function scrolled(picker: Picker): Promise<void> {
     .toBe(true);
 }
 
-export function hasBox({ dialog }: Picker): boolean {
+export function hasBox({ dialog }: Readonly<{ dialog: HTMLElement }>): boolean {
   return dialog.getClientRects().length > 0;
 }
 
 /** Resolves once the closing has begun, with its motion paused at `time`. */
-export async function closingAt(picker: Picker, time: number): Promise<void> {
+export async function closingAt(
+  picker: Readonly<{ dialog: HTMLElement; layer: HTMLElement }>,
+  time: number,
+): Promise<void> {
   await expect.poll(() => picker.dialog.inert).toBe(true);
 
   for (const animation of animations(picker)) {
@@ -346,4 +385,45 @@ export async function turnAcross(
   await userEvent.wheel(scroller, {
     delta: { x: (dir === 'rtl' ? -1 : 1) * share * scroller.clientWidth },
   });
+}
+
+/** A real click at the window's corner, on the scrim. */
+export async function pressScrim(): Promise<void> {
+  await commands.pointerPress(5, 5);
+  await commands.pointerRelease();
+  await nextFrame();
+}
+
+/** Moves `element` as `moveBefore()` does, into a new element of the page. */
+export function moveBefore(element: Element): void {
+  const place = document.createElement('div');
+  document.body.append(place);
+  // Chromium draws the opening again in a parent that it hasn't styled yet.
+  place.getBoundingClientRect();
+  (
+    place as unknown as { moveBefore: (node: Node, child: null) => void }
+  ).moveBefore(element, null);
+}
+
+/**
+ * Whether the browser keeps a dialog of the picker's structure shown through a
+ * `moveBefore()`: a modal dialog in a popover in a shadow root. Firefox keeps a
+ * popover of the page, and not this one.
+ */
+export function keepsDialogShown(): boolean {
+  const host = document.createElement('div');
+  const layer = document.createElement('div');
+  const dialog = document.createElement('dialog');
+  layer.popover = 'manual';
+  layer.append(dialog);
+  host.attachShadow({ mode: 'open' }).append(layer);
+  document.body.append(host);
+  layer.showPopover();
+  dialog.showModal();
+  moveBefore(host);
+  const isKept = layer.matches(':popover-open') && dialog.matches(':modal');
+  dialog.close();
+  host.remove();
+
+  return isKept;
 }

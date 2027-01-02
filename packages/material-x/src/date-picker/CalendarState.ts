@@ -11,6 +11,15 @@ export type DateBounds = Readonly<{
   isDateDisabled: DateRule | null;
 }>;
 
+/**
+ * The first and the last date of a selection or of a value. A picker of one date
+ * has the same date as both.
+ */
+export type DateSelection = Readonly<{
+  start: Temporal.PlainDate | null;
+  end: Temporal.PlainDate | null;
+}>;
+
 /** What an open calendar draws. Every date has the ISO calendar. */
 export type CalendarState = {
   readonly locale: DateLocale;
@@ -19,7 +28,8 @@ export type CalendarState = {
   first: Temporal.PlainDate;
   last: Temporal.PlainDate;
   /** The selection in progress. */
-  selected: Temporal.PlainDate | null;
+  start: Temporal.PlainDate | null;
+  end: Temporal.PlainDate | null;
   /** The day with the tab stop. */
   cursor: Temporal.PlainDate;
 };
@@ -31,7 +41,10 @@ export function isSameDate(
   return a && b ? a.equals(b) : a === b;
 }
 
-function isBefore(a: Temporal.PlainDate, b: Temporal.PlainDate): boolean {
+export function isBefore(
+  a: Temporal.PlainDate,
+  b: Temporal.PlainDate,
+): boolean {
   return Temporal.PlainDate.compare(a, b) < 0;
 }
 
@@ -76,21 +89,33 @@ export function getMonthIndex(
   }).months;
 }
 
+/** The column of `date` in its week, from 0. */
+export function getColumn(
+  { dayOfWeek }: Temporal.PlainDate,
+  { firstDay }: DateLocale,
+): number {
+  return (dayOfWeek - firstDay + 7) % 7;
+}
+
 /**
  * The first and the last day that a calendar reaches: those of the page, or of
- * the years 1900 to 2100, and further where `selected` is outside them.
+ * the years 1900 to 2100, and further where a selected date is outside them.
  */
 export function getReach(
   { min, max }: DateBounds,
-  selected: Temporal.PlainDate | null,
+  { start, end }: DateSelection,
 ): Pick<CalendarState, 'first' | 'last'> {
-  const first = min ?? Temporal.PlainDate.from('1900-01-01');
-  const last = max ?? Temporal.PlainDate.from('2100-12-31');
+  let first = min ?? Temporal.PlainDate.from('1900-01-01');
+  let last = max ?? Temporal.PlainDate.from('2100-12-31');
 
-  return {
-    first: selected && isBefore(selected, first) ? selected : first,
-    last: selected && isBefore(last, selected) ? selected : last,
-  };
+  for (const date of [start, end]) {
+    if (date) {
+      first = isBefore(date, first) ? date : first;
+      last = isBefore(last, date) ? date : last;
+    }
+  }
+
+  return { first, last };
 }
 
 /**
@@ -99,17 +124,18 @@ export function getReach(
  */
 export function createCalendarState(
   host: DateBounds & Element,
-  selected: Temporal.PlainDate | null,
+  { start, end }: DateSelection,
   cursor?: Temporal.PlainDate,
 ): CalendarState {
   const today = Temporal.Now.plainDateISO();
-  const reach = getReach(host, selected);
+  const reach = getReach(host, { start, end });
 
   return {
     locale: getDateLocale(getLanguage(host)),
     today,
     ...reach,
-    selected,
-    cursor: clampDate(cursor ?? selected ?? today, reach),
+    start,
+    end,
+    cursor: clampDate(cursor ?? start ?? end ?? today, reach),
   };
 }

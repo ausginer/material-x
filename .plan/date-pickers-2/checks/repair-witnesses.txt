@@ -1,0 +1,126 @@
+The witnesses of the repair after the feature proof, 2027-01-02. Each change was made alone and restored.
+In Chromium, where a line doesn't name WebKit. The last reading of each change is kept: a row that changed was read again.
+
+## DP-92 repeats keep their default
+  chromium: mx-modal-date-picker held Enter on its switch (DP-92) > should go from the view input to calendar once, and back at the next press
+  chromium: mx-modal-date-range-picker held Enter on its switch (DP-92) > should go from the view input to calendar once, and back at the next press
+      Tests  2 failed | 8 passed (10)
+
+## DP-92 repeats lose it on every button
+  chromium: mx-modal-date-picker held Enter in its toolbar (DP-92) > should go on by a month at each repeat on the next button
+      Tests  1 failed | 9 passed (10)
+
+## DP-92 a repeat chooses a year
+  chromium: mx-modal-date-picker held Enter in its toolbar (DP-92) > should open the years once, and close them at the next press
+      Tests  1 failed | 9 passed (10)
+
+## DP-93 title at 24px
+  chromium: mx-modal-date-range-picker measurements > should start the title of a month at its place in the figure, with the layout full-screen, ltr (DP-93)
+  chromium: mx-modal-date-range-picker measurements > should start the title of a month at its place in the figure, with the layout full-screen, rtl (DP-93)
+  chromium: mx-modal-date-range-picker measurements > should start the title of a month at its place in the figure, with the layout basic, ltr (DP-93)
+  chromium: mx-modal-date-range-picker measurements > should start the title of a month at its place in the figure, with the layout basic, rtl (DP-93)
+      Tests  4 failed | 36 passed (40)
+
+## DP-94 height of before
+  chromium: mx-modal-date-range-picker years (DP-94) > should draw the years down to the end of a window of 412 by 780, with no line, wherever the list is scrolled
+  chromium: mx-modal-date-range-picker years (DP-94) > should draw the years down to the end of a window of 412 by 2200, with no line, wherever the list is scrolled
+      Tests  2 failed | 38 passed (40)
+
+## DP-94 24 options
+  chromium: mx-modal-date-range-picker places > should draw the marked year in view, and return to the calendar at a press on another
+  chromium: mx-modal-date-range-picker years (DP-94) > should draw the years down to the end of a window of 412 by 780, with no line, wherever the list is scrolled
+  chromium: mx-modal-date-range-picker years (DP-94) > should draw the years down to the end of a window of 412 by 2200, with no line, wherever the list is scrolled
+      Tests  3 failed | 37 passed (40)
+
+## DP-95 no line
+  chromium: mx-modal-date-range-picker line over the actions (DP-95) > should be between the months and the actions, as wide as the dialog, in a window of 412 by 780, whose dialog is 572px high
+  chromium: mx-modal-date-range-picker line over the actions (DP-95) > should be between the months and the actions, as wide as the dialog, in a window of 412 by 400, whose dialog is 400px high
+  chromium: mx-modal-date-range-picker line over the actions (DP-95) > should be between the months and the actions, as wide as the dialog, in a window of 412 by 260, whose dialog is 260px high
+      Tests  3 failed | 37 passed (40)
+
+## DP-95 thickness added
+  chromium: mx-modal-date-range-picker years (DP-94) > should end the list at its line, over the actions of the basic dialog
+  chromium: mx-modal-date-range-picker line over the actions (DP-95) > should be between the months and the actions, as wide as the dialog, in a window of 412 by 780, whose dialog is 572px high
+      Tests  2 failed | 38 passed (40)
+
+## DP-92 the button of the years alone keeps its default
+  chromium: mx-modal-date-picker held Enter in its toolbar (DP-92) > should open the years once, and close them once at the next press
+      Tests  1 failed | 9 passed (10)
+
+## DP-96 titles drawn once
+  chromium: mx-modal-date-range-picker month titles (DP-96) > should draw the name of each grid over it, after scrolls by a month and by ten years
+      Tests  1 failed | 45 passed (46)
+
+## DP-79 snapping
+  chromium: mx-modal-date-range-picker months (DP-79) > should stay where a wheel by a part of a month leaves them
+  chromium: mx-modal-date-range-picker months (DP-79) > should take a press on a day of each month in view
+  chromium: mx-modal-date-range-picker months (DP-79) > should expose the days of each month in view
+  chromium: mx-modal-date-range-picker months in a high window (DP-80) > should fill the calendar at the opening, and after scrolls by ten years and by parts of a month, in a window of 412 by 2200
+  chromium: mx-modal-date-range-picker months in a high window (DP-80) > should fill the calendar at the opening, and after scrolls by ten years and by parts of a month, in a window of 412 by 2900
+  chromium: mx-modal-date-range-picker that the page hides (DP-67) > should show the months that were in view again
+  chromium: mx-modal-date-range-picker ripple (DP-68) > should draw a wave in the circle of a pressed day after a scroll, and end it after the release
+      Tests  9 failed | 37 passed (46)
+
+## DP-79 each month but one inert
+  chromium: mx-modal-date-range-picker months (DP-79) > should take a press on a day of each month in view
+  chromium: mx-modal-date-range-picker months (DP-79) > should expose the days of each month in view
+  chromium: mx-modal-date-range-picker months (DP-79) > should give the tab stop and the focus to a day in view at the scroll event that takes their day away, and at no other, in an upright window
+  chromium: mx-modal-date-range-picker keys (DP-16) > should keep the focused day in view in a window that is lower than a month
+  chromium: mx-modal-date-range-picker keys (DP-16) > should leave the months alone when a key moves to a month that is in view
+  chromium: mx-modal-date-range-picker ripple (DP-68) > should draw a wave in the circle of a pressed day after a scroll, and end it after the release
+      Tests  7 failed | 39 passed (46)
+
+## DP-79 the same day also above the view
+  chromium: mx-modal-date-range-picker months (DP-79) > should give the tab stop and the focus to a day in view at the scroll event that takes their day away, and at no other, in an upright window
+  chromium: mx-modal-date-range-picker months (DP-79) > should give the tab stop and the focus to a day in view at the scroll event that takes their day away, and at no other, in a low window
+  chromium: mx-modal-date-range-picker months (DP-79) > should give the focus from 2025-08-17 to a day in view wherever the list of a low window stops
+  chromium: mx-modal-date-range-picker months (DP-79) > should give the focus from 2025-08-31 to a day in view wherever the list of a low window stops
+      Tests  4 failed | 4 passed | 40 skipped (48)
+
+## DP-79 focus moves at each scroll
+  chromium: mx-modal-date-range-picker months (DP-79) > should give the tab stop and the focus to a day in view at the scroll event that takes their day away, and at no other, in an upright window
+  chromium: mx-modal-date-range-picker months (DP-79) > should give the tab stop and the focus to a day in view at the scroll event that takes their day away, and at no other, in a low window
+      Tests  2 failed | 6 passed | 40 skipped (48)
+
+## #1415 no minimum for the month
+  chromium: mx-modal-date-picker with enlarged text (DP-78) > at 130% > should keep the header’s texts apart and the actions below the days in a window of 412 by 400 (#1415)
+  chromium: mx-modal-date-picker with enlarged text (DP-78) > at 200% > should keep the header’s texts apart and the actions below the days in a window of 412 by 520 (#1415)
+  chromium: mx-modal-date-picker with enlarged text (DP-78) > at 200% > should keep the header’s texts apart and the actions below the days in a window of 412 by 460 (#1415)
+  chromium: mx-modal-date-picker with enlarged text (DP-78) > at 200% > should keep the header’s texts apart and the actions below the days in a window of 412 by 400 (#1415)
+  chromium: mx-modal-date-picker in its window (DP-31) > should scroll in a window of 360 by 450, with the actions below the days, and take a press on each day (#1415)
+  chromium: mx-modal-date-picker in its window (DP-31) > should scroll in a window of 360 by 400, with the actions below the days, and take a press on each day (#1415)
+  chromium: mx-modal-date-picker in its window (DP-31) > should scroll in a window of 360 by 300, with the actions below the days, and take a press on each day (#1415)
+  chromium: mx-modal-date-picker in its window (DP-31) > should scroll in a window of 320 by 180, with the actions below the days, and take a press on each day (#1415)
+  chromium: mx-modal-date-picker in its window (DP-31) > should keep the actions below the years in a window of 360 by 300 (#1415)
+  chromium: mx-modal-date-picker in its window (DP-31) > should keep the actions below the text field in a window of 360 by 200 (#1415)
+      Tests  10 failed | 71 passed (81)
+
+## DP-79 a week at a time
+  chromium: mx-modal-date-range-picker months (DP-79) > should give the focus from 2025-08-17 to a day in view wherever the list of a low window stops
+  chromium: mx-modal-date-range-picker months (DP-79) > should give the focus from 2025-08-31 to a day in view wherever the list of a low window stops
+      Tests  2 failed | 6 passed | 40 skipped (48)
+
+## DP-79 the same day also below the view
+  chromium: mx-modal-date-range-picker months (DP-79) > should give the focus from 2025-08-17 to a day in view wherever the list of a low window stops
+  chromium: mx-modal-date-range-picker months (DP-79) > should give the focus from 2025-08-31 to a day in view wherever the list of a low window stops
+      Tests  2 failed | 6 passed | 40 skipped (48)
+
+## DP-97 no scrollbar-width (webkit)
+ FAIL  |browser/webkit (webkit)| tests/date-picker/modal-date-range-picker-calendar.browser.test.ts:226 > mx-modal-date-range-picker scrollbar (DP-97) > should leave the whole width of the list to the months
+      Tests  1 failed | 47 skipped (48)
+
+## The old header of both dialogs, with the month's minimum alone
+The sheets of 34fe9658f, and the change of the row's minimum in .plan/observations-19/probes/row-minimum.patch.txt, in Chromium:
+  one date, 200%: 412 by 520, 412 by 460 and 412 by 400 fail
+  a range, 200%: full-screen at 412 by 260, and basic at 412 by 300 and 412 by 260 fail
+
+## The rows of DP-79 in WebKit, while they were written
+WebKit stops a turn of the wheel at places on the way, and three of them failed the row in a low window, whose list shows 185px:
+  506891px, in the last weeks of September 2025: the picker gave the focus to October 1, under the view, with September 28 to 30 in view. The picker was wrong, and is repaired.
+  508581px, in the last week of February 2026: no whole day is in view, and the picker gave the focus to March 1, which is partly in view. The row asked for a whole day, and now asks for one only when there is one.
+  511297px: the week at the top was cut by 1px. The picker took it for out of view, and the row for in view. Both now allow 1px.
+The row that stops the list at 14 places of a month reads such places in every engine.
+
+## The rows of DP-79 in WebKit, as they are
+Four rows a run. 20 of 20 runs passed.
+A first form of the row that stops the list had 67 stops, and 12 of 20 runs ended at its limit of 15 seconds. The runs whose output was read had no wrong day. It has 14 stops now.

@@ -45,6 +45,19 @@ const MODAL_TOKENS: ReadonlySet<string> = new Set([
   'year-selection.year.pressed.state-layer.opacity',
 ]);
 
+/** What the dialog for a range reads beside {@link MODAL_TOKENS}. */
+const RANGE_TOKENS: ReadonlySet<string> = new Set([
+  'range-selection.container.shape',
+  'range-selection.container.elevation',
+  'range-selection.header.container.height',
+  ...type('range-selection.header.headline').slice(1),
+  ...type('range-selection.month.subhead'),
+  'range-selection.active-indicator.container.color',
+  'range-selection.active-indicator.container.height',
+  'range-selection.date.in-range.label-text.color',
+  'range-selection.date.in-range.hover.state-layer.color',
+]);
+
 /*
  * Values that no token of the date pickers gives:
  * - the fade of `mx-dialog`, `md.sys.motion`'s expressive default and fast
@@ -52,7 +65,8 @@ const MODAL_TOKENS: ReadonlySet<string> = new Set([
  * - the focus indicator, whose offset the sheet gives, because the scroll
  *   containers clip an outward one;
  * - the color of the dividers (`components/date-pickers`, "Specs", the modal
- *   date picker's figures), and the state layer of the month button.
+ *   date picker's figures), and their thickness, `md.comp.divider`'s;
+ * - the state layer of the month button.
  */
 const NAMED_TOKENS: TokenSet = {
   'enter.easing': motionEffects['expressive.default-effects'],
@@ -62,6 +76,7 @@ const NAMED_TOKENS: TokenSet = {
   'focus.indicator.thickness': 'md.sys.state.focus-indicator.thickness',
   'focus.indicator.color': 'md.sys.color.secondary',
   'divider.color': 'md.sys.color.outline-variant',
+  'divider.thickness': 'md.comp.divider.thickness',
   'year-button.hover.state-layer.opacity':
     'md.sys.state.hover.state-layer-opacity',
   'year-button.pressed.state-layer.opacity':
@@ -85,6 +100,11 @@ export const modalTokens: ReadonlySignal<TokenPackage> = computed(() =>
     .group(createGrouper(MODAL_TOKENS))
     .append('default', NAMED_TOKENS)
     .build(),
+);
+
+/** `md.comp.date-picker.modal`: what the dialog for a range adds. */
+export const rangeTokens: ReadonlySignal<TokenPackage> = computed(() =>
+  t.set('md.comp.date-picker.modal').group(createGrouper(RANGE_TOKENS)).build(),
 );
 
 /** `md.comp.date-input.modal`: the dialog's width with the text field. */
