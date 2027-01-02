@@ -177,12 +177,38 @@ export function bound<I extends object, S extends object = {}>(): Bound<I, S> {
 }
 
 /**
- * Names a component's base and its traits:
- * `const XBase: Composed<typeof Base, [typeof A, typeof B]> = compose(Base)`,
- * extended by one class. The build replaces the constant with the base and
- * copies the traits' members into the class, except those that a later trait's
- * member or the component's own replaces. A trait that composes other traits
- * passes its bound, and gets the bound back.
+ * Gives a component the members of several traits, such as their accessors, as
+ * if its class declared them. The build copies the members into the class, so a
+ * trait adds no class to the component's prototype chain.
+ *
+ * ```ts
+ * import {
+ *   ControlledElement,
+ *   type ControlledElementConstructor,
+ * } from '@ydinjs/core/element.js';
+ * import type { Disableable } from '@ydinjs/core/traits/disableable.js';
+ * import type { Linkable } from '@ydinjs/core/traits/linkable.js';
+ *
+ * const CardConstructor: Composed<
+ *   ControlledElementConstructor,
+ *   [typeof Linkable, typeof Disableable]
+ * > = compose(ControlledElement);
+ *
+ * class Card extends CardConstructor {}
+ * ```
+ *
+ * A `Card` has `href`, `target` and `disabled`. A later trait's member replaces
+ * an earlier trait's of the same name, and the component's own replaces both.
+ *
+ * The caller makes sure that:
+ *
+ * - The constant's type names the base and the traits, as in the example,
+ *   because the build reads them there.
+ * - The constant is at the top level of the module and isn't exported. One
+ *   class extends it, and nothing else uses it.
+ * - `@ydinjs/vite-traits-plugin` builds the module.
+ *
+ * A trait that composes other traits passes its bound, and gets the bound back.
  *
  * @param base - The base, or a trait's bound.
  * @throws {Error} When `base` isn't a bound: the module wasn't built.
